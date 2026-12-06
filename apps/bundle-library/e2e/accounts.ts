@@ -50,6 +50,8 @@ export async function signIn(page: Page, username: string, from = "/sign-in") {
 }
 
 export async function accessible(page: Page) {
+  // Next.js streams the metadata after the body: the title may come later than the page.
+  await expect(page).toHaveTitle(/\S/);
   const result = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();

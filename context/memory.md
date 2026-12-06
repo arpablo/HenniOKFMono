@@ -149,6 +149,13 @@ when an unexpected error occurs. New entries with date.
   rewrote the Markdown of the test bundle.
 - **A build can reuse a stale cache** after a change in a package:
   `rm -rf .next` before `next build` when a change does not show.
+- **axe found no `<title>` now and then** (2026-12-07, twice in CI, once
+  locally): Next.js streams the metadata of `generateMetadata` after the
+  body for a browser that is no bot (`generate-metadata.md`, "Streaming
+  metadata"), so a test that waits only for the `h1` may run axe before
+  the title is there (`document-title`). Every `accessible()` waits for a
+  title first with `toHaveTitle(/\S/)`. The retry of the setup cannot
+  help: the first admin then exists already.
 
 ## Accounts, comments and MCP
 
