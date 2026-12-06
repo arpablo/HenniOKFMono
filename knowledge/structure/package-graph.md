@@ -3,7 +3,7 @@ type: Reference
 title: Package graph
 description: The four packages in layers, which package may import which, the outside dependencies of each, and what stays outside the packages.
 tags: [structure, packages, dependencies, architecture]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T08:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T09:00:00Z" }
 ---
 
 # The layers
@@ -29,7 +29,7 @@ A package imports only packages below it:
 | `@okfmono/okf` | nothing of the workspace | `js-yaml`, `mdast-util-from-markdown`, `mdast-util-gfm`, `mdast-util-to-string`, `micromark-extension-gfm`; Node's `fs`, `path`, `crypto` |
 | `@okfmono/okf-sources` | `@okfmono/okf` | `yauzl`; the program `git` on the computer; Node's `child_process`, `fs`, `crypto` |
 | `@okfmono/okf-index` | `@okfmono/okf` | `better-sqlite3` |
-| `@okfmono/okf-react` | `@okfmono/okf`, `@okfmono/okf-index` (types and the constants of the facets), `@okfmono/okf-sources` (types and `layoutOf()`) | `react-markdown`, `remark-gfm`; `react`, `next/link` and Tailwind CSS 4 (`tailwindcss`, a peer dependency, for `styles.css`) from the application |
+| `@okfmono/okf-react` | `@okfmono/okf`, `@okfmono/okf-index` (types and the constants of the facets), `@okfmono/okf-sources` (types and `layoutOf()`) | `react-markdown`, `remark-gfm`, `sigma`, `graphology`, `graphology-layout-forceatlas2` (MIT, loaded in the browser only); `react`, `next` (`next/link`, `next/navigation`, a peer dependency) and Tailwind CSS 4 (`tailwindcss`, a peer dependency, for `styles.css`) from the application |
 
 # What stays outside the packages
 

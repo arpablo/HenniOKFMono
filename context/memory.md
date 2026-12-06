@@ -11,7 +11,7 @@ when an unexpected error occurs. New entries with date.
 | Runtime | Node 22 (`.nvmrc`), npm 10 in the container, npm 11 for the lock file |
 | Language | TypeScript 5.9 |
 | Checking | Vitest 4.1, ESLint 9.39 with `typescript-eslint` 8 and `eslint-plugin-react-hooks` 7, Prettier 3 |
-| Libraries | `yauzl` 3.4 (and `yazl` 3.3 for the tests), `better-sqlite3` 13, `js-yaml` 4, `mdast-util-from-markdown` 2, `react-markdown` 10, `remark-gfm` 4, React 19, Next.js 16 (for `next/link`), Tailwind CSS 4.3 with `@tailwindcss/cli` (for the test of the style sheet) |
+| Libraries | `yauzl` 3.4 (and `yazl` 3.3 for the tests), `better-sqlite3` 13, `js-yaml` 4, `mdast-util-from-markdown` 2, `react-markdown` 10, `remark-gfm` 4, React 19, Next.js 16 (for `next/link`), Tailwind CSS 4.3 with `@tailwindcss/cli` (for the test of the style sheet), Sigma.js 4.0, Graphology 0.26, ForceAtlas2 0.10 |
 
 ## npm
 
@@ -74,3 +74,21 @@ when an unexpected error occurs. New entries with date.
 - **`react-dom/server` orders attributes as written:** `checked` comes
   before `value` when `defaultChecked` is set; a test matches attributes
   one by one, not as a string.
+
+## Trying components in a browser
+
+- **Turbopack does not compile outside its root** (2026-12-06): a
+  throwaway Next.js application in a directory outside the repository,
+  with `node_modules` as a link, fails with "Could not find the Next.js
+  package". It builds inside the repository, in a folder under `apps/`
+  without `package.json` (so npm does not take it as a workspace), with
+  `transpilePackages` for the `@okfmono` packages and
+  `serverExternalPackages: ["better-sqlite3"]`. Remove the folder after.
+- **WebGL in headless Chromium:** Sigma.js draws with
+  `--use-gl=swiftshader --enable-unsafe-swiftshader`.
+- **`next/navigation` hooks outside a router:** `usePathname()` renders on
+  the server without one, so `ImageViewer` and the closed `LocalGraph`
+  render in Vitest; `useRouter()` throws there, so `GraphCanvas` is not
+  rendered in Vitest.
+- **npm 11 warns about install scripts** it did not run
+  (`@parcel/watcher` of the Tailwind CLI); the tests run all the same.

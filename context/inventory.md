@@ -44,6 +44,8 @@ State: 2026-12-06.
 | `read.ts` | the connection and every query | `closeIndex`, `openIndex`, `indexCommit`, `BundleRow`, `listBundles`, `getBundle`, `bundleRoot`, `PageRow`, `pageRow`, `conceptFields`, `listPages`, `getPage`, `pageByRoute`, `pageByFile`, `PageSource`, `readPageSource`, `NodeRow`, `outline`, `TreeNode`, `outlineTree`, `sequence`, `trail`, `EdgeRow`, `edgesFrom`, `edgesTo`, `MediaRow`, `getMedia`, `listMedia`, `listFindings`, `staleFindings` |
 | `schema.ts` | the tables and the FTS5 table | `SCHEMA_VERSION`, `SCHEMA`, `SEARCH_SEPARATOR` |
 | `search.ts` | the full-text search with facets | `Segment`, `MIN_LENGTH`, `MAX_LENGTH`, `PAGE_SIZE`, `API_LIMIT`, `SUGGESTIONS`, `OPEN`, `CLOSE`, `STATUS_VALUES`, `STALE_VALUES`, `StaleValue`, `ftsQuery`, `segments`, `Markers`, `NO_MARKERS`, `PageFacts`, `pageFacts`, `markersOf`, `replacementOf`, `SearchFilter`, `hasFacet`, `Hit`, `FacetCount`, `SearchResult`, `search`, `locationOf`, `Suggestion`, `suggestions`, `readFilter` |
+| `graph-model.ts` | the shape of a graph, colour slots; no import | `GRAPH_LIMIT`, `TYPE_COLOURS`, `ColourSlot`, `GraphNode`, `GraphEdge`, `GraphType`, `GraphData`, `typeSlots`, `degreesOf` |
+| `graph.ts` | the graph of a bundle, the local graph of a page, the request | `GraphOptions`, `bundleGraph`, `localGraph`, `GraphRequest`, `readGraphRequest`, `graphFor` |
 | `view.ts` | what a reading page needs: files, addresses, start page, table of contents | `TocEntryView`, `TocGroupView`, `TocSectionView`, `MediaView`, `BundleView`, `bundleView`, `pageHref`, `mediaView`, `startHref`, `tableOfContents`, `PageLink`, `pageLink`, `PageNavigation`, `pageNavigation` |
 
 ## `@okfmono/okf-react`
@@ -54,12 +56,17 @@ State: 2026-12-06.
 | `fill.tsx` | placeholders filled with React nodes | `fill` |
 | `findings.tsx` | findings by severity and by bundle | `FindingItem`, `FindingGroups`, `FindingsByBundle` |
 | `front-matter.tsx` | the raw front matter | `AllFrontMatter` |
+| `graph-canvas.tsx` | the drawing with Sigma.js (client) | `GraphCanvasProps`, `LABELS_ALL`, `nodeSize`, `iterations`, `GraphCanvas` |
+| `graph-parts.tsx` | legend and list of a graph | `GraphLegend`, `GraphList` |
+| `graph-view.tsx` | the graph of a bundle with notices | `GraphView` |
 | `head-line.tsx` | the head line of a page | `HeadLinePage`, `HeadLine` |
 | `i18n.ts` | languages, Intl tags, format() | `LOCALES`, `Locale`, `DEFAULT_LOCALE`, `INTL_LOCALE`, `isLocale`, `toLocale`, `format` |
 | `icons.tsx` | line icons | `PersonIcon`, `GroupIcon`, `GearIcon`, `ToolIcon`, `ReviewedIcon`, `ConfirmedIcon`, `UnverifiedIcon`, `ClockIcon`, `ArchiveIcon`, `DraftIcon` |
+| `image-viewer.tsx` | the dialog for images of a page body (client) | `VIEWER_IMAGES`, `ImageViewer` |
 | `labels-de.ts` | the German labels | `okfDe` |
 | `labels-en.ts` | the English labels and their type | `okfEn`, `OkfLabels` |
 | `linked-from.tsx` | the panel "Linked from" | `LinkedFrom` |
+| `local-graph.tsx` | the panel of the local graph (client) | `LocalGraph` |
 | `markdown.tsx` | the renderer of a body | `RenderContext`, `RenderLabels`, `headingId`, `placeId`, `OkfMarkdown` |
 | `markers.tsx` | compact markers and their words | `CompactMarkers`, `outlineSuffix` |
 | `media-view.ts` | the shape of a file to embed or link | `MediaView` |
@@ -76,9 +83,11 @@ State: 2026-12-06.
 
 | File | What |
 | --- | --- |
+| `packages/okf-index/test/graph.test.ts` | the graph of a bundle and of a page |
 | `packages/okf-index/test/okf-trust.test.ts` | tiers, staleness, replacements on the index of the fixtures |
 | `packages/okf-index/test/search.test.ts` | the search |
 | `packages/okf-react/test/components.test.tsx` | findings, sources, navigation, "Linked from", search parts |
+| `packages/okf-react/test/graph.test.tsx` | legend, list, notices, local graph and viewer before opening |
 | `packages/okf-react/test/labels.test.ts` | the labels |
 | `packages/okf-react/test/reading.test.tsx` | the components |
 | `packages/okf/test/findings.test.ts` | codes, severities, conformance |

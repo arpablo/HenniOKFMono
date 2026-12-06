@@ -1,0 +1,125 @@
+import Link from "next/link";
+import {
+  type GraphData,
+  type GraphType,
+  TYPE_COLOURS,
+  degreesOf,
+} from "@okfmono/okf-index/graph-model";
+import { format } from "./i18n";
+import type { OkfLabels } from "./labels-en";
+
+/**
+ * The parts beside a drawing: the legend of the colours and the list of the
+ * pages, each a `<details>` closed at first. They hold no state, so the
+ * server renders them under a graph of a bundle and the local graph renders
+ * them in the browser. The list is the graph for a reader without a canvas:
+ * every page with its links out and in.
+ */
+
+function Swatch({ slot }: { slot: string }) {
+  return <span aria-hidden className="okf-graph-swatch" data-slot={slot} />;
+}
+
+/** The colours by type: one row per colour, the shared last colour with its types. */
+export function GraphLegend({ types, t }: { types: GraphType[]; t: Pick<OkfLabels, "graph"> }) {
+  const own = types.filter((x) => x.type !== null && x.slot !== `${TYPE_COLOURS}`);
+  const others = types.filter((x) => x.type !== null && x.slot === `${TYPE_COLOURS}`);
+  const none = types.find((x) => x.type === null);
+  // With exactly ten types the tenth keeps its own name.
+  const shared = others.length > 1;
+  if (types.length === 0) return null;
+  return (
+    <details className="okf-graph-legend">
+      <summary className="okf-graph-legend__summary">{t.graph.legend}</summary>
+      <ul className="okf-graph-legend__list">
+        {[...own, ...(shared ? [] : others)].map((x) => (
+          <li key={x.type} className="okf-graph-legend__item">
+            <Swatch slot={x.slot} />
+            <span className="okf-graph-legend__name" title={x.type ?? ""}>
+              {x.type}
+            </span>
+            <span className="okf-graph-legend__count">{x.count}</span>
+          </li>
+        ))}
+        {shared && (
+          <li className="okf-graph-legend__item">
+            <Swatch slot={`${TYPE_COLOURS}`} />
+            <span className="okf-graph-legend__name">
+              {t.graph.otherTypes}
+              <span className="okf-graph-legend__others">
+                {others.map((x) => x.type).join(", ")}
+              </span>
+            </span>
+            <span className="okf-graph-legend__count">
+              {others.reduce((sum, x) => sum + x.count, 0)}
+            </span>
+          </li>
+        )}
+        {none && (
+          <li className="okf-graph-legend__item">
+            <Swatch slot="none" />
+            <span className="okf-graph-legend__name">{t.graph.noType}</span>
+            <span className="okf-graph-legend__count">{none.count}</span>
+          </li>
+        )}
+      </ul>
+    </details>
+  );
+}
+
+/** Every page of the graph with its type and its links out and in, sorted by title. */
+export function GraphList({
+  data,
+  open = false,
+  t,
+}: {
+  data: GraphData;
+  /** Open from the start, such as where no drawing is possible. */
+  open?: boolean;
+  t: Pick<OkfLabels, "graph">;
+}) {
+  const G = t.graph;
+  const { out, into } = degreesOf(data);
+  const rows = [...data.nodes].sort((a, b) => a.title.localeCompare(b.title, "en"));
+  return (
+    <details className="okf-graph-list" open={open}>
+      <summary className="okf-graph-list__summary">
+        {G.list}{" "}
+        <span className="okf-graph-list__count">
+          ({format(G.count, { pages: data.nodes.length, links: data.edges.length })})
+        </span>
+      </summary>
+      <div className="okf-graph-list__frame">
+        <table className="okf-graph-list__table">
+          <thead>
+            <tr>
+              <th scope="col">{G.page}</th>
+              <th scope="col">{G.type}</th>
+              <th scope="col" data-number>
+                {G.linksOut}
+              </th>
+              <th scope="col" data-number>
+                {G.linksIn}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((n) => (
+              <tr key={n.id} data-node={n.id}>
+                <td>
+                  <span className="okf-graph-list__page">
+                    <Swatch slot={n.slot} />
+                    <Link href={n.href}>{n.title}</Link>
+                  </span>
+                </td>
+                <td>{n.type ?? G.noType}</td>
+                <td data-number>{out.get(n.id) ?? 0}</td>
+                <td data-number>{into.get(n.id) ?? 0}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  );
+}

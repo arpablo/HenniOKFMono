@@ -31,6 +31,9 @@ describe("the style sheet of the components", () => {
   it("brings its tokens as theme variables", () => {
     expect(css).toMatch(/--color-okf-accent:\s*oklch\(52% 0\.2 256\)/);
     expect(css).toMatch(/--font-okf-mono:/);
+    for (const slot of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, "none"]) {
+      expect(css).toMatch(new RegExp(`--color-okf-graph-${slot}:`));
+    }
   });
 
   it("holds the rules of the components", () => {
@@ -48,6 +51,13 @@ describe("the style sheet of the components", () => {
       ".okf-paging",
       ".okf-badge--human-reviewed",
       ".okf-head__value",
+      ".okf-graph__canvas",
+      ".okf-graph--full",
+      '.okf-graph-swatch[data-slot="none"]',
+      ".okf-graph-list__table",
+      ".okf-local-graph__depth",
+      "dialog.okf-image-viewer",
+      ".okf-image-viewer__close",
     ]) {
       expect(css, cls).toContain(cls);
     }

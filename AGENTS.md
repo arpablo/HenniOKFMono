@@ -11,8 +11,8 @@ Status 2026-12-06: **the monorepo is set up** with four packages,
 `@okfmono/okf`, `@okfmono/okf-sources`, `@okfmono/okf-index` and
 `@okfmono/okf-react`, their tests, and the bundle `knowledge/` that
 explains the repository. `@okfmono/okf-react` holds the shared components
-(findings, sources, navigation, "Linked from", search results) and a
-shared style sheet that needs Tailwind CSS 4. No application exists yet; `apps/` is the place
+(findings, sources, navigation, "Linked from", search results, the
+graph of a bundle or a page, the image viewer) and a shared style sheet that needs Tailwind CSS 4. No application exists yet; `apps/` is the place
 for them. Details in `context/status.md`, open points below.
 
 ## What this repository is

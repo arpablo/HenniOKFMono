@@ -34,6 +34,9 @@ On 2026-12-06:
    from", and the search results (excerpt, count, bundle filter, facets,
    hits, paging), with a style sheet they share. The style sheet may
    require Tailwind CSS 4.
+7. **The graph and the image viewer for several applications**
+   (2026-12-06). A graph is limited to one bundle or is the local graph of
+   a page.
 
 ## Determined by Claude, unconfirmed
 
@@ -121,3 +124,25 @@ On 2026-12-06:
   which the application tells it with `tokenSet`; the value never reaches
   the component. The error of a source stays English (`lang="en"`), as does
   the text of a finding.
+- **T. The graph splits in two modules of `@okfmono/okf-index`:**
+  `graph-model` (types, `GRAPH_LIMIT` 5000, `TYPE_COLOURS` 10,
+  `typeSlots()`, `degreesOf()`; no import, safe in the browser) and
+  `graph` (`bundleGraph()`, `localGraph()`, `readGraphRequest()`,
+  `graphFor()`). A node's id is its `pageId`, since a graph never leaves
+  its bundle. Without an index the functions answer null.
+- **U. Nodes and edges:** every page is a node; edges are the links
+  between any two pages (`page_link`, kind `link`) and the path fields of
+  concepts (`edge`). Options `files` and `orphans` for the graph of a
+  bundle; the local graph has one or two steps.
+- **V. The drawing:** Sigma.js 4, Graphology 0.26 and ForceAtlas2 0.10
+  (MIT) as dependencies of `@okfmono/okf-react`, loaded only in the
+  browser; a fixed start for the same picture each time; colours from the
+  tokens `--color-okf-graph-1` to `-10` and `-none` (the default values
+  each at least 3:1 on the canvas). A click opens the page through
+  `next/navigation`; `next` becomes a peer dependency.
+- **W. `LocalGraph` loads from a route of the application** given as
+  `src`, adding `depth`; client components take plain labels
+  (`Pick<OkfLabels, "graph">`), no functions.
+- **X. `ImageViewer`** is rendered once in the layout of an application,
+  finds `.okf-content img.okf-image` (or `selector`) after every change of
+  page, and opens a modal dialog; images inside links stay links.

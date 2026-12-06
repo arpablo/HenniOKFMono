@@ -1,9 +1,9 @@
 ---
 type: Package
 title: "@okfmono/okf-react"
-description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, "Linked from", search results), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
-tags: [package, react, rendering, i18n, trust, tailwind]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T08:00:00Z" }
+description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, "Linked from", search results, the graph, the image viewer), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
+tags: [package, react, rendering, i18n, trust, tailwind, graph]
+generated: { by: claude-code/2.1.337, at: "2026-12-06T09:00:00Z" }
 ---
 
 # What it is for
@@ -13,9 +13,11 @@ page, the trust display, the contract card of an Attested
 Computation, the head line and the front matter, and the parts that
 several applications share around a page: the findings, the list of
 sources, the breadcrumb with previous and next page and the table of
-contents, the panel "Linked from", and the parts of a search page. The
-components are server components of React 19 (only `tier-badge` is a
-client component), set class names `okf-*`, take every word from a set of
+contents, the panel "Linked from", the parts of a search page, the graph
+of a bundle and the local graph of a page, and the image viewer. The
+components are server components of React 19 except `tier-badge`,
+`graph-canvas`, `local-graph` and `image-viewer`, which are client
+components; they set class names `okf-*`, take every word from a set of
 labels `t`, and get their look from the shared style sheet `styles.css`,
 which needs Tailwind CSS 4.
 
@@ -35,12 +37,17 @@ which needs Tailwind CSS 4.
 | `navigation` | the breadcrumb, previous and next page with the number of the page, and the table of contents, from `pageNavigation()` and `tableOfContents()` of `@okfmono/okf-index/view` | `Breadcrumbs`, `PageNeighbours`, `TableOfContents` |
 | `linked-from` | the panel "Linked from" (on a deprecated page "Still linked from"), grouped by the kind of edge, from `edgesTo()` and `pageLink()` | `LinkedFrom` |
 | `search-results` | the parts of a search page: the count, the filter by bundle, the facets as fields of the application's form, the hits with markers and excerpt, the paging | `ResultCount`, `BundleFilter`, `SearchFacets`, `SearchHits`, `Excerpt`, `Paging` |
+| `graph-canvas` | the drawing of a graph with Sigma.js, search, zoom, full screen for the local graph (client) | `GraphCanvas`, `nodeSize()`, `iterations()`, `LABELS_ALL` |
+| `graph-parts` | the legend of the colours and the list of the pages with their links out and in | `GraphLegend`, `GraphList` |
+| `graph-view` | the graph of a bundle: count, drawing, legend, list, or a notice | `GraphView` |
+| `local-graph` | the panel of the local graph of a page, loaded from a route of the application, one or two steps (client) | `LocalGraph` |
+| `image-viewer` | the dialog that shows an image of a page body large; once per layout (client) | `ImageViewer`, `VIEWER_IMAGES` |
 | `styles.css` | the shared style sheet for Tailwind CSS 4: `@source`, the tokens `okf`, the rules of the classes `okf-*` | (a CSS file) |
 | `markers` | the compact markers of a list entry (tier, deprecated, stale, malformed) and the same as words | `CompactMarkers`, `outlineSuffix()` |
 | `time` | an instant in UTC in the language of the UI, the raw value as tooltip | `Instant`, `formatInstant()` |
 | `icons` | the line icons of actors, tiers and lifecycle | `PersonIcon`, `GroupIcon`, `GearIcon`, `ToolIcon`, `ReviewedIcon`, `ConfirmedIcon`, `UnverifiedIcon`, `ClockIcon`, `ArchiveIcon`, `DraftIcon` |
 | `fill` | placeholders of a label filled with React nodes | `fill()` |
-| `labels-en`, `labels-de` | the labels: sections `reading`, `trust`, `markers`, `contract`, `findings`, `sources`, `search` | `okfEn`, `okfDe`, `OkfLabels` |
+| `labels-en`, `labels-de` | the labels: sections `reading`, `trust`, `markers`, `contract`, `findings`, `sources`, `search`, `graph` | `okfEn`, `okfDe`, `OkfLabels` |
 | `i18n` | the languages the labels know, the tags for `Intl`, `format()` | `LOCALES`, `Locale`, `INTL_LOCALE`, `toLocale()`, `format()` |
 | `media-view` | the shape of a file the renderer embeds or links | `MediaView` |
 
@@ -72,7 +79,8 @@ The style sheet brings three things:
   `--color-okf-canvas`, `-surface`, `-line`, `-ink`, `-text`, `-muted`,
   `-faint`, `-accent`, `-accent-hover`, `-accent-soft`, `-code`,
   `-code-ink`, `-human`, `-machine`, `-unverified`, `-lifecycle`, `-error`,
-  `-warning`, `-info`; the fonts `--font-okf-display`, `-body`, `-mono`
+  `-warning`, `-info`, and the colours of the types in a graph
+  `--color-okf-graph-1` to `-10` and `-none`; the fonts `--font-okf-display`, `-body`, `-mono`
   (system stacks, no font files); the corners `--radius-okf-sm`, `-okf`,
   `-okf-lg`; and `--spacing-okf-anchor`, the room above an anchor under a
   sticky header. Tailwind makes utilities of them as well
@@ -108,6 +116,13 @@ tokens, the rules and the utilities found through `@source`.
   for the application's form (method GET, the names `readFilter()` reads);
   the bundle filter and the paging are links the application builds with
   `href`.
+- **Client components take labels as a plain object.** They get
+  `t: Pick<OkfLabels, "graph">` or `"reading"`, which a server component
+  passes on; no function crosses into the browser. `LocalGraph` therefore
+  takes the address of a route (`src`), not a function that loads.
+- **The drawing libraries load late.** `GraphCanvas` imports Sigma.js,
+  Graphology and ForceAtlas2 only in the browser and only when it draws.
+  `next/navigation` opens a page on a click; `next` is a peer dependency.
 - **A token is named, never shown.** `SourceList` shows the name of a token
   variable and whether it is set, which the application tells it.
 - **`markdown` needs Node** (`node:crypto` for `placeId()`), so it renders
@@ -119,5 +134,9 @@ tokens, the rules and the utilities found through `@source`.
 footnotes, images and ids; the contract card; badges,
 banners and panels with a fixed clock on the index of the fixtures; the
 table of contents), `components` (findings, sources, navigation, "Linked
-from" and the parts of a search page) and `labels`. `tests/styles.test.ts`
-compiles the style sheet.
+from" and the parts of a search page), `graph` (the sizes of the
+drawing, legend, list, the notices, the closed panel of the local graph,
+the empty image viewer) and `labels`. `tests/styles.test.ts` compiles the
+style sheet. The drawing, the full screen, a click on a node and the image
+viewer need a browser and have no automated test yet; see
+[The graph](../concepts/graph.md).

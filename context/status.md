@@ -47,11 +47,29 @@ Update after every step.
   `OKF_TEST_BUNDLES`; `tests/styles.test.ts` compiles the style sheet with
   the Tailwind CLI.
 
+## 2026-12-06: graph and image viewer
+
+- **`@okfmono/okf-index`:** `graph-model` and `graph`, the graph of a
+  bundle and the local graph of a page (decision 7, determinations T and
+  U).
+- **`@okfmono/okf-react`:** `graph-canvas`, `graph-parts`, `graph-view`,
+  `local-graph` and `image-viewer`, the labels `graph`, the colours of the
+  graph and the rules of graph and viewer in `styles.css` (determinations
+  V to X).
+- **Tests:** 19 test files, 187 tests pass, 6 skip without
+  `OKF_TEST_BUNDLES`. Once by hand, in a throwaway Next.js application in
+  Chromium: the drawing, the search, the local graph in one and two
+  steps, full screen and Escape, a click on a node, and the image viewer
+  by keyboard with the focus returning; no errors in the console. There is
+  no automated browser test.
+
 ## Open
 
 - No application in `apps/` yet; the components and the style sheet are
   checked as markup and compiled CSS, not in a browser.
 - A dark variant of the tokens.
+- An automated browser test of the graph and the image viewer; it needs
+  an application.
 - Confirmation of the determinations in `decisions.md`.
 - Publishing the packages to a registry.
 - Search: stemming.

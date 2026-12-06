@@ -52,6 +52,20 @@
   --color-okf-warning: oklch(50% 0.11 65);
   --color-okf-info: oklch(52% 0.012 256);
 
+  /* The colours of the types in a graph: nine types and "other types", each
+     at least 4.7:1 on canvas; a page without type grey at 3.1:1. */
+  --color-okf-graph-1: #2563eb;
+  --color-okf-graph-2: #c2410c;
+  --color-okf-graph-3: #047857;
+  --color-okf-graph-4: #be185d;
+  --color-okf-graph-5: #7c3aed;
+  --color-okf-graph-6: #0e7490;
+  --color-okf-graph-7: #a16207;
+  --color-okf-graph-8: #4d7c0f;
+  --color-okf-graph-9: #a21caf;
+  --color-okf-graph-10: #475569;
+  --color-okf-graph-none: #8a8f98;
+
   /* Fonts: headings, running text, code. */
   --font-okf-display: ui-sans-serif, system-ui, sans-serif;
   --font-okf-body: ui-sans-serif, system-ui, sans-serif;
@@ -809,5 +823,295 @@
   }
   .okf-source-state[data-failed] [data-row="error"] dd {
     color: var(--color-okf-error);
+  }
+
+  /* --- The graph of a bundle and the local graph of a page ------------------ */
+
+  .okf-graph__count {
+    margin-bottom: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--color-okf-muted);
+  }
+  .okf-graph__notice {
+    font-size: 0.95rem;
+    color: var(--color-okf-text);
+  }
+  .okf-graph__tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .okf-graph__search input {
+    width: 16rem;
+    max-width: 100%;
+    border: 1px solid var(--color-okf-faint);
+    border-radius: var(--radius-okf);
+    background: var(--color-okf-canvas);
+    padding: 0.45rem 0.75rem;
+    font-family: var(--font-okf-body);
+    font-size: 0.9rem;
+    color: var(--color-okf-ink);
+  }
+  .okf-graph__zoom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .okf-graph__zoom button {
+    border: 1px solid var(--color-okf-line);
+    border-radius: var(--radius-okf);
+    background: var(--color-okf-canvas);
+    padding: 0.4rem 0.8rem;
+    font-family: var(--font-okf-body);
+    font-size: 0.85rem;
+    color: var(--color-okf-ink);
+    cursor: pointer;
+    transition: border-color 150ms ease;
+  }
+  .okf-graph__zoom button:hover,
+  .okf-graph__zoom button[aria-pressed="true"] {
+    border-color: var(--color-okf-accent);
+    color: var(--color-okf-accent);
+  }
+  .okf-graph__canvas {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--color-okf-line);
+    border-radius: var(--radius-okf-lg);
+    background: var(--color-okf-canvas);
+    touch-action: none;
+  }
+  .okf-graph__failed {
+    border: 1px solid var(--color-okf-line);
+    border-radius: var(--radius-okf-lg);
+    padding: 2rem;
+    color: var(--color-okf-text);
+  }
+  /* The local graph over the whole window. */
+  .okf-graph--full {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-okf-canvas);
+    padding: 1rem;
+  }
+  .okf-graph--full .okf-graph__canvas {
+    flex: 1;
+    min-height: 0;
+  }
+  .okf-graph-swatch {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 999px;
+  }
+  .okf-graph-swatch[data-slot="1"] {
+    background: var(--color-okf-graph-1);
+  }
+  .okf-graph-swatch[data-slot="2"] {
+    background: var(--color-okf-graph-2);
+  }
+  .okf-graph-swatch[data-slot="3"] {
+    background: var(--color-okf-graph-3);
+  }
+  .okf-graph-swatch[data-slot="4"] {
+    background: var(--color-okf-graph-4);
+  }
+  .okf-graph-swatch[data-slot="5"] {
+    background: var(--color-okf-graph-5);
+  }
+  .okf-graph-swatch[data-slot="6"] {
+    background: var(--color-okf-graph-6);
+  }
+  .okf-graph-swatch[data-slot="7"] {
+    background: var(--color-okf-graph-7);
+  }
+  .okf-graph-swatch[data-slot="8"] {
+    background: var(--color-okf-graph-8);
+  }
+  .okf-graph-swatch[data-slot="9"] {
+    background: var(--color-okf-graph-9);
+  }
+  .okf-graph-swatch[data-slot="10"] {
+    background: var(--color-okf-graph-10);
+  }
+  .okf-graph-swatch[data-slot="none"] {
+    background: var(--color-okf-graph-none);
+  }
+  .okf-graph-legend,
+  .okf-graph-list {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: var(--color-okf-ink);
+  }
+  .okf-graph-legend__summary,
+  .okf-graph-list__summary {
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .okf-graph-legend__list {
+    max-width: 28rem;
+    margin-top: 0.75rem;
+  }
+  .okf-graph-legend__item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.2rem 0;
+  }
+  .okf-graph-legend__name {
+    min-width: 0;
+    flex: 1;
+    overflow-wrap: anywhere;
+  }
+  .okf-graph-legend__others {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--color-okf-muted);
+  }
+  .okf-graph-legend__count,
+  .okf-graph-list__count {
+    font-variant-numeric: tabular-nums;
+    color: var(--color-okf-muted);
+  }
+  .okf-graph-list__frame {
+    margin-top: 0.75rem;
+    overflow-x: auto;
+  }
+  .okf-graph-list__table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .okf-graph-list__table th {
+    border-bottom: 1px solid var(--color-okf-line);
+    padding: 0.5rem 1rem 0.5rem 0;
+    text-align: left;
+    font-weight: 600;
+    color: var(--color-okf-muted);
+  }
+  .okf-graph-list__table td {
+    border-bottom: 1px solid var(--color-okf-line);
+    padding: 0.5rem 1rem 0.5rem 0;
+    color: var(--color-okf-muted);
+  }
+  .okf-graph-list__table [data-number] {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-okf-ink);
+  }
+  .okf-graph-list__page {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .okf-graph-list__page a {
+    color: var(--color-okf-ink);
+  }
+  .okf-graph-list__page a:hover {
+    color: var(--color-okf-accent);
+  }
+  .okf-local-graph__body {
+    margin-top: 0.75rem;
+  }
+  .okf-local-graph__text,
+  .okf-local-graph__state {
+    font-size: 0.875rem;
+    color: var(--color-okf-muted);
+  }
+  .okf-local-graph__depth {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--color-okf-ink);
+    cursor: pointer;
+  }
+  .okf-local-graph__depth input {
+    accent-color: var(--color-okf-accent);
+  }
+  .okf-local-graph__drawing {
+    margin-top: 1rem;
+  }
+
+  /* --- The image viewer: a dialog over the whole page ------------------------ */
+
+  .okf-content .okf-image--enlargeable {
+    cursor: zoom-in;
+  }
+  .okf-content .okf-image--enlargeable:focus-visible {
+    outline: 2px solid var(--color-okf-accent);
+    outline-offset: 3px;
+  }
+  dialog.okf-image-viewer {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    background: color-mix(in oklab, var(--color-okf-ink) 94%, transparent);
+    padding: 0;
+    color: var(--color-okf-canvas);
+  }
+  dialog.okf-image-viewer::backdrop {
+    background: transparent;
+  }
+  dialog.okf-image-viewer[open] {
+    animation: okf-image-viewer-in 160ms ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    dialog.okf-image-viewer[open] {
+      animation: none;
+    }
+  }
+  .okf-image-viewer__figure {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    cursor: zoom-out;
+  }
+  .okf-image-viewer__image {
+    max-width: 100%;
+    max-height: 85vh;
+    border-radius: var(--radius-okf);
+    background: var(--color-okf-canvas);
+    object-fit: contain;
+  }
+  .okf-image-viewer__caption {
+    max-width: 42rem;
+    text-align: center;
+    font-family: var(--font-okf-body);
+  }
+  .okf-image-viewer__close {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--color-okf-canvas) 15%, transparent);
+    padding: 0.5rem 1rem;
+    font-family: var(--font-okf-body);
+    font-size: 0.875rem;
+    color: var(--color-okf-canvas);
+    cursor: pointer;
+  }
+}
+
+@keyframes okf-image-viewer-in {
+  from {
+    opacity: 0;
   }
 }

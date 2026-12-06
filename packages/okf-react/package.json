@@ -2,7 +2,7 @@
   "name": "@okfmono/okf-react",
   "version": "0.1.0",
   "private": true,
-  "description": "React components for OKF applications: the Markdown renderer, trust display, contract card, head line, navigation, linked-from, search results, findings and sources, with a shared Tailwind style sheet",
+  "description": "React components for OKF applications: the Markdown renderer, trust display, contract card, head line, navigation, linked-from, search results, findings, sources, the graph of a bundle or a page and the image viewer, with a shared Tailwind style sheet",
   "license": "Apache-2.0",
   "type": "module",
   "exports": {
@@ -10,12 +10,17 @@
     "./fill": "./src/fill.tsx",
     "./findings": "./src/findings.tsx",
     "./front-matter": "./src/front-matter.tsx",
+    "./graph-canvas": "./src/graph-canvas.tsx",
+    "./graph-parts": "./src/graph-parts.tsx",
+    "./graph-view": "./src/graph-view.tsx",
     "./head-line": "./src/head-line.tsx",
     "./i18n": "./src/i18n.ts",
     "./icons": "./src/icons.tsx",
+    "./image-viewer": "./src/image-viewer.tsx",
     "./labels-de": "./src/labels-de.ts",
     "./labels-en": "./src/labels-en.ts",
     "./linked-from": "./src/linked-from.tsx",
+    "./local-graph": "./src/local-graph.tsx",
     "./markdown": "./src/markdown.tsx",
     "./markers": "./src/markers.tsx",
     "./media-view": "./src/media-view.ts",
@@ -32,10 +37,14 @@
     "@okfmono/okf": "*",
     "@okfmono/okf-index": "*",
     "@okfmono/okf-sources": "*",
+    "graphology": "^0.26.0",
+    "graphology-layout-forceatlas2": "^0.10.1",
     "react-markdown": "^10.1.0",
-    "remark-gfm": "^4.0.1"
+    "remark-gfm": "^4.0.1",
+    "sigma": "^4.0.6"
   },
   "peerDependencies": {
-    "tailwindcss": "^4.3.0"
+    "tailwindcss": "^4.3.0",
+    "next": "^16.0.0"
   }
 }
