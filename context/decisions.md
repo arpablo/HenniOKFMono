@@ -76,11 +76,13 @@ On 2026-12-06:
     AS.
 14. **Determinations AN to AS confirmed** (2026-12-06), as they stand below
     under "Determined by Claude, confirmed".
+15. **Determinations Y to AM confirmed** (2026-12-06), as they stand below
+    under "Determined by Claude, confirmed".
 
 ## Determined by Claude, confirmed
 
-Confirmed by the user with decision 10 (A to S) and decision 14 (AN to
-AS); T to X moved up as decisions 8 and 9.
+Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
+and decision 14 (AN to AS); T to X moved up as decisions 8 and 9.
 
 On 2026-12-06:
 
@@ -167,40 +169,6 @@ On 2026-12-06:
   the component. The error of a source stays English (`lang="en"`), as does
   the text of a finding.
 
-- **AN. `examples/` holds five bundles:** the four of the folder
-  `bundles/` of the OKF project at commit 527e81a, each renamed with the
-  prefix `okf-` (`acme_retail` becomes `okf-acme-retail`), without the
-  file `viz.html`, under the Apache License 2.0 (copied as
-  `LICENSE-APACHE-2.0`); and `fina-s1`, the only coffee machine bundle
-  found, under CC BY 4.0. `THIRD-PARTY.md` names origins and changes,
-  `NOTICE` points to it, `library.json` lets the library show them.
-- **AO. "Remove all x- properties"** is read as: every top-level key of
-  the front matter that starts with `x-`, with its value; nothing in the
-  body, so a log line that names `x-acme-not` stays. The actor
-  `henniagent/1.0` in `generated.by` stays, as it is a value, not a key.
-  `tests/examples.test.ts` checks that no such key is left.
-- **AP. Tags come from the front matter,** read only: normalized to
-  lowercase with single spaces, counted per page once. `tag-model` in
-  `@okfmono/okf-index` holds the pure part (types, `normalizeTag`,
-  `cloudStep` with five steps on a logarithmic scale) so that
-  `@okfmono/okf-react` can import it without SQLite; `tags` holds
-  `tagCloud()` and `pagesWithTag()`.
-- **AQ. The components** `TagCloud` and `TaggedPages` in the module
-  `tags` of `@okfmono/okf-react`, labels in the section `tags`; `HeadLine`
-  links the tags of a page when it gets `tagHref`.
-- **AR. The addresses of tags:** the viewer `/tags` and `/tags/<tag>` for
-  its bundle; the library `/tags` over every bundle, with `?bundle=` for
-  one or `?folder=` for a folder and its subfolders, kept on the way to
-  `/tags/<tag>`; a tag on a reading page of the library leads to its
-  pages in that bundle. A tag no page of the scope carries is 404.
-- **AS. The graph of the library** moves from `/bundles/<slug>/graph` to
-  `/graph?bundle=<slug>`, reached from the header with a choice of the
-  bundle (the first by title without one); a graph still never leaves
-  its bundle (decision 8). Both applications have "Graph" and "Tags" in
-  the header.
-
-## Determined by Claude, unconfirmed
-
 - **Y. `apps/bundle-viewer`, package `@okfmono/bundle-viewer`,** Next.js 16
   with the App Router, Tailwind CSS 4 and the typography plugin; port 3380
   for development and start, 3381 for the browser tests.
@@ -261,5 +229,41 @@ On 2026-12-06:
   of the sources or their versions builds one. When the library file
   cannot be read, the last state stays and the page about the library
   says why.
+
+- **AN. `examples/` holds five bundles:** the four of the folder
+  `bundles/` of the OKF project at commit 527e81a, each renamed with the
+  prefix `okf-` (`acme_retail` becomes `okf-acme-retail`), without the
+  file `viz.html`, under the Apache License 2.0 (copied as
+  `LICENSE-APACHE-2.0`); and `fina-s1`, the only coffee machine bundle
+  found, under CC BY 4.0. `THIRD-PARTY.md` names origins and changes,
+  `NOTICE` points to it, `library.json` lets the library show them.
+- **AO. "Remove all x- properties"** is read as: every top-level key of
+  the front matter that starts with `x-`, with its value; nothing in the
+  body, so a log line that names `x-acme-not` stays. The actor
+  `henniagent/1.0` in `generated.by` stays, as it is a value, not a key.
+  `tests/examples.test.ts` checks that no such key is left.
+- **AP. Tags come from the front matter,** read only: normalized to
+  lowercase with single spaces, counted per page once. `tag-model` in
+  `@okfmono/okf-index` holds the pure part (types, `normalizeTag`,
+  `cloudStep` with five steps on a logarithmic scale) so that
+  `@okfmono/okf-react` can import it without SQLite; `tags` holds
+  `tagCloud()` and `pagesWithTag()`.
+- **AQ. The components** `TagCloud` and `TaggedPages` in the module
+  `tags` of `@okfmono/okf-react`, labels in the section `tags`; `HeadLine`
+  links the tags of a page when it gets `tagHref`.
+- **AR. The addresses of tags:** the viewer `/tags` and `/tags/<tag>` for
+  its bundle; the library `/tags` over every bundle, with `?bundle=` for
+  one or `?folder=` for a folder and its subfolders, kept on the way to
+  `/tags/<tag>`; a tag on a reading page of the library leads to its
+  pages in that bundle. A tag no page of the scope carries is 404.
+- **AS. The graph of the library** moves from `/bundles/<slug>/graph` to
+  `/graph?bundle=<slug>`, reached from the header with a choice of the
+  bundle (the first by title without one); a graph still never leaves
+  its bundle (decision 8). Both applications have "Graph" and "Tags" in
+  the header.
+
+## Determined by Claude, unconfirmed
+
+None at present.
 
 The next determination gets the letter AT.

@@ -176,8 +176,6 @@ The full list is in `context/memory.md`.
 
 ## Open points
 
-- The determinations Y to AM of the two applications wait for
-  confirmation (`context/decisions.md`).
 - Both applications are tested with small bundles only, in Chromium only;
   the library not with a Git source in the browser; container images and
   their operation are not described.
