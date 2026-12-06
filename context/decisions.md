@@ -102,6 +102,9 @@ On 2026-12-06:
     named OKF, Standard and Elegant (identifiers `okf`, `standard`,
     `elegant`), and the fonts Inter, Space Grotesk and JetBrains Mono are
     taken along as files.
+20. **Determinations BS to CC confirmed** (2026-12-07): the search field
+    with suggestions and `/api/search`, and the style variants, as they
+    stand below under "Determined by Claude, confirmed".
 
 ## Determined by Claude, confirmed
 
@@ -339,9 +342,6 @@ AT to BG were withdrawn by decision 17.
   signed-in users and admins only, plain text of at most 4000 characters,
   changed by the author, removed by the author or an admin, with
   `refresh()` before the redirect back to the page.
-
-## Determined by Claude, unconfirmed
-
 - **BS. The search field with suggestions stays in the header as a
   field**, as it was here, and gets the behaviour of the field with
   suggestions it is ported from: up to eight titles after 150 ms, the
@@ -391,4 +391,6 @@ AT to BG were withdrawn by decision 17.
   project of their own after all others, one after another, because a
   choice changes every page; they leave OKF chosen.
 
-The next determination gets the letter CD.
+## Determined by Claude, unconfirmed
+
+None at present. The next determination gets the letter CD.

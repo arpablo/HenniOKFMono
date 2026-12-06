@@ -169,6 +169,7 @@ Update after every step.
 - **Both applications:** `/style.js` in the head, the texts of the shell,
   `/settings/styles`, `/settings/styles/customize`, `/api/style`,
   `/api/styles`; the browser tests in the project "styles".
+- **Decision 20:** the user confirmed BS to CC.
 
 ## Open
 
