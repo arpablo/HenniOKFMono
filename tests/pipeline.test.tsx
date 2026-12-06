@@ -9,7 +9,7 @@ import { buildIndex } from "@okfmono/okf-index/build";
 import { clearIndexConfig, configureIndex } from "@okfmono/okf-index/config";
 import { closeIndex, getBundle, pageByRoute, readPageSource } from "@okfmono/okf-index/read";
 import { search } from "@okfmono/okf-index/search";
-import { bundleLinkHref, bundleView, mediaView, pageHref } from "@okfmono/okf-index/view";
+import { bundleView, mediaView, pageHref } from "@okfmono/okf-index/view";
 import { OkfMarkdown } from "@okfmono/okf-react/markdown";
 import { okfEn } from "@okfmono/okf-react/labels-en";
 import { FIXTURES } from "../test-support/helpers";
@@ -72,7 +72,6 @@ describe("from a directory of bundles to a rendered page", () => {
           files: view.files,
           page: (file, fragment) => pageHref(view, file, fragment),
           media: (file) => mediaView(view, file),
-          bundleLink: (b, p, fragment) => bundleLinkHref(b, p, fragment),
           citations: page.citations,
           sourceLabels: {},
           sanctionedLine: null,

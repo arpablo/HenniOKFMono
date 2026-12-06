@@ -8,11 +8,9 @@ import remarkGfm from "remark-gfm";
 import { format } from "./i18n";
 import type { Citation } from "@okfmono/okf/bundle";
 import { type BundleFiles, decideLink, resolve } from "@okfmono/okf/resolve";
-import { markEmbeddedWarnings, warningText } from "@okfmono/okf/warning-block";
 import { isImage } from "@okfmono/okf/media";
 import type { MediaView } from "./media-view";
 import { slugify } from "@okfmono/okf/slug";
-import { WarningBlock, warningFromPre } from "./warning";
 
 /**
  * The body of a page of a bundle as React elements: CommonMark with the extensions of GFM, set with
@@ -21,7 +19,7 @@ import { WarningBlock, warningFromPre } from "./warning";
  * (`@okfmono/okf/resolve`), so the page shows what the sync reported.
  *
  * The page sets its title as `h1`; every heading of the body moves one level
- * down. Headings, paragraphs, list items, tables, images and warnings get
+ * down. Headings, paragraphs, list items, tables and images get
  * element IDs for anchors and for comments.
  *
  * Footnotes keep what `remark-gfm` gives them: the `id` of the reference and
@@ -41,8 +39,6 @@ export type RenderContext = {
   page: (file: string, fragment: string | null) => string | null;
   /** A file the media route serves, or null. */
   media: (file: string) => MediaView | null;
-  /** The address of `okf-bundle:<bundle>/<path>`, or null when the page does not exist. */
-  bundleLink: (bundle: string, path: string, fragment: string | null) => string | null;
   /** The footnotes of the page and the anchor of the source each joins (from the index). */
   citations: Citation[];
   /** The label of each source row by its anchor. */
@@ -97,7 +93,7 @@ export function headingId(text: string): string {
   return slugify(text, 0) || "section";
 }
 
-/** The ID of a paragraph, list item, table, image or warning. */
+/** The ID of a paragraph, list item, table or image. */
 export function placeId(text: string): string {
   const plain = text.replace(/\s+/g, " ").trim();
   return `okf-${createHash("sha1").update(plain).digest("hex").slice(0, 8)}`;
@@ -243,10 +239,6 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
           const href = c.page(d.file, d.fragment);
           return href ? <Link href={href}>{children}</Link> : text_(children, raw, true);
         }
-        case "bundle": {
-          const href = c.bundleLink(d.bundle, d.path, d.fragment);
-          return href ? <Link href={href}>{children}</Link> : text_(children, raw, true);
-        }
         case "media": {
           const m = c.media(d.file);
           return m ? (
@@ -268,23 +260,7 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
         <table id={place(node)}>{children}</table>
       </div>
     ),
-    // A block `warning` becomes a safety message; a faulty one stays code.
     pre: ({ node, children }) => {
-      const w = warningFromPre(node);
-      if (w) {
-        return (
-          <WarningBlock
-            warning={w.warning}
-            embedded={w.embedded}
-            id={withIds ? id(placeId(warningText(w.warning))) : undefined}
-            image={(p) => {
-              const r = resolve(c.file, p, c.files);
-              const m = r.kind === "asset" && isImage(r.file) ? c.media(r.file) : null;
-              return m ? { href: m.href, width: m.width, height: m.height } : null;
-            }}
-          />
-        );
-      }
       const block = (
         <pre role="region" aria-label={c.labels.codeBlock} tabIndex={0}>
           {children}
@@ -325,7 +301,7 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
   };
   return (
     <Markdown
-      remarkPlugins={[remarkGfm, markEmbeddedWarnings, annotate(footnotes)]}
+      remarkPlugins={[remarkGfm, annotate(footnotes)]}
       remarkRehypeOptions={{
         footnoteLabel: c.labels.footnotes,
         footnoteBackLabel: (i, again) =>

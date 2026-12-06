@@ -35,6 +35,6 @@ modules and the rules of the work before it opens a line of code.
 * [Guide](guide/index.md) - Start here, working in the repository, using the packages in an application, adding a package.
 * [Structure](structure/index.md) - The layout of the repository and the dependencies between the packages.
 * [Packages](packages/index.md) - One page per package: purpose, modules, exports, behaviour, tests.
-* [Concepts](concepts/index.md) - OKF as the packages read it, trust and lifecycle, the index and the search, links between bundles.
+* [Concepts](concepts/index.md) - OKF as the packages read it, trust and lifecycle, the index and the search.
 * [Reference](reference/index.md) - The 93 consumer rules of OKF v0.3, the finding codes, the tests.
 * [Changes](log.md) - What changed in this bundle, newest first.

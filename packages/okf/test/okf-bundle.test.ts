@@ -3,7 +3,6 @@ import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { conformance } from "@okfmono/okf/findings";
 import { findBundles, pageIdOf, readBundle, routeOf } from "@okfmono/okf/bundle";
-import { parseWarning } from "@okfmono/okf/warning-block";
 import {
   CASE_SENSITIVE,
   cleanUp,
@@ -14,7 +13,7 @@ import {
 
 /**
  * Reading a bundle: recognition, kinds of files, outline, links, the graph,
- * log and index files, warning blocks. The rule numbers are
+ * log and index files. The rule numbers are
  * those of the page "Consumer rules" of the knowledge bundle (`knowledge/reference/consumer-rules.md`).
  */
 
@@ -332,71 +331,6 @@ describe("footnote citations (§4.2, §5.1)", () => {
       { label: "Rev-Policy", source: null },
     ]);
     expect(b.findings.filter((f) => f.code === "footnote-source")).toHaveLength(2);
-  });
-});
-
-describe("warning blocks", () => {
-  const block = (fields: string, message = "Keep away from children.") =>
-    `\`\`\`warning\n${fields}\n\n${message}\n\`\`\``;
-
-  it("reads the English field names and the German aliases", () => {
-    const en = parseWarning(
-      "level: warning\nsignal: WARNING\ntitle: Small parts\nsign: a.svg\nsymbol: b.svg\nsymbol: c.svg\nstandard: iso_7010\n\nText.\n\n- Step one\n- Step two\n  continued",
-    );
-    expect(en).toMatchObject({
-      ok: true,
-      warning: {
-        level: "warning",
-        signal: "WARNING",
-        title: "Small parts",
-        sign: "a.svg",
-        symbols: ["b.svg", "c.svg"],
-        standard: "iso_7010",
-        message: [
-          { kind: "paragraph", text: "Text." },
-          { kind: "list", items: ["Step one", "Step two continued"] },
-        ],
-      },
-    });
-    const de = parseWarning(
-      "stufe: danger\nsignalwort: GEFAHR\ntitel: Strom\nzeichen: a.svg\nnorm: din_4844-2\n\nNicht berühren.",
-    );
-    expect(de).toMatchObject({
-      ok: true,
-      warning: { level: "danger", signal: "GEFAHR", sign: "a.svg" },
-    });
-    // English and German names of different fields mix.
-    expect(parseWarning("level: caution\nsignalwort: VORSICHT\n\nx").ok).toBe(true);
-  });
-
-  it("is faulty with the same field in both spellings, unknown fields or values, or nothing to say", () => {
-    for (const content of [
-      "level: warning\nstufe: warning\nsignal: W\n\nx",
-      "level: warning\nsignal: W\ncolour: red\n\nx",
-      "level: severe\nsignal: W\n\nx",
-      "level: warning\nsignal: W\nstandard: iso_9999\n\nx",
-      "signal: W\n\nx",
-      "level: warning\nsignal: W",
-      `level: warning\nsignal: ${"W".repeat(41)}\n\nx`,
-    ]) {
-      expect(parseWarning(content).ok, content).toBe(false);
-    }
-  });
-
-  it("gives warning-block for a faulty block and checks the signs as images", () => {
-    const b = read({
-      "index.md": ROOT,
-      "a.md": concept(
-        "A",
-        "",
-        `${block("level: warning\nsignal: WARNING\nsign: images/alert.svg\nsymbol: images/gone.svg")}\n\n${block("level: warning\nstufe: warning\nsignal: W")}\n`,
-      ),
-      "images/alert.svg": "<svg/>",
-    });
-    expect(codes(b).sort()).toEqual(["media-missing", "warning-block"]);
-    expect(b.findings.find((f) => f.code === "warning-block")?.text).toContain(
-      "both spellings",
-    );
   });
 });
 

@@ -23,8 +23,8 @@ import { readHref } from "@okfmono/okf/addresses";
 import { FIXTURES, cleanUp, setIndex, tempDir } from "../../../test-support/helpers";
 
 /**
- * The OKF components: the renderer with links, footnotes, images and warning
- * blocks, the contract card, the badges, banners and panels of trust with a
+ * The OKF components: the renderer with links, footnotes and images,
+ * the contract card, the badges, banners and panels of trust with a
  * fixed clock, from the index of the fixtures.
  */
 
@@ -69,7 +69,6 @@ function context(over: Partial<RenderContext> = {}): RenderContext {
               image: false,
             }
           : null,
-    bundleLink: (bundle, p) => (bundle === "known" && p === "page" ? "/read/known/page" : null),
     citations: [],
     sourceLabels: {},
     sanctionedLine: null,
@@ -192,12 +191,6 @@ describe("the renderer: links through the one resolver", () => {
     expect(out).toContain('title="Not a link: files/data.bin"');
   });
 
-  it("okf-bundle: leads to a page of another bundle, or is broken", () => {
-    const out = html("[a](okf-bundle:known/page) [b](okf-bundle:gone/page)");
-    expect(out).toContain('href="/read/known/page"');
-    expect(out).toContain('title="Not written yet: okf-bundle:gone/page"');
-  });
-
   it("[[wikilinks]] and raw HTML stay no links and no markup", () => {
     const out = html('[[Setup]] <script>alert(1)</script> <a href="x">x</a>');
     expect(out).toContain("[[Setup]]");
@@ -235,75 +228,6 @@ describe("the renderer: images and element ids", () => {
   });
 });
 
-describe("the renderer: warning blocks", () => {
-  const fence = (body: string) => `\`\`\`warning\n${body}\n\`\`\`\n`;
-
-  it("with English field names: signal word panel, signs and message", () => {
-    const out = html(
-      fence(
-        [
-          "level: warning",
-          "signal: WARNING",
-          "title: Risk of choking",
-          "sign: ../images/a.png",
-          "standard: iso_7010",
-          "",
-          "Small parts.",
-          "",
-          "- Keep away from children.",
-        ].join("\n"),
-      ),
-    );
-    expect(out).toContain('class="okf-safety okf-safety--warning okf-safety--iso_7010"');
-    expect(out).toContain('role="note"');
-    expect(out).toContain('<p class="okf-safety__signal-word">WARNING</p>');
-    expect(out).toContain('<p class="okf-safety__title">Risk of choking</p>');
-    expect(out).toContain(
-      '<ul class="okf-safety__measures"><li>Keep away from children.</li></ul>',
-    );
-    expect(out).toContain('class="okf-safety__alert" src="/media/demo/images/a.png?v=1"');
-    expect(out).toMatch(/<div id="okf-[0-9a-f]{8}" class="okf-safety/);
-    expect(out).not.toContain("<pre");
-  });
-
-  it("shows one sign: the hazard sign if there is one, else the safety alert sign", () => {
-    const both = html(
-      fence(
-        "level: warning\nsignal: WARNING\nsign: ../images/a.png\nsymbol: ../images/a.png\n\nHot.",
-      ),
-    );
-    expect(both).toContain('class="okf-safety__sign"');
-    expect(both).not.toContain("okf-safety__alert");
-    // A hazard sign that does not resolve counts as none: the alert sign stands.
-    const missing = html(
-      fence(
-        "level: warning\nsignal: WARNING\nsign: ../images/a.png\nsymbol: ../images/gone.png\n\nHot.",
-      ),
-    );
-    expect(missing).toContain('class="okf-safety__alert"');
-    expect(missing).not.toContain("okf-safety__signs");
-  });
-
-  it("with the German aliases the same; inside a numbered list it is embedded", () => {
-    const out = html(
-      `1. Step\n\n   ${fence("stufe: danger\nsignalwort: GEFAHR\n\nStrom.").replace(/\n(?!$)/g, "\n   ")}`,
-    );
-    expect(out).toContain("okf-safety okf-safety--danger okf-safety--embedded");
-    expect(out).toContain(">GEFAHR</p>");
-  });
-
-  it("a faulty block stays a code block and never disappears", () => {
-    const out = html(fence("level: warning\nsignal: WARNING\nstufe: danger\n\nText."));
-    expect(out).not.toContain("okf-safety");
-    expect(out).toContain('<pre role="region" aria-label="Code block" tabindex="0">');
-    expect(out).toContain("stufe: danger");
-  });
-
-  it("a block with another info string stays code", () => {
-    expect(html("```danger\nlevel: danger\nsignal: X\n\nY\n```\n")).not.toContain("okf-safety");
-  });
-});
-
 const LOOKUP: Lookup = {
   page: (file) =>
     file === "skills/run.md" ? { href: "/read/demo/skills/run", title: "Run it" } : null,
@@ -317,7 +241,6 @@ const LOOKUP: Lookup = {
           image: false,
         }
       : null,
-  bundleLink: () => null,
 };
 
 const CONTRACT: Contract = {
@@ -422,7 +345,6 @@ describe("with the fixtures in the index and a fixed clock", () => {
         return p ? { href: readHref(bundle, p.route), title: p.title } : null;
       },
       media: (file) => mediaView(view, file),
-      bundleLink: () => null,
     };
   };
 

@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-index"
 description: The SQLite index of read bundles; its configuration, its tables, reading it, the full-text search with facets and the views a reading page needs.
 tags: [package, index, sqlite, search, fts5]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T06:20:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T06:40:00Z" }
 ---
 
 # What it is for
@@ -23,7 +23,7 @@ new file.
 | `build` | building the index from bundle locations; slugs that stay unique across sources | `buildIndex()`, `assignSlugs()`, `BundleLocation`, `Counts` |
 | `read` | the open connection and every query: bundles, pages, outline, sequence, trail, edges, media, findings, the source of a page | `openIndex()`, `closeIndex()`, `listBundles()`, `getBundle()`, `listPages()`, `getPage()`, `pageByRoute()`, `pageByFile()`, `readPageSource()`, `conceptFields()`, `outlineTree()`, `sequence()`, `trail()`, `edgesFrom()`, `edgesTo()`, `getMedia()`, `listMedia()`, `listFindings()`, `staleFindings()`, `bundleRoot()` |
 | `search` | the full-text search with facets of type, status, tier and staleness, "Current only", markers, suggestions | `search()`, `suggestions()`, `readFilter()`, `markersOf()`, `replacementOf()`, `ftsQuery()`, `Hit`, `SearchFilter`, `SearchResult`, `Markers` |
-| `view` | what a reading page needs: the files a bundle knows for the resolver, addresses of pages and media, the start page, the table of contents | `bundleView()`, `pageHref()`, `mediaView()`, `bundleLinkHref()`, `startHref()`, `tableOfContents()`, `BundleView`, `TocSectionView` |
+| `view` | what a reading page needs: the files a bundle knows for the resolver, addresses of pages and media, the start page, the table of contents | `bundleView()`, `pageHref()`, `mediaView()`, `startHref()`, `tableOfContents()`, `BundleView`, `TocSectionView` |
 
 # How it behaves
 

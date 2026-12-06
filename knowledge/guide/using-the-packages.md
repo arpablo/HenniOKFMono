@@ -3,7 +3,7 @@ type: Guide
 title: Using the packages
 description: The way of an application from a directory of bundles to a searched and rendered page, step by step, with the code of the test that runs this way.
 tags: [usage, example, index, rendering]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T06:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T06:40:00Z" }
 ---
 
 # The way in five steps
@@ -66,7 +66,6 @@ const html = renderToStaticMarkup(
       files: view.files,
       page: (file, fragment) => pageHref(view, file, fragment),
       media: (file) => mediaView(view, file),
-      bundleLink: (b, p, fragment) => bundleLinkHref(b, p, fragment),
       citations: page.citations,
       sourceLabels: {},
       sanctionedLine: null,
@@ -87,6 +86,6 @@ The packages stop where an application begins. An application decides:
   of `mediaType()` of `@okfmono/okf/media`;
 - the language of the UI: it passes `okfEn` or `okfDe` (or its own
   dictionary that contains their sections) as `t` to the components;
-- the look: the components set class names (`okf-*`, `okf-safety*`) and
+- the look: the components set class names (`okf-*`) and
   bring no style sheet;
 - who may do what: the packages know no accounts or roles.

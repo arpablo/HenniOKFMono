@@ -3,7 +3,7 @@ type: Concept
 title: The index and the search
 description: The tables of the SQLite index, how it is built and swapped, the full-text search with its weights and facets, and "Current only".
 tags: [index, sqlite, search, fts5, facets]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T06:20:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T06:40:00Z" }
 ---
 
 # The index
@@ -22,7 +22,6 @@ bundle when needed. The tables (`SCHEMA` in `schema.ts`):
 | `page_link` | every link between two pages of a bundle, once per pair |
 | `node` | the outline, in order |
 | `media` | the served files with type, size, width, height and version |
-| `bundle_link` | links `okf-bundle:` to other bundles, resolved once all bundles are known |
 | `finding` | the findings |
 | `search` | the FTS5 table: one document per page |
 

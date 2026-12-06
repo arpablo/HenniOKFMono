@@ -3,7 +3,7 @@ type: Reference
 title: Finding codes
 description: Every finding code of the reading core with its severity, the rule of OKF it concerns, whether it decides conformance, and its English label.
 tags: [okf, findings, conformance]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T06:20:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T06:40:00Z" }
 ---
 
 # What a finding is
@@ -23,8 +23,7 @@ it has no finding whose code is marked "decides conformance"
 application could read, not the format.
 
 "application" in the column "Rule" means the code belongs to the
-application, not to OKF: the warning block is an agreement of these
-packages, and the source codes (`sources-file`, `source-fetch`,
+application, not to OKF: the source codes (`sources-file`, `source-fetch`,
 `source-empty`) are meant for an application that fetches bundles from Git;
 the packages of this repository define them but do not emit them.
 
@@ -70,7 +69,6 @@ the packages of this repository define them but do not emit them.
 | `computation-blocks` | warning | §10.3 |  | Several computation blocks |
 | `attester-missing` | info | §10.2 |  | Computation without attester |
 | `stale` | info | §5.5 |  | Due for review |
-| `warning-block` | warning | application |  | Warning not readable |
 | `bundle-size` | error | application |  | Bundle too large |
 | `bundle-duplicate` | warning | application |  | Bundle twice |
 | `sources-file` | error | application |  | List of sources faulty |

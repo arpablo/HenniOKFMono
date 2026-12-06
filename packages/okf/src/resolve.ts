@@ -2,7 +2,7 @@ import path from "node:path";
 import { mediaType } from "./media";
 
 /**
- * The one resolver for links, images, warning-block signs and path fields
+ * The one resolver for links, images and path fields
  * (OKF §6, §6.2, §11.2):
  *
  * 1. A value with a URI scheme is an absolute URL; a value starting with `//`
@@ -34,18 +34,13 @@ export const INDEX_FILE = "index.md";
 export const LOG_FILE = "log.md";
 
 /** The schemes a link may lead to; every other scheme is rendered as text (`link-scheme`). */
-export const LINK_SCHEMES: readonly string[] = ["http", "https", "mailto", "okf-bundle"];
-
-/** The scheme of links between bundles of the instance. */
-export const BUNDLE_SCHEME = "okf-bundle";
+export const LINK_SCHEMES: readonly string[] = ["http", "https", "mailto"];
 
 const SCHEME = /^([A-Za-z][A-Za-z0-9+.-]*):/;
 
 export type Resolved =
   /** An absolute URL; `scheme` is lowercase, null for `//host`. */
   | { kind: "url"; url: string; scheme: string | null }
-  /** `okf-bundle:<bundle>/<path>#<fragment>`, a page of another bundle of the instance. */
-  | { kind: "bundle-link"; bundle: string; path: string; fragment: string | null; url: string }
   /** Only a fragment, `#anchor`, on the same page. */
   | { kind: "anchor"; fragment: string }
   /** A Markdown file of the bundle; a directory resolves to its `index.md`. */
@@ -72,24 +67,6 @@ export function dirOf(file: string): string {
 /** Whether a path has a segment that starts with a dot. */
 export function isHiddenPath(p: string): boolean {
   return p.split("/").some((s) => s.startsWith(".") && s !== "." && s !== "..");
-}
-
-const BUNDLE_LINK = /^okf-bundle:([a-z0-9]+(?:-[a-z0-9]+)*)(?:\/([^#]*))?(?:#(.*))?$/i;
-
-/** Parses `okf-bundle:<bundle>/<path>#<anchor>`, or null if the value has another form. */
-export function parseBundleLink(
-  value: string,
-): { bundle: string; path: string; fragment: string | null } | null {
-  const m = BUNDLE_LINK.exec(value.trim());
-  if (!m) return null;
-  let p: string;
-  try {
-    p = decodeURIComponent((m[2] ?? "").replace(/\/+$/, ""));
-  } catch {
-    return null;
-  }
-  if (p.split("/").some((s) => s === ".." || s.startsWith("."))) return null;
-  return { bundle: m[1].toLowerCase(), path: p, fragment: m[3] || null };
 }
 
 /** Looks up a normalized in-bundle path. */
@@ -131,12 +108,7 @@ export function resolve(
   if (v.startsWith("//")) return { kind: "url", url: v, scheme: null };
   const scheme = SCHEME.exec(v);
   if (scheme) {
-    const s = scheme[1].toLowerCase();
-    if (s === BUNDLE_SCHEME) {
-      const link = parseBundleLink(v);
-      if (link) return { kind: "bundle-link", ...link, url: v };
-    }
-    return { kind: "url", url: v, scheme: s };
+    return { kind: "url", url: v, scheme: scheme[1].toLowerCase() };
   }
   const hash = v.indexOf("#");
   const fragment = hash === -1 ? null : v.slice(hash + 1) || null;
@@ -208,8 +180,6 @@ export type PathField = {
   mediaType?: string | null;
   /** Whether it resolved only by the fallback of §12.1. */
   fallback?: boolean;
-  /** For a `okf-bundle:` URL: the bundle and path it names. */
-  bundleLink?: { bundle: string; path: string; fragment: string | null };
 };
 
 /** Turns a resolution into the stored shape of a path field. */
@@ -221,14 +191,6 @@ export function toPathField(
   switch (r.kind) {
     case "url":
       return { raw, state: "url", url: r.url, scheme: r.scheme };
-    case "bundle-link":
-      return {
-        raw,
-        state: "url",
-        url: r.url,
-        scheme: BUNDLE_SCHEME,
-        bundleLink: { bundle: r.bundle, path: r.path, fragment: r.fragment },
-      };
     case "page":
       return {
         raw,
@@ -266,8 +228,6 @@ export type LinkDecision =
   | { render: "external"; href: string }
   /** A page of this bundle; the renderer builds the address from the index. */
   | { render: "page"; file: string; fragment: string | null }
-  /** A page of another bundle (`okf-bundle:`). */
-  | { render: "bundle"; bundle: string; path: string; fragment: string | null }
   /** An anchor on the same page. */
   | { render: "anchor"; fragment: string }
   /** A file of the bundle the media route serves. */
@@ -286,8 +246,6 @@ export function decideLink(r: Resolved, raw: string): LinkDecision {
       return r.scheme && ["http", "https", "mailto"].includes(r.scheme)
         ? { render: "external", href: r.url }
         : { render: "text", reason: "scheme", target: raw };
-    case "bundle-link":
-      return { render: "bundle", bundle: r.bundle, path: r.path, fragment: r.fragment };
     case "anchor":
       return { render: "anchor", fragment: r.fragment };
     case "page":

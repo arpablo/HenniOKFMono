@@ -66,7 +66,6 @@ export const FINDING_CODES = {
   "computation-blocks": { severity: "warning", rule: "§10.3" },
   "attester-missing": { severity: "info", rule: "§10.2" },
   stale: { severity: "info", rule: "§5.5" },
-  "warning-block": { severity: "warning", rule: "application" },
   "bundle-size": { severity: "error", rule: "application" },
   "bundle-duplicate": { severity: "warning", rule: "application" },
   "sources-file": { severity: "error", rule: "application" },

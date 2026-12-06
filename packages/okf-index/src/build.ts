@@ -8,13 +8,7 @@ import {
   countBySeverity,
   severityOf,
 } from "@okfmono/okf/findings";
-import {
-  type ReadBundle,
-  linkCandidates,
-  linkRoute,
-  pageIdOf,
-  readBundle,
-} from "@okfmono/okf/bundle";
+import { type ReadBundle, pageIdOf, readBundle } from "@okfmono/okf/bundle";
 import { slugify } from "@okfmono/okf/slug";
 import { SCHEMA, SCHEMA_VERSION, SEARCH_SEPARATOR } from "./schema";
 
@@ -118,57 +112,6 @@ export function buildIndex(
     read.push({ loc, bundle: readBundle(loc.root, loc.directory) });
   }
 
-  // okf-bundle: links between bundles; the target is known only now.
-  const routesBySlug = new Map<string, Map<string, string>>();
-  for (const { loc, bundle } of read) {
-    routesBySlug.set(
-      slugs.get(loc.directory)!,
-      new Map(bundle.pages.map((p) => [p.route, p.pageId])),
-    );
-  }
-  const links: Array<{
-    bundle: string;
-    pageId: string;
-    target: string;
-    targetPage: string;
-    route: string;
-    resolved: boolean;
-  }> = [];
-  for (const { loc, bundle } of read) {
-    const slug = slugs.get(loc.directory)!;
-    for (const l of bundle.bundleLinks) {
-      const route = linkRoute(l.path);
-      const target = routesBySlug.get(l.bundle)?.get(route);
-      if (!target) {
-        for (const candidate of linkCandidates(l.path)) {
-          links.push({
-            bundle: slug,
-            pageId: pageIdOf(l.file),
-            target: l.bundle,
-            targetPage: candidate,
-            route,
-            resolved: false,
-          });
-        }
-        bundle.findings.push({
-          code: "link-broken",
-          file: l.file,
-          line: l.line,
-          text: `The link ${l.raw} leads to no page of a bundle of the instance.`,
-        });
-      } else {
-        links.push({
-          bundle: slug,
-          pageId: pageIdOf(l.file),
-          target: l.bundle,
-          targetPage: target,
-          route,
-          resolved: true,
-        });
-      }
-    }
-  }
-
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.rmSync(target, { force: true });
   const db = new Database(target);
@@ -208,11 +151,6 @@ export function buildIndex(
     );
     const insertSearch = db.prepare(
       `INSERT INTO search (bundle, page_id, title, location, tags, text)
-       VALUES (?, ?, ?, ?, ?, ?)`,
-    );
-    const insertLink = db.prepare(
-      `INSERT OR IGNORE INTO bundle_link (bundle, page_id, target_bundle, target_page,
-         target_route, resolved)
        VALUES (?, ?, ?, ?, ?, ?)`,
     );
     const insertFinding = db.prepare(
@@ -356,9 +294,6 @@ export function buildIndex(
         counts.concepts += concepts;
         counts.media += b.media.length;
       });
-      for (const l of links) {
-        insertLink.run(l.bundle, l.pageId, l.target, l.targetPage, l.route, l.resolved ? 1 : 0);
-      }
       for (const f of findings) {
         insertFinding.run(f.bundle, f.scope, f.file, f.line, f.code, f.severity, f.text);
       }

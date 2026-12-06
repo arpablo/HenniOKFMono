@@ -62,22 +62,6 @@ export function routeOf(file: string): string {
   return file.replace(/\.md$/i, "");
 }
 
-/**
- * The route a link `okf-bundle:<bundle>/<path>` names: a path with `.md` is a
- * file and becomes its route (a folder for its `index.md`), a path without
- * is a route already. The sync and the renderer use the same rule.
- */
-export function linkRoute(linkPath: string): string {
-  return /\.md$/i.test(linkPath) ? routeOf(linkPath.replace(/\.md$/i, ".md")) : linkPath;
-}
-
-/** The files a link may name when its target is gone: the pageIds a removed page can have had. */
-export function linkCandidates(linkPath: string): string[] {
-  if (/\.md$/i.test(linkPath)) return [pageIdOf(linkPath)];
-  if (linkPath === "") return [pageIdOf(INDEX_FILE)];
-  return [pageIdOf(`${linkPath}.md`), pageIdOf(`${linkPath}/${INDEX_FILE}`)];
-}
-
 function kindOf(file: string): "index" | "log" | null {
   const base = path.posix.basename(file);
   if (base === INDEX_FILE) return "index";
@@ -193,15 +177,6 @@ export type MediaEntry = {
 
 export type Edge = { from: string; to: string; kind: string };
 
-/** A link `okf-bundle:<bundle>/<path>`; whether its target exists is known only with all bundles. */
-export type BundleLink = {
-  file: string;
-  line: number | null;
-  raw: string;
-  bundle: string;
-  path: string;
-};
-
 export type ReadBundle = {
   /** The name of the bundle in its source, used for findings until the slug is known. */
   directory: string;
@@ -217,7 +192,6 @@ export type ReadBundle = {
    * pair.
    */
   pageLinks: { from: string; to: string }[];
-  bundleLinks: BundleLink[];
   /** The first image of the root `index.md` that is a served image of the bundle. */
   cover: string | null;
   /** Whether at least one concept has `generated` or `verified`. */
@@ -535,7 +509,6 @@ export function readBundle(bundleRoot: string, directory: string): ReadBundle {
     pageLinkKeys.add(key);
     pageLinks.push({ from: pageIdOf(from), to: pageIdOf(to) });
   };
-  const bundleLinks: BundleLink[] = [];
   const linksByFile = new Map<string, string[]>();
   let cover: string | null = null;
 
@@ -552,9 +525,6 @@ export function readBundle(bundleRoot: string, directory: string): ReadBundle {
             line,
           );
         }
-        return null;
-      case "bundle-link":
-        report("link-scheme", file, `${what} ${value} is no file of this bundle.`, line);
         return null;
       case "asset":
         if (!isImage(r.file)) {
@@ -594,14 +564,6 @@ export function readBundle(bundleRoot: string, directory: string): ReadBundle {
       if (d.render === "page") {
         addPageLink(p.file, d.file);
         if (fromConcept && isConcept(d.file)) addEdge(p.file, d.file, "link");
-      } else if (d.render === "bundle") {
-        bundleLinks.push({
-          file: p.file,
-          line: link.line,
-          raw: link.value,
-          bundle: d.bundle,
-          path: d.path,
-        });
       } else if (d.render === "text") {
         const at = link.line;
         if (d.reason === "scheme") {
@@ -640,21 +602,6 @@ export function readBundle(bundleRoot: string, directory: string): ReadBundle {
     for (const image of p.facts.images) {
       const target = checkImage(p.file, image.value, image.line, "The image");
       if (target && p.file === INDEX_FILE && !cover && mediaType(target)) cover = target;
-    }
-    for (const w of p.facts.warnings) {
-      if (!w.result.ok) {
-        report(
-          "warning-block",
-          p.file,
-          `A block warning is not readable: ${w.result.reason}`,
-          w.line,
-        );
-        continue;
-      }
-      const images = w.result.warning.sign
-        ? [w.result.warning.sign, ...w.result.warning.symbols]
-        : w.result.warning.symbols;
-      for (const src of images) checkImage(p.file, src, w.line, "A sign of a warning");
     }
   }
 
@@ -697,7 +644,6 @@ export function readBundle(bundleRoot: string, directory: string): ReadBundle {
     outline,
     edges,
     pageLinks,
-    bundleLinks,
     cover,
     usesTrust: pages.some(
       (p) =>

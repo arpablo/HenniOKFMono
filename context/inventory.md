@@ -12,7 +12,7 @@ State: 2026-12-06.
 | --- | --- | --- |
 | `actor.ts` | the actor convention | `ActorForm`, `Actor`, `parseActor` |
 | `addresses.ts` | the default addresses of a reading application | `bundleHref`, `readHref`, `mediaHref`, `decodeSegments` |
-| `bundle.ts` | reading a bundle, finding bundles, addresses of pages | `BUNDLE_LIMITS`, `PageKind`, `pageIdOf`, `fingerprintOf`, `routeOf`, `linkRoute`, `linkCandidates`, `realFile`, `FileList`, `listFiles`, `Citation`, `BundlePage`, `MediaEntry`, `Edge`, `BundleLink`, `ReadBundle`, `readBundle`, `findBundles` |
+| `bundle.ts` | reading a bundle, finding bundles, addresses of pages | `BUNDLE_LIMITS`, `PageKind`, `pageIdOf`, `fingerprintOf`, `routeOf`, `realFile`, `FileList`, `listFiles`, `Citation`, `BundlePage`, `MediaEntry`, `Edge`, `ReadBundle`, `readBundle`, `findBundles` |
 | `findings.ts` | finding codes with severity and rule; conformance | `SEVERITIES`, `Severity`, `FINDING_CODES`, `FindingCode`, `isFindingCode`, `severityOf`, `CONFORMANCE_CODES`, `Finding`, `LocalFinding`, `countBySeverity`, `conformance`, `compareFindings` |
 | `front-matter.ts` | strict split, YAML 1.2 core schema, limits | `FRONT_MATTER_LIMITS`, `Split`, `splitFrontMatter`, `FrontMatter`, `parseFrontMatter` |
 | `image-size.ts` | width and height from the header of PNG, GIF, JPEG, WebP, SVG | `Size`, `imageSize` |
@@ -20,11 +20,10 @@ State: 2026-12-06.
 | `media.ts` | the types of served files | `MEDIA_TYPES`, `TEXT_NAMES`, `IMAGE_EXTENSIONS`, `extension`, `mediaType`, `isImage`, `isText` |
 | `metadata.ts` | the metadata model of concepts and bundles | `STANDARD_KEYS`, `LEGACY_KEY`, `ROOT_KEYS`, `STATUS_VALUES`, `EffectiveStatus`, `ATTESTED_COMPUTATION`, `UsageWindow`, `SourceEntry`, `Generated`, `VerifiedEvent`, `Parameter`, `Contract`, `ConceptMetadata`, `NormalizeContext`, `isAbsent`, `readString`, `normalizeTag`, `normalizeConcept`, `KNOWN_VERSIONS`, `LEGACY_VERSIONS`, `License`, `BundleMetadata`, `isSpdx`, `readVersion`, `normalizeBundle` |
 | `outline.ts` | the outline | `OutlineNode`, `buildOutline` |
-| `resolve.ts` | the one resolver | `BundleFiles`, `INDEX_FILE`, `LOG_FILE`, `LINK_SCHEMES`, `BUNDLE_SCHEME`, `Resolved`, `dirOf`, `isHiddenPath`, `parseBundleLink`, `resolve`, `PathField`, `toPathField`, `LinkDecision`, `decideLink` |
+| `resolve.ts` | the one resolver | `BundleFiles`, `INDEX_FILE`, `LOG_FILE`, `LINK_SCHEMES`, `Resolved`, `dirOf`, `isHiddenPath`, `resolve`, `PathField`, `toPathField`, `LinkDecision`, `decideLink` |
 | `slug.ts` | the slug rule | `SLUG`, `SLUG_LENGTH`, `slugify`, `isSlug` |
 | `timestamp.ts` | RFC 3339 timestamps | `Timestamp`, `rawText`, `parseTimestamp` |
 | `trust.ts` | trust, staleness, lifecycle, attestability, replacements; computed at read time | `TRUST_TIERS`, `TrustTier`, `TrustInput`, `HistoryEntry`, `Trust`, `computeTrust`, `showsTierBadge`, `Staleness`, `computeStaleness`, `isFresh`, `Lifecycle`, `computeLifecycle`, `Attestability`, `computeAttestability`, `REPLACEMENT_STEPS`, `followReplacement`, `pageTrust` |
-| `warning-block.ts` | the warning block | `WARNING_INFO`, `WARNING_LEVELS`, `WarningLevel`, `WARNING_STANDARDS`, `WarningStandard`, `WARNING_LIMITS`, `WARNING_FIELDS`, `WarningPart`, `Warning`, `WarningResult`, `parseWarning`, `warningText`, `warningImages`, `markEmbeddedWarnings` |
 | `yaml-text.ts` | front matter as text: setting keys, appending a verified event | `Segment`, `topLevelSegments`, `AppendedEvent`, `verifiedList`, `sameValue`, `AppendFailed`, `appendVerified`, `KeyValue`, `setKeys` |
 
 ## `@okfmono/okf-index`
@@ -36,7 +35,7 @@ State: 2026-12-06.
 | `read.ts` | the connection and every query | `closeIndex`, `openIndex`, `indexCommit`, `BundleRow`, `listBundles`, `getBundle`, `bundleRoot`, `PageRow`, `pageRow`, `conceptFields`, `listPages`, `getPage`, `pageByRoute`, `pageByFile`, `PageSource`, `readPageSource`, `NodeRow`, `outline`, `TreeNode`, `outlineTree`, `sequence`, `trail`, `EdgeRow`, `edgesFrom`, `edgesTo`, `MediaRow`, `getMedia`, `listMedia`, `listFindings`, `staleFindings` |
 | `schema.ts` | the tables and the FTS5 table | `SCHEMA_VERSION`, `SCHEMA`, `SEARCH_SEPARATOR` |
 | `search.ts` | the full-text search with facets | `Segment`, `MIN_LENGTH`, `MAX_LENGTH`, `PAGE_SIZE`, `API_LIMIT`, `SUGGESTIONS`, `OPEN`, `CLOSE`, `STATUS_VALUES`, `STALE_VALUES`, `StaleValue`, `ftsQuery`, `segments`, `Markers`, `NO_MARKERS`, `PageFacts`, `pageFacts`, `markersOf`, `replacementOf`, `SearchFilter`, `hasFacet`, `Hit`, `FacetCount`, `SearchResult`, `search`, `locationOf`, `Suggestion`, `suggestions`, `readFilter` |
-| `view.ts` | what a reading page needs: files, addresses, start page, table of contents | `TocEntryView`, `TocGroupView`, `TocSectionView`, `MediaView`, `BundleView`, `bundleView`, `pageHref`, `mediaView`, `bundleLinkHref`, `startHref`, `tableOfContents` |
+| `view.ts` | what a reading page needs: files, addresses, start page, table of contents | `TocEntryView`, `TocGroupView`, `TocSectionView`, `MediaView`, `BundleView`, `bundleView`, `pageHref`, `mediaView`, `startHref`, `tableOfContents` |
 
 ## `@okfmono/okf-react`
 
@@ -57,7 +56,6 @@ State: 2026-12-06.
 | `tier-badge.tsx` | the badge of a tier (client) | `TierIcon`, `TierBadge` |
 | `time.tsx` | an instant in UTC | `formatInstant`, `Instant` |
 | `trust.tsx` | badges, banners, notices, sources and provenance panels | `PROVENANCE_ID`, `SOURCES_ID`, `ActorView`, `Badges`, `DeprecatedBanner`, `StaleNotice`, `SourceCredibility`, `SourcesPanel`, `ProvenancePanel` |
-| `warning.tsx` | a warning block | `WarningImage`, `warningFromPre`, `WarningBlock` |
 
 ## Tests
 
@@ -68,7 +66,7 @@ State: 2026-12-06.
 | `packages/okf-react/test/labels.test.ts` | the labels |
 | `packages/okf-react/test/reading.test.tsx` | the components |
 | `packages/okf/test/findings.test.ts` | codes, severities, conformance |
-| `packages/okf/test/okf-bundle.test.ts` | reading a bundle, the outline, warning blocks |
+| `packages/okf/test/okf-bundle.test.ts` | reading a bundle, the outline |
 | `packages/okf/test/okf-examples.test.ts` | the fixtures and, with `OKF_TEST_BUNDLES`, the upstream bundles |
 | `packages/okf/test/okf-metadata.test.ts` | the metadata model |
 | `packages/okf/test/okf-resolve.test.ts` | the resolver |

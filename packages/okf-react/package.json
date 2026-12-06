@@ -2,7 +2,7 @@
   "name": "@okfmono/okf-react",
   "version": "0.1.0",
   "private": true,
-  "description": "React components that render OKF pages: the Markdown renderer, warning blocks, trust display, contract card, head line",
+  "description": "React components that render OKF pages: the Markdown renderer, trust display, contract card, head line",
   "license": "Apache-2.0",
   "type": "module",
   "exports": {
@@ -20,8 +20,7 @@
     "./path-field": "./src/path-field.tsx",
     "./tier-badge": "./src/tier-badge.tsx",
     "./time": "./src/time.tsx",
-    "./trust": "./src/trust.tsx",
-    "./warning": "./src/warning.tsx"
+    "./trust": "./src/trust.tsx"
   },
   "dependencies": {
     "@okfmono/okf": "*",

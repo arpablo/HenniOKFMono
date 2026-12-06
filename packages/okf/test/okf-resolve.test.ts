@@ -38,16 +38,10 @@ describe("resolution (§6)", () => {
       ["data:text/html,x", "text"],
       ["ftp://example.org/x", "text"],
       ["bigquery://project/x", "text"],
+      ["okf-bundle:other-bundle/setup/mounting", "text"],
     ] as const) {
       expect(decideLink(resolve("index.md", value, files()), value).render, value).toBe(render);
     }
-    const h = resolve("index.md", "okf-bundle:other-bundle/setup/mounting#step-2", files());
-    expect(h).toMatchObject({
-      kind: "bundle-link",
-      bundle: "other-bundle",
-      path: "setup/mounting",
-      fragment: "step-2",
-    });
   });
 
   it("rule 49: a leading / resolves from the bundle root", () => {

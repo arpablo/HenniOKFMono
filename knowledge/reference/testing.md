@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T06:20:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T06:40:00Z" }
 ---
 
 # Running tests
@@ -26,7 +26,7 @@ resolves from the bundle root") refers to
 | `packages/okf/test/okf-syntax.test.ts` | front matter, timestamps, actors (rules 11 to 16, 29, 30, 62, 63) |
 | `packages/okf/test/okf-resolve.test.ts` | the resolver (rules 9, 48 to 54, 57 to 59) |
 | `packages/okf/test/okf-metadata.test.ts` | the metadata model |
-| `packages/okf/test/okf-bundle.test.ts` | reading a bundle, kinds, titles, addresses, edges, the outline, warning blocks |
+| `packages/okf/test/okf-bundle.test.ts` | reading a bundle, kinds, titles, addresses, edges, the outline |
 | `packages/okf/test/okf-examples.test.ts` | the fixtures; the upstream example bundles when `OKF_TEST_BUNDLES` names their directory |
 | `packages/okf/test/findings.test.ts` | codes, severities, conformance |
 | `packages/okf-index/test/okf-trust.test.ts` | tiers, staleness, replacements, the worked example of the standard with a fixed clock |

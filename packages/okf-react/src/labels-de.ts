@@ -200,7 +200,6 @@ export const okfDe: OkfLabels = {
       "computation-blocks": "Mehrere Berechnungsblöcke",
       "attester-missing": "Berechnung ohne Prüfer",
       stale: "Zur Überprüfung fällig",
-      "warning-block": "Warnhinweis nicht lesbar",
       "bundle-size": "Bundle zu groß",
       "bundle-duplicate": "Bundle doppelt",
       "sources-file": "Liste der Quellen fehlerhaft",

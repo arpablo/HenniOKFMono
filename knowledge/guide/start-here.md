@@ -3,7 +3,7 @@ type: Guide
 title: Start here
 description: The repository in one page, the three packages in one line each, the rules that matter most, and how to read this bundle as a person or a language model.
 tags: [overview, onboarding, agents]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T06:20:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T06:40:00Z" }
 ---
 
 # What this repository is
@@ -16,9 +16,9 @@ compiles them along with its own code.
 
 | Package | In one line |
 | --- | --- |
-| [`@okfmono/okf`](../packages/okf.md) | reads a bundle: front matter, timestamps, actors, the resolver, the metadata model, trust, warning blocks, the outline, findings |
+| [`@okfmono/okf`](../packages/okf.md) | reads a bundle: front matter, timestamps, actors, the resolver, the metadata model, trust, the outline, findings |
 | [`@okfmono/okf-index`](../packages/okf-index.md) | builds a SQLite index from read bundles, reads it, searches it with facets of trust and lifecycle |
-| [`@okfmono/okf-react`](../packages/okf-react.md) | renders pages in React: Markdown, warning blocks, trust display, contract card, head line, with labels in English and German |
+| [`@okfmono/okf-react`](../packages/okf-react.md) | renders pages in React: Markdown, trust display, contract card, head line, with labels in English and German |
 
 # The rules that matter most
 

@@ -10,7 +10,7 @@
  * shown (`@okfmono/okf/trust`).
  */
 
-export const SCHEMA_VERSION = 7;
+export const SCHEMA_VERSION = 8;
 
 export const SCHEMA = `
   CREATE TABLE meta (
@@ -138,21 +138,6 @@ export const SCHEMA = `
     version TEXT NOT NULL,
     PRIMARY KEY (bundle, path)
   );
-
-  -- The links okf-bundle:<bundle>/<path>.
-  -- target_route is the route the link names; for a link whose page is gone
-  -- (resolved 0) target_page holds each pageId the page can have had, so that
-  -- a removed page of a source still makes the linking page affected.
-  CREATE TABLE bundle_link (
-    bundle TEXT NOT NULL,
-    page_id TEXT NOT NULL,
-    target_bundle TEXT NOT NULL,
-    target_page TEXT NOT NULL,
-    target_route TEXT NOT NULL,
-    resolved INTEGER NOT NULL,
-    PRIMARY KEY (bundle, page_id, target_bundle, target_page)
-  );
-  CREATE INDEX bundle_link_target ON bundle_link (target_bundle, target_page);
 
   -- bundle is NULL for a finding about a source or sources.json; scope then
   -- names it.

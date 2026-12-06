@@ -11,7 +11,6 @@ export type Lookup = {
   /** A page of the bundle by its file: address and title. */
   page: (file: string) => { href: string; title: string } | null;
   media: (file: string) => MediaView | null;
-  bundleLink: (bundle: string, path: string, fragment: string | null) => string | null;
 };
 
 /**
@@ -63,23 +62,6 @@ export function PathFieldView({
       );
     }
     case "url": {
-      if (f.bundleLink) {
-        const href = lookup.bundleLink(
-          f.bundleLink.bundle,
-          f.bundleLink.path,
-          f.bundleLink.fragment,
-        );
-        return href ? (
-          <Link href={href} className="okf-path-field okf-path-field--page">
-            {label ?? f.raw}
-          </Link>
-        ) : (
-          <span className="okf-path-field">
-            {code(f.raw)}
-            {state(t.reading.path.unresolved)}
-          </span>
-        );
-      }
       if (f.url && (f.scheme === "http" || f.scheme === "https")) {
         return (
           <a

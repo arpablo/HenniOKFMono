@@ -2,7 +2,7 @@
   "name": "@okfmono/okf",
   "version": "0.1.0",
   "private": true,
-  "description": "The OKF reading core: front matter, timestamps, actors, the resolver, the metadata model, trust, warning blocks, the outline and the bundle reader",
+  "description": "The OKF reading core: front matter, timestamps, actors, the resolver, the metadata model, trust, the outline and the bundle reader",
   "license": "Apache-2.0",
   "type": "module",
   "exports": {

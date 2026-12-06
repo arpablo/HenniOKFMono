@@ -3,6 +3,18 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-06: no extensions of the format
+
+- The warning block (`warning-block.ts`, `warning.tsx`, the finding
+  `warning-block`) and the link scheme `okf-bundle:` (the resolution
+  `bundle-link`, `bundleLinks` of a read bundle, the table `bundle_link`,
+  `bundleLinkHref()`, `bundleLink` of `RenderContext` and `Lookup`) are
+  removed (decision 5). A replacement in `superseded_by` is followed only
+  within the bundle. The schema version of the index is 8. Determination F
+  is void; the page "Links between bundles" of `knowledge/` is deleted.
+- **Tests:** 12 test files, 136 tests pass, 6 skip without
+  `OKF_TEST_BUNDLES`.
+
 ## 2026-12-06: the knowledge base is removed
 
 - The package `@okfmono/okf-knowledge-base` (import, rewriting of links,

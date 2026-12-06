@@ -23,6 +23,11 @@ On 2026-12-06:
 4. **No knowledge base for now.** The package `@okfmono/okf-knowledge-base`
    is removed; a knowledge base starts anew when it is needed. Nothing of
    it is kept in the other packages.
+5. **No extensions of the format.** The packages read OKF as the standard
+   defines it and add nothing to it: the warning block (a fenced block
+   `warning` rendered as a safety notice, with the finding `warning-block`)
+   and the link scheme `okf-bundle:` between bundles are removed. A link
+   with `okf-bundle:` is a link with another scheme (`link-scheme`).
 
 ## Determined by Claude, unconfirmed
 
@@ -54,9 +59,8 @@ On 2026-12-06:
   sections `reading`, `trust`, `markers`, `contract` and `findings` in
   English (`okfEn`) and German (`okfDe`). An application spreads them into
   its own dictionary.
-- **F. The scheme `okf-bundle:`** for links from one bundle to a page of
-  another (`BUNDLE_SCHEME`). Bundles that use another scheme for such
-  links need it changed.
+- **F. Void since decision 5.** The scheme `okf-bundle:` for links from
+  one bundle to a page of another.
 - **G. Void since decision 4.** The keys `x-henni-id`, `x-henni-origin`, `x-henni-lang`** of the
   knowledge base bundle stay as they are, so that existing knowledge base
   bundles are read and imported again unchanged.

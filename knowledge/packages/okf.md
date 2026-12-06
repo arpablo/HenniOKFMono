@@ -3,14 +3,14 @@ type: Package
 title: "@okfmono/okf"
 description: The reading core of OKF v0.3 in pure Node; what every module of packages/okf/src does, its main exports, and the guarantees it keeps.
 tags: [package, okf, reading, resolver, metadata, trust, findings]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T06:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T06:40:00Z" }
 ---
 
 # What it is for
 
 `@okfmono/okf` reads a bundle from the file system and turns it into data:
 pages with their kind and normalized front matter, media, the outline, the
-edges between concepts, links to other bundles, and findings. It never
+edges between concepts, and findings. It never
 writes a file of a bundle and never throws for a faulty bundle. Everything
 except `bundle.ts` and `image-size.ts` is pure and runs in a browser too.
 
@@ -21,13 +21,12 @@ except `bundle.ts` and `image-size.ts` is pure and runs in a browser too.
 | `front-matter` | the strict split (the block exists only if the first line is exactly `---` and ends at the next such line) and the parse with YAML 1.2, core schema, with limits | `splitFrontMatter()`, `parseFrontMatter()`, `FRONT_MATTER_LIMITS` |
 | `timestamp` | RFC 3339 timestamps, quoted or YAML-native; a date alone is 00:00 UTC | `parseTimestamp()`, `rawText()`, `Timestamp` |
 | `actor` | the actor convention: `<producer>/<version>` or `<scheme>:<id>` (`human:`, `team:`, `process:`, others non-human) | `parseActor()`, `Actor` |
-| `resolve` | the one resolver for links, images, warning signs and path fields; schemes, root-relative and relative paths, outside the root, hidden paths, the fallback of 0.2 | `resolve()`, `decideLink()`, `toPathField()`, `parseBundleLink()`, `BundleFiles`, `LINK_SCHEMES`, `BUNDLE_SCHEME` |
+| `resolve` | the one resolver for links, images and path fields; schemes, root-relative and relative paths, outside the root, hidden paths, the fallback of 0.2 | `resolve()`, `decideLink()`, `toPathField()`, `BundleFiles`, `LINK_SCHEMES` |
 | `metadata` | the metadata model: the standard keys of a concept and of the root `index.md`, absent values, one item as a list, vocabularies, licenses as SPDX or path, versions | `normalizeConcept()`, `normalizeBundle()`, `ConceptMetadata`, `BundleMetadata`, `STATUS_VALUES`, `KNOWN_VERSIONS`, `isSpdx()` |
 | `trust` | computed at read time: the trust tier from current verification events, staleness from `stale_after`, lifecycle, attestability of an Attested Computation, following replacements | `computeTrust()`, `computeStaleness()`, `computeLifecycle()`, `computeAttestability()`, `pageTrust()`, `followReplacement()`, `TRUST_TIERS` |
 | `markdown` | parsing a body with GFM; the facts the index needs (links, images, footnotes, headings, fenced blocks); the visible text | `parseBody()`, `bodyFacts()`, `visibleText()`, `bodyWithoutTitle()` |
-| `warning-block` | the warning block, an agreement of these packages: a fenced code block with the info string `warning`, fields and a message, English field names, German aliases | `parseWarning()`, `warningText()`, `warningImages()`, `markEmbeddedWarnings()`, `WARNING_INFO` |
 | `outline` | the outline of a bundle from its directory tree and the order of the links in each `index.md` | `buildOutline()`, `OutlineNode` |
-| `bundle` | reading a whole bundle; finding bundles in a directory; addresses of pages | `readBundle()`, `findBundles()`, `listFiles()`, `realFile()`, `pageIdOf()`, `routeOf()`, `linkRoute()`, `fingerprintOf()`, `ReadBundle`, `BundlePage`, `BUNDLE_LIMITS` |
+| `bundle` | reading a whole bundle; finding bundles in a directory; addresses of pages | `readBundle()`, `findBundles()`, `listFiles()`, `realFile()`, `pageIdOf()`, `routeOf()`, `fingerprintOf()`, `ReadBundle`, `BundlePage`, `BUNDLE_LIMITS` |
 | `yaml-text` | the front matter as text: setting keys and appending a `verified` event without touching another line | `topLevelSegments()`, `setKeys()`, `appendVerified()` |
 | `findings` | the finding codes with severity and rule; conformance | `FINDING_CODES`, `severityOf()`, `conformance()`, `countBySeverity()`, `compareFindings()`, `Finding` |
 | `addresses` | the default addresses of a reading application | `readHref()`, `mediaHref()`, `bundleHref()`, `decodeSegments()` |
@@ -63,6 +62,6 @@ the codes are in [Finding codes](../reference/findings.md), the ideas in
 
 `packages/okf/test/`: `okf-syntax` (front matter, timestamps, actors),
 `okf-resolve` (the resolver), `okf-metadata` (the metadata model),
-`okf-bundle` (reading a bundle, the outline, warning blocks),
+`okf-bundle` (reading a bundle, the outline),
 `okf-examples` (the fixtures, and the upstream bundles when
 `OKF_TEST_BUNDLES` names a directory with them), `findings`.

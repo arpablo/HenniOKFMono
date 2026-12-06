@@ -3,16 +3,13 @@ import {
   type MediaRow,
   type PageRow,
   type TreeNode,
-  getBundle,
   listMedia,
   listPages,
   outline,
-  pageByRoute,
   sequence,
 } from "./read";
 import { bundleHrefOf, mediaHrefOf, pageHrefOf } from "./config";
 import { isImage } from "@okfmono/okf/media";
-import { linkRoute } from "@okfmono/okf/bundle";
 import { type BundleFiles, dirOf } from "@okfmono/okf/resolve";
 
 /**
@@ -100,20 +97,6 @@ export function mediaView(view: BundleView, file: string): MediaView | null {
     height: m.height,
     image: isImage(m.path),
   };
-}
-
-/**
- * The address of `okf-bundle:<bundle>/<path>`: a page of another bundle of the
- * instance, or null when it does not exist (then the link is broken).
- */
-export function bundleLinkHref(
-  bundle: string,
-  path: string,
-  fragment?: string | null,
-): string | null {
-  if (!getBundle(bundle)) return null;
-  const p = pageByRoute(bundle, linkRoute(path));
-  return p ? pageHrefOf(bundle, p.route, fragment) : null;
 }
 
 /**

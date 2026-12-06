@@ -131,21 +131,11 @@ export function DeprecatedBanner({
 }) {
   let replacement: ReactNode = null;
   if (superseded) {
-    const found =
-      superseded.state === "page" ||
-      superseded.state === "asset" ||
-      (superseded.state === "url" && superseded.bundleLink !== undefined);
     const resolved =
-      found &&
-      (superseded.state === "page"
-        ? superseded.file !== undefined && lookup.page(superseded.file) !== null
-        : superseded.state === "asset"
-          ? true
-          : lookup.bundleLink(
-              superseded.bundleLink!.bundle,
-              superseded.bundleLink!.path,
-              superseded.bundleLink!.fragment,
-            ) !== null);
+      superseded.state === "asset" ||
+      (superseded.state === "page" &&
+        superseded.file !== undefined &&
+        lookup.page(superseded.file) !== null);
     replacement = (
       <p className="okf-banner__replacement">
         {resolved

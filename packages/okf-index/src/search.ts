@@ -1,4 +1,4 @@
-import { type PageRow, conceptFields, getPage, openIndex, pageByRoute, pageRow } from "./read";
+import { type PageRow, conceptFields, getPage, openIndex, pageRow } from "./read";
 import { pageHrefOf } from "./config";
 import { SEARCH_SEPARATOR } from "./schema";
 import type { EffectiveStatus } from "@okfmono/okf/metadata";
@@ -126,19 +126,14 @@ export function markersOf(page: PageRow, usesTrust: boolean, now: Date): Markers
 
 /**
  * The end of the `superseded_by` chain of a deprecated page: the first page that is not deprecated, at most 10
- * steps, also into another bundle through `okf-bundle:`. Null for a loop, a
+ * steps. Null for a loop, a
  * chain without an end or a target that is not a concept.
  */
 export function replacementOf(page: PageRow): PageRow | null {
   const key = (p: PageRow) => `${p.bundle}\u0001${p.pageId}`;
   const known = new Map<string, PageRow>([[key(page), page]]);
   const direct = (p: PageRow): PageRow | null => {
-    if (p.supersededPage) return getPage(p.bundle, p.supersededPage);
-    const link = p.superseded?.bundleLink;
-    if (link && isSlug(link.bundle)) {
-      return pageByRoute(link.bundle, link.path.replace(/\.md$/i, ""));
-    }
-    return null;
+    return p.supersededPage ? getPage(p.bundle, p.supersededPage) : null;
   };
   const end = followReplacement(key(page), (k) => {
     const p = known.get(k);

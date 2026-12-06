@@ -202,7 +202,6 @@ export const okfEn = {
       "computation-blocks": "Several computation blocks",
       "attester-missing": "Computation without attester",
       stale: "Due for review",
-      "warning-block": "Warning not readable",
       "bundle-size": "Bundle too large",
       "bundle-duplicate": "Bundle twice",
       "sources-file": "List of sources faulty",
