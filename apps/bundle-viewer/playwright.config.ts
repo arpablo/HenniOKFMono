@@ -26,8 +26,15 @@ export default defineConfig({
     {
       name: "desktop",
       use: { ...devices["Desktop Chrome"] },
-      testIgnore: /phone\.spec\.ts/,
+      testIgnore: /(phone|styles)\.spec\.ts/,
       dependencies: ["setup"],
+    },
+    // Choosing a style variant changes the layout for everyone: after all others.
+    {
+      name: "styles",
+      use: { ...devices["Desktop Chrome"] },
+      testMatch: /styles\.spec\.ts/,
+      dependencies: ["desktop", "phone"],
     },
     {
       name: "phone",

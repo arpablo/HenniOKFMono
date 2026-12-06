@@ -97,6 +97,11 @@ On 2026-12-06:
     withdrawn; BH to BR take their place.
 18. **Determinations BH to BR confirmed** (2026-12-06), as they stand below
     under "Determined by Claude, confirmed".
+19. **Style variants with the choice and the editor** (2026-12-07), as the
+    application they are ported from has them. The shipped variants are
+    named OKF, Standard and Elegant (identifiers `okf`, `standard`,
+    `elegant`), and the fonts Inter, Space Grotesk and JetBrains Mono are
+    taken along as files.
 
 ## Determined by Claude, confirmed
 
@@ -347,4 +352,43 @@ AT to BG were withdrawn by decision 17.
   well, not only the suggestions (`suggest=1`), as the route it is ported
   from does; open to everyone, messages in English.
 
-The next determination gets the letter BU.
+- **BU. A package of its own, `@okfmono/okf-styles`,** holds the model of
+  the variants, the font catalogue, the font files, the two style sheets
+  and the storage, without React and without Next.js; the choice and the
+  editor are components of `@okfmono/okf-react`, the routes and pages are
+  in `@okfmono/okf-next`, so that every application gets them.
+- **BV. The tokens of a variant are the tokens `okf`** of the shared style
+  sheet: a colour group sets several tokens (`ink` also the text, `accent`
+  also the colour of machines and the soft accent), the radius gives the
+  three corners (a third, two thirds, all), and two tokens are new:
+  `--leading-okf-body` and `--container-okf-prose`. The OKF variant equals
+  the tokens of the components, so nothing changes without a choice.
+  Left out of what is ported: the colours of warnings (there are no
+  warning blocks here), the colour of labels, the font of controls and a
+  subtitle in the header.
+- **BW. A permission of its own, `styles`, for the admin alone;** the
+  routes that write take a session, not an API key, and answer 401 and
+  403.
+- **BX. Where it lies:** the custom variants as `<id>.json` and the choice
+  as `.chosen` in `styles/` of `OKF_DATA`; `OKF_STYLE` names the variant
+  that applies while the admin has chosen none; without it OKF. At most
+  50 custom variants; JSON bodies of at most 1 KiB and 8 KiB.
+- **BY. Fixed addresses:** `/style.js`, `/api/style`, `/api/styles`,
+  `/api/styles/<id>`, `/settings/styles` and `/settings/styles/customize`,
+  the same in every application (`STYLE_PATHS`, `STYLE_API`); the way to
+  the choice is "Layout" in the menu of the account.
+- **BZ. Texts of the shell:** only the name in the header (at most 40
+  characters, not empty) and the text of the footer (at most 160, may be
+  empty). They are one line, never part of the script, and are rendered by
+  the server as text into places marked `data-shell`.
+- **CA. Reading widths** narrow, normal and wide are 40, 48 and 56 rem;
+  the reading page uses `max-w-okf-prose` in place of `max-w-3xl`.
+- **CB. The font files lie in the package** (`packages/okf-styles/fonts/`,
+  from the Fontsource packages 5.3.0, with their SIL OFL 1.1), and
+  Tailwind rewrites their addresses at the build; no package of fonts is
+  a dependency.
+- **CC. The browser tests of the style variants** run in a Playwright
+  project of their own after all others, one after another, because a
+  choice changes every page; they leave OKF chosen.
+
+The next determination gets the letter CD.

@@ -3,7 +3,7 @@ type: Application
 title: Bundle viewer
 description: The web application @okfmono/bundle-viewer, which shows exactly one OKF bundle from a configured directory or zip file - its configuration, routes, how it keeps the index current, its languages, and its tests.
 tags: [app, nextjs, viewer, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T10:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T12:00:00Z" }
 ---
 
 # What it is for
@@ -27,11 +27,12 @@ The variables of the environment, read by `src/lib/config.ts` and `@okfmono/okf-
 | Variable | Meaning |
 | --- | --- |
 | `OKF_BUNDLE` | the path of the bundle: a directory, or a zip file when the path ends in `.zip`; relative paths count from the working directory of the server. Required. |
-| `OKF_DATA` | the directory of the index (`index.sqlite`) and of the unpacked zip file (`storage/`) and of the accounts (`users/`); `.data` in the working directory by default. It belongs to the application alone. |
+| `OKF_DATA` | the directory of the index (`index.sqlite`) and of the unpacked zip file (`storage/`) and of the accounts (`users/`) and the style variants (`styles/`); `.data` in the working directory by default. It belongs to the application alone. |
 | `OKF_SETUP_TOKEN` | the token that creates the first admin on the page to sign in while there is no account; afterwards it may be removed |
 | `OKF_URL` | the main address, such as `https://<subdomain>.<domain>`; passkeys are bound to its host. Without it the address of the development server applies |
 | `OKF_AUTH_SECRET` | the session secret, at least 32 characters; without it one is generated in `users/secret` |
 | `OKF_SIGN_IN_LIMIT` | sign-in attempts per minute and address; 30 by default |
+| `OKF_STYLE` | the style variant that applies while the admin has chosen none: `okf`, `standard`, `elegant` or the identifier of a custom one; `okf` by default |
 
 A directory must hold the bundle itself, with its `index.md` at the top. A
 zip file may hold it at the top or in one folder (see
@@ -78,6 +79,11 @@ starts the first build when the server starts.
 | `/sign-in?next=…` | signing in with username and password or a passkey; `next` is a path of the application to return to. While there is no account, the form for the first admin with the setup token |
 | `/account` | the own account: password, passkeys, signing out; for every signed-in role |
 | `/users` | the user management: create accounts, set role and password, ban, delete, and the API keys of agents (shown once); for an admin, the start page for others |
+| `/settings/styles` | the choice of the style variant for everyone, with the way to the editor; for an admin, the start page for others |
+| `/settings/styles/customize` | the editor of a custom style variant; for an admin |
+| `/style.js` | the script that sets the style variant that applies on the page before it is painted |
+| `/api/style` | GET: the variant that applies, its base and where it comes from; PUT `{ "id": … }`: the choice of the admin |
+| `/api/styles`, `/api/styles/<id>` | GET: the custom variants; PUT and DELETE: save and delete one, for the admin; 401 without a session, 403 for another role |
 | `/api/auth/…` | the routes of the accounts library: signing in and out, the session, the password, passkeys |
 | `/mcp` | the MCP endpoint for agents, POST only, with the API key of an agent in `Authorization: Bearer okfa_…`: the protocol 2026-07-28 with skills, and the revisions of 2025 without a session; 401 without a key or with a session only, 403 for another role, 405 for GET and DELETE |
 
@@ -95,6 +101,17 @@ menu of the account; below every reading page stand its comments, for a
 signed-in user or admin, or the way to sign in. `src/lib/instance.ts`
 sets up the accounts with the data directory; `src/app/account-actions.ts`
 holds the server actions that call those of the package.
+
+# Style variants
+
+The admin chooses the look of every page for everyone under "Layout" in
+the menu of the account: OKF, Standard, Elegant, or a variant of their
+own made in the editor, with colours, the name in the header, the text of
+the footer, fonts, sizes, corners and the reading width
+([@okfmono/okf-styles](../packages/okf-styles.md)). The variants lie in
+`styles/` of `OKF_DATA`; `OKF_STYLE` names the one that applies until the
+admin chooses. The layout loads `/style.js` in its head and renders the
+title and the footer of the variant that applies.
 
 # Safety
 
@@ -135,8 +152,9 @@ apps/bundle-viewer/
   e2e/                      Playwright specs and the bundle they read
 ```
 
-`globals.css` imports Tailwind CSS 4, the typography plugin and the style
-sheet of `@okfmono/okf-react`, and scans the sources of the application.
+`globals.css` imports Tailwind CSS 4, the typography plugin, the style
+sheet of `@okfmono/okf-react` and the fonts and variants of
+`@okfmono/okf-styles`, and scans the sources of the application.
 
 # Tests
 
@@ -163,5 +181,11 @@ sheet of `@okfmono/okf-react`, and scans the sources of the application.
   markup that stays text, the admin who removes the comment of another,
   the last admin who cannot be demoted, the key of the agent read with
   clients of the protocol 2026-07-28 and of the SDK 1, and 401 without a
-  key or with a session, 405 for GET. The graph draws with
+  key or with a session, 405 for GET.
+  `e2e/styles.spec.ts` runs in the project "styles" after all others,
+  because a choice changes every page: the script for a guest, 401 and
+  403 for a guest and a user, the admin who chooses Standard and Elegant
+  through the menu with axe on the choice and on a reading page, and who
+  saves a variant with a name in the header in the editor, sees it on a
+  reading page and deletes it again. The graph draws with
   SwiftShader when no GPU is there.

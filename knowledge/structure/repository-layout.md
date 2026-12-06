@@ -3,7 +3,7 @@ type: Reference
 title: Repository layout
 description: Every directory and every file of the root of the repository with its task, and the layout inside a package.
 tags: [structure, files, layout]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T12:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T12:00:00Z" }
 ---
 
 # The root
@@ -39,6 +39,10 @@ packages/<name>/
   src/           the modules; each file is one public subpath
   test/          Vitest tests; @okfmono/okf also holds test/fixtures/bundles/
 ```
+
+`@okfmono/okf-styles` also holds `fonts/`: the font files of Inter,
+Space Grotesk and JetBrains Mono with their licences (SIL OFL 1.1) and a
+`README.md` naming where they come from.
 
 A module is imported by its subpath: `@okfmono/okf/resolve` is
 `packages/okf/src/resolve.ts`. There is no barrel file; the subpath says

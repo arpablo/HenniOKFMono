@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-react"
 description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, "Linked from", search results, the tag cloud, the graph, the image viewer, accounts with the user management, and comments), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
 tags: [package, react, rendering, i18n, trust, tailwind, graph, tags]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T10:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T12:00:00Z" }
 ---
 
 # What it is for
@@ -15,9 +15,9 @@ several applications share around a page: the findings, the list of
 sources, the breadcrumb with previous and next page and the table of
 contents, the panel "Linked from", the parts of a search page, the tag
 cloud and the list of the pages of a tag, the graph
-of a bundle and the local graph of a page, and the image viewer, and the forms of accounts and comments. The
+of a bundle and the local graph of a page, and the image viewer, the forms of accounts and comments, and the choice and the editor of the style variants. The
 components are server components of React 19 except `tier-badge`,
-`graph-canvas`, `local-graph`, `image-viewer`, `search-field`, `accounts` and `auth-client`, which are client
+`graph-canvas`, `local-graph`, `image-viewer`, `search-field`, `accounts`, `auth-client` and the modules `style-*`, which are client
 components; they set class names `okf-*`, take every word from a set of
 labels `t`, and get their look from the shared style sheet `styles.css`,
 which needs Tailwind CSS 4.
@@ -48,12 +48,17 @@ which needs Tailwind CSS 4.
 | `accounts` | (client) signing in with username and password or a passkey, the first admin, the menu of the account, signing out, the own account with password and passkeys, the user management with role, password, ban, delete and the API keys of agents, a key shown once; the first admin and the user management take server actions in the shape of `useActionState` | `SignInForm`, `FirstAdminForm`, `AccountMenu`, `SignOutButton`, `AccountManager`, `UserManager`, `UserActions`, `AccountState`, `AccountAction`, `FirstAdminState`, `FirstAdminAction` |
 | `auth-client` | (client) the client of the accounts library in the browser, with the plugins for username, admin and passkeys | `authClient` |
 | `comments` | the comments of a page: the list as plain text, writing, changing, removing, or the way to sign in; every form takes a server action | `CommentsPanel`, `CommentActions`, `FormAction`, `commentNoticeText()` |
+| `style-state` | (client) the variant shown on the page: which one applies, showing a variant or a draft on `html`, choosing one for everyone through `STYLE_API` (`/api/style`, `/api/styles`), the texts of the shell | `STYLE_API`, `useStyle()`, `showStyle()`, `showDraft()`, `chooseStyle()`, `rememberCustom()`, `forgetCustom()`, `setShellDefaults()` |
+| `style-dialog` | (client) the modal dialog of the choice and the editor | `StyleDialog` |
+| `style-choice` | (client) the choice of the style variant: one card per shipped and custom variant with a sample in its colours, a group of radio buttons, deleting a custom one, the way to the editor | `StyleChoice`, `StyleSample` |
+| `style-editor` | (client) the editor of a custom variant in three tabs (colours, header and footer, font), with the contrast of each colour, a preview, every change shown at once on the page, saving under a name | `StyleEditor` |
+| `style-customize` | (client) the editor on a page of its own, loaded only in the browser, back to the choice after saving or closing | `StyleCustomize` |
 | `styles.css` | the shared style sheet for Tailwind CSS 4: `@source`, the tokens `okf`, the rules of the classes `okf-*` | (a CSS file) |
 | `markers` | the compact markers of a list entry (tier, deprecated, stale, malformed) and the same as words | `CompactMarkers`, `outlineSuffix()` |
 | `time` | an instant in UTC in the language of the UI, the raw value as tooltip | `Instant`, `formatInstant()` |
 | `icons` | the line icons of actors, tiers and lifecycle | `PersonIcon`, `GroupIcon`, `GearIcon`, `ToolIcon`, `ReviewedIcon`, `ConfirmedIcon`, `UnverifiedIcon`, `ClockIcon`, `ArchiveIcon`, `DraftIcon` |
 | `fill` | placeholders of a label filled with React nodes | `fill()` |
-| `labels-en`, `labels-de` | the labels: sections `reading`, `trust`, `markers`, `contract`, `findings`, `sources`, `search`, `graph`, `tags`, `accounts`, `comments` | `okfEn`, `okfDe`, `OkfLabels` |
+| `labels-en`, `labels-de` | the labels: sections `reading`, `trust`, `markers`, `contract`, `findings`, `sources`, `search`, `graph`, `tags`, `accounts`, `comments`, `styles` | `okfEn`, `okfDe`, `OkfLabels` |
 | `i18n` | the languages the labels know, the tags for `Intl`, `format()` | `LOCALES`, `Locale`, `INTL_LOCALE`, `toLocale()`, `format()` |
 | `media-view` | the shape of a file the renderer embeds or links | `MediaView` |
 
@@ -87,7 +92,10 @@ The style sheet brings three things:
   `-code-ink`, `-human`, `-machine`, `-unverified`, `-lifecycle`, `-error`,
   `-warning`, `-info`, and the colours of the types in a graph
   `--color-okf-graph-1` to `-10` and `-none`; the fonts `--font-okf-display`, `-body`, `-mono`
-  (system stacks, no font files); the corners `--radius-okf-sm`, `-okf`,
+  (Space Grotesk, Inter and JetBrains Mono, whose files
+  [@okfmono/okf-styles](okf-styles.md) brings, then system stacks); the line
+  height of the body `--leading-okf-body` and the reading width
+  `--container-okf-prose` (the utility `max-w-okf-prose`); the corners `--radius-okf-sm`, `-okf`,
   `-okf-lg`; and `--spacing-okf-anchor`, the room above an anchor under a
   sticky header. Tailwind makes utilities of them as well
   (`text-okf-muted`, `bg-okf-surface`). An application sets its own values

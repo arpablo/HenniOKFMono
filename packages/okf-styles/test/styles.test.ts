@@ -1,0 +1,253 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { FONTS, FONT_KEYS, font } from "../src/fonts";
+import {
+  StyleRejected,
+  appliedShellTexts,
+  appliedStyle,
+  chosenStyle,
+  clearStylesConfig,
+  configureStyles,
+  customStyles,
+  deleteStyle,
+  saveStyle,
+  setChosenStyle,
+} from "../src/store";
+import {
+  COLOURS,
+  CustomStyle,
+  DEFAULT_STYLE,
+  STYLES,
+  StyleInput,
+  StyleValues,
+  contrast,
+  isCustomId,
+  shellTexts,
+  styleAttributes,
+  styleCss,
+  styleScript,
+} from "../src/style";
+import { cleanUp, tempDir } from "../../../test-support/helpers";
+
+const HERE = fileURLToPath(new URL(".", import.meta.url));
+const DEFAULTS = { title: "Handbook", footer: "Read with care." };
+
+describe("the shipped variants", () => {
+  it("are OKF, Standard and Elegant, with OKF as the default", () => {
+    expect(STYLES.map((s) => s.id)).toEqual(["okf", "standard", "elegant"]);
+    expect(STYLES.map((s) => s.name)).toEqual(["OKF", "Standard", "Elegant"]);
+    expect(DEFAULT_STYLE).toBe("okf");
+  });
+
+  it("each has a token block in variants.css; OKF repeats the tokens of the components", () => {
+    const variants = fs.readFileSync(path.join(HERE, "..", "src", "variants.css"), "utf8");
+    for (const s of STYLES) expect(variants).toContain(`[data-style="${s.id}"]`);
+    const components = fs.readFileSync(
+      path.join(HERE, "..", "..", "okf-react", "src", "styles.css"),
+      "utf8",
+    );
+    const block = variants.match(/\[data-style="okf"\]\s*\{([^}]*)\}/)?.[1] ?? "";
+    const tokens = [...block.matchAll(/(--color-okf-[\w-]+):\s*([^;]+);/g)];
+    expect(tokens.length).toBeGreaterThan(5);
+    for (const [, name, value] of tokens) {
+      expect(components, name).toContain(`${name}: ${value.trim()};`);
+    }
+  });
+});
+
+describe("the font catalogue", () => {
+  it("knows each key once, with a stack", () => {
+    expect(new Set(FONT_KEYS).size).toBe(FONTS.length);
+    for (const f of FONTS) expect(font(f.key)?.stack).toBeTruthy();
+    expect(font("comic")).toBeNull();
+  });
+});
+
+describe("the values of a custom variant", () => {
+  it("take hex colours, catalogue fonts and numbers within their limits", () => {
+    const ok = StyleValues.safeParse({
+      canvas: "#ffffff",
+      accent: "#0055aa",
+      bodyFont: FONT_KEYS[0],
+      headingWeight: 700,
+      fontSize: 110,
+      lineHeight: 180,
+      radius: 6,
+      readingWidth: "wide",
+      title: "My handbook",
+      footer: "",
+    });
+    expect(ok.success).toBe(true);
+  });
+
+  it("refuse CSS in a colour, unknown fonts, keys and values out of range", () => {
+    for (const bad of [
+      { canvas: "red; background: url(x)" },
+      { canvas: "#FFF" },
+      { bodyFont: "comic" },
+      { headingWeight: 500 },
+      { fontSize: 200 },
+      { lineHeight: 181 },
+      { radius: -1 },
+      { something: 1 },
+      { title: "" },
+      { title: "x".repeat(41) },
+      { footer: "line\nbreak" },
+    ]) {
+      expect(StyleValues.safeParse(bad).success, JSON.stringify(bad)).toBe(false);
+    }
+  });
+
+  it("need a name and a shipped base", () => {
+    expect(StyleInput.safeParse({ name: "Mine", base: "okf", values: {} }).success).toBe(true);
+    expect(StyleInput.safeParse({ name: "", base: "okf", values: {} }).success).toBe(false);
+    expect(StyleInput.safeParse({ name: "Mine", base: "dark", values: {} }).success).toBe(
+      false,
+    );
+  });
+
+  it("have identifiers that are no shipped variant", () => {
+    expect(isCustomId("my-style")).toBe(true);
+    expect(isCustomId("okf")).toBe(false);
+    expect(isCustomId("../x")).toBe(false);
+    expect(isCustomId("Big")).toBe(false);
+    expect(isCustomId("a".repeat(41))).toBe(false);
+  });
+});
+
+describe("from values to CSS", () => {
+  it("sets each token of a colour group, the soft accent and the radii", () => {
+    const css = styleCss({ ink: "#111111", accent: "#0055aa", radius: 12 });
+    const ink = COLOURS.find((c) => c.key === "ink")!;
+    for (const token of ink.tokens) expect(css[token]).toBe("#111111");
+    expect(css["--color-okf-accent-soft"]).toContain("#0055aa");
+    expect(css["--radius-okf-sm"]).toBe("4px");
+    expect(css["--radius-okf"]).toBe("8px");
+    expect(css["--radius-okf-lg"]).toBe("12px");
+  });
+
+  it("sets line height, reading width and font size, but not the base size", () => {
+    const css = styleCss({ lineHeight: 180, readingWidth: "narrow", fontSize: 110 });
+    expect(css["--leading-okf-body"]).toBe("1.80");
+    expect(css["--container-okf-prose"]).toBe("40rem");
+    expect(css["font-size"]).toBe("110%");
+    expect(styleCss({ fontSize: 100 })["font-size"]).toBeUndefined();
+  });
+
+  it("names the parts of the header that have a colour", () => {
+    expect(styleAttributes("okf")).toEqual({});
+    expect(styleAttributes("elegant")["data-header"]).toBe("ground text muted accent");
+    expect(styleAttributes("okf", { headerGround: "#000000", headingWeight: 400 })).toEqual({
+      "data-header": "ground",
+      "data-heading-weight": "",
+    });
+  });
+
+  it("keeps the texts of the shell out of the script", () => {
+    const custom: CustomStyle = {
+      id: "mine",
+      name: "</script><b>",
+      base: "standard",
+      values: { title: "Secret title", accent: "#0055aa" },
+    };
+    const script = styleScript(custom);
+    expect(script).toContain('"s":"standard"');
+    expect(script).toContain('"k":"mine"');
+    expect(script).not.toContain("Secret title");
+    expect(script).not.toContain("</script>");
+    expect(styleScript("elegant")).toContain('"s":"elegant","k":null');
+  });
+
+  it("puts the texts of the shell over the defaults", () => {
+    expect(shellTexts({}, DEFAULTS)).toEqual(DEFAULTS);
+    expect(shellTexts({ title: "Mine", footer: "" }, DEFAULTS)).toEqual({
+      title: "Mine",
+      footer: "",
+    });
+  });
+
+  it("computes the contrast after WCAG", () => {
+    expect(contrast("#000000", "#ffffff")).toBeCloseTo(21, 5);
+    expect(contrast("#777777", "#777777")).toBeCloseTo(1, 5);
+    expect(contrast("red", "#ffffff")).toBeNull();
+  });
+});
+
+describe("the storage", () => {
+  let dir = "";
+  beforeEach(() => {
+    dir = path.join(tempDir("styles"), "styles");
+    configureStyles({ directory: dir });
+  });
+  afterEach(() => {
+    clearStylesConfig();
+    cleanUp();
+  });
+
+  it("applies OKF without a choice, or what the environment names", () => {
+    expect(appliedStyle()).toMatchObject({ id: "okf", origin: "default", custom: null });
+    configureStyles({ directory: dir, fallback: "elegant" });
+    expect(appliedStyle()).toMatchObject({ id: "elegant", origin: "environment" });
+    configureStyles({ directory: dir, fallback: "nonsense" });
+    expect(appliedStyle()).toMatchObject({ id: "okf", origin: "default" });
+  });
+
+  it("knows nothing and refuses writing without a configuration", () => {
+    clearStylesConfig();
+    expect(customStyles()).toEqual([]);
+    expect(appliedStyle().id).toBe("okf");
+    expect(() => setChosenStyle("standard")).toThrow(StyleRejected);
+  });
+
+  it("saves, lists, chooses and deletes a custom variant", () => {
+    const saved = saveStyle("house", {
+      name: "House",
+      base: "standard",
+      values: { title: "House handbook", accent: "#0055aa" },
+    });
+    expect(saved.id).toBe("house");
+    expect(customStyles().map((s) => s.id)).toEqual(["house"]);
+    expect(setChosenStyle("house")).toBe("house");
+    expect(appliedStyle()).toMatchObject({ id: "house", origin: "chosen", base: "standard" });
+    expect(appliedShellTexts(DEFAULTS)).toEqual({ ...DEFAULTS, title: "House handbook" });
+
+    deleteStyle("house");
+    expect(customStyles()).toEqual([]);
+    expect(chosenStyle()).toBe("standard");
+    expect(appliedStyle()).toMatchObject({ id: "standard", origin: "chosen" });
+  });
+
+  it("refuses what does not fit, with its status", () => {
+    const status = (f: () => unknown) => {
+      try {
+        f();
+      } catch (error) {
+        return (error as StyleRejected).status;
+      }
+      return null;
+    };
+    expect(status(() => saveStyle("okf", { name: "x", base: "okf", values: {} }))).toBe(400);
+    expect(status(() => saveStyle("../x", { name: "x", base: "okf", values: {} }))).toBe(400);
+    expect(status(() => saveStyle("x", { name: "x", base: "okf", values: { a: 1 } }))).toBe(
+      400,
+    );
+    expect(status(() => setChosenStyle("missing"))).toBe(404);
+    expect(status(() => setChosenStyle(42))).toBe(404);
+    expect(status(() => deleteStyle("missing"))).toBe(404);
+  });
+
+  it("skips files that do not fit and a choice that is gone", () => {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "broken.json"), "{");
+    fs.writeFileSync(
+      path.join(dir, "other.json"),
+      JSON.stringify({ id: "different", name: "X", base: "okf", values: {} }),
+    );
+    fs.writeFileSync(path.join(dir, ".chosen"), "gone\n");
+    expect(customStyles()).toEqual([]);
+    expect(chosenStyle()).toBeNull();
+    expect(appliedStyle().id).toBe("okf");
+  });
+});

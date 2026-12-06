@@ -1,0 +1,17 @@
+{
+  "name": "@okfmono/okf-styles",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Style variants for OKF applications: the shipped variants, custom variants with their schema and storage, the font catalogue, the self-hosted fonts and the style sheets of the variants",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    "./fonts.css": "./src/fonts.css",
+    "./variants.css": "./src/variants.css",
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "@okfmono/okf": "*",
+    "zod": "^4.6.7"
+  }
+}

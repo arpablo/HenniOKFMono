@@ -7,16 +7,17 @@ rest of the knowledge is. What is not needed for every task lies under
 
 ## Status
 
-Status 2026-12-07: **two applications with accounts, comments and MCP.** The packages
+Status 2026-12-07: **two applications with accounts, comments, MCP and style variants.** The packages
 `@okfmono/okf`, `@okfmono/okf-sources`, `@okfmono/okf-index` and
 `@okfmono/okf-react` (with the shared components and a style sheet for
-Tailwind CSS 4), and `@okfmono/okf-accounts`, `@okfmono/okf-comments`,
+Tailwind CSS 4), `@okfmono/okf-styles` (the style variants and fonts), and `@okfmono/okf-accounts`, `@okfmono/okf-comments`,
 `@okfmono/okf-mcp` and `@okfmono/okf-next` (the roles user, admin and
 agent, comments, the MCP endpoint, and their pages in Next.js) carry `apps/bundle-viewer`, a Next.js web application that
 shows exactly one OKF bundle whose path is configured in `OKF_BUNDLE`, and
 `apps/bundle-library`, which shows several bundles from the sources of a
 library file (`OKF_LIBRARY`), sorted into folders. Both have a tag
-cloud, the graph view, sign-in, comments, `/users` and `/mcp`; `examples/`
+cloud, the graph view, sign-in, comments, `/users`, `/mcp` and the style
+variants an admin chooses at `/settings/styles`; `examples/`
 holds five example bundles.
 The bundle `knowledge/` explains the repository. Details in
 `context/status.md`, open points below.
@@ -42,10 +43,11 @@ compiles them along with its own code.
 | `packages/okf-sources/` | the sources of bundles: directory, zip file, Git repository, each with one bundle or several; the list of sources, fetching, unpacking |
 | `packages/okf-index/` | the SQLite index: configuration, schema, build, read, search, the views of a reading page |
 | `packages/okf-react/` | the React components, their labels in English and German, and the shared style sheet `src/styles.css` for Tailwind CSS 4 |
+| `packages/okf-styles/` | the style variants OKF, Standard and Elegant with their style sheet, the fonts Inter, Space Grotesk and JetBrains Mono as files, custom variants with their schema and storage |
 | `packages/okf-accounts/` | accounts with the roles user, admin and agent on Better Auth: passwords, passkeys, sessions, the API keys of agents, in one SQLite file |
 | `packages/okf-comments/` | the comments on the pages of a bundle |
 | `packages/okf-mcp/` | the MCP server over the index, with skills, for agents with an API key |
-| `packages/okf-next/` | accounts, comments and MCP in Next.js: the environment, server actions, the pages as server components, the routes of the accounts and of MCP |
+| `packages/okf-next/` | accounts, comments, style variants and MCP in Next.js: the environment, server actions, the pages as server components, the routes of the accounts, of the style variants and of MCP |
 | `apps/bundle-library/` | the web application that shows several bundles from the sources and folders of a library file (`OKF_LIBRARY`), with the photos of folder and bundle in `public/illustrations/` |
 | `apps/bundle-viewer/` | the web application that shows one configured bundle (`OKF_BUNDLE`, `OKF_DATA`), with Vitest in `test/` and Playwright in `e2e/` |
 | `examples/` | five example bundles (four of the OKF project, `fina-s1`) without keys `x-`, their licences and origins, and `library.json` for the library |

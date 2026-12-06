@@ -84,6 +84,33 @@ when an unexpected error occurs. New entries with date.
   before `value` when `defaultChecked` is set; a test matches attributes
   one by one, not as a string.
 
+- **Font files in a package** (2026-12-07): `url("../fonts/...")` in a
+  style sheet of a package that the application imports with `@import` is
+  rewritten by `@tailwindcss/postcss` relative to the style sheet of the
+  application; Next.js (Turbopack) then copies the woff2 files to
+  `.next/static/media` and the CSS names them there. No copy into
+  `public/` is needed.
+- **A variable used only in a rule must stand in `@theme`** or a block of
+  its own; `tests/styles.test.ts` fails on a `var()` of the shared sheet
+  whose token is not defined there.
+
+## Style variants
+
+- **The script before the first paint** (2026-12-07) is a `<script src>`
+  in `<head>` of the layout, not inline: the server writes its content
+  with only checked values, and `html` carries
+  `suppressHydrationWarning`, because the script sets attributes React
+  did not render.
+- **The editor needs the browser:** it reads the colours of the base from
+  computed styles (any CSS colour, oklch too, to hex through a canvas), so
+  it is loaded with `next/dynamic` and `ssr: false`; rendered on the
+  server, `document` is missing and the page answers 500.
+- **A choice changes every page for every test.** With `fullyParallel`
+  the browser tests of the variants run in a project of their own that
+  depends on all others, and restore OKF in `afterAll`.
+- **The menu of the account is a `<details>`;** Playwright finds its
+  `<summary>` by class, not by the role button.
+
 ## The bundle viewer
 
 - **Turbopack traces paths read at run time** (2026-12-06):

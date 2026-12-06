@@ -31,6 +31,11 @@ export async function getLocale(): Promise<Locale> {
   }
 }
 
+/** The texts of a language. */
+export function texts(locale: Locale): Texts {
+  return TEXTS[locale];
+}
+
 export async function getTexts(): Promise<{ locale: Locale; t: Texts }> {
   const locale = await getLocale();
   return { locale, t: TEXTS[locale] };

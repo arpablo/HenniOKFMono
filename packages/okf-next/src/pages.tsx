@@ -14,8 +14,12 @@ import {
 import { type CommentActions, CommentsPanel } from "@okfmono/okf-react/comments";
 import { type Locale, format } from "@okfmono/okf-react/i18n";
 import type { OkfLabels } from "@okfmono/okf-react/labels-en";
+import { StyleChoice } from "@okfmono/okf-react/style-choice";
+import { StyleCustomize } from "@okfmono/okf-react/style-customize";
+import { appliedStyle, customStyles } from "@okfmono/okf-styles/store";
+import type { ShellTexts } from "@okfmono/okf-styles/style";
 import { ENV, setupToken } from "./instance";
-import { ACCOUNT_PATHS, safeReturn, signInPath } from "./paths";
+import { ACCOUNT_PATHS, STYLE_PATHS, safeReturn, signInPath } from "./paths";
 import { currentVisitor, pageRequires } from "./session";
 
 /**
@@ -135,6 +139,7 @@ export async function HeaderAccountMenu({
       signInHref={signInPath(here)}
       accountHref={ACCOUNT_PATHS.account}
       usersHref={ACCOUNT_PATHS.users}
+      stylesHref={STYLE_PATHS.choice}
       t={t}
     />
   );
@@ -172,5 +177,64 @@ export async function PageComments({
       locale={locale}
       t={t}
     />
+  );
+}
+
+/**
+ * The choice of the style variant for everyone; only for the admin. `shell`
+ * holds the texts of the header and footer without a custom variant, in the
+ * language of the page.
+ */
+export async function StylesPage({
+  shell,
+  t,
+}: {
+  shell: ShellTexts;
+  t: Pick<OkfLabels, "styles">;
+}) {
+  await pageRequires("styles", STYLE_PATHS.choice);
+  return (
+    <main className={wide}>
+      <h1 className="okf-title">{t.styles.title}</h1>
+      <p className="okf-muted">{t.styles.text}</p>
+      <StyleChoice
+        custom={customStyles()}
+        shell={shell}
+        customizeHref={STYLE_PATHS.customize}
+        t={t}
+      />
+    </main>
+  );
+}
+
+/** The editor of custom style variants on its own page; only for the admin. */
+export async function CustomizeStylePage({
+  shell,
+  locale,
+  t,
+}: {
+  shell: ShellTexts;
+  locale: Locale;
+  t: Pick<OkfLabels, "styles">;
+}) {
+  await pageRequires("styles", STYLE_PATHS.customize);
+  const custom = customStyles();
+  return (
+    <main className="mx-auto max-w-7xl px-4 py-8">
+      <p className="okf-muted">
+        <a href={STYLE_PATHS.choice} className="okf-link">
+          {t.styles.title}
+        </a>
+      </p>
+      <h1 className="okf-title">{t.styles.editor}</h1>
+      <StyleCustomize
+        start={appliedStyle(custom).id}
+        custom={custom}
+        shell={shell}
+        backHref={STYLE_PATHS.choice}
+        locale={locale}
+        t={t}
+      />
+    </main>
   );
 }

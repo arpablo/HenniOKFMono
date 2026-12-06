@@ -89,3 +89,36 @@ describe("the style sheet of the components", () => {
     expect(missing).toEqual([]);
   });
 });
+
+describe("the style sheets of the variants", () => {
+  let css = "";
+  beforeAll(() => {
+    const dir = tempDir("variants");
+    const input = path.join(dir, "app.css");
+    const output = path.join(dir, "out.css");
+    const own = path.join(ROOT, "packages", "okf-styles", "src");
+    fs.writeFileSync(
+      input,
+      [TAILWIND, STYLES, path.join(own, "fonts.css"), path.join(own, "variants.css")]
+        .map((f) => `@import "${f}";`)
+        .join("\n"),
+    );
+    execFileSync(CLI, ["-i", input, "-o", output], { cwd: dir, stdio: "pipe" });
+    css = fs.readFileSync(output, "utf8");
+  }, 60_000);
+  afterAll(() => cleanUp());
+
+  it("bring the three fonts and a token block per variant", () => {
+    for (const family of [
+      "Inter Variable",
+      "Space Grotesk Variable",
+      "JetBrains Mono Variable",
+    ]) {
+      expect(css).toContain(`font-family: "${family}"`);
+    }
+    for (const id of ["okf", "standard", "elegant"])
+      expect(css).toContain(`[data-style="${id}"]`);
+    expect(css).toMatch(/--color-okf-header:/);
+    expect(css).toMatch(/\.max-w-okf-prose|--container-okf-prose/);
+  });
+});

@@ -64,6 +64,16 @@ State: 2026-12-06.
 | --- | --- | --- |
 | `comments.ts` | the comments of a page | `COMMENT_MAX`, `Comment`, `mayComment`, `mayChange`, `CommentError`, `commentsOn`, `commentById`, `addComment`, `editComment`, `removeComment`, `commentCounts` |
 
+## `@okfmono/okf-styles`
+
+| Module | What | Exports |
+| --- | --- | --- |
+| `style.ts` | the variants, the values of a custom one, CSS, attributes, script, contrast; pure | `HEADER_PARTS`, `HeaderPart`, `STYLES`, `StyleId`, `DEFAULT_STYLE`, `isStyle`, `shippedStyle`, `COLOUR_GROUPS`, `COLOURS`, `ColourKey`, `HEADER_COLOURS`, `HeaderColourKey`, `SHELL_TEXTS`, `ShellTextKey`, `ShellTexts`, `SHELL_ATTRIBUTE`, `FONT_ROLES`, `FontRole`, `WEIGHTS`, `READING_WIDTHS`, `LIMITS`, `COLOUR`, `StyleValues`, `StyleInput`, `CustomStyle`, `isCustomId`, `PROPERTIES`, `styleCss`, `ATTRIBUTES`, `styleAttributes`, `shellTexts`, `applyShellTexts`, `applyStyle`, `styleScript`, `contrast` |
+| `fonts.ts` | the font catalogue | `FONT_KINDS`, `FontKind`, `Font`, `DIDOT_STACK`, `SYSTEM_STACK`, `FONTS`, `FontKey`, `FONT_KEYS`, `font` |
+| `store.ts` | the custom variants and the choice in a directory | `StyleRejected`, `StylesConfig`, `configureStyles`, `clearStylesConfig`, `customStyles`, `saveStyle`, `deleteStyle`, `chosenStyle`, `defaultStyle`, `StyleOrigin`, `AppliedStyle`, `appliedStyle`, `appliedShellTexts`, `setChosenStyle` |
+| `fonts.css`, `variants.css` | `@font-face` of the three fonts; the token blocks of the variants and the rules of header and headings | |
+| `fonts/` | the woff2 files of Inter, Space Grotesk, JetBrains Mono, each with `OFL.txt`; `README.md` | |
+
 ## `@okfmono/okf-mcp`
 
 | Module | What | Exports |
@@ -76,13 +86,14 @@ State: 2026-12-06.
 
 | Module | What | Exports |
 | --- | --- | --- |
-| `paths.ts` | addresses of accounts | `ACCOUNT_PATHS`, `signInPath`, `safeReturn`, `withNotice` |
-| `instance.ts` | setup from the environment, once per process | `ENV`, `USERS_DIRECTORY`, `InstanceOptions`, `InstanceSetup`, `mainUrl`, `setupToken`, `configureInstance`, `setUpInstance`, `resetInstanceSetup` |
+| `paths.ts` | addresses of accounts and of the style variants | `ACCOUNT_PATHS`, `STYLE_PATHS`, `signInPath`, `safeReturn`, `withNotice` |
+| `instance.ts` | setup from the environment, once per process | `ENV`, `USERS_DIRECTORY`, `STYLES_DIRECTORY`, `InstanceOptions`, `InstanceSetup`, `mainUrl`, `setupToken`, `configureInstance`, `setUpInstance`, `resetInstanceSetup` |
 | `session.ts` | who calls, and the gate of a page | `currentVisitor`, `pageRequires` |
 | `actions.ts` | the work of the forms | `firstAdminAction`, `createAccountAction`, `setRoleAction`, `setPasswordAction`, `banAction`, `removeAccountAction`, `createApiKeyAction`, `revokeApiKeyAction`, `addCommentAction`, `editCommentAction`, `removeCommentAction` |
 | `auth-route.ts` | the routes of Better Auth | `authRoute` |
 | `mcp-route.ts` | the route of MCP | `McpRouteOptions`, `mcpRoute` |
-| `pages.tsx` | pages as server components | `param`, `accountsMetadata`, `SignInPage`, `AccountPage`, `UsersPage`, `HeaderAccountMenu`, `PageComments` |
+| `styles-route.ts` | the routes of the style variants | `STYLE_BODY_LIMITS`, `styleScriptRoute`, `styleChoiceRoute`, `customStylesRoute`, `customStyleRoute` |
+| `pages.tsx` | pages as server components | `param`, `accountsMetadata`, `SignInPage`, `AccountPage`, `UsersPage`, `StylesPage`, `CustomizeStylePage`, `HeaderAccountMenu`, `PageComments` |
 
 ## `@okfmono/okf-react`
 
@@ -115,6 +126,11 @@ State: 2026-12-06.
 | `search-field.tsx` | the search field of a header with suggestions (client) | `SearchSuggestion`, `SearchField` |
 | `search-results.tsx` | the parts of a search page | `Excerpt`, `ResultCount`, `BundleFilter`, `SearchFacets`, `SearchHits`, `Paging` |
 | `sources.tsx` | the list of sources and their state | `SourceList` |
+| `style-state.ts` | the variant on the page (client) | `STYLE_API`, `rememberCustom`, `forgetCustom`, `setShellDefaults`, `useStyle`, `showStyle`, `showDraft`, `chooseStyle` |
+| `style-dialog.tsx` | the dialog of choice and editor (client) | `StyleDialog` |
+| `style-choice.tsx` | the choice of the variant (client) | `StyleSample`, `StyleChoice` |
+| `style-editor.tsx` | the editor of a custom variant (client) | `StyleEditor` |
+| `style-customize.tsx` | the editor on its page, only in the browser (client) | `StyleCustomize` |
 | `styles.css` | the shared style sheet for Tailwind CSS 4 | tokens `--*-okf-*`, classes `okf-*` |
 | `tier-badge.tsx` | the badge of a tier (client) | `TierIcon`, `TierBadge` |
 | `time.tsx` | an instant in UTC | `formatInstant`, `Instant` |
@@ -129,15 +145,16 @@ State: 2026-12-06.
 | `src/lib/addresses.ts` | the addresses of the application: `pageAddress`, `mediaAddress`, `localGraphAddress`, `tagAddress` |
 | `src/lib/bundle.ts` | the one bundle and its index: `REFRESH_MS`, `SOURCE_ID`, `BundleState`, `currentBundle`, `resetBundle` |
 | `src/lib/load.ts` | the state for a page: `loadBundle` |
+| `src/lib/shell.ts` | the texts of the shell without a custom variant: `shellDefaults` |
 | `src/i18n/en.ts`, `de.ts` | the texts, with the labels of the packages: `en`, `Texts`, `de` |
-| `src/i18n/server.ts` | the language: `LOCALE_COOKIE`, `localeOf`, `getLocale`, `getTexts` |
+| `src/i18n/server.ts` | the language: `LOCALE_COOKIE`, `localeOf`, `getLocale`, `getTexts`, `texts` |
 | `src/components/reading-page.tsx` | a page of the bundle: `ReadingPage`, with a place for the comments |
 | `src/components/comments.tsx` | the comments below a page: `Comments` |
 | `src/components/language-switch.tsx`, `notices.tsx` | `LanguageSwitch`; `NotConfiguredNotice`, `UnreadableNotice` |
-| `src/app/` | `layout`, `page` (start), `read/[...route]`, `search`, `graph`, `tags` with `[tag]`, `about`, `not-found`, `actions` (`setLocale`), `media/[...path]/route`, `api/graph/route`, `api/search/route`, `globals.css`; `account-actions` (the server actions of accounts and comments), `sign-in`, `account`, `users`, `api/auth/[...all]/route`, `mcp/route` |
+| `src/app/` | `layout`, `page` (start), `read/[...route]`, `search`, `graph`, `tags` with `[tag]`, `about`, `not-found`, `actions` (`setLocale`), `media/[...path]/route`, `api/graph/route`, `api/search/route`, `globals.css`; `account-actions` (the server actions of accounts and comments), `sign-in`, `account`, `users`, `api/auth/[...all]/route`, `mcp/route`; `settings/styles` with `customize`, `style.js/route`, `api/style/route`, `api/styles/route`, `api/styles/[id]/route` |
 | `src/instrumentation.ts` | the first build and the first admin at start |
 | `test/app.test.ts` | Vitest |
-| `e2e/reading.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/bundle/` | Playwright with axe, and the bundle they read |
+| `e2e/reading.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/styles.spec.ts`, `e2e/bundle/` | Playwright with axe, and the bundle they read |
 | `package.json`, `next.config.ts`, `postcss.config.mjs`, `tsconfig.json`, `playwright.config.ts` | the frame of the application |
 
 ## `apps/bundle-library`
@@ -152,6 +169,7 @@ State: 2026-12-06.
 | `src/lib/load.ts` | the state for a page: `Loaded`, `loadLibrary`, `bundleOf` |
 | `src/lib/addresses.ts` | `bundleAddress`, `pageAddress`, `graphAddress`, `tagsAddress`, `tagAddress`, `mediaAddress`, `localGraphAddress`, `folderAddress`, `folderImageAddress`, `FOLDER_PHOTO`, `BUNDLE_PHOTO` |
 | `src/lib/images.ts` | `imageType` by the first bytes |
+| `src/lib/shell.ts` | the texts of the shell without a custom variant: `shellDefaults` |
 | `src/lib/tag-scope.ts` | the scope of a tag page (bundle, folder or all): `TagScope`, `tagScope` |
 | `src/i18n/en.ts`, `de.ts`, `server.ts` | the texts and the language, as in the viewer |
 | `src/components/tiles.tsx` | `folderExtent`, `FolderGrid`, `BundleGrid` |
@@ -159,10 +177,10 @@ State: 2026-12-06.
 | `src/components/comments.tsx` | the comments below a page: `Comments` |
 | `src/components/bundle-choice.tsx` | `BundleChoice`, the form that picks a bundle for `/graph` and `/tags` |
 | `src/components/language-switch.tsx`, `notices.tsx` | `LanguageSwitch`; `NotConfiguredNotice`, `EmptyNotice` |
-| `src/app/` | `layout`, `page` (start), `folders/[id]`, `bundles/[slug]` with `read/[...route]`, `graph`, `tags` with `[tag]`, `search`, `about`, `not-found`, `actions`, `media/[slug]/[...path]/route`, `folder-image/[id]/route`, `api/graph/route`, `api/search/route`, `globals.css`; `account-actions`, `sign-in`, `account`, `users`, `api/auth/[...all]/route`, `mcp/route` |
+| `src/app/` | `layout`, `page` (start), `folders/[id]`, `bundles/[slug]` with `read/[...route]`, `graph`, `tags` with `[tag]`, `search`, `about`, `not-found`, `actions`, `media/[slug]/[...path]/route`, `folder-image/[id]/route`, `api/graph/route`, `api/search/route`, `globals.css`; `account-actions`, `sign-in`, `account`, `users`, `api/auth/[...all]/route`, `mcp/route`; `settings/styles` with `customize`, `style.js/route`, `api/style/route`, `api/styles/route`, `api/styles/[id]/route` |
 | `public/illustrations/` | `folder.webp`, `bundle.webp` |
 | `test/app.test.ts` | Vitest |
-| `e2e/library.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/library/` | Playwright with axe, and the library they read |
+| `e2e/library.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/styles.spec.ts`, `e2e/library/` | Playwright with axe, and the library they read |
 
 ## `examples/`
 
@@ -189,6 +207,7 @@ State: 2026-12-06.
 | `packages/okf-accounts/test/accounts.test.ts` | roles, the first admin, accounts, the last admin, API keys, who sends a request |
 | `packages/okf-comments/test/comments.test.ts` | the comments |
 | `packages/okf-mcp/test/mcp.test.ts` | the MCP server with modern and older clients |
+| `packages/okf-styles/test/styles.test.ts` | the variants, fonts, schema, CSS, script and storage |
 | `packages/okf-next/test/paths.test.ts` | the addresses of accounts |
 | `packages/okf-react/test/tags.test.tsx` | the tag cloud and the pages of a tag |
 | `packages/okf-react/test/reading.test.tsx` | the components |
@@ -204,7 +223,7 @@ State: 2026-12-06.
 | `apps/bundle-library/test/app.test.ts` | the bundle library: configuration, library file, folders, addresses, reading and rebuilding, the library file of `examples/` |
 | `tests/examples.test.ts` | the bundles of `examples/`, without keys `x-` |
 | `tests/sources.test.ts` | from a list of sources to the index |
-| `tests/styles.test.ts` | the style sheet compiled with the Tailwind CLI |
+| `tests/styles.test.ts` | the style sheet compiled with the Tailwind CLI, also with fonts and variants |
 | `tests/knowledge.test.ts` | the bundle `knowledge/` |
 | `tests/pipeline.test.tsx` | from a directory of bundles to a rendered page |
 
@@ -212,4 +231,4 @@ State: 2026-12-06.
 
 ## Frame
 
-`package.json` (workspaces, scripts), `package-lock.json`, `tsconfig.json`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.editorconfig`, `.nvmrc`, `.gitignore`, `.github/workflows/check.yml`, `LICENSE`, `NOTICE`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `apps/README.md`, `knowledge/` (33 files).
+`package.json` (workspaces, scripts), `package-lock.json`, `tsconfig.json`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.editorconfig`, `.nvmrc`, `.gitignore`, `.github/workflows/check.yml`, `LICENSE`, `NOTICE`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `apps/README.md`, `knowledge/` (34 files).

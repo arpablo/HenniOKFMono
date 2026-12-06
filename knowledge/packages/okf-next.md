@@ -1,15 +1,15 @@
 ---
 type: Package
 title: "@okfmono/okf-next"
-description: The accounts, comments and MCP endpoint of an OKF application in Next.js - the configuration from the environment, the first admin with a setup token, the server actions, the routes of the accounts library and of MCP, and the pages of accounts as server components.
+description: The accounts, comments, style variants and MCP endpoint of an OKF application in Next.js - the configuration from the environment, the first admin with a setup token, the server actions, the routes of the accounts library and of MCP, and the pages of accounts as server components.
 tags: [package, nextjs, accounts, comments, mcp]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T16:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T12:00:00Z" }
 ---
 
 # What it is for
 
 `@okfmono/okf-next` joins [@okfmono/okf-accounts](okf-accounts.md),
-[@okfmono/okf-comments](okf-comments.md) and [@okfmono/okf-mcp](okf-mcp.md)
+[@okfmono/okf-comments](okf-comments.md), [@okfmono/okf-styles](okf-styles.md) and [@okfmono/okf-mcp](okf-mcp.md)
 to the App Router of Next.js, with the components of
 [@okfmono/okf-react](okf-react.md). An application only wires the pages,
 routes and actions; both [apps](../apps/index.md) do so.
@@ -18,13 +18,14 @@ routes and actions; both [apps](../apps/index.md) do so.
 
 | Module | What | Main exports |
 | --- | --- | --- |
-| `paths` | the addresses of accounts and the check of an address to return to | `ACCOUNT_PATHS`, `signInPath()`, `safeReturn()`, `withNotice()` |
-| `instance` | the accounts in `users/` of the data directory, configured from the environment, once per process | `setUpInstance()`, `configureInstance()`, `InstanceOptions`, `ENV`, `mainUrl()`, `setupToken()`, `resetInstanceSetup()`, `USERS_DIRECTORY` |
+| `paths` | the addresses of accounts and of the style variants and the check of an address to return to | `ACCOUNT_PATHS`, `STYLE_PATHS`, `signInPath()`, `safeReturn()`, `withNotice()` |
+| `instance` | the accounts in `users/` and the style variants in `styles/` of the data directory, configured from the environment, once per process | `setUpInstance()`, `configureInstance()`, `InstanceOptions`, `ENV`, `mainUrl()`, `setupToken()`, `resetInstanceSetup()`, `USERS_DIRECTORY`, `STYLES_DIRECTORY` |
 | `session` | who calls a page, and the gate of a page | `currentVisitor()`, `pageRequires()` |
 | `actions` | the work behind the forms: the first admin and the user management answer in the shape of `useActionState` with a message in the language of the page; the comments redirect back | `firstAdminAction`, `createAccountAction`, `setRoleAction`, `setPasswordAction`, `banAction`, `removeAccountAction`, `createApiKeyAction`, `revokeApiKeyAction`, `addCommentAction`, `editCommentAction`, `removeCommentAction` |
 | `auth-route` | `GET` and `POST` of `app/api/auth/[...all]/route.ts`: signing in and out, session, password, passkeys, served by the library | `authRoute()` |
 | `mcp-route` | `GET`, `POST` and `DELETE` of `app/mcp/route.ts`, which accept the API keys of agents | `mcpRoute()`, `McpRouteOptions` |
-| `pages` | the pages as server components, and the menu and the comments of a page | `SignInPage`, `AccountPage`, `UsersPage`, `HeaderAccountMenu`, `PageComments`, `accountsMetadata()`, `param()` |
+| `styles-route` | the routes of the style variants: `/style.js`, `GET` and `PUT` of `/api/style` (the choice), `GET` of `/api/styles`, `PUT` and `DELETE` of `/api/styles/<id>` | `styleScriptRoute()`, `styleChoiceRoute()`, `customStylesRoute()`, `customStyleRoute()`, `STYLE_BODY_LIMITS` |
+| `pages` | the pages as server components, and the menu and the comments of a page | `SignInPage`, `AccountPage`, `UsersPage`, `StylesPage`, `CustomizeStylePage`, `HeaderAccountMenu`, `PageComments`, `accountsMetadata()`, `param()` |
 
 # The environment
 
@@ -34,6 +35,7 @@ routes and actions; both [apps](../apps/index.md) do so.
 | `OKF_AUTH_SECRET` | the session secret, at least 32 characters; without it one is generated in `users/secret` |
 | `OKF_SIGN_IN_LIMIT` | sign-in attempts per minute and address; 30 by default |
 | `OKF_SETUP_TOKEN` | the token that creates the first admin on the page to sign in, while there is no account |
+| `OKF_STYLE` | the style variant that applies while the admin has chosen none; OKF without it |
 
 # Using it
 
@@ -47,8 +49,13 @@ An application adds the packages to `transpilePackages` and:
 3. the routes `/sign-in`, `/account` and `/users` with the components
    of `pages`, `/api/auth/[...all]` with `authRoute()`, and `/mcp`
    with `mcpRoute()`;
-4. `HeaderAccountMenu` in its layout and `PageComments` below a reading
-   page.
+4. the routes `/settings/styles` and `/settings/styles/customize` with
+   `StylesPage` and `CustomizeStylePage`, and `/style.js`, `/api/style`,
+   `/api/styles` and `/api/styles/[id]` with the routes of `styles-route`;
+5. `HeaderAccountMenu` in its layout and `PageComments` below a reading
+   page; in the head of the layout the script `/style.js`, and the texts
+   of `appliedShellTexts()` of [@okfmono/okf-styles](okf-styles.md) in
+   the places marked `data-shell`.
 
 # Behaviour
 
@@ -72,6 +79,11 @@ An application adds the packages to `transpilePackages` and:
   setup would close the database.
 - **Gates.** `pageRequires()` sends a guest to sign in and back, and
   whoever lacks the permission to the start page.
+- **The style variants.** Reading the choice, the custom variants and
+  `/style.js` is open to everyone. Choosing, saving and deleting need a
+  session with the permission `styles` (401 for a guest, 403 otherwise),
+  take JSON of at most 1 KiB or 8 KiB (413 beyond), and answer the
+  refusals of the store with 400, 404, 409 or 503.
 
 # Tests
 

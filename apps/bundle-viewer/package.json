@@ -20,6 +20,7 @@
     "@okfmono/okf-next": "*",
     "@okfmono/okf-react": "*",
     "@okfmono/okf-sources": "*",
+    "@okfmono/okf-styles": "*",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
     "next": "^16.5.0",

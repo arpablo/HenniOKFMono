@@ -5,6 +5,7 @@ import {
   countAccounts,
   setUpUsers,
 } from "@okfmono/okf-accounts/users";
+import { configureStyles } from "@okfmono/okf-styles/store";
 
 /**
  * The configuration of accounts and comments from the environment, done
@@ -18,6 +19,9 @@ import {
  * - `OKF_SIGN_IN_LIMIT`: sign-in attempts per minute and address.
  * - `OKF_SETUP_TOKEN`: the token that creates the first admin in the form of
  *   the page to sign in, while there is no account.
+ * - `OKF_STYLE`: the style variant that applies while the admin has chosen
+ *   none. The custom variants and the choice live in `styles/` of the data
+ *   directory.
  */
 
 export const ENV = {
@@ -25,10 +29,14 @@ export const ENV = {
   authSecret: "OKF_AUTH_SECRET",
   signInLimit: "OKF_SIGN_IN_LIMIT",
   setupToken: "OKF_SETUP_TOKEN",
+  style: "OKF_STYLE",
 } as const;
 
 /** The directory of the accounts in the data directory. */
 export const USERS_DIRECTORY = "users";
+
+/** The directory of the custom style variants and of the choice in the data directory. */
+export const STYLES_DIRECTORY = "styles";
 
 type Env = Record<string, string | undefined>;
 
@@ -80,6 +88,10 @@ export function configureInstance(options: InstanceOptions): void {
       return Number.isInteger(n) && n >= 1 ? n : 30;
     },
     appName: options.appName,
+  });
+  configureStyles({
+    directory: path.join(options.dataDirectory, STYLES_DIRECTORY),
+    fallback: value(env, ENV.style),
   });
 }
 

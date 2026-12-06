@@ -1,0 +1,104 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+import {
+  type CustomStyle,
+  DEFAULT_STYLE,
+  type ShellTexts,
+  type StyleId,
+  type StyleValues,
+  applyShellTexts,
+  applyStyle,
+  isStyle,
+  shellTexts,
+} from "@okfmono/okf-styles/style";
+
+/**
+ * Which style variant applies, in the browser. It stands on the element
+ * `html` (`data-style`, for a custom variant also `data-style-custom` and its
+ * values); on loading `/style.js` sets it before the first paint. The admin
+ * chooses it for everyone through `PUT /api/style`.
+ */
+
+/** The routes of an application with style variants. */
+export const STYLE_API = { choice: "/api/style", custom: "/api/styles" } as const;
+
+const EVENT = "okf-style";
+
+/** The custom variants this page knows: from the server and freshly saved. */
+const known = new Map<string, CustomStyle>();
+
+/** The texts of the shell without a custom variant, in the language of the page. */
+let defaults: ShellTexts | null = null;
+
+export function rememberCustom(styles: readonly CustomStyle[]): void {
+  for (const s of styles) known.set(s.id, s);
+}
+
+export function forgetCustom(id: string): void {
+  known.delete(id);
+}
+
+export function setShellDefaults(texts: ShellTexts): void {
+  defaults = texts;
+}
+
+function subscribe(notify: () => void): () => void {
+  window.addEventListener(EVENT, notify);
+  return () => window.removeEventListener(EVENT, notify);
+}
+
+function read(): string {
+  const html = document.documentElement;
+  // An empty `data-style-custom` is a draft of the editor over a shipped variant.
+  return (
+    html.getAttribute("data-style-custom") || html.getAttribute("data-style") || DEFAULT_STYLE
+  );
+}
+
+/** The identifier of the variant that applies; on the server and before hydration OKF. */
+export function useStyle(): string {
+  return useSyncExternalStore(subscribe, read, () => DEFAULT_STYLE);
+}
+
+function texts(values: StyleValues): void {
+  if (defaults) applyShellTexts(shellTexts(values, defaults));
+}
+
+/** Shows a variant without choosing it. Something unknown falls back to OKF. */
+export function showStyle(id: string): void {
+  const html = document.documentElement;
+  const custom = known.get(id);
+  if (custom) applyStyle(html, custom.base, custom);
+  else applyStyle(html, isStyle(id) ? id : DEFAULT_STYLE, null);
+  texts(custom?.values ?? {});
+  window.dispatchEvent(new Event(EVENT));
+}
+
+/** Shows a draft that is not saved: the base with changed values. */
+export function showDraft(base: StyleId, id: string, values: StyleValues): void {
+  applyStyle(document.documentElement, base, { id, values });
+  texts(values);
+  window.dispatchEvent(new Event(EVENT));
+}
+
+/**
+ * Chooses a variant for everyone (only the admin) and shows it at once.
+ * Returns whether the server took the choice; otherwise the previous one stays.
+ */
+export async function chooseStyle(id: string): Promise<boolean> {
+  const before = read();
+  showStyle(id);
+  try {
+    const answer = await fetch(STYLE_API.choice, {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id }),
+    });
+    if (answer.ok) return true;
+  } catch {
+    // No network: as refused.
+  }
+  showStyle(before);
+  return false;
+}

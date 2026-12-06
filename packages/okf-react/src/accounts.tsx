@@ -277,12 +277,15 @@ export function AccountMenu({
   signInHref,
   accountHref,
   usersHref,
+  stylesHref,
   t,
 }: {
   who: Pick<SignedIn, "name" | "role"> | null;
   signInHref: string;
   accountHref: string;
   usersHref: string;
+  /** The choice of the style variant, for the admin; omitted, no entry. */
+  stylesHref?: string;
 } & T) {
   const A = t.accounts;
   if (!who) {
@@ -307,6 +310,11 @@ export function AccountMenu({
         {who.role === "admin" && (
           <a href={usersHref} className="okf-account-menu__link">
             {A.users.title}
+          </a>
+        )}
+        {who.role === "admin" && stylesHref && (
+          <a href={stylesHref} className="okf-account-menu__link">
+            {A.layout}
           </a>
         )}
         <SignOutButton className="okf-account-menu__link" t={t} />

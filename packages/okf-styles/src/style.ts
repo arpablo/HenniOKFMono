@@ -1,0 +1,406 @@
+import { z } from "zod";
+import { SLUG } from "@okfmono/okf/slug";
+import { FONT_KEYS, font } from "./fonts";
+
+/**
+ * The style variants of an application. Exactly one applies at a time, for
+ * the whole application.
+ *
+ * A shipped variant sets the tokens of the components (`--color-okf-*`,
+ * `--font-okf-*`, `--radius-okf*`) under `[data-style="<id>"]` in
+ * `variants.css`; the variant OKF is the state of the tokens without
+ * anything set. A custom variant is a base (a shipped one) and the values
+ * that differ from it; it acts as variables and attributes on the element
+ * `html`.
+ *
+ * This file also runs in the browser and therefore reads nothing from the
+ * file system.
+ */
+
+/* --- Shipped variants ----------------------------------------------------- */
+
+/** The parts of the header whose colours a variant sets (`--color-okf-header*`). */
+export const HEADER_PARTS = ["ground", "text", "muted", "accent"] as const;
+export type HeaderPart = (typeof HEADER_PARTS)[number];
+
+/** What a shipped variant presets beyond its tokens; a custom variant inherits it. */
+type Presets = {
+  /** The parts of the header the variant colours through its `--color-okf-header*` tokens. */
+  header?: readonly HeaderPart[];
+};
+
+export const STYLES = [
+  {
+    id: "okf",
+    name: "OKF",
+    // What the rules of the variant fix and a custom variant can change; the
+    // editor shows these values while nothing is set.
+    base: { headingWeight: 600, radius: 12 },
+    presets: {} as Presets,
+  },
+  {
+    id: "standard",
+    name: "Standard",
+    base: { headingWeight: 600, radius: 18 },
+    presets: {} as Presets,
+  },
+  {
+    id: "elegant",
+    name: "Elegant",
+    base: { headingWeight: 400, radius: 0 },
+    presets: { header: ["ground", "text", "muted", "accent"] } as Presets,
+  },
+] as const;
+
+export type StyleId = (typeof STYLES)[number]["id"];
+const STYLE_IDS = STYLES.map((s) => s.id) as [StyleId, ...StyleId[]];
+
+/**
+ * The state of the tokens without anything set: it applies without
+ * JavaScript, and while the admin has chosen nothing and the environment
+ * names nothing known.
+ */
+export const DEFAULT_STYLE: StyleId = "okf";
+
+export function isStyle(value: unknown): value is StyleId {
+  return STYLES.some((s) => s.id === value);
+}
+
+export function shippedStyle(id: StyleId) {
+  return STYLES.find((s) => s.id === id)!;
+}
+
+/* --- Parameters of a custom variant ----------------------------------------- */
+
+/**
+ * The colours by group. `tokens` are the tokens a value sets; the editor
+ * reads the value of the base from the first. "Text" sets text primary and
+ * secondary at once, because running text uses the secondary one; "accent"
+ * also sets the colour of machine-confirmed pages, which follows it.
+ * `contrast`: whether the editor names the contrast on the ground.
+ */
+export const COLOUR_GROUPS = [
+  {
+    group: "areas",
+    colours: [
+      { key: "canvas", tokens: ["--color-okf-canvas"], contrast: false },
+      { key: "surface", tokens: ["--color-okf-surface"], contrast: false },
+    ],
+  },
+  {
+    group: "text",
+    colours: [
+      { key: "ink", tokens: ["--color-okf-ink", "--color-okf-text"], contrast: true },
+      { key: "muted", tokens: ["--color-okf-muted"], contrast: true },
+    ],
+  },
+  {
+    group: "accents",
+    colours: [
+      { key: "accent", tokens: ["--color-okf-accent", "--color-okf-machine"], contrast: true },
+      { key: "accentHover", tokens: ["--color-okf-accent-hover"], contrast: false },
+    ],
+  },
+] as const;
+
+export const COLOURS = COLOUR_GROUPS.flatMap((g) => [...g.colours]);
+export type ColourKey = (typeof COLOURS)[number]["key"];
+
+/**
+ * The colours of the header. Each acts only where its part is named in
+ * `data-header` on `html`; the rules stand in `variants.css` and apply to
+ * the element with the class `okf-shell-header`.
+ */
+export const HEADER_COLOURS = [
+  { key: "headerGround", token: "--color-okf-header", part: "ground", contrast: false },
+  { key: "headerText", token: "--color-okf-header-ink", part: "text", contrast: true },
+  { key: "headerMuted", token: "--color-okf-header-muted", part: "muted", contrast: true },
+  { key: "headerAccent", token: "--color-okf-header-accent", part: "accent", contrast: true },
+] as const;
+export type HeaderColourKey = (typeof HEADER_COLOURS)[number]["key"];
+
+/**
+ * The texts of the shell a custom variant can replace: the name in the
+ * header and the text of the footer. `slot` is the value of `data-shell` on
+ * the element that carries the text. Without a value the labels of the
+ * application apply.
+ */
+export const SHELL_TEXTS = [
+  { key: "title", slot: "title", length: 40, empty: false },
+  { key: "footer", slot: "footer", length: 160, empty: true },
+] as const;
+export type ShellTextKey = (typeof SHELL_TEXTS)[number]["key"];
+export type ShellTexts = Record<ShellTextKey, string>;
+
+/** The attribute of the elements that carry a text of the shell. */
+export const SHELL_ATTRIBUTE = "data-shell";
+
+/** The two fonts: running text and controls (`--font-okf-body`), headings (`--font-okf-display`). */
+export const FONT_ROLES = [
+  { key: "bodyFont", token: "--font-okf-body" },
+  { key: "headingFont", token: "--font-okf-display" },
+] as const;
+export type FontRole = (typeof FONT_ROLES)[number]["key"];
+
+export const WEIGHTS = [400, 600, 700] as const;
+
+export const READING_WIDTHS = [
+  { value: "narrow", measure: "40rem" },
+  { value: "normal", measure: "48rem" },
+  { value: "wide", measure: "56rem" },
+] as const;
+
+export const LIMITS = {
+  /** In percent of the font size of the browser. */
+  fontSize: { min: 90, max: 125, step: 5, base: 100 },
+  /** In hundredths: 180 is a line height of 1.80. */
+  lineHeight: { min: 130, max: 220, step: 5 },
+  radius: { min: 0, max: 24, step: 1 },
+  id: 40,
+  name: 60,
+  count: 50,
+} as const;
+
+export const COLOUR = /^#[0-9a-f]{6}$/;
+
+const Colour = z.string().regex(COLOUR);
+/** A text of the shell: one line without control characters. It never becomes CSS or HTML. */
+const line = (length: number, empty: boolean) =>
+  z
+    .string()
+    .trim()
+    .min(empty ? 0 : 1)
+    .max(length)
+    .regex(/^\P{Cc}*$/u);
+const Font = z.enum(FONT_KEYS);
+
+/** Only the differences from the base; what is missing follows it. */
+export const StyleValues = z
+  .object({
+    canvas: Colour,
+    surface: Colour,
+    ink: Colour,
+    muted: Colour,
+    accent: Colour,
+    accentHover: Colour,
+    headerGround: Colour,
+    headerText: Colour,
+    headerMuted: Colour,
+    headerAccent: Colour,
+    title: line(40, false),
+    footer: line(160, true),
+    bodyFont: Font,
+    headingFont: Font,
+    headingWeight: z.union([z.literal(400), z.literal(600), z.literal(700)]),
+    fontSize: z.number().int().min(LIMITS.fontSize.min).max(LIMITS.fontSize.max),
+    lineHeight: z
+      .number()
+      .int()
+      .min(LIMITS.lineHeight.min)
+      .max(LIMITS.lineHeight.max)
+      .multipleOf(LIMITS.lineHeight.step),
+    radius: z.number().int().min(LIMITS.radius.min).max(LIMITS.radius.max),
+    readingWidth: z.enum(["narrow", "normal", "wide"]),
+  })
+  .partial()
+  .strict();
+export type StyleValues = z.infer<typeof StyleValues>;
+
+const Name = z
+  .string()
+  .trim()
+  .min(1)
+  .max(LIMITS.name)
+  .regex(/^\P{Cc}*$/u);
+
+/** What comes when saving: name, base, values. The identifier stands in the address. */
+export const StyleInput = z
+  .object({ name: Name, base: z.enum(STYLE_IDS), values: StyleValues })
+  .strict();
+
+/** A custom variant as it is stored, `<id>.json`. */
+export const CustomStyle = z
+  .object({
+    id: z.string().regex(SLUG).max(LIMITS.id),
+    name: Name,
+    base: z.enum(STYLE_IDS),
+    values: StyleValues,
+  })
+  .strict();
+export type CustomStyle = z.infer<typeof CustomStyle>;
+
+/** An identifier under which a custom variant may be stored. */
+export function isCustomId(value: string): boolean {
+  return SLUG.test(value) && value.length <= LIMITS.id && !isStyle(value);
+}
+
+/* --- From the values to CSS --------------------------------------------------- */
+
+/**
+ * Every property a custom variant can set on the element `html`. On a change
+ * exactly these are removed again.
+ */
+export const PROPERTIES = [
+  ...new Set([
+    ...COLOURS.flatMap((c) => [...c.tokens]),
+    "--color-okf-accent-soft",
+    ...HEADER_COLOURS.map((c) => c.token),
+    ...FONT_ROLES.map((f) => f.token),
+    "--okf-heading-weight",
+    "--radius-okf-sm",
+    "--radius-okf",
+    "--radius-okf-lg",
+    "--leading-okf-body",
+    "--container-okf-prose",
+    "font-size",
+  ]),
+] as const;
+
+/**
+ * The values of a custom variant as CSS properties. Only hex colours, stacks
+ * from the font catalogue and numbers within their limits get in; the input
+ * must have passed `StyleValues`.
+ */
+export function styleCss(values: StyleValues): Record<string, string> {
+  const css: Record<string, string> = {};
+  for (const c of COLOURS) {
+    const value = values[c.key];
+    if (value) for (const token of c.tokens) css[token] = value;
+  }
+  // The ground of badges and of the current entry follows the accent.
+  if (values.accent) {
+    css["--color-okf-accent-soft"] =
+      `color-mix(in oklab, ${values.accent} 12%, var(--color-okf-canvas))`;
+  }
+  for (const c of HEADER_COLOURS) {
+    const value = values[c.key];
+    if (value) css[c.token] = value;
+  }
+  for (const f of FONT_ROLES) {
+    const key = values[f.key];
+    const stack = key ? font(key)?.stack : null;
+    if (stack) css[f.token] = stack;
+  }
+  if (values.headingWeight) css["--okf-heading-weight"] = String(values.headingWeight);
+  if (values.radius !== undefined) {
+    const r = values.radius;
+    css["--radius-okf-sm"] = `${Math.round(r / 3)}px`;
+    css["--radius-okf"] = `${Math.round((r * 2) / 3)}px`;
+    css["--radius-okf-lg"] = `${r}px`;
+  }
+  if (values.lineHeight) css["--leading-okf-body"] = (values.lineHeight / 100).toFixed(2);
+  if (values.readingWidth) {
+    css["--container-okf-prose"] = READING_WIDTHS.find(
+      (w) => w.value === values.readingWidth,
+    )!.measure;
+  }
+  if (values.fontSize && values.fontSize !== LIMITS.fontSize.base) {
+    css["font-size"] = `${values.fontSize}%`;
+  }
+  return css;
+}
+
+/** Every attribute a variant can set on the element `html`. The rules stand in `variants.css`. */
+export const ATTRIBUTES = ["data-header", "data-heading-weight"] as const;
+
+/**
+ * The settings that act as attributes: the presets of the base, extended by
+ * the values of the custom variant. The defaults set no attribute.
+ */
+export function styleAttributes(
+  base: StyleId,
+  values: StyleValues = {},
+): Record<string, string> {
+  const presets = shippedStyle(base).presets;
+  const attributes: Record<string, string> = {};
+  // The parts of the header that have a colour of their own: those of the base
+  // and those the custom variant sets. Only for these the rules apply.
+  const parts = new Set<HeaderPart>(presets.header ?? []);
+  for (const c of HEADER_COLOURS) if (values[c.key]) parts.add(c.part);
+  if (parts.size > 0) {
+    attributes["data-header"] = HEADER_PARTS.filter((p) => parts.has(p)).join(" ");
+  }
+  if (values.headingWeight) attributes["data-heading-weight"] = "";
+  return attributes;
+}
+
+/** The texts of the shell as they apply with these values: set, or the defaults. */
+export function shellTexts(values: StyleValues, defaults: ShellTexts): ShellTexts {
+  return {
+    title: values.title ?? defaults.title,
+    footer: values.footer ?? defaults.footer,
+  };
+}
+
+/** Sets the texts of the shell into the page, only as text. Only in the browser. */
+export function applyShellTexts(texts: ShellTexts): void {
+  for (const t of SHELL_TEXTS) {
+    for (const place of document.querySelectorAll(`[${SHELL_ATTRIBUTE}="${t.slot}"]`)) {
+      place.textContent = texts[t.key];
+    }
+  }
+}
+
+/** Sets a variant on an element, as a rule `html`. Only in the browser. */
+export function applyStyle(
+  element: HTMLElement,
+  base: StyleId,
+  custom: { id: string; values: StyleValues } | null,
+): void {
+  for (const p of PROPERTIES) element.style.removeProperty(p);
+  for (const a of ATTRIBUTES) element.removeAttribute(a);
+  element.setAttribute("data-style", base);
+  for (const [name, value] of Object.entries(styleAttributes(base, custom?.values))) {
+    element.setAttribute(name, value);
+  }
+  if (!custom) {
+    element.removeAttribute("data-style-custom");
+    return;
+  }
+  element.setAttribute("data-style-custom", custom.id);
+  for (const [name, value] of Object.entries(styleCss(custom.values))) {
+    element.style.setProperty(name, value);
+  }
+}
+
+/* --- The script ------------------------------------------------------------ */
+
+/**
+ * The script behind `/style.js`: sets the variant that applies for everyone
+ * on the element `html`, before the page is painted. It holds only the
+ * identifier, attributes and checked values, never a value from the request,
+ * never a name or a text of a variant. The texts of the shell come from the
+ * server with the page.
+ */
+export function styleScript(applied: StyleId | CustomStyle): string {
+  const custom = typeof applied === "string" ? null : applied;
+  const base = custom ? custom.base : (applied as StyleId);
+  const data = {
+    s: base,
+    k: custom ? custom.id : null,
+    a: styleAttributes(base, custom?.values),
+    c: custom ? styleCss(custom.values) : {},
+  };
+  return (
+    `(function(){var v=${JSON.stringify(data)},d=document.documentElement,n;` +
+    `d.setAttribute("data-style",v.s);if(v.k)d.setAttribute("data-style-custom",v.k);` +
+    `for(n in v.a)d.setAttribute(n,v.a[n]);for(n in v.c)d.style.setProperty(n,v.c[n])})();\n`
+  );
+}
+
+/* --- Contrast ---------------------------------------------------------------- */
+
+function luminance(hex: string): number {
+  const channel = [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * channel[0] + 0.7152 * channel[1] + 0.0722 * channel[2];
+}
+
+/** The contrast ratio of two hex colours after WCAG, or null for another format. */
+export function contrast(a: string, b: string): number | null {
+  if (!COLOUR.test(a) || !COLOUR.test(b)) return null;
+  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (light + 0.05) / (dark + 0.05);
+}

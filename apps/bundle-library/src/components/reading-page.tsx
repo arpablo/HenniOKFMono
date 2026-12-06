@@ -144,7 +144,7 @@ export function ReadingPage({
           </div>
         </details>
         <article
-          className={`okf-page okf-page--${page.kind} mx-auto max-w-3xl`}
+          className={`okf-page okf-page--${page.kind} mx-auto max-w-okf-prose`}
           data-page={page.pageId}
         >
           {!root && <Breadcrumbs navigation={nav} t={t} />}

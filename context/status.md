@@ -153,6 +153,23 @@ Update after every step.
   `suggest=1`, the suggestions; the header uses `SearchField`
   (determinations BS and BT).
 
+## 2026-12-07: style variants
+
+- **`@okfmono/okf-styles`:** the shipped variants OKF, Standard and
+  Elegant with their token blocks (`variants.css`), Inter, Space Grotesk
+  and JetBrains Mono as files (`fonts.css`), the values of a custom
+  variant with their schema, CSS and script, the storage of the custom
+  variants and of the choice (decision 19, determinations BU to CC).
+- **`@okfmono/okf-react`:** the choice (`style-choice`), the editor
+  (`style-editor`, `style-customize`), the dialog and the state on the
+  page; the fonts as first tokens; "Layout" in the menu of the admin.
+- **`@okfmono/okf-accounts`:** the permission `styles`.
+- **`@okfmono/okf-next`:** `styles-route`, `StylesPage`,
+  `CustomizeStylePage`, `STYLE_PATHS`, `OKF_STYLE`.
+- **Both applications:** `/style.js` in the head, the texts of the shell,
+  `/settings/styles`, `/settings/styles/customize`, `/api/style`,
+  `/api/styles`; the browser tests in the project "styles".
+
 ## Open
 
 - The bundle viewer and the bundle library are tested with small bundles
@@ -170,6 +187,8 @@ Update after every step.
   transport HTTP+SSE of MCP is not served; MCP is tested with the clients of the SDK, not with Claude
   Code or another agent; agents see every bundle of the index.
 - A page that lists all comments.
+- Style variants: the editor is tested in the browser only on a desktop;
+  a dark variant and the colours of warnings are not there.
 - Sources: fetching from GitHub and Gitea over the network and with a
   token is not tested; downloading a zip file from an address is not part
   of the package.

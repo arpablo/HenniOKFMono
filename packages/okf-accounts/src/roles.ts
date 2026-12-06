@@ -31,14 +31,16 @@ export type Permission =
   /** Remove the comments of every account. */
   | "moderate"
   /** Use the MCP server, only with an API key. */
-  | "mcp";
+  | "mcp"
+  /** Choose the style variant for everyone and keep custom variants. */
+  | "styles";
 
 /** What a guest may do, without signing in. */
 const GUEST: readonly Permission[] = ["read"];
 
 const PERMISSIONS: Record<Role, readonly Permission[]> = {
   user: [...GUEST, "account", "comment"],
-  admin: [...GUEST, "account", "comment", "moderate", "users"],
+  admin: [...GUEST, "account", "comment", "moderate", "users", "styles"],
   /** The agent reads over MCP. */
   agent: [...GUEST, "account", "mcp"],
 };

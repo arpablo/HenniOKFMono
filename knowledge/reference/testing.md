@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T16:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T12:00:00Z" }
 ---
 
 # Running tests
@@ -41,9 +41,10 @@ resolves from the bundle root") refers to
 | `packages/okf-react/test/graph.test.tsx` | the sizes of the drawing, legend and list from the graph of a bundle, the notices, the closed panel of the local graph, the empty image viewer |
 | `packages/okf-react/test/tags.test.tsx` | the tag cloud with links, steps and counts in both languages, no tag, the pages of a tag |
 | `packages/okf-react/test/accounts.test.tsx` | signing in, the first admin, the menu by role, the user management with API keys only for an agent, the comments as text with who may change and remove them |
-| `packages/okf-accounts/test/accounts.test.ts` | roles and permissions, the first admin once, the checks of an account, passwords only as a hash, the last admin, API keys only for agents, who sends a request, no self-registration, the secret, the host of passkeys |
+| `packages/okf-accounts/test/accounts.test.ts` | roles and permissions (also `styles`), the first admin once, the checks of an account, passwords only as a hash, the last admin, API keys only for agents, who sends a request, no self-registration, the secret, the host of passkeys |
 | `packages/okf-comments/test/comments.test.ts` | who reads, writes, changes and removes comments; plain text, limits, a removed author |
 | `packages/okf-mcp/test/mcp.test.ts` | 401 without a key or with a session, 403, 413, 405 for GET and DELETE; tools, search, reading and a resource in the protocol 2026-07-28; the skills; clients of the 2025 era (SDK 2 and SDK 1) |
+| `packages/okf-styles/test/styles.test.ts` | the shipped variants and their token blocks, the font catalogue, the schema of a custom variant and what it refuses, CSS properties, attributes, the script, the contrast, the storage with choice, fall back and refusals |
 | `packages/okf-next/test/paths.test.ts` | the addresses of accounts: where to return, the sign-in page, notices |
 | `packages/okf-react/test/labels.test.ts` | the labels in both languages: keys, placeholders, every finding code |
 | `apps/bundle-viewer/test/app.test.ts` | the [Bundle viewer](../apps/bundle-viewer.md): configuration, addresses, language, a directory and a zip file read with its addresses, a new build after a change, a missing bundle, no configuration |
@@ -51,7 +52,7 @@ resolves from the bundle root") refers to
 | `tests/pipeline.test.tsx` | the way of [Using the packages](../guide/using-the-packages.md) |
 | `tests/examples.test.ts` | the bundles of `examples/`: exactly the five, each read without an error, conformant, OKF 0.3, and no key `x-` left in any front matter |
 | `tests/sources.test.ts` | from a list of sources to a searched index |
-| `tests/styles.test.ts` | the style sheet of `@okfmono/okf-react` compiled with the Tailwind CLI: tokens (also the colours of the graph), rules, utilities found through `@source`, no token without definition |
+| `tests/styles.test.ts` | the style sheet of `@okfmono/okf-react` compiled with the Tailwind CLI: tokens (also the colours of the graph), rules, utilities found through `@source`, no token without definition; with the fonts and the variants of `@okfmono/okf-styles` |
 | `tests/knowledge.test.ts` | this bundle: OKF 0.3, conformant, no finding, every page listed in its `index.md`, complete front matter |
 
 # Browser tests
@@ -69,6 +70,10 @@ creates the first admin on the page to sign in with the setup token of
 remembers the sessions in `.data-e2e/state`. `e2e/accounts.spec.ts` then
 checks signing in, the gates, comments, the last admin, and the key read
 over MCP with clients of the protocol 2026-07-28 and of the SDK 1.
+The project "styles" (`e2e/styles.spec.ts`) runs after all others,
+one test after another, because choosing a style variant changes every
+page: the refusals for a guest and a user, Standard and Elegant chosen by
+the admin with axe, and a custom variant saved in the editor and deleted.
 They cover what Vitest cannot: the drawing of the graph, the local graph,
 full screen, the image viewer, folders and tiles, the language switch. The
 workflow "Check" runs them after `npm run check`.

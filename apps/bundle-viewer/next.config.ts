@@ -14,6 +14,7 @@ const config: NextConfig = {
     "@okfmono/okf-next",
     "@okfmono/okf-react",
     "@okfmono/okf-sources",
+    "@okfmono/okf-styles",
   ],
   serverExternalPackages: ["better-sqlite3"],
   poweredByHeader: false,

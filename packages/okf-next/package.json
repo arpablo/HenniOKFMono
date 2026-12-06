@@ -2,7 +2,7 @@
   "name": "@okfmono/okf-next",
   "version": "0.1.0",
   "private": true,
-  "description": "The accounts, comments and MCP endpoint of an OKF application in Next.js: configuration, the session cookie, the server actions and the route of MCP",
+  "description": "The accounts, comments, MCP endpoint and style variants of an OKF application in Next.js: configuration, the session cookie, the server actions, the routes and the pages",
   "license": "Apache-2.0",
   "type": "module",
   "exports": {
@@ -13,7 +13,8 @@
     "@okfmono/okf-accounts": "*",
     "@okfmono/okf-comments": "*",
     "@okfmono/okf-mcp": "*",
-    "@okfmono/okf-react": "*"
+    "@okfmono/okf-react": "*",
+    "@okfmono/okf-styles": "*"
   },
   "peerDependencies": {
     "next": "^16.0.0",

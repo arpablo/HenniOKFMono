@@ -11,6 +11,14 @@ export const ACCOUNT_PATHS = {
   mcp: "/mcp",
 } as const;
 
+/** The addresses of the style variants: the choice, the editor, the routes. */
+export const STYLE_PATHS = {
+  choice: "/settings/styles",
+  customize: "/settings/styles/customize",
+  /** `app/style.js/route.ts`, the script in the head of every page. */
+  script: "/style.js",
+} as const;
+
 /** The page to sign in, with where to return after. */
 export function signInPath(next?: string | null): string {
   const safe = safeReturn(next);

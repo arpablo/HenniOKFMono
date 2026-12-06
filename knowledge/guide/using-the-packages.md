@@ -3,7 +3,7 @@ type: Guide
 title: Using the packages
 description: The way of an application from a directory of bundles to a searched and rendered page, step by step, with the code of the test that runs this way.
 tags: [usage, example, index, rendering]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T14:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T12:00:00Z" }
 ---
 
 # The way in five steps
@@ -110,7 +110,9 @@ The packages stop where an application begins. An application decides:
   dictionary that contains their sections) as `t` to the components;
 - the look beyond the components: it imports Tailwind CSS 4 and then
   `@okfmono/okf-react/styles.css`, and may give the tokens `okf` values of
-  its own (see [@okfmono/okf-react](../packages/okf-react.md));
+  its own (see [@okfmono/okf-react](../packages/okf-react.md)); with
+  [@okfmono/okf-styles](../packages/okf-styles.md) it adds the bundled
+  fonts and the style variants the admin chooses;
 - the graph: a page that renders `GraphView` with `bundleGraph()`, and a
   route that answers the local graph as JSON for `LocalGraph`
   ([The graph](../concepts/graph.md)); `ImageViewer` once in its layout;

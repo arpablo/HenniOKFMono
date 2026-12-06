@@ -66,10 +66,16 @@
   --color-okf-graph-10: #475569;
   --color-okf-graph-none: #8a8f98;
 
-  /* Fonts: headings, running text, code. */
-  --font-okf-display: ui-sans-serif, system-ui, sans-serif;
-  --font-okf-body: ui-sans-serif, system-ui, sans-serif;
-  --font-okf-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Fonts: headings, running text and controls, code. The first name of
+     each stack is a font of `@okfmono/okf-styles/fonts.css`; without it the
+     system font of the stack applies. */
+  --font-okf-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-okf-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-okf-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  /* The line height of running text and the width of a page to read. */
+  --leading-okf-body: 1.625;
+  --container-okf-prose: 48rem;
 
   /* Corners and the room above an anchor below a sticky header. */
   --radius-okf-sm: 0.25rem;
@@ -101,7 +107,7 @@
     --tw-prose-td-borders: var(--color-okf-line);
     font-family: var(--font-okf-body);
     font-size: 1.0625rem;
-    line-height: 1.625;
+    line-height: var(--leading-okf-body);
     color: var(--color-okf-text);
   }
   .okf-content :is(h1, h2, h3, h4, h5, h6) {
@@ -1469,6 +1475,414 @@
     margin: 0.35rem 0 0.5rem;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+  }
+
+  /* --- Style variants: the choice, the samples, the editor, the dialogs -------- */
+
+  .okf-style-choice {
+    min-width: 0;
+  }
+  .okf-style-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 1.25rem;
+    margin-top: 0.75rem;
+  }
+  .okf-style-card {
+    display: flex;
+    flex-direction: column;
+    border: 2px solid var(--color-okf-line);
+    border-radius: var(--radius-okf-lg);
+    background: var(--color-okf-canvas);
+  }
+  .okf-style-card:hover {
+    border-color: var(--color-okf-faint);
+  }
+  .okf-style-card--chosen,
+  .okf-style-card--chosen:hover {
+    border-color: var(--color-okf-accent);
+  }
+  .okf-style-card:has(:focus-visible) {
+    outline: 2px solid var(--color-okf-accent);
+    outline-offset: 2px;
+  }
+  .okf-style-card__label {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    cursor: pointer;
+  }
+  .okf-style-card__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .okf-style-card__name {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--color-okf-ink);
+  }
+  .okf-style-card__chosen {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-okf-accent);
+  }
+  .okf-style-card__sentence {
+    font-size: 0.875rem;
+    color: var(--color-okf-muted);
+  }
+  .okf-style-card__actions {
+    border-top: 1px solid var(--color-okf-line);
+    padding: 0.5rem 1rem;
+    text-align: right;
+    font-size: 0.875rem;
+  }
+
+  /* A small piece of page in the values of a variant: `data-style` sets the
+     tokens, so that every rule here reads them. */
+  .okf-style-sample {
+    border: 1px solid var(--color-okf-line);
+    border-radius: var(--radius-okf);
+    background: var(--color-okf-canvas);
+    padding: 0.9rem 1.1rem;
+    color: var(--color-okf-text);
+    font-family: var(--font-okf-body);
+  }
+  .okf-style-sample__label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-okf-muted);
+  }
+  .okf-style-sample__title {
+    margin-top: 0.25rem;
+    font-family: var(--font-okf-display);
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-okf-ink);
+  }
+  .okf-style-sample__text {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: var(--leading-okf-body);
+  }
+  .okf-style-sample__link {
+    color: var(--color-okf-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .okf-style-sample__row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+  }
+  .okf-style-sample__button {
+    border-radius: var(--radius-okf);
+    background: var(--color-okf-accent);
+    padding: 0.35rem 0.75rem;
+    font-weight: 500;
+    color: var(--color-okf-canvas);
+  }
+  .okf-style-sample__area {
+    border-radius: var(--radius-okf-sm);
+    background: var(--color-okf-surface);
+    padding: 0.35rem 0.75rem;
+    color: var(--color-okf-muted);
+  }
+
+  .okf-style-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .okf-style-buttons--end {
+    justify-content: flex-end;
+  }
+
+  .okf-style-editor__grid {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 2rem;
+  }
+  @media (min-width: 64rem) {
+    .okf-style-editor__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    }
+    .okf-style-editor__aside {
+      position: sticky;
+      top: 5rem;
+      align-self: start;
+    }
+  }
+  .okf-style-editor__controls {
+    min-width: 0;
+  }
+  .okf-style-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.5rem;
+    border-bottom: 1px solid var(--color-okf-line);
+  }
+  /* The chosen tab is underlined and bold, not only coloured. */
+  .okf-style-tab {
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+    padding: 0.75rem 0.25rem;
+    font-size: 0.9375rem;
+    color: var(--color-okf-text);
+    cursor: pointer;
+  }
+  .okf-style-tab:hover {
+    color: var(--color-okf-accent);
+  }
+  .okf-style-tab[aria-selected="true"] {
+    border-bottom-color: var(--color-okf-accent);
+    font-weight: 600;
+    color: var(--color-okf-ink);
+  }
+  .okf-style-tab:focus-visible,
+  .okf-style-segment:focus-visible,
+  .okf-style-font:focus-visible,
+  .okf-style-reset:focus-visible,
+  .okf-style-colour:focus-visible {
+    outline: 2px solid var(--color-okf-accent);
+    outline-offset: 2px;
+  }
+  .okf-style-panel {
+    margin-top: 1.5rem;
+  }
+  .okf-style-group {
+    border: 1px solid var(--color-okf-line);
+    border-radius: var(--radius-okf-lg);
+    padding: 1.25rem;
+  }
+  .okf-style-group__title {
+    padding: 0 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-okf-ink);
+  }
+  .okf-style-group__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .okf-style-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .okf-style-row__main {
+    flex: 1;
+    min-width: 0;
+  }
+  .okf-style-row__name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-okf-ink);
+  }
+  .okf-style-row__reset {
+    flex-shrink: 0;
+    width: 18px;
+  }
+  .okf-style-reset {
+    color: var(--color-okf-text);
+    cursor: pointer;
+  }
+  .okf-style-reset:hover {
+    color: var(--color-okf-accent);
+  }
+  .okf-style-hex {
+    flex-shrink: 0;
+    width: 6.5rem;
+    font-family: var(--font-okf-mono);
+  }
+  /* The colour field of the browser as a round area without its frame. */
+  .okf-style-colour {
+    flex-shrink: 0;
+    appearance: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 1px solid var(--color-okf-faint);
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+  }
+  .okf-style-colour::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+  .okf-style-colour::-webkit-color-swatch {
+    border: 0;
+    border-radius: 50%;
+  }
+  .okf-style-colour::-moz-color-swatch {
+    border: 0;
+    border-radius: 50%;
+  }
+  .okf-style-choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .okf-style-segments {
+    display: flex;
+  }
+  .okf-style-segment {
+    margin-left: -1px;
+    border: 1px solid var(--color-okf-faint);
+    padding: 0.35rem 0.75rem;
+    font-size: 0.875rem;
+    color: var(--color-okf-ink);
+    cursor: pointer;
+  }
+  .okf-style-segment:first-child {
+    margin-left: 0;
+    border-radius: var(--radius-okf) 0 0 var(--radius-okf);
+  }
+  .okf-style-segment:last-child {
+    border-radius: 0 var(--radius-okf) var(--radius-okf) 0;
+  }
+  .okf-style-segment:hover {
+    color: var(--color-okf-accent);
+  }
+  .okf-style-segment[aria-pressed="true"] {
+    position: relative;
+    border-color: var(--color-okf-accent);
+    background: var(--color-okf-accent);
+    font-weight: 600;
+    color: var(--color-okf-canvas);
+  }
+  .okf-style-slider {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .okf-style-slider__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+  }
+  .okf-style-slider input {
+    width: 100%;
+    accent-color: var(--color-okf-accent);
+  }
+  .okf-style-fonts {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0.5rem 0 1.25rem;
+  }
+  .okf-style-font {
+    width: 100%;
+    border: 2px solid var(--color-okf-line);
+    border-radius: var(--radius-okf);
+    padding: 0.6rem 1rem;
+    text-align: left;
+    cursor: pointer;
+  }
+  .okf-style-font:hover {
+    border-color: var(--color-okf-faint);
+  }
+  .okf-style-font[aria-pressed="true"] {
+    border-color: var(--color-okf-accent);
+  }
+  .okf-style-font__name {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-okf-muted);
+  }
+  .okf-style-font__sample {
+    display: block;
+    margin-top: 0.25rem;
+    overflow: hidden;
+    font-size: 1.25rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--color-okf-ink);
+  }
+  .okf-style-preview {
+    margin-top: 0.75rem;
+    border: 1px solid var(--color-okf-line);
+    border-radius: var(--radius-okf-lg);
+    background: var(--color-okf-canvas);
+    padding: 1.5rem;
+  }
+  .okf-style-preview__label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-okf-muted);
+  }
+  .okf-style-preview__title {
+    margin-top: 0.25rem;
+    font-family: var(--font-okf-display);
+    font-size: 1.75rem;
+    line-height: 1.2;
+    color: var(--color-okf-ink);
+  }
+  .okf-style-preview__text {
+    margin-top: 1rem;
+    font-size: 1.0625rem;
+    line-height: var(--leading-okf-body);
+  }
+
+  /* The dialogs of the choice and the editor: centred, with a darkened ground. */
+  .okf-style-dialog {
+    margin: auto;
+    width: min(40rem, calc(100vw - 2rem));
+    max-height: min(44rem, calc(100dvh - 2rem));
+    padding: 0;
+    border: 1px solid var(--color-okf-line);
+    border-radius: var(--radius-okf-lg);
+    background: var(--color-okf-canvas);
+    color: var(--color-okf-text);
+  }
+  .okf-style-dialog::backdrop {
+    background: rgb(0 0 0 / 0.4);
+  }
+  .okf-style-dialog__frame {
+    display: flex;
+    flex-direction: column;
+    max-height: inherit;
+  }
+  .okf-style-dialog__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--color-okf-line);
+    padding: 1rem 1.5rem;
+  }
+  .okf-style-dialog__title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-okf-ink);
+  }
+  .okf-style-dialog__body {
+    overflow-y: auto;
+    padding: 1.25rem 1.5rem;
   }
 
   /* The search field of a header with its suggestions. */

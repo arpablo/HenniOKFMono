@@ -6,6 +6,8 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 @import "@okfmono/okf-react/styles.css";
+@import "@okfmono/okf-styles/fonts.css";
+@import "@okfmono/okf-styles/variants.css";
 
 @source "./";
 @source "../components";
