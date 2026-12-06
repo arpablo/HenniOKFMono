@@ -37,6 +37,13 @@ On 2026-12-06:
 7. **The graph and the image viewer for several applications**
    (2026-12-06). A graph is limited to one bundle or is the local graph of
    a page.
+8. **Determination T confirmed** (2026-12-06): the graph splits in two
+   modules of `@okfmono/okf-index`, `graph-model` (types, `GRAPH_LIMIT`
+   5000, `TYPE_COLOURS` 10, `typeSlots()`, `degreesOf()`; no import, safe
+   in the browser) and `graph` (`bundleGraph()`, `localGraph()`,
+   `readGraphRequest()`, `graphFor()`). A node's id is its `pageId`, since
+   a graph never leaves its bundle. Without an index the functions answer
+   null; an unknown bundle or page gives an empty graph.
 
 ## Determined by Claude, unconfirmed
 
@@ -124,12 +131,6 @@ On 2026-12-06:
   which the application tells it with `tokenSet`; the value never reaches
   the component. The error of a source stays English (`lang="en"`), as does
   the text of a finding.
-- **T. The graph splits in two modules of `@okfmono/okf-index`:**
-  `graph-model` (types, `GRAPH_LIMIT` 5000, `TYPE_COLOURS` 10,
-  `typeSlots()`, `degreesOf()`; no import, safe in the browser) and
-  `graph` (`bundleGraph()`, `localGraph()`, `readGraphRequest()`,
-  `graphFor()`). A node's id is its `pageId`, since a graph never leaves
-  its bundle. Without an index the functions answer null.
 - **U. Nodes and edges:** every page is a node; edges are the links
   between any two pages (`page_link`, kind `link`) and the path fields of
   concepts (`edge`). Options `files` and `orphans` for the graph of a

@@ -50,8 +50,8 @@ Update after every step.
 ## 2026-12-06: graph and image viewer
 
 - **`@okfmono/okf-index`:** `graph-model` and `graph`, the graph of a
-  bundle and the local graph of a page (decision 7, determinations T and
-  U).
+  bundle and the local graph of a page (decision 7; decision 8, the
+  confirmed determination T; determination U).
 - **`@okfmono/okf-react`:** `graph-canvas`, `graph-parts`, `graph-view`,
   `local-graph` and `image-viewer`, the labels `graph`, the colours of the
   graph and the rules of graph and viewer in `styles.css` (determinations
