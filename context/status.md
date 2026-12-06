@@ -64,11 +64,11 @@ Update after every step.
 ## Open
 
 - No application in `apps/` yet; the components and the style sheet are
-  checked as markup and compiled CSS, not in a browser.
+  checked as markup and compiled CSS, and the graph and the image viewer
+  once by hand in a browser.
 - A dark variant of the tokens.
 - An automated browser test of the graph and the image viewer; it needs
   an application.
-- Confirmation of the determinations in `decisions.md`.
 - Publishing the packages to a registry.
 - Search: stemming.
 - Sources: fetching from GitHub and Gitea over the network and with a

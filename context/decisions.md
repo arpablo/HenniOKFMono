@@ -3,8 +3,9 @@
 What the user decided and what Claude determined, with date. Read before
 changing a determination, before asking a question that may already be
 decided, or before entering a new decision. New decisions of the user are
-appended with the next number. Own determinations go into the second list
-with the next letter and are named to the user. A changed decision stays
+appended with the next number. Own determinations go into the last list,
+"unconfirmed", with the next letter and are named to the user; once
+confirmed they move to the list "confirmed". A changed decision stays
 with its date; the new one gets a number of its own.
 
 ## Decided by the user
@@ -59,8 +60,13 @@ On 2026-12-06:
    - X. `ImageViewer` is rendered once in the layout, finds
      `.okf-content img.okf-image` (or `selector`) after every change of
      page and opens a modal dialog; images inside links stay links.
+10. **Determinations A to S confirmed** (2026-12-06), as they stand below
+    under "Determined by Claude, confirmed".
 
-## Determined by Claude, unconfirmed
+## Determined by Claude, confirmed
+
+Confirmed by the user with decision 10 (A to S); T to X moved up as
+decisions 8 and 9.
 
 On 2026-12-06:
 
@@ -146,3 +152,7 @@ On 2026-12-06:
   which the application tells it with `tokenSet`; the value never reaches
   the component. The error of a source stays English (`lang="en"`), as does
   the text of a finding.
+
+## Determined by Claude, unconfirmed
+
+None at present. The next determination gets the letter Y.

@@ -161,9 +161,7 @@ The full list is in `context/memory.md`.
 
 - No application yet. The first one in `apps/` will show what the packages
   still lack (for example a ready media route); the shared components and
-  their style sheet are not yet checked in a browser.
-- The confirmation of the determinations in `context/decisions.md`, among
-  them the package scope `@okfmono`.
+  their style sheet were tried in a browser only once, by hand.
 - The packages are private and unpublished; whether and how to publish
   them to a registry is open.
 - Search: stemming is open.
