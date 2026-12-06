@@ -96,7 +96,8 @@ Update after every step.
   `@okfmono/okf-react`, links on the tags of `HeadLine`; `/tags` in both
   applications, in the library by bundle or folder (AP to AR).
 - **Graph:** the library has `/graph` with a choice of the bundle in the
-  header, in place of `/bundles/<slug>/graph` (AS).
+  header, in place of `/bundles/<slug>/graph` (AS). AN to AS confirmed
+  with decision 14.
 - **Tests:** 24 test files, 231 tests pass, 6 skip without
   `OKF_TEST_BUNDLES`; 15 browser tests of the viewer and 15 of the
   library pass.
