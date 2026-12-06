@@ -7,6 +7,7 @@ import {
   listPages,
   outline,
   sequence,
+  trail,
 } from "./read";
 import { bundleHrefOf, mediaHrefOf, pageHrefOf } from "./config";
 import { isImage } from "@okfmono/okf/media";
@@ -154,4 +155,44 @@ export function tableOfContents(
     else parts.push({ title: null, entries: [entry(n)] });
   }
   return parts;
+}
+
+/** A page as a link: its title and address. */
+export type PageLink = { title: string; href: string };
+
+/** The page of a bundle with this pageId as a link, or null. */
+export function pageLink(view: BundleView, pageId: string): PageLink | null {
+  const p = view.byId.get(pageId);
+  return p ? { title: p.title, href: pageHrefOf(view.bundle.slug, p.route) } : null;
+}
+
+/** Where a page stands in its bundle: breadcrumb, previous and next, its number. */
+export type PageNavigation = {
+  /** The bundle, as the first step of the breadcrumb. */
+  bundle: PageLink;
+  /** The steps of the outline above the page, from the top; a folder without index is no link. */
+  trail: Array<{ title: string; href: string | null }>;
+  previous: PageLink | null;
+  next: PageLink | null;
+  /** The number of the page in the order of the outline, or null when the outline does not show it. */
+  position: { number: number; count: number } | null;
+};
+
+/** The navigation of a page from the outline of its bundle. */
+export function pageNavigation(view: BundleView, pageId: string): PageNavigation {
+  const slug = view.bundle.slug;
+  const order = sequence(slug).map((s) => s.pageId);
+  const at = order.indexOf(pageId);
+  return {
+    bundle: { title: view.bundle.title, href: bundleHrefOf(slug) },
+    trail: trail(slug, pageId)
+      .slice(0, -1)
+      .map((n) => {
+        const link = n.pageId ? pageLink(view, n.pageId) : null;
+        return { title: n.title, href: link?.href ?? null };
+      }),
+    previous: at > 0 ? pageLink(view, order[at - 1]) : null,
+    next: at >= 0 && at + 1 < order.length ? pageLink(view, order[at + 1]) : null,
+    position: at >= 0 ? { number: at + 1, count: order.length } : null,
+  };
 }

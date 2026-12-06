@@ -1,0 +1,124 @@
+import Link from "next/link";
+import type {
+  PageLink,
+  PageNavigation,
+  TocEntryView,
+  TocSectionView,
+} from "@okfmono/okf-index/view";
+import { format } from "./i18n";
+import type { OkfLabels } from "./labels-en";
+
+/**
+ * Where a reader stands in a bundle: the breadcrumb, previous and next page,
+ * and the table of contents from the outline. The data comes from
+ * `pageNavigation()` and `tableOfContents()` of `@okfmono/okf-index/view`.
+ */
+
+export function Breadcrumbs({
+  navigation,
+  t,
+}: {
+  navigation: Pick<PageNavigation, "bundle" | "trail">;
+  t: OkfLabels;
+}) {
+  return (
+    <nav aria-label={t.reading.breadcrumbs} className="okf-breadcrumbs">
+      <ol>
+        <li>
+          <Link href={navigation.bundle.href}>{navigation.bundle.title}</Link>
+        </li>
+        {navigation.trail.map((c, i) => (
+          <li key={i}>{c.href ? <Link href={c.href}>{c.title}</Link> : c.title}</li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+function Neighbour({
+  page,
+  direction,
+  t,
+}: {
+  page: PageLink | null;
+  direction: "previous" | "next";
+  t: OkfLabels;
+}) {
+  if (!page) return <span />;
+  const next = direction === "next";
+  return (
+    <Link
+      href={page.href}
+      rel={next ? "next" : "prev"}
+      className={`okf-neighbour okf-neighbour--${direction}`}
+    >
+      <span className="okf-neighbour__label">{next ? t.reading.next : t.reading.previous}</span>
+      <span className="okf-neighbour__title">{page.title}</span>
+    </Link>
+  );
+}
+
+/** Previous and next page in the order of the outline, with the number of the page. */
+export function PageNeighbours({
+  navigation,
+  t,
+}: {
+  navigation: Pick<PageNavigation, "previous" | "next" | "position">;
+  t: OkfLabels;
+}) {
+  const { previous, next, position } = navigation;
+  if (!previous && !next) return null;
+  return (
+    <nav aria-label={t.reading.paging} className="okf-neighbours">
+      <Neighbour page={previous} direction="previous" t={t} />
+      <Neighbour page={next} direction="next" t={t} />
+      {position && (
+        <p className="okf-neighbours__position">
+          {format(t.reading.pageOf, { number: position.number, count: position.count })}
+        </p>
+      )}
+    </nav>
+  );
+}
+
+type Item = TocEntryView | { title: string; entries: Item[] };
+
+function Entries({ entries }: { entries: Item[] }) {
+  return (
+    <ul className="okf-toc__list">
+      {entries.map((e, i) =>
+        "entries" in e ? (
+          <li key={i} className="okf-toc__group">
+            <span className="okf-toc__group-title">{e.title}</span>
+            <Entries entries={e.entries} />
+          </li>
+        ) : (
+          <li key={i} className="okf-toc__entry">
+            {e.href ? (
+              <Link href={e.href} aria-current={e.active ? "page" : undefined}>
+                {e.text}
+              </Link>
+            ) : (
+              <span>{e.text}</span>
+            )}
+          </li>
+        ),
+      )}
+    </ul>
+  );
+}
+
+/** The table of contents of a bundle; the current page is marked with `aria-current`. */
+export function TableOfContents({ sections, t }: { sections: TocSectionView[]; t: OkfLabels }) {
+  if (sections.length === 0) return null;
+  return (
+    <nav aria-label={t.reading.toc} className="okf-toc">
+      {sections.map((s, i) => (
+        <div key={i} className="okf-toc__section">
+          {s.title && <p className="okf-toc__title">{s.title}</p>}
+          <Entries entries={s.entries as Item[]} />
+        </div>
+      ))}
+    </nav>
+  );
+}

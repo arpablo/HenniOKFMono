@@ -35,9 +35,23 @@ Update after every step.
   `OKF_TEST_BUNDLES`; Git is tested against local repositories over
   `file:`, not against GitHub or Gitea.
 
+## 2026-12-06: shared components and style sheet
+
+- **`@okfmono/okf-react`:** the modules `findings`, `sources`,
+  `navigation`, `linked-from` and `search-results`, the labels `sources`
+  and `search`, and `styles.css` for Tailwind CSS 4 (decision 6,
+  determinations O to S). `head-line` uses classes of the style sheet
+  instead of utilities.
+- **`@okfmono/okf-index`:** `pageLink()` and `pageNavigation()` in `view`.
+- **Tests:** 17 test files, 170 tests pass, 6 skip without
+  `OKF_TEST_BUNDLES`; `tests/styles.test.ts` compiles the style sheet with
+  the Tailwind CLI.
+
 ## Open
 
-- No application in `apps/` yet.
+- No application in `apps/` yet; the components and the style sheet are
+  checked as markup and compiled CSS, not in a browser.
+- A dark variant of the tokens.
 - Confirmation of the determinations in `decisions.md`.
 - Publishing the packages to a registry.
 - Search: stemming.

@@ -10,7 +10,9 @@ rest of the knowledge is. What is not needed for every task lies under
 Status 2026-12-06: **the monorepo is set up** with four packages,
 `@okfmono/okf`, `@okfmono/okf-sources`, `@okfmono/okf-index` and
 `@okfmono/okf-react`, their tests, and the bundle `knowledge/` that
-explains the repository. No application exists yet; `apps/` is the place
+explains the repository. `@okfmono/okf-react` holds the shared components
+(findings, sources, navigation, "Linked from", search results) and a
+shared style sheet that needs Tailwind CSS 4. No application exists yet; `apps/` is the place
 for them. Details in `context/status.md`, open points below.
 
 ## What this repository is
@@ -33,7 +35,7 @@ compiles them along with its own code.
 | `packages/okf/` | the reading core: front matter, timestamps, actors, the resolver, the metadata model, trust, the outline, the bundle reader, findings; the fixtures in `test/fixtures/bundles/` |
 | `packages/okf-sources/` | the sources of bundles: directory, zip file, Git repository, each with one bundle or several; the list of sources, fetching, unpacking |
 | `packages/okf-index/` | the SQLite index: configuration, schema, build, read, search, the views of a reading page |
-| `packages/okf-react/` | the React components and their labels in English and German |
+| `packages/okf-react/` | the React components, their labels in English and German, and the shared style sheet `src/styles.css` for Tailwind CSS 4 |
 | `apps/` | applications built from the packages (none yet) |
 | `tests/` | tests across packages and the test of `knowledge/` |
 | `test-support/` | helpers shared by the tests |
@@ -152,12 +154,14 @@ The full list is in `context/memory.md`.
   its `package.json`; the other packages export `./*` to `src/*.ts`.
 - **A new finding code** needs its label in both label sets; the test of
   the labels checks it.
+- **A new class `okf-*`** gets its rule in `packages/okf-react/src/styles.css`,
+  which reads only tokens it defines; `tests/styles.test.ts` compiles it.
 
 ## Open points
 
 - No application yet. The first one in `apps/` will show what the packages
-  still lack (for example a ready media route or a style sheet for the
-  class names `okf-*`).
+  still lack (for example a ready media route); the shared components and
+  their style sheet are not yet checked in a browser.
 - The confirmation of the determinations in `context/decisions.md`, among
   them the package scope `@okfmono`.
 - The packages are private and unpublished; whether and how to publish

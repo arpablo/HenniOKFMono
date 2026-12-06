@@ -50,9 +50,9 @@ export function HeadLine({
   if (page.tags.length > 0) {
     rows.push([
       t.reading.tags,
-      <ul key="t" className="okf-tags inline">
+      <ul key="t" className="okf-tags">
         {page.tags.map((tag, i) => (
-          <li key={tag} className="inline">
+          <li key={tag}>
             {i > 0 && ", "}
             {tag}
           </li>
@@ -68,11 +68,11 @@ export function HeadLine({
   }
   if (rows.length === 0) return null;
   return (
-    <dl className="okf-head mt-4 flex flex-wrap gap-x-5 gap-y-1 font-sans text-sm text-muted">
+    <dl className="okf-head">
       {rows.map(([name, value]) => (
-        <div key={name} className="flex gap-1.5">
+        <div key={name} className="okf-head__item">
           <dt>{name}:</dt>
-          <dd className="break-words text-ink">{value}</dd>
+          <dd className="okf-head__value">{value}</dd>
         </div>
       ))}
     </dl>

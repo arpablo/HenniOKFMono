@@ -1,5 +1,6 @@
 # Changes to this bundle
 
 ## 2026-12-06
+* **Update**: five shared components and a shared style sheet in [@okfmono/okf-react](packages/okf-react.md): findings, the list of sources, the navigation of a page, "Linked from" and the parts of a search page, styled by `styles.css` for Tailwind CSS 4; `pageLink()` and `pageNavigation()` in [@okfmono/okf-index](packages/okf-index.md). [Package graph](structure/package-graph.md), [Start here](guide/start-here.md), [Using the packages](guide/using-the-packages.md) and [Tests](reference/testing.md) follow.
 * **Create**: the package `@okfmono/okf-sources` with the pages [@okfmono/okf-sources](packages/okf-sources.md) and [Sources](concepts/sources.md): a directory, a zip file or a Git repository as source, with one bundle or several. [Package graph](structure/package-graph.md), [Start here](guide/start-here.md), [Using the packages](guide/using-the-packages.md), [Finding codes](reference/findings.md) and [Tests](reference/testing.md) follow.
 * **Create**: the bundle with the sections Guide, Structure, Packages, Concepts and Reference, describing the repository at its baseline: the packages `@okfmono/okf`, `@okfmono/okf-index` and `@okfmono/okf-react`.

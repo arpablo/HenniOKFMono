@@ -1,19 +1,23 @@
 ---
 type: Package
 title: "@okfmono/okf-react"
-description: React components for a page of an OKF bundle, what each needs as props, the labels in English and German, and the rules the components keep.
-tags: [package, react, rendering, i18n, trust]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T06:40:00Z" }
+description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, "Linked from", search results), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
+tags: [package, react, rendering, i18n, trust, tailwind]
+generated: { by: claude-code/2.1.337, at: "2026-12-06T08:00:00Z" }
 ---
 
 # What it is for
 
 `@okfmono/okf-react` renders what the other packages read: the body of a
 page, the trust display, the contract card of an Attested
-Computation, the head line and the front matter. The components are server
-components of React 19 (only `tier-badge` is a client component), bring
-class names but no style sheet, and take every word from a set of labels
-`t`.
+Computation, the head line and the front matter, and the parts that
+several applications share around a page: the findings, the list of
+sources, the breadcrumb with previous and next page and the table of
+contents, the panel "Linked from", and the parts of a search page. The
+components are server components of React 19 (only `tier-badge` is a
+client component), set class names `okf-*`, take every word from a set of
+labels `t`, and get their look from the shared style sheet `styles.css`,
+which needs Tailwind CSS 4.
 
 # Modules
 
@@ -26,11 +30,17 @@ class names but no style sheet, and take every word from a set of labels
 | `head-line` | type, path, resource, tags and the last change of a page | `HeadLine`, `HeadLinePage` |
 | `path-field` | a path field as a link to a page or a file, or as text | `PathFieldView`, `Lookup` |
 | `front-matter` | the disclosure with the raw front matter | `AllFrontMatter` |
+| `findings` | findings by severity, errors first and info folded, and grouped by bundle; the text of a finding stays English | `FindingItem`, `FindingGroups`, `FindingsByBundle` |
+| `sources` | the sources of an application with kind, place, layout, ref, path, the token variable (name and whether it is set, never the value), the fetched state, the bundles and the last error, from `loadSources()` of `@okfmono/okf-sources` | `SourceList` |
+| `navigation` | the breadcrumb, previous and next page with the number of the page, and the table of contents, from `pageNavigation()` and `tableOfContents()` of `@okfmono/okf-index/view` | `Breadcrumbs`, `PageNeighbours`, `TableOfContents` |
+| `linked-from` | the panel "Linked from" (on a deprecated page "Still linked from"), grouped by the kind of edge, from `edgesTo()` and `pageLink()` | `LinkedFrom` |
+| `search-results` | the parts of a search page: the count, the filter by bundle, the facets as fields of the application's form, the hits with markers and excerpt, the paging | `ResultCount`, `BundleFilter`, `SearchFacets`, `SearchHits`, `Excerpt`, `Paging` |
+| `styles.css` | the shared style sheet for Tailwind CSS 4: `@source`, the tokens `okf`, the rules of the classes `okf-*` | (a CSS file) |
 | `markers` | the compact markers of a list entry (tier, deprecated, stale, malformed) and the same as words | `CompactMarkers`, `outlineSuffix()` |
 | `time` | an instant in UTC in the language of the UI, the raw value as tooltip | `Instant`, `formatInstant()` |
 | `icons` | the line icons of actors, tiers and lifecycle | `PersonIcon`, `GroupIcon`, `GearIcon`, `ToolIcon`, `ReviewedIcon`, `ConfirmedIcon`, `UnverifiedIcon`, `ClockIcon`, `ArchiveIcon`, `DraftIcon` |
 | `fill` | placeholders of a label filled with React nodes | `fill()` |
-| `labels-en`, `labels-de` | the labels: sections `reading`, `trust`, `markers`, `contract`, `findings` | `okfEn`, `okfDe`, `OkfLabels` |
+| `labels-en`, `labels-de` | the labels: sections `reading`, `trust`, `markers`, `contract`, `findings`, `sources`, `search` | `okfEn`, `okfDe`, `OkfLabels` |
 | `i18n` | the languages the labels know, the tags for `Intl`, `format()` | `LOCALES`, `Locale`, `INTL_LOCALE`, `toLocale()`, `format()` |
 | `media-view` | the shape of a file the renderer embeds or links | `MediaView` |
 
@@ -43,6 +53,39 @@ is. `OkfMarkdown` takes the subset `RenderLabels` in its context, which
 `okfEn.reading` satisfies. Placeholders are `{name}` and are filled with
 `format()`. A test checks that both label sets have the same keys and
 placeholders and name every finding code.
+
+# The style sheet
+
+The components need Tailwind CSS 4 (a peer dependency). An application
+imports the style sheet after Tailwind, in its own style sheet:
+
+```css
+@import "tailwindcss";
+@import "@okfmono/okf-react/styles.css";
+```
+
+The style sheet brings three things:
+
+- **`@source "./"`**, so that Tailwind scans the components of the package
+  and generates the few utilities they use, such as `sr-only`.
+- **Tokens in `@theme`**, every one named `okf`: the colours
+  `--color-okf-canvas`, `-surface`, `-line`, `-ink`, `-text`, `-muted`,
+  `-faint`, `-accent`, `-accent-hover`, `-accent-soft`, `-code`,
+  `-code-ink`, `-human`, `-machine`, `-unverified`, `-lifecycle`, `-error`,
+  `-warning`, `-info`; the fonts `--font-okf-display`, `-body`, `-mono`
+  (system stacks, no font files); the corners `--radius-okf-sm`, `-okf`,
+  `-okf-lg`; and `--spacing-okf-anchor`, the room above an anchor under a
+  sticky header. Tailwind makes utilities of them as well
+  (`text-okf-muted`, `bg-okf-surface`). An application sets its own values
+  in a later `@theme` block or under a selector of its own, such as a dark
+  variant.
+- **The rules of the classes `okf-*`** in the layer `components`, so that a
+  utility on an element still wins. They read only the tokens above;
+  `.okf-content` also sets the `--tw-prose-*` variables for
+  `@tailwindcss/typography`, which the application may add for `prose`.
+
+A test compiles the style sheet with the Tailwind CLI and checks the
+tokens, the rules and the utilities found through `@source`.
 
 # Rules the components keep
 
@@ -57,8 +100,16 @@ placeholders and name every finding code.
 - **Words of the standard only.** The trust display never says "true",
   "correct", "approved" or "attested"; stale means "due for review". The
   contract card offers nothing to run.
-- **No style.** Class names `okf-*` are the hooks; the
-  application brings the CSS.
+- **One style sheet, by class names.** The markup carries class names
+  `okf-*` and data attributes (`data-severity`, `data-kind`, `data-row`),
+  not utilities; the look stands in `styles.css`. Every signal also
+  stands in words or an icon, never in colour alone.
+- **The state of a search stands in the address.** The facets are fields
+  for the application's form (method GET, the names `readFilter()` reads);
+  the bundle filter and the paging are links the application builds with
+  `href`.
+- **A token is named, never shown.** `SourceList` shows the name of a token
+  variable and whether it is set, which the application tells it.
 - **`markdown` needs Node** (`node:crypto` for `placeId()`), so it renders
   on the server. `next/link` is imported for links between pages.
 
@@ -67,4 +118,6 @@ placeholders and name every finding code.
 `packages/okf-react/test/`: `reading` (the renderer with links,
 footnotes, images and ids; the contract card; badges,
 banners and panels with a fixed clock on the index of the fixtures; the
-table of contents) and `labels`.
+table of contents), `components` (findings, sources, navigation, "Linked
+from" and the parts of a search page) and `labels`. `tests/styles.test.ts`
+compiles the style sheet.

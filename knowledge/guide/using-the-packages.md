@@ -3,7 +3,7 @@ type: Guide
 title: Using the packages
 description: The way of an application from a directory of bundles to a searched and rendered page, step by step, with the code of the test that runs this way.
 tags: [usage, example, index, rendering]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T07:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T08:00:00Z" }
 ---
 
 # The way in five steps
@@ -108,6 +108,7 @@ The packages stop where an application begins. An application decides:
   of `mediaType()` of `@okfmono/okf/media`;
 - the language of the UI: it passes `okfEn` or `okfDe` (or its own
   dictionary that contains their sections) as `t` to the components;
-- the look: the components set class names (`okf-*`) and
-  bring no style sheet;
+- the look beyond the components: it imports Tailwind CSS 4 and then
+  `@okfmono/okf-react/styles.css`, and may give the tokens `okf` values of
+  its own (see [@okfmono/okf-react](../packages/okf-react.md));
 - who may do what: the packages know no accounts or roles.

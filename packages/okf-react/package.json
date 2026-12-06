@@ -2,22 +2,28 @@
   "name": "@okfmono/okf-react",
   "version": "0.1.0",
   "private": true,
-  "description": "React components that render OKF pages: the Markdown renderer, trust display, contract card, head line",
+  "description": "React components for OKF applications: the Markdown renderer, trust display, contract card, head line, navigation, linked-from, search results, findings and sources, with a shared Tailwind style sheet",
   "license": "Apache-2.0",
   "type": "module",
   "exports": {
     "./contract-card": "./src/contract-card.tsx",
     "./fill": "./src/fill.tsx",
+    "./findings": "./src/findings.tsx",
     "./front-matter": "./src/front-matter.tsx",
     "./head-line": "./src/head-line.tsx",
     "./i18n": "./src/i18n.ts",
     "./icons": "./src/icons.tsx",
     "./labels-de": "./src/labels-de.ts",
     "./labels-en": "./src/labels-en.ts",
+    "./linked-from": "./src/linked-from.tsx",
     "./markdown": "./src/markdown.tsx",
     "./markers": "./src/markers.tsx",
     "./media-view": "./src/media-view.ts",
+    "./navigation": "./src/navigation.tsx",
     "./path-field": "./src/path-field.tsx",
+    "./search-results": "./src/search-results.tsx",
+    "./sources": "./src/sources.tsx",
+    "./styles.css": "./src/styles.css",
     "./tier-badge": "./src/tier-badge.tsx",
     "./time": "./src/time.tsx",
     "./trust": "./src/trust.tsx"
@@ -25,7 +31,11 @@
   "dependencies": {
     "@okfmono/okf": "*",
     "@okfmono/okf-index": "*",
+    "@okfmono/okf-sources": "*",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.3.0"
   }
 }

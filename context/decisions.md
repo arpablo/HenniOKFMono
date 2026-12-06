@@ -27,6 +27,13 @@ On 2026-12-06:
    one bundle, a Git repository (GitHub, Gitea or any other host) that is
    one bundle, a directory with several bundles and a Git repository with
    several bundles.
+6. **Shared UI components with one style sheet; Tailwind may be assumed**
+   (2026-12-06). `@okfmono/okf-react` takes over five parts several
+   applications need: the findings, the list of sources, the navigation of
+   a page (breadcrumb, previous and next, table of contents), "Linked
+   from", and the search results (excerpt, count, bundle filter, facets,
+   hits, paging), with a style sheet they share. The style sheet may
+   require Tailwind CSS 4.
 
 ## Determined by Claude, unconfirmed
 
@@ -91,3 +98,26 @@ On 2026-12-06:
 - **N. Findings of sources** carry the source id as scope: `source-fetch`
   when fetching, unpacking or reading fails (the last state stays),
   `source-empty` when a source has no bundle.
+- **O. The style sheet is `@okfmono/okf-react/styles.css`** for Tailwind
+  CSS 4, a peer dependency. It holds `@source "./"`, the tokens in `@theme`
+  and the rules of the classes `okf-*` in `@layer components`. The markup
+  keeps semantic class names, not utilities; only `sr-only` stays a
+  utility.
+- **P. The tokens are named `okf`** (`--color-okf-*`, `--font-okf-*`,
+  `--radius-okf*`, `--spacing-okf-anchor`), so they meet no token of an
+  application. Their defaults are a calm light palette in `oklch`; the
+  fonts are system stacks, no font files ship.
+- **Q. The components take data, not queries.** `LinkedFrom` takes the
+  edges and a function `page`; the navigation takes `pageNavigation()`;
+  the search parts take the `SearchResult` and functions `href` for the
+  addresses. The state of a search stays in the address: the facets are
+  fields of the application's form (method GET), the bundle filter and the
+  paging are links.
+- **R. `pageLink()` and `pageNavigation()` in `@okfmono/okf-index/view`**
+  give a page as title and address and the navigation of a page (bundle,
+  trail without the page itself, previous and next in the order of the
+  outline, the position).
+- **S. `SourceList` names a token variable and says whether it is set**,
+  which the application tells it with `tokenSet`; the value never reaches
+  the component. The error of a source stays English (`lang="en"`), as does
+  the text of a finding.

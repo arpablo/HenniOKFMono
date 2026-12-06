@@ -11,7 +11,7 @@ when an unexpected error occurs. New entries with date.
 | Runtime | Node 22 (`.nvmrc`), npm 10 in the container, npm 11 for the lock file |
 | Language | TypeScript 5.9 |
 | Checking | Vitest 4.1, ESLint 9.39 with `typescript-eslint` 8 and `eslint-plugin-react-hooks` 7, Prettier 3 |
-| Libraries | `yauzl` 3.4 (and `yazl` 3.3 for the tests), `better-sqlite3` 13, `js-yaml` 4, `mdast-util-from-markdown` 2, `react-markdown` 10, `remark-gfm` 4, React 19, Next.js 16 (for `next/link`) |
+| Libraries | `yauzl` 3.4 (and `yazl` 3.3 for the tests), `better-sqlite3` 13, `js-yaml` 4, `mdast-util-from-markdown` 2, `react-markdown` 10, `remark-gfm` 4, React 19, Next.js 16 (for `next/link`), Tailwind CSS 4.3 with `@tailwindcss/cli` (for the test of the style sheet) |
 
 ## npm
 
@@ -59,3 +59,18 @@ when an unexpected error occurs. New entries with date.
   all, catches every broken link of `knowledge/`.
 - **Links to files of the repository** are written as code, not as links:
   they leave the bundle and would be `path-outside`.
+
+## Tailwind CSS 4
+
+- **A package brings its classes with `@source "./"`** (2026-12-06) in
+  its style sheet; the path is relative to the style sheet, so Tailwind
+  scans the components of the package although they lie in
+  `node_modules` or the workspace. Without it a utility used only there
+  (`sr-only`) is missing from the CSS of the application.
+- **Tokens in `@theme` become utilities too:** `--color-okf-muted` gives
+  `text-okf-muted`. Tailwind 4 writes only the variables that are used
+  into `:root` unless `@theme static` is set; the rules read them with
+  `var()`, which counts as use.
+- **`react-dom/server` orders attributes as written:** `checked` comes
+  before `value` when `defaultChecked` is set; a test matches attributes
+  one by one, not as a string.
