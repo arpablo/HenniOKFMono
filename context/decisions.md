@@ -20,14 +20,8 @@ On 2026-12-06:
    language model can learn its way around from it.
 3. **Language.** The chat with the user is German; every file of the
    repository is English.
-4. **No knowledge base for now.** The package `@okfmono/okf-knowledge-base`
-   is removed; a knowledge base starts anew when it is needed. Nothing of
-   it is kept in the other packages.
-5. **No extensions of the format.** The packages read OKF as the standard
-   defines it and add nothing to it: the warning block (a fenced block
-   `warning` rendered as a safety notice, with the finding `warning-block`)
-   and the link scheme `okf-bundle:` between bundles are removed. A link
-   with `okf-bundle:` is a link with another scheme (`link-scheme`).
+4. **OKF as the standard defines it.** The packages read OKF v0.3 and add
+   no extension of the format of their own.
 
 ## Determined by Claude, unconfirmed
 
@@ -35,10 +29,9 @@ On 2026-12-06:
 
 - **A. The scope `@okfmono`.** The packages are named `@okfmono/okf`,
   `@okfmono/okf-index`, `@okfmono/okf-react`. They are private and not published.
-- **B. Four packages, cut along dependencies.** The reading core needs
+- **B. Three packages, cut along dependencies.** The reading core needs
   only Node and the Markdown and YAML libraries; the index adds SQLite;
-  the React components sit on top. (Cut into four packages at first;
-  the knowledge base was removed by decision 4.) What belongs to
+  the React components sit on top. What belongs to
   one application stays out: environment and root directory, accounts and
   roles, routes and pages, Git sources and the sync, records (folders,
   comments, ratings, tags), the type library, style variants, the graph
@@ -59,14 +52,7 @@ On 2026-12-06:
   sections `reading`, `trust`, `markers`, `contract` and `findings` in
   English (`okfEn`) and German (`okfDe`). An application spreads them into
   its own dictionary.
-- **F. Void since decision 5.** The scheme `okf-bundle:` for links from
-  one bundle to a page of another.
-- **G. Void since decision 4.** The keys `x-henni-id`, `x-henni-origin`, `x-henni-lang`** of the
-  knowledge base bundle stay as they are, so that existing knowledge base
-  bundles are read and imported again unchanged.
-- **H. The field `phase`** of the finding codes is dropped: it named
-  stages of a project, not of OKF, and nothing read it.
-- **I. License Apache 2.0**, with `NOTICE` naming the copyright holder and
+- **F. License Apache 2.0**, with `NOTICE` naming the copyright holder and
   the third-party fixtures.
-- **J. The lock file is made with npm 11**, because npm 10 fails without
+- **G. The lock file is made with npm 11**, because npm 10 fails without
   one (`context/memory.md`); `npm ci` works with both.

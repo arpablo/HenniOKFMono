@@ -158,5 +158,3 @@ The full list is in `context/memory.md`.
 - The packages are private and unpublished; whether and how to publish
   them to a registry is open.
 - Search: stemming is open.
-- A knowledge base (several bundles joined into one) is not part of the
-  repository; it starts anew when it is needed (decision 4).

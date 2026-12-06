@@ -35,7 +35,7 @@ when an unexpected error occurs. New entries with date.
 
 - **No plugin of Next.js** in the root configuration: comments
   `eslint-disable-next-line @next/next/...` fail as "Definition for rule
-  ... was not found". They were removed from the components.
+  ... was not found". The components carry none.
 - **`no-irregular-whitespace`** flags a literal byte order mark inside a
   regular expression; write it as `﻿`.
 
