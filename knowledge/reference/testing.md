@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T09:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T10:00:00Z" }
 ---
 
 # Running tests
@@ -13,6 +13,7 @@ npm run test                              # every test
 npx vitest run packages/okf               # one package
 npx vitest run packages/okf/test/okf-resolve.test.ts   # one file
 npx vitest run -t "rule 12"               # by name
+npm run test:e2e                          # the browser tests (Playwright)
 ```
 
 Vitest runs in Node. A test that names a rule ("rule 49: a leading /
@@ -38,10 +39,22 @@ resolves from the bundle root") refers to
 | `packages/okf-react/test/components.test.tsx` | findings, the list of sources, breadcrumb, neighbours and table of contents, "Linked from", count, bundle filter, facets, hits and paging of a search page |
 | `packages/okf-react/test/graph.test.tsx` | the sizes of the drawing, legend and list from the graph of a bundle, the notices, the closed panel of the local graph, the empty image viewer |
 | `packages/okf-react/test/labels.test.ts` | the labels in both languages: keys, placeholders, every finding code |
+| `apps/bundle-viewer/test/app.test.ts` | the [Bundle viewer](../apps/bundle-viewer.md): configuration, addresses, language, a directory and a zip file read with its addresses, a new build after a change, a missing bundle, no configuration |
 | `tests/pipeline.test.tsx` | the way of [Using the packages](../guide/using-the-packages.md) |
 | `tests/sources.test.ts` | from a list of sources to a searched index |
 | `tests/styles.test.ts` | the style sheet of `@okfmono/okf-react` compiled with the Tailwind CLI: tokens (also the colours of the graph), rules, utilities found through `@source`, no token without definition |
 | `tests/knowledge.test.ts` | this bundle: OKF 0.3, conformant, no finding, every page listed in its `index.md`, complete front matter |
+
+# Browser tests
+
+`apps/bundle-viewer/e2e/` holds the Playwright specs of the
+[Bundle viewer](../apps/bundle-viewer.md) and the small bundle they read
+(`e2e/bundle`, without findings). `npm run test:e2e` builds the
+application, starts it on port 3381 with a fresh `.data-e2e`, and runs
+Chromium on a desktop and a phone, with axe (WCAG 2.1 AA) on every page.
+They cover what Vitest cannot: the drawing of the graph, the local graph,
+full screen, the image viewer, the language switch. The workflow "Check"
+runs them after `npm run check`.
 
 # Helpers and fixtures
 

@@ -61,14 +61,25 @@ Update after every step.
   by keyboard with the focus returning; no errors in the console. There is
   no automated browser test.
 
+## 2026-12-06: the bundle viewer
+
+- **`apps/bundle-viewer`:** the first application (decision 11,
+  determinations Y to AF): a Next.js web application that shows exactly
+  one bundle, named by `OKF_BUNDLE` (a directory or a zip file), with
+  reading pages, search, the graph of the bundle and of a page, the image
+  viewer, a page about the bundle, English and German. Page
+  `apps/bundle-viewer.md` in `knowledge/`.
+- **Tests:** 20 test files, 196 tests pass, 6 skip without
+  `OKF_TEST_BUNDLES`; 14 browser tests with Playwright and axe pass
+  (`npm run test:e2e`), also in the workflow "Check".
+
 ## Open
 
-- No application in `apps/` yet; the components and the style sheet are
-  checked as markup and compiled CSS, and the graph and the image viewer
-  once by hand in a browser.
+- The bundle viewer is tested with a small bundle only, not with a large
+  one, and not in Firefox or Safari.
+- Running the bundle viewer as a container image, and its operation
+  behind a proxy, are not described.
 - A dark variant of the tokens.
-- An automated browser test of the graph and the image viewer; it needs
-  an application.
 - Publishing the packages to a registry.
 - Search: stemming.
 - Sources: fetching from GitHub and Gitea over the network and with a

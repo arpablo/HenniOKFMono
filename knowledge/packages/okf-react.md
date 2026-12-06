@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-react"
 description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, "Linked from", search results, the graph, the image viewer), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
 tags: [package, react, rendering, i18n, trust, tailwind, graph]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T09:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T10:00:00Z" }
 ---
 
 # What it is for
@@ -90,7 +90,8 @@ The style sheet brings three things:
 - **The rules of the classes `okf-*`** in the layer `components`, so that a
   utility on an element still wins. They read only the tokens above;
   `.okf-content` also sets the `--tw-prose-*` variables for
-  `@tailwindcss/typography`, which the application may add for `prose`.
+  `@tailwindcss/typography`, which the application may add for `prose`,
+  and takes away the backticks the plugin puts around inline code.
 
 A test compiles the style sheet with the Tailwind CLI and checks the
 tokens, the rules and the utilities found through `@source`.
@@ -138,5 +139,5 @@ from" and the parts of a search page), `graph` (the sizes of the
 drawing, legend, list, the notices, the closed panel of the local graph,
 the empty image viewer) and `labels`. `tests/styles.test.ts` compiles the
 style sheet. The drawing, the full screen, a click on a node and the image
-viewer need a browser and have no automated test yet; see
-[The graph](../concepts/graph.md).
+viewer need a browser; the browser tests of the
+[Bundle viewer](../apps/bundle-viewer.md) cover them.

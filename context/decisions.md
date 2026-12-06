@@ -62,6 +62,9 @@ On 2026-12-06:
      page and opens a modal dialog; images inside links stay links.
 10. **Determinations A to S confirmed** (2026-12-06), as they stand below
     under "Determined by Claude, confirmed".
+11. **The first application** (2026-12-06): a web application that shows
+    exactly one OKF bundle; the path of the bundle is configured.
+    Determinations Y to AF.
 
 ## Determined by Claude, confirmed
 
@@ -155,4 +158,35 @@ On 2026-12-06:
 
 ## Determined by Claude, unconfirmed
 
-None at present. The next determination gets the letter Y.
+- **Y. `apps/bundle-viewer`, package `@okfmono/bundle-viewer`,** Next.js 16
+  with the App Router, Tailwind CSS 4 and the typography plugin; port 3380
+  for development and start, 3381 for the browser tests.
+- **Z. The configuration is the environment:** `OKF_BUNDLE` (required; a
+  directory, or a zip file when the path ends in `.zip`; relative to the
+  working directory) and `OKF_DATA` (index and storage, `.data` by
+  default). The directory holds the bundle itself (layout `bundle`).
+  Without `OKF_BUNDLE` the pages say so; nothing crashes.
+- **AA. The index follows the bundle:** at most every 5 seconds a request
+  reads the source again; a new version gives a new index, built into a
+  new file and moved into place. When reading fails, the last state stays.
+- **AB. The addresses:** `/` (root `index.md` or the first page),
+  `/read/<route>`, `/search`, `/graph`, `/about`, `/media/<file>?v=`,
+  `/api/graph`. No slug of the bundle in any address, because there is
+  only one.
+- **AC. The language** is the cookie `okf-locale` (a year), else
+  `Accept-Language`, else English. The German of the application stands
+  in `apps/bundle-viewer/src/i18n/de.ts`, which joins `labels-de.ts` as a
+  place for German.
+- **AD. No path of the server is shown:** `/about` names the basename of
+  the directory or zip file and takes the path out of errors and findings.
+  Media are served only when the index lists them, with a sandboxing CSP;
+  the pages ask search engines not to index them.
+- **AE. Browser tests with Playwright 1.63.0 and axe** (WCAG 2.1 AA),
+  pinned, with an `overrides` entry for `playwright-core`; on a desktop
+  and a phone; in the workflow "Check" after `npm run check`.
+- **AF. Two small changes to packages:** `styles.css` of
+  `@okfmono/okf-react` takes the backticks of the typography plugin off
+  inline code in `.okf-content`; `load.ts` of `@okfmono/okf-sources`
+  marks its run-time paths with `turbopackIgnore`.
+
+The next determination gets the letter AG.

@@ -3,7 +3,7 @@ type: Guide
 title: Adding a package or an app
 description: The steps for a new package under packages/ or a new application under apps/, from the manifest to the page in this bundle.
 tags: [development, packages, apps]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T06:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T10:00:00Z" }
 ---
 
 # A new package
@@ -38,4 +38,6 @@ are type-checked by the root `tsconfig.json`. A Next.js application keeps
 its own `tsconfig.json` and `next.config` in its folder and lists the
 packages it uses in `transpilePackages`, because they ship TypeScript
 source. It calls `configureIndex()` once at start, for example in
-`instrumentation.ts`.
+`instrumentation.ts`. Browser tests lie in `apps/<name>/e2e/` with a
+`playwright.config.ts` in the folder of the application; see the
+[Bundle viewer](../apps/bundle-viewer.md).

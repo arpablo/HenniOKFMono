@@ -79,6 +79,24 @@ State: 2026-12-06.
 | `time.tsx` | an instant in UTC | `formatInstant`, `Instant` |
 | `trust.tsx` | badges, banners, notices, sources and provenance panels | `PROVENANCE_ID`, `SOURCES_ID`, `ActorView`, `Badges`, `DeprecatedBanner`, `StaleNotice`, `SourceCredibility`, `SourcesPanel`, `ProvenancePanel` |
 
+## `apps/bundle-viewer`
+
+| File | What |
+| --- | --- |
+| `src/lib/config.ts` | `OKF_BUNDLE` and `OKF_DATA`: `Config`, `NotConfigured`, `readConfig` |
+| `src/lib/addresses.ts` | the addresses of the application: `pageAddress`, `mediaAddress`, `localGraphAddress` |
+| `src/lib/bundle.ts` | the one bundle and its index: `REFRESH_MS`, `SOURCE_ID`, `BundleState`, `currentBundle`, `resetBundle` |
+| `src/lib/load.ts` | the state for a page: `loadBundle` |
+| `src/i18n/en.ts`, `de.ts` | the texts, with the labels of the packages: `en`, `Texts`, `de` |
+| `src/i18n/server.ts` | the language: `LOCALE_COOKIE`, `localeOf`, `getLocale`, `getTexts` |
+| `src/components/reading-page.tsx` | a page of the bundle: `ReadingPage` |
+| `src/components/language-switch.tsx`, `notices.tsx` | `LanguageSwitch`; `NotConfiguredNotice`, `UnreadableNotice` |
+| `src/app/` | `layout`, `page` (start), `read/[...route]`, `search`, `graph`, `about`, `not-found`, `actions` (`setLocale`), `media/[...path]/route`, `api/graph/route`, `globals.css` |
+| `src/instrumentation.ts` | the first build at start |
+| `test/app.test.ts` | Vitest |
+| `e2e/reading.spec.ts`, `e2e/phone.spec.ts`, `e2e/bundle/` | Playwright with axe, and the bundle they read |
+| `package.json`, `next.config.ts`, `postcss.config.mjs`, `tsconfig.json`, `playwright.config.ts` | the frame of the application |
+
 ## Tests
 
 | File | What |
@@ -98,6 +116,7 @@ State: 2026-12-06.
 | `packages/okf/test/okf-syntax.test.ts` | front matter, timestamps, actors |
 | `packages/okf-sources/test/source.test.ts` | the list of sources |
 | `packages/okf-sources/test/load.test.ts` | directory, zip and Git sources |
+| `apps/bundle-viewer/test/app.test.ts` | the bundle viewer: configuration, addresses, language, reading and rebuilding |
 | `tests/sources.test.ts` | from a list of sources to the index |
 | `tests/styles.test.ts` | the style sheet compiled with the Tailwind CLI |
 | `tests/knowledge.test.ts` | the bundle `knowledge/` |
@@ -107,4 +126,4 @@ State: 2026-12-06.
 
 ## Frame
 
-`package.json` (workspaces, scripts), `package-lock.json`, `tsconfig.json`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.editorconfig`, `.nvmrc`, `.gitignore`, `.github/workflows/check.yml`, `LICENSE`, `NOTICE`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `apps/README.md`, `knowledge/` (24 files).
+`package.json` (workspaces, scripts), `package-lock.json`, `tsconfig.json`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.editorconfig`, `.nvmrc`, `.gitignore`, `.github/workflows/check.yml`, `LICENSE`, `NOTICE`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `apps/README.md`, `knowledge/` (26 files).

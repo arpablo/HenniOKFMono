@@ -1,4 +1,5 @@
-# Check on every push and pull request: Prettier, ESLint, types, Vitest.
+# Check on every push and pull request: Prettier, ESLint, types, Vitest,
+# then the browser tests of the applications in Chromium.
 # The tests need no other repository.
 name: Check
 
@@ -27,3 +28,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - run: npx playwright install --with-deps chromium
+        working-directory: apps/bundle-viewer
+      - run: npm run test:e2e
+        env:
+          CI: "true"

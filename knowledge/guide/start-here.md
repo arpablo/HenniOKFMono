@@ -3,13 +3,14 @@ type: Guide
 title: Start here
 description: The repository in one page, the four packages in one line each, the rules that matter most, and how to read this bundle as a person or a language model.
 tags: [overview, onboarding, agents]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T09:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T10:00:00Z" }
 ---
 
 # What this repository is
 
 An npm workspace of four TypeScript packages for applications that work with
-OKF bundles. It holds no application yet; `apps/` is the place for them.
+OKF bundles, and in `apps/` the applications built from them: so far the
+[Bundle viewer](../apps/bundle-viewer.md), which shows one configured bundle.
 The packages are consumed as TypeScript source, without a build step: an
 application (Next.js, a script run with a TypeScript runner, Vitest)
 compiles them along with its own code.
@@ -34,7 +35,8 @@ compiles them along with its own code.
 - **Packages depend downwards only**, see the
   [Package graph](../structure/package-graph.md).
 - **English** in every file: code, comments, documentation, commit
-  messages. German only in `labels-de.ts`.
+  messages. German only in `labels-de.ts` and in the German texts of an
+  application (`apps/bundle-viewer/src/i18n/de.ts`).
 
 # How to read this bundle
 

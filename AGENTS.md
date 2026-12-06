@@ -7,13 +7,13 @@ rest of the knowledge is. What is not needed for every task lies under
 
 ## Status
 
-Status 2026-12-06: **the monorepo is set up** with four packages,
+Status 2026-12-06: **the first application is built.** The four packages
 `@okfmono/okf`, `@okfmono/okf-sources`, `@okfmono/okf-index` and
-`@okfmono/okf-react`, their tests, and the bundle `knowledge/` that
-explains the repository. `@okfmono/okf-react` holds the shared components
-(findings, sources, navigation, "Linked from", search results, the
-graph of a bundle or a page, the image viewer) and a shared style sheet that needs Tailwind CSS 4. No application exists yet; `apps/` is the place
-for them. Details in `context/status.md`, open points below.
+`@okfmono/okf-react` (with the shared components and a style sheet for
+Tailwind CSS 4) carry `apps/bundle-viewer`, a Next.js web application that
+shows exactly one OKF bundle whose path is configured in `OKF_BUNDLE`.
+The bundle `knowledge/` explains the repository. Details in
+`context/status.md`, open points below.
 
 ## What this repository is
 
@@ -36,7 +36,7 @@ compiles them along with its own code.
 | `packages/okf-sources/` | the sources of bundles: directory, zip file, Git repository, each with one bundle or several; the list of sources, fetching, unpacking |
 | `packages/okf-index/` | the SQLite index: configuration, schema, build, read, search, the views of a reading page |
 | `packages/okf-react/` | the React components, their labels in English and German, and the shared style sheet `src/styles.css` for Tailwind CSS 4 |
-| `apps/` | applications built from the packages (none yet) |
+| `apps/bundle-viewer/` | the web application that shows one configured bundle (`OKF_BUNDLE`, `OKF_DATA`), with Vitest in `test/` and Playwright in `e2e/` |
 | `tests/` | tests across packages and the test of `knowledge/` |
 | `test-support/` | helpers shared by the tests |
 | `knowledge/` | the OKF bundle that explains the repository, entry `knowledge/index.md` |
@@ -74,6 +74,7 @@ packages of this repository, for people and for other language models.
 | overview of everything | `knowledge/index.md`, then `knowledge/guide/start-here.md` |
 | where a file lies, which package may use which | `knowledge/structure/index.md` |
 | change or use a package | its page in `knowledge/packages/` |
+| change or run an application | its page in `knowledge/apps/` |
 | the behaviour behind a package (OKF, trust, sources, search) | `knowledge/concepts/index.md` |
 | a rule of OKF, a finding code, a test | `knowledge/reference/index.md` |
 | commands, checks, rules of the work | `knowledge/guide/working-in-the-repository.md` |
@@ -99,7 +100,8 @@ Rules:
 
 - **Language:** with the user German. Every file of the repository is
   English: code, comments, identifiers, `knowledge/`, `context/`, commit
-  messages. German stands only in `packages/okf-react/src/labels-de.ts`.
+  messages. German stands only in `packages/okf-react/src/labels-de.ts`
+  and `apps/bundle-viewer/src/i18n/de.ts`.
   File names lowercase, with hyphens.
 - **Standalone.** This repository names no other repository as its origin
   and depends on none.
@@ -133,6 +135,8 @@ npm run test        # Vitest only
 npm run typecheck   # TypeScript only
 npm run format      # Prettier writes all files
 npx vitest run packages/okf   # the tests of one package
+npm run test:e2e    # the browser tests of the bundle viewer (Playwright)
+OKF_BUNDLE=<path> npm run dev --workspace=apps/bundle-viewer   # port 3380
 ```
 
 ## Pitfalls in nearly every change
@@ -154,14 +158,22 @@ The full list is in `context/memory.md`.
   its `package.json`; the other packages export `./*` to `src/*.ts`.
 - **A new finding code** needs its label in both label sets; the test of
   the labels checks it.
+- **Playwright stays at 1.63.0** with the `overrides` entry for
+  `playwright-core`; in a cloud container set
+  `PLAYWRIGHT_BROWSERS_PATH` to the preinstalled browsers.
+- **Stop a server by its port** (`lsof -ti :<port>`), never with a broad
+  `pkill`.
+- **`next dev` may write a block** of rules for agents into this file;
+  remove it before a commit.
 - **A new class `okf-*`** gets its rule in `packages/okf-react/src/styles.css`,
   which reads only tokens it defines; `tests/styles.test.ts` compiles it.
 
 ## Open points
 
-- No application yet. The first one in `apps/` will show what the packages
-  still lack (for example a ready media route); the shared components and
-  their style sheet were tried in a browser only once, by hand.
+- The determinations Y to AF of the bundle viewer wait for confirmation
+  (`context/decisions.md`).
+- The bundle viewer is tested with a small bundle only, in Chromium only;
+  a container image and its operation are not described.
 - The packages are private and unpublished; whether and how to publish
   them to a registry is open.
 - Search: stemming is open.

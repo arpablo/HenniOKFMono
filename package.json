@@ -18,7 +18,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test",
+    "test:e2e": "npm run test:e2e --workspace=apps/bundle-viewer"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
@@ -44,5 +45,8 @@
     "typescript-eslint": "^8.46.0",
     "vitest": "^4.1.11",
     "yazl": "^3.3.1"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0"
   }
 }

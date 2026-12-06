@@ -25,7 +25,8 @@ modules and the rules of the work before it opens a line of code.
 2. [Repository layout](structure/repository-layout.md) and
    [Package graph](structure/package-graph.md): where everything lies and
    which package may use which.
-3. The four packages under [Packages](packages/index.md).
+3. The four packages under [Packages](packages/index.md), and the
+   applications built from them under [Apps](apps/index.md).
 4. The ideas behind them under [Concepts](concepts/index.md).
 5. [Working in the repository](guide/working-in-the-repository.md) before
    changing anything.
@@ -35,6 +36,7 @@ modules and the rules of the work before it opens a line of code.
 * [Guide](guide/index.md) - Start here, working in the repository, using the packages in an application, adding a package.
 * [Structure](structure/index.md) - The layout of the repository and the dependencies between the packages.
 * [Packages](packages/index.md) - One page per package: purpose, modules, exports, behaviour, tests.
+* [Apps](apps/index.md) - The applications under apps/: the bundle viewer, which shows one configured bundle.
 * [Concepts](concepts/index.md) - OKF as the packages read it, trust and lifecycle, sources, the index and the search.
 * [Reference](reference/index.md) - The 93 consumer rules of OKF v0.3, the finding codes, the tests.
 * [Changes](log.md) - What changed in this bundle, newest first.

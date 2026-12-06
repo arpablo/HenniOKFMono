@@ -11,7 +11,7 @@ when an unexpected error occurs. New entries with date.
 | Runtime | Node 22 (`.nvmrc`), npm 10 in the container, npm 11 for the lock file |
 | Language | TypeScript 5.9 |
 | Checking | Vitest 4.1, ESLint 9.39 with `typescript-eslint` 8 and `eslint-plugin-react-hooks` 7, Prettier 3 |
-| Libraries | `yauzl` 3.4 (and `yazl` 3.3 for the tests), `better-sqlite3` 13, `js-yaml` 4, `mdast-util-from-markdown` 2, `react-markdown` 10, `remark-gfm` 4, React 19, Next.js 16 (for `next/link`), Tailwind CSS 4.3 with `@tailwindcss/cli` (for the test of the style sheet), Sigma.js 4.0, Graphology 0.26, ForceAtlas2 0.10 |
+| Libraries | `yauzl` 3.4 (and `yazl` 3.3 for the tests), `better-sqlite3` 13, `js-yaml` 4, `mdast-util-from-markdown` 2, `react-markdown` 10, `remark-gfm` 4, React 19, Next.js 16 (for `next/link`), Tailwind CSS 4.3 with `@tailwindcss/cli` (for the test of the style sheet) and `@tailwindcss/postcss` and `@tailwindcss/typography` 0.5 (for the bundle viewer), Next.js 16.5 and React 19.3 in the bundle viewer, Playwright 1.63.0 with `@axe-core/playwright` 4.14, Sigma.js 4.0, Graphology 0.26, ForceAtlas2 0.10 |
 
 ## npm
 
@@ -25,6 +25,15 @@ when an unexpected error occurs. New entries with date.
   `npx npm@11 install yauzl -w @okfmono/okf-sources` added nothing while the
   package was not yet in the lock file, without an error;
   `--workspace=packages/okf-sources` worked.
+- **A new application needs a plain install first** (2026-12-06):
+  `npx npm@11 install <package> --workspace=apps/<name>` added nothing to
+  a workspace not yet in the lock file; a plain `npx npm@11 install`
+  first, then the command with `--workspace`, worked.
+- **`@axe-core/playwright` pulls its own `playwright-core`** (2026-12-06),
+  a newer one than `@playwright/test`, whose browser revision is then
+  missing. The root `overrides` pins `playwright-core` to the version of
+  `@playwright/test`; the stale entries of the lock file and their
+  `node_modules` had to be removed before the install.
 - **A workspace dependency is written `"*"`**; npm links the package from
   `packages/` into `node_modules/@okfmono/`.
 
@@ -74,6 +83,26 @@ when an unexpected error occurs. New entries with date.
 - **`react-dom/server` orders attributes as written:** `checked` comes
   before `value` when `defaultChecked` is set; a test matches attributes
   one by one, not as a string.
+
+## The bundle viewer
+
+- **Turbopack traces paths read at run time** (2026-12-06):
+  `path.resolve(process.env...)` or `fs.statSync(dir)` in code the server
+  bundles gives the warning "Dynamic filesystem access causes tracing of
+  the whole project". `/*turbopackIgnore: true*/` as the first argument
+  silences it, also inside `@okfmono/okf-sources`.
+- **A refresh must be awaited** (2026-12-06): answering with the old state
+  while the new index builds made the test of a changed bundle fail;
+  every caller now awaits the one running refresh.
+- **Playwright 1.63.0 fits the Chromium preinstalled in a cloud
+  container**; `PLAYWRIGHT_BROWSERS_PATH` must name its directory.
+- **The trust badge needs `verified`:** `generated` with a human actor
+  alone gives "Unverified"; "Human-reviewed" needs a current `verified`
+  event by a human.
+- **`@tailwindcss/typography` puts backticks around inline code**;
+  `.okf-content` takes them away in the shared style sheet.
+- **No `ss` in the container;** find the process of a port with
+  `lsof -ti :<port>`.
 
 ## Trying components in a browser
 

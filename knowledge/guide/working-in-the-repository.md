@@ -3,7 +3,7 @@ type: Guide
 title: Working in the repository
 description: The commands, what the checks do, the rules of the work, the pitfalls found so far and the files that change along with the code.
 tags: [development, commands, checks, rules]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T06:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T10:00:00Z" }
 ---
 
 # Commands
@@ -13,6 +13,7 @@ npm ci             # after a fresh clone; the lock file stays
 npm run check      # Prettier, ESLint, TypeScript, Vitest: all must pass
 npm run test       # Vitest only
 npm run typecheck  # tsc over every package, test and app
+npm run test:e2e   # the browser tests of the bundle viewer (Playwright)
 npm run lint       # ESLint
 npm run format     # Prettier writes all files
 ```
@@ -37,7 +38,8 @@ Node 22 or later (`.nvmrc`). The workspaces are `packages/*` and
 # Rules of the work
 
 - **English** in every file. German only in
-  `packages/okf-react/src/labels-de.ts`.
+  `packages/okf-react/src/labels-de.ts` and
+  `apps/bundle-viewer/src/i18n/de.ts`.
 - **Invent nothing.** A statement about OKF is checked against
   https://okf.md, a statement about a library against its documentation or
   code, a statement about a package against its code.
@@ -71,5 +73,16 @@ Node 22 or later (`.nvmrc`). The workspaces are `packages/*` and
 - **The index lives on `globalThis`.** Tests call `closeIndex()` (or the
   function returned by `setIndex()` of `test-support/helpers.ts`) before
   they remove a temp directory; Windows keeps open files.
+- **Playwright is pinned** to 1.63.0, with an `overrides` entry for
+  `playwright-core` in the root `package.json`, because
+  `@axe-core/playwright` would pull a newer one. In a container with a
+  preinstalled Chromium set `PLAYWRIGHT_BROWSERS_PATH` to its directory;
+  elsewhere `npx playwright install chromium` once.
+- **Turbopack traces paths it cannot resolve.** A path read from the
+  environment at run time (`path.resolve`, `fs.statSync`) gets
+  `/*turbopackIgnore: true*/`, or the build warns that it traces the whole
+  project.
+- **Stop a server by its port** (`lsof -ti :<port>`), never with a broad
+  `pkill`.
 - **`okf-react` imports `next/link`.** Next.js and React are development
   dependencies of the root; an application brings its own.

@@ -18,6 +18,8 @@
     "packages/*/test/**/*",
     "apps/*/src/**/*",
     "apps/*/test/**/*",
+    "apps/*/e2e/**/*",
+    "apps/*/*.ts",
     "tests/**/*",
     "test-support/**/*",
     "*.ts",

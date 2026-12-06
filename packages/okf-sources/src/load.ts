@@ -190,7 +190,8 @@ function readDirectory(
     error: null,
     findings: [],
   };
-  if (!fs.statSync(dir, { throwIfNoEntry: false })?.isDirectory()) {
+  // The directory comes from the application at run time; a bundler must not trace it.
+  if (!fs.statSync(/*turbopackIgnore: true*/ dir, { throwIfNoEntry: false })?.isDirectory()) {
     result.error = `The directory ${source.directory} does not exist.`;
     result.findings.push(finding("source-fetch", source.id, result.error));
     return result;
@@ -295,7 +296,10 @@ export function bundleRootOf(
     const s = byId.get(source);
     const parts = location.split("/").filter(Boolean);
     if (s?.kind === "directory") {
-      return path.join(path.resolve(options.base ?? process.cwd(), s.directory), ...parts);
+      return path.join(
+        path.resolve(/*turbopackIgnore: true*/ options.base ?? process.cwd(), s.directory),
+        ...parts,
+      );
     }
     return path.join(options.storage, source, ...parts);
   };
