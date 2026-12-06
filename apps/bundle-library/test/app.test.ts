@@ -1,0 +1,281 @@
+import fs from "node:fs";
+import path from "node:path";
+import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
+import yazl from "yazl";
+import { mediaHrefOf, pageHrefOf } from "@okfmono/okf-index/config";
+import { pageByRoute } from "@okfmono/okf-index/read";
+import { search } from "@okfmono/okf-index/search";
+import {
+  folderAddress,
+  localGraphAddress,
+  mediaAddress,
+  pageAddress,
+} from "../src/lib/addresses";
+import { NotConfigured, readConfig } from "../src/lib/config";
+import { FOLDER_LIMITS, FolderTree, checkFolders } from "../src/lib/folders";
+import { imageType } from "../src/lib/images";
+import { currentLibrary, resetLibrary } from "../src/lib/library";
+import { parseLibraryFile } from "../src/lib/library-file";
+import { FIXTURES, cleanUp, tempDir, writeFiles } from "../../../test-support/helpers";
+
+/**
+ * The library without a browser: its configuration, the library file with
+ * its sources and folders, the tree of folders, the addresses, and how it
+ * reads its sources and builds the index anew when one changes.
+ */
+
+const env = { ...process.env };
+afterEach(() => {
+  process.env = { ...env };
+  vi.restoreAllMocks();
+  resetLibrary();
+});
+afterAll(() => cleanUp());
+
+describe("the configuration", () => {
+  it("needs the path of the library file", () => {
+    expect(() => readConfig({})).toThrow(NotConfigured);
+    expect(() => readConfig({ OKF_LIBRARY: " " })).toThrow(NotConfigured);
+  });
+
+  it("takes a data directory and a time between two looks", () => {
+    const c = readConfig({ OKF_LIBRARY: "lib.json", OKF_DATA: "/srv/data" });
+    expect(c).toEqual({ file: path.resolve("lib.json"), data: "/srv/data", refreshMs: 60_000 });
+    expect(readConfig({ OKF_LIBRARY: "x", OKF_REFRESH_SECONDS: "1" }).refreshMs).toBe(5000);
+    expect(readConfig({ OKF_LIBRARY: "x", OKF_REFRESH_SECONDS: "300" }).refreshMs).toBe(
+      300_000,
+    );
+    expect(readConfig({ OKF_LIBRARY: "x", OKF_REFRESH_SECONDS: "soon" }).refreshMs).toBe(
+      60_000,
+    );
+  });
+});
+
+describe("the library file", () => {
+  it("reads title, sources and folders", () => {
+    const file = parseLibraryFile(
+      JSON.stringify({
+        title: "  Ours ",
+        sources: [{ id: "a", kind: "directory", directory: "bundles", layout: "collection" }],
+        folders: [{ id: "f", name: "F", bundles: ["x", "x", " y "] }],
+      }),
+    );
+    expect(file.errors).toEqual([]);
+    expect(file.title).toBe("Ours");
+    expect(file.sources).toHaveLength(1);
+    expect(file.folders).toEqual([
+      { id: "f", name: "F", parent: null, image: null, bundles: ["x", "y"] },
+    ]);
+  });
+
+  it("names what is wrong and reads the rest", () => {
+    expect(parseLibraryFile("{").errors).toEqual(["The library file is not JSON."]);
+    expect(parseLibraryFile("[]").errors).toEqual(["The library file is a JSON object."]);
+    const file = parseLibraryFile(
+      JSON.stringify({
+        extra: 1,
+        sources: [
+          { id: "a", kind: "zip", file: "a.zip" },
+          { id: "B", kind: "zip", file: "b.zip" },
+        ],
+      }),
+    );
+    expect(file.sources.map((s) => s.id)).toEqual(["a"]);
+    expect(file.errors).toHaveLength(2);
+    expect(file.errors[0]).toMatch(/unknown field extra/);
+    expect(parseLibraryFile("{}").errors[0]).toMatch(/needs the list "sources"/);
+  });
+});
+
+describe("the folders", () => {
+  it("keep three levels, unique ids and unique names among siblings", () => {
+    const { folders, errors } = checkFolders([
+      { id: "a", name: "A" },
+      { id: "b", name: "B", parent: "a" },
+      { id: "c", name: "C", parent: "b" },
+      { id: "d", name: "D", parent: "c" },
+      { id: "e", name: "E", parent: "d" },
+      { id: "a", name: "Again" },
+      { id: "x", name: "a" },
+      { id: "o", name: "O", parent: "nowhere" },
+      { id: "p", name: "P", parent: "q" },
+      { id: "q", name: "Q", parent: "p" },
+      { id: "i", name: "I", image: "cover.gif" },
+      { id: "j", name: "J", colour: "red" },
+      { id: "k", name: "" },
+    ]);
+    expect(folders.map((f) => f.id)).toEqual(["a", "b", "c"]);
+    expect(errors.join("\n")).toMatch(/"d" lies deeper than 3 levels/);
+    expect(errors.join("\n")).toMatch(/"e" lies below a folder that is left out/);
+    expect(errors.join("\n")).toMatch(/id "a" stands more than once/);
+    expect(errors.join("\n")).toMatch(/"a" and "x" have the same name/);
+    expect(errors.join("\n")).toMatch(/"o" names the parent "nowhere"/);
+    expect(errors.join("\n")).toMatch(/"p" lies in a circle/);
+    expect(errors.join("\n")).toMatch(/"i" is invalid \(image/);
+    expect(errors.join("\n")).toMatch(/"j" is invalid \(colour/);
+    expect(errors.join("\n")).toMatch(/"k" is invalid \(name/);
+    expect(checkFolders(undefined)).toEqual({ folders: [], errors: [] });
+    expect(checkFolders({}).errors).toEqual(['"folders" is a list.']);
+  });
+
+  it("stop at the limit", () => {
+    const many = Array.from({ length: FOLDER_LIMITS.count + 1 }, (_, i) => ({
+      id: `f${i}`,
+      name: `F${i}`,
+    }));
+    const { folders, errors } = checkFolders(many);
+    expect(folders).toHaveLength(FOLDER_LIMITS.count);
+    expect(errors).toHaveLength(1);
+  });
+
+  it("form a tree against the bundles of the index", () => {
+    const { folders } = checkFolders([
+      { id: "m", name: "Machines" },
+      { id: "l", name: "Lamps", parent: "m", bundles: ["lamp", "gone"] },
+      { id: "k", name: "Kettles", parent: "m", bundles: ["kettle"] },
+      { id: "g", name: "Garden", bundles: ["lamp"] },
+    ]);
+    const tree = new FolderTree(folders, new Set(["lamp", "kettle", "loose"]));
+    expect(tree.roots().map((f) => f.id)).toEqual(["g", "m"]);
+    expect(tree.under("m").map((f) => f.id)).toEqual(["k", "l"]);
+    expect(tree.bundles("l")).toEqual(["lamp"]);
+    expect([...tree.deepBundles("m")].sort()).toEqual(["kettle", "lamp"]);
+    expect(tree.path("l").map((f) => f.name)).toEqual(["Machines", "Lamps"]);
+    expect(tree.of("lamp").map((f) => f.id)).toEqual(["l", "g"]);
+    expect(tree.loose(["lamp", "kettle", "loose"])).toEqual(["loose"]);
+    expect(tree.orphans()).toEqual([{ folder: tree.get("l"), slugs: ["gone"] }]);
+    expect(tree.get("nope")).toBeNull();
+  });
+});
+
+describe("the addresses", () => {
+  it("name the bundle", () => {
+    expect(pageAddress("lamp", "")).toBe("/bundles/lamp");
+    expect(pageAddress("lamp", "guide/set up", "a b")).toBe(
+      "/bundles/lamp/read/guide/set%20up#a%20b",
+    );
+    expect(mediaAddress("lamp", "images/a b.png", "v1")).toBe(
+      "/media/lamp/images/a%20b.png?v=v1",
+    );
+    expect(localGraphAddress("lamp", "ab")).toBe("/api/graph?bundle=lamp&page=ab");
+    expect(folderAddress("machines")).toBe("/folders/machines");
+  });
+});
+
+describe("the type of a cover image", () => {
+  it("comes from its first bytes", () => {
+    expect(imageType(new Uint8Array([0xff, 0xd8, 0xff, 0xe0]))).toBe("image/jpeg");
+    expect(imageType(new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))).toBe(
+      "image/png",
+    );
+    expect(imageType(Buffer.from("RIFF\0\0\0\0WEBPVP8 "))).toBe("image/webp");
+    expect(imageType(Buffer.from("<svg xmlns="))).toBeNull();
+  });
+});
+
+async function zipOf(file: string, entries: Record<string, string>): Promise<void> {
+  const zip = new yazl.ZipFile();
+  for (const [name, text] of Object.entries(entries)) zip.addBuffer(Buffer.from(text), name);
+  zip.end();
+  await new Promise<void>((resolve, reject) =>
+    zip.outputStream.pipe(fs.createWriteStream(file)).on("close", resolve).on("error", reject),
+  );
+}
+
+/** A library with a directory of bundles, a zip file and folders, in a temporary directory. */
+async function library(): Promise<string> {
+  const dir = tempDir("bundle-library");
+  fs.cpSync(path.join(FIXTURES, "okf-acme-retail"), path.join(dir, "bundles", "acme"), {
+    recursive: true,
+  });
+  writeFiles(dir, {
+    "bundles/notes/index.md": '---\nokf_version: "0.3"\ntitle: Notes\n---\n\n* [One](one.md)\n',
+    "bundles/notes/one.md": "---\ntype: Note\ntitle: One\n---\n\nThe zebrafinch note.\n",
+    "covers/c.png": "\x89PNG\r\n\x1a\n",
+  });
+  await zipOf(path.join(dir, "lamp.zip"), {
+    "index.md": '---\nokf_version: "0.3"\ntitle: Lamp\n---\n\n* [Care](care.md)\n',
+    "care.md": "---\ntype: Task\ntitle: Care\n---\n\nWipe the lamp.\n",
+  });
+  fs.writeFileSync(
+    path.join(dir, "library.json"),
+    JSON.stringify({
+      title: "Test library",
+      sources: [
+        { id: "shelf", kind: "directory", directory: "bundles", layout: "collection" },
+        { id: "lamp", kind: "zip", file: "lamp.zip" },
+      ],
+      folders: [
+        { id: "work", name: "Work", image: "covers/c.png", bundles: ["acme"] },
+        { id: "home", name: "Home", image: "covers/missing.png", bundles: ["lamp"] },
+      ],
+    }),
+  );
+  process.env.OKF_LIBRARY = path.join(dir, "library.json");
+  process.env.OKF_DATA = path.join(dir, "data");
+  process.env.OKF_REFRESH_SECONDS = "5";
+  return dir;
+}
+
+describe("the library", () => {
+  it("reads every source, relative to the library file", async () => {
+    await library();
+    const state = await currentLibrary();
+    expect(state.errors).toEqual([]);
+    expect(state.title).toBe("Test library");
+    expect(state.bundles.map((b) => b.slug).sort()).toEqual(["acme", "lamp", "notes"]);
+    expect(state.results.map((r) => r.error)).toEqual([null, null]);
+    expect(state.folders.map((f) => f.id)).toEqual(["work", "home"]);
+    // Only a cover image that exists is served; the other folder shows the photo.
+    expect([...state.images.keys()]).toEqual(["work"]);
+    expect(pageHrefOf("acme", "metrics/revenue")).toBe("/bundles/acme/read/metrics/revenue");
+    expect(mediaHrefOf("lamp", "a.png", "v")).toBe("/media/lamp/a.png?v=v");
+    expect(search("wipe", {}, 10, 0)?.hits.map((h) => h.title)).toEqual(["Care"]);
+    expect(search("zebrafinch", { bundles: new Set(["acme"]) }, 10, 0)?.total).toBe(0);
+    expect(search("zebrafinch", { bundles: new Set(["notes"]) }, 10, 0)?.total).toBe(1);
+  });
+
+  it("builds the index anew when a source changed, not when only the folders did", async () => {
+    const dir = await library();
+    const first = await currentLibrary();
+    const now = Date.now();
+    // The folders change: a new state without a new index.
+    const file = path.join(dir, "library.json");
+    const data = JSON.parse(fs.readFileSync(file, "utf8"));
+    data.folders.push({ id: "more", name: "More" });
+    fs.writeFileSync(file, JSON.stringify(data));
+    vi.spyOn(Date, "now").mockReturnValue(now + 5001);
+    const second = await currentLibrary();
+    expect(second.folders.map((f) => f.id)).toContain("more");
+    expect(second.builtAt).toBe(first.builtAt);
+    // A bundle changes: a new index.
+    writeFiles(dir, { "bundles/notes/two.md": "---\ntype: Note\ntitle: Two\n---\n\nText.\n" });
+    vi.spyOn(Date, "now").mockReturnValue(now + 10_002);
+    const third = await currentLibrary();
+    expect(third.builtAt).not.toBe(first.builtAt);
+    expect(pageByRoute("notes", "two")?.title).toBe("Two");
+  });
+
+  it("keeps the last state when the library file goes away", async () => {
+    const dir = await library();
+    const first = await currentLibrary();
+    fs.rmSync(path.join(dir, "library.json"));
+    vi.spyOn(Date, "now").mockReturnValue(Date.now() + 5001);
+    const second = await currentLibrary();
+    expect(second.bundles).toEqual(first.bundles);
+    expect(second.errors[0]).toMatch(/cannot be read: ENOENT/);
+  });
+
+  it("without a library file is empty and says why", async () => {
+    process.env.OKF_LIBRARY = path.join(tempDir("bundle-library-none"), "missing.json");
+    process.env.OKF_DATA = tempDir("bundle-library-data");
+    const state = await currentLibrary();
+    expect(state.bundles).toEqual([]);
+    expect(state.errors[0]).toMatch(/cannot be read/);
+  });
+
+  it("without configuration throws", async () => {
+    delete process.env.OKF_LIBRARY;
+    await expect(currentLibrary()).rejects.toThrow(NotConfigured);
+  });
+});

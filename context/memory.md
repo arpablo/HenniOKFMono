@@ -101,6 +101,9 @@ when an unexpected error occurs. New entries with date.
   event by a human.
 - **`@tailwindcss/typography` puts backticks around inline code**;
   `.okf-content` takes them away in the shared style sheet.
+- **A route file of Next.js exports only route fields** (2026-12-06):
+  a helper such as `imageType()` exported from `route.ts` fails the type
+  check of the build; it lies in `src/lib/`.
 - **No `ss` in the container;** find the process of a port with
   `lsof -ti :<port>`.
 

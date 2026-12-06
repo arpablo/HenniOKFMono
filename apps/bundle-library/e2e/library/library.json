@@ -1,0 +1,23 @@
+{
+  "title": "Workshop Library",
+  "sources": [
+    { "id": "handbooks", "kind": "directory", "directory": "bundles", "layout": "collection" },
+    {
+      "id": "acme",
+      "kind": "directory",
+      "directory": "../../../../packages/okf/test/fixtures/bundles/okf-acme-retail",
+      "layout": "bundle"
+    }
+  ],
+  "folders": [
+    { "id": "machines", "name": "Machines" },
+    { "id": "lamps", "name": "Lamps", "parent": "machines", "bundles": ["lamp-manual"] },
+    {
+      "id": "garden",
+      "name": "Garden",
+      "image": "covers/garden.png",
+      "bundles": ["garden-guide", "no-such-bundle"]
+    },
+    { "id": "Bad Id", "name": "Faulty" }
+  ]
+}

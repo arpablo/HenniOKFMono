@@ -1,0 +1,10 @@
+---
+okf_version: "0.3"
+title: Garden Guide
+description: How to keep a small garden through the year.
+license: CC-BY-4.0
+---
+
+# Garden Guide
+
+* [Water the beds](watering.md) - When and how much to water.

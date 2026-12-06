@@ -10,15 +10,18 @@ the [Open Knowledge Format](https://okf.md) (OKF).
 | `@okfmono/okf-index` | builds a SQLite index from read bundles, searches it with facets of trust and lifecycle, and gives the graph of a bundle or a page |
 | `@okfmono/okf-react` | renders pages in React: Markdown, trust display, contract card, findings, sources, navigation, "Linked from", search results, the graph of a bundle or a page, the image viewer, with a shared style sheet for Tailwind CSS 4 and labels in English and German |
 
-The first application, `apps/bundle-viewer`, is a web application that
-shows exactly one bundle:
+Two applications are built from them: `apps/bundle-viewer` shows exactly
+one bundle, `apps/bundle-library` several bundles from the sources named
+in a library file, sorted into folders:
 
 ```bash
 npm ci
 npm run check
 OKF_BUNDLE=<path-to-bundle> npm run dev --workspace=apps/bundle-viewer
 # http://localhost:3380; OKF_BUNDLE is a directory or a .zip file
-npm run test:e2e   # its browser tests
+OKF_LIBRARY=<path-to-library.json> npm run dev --workspace=apps/bundle-library
+# http://localhost:3382; see knowledge/apps/bundle-library.md
+npm run test:e2e   # the browser tests of both
 ```
 
 The folder [`knowledge/`](knowledge/index.md) is an OKF bundle that

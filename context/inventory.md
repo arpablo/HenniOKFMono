@@ -97,6 +97,26 @@ State: 2026-12-06.
 | `e2e/reading.spec.ts`, `e2e/phone.spec.ts`, `e2e/bundle/` | Playwright with axe, and the bundle they read |
 | `package.json`, `next.config.ts`, `postcss.config.mjs`, `tsconfig.json`, `playwright.config.ts` | the frame of the application |
 
+## `apps/bundle-library`
+
+| File | What |
+| --- | --- |
+| `src/lib/config.ts` | `OKF_LIBRARY`, `OKF_DATA`, `OKF_REFRESH_SECONDS`: `Config`, `REFRESH_SECONDS`, `NotConfigured`, `readConfig` |
+| `src/lib/library-file.ts` | the library file: `LibraryFile`, `parseLibraryFile` |
+| `src/lib/folders.ts` | folders: `FOLDER_LIMITS`, `Folder`, `checkFolders`, `FolderTree` |
+| `src/lib/library.ts` | the library and its index: `FolderImage`, `LibraryState`, `currentLibrary`, `resetLibrary` |
+| `src/lib/load.ts` | the state for a page: `Loaded`, `loadLibrary`, `bundleOf` |
+| `src/lib/addresses.ts` | `bundleAddress`, `pageAddress`, `graphAddress`, `mediaAddress`, `localGraphAddress`, `folderAddress`, `folderImageAddress`, `FOLDER_PHOTO`, `BUNDLE_PHOTO` |
+| `src/lib/images.ts` | `imageType` by the first bytes |
+| `src/i18n/en.ts`, `de.ts`, `server.ts` | the texts and the language, as in the viewer |
+| `src/components/tiles.tsx` | `folderExtent`, `FolderGrid`, `BundleGrid` |
+| `src/components/reading-page.tsx` | `ReadingPage` with the bar of the bundle and its folders |
+| `src/components/language-switch.tsx`, `notices.tsx` | `LanguageSwitch`; `NotConfiguredNotice`, `EmptyNotice` |
+| `src/app/` | `layout`, `page` (start), `folders/[id]`, `bundles/[slug]` with `read/[...route]` and `graph`, `search`, `about`, `not-found`, `actions`, `media/[slug]/[...path]/route`, `folder-image/[id]/route`, `api/graph/route`, `globals.css` |
+| `public/illustrations/` | `folder.webp`, `bundle.webp` |
+| `test/app.test.ts` | Vitest |
+| `e2e/library.spec.ts`, `e2e/phone.spec.ts`, `e2e/library/` | Playwright with axe, and the library they read |
+
 ## Tests
 
 | File | What |
@@ -117,6 +137,7 @@ State: 2026-12-06.
 | `packages/okf-sources/test/source.test.ts` | the list of sources |
 | `packages/okf-sources/test/load.test.ts` | directory, zip and Git sources |
 | `apps/bundle-viewer/test/app.test.ts` | the bundle viewer: configuration, addresses, language, reading and rebuilding |
+| `apps/bundle-library/test/app.test.ts` | the bundle library: configuration, library file, folders, addresses, reading and rebuilding |
 | `tests/sources.test.ts` | from a list of sources to the index |
 | `tests/styles.test.ts` | the style sheet compiled with the Tailwind CLI |
 | `tests/knowledge.test.ts` | the bundle `knowledge/` |
@@ -126,4 +147,4 @@ State: 2026-12-06.
 
 ## Frame
 
-`package.json` (workspaces, scripts), `package-lock.json`, `tsconfig.json`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.editorconfig`, `.nvmrc`, `.gitignore`, `.github/workflows/check.yml`, `LICENSE`, `NOTICE`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `apps/README.md`, `knowledge/` (26 files).
+`package.json` (workspaces, scripts), `package-lock.json`, `tsconfig.json`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.editorconfig`, `.nvmrc`, `.gitignore`, `.github/workflows/check.yml`, `LICENSE`, `NOTICE`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `apps/README.md`, `knowledge/` (27 files).

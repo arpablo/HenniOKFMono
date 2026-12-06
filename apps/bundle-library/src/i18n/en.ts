@@ -1,0 +1,96 @@
+import { okfEn } from "@okfmono/okf-react/labels-en";
+
+/** The texts of the application in English, the source; the sections of `okfEn` included. */
+export const en = {
+  ...okfEn,
+  app: {
+    title: "OKF library",
+    skip: "Skip to the content",
+    menu: "Main menu",
+    home: "Start",
+    search: "Search",
+    about: "About this library",
+    language: "Language",
+    languages: { en: "English", de: "Deutsch" },
+    footer: "Shows bundles in the Open Knowledge Format",
+    notFound: "This page does not exist in the library.",
+    toStart: "To the start page",
+  },
+  setup: {
+    title: "No library configured",
+    text: "Set the environment variable OKF_LIBRARY to the path of the library file, a JSON file that lists the sources of the bundles, and start the application again.",
+    emptyTitle: "No bundles yet",
+    emptyText:
+      "The library file names no source with a bundle that could be read. The page “About this library” names the reason.",
+  },
+  home: {
+    folders: "Folders",
+    bundles: "Bundles",
+    intro: "{n} bundles in the Open Knowledge Format.",
+    introOne: "One bundle in the Open Knowledge Format.",
+  },
+  tiles: {
+    folder: "Folder",
+    bundle: "Bundle",
+    oneFolder: "1 folder",
+    folders: "{n} folders",
+    oneBundle: "1 bundle",
+    bundles: "{n} bundles",
+    empty: "Empty",
+    onePage: "1 page",
+    pages: "{n} pages",
+  },
+  folderPage: {
+    way: "Way to this folder",
+    subfolders: "Folders",
+    bundles: "Bundles",
+    empty: "This folder holds no bundle yet.",
+    search: "Search in this folder",
+  },
+  bundleNav: {
+    label: "This bundle",
+    graph: "Graph of the bundle",
+    inFolders: "In folders",
+  },
+  searchPage: {
+    title: "Search",
+    field: "Search the library",
+    submit: "Search",
+    apply: "Apply filters",
+    intro: "Every page of every bundle, with its title, description, tags and text.",
+    inFolder: "In the folder {name} and its subfolders.",
+    allFolders: "Search everywhere",
+  },
+  graphPage: {
+    title: "Graph",
+    intro:
+      "The pages of the bundle and the links between them, coloured by type. A click on a page opens it.",
+    options: "Show",
+    files: "Index and log files",
+    orphans: "Pages without links",
+    apply: "Apply",
+  },
+  aboutPage: {
+    title: "About this library",
+    bundles: "Bundles",
+    pages: "Pages",
+    folders: "Folders",
+    conformant: "Conformant",
+    builtAt: "Read at",
+    file: "Library file",
+    errors: "Errors in the library file",
+    noErrors: "The library file is in order.",
+    orphans: "Bundles named in folders but not in the library",
+    orphan: "{folder}: {slugs}",
+    sources: "Sources",
+    findings: "Findings",
+    bundleTable: "The bundles",
+    bundle: "Bundle",
+    version: "OKF version",
+    conformance: "Conformance",
+    yes: "yes",
+    no: "{n} errors",
+  },
+};
+
+export type Texts = typeof en;

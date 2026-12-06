@@ -73,12 +73,28 @@ Update after every step.
   `OKF_TEST_BUNDLES`; 14 browser tests with Playwright and axe pass
   (`npm run test:e2e`), also in the workflow "Check".
 
+## 2026-12-06: the bundle library
+
+- **`apps/bundle-library`:** the second application (decision 12,
+  determinations AG to AM): a Next.js web application that shows several
+  bundles from the sources of a library file (`OKF_LIBRARY`), sorted into
+  folders, with tiles that show the photos `folder.webp` and
+  `bundle.webp`, reading pages, search over all bundles, one bundle or a
+  folder, graphs, the image viewer, a page about the library, English and
+  German. Page `apps/bundle-library.md` in `knowledge/`.
+- **Tests:** 21 test files, 210 tests pass, 6 skip without
+  `OKF_TEST_BUNDLES`; 12 browser tests of the library and 14 of the viewer
+  pass (`npm run test:e2e` runs both).
+
 ## Open
 
-- The bundle viewer is tested with a small bundle only, not with a large
-  one, and not in Firefox or Safari.
-- Running the bundle viewer as a container image, and its operation
+- The bundle viewer and the bundle library are tested with small bundles
+  only, not with large ones, and not in Firefox or Safari; the library not
+  with a Git source in the browser.
+- Running the applications as container images, and their operation
   behind a proxy, are not described.
+- The library has no administration page: folders and sources change in
+  the library file.
 - A dark variant of the tokens.
 - Publishing the packages to a registry.
 - Search: stemming.

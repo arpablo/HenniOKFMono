@@ -1,0 +1,179 @@
+---
+type: Application
+title: Bundle library
+description: The web application @okfmono/bundle-library, which shows several OKF bundles from the sources named in a library file, sorted into folders - the library file, routes, folders and their images, how it keeps the index current, and its tests.
+tags: [app, nextjs, library, folders, sources, configuration, playwright]
+generated: { by: claude-code/2.1.337, at: "2026-12-06T11:00:00Z" }
+---
+
+# What it is for
+
+`apps/bundle-library` (`@okfmono/bundle-library`) is a Next.js application
+that shows **several** OKF bundles. Which bundles it shows is configured
+in a library file: a list of sources (directories, zip files, Git
+repositories, each with one bundle or several) and, optionally, folders
+that sort the bundles. Readers see a start page with folders and bundles as
+tiles, every page of every bundle with trust and lifecycle, a search over
+all bundles or the bundles of a folder, the graph of each bundle and the
+local graph of each page, an image viewer, and a page about the library.
+It never changes a bundle, needs no account and writes only into its own
+data directory.
+
+It shares its way of reading a page with the
+[Bundle viewer](bundle-viewer.md), and uses all four packages.
+
+# Configuration
+
+Three variables of the environment, read by `src/lib/config.ts`:
+
+| Variable | Meaning |
+| --- | --- |
+| `OKF_LIBRARY` | the path of the library file; relative paths count from the working directory of the server. Required. |
+| `OKF_DATA` | the directory of the index (`index.sqlite`) and of fetched and unpacked sources (`storage/`); `.data` by default. It belongs to the application alone. |
+| `OKF_REFRESH_SECONDS` | how often a request looks whether the library file or a source changed; 60 by default, at least 5 |
+
+The token of a Git source stands in its own variable, named in the source
+as `tokenVariable` and starting with `OKF_SOURCE_`; it is never written
+into the library file, and the page about the library says only whether it
+is set.
+
+```bash
+OKF_LIBRARY=<path-to-library.json> npm run dev --workspace=apps/bundle-library
+# http://localhost:3382
+```
+
+Without `OKF_LIBRARY` every page says that no library is configured and
+names the variable.
+
+# The library file
+
+A JSON object, read by `src/lib/library-file.ts`:
+
+```json
+{
+  "title": "Workshop Library",
+  "sources": [
+    { "id": "handbooks", "kind": "directory", "directory": "bundles", "layout": "collection" },
+    { "id": "lamp", "kind": "zip", "file": "lamp.zip" },
+    { "id": "docs", "kind": "git", "url": "https://<host>/<owner>/<repo>.git",
+      "layout": "bundle", "tokenVariable": "OKF_SOURCE_DOCS" }
+  ],
+  "folders": [
+    { "id": "machines", "name": "Machines", "image": "covers/machines.webp" },
+    { "id": "lamps", "name": "Lamps", "parent": "machines", "bundles": ["lamp"] }
+  ]
+}
+```
+
+- `title` names the library in the header and on the start page;
+  "OKF library" without it.
+- `sources` is the list of sources as `parseSourceList()` of
+  [@okfmono/okf-sources](../packages/okf-sources.md) reads it, with the
+  same fields and limits (see [Sources](../concepts/sources.md)). A
+  relative `directory` or `file` counts from the folder of the library
+  file. The slug of a bundle comes from the name of its directory.
+- `folders` is optional. A folder has an `id` (a slug, its address), a
+  `name` (1 to 60 characters), optionally a `parent` (the id of another
+  folder), an `image` (a JPEG, PNG or WebP file, relative to the library
+  file) and `bundles` (slugs). At most three levels and 200 folders; names
+  are unique among siblings, regardless of case.
+
+Whatever is faulty is left out, with everything below a folder that is
+left out, and named on the page about the library; the rest is read. A
+folder that names a slug not in the library keeps it, and the page about
+the library lists it.
+
+# Folders
+
+Folders only order: a bundle may stand in any number of folders or in
+none, and stays the same bundle. The start page shows the folders of the
+top level as tiles and below them the bundles that stand in no folder;
+without folders it shows every bundle. A folder page `/folders/<id>` shows
+the way back to the start, a search field for the folder, its subfolders
+and its bundles. On a page of a bundle the bar above the table of contents
+names the folders the bundle stands in, each with its way, such as
+"Machines › Lamps".
+
+A tile is an image 3:2, the kind, the name and the extent ("1 folder · 2
+bundles", "17 pages"). The images are decoration with an empty
+alternative text:
+
+| Tile | Image |
+| --- | --- |
+| a folder with `image` | the image, served by `/folder-image/<id>` only when its first bytes are those of a JPEG, PNG or WebP file and it has at most 10 MB |
+| a folder without one, or whose image is missing | `public/illustrations/folder.webp`, a photo of an empty steel folder with a walnut tab |
+| a bundle with a cover, the first image of its root `index.md` | the cover, through `/media/` |
+| a bundle without one | `public/illustrations/bundle.webp`, a photo of a stack of white pages tied with steel bands, on walnut |
+
+# Keeping the index current
+
+`src/lib/library.ts` holds the library on `globalThis`. On the first
+request, and then at most every `OKF_REFRESH_SECONDS`, a request reads the
+library file and every source again with `loadSources()`. When the list of
+sources or the version of one of them changed, or the index file is
+missing, the index is built into a new file and moved into place; a change
+of the folders or the title alone needs no new index. Requests that arrive
+meanwhile wait for the same check. When the library file cannot be read
+after a good state, that state stays and the reason is shown; when reading
+fails otherwise, the last state stays and the error goes to the log.
+`instrumentation.ts` starts the first read when the server starts.
+
+# Routes
+
+| Address | What |
+| --- | --- |
+| `/` | folders of the top level and the bundles in no folder |
+| `/folders/<id>` | a folder; an unknown id is 404 |
+| `/bundles/<slug>` | the root `index.md` of a bundle, or its first page |
+| `/bundles/<slug>/read/<route>` | a page by its route; an unknown route is 404 |
+| `/bundles/<slug>/graph` | the graph of a bundle with `files` and `orphans` |
+| `/search?q=…&bundle=…&folder=…` | the search over every bundle, one bundle, or the bundles of a folder and its subfolders, with the facets of trust and lifecycle |
+| `/about` | the library file, the bundles with their conformance, the errors of the file, folders that name missing bundles, the sources and every finding |
+| `/media/<slug>/<file>?v=…` | a file of a bundle that the index lists as media; everything else is 404 |
+| `/folder-image/<id>?v=…` | the cover image of a folder |
+| `/api/graph?bundle=<slug>&page=<pageId>&depth=1\|2` | the local graph of a page as JSON; 400 for a malformed request, 404 for an unknown bundle |
+
+# Safety
+
+As in the [Bundle viewer](bundle-viewer.md): the page about the library
+shows names of directories and files, never where they lie on the server,
+and takes those paths out of errors and findings; `/media/` and
+`/folder-image/` answer with `nosniff` and a sandboxing
+`Content-Security-Policy`; every answer carries
+`X-Content-Type-Options`, `Referrer-Policy` and `X-Frame-Options`, and the
+pages ask search engines not to index them. A token is never shown.
+
+# Layout
+
+```
+apps/bundle-library/
+  package.json, next.config.ts, postcss.config.mjs, tsconfig.json
+  playwright.config.ts
+  public/illustrations/     folder.webp and bundle.webp
+  src/app/                  the routes, the layout, globals.css
+  src/components/           tiles, the reading page, the language switch, notices
+  src/i18n/                 the texts and the choice of language
+  src/lib/                  configuration, the library file, folders, addresses,
+                            the library and its index, the type of an image
+  src/instrumentation.ts    the first read at start
+  test/app.test.ts          Vitest
+  e2e/                      Playwright specs and the library they read
+```
+
+# Tests
+
+- **Vitest** (`test/app.test.ts`): the configuration, the library file and
+  what is wrong with it, the folders (levels, circles, twins, limits, the
+  tree, orphans), the addresses, the type of an image, a library with a
+  directory of several bundles and a zip file read relative to the library
+  file, a new index after a change of a bundle but not of the folders, the
+  last state when the library file goes away, and no configuration.
+- **Playwright** (`npm run test:e2e`): built and started on port 3383 with
+  `e2e/library/library.json` (two bundles of its own in a directory of
+  several, and the fixture `okf-acme-retail` of `@okfmono/okf`) and a
+  fresh `.data-e2e`. The start page with folders, photos and a cover image,
+  the way through folders to a bundle, 404, a reading page with the image
+  viewer and the local graph, the graph of a bundle, the media route, the
+  search over all, by bundle and in a folder, the page about the library,
+  German, and the tiles and contents on a phone; axe with WCAG 2.1 AA on
+  every page.

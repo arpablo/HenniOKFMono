@@ -1,0 +1,178 @@
+import AxeBuilder from "@axe-core/playwright";
+import { type Page, expect, test } from "@playwright/test";
+
+/** Every page passes axe with the rules of WCAG 2.1 AA. */
+async function accessible(page: Page) {
+  const result = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(result.violations.map((v) => `${v.id}: ${v.nodes[0]?.target}`)).toEqual([]);
+}
+
+test.describe("the start page", () => {
+  test("shows the folders of the top level and the bundles in no folder", async ({ page }) => {
+    await page.goto("/");
+    await expect(page).toHaveTitle("Workshop Library");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Workshop Library");
+    const folders = page.getByRole("list", { name: "Folders" });
+    await expect(folders.getByRole("listitem")).toHaveCount(2);
+    await expect(folders.getByRole("link", { name: /Garden/ })).toContainText("1 bundle");
+    await expect(folders.getByRole("link", { name: /Machines/ })).toContainText("1 folder");
+    const bundles = page.getByRole("list", { name: "Bundles" });
+    await expect(bundles.getByRole("listitem")).toHaveCount(1);
+    await expect(bundles.getByRole("link", { name: /Acme Retail/ })).toBeVisible();
+    await accessible(page);
+  });
+
+  test("shows the photo of a folder without a cover image, and a cover image", async ({
+    page,
+    request,
+  }) => {
+    await page.goto("/");
+    const machines = page.locator('[data-folder="machines"] img');
+    await expect(machines).toHaveAttribute("src", "/illustrations/folder.webp");
+    await expect(machines).toHaveAttribute("alt", "");
+    const garden = page.locator('[data-folder="garden"] img');
+    await expect(garden).toHaveAttribute("src", /^\/folder-image\/garden\?v=/);
+    const src = (await garden.getAttribute("src"))!;
+    const image = await request.get(src);
+    expect(image.status()).toBe(200);
+    expect(image.headers()["content-type"]).toBe("image/png");
+    expect(image.headers()["cache-control"]).toContain("immutable");
+    expect((await request.get("/folder-image/machines")).status()).toBe(404);
+    expect((await request.get("/illustrations/folder.webp")).status()).toBe(200);
+    await expect(page.locator('[data-bundle="okf-acme-retail"] img')).toHaveAttribute(
+      "src",
+      "/illustrations/bundle.webp",
+    );
+  });
+});
+
+test.describe("folders", () => {
+  test("lead down to a bundle and show the way back", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("link", { name: /Machines/ }).click();
+    await expect(page).toHaveURL(/\/folders\/machines$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Machines");
+    await accessible(page);
+    await page.getByRole("link", { name: /Lamps/ }).click();
+    const way = page.getByRole("navigation", { name: "Way to this folder" });
+    await expect(way.getByRole("link")).toHaveText(["Start", "Machines"]);
+    await page.getByRole("link", { name: /Lamp Manual/ }).click();
+    await expect(page).toHaveURL(/\/bundles\/lamp-manual$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Lamp Manual");
+    const bar = page.getByRole("navigation", { name: "This bundle" });
+    await expect(bar.getByRole("link", { name: "Machines › Lamps" })).toBeVisible();
+  });
+
+  test("an unknown folder or bundle is 404", async ({ page }) => {
+    expect((await page.goto("/folders/nowhere"))?.status()).toBe(404);
+    expect((await page.goto("/bundles/nowhere"))?.status()).toBe(404);
+    expect((await page.goto("/bundles/lamp-manual/read/no/page"))?.status()).toBe(404);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "This page does not exist in the library.",
+    );
+  });
+});
+
+test.describe("reading a bundle", () => {
+  test("a page with trust, image, links and its local graph", async ({ page }) => {
+    await page.goto("/bundles/lamp-manual/read/guide/setup");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Set up the lamp");
+    await expect(page.locator(".okf-badges")).toContainText("Human-reviewed");
+    const image = page.locator(".okf-content img.okf-image");
+    await expect(image).toHaveAttribute("src", /^\/media\/lamp-manual\/images\/lamp\.svg\?v=/);
+    await image.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(image).toBeFocused();
+    const panel = page.locator(".okf-local-graph");
+    await panel.locator("summary").click();
+    await expect(panel.locator(".okf-graph__canvas canvas").first()).toBeVisible();
+    await accessible(page);
+    await page.locator(".okf-content").getByRole("link", { name: "care for the lamp" }).click();
+    await expect(page).toHaveURL(/\/bundles\/lamp-manual\/read\/guide\/care$/);
+  });
+
+  test("the graph of a bundle", async ({ page }) => {
+    await page.goto("/bundles/okf-acme-retail");
+    await page.getByRole("link", { name: "Graph of the bundle" }).first().click();
+    await expect(page).toHaveURL(/\/bundles\/okf-acme-retail\/graph$/);
+    const canvas = page.locator(".okf-graph__canvas");
+    await expect(canvas.locator("canvas").first()).toBeVisible();
+    await expect(canvas).toHaveAttribute("aria-label", /Graph of \d+ pages/);
+    await accessible(page);
+  });
+
+  test("files of a bundle are served only when listed", async ({ request }) => {
+    const svg = await request.get("/media/lamp-manual/images/lamp.svg");
+    expect(svg.status()).toBe(200);
+    expect(svg.headers()["content-security-policy"]).toContain("sandbox");
+    for (const path of [
+      "/media/garden-guide/images/lamp.svg",
+      "/media/lamp-manual/guide/setup.md",
+      "/media/nowhere/a.png",
+    ]) {
+      expect((await request.get(path)).status(), path).toBe(404);
+    }
+    expect(
+      (await request.get("/api/graph?bundle=nowhere&page=" + "0".repeat(32))).status(),
+    ).toBe(404);
+  });
+});
+
+test.describe("search", () => {
+  test("over every bundle, by bundle, and in a folder", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("searchbox", { name: "Search the library" }).fill("lamp");
+    await page.keyboard.press("Enter");
+    const hits = page.getByRole("list", { name: "Results" });
+    await expect(hits.getByRole("link", { name: "Water the beds" })).toBeVisible();
+    await expect(hits.getByRole("link", { name: "Set up the lamp" })).toBeVisible();
+    await accessible(page);
+    await page
+      .getByRole("navigation", { name: "By bundle" })
+      .getByRole("link", { name: /Garden Guide/ })
+      .click();
+    await expect(page).toHaveURL(/bundle=garden-guide/);
+    await expect(hits.getByRole("link", { name: "Set up the lamp" })).toHaveCount(0);
+    await page.goto("/folders/machines");
+    await page.getByRole("searchbox", { name: "Search in this folder" }).fill("lamp");
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/folder=machines/);
+    await expect(page.getByText("In the folder Machines and its subfolders.")).toBeVisible();
+    await expect(hits.getByRole("link", { name: "Set up the lamp" })).toBeVisible();
+    await expect(hits.getByRole("link", { name: "Water the beds" })).toHaveCount(0);
+  });
+});
+
+test.describe("about the library", () => {
+  test("names bundles, errors of the file, orphans and sources without server paths", async ({
+    page,
+  }) => {
+    await page.goto("/about");
+    const table = page.getByRole("table", { name: "The bundles" });
+    await expect(table.getByRole("row")).toHaveCount(4);
+    await expect(page.getByText('The folder "Bad Id" is invalid')).toBeVisible();
+    await expect(page.getByText("Garden: no-such-bundle")).toBeVisible();
+    await expect(page.locator(".okf-source-state")).toHaveCount(2);
+    await expect(page.locator("body")).not.toContainText("/e2e/library");
+    await expect(page.locator("body")).not.toContainText("/packages/okf");
+    await accessible(page);
+  });
+});
+
+test.describe("languages", () => {
+  test("the switch changes the language and keeps it", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Deutsch" }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "de");
+    await expect(page.getByRole("heading", { name: "Ordner", exact: true })).toBeVisible();
+    await page.goto("/folders/garden");
+    await expect(
+      page.getByRole("searchbox", { name: "In diesem Ordner suchen" }),
+    ).toBeVisible();
+    await accessible(page);
+  });
+});

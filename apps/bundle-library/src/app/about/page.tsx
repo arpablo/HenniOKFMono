@@ -1,0 +1,164 @@
+import path from "node:path";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { FindingsByBundle } from "@okfmono/okf-react/findings";
+import { format } from "@okfmono/okf-react/i18n";
+import { SourceList } from "@okfmono/okf-react/sources";
+import { Instant } from "@okfmono/okf-react/time";
+import type { SourceResult } from "@okfmono/okf-sources/load";
+import { tokenFromEnvironment } from "@okfmono/okf-sources/source";
+import { NotConfiguredNotice } from "../../components/notices";
+import { getTexts } from "../../i18n/server";
+import { bundleAddress } from "../../lib/addresses";
+import { loadLibrary } from "../../lib/load";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getTexts();
+  return { title: t.aboutPage.title };
+}
+
+/**
+ * The library: its bundles with their conformance, the library file and
+ * what is wrong with it, the sources and every finding. A reader sees the
+ * names of directories and files, never where they lie on the server.
+ */
+export default async function AboutPage() {
+  const { locale, t } = await getTexts();
+  const loaded = await loadLibrary(locale);
+  if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
+  const { library, tree } = loaded;
+  const A = t.aboutPage;
+  const base = path.dirname(library.config.file);
+  const hidePath = (text: string) =>
+    text
+      .replaceAll(library.config.file, path.basename(library.config.file))
+      .replaceAll(base + path.sep, "")
+      .replaceAll(library.config.data + path.sep, "");
+  const results: SourceResult[] = library.results.map((r) => ({
+    ...r,
+    source:
+      r.source.kind === "zip"
+        ? { ...r.source, file: path.basename(r.source.file) }
+        : r.source.kind === "directory"
+          ? { ...r.source, directory: path.basename(r.source.directory) }
+          : r.source,
+    error: r.error && hidePath(r.error),
+  }));
+  const findings = library.findings.map((f) => ({ ...f, text: hidePath(f.text) }));
+  const titles = new Map(library.bundles.map((b) => [b.slug, b.title]));
+  const pages = library.bundles.reduce((n, b) => n + b.concepts + b.otherPages, 0);
+  const rows: Array<[string, React.ReactNode]> = [
+    [A.file, path.basename(library.config.file)],
+    [A.bundles, String(library.bundles.length)],
+    [A.pages, String(pages)],
+    [A.folders, String(library.folders.length)],
+  ];
+  if (library.builtAt) {
+    rows.push([A.builtAt, <Instant key="at" iso={library.builtAt} locale={locale} />]);
+  }
+  const orphans = tree.orphans();
+  return (
+    <section className="mx-auto max-w-4xl px-4 py-10">
+      <h1 className="text-3xl font-medium">{A.title}</h1>
+      <dl className="mt-6 border-t border-okf-line text-sm">
+        {rows.map(([name, value]) => (
+          <div
+            key={name}
+            className="grid gap-1 border-b border-okf-line py-2 sm:grid-cols-[12rem_1fr]"
+          >
+            <dt className="text-okf-muted">{name}</dt>
+            <dd className="text-okf-ink">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      {library.bundles.length > 0 && (
+        <div className="mt-10 overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <caption className="mb-3 text-left text-xl font-medium text-okf-ink">
+              {A.bundleTable}
+            </caption>
+            <thead className="text-okf-muted">
+              <tr className="border-b border-okf-line">
+                <th scope="col" className="py-2 pr-4 font-medium">
+                  {A.bundle}
+                </th>
+                <th scope="col" className="py-2 pr-4 font-medium">
+                  {A.version}
+                </th>
+                <th scope="col" className="py-2 pr-4 font-medium">
+                  {A.pages}
+                </th>
+                <th scope="col" className="py-2 font-medium">
+                  {A.conformance}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {library.bundles.map((b) => (
+                <tr key={b.slug} className="border-b border-okf-line" data-bundle={b.slug}>
+                  <th scope="row" className="py-2 pr-4 font-normal">
+                    <Link
+                      href={bundleAddress(b.slug)}
+                      className="text-okf-accent hover:underline"
+                    >
+                      {b.title}
+                    </Link>
+                  </th>
+                  <td className="py-2 pr-4">{b.okfVersion ?? "—"}</td>
+                  <td className="py-2 pr-4">{b.concepts + b.otherPages}</td>
+                  <td className="py-2">
+                    {b.conformanceErrors === 0
+                      ? A.yes
+                      : format(A.no, { n: b.conformanceErrors })}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <h2 className="mt-10 text-xl font-medium">{A.errors}</h2>
+      {library.errors.length === 0 ? (
+        <p className="mt-4 text-sm">{A.noErrors}</p>
+      ) : (
+        <ul className="mt-4 list-disc space-y-1 pl-5 text-sm" lang="en">
+          {library.errors.map((e) => (
+            <li key={e}>{hidePath(e)}</li>
+          ))}
+        </ul>
+      )}
+      {orphans.length > 0 && (
+        <>
+          <h2 className="mt-10 text-xl font-medium">{A.orphans}</h2>
+          <ul className="mt-4 list-disc space-y-1 pl-5 text-sm">
+            {orphans.map(({ folder, slugs }) => (
+              <li key={folder.id}>
+                {format(A.orphan, { folder: folder.name, slugs: slugs.join(", ") })}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <h2 className="mt-10 text-xl font-medium">{A.sources}</h2>
+      <div className="mt-4">
+        <SourceList
+          results={results}
+          locale={locale}
+          tokenSet={(s) => tokenFromEnvironment(s) !== null}
+          t={t}
+        />
+      </div>
+      <h2 className="mt-10 text-xl font-medium">{A.findings}</h2>
+      <div className="mt-4">
+        <FindingsByBundle
+          findings={findings}
+          bundles={library.bundles.map((b) => b.slug)}
+          title={(key) => titles.get(key) ?? key}
+          t={t}
+        />
+      </div>
+    </section>
+  );
+}

@@ -65,6 +65,10 @@ On 2026-12-06:
 11. **The first application** (2026-12-06): a web application that shows
     exactly one OKF bundle; the path of the bundle is configured.
     Determinations Y to AF.
+12. **The second application** (2026-12-06): a web application that shows
+    several bundles; its sources are configured. The folders use the
+    photos of an empty steel folder and of a bundle (`folder.webp`,
+    `bundle.webp`), which the user supplied. Determinations AG to AM.
 
 ## Determined by Claude, confirmed
 
@@ -189,4 +193,34 @@ On 2026-12-06:
   inline code in `.okf-content`; `load.ts` of `@okfmono/okf-sources`
   marks its run-time paths with `turbopackIgnore`.
 
-The next determination gets the letter AG.
+- **AG. `apps/bundle-library`, package `@okfmono/bundle-library`,** built
+  like the bundle viewer; port 3382, 3383 for the browser tests. The two
+  applications share no code of their own: what both need lies in the
+  packages, the rest (reading page, language, notices) is copied.
+- **AH. One library file** names everything: `OKF_LIBRARY` points to a
+  JSON object with `title`, `sources` (the list of `@okfmono/okf-sources`)
+  and `folders`. Relative paths count from the folder of the file. Tokens
+  stay in variables `OKF_SOURCE_*`. `OKF_DATA` as before;
+  `OKF_REFRESH_SECONDS` (60 by default, at least 5) because Git sources
+  should not be asked every few seconds.
+- **AI. Folders come from the library file**, not from a page of
+  administration, since the application has no accounts: id, name,
+  parent, image, bundle slugs; at most three levels and 200 folders, names
+  unique among siblings; faulty ones are left out and named. A bundle may
+  stand in several folders or none.
+- **AJ. Start page:** folders of the top level, then the bundles in no
+  folder; folder pages with the way back and a search in the folder and
+  its subfolders; on a page of a bundle the folders it stands in.
+- **AK. The addresses:** `/bundles/<slug>` with `/read/<route>` and
+  `/graph`, `/folders/<id>`, `/media/<slug>/<file>`,
+  `/folder-image/<id>`, `/api/graph?bundle=`, `/search`, `/about`.
+- **AL. Images of tiles:** a folder shows its own image (JPEG, PNG or WebP
+  by its first bytes, at most 10 MB) or `folder.webp`; a bundle its cover
+  or `bundle.webp`. Both photos lie in `public/illustrations/` of the
+  application, not in a package.
+- **AM. A change of folders or title needs no new index;** only a change
+  of the sources or their versions builds one. When the library file
+  cannot be read, the last state stays and the page about the library
+  says why.
+
+The next determination gets the letter AN.
