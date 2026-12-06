@@ -9,6 +9,7 @@ export const en = {
     home: "Start",
     search: "Search",
     graph: "Graph",
+    tags: "Tags",
     about: "About this bundle",
     language: "Language",
     languages: { en: "English", de: "Deutsch" },

@@ -69,6 +69,11 @@ On 2026-12-06:
     several bundles; its sources are configured. The folders use the
     photos of an empty steel folder and of a bundle (`folder.webp`,
     `bundle.webp`), which the user supplied. Determinations AG to AM.
+13. **Examples, tags and graphs in every application** (2026-12-06): the
+    test bundles of the OKF project and the coffee machine bundle lie in
+    `examples/`, with every front-matter key `x-` removed; the tag cloud
+    and the graph view work in every application. Determinations AN to
+    AS.
 
 ## Determined by Claude, confirmed
 
@@ -211,8 +216,8 @@ On 2026-12-06:
 - **AJ. Start page:** folders of the top level, then the bundles in no
   folder; folder pages with the way back and a search in the folder and
   its subfolders; on a page of a bundle the folders it stands in.
-- **AK. The addresses:** `/bundles/<slug>` with `/read/<route>` and
-  `/graph`, `/folders/<id>`, `/media/<slug>/<file>`,
+- **AK. The addresses:** `/bundles/<slug>` with `/read/<route>` (the
+  graph moved to `/graph`, see AS), `/folders/<id>`, `/media/<slug>/<file>`,
   `/folder-image/<id>`, `/api/graph?bundle=`, `/search`, `/about`.
 - **AL. Images of tiles:** a folder shows its own image (JPEG, PNG or WebP
   by its first bytes, at most 10 MB) or `folder.webp`; a bundle its cover
@@ -223,4 +228,36 @@ On 2026-12-06:
   cannot be read, the last state stays and the page about the library
   says why.
 
-The next determination gets the letter AN.
+- **AN. `examples/` holds five bundles:** the four of the folder
+  `bundles/` of the OKF project at commit 527e81a, each renamed with the
+  prefix `okf-` (`acme_retail` becomes `okf-acme-retail`), without the
+  file `viz.html`, under the Apache License 2.0 (copied as
+  `LICENSE-APACHE-2.0`); and `fina-s1`, the only coffee machine bundle
+  found, under CC BY 4.0. `THIRD-PARTY.md` names origins and changes,
+  `NOTICE` points to it, `library.json` lets the library show them.
+- **AO. "Remove all x- properties"** is read as: every top-level key of
+  the front matter that starts with `x-`, with its value; nothing in the
+  body, so a log line that names `x-acme-not` stays. The actor
+  `henniagent/1.0` in `generated.by` stays, as it is a value, not a key.
+  `tests/examples.test.ts` checks that no such key is left.
+- **AP. Tags come from the front matter,** read only: normalized to
+  lowercase with single spaces, counted per page once. `tag-model` in
+  `@okfmono/okf-index` holds the pure part (types, `normalizeTag`,
+  `cloudStep` with five steps on a logarithmic scale) so that
+  `@okfmono/okf-react` can import it without SQLite; `tags` holds
+  `tagCloud()` and `pagesWithTag()`.
+- **AQ. The components** `TagCloud` and `TaggedPages` in the module
+  `tags` of `@okfmono/okf-react`, labels in the section `tags`; `HeadLine`
+  links the tags of a page when it gets `tagHref`.
+- **AR. The addresses of tags:** the viewer `/tags` and `/tags/<tag>` for
+  its bundle; the library `/tags` over every bundle, with `?bundle=` for
+  one or `?folder=` for a folder and its subfolders, kept on the way to
+  `/tags/<tag>`; a tag on a reading page of the library leads to its
+  pages in that bundle. A tag no page of the scope carries is 404.
+- **AS. The graph of the library** moves from `/bundles/<slug>/graph` to
+  `/graph?bundle=<slug>`, reached from the header with a choice of the
+  bundle (the first by title without one); a graph still never leaves
+  its bundle (decision 8). Both applications have "Graph" and "Tags" in
+  the header.
+
+The next determination gets the letter AT.

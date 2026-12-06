@@ -58,6 +58,9 @@ describe("the style sheet of the components", () => {
       ".okf-local-graph__depth",
       "dialog.okf-image-viewer",
       ".okf-image-viewer__close",
+      ".okf-tag-cloud__list",
+      ".okf-tag-cloud__step-5",
+      ".okf-tags a",
     ]) {
       expect(css, cls).toContain(cls);
     }

@@ -10,6 +10,7 @@ export const de: Texts = {
     home: "Start",
     search: "Suche",
     graph: "Graph",
+    tags: "Tags",
     about: "Über dieses Bundle",
     language: "Sprache",
     languages: { en: "English", de: "Deutsch" },

@@ -1,9 +1,9 @@
 ---
 type: Package
 title: "@okfmono/okf-index"
-description: The SQLite index of read bundles; its configuration, its tables, reading it, the full-text search with facets, the graph of a bundle or a page, and the views a reading page needs.
-tags: [package, index, sqlite, search, fts5]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T09:00:00Z" }
+description: The SQLite index of read bundles; its configuration, its tables, reading it, the full-text search with facets, the graph of a bundle or a page, the tags of the pages, and the views a reading page needs.
+tags: [package, index, sqlite, search, fts5, tags]
+generated: { by: claude-code/2.1.337, at: "2026-12-06T12:00:00Z" }
 ---
 
 # What it is for
@@ -24,6 +24,8 @@ new file.
 | `read` | the open connection and every query: bundles, pages, outline, sequence, trail, edges, media, findings, the source of a page | `openIndex()`, `closeIndex()`, `listBundles()`, `getBundle()`, `listPages()`, `getPage()`, `pageByRoute()`, `pageByFile()`, `readPageSource()`, `conceptFields()`, `outlineTree()`, `sequence()`, `trail()`, `edgesFrom()`, `edgesTo()`, `getMedia()`, `listMedia()`, `listFindings()`, `staleFindings()`, `bundleRoot()` |
 | `search` | the full-text search with facets of type, status, tier and staleness, "Current only", markers, suggestions | `search()`, `suggestions()`, `readFilter()`, `markersOf()`, `replacementOf()`, `ftsQuery()`, `Hit`, `SearchFilter`, `SearchResult`, `Markers` |
 | `graph` | the graph of a bundle and the local graph of a page, the request of a graph from an address | `bundleGraph()`, `localGraph()`, `readGraphRequest()`, `graphFor()`, `GraphOptions`, `GraphRequest`, and everything of `graph-model` |
+| `tags` | the tag cloud and the pages of a tag, from the tags in the front matter, over every bundle, one bundle or a set of bundles; null without an index | `tagCloud()`, `pagesWithTag()`, and everything of `tag-model` |
+| `tag-model` | the shape of a tag count and of a tagged page, a tag in its normal form (trimmed, lowercase, single spaces), and the step of a tag in a cloud (1 to 5, logarithmic, 3 when every count is equal); imports no module that needs SQLite | `TagCount`, `TaggedPage`, `TagFilter`, `normalizeTag()`, `cloudStep()` |
 | `graph-model` | the shape of a graph and the colour slots of its types; imports nothing, so a component in the browser can use it | `GraphData`, `GraphNode`, `GraphEdge`, `GraphType`, `ColourSlot`, `GRAPH_LIMIT`, `TYPE_COLOURS`, `typeSlots()`, `degreesOf()` |
 | `view` | what a reading page needs: the files a bundle knows for the resolver, addresses of pages and media, the start page, the table of contents, a page as title and address, the navigation of a page (bundle, trail, previous and next, position) | `bundleView()`, `pageHref()`, `mediaView()`, `startHref()`, `tableOfContents()`, `pageLink()`, `pageNavigation()`, `BundleView`, `TocSectionView`, `PageLink`, `PageNavigation` |
 
@@ -53,7 +55,7 @@ More in [The index and the search](../concepts/index-and-search.md).
 
 # Tests
 
-`packages/okf-index/test/`: `graph` (colour slots, the request, the graph of a bundle and the local graph on the index of the fixtures, no index), `okf-trust` (tiers, staleness, replacements,
+`packages/okf-index/test/`: `tags` (the normal form, the steps, the cloud and the pages of a tag per bundle and across bundles, no index), `graph` (colour slots, the request, the graph of a bundle and the local graph on the index of the fixtures, no index), `okf-trust` (tiers, staleness, replacements,
 the worked example with a fixed clock, on the index of the fixtures) and
 `search` (query, weights, diacritics, facets, "Current only", paging,
 suggestions, no index). `tests/pipeline.test.tsx` uses the configuration

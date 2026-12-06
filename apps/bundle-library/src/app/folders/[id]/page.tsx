@@ -74,6 +74,14 @@ export default async function FolderPage({ params }: Props) {
           {t.searchPage.submit}
         </button>
       </form>
+      <p className="mt-3 text-sm">
+        <Link
+          href={`/tags?folder=${encodeURIComponent(folder.id)}`}
+          className="text-okf-accent hover:underline"
+        >
+          {F.tags}
+        </Link>
+      </p>
       {subfolders.length > 0 && (
         <>
           <h2 className="mt-10 mb-4 text-xl font-medium">{F.subfolders}</h2>

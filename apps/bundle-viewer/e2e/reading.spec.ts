@@ -146,6 +146,26 @@ test.describe("the graph", () => {
   });
 });
 
+test.describe("tags", () => {
+  test("the cloud leads to the pages of a tag, and a page to its tags", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("banner").getByRole("link", { name: "Tags" }).click();
+    await expect(page).toHaveURL(/\/tags$/);
+    const cloud = page.getByRole("navigation", { name: "Tag cloud" });
+    await expect(cloud.locator('a[data-step="5"]')).toHaveText(/^lamp/);
+    await accessible(page);
+    await cloud.getByRole("link", { name: /^lamp/ }).click();
+    await expect(page).toHaveURL(/\/tags\/lamp$/);
+    const list = page.getByRole("list", { name: "Pages with the tag lamp" });
+    await expect(list.locator(".okf-hit")).toHaveCount(2);
+    await accessible(page);
+    await list.getByRole("link", { name: "Set up the lamp" }).click();
+    await page.getByRole("link", { name: "Pages with the tag setup" }).click();
+    await expect(page).toHaveURL(/\/tags\/setup$/);
+    expect((await page.request.get("/tags/no-such-tag")).status()).toBe(404);
+  });
+});
+
 test.describe("about the bundle", () => {
   test("names the bundle, its conformance and its source without the server path", async ({
     page,

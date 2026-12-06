@@ -1,9 +1,9 @@
 ---
 type: Package
 title: "@okfmono/okf-react"
-description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, "Linked from", search results, the graph, the image viewer), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
-tags: [package, react, rendering, i18n, trust, tailwind, graph]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T10:00:00Z" }
+description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, "Linked from", search results, the tag cloud, the graph, the image viewer), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
+tags: [package, react, rendering, i18n, trust, tailwind, graph, tags]
+generated: { by: claude-code/2.1.337, at: "2026-12-06T12:00:00Z" }
 ---
 
 # What it is for
@@ -13,7 +13,8 @@ page, the trust display, the contract card of an Attested
 Computation, the head line and the front matter, and the parts that
 several applications share around a page: the findings, the list of
 sources, the breadcrumb with previous and next page and the table of
-contents, the panel "Linked from", the parts of a search page, the graph
+contents, the panel "Linked from", the parts of a search page, the tag
+cloud and the list of the pages of a tag, the graph
 of a bundle and the local graph of a page, and the image viewer. The
 components are server components of React 19 except `tier-badge`,
 `graph-canvas`, `local-graph` and `image-viewer`, which are client
@@ -29,7 +30,7 @@ which needs Tailwind CSS 4.
 | `trust` | badges, the deprecated banner, the notice "due for review", the sources panel and the provenance panel | `Badges`, `DeprecatedBanner`, `StaleNotice`, `SourcesPanel`, `ProvenancePanel`, `ActorView`, `SourceCredibility`, `PROVENANCE_ID`, `SOURCES_ID` |
 | `tier-badge` | the badge of a trust tier that opens the provenance panel (client) | `TierBadge`, `TierIcon` |
 | `contract-card` | the card of an Attested Computation: runtime, parameters, computation, executor, attester, attestability | `ContractCard` |
-| `head-line` | type, path, resource, tags and the last change of a page | `HeadLine`, `HeadLinePage` |
+| `head-line` | type, path, resource, tags and the last change of a page; the tags are links when the application gives `tagHref` | `HeadLine`, `HeadLinePage` |
 | `path-field` | a path field as a link to a page or a file, or as text | `PathFieldView`, `Lookup` |
 | `front-matter` | the disclosure with the raw front matter | `AllFrontMatter` |
 | `findings` | findings by severity, errors first and info folded, and grouped by bundle; the text of a finding stays English | `FindingItem`, `FindingGroups`, `FindingsByBundle` |
@@ -37,6 +38,7 @@ which needs Tailwind CSS 4.
 | `navigation` | the breadcrumb, previous and next page with the number of the page, and the table of contents, from `pageNavigation()` and `tableOfContents()` of `@okfmono/okf-index/view` | `Breadcrumbs`, `PageNeighbours`, `TableOfContents` |
 | `linked-from` | the panel "Linked from" (on a deprecated page "Still linked from"), grouped by the kind of edge, from `edgesTo()` and `pageLink()` | `LinkedFrom` |
 | `search-results` | the parts of a search page: the count, the filter by bundle, the facets as fields of the application's form, the hits with markers and excerpt, the paging | `ResultCount`, `BundleFilter`, `SearchFacets`, `SearchHits`, `Excerpt`, `Paging` |
+| `tags` | the tag cloud, every tag a link sized in five steps with its count in words, and the list of the pages of a tag with place, markers and description, from `tagCloud()` and `pagesWithTag()` | `TagCloud`, `TaggedPages` |
 | `graph-canvas` | the drawing of a graph with Sigma.js, search, zoom, full screen for the local graph (client) | `GraphCanvas`, `nodeSize()`, `iterations()`, `LABELS_ALL` |
 | `graph-parts` | the legend of the colours and the list of the pages with their links out and in | `GraphLegend`, `GraphList` |
 | `graph-view` | the graph of a bundle: count, drawing, legend, list, or a notice | `GraphView` |
@@ -47,7 +49,7 @@ which needs Tailwind CSS 4.
 | `time` | an instant in UTC in the language of the UI, the raw value as tooltip | `Instant`, `formatInstant()` |
 | `icons` | the line icons of actors, tiers and lifecycle | `PersonIcon`, `GroupIcon`, `GearIcon`, `ToolIcon`, `ReviewedIcon`, `ConfirmedIcon`, `UnverifiedIcon`, `ClockIcon`, `ArchiveIcon`, `DraftIcon` |
 | `fill` | placeholders of a label filled with React nodes | `fill()` |
-| `labels-en`, `labels-de` | the labels: sections `reading`, `trust`, `markers`, `contract`, `findings`, `sources`, `search`, `graph` | `okfEn`, `okfDe`, `OkfLabels` |
+| `labels-en`, `labels-de` | the labels: sections `reading`, `trust`, `markers`, `contract`, `findings`, `sources`, `search`, `graph`, `tags` | `okfEn`, `okfDe`, `OkfLabels` |
 | `i18n` | the languages the labels know, the tags for `Intl`, `format()` | `LOCALES`, `Locale`, `INTL_LOCALE`, `toLocale()`, `format()` |
 | `media-view` | the shape of a file the renderer embeds or links | `MediaView` |
 
@@ -137,7 +139,8 @@ banners and panels with a fixed clock on the index of the fixtures; the
 table of contents), `components` (findings, sources, navigation, "Linked
 from" and the parts of a search page), `graph` (the sizes of the
 drawing, legend, list, the notices, the closed panel of the local graph,
-the empty image viewer) and `labels`. `tests/styles.test.ts` compiles the
+the empty image viewer), `tags` (the tag cloud with its steps and counts,
+the pages of a tag) and `labels`. `tests/styles.test.ts` compiles the
 style sheet. The drawing, the full screen, a click on a node and the image
 viewer need a browser; the browser tests of the
 [Bundle viewer](../apps/bundle-viewer.md) cover them.

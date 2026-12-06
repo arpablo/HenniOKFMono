@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T11:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T12:00:00Z" }
 ---
 
 # Running tests
@@ -31,6 +31,7 @@ resolves from the bundle root") refers to
 | `packages/okf/test/okf-examples.test.ts` | the fixtures; the upstream example bundles when `OKF_TEST_BUNDLES` names their directory |
 | `packages/okf/test/findings.test.ts` | codes, severities, conformance |
 | `packages/okf-index/test/graph.test.ts` | colour slots, the request of a graph, the graph of a bundle with its options, the local graph in one and two steps, unknown bundle and page, no index |
+| `packages/okf-index/test/tags.test.ts` | the normal form of a tag, the steps of the cloud, the cloud of a bundle and across bundles, a set of bundles, the pages of a tag with address and markers, no index |
 | `packages/okf-index/test/okf-trust.test.ts` | tiers, staleness, replacements, the worked example of the standard with a fixed clock |
 | `packages/okf-index/test/search.test.ts` | query, weights, diacritics, facets, staleness at query time, "Current only", paging, suggestions, no index |
 | `packages/okf-sources/test/source.test.ts` | checking a source, the list of sources, token variables |
@@ -38,10 +39,12 @@ resolves from the bundle root") refers to
 | `packages/okf-react/test/reading.test.tsx` | the renderer, the contract card, badges, banners and panels, the table of contents |
 | `packages/okf-react/test/components.test.tsx` | findings, the list of sources, breadcrumb, neighbours and table of contents, "Linked from", count, bundle filter, facets, hits and paging of a search page |
 | `packages/okf-react/test/graph.test.tsx` | the sizes of the drawing, legend and list from the graph of a bundle, the notices, the closed panel of the local graph, the empty image viewer |
+| `packages/okf-react/test/tags.test.tsx` | the tag cloud with links, steps and counts in both languages, no tag, the pages of a tag |
 | `packages/okf-react/test/labels.test.ts` | the labels in both languages: keys, placeholders, every finding code |
 | `apps/bundle-viewer/test/app.test.ts` | the [Bundle viewer](../apps/bundle-viewer.md): configuration, addresses, language, a directory and a zip file read with its addresses, a new build after a change, a missing bundle, no configuration |
-| `apps/bundle-library/test/app.test.ts` | the [Bundle library](../apps/bundle-library.md): configuration, the library file, folders and their tree, addresses, the type of an image, reading several sources, a new index only when a source changed, a missing library file |
+| `apps/bundle-library/test/app.test.ts` | the [Bundle library](../apps/bundle-library.md): configuration, the library file, folders and their tree, addresses, the type of an image, reading several sources, a new index only when a source changed, a missing library file, the library file of `examples/` |
 | `tests/pipeline.test.tsx` | the way of [Using the packages](../guide/using-the-packages.md) |
+| `tests/examples.test.ts` | the bundles of `examples/`: exactly the five, each read without an error, conformant, OKF 0.3, and no key `x-` left in any front matter |
 | `tests/sources.test.ts` | from a list of sources to a searched index |
 | `tests/styles.test.ts` | the style sheet of `@okfmono/okf-react` compiled with the Tailwind CLI: tokens (also the colours of the graph), rules, utilities found through `@source`, no token without definition |
 | `tests/knowledge.test.ts` | this bundle: OKF 0.3, conformant, no finding, every page listed in its `index.md`, complete front matter |

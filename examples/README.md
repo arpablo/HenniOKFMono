@@ -1,0 +1,34 @@
+# Example bundles
+
+Bundles in the [Open Knowledge Format](https://okf.md) to try the packages
+and the applications with. Each folder is one bundle; every one of them is
+read as OKF 0.3 and is conformant (`tests/examples.test.ts`).
+
+| Folder | What it is | License |
+| --- | --- | --- |
+| `okf-acme-retail/` | the example bundle of the OKF project: tables, metrics, policies, skills and Attested Computations of an invented retailer, with trust fields | Apache 2.0 |
+| `okf-ga4/` | the example bundle of the OKF project over the Google Analytics 4 sample data set | Apache 2.0 |
+| `okf-stackoverflow/` | the example bundle of the OKF project over the Stack Overflow data set | Apache 2.0 |
+| `okf-crypto-bitcoin/` | the example bundle of the OKF project over the Bitcoin blockchain data set | Apache 2.0 |
+| `fina-s1/` | "Portafilter espresso machine Fina S1": the operating manual of an invented espresso machine in 32 pages, with photos, warning blocks, a glossary and trust fields | CC BY 4.0 |
+
+Where they come from and what was changed is in
+[THIRD-PARTY.md](THIRD-PARTY.md). In every bundle the extension keys of
+the front matter (`x-…`) are removed; nothing else is changed.
+
+To see all of them in the bundle library:
+
+```bash
+OKF_LIBRARY=../../examples/library.json npm run dev --workspace=apps/bundle-library
+```
+
+`library.json` names this folder as one source with one bundle per
+subfolder and sorts the bundles into two folders. The bundle viewer shows
+one of them:
+
+```bash
+OKF_BUNDLE=../../examples/fina-s1 npm run dev --workspace=apps/bundle-viewer
+```
+
+A relative path counts from the working directory of the server, which
+`npm run dev --workspace=…` sets to `apps/<name>/`.

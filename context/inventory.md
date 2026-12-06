@@ -44,6 +44,8 @@ State: 2026-12-06.
 | `read.ts` | the connection and every query | `closeIndex`, `openIndex`, `indexCommit`, `BundleRow`, `listBundles`, `getBundle`, `bundleRoot`, `PageRow`, `pageRow`, `conceptFields`, `listPages`, `getPage`, `pageByRoute`, `pageByFile`, `PageSource`, `readPageSource`, `NodeRow`, `outline`, `TreeNode`, `outlineTree`, `sequence`, `trail`, `EdgeRow`, `edgesFrom`, `edgesTo`, `MediaRow`, `getMedia`, `listMedia`, `listFindings`, `staleFindings` |
 | `schema.ts` | the tables and the FTS5 table | `SCHEMA_VERSION`, `SCHEMA`, `SEARCH_SEPARATOR` |
 | `search.ts` | the full-text search with facets | `Segment`, `MIN_LENGTH`, `MAX_LENGTH`, `PAGE_SIZE`, `API_LIMIT`, `SUGGESTIONS`, `OPEN`, `CLOSE`, `STATUS_VALUES`, `STALE_VALUES`, `StaleValue`, `ftsQuery`, `segments`, `Markers`, `NO_MARKERS`, `PageFacts`, `pageFacts`, `markersOf`, `replacementOf`, `SearchFilter`, `hasFacet`, `Hit`, `FacetCount`, `SearchResult`, `search`, `locationOf`, `Suggestion`, `suggestions`, `readFilter` |
+| `tag-model.ts` | the shape of tags, the normal form, the step in a cloud; imports only a type | `TagFilter`, `TagCount`, `TaggedPage`, `normalizeTag`, `cloudStep` |
+| `tags.ts` | the tag cloud and the pages of a tag from the index | `tagCloud`, `pagesWithTag`, everything of `tag-model` |
 | `graph-model.ts` | the shape of a graph, colour slots; no import | `GRAPH_LIMIT`, `TYPE_COLOURS`, `ColourSlot`, `GraphNode`, `GraphEdge`, `GraphType`, `GraphData`, `typeSlots`, `degreesOf` |
 | `graph.ts` | the graph of a bundle, the local graph of a page, the request | `GraphOptions`, `bundleGraph`, `localGraph`, `GraphRequest`, `readGraphRequest`, `graphFor` |
 | `view.ts` | what a reading page needs: files, addresses, start page, table of contents | `TocEntryView`, `TocGroupView`, `TocSectionView`, `MediaView`, `BundleView`, `bundleView`, `pageHref`, `mediaView`, `startHref`, `tableOfContents`, `PageLink`, `pageLink`, `PageNavigation`, `pageNavigation` |
@@ -67,6 +69,7 @@ State: 2026-12-06.
 | `labels-en.ts` | the English labels and their type | `okfEn`, `OkfLabels` |
 | `linked-from.tsx` | the panel "Linked from" | `LinkedFrom` |
 | `local-graph.tsx` | the panel of the local graph (client) | `LocalGraph` |
+| `tags.tsx` | the tag cloud and the pages of a tag | `TagCloud`, `TaggedPages` |
 | `markdown.tsx` | the renderer of a body | `RenderContext`, `RenderLabels`, `headingId`, `placeId`, `OkfMarkdown` |
 | `markers.tsx` | compact markers and their words | `CompactMarkers`, `outlineSuffix` |
 | `media-view.ts` | the shape of a file to embed or link | `MediaView` |
@@ -84,14 +87,14 @@ State: 2026-12-06.
 | File | What |
 | --- | --- |
 | `src/lib/config.ts` | `OKF_BUNDLE` and `OKF_DATA`: `Config`, `NotConfigured`, `readConfig` |
-| `src/lib/addresses.ts` | the addresses of the application: `pageAddress`, `mediaAddress`, `localGraphAddress` |
+| `src/lib/addresses.ts` | the addresses of the application: `pageAddress`, `mediaAddress`, `localGraphAddress`, `tagAddress` |
 | `src/lib/bundle.ts` | the one bundle and its index: `REFRESH_MS`, `SOURCE_ID`, `BundleState`, `currentBundle`, `resetBundle` |
 | `src/lib/load.ts` | the state for a page: `loadBundle` |
 | `src/i18n/en.ts`, `de.ts` | the texts, with the labels of the packages: `en`, `Texts`, `de` |
 | `src/i18n/server.ts` | the language: `LOCALE_COOKIE`, `localeOf`, `getLocale`, `getTexts` |
 | `src/components/reading-page.tsx` | a page of the bundle: `ReadingPage` |
 | `src/components/language-switch.tsx`, `notices.tsx` | `LanguageSwitch`; `NotConfiguredNotice`, `UnreadableNotice` |
-| `src/app/` | `layout`, `page` (start), `read/[...route]`, `search`, `graph`, `about`, `not-found`, `actions` (`setLocale`), `media/[...path]/route`, `api/graph/route`, `globals.css` |
+| `src/app/` | `layout`, `page` (start), `read/[...route]`, `search`, `graph`, `tags` with `[tag]`, `about`, `not-found`, `actions` (`setLocale`), `media/[...path]/route`, `api/graph/route`, `globals.css` |
 | `src/instrumentation.ts` | the first build at start |
 | `test/app.test.ts` | Vitest |
 | `e2e/reading.spec.ts`, `e2e/phone.spec.ts`, `e2e/bundle/` | Playwright with axe, and the bundle they read |
@@ -106,27 +109,40 @@ State: 2026-12-06.
 | `src/lib/folders.ts` | folders: `FOLDER_LIMITS`, `Folder`, `checkFolders`, `FolderTree` |
 | `src/lib/library.ts` | the library and its index: `FolderImage`, `LibraryState`, `currentLibrary`, `resetLibrary` |
 | `src/lib/load.ts` | the state for a page: `Loaded`, `loadLibrary`, `bundleOf` |
-| `src/lib/addresses.ts` | `bundleAddress`, `pageAddress`, `graphAddress`, `mediaAddress`, `localGraphAddress`, `folderAddress`, `folderImageAddress`, `FOLDER_PHOTO`, `BUNDLE_PHOTO` |
+| `src/lib/addresses.ts` | `bundleAddress`, `pageAddress`, `graphAddress`, `tagsAddress`, `tagAddress`, `mediaAddress`, `localGraphAddress`, `folderAddress`, `folderImageAddress`, `FOLDER_PHOTO`, `BUNDLE_PHOTO` |
 | `src/lib/images.ts` | `imageType` by the first bytes |
+| `src/lib/tag-scope.ts` | the scope of a tag page (bundle, folder or all): `TagScope`, `tagScope` |
 | `src/i18n/en.ts`, `de.ts`, `server.ts` | the texts and the language, as in the viewer |
 | `src/components/tiles.tsx` | `folderExtent`, `FolderGrid`, `BundleGrid` |
 | `src/components/reading-page.tsx` | `ReadingPage` with the bar of the bundle and its folders |
+| `src/components/bundle-choice.tsx` | `BundleChoice`, the form that picks a bundle for `/graph` and `/tags` |
 | `src/components/language-switch.tsx`, `notices.tsx` | `LanguageSwitch`; `NotConfiguredNotice`, `EmptyNotice` |
-| `src/app/` | `layout`, `page` (start), `folders/[id]`, `bundles/[slug]` with `read/[...route]` and `graph`, `search`, `about`, `not-found`, `actions`, `media/[slug]/[...path]/route`, `folder-image/[id]/route`, `api/graph/route`, `globals.css` |
+| `src/app/` | `layout`, `page` (start), `folders/[id]`, `bundles/[slug]` with `read/[...route]`, `graph`, `tags` with `[tag]`, `search`, `about`, `not-found`, `actions`, `media/[slug]/[...path]/route`, `folder-image/[id]/route`, `api/graph/route`, `globals.css` |
 | `public/illustrations/` | `folder.webp`, `bundle.webp` |
 | `test/app.test.ts` | Vitest |
 | `e2e/library.spec.ts`, `e2e/phone.spec.ts`, `e2e/library/` | Playwright with axe, and the library they read |
+
+## `examples/`
+
+| File | What |
+| --- | --- |
+| `okf-acme-retail/`, `okf-ga4/`, `okf-stackoverflow/`, `okf-crypto-bitcoin/` | the example bundles of the OKF project, Apache 2.0, keys `x-` removed |
+| `fina-s1/` | the bundle of a coffee machine, CC BY 4.0, keys `x-` removed |
+| `LICENSE-APACHE-2.0`, `THIRD-PARTY.md`, `README.md` | licence, origins and changes, how to show them |
+| `library.json` | a library file for `apps/bundle-library` with two folders |
 
 ## Tests
 
 | File | What |
 | --- | --- |
 | `packages/okf-index/test/graph.test.ts` | the graph of a bundle and of a page |
+| `packages/okf-index/test/tags.test.ts` | the tag cloud and the pages of a tag |
 | `packages/okf-index/test/okf-trust.test.ts` | tiers, staleness, replacements on the index of the fixtures |
 | `packages/okf-index/test/search.test.ts` | the search |
 | `packages/okf-react/test/components.test.tsx` | findings, sources, navigation, "Linked from", search parts |
 | `packages/okf-react/test/graph.test.tsx` | legend, list, notices, local graph and viewer before opening |
 | `packages/okf-react/test/labels.test.ts` | the labels |
+| `packages/okf-react/test/tags.test.tsx` | the tag cloud and the pages of a tag |
 | `packages/okf-react/test/reading.test.tsx` | the components |
 | `packages/okf/test/findings.test.ts` | codes, severities, conformance |
 | `packages/okf/test/okf-bundle.test.ts` | reading a bundle, the outline |
@@ -137,7 +153,8 @@ State: 2026-12-06.
 | `packages/okf-sources/test/source.test.ts` | the list of sources |
 | `packages/okf-sources/test/load.test.ts` | directory, zip and Git sources |
 | `apps/bundle-viewer/test/app.test.ts` | the bundle viewer: configuration, addresses, language, reading and rebuilding |
-| `apps/bundle-library/test/app.test.ts` | the bundle library: configuration, library file, folders, addresses, reading and rebuilding |
+| `apps/bundle-library/test/app.test.ts` | the bundle library: configuration, library file, folders, addresses, reading and rebuilding, the library file of `examples/` |
+| `tests/examples.test.ts` | the bundles of `examples/`, without keys `x-` |
 | `tests/sources.test.ts` | from a list of sources to the index |
 | `tests/styles.test.ts` | the style sheet compiled with the Tailwind CLI |
 | `tests/knowledge.test.ts` | the bundle `knowledge/` |

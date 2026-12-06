@@ -37,7 +37,13 @@ import {
   StaleNotice,
 } from "@okfmono/okf-react/trust";
 import type { Texts } from "../i18n/en";
-import { folderAddress, graphAddress, localGraphAddress } from "../lib/addresses";
+import {
+  folderAddress,
+  graphAddress,
+  localGraphAddress,
+  tagAddress,
+  tagsAddress,
+} from "../lib/addresses";
 import type { Folder } from "../lib/folders";
 
 /**
@@ -149,7 +155,13 @@ export function ReadingPage({
           {page.description && (
             <p className="mt-4 text-xl leading-relaxed text-okf-text">{page.description}</p>
           )}
-          <HeadLine page={page} lookup={lookup} locale={locale} t={t} />
+          <HeadLine
+            page={page}
+            lookup={lookup}
+            locale={locale}
+            tagHref={(tag) => tagAddress(tag, slug)}
+            t={t}
+          />
           {trust && (
             <>
               <Badges
@@ -242,6 +254,11 @@ function BundleBar({
       <p className="mt-1">
         <Link href={graphAddress(bundle.slug)} className="text-okf-accent hover:underline">
           {t.bundleNav.graph}
+        </Link>
+      </p>
+      <p className="mt-1">
+        <Link href={tagsAddress(bundle.slug)} className="text-okf-accent hover:underline">
+          {t.bundleNav.tags}
         </Link>
       </p>
       {folders.length > 0 && (

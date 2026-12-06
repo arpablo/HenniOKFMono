@@ -104,6 +104,14 @@ when an unexpected error occurs. New entries with date.
 - **A route file of Next.js exports only route fields** (2026-12-06):
   a helper such as `imageType()` exported from `route.ts` fails the type
   check of the build; it lies in `src/lib/`.
+- **A leftover `next dev` keeps its lock** (2026-12-06): a second
+  `next dev` in the same application stops with "Another next dev server
+  is already running" and names the PID, even when that process no longer
+  listens on a port; stop that PID, then start again.
+- **A pure model module for the browser** (2026-12-06): a component of
+  `@okfmono/okf-react` that needs a helper of `@okfmono/okf-index` imports
+  it from a module without SQLite (`graph-model`, `tag-model`), never
+  from `tags` or `graph`.
 - **No `ss` in the container;** find the process of a port with
   `lsof -ti :<port>`.
 

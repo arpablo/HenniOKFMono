@@ -302,4 +302,16 @@ export const okfDe: OkfLabels = {
     loading: "Der Graph wird geladen …",
     failed: "Der Graph ließ sich nicht laden.",
   },
+  tags: {
+    title: "Tags",
+    intro:
+      "Die Schlagwörter, die die Seiten in ihrem Front Matter nennen. Je größer ein Tag, desto mehr Seiten tragen ihn.",
+    cloud: "Tag-Wolke",
+    none: "Keine Seite trägt einen Tag.",
+    onePage: "1 Seite",
+    pages: "{n} Seiten",
+    withTag: "Seiten mit dem Tag {tag}",
+    all: "Alle Tags",
+    link: "Seiten mit dem Tag {tag}",
+  },
 };

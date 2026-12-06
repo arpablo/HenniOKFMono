@@ -56,6 +56,12 @@ export default async function Layout({ children }: { children: ReactNode }) {
                   className="w-40 rounded-okf border border-okf-faint bg-okf-canvas px-3 py-1.5 text-sm text-okf-ink sm:w-56"
                 />
               </form>
+              <Link href="/graph" className="text-sm text-okf-ink hover:text-okf-accent">
+                {t.app.graph}
+              </Link>
+              <Link href="/tags" className="text-sm text-okf-ink hover:text-okf-accent">
+                {t.app.tags}
+              </Link>
               <Link href="/about" className="text-sm text-okf-ink hover:text-okf-accent">
                 {t.app.about}
               </Link>

@@ -1,0 +1,31 @@
+# Third-party content
+
+## The bundles of the OKF project
+
+The folders `okf-acme-retail/`, `okf-ga4/`, `okf-stackoverflow/` and
+`okf-crypto-bitcoin/` are copied from the Open Knowledge Format project,
+https://github.com/open-knowledge-format/open-knowledge-format, commit
+`527e81a`, folder `bundles/`. They are licensed under the Apache License
+2.0; the full text is in [LICENSE-APACHE-2.0](LICENSE-APACHE-2.0).
+
+| Folder here | Source folder |
+| --- | --- |
+| `okf-acme-retail/` | `bundles/acme_retail/` |
+| `okf-ga4/` | `bundles/ga4/` |
+| `okf-stackoverflow/` | `bundles/stackoverflow/` |
+| `okf-crypto-bitcoin/` | `bundles/crypto_bitcoin/` |
+
+Changes: the folders are renamed as shown; the generated visualisation
+files `viz.html` are left out; the extension key `x-acme-not` is removed
+from the front matter of `okf-acme-retail/metrics/gross-margin.md`. The
+log of that bundle still mentions the key. Everything else is unchanged.
+
+## The espresso machine
+
+The folder `fina-s1/` is by Armin Pfarr and licensed under the Creative
+Commons Attribution 4.0 International License (CC BY 4.0),
+https://creativecommons.org/licenses/by/4.0/. The product, its maker and
+all addresses in it are invented; the photos and signs were made for it.
+
+Changes: the extension keys `x-dyxml-*` are removed from the front matter
+of every page. Everything else is unchanged.

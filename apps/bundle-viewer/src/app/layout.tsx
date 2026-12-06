@@ -54,6 +54,9 @@ export default async function Layout({ children }: { children: ReactNode }) {
               <Link href="/graph" className="text-sm text-okf-ink hover:text-okf-accent">
                 {t.app.graph}
               </Link>
+              <Link href="/tags" className="text-sm text-okf-ink hover:text-okf-accent">
+                {t.app.tags}
+              </Link>
               <Link href="/about" className="text-sm text-okf-ink hover:text-okf-accent">
                 {t.app.about}
               </Link>

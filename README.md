@@ -7,12 +7,14 @@ the [Open Knowledge Format](https://okf.md) (OKF).
 | --- | --- |
 | `@okfmono/okf` | reads a bundle and checks it against every consumer rule of OKF v0.3: front matter, the resolver, the metadata model, trust and lifecycle, the outline, findings |
 | `@okfmono/okf-sources` | brings bundles from a directory, a zip file or a Git repository (GitHub, Gitea, any host over HTTP), each with one bundle or several |
-| `@okfmono/okf-index` | builds a SQLite index from read bundles, searches it with facets of trust and lifecycle, and gives the graph of a bundle or a page |
-| `@okfmono/okf-react` | renders pages in React: Markdown, trust display, contract card, findings, sources, navigation, "Linked from", search results, the graph of a bundle or a page, the image viewer, with a shared style sheet for Tailwind CSS 4 and labels in English and German |
+| `@okfmono/okf-index` | builds a SQLite index from read bundles, searches it with facets of trust and lifecycle, gives the graph of a bundle or a page and the tags of the pages |
+| `@okfmono/okf-react` | renders pages in React: Markdown, trust display, contract card, findings, sources, navigation, "Linked from", search results, the tag cloud, the graph of a bundle or a page, the image viewer, with a shared style sheet for Tailwind CSS 4 and labels in English and German |
 
 Two applications are built from them: `apps/bundle-viewer` shows exactly
 one bundle, `apps/bundle-library` several bundles from the sources named
-in a library file, sorted into folders:
+in a library file, sorted into folders. Both have a tag cloud and the
+graph view. [`examples/`](examples/README.md) holds five example bundles
+and a library file for them:
 
 ```bash
 npm ci
@@ -21,6 +23,7 @@ OKF_BUNDLE=<path-to-bundle> npm run dev --workspace=apps/bundle-viewer
 # http://localhost:3380; OKF_BUNDLE is a directory or a .zip file
 OKF_LIBRARY=<path-to-library.json> npm run dev --workspace=apps/bundle-library
 # http://localhost:3382; see knowledge/apps/bundle-library.md
+OKF_LIBRARY=../../examples/library.json npm run dev --workspace=apps/bundle-library
 npm run test:e2e   # the browser tests of both
 ```
 

@@ -304,6 +304,18 @@ export const okfEn = {
     loading: "Loading the graph …",
     failed: "The graph could not be loaded.",
   },
+  tags: {
+    title: "Tags",
+    intro:
+      "The keywords the pages name in their front matter. The larger a tag, the more pages carry it.",
+    cloud: "Tag cloud",
+    none: "No page carries a tag.",
+    onePage: "1 page",
+    pages: "{n} pages",
+    withTag: "Pages with the tag {tag}",
+    all: "All tags",
+    link: "Pages with the tag {tag}",
+  },
 };
 
 /** The labels every OKF component reads from `t`. */

@@ -7,13 +7,14 @@ rest of the knowledge is. What is not needed for every task lies under
 
 ## Status
 
-Status 2026-12-06: **two applications are built.** The four packages
+Status 2026-12-06: **two applications are built, with examples.** The four packages
 `@okfmono/okf`, `@okfmono/okf-sources`, `@okfmono/okf-index` and
 `@okfmono/okf-react` (with the shared components and a style sheet for
 Tailwind CSS 4) carry `apps/bundle-viewer`, a Next.js web application that
 shows exactly one OKF bundle whose path is configured in `OKF_BUNDLE`, and
 `apps/bundle-library`, which shows several bundles from the sources of a
-library file (`OKF_LIBRARY`), sorted into folders.
+library file (`OKF_LIBRARY`), sorted into folders. Both have a tag
+cloud and the graph view; `examples/` holds five example bundles.
 The bundle `knowledge/` explains the repository. Details in
 `context/status.md`, open points below.
 
@@ -40,7 +41,8 @@ compiles them along with its own code.
 | `packages/okf-react/` | the React components, their labels in English and German, and the shared style sheet `src/styles.css` for Tailwind CSS 4 |
 | `apps/bundle-library/` | the web application that shows several bundles from the sources and folders of a library file (`OKF_LIBRARY`), with the photos of folder and bundle in `public/illustrations/` |
 | `apps/bundle-viewer/` | the web application that shows one configured bundle (`OKF_BUNDLE`, `OKF_DATA`), with Vitest in `test/` and Playwright in `e2e/` |
-| `tests/` | tests across packages and the test of `knowledge/` |
+| `examples/` | five example bundles (four of the OKF project, `fina-s1`) without keys `x-`, their licences and origins, and `library.json` for the library |
+| `tests/` | tests across packages, the test of `examples/` and of `knowledge/` |
 | `test-support/` | helpers shared by the tests |
 | `knowledge/` | the OKF bundle that explains the repository, entry `knowledge/index.md` |
 | `context/` | status, decisions, learnings, inventory |
@@ -174,7 +176,7 @@ The full list is in `context/memory.md`.
 
 ## Open points
 
-- The determinations Y to AM of the two applications wait for
+- The determinations Y to AS of the two applications and the examples wait for
   confirmation (`context/decisions.md`).
 - Both applications are tested with small bundles only, in Chromium only;
   the library not with a Git source in the browser; container images and

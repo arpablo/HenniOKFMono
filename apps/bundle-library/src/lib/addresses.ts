@@ -1,7 +1,7 @@
 /**
  * The addresses of this application. A bundle lives under
  * `/bundles/<slug>`: its root page there, every other page under
- * `/bundles/<slug>/read/<route>`, its graph under `/bundles/<slug>/graph`;
+ * `/bundles/<slug>/read/<route>`, its graph under `/graph?bundle=<slug>`;
  * its files under `/media/<slug>/<path>`. A folder is `/folders/<id>`.
  */
 
@@ -17,7 +17,18 @@ export function pageAddress(slug: string, route: string, fragment?: string | nul
 }
 
 export function graphAddress(slug: string): string {
-  return `${bundleAddress(slug)}/graph`;
+  return `/graph?bundle=${encodeURIComponent(slug)}`;
+}
+
+/** The tag cloud, of every bundle or of one. */
+export function tagsAddress(slug?: string | null): string {
+  return slug ? `/tags?bundle=${encodeURIComponent(slug)}` : "/tags";
+}
+
+/** The pages of a tag, in every bundle or in one. */
+export function tagAddress(tag: string, slug?: string | null): string {
+  const base = `/tags/${encodeURIComponent(tag)}`;
+  return slug ? `${base}?bundle=${encodeURIComponent(slug)}` : base;
 }
 
 export function mediaAddress(slug: string, file: string, version?: string): string {

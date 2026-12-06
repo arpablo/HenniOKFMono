@@ -86,6 +86,21 @@ Update after every step.
   `OKF_TEST_BUNDLES`; 12 browser tests of the library and 14 of the viewer
   pass (`npm run test:e2e` runs both).
 
+## 2026-12-06: examples, tags and graphs everywhere
+
+- **`examples/`:** the four example bundles of the OKF project and the
+  coffee machine bundle `fina-s1`, every front-matter key `x-` removed,
+  with licences, origins and a library file (decision 13, determinations
+  AN and AO).
+- **Tags:** `tags` and `tag-model` in `@okfmono/okf-index`, `tags` in
+  `@okfmono/okf-react`, links on the tags of `HeadLine`; `/tags` in both
+  applications, in the library by bundle or folder (AP to AR).
+- **Graph:** the library has `/graph` with a choice of the bundle in the
+  header, in place of `/bundles/<slug>/graph` (AS).
+- **Tests:** 24 test files, 231 tests pass, 6 skip without
+  `OKF_TEST_BUNDLES`; 15 browser tests of the viewer and 15 of the
+  library pass.
+
 ## Open
 
 - The bundle viewer and the bundle library are tested with small bundles

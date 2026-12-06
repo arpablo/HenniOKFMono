@@ -3,15 +3,15 @@ type: Application
 title: Bundle viewer
 description: The web application @okfmono/bundle-viewer, which shows exactly one OKF bundle from a configured directory or zip file - its configuration, routes, how it keeps the index current, its languages, and its tests.
 tags: [app, nextjs, viewer, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T10:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T12:00:00Z" }
 ---
 
 # What it is for
 
 `apps/bundle-viewer` (`@okfmono/bundle-viewer`) is a Next.js application
 that shows **exactly one** OKF bundle to readers: its pages with trust and
-lifecycle, a search, the graph of the bundle and the local graph of each
-page, an image viewer, and a page about the bundle with its conformance
+lifecycle, a search, the tag cloud with the pages of each tag, the graph
+of the bundle and the local graph of each page, an image viewer, and a page about the bundle with its conformance
 and findings. It never changes the bundle, needs no account and writes
 only into its own data directory.
 
@@ -65,6 +65,8 @@ starts the first build when the server starts.
 | `/read/<route>` | a page by its route; an unknown route is 404 |
 | `/search?q=…` | the search with the facets of trust and lifecycle and paging, 20 hits a page; the state stays in the address |
 | `/graph?files=show\|hide&orphans=show\|hide` | the graph of the bundle with its legend and its list |
+| `/tags` | the tag cloud of the bundle: every tag of the front matter, sized by the number of its pages |
+| `/tags/<tag>` | the pages with a tag, by title; a tag of the head line of a page links here; a tag no page carries is 404 |
 | `/about` | title, OKF version, page count, conformance, time of the build, the source and the findings |
 | `/media/<file>?v=…` | a file of the bundle that the index lists as media; everything else is 404 |
 | `/api/graph?page=<pageId>&depth=1\|2` | the local graph of a page as JSON, for the panel `LocalGraph`; 400 for a malformed request, 503 without an index |
@@ -127,6 +129,7 @@ sheet of `@okfmono/okf-react`, and scans the sources of the application.
   breadcrumbs, trust and "Linked from", a deprecated page, 404, the image
   viewer by keyboard, the media route, the search with a facet, the graph
   with an option, the local graph in one and two steps and full screen,
+  the tag cloud, the pages of a tag and the tags of a page as links,
   the page about the bundle, both languages, and the folded contents on a
   phone. Every page passes axe with WCAG 2.1 AA. The graph draws with
   SwiftShader when no GPU is there.

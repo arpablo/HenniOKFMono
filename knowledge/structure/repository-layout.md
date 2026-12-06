@@ -3,7 +3,7 @@ type: Reference
 title: Repository layout
 description: Every directory and every file of the root of the repository with its task, and the layout inside a package.
 tags: [structure, files, layout]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T11:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T12:00:00Z" }
 ---
 
 # The root
@@ -23,6 +23,8 @@ eslint.config.mjs      lint rules
 .gitignore
 packages/              the reusable packages
 apps/                  applications built from the packages: bundle-viewer, bundle-library
+examples/              example bundles: four of the OKF project and fina-s1, with
+                       their licences, THIRD-PARTY.md and library.json
 tests/                 tests across packages, and the test of knowledge/
 test-support/          helpers shared by the tests of every package
 context/               status, decisions, learnings, inventory of the code

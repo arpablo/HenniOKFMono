@@ -235,6 +235,67 @@
     display: inline;
   }
 
+  .okf-tags a {
+    color: var(--color-okf-accent);
+    text-underline-offset: 2px;
+  }
+
+  .okf-tags a:hover {
+    text-decoration: underline;
+  }
+
+  /* --- Tag cloud -------------------------------------------------------------- */
+
+  .okf-tag-cloud__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .okf-tag-cloud__tag {
+    color: var(--color-okf-ink);
+    line-height: 1.2;
+    text-underline-offset: 4px;
+  }
+
+  .okf-tag-cloud__tag:hover {
+    color: var(--color-okf-accent);
+    text-decoration: underline;
+  }
+
+  .okf-tag-cloud__count {
+    margin-left: 0.25rem;
+    font-size: 0.8125rem;
+    color: var(--color-okf-muted);
+  }
+
+  .okf-tag-cloud__step-1 {
+    font-size: 0.875rem;
+  }
+
+  .okf-tag-cloud__step-2 {
+    font-size: 1rem;
+  }
+
+  .okf-tag-cloud__step-3 {
+    font-size: 1.25rem;
+  }
+
+  .okf-tag-cloud__step-4 {
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
+
+  .okf-tag-cloud__step-5 {
+    font-size: 1.875rem;
+    font-weight: 600;
+  }
+
+  .okf-tag-cloud__none {
+    color: var(--color-okf-muted);
+  }
+
   /* --- Trust and lifecycle --------------------------------------------------- */
 
   .okf-icon {

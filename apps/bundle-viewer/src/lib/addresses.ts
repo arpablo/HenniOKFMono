@@ -15,6 +15,11 @@ export function mediaAddress(file: string, version?: string): string {
   return `/media/${encodePath(file)}${version ? `?v=${version}` : ""}`;
 }
 
+/** The pages of a tag. */
+export function tagAddress(tag: string): string {
+  return `/tags/${encodeURIComponent(tag)}`;
+}
+
 /** The address of the local graph of a page, as `LocalGraph` loads it. */
 export function localGraphAddress(pageId: string): string {
   return `/api/graph?page=${pageId}`;

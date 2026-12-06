@@ -95,14 +95,28 @@ test.describe("reading a bundle", () => {
     await expect(page).toHaveURL(/\/bundles\/lamp-manual\/read\/guide\/care$/);
   });
 
-  test("the graph of a bundle", async ({ page }) => {
+  test("the graph of a bundle, and the choice of another", async ({ page }) => {
     await page.goto("/bundles/okf-acme-retail");
     await page.getByRole("link", { name: "Graph of the bundle" }).first().click();
-    await expect(page).toHaveURL(/\/bundles\/okf-acme-retail\/graph$/);
+    await expect(page).toHaveURL(/\/graph\?bundle=okf-acme-retail$/);
     const canvas = page.locator(".okf-graph__canvas");
     await expect(canvas.locator("canvas").first()).toBeVisible();
     await expect(canvas).toHaveAttribute("aria-label", /Graph of \d+ pages/);
     await accessible(page);
+    await page.getByLabel("Bundle").selectOption({ label: "Lamp Manual" });
+    await page.getByRole("button", { name: "Show" }).click();
+    await expect(page).toHaveURL(/bundle=lamp-manual/);
+    await page.getByLabel("Index and log files").uncheck();
+    await page.getByRole("button", { name: "Apply" }).click();
+    await expect(page).toHaveURL(/bundle=lamp-manual.*files=hide/);
+    await expect(page.locator(".okf-graph-list__table")).toContainText("Care for the lamp");
+  });
+
+  test("the graph in the header opens a bundle", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("banner").getByRole("link", { name: "Graph" }).click();
+    await expect(page).toHaveURL(/\/graph$/);
+    await expect(page.locator(".okf-graph__canvas canvas").first()).toBeVisible();
   });
 
   test("files of a bundle are served only when listed", async ({ request }) => {
@@ -119,6 +133,41 @@ test.describe("reading a bundle", () => {
     expect(
       (await request.get("/api/graph?bundle=nowhere&page=" + "0".repeat(32))).status(),
     ).toBe(404);
+  });
+});
+
+test.describe("tags", () => {
+  test("the cloud of every bundle, of one and of a folder", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("banner").getByRole("link", { name: "Tags" }).click();
+    await expect(page).toHaveURL(/\/tags$/);
+    const cloud = page.getByRole("navigation", { name: "Tag cloud" });
+    await expect(cloud.getByRole("link", { name: /^finance/ })).toBeVisible();
+    await expect(cloud.getByRole("link", { name: /^water/ })).toBeVisible();
+    await accessible(page);
+    await page.getByLabel("Bundle").selectOption({ label: "Garden Guide" });
+    await page.getByRole("button", { name: "Show" }).click();
+    await expect(page).toHaveURL(/\/tags\?bundle=garden-guide$/);
+    await expect(cloud.getByRole("link")).toHaveCount(2);
+    await cloud.getByRole("link", { name: /^water/ }).click();
+    await expect(page).toHaveURL(/\/tags\/water\?bundle=garden-guide$/);
+    await expect(page.getByRole("list", { name: "Pages with the tag water" })).toContainText(
+      "Water the beds",
+    );
+    await accessible(page);
+    await page.goto("/folders/machines");
+    await page.getByRole("link", { name: "Tags in this folder" }).click();
+    await expect(page).toHaveURL(/\/tags\?folder=machines$/);
+    await expect(cloud.getByRole("link", { name: /^lamp/ })).toBeVisible();
+    await expect(cloud.getByRole("link", { name: /^finance/ })).toHaveCount(0);
+  });
+
+  test("a tag of a page leads to its pages in the bundle", async ({ page }) => {
+    await page.goto("/bundles/lamp-manual/read/guide/setup");
+    await page.getByRole("link", { name: "Pages with the tag lamp" }).click();
+    await expect(page).toHaveURL(/\/tags\/lamp\?bundle=lamp-manual$/);
+    await expect(page.locator(".okf-hit")).toHaveCount(2);
+    expect((await page.request.get("/tags/water?bundle=lamp-manual")).status()).toBe(404);
   });
 });
 

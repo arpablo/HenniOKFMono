@@ -29,6 +29,7 @@
     "./search-results": "./src/search-results.tsx",
     "./sources": "./src/sources.tsx",
     "./styles.css": "./src/styles.css",
+    "./tags": "./src/tags.tsx",
     "./tier-badge": "./src/tier-badge.tsx",
     "./time": "./src/time.tsx",
     "./trust": "./src/trust.tsx"

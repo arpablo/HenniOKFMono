@@ -3,7 +3,7 @@ type: Application
 title: Bundle library
 description: The web application @okfmono/bundle-library, which shows several OKF bundles from the sources named in a library file, sorted into folders - the library file, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T11:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T12:00:00Z" }
 ---
 
 # What it is for
@@ -14,8 +14,9 @@ in a library file: a list of sources (directories, zip files, Git
 repositories, each with one bundle or several) and, optionally, folders
 that sort the bundles. Readers see a start page with folders and bundles as
 tiles, every page of every bundle with trust and lifecycle, a search over
-all bundles or the bundles of a folder, the graph of each bundle and the
-local graph of each page, an image viewer, and a page about the library.
+all bundles or the bundles of a folder, a tag cloud over all bundles, one
+bundle or a folder, the graph of each bundle and the local graph of each
+page, an image viewer, and a page about the library.
 It never changes a bundle, needs no account and writes only into its own
 data directory.
 
@@ -126,7 +127,9 @@ fails otherwise, the last state stays and the error goes to the log.
 | `/folders/<id>` | a folder; an unknown id is 404 |
 | `/bundles/<slug>` | the root `index.md` of a bundle, or its first page |
 | `/bundles/<slug>/read/<route>` | a page by its route; an unknown route is 404 |
-| `/bundles/<slug>/graph` | the graph of a bundle with `files` and `orphans` |
+| `/graph?bundle=<slug>&files=…&orphans=…` | the graph of one bundle, chosen in a list; without a choice the first bundle by title; linked in the header and from each bundle |
+| `/tags?bundle=…` or `?folder=…` | the tag cloud of every bundle, of one bundle, or of the bundles of a folder and its subfolders; linked in the header, from each bundle and from each folder |
+| `/tags/<tag>?bundle=…` or `?folder=…` | the pages with a tag in the same scope, by title and then bundle; a tag of the head line of a page links here for its bundle; a tag no page of the scope carries is 404 |
 | `/search?q=…&bundle=…&folder=…` | the search over every bundle, one bundle, or the bundles of a folder and its subfolders, with the facets of trust and lifecycle |
 | `/about` | the library file, the bundles with their conformance, the errors of the file, folders that name missing bundles, the sources and every finding |
 | `/media/<slug>/<file>?v=…` | a file of a bundle that the index lists as media; everything else is 404 |
@@ -151,10 +154,12 @@ apps/bundle-library/
   playwright.config.ts
   public/illustrations/     folder.webp and bundle.webp
   src/app/                  the routes, the layout, globals.css
-  src/components/           tiles, the reading page, the language switch, notices
+  src/components/           tiles, the reading page, the choice of a bundle,
+                            the language switch, notices
   src/i18n/                 the texts and the choice of language
   src/lib/                  configuration, the library file, folders, addresses,
-                            the library and its index, the type of an image
+                            the library and its index, the type of an image,
+                            the scope of a tag page
   src/instrumentation.ts    the first read at start
   test/app.test.ts          Vitest
   e2e/                      Playwright specs and the library they read
@@ -173,7 +178,8 @@ apps/bundle-library/
   several, and the fixture `okf-acme-retail` of `@okfmono/okf`) and a
   fresh `.data-e2e`. The start page with folders, photos and a cover image,
   the way through folders to a bundle, 404, a reading page with the image
-  viewer and the local graph, the graph of a bundle, the media route, the
-  search over all, by bundle and in a folder, the page about the library,
+  viewer and the local graph, the graph of a bundle and the choice of
+  another, the graph from the header, the tag cloud over all, one bundle
+  and a folder, the tags of a page, the media route, the search over all, by bundle and in a folder, the page about the library,
   German, and the tiles and contents on a phone; axe with WCAG 2.1 AA on
   every page.

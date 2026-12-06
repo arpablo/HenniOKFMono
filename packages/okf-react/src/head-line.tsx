@@ -1,4 +1,4 @@
-import type { Locale } from "./i18n";
+import { type Locale, format } from "./i18n";
 import type { OkfLabels } from "./labels-en";
 import type { PageKind } from "@okfmono/okf/bundle";
 import type { PathField } from "@okfmono/okf/resolve";
@@ -19,17 +19,21 @@ export type HeadLinePage = {
 /**
  * The head line of a page: type, resource,
  * keywords and "Last changed" for a concept; for a page that is not a
- * concept the note of its kind. Shared by `/read` and `/docs`.
+ * concept the note of its kind. Shared by `/read` and `/docs`. With
+ * `tagHref` every keyword links to the pages of its tag.
  */
 export function HeadLine({
   page,
   lookup,
   locale,
+  tagHref,
   t,
 }: {
   page: HeadLinePage;
   lookup: Lookup;
   locale: Locale;
+  /** The address of the pages of a tag; without it the keywords are text. */
+  tagHref?: (tag: string) => string;
   t: OkfLabels;
 }) {
   if (page.kind !== "concept") {
@@ -54,7 +58,13 @@ export function HeadLine({
         {page.tags.map((tag, i) => (
           <li key={tag}>
             {i > 0 && ", "}
-            {tag}
+            {tagHref ? (
+              <a href={tagHref(tag)} aria-label={format(t.tags.link, { tag })}>
+                {tag}
+              </a>
+            ) : (
+              tag
+            )}
           </li>
         ))}
       </ul>,

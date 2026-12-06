@@ -8,3 +8,7 @@ This product includes example bundles of the Open Knowledge Format project
 527e81a), licensed under the Apache License 2.0, as test fixtures in
 packages/okf/test/fixtures/bundles/ (see
 packages/okf/test/fixtures/bundles/THIRD-PARTY.md).
+
+It also includes them, and an example bundle by Armin Pfarr under the
+Creative Commons Attribution 4.0 International License, in examples/ (see
+examples/THIRD-PARTY.md).

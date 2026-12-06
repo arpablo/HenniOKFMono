@@ -36,7 +36,7 @@ import {
   StaleNotice,
 } from "@okfmono/okf-react/trust";
 import type { Texts } from "../i18n/en";
-import { localGraphAddress } from "../lib/addresses";
+import { localGraphAddress, tagAddress } from "../lib/addresses";
 
 /**
  * A page of the bundle: on wide screens the table of contents on the left,
@@ -139,7 +139,7 @@ export function ReadingPage({
           {page.description && (
             <p className="mt-4 text-xl leading-relaxed text-okf-text">{page.description}</p>
           )}
-          <HeadLine page={page} lookup={lookup} locale={locale} t={t} />
+          <HeadLine page={page} lookup={lookup} locale={locale} tagHref={tagAddress} t={t} />
           {trust && (
             <>
               <Badges

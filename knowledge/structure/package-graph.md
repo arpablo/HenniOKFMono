@@ -3,7 +3,7 @@ type: Reference
 title: Package graph
 description: The four packages in layers, which package may import which, the outside dependencies of each, and what stays outside the packages.
 tags: [structure, packages, dependencies, architecture]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T09:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T12:00:00Z" }
 ---
 
 # The layers
@@ -41,7 +41,9 @@ These belong to an application and have no place in a package:
 - routes, pages, the layout and the style sheet of the application (the
   components bring a shared one that it imports and may adjust through
   its tokens);
-- records of an instance such as comments, ratings, tags or folders;
+- records of an instance such as comments, ratings, tags an instance adds
+  of its own (the tags in the front matter of a bundle are read by
+  `@okfmono/okf-index`), or folders;
 - the agent interface (MCP) over the index.
 
 A package receives what it needs of the application as arguments or
