@@ -10,7 +10,7 @@
  * shown (`@okfmono/okf/trust`).
  */
 
-export const SCHEMA_VERSION = 8;
+export const SCHEMA_VERSION = 1;
 
 export const SCHEMA = `
   CREATE TABLE meta (
