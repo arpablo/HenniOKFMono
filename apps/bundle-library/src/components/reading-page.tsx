@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 import { pageTrust } from "@okfmono/okf/trust";
 import {
   type BundleRow,
@@ -58,6 +59,7 @@ export function ReadingPage({
   bundle,
   page,
   folders,
+  comments,
   locale,
   t,
 }: {
@@ -65,6 +67,8 @@ export function ReadingPage({
   page: PageRow | null;
   /** The folders the bundle stands in, each as its way from the top. */
   folders: Folder[][];
+  /** The comments of the page, below it; the caller renders them for the signed-in account. */
+  comments?: ReactNode;
   locale: Locale;
   t: Texts;
 }) {
@@ -232,6 +236,7 @@ export function ReadingPage({
           />
           <AllFrontMatter block={source ? source.block : null} t={t} />
           <PageNeighbours navigation={nav} t={t} />
+          {comments}
         </article>
       </div>
     </div>

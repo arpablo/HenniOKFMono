@@ -1,0 +1,17 @@
+{
+  "name": "@okfmono/okf-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An MCP server over the index of OKF bundles, with skills, for the current protocol and the 2025 one",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts",
+    "./skills/*": "./skills/*"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "@okfmono/okf-index": "*",
+    "zod": "^4.6.7"
+  }
+}

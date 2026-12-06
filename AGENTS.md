@@ -7,14 +7,17 @@ rest of the knowledge is. What is not needed for every task lies under
 
 ## Status
 
-Status 2026-12-06: **two applications are built, with examples.** The four packages
+Status 2026-12-06: **two applications with accounts, comments and MCP.** The packages
 `@okfmono/okf`, `@okfmono/okf-sources`, `@okfmono/okf-index` and
 `@okfmono/okf-react` (with the shared components and a style sheet for
-Tailwind CSS 4) carry `apps/bundle-viewer`, a Next.js web application that
+Tailwind CSS 4), and `@okfmono/okf-accounts`, `@okfmono/okf-comments`,
+`@okfmono/okf-mcp` and `@okfmono/okf-next` (the roles user, admin and
+agent, comments, the MCP endpoint, and their pages in Next.js) carry `apps/bundle-viewer`, a Next.js web application that
 shows exactly one OKF bundle whose path is configured in `OKF_BUNDLE`, and
 `apps/bundle-library`, which shows several bundles from the sources of a
 library file (`OKF_LIBRARY`), sorted into folders. Both have a tag
-cloud and the graph view; `examples/` holds five example bundles.
+cloud, the graph view, sign-in, comments and `/api/mcp`; `examples/`
+holds five example bundles.
 The bundle `knowledge/` explains the repository. Details in
 `context/status.md`, open points below.
 
@@ -39,6 +42,10 @@ compiles them along with its own code.
 | `packages/okf-sources/` | the sources of bundles: directory, zip file, Git repository, each with one bundle or several; the list of sources, fetching, unpacking |
 | `packages/okf-index/` | the SQLite index: configuration, schema, build, read, search, the views of a reading page |
 | `packages/okf-react/` | the React components, their labels in English and German, and the shared style sheet `src/styles.css` for Tailwind CSS 4 |
+| `packages/okf-accounts/` | accounts with the roles user, admin and agent, passwords, sessions, access tokens, in one SQLite file |
+| `packages/okf-comments/` | the comments on the pages of a bundle |
+| `packages/okf-mcp/` | the MCP server over the index, with skills, for agents with a token |
+| `packages/okf-next/` | accounts, comments and MCP in Next.js: cookie, server actions, the pages as server components, the MCP route |
 | `apps/bundle-library/` | the web application that shows several bundles from the sources and folders of a library file (`OKF_LIBRARY`), with the photos of folder and bundle in `public/illustrations/` |
 | `apps/bundle-viewer/` | the web application that shows one configured bundle (`OKF_BUNDLE`, `OKF_DATA`), with Vitest in `test/` and Playwright in `e2e/` |
 | `examples/` | five example bundles (four of the OKF project, `fina-s1`) without keys `x-`, their licences and origins, and `library.json` for the library |
@@ -115,8 +122,9 @@ Rules:
   statements about OKF against https://okf.md.
 - **Layers.** A package depends only on packages below it
   (`knowledge/structure/package-graph.md`). What belongs to an application
-  (environment, accounts, routes, records, style) stays out of the
+  (environment, routes, its own records, style) stays out of the
   packages; a package receives it as arguments or through a configuration.
+  Accounts, comments and MCP are packages since decision 16.
 - **Never change a bundle that is read; never reject one.** Whatever does
   not follow OKF becomes a finding.
 - **Every label in both label sets**, English first.
@@ -167,8 +175,13 @@ The full list is in `context/memory.md`.
 - **Playwright stays at 1.63.0** with the `overrides` entry for
   `playwright-core`; in a cloud container set
   `PLAYWRIGHT_BROWSERS_PATH` to the preinstalled browsers.
-- **Stop a server by its port** (`lsof -ti :<port>`), never with a broad
-  `pkill`.
+- **Stop a server by its port** (`fuser -k <port>/tcp`; `lsof` may not
+  see it), never with a broad `pkill`.
+- **State shared across Next.js lives on `globalThis`**: Next.js loads a
+  package module once per bundle (instrumentation, pages, actions,
+  routes).
+- **A server action** is declared in the application (`"use server"`);
+  it calls the work of `@okfmono/okf-next/actions`.
 - **`next dev` may write a block** of rules for agents into this file;
   remove it before a commit.
 - **A new class `okf-*`** gets its rule in `packages/okf-react/src/styles.css`,
@@ -182,5 +195,9 @@ The full list is in `context/memory.md`.
 - The packages are private and unpublished; whether and how to publish
   them to a registry is open.
 - Search: stemming is open.
+- Accounts: no passkeys, no sign-in through another provider, no reset
+  of a forgotten password; the old MCP transport HTTP+SSE (2024-11-05) is
+  not served; MCP is tested with the clients of the SDK only. The
+  determinations AT to BG wait for confirmation.
 - Sources: fetching from GitHub or Gitea over the network and with a token
   is not tested.

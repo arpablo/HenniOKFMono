@@ -2,10 +2,12 @@
   "name": "@okfmono/okf-react",
   "version": "0.1.0",
   "private": true,
-  "description": "React components for OKF applications: the Markdown renderer, trust display, contract card, head line, navigation, linked-from, search results, findings, sources, the graph of a bundle or a page and the image viewer, with a shared Tailwind style sheet",
+  "description": "React components for OKF applications: the Markdown renderer, trust display, contract card, head line, navigation, linked-from, search results, findings, sources, the graph of a bundle or a page, the image viewer, signing in, accounts and comments, with a shared Tailwind style sheet",
   "license": "Apache-2.0",
   "type": "module",
   "exports": {
+    "./accounts": "./src/accounts.tsx",
+    "./comments": "./src/comments.tsx",
     "./contract-card": "./src/contract-card.tsx",
     "./fill": "./src/fill.tsx",
     "./findings": "./src/findings.tsx",
@@ -32,10 +34,13 @@
     "./tags": "./src/tags.tsx",
     "./tier-badge": "./src/tier-badge.tsx",
     "./time": "./src/time.tsx",
+    "./token-issue": "./src/token-issue.tsx",
     "./trust": "./src/trust.tsx"
   },
   "dependencies": {
     "@okfmono/okf": "*",
+    "@okfmono/okf-accounts": "*",
+    "@okfmono/okf-comments": "*",
     "@okfmono/okf-index": "*",
     "@okfmono/okf-sources": "*",
     "graphology": "^0.26.0",

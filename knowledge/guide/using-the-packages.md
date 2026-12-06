@@ -3,7 +3,7 @@ type: Guide
 title: Using the packages
 description: The way of an application from a directory of bundles to a searched and rendered page, step by step, with the code of the test that runs this way.
 tags: [usage, example, index, rendering]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T09:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T14:00:00Z" }
 ---
 
 # The way in five steps
@@ -114,4 +114,7 @@ The packages stop where an application begins. An application decides:
 - the graph: a page that renders `GraphView` with `bundleGraph()`, and a
   route that answers the local graph as JSON for `LocalGraph`
   ([The graph](../concepts/graph.md)); `ImageViewer` once in its layout;
-- who may do what: the packages know no accounts or roles.
+- who may do what: with [@okfmono/okf-next](../packages/okf-next.md) an
+  application in Next.js gets accounts with the roles user, admin and
+  agent, comments and the MCP endpoint, and places the pages on its
+  routes ([Accounts, comments and MCP](../concepts/accounts-and-mcp.md)).

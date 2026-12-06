@@ -3,7 +3,7 @@ type: Application
 title: Bundle viewer
 description: The web application @okfmono/bundle-viewer, which shows exactly one OKF bundle from a configured directory or zip file - its configuration, routes, how it keeps the index current, its languages, and its tests.
 tags: [app, nextjs, viewer, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T12:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T14:00:00Z" }
 ---
 
 # What it is for
@@ -22,12 +22,14 @@ it, and [@okfmono/okf](../packages/okf.md) gives the types and findings.
 
 # Configuration
 
-Two variables of the environment, read by `src/lib/config.ts`:
+The variables of the environment, read by `src/lib/config.ts` and `@okfmono/okf-next`:
 
 | Variable | Meaning |
 | --- | --- |
 | `OKF_BUNDLE` | the path of the bundle: a directory, or a zip file when the path ends in `.zip`; relative paths count from the working directory of the server. Required. |
-| `OKF_DATA` | the directory of the index (`index.sqlite`) and of the unpacked zip file (`storage/`); `.data` in the working directory by default. It belongs to the application alone. |
+| `OKF_DATA` | the directory of the index (`index.sqlite`) and of the unpacked zip file (`storage/`) and of the accounts (`accounts.sqlite`); `.data` in the working directory by default. It belongs to the application alone. |
+| `OKF_ADMIN_LOGIN`, `OKF_ADMIN_PASSWORD` | the login and password of the first admin, created at start while there is no admin; afterwards they change nothing and may be removed |
+| `OKF_ADMIN_NAME` | the name of the first admin shown on the pages; the login by default |
 
 A directory must hold the bundle itself, with its `index.md` at the top. A
 zip file may hold it at the top or in one folder (see
@@ -70,10 +72,26 @@ starts the first build when the server starts.
 | `/about` | title, OKF version, page count, conformance, time of the build, the source and the findings |
 | `/media/<file>?v=…` | a file of the bundle that the index lists as media; everything else is 404 |
 | `/api/graph?page=<pageId>&depth=1\|2` | the local graph of a page as JSON, for the panel `LocalGraph`; 400 for a malformed request, 503 without an index |
+| `/sign-in?next=…` | signing in with login and password; `next` is a path of the application to return to |
+| `/account` | the own name and password; for a signed-in account |
+| `/admin/accounts` | the accounts: create, change the role, lock, set a password, remove; for an admin, 404 for others |
+| `/admin/accounts/<id>` | the access tokens of an agent: issue one (shown once), revoke; the address of the MCP endpoint |
+| `/api/mcp` | the MCP endpoint for agents with `Authorization: Bearer <token>`: the protocol 2026-07-28 with skills, and stateless Streamable HTTP of the 2025 era; 401 without a valid token |
 
 The addresses of pages, media and the local graph are made in
 `src/lib/addresses.ts` and given to `configureIndex()`, so every link the
 packages build leads into these routes.
+
+# Accounts and comments
+
+The application has the accounts, comments and MCP endpoint of
+[@okfmono/okf-next](../packages/okf-next.md), as
+[Accounts, comments and MCP](../concepts/accounts-and-mcp.md) describes.
+`accounts.sqlite` lies in `OKF_DATA`. The header shows "Sign in" or the
+menu of the account; below every reading page stand its comments, for a
+signed-in user or admin, or the way to sign in. `src/lib/instance.ts`
+sets up the accounts with the data directory; `src/app/account-actions.ts`
+holds the server actions that call those of the package.
 
 # Safety
 
@@ -107,8 +125,9 @@ apps/bundle-viewer/
   src/app/                  the routes, the layout, globals.css
   src/components/           the reading page, the language switch, notices
   src/i18n/                 the texts and the choice of language
-  src/lib/                  configuration, addresses, the bundle and its index
-  src/instrumentation.ts    the first build at start
+  src/lib/                  configuration, addresses, the bundle and its index,
+                            the setup of the accounts
+  src/instrumentation.ts    the first build and the first admin at start
   test/app.test.ts          Vitest
   e2e/                      Playwright specs and the bundle they read
 ```
@@ -131,5 +150,11 @@ sheet of `@okfmono/okf-react`, and scans the sources of the application.
   with an option, the local graph in one and two steps and full screen,
   the tag cloud, the pages of a tag and the tags of a page as links,
   the page about the bundle, both languages, and the folded contents on a
-  phone. Every page passes axe with WCAG 2.1 AA. The graph draws with
+  phone. Every page passes axe with WCAG 2.1 AA.
+  The accounts (`e2e/accounts.spec.ts`): a wrong password, the way to
+  sign in from a page and from a closed page, an admin who creates a user,
+  who comments with markup that stays text, 404 for a user on the
+  accounts, the admin who removes the comment, and an agent whose token
+  reads over MCP with a client of the SDK. The first admin comes from
+  `playwright.config.ts` with values only for the tests. The graph draws with
   SwiftShader when no GPU is there.

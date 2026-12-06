@@ -11,7 +11,7 @@ when an unexpected error occurs. New entries with date.
 | Runtime | Node 22 (`.nvmrc`), npm 10 in the container, npm 11 for the lock file |
 | Language | TypeScript 5.9 |
 | Checking | Vitest 4.1, ESLint 9.39 with `typescript-eslint` 8 and `eslint-plugin-react-hooks` 7, Prettier 3 |
-| Libraries | `yauzl` 3.4 (and `yazl` 3.3 for the tests), `better-sqlite3` 13, `js-yaml` 4, `mdast-util-from-markdown` 2, `react-markdown` 10, `remark-gfm` 4, React 19, Next.js 16 (for `next/link`), Tailwind CSS 4.3 with `@tailwindcss/cli` (for the test of the style sheet) and `@tailwindcss/postcss` and `@tailwindcss/typography` 0.5 (for the bundle viewer), Next.js 16.5 and React 19.3 in the bundle viewer, Playwright 1.63.0 with `@axe-core/playwright` 4.14, Sigma.js 4.0, Graphology 0.26, ForceAtlas2 0.10 |
+| Libraries | `yauzl` 3.4 (and `yazl` 3.3 for the tests), `better-sqlite3` 13, `js-yaml` 4, `mdast-util-from-markdown` 2, `react-markdown` 10, `remark-gfm` 4, React 19, Next.js 16 (for `next/link`), `@modelcontextprotocol/server` 2.4 (with `zod` 4) in `@okfmono/okf-mcp`, `@modelcontextprotocol/client` 2.4 and `@modelcontextprotocol/sdk` 1.32 for the tests of MCP, Tailwind CSS 4.3 with `@tailwindcss/cli` (for the test of the style sheet) and `@tailwindcss/postcss` and `@tailwindcss/typography` 0.5 (for the bundle viewer), Next.js 16.5 and React 19.3 in the bundle viewer, Playwright 1.63.0 with `@axe-core/playwright` 4.14, Sigma.js 4.0, Graphology 0.26, ForceAtlas2 0.10 |
 
 ## npm
 
@@ -112,8 +112,44 @@ when an unexpected error occurs. New entries with date.
   `@okfmono/okf-react` that needs a helper of `@okfmono/okf-index` imports
   it from a module without SQLite (`graph-model`, `tag-model`), never
   from `tags` or `graph`.
-- **No `ss` in the container;** find the process of a port with
-  `lsof -ti :<port>`.
+- **No `ss` in the container, and `lsof` misses a server** (2026-12-06):
+  `lsof -ti :<port>` gave nothing while `next-server` still listened, so
+  a new `next start` failed with `EADDRINUSE` and tests ran against the
+  old build. `fuser <port>/tcp` names the process; `fuser -k <port>/tcp`
+  stops it.
+- **Run Prettier from the root** (2026-12-06): inside `apps/<name>` the
+  `.prettierignore` of the root does not apply, and `npx prettier --write e2e`
+  rewrote the Markdown of the test bundle.
+- **A build can reuse a stale cache** after a change in a package:
+  `rm -rf .next` before `next build` when a change does not show.
+
+## Accounts, comments and MCP
+
+- **Next.js loads a module once per bundle** (2026-12-06):
+  instrumentation, pages, server actions and route handlers each get
+  their own copy, so module-level state is not shared. A flag "set up"
+  in a module made the second copy configure the accounts again, which
+  closed the database the first had opened ("The database connection is
+  not open"). State that must be shared lives on `globalThis` under a
+  `Symbol.for` key.
+- **A redirect to the same address with a new anchor keeps the old
+  page** (2026-12-06): after a server action redirected from
+  `/read/x` to `/read/x#comments`, the client router showed the page
+  without the new comment; the next submit showed it. Calling
+  `refresh()` of `next/cache` before `redirect()` and leaving out the
+  anchor on success fixed it.
+- **A server action must be declared in the application:** a package can
+  hold the work, but the function a form gets is exported from a file of
+  the application with `"use server"`.
+- **The MCP SDK 2** (2026-12-06): `createMcpHandler(factory, { legacy:
+  "stateless" })` serves 2026-07-28 and the 2025 Streamable HTTP on one
+  address; `requireBearerAuth()` needs `expiresAt` in the `AuthInfo`; the
+  skills come from `@modelcontextprotocol/server/ext/skills`
+  (`SkillsExtension.load(memorySkillFiles(...))`, then `attach`, marked
+  experimental). The client of SDK 2 negotiates 2025-11-25 unless it is
+  pinned with `versionNegotiation: { mode: { pin: "2026-07-28" } }`.
+- **React renders `autoComplete` as written** in `renderToStaticMarkup`;
+  a test looks for other attributes.
 
 ## Trying components in a browser
 

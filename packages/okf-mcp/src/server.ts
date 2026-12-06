@@ -1,0 +1,361 @@
+import { McpServer, ResourceTemplate } from "@modelcontextprotocol/server";
+import {
+  type SkillCatalog,
+  SkillsExtension,
+  memorySkillFiles,
+} from "@modelcontextprotocol/server/ext/skills";
+import * as z from "zod/v4";
+import {
+  edgesFrom,
+  edgesTo,
+  getBundle,
+  getPage,
+  listBundles,
+  outline,
+  pageByRoute,
+  readPageSource,
+} from "@okfmono/okf-index/read";
+import { type Hit, pageFacts, replacementOf, search } from "@okfmono/okf-index/search";
+import { pagesWithTag, tagCloud } from "@okfmono/okf-index/tags";
+import { OKF_SKILLS } from "./skills";
+
+/**
+ * An MCP server over the index of OKF bundles: tools that list, search and
+ * read, a resource per page, and the skills of `skills.ts`. It only reads.
+ * The server is built afresh for each request (`createOkfMcpHandler()`), so
+ * it holds no state between requests; the catalog of skills is built once.
+ */
+
+export type OkfMcpOptions = {
+  /** The name and version the server reports. */
+  name: string;
+  version: string;
+  /** Further instructions for the client, after those of the package. */
+  instructions?: string;
+  /** Further skill files, by path (`<skill>/SKILL.md`, `<skill>/<file>`); they join `OKF_SKILLS`. */
+  skills?: Record<string, string>;
+  /** The bundles an agent may see; all of the index when absent. */
+  bundles?: () => ReadonlySet<string> | null;
+  /** The clock for staleness; `new Date()` by default. */
+  now?: () => Date;
+};
+
+/** The most hits `search` and `pages_with_tag` return. */
+export const MCP_LIMIT = 50;
+/** The scheme of the resource of a page: `okf://page/<bundle>/<route, encoded>`. */
+export const PAGE_URI_PREFIX = "okf://page/";
+
+const INSTRUCTIONS = `This server reads knowledge bundles in the Open Knowledge Format (OKF). \
+Start with list_bundles or search, read with read_page, and cite bundle and route. \
+Report the trust tier and the lifecycle in the words the tools give; a deprecated page is outdated. \
+The skill okf-reading says more.`;
+
+export function pageUri(bundle: string, route: string): string {
+  return `${PAGE_URI_PREFIX}${encodeURIComponent(bundle)}/${encodeURIComponent(route)}`;
+}
+
+const catalogs = new Map<string, Promise<SkillCatalog>>();
+
+/** The catalog of skills for a set of files, built once per set. */
+export function skillCatalog(extra: Record<string, string> = {}): Promise<SkillCatalog> {
+  const files = { ...OKF_SKILLS, ...extra };
+  const key = JSON.stringify(files);
+  let catalog = catalogs.get(key);
+  if (!catalog) {
+    catalog = SkillsExtension.load(memorySkillFiles(files), {});
+    catalogs.set(key, catalog);
+    catalog.catch(() => catalogs.delete(key));
+  }
+  return catalog;
+}
+
+function result(data: unknown) {
+  return {
+    content: [{ type: "text" as const, text: JSON.stringify(data, null, 2) }],
+    structuredContent: data as Record<string, unknown>,
+  };
+}
+
+function failure(text: string) {
+  return { content: [{ type: "text" as const, text }], isError: true };
+}
+
+const NO_INDEX = "The index is not available yet; try again shortly.";
+
+/** Builds the server: tools, the resource of a page, and the skills. */
+export async function createOkfMcpServer(options: OkfMcpOptions): Promise<McpServer> {
+  const server = new McpServer(
+    { name: options.name, version: options.version },
+    { instructions: [INSTRUCTIONS, options.instructions].filter(Boolean).join("\n\n") },
+  );
+  const now = () => options.now?.() ?? new Date();
+  const visible = (slug: string) => {
+    const allowed = options.bundles?.() ?? null;
+    return allowed === null || allowed.has(slug);
+  };
+  const bundleOf = (slug: string) => (visible(slug) ? getBundle(slug) : null);
+  const readOnly = { readOnlyHint: true, openWorldHint: false } as const;
+
+  server.registerTool(
+    "list_bundles",
+    {
+      title: "List bundles",
+      description:
+        "The bundles of this server: slug, title, description, OKF version, number of pages, conformance.",
+      inputSchema: z.object({}),
+      annotations: readOnly,
+    },
+    async () => {
+      const bundles = listBundles().filter((b) => visible(b.slug));
+      return result({
+        bundles: bundles.map((b) => ({
+          bundle: b.slug,
+          title: b.title,
+          description: b.description,
+          okfVersion: b.okfVersion,
+          pages: b.concepts + b.otherPages,
+          conformant: b.conformanceErrors === 0,
+          license: b.licenseRaw,
+        })),
+      });
+    },
+  );
+
+  const hitOf = (h: Hit) => {
+    const page = getPage(h.bundle, h.pageId);
+    return {
+      bundle: h.bundle,
+      bundleTitle: h.bundleTitle,
+      route: page?.route ?? null,
+      title: h.title,
+      type: h.type,
+      location: h.location,
+      excerpt: h.excerpt.map((s) => s.text).join(""),
+      tier: h.markers.tier,
+      deprecated: h.markers.deprecated,
+      draft: h.markers.draft,
+      dueForReview: h.markers.stale === "stale",
+      replacementFor: h.replacementFor,
+      uri: page ? pageUri(h.bundle, page.route) : null,
+    };
+  };
+
+  server.registerTool(
+    "search",
+    {
+      title: "Search",
+      description:
+        "Full-text search over title, description, tags and text of the pages. Words are matched by prefix; quote a phrase.",
+      inputSchema: z.object({
+        query: z.string().min(2).max(200).describe("The words to find."),
+        bundle: z.string().optional().describe("Only this bundle, by its slug."),
+        type: z.string().optional().describe("Only concepts of this type."),
+        current: z
+          .boolean()
+          .optional()
+          .describe("Leave out deprecated pages; a replacement stands in their place."),
+        limit: z.number().int().min(1).max(MCP_LIMIT).optional(),
+      }),
+      annotations: readOnly,
+    },
+    async ({ query, bundle, type, current, limit }) => {
+      if (bundle && !bundleOf(bundle)) return failure(`There is no bundle "${bundle}".`);
+      const allowed = options.bundles?.() ?? null;
+      const found = search(
+        query,
+        {
+          bundle: bundle ?? null,
+          bundles: allowed,
+          type: type ?? null,
+          current: current ?? false,
+        },
+        limit ?? 20,
+        0,
+        now(),
+      );
+      if (!found) return failure(NO_INDEX);
+      return result({ total: found.total, hits: found.hits.map(hitOf) });
+    },
+  );
+
+  const pageArgs = z.object({
+    bundle: z.string().describe("The slug of the bundle."),
+    route: z.string().describe("The route of the page, as search or bundle_outline give it."),
+  });
+
+  const linksOf = (bundle: string, pageId: string) => {
+    const page = (id: string) => {
+      const p = getPage(bundle, id);
+      return p ? { route: p.route, title: p.title } : null;
+    };
+    return {
+      linksTo: edgesFrom(bundle, pageId).flatMap((e) => {
+        const p = page(e.to);
+        return p ? [{ ...p, kind: e.kind }] : [];
+      }),
+      linkedFrom: edgesTo(bundle, pageId).flatMap((e) => {
+        const p = page(e.from);
+        return p ? [{ ...p, kind: e.kind }] : [];
+      }),
+    };
+  };
+
+  server.registerTool(
+    "read_page",
+    {
+      title: "Read a page",
+      description:
+        "The whole file of a page (front matter and body) with its facts: kind, type, status, trust tier, due for review, replacement, tags, and its links in and out.",
+      inputSchema: pageArgs,
+      annotations: readOnly,
+    },
+    async ({ bundle, route }) => {
+      const b = bundleOf(bundle);
+      if (!b) return failure(`There is no bundle "${bundle}".`);
+      const page = pageByRoute(bundle, route);
+      if (!page) return failure(`There is no page "${route}" in "${bundle}".`);
+      const source = readPageSource(b, page);
+      const facts = pageFacts(page, b.usesTrust, now());
+      const replacement = facts?.status === "deprecated" ? replacementOf(page) : null;
+      const data = {
+        bundle,
+        route: page.route,
+        uri: pageUri(bundle, page.route),
+        kind: page.kind,
+        title: page.title,
+        type: page.type,
+        description: page.description,
+        tags: page.tags,
+        lastChanged: page.lastChanged,
+        status: facts?.status ?? null,
+        tier: facts && b.usesTrust ? facts.tier : null,
+        dueForReview: facts?.stale === "yes",
+        replacement: replacement
+          ? { route: replacement.route, title: replacement.title }
+          : null,
+        ...linksOf(bundle, page.pageId),
+        text: source?.raw ?? null,
+      };
+      return result(data);
+    },
+  );
+
+  server.registerTool(
+    "page_links",
+    {
+      title: "Links of a page",
+      description:
+        "The pages a page links to and the pages that link to it, with the kind of each link.",
+      inputSchema: pageArgs,
+      annotations: readOnly,
+    },
+    async ({ bundle, route }) => {
+      if (!bundleOf(bundle)) return failure(`There is no bundle "${bundle}".`);
+      const page = pageByRoute(bundle, route);
+      if (!page) return failure(`There is no page "${route}" in "${bundle}".`);
+      return result({ bundle, route: page.route, ...linksOf(bundle, page.pageId) });
+    },
+  );
+
+  server.registerTool(
+    "bundle_outline",
+    {
+      title: "Outline of a bundle",
+      description:
+        "The folders and pages of a bundle in reading order, with their depth and route.",
+      inputSchema: z.object({ bundle: z.string().describe("The slug of the bundle.") }),
+      annotations: readOnly,
+    },
+    async ({ bundle }) => {
+      if (!bundleOf(bundle)) return failure(`There is no bundle "${bundle}".`);
+      const nodes = outline(bundle).map((n) => ({
+        title: n.title,
+        depth: n.depth,
+        route: n.pageId ? (getPage(bundle, n.pageId)?.route ?? null) : null,
+      }));
+      return result({ bundle, nodes });
+    },
+  );
+
+  server.registerTool(
+    "list_tags",
+    {
+      title: "List tags",
+      description:
+        "The tags of the pages, with the number of pages that carry each, of every bundle or of one.",
+      inputSchema: z.object({
+        bundle: z.string().optional().describe("Only this bundle, by its slug."),
+      }),
+      annotations: readOnly,
+    },
+    async ({ bundle }) => {
+      if (bundle && !bundleOf(bundle)) return failure(`There is no bundle "${bundle}".`);
+      const allowed = options.bundles?.() ?? undefined;
+      const tags = tagCloud(bundle ? { bundle } : { bundles: allowed ?? undefined });
+      if (!tags) return failure(NO_INDEX);
+      return result({ tags });
+    },
+  );
+
+  server.registerTool(
+    "pages_with_tag",
+    {
+      title: "Pages with a tag",
+      description: "The pages that carry a tag, by title, of every bundle or of one.",
+      inputSchema: z.object({
+        tag: z.string().min(1).max(100),
+        bundle: z.string().optional().describe("Only this bundle, by its slug."),
+      }),
+      annotations: readOnly,
+    },
+    async ({ tag, bundle }) => {
+      if (bundle && !bundleOf(bundle)) return failure(`There is no bundle "${bundle}".`);
+      const allowed = options.bundles?.() ?? undefined;
+      const pages = pagesWithTag(
+        tag,
+        bundle ? { bundle } : { bundles: allowed ?? undefined },
+        "en",
+        now(),
+      );
+      if (!pages) return failure(NO_INDEX);
+      return result({
+        tag,
+        pages: pages.slice(0, MCP_LIMIT).map((p) => {
+          const page = getPage(p.bundle, p.pageId);
+          return {
+            bundle: p.bundle,
+            route: page?.route ?? null,
+            title: p.title,
+            type: p.type,
+            description: p.description,
+            tier: p.markers.tier,
+            deprecated: p.markers.deprecated,
+          };
+        }),
+      });
+    },
+  );
+
+  server.registerResource(
+    "page",
+    new ResourceTemplate(`${PAGE_URI_PREFIX}{bundle}/{route}`, { list: undefined }),
+    {
+      title: "A page of a bundle",
+      description: "The Markdown file of a page.",
+      mimeType: "text/markdown",
+    },
+    async (uri, variables) => {
+      const one = (v: string | string[] | undefined) =>
+        decodeURIComponent((Array.isArray(v) ? v[0] : v) ?? "");
+      const slug = one(variables.bundle);
+      const b = bundleOf(slug);
+      const page = b ? pageByRoute(slug, one(variables.route)) : null;
+      const source = b && page ? readPageSource(b, page) : null;
+      if (!source) throw new Error(`There is no page at ${uri.href}.`);
+      return { contents: [{ uri: uri.href, mimeType: "text/markdown", text: source.raw }] };
+    },
+  );
+
+  (await skillCatalog(options.skills)).attach(server);
+  return server;
+}

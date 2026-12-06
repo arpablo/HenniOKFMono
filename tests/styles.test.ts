@@ -61,6 +61,16 @@ describe("the style sheet of the components", () => {
       ".okf-tag-cloud__list",
       ".okf-tag-cloud__step-5",
       ".okf-tags a",
+      ".okf-form--grid",
+      ".okf-button--danger",
+      ".okf-account-menu__panel",
+      ".okf-table",
+      ".okf-token",
+      ".okf-title",
+      ".okf-subtitle",
+      ".okf-link",
+      ".okf-comment__body",
+      '.okf-notice[data-kind="error"]',
     ]) {
       expect(css, cls).toContain(cls);
     }

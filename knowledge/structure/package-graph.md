@@ -1,25 +1,33 @@
 ---
 type: Reference
 title: Package graph
-description: The four packages in layers, which package may import which, the outside dependencies of each, and what stays outside the packages.
-tags: [structure, packages, dependencies, architecture]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T12:00:00Z" }
+description: The eight packages in layers, which package may import which, the outside dependencies of each, and what stays outside the packages.
+tags: [structure, packages, dependencies, architecture, accounts, mcp]
+generated: { by: claude-code/2.1.337, at: "2026-12-06T14:00:00Z" }
 ---
 
 # The layers
 
 ```
-              @okfmono/okf-react
-               (React components)
-                      |   \
-                      |    \
-                      |     @okfmono/okf-index           @okfmono/okf-sources
-                      |      (SQLite index, search, view)  (directory, zip, Git)
-                      |              |                         |
-                      +--------------+-------------------------+
-                             |
-                       @okfmono/okf
-                (the reading core, pure Node)
+                         @okfmono/okf-next
+                  (Next.js: cookie, actions, pages, MCP route)
+                 /           |              \
+   @okfmono/okf-react   @okfmono/okf-mcp     |
+   (React components)   (MCP server)         |
+      |      \              |                |
+      |       +------+      |     @okfmono/okf-comments
+      |              |      |          |
+      |   @okfmono/okf-index           |      @okfmono/okf-sources
+      |   (SQLite index, search, view) |      (directory, zip, Git)
+      |              |                 |               |
+      |              |      @okfmono/okf-accounts      |
+      |              |      (accounts, sessions,       |
+      |              |       tokens; no workspace      |
+      |              |       package below)            |
+      +--------------+---------------------------------+
+                     |
+               @okfmono/okf
+        (the reading core, pure Node)
 ```
 
 A package imports only packages below it:
@@ -29,25 +37,37 @@ A package imports only packages below it:
 | `@okfmono/okf` | nothing of the workspace | `js-yaml`, `mdast-util-from-markdown`, `mdast-util-gfm`, `mdast-util-to-string`, `micromark-extension-gfm`; Node's `fs`, `path`, `crypto` |
 | `@okfmono/okf-sources` | `@okfmono/okf` | `yauzl`; the program `git` on the computer; Node's `child_process`, `fs`, `crypto` |
 | `@okfmono/okf-index` | `@okfmono/okf` | `better-sqlite3` |
-| `@okfmono/okf-react` | `@okfmono/okf`, `@okfmono/okf-index` (types and the constants of the facets), `@okfmono/okf-sources` (types and `layoutOf()`) | `react-markdown`, `remark-gfm`, `sigma`, `graphology`, `graphology-layout-forceatlas2` (MIT, loaded in the browser only); `react`, `next` (`next/link`, `next/navigation`, a peer dependency) and Tailwind CSS 4 (`tailwindcss`, a peer dependency, for `styles.css`) from the application |
+| `@okfmono/okf-accounts` | nothing of the workspace | `better-sqlite3`; Node's `crypto` (scrypt, SHA-256), `fs`, `path` |
+| `@okfmono/okf-comments` | `@okfmono/okf-accounts` | `better-sqlite3` (through the database of the accounts) |
+| `@okfmono/okf-mcp` | `@okfmono/okf-index` | `@modelcontextprotocol/server` 2.4, `zod` 4 |
+| `@okfmono/okf-react` | `@okfmono/okf`, `@okfmono/okf-index` (types and the constants of the facets), `@okfmono/okf-sources` (types and `layoutOf()`), `@okfmono/okf-accounts` (types), `@okfmono/okf-comments` (types and `mayChange()`) | `react-markdown`, `remark-gfm`, `sigma`, `graphology`, `graphology-layout-forceatlas2` (MIT, loaded in the browser only); `react`, `next` (`next/link`, `next/navigation`, a peer dependency) and Tailwind CSS 4 (`tailwindcss`, a peer dependency, for `styles.css`) from the application |
+| `@okfmono/okf-next` | `@okfmono/okf-accounts`, `@okfmono/okf-comments`, `@okfmono/okf-mcp`, `@okfmono/okf-react` | `next` and `react` from the application (peer dependencies) |
 
 # What stays outside the packages
 
 These belong to an application and have no place in a package:
 
 - environment variables, the root directory of an instance, where the list
-  of sources is kept and when it is read;
-- accounts, roles, permissions, sessions;
+  of sources is kept and when it is read; the packages of accounts and the
+  setup of `@okfmono/okf-next` receive the data directory as an argument;
 - routes, pages, the layout and the style sheet of the application (the
   components bring a shared one that it imports and may adjust through
-  its tokens);
-- records of an instance such as comments, ratings, tags an instance adds
-  of its own (the tags in the front matter of a bundle are read by
-  `@okfmono/okf-index`), or folders;
-- the agent interface (MCP) over the index.
+  its tokens; `@okfmono/okf-next` brings pages as components, which the
+  application places on its routes);
+- the server actions themselves: a file with `"use server"` must belong to
+  the application, which calls the actions of `@okfmono/okf-next` from it;
+- records of an instance other than accounts and comments, such as
+  ratings, tags an instance adds of its own (the tags in the front matter
+  of a bundle are read by `@okfmono/okf-index`), or folders.
+
+Accounts, roles, sessions, comments and the MCP endpoint were first kept
+out of the packages; since 2026-12-06 every future application shall
+have them, so they are packages (decision 16 in `context/decisions.md`).
 
 A package receives what it needs of the application as arguments or
 through a configuration: `configureIndex()` for the index,
+`configureAccounts()` (through `setUpInstance()`) for the accounts,
 `SourceOptions` for the sources, `RenderContext` and `t` for the
-components. `@okfmono/okf-sources` and `@okfmono/okf-index` do not import
+components, `OkfMcpOptions` for the MCP server.
+`@okfmono/okf-sources` and `@okfmono/okf-index` do not import
 each other: a `SourceBundle` has the shape of a `BundleLocation`.

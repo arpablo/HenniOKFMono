@@ -102,6 +102,24 @@ Update after every step.
   `OKF_TEST_BUNDLES`; 15 browser tests of the viewer and 15 of the
   library pass.
 
+## 2026-12-06: accounts, comments and MCP
+
+- **Packages:** `@okfmono/okf-accounts` (roles, accounts, sessions,
+  access tokens), `@okfmono/okf-comments`, `@okfmono/okf-mcp` (the
+  protocol 2026-07-28 with skills, stateless Streamable HTTP of the 2025
+  era) and `@okfmono/okf-next` (Next.js: cookie, actions, pages, MCP
+  route); `accounts`, `token-issue` and `comments` in
+  `@okfmono/okf-react` (decision 16, determinations AT to BG).
+- **Both applications:** sign-in, the own account, the accounts for an
+  admin, the tokens of an agent, comments below every reading page,
+  `/api/mcp`; the first admin from `OKF_ADMIN_LOGIN` and
+  `OKF_ADMIN_PASSWORD`.
+- **`knowledge/`:** the four package pages and the concept
+  `concepts/accounts-and-mcp.md`; the package graph changed.
+- **Tests:** 29 test files, 268 tests pass, 6 skip without
+  `OKF_TEST_BUNDLES`; 20 browser tests of the viewer and 20 of the
+  library pass, among them a real MCP client with a token.
+
 ## Open
 
 - The bundle viewer and the bundle library are tested with small bundles
@@ -114,6 +132,11 @@ Update after every step.
 - A dark variant of the tokens.
 - Publishing the packages to a registry.
 - Search: stemming.
+- Accounts: no passkeys, no sign-in through another provider, no page to
+  register or reset a forgotten password; the transport HTTP+SSE of MCP is
+  not served; MCP is tested with the clients of the SDK, not with Claude
+  Code or another agent; agents see every bundle of the index.
+- A page that lists all comments.
 - Sources: fetching from GitHub and Gitea over the network and with a
   token is not tested; downloading a zip file from an address is not part
   of the package.

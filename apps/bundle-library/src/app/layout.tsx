@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ImageViewer } from "@okfmono/okf-react/image-viewer";
+import { HeaderAccountMenu } from "@okfmono/okf-next/pages";
 import { LanguageSwitch } from "../components/language-switch";
 import { getTexts } from "../i18n/server";
+import { ensureInstance } from "../lib/instance";
 import { loadLibrary } from "../lib/load";
+import { signOut } from "./account-actions";
 
 import "./globals.css";
 
@@ -21,6 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** The frame of every page: header with the menu and the languages, the content, the footer. */
 export default async function Layout({ children }: { children: ReactNode }) {
+  await ensureInstance();
   const { locale, t } = await getTexts();
   const title = await titleOf();
   return (
@@ -66,7 +70,8 @@ export default async function Layout({ children }: { children: ReactNode }) {
                 {t.app.about}
               </Link>
             </nav>
-            <div className="md:order-last">
+            <div className="flex items-center gap-4 md:order-last">
+              <HeaderAccountMenu signOut={signOut} t={t} />
               <LanguageSwitch locale={locale} t={t} />
             </div>
           </div>

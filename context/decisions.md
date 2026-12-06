@@ -78,6 +78,13 @@ On 2026-12-06:
     under "Determined by Claude, confirmed".
 15. **Determinations Y to AM confirmed** (2026-12-06), as they stand below
     under "Determined by Claude, confirmed".
+16. **Accounts, comments and MCP in every future application**
+    (2026-12-06): user management with the roles user, admin and agent;
+    users comment, admins create accounts, agents reach the contents over
+    MCP. The newest MCP with skills, and backward compatible over the old
+    MCP interface. Built as reusable components. This changes the rule of
+    the package graph that accounts, comments and MCP stay outside the
+    packages. Determinations AT to BG.
 
 ## Determined by Claude, confirmed
 
@@ -264,6 +271,60 @@ On 2026-12-06:
 
 ## Determined by Claude, unconfirmed
 
-None at present.
+- **AT. Own accounts, no library of authentication:** passwords with
+  scrypt of `node:crypto` (N 16384, r 8, p 1, 32 bytes), session and
+  access tokens as random values stored only as SHA-256; no passkeys and
+  no sign-in through another provider for now.
+- **AU. The permissions of the roles:** user: comment; admin: comment,
+  moderate (remove any comment), manage accounts; agent: use MCP only,
+  without password and without web sign-in. Reading the bundles stays
+  open to everyone.
+- **AV. The first admin from the environment:** `OKF_ADMIN_LOGIN`,
+  `OKF_ADMIN_PASSWORD` and `OKF_ADMIN_NAME` create it at start while no
+  admin exists; then they change nothing. No page to register.
+- **AW. Rules of signing in:** sessions of 14 days in the cookie
+  `okf_session` (HttpOnly, SameSite Lax, Secure behind HTTPS); a login is
+  blocked 15 minutes after 10 failures; an unknown login answers like a
+  wrong password; passwords of 12 to 200 characters; logins of 2 to 40
+  letters, digits, dots, hyphens or underscores.
+- **AX. Guards:** the last unlocked admin stays an unlocked admin; an
+  admin cannot lock, demote or remove the own account; locking ends the
+  sessions; a new password ends the other sessions; an agent that changes
+  its role loses its tokens.
+- **AY. Comments are seen by signed-in users and admins only,** not by
+  readers without an account and not by agents over MCP.
+- **AZ. A comment belongs to a page by bundle slug and route,** is plain
+  text of at most 4000 characters, is changed by its author only and
+  removed by its author or an admin; it stays without a name when its
+  author is removed.
+- **BA. One database:** `accounts.sqlite` in `OKF_DATA` holds accounts,
+  sessions, tokens and comments.
+- **BB. The MCP endpoint `/api/mcp`:** the protocol 2026-07-28 of the
+  SDK 2.4 with the skills extension (SEP-2640), and Streamable HTTP of
+  the 2025 era without sessions on the same address. The transport
+  HTTP+SSE of 2024-11-05 is not served, because the SDK 2 no longer has
+  it.
+- **BC. The tools of MCP read only:** `list_bundles`, `search`,
+  `read_page`, `page_links`, `bundle_outline`, `list_tags`,
+  `pages_with_tag`, each with `readOnlyHint`; the resource
+  `okf://page/<bundle>/<route>`; the skill `okf-reading`. Agents see every
+  bundle of the index.
+- **BD. Access tokens** are made for agents only, named, shown once with
+  the prefix `okfa_`, listed with when they were last used, and revoked
+  by an admin on the page of the agent.
+- **BE. The split into packages:** `@okfmono/okf-accounts`,
+  `@okfmono/okf-comments` and `@okfmono/okf-mcp` without a framework;
+  the forms and lists in `@okfmono/okf-react`; `@okfmono/okf-next` for
+  Next.js with the session, the actions, the pages as server components
+  and the MCP route. An application keeps only its routes and one file
+  with `"use server"`.
+- **BF. The addresses:** `/sign-in`, `/account`, `/admin/accounts`,
+  `/admin/accounts/<id>` for the tokens of an agent, `/api/mcp`; the
+  accounts in the header of every page, the comments below every reading
+  page.
+- **BG. After a form, the page is fetched afresh** (`refresh()` before the
+  redirect), and a comment written successfully returns to its page
+  without an anchor; a notice of what went wrong stands in the query
+  (`?notice=`, `?comment=`).
 
-The next determination gets the letter AT.
+The next determination gets the letter BH.

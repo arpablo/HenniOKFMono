@@ -7,7 +7,11 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   transpilePackages: [
     "@okfmono/okf",
+    "@okfmono/okf-accounts",
+    "@okfmono/okf-comments",
     "@okfmono/okf-index",
+    "@okfmono/okf-mcp",
+    "@okfmono/okf-next",
     "@okfmono/okf-react",
     "@okfmono/okf-sources",
   ],

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 import { pageTrust } from "@okfmono/okf/trust";
 import {
   type BundleRow,
@@ -48,11 +49,14 @@ import { localGraphAddress, tagAddress } from "../lib/addresses";
 export function ReadingPage({
   bundle,
   page,
+  comments,
   locale,
   t,
 }: {
   bundle: BundleRow;
   page: PageRow | null;
+  /** The comments of the page, below it; the caller renders them for the signed-in account. */
+  comments?: ReactNode;
   locale: Locale;
   t: Texts;
 }) {
@@ -210,6 +214,7 @@ export function ReadingPage({
           />
           <AllFrontMatter block={source ? source.block : null} t={t} />
           <PageNeighbours navigation={nav} t={t} />
+          {comments}
         </article>
       </div>
     </div>

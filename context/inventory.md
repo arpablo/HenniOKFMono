@@ -50,10 +50,48 @@ State: 2026-12-06.
 | `graph.ts` | the graph of a bundle, the local graph of a page, the request | `GraphOptions`, `bundleGraph`, `localGraph`, `GraphRequest`, `readGraphRequest`, `graphFor` |
 | `view.ts` | what a reading page needs: files, addresses, start page, table of contents | `TocEntryView`, `TocGroupView`, `TocSectionView`, `MediaView`, `BundleView`, `bundleView`, `pageHref`, `mediaView`, `startHref`, `tableOfContents`, `PageLink`, `pageLink`, `PageNavigation`, `pageNavigation` |
 
+## `@okfmono/okf-accounts`
+
+| Module | What | Exports |
+| --- | --- | --- |
+| `roles.ts` | roles and permissions | `ROLES`, `Role`, `PERMISSIONS`, `Permission`, `isRole`, `can`, `signsInWithPassword` |
+| `store.ts` | configuration and database on `globalThis` | `AccountsConfig`, `configureAccounts`, `accountsConfigured`, `now`, `nowIso`, `accountsDb`, `closeAccounts`, `clearAccountsConfig` |
+| `secrets.ts` | scrypt, tokens, ids | `PASSWORD_LENGTH`, `passwordProblem`, `hashPassword`, `verifyPassword`, `newToken`, `tokenHash`, `newId` |
+| `accounts.ts` | accounts and their changes | `Account`, `ACCOUNT_ERRORS`, `AccountErrorCode`, `AccountError`, `LOGIN_PATTERN`, `NAME_MAX`, `accountById`, `accountRowByLogin`, `listAccounts`, `NewAccount`, `createAccount`, `ensureFirstAdmin`, `setRole`, `setLocked`, `rename`, `setPassword`, `removeAccount` |
+| `sessions.ts` | signing in and sessions | `SESSION_COOKIE`, `SESSION_DAYS`, `MAX_FAILURES`, `BLOCK_MINUTES`, `SignInResult`, `signIn`, `sessionAccount`, `signOut` |
+| `tokens.ts` | access tokens of agents | `TOKEN_PREFIX`, `TOKEN_NAME_MAX`, `AccessToken`, `issueToken`, `tokensOf`, `revokeToken`, `agentOfToken` |
+
+## `@okfmono/okf-comments`
+
+| Module | What | Exports |
+| --- | --- | --- |
+| `comments.ts` | the comments of a page | `COMMENT_MAX`, `Comment`, `mayComment`, `mayChange`, `CommentError`, `commentsOn`, `commentById`, `addComment`, `editComment`, `removeComment`, `commentCounts` |
+
+## `@okfmono/okf-mcp`
+
+| Module | What | Exports |
+| --- | --- | --- |
+| `server.ts` | the MCP server with tools, resource and skills | `OkfMcpOptions`, `MCP_LIMIT`, `PAGE_URI_PREFIX`, `pageUri`, `skillCatalog`, `createOkfMcpServer` |
+| `handler.ts` | the fetch handler with Bearer authentication | `McpCaller`, `OkfMcpHandlerOptions`, `OkfMcpHandler`, `createOkfMcpHandler` |
+| `skills.ts` | the skill `okf-reading` | `OKF_SKILLS` |
+
+## `@okfmono/okf-next`
+
+| Module | What | Exports |
+| --- | --- | --- |
+| `paths.ts` | addresses of accounts | `ACCOUNT_PATHS`, `tokensPath`, `signInPath`, `safeReturn`, `withNotice` |
+| `instance.ts` | setup from the environment, once per process | `ACCOUNTS_FILE`, `InstanceSetup`, `configureInstance`, `setUpInstance`, `resetInstanceSetup` |
+| `session.ts` | cookie and gate | `sessionToken`, `sessionHash`, `currentAccount`, `setSessionCookie`, `clearSessionCookie`, `requireAccount` |
+| `actions.ts` | the work of the forms | `signInAction`, `signOutAction`, `renameAction`, `changePasswordAction`, `createAccountAction`, `setRoleAction`, `setLockedAction`, `setPasswordAction`, `removeAccountAction`, `issueTokenAction`, `revokeTokenAction`, `addCommentAction`, `editCommentAction`, `removeCommentAction` |
+| `mcp-route.ts` | the route of MCP | `McpRouteOptions`, `mcpRoute` |
+| `pages.tsx` | pages as server components | `param`, `accountsMetadata`, `SignInPage`, `OwnAccountPage`, `ManageAccountsPage`, `AgentTokensPage`, `HeaderAccountMenu`, `PageComments` |
+
 ## `@okfmono/okf-react`
 
 | Module | What | Exports |
 | --- | --- | --- |
+| `accounts.tsx` | forms, menu, table and token list of accounts | `FormAction`, `AccountNoticeCode`, `isDone`, `noticeText`, `AccountNotice`, `SignInForm`, `AccountMenu`, `OwnAccount`, `NewAccountForm`, `AccountActions`, `AccountTable`, `TokenList` |
+| `comments.tsx` | the comments of a page | `CommentActions`, `commentNoticeText`, `CommentsPanel` |
 | `contract-card.tsx` | the card of an Attested Computation | `ContractCard` |
 | `fill.tsx` | placeholders filled with React nodes | `fill` |
 | `findings.tsx` | findings by severity and by bundle | `FindingItem`, `FindingGroups`, `FindingsByBundle` |
@@ -79,6 +117,7 @@ State: 2026-12-06.
 | `sources.tsx` | the list of sources and their state | `SourceList` |
 | `styles.css` | the shared style sheet for Tailwind CSS 4 | tokens `--*-okf-*`, classes `okf-*` |
 | `tier-badge.tsx` | the badge of a tier (client) | `TierIcon`, `TierBadge` |
+| `token-issue.tsx` | the form that issues a token (client) | `IssueState`, `IssueAction`, `TokenIssueForm` |
 | `time.tsx` | an instant in UTC | `formatInstant`, `Instant` |
 | `trust.tsx` | badges, banners, notices, sources and provenance panels | `PROVENANCE_ID`, `SOURCES_ID`, `ActorView`, `Badges`, `DeprecatedBanner`, `StaleNotice`, `SourceCredibility`, `SourcesPanel`, `ProvenancePanel` |
 
@@ -86,25 +125,28 @@ State: 2026-12-06.
 
 | File | What |
 | --- | --- |
-| `src/lib/config.ts` | `OKF_BUNDLE` and `OKF_DATA`: `Config`, `NotConfigured`, `readConfig` |
+| `src/lib/config.ts` | `OKF_BUNDLE` and `OKF_DATA`: `Config`, `NotConfigured`, `readConfig`, `dataDirectory` |
+| `src/lib/instance.ts` | the accounts in the data directory: `ensureInstance`, `signedIn` |
 | `src/lib/addresses.ts` | the addresses of the application: `pageAddress`, `mediaAddress`, `localGraphAddress`, `tagAddress` |
 | `src/lib/bundle.ts` | the one bundle and its index: `REFRESH_MS`, `SOURCE_ID`, `BundleState`, `currentBundle`, `resetBundle` |
 | `src/lib/load.ts` | the state for a page: `loadBundle` |
 | `src/i18n/en.ts`, `de.ts` | the texts, with the labels of the packages: `en`, `Texts`, `de` |
 | `src/i18n/server.ts` | the language: `LOCALE_COOKIE`, `localeOf`, `getLocale`, `getTexts` |
-| `src/components/reading-page.tsx` | a page of the bundle: `ReadingPage` |
+| `src/components/reading-page.tsx` | a page of the bundle: `ReadingPage`, with a place for the comments |
+| `src/components/comments.tsx` | the comments below a page: `Comments` |
 | `src/components/language-switch.tsx`, `notices.tsx` | `LanguageSwitch`; `NotConfiguredNotice`, `UnreadableNotice` |
-| `src/app/` | `layout`, `page` (start), `read/[...route]`, `search`, `graph`, `tags` with `[tag]`, `about`, `not-found`, `actions` (`setLocale`), `media/[...path]/route`, `api/graph/route`, `globals.css` |
-| `src/instrumentation.ts` | the first build at start |
+| `src/app/` | `layout`, `page` (start), `read/[...route]`, `search`, `graph`, `tags` with `[tag]`, `about`, `not-found`, `actions` (`setLocale`), `media/[...path]/route`, `api/graph/route`, `globals.css`; `account-actions` (the server actions of accounts and comments), `sign-in`, `account`, `admin/accounts` with `[id]`, `api/mcp/route` |
+| `src/instrumentation.ts` | the first build and the first admin at start |
 | `test/app.test.ts` | Vitest |
-| `e2e/reading.spec.ts`, `e2e/phone.spec.ts`, `e2e/bundle/` | Playwright with axe, and the bundle they read |
+| `e2e/reading.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.spec.ts`, `e2e/bundle/` | Playwright with axe, and the bundle they read |
 | `package.json`, `next.config.ts`, `postcss.config.mjs`, `tsconfig.json`, `playwright.config.ts` | the frame of the application |
 
 ## `apps/bundle-library`
 
 | File | What |
 | --- | --- |
-| `src/lib/config.ts` | `OKF_LIBRARY`, `OKF_DATA`, `OKF_REFRESH_SECONDS`: `Config`, `REFRESH_SECONDS`, `NotConfigured`, `readConfig` |
+| `src/lib/config.ts` | `OKF_LIBRARY`, `OKF_DATA`, `OKF_REFRESH_SECONDS`: `Config`, `REFRESH_SECONDS`, `NotConfigured`, `readConfig`, `dataDirectory` |
+| `src/lib/instance.ts` | the accounts in the data directory: `ensureInstance`, `signedIn` |
 | `src/lib/library-file.ts` | the library file: `LibraryFile`, `parseLibraryFile` |
 | `src/lib/folders.ts` | folders: `FOLDER_LIMITS`, `Folder`, `checkFolders`, `FolderTree` |
 | `src/lib/library.ts` | the library and its index: `FolderImage`, `LibraryState`, `currentLibrary`, `resetLibrary` |
@@ -114,13 +156,14 @@ State: 2026-12-06.
 | `src/lib/tag-scope.ts` | the scope of a tag page (bundle, folder or all): `TagScope`, `tagScope` |
 | `src/i18n/en.ts`, `de.ts`, `server.ts` | the texts and the language, as in the viewer |
 | `src/components/tiles.tsx` | `folderExtent`, `FolderGrid`, `BundleGrid` |
-| `src/components/reading-page.tsx` | `ReadingPage` with the bar of the bundle and its folders |
+| `src/components/reading-page.tsx` | `ReadingPage` with the bar of the bundle and its folders, and a place for the comments |
+| `src/components/comments.tsx` | the comments below a page: `Comments` |
 | `src/components/bundle-choice.tsx` | `BundleChoice`, the form that picks a bundle for `/graph` and `/tags` |
 | `src/components/language-switch.tsx`, `notices.tsx` | `LanguageSwitch`; `NotConfiguredNotice`, `EmptyNotice` |
-| `src/app/` | `layout`, `page` (start), `folders/[id]`, `bundles/[slug]` with `read/[...route]`, `graph`, `tags` with `[tag]`, `search`, `about`, `not-found`, `actions`, `media/[slug]/[...path]/route`, `folder-image/[id]/route`, `api/graph/route`, `globals.css` |
+| `src/app/` | `layout`, `page` (start), `folders/[id]`, `bundles/[slug]` with `read/[...route]`, `graph`, `tags` with `[tag]`, `search`, `about`, `not-found`, `actions`, `media/[slug]/[...path]/route`, `folder-image/[id]/route`, `api/graph/route`, `globals.css`; `account-actions`, `sign-in`, `account`, `admin/accounts` with `[id]`, `api/mcp/route` |
 | `public/illustrations/` | `folder.webp`, `bundle.webp` |
 | `test/app.test.ts` | Vitest |
-| `e2e/library.spec.ts`, `e2e/phone.spec.ts`, `e2e/library/` | Playwright with axe, and the library they read |
+| `e2e/library.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.spec.ts`, `e2e/library/` | Playwright with axe, and the library they read |
 
 ## `examples/`
 
@@ -142,6 +185,11 @@ State: 2026-12-06.
 | `packages/okf-react/test/components.test.tsx` | findings, sources, navigation, "Linked from", search parts |
 | `packages/okf-react/test/graph.test.tsx` | legend, list, notices, local graph and viewer before opening |
 | `packages/okf-react/test/labels.test.ts` | the labels |
+| `packages/okf-react/test/accounts.test.tsx` | the components of accounts, tokens and comments |
+| `packages/okf-accounts/test/accounts.test.ts` | roles, passwords, accounts, sessions, tokens |
+| `packages/okf-comments/test/comments.test.ts` | the comments |
+| `packages/okf-mcp/test/mcp.test.ts` | the MCP server with modern and older clients |
+| `packages/okf-next/test/paths.test.ts` | the addresses of accounts |
 | `packages/okf-react/test/tags.test.tsx` | the tag cloud and the pages of a tag |
 | `packages/okf-react/test/reading.test.tsx` | the components |
 | `packages/okf/test/findings.test.ts` | codes, severities, conformance |
@@ -164,4 +212,4 @@ State: 2026-12-06.
 
 ## Frame
 
-`package.json` (workspaces, scripts), `package-lock.json`, `tsconfig.json`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.editorconfig`, `.nvmrc`, `.gitignore`, `.github/workflows/check.yml`, `LICENSE`, `NOTICE`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `apps/README.md`, `knowledge/` (27 files).
+`package.json` (workspaces, scripts), `package-lock.json`, `tsconfig.json`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.editorconfig`, `.nvmrc`, `.gitignore`, `.github/workflows/check.yml`, `LICENSE`, `NOTICE`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `apps/README.md`, `knowledge/` (33 files).

@@ -40,11 +40,16 @@ export function readConfig(env: Record<string, string | undefined> = process.env
   return {
     // The paths come from the environment at run time; the bundler must not trace them.
     file: path.resolve(/*turbopackIgnore: true*/ raw),
-    data: path.resolve(/*turbopackIgnore: true*/ env.OKF_DATA?.trim() || ".data"),
+    data: dataDirectory(env),
     refreshMs:
       1000 *
       (Number.isFinite(seconds)
         ? Math.max(REFRESH_SECONDS.least, seconds)
         : REFRESH_SECONDS.default),
   };
+}
+
+/** The data directory (`OKF_DATA`), also without a library: the accounts live there too. */
+export function dataDirectory(env: Record<string, string | undefined> = process.env): string {
+  return path.resolve(/*turbopackIgnore: true*/ env.OKF_DATA?.trim() || ".data");
 }

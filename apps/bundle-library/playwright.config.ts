@@ -2,7 +2,9 @@ import { defineConfig, devices } from "@playwright/test";
 
 /**
  * The browser tests: the application is built and started on port 3383 with
- * the library `e2e/library/library.json` and a fresh data directory `.data-e2e`. Chromium
+ * the library `e2e/library/library.json` and a fresh data directory
+ * `.data-e2e`; the first admin comes from the environment, with values only
+ * for the tests. Chromium
  * draws the graph with SwiftShader when no GPU is there.
  */
 const PORT = 3383;
@@ -27,6 +29,12 @@ export default defineConfig({
     url: `http://localhost:${PORT}/`,
     timeout: 240_000,
     reuseExistingServer: false,
-    env: { OKF_LIBRARY: "e2e/library/library.json", OKF_DATA: ".data-e2e" },
+    env: {
+      OKF_LIBRARY: "e2e/library/library.json",
+      OKF_DATA: ".data-e2e",
+      OKF_ADMIN_LOGIN: "admin",
+      OKF_ADMIN_PASSWORD: "e2e-only-admin-password",
+      OKF_ADMIN_NAME: "Test Admin",
+    },
   },
 });

@@ -1,9 +1,9 @@
 ---
 type: Package
 title: "@okfmono/okf-react"
-description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, "Linked from", search results, the tag cloud, the graph, the image viewer), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
+description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, "Linked from", search results, the tag cloud, the graph, the image viewer, accounts, tokens and comments), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
 tags: [package, react, rendering, i18n, trust, tailwind, graph, tags]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T12:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T14:00:00Z" }
 ---
 
 # What it is for
@@ -15,9 +15,9 @@ several applications share around a page: the findings, the list of
 sources, the breadcrumb with previous and next page and the table of
 contents, the panel "Linked from", the parts of a search page, the tag
 cloud and the list of the pages of a tag, the graph
-of a bundle and the local graph of a page, and the image viewer. The
+of a bundle and the local graph of a page, and the image viewer, and the forms of accounts, tokens and comments. The
 components are server components of React 19 except `tier-badge`,
-`graph-canvas`, `local-graph` and `image-viewer`, which are client
+`graph-canvas`, `local-graph`, `image-viewer` and `token-issue`, which are client
 components; they set class names `okf-*`, take every word from a set of
 labels `t`, and get their look from the shared style sheet `styles.css`,
 which needs Tailwind CSS 4.
@@ -44,12 +44,15 @@ which needs Tailwind CSS 4.
 | `graph-view` | the graph of a bundle: count, drawing, legend, list, or a notice | `GraphView` |
 | `local-graph` | the panel of the local graph of a page, loaded from a route of the application, one or two steps (client) | `LocalGraph` |
 | `image-viewer` | the dialog that shows an image of a page body large; once per layout (client) | `ImageViewer`, `VIEWER_IMAGES` |
+| `accounts` | signing in, the menu of the account, the own account, the form to create an account, the table of accounts, the list of tokens, the notices; every form takes a server action | `SignInForm`, `AccountMenu`, `OwnAccount`, `NewAccountForm`, `AccountTable`, `TokenList`, `AccountNotice`, `noticeText()`, `FormAction`, `AccountActions` |
+| `token-issue` | the form that issues an access token and shows it once (client, `useActionState`) | `TokenIssueForm`, `IssueAction`, `IssueState` |
+| `comments` | the comments of a page: the list as plain text, writing, changing, removing, or the way to sign in | `CommentsPanel`, `CommentActions`, `commentNoticeText()` |
 | `styles.css` | the shared style sheet for Tailwind CSS 4: `@source`, the tokens `okf`, the rules of the classes `okf-*` | (a CSS file) |
 | `markers` | the compact markers of a list entry (tier, deprecated, stale, malformed) and the same as words | `CompactMarkers`, `outlineSuffix()` |
 | `time` | an instant in UTC in the language of the UI, the raw value as tooltip | `Instant`, `formatInstant()` |
 | `icons` | the line icons of actors, tiers and lifecycle | `PersonIcon`, `GroupIcon`, `GearIcon`, `ToolIcon`, `ReviewedIcon`, `ConfirmedIcon`, `UnverifiedIcon`, `ClockIcon`, `ArchiveIcon`, `DraftIcon` |
 | `fill` | placeholders of a label filled with React nodes | `fill()` |
-| `labels-en`, `labels-de` | the labels: sections `reading`, `trust`, `markers`, `contract`, `findings`, `sources`, `search`, `graph`, `tags` | `okfEn`, `okfDe`, `OkfLabels` |
+| `labels-en`, `labels-de` | the labels: sections `reading`, `trust`, `markers`, `contract`, `findings`, `sources`, `search`, `graph`, `tags`, `accounts`, `comments` | `okfEn`, `okfDe`, `OkfLabels` |
 | `i18n` | the languages the labels know, the tags for `Intl`, `format()` | `LOCALES`, `Locale`, `INTL_LOCALE`, `toLocale()`, `format()` |
 | `media-view` | the shape of a file the renderer embeds or links | `MediaView` |
 
@@ -140,7 +143,9 @@ table of contents), `components` (findings, sources, navigation, "Linked
 from" and the parts of a search page), `graph` (the sizes of the
 drawing, legend, list, the notices, the closed panel of the local graph,
 the empty image viewer), `tags` (the tag cloud with its steps and counts,
-the pages of a tag) and `labels`. `tests/styles.test.ts` compiles the
+the pages of a tag), `accounts` (signing in, the menu by role, the notices,
+the table, the tokens, the comments as text with who may change them) and
+`labels`. `tests/styles.test.ts` compiles the
 style sheet. The drawing, the full screen, a click on a node and the image
 viewer need a browser; the browser tests of the
 [Bundle viewer](../apps/bundle-viewer.md) cover them.

@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T12:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T14:00:00Z" }
 ---
 
 # Running tests
@@ -40,6 +40,11 @@ resolves from the bundle root") refers to
 | `packages/okf-react/test/components.test.tsx` | findings, the list of sources, breadcrumb, neighbours and table of contents, "Linked from", count, bundle filter, facets, hits and paging of a search page |
 | `packages/okf-react/test/graph.test.tsx` | the sizes of the drawing, legend and list from the graph of a bundle, the notices, the closed panel of the local graph, the empty image viewer |
 | `packages/okf-react/test/tags.test.tsx` | the tag cloud with links, steps and counts in both languages, no tag, the pages of a tag |
+| `packages/okf-react/test/accounts.test.tsx` | signing in, the menu by role, the notices, the table of accounts, the list of tokens and the form to issue one, the comments as text with who may change and remove them |
+| `packages/okf-accounts/test/accounts.test.ts` | roles, passwords, the first admin, creating and changing accounts with their guards, sessions, blocking, access tokens |
+| `packages/okf-comments/test/comments.test.ts` | who reads, writes, changes and removes comments; plain text, limits, a removed author |
+| `packages/okf-mcp/test/mcp.test.ts` | 401 without a token; tools, search, reading and a resource in the protocol 2026-07-28; the skills; clients of the 2025 era (SDK 2 and SDK 1) |
+| `packages/okf-next/test/paths.test.ts` | the addresses of accounts: where to return, the sign-in page, notices |
 | `packages/okf-react/test/labels.test.ts` | the labels in both languages: keys, placeholders, every finding code |
 | `apps/bundle-viewer/test/app.test.ts` | the [Bundle viewer](../apps/bundle-viewer.md): configuration, addresses, language, a directory and a zip file read with its addresses, a new build after a change, a missing bundle, no configuration |
 | `apps/bundle-library/test/app.test.ts` | the [Bundle library](../apps/bundle-library.md): configuration, the library file, folders and their tree, addresses, the type of an image, reading several sources, a new index only when a source changed, a missing library file, the library file of `examples/` |
@@ -58,6 +63,9 @@ resolves from the bundle root") refers to
 (`e2e/library/library.json`). `npm run test:e2e` builds each application,
 starts it (ports 3381 and 3383) with a fresh `.data-e2e`, and runs
 Chromium on a desktop and a phone, with axe (WCAG 2.1 AA) on every page.
+In both, `e2e/accounts.spec.ts` signs in as the first admin of
+`playwright.config.ts`, creates a user who comments, and gives an agent a
+token with which a client of the SDK reads over MCP.
 They cover what Vitest cannot: the drawing of the graph, the local graph,
 full screen, the image viewer, folders and tiles, the language switch. The
 workflow "Check" runs them after `npm run check`.

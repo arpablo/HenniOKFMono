@@ -33,6 +33,11 @@ export function readConfig(env: Record<string, string | undefined> = process.env
   return {
     bundle,
     kind: /\.zip$/i.test(bundle) ? "zip" : "directory",
-    data: path.resolve(/*turbopackIgnore: true*/ env.OKF_DATA?.trim() || ".data"),
+    data: dataDirectory(env),
   };
+}
+
+/** The data directory (`OKF_DATA`), also without a bundle: the accounts live there too. */
+export function dataDirectory(env: Record<string, string | undefined> = process.env): string {
+  return path.resolve(/*turbopackIgnore: true*/ env.OKF_DATA?.trim() || ".data");
 }
