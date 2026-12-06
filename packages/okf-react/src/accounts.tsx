@@ -280,6 +280,7 @@ export function AccountMenu({
   stylesHref,
   statusHref,
   adminLinks = [],
+  favorites,
   t,
 }: {
   who: Pick<SignedIn, "name" | "role"> | null;
@@ -292,6 +293,8 @@ export function AccountMenu({
   statusHref?: string;
   /** Further pages of the admin that the application brings, such as its settings. */
   adminLinks?: ReadonlyArray<{ href: string; label: string }>;
+  /** The own favorites, for a user and the admin; omitted, no entry. */
+  favorites?: { href: string; label: string };
 } & T) {
   const A = t.accounts;
   if (!who) {
@@ -313,6 +316,11 @@ export function AccountMenu({
         <a href={accountHref} className="okf-account-menu__link">
           {A.account.title}
         </a>
+        {favorites && (who.role === "user" || who.role === "admin") && (
+          <a href={favorites.href} className="okf-account-menu__link">
+            {favorites.label}
+          </a>
+        )}
         {who.role === "admin" && (
           <a href={usersHref} className="okf-account-menu__link">
             {A.users.title}

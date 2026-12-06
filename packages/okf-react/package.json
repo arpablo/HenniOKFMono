@@ -44,7 +44,8 @@
     "./time": "./src/time.tsx",
     "./trust": "./src/trust.tsx",
     "./source-manager": "./src/source-manager.tsx",
-    "./folder-manager": "./src/folder-manager.tsx"
+    "./folder-manager": "./src/folder-manager.tsx",
+    "./ratings": "./src/ratings.tsx"
   },
   "dependencies": {
     "@better-auth/passkey": "1.7.26",

@@ -28,6 +28,8 @@ export type Permission =
   | "users"
   /** Read and write comments; change and remove the own ones. */
   | "comment"
+  /** Rate pages with stars and see the own favorites. */
+  | "rate"
   /** Remove the comments of every account. */
   | "moderate"
   /** Use the MCP server, only with an API key. */
@@ -45,11 +47,12 @@ export type Permission =
 const GUEST: readonly Permission[] = ["read"];
 
 const PERMISSIONS: Record<Role, readonly Permission[]> = {
-  user: [...GUEST, "account", "comment"],
+  user: [...GUEST, "account", "comment", "rate"],
   admin: [
     ...GUEST,
     "account",
     "comment",
+    "rate",
     "moderate",
     "users",
     "styles",

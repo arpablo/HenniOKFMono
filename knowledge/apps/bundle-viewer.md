@@ -3,7 +3,7 @@ type: Application
 title: Bundle viewer
 description: The web application @okfmono/bundle-viewer, which shows exactly one OKF bundle from a configured directory or zip file - its configuration, routes, how it keeps the index current, its languages, and its tests.
 tags: [app, nextjs, viewer, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T18:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T22:00:00Z" }
 ---
 
 # What it is for
@@ -87,6 +87,7 @@ index was built, and the last failure with its time.
 | `/sign-in?next=…` | signing in with username and password or a passkey; `next` is a path of the application to return to. While there is no account, the form for the first admin with the setup token |
 | `/account` | the own account: password, passkeys, signing out; for every signed-in role |
 | `/users` | the user management: create accounts, set role and password, ban, delete, and the API keys of agents (shown once); for an admin, the start page for others |
+| `/favorites` | the own favorites: the pages a user or the admin rated, from the stars of a slider on (four by default, `min` in the address); a page no longer there is named without a link; a guest is sent to sign in |
 | `/status` | the state of the instance for an admin: the last read with its duration and result, the button "Read now", the sources, the findings, the configuration (`OKF_BUNDLE`, the data directory, the accounts, whether the setup token and the instance token are set, the main address, where the secret comes from, the sign-in limit, the style variant) and the version with `OKF_COMMIT` and `OKF_BUILT_AT` |
 | `/sync` | POST: reads the bundle anew and builds the index anew; with `OKF_SYNC_TOKEN` as bearer token or the session of an admin from the own address; 400 for a token in the address, 401 without either, 403 for another address or role, 500 when reading fails |
 | `/settings/styles` | the choice of the style variant for everyone, with the way to the editor; for an admin, the start page for others |
@@ -104,7 +105,7 @@ The addresses of pages, media and the local graph are made in
 `src/lib/addresses.ts` and given to `configureIndex()`, so every link the
 packages build leads into these routes.
 
-# Accounts and comments
+# Accounts, comments and ratings
 
 The application has the accounts, comments and MCP endpoint of
 [@okfmono/okf-next](../packages/okf-next.md), as
@@ -114,6 +115,11 @@ menu of the account; below every reading page stand its comments, for a
 signed-in user or admin, or the way to sign in. `src/lib/instance.ts`
 sets up the accounts with the data directory; `src/app/account-actions.ts`
 holds the server actions that call those of the package.
+Above the comments stand the stars of the page: everyone sees the
+average and the count, a user or the admin sets one to five stars, a
+guest gets the way to sign in. `ratePage()` in `account-actions.ts`
+takes the title from the index and calls `rateAction()` of the package;
+the menu of the account links `/favorites` for a user and the admin.
 
 # Style variants
 
@@ -197,6 +203,12 @@ sheet of `@okfmono/okf-react` and the fonts and variants of
   instance token, the key of the agent read with
   clients of the protocol 2026-07-28 and of the SDK 1, and 401 without a
   key or with a session, 405 for GET.
+  `e2e/ratings.spec.ts`: a guest who sees the stars but no choice and is
+  sent to sign in for `/favorites`; a user who rates with a click and the
+  arrow keys, keeps the stars after reloading, and finds the page in
+  `/favorites` through the menu, with the slider that keeps `min` in the
+  address, with axe; an admin whose stars count into the average and who
+  removes them again.
   `e2e/styles.spec.ts` runs in the project "styles" after all others,
   because a choice changes every page: the script for a guest, 401 and
   403 for a guest and a user, the admin who chooses Standard and Elegant

@@ -460,4 +460,22 @@ AT to BG were withdrawn by decision 17.
 - **CS. A new permission `folders`**, for the admin, guards the pages and
   actions; the menu of the account links them beside the sources.
 
-The next determination gets the letter CT.
+- **CT. Ratings are kept per page** in `@okfmono/okf-comments`
+  (`ratings.ts`), keyed by account, bundle and route like the comments,
+  in a table `rating` of the database of the accounts; the earlier
+  application rated the information object of its knowledge base bundle,
+  which does not exist here.
+- **CU. The stars are set through a server action** of the application,
+  bound to the page, instead of the routes `/api/ratings` of the earlier
+  application; the action answers the new state or null.
+- **CV. The average and the count of a page are open to everyone,** a
+  guest included; only a user and the admin set stars, through a new
+  permission `rate`. An agent does not rate.
+- **CW. A rating keeps the title of its page** from the moment of rating,
+  so that `/favorites` can still name a page that left the index; such a
+  page is marked "no longer there" and has no link.
+- **CX. `/favorites` lists only the own ratings,** from four stars on by
+  default, with a slider from one to five that keeps `min` in the
+  address; there is no view of the ratings of all accounts.
+
+The next determination gets the letter CY.

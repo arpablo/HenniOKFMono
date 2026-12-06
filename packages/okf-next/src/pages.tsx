@@ -3,6 +3,13 @@ import { redirect } from "next/navigation";
 import { countAccounts, listAccounts, mainOrigin } from "@okfmono/okf-accounts/users";
 import { commentsOn } from "@okfmono/okf-comments/comments";
 import {
+  type Rating,
+  mayRate,
+  minFromAddress,
+  ownRatings,
+  pageRating,
+} from "@okfmono/okf-comments/ratings";
+import {
   AccountManager,
   AccountMenu,
   type FirstAdminAction,
@@ -13,13 +20,21 @@ import {
 } from "@okfmono/okf-react/accounts";
 import { type CommentActions, CommentsPanel } from "@okfmono/okf-react/comments";
 import { type Locale, format } from "@okfmono/okf-react/i18n";
+import { FavoriteList, type RateAction, RatingLine } from "@okfmono/okf-react/ratings";
 import type { OkfLabels } from "@okfmono/okf-react/labels-en";
 import { StyleChoice } from "@okfmono/okf-react/style-choice";
 import { StyleCustomize } from "@okfmono/okf-react/style-customize";
 import { appliedStyle, customStyles } from "@okfmono/okf-styles/store";
 import type { ShellTexts } from "@okfmono/okf-styles/style";
 import { ENV, setupToken } from "./instance";
-import { ACCOUNT_PATHS, STATUS_PATH, STYLE_PATHS, safeReturn, signInPath } from "./paths";
+import {
+  ACCOUNT_PATHS,
+  FAVORITES_PATH,
+  STATUS_PATH,
+  STYLE_PATHS,
+  safeReturn,
+  signInPath,
+} from "./paths";
 import { currentVisitor, pageRequires } from "./session";
 
 /**
@@ -133,7 +148,7 @@ export async function HeaderAccountMenu({
   here?: string;
   /** Further pages of the admin that the application brings. */
   adminLinks?: ReadonlyArray<{ href: string; label: string }>;
-  t: Labels;
+  t: Pick<OkfLabels, "accounts" | "ratings">;
 }) {
   const who = await currentVisitor();
   return (
@@ -145,8 +160,78 @@ export async function HeaderAccountMenu({
       stylesHref={STYLE_PATHS.choice}
       statusHref={STATUS_PATH}
       adminLinks={adminLinks}
+      favorites={{ href: FAVORITES_PATH, label: t.ratings.favorites }}
       t={t}
     />
+  );
+}
+
+/**
+ * The stars at the end of a reading page. Everyone sees the average; a user
+ * or the admin sets the own stars through `action`, a server action of the
+ * application bound to the page; a guest gets the way to sign in.
+ */
+export async function PageRating({
+  bundle,
+  route,
+  back,
+  action,
+  locale,
+  t,
+}: {
+  bundle: string;
+  route: string;
+  /** The address of the reading page. */
+  back: string;
+  action: RateAction;
+  locale: Locale;
+  t: OkfLabels;
+}) {
+  const current = await currentVisitor();
+  const may = mayRate(current);
+  return (
+    <RatingLine
+      initial={await pageRating(current, bundle, route)}
+      action={may ? action : undefined}
+      signInHref={current ? undefined : signInPath(back)}
+      locale={locale}
+      t={t}
+    />
+  );
+}
+
+/**
+ * The own favorites, for a user and the admin: every own rating, chosen in
+ * the browser from `min` stars on (four by default). `place` tells for a
+ * rating where its page lies now, null when it left the index, and, in an
+ * application with several bundles, which bundle it belongs to.
+ */
+export async function FavoritesPage({
+  searchParams,
+  place,
+  locale,
+  t,
+}: {
+  searchParams: Query;
+  place: (r: Rating) => { href: string | null; context?: string };
+  locale: Locale;
+  t: OkfLabels;
+}) {
+  const current = await pageRequires("rate", FAVORITES_PATH);
+  const min = minFromAddress(param(await searchParams, "min"));
+  const favorites = (await ownRatings(current)).map((r) => ({
+    key: `${r.bundle}\n${r.route}`,
+    title: r.title,
+    stars: r.stars,
+    at: r.at,
+    ...place(r),
+  }));
+  return (
+    <main className={frame}>
+      <h1 className="okf-title">{t.ratings.favorites}</h1>
+      <p className="okf-muted">{t.ratings.intro}</p>
+      <FavoriteList favorites={favorites} min={min} locale={locale} t={t} />
+    </main>
   );
 }
 

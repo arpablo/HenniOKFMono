@@ -19,6 +19,7 @@ import {
   editComment,
   removeComment,
 } from "@okfmono/okf-comments/comments";
+import { type PageRating, RatingError, rate } from "@okfmono/okf-comments/ratings";
 import type { AccountState, FirstAdminState } from "@okfmono/okf-react/accounts";
 import type { ReadState } from "@okfmono/okf-react/status";
 import { format } from "@okfmono/okf-react/i18n";
@@ -216,6 +217,28 @@ export async function editCommentAction(form: FormData): Promise<never> {
 export async function removeCommentAction(form: FormData): Promise<never> {
   const actor = await currentVisitor();
   back(form, await attempt(() => removeComment(actor, field(form, "id"))));
+}
+
+/**
+ * Sets the own stars on a page, or removes them with null. `title` gives
+ * the title of the page from the index, null when there is no such page.
+ * Answers the new state, or null when it is refused.
+ */
+export async function rateAction(
+  page: { bundle: string; route: string },
+  stars: unknown,
+  title: (bundle: string, route: string) => string | null,
+): Promise<PageRating | null> {
+  if (typeof page.bundle !== "string" || typeof page.route !== "string") return null;
+  if (stars !== null && typeof stars !== "number") return null;
+  const found = title(page.bundle, page.route);
+  if (found === null) return null;
+  try {
+    return await rate(await currentVisitor(), { ...page, title: found }, stars);
+  } catch (error) {
+    if (error instanceof RatingError) return null;
+    throw error;
+  }
 }
 
 /**

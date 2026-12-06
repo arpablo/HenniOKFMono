@@ -14,6 +14,9 @@ export const ACCOUNT_PATHS = {
 /** The status page of the instance, for the admin. */
 export const STATUS_PATH = "/status";
 
+/** The own favorites: the pages an account rated, from four stars on. */
+export const FAVORITES_PATH = "/favorites";
+
 /** The addresses of the style variants: the choice, the editor, the routes. */
 export const STYLE_PATHS = {
   choice: "/settings/styles",

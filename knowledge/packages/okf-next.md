@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-next"
 description: The accounts, comments, style variants and MCP endpoint of an OKF application in Next.js - the configuration from the environment, the first admin with a setup token, the server actions, the routes of the accounts library and of MCP, and the pages of accounts as server components.
 tags: [package, nextjs, accounts, comments, mcp]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T18:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T22:00:00Z" }
 ---
 
 # What it is for
@@ -18,10 +18,10 @@ routes and actions; both [apps](../apps/index.md) do so.
 
 | Module | What | Main exports |
 | --- | --- | --- |
-| `paths` | the addresses of accounts, of the style variants and of the status, and the check of an address to return to | `ACCOUNT_PATHS`, `STYLE_PATHS`, `STATUS_PATH`, `signInPath()`, `safeReturn()`, `withNotice()` |
+| `paths` | the addresses of accounts, of the style variants, of the status and of the favorites, and the check of an address to return to | `ACCOUNT_PATHS`, `STYLE_PATHS`, `STATUS_PATH`, `FAVORITES_PATH`, `signInPath()`, `safeReturn()`, `withNotice()` |
 | `instance` | the accounts in `users/` and the style variants in `styles/` of the data directory, configured from the environment, once per process | `setUpInstance()`, `configureInstance()`, `InstanceOptions`, `ENV`, `mainUrl()`, `setupToken()`, `syncToken()`, `resetInstanceSetup()`, `USERS_DIRECTORY`, `STYLES_DIRECTORY` |
 | `session` | who calls a page, and the gate of a page | `currentVisitor()`, `pageRequires()` |
-| `actions` | the work behind the forms: the first admin and the user management answer in the shape of `useActionState` with a message in the language of the page; the comments redirect back | `firstAdminAction`, `createAccountAction`, `setRoleAction`, `setPasswordAction`, `banAction`, `removeAccountAction`, `createApiKeyAction`, `revokeApiKeyAction`, `readNowAction`, `addCommentAction`, `editCommentAction`, `removeCommentAction` |
+| `actions` | the work behind the forms: the first admin and the user management answer in the shape of `useActionState` with a message in the language of the page; the comments redirect back; the stars answer the new state of the page or null | `firstAdminAction`, `createAccountAction`, `setRoleAction`, `setPasswordAction`, `banAction`, `removeAccountAction`, `createApiKeyAction`, `revokeApiKeyAction`, `readNowAction`, `rateAction`, `addCommentAction`, `editCommentAction`, `removeCommentAction` |
 | `auth-route` | `GET` and `POST` of `app/api/auth/[...all]/route.ts`: signing in and out, session, password, passkeys, served by the library | `authRoute()` |
 | `mcp-route` | `GET`, `POST` and `DELETE` of `app/mcp/route.ts`, which accept the API keys of agents | `mcpRoute()`, `McpRouteOptions` |
 | `sync-route` | `POST /sync`: reads anew through a function of the application, for a script with the instance token or the session of an account with the permission `status` | `syncRoute()`, `SyncRouteOptions`, `SyncRun` |
@@ -30,7 +30,7 @@ routes and actions; both [apps](../apps/index.md) do so.
 | `contract-route` | `GET` of `/llms.txt`, `/agents.md` and `/openapi.json` from the name, summary, intro, pages and routes of the application | `contractRoutes()`, `llmsTxt()`, `ContractOptions` |
 | `version` | the commit and the time of the build from `OKF_COMMIT` and `OKF_BUILT_AT` | `buildInfo()`, `BUILD_ENV`, `BuildInfo` |
 | `status` | the rows of the page `/status` as server components: the configuration of the instance without any value of a secret (whether the setup token and the instance token are set), and the version | `instanceRows()`, `buildRows()` |
-| `pages` | the pages as server components, and the menu and the comments of a page | `SignInPage`, `AccountPage`, `UsersPage`, `StylesPage`, `CustomizeStylePage`, `HeaderAccountMenu` (with further links of the admin as `adminLinks`), `PageComments`, `accountsMetadata()`, `param()` |
+| `pages` | the pages as server components, and the menu, the stars and the comments of a page, and the favorites | `SignInPage`, `AccountPage`, `UsersPage`, `StylesPage`, `CustomizeStylePage`, `HeaderAccountMenu` (with further links of the admin as `adminLinks`, and the favorites for a user and the admin), `PageRating`, `PageComments`, `FavoritesPage`, `accountsMetadata()`, `param()` |
 
 # The environment
 
@@ -61,8 +61,9 @@ An application adds the packages to `transpilePackages` and:
    `/api/styles` and `/api/styles/[id]` with the routes of `styles-route`;
 5. `/llms.txt`, `/agents.md` and `/openapi.json` with `contractRoutes()`,
    and a list of its routes that adds its own to `sharedRoutes()`;
-6. `HeaderAccountMenu` in its layout and `PageComments` below a reading
-   page; in the head of the layout the script `/style.js`, and the texts
+6. `HeaderAccountMenu` in its layout, and `PageRating` with a server
+   action that calls `rateAction()` and `PageComments` below a reading
+   page; `/favorites` with `FavoritesPage`; in the head of the layout the script `/style.js`, and the texts
    of `appliedShellTexts()` of [@okfmono/okf-styles](okf-styles.md) in
    the places marked `data-shell`;
 7. `/status` with the rows of `status`, `ReadNowButton` of

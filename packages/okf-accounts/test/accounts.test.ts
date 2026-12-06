@@ -49,6 +49,7 @@ describe("permissions", () => {
       account: ["user", "admin", "agent"],
       users: ["admin"],
       comment: ["user", "admin"],
+      rate: ["user", "admin"],
       moderate: ["admin"],
       mcp: ["agent"],
       styles: ["admin"],

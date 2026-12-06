@@ -3,7 +3,7 @@ type: Application
 title: Bundle library
 description: The web application @okfmono/bundle-library, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T22:00:00Z" }
 ---
 
 # What it is for
@@ -205,6 +205,7 @@ index was built, and the last failure with its time.
 | `/sign-in?next=…` | signing in with username and password or a passkey; `next` is a path of the application to return to. While there is no account, the form for the first admin with the setup token |
 | `/account` | the own account: password, passkeys, signing out; for every signed-in role |
 | `/users` | the user management: create accounts, set role and password, ban, delete, and the API keys of agents (shown once); for an admin, the start page for others |
+| `/favorites` | the own favorites across the bundles, each with its bundle: the pages a user or the admin rated, from the stars of a slider on (four by default, `min` in the address); a page no longer there is named without a link; a guest is sent to sign in |
 | `/status` | the state of the instance for an admin: the last read with its duration and result, the button "Read now", the sources, the findings, the configuration (`library.json`, the library file of `OKF_LIBRARY` it was seeded from, the data directory, the accounts, whether the setup token and the instance token are set, the main address, where the secret comes from, the sign-in limit, the style variant) and the version with `OKF_COMMIT` and `OKF_BUILT_AT` |
 | `/settings/sources` | the sources of the library: Git sources to create, change and delete, a directory or zip file to delete; for an admin, the start page for others |
 | `/settings/folders`, `/settings/folders/<id>` | the folders of the library and one folder to edit: name, place, cover image, bundles, deleting; for an admin, the start page for others |
@@ -220,7 +221,7 @@ index was built, and the last failure with its time.
 | `/agents.md` | the instructions for agents: connecting Claude Code, Codex or another harness to `/mcp` with an API key, the tools, the rules; open |
 | `/openapi.json` | every route with its inputs as OpenAPI 3.1, made at the request; open |
 
-# Accounts and comments
+# Accounts, comments and ratings
 
 The application has the accounts, comments and MCP endpoint of
 [@okfmono/okf-next](../packages/okf-next.md), as
@@ -230,6 +231,11 @@ menu of the account; below every reading page of a bundle stand its comments, fo
 signed-in user or admin, or the way to sign in. `src/lib/instance.ts`
 sets up the accounts with the data directory; `src/app/account-actions.ts`
 holds the server actions that call those of the package.
+Above the comments stand the stars of the page: everyone sees the
+average and the count, a user or the admin sets one to five stars, a
+guest gets the way to sign in. `ratePage()` in `account-actions.ts`
+takes the title from the index and calls `rateAction()` of the package;
+the menu of the account links `/favorites` for a user and the admin.
 
 # Style variants
 
@@ -300,6 +306,12 @@ apps/bundle-library/
   the last admin who cannot be demoted, the key of the agent read with
   clients of the protocol 2026-07-28 and of the SDK 1, and 401 without a
   key or with a session, 405 for GET.
+  `e2e/ratings.spec.ts`: a guest who sees the stars but no choice and is
+  sent to sign in for `/favorites`; a user who rates with a click and the
+  arrow keys, keeps the stars after reloading, and finds the page in
+  `/favorites` through the menu, with the slider that keeps `min` in the
+  address, with axe; an admin whose stars count into the average and who
+  removes them again.
   `e2e/styles.spec.ts` runs in the project "styles" after all others,
   because a choice changes every page: the script for a guest, 401 and
   403 for a guest and a user, the admin who chooses Standard and Elegant

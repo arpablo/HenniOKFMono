@@ -205,6 +205,18 @@ Update after every step.
 - **`@okfmono/okf-react`:** `folder-manager`; **`@okfmono/okf-accounts`:**
   the permission `folders`.
 
+## 2026-12-07: ratings
+
+- **`@okfmono/okf-comments`:** `ratings`, one to five stars per account
+  and page in the table `rating`, the average open to everyone
+  (determinations CT to CX).
+- **`@okfmono/okf-react`:** `ratings` with `RatingLine` and
+  `FavoriteList`; `AccountMenu` links the favorites.
+- **`@okfmono/okf-next`:** `PageRating`, `FavoritesPage`, `rateAction()`,
+  `FAVORITES_PATH`; **`@okfmono/okf-accounts`:** the permission `rate`.
+- **Both applications:** the stars above the comments of every reading
+  page through the server action `ratePage()`, and `/favorites`.
+
 ## Open
 
 - The bundle viewer and the bundle library are tested with small bundles
@@ -212,8 +224,6 @@ Update after every step.
   with a Git source in the browser.
 - Running the applications as container images, and their operation
   behind a proxy, are not described.
-- The library has no administration page: folders and sources change in
-  the library file.
 - A dark variant of the tokens.
 - Publishing the packages to a registry.
 - Search: stemming.
@@ -221,7 +231,8 @@ Update after every step.
   through another provider, no reset of a forgotten password; the
   transport HTTP+SSE of MCP is not served; MCP is tested with the clients of the SDK, not with Claude
   Code or another agent; agents see every bundle of the index.
-- A page that lists all comments.
+- A page that lists all comments; a view of the ratings of all accounts;
+  removing a rating whose page left the index.
 - Style variants: the editor is tested in the browser only on a desktop;
   a dark variant and the colours of warnings are not there.
 - Sources: fetching from GitHub and Gitea over the network and with a

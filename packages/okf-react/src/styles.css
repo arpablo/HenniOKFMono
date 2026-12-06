@@ -1499,6 +1499,73 @@
   .okf-account-menu__link:hover {
     color: var(--color-okf-accent);
   }
+  .okf-rating {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 3rem;
+    border-top: 1px solid var(--color-okf-line);
+    padding-top: 1.5rem;
+  }
+  .okf-rating__title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-okf-ink);
+  }
+  .okf-rating__line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+  .okf-rating__stars {
+    display: inline-flex;
+  }
+  .okf-rating__star {
+    padding: 0.25rem;
+    color: var(--color-okf-muted);
+  }
+  .okf-rating__star[data-on="true"],
+  .okf-rating__star:hover {
+    color: var(--color-okf-accent);
+  }
+  .okf-star-row {
+    display: inline-flex;
+    color: var(--color-okf-accent);
+  }
+  .okf-star-row[data-small="true"] svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .okf-favorites__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    border-block: 1px solid var(--color-okf-line);
+    padding-block: 1rem;
+  }
+  .okf-favorites__from {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .okf-favorites__list > li + li {
+    border-top: 1px solid var(--color-okf-line);
+  }
+  .okf-favorites__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-block: 1.25rem;
+  }
+  .okf-favorites__stars {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
   .okf-comments {
     margin-top: 3rem;
     border-top: 1px solid var(--color-okf-line);

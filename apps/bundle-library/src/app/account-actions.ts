@@ -1,9 +1,12 @@
 "use server";
 
+import { pageByRoute } from "@okfmono/okf-index/read";
+import type { PageRating } from "@okfmono/okf-comments/ratings";
 import type { AccountState, FirstAdminState } from "@okfmono/okf-react/accounts";
 import type { ReadState } from "@okfmono/okf-react/status";
 import * as work from "@okfmono/okf-next/actions";
 import { getTexts } from "../i18n/server";
+import { bundleOf, loadLibrary } from "../lib/load";
 import { ensureInstance } from "../lib/instance";
 import { readNow } from "../lib/library";
 
@@ -49,6 +52,19 @@ export async function editComment(form: FormData) {
 export async function removeComment(form: FormData) {
   await ensureInstance();
   await work.removeCommentAction(form);
+}
+
+/** Sets or removes the own stars on a page; answers the new state, or null. */
+export async function ratePage(
+  bundle: string,
+  route: string,
+  stars: number | null,
+): Promise<PageRating | null> {
+  await ensureInstance();
+  const loaded = await loadLibrary();
+  return work.rateAction({ bundle, route }, stars, (b, r) =>
+    bundleOf(loaded, b) ? (pageByRoute(b, r)?.title ?? null) : null,
+  );
 }
 
 /** "Read now" on the status page. */
