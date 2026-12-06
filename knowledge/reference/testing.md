@@ -1,0 +1,54 @@
+---
+type: Reference
+title: Tests
+description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
+tags: [tests, vitest, fixtures]
+generated: { by: claude-code/2.1.337, at: "2026-12-06T06:00:00Z" }
+---
+
+# Running tests
+
+```bash
+npm run test                              # every test
+npx vitest run packages/okf               # one package
+npx vitest run packages/okf/test/okf-resolve.test.ts   # one file
+npx vitest run -t "rule 12"               # by name
+```
+
+Vitest runs in Node. A test that names a rule ("rule 49: a leading /
+resolves from the bundle root") refers to
+[OKF v0.3 consumer rules](consumer-rules.md).
+
+# The test files
+
+| File | Covers |
+| --- | --- |
+| `packages/okf/test/okf-syntax.test.ts` | front matter, timestamps, actors (rules 11 to 16, 29, 30, 62, 63) |
+| `packages/okf/test/okf-resolve.test.ts` | the resolver (rules 9, 48 to 54, 57 to 59) |
+| `packages/okf/test/okf-metadata.test.ts` | the metadata model |
+| `packages/okf/test/okf-bundle.test.ts` | reading a bundle, kinds, titles, addresses, edges, the outline, warning blocks |
+| `packages/okf/test/okf-examples.test.ts` | the fixtures; the upstream example bundles when `OKF_TEST_BUNDLES` names their directory |
+| `packages/okf/test/findings.test.ts` | codes, severities, conformance |
+| `packages/okf-index/test/okf-trust.test.ts` | tiers, staleness, replacements, the worked example of the standard with a fixed clock |
+| `packages/okf-index/test/search.test.ts` | query, weights, diacritics, facets, staleness at query time, "Current only", paging, suggestions, no index |
+| `packages/okf-knowledge-base/test/knowledge-base-import.test.ts` | the import: identity, origin, map, introduction, joining, name collision, importing again, findings, license, the original unchanged |
+| `packages/okf-knowledge-base/test/knowledge-base-maps.test.ts` | maps read from the index, the map of a page, the table of contents under a map, one search hit per information object |
+| `packages/okf-react/test/reading.test.tsx` | the renderer, the contract card, badges, banners and panels, the table of contents |
+| `packages/okf-react/test/labels.test.ts` | the labels in both languages: keys, placeholders, every finding code |
+| `tests/pipeline.test.tsx` | the way of [Using the packages](../guide/using-the-packages.md) |
+| `tests/knowledge.test.ts` | this bundle: OKF 0.3, conformant, no finding, every page listed in its `index.md`, complete front matter |
+
+# Helpers and fixtures
+
+`test-support/helpers.ts`: `tempDir()` and `cleanUp()` for temporary
+directories, `writeFiles()` and `makeBundle()` for small bundles,
+`setIndex(dir, roots)` to configure the index on a temporary file,
+`FIXTURES` (the directory of the example bundles), `CASE_SENSITIVE`
+(whether the file system tells `a.md` from `A.md`) and
+`upstreamBundles()`. The fixtures are described in
+[Repository layout](../structure/repository-layout.md).
+
+Six tests are skipped unless `OKF_TEST_BUNDLES` names a directory with the
+example bundles `okf-acme-retail`, `okf-ga4`, `okf-stackoverflow`,
+`okf-crypto-bitcoin` (from the OKF project), `getting-started` and
+`showcase`.

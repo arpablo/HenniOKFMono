@@ -1,0 +1,57 @@
+# Memory
+
+What was learned while building: pitfalls, causes of errors, reasons
+behind solutions, installed versions. Read when working at such a place or
+when an unexpected error occurs. New entries with date.
+
+## Versions (2026-12-06)
+
+| Area | Installed |
+| --- | --- |
+| Runtime | Node 22 (`.nvmrc`), npm 10 in the container, npm 11 for the lock file |
+| Language | TypeScript 5.9 |
+| Checking | Vitest 4.1, ESLint 9.39 with `typescript-eslint` 8 and `eslint-plugin-react-hooks` 7, Prettier 3 |
+| Libraries | `better-sqlite3` 13, `js-yaml` 4, `mdast-util-from-markdown` 2, `react-markdown` 10, `remark-gfm` 4, React 19, Next.js 16 (for `next/link`) |
+
+## npm
+
+- **npm 10 fails without a lock file** (2026-12-06) with "Cannot read
+  properties of null (reading 'edgesOut')" in `#loadPeerSet`. Vitest 4
+  alone in an empty project is enough to trigger it; it is not the
+  workspaces. `npx npm@11 install` builds the tree; afterwards `npm ci`
+  with npm 10 works. Add dependencies with
+  `npx npm@11 install <package> -w <workspace>`.
+- **A workspace dependency is written `"*"`**; npm links the package from
+  `packages/` into `node_modules/@okfmono/`.
+
+## TypeScript and exports
+
+- **`moduleResolution: bundler` honours `exports`.** A subpath that is not
+  in `exports` does not resolve, in TypeScript and in Vitest alike.
+- **One pattern, one extension.** `"./*": "./src/*.ts"` cannot also reach
+  `.tsx`; `@okfmono/okf-react` lists every module by name.
+
+## ESLint
+
+- **No plugin of Next.js** in the root configuration: comments
+  `eslint-disable-next-line @next/next/...` fail as "Definition for rule
+  ... was not found". They were removed from the components.
+- **`no-irregular-whitespace`** flags a literal byte order mark inside a
+  regular expression; write it as `﻿`.
+
+## The index
+
+- **Configuration and connection live on `globalThis`** (symbols
+  `okfmono.index.config` and `okfmono.index`), so every bundle of a
+  framework sees the same. Without a configuration `openIndex()` answers
+  null: the error of `indexConfig()` is caught like a missing file.
+- **Close before removing.** Windows keeps an open SQLite file; a test
+  calls `closeIndex()` before it removes its directory.
+
+## The knowledge bundle
+
+- **The reading core checks it.** A broken link is the info
+  `link-broken`, so `tests/knowledge.test.ts`, which expects no finding at
+  all, catches every broken link of `knowledge/`.
+- **Links to files of the repository** are written as code, not as links:
+  they leave the bundle and would be `path-outside`.

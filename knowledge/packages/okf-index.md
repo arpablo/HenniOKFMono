@@ -1,0 +1,58 @@
+---
+type: Package
+title: "@okfmono/okf-index"
+description: The SQLite index of read bundles; its configuration, its tables, reading it, the full-text search with facets and the views a reading page needs.
+tags: [package, index, sqlite, search, fts5]
+generated: { by: claude-code/2.1.337, at: "2026-12-06T06:00:00Z" }
+---
+
+# What it is for
+
+`@okfmono/okf-index` writes what `@okfmono/okf` read of many bundles into
+one SQLite file and answers the questions of an application from it: which
+bundles, which pages, the outline, the edges, the media, the findings, and
+the full-text search. Reading opens the file read-only; building writes a
+new file.
+
+# Modules
+
+| Module | What | Main exports |
+| --- | --- | --- |
+| `config` | what the index needs of the application: the file, where a bundle lies, the addresses | `configureIndex()`, `indexConfig()`, `clearIndexConfig()`, `pageHrefOf()`, `mediaHrefOf()`, `bundleHrefOf()`, `IndexConfig` |
+| `schema` | the tables and the FTS5 table `search`; the schema version | `SCHEMA`, `SCHEMA_VERSION`, `SEARCH_SEPARATOR` |
+| `build` | building the index from bundle locations; slugs that stay unique across sources | `buildIndex()`, `assignSlugs()`, `BundleLocation`, `Counts` |
+| `read` | the open connection and every query: bundles, pages, outline, sequence, trail, edges, media, findings, the source of a page | `openIndex()`, `closeIndex()`, `listBundles()`, `getBundle()`, `listPages()`, `getPage()`, `pageByRoute()`, `pageByFile()`, `readPageSource()`, `conceptFields()`, `outlineTree()`, `sequence()`, `trail()`, `edgesFrom()`, `edgesTo()`, `getMedia()`, `listMedia()`, `listFindings()`, `staleFindings()`, `bundleRoot()` |
+| `search` | the full-text search with facets of type, status, tier and staleness, "Current only", markers, suggestions, one hit per information object | `search()`, `suggestions()`, `readFilter()`, `markersOf()`, `replacementOf()`, `ftsQuery()`, `Hit`, `SearchFilter`, `SearchResult`, `Markers` |
+| `view` | what a reading page needs: the files a bundle knows for the resolver, addresses of pages and media, the start page, the table of contents | `bundleView()`, `pageHref()`, `mediaView()`, `bundleLinkHref()`, `startHref()`, `tableOfContents()`, `BundleView`, `TocSectionView` |
+
+# How it behaves
+
+- **Configure first.** Until `configureIndex()` was called the index
+  counts as absent; `indexConfig()` itself throws then. The configuration and the open
+  connection live on `globalThis`, so every bundle of a framework sees the
+  same.
+- **Swapping the file.** Every access checks whether the file under the
+  name is still the one that is open (by its inode); a new file is opened
+  anew. On Windows an open file cannot be replaced: call `closeIndex()`
+  before renaming.
+- **No index, no answer.** While the file is missing or has another
+  `SCHEMA_VERSION`, the queries answer `null` or an empty list, and
+  `search()` answers `null`.
+- **Slugs.** A bundle's slug comes from its directory name. When two
+  sources hold the same name, the first in source order keeps it, the
+  others get a suffix and the finding `bundle-duplicate`.
+- **Time.** Staleness and tier are computed at query time from the stored
+  instants and `now`; `search()` and `markersOf()` take `now`.
+- **Source of a page.** `readPageSource()` reads the file through
+  `bundleRoot()` of the configuration and says whether it changed since the
+  index was built.
+
+More in [The index and the search](../concepts/index-and-search.md).
+
+# Tests
+
+`packages/okf-index/test/`: `okf-trust` (tiers, staleness, replacements,
+the worked example with a fixed clock, on the index of the fixtures) and
+`search` (query, weights, diacritics, facets, "Current only", paging,
+suggestions, no index). `tests/pipeline.test.tsx` uses the configuration
+and the view.

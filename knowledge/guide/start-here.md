@@ -1,0 +1,59 @@
+---
+type: Guide
+title: Start here
+description: The repository in one page, the four packages in one line each, the rules that matter most, and how to read this bundle as a person or a language model.
+tags: [overview, onboarding, agents]
+generated: { by: claude-code/2.1.337, at: "2026-12-06T06:00:00Z" }
+---
+
+# What this repository is
+
+An npm workspace of TypeScript packages for applications that work with
+OKF bundles. It holds no application yet; `apps/` is the place for them.
+The packages are consumed as TypeScript source, without a build step: an
+application (Next.js, a script run with a TypeScript runner, Vitest)
+compiles them along with its own code.
+
+| Package | In one line |
+| --- | --- |
+| [`@okfmono/okf`](../packages/okf.md) | reads a bundle: front matter, timestamps, actors, the resolver, the metadata model, trust, warning blocks, the outline, findings |
+| [`@okfmono/okf-index`](../packages/okf-index.md) | builds a SQLite index from read bundles, reads it, searches it with facets of trust and lifecycle |
+| [`@okfmono/okf-knowledge-base`](../packages/okf-knowledge-base.md) | imports original bundles into one knowledge base bundle and reads it through its maps |
+| [`@okfmono/okf-react`](../packages/okf-react.md) | renders pages in React: Markdown, warning blocks, trust display, contract card, head line, with labels in English and German |
+
+# The rules that matter most
+
+- **Never change a bundle you read.** The reading core only reads; the
+  import writes only the knowledge base bundle it owns.
+- **Never reject a bundle.** Whatever does not follow OKF becomes a
+  finding; the bundle is still read and shown.
+- **One resolver.** Every link, image and path field goes through
+  `resolve()` of `@okfmono/okf/resolve`. No address is ever turned into
+  a file path.
+- **Trust is computed, never stored.** Tier, staleness and lifecycle depend
+  on the time; every function takes `now`.
+- **Packages depend downwards only**, see the
+  [Package graph](../structure/package-graph.md).
+- **English** in every file: code, comments, documentation, commit
+  messages. German only in `labels-de.ts`.
+
+# How to read this bundle
+
+The bundle follows OKF 0.3, so the same rules hold as for every bundle:
+
+- The root `index.md` names the sections; each folder has an `index.md`
+  that lists its pages with one line each. Read an `index.md` first, then
+  only the pages the task needs.
+- Every page starts with front matter: `type` says what kind of page it is
+  (`Guide`, `Reference`, `Package`, `Concept`), `description` says in one
+  sentence what it holds, `tags` help to find it. The description is meant
+  to decide whether to read the page.
+- Links are relative paths to other pages; a link to a file of the
+  repository is written as code, such as `packages/okf/src/resolve.ts`.
+- [Changes](../log.md) lists what changed, newest first.
+
+For a language model with little room: the root `index.md`, this page,
+the [Package graph](../structure/package-graph.md) and the page of the
+package to work on are enough to start. The repository's `AGENTS.md`
+holds the rules of the work; `context/` holds status, decisions and
+learnings.

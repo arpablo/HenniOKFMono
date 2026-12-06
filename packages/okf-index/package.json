@@ -1,0 +1,15 @@
+{
+  "name": "@okfmono/okf-index",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The SQLite index of OKF bundles and the full-text search with the facets of trust and lifecycle",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "@okfmono/okf": "*",
+    "better-sqlite3": "^13.0.3"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@okfmono/okf-knowledge-base",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The import of original OKF bundles into one knowledge base bundle, with identity, origin and maps",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "@okfmono/okf": "*",
+    "@okfmono/okf-index": "*",
+    "mdast-util-to-string": "^4.0.0"
+  }
+}

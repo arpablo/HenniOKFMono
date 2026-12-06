@@ -1,0 +1,11 @@
+package-lock.json
+node_modules/
+.next/
+dist/
+coverage/
+
+# Test fixtures stay as they were written.
+packages/*/test/fixtures/
+
+# Markdown stays formatted by hand: Prettier pads table cells to equal width.
+*.md

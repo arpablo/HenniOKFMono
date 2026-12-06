@@ -1,0 +1,68 @@
+---
+type: Package
+title: "@okfmono/okf"
+description: The reading core of OKF v0.3 in pure Node; what every module of packages/okf/src does, its main exports, and the guarantees it keeps.
+tags: [package, okf, reading, resolver, metadata, trust, findings]
+generated: { by: claude-code/2.1.337, at: "2026-12-06T06:00:00Z" }
+---
+
+# What it is for
+
+`@okfmono/okf` reads a bundle from the file system and turns it into data:
+pages with their kind and normalized front matter, media, the outline, the
+edges between concepts, links to other bundles, and findings. It never
+writes a file of a bundle and never throws for a faulty bundle. Everything
+except `bundle.ts` and `image-size.ts` is pure and runs in a browser too.
+
+# Modules
+
+| Module | What | Main exports |
+| --- | --- | --- |
+| `front-matter` | the strict split (the block exists only if the first line is exactly `---` and ends at the next such line) and the parse with YAML 1.2, core schema, with limits | `splitFrontMatter()`, `parseFrontMatter()`, `FRONT_MATTER_LIMITS` |
+| `timestamp` | RFC 3339 timestamps, quoted or YAML-native; a date alone is 00:00 UTC | `parseTimestamp()`, `rawText()`, `Timestamp` |
+| `actor` | the actor convention: `<producer>/<version>` or `<scheme>:<id>` (`human:`, `team:`, `process:`, others non-human) | `parseActor()`, `Actor` |
+| `resolve` | the one resolver for links, images, warning signs and path fields; schemes, root-relative and relative paths, outside the root, hidden paths, the fallback of 0.2 | `resolve()`, `decideLink()`, `toPathField()`, `parseBundleLink()`, `BundleFiles`, `LINK_SCHEMES`, `BUNDLE_SCHEME` |
+| `metadata` | the metadata model: the standard keys of a concept and of the root `index.md`, absent values, one item as a list, vocabularies, licenses as SPDX or path, versions | `normalizeConcept()`, `normalizeBundle()`, `ConceptMetadata`, `BundleMetadata`, `STATUS_VALUES`, `KNOWN_VERSIONS`, `isSpdx()` |
+| `trust` | computed at read time: the trust tier from current verification events, staleness from `stale_after`, lifecycle, attestability of an Attested Computation, following replacements | `computeTrust()`, `computeStaleness()`, `computeLifecycle()`, `computeAttestability()`, `pageTrust()`, `followReplacement()`, `TRUST_TIERS` |
+| `markdown` | parsing a body with GFM; the facts the index needs (links, images, footnotes, headings, fenced blocks); the visible text | `parseBody()`, `bodyFacts()`, `visibleText()`, `bodyWithoutTitle()` |
+| `warning-block` | the warning block, an agreement of these packages: a fenced code block with the info string `warning`, fields and a message, English field names, German aliases | `parseWarning()`, `warningText()`, `warningImages()`, `markEmbeddedWarnings()`, `WARNING_INFO` |
+| `outline` | the outline of a bundle from its directory tree and the order of the links in each `index.md` | `buildOutline()`, `OutlineNode` |
+| `bundle` | reading a whole bundle; finding bundles in a directory; addresses of pages | `readBundle()`, `findBundles()`, `listFiles()`, `realFile()`, `pageIdOf()`, `routeOf()`, `linkRoute()`, `fingerprintOf()`, `ReadBundle`, `BundlePage`, `BUNDLE_LIMITS` |
+| `yaml-text` | the front matter as text: setting keys and appending a `verified` event without touching another line | `topLevelSegments()`, `setKeys()`, `appendVerified()` |
+| `findings` | the finding codes with severity and rule; conformance | `FINDING_CODES`, `severityOf()`, `conformance()`, `countBySeverity()`, `compareFindings()`, `Finding` |
+| `addresses` | the default addresses of a reading application | `readHref()`, `mediaHref()`, `bundleHref()`, `decodeSegments()` |
+| `slug` | the slug rule for bundles and names | `slugify()`, `isSlug()`, `SLUG` |
+| `media` | which files may be served, with which type | `mediaType()`, `isImage()`, `isText()`, `MEDIA_TYPES` |
+| `image-size` | width and height from the header of PNG, GIF, JPEG, WebP, SVG | `imageSize()` |
+
+# How it behaves
+
+- **Kinds of files.** `index.md` is kind `index`, `log.md` kind `log`, a
+  Markdown file with front matter and a non-empty `type` kind `concept`,
+  any other Markdown file kind `other` (finding `not-a-concept`). Any
+  other file is an asset.
+- **Addresses.** A page's route is its path without `.md`; a folder
+  stands for its `index.md`. `pageIdOf()` gives the identifier of a page
+  from its path.
+- **Safety.** Nothing outside the bundle root is read; symbolic links that
+  leave the root are skipped; names that start with a dot are not part of a
+  bundle (`path-hidden`).
+- **Limits.** `BUNDLE_LIMITS`: a Markdown file over 2 MB is not read, and
+  at most 5000 Markdown files of a bundle are; beyond that the finding
+  `bundle-size`.
+- **Older versions.** For `okf_version` 0.2 and earlier, bare path fields
+  fall back to the root and `timestamp` stands in for a missing
+  `generated` (findings `path-fallback`, `legacy-key`).
+
+The full list of rules is [OKF v0.3 consumer rules](../reference/consumer-rules.md),
+the codes are in [Finding codes](../reference/findings.md), the ideas in
+[OKF as the packages read it](../concepts/okf-format.md) and
+[Trust and lifecycle](../concepts/trust-and-lifecycle.md).
+
+# Tests
+
+`packages/okf/test/`: `okf-syntax` (front matter, timestamps, actors),
+`okf-resolve` (the resolver), `okf-metadata` (the metadata model),
+`okf-bundle` (reading a bundle, the outline, warning blocks),
+`okf-examples` (the fixtures, and the upstream bundles when
+`OKF_TEST_BUNDLES` names a directory with them), `findings`.

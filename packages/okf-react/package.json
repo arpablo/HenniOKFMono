@@ -1,0 +1,32 @@
+{
+  "name": "@okfmono/okf-react",
+  "version": "0.1.0",
+  "private": true,
+  "description": "React components that render OKF pages: the Markdown renderer, warning blocks, trust display, contract card, head line",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    "./contract-card": "./src/contract-card.tsx",
+    "./fill": "./src/fill.tsx",
+    "./front-matter": "./src/front-matter.tsx",
+    "./head-line": "./src/head-line.tsx",
+    "./i18n": "./src/i18n.ts",
+    "./icons": "./src/icons.tsx",
+    "./labels-de": "./src/labels-de.ts",
+    "./labels-en": "./src/labels-en.ts",
+    "./markdown": "./src/markdown.tsx",
+    "./markers": "./src/markers.tsx",
+    "./media-view": "./src/media-view.ts",
+    "./path-field": "./src/path-field.tsx",
+    "./tier-badge": "./src/tier-badge.tsx",
+    "./time": "./src/time.tsx",
+    "./trust": "./src/trust.tsx",
+    "./warning": "./src/warning.tsx"
+  },
+  "dependencies": {
+    "@okfmono/okf": "*",
+    "@okfmono/okf-index": "*",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  }
+}

@@ -1,0 +1,226 @@
+import path from "node:path";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { indexConfig } from "@okfmono/okf-index/config";
+import { buildIndex } from "@okfmono/okf-index/build";
+import { closeIndex, getPage, pageByRoute } from "@okfmono/okf-index/read";
+import {
+  ftsQuery,
+  markersOf,
+  readFilter,
+  replacementOf,
+  search,
+  segments,
+  suggestions,
+} from "@okfmono/okf-index/search";
+import {
+  FIXTURES,
+  cleanUp,
+  makeBundle,
+  setIndex,
+  tempDir,
+} from "../../../test-support/helpers";
+
+/**
+ * The full-text search with the facets of trust and lifecycle and
+ * "Current only", against
+ * the index of the fixtures and of a small bundle of its own.
+ */
+
+const NOW = new Date("2026-06-01T00:00:00Z");
+const LATER = new Date("2027-06-01T00:00:00Z");
+
+describe("the query", () => {
+  it("every term as a quoted prefix; the syntax of FTS5 has no effect", () => {
+    expect(ftsQuery("mount lamp")).toBe('"mount"* "lamp"*');
+    expect(ftsQuery('a "b" OR title:x')).toBe('"a"* "b"* "OR"* "title:x"*');
+    expect(ftsQuery("x")).toBeNull();
+    expect(ftsQuery("  ")).toBeNull();
+    expect(ftsQuery("y".repeat(201))).toBeNull();
+    expect(ftsQuery("lamp", "title")).toBe('{title} : ("lamp"*)');
+  });
+
+  it("splits the excerpt into segments with the match marked", () => {
+    expect(segments("a \u0002b\u0003 c")).toEqual([
+      { text: "a " },
+      { text: "b", mark: true },
+      { text: " c" },
+    ]);
+  });
+
+  it("reads the facets of an address; an unknown value counts as not set", () => {
+    const f = readFilter(
+      new URLSearchParams("status=deprecated&tier=human-reviewed&stale=maybe&current=1"),
+    );
+    expect(f).toMatchObject({
+      status: "deprecated",
+      tier: "human-reviewed",
+      stale: null,
+      current: true,
+    });
+  });
+});
+
+describe("with the fixtures in the index", () => {
+  let restore: () => void;
+  beforeAll(() => {
+    restore = setIndex(tempDir("search"));
+    const own = makeBundle(
+      {
+        "index.md": "---\ntitle: Übersicht der Lampe\n---\n\nDie Übersicht.\n",
+        "care.md":
+          "---\ntype: Procedure\ntitle: Care\ntags: [cleaning]\n---\n\n# Care\n\nWipe the shade.\n\n```sh\nsecretcommand\n```\n",
+        "draft.md":
+          "---\ntype: Procedure\ntitle: Polishing\nstatus: draft\n---\n\nPolish the shade.\n",
+        "odd.md":
+          "---\ntype: Procedure\ntitle: Odd shade\nstatus: Stable\n---\n\nAn odd shade.\n",
+      },
+      "lamp",
+    );
+    const locations = [
+      ...["okf-acme-retail", "okf-appendix-a"].map((name) => ({
+        name,
+        directory: name,
+        root: path.join(FIXTURES, name),
+      })),
+      { name: "lamp", directory: "lamp", root: own },
+    ].map((l) => ({ ...l, source: "", location: l.name, commit: null, rank: 0 }));
+    buildIndex(locations, indexConfig().indexFile());
+  });
+  afterAll(() => {
+    closeIndex();
+    restore();
+    cleanUp();
+  });
+
+  it("finds by the start of a word; the title weighs most", () => {
+    const r = search("reven", { bundle: "okf-acme-retail" }, 50, 0, NOW)!;
+    expect(r.hits[0].title).toBe("Revenue");
+    expect(r.hits[0].href).toBe("/read/okf-acme-retail/metrics/revenue");
+    expect(r.hits[0].type).toBe("Metric");
+    expect(r.total).toBeGreaterThan(1);
+  });
+
+  it("all terms must occur", () => {
+    expect(search("revenue polish", {}, 50, 0, NOW)!.total).toBe(0);
+  });
+
+  it("case and diacritics do not matter; the transliteration does", () => {
+    expect(search("ubersicht", {}, 50, 0, NOW)!.hits.map((h) => h.title)).toContain(
+      "Übersicht der Lampe",
+    );
+    expect(search("uebersicht", {}, 50, 0, NOW)!.total).toBe(0);
+  });
+
+  it("searches tags and text, not code blocks and not the heading of the title", () => {
+    expect(search("cleaning", { bundle: "lamp" }, 50, 0, NOW)!.hits[0].title).toBe("Care");
+    expect(search("secretcommand", {}, 50, 0, NOW)!.total).toBe(0);
+    const care = search("wipe", { bundle: "lamp" }, 50, 0, NOW)!.hits[0];
+    expect(care.excerpt.map((s) => s.text).join("")).not.toMatch(/^Care/);
+  });
+
+  it("counts per bundle before the bundle filter; a bundle filter narrows", () => {
+    const all = search("revenue", {}, 50, 0, NOW)!;
+    expect(all.bundles.map((b) => b.value).sort()).toEqual([
+      "okf-acme-retail",
+      "okf-appendix-a",
+    ]);
+    const one = search("revenue", { bundle: "okf-appendix-a" }, 50, 0, NOW)!;
+    expect(one.hits.every((h) => h.bundle === "okf-appendix-a")).toBe(true);
+    expect(one.bundles).toEqual(all.bundles);
+    expect(search("revenue", { bundle: "../x" }, 50, 0, NOW)!.hits).toEqual([]);
+  });
+
+  it("a set of bundles, as from a folder, limits the search", () => {
+    const r = search("revenue", { bundles: new Set(["okf-appendix-a"]) }, 50, 0, NOW)!;
+    expect(r.bundles.map((b) => b.value)).toEqual(["okf-appendix-a"]);
+    expect(search("revenue", { bundles: new Set() }, 50, 0, NOW)!.total).toBe(0);
+  });
+
+  it("the facets: type, status, tier; other kinds drop out once one is set", () => {
+    const r = search("margin", {}, 50, 0, NOW)!;
+    expect(r.facets.status.map((f) => f.value)).toContain("deprecated");
+    expect(r.hits.some((h) => h.kind === "index")).toBe(true);
+    const deprecated = search("margin", { status: "deprecated" }, 50, 0, NOW)!;
+    expect(deprecated.hits.map((h) => h.title)).toEqual(["Gross Margin (legacy, pre-FY2026)"]);
+    const metrics = search("margin", { type: "Metric" }, 50, 0, NOW)!;
+    expect(metrics.hits.every((h) => h.type === "Metric")).toBe(true);
+    const human = search("margin", { tier: "human-reviewed" }, 50, 0, NOW)!;
+    expect(human.hits.length).toBeGreaterThan(0);
+    expect(human.hits.every((h) => h.markers.tier === "human-reviewed")).toBe(true);
+    expect(search("polish", { status: "draft" }, 50, 0, NOW)!.hits[0].markers.draft).toBe(true);
+    expect(search("odd", { status: "unknown" }, 50, 0, NOW)!.hits[0].markers.status).toBe(
+      "Stable",
+    );
+  });
+
+  it("staleness is computed at query time from stale_after and now", () => {
+    const before = search("revenue", { stale: "yes" }, 50, 0, NOW)!;
+    const after = search("revenue", { stale: "yes" }, 50, 0, LATER)!;
+    expect(before.total).toBeLessThan(after.total);
+    expect(after.hits.every((h) => h.markers.stale === "stale")).toBe(true);
+  });
+
+  it("Current only: no deprecated or unknown status, the end of the chain instead, once", () => {
+    const off = search("legacy", {}, 50, 0, NOW)!;
+    expect(off.hits.map((h) => h.title)).toContain("Gross Margin (legacy, pre-FY2026)");
+    const on = search("legacy", { current: true }, 50, 0, NOW)!;
+    const titles = on.hits.map((h) => h.title);
+    expect(titles).not.toContain("Gross Margin (legacy, pre-FY2026)");
+    // The replacement is a hit already: it stands once, without the mark.
+    expect(titles.filter((t) => t === "Gross Margin")).toHaveLength(1);
+    const only = search("retired", { current: true }, 50, 0, NOW)!;
+    expect(only.hits).toHaveLength(1);
+    expect(only.hits[0]).toMatchObject({
+      title: "Gross Margin",
+      replacementFor: "Gross Margin (legacy, pre-FY2026)",
+    });
+    expect(search("odd", { current: true }, 50, 0, NOW)!.total).toBe(0);
+    // A draft counts as current and keeps its badge.
+    expect(search("polish", { current: true }, 50, 0, NOW)!.hits[0].markers.draft).toBe(true);
+  });
+
+  it("follows superseded_by to the first page that is not deprecated", () => {
+    const legacy = pageByRoute("okf-acme-retail", "metrics/gross-margin-legacy")!;
+    expect(replacementOf(legacy)?.title).toBe("Gross Margin");
+    const live = pageByRoute("okf-acme-retail", "metrics/gross-margin")!;
+    expect(replacementOf(live)).toBeNull();
+  });
+
+  it("the markers: tier only where the bundle uses trust fields", () => {
+    const revenue = pageByRoute("okf-acme-retail", "metrics/revenue")!;
+    expect(markersOf(revenue, true, NOW).tier).toBe("human-reviewed");
+    expect(markersOf(revenue, false, NOW).tier).toBeNull();
+    const index = getPage("okf-acme-retail", pageByRoute("okf-acme-retail", "")!.pageId)!;
+    expect(markersOf(index, true, NOW)).toMatchObject({ tier: null, deprecated: false });
+  });
+
+  it("pages through the results", () => {
+    const all = search("revenue", {}, 50, 0, NOW)!;
+    const second = search("revenue", {}, 1, 1, NOW)!;
+    expect(second.hits).toHaveLength(1);
+    expect(second.hits[0].pageId).toBe(all.hits[1].pageId);
+    expect(second.total).toBe(all.total);
+  });
+
+  it("suggestions come from titles only, at most eight", () => {
+    const s = suggestions("gross")!;
+    expect(s.length).toBeGreaterThan(0);
+    expect(s.length).toBeLessThanOrEqual(8);
+    expect(s.every((x) => /gross/i.test(x.title))).toBe(true);
+    expect(suggestions("x")).toEqual([]);
+  });
+});
+
+describe("without an index", () => {
+  it("search and suggestions say so with null", () => {
+    const restore = setIndex(tempDir("search-empty"));
+    try {
+      closeIndex();
+      expect(search("revenue")).toBeNull();
+      expect(suggestions("revenue")).toBeNull();
+    } finally {
+      restore();
+      cleanUp();
+    }
+  });
+});

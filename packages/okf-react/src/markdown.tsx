@@ -1,0 +1,342 @@
+import { createHash } from "node:crypto";
+import type { Element as HastElement, Nodes as HastNodes } from "hast";
+import type { Nodes, Root } from "mdast";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import Markdown, { type Components } from "react-markdown";
+import remarkGfm from "remark-gfm";
+import { format } from "./i18n";
+import type { Citation } from "@okfmono/okf/bundle";
+import { type BundleFiles, decideLink, resolve } from "@okfmono/okf/resolve";
+import { markEmbeddedWarnings, warningText } from "@okfmono/okf/warning-block";
+import { isImage } from "@okfmono/okf/media";
+import type { MediaView } from "./media-view";
+import { slugify } from "@okfmono/okf/slug";
+import { WarningBlock, warningFromPre } from "./warning";
+
+/**
+ * The body of a page of a bundle as React elements: CommonMark with the extensions of GFM, set with
+ * `react-markdown`. No HTML text is built, raw HTML is not
+ * output, and every link and image goes through the one resolver
+ * (`@okfmono/okf/resolve`), so the page shows what the sync reported.
+ *
+ * The page sets its title as `h1`; every heading of the body moves one level
+ * down. Headings, paragraphs, list items, tables, images and warnings get
+ * element IDs for anchors and for comments.
+ *
+ * Footnotes keep what `remark-gfm` gives them: the `id` of the reference and
+ * of the definition, `data-footnote-ref`, `data-footnote-backref` and the
+ * visually hidden heading. A footnote whose label
+ * is the `id` of a source is a citation: the reference gets the title of the source as tooltip, the
+ * definition a link to the row of the sources panel. The join uses the label
+ * as written, from the data of the sync, never the text of the footnote.
+ */
+
+/** What the renderer needs to know about the bundle and the page. */
+export type RenderContext = {
+  /** The file of the page in the bundle, from which relative links resolve. */
+  file: string;
+  files: BundleFiles;
+  /** The address of a page of the bundle by its file, or null. */
+  page: (file: string, fragment: string | null) => string | null;
+  /** A file the media route serves, or null. */
+  media: (file: string) => MediaView | null;
+  /** The address of `okf-bundle:<bundle>/<path>`, or null when the page does not exist. */
+  bundleLink: (bundle: string, path: string, fragment: string | null) => string | null;
+  /** The footnotes of the page and the anchor of the source each joins (from the index). */
+  citations: Citation[];
+  /** The label of each source row by its anchor. */
+  sourceLabels: Record<string, string>;
+  /** The line of the body on which the sanctioned computation block starts, or null. */
+  sanctionedLine: number | null;
+  /** Element IDs on the places of the body; on unless set to false. */
+  elementIds?: boolean;
+  labels: RenderLabels;
+};
+
+/** The words of the renderer in the language of the UI. */
+export type RenderLabels = {
+  table: string;
+  codeBlock: string;
+  footnotes: string;
+  /** With `{n}`. */
+  backToReference: string;
+  /** With `{title}`. */
+  sourceLink: string;
+  notWritten: string;
+  /** With `{target}`. */
+  notWrittenTitle: string;
+  /** With `{target}`. */
+  notLinked: string;
+  sanctioned: string;
+};
+
+/** The text of a node of the HTML tree, without markup; an image counts by its path. */
+function hastText(node: HastNodes | undefined): string {
+  if (!node) return "";
+  if (node.type === "text") return node.value;
+  if (node.type === "element" && node.tagName === "img") {
+    return String(node.properties?.dataOkfRaw ?? node.properties?.src ?? "");
+  }
+  if ("children" in node) return node.children.map((c) => hastText(c as HastNodes)).join("");
+  return "";
+}
+
+/** Hands out IDs that are unique within a page: on a tie with a counter. */
+function idGiver() {
+  const given = new Map<string, number>();
+  return (base: string): string => {
+    const n = given.get(base) ?? 0;
+    given.set(base, n + 1);
+    return n === 0 ? base : `${base}-${n + 1}`;
+  };
+}
+
+/** The ID of a heading: the slug of its text. */
+export function headingId(text: string): string {
+  return slugify(text, 0) || "section";
+}
+
+/** The ID of a paragraph, list item, table, image or warning. */
+export function placeId(text: string): string {
+  const plain = text.replace(/\s+/g, " ").trim();
+  return `okf-${createHash("sha1").update(plain).digest("hex").slice(0, 8)}`;
+}
+
+/**
+ * A remark plugin inside the pipeline: it hands every link and image its URL
+ * as written in the file (`data-okf-raw`), because the HTML tree carries it
+ * percent-encoded, and records the labels of the footnotes as written by the
+ * offset of their place, because the HTML tree carries only the normalized
+ * identifier. The labels go into `labels`.
+ */
+function annotate(labels: { refs: Map<number, string>; defs: Map<number, string> }) {
+  return () => (tree: Root) => {
+    const definitions = new Map<string, string>();
+    const collect = (n: Nodes) => {
+      if (n.type === "definition" && !definitions.has(n.identifier)) {
+        definitions.set(n.identifier, n.url);
+      }
+      if ("children" in n) for (const c of n.children) collect(c);
+    };
+    collect(tree);
+    const raw = (n: Nodes, url: string | undefined) => {
+      if (url === undefined) return;
+      n.data = { ...n.data, hProperties: { ...n.data?.hProperties, dataOkfRaw: url } };
+    };
+    const walk = (n: Nodes) => {
+      if (n.type === "link" || n.type === "image") raw(n, n.url);
+      if (n.type === "linkReference" || n.type === "imageReference") {
+        raw(n, definitions.get(n.identifier));
+      }
+      const at = n.position?.start.offset;
+      if (n.type === "footnoteReference" && at !== undefined)
+        labels.refs.set(at, n.label ?? "");
+      if (n.type === "footnoteDefinition" && at !== undefined)
+        labels.defs.set(at, n.label ?? "");
+      if ("children" in n) for (const c of n.children) walk(c);
+    };
+    walk(tree);
+  };
+}
+
+/** The URL as written, or what the HTML tree has. */
+function rawOf(node: HastElement | undefined, fallback: unknown): string {
+  const v = node?.properties?.dataOkfRaw;
+  return typeof v === "string" ? v : typeof fallback === "string" ? fallback : "";
+}
+
+export function OkfMarkdown({ text, context: c }: { text: string; context: RenderContext }) {
+  const id = idGiver();
+  const withIds = c.elementIds !== false;
+  const heading = (node: HastElement | undefined) =>
+    withIds ? id(headingId(hastText(node))) : undefined;
+  const place = (node: HastElement | undefined) =>
+    withIds ? id(placeId(hastText(node))) : undefined;
+  const footnotes = { refs: new Map<number, string>(), defs: new Map<number, string>() };
+  const citationOf = (label: string | undefined) =>
+    label === undefined ? null : (c.citations.find((x) => x.label === label) ?? null);
+  const offset = (node: HastElement | undefined) => node?.position?.start.offset ?? -1;
+
+  /** A link the renderer does not make: its text stays, marked, with the reason as tooltip. */
+  const text_ = (children: ReactNode, target: string, broken: boolean) =>
+    broken ? (
+      <span
+        className="okf-link okf-link--broken"
+        title={format(c.labels.notWrittenTitle, { target })}
+      >
+        {children}
+        <span className="sr-only"> ({c.labels.notWritten})</span>
+      </span>
+    ) : (
+      <span className="okf-link okf-link--text" title={format(c.labels.notLinked, { target })}>
+        {children}
+      </span>
+    );
+
+  const parts: Components = {
+    h1: ({ node, children }) => <h2 id={heading(node)}>{children}</h2>,
+    // The heading of the footnotes stays as remark-gfm makes it: visually
+    // hidden, with the id the references describe themselves with.
+    h2: ({ node, children, className, id: given }) =>
+      given === "footnote-label" ? (
+        <h2 id={given} className={className}>
+          {children}
+        </h2>
+      ) : (
+        <h3 id={heading(node)}>{children}</h3>
+      ),
+    h3: ({ node, children }) => <h4 id={heading(node)}>{children}</h4>,
+    h4: ({ node, children }) => <h5 id={heading(node)}>{children}</h5>,
+    h5: ({ node, children }) => <h6 id={heading(node)}>{children}</h6>,
+    h6: ({ node, children }) => <h6 id={heading(node)}>{children}</h6>,
+    p: ({ node, children }) => <p id={place(node)}>{children}</p>,
+    li: ({ node, children, className, id: given }) => {
+      // A footnote definition keeps its id; a citation links to its source.
+      if (typeof given === "string" && given.startsWith("user-content-fn-")) {
+        const citation = citationOf(footnotes.defs.get(offset(node)));
+        const source = citation?.source ?? null;
+        return (
+          <li id={given} className={className}>
+            {children}
+            {source && (
+              <p className="okf-citation-source">
+                <a href={`#${source}`}>
+                  {format(c.labels.sourceLink, { title: c.sourceLabels[source] ?? source })}
+                </a>
+              </p>
+            )}
+          </li>
+        );
+      }
+      return (
+        <li id={place(node)} className={className}>
+          {children}
+        </li>
+      );
+    },
+    a: ({ node, children, ...rest }) => {
+      const props = node?.properties ?? {};
+      // The links of the footnotes stay as remark-gfm makes them.
+      if ("dataFootnoteRef" in props) {
+        const citation = citationOf(footnotes.refs.get(offset(node)));
+        const title = citation?.source ? c.sourceLabels[citation.source] : undefined;
+        return (
+          <a {...rest} title={title} data-okf-citation={citation?.source ?? undefined}>
+            {children}
+          </a>
+        );
+      }
+      if ("dataFootnoteBackref" in props) return <a {...rest}>{children}</a>;
+      const raw = rawOf(node, rest.href);
+      const d = decideLink(resolve(c.file, raw, c.files), raw);
+      switch (d.render) {
+        case "external":
+          return (
+            <a href={d.href} className="okf-link okf-link--external" rel="noopener noreferrer">
+              {children}
+            </a>
+          );
+        case "anchor":
+          return <a href={`#${d.fragment}`}>{children}</a>;
+        case "page": {
+          const href = c.page(d.file, d.fragment);
+          return href ? <Link href={href}>{children}</Link> : text_(children, raw, true);
+        }
+        case "bundle": {
+          const href = c.bundleLink(d.bundle, d.path, d.fragment);
+          return href ? <Link href={href}>{children}</Link> : text_(children, raw, true);
+        }
+        case "media": {
+          const m = c.media(d.file);
+          return m ? (
+            <a href={m.href} className="okf-link okf-link--file">
+              {children}
+            </a>
+          ) : (
+            text_(children, raw, true)
+          );
+        }
+        case "text":
+          return text_(children, d.target, d.reason === "broken");
+      }
+    },
+    // A wide table scrolls in its frame instead of stretching the page; the
+    // scrollable area is reachable with the keyboard.
+    table: ({ node, children }) => (
+      <div className="okf-frame" role="region" aria-label={c.labels.table} tabIndex={0}>
+        <table id={place(node)}>{children}</table>
+      </div>
+    ),
+    // A block `warning` becomes a safety message; a faulty one stays code.
+    pre: ({ node, children }) => {
+      const w = warningFromPre(node);
+      if (w) {
+        return (
+          <WarningBlock
+            warning={w.warning}
+            embedded={w.embedded}
+            id={withIds ? id(placeId(warningText(w.warning))) : undefined}
+            image={(p) => {
+              const r = resolve(c.file, p, c.files);
+              const m = r.kind === "asset" && isImage(r.file) ? c.media(r.file) : null;
+              return m ? { href: m.href, width: m.width, height: m.height } : null;
+            }}
+          />
+        );
+      }
+      const block = (
+        <pre role="region" aria-label={c.labels.codeBlock} tabIndex={0}>
+          {children}
+        </pre>
+      );
+      // The sanctioned computation of an Attested Computation.
+      if (c.sanctionedLine !== null && node?.position?.start.line === c.sanctionedLine) {
+        return (
+          <figure id="okf-computation" className="okf-sanctioned">
+            <figcaption className="okf-sanctioned__label">{c.labels.sanctioned}</figcaption>
+            {block}
+          </figure>
+        );
+      }
+      return block;
+    },
+    // An image of the bundle is shown with its size, so that the page does not
+    // jump while loading; an outside one is never loaded, its text stays.
+    img: ({ node, src, alt }) => {
+      const raw = rawOf(node, src);
+      const r = resolve(c.file, raw, c.files);
+      const m = r.kind === "asset" && isImage(r.file) ? c.media(r.file) : null;
+      if (!m) return <span className="okf-image-missing">{alt}</span>;
+      return (
+        // Media come unchanged from the bundle, without an optimizer.
+        <img
+          id={place(node)}
+          src={m.href}
+          alt={alt ?? ""}
+          width={m.width ?? undefined}
+          height={m.height ?? undefined}
+          loading="lazy"
+          decoding="async"
+          className="okf-image"
+        />
+      );
+    },
+  };
+  return (
+    <Markdown
+      remarkPlugins={[remarkGfm, markEmbeddedWarnings, annotate(footnotes)]}
+      remarkRehypeOptions={{
+        footnoteLabel: c.labels.footnotes,
+        footnoteBackLabel: (i, again) =>
+          format(c.labels.backToReference, { n: again > 1 ? `${i + 1}-${again}` : i + 1 }),
+      }}
+      components={parts}
+      // Every link and image is decided by the resolver above; nothing is
+      // output unchecked, so the address passes through unchanged.
+      urlTransform={(url) => url}
+    >
+      {text}
+    </Markdown>
+  );
+}

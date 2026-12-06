@@ -1,0 +1,166 @@
+# AGENTS.md
+
+Rules and state of knowledge for working in this repository, for people and
+agents alike. This file records how work is done here and shows where the
+rest of the knowledge is. What is not needed for every task lies under
+`context/` and `knowledge/` and is read only when the task requires it.
+
+## Status
+
+Status 2026-12-06: **the monorepo is set up** with four packages,
+`@okfmono/okf`, `@okfmono/okf-index`, `@okfmono/okf-knowledge-base` and
+`@okfmono/okf-react`, their tests, and the bundle `knowledge/` that
+explains the repository. No application exists yet; `apps/` is the place
+for them. Details in `context/status.md`, open points below.
+
+## What this repository is
+
+An npm workspace of TypeScript packages for applications that work with
+bundles in the Open Knowledge Format (OKF, https://okf.md: folders of
+Markdown pages with YAML front matter and an `index.md` per folder). The
+packages read bundles and check them against every consumer rule of OKF
+v0.3, build and search a SQLite index, import several bundles into one
+knowledge base bundle, and render pages in React with labels in English
+and German. They never change a bundle they read.
+
+The packages ship TypeScript source, without a build step; an application
+compiles them along with its own code.
+
+## What is where
+
+| Path | Content |
+| --- | --- |
+| `packages/okf/` | the reading core: front matter, timestamps, actors, the resolver, the metadata model, trust, warning blocks, the outline, the bundle reader, findings; the fixtures in `test/fixtures/bundles/` |
+| `packages/okf-index/` | the SQLite index: configuration, schema, build, read, search, the views of a reading page |
+| `packages/okf-knowledge-base/` | the import into a knowledge base bundle, the rewriting of links, reading through maps |
+| `packages/okf-react/` | the React components and their labels in English and German |
+| `apps/` | applications built from the packages (none yet) |
+| `tests/` | tests across packages and the test of `knowledge/` |
+| `test-support/` | helpers shared by the tests |
+| `knowledge/` | the OKF bundle that explains the repository, entry `knowledge/index.md` |
+| `context/` | status, decisions, learnings, inventory |
+| `.github/workflows/` | the check on every push and pull request |
+
+Working files of agents belong in a scratch directory outside the
+repository.
+
+## Knowledge under `context/`
+
+These files are **not loaded with this file.** Read them when the task
+requires it:
+
+| File | Content | Read when |
+| --- | --- | --- |
+| `context/status.md` | what exists, with date and decision; what is open | you need to know since when something exists, or you enter something new |
+| `context/memory.md` | learned while building: pitfalls, causes of errors, installed versions | you work at a place that caused trouble before (npm, ESLint, the index, tests) or an unexpected error occurs |
+| `context/decisions.md` | the decisions of the user (numbered, with date) and the unconfirmed determinations of Claude | you change a determination, want to ask a question that may be decided already, or enter a new decision |
+| `context/inventory.md` | every module and test file and what it holds | you look for a function or build something that may exist already |
+
+New learnings go into `context/memory.md`, new decisions into
+`context/decisions.md`, a new status into `context/status.md`, not here.
+Here only the date in the section "Status" changes.
+
+## The bundle `knowledge/`
+
+`knowledge/` is an OKF 0.3 bundle that explains the structure and the
+packages of this repository, for people and for other language models.
+**It is not loaded with this file.** Read it when needed, first the
+`index.md` of a folder, then the page:
+
+| Task | Read first |
+| --- | --- |
+| overview of everything | `knowledge/index.md`, then `knowledge/guide/start-here.md` |
+| where a file lies, which package may use which | `knowledge/structure/index.md` |
+| change or use a package | its page in `knowledge/packages/` |
+| the behaviour behind a package (OKF, trust, search, links between bundles, the knowledge base bundle) | `knowledge/concepts/index.md` |
+| a rule of OKF, a finding code, a test | `knowledge/reference/index.md` |
+| commands, checks, rules of the work | `knowledge/guide/working-in-the-repository.md` |
+
+Rules:
+
+- The bundle describes how the repository **is**. When a module, an
+  export, a behaviour, a command or the structure changes, the affected
+  page changes along, its `generated.at` is updated and `knowledge/log.md`
+  gets an entry.
+- Every page except `index.md` and `log.md` has front matter with `type`,
+  `title`, `description`, `tags` and `generated`, and its line in the
+  `index.md` of its folder. An `index.md` below the root has no front
+  matter. `tests/knowledge.test.ts` reads the bundle with `@okfmono/okf`
+  and fails on any finding, a page missing from its `index.md`, or
+  incomplete front matter.
+- A finding code that is added gets its row in
+  `knowledge/reference/findings.md`.
+- Names of a network, domains and paths of a single computer stand only as
+  placeholders (`<subdomain>.<domain>`).
+
+## Way of working
+
+- **Language:** with the user German. Every file of the repository is
+  English: code, comments, identifiers, `knowledge/`, `context/`, commit
+  messages. German stands only in `packages/okf-react/src/labels-de.ts`.
+  File names lowercase, with hyphens.
+- **Standalone.** This repository names no other repository as its origin
+  and depends on none.
+- **Invent nothing.** Statements about a library are checked against its
+  documentation or code, statements about a package against its code,
+  statements about OKF against https://okf.md.
+- **Layers.** A package depends only on packages below it
+  (`knowledge/structure/package-graph.md`). What belongs to an application
+  (environment, accounts, routes, records, style) stays out of the
+  packages; a package receives it as arguments or through a configuration.
+- **Never change a bundle that is read; never reject one.** Whatever does
+  not follow OKF becomes a finding.
+- **Every label in both label sets**, English first.
+- **Secrets:** never in the repository, a log, a commit or the chat.
+- **Write for strangers:** no private names, host names, addresses or
+  paths of a single computer.
+- **What Claude determines itself** is named to the user explicitly and
+  entered in `context/decisions.md` as unconfirmed.
+- **Record** decisions, learnings, the inventory and the status in
+  `context/`.
+- **Commit and push** at the end of a step when everything is green, then
+  report. A commit contains only the files that belong to the work: check
+  `git status` and add files by name, never blindly `git add -A`.
+
+## Commands
+
+```bash
+npm ci              # after a fresh clone; the lock file stays
+npm run check       # Prettier, ESLint, TypeScript, Vitest
+npm run test        # Vitest only
+npm run typecheck   # TypeScript only
+npm run format      # Prettier writes all files
+npx vitest run packages/okf   # the tests of one package
+```
+
+## Pitfalls in nearly every change
+
+The full list is in `context/memory.md`.
+
+- **Prettier** excludes Markdown and the fixtures. After writing code run
+  `npx prettier --write <files>`, otherwise `npm run check` fails on the
+  line width 96.
+- **npm 10 cannot install without the lock file** ("Cannot read properties
+  of null (reading 'edgesOut')"). Use `npm ci`; add a dependency with
+  `npx npm@11 install <package> -w <workspace>`.
+- **The index is configured once** with `configureIndex()`; until then it
+  counts as absent. Tests use `setIndex()` of `test-support/helpers.ts` and
+  call the function it returns before removing their directory.
+- **A new module of `@okfmono/okf-react`** needs its line in `exports` of
+  its `package.json`; the other packages export `./*` to `src/*.ts`.
+- **A new finding code** needs its label in both label sets; the test of
+  the labels checks it.
+
+## Open points
+
+- No application yet. The first one in `apps/` will show what the packages
+  still lack (for example a ready media route or a style sheet for the
+  class names `okf-*`).
+- The confirmation of the determinations in `context/decisions.md`, among
+  them the package scope `@okfmono`, the scheme `okf-bundle:` and keeping
+  the keys `x-henni-*`.
+- The packages are private and unpublished; whether and how to publish
+  them to a registry is open.
+- Search: stemming is open.
+- The import is tested with small bundles only: not with a large bundle,
+  not with CRLF line ends, not with a second language.

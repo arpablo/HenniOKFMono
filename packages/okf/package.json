@@ -1,0 +1,18 @@
+{
+  "name": "@okfmono/okf",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The OKF reading core: front matter, timestamps, actors, the resolver, the metadata model, trust, warning blocks, the outline and the bundle reader",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "js-yaml": "^4.3.2",
+    "mdast-util-from-markdown": "^2.1.0",
+    "mdast-util-gfm": "^3.1.0",
+    "mdast-util-to-string": "^4.0.0",
+    "micromark-extension-gfm": "^3.0.0"
+  }
+}

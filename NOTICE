@@ -1,0 +1,10 @@
+OKF monorepo
+Copyright 2026 Armin Pfarr
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes example bundles of the Open Knowledge Format project
+(https://github.com/open-knowledge-format/open-knowledge-format, commit
+527e81a), licensed under the Apache License 2.0, as test fixtures in
+packages/okf/test/fixtures/bundles/ (see
+packages/okf/test/fixtures/bundles/THIRD-PARTY.md).
