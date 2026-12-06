@@ -18,6 +18,8 @@ const config: NextConfig = {
   ],
   serverExternalPackages: ["better-sqlite3"],
   poweredByHeader: false,
+  // A cover image of a folder has up to 10 MB; a server action takes 1 MB by default.
+  experimental: { serverActions: { bodySizeLimit: "11mb" } },
   async headers() {
     return [
       {

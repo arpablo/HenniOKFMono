@@ -1339,6 +1339,27 @@
   .okf-state {
     color: var(--color-okf-error);
   }
+  .okf-folder-cover {
+    max-width: 16rem;
+    height: auto;
+    border: 1px solid var(--color-okf-line);
+    border-radius: var(--radius-okf);
+  }
+  .okf-choice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    max-height: 28rem;
+    overflow-y: auto;
+    border: 1px solid var(--color-okf-line);
+    border-radius: var(--radius-okf);
+    padding: 0.75rem;
+  }
+  .okf-choice {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
   .okf-account-list {
     display: flex;
     flex-direction: column;

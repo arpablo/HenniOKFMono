@@ -26,7 +26,7 @@ export default defineConfig({
     {
       name: "desktop",
       use: { ...devices["Desktop Chrome"] },
-      testIgnore: /(phone|styles|sources)\.spec\.ts/,
+      testIgnore: /(phone|styles|sources|folders)\.spec\.ts/,
       dependencies: ["setup"],
     },
     // Choosing a style variant changes the layout for everyone: after all others.
@@ -36,11 +36,11 @@ export default defineConfig({
       testMatch: /styles\.spec\.ts/,
       dependencies: ["desktop", "phone"],
     },
-    // A new source is read by every request that follows: after all others.
+    // A new source or folder is seen by every request that follows: after all others.
     {
-      name: "sources",
+      name: "settings",
       use: { ...devices["Desktop Chrome"] },
-      testMatch: /sources\.spec\.ts/,
+      testMatch: /(sources|folders)\.spec\.ts/,
       dependencies: ["desktop", "phone"],
     },
     {

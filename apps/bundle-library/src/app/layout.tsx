@@ -9,7 +9,7 @@ import { appliedShellTexts } from "@okfmono/okf-styles/store";
 import { LanguageSwitch } from "../components/language-switch";
 import { getTexts } from "../i18n/server";
 import { ensureInstance } from "../lib/instance";
-import { SOURCES_PATH } from "../lib/addresses";
+import { FOLDERS_PATH, SOURCES_PATH } from "../lib/addresses";
 import { loadLibrary } from "../lib/load";
 import { shellDefaults } from "../lib/shell";
 
@@ -76,7 +76,10 @@ export default async function Layout({ children }: { children: ReactNode }) {
             </nav>
             <div className="flex items-center gap-4 md:order-last">
               <HeaderAccountMenu
-                adminLinks={[{ href: SOURCES_PATH, label: t.sourceSettings.title }]}
+                adminLinks={[
+                  { href: SOURCES_PATH, label: t.sourceSettings.title },
+                  { href: FOLDERS_PATH, label: t.folderSettings.title },
+                ]}
                 t={t}
               />
               <LanguageSwitch locale={locale} t={t} />

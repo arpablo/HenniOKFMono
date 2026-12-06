@@ -219,3 +219,24 @@ export class FolderTree {
       .filter((o) => o.slugs.length > 0);
   }
 }
+
+/** The way of a folder as text, such as "Machines › Lamps". */
+export function wayText(tree: FolderTree, id: string): string {
+  return tree
+    .path(id)
+    .map((f) => f.name)
+    .join(" › ");
+}
+
+/** The folders depth first, each with its level. */
+export function flat(tree: FolderTree): Array<{ folder: Folder; level: number }> {
+  const out: Array<{ folder: Folder; level: number }> = [];
+  const walk = (list: Folder[], level: number) => {
+    for (const folder of list) {
+      out.push({ folder, level });
+      walk(tree.under(folder.id), level + 1);
+    }
+  };
+  walk(tree.roots(), 1);
+  return out;
+}

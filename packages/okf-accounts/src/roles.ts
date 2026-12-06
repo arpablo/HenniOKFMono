@@ -37,14 +37,26 @@ export type Permission =
   /** See the state of the instance and read the bundles again now. */
   | "status"
   /** Change the sources of a library. */
-  | "sources";
+  | "sources"
+  /** Keep the folders of a library. */
+  | "folders";
 
 /** What a guest may do, without signing in. */
 const GUEST: readonly Permission[] = ["read"];
 
 const PERMISSIONS: Record<Role, readonly Permission[]> = {
   user: [...GUEST, "account", "comment"],
-  admin: [...GUEST, "account", "comment", "moderate", "users", "styles", "status", "sources"],
+  admin: [
+    ...GUEST,
+    "account",
+    "comment",
+    "moderate",
+    "users",
+    "styles",
+    "status",
+    "sources",
+    "folders",
+  ],
   /** The agent reads over MCP. */
   agent: [...GUEST, "account", "mcp"],
 };

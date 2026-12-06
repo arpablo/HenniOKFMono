@@ -54,3 +54,11 @@ export const BUNDLE_PHOTO = "/illustrations/bundle.webp";
 
 /** The settings of the sources, for the admin. */
 export const SOURCES_PATH = "/settings/sources";
+
+/** The settings of the folders, for the admin. */
+export const FOLDERS_PATH = "/settings/folders";
+
+/** The settings of one folder. */
+export function folderSettingsAddress(id: string): string {
+  return `${FOLDERS_PATH}/${encodeURIComponent(id)}`;
+}

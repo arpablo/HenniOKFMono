@@ -54,6 +54,7 @@ describe("permissions", () => {
       styles: ["admin"],
       status: ["admin"],
       sources: ["admin"],
+      folders: ["admin"],
     };
     for (const [permission, roles] of Object.entries(table)) {
       for (const role of [null, ...ROLES]) {

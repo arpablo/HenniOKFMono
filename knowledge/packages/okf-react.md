@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-react"
 description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, "Linked from", search results, the tag cloud, the graph, the image viewer, accounts with the user management, and comments), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
 tags: [package, react, rendering, i18n, trust, tailwind, graph, tags]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T18:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T20:00:00Z" }
 ---
 
 # What it is for
@@ -60,7 +60,8 @@ which needs Tailwind CSS 4.
 | `fill` | placeholders of a label filled with React nodes | `fill()` |
 | `status` | (client) the rows of the page `/status` and the button "Read now" with its message, a server action in the shape of `useActionState` | `StatusRows`, `StatusRow`, `ReadNowButton`, `ReadState`, `ReadAction` |
 | `source-manager` | (client) the sources of a library for the admin: a Git source to change, every source to delete, a new Git source; server actions in the shape of `useActionState` | `SourceManager`, `SourceView`, `SourceState`, `SourceAction` |
-| `labels-en`, `labels-de` | the labels: sections `reading`, `trust`, `markers`, `contract`, `findings`, `sources`, `search`, `graph`, `tags`, `accounts`, `status`, `sourceSettings`, `comments`, `styles` | `okfEn`, `okfDe`, `OkfLabels` |
+| `folder-manager` | (client) the forms with which the admin keeps the folders of a library: a new folder, name, place, cover image with its preview, bundles with a filter, a bundle that left the library, deleting; server actions in the shape of `useActionState` that take the id in the field `id` | `NewFolder`, `NameForm`, `MoveForm`, `ImageForm`, `BundlesForm`, `Orphaned`, `DeleteForm`, `FolderState`, `FolderAction`, `ParentChoice`, `BundleChoice` |
+| `labels-en`, `labels-de` | the labels: sections `reading`, `trust`, `markers`, `contract`, `findings`, `sources`, `search`, `graph`, `tags`, `accounts`, `status`, `sourceSettings`, `folderSettings`, `comments`, `styles` | `okfEn`, `okfDe`, `OkfLabels` |
 | `i18n` | the languages the labels know, the tags for `Intl`, `format()` | `LOCALES`, `Locale`, `INTL_LOCALE`, `toLocale()`, `format()` |
 | `media-view` | the shape of a file the renderer embeds or links | `MediaView` |
 

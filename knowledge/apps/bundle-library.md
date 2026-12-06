@@ -1,9 +1,9 @@
 ---
 type: Application
 title: Bundle library
-description: The web application @okfmono/bundle-library, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources in the settings, routes, folders and their images, how it keeps the index current, and its tests.
+description: The web application @okfmono/bundle-library, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T18:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T20:00:00Z" }
 ---
 
 # What it is for
@@ -94,7 +94,7 @@ and `image` absolute against the folder of the library file, so that they
 keep pointing at the same place; faulty entries are copied as they are.
 From then on the application reads only the copy; relative paths in it
 count from the data directory. The admin changes the sources of the copy
-on `/settings/sources`.
+on `/settings/sources` and its folders on `/settings/folders`.
 
 Whatever is faulty is left out, with everything below a folder that is
 left out, and named on the page about the library; the rest is read. A
@@ -140,6 +140,32 @@ it stands, faulty folders included. While the list of sources has an
 error, nothing is written and the page names the error. After a change the
 next request reads the library again.
 
+# The folders in the settings
+
+`/settings/folders`, for the admin (permission `folders`), shows every
+folder of `library.json` as an indented tree with its extent and the
+number of its bundles that are not in the library, names the faulty
+entries, and creates a folder from a name and a place; its id comes from
+the name (`slugify()`, with `-2`, `-3` … when it is taken).
+`/settings/folders/<id>` renames a folder, moves it (not into itself or
+below, not deeper than three levels), takes a cover image, chooses its
+bundles from those of the library with a filter, removes a bundle that
+left the library, and deletes it with its subfolders. The forms are those
+of `folder-manager` of [@okfmono/okf-react](../packages/okf-react.md); the
+server actions in `src/app/settings/folders/actions.ts` check the
+permission themselves and write through `src/lib/folder-store.ts`.
+
+The store writes only the list `folders`: a changed folder keeps its
+place, a new one comes last, a faulty entry stays as it stands, and a
+change is refused when it would add a fault the list did not have (a
+twin name, a level too deep). An uploaded cover image, JPEG, PNG or WebP
+by its first bytes and at most 10 MB, lies in `folder-images/` of the data
+directory as `<id>-<time>.<extension>`; the folder names it with its
+absolute path. Replacing or removing it, or deleting the folder, deletes
+the file, but only a file the application stored there. A server action
+takes up to 11 MB (`experimental.serverActions.bodySizeLimit` in
+`next.config.ts`).
+
 # Keeping the index current
 
 `src/lib/library.ts` holds the library on `globalThis`. On the first
@@ -181,6 +207,7 @@ index was built, and the last failure with its time.
 | `/users` | the user management: create accounts, set role and password, ban, delete, and the API keys of agents (shown once); for an admin, the start page for others |
 | `/status` | the state of the instance for an admin: the last read with its duration and result, the button "Read now", the sources, the findings, the configuration (`library.json`, the library file of `OKF_LIBRARY` it was seeded from, the data directory, the accounts, whether the setup token and the instance token are set, the main address, where the secret comes from, the sign-in limit, the style variant) and the version with `OKF_COMMIT` and `OKF_BUILT_AT` |
 | `/settings/sources` | the sources of the library: Git sources to create, change and delete, a directory or zip file to delete; for an admin, the start page for others |
+| `/settings/folders`, `/settings/folders/<id>` | the folders of the library and one folder to edit: name, place, cover image, bundles, deleting; for an admin, the start page for others |
 | `/sync` | POST: reads the sources anew and builds the index anew; with `OKF_SYNC_TOKEN` as bearer token or the session of an admin from the own address; 400 for a token in the address, 401 without either, 403 for another address or role, 500 when reading fails |
 | `/settings/styles` | the choice of the style variant for everyone, with the way to the editor; for an admin, the start page for others |
 | `/settings/styles/customize` | the editor of a custom style variant; for an admin |
@@ -279,11 +306,18 @@ apps/bundle-library/
   through the menu with axe on the choice and on a reading page, and who
   saves a variant with a name in the header in the editor, sees it on a
   reading page and deletes it again.
-  `e2e/sources.spec.ts` runs in the project "sources" after all others,
-  because a new source is read by every request that follows: a guest
+  `e2e/sources.spec.ts` and `e2e/folders.spec.ts` run in the project
+  "settings" after all others, because a new source or folder is seen by
+  every request that follows. The sources: a guest
   and a user who do not reach `/settings/sources`, the admin who reaches
   it through the menu, sees the two directory sources, is refused a token
   variable without `OKF_SOURCE_`, creates a Git source and deletes it
   again, with axe; and `/sync` with the instance token, without it, with a
   wrong one, with a token in the address, and with the session of the
-  admin.
+  admin. The folders: a guest and a user who do not reach them, the admin
+  who reaches them through the menu, sees the tree, the faulty entry and
+  the bundle that left the library, is refused a twin name, creates a
+  folder below another, renames it, moves it to the top level, uploads a
+  cover image that the tile on the start page shows, chooses a bundle with
+  the filter, deletes the folder, and removes a bundle that left the
+  library from a folder, with axe.

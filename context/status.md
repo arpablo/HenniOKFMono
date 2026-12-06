@@ -197,6 +197,14 @@ Update after every step.
   **`@okfmono/okf-react`:** `source-manager` and `adminLinks` of the menu;
   **`@okfmono/okf-accounts`:** the permission `sources`.
 
+## 2026-12-07: the folders in the settings
+
+- **The bundle library:** `/settings/folders` and `/settings/folders/<id>`
+  for the admin, `src/lib/folder-store.ts`, cover images in
+  `folder-images/` of the data directory (determinations CP to CS).
+- **`@okfmono/okf-react`:** `folder-manager`; **`@okfmono/okf-accounts`:**
+  the permission `folders`.
+
 ## Open
 
 - The bundle viewer and the bundle library are tested with small bundles

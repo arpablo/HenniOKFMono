@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T18:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T20:00:00Z" }
 ---
 
 # Running tests
@@ -52,7 +52,7 @@ resolves from the bundle root") refers to
 | `apps/*/test/contract.test.ts` | the list of routes of each application against its route files (`test-support/routes.ts`), `/llms.txt`, `/agents.md` and `/openapi.json` with the address of the request |
 | `packages/okf-react/test/labels.test.ts` | the labels in both languages: keys, placeholders, every finding code |
 | `apps/bundle-viewer/test/app.test.ts` | the [Bundle viewer](../apps/bundle-viewer.md): configuration, addresses, language, a directory and a zip file read with its addresses, a new build after a change, a missing bundle, no configuration |
-| `apps/bundle-library/test/app.test.ts` | the [Bundle library](../apps/bundle-library.md): configuration, the library file, folders and their tree, addresses, the type of an image, reading several sources, a new index only when a source changed, a missing library file, the library file of `examples/` |
+| `apps/bundle-library/test/app.test.ts` | the [Bundle library](../apps/bundle-library.md): configuration, the library file, folders and their tree, addresses, the type of an image, reading several sources, a new index only when a source changed, a missing library file, the copy in the data directory with its seed, the sources and the folders the admin changes, a cover image uploaded and deleted, the library file of `examples/` |
 | `tests/pipeline.test.tsx` | the way of [Using the packages](../guide/using-the-packages.md) |
 | `tests/examples.test.ts` | the bundles of `examples/`: exactly the five, each read without an error, conformant, OKF 0.3, and no key `x-` left in any front matter |
 | `tests/sources.test.ts` | from a list of sources to a searched index |

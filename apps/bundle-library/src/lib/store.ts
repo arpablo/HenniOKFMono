@@ -65,7 +65,7 @@ export function seeded(text: string, base: string): string {
 }
 
 /** Writes a file whole: into a new file first, then moved into place. */
-function writeWhole(file: string, text: string): void {
+export function writeWhole(file: string, text: string): void {
   fs.mkdirSync(/*turbopackIgnore: true*/ path.dirname(file), { recursive: true });
   const next = `${file}.${process.pid}.new`;
   fs.writeFileSync(/*turbopackIgnore: true*/ next, text, { mode: 0o600 });

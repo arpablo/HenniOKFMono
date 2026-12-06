@@ -446,4 +446,18 @@ AT to BG were withdrawn by decision 17.
 - **CO. The status page** names the instance token as set or not set, and
   in the library the seed beside `library.json`.
 
-The next determination gets the letter CP.
+- **CP. The id of a new folder comes from its name** through
+  `slugify()`, with `-2`, `-3` … when it is taken, and never changes; the
+  earlier application numbered its folders.
+- **CQ. A change of the folders keeps faulty entries** as they stand and
+  is refused only when it would add a fault the list did not have; the
+  reason stays English beside "That did not work.", as with the sources,
+  instead of a translated reason per case.
+- **CR. An uploaded cover image** lies in `folder-images/` of the data
+  directory as `<id>-<time>.<extension>`, and the folder names it with its
+  absolute path; only such a file is ever deleted. A server action takes
+  up to 11 MB.
+- **CS. A new permission `folders`**, for the admin, guards the pages and
+  actions; the menu of the account links them beside the sources.
+
+The next determination gets the letter CT.

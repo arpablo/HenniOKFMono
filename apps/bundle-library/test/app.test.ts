@@ -15,6 +15,19 @@ import { NotConfigured, readConfig } from "../src/lib/config";
 import { FOLDER_LIMITS, FolderTree, checkFolders } from "../src/lib/folders";
 import { imageType } from "../src/lib/images";
 import { currentLibrary, readNow, resetLibrary } from "../src/lib/library";
+import {
+  FOLDER_IMAGES,
+  FolderRejected,
+  createFolder,
+  deleteFolder,
+  moveFolder,
+  removeFolderBundle,
+  removeFolderImage,
+  renameFolder,
+  setFolderBundles,
+  setFolderImage,
+  storedFolders,
+} from "../src/lib/folder-store";
 import { parseLibraryFile } from "../src/lib/library-file";
 import {
   SourceRejected,
@@ -396,6 +409,90 @@ describe("the library in the data directory", () => {
     expect(refused(() => saveGitSource(config, "x", git))).toBe(409);
     expect(refused(() => deleteSource(config, "shelf"))).toBe(409);
     expect(JSON.parse(fs.readFileSync(file, "utf8"))).toEqual(raw);
+  });
+});
+
+describe("the folders in the data directory", () => {
+  const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
+  const status = (run: () => unknown) => {
+    try {
+      run();
+    } catch (error) {
+      return error instanceof FolderRejected ? error.status : error;
+    }
+    return null;
+  };
+
+  async function ready() {
+    const dir = await library();
+    await currentLibrary();
+    return { dir, config: readConfig() };
+  }
+
+  it("are created with an id from the name, renamed, moved and given bundles", async () => {
+    const { config } = await ready();
+    expect(createFolder(config, " Work! ", "")).toMatchObject({ id: "work-2", name: "Work!" });
+    expect(status(() => createFolder(config, "work", ""))).toBe(409);
+    const garden = createFolder(config, "Gärten & Höfe", "home");
+    expect(garden).toMatchObject({ id: "garten-hofe", parent: "home" });
+    renameFolder(config, "garten-hofe", "Gardens");
+    expect(status(() => renameFolder(config, "garten-hofe", ""))).toBe(400);
+    expect(status(() => moveFolder(config, "home", "garten-hofe"))).toBe(409);
+    createFolder(config, "Deep", "garten-hofe");
+    expect(status(() => createFolder(config, "Deeper", "deep"))).toBe(409);
+    moveFolder(config, "garten-hofe", "");
+    const known = new Set(["acme", "lamp", "notes"]);
+    expect(setFolderBundles(config, "work", ["notes", "notes"], known)).toBe(1);
+    expect(status(() => setFolderBundles(config, "work", ["gone"], known))).toBe(400);
+    const folders = storedFolders(config).folders;
+    expect(folders.find((f) => f.id === "garten-hofe")).toMatchObject({
+      name: "Gardens",
+      parent: null,
+    });
+    expect(folders.find((f) => f.id === "work")?.bundles).toEqual(["notes"]);
+    expect(status(() => renameFolder(config, "nothing", "X"))).toBe(404);
+  });
+
+  it("keep a bundle that left the library until it is removed, and faulty entries", async () => {
+    const { dir, config } = await ready();
+    const file = path.join(dir, "data", "library.json");
+    const raw = JSON.parse(fs.readFileSync(file, "utf8"));
+    raw.folders[0].bundles.push("gone");
+    raw.folders.push({ id: "Bad Id", name: "Faulty" });
+    fs.writeFileSync(file, JSON.stringify(raw));
+    setFolderBundles(config, "work", ["lamp"], new Set(["acme", "lamp", "notes"]));
+    expect(storedFolders(config).folders[0].bundles).toEqual(["gone", "lamp"]);
+    removeFolderBundle(config, "work", "gone");
+    const after = JSON.parse(fs.readFileSync(file, "utf8"));
+    expect(after.folders[0].bundles).toEqual(["lamp"]);
+    expect(after.folders.at(-1)).toEqual({ id: "Bad Id", name: "Faulty" });
+    expect(after.sources).toEqual(raw.sources);
+  });
+
+  it("take a cover image of their own and lose it with the folder", async () => {
+    const { dir, config } = await ready();
+    expect(status(() => setFolderImage(config, "home", new Uint8Array()))).toBe(400);
+    expect(status(() => setFolderImage(config, "home", new Uint8Array(20)))).toBe(400);
+    expect(status(() => setFolderImage(config, "nothing", PNG))).toBe(404);
+    setFolderImage(config, "home", PNG, new Date(1000));
+    const images = path.join(dir, "data", FOLDER_IMAGES);
+    expect(fs.readdirSync(images)).toEqual(["home-1000.png"]);
+    setFolderImage(config, "home", PNG, new Date(2000));
+    expect(fs.readdirSync(images)).toEqual(["home-2000.png"]);
+    vi.spyOn(Date, "now").mockReturnValue(Date.now() + 5001);
+    expect((await currentLibrary()).images.get("home")?.file).toBe(
+      path.join(images, "home-2000.png"),
+    );
+    removeFolderImage(config, "home");
+    expect(fs.readdirSync(images)).toEqual([]);
+    // An image the application did not store stays where it is.
+    removeFolderImage(config, "work");
+    expect(fs.existsSync(path.join(dir, "covers/c.png"))).toBe(true);
+    setFolderImage(config, "home", PNG, new Date(3000));
+    createFolder(config, "Below", "home");
+    expect(deleteFolder(config, "home")).toBe(2);
+    expect(storedFolders(config).folders.map((f) => f.id)).toEqual(["work"]);
+    expect(fs.readdirSync(images)).toEqual([]);
   });
 });
 

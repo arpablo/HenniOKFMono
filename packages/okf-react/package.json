@@ -43,7 +43,8 @@
     "./tier-badge": "./src/tier-badge.tsx",
     "./time": "./src/time.tsx",
     "./trust": "./src/trust.tsx",
-    "./source-manager": "./src/source-manager.tsx"
+    "./source-manager": "./src/source-manager.tsx",
+    "./folder-manager": "./src/folder-manager.tsx"
   },
   "dependencies": {
     "@better-auth/passkey": "1.7.26",
