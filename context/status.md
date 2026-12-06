@@ -125,6 +125,7 @@ Update after every step.
 - **Decision 17:** the accounts follow the user management that is tried
   and tested in practice; nothing new without good reason. Determinations
   AT to BG are withdrawn, BH to BR take their place.
+- **Decision 18:** the user confirmed BH to BR.
 - **`@okfmono/okf-accounts`:** Better Auth 1.7.26 with username, admin,
   passkeys and API keys; the roles user, admin and agent; the first admin,
   the last admin, API keys only for agents, `identify()`.

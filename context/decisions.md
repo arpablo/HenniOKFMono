@@ -95,6 +95,8 @@ On 2026-12-06:
     agent (reads over MCP with an API key). Comments stay as they are, one
     panel per page, now on these accounts. Determinations AT to BG are
     withdrawn; BH to BR take their place.
+18. **Determinations BH to BR confirmed** (2026-12-06), as they stand below
+    under "Determined by Claude, confirmed".
 
 ## Determined by Claude, confirmed
 
@@ -279,8 +281,6 @@ On 2026-12-06:
   its bundle (decision 8). Both applications have "Graph" and "Tags" in
   the header.
 
-## Determined by Claude, unconfirmed
-
 AT to BG were withdrawn by decision 17.
 
 - **BH. Better Auth 1.7.26 exactly,** with `@better-auth/api-key` and
@@ -335,4 +335,6 @@ AT to BG were withdrawn by decision 17.
   changed by the author, removed by the author or an admin, with
   `refresh()` before the redirect back to the page.
 
-The next determination gets the letter BS.
+## Determined by Claude, unconfirmed
+
+None at present. The next determination gets the letter BS.

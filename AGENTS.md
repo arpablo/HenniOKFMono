@@ -201,7 +201,6 @@ The full list is in `context/memory.md`.
 - Accounts: passkeys are not tested in a browser; no sign-in through
   another provider, no reset of a forgotten password; the old MCP
   transport HTTP+SSE (2024-11-05) is not served; MCP is tested with the
-  clients of the SDK only. The determinations BH to BR wait for
-  confirmation.
+  clients of the SDK only.
 - Sources: fetching from GitHub or Gitea over the network and with a token
   is not tested.
