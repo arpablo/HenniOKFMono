@@ -226,3 +226,20 @@ test.describe("languages", () => {
     await context.close();
   });
 });
+
+test.describe("descriptions for agents", () => {
+  test("llms.txt, agents.md and openapi.json are open and name this address", async ({
+    request,
+    baseURL,
+  }) => {
+    const llms = await request.get("/llms.txt");
+    expect(llms.status()).toBe(200);
+    expect(llms.headers()["content-type"]).toContain("text/markdown");
+    expect(await llms.text()).toContain(`${baseURL}/mcp`);
+    const agents = await request.get("/agents.md");
+    expect(await agents.text()).toContain(`${baseURL}/mcp`);
+    const doc = await (await request.get("/openapi.json")).json();
+    expect(doc.openapi).toBe("3.1.0");
+    expect(Object.keys(doc.paths)).toContain("/api/search");
+  });
+});

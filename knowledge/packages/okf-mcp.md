@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-mcp"
 description: An MCP server that reads the index of OKF bundles, for agents with the API key of an account with the role agent, in the protocol 2026-07-28 with the skills extension and, for older clients, in Streamable HTTP of the 2025 era without a session.
 tags: [package, mcp, agents, skills, search]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T16:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T14:00:00Z" }
 ---
 
 # What it is for
@@ -19,6 +19,7 @@ accounts is in [Accounts, comments and MCP](../concepts/accounts-and-mcp.md).
 | --- | --- | --- |
 | `server` | the MCP server: seven read-only tools, the resource of a page, the skills | `OkfMcpOptions`, `createOkfMcpServer()`, `skillCatalog()`, `pageUri()`, `PAGE_URI_PREFIX`, `MCP_LIMIT`, `NO_INDEX` |
 | `handler` | a handler in the shape of `fetch`, free of a framework: the gate, then a server for each request | `createOkfMcpHandler()`, `OkfMcpHandler`, `OkfMcpHandlerOptions`, `McpCaller`, `MCP_MAX_BYTES` |
+| `agents` | the instructions for agents that an application delivers at `/agents.md`: what it shows, setting up Claude Code, Codex or another harness with the key in a variable, the tools, reading well, fixed rules, the messages; with the base address, the name of the application and of the server | `agentInstructions()`, `keyVariable()`, `AgentInstructionsInput` |
 | `skills` | the skill `okf-reading`: how to find, read and cite pages and report trust in the words of the standard | `OKF_SKILLS` |
 
 # Tools and resources

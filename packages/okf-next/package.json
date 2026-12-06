@@ -10,11 +10,14 @@
     "./*": "./src/*.ts"
   },
   "dependencies": {
+    "@okfmono/okf": "*",
     "@okfmono/okf-accounts": "*",
     "@okfmono/okf-comments": "*",
+    "@okfmono/okf-index": "*",
     "@okfmono/okf-mcp": "*",
     "@okfmono/okf-react": "*",
-    "@okfmono/okf-styles": "*"
+    "@okfmono/okf-styles": "*",
+    "zod": "^4.6.7"
   },
   "peerDependencies": {
     "next": "^16.0.0",

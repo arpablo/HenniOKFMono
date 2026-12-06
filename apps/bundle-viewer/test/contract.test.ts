@@ -1,0 +1,65 @@
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import { routeFiles } from "../../../test-support/routes";
+import { GET as agents } from "../src/app/agents.md/route";
+import { GET as llms } from "../src/app/llms.txt/route";
+import { GET as openapi } from "../src/app/openapi.json/route";
+import { ROUTES } from "../src/lib/contract";
+
+const APP = fileURLToPath(new URL("../src/app", import.meta.url));
+const request = (path: string) =>
+  new Request(`http://localhost:3380${path}`, {
+    headers: { "x-forwarded-host": "docs.example.org", "x-forwarded-proto": "https" },
+  });
+
+describe("the list of routes", () => {
+  it("describes every route that exists and none that does not", () => {
+    const described = new Map<string, Set<string>>();
+    for (const r of ROUTES) {
+      described.set(r.path, new Set([...(described.get(r.path) ?? []), r.method]));
+    }
+    expect(described).toEqual(routeFiles(APP));
+  });
+
+  it("names every operation once", () => {
+    const ids = ROUTES.map((r) => r.operationId);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("leaves open only reading, the descriptions, the style and the accounts library", () => {
+    const open = ROUTES.filter((r) => r.secured === false).map((r) => `${r.method} ${r.path}`);
+    for (const closed of ["post /mcp", "put /api/style", "put /api/styles/{id}"]) {
+      expect(open).not.toContain(closed);
+    }
+  });
+});
+
+describe("the descriptions for agents", () => {
+  it("/llms.txt names the interfaces at the address of the request", async () => {
+    const answer = llms(request("/llms.txt"));
+    expect(answer.headers.get("content-type")).toContain("text/markdown");
+    const text = await answer.text();
+    expect(text).toMatch(/^# OKF bundle/);
+    for (const path of ["/agents.md", "/mcp", "/openapi.json", "/api/search?q="]) {
+      expect(text).toContain(`https://docs.example.org${path}`);
+    }
+    expect(text).not.toMatch(/OKF_DATA|\/home\/|\.data/);
+  });
+
+  it("/agents.md has the address and the name of the server", async () => {
+    const text = await agents(request("/agents.md")).text();
+    expect(text).toContain("https://docs.example.org/mcp");
+    expect(text).toMatch(/okf-bundle-(viewer|library)/);
+  });
+
+  it("/openapi.json describes every route", async () => {
+    const doc = (await openapi(request("/openapi.json")).json()) as {
+      servers: { url: string }[];
+      paths: Record<string, unknown>;
+    };
+    expect(doc.servers).toEqual([{ url: "https://docs.example.org" }]);
+    expect(Object.keys(doc.paths).sort()).toEqual(
+      [...new Set(ROUTES.map((r) => r.path))].sort(),
+    );
+  });
+});

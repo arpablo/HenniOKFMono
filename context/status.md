@@ -171,6 +171,13 @@ Update after every step.
   `/api/styles`; the browser tests in the project "styles".
 - **Decision 20:** the user confirmed BS to CC.
 
+## 2026-12-07: descriptions for agents
+
+- **`@okfmono/okf-next`:** `contract` and `contract-route`;
+  **`@okfmono/okf-mcp`:** `agents` (determinations CD to CF).
+- **Both applications:** `/llms.txt`, `/agents.md`, `/openapi.json` and
+  `src/lib/contract.ts` with the list of their routes.
+
 ## Open
 
 - The bundle viewer and the bundle library are tested with small bundles

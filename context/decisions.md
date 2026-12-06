@@ -393,4 +393,17 @@ AT to BG were withdrawn by decision 17.
 
 ## Determined by Claude, unconfirmed
 
-None at present. The next determination gets the letter CD.
+- **CD. The descriptions for agents** are ported as they are: `/llms.txt`,
+  `/agents.md` and `/openapi.json`, open, without data, with the base
+  address of the request. The pure part (`contract`) and the routes
+  (`contract-route`) are in `@okfmono/okf-next`, the text of `/agents.md`
+  in `@okfmono/okf-mcp` (`agents`), as a function with the name of the
+  application and of the server instead of a page of a documentation.
+- **CE. The variable of the key** an agent is asked to set is named after
+  the server: `OKF_BUNDLE_VIEWER_KEY`, `OKF_BUNDLE_LIBRARY_KEY`.
+- **CF. Each application keeps the list of its routes** in
+  `src/lib/contract.ts`; a test compares it with its route files. The
+  routes of the accounts library stand as `/api/auth/{all}`, GET and
+  POST, open.
+
+The next determination gets the letter CG.

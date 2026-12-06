@@ -3,7 +3,7 @@ type: Application
 title: Bundle viewer
 description: The web application @okfmono/bundle-viewer, which shows exactly one OKF bundle from a configured directory or zip file - its configuration, routes, how it keeps the index current, its languages, and its tests.
 tags: [app, nextjs, viewer, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T12:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T14:00:00Z" }
 ---
 
 # What it is for
@@ -86,6 +86,9 @@ starts the first build when the server starts.
 | `/api/styles`, `/api/styles/<id>` | GET: the custom variants; PUT and DELETE: save and delete one, for the admin; 401 without a session, 403 for another role |
 | `/api/auth/…` | the routes of the accounts library: signing in and out, the session, the password, passkeys |
 | `/mcp` | the MCP endpoint for agents, POST only, with the API key of an agent in `Authorization: Bearer okfa_…`: the protocol 2026-07-28 with skills, and the revisions of 2025 without a session; 401 without a key or with a session only, 403 for another role, 405 for GET and DELETE |
+| `/llms.txt` | the orientation for language models after llmstxt.org: what the application is, its interfaces and pages, with the address of the request; open |
+| `/agents.md` | the instructions for agents: connecting Claude Code, Codex or another harness to `/mcp` with an API key, the tools, the rules; open |
+| `/openapi.json` | every route with its inputs as OpenAPI 3.1, made at the request; open |
 
 The addresses of pages, media and the local graph are made in
 `src/lib/addresses.ts` and given to `configureIndex()`, so every link the
@@ -158,7 +161,7 @@ sheet of `@okfmono/okf-react` and the fonts and variants of
 
 # Tests
 
-- **Vitest** (`test/app.test.ts`, with the other tests in `npm run check`):
+- **Vitest** (`test/contract.test.ts`: the list of routes in `src/lib/contract.ts` against the route files under `src/app/`, and the three descriptions; `test/app.test.ts`, with the other tests in `npm run check`):
   the configuration, the addresses, the choice of language, a directory
   read with the addresses of the application, a new build after a change,
   a zip file, a missing bundle as finding `source-fetch`, and the error

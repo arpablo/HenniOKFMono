@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-next"
 description: The accounts, comments, style variants and MCP endpoint of an OKF application in Next.js - the configuration from the environment, the first admin with a setup token, the server actions, the routes of the accounts library and of MCP, and the pages of accounts as server components.
 tags: [package, nextjs, accounts, comments, mcp]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T12:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T14:00:00Z" }
 ---
 
 # What it is for
@@ -25,6 +25,8 @@ routes and actions; both [apps](../apps/index.md) do so.
 | `auth-route` | `GET` and `POST` of `app/api/auth/[...all]/route.ts`: signing in and out, session, password, passkeys, served by the library | `authRoute()` |
 | `mcp-route` | `GET`, `POST` and `DELETE` of `app/mcp/route.ts`, which accept the API keys of agents | `mcpRoute()`, `McpRouteOptions` |
 | `styles-route` | the routes of the style variants: `/style.js`, `GET` and `PUT` of `/api/style` (the choice), `GET` of `/api/styles`, `PUT` and `DELETE` of `/api/styles/<id>` | `styleScriptRoute()`, `styleChoiceRoute()`, `customStylesRoute()`, `customStyleRoute()`, `STYLE_BODY_LIMITS` |
+| `contract` | the descriptions for agents, pure: the own address of a request (forwarded host and protocol only when they can be one), `/llms.txt` after llmstxt.org, an OpenAPI 3.1 document from a list of routes with Zod schemas, the parameters of search and graph, and the routes every application shares (descriptions, MCP, the accounts library, the style variants) | `baseAddress()`, `renderLlmsTxt()`, `toOpenApi()`, `RouteDefinition`, `RouteParameter`, `sharedRoutes()`, `searchParameters()`, `graphParameters()`, `pathParameter()`, `ANSWERS`, `SECURITY_DESCRIPTION` |
+| `contract-route` | `GET` of `/llms.txt`, `/agents.md` and `/openapi.json` from the name, summary, intro, pages and routes of the application | `contractRoutes()`, `llmsTxt()`, `ContractOptions` |
 | `pages` | the pages as server components, and the menu and the comments of a page | `SignInPage`, `AccountPage`, `UsersPage`, `StylesPage`, `CustomizeStylePage`, `HeaderAccountMenu`, `PageComments`, `accountsMetadata()`, `param()` |
 
 # The environment
@@ -52,7 +54,9 @@ An application adds the packages to `transpilePackages` and:
 4. the routes `/settings/styles` and `/settings/styles/customize` with
    `StylesPage` and `CustomizeStylePage`, and `/style.js`, `/api/style`,
    `/api/styles` and `/api/styles/[id]` with the routes of `styles-route`;
-5. `HeaderAccountMenu` in its layout and `PageComments` below a reading
+5. `/llms.txt`, `/agents.md` and `/openapi.json` with `contractRoutes()`,
+   and a list of its routes that adds its own to `sharedRoutes()`;
+6. `HeaderAccountMenu` in its layout and `PageComments` below a reading
    page; in the head of the layout the script `/style.js`, and the texts
    of `appliedShellTexts()` of [@okfmono/okf-styles](okf-styles.md) in
    the places marked `data-shell`.
@@ -79,6 +83,11 @@ An application adds the packages to `transpilePackages` and:
   setup would close the database.
 - **Gates.** `pageRequires()` sends a guest to sign in and back, and
   whoever lacks the permission to the start page.
+- **Descriptions for agents.** `/llms.txt`, `/agents.md` and
+  `/openapi.json` are open and hold no data, no key and no value of the
+  environment; every address in them is the base address of the request.
+  The OpenAPI document describes the inputs as JSON Schema from Zod and
+  the answers in words.
 - **The style variants.** Reading the choice, the custom variants and
   `/style.js` is open to everyone. Choosing, saving and deleting need a
   session with the permission `styles` (401 for a guest, 403 otherwise),
@@ -87,7 +96,9 @@ An application adds the packages to `transpilePackages` and:
 
 # Tests
 
-`packages/okf-next/test/paths.test.ts` checks the addresses. The rest
+`packages/okf-next/test/paths.test.ts` checks the addresses,
+`contract.test.ts` the own address, `llms.txt`, the OpenAPI document and
+the instructions for agents. The rest
 needs Next.js; the browser tests of both apps create the first admin with
 the setup token, a user and an agent with a key, and check signing in,
 the gates, comments, the last admin and MCP.

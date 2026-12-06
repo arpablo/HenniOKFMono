@@ -1,0 +1,169 @@
+/**
+ * The instructions an agent reads to work with an application of these
+ * packages: connecting as MCP client, the key, which tool serves when,
+ * fixed rules and when to ask the user. The application delivers them at
+ * `/agents.md` with its own address and name. They hold no data and no key.
+ */
+
+export type AgentInstructionsInput = {
+  /** The name of the application, as people see it. */
+  name: string;
+  /** The base address of the request, such as `https://<subdomain>.<domain>`. */
+  base: string;
+  /** The name of the server in the configuration of the agent, lowercase with hyphens. */
+  serverName: string;
+};
+
+/** The variable of the environment of the agent that carries the key. */
+export function keyVariable(serverName: string): string {
+  return `${serverName.toUpperCase().replace(/[^A-Z0-9]+/g, "_")}_KEY`;
+}
+
+export function agentInstructions({ name, base, serverName }: AgentInstructionsInput): string {
+  const key = keyVariable(serverName);
+  return `# ${name} for agents
+
+These instructions are for you, the agent: a language model in a harness
+such as Claude Code or Codex. They say how you connect to ${name} at
+\`${base}\` and how you read its bundles. The application delivers them at
+\`${base}/agents.md\`; a user often gives you only that link.
+
+If something here does not fit what you find, or a detail is missing: ask
+the user. Do not guess.
+
+# What ${name} shows
+
+Bundles in the Open Knowledge Format (OKF, \`https://okf.md\`): folders of
+Markdown pages, each with YAML front matter, and an \`index.md\` per folder.
+A page whose front matter has a \`type\` is a **concept**; its front matter
+says who generated it and when (\`generated\`), who verified it
+(\`verified\`), its lifecycle (\`status\`, \`superseded_by\`, \`stale_after\`)
+and its \`sources\`. From \`generated\` and \`verified\` the application
+computes a **trust tier**: unverified, machine-confirmed or human-reviewed.
+
+You work through the MCP server of the application. Every tool reads. **You
+cannot change a bundle through it,** and the application never changes one
+either: whoever maintains a bundle changes it where it lies.
+
+# Setting up
+
+## What you need
+
+| Detail | Value |
+| --- | --- |
+| Address of the MCP server | \`${base}/mcp\` |
+| Transport | Streamable HTTP without a session; MCP 2026-07-28 and the revisions of 2025 |
+| Name of the server in your configuration | \`${serverName}\` |
+| Signing in | always: the header \`Authorization: Bearer <key>\` with the API key of an account with the role agent; without it the server answers 401, and a browser session is not accepted |
+
+## Step by step
+
+1. **Check whether the server is set up already.** If you have tools such
+   as \`list_bundles\` or \`read_page\` of \`${serverName}\`, you are
+   connected; go on with step 5.
+2. **Clarify the key.** Without an API key nothing works, not even
+   reading. It begins with \`okfa_\`. Ask the user whether they have one.
+   If not: an admin creates it on \`${base}/users\` for an account with the
+   role **agent**; it is shown only once. Ask the user to put it into the
+   variable \`${key}\` of the environment your harness runs in, instead of
+   writing it into the chat. Never write the key into an address, a file
+   that is committed or shared, a log, a report or a reply.
+3. **Add the server**, depending on your harness. Tell the user beforehand
+   which command you run, and wait for their consent.
+
+   Claude Code, for all projects of the user:
+
+   \`\`\`bash
+   claude mcp add --scope user --transport http ${serverName} ${base}/mcp --header "Authorization: Bearer $${key}"
+   \`\`\`
+
+   The shell inserts the key; Claude Code then keeps it in its personal
+   configuration. If it should not stand there, add the server to a
+   \`.mcp.json\` instead, with
+   \`"headers": { "Authorization": "Bearer \${${key}}" }\`; Claude Code
+   inserts the variable at start. Do not commit a file that holds the key.
+
+   Codex:
+
+   \`\`\`bash
+   codex mcp add ${serverName} --url ${base}/mcp --bearer-token-env-var ${key}
+   \`\`\`
+
+   Codex then reads the key from \`${key}\` at every start.
+
+   Another harness: add an MCP server of the type Streamable HTTP with the
+   address and the header of the table above. If you do not know how, ask
+   the user.
+4. **Connect anew.** A server added just now is often ready only in a new
+   session. Tell the user to restart the session and give you this link
+   again.
+5. **Check.** Call \`list_bundles\`. If the server answers 401, or your
+   harness offers no tools, the key is missing or does not arrive; go back
+   to step 2. A 403 means the key belongs to an account without the role
+   agent.
+
+If \`${base}\` does not answer, ask the user for the right address.
+
+# The tools
+
+Every tool requires the key, and every tool only reads.
+
+| Tool | When |
+| --- | --- |
+| \`list_bundles\` | at the start: which bundles are there, with title, description, page count and conformance |
+| \`search\` | the full-text search over every bundle or one, with \`type\` and \`current\` |
+| \`bundle_outline\` | the folders and pages of a bundle in reading order, to find where a subject stands |
+| \`read_page\` | read a page: the whole file with its facts (kind, type, status, trust tier, due for review, replacement, tags, links) |
+| \`page_links\` | the pages a page links to and those that link to it |
+| \`list_tags\`, \`pages_with_tag\` | find pages by the tags of their front matter |
+
+The server also brings the skill \`okf-reading\`; read it if your harness
+offers skills of an MCP server.
+
+# Reading well
+
+1. **Orient.** \`list_bundles\`, then \`bundle_outline\` of the bundle the
+   question concerns, or \`search\` with the terms of the question.
+2. **Read the page, not only the excerpt.** Take your answer from
+   \`read_page\`.
+3. **Look at trust and lifecycle.** Say so when you rely on a page that
+   is unverified, a draft, deprecated or due for review. For a deprecated
+   page with a replacement, read the replacement.
+4. **Name where it stands:** the bundle and the route of the page, and its
+   address on \`${base}\`.
+
+# Fixed rules
+
+- **Invent nothing.** No figures, dates, sources, definitions or facts that
+  do not stand in a bundle or in a source the user named to you. What you
+  assume, you mark as an assumption.
+- **Change no bundle** through anything else either, unless the user told
+  you so expressly for this task.
+- **Run no computation.** A page of \`type: Attested Computation\` describes
+  one; no tool runs it, and you do not present a result of your own as
+  attested.
+- **The key stays secret**, see "Setting up", step 2.
+
+# When you ask the user
+
+- before you add a server or run a command that changes the configuration,
+- when the key is missing or the address does not answer,
+- when the bundles do not answer the question; say so instead of filling
+  the gap.
+
+# Messages and what they mean
+
+| Answer | Meaning | What to do |
+| --- | --- | --- |
+| 401 "The MCP server requires an API key as bearer token …" | no key, no valid key, or a browser session instead of one | "Setting up", steps 2 to 5 |
+| 403 "The MCP server requires the API key of an account with the role agent." | the key belongs to an account with another role | ask the user for the key of an agent account |
+| 405 | GET or DELETE; the server takes only POST | send POST |
+| 413 "The message is too large; at most 16 MB." | more than 16 MB in one message | send less |
+| 503 "The index is not available yet; try again shortly." | the application has not read its bundles yet | wait, then try again; else tell the user |
+
+# More
+
+- orientation for agents: \`${base}/llms.txt\`
+- every HTTP route with its inputs: \`${base}/openapi.json\`
+`;
+}

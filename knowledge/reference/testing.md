@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T12:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T14:00:00Z" }
 ---
 
 # Running tests
@@ -46,6 +46,8 @@ resolves from the bundle root") refers to
 | `packages/okf-mcp/test/mcp.test.ts` | 401 without a key or with a session, 403, 413, 405 for GET and DELETE; tools, search, reading and a resource in the protocol 2026-07-28; the skills; clients of the 2025 era (SDK 2 and SDK 1) |
 | `packages/okf-styles/test/styles.test.ts` | the shipped variants and their token blocks, the font catalogue, the schema of a custom variant and what it refuses, CSS properties, attributes, the script, the contrast, the storage with choice, fall back and refusals |
 | `packages/okf-next/test/paths.test.ts` | the addresses of accounts: where to return, the sign-in page, notices |
+| `packages/okf-next/test/contract.test.ts` | the own address of a request, `llms.txt`, the OpenAPI document from a list of routes, the instructions for agents |
+| `apps/*/test/contract.test.ts` | the list of routes of each application against its route files (`test-support/routes.ts`), `/llms.txt`, `/agents.md` and `/openapi.json` with the address of the request |
 | `packages/okf-react/test/labels.test.ts` | the labels in both languages: keys, placeholders, every finding code |
 | `apps/bundle-viewer/test/app.test.ts` | the [Bundle viewer](../apps/bundle-viewer.md): configuration, addresses, language, a directory and a zip file read with its addresses, a new build after a change, a missing bundle, no configuration |
 | `apps/bundle-library/test/app.test.ts` | the [Bundle library](../apps/bundle-library.md): configuration, the library file, folders and their tree, addresses, the type of an image, reading several sources, a new index only when a source changed, a missing library file, the library file of `examples/` |
@@ -80,7 +82,8 @@ workflow "Check" runs them after `npm run check`.
 
 # Helpers and fixtures
 
-`test-support/helpers.ts`: `tempDir()` and `cleanUp()` for temporary
+`test-support/routes.ts`: `routeFiles()`, the route files of an `app/`
+directory with their paths and methods. `test-support/helpers.ts`: `tempDir()` and `cleanUp()` for temporary
 directories, `writeFiles()` and `makeBundle()` for small bundles,
 `setIndex(dir, roots)` to configure the index on a temporary file,
 `FIXTURES` (the directory of the example bundles), `CASE_SENSITIVE`
