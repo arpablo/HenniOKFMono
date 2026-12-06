@@ -7,9 +7,8 @@ rest of the knowledge is. What is not needed for every task lies under
 
 ## Status
 
-Status 2026-12-06: **the monorepo is set up** with four packages,
-`@okfmono/okf`, `@okfmono/okf-index`, `@okfmono/okf-knowledge-base` and
-`@okfmono/okf-react`, their tests, and the bundle `knowledge/` that
+Status 2026-12-06: **the monorepo is set up** with three packages,
+`@okfmono/okf`, `@okfmono/okf-index` and `@okfmono/okf-react`, their tests, and the bundle `knowledge/` that
 explains the repository. No application exists yet; `apps/` is the place
 for them. Details in `context/status.md`, open points below.
 
@@ -19,9 +18,8 @@ An npm workspace of TypeScript packages for applications that work with
 bundles in the Open Knowledge Format (OKF, https://okf.md: folders of
 Markdown pages with YAML front matter and an `index.md` per folder). The
 packages read bundles and check them against every consumer rule of OKF
-v0.3, build and search a SQLite index, import several bundles into one
-knowledge base bundle, and render pages in React with labels in English
-and German. They never change a bundle they read.
+v0.3, build and search a SQLite index, and render pages in React with
+labels in English and German. They never change a bundle they read.
 
 The packages ship TypeScript source, without a build step; an application
 compiles them along with its own code.
@@ -32,7 +30,6 @@ compiles them along with its own code.
 | --- | --- |
 | `packages/okf/` | the reading core: front matter, timestamps, actors, the resolver, the metadata model, trust, warning blocks, the outline, the bundle reader, findings; the fixtures in `test/fixtures/bundles/` |
 | `packages/okf-index/` | the SQLite index: configuration, schema, build, read, search, the views of a reading page |
-| `packages/okf-knowledge-base/` | the import into a knowledge base bundle, the rewriting of links, reading through maps |
 | `packages/okf-react/` | the React components and their labels in English and German |
 | `apps/` | applications built from the packages (none yet) |
 | `tests/` | tests across packages and the test of `knowledge/` |
@@ -72,7 +69,7 @@ packages of this repository, for people and for other language models.
 | overview of everything | `knowledge/index.md`, then `knowledge/guide/start-here.md` |
 | where a file lies, which package may use which | `knowledge/structure/index.md` |
 | change or use a package | its page in `knowledge/packages/` |
-| the behaviour behind a package (OKF, trust, search, links between bundles, the knowledge base bundle) | `knowledge/concepts/index.md` |
+| the behaviour behind a package (OKF, trust, search, links between bundles) | `knowledge/concepts/index.md` |
 | a rule of OKF, a finding code, a test | `knowledge/reference/index.md` |
 | commands, checks, rules of the work | `knowledge/guide/working-in-the-repository.md` |
 
@@ -157,10 +154,9 @@ The full list is in `context/memory.md`.
   still lack (for example a ready media route or a style sheet for the
   class names `okf-*`).
 - The confirmation of the determinations in `context/decisions.md`, among
-  them the package scope `@okfmono`, the scheme `okf-bundle:` and keeping
-  the keys `x-henni-*`.
+  them the package scope `@okfmono` and the scheme `okf-bundle:`.
 - The packages are private and unpublished; whether and how to publish
   them to a registry is open.
 - Search: stemming is open.
-- The import is tested with small bundles only: not with a large bundle,
-  not with CRLF line ends, not with a second language.
+- A knowledge base (several bundles joined into one) is not part of the
+  repository; it starts anew when it is needed (decision 4).

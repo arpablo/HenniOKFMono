@@ -20,17 +20,20 @@ On 2026-12-06:
    language model can learn its way around from it.
 3. **Language.** The chat with the user is German; every file of the
    repository is English.
+4. **No knowledge base for now.** The package `@okfmono/okf-knowledge-base`
+   is removed; a knowledge base starts anew when it is needed. Nothing of
+   it is kept in the other packages.
 
 ## Determined by Claude, unconfirmed
 
 On 2026-12-06:
 
 - **A. The scope `@okfmono`.** The packages are named `@okfmono/okf`,
-  `@okfmono/okf-index`, `@okfmono/okf-knowledge-base`,
-  `@okfmono/okf-react`. They are private and not published.
+  `@okfmono/okf-index`, `@okfmono/okf-react`. They are private and not published.
 - **B. Four packages, cut along dependencies.** The reading core needs
   only Node and the Markdown and YAML libraries; the index adds SQLite;
-  the knowledge base and the React components sit on top. What belongs to
+  the React components sit on top. (Cut into four packages at first;
+  the knowledge base was removed by decision 4.) What belongs to
   one application stays out: environment and root directory, accounts and
   roles, routes and pages, Git sources and the sync, records (folders,
   comments, ratings, tags), the type library, style variants, the graph
@@ -54,7 +57,7 @@ On 2026-12-06:
 - **F. The scheme `okf-bundle:`** for links from one bundle to a page of
   another (`BUNDLE_SCHEME`). Bundles that use another scheme for such
   links need it changed.
-- **G. The keys `x-henni-id`, `x-henni-origin`, `x-henni-lang`** of the
+- **G. Void since decision 4.** The keys `x-henni-id`, `x-henni-origin`, `x-henni-lang`** of the
   knowledge base bundle stay as they are, so that existing knowledge base
   bundles are read and imported again unchanged.
 - **H. The field `phase`** of the finding codes is dropped: it named

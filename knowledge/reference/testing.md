@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T06:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T06:20:00Z" }
 ---
 
 # Running tests
@@ -31,8 +31,6 @@ resolves from the bundle root") refers to
 | `packages/okf/test/findings.test.ts` | codes, severities, conformance |
 | `packages/okf-index/test/okf-trust.test.ts` | tiers, staleness, replacements, the worked example of the standard with a fixed clock |
 | `packages/okf-index/test/search.test.ts` | query, weights, diacritics, facets, staleness at query time, "Current only", paging, suggestions, no index |
-| `packages/okf-knowledge-base/test/knowledge-base-import.test.ts` | the import: identity, origin, map, introduction, joining, name collision, importing again, findings, license, the original unchanged |
-| `packages/okf-knowledge-base/test/knowledge-base-maps.test.ts` | maps read from the index, the map of a page, the table of contents under a map, one search hit per information object |
 | `packages/okf-react/test/reading.test.tsx` | the renderer, the contract card, badges, banners and panels, the table of contents |
 | `packages/okf-react/test/labels.test.ts` | the labels in both languages: keys, placeholders, every finding code |
 | `tests/pipeline.test.tsx` | the way of [Using the packages](../guide/using-the-packages.md) |

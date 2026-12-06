@@ -7,7 +7,6 @@ the [Open Knowledge Format](https://okf.md) (OKF).
 | --- | --- |
 | `@okfmono/okf` | reads a bundle and checks it against every consumer rule of OKF v0.3: front matter, the resolver, the metadata model, trust and lifecycle, warning blocks, the outline, findings |
 | `@okfmono/okf-index` | builds a SQLite index from read bundles and searches it with facets of trust and lifecycle |
-| `@okfmono/okf-knowledge-base` | imports original bundles into one knowledge base bundle and reads it through its maps |
 | `@okfmono/okf-react` | renders pages in React: Markdown, warning blocks, trust display, contract card, with labels in English and German |
 
 ```bash

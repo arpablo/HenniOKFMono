@@ -187,10 +187,6 @@ export type Hit = {
   markers: Markers;
   /** When "Current only" put this page in place of a deprecated hit: that hit's title. */
   replacementFor: string | null;
-  /**
-   * The other files that are the same information object and match too: one hit per object.
-   */
-  variants: Array<{ href: string; route: string }>;
 };
 
 export type FacetCount = { value: string; title: string; count: number };
@@ -225,8 +221,6 @@ type Candidate = {
   excerpt: Segment[];
   facts: PageFacts | null;
   replacementFor: string | null;
-  /** The other files of the same information object that match too. */
-  variants: PageRow[];
 };
 
 const EMPTY: SearchResult = {
@@ -293,24 +287,7 @@ export function search(
       excerpt: segments(r.excerpt),
       facts: pageFacts(page, usesTrust, now),
       replacementFor: null,
-      variants: [],
     };
-  });
-
-  // One hit per information object: files of one bundle that carry the
-  // same identifier stand under the first of them.
-  const first = new Map<string, Candidate>();
-  list = list.filter((c) => {
-    const id = c.page.frontMatter?.["x-henni-id"];
-    if (typeof id !== "string" || id === "") return true;
-    const key = `${c.page.bundle}\u0001${id}`;
-    const head = first.get(key);
-    if (!head) {
-      first.set(key, c);
-      return true;
-    }
-    head.variants.push(c.page);
-    return false;
   });
 
   const perBundle = new Map<string, FacetCount>();
@@ -363,7 +340,6 @@ export function search(
     excerpt: c.excerpt,
     markers: c.facts?.markers ?? NO_MARKERS,
     replacementFor: c.replacementFor,
-    variants: c.variants.map((v) => ({ href: pageHrefOf(v.bundle, v.route), route: v.route })),
   }));
   return { hits, total: list.length, bundles, facets };
 }
@@ -396,7 +372,6 @@ function currentOnly(list: Candidate[], now: Date): Candidate[] {
       excerpt: startOfText(r),
       facts: pageFacts(r, usesTrust, now),
       replacementFor: c.page.title,
-      variants: [],
     });
   }
   return out;

@@ -3,6 +3,15 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-06: the knowledge base is removed
+
+- The package `@okfmono/okf-knowledge-base` (import, rewriting of links,
+  maps) is removed, and with it the grouping of files with the same
+  `x-henni-id` into one search hit and the pages about it in `knowledge/`
+  (decision 4). Determination G is void.
+- **Tests:** 12 test files, 145 tests pass, 6 skip without
+  `OKF_TEST_BUNDLES`.
+
 ## 2026-12-06: the monorepo is set up
 
 - **Workspace:** npm workspaces `packages/*` and `apps/*`; one
@@ -30,4 +39,3 @@ Update after every step.
 - Confirmation of the determinations in `decisions.md`.
 - Publishing the packages to a registry.
 - Search: stemming.
-- The import with a large bundle, CRLF line ends and a second language.

@@ -1,14 +1,14 @@
 ---
 type: Guide
 title: Start here
-description: The repository in one page, the four packages in one line each, the rules that matter most, and how to read this bundle as a person or a language model.
+description: The repository in one page, the three packages in one line each, the rules that matter most, and how to read this bundle as a person or a language model.
 tags: [overview, onboarding, agents]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T06:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T06:20:00Z" }
 ---
 
 # What this repository is
 
-An npm workspace of TypeScript packages for applications that work with
+An npm workspace of three TypeScript packages for applications that work with
 OKF bundles. It holds no application yet; `apps/` is the place for them.
 The packages are consumed as TypeScript source, without a build step: an
 application (Next.js, a script run with a TypeScript runner, Vitest)
@@ -18,13 +18,11 @@ compiles them along with its own code.
 | --- | --- |
 | [`@okfmono/okf`](../packages/okf.md) | reads a bundle: front matter, timestamps, actors, the resolver, the metadata model, trust, warning blocks, the outline, findings |
 | [`@okfmono/okf-index`](../packages/okf-index.md) | builds a SQLite index from read bundles, reads it, searches it with facets of trust and lifecycle |
-| [`@okfmono/okf-knowledge-base`](../packages/okf-knowledge-base.md) | imports original bundles into one knowledge base bundle and reads it through its maps |
 | [`@okfmono/okf-react`](../packages/okf-react.md) | renders pages in React: Markdown, warning blocks, trust display, contract card, head line, with labels in English and German |
 
 # The rules that matter most
 
-- **Never change a bundle you read.** The reading core only reads; the
-  import writes only the knowledge base bundle it owns.
+- **Never change a bundle you read.** The packages only read bundles.
 - **Never reject a bundle.** Whatever does not follow OKF becomes a
   finding; the bundle is still read and shown.
 - **One resolver.** Every link, image and path field goes through

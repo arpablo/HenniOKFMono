@@ -11,8 +11,7 @@ This repository holds reusable packages for applications that work with
 bundles in the [Open Knowledge Format](https://okf.md) (OKF): folders of
 Markdown pages with YAML front matter and an `index.md` per folder. The
 packages read bundles, check them against the rules of OKF v0.3, index and
-search them, render their pages in React, and import several bundles into
-one knowledge base bundle.
+search them, and render their pages in React.
 
 This folder is itself an OKF 0.3 bundle. It explains the repository to
 whoever has to work in it, a person or a language model. A model that
@@ -26,7 +25,7 @@ modules and the rules of the work before it opens a line of code.
 2. [Repository layout](structure/repository-layout.md) and
    [Package graph](structure/package-graph.md): where everything lies and
    which package may use which.
-3. The four packages under [Packages](packages/index.md).
+3. The three packages under [Packages](packages/index.md).
 4. The ideas behind them under [Concepts](concepts/index.md).
 5. [Working in the repository](guide/working-in-the-repository.md) before
    changing anything.
@@ -36,6 +35,6 @@ modules and the rules of the work before it opens a line of code.
 * [Guide](guide/index.md) - Start here, working in the repository, using the packages in an application, adding a package.
 * [Structure](structure/index.md) - The layout of the repository and the dependencies between the packages.
 * [Packages](packages/index.md) - One page per package: purpose, modules, exports, behaviour, tests.
-* [Concepts](concepts/index.md) - OKF as the packages read it, trust and lifecycle, the index and the search, links between bundles, the knowledge base bundle.
+* [Concepts](concepts/index.md) - OKF as the packages read it, trust and lifecycle, the index and the search, links between bundles.
 * [Reference](reference/index.md) - The 93 consumer rules of OKF v0.3, the finding codes, the tests.
 * [Changes](log.md) - What changed in this bundle, newest first.

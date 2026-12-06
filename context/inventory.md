@@ -38,15 +38,6 @@ State: 2026-12-06.
 | `search.ts` | the full-text search with facets | `Segment`, `MIN_LENGTH`, `MAX_LENGTH`, `PAGE_SIZE`, `API_LIMIT`, `SUGGESTIONS`, `OPEN`, `CLOSE`, `STATUS_VALUES`, `STALE_VALUES`, `StaleValue`, `ftsQuery`, `segments`, `Markers`, `NO_MARKERS`, `PageFacts`, `pageFacts`, `markersOf`, `replacementOf`, `SearchFilter`, `hasFacet`, `Hit`, `FacetCount`, `SearchResult`, `search`, `locationOf`, `Suggestion`, `suggestions`, `readFilter` |
 | `view.ts` | what a reading page needs: files, addresses, start page, table of contents | `TocEntryView`, `TocGroupView`, `TocSectionView`, `MediaView`, `BundleView`, `bundleView`, `pageHref`, `mediaView`, `bundleLinkHref`, `startHref`, `tableOfContents` |
 
-## `@okfmono/okf-knowledge-base`
-
-| Module | What | Exports |
-| --- | --- | --- |
-| `import.ts` | the import of an original into a knowledge base bundle | `ID_KEY`, `ORIGIN_KEY`, `LANG_KEY`, `MAP_TYPE`, `MAP_FOLDER`, `INTRODUCTION_TYPE`, `INTRODUCTION_FOLDER`, `IMAGE_FOLDER`, `FILE_FOLDER`, `KNOWLEDGE_BASE_TITLE`, `IMPORT_FINDINGS`, `ImportFindingCode`, `ImportFinding`, `Origin`, `MappedType`, `ImportOptions`, `ImportCounts`, `ImportResult`, `textFingerprint`, `withOrigins`, `introductionOf`, `importInto` |
-| `links.ts` | rewriting the targets of links, images and path fields in place | `rewriteLinks`, `rewriteWarningImages`, `rewritePathFields`, `pathFields` |
-| `maps.ts` | the maps as navigation | `MapNode`, `KnowledgeMap`, `ioOf`, `isMap`, `readMaps`, `withMap`, `hrefUnder`, `mapFor`, `mapsWith`, `variantsOf`, `mapToc` |
-| `param.ts` | the address parameter of the map | `MAP_PARAM` |
-
 ## `@okfmono/okf-react`
 
 | Module | What | Exports |
@@ -74,8 +65,6 @@ State: 2026-12-06.
 | --- | --- |
 | `packages/okf-index/test/okf-trust.test.ts` | tiers, staleness, replacements on the index of the fixtures |
 | `packages/okf-index/test/search.test.ts` | the search |
-| `packages/okf-knowledge-base/test/knowledge-base-import.test.ts` | the import |
-| `packages/okf-knowledge-base/test/knowledge-base-maps.test.ts` | maps, the table of contents under a map, one hit per information object |
 | `packages/okf-react/test/labels.test.ts` | the labels |
 | `packages/okf-react/test/reading.test.tsx` | the components |
 | `packages/okf/test/findings.test.ts` | codes, severities, conformance |
@@ -91,4 +80,4 @@ State: 2026-12-06.
 
 ## Frame
 
-`package.json` (workspaces, scripts), `package-lock.json`, `tsconfig.json`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.editorconfig`, `.nvmrc`, `.gitignore`, `.github/workflows/check.yml`, `LICENSE`, `NOTICE`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `apps/README.md`, `knowledge/` (25 files).
+`package.json` (workspaces, scripts), `package-lock.json`, `tsconfig.json`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.editorconfig`, `.nvmrc`, `.gitignore`, `.github/workflows/check.yml`, `LICENSE`, `NOTICE`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `apps/README.md`, `knowledge/` (23 files).

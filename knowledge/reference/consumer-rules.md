@@ -3,7 +3,7 @@ type: Reference
 title: OKF v0.3 consumer rules
 description: Every normative rule of OKF v0.3 that a consumer of bundles can meet, numbered 1 to 93, with how the packages of this repository handle it; the tests name these numbers.
 tags: [okf, rules, conformance, tests]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T06:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T06:20:00Z" }
 ---
 
 # How to read this list
@@ -42,14 +42,14 @@ column are listed in [Finding codes](findings.md).
 | 14 | §4 | P; C MAY | no duplicate keys; consumers may reject | rejected, `front-matter` |
 | 15 | §4 | P | quote values that look like numbers or booleans | read as text, `value-unquoted` |
 | 16 | §4 | P | no custom YAML tags | unknown tag makes the block unreadable |
-| 17 | §4 | P | a modifying producer does not re-serialize unchanged values | the reading core modifies no bundle; the import of `@okfmono/okf-knowledge-base` changes only its own keys and keeps every other line byte for byte (`setKeys`) |
+| 17 | §4 | P | a modifying producer does not re-serialize unchanged values | n/a: the packages modify no bundle |
 | 18 | §4.1 | P; C MUST | `type` required; accept unknown types | any string accepted, shown as it is |
 | 19 | §4.1 | C MAY | title from the file name if absent | `title`, first heading, file name |
 | 20 | §4.1 | – | `description` for index entries, snippets, previews | head line, tiles, search, agent tools |
 | 21 | §4.1 | – | `resource` is the canonical URI of the asset | resolved as a path field, linked by kind |
 | 22 | §4.1 | – | `tags` is a list of short strings | list; scalar is one tag |
 | 23 | §4.1 | P; C MUST NOT | extension keys at any level; never reject them | kept, "All front matter", `extension-unprefixed` |
-| 24 | §4.1 | P MUST | a modifying producer keeps unknown keys | the import keeps every key of the original, extension keys included |
+| 24 | §4.1 | P MUST | a modifying producer keeps unknown keys | n/a: the packages modify no bundle |
 | 25 | §4.2 | – | CommonMark with GFM tables and `[^label]` footnotes | `remark-gfm`; footnote attributes kept |
 | 26 | §4.2 | – | conventional headings Schema, Examples, Computation | ordinary headings; Computation for the contract |
 | 27 | §4.2, §5.1 | – | attribute a claim with a footnote labeled by `sources[].id` | footnote citations |
@@ -116,7 +116,7 @@ column are listed in [Finding codes](findings.md).
 | 68 | §8 | C MAY | make an index for a directory without one | the folder is a level of the outline without page |
 | 69 | §8.1 | – | root keys `okf_version`, `title`, `description`, `license` | "Bundle metadata"; license as path or SPDX text |
 | 70 | §8.1 | – | extension keys of the root index apply to the bundle | "All front matter" of the bundle page |
-| 71 | §8.1 | P MUST | a regenerating producer keeps the root front matter | the reading core never writes; the import writes the root `index.md` of the knowledge base bundle only, never one of an original |
+| 71 | §8.1 | P MUST | a regenerating producer keeps the root front matter | n/a: the packages never write an `index.md` |
 | 72 | §8.1 | P SHOULD | every bundle has a root `index.md` with `okf_version` | `index-missing`, `okf-version-missing` |
 
 ### §9 Log files

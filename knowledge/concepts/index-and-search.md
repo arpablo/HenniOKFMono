@@ -1,9 +1,9 @@
 ---
 type: Concept
 title: The index and the search
-description: The tables of the SQLite index, how it is built and swapped, the full-text search with its weights and facets, "Current only", and one hit per information object.
+description: The tables of the SQLite index, how it is built and swapped, the full-text search with its weights and facets, and "Current only".
 tags: [index, sqlite, search, fts5, facets]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T06:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T06:20:00Z" }
 ---
 
 # The index
@@ -53,10 +53,3 @@ replacement of a deprecated hit in its place (`replacementFor`).
 
 `suggestions()` answers from titles only, at most eight. `readFilter()`
 reads the facets of an address; an unknown value counts as not set.
-
-# One hit per information object
-
-In a knowledge base bundle one information object can lie in several
-files: variants that differ only in a link. Files of one bundle with the
-same `x-henni-id` in their front matter give one hit; the others stand in
-its `variants`. Two objects with the same title stay two hits.

@@ -3,7 +3,7 @@ type: Reference
 title: Finding codes
 description: Every finding code of the reading core with its severity, the rule of OKF it concerns, whether it decides conformance, and its English label.
 tags: [okf, findings, conformance]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T06:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T06:20:00Z" }
 ---
 
 # What a finding is
@@ -76,9 +76,3 @@ the packages of this repository define them but do not emit them.
 | `sources-file` | error | application |  | List of sources faulty |
 | `source-fetch` | error | application |  | Source not fetched |
 | `source-empty` | warning | application |  | Source without bundle |
-
-# The import has codes of its own
-
-The import into a knowledge base bundle reports in its own list,
-`IMPORT_FINDINGS` of `@okfmono/okf-knowledge-base/import`. They are
-described in [The knowledge base bundle](../concepts/knowledge-base-bundle.md).
