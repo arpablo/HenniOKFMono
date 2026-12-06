@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ImageViewer } from "@okfmono/okf-react/image-viewer";
+import { SearchField } from "@okfmono/okf-react/search-field";
 import { HeaderAccountMenu } from "@okfmono/okf-next/pages";
 import { LanguageSwitch } from "../components/language-switch";
 import { getTexts } from "../i18n/server";
@@ -42,18 +43,13 @@ export default async function Layout({ children }: { children: ReactNode }) {
               aria-label={t.app.menu}
               className="order-last flex w-full flex-wrap items-center gap-4 md:order-none md:w-auto md:flex-1"
             >
-              <form action="/search" role="search" className="flex items-center">
-                <label className="sr-only" htmlFor="header-search">
-                  {t.searchPage.field}
-                </label>
-                <input
-                  id="header-search"
-                  type="search"
-                  name="q"
-                  placeholder={t.app.search}
-                  className="w-40 rounded-okf border border-okf-faint bg-okf-canvas px-3 py-1.5 text-sm text-okf-ink sm:w-56"
-                />
-              </form>
+              <SearchField
+                action="/search"
+                suggest="/api/search?suggest=1"
+                label={t.searchPage.field}
+                placeholder={t.app.search}
+                t={t}
+              />
               <Link href="/graph" className="text-sm text-okf-ink hover:text-okf-accent">
                 {t.app.graph}
               </Link>

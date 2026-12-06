@@ -3,7 +3,7 @@ type: Application
 title: Bundle viewer
 description: The web application @okfmono/bundle-viewer, which shows exactly one OKF bundle from a configured directory or zip file - its configuration, routes, how it keeps the index current, its languages, and its tests.
 tags: [app, nextjs, viewer, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T16:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T10:00:00Z" }
 ---
 
 # What it is for
@@ -73,6 +73,7 @@ starts the first build when the server starts.
 | `/tags/<tag>` | the pages with a tag, by title; a tag of the head line of a page links here; a tag no page carries is 404 |
 | `/about` | title, OKF version, page count, conformance, time of the build, the source and the findings |
 | `/media/<file>?v=…` | a file of the bundle that the index lists as media; everything else is 404 |
+| `/api/search?q=…` | the search as JSON, with the facets `type`, `status`, `tier`, `stale` and `current=1`; with `suggest=1` at most eight titles for the search field of the header; 400 for a query over 200 characters, 503 without an index |
 | `/api/graph?page=<pageId>&depth=1\|2` | the local graph of a page as JSON, for the panel `LocalGraph`; 400 for a malformed request, 503 without an index |
 | `/sign-in?next=…` | signing in with username and password or a passkey; `next` is a path of the application to return to. While there is no account, the form for the first admin with the setup token |
 | `/account` | the own account: password, passkeys, signing out; for every signed-in role |

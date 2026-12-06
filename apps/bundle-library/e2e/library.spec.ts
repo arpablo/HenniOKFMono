@@ -171,10 +171,29 @@ test.describe("tags", () => {
   });
 });
 
+test.describe("the search field", () => {
+  test("suggests titles of every bundle with the bundle as context", async ({ page }) => {
+    await page.goto("/");
+    const field = page.getByRole("combobox", { name: "Search the library" });
+    await field.fill("water");
+    const option = page
+      .getByRole("listbox", { name: "Suggestions" })
+      .getByRole("option", { name: /Water the beds/ });
+    await expect(option).toContainText("Garden Guide");
+    await option.click();
+    await expect(page.getByRole("heading", { level: 1, name: "Water the beds" })).toBeVisible();
+    const answer = await page.request.get("/api/search?q=lamp&folder=machines");
+    const titles = (await answer.json()).hits.map((h: { title: string }) => h.title);
+    expect(titles).toContain("Set up the lamp");
+    expect(titles).not.toContain("Water the beds");
+    expect((await page.request.get("/api/search?q=lamp&folder=nowhere")).status()).toBe(404);
+  });
+});
+
 test.describe("search", () => {
   test("over every bundle, by bundle, and in a folder", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("searchbox", { name: "Search the library" }).fill("lamp");
+    await page.getByRole("combobox", { name: "Search the library" }).fill("lamp");
     await page.keyboard.press("Enter");
     const hits = page.getByRole("list", { name: "Results" });
     await expect(hits.getByRole("link", { name: "Water the beds" })).toBeVisible();

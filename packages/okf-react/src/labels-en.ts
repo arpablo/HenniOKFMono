@@ -243,6 +243,9 @@ export const okfEn = {
     noError: "none",
   },
   search: {
+    suggestions: "Suggestions",
+    fieldHint:
+      "Arrow keys choose a suggestion, Enter opens it or the search page, Escape closes the suggestions.",
     results: "Results",
     none: "No results for “{q}”.",
     count: "{n} results",

@@ -30,6 +30,7 @@
     "./navigation": "./src/navigation.tsx",
     "./path-field": "./src/path-field.tsx",
     "./search-results": "./src/search-results.tsx",
+    "./search-field": "./src/search-field.tsx",
     "./sources": "./src/sources.tsx",
     "./styles.css": "./src/styles.css",
     "./tags": "./src/tags.tsx",

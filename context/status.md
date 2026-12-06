@@ -144,6 +144,15 @@ Update after every step.
   `OKF_TEST_BUNDLES`; 26 browser tests of the viewer and 26 of the
   library pass.
 
+## 2026-12-07: suggestions in the search field
+
+- **`@okfmono/okf-react`:** `search-field` with `SearchField`, a combobox
+  in the header that suggests up to eight titles while typing; without
+  JavaScript a plain form to the search page.
+- **Both applications:** `/api/search` gives the search as JSON and, with
+  `suggest=1`, the suggestions; the header uses `SearchField`
+  (determinations BS and BT).
+
 ## Open
 
 - The bundle viewer and the bundle library are tested with small bundles

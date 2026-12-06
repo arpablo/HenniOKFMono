@@ -112,6 +112,7 @@ State: 2026-12-06.
 | `media-view.ts` | the shape of a file to embed or link | `MediaView` |
 | `navigation.tsx` | breadcrumb, previous and next, table of contents | `Breadcrumbs`, `PageNeighbours`, `TableOfContents` |
 | `path-field.tsx` | a path field as link or text | `Lookup`, `PathFieldView` |
+| `search-field.tsx` | the search field of a header with suggestions (client) | `SearchSuggestion`, `SearchField` |
 | `search-results.tsx` | the parts of a search page | `Excerpt`, `ResultCount`, `BundleFilter`, `SearchFacets`, `SearchHits`, `Paging` |
 | `sources.tsx` | the list of sources and their state | `SourceList` |
 | `styles.css` | the shared style sheet for Tailwind CSS 4 | tokens `--*-okf-*`, classes `okf-*` |
@@ -133,7 +134,7 @@ State: 2026-12-06.
 | `src/components/reading-page.tsx` | a page of the bundle: `ReadingPage`, with a place for the comments |
 | `src/components/comments.tsx` | the comments below a page: `Comments` |
 | `src/components/language-switch.tsx`, `notices.tsx` | `LanguageSwitch`; `NotConfiguredNotice`, `UnreadableNotice` |
-| `src/app/` | `layout`, `page` (start), `read/[...route]`, `search`, `graph`, `tags` with `[tag]`, `about`, `not-found`, `actions` (`setLocale`), `media/[...path]/route`, `api/graph/route`, `globals.css`; `account-actions` (the server actions of accounts and comments), `sign-in`, `account`, `users`, `api/auth/[...all]/route`, `mcp/route` |
+| `src/app/` | `layout`, `page` (start), `read/[...route]`, `search`, `graph`, `tags` with `[tag]`, `about`, `not-found`, `actions` (`setLocale`), `media/[...path]/route`, `api/graph/route`, `api/search/route`, `globals.css`; `account-actions` (the server actions of accounts and comments), `sign-in`, `account`, `users`, `api/auth/[...all]/route`, `mcp/route` |
 | `src/instrumentation.ts` | the first build and the first admin at start |
 | `test/app.test.ts` | Vitest |
 | `e2e/reading.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/bundle/` | Playwright with axe, and the bundle they read |
@@ -158,7 +159,7 @@ State: 2026-12-06.
 | `src/components/comments.tsx` | the comments below a page: `Comments` |
 | `src/components/bundle-choice.tsx` | `BundleChoice`, the form that picks a bundle for `/graph` and `/tags` |
 | `src/components/language-switch.tsx`, `notices.tsx` | `LanguageSwitch`; `NotConfiguredNotice`, `EmptyNotice` |
-| `src/app/` | `layout`, `page` (start), `folders/[id]`, `bundles/[slug]` with `read/[...route]`, `graph`, `tags` with `[tag]`, `search`, `about`, `not-found`, `actions`, `media/[slug]/[...path]/route`, `folder-image/[id]/route`, `api/graph/route`, `globals.css`; `account-actions`, `sign-in`, `account`, `users`, `api/auth/[...all]/route`, `mcp/route` |
+| `src/app/` | `layout`, `page` (start), `folders/[id]`, `bundles/[slug]` with `read/[...route]`, `graph`, `tags` with `[tag]`, `search`, `about`, `not-found`, `actions`, `media/[slug]/[...path]/route`, `folder-image/[id]/route`, `api/graph/route`, `api/search/route`, `globals.css`; `account-actions`, `sign-in`, `account`, `users`, `api/auth/[...all]/route`, `mcp/route` |
 | `public/illustrations/` | `folder.webp`, `bundle.webp` |
 | `test/app.test.ts` | Vitest |
 | `e2e/library.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/library/` | Playwright with axe, and the library they read |
@@ -183,6 +184,7 @@ State: 2026-12-06.
 | `packages/okf-react/test/components.test.tsx` | findings, sources, navigation, "Linked from", search parts |
 | `packages/okf-react/test/graph.test.tsx` | legend, list, notices, local graph and viewer before opening |
 | `packages/okf-react/test/labels.test.ts` | the labels |
+| `packages/okf-react/test/search-field.test.tsx` | the search field before any input |
 | `packages/okf-react/test/accounts.test.tsx` | the components of accounts, tokens and comments |
 | `packages/okf-accounts/test/accounts.test.ts` | roles, the first admin, accounts, the last admin, API keys, who sends a request |
 | `packages/okf-comments/test/comments.test.ts` | the comments |

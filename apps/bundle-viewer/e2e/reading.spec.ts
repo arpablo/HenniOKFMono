@@ -89,7 +89,7 @@ test.describe("files of the bundle", () => {
 test.describe("search", () => {
   test("finds a page and filters by type", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("searchbox", { name: "Search the bundle" }).fill("shade");
+    await page.getByRole("combobox", { name: "Search the bundle" }).fill("shade");
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/search\?q=shade/);
     const hits = page.getByRole("list", { name: "Results" });
@@ -99,6 +99,32 @@ test.describe("search", () => {
     await page.getByRole("button", { name: "Search", exact: true }).click();
     await expect(page).toHaveURL(/type=Task/);
     await expect(hits.getByRole("link", { name: "Set up the lamp" })).toBeVisible();
+  });
+});
+
+test.describe("the search field", () => {
+  test("suggests titles while typing and opens the chosen one", async ({ page }) => {
+    await page.goto("/");
+    const field = page.getByRole("combobox", { name: "Search the bundle" });
+    await field.fill("set up");
+    const list = page.getByRole("listbox", { name: "Suggestions" });
+    await expect(list.getByRole("option", { name: /Set up the lamp/ })).toBeVisible();
+    await expect(field).toHaveAttribute("aria-expanded", "true");
+    await accessible(page);
+    await field.press("Escape");
+    await expect(list).toBeHidden();
+    await field.press("ArrowDown");
+    await expect(list.getByRole("option", { name: /Set up the lamp/ })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    await field.press("Enter");
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Set up the lamp" }),
+    ).toBeVisible();
+    const answer = await page.request.get("/api/search?suggest=1&q=set%20up");
+    expect((await answer.json()).suggestions[0]).toMatchObject({ title: "Set up the lamp" });
+    expect((await page.request.get(`/api/search?q=${"x".repeat(201)}`)).status()).toBe(400);
   });
 });
 

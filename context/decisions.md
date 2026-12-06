@@ -337,4 +337,14 @@ AT to BG were withdrawn by decision 17.
 
 ## Determined by Claude, unconfirmed
 
-None at present. The next determination gets the letter BS.
+- **BS. The search field with suggestions stays in the header as a
+  field**, as it was here, and gets the behaviour of the field with
+  suggestions it is ported from: up to eight titles after 150 ms, the
+  arrow keys, Enter, Escape, a click outside. It does not become a
+  magnifier that opens a panel. An option holds no link (axe:
+  nested-interactive); a click on it opens the page.
+- **BT. `/api/search` in both applications** gives the search as JSON as
+  well, not only the suggestions (`suggest=1`), as the route it is ported
+  from does; open to everyone, messages in English.
+
+The next determination gets the letter BU.

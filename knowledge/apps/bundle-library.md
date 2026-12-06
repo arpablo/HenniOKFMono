@@ -3,7 +3,7 @@ type: Application
 title: Bundle library
 description: The web application @okfmono/bundle-library, which shows several OKF bundles from the sources named in a library file, sorted into folders - the library file, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T16:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T10:00:00Z" }
 ---
 
 # What it is for
@@ -138,6 +138,7 @@ fails otherwise, the last state stays and the error goes to the log.
 | `/about` | the library file, the bundles with their conformance, the errors of the file, folders that name missing bundles, the sources and every finding |
 | `/media/<slug>/<file>?v=…` | a file of a bundle that the index lists as media; everything else is 404 |
 | `/folder-image/<id>?v=…` | the cover image of a folder |
+| `/api/search?q=…&bundle=…&folder=…` | the search over every bundle as JSON, with the facets; with `suggest=1` at most eight titles of every bundle for the search field of the header, the title of the bundle as context; 400 for a query over 200 characters, 404 for an unknown folder, 503 without an index |
 | `/api/graph?bundle=<slug>&page=<pageId>&depth=1\|2` | the local graph of a page as JSON; 400 for a malformed request, 404 for an unknown bundle |
 | `/sign-in?next=…` | signing in with username and password or a passkey; `next` is a path of the application to return to. While there is no account, the form for the first admin with the setup token |
 | `/account` | the own account: password, passkeys, signing out; for every signed-in role |

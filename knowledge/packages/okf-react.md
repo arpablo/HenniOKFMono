@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-react"
 description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, "Linked from", search results, the tag cloud, the graph, the image viewer, accounts with the user management, and comments), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
 tags: [package, react, rendering, i18n, trust, tailwind, graph, tags]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T16:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T10:00:00Z" }
 ---
 
 # What it is for
@@ -17,7 +17,7 @@ contents, the panel "Linked from", the parts of a search page, the tag
 cloud and the list of the pages of a tag, the graph
 of a bundle and the local graph of a page, and the image viewer, and the forms of accounts and comments. The
 components are server components of React 19 except `tier-badge`,
-`graph-canvas`, `local-graph`, `image-viewer`, `accounts` and `auth-client`, which are client
+`graph-canvas`, `local-graph`, `image-viewer`, `search-field`, `accounts` and `auth-client`, which are client
 components; they set class names `okf-*`, take every word from a set of
 labels `t`, and get their look from the shared style sheet `styles.css`,
 which needs Tailwind CSS 4.
@@ -43,6 +43,7 @@ which needs Tailwind CSS 4.
 | `graph-parts` | the legend of the colours and the list of the pages with their links out and in | `GraphLegend`, `GraphList` |
 | `graph-view` | the graph of a bundle: count, drawing, legend, list, or a notice | `GraphView` |
 | `local-graph` | the panel of the local graph of a page, loaded from a route of the application, one or two steps (client) | `LocalGraph` |
+| `search-field` | the search field of a header: a form to the search page that works without JavaScript, and a combobox that suggests up to eight titles from an address of the application while typing (client) | `SearchField`, `SearchSuggestion` |
 | `image-viewer` | the dialog that shows an image of a page body large; once per layout (client) | `ImageViewer`, `VIEWER_IMAGES` |
 | `accounts` | (client) signing in with username and password or a passkey, the first admin, the menu of the account, signing out, the own account with password and passkeys, the user management with role, password, ban, delete and the API keys of agents, a key shown once; the first admin and the user management take server actions in the shape of `useActionState` | `SignInForm`, `FirstAdminForm`, `AccountMenu`, `SignOutButton`, `AccountManager`, `UserManager`, `UserActions`, `AccountState`, `AccountAction`, `FirstAdminState`, `FirstAdminAction` |
 | `auth-client` | (client) the client of the accounts library in the browser, with the plugins for username, admin and passkeys | `authClient` |
