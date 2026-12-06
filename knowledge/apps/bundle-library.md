@@ -3,7 +3,7 @@ type: Application
 title: Bundle library
 description: The web application @okfmono/bundle-library, which shows several OKF bundles from the sources named in a library file, sorted into folders - the library file, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T14:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T16:00:00Z" }
 ---
 
 # What it is for
@@ -30,10 +30,12 @@ The variables of the environment, read by `src/lib/config.ts` and `@okfmono/okf-
 | Variable | Meaning |
 | --- | --- |
 | `OKF_LIBRARY` | the path of the library file; relative paths count from the working directory of the server. Required. |
-| `OKF_DATA` | the directory of the index (`index.sqlite`) and of fetched and unpacked sources (`storage/`) and of the accounts (`accounts.sqlite`); `.data` by default. It belongs to the application alone. |
+| `OKF_DATA` | the directory of the index (`index.sqlite`) and of fetched and unpacked sources (`storage/`) and of the accounts (`users/`); `.data` by default. It belongs to the application alone. |
 | `OKF_REFRESH_SECONDS` | how often a request looks whether the library file or a source changed; 60 by default, at least 5 |
-| `OKF_ADMIN_LOGIN`, `OKF_ADMIN_PASSWORD` | the login and password of the first admin, created at start while there is no admin; afterwards they change nothing and may be removed |
-| `OKF_ADMIN_NAME` | the name of the first admin shown on the pages; the login by default |
+| `OKF_SETUP_TOKEN` | the token that creates the first admin on the page to sign in while there is no account; afterwards it may be removed |
+| `OKF_URL` | the main address, such as `https://<subdomain>.<domain>`; passkeys are bound to its host. Without it the address of the development server applies |
+| `OKF_AUTH_SECRET` | the session secret, at least 32 characters; without it one is generated in `users/secret` |
+| `OKF_SIGN_IN_LIMIT` | sign-in attempts per minute and address; 30 by default |
 
 The token of a Git source stands in its own variable, named in the source
 as `tokenVariable` and starting with `OKF_SOURCE_`; it is never written
@@ -137,18 +139,18 @@ fails otherwise, the last state stays and the error goes to the log.
 | `/media/<slug>/<file>?v=…` | a file of a bundle that the index lists as media; everything else is 404 |
 | `/folder-image/<id>?v=…` | the cover image of a folder |
 | `/api/graph?bundle=<slug>&page=<pageId>&depth=1\|2` | the local graph of a page as JSON; 400 for a malformed request, 404 for an unknown bundle |
-| `/sign-in?next=…` | signing in with login and password; `next` is a path of the application to return to |
-| `/account` | the own name and password; for a signed-in account |
-| `/admin/accounts` | the accounts: create, change the role, lock, set a password, remove; for an admin, 404 for others |
-| `/admin/accounts/<id>` | the access tokens of an agent: issue one (shown once), revoke; the address of the MCP endpoint |
-| `/api/mcp` | the MCP endpoint for agents over every bundle of the library, with `Authorization: Bearer <token>`: the protocol 2026-07-28 with skills, and stateless Streamable HTTP of the 2025 era; 401 without a valid token |
+| `/sign-in?next=…` | signing in with username and password or a passkey; `next` is a path of the application to return to. While there is no account, the form for the first admin with the setup token |
+| `/account` | the own account: password, passkeys, signing out; for every signed-in role |
+| `/users` | the user management: create accounts, set role and password, ban, delete, and the API keys of agents (shown once); for an admin, the start page for others |
+| `/api/auth/…` | the routes of the accounts library: signing in and out, the session, the password, passkeys |
+| `/mcp` | the MCP endpoint for agents over every bundle of the library, POST only, with the API key of an agent in `Authorization: Bearer okfa_…`: the protocol 2026-07-28 with skills, and the revisions of 2025 without a session; 401 without a key or with a session only, 403 for another role, 405 for GET and DELETE |
 
 # Accounts and comments
 
 The application has the accounts, comments and MCP endpoint of
 [@okfmono/okf-next](../packages/okf-next.md), as
 [Accounts, comments and MCP](../concepts/accounts-and-mcp.md) describes.
-`accounts.sqlite` lies in `OKF_DATA`. The header shows "Sign in" or the
+The accounts lie in `users/` of `OKF_DATA`. The header shows "Sign in" or the
 menu of the account; below every reading page of a bundle stand its comments, for a
 signed-in user or admin, or the way to sign in. `src/lib/instance.ts`
 sets up the accounts with the data directory; `src/app/account-actions.ts`
@@ -178,7 +180,7 @@ apps/bundle-library/
   src/lib/                  configuration, the library file, folders, addresses,
                             the library and its index, the type of an image,
                             the scope of a tag page, the setup of the accounts
-  src/instrumentation.ts    the first read and the first admin at start
+  src/instrumentation.ts    the first read and the setup of the accounts at start
   test/app.test.ts          Vitest
   e2e/                      Playwright specs and the library they read
 ```
@@ -201,9 +203,13 @@ apps/bundle-library/
   and a folder, the tags of a page, the media route, the search over all, by bundle and in a folder, the page about the library,
   German, and the tiles and contents on a phone; axe with WCAG 2.1 AA on
   every page.
-  The accounts (`e2e/accounts.spec.ts`): a wrong password, the way to
-  sign in from a page and from a closed page, an admin who creates a user,
-  who comments with markup that stays text, 404 for a user on the
-  accounts, the admin who removes the comment, and an agent whose token
-  reads over MCP with a client of the SDK. The first admin comes from
-  `playwright.config.ts` with values only for the tests.
+  The accounts: the project "setup" (`e2e/accounts.setup.ts`) creates the
+  first admin on the page to sign in, first with a wrong and then with the
+  setup token of `playwright.config.ts`, then a user and an agent with an
+  API key in the user management, and remembers the sessions.
+  `e2e/accounts.spec.ts`: a wrong password, the way to sign in from a page
+  and back, the gates of `/users` and `/account`, a user who comments with
+  markup that stays text, the admin who removes the comment of another,
+  the last admin who cannot be demoted, the key of the agent read with
+  clients of the protocol 2026-07-28 and of the SDK 1, and 401 without a
+  key or with a session, 405 for GET.

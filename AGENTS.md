@@ -16,7 +16,7 @@ agent, comments, the MCP endpoint, and their pages in Next.js) carry `apps/bundl
 shows exactly one OKF bundle whose path is configured in `OKF_BUNDLE`, and
 `apps/bundle-library`, which shows several bundles from the sources of a
 library file (`OKF_LIBRARY`), sorted into folders. Both have a tag
-cloud, the graph view, sign-in, comments and `/api/mcp`; `examples/`
+cloud, the graph view, sign-in, comments, `/users` and `/mcp`; `examples/`
 holds five example bundles.
 The bundle `knowledge/` explains the repository. Details in
 `context/status.md`, open points below.
@@ -42,10 +42,10 @@ compiles them along with its own code.
 | `packages/okf-sources/` | the sources of bundles: directory, zip file, Git repository, each with one bundle or several; the list of sources, fetching, unpacking |
 | `packages/okf-index/` | the SQLite index: configuration, schema, build, read, search, the views of a reading page |
 | `packages/okf-react/` | the React components, their labels in English and German, and the shared style sheet `src/styles.css` for Tailwind CSS 4 |
-| `packages/okf-accounts/` | accounts with the roles user, admin and agent, passwords, sessions, access tokens, in one SQLite file |
+| `packages/okf-accounts/` | accounts with the roles user, admin and agent on Better Auth: passwords, passkeys, sessions, the API keys of agents, in one SQLite file |
 | `packages/okf-comments/` | the comments on the pages of a bundle |
-| `packages/okf-mcp/` | the MCP server over the index, with skills, for agents with a token |
-| `packages/okf-next/` | accounts, comments and MCP in Next.js: cookie, server actions, the pages as server components, the MCP route |
+| `packages/okf-mcp/` | the MCP server over the index, with skills, for agents with an API key |
+| `packages/okf-next/` | accounts, comments and MCP in Next.js: the environment, server actions, the pages as server components, the routes of the accounts and of MCP |
 | `apps/bundle-library/` | the web application that shows several bundles from the sources and folders of a library file (`OKF_LIBRARY`), with the photos of folder and bundle in `public/illustrations/` |
 | `apps/bundle-viewer/` | the web application that shows one configured bundle (`OKF_BUNDLE`, `OKF_DATA`), with Vitest in `test/` and Playwright in `e2e/` |
 | `examples/` | five example bundles (four of the OKF project, `fina-s1`) without keys `x-`, their licences and origins, and `library.json` for the library |
@@ -172,6 +172,9 @@ The full list is in `context/memory.md`.
   its `package.json`; the other packages export `./*` to `src/*.ts`.
 - **A new finding code** needs its label in both label sets; the test of
   the labels checks it.
+- **Better Auth stays at 1.7.26 exactly,** with `overrides` for
+  `@better-auth/core` and `@better-auth/utils`: two cores in the tree
+  break the plugins (`context/memory.md`).
 - **Playwright stays at 1.63.0** with the `overrides` entry for
   `playwright-core`; in a cloud container set
   `PLAYWRIGHT_BROWSERS_PATH` to the preinstalled browsers.
@@ -195,9 +198,10 @@ The full list is in `context/memory.md`.
 - The packages are private and unpublished; whether and how to publish
   them to a registry is open.
 - Search: stemming is open.
-- Accounts: no passkeys, no sign-in through another provider, no reset
-  of a forgotten password; the old MCP transport HTTP+SSE (2024-11-05) is
-  not served; MCP is tested with the clients of the SDK only. The
-  determinations AT to BG wait for confirmation.
+- Accounts: passkeys are not tested in a browser; no sign-in through
+  another provider, no reset of a forgotten password; the old MCP
+  transport HTTP+SSE (2024-11-05) is not served; MCP is tested with the
+  clients of the SDK only. The determinations BH to BR wait for
+  confirmation.
 - Sources: fetching from GitHub or Gitea over the network and with a token
   is not tested.

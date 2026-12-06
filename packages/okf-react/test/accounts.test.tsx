@@ -1,135 +1,113 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import type { Account } from "@okfmono/okf-accounts/accounts";
-import type { AccessToken } from "@okfmono/okf-accounts/tokens";
+import type { SignedIn } from "@okfmono/okf-accounts/roles";
+import type { Account } from "@okfmono/okf-accounts/users";
 import type { Comment } from "@okfmono/okf-comments/comments";
 import {
   AccountMenu,
-  AccountNotice,
-  AccountTable,
-  NewAccountForm,
+  FirstAdminForm,
   SignInForm,
-  TokenList,
+  UserManager,
 } from "@okfmono/okf-react/accounts";
 import { CommentsPanel } from "@okfmono/okf-react/comments";
 import { okfDe as de } from "@okfmono/okf-react/labels-de";
 import { okfEn as en } from "@okfmono/okf-react/labels-en";
-import { TokenIssueForm } from "@okfmono/okf-react/token-issue";
 
-/** The components of accounts, tokens and comments, rendered to HTML. */
+/** The components of accounts and comments, rendered to HTML on the server. */
 
 const noop = async () => {};
-const account = (id: string, role: Account["role"], name = id): Account => ({
+const none = async () => null;
+const who = (id: string, role: SignedIn["role"], name = id): SignedIn => ({
   id,
-  login: id,
+  username: id,
   name,
   role,
-  locked: false,
-  createdAt: "2026-12-01T10:00:00.000Z",
+  via: "session",
 });
-const admin = account("ada", "admin", "Ada");
-const user = account("uli", "user", "Uli");
-const agent = account("bot", "agent", "Bot");
+const admin = who("ada", "admin", "Ada");
+const user = who("uli", "user", "Uli");
+
+const account = (id: string, role: Account["role"], name: string): Account => ({
+  id,
+  username: id,
+  name,
+  role,
+  banned: false,
+  createdAt: "2026-12-01T10:00:00.000Z",
+  apiKeys: [],
+});
 
 describe("signing in and the menu", () => {
-  it("the form keeps where to return and names what went wrong", () => {
+  it("the form asks for username and password and names where passkeys work", () => {
     const html = renderToStaticMarkup(
-      <SignInForm action={noop} notice="blocked" next="/read/a" t={en} />,
+      <SignInForm next="/read/a" origin="https://okf.example" secure t={en} />,
     );
-    expect(html).toContain('name="next" value="/read/a"');
+    expect(html).toContain('name="username"');
     expect(html).toContain('type="password"');
-    expect(html).toContain(en.accounts.errors.blocked);
+    expect(html).toContain("https://okf.example");
   });
 
-  it("the menu offers to sign in, and the accounts only to an admin", () => {
-    const props = { signInHref: "/sign-in", accountHref: "/account", manageHref: "/admin" };
-    const guest = renderToStaticMarkup(
-      <AccountMenu account={null} {...props} signOut={noop} t={en} />,
+  it("the form for the first admin asks for the setup token", () => {
+    const html = renderToStaticMarkup(
+      <FirstAdminForm action={none} signInHref="/sign-in" t={de} />,
     );
+    expect(html).toContain('name="token"');
+    expect(html).toContain(de.accounts.firstAdmin.token);
+  });
+
+  it("the menu offers to sign in, and the users only to an admin", () => {
+    const props = { signInHref: "/sign-in", accountHref: "/account", usersHref: "/users" };
+    const guest = renderToStaticMarkup(<AccountMenu who={null} {...props} t={en} />);
     expect(guest).toContain('href="/sign-in"');
-    const asUser = renderToStaticMarkup(
-      <AccountMenu account={user} {...props} signOut={noop} t={en} />,
-    );
+    const asUser = renderToStaticMarkup(<AccountMenu who={user} {...props} t={en} />);
     expect(asUser).toContain("Uli");
-    expect(asUser).not.toContain('href="/admin"');
-    const asAdmin = renderToStaticMarkup(
-      <AccountMenu account={admin} {...props} signOut={noop} t={de} />,
-    );
-    expect(asAdmin).toContain('href="/admin"');
-    expect(asAdmin).toContain(de.accounts.signOut);
-  });
-
-  it("a notice is a status when done and an alert when not, and unknown codes show nothing", () => {
-    expect(renderToStaticMarkup(<AccountNotice code="saved" t={en} />)).toContain(
-      'role="status"',
-    );
-    expect(renderToStaticMarkup(<AccountNotice code="last-admin" t={en} />)).toContain(
-      'role="alert"',
-    );
-    expect(renderToStaticMarkup(<AccountNotice code="<script>" t={en} />)).toBe("");
+    expect(asUser).not.toContain('href="/users"');
+    const asAdmin = renderToStaticMarkup(<AccountMenu who={admin} {...props} t={de} />);
+    expect(asAdmin).toContain('href="/users"');
+    expect(asAdmin).toContain(de.accounts.account.signOut);
   });
 });
 
-describe("managing accounts and tokens", () => {
-  it("the table offers tokens for an agent and a password for a person", () => {
+describe("the user management", () => {
+  const actions = {
+    create: none,
+    setRole: none,
+    setPassword: none,
+    ban: none,
+    remove: none,
+    createApiKey: none,
+    revokeApiKey: none,
+  };
+
+  it("offers the three roles, API keys only for an agent, and nothing to remove oneself", () => {
+    const agent = {
+      ...account("bot", "agent", "Bot"),
+      apiKeys: [{ id: "k1", name: "Claude Code", start: "okfa_ab", createdAt: "" }],
+    };
     const html = renderToStaticMarkup(
-      <AccountTable
-        accounts={[admin, user, agent]}
-        current={admin}
-        actions={{ setRole: noop, setLocked: noop, setPassword: noop, remove: noop }}
-        tokensHref={(id) => `/admin/accounts/${id}`}
+      <UserManager
+        accounts={[account("ada", "admin", "Ada"), account("uli", "user", "Uli"), agent]}
+        self="ada"
+        actions={actions}
         t={en}
       />,
     );
-    expect(html).toContain('href="/admin/accounts/bot"');
-    expect(html).not.toContain('href="/admin/accounts/uli"');
-    expect(html).toContain(`${en.accounts.setPassword} uli`);
-    expect(html).toContain(`(${en.accounts.you})`);
-  });
-
-  it("the form to create offers the three roles", () => {
-    const html = renderToStaticMarkup(<NewAccountForm action={noop} t={en} />);
     for (const role of ["user", "admin", "agent"]) expect(html).toContain(`value="${role}"`);
-  });
-
-  it("the list of tokens names when each was used, never the token", () => {
-    const tokens: AccessToken[] = [
-      {
-        id: "t1",
-        account: "bot",
-        name: "Claude Code",
-        createdAt: "2026-12-01T10:00:00.000Z",
-        lastUsedAt: null,
-      },
-    ];
-    const html = renderToStaticMarkup(
-      <TokenList tokens={tokens} revoke={noop} locale="en" t={en} />,
-    );
+    expect(html).toContain(`(${en.accounts.users.you})`);
+    expect(html).toContain(`${en.accounts.users.delete}: Uli`);
+    expect(html).not.toContain(`${en.accounts.users.delete}: Ada`);
+    expect(html.match(new RegExp(`${en.accounts.users.newApiKey}: `, "g"))).toHaveLength(1);
     expect(html).toContain("Claude Code");
-    expect(html).toContain(en.accounts.neverUsed);
-    expect(html).toContain('name="token" value="t1"');
-    expect(html).not.toContain("okfa_");
-    const empty = renderToStaticMarkup(
-      <TokenList tokens={[]} revoke={noop} locale="en" t={en} />,
-    );
-    expect(empty).toContain(en.accounts.noTokens);
-  });
-
-  it("the form to issue a token names the agent", () => {
-    const html = renderToStaticMarkup(
-      <TokenIssueForm action={async () => null} account="bot" t={en} />,
-    );
-    expect(html).toContain('name="id" value="bot"');
-    expect(html).not.toContain("data-token");
+    expect(html).toContain("okfa_ab…");
   });
 });
 
 describe("the comments of a page", () => {
-  const comment = (id: string, author: Account | null, body: string): Comment => ({
+  const comment = (id: string, author: SignedIn | null, body: string): Comment => ({
     id,
     bundle: "b",
     route: "guide/setup",
-    author: author?.id ?? null,
+    author: author?.id ?? "gone",
     authorName: author?.name ?? null,
     body,
     createdAt: "2026-12-02T08:00:00.000Z",
@@ -139,7 +117,7 @@ describe("the comments of a page", () => {
     comment("c1", user, "Loose <b>shade</b>"),
     comment("c2", null, "From a removed account"),
   ];
-  const panel = (current: Account | null, notice?: string) =>
+  const panel = (current: SignedIn | null, notice?: string) =>
     renderToStaticMarkup(
       <CommentsPanel
         comments={current ? comments : []}

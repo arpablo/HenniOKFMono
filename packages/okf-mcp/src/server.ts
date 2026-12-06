@@ -80,7 +80,7 @@ function failure(text: string) {
   return { content: [{ type: "text" as const, text }], isError: true };
 }
 
-const NO_INDEX = "The index is not available yet; try again shortly.";
+export const NO_INDEX = "The index is not available yet; try again shortly.";
 
 /** Builds the server: tools, the resource of a page, and the skills. */
 export async function createOkfMcpServer(options: OkfMcpOptions): Promise<McpServer> {

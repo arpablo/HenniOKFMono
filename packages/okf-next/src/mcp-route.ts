@@ -1,12 +1,13 @@
-import { agentOfToken } from "@okfmono/okf-accounts/tokens";
+import { can } from "@okfmono/okf-accounts/roles";
+import { identify } from "@okfmono/okf-accounts/users";
 import { type OkfMcpHandler, createOkfMcpHandler } from "@okfmono/okf-mcp/handler";
 import type { OkfMcpOptions } from "@okfmono/okf-mcp/server";
 
 /**
- * The route of MCP for the App Router (`app/api/mcp/route.ts`): one handler
- * per process, which accepts the access tokens of agents. `prepare` runs
- * before each request, so that the application can make sure its index is
- * in place.
+ * The route of MCP for the App Router (`app/mcp/route.ts`): one handler per
+ * process, which accepts the API keys of accounts with the role agent.
+ * `prepare` runs before each request, so that the application can make sure
+ * its accounts and its index are in place.
  */
 
 export type McpRouteOptions = OkfMcpOptions & { prepare?: () => Promise<unknown> };
@@ -19,9 +20,16 @@ export function mcpRoute(options: McpRouteOptions) {
   const handler = () =>
     (slot[KEY] ??= createOkfMcpHandler({
       ...server,
-      verify: (token) => {
-        const agent = agentOfToken(token);
-        return agent ? { id: agent.account.id } : null;
+      identify: async (request) => {
+        const who = await identify(request);
+        return who
+          ? {
+              id: who.id,
+              username: who.username,
+              via: who.via,
+              mayUseMcp: can(who.role, "mcp"),
+            }
+          : null;
       },
     }));
   const serve = async (request: Request) => {

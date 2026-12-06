@@ -1,58 +1,82 @@
 ---
 type: Package
 title: "@okfmono/okf-accounts"
-description: Accounts with the roles user, admin and agent, their permissions, passwords, sessions and the access tokens of agents, in one SQLite file the application names; without a framework.
-tags: [package, accounts, roles, security, sqlite]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T14:00:00Z" }
+description: Accounts with the roles user, admin and agent on Better Auth - username and password, passkeys, sessions, the API keys of agents - the first admin, the rule for the last admin and who sends a request, in one SQLite file in a directory the application names.
+tags: [package, accounts, roles, security, sqlite, better-auth]
+generated: { by: claude-code/2.1.337, at: "2026-12-06T16:00:00Z" }
 ---
 
 # What it is for
 
 `@okfmono/okf-accounts` keeps the accounts of an application: who may
-comment, who manages accounts, and which agent may read over MCP. It
-knows no framework; [@okfmono/okf-next](okf-next.md) joins it to
-Next.js, and [Accounts, comments and MCP](../concepts/accounts-and-mcp.md)
-explains the whole. It imports no other package of the workspace.
+comment, who manages accounts, and which agent may read over MCP.
+Signing in, sessions, password hashes, passkeys and API keys are the work
+of the library Better Auth 1.7.26 with its plugins `username`, `admin`,
+`passkey` (`@better-auth/passkey`) and `apiKey` (`@better-auth/api-key`);
+the package sets the library up and adds the rules of the roles. It knows
+no framework; [@okfmono/okf-next](okf-next.md) joins it to Next.js, and
+[Accounts, comments and MCP](../concepts/accounts-and-mcp.md) explains the
+whole. It imports no other package of the workspace.
 
 # Modules
 
 | Module | What | Main exports |
 | --- | --- | --- |
-| `roles` | the three roles and the four permissions, and which role has which | `ROLES`, `Role`, `PERMISSIONS`, `Permission`, `can()`, `isRole()`, `signsInWithPassword()` |
-| `store` | the configuration and the open database on `globalThis`, with the tables `account`, `session` and `access_token`, WAL and foreign keys | `configureAccounts()`, `accountsDb()`, `closeAccounts()`, `clearAccountsConfig()`, `accountsConfigured()`, `now()`, `nowIso()` |
-| `secrets` | scrypt for passwords (N 16384, r 8, p 1, 32 bytes, stored as `scrypt$N$r$p$salt$hash`), random tokens and their SHA-256 | `PASSWORD_LENGTH`, `passwordProblem()`, `hashPassword()`, `verifyPassword()`, `newToken()`, `tokenHash()`, `newId()` |
-| `accounts` | reading and changing accounts; every change takes the acting account and checks it | `Account`, `AccountError`, `ACCOUNT_ERRORS`, `LOGIN_PATTERN`, `NAME_MAX`, `accountById()`, `listAccounts()`, `createAccount()`, `ensureFirstAdmin()`, `setRole()`, `setLocked()`, `rename()`, `setPassword()`, `removeAccount()` |
-| `sessions` | signing in with login and password, the session of a cookie, signing out | `SESSION_COOKIE`, `SESSION_DAYS`, `MAX_FAILURES`, `BLOCK_MINUTES`, `signIn()`, `sessionAccount()`, `signOut()` |
-| `tokens` | the access tokens of an agent: issue, list, revoke, and the agent of a token | `TOKEN_PREFIX`, `TOKEN_NAME_MAX`, `AccessToken`, `issueToken()`, `tokensOf()`, `revokeToken()`, `agentOfToken()` |
+| `roles` | the three roles, the six permissions and which role has which; who is signed in; the limits of an account. Pure, also for the browser | `ROLES`, `Role`, `DEFAULT_ROLE`, `isRole()`, `Permission`, `can()`, `SignedIn`, `API_KEY_PREFIX`, `API_KEY_ROLE`, `USERNAME`, `LIMITS`, `emailFor()` |
+| `http` | a secret compared in constant time, the token of `Authorization: Bearer` | `secretEquals()`, `bearerToken()` |
+| `users` | the configuration, Better Auth with its tables, the first admin, accounts, the last admin, API keys, who sends a request | `configureAccounts()`, `AccountsConfig`, `clearAccountsConfig()`, `auth()`, `accountsDb()`, `setUpUsers()`, `closeUsers()`, `identify()`, `countAccounts()`, `createAccount()`, `createFirstAdmin()`, `listAccounts()`, `Account`, `protectLastAdmin()`, `createApiKey()`, `deleteApiKey()`, `AccountRejected`, `REJECTION_CODES`, `passkeyHost()`, `mainOrigin()` |
+
+# Configuration
+
+`configureAccounts()` takes the directory of `users.sqlite` (it belongs
+in the backup), the main address, the session secret (null: one is
+generated into the file `secret` of the directory, readable only by the
+owner), the limit of sign-ins per minute and address (30 by default), and
+the name of the application. Configuration and open database live on
+`globalThis`. Until it is configured nobody is signed in.
 
 # Behaviour
 
-- **Roles.** A user comments; an admin comments, removes any comment and
-  manages accounts; an agent only reads over MCP. An agent has no
-  password and cannot sign in on the web.
-- **What is stored.** A password only as its scrypt hash; a session token
-  (`okfs_…`) and an access token (`okfa_…`) only as their SHA-256. A
-  token is shown once, when it is made.
-- **Signing in.** An unknown login costs as much time as a wrong password.
-  After `MAX_FAILURES` (10) failures in a row an account is blocked for
-  `BLOCK_MINUTES` (15). A session lasts `SESSION_DAYS` (14). A locked
-  account signs in no more and loses its sessions; its tokens stop
-  working.
-- **Guards.** The last unlocked admin stays an unlocked admin; an admin
-  cannot lock, demote or remove the own account. Setting a password ends
-  the other sessions of that account.
-- **The first admin** comes from `ensureFirstAdmin()` while no admin
-  exists; afterwards it changes nothing.
-- **Errors** are `AccountError` with a code of `ACCOUNT_ERRORS`, which
-  the labels of [@okfmono/okf-react](okf-react.md) name.
+- **Roles and permissions.**
+
+  | Permission | guest | user | admin | agent |
+  | --- | --- | --- | --- | --- |
+  | `read` | yes | yes | yes | yes |
+  | `account` (own account) | | yes | yes | yes |
+  | `comment` | | yes | yes | |
+  | `moderate` (remove any comment) | | | yes | |
+  | `users` (user management) | | | yes | |
+  | `mcp` | | | | yes |
+
+- **No self-registration.** Sign-up of the library is off; accounts are
+  made by `createFirstAdmin()` and `createAccount()`. A username has 3 to
+  30 characters (lowercase letters, digits, dot, underscore), a password
+  at least 10.
+- **The first admin** comes only while there is no account; the
+  application guards it with a setup token.
+- **The last admin** who is not banned can be neither deleted nor banned
+  nor demoted (`protectLastAdmin()`).
+- **API keys** exist only for the role agent, with the prefix `okfa_`;
+  the library stores their hash and the first characters; the key is
+  shown once. Without a label a key gets the fallback name.
+- **Who sends a request** (`identify()`): an `okfa_` key in
+  `Authorization: Bearer` first, otherwise the session cookie; a banned
+  account counts as nobody. The answer names the way (`via: "session"`
+  or `"apiKey"`).
+- **Passkeys** are bound to the host of the main address; at another
+  address the password remains.
+- **Origins.** Requests to the library with a cookie must come from the
+  address they go to (host or `X-Forwarded-Host`, over http or https).
+- **Rejections** are `AccountRejected` with a code of `REJECTION_CODES`
+  and its values, which the labels of [@okfmono/okf-react](okf-react.md)
+  name.
 
 # Tests
 
 `packages/okf-accounts/test/accounts.test.ts`: the permissions of the
-roles; hashing and checking a password; the first admin once; who creates
-accounts, and agents without a password; one admin stays, and an admin
-cannot change the own account; renaming and passwords; sessions that open,
-end after their days, when locked and when the password changes; the same
-answer for an unknown login, a wrong password, an agent and a locked
-account; blocking after too many failures; tokens only for agents, shown
-once, revoked, and gone when the agent becomes a user.
+roles; the first admin only once; name, username and password checked,
+upper and lower case the same; every role assignable; passwords only as a
+hash; the last admin; API keys only for agents, with their prefix, as a
+hash, with the fallback name; who sends a request by session or key,
+banned and revoked; nobody without configuration; no self-registration;
+the generated secret and the given one; the host of passkeys.

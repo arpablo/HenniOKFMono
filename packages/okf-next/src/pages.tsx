@@ -1,25 +1,22 @@
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
-import { accountById, listAccounts } from "@okfmono/okf-accounts/accounts";
-import { tokensOf } from "@okfmono/okf-accounts/tokens";
+import { redirect } from "next/navigation";
+import { countAccounts, listAccounts, mainOrigin } from "@okfmono/okf-accounts/users";
 import { commentsOn } from "@okfmono/okf-comments/comments";
 import {
-  AccountNotice,
-  type AccountActions,
+  AccountManager,
   AccountMenu,
-  AccountTable,
-  type FormAction,
-  NewAccountForm,
-  OwnAccount,
+  type FirstAdminAction,
+  FirstAdminForm,
   SignInForm,
-  TokenList,
+  type UserActions,
+  UserManager,
 } from "@okfmono/okf-react/accounts";
 import { type CommentActions, CommentsPanel } from "@okfmono/okf-react/comments";
 import { type Locale, format } from "@okfmono/okf-react/i18n";
 import type { OkfLabels } from "@okfmono/okf-react/labels-en";
-import { type IssueAction, TokenIssueForm } from "@okfmono/okf-react/token-issue";
-import { ACCOUNT_PATHS, safeReturn, signInPath, tokensPath } from "./paths";
-import { currentAccount, requireAccount } from "./session";
+import { ENV, setupToken } from "./instance";
+import { ACCOUNT_PATHS, safeReturn, signInPath } from "./paths";
+import { currentVisitor, pageRequires } from "./session";
 
 /**
  * The pages of accounts and the comments of a reading page as server
@@ -41,130 +38,83 @@ export function accountsMetadata(title: string): Metadata {
 }
 
 const frame = "mx-auto max-w-3xl px-4 py-8";
-const wide = "mx-auto max-w-6xl px-4 py-8";
+const wide = "mx-auto max-w-5xl px-4 py-8";
 
-/** The page to sign in; a signed-in reader is sent on at once. */
+/**
+ * Signing in. As long as there is no account, the form for the first admin
+ * is here; it needs the setup token. A signed-in visitor is sent on at once.
+ */
 export async function SignInPage({
   searchParams,
-  action,
+  firstAdmin,
   t,
 }: {
   searchParams: Query;
-  action: FormAction;
+  firstAdmin: FirstAdminAction;
   t: Labels;
 }) {
-  const query = await searchParams;
-  const next = safeReturn(param(query, "next"));
-  if (await currentAccount()) {
-    redirect(next ?? "/");
+  const next = safeReturn(param(await searchParams, "next")) ?? "/";
+  if (await currentVisitor()) redirect(next);
+  const A = t.accounts;
+  if ((await countAccounts()) === 0) {
+    const token = setupToken();
+    return (
+      <main className={frame}>
+        <h1 className="okf-title">{A.firstAdmin.title}</h1>
+        <p className="okf-muted">
+          {token
+            ? A.firstAdmin.text
+            : format(A.firstAdmin.noToken, { variable: ENV.setupToken })}
+        </p>
+        {token && <FirstAdminForm action={firstAdmin} signInHref={signInPath(next)} t={t} />}
+      </main>
+    );
   }
   return (
     <main className={frame}>
-      <h1 className="okf-title">{t.accounts.signInTitle}</h1>
-      <p className="okf-muted">{t.accounts.signInIntro}</p>
-      <SignInForm action={action} notice={param(query, "notice")} next={next} t={t} />
+      <h1 className="okf-title">{A.signIn.title}</h1>
+      <p className="okf-muted">{A.signIn.text}</p>
+      <SignInForm next={next} {...mainOrigin()} t={t} />
     </main>
   );
 }
 
-/** The own account: name and password. */
-export async function OwnAccountPage({
-  searchParams,
-  actions,
-  t,
-}: {
-  searchParams: Query;
-  actions: { rename: FormAction; changePassword: FormAction };
-  t: Labels;
-}) {
-  const account = await requireAccount(ACCOUNT_PATHS.account);
-  const query = await searchParams;
+/** The own account: every signed-in role. */
+export async function AccountPage({ locale, t }: { locale: Locale; t: Labels }) {
+  const who = await pageRequires("account", ACCOUNT_PATHS.account);
+  const A = t.accounts;
   return (
     <main className={frame}>
-      <h1 className="okf-title">{t.accounts.own}</h1>
-      <p className="okf-muted">{t.accounts.ownIntro}</p>
-      <OwnAccount
-        account={account}
-        rename={actions.rename}
-        changePassword={actions.changePassword}
-        notice={param(query, "notice")}
-        t={t}
-      />
+      <p className="okf-muted">{A.roles[who.role].name}</p>
+      <h1 className="okf-title">{A.account.title}</h1>
+      <p>
+        {A.account.signedInAs} <strong>{who.name}</strong> ({who.username}). {A.account.text}
+      </p>
+      <AccountManager origin={mainOrigin().origin} locale={locale} t={t} />
     </main>
   );
 }
 
-/** All accounts, for an admin: create, change role, lock, set a password, remove. */
-export async function ManageAccountsPage({
-  searchParams,
-  actions,
-  t,
-}: {
-  searchParams: Query;
-  actions: AccountActions & { create: FormAction };
-  t: Labels;
-}) {
-  const current = await requireAccount(ACCOUNT_PATHS.manage, "manage-accounts");
-  const query = await searchParams;
-  const { create, ...row } = actions;
-  return (
-    <main className={wide}>
-      <h1 className="okf-title">{t.accounts.manage}</h1>
-      <p className="okf-muted">{t.accounts.manageIntro}</p>
-      <AccountNotice code={param(query, "notice")} t={t} />
-      <AccountTable
-        accounts={listAccounts()}
-        current={current}
-        actions={row}
-        tokensHref={tokensPath}
-        t={t}
-      />
-      <h2 className="okf-subtitle">{t.accounts.create}</h2>
-      <p className="okf-muted">{t.accounts.createIntro}</p>
-      <NewAccountForm action={create} t={t} />
-    </main>
-  );
-}
-
-/** The access tokens of one agent, for an admin. */
-export async function AgentTokensPage({
-  params,
-  searchParams,
+/** The user management; only for the admin. */
+export async function UsersPage({
   actions,
   endpoint,
-  locale,
   t,
 }: {
-  params: Promise<{ id: string }>;
-  searchParams: Query;
-  actions: { issue: IssueAction; revoke: FormAction };
-  /** The full address of the MCP endpoint, as the agent calls it. */
+  actions: UserActions;
+  /** The full address of the MCP endpoint, as an agent calls it. */
   endpoint: string;
-  locale: Locale;
   t: Labels;
 }) {
-  const { id } = await params;
-  const actor = await requireAccount(tokensPath(id), "manage-accounts");
-  const agent = accountById(id);
-  if (!agent || agent.role !== "agent") notFound();
-  const query = await searchParams;
+  const who = await pageRequires("users", ACCOUNT_PATHS.users);
+  const U = t.accounts.users;
   return (
-    <main className={frame}>
-      <p>
-        <a href={ACCOUNT_PATHS.manage} className="okf-link">
-          {t.accounts.back}
-        </a>
+    <main className={wide}>
+      <h1 className="okf-title">{U.title}</h1>
+      <p className="okf-muted">
+        {U.text} {format(U.endpoint, { endpoint })}
       </p>
-      <h1 className="okf-title">{format(t.accounts.tokens, { name: agent.name })}</h1>
-      <p className="okf-muted">{format(t.accounts.tokensIntro, { endpoint })}</p>
-      <AccountNotice code={param(query, "notice")} t={t} />
-      <TokenIssueForm action={actions.issue} account={agent.id} t={t} />
-      <TokenList
-        tokens={tokensOf(actor, agent.id)}
-        revoke={actions.revoke}
-        locale={locale}
-        t={t}
-      />
+      <UserManager accounts={await listAccounts()} self={who.id} actions={actions} t={t} />
     </main>
   );
 }
@@ -172,21 +122,19 @@ export async function AgentTokensPage({
 /** The menu of the account in the header of every page. */
 export async function HeaderAccountMenu({
   here,
-  signOut,
   t,
 }: {
   /** The address to return to after signing in; omitted, the start page. */
   here?: string;
-  signOut: FormAction;
   t: Labels;
 }) {
+  const who = await currentVisitor();
   return (
     <AccountMenu
-      account={await currentAccount()}
+      who={who ? { name: who.name, role: who.role } : null}
       signInHref={signInPath(here)}
       accountHref={ACCOUNT_PATHS.account}
-      manageHref={ACCOUNT_PATHS.manage}
-      signOut={signOut}
+      usersHref={ACCOUNT_PATHS.users}
       t={t}
     />
   );
@@ -211,10 +159,10 @@ export async function PageComments({
   locale: Locale;
   t: Labels;
 }) {
-  const current = await currentAccount();
+  const current = await currentVisitor();
   return (
     <CommentsPanel
-      comments={commentsOn(current, bundle, route)}
+      comments={await commentsOn(current, bundle, route)}
       current={current}
       page={{ bundle, route }}
       back={back}

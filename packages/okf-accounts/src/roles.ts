@@ -1,37 +1,77 @@
 /**
- * The three roles of an account and what each may do. Pure: no import, so a
- * component in the browser may use it.
+ * Roles and permissions. Who may do what is decided only here. This file
+ * also runs in the browser; signing in itself lives in `users.ts`.
  *
- * - `user` reads and comments.
- * - `admin` does what a user does, removes any comment, and manages the
- *   accounts: creates users, admins and agents, changes their role, locks
- *   them, sets passwords and issues the access tokens of agents.
- * - `agent` signs in nowhere; it reaches the content over MCP with an access
- *   token.
+ * A visitor who is not signed in is a guest: `role` is then null. A new
+ * permission gets its name and its roles here, plus a case in the test of
+ * the package.
  */
 
+/** The roles of signed-in accounts, in the order the UI lists them. */
 export const ROLES = ["user", "admin", "agent"] as const;
+
 export type Role = (typeof ROLES)[number];
 
-export const PERMISSIONS = ["comment", "moderate", "manage-accounts", "use-mcp"] as const;
-export type Permission = (typeof PERMISSIONS)[number];
-
-const GRANTS: Record<Role, readonly Permission[]> = {
-  user: ["comment"],
-  admin: ["comment", "moderate", "manage-accounts"],
-  agent: ["use-mcp"],
-};
+/** The role a new account gets when nothing else is chosen. */
+export const DEFAULT_ROLE: Role = "user";
 
 export function isRole(value: unknown): value is Role {
-  return typeof value === "string" && (ROLES as readonly string[]).includes(value);
+  return ROLES.includes(value as Role);
 }
 
-/** Whether a role holds a permission; no role (signed out) holds none. */
+export type Permission =
+  /** Read what the application shows publicly. */
+  | "read"
+  /** See and manage the own account: password, passkeys, sign out. */
+  | "account"
+  /** Manage accounts and API keys. */
+  | "users"
+  /** Read and write comments; change and remove the own ones. */
+  | "comment"
+  /** Remove the comments of every account. */
+  | "moderate"
+  /** Use the MCP server, only with an API key. */
+  | "mcp";
+
+/** What a guest may do, without signing in. */
+const GUEST: readonly Permission[] = ["read"];
+
+const PERMISSIONS: Record<Role, readonly Permission[]> = {
+  user: [...GUEST, "account", "comment"],
+  admin: [...GUEST, "account", "comment", "moderate", "users"],
+  /** The agent reads over MCP. */
+  agent: [...GUEST, "account", "mcp"],
+};
+
+/** Whether a role has a permission. `null` is a guest. */
 export function can(role: Role | null | undefined, permission: Permission): boolean {
-  return role ? GRANTS[role].includes(permission) : false;
+  return (role ? PERMISSIONS[role] : GUEST).includes(permission);
 }
 
-/** Whether accounts of a role sign in with a password; agents use access tokens instead. */
-export function signsInWithPassword(role: Role): boolean {
-  return role !== "agent";
-}
+/** Who is signed in, in the shape pages and routes need. */
+export type SignedIn = {
+  id: string;
+  name: string;
+  username: string;
+  role: Role;
+  /** Whether through a browser session or an API key. */
+  via: "session" | "apiKey";
+};
+
+/** The start of every API key; by it the application recognizes one. */
+export const API_KEY_PREFIX = "okfa_";
+
+/** Only accounts with this role get API keys. */
+export const API_KEY_ROLE: Role = "agent";
+
+/** The e-mail address Better Auth keeps for an account; it is never shown. */
+export const emailFor = (username: string) => `${username}@okf-accounts.invalid`;
+
+/**
+ * Username: 3 to 30 characters of lowercase letters, digits, dot and
+ * underscore, beginning with a letter or a digit. The plugin `username` of
+ * Better Auth takes no hyphens.
+ */
+export const USERNAME = /^[a-z0-9][a-z0-9._]{2,29}$/;
+
+export const LIMITS = { password: 10, name: 80 } as const;

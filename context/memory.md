@@ -11,7 +11,7 @@ when an unexpected error occurs. New entries with date.
 | Runtime | Node 22 (`.nvmrc`), npm 10 in the container, npm 11 for the lock file |
 | Language | TypeScript 5.9 |
 | Checking | Vitest 4.1, ESLint 9.39 with `typescript-eslint` 8 and `eslint-plugin-react-hooks` 7, Prettier 3 |
-| Libraries | `yauzl` 3.4 (and `yazl` 3.3 for the tests), `better-sqlite3` 13, `js-yaml` 4, `mdast-util-from-markdown` 2, `react-markdown` 10, `remark-gfm` 4, React 19, Next.js 16 (for `next/link`), `@modelcontextprotocol/server` 2.4 (with `zod` 4) in `@okfmono/okf-mcp`, `@modelcontextprotocol/client` 2.4 and `@modelcontextprotocol/sdk` 1.32 for the tests of MCP, Tailwind CSS 4.3 with `@tailwindcss/cli` (for the test of the style sheet) and `@tailwindcss/postcss` and `@tailwindcss/typography` 0.5 (for the bundle viewer), Next.js 16.5 and React 19.3 in the bundle viewer, Playwright 1.63.0 with `@axe-core/playwright` 4.14, Sigma.js 4.0, Graphology 0.26, ForceAtlas2 0.10 |
+| Libraries | `yauzl` 3.4 (and `yazl` 3.3 for the tests), `better-sqlite3` 13, `js-yaml` 4, `mdast-util-from-markdown` 2, `react-markdown` 10, `remark-gfm` 4, React 19, Next.js 16 (for `next/link`), `@modelcontextprotocol/server` 2.4 (with `zod` 4) in `@okfmono/okf-mcp`, `better-auth` 1.7.26 with `@better-auth/api-key` and `@better-auth/passkey` 1.7.26 (core 1.7.26 and utils 0.5.1 by `overrides`) in `@okfmono/okf-accounts`, `@modelcontextprotocol/client` 2.4 and `@modelcontextprotocol/sdk` 1.32 for the tests of MCP, Tailwind CSS 4.3 with `@tailwindcss/cli` (for the test of the style sheet) and `@tailwindcss/postcss` and `@tailwindcss/typography` 0.5 (for the bundle viewer), Next.js 16.5 and React 19.3 in the bundle viewer, Playwright 1.63.0 with `@axe-core/playwright` 4.14, Sigma.js 4.0, Graphology 0.26, ForceAtlas2 0.10 |
 
 ## npm
 
@@ -142,12 +142,40 @@ when an unexpected error occurs. New entries with date.
   hold the work, but the function a form gets is exported from a file of
   the application with `"use server"`.
 - **The MCP SDK 2** (2026-12-06): `createMcpHandler(factory, { legacy:
-  "stateless" })` serves 2026-07-28 and the 2025 Streamable HTTP on one
-  address; `requireBearerAuth()` needs `expiresAt` in the `AuthInfo`; the
-  skills come from `@modelcontextprotocol/server/ext/skills`
+  "reject", responseMode: "json" })` serves 2026-07-28; it writes a
+  warning about `responseMode` when it is created, so the handler is made
+  at the first request. The 2025 clients get a
+  `WebStandardStreamableHTTPServerTransport` without a session for each
+  request. `isLegacyRequest` of the SDK 2.4 takes every request for a new
+  one when `maxRequestBodySize` is above 4 MiB; the handler checks the
+  `_meta` of the body itself. The skills come from
+  `@modelcontextprotocol/server/ext/skills`
   (`SkillsExtension.load(memorySkillFiles(...))`, then `attach`, marked
   experimental). The client of SDK 2 negotiates 2025-11-25 unless it is
   pinned with `versionNegotiation: { mode: { pin: "2026-07-28" } }`.
+- **Better Auth: one core** (2026-12-06): with `^1.7.26`, npm put
+  `@better-auth/api-key` and `passkey` 1.7.29 with a core 1.7.29 at the
+  root and kept `better-auth` 1.7.26 with its own core 1.7.26; the types
+  of the plugins no longer fit (`hooks.before` incompatible, `auth.api`
+  without the endpoints of the plugins), and a plugin 1.7.29 imports
+  `redactSecondaryStorageErrors`, which core 1.7.26 lacks. The versions
+  are exact now, and `overrides` hold core and utils. After changing them,
+  remove their entries from the lock file and `node_modules`, or npm keeps
+  the nested copies.
+- **Better Auth in tests** (2026-12-06): under `NODE_ENV=test` the
+  library switches its check of the origin off; the browser tests cover
+  it. Its tables come from `getMigrations(auth.options).runMigrations()`.
+  Accounts are created with `ctx.internalAdapter.createUser` and
+  `linkAccount`, because sign-up is off. The username plugin refuses
+  hyphens. The apiKey plugin limits a key to ten requests a day unless
+  `rateLimit: { enabled: false }`.
+- **Signing in happens in the browser** (2026-12-06): after
+  `authClient.signIn.username()` the page reloads completely
+  (`window.location.assign`), or the server pages do not see the cookie.
+  With an https main address the cookie is `__Secure-…` and only set over
+  https or at localhost.
+- **Playwright and `useActionState`:** Next.js keeps an element with the
+  role alert of its own; a test looks for the alert inside `main`.
 - **React renders `autoComplete` as written** in `renderToStaticMarkup`;
   a test looks for other attributes.
 

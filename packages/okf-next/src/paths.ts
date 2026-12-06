@@ -5,14 +5,11 @@
 export const ACCOUNT_PATHS = {
   signIn: "/sign-in",
   account: "/account",
-  manage: "/admin/accounts",
-  mcp: "/api/mcp",
+  users: "/users",
+  /** The routes of the library of the accounts, `app/api/auth/[...all]/route.ts`. */
+  auth: "/api/auth",
+  mcp: "/mcp",
 } as const;
-
-/** The page of the tokens of an agent. */
-export function tokensPath(id: string): string {
-  return `${ACCOUNT_PATHS.manage}/${encodeURIComponent(id)}`;
-}
 
 /** The page to sign in, with where to return after. */
 export function signInPath(next?: string | null): string {
@@ -24,13 +21,12 @@ export function signInPath(next?: string | null): string {
 
 /**
  * An address of this application to return to, or null: only a path that
- * starts with one `/`, no scheme, no host, no backslash, no control character.
+ * starts with one `/`, no scheme, no host, no backslash, no white space or
+ * control character.
  */
 export function safeReturn(value: unknown): string | null {
   if (typeof value !== "string" || value.length === 0 || value.length > 2000) return null;
-  if (!value.startsWith("/") || value.startsWith("//") || value.includes("\\")) return null;
-  if (/\p{Cc}/u.test(value)) return null;
-  return value;
+  return /^\/(?!\/)[^\\\s\p{Cc}]*$/u.test(value) ? value : null;
 }
 
 /** An address with a notice code in its query, before an anchor; replaces an older notice. */

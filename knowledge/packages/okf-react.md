@@ -1,9 +1,9 @@
 ---
 type: Package
 title: "@okfmono/okf-react"
-description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, "Linked from", search results, the tag cloud, the graph, the image viewer, accounts, tokens and comments), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
+description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, "Linked from", search results, the tag cloud, the graph, the image viewer, accounts with the user management, and comments), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
 tags: [package, react, rendering, i18n, trust, tailwind, graph, tags]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T14:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T16:00:00Z" }
 ---
 
 # What it is for
@@ -15,9 +15,9 @@ several applications share around a page: the findings, the list of
 sources, the breadcrumb with previous and next page and the table of
 contents, the panel "Linked from", the parts of a search page, the tag
 cloud and the list of the pages of a tag, the graph
-of a bundle and the local graph of a page, and the image viewer, and the forms of accounts, tokens and comments. The
+of a bundle and the local graph of a page, and the image viewer, and the forms of accounts and comments. The
 components are server components of React 19 except `tier-badge`,
-`graph-canvas`, `local-graph`, `image-viewer` and `token-issue`, which are client
+`graph-canvas`, `local-graph`, `image-viewer`, `accounts` and `auth-client`, which are client
 components; they set class names `okf-*`, take every word from a set of
 labels `t`, and get their look from the shared style sheet `styles.css`,
 which needs Tailwind CSS 4.
@@ -44,9 +44,9 @@ which needs Tailwind CSS 4.
 | `graph-view` | the graph of a bundle: count, drawing, legend, list, or a notice | `GraphView` |
 | `local-graph` | the panel of the local graph of a page, loaded from a route of the application, one or two steps (client) | `LocalGraph` |
 | `image-viewer` | the dialog that shows an image of a page body large; once per layout (client) | `ImageViewer`, `VIEWER_IMAGES` |
-| `accounts` | signing in, the menu of the account, the own account, the form to create an account, the table of accounts, the list of tokens, the notices; every form takes a server action | `SignInForm`, `AccountMenu`, `OwnAccount`, `NewAccountForm`, `AccountTable`, `TokenList`, `AccountNotice`, `noticeText()`, `FormAction`, `AccountActions` |
-| `token-issue` | the form that issues an access token and shows it once (client, `useActionState`) | `TokenIssueForm`, `IssueAction`, `IssueState` |
-| `comments` | the comments of a page: the list as plain text, writing, changing, removing, or the way to sign in | `CommentsPanel`, `CommentActions`, `commentNoticeText()` |
+| `accounts` | (client) signing in with username and password or a passkey, the first admin, the menu of the account, signing out, the own account with password and passkeys, the user management with role, password, ban, delete and the API keys of agents, a key shown once; the first admin and the user management take server actions in the shape of `useActionState` | `SignInForm`, `FirstAdminForm`, `AccountMenu`, `SignOutButton`, `AccountManager`, `UserManager`, `UserActions`, `AccountState`, `AccountAction`, `FirstAdminState`, `FirstAdminAction` |
+| `auth-client` | (client) the client of the accounts library in the browser, with the plugins for username, admin and passkeys | `authClient` |
+| `comments` | the comments of a page: the list as plain text, writing, changing, removing, or the way to sign in; every form takes a server action | `CommentsPanel`, `CommentActions`, `FormAction`, `commentNoticeText()` |
 | `styles.css` | the shared style sheet for Tailwind CSS 4: `@source`, the tokens `okf`, the rules of the classes `okf-*` | (a CSS file) |
 | `markers` | the compact markers of a list entry (tier, deprecated, stale, malformed) and the same as words | `CompactMarkers`, `outlineSuffix()` |
 | `time` | an instant in UTC in the language of the UI, the raw value as tooltip | `Instant`, `formatInstant()` |
@@ -143,8 +143,8 @@ table of contents), `components` (findings, sources, navigation, "Linked
 from" and the parts of a search page), `graph` (the sizes of the
 drawing, legend, list, the notices, the closed panel of the local graph,
 the empty image viewer), `tags` (the tag cloud with its steps and counts,
-the pages of a tag), `accounts` (signing in, the menu by role, the notices,
-the table, the tokens, the comments as text with who may change them) and
+the pages of a tag), `accounts` (signing in, the first admin, the menu by role,
+the user management with API keys only for an agent, the comments as text with who may change them) and
 `labels`. `tests/styles.test.ts` compiles the
 style sheet. The drawing, the full screen, a click on a node and the image
 viewer need a browser; the browser tests of the

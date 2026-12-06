@@ -3,7 +3,7 @@ type: Reference
 title: Package graph
 description: The eight packages in layers, which package may import which, the outside dependencies of each, and what stays outside the packages.
 tags: [structure, packages, dependencies, architecture, accounts, mcp]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T14:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T16:00:00Z" }
 ---
 
 # The layers
@@ -21,9 +21,9 @@ generated: { by: claude-code/2.1.337, at: "2026-12-06T14:00:00Z" }
       |   (SQLite index, search, view) |      (directory, zip, Git)
       |              |                 |               |
       |              |      @okfmono/okf-accounts      |
-      |              |      (accounts, sessions,       |
-      |              |       tokens; no workspace      |
-      |              |       package below)            |
+      |              |      (Better Auth: accounts,    |
+      |              |       roles, API keys; no       |
+      |              |       workspace package below)  |
       +--------------+---------------------------------+
                      |
                @okfmono/okf
@@ -37,10 +37,10 @@ A package imports only packages below it:
 | `@okfmono/okf` | nothing of the workspace | `js-yaml`, `mdast-util-from-markdown`, `mdast-util-gfm`, `mdast-util-to-string`, `micromark-extension-gfm`; Node's `fs`, `path`, `crypto` |
 | `@okfmono/okf-sources` | `@okfmono/okf` | `yauzl`; the program `git` on the computer; Node's `child_process`, `fs`, `crypto` |
 | `@okfmono/okf-index` | `@okfmono/okf` | `better-sqlite3` |
-| `@okfmono/okf-accounts` | nothing of the workspace | `better-sqlite3`; Node's `crypto` (scrypt, SHA-256), `fs`, `path` |
-| `@okfmono/okf-comments` | `@okfmono/okf-accounts` | `better-sqlite3` (through the database of the accounts) |
+| `@okfmono/okf-accounts` | nothing of the workspace | `better-auth` 1.7.26 with `@better-auth/api-key` and `@better-auth/passkey`, `better-sqlite3`; Node's `crypto`, `fs`, `path` |
+| `@okfmono/okf-comments` | `@okfmono/okf-accounts` | `better-sqlite3` (the database of the accounts) |
 | `@okfmono/okf-mcp` | `@okfmono/okf-index` | `@modelcontextprotocol/server` 2.4, `zod` 4 |
-| `@okfmono/okf-react` | `@okfmono/okf`, `@okfmono/okf-index` (types and the constants of the facets), `@okfmono/okf-sources` (types and `layoutOf()`), `@okfmono/okf-accounts` (types), `@okfmono/okf-comments` (types and `mayChange()`) | `react-markdown`, `remark-gfm`, `sigma`, `graphology`, `graphology-layout-forceatlas2` (MIT, loaded in the browser only); `react`, `next` (`next/link`, `next/navigation`, a peer dependency) and Tailwind CSS 4 (`tailwindcss`, a peer dependency, for `styles.css`) from the application |
+| `@okfmono/okf-react` | `@okfmono/okf`, `@okfmono/okf-index` (types and the constants of the facets), `@okfmono/okf-sources` (types and `layoutOf()`), `@okfmono/okf-accounts` (types and the constants of `roles`), `@okfmono/okf-comments` (types and `mayChange()`) | `better-auth` and `@better-auth/passkey` (the client in the browser), `react-markdown`, `remark-gfm`, `sigma`, `graphology`, `graphology-layout-forceatlas2` (MIT, loaded in the browser only); `react`, `next` (`next/link`, `next/navigation`, a peer dependency) and Tailwind CSS 4 (`tailwindcss`, a peer dependency, for `styles.css`) from the application |
 | `@okfmono/okf-next` | `@okfmono/okf-accounts`, `@okfmono/okf-comments`, `@okfmono/okf-mcp`, `@okfmono/okf-react` | `next` and `react` from the application (peer dependencies) |
 
 # What stays outside the packages

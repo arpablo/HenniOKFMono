@@ -1,20 +1,87 @@
 import path from "node:path";
-import { ensureFirstAdmin } from "@okfmono/okf-accounts/accounts";
-import { accountsDb, configureAccounts } from "@okfmono/okf-accounts/store";
+import {
+  SECRET_MIN_LENGTH,
+  configureAccounts,
+  countAccounts,
+  setUpUsers,
+} from "@okfmono/okf-accounts/users";
 
 /**
  * The configuration of accounts and comments from the environment, done
- * once at start:
+ * once at start. The accounts live in `users/` of the data directory of the
+ * application (`OKF_DATA`), next to the index, and belong in the backup.
  *
- * - The database is `accounts.sqlite` in the data directory of the
- *   application (`OKF_DATA`), next to the index.
- * - `OKF_ADMIN_LOGIN` and `OKF_ADMIN_PASSWORD` (and `OKF_ADMIN_NAME`) create
- *   the first admin while there is none; later they change nothing.
+ * - `OKF_URL`: the main address; passkeys are bound to its host. Without it
+ *   the address of the development server applies.
+ * - `OKF_AUTH_SECRET`: the session secret, at least 32 characters; without
+ *   it one is generated in `users/secret`.
+ * - `OKF_SIGN_IN_LIMIT`: sign-in attempts per minute and address.
+ * - `OKF_SETUP_TOKEN`: the token that creates the first admin in the form of
+ *   the page to sign in, while there is no account.
  */
 
-export const ACCOUNTS_FILE = "accounts.sqlite";
+export const ENV = {
+  url: "OKF_URL",
+  authSecret: "OKF_AUTH_SECRET",
+  signInLimit: "OKF_SIGN_IN_LIMIT",
+  setupToken: "OKF_SETUP_TOKEN",
+} as const;
 
-export type InstanceSetup = { state: "admin-created" | "ready" | "no-admin"; message?: string };
+/** The directory of the accounts in the data directory. */
+export const USERS_DIRECTORY = "users";
+
+type Env = Record<string, string | undefined>;
+
+export type InstanceOptions = {
+  /** The data directory of the application. */
+  dataDirectory: string;
+  /** The name of the application; it names the passkeys. */
+  appName: string;
+  /** The address while `OKF_URL` is missing, such as that of the development server. */
+  fallbackUrl: string;
+  env?: Env;
+};
+
+export type InstanceSetup = { state: "ready" | "no-account"; message?: string };
+
+const value = (env: Env, name: string) => {
+  const v = env[name]?.trim();
+  return v ? v : null;
+};
+
+/** The main address: `OKF_URL` if it is an http(s) address, otherwise the fallback. */
+export function mainUrl(fallbackUrl: string, env: Env = process.env): URL {
+  const raw = value(env, ENV.url);
+  try {
+    const url = raw ? new URL(raw) : null;
+    if (url && (url.protocol === "http:" || url.protocol === "https:")) return url;
+  } catch {
+    // An invalid address counts as missing.
+  }
+  return new URL(fallbackUrl);
+}
+
+/** The setup token, or null while it is not set. */
+export function setupToken(env: Env = process.env): string | null {
+  return value(env, ENV.setupToken);
+}
+
+export function configureInstance(options: InstanceOptions): void {
+  const env = options.env ?? process.env;
+  configureAccounts({
+    directory: () => path.join(options.dataDirectory, USERS_DIRECTORY),
+    url: () => mainUrl(options.fallbackUrl, env),
+    secret: () => {
+      const s = value(env, ENV.authSecret);
+      return s && s.length >= SECRET_MIN_LENGTH ? s : null;
+    },
+    signInLimit: () => {
+      const n = Number(value(env, ENV.signInLimit));
+      return Number.isInteger(n) && n >= 1 ? n : 30;
+    },
+    appName: options.appName,
+  });
+}
 
 /**
  * The setup of the process. It lives on `globalThis`: Next.js loads this
@@ -24,36 +91,18 @@ export type InstanceSetup = { state: "admin-created" | "ready" | "no-admin"; mes
 const KEY = Symbol.for("okfmono.next.instance");
 const slot = globalThis as unknown as Record<symbol, Promise<InstanceSetup> | null | undefined>;
 
-export function configureInstance(dataDirectory: string): void {
-  configureAccounts({ file: () => path.join(dataDirectory, ACCOUNTS_FILE) });
-}
-
-/** Configures and creates the first admin from the environment; once per process. */
-export function setUpInstance(
-  dataDirectory: string,
-  env: Record<string, string | undefined> = process.env,
-): Promise<InstanceSetup> {
+/** Configures the accounts and creates their tables; once per process. */
+export function setUpInstance(options: InstanceOptions): Promise<InstanceSetup> {
   slot[KEY] ??= (async (): Promise<InstanceSetup> => {
-    configureInstance(dataDirectory);
-    const login = env.OKF_ADMIN_LOGIN?.trim();
-    const password = env.OKF_ADMIN_PASSWORD;
-    if (login && password) {
-      const created = await ensureFirstAdmin({
-        login,
-        password,
-        name: env.OKF_ADMIN_NAME?.trim() || login,
-      });
-      if (created)
-        return { state: "admin-created", message: `Created the first admin ${login}.` };
-    }
-    const admin = accountsDb()
-      .prepare("SELECT 1 FROM account WHERE role = 'admin' LIMIT 1")
-      .get();
-    if (admin) return { state: "ready" };
+    configureInstance(options);
+    await setUpUsers();
+    if ((await countAccounts()) > 0) return { state: "ready" };
+    const env = options.env ?? process.env;
     return {
-      state: "no-admin",
-      message:
-        "There is no admin yet: set OKF_ADMIN_LOGIN and OKF_ADMIN_PASSWORD and start again.",
+      state: "no-account",
+      message: setupToken(env)
+        ? "There is no account yet: create the first admin on the page /sign-in with the setup token."
+        : `There is no account yet: set ${ENV.setupToken} and create the first admin on the page /sign-in.`,
     };
   })().catch((error) => {
     slot[KEY] = null;

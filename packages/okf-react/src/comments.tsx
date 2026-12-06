@@ -1,6 +1,5 @@
-import type { Account } from "@okfmono/okf-accounts/accounts";
+import type { SignedIn } from "@okfmono/okf-accounts/roles";
 import { type Comment, mayChange } from "@okfmono/okf-comments/comments";
-import type { FormAction } from "./accounts";
 import { type Locale, format } from "./i18n";
 import type { OkfLabels } from "./labels-en";
 import { Instant } from "./time";
@@ -13,6 +12,9 @@ import { Instant } from "./time";
  */
 
 type T = { t: Pick<OkfLabels, "comments"> };
+
+/** A form action: a server action or any function that takes the form's data. */
+export type FormAction = (formData: FormData) => void | Promise<void>;
 
 export type CommentActions = { add: FormAction; edit: FormAction; remove: FormAction };
 
@@ -36,7 +38,7 @@ export function CommentsPanel({
   t,
 }: {
   comments: Comment[];
-  current: Account | null;
+  current: SignedIn | null;
   page: { bundle: string; route: string };
   /** The address of the reading page, where the forms return to. */
   back: string;

@@ -120,6 +120,29 @@ Update after every step.
   `OKF_TEST_BUNDLES`; 20 browser tests of the viewer and 20 of the
   library pass, among them a real MCP client with a token.
 
+## 2026-12-06: accounts on Better Auth
+
+- **Decision 17:** the accounts follow the user management that is tried
+  and tested in practice; nothing new without good reason. Determinations
+  AT to BG are withdrawn, BH to BR take their place.
+- **`@okfmono/okf-accounts`:** Better Auth 1.7.26 with username, admin,
+  passkeys and API keys; the roles user, admin and agent; the first admin,
+  the last admin, API keys only for agents, `identify()`.
+- **`@okfmono/okf-mcp`:** the handler answers 401, 403, 405, 413 and 503
+  itself and serves the revisions of 2025 without a session; `/mcp`.
+- **`@okfmono/okf-comments`** on the signed-in account of the library;
+  **`@okfmono/okf-react`** with the client components of signing in, the
+  first admin, the own account with passkeys and the user management;
+  **`@okfmono/okf-next`** with the environment (`OKF_URL`,
+  `OKF_AUTH_SECRET`, `OKF_SIGN_IN_LIMIT`, `OKF_SETUP_TOKEN`), `authRoute()`
+  and the pages `/sign-in`, `/account`, `/users`.
+- **Both applications:** the routes `/sign-in`, `/account`, `/users`,
+  `/api/auth/[...all]` and `/mcp`; `/admin/accounts` and `/api/mcp` are
+  gone; the browser tests create the first admin in a project "setup".
+- **Tests:** 29 test files, 271 tests pass, 6 skip without
+  `OKF_TEST_BUNDLES`; 26 browser tests of the viewer and 26 of the
+  library pass.
+
 ## Open
 
 - The bundle viewer and the bundle library are tested with small bundles
@@ -132,9 +155,9 @@ Update after every step.
 - A dark variant of the tokens.
 - Publishing the packages to a registry.
 - Search: stemming.
-- Accounts: no passkeys, no sign-in through another provider, no page to
-  register or reset a forgotten password; the transport HTTP+SSE of MCP is
-  not served; MCP is tested with the clients of the SDK, not with Claude
+- Accounts: passkeys are built but not tested in a browser; no sign-in
+  through another provider, no reset of a forgotten password; the
+  transport HTTP+SSE of MCP is not served; MCP is tested with the clients of the SDK, not with Claude
   Code or another agent; agents see every bundle of the index.
 - A page that lists all comments.
 - Sources: fetching from GitHub and Gitea over the network and with a

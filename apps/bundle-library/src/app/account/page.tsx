@@ -1,21 +1,17 @@
 import type { Metadata } from "next";
-import { OwnAccountPage, accountsMetadata } from "@okfmono/okf-next/pages";
+import { AccountPage, accountsMetadata } from "@okfmono/okf-next/pages";
 import { getTexts } from "../../i18n/server";
 import { ensureInstance } from "../../lib/instance";
-import { changePassword, rename } from "../account-actions";
 
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return accountsMetadata((await getTexts()).t.accounts.own);
+  return accountsMetadata((await getTexts()).t.accounts.account.title);
 }
 
-type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
-
-export default async function Page({ searchParams }: Props) {
+/** The own account: password, passkeys, signing out. */
+export default async function Page() {
   await ensureInstance();
-  const { t } = await getTexts();
-  return (
-    <OwnAccountPage searchParams={searchParams} actions={{ rename, changePassword }} t={t} />
-  );
+  const { locale, t } = await getTexts();
+  return <AccountPage locale={locale} t={t} />;
 }

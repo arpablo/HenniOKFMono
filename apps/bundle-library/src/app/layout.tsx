@@ -7,7 +7,6 @@ import { LanguageSwitch } from "../components/language-switch";
 import { getTexts } from "../i18n/server";
 import { ensureInstance } from "../lib/instance";
 import { loadLibrary } from "../lib/load";
-import { signOut } from "./account-actions";
 
 import "./globals.css";
 
@@ -71,7 +70,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
               </Link>
             </nav>
             <div className="flex items-center gap-4 md:order-last">
-              <HeaderAccountMenu signOut={signOut} t={t} />
+              <HeaderAccountMenu t={t} />
               <LanguageSwitch locale={locale} t={t} />
             </div>
           </div>

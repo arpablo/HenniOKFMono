@@ -1,44 +1,23 @@
-import AxeBuilder from "@axe-core/playwright";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
-import { type Page, expect, test } from "@playwright/test";
+import { Client as LegacyClient } from "@modelcontextprotocol/sdk/client/index.js";
+import { StreamableHTTPClientTransport as LegacyTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+import { expect, test } from "@playwright/test";
+import {
+  ACCOUNTS,
+  AS_ADMIN,
+  AS_AGENT,
+  AS_USER,
+  READ,
+  accessible,
+  agentKey,
+  signIn,
+} from "./accounts";
 
-/** The admin of `playwright.config.ts`; the values exist only for the tests. */
-const ADMIN = { login: "admin", password: "e2e-only-admin-password" };
+/** Signing in, the roles, comments and MCP, on the accounts of `accounts.setup.ts`. */
 
-async function accessible(page: Page) {
-  const result = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-    .analyze();
-  expect(result.violations.map((v) => `${v.id}: ${v.nodes[0]?.target}`)).toEqual([]);
-}
-
-async function signIn(page: Page, login: string, password: string, from = "/sign-in") {
-  await page.goto(from);
-  const form = page.getByRole("form", { name: "Sign in" });
-  await form.getByLabel("Login").fill(login);
-  await form.getByLabel("Password").fill(password);
-  await form.getByRole("button", { name: "Sign in" }).click();
-}
-
-/** An admin creates an account; returns its login. */
-async function createAccount(page: Page, role: "user" | "admin" | "agent", password?: string) {
-  const login = `${role}-${Date.now().toString(36)}${Math.floor(Math.random() * 1000)}`;
-  await page.goto("/admin/accounts");
-  const form = page.getByRole("form", { name: "Create account" });
-  await form.getByLabel("Login").fill(login);
-  await form.getByLabel("Name").fill(`Test ${role}`);
-  await form.getByLabel("Role").selectOption(role);
-  if (password) await form.getByLabel("Password").fill(password);
-  await form.getByRole("button", { name: "Create account" }).click();
-  await expect(page.locator('.okf-notice[data-kind="done"]')).toContainText(
-    "The account is created.",
-  );
-  return login;
-}
-
-test.describe("accounts", () => {
-  test("reading needs no account; the sign-in page is accessible", async ({ page }) => {
-    await page.goto("/bundles/lamp-manual/read/guide/setup");
+test.describe("as a guest", () => {
+  test("reading needs no account; the page to sign in is accessible", async ({ page }) => {
+    await page.goto(`${READ}/guide/setup`);
     await expect(page.locator("#comments")).toContainText("Sign in to read and write comments");
     await page.getByRole("link", { name: "Sign in" }).first().click();
     await expect(page).toHaveURL(/\/sign-in/);
@@ -46,82 +25,126 @@ test.describe("accounts", () => {
   });
 
   test("a wrong password is refused", async ({ page }) => {
-    await signIn(page, ADMIN.login, "not-the-password");
-    await expect(page.locator(".okf-notice")).toContainText("Login or password is wrong.");
+    await page.goto("/sign-in");
+    const form = page.getByRole("form", { name: "Sign in" });
+    await form.getByLabel("Username").fill(ACCOUNTS.admin.username);
+    await form.getByLabel("Password").fill("not-the-password");
+    await form.getByRole("button", { name: "Sign in", exact: true }).click();
+    await expect(form.getByRole("alert")).toHaveText("Username or password is wrong.");
   });
 
-  test("the pages of accounts need the right role", async ({ page }) => {
-    const response = await page.goto("/admin/accounts");
-    await expect(page).toHaveURL(/\/sign-in\?next=%2Fadmin%2Faccounts/);
-    expect(response?.status()).toBe(200);
+  test("the pages of accounts send a guest to sign in", async ({ page }) => {
+    for (const address of ["/users", "/account"]) {
+      await page.goto(address);
+      await expect(page).toHaveURL(
+        new RegExp(`/sign-in\\?next=${encodeURIComponent(address)}`),
+      );
+    }
   });
 
-  test("an admin creates a user, who comments on a page", async ({ page, browser }) => {
-    await signIn(page, ADMIN.login, ADMIN.password);
-    await expect(page.getByText("Test Admin")).toBeVisible();
-    const login = await createAccount(page, "user", "a-user-password-1");
-    await accessible(page);
-
-    const other = await browser.newContext();
-    const reader = await other.newPage();
+  test("signing in returns to where the reader came from", async ({ page }) => {
     await signIn(
-      reader,
-      login,
-      "a-user-password-1",
-      "/sign-in?next=%2Fbundles%2Flamp-manual%2Fread%2Fguide%2Fcare",
+      page,
+      ACCOUNTS.user.username,
+      `/sign-in?next=${encodeURIComponent(`${READ}/guide/care`)}`,
     );
-    await expect(reader).toHaveURL(/\/read\/guide\/care$/);
-    const write = reader.getByRole("form", { name: "Your comment" });
+    await expect(page).toHaveURL(new RegExp(`${READ}/guide/care$`));
+  });
+});
+
+test.describe("as a user", () => {
+  test.use({ storageState: AS_USER });
+
+  test("comments on a page; text stays text", async ({ page }) => {
+    await page.goto(`${READ}/guide/care`);
+    const write = page.getByRole("form", { name: "Your comment" });
     await write.getByRole("textbox").fill("The shade is <b>loose</b>.\nSecond line.");
     await write.getByRole("button").click();
-    const comment = reader.locator(".okf-comment").filter({ hasText: "loose" });
+    const comment = page.locator(".okf-comment").filter({ hasText: "loose" });
     await expect(comment.locator(".okf-comment__body")).toHaveText(
       "The shade is <b>loose</b>.\nSecond line.",
     );
-    await accessible(reader);
-    // A user has no page of accounts.
-    const denied = await reader.goto("/admin/accounts");
-    expect(denied?.status()).toBe(404);
-    await other.close();
-
-    // The admin sees the comment and may remove it.
-    await page.goto("/bundles/lamp-manual/read/guide/care");
-    const seen = page.locator(".okf-comment").filter({ hasText: "loose" });
-    await expect(seen).toBeVisible();
-    await seen.getByRole("button", { name: "Remove" }).click();
-    await expect(page.locator(".okf-comment").filter({ hasText: "loose" })).toHaveCount(0);
+    await accessible(page);
   });
 
-  test("an agent gets a token and reads over MCP", async ({ page, baseURL }) => {
-    await signIn(page, ADMIN.login, ADMIN.password);
-    await expect(page.getByText("Test Admin")).toBeVisible();
-    const login = await createAccount(page, "agent");
-    await page
-      .getByRole("row")
-      .filter({ hasText: login })
-      .getByRole("link", { name: "Access tokens" })
-      .click();
-    await page.getByLabel("Name of the token").fill("e2e");
-    await page.getByRole("button", { name: "Issue token" }).click();
-    const token = (await page.locator("code[data-token]").textContent())?.trim() ?? "";
-    expect(token).toMatch(/^okfa_/);
+  test("has an own account but no user management", async ({ page }) => {
+    await page.goto("/account");
+    await expect(page.locator("h1")).toHaveText("Account");
+    await expect(page.locator("main")).toContainText(ACCOUNTS.user.name);
     await accessible(page);
+    await page.goto("/users");
+    await expect(page).toHaveURL(/\/$/);
+  });
+});
 
-    const endpoint = new URL("/api/mcp", baseURL);
-    const refused = await fetch(endpoint, { method: "POST", body: "{}" });
-    expect(refused.status).toBe(401);
+test.describe("as an admin", () => {
+  test.use({ storageState: AS_ADMIN });
 
+  test("removes the comment of another", async ({ page, browser }) => {
+    const other = await browser.newContext({ storageState: AS_USER });
+    const reader = await other.newPage();
+    await reader.goto(`${READ}/guide/setup`);
+    const write = reader.getByRole("form", { name: "Your comment" });
+    await write.getByRole("textbox").fill("Remove me, admin.");
+    await write.getByRole("button").click();
+    await expect(reader.locator(".okf-comment").filter({ hasText: "Remove me" })).toBeVisible();
+    await other.close();
+
+    await page.goto(`${READ}/guide/setup`);
+    const seen = page.locator(".okf-comment").filter({ hasText: "Remove me" });
+    await seen.getByRole("button", { name: "Remove" }).click();
+    await expect(page.locator(".okf-comment").filter({ hasText: "Remove me" })).toHaveCount(0);
+  });
+
+  test("the last admin can be neither banned nor demoted", async ({ page }) => {
+    await page.goto("/users");
+    const self = page.locator(`[data-user="${ACCOUNTS.admin.username}"]`);
+    await self.getByRole("combobox").selectOption("user");
+    await self.getByRole("button", { name: /^Set role/ }).click();
+    await expect(self.getByRole("alert")).toHaveText(
+      "The last admin account cannot be deleted, banned or demoted.",
+    );
+  });
+});
+
+test.describe("an agent over MCP", () => {
+  test("its key reads with the current protocol and with the client of SDK 1", async ({
+    baseURL,
+  }) => {
+    const endpoint = new URL("/mcp", baseURL);
+    const key = agentKey();
     const client = new Client(
       { name: "e2e", version: "1" },
       { versionNegotiation: { mode: { pin: "2026-07-28" } } },
     );
     await client.connect(
-      new StreamableHTTPClientTransport(endpoint, {
-        authProvider: { token: async () => token },
-      }),
+      new StreamableHTTPClientTransport(endpoint, { authProvider: { token: async () => key } }),
     );
     const found = await client.callTool({ name: "search", arguments: { query: "shade" } });
     expect(JSON.stringify(found.structuredContent)).toContain("guide/setup");
     await client.close();
+
+    const old = new LegacyClient({ name: "old", version: "1" });
+    await old.connect(
+      new LegacyTransport(endpoint, {
+        requestInit: { headers: { authorization: `Bearer ${key}` } },
+      }),
+    );
+    const { tools } = await old.listTools();
+    expect(tools.some((t) => t.name === "read_page")).toBe(true);
+    await old.close();
+  });
+
+  test("without a key 401, a session is not enough, GET 405", async ({ baseURL, browser }) => {
+    const endpoint = new URL("/mcp", baseURL);
+    const body = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} });
+    const headers = { "content-type": "application/json", accept: "application/json" };
+    expect((await fetch(endpoint, { method: "POST", headers, body })).status).toBe(401);
+    expect((await fetch(endpoint)).status).toBe(405);
+    // The browser of the signed-in agent sends its cookie, not a key.
+    const context = await browser.newContext({ storageState: AS_AGENT });
+    const response = await context.request.post(endpoint.href, { headers, data: body });
+    expect(response.status()).toBe(401);
+    await context.close();
   });
 });

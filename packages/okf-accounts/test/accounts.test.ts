@@ -1,252 +1,261 @@
+import fs from "node:fs";
 import path from "node:path";
-import { afterAll, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { API_KEY_PREFIX, type Permission, ROLES, can } from "@okfmono/okf-accounts/roles";
 import {
-  type Account,
-  AccountError,
+  AccountRejected,
+  auth,
+  countAccounts,
   createAccount,
-  ensureFirstAdmin,
+  createApiKey,
+  createFirstAdmin,
+  deleteApiKey,
+  identify,
   listAccounts,
-  removeAccount,
-  rename,
-  setLocked,
-  setPassword,
-  setRole,
-} from "@okfmono/okf-accounts/accounts";
-import { can } from "@okfmono/okf-accounts/roles";
-import { hashPassword, passwordProblem, verifyPassword } from "@okfmono/okf-accounts/secrets";
+  passkeyHost,
+  protectLastAdmin,
+} from "@okfmono/okf-accounts/users";
 import {
-  BLOCK_MINUTES,
-  MAX_FAILURES,
-  sessionAccount,
-  signIn,
-  signOut,
-} from "@okfmono/okf-accounts/sessions";
-import { clearAccountsConfig, configureAccounts } from "@okfmono/okf-accounts/store";
-import { agentOfToken, issueToken, revokeToken, tokensOf } from "@okfmono/okf-accounts/tokens";
-import { cleanUp, tempDir } from "../../../test-support/helpers";
+  PASSWORD,
+  cleanUp,
+  idOf,
+  setAccounts,
+  signInAs,
+  tempDir,
+} from "../../../test-support/helpers";
 
-/** Accounts, roles, sessions and access tokens on a fresh database per test. */
+/** Accounts and roles: first admin, accounts, last admin, API keys, who sends a request. */
 
-const PW = "correct horse battery";
-let clock = Date.parse("2026-12-06T12:00:00Z");
+const GOOD = { name: "Ada", username: "ada", password: "a-long-password" };
 
-async function fresh(): Promise<Account> {
-  const dir = tempDir("accounts");
-  configureAccounts({ file: () => path.join(dir, "accounts.sqlite"), now: () => clock });
-  return (await ensureFirstAdmin({ login: "root", name: "Root", password: PW }))!;
-}
-
-const code = async (p: Promise<unknown> | (() => unknown)) => {
-  try {
-    await (typeof p === "function" ? p() : p);
-  } catch (e) {
-    return e instanceof AccountError ? e.code : String(e);
-  }
-  return null;
-};
-
-afterAll(() => {
-  clearAccountsConfig();
+let forget: () => void = () => {};
+let dir = "";
+beforeEach(async () => {
+  dir = tempDir("accounts");
+  forget = await setAccounts(dir);
+});
+afterEach(() => {
+  forget();
   cleanUp();
 });
 
-describe("roles", () => {
-  it("grant comment to users and admins, accounts to admins, MCP to agents", () => {
-    expect(can("user", "comment")).toBe(true);
-    expect(can("user", "manage-accounts")).toBe(false);
-    expect(can("admin", "moderate")).toBe(true);
-    expect(can("admin", "use-mcp")).toBe(false);
-    expect(can("agent", "use-mcp")).toBe(true);
-    expect(can("agent", "comment")).toBe(false);
-    expect(can(null, "comment")).toBe(false);
+const code = (error: unknown) => (error as AccountRejected).code;
+
+describe("permissions", () => {
+  it("every role has exactly its permissions; a guest only reads", () => {
+    expect([...ROLES]).toEqual(["user", "admin", "agent"]);
+    const table: Record<Permission, readonly (string | null)[]> = {
+      read: [null, "user", "admin", "agent"],
+      account: ["user", "admin", "agent"],
+      users: ["admin"],
+      comment: ["user", "admin"],
+      moderate: ["admin"],
+      mcp: ["agent"],
+    };
+    for (const [permission, roles] of Object.entries(table)) {
+      for (const role of [null, ...ROLES]) {
+        expect(can(role, permission as Permission), `${role} ${permission}`).toBe(
+          roles.includes(role),
+        );
+      }
+    }
   });
 });
 
-describe("passwords", () => {
-  it("are hashed with a salt and checked", async () => {
-    const a = await hashPassword(PW);
-    const b = await hashPassword(PW);
-    expect(a).not.toBe(b);
-    expect(a.startsWith("scrypt$16384$8$1$")).toBe(true);
-    expect(await verifyPassword(PW, a)).toBe(true);
-    expect(await verifyPassword("wrong password!", a)).toBe(false);
-    expect(await verifyPassword(PW, "garbage")).toBe(false);
-    expect(passwordProblem("short")).toBe("password-short");
-    expect(passwordProblem("x".repeat(201))).toBe("password-long");
+describe("the first admin", () => {
+  it("is created only once", async () => {
+    expect(await countAccounts()).toBe(0);
+    await createFirstAdmin(GOOD);
+    expect((await listAccounts()).map((k) => [k.username, k.role])).toEqual([["ada", "admin"]]);
+    const second = await createFirstAdmin({ ...GOOD, username: "eva" }).catch((e) => e);
+    expect(code(second)).toBe("alreadyAccount");
+    expect(await countAccounts()).toBe(1);
   });
 });
 
 describe("accounts", () => {
-  let admin: Account;
-  beforeEach(async () => {
-    admin = await fresh();
-  });
-
-  it("the first admin is created once", async () => {
-    expect(admin.role).toBe("admin");
-    expect(await ensureFirstAdmin({ login: "other", password: PW })).toBeNull();
-  });
-
-  it("only an admin creates accounts; agents have no password", async () => {
-    const user = await createAccount(admin, {
-      login: "ada",
-      name: " Ada  L. ",
-      role: "user",
-      password: PW,
-    });
-    expect(user.name).toBe("Ada L.");
-    expect(
-      await code(createAccount(user, { login: "x1", name: "X", role: "user", password: PW })),
-    ).toBe("not-allowed");
-    const agent = await createAccount(admin, { login: "bot", name: "Bot", role: "agent" });
-    expect(agent.role).toBe("agent");
-    expect(
-      await code(
-        createAccount(admin, { login: "bot2", name: "B", role: "agent", password: PW }),
-      ),
-    ).toBe("password-not-for-agents");
-    expect(
-      await code(createAccount(admin, { login: "ADA", name: "A", role: "user", password: PW })),
-    ).toBe("login-taken");
-    expect(
-      await code(createAccount(admin, { login: "a b", name: "A", role: "user", password: PW })),
-    ).toBe("login-invalid");
-    expect(
-      await code(createAccount(admin, { login: "ab", name: "A", role: "user", password: "x" })),
-    ).toBe("password-short");
-    expect(listAccounts().map((a) => a.login)).toEqual(["root", "ada", "bot"]);
-  });
-
-  it("keeps one admin, and an admin cannot change themselves", async () => {
-    expect(await code(setRole(admin, admin.id, "user"))).toBe("self");
-    const second = await createAccount(admin, {
-      login: "boss",
-      name: "Boss",
-      role: "admin",
-      password: PW,
-    });
-    await setRole(second, admin.id, "user");
-    expect(await code(() => removeAccount(second, second.id))).toBe("self");
-    const user = await createAccount(second, {
-      login: "u1",
-      name: "U",
-      role: "user",
-      password: PW,
-    });
-    expect(await code(() => setLocked(user, second.id, true))).toBe("not-allowed");
-    removeAccount(second, user.id);
-    expect(listAccounts().map((a) => a.login)).toEqual(["boss", "root"]);
-  });
-
-  it("renames itself, sets its own password, not another's", async () => {
-    const user = await createAccount(admin, {
-      login: "ada",
-      name: "Ada",
-      role: "user",
-      password: PW,
-    });
-    expect(rename(user, user.id, "Ada Lovelace").name).toBe("Ada Lovelace");
-    expect(await code(() => rename(user, admin.id, "x"))).toBe("not-allowed");
-    expect(await code(setPassword(user, admin.id, "another password"))).toBe("not-allowed");
-    await setPassword(user, user.id, "another password");
-    expect((await signIn("ada", "another password")).ok).toBe(true);
-  });
-});
-
-describe("sessions", () => {
-  let admin: Account;
-  beforeEach(async () => {
-    admin = await fresh();
-  });
-
-  it("open with login and password and end", async () => {
-    const result = await signIn("ROOT", PW);
-    expect(result.ok).toBe(true);
-    if (!result.ok) return;
-    expect(result.token.startsWith("okfs_")).toBe(true);
-    expect(sessionAccount(result.token)?.id).toBe(admin.id);
-    signOut(result.token);
-    expect(sessionAccount(result.token)).toBeNull();
-  });
-
-  it("refuse an unknown login, a wrong password, an agent and a locked account alike", async () => {
-    await createAccount(admin, { login: "bot", name: "Bot", role: "agent" });
-    const user = await createAccount(admin, {
-      login: "ada",
-      name: "Ada",
-      role: "user",
-      password: PW,
-    });
-    setLocked(admin, user.id, true);
-    for (const [login, pw] of [
-      ["nobody", PW],
-      ["root", "wrong password"],
-      ["bot", PW],
-      ["ada", PW],
+  it("checks name, username and password", async () => {
+    const role = "user" as const;
+    for (const wrong of [
+      { ...GOOD, name: " " },
+      { ...GOOD, username: "ab" },
+      { ...GOOD, username: "with space" },
+      { ...GOOD, username: "with-hyphen" },
+      { ...GOOD, username: "../x" },
+      { ...GOOD, username: "a".repeat(31) },
+      { ...GOOD, password: "too-short" },
     ]) {
-      expect(await signIn(login, pw)).toEqual({ ok: false, reason: "invalid" });
+      await expect(
+        createAccount({ ...wrong, role }),
+        JSON.stringify(wrong),
+      ).rejects.toBeInstanceOf(AccountRejected);
     }
+    await createAccount({ ...GOOD, username: "Ada.New_1", password: "exactly-10", role });
+    // Upper and lower case are the same; there are no duplicates.
+    const twice = await createAccount({ ...GOOD, username: "ada.new_1", role }).catch((e) => e);
+    expect(code(twice)).toBe("usernameTaken");
+    expect((await listAccounts()).map((k) => k.username)).toEqual(["ada.new_1"]);
   });
 
-  it("end after their days, when locked, and when the password changes", async () => {
-    const user = await createAccount(admin, {
-      login: "ada",
-      name: "Ada",
-      role: "user",
-      password: PW,
-    });
-    const a = await signIn("ada", PW);
-    const b = await signIn("ada", PW);
-    if (!a.ok || !b.ok) throw new Error("sign-in failed");
-    await setPassword(admin, user.id, "a new password!");
-    expect(sessionAccount(a.token)).toBeNull();
-    const c = await signIn("ada", "a new password!");
-    if (!c.ok) throw new Error("sign-in failed");
-    clock += 15 * 24 * 60 * 60 * 1000;
-    expect(sessionAccount(c.token)).toBeNull();
-    expect(sessionAccount(b.token)).toBeNull();
+  it("a rejection names its code and the values of its text", async () => {
+    const error = await createAccount({ ...GOOD, password: "short", role: "user" }).catch(
+      (e: unknown) => e,
+    );
+    expect(error).toBeInstanceOf(AccountRejected);
+    expect(code(error)).toBe("passwordTooShort");
+    expect((error as AccountRejected).values).toEqual({ n: 10 });
   });
 
-  it("block a login after too many failures, for a while", async () => {
-    for (let i = 0; i < MAX_FAILURES; i++) await signIn("root", "wrong password");
-    expect(await signIn("root", PW)).toEqual({ ok: false, reason: "blocked" });
-    clock += BLOCK_MINUTES * 60 * 1000 + 1;
-    expect((await signIn("root", PW)).ok).toBe(true);
+  it("every role can be assigned", async () => {
+    for (const role of ROLES) {
+      await createAccount({ ...GOOD, name: `N ${role}`, username: `u_${role}`, role });
+    }
+    expect((await listAccounts()).map((k) => k.role).sort()).toEqual([...ROLES].sort());
+  });
+
+  it("stores passwords only as a hash", async () => {
+    await signInAs("user", "lena");
+    const file = fs.readFileSync(path.join(dir, "users.sqlite"));
+    expect(file.includes(PASSWORD)).toBe(false);
   });
 });
 
-describe("access tokens", () => {
-  it("are issued for agents only, shown once, and revoked", async () => {
-    const admin = await fresh();
-    const agent = await createAccount(admin, { login: "bot", name: "Bot", role: "agent" });
-    const user = await createAccount(admin, {
-      login: "ada",
-      name: "Ada",
-      role: "user",
-      password: PW,
-    });
-    expect(await code(() => issueToken(admin, user.id, "x"))).toBe("role-invalid");
-    expect(await code(() => issueToken(user, agent.id, "x"))).toBe("not-allowed");
-    const { record, token } = issueToken(admin, agent.id, "Claude Code");
-    expect(token.startsWith("okfa_")).toBe(true);
-    expect(JSON.stringify(tokensOf(admin, agent.id))).not.toContain(token);
-    expect(agentOfToken(token)?.account.id).toBe(agent.id);
-    expect(tokensOf(admin, agent.id)[0].lastUsedAt).not.toBeNull();
-    expect(agentOfToken("okfa_unknown")).toBeNull();
-    expect(agentOfToken(null)).toBeNull();
-    setLocked(admin, agent.id, true);
-    expect(agentOfToken(token)).toBeNull();
-    setLocked(admin, agent.id, false);
-    revokeToken(admin, record.id);
-    expect(agentOfToken(token)).toBeNull();
+describe("the last admin", () => {
+  it("can be neither deleted nor banned nor demoted", async () => {
+    await createAccount({ ...GOOD, role: "admin" });
+    const ada = await idOf("ada");
+    for (const change of [
+      { kind: "delete" },
+      { kind: "ban" },
+      { kind: "role", role: "user" },
+      { kind: "role", role: "agent" },
+    ] as const) {
+      const error = await protectLastAdmin(ada, change).catch((e) => e);
+      expect(code(error), change.kind).toBe("lastAdmin");
+    }
+    // Staying admin is allowed.
+    await protectLastAdmin(ada, { kind: "role", role: "admin" });
   });
 
-  it("go when the agent becomes a user", async () => {
-    const admin = await fresh();
-    const agent = await createAccount(admin, { login: "bot", name: "Bot", role: "agent" });
-    const { token } = issueToken(admin, agent.id, "t");
-    await setRole(admin, agent.id, "user");
-    expect(agentOfToken(token)).toBeNull();
-    expect(tokensOf(admin, agent.id)).toEqual([]);
+  it("with a second one the first may go; other accounts are not affected", async () => {
+    await createAccount({ ...GOOD, role: "admin" });
+    await createAccount({ ...GOOD, name: "Eva", username: "eva", role: "admin" });
+    await createAccount({ ...GOOD, name: "Lena", username: "lena", role: "user" });
+    await protectLastAdmin(await idOf("ada"), { kind: "delete" });
+    await protectLastAdmin(await idOf("lena"), { kind: "delete" });
+    // A banned admin does not count.
+    const ctx = await (await auth()).$context;
+    await ctx.internalAdapter.updateUser(await idOf("eva"), { banned: true });
+    const error = await protectLastAdmin(await idOf("ada"), { kind: "ban" }).catch((e) => e);
+    expect(code(error)).toBe("lastAdmin");
+  });
+});
+
+describe("API keys", () => {
+  it("exist only for an agent, with their own prefix, stored as a hash", async () => {
+    await createAccount({ ...GOOD, role: "admin" });
+    expect(code(await createApiKey(await idOf("ada"), "x", "Key").catch((e) => e))).toBe(
+      "apiKeyOnlyAgent",
+    );
+    await createAccount({ ...GOOD, name: "Uli", username: "uli", role: "user" });
+    expect(code(await createApiKey(await idOf("uli"), "x", "Key").catch((e) => e))).toBe(
+      "apiKeyOnlyAgent",
+    );
+    await createAccount({ ...GOOD, name: "Agent", username: "agent", role: "agent" });
+    const key = await createApiKey(await idOf("agent"), "Attempt", "Key");
+    expect(key.startsWith(API_KEY_PREFIX)).toBe(true);
+    const file = fs.readFileSync(path.join(dir, "users.sqlite"));
+    expect(file.includes(key)).toBe(false);
+    // The list shows only the start.
+    const account = (await listAccounts()).find((k) => k.username === "agent")!;
+    expect(account.apiKeys.map((s) => s.name)).toEqual(["Attempt"]);
+    expect(key.startsWith(account.apiKeys[0].start)).toBe(true);
+    expect(account.apiKeys[0].start.length).toBeLessThan(12);
+    // Without a label the key gets the fallback name.
+    await createApiKey(await idOf("agent"), " ", "Key");
+    expect((await listAccounts()).find((k) => k.username === "agent")!.apiKeys[1].name).toBe(
+      "Key",
+    );
+  });
+});
+
+describe("who sends a request", () => {
+  it("recognizes session and key, otherwise nobody", async () => {
+    expect(await identify(new Headers())).toBeNull();
+    const session = await signInAs("user", "lena");
+    expect(await identify(new Headers(session))).toMatchObject({
+      username: "lena",
+      role: "user",
+      via: "session",
+    });
+    await createAccount({ ...GOOD, name: "Agent", username: "agent", role: "agent" });
+    const key = await createApiKey(await idOf("agent"), "test", "Key");
+    const header = { authorization: `Bearer ${key}` };
+    expect(await identify(new Headers(header))).toMatchObject({
+      username: "agent",
+      role: "agent",
+      via: "apiKey",
+    });
+    for (const wrong of [`Bearer ${API_KEY_PREFIX}wrong`, "Basic abc", "Bearer "]) {
+      expect(await identify(new Headers({ authorization: wrong })), wrong).toBeNull();
+    }
+    // A banned account counts as nobody, also with a valid key.
+    const ctx = await (await auth()).$context;
+    await ctx.internalAdapter.updateUser(await idOf("agent"), { banned: true });
+    expect(await identify(new Headers(header))).toBeNull();
+    await ctx.internalAdapter.updateUser(await idOf("agent"), { banned: false });
+    // A revoked key no longer counts.
+    const account = (await listAccounts()).find((k) => k.username === "agent")!;
+    await deleteApiKey(account.apiKeys[0].id);
+    expect(await identify(new Headers(header))).toBeNull();
+  });
+
+  it("without configured accounts nobody is signed in", async () => {
+    forget();
+    expect(await identify(new Headers({ cookie: "x=y" }))).toBeNull();
+  });
+
+  it("the library allows no self-registration", async () => {
+    const a = await auth();
+    const response = await a.handler(
+      new Request("http://localhost/api/auth/sign-up/email", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          host: "localhost",
+          origin: "http://localhost",
+        },
+        body: JSON.stringify({
+          email: "new@example.org",
+          password: GOOD.password,
+          name: "New",
+        }),
+      }),
+    );
+    expect(response.status).toBeGreaterThanOrEqual(400);
+    expect(await countAccounts()).toBe(0);
+  });
+});
+
+describe("secret and address", () => {
+  it("generates a secret if none is given, and keeps it", async () => {
+    await auth();
+    const file = path.join(dir, "secret");
+    const first = fs.readFileSync(file, "utf8").trim();
+    expect(first.length).toBeGreaterThanOrEqual(32);
+    if (process.platform !== "win32") expect(fs.statSync(file).mode & 0o077).toBe(0);
+    await countAccounts();
+    expect(fs.readFileSync(file, "utf8").trim()).toBe(first);
+  });
+
+  it("takes the secret of the application and then writes none", async () => {
+    forget();
+    forget = await setAccounts(dir, "from-the-application-".repeat(3));
+    await auth();
+    expect(fs.existsSync(path.join(dir, "secret"))).toBe(false);
+  });
+
+  it("passkeys apply to the host of the main address", () => {
+    expect(passkeyHost()).toBe("localhost");
   });
 });

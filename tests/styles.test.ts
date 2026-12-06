@@ -64,7 +64,7 @@ describe("the style sheet of the components", () => {
       ".okf-form--grid",
       ".okf-button--danger",
       ".okf-account-menu__panel",
-      ".okf-table",
+      ".okf-account-card__keys",
       ".okf-token",
       ".okf-title",
       ".okf-subtitle",

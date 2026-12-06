@@ -2,9 +2,10 @@ import { defineConfig, devices } from "@playwright/test";
 
 /**
  * The browser tests: the application is built and started on port 3381 with
- * the bundle `e2e/bundle` and a fresh data directory `.data-e2e`; the first
- * admin comes from the environment, with values only for the tests. Chromium
- * draws the graph with SwiftShader when no GPU is there.
+ * the bundle `e2e/bundle` and a fresh data directory `.data-e2e`. The
+ * project "setup" creates the first admin through the page to sign in with
+ * the setup token, and the accounts the other tests use. Chromium draws the
+ * graph with SwiftShader when no GPU is there.
  */
 const PORT = 3381;
 
@@ -20,8 +21,20 @@ export default defineConfig({
     launchOptions: { args: ["--use-gl=swiftshader", "--enable-unsafe-swiftshader"] },
   },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"] }, testIgnore: /phone\.spec\.ts/ },
-    { name: "phone", use: { ...devices["Pixel 7"] }, testMatch: /phone\.spec\.ts/ },
+    // Before everything else: the first admin, a user, an agent with an API key.
+    { name: "setup", testMatch: /\.setup\.ts/, use: { ...devices["Desktop Chrome"] } },
+    {
+      name: "desktop",
+      use: { ...devices["Desktop Chrome"] },
+      testIgnore: /phone\.spec\.ts/,
+      dependencies: ["setup"],
+    },
+    {
+      name: "phone",
+      use: { ...devices["Pixel 7"] },
+      testMatch: /phone\.spec\.ts/,
+      dependencies: ["setup"],
+    },
   ],
   webServer: {
     command: `rm -rf .data-e2e && next build && next start -p ${PORT}`,
@@ -31,9 +44,11 @@ export default defineConfig({
     env: {
       OKF_BUNDLE: "e2e/bundle",
       OKF_DATA: ".data-e2e",
-      OKF_ADMIN_LOGIN: "admin",
-      OKF_ADMIN_PASSWORD: "e2e-only-admin-password",
-      OKF_ADMIN_NAME: "Test Admin",
+      // Values only for these tests: the first admin, and the address itself.
+      OKF_SETUP_TOKEN: "only-for-the-browser-tests",
+      OKF_URL: `http://localhost:${PORT}`,
+      // The tests sign in more often within seconds than a human ever would.
+      OKF_SIGN_IN_LIMIT: "100000",
     },
   },
 });

@@ -1,115 +1,294 @@
-import type { Account, AccountErrorCode } from "@okfmono/okf-accounts/accounts";
-import { ROLES, type Role } from "@okfmono/okf-accounts/roles";
-import type { AccessToken } from "@okfmono/okf-accounts/tokens";
-import { type Locale, format } from "./i18n";
+"use client";
+
+import { useActionState, useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import type { Account } from "@okfmono/okf-accounts/users";
+import {
+  API_KEY_ROLE,
+  DEFAULT_ROLE,
+  LIMITS,
+  ROLES,
+  type SignedIn,
+} from "@okfmono/okf-accounts/roles";
+import { authClient } from "./auth-client";
+import { INTL_LOCALE, type Locale, format } from "./i18n";
 import type { OkfLabels } from "./labels-en";
-import { Instant } from "./time";
 
 /**
- * The parts of signing in and of managing accounts. Every form is a plain
- * HTML form whose `action` the application gives, usually a server action;
- * none needs JavaScript in the browser. What happened comes back as `notice`,
- * a code the application reads from the address after a redirect.
+ * Signing in, the first admin, the own account and the user management, in
+ * the browser. Signing in, the password and the passkeys go to the library
+ * of the accounts through `authClient`; the first admin and the user
+ * management are server actions the application passes in, in the shape of
+ * `useActionState`, which answer with a message already in the language of
+ * the page.
  */
-
-/** A form action: a server action or any function that takes the form's data. */
-export type FormAction = (formData: FormData) => void | Promise<void>;
 
 type T = { t: Pick<OkfLabels, "accounts"> };
 
-export type AccountNoticeCode =
-  AccountErrorCode | "invalid" | "blocked" | keyof OkfLabels["accounts"]["done"];
+/** What a server action of the user management answers. */
+export type AccountState = { ok?: string; error?: string; key?: string } | null;
+export type AccountAction = (state: AccountState, data: FormData) => Promise<AccountState>;
 
-/** Whether a code names something that went well. */
-export function isDone(code: string, t: Pick<OkfLabels, "accounts">): boolean {
-  return code in t.accounts.done;
+/** After an error, name and username come back so that they stay in the form. */
+export type FirstAdminState = {
+  ok?: true;
+  error?: string;
+  name?: string;
+  username?: string;
+} | null;
+export type FirstAdminAction = (
+  state: FirstAdminState,
+  data: FormData,
+) => Promise<FirstAdminState>;
+
+/** Whether this browser can use passkeys at this address. On the server: no. */
+function usePasskey(origin: string): boolean {
+  return useSyncExternalStore(
+    () => () => {},
+    () => "PublicKeyCredential" in window && window.location.origin === origin,
+    () => false,
+  );
 }
 
-/** The words for a notice code, or null for an unknown one. */
-export function noticeText(code: string | null | undefined, t: Pick<OkfLabels, "accounts">) {
-  if (!code) return null;
-  const all = { ...t.accounts.errors, ...t.accounts.done } as Record<string, string>;
-  return all[code] ?? null;
+/**
+ * Whether signing in must fail here: the main address is https, but the page
+ * was loaded over http (and not localhost). The browser then does not accept
+ * the session cookie.
+ */
+function useInsecure(secure: boolean): boolean {
+  return useSyncExternalStore(
+    () => () => {},
+    () =>
+      secure &&
+      window.location.protocol === "http:" &&
+      !["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname),
+    () => false,
+  );
 }
 
-/** What happened after a form, as a status line (done) or an alert (error). */
-export function AccountNotice({ code, t }: { code: string | null | undefined } & T) {
-  const text = noticeText(code, t);
+function Alert({ text }: { text: string | null | undefined }) {
   if (!text) return null;
-  const done = isDone(code!, t);
   return (
-    <p
-      className="okf-notice"
-      data-kind={done ? "done" : "error"}
-      role={done ? "status" : "alert"}
-    >
+    <p className="okf-notice" data-kind="error" role="alert">
       {text}
     </p>
   );
 }
 
-const field = "okf-field";
-
-/** Signing in with login and password; `next` is where to go after. */
-export function SignInForm({
-  action,
-  notice,
-  next,
-  t,
-}: { action: FormAction; notice?: string | null; next?: string | null } & T) {
-  const A = t.accounts;
+function Done({ text }: { text: string | null | undefined }) {
+  if (!text) return null;
   return (
-    <form action={action} className="okf-form" aria-label={A.signInTitle}>
-      <AccountNotice code={notice} t={t} />
-      {next && <input type="hidden" name="next" value={next} />}
-      <label className={field}>
-        <span className="okf-field__label">{A.login}</span>
+    <p className="okf-notice" data-kind="done" role="status">
+      {text}
+    </p>
+  );
+}
+
+/** Signing in with username and password, or with a passkey at the main address. */
+export function SignInForm({
+  next,
+  origin,
+  secure,
+  t,
+}: {
+  /** Where to go after signing in: an address of this application. */
+  next: string;
+  /** The main origin of the application; only there do passkeys work. */
+  origin: string;
+  secure: boolean;
+} & T) {
+  const S = t.accounts.signIn;
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const passkey = usePasskey(origin);
+  const insecure = useInsecure(secure);
+
+  // Reload completely after signing in: the server pages see the cookie only then.
+  const done = () => window.location.assign(next);
+
+  async function signIn(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    const { error } = await authClient.signIn.username({
+      username: username.trim().toLowerCase(),
+      password,
+    });
+    setBusy(false);
+    if (error) {
+      setError(
+        error.status === 429 ? S.tooMany : error.code === "BANNED_USER" ? S.banned : S.wrong,
+      );
+    } else done();
+  }
+
+  async function withPasskey() {
+    setError(null);
+    const result = await authClient.signIn.passkey();
+    if (result?.error) setError(t.accounts.errors.failed);
+    else done();
+  }
+
+  return (
+    <form onSubmit={signIn} className="okf-form" aria-label={S.title}>
+      <label className="okf-field">
+        <span className="okf-field__label">{S.username}</span>
         <input
-          name="login"
-          autoComplete="username"
+          type="text"
+          name="username"
+          autoComplete="username webauthn"
+          autoCapitalize="none"
           required
-          maxLength={40}
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
           className="okf-input"
         />
       </label>
-      <label className={field}>
-        <span className="okf-field__label">{A.password}</span>
+      <label className="okf-field">
+        <span className="okf-field__label">{S.password}</span>
         <input
-          name="password"
           type="password"
+          name="password"
           autoComplete="current-password"
           required
-          maxLength={200}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
           className="okf-input"
         />
       </label>
-      <button type="submit" className="okf-button okf-button--primary">
-        {A.signIn}
-      </button>
+      <Alert text={error} />
+      <div className="okf-row-actions">
+        <button type="submit" disabled={busy} className="okf-button okf-button--primary">
+          {S.submit}
+        </button>
+        {passkey && (
+          <button type="button" onClick={() => void withPasskey()} className="okf-button">
+            {S.withPasskey}
+          </button>
+        )}
+      </div>
+      {insecure && (
+        <p role="alert" className="okf-notice" data-kind="error">
+          {S.insecure}{" "}
+          <a href={`${origin}/sign-in`} className="okf-link">
+            {origin}
+          </a>
+        </p>
+      )}
+      {!passkey && (
+        <p className="okf-field__hint">{format(S.passkeyOnly, { address: origin })}</p>
+      )}
     </form>
+  );
+}
+
+/** The form for the first admin; it requires the setup token. */
+export function FirstAdminForm({
+  action,
+  signInHref,
+  t,
+}: { action: FirstAdminAction; signInHref: string } & T) {
+  const F = t.accounts.firstAdmin;
+  const [state, submit, busy] = useActionState<FirstAdminState, FormData>(action, null);
+  if (state?.ok) {
+    return (
+      <p role="status" className="okf-notice" data-kind="done">
+        {F.created}{" "}
+        <a href={signInHref} className="okf-link">
+          {t.accounts.signIn.submit}
+        </a>
+      </p>
+    );
+  }
+  return (
+    <form action={submit} className="okf-form" aria-label={F.title}>
+      <label className="okf-field">
+        <span className="okf-field__label">{F.token}</span>
+        <input type="password" name="token" autoComplete="off" required className="okf-input" />
+      </label>
+      <label className="okf-field">
+        <span className="okf-field__label">{F.name}</span>
+        <input
+          type="text"
+          name="name"
+          required
+          maxLength={LIMITS.name}
+          defaultValue={state?.name}
+          className="okf-input"
+        />
+      </label>
+      <label className="okf-field">
+        <span className="okf-field__label">{t.accounts.signIn.username}</span>
+        <input
+          type="text"
+          name="username"
+          autoComplete="username"
+          autoCapitalize="none"
+          required
+          defaultValue={state?.username}
+          className="okf-input"
+        />
+      </label>
+      <label className="okf-field">
+        <span className="okf-field__label">{t.accounts.signIn.password}</span>
+        <input
+          type="password"
+          name="password"
+          autoComplete="new-password"
+          required
+          minLength={LIMITS.password}
+          className="okf-input"
+        />
+        <span className="okf-field__hint">
+          {format(t.accounts.account.passwordHint, { n: LIMITS.password })}
+        </span>
+      </label>
+      <Alert text={state?.error} />
+      <div>
+        <button type="submit" disabled={busy} className="okf-button okf-button--primary">
+          {F.create}
+        </button>
+      </div>
+    </form>
+  );
+}
+
+/** Signs out and reloads at `to`, so that the server pages see it. */
+export function SignOutButton({
+  to = "/",
+  className = "okf-button",
+  t,
+}: { to?: string; className?: string } & T) {
+  async function signOut() {
+    await authClient.signOut();
+    window.location.assign(to);
+  }
+  return (
+    <button type="button" onClick={() => void signOut()} className={className}>
+      {t.accounts.account.signOut}
+    </button>
   );
 }
 
 /** The account in the header: a link to sign in, or the name with links and signing out. */
 export function AccountMenu({
-  account,
+  who,
   signInHref,
   accountHref,
-  manageHref,
-  signOut,
+  usersHref,
   t,
 }: {
-  account: Account | null;
+  who: Pick<SignedIn, "name" | "role"> | null;
   signInHref: string;
   accountHref: string;
-  manageHref: string;
-  signOut: FormAction;
+  usersHref: string;
 } & T) {
   const A = t.accounts;
-  if (!account) {
+  if (!who) {
     return (
       <a href={signInHref} className="okf-account-menu__link">
-        {A.signIn}
+        {A.signIn.submit}
       </a>
     );
   }
@@ -117,323 +296,458 @@ export function AccountMenu({
     <details className="okf-account-menu">
       <summary
         className="okf-account-menu__summary"
-        aria-label={format(A.signedInAs, { name: account.name })}
+        aria-label={format(A.signedInAs, { name: who.name })}
       >
-        {account.name}
+        {who.name}
       </summary>
       <div className="okf-account-menu__panel">
         <a href={accountHref} className="okf-account-menu__link">
-          {A.own}
+          {A.account.title}
         </a>
-        {account.role === "admin" && (
-          <a href={manageHref} className="okf-account-menu__link">
-            {A.manage}
+        {who.role === "admin" && (
+          <a href={usersHref} className="okf-account-menu__link">
+            {A.users.title}
           </a>
         )}
-        <form action={signOut}>
-          <button type="submit" className="okf-account-menu__link">
-            {A.signOut}
-          </button>
-        </form>
+        <SignOutButton className="okf-account-menu__link" t={t} />
       </div>
     </details>
   );
 }
 
-/** The own account: name and password. */
-export function OwnAccount({
-  account,
-  rename,
-  changePassword,
-  notice,
-  t,
-}: {
-  account: Account;
-  rename: FormAction;
-  changePassword: FormAction;
-  notice?: string | null;
-} & T) {
-  const A = t.accounts;
-  return (
-    <div className="okf-stack">
-      <AccountNotice code={notice} t={t} />
-      <dl className="okf-facts">
-        <dt>{A.login}</dt>
-        <dd>{account.login}</dd>
-        <dt>{A.role}</dt>
-        <dd>
-          {A.roles[account.role]}{" "}
-          <span className="okf-muted">({A.roleHints[account.role]})</span>
-        </dd>
-      </dl>
-      <form action={rename} className="okf-form" aria-label={A.name}>
-        <label className={field}>
-          <span className="okf-field__label">{A.name}</span>
-          <input
-            name="name"
-            defaultValue={account.name}
-            required
-            maxLength={80}
-            className="okf-input"
-          />
-        </label>
-        <button type="submit" className="okf-button">
-          {A.save}
-        </button>
-      </form>
-      <form action={changePassword} className="okf-form" aria-label={A.newPassword}>
-        <label className={field}>
-          <span className="okf-field__label">{A.newPassword}</span>
-          <input
-            name="password"
-            type="password"
-            autoComplete="new-password"
-            required
-            minLength={12}
-            maxLength={200}
-            className="okf-input"
-          />
-          <span className="okf-field__hint">{A.passwordHint}</span>
-        </label>
-        <button type="submit" className="okf-button">
-          {A.save}
-        </button>
-      </form>
-    </div>
-  );
-}
+type Passkey = { id: string; name?: string | null; createdAt: string | Date };
 
-function RoleSelect({ name, value, t }: { name: string; value?: Role } & T) {
-  return (
-    <select name={name} defaultValue={value ?? "user"} className="okf-input">
-      {ROLES.map((r) => (
-        <option key={r} value={r}>
-          {t.accounts.roles[r]} – {t.accounts.roleHints[r]}
-        </option>
-      ))}
-    </select>
-  );
-}
+function Password({ t }: T) {
+  const A = t.accounts.account;
+  const [current, setCurrent] = useState("");
+  const [fresh, setFresh] = useState("");
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const [busy, setBusy] = useState(false);
 
-/** The form that creates an account. */
-export function NewAccountForm({ action, t }: { action: FormAction } & T) {
-  const A = t.accounts;
+  async function change(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setMessage(null);
+    const { error } = await authClient.changePassword({
+      currentPassword: current,
+      newPassword: fresh,
+      revokeOtherSessions: true,
+    });
+    setBusy(false);
+    if (error) {
+      setMessage({
+        ok: false,
+        text:
+          error.code === "INVALID_PASSWORD"
+            ? t.accounts.errors.currentPasswordWrong
+            : t.accounts.errors.failed,
+      });
+      return;
+    }
+    setCurrent("");
+    setFresh("");
+    setMessage({ ok: true, text: A.passwordChanged });
+  }
+
   return (
-    <form action={action} className="okf-form okf-form--grid" aria-label={A.create}>
-      <p className="okf-field__hint okf-form__wide">{A.createIntro}</p>
-      <label className={field}>
-        <span className="okf-field__label">{A.login}</span>
-        <input name="login" required maxLength={40} autoComplete="off" className="okf-input" />
-        <span className="okf-field__hint">{A.loginHint}</span>
-      </label>
-      <label className={field}>
-        <span className="okf-field__label">{A.name}</span>
-        <input name="name" required maxLength={80} autoComplete="off" className="okf-input" />
-      </label>
-      <label className={field}>
-        <span className="okf-field__label">{A.role}</span>
-        <RoleSelect name="role" t={t} />
-      </label>
-      <label className={field}>
-        <span className="okf-field__label">{A.password}</span>
+    <form onSubmit={change} className="okf-form" aria-label={A.changePassword}>
+      <label className="okf-field">
+        <span className="okf-field__label">{A.currentPassword}</span>
         <input
-          name="password"
           type="password"
-          autoComplete="new-password"
-          maxLength={200}
+          autoComplete="current-password"
+          required
+          value={current}
+          onChange={(e) => setCurrent(e.target.value)}
           className="okf-input"
         />
-        <span className="okf-field__hint">{A.passwordHint}</span>
       </label>
-      <button type="submit" className="okf-button okf-button--primary okf-form__wide">
-        {A.create}
-      </button>
+      <label className="okf-field">
+        <span className="okf-field__label">{A.newPassword}</span>
+        <input
+          type="password"
+          autoComplete="new-password"
+          required
+          minLength={LIMITS.password}
+          value={fresh}
+          onChange={(e) => setFresh(e.target.value)}
+          className="okf-input"
+        />
+        <span className="okf-field__hint">
+          {format(A.passwordHint, { n: LIMITS.password })}
+        </span>
+      </label>
+      {message && (message.ok ? <Done text={message.text} /> : <Alert text={message.text} />)}
+      <div>
+        <button type="submit" disabled={busy} className="okf-button okf-button--primary">
+          {A.changePassword}
+        </button>
+      </div>
     </form>
   );
 }
 
-export type AccountActions = {
-  setRole: FormAction;
-  setLocked: FormAction;
-  setPassword: FormAction;
-  remove: FormAction;
-};
+function Passkeys({ origin, locale, t }: { origin: string; locale: Locale } & T) {
+  const A = t.accounts.account;
+  const possible = usePasskey(origin);
+  const [list, setList] = useState<Passkey[] | null>(null);
+  const [name, setName] = useState("");
+  const [error, setError] = useState<string | null>(null);
 
-/**
- * Every account with its role and state, and what an admin can do with it.
- * Each form sends the field `id`; the own account offers nothing.
- */
-export function AccountTable({
-  accounts,
-  current,
-  actions,
-  tokensHref,
-  t,
-}: {
-  accounts: Account[];
-  current: Account;
-  actions: AccountActions;
-  tokensHref: (id: string) => string;
-} & T) {
-  const A = t.accounts;
+  const load = useCallback(async () => {
+    const { data } = await authClient.passkey.listUserPasskeys();
+    setList((data as Passkey[] | null) ?? []);
+  }, []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => void load());
+    return () => cancelAnimationFrame(frame);
+  }, [load]);
+
+  async function add(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    const result = await authClient.passkey.addPasskey({ name: name.trim() || undefined });
+    if (result?.error) setError(t.accounts.errors.failed);
+    else setName("");
+    await load();
+  }
+
+  async function remove(id: string) {
+    await authClient.passkey.deletePasskey({ id });
+    await load();
+  }
+
   return (
-    <table className="okf-table">
-      <caption className="sr-only">{A.manage}</caption>
-      <thead>
-        <tr>
-          <th scope="col">{A.login}</th>
-          <th scope="col">{A.name}</th>
-          <th scope="col">{A.role}</th>
-          <th scope="col">{A.state}</th>
-          <th scope="col">{A.actions}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {accounts.map((a) => {
-          const self = a.id === current.id;
-          return (
-            <tr key={a.id} data-account={a.login}>
-              <th scope="row">
-                {a.login}
-                {self && <span className="okf-muted"> ({A.you})</span>}
-              </th>
-              <td>{a.name}</td>
-              <td>
-                {self ? (
-                  A.roles[a.role]
-                ) : (
-                  <form action={actions.setRole} className="okf-inline-form">
-                    <input type="hidden" name="id" value={a.id} />
-                    <label className="sr-only" htmlFor={`role-${a.id}`}>
-                      {`${A.role} ${a.login}`}
-                    </label>
-                    <select
-                      id={`role-${a.id}`}
-                      name="role"
-                      defaultValue={a.role}
-                      className="okf-input"
-                    >
-                      {ROLES.map((r) => (
-                        <option key={r} value={r}>
-                          {A.roles[r]}
-                        </option>
-                      ))}
-                    </select>
-                    <button type="submit" className="okf-button">
-                      {A.changeRole}
-                    </button>
-                  </form>
-                )}
-              </td>
-              <td>
-                <span className="okf-state" data-state={a.locked ? "locked" : "active"}>
-                  {a.locked ? A.locked : A.active}
-                </span>
-              </td>
-              <td>
-                {!self && (
-                  <div className="okf-row-actions">
-                    <form action={actions.setLocked}>
-                      <input type="hidden" name="id" value={a.id} />
-                      <input type="hidden" name="locked" value={a.locked ? "no" : "yes"} />
-                      <button
-                        type="submit"
-                        className="okf-button"
-                        aria-label={`${a.locked ? A.unlock : A.lock} ${a.login}`}
-                      >
-                        {a.locked ? A.unlock : A.lock}
-                      </button>
-                    </form>
-                    {a.role === "agent" ? (
-                      <a href={tokensHref(a.id)} className="okf-button">
-                        {A.tokensLink}
-                      </a>
-                    ) : (
-                      <details className="okf-disclosure">
-                        <summary aria-label={`${A.setPassword} ${a.login}`}>
-                          {A.setPassword}
-                        </summary>
-                        <form action={actions.setPassword} className="okf-inline-form">
-                          <input type="hidden" name="id" value={a.id} />
-                          <label className="sr-only" htmlFor={`pw-${a.id}`}>
-                            {`${A.newPassword} ${a.login}`}
-                          </label>
-                          <input
-                            id={`pw-${a.id}`}
-                            name="password"
-                            type="password"
-                            autoComplete="new-password"
-                            required
-                            minLength={12}
-                            maxLength={200}
-                            className="okf-input"
-                          />
-                          <button type="submit" className="okf-button">
-                            {A.save}
-                          </button>
-                        </form>
-                      </details>
-                    )}
-                    <details className="okf-disclosure">
-                      <summary aria-label={`${A.remove} ${a.login}`}>{A.remove}</summary>
-                      <form action={actions.remove}>
-                        <input type="hidden" name="id" value={a.id} />
-                        <button type="submit" className="okf-button okf-button--danger">
-                          {format(A.removeConfirm, { login: a.login })}
-                        </button>
-                      </form>
-                    </details>
-                  </div>
-                )}
-              </td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
+    <div className="okf-stack">
+      <p className="okf-muted">{A.passkeysText}</p>
+      {list !== null && list.length === 0 && <p>{A.noPasskeys}</p>}
+      {list !== null && list.length > 0 && (
+        <ul className="okf-token-list">
+          {list.map((p) => (
+            <li key={p.id} className="okf-token-list__item">
+              <span className="okf-token-list__name">{p.name || A.passkeyFallback}</span>
+              <span className="okf-muted">
+                {new Date(p.createdAt).toLocaleDateString(INTL_LOCALE[locale])}
+              </span>
+              <button
+                type="button"
+                aria-label={`${A.removePasskey}: ${p.name || A.passkeyFallback}`}
+                onClick={() => void remove(p.id)}
+                className="okf-button okf-button--danger"
+              >
+                {A.removePasskey}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {possible ? (
+        <form onSubmit={add} className="okf-inline-form" aria-label={A.addPasskey}>
+          <label className="okf-field">
+            <span className="okf-field__label">{A.passkeyName}</span>
+            <input
+              type="text"
+              maxLength={60}
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="okf-input"
+            />
+          </label>
+          <button type="submit" className="okf-button">
+            {A.addPasskey}
+          </button>
+        </form>
+      ) : (
+        <p className="okf-field__hint">
+          {A.passkeysNotHere} {format(t.accounts.signIn.passkeyOnly, { address: origin })}
+        </p>
+      )}
+      <Alert text={error} />
+    </div>
   );
 }
 
-/** The tokens of an agent, newest first, each with its dates and a button that revokes it. */
-export function TokenList({
-  tokens,
-  revoke,
+/** The own account: change the password, manage passkeys, sign out. */
+export function AccountManager({
+  origin,
+  signOutTo = "/",
   locale,
   t,
-}: { tokens: AccessToken[]; revoke: FormAction; locale: Locale } & T) {
-  const A = t.accounts;
-  if (tokens.length === 0) return <p className="okf-muted">{A.noTokens}</p>;
+}: { origin: string; signOutTo?: string; locale: Locale } & T) {
+  const A = t.accounts.account;
   return (
-    <ul className="okf-token-list" aria-label={A.tokensLink}>
-      {tokens.map((tk) => (
-        <li key={tk.id} className="okf-token-list__item">
-          <span className="okf-token-list__name">{tk.name}</span>
-          <span className="okf-muted">
-            {format(A.created, { when: "" })}
-            <Instant iso={tk.createdAt} locale={locale} />
-          </span>
-          <span className="okf-muted">
-            {tk.lastUsedAt ? (
-              <>
-                {format(A.lastUsed, { when: "" })}
-                <Instant iso={tk.lastUsedAt} locale={locale} />
-              </>
-            ) : (
-              A.neverUsed
-            )}
-          </span>
-          <form action={revoke}>
-            <input type="hidden" name="token" value={tk.id} />
+    <div className="okf-stack">
+      <section aria-labelledby="okf-account-password">
+        <h2 id="okf-account-password" className="okf-subtitle">
+          {A.changePassword}
+        </h2>
+        <Password t={t} />
+      </section>
+      <section aria-labelledby="okf-account-passkeys">
+        <h2 id="okf-account-passkeys" className="okf-subtitle">
+          {A.passkeys}
+        </h2>
+        <Passkeys origin={origin} locale={locale} t={t} />
+      </section>
+      <div>
+        <SignOutButton to={signOutTo} t={t} />
+      </div>
+    </div>
+  );
+}
+
+/** The server actions of the user management. */
+export type UserActions = {
+  create: AccountAction;
+  setRole: AccountAction;
+  setPassword: AccountAction;
+  ban: AccountAction;
+  remove: AccountAction;
+  createApiKey: AccountAction;
+  revokeApiKey: AccountAction;
+};
+
+function Message({ state }: { state: AccountState }) {
+  if (!state) return null;
+  return (
+    <>
+      <Alert text={state.error} />
+      <Done text={state.ok} />
+      {state.key && <code className="okf-token">{state.key}</code>}
+    </>
+  );
+}
+
+function NewAccount({ action, t }: { action: AccountAction } & T) {
+  const U = t.accounts.users;
+  const [state, submit, busy] = useActionState<AccountState, FormData>(action, null);
+  return (
+    <form action={submit} className="okf-form okf-form--grid" aria-label={U.newAccount}>
+      <label className="okf-field">
+        <span className="okf-field__label">{U.name}</span>
+        <input type="text" name="name" required maxLength={LIMITS.name} className="okf-input" />
+      </label>
+      <label className="okf-field">
+        <span className="okf-field__label">{U.username}</span>
+        <input
+          type="text"
+          name="username"
+          required
+          autoCapitalize="none"
+          autoComplete="off"
+          className="okf-input"
+        />
+      </label>
+      <label className="okf-field">
+        <span className="okf-field__label">{U.initialPassword}</span>
+        <input
+          type="password"
+          name="password"
+          required
+          minLength={LIMITS.password}
+          autoComplete="new-password"
+          className="okf-input"
+        />
+      </label>
+      <label className="okf-field">
+        <span className="okf-field__label">{U.role}</span>
+        <select name="role" defaultValue={DEFAULT_ROLE} className="okf-input">
+          {ROLES.map((r) => (
+            <option key={r} value={r}>
+              {t.accounts.roles[r].name} – {t.accounts.roles[r].text}
+            </option>
+          ))}
+        </select>
+      </label>
+      <div className="okf-form__wide">
+        <button type="submit" disabled={busy} className="okf-button okf-button--primary">
+          {U.create}
+        </button>
+      </div>
+      <div className="okf-form__wide">
+        <Message state={state} />
+      </div>
+    </form>
+  );
+}
+
+function AccountCard({
+  account,
+  self,
+  actions,
+  t,
+}: { account: Account; self: boolean; actions: UserActions } & T) {
+  const U = t.accounts.users;
+  const [role, submitRole] = useActionState<AccountState, FormData>(actions.setRole, null);
+  const [password, submitPassword] = useActionState<AccountState, FormData>(
+    actions.setPassword,
+    null,
+  );
+  const [ban, submitBan] = useActionState<AccountState, FormData>(actions.ban, null);
+  const [removal, submitRemoval] = useActionState<AccountState, FormData>(actions.remove, null);
+  const [key, submitKey] = useActionState<AccountState, FormData>(actions.createApiKey, null);
+  const [revocation, submitRevocation] = useActionState<AccountState, FormData>(
+    actions.revokeApiKey,
+    null,
+  );
+  const id = <input type="hidden" name="id" value={account.id} />;
+  return (
+    <li className="okf-account-card" data-user={account.username}>
+      <p className="okf-account-card__head">
+        <span className="okf-account-card__name">{account.name}</span>
+        <span className="okf-muted">{account.username}</span>
+        <strong>{account.role ? t.accounts.roles[account.role].name : "–"}</strong>
+        {account.banned && <strong className="okf-state">{U.isBanned}</strong>}
+        {self && <span className="okf-muted">({U.you})</span>}
+      </p>
+      <div className="okf-row-actions">
+        <form action={submitRole} className="okf-inline-form">
+          {id}
+          <select
+            name="role"
+            defaultValue={account.role ?? DEFAULT_ROLE}
+            aria-label={`${U.role}: ${account.name}`}
+            className="okf-input"
+          >
+            {ROLES.map((r) => (
+              <option key={r} value={r}>
+                {t.accounts.roles[r].name}
+              </option>
+            ))}
+          </select>
+          <button
+            type="submit"
+            aria-label={`${U.setRole}: ${account.name}`}
+            className="okf-button"
+          >
+            {U.setRole}
+          </button>
+        </form>
+        <form action={submitPassword} className="okf-inline-form">
+          {id}
+          <input
+            type="password"
+            name="password"
+            required
+            minLength={LIMITS.password}
+            autoComplete="new-password"
+            aria-label={`${U.newPassword}: ${account.name}`}
+            placeholder={U.newPassword}
+            className="okf-input"
+          />
+          <button
+            type="submit"
+            aria-label={`${U.setPassword}: ${account.name}`}
+            className="okf-button"
+          >
+            {U.setPassword}
+          </button>
+        </form>
+        {!self && (
+          <>
+            <form action={submitBan}>
+              {id}
+              <input type="hidden" name="banned" value={account.banned ? "1" : "0"} />
+              <button
+                type="submit"
+                aria-label={`${account.banned ? U.unban : U.ban}: ${account.name}`}
+                className="okf-button"
+              >
+                {account.banned ? U.unban : U.ban}
+              </button>
+            </form>
+            <form action={submitRemoval}>
+              {id}
+              <button
+                type="submit"
+                aria-label={`${U.delete}: ${account.name}`}
+                className="okf-button okf-button--danger"
+              >
+                {U.delete}
+              </button>
+            </form>
+          </>
+        )}
+      </div>
+      <Message state={role} />
+      <Message state={password} />
+      <Message state={ban} />
+      <Message state={removal} />
+
+      {account.role === API_KEY_ROLE && (
+        <div className="okf-account-card__keys">
+          <p className="okf-field__label">{U.apiKeys}</p>
+          {account.apiKeys.length === 0 ? (
+            <p className="okf-muted">{U.noApiKeys}</p>
+          ) : (
+            <ul className="okf-token-list">
+              {account.apiKeys.map((k) => (
+                <li key={k.id} className="okf-token-list__item">
+                  <span className="okf-token-list__name">{k.name}</span>
+                  <code className="okf-muted">{k.start}…</code>
+                  <form action={submitRevocation}>
+                    <input type="hidden" name="id" value={k.id} />
+                    <button
+                      type="submit"
+                      aria-label={`${U.revokeApiKey}: ${k.name}`}
+                      className="okf-button okf-button--danger"
+                    >
+                      {U.revokeApiKey}
+                    </button>
+                  </form>
+                </li>
+              ))}
+            </ul>
+          )}
+          <form action={submitKey} className="okf-inline-form">
+            {id}
+            <input
+              type="text"
+              name="name"
+              maxLength={60}
+              aria-label={U.apiKeyName}
+              placeholder={U.apiKeyName}
+              className="okf-input"
+            />
             <button
               type="submit"
-              className="okf-button okf-button--danger"
-              aria-label={`${A.revoke} ${tk.name}`}
+              aria-label={`${U.newApiKey}: ${account.name}`}
+              className="okf-button"
             >
-              {A.revoke}
+              {U.newApiKey}
             </button>
           </form>
-        </li>
-      ))}
-    </ul>
+          <Message state={key} />
+          <Message state={revocation} />
+        </div>
+      )}
+    </li>
+  );
+}
+
+/**
+ * The admin's user management. Every form calls a server action; the list
+ * comes from the server and is read again after every action.
+ */
+export function UserManager({
+  accounts,
+  self,
+  actions,
+  t,
+}: { accounts: Account[]; self: string; actions: UserActions } & T) {
+  return (
+    <div className="okf-stack">
+      <section aria-labelledby="okf-users-new">
+        <h2 id="okf-users-new" className="okf-subtitle">
+          {t.accounts.users.newAccount}
+        </h2>
+        <NewAccount action={actions.create} t={t} />
+      </section>
+      <ul className="okf-account-list">
+        {accounts.map((a) => (
+          <AccountCard key={a.id} account={a} self={a.id === self} actions={actions} t={t} />
+        ))}
+      </ul>
+    </div>
   );
 }

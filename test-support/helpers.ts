@@ -81,3 +81,71 @@ export function setIndex(dir: string, roots: Record<string, string> = {}): () =>
     clearIndexConfig();
   };
 }
+
+/* --- Accounts -------------------------------------------------------------- */
+
+/** The password of every test account. */
+export const PASSWORD = "only-for-tests-0815";
+
+/**
+ * Configures the accounts in a directory, with the main address
+ * `http://localhost`; returns the function that forgets them again, to call
+ * before the directory is removed.
+ */
+export async function setAccounts(
+  dir: string,
+  secret: string | null = null,
+): Promise<() => void> {
+  const { clearAccountsConfig, configureAccounts } =
+    await import("@okfmono/okf-accounts/users");
+  configureAccounts({
+    directory: () => dir,
+    url: () => new URL("http://localhost"),
+    secret: () => secret,
+    appName: "OKF test",
+  });
+  return clearAccountsConfig;
+}
+
+/**
+ * Creates an account with the role (if missing) and signs it in. Returned are
+ * the headers of a request from the browser: cookie, host, origin.
+ */
+export async function signInAs(
+  role: "user" | "admin" | "agent",
+  username: string = role,
+): Promise<Record<string, string>> {
+  const { AccountRejected, auth, createAccount } = await import("@okfmono/okf-accounts/users");
+  await createAccount({ name: `Test ${username}`, username, password: PASSWORD, role }).catch(
+    (error) => {
+      if (!(error instanceof AccountRejected)) throw error;
+    },
+  );
+  const response = await (
+    await auth()
+  ).handler(
+    new Request("http://localhost/api/auth/sign-in/username", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        origin: "http://localhost",
+        host: "localhost",
+      },
+      body: JSON.stringify({ username, password: PASSWORD }),
+    }),
+  );
+  if (response.status !== 200) throw new Error(`Sign-in failed: ${response.status}`);
+  const cookie = response.headers
+    .getSetCookie()
+    .map((c) => c.split(";")[0])
+    .join("; ");
+  return { cookie, host: "localhost", origin: "http://localhost" };
+}
+
+/** The id of an account by its username. */
+export async function idOf(username: string): Promise<string> {
+  const { listAccounts } = await import("@okfmono/okf-accounts/users");
+  const account = (await listAccounts()).find((k) => k.username === username);
+  if (!account) throw new Error(`No account ${username}`);
+  return account.id;
+}

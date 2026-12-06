@@ -1,8 +1,7 @@
+import { randomUUID } from "node:crypto";
 import type Database from "better-sqlite3";
-import { type Account, AccountError } from "@okfmono/okf-accounts/accounts";
-import { can } from "@okfmono/okf-accounts/roles";
-import { newId } from "@okfmono/okf-accounts/secrets";
-import { accountsDb, nowIso } from "@okfmono/okf-accounts/store";
+import { type SignedIn, can } from "@okfmono/okf-accounts/roles";
+import { accountsDb } from "@okfmono/okf-accounts/users";
 
 /**
  * Comments on the pages of bundles, kept in the database of the accounts.
@@ -10,9 +9,12 @@ import { accountsDb, nowIso } from "@okfmono/okf-accounts/store";
  * that it outlives a new index. The text is plain: an application shows it
  * as text, never as HTML or Markdown.
  *
- * Signed-in users and admins read and write comments; a comment is changed
- * or removed by its author, and removed by an admin. Agents and readers who
- * are not signed in see none.
+ * Signed-in users and admins read and write comments (the permission
+ * `comment`); a comment is changed or removed by its author, and removed by
+ * an admin (`moderate`). Agents and readers who are not signed in see none.
+ * The author is kept as the id of the account, without a foreign key: the
+ * accounts' tables belong to the library of the accounts. A comment whose
+ * account was removed stays, without a name.
  */
 
 /** The longest comment, in characters. */
@@ -22,8 +24,8 @@ export type Comment = {
   id: string;
   bundle: string;
   route: string;
-  /** The id of the author, or null when the account was removed. */
-  author: string | null;
+  /** The id of the account of the author. */
+  author: string;
   /** The name of the author, or null when the account was removed. */
   authorName: string | null;
   body: string;
@@ -36,7 +38,7 @@ CREATE TABLE IF NOT EXISTS comment (
   id TEXT PRIMARY KEY,
   bundle TEXT NOT NULL,
   route TEXT NOT NULL,
-  author TEXT REFERENCES account (id) ON DELETE SET NULL,
+  author TEXT NOT NULL,
   body TEXT NOT NULL,
   created_at TEXT NOT NULL,
   edited_at TEXT
@@ -46,8 +48,8 @@ CREATE INDEX IF NOT EXISTS comment_page ON comment (bundle, route, created_at);
 
 const ready = new WeakSet<Database.Database>();
 
-function db(): Database.Database {
-  const d = accountsDb();
+async function db(): Promise<Database.Database> {
+  const d = await accountsDb();
   if (!ready.has(d)) {
     d.exec(SCHEMA);
     ready.add(d);
@@ -59,7 +61,7 @@ type Row = {
   id: string;
   bundle: string;
   route: string;
-  author: string | null;
+  author: string;
   author_name: string | null;
   body: string;
   created_at: string;
@@ -77,16 +79,16 @@ const comment = (r: Row): Comment => ({
   editedAt: r.edited_at,
 });
 
-const SELECT = `SELECT c.*, a.name AS author_name FROM comment c LEFT JOIN account a ON a.id = c.author`;
+const SELECT = `SELECT c.*, a.name AS author_name FROM comment c LEFT JOIN "user" a ON a.id = c.author`;
 
 /** Whether an account may read and write comments. */
-export function mayComment(actor: Account | null): boolean {
-  return !!actor && !actor.locked && can(actor.role, "comment");
+export function mayComment(actor: SignedIn | null): boolean {
+  return !!actor && can(actor.role, "comment");
 }
 
 /** Whether an account may change a comment (its author) or remove it (its author or an admin). */
 export function mayChange(
-  actor: Account | null,
+  actor: SignedIn | null,
   c: Comment,
   action: "edit" | "remove",
 ): boolean {
@@ -107,66 +109,79 @@ function cleanBody(body: string): string {
 }
 
 export class CommentError extends Error {
-  constructor(readonly code: "empty" | "too-long" | "not-found") {
+  constructor(readonly code: "empty" | "too-long" | "not-found" | "not-allowed") {
     super(`Comment error: ${code}`);
     this.name = "CommentError";
   }
 }
 
+const now = () => new Date().toISOString();
+
 /** The comments on a page, oldest first; empty for an account that may not read them. */
-export function commentsOn(actor: Account | null, bundle: string, route: string): Comment[] {
+export async function commentsOn(
+  actor: SignedIn | null,
+  bundle: string,
+  route: string,
+): Promise<Comment[]> {
   if (!mayComment(actor)) return [];
-  const rows = db()
+  const rows = (await db())
     .prepare(`${SELECT} WHERE c.bundle = ? AND c.route = ? ORDER BY c.created_at, c.id`)
     .all(bundle, route) as Row[];
   return rows.map(comment);
 }
 
 /** A comment by its id, or null. */
-export function commentById(id: string): Comment | null {
-  const row = db().prepare(`${SELECT} WHERE c.id = ?`).get(id) as Row | undefined;
+export async function commentById(id: string): Promise<Comment | null> {
+  const row = (await db()).prepare(`${SELECT} WHERE c.id = ?`).get(id) as Row | undefined;
   return row ? comment(row) : null;
 }
 
 /** Writes a comment on a page. */
-export function addComment(
-  actor: Account | null,
+export async function addComment(
+  actor: SignedIn | null,
   page: { bundle: string; route: string },
   body: string,
-): Comment {
-  if (!mayComment(actor)) throw new AccountError("not-allowed");
-  const id = newId();
-  db()
+): Promise<Comment> {
+  if (!mayComment(actor)) throw new CommentError("not-allowed");
+  const id = randomUUID();
+  (await db())
     .prepare(
       "INSERT INTO comment (id, bundle, route, author, body, created_at) VALUES (?, ?, ?, ?, ?, ?)",
     )
-    .run(id, page.bundle, page.route, actor!.id, cleanBody(body), nowIso());
-  return commentById(id)!;
+    .run(id, page.bundle, page.route, actor!.id, cleanBody(body), now());
+  return (await commentById(id))!;
 }
 
 /** Changes the text of a comment; only its author may. */
-export function editComment(actor: Account | null, id: string, body: string): Comment {
-  const found = commentById(id);
+export async function editComment(
+  actor: SignedIn | null,
+  id: string,
+  body: string,
+): Promise<Comment> {
+  const found = await commentById(id);
   if (!found) throw new CommentError("not-found");
-  if (!mayChange(actor, found, "edit")) throw new AccountError("not-allowed");
-  db()
+  if (!mayChange(actor, found, "edit")) throw new CommentError("not-allowed");
+  (await db())
     .prepare("UPDATE comment SET body = ?, edited_at = ? WHERE id = ?")
-    .run(cleanBody(body), nowIso(), id);
-  return commentById(id)!;
+    .run(cleanBody(body), now(), id);
+  return (await commentById(id))!;
 }
 
 /** Removes a comment; its author or an admin may. */
-export function removeComment(actor: Account | null, id: string): void {
-  const found = commentById(id);
+export async function removeComment(actor: SignedIn | null, id: string): Promise<void> {
+  const found = await commentById(id);
   if (!found) throw new CommentError("not-found");
-  if (!mayChange(actor, found, "remove")) throw new AccountError("not-allowed");
-  db().prepare("DELETE FROM comment WHERE id = ?").run(id);
+  if (!mayChange(actor, found, "remove")) throw new CommentError("not-allowed");
+  (await db()).prepare("DELETE FROM comment WHERE id = ?").run(id);
 }
 
 /** The number of comments per route of a bundle; for an account that may read them. */
-export function commentCounts(actor: Account | null, bundle: string): Map<string, number> {
+export async function commentCounts(
+  actor: SignedIn | null,
+  bundle: string,
+): Promise<Map<string, number>> {
   if (!mayComment(actor)) return new Map();
-  const rows = db()
+  const rows = (await db())
     .prepare("SELECT route, count(*) AS n FROM comment WHERE bundle = ? GROUP BY route")
     .all(bundle) as Array<{ route: string; n: number }>;
   return new Map(rows.map((r) => [r.route, r.n]));

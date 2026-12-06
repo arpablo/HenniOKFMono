@@ -1,9 +1,9 @@
 ---
 type: Package
 title: "@okfmono/okf-next"
-description: The accounts, comments and MCP endpoint of an OKF application in Next.js - the configuration from the environment, the session cookie, the server actions, the route of MCP and the pages of accounts as server components.
+description: The accounts, comments and MCP endpoint of an OKF application in Next.js - the configuration from the environment, the first admin with a setup token, the server actions, the routes of the accounts library and of MCP, and the pages of accounts as server components.
 tags: [package, nextjs, accounts, comments, mcp]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T14:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T16:00:00Z" }
 ---
 
 # What it is for
@@ -11,51 +11,71 @@ generated: { by: claude-code/2.1.337, at: "2026-12-06T14:00:00Z" }
 `@okfmono/okf-next` joins [@okfmono/okf-accounts](okf-accounts.md),
 [@okfmono/okf-comments](okf-comments.md) and [@okfmono/okf-mcp](okf-mcp.md)
 to the App Router of Next.js, with the components of
-[@okfmono/okf-react](okf-react.md). An application only wires the pages
-and actions to its routes; both [apps](../apps/index.md) do so.
+[@okfmono/okf-react](okf-react.md). An application only wires the pages,
+routes and actions; both [apps](../apps/index.md) do so.
 
 # Modules
 
 | Module | What | Main exports |
 | --- | --- | --- |
-| `paths` | the addresses of accounts and the check of an address to return to | `ACCOUNT_PATHS`, `tokensPath()`, `signInPath()`, `safeReturn()`, `withNotice()` |
-| `instance` | `accounts.sqlite` in the data directory, the first admin from `OKF_ADMIN_LOGIN`, `OKF_ADMIN_PASSWORD` and `OKF_ADMIN_NAME`, once per process | `setUpInstance()`, `configureInstance()`, `resetInstanceSetup()`, `ACCOUNTS_FILE` |
-| `session` | the cookie `okf_session` (HttpOnly, SameSite Lax, Secure behind HTTPS), the account of the request, the gate of a page | `currentAccount()`, `sessionToken()`, `sessionHash()`, `setSessionCookie()`, `clearSessionCookie()`, `requireAccount()` |
-| `actions` | the work behind every form: sign in and out, the own account, managing accounts, tokens, comments; each redirects with a notice code | `signInAction`, `signOutAction`, `renameAction`, `changePasswordAction`, `createAccountAction`, `setRoleAction`, `setLockedAction`, `setPasswordAction`, `removeAccountAction`, `issueTokenAction`, `revokeTokenAction`, `addCommentAction`, `editCommentAction`, `removeCommentAction` |
-| `mcp-route` | `GET`, `POST` and `DELETE` of `app/api/mcp/route.ts`, which accept the tokens of agents | `mcpRoute()`, `McpRouteOptions` |
-| `pages` | the pages as server components, and the menu and the comments of a page | `SignInPage`, `OwnAccountPage`, `ManageAccountsPage`, `AgentTokensPage`, `HeaderAccountMenu`, `PageComments`, `accountsMetadata()`, `param()` |
+| `paths` | the addresses of accounts and the check of an address to return to | `ACCOUNT_PATHS`, `signInPath()`, `safeReturn()`, `withNotice()` |
+| `instance` | the accounts in `users/` of the data directory, configured from the environment, once per process | `setUpInstance()`, `configureInstance()`, `InstanceOptions`, `ENV`, `mainUrl()`, `setupToken()`, `resetInstanceSetup()`, `USERS_DIRECTORY` |
+| `session` | who calls a page, and the gate of a page | `currentVisitor()`, `pageRequires()` |
+| `actions` | the work behind the forms: the first admin and the user management answer in the shape of `useActionState` with a message in the language of the page; the comments redirect back | `firstAdminAction`, `createAccountAction`, `setRoleAction`, `setPasswordAction`, `banAction`, `removeAccountAction`, `createApiKeyAction`, `revokeApiKeyAction`, `addCommentAction`, `editCommentAction`, `removeCommentAction` |
+| `auth-route` | `GET` and `POST` of `app/api/auth/[...all]/route.ts`: signing in and out, session, password, passkeys, served by the library | `authRoute()` |
+| `mcp-route` | `GET`, `POST` and `DELETE` of `app/mcp/route.ts`, which accept the API keys of agents | `mcpRoute()`, `McpRouteOptions` |
+| `pages` | the pages as server components, and the menu and the comments of a page | `SignInPage`, `AccountPage`, `UsersPage`, `HeaderAccountMenu`, `PageComments`, `accountsMetadata()`, `param()` |
+
+# The environment
+
+| Variable | What |
+| --- | --- |
+| `OKF_URL` | the main address; passkeys are bound to its host, and with https the session cookie is set only for encrypted connections. Without it the address of the development server applies |
+| `OKF_AUTH_SECRET` | the session secret, at least 32 characters; without it one is generated in `users/secret` |
+| `OKF_SIGN_IN_LIMIT` | sign-in attempts per minute and address; 30 by default |
+| `OKF_SETUP_TOKEN` | the token that creates the first admin on the page to sign in, while there is no account |
 
 # Using it
 
-An application adds the four packages to `transpilePackages` and:
+An application adds the packages to `transpilePackages` and:
 
-1. a function that calls `setUpInstance(<data directory>)`, also from
-   `instrumentation.ts`;
-2. one file with `"use server"` whose actions call that function and then
-   the actions of `actions` (a server action must be declared in the
-   application);
-3. the routes `/sign-in`, `/account`, `/admin/accounts` and
-   `/admin/accounts/[id]` with the components of `pages`, and
-   `/api/mcp` with `mcpRoute()`;
+1. a function that calls `setUpInstance({ dataDirectory, appName,
+   fallbackUrl })`, also from `instrumentation.ts`;
+2. one file with `"use server"` whose actions call that function and
+   then the actions of `actions` with the labels of the request (a
+   server action must be declared in the application);
+3. the routes `/sign-in`, `/account` and `/users` with the components
+   of `pages`, `/api/auth/[...all]` with `authRoute()`, and `/mcp`
+   with `mcpRoute()`;
 4. `HeaderAccountMenu` in its layout and `PageComments` below a reading
    page.
 
 # Behaviour
 
+- **The first admin.** While there is no account, `/sign-in` shows the
+  form for the first admin instead of signing in; it needs
+  `OKF_SETUP_TOKEN`, compared in constant time. Without the variable the
+  page says so and offers no form. After an error, name and username stay.
+- **Signing in** happens in the browser through the library; afterwards
+  the page reloads completely, so that the server pages see the cookie.
 - **Returning.** `safeReturn()` accepts only a path of the application:
-  one leading `/`, no host, no backslash, no control character.
-- **Fresh after a form.** Each action calls `refresh()` of `next/cache`
-  before it redirects: the client router would otherwise keep the old
-  page when only the anchor of the address changes. On success a comment
-  returns to the page without an anchor.
+  one leading `/`, no host, no backslash, no white space or control
+  character.
+- **The user management** checks in every action that an admin calls it,
+  and the library checks again. The messages of the library are not
+  shown; an unexpected error answers "That did not work."
+- **Fresh after a comment.** Each comment action calls `refresh()` of
+  `next/cache` before it redirects: the client router would otherwise
+  keep the old page when only the anchor of the address changes.
 - **Once per process.** The setup and the handler of MCP live on
   `globalThis`, because Next.js loads a module once per bundle; a second
   setup would close the database.
-- **Gates.** `requireAccount()` sends a reader without a session to sign
-  in and answers 404 when the role lacks the permission.
+- **Gates.** `pageRequires()` sends a guest to sign in and back, and
+  whoever lacks the permission to the start page.
 
 # Tests
 
 `packages/okf-next/test/paths.test.ts` checks the addresses. The rest
-needs Next.js; the browser tests of both apps sign in, create a user, who
-comments, and give an agent a token with which a client reads over MCP.
+needs Next.js; the browser tests of both apps create the first admin with
+the setup token, a user and an agent with a key, and check signing in,
+the gates, comments, the last admin and MCP.

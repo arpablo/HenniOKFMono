@@ -18,11 +18,24 @@ import { FIXTURES, cleanUp, setIndex, tempDir } from "../../../test-support/help
 
 const URL_ = new URL("http://localhost/api/mcp");
 const TOKEN = "okfa_test-token";
+const USER_TOKEN = "okfa_user-token";
 let restore: () => void;
 const handler = createOkfMcpHandler({
   name: "okf-test",
   version: "1.0.0",
-  verify: (token) => (token === TOKEN ? { id: "agent-1" } : null),
+  identify: async (request) => {
+    const header = request.headers.get("authorization");
+    if (header === `Bearer ${TOKEN}`) {
+      return { id: "agent-1", username: "agent", via: "apiKey", mayUseMcp: true };
+    }
+    if (header === `Bearer ${USER_TOKEN}`) {
+      return { id: "user-1", username: "lena", via: "apiKey", mayUseMcp: false };
+    }
+    if (request.headers.get("cookie") === "session=1") {
+      return { id: "agent-1", username: "agent", via: "session", mayUseMcp: true };
+    }
+    return null;
+  },
   skills: {
     "house-rules/SKILL.md":
       "---\nname: house-rules\ndescription: The rules of this house.\n---\n\nBe brief.\n",
@@ -65,20 +78,48 @@ async function modern() {
   return client;
 }
 
-describe("without a valid token", () => {
-  it("answers 401 with a challenge", async () => {
-    const body = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} });
-    for (const authorization of [null, "Bearer wrong"]) {
-      const headers = new Headers({
-        "content-type": "application/json",
-        accept: "application/json, text/event-stream",
-      });
-      if (authorization) headers.set("authorization", authorization);
-      const response = await handler.fetch(
-        new Request(URL_, { method: "POST", headers, body }),
-      );
-      expect(response.status).toBe(401);
-      expect(response.headers.get("www-authenticate")).toMatch(/^Bearer/);
+describe("the gate", () => {
+  const body = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} });
+  const post = (extra: Record<string, string>) =>
+    handler.fetch(
+      new Request(URL_, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          accept: "application/json, text/event-stream",
+          ...extra,
+        },
+        body,
+      }),
+    );
+
+  it("answers 401 without an API key, also with a session", async () => {
+    for (const extra of [
+      {},
+      { authorization: "Bearer wrong" },
+      { cookie: "session=1" },
+    ] as Record<string, string>[]) {
+      expect((await post(extra)).status, JSON.stringify(extra)).toBe(401);
+    }
+  });
+
+  it("answers 403 to the key of an account that may not use MCP", async () => {
+    expect((await post({ authorization: `Bearer ${USER_TOKEN}` })).status).toBe(403);
+  });
+
+  it("answers 413 to a body over 16 MB", async () => {
+    const response = await post({
+      authorization: `Bearer ${TOKEN}`,
+      "content-length": String(17 * 1024 * 1024),
+    });
+    expect(response.status).toBe(413);
+  });
+
+  it("takes only POST", async () => {
+    for (const method of ["GET", "DELETE"]) {
+      const response = await handler.fetch(new Request(URL_, { method }));
+      expect(response.status, method).toBe(405);
+      expect(response.headers.get("allow")).toBe("POST");
     }
   });
 });

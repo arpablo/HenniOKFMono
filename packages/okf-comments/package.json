@@ -9,6 +9,7 @@
     "./*": "./src/*.ts"
   },
   "dependencies": {
-    "@okfmono/okf-accounts": "*"
+    "@okfmono/okf-accounts": "*",
+    "better-sqlite3": "^13.0.3"
   }
 }

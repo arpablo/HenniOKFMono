@@ -3,7 +3,7 @@ type: Guide
 title: Start here
 description: The repository in one page, the four packages in one line each, the rules that matter most, and how to read this bundle as a person or a language model.
 tags: [overview, onboarding, agents]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T14:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T16:00:00Z" }
 ---
 
 # What this repository is
@@ -24,8 +24,8 @@ compiles them along with its own code.
 | [`@okfmono/okf`](../packages/okf.md) | reads a bundle: front matter, timestamps, actors, the resolver, the metadata model, trust, the outline, findings |
 | [`@okfmono/okf-sources`](../packages/okf-sources.md) | brings bundles from a directory, a zip file or a Git repository, one or several per source |
 | [`@okfmono/okf-index`](../packages/okf-index.md) | builds a SQLite index from read bundles, reads it, searches it with facets of trust and lifecycle, gives the graph of a bundle or a page |
-| [`@okfmono/okf-react`](../packages/okf-react.md) | renders pages in React: Markdown, trust display, contract card, head line, findings, sources, navigation, "Linked from", search results, the graph of a bundle or a page, the image viewer, the forms of accounts, tokens and comments, with a shared style sheet for Tailwind CSS 4 and labels in English and German |
-| [`@okfmono/okf-accounts`](../packages/okf-accounts.md) | keeps accounts with the roles user, admin and agent, passwords, sessions and the access tokens of agents |
+| [`@okfmono/okf-react`](../packages/okf-react.md) | renders pages in React: Markdown, trust display, contract card, head line, findings, sources, navigation, "Linked from", search results, the graph of a bundle or a page, the image viewer, the forms of accounts and comments, with a shared style sheet for Tailwind CSS 4 and labels in English and German |
+| [`@okfmono/okf-accounts`](../packages/okf-accounts.md) | keeps accounts with the roles user, admin and agent on Better Auth: passwords, passkeys, sessions and the API keys of agents |
 | [`@okfmono/okf-comments`](../packages/okf-comments.md) | keeps the comments of users on the pages of a bundle |
 | [`@okfmono/okf-mcp`](../packages/okf-mcp.md) | serves the index to agents over MCP, in the protocol 2026-07-28 with skills and in the stateless transport of 2025 |
 | [`@okfmono/okf-next`](../packages/okf-next.md) | joins accounts, comments and MCP to Next.js: cookie, server actions, pages, the MCP route |

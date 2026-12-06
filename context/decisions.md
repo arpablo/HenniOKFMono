@@ -85,6 +85,16 @@ On 2026-12-06:
     MCP interface. Built as reusable components. This changes the rule of
     the package graph that accounts, comments and MCP stay outside the
     packages. Determinations AT to BG.
+17. **The user management that is tried and tested, nothing new without
+    good reason** (2026-12-06): the accounts follow a user management that
+    already runs in practice: Better Auth with username, passkeys, the
+    admin plugin and API keys, the first admin in the form of the page to
+    sign in with a setup token, a user management on one page with the
+    API keys of agents, and an MCP endpoint that takes only API keys. Of
+    its roles there are only three: user (reads and comments), admin and
+    agent (reads over MCP with an API key). Comments stay as they are, one
+    panel per page, now on these accounts. Determinations AT to BG are
+    withdrawn; BH to BR take their place.
 
 ## Determined by Claude, confirmed
 
@@ -271,60 +281,58 @@ On 2026-12-06:
 
 ## Determined by Claude, unconfirmed
 
-- **AT. Own accounts, no library of authentication:** passwords with
-  scrypt of `node:crypto` (N 16384, r 8, p 1, 32 bytes), session and
-  access tokens as random values stored only as SHA-256; no passkeys and
-  no sign-in through another provider for now.
-- **AU. The permissions of the roles:** user: comment; admin: comment,
-  moderate (remove any comment), manage accounts; agent: use MCP only,
-  without password and without web sign-in. Reading the bundles stays
-  open to everyone.
-- **AV. The first admin from the environment:** `OKF_ADMIN_LOGIN`,
-  `OKF_ADMIN_PASSWORD` and `OKF_ADMIN_NAME` create it at start while no
-  admin exists; then they change nothing. No page to register.
-- **AW. Rules of signing in:** sessions of 14 days in the cookie
-  `okf_session` (HttpOnly, SameSite Lax, Secure behind HTTPS); a login is
-  blocked 15 minutes after 10 failures; an unknown login answers like a
-  wrong password; passwords of 12 to 200 characters; logins of 2 to 40
-  letters, digits, dots, hyphens or underscores.
-- **AX. Guards:** the last unlocked admin stays an unlocked admin; an
-  admin cannot lock, demote or remove the own account; locking ends the
-  sessions; a new password ends the other sessions; an agent that changes
-  its role loses its tokens.
-- **AY. Comments are seen by signed-in users and admins only,** not by
-  readers without an account and not by agents over MCP.
-- **AZ. A comment belongs to a page by bundle slug and route,** is plain
-  text of at most 4000 characters, is changed by its author only and
-  removed by its author or an admin; it stays without a name when its
-  author is removed.
-- **BA. One database:** `accounts.sqlite` in `OKF_DATA` holds accounts,
-  sessions, tokens and comments.
-- **BB. The MCP endpoint `/api/mcp`:** the protocol 2026-07-28 of the
-  SDK 2.4 with the skills extension (SEP-2640), and Streamable HTTP of
-  the 2025 era without sessions on the same address. The transport
-  HTTP+SSE of 2024-11-05 is not served, because the SDK 2 no longer has
-  it.
-- **BC. The tools of MCP read only:** `list_bundles`, `search`,
-  `read_page`, `page_links`, `bundle_outline`, `list_tags`,
-  `pages_with_tag`, each with `readOnlyHint`; the resource
-  `okf://page/<bundle>/<route>`; the skill `okf-reading`. Agents see every
-  bundle of the index.
-- **BD. Access tokens** are made for agents only, named, shown once with
-  the prefix `okfa_`, listed with when they were last used, and revoked
-  by an admin on the page of the agent.
-- **BE. The split into packages:** `@okfmono/okf-accounts`,
-  `@okfmono/okf-comments` and `@okfmono/okf-mcp` without a framework;
-  the forms and lists in `@okfmono/okf-react`; `@okfmono/okf-next` for
-  Next.js with the session, the actions, the pages as server components
-  and the MCP route. An application keeps only its routes and one file
-  with `"use server"`.
-- **BF. The addresses:** `/sign-in`, `/account`, `/admin/accounts`,
-  `/admin/accounts/<id>` for the tokens of an agent, `/api/mcp`; the
-  accounts in the header of every page, the comments below every reading
-  page.
-- **BG. After a form, the page is fetched afresh** (`refresh()` before the
-  redirect), and a comment written successfully returns to its page
-  without an anchor; a notice of what went wrong stands in the query
-  (`?notice=`, `?comment=`).
+AT to BG were withdrawn by decision 17.
 
-The next determination gets the letter BH.
+- **BH. Better Auth 1.7.26 exactly,** with `@better-auth/api-key` and
+  `@better-auth/passkey` 1.7.26, and `@better-auth/core` 1.7.26 and
+  `@better-auth/utils` 0.5.1 held by `overrides`: newer patch versions
+  of the plugins need a newer core than `better-auth` 1.7.26 brings, and
+  two cores break the types and the plugins.
+- **BI. The permissions:** `read` for everyone; `account` for every
+  signed-in role; `comment` for user and admin; `moderate` and `users`
+  for admin; `mcp` for agent. An agent may sign in on the web for its own
+  account, but neither comments nor manages.
+- **BJ. The first admin** only on the page to sign in while there is no
+  account, with `OKF_SETUP_TOKEN` compared in constant time; without the
+  variable the page says so and offers no form. `OKF_ADMIN_*` is gone.
+- **BK. The environment of the accounts:** `OKF_URL` (main address,
+  host of passkeys; the address of the development server without it),
+  `OKF_AUTH_SECRET` (at least 32 characters, else generated in
+  `users/secret` with mode 0600), `OKF_SIGN_IN_LIMIT` (30 per minute and
+  address by default).
+- **BL. The database** `users/users.sqlite` in `OKF_DATA`, with the
+  tables of Better Auth and the table `comment`; the author of a comment
+  is the id of the account, without a foreign key.
+- **BM. Accounts:** usernames of 3 to 30 characters (lowercase letters,
+  digits, dot, underscore), passwords of at least 10, names of at most 80;
+  no self-registration; the last admin who is not banned can be neither
+  deleted nor banned nor demoted; an admin cannot ban or delete the own
+  account in the user management.
+- **BN. API keys** only for the role agent, prefix `okfa_`, without the
+  library's rate limit, shown once; the user management lists name and
+  start of each.
+- **BO. The MCP endpoint `/mcp`,** POST only: an API key of an agent
+  (401 without one or with a session only, 403 for another role), 503
+  without an index, 413 above 16 MB; the protocol 2026-07-28 with the
+  skills through `createMcpHandler` (`legacy: "reject"`,
+  `responseMode: "json"`), the revisions of 2025 through a transport
+  without a session per request; GET and DELETE 405. The transport
+  HTTP+SSE of 2024-11-05 is not served. The tools, the resource and the
+  skill `okf-reading` stay as they were.
+- **BP. The addresses:** `/sign-in`, `/account`, `/users`,
+  `/api/auth/[...all]`, `/mcp`; the accounts in the header of every page,
+  the comments below every reading page. A guest at a closed page goes to
+  sign in and back; a role without the permission to the start page.
+- **BQ. The split into packages:** `@okfmono/okf-accounts` (Better
+  Auth, roles), `@okfmono/okf-comments`, `@okfmono/okf-mcp` (the handler
+  with an `identify` of the application) without a framework; the client
+  components and `authClient` in `@okfmono/okf-react`, with the actions
+  passed in; `@okfmono/okf-next` with the environment, the actions, the
+  routes and the pages. Messages of the library are not shown; an
+  unexpected error says "That did not work."
+- **BR. Comments** stay as determined in AY and AZ before: seen by
+  signed-in users and admins only, plain text of at most 4000 characters,
+  changed by the author, removed by the author or an admin, with
+  `refresh()` before the redirect back to the page.
+
+The next determination gets the letter BS.

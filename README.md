@@ -9,18 +9,18 @@ the [Open Knowledge Format](https://okf.md) (OKF).
 | `@okfmono/okf-sources` | brings bundles from a directory, a zip file or a Git repository (GitHub, Gitea, any host over HTTP), each with one bundle or several |
 | `@okfmono/okf-index` | builds a SQLite index from read bundles, searches it with facets of trust and lifecycle, gives the graph of a bundle or a page and the tags of the pages |
 | `@okfmono/okf-react` | renders pages in React: Markdown, trust display, contract card, findings, sources, navigation, "Linked from", search results, the tag cloud, the graph of a bundle or a page, the image viewer, the forms of accounts and comments, with a shared style sheet for Tailwind CSS 4 and labels in English and German |
-| `@okfmono/okf-accounts` | accounts with the roles user, admin and agent, passwords, sessions and the access tokens of agents |
+| `@okfmono/okf-accounts` | accounts with the roles user, admin and agent on Better Auth: passwords, passkeys, sessions and the API keys of agents |
 | `@okfmono/okf-comments` | comments of users on the pages of a bundle |
-| `@okfmono/okf-mcp` | an MCP server over the index for agents: the protocol 2026-07-28 with skills, and stateless Streamable HTTP of the 2025 era |
-| `@okfmono/okf-next` | accounts, comments and the MCP endpoint in Next.js: session cookie, server actions, pages, the MCP route |
+| `@okfmono/okf-mcp` | an MCP server over the index for agents with an API key: the protocol 2026-07-28 with skills, and the revisions of 2025 without a session |
+| `@okfmono/okf-next` | accounts, comments and the MCP endpoint in Next.js: the environment, server actions, pages, the routes of the accounts and of MCP |
 
 Two applications are built from them: `apps/bundle-viewer` shows exactly
 one bundle, `apps/bundle-library` several bundles from the sources named
 in a library file, sorted into folders. Both have a tag cloud and the
 graph view, sign-in with the roles user, admin and agent, comments on
-every page, and the MCP endpoint `/api/mcp` for agents with an access
-token; the first admin comes from `OKF_ADMIN_LOGIN` and
-`OKF_ADMIN_PASSWORD`. [`examples/`](examples/README.md) holds five example bundles
+every page, the user management at `/users`, and the MCP endpoint `/mcp`
+for agents with an API key; the first admin is created on the page
+`/sign-in` with the setup token `OKF_SETUP_TOKEN`. [`examples/`](examples/README.md) holds five example bundles
 and a library file for them:
 
 ```bash
