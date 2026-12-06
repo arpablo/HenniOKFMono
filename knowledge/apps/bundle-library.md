@@ -3,7 +3,7 @@ type: Application
 title: Bundle library
 description: The web application @okfmono/bundle-library, which shows several OKF bundles from the sources named in a library file, sorted into folders - the library file, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T14:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T16:00:00Z" }
 ---
 
 # What it is for
@@ -36,6 +36,7 @@ The variables of the environment, read by `src/lib/config.ts` and `@okfmono/okf-
 | `OKF_URL` | the main address, such as `https://<subdomain>.<domain>`; passkeys are bound to its host. Without it the address of the development server applies |
 | `OKF_AUTH_SECRET` | the session secret, at least 32 characters; without it one is generated in `users/secret` |
 | `OKF_SIGN_IN_LIMIT` | sign-in attempts per minute and address; 30 by default |
+| `OKF_COMMIT`, `OKF_BUILT_AT` | the commit and the time of the build, shown on `/status`; set by whoever builds the application |
 | `OKF_STYLE` | the style variant that applies while the admin has chosen none: `okf`, `standard`, `elegant` or the identifier of a custom one; `okf` by default |
 
 The token of a Git source stands in its own variable, named in the source
@@ -124,6 +125,11 @@ after a good state, that state stays and the reason is shown; when reading
 fails otherwise, the last state stays and the error goes to the log.
 `instrumentation.ts` starts the first read when the server starts.
 
+"Read now" on `/status` waits for a read that is running, then reads
+the sources again and builds the index anew even when no version
+changed. The state keeps the last read: when, how long, whether the
+index was built, and the last failure with its time.
+
 # Routes
 
 | Address | What |
@@ -144,6 +150,7 @@ fails otherwise, the last state stays and the error goes to the log.
 | `/sign-in?next=…` | signing in with username and password or a passkey; `next` is a path of the application to return to. While there is no account, the form for the first admin with the setup token |
 | `/account` | the own account: password, passkeys, signing out; for every signed-in role |
 | `/users` | the user management: create accounts, set role and password, ban, delete, and the API keys of agents (shown once); for an admin, the start page for others |
+| `/status` | the state of the instance for an admin: the last read with its duration and result, the button "Read now", the sources, the findings, the configuration (`OKF_LIBRARY`, the data directory, the accounts, whether the setup token is set, the main address, where the secret comes from, the sign-in limit, the style variant) and the version with `OKF_COMMIT` and `OKF_BUILT_AT` |
 | `/settings/styles` | the choice of the style variant for everyone, with the way to the editor; for an admin, the start page for others |
 | `/settings/styles/customize` | the editor of a custom style variant; for an admin |
 | `/style.js` | the script that sets the style variant that applies on the page before it is painted |
@@ -229,7 +236,8 @@ apps/bundle-library/
   setup token of `playwright.config.ts`, then a user and an agent with an
   API key in the user management, and remembers the sessions.
   `e2e/accounts.spec.ts`: a wrong password, the way to sign in from a page
-  and back, the gates of `/users` and `/account`, a user who comments with
+  and back, the gates of `/users`, `/account` and `/status`, the admin on
+  `/status` without the value of the setup token and with "Read now", a user who comments with
   markup that stays text, the admin who removes the comment of another,
   the last admin who cannot be demoted, the key of the agent read with
   clients of the protocol 2026-07-28 and of the SDK 1, and 401 without a

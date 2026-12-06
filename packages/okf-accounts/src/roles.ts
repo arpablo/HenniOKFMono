@@ -33,14 +33,16 @@ export type Permission =
   /** Use the MCP server, only with an API key. */
   | "mcp"
   /** Choose the style variant for everyone and keep custom variants. */
-  | "styles";
+  | "styles"
+  /** See the state of the instance and read the bundles again now. */
+  | "status";
 
 /** What a guest may do, without signing in. */
 const GUEST: readonly Permission[] = ["read"];
 
 const PERMISSIONS: Record<Role, readonly Permission[]> = {
   user: [...GUEST, "account", "comment"],
-  admin: [...GUEST, "account", "comment", "moderate", "users", "styles"],
+  admin: [...GUEST, "account", "comment", "moderate", "users", "styles", "status"],
   /** The agent reads over MCP. */
   agent: [...GUEST, "account", "mcp"],
 };

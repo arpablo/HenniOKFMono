@@ -32,6 +32,17 @@ import { parseLibraryFile } from "./library-file";
 /** A cover image of a folder that can be served: the file and its version. */
 export type FolderImage = { file: string; version: string };
 
+/** The last reading of the sources: when, how long, whether the index was built, a failure. */
+export type ReadRun = {
+  /** When the last reading ended, ISO. */
+  at: string;
+  durationMs: number;
+  /** Whether it built the index anew. */
+  built: boolean;
+  /** The last reading that failed, while no later one succeeded; the message stays English. */
+  failure: { at: string; error: string } | null;
+};
+
 export type LibraryState = {
   config: Config;
   title: string | null;
@@ -49,6 +60,8 @@ export type LibraryState = {
   findings: Finding[];
   /** The cover images of the folders that have one that exists. */
   images: Map<string, FolderImage>;
+  /** The last reading, as the status page shows it. */
+  run: ReadRun | null;
 };
 
 type Memory = {
@@ -58,6 +71,8 @@ type Memory = {
   checkedAt: number;
   state: LibraryState | null;
   running: Promise<LibraryState> | null;
+  /** Whether the next reading builds the index even when nothing changed. */
+  force: boolean;
 };
 
 const SLOT = Symbol.for("okfmono.bundle-library.state");
@@ -105,6 +120,7 @@ function imagesOf(folders: Folder[], base: string): Map<string, FolderImage> {
 }
 
 async function refresh(memory: Memory): Promise<LibraryState> {
+  const started = Date.now();
   const config = memory.config;
   const { index, storage, base } = paths(config);
   let text: string;
@@ -115,7 +131,11 @@ async function refresh(memory: Memory): Promise<LibraryState> {
     if (memory.state) {
       // The last good state stays; the reason is shown with it.
       memory.checkedAt = Date.now();
-      memory.state = { ...memory.state, errors: [reason] };
+      memory.state = {
+        ...memory.state,
+        errors: [reason],
+        run: failed(memory.state.run, reason),
+      };
       return memory.state;
     }
     text = JSON.stringify({ sources: [] });
@@ -133,6 +153,7 @@ async function refresh(memory: Memory): Promise<LibraryState> {
       builtAt: null,
       findings: [],
       images: new Map(),
+      run: failed(null, reason),
     });
   }
   const file = parseLibraryFile(text);
@@ -147,11 +168,12 @@ async function refresh(memory: Memory): Promise<LibraryState> {
   configure(config, file.sources);
   let findings = memory.state?.findings ?? [];
   let builtAt = memory.state?.builtAt ?? null;
-  if (
+  const fresh =
+    memory.force ||
     memory.state === null ||
     key !== memory.key ||
-    !fs.existsSync(/*turbopackIgnore: true*/ index)
-  ) {
+    !fs.existsSync(/*turbopackIgnore: true*/ index);
+  if (fresh) {
     // A new file, moved into place: a reader never sees half an index.
     const next = `${index}.${process.pid}.new`;
     fs.rmSync(next, { force: true });
@@ -161,6 +183,7 @@ async function refresh(memory: Memory): Promise<LibraryState> {
     cleanUpStorage(storage, statesOf(loaded.results));
     builtAt = new Date().toISOString();
     memory.key = key;
+    memory.force = false;
   }
   memory.checkedAt = Date.now();
   memory.state = {
@@ -174,6 +197,12 @@ async function refresh(memory: Memory): Promise<LibraryState> {
     builtAt,
     findings,
     images: imagesOf(file.folders, base),
+    run: {
+      at: new Date().toISOString(),
+      durationMs: Date.now() - started,
+      built: fresh,
+      failure: null,
+    },
   };
   return memory.state;
 }
@@ -185,7 +214,14 @@ async function refresh(memory: Memory): Promise<LibraryState> {
 export async function currentLibrary(): Promise<LibraryState> {
   let memory = slot[SLOT];
   if (!memory) {
-    memory = { config: readConfig(), key: null, checkedAt: 0, state: null, running: null };
+    memory = {
+      config: readConfig(),
+      key: null,
+      checkedAt: 0,
+      state: null,
+      running: null,
+      force: false,
+    };
     slot[SLOT] = memory;
   }
   const m = memory;
@@ -197,6 +233,7 @@ export async function currentLibrary(): Promise<LibraryState> {
         if (!m.state) throw error;
         console.error("Reading the library failed:", error);
         m.checkedAt = Date.now();
+        m.state = { ...m.state, run: failed(m.state.run, error) };
         return m.state;
       })
       .finally(() => {
@@ -205,6 +242,27 @@ export async function currentLibrary(): Promise<LibraryState> {
   }
   // Every request that is due waits for the same check.
   return m.running;
+}
+
+/** The run after a failed reading: the last success stays, the failure is added. */
+function failed(run: ReadRun | null, error: unknown): ReadRun {
+  const at = new Date().toISOString();
+  const message = error instanceof Error ? error.message : String(error);
+  return { ...(run ?? { at, durationMs: 0, built: false }), failure: { at, error: message } };
+}
+
+/**
+ * Reads the library file and the sources now and builds the index anew,
+ * also when nothing changed; "Read now" on the status page. Waits for a
+ * reading that runs already.
+ */
+export async function readNow(): Promise<LibraryState> {
+  await currentLibrary();
+  const m = slot[SLOT]!;
+  await m.running;
+  m.force = true;
+  m.checkedAt = 0;
+  return currentLibrary();
 }
 
 /** Forgets the state; for tests. */

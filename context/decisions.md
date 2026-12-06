@@ -406,4 +406,20 @@ AT to BG were withdrawn by decision 17.
   routes of the accounts library stand as `/api/auth/{all}`, GET and
   POST, open.
 
-The next determination gets the letter CG.
+- **CG. The page of the status** is ported from the earlier application
+  as `/status`, for the admin alone through a new permission `status`,
+  with the sections Reading, Sources, Findings, Configuration and
+  Version, and a link "Status" in the menu of the account.
+- **CH. "Read now"** waits for a read that is running, then reads the
+  sources again and builds the index anew even when no version changed.
+  It is a server action, not a route; `readNowAction()` checks the
+  permission itself.
+- **CI. The configuration on `/status`** shows the admin the paths of
+  the bundle or library file and of the data directory, but of the
+  setup token and the secret only whether they are set or where they
+  come from, never a value.
+- **CJ. The version** is the one of the application (0.1.0) with the
+  commit and the time of the build from `OKF_COMMIT` and `OKF_BUILT_AT`,
+  which whoever builds sets; without them "not known".
+
+The next determination gets the letter CK.

@@ -1,0 +1,117 @@
+import type { Metadata } from "next";
+import { pageRequires } from "@okfmono/okf-next/session";
+import { STATUS_PATH } from "@okfmono/okf-next/paths";
+import { buildRows, instanceRows } from "@okfmono/okf-next/status";
+import { fill } from "@okfmono/okf-react/fill";
+import { FindingsByBundle } from "@okfmono/okf-react/findings";
+import { format } from "@okfmono/okf-react/i18n";
+import { SourceList } from "@okfmono/okf-react/sources";
+import { ReadNowButton, type StatusRow, StatusRows } from "@okfmono/okf-react/status";
+import { Instant } from "@okfmono/okf-react/time";
+import { tokenFromEnvironment } from "@okfmono/okf-sources/source";
+import { NotConfiguredNotice } from "../../components/notices";
+import { getTexts } from "../../i18n/server";
+import { dataDirectory } from "../../lib/config";
+import { FALLBACK_URL, ensureInstance } from "../../lib/instance";
+import { loadLibrary } from "../../lib/load";
+import { readSourcesNow } from "../account-actions";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTexts()).t.status.title };
+}
+
+/**
+ * The state of the instance for the admin: the last reading with "Read
+ * now", the sources, the findings, the configuration and the build. Unlike
+ * the page about the library it shows the paths on the server.
+ */
+export default async function StatusPage() {
+  await ensureInstance();
+  await pageRequires("status", STATUS_PATH);
+  const { locale, t } = await getTexts();
+  const loaded = await loadLibrary(locale);
+  if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
+  const { library } = loaded;
+  const S = t.status;
+  const run = library.run;
+  const reading: StatusRow[] = [
+    { name: S.lastRead, value: run ? <Instant iso={run.at} locale={locale} /> : S.never },
+  ];
+  if (run) {
+    reading.push(
+      { name: S.duration, value: format(S.durationValue, { ms: run.durationMs }) },
+      { name: S.index, value: run.built ? S.builtNew : S.kept },
+      {
+        name: S.result,
+        value: run.failure
+          ? fill(S.failedAt, { time: <Instant iso={run.failure.at} locale={locale} /> })
+          : S.succeeded,
+        // The message comes from the reading and stays English, like the logs.
+        hint: run.failure ? <span lang="en">{run.failure.error}</span> : undefined,
+      },
+    );
+  }
+  if (library.builtAt) {
+    reading.push({ name: S.builtAt, value: <Instant iso={library.builtAt} locale={locale} /> });
+  }
+  reading.push(
+    {
+      name: S.contents,
+      value: format(S.contentsValue, {
+        bundles: library.bundles.length,
+        pages: library.bundles.reduce((n, b) => n + b.concepts + b.otherPages, 0),
+        findings: library.findings.length,
+      }),
+    },
+    {
+      name: S.interval,
+      value: format(S.intervalValue, { n: library.config.refreshMs / 1000 }),
+      hint: "OKF_REFRESH_SECONDS",
+    },
+  );
+  const configuration: StatusRow[] = [
+    { name: t.aboutPage.file, value: library.config.file, hint: "OKF_LIBRARY" },
+    ...(await instanceRows({ dataDirectory: dataDirectory(), fallbackUrl: FALLBACK_URL, t })),
+  ];
+  const titles = new Map(library.bundles.map((b) => [b.slug, b.title]));
+  return (
+    <section className="mx-auto max-w-3xl px-4 py-10">
+      <h1 className="okf-title">{S.title}</h1>
+      <p className="okf-muted">{S.text}</p>
+      <h2 className="mt-10 text-xl font-medium">{S.reading}</h2>
+      <StatusRows rows={reading} />
+      {library.errors.length > 0 && (
+        <ul className="mt-4 text-sm" lang="en">
+          {library.errors.map((e) => (
+            <li key={e}>{e}</li>
+          ))}
+        </ul>
+      )}
+      <ReadNowButton action={readSourcesNow} t={t} />
+      <h2 className="mt-10 text-xl font-medium">{S.sources}</h2>
+      <div className="mt-4">
+        <SourceList
+          results={library.results}
+          locale={locale}
+          tokenSet={(s) => tokenFromEnvironment(s) !== null}
+          t={t}
+        />
+      </div>
+      <h2 className="mt-10 text-xl font-medium">{S.findings}</h2>
+      <div className="mt-4">
+        <FindingsByBundle
+          findings={library.findings}
+          bundles={library.bundles.map((b) => b.slug)}
+          title={(key) => titles.get(key) ?? key}
+          t={t}
+        />
+      </div>
+      <h2 className="mt-10 text-xl font-medium">{S.configuration}</h2>
+      <StatusRows rows={configuration} />
+      <h2 className="mt-10 text-xl font-medium">{S.version}</h2>
+      <StatusRows rows={buildRows({ version: "0.1.0", locale, t })} />
+    </section>
+  );
+}

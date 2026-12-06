@@ -34,7 +34,7 @@ test.describe("as a guest", () => {
   });
 
   test("the pages of accounts send a guest to sign in", async ({ page }) => {
-    for (const address of ["/users", "/account"]) {
+    for (const address of ["/users", "/account", "/status"]) {
       await page.goto(address);
       await expect(page).toHaveURL(
         new RegExp(`/sign-in\\?next=${encodeURIComponent(address)}`),
@@ -72,8 +72,10 @@ test.describe("as a user", () => {
     await expect(page.locator("h1")).toHaveText("Account");
     await expect(page.locator("main")).toContainText(ACCOUNTS.user.name);
     await accessible(page);
-    await page.goto("/users");
-    await expect(page).toHaveURL(/\/$/);
+    for (const address of ["/users", "/status"]) {
+      await page.goto(address);
+      await expect(page).toHaveURL(/\/$/);
+    }
   });
 });
 
@@ -94,6 +96,23 @@ test.describe("as an admin", () => {
     const seen = page.locator(".okf-comment").filter({ hasText: "Remove me" });
     await seen.getByRole("button", { name: "Remove" }).click();
     await expect(page.locator(".okf-comment").filter({ hasText: "Remove me" })).toHaveCount(0);
+  });
+
+  test("sees the status of the instance and reads the sources now", async ({ page }) => {
+    await page.goto("/");
+    await page.locator(".okf-account-menu__summary").click();
+    await page.getByRole("link", { name: "Status" }).click();
+    await expect(page).toHaveURL(/\/status$/);
+    await expect(page.locator("h1")).toHaveText("Status");
+    for (const heading of ["Reading", "Sources", "Findings", "Configuration", "Version"]) {
+      await expect(page.getByRole("heading", { level: 2, name: heading })).toBeVisible();
+    }
+    await expect(page.locator("body")).not.toContainText("only-for-the-browser-tests");
+    await accessible(page);
+    await page.getByRole("button", { name: "Read now" }).click();
+    await expect(page.getByRole("status").filter({ hasText: "Read;" })).toHaveText(
+      "Read; the index was built anew.",
+    );
   });
 
   test("the last admin can be neither banned nor demoted", async ({ page }) => {

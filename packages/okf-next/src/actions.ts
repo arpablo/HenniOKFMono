@@ -20,6 +20,7 @@ import {
   removeComment,
 } from "@okfmono/okf-comments/comments";
 import type { AccountState, FirstAdminState } from "@okfmono/okf-react/accounts";
+import type { ReadState } from "@okfmono/okf-react/status";
 import { format } from "@okfmono/okf-react/i18n";
 import type { OkfLabels } from "@okfmono/okf-react/labels-en";
 import { ENV, setupToken } from "./instance";
@@ -215,4 +216,26 @@ export async function editCommentAction(form: FormData): Promise<never> {
 export async function removeCommentAction(form: FormData): Promise<never> {
   const actor = await currentVisitor();
   back(form, await attempt(() => removeComment(actor, field(form, "id"))));
+}
+
+/**
+ * "Read now" on the status page: only who has the permission `status`.
+ * Next.js checks the origin of a server action itself. `read` reads the
+ * sources of the application and builds its index anew.
+ */
+export async function readNowAction(
+  read: () => Promise<{ run: { failure: unknown } | null }>,
+  t: Pick<OkfLabels, "status" | "accounts">,
+): Promise<ReadState> {
+  const who = await currentVisitor();
+  if (!who || !can(who.role, "status")) return { error: t.accounts.errors.failed };
+  try {
+    const state = await read();
+    // A new index changes every page, not only the status page.
+    revalidatePath("/", "layout");
+    return state.run?.failure ? { error: t.status.readFailed } : { ok: t.status.readDone };
+  } catch {
+    console.error("status: reading failed");
+    return { error: t.status.readFailed };
+  }
 }

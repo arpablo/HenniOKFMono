@@ -1,9 +1,11 @@
 "use server";
 
 import type { AccountState, FirstAdminState } from "@okfmono/okf-react/accounts";
+import type { ReadState } from "@okfmono/okf-react/status";
 import * as work from "@okfmono/okf-next/actions";
 import { getTexts } from "../i18n/server";
 import { ensureInstance } from "../lib/instance";
+import { readNow } from "../lib/library";
 
 /** The server actions of accounts and comments; the work lies in `@okfmono/okf-next`. */
 
@@ -47,4 +49,9 @@ export async function editComment(form: FormData) {
 export async function removeComment(form: FormData) {
   await ensureInstance();
   await work.removeCommentAction(form);
+}
+
+/** "Read now" on the status page. */
+export async function readSourcesNow(): Promise<ReadState> {
+  return work.readNowAction(readNow, await labels());
 }

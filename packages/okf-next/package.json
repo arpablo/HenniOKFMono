@@ -7,6 +7,7 @@
   "type": "module",
   "exports": {
     "./pages": "./src/pages.tsx",
+    "./status": "./src/status.tsx",
     "./*": "./src/*.ts"
   },
   "dependencies": {

@@ -19,7 +19,7 @@ import { StyleCustomize } from "@okfmono/okf-react/style-customize";
 import { appliedStyle, customStyles } from "@okfmono/okf-styles/store";
 import type { ShellTexts } from "@okfmono/okf-styles/style";
 import { ENV, setupToken } from "./instance";
-import { ACCOUNT_PATHS, STYLE_PATHS, safeReturn, signInPath } from "./paths";
+import { ACCOUNT_PATHS, STATUS_PATH, STYLE_PATHS, safeReturn, signInPath } from "./paths";
 import { currentVisitor, pageRequires } from "./session";
 
 /**
@@ -140,6 +140,7 @@ export async function HeaderAccountMenu({
       accountHref={ACCOUNT_PATHS.account}
       usersHref={ACCOUNT_PATHS.users}
       stylesHref={STYLE_PATHS.choice}
+      statusHref={STATUS_PATH}
       t={t}
     />
   );

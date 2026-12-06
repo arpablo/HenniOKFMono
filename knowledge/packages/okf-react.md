@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-react"
 description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, "Linked from", search results, the tag cloud, the graph, the image viewer, accounts with the user management, and comments), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
 tags: [package, react, rendering, i18n, trust, tailwind, graph, tags]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T12:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T16:00:00Z" }
 ---
 
 # What it is for
@@ -58,7 +58,8 @@ which needs Tailwind CSS 4.
 | `time` | an instant in UTC in the language of the UI, the raw value as tooltip | `Instant`, `formatInstant()` |
 | `icons` | the line icons of actors, tiers and lifecycle | `PersonIcon`, `GroupIcon`, `GearIcon`, `ToolIcon`, `ReviewedIcon`, `ConfirmedIcon`, `UnverifiedIcon`, `ClockIcon`, `ArchiveIcon`, `DraftIcon` |
 | `fill` | placeholders of a label filled with React nodes | `fill()` |
-| `labels-en`, `labels-de` | the labels: sections `reading`, `trust`, `markers`, `contract`, `findings`, `sources`, `search`, `graph`, `tags`, `accounts`, `comments`, `styles` | `okfEn`, `okfDe`, `OkfLabels` |
+| `status` | (client) the rows of the page `/status` and the button "Read now" with its message, a server action in the shape of `useActionState` | `StatusRows`, `StatusRow`, `ReadNowButton`, `ReadState`, `ReadAction` |
+| `labels-en`, `labels-de` | the labels: sections `reading`, `trust`, `markers`, `contract`, `findings`, `sources`, `search`, `graph`, `tags`, `accounts`, `status`, `comments`, `styles` | `okfEn`, `okfDe`, `OkfLabels` |
 | `i18n` | the languages the labels know, the tags for `Intl`, `format()` | `LOCALES`, `Locale`, `INTL_LOCALE`, `toLocale()`, `format()` |
 | `media-view` | the shape of a file the renderer embeds or links | `MediaView` |
 

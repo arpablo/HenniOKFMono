@@ -14,7 +14,7 @@ import {
 import { NotConfigured, readConfig } from "../src/lib/config";
 import { FOLDER_LIMITS, FolderTree, checkFolders } from "../src/lib/folders";
 import { imageType } from "../src/lib/images";
-import { currentLibrary, resetLibrary } from "../src/lib/library";
+import { currentLibrary, readNow, resetLibrary } from "../src/lib/library";
 import { parseLibraryFile } from "../src/lib/library-file";
 import { FIXTURES, cleanUp, tempDir, writeFiles } from "../../../test-support/helpers";
 
@@ -264,6 +264,16 @@ describe("the library", () => {
     const second = await currentLibrary();
     expect(second.bundles).toEqual(first.bundles);
     expect(second.errors[0]).toMatch(/cannot be read: ENOENT/);
+    expect(second.run?.failure?.error).toMatch(/cannot be read: ENOENT/);
+  });
+
+  it("is read now on request, and the index built anew although nothing changed", async () => {
+    await library();
+    const first = await currentLibrary();
+    expect(first.run).toMatchObject({ built: true, failure: null });
+    const again = await readNow();
+    expect(again.run).toMatchObject({ built: true, failure: null });
+    expect(again.bundles).toEqual(first.bundles);
   });
 
   it("without a library file is empty and says why", async () => {

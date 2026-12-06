@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T14:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T16:00:00Z" }
 ---
 
 # Running tests
@@ -47,6 +47,7 @@ resolves from the bundle root") refers to
 | `packages/okf-styles/test/styles.test.ts` | the shipped variants and their token blocks, the font catalogue, the schema of a custom variant and what it refuses, CSS properties, attributes, the script, the contrast, the storage with choice, fall back and refusals |
 | `packages/okf-next/test/paths.test.ts` | the addresses of accounts: where to return, the sign-in page, notices |
 | `packages/okf-next/test/contract.test.ts` | the own address of a request, `llms.txt`, the OpenAPI document from a list of routes, the instructions for agents |
+| `packages/okf-next/test/version.test.ts` | the commit and the time of the build from `OKF_COMMIT` and `OKF_BUILT_AT` |
 | `apps/*/test/contract.test.ts` | the list of routes of each application against its route files (`test-support/routes.ts`), `/llms.txt`, `/agents.md` and `/openapi.json` with the address of the request |
 | `packages/okf-react/test/labels.test.ts` | the labels in both languages: keys, placeholders, every finding code |
 | `apps/bundle-viewer/test/app.test.ts` | the [Bundle viewer](../apps/bundle-viewer.md): configuration, addresses, language, a directory and a zip file read with its addresses, a new build after a change, a missing bundle, no configuration |
@@ -70,7 +71,8 @@ In both, the project "setup" (`e2e/accounts.setup.ts`) runs first: it
 creates the first admin on the page to sign in with the setup token of
 `playwright.config.ts`, a user and an agent with an API key, and
 remembers the sessions in `.data-e2e/state`. `e2e/accounts.spec.ts` then
-checks signing in, the gates, comments, the last admin, and the key read
+checks signing in, the gates, comments, the last admin, the page `/status`
+with "Read now", and the key read
 over MCP with clients of the protocol 2026-07-28 and of the SDK 1.
 The project "styles" (`e2e/styles.spec.ts`) runs after all others,
 one test after another, because choosing a style variant changes every

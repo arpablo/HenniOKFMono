@@ -32,6 +32,7 @@
     "./search-field": "./src/search-field.tsx",
     "./search-results": "./src/search-results.tsx",
     "./sources": "./src/sources.tsx",
+    "./status": "./src/status.tsx",
     "./style-choice": "./src/style-choice.tsx",
     "./style-customize": "./src/style-customize.tsx",
     "./style-dialog": "./src/style-dialog.tsx",

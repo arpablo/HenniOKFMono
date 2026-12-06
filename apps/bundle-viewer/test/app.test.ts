@@ -5,7 +5,7 @@ import yazl from "yazl";
 import { getPage, listBundles, pageByRoute } from "@okfmono/okf-index/read";
 import { pageHrefOf, mediaHrefOf } from "@okfmono/okf-index/config";
 import { mediaAddress, pageAddress } from "../src/lib/addresses";
-import { REFRESH_MS, currentBundle, resetBundle } from "../src/lib/bundle";
+import { REFRESH_MS, currentBundle, readNow, resetBundle } from "../src/lib/bundle";
 import { NotConfigured, readConfig } from "../src/lib/config";
 import { localeOf } from "../src/i18n/server";
 import { FIXTURES, cleanUp, tempDir, writeFiles } from "../../../test-support/helpers";
@@ -101,6 +101,21 @@ describe("the one bundle", () => {
     vi.spyOn(Date, "now").mockReturnValue(now + 2 * REFRESH_MS + 2);
     const third = await currentBundle();
     expect(third.builtAt).toBe(second.builtAt);
+  });
+
+  it("is read now on request, and the index built anew although nothing changed", async () => {
+    process.env.OKF_BUNDLE = copyOf("okf-acme-retail");
+    process.env.OKF_DATA = tempDir("bundle-viewer-data");
+    const first = await currentBundle();
+    expect(first.run).toMatchObject({ built: true, failure: null });
+    const kept = vi.spyOn(Date, "now").mockReturnValue(Date.now() + REFRESH_MS + 1);
+    const second = await currentBundle();
+    expect(second.run?.built).toBe(false);
+    kept.mockRestore();
+    const third = await readNow();
+    expect(third.run).toMatchObject({ built: true, failure: null });
+    expect(third.run!.durationMs).toBeGreaterThanOrEqual(0);
+    expect(third.bundle?.title).toBe("Acme Retail");
   });
 
   it("can be a zip file", async () => {

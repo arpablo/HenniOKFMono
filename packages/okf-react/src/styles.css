@@ -1344,6 +1344,48 @@
     flex-direction: column;
     gap: 1rem;
   }
+  .okf-status-rows {
+    margin-top: 1rem;
+    border-top: 1px solid var(--color-okf-line);
+    font-size: 0.875rem;
+  }
+  .okf-status-rows__row {
+    display: grid;
+    gap: 0.25rem;
+    border-bottom: 1px solid var(--color-okf-line);
+    padding: 0.625rem 0;
+  }
+  @media (min-width: 40rem) {
+    .okf-status-rows__row {
+      grid-template-columns: 14rem 1fr;
+    }
+  }
+  .okf-status-rows__name {
+    color: var(--color-okf-muted);
+  }
+  .okf-status-rows__value {
+    color: var(--color-okf-ink);
+  }
+  .okf-status-rows__text {
+    overflow-wrap: anywhere;
+  }
+  .okf-status-rows__hint {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    color: var(--color-okf-muted);
+  }
+  .okf-status-read {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .okf-status-read__message {
+    font-size: 0.875rem;
+    color: var(--color-okf-ink);
+  }
   .okf-account-card {
     display: flex;
     flex-direction: column;

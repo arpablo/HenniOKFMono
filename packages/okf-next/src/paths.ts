@@ -11,6 +11,9 @@ export const ACCOUNT_PATHS = {
   mcp: "/mcp",
 } as const;
 
+/** The status page of the instance, for the admin. */
+export const STATUS_PATH = "/status";
+
 /** The addresses of the style variants: the choice, the editor, the routes. */
 export const STYLE_PATHS = {
   choice: "/settings/styles",

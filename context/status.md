@@ -178,6 +178,15 @@ Update after every step.
 - **Both applications:** `/llms.txt`, `/agents.md`, `/openapi.json` and
   `src/lib/contract.ts` with the list of their routes.
 
+## 2026-12-07: the status of the instance
+
+- **`@okfmono/okf-next`:** `status`, `version`, `readNowAction()`,
+  `STATUS_PATH`; **`@okfmono/okf-react`:** `status`;
+  **`@okfmono/okf-accounts`:** the permission `status` (determinations CG
+  to CJ).
+- **Both applications:** `/status` for the admin with "Read now", the
+  last read in the state, `OKF_COMMIT` and `OKF_BUILT_AT`.
+
 ## Open
 
 - The bundle viewer and the bundle library are tested with small bundles

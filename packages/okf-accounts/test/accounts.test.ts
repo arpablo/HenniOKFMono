@@ -52,6 +52,7 @@ describe("permissions", () => {
       moderate: ["admin"],
       mcp: ["agent"],
       styles: ["admin"],
+      status: ["admin"],
     };
     for (const [permission, roles] of Object.entries(table)) {
       for (const role of [null, ...ROLES]) {
