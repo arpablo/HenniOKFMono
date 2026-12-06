@@ -50,12 +50,10 @@ Update after every step.
 ## 2026-12-06: graph and image viewer
 
 - **`@okfmono/okf-index`:** `graph-model` and `graph`, the graph of a
-  bundle and the local graph of a page (decision 7; decision 8, the
-  confirmed determination T; determination U).
+  bundle and the local graph of a page (decisions 7 to 9).
 - **`@okfmono/okf-react`:** `graph-canvas`, `graph-parts`, `graph-view`,
   `local-graph` and `image-viewer`, the labels `graph`, the colours of the
-  graph and the rules of graph and viewer in `styles.css` (determinations
-  V to X).
+  graph and the rules of graph and viewer in `styles.css` (decision 9).
 - **Tests:** 19 test files, 187 tests pass, 6 skip without
   `OKF_TEST_BUNDLES`. Once by hand, in a throwaway Next.js application in
   Chromium: the drawing, the search, the local graph in one and two

@@ -44,6 +44,21 @@ On 2026-12-06:
    `readGraphRequest()`, `graphFor()`). A node's id is its `pageId`, since
    a graph never leaves its bundle. Without an index the functions answer
    null; an unknown bundle or page gives an empty graph.
+9. **Determinations U to X confirmed** (2026-12-06):
+   - U. Every page is a node; edges are the links between any two pages
+     (`page_link`, kind `link`) and the path fields of concepts (`edge`).
+     The graph of a bundle has the options `files` and `orphans`; the local
+     graph has one or two steps.
+   - V. The drawing uses Sigma.js 4, Graphology 0.26 and ForceAtlas2 0.10
+     (MIT), dependencies of `@okfmono/okf-react`, loaded only in the
+     browser, from a fixed start; colours from the tokens
+     `--color-okf-graph-1` to `-10` and `-none`. A click opens the page
+     through `next/navigation`; `next` is a peer dependency.
+   - W. `LocalGraph` loads from a route of the application given as `src`
+     and adds `depth`; client components take plain labels, no functions.
+   - X. `ImageViewer` is rendered once in the layout, finds
+     `.okf-content img.okf-image` (or `selector`) after every change of
+     page and opens a modal dialog; images inside links stay links.
 
 ## Determined by Claude, unconfirmed
 
@@ -131,19 +146,3 @@ On 2026-12-06:
   which the application tells it with `tokenSet`; the value never reaches
   the component. The error of a source stays English (`lang="en"`), as does
   the text of a finding.
-- **U. Nodes and edges:** every page is a node; edges are the links
-  between any two pages (`page_link`, kind `link`) and the path fields of
-  concepts (`edge`). Options `files` and `orphans` for the graph of a
-  bundle; the local graph has one or two steps.
-- **V. The drawing:** Sigma.js 4, Graphology 0.26 and ForceAtlas2 0.10
-  (MIT) as dependencies of `@okfmono/okf-react`, loaded only in the
-  browser; a fixed start for the same picture each time; colours from the
-  tokens `--color-okf-graph-1` to `-10` and `-none` (the default values
-  each at least 3:1 on the canvas). A click opens the page through
-  `next/navigation`; `next` becomes a peer dependency.
-- **W. `LocalGraph` loads from a route of the application** given as
-  `src`, adding `depth`; client components take plain labels
-  (`Pick<OkfLabels, "graph">`), no functions.
-- **X. `ImageViewer`** is rendered once in the layout of an application,
-  finds `.okf-content img.okf-image` (or `selector`) after every change of
-  page, and opens a modal dialog; images inside links stay links.
