@@ -23,9 +23,24 @@ Update after every step.
 - **`knowledge/`:** an OKF 0.3 bundle in the sections guide, structure,
   packages, concepts and reference (decision 2).
 
+## 2026-12-06: sources
+
+- **`@okfmono/okf-sources`:** a directory, a zip file or a Git repository
+  as source, with one bundle or several (decision 5, determinations H to
+  N): the list of sources, fetching with Git, unpacking with `yauzl`, the
+  storage, `bundleRootOf()` for the index. `subBundles()` in
+  `@okfmono/okf/bundle`. Pages `packages/okf-sources.md` and
+  `concepts/sources.md` in `knowledge/`.
+- **Tests:** 15 test files, 154 tests pass, 6 skip without
+  `OKF_TEST_BUNDLES`; Git is tested against local repositories over
+  `file:`, not against GitHub or Gitea.
+
 ## Open
 
 - No application in `apps/` yet.
 - Confirmation of the determinations in `decisions.md`.
 - Publishing the packages to a registry.
 - Search: stemming.
+- Sources: fetching from GitHub and Gitea over the network and with a
+  token is not tested; downloading a zip file from an address is not part
+  of the package.

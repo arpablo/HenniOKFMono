@@ -84,9 +84,9 @@ const parse = <T>(v: string | null): T | null => (v === null ? null : (JSON.pars
 
 export type BundleRow = {
   slug: string;
-  /** The name in its source; for a Git source `<source id>/<name>`. */
+  /** The name under which findings name the bundle in its source. */
   directory: string;
-  /** "" for the directory source, else the id of the Git source. */
+  /** The id of the source. */
   source: string;
   location: string;
   /** The fetched commit of a Git source, else null. */
@@ -189,8 +189,8 @@ export function getBundle(slug: string): BundleRow | null {
 }
 
 /**
- * The directory of a bundle in the file system: in the directory source, or
- * for a Git source in its fetched state under `sources/<id>/`.
+ * The directory of a bundle in the file system, as `bundleRoot` of the
+ * configuration gives it from its source and location.
  */
 export function bundleRoot(b: Pick<BundleRow, "source" | "location">): string {
   return indexConfig().bundleRoot(b);

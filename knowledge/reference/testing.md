@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T06:40:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T07:00:00Z" }
 ---
 
 # Running tests
@@ -31,9 +31,12 @@ resolves from the bundle root") refers to
 | `packages/okf/test/findings.test.ts` | codes, severities, conformance |
 | `packages/okf-index/test/okf-trust.test.ts` | tiers, staleness, replacements, the worked example of the standard with a fixed clock |
 | `packages/okf-index/test/search.test.ts` | query, weights, diacritics, facets, staleness at query time, "Current only", paging, suggestions, no index |
+| `packages/okf-sources/test/source.test.ts` | checking a source, the list of sources, token variables |
+| `packages/okf-sources/test/load.test.ts` | a directory, a zip file and a Git repository, each with one bundle or several; fetching only on change, failures, limits, the token as a header |
 | `packages/okf-react/test/reading.test.tsx` | the renderer, the contract card, badges, banners and panels, the table of contents |
 | `packages/okf-react/test/labels.test.ts` | the labels in both languages: keys, placeholders, every finding code |
 | `tests/pipeline.test.tsx` | the way of [Using the packages](../guide/using-the-packages.md) |
+| `tests/sources.test.ts` | from a list of sources to a searched index |
 | `tests/knowledge.test.ts` | this bundle: OKF 0.3, conformant, no finding, every page listed in its `index.md`, complete front matter |
 
 # Helpers and fixtures

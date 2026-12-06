@@ -25,13 +25,13 @@ export type BundleLocation = {
   directory: string;
   /** The directory of the bundle in the file system. */
   root: string;
-  /** The id of the Git source, or "" for the directory source. */
+  /** The id of the source; may be "" when there is only one. */
   source: string;
-  /** The path below the directory source or below `sources/<id>/`. */
+  /** The path of the bundle below its source; `bundleRoot` of the configuration resolves it. */
   location: string;
   /** The fetched commit of a Git source, else null. */
   commit: string | null;
-  /** The order of the sources: 0 for the directory source, then as in `sources.json`. */
+  /** The position of the source in the list of sources; the first keeps a slug used twice. */
   rank: number;
 };
 
@@ -45,8 +45,8 @@ export type Counts = {
 
 /**
  * The slug of each bundle, from the name of its directory. With equal slugs
- * the first in source order keeps it; the others get `-<source id>` (in the
- * directory source a number) and the finding `bundle-duplicate`.
+ * the first in source order keeps it; the others get `-<source id>` (without
+ * a source id a number) and the finding `bundle-duplicate`.
  */
 export function assignSlugs(
   locations: BundleLocation[],

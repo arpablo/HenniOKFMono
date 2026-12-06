@@ -11,7 +11,7 @@ when an unexpected error occurs. New entries with date.
 | Runtime | Node 22 (`.nvmrc`), npm 10 in the container, npm 11 for the lock file |
 | Language | TypeScript 5.9 |
 | Checking | Vitest 4.1, ESLint 9.39 with `typescript-eslint` 8 and `eslint-plugin-react-hooks` 7, Prettier 3 |
-| Libraries | `better-sqlite3` 13, `js-yaml` 4, `mdast-util-from-markdown` 2, `react-markdown` 10, `remark-gfm` 4, React 19, Next.js 16 (for `next/link`) |
+| Libraries | `yauzl` 3.4 (and `yazl` 3.3 for the tests), `better-sqlite3` 13, `js-yaml` 4, `mdast-util-from-markdown` 2, `react-markdown` 10, `remark-gfm` 4, React 19, Next.js 16 (for `next/link`) |
 
 ## npm
 
@@ -21,6 +21,10 @@ when an unexpected error occurs. New entries with date.
   workspaces. `npx npm@11 install` builds the tree; afterwards `npm ci`
   with npm 10 works. Add dependencies with
   `npx npm@11 install <package> -w <workspace>`.
+- **A new workspace is named by its folder** (2026-12-06):
+  `npx npm@11 install yauzl -w @okfmono/okf-sources` added nothing while the
+  package was not yet in the lock file, without an error;
+  `--workspace=packages/okf-sources` worked.
 - **A workspace dependency is written `"*"`**; npm links the package from
   `packages/` into `node_modules/@okfmono/`.
 

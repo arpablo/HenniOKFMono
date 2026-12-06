@@ -22,6 +22,11 @@ On 2026-12-06:
    repository is English.
 4. **OKF as the standard defines it.** The packages read OKF v0.3 and add
    no extension of the format of their own.
+5. **Sources of bundles, for several applications.** A package knows five
+   ways to hold bundles: a directory that is one bundle, a zip file that is
+   one bundle, a Git repository (GitHub, Gitea or any other host) that is
+   one bundle, a directory with several bundles and a Git repository with
+   several bundles.
 
 ## Determined by Claude, unconfirmed
 
@@ -56,3 +61,33 @@ On 2026-12-06:
   the third-party fixtures.
 - **G. The lock file is made with npm 11**, because npm 10 fails without
   one (`context/memory.md`); `npm ci` works with both.
+- **H. A package of its own, `@okfmono/okf-sources`,** beside
+  `@okfmono/okf-index` on top of `@okfmono/okf`. It does not import the
+  index: a `SourceBundle` has the shape of a `BundleLocation`, and
+  `bundleRootOf()` serves as `bundleRoot` of the index configuration.
+- **I. The layout is named, not guessed.** A directory or repository says
+  `layout: "bundle"` or `"collection"`; a zip file is always one bundle.
+  In a collection every subdirectory with a Markdown file is a bundle
+  (`subBundles()` of `@okfmono/okf/bundle`).
+- **J. The list of sources** is JSON with the fields of each kind (`id`,
+  `kind`, `layout`, `directory`, `file`, `url`, `ref`, `path`,
+  `tokenVariable`); a field of another kind makes an entry invalid. At most
+  100 sources. Relative paths resolve from `base`, which the application
+  gives. The prefix of token variables is `OKF_SOURCE_` by default and set
+  by the application.
+- **K. Git as before:** the program `git` over HTTP(S), shallow, without
+  the configuration of the computer, the token only as a header; the
+  schemes can be widened by the application (the tests use `file:`). One
+  fetch stops after 5 minutes.
+- **L. Zip files are local files**, read with `yauzl`. A zip that holds
+  everything in one folder has its bundle in that folder; symbolic links
+  and `__MACOSX/` are left out, encrypted entries refused; at most 20 000
+  entries and 512 MB unpacked. Downloading a zip file is the
+  application's.
+- **M. The storage belongs to the package.** One subdirectory per Git or
+  zip source with `state-<hash>/` and `state.json`; a bundle's location
+  starts with its state. `cleanUpStorage()` removes everything else in the
+  storage, so it holds nothing of the application.
+- **N. Findings of sources** carry the source id as scope: `source-fetch`
+  when fetching, unpacking or reading fails (the last state stays),
+  `source-empty` when a source has no bundle.

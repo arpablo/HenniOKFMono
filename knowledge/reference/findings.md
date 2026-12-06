@@ -3,7 +3,7 @@ type: Reference
 title: Finding codes
 description: Every finding code of the reading core with its severity, the rule of OKF it concerns, whether it decides conformance, and its English label.
 tags: [okf, findings, conformance]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T06:40:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T07:00:00Z" }
 ---
 
 # What a finding is
@@ -23,9 +23,9 @@ it has no finding whose code is marked "decides conformance"
 application could read, not the format.
 
 "application" in the column "Rule" means the code belongs to the
-application, not to OKF: the source codes (`sources-file`, `source-fetch`,
-`source-empty`) are meant for an application that fetches bundles from Git;
-the packages of this repository define them but do not emit them.
+application, not to OKF: `source-fetch` and `source-empty` come from
+`@okfmono/okf-sources`; `sources-file` is meant for an application that
+reports the errors of `parseSourceList()`.
 
 # The codes
 

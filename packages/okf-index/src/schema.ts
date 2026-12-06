@@ -19,10 +19,9 @@ export const SCHEMA = `
   );
 
   -- One row per bundle. The slug is the address; directory is the name in
-  -- its source (for a Git source '<source id>/<name>'), under which findings
-  -- name it. source is '' for the directory source, else the id of the Git
-  -- source; location is the path below the directory source or below
-  -- sources/<id>/; commit_id the fetched commit of a Git source.
+  -- its source, under which findings name it. source is the id of the
+  -- source, location the path of the bundle below it; commit_id the fetched
+  -- commit of a Git source.
   CREATE TABLE bundle (
     slug TEXT PRIMARY KEY,
     directory TEXT NOT NULL UNIQUE,
@@ -139,8 +138,8 @@ export const SCHEMA = `
     PRIMARY KEY (bundle, path)
   );
 
-  -- bundle is NULL for a finding about a source or sources.json; scope then
-  -- names it.
+  -- bundle is NULL for a finding about a source or the list of sources;
+  -- scope then names it.
   CREATE TABLE finding (
     bundle TEXT,
     scope TEXT NOT NULL,

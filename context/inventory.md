@@ -12,7 +12,7 @@ State: 2026-12-06.
 | --- | --- | --- |
 | `actor.ts` | the actor convention | `ActorForm`, `Actor`, `parseActor` |
 | `addresses.ts` | the default addresses of a reading application | `bundleHref`, `readHref`, `mediaHref`, `decodeSegments` |
-| `bundle.ts` | reading a bundle, finding bundles, addresses of pages | `BUNDLE_LIMITS`, `PageKind`, `pageIdOf`, `fingerprintOf`, `routeOf`, `realFile`, `FileList`, `listFiles`, `Citation`, `BundlePage`, `MediaEntry`, `Edge`, `ReadBundle`, `readBundle`, `findBundles` |
+| `bundle.ts` | reading a bundle, finding bundles, addresses of pages | `BUNDLE_LIMITS`, `PageKind`, `pageIdOf`, `fingerprintOf`, `routeOf`, `realFile`, `FileList`, `listFiles`, `subBundles`, `Citation`, `BundlePage`, `MediaEntry`, `Edge`, `ReadBundle`, `readBundle`, `findBundles` |
 | `findings.ts` | finding codes with severity and rule; conformance | `SEVERITIES`, `Severity`, `FINDING_CODES`, `FindingCode`, `isFindingCode`, `severityOf`, `CONFORMANCE_CODES`, `Finding`, `LocalFinding`, `countBySeverity`, `conformance`, `compareFindings` |
 | `front-matter.ts` | strict split, YAML 1.2 core schema, limits | `FRONT_MATTER_LIMITS`, `Split`, `splitFrontMatter`, `FrontMatter`, `parseFrontMatter` |
 | `image-size.ts` | width and height from the header of PNG, GIF, JPEG, WebP, SVG | `Size`, `imageSize` |
@@ -25,6 +25,15 @@ State: 2026-12-06.
 | `timestamp.ts` | RFC 3339 timestamps | `Timestamp`, `rawText`, `parseTimestamp` |
 | `trust.ts` | trust, staleness, lifecycle, attestability, replacements; computed at read time | `TRUST_TIERS`, `TrustTier`, `TrustInput`, `HistoryEntry`, `Trust`, `computeTrust`, `showsTierBadge`, `Staleness`, `computeStaleness`, `isFresh`, `Lifecycle`, `computeLifecycle`, `Attestability`, `computeAttestability`, `REPLACEMENT_STEPS`, `followReplacement`, `pageTrust` |
 | `yaml-text.ts` | front matter as text: setting keys, appending a verified event | `Segment`, `topLevelSegments`, `AppendedEvent`, `verifiedList`, `sameValue`, `AppendFailed`, `appendVerified`, `KeyValue`, `setKeys` |
+
+## `@okfmono/okf-sources`
+
+| Module | What | Exports |
+| --- | --- | --- |
+| `git.ts` | fetching a Git repository into the storage | `FETCH_TIMEOUT_MS`, `GitOptions`, `StoredState`, `FetchError`, `storedState`, `writeState`, `stateName`, `gitEnv`, `explainGitError`, `remoteState`, `fetchGit` |
+| `load.ts` | reading sources into bundle locations; storage | `SourceOptions`, `SourceBundle`, `SourceResult`, `directoryOf`, `storageOf`, `singleName`, `directoryFingerprint`, `loadSource`, `Loaded`, `loadSources`, `bundleRootOf`, `cleanUpStorage`, `statesOf` |
+| `source.ts` | the kinds of sources and the list | `SourceLayout`, `SOURCE_LAYOUTS`, `DirectorySource`, `ZipSource`, `GitSource`, `Source`, `SourceKind`, `SOURCE_KINDS`, `SOURCE_LIMITS`, `GIT_SCHEMES`, `TOKEN_PREFIX`, `CheckOptions`, `urlAllowed`, `repositoryPathAllowed`, `refAllowed`, `tokenVariablePattern`, `Checked`, `checkSource`, `SourceList`, `parseSourceList`, `sourceEntry`, `layoutOf`, `tokenFromEnvironment` |
+| `zip.ts` | unpacking a zip file into the storage | `ZipLimits`, `ZIP_LIMITS`, `fileHash`, `bundleDirectoryOf`, `fetchZip` |
 
 ## `@okfmono/okf-index`
 
@@ -71,6 +80,9 @@ State: 2026-12-06.
 | `packages/okf/test/okf-metadata.test.ts` | the metadata model |
 | `packages/okf/test/okf-resolve.test.ts` | the resolver |
 | `packages/okf/test/okf-syntax.test.ts` | front matter, timestamps, actors |
+| `packages/okf-sources/test/source.test.ts` | the list of sources |
+| `packages/okf-sources/test/load.test.ts` | directory, zip and Git sources |
+| `tests/sources.test.ts` | from a list of sources to the index |
 | `tests/knowledge.test.ts` | the bundle `knowledge/` |
 | `tests/pipeline.test.tsx` | from a directory of bundles to a rendered page |
 
@@ -78,4 +90,4 @@ State: 2026-12-06.
 
 ## Frame
 
-`package.json` (workspaces, scripts), `package-lock.json`, `tsconfig.json`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.editorconfig`, `.nvmrc`, `.gitignore`, `.github/workflows/check.yml`, `LICENSE`, `NOTICE`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `apps/README.md`, `knowledge/` (23 files).
+`package.json` (workspaces, scripts), `package-lock.json`, `tsconfig.json`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.editorconfig`, `.nvmrc`, `.gitignore`, `.github/workflows/check.yml`, `LICENSE`, `NOTICE`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `apps/README.md`, `knowledge/` (24 files).

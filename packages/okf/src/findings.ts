@@ -91,12 +91,12 @@ export const CONFORMANCE_CODES: readonly FindingCode[] = (
 export type Finding = {
   code: FindingCode;
   severity: Severity;
-  /** The slug of the bundle, or null for a finding about a source or `sources.json`. */
+  /** The slug of the bundle, or null for a finding about a source or the list of sources. */
   bundle: string | null;
   /**
    * Where the finding belongs when there is no bundle, and the name of the
-   * bundle in its source otherwise: the directory name, for a Git source
-   * `<source id>/<name>`, or `sources.json`.
+   * bundle in its source otherwise: the id of a source, `<source id>/<name>`
+   * for a bundle of a collection, or the name of the list of sources.
    */
   scope: string;
   /** The file relative to the bundle root, or null for the whole bundle. */

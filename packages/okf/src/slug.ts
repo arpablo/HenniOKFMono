@@ -2,7 +2,7 @@
  * The slug rule: lowercase,
  * diacritics removed, `ß` as `ss`, every other character a hyphen, at most 80
  * characters. Slugs of bundles come from the name of their directory, the
- * identifiers of Git sources follow the same pattern.
+ * identifiers of sources follow the same pattern.
  */
 
 /** A valid slug: lowercase letters and digits, joined by single hyphens. */

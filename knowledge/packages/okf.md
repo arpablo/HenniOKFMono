@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf"
 description: The reading core of OKF v0.3 in pure Node; what every module of packages/okf/src does, its main exports, and the guarantees it keeps.
 tags: [package, okf, reading, resolver, metadata, trust, findings]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T06:40:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T07:00:00Z" }
 ---
 
 # What it is for
@@ -26,7 +26,7 @@ except `bundle.ts` and `image-size.ts` is pure and runs in a browser too.
 | `trust` | computed at read time: the trust tier from current verification events, staleness from `stale_after`, lifecycle, attestability of an Attested Computation, following replacements | `computeTrust()`, `computeStaleness()`, `computeLifecycle()`, `computeAttestability()`, `pageTrust()`, `followReplacement()`, `TRUST_TIERS` |
 | `markdown` | parsing a body with GFM; the facts the index needs (links, images, footnotes, headings, fenced blocks); the visible text | `parseBody()`, `bodyFacts()`, `visibleText()`, `bodyWithoutTitle()` |
 | `outline` | the outline of a bundle from its directory tree and the order of the links in each `index.md` | `buildOutline()`, `OutlineNode` |
-| `bundle` | reading a whole bundle; finding bundles in a directory; addresses of pages | `readBundle()`, `findBundles()`, `listFiles()`, `realFile()`, `pageIdOf()`, `routeOf()`, `fingerprintOf()`, `ReadBundle`, `BundlePage`, `BUNDLE_LIMITS` |
+| `bundle` | reading a whole bundle; finding bundles in a directory; addresses of pages | `readBundle()`, `findBundles()`, `subBundles()`, `listFiles()`, `realFile()`, `pageIdOf()`, `routeOf()`, `fingerprintOf()`, `ReadBundle`, `BundlePage`, `BUNDLE_LIMITS` |
 | `yaml-text` | the front matter as text: setting keys and appending a `verified` event without touching another line | `topLevelSegments()`, `setKeys()`, `appendVerified()` |
 | `findings` | the finding codes with severity and rule; conformance | `FINDING_CODES`, `severityOf()`, `conformance()`, `countBySeverity()`, `compareFindings()`, `Finding` |
 | `addresses` | the default addresses of a reading application | `readHref()`, `mediaHref()`, `bundleHref()`, `decodeSegments()` |

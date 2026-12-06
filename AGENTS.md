@@ -7,8 +7,9 @@ rest of the knowledge is. What is not needed for every task lies under
 
 ## Status
 
-Status 2026-12-06: **the monorepo is set up** with three packages,
-`@okfmono/okf`, `@okfmono/okf-index` and `@okfmono/okf-react`, their tests, and the bundle `knowledge/` that
+Status 2026-12-06: **the monorepo is set up** with four packages,
+`@okfmono/okf`, `@okfmono/okf-sources`, `@okfmono/okf-index` and
+`@okfmono/okf-react`, their tests, and the bundle `knowledge/` that
 explains the repository. No application exists yet; `apps/` is the place
 for them. Details in `context/status.md`, open points below.
 
@@ -17,9 +18,10 @@ for them. Details in `context/status.md`, open points below.
 An npm workspace of TypeScript packages for applications that work with
 bundles in the Open Knowledge Format (OKF, https://okf.md: folders of
 Markdown pages with YAML front matter and an `index.md` per folder). The
-packages read bundles and check them against every consumer rule of OKF
-v0.3, build and search a SQLite index, and render pages in React with
-labels in English and German. They never change a bundle they read.
+packages bring bundles from directories, zip files and Git repositories,
+read them and check them against every consumer rule of OKF v0.3, build
+and search a SQLite index, and render pages in React with labels in
+English and German. They never change a bundle they read.
 
 The packages ship TypeScript source, without a build step; an application
 compiles them along with its own code.
@@ -29,6 +31,7 @@ compiles them along with its own code.
 | Path | Content |
 | --- | --- |
 | `packages/okf/` | the reading core: front matter, timestamps, actors, the resolver, the metadata model, trust, the outline, the bundle reader, findings; the fixtures in `test/fixtures/bundles/` |
+| `packages/okf-sources/` | the sources of bundles: directory, zip file, Git repository, each with one bundle or several; the list of sources, fetching, unpacking |
 | `packages/okf-index/` | the SQLite index: configuration, schema, build, read, search, the views of a reading page |
 | `packages/okf-react/` | the React components and their labels in English and German |
 | `apps/` | applications built from the packages (none yet) |
@@ -69,7 +72,7 @@ packages of this repository, for people and for other language models.
 | overview of everything | `knowledge/index.md`, then `knowledge/guide/start-here.md` |
 | where a file lies, which package may use which | `knowledge/structure/index.md` |
 | change or use a package | its page in `knowledge/packages/` |
-| the behaviour behind a package (OKF, trust, search) | `knowledge/concepts/index.md` |
+| the behaviour behind a package (OKF, trust, sources, search) | `knowledge/concepts/index.md` |
 | a rule of OKF, a finding code, a test | `knowledge/reference/index.md` |
 | commands, checks, rules of the work | `knowledge/guide/working-in-the-repository.md` |
 
@@ -137,6 +140,8 @@ The full list is in `context/memory.md`.
 - **Prettier** excludes Markdown and the fixtures. After writing code run
   `npx prettier --write <files>`, otherwise `npm run check` fails on the
   line width 96.
+- **Git sources are tested over `file:`** against local repositories; the
+  program `git` must be installed.
 - **npm 10 cannot install without the lock file** ("Cannot read properties
   of null (reading 'edgesOut')"). Use `npm ci`; add a dependency with
   `npx npm@11 install <package> -w <workspace>`.
@@ -158,3 +163,5 @@ The full list is in `context/memory.md`.
 - The packages are private and unpublished; whether and how to publish
   them to a registry is open.
 - Search: stemming is open.
+- Sources: fetching from GitHub or Gitea over the network and with a token
+  is not tested.

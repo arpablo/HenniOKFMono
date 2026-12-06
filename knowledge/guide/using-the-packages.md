@@ -3,7 +3,7 @@ type: Guide
 title: Using the packages
 description: The way of an application from a directory of bundles to a searched and rendered page, step by step, with the code of the test that runs this way.
 tags: [usage, example, index, rendering]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T06:40:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-06T07:00:00Z" }
 ---
 
 # The way in five steps
@@ -75,12 +75,34 @@ const html = renderToStaticMarkup(
 );
 ```
 
+# Bundles from sources
+
+In place of step 2 an application with several sources uses
+`@okfmono/okf-sources`; `tests/sources.test.ts` goes this way.
+
+```ts
+const { sources, errors } = parseSourceList(fs.readFileSync(listFile, "utf8"));
+const options = {
+  storage: path.join(root, "sources"),
+  base: root,
+  token: (s: GitSource) => tokenFromEnvironment(s),
+};
+const loaded = await loadSources(sources, options);
+configureIndex({ indexFile: () => indexFile, bundleRoot: bundleRootOf(sources, options) });
+buildIndex(loaded.bundles, nextIndexFile, loaded.findings);
+// rename nextIndexFile into place, then:
+cleanUpStorage(options.storage, statesOf(loaded.results));
+```
+
+`errors` of the list become the finding `sources-file` of the
+application. More in [Sources](../concepts/sources.md).
+
 # What the application still has to do
 
 The packages stop where an application begins. An application decides:
 
-- where bundles come from (a directory, Git, an upload) and when the index
-  is rebuilt;
+- where its list of sources lies, when it is read and the index rebuilt;
+  `@okfmono/okf-sources` does the fetching and unpacking;
 - the routes that answer the addresses of pages and media; the media route
   serves a file only when the index lists it (`getMedia()`), with the type
   of `mediaType()` of `@okfmono/okf/media`;

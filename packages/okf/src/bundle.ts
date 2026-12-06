@@ -664,9 +664,7 @@ export function readBundle(bundleRoot: string, directory: string): ReadBundle {
  * dot are skipped; an entry may be a symlink to a directory.
  */
 export function findBundles(sourceRoot: string): Array<{ name: string; root: string }> {
-  const isDir = (p: string) =>
-    fs.statSync(p, { throwIfNoEntry: false })?.isDirectory() ?? false;
-  if (!isDir(sourceRoot)) return [];
+  if (!isDirectory(sourceRoot)) return [];
   if (
     fs
       .statSync(path.join(/*turbopackIgnore: true*/ sourceRoot, INDEX_FILE), {
@@ -676,6 +674,20 @@ export function findBundles(sourceRoot: string): Array<{ name: string; root: str
   ) {
     return [{ name: path.basename(fs.realpathSync(sourceRoot)), root: sourceRoot }];
   }
+  return subBundles(sourceRoot);
+}
+
+function isDirectory(p: string): boolean {
+  return fs.statSync(p, { throwIfNoEntry: false })?.isDirectory() ?? false;
+}
+
+/**
+ * The bundles of a directory that holds several: every subdirectory whose
+ * name does not start with a dot, also as a symlink, with at least one
+ * Markdown file, sorted by name. A root `index.md` plays no part.
+ */
+export function subBundles(sourceRoot: string): Array<{ name: string; root: string }> {
+  if (!isDirectory(sourceRoot)) return [];
   return fs
     .readdirSync(sourceRoot, { withFileTypes: true })
     .filter(
@@ -683,7 +695,7 @@ export function findBundles(sourceRoot: string): Array<{ name: string; root: str
         !e.name.startsWith(".") &&
         (e.isDirectory() ||
           (e.isSymbolicLink() &&
-            isDir(path.join(/*turbopackIgnore: true*/ sourceRoot, e.name)))),
+            isDirectory(path.join(/*turbopackIgnore: true*/ sourceRoot, e.name)))),
     )
     .map((e) => ({
       name: e.name,
