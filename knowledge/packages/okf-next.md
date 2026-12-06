@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-next"
 description: The accounts, comments, style variants and MCP endpoint of an OKF application in Next.js - the configuration from the environment, the first admin with a setup token, the server actions, the routes of the accounts library and of MCP, and the pages of accounts as server components.
 tags: [package, nextjs, accounts, comments, mcp]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T16:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T18:00:00Z" }
 ---
 
 # What it is for
@@ -19,17 +19,18 @@ routes and actions; both [apps](../apps/index.md) do so.
 | Module | What | Main exports |
 | --- | --- | --- |
 | `paths` | the addresses of accounts, of the style variants and of the status, and the check of an address to return to | `ACCOUNT_PATHS`, `STYLE_PATHS`, `STATUS_PATH`, `signInPath()`, `safeReturn()`, `withNotice()` |
-| `instance` | the accounts in `users/` and the style variants in `styles/` of the data directory, configured from the environment, once per process | `setUpInstance()`, `configureInstance()`, `InstanceOptions`, `ENV`, `mainUrl()`, `setupToken()`, `resetInstanceSetup()`, `USERS_DIRECTORY`, `STYLES_DIRECTORY` |
+| `instance` | the accounts in `users/` and the style variants in `styles/` of the data directory, configured from the environment, once per process | `setUpInstance()`, `configureInstance()`, `InstanceOptions`, `ENV`, `mainUrl()`, `setupToken()`, `syncToken()`, `resetInstanceSetup()`, `USERS_DIRECTORY`, `STYLES_DIRECTORY` |
 | `session` | who calls a page, and the gate of a page | `currentVisitor()`, `pageRequires()` |
 | `actions` | the work behind the forms: the first admin and the user management answer in the shape of `useActionState` with a message in the language of the page; the comments redirect back | `firstAdminAction`, `createAccountAction`, `setRoleAction`, `setPasswordAction`, `banAction`, `removeAccountAction`, `createApiKeyAction`, `revokeApiKeyAction`, `readNowAction`, `addCommentAction`, `editCommentAction`, `removeCommentAction` |
 | `auth-route` | `GET` and `POST` of `app/api/auth/[...all]/route.ts`: signing in and out, session, password, passkeys, served by the library | `authRoute()` |
 | `mcp-route` | `GET`, `POST` and `DELETE` of `app/mcp/route.ts`, which accept the API keys of agents | `mcpRoute()`, `McpRouteOptions` |
+| `sync-route` | `POST /sync`: reads anew through a function of the application, for a script with the instance token or the session of an account with the permission `status` | `syncRoute()`, `SyncRouteOptions`, `SyncRun` |
 | `styles-route` | the routes of the style variants: `/style.js`, `GET` and `PUT` of `/api/style` (the choice), `GET` of `/api/styles`, `PUT` and `DELETE` of `/api/styles/<id>` | `styleScriptRoute()`, `styleChoiceRoute()`, `customStylesRoute()`, `customStyleRoute()`, `STYLE_BODY_LIMITS` |
 | `contract` | the descriptions for agents, pure: the own address of a request (forwarded host and protocol only when they can be one), `/llms.txt` after llmstxt.org, an OpenAPI 3.1 document from a list of routes with Zod schemas, the parameters of search and graph, and the routes every application shares (descriptions, MCP, the accounts library, the style variants) | `baseAddress()`, `renderLlmsTxt()`, `toOpenApi()`, `RouteDefinition`, `RouteParameter`, `sharedRoutes()`, `searchParameters()`, `graphParameters()`, `pathParameter()`, `ANSWERS`, `SECURITY_DESCRIPTION` |
 | `contract-route` | `GET` of `/llms.txt`, `/agents.md` and `/openapi.json` from the name, summary, intro, pages and routes of the application | `contractRoutes()`, `llmsTxt()`, `ContractOptions` |
 | `version` | the commit and the time of the build from `OKF_COMMIT` and `OKF_BUILT_AT` | `buildInfo()`, `BUILD_ENV`, `BuildInfo` |
-| `status` | the rows of the page `/status` as server components: the configuration of the instance without any value of a secret, and the version | `instanceRows()`, `buildRows()` |
-| `pages` | the pages as server components, and the menu and the comments of a page | `SignInPage`, `AccountPage`, `UsersPage`, `StylesPage`, `CustomizeStylePage`, `HeaderAccountMenu`, `PageComments`, `accountsMetadata()`, `param()` |
+| `status` | the rows of the page `/status` as server components: the configuration of the instance without any value of a secret (whether the setup token and the instance token are set), and the version | `instanceRows()`, `buildRows()` |
+| `pages` | the pages as server components, and the menu and the comments of a page | `SignInPage`, `AccountPage`, `UsersPage`, `StylesPage`, `CustomizeStylePage`, `HeaderAccountMenu` (with further links of the admin as `adminLinks`), `PageComments`, `accountsMetadata()`, `param()` |
 
 # The environment
 
@@ -40,6 +41,7 @@ routes and actions; both [apps](../apps/index.md) do so.
 | `OKF_SIGN_IN_LIMIT` | sign-in attempts per minute and address; 30 by default |
 | `OKF_SETUP_TOKEN` | the token that creates the first admin on the page to sign in, while there is no account |
 | `OKF_STYLE` | the style variant that applies while the admin has chosen none; OKF without it |
+| `OKF_SYNC_TOKEN` | the instance token of `POST /sync`, as bearer token; without it only a signed-in admin reads anew there |
 | `OKF_COMMIT`, `OKF_BUILT_AT` | the commit and the time of the build, set by whoever builds the image; `/status` shows them, or "not known" |
 
 # Using it
@@ -65,7 +67,8 @@ An application adds the packages to `transpilePackages` and:
    the places marked `data-shell`;
 7. `/status` with the rows of `status`, `ReadNowButton` of
    [@okfmono/okf-react](okf-react.md) and an action that calls
-   `readNowAction()` with its own function that reads again.
+   `readNowAction()` with its own function that reads again, and
+   `/sync` with `syncRoute()` and the same function.
 
 # Behaviour
 
@@ -100,6 +103,13 @@ An application adds the packages to `transpilePackages` and:
   whether they are set or where they come from. "Read now" reads the
   sources again and always builds the index anew; `readNowAction()`
   checks the permission itself.
+- **`POST /sync`** accepts the instance token as bearer token, compared
+  in constant time, or the session of an account with the permission
+  `status` whose request comes from the own address. A token in the
+  address is refused with 400, even when it is right. The answer names
+  when the reading ended, how long it took and whether it built the
+  index; a failed reading answers 500 without its reason, which the
+  status page shows.
 - **The style variants.** Reading the choice, the custom variants and
   `/style.js` is open to everyone. Choosing, saving and deleting need a
   session with the permission `styles` (401 for a guest, 403 otherwise),
@@ -110,7 +120,7 @@ An application adds the packages to `transpilePackages` and:
 
 `packages/okf-next/test/paths.test.ts` checks the addresses,
 `contract.test.ts` the own address, `llms.txt`, the OpenAPI document and
-the instructions for agents, `version.test.ts` the commit and the time of the build. The rest
+the instructions for agents, `version.test.ts` the commit and the time of the build, `sync-route.test.ts` the token, the session and every refusal of `/sync`. The rest
 needs Next.js; the browser tests of both apps create the first admin with
 the setup token, a user and an agent with a key, and check signing in,
 the gates, comments, the last admin and MCP.

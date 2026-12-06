@@ -16,6 +16,13 @@ import { FOLDER_LIMITS, FolderTree, checkFolders } from "../src/lib/folders";
 import { imageType } from "../src/lib/images";
 import { currentLibrary, readNow, resetLibrary } from "../src/lib/library";
 import { parseLibraryFile } from "../src/lib/library-file";
+import {
+  SourceRejected,
+  deleteSource,
+  saveGitSource,
+  seeded,
+  storedSources,
+} from "../src/lib/store";
 import { FIXTURES, cleanUp, tempDir, writeFiles } from "../../../test-support/helpers";
 
 /**
@@ -33,14 +40,25 @@ afterEach(() => {
 afterAll(() => cleanUp());
 
 describe("the configuration", () => {
-  it("needs the path of the library file", () => {
-    expect(() => readConfig({})).toThrow(NotConfigured);
-    expect(() => readConfig({ OKF_LIBRARY: " " })).toThrow(NotConfigured);
+  it("needs the path of the library file while the data directory holds no library", () => {
+    const data = tempDir("bundle-library-config");
+    expect(() => readConfig({ OKF_DATA: data })).toThrow(NotConfigured);
+    expect(() => readConfig({ OKF_LIBRARY: " ", OKF_DATA: data })).toThrow(NotConfigured);
+    fs.writeFileSync(path.join(data, "library.json"), "{}");
+    expect(readConfig({ OKF_DATA: data })).toMatchObject({
+      file: path.join(data, "library.json"),
+      seed: null,
+    });
   });
 
   it("takes a data directory and a time between two looks", () => {
     const c = readConfig({ OKF_LIBRARY: "lib.json", OKF_DATA: "/srv/data" });
-    expect(c).toEqual({ file: path.resolve("lib.json"), data: "/srv/data", refreshMs: 60_000 });
+    expect(c).toEqual({
+      file: "/srv/data/library.json",
+      seed: path.resolve("lib.json"),
+      data: "/srv/data",
+      refreshMs: 60_000,
+    });
     expect(readConfig({ OKF_LIBRARY: "x", OKF_REFRESH_SECONDS: "1" }).refreshMs).toBe(5000);
     expect(readConfig({ OKF_LIBRARY: "x", OKF_REFRESH_SECONDS: "300" }).refreshMs).toBe(
       300_000,
@@ -240,7 +258,7 @@ describe("the library", () => {
     const first = await currentLibrary();
     const now = Date.now();
     // The folders change: a new state without a new index.
-    const file = path.join(dir, "library.json");
+    const file = path.join(dir, "data", "library.json");
     const data = JSON.parse(fs.readFileSync(file, "utf8"));
     data.folders.push({ id: "more", name: "More" });
     fs.writeFileSync(file, JSON.stringify(data));
@@ -256,10 +274,11 @@ describe("the library", () => {
     expect(pageByRoute("notes", "two")?.title).toBe("Two");
   });
 
-  it("keeps the last state when the library file goes away", async () => {
+  it("keeps the last state when the library goes away", async () => {
     const dir = await library();
     const first = await currentLibrary();
     fs.rmSync(path.join(dir, "library.json"));
+    fs.rmSync(path.join(dir, "data", "library.json"));
     vi.spyOn(Date, "now").mockReturnValue(Date.now() + 5001);
     const second = await currentLibrary();
     expect(second.bundles).toEqual(first.bundles);
@@ -287,6 +306,96 @@ describe("the library", () => {
   it("without configuration throws", async () => {
     delete process.env.OKF_LIBRARY;
     await expect(currentLibrary()).rejects.toThrow(NotConfigured);
+  });
+});
+
+describe("the library in the data directory", () => {
+  it("is seeded once from the library file, with its paths made absolute", async () => {
+    const dir = await library();
+    const first = await currentLibrary();
+    const stored = JSON.parse(fs.readFileSync(path.join(dir, "data", "library.json"), "utf8"));
+    expect(stored.sources[0].directory).toBe(path.join(dir, "bundles"));
+    expect(stored.sources[1].file).toBe(path.join(dir, "lamp.zip"));
+    expect(stored.folders[0].image).toBe(path.join(dir, "covers/c.png"));
+    // A later change of the seed has no effect.
+    fs.writeFileSync(path.join(dir, "library.json"), JSON.stringify({ sources: [] }));
+    vi.spyOn(Date, "now").mockReturnValue(Date.now() + 5001);
+    expect((await currentLibrary()).bundles).toEqual(first.bundles);
+  });
+
+  it("keeps faulty entries of the seed, so that they are named", () => {
+    const text = seeded(
+      JSON.stringify({ sources: [{ id: "Bad", kind: "zip", file: "a.zip" }], folders: [1] }),
+      "/base",
+    );
+    expect(JSON.parse(text)).toEqual({
+      sources: [{ id: "Bad", kind: "zip", file: "/base/a.zip" }],
+      folders: [1],
+    });
+    expect(seeded("{", "/base")).toBe("{");
+  });
+
+  it("takes Git sources from the admin and keeps every other field", async () => {
+    const dir = await library();
+    await currentLibrary();
+    const config = readConfig();
+    const file = path.join(dir, "data", "library.json");
+    const raw = JSON.parse(fs.readFileSync(file, "utf8"));
+    raw.folders.push({ id: "Bad Id", name: "Faulty" });
+    fs.writeFileSync(file, JSON.stringify(raw));
+    saveGitSource(config, "docs", {
+      url: " https://example.org/docs.git ",
+      ref: "",
+      path: "/guides/",
+      layout: "collection",
+      tokenVariable: "OKF_SOURCE_DOCS",
+    });
+    const after = JSON.parse(fs.readFileSync(file, "utf8"));
+    expect(after.folders).toEqual(raw.folders);
+    expect(after.title).toBe("Test library");
+    expect(after.sources[2]).toEqual({
+      id: "docs",
+      kind: "git",
+      url: "https://example.org/docs.git",
+      path: "guides",
+      layout: "collection",
+      tokenVariable: "OKF_SOURCE_DOCS",
+    });
+    expect(storedSources(config).sources.map((s) => s.id)).toEqual(["shelf", "lamp", "docs"]);
+    deleteSource(config, "lamp");
+    expect(storedSources(config).sources.map((s) => s.id)).toEqual(["shelf", "docs"]);
+  });
+
+  it("refuses what does not hold and leaves the file as it is", async () => {
+    const dir = await library();
+    await currentLibrary();
+    const config = readConfig();
+    const file = path.join(dir, "data", "library.json");
+    const git = { url: "https://example.org/x.git", layout: "bundle" };
+    const refused = (run: () => unknown) => {
+      try {
+        run();
+      } catch (error) {
+        return error instanceof SourceRejected ? error.status : error;
+      }
+      return null;
+    };
+    expect(refused(() => saveGitSource(config, "Bad Id", git))).toBe(400);
+    expect(refused(() => saveGitSource(config, "x", { ...git, url: "https://u:p@h/x" }))).toBe(
+      400,
+    );
+    expect(
+      refused(() => saveGitSource(config, "x", { ...git, tokenVariable: "OKF_AUTH_SECRET" })),
+    ).toBe(400);
+    expect(refused(() => saveGitSource(config, "shelf", git))).toBe(409);
+    expect(refused(() => deleteSource(config, "nothing"))).toBe(404);
+    const raw = JSON.parse(fs.readFileSync(file, "utf8"));
+    raw.sources.push({ id: "broken" });
+    fs.writeFileSync(file, JSON.stringify(raw));
+    expect(storedSources(config).errors).toHaveLength(1);
+    expect(refused(() => saveGitSource(config, "x", git))).toBe(409);
+    expect(refused(() => deleteSource(config, "shelf"))).toBe(409);
+    expect(JSON.parse(fs.readFileSync(file, "utf8"))).toEqual(raw);
   });
 });
 

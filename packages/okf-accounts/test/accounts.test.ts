@@ -53,6 +53,7 @@ describe("permissions", () => {
       mcp: ["agent"],
       styles: ["admin"],
       status: ["admin"],
+      sources: ["admin"],
     };
     for (const [permission, roles] of Object.entries(table)) {
       for (const role of [null, ...ROLES]) {

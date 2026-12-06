@@ -31,11 +31,15 @@ export default async function AboutPage() {
   const { library, tree } = loaded;
   const A = t.aboutPage;
   const base = path.dirname(library.config.file);
-  const hidePath = (text: string) =>
-    text
+  // The paths of the seed were made absolute against its directory.
+  const seedBase = library.config.seed ? path.dirname(library.config.seed) + path.sep : null;
+  const hidePath = (text: string) => {
+    const shorter = text
       .replaceAll(library.config.file, path.basename(library.config.file))
       .replaceAll(base + path.sep, "")
       .replaceAll(library.config.data + path.sep, "");
+    return seedBase ? shorter.replaceAll(seedBase, "") : shorter;
+  };
   const results: SourceResult[] = library.results.map((r) => ({
     ...r,
     source:

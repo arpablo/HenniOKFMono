@@ -51,3 +51,6 @@ export function folderImageAddress(id: string, version: string): string {
 /** The photos of a folder and a bundle without a cover image of their own. */
 export const FOLDER_PHOTO = "/illustrations/folder.webp";
 export const BUNDLE_PHOTO = "/illustrations/bundle.webp";
+
+/** The settings of the sources, for the admin. */
+export const SOURCES_PATH = "/settings/sources";

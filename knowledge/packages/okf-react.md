@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-react"
 description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, "Linked from", search results, the tag cloud, the graph, the image viewer, accounts with the user management, and comments), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
 tags: [package, react, rendering, i18n, trust, tailwind, graph, tags]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T16:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T18:00:00Z" }
 ---
 
 # What it is for
@@ -45,7 +45,7 @@ which needs Tailwind CSS 4.
 | `local-graph` | the panel of the local graph of a page, loaded from a route of the application, one or two steps (client) | `LocalGraph` |
 | `search-field` | the search field of a header: a form to the search page that works without JavaScript, and a combobox that suggests up to eight titles from an address of the application while typing (client) | `SearchField`, `SearchSuggestion` |
 | `image-viewer` | the dialog that shows an image of a page body large; once per layout (client) | `ImageViewer`, `VIEWER_IMAGES` |
-| `accounts` | (client) signing in with username and password or a passkey, the first admin, the menu of the account, signing out, the own account with password and passkeys, the user management with role, password, ban, delete and the API keys of agents, a key shown once; the first admin and the user management take server actions in the shape of `useActionState` | `SignInForm`, `FirstAdminForm`, `AccountMenu`, `SignOutButton`, `AccountManager`, `UserManager`, `UserActions`, `AccountState`, `AccountAction`, `FirstAdminState`, `FirstAdminAction` |
+| `accounts` | (client) signing in with username and password or a passkey, the first admin, the menu of the account, signing out, the own account with password and passkeys, the user management with role, password, ban, delete and the API keys of agents, a key shown once; the first admin and the user management take server actions in the shape of `useActionState` | `SignInForm`, `FirstAdminForm`, `AccountMenu`, `SignOutButton` (`AccountMenu` with further links of the admin as `adminLinks`), `AccountManager`, `UserManager`, `UserActions`, `AccountState`, `AccountAction`, `FirstAdminState`, `FirstAdminAction` |
 | `auth-client` | (client) the client of the accounts library in the browser, with the plugins for username, admin and passkeys | `authClient` |
 | `comments` | the comments of a page: the list as plain text, writing, changing, removing, or the way to sign in; every form takes a server action | `CommentsPanel`, `CommentActions`, `FormAction`, `commentNoticeText()` |
 | `style-state` | (client) the variant shown on the page: which one applies, showing a variant or a draft on `html`, choosing one for everyone through `STYLE_API` (`/api/style`, `/api/styles`), the texts of the shell | `STYLE_API`, `useStyle()`, `showStyle()`, `showDraft()`, `chooseStyle()`, `rememberCustom()`, `forgetCustom()`, `setShellDefaults()` |
@@ -59,7 +59,8 @@ which needs Tailwind CSS 4.
 | `icons` | the line icons of actors, tiers and lifecycle | `PersonIcon`, `GroupIcon`, `GearIcon`, `ToolIcon`, `ReviewedIcon`, `ConfirmedIcon`, `UnverifiedIcon`, `ClockIcon`, `ArchiveIcon`, `DraftIcon` |
 | `fill` | placeholders of a label filled with React nodes | `fill()` |
 | `status` | (client) the rows of the page `/status` and the button "Read now" with its message, a server action in the shape of `useActionState` | `StatusRows`, `StatusRow`, `ReadNowButton`, `ReadState`, `ReadAction` |
-| `labels-en`, `labels-de` | the labels: sections `reading`, `trust`, `markers`, `contract`, `findings`, `sources`, `search`, `graph`, `tags`, `accounts`, `status`, `comments`, `styles` | `okfEn`, `okfDe`, `OkfLabels` |
+| `source-manager` | (client) the sources of a library for the admin: a Git source to change, every source to delete, a new Git source; server actions in the shape of `useActionState` | `SourceManager`, `SourceView`, `SourceState`, `SourceAction` |
+| `labels-en`, `labels-de` | the labels: sections `reading`, `trust`, `markers`, `contract`, `findings`, `sources`, `search`, `graph`, `tags`, `accounts`, `status`, `sourceSettings`, `comments`, `styles` | `okfEn`, `okfDe`, `OkfLabels` |
 | `i18n` | the languages the labels know, the tags for `Intl`, `format()` | `LOCALES`, `Locale`, `INTL_LOCALE`, `toLocale()`, `format()` |
 | `media-view` | the shape of a file the renderer embeds or links | `MediaView` |
 

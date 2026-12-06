@@ -88,12 +88,13 @@ State: 2026-12-06.
 | Module | What | Exports |
 | --- | --- | --- |
 | `paths.ts` | addresses of accounts, of the style variants and of the status | `ACCOUNT_PATHS`, `STYLE_PATHS`, `STATUS_PATH`, `signInPath`, `safeReturn`, `withNotice` |
-| `instance.ts` | setup from the environment, once per process | `ENV`, `USERS_DIRECTORY`, `STYLES_DIRECTORY`, `InstanceOptions`, `InstanceSetup`, `mainUrl`, `setupToken`, `configureInstance`, `setUpInstance`, `resetInstanceSetup` |
+| `instance.ts` | setup from the environment, once per process | `ENV`, `USERS_DIRECTORY`, `STYLES_DIRECTORY`, `InstanceOptions`, `InstanceSetup`, `mainUrl`, `setupToken`, `syncToken`, `configureInstance`, `setUpInstance`, `resetInstanceSetup` |
 | `session.ts` | who calls, and the gate of a page | `currentVisitor`, `pageRequires` |
 | `actions.ts` | the work of the forms | `firstAdminAction`, `createAccountAction`, `setRoleAction`, `setPasswordAction`, `banAction`, `removeAccountAction`, `createApiKeyAction`, `revokeApiKeyAction`, `readNowAction`, `addCommentAction`, `editCommentAction`, `removeCommentAction` |
 | `auth-route.ts` | the routes of Better Auth | `authRoute` |
 | `mcp-route.ts` | the route of MCP | `McpRouteOptions`, `mcpRoute` |
 | `contract.ts` | descriptions for agents, pure | `baseAddress`, `LlmsTxtLink`, `LlmsTxtSection`, `renderLlmsTxt`, `RouteParameter`, `RouteResponse`, `RouteDefinition`, `toOpenApi`, `SECURITY_DESCRIPTION`, `pathParameter`, `ANSWERS`, `searchParameters`, `graphParameters`, `sharedRoutes` |
+| `sync-route.ts` | `POST /sync` | `SyncRun`, `SyncRouteOptions`, `syncRoute` |
 | `contract-route.ts` | `/llms.txt`, `/agents.md`, `/openapi.json` | `ContractOptions`, `llmsTxt`, `contractRoutes` |
 | `styles-route.ts` | the routes of the style variants | `STYLE_BODY_LIMITS`, `styleScriptRoute`, `styleChoiceRoute`, `customStylesRoute`, `customStyleRoute` |
 | `version.ts` | the commit and the time of the build | `BUILD_ENV`, `DIRTY`, `BuildInfo`, `buildInfo` |
@@ -132,6 +133,7 @@ State: 2026-12-06.
 | `search-results.tsx` | the parts of a search page | `Excerpt`, `ResultCount`, `BundleFilter`, `SearchFacets`, `SearchHits`, `Paging` |
 | `sources.tsx` | the list of sources and their state | `SourceList` |
 | `status.tsx` | the rows of `/status` and "Read now" (client) | `StatusRow`, `StatusRows`, `ReadState`, `ReadAction`, `ReadNowButton` |
+| `source-manager.tsx` | the sources of a library for the admin (client) | `SourceState`, `SourceAction`, `SourceView`, `SourceManager` |
 | `style-state.ts` | the variant on the page (client) | `STYLE_API`, `rememberCustom`, `forgetCustom`, `setShellDefaults`, `useStyle`, `showStyle`, `showDraft`, `chooseStyle` |
 | `style-dialog.tsx` | the dialog of choice and editor (client) | `StyleDialog` |
 | `style-choice.tsx` | the choice of the variant (client) | `StyleSample`, `StyleChoice` |
@@ -158,7 +160,7 @@ State: 2026-12-06.
 | `src/components/reading-page.tsx` | a page of the bundle: `ReadingPage`, with a place for the comments |
 | `src/components/comments.tsx` | the comments below a page: `Comments` |
 | `src/components/language-switch.tsx`, `notices.tsx` | `LanguageSwitch`; `NotConfiguredNotice`, `UnreadableNotice` |
-| `src/app/` | `layout`, `page` (start), `read/[...route]`, `search`, `graph`, `tags` with `[tag]`, `about`, `not-found`, `actions` (`setLocale`), `media/[...path]/route`, `api/graph/route`, `api/search/route`, `globals.css`; `account-actions` (the server actions of accounts and comments), `sign-in`, `account`, `users`, `api/auth/[...all]/route`, `mcp/route`; `settings/styles` with `customize`, `style.js/route`, `api/style/route`, `api/styles/route`, `api/styles/[id]/route`; `llms.txt/route`, `agents.md/route`, `openapi.json/route`; `status` |
+| `src/app/` | `layout`, `page` (start), `read/[...route]`, `search`, `graph`, `tags` with `[tag]`, `about`, `not-found`, `actions` (`setLocale`), `media/[...path]/route`, `api/graph/route`, `api/search/route`, `globals.css`; `account-actions` (the server actions of accounts and comments), `sign-in`, `account`, `users`, `api/auth/[...all]/route`, `mcp/route`; `settings/styles` with `customize`, `style.js/route`, `api/style/route`, `api/styles/route`, `api/styles/[id]/route`; `llms.txt/route`, `agents.md/route`, `openapi.json/route`; `status`; `sync/route` |
 | `src/instrumentation.ts` | the first build and the first admin at start |
 | `test/app.test.ts` | Vitest |
 | `e2e/reading.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/styles.spec.ts`, `e2e/bundle/` | Playwright with axe, and the bundle they read |
@@ -168,13 +170,14 @@ State: 2026-12-06.
 
 | File | What |
 | --- | --- |
-| `src/lib/config.ts` | `OKF_LIBRARY`, `OKF_DATA`, `OKF_REFRESH_SECONDS`: `Config`, `REFRESH_SECONDS`, `NotConfigured`, `readConfig`, `dataDirectory` |
+| `src/lib/config.ts` | `OKF_LIBRARY`, `OKF_DATA`, `OKF_REFRESH_SECONDS`: `LIBRARY_FILE`, `Config`, `REFRESH_SECONDS`, `NotConfigured`, `readConfig`, `dataDirectory` |
 | `src/lib/instance.ts` | the accounts in the data directory: `ensureInstance`, `FALLBACK_URL` |
 | `src/lib/library-file.ts` | the library file: `LibraryFile`, `parseLibraryFile` |
 | `src/lib/folders.ts` | folders: `FOLDER_LIMITS`, `Folder`, `checkFolders`, `FolderTree` |
-| `src/lib/library.ts` | the library and its index: `FolderImage`, `ReadRun`, `LibraryState`, `currentLibrary`, `readNow`, `resetLibrary` |
+| `src/lib/library.ts` | the library and its index: `FolderImage`, `ReadRun`, `LibraryState`, `currentLibrary`, `readNow`, `readSoon`, `resetLibrary` |
+| `src/lib/store.ts` | `library.json` in the data directory, its seed and its sources: `SourceRejected`, `seeded`, `readStoredText`, `storedSources`, `GitInput`, `saveGitSource`, `deleteSource` |
 | `src/lib/load.ts` | the state for a page: `Loaded`, `loadLibrary`, `bundleOf` |
-| `src/lib/addresses.ts` | `bundleAddress`, `pageAddress`, `graphAddress`, `tagsAddress`, `tagAddress`, `mediaAddress`, `localGraphAddress`, `folderAddress`, `folderImageAddress`, `FOLDER_PHOTO`, `BUNDLE_PHOTO` |
+| `src/lib/addresses.ts` | `bundleAddress`, `pageAddress`, `graphAddress`, `tagsAddress`, `tagAddress`, `mediaAddress`, `localGraphAddress`, `folderAddress`, `folderImageAddress`, `FOLDER_PHOTO`, `BUNDLE_PHOTO`, `SOURCES_PATH` |
 | `src/lib/images.ts` | `imageType` by the first bytes |
 | `src/lib/shell.ts` | the texts of the shell without a custom variant: `shellDefaults` |
 | `src/lib/contract.ts` | the list of routes and the descriptions for agents: `ROUTES`, `contract` |
@@ -185,10 +188,10 @@ State: 2026-12-06.
 | `src/components/comments.tsx` | the comments below a page: `Comments` |
 | `src/components/bundle-choice.tsx` | `BundleChoice`, the form that picks a bundle for `/graph` and `/tags` |
 | `src/components/language-switch.tsx`, `notices.tsx` | `LanguageSwitch`; `NotConfiguredNotice`, `EmptyNotice` |
-| `src/app/` | `layout`, `page` (start), `folders/[id]`, `bundles/[slug]` with `read/[...route]`, `graph`, `tags` with `[tag]`, `search`, `about`, `not-found`, `actions`, `media/[slug]/[...path]/route`, `folder-image/[id]/route`, `api/graph/route`, `api/search/route`, `globals.css`; `account-actions`, `sign-in`, `account`, `users`, `api/auth/[...all]/route`, `mcp/route`; `settings/styles` with `customize`, `style.js/route`, `api/style/route`, `api/styles/route`, `api/styles/[id]/route`; `llms.txt/route`, `agents.md/route`, `openapi.json/route`; `status` |
+| `src/app/` | `layout`, `page` (start), `folders/[id]`, `bundles/[slug]` with `read/[...route]`, `graph`, `tags` with `[tag]`, `search`, `about`, `not-found`, `actions`, `media/[slug]/[...path]/route`, `folder-image/[id]/route`, `api/graph/route`, `api/search/route`, `globals.css`; `account-actions`, `sign-in`, `account`, `users`, `api/auth/[...all]/route`, `mcp/route`; `settings/styles` with `customize`, `style.js/route`, `api/style/route`, `api/styles/route`, `api/styles/[id]/route`; `llms.txt/route`, `agents.md/route`, `openapi.json/route`; `status`; `sync/route`; `settings/sources` with `actions` |
 | `public/illustrations/` | `folder.webp`, `bundle.webp` |
 | `test/app.test.ts` | Vitest |
-| `e2e/library.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/styles.spec.ts`, `e2e/library/` | Playwright with axe, and the library they read |
+| `e2e/library.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/styles.spec.ts`, `e2e/sources.spec.ts`, `e2e/library/` | Playwright with axe, and the library they read |
 
 ## `examples/`
 
@@ -219,6 +222,7 @@ State: 2026-12-06.
 | `packages/okf-next/test/paths.test.ts` | the addresses of accounts |
 | `packages/okf-next/test/contract.test.ts` | the own address, llms.txt, OpenAPI, the instructions for agents |
 | `packages/okf-next/test/version.test.ts` | the commit and the time of the build |
+| `packages/okf-next/test/sync-route.test.ts` | `POST /sync` |
 | `apps/*/test/contract.test.ts` | the list of routes against the route files, the three descriptions |
 | `packages/okf-react/test/tags.test.tsx` | the tag cloud and the pages of a tag |
 | `packages/okf-react/test/reading.test.tsx` | the components |

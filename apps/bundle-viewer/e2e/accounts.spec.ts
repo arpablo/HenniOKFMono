@@ -167,3 +167,19 @@ test.describe("an agent over MCP", () => {
     await context.close();
   });
 });
+
+test.describe("/sync", () => {
+  test("takes the instance token and refuses everything else", async ({ request }) => {
+    const token = "only-for-the-browser-tests-sync";
+    expect((await request.post("/sync")).status()).toBe(401);
+    expect(
+      (await request.post("/sync", { headers: { authorization: "Bearer wrong" } })).status(),
+    ).toBe(401);
+    expect((await request.post(`/sync?token=${token}`)).status()).toBe(400);
+    const answer = await request.post("/sync", {
+      headers: { authorization: `Bearer ${token}` },
+    });
+    expect(answer.status()).toBe(200);
+    expect(await answer.json()).toMatchObject({ built: true });
+  });
+});

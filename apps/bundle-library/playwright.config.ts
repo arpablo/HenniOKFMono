@@ -26,7 +26,7 @@ export default defineConfig({
     {
       name: "desktop",
       use: { ...devices["Desktop Chrome"] },
-      testIgnore: /(phone|styles)\.spec\.ts/,
+      testIgnore: /(phone|styles|sources)\.spec\.ts/,
       dependencies: ["setup"],
     },
     // Choosing a style variant changes the layout for everyone: after all others.
@@ -34,6 +34,13 @@ export default defineConfig({
       name: "styles",
       use: { ...devices["Desktop Chrome"] },
       testMatch: /styles\.spec\.ts/,
+      dependencies: ["desktop", "phone"],
+    },
+    // A new source is read by every request that follows: after all others.
+    {
+      name: "sources",
+      use: { ...devices["Desktop Chrome"] },
+      testMatch: /sources\.spec\.ts/,
       dependencies: ["desktop", "phone"],
     },
     {
@@ -53,6 +60,7 @@ export default defineConfig({
       OKF_DATA: ".data-e2e",
       // Values only for these tests: the first admin, and the address itself.
       OKF_SETUP_TOKEN: "only-for-the-browser-tests",
+      OKF_SYNC_TOKEN: "only-for-the-browser-tests-sync",
       OKF_URL: `http://localhost:${PORT}`,
       // The tests sign in more often within seconds than a human ever would.
       OKF_SIGN_IN_LIMIT: "100000",

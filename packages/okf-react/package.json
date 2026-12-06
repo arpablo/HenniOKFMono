@@ -42,7 +42,8 @@
     "./tags": "./src/tags.tsx",
     "./tier-badge": "./src/tier-badge.tsx",
     "./time": "./src/time.tsx",
-    "./trust": "./src/trust.tsx"
+    "./trust": "./src/trust.tsx",
+    "./source-manager": "./src/source-manager.tsx"
   },
   "dependencies": {
     "@better-auth/passkey": "1.7.26",

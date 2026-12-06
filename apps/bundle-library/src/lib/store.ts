@@ -1,0 +1,186 @@
+import fs from "node:fs";
+import path from "node:path";
+import {
+  type Source,
+  checkSource,
+  parseSourceList,
+  sourceEntry,
+} from "@okfmono/okf-sources/source";
+import type { Config } from "./config";
+
+/**
+ * The library in the data directory, `library.json`, in the format of the
+ * library file. On the first reading it is seeded from the library file of
+ * `OKF_LIBRARY`: the relative paths of directory and zip sources and of
+ * cover images are made absolute against the directory of that file, so
+ * that they keep pointing at the same place. From then on the application
+ * reads only the copy, and the admin changes it in the settings; a later
+ * change of the seed has no effect.
+ *
+ * The admin creates and changes only Git sources: a directory or a zip file
+ * names a path on the server, which stays with whoever runs it. Every source
+ * may be deleted. Only the list `sources` is written; every other field
+ * stays as it stands. A list with errors is not overwritten, so that
+ * nothing the admin cannot see is lost.
+ */
+
+export class SourceRejected extends Error {
+  constructor(
+    public status: 400 | 404 | 409,
+    reason: string,
+  ) {
+    super(reason);
+  }
+}
+
+const absolute = (base: string, p: unknown) =>
+  typeof p === "string" && p.trim()
+    ? path.resolve(/*turbopackIgnore: true*/ base, p.trim())
+    : p;
+
+/** The seed with its paths made absolute; entries keep every other field, faulty or not. */
+export function seeded(text: string, base: string): string {
+  let data: unknown;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return text;
+  }
+  if (!data || typeof data !== "object" || Array.isArray(data)) return text;
+  const raw = { ...(data as Record<string, unknown>) };
+  const map = (list: unknown, fix: (e: Record<string, unknown>) => Record<string, unknown>) =>
+    Array.isArray(list)
+      ? list.map((e) => (e && typeof e === "object" && !Array.isArray(e) ? fix({ ...e }) : e))
+      : list;
+  raw.sources = map(raw.sources, (e) => {
+    if (e.kind === "directory") e.directory = absolute(base, e.directory);
+    if (e.kind === "zip") e.file = absolute(base, e.file);
+    return e;
+  });
+  raw.folders = map(raw.folders, (e) => {
+    if (e.image !== undefined && e.image !== null) e.image = absolute(base, e.image);
+    return e;
+  });
+  return `${JSON.stringify(raw, null, 2)}\n`;
+}
+
+/** Writes a file whole: into a new file first, then moved into place. */
+function writeWhole(file: string, text: string): void {
+  fs.mkdirSync(/*turbopackIgnore: true*/ path.dirname(file), { recursive: true });
+  const next = `${file}.${process.pid}.new`;
+  fs.writeFileSync(/*turbopackIgnore: true*/ next, text, { mode: 0o600 });
+  fs.renameSync(/*turbopackIgnore: true*/ next, file);
+}
+
+/**
+ * The text of the library in the data directory; seeds it first when it is
+ * missing. Throws the error of the file system when neither can be read.
+ */
+export function readStoredText(config: Config): string {
+  try {
+    return fs.readFileSync(/*turbopackIgnore: true*/ config.file, "utf8");
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT" || !config.seed) throw error;
+  }
+  const text = seeded(
+    fs.readFileSync(/*turbopackIgnore: true*/ config.seed, "utf8"),
+    path.dirname(config.seed),
+  );
+  writeWhole(config.file, text);
+  return text;
+}
+
+type Stored = { raw: Record<string, unknown>; sources: Source[]; errors: string[] };
+
+/**
+ * The library as it stands, with its sources and what is wrong with the
+ * file or with them; faults of the folders do not count here.
+ */
+export function storedSources(config: Config): Stored {
+  let text: string;
+  try {
+    text = readStoredText(config);
+  } catch (error) {
+    return {
+      raw: {},
+      sources: [],
+      errors: [
+        `The library cannot be read: ${(error as NodeJS.ErrnoException).code ?? "error"}.`,
+      ],
+    };
+  }
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    return { raw: {}, sources: [], errors: ["library.json is not JSON."] };
+  }
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return { raw: {}, sources: [], errors: ["library.json is a JSON object."] };
+  }
+  const list = parseSourceList(
+    JSON.stringify({ sources: (raw as Record<string, unknown>).sources ?? null }),
+  );
+  return { raw: raw as Record<string, unknown>, sources: list.sources, errors: list.errors };
+}
+
+/** The sources as the settings may change them: only when they are without errors. */
+function forChange(config: Config): Stored {
+  const stored = storedSources(config);
+  if (stored.errors.length > 0) {
+    throw new SourceRejected(
+      409,
+      `library.json is faulty and is not overwritten: ${stored.errors[0]}`,
+    );
+  }
+  return stored;
+}
+
+/** Writes the sources; every other field of the library stays as it stands. */
+function write(config: Config, stored: Stored, sources: Source[]): void {
+  writeWhole(
+    config.file,
+    `${JSON.stringify({ ...stored.raw, sources: sources.map(sourceEntry) }, null, 2)}\n`,
+  );
+}
+
+/** What the admin gives for a Git source; the id names it. */
+export type GitInput = {
+  url: string;
+  ref?: string;
+  path?: string;
+  layout: string;
+  tokenVariable?: string;
+};
+
+/** Creates or replaces a Git source. A source of another kind with the same id is not replaced. */
+export function saveGitSource(config: Config, id: string, input: GitInput): Source {
+  const checked = checkSource({ id, kind: "git", ...input });
+  if (!checked.ok) throw new SourceRejected(400, checked.reason);
+  const stored = forChange(config);
+  const sources = [...stored.sources];
+  const at = sources.findIndex((s) => s.id === checked.source.id);
+  if (at !== -1 && sources[at].kind !== "git") {
+    throw new SourceRejected(409, `The id ${id} names a source of another kind.`);
+  }
+  if (at === -1) sources.push(checked.source);
+  else sources[at] = checked.source;
+  // The same checks as when reading, the limit of the list among them.
+  const again = parseSourceList(JSON.stringify({ sources: sources.map(sourceEntry) }));
+  if (again.errors.length > 0) throw new SourceRejected(409, again.errors[0]);
+  write(config, stored, sources);
+  return checked.source;
+}
+
+/** Deletes a source of any kind; its bundles leave with the next reading. */
+export function deleteSource(config: Config, id: string): void {
+  const stored = forChange(config);
+  if (!stored.sources.some((s) => s.id === id)) {
+    throw new SourceRejected(404, "There is no such source.");
+  }
+  write(
+    config,
+    stored,
+    stored.sources.filter((s) => s.id !== id),
+  );
+}

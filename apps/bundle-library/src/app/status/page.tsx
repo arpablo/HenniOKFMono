@@ -11,6 +11,7 @@ import { Instant } from "@okfmono/okf-react/time";
 import { tokenFromEnvironment } from "@okfmono/okf-sources/source";
 import { NotConfiguredNotice } from "../../components/notices";
 import { getTexts } from "../../i18n/server";
+import { SOURCES_PATH } from "../../lib/addresses";
 import { dataDirectory } from "../../lib/config";
 import { FALLBACK_URL, ensureInstance } from "../../lib/instance";
 import { loadLibrary } from "../../lib/load";
@@ -72,7 +73,8 @@ export default async function StatusPage() {
     },
   );
   const configuration: StatusRow[] = [
-    { name: t.aboutPage.file, value: library.config.file, hint: "OKF_LIBRARY" },
+    { name: t.aboutPage.file, value: library.config.file },
+    { name: S.seed, value: library.config.seed ?? S.notSet, hint: "OKF_LIBRARY" },
     ...(await instanceRows({ dataDirectory: dataDirectory(), fallbackUrl: FALLBACK_URL, t })),
   ];
   const titles = new Map(library.bundles.map((b) => [b.slug, b.title]));
@@ -91,6 +93,11 @@ export default async function StatusPage() {
       )}
       <ReadNowButton action={readSourcesNow} t={t} />
       <h2 className="mt-10 text-xl font-medium">{S.sources}</h2>
+      <p className="mt-2">
+        <a href={SOURCES_PATH} className="okf-link">
+          {t.sourceSettings.settings}
+        </a>
+      </p>
       <div className="mt-4">
         <SourceList
           results={library.results}

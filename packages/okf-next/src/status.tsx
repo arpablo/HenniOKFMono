@@ -7,7 +7,7 @@ import type { StatusRow } from "@okfmono/okf-react/status";
 import { Instant } from "@okfmono/okf-react/time";
 import { shippedStyle } from "@okfmono/okf-styles/style";
 import { appliedStyle } from "@okfmono/okf-styles/store";
-import { ENV, USERS_DIRECTORY, mainUrl, setupToken } from "./instance";
+import { ENV, USERS_DIRECTORY, mainUrl, setupToken, syncToken } from "./instance";
 import { BUILD_ENV, buildInfo } from "./version";
 
 /**
@@ -44,6 +44,7 @@ export async function instanceRows({
       hint: `${USERS_DIRECTORY}/`,
     },
     { name: S.setupToken, value: setupToken(env) ? S.set : S.notSet, hint: ENV.setupToken },
+    { name: S.syncToken, value: syncToken(env) ? S.set : S.notSet, hint: ENV.syncToken },
     {
       name: S.mainUrl,
       value: mainUrl(fallbackUrl, env).origin,

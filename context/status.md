@@ -187,6 +187,16 @@ Update after every step.
 - **Both applications:** `/status` for the admin with "Read now", the
   last read in the state, `OKF_COMMIT` and `OKF_BUILT_AT`.
 
+## 2026-12-07: the sources of the library in the data directory
+
+- **The bundle library** keeps `library.json` in `OKF_DATA`, seeded once
+  from the library file of `OKF_LIBRARY` (`src/lib/store.ts`), and has
+  `/settings/sources` for the admin (determinations CK to CO).
+- **Both applications:** `POST /sync` with `OKF_SYNC_TOKEN` or the session
+  of the admin; **`@okfmono/okf-next`:** `sync-route`;
+  **`@okfmono/okf-react`:** `source-manager` and `adminLinks` of the menu;
+  **`@okfmono/okf-accounts`:** the permission `sources`.
+
 ## Open
 
 - The bundle viewer and the bundle library are tested with small bundles

@@ -183,8 +183,9 @@ export function toOpenApi(input: {
 
 /** How a client signs in, as the OpenAPI document says it. */
 export const SECURITY_DESCRIPTION =
-  "The API key of an account with the role agent (okfa_…), for /mcp only. The other routes " +
-  "that are not open take the session cookie of a signed-in account, which the pages set.";
+  "The API key of an account with the role agent (okfa_…), for /mcp only; the instance token " +
+  "OKF_SYNC_TOKEN, for /sync only. The other routes that are not open take the session " +
+  "cookie of a signed-in account, which the pages set.";
 
 const query = (name: string, schema: z.ZodType, description?: string): RouteParameter => ({
   name,
@@ -288,6 +289,21 @@ export function sharedRoutes(styleInput: z.ZodType): RouteDefinition[] {
       summary: "This document",
       secured: false,
       responses: { "200": { description: "OpenAPI 3.1." } },
+    },
+    {
+      method: "post",
+      path: "/sync",
+      operationId: "sync",
+      summary: "Read the sources anew",
+      description:
+        "Reads every source again and builds the index anew, as Read now on the status page; it changes no bundle. For a script with the instance token OKF_SYNC_TOKEN as bearer token, or for a signed-in admin from the own address. A token in the address is refused.",
+      responses: {
+        "200": { description: "readAt, durationMs and built." },
+        "400": { description: "A token stands in the address." },
+        "401": { description: "Neither the instance token nor a session." },
+        "403": { description: "Another address, or an account without the permission." },
+        "500": { description: "Reading failed; the status page names the reason." },
+      },
     },
     ...(["get", "post", "delete"] as const).map((method): RouteDefinition => ({
       method,

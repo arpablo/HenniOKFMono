@@ -14,8 +14,9 @@ Tailwind CSS 4), `@okfmono/okf-styles` (the style variants and fonts), and `@okf
 `@okfmono/okf-mcp` and `@okfmono/okf-next` (the roles user, admin and
 agent, comments, the MCP endpoint, and their pages in Next.js) carry `apps/bundle-viewer`, a Next.js web application that
 shows exactly one OKF bundle whose path is configured in `OKF_BUNDLE`, and
-`apps/bundle-library`, which shows several bundles from the sources of a
-library file (`OKF_LIBRARY`), sorted into folders. Both have a tag
+`apps/bundle-library`, which shows several bundles from the sources of its
+library in the data directory, seeded from a library file (`OKF_LIBRARY`)
+and changed by the admin, sorted into folders. Both have a tag
 cloud, the graph view, sign-in, comments, `/users`, `/mcp` and the style
 variants an admin chooses at `/settings/styles`; `examples/`
 holds five example bundles.
@@ -48,7 +49,7 @@ compiles them along with its own code.
 | `packages/okf-comments/` | the comments on the pages of a bundle |
 | `packages/okf-mcp/` | the MCP server over the index, with skills, for agents with an API key |
 | `packages/okf-next/` | accounts, comments, style variants and MCP in Next.js: the environment, server actions, the pages as server components, the routes of the accounts, of the style variants and of MCP |
-| `apps/bundle-library/` | the web application that shows several bundles from the sources and folders of a library file (`OKF_LIBRARY`), with the photos of folder and bundle in `public/illustrations/` |
+| `apps/bundle-library/` | the web application that shows several bundles from the sources and folders of its library in the data directory, seeded from a library file (`OKF_LIBRARY`), with the photos of folder and bundle in `public/illustrations/` |
 | `apps/bundle-viewer/` | the web application that shows one configured bundle (`OKF_BUNDLE`, `OKF_DATA`), with Vitest in `test/` and Playwright in `e2e/` |
 | `examples/` | five example bundles (four of the OKF project, `fina-s1`) without keys `x-`, their licences and origins, and `library.json` for the library |
 | `tests/` | tests across packages, the test of `examples/` and of `knowledge/` |

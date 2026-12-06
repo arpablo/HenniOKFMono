@@ -1,0 +1,87 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("@okfmono/okf-accounts/users", () => ({ identify: vi.fn(async () => null) }));
+
+const { identify } = await import("@okfmono/okf-accounts/users");
+const { syncRoute } = await import("../src/sync-route");
+
+/**
+ * `POST /sync`: the instance token as bearer token, a session of the admin
+ * from the own address, and every refusal.
+ */
+
+const env = { ...process.env };
+afterEach(() => {
+  process.env = { ...env };
+  vi.mocked(identify).mockReset();
+  vi.mocked(identify).mockResolvedValue(null);
+});
+
+const run = { at: "2026-12-07T10:00:00.000Z", durationMs: 12, built: true, failure: null };
+
+function post(headers: Record<string, string> = {}, address = "http://localhost/sync") {
+  return new Request(address, { method: "POST", headers: { host: "localhost", ...headers } });
+}
+
+describe("POST /sync", () => {
+  it("reads anew with the instance token", async () => {
+    process.env.OKF_SYNC_TOKEN = "a-long-instance-token";
+    const read = vi.fn(async () => ({ run }));
+    const answer = await syncRoute({ read }).POST(
+      post({ authorization: "Bearer a-long-instance-token" }),
+    );
+    expect(answer.status).toBe(200);
+    expect(await answer.json()).toEqual({ readAt: run.at, durationMs: 12, built: true });
+    expect(read).toHaveBeenCalledOnce();
+  });
+
+  it("refuses a token in the address, a wrong token and no token", async () => {
+    process.env.OKF_SYNC_TOKEN = "a-long-instance-token";
+    const read = vi.fn(async () => ({ run }));
+    const route = syncRoute({ read });
+    expect(
+      (await route.POST(post({}, "http://localhost/sync?token=a-long-instance-token"))).status,
+    ).toBe(400);
+    expect((await route.POST(post({ authorization: "Bearer wrong" }))).status).toBe(401);
+    delete process.env.OKF_SYNC_TOKEN;
+    const none = await route.POST(post({ authorization: "Bearer a-long-instance-token" }));
+    expect(none.status).toBe(401);
+    expect((await none.json()).error).toMatch(/OKF_SYNC_TOKEN is not set/);
+    expect(read).not.toHaveBeenCalled();
+  });
+
+  it("takes the session of the admin from the own address only", async () => {
+    const read = vi.fn(async () => ({ run }));
+    const route = syncRoute({ read });
+    const as = (role: string) =>
+      vi.mocked(identify).mockResolvedValue({
+        id: "1",
+        name: "A",
+        username: "a",
+        role: role as "admin",
+        via: "session",
+      });
+    as("user");
+    expect((await route.POST(post({ origin: "http://localhost" }))).status).toBe(403);
+    as("admin");
+    expect((await route.POST(post({ origin: "https://elsewhere.example" }))).status).toBe(403);
+    expect((await route.POST(post({ origin: "http://localhost" }))).status).toBe(200);
+    expect(read).toHaveBeenCalledOnce();
+  });
+
+  it("answers 500 when reading failed", async () => {
+    process.env.OKF_SYNC_TOKEN = "a-long-instance-token";
+    const auth = { authorization: "Bearer a-long-instance-token" };
+    const failed = { ...run, failure: { at: run.at, error: "ENOENT /srv/x" } };
+    const answer = await syncRoute({ read: async () => ({ run: failed }) }).POST(post(auth));
+    expect(answer.status).toBe(500);
+    expect(JSON.stringify(await answer.json())).not.toContain("/srv/x");
+    const thrown = syncRoute({
+      read: async () => {
+        throw new Error("boom");
+      },
+    });
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    expect((await thrown.POST(post(auth))).status).toBe(500);
+  });
+});

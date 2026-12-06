@@ -53,6 +53,7 @@ export default defineConfig({
       OKF_DATA: ".data-e2e",
       // Values only for these tests: the first admin, and the address itself.
       OKF_SETUP_TOKEN: "only-for-the-browser-tests",
+      OKF_SYNC_TOKEN: "only-for-the-browser-tests-sync",
       OKF_URL: `http://localhost:${PORT}`,
       // The tests sign in more often within seconds than a human ever would.
       OKF_SIGN_IN_LIMIT: "100000",

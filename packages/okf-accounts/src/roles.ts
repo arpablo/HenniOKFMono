@@ -35,14 +35,16 @@ export type Permission =
   /** Choose the style variant for everyone and keep custom variants. */
   | "styles"
   /** See the state of the instance and read the bundles again now. */
-  | "status";
+  | "status"
+  /** Change the sources of a library. */
+  | "sources";
 
 /** What a guest may do, without signing in. */
 const GUEST: readonly Permission[] = ["read"];
 
 const PERMISSIONS: Record<Role, readonly Permission[]> = {
   user: [...GUEST, "account", "comment"],
-  admin: [...GUEST, "account", "comment", "moderate", "users", "styles", "status"],
+  admin: [...GUEST, "account", "comment", "moderate", "users", "styles", "status", "sources"],
   /** The agent reads over MCP. */
   agent: [...GUEST, "account", "mcp"],
 };

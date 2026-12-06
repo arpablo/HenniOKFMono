@@ -126,10 +126,13 @@ export async function UsersPage({
 /** The menu of the account in the header of every page. */
 export async function HeaderAccountMenu({
   here,
+  adminLinks,
   t,
 }: {
   /** The address to return to after signing in; omitted, the start page. */
   here?: string;
+  /** Further pages of the admin that the application brings. */
+  adminLinks?: ReadonlyArray<{ href: string; label: string }>;
   t: Labels;
 }) {
   const who = await currentVisitor();
@@ -141,6 +144,7 @@ export async function HeaderAccountMenu({
       usersHref={ACCOUNT_PATHS.users}
       stylesHref={STYLE_PATHS.choice}
       statusHref={STATUS_PATH}
+      adminLinks={adminLinks}
       t={t}
     />
   );

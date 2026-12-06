@@ -22,6 +22,8 @@ import { configureStyles } from "@okfmono/okf-styles/store";
  * - `OKF_STYLE`: the style variant that applies while the admin has chosen
  *   none. The custom variants and the choice live in `styles/` of the data
  *   directory.
+ * - `OKF_SYNC_TOKEN`: the instance token with which a script reads the
+ *   sources anew at `POST /sync`, as bearer token.
  */
 
 export const ENV = {
@@ -30,6 +32,7 @@ export const ENV = {
   signInLimit: "OKF_SIGN_IN_LIMIT",
   setupToken: "OKF_SETUP_TOKEN",
   style: "OKF_STYLE",
+  syncToken: "OKF_SYNC_TOKEN",
 } as const;
 
 /** The directory of the accounts in the data directory. */
@@ -72,6 +75,11 @@ export function mainUrl(fallbackUrl: string, env: Env = process.env): URL {
 /** The setup token, or null while it is not set. */
 export function setupToken(env: Env = process.env): string | null {
   return value(env, ENV.setupToken);
+}
+
+/** The instance token of `POST /sync` for scripts, or null: then only a signed-in admin reads anew. */
+export function syncToken(env: Env = process.env): string | null {
+  return value(env, ENV.syncToken);
 }
 
 export function configureInstance(options: InstanceOptions): void {

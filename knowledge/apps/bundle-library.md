@@ -1,16 +1,17 @@
 ---
 type: Application
 title: Bundle library
-description: The web application @okfmono/bundle-library, which shows several OKF bundles from the sources named in a library file, sorted into folders - the library file, routes, folders and their images, how it keeps the index current, and its tests.
+description: The web application @okfmono/bundle-library, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T16:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T18:00:00Z" }
 ---
 
 # What it is for
 
 `apps/bundle-library` (`@okfmono/bundle-library`) is a Next.js application
 that shows **several** OKF bundles. Which bundles it shows is configured
-in a library file: a list of sources (directories, zip files, Git
+in its library, `library.json` in the data directory, seeded from a
+library file on the first start: a list of sources (directories, zip files, Git
 repositories, each with one bundle or several) and, optionally, folders
 that sort the bundles. Readers see a start page with folders and bundles as
 tiles, every page of every bundle with trust and lifecycle, a search over
@@ -29,13 +30,14 @@ The variables of the environment, read by `src/lib/config.ts` and `@okfmono/okf-
 
 | Variable | Meaning |
 | --- | --- |
-| `OKF_LIBRARY` | the path of the library file; relative paths count from the working directory of the server. Required. |
-| `OKF_DATA` | the directory of the index (`index.sqlite`) and of fetched and unpacked sources (`storage/`) and of the accounts (`users/`) and the style variants (`styles/`); `.data` by default. It belongs to the application alone. |
-| `OKF_REFRESH_SECONDS` | how often a request looks whether the library file or a source changed; 60 by default, at least 5 |
+| `OKF_LIBRARY` | the path of the library file that seeds `library.json` in the data directory on the first start; relative paths count from the working directory of the server. Required while that copy does not exist; afterwards a change of the file has no effect. |
+| `OKF_DATA` | the directory of the library (`library.json`), of the index (`index.sqlite`) and of fetched and unpacked sources (`storage/`) and of the accounts (`users/`) and the style variants (`styles/`); `.data` by default. It belongs to the application alone. |
+| `OKF_REFRESH_SECONDS` | how often a request looks whether the library or a source changed; 60 by default, at least 5 |
 | `OKF_SETUP_TOKEN` | the token that creates the first admin on the page to sign in while there is no account; afterwards it may be removed |
 | `OKF_URL` | the main address, such as `https://<subdomain>.<domain>`; passkeys are bound to its host. Without it the address of the development server applies |
 | `OKF_AUTH_SECRET` | the session secret, at least 32 characters; without it one is generated in `users/secret` |
 | `OKF_SIGN_IN_LIMIT` | sign-in attempts per minute and address; 30 by default |
+| `OKF_SYNC_TOKEN` | the instance token with which a script reads the sources anew at `POST /sync`, as bearer token; without it only a signed-in admin can |
 | `OKF_COMMIT`, `OKF_BUILT_AT` | the commit and the time of the build, shown on `/status`; set by whoever builds the application |
 | `OKF_STYLE` | the style variant that applies while the admin has chosen none: `okf`, `standard`, `elegant` or the identifier of a custom one; `okf` by default |
 
@@ -49,8 +51,8 @@ OKF_LIBRARY=<path-to-library.json> npm run dev --workspace=apps/bundle-library
 # http://localhost:3382
 ```
 
-Without `OKF_LIBRARY` every page says that no library is configured and
-names the variable.
+Without `OKF_LIBRARY` and without `library.json` in the data directory
+every page says that no library is configured and names the variable.
 
 # The library file
 
@@ -85,6 +87,15 @@ A JSON object, read by `src/lib/library-file.ts`:
   file) and `bundles` (slugs). At most three levels and 200 folders; names
   are unique among siblings, regardless of case.
 
+**The copy in the data directory.** On the first reading, when
+`library.json` is missing in `OKF_DATA`, `src/lib/store.ts` copies the
+library file there and makes the relative paths of `directory`, `file`
+and `image` absolute against the folder of the library file, so that they
+keep pointing at the same place; faulty entries are copied as they are.
+From then on the application reads only the copy; relative paths in it
+count from the data directory. The admin changes the sources of the copy
+on `/settings/sources`.
+
 Whatever is faulty is left out, with everything below a folder that is
 left out, and named on the page about the library; the rest is read. A
 folder that names a slug not in the library keeps it, and the page about
@@ -112,11 +123,28 @@ alternative text:
 | a bundle with a cover, the first image of its root `index.md` | the cover, through `/media/` |
 | a bundle without one | `public/illustrations/bundle.webp`, a photo of a stack of white pages tied with steel bands, on walnut |
 
+# The sources in the settings
+
+`/settings/sources`, for the admin (permission `sources`), lists the
+sources of `library.json` with `SourceManager` of
+[@okfmono/okf-react](../packages/okf-react.md). The admin creates, changes
+and deletes Git sources: identifier, address, branch or tag, path in the
+repository, layout and the name of the token variable, never a token; the
+page says whether the variable is set. A directory or a zip file names a
+path on the server; it is set by whoever runs the application and can only
+be deleted here. The server actions in `src/app/settings/sources/actions.ts`
+check the permission themselves and write through `saveGitSource()` and
+`deleteSource()` of `src/lib/store.ts`, with the checks of reading: they
+replace only the list `sources` and keep every other field of the file as
+it stands, faulty folders included. While the list of sources has an
+error, nothing is written and the page names the error. After a change the
+next request reads the library again.
+
 # Keeping the index current
 
 `src/lib/library.ts` holds the library on `globalThis`. On the first
 request, and then at most every `OKF_REFRESH_SECONDS`, a request reads the
-library file and every source again with `loadSources()`. When the list of
+library and every source again with `loadSources()`. When the list of
 sources or the version of one of them changed, or the index file is
 missing, the index is built into a new file and moved into place; a change
 of the folders or the title alone needs no new index. Requests that arrive
@@ -127,7 +155,8 @@ fails otherwise, the last state stays and the error goes to the log.
 
 "Read now" on `/status` waits for a read that is running, then reads
 the sources again and builds the index anew even when no version
-changed. The state keeps the last read: when, how long, whether the
+changed; so does `POST /sync`, for a script with `OKF_SYNC_TOKEN` or a
+signed-in admin. The state keeps the last read: when, how long, whether the
 index was built, and the last failure with its time.
 
 # Routes
@@ -150,7 +179,9 @@ index was built, and the last failure with its time.
 | `/sign-in?next=…` | signing in with username and password or a passkey; `next` is a path of the application to return to. While there is no account, the form for the first admin with the setup token |
 | `/account` | the own account: password, passkeys, signing out; for every signed-in role |
 | `/users` | the user management: create accounts, set role and password, ban, delete, and the API keys of agents (shown once); for an admin, the start page for others |
-| `/status` | the state of the instance for an admin: the last read with its duration and result, the button "Read now", the sources, the findings, the configuration (`OKF_LIBRARY`, the data directory, the accounts, whether the setup token is set, the main address, where the secret comes from, the sign-in limit, the style variant) and the version with `OKF_COMMIT` and `OKF_BUILT_AT` |
+| `/status` | the state of the instance for an admin: the last read with its duration and result, the button "Read now", the sources, the findings, the configuration (`library.json`, the library file of `OKF_LIBRARY` it was seeded from, the data directory, the accounts, whether the setup token and the instance token are set, the main address, where the secret comes from, the sign-in limit, the style variant) and the version with `OKF_COMMIT` and `OKF_BUILT_AT` |
+| `/settings/sources` | the sources of the library: Git sources to create, change and delete, a directory or zip file to delete; for an admin, the start page for others |
+| `/sync` | POST: reads the sources anew and builds the index anew; with `OKF_SYNC_TOKEN` as bearer token or the session of an admin from the own address; 400 for a token in the address, 401 without either, 403 for another address or role, 500 when reading fails |
 | `/settings/styles` | the choice of the style variant for everyone, with the way to the editor; for an admin, the start page for others |
 | `/settings/styles/customize` | the editor of a custom style variant; for an admin |
 | `/style.js` | the script that sets the style variant that applies on the page before it is painted |
@@ -248,3 +279,11 @@ apps/bundle-library/
   through the menu with axe on the choice and on a reading page, and who
   saves a variant with a name in the header in the editor, sees it on a
   reading page and deletes it again.
+  `e2e/sources.spec.ts` runs in the project "sources" after all others,
+  because a new source is read by every request that follows: a guest
+  and a user who do not reach `/settings/sources`, the admin who reaches
+  it through the menu, sees the two directory sources, is refused a token
+  variable without `OKF_SOURCE_`, creates a Git source and deletes it
+  again, with axe; and `/sync` with the instance token, without it, with a
+  wrong one, with a token in the address, and with the session of the
+  admin.

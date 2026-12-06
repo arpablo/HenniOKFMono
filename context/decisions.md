@@ -422,4 +422,28 @@ AT to BG were withdrawn by decision 17.
   commit and the time of the build from `OKF_COMMIT` and `OKF_BUILT_AT`,
   which whoever builds sets; without them "not known".
 
-The next determination gets the letter CK.
+- **CK. The library lies in the data directory** as one file,
+  `library.json`, in the format of the library file, instead of separate
+  files for sources and folders: the library file of `OKF_LIBRARY` seeds
+  it on the first reading, with its relative paths made absolute against
+  its folder, and is not read again while the copy exists. `OKF_LIBRARY`
+  is required only while the copy does not exist.
+- **CL. The admin creates and changes only Git sources** on
+  `/settings/sources`; a directory or a zip file names a path on the
+  server and can only be deleted there. A change writes only the list
+  `sources` and keeps every other field as it stands; while that list has
+  an error, nothing is written. The next request reads the library again
+  (the earlier application waited for the next sync).
+- **CM. A new permission `sources`**, for the admin, guards the page and
+  its actions; the menu of the account shows the page through a new
+  property `adminLinks`.
+- **CN. `POST /sync`** is ported into both applications, through
+  `syncRoute()` of `@okfmono/okf-next`, with the instance token
+  `OKF_SYNC_TOKEN`; a session needs the permission `status` (the earlier
+  application had a permission `sync` of its own) and the own address. It
+  reads as "Read now" does, waiting for a reading that runs instead of
+  answering 409, and answers 500 without the reason of a failure.
+- **CO. The status page** names the instance token as set or not set, and
+  in the library the seed beside `library.json`.
+
+The next determination gets the letter CP.

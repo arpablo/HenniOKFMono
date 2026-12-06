@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-accounts"
 description: Accounts with the roles user, admin and agent on Better Auth - username and password, passkeys, sessions, the API keys of agents - the first admin, the rule for the last admin and who sends a request, in one SQLite file in a directory the application names.
 tags: [package, accounts, roles, security, sqlite, better-auth]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T16:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T18:00:00Z" }
 ---
 
 # What it is for
@@ -22,7 +22,7 @@ whole. It imports no other package of the workspace.
 
 | Module | What | Main exports |
 | --- | --- | --- |
-| `roles` | the three roles, the eight permissions and which role has which; who is signed in; the limits of an account. Pure, also for the browser | `ROLES`, `Role`, `DEFAULT_ROLE`, `isRole()`, `Permission`, `can()`, `SignedIn`, `API_KEY_PREFIX`, `API_KEY_ROLE`, `USERNAME`, `LIMITS`, `emailFor()` |
+| `roles` | the three roles, the nine permissions and which role has which; who is signed in; the limits of an account. Pure, also for the browser | `ROLES`, `Role`, `DEFAULT_ROLE`, `isRole()`, `Permission`, `can()`, `SignedIn`, `API_KEY_PREFIX`, `API_KEY_ROLE`, `USERNAME`, `LIMITS`, `emailFor()` |
 | `http` | a secret compared in constant time, the token of `Authorization: Bearer` | `secretEquals()`, `bearerToken()` |
 | `users` | the configuration, Better Auth with its tables, the first admin, accounts, the last admin, API keys, who sends a request | `configureAccounts()`, `AccountsConfig`, `clearAccountsConfig()`, `auth()`, `accountsDb()`, `setUpUsers()`, `closeUsers()`, `identify()`, `countAccounts()`, `createAccount()`, `createFirstAdmin()`, `listAccounts()`, `Account`, `protectLastAdmin()`, `createApiKey()`, `deleteApiKey()`, `AccountRejected`, `REJECTION_CODES`, `passkeyHost()`, `mainOrigin()` |
 
@@ -48,6 +48,7 @@ the name of the application. Configuration and open database live on
   | `users` (user management) | | | yes | |
   | `styles` (choose and edit the style variants) | | | yes | |
   | `status` (the state of the instance, read again now) | | | yes | |
+  | `sources` (change the sources of a library) | | | yes | |
   | `mcp` | | | | yes |
 
 - **No self-registration.** Sign-up of the library is off; accounts are

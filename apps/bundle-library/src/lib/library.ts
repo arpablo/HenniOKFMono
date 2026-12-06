@@ -17,11 +17,13 @@ import { bundleAddress, mediaAddress, pageAddress } from "./addresses";
 import { type Config, readConfig } from "./config";
 import type { Folder } from "./folders";
 import { parseLibraryFile } from "./library-file";
+import { readStoredText } from "./store";
 
 /**
  * The library: the bundles of the configured sources, their index, and the
  * folders. On the first request, and then at most every
- * `config.refreshMs`, a request reads the library file and the sources
+ * `config.refreshMs`, a request reads `library.json` of the data directory
+ * (seeded from the library file, `store.ts`) and the sources
  * again through `@okfmono/okf-sources`. When the list of sources or the
  * version of one of them changed, the index is built anew into a new file
  * and moved into place; a change of the folders or the title needs no new
@@ -125,7 +127,7 @@ async function refresh(memory: Memory): Promise<LibraryState> {
   const { index, storage, base } = paths(config);
   let text: string;
   try {
-    text = fs.readFileSync(/*turbopackIgnore: true*/ config.file, "utf8");
+    text = readStoredText(config);
   } catch (error) {
     const reason = `The library file cannot be read: ${(error as NodeJS.ErrnoException).code ?? "error"}.`;
     if (memory.state) {
@@ -263,6 +265,12 @@ export async function readNow(): Promise<LibraryState> {
   m.force = true;
   m.checkedAt = 0;
   return currentLibrary();
+}
+
+/** Lets the next request read the library again, after the admin changed it. */
+export function readSoon(): void {
+  const m = slot[SLOT];
+  if (m) m.checkedAt = 0;
 }
 
 /** Forgets the state; for tests. */

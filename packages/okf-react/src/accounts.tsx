@@ -279,6 +279,7 @@ export function AccountMenu({
   usersHref,
   stylesHref,
   statusHref,
+  adminLinks = [],
   t,
 }: {
   who: Pick<SignedIn, "name" | "role"> | null;
@@ -289,6 +290,8 @@ export function AccountMenu({
   stylesHref?: string;
   /** The status page of the instance, for the admin; omitted, no entry. */
   statusHref?: string;
+  /** Further pages of the admin that the application brings, such as its settings. */
+  adminLinks?: ReadonlyArray<{ href: string; label: string }>;
 } & T) {
   const A = t.accounts;
   if (!who) {
@@ -325,6 +328,12 @@ export function AccountMenu({
             {A.status}
           </a>
         )}
+        {who.role === "admin" &&
+          adminLinks.map((l) => (
+            <a key={l.href} href={l.href} className="okf-account-menu__link">
+              {l.label}
+            </a>
+          ))}
         <SignOutButton className="okf-account-menu__link" t={t} />
       </div>
     </details>
