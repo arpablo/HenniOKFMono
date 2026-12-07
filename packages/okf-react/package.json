@@ -8,6 +8,7 @@
   "exports": {
     "./accounts": "./src/accounts.tsx",
     "./auth-client": "./src/auth-client.ts",
+    "./comment-list": "./src/comment-list.tsx",
     "./comment-mode": "./src/comment-mode.tsx",
     "./comment-mode-state": "./src/comment-mode-state.ts",
     "./contract-card": "./src/contract-card.tsx",

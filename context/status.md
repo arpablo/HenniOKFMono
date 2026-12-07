@@ -281,6 +281,8 @@ Update after every step.
   and `PageCommentMode` in `@okfmono/okf-next`, `/api/comments` in the
   bundle viewer. `CommentsPanel`, `PageComments` and the comment actions
   are gone.
+- **The list of all comments** (decision 30, determination DZ):
+  `/comments` with `CommentsPage`, `CommentList` and `COMMENT_PARAM`.
 
 ## Open
 
@@ -296,7 +298,8 @@ Update after every step.
   through another provider, no reset of a forgotten password; the
   transport HTTP+SSE of MCP is not served; MCP is tested with the clients of the SDK, not with Claude
   Code or another agent; agents see every bundle of the index.
-- A page that lists all comments; a view of the ratings of all accounts;
+- A view of the ratings of all accounts; a filter by bundle or author and
+  paging in the list of all comments;
   removing a rating whose page left the index; the comment mode on a
   phone in the browser tests; comments in the MCP tools.
 - Style variants: the editor is tested in the browser only on a desktop;

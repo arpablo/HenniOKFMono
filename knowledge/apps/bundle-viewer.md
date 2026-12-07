@@ -3,7 +3,7 @@ type: Application
 title: Bundle viewer
 description: The web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T12:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T14:00:00Z" }
 ---
 
 # What it is for
@@ -235,6 +235,7 @@ index was built, and the last failure with its time.
 | `/sign-in?next=…` | signing in with username and password or a passkey; `next` is a path of the application to return to. While there is no account, the form for the first admin with the setup token |
 | `/account` | the own account: password, passkeys, signing out; for every signed-in role |
 | `/users` | the user management: create accounts, set role and password, ban, delete, and the API keys of agents (shown once); for an admin, the start page for others |
+| `/comments?state=open\|archived\|all` | every comment an account may see, the latest change first: a user his own, the admin every one, who archives and reopens here; open ones by default; each with its page, bundle and place, and "Open at its place", which opens the page in the comment mode with the dialog of the place; a guest is sent to sign in |
 | `/favorites` | the own favorites across the bundles, each with its bundle: the pages a user or the admin rated, from the stars of a slider on (four by default, `min` in the address); a page no longer there is named without a link; a guest is sent to sign in |
 | `/status` | the state of the instance for an admin: the last read with its duration and result, the button "Read now", the sources, the findings, the configuration (`library.json`, the library file of `OKF_LIBRARY` it was seeded from, the data directory, the accounts, whether the setup token and the instance token are set, the main address, where the secret comes from, the sign-in limit, the style variant) and the version with `OKF_COMMIT` and `OKF_BUILT_AT` |
 | `/settings` | the settings of the instance as tiles with a photo from `public/settings/`: users, layout, status, sources, folders; for an admin, the page to sign in for others |
@@ -273,7 +274,7 @@ Below every reading page stand the stars of the page: everyone sees the
 average and the count, a user or the admin sets one to five stars, a
 guest gets the way to sign in. `ratePage()` in `account-actions.ts`
 takes the title from the index and calls `rateAction()` of the package;
-the menu of the account links `/favorites` for a user and the admin.
+the menu of the account links `/favorites` for a user and the admin, and the header links `/comments` for whoever may comment.
 
 # Style variants
 
@@ -388,7 +389,9 @@ apps/bundle-viewer/
   switches the comment mode on, comments on a paragraph with markup that
   stays text, replies, sees the mark, comments on the page as a whole and
   ends the mode after a reload, the admin who sees the comment of the
-  user, replies, archives, shows archived and reopens,
+  user, replies, archives, shows archived and reopens, `/comments` for a
+  user with his own comment opened at its place from the list, and for
+  the admin with archiving, the filter "Archived" and reopening,
   the last admin who cannot be demoted, the key of the agent read with
   clients of the protocol 2026-07-28 and of the SDK 1, and 401 without a
   key or with a session, 405 for GET.

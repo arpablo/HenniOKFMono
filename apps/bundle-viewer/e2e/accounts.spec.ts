@@ -35,7 +35,7 @@ test.describe("as a guest", () => {
   });
 
   test("the pages of accounts send a guest to sign in", async ({ page }) => {
-    for (const address of ["/users", "/account", "/status"]) {
+    for (const address of ["/users", "/account", "/status", "/comments"]) {
       await page.goto(address);
       await expect(page).toHaveURL(
         new RegExp(`/sign-in\\?next=${encodeURIComponent(address)}`),
@@ -105,6 +105,39 @@ test.describe("as a user", () => {
     await expect(place).not.toHaveAttribute("data-comments", /./);
   });
 
+  test("lists the own comments and opens one at its place", async ({ page }) => {
+    const answer = await page.request.post("/api/comments", {
+      data: {
+        bundle: "lamp-manual",
+        route: "guide/setup",
+        element: "",
+        text: "Listed for the user.",
+      },
+    });
+    expect(answer.status()).toBe(201);
+    const { id } = (await answer.json()) as { id: number };
+    await page.goto("/");
+    await page
+      .getByRole("navigation", { name: "Main menu" })
+      .getByRole("link", { name: "Comments" })
+      .click();
+    await expect(page).toHaveURL(/\/comments$/);
+    await expect(page.locator("h1")).toHaveText("Comments");
+    const item = page.locator(`[data-comment="${id}"]`);
+    await expect(item).toContainText("Listed for the user.");
+    await expect(item).toContainText("The page as a whole");
+    await expect(item.getByRole("button", { name: "Archive" })).toHaveCount(0);
+    await accessible(page);
+    await item.getByRole("link", { name: "Open at its place" }).click();
+    const dialog = page.getByRole("dialog", { name: "Comments" });
+    await expect(dialog.locator(`[data-comment="${id}"]`)).toContainText(
+      "Listed for the user.",
+    );
+    await expect(page).not.toHaveURL(/comment=/);
+    await dialog.getByRole("button", { name: "Close" }).first().click();
+    await page.locator(".okf-comment-bar").getByRole("button", { name: "End" }).click();
+  });
+
   test("has an own account but no user management", async ({ page }) => {
     await page.goto("/account");
     await expect(page.locator("h1")).toHaveText("Account");
@@ -153,6 +186,32 @@ test.describe("as an admin", () => {
     await expect(seen).toContainText("Open");
     await dialog.getByRole("button", { name: "Close" }).first().click();
     await page.locator(".okf-comment-bar").getByRole("button", { name: "End" }).click();
+  });
+
+  test("lists every comment, archives one and finds it among the archived", async ({
+    page,
+    browser,
+  }) => {
+    const other = await browser.newContext({ storageState: AS_USER });
+    const answer = await other.request.post("/api/comments", {
+      data: { bundle: "lamp-manual", route: "guide/care", text: "For the list of the admin." },
+    });
+    const { id } = (await answer.json()) as { id: number };
+    await other.close();
+
+    await page.goto("/comments");
+    const item = page.locator(`[data-comment="${id}"]`);
+    await expect(item).toContainText(ACCOUNTS.user.name);
+    await accessible(page);
+    await item.getByRole("button", { name: "Archive" }).click();
+    await expect(item).toHaveCount(0);
+    await page.getByRole("link", { name: "Archived", exact: true }).click();
+    await expect(page).toHaveURL(/state=archived/);
+    await expect(item).toContainText("Archived");
+    await item.getByRole("button", { name: "Reopen" }).click();
+    await expect(item).toHaveCount(0);
+    await page.getByRole("link", { name: "All", exact: true }).click();
+    await expect(item).toContainText("Open");
   });
 
   test("sees the status of the instance and reads the sources now", async ({ page }) => {

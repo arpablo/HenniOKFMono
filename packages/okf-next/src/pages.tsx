@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { countAccounts, listAccounts, mainOrigin } from "@okfmono/okf-accounts/users";
-import { mayComment } from "@okfmono/okf-comments/comments";
+import {
+  type Comment,
+  listComments,
+  mayComment,
+  moderates,
+} from "@okfmono/okf-comments/comments";
+import { type CommentState, isState } from "@okfmono/okf-comments/model";
 import {
   type Rating,
   mayRate,
@@ -18,6 +24,7 @@ import {
   type UserActions,
   UserManager,
 } from "@okfmono/okf-react/accounts";
+import { type CommentEntry, CommentList } from "@okfmono/okf-react/comment-list";
 import { CommentMode } from "@okfmono/okf-react/comment-mode";
 import { type Locale, format } from "@okfmono/okf-react/i18n";
 import { FavoriteList, type RateAction, RatingLine } from "@okfmono/okf-react/ratings";
@@ -29,6 +36,7 @@ import type { ShellTexts } from "@okfmono/okf-styles/style";
 import { ENV, setupToken } from "./instance";
 import {
   ACCOUNT_PATHS,
+  COMMENTS_PATH,
   FAVORITES_PATH,
   STATUS_PATH,
   STYLE_PATHS,
@@ -256,6 +264,69 @@ export async function PageCommentMode({
   if (!mayComment(current)) return null;
   return (
     <CommentMode bundle={bundle} route={route} locale={locale} t={{ comments: t.comments }} />
+  );
+}
+
+/**
+ * Every comment an account may see, the latest change first: a user his
+ * own, the admin every one, who also archives and reopens them here. The
+ * filter `state` in the address: `open` (the default), `archived` or
+ * `all`. `place` tells for a comment where its page lies now, null when it
+ * left the index, and which bundle it belongs to.
+ */
+export async function CommentsPage({
+  searchParams,
+  place,
+  locale,
+  t,
+}: {
+  searchParams: Query;
+  place: (c: Comment) => { href: string | null; context: string };
+  locale: Locale;
+  t: Pick<OkfLabels, "comments" | "commentList">;
+}) {
+  const current = await pageRequires("comment", COMMENTS_PATH);
+  const asked = param(await searchParams, "state");
+  const chosen: CommentState | "all" = asked === "all" || isState(asked) ? asked : "open";
+  const comments = await listComments(current, {
+    states: chosen === "all" ? null : [chosen],
+  });
+  const entries: CommentEntry[] = comments.map((c) => ({
+    id: c.id,
+    pageTitle: c.pageTitle,
+    element: c.element,
+    kind: c.kind,
+    excerpt: c.excerpt,
+    text: c.text,
+    name: c.name,
+    state: c.state,
+    created: c.created,
+    changed: c.changed,
+    history: c.history,
+    ...place(c),
+  }));
+  const link = (state: CommentState | "all", label: string) => ({
+    label,
+    href: state === "open" ? COMMENTS_PATH : `${COMMENTS_PATH}?state=${state}`,
+    current: chosen === state,
+  });
+  const all = moderates(current);
+  return (
+    <main className={frame}>
+      <h1 className="okf-title">{t.commentList.title}</h1>
+      <p className="okf-muted">{all ? t.commentList.introAll : t.commentList.introOwn}</p>
+      <CommentList
+        comments={entries}
+        filter={[
+          link("open", t.comments.states.open),
+          link("archived", t.comments.states.archived),
+          link("all", t.commentList.all),
+        ]}
+        canArchive={all}
+        locale={locale}
+        t={{ comments: t.comments, commentList: t.commentList }}
+      />
+    </main>
   );
 }
 

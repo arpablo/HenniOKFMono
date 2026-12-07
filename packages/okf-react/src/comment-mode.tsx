@@ -39,6 +39,13 @@ const OWN_TAB = "data-comment-tab";
 /** The address of the comments; an application serves the routes of `@okfmono/okf-next`. */
 export const COMMENTS_API = "/api/comments";
 
+/**
+ * The parameter of an address that names a comment: on its page the mode
+ * switches on and opens the dialog of its place, as the list of all
+ * comments links it.
+ */
+export const COMMENT_PARAM = "comment";
+
 type Place = { element: string; kind: CommentKind; excerpt: string };
 type T = { t: Pick<OkfLabels, "comments"> };
 
@@ -117,9 +124,15 @@ export function CommentMode({
   const chosen = useRef<Element | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
 
-  // On loading, what held at the last visit holds.
+  // On loading, what held at the last visit holds; a comment named in the
+  // address switches the mode on for this visit.
+  const named = useRef<number | null>(null);
   useEffect(() => {
-    if (rememberedCommentMode()) setCommentMode(true, false);
+    const id = Number(new URLSearchParams(window.location.search).get(COMMENT_PARAM));
+    if (Number.isInteger(id) && id > 0) {
+      named.current = id;
+      setCommentMode(true, false);
+    } else if (rememberedCommentMode()) setCommentMode(true, false);
   }, []);
 
   // After a change of page the new content stands only in the next frame.
@@ -203,6 +216,23 @@ export function CommentMode({
     setShowDone(false);
     setPlace(p);
   }, []);
+
+  // The comment named in the address: its place opens once the list is
+  // there, with the archived shown when it is one; then the address
+  // forgets it.
+  useEffect(() => {
+    if (!active || !ready || named.current === null) return;
+    const c = list.find((x) => x.id === named.current);
+    if (!c) return;
+    named.current = null;
+    const at = find(c.element);
+    at?.scrollIntoView({ block: "center" });
+    open(at ? describe(at) : WHOLE_PAGE, at);
+    if (!UNDONE.includes(c.state)) setShowDone(true);
+    const address = new URL(window.location.href);
+    address.searchParams.delete(COMMENT_PARAM);
+    window.history.replaceState(window.history.state, "", address);
+  }, [active, ready, list, open]);
 
   // Click and Enter are caught before links or the image viewer see them.
   useEffect(() => {

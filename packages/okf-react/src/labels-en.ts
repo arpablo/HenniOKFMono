@@ -702,6 +702,19 @@ export const okfEn = {
     nothingFrom: "No page has that many stars.",
     gone: "no longer there",
   },
+  commentList: {
+    title: "Comments",
+    introOwn: "Your comments on the pages of every bundle, the latest change first.",
+    introAll:
+      "The comments of every account on the pages of every bundle, the latest change first.",
+    filter: "Comments by state",
+    all: "All",
+    one: "1 comment",
+    count: "{n} comments",
+    none: "No comment here.",
+    gone: "The page is no longer there.",
+    atPlace: "Open at its place",
+  },
   comments: {
     mode: "Comment mode",
     modeOn: "Switch the comment mode on",

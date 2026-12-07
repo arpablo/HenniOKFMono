@@ -6,6 +6,7 @@ import { HeaderMenu } from "@okfmono/okf-react/header-menu";
 import { can } from "@okfmono/okf-accounts/roles";
 import {
   ACCOUNT_PATHS,
+  COMMENTS_PATH,
   FAVORITES_PATH,
   STATUS_PATH,
   STYLE_PATHS,
@@ -99,6 +100,9 @@ export default async function Layout({ children }: { children: ReactNode }) {
                   { title: t.app.types, href: "/types" },
                   ...(who && can(who.role, "rate")
                     ? [{ title: t.ratings.favorites, href: FAVORITES_PATH }]
+                    : []),
+                  ...(who && can(who.role, "comment")
+                    ? [{ title: t.commentList.title, href: COMMENTS_PATH }]
                     : []),
                 ]}
                 info={{ title: t.app.about, href: "/about" }}

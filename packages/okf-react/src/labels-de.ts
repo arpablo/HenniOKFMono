@@ -700,6 +700,19 @@ export const okfDe: OkfLabels = {
     nothingFrom: "Keine Seite hat so viele Sterne.",
     gone: "nicht mehr vorhanden",
   },
+  commentList: {
+    title: "Kommentare",
+    introOwn: "Deine Kommentare zu den Seiten aller Bundles, die zuletzt geänderten zuerst.",
+    introAll:
+      "Die Kommentare aller Konten zu den Seiten aller Bundles, die zuletzt geänderten zuerst.",
+    filter: "Kommentare nach Zustand",
+    all: "Alle",
+    one: "1 Kommentar",
+    count: "{n} Kommentare",
+    none: "Hier gibt es keinen Kommentar.",
+    gone: "Die Seite gibt es nicht mehr.",
+    atPlace: "An der Stelle öffnen",
+  },
   comments: {
     mode: "Kommentar-Modus",
     modeOn: "Kommentar-Modus einschalten",

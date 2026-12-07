@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-next"
 description: The accounts, comments, style variants and MCP endpoint of an OKF application in Next.js - the configuration from the environment, the first admin with a setup token, the server actions, the routes of the accounts library and of MCP, and the pages of accounts as server components.
 tags: [package, nextjs, accounts, comments, mcp]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T12:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T14:00:00Z" }
 ---
 
 # What it is for
@@ -18,7 +18,7 @@ routes and actions; both [apps](../apps/index.md) do so.
 
 | Module | What | Main exports |
 | --- | --- | --- |
-| `paths` | the addresses of accounts, of the style variants, of the status and of the favorites, and the check of an address to return to | `ACCOUNT_PATHS`, `STYLE_PATHS`, `STATUS_PATH`, `FAVORITES_PATH`, `signInPath()`, `safeReturn()`, `withNotice()` |
+| `paths` | the addresses of accounts, of the style variants, of the status and of the favorites, and the check of an address to return to | `ACCOUNT_PATHS`, `STYLE_PATHS`, `STATUS_PATH`, `FAVORITES_PATH`, `COMMENTS_PATH`, `signInPath()`, `safeReturn()`, `withNotice()` |
 | `instance` | the accounts in `users/` and the style variants in `styles/` of the data directory, configured from the environment, once per process | `setUpInstance()`, `configureInstance()`, `InstanceOptions`, `ENV`, `mainUrl()`, `setupToken()`, `syncToken()`, `resetInstanceSetup()`, `USERS_DIRECTORY`, `STYLES_DIRECTORY` |
 | `session` | who calls a page, and the gate of a page | `currentVisitor()`, `pageRequires()` |
 | `actions` | the work behind the forms: the first admin and the user management answer in the shape of `useActionState` with a message in the language of the page; the stars answer the new state of the page or null | `firstAdminAction`, `createAccountAction`, `setRoleAction`, `setPasswordAction`, `banAction`, `removeAccountAction`, `createApiKeyAction`, `revokeApiKeyAction`, `readNowAction`, `rateAction` |
@@ -31,7 +31,7 @@ routes and actions; both [apps](../apps/index.md) do so.
 | `contract-route` | `GET` of `/llms.txt`, `/agents.md` and `/openapi.json` from the name, summary, intro, pages and routes of the application | `contractRoutes()`, `llmsTxt()`, `ContractOptions` |
 | `version` | the commit and the time of the build from `OKF_COMMIT` and `OKF_BUILT_AT` | `buildInfo()`, `BUILD_ENV`, `BuildInfo` |
 | `status` | the rows of the page `/status` as server components: the configuration of the instance without any value of a secret (whether the setup token and the instance token are set), and the version | `instanceRows()`, `buildRows()` |
-| `pages` | the pages as server components, and the menu, the stars and the comment mode of a page, and the favorites | `SignInPage`, `AccountPage`, `UsersPage`, `StylesPage`, `CustomizeStylePage`, `HeaderAccountMenu` (with further links of the admin as `adminLinks`, and the favorites for a user and the admin), `PageRating`, `PageCommentMode`, `FavoritesPage`, `accountsMetadata()`, `param()` |
+| `pages` | the pages as server components, and the menu, the stars and the comment mode of a page, and the favorites | `SignInPage`, `AccountPage`, `UsersPage`, `StylesPage`, `CustomizeStylePage`, `HeaderAccountMenu` (with further links of the admin as `adminLinks`, and the favorites for a user and the admin), `PageRating`, `PageCommentMode`, `FavoritesPage`, `CommentsPage`, `accountsMetadata()`, `param()` |
 
 # The environment
 
@@ -67,7 +67,7 @@ An application adds the packages to `transpilePackages` and:
    page, `/api/comments` and `/api/comments/[id]` with the routes of
    `comments-route`, `data-comment-body` on the element around the
    rendered body, and the words `comments` for the speech bubble of
-   `HeaderMenu` for whoever may comment; `/favorites` with `FavoritesPage`; in the head of the layout the script `/style.js`, and the texts
+   `HeaderMenu` for whoever may comment; `/favorites` with `FavoritesPage`; `/comments` with `CommentsPage`, every comment an account may see with the filter `state` (`open` by default, `archived`, `all`), and a link to it in the menu for whoever may comment; in the head of the layout the script `/style.js`, and the texts
    of `appliedShellTexts()` of [@okfmono/okf-styles](okf-styles.md) in
    the places marked `data-shell`;
 7. `/status` with the rows of `status`, `ReadNowButton` of

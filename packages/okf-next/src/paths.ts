@@ -17,6 +17,9 @@ export const STATUS_PATH = "/status";
 /** The own favorites: the pages an account rated, from four stars on. */
 export const FAVORITES_PATH = "/favorites";
 
+/** Every comment an account may see: its own, or every one for the admin. */
+export const COMMENTS_PATH = "/comments";
+
 /** The addresses of the style variants: the choice, the editor, the routes. */
 export const STYLE_PATHS = {
   choice: "/settings/styles",

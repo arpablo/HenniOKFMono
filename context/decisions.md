@@ -134,6 +134,7 @@ On 2026-12-06:
     places in the body of a page, marks, the bar and the dialog, replies,
     the states open and archived; the simple comments below the page go.
     Determinations DU to DY.
+30. **A page that lists all comments** (2026-12-08). Determination DZ.
 
 ## Determined by Claude, confirmed
 
@@ -677,4 +678,18 @@ AT to BG were withdrawn by decision 17.
   menu; the mode is kept under `okf:comment-mode` in `localStorage`. The
   styles use the accent colour of the tokens.
 
-The next determination gets the letter DZ.
+- **DZ. The list of all comments** (decision 30): `/comments` with
+  `CommentsPage`, for the permission `comment`: a user his own comments,
+  the admin every one, the latest change first, as the route of the list
+  has it; neither the source of the port nor its archive has such a page,
+  so it follows `/favorites`. The filter `state` as links: `open` by
+  default, `archived`, `all`. Per comment the page as a link with its
+  bundle, the place, the state, author, text and replies; "Open at its
+  place" adds `comment=<id>` and the element ID to the address of the
+  page, where the comment mode switches on for the visit, opens the
+  dialog of the place (with the archived shown for an archived one) and
+  removes the parameter. The admin archives and reopens in the list too.
+  "Comments" stands in the header after "Favorites" for whoever may
+  comment. No filter by bundle or author and no paging.
+
+The next determination gets the letters EA.
