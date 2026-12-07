@@ -232,6 +232,33 @@ test.describe("as an admin", () => {
     await expect(item).toContainText("Open");
   });
 
+  test("pages through the list of all comments, keeping the filter", async ({ page }) => {
+    for (let n = 1; n <= 21; n++) {
+      const answer = await page.request.post("/api/comments", {
+        data: { bundle: "lamp-manual", route: "guide/setup", text: `Paged ${n}` },
+      });
+      expect(answer.status()).toBe(201);
+    }
+    await page.goto("/comments");
+    const choice = page.getByRole("form", { name: "Filter by bundle and author" });
+    await choice.getByLabel("Author").selectOption({ label: ACCOUNTS.admin.name });
+    await choice.getByRole("button", { name: "Filter" }).click();
+    const paging = page.getByRole("navigation", { name: "Pages of the comments" });
+    await expect(paging).toContainText("Page 1 of 2");
+    await expect(page.locator("[data-comment]")).toHaveCount(20);
+    await expect(page.getByText("21 comments")).toBeVisible();
+    await accessible(page);
+    await paging.getByRole("link", { name: "Next" }).click();
+    await expect(page).toHaveURL(/author=.*page=2/);
+    await expect(page.locator("[data-comment]")).toHaveCount(1);
+    await expect(page.locator("[data-comment]")).toContainText("Paged 1");
+    await page
+      .getByRole("navigation", { name: "Pages of the comments" })
+      .getByRole("link", { name: "Previous" })
+      .click();
+    await expect(page.locator("[data-comment]")).toHaveCount(20);
+  });
+
   test("sees the status of the instance and reads the sources now", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("link", { name: "Settings" }).click();

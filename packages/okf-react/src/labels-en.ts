@@ -721,6 +721,7 @@ export const okfEn = {
     allAuthors: "All authors",
     apply: "Filter",
     reset: "Reset filter",
+    paging: "Pages of the comments",
   },
   comments: {
     mode: "Comment mode",

@@ -103,7 +103,7 @@ State: 2026-12-06.
 | `styles-route.ts` | the routes of the style variants | `STYLE_BODY_LIMITS`, `styleScriptRoute`, `styleChoiceRoute`, `customStylesRoute`, `customStyleRoute` |
 | `version.ts` | the commit and the time of the build | `BUILD_ENV`, `DIRTY`, `BuildInfo`, `buildInfo` |
 | `status.tsx` | the rows of `/status` (server) | `instanceRows`, `buildRows` |
-| `pages.tsx` | pages as server components | `param`, `accountsMetadata`, `SignInPage`, `AccountPage`, `UsersPage`, `StylesPage`, `CustomizeStylePage`, `HeaderAccountMenu`, `PageRating`, `PageCommentMode`, `FavoritesPage`, `CommentsPage` |
+| `pages.tsx` | pages as server components | `param`, `accountsMetadata`, `SignInPage`, `AccountPage`, `UsersPage`, `StylesPage`, `CustomizeStylePage`, `HeaderAccountMenu`, `PageRating`, `PageCommentMode`, `FavoritesPage`, `COMMENTS_PER_PAGE`, `CommentsPage` |
 
 ## `@okfmono/okf-react`
 

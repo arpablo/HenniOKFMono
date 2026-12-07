@@ -283,7 +283,8 @@ Update after every step.
   are gone.
 - **The list of all comments** (decision 30, determination DZ):
   `/comments` with `CommentsPage`, `CommentList` and `COMMENT_PARAM`;
-  the filter by bundle and author (decision 31, determination EA).
+  the filter by bundle and author (decision 31, determination EA);
+  paging, 20 to a page (decision 32, determination EB).
 
 ## Open
 
@@ -299,8 +300,7 @@ Update after every step.
   through another provider, no reset of a forgotten password; the
   transport HTTP+SSE of MCP is not served; MCP is tested with the clients of the SDK, not with Claude
   Code or another agent; agents see every bundle of the index.
-- A view of the ratings of all accounts; paging in the list of all
-  comments;
+- A view of the ratings of all accounts;
   removing a rating whose page left the index; the comment mode on a
   phone in the browser tests; comments in the MCP tools.
 - Style variants: the editor is tested in the browser only on a desktop;

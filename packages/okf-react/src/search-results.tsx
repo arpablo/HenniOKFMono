@@ -257,7 +257,7 @@ export function Paging({
   page: number;
   pages: number;
   href: (page: number) => string;
-  t: OkfLabels;
+  t: Pick<OkfLabels, "search">;
 }) {
   if (pages <= 1) return null;
   return (

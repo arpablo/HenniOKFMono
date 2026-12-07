@@ -137,6 +137,7 @@ On 2026-12-06:
 30. **A page that lists all comments** (2026-12-08). Determination DZ.
 31. **A filter by bundle and author in that list** (2026-12-08).
     Determination EA.
+32. **Paging in that list** (2026-12-08). Determination EB.
 
 ## Determined by Claude, confirmed
 
@@ -705,4 +706,12 @@ AT to BG were withdrawn by decision 17.
   own comments. The list is filtered after reading every visible
   comment, without a query of its own.
 
-The next determination gets the letters EB.
+- **EB. Paging in the list of all comments** (decision 32): 20 comments
+  to a page (`COMMENTS_PER_PAGE`), with `Paging` of the search
+  ("Previous", "Page n of m", "Next") under its own label "Pages of the
+  comments"; `page` in the address, a page outside the range shows the
+  nearest one. The links of the state, the filter and its reset start at
+  page 1; the count above the list names every comment after the
+  filters. `Paging` takes only the labels of the search.
+
+The next determination gets the letters EC.

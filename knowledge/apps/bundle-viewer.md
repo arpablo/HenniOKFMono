@@ -3,7 +3,7 @@ type: Application
 title: Bundle viewer
 description: The web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T15:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T16:00:00Z" }
 ---
 
 # What it is for
@@ -235,7 +235,7 @@ index was built, and the last failure with its time.
 | `/sign-in?next=…` | signing in with username and password or a passkey; `next` is a path of the application to return to. While there is no account, the form for the first admin with the setup token |
 | `/account` | the own account: password, passkeys, signing out; for every signed-in role |
 | `/users` | the user management: create accounts, set role and password, ban, delete, and the API keys of agents (shown once); for an admin, the start page for others |
-| `/comments?state=open\|archived\|all&bundle=<slug>&author=<id>` | every comment an account may see, the latest change first: a user his own, the admin every one, who archives and reopens here; open ones by default; filtered by bundle and, for the admin, by author, chosen among the bundles and authors of the comments the account sees; each with its page, bundle and place, and "Open at its place", which opens the page in the comment mode with the dialog of the place; a guest is sent to sign in |
+| `/comments?state=open\|archived\|all&bundle=<slug>&author=<id>&page=<n>` | every comment an account may see, the latest change first: a user his own, the admin every one, who archives and reopens here; open ones by default; filtered by bundle and, for the admin, by author, chosen among the bundles and authors of the comments the account sees; 20 to a page, with "Previous" and "Next" that keep the filters; each with its page, bundle and place, and "Open at its place", which opens the page in the comment mode with the dialog of the place; a guest is sent to sign in |
 | `/favorites` | the own favorites across the bundles, each with its bundle: the pages a user or the admin rated, from the stars of a slider on (four by default, `min` in the address); a page no longer there is named without a link; a guest is sent to sign in |
 | `/status` | the state of the instance for an admin: the last read with its duration and result, the button "Read now", the sources, the findings, the configuration (`library.json`, the library file of `OKF_LIBRARY` it was seeded from, the data directory, the accounts, whether the setup token and the instance token are set, the main address, where the secret comes from, the sign-in limit, the style variant) and the version with `OKF_COMMIT` and `OKF_BUILT_AT` |
 | `/settings` | the settings of the instance as tiles with a photo from `public/settings/`: users, layout, status, sources, folders; for an admin, the page to sign in for others |
@@ -392,7 +392,7 @@ apps/bundle-viewer/
   user, replies, archives, shows archived and reopens, `/comments` for a
   user with his own comment, the filter by bundle without a choice of the
   author, and the comment opened at its place from the list, and for the
-  admin with the filter by author and bundle, resetting it, archiving, the filter "Archived" and reopening,
+  admin with the filter by author and bundle, resetting it, paging through 21 comments with the filter kept, archiving, the filter "Archived" and reopening,
   the last admin who cannot be demoted, the key of the agent read with
   clients of the protocol 2026-07-28 and of the SDK 1, and 401 without a
   key or with a session, 405 for GET.

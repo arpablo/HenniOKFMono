@@ -26,6 +26,7 @@ import {
 } from "@okfmono/okf-react/accounts";
 import { type CommentEntry, CommentList } from "@okfmono/okf-react/comment-list";
 import { CommentMode } from "@okfmono/okf-react/comment-mode";
+import { Paging } from "@okfmono/okf-react/search-results";
 import { type Locale, format } from "@okfmono/okf-react/i18n";
 import { FavoriteList, type RateAction, RatingLine } from "@okfmono/okf-react/ratings";
 import type { OkfLabels } from "@okfmono/okf-react/labels-en";
@@ -267,14 +268,19 @@ export async function PageCommentMode({
   );
 }
 
+/** The comments on one page of the list of all comments. */
+export const COMMENTS_PER_PAGE = 20;
+
 /**
  * Every comment an account may see, the latest change first: a user his
  * own, the admin every one, who also archives and reopens them here. The
  * filters in the address: `state` (`open`, the default, `archived` or
  * `all`), `bundle` (a slug) and, for the admin, `author` (the id of an
  * account); the choices are the bundles and authors of the comments the
- * account sees, and a value that is none of them counts as no filter. `place` tells for a comment where its page lies now, null when it
- * left the index, and which bundle it belongs to.
+ * account sees, and a value that is none of them counts as no filter;
+ * `page`, the page of the list, `COMMENTS_PER_PAGE` comments each. `place`
+ * tells for a comment where its page lies now, null when it left the
+ * index, and which bundle it belongs to.
  */
 export async function CommentsPage({
   searchParams,
@@ -285,7 +291,7 @@ export async function CommentsPage({
   searchParams: Query;
   place: (c: Comment) => { href: string | null; context: string };
   locale: Locale;
-  t: Pick<OkfLabels, "comments" | "commentList">;
+  t: Pick<OkfLabels, "comments" | "commentList" | "search">;
 }) {
   const current = await pageRequires("comment", COMMENTS_PATH);
   const query = await searchParams;
@@ -309,13 +315,17 @@ export async function CommentsPage({
   const bundle = bundles.has(param(query, "bundle") ?? "") ? param(query, "bundle")! : "";
   const author =
     all && authors.has(param(query, "author") ?? "") ? param(query, "author")! : "";
-  const entries: CommentEntry[] = every
-    .filter(
-      (c) =>
-        (state === "all" || c.state === state) &&
-        (!bundle || c.bundle === bundle) &&
-        (!author || c.account === author),
-    )
+  const matching = every.filter(
+    (c) =>
+      (state === "all" || c.state === state) &&
+      (!bundle || c.bundle === bundle) &&
+      (!author || c.account === author),
+  );
+  const pages = Math.max(1, Math.ceil(matching.length / COMMENTS_PER_PAGE));
+  const wanted = Number(param(query, "page") ?? "1");
+  const page = Number.isInteger(wanted) ? Math.min(Math.max(wanted, 1), pages) : 1;
+  const entries: CommentEntry[] = matching
+    .slice((page - 1) * COMMENTS_PER_PAGE, page * COMMENTS_PER_PAGE)
     .map((c) => ({
       id: c.id,
       pageTitle: c.pageTitle,
@@ -330,11 +340,17 @@ export async function CommentsPage({
       history: c.history,
       ...places.get(c.id)!,
     }));
-  const address = (to: { state: CommentState | "all"; bundle: string; author: string }) => {
+  const address = (to: {
+    state: CommentState | "all";
+    bundle: string;
+    author: string;
+    page?: number;
+  }) => {
     const q = new URLSearchParams();
     if (to.state !== "open") q.set("state", to.state);
     if (to.bundle) q.set("bundle", to.bundle);
     if (to.author) q.set("author", to.author);
+    if (to.page && to.page > 1) q.set("page", String(to.page));
     const text = q.toString();
     return text ? `${COMMENTS_PATH}?${text}` : COMMENTS_PATH;
   };
@@ -363,9 +379,16 @@ export async function CommentsPage({
           author,
           reset: bundle || author ? address({ state, bundle: "", author: "" }) : null,
         }}
+        total={matching.length}
         canArchive={all}
         locale={locale}
         t={{ comments: t.comments, commentList: t.commentList }}
+      />
+      <Paging
+        page={page}
+        pages={pages}
+        href={(n) => address({ state, bundle, author, page: n })}
+        t={{ search: { ...t.search, paging: t.commentList.paging } }}
       />
     </main>
   );

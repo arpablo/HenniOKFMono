@@ -71,6 +71,7 @@ export function CommentList({
   comments,
   filter,
   choice,
+  total,
   canArchive,
   locale,
   t,
@@ -78,6 +79,8 @@ export function CommentList({
   comments: CommentEntry[];
   filter: StateLink[];
   choice: CommentChoice;
+  /** The number of comments after the filters, on every page of the list. */
+  total: number;
   canArchive: boolean;
   locale: Locale;
 } & T) {
@@ -125,7 +128,7 @@ export function CommentList({
           </a>
         ))}
         <span className="okf-muted" aria-live="polite">
-          {comments.length === 1 ? L.one : format(L.count, { n: comments.length })}
+          {total === 1 ? L.one : format(L.count, { n: total })}
         </span>
       </nav>
       <form

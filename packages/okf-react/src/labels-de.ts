@@ -719,6 +719,7 @@ export const okfDe: OkfLabels = {
     allAuthors: "Alle Autoren",
     apply: "Filtern",
     reset: "Filter zurücksetzen",
+    paging: "Seiten der Kommentare",
   },
   comments: {
     mode: "Kommentar-Modus",
