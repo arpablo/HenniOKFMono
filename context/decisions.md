@@ -62,10 +62,8 @@ On 2026-12-06:
      page and opens a modal dialog; images inside links stay links.
 10. **Determinations A to S confirmed** (2026-12-06), as they stand below
     under "Determined by Claude, confirmed".
-11. **The first application** (2026-12-06): a web application that shows
-    exactly one OKF bundle; the path of the bundle is configured.
-    Determinations Y to AF.
-12. **The second application** (2026-12-06): a web application that shows
+11. Withdrawn by decision 21.
+12. **The application** (2026-12-06): a web application that shows
     several bundles; its sources are configured. The folders use the
     photos of an empty steel folder and of a bundle (`folder.webp`,
     `bundle.webp`), which the user supplied. Determinations AG to AM.
@@ -105,10 +103,10 @@ On 2026-12-06:
 20. **Determinations BS to CC confirmed** (2026-12-07): the search field
     with suggestions and `/api/search`, and the style variants, as they
     stand below under "Determined by Claude, confirmed".
-21. **The bundle viewer is removed** (2026-12-07): the bundle library
-    shows everything it showed. With `OKF_BUNDLE` the library is seeded
-    with one bundle, and a library of one bundle without folders opens
-    that bundle from the start page.
+21. **One application** (2026-12-07): the bundle library is the only
+    application. With `OKF_BUNDLE` it is seeded with one bundle, and a
+    library of one bundle without folders opens that bundle from the
+    start page.
 
 ## Determined by Claude, confirmed
 
@@ -200,27 +198,14 @@ On 2026-12-06:
   the component. The error of a source stays English (`lang="en"`), as does
   the text of a finding.
 
-- **Y. `apps/bundle-viewer`, package `@okfmono/bundle-viewer`,** Next.js 16
-  with the App Router, Tailwind CSS 4 and the typography plugin; port 3380
-  for development and start, 3381 for the browser tests.
-- **Z. The configuration is the environment:** `OKF_BUNDLE` (required; a
-  directory, or a zip file when the path ends in `.zip`; relative to the
-  working directory) and `OKF_DATA` (index and storage, `.data` by
-  default). The directory holds the bundle itself (layout `bundle`).
-  Without `OKF_BUNDLE` the pages say so; nothing crashes.
-- **AA. The index follows the bundle:** at most every 5 seconds a request
-  reads the source again; a new version gives a new index, built into a
-  new file and moved into place. When reading fails, the last state stays.
-- **AB. The addresses:** `/` (root `index.md` or the first page),
-  `/read/<route>`, `/search`, `/graph`, `/about`, `/media/<file>?v=`,
-  `/api/graph`. No slug of the bundle in any address, because there is
-  only one.
+Y to AB were withdrawn by decision 21.
+
 - **AC. The language** is the cookie `okf-locale` (a year), else
   `Accept-Language`, else English. The German of the application stands
-  in `apps/bundle-viewer/src/i18n/de.ts`, which joins `labels-de.ts` as a
+  in `apps/bundle-library/src/i18n/de.ts`, which joins `labels-de.ts` as a
   place for German.
 - **AD. No path of the server is shown:** `/about` names the basename of
-  the directory or zip file and takes the path out of errors and findings.
+  a directory or zip file and takes the path out of errors and findings.
   Media are served only when the index lists them, with a sandboxing CSP;
   the pages ask search engines not to index them.
 - **AE. Browser tests with Playwright 1.63.0 and axe** (WCAG 2.1 AA),
@@ -231,10 +216,10 @@ On 2026-12-06:
   inline code in `.okf-content`; `load.ts` of `@okfmono/okf-sources`
   marks its run-time paths with `turbopackIgnore`.
 
-- **AG. `apps/bundle-library`, package `@okfmono/bundle-library`,** built
-  like the bundle viewer; port 3382, 3383 for the browser tests. The two
-  applications share no code of their own: what both need lies in the
-  packages, the rest (reading page, language, notices) is copied.
+- **AG. `apps/bundle-library`, package `@okfmono/bundle-library`,** Next.js
+  16 with the App Router, Tailwind CSS 4 and the typography plugin; port
+  3382, 3383 for the browser tests. What another application could use
+  lies in the packages.
 - **AH. One library file** names everything: `OKF_LIBRARY` points to a
   JSON object with `title`, `sources` (the list of `@okfmono/okf-sources`)
   and `folders`. Relative paths count from the folder of the file. Tokens
@@ -282,16 +267,14 @@ On 2026-12-06:
 - **AQ. The components** `TagCloud` and `TaggedPages` in the module
   `tags` of `@okfmono/okf-react`, labels in the section `tags`; `HeadLine`
   links the tags of a page when it gets `tagHref`.
-- **AR. The addresses of tags:** the viewer `/tags` and `/tags/<tag>` for
-  its bundle; the library `/tags` over every bundle, with `?bundle=` for
+- **AR. The addresses of tags:** `/tags` over every bundle, with `?bundle=` for
   one or `?folder=` for a folder and its subfolders, kept on the way to
   `/tags/<tag>`; a tag on a reading page of the library leads to its
   pages in that bundle. A tag no page of the scope carries is 404.
 - **AS. The graph of the library** moves from `/bundles/<slug>/graph` to
   `/graph?bundle=<slug>`, reached from the header with a choice of the
   bundle (the first by title without one); a graph still never leaves
-  its bundle (decision 8). Both applications have "Graph" and "Tags" in
-  the header.
+  its bundle (decision 8). The header has "Graph" and "Tags".
 
 AT to BG were withdrawn by decision 17.
 
@@ -352,7 +335,7 @@ AT to BG were withdrawn by decision 17.
   arrow keys, Enter, Escape, a click outside. It does not become a
   magnifier that opens a panel. An option holds no link (axe:
   nested-interactive); a click on it opens the page.
-- **BT. `/api/search` in both applications** gives the search as JSON as
+- **BT. `/api/search`** gives the search as JSON as
   well, not only the suggestions (`suggest=1`), as the route it is ported
   from does; open to everyone, messages in English.
 
@@ -404,8 +387,8 @@ AT to BG were withdrawn by decision 17.
   in `@okfmono/okf-mcp` (`agents`), as a function with the name of the
   application and of the server instead of a page of a documentation.
 - **CE. The variable of the key** an agent is asked to set is named after
-  the server: `OKF_BUNDLE_VIEWER_KEY`, `OKF_BUNDLE_LIBRARY_KEY`.
-- **CF. Each application keeps the list of its routes** in
+  the server: `OKF_BUNDLE_LIBRARY_KEY`.
+- **CF. The application keeps the list of its routes** in
   `src/lib/contract.ts`; a test compares it with its route files. The
   routes of the accounts library stand as `/api/auth/{all}`, GET and
   POST, open.
@@ -441,7 +424,7 @@ AT to BG were withdrawn by decision 17.
 - **CM. A new permission `sources`**, for the admin, guards the page and
   its actions; the menu of the account shows the page through a new
   property `adminLinks`.
-- **CN. `POST /sync`** is ported into both applications, through
+- **CN. `POST /sync`** is ported into the library, through
   `syncRoute()` of `@okfmono/okf-next`, with the instance token
   `OKF_SYNC_TOKEN`; a session needs the permission `status` (the earlier
   application had a permission `sync` of its own) and the own address. It
@@ -482,11 +465,9 @@ AT to BG were withdrawn by decision 17.
   default, with a slider from one to five that keeps `min` in the
   address; there is no view of the ratings of all accounts.
 
-- **CY. The image holds the bundle library**; until decision 21 the build
-  argument `APP=bundle-viewer` built the viewer from the same
-  `docker/Dockerfile`. Compose, backup and workflow are written for the
-  library.
-- **CZ. Both applications build with `output: "standalone"`** and the root
+- **CY. The image holds the bundle library**, built from
+  `docker/Dockerfile`; Compose, backup and workflow are written for it.
+- **CZ. The library builds with `output: "standalone"`** and the root
   of the workspace as `outputFileTracingRoot`; `next start` keeps working
   with a warning, as in the earlier application.
 - **DA. The container listens on port 3000** and keeps its data in
@@ -518,8 +499,8 @@ AT to BG were withdrawn by decision 17.
 - **DI. The start page opens the bundle only with exactly one bundle and
   no folder**; with a folder the admin has chosen an order, which the
   start page then shows.
-- **DJ. The browser tests the viewer had and the library lacked moved to
-  the library** (`e2e/library.spec.ts`): the root page of a bundle,
+- **DJ. The browser tests of the library cover reading in detail**
+  (`e2e/library.spec.ts`): the root page of a bundle,
   breadcrumb and "Linked from", a deprecated page, the local graph
   widened and in full screen, the search by type, and the language of a
   new visitor.

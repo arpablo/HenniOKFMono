@@ -111,10 +111,7 @@ when an unexpected error occurs. New entries with date.
 - **The menu of the account is a `<details>`;** Playwright finds its
   `<summary>` by class, not by the role button.
 
-## The applications
-
-The first application, the bundle viewer, was removed by decision 21;
-what was learned on it holds for the bundle library.
+## The application
 
 - **Turbopack traces paths read at run time** (2026-12-06):
   `path.resolve(process.env...)` or `fs.statSync(dir)` in code the server

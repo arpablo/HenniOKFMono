@@ -61,21 +61,9 @@ Update after every step.
   by keyboard with the focus returning; no errors in the console. There is
   no automated browser test.
 
-## 2026-12-06: the bundle viewer
-
-- **`apps/bundle-viewer`:** the first application (decision 11,
-  determinations Y to AF): a Next.js web application that shows exactly
-  one bundle, named by `OKF_BUNDLE` (a directory or a zip file), with
-  reading pages, search, the graph of the bundle and of a page, the image
-  viewer, a page about the bundle, English and German. Page
-  `apps/bundle-viewer.md` in `knowledge/`.
-- **Tests:** 20 test files, 196 tests pass, 6 skip without
-  `OKF_TEST_BUNDLES`; 14 browser tests with Playwright and axe pass
-  (`npm run test:e2e`), also in the workflow "Check".
-
 ## 2026-12-06: the bundle library
 
-- **`apps/bundle-library`:** the second application (decision 12,
+- **`apps/bundle-library`:** the application (decision 12,
   determinations AG to AM): a Next.js web application that shows several
   bundles from the sources of a library file (`OKF_LIBRARY`), sorted into
   folders, with tiles that show the photos `folder.webp` and
@@ -83,8 +71,8 @@ Update after every step.
   folder, graphs, the image viewer, a page about the library, English and
   German. Page `apps/bundle-library.md` in `knowledge/`.
 - **Tests:** 21 test files, 210 tests pass, 6 skip without
-  `OKF_TEST_BUNDLES`; 12 browser tests of the library and 14 of the viewer
-  pass (`npm run test:e2e` runs both).
+  `OKF_TEST_BUNDLES`; 12 browser tests of the library pass
+  (`npm run test:e2e`).
 
 ## 2026-12-06: examples, tags and graphs everywhere
 
@@ -93,14 +81,13 @@ Update after every step.
   with licences, origins and a library file (decision 13, determinations
   AN and AO).
 - **Tags:** `tags` and `tag-model` in `@okfmono/okf-index`, `tags` in
-  `@okfmono/okf-react`, links on the tags of `HeadLine`; `/tags` in both
-  applications, in the library by bundle or folder (AP to AR).
+  `@okfmono/okf-react`, links on the tags of `HeadLine`; `/tags` in the
+  library, by bundle or folder (AP to AR).
 - **Graph:** the library has `/graph` with a choice of the bundle in the
   header, in place of `/bundles/<slug>/graph` (AS). AN to AS confirmed
   with decision 14, Y to AM with decision 15.
 - **Tests:** 24 test files, 231 tests pass, 6 skip without
-  `OKF_TEST_BUNDLES`; 15 browser tests of the viewer and 15 of the
-  library pass.
+  `OKF_TEST_BUNDLES`; 15 browser tests of the library pass.
 
 ## 2026-12-06: accounts, comments and MCP
 
@@ -110,15 +97,14 @@ Update after every step.
   era) and `@okfmono/okf-next` (Next.js: cookie, actions, pages, MCP
   route); `accounts`, `token-issue` and `comments` in
   `@okfmono/okf-react` (decision 16, determinations AT to BG).
-- **Both applications:** sign-in, the own account, the accounts for an
+- **The library:** sign-in, the own account, the accounts for an
   admin, the tokens of an agent, comments below every reading page,
   `/api/mcp`; the first admin from `OKF_ADMIN_LOGIN` and
   `OKF_ADMIN_PASSWORD`.
 - **`knowledge/`:** the four package pages and the concept
   `concepts/accounts-and-mcp.md`; the package graph changed.
 - **Tests:** 29 test files, 268 tests pass, 6 skip without
-  `OKF_TEST_BUNDLES`; 20 browser tests of the viewer and 20 of the
-  library pass, among them a real MCP client with a token.
+  `OKF_TEST_BUNDLES`; 20 browser tests of the library pass, among them a real MCP client with a token.
 
 ## 2026-12-06: accounts on Better Auth
 
@@ -137,19 +123,18 @@ Update after every step.
   **`@okfmono/okf-next`** with the environment (`OKF_URL`,
   `OKF_AUTH_SECRET`, `OKF_SIGN_IN_LIMIT`, `OKF_SETUP_TOKEN`), `authRoute()`
   and the pages `/sign-in`, `/account`, `/users`.
-- **Both applications:** the routes `/sign-in`, `/account`, `/users`,
+- **The library:** the routes `/sign-in`, `/account`, `/users`,
   `/api/auth/[...all]` and `/mcp`; `/admin/accounts` and `/api/mcp` are
   gone; the browser tests create the first admin in a project "setup".
 - **Tests:** 29 test files, 271 tests pass, 6 skip without
-  `OKF_TEST_BUNDLES`; 26 browser tests of the viewer and 26 of the
-  library pass.
+  `OKF_TEST_BUNDLES`; 26 browser tests of the library pass.
 
 ## 2026-12-07: suggestions in the search field
 
 - **`@okfmono/okf-react`:** `search-field` with `SearchField`, a combobox
   in the header that suggests up to eight titles while typing; without
   JavaScript a plain form to the search page.
-- **Both applications:** `/api/search` gives the search as JSON and, with
+- **The library:** `/api/search` gives the search as JSON and, with
   `suggest=1`, the suggestions; the header uses `SearchField`
   (determinations BS and BT).
 
@@ -166,7 +151,7 @@ Update after every step.
 - **`@okfmono/okf-accounts`:** the permission `styles`.
 - **`@okfmono/okf-next`:** `styles-route`, `StylesPage`,
   `CustomizeStylePage`, `STYLE_PATHS`, `OKF_STYLE`.
-- **Both applications:** `/style.js` in the head, the texts of the shell,
+- **The library:** `/style.js` in the head, the texts of the shell,
   `/settings/styles`, `/settings/styles/customize`, `/api/style`,
   `/api/styles`; the browser tests in the project "styles".
 - **Decision 20:** the user confirmed BS to CC.
@@ -175,8 +160,8 @@ Update after every step.
 
 - **`@okfmono/okf-next`:** `contract` and `contract-route`;
   **`@okfmono/okf-mcp`:** `agents` (determinations CD to CF).
-- **Both applications:** `/llms.txt`, `/agents.md`, `/openapi.json` and
-  `src/lib/contract.ts` with the list of their routes.
+- **The library:** `/llms.txt`, `/agents.md`, `/openapi.json` and
+  `src/lib/contract.ts` with the list of its routes.
 
 ## 2026-12-07: the status of the instance
 
@@ -184,7 +169,7 @@ Update after every step.
   `STATUS_PATH`; **`@okfmono/okf-react`:** `status`;
   **`@okfmono/okf-accounts`:** the permission `status` (determinations CG
   to CJ).
-- **Both applications:** `/status` for the admin with "Read now", the
+- **The library:** `/status` for the admin with "Read now", the
   last read in the state, `OKF_COMMIT` and `OKF_BUILT_AT`.
 
 ## 2026-12-07: the sources of the library in the data directory
@@ -192,7 +177,7 @@ Update after every step.
 - **The bundle library** keeps `library.json` in `OKF_DATA`, seeded once
   from the library file of `OKF_LIBRARY` (`src/lib/store.ts`), and has
   `/settings/sources` for the admin (determinations CK to CO).
-- **Both applications:** `POST /sync` with `OKF_SYNC_TOKEN` or the session
+- **The library:** `POST /sync` with `OKF_SYNC_TOKEN` or the session
   of the admin; **`@okfmono/okf-next`:** `sync-route`;
   **`@okfmono/okf-react`:** `source-manager` and `adminLinks` of the menu;
   **`@okfmono/okf-accounts`:** the permission `sources`.
@@ -214,13 +199,12 @@ Update after every step.
   `FavoriteList`; `AccountMenu` links the favorites.
 - **`@okfmono/okf-next`:** `PageRating`, `FavoritesPage`, `rateAction()`,
   `FAVORITES_PATH`; **`@okfmono/okf-accounts`:** the permission `rate`.
-- **Both applications:** the stars above the comments of every reading
+- **The library:** the stars above the comments of every reading
   page through the server action `ratePage()`, and `/favorites`.
 
 ## 2026-12-07: the image for a VPS
 
-- **`docker/`:** `Dockerfile` (the library; until decision 21 also the
-  viewer with `APP=bundle-viewer`), `build.sh`, `compose.vps.yml` behind Traefik,
+- **`docker/`:** `Dockerfile` (the library), `build.sh`, `compose.vps.yml` behind Traefik,
   `compose.traefik.yml`, the templates `vps.env.example` and
   `sources.env.example`, `backup.sh` and the empty seed `library.json`
   (determinations CY to DF).
@@ -233,12 +217,11 @@ Update after every step.
 
 ## 2026-12-07: one application
 
-- **`apps/bundle-viewer` is removed** (decision 21): the bundle library
+- **The bundle library** is the only application (decision 21): it
   takes `OKF_BUNDLE` as the short way to one bundle and opens it from the
   start page when the library holds one bundle and no folder
-  (determinations DG to DJ). Its browser tests the library lacked moved
-  over; `npm run test:e2e` runs the library only.
-- **`docker/`:** no build argument `APP` any more; `compose.vps.yml` and
+  (determinations DG to DJ); 49 browser tests pass.
+- **`docker/`:** `compose.vps.yml` and
   `vps.env.example` pass `OKF_BUNDLE`, `INSTALL.md` shows one mounted
   bundle. The workflow "Image" passes the variables of the backup with
   `sudo env`, since `sudo -E` dropped them on the runner.
