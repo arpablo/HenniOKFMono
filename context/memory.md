@@ -226,6 +226,12 @@ when an unexpected error occurs. New entries with date.
 - **React renders `autoComplete` as written** in `renderToStaticMarkup`;
   a test looks for other attributes.
 
+- **The start page of a bundle has the empty route** `""` (2026-12-08).
+  A check of the form `route === ""` or `bundle && route` refuses it: the
+  comments on the start page failed with "The input is not complete"
+  until the checks asked for `route !== null` instead. The browser tests
+  had commented only on pages below the start page.
+
 ## Trying components in a browser
 
 - **Turbopack does not compile outside its root** (2026-12-06): a

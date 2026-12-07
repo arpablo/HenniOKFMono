@@ -125,7 +125,7 @@ State: 2026-12-06.
 | `graph-view.tsx` | the graph of a bundle with notices | `GraphView` |
 | `head-line.tsx` | the head line of a page | `HeadLinePage`, `HeadLine` |
 | `i18n.ts` | languages, Intl tags, format() | `LOCALES`, `Locale`, `DEFAULT_LOCALE`, `INTL_LOCALE`, `isLocale`, `toLocale`, `format` |
-| `icons.tsx` | line icons | `PersonIcon`, `GroupIcon`, `GearIcon`, `ToolIcon`, `ReviewedIcon`, `ConfirmedIcon`, `UnverifiedIcon`, `ClockIcon`, `ArchiveIcon`, `DraftIcon` |
+| `icons.tsx` | line icons | `PersonIcon`, `GroupIcon`, `GearIcon`, `ToolIcon`, `ReviewedIcon`, `ConfirmedIcon`, `UnverifiedIcon`, `ClockIcon`, `ArchiveIcon`, `DraftIcon`, `CloseIcon` |
 | `image-viewer.tsx` | the dialog for images of a page body (client) | `VIEWER_IMAGES`, `ImageViewer` |
 | `labels-de.ts` | the German labels | `okfDe` |
 | `labels-en.ts` | the English labels and their type | `okfEn`, `OkfLabels` |

@@ -80,7 +80,8 @@ export function commentsRoute(pageTitle: PageTitle, prepare?: Prepare) {
       }
       const bundle = p.get("bundle");
       const route = p.get("route");
-      const page = bundle && route ? { bundle, route } : null;
+      // The start page of a bundle has the empty route.
+      const page = bundle && route !== null ? { bundle, route } : null;
       const list: CommentList = {
         canWrite: mayComment(who),
         canArchive: moderates(who),

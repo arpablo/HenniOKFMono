@@ -105,6 +105,21 @@ test.describe("as a user", () => {
     await expect(place).not.toHaveAttribute("data-comments", /./);
   });
 
+  test("comments on the start page of a bundle, whose route is empty", async ({ page }) => {
+    await page.goto(READ.replace(/\/read$/, ""));
+    await page.getByRole("button", { name: "Comment mode" }).click();
+    const bar = page.locator(".okf-comment-bar");
+    await bar.getByRole("button", { name: "Comments on this page" }).click();
+    const dialog = page.getByRole("dialog", { name: "Comments" });
+    await dialog.getByLabel("New comment").fill("On the start page.");
+    await dialog.getByRole("button", { name: "Save comment" }).click();
+    await expect(dialog.getByRole("status")).toHaveText("The comment is saved.");
+    await dialog.getByRole("button", { name: "Close" }).first().click();
+    await page.reload();
+    await expect(bar.getByRole("button", { name: "Comments on this page (1)" })).toBeVisible();
+    await bar.getByRole("button", { name: "End" }).click();
+  });
+
   test("lists the own comments and opens one at its place", async ({ page }) => {
     const answer = await page.request.post("/api/comments", {
       data: {

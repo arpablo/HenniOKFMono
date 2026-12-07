@@ -140,10 +140,10 @@ export function registerCommentTools(
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     async ({ bundle, route, state, limit, offset }) => {
-      if (route && !bundle) return failure("A route needs its bundle.");
+      if (route !== undefined && !bundle) return failure("A route needs its bundle.");
       if (bundle && !visible(bundle)) return failure(`There is no bundle "${bundle}".`);
       const all = await store.list({
-        page: bundle && route ? { bundle, route } : null,
+        page: bundle && route !== undefined ? { bundle, route } : null,
         state: state ?? "open",
       });
       const matching = all.filter((c) => visible(c.bundle) && (!bundle || c.bundle === bundle));

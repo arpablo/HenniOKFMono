@@ -154,7 +154,8 @@ export function checkInput(input: unknown): CommentInput {
   const r = only(input, ["bundle", "route", "element", "kind", "excerpt", "text"]);
   const bundle = text(r, "bundle", COMMENT_LIMITS.bundle);
   const route = text(r, "route", COMMENT_LIMITS.route);
-  if (bundle === "" || route === "") throw schema("A page is needed.");
+  // The start page of a bundle has the empty route.
+  if (bundle === "") throw schema("A page is needed.");
   const element = text(r, "element", COMMENT_LIMITS.element, "");
   if (!ELEMENT.test(element)) throw schema("The element is no element ID.");
   const kind = r.kind ?? "paragraph";

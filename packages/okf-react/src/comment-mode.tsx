@@ -9,6 +9,7 @@ import {
   UNDONE,
 } from "@okfmono/okf-comments/model";
 import { type Locale, format } from "./i18n";
+import { CloseIcon } from "./icons";
 import type { OkfLabels } from "./labels-en";
 import { rememberedCommentMode, setCommentMode, useCommentMode } from "./comment-mode-state";
 import { formatInstant } from "./time";
@@ -384,8 +385,14 @@ export function CommentMode({
               <h2 id="okf-comment-dialog-title" className="okf-style-dialog__title">
                 {C.dialog}
               </h2>
-              <button type="button" onClick={close} className="okf-link">
-                {C.close}
+              <button
+                type="button"
+                onClick={close}
+                aria-label={C.close}
+                title={C.close}
+                className="okf-dialog-close"
+              >
+                <CloseIcon />
               </button>
             </div>
             <div className="okf-style-dialog__body okf-comment-dialog__body">

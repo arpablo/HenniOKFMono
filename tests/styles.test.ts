@@ -72,6 +72,7 @@ describe("the style sheet of the components", () => {
       ".okf-comment__body",
       ".okf-comment-bar",
       ".okf-comment-list__filter",
+      ".okf-dialog-close",
       ":root[data-comment-mode] [data-comments]::after",
       '.okf-notice[data-kind="error"]',
     ]) {

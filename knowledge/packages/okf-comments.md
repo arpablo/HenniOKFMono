@@ -3,14 +3,15 @@ type: Package
 title: "@okfmono/okf-comments"
 description: The comments and the star ratings of signed-in accounts on a page of a bundle, by bundle and route, in the database of the accounts; comments on a place of the page with replies and the states open and archived, ratings from one to five stars with an average open to everyone.
 tags: [package, comments, ratings, accounts, sqlite]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T18:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T19:00:00Z" }
 ---
 
 # What it is for
 
 `@okfmono/okf-comments` keeps what users write about a page and how many
 stars they give it. A comment belongs to a page by the slug of its bundle
-and its route, never to a file, and to a place of the page: a paragraph,
+and its route (empty for the start page of a bundle), never to a file,
+and to a place of the page: a paragraph,
 list item, table, heading or image by the element ID the renderer of
 [@okfmono/okf-react](okf-react.md) gives it, or the page as a whole. The
 bundle itself is not changed. It imports

@@ -1,6 +1,7 @@
 "use client";
 
 import { type ReactNode, useEffect, useId, useRef } from "react";
+import { CloseIcon } from "./icons";
 import type { OkfLabels } from "./labels-en";
 
 /**
@@ -49,8 +50,14 @@ export function StyleDialog({
             <h2 id={id} className="okf-style-dialog__title">
               {title}
             </h2>
-            <button type="button" onClick={close} className="okf-link">
-              {t.styles.close}
+            <button
+              type="button"
+              onClick={close}
+              aria-label={t.styles.close}
+              title={t.styles.close}
+              className="okf-dialog-close"
+            >
+              <CloseIcon />
             </button>
           </div>
           <div className="okf-style-dialog__body">{children}</div>

@@ -80,6 +80,9 @@ describe("the inputs", () => {
     expect(refused({ ...PAGE, text: "x", author: "me" })).toBe("schema");
     expect(refused({ ...PAGE, text: "x", element: "a b" })).toBe("schema");
     expect(refused({ ...PAGE, text: "x", kind: "warning" })).toBe("schema");
+    // The start page of a bundle has the empty route; a bundle is needed.
+    expect(refused({ ...PAGE, route: "", text: "x" })).toBeNull();
+    expect(refused({ ...PAGE, bundle: "", text: "x" })).toBe("schema");
     expect(refused({ ...PAGE, text: " \n " })).toBe("empty");
     expect(refused({ ...PAGE, text: "x".repeat(COMMENT_LIMITS.text + 1) })).toBe("tooLarge");
     expect(refused({ bundle: "shop", text: "x" })).toBe("schema");
