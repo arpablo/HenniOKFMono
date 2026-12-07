@@ -1,0 +1,17 @@
+# Applies to docker/Dockerfile (BuildKit reads <Dockerfile>.dockerignore next
+# to it). The build context is the root of the repository.
+#
+# Dependencies and results are made in the image, data is mounted, secrets
+# stay outside.
+**/node_modules
+**/.next
+.git
+**/.data*
+**/test-results
+**/playwright-report
+coverage
+**/.env
+**/.env.local
+**/*.tsbuildinfo
+.claude
+.DS_Store

@@ -1,3 +1,4 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 /**
@@ -17,6 +18,11 @@ const config: NextConfig = {
     "@okfmono/okf-styles",
   ],
   serverExternalPackages: ["better-sqlite3"],
+  // The image of docker/Dockerfile runs the server of the standalone output.
+  // The root of the workspace is its root, so that the packages and the
+  // modules they need are traced along.
+  output: "standalone",
+  outputFileTracingRoot: path.join(import.meta.dirname, "../.."),
   poweredByHeader: false,
   // A cover image of a folder has up to 10 MB; a server action takes 1 MB by default.
   experimental: { serverActions: { bodySizeLimit: "11mb" } },

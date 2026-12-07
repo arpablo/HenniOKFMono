@@ -1,0 +1,44 @@
+# Traefik for a VPS that has Docker but no Traefik yet. It listens on 80 and
+# 443, sends every request on 80 on to https, and fetches the certificates
+# from Let's Encrypt. The names fit the defaults of docker/compose.vps.yml:
+# the network traefik-proxy, the entry point websecure and the resolver
+# letsencrypt.
+#
+#   docker network create traefik-proxy
+#   docker compose -f docker/compose.traefik.yml up -d
+#
+# ACME_EMAIL in docker/.env receives the notices of Let's Encrypt.
+
+name: traefik
+
+services:
+  traefik:
+    image: traefik:v3
+    container_name: traefik
+    command:
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --providers.docker.network=traefik-proxy
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entrypoint.to=websecure
+      - --entrypoints.web.http.redirections.entrypoint.scheme=https
+      - --entrypoints.websecure.address=:443
+      - --certificatesresolvers.letsencrypt.acme.email=${ACME_EMAIL:?ACME_EMAIL must be set}
+      - --certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json
+      - --certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=web
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - letsencrypt:/letsencrypt
+    networks:
+      - traefik-proxy
+    restart: unless-stopped
+
+volumes:
+  letsencrypt:
+
+networks:
+  traefik-proxy:
+    external: true

@@ -35,6 +35,9 @@ OKF_LIBRARY=../../examples/library.json npm run dev --workspace=apps/bundle-libr
 npm run test:e2e   # the browser tests of both
 ```
 
+[`INSTALL.md`](INSTALL.md) puts the bundle library on a VPS with Docker and
+Traefik, step by step.
+
 The folder [`knowledge/`](knowledge/index.md) is an OKF bundle that
 explains the structure and the packages of this repository, for people and
 for language models. Start with

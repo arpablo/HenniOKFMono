@@ -3,7 +3,7 @@ type: Reference
 title: Repository layout
 description: Every directory and every file of the root of the repository with its task, and the layout inside a package.
 tags: [structure, files, layout]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T12:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T23:00:00Z" }
 ---
 
 # The root
@@ -12,6 +12,7 @@ generated: { by: claude-code/2.1.337, at: "2026-12-07T12:00:00Z" }
 AGENTS.md              rules and state of knowledge for people and agents
 CLAUDE.md              loads AGENTS.md for Claude Code
 README.md              the short introduction for visitors
+INSTALL.md             installing the bundle library on a VPS with Docker and Traefik
 LICENSE, NOTICE        Apache 2.0 and the attribution notice
 package.json           the workspace: scripts and development dependencies
 package-lock.json      the lock file; install with npm ci
@@ -29,6 +30,11 @@ tests/                 tests across packages, and the test of knowledge/
 test-support/          helpers shared by the tests of every package
 context/               status, decisions, learnings, inventory of the code
 knowledge/             this bundle
+docker/                the image (Dockerfile, build.sh), Compose for a VPS and for
+                       Traefik, the templates of docker/.env and docker/sources.env,
+                       the backup, and the empty seed library.json
+.github/workflows/     check.yml on every push; image.yml builds and publishes the
+                       image after a green check of main
 ```
 
 # Inside a package

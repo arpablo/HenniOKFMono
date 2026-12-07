@@ -478,4 +478,31 @@ AT to BG were withdrawn by decision 17.
   default, with a slider from one to five that keeps `min` in the
   address; there is no view of the ratings of all accounts.
 
-The next determination gets the letter CY.
+- **CY. The image holds the bundle library by default**; the build
+  argument `APP=bundle-viewer` builds the viewer from the same
+  `docker/Dockerfile`. Compose, backup and workflow are written for the
+  library only.
+- **CZ. Both applications build with `output: "standalone"`** and the root
+  of the workspace as `outputFileTracingRoot`; `next start` keeps working
+  with a warning, as in the earlier application.
+- **DA. The container listens on port 3000** and keeps its data in
+  `/data`, as the user `node` (UID 1000); the data directory on the VPS
+  defaults to `/srv/okf-library`, the container and the Compose project
+  are called `okf-library`.
+- **DB. A new instance starts with an empty library**
+  (`docker/library.json`, title "Library"); the example bundles lie in
+  the image and are chosen with `OKF_LIBRARY=/app/examples/library.json`.
+- **DC. The tokens of Git sources come from `docker/sources.env`,**
+  optional, through `env_file`, so that a new source needs no change of
+  the Compose file.
+- **DD. `docker/compose.traefik.yml` brings a Traefik** for a VPS that has
+  none, with the names the library expects by default; the earlier
+  application assumed one was there.
+- **DE. The workflow "Image" publishes to the registry of the owner** of
+  the repository as `okf-bundle-library`, named from
+  `github.repository_owner`, and runs the backup against the started
+  image before it publishes.
+- **DF. `INSTALL.md` lies at the root**, beside `README.md`, in English
+  like every file of the repository.
+
+The next determination gets the letter DG.

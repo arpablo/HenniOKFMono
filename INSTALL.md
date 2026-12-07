@@ -1,0 +1,449 @@
+# Installing the bundle library on a VPS
+
+This guide puts the bundle library (`apps/bundle-library`) on a virtual
+server with Docker, such as a VPS of Hostinger, behind Traefik with a
+certificate of Let's Encrypt. At the end the library answers at
+`https://<subdomain>.<domain>`, you are its admin, and a daily backup runs.
+
+Everything runs as `root` on the VPS unless a step says otherwise. Text in
+angle brackets, such as `<subdomain>.<domain>`, stands for your own value.
+
+## Contents
+
+1. [What you get](#what-you-get)
+2. [What you need](#what-you-need)
+3. [Step 1: prepare the VPS](#step-1-prepare-the-vps)
+4. [Step 2: point the domain at the VPS](#step-2-point-the-domain-at-the-vps)
+5. [Step 3: Traefik](#step-3-traefik)
+6. [Step 4: get the files onto the VPS](#step-4-get-the-files-onto-the-vps)
+7. [Step 5: the image](#step-5-the-image)
+8. [Step 6: the data directory](#step-6-the-data-directory)
+9. [Step 7: the settings in docker/.env](#step-7-the-settings-in-dockerenv)
+10. [Step 8: start and check](#step-8-start-and-check)
+11. [Step 9: the first admin](#step-9-the-first-admin)
+12. [Step 10: bundles, sources and folders](#step-10-bundles-sources-and-folders)
+13. [Updating and going back](#updating-and-going-back)
+14. [Backup and restore](#backup-and-restore)
+15. [Reading the sources from outside](#reading-the-sources-from-outside)
+16. [Troubleshooting](#troubleshooting)
+17. [The bundle viewer instead of the library](#the-bundle-viewer-instead-of-the-library)
+
+## What you get
+
+| File | What it is |
+| --- | --- |
+| `docker/Dockerfile` | the image: the server of the library on Node 22, with `git` for Git sources, running as the user `node` (UID 1000) on port 3000 |
+| `docker/build.sh` | builds the image with its commit and build time, which `/status` shows |
+| `docker/compose.vps.yml` | the library on the VPS, attached to the network of Traefik |
+| `docker/compose.traefik.yml` | Traefik itself, for a VPS that has none yet |
+| `docker/vps.env.example` | the template of `docker/.env`, the settings of the VPS |
+| `docker/sources.env.example` | the template of `docker/sources.env`, the tokens of Git sources |
+| `docker/backup.sh` | the backup of the data directory |
+| `docker/library.json` | the empty library the image starts with |
+| `.github/workflows/image.yml` | builds the image after every green check of `main`, starts it once, and publishes it to the GitHub Container Registry |
+
+The image holds no data. Everything the instance keeps lies in one
+directory on the VPS, mounted into the container at `/data`:
+
+| In the data directory | What | Backed up |
+| --- | --- | --- |
+| `library.json` | the sources and folders of the library, as the admin changes them | yes |
+| `users/` | accounts, comments and ratings (`users.sqlite`) and the generated session secret | yes |
+| `styles/` | the chosen and the custom style variants | yes |
+| `folder-images/` | uploaded cover images of folders | yes |
+| `index.sqlite`, `storage/` | the search index and the fetched sources | no, built anew |
+
+## What you need
+
+- **A VPS** with a 64-bit x86 processor. At Hostinger a plan such as KVM 1
+  is enough when the image is built by GitHub (way A in step 5). To build
+  the image on the VPS itself (way B), take at least 4 GB of memory.
+- **A domain** whose DNS you can change, for a subdomain such as
+  `<subdomain>.<domain>`.
+- **A GitHub account** with access to this repository, for way A or to
+  clone a private repository.
+- **SSH** on your computer: a terminal on macOS or Linux, PowerShell or
+  Windows Terminal on Windows.
+
+## Step 1: prepare the VPS
+
+1. In hPanel of Hostinger choose the operating system template **Ubuntu
+   24.04 with Docker** for the VPS. It comes with Docker and Docker Compose.
+   Choosing a template reinstalls the VPS and deletes what is on it.
+2. Note the IP address of the VPS and the root password, or add your SSH
+   key in hPanel.
+3. Connect:
+
+   ```bash
+   ssh root@<ip-address>
+   ```
+
+4. Check that Docker and Compose run:
+
+   ```bash
+   docker --version
+   docker compose version
+   ```
+
+   Compose needs version 2.24 or newer (the setting `env_file` with
+   `required: false` needs it).
+5. Open only the ports 22 (SSH), 80 and 443 in the firewall of the VPS
+   (in hPanel, or with `ufw`). Port 3000 of the container is never opened:
+   only Traefik talks to it.
+6. Bring the system up to date:
+
+   ```bash
+   apt update && apt upgrade -y
+   ```
+
+## Step 2: point the domain at the VPS
+
+At the provider of your domain create the records for the subdomain:
+
+| Type | Name | Value |
+| --- | --- | --- |
+| `A` | `<subdomain>` | the IPv4 address of the VPS |
+| `AAAA` | `<subdomain>` | the IPv6 address of the VPS, if it has one |
+
+Check from your computer, after a few minutes:
+
+```bash
+nslookup <subdomain>.<domain>
+```
+
+It must name the address of the VPS before Traefik can get a certificate.
+
+## Step 3: Traefik
+
+Traefik accepts the requests on ports 80 and 443, gets the certificate and
+passes each request to the right container. Look whether one already runs:
+
+```bash
+docker ps --format '{{.Names}}  {{.Image}}' | grep -i traefik
+```
+
+### a) Traefik runs already
+
+Hostinger's Docker Manager, for instance, can set one up. Then the library
+needs three of its names: its network, its entry point for HTTPS and its
+certificate resolver. With the name of the container from the first column
+as `<traefik>`:
+
+```bash
+docker inspect <traefik> --format '{{range $n, $_ := .NetworkSettings.Networks}}{{$n}} {{end}}'
+docker inspect <traefik> --format '{{join .Args " "}}' | tr ' ' '\n' | grep -E 'entrypoints|certresolver'
+```
+
+The first command names the network, the second the entry points (such as
+`--entrypoints.websecure.address=:443`, entry point `websecure`) and the
+resolver (such as `--certificatesresolvers.letsencrypt.acme...`, resolver
+`letsencrypt`). If Traefik is configured by a file instead of arguments,
+look into that file. Write the three names down for step 7.
+
+### b) No Traefik yet
+
+The repository brings one. After step 4, when the files are on the VPS:
+
+```bash
+docker network create traefik-proxy
+cd /opt/okf-library
+echo 'ACME_EMAIL=<your-email>' >> docker/.env      # or set it in step 7
+docker compose -f docker/compose.traefik.yml --env-file docker/.env up -d
+```
+
+Its names are the defaults of the library: network `traefik-proxy`, entry
+point `websecure`, resolver `letsencrypt`. Let's Encrypt sends notices
+about the certificates to `ACME_EMAIL`.
+
+## Step 4: get the files onto the VPS
+
+The VPS needs only the folder `docker/` of the repository. The simplest is a
+clone:
+
+```bash
+git clone https://github.com/<github-user>/<repository>.git /opt/okf-library
+```
+
+While the repository is private, Git asks for a username and a password:
+your GitHub username, and as password a fine-grained personal access token
+with only "Contents: Read-only" for this repository. Never put the token
+into the address.
+
+## Step 5: the image
+
+There are two ways. Way A is the usual one.
+
+### Way A: from the GitHub Container Registry
+
+The workflow "Image" builds the image after every green run of "Check" on
+`main`, starts it once in GitHub Actions, and then publishes it as
+`ghcr.io/<github-user>/okf-bundle-library` with the tags `latest`, the short
+commit and the date. To build it the first time without a new commit: on
+GitHub, "Actions", "Image", "Run workflow".
+
+The package is private at first. The VPS logs in once with a personal
+access token (classic) that has only the scope `read:packages`; a
+fine-grained token cannot read the registry:
+
+```bash
+docker login ghcr.io -u <github-user>
+```
+
+Paste the token at "Password". Docker keeps it in
+`/root/.docker/config.json` for every later pull. In step 7:
+
+```text
+OKF_IMAGE=ghcr.io/<github-user>/okf-bundle-library:latest
+```
+
+If the package is made public on GitHub (package settings, "Change
+visibility"), the login falls away.
+
+### Way B: build on the VPS
+
+```bash
+cd /opt/okf-library
+docker/build.sh -t okf-bundle-library
+```
+
+This takes some minutes and needs at least 4 GB of memory. In step 7:
+
+```text
+OKF_IMAGE=okf-bundle-library
+OKF_PULL_POLICY=never
+```
+
+## Step 6: the data directory
+
+The container runs as UID 1000, so the directory belongs to UID 1000:
+
+```bash
+mkdir -p /srv/okf-library && chown 1000:1000 /srv/okf-library
+```
+
+## Step 7: the settings in docker/.env
+
+```bash
+cd /opt/okf-library
+cp docker/vps.env.example docker/.env
+chmod 600 docker/.env
+nano docker/.env
+```
+
+| Variable | Value |
+| --- | --- |
+| `OKF_IMAGE` | the image of step 5, required |
+| `OKF_PULL_POLICY` | `never` for an image built on the VPS; otherwise leave it out |
+| `OKF_HOST` | `<subdomain>.<domain>`, without `https://`, required |
+| `OKF_DATA_DIR` | `/srv/okf-library`, the directory of step 6 |
+| `OKF_SETUP_TOKEN` | a random word for the first admin: `openssl rand -hex 32` |
+| `OKF_SYNC_TOKEN` | a random word for `POST /sync`, made the same way; may stay empty |
+| `OKF_AUTH_SECRET` | the session secret, at least 32 characters; empty means it is generated once in the data directory |
+| `OKF_LIBRARY` | leave it out for an empty library; `/app/examples/library.json` starts with the five example bundles |
+| `OKF_STYLE` | optional: `okf`, `standard` or `elegant` while the admin has chosen none |
+| `TRAEFIK_NETWORK`, `TRAEFIK_ENTRYPOINT`, `TRAEFIK_CERTRESOLVER` | the three names of step 3 |
+| `ACME_EMAIL` | only with Traefik of step 3 b |
+
+From `OKF_HOST` the Compose file sets `OKF_URL` to `https://<subdomain>.<domain>`,
+the main address to which passkeys are bound. `OKF_LIBRARY` is read only on
+the very first start: the library then lies in the data directory as
+`library.json`, and the admin changes it in the browser.
+
+Whoever can read `docker/.env` knows the tokens, hence `chmod 600`. The
+file stays on the VPS and is never committed (`.gitignore` lists it).
+
+## Step 8: start and check
+
+```bash
+docker compose -f /opt/okf-library/docker/compose.vps.yml up -d
+```
+
+Compose pulls the image (way A), attaches the container `okf-library` to
+the network of Traefik and starts it. Traefik gets the certificate at the
+first request.
+
+```bash
+docker logs okf-library
+```
+
+shows "There is no account yet: create the first admin on the page
+/sign-in with the setup token." Then, from the VPS or your computer:
+
+```bash
+curl -s -o /dev/null -w '%{http_code}\n' https://<subdomain>.<domain>/sign-in
+curl -s -o /dev/null -w '%{http_code}\n' https://<subdomain>.<domain>/
+curl -s -o /dev/null -w '%{http_code}\n' https://<subdomain>.<domain>/status
+```
+
+| Answer | Meaning |
+| --- | --- |
+| 200 for `/sign-in` and `/` | the library runs; reading is open to everyone |
+| 307 for `/status` | right: the page needs an admin and sends a guest to sign in |
+| 502 just after the start | too early; wait a few seconds |
+| 502 after a minute | read `docker logs okf-library` |
+| 404 | `OKF_HOST` or the entry point in `docker/.env` is wrong, or the container is not in the network of Traefik |
+| a certificate error | the DNS of step 2 does not point at the VPS yet, or the resolver name is wrong; read `docker logs <traefik>` |
+
+## Step 9: the first admin
+
+1. Open `https://<subdomain>.<domain>/sign-in` in the browser. As long as
+   there is no account, the page shows "Create the first admin".
+2. Enter the setup token from `docker/.env`, your name, a username (3 to
+   30 lowercase letters, digits, dots or underscores) and a password of at
+   least 10 characters.
+3. Sign in. The menu with your name now leads to "Users", "Layout",
+   "Status", "Sources" and "Folders".
+4. Under "Users" create further accounts: users read, comment and rate;
+   admins also manage; an agent reads over MCP with an API key, shown
+   once.
+5. Optionally add a passkey under your own account.
+6. The setup token is no longer needed. Empty `OKF_SETUP_TOKEN` in
+   `docker/.env` and apply it with `docker compose -f
+   /opt/okf-library/docker/compose.vps.yml up -d`.
+
+`/status` now shows the commit of the image under "Version".
+
+## Step 10: bundles, sources and folders
+
+A bundle reaches the library through a source:
+
+- **A Git repository**, the usual case on a VPS. Under "Sources" (`/settings/sources`)
+  add it with an id, its address (`https://...`), optionally a branch or
+  tag, a path inside the repository, and whether it holds one bundle or a
+  collection of bundles. A private repository needs a token: give the
+  source a token variable such as `OKF_SOURCE_HANDBOOK`, and write the
+  token into `docker/sources.env` on the VPS:
+
+  ```bash
+  cd /opt/okf-library
+  cp docker/sources.env.example docker/sources.env
+  chmod 600 docker/sources.env
+  nano docker/sources.env          # OKF_SOURCE_HANDBOOK=<token>
+  docker compose -f docker/compose.vps.yml up -d
+  ```
+
+  The token needs only read access to that repository. The settings page
+  says whether the variable is set, never its value.
+- **A directory or a zip file** on the VPS. These are not created in the
+  browser: a path on the server stays with whoever runs it. Mount the
+  directory into the container with a further line under `volumes` in
+  `docker/compose.vps.yml`, such as `- /srv/bundles:/bundles:ro`, and name
+  `/bundles/...` in `/srv/okf-library/library.json`; then restart.
+
+Under "Status" "Read now" reads every source at once; otherwise the library
+looks every 60 seconds (`OKF_REFRESH_SECONDS`). Under "Folders"
+(`/settings/folders`) sort the bundles into folders with a cover image of
+up to 10 MB.
+
+## Updating and going back
+
+Way A: after a green run of "Image" on GitHub,
+
+```bash
+docker compose -f /opt/okf-library/docker/compose.vps.yml up -d
+```
+
+pulls the new `latest` and replaces the container; the data stays. Way B:
+first `git -C /opt/okf-library pull` and `docker/build.sh -t okf-bundle-library`,
+then the same command.
+
+To go back to an earlier state, name its tag, the short commit or the date,
+in `docker/.env`:
+
+```text
+OKF_IMAGE=ghcr.io/<github-user>/okf-bundle-library:<commit>
+```
+
+and run `up -d` again. Remove old images now and then with
+`docker image prune`.
+
+## Backup and restore
+
+`docker/backup.sh` writes an archive of everything that is not derived to
+`/srv/okf-library-backup`, copies the database of the accounts with the
+backup function of SQLite inside the running container, checks the copy,
+and removes archives older than 14 days:
+
+```bash
+/opt/okf-library/docker/backup.sh
+```
+
+Daily at 03:15, with a log:
+
+```bash
+crontab -e
+```
+
+```text
+15 3 * * * /opt/okf-library/docker/backup.sh >> /var/log/okf-library-backup.log 2>&1
+```
+
+| Variable | Default | What |
+| --- | --- | --- |
+| `OKF_DATA_DIR` | `/srv/okf-library` | the data directory |
+| `BACKUP_DIR` | `/srv/okf-library-backup` | where the archives go |
+| `BACKUP_DAYS` | `14` | how many days archives are kept |
+| `BACKUP_CONTAINER` | `okf-library` | the running container |
+| `BACKUP_COPY_TO` | empty | an `rsync` target for a second copy on another machine |
+
+A backup only on the same VPS does not survive the loss of the VPS: set
+`BACKUP_COPY_TO`, or fetch the archives regularly. Hostinger also offers
+snapshots of the whole VPS.
+
+To restore:
+
+```bash
+docker compose -f /opt/okf-library/docker/compose.vps.yml down
+mkdir -p /srv/okf-library.restore
+tar -xzf /srv/okf-library-backup/okf-library-<time>.tar.gz -C /srv/okf-library.restore
+mv /srv/okf-library /srv/okf-library.old && mv /srv/okf-library.restore /srv/okf-library
+chown -R 1000:1000 /srv/okf-library
+docker compose -f /opt/okf-library/docker/compose.vps.yml up -d
+```
+
+The index and the fetched sources are built anew at the start. Remove
+`/srv/okf-library.old` once everything works.
+
+## Reading the sources from outside
+
+With `OKF_SYNC_TOKEN` set, a script or the webhook of a Git host reads the
+sources at once, instead of waiting for the next look:
+
+```bash
+curl -X POST -H "Authorization: Bearer <sync-token>" https://<subdomain>.<domain>/sync
+```
+
+The token goes only in the header, never in the address; a token in the
+query is refused with 400.
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| `OKF_IMAGE must be set` or `OKF_HOST must be set` | the value is missing in `docker/.env`, or Compose was started from elsewhere without it: always name the file with `-f`, so that Compose reads `docker/.env` beside it |
+| `network traefik-proxy declared as external, but could not be found` | the name of the network differs (step 3 a), or it does not exist yet (step 3 b) |
+| `denied` or `unauthorized` when pulling | `docker login ghcr.io` is missing or the token lacks `read:packages` (step 5 A) |
+| `EACCES` or `permission denied` under `/data` in the log | the data directory does not belong to UID 1000: `chown -R 1000:1000 /srv/okf-library` |
+| the page says no library is configured | `library.json` was removed from the data directory, and `OKF_LIBRARY` names no file; set it or put the file back |
+| "Create the first admin" says the token is missing | `OKF_SETUP_TOKEN` is empty; set it and run `up -d` |
+| signing in with a passkey fails | `OKF_HOST` differs from the address in the browser; passkeys are bound to that host |
+| a Git source shows an error | read it under "Sources" and on `/status`; a private repository needs its token in `docker/sources.env`, and the VPS must reach the Git host |
+| the build on the VPS stops without a reason | too little memory; use way A, or add swap |
+
+The log of the library: `docker logs -f okf-library`. The state of the
+instance, the version, the tokens as set or not set, and the last reading
+of the sources: `https://<subdomain>.<domain>/status` as admin.
+
+## The bundle viewer instead of the library
+
+The image can also hold the bundle viewer, which shows one bundle:
+
+```bash
+docker/build.sh --build-arg APP=bundle-viewer -t okf-bundle-viewer
+```
+
+It reads `OKF_BUNDLE`, the path of the bundle inside the container, such as
+a mounted directory; the variables of accounts, styles and `/sync` are the
+same. `docker/compose.vps.yml` is written for the library; for the viewer,
+copy it, set `OKF_IMAGE`, add `OKF_BUNDLE` and the mount of the bundle, and
+give router, service and container another name.

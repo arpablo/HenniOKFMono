@@ -248,6 +248,18 @@ State: 2026-12-06.
 
 `test-support/routes.ts`: `routeFiles`. `test-support/helpers.ts`: `tempDir`, `cleanUp`, `CASE_SENSITIVE`, `writeFiles`, `makeBundle`, `FIXTURES`, `upstreamBundles`, `setIndex`, `PASSWORD`, `setAccounts`, `signInAs`, `idOf`.
 
+## `docker/`
+
+| File | What |
+| --- | --- |
+| `Dockerfile`, `Dockerfile.dockerignore` | the image of an application (`APP`, the library by default) from the standalone output |
+| `build.sh` | builds the image with `COMMIT` and `BUILT_AT` |
+| `compose.vps.yml` | the library behind Traefik on a VPS |
+| `compose.traefik.yml` | Traefik for a VPS without one |
+| `vps.env.example`, `sources.env.example` | the templates of `docker/.env` and `docker/sources.env` |
+| `backup.sh` | the backup of the data directory |
+| `library.json` | the empty seed of a library |
+
 ## Frame
 
-`package.json` (workspaces, scripts), `package-lock.json`, `tsconfig.json`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.editorconfig`, `.nvmrc`, `.gitignore`, `.github/workflows/check.yml`, `LICENSE`, `NOTICE`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `apps/README.md`, `knowledge/` (34 files).
+`package.json` (workspaces, scripts), `package-lock.json`, `tsconfig.json`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.editorconfig`, `.nvmrc`, `.gitignore`, `.github/workflows/check.yml`, `.github/workflows/image.yml`, `INSTALL.md`, `LICENSE`, `NOTICE`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `apps/README.md`, `knowledge/` (34 files).

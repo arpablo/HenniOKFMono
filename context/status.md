@@ -217,13 +217,27 @@ Update after every step.
 - **Both applications:** the stars above the comments of every reading
   page through the server action `ratePage()`, and `/favorites`.
 
+## 2026-12-07: the image for a VPS
+
+- **`docker/`:** `Dockerfile` (the library, or the viewer with
+  `APP=bundle-viewer`), `build.sh`, `compose.vps.yml` behind Traefik,
+  `compose.traefik.yml`, the templates `vps.env.example` and
+  `sources.env.example`, `backup.sh` and the empty seed `library.json`
+  (determinations CY to DF).
+- **`.github/workflows/image.yml`:** builds after a green "Check" on
+  `main`, starts the image, checks it with the backup, and publishes it.
+- **`INSTALL.md`:** the installation on a VPS, step by step.
+- Built and started locally without `git` in the image (the container of
+  the session reaches no Debian mirror); the full image is checked only by
+  the workflow.
+
 ## Open
 
 - The bundle viewer and the bundle library are tested with small bundles
   only, not with large ones, and not in Firefox or Safari; the library not
   with a Git source in the browser.
-- Running the applications as container images, and their operation
-  behind a proxy, are not described.
+- The image has not yet run on a real VPS, and the workflow "Image" has
+  not yet published it; it is built for amd64 only.
 - A dark variant of the tokens.
 - Publishing the packages to a registry.
 - Search: stemming.

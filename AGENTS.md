@@ -56,7 +56,8 @@ compiles them along with its own code.
 | `test-support/` | helpers shared by the tests |
 | `knowledge/` | the OKF bundle that explains the repository, entry `knowledge/index.md` |
 | `context/` | status, decisions, learnings, inventory |
-| `.github/workflows/` | the check on every push and pull request |
+| `docker/` | the image of an application, Compose for a VPS and for Traefik, the backup; `INSTALL.md` at the root describes the installation |
+| `.github/workflows/` | the check on every push and pull request, and the image after a green check of `main` |
 
 Working files of agents belong in a scratch directory outside the
 repository.
@@ -196,8 +197,8 @@ The full list is in `context/memory.md`.
 ## Open points
 
 - Both applications are tested with small bundles only, in Chromium only;
-  the library not with a Git source in the browser; container images and
-  their operation are not described.
+  the library not with a Git source in the browser. The image of
+  `docker/` has not yet run on a real VPS (`INSTALL.md`).
 - The packages are private and unpublished; whether and how to publish
   them to a registry is open.
 - Search: stemming is open.

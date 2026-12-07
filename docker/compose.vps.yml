@@ -1,0 +1,57 @@
+# The bundle library on a VPS with Docker and Traefik, such as a Hostinger
+# VPS with the Docker template and Traefik from its Docker Manager, or with
+# docker/compose.traefik.yml. Traefik takes the requests on port 443, fetches
+# the certificate and passes them to the container; port 3000 stays in the
+# Docker network. INSTALL.md describes every step.
+#
+#   cp docker/vps.env.example docker/.env      # then fill in the values
+#   docker compose -f docker/compose.vps.yml up -d
+#
+# The values live in docker/.env on the VPS, never in the repository.
+
+name: okf-library
+
+services:
+  library:
+    # The image from the GitHub Container Registry, or one built on the VPS
+    # with docker/build.sh (then OKF_PULL_POLICY=never).
+    image: ${OKF_IMAGE:?OKF_IMAGE must be set}
+    pull_policy: ${OKF_PULL_POLICY:-always}
+    container_name: okf-library
+    environment:
+      OKF_DATA: /data
+      # The seed of library.json, read only while the data directory has
+      # none: an empty library, or /app/examples/library.json.
+      OKF_LIBRARY: ${OKF_LIBRARY:-/app/seed/library.json}
+      # The main address; its host is the relying party of passkeys.
+      OKF_URL: https://${OKF_HOST:?OKF_HOST must be set}
+      OKF_SETUP_TOKEN: ${OKF_SETUP_TOKEN:-}
+      OKF_SYNC_TOKEN: ${OKF_SYNC_TOKEN:-}
+      OKF_AUTH_SECRET: ${OKF_AUTH_SECRET:-}
+      OKF_STYLE: ${OKF_STYLE:-}
+      OKF_REFRESH_SECONDS: ${OKF_REFRESH_SECONDS:-60}
+      OKF_SIGN_IN_LIMIT: ${OKF_SIGN_IN_LIMIT:-30}
+    # The tokens of Git sources, one line OKF_SOURCE_<NAME>=<token> each.
+    env_file:
+      - path: sources.env
+        required: false
+    volumes:
+      # The data directory of the instance. It belongs in the backup.
+      - ${OKF_DATA_DIR:-/srv/okf-library}:/data
+    networks:
+      - traefik
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=${TRAEFIK_NETWORK:-traefik-proxy}"
+      - "traefik.http.routers.okf-library.rule=Host(`${OKF_HOST}`)"
+      - "traefik.http.routers.okf-library.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}"
+      - "traefik.http.routers.okf-library.tls=true"
+      - "traefik.http.routers.okf-library.tls.certresolver=${TRAEFIK_CERTRESOLVER:-letsencrypt}"
+      - "traefik.http.services.okf-library.loadbalancer.server.port=3000"
+    restart: unless-stopped
+
+networks:
+  # The network Traefik is attached to. It exists already; Compose does not create it.
+  traefik:
+    external: true
+    name: ${TRAEFIK_NETWORK:-traefik-proxy}

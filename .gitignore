@@ -10,3 +10,7 @@ coverage/
 next-env.d.ts
 test-results/
 playwright-report/
+
+# The values of a VPS, in case it is a clone.
+docker/.env
+docker/sources.env

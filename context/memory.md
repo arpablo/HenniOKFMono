@@ -230,3 +230,19 @@ when an unexpected error occurs. New entries with date.
   rendered in Vitest.
 - **npm 11 warns about install scripts** it did not run
   (`@parcel/watcher` of the Tailwind CLI); the tests run all the same.
+
+## Docker
+
+- **Building the image in a cloud session** (2026-12-07): `dockerd` is
+  installed but not started (`dockerd &`); Docker Hub answers 429, so pull
+  `mirror.gcr.io/library/node:<tag>` and tag it as `node:<tag>`; the agent
+  proxy takes only HTTPS, refuses `deb.debian.org`, and is reached only
+  with `--network host` and its CA through `--build-context`. A test build
+  therefore needs a copy of the Dockerfile with that setup and without
+  `apt-get`; the full image is checked by the workflow "Image".
+- **The standalone output of the workspace** (2026-12-07) lies at
+  `.next/standalone/apps/<app>/server.js` with the modules at
+  `.next/standalone/node_modules`, and also traces `src/` and `e2e/` of the
+  application, which the image leaves out. `.next/static` and `public/`
+  are not copied by Next.js.
+
