@@ -120,6 +120,8 @@ On 2026-12-06:
 25. **The type of a page leads to the concepts of that type**
     (2026-12-08): at first within the bundle, with the choice of every
     bundle. Determination DO.
+26. **The bundle `knowledge/` is shown in the library under Knowledge**
+    (2026-12-08). Determination DP.
 
 ## Determined by Claude, confirmed
 
@@ -578,4 +580,15 @@ AT to BG were withdrawn by decision 17.
   the scope is 404. The heading and the name of the link are "Concepts of
   type {type}".
 
-The next determination gets the letter DP.
+- **DP. How the bundle of the repository comes into the library**
+  (decision 26): `examples/knowledge` is a symbolic link to
+  `../knowledge`; the source `examples` of `examples/library.json` is a
+  collection and follows a link to a directory, so the bundle has the slug
+  `knowledge` without a source of its own. `examples/library.json` gains
+  the folder `knowledge` named "Knowledge". The image copies `knowledge/`
+  to `/app/knowledge`, where the link of `/app/examples/knowledge` points.
+  An instance whose `library.json` was seeded earlier shows the bundle at
+  once, outside every folder; the folder the admin creates at
+  `/settings/folders`, since a seed is read only once.
+
+The next determination gets the letter DQ.

@@ -3,7 +3,7 @@ type: Application
 title: Bundle viewer
 description: The web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T13:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T14:00:00Z" }
 ---
 
 # What it is for
@@ -307,7 +307,9 @@ output of Next.js (`output: "standalone"` with the root of the workspace
 as `outputFileTracingRoot` in `next.config.ts`): Node 22 with `git`, the
 user `node` (UID 1000), port 3000, the data directory `/data`, and as seed
 an empty `library.json` (`/app/seed/library.json`) or the example bundles
-(`/app/examples/library.json`). `docker/compose.vps.yml` runs it behind
+(`/app/examples/library.json`), with the folder Knowledge that holds this
+bundle: `examples/knowledge` is a link to `knowledge/`, which the image
+copies to `/app/knowledge`. `docker/compose.vps.yml` runs it behind
 Traefik, after a short service `data-owner` that gives the data directory
 to UID 1000 before every start, `docker/backup.sh` backs up `library.json`, `users/`, `styles/`
 and `folder-images/`, and the workflow "Image" publishes it as

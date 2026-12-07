@@ -10,6 +10,7 @@ read as OKF 0.3 and is conformant (`tests/examples.test.ts`).
 | `okf-ga4/` | the example bundle of the OKF project over the Google Analytics 4 sample data set | Apache 2.0 |
 | `okf-stackoverflow/` | the example bundle of the OKF project over the Stack Overflow data set | Apache 2.0 |
 | `okf-crypto-bitcoin/` | the example bundle of the OKF project over the Bitcoin blockchain data set | Apache 2.0 |
+| `knowledge/` | a link to `../knowledge`, the bundle that explains this repository, so that the library shows it too; it is not an example and has its own test (`tests/knowledge.test.ts`) | Apache 2.0 |
 | `fina-s1/` | "Portafilter espresso machine Fina S1": the operating manual of an invented espresso machine in 32 pages, with photos, warning blocks, a glossary and trust fields | CC BY 4.0 |
 
 Where they come from and what was changed is in
@@ -23,7 +24,8 @@ OKF_LIBRARY=../../examples/library.json npm run dev --workspace=apps/bundle-view
 ```
 
 `library.json` names this folder as one source with one bundle per
-subfolder and sorts the bundles into two folders. One of them alone:
+subfolder and sorts the bundles into three folders: the OKF project,
+Machines, and Knowledge with the bundle of the repository. One of them alone:
 
 ```bash
 OKF_BUNDLE=../../examples/fina-s1 npm run dev --workspace=apps/bundle-viewer

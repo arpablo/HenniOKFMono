@@ -187,7 +187,8 @@ State: 2026-12-06.
 | `okf-acme-retail/`, `okf-ga4/`, `okf-stackoverflow/`, `okf-crypto-bitcoin/` | the example bundles of the OKF project, Apache 2.0, keys `x-` removed |
 | `fina-s1/` | the bundle of a coffee machine, CC BY 4.0, keys `x-` removed |
 | `LICENSE-APACHE-2.0`, `THIRD-PARTY.md`, `README.md` | licence, origins and changes, how to show them |
-| `library.json` | a library file for `apps/bundle-viewer` with two folders |
+| `library.json` | a library file for `apps/bundle-viewer` with three folders |
+| `knowledge` | a symbolic link to `../knowledge`, the bundle of the repository in the library |
 
 ## Tests
 

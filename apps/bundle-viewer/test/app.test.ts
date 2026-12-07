@@ -550,13 +550,14 @@ describe("the folders in the data directory", () => {
 });
 
 describe("the examples", () => {
-  it("are one library of five bundles in two folders", async () => {
+  it("are one library of six bundles in three folders, the bundle of the repository among them", async () => {
     process.env.OKF_LIBRARY = path.join(__dirname, "../../../examples/library.json");
     process.env.OKF_DATA = tempDir("bundle-viewer-examples");
     const state = await currentLibrary();
     expect(state.errors).toEqual([]);
     expect(state.bundles.map((b) => b.slug).sort()).toEqual([
       "fina-s1",
+      "knowledge",
       "okf-acme-retail",
       "okf-crypto-bitcoin",
       "okf-ga4",

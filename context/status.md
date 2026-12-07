@@ -261,6 +261,9 @@ Update after every step.
   `conceptsOfType()` in `packages/okf-index/src/type-pages.ts`, the type
   as a link in `HeadLine` and above the title, `/types/<type>` in the
   bundle viewer, for one bundle and for every bundle.
+- **The bundle `knowledge/` in the library of the examples** (decision 26,
+  determination DP): the link `examples/knowledge`, the folder Knowledge
+  in `examples/library.json`, `COPY knowledge` in `docker/Dockerfile`.
 
 ## Open
 
