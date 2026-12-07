@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
  * `bundle` (a slug) or `folder` (the identifier of a folder, with its
  * subfolders) and the facets `type`, `status`, `tier`, `stale` and
  * `current=1`; with `suggest=1` at most eight titles for the search field
- * instead. A query over 200 characters answers 400, an unknown folder 404,
+ * instead, with `bundle` only of that bundle. A query over 200 characters answers 400, an unknown folder 404,
  * no library or no index 503. Open to everyone; the messages stay English.
  */
 export async function GET(request: Request): Promise<Response> {
@@ -24,7 +24,7 @@ export async function GET(request: Request): Promise<Response> {
   const loaded = await loadLibrary();
   if (loaded.state !== "ready") return missing();
   if (params.get("suggest") === "1") {
-    const list = suggestions(q);
+    const list = suggestions(q, undefined, params.get("bundle") || null);
     return list === null ? missing() : Response.json({ suggestions: list }, NO_STORE);
   }
   const folderId = params.get("folder");

@@ -250,6 +250,9 @@ Update after every step.
   the reading page of the bundle viewer; the header, the footer and the
   language switch restyled; the token `--container-okf-page`, the reading
   width 46rem; the rules of the body of a page stand outside every layer.
+- **The menu and the search of the header** (decision 24, determination
+  DN): `HeaderMenu` and the new `SearchField` in `@okfmono/okf-react`,
+  `/settings` in the bundle viewer, `suggestions()` of one bundle.
 - **The mark** of the application in the header and as the icon of the
   page, in `apps/bundle-viewer/public/icons/` and `public/favicon.ico`.
 

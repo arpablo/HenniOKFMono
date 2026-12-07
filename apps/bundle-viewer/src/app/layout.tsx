@@ -2,14 +2,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ImageViewer } from "@okfmono/okf-react/image-viewer";
-import { SearchField } from "@okfmono/okf-react/search-field";
-import { HeaderAccountMenu } from "@okfmono/okf-next/pages";
-import { STYLE_PATHS } from "@okfmono/okf-next/paths";
+import { HeaderMenu } from "@okfmono/okf-react/header-menu";
+import { can } from "@okfmono/okf-accounts/roles";
+import {
+  ACCOUNT_PATHS,
+  FAVORITES_PATH,
+  STATUS_PATH,
+  STYLE_PATHS,
+  signInPath,
+} from "@okfmono/okf-next/paths";
+import { currentVisitor } from "@okfmono/okf-next/session";
 import { appliedShellTexts } from "@okfmono/okf-styles/store";
+import { HeaderSearch } from "../components/header-search";
 import { LanguageSwitch } from "../components/language-switch";
 import { getTexts } from "../i18n/server";
 import { ensureInstance } from "../lib/instance";
-import { FOLDERS_PATH, SOURCES_PATH } from "../lib/addresses";
+import { SETTINGS_PATH } from "../lib/addresses";
 import { loadLibrary } from "../lib/load";
 import { shellDefaults } from "../lib/shell";
 
@@ -38,14 +46,14 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-/** The muted links of the menu in the header. */
-const MENU_LINK = "text-okf-muted transition-colors hover:text-okf-ink";
-
 /** The frame of every page: header with the menu and the languages, the content, the footer. */
 export default async function Layout({ children }: { children: ReactNode }) {
   await ensureInstance();
   const { locale, t } = await getTexts();
   const shell = appliedShellTexts(await shellDefaults(locale));
+  // Who is signed in decides the items of the menu; the browser marks the current one.
+  const who = await currentVisitor();
+  const admin = who?.role === "admin";
   return (
     // The script sets the style variant on `html` before the first paint; React
     // must not take its attributes for a mismatch.
@@ -61,7 +69,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
           {t.app.skip}
         </a>
         <header className="okf-shell-header sticky top-0 z-40 border-b">
-          <div className="mx-auto flex max-w-okf-page flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-5">
+          <div className="mx-auto flex max-w-okf-page items-center justify-between gap-4 px-6 py-5">
             <Link href="/" className="site-brand text-okf-ink">
               {/* The mark is decoration: the word names the link. */}
               <img
@@ -73,35 +81,50 @@ export default async function Layout({ children }: { children: ReactNode }) {
               />
               <span data-shell="title">{shell.title}</span>
             </Link>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 md:gap-x-6">
-              <SearchField
-                action="/search"
-                suggest="/api/search?suggest=1"
-                label={t.searchPage.field}
-                placeholder={t.app.search}
+            <div className="flex items-center gap-5 md:gap-6">
+              <HeaderSearch
+                texts={{
+                  title: t.app.search,
+                  field: t.searchPage.field,
+                  placeholder: t.searchPage.placeholder,
+                  inBundle: t.searchPage.inBundle,
+                  placeholderBundle: t.searchPage.placeholderBundle,
+                }}
                 t={t}
               />
-              <nav aria-label={t.app.menu} className="flex items-center gap-x-6 text-[15px]">
-                <Link href="/graph" className={MENU_LINK}>
-                  {t.app.graph}
-                </Link>
-                <Link href="/tags" className={MENU_LINK}>
-                  {t.app.tags}
-                </Link>
-                <Link href="/about" className={MENU_LINK}>
-                  {t.app.about}
-                </Link>
-              </nav>
-              {/* The link of the account fills its line in the panel; here it keeps its width. */}
-              <div className="text-[15px]">
-                <HeaderAccountMenu
-                  adminLinks={[
-                    { href: SOURCES_PATH, label: t.sourceSettings.title },
-                    { href: FOLDERS_PATH, label: t.folderSettings.title },
-                  ]}
-                  t={t}
-                />
-              </div>
+              <HeaderMenu
+                items={[
+                  { title: t.app.graph, href: "/graph" },
+                  { title: t.app.tags, href: "/tags" },
+                  ...(who && can(who.role, "rate")
+                    ? [{ title: t.ratings.favorites, href: FAVORITES_PATH }]
+                    : []),
+                ]}
+                info={{ title: t.app.about, href: "/about" }}
+                settings={
+                  admin
+                    ? {
+                        title: t.app.settings,
+                        href: SETTINGS_PATH,
+                        also: [ACCOUNT_PATHS.users, STATUS_PATH],
+                      }
+                    : null
+                }
+                account={
+                  who
+                    ? { title: who.name, href: ACCOUNT_PATHS.account }
+                    : {
+                        title: t.accounts.signIn.submit,
+                        href: signInPath(),
+                        also: [ACCOUNT_PATHS.signIn],
+                      }
+                }
+                labels={{
+                  mainMenu: t.app.menu,
+                  openMenu: t.app.openMenu,
+                  closeMenu: t.app.closeMenu,
+                }}
+              />
               <LanguageSwitch locale={locale} t={t} />
             </div>
           </div>
@@ -120,6 +143,11 @@ export default async function Layout({ children }: { children: ReactNode }) {
               </span>
               <span data-shell="footer">{shell.footer}</span>
             </p>
+            {admin && (
+              <Link href={STATUS_PATH} className="hover:text-okf-accent">
+                {t.accounts.status}
+              </Link>
+            )}
           </div>
         </footer>
         <ImageViewer t={{ reading: t.reading }} />

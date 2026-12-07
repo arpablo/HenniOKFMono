@@ -100,8 +100,13 @@ test.describe("as an admin", () => {
 
   test("sees the status of the instance and reads the sources now", async ({ page }) => {
     await page.goto("/");
-    await page.locator(".okf-account-menu__summary").click();
-    await page.getByRole("link", { name: "Status" }).click();
+    await page.getByRole("link", { name: "Settings" }).click();
+    await expect(page).toHaveURL(/\/settings$/);
+    await accessible(page);
+    await page
+      .locator("#content")
+      .getByRole("link", { name: /^Status/ })
+      .click();
     await expect(page).toHaveURL(/\/status$/);
     await expect(page.locator("h1")).toHaveText("Status");
     for (const heading of ["Reading", "Sources", "Findings", "Configuration", "Version"]) {

@@ -52,6 +52,9 @@ export function folderImageAddress(id: string, version: string): string {
 export const FOLDER_PHOTO = "/illustrations/folder.webp";
 export const BUNDLE_PHOTO = "/illustrations/bundle.webp";
 
+/** The settings of the instance: the pages of the admin as tiles. */
+export const SETTINGS_PATH = "/settings";
+
 /** The settings of the sources, for the admin. */
 export const SOURCES_PATH = "/settings/sources";
 

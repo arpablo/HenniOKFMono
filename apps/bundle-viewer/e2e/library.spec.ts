@@ -195,7 +195,7 @@ test.describe("reading a bundle in detail", () => {
     const hits = page.getByRole("list", { name: "Results" });
     await expect(hits.getByRole("link", { name: "Set up the lamp" })).toBeVisible();
     await page.getByLabel("Type").selectOption("Task");
-    await page.getByRole("button", { name: "Search", exact: true }).click();
+    await page.locator("#content").getByRole("button", { name: "Search", exact: true }).click();
     await expect(page).toHaveURL(/type=Task/);
     await expect(hits.getByRole("link", { name: "Set up the lamp" })).toBeVisible();
     await accessible(page);
@@ -240,7 +240,10 @@ test.describe("tags", () => {
 test.describe("the search field", () => {
   test("suggests titles of every bundle with the bundle as context", async ({ page }) => {
     await page.goto("/");
+    await page.getByRole("button", { name: "Search", exact: true }).click();
     const field = page.getByRole("combobox", { name: "Search all bundles" });
+    await expect(field).toBeFocused();
+    await accessible(page);
     await field.fill("water");
     const option = page
       .getByRole("listbox", { name: "Suggestions" })
@@ -248,6 +251,20 @@ test.describe("the search field", () => {
     await expect(option).toContainText("Garden Guide");
     await option.click();
     await expect(page.getByRole("heading", { level: 1, name: "Water the beds" })).toBeVisible();
+    // In a bundle the search keeps to it at first; a click widens it again.
+    await page.getByRole("button", { name: "Search", exact: true }).click();
+    const only = page.getByRole("checkbox", { name: "Search only this bundle" });
+    await expect(only).toBeChecked();
+    await field.fill("lamp");
+    await expect(page.getByRole("listbox", { name: "Suggestions" })).toBeHidden();
+    await only.uncheck();
+    await field.fill("lamp ");
+    await expect(
+      page.getByRole("listbox", { name: "Suggestions" }).getByRole("option", { name: /lamp/i }),
+    ).not.toHaveCount(0);
+    await page.keyboard.press("Escape");
+    await expect(field).toBeHidden();
+    await expect(page.getByRole("button", { name: "Search", exact: true })).toBeFocused();
     const answer = await page.request.get("/api/search?q=lamp&folder=machines");
     const titles = (await answer.json()).hits.map((h: { title: string }) => h.title);
     expect(titles).toContain("Set up the lamp");
@@ -259,6 +276,7 @@ test.describe("the search field", () => {
 test.describe("search", () => {
   test("over every bundle, by bundle, and in a folder", async ({ page }) => {
     await page.goto("/");
+    await page.getByRole("button", { name: "Search", exact: true }).click();
     await page.getByRole("combobox", { name: "Search all bundles" }).fill("lamp");
     await page.keyboard.press("Enter");
     const hits = page.getByRole("list", { name: "Results" });

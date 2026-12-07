@@ -52,8 +52,8 @@ test.describe("as an admin", () => {
 
   test("chooses Standard and Elegant for everyone; both are accessible", async ({ page }) => {
     await page.goto("/");
-    await page.locator(".okf-account-menu__summary").click();
-    await page.getByRole("link", { name: "Layout" }).click();
+    await page.getByRole("link", { name: "Settings" }).click();
+    await page.getByRole("link", { name: /^Layout/ }).click();
     await expect(page).toHaveURL(CHOICE);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Layout");
     await accessible(page);

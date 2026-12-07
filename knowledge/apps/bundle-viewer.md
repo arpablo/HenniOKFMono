@@ -3,7 +3,7 @@ type: Application
 title: Bundle viewer
 description: The web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T09:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T11:00:00Z" }
 ---
 
 # What it is for
@@ -28,10 +28,16 @@ every package of the repository.
 # The frame and the reading view
 
 The frame is 75rem wide with a margin of 1.5rem. The header stands at the
-top while the page scrolls, translucent over it: on the left the mark and the name,
-on the right the search field, the links Graph, Tags and About in a muted
-colour, the account and the languages as "EN | DE". The footer names the
-application and its text in a small monospaced line.
+top while the page scrolls, translucent over it: on the left the mark and
+the name, on the right the magnifier, the menu and the languages as
+"EN | DE". The magnifier opens the search below the header; on a page of a
+bundle it searches only that bundle at first, a box widens it to every
+bundle. The menu (`HeaderMenu`) holds Graph, Tags, Favorites for a user
+and the admin, the info sign to "About this viewer", the gear to
+`/settings` for the admin, and "Sign in" or the name of the account,
+which leads to `/account`; on a phone it stands behind a button. The
+footer names the application and its text in a small monospaced line,
+for the admin with the way to `/status`.
 
 A page of a bundle stands in `ReadingLayout` of
 [@okfmono/okf-react](../packages/okf-react.md): on wide screens the
@@ -222,13 +228,14 @@ index was built, and the last failure with its time.
 | `/about` | the library file, the bundles with their conformance, the errors of the file, folders that name missing bundles, the sources and every finding |
 | `/media/<slug>/<file>?v=…` | a file of a bundle that the index lists as media; everything else is 404 |
 | `/folder-image/<id>?v=…` | the cover image of a folder |
-| `/api/search?q=…&bundle=…&folder=…` | the search over every bundle as JSON, with the facets; with `suggest=1` at most eight titles of every bundle for the search field of the header, the title of the bundle as context; 400 for a query over 200 characters, 404 for an unknown folder, 503 without an index |
+| `/api/search?q=…&bundle=…&folder=…` | the search over every bundle as JSON, with the facets; with `suggest=1` at most eight titles of every bundle, or with `bundle` of one, for the search of the header, the title of the bundle as context; 400 for a query over 200 characters, 404 for an unknown folder, 503 without an index |
 | `/api/graph?bundle=<slug>&page=<pageId>&depth=1\|2` | the local graph of a page as JSON; 400 for a malformed request, 404 for an unknown bundle |
 | `/sign-in?next=…` | signing in with username and password or a passkey; `next` is a path of the application to return to. While there is no account, the form for the first admin with the setup token |
 | `/account` | the own account: password, passkeys, signing out; for every signed-in role |
 | `/users` | the user management: create accounts, set role and password, ban, delete, and the API keys of agents (shown once); for an admin, the start page for others |
 | `/favorites` | the own favorites across the bundles, each with its bundle: the pages a user or the admin rated, from the stars of a slider on (four by default, `min` in the address); a page no longer there is named without a link; a guest is sent to sign in |
 | `/status` | the state of the instance for an admin: the last read with its duration and result, the button "Read now", the sources, the findings, the configuration (`library.json`, the library file of `OKF_LIBRARY` it was seeded from, the data directory, the accounts, whether the setup token and the instance token are set, the main address, where the secret comes from, the sign-in limit, the style variant) and the version with `OKF_COMMIT` and `OKF_BUILT_AT` |
+| `/settings` | the settings of the instance as tiles with a photo from `public/settings/`: users, layout, status, sources, folders; for an admin, the page to sign in for others |
 | `/settings/sources` | the sources of the library: Git sources to create, change and delete, a directory or zip file to delete; for an admin, the start page for others |
 | `/settings/folders`, `/settings/folders/<id>` | the folders of the library and one folder to edit: name, place, cover image, bundles, deleting; for an admin, the start page for others |
 | `/sync` | POST: reads the sources anew and builds the index anew; with `OKF_SYNC_TOKEN` as bearer token or the session of an admin from the own address; 400 for a token in the address, 401 without either, 403 for another address or role, 500 when reading fails |
@@ -315,6 +322,7 @@ apps/bundle-viewer/
   public/illustrations/     folder.webp and bundle.webp
   public/icons/, favicon.ico  the mark of the application, in the header
                             and as the icon of the page
+  public/settings/          the photos of the tiles of /settings
   src/app/                  the routes, the layout, globals.css
   src/components/           tiles, the reading page, the choice of a bundle,
                             the language switch, notices

@@ -30,3 +30,17 @@ test.describe("the start page on a phone", () => {
     expect(wide).toBeLessThanOrEqual(0);
   });
 });
+
+test.describe("the menu on a phone", () => {
+  test("stands behind a button and closes after choosing", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("link", { name: "Tags" })).toBeHidden();
+    await page.getByRole("button", { name: "Open menu" }).click();
+    const menu = page.locator("#menu-narrow");
+    await expect(menu.getByRole("link", { name: "About this viewer" })).toBeVisible();
+    await menu.getByRole("link", { name: "Tags" }).click();
+    await expect(page).toHaveURL(/\/tags$/);
+    await expect(menu).toBeHidden();
+    await expect(page.getByRole("button", { name: "Open menu" })).toBeVisible();
+  });
+});

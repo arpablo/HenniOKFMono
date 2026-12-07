@@ -132,7 +132,8 @@ State: 2026-12-06.
 | `navigation.tsx` | breadcrumb, previous and next, table of contents | `Breadcrumbs`, `PageNeighbours`, `TableOfContents` |
 | `reading-layout.tsx` | the reading view with the folding contents and the drawer (client) | `ReadingLayout`, `ReadingLayoutLabels` |
 | `path-field.tsx` | a path field as link or text | `Lookup`, `PathFieldView` |
-| `search-field.tsx` | the search field of a header with suggestions (client) | `SearchSuggestion`, `SearchField` |
+| `search-field.tsx` | the search of a header: magnifier, panel, suggestions, scope (client) | `SearchSuggestion`, `SearchScope`, `Magnifier`, `SearchField` |
+| `header-menu.tsx` | the menu of a header, behind a button on a phone (client) | `MenuLink`, `HeaderMenuLabels`, `HeaderMenu` |
 | `search-results.tsx` | the parts of a search page | `Excerpt`, `ResultCount`, `BundleFilter`, `SearchFacets`, `SearchHits`, `Paging` |
 | `sources.tsx` | the list of sources and their state | `SourceList` |
 | `status.tsx` | the rows of `/status` and "Read now" (client) | `StatusRow`, `StatusRows`, `ReadState`, `ReadAction`, `ReadNowButton` |
@@ -170,6 +171,8 @@ State: 2026-12-06.
 | `src/components/reading-page.tsx` | `ReadingPage` in `ReadingLayout`, with the bar of the bundle and its folders above the contents, and a place for the comments |
 | `src/components/comments.tsx` | the stars and the comments below a page: `Comments` |
 | `src/components/bundle-choice.tsx` | `BundleChoice`, the form that picks a bundle for `/graph` and `/tags` |
+| `src/components/header-search.tsx` | `HeaderSearch`, the search of the header with the open bundle as its scope (client) |
+| `src/app/settings/page.tsx` | the settings of the instance as tiles, for the admin |
 | `src/components/language-switch.tsx`, `notices.tsx` | `LanguageSwitch`; `NotConfiguredNotice`, `EmptyNotice` |
 | `src/app/` | `layout`, `page` (start), `folders/[id]`, `bundles/[slug]` with `read/[...route]`, `graph`, `tags` with `[tag]`, `search`, `about`, `not-found`, `actions`, `media/[slug]/[...path]/route`, `folder-image/[id]/route`, `api/graph/route`, `api/search/route`, `globals.css`; `account-actions`, `sign-in`, `account`, `users`, `favorites`, `api/auth/[...all]/route`, `mcp/route`; `settings/styles` with `customize`, `style.js/route`, `api/style/route`, `api/styles/route`, `api/styles/[id]/route`; `llms.txt/route`, `agents.md/route`, `openapi.json/route`; `status`; `sync/route`; `settings/sources` with `actions`; `settings/folders` with `[id]` and `actions` |
 | `public/illustrations/` | `folder.webp`, `bundle.webp` |
@@ -196,7 +199,7 @@ State: 2026-12-06.
 | `packages/okf-react/test/components.test.tsx` | findings, sources, navigation, "Linked from", search parts |
 | `packages/okf-react/test/graph.test.tsx` | legend, list, notices, local graph and viewer before opening |
 | `packages/okf-react/test/labels.test.ts` | the labels |
-| `packages/okf-react/test/search-field.test.tsx` | the search field before any input |
+| `packages/okf-react/test/search-field.test.tsx` | the search before any click: the closed magnifier |
 | `packages/okf-react/test/accounts.test.tsx` | the components of accounts, tokens and comments |
 | `packages/okf-accounts/test/accounts.test.ts` | roles, the first admin, accounts, the last admin, API keys, who sends a request |
 | `packages/okf-comments/test/comments.test.ts` | the comments |

@@ -209,6 +209,13 @@ describe("with the fixtures in the index", () => {
     expect(s.every((x) => /gross/i.test(x.title))).toBe(true);
     expect(suggestions("x")).toEqual([]);
   });
+
+  it("suggestions keep to one bundle when asked", () => {
+    const all = suggestions("gross")!;
+    const slug = all[0].href.split("/")[2];
+    expect(suggestions("gross", 8, slug)!.length).toBeGreaterThan(0);
+    expect(suggestions("gross", 8, "no-such-bundle")).toEqual([]);
+  });
 });
 
 describe("without an index", () => {

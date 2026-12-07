@@ -28,8 +28,8 @@ test.describe("as an admin", () => {
 
   test("creates, refuses and deletes a Git source", async ({ page }) => {
     await page.goto("/");
-    await page.locator(".okf-account-menu__summary").click();
-    await page.getByRole("link", { name: "Sources", exact: true }).click();
+    await page.getByRole("link", { name: "Settings" }).click();
+    await page.getByRole("link", { name: /^Sources/ }).click();
     await expect(page).toHaveURL(new RegExp(`${SOURCES}$`));
     await expect(page.locator("h1")).toHaveText("Sources");
     await expect(page.locator("[data-source]")).toHaveCount(2);

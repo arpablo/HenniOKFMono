@@ -401,8 +401,12 @@ function startOfText(page: Pick<PageRow, "bundle" | "pageId">): Segment[] {
 
 export type Suggestion = { title: string; href: string; context: string };
 
-/** Suggestions while typing: titles that begin with the terms. */
-export function suggestions(q: string, limit = SUGGESTIONS): Suggestion[] | null {
+/** Suggestions while typing: titles that begin with the terms; with `bundle` only of that bundle. */
+export function suggestions(
+  q: string,
+  limit = SUGGESTIONS,
+  bundle: string | null = null,
+): Suggestion[] | null {
   const db = openIndex();
   if (!db) return null;
   const query = ftsQuery(q, "title");
@@ -414,11 +418,11 @@ export function suggestions(q: string, limit = SUGGESTIONS): Suggestion[] | null
          FROM search s
          JOIN page p ON p.bundle = s.bundle AND p.page_id = s.page_id
          JOIN bundle b ON b.slug = s.bundle
-         WHERE search MATCH ?
+         WHERE search MATCH ?${bundle === null ? "" : " AND s.bundle = ?"}
          ORDER BY bm25(search, ${WEIGHTS}), b.title COLLATE NOCASE, s.title COLLATE NOCASE
          LIMIT ?`,
       )
-      .all(query, limit) as Array<{
+      .all(...(bundle === null ? [query, limit] : [query, bundle, limit])) as Array<{
       bundle: string;
       route: string;
       title: string;

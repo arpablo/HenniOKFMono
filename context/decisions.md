@@ -114,6 +114,9 @@ On 2026-12-06:
     are in the application the packages were ported from** (2026-12-08):
     the frame, the header, the footer, the reading view with its folding
     contents and the rendering of the body of a page. Determination DM.
+24. **The menu and the search of the header too** (2026-12-08): the menu
+    behind a button on a phone, and the search as a magnifier with a panel
+    below the header, as in that application. Determination DN.
 
 ## Determined by Claude, confirmed
 
@@ -547,4 +550,18 @@ AT to BG were withdrawn by decision 17.
   buttons of the languages are named "EN" and "DE", the full name as
   tooltip. The browser tests check axe with reduced motion.
 
-The next determination gets the letter DN.
+- **DN. How the menu and the search are taken over** (decision 24): the
+  menu holds Graph, Tags, Favorites (for a user and the admin), the info
+  sign to "About this viewer", the gear to a new page `/settings` with the
+  pages of the admin as tiles (users, layout, status, sources, folders,
+  with the photos of that application), and "Sign in" or the name of the
+  account, leading to `/account`; the menu of the account with its
+  dropdown is no longer in the header, `AccountMenu` stays in
+  `@okfmono/okf-react`. The footer links `/status` for the admin. In place
+  of the checkbox "Search the documentation" the search offers "Search
+  only this bundle" on a page of a bundle, checked at first; for it
+  `suggestions()` takes a bundle and `/api/search?suggest=1` the parameter
+  `bundle`. The panel needs JavaScript, as there; the search page itself
+  still works without.
+
+The next determination gets the letter DO.

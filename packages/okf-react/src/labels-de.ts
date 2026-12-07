@@ -248,7 +248,7 @@ export const okfDe: OkfLabels = {
   search: {
     suggestions: "Vorschläge",
     fieldHint:
-      "Pfeiltasten wählen einen Vorschlag, Enter öffnet ihn oder die Suchseite, Escape schließt die Vorschläge.",
+      "Pfeiltasten wählen einen Vorschlag, Enter öffnet ihn oder die Suchseite, Escape schließt.",
     results: "Treffer",
     none: "Keine Treffer für „{q}“.",
     count: "{n} Treffer",

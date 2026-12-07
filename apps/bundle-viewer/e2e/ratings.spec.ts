@@ -47,7 +47,6 @@ test.describe("ratings", () => {
         "true",
       );
 
-      await page.locator(".okf-account-menu__summary").click();
       await page.getByRole("link", { name: "Favorites" }).click();
       await expect(page).toHaveURL(/\/favorites$/);
       await expect(page.getByRole("heading", { name: "Favorites", level: 1 })).toBeVisible();

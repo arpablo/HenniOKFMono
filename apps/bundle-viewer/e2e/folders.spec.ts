@@ -27,8 +27,8 @@ test.describe("as an admin", () => {
 
   test("creates a folder, edits it with a cover image and deletes it", async ({ page }) => {
     await page.goto("/");
-    await page.locator(".okf-account-menu__summary").click();
-    await page.getByRole("link", { name: "Folders", exact: true }).click();
+    await page.getByRole("link", { name: "Settings" }).click();
+    await page.getByRole("link", { name: /^Folders/ }).click();
     await expect(page).toHaveURL(new RegExp(`${FOLDERS}$`));
     await expect(page.locator("[data-folder]")).toHaveCount(3);
     await expect(page.locator('[data-folder="garden"]')).toContainText("1 not in the library");

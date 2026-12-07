@@ -1,0 +1,82 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ACCOUNT_PATHS, STATUS_PATH, STYLE_PATHS } from "@okfmono/okf-next/paths";
+import { pageRequires } from "@okfmono/okf-next/session";
+import { getTexts } from "../../i18n/server";
+import { FOLDERS_PATH, SETTINGS_PATH, SOURCES_PATH } from "../../lib/addresses";
+import { ensureInstance } from "../../lib/instance";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTexts()).t.settingsPage.title };
+}
+
+/**
+ * The settings of the instance: the pages of the admin as tiles, each with
+ * a photo, a title and a sentence. Only for the admin; others are sent to
+ * sign in.
+ */
+export default async function SettingsPage() {
+  await ensureInstance();
+  await pageRequires("users", SETTINGS_PATH);
+  const { t } = await getTexts();
+  const S = t.settingsPage;
+  const areas = [
+    {
+      title: t.accounts.users.title,
+      text: S.usersArea,
+      href: ACCOUNT_PATHS.users,
+      image: "users",
+    },
+    { title: t.accounts.layout, text: S.stylesArea, href: STYLE_PATHS.choice, image: "styles" },
+    { title: t.accounts.status, text: S.statusArea, href: STATUS_PATH, image: "status" },
+    {
+      title: t.sourceSettings.title,
+      text: S.sourcesArea,
+      href: SOURCES_PATH,
+      image: "sources",
+    },
+    {
+      title: t.folderSettings.title,
+      text: S.foldersArea,
+      href: FOLDERS_PATH,
+      image: "folders",
+    },
+  ];
+  return (
+    <main className="mx-auto max-w-okf-page px-6 py-12">
+      <p className="text-xs font-semibold tracking-wider text-okf-muted uppercase">{S.label}</p>
+      <h1 className="mt-2 text-4xl font-medium sm:text-5xl">{S.title}</h1>
+      <div className="accent-rule mt-3" aria-hidden />
+      <p className="mt-8 max-w-okf-prose text-lg leading-relaxed text-okf-text">{S.text}</p>
+      <ul className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {areas.map((a) => (
+          <li key={a.href} className="h-full">
+            <Link
+              href={a.href}
+              className="group flex h-full flex-col overflow-hidden rounded-okf border border-okf-line bg-okf-canvas transition hover:border-okf-accent"
+            >
+              <div className="aspect-[3/2] overflow-hidden border-b border-okf-line bg-okf-surface">
+                {/* Decoration: the title names the target. */}
+                <img
+                  src={`/settings/${a.image}.webp`}
+                  alt=""
+                  width={720}
+                  height={483}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="px-5 pt-4 pb-5">
+                <h2 className="text-lg font-medium leading-snug text-okf-ink group-hover:text-okf-accent">
+                  {a.title}
+                </h2>
+                <p className="mt-2 text-[15px] leading-relaxed text-okf-text">{a.text}</p>
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}

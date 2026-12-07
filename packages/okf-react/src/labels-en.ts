@@ -250,7 +250,7 @@ export const okfEn = {
   search: {
     suggestions: "Suggestions",
     fieldHint:
-      "Arrow keys choose a suggestion, Enter opens it or the search page, Escape closes the suggestions.",
+      "Arrow keys choose a suggestion, Enter opens it or the search page, Escape closes.",
     results: "Results",
     none: "No results for “{q}”.",
     count: "{n} results",
