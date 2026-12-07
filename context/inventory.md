@@ -147,46 +147,24 @@ State: 2026-12-06.
 | `time.tsx` | an instant in UTC | `formatInstant`, `Instant` |
 | `trust.tsx` | badges, banners, notices, sources and provenance panels | `PROVENANCE_ID`, `SOURCES_ID`, `ActorView`, `Badges`, `DeprecatedBanner`, `StaleNotice`, `SourceCredibility`, `SourcesPanel`, `ProvenancePanel` |
 
-## `apps/bundle-viewer`
-
-| File | What |
-| --- | --- |
-| `src/lib/config.ts` | `OKF_BUNDLE` and `OKF_DATA`: `Config`, `NotConfigured`, `readConfig`, `dataDirectory` |
-| `src/lib/instance.ts` | the accounts in the data directory: `ensureInstance`, `FALLBACK_URL` |
-| `src/lib/addresses.ts` | the addresses of the application: `pageAddress`, `mediaAddress`, `localGraphAddress`, `tagAddress` |
-| `src/lib/bundle.ts` | the one bundle and its index: `REFRESH_MS`, `SOURCE_ID`, `ReadRun`, `BundleState`, `currentBundle`, `readNow`, `resetBundle` |
-| `src/lib/load.ts` | the state for a page: `loadBundle` |
-| `src/lib/shell.ts` | the texts of the shell without a custom variant: `shellDefaults` |
-| `src/lib/contract.ts` | the list of routes and the descriptions for agents: `ROUTES`, `contract` |
-| `src/i18n/en.ts`, `de.ts` | the texts, with the labels of the packages: `en`, `Texts`, `de` |
-| `src/i18n/server.ts` | the language: `LOCALE_COOKIE`, `localeOf`, `getLocale`, `getTexts`, `texts` |
-| `src/components/reading-page.tsx` | a page of the bundle: `ReadingPage`, with a place for the comments |
-| `src/components/comments.tsx` | the stars and the comments below a page: `Comments` |
-| `src/components/language-switch.tsx`, `notices.tsx` | `LanguageSwitch`; `NotConfiguredNotice`, `UnreadableNotice` |
-| `src/app/` | `layout`, `page` (start), `read/[...route]`, `search`, `graph`, `tags` with `[tag]`, `about`, `not-found`, `actions` (`setLocale`), `media/[...path]/route`, `api/graph/route`, `api/search/route`, `globals.css`; `account-actions` (the server actions of accounts, comments and ratings), `sign-in`, `account`, `users`, `favorites`, `api/auth/[...all]/route`, `mcp/route`; `settings/styles` with `customize`, `style.js/route`, `api/style/route`, `api/styles/route`, `api/styles/[id]/route`; `llms.txt/route`, `agents.md/route`, `openapi.json/route`; `status`; `sync/route` |
-| `src/instrumentation.ts` | the first build and the first admin at start |
-| `test/app.test.ts` | Vitest |
-| `e2e/reading.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/ratings.spec.ts`, `e2e/styles.spec.ts`, `e2e/bundle/` | Playwright with axe, and the bundle they read |
-| `package.json`, `next.config.ts`, `postcss.config.mjs`, `tsconfig.json`, `playwright.config.ts` | the frame of the application |
-
 ## `apps/bundle-library`
 
 | File | What |
 | --- | --- |
-| `src/lib/config.ts` | `OKF_LIBRARY`, `OKF_DATA`, `OKF_REFRESH_SECONDS`: `LIBRARY_FILE`, `Config`, `REFRESH_SECONDS`, `NotConfigured`, `readConfig`, `dataDirectory` |
+| `src/lib/config.ts` | `OKF_LIBRARY`, `OKF_BUNDLE`, `OKF_DATA`, `OKF_REFRESH_SECONDS`: `LIBRARY_FILE`, `Config`, `REFRESH_SECONDS`, `NotConfigured`, `readConfig`, `dataDirectory` |
 | `src/lib/instance.ts` | the accounts in the data directory: `ensureInstance`, `FALLBACK_URL` |
 | `src/lib/library-file.ts` | the library file: `LibraryFile`, `parseLibraryFile` |
 | `src/lib/folders.ts` | folders: `FOLDER_LIMITS`, `Folder`, `checkFolders`, `FolderTree`, `wayText`, `flat` |
 | `src/lib/folder-store.ts` | the folders of `library.json` as the admin changes them, and the uploaded cover images: `FolderRejected`, `FOLDER_IMAGES`, `FOLDER_IMAGE_BYTES`, `storedFolders`, `createFolder`, `renameFolder`, `moveFolder`, `setFolderBundles`, `removeFolderBundle`, `setFolderImage`, `removeFolderImage`, `deleteFolder` |
 | `src/lib/library.ts` | the library and its index: `FolderImage`, `ReadRun`, `LibraryState`, `currentLibrary`, `readNow`, `readSoon`, `resetLibrary` |
-| `src/lib/store.ts` | `library.json` in the data directory, its seed and its sources: `SourceRejected`, `seeded`, `writeWhole`, `readStoredText`, `storedSources`, `GitInput`, `saveGitSource`, `deleteSource` |
-| `src/lib/load.ts` | the state for a page: `Loaded`, `loadLibrary`, `bundleOf` |
+| `src/lib/store.ts` | `library.json` in the data directory, its seed and its sources: `SourceRejected`, `oneBundleLibrary`, `seeded`, `writeWhole`, `readStoredText`, `storedSources`, `GitInput`, `saveGitSource`, `deleteSource` |
+| `src/lib/load.ts` | the state for a page: `Loaded`, `loadLibrary`, `bundleOf`, `onlyBundle` |
 | `src/lib/addresses.ts` | `bundleAddress`, `pageAddress`, `graphAddress`, `tagsAddress`, `tagAddress`, `mediaAddress`, `localGraphAddress`, `folderAddress`, `folderImageAddress`, `FOLDER_PHOTO`, `BUNDLE_PHOTO`, `SOURCES_PATH`, `FOLDERS_PATH`, `folderSettingsAddress` |
 | `src/lib/images.ts` | `imageType` by the first bytes |
 | `src/lib/shell.ts` | the texts of the shell without a custom variant: `shellDefaults` |
 | `src/lib/contract.ts` | the list of routes and the descriptions for agents: `ROUTES`, `contract` |
 | `src/lib/tag-scope.ts` | the scope of a tag page (bundle, folder or all): `TagScope`, `tagScope` |
-| `src/i18n/en.ts`, `de.ts`, `server.ts` | the texts and the language, as in the viewer |
+| `src/i18n/en.ts`, `de.ts`, `server.ts` | the texts and the language: `en`, `Texts`, `de`, `LOCALE_COOKIE`, `localeOf`, `getLocale`, `getTexts`, `texts` |
 | `src/components/tiles.tsx` | `folderExtent`, `FolderGrid`, `BundleGrid` |
 | `src/components/reading-page.tsx` | `ReadingPage` with the bar of the bundle and its folders, and a place for the comments |
 | `src/components/comments.tsx` | the stars and the comments below a page: `Comments` |
@@ -238,7 +216,6 @@ State: 2026-12-06.
 | `packages/okf/test/okf-syntax.test.ts` | front matter, timestamps, actors |
 | `packages/okf-sources/test/source.test.ts` | the list of sources |
 | `packages/okf-sources/test/load.test.ts` | directory, zip and Git sources |
-| `apps/bundle-viewer/test/app.test.ts` | the bundle viewer: configuration, addresses, language, reading and rebuilding |
 | `apps/bundle-library/test/app.test.ts` | the bundle library: configuration, library file, folders, addresses, reading and rebuilding, the library file of `examples/` |
 | `tests/examples.test.ts` | the bundles of `examples/`, without keys `x-` |
 | `tests/sources.test.ts` | from a list of sources to the index |
@@ -252,7 +229,7 @@ State: 2026-12-06.
 
 | File | What |
 | --- | --- |
-| `Dockerfile`, `Dockerfile.dockerignore` | the image of an application (`APP`, the library by default) from the standalone output |
+| `Dockerfile`, `Dockerfile.dockerignore` | the image of the bundle library from the standalone output |
 | `build.sh` | builds the image with `COMMIT` and `BUILT_AT` |
 | `compose.vps.yml` | the library behind Traefik on a VPS |
 | `compose.traefik.yml` | Traefik for a VPS without one |

@@ -11,7 +11,7 @@ when an unexpected error occurs. New entries with date.
 | Runtime | Node 22 (`.nvmrc`), npm 10 in the container, npm 11 for the lock file |
 | Language | TypeScript 5.9 |
 | Checking | Vitest 4.1, ESLint 9.39 with `typescript-eslint` 8 and `eslint-plugin-react-hooks` 7, Prettier 3 |
-| Libraries | `yauzl` 3.4 (and `yazl` 3.3 for the tests), `better-sqlite3` 13, `js-yaml` 4, `mdast-util-from-markdown` 2, `react-markdown` 10, `remark-gfm` 4, React 19, Next.js 16 (for `next/link`), `@modelcontextprotocol/server` 2.4 (with `zod` 4) in `@okfmono/okf-mcp`, `better-auth` 1.7.26 with `@better-auth/api-key` and `@better-auth/passkey` 1.7.26 (core 1.7.26 and utils 0.5.1 by `overrides`) in `@okfmono/okf-accounts`, `@modelcontextprotocol/client` 2.4 and `@modelcontextprotocol/sdk` 1.32 for the tests of MCP, Tailwind CSS 4.3 with `@tailwindcss/cli` (for the test of the style sheet) and `@tailwindcss/postcss` and `@tailwindcss/typography` 0.5 (for the bundle viewer), Next.js 16.5 and React 19.3 in the bundle viewer, Playwright 1.63.0 with `@axe-core/playwright` 4.14, Sigma.js 4.0, Graphology 0.26, ForceAtlas2 0.10 |
+| Libraries | `yauzl` 3.4 (and `yazl` 3.3 for the tests), `better-sqlite3` 13, `js-yaml` 4, `mdast-util-from-markdown` 2, `react-markdown` 10, `remark-gfm` 4, React 19, Next.js 16 (for `next/link`), `@modelcontextprotocol/server` 2.4 (with `zod` 4) in `@okfmono/okf-mcp`, `better-auth` 1.7.26 with `@better-auth/api-key` and `@better-auth/passkey` 1.7.26 (core 1.7.26 and utils 0.5.1 by `overrides`) in `@okfmono/okf-accounts`, `@modelcontextprotocol/client` 2.4 and `@modelcontextprotocol/sdk` 1.32 for the tests of MCP, Tailwind CSS 4.3 with `@tailwindcss/cli` (for the test of the style sheet) and `@tailwindcss/postcss` and `@tailwindcss/typography` 0.5 (for the bundle library), Next.js 16.5 and React 19.3 in the bundle library, Playwright 1.63.0 with `@axe-core/playwright` 4.14, Sigma.js 4.0, Graphology 0.26, ForceAtlas2 0.10 |
 
 ## npm
 
@@ -111,7 +111,10 @@ when an unexpected error occurs. New entries with date.
 - **The menu of the account is a `<details>`;** Playwright finds its
   `<summary>` by class, not by the role button.
 
-## The bundle viewer
+## The applications
+
+The first application, the bundle viewer, was removed by decision 21;
+what was learned on it holds for the bundle library.
 
 - **Turbopack traces paths read at run time** (2026-12-06):
   `path.resolve(process.env...)` or `fs.statSync(dir)` in code the server

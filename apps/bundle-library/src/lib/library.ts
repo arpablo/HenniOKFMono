@@ -211,7 +211,7 @@ async function refresh(memory: Memory): Promise<LibraryState> {
 
 /**
  * The state of the library, refreshed when it is due. Throws `NotConfigured`
- * when `OKF_LIBRARY` is not set.
+ * when neither `OKF_LIBRARY` nor `OKF_BUNDLE` is set.
  */
 export async function currentLibrary(): Promise<LibraryState> {
   let memory = slot[SLOT];

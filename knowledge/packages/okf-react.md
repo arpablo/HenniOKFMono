@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-react"
 description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, "Linked from", search results, the tag cloud, the graph, the image viewer, accounts with the user management, comments, and star ratings with the favorites), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
 tags: [package, react, rendering, i18n, trust, tailwind, graph, tags]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T22:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T23:30:00Z" }
 ---
 
 # What it is for
@@ -161,4 +161,4 @@ the user management with API keys only for an agent, the comments as text with w
 `labels`. `tests/styles.test.ts` compiles the
 style sheet. The drawing, the full screen, a click on a node and the image
 viewer need a browser; the browser tests of the
-[Bundle viewer](../apps/bundle-viewer.md) cover them.
+[Bundle library](../apps/bundle-library.md) cover them.

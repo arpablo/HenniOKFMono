@@ -11,9 +11,10 @@ import type { Config } from "./config";
 /**
  * The library in the data directory, `library.json`, in the format of the
  * library file. On the first reading it is seeded from the library file of
- * `OKF_LIBRARY`: the relative paths of directory and zip sources and of
- * cover images are made absolute against the directory of that file, so
- * that they keep pointing at the same place. From then on the application
+ * `OKF_LIBRARY`, or as a library of the one bundle of `OKF_BUNDLE`, which
+ * comes first. From a library file the relative paths of directory and zip
+ * sources and of cover images are made absolute against the directory of
+ * that file, so that they keep pointing at the same place. From then on the application
  * reads only the copy, and the admin changes it in the settings; a later
  * change of the seed has no effect.
  *
@@ -64,6 +65,14 @@ export function seeded(text: string, base: string): string {
   return `${JSON.stringify(raw, null, 2)}\n`;
 }
 
+/** The library of `OKF_BUNDLE`: one source, the bundle as a directory or a zip file. */
+export function oneBundleLibrary(bundle: string): string {
+  const source = /\.zip$/i.test(bundle)
+    ? { id: "bundle", kind: "zip", file: bundle }
+    : { id: "bundle", kind: "directory", directory: bundle, layout: "bundle" };
+  return `${JSON.stringify({ sources: [source], folders: [] }, null, 2)}\n`;
+}
+
 /** Writes a file whole: into a new file first, then moved into place. */
 export function writeWhole(file: string, text: string): void {
   fs.mkdirSync(/*turbopackIgnore: true*/ path.dirname(file), { recursive: true });
@@ -74,18 +83,22 @@ export function writeWhole(file: string, text: string): void {
 
 /**
  * The text of the library in the data directory; seeds it first when it is
- * missing. Throws the error of the file system when neither can be read.
+ * missing, from the one bundle or else from the library file. Throws the
+ * error of the file system when neither can be read.
  */
 export function readStoredText(config: Config): string {
   try {
     return fs.readFileSync(/*turbopackIgnore: true*/ config.file, "utf8");
   } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== "ENOENT" || !config.seed) throw error;
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    if (!config.seed && !config.bundle) throw error;
   }
-  const text = seeded(
-    fs.readFileSync(/*turbopackIgnore: true*/ config.seed, "utf8"),
-    path.dirname(config.seed),
-  );
+  const text = config.seed
+    ? seeded(
+        fs.readFileSync(/*turbopackIgnore: true*/ config.seed, "utf8"),
+        path.dirname(config.seed),
+      )
+    : oneBundleLibrary(config.bundle!);
   writeWhole(config.file, text);
   return text;
 }

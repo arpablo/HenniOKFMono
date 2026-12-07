@@ -15,6 +15,7 @@ import { NotConfigured, readConfig } from "../src/lib/config";
 import { FOLDER_LIMITS, FolderTree, checkFolders } from "../src/lib/folders";
 import { imageType } from "../src/lib/images";
 import { currentLibrary, readNow, resetLibrary } from "../src/lib/library";
+import { loadLibrary, onlyBundle } from "../src/lib/load";
 import {
   FOLDER_IMAGES,
   FolderRejected,
@@ -64,11 +65,23 @@ describe("the configuration", () => {
     });
   });
 
+  it("takes one bundle in place of a library file", () => {
+    const data = tempDir("bundle-library-one");
+    expect(readConfig({ OKF_BUNDLE: "handbook.zip", OKF_DATA: data })).toMatchObject({
+      seed: null,
+      bundle: path.resolve("handbook.zip"),
+    });
+    expect(
+      readConfig({ OKF_LIBRARY: "lib.json", OKF_BUNDLE: "handbook", OKF_DATA: data }),
+    ).toMatchObject({ seed: null, bundle: path.resolve("handbook") });
+  });
+
   it("takes a data directory and a time between two looks", () => {
     const c = readConfig({ OKF_LIBRARY: "lib.json", OKF_DATA: "/srv/data" });
     expect(c).toEqual({
       file: "/srv/data/library.json",
       seed: path.resolve("lib.json"),
+      bundle: null,
       data: "/srv/data",
       refreshMs: 60_000,
     });
@@ -334,6 +347,46 @@ describe("the library in the data directory", () => {
     fs.writeFileSync(path.join(dir, "library.json"), JSON.stringify({ sources: [] }));
     vi.spyOn(Date, "now").mockReturnValue(Date.now() + 5001);
     expect((await currentLibrary()).bundles).toEqual(first.bundles);
+  });
+
+  it("is seeded from the one bundle of OKF_BUNDLE, which the start page opens", async () => {
+    const dir = await library();
+    delete process.env.OKF_LIBRARY;
+    process.env.OKF_BUNDLE = path.join(dir, "lamp.zip");
+    process.env.OKF_DATA = path.join(dir, "zip-data");
+    const zip = await loadLibrary();
+    expect(zip.state === "ready" && zip.library.bundles.map((b) => b.slug)).toEqual(["lamp"]);
+    expect(onlyBundle(zip)).toBe("lamp");
+    const stored = JSON.parse(
+      fs.readFileSync(path.join(dir, "zip-data", "library.json"), "utf8"),
+    );
+    expect(stored).toEqual({
+      sources: [{ id: "bundle", kind: "zip", file: path.join(dir, "lamp.zip") }],
+      folders: [],
+    });
+    resetLibrary();
+    process.env.OKF_BUNDLE = path.join(dir, "bundles", "acme");
+    process.env.OKF_DATA = path.join(dir, "directory-data");
+    expect(onlyBundle(await loadLibrary())).toBe("acme");
+  });
+
+  it("opens no bundle at once with several bundles or with folders", async () => {
+    await library();
+    expect(onlyBundle(await loadLibrary())).toBeNull();
+    const dir = tempDir("bundle-library-folder");
+    writeFiles(dir, {
+      "one/index.md": '---\nokf_version: "0.3"\ntitle: One\n---\n\nText.\n',
+      "library.json": JSON.stringify({
+        sources: [{ id: "one", kind: "directory", directory: "one", layout: "bundle" }],
+        folders: [{ id: "shelf", name: "Shelf", bundles: ["one"] }],
+      }),
+    });
+    resetLibrary();
+    process.env.OKF_LIBRARY = path.join(dir, "library.json");
+    process.env.OKF_DATA = path.join(dir, "data");
+    const loaded = await loadLibrary();
+    expect(loaded.state === "ready" && loaded.library.bundles.length).toBe(1);
+    expect(onlyBundle(loaded)).toBeNull();
   });
 
   it("keeps faulty entries of the seed, so that they are named", () => {

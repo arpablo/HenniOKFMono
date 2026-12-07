@@ -138,6 +138,65 @@ test.describe("reading a bundle", () => {
   });
 });
 
+test.describe("reading a bundle in detail", () => {
+  const R = "/bundles/lamp-manual/read";
+
+  test("the page of a bundle is its root index with the contents", async ({ page }) => {
+    await page.goto("/bundles/lamp-manual");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Lamp Manual");
+    const toc = page.getByRole("navigation", { name: "Contents" });
+    await expect(toc.getByRole("link", { name: "Set up the lamp" })).toBeVisible();
+    await accessible(page);
+  });
+
+  test("a page with breadcrumb, contents and the pages that link to it", async ({ page }) => {
+    await page.goto(`${R}/guide/setup`);
+    await expect(
+      page.getByRole("navigation", { name: "Location in the bundle" }),
+    ).toContainText("Guide");
+    await expect(page.locator(".okf-content")).toContainText("Fit the shade until it clicks.");
+    await expect(
+      page.getByRole("navigation", { name: "Contents" }).locator('[aria-current="page"]'),
+    ).toHaveText("Set up the lamp");
+    await page.locator(".okf-content").getByRole("link", { name: "care for the lamp" }).click();
+    await expect(page.locator(".okf-linked-from")).toContainText("Set up the lamp");
+  });
+
+  test("a deprecated page names its replacement", async ({ page }) => {
+    await page.goto(`${R}/old-setup`);
+    await expect(page.locator(".okf-banner")).toContainText("Set up the lamp");
+    await accessible(page);
+  });
+
+  test("the local graph widens and goes full screen", async ({ page }) => {
+    await page.goto(`${R}/guide/setup`);
+    const panel = page.locator(".okf-local-graph");
+    await panel.locator("summary").click();
+    const canvas = panel.locator(".okf-graph__canvas");
+    await expect(canvas.locator("canvas").first()).toBeVisible();
+    const one = Number(await canvas.getAttribute("data-graph-nodes"));
+    await panel.getByLabel("Two steps").check();
+    await expect
+      .poll(async () => Number(await canvas.getAttribute("data-graph-nodes")))
+      .toBeGreaterThanOrEqual(one);
+    await panel.getByRole("button", { name: "Full screen" }).click();
+    await expect(page.locator(".okf-graph--full")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".okf-graph--full")).toHaveCount(0);
+  });
+
+  test("the search filters by type", async ({ page }) => {
+    await page.goto("/search?q=shade");
+    const hits = page.getByRole("list", { name: "Results" });
+    await expect(hits.getByRole("link", { name: "Set up the lamp" })).toBeVisible();
+    await page.getByLabel("Type").selectOption("Task");
+    await page.getByRole("button", { name: "Search", exact: true }).click();
+    await expect(page).toHaveURL(/type=Task/);
+    await expect(hits.getByRole("link", { name: "Set up the lamp" })).toBeVisible();
+    await accessible(page);
+  });
+});
+
 test.describe("tags", () => {
   test("the cloud of every bundle, of one and of a folder", async ({ page }) => {
     await page.goto("/");
@@ -244,6 +303,16 @@ test.describe("languages", () => {
       page.getByRole("searchbox", { name: "In diesem Ordner suchen" }),
     ).toBeVisible();
     await accessible(page);
+  });
+});
+
+test.describe("the language of a new visitor", () => {
+  test("follows the browser at first", async ({ browser }) => {
+    const context = await browser.newContext({ locale: "de-DE" });
+    const page = await context.newPage();
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("lang", "de");
+    await context.close();
   });
 });
 

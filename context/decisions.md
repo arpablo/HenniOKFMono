@@ -105,6 +105,10 @@ On 2026-12-06:
 20. **Determinations BS to CC confirmed** (2026-12-07): the search field
     with suggestions and `/api/search`, and the style variants, as they
     stand below under "Determined by Claude, confirmed".
+21. **The bundle viewer is removed** (2026-12-07): the bundle library
+    shows everything it showed. With `OKF_BUNDLE` the library is seeded
+    with one bundle, and a library of one bundle without folders opens
+    that bundle from the start page.
 
 ## Determined by Claude, confirmed
 
@@ -478,10 +482,10 @@ AT to BG were withdrawn by decision 17.
   default, with a slider from one to five that keeps `min` in the
   address; there is no view of the ratings of all accounts.
 
-- **CY. The image holds the bundle library by default**; the build
-  argument `APP=bundle-viewer` builds the viewer from the same
+- **CY. The image holds the bundle library**; until decision 21 the build
+  argument `APP=bundle-viewer` built the viewer from the same
   `docker/Dockerfile`. Compose, backup and workflow are written for the
-  library only.
+  library.
 - **CZ. Both applications build with `output: "standalone"`** and the root
   of the workspace as `outputFileTracingRoot`; `next start` keeps working
   with a warning, as in the earlier application.
@@ -505,4 +509,19 @@ AT to BG were withdrawn by decision 17.
 - **DF. `INSTALL.md` lies at the root**, beside `README.md`, in English
   like every file of the repository.
 
-The next determination gets the letter DG.
+- **DG. `OKF_BUNDLE` comes before `OKF_LIBRARY`** (decision 21): the
+  image sets `OKF_LIBRARY` by default, so one bundle named for a container
+  must win. Both seed only a data directory without `library.json`.
+- **DH. The source of `OKF_BUNDLE` has the id `bundle`**: a zip source
+  for a file ending in `.zip`, otherwise a directory source with the
+  layout `bundle`.
+- **DI. The start page opens the bundle only with exactly one bundle and
+  no folder**; with a folder the admin has chosen an order, which the
+  start page then shows.
+- **DJ. The browser tests the viewer had and the library lacked moved to
+  the library** (`e2e/library.spec.ts`): the root page of a bundle,
+  breadcrumb and "Linked from", a deprecated page, the local graph
+  widened and in full screen, the search by type, and the language of a
+  new visitor.
+
+The next determination gets the letter DK.

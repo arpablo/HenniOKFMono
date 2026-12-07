@@ -3,17 +3,16 @@ type: Guide
 title: Start here
 description: The repository in one page, the four packages in one line each, the rules that matter most, and how to read this bundle as a person or a language model.
 tags: [overview, onboarding, agents]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T12:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T23:30:00Z" }
 ---
 
 # What this repository is
 
 An npm workspace of four TypeScript packages for applications that work with
-OKF bundles, and in `apps/` the applications built from them: the
-[Bundle viewer](../apps/bundle-viewer.md), which shows one configured bundle,
-and the [Bundle library](../apps/bundle-library.md), which shows several
-from configured sources, sorted into folders. Both have a tag cloud and
-the graph view. `examples/` holds five example bundles and a library file
+OKF bundles, and in `apps/` the application built from them: the
+[Bundle library](../apps/bundle-library.md), which shows the bundles of
+configured sources, sorted into folders, or one configured bundle. It has
+a tag cloud and the graph view. `examples/` holds five example bundles and a library file
 that shows them in the Bundle library.
 The packages are consumed as TypeScript source, without a build step: an
 application (Next.js, a script run with a TypeScript runner, Vitest)

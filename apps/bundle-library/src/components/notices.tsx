@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Texts } from "../i18n/en";
 
-/** The page when `OKF_LIBRARY` is not set. */
+/** The page when neither `OKF_LIBRARY` nor `OKF_BUNDLE` is set. */
 export function NotConfiguredNotice({ t }: { t: Texts }) {
   return (
     <section className="mx-auto max-w-prose px-4 py-16" role="alert">

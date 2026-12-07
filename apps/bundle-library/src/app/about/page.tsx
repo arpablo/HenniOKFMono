@@ -32,7 +32,8 @@ export default async function AboutPage() {
   const A = t.aboutPage;
   const base = path.dirname(library.config.file);
   // The paths of the seed were made absolute against its directory.
-  const seedBase = library.config.seed ? path.dirname(library.config.seed) + path.sep : null;
+  const seedOf = library.config.seed ?? library.config.bundle;
+  const seedBase = seedOf ? path.dirname(seedOf) + path.sep : null;
   const hidePath = (text: string) => {
     const shorter = text
       .replaceAll(library.config.file, path.basename(library.config.file))

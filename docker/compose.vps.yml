@@ -23,6 +23,9 @@ services:
       # The seed of library.json, read only while the data directory has
       # none: an empty library, or /app/examples/library.json.
       OKF_LIBRARY: ${OKF_LIBRARY:-/app/seed/library.json}
+      # Or one bundle in place of a library, such as a mounted directory
+      # (INSTALL.md, "Showing one bundle").
+      OKF_BUNDLE: ${OKF_BUNDLE:-}
       # The main address; its host is the relying party of passkeys.
       OKF_URL: https://${OKF_HOST:?OKF_HOST must be set}
       OKF_SETUP_TOKEN: ${OKF_SETUP_TOKEN:-}

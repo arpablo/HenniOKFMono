@@ -20,7 +20,7 @@ export const en = {
   },
   setup: {
     title: "No library configured",
-    text: "Set the environment variable OKF_LIBRARY to the path of the library file, a JSON file that lists the sources of the bundles, and start the application again.",
+    text: "Set the environment variable OKF_LIBRARY to the path of the library file, a JSON file that lists the sources of the bundles, or OKF_BUNDLE to the path of one bundle, and start the application again.",
     emptyTitle: "No bundles yet",
     emptyText:
       "The library file names no source with a bundle that could be read. The page “About this library” names the reason.",

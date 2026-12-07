@@ -21,7 +21,7 @@ export const de: Texts = {
   },
   setup: {
     title: "Keine Bibliothek konfiguriert",
-    text: "Setze die Umgebungsvariable OKF_LIBRARY auf den Pfad der Bibliotheksdatei, einer JSON-Datei, die die Quellen der Bundles nennt, und starte die Anwendung neu.",
+    text: "Setze die Umgebungsvariable OKF_LIBRARY auf den Pfad der Bibliotheksdatei, einer JSON-Datei, die die Quellen der Bundles nennt, oder OKF_BUNDLE auf den Pfad eines Bundles, und starte die Anwendung neu.",
     emptyTitle: "Noch keine Bundles",
     emptyText:
       "Die Bibliotheksdatei nennt keine Quelle mit einem lesbaren Bundle. Die Seite „Über diese Bibliothek“ nennt den Grund.",

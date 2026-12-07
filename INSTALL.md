@@ -26,7 +26,7 @@ angle brackets, such as `<subdomain>.<domain>`, stands for your own value.
 14. [Backup and restore](#backup-and-restore)
 15. [Reading the sources from outside](#reading-the-sources-from-outside)
 16. [Troubleshooting](#troubleshooting)
-17. [The bundle viewer instead of the library](#the-bundle-viewer-instead-of-the-library)
+17. [Showing one bundle](#showing-one-bundle)
 
 ## What you get
 
@@ -240,6 +240,7 @@ nano docker/.env
 | `OKF_SYNC_TOKEN` | a random word for `POST /sync`, made the same way; may stay empty |
 | `OKF_AUTH_SECRET` | the session secret, at least 32 characters; empty means it is generated once in the data directory |
 | `OKF_LIBRARY` | leave it out for an empty library; `/app/examples/library.json` starts with the five example bundles |
+| `OKF_BUNDLE` | optional: one bundle in place of a library, see [Showing one bundle](#showing-one-bundle) |
 | `OKF_STYLE` | optional: `okf`, `standard` or `elegant` while the admin has chosen none |
 | `TRAEFIK_NETWORK`, `TRAEFIK_ENTRYPOINT`, `TRAEFIK_CERTRESOLVER` | the three names of step 3 |
 | `ACME_EMAIL` | only with Traefik of step 3 b |
@@ -434,16 +435,34 @@ The log of the library: `docker logs -f okf-library`. The state of the
 instance, the version, the tokens as set or not set, and the last reading
 of the sources: `https://<subdomain>.<domain>/status` as admin.
 
-## The bundle viewer instead of the library
+## Showing one bundle
 
-The image can also hold the bundle viewer, which shows one bundle:
+For a single bundle, such as a handbook, the library needs no list of
+sources: `OKF_BUNDLE` names the bundle, a directory or a zip file, and the
+start page opens it at once. Before the first start:
 
-```bash
-docker/build.sh --build-arg APP=bundle-viewer -t okf-bundle-viewer
-```
+1. Put the bundle on the VPS, such as `/srv/handbook/`, readable for
+   UID 1000.
+2. Mount it into the container with a line under `volumes` in
+   `docker/compose.vps.yml`:
 
-It reads `OKF_BUNDLE`, the path of the bundle inside the container, such as
-a mounted directory; the variables of accounts, styles and `/sync` are the
-same. `docker/compose.vps.yml` is written for the library; for the viewer,
-copy it, set `OKF_IMAGE`, add `OKF_BUNDLE` and the mount of the bundle, and
-give router, service and container another name.
+   ```yaml
+       volumes:
+         - ${OKF_DATA_DIR:-/srv/okf-library}:/data
+         - /srv/handbook:/bundle:ro
+   ```
+
+3. Name it in `docker/.env`:
+
+   ```text
+   OKF_BUNDLE=/bundle
+   ```
+
+   For a zip file mount the file and name it, such as `/bundle.zip`.
+
+`OKF_BUNDLE` comes before `OKF_LIBRARY` and, like it, is read only while
+the data directory holds no `library.json`. The library then holds one
+directory or zip source with the id `bundle`; the admin can add further
+sources later, and once there are two bundles or a folder, the start page
+shows the tiles again. A changed bundle is read again on its own, at the
+latest after `OKF_REFRESH_SECONDS`.

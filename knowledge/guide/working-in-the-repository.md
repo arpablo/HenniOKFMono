@@ -3,7 +3,7 @@ type: Guide
 title: Working in the repository
 description: The commands, what the checks do, the rules of the work, the pitfalls found so far and the files that change along with the code.
 tags: [development, commands, checks, rules]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T23:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T23:30:00Z" }
 ---
 
 # Commands
@@ -13,7 +13,7 @@ npm ci             # after a fresh clone; the lock file stays
 npm run check      # Prettier, ESLint, TypeScript, Vitest: all must pass
 npm run test       # Vitest only
 npm run typecheck  # tsc over every package, test and app
-npm run test:e2e   # the browser tests of both applications (Playwright)
+npm run test:e2e   # the browser tests of the library (Playwright)
 npm run lint       # ESLint
 npm run format     # Prettier writes all files
 docker/build.sh -t okf-bundle-library   # the image of the library

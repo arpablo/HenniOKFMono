@@ -219,8 +219,8 @@ Update after every step.
 
 ## 2026-12-07: the image for a VPS
 
-- **`docker/`:** `Dockerfile` (the library, or the viewer with
-  `APP=bundle-viewer`), `build.sh`, `compose.vps.yml` behind Traefik,
+- **`docker/`:** `Dockerfile` (the library; until decision 21 also the
+  viewer with `APP=bundle-viewer`), `build.sh`, `compose.vps.yml` behind Traefik,
   `compose.traefik.yml`, the templates `vps.env.example` and
   `sources.env.example`, `backup.sh` and the empty seed `library.json`
   (determinations CY to DF).
@@ -231,9 +231,21 @@ Update after every step.
   the session reaches no Debian mirror); the full image is checked only by
   the workflow.
 
+## 2026-12-07: one application
+
+- **`apps/bundle-viewer` is removed** (decision 21): the bundle library
+  takes `OKF_BUNDLE` as the short way to one bundle and opens it from the
+  start page when the library holds one bundle and no folder
+  (determinations DG to DJ). Its browser tests the library lacked moved
+  over; `npm run test:e2e` runs the library only.
+- **`docker/`:** no build argument `APP` any more; `compose.vps.yml` and
+  `vps.env.example` pass `OKF_BUNDLE`, `INSTALL.md` shows one mounted
+  bundle. The workflow "Image" passes the variables of the backup with
+  `sudo env`, since `sudo -E` dropped them on the runner.
+
 ## Open
 
-- The bundle viewer and the bundle library are tested with small bundles
+- The bundle library is tested with small bundles
   only, not with large ones, and not in Firefox or Safari; the library not
   with a Git source in the browser.
 - The image has not yet run on a real VPS, and the workflow "Image" has

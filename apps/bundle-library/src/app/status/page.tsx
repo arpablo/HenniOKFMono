@@ -74,7 +74,9 @@ export default async function StatusPage() {
   );
   const configuration: StatusRow[] = [
     { name: t.aboutPage.file, value: library.config.file },
-    { name: S.seed, value: library.config.seed ?? S.notSet, hint: "OKF_LIBRARY" },
+    library.config.bundle
+      ? { name: S.seed, value: library.config.bundle, hint: "OKF_BUNDLE" }
+      : { name: S.seed, value: library.config.seed ?? S.notSet, hint: "OKF_LIBRARY" },
     ...(await instanceRows({ dataDirectory: dataDirectory(), fallbackUrl: FALLBACK_URL, t })),
   ];
   const titles = new Map(library.bundles.map((b) => [b.slug, b.title]));

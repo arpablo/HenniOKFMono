@@ -76,7 +76,7 @@ jobs:
           # Git sources are fetched with git.
           docker exec okf-library git --version
           # The backup script runs against the container.
-          OKF_DATA_DIR="$RUNNER_TEMP/data" BACKUP_DIR="$RUNNER_TEMP/backup" sudo -E docker/backup.sh
+          sudo env OKF_DATA_DIR="$RUNNER_TEMP/data" BACKUP_DIR="$RUNNER_TEMP/backup" docker/backup.sh
       - name: Publish
         uses: docker/build-push-action@v7
         with:

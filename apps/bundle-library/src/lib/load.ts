@@ -28,3 +28,13 @@ export function bundleOf(loaded: Loaded, slug: string): BundleRow | null {
   if (loaded.state !== "ready") return null;
   return loaded.library.bundles.some((b) => b.slug === slug) ? getBundle(slug) : null;
 }
+
+/**
+ * The one bundle the start page opens directly: when the library holds
+ * exactly one bundle and no folder. Otherwise null, and the tiles show.
+ */
+export function onlyBundle(loaded: Loaded): string | null {
+  if (loaded.state !== "ready") return null;
+  const { bundles, folders } = loaded.library;
+  return bundles.length === 1 && folders.length === 0 ? bundles[0].slug : null;
+}

@@ -23,11 +23,10 @@ OKF_LIBRARY=../../examples/library.json npm run dev --workspace=apps/bundle-libr
 ```
 
 `library.json` names this folder as one source with one bundle per
-subfolder and sorts the bundles into two folders. The bundle viewer shows
-one of them:
+subfolder and sorts the bundles into two folders. One of them alone:
 
 ```bash
-OKF_BUNDLE=../../examples/fina-s1 npm run dev --workspace=apps/bundle-viewer
+OKF_BUNDLE=../../examples/fina-s1 npm run dev --workspace=apps/bundle-library
 ```
 
 A relative path counts from the working directory of the server, which

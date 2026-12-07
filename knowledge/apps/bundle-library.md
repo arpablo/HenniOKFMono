@@ -3,13 +3,13 @@ type: Application
 title: Bundle library
 description: The web application @okfmono/bundle-library, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T23:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T23:30:00Z" }
 ---
 
 # What it is for
 
 `apps/bundle-library` (`@okfmono/bundle-library`) is a Next.js application
-that shows **several** OKF bundles. Which bundles it shows is configured
+that shows the OKF bundles of its sources, one or many. Which bundles it shows is configured
 in its library, `library.json` in the data directory, seeded from a
 library file on the first start: a list of sources (directories, zip files, Git
 repositories, each with one bundle or several) and, optionally, folders
@@ -21,8 +21,9 @@ page, an image viewer, and a page about the library.
 It never changes a bundle, needs no account and writes only into its own
 data directory.
 
-It shares its way of reading a page with the
-[Bundle viewer](bundle-viewer.md), and uses all four packages.
+With `OKF_BUNDLE` it shows exactly one bundle: the library is seeded with
+that one source, and the start page opens the bundle at once. It uses
+every package of the repository.
 
 # Configuration
 
@@ -31,6 +32,7 @@ The variables of the environment, read by `src/lib/config.ts` and `@okfmono/okf-
 | Variable | Meaning |
 | --- | --- |
 | `OKF_LIBRARY` | the path of the library file that seeds `library.json` in the data directory on the first start; relative paths count from the working directory of the server. Required while that copy does not exist; afterwards a change of the file has no effect. |
+| `OKF_BUNDLE` | the short way to one bundle, a directory or a zip file: it seeds `library.json` with this one source (id `bundle`), in place of `OKF_LIBRARY`. A library of one bundle without folders opens that bundle on `/`. |
 | `OKF_DATA` | the directory of the library (`library.json`), of the index (`index.sqlite`) and of fetched and unpacked sources (`storage/`) and of the accounts (`users/`) and the style variants (`styles/`); `.data` by default. It belongs to the application alone. |
 | `OKF_REFRESH_SECONDS` | how often a request looks whether the library or a source changed; 60 by default, at least 5 |
 | `OKF_SETUP_TOKEN` | the token that creates the first admin on the page to sign in while there is no account; afterwards it may be removed |
@@ -189,7 +191,7 @@ index was built, and the last failure with its time.
 
 | Address | What |
 | --- | --- |
-| `/` | folders of the top level and the bundles in no folder |
+| `/` | folders of the top level and the bundles in no folder; with exactly one bundle and no folder, a redirect to that bundle |
 | `/folders/<id>` | a folder; an unknown id is 404 |
 | `/bundles/<slug>` | the root `index.md` of a bundle, or its first page |
 | `/bundles/<slug>/read/<route>` | a page by its route; an unknown route is 404 |
@@ -250,13 +252,25 @@ title and the footer of the variant that applies.
 
 # Safety
 
-As in the [Bundle viewer](bundle-viewer.md): the page about the library
-shows names of directories and files, never where they lie on the server,
-and takes those paths out of errors and findings; `/media/` and
-`/folder-image/` answer with `nosniff` and a sandboxing
-`Content-Security-Policy`; every answer carries
+The page about the library shows names of directories and files, never
+where they lie on the server, and takes those paths out of errors and
+findings. `/media/` serves only files the index lists with a media type,
+through `realFile()` inside the root of the bundle; it and
+`/folder-image/` answer with `nosniff` and
+`Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox`,
+so an SVG cannot run script, and with the matching version `v` the answer
+may be cached for a year; every answer carries
 `X-Content-Type-Options`, `Referrer-Policy` and `X-Frame-Options`, and the
 pages ask search engines not to index them. A token is never shown.
+
+# Languages
+
+English and German. The labels of the packages (`okfEn`, `okfDe`) are
+spread into the texts of the application in `src/i18n/en.ts` and
+`src/i18n/de.ts`, which hold the German of the application. The cookie
+`okf-locale`, set by the switch in the header for a year, decides; without
+it the first language of `Accept-Language` that the application knows,
+else English. Texts of a bundle stay as the bundle wrote them.
 
 # As an image
 
@@ -265,8 +279,7 @@ output of Next.js (`output: "standalone"` with the root of the workspace
 as `outputFileTracingRoot` in `next.config.ts`): Node 22 with `git`, the
 user `node` (UID 1000), port 3000, the data directory `/data`, and as seed
 an empty `library.json` (`/app/seed/library.json`) or the example bundles
-(`/app/examples/library.json`). The build argument `APP=bundle-viewer`
-builds the viewer instead. `docker/compose.vps.yml` runs it behind
+(`/app/examples/library.json`). `docker/compose.vps.yml` runs it behind
 Traefik, `docker/backup.sh` backs up `library.json`, `users/`, `styles/`
 and `folder-images/`, and the workflow "Image" publishes it as
 `ghcr.io/<owner>/okf-bundle-library`. `INSTALL.md` at the root describes
@@ -304,7 +317,10 @@ apps/bundle-library/
   several, and the fixture `okf-acme-retail` of `@okfmono/okf`) and a
   fresh `.data-e2e`. The start page with folders, photos and a cover image,
   the way through folders to a bundle, 404, a reading page with the image
-  viewer and the local graph, the graph of a bundle and the choice of
+  viewer and the local graph, the root index of a bundle with its
+  contents, breadcrumb and "Linked from", a deprecated page with its
+  replacement, the local graph widened and in full screen, the search
+  filtered by type, the language of the browser, the graph of a bundle and the choice of
   another, the graph from the header, the tag cloud over all, one bundle
   and a folder, the tags of a page, the media route, the search over all, by bundle and in a folder, the page about the library,
   German, and the tiles and contents on a phone; axe with WCAG 2.1 AA on
