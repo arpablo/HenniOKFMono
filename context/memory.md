@@ -99,6 +99,10 @@ when an unexpected error occurs. New entries with date.
 - **Axe and a fade-in** (2026-12-08): measured during the animation, a
   text with a rising opacity fails the contrast. The browser tests set
   reduced motion before axe; the animation of `okf-toc-appear` then stops.
+- **Sigma.js 4 labels take no events by default** (2026-12-08): with
+  `nodeLabelEvents: "extend"` a hover or click on a label counts as one on
+  its node (`clickNode`, `enterNode`); `labelCursor` sets the pointer over
+  the label.
 - **A variable used only in a rule must stand in `@theme`** or a block of
   its own; `tests/styles.test.ts` fails on a `var()` of the shared sheet
   whose token is not defined there.

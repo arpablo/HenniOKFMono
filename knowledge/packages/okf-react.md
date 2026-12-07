@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-react"
 description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, the reading view with its folding contents, "Linked from", search results, the tag cloud, the graph, the image viewer, accounts with the user management, comments, and star ratings with the favorites), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
 tags: [package, react, rendering, i18n, trust, tailwind, graph, tags]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T11:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T12:00:00Z" }
 ---
 
 # What it is for
@@ -40,7 +40,7 @@ which needs Tailwind CSS 4.
 | `linked-from` | the panel "Linked from" (on a deprecated page "Still linked from"), grouped by the kind of edge, from `edgesTo()` and `pageLink()` | `LinkedFrom` |
 | `search-results` | the parts of a search page: the count, the filter by bundle, the facets as fields of the application's form, the hits with markers and excerpt, the paging | `ResultCount`, `BundleFilter`, `SearchFacets`, `SearchHits`, `Excerpt`, `Paging` |
 | `tags` | the tag cloud, every tag a link sized in five steps with its count in words, and the list of the pages of a tag with place, markers and description, from `tagCloud()` and `pagesWithTag()` | `TagCloud`, `TaggedPages` |
-| `graph-canvas` | the drawing of a graph with Sigma.js, search, zoom, full screen for the local graph (client) | `GraphCanvas`, `nodeSize()`, `iterations()`, `LABELS_ALL` |
+| `graph-canvas` | the drawing of a graph with Sigma.js, search, zoom, full screen for the local graph; a node and its label are links to its page (client) | `GraphCanvas`, `nodeSize()`, `iterations()`, `LABELS_ALL` |
 | `graph-parts` | the legend of the colours and the list of the pages with their links out and in | `GraphLegend`, `GraphList` |
 | `graph-view` | the graph of a bundle: count, drawing, legend, list, or a notice | `GraphView` |
 | `local-graph` | the panel of the local graph of a page, loaded from a route of the application, one or two steps (client) | `LocalGraph` |

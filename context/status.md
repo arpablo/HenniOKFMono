@@ -253,6 +253,8 @@ Update after every step.
 - **The menu and the search of the header** (decision 24, determination
   DN): `HeaderMenu` and the new `SearchField` in `@okfmono/okf-react`,
   `/settings` in the bundle viewer, `suggestions()` of one bundle.
+- **The label of a node in a graph** opens its page like the node
+  (Sigma.js `nodeLabelEvents: "extend"`).
 - **The mark** of the application in the header and as the icon of the
   page, in `apps/bundle-viewer/public/icons/` and `public/favicon.ico`.
 

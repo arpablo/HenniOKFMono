@@ -3,7 +3,7 @@ type: Concept
 title: The graph
 description: The graph of a bundle and the local graph of a page, which pages and links they hold, the colours by type, the drawing in the browser, the list for readers without a canvas, and what the application adds.
 tags: [graph, bundle, local-graph, sigma, accessibility]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T09:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T12:00:00Z" }
 ---
 
 # Two graphs, both inside one bundle
@@ -59,7 +59,7 @@ itself afterwards.
   pointer and its neighbours.
 - Hovering a node highlights it and its neighbours and dims the rest; a
   search field marks the nodes whose title contains the text and moves to
-  the first; buttons zoom and fit. A click on a node opens its page.
+  the first; buttons zoom and fit. A click on a node or on its label opens its page; over both the pointer becomes a hand.
 - With `prefers-reduced-motion` the camera jumps instead of gliding.
 - The local graph dims nothing at rest, draws its page larger, shows every
   title up to 60 nodes, and can be laid over the whole window; Escape

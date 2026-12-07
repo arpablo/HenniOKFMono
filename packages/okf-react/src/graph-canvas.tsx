@@ -185,6 +185,8 @@ export function GraphCanvas({ data, focus, height = 640, local = false, t }: Gra
             zoomDuration: duration,
             doubleClickZoomingDuration: duration,
             inertiaDuration: calm ? 0 : 200,
+            // The label belongs to the node: a click on it opens the page too.
+            nodeLabelEvents: "extend",
           },
           styles: {
             nodes: {
@@ -207,6 +209,7 @@ export function GraphCanvas({ data, focus, height = 640, local = false, t }: Gra
                       : "auto",
               visibility: "visible",
               cursor: "pointer",
+              labelCursor: "pointer",
             },
             edges: {
               size: { attribute: "size" },
