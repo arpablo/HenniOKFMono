@@ -9,15 +9,15 @@
 #
 # The values live in docker/.env on the VPS, never in the repository.
 
-name: okf-library
+name: okf-bundle-viewer
 
 services:
-  library:
+  viewer:
     # The image from the GitHub Container Registry, or one built on the VPS
     # with docker/build.sh (then OKF_PULL_POLICY=never).
     image: ${OKF_IMAGE:?OKF_IMAGE must be set}
     pull_policy: ${OKF_PULL_POLICY:-always}
-    container_name: okf-library
+    container_name: okf-bundle-viewer
     environment:
       OKF_DATA: /data
       # The seed of library.json, read only while the data directory has
@@ -40,17 +40,17 @@ services:
         required: false
     volumes:
       # The data directory of the instance. It belongs in the backup.
-      - ${OKF_DATA_DIR:-/srv/okf-library}:/data
+      - ${OKF_DATA_DIR:-/srv/okf-bundle-viewer}:/data
     networks:
       - traefik
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=${TRAEFIK_NETWORK:-traefik-proxy}"
-      - "traefik.http.routers.okf-library.rule=Host(`${OKF_HOST}`)"
-      - "traefik.http.routers.okf-library.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}"
-      - "traefik.http.routers.okf-library.tls=true"
-      - "traefik.http.routers.okf-library.tls.certresolver=${TRAEFIK_CERTRESOLVER:-letsencrypt}"
-      - "traefik.http.services.okf-library.loadbalancer.server.port=3000"
+      - "traefik.http.routers.okf-bundle-viewer.rule=Host(`${OKF_HOST}`)"
+      - "traefik.http.routers.okf-bundle-viewer.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}"
+      - "traefik.http.routers.okf-bundle-viewer.tls=true"
+      - "traefik.http.routers.okf-bundle-viewer.tls.certresolver=${TRAEFIK_CERTRESOLVER:-letsencrypt}"
+      - "traefik.http.services.okf-bundle-viewer.loadbalancer.server.port=3000"
     restart: unless-stopped
 
 networks:

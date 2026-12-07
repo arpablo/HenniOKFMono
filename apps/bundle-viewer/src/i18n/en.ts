@@ -4,18 +4,18 @@ import { okfEn } from "@okfmono/okf-react/labels-en";
 export const en = {
   ...okfEn,
   app: {
-    title: "OKF library",
+    title: "OKF Bundle Viewer",
     skip: "Skip to the content",
     menu: "Main menu",
     home: "Start",
     graph: "Graph",
     tags: "Tags",
     search: "Search",
-    about: "About this library",
+    about: "About this viewer",
     language: "Language",
     languages: { en: "English", de: "Deutsch" },
     footer: "Shows bundles in the Open Knowledge Format",
-    notFound: "This page does not exist in the library.",
+    notFound: "This page does not exist in this viewer.",
     toStart: "To the start page",
   },
   setup: {
@@ -23,7 +23,7 @@ export const en = {
     text: "Set the environment variable OKF_LIBRARY to the path of the library file, a JSON file that lists the sources of the bundles, or OKF_BUNDLE to the path of one bundle, and start the application again.",
     emptyTitle: "No bundles yet",
     emptyText:
-      "The library file names no source with a bundle that could be read. The page “About this library” names the reason.",
+      "The library file names no source with a bundle that could be read. The page “About this viewer” names the reason.",
   },
   home: {
     folders: "Folders",
@@ -65,7 +65,7 @@ export const en = {
   },
   searchPage: {
     title: "Search",
-    field: "Search the library",
+    field: "Search all bundles",
     submit: "Search",
     apply: "Apply filters",
     intro: "Every page of every bundle, with its title, description, tags and text.",
@@ -82,7 +82,7 @@ export const en = {
     apply: "Apply",
   },
   aboutPage: {
-    title: "About this library",
+    title: "About this viewer",
     bundles: "Bundles",
     pages: "Pages",
     folders: "Folders",

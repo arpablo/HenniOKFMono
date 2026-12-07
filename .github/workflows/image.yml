@@ -56,7 +56,7 @@ jobs:
       - name: Start and answer
         run: |
           mkdir -p "$RUNNER_TEMP/data" && sudo chown -R 1000:1000 "$RUNNER_TEMP/data"
-          docker run -d --name okf-library -p 3000:3000 \
+          docker run -d --name okf-bundle-viewer -p 3000:3000 \
             -e OKF_LIBRARY=/app/examples/library.json \
             -v "$RUNNER_TEMP/data:/data" okf-bundle-viewer:check
           status=""
@@ -65,16 +65,16 @@ jobs:
             [ "$status" = "200" ] && break
             sleep 2
           done
-          docker logs okf-library
+          docker logs okf-bundle-viewer
           echo "GET /sign-in: $status"
           [ "$status" = "200" ]
           # Reading is public, and the example library is there.
           [ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/)" = "200" ]
           [ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/bundles/fina-s1)" = "200" ]
           # The backup copies the database inside the container with better-sqlite3.
-          docker exec -w /app okf-library node -e 'new (require("better-sqlite3"))(":memory:")'
+          docker exec -w /app okf-bundle-viewer node -e 'new (require("better-sqlite3"))(":memory:")'
           # Git sources are fetched with git.
-          docker exec okf-library git --version
+          docker exec okf-bundle-viewer git --version
           # The backup script runs against the container.
           sudo env OKF_DATA_DIR="$RUNNER_TEMP/data" BACKUP_DIR="$RUNNER_TEMP/backup" docker/backup.sh
       - name: Publish

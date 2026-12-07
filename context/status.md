@@ -230,7 +230,9 @@ Update after every step.
 
 - **`apps/bundle-viewer`** is the new name of the application, package
   `@okfmono/bundle-viewer`, image `okf-bundle-viewer`, MCP server
-  `okf-bundle-viewer` (decision 22, determination DK).
+  `okf-bundle-viewer` (decision 22, determination DK). The container, the
+  Compose project, the data directory `/srv/okf-bundle-viewer` and the
+  backups carry the name too; the interface is titled "OKF Bundle Viewer".
 
 ## Open
 

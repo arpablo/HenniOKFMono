@@ -146,7 +146,7 @@ The repository brings one. After step 4, when the files are on the VPS:
 
 ```bash
 docker network create traefik-proxy
-cd /opt/okf-library
+cd /opt/okf-bundle-viewer
 echo 'ACME_EMAIL=<your-email>' >> docker/.env      # or set it in step 7
 docker compose -f docker/compose.traefik.yml --env-file docker/.env up -d
 ```
@@ -161,7 +161,7 @@ The VPS needs only the folder `docker/` of the repository. The simplest is a
 clone:
 
 ```bash
-git clone https://github.com/<github-user>/<repository>.git /opt/okf-library
+git clone https://github.com/<github-user>/<repository>.git /opt/okf-bundle-viewer
 ```
 
 While the repository is private, Git asks for a username and a password:
@@ -202,7 +202,7 @@ visibility"), the login falls away.
 ### Way B: build on the VPS
 
 ```bash
-cd /opt/okf-library
+cd /opt/okf-bundle-viewer
 docker/build.sh -t okf-bundle-viewer
 ```
 
@@ -218,13 +218,13 @@ OKF_PULL_POLICY=never
 The container runs as UID 1000, so the directory belongs to UID 1000:
 
 ```bash
-mkdir -p /srv/okf-library && chown 1000:1000 /srv/okf-library
+mkdir -p /srv/okf-bundle-viewer && chown 1000:1000 /srv/okf-bundle-viewer
 ```
 
 ## Step 7: the settings in docker/.env
 
 ```bash
-cd /opt/okf-library
+cd /opt/okf-bundle-viewer
 cp docker/vps.env.example docker/.env
 chmod 600 docker/.env
 nano docker/.env
@@ -235,7 +235,7 @@ nano docker/.env
 | `OKF_IMAGE` | the image of step 5, required |
 | `OKF_PULL_POLICY` | `never` for an image built on the VPS; otherwise leave it out |
 | `OKF_HOST` | `<subdomain>.<domain>`, without `https://`, required |
-| `OKF_DATA_DIR` | `/srv/okf-library`, the directory of step 6 |
+| `OKF_DATA_DIR` | `/srv/okf-bundle-viewer`, the directory of step 6 |
 | `OKF_SETUP_TOKEN` | a random word for the first admin: `openssl rand -hex 32` |
 | `OKF_SYNC_TOKEN` | a random word for `POST /sync`, made the same way; may stay empty |
 | `OKF_AUTH_SECRET` | the session secret, at least 32 characters; empty means it is generated once in the data directory |
@@ -256,15 +256,15 @@ file stays on the VPS and is never committed (`.gitignore` lists it).
 ## Step 8: start and check
 
 ```bash
-docker compose -f /opt/okf-library/docker/compose.vps.yml up -d
+docker compose -f /opt/okf-bundle-viewer/docker/compose.vps.yml up -d
 ```
 
-Compose pulls the image (way A), attaches the container `okf-library` to
+Compose pulls the image (way A), attaches the container `okf-bundle-viewer` to
 the network of Traefik and starts it. Traefik gets the certificate at the
 first request.
 
 ```bash
-docker logs okf-library
+docker logs okf-bundle-viewer
 ```
 
 shows "There is no account yet: create the first admin on the page
@@ -281,7 +281,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://<subdomain>.<domain>/status
 | 200 for `/sign-in` and `/` | the library runs; reading is open to everyone |
 | 307 for `/status` | right: the page needs an admin and sends a guest to sign in |
 | 502 just after the start | too early; wait a few seconds |
-| 502 after a minute | read `docker logs okf-library` |
+| 502 after a minute | read `docker logs okf-bundle-viewer` |
 | 404 | `OKF_HOST` or the entry point in `docker/.env` is wrong, or the container is not in the network of Traefik |
 | a certificate error | the DNS of step 2 does not point at the VPS yet, or the resolver name is wrong; read `docker logs <traefik>` |
 
@@ -300,7 +300,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://<subdomain>.<domain>/status
 5. Optionally add a passkey under your own account.
 6. The setup token is no longer needed. Empty `OKF_SETUP_TOKEN` in
    `docker/.env` and apply it with `docker compose -f
-   /opt/okf-library/docker/compose.vps.yml up -d`.
+   /opt/okf-bundle-viewer/docker/compose.vps.yml up -d`.
 
 `/status` now shows the commit of the image under "Version".
 
@@ -316,7 +316,7 @@ A bundle reaches the library through a source:
   token into `docker/sources.env` on the VPS:
 
   ```bash
-  cd /opt/okf-library
+  cd /opt/okf-bundle-viewer
   cp docker/sources.env.example docker/sources.env
   chmod 600 docker/sources.env
   nano docker/sources.env          # OKF_SOURCE_HANDBOOK=<token>
@@ -329,7 +329,7 @@ A bundle reaches the library through a source:
   browser: a path on the server stays with whoever runs it. Mount the
   directory into the container with a further line under `volumes` in
   `docker/compose.vps.yml`, such as `- /srv/bundles:/bundles:ro`, and name
-  `/bundles/...` in `/srv/okf-library/library.json`; then restart.
+  `/bundles/...` in `/srv/okf-bundle-viewer/library.json`; then restart.
 
 Under "Status" "Read now" reads every source at once; otherwise the library
 looks every 60 seconds (`OKF_REFRESH_SECONDS`). Under "Folders"
@@ -341,11 +341,11 @@ up to 10 MB.
 Way A: after a green run of "Image" on GitHub,
 
 ```bash
-docker compose -f /opt/okf-library/docker/compose.vps.yml up -d
+docker compose -f /opt/okf-bundle-viewer/docker/compose.vps.yml up -d
 ```
 
 pulls the new `latest` and replaces the container; the data stays. Way B:
-first `git -C /opt/okf-library pull` and `docker/build.sh -t okf-bundle-viewer`,
+first `git -C /opt/okf-bundle-viewer pull` and `docker/build.sh -t okf-bundle-viewer`,
 then the same command.
 
 To go back to an earlier state, name its tag, the short commit or the date,
@@ -361,12 +361,12 @@ and run `up -d` again. Remove old images now and then with
 ## Backup and restore
 
 `docker/backup.sh` writes an archive of everything that is not derived to
-`/srv/okf-library-backup`, copies the database of the accounts with the
+`/srv/okf-bundle-viewer-backup`, copies the database of the accounts with the
 backup function of SQLite inside the running container, checks the copy,
 and removes archives older than 14 days:
 
 ```bash
-/opt/okf-library/docker/backup.sh
+/opt/okf-bundle-viewer/docker/backup.sh
 ```
 
 Daily at 03:15, with a log:
@@ -376,15 +376,15 @@ crontab -e
 ```
 
 ```text
-15 3 * * * /opt/okf-library/docker/backup.sh >> /var/log/okf-library-backup.log 2>&1
+15 3 * * * /opt/okf-bundle-viewer/docker/backup.sh >> /var/log/okf-bundle-viewer-backup.log 2>&1
 ```
 
 | Variable | Default | What |
 | --- | --- | --- |
-| `OKF_DATA_DIR` | `/srv/okf-library` | the data directory |
-| `BACKUP_DIR` | `/srv/okf-library-backup` | where the archives go |
+| `OKF_DATA_DIR` | `/srv/okf-bundle-viewer` | the data directory |
+| `BACKUP_DIR` | `/srv/okf-bundle-viewer-backup` | where the archives go |
 | `BACKUP_DAYS` | `14` | how many days archives are kept |
-| `BACKUP_CONTAINER` | `okf-library` | the running container |
+| `BACKUP_CONTAINER` | `okf-bundle-viewer` | the running container |
 | `BACKUP_COPY_TO` | empty | an `rsync` target for a second copy on another machine |
 
 A backup only on the same VPS does not survive the loss of the VPS: set
@@ -394,16 +394,16 @@ snapshots of the whole VPS.
 To restore:
 
 ```bash
-docker compose -f /opt/okf-library/docker/compose.vps.yml down
-mkdir -p /srv/okf-library.restore
-tar -xzf /srv/okf-library-backup/okf-library-<time>.tar.gz -C /srv/okf-library.restore
-mv /srv/okf-library /srv/okf-library.old && mv /srv/okf-library.restore /srv/okf-library
-chown -R 1000:1000 /srv/okf-library
-docker compose -f /opt/okf-library/docker/compose.vps.yml up -d
+docker compose -f /opt/okf-bundle-viewer/docker/compose.vps.yml down
+mkdir -p /srv/okf-bundle-viewer.restore
+tar -xzf /srv/okf-bundle-viewer-backup/okf-bundle-viewer-<time>.tar.gz -C /srv/okf-bundle-viewer.restore
+mv /srv/okf-bundle-viewer /srv/okf-bundle-viewer.old && mv /srv/okf-bundle-viewer.restore /srv/okf-bundle-viewer
+chown -R 1000:1000 /srv/okf-bundle-viewer
+docker compose -f /opt/okf-bundle-viewer/docker/compose.vps.yml up -d
 ```
 
 The index and the fetched sources are built anew at the start. Remove
-`/srv/okf-library.old` once everything works.
+`/srv/okf-bundle-viewer.old` once everything works.
 
 ## Reading the sources from outside
 
@@ -424,14 +424,14 @@ query is refused with 400.
 | `OKF_IMAGE must be set` or `OKF_HOST must be set` | the value is missing in `docker/.env`, or Compose was started from elsewhere without it: always name the file with `-f`, so that Compose reads `docker/.env` beside it |
 | `network traefik-proxy declared as external, but could not be found` | the name of the network differs (step 3 a), or it does not exist yet (step 3 b) |
 | `denied` or `unauthorized` when pulling | `docker login ghcr.io` is missing or the token lacks `read:packages` (step 5 A) |
-| `EACCES` or `permission denied` under `/data` in the log | the data directory does not belong to UID 1000: `chown -R 1000:1000 /srv/okf-library` |
+| `EACCES` or `permission denied` under `/data` in the log | the data directory does not belong to UID 1000: `chown -R 1000:1000 /srv/okf-bundle-viewer` |
 | the page says no library is configured | `library.json` was removed from the data directory, and `OKF_LIBRARY` names no file; set it or put the file back |
 | "Create the first admin" says the token is missing | `OKF_SETUP_TOKEN` is empty; set it and run `up -d` |
 | signing in with a passkey fails | `OKF_HOST` differs from the address in the browser; passkeys are bound to that host |
 | a Git source shows an error | read it under "Sources" and on `/status`; a private repository needs its token in `docker/sources.env`, and the VPS must reach the Git host |
 | the build on the VPS stops without a reason | too little memory; use way A, or add swap |
 
-The log of the library: `docker logs -f okf-library`. The state of the
+The log of the library: `docker logs -f okf-bundle-viewer`. The state of the
 instance, the version, the tokens as set or not set, and the last reading
 of the sources: `https://<subdomain>.<domain>/status` as admin.
 
@@ -448,7 +448,7 @@ start page opens it at once. Before the first start:
 
    ```yaml
        volumes:
-         - ${OKF_DATA_DIR:-/srv/okf-library}:/data
+         - ${OKF_DATA_DIR:-/srv/okf-bundle-viewer}:/data
          - /srv/handbook:/bundle:ro
    ```
 

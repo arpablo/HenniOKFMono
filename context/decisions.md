@@ -475,10 +475,11 @@ AT to BG were withdrawn by decision 17.
   with a warning, as in the earlier application.
 - **DA. The container listens on port 3000** and keeps its data in
   `/data`, as the user `node` (UID 1000); the data directory on the VPS
-  defaults to `/srv/okf-library`, the container and the Compose project
-  are called `okf-library`.
+  defaults to `/srv/okf-bundle-viewer`, the container and the Compose project
+  are called `okf-bundle-viewer`.
 - **DB. A new instance starts with an empty library**
-  (`docker/library.json`, title "Library"); the example bundles lie in
+  (`docker/library.json`, without a title, so the header shows the name
+  of the application); the example bundles lie in
   the image and are chosen with `OKF_LIBRARY=/app/examples/library.json`.
 - **DC. The tokens of Git sources come from `docker/sources.env`,**
   optional, through `env_file`, so that a new source needs no change of
@@ -511,9 +512,13 @@ AT to BG were withdrawn by decision 17.
 - **DK. The rename reaches every name of the application** (decision 22):
   the directory, the package, the image `okf-bundle-viewer`, the MCP
   server `okf-bundle-viewer` with the key variable `OKF_BUNDLE_VIEWER_KEY`,
-  the name `OKF Bundle Viewer` of the passkeys, and every text that named
-  the application. What names the library it shows stays: `library.json`,
-  `OKF_LIBRARY`, the texts of the interface, and the container, the
-  Compose project and the data directory `okf-library`.
+  the name `OKF Bundle Viewer` of the passkeys, the container, the Compose
+  project, the service `viewer`, the router of Traefik, the data directory
+  `/srv/okf-bundle-viewer`, the backups `okf-bundle-viewer-<time>.tar.gz`,
+  and every text that named the application, in the documentation and in
+  the interface: the title "OKF Bundle Viewer", "About this viewer",
+  "Search all bundles". What names the library it shows stays:
+  `library.json`, `OKF_LIBRARY`, the library file and "No library
+  configured".
 
 The next determination gets the letter DL.

@@ -3,7 +3,7 @@ type: Application
 title: Bundle viewer
 description: The web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T23:45:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T00:00:00Z" }
 ---
 
 # What it is for
@@ -77,7 +77,7 @@ A JSON object, read by `src/lib/library-file.ts`:
 ```
 
 - `title` names the library in the header and on the start page;
-  "OKF library" without it.
+  "OKF Bundle Viewer" without it.
 - `sources` is the list of sources as `parseSourceList()` of
   [@okfmono/okf-sources](../packages/okf-sources.md) reads it, with the
   same fields and limits (see [Sources](../concepts/sources.md)). A

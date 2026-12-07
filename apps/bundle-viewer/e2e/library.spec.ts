@@ -72,7 +72,7 @@ test.describe("folders", () => {
     expect((await page.goto("/bundles/nowhere"))?.status()).toBe(404);
     expect((await page.goto("/bundles/lamp-manual/read/no/page"))?.status()).toBe(404);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "This page does not exist in the library.",
+      "This page does not exist in this viewer.",
     );
   });
 });
@@ -105,7 +105,7 @@ test.describe("reading a bundle", () => {
     await expect(canvas.locator("canvas").first()).toBeVisible();
     await expect(canvas).toHaveAttribute("aria-label", /Graph of \d+ pages/);
     await accessible(page);
-    await page.getByLabel("Bundle").selectOption({ label: "Lamp Manual" });
+    await page.locator('select[name="bundle"]').selectOption({ label: "Lamp Manual" });
     await page.getByRole("button", { name: "Show" }).click();
     await expect(page).toHaveURL(/bundle=lamp-manual/);
     await page.getByLabel("Index and log files").uncheck();
@@ -206,7 +206,7 @@ test.describe("tags", () => {
     await expect(cloud.getByRole("link", { name: /^finance/ })).toBeVisible();
     await expect(cloud.getByRole("link", { name: /^water/ })).toBeVisible();
     await accessible(page);
-    await page.getByLabel("Bundle").selectOption({ label: "Garden Guide" });
+    await page.locator('select[name="bundle"]').selectOption({ label: "Garden Guide" });
     await page.getByRole("button", { name: "Show" }).click();
     await expect(page).toHaveURL(/\/tags\?bundle=garden-guide$/);
     await expect(cloud.getByRole("link")).toHaveCount(2);
@@ -235,7 +235,7 @@ test.describe("tags", () => {
 test.describe("the search field", () => {
   test("suggests titles of every bundle with the bundle as context", async ({ page }) => {
     await page.goto("/");
-    const field = page.getByRole("combobox", { name: "Search the library" });
+    const field = page.getByRole("combobox", { name: "Search all bundles" });
     await field.fill("water");
     const option = page
       .getByRole("listbox", { name: "Suggestions" })
@@ -254,7 +254,7 @@ test.describe("the search field", () => {
 test.describe("search", () => {
   test("over every bundle, by bundle, and in a folder", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("combobox", { name: "Search the library" }).fill("lamp");
+    await page.getByRole("combobox", { name: "Search all bundles" }).fill("lamp");
     await page.keyboard.press("Enter");
     const hits = page.getByRole("list", { name: "Results" });
     await expect(hits.getByRole("link", { name: "Water the beds" })).toBeVisible();

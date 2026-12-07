@@ -5,18 +5,18 @@ import type { Texts } from "./en";
 export const de: Texts = {
   ...okfDe,
   app: {
-    title: "OKF-Bibliothek",
+    title: "OKF Bundle Viewer",
     skip: "Zum Inhalt springen",
     menu: "Hauptmenü",
     home: "Start",
     graph: "Graph",
     tags: "Tags",
     search: "Suche",
-    about: "Über diese Bibliothek",
+    about: "Über diesen Viewer",
     language: "Sprache",
     languages: { en: "English", de: "Deutsch" },
     footer: "Zeigt Bundles im Open Knowledge Format",
-    notFound: "Diese Seite gibt es in der Bibliothek nicht.",
+    notFound: "Diese Seite gibt es in diesem Viewer nicht.",
     toStart: "Zur Startseite",
   },
   setup: {
@@ -24,7 +24,7 @@ export const de: Texts = {
     text: "Setze die Umgebungsvariable OKF_LIBRARY auf den Pfad der Bibliotheksdatei, einer JSON-Datei, die die Quellen der Bundles nennt, oder OKF_BUNDLE auf den Pfad eines Bundles, und starte die Anwendung neu.",
     emptyTitle: "Noch keine Bundles",
     emptyText:
-      "Die Bibliotheksdatei nennt keine Quelle mit einem lesbaren Bundle. Die Seite „Über diese Bibliothek“ nennt den Grund.",
+      "Die Bibliotheksdatei nennt keine Quelle mit einem lesbaren Bundle. Die Seite „Über diesen Viewer“ nennt den Grund.",
   },
   home: {
     folders: "Ordner",
@@ -66,7 +66,7 @@ export const de: Texts = {
   },
   searchPage: {
     title: "Suche",
-    field: "Die Bibliothek durchsuchen",
+    field: "Alle Bundles durchsuchen",
     submit: "Suchen",
     apply: "Filter anwenden",
     intro: "Jede Seite jedes Bundles, mit Titel, Beschreibung, Tags und Text.",
@@ -83,7 +83,7 @@ export const de: Texts = {
     apply: "Anwenden",
   },
   aboutPage: {
-    title: "Über diese Bibliothek",
+    title: "Über diesen Viewer",
     bundles: "Bundles",
     pages: "Seiten",
     folders: "Ordner",

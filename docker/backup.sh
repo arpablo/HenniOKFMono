@@ -9,14 +9,14 @@
 #
 # Call on the VPS, for instance daily through cron:
 #
-#   /opt/okf-library/docker/backup.sh
+#   /opt/okf-bundle-viewer/docker/backup.sh
 #
 # Settings through the environment, each with a default:
 #
-#   OKF_DATA_DIR       the data directory                    /srv/okf-library
-#   BACKUP_DIR         where the archives go                 /srv/okf-library-backup
+#   OKF_DATA_DIR       the data directory                    /srv/okf-bundle-viewer
+#   BACKUP_DIR         where the archives go                 /srv/okf-bundle-viewer-backup
 #   BACKUP_DAYS        archives are kept this many days      14
-#   BACKUP_CONTAINER   the name of the running container     okf-library
+#   BACKUP_CONTAINER   the name of the running container     okf-bundle-viewer
 #   BACKUP_COPY_TO     optional: an rsync target for a second copy
 #
 # Exits with 0 only when the archive is complete and the database passes the
@@ -24,10 +24,10 @@
 
 set -euo pipefail
 
-ROOT="${OKF_DATA_DIR:-/srv/okf-library}"
-TARGET="${BACKUP_DIR:-/srv/okf-library-backup}"
+ROOT="${OKF_DATA_DIR:-/srv/okf-bundle-viewer}"
+TARGET="${BACKUP_DIR:-/srv/okf-bundle-viewer-backup}"
 DAYS="${BACKUP_DAYS:-14}"
-CONTAINER="${BACKUP_CONTAINER:-okf-library}"
+CONTAINER="${BACKUP_CONTAINER:-okf-bundle-viewer}"
 COPY_TO="${BACKUP_COPY_TO:-}"
 
 # What is not derived in the data directory, and the databases in it.
@@ -44,7 +44,7 @@ fail() { report "ERROR: $*"; exit 1; }
 stamp="$(date -u +%Y-%m-%dT%H%M%SZ)"
 snapshot=".backup-$stamp"
 mkdir -p "$TARGET"
-archive="$TARGET/okf-library-$stamp.tar"
+archive="$TARGET/okf-bundle-viewer-$stamp.tar"
 trap 'rm -rf "${ROOT:?}/$snapshot" "$archive"' EXIT
 
 # The copies lie briefly in the data directory, because the container and
@@ -95,7 +95,7 @@ tar -tzf "$archive" >/dev/null || fail "the archive is not readable"
 trap 'rm -rf "${ROOT:?}/$snapshot"' EXIT
 report "done: $archive ($(du -h "$archive" | cut -f1))"
 
-find "$TARGET" -maxdepth 1 -name 'okf-library-*.tar.gz' -mtime +"$DAYS" -print -delete \
+find "$TARGET" -maxdepth 1 -name 'okf-bundle-viewer-*.tar.gz' -mtime +"$DAYS" -print -delete \
   | while read -r old; do report "removed: $old"; done
 
 if [ -n "$COPY_TO" ]; then
