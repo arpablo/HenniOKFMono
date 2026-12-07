@@ -567,4 +567,18 @@ describe("the examples", () => {
     expect(tree.orphans()).toEqual([]);
     expect(tree.loose(state.bundles.map((b) => b.slug))).toEqual([]);
   });
+  it("name the same bundles and folders from GitHub, with a token", () => {
+    const file = parseLibraryFile(
+      fs.readFileSync(path.join(__dirname, "../../../examples/library-github.json"), "utf8"),
+    );
+    expect(file.errors).toEqual([]);
+    expect(file.sources.map((s) => [s.id, s.kind])).toEqual([
+      ["examples", "git"],
+      ["knowledge", "git"],
+    ]);
+    const local = parseLibraryFile(
+      fs.readFileSync(path.join(__dirname, "../../../examples/library.json"), "utf8"),
+    );
+    expect(file.folders).toEqual(local.folders);
+  });
 });

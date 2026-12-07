@@ -65,7 +65,7 @@ COPY --from=build /repo/apps/bundle-viewer/public ./apps/bundle-viewer/public
 # The seeds of a library: an empty one, the default, and the example bundles.
 COPY docker/library.json ./seed/library.json
 COPY examples ./examples
-# examples/knowledge is a link to the bundle that explains the repository.
+# The bundle that explains the repository, a source of examples/library.json.
 COPY knowledge ./knowledge
 
 # The data directory of the instance; whatever is missing below it, the

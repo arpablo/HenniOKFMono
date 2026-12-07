@@ -1,7 +1,8 @@
 {
   "title": "OKF examples",
   "sources": [
-    { "id": "examples", "kind": "directory", "directory": ".", "layout": "collection" }
+    { "id": "examples", "kind": "directory", "directory": ".", "layout": "collection" },
+    { "id": "knowledge", "kind": "directory", "directory": "../knowledge", "layout": "bundle" }
   ],
   "folders": [
     {

@@ -122,6 +122,9 @@ On 2026-12-06:
     bundle. Determination DO.
 26. **The bundle `knowledge/` is shown in the library under Knowledge**
     (2026-12-08). Determination DP.
+27. **The instance loads its bundles from GitHub** (2026-12-08): a seed
+    with Git sources, the token set by the user in the Docker Manager;
+    the instance on the VPS changed to it. Determination DQ.
 
 ## Determined by Claude, confirmed
 
@@ -591,4 +594,17 @@ AT to BG were withdrawn by decision 17.
   once, outside every folder; the folder the admin creates at
   `/settings/folders`, since a seed is read only once.
 
-The next determination gets the letter DQ.
+- **DQ. The library from GitHub** (decision 27): `examples/library-github.json`
+  with two Git sources of the repository, `main`: `examples` (path
+  `examples`, collection) and `knowledge` (path `knowledge`, bundle), both
+  with the token variable `OKF_SOURCE_OKFMONO`, and the folders of
+  `examples/library.json`. DP changes: the link `examples/knowledge` is
+  gone; `examples/library.json` names `../knowledge` as a second
+  directory source. `docker/compose.vps.yml` reads `.env` beside it as a
+  second `env_file`, since the Docker Manager keeps the environment of a
+  project there and passes nothing else to the container; this passes
+  every variable of the project to the container. On the VPS the
+  directory source of `library.json` was replaced by the two Git sources
+  with a short helper container, the folders kept.
+
+The next determination gets the letter DR.

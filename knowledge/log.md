@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-08
+* **Update**: the library from GitHub. `examples/library-github.json` names `examples/` and this bundle on GitHub with a token, `examples/library.json` names this bundle as a second directory source in place of the link `examples/knowledge`, and `docker/compose.vps.yml` gives the container the `.env` of the project, so that a token set in the Docker Manager arrives. [Bundle viewer](apps/bundle-viewer.md) and [Repository layout](structure/repository-layout.md) follow.
 * **Update**: this bundle in the library of the examples. `examples/knowledge` is a link to it, and `examples/library.json` puts it in the folder Knowledge, so that the [Bundle viewer](apps/bundle-viewer.md) shows it; the image copies it to `/app/knowledge`. [Repository layout](structure/repository-layout.md) and [Start here](guide/start-here.md) follow.
 * **Update**: the concepts of a type. [@okfmono/okf-index](packages/okf-index.md) gains `type-pages` with `conceptsOfType()`, `HeadLine` of [@okfmono/okf-react](packages/okf-react.md) links the type with `typeHref`, and `TaggedPages` takes a `label`. The [Bundle viewer](apps/bundle-viewer.md) gains `/types/<type>`, reached from the type of a concept, first for its bundle, with a link to every bundle.
 * **Update**: the label of a node in [The graph](concepts/graph.md) is a link to its page as well (`nodeLabelEvents` of Sigma.js in `graph-canvas` of [@okfmono/okf-react](packages/okf-react.md)).

@@ -1,0 +1,32 @@
+{
+  "title": "OKF examples",
+  "sources": [
+    {
+      "id": "examples",
+      "kind": "git",
+      "url": "https://github.com/arpablo/HenniOKFMono",
+      "ref": "main",
+      "path": "examples",
+      "layout": "collection",
+      "tokenVariable": "OKF_SOURCE_OKFMONO"
+    },
+    {
+      "id": "knowledge",
+      "kind": "git",
+      "url": "https://github.com/arpablo/HenniOKFMono",
+      "ref": "main",
+      "path": "knowledge",
+      "layout": "bundle",
+      "tokenVariable": "OKF_SOURCE_OKFMONO"
+    }
+  ],
+  "folders": [
+    {
+      "id": "okf-project",
+      "name": "The OKF project",
+      "bundles": ["okf-acme-retail", "okf-ga4", "okf-stackoverflow", "okf-crypto-bitcoin"]
+    },
+    { "id": "machines", "name": "Machines", "bundles": ["fina-s1"] },
+    { "id": "knowledge", "name": "Knowledge", "bundles": ["knowledge"] }
+  ]
+}

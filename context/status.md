@@ -264,6 +264,10 @@ Update after every step.
 - **The bundle `knowledge/` in the library of the examples** (decision 26,
   determination DP): the link `examples/knowledge`, the folder Knowledge
   in `examples/library.json`, `COPY knowledge` in `docker/Dockerfile`.
+- **The library from GitHub** (decision 27, determination DQ):
+  `examples/library-github.json`; the link replaced by a second directory
+  source; `.env` as `env_file` in `docker/compose.vps.yml`; the VPS reads
+  its bundles from GitHub.
 
 ## Open
 

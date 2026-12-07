@@ -240,7 +240,7 @@ nano docker/.env
 | `OKF_SETUP_TOKEN` | a random word for the first admin: `openssl rand -hex 32` |
 | `OKF_SYNC_TOKEN` | a random word for `POST /sync`, made the same way; may stay empty |
 | `OKF_AUTH_SECRET` | the session secret, at least 32 characters; empty means it is generated once in the data directory |
-| `OKF_LIBRARY` | leave it out for an empty library; `/app/examples/library.json` starts with the five example bundles |
+| `OKF_LIBRARY` | leave it out for an empty library; `/app/examples/library.json` starts with the five example bundles and the bundle of the repository; `/app/examples/library-github.json` with the same, fetched from GitHub, which needs `OKF_SOURCE_OKFMONO` |
 | `OKF_BUNDLE` | optional: one bundle in place of a library, see [Showing one bundle](#showing-one-bundle) |
 | `OKF_STYLE` | optional: `okf`, `standard` or `elegant` while the admin has chosen none |
 | `TRAEFIK_NETWORK`, `TRAEFIK_ENTRYPOINT`, `TRAEFIK_CERTRESOLVER` | the three names of step 3 |
@@ -502,10 +502,11 @@ clone and without a terminal:
    the environment and deploy again.
 
 An update is the button "Update" of the project: it pulls the newest
-image and starts it anew. What still needs a terminal: the tokens of Git
-sources in `docker/sources.env` (they can also go into the environment of
-the project, which shows them in hPanel in plain text), and the backup
-with `docker/backup.sh` and cron.
+image and starts it anew. The tokens of Git sources go into the
+environment of the project as well, such as `OKF_SOURCE_OKFMONO`; the
+container reads it (`env_file` with `.env`), and hPanel shows them in
+plain text. What still needs a terminal: the backup with
+`docker/backup.sh` and cron.
 
 A browser may fill in a password saved for another subdomain of the same
 domain. Type the password of the first admin yourself, and check it by
