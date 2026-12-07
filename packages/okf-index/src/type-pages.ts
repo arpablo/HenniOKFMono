@@ -49,3 +49,31 @@ export function conceptsOfType(
         a.bundleTitle.localeCompare(b.bundleTitle, locale),
     );
 }
+
+/** A type and the number of its concepts. */
+export type TypeCount = { type: string; count: number };
+
+/**
+ * The types of the concepts under the filter of the tags, each with the
+ * number of its concepts, by name. A concept without a type is not
+ * counted. Without an index the answer is null.
+ */
+export function typeCounts(filter: TagFilter = {}, locale = "en"): TypeCount[] | null {
+  const db = openIndex();
+  if (!db) return null;
+  const rows = db
+    .prepare(
+      `SELECT bundle, type FROM page
+       WHERE kind = 'concept' AND type IS NOT NULL AND trim(type) <> ''`,
+    )
+    .all() as Array<{ bundle: string; type: string }>;
+  const count = new Map<string, number>();
+  for (const r of rows) {
+    if (filter.bundle && r.bundle !== filter.bundle) continue;
+    if (filter.bundles && !filter.bundles.has(r.bundle)) continue;
+    count.set(r.type, (count.get(r.type) ?? 0) + 1);
+  }
+  return [...count]
+    .map(([type, n]) => ({ type, count: n }))
+    .sort((a, b) => a.type.localeCompare(b.type, locale) || a.type.localeCompare(b.type));
+}

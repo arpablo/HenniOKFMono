@@ -67,6 +67,8 @@ COPY docker/library.json ./seed/library.json
 COPY examples ./examples
 # The bundle that explains the repository, a source of examples/library.json.
 COPY knowledge ./knowledge
+# The backup as a service of its own (docker/compose.vps.yml).
+COPY docker/backup-loop.mjs ./docker/backup-loop.mjs
 
 # The data directory of the instance; whatever is missing below it, the
 # application creates at start.

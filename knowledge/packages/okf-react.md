@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-react"
 description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, the reading view with its folding contents, "Linked from", search results, the tag cloud, the graph, the image viewer, accounts with the user management, comments, and star ratings with the favorites), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
 tags: [package, react, rendering, i18n, trust, tailwind, graph, tags]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T13:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T16:00:00Z" }
 ---
 
 # What it is for
@@ -39,7 +39,7 @@ which needs Tailwind CSS 4.
 | `reading-layout` | (client) the reading view: on wide screens the contents in a fixed column on the left that folds to a strip ("Contents · show"), the state kept in the browser under a key of the application; on narrow ones a reading bar below the header with the bundle, "Page n of m" and "Contents", which opens the contents as a drawer; sections and groups fold, open only where the current page is | `ReadingLayout`, `ReadingLayoutLabels` |
 | `linked-from` | the panel "Linked from" (on a deprecated page "Still linked from"), grouped by the kind of edge, from `edgesTo()` and `pageLink()` | `LinkedFrom` |
 | `search-results` | the parts of a search page: the count, the filter by bundle, the facets as fields of the application's form, the hits with markers and excerpt, the paging | `ResultCount`, `BundleFilter`, `SearchFacets`, `SearchHits`, `Excerpt`, `Paging` |
-| `tags` | the tag cloud, every tag a link sized in five steps with its count in words, and the list of the pages of a tag with place, markers and description, from `tagCloud()` and `pagesWithTag()`, or of the concepts of a type from `conceptsOfType()` with its own `label` | `TagCloud`, `TaggedPages` |
+| `tags` | the tag cloud, every tag a link sized in five steps with its count in words, and the list of the pages of a tag with place, markers and description, from `tagCloud()` and `pagesWithTag()`, or of the concepts of a type from `conceptsOfType()` with its own `label`; and the types of the concepts as a cloud of the same form, from `typeCounts()` | `TagCloud`, `TypeCloud`, `TaggedPages` |
 | `graph-canvas` | the drawing of a graph with Sigma.js, search, zoom, full screen for the local graph; a node and its label are links to its page (client) | `GraphCanvas`, `nodeSize()`, `iterations()`, `LABELS_ALL` |
 | `graph-parts` | the legend of the colours and the list of the pages with their links out and in | `GraphLegend`, `GraphList` |
 | `graph-view` | the graph of a bundle: count, drawing, legend, list, or a notice | `GraphView` |
@@ -64,7 +64,7 @@ which needs Tailwind CSS 4.
 | `ratings` | (client) the stars at the end of a page: the average for everyone, a group of radio buttons with arrow keys for whoever rates, saved through a server action without losing a choice made while saving, or the way to sign in; the list of favorites with a slider that keeps `min` in the address and marks a page no longer there | `RatingLine`, `RateAction`, `FavoriteList`, `FavoriteView`, `StarRow`, `Star`, `starWord()`, `averageText()`, `summaryText()` |
 | `source-manager` | (client) the sources of a library for the admin: a Git source to change, every source to delete, a new Git source; server actions in the shape of `useActionState` | `SourceManager`, `SourceView`, `SourceState`, `SourceAction` |
 | `folder-manager` | (client) the forms with which the admin keeps the folders of a library: a new folder, name, place, cover image with its preview, bundles with a filter, a bundle that left the library, deleting; server actions in the shape of `useActionState` that take the id in the field `id` | `NewFolder`, `NameForm`, `MoveForm`, `ImageForm`, `BundlesForm`, `Orphaned`, `DeleteForm`, `FolderState`, `FolderAction`, `ParentChoice`, `BundleChoice` |
-| `labels-en`, `labels-de` | the labels: sections `reading`, `trust`, `markers`, `contract`, `findings`, `sources`, `search`, `graph`, `tags`, `accounts`, `status`, `sourceSettings`, `folderSettings`, `ratings`, `comments`, `styles` | `okfEn`, `okfDe`, `OkfLabels` |
+| `labels-en`, `labels-de` | the labels: sections `reading`, `trust`, `markers`, `contract`, `findings`, `sources`, `search`, `graph`, `tags`, `types`, `accounts`, `status`, `sourceSettings`, `folderSettings`, `ratings`, `comments`, `styles` | `okfEn`, `okfDe`, `OkfLabels` |
 | `i18n` | the languages the labels know, the tags for `Intl`, `format()` | `LOCALES`, `Locale`, `INTL_LOCALE`, `toLocale()`, `format()` |
 | `media-view` | the shape of a file the renderer embeds or links | `MediaView` |
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { type TagCount, type TaggedPage, cloudStep } from "@okfmono/okf-index/tag-model";
+import type { TypeCount } from "@okfmono/okf-index/type-pages";
 import { format } from "./i18n";
 import type { OkfLabels } from "./labels-en";
 import { CompactMarkers } from "./markers";
@@ -20,14 +21,63 @@ export function TagCloud({
   href: (tag: string) => string;
   t: OkfLabels;
 }) {
-  if (tags.length === 0) return <p className="okf-tag-cloud__none">{t.tags.none}</p>;
-  const counts = tags.map((c) => c.count);
+  return (
+    <Cloud
+      items={tags.map(({ tag, count }) => ({ name: tag, count }))}
+      href={href}
+      label={t.tags.cloud}
+      none={t.tags.none}
+      counted={(n) => (n === 1 ? t.tags.onePage : format(t.tags.pages, { n }))}
+    />
+  );
+}
+
+/**
+ * The types of the concepts as a cloud, from `typeCounts()` of
+ * `@okfmono/okf-index/type-pages`; a type leads to its concepts.
+ */
+export function TypeCloud({
+  types,
+  href,
+  t,
+}: {
+  types: TypeCount[];
+  /** The address of the concepts of a type. */
+  href: (type: string) => string;
+  t: OkfLabels;
+}) {
+  return (
+    <Cloud
+      items={types.map(({ type, count }) => ({ name: type, count }))}
+      href={href}
+      label={t.types.cloud}
+      none={t.types.none}
+      counted={(n) => (n === 1 ? t.types.oneConcept : format(t.types.concepts, { n }))}
+    />
+  );
+}
+
+function Cloud({
+  items,
+  href,
+  label,
+  none,
+  counted,
+}: {
+  items: Array<{ name: string; count: number }>;
+  href: (name: string) => string;
+  label: string;
+  none: string;
+  counted: (n: number) => string;
+}) {
+  if (items.length === 0) return <p className="okf-tag-cloud__none">{none}</p>;
+  const counts = items.map((c) => c.count);
   const smallest = Math.min(...counts);
   const largest = Math.max(...counts);
   return (
-    <nav aria-label={t.tags.cloud} className="okf-tag-cloud">
+    <nav aria-label={label} className="okf-tag-cloud">
       <ul className="okf-tag-cloud__list">
-        {tags.map(({ tag, count }) => {
+        {items.map(({ name: tag, count }) => {
           const step = cloudStep(count, smallest, largest);
           return (
             <li key={tag}>
@@ -39,9 +89,7 @@ export function TagCloud({
                 {tag}
                 <span className="okf-tag-cloud__count">
                   <span aria-hidden>{count}</span>
-                  <span className="sr-only">
-                    , {count === 1 ? t.tags.onePage : format(t.tags.pages, { n: count })}
-                  </span>
+                  <span className="sr-only">, {counted(count)}</span>
                 </span>
               </Link>
             </li>

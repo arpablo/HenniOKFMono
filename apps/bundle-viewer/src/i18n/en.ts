@@ -13,6 +13,7 @@ export const en = {
     home: "Start",
     graph: "Graph",
     tags: "Tags",
+    types: "Types",
     search: "Search",
     about: "About this viewer",
     language: "Language",
@@ -62,11 +63,13 @@ export const en = {
     empty: "This folder holds no bundle yet.",
     search: "Search in this folder",
     tags: "Tags in this folder",
+    types: "Types in this folder",
   },
   bundleNav: {
     label: "This bundle",
     graph: "Graph of the bundle",
     tags: "Tags of the bundle",
+    types: "Types of the bundle",
     inFolders: "In folders",
   },
   choice: {

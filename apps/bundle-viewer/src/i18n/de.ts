@@ -14,6 +14,7 @@ export const de: Texts = {
     home: "Start",
     graph: "Graph",
     tags: "Tags",
+    types: "Typen",
     search: "Suche",
     about: "Über diesen Viewer",
     language: "Sprache",
@@ -63,11 +64,13 @@ export const de: Texts = {
     empty: "Dieser Ordner enthält noch kein Bundle.",
     search: "In diesem Ordner suchen",
     tags: "Tags in diesem Ordner",
+    types: "Typen in diesem Ordner",
   },
   bundleNav: {
     label: "Dieses Bundle",
     graph: "Graph des Bundles",
     tags: "Tags des Bundles",
+    types: "Typen des Bundles",
     inFolders: "In Ordnern",
   },
   choice: {

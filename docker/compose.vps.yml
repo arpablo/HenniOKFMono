@@ -19,9 +19,10 @@ services:
     image: ${OKF_IMAGE:?OKF_IMAGE must be set}
     pull_policy: ${OKF_PULL_POLICY:-always}
     user: "0:0"
-    entrypoint: ["chown", "1000:1000", "/data"]
+    entrypoint: ["chown", "1000:1000", "/data", "/backup"]
     volumes:
       - ${OKF_DATA_DIR:-/srv/okf-bundle-viewer}:/data
+      - ${OKF_BACKUP_DIR:-/srv/okf-bundle-viewer-backup}:/backup
     restart: "no"
 
   viewer:
@@ -41,14 +42,14 @@ services:
       # The main address; its host is the relying party of passkeys.
       OKF_URL: https://${OKF_HOST:?OKF_HOST must be set}
       OKF_SETUP_TOKEN: ${OKF_SETUP_TOKEN:-}
-      OKF_SYNC_TOKEN: ${OKF_SYNC_TOKEN:-}
       OKF_AUTH_SECRET: ${OKF_AUTH_SECRET:-}
       OKF_STYLE: ${OKF_STYLE:-}
       OKF_REFRESH_SECONDS: ${OKF_REFRESH_SECONDS:-60}
       OKF_SIGN_IN_LIMIT: ${OKF_SIGN_IN_LIMIT:-30}
-    # The tokens of Git sources, one line OKF_SOURCE_<NAME>=<token> each:
-    # from sources.env, or from the environment of the project, which the
-    # Docker Manager of Hostinger keeps in .env beside this file.
+    # The tokens of Git sources, one line OKF_SOURCE_<NAME>=<token> each,
+    # and OKF_SYNC_TOKEN, the token of POST /sync: from sources.env, or from
+    # the environment of the project, which the Docker Manager of Hostinger
+    # keeps in .env beside this file.
     env_file:
       - path: sources.env
         required: false
@@ -67,6 +68,29 @@ services:
       - "traefik.http.routers.okf-bundle-viewer.tls=true"
       - "traefik.http.routers.okf-bundle-viewer.tls.certresolver=${TRAEFIK_CERTRESOLVER:-letsencrypt}"
       - "traefik.http.services.okf-bundle-viewer.loadbalancer.server.port=3000"
+    depends_on:
+      data-owner:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  # The backup of the data directory once at the start and then daily, into
+  # OKF_BACKUP_DIR (docker/backup-loop.mjs); docker/backup.sh does the same
+  # through cron where there is a terminal.
+  backup:
+    image: ${OKF_IMAGE:?OKF_IMAGE must be set}
+    pull_policy: ${OKF_PULL_POLICY:-always}
+    container_name: okf-bundle-viewer-backup
+    working_dir: /app
+    entrypoint: ["node", "/app/docker/backup-loop.mjs"]
+    environment:
+      OKF_DATA: /data
+      BACKUP_DIR: /backup
+      BACKUP_DAYS: ${BACKUP_DAYS:-14}
+      BACKUP_EVERY_HOURS: ${BACKUP_EVERY_HOURS:-24}
+    volumes:
+      - ${OKF_DATA_DIR:-/srv/okf-bundle-viewer}:/data
+      - ${OKF_BACKUP_DIR:-/srv/okf-bundle-viewer-backup}:/backup
+    network_mode: none
     depends_on:
       data-owner:
         condition: service_completed_successfully

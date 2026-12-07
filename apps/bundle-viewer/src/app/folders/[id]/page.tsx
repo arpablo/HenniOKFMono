@@ -81,6 +81,13 @@ export default async function FolderPage({ params }: Props) {
         >
           {F.tags}
         </Link>
+        {" · "}
+        <Link
+          href={`/types?folder=${encodeURIComponent(folder.id)}`}
+          className="text-okf-accent hover:underline"
+        >
+          {F.types}
+        </Link>
       </p>
       {subfolders.length > 0 && (
         <>

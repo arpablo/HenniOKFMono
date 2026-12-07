@@ -1,0 +1,31 @@
+# Reads the sources of the instance anew after a push to main that changes a
+# bundle, so that bundles fetched from GitHub are current at once and not
+# only after the next refresh. It needs the repository variable
+# OKF_SYNC_URL (https://<subdomain>.<domain>) and the secret OKF_SYNC_TOKEN,
+# the same word as OKF_SYNC_TOKEN of the instance; without them it does
+# nothing.
+name: Sync
+
+on:
+  push:
+    branches: [main]
+    paths: ["examples/**", "knowledge/**"]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      URL: ${{ vars.OKF_SYNC_URL }}
+      TOKEN: ${{ secrets.OKF_SYNC_TOKEN }}
+    steps:
+      - name: Read the sources anew
+        run: |
+          if [ -z "$URL" ] || [ -z "$TOKEN" ]; then
+            echo "OKF_SYNC_URL or OKF_SYNC_TOKEN is not set: nothing to do."
+            exit 0
+          fi
+          curl --fail-with-body -sS -X POST -H "Authorization: Bearer $TOKEN" "${URL%/}/sync"

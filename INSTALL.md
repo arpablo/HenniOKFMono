@@ -362,7 +362,16 @@ and run `up -d` again. Remove old images now and then with
 
 ## Backup and restore
 
-`docker/backup.sh` writes an archive of everything that is not derived to
+The service `backup` of `docker/compose.vps.yml` backs up by itself: it
+starts with the viewer, writes an archive at once and then every 24 hours
+to `/srv/okf-bundle-viewer-backup` (`OKF_BACKUP_DIR`), and removes
+archives older than 14 days (`BACKUP_DAYS`, `BACKUP_EVERY_HOURS`). Its
+log is the log of the container `okf-bundle-viewer-backup`; with the
+Docker Manager it needs no terminal. The archive holds the same as that
+of `docker/backup.sh` below.
+
+Where there is a terminal, `docker/backup.sh` does the same through cron.
+It writes an archive of everything that is not derived to
 `/srv/okf-bundle-viewer-backup`, copies the database of the accounts with the
 backup function of SQLite inside the running container, checks the copy,
 and removes archives older than 14 days:
@@ -418,6 +427,19 @@ curl -X POST -H "Authorization: Bearer <sync-token>" https://<subdomain>.<domain
 
 The token goes only in the header, never in the address; a token in the
 query is refused with 400.
+
+With the Docker Manager, the browser terminal writes a new token into
+`sources.env` and shows it once, to be copied:
+
+```bash
+T=$(openssl rand -hex 32) && touch /docker/okf-bundle-viewer/sources.env && sed -i '/^OKF_SYNC_TOKEN=/d' /docker/okf-bundle-viewer/sources.env && echo "OKF_SYNC_TOKEN=$T" >> /docker/okf-bundle-viewer/sources.env && echo "$T" && unset T
+```
+
+The workflow "Sync" of the repository calls `/sync` after every push to
+`main` that changes `examples/` or `knowledge/`. It needs the repository
+variable `OKF_SYNC_URL` (`https://<subdomain>.<domain>`) and the
+secret `OKF_SYNC_TOKEN` with the same word (GitHub: Settings → Secrets
+and variables → Actions); without them it does nothing.
 
 ## Troubleshooting
 
@@ -513,8 +535,8 @@ read -rsp "Token: " T && printf 'OKF_SOURCE_OKFMONO=%s\n' "$T" > /docker/okf-bun
 
 Then "Update" the project. The environment of the project would serve as
 well (`env_file` with `.env`), where hPanel lets it be saved; it shows
-the tokens in plain text. What still needs a terminal: the backup with
-`docker/backup.sh` and cron.
+the tokens in plain text. The backup runs as a service of its own and
+needs no terminal.
 
 A browser may fill in a password saved for another subdomain of the same
 domain. Type the password of the first admin yourself, and check it by

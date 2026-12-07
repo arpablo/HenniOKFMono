@@ -125,6 +125,10 @@ On 2026-12-06:
 27. **The instance loads its bundles from GitHub** (2026-12-08): a seed
     with Git sources, the token set by the user in the Docker Manager;
     the instance on the VPS changed to it. Determination DQ.
+28. **Backup and sync after a push, and an entry to all types**
+    (2026-12-08): the backup runs on the VPS, a push brings a new state at
+    once, and a page shows all types and leads to their concepts.
+    Determinations DR, DS and DT.
 
 ## Determined by Claude, confirmed
 
@@ -611,4 +615,30 @@ AT to BG were withdrawn by decision 17.
   file (`/docker/okf-bundle-viewer/`); a helper container checked read
   access with `git ls-remote` before the switch.
 
-The next determination gets the letter DR.
+- **DR. The backup as a service** (decision 28): `docker/backup-loop.mjs`
+  in the image, run by the service `backup` of `docker/compose.vps.yml`
+  (network none, UID 1000), once at its start and then every
+  `BACKUP_EVERY_HOURS` (24), into `OKF_BACKUP_DIR`
+  (`/srv/okf-bundle-viewer-backup`), kept `BACKUP_DAYS` (14); the same
+  parts and the same check as `docker/backup.sh`, which stays for cron.
+  It opens the database of the accounts read only from a second process
+  and copies it with the backup function of SQLite. `data-owner` gives the
+  directory of the backups to UID 1000 as well. No copy to another
+  machine: the snapshots of Hostinger or a fetch of the archives.
+- **DS. The sync after a push** (decision 28): the workflow "Sync" on a
+  push to `main` that changes `examples/**` or `knowledge/**`, calling
+  `POST /sync` with the repository variable `OKF_SYNC_URL` and the secret
+  `OKF_SYNC_TOKEN`; without them it ends green and does nothing.
+  `docker/compose.vps.yml` no longer sets `OKF_SYNC_TOKEN` in
+  `environment`, where an empty default overrode `sources.env`; it comes
+  from `sources.env` or `.env`. The token is made in the browser terminal
+  and copied by the user into the secret; it never passes through Claude.
+- **DT. The entry to all types** (decision 28): `/types` with the scopes
+  of the tags, the types of the concepts as a cloud of the same form as
+  the tags (`TypeCloud`, `typeCounts()`), each leading to
+  `/types/<type>` in the same scope; "Types" in the menu after "Tags",
+  "Types of the bundle" beside "Tags of the bundle", "Types in this
+  folder" beside "Tags in this folder", "All types" on the page of a
+  type. A concept without a type is not counted.
+
+The next determination gets the letter DU.

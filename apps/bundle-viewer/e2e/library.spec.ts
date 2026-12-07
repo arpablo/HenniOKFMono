@@ -256,6 +256,29 @@ test.describe("tags", () => {
   });
 });
 
+test.describe("types", () => {
+  test("the types of every bundle and of one lead to their concepts", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("banner").getByRole("link", { name: "Types" }).click();
+    await expect(page).toHaveURL(/\/types$/);
+    const cloud = page.getByRole("navigation", { name: "Types" });
+    await accessible(page);
+    await cloud.getByRole("link", { name: /^Task/ }).click();
+    await expect(page).toHaveURL(/\/types\/Task$/);
+    const list = page.getByRole("list", { name: "Concepts of type Task" });
+    await expect(list.locator(".okf-hit")).toHaveCount(4);
+
+    await page.goto("/bundles/lamp-manual/read/guide/setup");
+    await page.getByRole("link", { name: "Types of the bundle" }).click();
+    await expect(page).toHaveURL(/\/types\?bundle=lamp-manual$/);
+    await cloud.getByRole("link", { name: /^Task/ }).click();
+    await expect(page).toHaveURL(/\/types\/Task\?bundle=lamp-manual$/);
+    await expect(list.locator(".okf-hit")).toHaveCount(3);
+    await page.getByRole("link", { name: "All types" }).click();
+    await expect(page).toHaveURL(/\/types\?bundle=lamp-manual$/);
+  });
+});
+
 test.describe("the search field", () => {
   test("suggests titles of every bundle with the bundle as context", async ({ page }) => {
     await page.goto("/");

@@ -268,14 +268,17 @@ Update after every step.
   `examples/library-github.json`; the link replaced by a second directory
   source; `.env` as `env_file` in `docker/compose.vps.yml`; the VPS reads
   its bundles from GitHub.
+- **Backup, sync and types** (decision 28, determinations DR, DS, DT):
+  the service `backup` with `docker/backup-loop.mjs`, the workflow
+  "Sync", `/types` with `typeCounts()` and `TypeCloud`.
 
 ## Open
 
 - The bundle viewer is tested with small bundles
   only, not with large ones, and not in Firefox or Safari; the bundle viewer not
   with a Git source in the browser.
-- The image is built for amd64 only; the backup with `docker/backup.sh`
-  has not yet run on the VPS.
+- The image is built for amd64 only; the backups lie on the VPS only,
+  without a copy on another machine; a restore has not been tried.
 - A dark variant of the tokens.
 - Publishing the packages to a registry.
 - Search: stemming.

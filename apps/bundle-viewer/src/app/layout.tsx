@@ -96,6 +96,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
                 items={[
                   { title: t.app.graph, href: "/graph" },
                   { title: t.app.tags, href: "/tags" },
+                  { title: t.app.types, href: "/types" },
                   ...(who && can(who.role, "rate")
                     ? [{ title: t.ratings.favorites, href: FAVORITES_PATH }]
                     : []),

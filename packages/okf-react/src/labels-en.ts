@@ -325,6 +325,16 @@ export const okfEn = {
     link: "Pages with the tag {tag}",
     typeLink: "Concepts of type {type}",
   },
+  types: {
+    title: "Types",
+    intro:
+      "The types of the concepts, as their front matter names them. The larger a type, the more concepts have it.",
+    cloud: "Types",
+    none: "No concept names a type.",
+    oneConcept: "1 concept",
+    concepts: "{n} concepts",
+    all: "All types",
+  },
   accounts: {
     menu: "Account",
     layout: "Layout",

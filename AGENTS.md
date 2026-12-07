@@ -197,7 +197,8 @@ The full list is in `context/memory.md`.
 
 - The bundle viewer is tested with small bundles only, in Chromium only, and
   not with a Git source in the browser. The image of
-  `docker/` runs on a VPS; the backup there has not yet run (`INSTALL.md`).
+  `docker/` runs on a VPS with a daily backup as a service; a restore has
+  not been tried, and the backups lie on the VPS only (`INSTALL.md`).
 - The packages are private and unpublished; whether and how to publish
   them to a registry is open.
 - Search: stemming is open.

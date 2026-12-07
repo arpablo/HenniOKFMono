@@ -1,0 +1,103 @@
+// The backup of the data directory as a service of its own beside the
+// viewer, for a VPS without a terminal such as one run by the Docker
+// Manager of Hostinger (docker/compose.vps.yml, service "backup"). It does
+// what docker/backup.sh does through cron: an archive of everything that
+// is not derived, the database of the accounts copied with the backup
+// function of SQLite and checked, archives older than BACKUP_DAYS removed.
+// It runs once at its start and then every BACKUP_EVERY_HOURS hours.
+//
+// Settings through the environment, each with a default:
+//
+//   OKF_DATA             the data directory               /data
+//   BACKUP_DIR           where the archives go            /backup
+//   BACKUP_DAYS          archives are kept this many days 14
+//   BACKUP_EVERY_HOURS   the time between two backups     24
+
+/* global console, process, setInterval */
+
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import Database from "better-sqlite3";
+
+const ROOT = process.env.OKF_DATA || "/data";
+const TARGET = process.env.BACKUP_DIR || "/backup";
+const DAYS = Number(process.env.BACKUP_DAYS || 14);
+const HOURS = Number(process.env.BACKUP_EVERY_HOURS || 24);
+
+// What is not derived in the data directory, and the databases in it.
+// Whatever is missing is skipped.
+const PARTS = ["library.json", "users", "styles", "folder-images"];
+const DATABASES = ["users/users.sqlite"];
+const NAME = /^okf-bundle-viewer-.*\.tar\.gz$/;
+
+const report = (text) => console.log(`${new Date().toISOString()} backup: ${text}`);
+
+async function backUp() {
+  const stamp = new Date()
+    .toISOString()
+    .replace(/[:.]/g, "")
+    .replace(/\d{3}Z$/, "Z");
+  const work = path.join(TARGET, `.work-${stamp}`);
+  const tar = path.join(TARGET, `okf-bundle-viewer-${stamp}.tar`);
+  fs.mkdirSync(work, { recursive: true });
+  try {
+    for (const file of DATABASES) {
+      const source = path.join(ROOT, file);
+      if (!fs.existsSync(source)) continue;
+      const copy = path.join(work, file);
+      fs.mkdirSync(path.dirname(copy), { recursive: true });
+      const db = new Database(source, { readonly: true, fileMustExist: true });
+      try {
+        await db.backup(copy);
+      } finally {
+        db.close();
+      }
+      const check = new Database(copy, { readonly: true });
+      const result = check.pragma("integrity_check", { simple: true });
+      check.close();
+      if (result !== "ok") throw new Error(`${file}: ${result}`);
+    }
+    const present = PARTS.filter((p) => fs.existsSync(path.join(ROOT, p)));
+    if (present.length === 0) throw new Error(`nothing to back up under ${ROOT}`);
+    const sqlite = ["*.sqlite", "*.sqlite-wal", "*.sqlite-shm", "*.sqlite-journal"];
+    execFileSync("tar", [
+      "-cf",
+      tar,
+      "-C",
+      ROOT,
+      ...sqlite.map((p) => `--exclude=${p}`),
+      ...present,
+    ]);
+    const copies = DATABASES.filter((f) => fs.existsSync(path.join(work, f)));
+    if (copies.length) execFileSync("tar", ["-rf", tar, "-C", work, ...copies]);
+    execFileSync("gzip", ["-9", tar]);
+    execFileSync("tar", ["-tzf", `${tar}.gz`], { stdio: "ignore" });
+    const size = fs.statSync(`${tar}.gz`).size;
+    report(
+      `done: ${path.basename(tar)}.gz (${Math.round(size / 1024)} KiB, ${present.join(" ")})`,
+    );
+  } catch (error) {
+    fs.rmSync(tar, { force: true });
+    fs.rmSync(`${tar}.gz`, { force: true });
+    report(`ERROR: ${error instanceof Error ? error.message : String(error)}`);
+  } finally {
+    fs.rmSync(work, { recursive: true, force: true });
+  }
+  const limit = Date.now() - DAYS * 24 * 3600 * 1000;
+  for (const name of fs.readdirSync(TARGET)) {
+    const file = path.join(TARGET, name);
+    if (NAME.test(name) && fs.statSync(file).mtimeMs < limit) {
+      fs.rmSync(file);
+      report(`removed: ${name}`);
+    }
+  }
+}
+
+if (!Number.isFinite(DAYS) || DAYS < 1 || !Number.isFinite(HOURS) || HOURS < 1) {
+  report("ERROR: BACKUP_DAYS and BACKUP_EVERY_HOURS must be numbers of at least 1");
+  process.exit(1);
+}
+report(`every ${HOURS} hours to ${TARGET}, kept ${DAYS} days`);
+await backUp();
+setInterval(backUp, HOURS * 3600 * 1000);

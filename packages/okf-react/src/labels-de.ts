@@ -323,6 +323,16 @@ export const okfDe: OkfLabels = {
     link: "Seiten mit dem Tag {tag}",
     typeLink: "Konzepte vom Typ {type}",
   },
+  types: {
+    title: "Typen",
+    intro:
+      "Die Typen der Konzepte, wie ihr Front Matter sie nennt. Je größer ein Typ, desto mehr Konzepte haben ihn.",
+    cloud: "Typen",
+    none: "Kein Konzept nennt einen Typ.",
+    oneConcept: "1 Konzept",
+    concepts: "{n} Konzepte",
+    all: "Alle Typen",
+  },
   accounts: {
     menu: "Konto",
     layout: "Layout",

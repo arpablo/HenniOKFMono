@@ -46,6 +46,7 @@ import {
   tagAddress,
   tagsAddress,
   typeAddress,
+  typesAddress,
 } from "../lib/addresses";
 import type { Folder } from "../lib/folders";
 
@@ -280,6 +281,11 @@ function BundleBar({
       <p className="mt-1">
         <Link href={tagsAddress(bundle.slug)} className="text-okf-accent hover:underline">
           {t.bundleNav.tags}
+        </Link>
+      </p>
+      <p className="mt-1">
+        <Link href={typesAddress(bundle.slug)} className="text-okf-accent hover:underline">
+          {t.bundleNav.types}
         </Link>
       </p>
       {folders.length > 0 && (

@@ -25,6 +25,11 @@ export function tagsAddress(slug?: string | null): string {
   return slug ? `/tags?bundle=${encodeURIComponent(slug)}` : "/tags";
 }
 
+/** The types of the concepts of every bundle or of one. */
+export function typesAddress(slug?: string | null): string {
+  return slug ? `/types?bundle=${encodeURIComponent(slug)}` : "/types";
+}
+
 /** The pages of a tag, in every bundle or in one. */
 export function tagAddress(tag: string, slug?: string | null): string {
   const base = `/tags/${encodeURIComponent(tag)}`;
