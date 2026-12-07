@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { countAccounts, listAccounts, mainOrigin } from "@okfmono/okf-accounts/users";
-import { commentsOn } from "@okfmono/okf-comments/comments";
+import { mayComment } from "@okfmono/okf-comments/comments";
 import {
   type Rating,
   mayRate,
@@ -18,7 +18,7 @@ import {
   type UserActions,
   UserManager,
 } from "@okfmono/okf-react/accounts";
-import { type CommentActions, CommentsPanel } from "@okfmono/okf-react/comments";
+import { CommentMode } from "@okfmono/okf-react/comment-mode";
 import { type Locale, format } from "@okfmono/okf-react/i18n";
 import { FavoriteList, type RateAction, RatingLine } from "@okfmono/okf-react/ratings";
 import type { OkfLabels } from "@okfmono/okf-react/labels-en";
@@ -235,38 +235,27 @@ export async function FavoritesPage({
   );
 }
 
-/** The comments below a reading page; they show only to a signed-in account. */
-export async function PageComments({
+/**
+ * The comment mode of a reading page, only for an account that may
+ * comment: the bar, the marks and the dialog. The application serves the
+ * routes of `comments-route.ts` and marks the rendered body with
+ * `data-comment-body`.
+ */
+export async function PageCommentMode({
   bundle,
   route,
-  back,
-  notice,
-  actions,
   locale,
   t,
 }: {
   bundle: string;
   route: string;
-  /** The address of the reading page. */
-  back: string;
-  notice?: string | null;
-  actions: CommentActions;
   locale: Locale;
-  t: Labels;
+  t: Pick<OkfLabels, "comments">;
 }) {
   const current = await currentVisitor();
+  if (!mayComment(current)) return null;
   return (
-    <CommentsPanel
-      comments={await commentsOn(current, bundle, route)}
-      current={current}
-      page={{ bundle, route }}
-      back={back}
-      actions={actions}
-      signInHref={signInPath(`${back}#comments`)}
-      notice={notice}
-      locale={locale}
-      t={t}
-    />
+    <CommentMode bundle={bundle} route={route} locale={locale} t={{ comments: t.comments }} />
   );
 }
 

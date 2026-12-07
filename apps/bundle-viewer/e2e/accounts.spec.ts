@@ -13,12 +13,13 @@ import {
   signIn,
 } from "./accounts";
 
-/** Signing in, the roles, comments and MCP, on the accounts of `accounts.setup.ts`. */
+/** Signing in, the roles, the comment mode and MCP, on the accounts of `accounts.setup.ts`. */
 
 test.describe("as a guest", () => {
   test("reading needs no account; the page to sign in is accessible", async ({ page }) => {
     await page.goto(`${READ}/guide/setup`);
-    await expect(page.locator("#comments")).toContainText("Sign in to read and write comments");
+    // Without an account there is no comment mode.
+    await expect(page.getByRole("button", { name: "Comment mode" })).toHaveCount(0);
     await page.getByRole("link", { name: "Sign in" }).first().click();
     await expect(page).toHaveURL(/\/sign-in/);
     await accessible(page);
@@ -55,16 +56,53 @@ test.describe("as a guest", () => {
 test.describe("as a user", () => {
   test.use({ storageState: AS_USER });
 
-  test("comments on a page; text stays text", async ({ page }) => {
+  test("comments on a place and on the page in the comment mode; text stays text", async ({
+    page,
+  }) => {
     await page.goto(`${READ}/guide/care`);
-    const write = page.getByRole("form", { name: "Your comment" });
-    await write.getByRole("textbox").fill("The shade is <b>loose</b>.\nSecond line.");
-    await write.getByRole("button").click();
-    const comment = page.locator(".okf-comment").filter({ hasText: "loose" });
+    const bubble = page.getByRole("button", { name: "Comment mode" });
+    await bubble.click();
+    await expect(bubble).toHaveAttribute("aria-pressed", "true");
+    const bar = page.locator(".okf-comment-bar");
+    await expect(bar).toContainText("Comment mode: choose a paragraph");
+
+    const place = page.locator("[data-comment-body] p").first();
+    await place.click();
+    const dialog = page.getByRole("dialog", { name: "Comments" });
+    await expect(dialog).toContainText("No comment here yet.");
+    await dialog.getByLabel("New comment").fill("The shade is <b>loose</b>.\nSecond line.");
+    await dialog.getByRole("button", { name: "Save comment" }).click();
+    await expect(dialog.getByRole("status")).toHaveText("The comment is saved.");
+    const comment = dialog.locator(".okf-comment").filter({ hasText: "loose" });
     await expect(comment.locator(".okf-comment__body")).toHaveText(
       "The shade is <b>loose</b>.\nSecond line.",
     );
     await accessible(page);
+
+    // A reply stands in the history; archiving is for the admin.
+    await comment.getByRole("button", { name: "Reply" }).click();
+    await comment.getByLabel("Your reply").fill("And the cable.");
+    await comment.getByRole("button", { name: "Send reply" }).click();
+    await expect(comment.locator(".okf-comment__reply")).toContainText("And the cable.");
+    await expect(comment.getByRole("button", { name: "Archive" })).toHaveCount(0);
+    await dialog.getByRole("button", { name: "Close" }).first().click();
+    await expect(place).toHaveAttribute("data-comments", "1");
+
+    // The page as a whole, behind the button of the bar.
+    await bar.getByRole("button", { name: "Comments on this page" }).click();
+    await expect(dialog).toContainText("The page as a whole");
+    await dialog.getByLabel("New comment").fill("A picture of the shade would help.");
+    await dialog.getByRole("button", { name: "Save comment" }).click();
+    await expect(dialog.locator(".okf-comment")).toHaveCount(1);
+    await dialog.getByRole("button", { name: "Close" }).first().click();
+    await expect(bar.getByRole("button", { name: "Comments on this page (1)" })).toBeVisible();
+
+    // The mode is remembered, and ended in the bar.
+    await page.reload();
+    await expect(bar).toBeVisible();
+    await bar.getByRole("button", { name: "End" }).click();
+    await expect(bar).toHaveCount(0);
+    await expect(place).not.toHaveAttribute("data-comments", /./);
   });
 
   test("has an own account but no user management", async ({ page }) => {
@@ -82,20 +120,39 @@ test.describe("as a user", () => {
 test.describe("as an admin", () => {
   test.use({ storageState: AS_ADMIN });
 
-  test("removes the comment of another", async ({ page, browser }) => {
+  test("sees the comment of another, answers and archives it", async ({ page, browser }) => {
     const other = await browser.newContext({ storageState: AS_USER });
     const reader = await other.newPage();
     await reader.goto(`${READ}/guide/setup`);
-    const write = reader.getByRole("form", { name: "Your comment" });
-    await write.getByRole("textbox").fill("Remove me, admin.");
-    await write.getByRole("button").click();
-    await expect(reader.locator(".okf-comment").filter({ hasText: "Remove me" })).toBeVisible();
+    await reader.getByRole("button", { name: "Comment mode" }).click();
+    await reader.locator("[data-comment-body] p").first().click();
+    const mine = reader.getByRole("dialog", { name: "Comments" });
+    await mine.getByLabel("New comment").fill("Archive me, admin.");
+    await mine.getByRole("button", { name: "Save comment" }).click();
+    await expect(mine.getByRole("status")).toHaveText("The comment is saved.");
     await other.close();
 
     await page.goto(`${READ}/guide/setup`);
-    const seen = page.locator(".okf-comment").filter({ hasText: "Remove me" });
-    await seen.getByRole("button", { name: "Remove" }).click();
-    await expect(page.locator(".okf-comment").filter({ hasText: "Remove me" })).toHaveCount(0);
+    await page.getByRole("button", { name: "Comment mode" }).click();
+    const place = page.locator("[data-comment-body] p").first();
+    await expect(place).toHaveAttribute("data-comments", "1");
+    await place.click();
+    const dialog = page.getByRole("dialog", { name: "Comments" });
+    const seen = dialog.locator(".okf-comment").filter({ hasText: "Archive me" });
+    await expect(seen).toContainText(ACCOUNTS.user.name);
+    await seen.getByRole("button", { name: "Reply" }).click();
+    await seen.getByLabel("Your reply").fill("Done.");
+    await seen.getByRole("button", { name: "Send reply" }).click();
+    await expect(seen.locator(".okf-comment__reply")).toContainText(ACCOUNTS.admin.name);
+    await seen.getByRole("button", { name: "Archive" }).click();
+    await expect(seen).toHaveCount(0);
+    await dialog.getByLabel("Show archived (1)").check();
+    await expect(seen).toContainText("Archived");
+    await accessible(page);
+    await seen.getByRole("button", { name: "Reopen" }).click();
+    await expect(seen).toContainText("Open");
+    await dialog.getByRole("button", { name: "Close" }).first().click();
+    await page.locator(".okf-comment-bar").getByRole("button", { name: "End" }).click();
   });
 
   test("sees the status of the instance and reads the sources now", async ({ page }) => {

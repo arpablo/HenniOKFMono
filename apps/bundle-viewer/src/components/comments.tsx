@@ -1,23 +1,21 @@
 import type { Locale } from "@okfmono/okf-react/i18n";
-import { PageComments, PageRating, param } from "@okfmono/okf-next/pages";
-import { addComment, editComment, ratePage, removeComment } from "../app/account-actions";
+import { PageCommentMode, PageRating } from "@okfmono/okf-next/pages";
+import { ratePage } from "../app/account-actions";
 import type { Texts } from "../i18n/en";
 import { pageAddress } from "../lib/addresses";
 
 /**
- * The stars and the comments below a page of the bundle; `?comment=`
- * carries what went wrong with a comment.
+ * The stars below a page of the bundle, and the comment mode for an
+ * account that may comment: its bar, marks and dialog.
  */
 export async function Comments({
   bundle,
   route,
-  searchParams,
   locale,
   t,
 }: {
   bundle: string;
   route: string;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
   locale: Locale;
   t: Texts;
 }) {
@@ -31,15 +29,7 @@ export async function Comments({
         locale={locale}
         t={t}
       />
-      <PageComments
-        bundle={bundle}
-        route={route}
-        back={pageAddress(bundle, route)}
-        notice={param(await searchParams, "comment")}
-        actions={{ add: addComment, edit: editComment, remove: removeComment }}
-        locale={locale}
-        t={t}
-      />
+      <PageCommentMode bundle={bundle} route={route} locale={locale} t={t} />
     </>
   );
 }

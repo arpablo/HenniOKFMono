@@ -18,7 +18,7 @@ the [Open Knowledge Format](https://okf.md) (OKF).
 The application `apps/bundle-viewer` is built from them: it shows the
 bundles of its sources, sorted into folders, or with `OKF_BUNDLE` exactly
 one bundle, which its start page then opens. It has a tag cloud and the
-graph view, sign-in with the roles user, admin and agent, comments on
+graph view, sign-in with the roles user, admin and agent, a comment mode on
 every page, the user management at `/users`, and the MCP endpoint `/mcp`
 for agents with an API key; the first admin is created on the page
 `/sign-in` with the setup token `OKF_SETUP_TOKEN`. [`examples/`](examples/README.md) holds five example bundles

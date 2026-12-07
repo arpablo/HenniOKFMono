@@ -3,7 +3,7 @@ type: Application
 title: Bundle viewer
 description: The web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T16:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T12:00:00Z" }
 ---
 
 # What it is for
@@ -244,6 +244,8 @@ index was built, and the last failure with its time.
 | `/settings/styles` | the choice of the style variant for everyone, with the way to the editor; for an admin, the start page for others |
 | `/settings/styles/customize` | the editor of a custom style variant; for an admin |
 | `/style.js` | the script that sets the style variant that applies on the page before it is painted |
+| `/api/comments?bundle=<slug>&route=<route>&state=…` | GET: the comments of a page an account may see, with what it may do; POST: a new comment on a place; for a session with the permission to comment; 401 without one, 403 for an agent, 404 for an unknown page |
+| `/api/comments/<id>` | PATCH `{ "text": … }` a reply, `{ "state": "archived" \| "open" }` archiving and reopening by the admin; 404 for a comment the account may not see, 409 for the same state |
 | `/api/style` | GET: the variant that applies, its base and where it comes from; PUT `{ "id": … }`: the choice of the admin |
 | `/api/styles`, `/api/styles/<id>` | GET: the custom variants; PUT and DELETE: save and delete one, for the admin; 401 without a session, 403 for another role |
 | `/api/auth/…` | the routes of the accounts library: signing in and out, the session, the password, passkeys |
@@ -258,11 +260,16 @@ The application has the accounts, comments and MCP endpoint of
 [@okfmono/okf-next](../packages/okf-next.md), as
 [Accounts, comments and MCP](../concepts/accounts-and-mcp.md) describes.
 The accounts lie in `users/` of `OKF_DATA`. The header shows "Sign in" or the
-menu of the account; below every reading page of a bundle stand its comments, for a
-signed-in user or admin, or the way to sign in. `src/lib/instance.ts`
+menu of the account. For a signed-in user or admin a speech bubble in the
+header switches the comment mode: every paragraph, list item, table,
+heading and image of the body of a reading page (`data-comment-body` in
+`src/components/reading-page.tsx`) is then a place to comment on, with a
+mark of its open comments, a bar at the bottom and a dialog;
+`src/app/api/comments/` serves the routes of the package and takes the
+title of a page from the index. `src/lib/instance.ts`
 sets up the accounts with the data directory; `src/app/account-actions.ts`
 holds the server actions that call those of the package.
-Above the comments stand the stars of the page: everyone sees the
+Below every reading page stand the stars of the page: everyone sees the
 average and the count, a user or the admin sets one to five stars, a
 guest gets the way to sign in. `ratePage()` in `account-actions.ts`
 takes the title from the index and calls `rateAction()` of the package;
@@ -377,8 +384,11 @@ apps/bundle-viewer/
   API key in the user management, and remembers the sessions.
   `e2e/accounts.spec.ts`: a wrong password, the way to sign in from a page
   and back, the gates of `/users`, `/account` and `/status`, the admin on
-  `/status` without the value of the setup token and with "Read now", a user who comments with
-  markup that stays text, the admin who removes the comment of another,
+  `/status` without the value of the setup token and with "Read now", a guest without the speech bubble, a user who
+  switches the comment mode on, comments on a paragraph with markup that
+  stays text, replies, sees the mark, comments on the page as a whole and
+  ends the mode after a reload, the admin who sees the comment of the
+  user, replies, archives, shows archived and reopens,
   the last admin who cannot be demoted, the key of the agent read with
   clients of the protocol 2026-07-28 and of the SDK 1, and 401 without a
   key or with a session, 405 for GET.

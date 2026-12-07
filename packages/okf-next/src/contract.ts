@@ -1,5 +1,6 @@
 import { MAX_LENGTH, STALE_VALUES, STATUS_VALUES } from "@okfmono/okf-index/search";
 import { TRUST_TIERS } from "@okfmono/okf/trust";
+import { COMMENT_LIMITS, ELEMENT, KINDS, STATES } from "@okfmono/okf-comments/model";
 import { z } from "zod";
 
 /**
@@ -256,10 +257,40 @@ const StyleChoice = z.object({
   id: z.string().describe("The identifier of a shipped or custom variant."),
 });
 
+/** The body of `POST /api/comments`. */
+const CommentNew = z
+  .object({
+    bundle: z.string().max(COMMENT_LIMITS.bundle).describe("The slug of the bundle."),
+    route: z.string().max(COMMENT_LIMITS.route).describe("The route of the page."),
+    element: z
+      .string()
+      .max(COMMENT_LIMITS.element)
+      .regex(ELEMENT)
+      .optional()
+      .describe("The element ID of the place; empty or missing for the page as a whole."),
+    kind: z.enum(KINDS).optional().describe("The kind of the place."),
+    excerpt: z
+      .string()
+      .optional()
+      .describe(
+        `The text of the place; at most ${COMMENT_LIMITS.excerpt} characters are kept.`,
+      ),
+    text: z.string().min(1).max(COMMENT_LIMITS.text).describe("The comment, plain text."),
+  })
+  .strict();
+
+/** The body of `PATCH /api/comments/{id}`: a reply, a state, or both. */
+const CommentPatch = z
+  .object({
+    text: z.string().max(COMMENT_LIMITS.text).optional().describe("A reply, plain text."),
+    state: z.enum(STATES).optional().describe("Archive or reopen; only the admin."),
+  })
+  .strict();
+
 /**
  * The routes `@okfmono/okf-next` brings to every application: the
- * descriptions for agents, MCP, the accounts and the style variants. The
- * application adds its own.
+ * descriptions for agents, MCP, the accounts, the comments and the style
+ * variants. The application adds its own.
  */
 export function sharedRoutes(styleInput: z.ZodType): RouteDefinition[] {
   const R = ANSWERS;
@@ -355,6 +386,78 @@ export function sharedRoutes(styleInput: z.ZodType): RouteDefinition[] {
       description: "Sets the style variant that applies on the page before it is painted.",
       secured: false,
       responses: { "200": { description: "JavaScript.", contentType: "text/javascript" } },
+    },
+    {
+      method: "get",
+      path: "/api/comments",
+      operationId: "commentsGet",
+      summary: "The comments of a page",
+      description:
+        "With a session and the permission to comment: a user gets his own comments, the admin every one, the latest change first.",
+      parameters: [
+        {
+          name: "bundle",
+          in: "query",
+          schema: z.string().max(COMMENT_LIMITS.bundle),
+          description: "The slug of the bundle; with route, only the comments of that page.",
+        },
+        {
+          name: "route",
+          in: "query",
+          schema: z.string().max(COMMENT_LIMITS.route),
+          description: "The route of the page.",
+        },
+        {
+          name: "state",
+          in: "query",
+          schema: z.string().max(40),
+          description: "Only these states (open, archived), several or separated by commas.",
+        },
+      ],
+      responses: {
+        "200": {
+          description:
+            "canWrite, canArchive, seesAll and comments, each with its place, state and replies.",
+        },
+        "400": R.invalid,
+        "401": R.unauthorized,
+        "403": R.forbidden,
+      },
+    },
+    {
+      method: "post",
+      path: "/api/comments",
+      operationId: "commentsPost",
+      summary: "Comment on a place of a page",
+      description: "With a session and the permission to comment; the author is the account.",
+      requestBody: { schema: CommentNew },
+      responses: {
+        "201": { description: "The comment." },
+        "400": R.invalid,
+        "401": R.unauthorized,
+        "403": R.forbidden,
+        "404": { description: "There is no such page." },
+        "413": { description: "The body is larger than 32 KiB." },
+      },
+    },
+    {
+      method: "patch",
+      path: "/api/comments/{id}",
+      operationId: "commentPatch",
+      summary: "Reply to a comment, or archive and reopen it",
+      description:
+        "With a session. A user reaches only his own comments; archiving and reopening is for the admin.",
+      parameters: [pathParameter("id", "The number of the comment.")],
+      requestBody: { schema: CommentPatch },
+      responses: {
+        "200": { description: "The comment with its replies." },
+        "400": R.invalid,
+        "401": R.unauthorized,
+        "403": R.forbidden,
+        "404": R.notFound,
+        "409": { description: "The comment is in this state already." },
+        "413": { description: "The body is larger than 32 KiB." },
+      },
     },
     {
       method: "get",

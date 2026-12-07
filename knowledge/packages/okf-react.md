@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-react"
 description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, the reading view with its folding contents, "Linked from", search results, the tag cloud, the graph, the image viewer, accounts with the user management, comments, and star ratings with the favorites), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
 tags: [package, react, rendering, i18n, trust, tailwind, graph, tags]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T16:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T12:00:00Z" }
 ---
 
 # What it is for
@@ -45,11 +45,12 @@ which needs Tailwind CSS 4.
 | `graph-view` | the graph of a bundle: count, drawing, legend, list, or a notice | `GraphView` |
 | `local-graph` | the panel of the local graph of a page, loaded from a route of the application, one or two steps (client) | `LocalGraph` |
 | `search-field` | the search of a header: a magnifier that opens a panel below the header with a large field, a combobox that suggests up to eight titles from an address of the application while typing, an optional scope ("Search only this bundle", checked at first) and a hint; Enter opens the chosen suggestion or the search page, Escape closes and gives the focus back to the magnifier (client) | `SearchField`, `SearchSuggestion`, `SearchScope`, `Magnifier` |
-| `header-menu` | the menu of a header: wide a bar of muted links, the info sign, the gear of the settings and the account; narrow the same behind a button as a list below the header, closed after navigating; the current page from the address (client) | `HeaderMenu`, `MenuLink`, `HeaderMenuLabels` |
+| `header-menu` | the menu of a header: wide a bar of muted links, the info sign, the speech bubble of the comment mode for whoever may comment, the gear of the settings and the account; narrow the same behind a button as a list below the header, closed after navigating; the current page from the address (client) | `HeaderMenu`, `MenuLink`, `HeaderMenuLabels`, `CommentSwitchLabels` |
 | `image-viewer` | the dialog that shows an image of a page body large; once per layout (client) | `ImageViewer`, `VIEWER_IMAGES` |
 | `accounts` | (client) signing in with username and password or a passkey, the first admin, the menu of the account, signing out, the own account with password and passkeys, the user management with role, password, ban, delete and the API keys of agents, a key shown once; the first admin and the user management take server actions in the shape of `useActionState` | `SignInForm`, `FirstAdminForm`, `AccountMenu`, `SignOutButton` (`AccountMenu` with further links of the admin as `adminLinks` and the favorites as `favorites`), `AccountManager`, `UserManager`, `UserActions`, `AccountState`, `AccountAction`, `FirstAdminState`, `FirstAdminAction` |
 | `auth-client` | (client) the client of the accounts library in the browser, with the plugins for username, admin and passkeys | `authClient` |
-| `comments` | the comments of a page: the list as plain text, writing, changing, removing, or the way to sign in; every form takes a server action | `CommentsPanel`, `CommentActions`, `FormAction`, `commentNoticeText()` |
+| `comment-mode` | (client) the comment mode of a reading page: every paragraph, list item, table, heading and image in the element `data-comment-body` becomes a place, reached by click, Enter or, on an image, Space before links and the image viewer see it; marks with the number of open comments; a bar at the bottom with "Comments on this page" and "End"; a modal dialog with the excerpt of the place, its comments with their replies, replying, archiving and reopening for whoever may, "Show archived", and a new comment; comments whose place is gone stand with the page; it talks to `COMMENTS_API` | `CommentMode`, `COMMENTS_API` |
+| `comment-mode-state` | (client) whether the mode is on: `data-comment-mode` on `html`, remembered in `localStorage` | `useCommentMode()`, `setCommentMode()`, `rememberedCommentMode()` |
 | `style-state` | (client) the variant shown on the page: which one applies, showing a variant or a draft on `html`, choosing one for everyone through `STYLE_API` (`/api/style`, `/api/styles`), the texts of the shell | `STYLE_API`, `useStyle()`, `showStyle()`, `showDraft()`, `chooseStyle()`, `rememberCustom()`, `forgetCustom()`, `setShellDefaults()` |
 | `style-dialog` | (client) the modal dialog of the choice and the editor | `StyleDialog` |
 | `style-choice` | (client) the choice of the style variant: one card per shipped and custom variant with a sample in its colours, a group of radio buttons, deleting a custom one, the way to the editor | `StyleChoice`, `StyleSample` |
@@ -168,7 +169,7 @@ from" and the parts of a search page), `graph` (the sizes of the
 drawing, legend, list, the notices, the closed panel of the local graph,
 the empty image viewer), `tags` (the tag cloud with its steps and counts,
 the pages of a tag), `accounts` (signing in, the first admin, the menu by role,
-the user management with API keys only for an agent, the comments as text with who may change them) and
+the user management with API keys only for an agent) and
 `labels`. `tests/styles.test.ts` compiles the
 style sheet. The drawing, the full screen, a click on a node and the image
 viewer need a browser; the browser tests of the

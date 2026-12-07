@@ -12,7 +12,6 @@ export const dynamic = "force-dynamic";
 
 type Props = {
   params: Promise<{ slug: string; route: string[] }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
 /** The address is looked up in the index; it never becomes a file path. */
@@ -29,20 +28,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return page ? { title: page.title, description: page.description ?? undefined } : {};
 }
 
-export default async function Page({ params, searchParams }: Props) {
+export default async function Page({ params }: Props) {
   const { locale, t } = await getTexts();
   const { loaded, bundle, page } = await find(params, locale);
   if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
   if (!bundle) notFound();
   const folders = loaded.tree.of(bundle.slug).map((f) => loaded.tree.path(f.id));
   const comments = page && (
-    <Comments
-      bundle={bundle.slug}
-      route={page.route}
-      searchParams={searchParams}
-      locale={locale}
-      t={t}
-    />
+    <Comments bundle={bundle.slug} route={page.route} locale={locale} t={t} />
   );
   return (
     <ReadingPage

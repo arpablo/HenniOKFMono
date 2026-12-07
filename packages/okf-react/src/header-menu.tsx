@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { setCommentMode, useCommentMode } from "./comment-mode-state";
 
 /**
  * The menu of a header. Wide, it stands as a bar: the items, the info sign,
@@ -53,6 +54,28 @@ function Info() {
   );
 }
 
+/** The speech bubble: the switch of the comment mode. */
+function Bubble() {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+    </svg>
+  );
+}
+
+/** The words of the speech bubble. */
+export type CommentSwitchLabels = { mode: string; modeOn: string; modeOff: string };
+
 export type MenuLink = {
   title: string;
   href: string;
@@ -70,6 +93,7 @@ export function HeaderMenu({
   info,
   settings = null,
   account,
+  comments = null,
   labels,
 }: {
   items: readonly MenuLink[];
@@ -79,6 +103,8 @@ export function HeaderMenu({
   settings?: MenuLink | null;
   /** "Sign in", or the name of the account with the way to it. */
   account: MenuLink;
+  /** The speech bubble of the comment mode, for whoever may comment; null, none. */
+  comments?: CommentSwitchLabels | null;
   labels: HeaderMenuLabels;
 }) {
   const path = usePathname();
@@ -94,6 +120,7 @@ export function HeaderMenu({
   const infoActive = isActive(info);
   const settingsActive = settings ? isActive(settings) : false;
   const accountActive = isActive(account);
+  const commenting = useCommentMode();
 
   return (
     <>
@@ -120,6 +147,18 @@ export function HeaderMenu({
         >
           <Info />
         </Link>
+        {comments && (
+          <button
+            type="button"
+            onClick={() => setCommentMode(!commenting)}
+            aria-pressed={commenting}
+            aria-label={comments.mode}
+            title={commenting ? comments.modeOff : comments.modeOn}
+            className={commenting ? "text-okf-ink" : NORMAL}
+          >
+            <Bubble />
+          </button>
+        )}
         {settings && (
           <Link
             href={settings.href}
@@ -203,6 +242,22 @@ export function HeaderMenu({
                 {info.title}
               </Link>
             </li>
+            {comments && (
+              <li>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCommentMode(!commenting);
+                    close();
+                  }}
+                  aria-pressed={commenting}
+                  className={`flex w-full items-center gap-2 py-3 ${commenting ? ACTIVE : NORMAL}`}
+                >
+                  <Bubble />
+                  {comments.mode}
+                </button>
+              </li>
+            )}
             {settings && (
               <li>
                 <Link

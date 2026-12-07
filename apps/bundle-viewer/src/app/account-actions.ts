@@ -10,7 +10,7 @@ import { bundleOf, loadLibrary } from "../lib/load";
 import { ensureInstance } from "../lib/instance";
 import { readNow } from "../lib/library";
 
-/** The server actions of accounts and comments; the work lies in `@okfmono/okf-next`. */
+/** The server actions of accounts and ratings; the work lies in `@okfmono/okf-next`. */
 
 async function labels() {
   await ensureInstance();
@@ -41,19 +41,6 @@ export async function createApiKey(_: AccountState, data: FormData) {
 export async function revokeApiKey(_: AccountState, data: FormData) {
   return work.revokeApiKeyAction(data, await labels());
 }
-export async function addComment(form: FormData) {
-  await ensureInstance();
-  await work.addCommentAction(form);
-}
-export async function editComment(form: FormData) {
-  await ensureInstance();
-  await work.editCommentAction(form);
-}
-export async function removeComment(form: FormData) {
-  await ensureInstance();
-  await work.removeCommentAction(form);
-}
-
 /** Sets or removes the own stars on a page; answers the new state, or null. */
 export async function ratePage(
   bundle: string,

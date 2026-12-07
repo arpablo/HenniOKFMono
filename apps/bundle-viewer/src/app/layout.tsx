@@ -120,6 +120,15 @@ export default async function Layout({ children }: { children: ReactNode }) {
                         also: [ACCOUNT_PATHS.signIn],
                       }
                 }
+                comments={
+                  who && can(who.role, "comment")
+                    ? {
+                        mode: t.comments.mode,
+                        modeOn: t.comments.modeOn,
+                        modeOff: t.comments.modeOff,
+                      }
+                    : null
+                }
                 labels={{
                   mainMenu: t.app.menu,
                   openMenu: t.app.openMenu,

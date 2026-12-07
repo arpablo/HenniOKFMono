@@ -2,20 +2,17 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import type { SignedIn } from "@okfmono/okf-accounts/roles";
 import type { Account } from "@okfmono/okf-accounts/users";
-import type { Comment } from "@okfmono/okf-comments/comments";
 import {
   AccountMenu,
   FirstAdminForm,
   SignInForm,
   UserManager,
 } from "@okfmono/okf-react/accounts";
-import { CommentsPanel } from "@okfmono/okf-react/comments";
 import { okfDe as de } from "@okfmono/okf-react/labels-de";
 import { okfEn as en } from "@okfmono/okf-react/labels-en";
 
-/** The components of accounts and comments, rendered to HTML on the server. */
+/** The components of accounts, rendered to HTML on the server. */
 
-const noop = async () => {};
 const none = async () => null;
 const who = (id: string, role: SignedIn["role"], name = id): SignedIn => ({
   id,
@@ -99,62 +96,5 @@ describe("the user management", () => {
     expect(html.match(new RegExp(`${en.accounts.users.newApiKey}: `, "g"))).toHaveLength(1);
     expect(html).toContain("Claude Code");
     expect(html).toContain("okfa_ab…");
-  });
-});
-
-describe("the comments of a page", () => {
-  const comment = (id: string, author: SignedIn | null, body: string): Comment => ({
-    id,
-    bundle: "b",
-    route: "guide/setup",
-    author: author?.id ?? "gone",
-    authorName: author?.name ?? null,
-    body,
-    createdAt: "2026-12-02T08:00:00.000Z",
-    editedAt: null,
-  });
-  const comments = [
-    comment("c1", user, "Loose <b>shade</b>"),
-    comment("c2", null, "From a removed account"),
-  ];
-  const panel = (current: SignedIn | null, notice?: string) =>
-    renderToStaticMarkup(
-      <CommentsPanel
-        comments={current ? comments : []}
-        current={current}
-        page={{ bundle: "b", route: "guide/setup" }}
-        back="/read/guide/setup"
-        actions={{ add: noop, edit: noop, remove: noop }}
-        signInHref="/sign-in?next=x"
-        notice={notice}
-        locale="en"
-        t={en}
-      />,
-    );
-
-  it("without an account it offers to sign in and shows no form", () => {
-    const html = panel(null);
-    expect(html).toContain('href="/sign-in?next=x"');
-    expect(html).not.toContain("<textarea");
-  });
-
-  it("text stays text, and only the author edits", () => {
-    const html = panel(user);
-    expect(html).toContain("Loose &lt;b&gt;shade&lt;/b&gt;");
-    expect(html).toContain(en.comments.removedAccount);
-    expect(html.match(new RegExp(`<summary>${en.comments.edit}</summary>`, "g"))).toHaveLength(
-      1,
-    );
-    expect(html).toContain('name="back" value="/read/guide/setup"');
-  });
-
-  it("an admin removes every comment and edits none of another", () => {
-    const html = panel(admin);
-    expect(html).not.toContain(`<summary>${en.comments.edit}</summary>`);
-    expect(html.match(/okf-button--danger/g)).toHaveLength(2);
-  });
-
-  it("names what went wrong", () => {
-    expect(panel(user, "too-long")).toContain(en.comments.errors["too-long"]);
   });
 });

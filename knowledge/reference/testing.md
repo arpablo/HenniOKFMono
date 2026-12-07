@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T23:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T12:00:00Z" }
 ---
 
 # Running tests
@@ -40,9 +40,10 @@ resolves from the bundle root") refers to
 | `packages/okf-react/test/components.test.tsx` | findings, the list of sources, breadcrumb, neighbours and table of contents, "Linked from", count, bundle filter, facets, hits and paging of a search page |
 | `packages/okf-react/test/graph.test.tsx` | the sizes of the drawing, legend and list from the graph of a bundle, the notices, the closed panel of the local graph, the empty image viewer |
 | `packages/okf-react/test/tags.test.tsx` | the tag cloud with links, steps and counts in both languages, no tag, the pages of a tag |
-| `packages/okf-react/test/accounts.test.tsx` | signing in, the first admin, the menu by role, the user management with API keys only for an agent, the comments as text with who may change and remove them |
+| `packages/okf-react/test/accounts.test.tsx` | signing in, the first admin, the menu by role, the user management with API keys only for an agent |
 | `packages/okf-accounts/test/accounts.test.ts` | roles and permissions (also `styles`), the first admin once, the checks of an account, passwords only as a hash, the last admin, API keys only for agents, who sends a request, no self-registration, the secret, the host of passkeys |
-| `packages/okf-comments/test/comments.test.ts` | who reads, writes, changes and removes comments; plain text, limits, a removed author |
+| `packages/okf-comments/test/comments.test.ts` | the checks of the inputs, who sees, writes, answers, archives and reopens comments; a removed author; the earlier table taken over |
+| `packages/okf-next/test/comments-route.test.ts` | the routes of the comments with real sessions: by role, 401, 403, 404, 409, 413, a strict body |
 | `packages/okf-mcp/test/mcp.test.ts` | 401 without a key or with a session, 403, 413, 405 for GET and DELETE; tools, search, reading and a resource in the protocol 2026-07-28; the skills; clients of the 2025 era (SDK 2 and SDK 1) |
 | `packages/okf-styles/test/styles.test.ts` | the shipped variants and their token blocks, the font catalogue, the schema of a custom variant and what it refuses, CSS properties, attributes, the script, the contrast, the storage with choice, fall back and refusals |
 | `packages/okf-next/test/paths.test.ts` | the addresses of accounts: where to return, the sign-in page, notices |

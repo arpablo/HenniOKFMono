@@ -72,7 +72,7 @@ export function ReadingPage({
   page: PageRow | null;
   /** The folders the bundle stands in, each as its way from the top. */
   folders: Folder[][];
-  /** The comments of the page, below it; the caller renders them for the signed-in account. */
+  /** The stars and the comment mode of the page, below it; the caller renders them. */
   comments?: ReactNode;
   locale: Locale;
   t: Texts;
@@ -200,7 +200,7 @@ export function ReadingPage({
             <DeprecatedBanner superseded={page.superseded} lookup={lookup} t={t} />
           )}
           {source ? (
-            <div className="okf-content prose max-w-none">
+            <div className="okf-content prose max-w-none" data-comment-body>
               <OkfMarkdown text={source.body} context={context} />
             </div>
           ) : (

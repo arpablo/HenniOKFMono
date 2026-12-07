@@ -3,15 +3,15 @@ type: Concept
 title: Accounts, comments and MCP
 description: The three roles of an application - users comment, admins manage accounts, agents read over MCP with an API key - and how the packages okf-accounts, okf-comments, okf-mcp, okf-next and the components share the work.
 tags: [concept, accounts, roles, comments, mcp, agents, security]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T22:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T12:00:00Z" }
 ---
 
 # The roles
 
 | Role | Signs in | May |
 | --- | --- | --- |
-| user | on the web, with username and password or a passkey | read and write comments; change and remove the own comments; rate a page with one to five stars and see the own favorites; the own account |
-| admin | on the web, like a user | what a user may; remove any comment; create accounts, set their role and password, ban and delete them; create and revoke the API keys of agents |
+| user | on the web, with username and password or a passkey | comment on a place of a page or on the page as a whole, see and answer the own comments; rate a page with one to five stars and see the own favorites; the own account |
+| admin | on the web, like a user | what a user may; see and answer every comment, archive and reopen it; create accounts, set their role and password, ban and delete them; create and revoke the API keys of agents |
 | agent | with an API key at the MCP endpoint; on the web only for the own account | read the bundles over MCP |
 
 Reading the bundles needs no account. The first admin is created on the

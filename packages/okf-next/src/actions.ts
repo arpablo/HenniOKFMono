@@ -1,6 +1,5 @@
-import { refresh, revalidatePath } from "next/cache";
+import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
-import { redirect } from "next/navigation";
 import { secretEquals } from "@okfmono/okf-accounts/http";
 import { LIMITS, can, isRole } from "@okfmono/okf-accounts/roles";
 import {
@@ -13,27 +12,21 @@ import {
   identify,
   protectLastAdmin,
 } from "@okfmono/okf-accounts/users";
-import {
-  CommentError,
-  addComment,
-  editComment,
-  removeComment,
-} from "@okfmono/okf-comments/comments";
 import { type PageRating, RatingError, rate } from "@okfmono/okf-comments/ratings";
 import type { AccountState, FirstAdminState } from "@okfmono/okf-react/accounts";
 import type { ReadState } from "@okfmono/okf-react/status";
 import { format } from "@okfmono/okf-react/i18n";
 import type { OkfLabels } from "@okfmono/okf-react/labels-en";
 import { ENV, setupToken } from "./instance";
-import { ACCOUNT_PATHS, safeReturn, withNotice } from "./paths";
+import { ACCOUNT_PATHS } from "./paths";
 import { currentVisitor } from "./session";
 
 /**
- * The work behind the forms of accounts and comments. An application calls
+ * The work behind the forms of accounts and ratings. An application calls
  * these from its own server actions (a file with "use server") and passes
  * the labels of the request. The first admin and the user management answer
  * in the shape of `useActionState` with a message in the language of the
- * page; the comments redirect back to the page with a code in the address.
+ * page. Comments go through `comments-route.ts`.
  */
 
 type T = Pick<OkfLabels, "accounts">;
@@ -172,51 +165,6 @@ export async function revokeApiKeyAction(data: FormData, t: T): Promise<AccountS
     await deleteApiKey(field(data, "id"));
     return { ok: t.accounts.users.apiKeyRevoked };
   });
-}
-
-/**
- * Goes back to the page after a comment. The client router would only scroll
- * when the address is the one it shows, up to the anchor, so the data of the
- * page is fetched afresh first.
- */
-function go(address: string): never {
-  refresh();
-  redirect(address);
-}
-
-async function attempt(work: () => Promise<unknown>): Promise<string | null> {
-  try {
-    await work();
-    return null;
-  } catch (error) {
-    if (error instanceof CommentError) return error.code;
-    throw error;
-  }
-}
-
-function commentReturn(form: FormData): string {
-  return safeReturn(field(form, "back")) ?? "/";
-}
-
-function back(form: FormData, code: string | null): never {
-  go(withNotice(commentReturn(form), "comment", code, code ? "#comments" : ""));
-}
-
-export async function addCommentAction(form: FormData): Promise<never> {
-  const actor = await currentVisitor();
-  const page = { bundle: field(form, "bundle"), route: field(form, "route") };
-  back(form, await attempt(() => addComment(actor, page, String(form.get("body") ?? ""))));
-}
-
-export async function editCommentAction(form: FormData): Promise<never> {
-  const actor = await currentVisitor();
-  const id = field(form, "id");
-  back(form, await attempt(() => editComment(actor, id, String(form.get("body") ?? ""))));
-}
-
-export async function removeCommentAction(form: FormData): Promise<never> {
-  const actor = await currentVisitor();
-  back(form, await attempt(() => removeComment(actor, field(form, "id"))));
 }
 
 /**

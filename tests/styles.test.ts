@@ -70,6 +70,8 @@ describe("the style sheet of the components", () => {
       ".okf-subtitle",
       ".okf-link",
       ".okf-comment__body",
+      ".okf-comment-bar",
+      ":root[data-comment-mode] [data-comments]::after",
       '.okf-notice[data-kind="error"]',
     ]) {
       expect(css, cls).toContain(cls);

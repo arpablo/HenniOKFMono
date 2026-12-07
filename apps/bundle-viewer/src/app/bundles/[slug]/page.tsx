@@ -11,7 +11,6 @@ export const dynamic = "force-dynamic";
 
 type Props = {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -20,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /** The start of a bundle: its root `index.md`, or the start page of its outline. */
-export default async function BundlePage({ params, searchParams }: Props) {
+export default async function BundlePage({ params }: Props) {
   const { locale, t } = await getTexts();
   const loaded = await loadLibrary(locale);
   if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
@@ -31,13 +30,7 @@ export default async function BundlePage({ params, searchParams }: Props) {
     (bundle.startPage ? getPage(bundle.slug, bundle.startPage) : null);
   const folders = loaded.tree.of(bundle.slug).map((f) => loaded.tree.path(f.id));
   const comments = page && (
-    <Comments
-      bundle={bundle.slug}
-      route={page.route}
-      searchParams={searchParams}
-      locale={locale}
-      t={t}
-    />
+    <Comments bundle={bundle.slug} route={page.route} locale={locale} t={t} />
   );
   return (
     <ReadingPage

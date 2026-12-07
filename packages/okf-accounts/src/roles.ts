@@ -26,11 +26,11 @@ export type Permission =
   | "account"
   /** Manage accounts and API keys. */
   | "users"
-  /** Read and write comments; change and remove the own ones. */
+  /** Write comments on pages; see and answer the own ones. */
   | "comment"
   /** Rate pages with stars and see the own favorites. */
   | "rate"
-  /** Remove the comments of every account. */
+  /** See and answer every comment; archive and reopen them. */
   | "moderate"
   /** Use the MCP server, only with an API key. */
   | "mcp"

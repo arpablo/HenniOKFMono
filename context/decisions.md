@@ -129,6 +129,11 @@ On 2026-12-06:
     (2026-12-08): the backup runs on the VPS, a push brings a new state at
     once, and a page shows all types and leads to their concepts.
     Determinations DR, DS and DT.
+29. **The comment function as in the application the packages were
+    ported from** (2026-12-08): the comment mode with the speech bubble,
+    places in the body of a page, marks, the bar and the dialog, replies,
+    the states open and archived; the simple comments below the page go.
+    Determinations DU to DY.
 
 ## Determined by Claude, confirmed
 
@@ -641,4 +646,35 @@ AT to BG were withdrawn by decision 17.
   folder" beside "Tags in this folder", "All types" on the page of a
   type. A concept without a type is not counted.
 
-The next determination gets the letter DU.
+- **DU. The roles of the comments** (decision 29): the permission
+  `comment` (user and admin) writes and answers, and sees only the own
+  comments; another's answers 404. `moderate` (the admin) sees every
+  comment, answers it, archives and reopens. The roles of the source map
+  onto these two: who comments as a reviewer onto user, editor and admin
+  onto admin. Nothing is removed and nothing is edited: the earlier
+  editing and removing go, a comment is archived.
+- **DV. The key of a comment** (decision 29): the slug of the bundle and
+  the route of the page, as the ratings, and the element ID of the
+  renderer or empty for the page as a whole; the title of the page and
+  the name of the author are kept as they were at writing. There is no
+  information object and no language here, and no map; the kind
+  `warning` goes, because the renderer here makes no warnings of its
+  own.
+- **DW. The tables** (decision 29): `page_comment` and
+  `page_comment_reply` in the database of the accounts, numbered
+  comments. The earlier table `comment` becomes open comments on the page
+  as a whole, the edited time as the last change, and is dropped.
+- **DX. The routes** (decision 29): `GET` and `POST /api/comments`,
+  `PATCH /api/comments/<id>` from `comments-route` of
+  `@okfmono/okf-next`, only with a session, a body of at most 32 KiB,
+  checked without Zod in `model` of `@okfmono/okf-comments`, and in the
+  OpenAPI document with the shared routes. The answers carry `reason`,
+  the key of the label of the dialog.
+- **DY. The place of the mode** (decision 29): the element around the
+  rendered body carries `data-comment-body`; `CommentMode` is rendered by
+  `PageCommentMode` below the stars only for whoever may comment, the
+  speech bubble stands in `HeaderMenu` before the gear and in the narrow
+  menu; the mode is kept under `okf:comment-mode` in `localStorage`. The
+  styles use the accent colour of the tokens.
+
+The next determination gets the letter DZ.

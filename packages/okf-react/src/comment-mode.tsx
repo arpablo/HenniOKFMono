@@ -1,0 +1,524 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  type Comment,
+  type CommentKind,
+  type CommentList,
+  COMMENT_LIMITS,
+  UNDONE,
+} from "@okfmono/okf-comments/model";
+import { type Locale, format } from "./i18n";
+import type { OkfLabels } from "./labels-en";
+import { rememberedCommentMode, setCommentMode, useCommentMode } from "./comment-mode-state";
+import { formatInstant } from "./time";
+
+/**
+ * The comment mode. While it is on, every paragraph, list item, table,
+ * heading and image in the body of a reading page is a place: a click or
+ * Enter opens the dialog of the place with its comments and the field for
+ * a new one. Links and the image viewer do not react in the mode; this
+ * component catches the click before they see it. Places with open
+ * comments carry a mark with their number. Comments on the page as a
+ * whole, and those whose place is no longer found, stand behind the button
+ * "Comments on this page" in the bar of the mode.
+ *
+ * The renderer stays unchanged: it gives every place its element ID. The
+ * body is the element with `data-comment-body` the application puts around
+ * the rendered Markdown. The component talks to `/api/comments` and is
+ * rendered only for an account that may comment.
+ */
+
+const BODY = "[data-comment-body]";
+/** What counts as a place; the innermost one wins. */
+const PLACES = "p, li, table, h2, h3, h4, h5, h6, img.okf-image";
+const MARK = "data-commentable";
+/** Set where this component gave the place its tab stop, so that it takes back only those. */
+const OWN_TAB = "data-comment-tab";
+
+/** The address of the comments; an application serves the routes of `@okfmono/okf-next`. */
+export const COMMENTS_API = "/api/comments";
+
+type Place = { element: string; kind: CommentKind; excerpt: string };
+type T = { t: Pick<OkfLabels, "comments"> };
+
+/** The place for a target of a click or a key, or null. */
+function placeOf(target: EventTarget | null): Element | null {
+  if (!(target instanceof Element)) return null;
+  const body = target.closest(BODY);
+  if (!body) return null;
+  const element = target.closest(PLACES);
+  if (!element || !body.contains(element) || element.closest(".sr-only")) return null;
+  return element;
+}
+
+function describe(element: Element): Place {
+  const body = element.closest(BODY);
+  // The ID of the place, else that of the nearest enclosing one in the body.
+  let carrier: Element | null = element;
+  while (carrier && carrier !== body && !carrier.id) carrier = carrier.parentElement;
+  const id = carrier && carrier !== body ? carrier.id : "";
+  const tag = element.tagName;
+  const kind: CommentKind = !id
+    ? "page"
+    : tag === "IMG"
+      ? "image"
+      : tag === "TABLE"
+        ? "table"
+        : /^H[2-6]$/.test(tag)
+          ? "heading"
+          : "paragraph";
+  let excerpt = (element.textContent ?? "").replace(/\s+/g, " ").trim();
+  if (tag === "IMG") {
+    // For an image the excerpt is its file name.
+    const src = element.getAttribute("src") ?? "";
+    try {
+      excerpt = decodeURIComponent(src.split("?")[0].split("/").pop() ?? "");
+    } catch {
+      excerpt = src.split("?")[0].split("/").pop() ?? "";
+    }
+  }
+  return { element: id, kind, excerpt: [...excerpt].slice(0, COMMENT_LIMITS.excerpt).join("") };
+}
+
+/** The element of a stored place on this page, or null when it is no longer found. */
+function find(element: string): Element | null {
+  if (!element) return null;
+  const body = document.querySelector(BODY);
+  const found = document.getElementById(element);
+  return found && body?.contains(found) ? found : null;
+}
+
+const WHOLE_PAGE: Place = { element: "", kind: "page", excerpt: "" };
+
+export function CommentMode({
+  bundle,
+  route,
+  locale,
+  t,
+}: {
+  /** The slug of the bundle and the route of the page that is read. */
+  bundle: string;
+  route: string;
+  locale: Locale;
+} & T) {
+  const C = t.comments;
+  const active = useCommentMode();
+  const [ready, setReady] = useState(false);
+  const [list, setList] = useState<Comment[]>([]);
+  const [rights, setRights] = useState({ canWrite: false, canArchive: false });
+  const [place, setPlace] = useState<Place | null>(null);
+  const [text, setText] = useState("");
+  const [replyTo, setReplyTo] = useState<number | null>(null);
+  const [reply, setReply] = useState("");
+  const [showDone, setShowDone] = useState(false);
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const chosen = useRef<Element | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  // On loading, what held at the last visit holds.
+  useEffect(() => {
+    if (rememberedCommentMode()) setCommentMode(true, false);
+  }, []);
+
+  // After a change of page the new content stands only in the next frame.
+  useEffect(() => {
+    if (!active) return;
+    const frame = requestAnimationFrame(() => setReady(!!document.querySelector(BODY)));
+    return () => {
+      cancelAnimationFrame(frame);
+      setReady(false);
+    };
+  }, [active, bundle, route]);
+
+  const load = useCallback(async () => {
+    try {
+      const q = new URLSearchParams({ bundle, route });
+      const answer = await fetch(`${COMMENTS_API}?${q}`, { cache: "no-store" });
+      if (!answer.ok) return;
+      const data = (await answer.json()) as CommentList;
+      setRights({ canWrite: data.canWrite, canArchive: data.canArchive });
+      setList(data.comments);
+    } catch {
+      // Without a connection there are no marks.
+    }
+  }, [bundle, route]);
+
+  useEffect(() => {
+    if (!active || !ready) return;
+    const frame = requestAnimationFrame(() => void load());
+    return () => cancelAnimationFrame(frame);
+  }, [active, ready, load]);
+
+  // The places become reachable with the keyboard; only on switching and on
+  // a change of page, so that the place with the focus keeps it.
+  useEffect(() => {
+    if (!active || !ready) return;
+    for (const e of document.querySelectorAll(`${BODY} :is(${PLACES})`)) {
+      if (placeOf(e) !== e) continue;
+      e.setAttribute(MARK, "");
+      if (!e.hasAttribute("tabindex")) {
+        e.setAttribute("tabindex", "0");
+        e.setAttribute(OWN_TAB, "");
+      }
+    }
+    return () => {
+      for (const e of document.querySelectorAll(`[${MARK}]`)) {
+        e.removeAttribute(MARK);
+        if (e.hasAttribute(OWN_TAB)) {
+          e.removeAttribute(OWN_TAB);
+          e.removeAttribute("tabindex");
+        }
+      }
+    };
+  }, [active, ready, bundle, route]);
+
+  // Marks with the number of the open comments.
+  useEffect(() => {
+    if (!active || !ready) return;
+    const count = new Map<Element, number>();
+    for (const c of list) {
+      if (!UNDONE.includes(c.state)) continue;
+      const at = find(c.element);
+      if (at) count.set(at, (count.get(at) ?? 0) + 1);
+    }
+    for (const [at, n] of count) {
+      at.setAttribute("data-comments", String(n));
+      at.setAttribute("aria-description", format(C.marks, { n }));
+    }
+    return () => {
+      for (const e of document.querySelectorAll("[data-comments]")) {
+        e.removeAttribute("data-comments");
+        e.removeAttribute("aria-description");
+      }
+    };
+  }, [active, ready, list, C]);
+
+  const open = useCallback((p: Place, from: Element | null) => {
+    chosen.current = from;
+    setText("");
+    setMessage(null);
+    setReplyTo(null);
+    setShowDone(false);
+    setPlace(p);
+  }, []);
+
+  // Click and Enter are caught before links or the image viewer see them.
+  useEffect(() => {
+    if (!active || !ready) return;
+    const click = (e: MouseEvent) => {
+      const element = placeOf(e.target);
+      if (!element) return;
+      e.preventDefault();
+      e.stopPropagation();
+      open(describe(element), element);
+    };
+    const key = (e: KeyboardEvent) => {
+      if (!(e.target instanceof Element)) return;
+      // An image is focusable for the image viewer; in the mode Enter and
+      // Space open its place instead.
+      const image = e.target.tagName === "IMG";
+      if (e.key !== "Enter" && !(image && e.key === " ")) return;
+      if (!e.target.hasAttribute(MARK)) return;
+      const element = placeOf(e.target);
+      if (!element) return;
+      e.preventDefault();
+      e.stopPropagation();
+      open(describe(element), element);
+    };
+    document.addEventListener("click", click, true);
+    document.addEventListener("keydown", key, true);
+    return () => {
+      document.removeEventListener("click", click, true);
+      document.removeEventListener("keydown", key, true);
+    };
+  }, [active, ready, open]);
+
+  useEffect(() => {
+    const d = dialog.current;
+    if (!d) return;
+    if (place && !d.open) d.showModal();
+    if (!place && d.open) d.close();
+  });
+
+  function close() {
+    setPlace(null);
+    (chosen.current as HTMLElement | null)?.focus?.();
+  }
+
+  function failure(data: { reason?: string | null } | null): string {
+    const reason = data?.reason as keyof typeof C.reasons | undefined;
+    return (reason && C.reasons[reason]) || C.failed;
+  }
+
+  async function save(e: React.FormEvent) {
+    e.preventDefault();
+    if (!place) return;
+    setBusy(true);
+    setMessage(null);
+    try {
+      const answer = await fetch(COMMENTS_API, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ bundle, route, ...place, text }),
+      });
+      if (!answer.ok) {
+        setMessage({ ok: false, text: failure(await answer.json().catch(() => null)) });
+        return;
+      }
+      setText("");
+      setMessage({ ok: true, text: C.saved });
+      await load();
+    } catch {
+      setMessage({ ok: false, text: C.failed });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  /** A reply (text), or archiving and reopening by hand (state). */
+  async function change(id: number, body: { text?: string; state?: string }) {
+    setBusy(true);
+    setMessage(null);
+    try {
+      const answer = await fetch(`${COMMENTS_API}/${id}`, {
+        method: "PATCH",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (!answer.ok) {
+        setMessage({ ok: false, text: failure(await answer.json().catch(() => null)) });
+        return;
+      }
+      setReplyTo(null);
+      setReply("");
+      await load();
+    } catch {
+      setMessage({ ok: false, text: C.failed });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  // The page as a whole holds its own comments and those whose place is gone.
+  const atPage = (c: Comment) => c.element === "" || find(c.element) === null;
+  const here = place
+    ? list.filter((c) => (place.element === "" ? atPage(c) : c.element === place.element))
+    : [];
+  const done = here.filter((c) => !UNDONE.includes(c.state)).length;
+  const shown = showDone ? here : here.filter((c) => UNDONE.includes(c.state));
+  const pageCount = list.filter((c) => UNDONE.includes(c.state) && atPage(c)).length;
+  const when = (iso: string) => formatInstant(iso, locale);
+
+  return (
+    <>
+      {active && ready && (
+        <div className="okf-comment-bar">
+          <div className="okf-comment-bar__inner">
+            <p>{C.bar}</p>
+            <div className="okf-row-actions">
+              <button
+                type="button"
+                onClick={() => open(WHOLE_PAGE, null)}
+                className="okf-button"
+              >
+                {C.page}
+                {pageCount > 0 && ` (${pageCount})`}
+              </button>
+              <button
+                type="button"
+                onClick={() => setCommentMode(false)}
+                className="okf-button"
+              >
+                {C.end}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <dialog
+        ref={dialog}
+        className="okf-style-dialog okf-comment-dialog"
+        aria-labelledby="okf-comment-dialog-title"
+        onClose={() => place && close()}
+        onClick={(e) => {
+          // A click on the dimmed backdrop hits the element itself.
+          if (e.target === dialog.current) close();
+        }}
+      >
+        {place && (
+          <div className="okf-style-dialog__frame">
+            <div className="okf-style-dialog__head">
+              <h2 id="okf-comment-dialog-title" className="okf-style-dialog__title">
+                {C.dialog}
+              </h2>
+              <button type="button" onClick={close} className="okf-link">
+                {C.close}
+              </button>
+            </div>
+            <div className="okf-style-dialog__body okf-comment-dialog__body">
+              <div>
+                <p className="okf-field__label">{C.place}</p>
+                <p className="okf-comment-dialog__excerpt">
+                  {place.kind === "image" && `${C.image}: `}
+                  {place.excerpt || C.wholePage}
+                </p>
+              </div>
+
+              {done > 0 && (
+                <label className="okf-comment-dialog__check">
+                  <input
+                    type="checkbox"
+                    checked={showDone}
+                    onChange={(e) => setShowDone(e.target.checked)}
+                  />
+                  {C.showDone} ({done})
+                </label>
+              )}
+
+              {shown.length === 0 ? (
+                <p className="okf-muted">{C.none}</p>
+              ) : (
+                <section aria-labelledby="okf-comment-dialog-existing">
+                  <h3 id="okf-comment-dialog-existing" className="okf-field__label">
+                    {C.existing}
+                  </h3>
+                  <ul className="okf-comments__list">
+                    {shown.map((c) => (
+                      <li key={c.id} className="okf-comment" data-comment={c.id}>
+                        {place.element === "" && c.element !== "" && (
+                          <p className="okf-comment__gone">
+                            {C.gone}: {c.excerpt || "–"}
+                          </p>
+                        )}
+                        <p className="okf-comment__meta">
+                          <strong className="okf-comment__author">{C.states[c.state]}</strong>
+                          {" · "}
+                          {c.name} · {when(c.created)}
+                        </p>
+                        <p className="okf-comment__body">{c.text}</p>
+                        {c.history.map((h, i) => (
+                          <p key={i} className="okf-comment__reply">
+                            <span className="okf-muted">
+                              {h.name} · {when(h.at)}:{" "}
+                            </span>
+                            {h.text}
+                          </p>
+                        ))}
+                        {replyTo === c.id ? (
+                          <form
+                            onSubmit={(e) => {
+                              e.preventDefault();
+                              void change(c.id, { text: reply });
+                            }}
+                            className="okf-form okf-comment__form"
+                          >
+                            <label className="okf-field">
+                              <span className="okf-field__label">{C.replyLabel}</span>
+                              <textarea
+                                required
+                                rows={3}
+                                maxLength={COMMENT_LIMITS.text}
+                                value={reply}
+                                onChange={(e) => setReply(e.target.value)}
+                                className="okf-input"
+                              />
+                            </label>
+                            <div className="okf-row-actions">
+                              <button
+                                type="button"
+                                onClick={() => setReplyTo(null)}
+                                className="okf-button"
+                              >
+                                {C.cancel}
+                              </button>
+                              <button
+                                type="submit"
+                                disabled={busy}
+                                className="okf-button okf-button--primary"
+                              >
+                                {C.sendReply}
+                              </button>
+                            </div>
+                          </form>
+                        ) : (
+                          <div className="okf-row-actions">
+                            {rights.canWrite && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setReply("");
+                                  setReplyTo(c.id);
+                                }}
+                                className="okf-button"
+                              >
+                                {C.reply}
+                              </button>
+                            )}
+                            {rights.canArchive && (
+                              <button
+                                type="button"
+                                disabled={busy}
+                                onClick={() =>
+                                  void change(c.id, {
+                                    state: c.state === "archived" ? "open" : "archived",
+                                  })
+                                }
+                                className="okf-button"
+                              >
+                                {c.state === "archived" ? C.reopen : C.archive}
+                              </button>
+                            )}
+                          </div>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
+              {rights.canWrite && (
+                <form onSubmit={save} className="okf-form okf-comment__form">
+                  <label className="okf-field">
+                    <span className="okf-field__label">{C.new}</span>
+                    <textarea
+                      required
+                      rows={4}
+                      maxLength={COMMENT_LIMITS.text}
+                      value={text}
+                      onChange={(e) => setText(e.target.value)}
+                      className="okf-input"
+                    />
+                  </label>
+                  {message && (
+                    <p
+                      role={message.ok ? "status" : "alert"}
+                      className="okf-notice"
+                      data-kind={message.ok ? "done" : "error"}
+                    >
+                      {message.text}
+                    </p>
+                  )}
+                  <div className="okf-row-actions">
+                    <button type="button" onClick={close} className="okf-button">
+                      {C.close}
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={busy}
+                      className="okf-button okf-button--primary"
+                    >
+                      {C.save}
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
+          </div>
+        )}
+      </dialog>
+    </>
+  );
+}

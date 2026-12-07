@@ -272,6 +272,16 @@ Update after every step.
   the service `backup` with `docker/backup-loop.mjs`, the workflow
   "Sync", `/types` with `typeCounts()` and `TypeCloud`.
 
+## 2026-12-08: the comment mode
+
+- **The comment mode** (decision 29, determinations DU to DY): the speech
+  bubble of `HeaderMenu`, `comment-mode` and `comment-mode-state` in
+  `@okfmono/okf-react`, `model` and the new storage with replies and the
+  states open and archived in `@okfmono/okf-comments`, `comments-route`
+  and `PageCommentMode` in `@okfmono/okf-next`, `/api/comments` in the
+  bundle viewer. `CommentsPanel`, `PageComments` and the comment actions
+  are gone.
+
 ## Open
 
 - The bundle viewer is tested with small bundles
@@ -287,7 +297,8 @@ Update after every step.
   transport HTTP+SSE of MCP is not served; MCP is tested with the clients of the SDK, not with Claude
   Code or another agent; agents see every bundle of the index.
 - A page that lists all comments; a view of the ratings of all accounts;
-  removing a rating whose page left the index.
+  removing a rating whose page left the index; the comment mode on a
+  phone in the browser tests; comments in the MCP tools.
 - Style variants: the editor is tested in the browser only on a desktop;
   a dark variant and the colours of warnings are not there.
 - Sources: fetching from GitHub and Gitea over the network and with a
