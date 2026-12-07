@@ -103,10 +103,13 @@ On 2026-12-06:
 20. **Determinations BS to CC confirmed** (2026-12-07): the search field
     with suggestions and `/api/search`, and the style variants, as they
     stand below under "Determined by Claude, confirmed".
-21. **One application** (2026-12-07): the bundle library is the only
+21. **One application** (2026-12-07): the bundle viewer is the only
     application. With `OKF_BUNDLE` it is seeded with one bundle, and a
     library of one bundle without folders opens that bundle from the
     start page.
+22. **The application is called bundle viewer** (2026-12-07):
+    `apps/bundle-viewer`, package `@okfmono/bundle-viewer`. Determination
+    DK.
 
 ## Determined by Claude, confirmed
 
@@ -202,7 +205,7 @@ Y to AB were withdrawn by decision 21.
 
 - **AC. The language** is the cookie `okf-locale` (a year), else
   `Accept-Language`, else English. The German of the application stands
-  in `apps/bundle-library/src/i18n/de.ts`, which joins `labels-de.ts` as a
+  in `apps/bundle-viewer/src/i18n/de.ts`, which joins `labels-de.ts` as a
   place for German.
 - **AD. No path of the server is shown:** `/about` names the basename of
   a directory or zip file and takes the path out of errors and findings.
@@ -216,7 +219,7 @@ Y to AB were withdrawn by decision 21.
   inline code in `.okf-content`; `load.ts` of `@okfmono/okf-sources`
   marks its run-time paths with `turbopackIgnore`.
 
-- **AG. `apps/bundle-library`, package `@okfmono/bundle-library`,** Next.js
+- **AG. `apps/bundle-viewer`, package `@okfmono/bundle-viewer`,** Next.js
   16 with the App Router, Tailwind CSS 4 and the typography plugin; port
   3382, 3383 for the browser tests. What another application could use
   lies in the packages.
@@ -271,7 +274,7 @@ Y to AB were withdrawn by decision 21.
   one or `?folder=` for a folder and its subfolders, kept on the way to
   `/tags/<tag>`; a tag on a reading page of the library leads to its
   pages in that bundle. A tag no page of the scope carries is 404.
-- **AS. The graph of the library** moves from `/bundles/<slug>/graph` to
+- **AS. The graph of the bundle viewer** moves from `/bundles/<slug>/graph` to
   `/graph?bundle=<slug>`, reached from the header with a choice of the
   bundle (the first by title without one); a graph still never leaves
   its bundle (decision 8). The header has "Graph" and "Tags".
@@ -387,7 +390,7 @@ AT to BG were withdrawn by decision 17.
   in `@okfmono/okf-mcp` (`agents`), as a function with the name of the
   application and of the server instead of a page of a documentation.
 - **CE. The variable of the key** an agent is asked to set is named after
-  the server: `OKF_BUNDLE_LIBRARY_KEY`.
+  the server: `OKF_BUNDLE_VIEWER_KEY`.
 - **CF. The application keeps the list of its routes** in
   `src/lib/contract.ts`; a test compares it with its route files. The
   routes of the accounts library stand as `/api/auth/{all}`, GET and
@@ -424,7 +427,7 @@ AT to BG were withdrawn by decision 17.
 - **CM. A new permission `sources`**, for the admin, guards the page and
   its actions; the menu of the account shows the page through a new
   property `adminLinks`.
-- **CN. `POST /sync`** is ported into the library, through
+- **CN. `POST /sync`** is ported into the bundle viewer, through
   `syncRoute()` of `@okfmono/okf-next`, with the instance token
   `OKF_SYNC_TOKEN`; a session needs the permission `status` (the earlier
   application had a permission `sync` of its own) and the own address. It
@@ -465,9 +468,9 @@ AT to BG were withdrawn by decision 17.
   default, with a slider from one to five that keeps `min` in the
   address; there is no view of the ratings of all accounts.
 
-- **CY. The image holds the bundle library**, built from
+- **CY. The image holds the bundle viewer**, built from
   `docker/Dockerfile`; Compose, backup and workflow are written for it.
-- **CZ. The library builds with `output: "standalone"`** and the root
+- **CZ. The bundle viewer builds with `output: "standalone"`** and the root
   of the workspace as `outputFileTracingRoot`; `next start` keeps working
   with a warning, as in the earlier application.
 - **DA. The container listens on port 3000** and keeps its data in
@@ -481,10 +484,10 @@ AT to BG were withdrawn by decision 17.
   optional, through `env_file`, so that a new source needs no change of
   the Compose file.
 - **DD. `docker/compose.traefik.yml` brings a Traefik** for a VPS that has
-  none, with the names the library expects by default; the earlier
+  none, with the names the bundle viewer expects by default; the earlier
   application assumed one was there.
 - **DE. The workflow "Image" publishes to the registry of the owner** of
-  the repository as `okf-bundle-library`, named from
+  the repository as `okf-bundle-viewer`, named from
   `github.repository_owner`, and runs the backup against the started
   image before it publishes.
 - **DF. `INSTALL.md` lies at the root**, beside `README.md`, in English
@@ -499,10 +502,18 @@ AT to BG were withdrawn by decision 17.
 - **DI. The start page opens the bundle only with exactly one bundle and
   no folder**; with a folder the admin has chosen an order, which the
   start page then shows.
-- **DJ. The browser tests of the library cover reading in detail**
+- **DJ. The browser tests of the bundle viewer cover reading in detail**
   (`e2e/library.spec.ts`): the root page of a bundle,
   breadcrumb and "Linked from", a deprecated page, the local graph
   widened and in full screen, the search by type, and the language of a
   new visitor.
 
-The next determination gets the letter DK.
+- **DK. The rename reaches every name of the application** (decision 22):
+  the directory, the package, the image `okf-bundle-viewer`, the MCP
+  server `okf-bundle-viewer` with the key variable `OKF_BUNDLE_VIEWER_KEY`,
+  the name `OKF Bundle Viewer` of the passkeys, and every text that named
+  the application. What names the library it shows stays: `library.json`,
+  `OKF_LIBRARY`, the texts of the interface, and the container, the
+  Compose project and the data directory `okf-library`.
+
+The next determination gets the letter DL.

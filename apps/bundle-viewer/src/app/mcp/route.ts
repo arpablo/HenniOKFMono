@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
  * account with the role agent in `Authorization: Bearer`.
  */
 export const { GET, POST, DELETE } = mcpRoute({
-  name: "okf-bundle-library",
+  name: "okf-bundle-viewer",
   version: "0.1.0",
   prepare: async () => {
     await ensureInstance();

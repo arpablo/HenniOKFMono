@@ -1,14 +1,14 @@
 ---
 type: Application
-title: Bundle library
-description: The web application @okfmono/bundle-library, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
+title: Bundle viewer
+description: The web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T23:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T23:45:00Z" }
 ---
 
 # What it is for
 
-`apps/bundle-library` (`@okfmono/bundle-library`) is a Next.js application
+`apps/bundle-viewer` (`@okfmono/bundle-viewer`) is a Next.js application
 that shows the OKF bundles of its sources, one or many. Which bundles it shows is configured
 in its library, `library.json` in the data directory, seeded from a
 library file on the first start: a list of sources (directories, zip files, Git
@@ -49,7 +49,7 @@ into the library file, and the page about the library says only whether it
 is set.
 
 ```bash
-OKF_LIBRARY=<path-to-library.json> npm run dev --workspace=apps/bundle-library
+OKF_LIBRARY=<path-to-library.json> npm run dev --workspace=apps/bundle-viewer
 # http://localhost:3382
 ```
 
@@ -282,13 +282,13 @@ an empty `library.json` (`/app/seed/library.json`) or the example bundles
 (`/app/examples/library.json`). `docker/compose.vps.yml` runs it behind
 Traefik, `docker/backup.sh` backs up `library.json`, `users/`, `styles/`
 and `folder-images/`, and the workflow "Image" publishes it as
-`ghcr.io/<owner>/okf-bundle-library`. `INSTALL.md` at the root describes
+`ghcr.io/<owner>/okf-bundle-viewer`. `INSTALL.md` at the root describes
 the installation on a VPS step by step.
 
 # Layout
 
 ```
-apps/bundle-library/
+apps/bundle-viewer/
   package.json, next.config.ts, postcss.config.mjs, tsconfig.json
   playwright.config.ts
   public/illustrations/     folder.webp and bundle.webp

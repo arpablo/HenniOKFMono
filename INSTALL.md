@@ -1,6 +1,6 @@
-# Installing the bundle library on a VPS
+# Installing the bundle viewer on a VPS
 
-This guide puts the bundle library (`apps/bundle-library`) on a virtual
+This guide puts the bundle viewer (`apps/bundle-viewer`) on a virtual
 server with Docker, such as a VPS of Hostinger, behind Traefik with a
 certificate of Let's Encrypt. At the end the library answers at
 `https://<subdomain>.<domain>`, you are its admin, and a daily backup runs.
@@ -177,7 +177,7 @@ There are two ways. Way A is the usual one.
 
 The workflow "Image" builds the image after every green run of "Check" on
 `main`, starts it once in GitHub Actions, and then publishes it as
-`ghcr.io/<github-user>/okf-bundle-library` with the tags `latest`, the short
+`ghcr.io/<github-user>/okf-bundle-viewer` with the tags `latest`, the short
 commit and the date. To build it the first time without a new commit: on
 GitHub, "Actions", "Image", "Run workflow".
 
@@ -193,7 +193,7 @@ Paste the token at "Password". Docker keeps it in
 `/root/.docker/config.json` for every later pull. In step 7:
 
 ```text
-OKF_IMAGE=ghcr.io/<github-user>/okf-bundle-library:latest
+OKF_IMAGE=ghcr.io/<github-user>/okf-bundle-viewer:latest
 ```
 
 If the package is made public on GitHub (package settings, "Change
@@ -203,13 +203,13 @@ visibility"), the login falls away.
 
 ```bash
 cd /opt/okf-library
-docker/build.sh -t okf-bundle-library
+docker/build.sh -t okf-bundle-viewer
 ```
 
 This takes some minutes and needs at least 4 GB of memory. In step 7:
 
 ```text
-OKF_IMAGE=okf-bundle-library
+OKF_IMAGE=okf-bundle-viewer
 OKF_PULL_POLICY=never
 ```
 
@@ -345,14 +345,14 @@ docker compose -f /opt/okf-library/docker/compose.vps.yml up -d
 ```
 
 pulls the new `latest` and replaces the container; the data stays. Way B:
-first `git -C /opt/okf-library pull` and `docker/build.sh -t okf-bundle-library`,
+first `git -C /opt/okf-library pull` and `docker/build.sh -t okf-bundle-viewer`,
 then the same command.
 
 To go back to an earlier state, name its tag, the short commit or the date,
 in `docker/.env`:
 
 ```text
-OKF_IMAGE=ghcr.io/<github-user>/okf-bundle-library:<commit>
+OKF_IMAGE=ghcr.io/<github-user>/okf-bundle-viewer:<commit>
 ```
 
 and run `up -d` again. Remove old images now and then with

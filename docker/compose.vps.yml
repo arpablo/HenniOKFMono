@@ -1,4 +1,4 @@
-# The bundle library on a VPS with Docker and Traefik, such as a Hostinger
+# The bundle viewer on a VPS with Docker and Traefik, such as a Hostinger
 # VPS with the Docker template and Traefik from its Docker Manager, or with
 # docker/compose.traefik.yml. Traefik takes the requests on port 443, fetches
 # the certificate and passes them to the container; port 3000 stays in the

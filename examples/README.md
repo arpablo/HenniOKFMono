@@ -16,17 +16,17 @@ Where they come from and what was changed is in
 [THIRD-PARTY.md](THIRD-PARTY.md). In every bundle the extension keys of
 the front matter (`x-…`) are removed; nothing else is changed.
 
-To see all of them in the bundle library:
+To see all of them in the bundle viewer:
 
 ```bash
-OKF_LIBRARY=../../examples/library.json npm run dev --workspace=apps/bundle-library
+OKF_LIBRARY=../../examples/library.json npm run dev --workspace=apps/bundle-viewer
 ```
 
 `library.json` names this folder as one source with one bundle per
 subfolder and sorts the bundles into two folders. One of them alone:
 
 ```bash
-OKF_BUNDLE=../../examples/fina-s1 npm run dev --workspace=apps/bundle-library
+OKF_BUNDLE=../../examples/fina-s1 npm run dev --workspace=apps/bundle-viewer
 ```
 
 A relative path counts from the working directory of the server, which

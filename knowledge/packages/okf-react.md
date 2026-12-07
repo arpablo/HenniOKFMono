@@ -161,4 +161,4 @@ the user management with API keys only for an agent, the comments as text with w
 `labels`. `tests/styles.test.ts` compiles the
 style sheet. The drawing, the full screen, a click on a node and the image
 viewer need a browser; the browser tests of the
-[Bundle library](../apps/bundle-library.md) cover them.
+[Bundle viewer](../apps/bundle-viewer.md) cover them.

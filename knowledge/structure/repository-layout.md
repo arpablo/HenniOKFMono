@@ -3,7 +3,7 @@ type: Reference
 title: Repository layout
 description: Every directory and every file of the root of the repository with its task, and the layout inside a package.
 tags: [structure, files, layout]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T23:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-07T23:45:00Z" }
 ---
 
 # The root
@@ -12,7 +12,7 @@ generated: { by: claude-code/2.1.337, at: "2026-12-07T23:30:00Z" }
 AGENTS.md              rules and state of knowledge for people and agents
 CLAUDE.md              loads AGENTS.md for Claude Code
 README.md              the short introduction for visitors
-INSTALL.md             installing the bundle library on a VPS with Docker and Traefik
+INSTALL.md             installing the bundle viewer on a VPS with Docker and Traefik
 LICENSE, NOTICE        Apache 2.0 and the attribution notice
 package.json           the workspace: scripts and development dependencies
 package-lock.json      the lock file; install with npm ci
@@ -23,7 +23,7 @@ eslint.config.mjs      lint rules
 .editorconfig, .nvmrc  editor settings, Node 22
 .gitignore
 packages/              the reusable packages
-apps/                  the application built from the packages: bundle-library
+apps/                  the application built from the packages: bundle-viewer
 examples/              example bundles: four of the OKF project and fina-s1, with
                        their licences, THIRD-PARTY.md and library.json
 tests/                 tests across packages, and the test of knowledge/

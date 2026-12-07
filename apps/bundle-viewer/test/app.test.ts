@@ -55,7 +55,7 @@ afterAll(() => cleanUp());
 
 describe("the configuration", () => {
   it("needs the path of the library file while the data directory holds no library", () => {
-    const data = tempDir("bundle-library-config");
+    const data = tempDir("bundle-viewer-config");
     expect(() => readConfig({ OKF_DATA: data })).toThrow(NotConfigured);
     expect(() => readConfig({ OKF_LIBRARY: " ", OKF_DATA: data })).toThrow(NotConfigured);
     fs.writeFileSync(path.join(data, "library.json"), "{}");
@@ -66,7 +66,7 @@ describe("the configuration", () => {
   });
 
   it("takes one bundle in place of a library file", () => {
-    const data = tempDir("bundle-library-one");
+    const data = tempDir("bundle-viewer-one");
     expect(readConfig({ OKF_BUNDLE: "handbook.zip", OKF_DATA: data })).toMatchObject({
       seed: null,
       bundle: path.resolve("handbook.zip"),
@@ -228,7 +228,7 @@ async function zipOf(file: string, entries: Record<string, string>): Promise<voi
 
 /** A library with a directory of bundles, a zip file and folders, in a temporary directory. */
 async function library(): Promise<string> {
-  const dir = tempDir("bundle-library");
+  const dir = tempDir("bundle-viewer");
   fs.cpSync(path.join(FIXTURES, "okf-acme-retail"), path.join(dir, "bundles", "acme"), {
     recursive: true,
   });
@@ -322,8 +322,8 @@ describe("the library", () => {
   });
 
   it("without a library file is empty and says why", async () => {
-    process.env.OKF_LIBRARY = path.join(tempDir("bundle-library-none"), "missing.json");
-    process.env.OKF_DATA = tempDir("bundle-library-data");
+    process.env.OKF_LIBRARY = path.join(tempDir("bundle-viewer-none"), "missing.json");
+    process.env.OKF_DATA = tempDir("bundle-viewer-data");
     const state = await currentLibrary();
     expect(state.bundles).toEqual([]);
     expect(state.errors[0]).toMatch(/cannot be read/);
@@ -373,7 +373,7 @@ describe("the library in the data directory", () => {
   it("opens no bundle at once with several bundles or with folders", async () => {
     await library();
     expect(onlyBundle(await loadLibrary())).toBeNull();
-    const dir = tempDir("bundle-library-folder");
+    const dir = tempDir("bundle-viewer-folder");
     writeFiles(dir, {
       "one/index.md": '---\nokf_version: "0.3"\ntitle: One\n---\n\nText.\n',
       "library.json": JSON.stringify({
@@ -552,7 +552,7 @@ describe("the folders in the data directory", () => {
 describe("the examples", () => {
   it("are one library of five bundles in two folders", async () => {
     process.env.OKF_LIBRARY = path.join(__dirname, "../../../examples/library.json");
-    process.env.OKF_DATA = tempDir("bundle-library-examples");
+    process.env.OKF_DATA = tempDir("bundle-viewer-examples");
     const state = await currentLibrary();
     expect(state.errors).toEqual([]);
     expect(state.bundles.map((b) => b.slug).sort()).toEqual([

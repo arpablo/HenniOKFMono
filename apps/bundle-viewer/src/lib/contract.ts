@@ -11,7 +11,7 @@ import { StyleInput } from "@okfmono/okf-styles/style";
 import { z } from "zod";
 
 /**
- * The descriptions of the bundle library for agents: every route with its
+ * The descriptions of the bundle viewer for agents: every route with its
  * inputs, and the texts of `/llms.txt` and `/agents.md`. A test compares the
  * list with the route files under `src/app/`.
  */
@@ -94,7 +94,7 @@ export const ROUTES: readonly RouteDefinition[] = [
 ];
 
 export const contract = contractRoutes({
-  name: "OKF bundle library",
+  name: "OKF bundle viewer",
   version: "0.1.0",
   summary:
     "A library of bundles in the Open Knowledge Format (OKF, https://okf.md), sorted into folders: Markdown pages with YAML front matter, shown as HTML with provenance, trust tiers and lifecycle.",
@@ -113,6 +113,6 @@ bearer token, even for reading; this file, \`/agents.md\` and
     { label: "Search page", href: `${base}/search`, note: "the same search as HTML" },
     { label: "About the library", href: `${base}/about`, note: "sources and findings" },
   ],
-  serverName: "okf-bundle-library",
+  serverName: "okf-bundle-viewer",
   routes: ROUTES,
 });

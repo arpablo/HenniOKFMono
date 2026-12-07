@@ -77,7 +77,7 @@ type Memory = {
   force: boolean;
 };
 
-const SLOT = Symbol.for("okfmono.bundle-library.state");
+const SLOT = Symbol.for("okfmono.bundle-viewer.state");
 const slot = globalThis as unknown as Record<symbol, Memory | undefined>;
 
 function paths(config: Config) {

@@ -1,5 +1,5 @@
 {
-  "name": "@okfmono/bundle-library",
+  "name": "@okfmono/bundle-viewer",
   "version": "0.1.0",
   "private": true,
   "description": "A web application that shows several OKF bundles from configured sources, in folders",

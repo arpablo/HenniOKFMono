@@ -51,7 +51,7 @@ resolves from the bundle root") refers to
 | `packages/okf-next/test/sync-route.test.ts` | `POST /sync`: the instance token, the session of the admin from the own address, a token in the address, a failed reading |
 | `apps/*/test/contract.test.ts` | the list of routes of each application against its route files (`test-support/routes.ts`), `/llms.txt`, `/agents.md` and `/openapi.json` with the address of the request |
 | `packages/okf-react/test/labels.test.ts` | the labels in both languages: keys, placeholders, every finding code |
-| `apps/bundle-library/test/app.test.ts` | the [Bundle library](../apps/bundle-library.md): configuration, the library file, folders and their tree, addresses, the type of an image, reading several sources, a new index only when a source changed, a missing library file, the copy in the data directory with its seed, the one bundle of `OKF_BUNDLE` as a directory or a zip file that the start page opens, the sources and the folders the admin changes, a cover image uploaded and deleted, the library file of `examples/` |
+| `apps/bundle-viewer/test/app.test.ts` | the [Bundle viewer](../apps/bundle-viewer.md): configuration, the library file, folders and their tree, addresses, the type of an image, reading several sources, a new index only when a source changed, a missing library file, the copy in the data directory with its seed, the one bundle of `OKF_BUNDLE` as a directory or a zip file that the start page opens, the sources and the folders the admin changes, a cover image uploaded and deleted, the library file of `examples/` |
 | `tests/pipeline.test.tsx` | the way of [Using the packages](../guide/using-the-packages.md) |
 | `tests/examples.test.ts` | the bundles of `examples/`: exactly the five, each read without an error, conformant, OKF 0.3, and no key `x-` left in any front matter |
 | `tests/sources.test.ts` | from a list of sources to a searched index |
@@ -60,8 +60,8 @@ resolves from the bundle root") refers to
 
 # Browser tests
 
-`apps/bundle-library/e2e/` holds the Playwright specs of the
-[Bundle library](../apps/bundle-library.md) and the library they read
+`apps/bundle-viewer/e2e/` holds the Playwright specs of the
+[Bundle viewer](../apps/bundle-viewer.md) and the library they read
 (`e2e/library/library.json`). `npm run test:e2e` builds the application,
 starts it (port 3383) with a fresh `.data-e2e`, and runs
 Chromium on a desktop and a phone, with axe (WCAG 2.1 AA) on every page.

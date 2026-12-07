@@ -13,7 +13,7 @@ Status 2026-12-07: **one application with accounts, comments, MCP and style vari
 Tailwind CSS 4), `@okfmono/okf-styles` (the style variants and fonts), and `@okfmono/okf-accounts`, `@okfmono/okf-comments`,
 `@okfmono/okf-mcp` and `@okfmono/okf-next` (the roles user, admin and
 agent, comments, the MCP endpoint, and their pages in Next.js) carry
-`apps/bundle-library`, a Next.js web application that shows the bundles
+`apps/bundle-viewer`, a Next.js web application that shows the bundles
 from the sources of its library in the data directory, seeded from a
 library file (`OKF_LIBRARY`) or from one bundle (`OKF_BUNDLE`, which it
 opens at once) and changed by the admin, sorted into folders. It has a tag
@@ -49,13 +49,13 @@ compiles them along with its own code.
 | `packages/okf-comments/` | the comments on the pages of a bundle |
 | `packages/okf-mcp/` | the MCP server over the index, with skills, for agents with an API key |
 | `packages/okf-next/` | accounts, comments, style variants and MCP in Next.js: the environment, server actions, the pages as server components, the routes of the accounts, of the style variants and of MCP |
-| `apps/bundle-library/` | the web application that shows the bundles from the sources and folders of its library in the data directory, seeded from a library file (`OKF_LIBRARY`) or one bundle (`OKF_BUNDLE`), with the photos of folder and bundle in `public/illustrations/`, Vitest in `test/` and Playwright in `e2e/` |
+| `apps/bundle-viewer/` | the web application that shows the bundles from the sources and folders of its library in the data directory, seeded from a library file (`OKF_LIBRARY`) or one bundle (`OKF_BUNDLE`), with the photos of folder and bundle in `public/illustrations/`, Vitest in `test/` and Playwright in `e2e/` |
 | `examples/` | five example bundles (four of the OKF project, `fina-s1`) without keys `x-`, their licences and origins, and `library.json` for the library |
 | `tests/` | tests across packages, the test of `examples/` and of `knowledge/` |
 | `test-support/` | helpers shared by the tests |
 | `knowledge/` | the OKF bundle that explains the repository, entry `knowledge/index.md` |
 | `context/` | status, decisions, learnings, inventory |
-| `docker/` | the image of the library, Compose for a VPS and for Traefik, the backup; `INSTALL.md` at the root describes the installation |
+| `docker/` | the image of the bundle viewer, Compose for a VPS and for Traefik, the backup; `INSTALL.md` at the root describes the installation |
 | `.github/workflows/` | the check on every push and pull request, and the image after a green check of `main` |
 
 Working files of agents belong in a scratch directory outside the
@@ -151,9 +151,9 @@ npm run test        # Vitest only
 npm run typecheck   # TypeScript only
 npm run format      # Prettier writes all files
 npx vitest run packages/okf   # the tests of one package
-npm run test:e2e    # the browser tests of the library (Playwright)
-OKF_LIBRARY=<file> npm run dev --workspace=apps/bundle-library # port 3382
-OKF_BUNDLE=<path> npm run dev --workspace=apps/bundle-library  # one bundle
+npm run test:e2e    # the browser tests of the bundle viewer (Playwright)
+OKF_LIBRARY=<file> npm run dev --workspace=apps/bundle-viewer # port 3382
+OKF_BUNDLE=<path> npm run dev --workspace=apps/bundle-viewer  # one bundle
 ```
 
 ## Pitfalls in nearly every change
@@ -195,7 +195,7 @@ The full list is in `context/memory.md`.
 
 ## Open points
 
-- The library is tested with small bundles only, in Chromium only, and
+- The bundle viewer is tested with small bundles only, in Chromium only, and
   not with a Git source in the browser. The image of
   `docker/` has not yet run on a real VPS (`INSTALL.md`).
 - The packages are private and unpublished; whether and how to publish

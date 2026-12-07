@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 #
-# Builds the image of the bundle library and gives it its version: the
+# Builds the image of the bundle viewer and gives it its version: the
 # commit and the build time, which /status shows. Call from any directory;
 # every argument goes on to `docker buildx build`:
 #
-#   docker/build.sh -t okf-bundle-library
+#   docker/build.sh -t okf-bundle-viewer
 #
 # With uncommitted changes the commit carries the suffix "+dirty". The
 # script checks nothing: run `npm run check` and `npm run test:e2e` first.

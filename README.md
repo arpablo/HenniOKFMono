@@ -15,7 +15,7 @@ the [Open Knowledge Format](https://okf.md) (OKF).
 | `@okfmono/okf-mcp` | an MCP server over the index for agents with an API key: the protocol 2026-07-28 with skills, and the revisions of 2025 without a session |
 | `@okfmono/okf-next` | accounts, comments, style variants and the MCP endpoint in Next.js: the environment, server actions, pages, the routes of the accounts, of the style variants and of MCP |
 
-The application `apps/bundle-library` is built from them: it shows the
+The application `apps/bundle-viewer` is built from them: it shows the
 bundles of its sources, sorted into folders, or with `OKF_BUNDLE` exactly
 one bundle, which its start page then opens. It has a tag cloud and the
 graph view, sign-in with the roles user, admin and agent, comments on
@@ -27,15 +27,15 @@ and a library file for them:
 ```bash
 npm ci
 npm run check
-OKF_LIBRARY=<path-to-library.json> npm run dev --workspace=apps/bundle-library
-# http://localhost:3382; see knowledge/apps/bundle-library.md
-OKF_LIBRARY=../../examples/library.json npm run dev --workspace=apps/bundle-library
-OKF_BUNDLE=<path-to-bundle> npm run dev --workspace=apps/bundle-library
+OKF_LIBRARY=<path-to-library.json> npm run dev --workspace=apps/bundle-viewer
+# http://localhost:3382; see knowledge/apps/bundle-viewer.md
+OKF_LIBRARY=../../examples/library.json npm run dev --workspace=apps/bundle-viewer
+OKF_BUNDLE=<path-to-bundle> npm run dev --workspace=apps/bundle-viewer
 # one bundle, a directory or a .zip file
 npm run test:e2e   # the browser tests
 ```
 
-[`INSTALL.md`](INSTALL.md) puts the bundle library on a VPS with Docker and
+[`INSTALL.md`](INSTALL.md) puts the bundle viewer on a VPS with Docker and
 Traefik, step by step.
 
 The folder [`knowledge/`](knowledge/index.md) is an OKF bundle that

@@ -40,5 +40,5 @@ packages it uses in `transpilePackages`, because they ship TypeScript
 source. It calls `configureIndex()` once at start, for example in
 `instrumentation.ts`. Browser tests lie in `apps/<name>/e2e/` with a
 `playwright.config.ts` in the folder of the application; see the
-[Bundle library](../apps/bundle-library.md). Images of the application lie
+[Bundle viewer](../apps/bundle-viewer.md). Images of the application lie
 in `apps/<name>/public/`, served by Next.js at the root.

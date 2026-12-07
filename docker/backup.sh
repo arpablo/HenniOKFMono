@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Backs up the data directory of the bundle library: what is not derived,
+# Backs up the data directory of the bundle viewer: what is not derived,
 # as an archive with a date. The database of the accounts is copied with the
 # backup function of SQLite inside the running container, without stopping
 # it; a plain copy of a running database can be unusable. The index and the

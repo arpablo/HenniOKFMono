@@ -147,7 +147,7 @@ State: 2026-12-06.
 | `time.tsx` | an instant in UTC | `formatInstant`, `Instant` |
 | `trust.tsx` | badges, banners, notices, sources and provenance panels | `PROVENANCE_ID`, `SOURCES_ID`, `ActorView`, `Badges`, `DeprecatedBanner`, `StaleNotice`, `SourceCredibility`, `SourcesPanel`, `ProvenancePanel` |
 
-## `apps/bundle-library`
+## `apps/bundle-viewer`
 
 | File | What |
 | --- | --- |
@@ -182,7 +182,7 @@ State: 2026-12-06.
 | `okf-acme-retail/`, `okf-ga4/`, `okf-stackoverflow/`, `okf-crypto-bitcoin/` | the example bundles of the OKF project, Apache 2.0, keys `x-` removed |
 | `fina-s1/` | the bundle of a coffee machine, CC BY 4.0, keys `x-` removed |
 | `LICENSE-APACHE-2.0`, `THIRD-PARTY.md`, `README.md` | licence, origins and changes, how to show them |
-| `library.json` | a library file for `apps/bundle-library` with two folders |
+| `library.json` | a library file for `apps/bundle-viewer` with two folders |
 
 ## Tests
 
@@ -205,7 +205,7 @@ State: 2026-12-06.
 | `packages/okf-next/test/contract.test.ts` | the own address, llms.txt, OpenAPI, the instructions for agents |
 | `packages/okf-next/test/version.test.ts` | the commit and the time of the build |
 | `packages/okf-next/test/sync-route.test.ts` | `POST /sync` |
-| `apps/bundle-library/test/contract.test.ts` | the list of routes against the route files, the three descriptions |
+| `apps/bundle-viewer/test/contract.test.ts` | the list of routes against the route files, the three descriptions |
 | `packages/okf-react/test/tags.test.tsx` | the tag cloud and the pages of a tag |
 | `packages/okf-react/test/reading.test.tsx` | the components |
 | `packages/okf/test/findings.test.ts` | codes, severities, conformance |
@@ -216,7 +216,7 @@ State: 2026-12-06.
 | `packages/okf/test/okf-syntax.test.ts` | front matter, timestamps, actors |
 | `packages/okf-sources/test/source.test.ts` | the list of sources |
 | `packages/okf-sources/test/load.test.ts` | directory, zip and Git sources |
-| `apps/bundle-library/test/app.test.ts` | the bundle library: configuration, library file, folders, addresses, reading and rebuilding, the library file of `examples/` |
+| `apps/bundle-viewer/test/app.test.ts` | the bundle viewer: configuration, library file, folders, addresses, reading and rebuilding, the library file of `examples/` |
 | `tests/examples.test.ts` | the bundles of `examples/`, without keys `x-` |
 | `tests/sources.test.ts` | from a list of sources to the index |
 | `tests/styles.test.ts` | the style sheet compiled with the Tailwind CLI, also with fonts and variants |
@@ -229,9 +229,9 @@ State: 2026-12-06.
 
 | File | What |
 | --- | --- |
-| `Dockerfile`, `Dockerfile.dockerignore` | the image of the bundle library from the standalone output |
+| `Dockerfile`, `Dockerfile.dockerignore` | the image of the bundle viewer from the standalone output |
 | `build.sh` | builds the image with `COMMIT` and `BUILT_AT` |
-| `compose.vps.yml` | the library behind Traefik on a VPS |
+| `compose.vps.yml` | the bundle viewer behind Traefik on a VPS |
 | `compose.traefik.yml` | Traefik for a VPS without one |
 | `vps.env.example`, `sources.env.example` | the templates of `docker/.env` and `docker/sources.env` |
 | `backup.sh` | the backup of the data directory |
