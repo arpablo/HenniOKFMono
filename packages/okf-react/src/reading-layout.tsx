@@ -292,7 +292,7 @@ export function ReadingLayout({
     if (!drawerOpen) return;
     drawerRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setDrawerOpen(false);
+      if (e.key === "Escape") setDrawerAt(null);
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);

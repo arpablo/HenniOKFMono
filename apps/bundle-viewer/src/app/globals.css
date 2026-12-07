@@ -54,6 +54,15 @@ header.okf-shell-header {
     line-height: 1;
   }
 
+  /* The mark before the name, inline, so that the line keeps the baseline of the word. */
+  .site-brand__mark {
+    display: inline-block;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-right: 0.6rem;
+    vertical-align: -0.3rem;
+  }
+
   /* The accent rule below the title of a page. */
   .accent-rule {
     width: 2rem;

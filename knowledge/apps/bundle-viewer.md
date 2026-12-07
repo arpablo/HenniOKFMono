@@ -28,7 +28,7 @@ every package of the repository.
 # The frame and the reading view
 
 The frame is 75rem wide with a margin of 1.5rem. The header stands at the
-top while the page scrolls, translucent over it: on the left the name,
+top while the page scrolls, translucent over it: on the left the mark and the name,
 on the right the search field, the links Graph, Tags and About in a muted
 colour, the account and the languages as "EN | DE". The footer names the
 application and its text in a small monospaced line.
@@ -313,6 +313,8 @@ apps/bundle-viewer/
   package.json, next.config.ts, postcss.config.mjs, tsconfig.json
   playwright.config.ts
   public/illustrations/     folder.webp and bundle.webp
+  public/icons/, favicon.ico  the mark of the application, in the header
+                            and as the icon of the page
   src/app/                  the routes, the layout, globals.css
   src/components/           tiles, the reading page, the choice of a bundle,
                             the language switch, notices

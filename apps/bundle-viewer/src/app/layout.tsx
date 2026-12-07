@@ -23,7 +23,19 @@ async function titleOf(): Promise<string> {
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = await titleOf();
-  return { title: { default: title, template: `%s — ${title}` }, robots: { index: false } };
+  return {
+    title: { default: title, template: `%s — ${title}` },
+    robots: { index: false },
+    // The mark of the application, from `public/`.
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "any" },
+        { url: "/icons/icon.svg", type: "image/svg+xml" },
+        { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      ],
+      apple: { url: "/icons/apple-touch-icon.png", sizes: "180x180" },
+    },
+  };
 }
 
 /** The muted links of the menu in the header. */
@@ -51,6 +63,14 @@ export default async function Layout({ children }: { children: ReactNode }) {
         <header className="okf-shell-header sticky top-0 z-40 border-b">
           <div className="mx-auto flex max-w-okf-page flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-5">
             <Link href="/" className="site-brand text-okf-ink">
+              {/* The mark is decoration: the word names the link. */}
+              <img
+                src="/icons/icon.svg"
+                alt=""
+                width={28}
+                height={28}
+                className="site-brand__mark"
+              />
               <span data-shell="title">{shell.title}</span>
             </Link>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3 md:gap-x-6">

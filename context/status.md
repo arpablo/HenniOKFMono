@@ -250,6 +250,8 @@ Update after every step.
   the reading page of the bundle viewer; the header, the footer and the
   language switch restyled; the token `--container-okf-page`, the reading
   width 46rem; the rules of the body of a page stand outside every layer.
+- **The mark** of the application in the header and as the icon of the
+  page, in `apps/bundle-viewer/public/icons/` and `public/favicon.ico`.
 
 ## Open
 

@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-08
+* **Update**: the mark. The [Bundle viewer](apps/bundle-viewer.md) shows its mark before the name in the header and as the icon of the page, from `public/icons/` and `public/favicon.ico`.
 * **Update**: the layout. [@okfmono/okf-react](packages/okf-react.md) gains `reading-layout` with `ReadingLayout`, the reading view with a column of contents that folds to a strip and a drawer on narrow screens, the token `--container-okf-page`, a reading width of 46rem, and the rules of the body of a page outside every layer, so that `prose` no longer overrides them. The [Bundle viewer](apps/bundle-viewer.md) reads every page in it, with a translucent header, "EN | DE" and a footer in one line.
 
 ## 2026-12-07

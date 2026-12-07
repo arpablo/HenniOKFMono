@@ -540,8 +540,8 @@ AT to BG were withdrawn by decision 17.
   column that folds and the drawer, its state under
   `okf-bundle-viewer:toc-collapsed`; the title with the accent rule; the
   reading width 46rem; the rules of `.okf-content` outside every layer.
-  Left out: the mark beside the name (the application has no icon of its
-  own), a subtitle, the status link in the footer (the admin reaches
+  The mark beside the name and as icon of the page (`public/icons/`,
+  `public/favicon.ico`), at the wish of the user. Left out: a subtitle, the status link in the footer (the admin reaches
   `/status` through the menu of the account), and the menu behind a
   button on a phone: there the header wraps into several lines. The
   buttons of the languages are named "EN" and "DE", the full name as
