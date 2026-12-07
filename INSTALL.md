@@ -502,10 +502,18 @@ clone and without a terminal:
    the environment and deploy again.
 
 An update is the button "Update" of the project: it pulls the newest
-image and starts it anew. The tokens of Git sources go into the
-environment of the project as well, such as `OKF_SOURCE_OKFMONO`; the
-container reads it (`env_file` with `.env`), and hPanel shows them in
-plain text. What still needs a terminal: the backup with
+image and starts it anew. The tokens of Git sources go into
+`sources.env` beside the Compose file of the project, which the Docker
+Manager keeps in `/docker/okf-bundle-viewer/`. The browser terminal of
+the VPS in hPanel writes it without showing the token:
+
+```bash
+read -rsp "Token: " T && printf 'OKF_SOURCE_OKFMONO=%s\n' "$T" > /docker/okf-bundle-viewer/sources.env && chmod 600 /docker/okf-bundle-viewer/sources.env && unset T && echo ok
+```
+
+Then "Update" the project. The environment of the project would serve as
+well (`env_file` with `.env`), where hPanel lets it be saved; it shows
+the tokens in plain text. What still needs a terminal: the backup with
 `docker/backup.sh` and cron.
 
 A browser may fill in a password saved for another subdomain of the same

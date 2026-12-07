@@ -605,6 +605,10 @@ AT to BG were withdrawn by decision 17.
   project there and passes nothing else to the container; this passes
   every variable of the project to the container. On the VPS the
   directory source of `library.json` was replaced by the two Git sources
-  with a short helper container, the folders kept.
+  with a short helper container, the folders kept. hPanel did not save
+  the variable in the environment of the project, so the user wrote the
+  token with the browser terminal into `sources.env` beside the Compose
+  file (`/docker/okf-bundle-viewer/`); a helper container checked read
+  access with `git ls-remote` before the switch.
 
 The next determination gets the letter DR.
