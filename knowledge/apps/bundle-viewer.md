@@ -280,7 +280,8 @@ as `outputFileTracingRoot` in `next.config.ts`): Node 22 with `git`, the
 user `node` (UID 1000), port 3000, the data directory `/data`, and as seed
 an empty `library.json` (`/app/seed/library.json`) or the example bundles
 (`/app/examples/library.json`). `docker/compose.vps.yml` runs it behind
-Traefik, `docker/backup.sh` backs up `library.json`, `users/`, `styles/`
+Traefik, after a short service `data-owner` that gives the data directory
+to UID 1000 before every start, `docker/backup.sh` backs up `library.json`, `users/`, `styles/`
 and `folder-images/`, and the workflow "Image" publishes it as
 `ghcr.io/<owner>/okf-bundle-viewer`. `INSTALL.md` at the root describes
 the installation on a VPS step by step.

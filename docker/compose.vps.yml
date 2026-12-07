@@ -12,6 +12,18 @@
 name: okf-bundle-viewer
 
 services:
+  # Gives the data directory to the user of the application (UID 1000) at
+  # every start and ends: Docker creates a missing host directory as root,
+  # and the Docker Manager of Hostinger runs no command on the VPS.
+  data-owner:
+    image: ${OKF_IMAGE:?OKF_IMAGE must be set}
+    pull_policy: ${OKF_PULL_POLICY:-always}
+    user: "0:0"
+    entrypoint: ["chown", "1000:1000", "/data"]
+    volumes:
+      - ${OKF_DATA_DIR:-/srv/okf-bundle-viewer}:/data
+    restart: "no"
+
   viewer:
     # The image from the GitHub Container Registry, or one built on the VPS
     # with docker/build.sh (then OKF_PULL_POLICY=never).
@@ -51,6 +63,9 @@ services:
       - "traefik.http.routers.okf-bundle-viewer.tls=true"
       - "traefik.http.routers.okf-bundle-viewer.tls.certresolver=${TRAEFIK_CERTRESOLVER:-letsencrypt}"
       - "traefik.http.services.okf-bundle-viewer.loadbalancer.server.port=3000"
+    depends_on:
+      data-owner:
+        condition: service_completed_successfully
     restart: unless-stopped
 
 networks:

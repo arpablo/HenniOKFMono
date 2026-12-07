@@ -233,6 +233,21 @@ when an unexpected error occurs. New entries with date.
 
 ## Docker
 
+- **Docker creates a missing host directory of a bind mount as root**
+  (2026-12-07): the viewer, running as UID 1000, then cannot write to
+  `/data`. The service `data-owner` of `docker/compose.vps.yml` gives the
+  directory to UID 1000 before every start.
+- **The Docker Manager of Hostinger runs no command on the VPS**
+  (2026-12-07): its API creates, updates and restarts a Compose project
+  from YAML and an environment, and reads its logs; whatever needs a shell
+  (a `chown`, removing a directory) runs in a short service of the
+  Compose file. Reading a project returns its environment in plain text.
+- **"Username or password is wrong" can be a password the browser filled
+  in** (2026-12-07): on the first VPS the first admin could not sign in;
+  after the accounts were removed and the admin created again with the
+  password typed by hand, signing in worked. The sign-in form shows that
+  message for every error other than 429 and a ban.
+
 - **Building the image in a cloud session** (2026-12-07): `dockerd` is
   installed but not started (`dockerd &`); Docker Hub answers 429, so pull
   `mirror.gcr.io/library/node:<tag>` and tag it as `node:<tag>`; the agent

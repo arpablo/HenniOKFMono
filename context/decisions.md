@@ -521,4 +521,11 @@ AT to BG were withdrawn by decision 17.
   `library.json`, `OKF_LIBRARY`, the library file and "No library
   configured".
 
-The next determination gets the letter DL.
+- **DL. The service `data-owner` in `docker/compose.vps.yml`** runs as
+  root before every start of the bundle viewer and gives the data
+  directory (not its content) to UID 1000; the viewer waits for it with
+  `service_completed_successfully`. So no `chown` by hand is needed, and
+  the Docker Manager of Hostinger, which runs no command on the VPS, can
+  install it. `INSTALL.md` describes that way in its last section.
+
+The next determination gets the letter DM.

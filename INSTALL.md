@@ -27,6 +27,7 @@ angle brackets, such as `<subdomain>.<domain>`, stands for your own value.
 15. [Reading the sources from outside](#reading-the-sources-from-outside)
 16. [Troubleshooting](#troubleshooting)
 17. [Showing one bundle](#showing-one-bundle)
+18. [Without a terminal: the Docker Manager of Hostinger](#without-a-terminal-the-docker-manager-of-hostinger)
 
 ## What you get
 
@@ -34,7 +35,7 @@ angle brackets, such as `<subdomain>.<domain>`, stands for your own value.
 | --- | --- |
 | `docker/Dockerfile` | the image: the server of the library on Node 22, with `git` for Git sources, running as the user `node` (UID 1000) on port 3000 |
 | `docker/build.sh` | builds the image with its commit and build time, which `/status` shows |
-| `docker/compose.vps.yml` | the library on the VPS, attached to the network of Traefik |
+| `docker/compose.vps.yml` | the bundle viewer on the VPS, attached to the network of Traefik, with the short service `data-owner` that gives the data directory to UID 1000 before each start |
 | `docker/compose.traefik.yml` | Traefik itself, for a VPS that has none yet |
 | `docker/vps.env.example` | the template of `docker/.env`, the settings of the VPS |
 | `docker/sources.env.example` | the template of `docker/sources.env`, the tokens of Git sources |
@@ -215,11 +216,11 @@ OKF_PULL_POLICY=never
 
 ## Step 6: the data directory
 
-The container runs as UID 1000, so the directory belongs to UID 1000:
-
-```bash
-mkdir -p /srv/okf-bundle-viewer && chown 1000:1000 /srv/okf-bundle-viewer
-```
+The container runs as UID 1000, so the directory must belong to UID 1000.
+The Compose file sees to it: before every start its service `data-owner`
+gives the directory to UID 1000 and ends, and Docker creates the directory
+if it is missing. There is nothing to do here, unless the directory
+should lie elsewhere: then name it in `OKF_DATA_DIR` in step 7.
 
 ## Step 7: the settings in docker/.env
 
@@ -259,8 +260,9 @@ file stays on the VPS and is never committed (`.gitignore` lists it).
 docker compose -f /opt/okf-bundle-viewer/docker/compose.vps.yml up -d
 ```
 
-Compose pulls the image (way A), attaches the container `okf-bundle-viewer` to
-the network of Traefik and starts it. Traefik gets the certificate at the
+Compose pulls the image (way A), runs the service `data-owner` once (it
+shows as "Exited (0)", which is right), attaches the container
+`okf-bundle-viewer` to the network of Traefik and starts it. Traefik gets the certificate at the
 first request.
 
 ```bash
@@ -424,7 +426,7 @@ query is refused with 400.
 | `OKF_IMAGE must be set` or `OKF_HOST must be set` | the value is missing in `docker/.env`, or Compose was started from elsewhere without it: always name the file with `-f`, so that Compose reads `docker/.env` beside it |
 | `network traefik-proxy declared as external, but could not be found` | the name of the network differs (step 3 a), or it does not exist yet (step 3 b) |
 | `denied` or `unauthorized` when pulling | `docker login ghcr.io` is missing or the token lacks `read:packages` (step 5 A) |
-| `EACCES` or `permission denied` under `/data` in the log | the data directory does not belong to UID 1000: `chown -R 1000:1000 /srv/okf-bundle-viewer` |
+| `EACCES` or `permission denied` under `/data` in the log | a file in the data directory does not belong to UID 1000, such as after a restore by hand: `chown -R 1000:1000 /srv/okf-bundle-viewer` (the service `data-owner` changes only the directory itself) |
 | the page says no library is configured | `library.json` was removed from the data directory, and `OKF_LIBRARY` names no file; set it or put the file back |
 | "Create the first admin" says the token is missing | `OKF_SETUP_TOKEN` is empty; set it and run `up -d` |
 | signing in with a passkey fails | `OKF_HOST` differs from the address in the browser; passkeys are bound to that host |
@@ -466,3 +468,46 @@ directory or zip source with the id `bundle`; the admin can add further
 sources later, and once there are two bundles or a folder, the start page
 shows the tiles again. A changed bundle is read again on its own, at the
 latest after `OKF_REFRESH_SECONDS`.
+
+## Without a terminal: the Docker Manager of Hostinger
+
+On a Hostinger VPS with the template "Ubuntu 24.04 with Docker and
+Traefik", the bundle viewer can be installed in hPanel alone, without a
+clone and without a terminal:
+
+1. Point the domain at the VPS (step 2). Traefik of the template runs
+   already, with the network `traefik-proxy`, the entry point `websecure`
+   and the resolver `letsencrypt` (step 3 a).
+2. The image comes from the GitHub Container Registry (step 5, way A).
+   A private package needs the `docker login` once, which takes the
+   terminal of hPanel ("Browser terminal") or SSH; a public package does
+   not.
+3. In hPanel, VPS, "Docker Manager", create a project named
+   `okf-bundle-viewer` from YAML and paste the content of
+   `docker/compose.vps.yml`.
+4. Enter the settings of step 7 as its environment, at least:
+
+   ```text
+   OKF_IMAGE=ghcr.io/<github-user>/okf-bundle-viewer:latest
+   OKF_HOST=<subdomain>.<domain>
+   OKF_SETUP_TOKEN=<random word>
+   ```
+
+   and `OKF_LIBRARY=/app/examples/library.json` to start with the
+   examples.
+5. Deploy. The service `data-owner` creates `/srv/okf-bundle-viewer` and
+   gives it to UID 1000; the log of the project ends with "There is no
+   account yet".
+6. Create the first admin (step 9), then remove `OKF_SETUP_TOKEN` from
+   the environment and deploy again.
+
+An update is the button "Update" of the project: it pulls the newest
+image and starts it anew. What still needs a terminal: the tokens of Git
+sources in `docker/sources.env` (they can also go into the environment of
+the project, which shows them in hPanel in plain text), and the backup
+with `docker/backup.sh` and cron.
+
+A browser may fill in a password saved for another subdomain of the same
+domain. Type the password of the first admin yourself, and check it by
+signing out and in again before removing the setup token.
+

@@ -234,13 +234,22 @@ Update after every step.
   Compose project, the data directory `/srv/okf-bundle-viewer` and the
   backups carry the name too; the interface is titled "OKF Bundle Viewer".
 
+## 2026-12-07: on a VPS
+
+- **The image runs on a real VPS:** a Hostinger VPS with Docker and
+  Traefik, installed through the Docker Manager without a terminal; the
+  first admin signs in over https.
+- **`docker/compose.vps.yml`** has the service `data-owner` (determination
+  DL); `INSTALL.md` has the section "Without a terminal: the Docker
+  Manager of Hostinger".
+
 ## Open
 
 - The bundle viewer is tested with small bundles
   only, not with large ones, and not in Firefox or Safari; the bundle viewer not
   with a Git source in the browser.
-- The image has not yet run on a real VPS, and the workflow "Image" has
-  not yet published it; it is built for amd64 only.
+- The image is built for amd64 only; the backup with `docker/backup.sh`
+  has not yet run on the VPS.
 - A dark variant of the tokens.
 - Publishing the packages to a registry.
 - Search: stemming.

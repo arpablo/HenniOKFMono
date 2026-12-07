@@ -231,7 +231,7 @@ State: 2026-12-06.
 | --- | --- |
 | `Dockerfile`, `Dockerfile.dockerignore` | the image of the bundle viewer from the standalone output |
 | `build.sh` | builds the image with `COMMIT` and `BUILT_AT` |
-| `compose.vps.yml` | the bundle viewer behind Traefik on a VPS |
+| `compose.vps.yml` | the bundle viewer behind Traefik on a VPS, after the service `data-owner` |
 | `compose.traefik.yml` | Traefik for a VPS without one |
 | `vps.env.example`, `sources.env.example` | the templates of `docker/.env` and `docker/sources.env` |
 | `backup.sh` | the backup of the data directory |

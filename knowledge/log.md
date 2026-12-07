@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-07
+* **Update**: the data directory on a VPS. `docker/compose.vps.yml` gives it to UID 1000 before every start with the service `data-owner`, so the [Bundle viewer](apps/bundle-viewer.md) installs on a VPS without a command, also in the Docker Manager of Hostinger (`INSTALL.md`).
 * **Update**: the name in Docker and in the interface. The container, the Compose project and the data directory on a VPS are called `okf-bundle-viewer`; the [Bundle viewer](apps/bundle-viewer.md) is titled "OKF Bundle Viewer" without a title of its library.
 * **Update**: the name of the application. The [Bundle viewer](apps/bundle-viewer.md) is the new name of the application in `apps/bundle-viewer`, with the image `okf-bundle-viewer` and the MCP server `okf-bundle-viewer`. [Apps](apps/index.md), [Repository layout](structure/repository-layout.md), [Start here](guide/start-here.md) and [Working in the repository](guide/working-in-the-repository.md) follow.
 * **Update**: one bundle. The [Bundle viewer](apps/bundle-viewer.md) takes one bundle through `OKF_BUNDLE` and opens it on its start page when it holds only that one, and its browser tests cover reading in detail. [Apps](apps/index.md), [Start here](guide/start-here.md), [Repository layout](structure/repository-layout.md), [Adding a package or an app](guide/adding-a-package.md), [@okfmono/okf-react](packages/okf-react.md), [Tests](reference/testing.md) and [Working in the repository](guide/working-in-the-repository.md) follow.
