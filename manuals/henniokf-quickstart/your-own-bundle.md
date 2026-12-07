@@ -3,7 +3,7 @@ type: Guide
 title: Making your own bundle
 description: The smallest possible bundle, step by step, and how to get it into the viewer.
 tags: [quickstart, okf, bundle, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
 ---
 
 # The smallest bundle in the world
@@ -48,11 +48,13 @@ text" mode, or any code editor) and ten minutes.
 
 That's a complete bundle: a cover page with its label and one page.
 
-> **Remember:** the label of the cover (`index.md` at the top) needs four
+> [!IMPORTANT]
+> The label of the cover (`index.md` at the top) needs four
 > lines: `okf_version`, `title`, `description` and `license`. A licence
 > such as `CC-BY-4.0` says what others may do with the text.
 
-> **Tip:** save the files as UTF-8 text. Most editors do that anyway.
+> [!TIP]
+> Save the files as UTF-8 text. Most editors do that anyway.
 
 # Getting it into the viewer
 
@@ -74,7 +76,8 @@ The simplest way without any tools:
 
 Your bundle now has a tile on the start page.
 
-> **Warning:** the viewer reads, it never writes. To change a page,
+> [!WARNING]
+> The viewer reads, it never writes. To change a page,
 > change the file in the repository; the viewer picks the change up
 > within a minute.
 

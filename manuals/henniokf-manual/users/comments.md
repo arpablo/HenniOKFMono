@@ -3,7 +3,7 @@ type: Guide
 title: Commenting
 description: The comment mode, comments on a place or the whole page, replies, and the list of all own comments.
 tags: [manual, users, comments]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
 ---
 
 # The comment mode
@@ -48,5 +48,6 @@ Links filter by state (open, archived, all), a form by bundle; 20 stand on
 a page. **Open at its place** opens the page in the comment mode with the
 dialog of the place.
 
-> **Remember:** a comment is kept by the viewer, never in the bundle.
+> [!IMPORTANT]
+> A comment is kept by the viewer, never in the bundle.
 > Whoever maintains the bundle reads the comments and changes the page.

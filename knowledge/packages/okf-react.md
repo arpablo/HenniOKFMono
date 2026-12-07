@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-react"
 description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, the reading view with its folding contents, "Linked from", search results, the tag cloud, the graph, the image viewer, accounts with the user management, comments, and star ratings with the favorites), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
 tags: [package, react, rendering, i18n, trust, tailwind, graph, tags]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T19:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
 ---
 
 # What it is for
@@ -26,7 +26,7 @@ which needs Tailwind CSS 4.
 
 | Module | What | Main exports |
 | --- | --- | --- |
-| `markdown` | the body as React elements: CommonMark with GFM, every link and image through the one resolver, footnotes kept and joined to sources, headings one level down with ids, element ids on the places of the body | `OkfMarkdown`, `RenderContext`, `RenderLabels`, `headingId()`, `placeId()` |
+| `markdown` | the body as React elements: CommonMark with GFM, every link and image through the one resolver, footnotes kept and joined to sources, alerts of GitHub in the colour of their kind, headings one level down with ids, element ids on the places of the body | `OkfMarkdown`, `RenderContext`, `RenderLabels`, `ALERT_KINDS`, `AlertKind`, `headingId()`, `placeId()` |
 | `trust` | badges, the deprecated banner, the notice "due for review", the sources panel and the provenance panel | `Badges`, `DeprecatedBanner`, `StaleNotice`, `SourcesPanel`, `ProvenancePanel`, `ActorView`, `SourceCredibility`, `PROVENANCE_ID`, `SOURCES_ID` |
 | `tier-badge` | the badge of a trust tier that opens the provenance panel (client) | `TierBadge`, `TierIcon` |
 | `contract-card` | the card of an Attested Computation: runtime, parameters, computation, executor, attester, attestability | `ContractCard` |
@@ -137,6 +137,13 @@ tokens, the rules and the utilities found through `@source`.
   `data-footnote-backref` and the hidden heading of `remark-gfm` are
   passed on; a footnote whose label is the `id` of a source becomes a
   citation.
+- **Alerts as on GitHub.** A blockquote whose first line is only
+  `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]`
+  (any case) becomes `.okf-alert okf-alert--<kind>` with
+  `data-okf-alert`, under its title from `RenderLabels.alerts`; the
+  marker leaves the text. Note is blue (accent), tip green (human),
+  important purple, warning amber, caution red. Any other blockquote stays
+  one.
 - **Words of the standard only.** The trust display never says "true",
   "correct", "approved" or "attested"; stale means "due for review". The
   contract card offers nothing to run.

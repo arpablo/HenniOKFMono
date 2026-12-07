@@ -3,7 +3,7 @@ type: Guide
 title: OKF in plain words
 description: The Open Knowledge Format without jargon - bundles, pages, the label at the top of a page, folders and links.
 tags: [quickstart, okf, beginners, format]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
 ---
 
 # A bundle is a folder
@@ -58,7 +58,8 @@ tags: [cleaning, monthly]
 Optional lines say who made the page and who checked it. The next page,
 [Can I trust this page?](trust-marks.md), explains them.
 
-> **Technical stuff:** the label is written in a format called YAML.
+> [!NOTE]
+> The label is written in a format called YAML.
 > You only need to know two rules: a colon after the name, and lists in
 > square brackets.
 
@@ -76,7 +77,8 @@ A page links to another page with an ordinary Markdown link:
 `[Descaling](cleaning/descaling.md)`. The viewer checks every link. A
 link to a page that does not exist is marked, but nothing breaks.
 
-> **Remember:** a bundle is just files. You can copy it, put it in a
+> [!IMPORTANT]
+> A bundle is just files. You can copy it, put it in a
 > zip file, send it by e-mail or keep it in Git, and it stays the same
 > bundle.
 

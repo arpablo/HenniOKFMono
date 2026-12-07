@@ -3,7 +3,7 @@ type: Guide
 title: What the viewer is for
 description: The problem the OKF Bundle Viewer solves, what it does and does not do, and who uses it.
 tags: [quickstart, overview, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
 ---
 
 # The problem
@@ -46,7 +46,8 @@ to read:
 
 # What it does not do
 
-> **Remember:** the viewer **never changes a bundle**. It reads and shows.
+> [!IMPORTANT]
+> The viewer **never changes a bundle**. It reads and shows.
 
 You do not write pages in the viewer. You write them with any text
 editor, or have them written by someone else or by an AI, and the viewer

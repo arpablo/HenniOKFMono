@@ -3,7 +3,7 @@ type: Guide
 title: Comments of everyone
 description: Seeing, answering, archiving and reopening the comments of every account.
 tags: [manual, admins, comments]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
 ---
 
 # What the admin sees
@@ -23,5 +23,6 @@ in the list; **Reopen** brings it back. Nothing is ever deleted.
 **author**, 20 to a page. **Open at its place** opens the page in the
 comment mode with the dialog of the place.
 
-> **Tip:** an agent can answer comments for you or point out where a
+> [!TIP]
+> An agent can answer comments for you or point out where a
 > page needs work ([LLMs](../llms/index.md)); archiving stays with you.

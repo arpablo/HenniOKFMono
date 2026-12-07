@@ -3,7 +3,7 @@ type: Guide
 title: Your first ten minutes
 description: Becoming the first admin with the setup token, creating accounts for others, and what each role may do.
 tags: [quickstart, admin, accounts, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
 ---
 
 # Minute 1 to 3: become the admin
@@ -22,7 +22,8 @@ becomes the **admin**, the person who runs the viewer.
 
 Your name now stands at the top right instead of "Sign in".
 
-> **Warning:** your browser may offer to fill in a saved password from
+> [!WARNING]
+> Your browser may offer to fill in a saved password from
 > another website. Type the password yourself, and sign out and in once
 > to be sure it works, before you remove the setup token.
 
@@ -54,7 +55,8 @@ The roles:
 
 Reading needs no account at all: anybody with the link is a **guest**.
 
-> **Tip:** create a user account for yourself as well, and use it day to
+> [!TIP]
+> Create a user account for yourself as well, and use it day to
 > day. Sign in as admin only when you run the viewer.
 
 # Minute 9 and 10: look around

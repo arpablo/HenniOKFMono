@@ -3,7 +3,7 @@ type: Guide
 title: Using it every day
 description: Finding and reading pages, searching, switching the language, commenting, rating and finding your favorites.
 tags: [quickstart, reading, search, comments, ratings, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
 ---
 
 # Find a bundle
@@ -31,7 +31,8 @@ everywhere.
 On the results page, filters on the side narrow the hits by bundle, type,
 status and trust. The switch **Current only** hides outdated pages.
 
-> **Tip:** put words in quotes to find them as a phrase:
+> [!TIP]
+> Put words in quotes to find them as a phrase:
 > `"descaling the machine"`.
 
 # Look around
@@ -62,7 +63,8 @@ once it is settled; nothing is ever deleted.
 **Comments** in the header lists every comment you may see, with a
 button that takes you straight to its place.
 
-> **Remember:** a comment is about the page, not in it. The page itself
+> [!IMPORTANT]
+> A comment is about the page, not in it. The page itself
 > never changes; whoever maintains the bundle reads the comments and
 > edits the page.
 

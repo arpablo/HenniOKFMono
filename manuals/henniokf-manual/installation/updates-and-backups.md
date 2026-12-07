@@ -3,7 +3,7 @@ type: Guide
 title: Updates and backups
 description: Updating to a new version, going back, the daily backup and the restore.
 tags: [manual, installation, docker, backup, update]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
 ---
 
 # Updating
@@ -35,7 +35,8 @@ index and the fetched sources are not backed up: they are built anew.
 Where there is a terminal, `docker/backup.sh` does the same through
 cron, and `BACKUP_COPY_TO` names an `rsync` target for a second copy.
 
-> **Warning:** a backup on the same server does not survive the loss of
+> [!WARNING]
+> A backup on the same server does not survive the loss of
 > the server. Copy the archives elsewhere regularly, or use the snapshots
 > of your provider.
 

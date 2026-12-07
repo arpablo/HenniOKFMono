@@ -293,6 +293,8 @@ Update after every step.
 - **Three bundles in the folder Knowledge** (decision 35, determination
   ED): `knowledge/` as HenniOKFMono, and in `manuals/` the bundles
   HenniOKFQuickstart and HenniOKFManual.
+- **Alerts of GitHub** (decision 37, determination EE): `> [!TIP]` and
+  the other kinds in their colours, in `OkfMarkdown`.
 
 ## Open
 

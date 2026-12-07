@@ -45,7 +45,7 @@ same folder of the viewer.
 
 # Pages
 
-* [Start here](start-here.md) - How this book works, who it is for, and what the signs Tip, Remember, Warning and Technical stuff mean.
+* [Start here](start-here.md) - How this book works, who it is for, and what the boxes Tip, Important, Warning and Note mean.
 * [What the viewer is for](what-it-is-for.md) - The problem the OKF Bundle Viewer solves, what it does and does not do, and who uses it.
 * [OKF in plain words](okf-in-plain-words.md) - The Open Knowledge Format without jargon: bundles, pages, the label at the top of a page, folders and links.
 * [Can I trust this page?](trust-marks.md) - The badges of trust and the marks of a page's life - draft, deprecated, due for review - in plain words.

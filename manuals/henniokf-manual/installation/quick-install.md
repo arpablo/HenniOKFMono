@@ -3,7 +3,7 @@ type: Guide
 title: Quick install
 description: From the source code with Node.js in five commands, for trying the viewer on your own computer or developing it.
 tags: [manual, installation, nodejs, development]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
 ---
 
 # What you get
@@ -43,7 +43,8 @@ On Windows, in PowerShell, set the variables with
 `$env:OKF_SETUP_TOKEN="<word>"` and `$env:OKF_LIBRARY="../../examples/library.json"`
 and then run `npm run dev --workspace=apps/bundle-viewer`.
 
-> **Tip:** `OKF_BUNDLE=<path>` instead of `OKF_LIBRARY` shows exactly
+> [!TIP]
+> `OKF_BUNDLE=<path>` instead of `OKF_LIBRARY` shows exactly
 > one bundle, a directory or a zip file, and opens it on the start page.
 
 # Then
@@ -54,7 +55,8 @@ and then run `npm run dev --workspace=apps/bundle-viewer`.
    again.
 3. Stop the server with Ctrl+C.
 
-> **Remember:** `OKF_LIBRARY` is read only while the data directory
+> [!IMPORTANT]
+> `OKF_LIBRARY` is read only while the data directory
 > holds no `library.json`. Afterwards the admin changes sources and
 > folders in the browser.
 

@@ -3,7 +3,7 @@ type: Guide
 title: Installing it
 description: Three ways to get the viewer running, from the easiest to the most flexible, and which one to pick.
 tags: [quickstart, installation, docker, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
 ---
 
 # First: do you need to install anything?
@@ -20,7 +20,8 @@ person per team, the one who will be the admin.
 | **B. On your own computer with Docker Desktop** | trying it out alone | Docker Desktop | easy |
 | **C. From the source code** | people who like to tinker | Node.js and Git | harder |
 
-> **Tip:** start with way B to look around. Nothing you do there
+> [!TIP]
+> Start with way B to look around. Nothing you do there
 > touches anybody else, and you can throw it away afterwards.
 
 A few words that come up:
@@ -58,12 +59,14 @@ has a **Docker Manager**. Other providers have similar panels.
    book. Leave it out to start empty.
 5. Click **Deploy**. After a minute, open `https://<subdomain>.<domain>`.
 
-> **Warning:** the setup token is like the master key for the first
+> [!WARNING]
+> The setup token is like the master key for the first
 > minutes. Make it long and random, keep it to yourself, and remove it
 > from the settings once you are admin (see
 > [Your first ten minutes](first-ten-minutes.md)).
 
-> **Technical stuff:** if the image is private, the server must log in
+> [!NOTE]
+> If the image is private, the server must log in
 > to the image registry once (`docker login ghcr.io`) in the browser
 > terminal of hPanel. The **HenniOKFManual** describes this and the
 > installation with a terminal in detail.

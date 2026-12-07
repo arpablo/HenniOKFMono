@@ -209,6 +209,42 @@
   padding: 0 0.1em;
   font-family: var(--font-okf-mono);
 }
+/* An alert of GitHub (`> [!TIP]`): the colour of its kind on the left, its
+     soft ground, and its title. */
+.okf-content .okf-alert {
+  --okf-alert: var(--color-okf-accent);
+  margin: 1.5rem 0;
+  border-left: 3px solid var(--okf-alert);
+  border-radius: 0 var(--radius-okf) var(--radius-okf) 0;
+  background: color-mix(in oklab, var(--okf-alert) 8%, transparent);
+  padding: 0.75em 1.25em;
+}
+.okf-content .okf-alert > :first-child {
+  margin-top: 0;
+}
+.okf-content .okf-alert > :last-child {
+  margin-bottom: 0;
+}
+.okf-content .okf-alert__title + * {
+  margin-top: 0;
+}
+.okf-content .okf-alert__title {
+  margin-bottom: 0.25em;
+  font-weight: 600;
+  color: var(--okf-alert);
+}
+.okf-content .okf-alert--tip {
+  --okf-alert: var(--color-okf-human);
+}
+.okf-content .okf-alert--important {
+  --okf-alert: var(--color-okf-graph-5);
+}
+.okf-content .okf-alert--warning {
+  --okf-alert: var(--color-okf-warning);
+}
+.okf-content .okf-alert--caution {
+  --okf-alert: var(--color-okf-error);
+}
 .okf-content .okf-sanctioned {
   margin: 1.5rem 0;
   border-left: 2px solid var(--color-okf-accent);

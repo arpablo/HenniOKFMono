@@ -64,6 +64,13 @@ export const okfEn = {
       attester: "Use it as attester",
     },
     sanctioned: "Sanctioned computation",
+    alerts: {
+      note: "Note",
+      tip: "Tip",
+      important: "Important",
+      warning: "Warning",
+      caution: "Caution",
+    },
     fileInBundle: "file in the bundle",
     path: {
       unresolved: "not found in the bundle",

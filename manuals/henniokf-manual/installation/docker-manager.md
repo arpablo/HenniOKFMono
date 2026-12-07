@@ -3,7 +3,7 @@ type: Guide
 title: "Without a terminal: the Docker Manager"
 description: Installing on a Hostinger VPS in the control panel alone.
 tags: [manual, installation, docker, hostinger]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
 ---
 
 # What you need
@@ -54,6 +54,7 @@ network `traefik-proxy`, the entry point `websecure` and the resolver
   Then "Update" the project.
 - **The backup** runs as a service of its own and needs no terminal.
 
-> **Warning:** a browser may fill in a password saved for another
+> [!WARNING]
+> A browser may fill in a password saved for another
 > subdomain of the same domain. Type the password of the first admin
 > yourself, and sign out and in once before removing the setup token.

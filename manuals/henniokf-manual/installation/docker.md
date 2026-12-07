@@ -3,7 +3,7 @@ type: Guide
 title: Installing with Docker
 description: The image, a container on your own computer, and a server on the internet with Docker Compose and Traefik.
 tags: [manual, installation, docker, compose, traefik, vps]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
 ---
 
 # The image
@@ -108,7 +108,8 @@ UID 1000 and ends ("Exited (0)" is right), `okf-bundle-viewer` is the
 viewer, and `backup` writes a daily backup
 ([Updates and backups](updates-and-backups.md)).
 
-> **Warning:** `docker/.env` holds the tokens. Keep it at `chmod 600`,
+> [!WARNING]
+> `docker/.env` holds the tokens. Keep it at `chmod 600`,
 > on the server only, and never commit it.
 
 # Checking

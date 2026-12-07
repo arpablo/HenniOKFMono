@@ -132,7 +132,7 @@ State: 2026-12-06.
 | `linked-from.tsx` | the panel "Linked from" | `LinkedFrom` |
 | `local-graph.tsx` | the panel of the local graph (client) | `LocalGraph` |
 | `tags.tsx` | the tag cloud, the cloud of the types and the pages of a tag or a type | `TagCloud`, `TypeCloud`, `TaggedPages` |
-| `markdown.tsx` | the renderer of a body | `RenderContext`, `RenderLabels`, `headingId`, `placeId`, `OkfMarkdown` |
+| `markdown.tsx` | the renderer of a body, with the alerts of GitHub | `RenderContext`, `RenderLabels`, `ALERT_KINDS`, `AlertKind`, `headingId`, `placeId`, `OkfMarkdown` |
 | `markers.tsx` | compact markers and their words | `CompactMarkers`, `outlineSuffix` |
 | `media-view.ts` | the shape of a file to embed or link | `MediaView` |
 | `navigation.tsx` | breadcrumb, previous and next, table of contents | `Breadcrumbs`, `PageNeighbours`, `TableOfContents` |

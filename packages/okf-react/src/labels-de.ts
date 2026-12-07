@@ -60,6 +60,13 @@ export const okfDe: OkfLabels = {
       attester: "Nutzen sie als Prüfer",
     },
     sanctioned: "Freigegebene Berechnung",
+    alerts: {
+      note: "Hinweis",
+      tip: "Tipp",
+      important: "Wichtig",
+      warning: "Warnung",
+      caution: "Vorsicht",
+    },
     fileInBundle: "Datei im Bundle",
     path: {
       unresolved: "im Bundle nicht gefunden",

@@ -3,7 +3,7 @@ type: Guide
 title: Accounts and API keys
 description: Creating accounts, roles, passwords, banning and deleting, and the API keys of agents.
 tags: [manual, admins, accounts, api-keys]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
 ---
 
 # The user management
@@ -23,7 +23,8 @@ The last admin who is not banned can be neither deleted, nor banned, nor
 demoted. The roles and their rights are in
 [Roles and rights](../overview/roles-and-rights.md).
 
-> **Tip:** give the initial password in person or by phone, and ask the
+> [!TIP]
+> Give the initial password in person or by phone, and ask the
 > person to change it at once.
 
 # API keys for agents
@@ -39,5 +40,6 @@ Only an account with the role **agent** gets API keys. On its card:
 The viewer keeps only a hash of the key and its first characters; nobody
 can read it again.
 
-> **Warning:** a key is a password. Never send it in a chat, an e-mail
+> [!WARNING]
+> A key is a password. Never send it in a chat, an e-mail
 > or a ticket that others read; never put it into an address.

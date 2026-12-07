@@ -3,7 +3,7 @@ type: Guide
 title: Searching
 description: The search field with its suggestions, the search page, its filters and "Current only".
 tags: [manual, guests, search]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
 ---
 
 # The search field
@@ -36,5 +36,6 @@ stay.
 
 The results come in pages; **Previous** and **Next** turn them.
 
-> **Tip:** the search field of a folder page searches only the bundles of
+> [!TIP]
+> The search field of a folder page searches only the bundles of
 > that folder and its subfolders.

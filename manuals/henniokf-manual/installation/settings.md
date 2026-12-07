@@ -3,7 +3,7 @@ type: Reference
 title: Settings
 description: Every variable of the environment, the library file, and the data directory.
 tags: [manual, installation, configuration, environment]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
 ---
 
 # The variables of the viewer
@@ -59,7 +59,8 @@ several (`collection`). The slug of a bundle, its part of the address,
 comes from the name of its directory. Relative paths count from the
 folder of the library file.
 
-> **Remember:** the library file is only the seed. Once `library.json`
+> [!IMPORTANT]
+> The library file is only the seed. Once `library.json`
 > lies in the data directory, the admin changes sources and folders in
 > the browser ([Sources](../admins/sources.md),
 > [Folders](../admins/folders.md)).

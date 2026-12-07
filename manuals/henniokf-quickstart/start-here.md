@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Start here
-description: How this book works, who it is for, and what the signs Tip, Remember, Warning and Technical stuff mean.
+description: How this book works, who it is for, and what the boxes Tip, Important, Warning and Note mean.
 tags: [quickstart, introduction, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
 ---
 
 # Who this book is for
@@ -30,17 +30,23 @@ for installing, a little patience.
 
 # The signs in this book
 
-Four kinds of boxes stand out from the text. You can skip all of them
-and still understand the book, but they save you trouble.
+Four kinds of boxes stand out from the text, each in its own colour: a
+green **Tip**, a purple **Important**, an amber **Warning** and a blue
+**Note**. You can skip all of them and still understand the book, but
+they save you trouble.
 
-> **Tip:** a shortcut or a good habit that makes your life easier.
+> [!TIP]
+> A shortcut or a good habit that makes your life easier.
 
-> **Remember:** something worth keeping in mind; it comes up again later.
+> [!IMPORTANT]
+> Something worth keeping in mind; it comes up again later.
 
-> **Warning:** stop and read this before you click. Ignoring it can cost
+> [!WARNING]
+> Stop and read this before you click. Ignoring it can cost
 > you time or data.
 
-> **Technical stuff:** background for the curious. Skip it without guilt.
+> [!NOTE]
+> Background for the curious. Skip it without guilt.
 
 # How the book is built
 
@@ -49,7 +55,8 @@ pages build on each other, so the first time, read them in order: start
 with [What the viewer is for](what-it-is-for.md). Later, jump straight to
 the page you need.
 
-> **Tip:** the box on the left of the screen lists all pages of this book.
+> [!TIP]
+> The box on the left of the screen lists all pages of this book.
 > On a phone it hides behind a button at the top.
 
 # Next

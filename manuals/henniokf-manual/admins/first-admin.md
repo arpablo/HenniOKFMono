@@ -3,7 +3,7 @@ type: Guide
 title: The first admin
 description: Creating the first account with the setup token, and removing the token afterwards.
 tags: [manual, admins, setup, accounts]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
 ---
 
 # Creating it
@@ -27,7 +27,8 @@ The token is needed only once. Empty `OKF_SETUP_TOKEN` in the settings
 of the installation and restart the container (`up -d`, or "Deploy" in
 the Docker Manager). `/status` shows whether it is still set.
 
-> **Warning:** sign out and in once with the new password before you
+> [!WARNING]
+> Sign out and in once with the new password before you
 > remove the token; a browser may have filled in a password saved for
 > another address.
 

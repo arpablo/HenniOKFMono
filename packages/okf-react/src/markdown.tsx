@@ -22,6 +22,10 @@ import { slugify } from "@okfmono/okf/slug";
  * down. Headings, paragraphs, list items, tables and images get
  * element IDs for anchors and for comments.
  *
+ * A blockquote that opens with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`,
+ * `[!WARNING]` or `[!CAUTION]` alone on its first line is an alert, as on
+ * GitHub: it stands in the colour of its kind, under its title.
+ *
  * Footnotes keep what `remark-gfm` gives them: the `id` of the reference and
  * of the definition, `data-footnote-ref`, `data-footnote-backref` and the
  * visually hidden heading. A footnote whose label
@@ -65,7 +69,36 @@ export type RenderLabels = {
   /** With `{target}`. */
   notLinked: string;
   sanctioned: string;
+  /** The title of each kind of alert. */
+  alerts: Record<AlertKind, string>;
 };
+
+/** The kinds of alert a blockquote may open with, as GitHub writes them: `> [!TIP]`. */
+export const ALERT_KINDS = ["note", "tip", "important", "warning", "caution"] as const;
+export type AlertKind = (typeof ALERT_KINDS)[number];
+
+/** The marker of an alert, alone on the first line of a blockquote. */
+const ALERT_MARKER = /^\[!(note|tip|important|warning|caution)\][ \t]*(?:\r?\n|$)/i;
+
+/**
+ * Makes a blockquote that opens with a marker such as `[!TIP]` an alert of
+ * that kind: the marker is taken out of the text, the kind goes on the
+ * blockquote as `data-okf-alert`. Anything else stays a blockquote.
+ */
+function markAlert(n: Nodes) {
+  if (n.type !== "blockquote") return;
+  const first = n.children[0];
+  if (first?.type !== "paragraph") return;
+  const lead = first.children[0];
+  if (lead?.type !== "text") return;
+  const m = ALERT_MARKER.exec(lead.value);
+  if (!m) return;
+  const kind = m[1].toLowerCase() as AlertKind;
+  lead.value = lead.value.slice(m[0].length);
+  if (lead.value === "") first.children.shift();
+  if (first.children.length === 0) n.children.shift();
+  n.data = { ...n.data, hProperties: { ...n.data?.hProperties, dataOkfAlert: kind } };
+}
 
 /** The text of a node of the HTML tree, without markup; an image counts by its path. */
 function hastText(node: HastNodes | undefined): string {
@@ -121,6 +154,7 @@ function annotate(labels: { refs: Map<number, string>; defs: Map<number, string>
       n.data = { ...n.data, hProperties: { ...n.data?.hProperties, dataOkfRaw: url } };
     };
     const walk = (n: Nodes) => {
+      markAlert(n);
       if (n.type === "link" || n.type === "image") raw(n, n.url);
       if (n.type === "linkReference" || n.type === "imageReference") {
         raw(n, definitions.get(n.identifier));
@@ -252,6 +286,19 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
         case "text":
           return text_(children, d.target, d.reason === "broken");
       }
+    },
+    // An alert stands in the colour of its kind, under its title.
+    blockquote: ({ node, children }) => {
+      const kind = node?.properties?.dataOkfAlert;
+      if (typeof kind !== "string" || !(ALERT_KINDS as readonly string[]).includes(kind)) {
+        return <blockquote>{children}</blockquote>;
+      }
+      return (
+        <div className={`okf-alert okf-alert--${kind}`} data-okf-alert={kind}>
+          <p className="okf-alert__title">{c.labels.alerts[kind as AlertKind]}</p>
+          {children}
+        </div>
+      );
     },
     // A wide table scrolls in its frame instead of stretching the page; the
     // scrollable area is reachable with the keyboard.

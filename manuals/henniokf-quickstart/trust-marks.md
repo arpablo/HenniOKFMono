@@ -3,7 +3,7 @@ type: Guide
 title: Can I trust this page?
 description: The badges of trust and the marks of a page's life - draft, deprecated, due for review - in plain words.
 tags: [quickstart, trust, lifecycle, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
 ---
 
 # Two questions about every page
@@ -25,11 +25,13 @@ into badges below the title.
 Click the badge, and the viewer shows who wrote the page and who checked
 it, and when.
 
-> **Remember:** "checked" always means "checked **after the last
+> [!IMPORTANT]
+> "checked" always means "checked **after the last
 > change**". If someone edits a reviewed page, it becomes unverified
 > until someone checks it again. That is on purpose.
 
-> **Warning:** a badge is advice, not a guarantee. A human-reviewed page
+> [!WARNING]
+> A badge is advice, not a guarantee. A human-reviewed page
 > can still be wrong; an unverified page can be perfectly right. The
 > badge tells you how careful to be.
 
@@ -43,7 +45,8 @@ Not every bundle uses these labels. Then no badge appears at all.
 | **Deprecated** | outdated, kept only so that old links still work; a banner leads to the replacement if there is one |
 | **Due for review** | the date by which someone should look at the page again has passed; it does not mean the page is wrong |
 
-> **Tip:** in the search, the switch "Current only" leaves deprecated
+> [!TIP]
+> In the search, the switch "Current only" leaves deprecated
 > pages out and shows their replacements instead.
 
 # Where the marks come from
@@ -61,7 +64,8 @@ Anna wrote it, Ben checked it three days later, it is finished
 (`stable`), and it should be looked at again by May 2027. The viewer
 reads that and shows **Human-reviewed**.
 
-> **Remember:** the little word before the colon matters. `human:ben`
+> [!IMPORTANT]
+> The little word before the colon matters. `human:ben`
 > says "a person called Ben". A checker written as `process:spellcheck`
 > or `team:support` is not a single person, so the page counts as
 > **Machine-confirmed**.

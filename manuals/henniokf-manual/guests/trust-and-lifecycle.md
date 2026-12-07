@@ -3,7 +3,7 @@ type: Concept
 title: Trust and lifecycle
 description: What the badges and banners on a page mean and where they come from.
 tags: [manual, guests, trust, lifecycle]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
 ---
 
 # Trust
@@ -33,7 +33,8 @@ badges at all.
 | Deprecated | `status: deprecated`; a banner says the page is kept for links and history, and leads to the replacement (`superseded_by`) if there is one |
 | Due for review | the date `stale_after` has passed; it never means "wrong" |
 
-> **Remember:** these marks are advice to the reader. The viewer never
+> [!IMPORTANT]
+> These marks are advice to the reader. The viewer never
 > hides a page because of them.
 
 The rules are those of OKF 0.3, `https://okf.md`.

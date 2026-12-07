@@ -38,6 +38,7 @@ const LABELS: RenderContext["labels"] = {
   notWrittenTitle: en.reading.notWrittenTitle,
   notLinked: en.reading.notLinked,
   sanctioned: en.reading.sanctioned,
+  alerts: en.reading.alerts,
 };
 
 /** A small bundle known to the resolver, without an index. */
@@ -262,6 +263,23 @@ const CONTRACT: Contract = {
   attestable: true,
   reasons: [],
 };
+
+describe("the renderer: alerts", () => {
+  it("make a blockquote with a marker an alert of its kind, under its title", () => {
+    const out = html("> [!TIP]\n> Save often.\n\n> [!caution]\n> Hot.");
+    expect(out).toContain('class="okf-alert okf-alert--tip" data-okf-alert="tip"');
+    expect(out).toContain('<p class="okf-alert__title">Tip</p>');
+    expect(out).toContain("Save often.");
+    expect(out).toContain('data-okf-alert="caution"');
+    expect(out).not.toContain("[!");
+    expect(out).not.toContain("<blockquote");
+  });
+  it("leave a blockquote without a marker, or with text after it, as it is", () => {
+    const out = html("> Plain.\n\n> [!TIP] Inline.\n\n> [!OTHER]\n> x");
+    expect(out.match(/<blockquote>/g)).toHaveLength(3);
+    expect(out).not.toContain("okf-alert");
+  });
+});
 
 describe("the contract card", () => {
   it("shows runtime, parameters, computation, executor with receipt and attester", () => {
