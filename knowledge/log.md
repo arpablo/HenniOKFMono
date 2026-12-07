@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-08
+* **Update**: the concepts of a type. [@okfmono/okf-index](packages/okf-index.md) gains `type-pages` with `conceptsOfType()`, `HeadLine` of [@okfmono/okf-react](packages/okf-react.md) links the type with `typeHref`, and `TaggedPages` takes a `label`. The [Bundle viewer](apps/bundle-viewer.md) gains `/types/<type>`, reached from the type of a concept, first for its bundle, with a link to every bundle.
 * **Update**: the label of a node in [The graph](concepts/graph.md) is a link to its page as well (`nodeLabelEvents` of Sigma.js in `graph-canvas` of [@okfmono/okf-react](packages/okf-react.md)).
 * **Update**: the menu and the search of the header. [@okfmono/okf-react](packages/okf-react.md) gains `header-menu` with `HeaderMenu`, a bar that stands behind a button on a phone, and `SearchField` becomes a magnifier with a panel below the header and an optional scope; `suggestions()` of [@okfmono/okf-index](packages/okf-index.md) keeps to one bundle when asked. The [Bundle viewer](apps/bundle-viewer.md) gains `/settings`, the gear of the admin, and a search that keeps to the open bundle at first.
 * **Update**: the mark. The [Bundle viewer](apps/bundle-viewer.md) shows its mark before the name in the header and as the icon of the page, from `public/icons/` and `public/favicon.ico`.

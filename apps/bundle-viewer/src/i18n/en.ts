@@ -76,6 +76,9 @@ export const en = {
     inBundle: "In the bundle {name}.",
     inFolder: "In the folder {name} and its subfolders.",
   },
+  typePage: {
+    allBundles: "Show the concepts of this type in all bundles",
+  },
   searchPage: {
     title: "Search",
     field: "Search all bundles",

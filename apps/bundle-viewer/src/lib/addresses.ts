@@ -31,6 +31,12 @@ export function tagAddress(tag: string, slug?: string | null): string {
   return slug ? `${base}?bundle=${encodeURIComponent(slug)}` : base;
 }
 
+/** The concepts of a type, in one bundle or in every bundle. */
+export function typeAddress(type: string, slug?: string | null): string {
+  const base = `/types/${encodeURIComponent(type)}`;
+  return slug ? `${base}?bundle=${encodeURIComponent(slug)}` : base;
+}
+
 export function mediaAddress(slug: string, file: string, version?: string): string {
   return `/media/${encodeURIComponent(slug)}/${encodePath(file)}${version ? `?v=${version}` : ""}`;
 }

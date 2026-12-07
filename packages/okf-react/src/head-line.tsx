@@ -20,13 +20,15 @@ export type HeadLinePage = {
  * The head line of a page: type, resource,
  * keywords and "Last changed" for a concept; for a page that is not a
  * concept the note of its kind. Shared by `/read` and `/docs`. With
- * `tagHref` every keyword links to the pages of its tag.
+ * `tagHref` every keyword links to the pages of its tag, with `typeHref`
+ * the type to the concepts of that type.
  */
 export function HeadLine({
   page,
   lookup,
   locale,
   tagHref,
+  typeHref,
   t,
 }: {
   page: HeadLinePage;
@@ -34,6 +36,8 @@ export function HeadLine({
   locale: Locale;
   /** The address of the pages of a tag; without it the keywords are text. */
   tagHref?: (tag: string) => string;
+  /** The address of the concepts of a type; without it the type is text. */
+  typeHref?: (type: string) => string;
   t: OkfLabels;
 }) {
   if (page.kind !== "concept") {
@@ -44,7 +48,22 @@ export function HeadLine({
     );
   }
   const rows: Array<[string, React.ReactNode]> = [];
-  if (page.type) rows.push([t.reading.type, page.type]);
+  if (page.type) {
+    rows.push([
+      t.reading.type,
+      typeHref ? (
+        <a
+          key="y"
+          href={typeHref(page.type)}
+          aria-label={format(t.tags.typeLink, { type: page.type })}
+        >
+          {page.type}
+        </a>
+      ) : (
+        page.type
+      ),
+    ]);
+  }
   if (page.resource) {
     rows.push([
       t.reading.resource,

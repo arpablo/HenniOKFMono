@@ -257,6 +257,10 @@ Update after every step.
   (Sigma.js `nodeLabelEvents: "extend"`).
 - **The mark** of the application in the header and as the icon of the
   page, in `apps/bundle-viewer/public/icons/` and `public/favicon.ico`.
+- **The concepts of a type** (decision 25, determination DO):
+  `conceptsOfType()` in `packages/okf-index/src/type-pages.ts`, the type
+  as a link in `HeadLine` and above the title, `/types/<type>` in the
+  bundle viewer, for one bundle and for every bundle.
 
 ## Open
 

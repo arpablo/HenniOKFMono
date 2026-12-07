@@ -77,6 +77,9 @@ export const de: Texts = {
     inBundle: "Im Bundle {name}.",
     inFolder: "Im Ordner {name} und seinen Unterordnern.",
   },
+  typePage: {
+    allBundles: "Konzepte dieses Typs in allen Bundles zeigen",
+  },
   searchPage: {
     title: "Suche",
     field: "Alle Bundles durchsuchen",

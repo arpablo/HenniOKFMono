@@ -321,6 +321,7 @@ export const okfDe: OkfLabels = {
     withTag: "Seiten mit dem Tag {tag}",
     all: "Alle Tags",
     link: "Seiten mit dem Tag {tag}",
+    typeLink: "Konzepte vom Typ {type}",
   },
   accounts: {
     menu: "Konto",

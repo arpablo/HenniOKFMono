@@ -22,7 +22,7 @@ import {
 import { ContractCard } from "@okfmono/okf-react/contract-card";
 import { AllFrontMatter } from "@okfmono/okf-react/front-matter";
 import { HeadLine } from "@okfmono/okf-react/head-line";
-import type { Locale } from "@okfmono/okf-react/i18n";
+import { type Locale, format } from "@okfmono/okf-react/i18n";
 import { LinkedFrom } from "@okfmono/okf-react/linked-from";
 import { LocalGraph } from "@okfmono/okf-react/local-graph";
 import { type RenderContext, OkfMarkdown } from "@okfmono/okf-react/markdown";
@@ -45,6 +45,7 @@ import {
   localGraphAddress,
   tagAddress,
   tagsAddress,
+  typeAddress,
 } from "../lib/addresses";
 import type { Folder } from "../lib/folders";
 
@@ -154,7 +155,17 @@ export function ReadingPage({
         {!root && <Breadcrumbs navigation={nav} t={t} />}
         {label && (
           <p className="okf-page__label mt-6 text-xs font-semibold tracking-wider text-okf-muted uppercase">
-            {label}
+            {concept && page.type ? (
+              <Link
+                href={typeAddress(page.type, slug)}
+                aria-label={format(t.tags.typeLink, { type: page.type })}
+                className="hover:text-okf-accent"
+              >
+                {label}
+              </Link>
+            ) : (
+              label
+            )}
           </p>
         )}
         <h1 className="mt-2 text-3xl font-medium leading-tight break-words hyphens-auto sm:text-4xl">
@@ -169,6 +180,7 @@ export function ReadingPage({
           lookup={lookup}
           locale={locale}
           tagHref={(tag) => tagAddress(tag, slug)}
+          typeHref={(type) => typeAddress(type, slug)}
           t={t}
         />
         {trust && (

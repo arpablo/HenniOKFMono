@@ -235,6 +235,25 @@ test.describe("tags", () => {
     await expect(page.locator(".okf-hit")).toHaveCount(2);
     expect((await page.request.get("/tags/water?bundle=lamp-manual")).status()).toBe(404);
   });
+
+  test("the type of a concept leads to the concepts of that type", async ({ page }) => {
+    await page.goto("/bundles/lamp-manual/read/guide/setup");
+    const links = page.getByRole("link", { name: "Concepts of type Task" });
+    await expect(links).toHaveCount(2);
+    await links.last().click();
+    await expect(page).toHaveURL(/\/types\/Task\?bundle=lamp-manual$/);
+    const list = page.getByRole("list", { name: "Concepts of type Task" });
+    await expect(list.locator(".okf-hit")).toHaveCount(3);
+    await expect(list).not.toContainText("Water the beds");
+    await accessible(page);
+    await page
+      .getByRole("link", { name: "Show the concepts of this type in all bundles" })
+      .click();
+    await expect(page).toHaveURL(/\/types\/Task$/);
+    await expect(list.locator(".okf-hit")).toHaveCount(4);
+    await expect(list).toContainText("Water the beds");
+    expect((await page.request.get("/types/Nothing")).status()).toBe(404);
+  });
 });
 
 test.describe("the search field", () => {

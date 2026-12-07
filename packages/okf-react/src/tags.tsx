@@ -56,14 +56,17 @@ export function TagCloud({
 export function TaggedPages({
   pages,
   tag,
+  label,
   t,
 }: {
   pages: TaggedPage[];
   tag: string;
+  /** The name of the list, if it is not that of the tag, such as for the concepts of a type. */
+  label?: string;
   t: OkfLabels;
 }) {
   return (
-    <ul className="okf-hits" aria-label={format(t.tags.withTag, { tag })}>
+    <ul className="okf-hits" aria-label={label ?? format(t.tags.withTag, { tag })}>
       {pages.map((p) => (
         <li key={`${p.bundle}:${p.pageId}`} className="okf-hit" data-page={p.pageId}>
           <h2 className="okf-hit__title">

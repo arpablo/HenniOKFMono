@@ -117,6 +117,9 @@ On 2026-12-06:
 24. **The menu and the search of the header too** (2026-12-08): the menu
     behind a button on a phone, and the search as a magnifier with a panel
     below the header, as in that application. Determination DN.
+25. **The type of a page leads to the concepts of that type**
+    (2026-12-08): at first within the bundle, with the choice of every
+    bundle. Determination DO.
 
 ## Determined by Claude, confirmed
 
@@ -564,4 +567,15 @@ AT to BG were withdrawn by decision 17.
   `bundle`. The panel needs JavaScript, as there; the search page itself
   still works without.
 
-The next determination gets the letter DO.
+- **DO. The concepts of a type** (decision 25): the route
+  `/types/<type>` with the scopes of the tag pages (`?bundle=`,
+  `?folder=`, none), reached from the type in the head line and from the
+  label above the title of a concept, both for the bundle of the page;
+  scoped, a link "Show the concepts of this type in all bundles" leads to
+  `/types/<type>`. Only concepts are listed (the kind `concept`), the
+  type compared as written, as the front matter has it; the list has the
+  shape of the pages of a tag (`TaggedPages`); a type without concepts in
+  the scope is 404. The heading and the name of the link are "Concepts of
+  type {type}".
+
+The next determination gets the letter DP.

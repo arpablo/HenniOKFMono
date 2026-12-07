@@ -323,6 +323,7 @@ export const okfEn = {
     withTag: "Pages with the tag {tag}",
     all: "All tags",
     link: "Pages with the tag {tag}",
+    typeLink: "Concepts of type {type}",
   },
   accounts: {
     menu: "Account",

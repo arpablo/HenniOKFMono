@@ -1,0 +1,64 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { conceptsOfType } from "@okfmono/okf-index/type-pages";
+import { format } from "@okfmono/okf-react/i18n";
+import { TaggedPages } from "@okfmono/okf-react/tags";
+import { NotConfiguredNotice } from "../../../components/notices";
+import { getTexts } from "../../../i18n/server";
+import { typeAddress } from "../../../lib/addresses";
+import { loadLibrary } from "../../../lib/load";
+import { tagScope } from "../../../lib/tag-scope";
+
+export const dynamic = "force-dynamic";
+
+type Props = {
+  params: Promise<{ type: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+const typeOf = async (params: Props["params"]) => decodeURIComponent((await params).type);
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { t } = await getTexts();
+  return { title: format(t.tags.typeLink, { type: await typeOf(params) }) };
+}
+
+/**
+ * The concepts of one type, in one bundle (`?bundle=`), in a folder or in
+ * every bundle, by title and then by bundle; a type no concept of the scope
+ * carries is 404. Scoped, a link leads to the same type in every bundle.
+ */
+export default async function TypePage({ params, searchParams }: Props) {
+  const { locale, t } = await getTexts();
+  const loaded = await loadLibrary(locale);
+  if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
+  const scope = tagScope(loaded, await searchParams);
+  const type = await typeOf(params);
+  const pages = conceptsOfType(type, scope.filter, locale) ?? [];
+  if (pages.length === 0) notFound();
+  const heading = format(t.tags.typeLink, { type });
+  return (
+    <section className="mx-auto max-w-3xl px-4 py-10">
+      <h1 className="text-3xl font-medium">{heading}</h1>
+      {scope.bundle && (
+        <p className="mt-2 text-sm text-okf-muted">
+          {format(t.choice.inBundle, { name: scope.bundle.title })}
+        </p>
+      )}
+      {scope.folder && (
+        <p className="mt-2 text-sm text-okf-muted">
+          {format(t.choice.inFolder, { name: scope.folder.name })}
+        </p>
+      )}
+      {(scope.bundle || scope.folder) && (
+        <p className="mt-2 text-sm">
+          <Link href={typeAddress(type)} className="text-okf-accent hover:underline">
+            {t.typePage.allBundles}
+          </Link>
+        </p>
+      )}
+      <TaggedPages pages={pages} tag={type} label={heading} t={t} />
+    </section>
+  );
+}

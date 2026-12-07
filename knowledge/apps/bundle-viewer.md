@@ -3,7 +3,7 @@ type: Application
 title: Bundle viewer
 description: The web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T11:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T13:00:00Z" }
 ---
 
 # What it is for
@@ -224,6 +224,7 @@ index was built, and the last failure with its time.
 | `/graph?bundle=<slug>&files=…&orphans=…` | the graph of one bundle, chosen in a list; without a choice the first bundle by title; linked in the header and from each bundle |
 | `/tags?bundle=…` or `?folder=…` | the tag cloud of every bundle, of one bundle, or of the bundles of a folder and its subfolders; linked in the header, from each bundle and from each folder |
 | `/tags/<tag>?bundle=…` or `?folder=…` | the pages with a tag in the same scope, by title and then bundle; a tag of the head line of a page links here for its bundle; a tag no page of the scope carries is 404 |
+| `/types/<type>?bundle=…` or `?folder=…` | the concepts of a type in the same scope, by title and then bundle; the type in the head line of a concept and the label above its title link here for its bundle, and a link leads to the same type in every bundle; a type no concept of the scope carries is 404 |
 | `/search?q=…&bundle=…&folder=…` | the search over every bundle, one bundle, or the bundles of a folder and its subfolders, with the facets of trust and lifecycle |
 | `/about` | the library file, the bundles with their conformance, the errors of the file, folders that name missing bundles, the sources and every finding |
 | `/media/<slug>/<file>?v=…` | a file of a bundle that the index lists as media; everything else is 404 |
