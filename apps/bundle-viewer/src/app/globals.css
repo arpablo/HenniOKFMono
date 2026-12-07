@@ -33,3 +33,32 @@
     outline-offset: 2px;
   }
 }
+
+/* The header stands translucent over the page. */
+header.okf-shell-header {
+  border-color: var(--color-okf-line);
+  background-color: color-mix(in oklab, var(--color-okf-canvas) 90%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  backdrop-filter: saturate(1.4) blur(10px);
+}
+
+/* The rules of the frame are components: a utility on the element still wins. */
+@layer components {
+  /* The name in the header. */
+  .site-brand {
+    display: inline-block;
+    font-family: var(--font-okf-display);
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+
+  /* The accent rule below the title of a page. */
+  .accent-rule {
+    width: 2rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-okf-accent);
+  }
+}

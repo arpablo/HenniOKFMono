@@ -1,12 +1,13 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("on a phone", () => {
-  test("the contents are folded above the page", async ({ page }) => {
+  test("the contents open as a drawer from the reading bar", async ({ page }) => {
     await page.goto("/bundles/lamp-manual/read/guide/care");
-    const toc = page.locator("details").filter({ hasText: "Contents" }).first();
+    await page.getByRole("button", { name: "Contents", exact: true }).click();
+    const toc = page.getByRole("dialog", { name: "Contents" });
     await expect(toc).toBeVisible();
-    await toc.locator("summary").click();
     await toc.getByRole("link", { name: "Set up the lamp" }).click();
+    await expect(toc).toBeHidden();
     await expect(page).toHaveURL(/\/read\/guide\/setup$/);
     // Nothing is wider than the screen.
     const wide = await page.evaluate(

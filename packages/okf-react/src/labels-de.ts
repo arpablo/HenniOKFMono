@@ -8,6 +8,11 @@ export const okfDe: OkfLabels = {
   reading: {
     breadcrumbs: "Ort im Bundle",
     toc: "Inhaltsverzeichnis",
+    showToc: "Inhaltsverzeichnis anzeigen",
+    tocShow: "anzeigen",
+    tocCollapse: "einklappen",
+    closeToc: "Inhaltsverzeichnis schließen",
+    tocClose: "schließen",
     toBundle: "Zum Bundle",
     pageOf: "Seite {number} von {count}",
     paging: "Vorige und nächste Seite",

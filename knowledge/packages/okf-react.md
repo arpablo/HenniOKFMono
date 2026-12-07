@@ -1,9 +1,9 @@
 ---
 type: Package
 title: "@okfmono/okf-react"
-description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, "Linked from", search results, the tag cloud, the graph, the image viewer, accounts with the user management, comments, and star ratings with the favorites), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
+description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, the reading view with its folding contents, "Linked from", search results, the tag cloud, the graph, the image viewer, accounts with the user management, comments, and star ratings with the favorites), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
 tags: [package, react, rendering, i18n, trust, tailwind, graph, tags]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T23:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T09:00:00Z" }
 ---
 
 # What it is for
@@ -36,6 +36,7 @@ which needs Tailwind CSS 4.
 | `findings` | findings by severity, errors first and info folded, and grouped by bundle; the text of a finding stays English | `FindingItem`, `FindingGroups`, `FindingsByBundle` |
 | `sources` | the sources of an application with kind, place, layout, ref, path, the token variable (name and whether it is set, never the value), the fetched state, the bundles and the last error, from `loadSources()` of `@okfmono/okf-sources` | `SourceList` |
 | `navigation` | the breadcrumb, previous and next page with the number of the page, and the table of contents, from `pageNavigation()` and `tableOfContents()` of `@okfmono/okf-index/view` | `Breadcrumbs`, `PageNeighbours`, `TableOfContents` |
+| `reading-layout` | (client) the reading view: on wide screens the contents in a fixed column on the left that folds to a strip ("Contents · show"), the state kept in the browser under a key of the application; on narrow ones a reading bar below the header with the bundle, "Page n of m" and "Contents", which opens the contents as a drawer; sections and groups fold, open only where the current page is | `ReadingLayout`, `ReadingLayoutLabels` |
 | `linked-from` | the panel "Linked from" (on a deprecated page "Still linked from"), grouped by the kind of edge, from `edgesTo()` and `pageLink()` | `LinkedFrom` |
 | `search-results` | the parts of a search page: the count, the filter by bundle, the facets as fields of the application's form, the hits with markers and excerpt, the paging | `ResultCount`, `BundleFilter`, `SearchFacets`, `SearchHits`, `Excerpt`, `Paging` |
 | `tags` | the tag cloud, every tag a link sized in five steps with its count in words, and the list of the pages of a tag with place, markers and description, from `tagCloud()` and `pagesWithTag()` | `TagCloud`, `TaggedPages` |
@@ -99,17 +100,26 @@ The style sheet brings three things:
   (Space Grotesk, Inter and JetBrains Mono, whose files
   [@okfmono/okf-styles](okf-styles.md) brings, then system stacks); the line
   height of the body `--leading-okf-body` and the reading width
-  `--container-okf-prose` (the utility `max-w-okf-prose`); the corners `--radius-okf-sm`, `-okf`,
+  `--container-okf-prose` (46rem, the utility `max-w-okf-prose`), the
+  width of the frame `--container-okf-page` (75rem, `max-w-okf-page`);
+  the corners `--radius-okf-sm`, `-okf`,
   `-okf-lg`; and `--spacing-okf-anchor`, the room above an anchor under a
   sticky header. Tailwind makes utilities of them as well
   (`text-okf-muted`, `bg-okf-surface`). An application sets its own values
   in a later `@theme` block or under a selector of its own, such as a dark
   variant.
 - **The rules of the classes `okf-*`** in the layer `components`, so that a
-  utility on an element still wins. They read only the tokens above;
-  `.okf-content` also sets the `--tw-prose-*` variables for
-  `@tailwindcss/typography`, which the application may add for `prose`,
-  and takes away the backticks the plugin puts around inline code.
+  utility on an element still wins. They read only the tokens above.
+- **The body of a page outside every layer:** the rules of `.okf-content`
+  set the `--tw-prose-*` variables for `@tailwindcss/typography`, which
+  the application may add for `prose`, and the type of headings, links,
+  code, code blocks, quotations, tables, images and footnotes. They stand
+  unlayered, because `prose` lies in the layer `utilities` and would
+  otherwise win: it would put backticks around inline code and its own
+  colour on links. Headings of the first two levels have the weight 500,
+  a quotation is not italic and has no quotation marks.
+- **`okf-toc-appear`:** the contents of `ReadingLayout` fade in when they
+  fold or open, without motion when the reader asks for less.
 
 A test compiles the style sheet with the Tailwind CLI and checks the
 tokens, the rules and the utilities found through `@source`.

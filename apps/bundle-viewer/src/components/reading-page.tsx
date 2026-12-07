@@ -27,7 +27,8 @@ import { LinkedFrom } from "@okfmono/okf-react/linked-from";
 import { LocalGraph } from "@okfmono/okf-react/local-graph";
 import { type RenderContext, OkfMarkdown } from "@okfmono/okf-react/markdown";
 import { outlineSuffix } from "@okfmono/okf-react/markers";
-import { Breadcrumbs, PageNeighbours, TableOfContents } from "@okfmono/okf-react/navigation";
+import { Breadcrumbs, PageNeighbours } from "@okfmono/okf-react/navigation";
+import { ReadingLayout } from "@okfmono/okf-react/reading-layout";
 import type { Lookup } from "@okfmono/okf-react/path-field";
 import {
   Badges,
@@ -48,8 +49,10 @@ import {
 import type { Folder } from "../lib/folders";
 
 /**
- * A page of the bundle: on wide screens the table of contents on the left,
- * on narrow ones above the page, folded; then the breadcrumb, the title, the
+ * A page of the bundle in the reading view: on wide screens the table of
+ * contents in a column on the left that folds to a strip, on narrow ones in a
+ * drawer opened from the reading bar; then the breadcrumb, the title with its
+ * accent rule, the
  * head line, the badges and notices of trust and lifecycle, the body, the
  * panels, "Linked from", the local graph, the front matter and previous and
  * next. Above the table of contents the bundle with its graph and the
@@ -123,123 +126,124 @@ export function ReadingPage({
   const deprecated = trust?.lifecycle.display === "deprecated";
   const root = page.file === "index.md";
 
-  const bar = <BundleBar bundle={bundle} folders={folders} t={t} />;
+  const r = t.reading;
 
   return (
-    <div className="mx-auto grid max-w-7xl gap-8 px-4 py-8 lg:grid-cols-[16rem_minmax(0,1fr)]">
-      <aside className="hidden lg:block">
-        <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pr-2">
-          {bar}
-          <TableOfContents sections={toc} t={t} />
-        </div>
-      </aside>
-      <div className="min-w-0">
-        <div className="lg:hidden">{bar}</div>
-        <details className="mb-6 rounded-okf border border-okf-line px-4 py-3 lg:hidden">
-          <summary className="cursor-pointer text-sm font-medium text-okf-ink">
-            {t.reading.toc}
-          </summary>
-          <div className="mt-3">
-            <TableOfContents sections={toc} t={t} />
-          </div>
-        </details>
-        <article
-          className={`okf-page okf-page--${page.kind} mx-auto max-w-okf-prose`}
-          data-page={page.pageId}
-        >
-          {!root && <Breadcrumbs navigation={nav} t={t} />}
-          {label && (
-            <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-okf-muted">
-              {label}
-            </p>
-          )}
-          <h1 className="mt-2 text-3xl font-medium leading-tight break-words hyphens-auto sm:text-4xl">
-            {page.title}
-          </h1>
-          {page.description && (
-            <p className="mt-4 text-xl leading-relaxed text-okf-text">{page.description}</p>
-          )}
-          <HeadLine
-            page={page}
-            lookup={lookup}
-            locale={locale}
-            tagHref={(tag) => tagAddress(tag, slug)}
-            t={t}
-          />
-          {trust && (
-            <>
-              <Badges
-                trust={trust.trust}
-                lifecycle={trust.lifecycle}
-                showTier={bundle.usesTrust}
-                t={t}
-              />
-              <StaleNotice staleness={trust.staleness} locale={locale} t={t} />
-            </>
-          )}
-          <div className="okf-body mt-8">
-            {deprecated && (
-              <DeprecatedBanner superseded={page.superseded} lookup={lookup} t={t} />
-            )}
-            {source ? (
-              <div className="okf-content prose max-w-none">
-                <OkfMarkdown text={source.body} context={context} />
-              </div>
-            ) : (
-              <div role="alert" className="okf-unreadable">
-                <p className="font-semibold text-okf-ink">{t.reading.unreadable}</p>
-                <p className="mt-1">{t.reading.unreadableText}</p>
-              </div>
-            )}
-          </div>
-          {trust && (
-            <div className="okf-panels">
-              <SourcesPanel
-                sources={page.sources}
-                usageWindow={page.usageWindow}
-                lookup={lookup}
-                locale={locale}
-                t={t}
-                credibility={credibility}
-              />
-              <ProvenancePanel
-                trust={trust.trust}
-                tier={trust.trust.tier}
-                generated={page.generated}
-                staleness={trust.staleness}
-                usesTrust={bundle.usesTrust}
-                locale={locale}
-                t={t}
-              />
-              {contract && trust.attestability && (
-                <ContractCard
-                  contract={contract}
-                  attestability={trust.attestability}
-                  lookup={lookup}
-                  t={t}
-                />
-              )}
-            </div>
-          )}
-          {concept && (
-            <LinkedFrom
-              edges={edgesTo(slug, page.pageId)}
-              page={(id) => pageLink(view, id)}
-              deprecated={deprecated}
+    <ReadingLayout
+      sections={toc}
+      bundleTitle={bundle.title}
+      bundleHref={nav.bundle.href}
+      current={nav.position}
+      storageKey="okf-bundle-viewer:toc-collapsed"
+      foldable
+      aside={<BundleBar bundle={bundle} folders={folders} t={t} />}
+      labels={{
+        toc: r.toc,
+        showToc: r.showToc,
+        show: r.tocShow,
+        collapse: r.tocCollapse,
+        closeToc: r.closeToc,
+        close: r.tocClose,
+        pageOf: r.pageOf,
+      }}
+    >
+      <article
+        className={`okf-page okf-page--${page.kind} mx-auto max-w-okf-prose`}
+        data-page={page.pageId}
+      >
+        {!root && <Breadcrumbs navigation={nav} t={t} />}
+        {label && (
+          <p className="okf-page__label mt-6 text-xs font-semibold tracking-wider text-okf-muted uppercase">
+            {label}
+          </p>
+        )}
+        <h1 className="mt-2 text-3xl font-medium leading-tight break-words hyphens-auto sm:text-4xl">
+          {page.title}
+        </h1>
+        <div className="accent-rule mt-3" aria-hidden />
+        {page.description && (
+          <p className="mt-6 text-xl leading-relaxed text-okf-text">{page.description}</p>
+        )}
+        <HeadLine
+          page={page}
+          lookup={lookup}
+          locale={locale}
+          tagHref={(tag) => tagAddress(tag, slug)}
+          t={t}
+        />
+        {trust && (
+          <>
+            <Badges
+              trust={trust.trust}
+              lifecycle={trust.lifecycle}
+              showTier={bundle.usesTrust}
               t={t}
             />
+            <StaleNotice staleness={trust.staleness} locale={locale} t={t} />
+          </>
+        )}
+        <div className="okf-body mt-10">
+          {deprecated && (
+            <DeprecatedBanner superseded={page.superseded} lookup={lookup} t={t} />
           )}
-          <LocalGraph
-            src={localGraphAddress(slug, page.pageId)}
-            pageId={page.pageId}
-            t={{ graph: t.graph }}
+          {source ? (
+            <div className="okf-content prose max-w-none">
+              <OkfMarkdown text={source.body} context={context} />
+            </div>
+          ) : (
+            <div role="alert" className="okf-unreadable">
+              <p className="font-semibold text-okf-ink">{t.reading.unreadable}</p>
+              <p className="mt-1">{t.reading.unreadableText}</p>
+            </div>
+          )}
+        </div>
+        {trust && (
+          <div className="okf-panels">
+            <SourcesPanel
+              sources={page.sources}
+              usageWindow={page.usageWindow}
+              lookup={lookup}
+              locale={locale}
+              t={t}
+              credibility={credibility}
+            />
+            <ProvenancePanel
+              trust={trust.trust}
+              tier={trust.trust.tier}
+              generated={page.generated}
+              staleness={trust.staleness}
+              usesTrust={bundle.usesTrust}
+              locale={locale}
+              t={t}
+            />
+            {contract && trust.attestability && (
+              <ContractCard
+                contract={contract}
+                attestability={trust.attestability}
+                lookup={lookup}
+                t={t}
+              />
+            )}
+          </div>
+        )}
+        {concept && (
+          <LinkedFrom
+            edges={edgesTo(slug, page.pageId)}
+            page={(id) => pageLink(view, id)}
+            deprecated={deprecated}
+            t={t}
           />
-          <AllFrontMatter block={source ? source.block : null} t={t} />
-          <PageNeighbours navigation={nav} t={t} />
-          {comments}
-        </article>
-      </div>
-    </div>
+        )}
+        <LocalGraph
+          src={localGraphAddress(slug, page.pageId)}
+          pageId={page.pageId}
+          t={{ graph: t.graph }}
+        />
+        <AllFrontMatter block={source ? source.block : null} t={t} />
+        <PageNeighbours navigation={nav} t={t} />
+        {comments}
+      </article>
+    </ReadingLayout>
   );
 }
 

@@ -1,5 +1,8 @@
 # Changes to this bundle
 
+## 2026-12-08
+* **Update**: the layout. [@okfmono/okf-react](packages/okf-react.md) gains `reading-layout` with `ReadingLayout`, the reading view with a column of contents that folds to a strip and a drawer on narrow screens, the token `--container-okf-page`, a reading width of 46rem, and the rules of the body of a page outside every layer, so that `prose` no longer overrides them. The [Bundle viewer](apps/bundle-viewer.md) reads every page in it, with a translucent header, "EN | DE" and a footer in one line.
+
 ## 2026-12-07
 * **Update**: the data directory on a VPS. `docker/compose.vps.yml` gives it to UID 1000 before every start with the service `data-owner`, so the [Bundle viewer](apps/bundle-viewer.md) installs on a VPS without a command, also in the Docker Manager of Hostinger (`INSTALL.md`).
 * **Update**: the name in Docker and in the interface. The container, the Compose project and the data directory on a VPS are called `okf-bundle-viewer`; the [Bundle viewer](apps/bundle-viewer.md) is titled "OKF Bundle Viewer" without a title of its library.

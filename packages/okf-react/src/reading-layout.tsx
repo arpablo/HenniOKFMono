@@ -1,0 +1,442 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
+import type { TocEntryView, TocGroupView, TocSectionView } from "@okfmono/okf-index/view";
+
+/**
+ * The reading view of a bundle: the table of contents on the left, the page
+ * on the right. On wide screens the contents fold to a narrow strip and give
+ * their width to the page; on narrow ones they come as a drawer from the
+ * left, opened from a reading bar that stays below the header.
+ *
+ * Moving to the next page mounts the view anew, so the state of the column
+ * would be lost. The module outlives the navigation and keeps it, so that the
+ * column stands right in the first render instead of folding visibly; the
+ * browser storage carries it over a reload.
+ */
+let tocCollapsed = false;
+
+// On the server there is no layout; useLayoutEffect would warn there.
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+function isGroup(x: TocEntryView | TocGroupView): x is TocGroupView {
+  return "entries" in x;
+}
+
+function hasActive(entries: (TocEntryView | TocGroupView)[]): boolean {
+  return entries.some((x) => (isGroup(x) ? hasActive(x.entries) : x.active));
+}
+
+/**
+ * The words of the view. Strings, not functions, because they go from the
+ * server to the browser: in `pageOf`, `{number}` and `{count}` are replaced.
+ */
+export interface ReadingLayoutLabels {
+  toc: string;
+  showToc: string;
+  show: string;
+  collapse: string;
+  closeToc: string;
+  close: string;
+  pageOf: string;
+}
+
+/** The arrow before a foldable line; it turns when the line is open. */
+function Arrow({ level }: { level: "section" | "group" }) {
+  const open =
+    level === "section" ? "group-open/section:rotate-90" : "group-open/group:rotate-90";
+  return (
+    <span
+      aria-hidden
+      className={`inline-block w-3 shrink-0 text-[11px] leading-none text-okf-muted transition-transform motion-reduce:transition-none ${open}`}
+    >
+      ▶
+    </span>
+  );
+}
+
+const SUMMARY =
+  "flex cursor-pointer list-none items-baseline gap-2 [&::-webkit-details-marker]:hidden";
+
+function Entry({ entry, onNavigate }: { entry: TocEntryView; onNavigate?: () => void }) {
+  return entry.href ? (
+    <Link
+      href={entry.href}
+      onClick={onNavigate}
+      aria-current={entry.active ? "page" : undefined}
+      className={
+        entry.active
+          ? "block border-l-2 border-okf-accent pl-3 font-medium text-okf-accent"
+          : "block border-l-2 border-transparent pl-3 text-okf-ink/80 transition-colors hover:border-okf-line hover:text-okf-accent"
+      }
+    >
+      {entry.text}
+    </Link>
+  ) : (
+    <span className="block border-l-2 border-transparent pl-3 text-okf-muted">
+      {entry.text}
+    </span>
+  );
+}
+
+function Entries({
+  entries,
+  foldable,
+  onNavigate,
+}: {
+  entries: (TocEntryView | TocGroupView)[];
+  foldable: boolean;
+  onNavigate?: () => void;
+}) {
+  return (
+    <ul className="space-y-1">
+      {entries.map((entry, i) => (
+        <li key={i}>
+          {isGroup(entry) ? (
+            <Group group={entry} foldable={foldable} onNavigate={onNavigate} />
+          ) : (
+            <Entry entry={entry} onNavigate={onNavigate} />
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** A group: its title, below it indented its entries. */
+function Group({
+  group,
+  foldable,
+  onNavigate,
+}: {
+  group: TocGroupView;
+  foldable: boolean;
+  onNavigate?: () => void;
+}) {
+  const list = (
+    <div className="mt-1 ml-[0.4rem] border-l border-okf-line pl-2">
+      <Entries entries={group.entries} foldable={foldable} onNavigate={onNavigate} />
+    </div>
+  );
+  const active = hasActive(group.entries);
+  const title = `font-medium ${active ? "text-okf-ink" : "text-okf-ink/80"}`;
+  if (!foldable) {
+    return (
+      <div className="mt-2">
+        <p className={`pl-3 ${title}`}>{group.title}</p>
+        {list}
+      </div>
+    );
+  }
+  return (
+    <details open={active} className="group/group">
+      <summary className={`${SUMMARY} py-0.5 transition-colors hover:text-okf-accent ${title}`}>
+        <Arrow level="group" />
+        <span>{group.title}</span>
+      </summary>
+      {list}
+    </details>
+  );
+}
+
+/** The list of the contents, shared by the column and the drawer; `onNavigate` closes the drawer. */
+function TocList({
+  sections,
+  foldable,
+  labels,
+  onNavigate,
+}: {
+  sections: TocSectionView[];
+  foldable: boolean;
+  labels: ReadingLayoutLabels;
+  onNavigate?: () => void;
+}) {
+  const sectionTitle =
+    "font-okf-display text-sm font-semibold uppercase tracking-wide text-okf-muted";
+  return (
+    <nav aria-label={labels.toc} className="text-[15px]">
+      {sections.map((section, i) => {
+        const entries = (
+          <Entries entries={section.entries} foldable={foldable} onNavigate={onNavigate} />
+        );
+        // A section without a title has no line to fold it at.
+        if (foldable && section.title) {
+          return (
+            <details
+              key={i}
+              open={hasActive(section.entries)}
+              className="group/section mb-3 last:mb-0"
+            >
+              <summary className={`${SUMMARY} mb-2 hover:text-okf-accent ${sectionTitle}`}>
+                <Arrow level="section" />
+                <span>{section.title}</span>
+              </summary>
+              {entries}
+            </details>
+          );
+        }
+        return (
+          <div key={i} className="mb-5 last:mb-0">
+            {section.title && <p className={`mb-2 ${sectionTitle}`}>{section.title}</p>}
+            {entries}
+          </div>
+        );
+      })}
+    </nav>
+  );
+}
+
+export function ReadingLayout({
+  sections,
+  bundleTitle,
+  bundleHref,
+  current,
+  storageKey,
+  foldable = false,
+  aside,
+  labels,
+  children,
+}: {
+  sections: TocSectionView[];
+  bundleTitle: string;
+  bundleHref: string;
+  /** Where the current page stands in the order of the bundle, for the reading bar. */
+  current: { number: number; count: number } | null;
+  /** Where the folded state is kept in the browser, per application. */
+  storageKey: string;
+  /** Sections and groups fold; open at first is only what holds the current page. */
+  foldable?: boolean;
+  /** What stands above the contents, in the column and in the drawer. */
+  aside?: ReactNode;
+  labels: ReadingLayoutLabels;
+  children: ReactNode;
+}) {
+  const pathname = usePathname();
+  // Narrow: the drawer is closed at first, so that it does not cover the text.
+  // It is open for the address it was opened at: navigating to a page closes it.
+  const [drawerAt, setDrawerAt] = useState<string | null>(null);
+  const drawerOpen = drawerAt === pathname;
+  const setDrawerOpen = (open: boolean) => setDrawerAt(open ? pathname : null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const asideRef = useRef<HTMLElement>(null);
+  // The distance of the top and bottom of the contents to the edges of the window.
+  const [tocTop, setTocTop] = useState(32);
+  const [tocBottom, setTocBottom] = useState(32);
+  // Narrow: the reading bar stays right below the header, whatever its height.
+  const [barTop, setBarTop] = useState(0);
+  // Wide: folded, the column gives its width to the page.
+  const [collapsed, setCollapsedState] = useState(tocCollapsed);
+
+  // Every change goes into the module and the storage, to outlive the next page and a reload.
+  const setCollapsed = (value: boolean) => {
+    tocCollapsed = value;
+    try {
+      window.localStorage.setItem(storageKey, value ? "1" : "0");
+    } catch {
+      // Private mode or blocked storage: then only the module variable applies.
+    }
+    setCollapsedState(value);
+  };
+
+  // First render in the browser: take the stored state before painting. The
+  // server does not know it and always delivers the open column.
+  useIsomorphicLayoutEffect(() => {
+    try {
+      const stored = window.localStorage.getItem(storageKey);
+      if (stored === null) return;
+      const value = stored === "1";
+      tocCollapsed = value;
+      setCollapsedState(value);
+    } catch {
+      // No storage, nothing to take.
+    }
+  }, [storageKey]);
+
+  /**
+   * The contents hang at the window, not at the article: otherwise the end of
+   * the article would push them up and out of view, by the height of the
+   * footer. Fixed at the window they would cover the header above and the
+   * footer below, so the top is never above the bottom of the header and the
+   * bottom never below the top of the footer, both measured as they stand.
+   */
+  useEffect(() => {
+    const update = () => {
+      const aside = asideRef.current;
+      if (!aside) return;
+      const header = document.querySelector("header");
+      const footer = document.querySelector("footer");
+      const footerTop = footer ? footer.getBoundingClientRect().top : Infinity;
+      const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+      setTocTop(Math.max(headerBottom + 32, aside.getBoundingClientRect().top));
+      setTocBottom(Math.max(32, window.innerHeight - footerTop));
+      setBarTop(header ? header.offsetHeight : 0);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    // A change of the height of the page without scroll or resize moves the footer too.
+    const ro = new ResizeObserver(update);
+    ro.observe(document.body);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      ro.disconnect();
+    };
+  }, [pathname]);
+
+  // Opening moves the focus into the drawer; Escape closes it.
+  useEffect(() => {
+    if (!drawerOpen) return;
+    drawerRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setDrawerOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [drawerOpen]);
+
+  return (
+    <div className="mx-auto max-w-okf-page px-6 py-6 lg:flex lg:gap-10 lg:py-10">
+      {/* The column: the contents stand fixed beside the page and scroll in
+          their own area. Folded, only a narrow strip stays, short enough to
+          need no scrolling. */}
+      <aside
+        ref={asideRef}
+        className={`hidden transition-[width] duration-300 ease-out motion-reduce:transition-none lg:block lg:shrink-0 ${
+          collapsed ? "lg:w-10" : "lg:w-72"
+        }`}
+      >
+        {/* One container for both states, so that the width can glide. */}
+        <div
+          className={`fixed transition-[width] duration-300 ease-out motion-reduce:transition-none ${
+            collapsed
+              ? "w-10"
+              : "w-72 overflow-x-hidden overflow-y-auto overscroll-contain pr-3"
+          }`}
+          style={collapsed ? { top: tocTop } : { top: tocTop, bottom: tocBottom }}
+        >
+          {collapsed ? (
+            /* The whole strip is the button: the turned word alone would be a
+               target only a few pixels wide. */
+            <button
+              key="collapsed"
+              type="button"
+              onClick={() => setCollapsed(false)}
+              aria-expanded={false}
+              aria-label={labels.showToc}
+              className="okf-toc-appear group flex w-10 items-center gap-4 py-2 [writing-mode:vertical-rl]"
+            >
+              <span className="text-xs font-semibold tracking-widest text-okf-muted uppercase transition-colors group-hover:text-okf-accent">
+                {labels.toc}
+              </span>
+              <span className="text-xs text-okf-muted transition-colors group-hover:text-okf-accent">
+                {labels.show}
+              </span>
+            </button>
+          ) : (
+            /* A fixed width, so that the text does not wrap while the column opens. */
+            <div key="open" className="okf-toc-appear w-[17rem]">
+              {aside}
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold tracking-widest text-okf-muted uppercase">
+                  {labels.toc}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setCollapsed(true)}
+                  aria-expanded={true}
+                  className="shrink-0 text-xs text-okf-muted transition-colors hover:text-okf-accent"
+                >
+                  {labels.collapse}
+                </button>
+              </div>
+              <TocList sections={sections} foldable={foldable} labels={labels} />
+            </div>
+          )}
+        </div>
+      </aside>
+
+      {/* Narrow: the reading bar that stays below the header, with its button. */}
+      <div
+        style={{ top: barTop }}
+        className="sticky z-30 -mx-6 mb-6 border-b border-okf-line bg-okf-canvas/95 px-6 py-2 backdrop-blur lg:hidden"
+      >
+        <div className="flex items-center gap-2 text-sm text-okf-muted">
+          <Link href={bundleHref} className="truncate text-okf-ink hover:text-okf-accent">
+            {bundleTitle}
+          </Link>
+          {current && (
+            <>
+              <span aria-hidden className="text-okf-faint">
+                |
+              </span>
+              <span className="shrink-0">
+                {labels.pageOf
+                  .replace("{number}", String(current.number))
+                  .replace("{count}", String(current.count))}
+              </span>
+            </>
+          )}
+          <span aria-hidden className="text-okf-faint">
+            |
+          </span>
+          <button
+            type="button"
+            onClick={() => setDrawerOpen(!drawerOpen)}
+            aria-expanded={drawerOpen}
+            aria-controls="reading-toc"
+            className="shrink-0 font-medium text-okf-accent"
+          >
+            {labels.toc}
+          </button>
+        </div>
+      </div>
+
+      {/* Narrow: the drawer with the contents. */}
+      {drawerOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div
+            className="absolute inset-0 bg-black/30"
+            onClick={() => setDrawerOpen(false)}
+            aria-hidden
+          />
+          <div
+            id="reading-toc"
+            ref={drawerRef}
+            tabIndex={-1}
+            role="dialog"
+            aria-modal="true"
+            aria-label={labels.toc}
+            className="absolute top-0 left-0 h-full w-4/5 max-w-sm overflow-y-auto bg-okf-canvas p-6 shadow-xl outline-none"
+          >
+            <div className="mb-3 flex items-center justify-between">
+              <span className="text-xs font-semibold tracking-widest text-okf-muted uppercase">
+                {labels.toc}
+              </span>
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(false)}
+                aria-label={labels.closeToc}
+                className="text-sm text-okf-muted transition-colors hover:text-okf-accent"
+              >
+                {labels.close}
+              </button>
+            </div>
+            {aside}
+            <TocList
+              sections={sections}
+              foldable={foldable}
+              labels={labels}
+              onNavigate={() => setDrawerOpen(false)}
+            />
+          </div>
+        </div>
+      )}
+
+      <div className="min-w-0 flex-1">{children}</div>
+    </div>
+  );
+}

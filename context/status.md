@@ -243,6 +243,14 @@ Update after every step.
   DL); `INSTALL.md` has the section "Without a terminal: the Docker
   Manager of Hostinger".
 
+## 2026-12-08: the layout
+
+- **The frame and the reading view** (decision 23, determination DM):
+  `ReadingLayout` in `packages/okf-react/src/reading-layout.tsx`, used by
+  the reading page of the bundle viewer; the header, the footer and the
+  language switch restyled; the token `--container-okf-page`, the reading
+  width 46rem; the rules of the body of a page stand outside every layer.
+
 ## Open
 
 - The bundle viewer is tested with small bundles

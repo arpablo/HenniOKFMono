@@ -130,6 +130,7 @@ State: 2026-12-06.
 | `markers.tsx` | compact markers and their words | `CompactMarkers`, `outlineSuffix` |
 | `media-view.ts` | the shape of a file to embed or link | `MediaView` |
 | `navigation.tsx` | breadcrumb, previous and next, table of contents | `Breadcrumbs`, `PageNeighbours`, `TableOfContents` |
+| `reading-layout.tsx` | the reading view with the folding contents and the drawer (client) | `ReadingLayout`, `ReadingLayoutLabels` |
 | `path-field.tsx` | a path field as link or text | `Lookup`, `PathFieldView` |
 | `search-field.tsx` | the search field of a header with suggestions (client) | `SearchSuggestion`, `SearchField` |
 | `search-results.tsx` | the parts of a search page | `Excerpt`, `ResultCount`, `BundleFilter`, `SearchFacets`, `SearchHits`, `Paging` |
@@ -166,7 +167,7 @@ State: 2026-12-06.
 | `src/lib/tag-scope.ts` | the scope of a tag page (bundle, folder or all): `TagScope`, `tagScope` |
 | `src/i18n/en.ts`, `de.ts`, `server.ts` | the texts and the language: `en`, `Texts`, `de`, `LOCALE_COOKIE`, `localeOf`, `getLocale`, `getTexts`, `texts` |
 | `src/components/tiles.tsx` | `folderExtent`, `FolderGrid`, `BundleGrid` |
-| `src/components/reading-page.tsx` | `ReadingPage` with the bar of the bundle and its folders, and a place for the comments |
+| `src/components/reading-page.tsx` | `ReadingPage` in `ReadingLayout`, with the bar of the bundle and its folders above the contents, and a place for the comments |
 | `src/components/comments.tsx` | the stars and the comments below a page: `Comments` |
 | `src/components/bundle-choice.tsx` | `BundleChoice`, the form that picks a bundle for `/graph` and `/tags` |
 | `src/components/language-switch.tsx`, `notices.tsx` | `LanguageSwitch`; `NotConfiguredNotice`, `EmptyNotice` |

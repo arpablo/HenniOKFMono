@@ -12,6 +12,11 @@ export const okfEn = {
   reading: {
     breadcrumbs: "Location in the bundle",
     toc: "Contents",
+    showToc: "Show contents",
+    tocShow: "show",
+    tocCollapse: "collapse",
+    closeToc: "Close contents",
+    tocClose: "close",
     toBundle: "To the bundle",
     pageOf: "Page {number} of {count}",
     paging: "Previous and next page",

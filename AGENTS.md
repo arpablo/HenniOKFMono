@@ -7,7 +7,7 @@ rest of the knowledge is. What is not needed for every task lies under
 
 ## Status
 
-Status 2026-12-07: **one application with accounts, comments, MCP and style variants.** The packages
+Status 2026-12-08: **one application with accounts, comments, MCP and style variants.** The packages
 `@okfmono/okf`, `@okfmono/okf-sources`, `@okfmono/okf-index` and
 `@okfmono/okf-react` (with the shared components and a style sheet for
 Tailwind CSS 4), `@okfmono/okf-styles` (the style variants and fonts), and `@okfmono/okf-accounts`, `@okfmono/okf-comments`,

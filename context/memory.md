@@ -90,6 +90,15 @@ when an unexpected error occurs. New entries with date.
   application; Next.js (Turbopack) then copies the woff2 files to
   `.next/static/media` and the CSS names them there. No copy into
   `public/` is needed.
+- **`prose` beats `@layer components`** (2026-12-08): the typography
+  plugin lies in the layer `utilities`, later than `components`, so its
+  rules win over a rule of `.okf-content` in `components` whatever the
+  specificity: backticks around inline code, its own colour on links. The
+  rules of the body therefore stand outside every layer, where they beat
+  every layer.
+- **Axe and a fade-in** (2026-12-08): measured during the animation, a
+  text with a rising opacity fails the contrast. The browser tests set
+  reduced motion before axe; the animation of `okf-toc-appear` then stops.
 - **A variable used only in a rule must stand in `@theme`** or a block of
   its own; `tests/styles.test.ts` fails on a `var()` of the shared sheet
   whose token is not defined there.

@@ -110,6 +110,10 @@ On 2026-12-06:
 22. **The application is called bundle viewer** (2026-12-07):
     `apps/bundle-viewer`, package `@okfmono/bundle-viewer`. Determination
     DK.
+23. **The layout and the type of the reading page are taken over as they
+    are in the application the packages were ported from** (2026-12-08):
+    the frame, the header, the footer, the reading view with its folding
+    contents and the rendering of the body of a page. Determination DM.
 
 ## Determined by Claude, confirmed
 
@@ -528,4 +532,19 @@ AT to BG were withdrawn by decision 17.
   the Docker Manager of Hostinger, which runs no command on the VPS, can
   install it. `INSTALL.md` describes that way in its last section.
 
-The next determination gets the letter DM.
+- **DM. What of the layout is taken over** (decision 23): the width of
+  the frame 75rem with a margin of 1.5rem, the translucent sticky header
+  with the name on the left and on the right the search field, the muted
+  links, the account and "EN | DE", the footer in one monospaced line;
+  the reading view as `ReadingLayout` in `@okfmono/okf-react` with the
+  column that folds and the drawer, its state under
+  `okf-bundle-viewer:toc-collapsed`; the title with the accent rule; the
+  reading width 46rem; the rules of `.okf-content` outside every layer.
+  Left out: the mark beside the name (the application has no icon of its
+  own), a subtitle, the status link in the footer (the admin reaches
+  `/status` through the menu of the account), and the menu behind a
+  button on a phone: there the header wraps into several lines. The
+  buttons of the languages are named "EN" and "DE", the full name as
+  tooltip. The browser tests check axe with reduced motion.
+
+The next determination gets the letter DN.

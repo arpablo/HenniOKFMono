@@ -26,6 +26,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: { default: title, template: `%s — ${title}` }, robots: { index: false } };
 }
 
+/** The muted links of the menu in the header. */
+const MENU_LINK = "text-okf-muted transition-colors hover:text-okf-ink";
+
 /** The frame of every page: header with the menu and the languages, the content, the footer. */
 export default async function Layout({ children }: { children: ReactNode }) {
   await ensureInstance();
@@ -38,25 +41,19 @@ export default async function Layout({ children }: { children: ReactNode }) {
       <head>
         <script src={STYLE_PATHS.script} />
       </head>
-      <body className="min-h-screen bg-okf-canvas text-okf-text antialiased">
+      <body className="flex min-h-screen flex-col bg-okf-canvas text-okf-text antialiased">
         <a
           href="#content"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-okf focus:bg-okf-canvas focus:px-3 focus:py-2"
         >
           {t.app.skip}
         </a>
-        <header className="okf-shell-header sticky top-0 z-40 border-b border-okf-line bg-okf-canvas/95 backdrop-blur">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-            <Link
-              href="/"
-              className="mr-auto font-okf-display text-lg font-semibold text-okf-ink hover:text-okf-accent md:mr-0"
-            >
+        <header className="okf-shell-header sticky top-0 z-40 border-b">
+          <div className="mx-auto flex max-w-okf-page flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-5">
+            <Link href="/" className="site-brand text-okf-ink">
               <span data-shell="title">{shell.title}</span>
             </Link>
-            <nav
-              aria-label={t.app.menu}
-              className="order-last flex w-full flex-wrap items-center gap-4 md:order-none md:w-auto md:flex-1"
-            >
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 md:gap-x-6">
               <SearchField
                 action="/search"
                 suggest="/api/search?suggest=1"
@@ -64,31 +61,46 @@ export default async function Layout({ children }: { children: ReactNode }) {
                 placeholder={t.app.search}
                 t={t}
               />
-              <Link href="/graph" className="text-sm text-okf-ink hover:text-okf-accent">
-                {t.app.graph}
-              </Link>
-              <Link href="/tags" className="text-sm text-okf-ink hover:text-okf-accent">
-                {t.app.tags}
-              </Link>
-              <Link href="/about" className="text-sm text-okf-ink hover:text-okf-accent">
-                {t.app.about}
-              </Link>
-            </nav>
-            <div className="flex items-center gap-4 md:order-last">
-              <HeaderAccountMenu
-                adminLinks={[
-                  { href: SOURCES_PATH, label: t.sourceSettings.title },
-                  { href: FOLDERS_PATH, label: t.folderSettings.title },
-                ]}
-                t={t}
-              />
+              <nav aria-label={t.app.menu} className="flex items-center gap-x-6 text-[15px]">
+                <Link href="/graph" className={MENU_LINK}>
+                  {t.app.graph}
+                </Link>
+                <Link href="/tags" className={MENU_LINK}>
+                  {t.app.tags}
+                </Link>
+                <Link href="/about" className={MENU_LINK}>
+                  {t.app.about}
+                </Link>
+              </nav>
+              {/* The link of the account fills its line in the panel; here it keeps its width. */}
+              <div className="text-[15px]">
+                <HeaderAccountMenu
+                  adminLinks={[
+                    { href: SOURCES_PATH, label: t.sourceSettings.title },
+                    { href: FOLDERS_PATH, label: t.folderSettings.title },
+                  ]}
+                  t={t}
+                />
+              </div>
               <LanguageSwitch locale={locale} t={t} />
             </div>
           </div>
         </header>
-        <div id="content">{children}</div>
-        <footer className="mt-16 border-t border-okf-line px-4 py-6 text-center text-sm text-okf-muted">
-          <span data-shell="footer">{shell.footer}</span>
+        <div id="content" className="flex-1">
+          {children}
+        </div>
+        <footer className="mt-24 border-t border-okf-line">
+          <div className="mx-auto flex max-w-okf-page flex-col gap-3 px-6 py-8 font-okf-mono text-xs text-okf-muted sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              <span className="font-okf-display text-sm font-semibold text-okf-ink">
+                {shell.title}
+              </span>
+              <span aria-hidden className="px-2 text-okf-faint">
+                ·
+              </span>
+              <span data-shell="footer">{shell.footer}</span>
+            </p>
+          </div>
         </footer>
         <ImageViewer t={{ reading: t.reading }} />
       </body>

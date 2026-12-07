@@ -5,6 +5,8 @@ import { type Page, expect, test } from "@playwright/test";
 async function accessible(page: Page) {
   // Next.js streams the metadata after the body: the title may come later than the page.
   await expect(page).toHaveTitle(/\S/);
+  // The contents fade in; without motion axe sees their final colours.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   const result = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();
@@ -145,6 +147,9 @@ test.describe("reading a bundle in detail", () => {
     await page.goto("/bundles/lamp-manual");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Lamp Manual");
     const toc = page.getByRole("navigation", { name: "Contents" });
+    // Only the section of the current page stands open; the others fold.
+    await expect(toc.getByRole("link", { name: "Set up the lamp" })).toBeHidden();
+    await toc.locator("summary").filter({ hasText: "Guide" }).click();
     await expect(toc.getByRole("link", { name: "Set up the lamp" })).toBeVisible();
     await accessible(page);
   });
@@ -295,7 +300,7 @@ test.describe("about the library", () => {
 test.describe("languages", () => {
   test("the switch changes the language and keeps it", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: "Deutsch" }).click();
+    await page.getByRole("button", { name: "DE" }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", "de");
     await expect(page.getByRole("heading", { name: "Ordner", exact: true })).toBeVisible();
     await page.goto("/folders/garden");

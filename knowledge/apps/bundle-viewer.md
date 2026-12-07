@@ -3,7 +3,7 @@ type: Application
 title: Bundle viewer
 description: The web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T00:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T09:00:00Z" }
 ---
 
 # What it is for
@@ -24,6 +24,26 @@ data directory.
 With `OKF_BUNDLE` it shows exactly one bundle: the library is seeded with
 that one source, and the start page opens the bundle at once. It uses
 every package of the repository.
+
+# The frame and the reading view
+
+The frame is 75rem wide with a margin of 1.5rem. The header stands at the
+top while the page scrolls, translucent over it: on the left the name,
+on the right the search field, the links Graph, Tags and About in a muted
+colour, the account and the languages as "EN | DE". The footer names the
+application and its text in a small monospaced line.
+
+A page of a bundle stands in `ReadingLayout` of
+[@okfmono/okf-react](../packages/okf-react.md): on wide screens the
+contents in a column on the left, below the bar of the bundle with its
+graph, its tags and its folders; the column folds to a strip, and the
+browser keeps that under `okf-bundle-viewer:toc-collapsed`. A section of
+the contents is open only where the current page stands. On narrow
+screens a reading bar below the header names the bundle and "Page n of m"
+and opens the contents as a drawer. The page itself is 46rem wide: the
+breadcrumb, the type, the title with a short rule in the accent below it,
+the description, the head line, the badges, the body, the panels, and
+previous and next.
 
 # Configuration
 
@@ -324,8 +344,9 @@ apps/bundle-viewer/
   filtered by type, the language of the browser, the graph of a bundle and the choice of
   another, the graph from the header, the tag cloud over all, one bundle
   and a folder, the tags of a page, the media route, the search over all, by bundle and in a folder, the page about the library,
-  German, and the tiles and contents on a phone; axe with WCAG 2.1 AA on
-  every page.
+  German, and the tiles and the drawer of the contents on a phone; axe
+  with WCAG 2.1 AA on every page, with reduced motion, so that the
+  contents that fade in are measured in their final colours.
   The accounts: the project "setup" (`e2e/accounts.setup.ts`) creates the
   first admin on the page to sign in, first with a wrong and then with the
   setup token of `playwright.config.ts`, then a user and an agent with an

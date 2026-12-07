@@ -28,6 +28,7 @@
     "./markers": "./src/markers.tsx",
     "./media-view": "./src/media-view.ts",
     "./navigation": "./src/navigation.tsx",
+    "./reading-layout": "./src/reading-layout.tsx",
     "./path-field": "./src/path-field.tsx",
     "./search-field": "./src/search-field.tsx",
     "./search-results": "./src/search-results.tsx",
