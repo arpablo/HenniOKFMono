@@ -147,6 +147,8 @@ On 2026-12-06:
     style of a book "for Dummies") and HenniOKFManual (the use for every
     role: admin, user, guest, language model; a quick installation and one
     with Docker). Determination ED.
+36. **Determination ED confirmed** (2026-12-08), as it stands below under
+    "Determined by Claude, confirmed".
 
 ## Determined by Claude, confirmed
 
@@ -437,6 +439,24 @@ Confirmed with decision 34 (2026-12-08):
   `bundles` stay hidden. The instructions, the skill `okf-reading` and
   `/agents.md` name the tools; `/agents.md` adds the rule to comment only
   when the user asks.
+
+Confirmed with decision 36 (2026-12-08):
+
+- **ED. The three bundles of the folder Knowledge** (decision 35): the
+  two new bundles lie in `manuals/henniokf-quickstart/` and
+  `manuals/henniokf-manual/`, read by one source `manuals` with the
+  layout collection in `examples/library.json` (directory) and
+  `examples/library-github.json` (Git, path `manuals`, token
+  `OKF_SOURCE_OKFMONO`); the image copies `manuals/`, and the workflow
+  "Sync" watches it. `knowledge/` keeps its slug and is titled
+  HenniOKFMono. Both are English, as every file of the repository. The
+  style "for Dummies" comes from short boxes Tip, Remember, Warning and
+  Technical stuff, without the brand. The quick installation runs from
+  the source code on port 3382; the one with Docker covers `docker run`
+  on one's own computer, Compose with Traefik on a VPS, and the Docker
+  Manager of Hostinger. The tiles of the folder stand in the order of
+  their titles. The text of the role agent names commenting too.
+  `tests/knowledge.test.ts` checks all three bundles.
 
 ## Determined by Claude, unconfirmed
 
@@ -742,21 +762,5 @@ Confirmed with decision 34 (2026-12-08):
   nearest one. The links of the state, the filter and its reset start at
   page 1; the count above the list names every comment after the
   filters. `Paging` takes only the labels of the search.
-
-- **ED. The three bundles of the folder Knowledge** (decision 35): the
-  two new bundles lie in `manuals/henniokf-quickstart/` and
-  `manuals/henniokf-manual/`, read by one source `manuals` with the
-  layout collection in `examples/library.json` (directory) and
-  `examples/library-github.json` (Git, path `manuals`, token
-  `OKF_SOURCE_OKFMONO`); the image copies `manuals/`, and the workflow
-  "Sync" watches it. `knowledge/` keeps its slug and is titled
-  HenniOKFMono. Both are English, as every file of the repository. The
-  style "for Dummies" comes from short boxes Tip, Remember, Warning and
-  Technical stuff, without the brand. The quick installation runs from
-  the source code on port 3382; the one with Docker covers `docker run`
-  on one's own computer, Compose with Traefik on a VPS, and the Docker
-  Manager of Hostinger. The tiles of the folder stand in the order of
-  their titles. The text of the role agent names commenting too.
-  `tests/knowledge.test.ts` checks all three bundles.
 
 The next determination gets the letters EE.
