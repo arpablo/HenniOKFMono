@@ -12,7 +12,7 @@ the [Open Knowledge Format](https://okf.md) (OKF).
 | `@okfmono/okf-styles` | the style variants OKF, Standard and Elegant, three bundled fonts, custom variants an admin makes, and the choice for everyone |
 | `@okfmono/okf-accounts` | accounts with the roles user, admin and agent on Better Auth: passwords, passkeys, sessions and the API keys of agents |
 | `@okfmono/okf-comments` | comments of users on the pages of a bundle |
-| `@okfmono/okf-mcp` | an MCP server over the index for agents with an API key: the protocol 2026-07-28 with skills, and the revisions of 2025 without a session |
+| `@okfmono/okf-mcp` | an MCP server over the index for agents with an API key, with tools to read and answer comments: the protocol 2026-07-28 with skills, and the revisions of 2025 without a session |
 | `@okfmono/okf-next` | accounts, comments, style variants and the MCP endpoint in Next.js: the environment, server actions, pages, the routes of the accounts, of the style variants and of MCP |
 
 The application `apps/bundle-viewer` is built from them: it shows the

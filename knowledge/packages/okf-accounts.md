@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-accounts"
 description: Accounts with the roles user, admin and agent on Better Auth - username and password, passkeys, sessions, the API keys of agents - the first admin, the rule for the last admin and who sends a request, in one SQLite file in a directory the application names.
 tags: [package, accounts, roles, security, sqlite, better-auth]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T12:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T18:00:00Z" }
 ---
 
 # What it is for
@@ -43,9 +43,10 @@ the name of the application. Configuration and open database live on
   | --- | --- | --- | --- | --- |
   | `read` | yes | yes | yes | yes |
   | `account` (own account) | | yes | yes | yes |
-  | `comment` | | yes | yes | |
+  | `comment` (write comments, answer the own) | | yes | yes | yes |
   | `rate` (stars on a page, the own favorites) | | yes | yes | |
-  | `moderate` (see, archive and reopen every comment) | | | yes | |
+  | `review` (see and answer every comment) | | | yes | yes |
+  | `moderate` (archive and reopen comments) | | | yes | |
   | `users` (user management) | | | yes | |
   | `styles` (choose and edit the style variants) | | | yes | |
   | `status` (the state of the instance, read again now) | | | yes | |

@@ -111,7 +111,7 @@ describe("comments", () => {
     expect(await fails(() => write(ada, { route: "gone" }))).toBe("404 pageGone");
   });
 
-  it("a user sees his own, the admin every one; agents and guests none", async () => {
+  it("a user sees their own, the admin and an agent every one; guests none", async () => {
     await write(ada, { text: "From Ada" });
     await write(bob, { text: "From Bob" });
     const texts = async (who: SignedIn | null) =>
@@ -119,10 +119,10 @@ describe("comments", () => {
     expect(await texts(ada)).toEqual(["From Ada"]);
     expect(await texts(bob)).toEqual(["From Bob"]);
     expect(await texts(admin)).toEqual(["From Ada", "From Bob"]);
-    expect(await texts(bot)).toEqual([]);
+    expect(await texts(bot)).toEqual(["From Ada", "From Bob"]);
     expect(await texts(null)).toEqual([]);
     expect(await listComments(admin, { page: { ...PAGE, route: "other" } })).toEqual([]);
-    expect(await fails(() => write(bot))).toBe("403 forbidden");
+    expect((await write(bot, { text: "From the agent" })).name).toBe("Test bot");
     expect(await fails(() => write(null))).toBe("403 forbidden");
   });
 
@@ -141,12 +141,15 @@ describe("comments", () => {
 
   it("are archived and reopened by the admin only, and filtered by state", async () => {
     const c = await write(ada);
-    expect(await fails(() => changeComment(ada, c.id, { state: "archived" }))).toBe(
-      "403 forbidden",
-    );
+    for (const who of [ada, bot]) {
+      expect(await fails(() => changeComment(who, c.id, { state: "archived" }))).toBe(
+        "403 forbidden",
+      );
+    }
+    expect((await changeComment(bot, c.id, { text: "Seen." })).history).toHaveLength(1);
     const done = await changeComment(admin, c.id, { state: "archived", text: "Fixed." });
     expect(done.state).toBe("archived");
-    expect(done.history).toHaveLength(1);
+    expect(done.history).toHaveLength(2);
     expect(await fails(() => changeComment(admin, c.id, { state: "archived" }))).toBe(
       "409 already",
     );

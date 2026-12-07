@@ -17,13 +17,16 @@ import {
 } from "@okfmono/okf-index/read";
 import { type Hit, pageFacts, replacementOf, search } from "@okfmono/okf-index/search";
 import { pagesWithTag, tagCloud } from "@okfmono/okf-index/tags";
+import { type McpCaller, type McpComments, registerCommentTools } from "./comments";
 import { OKF_SKILLS } from "./skills";
 
 /**
  * An MCP server over the index of OKF bundles: tools that list, search and
- * read, a resource per page, and the skills of `skills.ts`. It only reads.
- * The server is built afresh for each request (`createOkfMcpHandler()`), so
- * it holds no state between requests; the catalog of skills is built once.
+ * read, a resource per page, and the skills of `skills.ts`. It never changes
+ * a bundle; where the application hands it its comments, the tools of
+ * `comments.ts` read and write them as the account of the request. The
+ * server is built afresh for each request (`createOkfMcpHandler()`), so it
+ * holds no state between requests; the catalog of skills is built once.
  */
 
 export type OkfMcpOptions = {
@@ -38,6 +41,8 @@ export type OkfMcpOptions = {
   bundles?: () => ReadonlySet<string> | null;
   /** The clock for staleness; `new Date()` by default. */
   now?: () => Date;
+  /** The comments of the application, for the account of a request; no comment tools when absent. */
+  comments?: McpComments;
 };
 
 /** The most hits `search` and `pages_with_tag` return. */
@@ -48,7 +53,8 @@ export const PAGE_URI_PREFIX = "okf://page/";
 const INSTRUCTIONS = `This server reads knowledge bundles in the Open Knowledge Format (OKF). \
 Start with list_bundles or search, read with read_page, and cite bundle and route. \
 Report the trust tier and the lifecycle in the words the tools give; a deprecated page is outdated. \
-The skill okf-reading says more.`;
+The skill okf-reading says more. \
+Where the comment tools are listed, people's comments on the pages can be read and answered; they never change a page.`;
 
 export function pageUri(bundle: string, route: string): string {
   return `${PAGE_URI_PREFIX}${encodeURIComponent(bundle)}/${encodeURIComponent(route)}`;
@@ -82,8 +88,15 @@ function failure(text: string) {
 
 export const NO_INDEX = "The index is not available yet; try again shortly.";
 
-/** Builds the server: tools, the resource of a page, and the skills. */
-export async function createOkfMcpServer(options: OkfMcpOptions): Promise<McpServer> {
+/**
+ * Builds the server: tools, the resource of a page, and the skills; the
+ * comment tools too where the application keeps comments and the account
+ * of the request (`caller`) writes them.
+ */
+export async function createOkfMcpServer(
+  options: OkfMcpOptions,
+  caller: McpCaller | null = null,
+): Promise<McpServer> {
   const server = new McpServer(
     { name: options.name, version: options.version },
     { instructions: [INSTRUCTIONS, options.instructions].filter(Boolean).join("\n\n") },
@@ -355,6 +368,9 @@ export async function createOkfMcpServer(options: OkfMcpOptions): Promise<McpSer
       return { contents: [{ uri: uri.href, mimeType: "text/markdown", text: source.raw }] };
     },
   );
+
+  const comments = caller && options.comments ? options.comments(caller) : null;
+  if (comments) registerCommentTools(server, comments, { result, failure, visible, pageUri });
 
   (await skillCatalog(options.skills)).attach(server);
   return server;

@@ -153,14 +153,19 @@ export function mayComment(actor: SignedIn | null): boolean {
   return !!actor && can(actor.role, "comment");
 }
 
-/** Whether an account sees every comment and archives and reopens them. */
-export function moderates(actor: SignedIn | null): boolean {
-  return mayComment(actor) && can(actor!.role, "moderate");
+/** Whether an account sees and answers every comment, not only its own. */
+export function seesAll(actor: SignedIn | null): boolean {
+  return mayComment(actor) && can(actor!.role, "review");
 }
 
-/** Whether an account may see a comment: its own, or every one when it moderates. */
+/** Whether an account sees every comment and archives and reopens them. */
+export function moderates(actor: SignedIn | null): boolean {
+  return seesAll(actor) && can(actor!.role, "moderate");
+}
+
+/** Whether an account may see a comment: its own, or every one when it reviews. */
 export function maySee(actor: SignedIn | null, c: Pick<Comment, "account">): boolean {
-  return moderates(actor) || (mayComment(actor) && c.account === actor!.id);
+  return seesAll(actor) || (mayComment(actor) && c.account === actor!.id);
 }
 
 export type CommentFilter = {
@@ -171,7 +176,7 @@ export type CommentFilter = {
 
 /**
  * The comments an account may see, the latest change first: its own, or
- * every one when it moderates; nobody else any.
+ * every one when it reviews; nobody else any.
  */
 export async function listComments(
   actor: SignedIn | null,
@@ -181,7 +186,7 @@ export async function listComments(
   const d = await db();
   const where: string[] = [];
   const values: string[] = [];
-  if (!moderates(actor)) {
+  if (!seesAll(actor)) {
     where.push("account = ?");
     values.push(actor!.id);
   }

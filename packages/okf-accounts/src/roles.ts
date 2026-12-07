@@ -30,7 +30,9 @@ export type Permission =
   | "comment"
   /** Rate pages with stars and see the own favorites. */
   | "rate"
-  /** See and answer every comment; archive and reopen them. */
+  /** See and answer every comment, without archiving them. */
+  | "review"
+  /** Archive and reopen comments. */
   | "moderate"
   /** Use the MCP server, only with an API key. */
   | "mcp"
@@ -53,6 +55,7 @@ const PERMISSIONS: Record<Role, readonly Permission[]> = {
     "account",
     "comment",
     "rate",
+    "review",
     "moderate",
     "users",
     "styles",
@@ -60,8 +63,8 @@ const PERMISSIONS: Record<Role, readonly Permission[]> = {
     "sources",
     "folders",
   ],
-  /** The agent reads over MCP. */
-  agent: [...GUEST, "account", "mcp"],
+  /** The agent reads over MCP, and comments and answers comments there. */
+  agent: [...GUEST, "account", "comment", "review", "mcp"],
 };
 
 /** Whether a role has a permission. `null` is a guest. */

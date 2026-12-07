@@ -6,6 +6,7 @@ import {
   listComments,
   mayComment,
   moderates,
+  seesAll,
 } from "@okfmono/okf-comments/comments";
 import { type CommentList, CommentRejected, isState } from "@okfmono/okf-comments/model";
 
@@ -83,7 +84,7 @@ export function commentsRoute(pageTitle: PageTitle, prepare?: Prepare) {
       const list: CommentList = {
         canWrite: mayComment(who),
         canArchive: moderates(who),
-        seesAll: moderates(who),
+        seesAll: seesAll(who),
         comments:
           (bundle !== null || route !== null) && !page
             ? []

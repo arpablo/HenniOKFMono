@@ -5,6 +5,7 @@ import {
   createMcpHandler,
 } from "@modelcontextprotocol/server";
 import { openIndex } from "@okfmono/okf-index/read";
+import type { McpCaller } from "./comments";
 import { NO_INDEX, type OkfMcpOptions, createOkfMcpServer } from "./server";
 
 /**
@@ -20,15 +21,7 @@ import { NO_INDEX, type OkfMcpOptions, createOkfMcpServer } from "./server";
  * body over 16 MB 413.
  */
 
-export type McpCaller = {
-  /** The account's identifier and user name, as the application names them. */
-  id: string;
-  username: string;
-  /** How the request was recognized; only an API key is accepted. */
-  via: "session" | "apiKey";
-  /** Whether the account may use MCP (the role agent). */
-  mayUseMcp: boolean;
-};
+export type { McpCaller };
 
 export type OkfMcpHandlerOptions = OkfMcpOptions & {
   /** Who sends the request, or null. */
@@ -83,19 +76,22 @@ export function createOkfMcpHandler(options: OkfMcpHandlerOptions): OkfMcpHandle
    */
   let modern: ReturnType<typeof createMcpHandler> | null = null;
   const modernHandler = () =>
-    (modern ??= createMcpHandler(() => createOkfMcpServer(server), {
-      legacy: "reject",
-      responseMode: "json",
-      maxRequestBodySize: MCP_MAX_BYTES,
-      onerror: () => {
-        // Without details: neither content nor requests stand in the log.
-        console.error("mcp: request failed");
+    (modern ??= createMcpHandler(
+      (ctx) => createOkfMcpServer(server, (ctx.authInfo?.extra?.caller as McpCaller) ?? null),
+      {
+        legacy: "reject",
+        responseMode: "json",
+        maxRequestBodySize: MCP_MAX_BYTES,
+        onerror: () => {
+          // Without details: neither content nor requests stand in the log.
+          console.error("mcp: request failed");
+        },
       },
-    }));
+    ));
 
   /** A client of a revision of 2025: per request a server and a transport without a session. */
-  async function legacyRevision(request: Request): Promise<Response> {
-    const mcp = await createOkfMcpServer(server);
+  async function legacyRevision(request: Request, caller: McpCaller): Promise<Response> {
+    const mcp = await createOkfMcpServer(server, caller);
     const transport = new WebStandardStreamableHTTPServerTransport({
       sessionIdGenerator: undefined,
       enableJsonResponse: true,
@@ -132,9 +128,14 @@ export function createOkfMcpHandler(options: OkfMcpHandlerOptions): OkfMcpHandle
       const length = Number(request.headers.get("content-length") ?? "0");
       if (length > MCP_MAX_BYTES)
         return rpcError(413, "The message is too large; at most 16 MB.");
-      const authInfo: AuthInfo = { token: "", clientId: caller.username, scopes: [] };
+      const authInfo: AuthInfo = {
+        token: "",
+        clientId: caller.username,
+        scopes: [],
+        extra: { caller },
+      };
       try {
-        if (await fromLegacyRevision(request)) return await legacyRevision(request);
+        if (await fromLegacyRevision(request)) return await legacyRevision(request, caller);
         return await modernHandler().fetch(request, { authInfo });
       } catch {
         console.error("mcp: request failed");

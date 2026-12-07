@@ -48,7 +48,18 @@ route they name, never by guessing a route.
 - When the bundles do not answer the question, say that, instead of filling
   the gap.
 
-The server only reads. It changes no bundle and cannot comment.
+## Comments
+
+Where the server lists the comment tools, people comment on the pages, and
+this account may take part. \`list_comments\` gives the open comments (or
+\`state: "archived"\` or \`"all"\`), of every bundle, of one, or of one
+page, with the place, the author, the text and the replies; \`get_comment\`
+gives one by its number. \`reply_to_comment\` answers one, and
+\`comment_on_page\` writes a new comment on a whole page. Read the page
+with \`read_page\` before you answer, keep a reply short, and say when the
+bundle does not settle the point. Archiving stays with an admin.
+
+The server changes no bundle: a comment never changes a page.
 `;
 
 /** The files of the skills the package brings, by their path below the root of the skills. */

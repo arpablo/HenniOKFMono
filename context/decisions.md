@@ -138,6 +138,7 @@ On 2026-12-06:
 31. **A filter by bundle and author in that list** (2026-12-08).
     Determination EA.
 32. **Paging in that list** (2026-12-08). Determination EB.
+33. **Comments in the MCP tools** (2026-12-08). Determination EC.
 
 ## Determined by Claude, confirmed
 
@@ -714,4 +715,22 @@ AT to BG were withdrawn by decision 17.
   page 1; the count above the list names every comment after the
   filters. `Paging` takes only the labels of the search.
 
-The next determination gets the letters EC.
+- **EC. Comments in the MCP tools** (decision 33): four tools,
+  `list_comments` (by bundle, page and state, open by default, at most
+  50 with `offset`), `get_comment`, `comment_on_page` (a new comment on
+  the whole page only, since an agent knows no anchors of the rendered
+  page) and `reply_to_comment`; archiving and reopening are no tools.
+  The agent acts as its own account: its name stands at its comments.
+  The role agent gains `comment` and a new permission `review` (see and
+  answer every comment, without archiving), which the admin has too;
+  `moderate` now only archives and reopens. So an agent signed in on the
+  web may comment there as well. `@okfmono/okf-mcp` stays free of the
+  accounts: the application hands over a function from the caller to a
+  store (`OkfMcpOptions.comments`), the caller carries the account in
+  `account`, and the server is built per request for its caller (in
+  `authInfo.extra` for 2026-07-28). Comments on a bundle outside
+  `bundles` stay hidden. The instructions, the skill `okf-reading` and
+  `/agents.md` name the tools; `/agents.md` adds the rule to comment only
+  when the user asks.
+
+The next determination gets the letters ED.

@@ -62,11 +62,15 @@ describe("the routes of the comments", () => {
     expect((await refused.json()).reason).toBe("forbidden");
   });
 
-  it("refuse guests, agents, unknown pages, bad input and foreign comments", async () => {
+  it("refuse guests, unknown pages, bad input and foreign comments", async () => {
     const guest = await list.GET(new Request(at));
     expect(guest.status).toBe(401);
     const bot = await signInAs("agent", "bot");
-    expect((await list.GET(new Request(at, { headers: bot }))).status).toBe(403);
+    expect(await (await list.GET(new Request(at, { headers: bot }))).json()).toMatchObject({
+      canWrite: true,
+      canArchive: false,
+      seesAll: true,
+    });
 
     const ada = await signInAs("user", "ada");
     const bob = await signInAs("user", "bob");

@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T14:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T18:00:00Z" }
 ---
 
 # Running tests
@@ -45,7 +45,8 @@ resolves from the bundle root") refers to
 | `packages/okf-comments/test/comments.test.ts` | the checks of the inputs, who sees, writes, answers, archives and reopens comments; a removed author; the earlier table taken over |
 | `packages/okf-react/test/comment-list.test.tsx` | the address of the place of a comment from the list |
 | `packages/okf-next/test/comments-route.test.ts` | the routes of the comments with real sessions: by role, 401, 403, 404, 409, 413, a strict body |
-| `packages/okf-mcp/test/mcp.test.ts` | 401 without a key or with a session, 403, 413, 405 for GET and DELETE; tools, search, reading and a resource in the protocol 2026-07-28; the skills; clients of the 2025 era (SDK 2 and SDK 1) |
+| `packages/okf-mcp/test/mcp.test.ts` | 401 without a key or with a session, 403, 413, 405 for GET and DELETE; tools, search, reading and a resource in the protocol 2026-07-28; the skills; clients of the 2025 era (SDK 2 and SDK 1); the comment tools over a store in memory |
+| `packages/okf-next/test/mcp-comments.test.ts` | the comments of the MCP tools with real accounts: the agent lists, reads, writes and answers; a user sees only the own |
 | `packages/okf-styles/test/styles.test.ts` | the shipped variants and their token blocks, the font catalogue, the schema of a custom variant and what it refuses, CSS properties, attributes, the script, the contrast, the storage with choice, fall back and refusals |
 | `packages/okf-next/test/paths.test.ts` | the addresses of accounts: where to return, the sign-in page, notices |
 | `packages/okf-next/test/contract.test.ts` | the own address of a request, `llms.txt`, the OpenAPI document from a list of routes, the instructions for agents |
@@ -73,7 +74,8 @@ creates the first admin on the page to sign in with the setup token of
 remembers the sessions in `.data-e2e/state`. `e2e/accounts.spec.ts` then
 checks signing in, the gates, comments, the last admin, the page `/status`
 with "Read now", `/sync` with and without the instance token, and the key read
-over MCP with clients of the protocol 2026-07-28 and of the SDK 1.
+over MCP with clients of the protocol 2026-07-28 and of the SDK 1,
+with a comment written and listed over MCP.
 `e2e/ratings.spec.ts` checks the stars of a page for a guest, a user and
 the admin, and `/favorites` with its slider.
 The project "styles" (`e2e/styles.spec.ts`) runs after all others,

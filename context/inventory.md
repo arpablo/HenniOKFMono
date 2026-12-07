@@ -64,7 +64,7 @@ State: 2026-12-06.
 | Module | What | Exports |
 | --- | --- | --- |
 | `model.ts` | the shape and the checks of a comment, also in the browser | `STATES`, `CommentState`, `isState`, `UNDONE`, `KINDS`, `CommentKind`, `isKind`, `COMMENT_LIMITS`, `ELEMENT`, `CommentReason`, `CommentRejected`, `HistoryEntry`, `Comment`, `CommentList`, `CommentInput`, `CommentChange`, `cleanText`, `checkInput`, `checkChange` |
-| `comments.ts` | the storage of the comments; exports `model` again | `mayComment`, `moderates`, `maySee`, `CommentFilter`, `listComments`, `getComment`, `createComment`, `changeComment` |
+| `comments.ts` | the storage of the comments; exports `model` again | `mayComment`, `seesAll`, `moderates`, `maySee`, `CommentFilter`, `listComments`, `getComment`, `createComment`, `changeComment` |
 | `ratings.ts` | the stars of a page and the own ratings | `STARS`, `Stars`, `FAVORITE_FROM`, `Rating`, `RatingSummary`, `PageRating`, `RatingError`, `mayRate`, `minFromAddress`, `summaryOf`, `ratingSummary`, `pageRating`, `rate`, `ownRatings` |
 
 ## `@okfmono/okf-styles`
@@ -82,7 +82,8 @@ State: 2026-12-06.
 | Module | What | Exports |
 | --- | --- | --- |
 | `server.ts` | the MCP server with tools, resource and skills | `OkfMcpOptions`, `MCP_LIMIT`, `PAGE_URI_PREFIX`, `NO_INDEX`, `pageUri`, `skillCatalog`, `createOkfMcpServer` |
-| `handler.ts` | the fetch handler: gate, modern and 2025 transport | `McpCaller`, `OkfMcpHandlerOptions`, `OkfMcpHandler`, `MCP_MAX_BYTES`, `createOkfMcpHandler` |
+| `handler.ts` | the fetch handler: gate, modern and 2025 transport, a server per request for its caller | `McpCaller`, `OkfMcpHandlerOptions`, `OkfMcpHandler`, `MCP_MAX_BYTES`, `createOkfMcpHandler` |
+| `comments.ts` | the comment tools over a store of the application | `McpCaller`, `MCP_COMMENT_STATES`, `McpComment`, `McpCommentResult`, `McpCommentStore`, `McpComments`, `MCP_COMMENT_LIMIT`, `MCP_COMMENT_TEXT`, `registerCommentTools` |
 | `skills.ts` | the skill `okf-reading` | `OKF_SKILLS` |
 | `agents.ts` | the text of `/agents.md` | `AgentInstructionsInput`, `keyVariable`, `agentInstructions` |
 
@@ -95,7 +96,7 @@ State: 2026-12-06.
 | `session.ts` | who calls, and the gate of a page | `currentVisitor`, `pageRequires` |
 | `actions.ts` | the work of the forms | `firstAdminAction`, `createAccountAction`, `setRoleAction`, `setPasswordAction`, `banAction`, `removeAccountAction`, `createApiKeyAction`, `revokeApiKeyAction`, `readNowAction`, `rateAction` |
 | `auth-route.ts` | the routes of Better Auth | `authRoute` |
-| `mcp-route.ts` | the route of MCP | `McpRouteOptions`, `mcpRoute` |
+| `mcp-route.ts` | the route of MCP, and the comments for its tools | `McpRouteOptions`, `mcpComments`, `mcpRoute` |
 | `contract.ts` | descriptions for agents, pure | `baseAddress`, `LlmsTxtLink`, `LlmsTxtSection`, `renderLlmsTxt`, `RouteParameter`, `RouteResponse`, `RouteDefinition`, `toOpenApi`, `SECURITY_DESCRIPTION`, `pathParameter`, `ANSWERS`, `searchParameters`, `graphParameters`, `sharedRoutes` |
 | `sync-route.ts` | `POST /sync` | `SyncRun`, `SyncRouteOptions`, `syncRoute` |
 | `contract-route.ts` | `/llms.txt`, `/agents.md`, `/openapi.json` | `ContractOptions`, `llmsTxt`, `contractRoutes` |
@@ -210,10 +211,11 @@ State: 2026-12-06.
 | `packages/okf-react/test/accounts.test.tsx` | the components of accounts and tokens |
 | `packages/okf-accounts/test/accounts.test.ts` | roles, the first admin, accounts, the last admin, API keys, who sends a request |
 | `packages/okf-comments/test/comments.test.ts` | the checks, the roles, replies, states and the earlier table of the comments |
-| `packages/okf-mcp/test/mcp.test.ts` | the MCP server with modern and older clients |
+| `packages/okf-mcp/test/mcp.test.ts` | the MCP server with modern and older clients, and its comment tools |
 | `packages/okf-styles/test/styles.test.ts` | the variants, fonts, schema, CSS, script and storage |
 | `packages/okf-next/test/paths.test.ts` | the addresses of accounts |
 | `packages/okf-next/test/contract.test.ts` | the own address, llms.txt, OpenAPI, the instructions for agents |
+| `packages/okf-next/test/mcp-comments.test.ts` | the comments of the MCP tools with real accounts |
 | `packages/okf-next/test/version.test.ts` | the commit and the time of the build |
 | `packages/okf-next/test/sync-route.test.ts` | `POST /sync` |
 | `packages/okf-react/test/comment-list.test.tsx` | the address of the place of a comment |

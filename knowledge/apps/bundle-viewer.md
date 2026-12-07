@@ -3,7 +3,7 @@ type: Application
 title: Bundle viewer
 description: The web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T16:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T18:00:00Z" }
 ---
 
 # What it is for
@@ -250,7 +250,7 @@ index was built, and the last failure with its time.
 | `/api/style` | GET: the variant that applies, its base and where it comes from; PUT `{ "id": … }`: the choice of the admin |
 | `/api/styles`, `/api/styles/<id>` | GET: the custom variants; PUT and DELETE: save and delete one, for the admin; 401 without a session, 403 for another role |
 | `/api/auth/…` | the routes of the accounts library: signing in and out, the session, the password, passkeys |
-| `/mcp` | the MCP endpoint for agents over every bundle of the library, POST only, with the API key of an agent in `Authorization: Bearer okfa_…`: the protocol 2026-07-28 with skills, and the revisions of 2025 without a session; 401 without a key or with a session only, 403 for another role, 405 for GET and DELETE |
+| `/mcp` | the MCP endpoint for agents over every bundle of the library, POST only, with the API key of an agent in `Authorization: Bearer okfa_…`: the protocol 2026-07-28 with skills, and the revisions of 2025 without a session; with the comment tools, as the agent's account; 401 without a key or with a session only, 403 for another role, 405 for GET and DELETE |
 | `/llms.txt` | the orientation for language models after llmstxt.org: what the application is, its interfaces and pages, with the address of the request; open |
 | `/agents.md` | the instructions for agents: connecting Claude Code, Codex or another harness to `/mcp` with an API key, the tools, the rules; open |
 | `/openapi.json` | every route with its inputs as OpenAPI 3.1, made at the request; open |

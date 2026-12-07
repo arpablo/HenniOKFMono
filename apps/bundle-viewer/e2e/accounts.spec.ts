@@ -307,6 +307,19 @@ test.describe("an agent over MCP", () => {
     );
     const found = await client.callTool({ name: "search", arguments: { query: "shade" } });
     expect(JSON.stringify(found.structuredContent)).toContain("guide/setup");
+    // The comment tools act as the agent's account.
+    const hit = (found.structuredContent as { hits: { bundle: string; route: string }[] })
+      .hits[0];
+    const written = await client.callTool({
+      name: "comment_on_page",
+      arguments: { bundle: hit.bundle, route: hit.route, text: "Written over MCP." },
+    });
+    expect(written.isError).toBeFalsy();
+    const listed = await client.callTool({
+      name: "list_comments",
+      arguments: { bundle: hit.bundle, route: hit.route },
+    });
+    expect(JSON.stringify(listed.structuredContent)).toContain("Written over MCP.");
     await client.close();
 
     const old = new LegacyClient({ name: "old", version: "1" });

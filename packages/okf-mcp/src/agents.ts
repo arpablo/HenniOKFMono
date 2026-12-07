@@ -41,9 +41,10 @@ says who generated it and when (\`generated\`), who verified it
 and its \`sources\`. From \`generated\` and \`verified\` the application
 computes a **trust tier**: unverified, machine-confirmed or human-reviewed.
 
-You work through the MCP server of the application. Every tool reads. **You
-cannot change a bundle through it,** and the application never changes one
-either: whoever maintains a bundle changes it where it lies.
+You work through the MCP server of the application. Its tools read, and
+the comment tools also write comments. **You cannot change a bundle
+through it,** and the application never changes one either: whoever
+maintains a bundle changes it where it lies.
 
 # Setting up
 
@@ -106,7 +107,8 @@ If \`${base}\` does not answer, ask the user for the right address.
 
 # The tools
 
-Every tool requires the key, and every tool only reads.
+Every tool requires the key. No tool changes a bundle; only the comment
+tools write, and only comments.
 
 | Tool | When |
 | --- | --- |
@@ -116,6 +118,9 @@ Every tool requires the key, and every tool only reads.
 | \`read_page\` | read a page: the whole file with its facts (kind, type, status, trust tier, due for review, replacement, tags, links) |
 | \`page_links\` | the pages a page links to and those that link to it |
 | \`list_tags\`, \`pages_with_tag\` | find pages by the tags of their front matter |
+| \`list_comments\`, \`get_comment\` | the comments people wrote on the pages, open by default, with place, author, text and replies |
+| \`reply_to_comment\` | answer a comment, as the account of the key |
+| \`comment_on_page\` | write a new comment on a whole page |
 
 The server also brings the skill \`okf-reading\`; read it if your harness
 offers skills of an MCP server.
@@ -139,6 +144,9 @@ offers skills of an MCP server.
   assume, you mark as an assumption.
 - **Change no bundle** through anything else either, unless the user told
   you so expressly for this task.
+- **Comment only when asked to.** Write or answer a comment only when the
+  user asks you to; read the page first, and keep the text short and
+  grounded in the bundles. Archiving stays with an admin.
 - **Run no computation.** A page of \`type: Attested Computation\` describes
   one; no tool runs it, and you do not present a result of your own as
   attested.

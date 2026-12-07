@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-next"
 description: The accounts, comments, style variants and MCP endpoint of an OKF application in Next.js - the configuration from the environment, the first admin with a setup token, the server actions, the routes of the accounts library and of MCP, and the pages of accounts as server components.
 tags: [package, nextjs, accounts, comments, mcp]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T16:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T18:00:00Z" }
 ---
 
 # What it is for
@@ -23,7 +23,7 @@ routes and actions; both [apps](../apps/index.md) do so.
 | `session` | who calls a page, and the gate of a page | `currentVisitor()`, `pageRequires()` |
 | `actions` | the work behind the forms: the first admin and the user management answer in the shape of `useActionState` with a message in the language of the page; the stars answer the new state of the page or null | `firstAdminAction`, `createAccountAction`, `setRoleAction`, `setPasswordAction`, `banAction`, `removeAccountAction`, `createApiKeyAction`, `revokeApiKeyAction`, `readNowAction`, `rateAction` |
 | `auth-route` | `GET` and `POST` of `app/api/auth/[...all]/route.ts`: signing in and out, session, password, passkeys, served by the library | `authRoute()` |
-| `mcp-route` | `GET`, `POST` and `DELETE` of `app/mcp/route.ts`, which accept the API keys of agents | `mcpRoute()`, `McpRouteOptions` |
+| `mcp-route` | `GET`, `POST` and `DELETE` of `app/mcp/route.ts`, which accept the API keys of agents; the comments of `@okfmono/okf-comments` for the comment tools, acting as the account of the key | `mcpRoute()`, `McpRouteOptions`, `mcpComments` |
 | `sync-route` | `POST /sync`: reads anew through a function of the application, for a script with the instance token or the session of an account with the permission `status` | `syncRoute()`, `SyncRouteOptions`, `SyncRun` |
 | `comments-route` | the routes of the comments: `GET` and `POST` of `/api/comments` (the list of a page with what the account may do, and a new comment), `PATCH` of `/api/comments/<id>` (a reply, archiving and reopening), each with a session and the permission `comment`; the reason of a refusal names the label of the dialog | `commentsRoute()`, `commentRoute()`, `COMMENT_BODY_LIMIT` |
 | `styles-route` | the routes of the style variants: `/style.js`, `GET` and `PUT` of `/api/style` (the choice), `GET` of `/api/styles`, `PUT` and `DELETE` of `/api/styles/<id>` | `styleScriptRoute()`, `styleChoiceRoute()`, `customStylesRoute()`, `customStyleRoute()`, `STYLE_BODY_LIMITS` |
@@ -122,7 +122,7 @@ An application adds the packages to `transpilePackages` and:
 
 `packages/okf-next/test/paths.test.ts` checks the addresses,
 `contract.test.ts` the own address, `llms.txt`, the OpenAPI document and
-the instructions for agents, `version.test.ts` the commit and the time of the build, `sync-route.test.ts` the token, the session and every refusal of `/sync`. The rest
+the instructions for agents, `mcp-comments.test.ts` the comments of the MCP tools with real accounts, `version.test.ts` the commit and the time of the build, `sync-route.test.ts` the token, the session and every refusal of `/sync`. The rest
 needs Next.js; the browser tests of both apps create the first admin with
 the setup token, a user and an agent with a key, and check signing in,
 the gates, comments, the last admin and MCP.

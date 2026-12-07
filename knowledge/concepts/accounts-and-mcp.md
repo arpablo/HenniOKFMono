@@ -1,9 +1,9 @@
 ---
 type: Concept
 title: Accounts, comments and MCP
-description: The three roles of an application - users comment, admins manage accounts, agents read over MCP with an API key - and how the packages okf-accounts, okf-comments, okf-mcp, okf-next and the components share the work.
+description: The three roles of an application - users comment, admins manage accounts, agents read over MCP with an API key and comment there - and how the packages okf-accounts, okf-comments, okf-mcp, okf-next and the components share the work.
 tags: [concept, accounts, roles, comments, mcp, agents, security]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T12:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T18:00:00Z" }
 ---
 
 # The roles
@@ -12,7 +12,7 @@ generated: { by: claude-code/2.1.337, at: "2026-12-08T12:00:00Z" }
 | --- | --- | --- |
 | user | on the web, with username and password or a passkey | comment on a place of a page or on the page as a whole, see and answer the own comments; rate a page with one to five stars and see the own favorites; the own account |
 | admin | on the web, like a user | what a user may; see and answer every comment, archive and reopen it; create accounts, set their role and password, ban and delete them; create and revoke the API keys of agents |
-| agent | with an API key at the MCP endpoint; on the web only for the own account | read the bundles over MCP |
+| agent | with an API key at the MCP endpoint; on the web only for the own account | read the bundles over MCP; see and answer every comment there and comment on a whole page, without archiving |
 
 Reading the bundles needs no account. The first admin is created on the
 page to sign in with the setup token (`OKF_SETUP_TOKEN`) while there is
@@ -38,7 +38,9 @@ no account; every further account is made by an admin.
   beside the comments, and the comments
   in the same database.
 - [@okfmono/okf-mcp](../packages/okf-mcp.md) serves the index to agents;
-  it asks a function of the application who sends a request.
+  it asks a function of the application who sends a request, and takes
+  the comments as a store acting as that account, without knowing the
+  roles.
 - [@okfmono/okf-react](../packages/okf-react.md) brings the forms of
   signing in and of the first admin, the own account with passkeys, the
   user management, the menu and the comments panel.
@@ -58,6 +60,9 @@ about a page.
 3. A client of the protocol 2026-07-28 discovers the server, lists the
    tools and the skills (`skills/list`, `skills/get`) and reads; a client
    of the 2025 era initializes without a session and uses the same tools.
+   With `list_comments` it reads what people wrote on the pages, answers
+   with `reply_to_comment`, and writes with `comment_on_page`; its name
+   stands at its comments and replies like a person's.
 4. Revoking the key, banning the agent or changing its role ends its
    access at once.
 

@@ -285,6 +285,11 @@ Update after every step.
   `/comments` with `CommentsPage`, `CommentList` and `COMMENT_PARAM`;
   the filter by bundle and author (decision 31, determination EA);
   paging, 20 to a page (decision 32, determination EB).
+- **Comments in the MCP tools** (decision 33, determination EC):
+  `list_comments`, `get_comment`, `comment_on_page` and
+  `reply_to_comment` in `comments` of `@okfmono/okf-mcp`, the store
+  `mcpComments` in `@okfmono/okf-next`, the permission `review`; the
+  agent comments and answers as its own account.
 
 ## Open
 
@@ -302,7 +307,8 @@ Update after every step.
   Code or another agent; agents see every bundle of the index.
 - A view of the ratings of all accounts;
   removing a rating whose page left the index; the comment mode on a
-  phone in the browser tests; comments in the MCP tools.
+  phone in the browser tests; a comment on a place of a page over MCP
+  (only the whole page now).
 - Style variants: the editor is tested in the browser only on a desktop;
   a dark variant and the colours of warnings are not there.
 - Sources: fetching from GitHub and Gitea over the network and with a

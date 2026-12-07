@@ -1,24 +1,27 @@
 ---
 type: Package
 title: "@okfmono/okf-mcp"
-description: An MCP server that reads the index of OKF bundles, for agents with the API key of an account with the role agent, in the protocol 2026-07-28 with the skills extension and, for older clients, in Streamable HTTP of the 2025 era without a session.
+description: An MCP server that reads the index of OKF bundles and, where the application hands over its comments, reads and writes comments, for agents with the API key of an account with the role agent, in the protocol 2026-07-28 with the skills extension and, for older clients, in Streamable HTTP of the 2025 era without a session.
 tags: [package, mcp, agents, skills, search]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T14:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T18:00:00Z" }
 ---
 
 # What it is for
 
 `@okfmono/okf-mcp` lets an agent find and read the pages of the bundles
 in the index of [@okfmono/okf-index](okf-index.md). It is built on
-`@modelcontextprotocol/server` 2.4 and only reads. How it fits with the
+`@modelcontextprotocol/server` 2.4 and never changes a bundle; where the
+application hands it its comments, an agent also reads, writes and
+answers comments on the pages. How it fits with the
 accounts is in [Accounts, comments and MCP](../concepts/accounts-and-mcp.md).
 
 # Modules
 
 | Module | What | Main exports |
 | --- | --- | --- |
-| `server` | the MCP server: seven read-only tools, the resource of a page, the skills | `OkfMcpOptions`, `createOkfMcpServer()`, `skillCatalog()`, `pageUri()`, `PAGE_URI_PREFIX`, `MCP_LIMIT`, `NO_INDEX` |
-| `handler` | a handler in the shape of `fetch`, free of a framework: the gate, then a server for each request | `createOkfMcpHandler()`, `OkfMcpHandler`, `OkfMcpHandlerOptions`, `McpCaller`, `MCP_MAX_BYTES` |
+| `server` | the MCP server: seven read-only tools, the comment tools where `comments` is given, the resource of a page, the skills | `OkfMcpOptions`, `createOkfMcpServer()`, `skillCatalog()`, `pageUri()`, `PAGE_URI_PREFIX`, `MCP_LIMIT`, `NO_INDEX` |
+| `handler` | a handler in the shape of `fetch`, free of a framework: the gate, then a server for each request, built for the caller | `createOkfMcpHandler()`, `OkfMcpHandler`, `OkfMcpHandlerOptions`, `McpCaller`, `MCP_MAX_BYTES` |
+| `comments` | the comment tools over a store the application hands over, acting as the account of the request | `McpCaller`, `McpComment`, `McpCommentStore`, `McpComments`, `McpCommentResult`, `registerCommentTools()`, `MCP_COMMENT_LIMIT`, `MCP_COMMENT_TEXT`, `MCP_COMMENT_STATES` |
 | `agents` | the instructions for agents that an application delivers at `/agents.md`: what it shows, setting up Claude Code, Codex or another harness with the key in a variable, the tools, reading well, fixed rules, the messages; with the base address, the name of the application and of the server | `agentInstructions()`, `keyVariable()`, `AgentInstructionsInput` |
 | `skills` | the skill `okf-reading`: how to find, read and cite pages and report trust in the words of the standard | `OKF_SKILLS` |
 
@@ -33,17 +36,39 @@ accounts is in [Accounts, comments and MCP](../concepts/accounts-and-mcp.md).
 | `bundle_outline` | the outline of a bundle |
 | `list_tags` | the tags of a bundle with their counts |
 | `pages_with_tag` | the pages with a tag |
+| `list_comments` | the comments the account may see, the latest change first, by bundle, page and state (open by default, `archived`, `all`), with `limit` (at most 50) and `offset`; each with page, `uri`, place, state, author, text and replies |
+| `get_comment` | one comment by its number |
+| `comment_on_page` | a new comment on a whole page, as the account |
+| `reply_to_comment` | a reply to a comment, as the account |
 
-Every tool carries `readOnlyHint`. Each page is also a resource
+The seven tools of reading carry `readOnlyHint`; `comment_on_page` and
+`reply_to_comment` do not. Each page is also a resource
 `okf://page/<bundle>/<route>`. An application can restrict the bundles
-(`bundles`) and add skill files (`skills`) of its own.
+(`bundles`), add skill files (`skills`) of its own, and hand over its
+comments (`comments`).
+
+# Comments
+
+The package keeps no comments and knows no roles. `comments` is a
+function of the application that takes the caller of a request and gives
+a store acting as its account (`list`, `get`, `create`, `reply`), or null
+where the account does not comment; then the four tools are absent. The
+caller carries what the application needs in `account`, which the package
+does not read. The tools keep to the bundles of `bundles`: a comment on a
+bundle the agent may not see does not exist for it. A refusal of the
+store (`{ error }`) becomes an error of the tool with its message.
+Archiving and reopening are not tools. In
+[@okfmono/okf-next](okf-next.md), `mcpComments` hands over the store of
+[@okfmono/okf-comments](okf-comments.md).
 
 # The handler
 
 `createOkfMcpHandler()` takes the options of the server and `identify`, a
 function of the application that names the caller of a request: its id,
-username, how it was recognized (`via`) and whether it may use MCP. In
-this order it answers:
+username, how it was recognized (`via`), whether it may use MCP, and the
+account for the comments. The caller reaches the server of the request
+through `authInfo.extra` (2026-07-28) or directly (2025). In this order it
+answers:
 
 | Case | Answer |
 | --- | --- |
@@ -80,4 +105,7 @@ longer has it.
 session only, 403 for a caller that may not use MCP, 413, 405 for GET and
 DELETE; a client pinned
 to 2026-07-28 lists the tools, searches, reads and reads a resource; the
-skills; a client of the SDK 2 in 2025 mode and a client of the SDK 1.
+skills; a client of the SDK 2 in 2025 mode and a client of the SDK 1;
+the comment tools over a store in memory: absent without one, listed,
+read, written and answered, a bundle the agent may not see hidden, a
+refusal of the store as an error, in both protocols.

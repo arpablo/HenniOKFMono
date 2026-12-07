@@ -7,6 +7,7 @@ import { StreamableHTTPClientTransport as LegacyTransport } from "@modelcontextp
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { buildIndex } from "@okfmono/okf-index/build";
 import { createOkfMcpHandler } from "@okfmono/okf-mcp/handler";
+import type { McpComment, McpComments } from "@okfmono/okf-mcp/comments";
 import { pageUri } from "@okfmono/okf-mcp/server";
 import { FIXTURES, cleanUp, setIndex, tempDir } from "../../../test-support/helpers";
 
@@ -43,6 +44,62 @@ const handler = createOkfMcpHandler({
 });
 const fetchVia: typeof fetch = (input, init) => handler.fetch(new Request(input, init));
 
+/**
+ * A store of comments in memory, as an application would hand it over: the
+ * agent sees every comment, the reader none, and a comment of a bundle the
+ * agent may not see stays hidden.
+ */
+const kept: McpComment[] = [];
+const commentOf = (c: Partial<McpComment> & Pick<McpComment, "bundle" | "route">) => {
+  const at = new Date(Date.UTC(2026, 11, 1, 0, kept.length)).toISOString();
+  const comment: McpComment = {
+    id: kept.length + 1,
+    pageTitle: c.route,
+    element: "",
+    kind: "page",
+    excerpt: "",
+    text: "",
+    name: "Lena",
+    state: "open",
+    created: at,
+    changed: at,
+    history: [],
+    ...c,
+  };
+  kept.push(comment);
+  return comment;
+};
+const store: McpComments = (caller) =>
+  caller.username !== "agent"
+    ? null
+    : {
+        list: async ({ page, state }) =>
+          kept
+            .filter((c) => !page || (c.bundle === page.bundle && c.route === page.route))
+            .filter((c) => state === "all" || c.state === state)
+            .reverse(),
+        get: async (id) => kept.find((c) => c.id === id) ?? null,
+        create: async ({ bundle, route, pageTitle, text }) => ({
+          comment: commentOf({ bundle, route, pageTitle, text, name: "Agent" }),
+        }),
+        reply: async (id, text) => {
+          const c = kept.find((k) => k.id === id)!;
+          if (c.state === "archived") return { error: "The comment is archived." };
+          c.history.push({ at: c.changed, name: "Agent", text });
+          return { comment: c };
+        },
+      };
+const commenting = createOkfMcpHandler({
+  name: "okf-test",
+  version: "1.0.0",
+  identify: async (request) =>
+    request.headers.get("authorization") === `Bearer ${TOKEN}`
+      ? { id: "agent-1", username: "agent", via: "apiKey", mayUseMcp: true }
+      : null,
+  bundles: () => new Set(["okf-acme-retail"]),
+  comments: store,
+});
+
 beforeAll(() => {
   const dir = tempDir("mcp");
   restore = setIndex(dir);
@@ -59,6 +116,7 @@ beforeAll(() => {
 });
 afterAll(async () => {
   await handler.close();
+  await commenting.close();
   restore();
   cleanUp();
 });
@@ -67,13 +125,13 @@ const auth = { token: async () => TOKEN };
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the tools answer JSON of known shape
 const json = (r: { structuredContent?: unknown }) => r.structuredContent as Record<string, any>;
 
-async function modern() {
+async function modern(via: typeof fetch = fetchVia) {
   const client = new Client(
     { name: "test", version: "1" },
     { versionNegotiation: { mode: { pin: "2026-07-28" } } },
   );
   await client.connect(
-    new StreamableHTTPClientTransport(URL_, { fetch: fetchVia, authProvider: auth }),
+    new StreamableHTTPClientTransport(URL_, { fetch: via, authProvider: auth }),
   );
   return client;
 }
@@ -223,6 +281,104 @@ describe("the 2025 protocol", () => {
       structuredContent?: unknown;
     };
     expect(json(result).bundles).toHaveLength(2);
+    await client.close();
+  });
+});
+
+describe("the comments", () => {
+  const via: typeof fetch = (input, init) => commenting.fetch(new Request(input, init));
+
+  it("are no tools where the application keeps none", async () => {
+    const client = await modern();
+    const { tools } = await client.listTools();
+    expect(tools.some((t) => t.name.includes("comment"))).toBe(false);
+    await client.close();
+  });
+
+  it("are listed, read, written and answered as the account of the key", async () => {
+    kept.length = 0;
+    const route = "tables/orders";
+    commentOf({ bundle: "okf-acme-retail", route, text: "Which currency?" });
+    commentOf({ bundle: "okf-acme-retail", route: "x", text: "Done.", state: "archived" });
+    commentOf({ bundle: "okf-appendix-a", route: "y", text: "Hidden bundle." });
+    const client = await modern(via);
+    const { tools } = await client.listTools();
+    const names = tools.map((t) => t.name);
+    for (const name of [
+      "list_comments",
+      "get_comment",
+      "comment_on_page",
+      "reply_to_comment",
+    ]) {
+      expect(names, name).toContain(name);
+    }
+    const writes = tools.filter((t) => !t.annotations?.readOnlyHint).map((t) => t.name);
+    expect(writes.sort()).toEqual(["comment_on_page", "reply_to_comment"]);
+
+    const open = json(await client.callTool({ name: "list_comments", arguments: {} }));
+    expect(open.total).toBe(1);
+    expect(open.comments[0]).toMatchObject({
+      id: 1,
+      text: "Which currency?",
+      author: "Lena",
+      state: "open",
+      place: { kind: "page", element: null },
+    });
+    const all = json(
+      await client.callTool({ name: "list_comments", arguments: { state: "all", limit: 1 } }),
+    );
+    expect(all.total).toBe(2);
+    expect(all.comments).toHaveLength(1);
+    const hidden = await client.callTool({ name: "get_comment", arguments: { id: 3 } });
+    expect(hidden.isError).toBe(true);
+    const lone = await client.callTool({ name: "list_comments", arguments: { route } });
+    expect(lone.isError).toBe(true);
+
+    const replied = json(
+      await client.callTool({ name: "reply_to_comment", arguments: { id: 1, text: "Euro." } }),
+    );
+    expect(replied.comment.replies).toEqual([
+      { at: expect.any(String), author: "Agent", text: "Euro." },
+    ]);
+    const refused = await client.callTool({
+      name: "reply_to_comment",
+      arguments: { id: 2, text: "Again." },
+    });
+    expect(refused.isError).toBe(true);
+    expect(JSON.stringify(refused.content)).toContain("archived");
+
+    const hit = json(
+      await client.callTool({
+        name: "search",
+        arguments: { query: "revenue", bundle: "okf-acme-retail" },
+      }),
+    ).hits[0];
+    const created = json(
+      await client.callTool({
+        name: "comment_on_page",
+        arguments: { bundle: hit.bundle, route: hit.route, text: "A source is missing." },
+      }),
+    ).comment;
+    expect(created).toMatchObject({ author: "Agent", pageTitle: hit.title, route: hit.route });
+    expect(created.uri).toBe(pageUri(hit.bundle, hit.route));
+    const nowhere = await client.callTool({
+      name: "comment_on_page",
+      arguments: { bundle: "okf-appendix-a", route: "y", text: "No." },
+    });
+    expect(nowhere.isError).toBe(true);
+    await client.close();
+  });
+
+  it("reach the 2025 protocol too", async () => {
+    const client = new LegacyClient({ name: "old", version: "1" });
+    await client.connect(
+      new LegacyTransport(URL_, {
+        fetch: via,
+        requestInit: { headers: { authorization: `Bearer ${TOKEN}` } },
+      }),
+    );
+    const { tools } = await client.listTools();
+    expect(tools.some((t) => t.name === "list_comments")).toBe(true);
     await client.close();
   });
 });

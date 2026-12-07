@@ -160,6 +160,10 @@ describe("the instructions for agents", () => {
       "page_links",
       "list_tags",
       "pages_with_tag",
+      "list_comments",
+      "get_comment",
+      "reply_to_comment",
+      "comment_on_page",
     ]) {
       expect(text).toContain(`\`${tool}\``);
     }

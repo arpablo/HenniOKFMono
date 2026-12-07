@@ -6,6 +6,7 @@ import {
   listComments,
   mayComment,
   moderates,
+  seesAll,
 } from "@okfmono/okf-comments/comments";
 import { type CommentState, isState } from "@okfmono/okf-comments/model";
 import {
@@ -295,7 +296,7 @@ export async function CommentsPage({
 }) {
   const current = await pageRequires("comment", COMMENTS_PATH);
   const query = await searchParams;
-  const all = moderates(current);
+  const all = seesAll(current);
   const asked = param(query, "state");
   const state: CommentState | "all" = asked === "all" || isState(asked) ? asked : "open";
   // Every comment the account may see gives the choices; the filter picks among them.
@@ -380,7 +381,7 @@ export async function CommentsPage({
           reset: bundle || author ? address({ state, bundle: "", author: "" }) : null,
         }}
         total={matching.length}
-        canArchive={all}
+        canArchive={moderates(current)}
         locale={locale}
         t={{ comments: t.comments, commentList: t.commentList }}
       />
