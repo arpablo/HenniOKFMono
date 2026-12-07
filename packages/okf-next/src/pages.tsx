@@ -270,8 +270,10 @@ export async function PageCommentMode({
 /**
  * Every comment an account may see, the latest change first: a user his
  * own, the admin every one, who also archives and reopens them here. The
- * filter `state` in the address: `open` (the default), `archived` or
- * `all`. `place` tells for a comment where its page lies now, null when it
+ * filters in the address: `state` (`open`, the default, `archived` or
+ * `all`), `bundle` (a slug) and, for the admin, `author` (the id of an
+ * account); the choices are the bundles and authors of the comments the
+ * account sees, and a value that is none of them counts as no filter. `place` tells for a comment where its page lies now, null when it
  * left the index, and which bundle it belongs to.
  */
 export async function CommentsPage({
@@ -286,31 +288,61 @@ export async function CommentsPage({
   t: Pick<OkfLabels, "comments" | "commentList">;
 }) {
   const current = await pageRequires("comment", COMMENTS_PATH);
-  const asked = param(await searchParams, "state");
-  const chosen: CommentState | "all" = asked === "all" || isState(asked) ? asked : "open";
-  const comments = await listComments(current, {
-    states: chosen === "all" ? null : [chosen],
-  });
-  const entries: CommentEntry[] = comments.map((c) => ({
-    id: c.id,
-    pageTitle: c.pageTitle,
-    element: c.element,
-    kind: c.kind,
-    excerpt: c.excerpt,
-    text: c.text,
-    name: c.name,
-    state: c.state,
-    created: c.created,
-    changed: c.changed,
-    history: c.history,
-    ...place(c),
-  }));
-  const link = (state: CommentState | "all", label: string) => ({
-    label,
-    href: state === "open" ? COMMENTS_PATH : `${COMMENTS_PATH}?state=${state}`,
-    current: chosen === state,
-  });
+  const query = await searchParams;
   const all = moderates(current);
+  const asked = param(query, "state");
+  const state: CommentState | "all" = asked === "all" || isState(asked) ? asked : "open";
+  // Every comment the account may see gives the choices; the filter picks among them.
+  const every = await listComments(current);
+  const places = new Map(every.map((c) => [c.id, place(c)]));
+  const bundles = new Map<string, string>();
+  const authors = new Map<string, string>();
+  for (const c of every) {
+    if (!bundles.has(c.bundle)) bundles.set(c.bundle, places.get(c.id)!.context);
+    // The latest change comes first: its name is the newest of the account.
+    if (!authors.has(c.account)) authors.set(c.account, c.name);
+  }
+  const sorted = (m: Map<string, string>) =>
+    [...m]
+      .map(([value, label]) => ({ value, label }))
+      .sort((a, b) => a.label.localeCompare(b.label, locale));
+  const bundle = bundles.has(param(query, "bundle") ?? "") ? param(query, "bundle")! : "";
+  const author =
+    all && authors.has(param(query, "author") ?? "") ? param(query, "author")! : "";
+  const entries: CommentEntry[] = every
+    .filter(
+      (c) =>
+        (state === "all" || c.state === state) &&
+        (!bundle || c.bundle === bundle) &&
+        (!author || c.account === author),
+    )
+    .map((c) => ({
+      id: c.id,
+      pageTitle: c.pageTitle,
+      element: c.element,
+      kind: c.kind,
+      excerpt: c.excerpt,
+      text: c.text,
+      name: c.name,
+      state: c.state,
+      created: c.created,
+      changed: c.changed,
+      history: c.history,
+      ...places.get(c.id)!,
+    }));
+  const address = (to: { state: CommentState | "all"; bundle: string; author: string }) => {
+    const q = new URLSearchParams();
+    if (to.state !== "open") q.set("state", to.state);
+    if (to.bundle) q.set("bundle", to.bundle);
+    if (to.author) q.set("author", to.author);
+    const text = q.toString();
+    return text ? `${COMMENTS_PATH}?${text}` : COMMENTS_PATH;
+  };
+  const link = (to: CommentState | "all", label: string) => ({
+    label,
+    href: address({ state: to, bundle, author }),
+    current: state === to,
+  });
   return (
     <main className={frame}>
       <h1 className="okf-title">{t.commentList.title}</h1>
@@ -322,6 +354,15 @@ export async function CommentsPage({
           link("archived", t.comments.states.archived),
           link("all", t.commentList.all),
         ]}
+        choice={{
+          action: COMMENTS_PATH,
+          state: state === "open" ? "" : state,
+          bundles: sorted(bundles),
+          bundle,
+          authors: all ? sorted(authors) : null,
+          author,
+          reset: bundle || author ? address({ state, bundle: "", author: "" }) : null,
+        }}
         canArchive={all}
         locale={locale}
         t={{ comments: t.comments, commentList: t.commentList }}

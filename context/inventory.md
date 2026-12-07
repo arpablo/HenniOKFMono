@@ -112,7 +112,7 @@ State: 2026-12-06.
 | `accounts.tsx` | signing in, first admin, menu, own account, user management (client) | `AccountState`, `AccountAction`, `FirstAdminState`, `FirstAdminAction`, `SignInForm`, `FirstAdminForm`, `SignOutButton`, `AccountMenu`, `AccountManager`, `UserActions`, `UserManager` |
 | `auth-client.ts` | the client of Better Auth (client) | `authClient` |
 | `comment-mode.tsx` | the comment mode of a reading page: places, marks, bar, dialog (client) | `COMMENTS_API`, `COMMENT_PARAM`, `CommentMode` |
-| `comment-list.tsx` | the list of all comments (client) | `CommentEntry`, `placeHref`, `StateLink`, `CommentList` |
+| `comment-list.tsx` | the list of all comments (client) | `CommentEntry`, `placeHref`, `StateLink`, `FilterOption`, `CommentChoice`, `CommentList` |
 | `comment-mode-state.ts` | whether the comment mode is on (client) | `useCommentMode`, `setCommentMode`, `rememberedCommentMode` |
 | `ratings.tsx` | the stars of a page and the favorites (client) | `starWord`, `averageText`, `summaryText`, `Star`, `StarRow`, `RateAction`, `RatingLine`, `FavoriteView`, `FavoriteList` |
 | `contract-card.tsx` | the card of an Attested Computation | `ContractCard` |

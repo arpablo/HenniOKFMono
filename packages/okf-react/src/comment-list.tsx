@@ -48,15 +48,36 @@ export function placeHref(c: Pick<CommentEntry, "id" | "href" | "element">): str
 /** A link of the filter by state. */
 export type StateLink = { label: string; href: string; current: boolean };
 
+/** One choice of a filter: the value in the address and its label. */
+export type FilterOption = { value: string; label: string };
+
+/**
+ * The filter by bundle and author, a form sent by GET to `action`. `state`
+ * goes along hidden when it is not the default; `authors` is null where
+ * the account sees only its own comments; `reset` leads to the list
+ * without both filters, null when none is set.
+ */
+export type CommentChoice = {
+  action: string;
+  state: string;
+  bundles: FilterOption[];
+  bundle: string;
+  authors: FilterOption[] | null;
+  author: string;
+  reset: string | null;
+};
+
 export function CommentList({
   comments,
   filter,
+  choice,
   canArchive,
   locale,
   t,
 }: {
   comments: CommentEntry[];
   filter: StateLink[];
+  choice: CommentChoice;
   canArchive: boolean;
   locale: Locale;
 } & T) {
@@ -107,6 +128,48 @@ export function CommentList({
           {comments.length === 1 ? L.one : format(L.count, { n: comments.length })}
         </span>
       </nav>
+      <form
+        method="get"
+        action={choice.action}
+        className="okf-comment-list__choice"
+        aria-label={L.choice}
+      >
+        {choice.state && <input type="hidden" name="state" value={choice.state} />}
+        <label className="okf-field okf-comment-list__field">
+          <span className="okf-field__label">{L.bundle}</span>
+          <select name="bundle" defaultValue={choice.bundle} className="okf-input">
+            <option value="">{L.allBundles}</option>
+            {choice.bundles.map((b) => (
+              <option key={b.value} value={b.value}>
+                {b.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        {choice.authors && (
+          <label className="okf-field okf-comment-list__field">
+            <span className="okf-field__label">{L.author}</span>
+            <select name="author" defaultValue={choice.author} className="okf-input">
+              <option value="">{L.allAuthors}</option>
+              {choice.authors.map((a) => (
+                <option key={a.value} value={a.value}>
+                  {a.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        <div className="okf-row-actions">
+          <button type="submit" className="okf-button">
+            {L.apply}
+          </button>
+          {choice.reset && (
+            <a href={choice.reset} className="okf-button">
+              {L.reset}
+            </a>
+          )}
+        </div>
+      </form>
       {failed && (
         <p className="okf-notice" data-kind="error" role="alert">
           {failed}

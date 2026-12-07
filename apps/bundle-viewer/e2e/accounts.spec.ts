@@ -127,6 +127,13 @@ test.describe("as a user", () => {
     await expect(item).toContainText("Listed for the user.");
     await expect(item).toContainText("The page as a whole");
     await expect(item.getByRole("button", { name: "Archive" })).toHaveCount(0);
+    // A user sees only his own comments: there is no choice of the author.
+    const choice = page.getByRole("form", { name: "Filter by bundle and author" });
+    await expect(choice.getByLabel("Author")).toHaveCount(0);
+    await choice.getByLabel("Bundle").selectOption("lamp-manual");
+    await choice.getByRole("button", { name: "Filter" }).click();
+    await expect(page).toHaveURL(/bundle=lamp-manual/);
+    await expect(item).toBeVisible();
     await accessible(page);
     await item.getByRole("link", { name: "Open at its place" }).click();
     const dialog = page.getByRole("dialog", { name: "Comments" });
@@ -202,7 +209,18 @@ test.describe("as an admin", () => {
     await page.goto("/comments");
     const item = page.locator(`[data-comment="${id}"]`);
     await expect(item).toContainText(ACCOUNTS.user.name);
+    const choice = page.getByRole("form", { name: "Filter by bundle and author" });
+    await choice.getByLabel("Author").selectOption({ label: ACCOUNTS.user.name });
+    await choice.getByLabel("Bundle").selectOption("lamp-manual");
+    await choice.getByRole("button", { name: "Filter" }).click();
+    await expect(page).toHaveURL(/author=.*bundle=|bundle=.*author=/);
+    await expect(item).toBeVisible();
+    await expect(
+      page.locator("[data-comment]").filter({ hasNotText: ACCOUNTS.user.name }),
+    ).toHaveCount(0);
     await accessible(page);
+    await page.getByRole("link", { name: "Reset filter" }).click();
+    await expect(page).toHaveURL(/\/comments$/);
     await item.getByRole("button", { name: "Archive" }).click();
     await expect(item).toHaveCount(0);
     await page.getByRole("link", { name: "Archived", exact: true }).click();

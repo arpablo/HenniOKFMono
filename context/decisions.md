@@ -135,6 +135,8 @@ On 2026-12-06:
     the states open and archived; the simple comments below the page go.
     Determinations DU to DY.
 30. **A page that lists all comments** (2026-12-08). Determination DZ.
+31. **A filter by bundle and author in that list** (2026-12-08).
+    Determination EA.
 
 ## Determined by Claude, confirmed
 
@@ -692,4 +694,15 @@ AT to BG were withdrawn by decision 17.
   "Comments" stands in the header after "Favorites" for whoever may
   comment. No filter by bundle or author and no paging.
 
-The next determination gets the letters EA.
+- **EA. The filter by bundle and author** (decision 31): a form sent by
+  GET to `/comments` with two selects, "All bundles" and "All authors"
+  first, the button "Filter" and "Reset filter" while one is set; the
+  state stays as a hidden field, and the links of the state keep both
+  filters. The choices are the bundles (by their title) and the authors
+  (by their newest name, the value the id of the account) of every
+  comment the account sees, of every state; an unknown value counts as
+  no filter. Only the admin gets the author, since a user sees only his
+  own comments. The list is filtered after reading every visible
+  comment, without a query of its own.
+
+The next determination gets the letters EB.

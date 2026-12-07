@@ -712,6 +712,13 @@ export const okfDe: OkfLabels = {
     none: "Hier gibt es keinen Kommentar.",
     gone: "Die Seite gibt es nicht mehr.",
     atPlace: "An der Stelle öffnen",
+    choice: "Nach Bundle und Autor filtern",
+    bundle: "Bundle",
+    allBundles: "Alle Bundles",
+    author: "Autor",
+    allAuthors: "Alle Autoren",
+    apply: "Filtern",
+    reset: "Filter zurücksetzen",
   },
   comments: {
     mode: "Kommentar-Modus",

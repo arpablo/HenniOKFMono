@@ -714,6 +714,13 @@ export const okfEn = {
     none: "No comment here.",
     gone: "The page is no longer there.",
     atPlace: "Open at its place",
+    choice: "Filter by bundle and author",
+    bundle: "Bundle",
+    allBundles: "All bundles",
+    author: "Author",
+    allAuthors: "All authors",
+    apply: "Filter",
+    reset: "Reset filter",
   },
   comments: {
     mode: "Comment mode",
