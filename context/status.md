@@ -290,6 +290,9 @@ Update after every step.
   `reply_to_comment` in `comments` of `@okfmono/okf-mcp`, the store
   `mcpComments` in `@okfmono/okf-next`, the permission `review`; the
   agent comments and answers as its own account.
+- **Three bundles in the folder Knowledge** (decision 35, determination
+  ED): `knowledge/` as HenniOKFMono, and in `manuals/` the bundles
+  HenniOKFQuickstart and HenniOKFManual.
 
 ## Open
 

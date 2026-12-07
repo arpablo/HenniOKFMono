@@ -1,0 +1,62 @@
+---
+type: Guide
+title: Connecting an agent
+description: The agent account, the API key, and the commands for Claude Code, Codex and other clients.
+tags: [manual, llms, mcp, agents, setup]
+generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+---
+
+# What is needed
+
+| Detail | Value |
+| --- | --- |
+| address of the MCP server | `https://<subdomain>.<domain>/mcp` |
+| transport | Streamable HTTP without a session; MCP 2026-07-28 and the revisions of 2025 |
+| name of the server | `okf-bundle-viewer` |
+| signing in | the header `Authorization: Bearer <key>` with the API key of an account with the role **agent**; a browser session is not accepted |
+
+# Step by step
+
+1. **The account.** An admin creates an account with the role agent and
+   a key on its card ([Accounts and API keys](../admins/accounts-and-keys.md)).
+   The key begins with `okfa_` and is shown once.
+2. **The variable.** Put the key into the variable
+   `OKF_BUNDLE_VIEWER_KEY` of the environment the agent runs in, not
+   into a chat or a file that is shared.
+3. **The server.** Claude Code, for every project of the user:
+
+   ```bash
+   claude mcp add --scope user --transport http okf-bundle-viewer https://<subdomain>.<domain>/mcp --header "Authorization: Bearer $OKF_BUNDLE_VIEWER_KEY"
+   ```
+
+   Codex:
+
+   ```bash
+   codex mcp add okf-bundle-viewer --url https://<subdomain>.<domain>/mcp --bearer-token-env-var OKF_BUNDLE_VIEWER_KEY
+   ```
+
+   Another client: an MCP server of the type Streamable HTTP with the
+   address and the header above.
+4. **A new session.** A server added just now is often ready only in a
+   new session of the agent.
+5. **The check.** The tool `list_bundles` names the bundles.
+
+# The shortcut
+
+The viewer delivers these instructions for agents itself, with its own
+address filled in, at `https://<subdomain>.<domain>/agents.md`. Often
+it is enough to give an agent that link. `/llms.txt` orients a language
+model in the viewer, and `/openapi.json` lists every HTTP route.
+
+# Answers of the server
+
+| Answer | Meaning |
+| --- | --- |
+| 401 | no key, a wrong key, or a browser session instead of one |
+| 403 | the key belongs to an account with another role |
+| 405 | GET or DELETE; the server takes only POST |
+| 413 | more than 16 MB in one message |
+| 503 | the viewer has not read its bundles yet; try again shortly |
+
+Revoking the key, banning the account or changing its role ends the
+access at once.

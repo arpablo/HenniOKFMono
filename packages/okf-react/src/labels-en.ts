@@ -423,7 +423,10 @@ export const okfEn = {
         name: "Admin",
         text: "everything; also accounts, all comments and archiving them",
       },
-      agent: { name: "Agent", text: "an agent that reads over MCP with an API key" },
+      agent: {
+        name: "Agent",
+        text: "an agent that reads and comments over MCP with an API key",
+      },
     },
     errors: {
       failed: "That did not work.",

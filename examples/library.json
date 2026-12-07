@@ -2,7 +2,8 @@
   "title": "OKF examples",
   "sources": [
     { "id": "examples", "kind": "directory", "directory": ".", "layout": "collection" },
-    { "id": "knowledge", "kind": "directory", "directory": "../knowledge", "layout": "bundle" }
+    { "id": "knowledge", "kind": "directory", "directory": "../knowledge", "layout": "bundle" },
+    { "id": "manuals", "kind": "directory", "directory": "../manuals", "layout": "collection" }
   ],
   "folders": [
     {
@@ -11,6 +12,10 @@
       "bundles": ["okf-acme-retail", "okf-ga4", "okf-stackoverflow", "okf-crypto-bitcoin"]
     },
     { "id": "machines", "name": "Machines", "bundles": ["fina-s1"] },
-    { "id": "knowledge", "name": "Knowledge", "bundles": ["knowledge"] }
+    {
+      "id": "knowledge",
+      "name": "Knowledge",
+      "bundles": ["knowledge", "henniokf-quickstart", "henniokf-manual"]
+    }
   ]
 }

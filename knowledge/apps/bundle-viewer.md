@@ -3,7 +3,7 @@ type: Application
 title: Bundle viewer
 description: The web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T18:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:00:00Z" }
 ---
 
 # What it is for
@@ -316,9 +316,10 @@ output of Next.js (`output: "standalone"` with the root of the workspace
 as `outputFileTracingRoot` in `next.config.ts`): Node 22 with `git`, the
 user `node` (UID 1000), port 3000, the data directory `/data`, and as seed
 an empty `library.json` (`/app/seed/library.json`) or the example bundles
-(`/app/examples/library.json`, with this bundle as a second source in the
-folder Knowledge, which the image copies to `/app/knowledge`), or the same
-from GitHub (`/app/examples/library-github.json`, with the token in
+(`/app/examples/library.json`, with this bundle and the two handbooks of
+`manuals/` as further sources in the folder Knowledge, which the image
+copies to `/app/knowledge` and `/app/manuals`), or the same from GitHub
+(`/app/examples/library-github.json`, with the token in
 `OKF_SOURCE_OKFMONO`). The container reads the tokens of Git sources from
 `docker/sources.env` or from the `.env` of the project. `docker/compose.vps.yml` runs it behind
 Traefik, after a short service `data-owner` that gives the data directory

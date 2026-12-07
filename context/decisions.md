@@ -141,6 +141,12 @@ On 2026-12-06:
 33. **Comments in the MCP tools** (2026-12-08). Determination EC.
 34. **Determination EC confirmed** (2026-12-08), as it stands below under
     "Determined by Claude, confirmed".
+35. **Three bundles in the folder Knowledge** (2026-12-08): HenniOKFMono
+    (the bundle `knowledge/`), HenniOKFQuickstart (installing, purpose and
+    use, and the basics of OKF, for people with little IT know-how, in the
+    style of a book "for Dummies") and HenniOKFManual (the use for every
+    role: admin, user, guest, language model; a quick installation and one
+    with Docker). Determination ED.
 
 ## Determined by Claude, confirmed
 
@@ -737,4 +743,20 @@ Confirmed with decision 34 (2026-12-08):
   page 1; the count above the list names every comment after the
   filters. `Paging` takes only the labels of the search.
 
-The next determination gets the letters ED.
+- **ED. The three bundles of the folder Knowledge** (decision 35): the
+  two new bundles lie in `manuals/henniokf-quickstart/` and
+  `manuals/henniokf-manual/`, read by one source `manuals` with the
+  layout collection in `examples/library.json` (directory) and
+  `examples/library-github.json` (Git, path `manuals`, token
+  `OKF_SOURCE_OKFMONO`); the image copies `manuals/`, and the workflow
+  "Sync" watches it. `knowledge/` keeps its slug and is titled
+  HenniOKFMono. Both are English, as every file of the repository. The
+  style "for Dummies" comes from short boxes Tip, Remember, Warning and
+  Technical stuff, without the brand. The quick installation runs from
+  the source code on port 3382; the one with Docker covers `docker run`
+  on one's own computer, Compose with Traefik on a VPS, and the Docker
+  Manager of Hostinger. The tiles of the folder stand in the order of
+  their titles. The text of the role agent names commenting too.
+  `tests/knowledge.test.ts` checks all three bundles.
+
+The next determination gets the letters EE.

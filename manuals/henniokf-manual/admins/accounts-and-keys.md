@@ -1,0 +1,43 @@
+---
+type: Guide
+title: Accounts and API keys
+description: Creating accounts, roles, passwords, banning and deleting, and the API keys of agents.
+tags: [manual, admins, accounts, api-keys]
+generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+---
+
+# The user management
+
+The gear, then **Users**, leads to `/users`. Every account stands as a
+card with its name, username and role.
+
+| Action | How |
+| --- | --- |
+| create an account | **New account**: name, username, initial password, role; **Create** |
+| change the role | **Set role** on the card |
+| set a new password | **New password**, **Set password**; the person changes it under **Account** afterwards |
+| ban | **Ban**: the account counts as nobody at once, with its keys; **Unban** reverses it |
+| delete | **Delete**; its comments and ratings stay, with the name at the time of writing |
+
+The last admin who is not banned can be neither deleted, nor banned, nor
+demoted. The roles and their rights are in
+[Roles and rights](../overview/roles-and-rights.md).
+
+> **Tip:** give the initial password in person or by phone, and ask the
+> person to change it at once.
+
+# API keys for agents
+
+Only an account with the role **agent** gets API keys. On its card:
+
+1. Enter a label such as "Claude Code" and **Create key**.
+2. The key, starting with `okfa_`, is shown **only now**. Copy it and
+   hand it to the person who connects the agent
+   ([Connecting an agent](../llms/connecting.md)).
+3. **Revoke** ends a key at once.
+
+The viewer keeps only a hash of the key and its first characters; nobody
+can read it again.
+
+> **Warning:** a key is a password. Never send it in a chat, an e-mail
+> or a ticket that others read; never put it into an address.

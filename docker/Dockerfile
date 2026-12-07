@@ -65,8 +65,10 @@ COPY --from=build /repo/apps/bundle-viewer/public ./apps/bundle-viewer/public
 # The seeds of a library: an empty one, the default, and the example bundles.
 COPY docker/library.json ./seed/library.json
 COPY examples ./examples
-# The bundle that explains the repository, a source of examples/library.json.
+# The bundle that explains the repository and the two handbooks of the
+# viewer, sources of examples/library.json.
 COPY knowledge ./knowledge
+COPY manuals ./manuals
 # The backup as a service of its own (docker/compose.vps.yml).
 COPY docker/backup-loop.mjs ./docker/backup-loop.mjs
 

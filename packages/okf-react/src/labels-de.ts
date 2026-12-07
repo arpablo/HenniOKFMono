@@ -419,7 +419,10 @@ export const okfDe: OkfLabels = {
     roles: {
       user: { name: "Benutzer", text: "liest, kommentiert und sieht die eigenen Kommentare" },
       admin: { name: "Admin", text: "alles; dazu Konten, alle Kommentare und ihr Archivieren" },
-      agent: { name: "Agent", text: "ein Agent, der mit API-Schlüssel über MCP liest" },
+      agent: {
+        name: "Agent",
+        text: "ein Agent, der mit API-Schlüssel über MCP liest und kommentiert",
+      },
     },
     errors: {
       failed: "Das hat nicht geklappt.",

@@ -43,5 +43,12 @@ explains the structure and the packages of this repository, for people and
 for language models. Start with
 [`knowledge/guide/start-here.md`](knowledge/guide/start-here.md).
 
+The folder [`manuals/`](manuals/) holds two more bundles for the people
+who use the viewer: [`henniokf-quickstart`](manuals/henniokf-quickstart/index.md),
+the viewer and OKF in plain words for beginners, and
+[`henniokf-manual`](manuals/henniokf-manual/index.md), the handbook for
+guests, users, admins and language models, with the quick installation
+and the installation with Docker.
+
 Licensed under the Apache License 2.0; see [LICENSE](LICENSE) and
 [NOTICE](NOTICE).

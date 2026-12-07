@@ -1,0 +1,52 @@
+---
+type: Guide
+title: Commenting
+description: The comment mode, comments on a place or the whole page, replies, and the list of all own comments.
+tags: [manual, users, comments]
+generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+---
+
+# The comment mode
+
+The **speech bubble** in the header switches the comment mode on and
+off; the browser remembers it. While it is on:
+
+- every paragraph, list item, table, heading and image of a page is a
+  **place** to comment on; a mark shows the number of its open comments;
+- a bar at the bottom says "Comment mode: choose a paragraph, list item,
+  table, heading or image", with **Comments on this page** and **End**.
+
+# Writing a comment
+
+1. Click a place, or press Enter on it. A dialog opens with the excerpt
+   of the place and its comments.
+2. Write under **New comment** and click **Save comment**.
+
+For the page as a whole, click **Comments on this page** in the bar.
+A comment whose place no longer exists, because the page changed, stands
+with the page as a whole, marked "Place no longer found".
+
+The text stays text: markup is shown as written. Up to 4000 characters.
+
+# Replying
+
+**Reply** under a comment, write, **Send reply**. Replies stand below the
+comment with name and time. You see your own comments and answer them;
+the admin sees and answers every one.
+
+# Open and archived
+
+A comment is **open** until the admin archives it, once it is settled.
+**Show archived** in the dialog shows archived ones. Nothing is ever
+deleted.
+
+# The list of comments
+
+**Comments** in the header lists every comment you may see, the latest
+change first: its page, bundle, place, state, author, text and replies.
+Links filter by state (open, archived, all), a form by bundle; 20 stand on
+a page. **Open at its place** opens the page in the comment mode with the
+dialog of the place.
+
+> **Remember:** a comment is kept by the viewer, never in the bundle.
+> Whoever maintains the bundle reads the comments and changes the page.

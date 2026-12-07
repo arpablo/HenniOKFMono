@@ -1,0 +1,54 @@
+---
+type: Guide
+title: Updates and backups
+description: Updating to a new version, going back, the daily backup and the restore.
+tags: [manual, installation, docker, backup, update]
+generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+---
+
+# Updating
+
+With the image from the registry:
+
+```bash
+docker compose -f /opt/okf-bundle-viewer/docker/compose.vps.yml up -d
+```
+
+pulls a new `latest` and replaces the container; the data stays. In the
+Docker Manager, the button "Update" does the same. With an image built on
+the server, first `git pull` and `docker/build.sh -t okf-bundle-viewer`.
+
+**Going back:** name an earlier tag, the short commit or the date, in
+`docker/.env`, such as
+`OKF_IMAGE=ghcr.io/<github-user>/okf-bundle-viewer:<commit>`, and run
+`up -d` again. `/status` shows the version that runs.
+
+# The daily backup
+
+The service `backup` of the Compose file writes an archive at its start
+and then every 24 hours to `/srv/okf-bundle-viewer-backup`, and removes
+archives older than 14 days. The archive holds `library.json`,
+`users/`, `styles/` and `folder-images/`; the database of the
+accounts is copied with the backup function of SQLite and checked. The
+index and the fetched sources are not backed up: they are built anew.
+
+Where there is a terminal, `docker/backup.sh` does the same through
+cron, and `BACKUP_COPY_TO` names an `rsync` target for a second copy.
+
+> **Warning:** a backup on the same server does not survive the loss of
+> the server. Copy the archives elsewhere regularly, or use the snapshots
+> of your provider.
+
+# Restoring
+
+```bash
+docker compose -f /opt/okf-bundle-viewer/docker/compose.vps.yml down
+mkdir -p /srv/okf-bundle-viewer.restore
+tar -xzf /srv/okf-bundle-viewer-backup/okf-bundle-viewer-<time>.tar.gz -C /srv/okf-bundle-viewer.restore
+mv /srv/okf-bundle-viewer /srv/okf-bundle-viewer.old
+mv /srv/okf-bundle-viewer.restore /srv/okf-bundle-viewer
+chown -R 1000:1000 /srv/okf-bundle-viewer
+docker compose -f /opt/okf-bundle-viewer/docker/compose.vps.yml up -d
+```
+
+Remove `/srv/okf-bundle-viewer.old` once everything works.

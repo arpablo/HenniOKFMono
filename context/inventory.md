@@ -192,7 +192,7 @@ State: 2026-12-06.
 | `okf-acme-retail/`, `okf-ga4/`, `okf-stackoverflow/`, `okf-crypto-bitcoin/` | the example bundles of the OKF project, Apache 2.0, keys `x-` removed |
 | `fina-s1/` | the bundle of a coffee machine, CC BY 4.0, keys `x-` removed |
 | `LICENSE-APACHE-2.0`, `THIRD-PARTY.md`, `README.md` | licence, origins and changes, how to show them |
-| `library.json` | a library file for `apps/bundle-viewer` with three folders, `../knowledge` as its second source |
+| `library.json` | a library file for `apps/bundle-viewer` with three folders, `../knowledge` and `../manuals` (collection) as further sources |
 | `library-github.json` | the same library from GitHub, with the token in `OKF_SOURCE_OKFMONO` |
 
 ## Tests
@@ -235,7 +235,7 @@ State: 2026-12-06.
 | `tests/examples.test.ts` | the bundles of `examples/`, without keys `x-` |
 | `tests/sources.test.ts` | from a list of sources to the index |
 | `tests/styles.test.ts` | the style sheet compiled with the Tailwind CLI, also with fonts and variants |
-| `tests/knowledge.test.ts` | the bundle `knowledge/` |
+| `tests/knowledge.test.ts` | the bundles `knowledge/`, `manuals/henniokf-quickstart/` and `manuals/henniokf-manual/` |
 | `tests/pipeline.test.tsx` | from a directory of bundles to a rendered page |
 
 `test-support/routes.ts`: `routeFiles`. `test-support/helpers.ts`: `tempDir`, `cleanUp`, `CASE_SENSITIVE`, `writeFiles`, `makeBundle`, `FIXTURES`, `upstreamBundles`, `setIndex`, `PASSWORD`, `setAccounts`, `signInAs`, `idOf`.
@@ -255,4 +255,4 @@ State: 2026-12-06.
 
 ## Frame
 
-`package.json` (workspaces, scripts), `package-lock.json`, `tsconfig.json`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.editorconfig`, `.nvmrc`, `.gitignore`, `.github/workflows/check.yml`, `.github/workflows/image.yml`, `.github/workflows/sync.yml`, `INSTALL.md`, `LICENSE`, `NOTICE`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `apps/README.md`, `knowledge/` (34 files).
+`package.json` (workspaces, scripts), `package-lock.json`, `tsconfig.json`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.editorconfig`, `.nvmrc`, `.gitignore`, `.github/workflows/check.yml`, `.github/workflows/image.yml`, `.github/workflows/sync.yml`, `INSTALL.md`, `LICENSE`, `NOTICE`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `apps/README.md`, `knowledge/` (34 files), `manuals/` (two bundles: `henniokf-quickstart`, 12 files; `henniokf-manual`, 33 files).

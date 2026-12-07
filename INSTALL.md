@@ -297,8 +297,8 @@ curl -s -o /dev/null -w '%{http_code}\n' https://<subdomain>.<domain>/status
 3. Sign in. The menu with your name now leads to "Users", "Layout",
    "Status", "Sources" and "Folders".
 4. Under "Users" create further accounts: users read, comment and rate;
-   admins also manage; an agent reads over MCP with an API key, shown
-   once.
+   admins also manage; an agent reads and comments over MCP with an API
+   key, shown once.
 5. Optionally add a passkey under your own account.
 6. The setup token is no longer needed. Empty `OKF_SETUP_TOKEN` in
    `docker/.env` and apply it with `docker compose -f
@@ -436,7 +436,7 @@ T=$(openssl rand -hex 32) && touch /docker/okf-bundle-viewer/sources.env && sed 
 ```
 
 The workflow "Sync" of the repository calls `/sync` after every push to
-`main` that changes `examples/` or `knowledge/`. It needs the repository
+`main` that changes `examples/`, `knowledge/` or `manuals/`. It needs the repository
 variable `OKF_SYNC_URL` (`https://<subdomain>.<domain>`) and the
 secret `OKF_SYNC_TOKEN` with the same word (GitHub: Settings → Secrets
 and variables → Actions); without them it does nothing.

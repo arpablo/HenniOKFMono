@@ -18,6 +18,15 @@
       "path": "knowledge",
       "layout": "bundle",
       "tokenVariable": "OKF_SOURCE_OKFMONO"
+    },
+    {
+      "id": "manuals",
+      "kind": "git",
+      "url": "https://github.com/arpablo/HenniOKFMono",
+      "ref": "main",
+      "path": "manuals",
+      "layout": "collection",
+      "tokenVariable": "OKF_SOURCE_OKFMONO"
     }
   ],
   "folders": [
@@ -27,6 +36,10 @@
       "bundles": ["okf-acme-retail", "okf-ga4", "okf-stackoverflow", "okf-crypto-bitcoin"]
     },
     { "id": "machines", "name": "Machines", "bundles": ["fina-s1"] },
-    { "id": "knowledge", "name": "Knowledge", "bundles": ["knowledge"] }
+    {
+      "id": "knowledge",
+      "name": "Knowledge",
+      "bundles": ["knowledge", "henniokf-quickstart", "henniokf-manual"]
+    }
   ]
 }

@@ -1,11 +1,11 @@
 ---
 okf_version: "0.3"
-title: The OKF monorepo
+title: HenniOKFMono
 description: How this monorepo of packages for applications in the Open Knowledge Format is built, what each package does, how they fit together and how to work in it; written for people and for language models.
 license: Apache-2.0
 ---
 
-# The OKF monorepo
+# HenniOKFMono
 
 This repository holds reusable packages for applications that work with
 bundles in the [Open Knowledge Format](https://okf.md) (OKF): folders of
@@ -13,7 +13,10 @@ Markdown pages with YAML front matter and an `index.md` per folder. The
 packages read bundles, check them against the rules of OKF v0.3, index and
 search them, and render their pages in React.
 
-This folder is itself an OKF 0.3 bundle. It explains the repository to
+Two more bundles describe the application for those who use it, in
+`manuals/`: **HenniOKFQuickstart** in plain words for beginners, and
+**HenniOKFManual** for every role. This folder is itself an OKF 0.3
+bundle. It explains the repository to
 whoever has to work in it, a person or a language model. A model that
 reads it front to back knows the structure, the packages, their public
 modules and the rules of the work before it opens a line of code.

@@ -1,0 +1,123 @@
+---
+type: Guide
+title: Installing with Docker
+description: The image, a container on your own computer, and a server on the internet with Docker Compose and Traefik.
+tags: [manual, installation, docker, compose, traefik, vps]
+generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+---
+
+# The image
+
+The viewer comes as a Docker image: Node 22 with Git, running as the
+user `node` (UID 1000) on port 3000, with its data directory at `/data`.
+The workflow "Image" of the repository builds it after every green check
+and publishes it as `ghcr.io/<github-user>/okf-bundle-viewer`, with the
+tags `latest`, the short commit and the date.
+
+While the package is private, log in once with a personal access token
+(classic) that has only the scope `read:packages`:
+
+```bash
+docker login ghcr.io -u <github-user>
+```
+
+To build it yourself instead, from a clone of the repository (needs
+about 4 GB of memory):
+
+```bash
+docker/build.sh -t okf-bundle-viewer
+```
+
+The image brings three seeds of a library, chosen with `OKF_LIBRARY`:
+
+| `OKF_LIBRARY` | The library starts with |
+| --- | --- |
+| `/app/seed/library.json` (the default) | nothing; the admin adds sources |
+| `/app/examples/library.json` | the example bundles and the three handbooks, from the image |
+| `/app/examples/library-github.json` | the same, fetched from GitHub; needs a read token in `OKF_SOURCE_OKFMONO` |
+
+# On your own computer
+
+```bash
+docker run -d --name okf-bundle-viewer -p 3000:3000 \
+  -e OKF_URL=http://localhost:3000 \
+  -e OKF_LIBRARY=/app/examples/library.json \
+  -e OKF_SETUP_TOKEN=<a long random word> \
+  -v okf-data:/data \
+  ghcr.io/<github-user>/okf-bundle-viewer:latest
+```
+
+Open `http://localhost:3000` and create the first admin
+([The first admin](../admins/first-admin.md)). The volume `okf-data`
+keeps the data across `docker stop`, `docker start` and a new
+container. `OKF_URL` must be the address in the browser: passkeys and
+the session are bound to it.
+
+# On a server on the internet
+
+The repository brings Compose files for a VPS behind
+[Traefik](https://traefik.io), which receives the requests on ports 80
+and 443 and fetches the certificate from Let's Encrypt. The full guide
+with every check is `INSTALL.md` at the root of the repository; these
+are its steps.
+
+1. **The VPS.** Ubuntu 24.04 with Docker and Docker Compose 2.24 or
+   newer. Open only the ports 22, 80 and 443.
+2. **The domain.** An `A` record (and `AAAA` for IPv6) of
+   `<subdomain>.<domain>` points at the VPS.
+3. **Traefik.** If one runs already, note its network, its entry point
+   for HTTPS and its certificate resolver. Otherwise start the one of the
+   repository:
+
+   ```bash
+   docker network create traefik-proxy
+   docker compose -f docker/compose.traefik.yml --env-file docker/.env up -d
+   ```
+
+   Its names are `traefik-proxy`, `websecure` and `letsencrypt`, and it
+   needs `ACME_EMAIL` in `docker/.env`.
+4. **The files.** Clone the repository to `/opt/okf-bundle-viewer`; the
+   VPS needs only its folder `docker/`.
+5. **The settings.**
+
+   ```bash
+   cd /opt/okf-bundle-viewer
+   cp docker/vps.env.example docker/.env
+   chmod 600 docker/.env
+   nano docker/.env
+   ```
+
+   At least `OKF_IMAGE`, `OKF_HOST` (`<subdomain>.<domain>`) and
+   `OKF_SETUP_TOKEN` (`openssl rand -hex 32`); the three names of
+   Traefik if they differ. Every variable is in [Settings](settings.md).
+6. **Start.**
+
+   ```bash
+   docker compose -f /opt/okf-bundle-viewer/docker/compose.vps.yml up -d
+   docker logs okf-bundle-viewer
+   ```
+
+   The log ends with "There is no account yet: create the first admin on
+   the page /sign-in with the setup token."
+7. **The first admin**, then remove `OKF_SETUP_TOKEN` from
+   `docker/.env` and run `up -d` again
+   ([The first admin](../admins/first-admin.md)).
+
+Compose starts three services: `data-owner` gives the data directory to
+UID 1000 and ends ("Exited (0)" is right), `okf-bundle-viewer` is the
+viewer, and `backup` writes a daily backup
+([Updates and backups](updates-and-backups.md)).
+
+> **Warning:** `docker/.env` holds the tokens. Keep it at `chmod 600`,
+> on the server only, and never commit it.
+
+# Checking
+
+```bash
+curl -s -o /dev/null -w '%{http_code}\n' https://<subdomain>.<domain>/
+curl -s -o /dev/null -w '%{http_code}\n' https://<subdomain>.<domain>/status
+```
+
+200 for `/` and 307 for `/status` (it sends a guest to sign in) mean
+that everything runs. Other answers are in
+[Troubleshooting](../admins/troubleshooting.md).

@@ -1,0 +1,42 @@
+---
+type: Reference
+title: The tools
+description: Every tool of the MCP server, the resource of a page and the skill okf-reading.
+tags: [manual, llms, mcp, tools]
+generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+---
+
+# Reading
+
+| Tool | What it gives |
+| --- | --- |
+| `list_bundles` | the bundles: slug, title, description, OKF version, number of pages, conformance, licence |
+| `search` | the full-text search over title, description, tags and text; by `bundle`, `type`, `current` (no deprecated pages), at most 50 hits |
+| `bundle_outline` | the folders and pages of a bundle in reading order, with their routes |
+| `read_page` | the whole file of a page with its facts: kind, type, status, trust tier, due for review, replacement, tags, links in and out |
+| `page_links` | the pages a page links to and those that link to it |
+| `list_tags` | the tags with their counts, of every bundle or one |
+| `pages_with_tag` | the pages that carry a tag |
+
+These tools only read. A page is addressed by the slug of its bundle and
+its **route**, as `search` and `bundle_outline` give it; the start page
+of a bundle has the empty route.
+
+# Comments
+
+| Tool | What it does |
+| --- | --- |
+| `list_comments` | the comments on the pages, the latest change first, by `bundle`, `route` and `state` (`open` by default, `archived`, `all`), with `limit` (at most 50) and `offset`; each with page, place, state, author, text and replies |
+| `get_comment` | one comment by its number |
+| `reply_to_comment` | a reply to a comment |
+| `comment_on_page` | a new comment on a whole page |
+
+The agent writes as its own account: its name stands at its comments and
+replies. Archiving and reopening are left to an admin.
+
+# The resource and the skill
+
+Each page is also a resource `okf://page/<bundle>/<route>` with the
+Markdown file. The server brings the skill **okf-reading**, which says how
+to find, read and cite pages, report trust, and take part in the
+comments.

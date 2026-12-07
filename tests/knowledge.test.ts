@@ -7,17 +7,23 @@ import { conformance, severityOf } from "@okfmono/okf/findings";
 import { parseFrontMatter } from "@okfmono/okf/front-matter";
 
 /**
- * The bundle under knowledge/, read with the reading core of this
- * repository: a conformant OKF 0.3 bundle without any finding, in which
- * every page is listed in the index.md of its folder and carries complete
- * front matter.
+ * The bundles of the repository, read with its reading core: knowledge/,
+ * which explains the repository, and the two handbooks of the bundle
+ * viewer under manuals/. Each is a conformant OKF 0.3 bundle without any
+ * finding, in which every page is listed in the index.md of its folder and
+ * carries complete front matter.
  */
 
-const KNOWLEDGE = fileURLToPath(new URL("../knowledge", import.meta.url));
+const BUNDLES = [
+  { dir: "knowledge", title: "HenniOKFMono", pages: 20 },
+  { dir: "manuals/henniokf-quickstart", title: "HenniOKFQuickstart", pages: 8 },
+  { dir: "manuals/henniokf-manual", title: "HenniOKFManual", pages: 20 },
+];
 const FIELDS = ["type", "title", "description", "tags", "generated"];
 
-describe("knowledge/ as OKF 0.3 bundle", () => {
-  const bundle = readBundle(KNOWLEDGE, "knowledge");
+describe.each(BUNDLES)("$dir as OKF 0.3 bundle", ({ dir, title, pages }) => {
+  const KNOWLEDGE = fileURLToPath(new URL(`../${dir}`, import.meta.url));
+  const bundle = readBundle(KNOWLEDGE, path.basename(dir));
   const list = (level: string) =>
     bundle.findings
       .filter((f) => severityOf(f.code) === level)
@@ -25,8 +31,8 @@ describe("knowledge/ as OKF 0.3 bundle", () => {
 
   it("declares OKF 0.3 with title, description and license", () => {
     expect(bundle.meta.okfVersion).toBe("0.3");
-    expect(bundle.pages.length).toBeGreaterThan(20);
-    expect(bundle.meta.title).toBeTruthy();
+    expect(bundle.pages.length).toBeGreaterThan(pages);
+    expect(bundle.meta.title).toBe(title);
     expect(bundle.meta.description).toBeTruthy();
     expect(bundle.meta.license).toEqual({ kind: "spdx", expression: "Apache-2.0" });
   });

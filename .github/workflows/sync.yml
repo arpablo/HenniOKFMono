@@ -9,7 +9,7 @@ name: Sync
 on:
   push:
     branches: [main]
-    paths: ["examples/**", "knowledge/**"]
+    paths: ["examples/**", "knowledge/**", "manuals/**"]
   workflow_dispatch:
 
 permissions: {}
