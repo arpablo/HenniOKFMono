@@ -218,6 +218,14 @@ On 2026-12-06:
     Concept Profile". A first specification is written as an OKF bundle,
     for the user to review. Decision 4 stands: the packages do not read
     the profile until the user agrees to it. Determinations ER and ES.
+49. **The concept id optional, translations two ways, revisions for
+    meaning** (2026-12-08), answers to the draft of decision 48: the
+    concept id is optional and may be missing; a translation may be a
+    page of the same bundle or a parallel bundle, one per language; the
+    revision is raised only when the meaning changes, for example when a
+    new variant is added. This replaces the parts of determination ER
+    that said otherwise (the id SHOULD be on every concept).
+    Determination ET.
 
 ## Determined by Claude, confirmed
 
@@ -1025,4 +1033,12 @@ On 2026-12-08, confirmed with decision 47:
   `manuals/okf-structured-concept-profile/`, beside the handbooks, in
   the folder Knowledge of the library, and uses the profile itself.
 
-The next determination gets the letters ET.
+- **ET. Parallel bundles related by a bundle id** (decision 49): the
+  root `index.md` of each language version carries the same optional
+  `x-scp-bundle-id`, of the form of a concept id, and its own
+  `x-scp-lang`; concepts with the same concept id in such bundles are
+  translations. A missing concept id is no finding; the finding
+  `scp-id-missing` is dropped, `scp-bundle-id-invalid` and
+  `scp-bundle-lang-duplicate` are added to the proposal.
+
+The next determination gets the letters EU.

@@ -337,8 +337,8 @@ Update after every step.
   `introducing-henniokf` in `manuals/`, in the folder Knowledge.
 - **The draft of the OKF Structured Concept Profile** (decision 48,
   determinations ER and ES): the bundle `okf-structured-concept-profile`
-  in `manuals/`, version 0.1, unconfirmed; no package reads the profile
-  yet.
+  in `manuals/`, version 0.1, with the answers of decision 49
+  (determination ET); no package reads the profile yet.
 
 ## Open
 

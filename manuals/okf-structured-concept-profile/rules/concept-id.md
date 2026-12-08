@@ -3,9 +3,9 @@ type: Specification
 title: Concept id
 description: "The lasting name of a concept: its form, its uniqueness, and what happens on a move, a split or a merge."
 tags: [profile, identity, concept-id]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T17:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-08T17:10:00Z" }
 x-scp-id: concept-id
-x-scp-revision: 1
+x-scp-revision: 2
 ---
 
 # Form
@@ -35,7 +35,8 @@ UUID. It has no slash, so it is never mistaken for a path.
   translations of one concept (see [Language](language.md)).
 * The id is unique only in its bundle. Across bundles a concept is
   named by the bundle and the id together; how a bundle is named is up
-  to the consumer, as in OKF.
+  to the consumer, as in OKF. Bundles that are translations of one
+  another share their ids (see [Language](language.md)).
 
 # Lasting
 
@@ -43,8 +44,9 @@ UUID. It has no slash, so it is never mistaken for a path.
   moved, renamed or reworded.
 * A producer MUST NOT give an id to another concept once it was used,
   even after the first concept was deleted.
-* A producer SHOULD give every concept of a bundle that declares the
-  profile a concept id when the concept is made.
+* The concept id is **optional**. A producer MAY give a concept an id,
+  best when the concept is made; a concept without one is known by its
+  path, as in plain OKF, and no finding follows.
 
 # Split, merge, retire
 

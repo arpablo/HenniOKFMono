@@ -3,9 +3,9 @@ type: Specification
 title: Language
 description: The language of a page as a BCP 47 tag, and translations as pages with the same concept id.
 tags: [profile, language, translation]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T17:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-08T17:10:00Z" }
 x-scp-id: language
-x-scp-revision: 1
+x-scp-revision: 2
 ---
 
 # Form
@@ -26,9 +26,33 @@ The key names the language of the body and of `title` and
 
 # Translations
 
-Two or more concepts of one bundle with the **same concept id** and
-**different languages** are translations of one concept. Each is a page
-of its own with its own path; the paths need not be related.
+A translation is possible in two ways, and a bundle may use both.
+
+**In the same bundle.** Two or more concepts of one bundle with the
+**same concept id** and **different languages** are translations of one
+concept. Each is a page of its own with its own path; the paths need
+not be related.
+
+**In parallel bundles.** One bundle per language. Their root `index.md`
+files carry the same `x-scp-bundle-id` and different `x-scp-lang`; a
+concept in one of them and a concept with the same concept id in
+another are translations of one concept. The bundle id has the form of
+a [concept id](concept-id.md); a producer chooses it once and keeps it.
+
+```yaml
+---
+okf_version: "0.3"
+title: Plant handbook
+x-scp-profile: "0.1"
+x-scp-lang: en
+x-scp-bundle-id: plant-handbook
+---
+```
+
+In both ways a concept without a concept id has no translation the
+profile knows of.
+
+For both ways:
 
 * Every translation carries the revision of the concept it reflects.
   When the meaning changes in one language, the producer raises the

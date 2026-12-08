@@ -3,9 +3,9 @@ type: Specification
 title: Revision number
 description: A whole number that counts the changes of the meaning of a concept.
 tags: [profile, revision, change]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T17:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-08T17:10:00Z" }
 x-scp-id: revision
-x-scp-revision: 1
+x-scp-revision: 2
 ---
 
 # Form
@@ -22,15 +22,17 @@ treats it as revision 1 when it compares.
 
 * A producer MUST raise the revision by at least 1 when the **meaning**
   of the concept changes: a statement is added, removed or corrected, a
-  definition, a value, a rule or an example changes.
-* A producer SHOULD NOT raise it for a change that leaves the meaning
-  as it is: spelling, formatting, a moved paragraph, a new link, a
-  change of the front matter other than the body's meaning.
+  new variant of the concept is added or one is dropped, a definition,
+  a value, a rule or an example changes.
+* A producer MUST NOT raise it for a change that leaves the meaning as
+  it is: spelling, formatting, a moved paragraph, a new link, a change
+  of the front matter that does not touch the meaning.
 * A producer MUST NOT lower it, and MUST NOT reset it when the concept
   moves.
 
 Whether a change touches the meaning is the judgement of the author,
-as a version number of software is. In doubt, raise it.
+as a version number of software is. The revision counts changes of
+meaning only, so that it stays a signal a reader can trust.
 
 # What it is for
 
