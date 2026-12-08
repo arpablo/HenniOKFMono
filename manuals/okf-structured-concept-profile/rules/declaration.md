@@ -3,9 +3,9 @@ type: Specification
 title: Declaring the profile
 description: The root index.md names the version of the profile and the language of the bundle.
 tags: [profile, declaration, root]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T17:10:00Z" }
-x-scp-id: declaration
-x-scp-revision: 2
+generated: { by: claude-code/2.1.339, at: "2026-12-08T17:20:00Z" }
+x-scp-id: urn:uuid:2e9b5d17-8a3c-4f60-9c4e-7b1a06d5f382
+x-scp-revision: 3
 ---
 
 # The key `x-scp-profile`
@@ -40,11 +40,6 @@ the version of OKF.
 The language of the bundle, as a BCP 47 tag (see
 [Language](language.md)). It is the language of every page that names
 none of its own. A producer SHOULD set it.
-
-# The key `x-scp-bundle-id` at the root
-
-Optional. The same value in every language version of a bundle that is
-translated as parallel bundles (see [Language](language.md)).
 
 # Pages without a concept
 

@@ -226,6 +226,11 @@ On 2026-12-06:
     new variant is added. This replaces the parts of determination ER
     that said otherwise (the id SHOULD be on every concept).
     Determination ET.
+50. **The concept id is a URN** (2026-12-08): the concept id of the
+    profile is a URN, of the namespace `uuid` or of any other; it need
+    not be a UUID. So it names a concept across bundles, and parallel
+    bundles of a translation are related by it alone: determination ET
+    (`x-scp-bundle-id`) is withdrawn. Determination EU.
 
 ## Determined by Claude, confirmed
 
@@ -1033,7 +1038,8 @@ On 2026-12-08, confirmed with decision 47:
   `manuals/okf-structured-concept-profile/`, beside the handbooks, in
   the folder Knowledge of the library, and uses the profile itself.
 
-- **ET. Parallel bundles related by a bundle id** (decision 49): the
+- **ET. Parallel bundles related by a bundle id** (decision 49),
+  withdrawn by decision 50: the
   root `index.md` of each language version carries the same optional
   `x-scp-bundle-id`, of the form of a concept id, and its own
   `x-scp-lang`; concepts with the same concept id in such bundles are
@@ -1041,4 +1047,11 @@ On 2026-12-08, confirmed with decision 47:
   `scp-id-missing` is dropped, `scp-bundle-id-invalid` and
   `scp-bundle-lang-duplicate` are added to the proposal.
 
-The next determination gets the letters EU.
+- **EU. The form of the URN** (decision 50): a URN of RFC 8141 without
+  r-, q- and f-components; ids are equal when RFC 8141 counts them
+  equivalent, and in the namespace `uuid` without regard to case;
+  `urn:uuid:` (RFC 9562, version 4 or 7, lowercase) is offered where a
+  producer has no namespace of its own. The same id in one language in
+  two bundles marks copies of one concept, the higher revision wins.
+
+The next determination gets the letters EV.

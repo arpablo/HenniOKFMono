@@ -1,52 +1,66 @@
 ---
 type: Specification
 title: Concept id
-description: "The lasting name of a concept: its form, its uniqueness, and what happens on a move, a split or a merge."
-tags: [profile, identity, concept-id]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T17:10:00Z" }
-x-scp-id: concept-id
-x-scp-revision: 2
+description: "The lasting name of a concept, a URN of any namespace: its form, its uniqueness, and what happens on a move, a split or a merge."
+tags: [profile, identity, concept-id, urn]
+generated: { by: claude-code/2.1.339, at: "2026-12-08T17:20:00Z" }
+x-scp-id: urn:uuid:8b0c6f1e-2d4a-4f3b-9a51-6e7d2c9f0a13
+x-scp-revision: 3
 ---
 
 # Form
 
-The concept id is the value of `x-scp-id`: a string of 1 to 128
-characters, lowercase ASCII letters `a` to `z`, digits, and the
-separators `-` and `.`, which neither begin nor end it nor stand
-twice in a row:
+The concept id is the value of `x-scp-id`: a **URN** as RFC 8141
+defines it, `urn:<NID>:<NSS>`, written as a string.
 
-```text
-^[a-z0-9]+([.-][a-z0-9]+)*$
-```
+* Any namespace is allowed. A producer that has names of its own, such
+  as a registered namespace of its organisation or a scheme of article
+  or document numbers, MAY use them.
+* A producer that has none MAY use the namespace `uuid` (RFC 9562),
+  with a random UUID of version 4 or a time-ordered one of version 7,
+  written in lowercase:
 
-Examples: `pump-p101`, `glossary.flow-rate`,
-`3f9c2a7e-51b4-4c1e-9d0a-2b6f8e4c7d11`.
+  ```text
+  urn:uuid:3f9c2a7e-51b4-4c1e-9d0a-2b6f8e4c7d11
+  ```
+* The id carries no r-, q- or f-component of RFC 8141: no `?+`, no
+  `?=` and no `#`.
 
 The id is **opaque**: a consumer MUST NOT read a meaning, a folder or an
-order out of it. A producer MAY choose a readable id when the concept
-is made, often from its first file name, or a random one such as a
-UUID. It has no slash, so it is never mistaken for a path.
+order out of it.
+
+# Equal ids
+
+Two ids are equal when they are equivalent under RFC 8141: the prefix
+`urn:` and the namespace are compared without regard to case, and
+percent-encoded characters with their hex digits in either case; the
+rest is compared exactly. In the namespace `uuid` the UUID is compared
+without regard to case as well, as RFC 9562 says of UUIDs.
 
 # Uniqueness
+
+A URN names one thing everywhere, so the concept id is unique not only
+in its bundle but across bundles:
 
 * Within a bundle, no two concepts of the **same language** have the
   same concept id.
 * Concepts of **different languages** with the same concept id are
-  translations of one concept (see [Language](language.md)).
-* The id is unique only in its bundle. Across bundles a concept is
-  named by the bundle and the id together; how a bundle is named is up
-  to the consumer, as in OKF. Bundles that are translations of one
-  another share their ids (see [Language](language.md)).
+  translations of one concept, in one bundle or in several (see
+  [Language](language.md)).
+* Concepts of the **same language** with the same id in **different
+  bundles** are copies of one concept, such as two versions of a
+  bundle; their revisions tell which is newer.
 
 # Lasting
 
-* A producer MUST keep the concept id when the file of the concept is
-  moved, renamed or reworded.
-* A producer MUST NOT give an id to another concept once it was used,
-  even after the first concept was deleted.
 * The concept id is **optional**. A producer MAY give a concept an id,
   best when the concept is made; a concept without one is known by its
   path, as in plain OKF, and no finding follows.
+* A producer MUST keep the concept id when the file of the concept is
+  moved, renamed or reworded, and when the concept is copied into
+  another bundle.
+* A producer MUST NOT give an id to another concept once it was used,
+  even after the first concept was deleted.
 
 # Split, merge, retire
 

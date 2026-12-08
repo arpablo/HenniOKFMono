@@ -4,7 +4,7 @@ title: Revision number
 description: A whole number that counts the changes of the meaning of a concept.
 tags: [profile, revision, change]
 generated: { by: claude-code/2.1.339, at: "2026-12-08T17:10:00Z" }
-x-scp-id: revision
+x-scp-id: urn:uuid:9f3a7c25-4b1e-4d08-a6f7-2c58e0b9d1a4
 x-scp-revision: 2
 ---
 

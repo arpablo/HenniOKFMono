@@ -338,7 +338,7 @@ Update after every step.
 - **The draft of the OKF Structured Concept Profile** (decision 48,
   determinations ER and ES): the bundle `okf-structured-concept-profile`
   in `manuals/`, version 0.1, with the answers of decision 49
-  (determination ET); no package reads the profile yet.
+  and the concept id as a URN of decision 50 (determination EU); no package reads the profile yet.
 
 ## Open
 

@@ -3,9 +3,9 @@ type: Guide
 title: Examples
 description: Front matter of a bundle and of pages that use the profile, with a move, a revision and a translation.
 tags: [profile, examples]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T17:10:00Z" }
-x-scp-id: examples
-x-scp-revision: 2
+generated: { by: claude-code/2.1.339, at: "2026-12-08T17:20:00Z" }
+x-scp-id: urn:uuid:5a2f9c83-0e47-4b1d-8f6a-c39d1e7b2054
+x-scp-revision: 3
 ---
 
 # A bundle that uses the profile
@@ -30,7 +30,7 @@ A concept in it, `pumps/p101.md`:
 type: Equipment
 title: Pump P101
 description: Centrifugal pump of the cooling circuit.
-x-scp-id: pump-p101
+x-scp-id: urn:uuid:0b6e3f2a-9c41-4d7e-8a05-f13c6d92b7e8
 x-scp-revision: 3
 ---
 ```
@@ -41,7 +41,7 @@ Its language is English, from the root.
 
 The folder `pumps/` is renamed to `equipment/pumps/`. The file is now
 `equipment/pumps/p101.md`; the front matter stays as it is. A reader
-that knows the profile still finds the comments on `pump-p101`; a
+that knows the profile still finds the comments on the concept by its id; a
 reader that does not finds the page under its new path, as always.
 
 # The meaning changes
@@ -50,8 +50,8 @@ The pressure limit of the pump goes from 5 to 6 bar. The author changes
 the text and raises the revision:
 
 ```yaml
-x-scp-id: pump-p101
-x-scp-revision: 4
+x-scp-id: urn:uuid:0b6e3f2a-9c41-4d7e-8a05-f13c6d92b7e8
+x-scp-revision: 3
 ```
 
 and may write in `log.md`: "Pump P101, revision 4: the limit is now
@@ -67,39 +67,28 @@ German, left out here):
 ---
 type: Equipment
 title: P101
-x-scp-id: pump-p101
+x-scp-id: urn:uuid:0b6e3f2a-9c41-4d7e-8a05-f13c6d92b7e8
 x-scp-revision: 3
 x-scp-lang: de
 ---
 ```
 
 It has the same concept id and the language `de`, so it is the German
-translation of `pump-p101`. Its revision is 3 while the English page is
+translation of the pump. Its revision is 3 while the English page is
 at 4: the reader shows it as outdated and links the English page, until
 someone brings it up to date and sets revision 4.
 
 # A translation as a parallel bundle
 
-The German version may also be a bundle of its own. Its root
-`index.md` carries the bundle id of the English one:
-
-```yaml
----
-okf_version: "0.3"
-title: Plant handbook (de)
-x-scp-profile: "0.1"
-x-scp-lang: de
-x-scp-bundle-id: plant-handbook
----
-```
-
-and its page on the pump the concept id `pump-p101`, so the reader
-relates it to the English page as before. The English root then also
-names `x-scp-bundle-id: plant-handbook`.
+The German version may also be a bundle of its own, with
+`x-scp-lang: de` at its root. Its page on the pump carries the same
+concept id `urn:uuid:0b6e3f2a-9c41-4d7e-8a05-f13c6d92b7e8`, so a reader
+that reads both bundles relates it to the English page as before. No
+other key is needed: the URN names the concept in every bundle.
 
 # A split
 
 The page on the pump is split into "Pump P101" and "Motor M101". The
-motor becomes a new concept with the new id `motor-m101`, the pump
-keeps `pump-p101` and gets revision 5, because its meaning changed.
+motor becomes a new concept with a new UUID, the pump keeps its id and
+gets revision 5, because its meaning changed.
 No id is lost and none is used twice.
