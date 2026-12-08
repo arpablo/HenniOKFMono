@@ -8,20 +8,31 @@ import { parseFrontMatter } from "@okfmono/okf/front-matter";
 
 /**
  * The bundles of the repository, read with its reading core: knowledge/,
- * which explains the repository, and the two handbooks of the bundle
- * viewer under manuals/. Each is a conformant OKF 0.3 bundle without any
+ * which explains the repository, and the two handbooks and the article of
+ * the bundle viewer under manuals/. Each is a conformant OKF 0.3 bundle without any
  * finding, in which every page is listed in the index.md of its folder and
  * carries complete front matter.
  */
 
 const BUNDLES = [
-  { dir: "knowledge", title: "HenniOKFMono", pages: 20 },
-  { dir: "manuals/henniokf-quickstart", title: "HenniOKFQuickstart", pages: 8 },
-  { dir: "manuals/henniokf-manual", title: "HenniOKFManual", pages: 20 },
+  { dir: "knowledge", title: "HenniOKFMono", pages: 20, license: "Apache-2.0" },
+  {
+    dir: "manuals/henniokf-quickstart",
+    title: "HenniOKFQuickstart",
+    pages: 8,
+    license: "Apache-2.0",
+  },
+  { dir: "manuals/henniokf-manual", title: "HenniOKFManual", pages: 20, license: "Apache-2.0" },
+  {
+    dir: "manuals/introducing-henniokf",
+    title: "Introducing HenniOKF",
+    pages: 12,
+    license: "CC-BY-4.0",
+  },
 ];
 const FIELDS = ["type", "title", "description", "tags", "generated"];
 
-describe.each(BUNDLES)("$dir as OKF 0.3 bundle", ({ dir, title, pages }) => {
+describe.each(BUNDLES)("$dir as OKF 0.3 bundle", ({ dir, title, pages, license }) => {
   const KNOWLEDGE = fileURLToPath(new URL(`../${dir}`, import.meta.url));
   const bundle = readBundle(KNOWLEDGE, path.basename(dir));
   const list = (level: string) =>
@@ -34,7 +45,7 @@ describe.each(BUNDLES)("$dir as OKF 0.3 bundle", ({ dir, title, pages }) => {
     expect(bundle.pages.length).toBeGreaterThan(pages);
     expect(bundle.meta.title).toBe(title);
     expect(bundle.meta.description).toBeTruthy();
-    expect(bundle.meta.license).toEqual({ kind: "spdx", expression: "Apache-2.0" });
+    expect(bundle.meta.license).toEqual({ kind: "spdx", expression: license });
   });
 
   it("is read without errors, warnings or infos", () => {

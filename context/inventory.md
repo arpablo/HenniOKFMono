@@ -181,7 +181,7 @@ State: 2026-12-06.
 | `src/lib/tag-scope.ts` | the scope of a tag page (bundle, folder or all): `TagScope`, `tagScope` |
 | `src/lib/search-scope.ts` | the folders and bundles of a search from an address, and the choices for `ScopePicker`: `Scope`, `readScope`, `scopeOptions` |
 | `src/i18n/en.ts`, `de.ts`, `server.ts` | the texts and the language: `en`, `Texts`, `de`, `LOCALE_COOKIE`, `localeOf`, `getLocale`, `getTexts`, `texts` |
-| `src/components/tiles.tsx` | `folderExtent`, `FolderGrid`, `BundleGrid` |
+| `src/components/tiles.tsx` | `folderExtent`, `FolderGrid`, `BundleGrid` (the tiles of a folder page), `contentsText`, `FolderCards`, `BundleCards` (the cards of the start page) |
 | `src/components/reading-page.tsx` | `ReadingPage` in `ReadingLayout`, with the bar of the bundle and its folders above the contents, and a place for the comments |
 | `src/components/comments.tsx` | the stars and the comment mode below a page: `Comments` |
 | `src/components/bundle-choice.tsx` | `BundleChoice`, the form that picks a bundle for `/graph` and `/tags` |

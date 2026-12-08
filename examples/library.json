@@ -15,7 +15,7 @@
     {
       "id": "knowledge",
       "name": "Knowledge",
-      "bundles": ["knowledge", "henniokf-quickstart", "henniokf-manual"]
+      "bundles": ["knowledge", "henniokf-quickstart", "henniokf-manual", "introducing-henniokf"]
     }
   ]
 }

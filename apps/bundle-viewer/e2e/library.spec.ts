@@ -28,27 +28,32 @@ test.describe("the start page", () => {
     await accessible(page);
   });
 
-  test("shows the photo of a folder without a cover image, and a cover image", async ({
+  test("names what a folder holds and shows only an image of its own", async ({
     page,
     request,
   }) => {
     await page.goto("/");
-    const machines = page.locator('[data-folder="machines"] img');
-    await expect(machines).toHaveAttribute("src", "/illustrations/folder.webp");
-    await expect(machines).toHaveAttribute("alt", "");
+    await expect(page.locator('[data-folder="machines"]')).toContainText("Lamps");
+    await expect(page.locator('[data-folder="machines"] img')).toHaveCount(0);
     const garden = page.locator('[data-folder="garden"] img');
     await expect(garden).toHaveAttribute("src", /^\/folder-image\/garden\?v=/);
+    await expect(garden).toHaveAttribute("alt", "");
     const src = (await garden.getAttribute("src"))!;
     const image = await request.get(src);
     expect(image.status()).toBe(200);
     expect(image.headers()["content-type"]).toBe("image/png");
     expect(image.headers()["cache-control"]).toContain("immutable");
     expect((await request.get("/folder-image/machines")).status()).toBe(404);
-    expect((await request.get("/illustrations/folder.webp")).status()).toBe(200);
-    await expect(page.locator('[data-bundle="okf-acme-retail"] img')).toHaveAttribute(
-      "src",
-      "/illustrations/bundle.webp",
-    );
+    await expect(page.locator('[data-bundle="okf-acme-retail"] img')).toHaveCount(0);
+  });
+
+  test("searches every bundle from its own field", async ({ page }) => {
+    await page.goto("/");
+    const form = page.getByRole("search").filter({ has: page.locator("#home-q") });
+    await form.getByLabel("Search all bundles").fill("lamp");
+    await form.getByRole("button", { name: "Search" }).click();
+    await expect(page).toHaveURL(/\/search\?q=lamp$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Search");
   });
 });
 
@@ -367,7 +372,7 @@ test.describe("types", () => {
 test.describe("the search field", () => {
   test("suggests titles of every bundle with the bundle as context", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: "Search", exact: true }).click();
+    await page.getByRole("banner").getByRole("button", { name: "Search", exact: true }).click();
     const field = page.getByRole("combobox", { name: "Search all bundles" });
     await expect(field).toBeFocused();
     await accessible(page);
@@ -379,7 +384,7 @@ test.describe("the search field", () => {
     await option.click();
     await expect(page.getByRole("heading", { level: 1, name: "Water the beds" })).toBeVisible();
     // In a bundle the search keeps to it at first; its cross widens it again.
-    await page.getByRole("button", { name: "Search", exact: true }).click();
+    await page.getByRole("banner").getByRole("button", { name: "Search", exact: true }).click();
     const scope = page.getByRole("group", { name: "Search in" });
     await expect(scope).toContainText("Garden Guide");
     await accessible(page);
@@ -403,7 +408,9 @@ test.describe("the search field", () => {
     await expect(page.getByRole("listbox", { name: "Suggestions" })).toBeHidden();
     await page.keyboard.press("Escape");
     await expect(field).toBeHidden();
-    await expect(page.getByRole("button", { name: "Search", exact: true })).toBeFocused();
+    await expect(
+      page.getByRole("banner").getByRole("button", { name: "Search", exact: true }),
+    ).toBeFocused();
     const answer = await page.request.get("/api/search?q=lamp&folder=machines");
     const titles = (await answer.json()).hits.map((h: { title: string }) => h.title);
     expect(titles).toContain("Set up the lamp");
@@ -420,7 +427,7 @@ test.describe("the search field", () => {
 test.describe("search", () => {
   test("over every bundle, in chosen bundles, and in a folder", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: "Search", exact: true }).click();
+    await page.getByRole("banner").getByRole("button", { name: "Search", exact: true }).click();
     await page.getByRole("combobox", { name: "Search all bundles" }).fill("lamp");
     await page.keyboard.press("Enter");
     const hits = page.getByRole("list", { name: "Results" });

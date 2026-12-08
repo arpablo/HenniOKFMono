@@ -3,15 +3,18 @@ type: Guide
 title: Finding and reading
 description: The start page, folders, the reading page, the table of contents, images and the language.
 tags: [manual, guests, reading]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T23:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T23:55:00Z" }
 ---
 
 # The start page
 
-The start page shows the **folders** of the top level as tiles, and below
-them the bundles that stand in no folder. A tile shows a picture, the
-name and the extent, such as "1 folder · 2 bundles" or "17 pages". Open a
-folder to see its subfolders and bundles; a search field there searches
+The start page offers two ways in. At the top a large **search field**
+searches every bundle at once. Below it the **folders** of the top level
+stand as small cards, and below them the bundles that stand in no folder.
+A card shows the name, what is inside (the first names of the folders and
+bundles in a folder, or the description of a bundle) and the extent, such
+as "1 folder · 2 bundles" or "17 pages". It shows a picture only where the
+folder or bundle has one of its own. Open a folder to see its subfolders and bundles; a search field there searches
 only that folder. If the viewer holds exactly one bundle and no folder,
 the start page opens that bundle at once.
 

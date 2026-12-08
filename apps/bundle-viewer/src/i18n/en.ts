@@ -55,6 +55,7 @@ export const en = {
     empty: "Empty",
     onePage: "1 page",
     pages: "{n} pages",
+    more: "{names} and {n} more",
   },
   folderPage: {
     way: "Way to this folder",

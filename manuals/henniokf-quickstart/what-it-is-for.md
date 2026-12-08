@@ -3,7 +3,7 @@ type: Guide
 title: What the viewer is for
 description: The problem the OKF Bundle Viewer solves, what it does and does not do, and who uses it.
 tags: [quickstart, overview, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T23:55:00Z" }
 ---
 
 # The problem
@@ -32,7 +32,7 @@ The page [OKF in plain words](okf-in-plain-words.md) explains the format.
 The **OKF Bundle Viewer** turns bundles into a website that is pleasant
 to read:
 
-![The start page with the folders as tiles](images/start-page.png)
+![The start page with the search field and the folders as cards](images/start-page.png)
 
 - **Shows** every page nicely, with pictures, tables and links that work.
 - **Sorts** bundles into folders, like books on shelves.

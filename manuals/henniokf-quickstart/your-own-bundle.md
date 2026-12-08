@@ -3,7 +3,7 @@ type: Guide
 title: Making your own bundle
 description: The smallest possible bundle, step by step, and how to get it into the viewer.
 tags: [quickstart, okf, bundle, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T23:55:00Z" }
 ---
 
 # The smallest bundle in the world
@@ -74,7 +74,7 @@ The simplest way without any tools:
 3. Under **Status**, click **Read now**, or wait a minute.
 4. Under **Folders**, put the new bundle into a folder if you like.
 
-Your bundle now has a tile on the start page.
+Your bundle now has a card on the start page.
 
 > [!WARNING]
 > The viewer reads, it never writes. To change a page,

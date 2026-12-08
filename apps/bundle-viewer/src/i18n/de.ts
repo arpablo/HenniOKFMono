@@ -56,6 +56,7 @@ export const de: Texts = {
     empty: "Leer",
     onePage: "1 Seite",
     pages: "{n} Seiten",
+    more: "{names} und {n} weitere",
   },
   folderPage: {
     way: "Weg zu diesem Ordner",

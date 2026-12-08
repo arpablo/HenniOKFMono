@@ -204,6 +204,16 @@ On 2026-12-06:
     is pinned there, the thread takes its place for a while, and closing
     it returns to the graph. Determination EO.
 
+47. **Every open determination confirmed; the start page; an article**
+    (2026-12-08): every determination that was still open, CD to EB and
+    EO, as they stand below under "Determined by Claude, confirmed".
+    Then the fourth step of the suggestions of decision 43, the start
+    page. Alongside, a bundle with a Medium
+    article of 10 to 12 minutes that presents the application, its
+    motivation and its features, with concept pages that go into the
+    detail, after the model of the earlier articles on the application;
+    it lies in the folder Knowledge of the library.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -654,7 +664,7 @@ On 2026-12-08, confirmed with decision 46:
   out as the main action. Each costs one more search of the index, only
   after no hit.
 
-## Determined by Claude, unconfirmed
+On 2026-12-08, confirmed with decision 47:
 
 - **CD. The descriptions for agents** are ported as they are: `/llms.txt`,
   `/agents.md` and `/openapi.json`, open, without data, with the base
@@ -974,4 +984,23 @@ On 2026-12-08, confirmed with decision 46:
   place in the mode still opens the dialog. The number after a place in
   the mode gives way to the bubble; the tint of the place stays.
 
-The next determination gets the letters EP.
+## Determined by Claude, unconfirmed
+
+- **EP. The start page** (decision 47): a search field over every bundle
+  right below the title (a form sent by GET to `/search`, with the
+  magnifier inside the field and the button "Search"), shown where the
+  library holds a bundle; then the folders and the loose bundles as
+  compact cards in three columns, each with a square of 48px, the name,
+  a line of content and the extent. A folder has no description of its
+  own, and none is added: its line names its subfolders and then the
+  titles of its bundles, up to three, then "and 2 more". The square shows
+  a cover image of the folder or a cover of the bundle, else a symbol;
+  the photos of an empty folder and of a stack of pages remain only on
+  the tiles of a folder page. The search of the header stays.
+- **EQ. The article** (decision 47) lies in `manuals/introducing-henniokf/`,
+  beside the handbooks, so that the source `manuals` with the layout
+  collection takes it without a new source; it reuses screenshots of the
+  handbooks and photos generated earlier for the articles on the
+  application, and makes no new image.
+
+The next determination gets the letters ER.

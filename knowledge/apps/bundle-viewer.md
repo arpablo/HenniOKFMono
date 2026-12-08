@@ -3,7 +3,7 @@ type: Application
 title: Bundle viewer
 description: The web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T23:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T23:55:00Z" }
 ---
 
 # What it is for
@@ -13,8 +13,8 @@ that shows the OKF bundles of its sources, one or many. Which bundles it shows i
 in its library, `library.json` in the data directory, seeded from a
 library file on the first start: a list of sources (directories, zip files, Git
 repositories, each with one bundle or several) and, optionally, folders
-that sort the bundles. Readers see a start page with folders and bundles as
-tiles, every page of every bundle with trust and lifecycle, a search over
+that sort the bundles. Readers see a start page with a search field and folders and bundles as
+cards, every page of every bundle with trust and lifecycle, a search over
 all bundles or the bundles of a folder, a tag cloud over all bundles, one
 bundle or a folder, the graph of each bundle and the local graph of each
 page, an image viewer, and a page about the library.
@@ -151,16 +151,25 @@ the library lists it.
 # Folders
 
 Folders only order: a bundle may stand in any number of folders or in
-none, and stays the same bundle. The start page shows the folders of the
-top level as tiles and below them the bundles that stand in no folder;
-without folders it shows every bundle. A folder page `/folders/<id>` shows
+none, and stays the same bundle. The start page has two ways in: a search
+field over every bundle (a form sent by GET to `/search`), then the
+folders of the top level as compact cards and below them the bundles that
+stand in no folder; without folders it shows every bundle. A folder page `/folders/<id>` shows
 the way back to the start, a search field for the folder, its subfolders
 and its bundles. On a page of a bundle the bar above the table of contents
 names the folders the bundle stands in, each with its way, such as
 "Machines › Lamps".
 
-A tile is an image 3:2, the kind, the name and the extent ("1 folder · 2
-bundles", "17 pages"). The images are decoration with an empty
+A card of the start page (`FolderCards`, `BundleCards` in
+`src/components/tiles.tsx`) is a small square, the name, a line of
+content and the extent ("1 folder · 2 bundles", "17 pages"). The square
+shows the cover image of a folder or the cover of a bundle where there is
+one, else a symbol of a folder or of a page; the line of content of a
+folder names its subfolders and then the titles of its bundles, up to
+three and then "and 2 more", that of a bundle its description.
+
+A tile of a folder page is an image 3:2, the kind, the name and the
+extent. The images of cards and tiles are decoration with an empty
 alternative text:
 
 | Tile | Image |
@@ -420,7 +429,8 @@ interface, run it again.
 - **Playwright** (`npm run test:e2e`): built and started on port 3383 with
   `e2e/library/library.json` (two bundles of its own in a directory of
   several, and the fixture `okf-acme-retail` of `@okfmono/okf`) and a
-  fresh `.data-e2e`. The start page with folders, photos and a cover image,
+  fresh `.data-e2e`. The start page with its search field, the cards of
+  folders and a cover image,
   the way through folders to a bundle, 404, a reading page with the image
   viewer and the local graph in the panel of the page, the root index of a
   bundle with its contents, breadcrumb and "Linked from" in the panel, a
@@ -431,7 +441,7 @@ interface, run it again.
   filtered by type, the language of the browser, the graph of a bundle and the choice of
   another, the graph from the header, the tag cloud over all, one bundle
   and a folder, the tags of a page, the media route, the search over all, by bundle and in a folder, the page about the library,
-  German, and the tiles, the drawer of the contents and the panel of the
+  German, and the cards, the drawer of the contents and the panel of the
   page from the right, which keeps the reading position, on a phone; axe
   with WCAG 2.1 AA on every page, with reduced motion, so that the
   contents that fade in are measured in their final colours.
@@ -478,6 +488,6 @@ interface, run it again.
   who reaches them through the menu, sees the tree, the faulty entry and
   the bundle that left the library, is refused a twin name, creates a
   folder below another, renames it, moves it to the top level, uploads a
-  cover image that the tile on the start page shows, chooses a bundle with
+  cover image that the card on the start page shows, chooses a bundle with
   the filter, deletes the folder, and removes a bundle that left the
   library from a folder, with axe.

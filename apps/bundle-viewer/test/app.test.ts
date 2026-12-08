@@ -606,7 +606,7 @@ describe("the folders in the data directory", () => {
 });
 
 describe("the examples", () => {
-  it("are one library of eight bundles in three folders, the bundles of the repository among them", async () => {
+  it("are one library of nine bundles in three folders, the bundles of the repository among them", async () => {
     process.env.OKF_LIBRARY = path.join(__dirname, "../../../examples/library.json");
     process.env.OKF_DATA = tempDir("bundle-viewer-examples");
     const state = await currentLibrary();
@@ -615,6 +615,7 @@ describe("the examples", () => {
       "fina-s1",
       "henniokf-manual",
       "henniokf-quickstart",
+      "introducing-henniokf",
       "knowledge",
       "okf-acme-retail",
       "okf-crypto-bitcoin",

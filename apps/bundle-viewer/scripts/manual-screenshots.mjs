@@ -136,7 +136,7 @@ async function main() {
 
     // Searching.
     await open(page, `${READ}/cleaning-and-care/descaling`);
-    await page.getByRole("button", { name: "Search", exact: true }).click();
+    await page.getByRole("banner").getByRole("button", { name: "Search", exact: true }).click();
     await page.getByRole("combobox", { name: "Search all bundles" }).fill("water");
     await page.getByRole("listbox", { name: "Suggestions" }).waitFor();
     await shot(page, "search-field", both);

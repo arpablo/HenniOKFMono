@@ -3,7 +3,7 @@ type: Reference
 title: Repository layout
 description: Every directory and every file of the root of the repository with its task, and the layout inside a package.
 tags: [structure, files, layout]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T21:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T23:55:00Z" }
 ---
 
 # The root
@@ -32,9 +32,10 @@ tests/                 tests across packages, and the test of knowledge/
 test-support/          helpers shared by the tests of every package
 context/               status, decisions, learnings, inventory of the code
 knowledge/             this bundle
-manuals/               two more bundles for the folder Knowledge: the
-                       quickstart for beginners (henniokf-quickstart) and the
-                       handbook for every role (henniokf-manual)
+manuals/               three more bundles for the folder Knowledge: the
+                       quickstart for beginners (henniokf-quickstart), the
+                       handbook for every role (henniokf-manual) and an
+                       article that presents the viewer (introducing-henniokf)
 docker/                the image (Dockerfile, build.sh), Compose for a VPS and for
                        Traefik, the templates of docker/.env and docker/sources.env,
                        the backup, and the empty seed library.json

@@ -3,7 +3,7 @@ type: Concept
 title: What the viewer does
 description: The functions of the viewer at a glance, what it never does, and where its data lies.
 tags: [manual, overview]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T23:55:00Z" }
 ---
 
 # In one sentence
@@ -18,7 +18,7 @@ folders, graphs, comments, ratings and an MCP server for language models.
 
 | Function | For | Described in |
 | --- | --- | --- |
-| folders and bundles as tiles on the start page | everyone | [Finding and reading](../guests/reading.md) |
+| a search field and folders and bundles as cards on the start page | everyone | [Finding and reading](../guests/reading.md) |
 | every page with its trust badge and lifecycle | everyone | [Trust and lifecycle](../guests/trust-and-lifecycle.md) |
 | the search over every bundle, one bundle or a folder | everyone | [Searching](../guests/searching.md) |
 | tag cloud, type cloud, graph of a bundle, local graph of a page | everyone | [Tags, types and the graph](../guests/exploring.md) |

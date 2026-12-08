@@ -329,6 +329,12 @@ Update after every step.
   outside the comment mode; its thread in the panel of the page, in place
   of a pinned view until it closes. Next, each after the user's
   agreement: the start page, boxes of warnings.
+- **The start page** (decision 47, determination EP): a search field
+  over every bundle, the folders and the loose bundles as compact cards
+  with what is inside and an image only of their own. Every determination
+  up to EO is confirmed.
+- **An article** (decision 47, determination EQ): the bundle
+  `introducing-henniokf` in `manuals/`, in the folder Knowledge.
 
 ## Open
 

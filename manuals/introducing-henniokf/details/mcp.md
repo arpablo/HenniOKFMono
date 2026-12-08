@@ -1,0 +1,83 @@
+---
+type: Guide
+title: MCP for agents
+description: How an AI agent connects to HenniOKF over the Model Context Protocol with an API key, which tools it gets for reading and for comments, the skill and the resources, and the open descriptions at /agents.md and /llms.txt.
+tags: [mcp, agents, api-key, llms]
+generated: { by: claude-code/2.1.339, at: "2026-12-08T12:00:00Z" }
+---
+
+# The door for agents
+
+An [agent](../glossary.md#agent) reaches HenniOKF at `/mcp`, the
+endpoint of the [Model Context Protocol](../glossary.md#mcp). It speaks
+the revision 2026-07-28 with skills, and the Streamable HTTP of the 2025
+revisions, without a session. The handbook of HenniOKF gives the
+commands for Claude Code and Codex; another client needs the transport
+Streamable HTTP, the address and the key.
+
+# One key per agent account
+
+The endpoint takes only an [API key](../glossary.md#api-key), never a
+browser session, even for reading. The admin creates an account with the
+role agent and a key on its card. The key begins with `okfa_` and is
+shown only once; HenniOKF keeps a hash of it.
+
+![The card of an agent account with its key "Claude Code", the button Revoke, and a new key shown once, covered here](../images/api-key.png)
+
+The key belongs in an environment variable of the computer the agent
+runs on, never in a chat or a shared file. With Claude Code, one command
+adds the server:
+
+```bash
+claude mcp add --scope user --transport http okf-bundle-viewer https://<subdomain>.<domain>/mcp --header "Authorization: Bearer $OKF_BUNDLE_VIEWER_KEY"
+```
+
+Because the key belongs to an account, the user management decides what
+the agent may do. Revoking the key, banning the account or changing its
+role ends the access at once.
+
+# The tools
+
+Seven tools only read:
+
+| Tool | What it gives |
+| --- | --- |
+| `list_bundles` | the bundles with title, OKF version, number of pages and conformance |
+| `search` | the full-text search, by bundle and type, optionally without deprecated pages |
+| `bundle_outline` | the folders and pages of a bundle in reading order |
+| `read_page` | a page with its facts: type, status, trust tier, review date, replacement, tags, links |
+| `page_links` | the pages a page links to and those that link to it |
+| `list_tags` | the tags with their counts |
+| `pages_with_tag` | the pages that carry a tag |
+
+Four tools work with the comments, as the agent's own account:
+`list_comments`, `get_comment`, `reply_to_comment` and
+`comment_on_page`. The agent's name stands at what it writes, like a
+person's. It never changes a page, and archiving stays with the admin.
+
+Each page is also a resource, `okf://page/<bundle>/<route>`, with its
+Markdown file. The server brings the skill `okf-reading`, which tells an
+agent how to find, read and cite pages, how to report trust in the words
+of the standard, and how to take part in the comments.
+
+# Rules for reading well
+
+The instructions ask an agent to cite every statement with its bundle
+and route, to name the trust tier as human-reviewed, machine-confirmed
+or unverified, and never to call a page "true" or "approved". A
+deprecated page is outdated, a draft is not final, and when the bundles
+do not answer a question, the agent says so instead of filling the gap.
+
+# Open descriptions
+
+Three addresses need no sign-in and hold no data and no key:
+
+- `/agents.md` holds the instructions for agents, with the address of
+  the instance filled in: how to connect Claude Code, Codex or another
+  client, the tools and the rules. Often it is enough to give an agent
+  this one link.
+- `/llms.txt` is a short orientation for language models, after
+  llmstxt.org: what the application is, its interfaces and its pages.
+- `/openapi.json` lists every HTTP route with its inputs.
+
+Back to the [article](../article.md).

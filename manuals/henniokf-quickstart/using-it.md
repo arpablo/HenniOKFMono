@@ -3,13 +3,14 @@ type: Guide
 title: Using it every day
 description: Finding and reading pages, searching, switching the language, commenting, rating and finding your favorites.
 tags: [quickstart, reading, search, comments, ratings, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T23:55:00Z" }
 ---
 
 # Find a bundle
 
-The **start page** shows folders and bundles as tiles with a picture.
-Click a folder to open it, click a bundle to start reading.
+The **start page** has a large search field at the top: type a word and
+press Enter to search every bundle. Below it, folders and bundles stand as
+small cards. Click a folder to open it, click a bundle to start reading.
 
 ![The start page](images/start-page.png)
 
