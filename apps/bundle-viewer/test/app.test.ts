@@ -606,13 +606,14 @@ describe("the folders in the data directory", () => {
 });
 
 describe("the examples", () => {
-  it("are one library of ten bundles in three folders, the bundles of the repository among them", async () => {
+  it("are one library of eleven bundles in three folders, the bundles of the repository among them", async () => {
     process.env.OKF_LIBRARY = path.join(__dirname, "../../../examples/library.json");
     process.env.OKF_DATA = tempDir("bundle-viewer-examples");
     const state = await currentLibrary();
     expect(state.errors).toEqual([]);
     expect(state.bundles.map((b) => b.slug).sort()).toEqual([
       "fina-s1",
+      "fina-s2",
       "henniokf-manual",
       "henniokf-quickstart",
       "introducing-henniokf",

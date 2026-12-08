@@ -8,7 +8,7 @@ import { parseFrontMatter } from "@okfmono/okf/front-matter";
 
 /**
  * The example bundles under examples/: the four bundles of the OKF project
- * and the manual of an espresso machine. Each is read with the reading
+ * and the manuals of an espresso machine and of its variant. Each is read with the reading
  * core as an application would; none carries an extension key `x-…`.
  */
 
@@ -19,6 +19,7 @@ const BUNDLES = [
   "okf-stackoverflow",
   "okf-crypto-bitcoin",
   "fina-s1",
+  "fina-s2",
 ];
 
 function markdownFiles(dir: string): string[] {

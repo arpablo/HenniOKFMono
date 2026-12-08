@@ -335,6 +335,8 @@ Update after every step.
   up to EO is confirmed.
 - **An article** (decision 47, determination EQ): the bundle
   `introducing-henniokf` in `manuals/`, in the folder Knowledge.
+- **A variant of the espresso machine** (decision 53, determination
+  EW): the example bundle `fina-s2`, without keys of the profile.
 - **The draft of the OKF Structured Concept Profile** (decision 48,
   determinations ER and ES): the bundle `okf-structured-concept-profile`
   in `manuals/`, version 0.1, with the answers of decision 49

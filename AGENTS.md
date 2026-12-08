@@ -19,7 +19,7 @@ library file (`OKF_LIBRARY`) or from one bundle (`OKF_BUNDLE`, which it
 opens at once) and changed by the admin, sorted into folders. It has a tag
 cloud, the graph view, sign-in, comments, `/users`, `/mcp` and the style
 variants an admin chooses at `/settings/styles`; `examples/`
-holds five example bundles.
+holds six example bundles.
 The bundle `knowledge/` explains the repository; `manuals/` holds a
 quickstart, a manual and an article for the people who use the viewer. Details in
 `context/status.md`, open points below.
@@ -51,7 +51,7 @@ compiles them along with its own code.
 | `packages/okf-mcp/` | the MCP server over the index, with skills, for agents with an API key |
 | `packages/okf-next/` | accounts, comments, style variants and MCP in Next.js: the environment, server actions, the pages as server components, the routes of the accounts, of the style variants and of MCP |
 | `apps/bundle-viewer/` | the web application that shows the bundles from the sources and folders of its library in the data directory, seeded from a library file (`OKF_LIBRARY`) or one bundle (`OKF_BUNDLE`), with the photos of folder and bundle in `public/illustrations/`, Vitest in `test/` and Playwright in `e2e/` |
-| `examples/` | five example bundles (four of the OKF project, `fina-s1`) without keys `x-`, their licences and origins, `library.json` for the library with `knowledge/` and the bundles of `manuals/` in its folder Knowledge, and `library-github.json`, the same from GitHub |
+| `examples/` | six example bundles (four of the OKF project, `fina-s1` and its variant `fina-s2`) without keys `x-`, their licences and origins, `library.json` for the library with `knowledge/` and the bundles of `manuals/` in its folder Knowledge, and `library-github.json`, the same from GitHub |
 | `tests/` | tests across packages, the test of `examples/` and of `knowledge/` |
 | `test-support/` | helpers shared by the tests |
 | `knowledge/` | the OKF bundle that explains the repository, entry `knowledge/index.md` |

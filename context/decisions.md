@@ -239,6 +239,10 @@ On 2026-12-06:
 52. **The map is named `x-okf-scp`** (2026-12-08): in two parts, as OKF
     names extension keys `x-<producer>-<name>`, in place of `x-scp`.
     Written in lowercase, as every key of OKF.
+53. **A variant of the espresso machine** (2026-12-08): a further example
+    bundle `examples/fina-s2`, the description of a variant of the
+    machine of `fina-s1`, with most concepts the same; it does not use
+    the Structured Concept Profile yet. Determination EW.
 
 ## Determined by Claude, confirmed
 
@@ -1069,4 +1073,16 @@ On 2026-12-08, confirmed with decision 47:
   no key of its own to the map. The map is named `x-okf-scp` since
   decision 52.
 
-The next determination gets the letters EW.
+- **EW. The Fina S2** (decision 53): the variant has a steam boiler of
+  1.0 litres in place of the thermoblock, so that it brews and froths
+  at the same time; it follows from that: 2200 W, about 8 minutes to
+  heat up, 12.4 kg, a depth of 370 mm, the settings "Steam boiler" and
+  "Steam pressure", the blinking cloud, E5 for the steam boiler, about
+  50 minutes of descaling, and in the glossary "Dual-boiler machine" and
+  "Steam boiler" in place of "Single-circuit machine" and "Thermoblock".
+  Every other page is that of `fina-s1` with the name of the machine
+  changed, its `generated` kept; the changed pages carry a new
+  `generated`. The photos are those of `fina-s1`, and the spare parts
+  keep their numbers `FS1-...`.
+
+The next determination gets the letters EX.

@@ -29,3 +29,8 @@ all addresses in it are invented; the photos and signs were made for it.
 
 Changes: the extension keys `x-dyxml-*` are removed from the front matter
 of every page. Everything else is unchanged.
+
+The folder `fina-s2/` is derived from `fina-s1/`, under the same licence:
+the manual of a variant of the machine with a steam boiler in place of
+the thermoblock. Its log names the pages that changed in content; the
+photos and signs are those of `fina-s1/`.
