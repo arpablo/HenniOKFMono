@@ -3,10 +3,10 @@ type: Guide
 title: Examples
 description: Front matter of a bundle and of pages that use the profile, with a move, a revision and a translation.
 tags: [profile, examples]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
-x-scp:
+generated: { by: claude-code/2.1.339, at: "2026-12-08T17:40:00Z" }
+x-okf-scp:
   id: urn:uuid:5a2f9c83-0e47-4b1d-8f6a-c39d1e7b2054
-  revision: 4
+  revision: 5
 ---
 
 # A bundle that uses the profile
@@ -19,7 +19,7 @@ okf_version: "0.3"
 title: Plant handbook
 description: Pumps, valves and limits of the plant.
 license: CC-BY-4.0
-x-scp:
+x-okf-scp:
   profile: "0.1"
   lang: en
 ---
@@ -32,7 +32,7 @@ A concept in it, `pumps/p101.md`:
 type: Equipment
 title: Pump P101
 description: Centrifugal pump of the cooling circuit.
-x-scp:
+x-okf-scp:
   id: urn:uuid:0b6e3f2a-9c41-4d7e-8a05-f13c6d92b7e8
   revision: 3
 ---
@@ -53,7 +53,7 @@ The pressure limit of the pump goes from 5 to 6 bar. The author changes
 the text and raises the revision:
 
 ```yaml
-x-scp:
+x-okf-scp:
   id: urn:uuid:0b6e3f2a-9c41-4d7e-8a05-f13c6d92b7e8
   revision: 3
 ```
@@ -71,7 +71,7 @@ German, left out here):
 ---
 type: Equipment
 title: P101
-x-scp:
+x-okf-scp:
   id: urn:uuid:0b6e3f2a-9c41-4d7e-8a05-f13c6d92b7e8
   revision: 3
   lang: de
@@ -86,7 +86,7 @@ someone brings it up to date and sets revision 4.
 # A translation as a parallel bundle
 
 The German version may also be a bundle of its own, with
-`lang: de` under `x-scp` at its root. Its page on the pump carries the same
+`lang: de` under `x-okf-scp` at its root. Its page on the pump carries the same
 concept id `urn:uuid:0b6e3f2a-9c41-4d7e-8a05-f13c6d92b7e8`, so a reader
 that reads both bundles relates it to the English page as before. No
 other key is needed: the URN names the concept in every bundle.

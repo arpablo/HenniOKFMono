@@ -3,15 +3,15 @@ type: Specification
 title: Consumers
 description: What a reader that knows the profile does, and the findings it reports.
 tags: [profile, consumer, findings]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
-x-scp:
+generated: { by: claude-code/2.1.339, at: "2026-12-08T17:40:00Z" }
+x-okf-scp:
   id: urn:uuid:b81c3e06-5d9f-4a27-9b40-e6f2a7c18d53
-  revision: 4
+  revision: 5
 ---
 
 # A reader that does not know the profile
 
-It reads the bundle as plain OKF. The key `x-scp` is an extension
+It reads the bundle as plain OKF. The key `x-okf-scp` is an extension
 key: kept, never rejected, shown with the rest of the front matter. A
 bundle that uses the profile loses nothing in such a reader.
 
@@ -43,15 +43,15 @@ keep, a warning one it SHOULD keep, an info a remark.
 
 | Code | Severity | When | What the reader does |
 | --- | --- | --- | --- |
-| `scp-not-mapping` | error | the value of `x-scp` is no mapping | reads the page, or the bundle at the root, as without the profile |
-| `scp-key-unknown` | info | a key in `x-scp` that the profile does not define | keeps it and ignores it |
-| `scp-version-unknown` | warning | `x-scp.profile` names a version the reader does not know, or is no string | applies the newest version it knows |
-| `scp-id-invalid` | error | `x-scp.id` is no URN of the [form](concept-id.md) | ignores the id; names the concept by its path |
+| `scp-not-mapping` | error | the value of `x-okf-scp` is no mapping | reads the page, or the bundle at the root, as without the profile |
+| `scp-key-unknown` | info | a key in `x-okf-scp` that the profile does not define | keeps it and ignores it |
+| `scp-version-unknown` | warning | `x-okf-scp.profile` names a version the reader does not know, or is no string | applies the newest version it knows |
+| `scp-id-invalid` | error | `x-okf-scp.id` is no URN of the [form](concept-id.md) | ignores the id; names the concept by its path |
 | `scp-id-duplicate` | error | two concepts of one language in one bundle share an id | gives the id to neither; names both by their paths |
-| `scp-id-outside` | warning | `x-scp.id` on the root `index.md` or on a page without `type` | ignores it |
-| `scp-revision-invalid` | error | `x-scp.revision` is no whole number of 1 or more | treats the concept as without revision |
+| `scp-id-outside` | warning | `x-okf-scp.id` on the root `index.md` or on a page without `type` | ignores it |
+| `scp-revision-invalid` | error | `x-okf-scp.revision` is no whole number of 1 or more | treats the concept as without revision |
 | `scp-revision-decreased` | warning | the revision is lower than the reader saw before | shows the page; keeps the records |
-| `scp-lang-invalid` | error | `x-scp.lang` is no BCP 47 tag | treats the language as unknown |
+| `scp-lang-invalid` | error | `x-okf-scp.lang` is no BCP 47 tag | treats the language as unknown |
 
 | `scp-translation-outdated` | info | a translation has a lower revision than another of its concept | shows the page with a notice |
 

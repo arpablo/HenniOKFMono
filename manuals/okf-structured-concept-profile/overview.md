@@ -3,10 +3,10 @@ type: Overview
 title: Overview of the profile
 description: Why the profile exists, what it adds to OKF and what it leaves alone.
 tags: [profile, identity, overview]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
-x-scp:
+generated: { by: claude-code/2.1.339, at: "2026-12-08T17:40:00Z" }
+x-okf-scp:
   id: urn:uuid:1d5e7a40-6c2b-4e8f-a3d9-04b7f6c21e58
-  revision: 4
+  revision: 5
 ---
 
 # The problem: a page is known by its place
@@ -29,16 +29,16 @@ Three further questions cannot be answered from OKF alone:
 
 # What the profile adds
 
-All keys lie in one map under the extension key `x-scp`; `x-scp.id`
+All keys lie in one map under the extension key `x-okf-scp`; `x-okf-scp.id`
 stands for the key `id` in that map.
 
 | Key | Where | What |
 | --- | --- | --- |
-| `x-scp.profile` | root `index.md` | the bundle uses the profile, in this version |
-| `x-scp.lang` | root `index.md` | the language of the bundle, the default of its pages |
-| `x-scp.id` | concept | the concept id, optional: a URN of any namespace, such as `urn:uuid:...`, lasting and unique |
-| `x-scp.revision` | concept | the revision number: a whole number from 1, raised when the meaning changes |
-| `x-scp.lang` | concept | the language of the page, where it differs from the bundle |
+| `x-okf-scp.profile` | root `index.md` | the bundle uses the profile, in this version |
+| `x-okf-scp.lang` | root `index.md` | the language of the bundle, the default of its pages |
+| `x-okf-scp.id` | concept | the concept id, optional: a URN of any namespace, such as `urn:uuid:...`, lasting and unique |
+| `x-okf-scp.revision` | concept | the revision number: a whole number from 1, raised when the meaning changes |
+| `x-okf-scp.lang` | concept | the language of the page, where it differs from the bundle |
 
 The **identity** of a concept is its concept id, a URN that names it
 in every bundle. Its **position** is its bundle and its path. The profile keeps the two apart: the position
@@ -48,8 +48,9 @@ The rules are on the pages of [Rules](rules/index.md).
 
 # Design principles
 
-1. **Valid OKF first.** One extension key, `x-scp`, with a map of the
-   keys of the profile. No new
+1. **Valid OKF first.** One extension key, `x-okf-scp`, named
+   `x-<producer>-<name>` as OKF asks, with a map of the keys of the
+   profile. No new
    file, no new syntax in the body, no change of the meaning of an OKF
    key.
 2. **Reuse OKF where it has an answer.** A concept that is split, merged

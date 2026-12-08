@@ -236,6 +236,9 @@ On 2026-12-06:
     (`x-scp: { id, revision, lang }`, at the root `profile` and
     `lang`), not as flat keys `x-scp-...`. This replaces that part of
     determination ER. Determination EV.
+52. **The map is named `x-okf-scp`** (2026-12-08): in two parts, as OKF
+    names extension keys `x-<producer>-<name>`, in place of `x-scp`.
+    Written in lowercase, as every key of OKF.
 
 ## Determined by Claude, confirmed
 
@@ -1063,7 +1066,7 @@ On 2026-12-08, confirmed with decision 47:
   `x-`; a value that is no mapping gives the finding `scp-not-mapping`
   and the page is read without the profile; a key the profile does not
   define is kept and ignored with `scp-key-unknown`, and a producer adds
-  no key of its own to the map. Whether `x-scp` should rather be named
-  with two parts, as `x-<producer>-<name>`, is an open question.
+  no key of its own to the map. The map is named `x-okf-scp` since
+  decision 52.
 
 The next determination gets the letters EW.

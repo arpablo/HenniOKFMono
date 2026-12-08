@@ -1,9 +1,9 @@
 ---
 okf_version: "0.3"
 title: OKF Structured Concept Profile
-description: "Draft 0.1 of a profile on top of OKF v0.3: a concept gets a lasting id, a revision number and a language, so that its identity is told apart from its position in the bundle. Every key lies under the extension key x-scp, so a bundle that uses the profile stays valid OKF."
+description: "Draft 0.1 of a profile on top of OKF v0.3: a concept gets a lasting id, a revision number and a language, so that its identity is told apart from its position in the bundle. Every key lies under the extension key x-okf-scp, so a bundle that uses the profile stays valid OKF."
 license: Apache-2.0
-x-scp:
+x-okf-scp:
   profile: "0.1"
   lang: en
 ---
@@ -21,14 +21,14 @@ give each concept
   and related.
 
 Every key of the profile lies in one map under the extension key
-`x-scp`. OKF v0.3 lets a producer add extension keys at any level and forbids a consumer to reject
+`x-okf-scp`. OKF v0.3 lets a producer add extension keys at any level and forbids a consumer to reject
 them, so a bundle that uses the profile is an ordinary OKF bundle for
 every reader, and a reader that knows the profile gets more out of it.
 
 This bundle uses the profile itself: its root declares it, and every page
 carries a concept id and a revision.
 
-`x-scp.id` stands for the key `id` in the map `x-scp`, and so on.
+`x-okf-scp.id` stands for the key `id` in the map `x-okf-scp`, and so on.
 
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be read
 as in RFC 2119.

@@ -3,15 +3,15 @@ type: Specification
 title: Revision number
 description: A whole number that counts the changes of the meaning of a concept.
 tags: [profile, revision, change]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
-x-scp:
+generated: { by: claude-code/2.1.339, at: "2026-12-08T17:40:00Z" }
+x-okf-scp:
   id: urn:uuid:9f3a7c25-4b1e-4d08-a6f7-2c58e0b9d1a4
-  revision: 3
+  revision: 4
 ---
 
 # Form
 
-The revision number is the value of `x-scp.revision`: a whole number
+The revision number is the value of `x-okf-scp.revision`: a whole number
 of 1 or more, written as a YAML integer (`revision: 3`). A
 consumer SHOULD also accept the same number as a string
 (`revision: "3"`).

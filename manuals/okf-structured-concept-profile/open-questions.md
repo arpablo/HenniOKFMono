@@ -3,17 +3,18 @@ type: Note
 title: Open questions
 description: What this draft only guesses and what still has to be decided.
 tags: [profile, draft, questions]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
-x-scp:
+generated: { by: claude-code/2.1.339, at: "2026-12-08T17:40:00Z" }
+x-okf-scp:
   id: urn:uuid:c7e14b92-3f08-4a6d-b5e2-9d01f8a3c476
-  revision: 4
+  revision: 5
 ---
 
 # Decided
 
 * **The name** is *OKF Structured Concept Profile*.
 * **One map**: every key of the profile lies in a map under the
-  extension key `x-scp`, not as flat keys `x-scp-...`.
+  extension key `x-okf-scp`, not as flat keys, named
+  `x-<producer>-<name>` as OKF asks.
 * **The concept id is optional**: a concept may have none, and a
   missing id is no finding.
 * **The concept id is a URN** of any namespace, not necessarily
@@ -41,16 +42,12 @@ x-scp:
 # Open
 
 * Should the profile name the **original language** of a concept, for
-  example with `x-scp.original: true`?
+  example with `x-okf-scp.original: true`?
 * Should a body link be able to point at a **concept id** in place of a
   path? OKF turns only `http`, `https` and `mailto` into links, so a
   link to `urn:uuid:...` would be plain text, with a finding, in every
-  other reader. A front matter key such as `x-scp.related: [ids]`
+  other reader. A front matter key such as `x-okf-scp.related: [ids]`
   would not.
-* OKF names extension keys `x-<producer>-<name>`. `x-scp` has only one
-  part; every reader takes it, since only the prefix `x-` counts, but a
-  name of two parts such as `x-okf-scp` would follow the convention
-  exactly. Which one?
 * Should other namespaces than `uuid` be limited, for example to
   registered ones?
 * How does the bundle viewer show it: comments hung on the concept id,

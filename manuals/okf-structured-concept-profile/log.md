@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-08
+* **Update**: the map of the profile is named `x-okf-scp` in place of `x-scp`, in two parts as OKF names extension keys. Every page follows, at a revision one higher.
 * **Update**: every key of the profile lies in one map under the extension key `x-scp` in place of flat keys `x-scp-...`; [Declaring the profile](rules/declaration.md) describes the map, [Consumers](rules/consumers.md) gains `scp-not-mapping` and `scp-key-unknown`. Every page follows, at a revision one higher.
 * **Update**: the [concept id](rules/concept-id.md) is a URN of any namespace, such as `urn:uuid:...`, and so unique across bundles; parallel bundles of a translation need no key of their own, `x-scp-bundle-id` is gone ([Language](rules/language.md), [Declaring the profile](rules/declaration.md), [Consumers](rules/consumers.md), [Overview](overview.md), [Examples](examples.md), [Open questions](open-questions.md)). The pages of this bundle got URNs in place of their earlier ids; a bundle that is no draft would never change an id. Each changed page is at revision 3.
 * **Update**: the answers of the user. The [concept id](rules/concept-id.md) is optional and a missing one is no finding; translations are also possible as parallel bundles, related by the new root key `x-scp-bundle-id` ([Language](rules/language.md), [Declaring the profile](rules/declaration.md), [Consumers](rules/consumers.md), [Examples](examples.md)); the [revision](rules/revision.md) is raised for changes of meaning only, such as a new variant. Each changed page is at revision 2.
