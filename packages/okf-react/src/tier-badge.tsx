@@ -2,6 +2,7 @@
 
 import type { TrustTier } from "@okfmono/okf/trust";
 import { ConfirmedIcon, ReviewedIcon, UnverifiedIcon } from "./icons";
+import { revealElement } from "./page-panel-state";
 
 /** The icon of a trust tier; the text next to it says the same. */
 export function TierIcon({ tier }: { tier: TrustTier }) {
@@ -39,11 +40,11 @@ export function TierBadge({
       aria-controls={panel}
       data-tier={tier}
       onClick={() => {
-        const d = document.getElementById(panel);
-        if (!(d instanceof HTMLDetailsElement)) return;
-        d.open = true;
-        d.scrollIntoView({ block: "start" });
-        d.querySelector("summary")?.focus({ preventScroll: true });
+        // Where the provenance stands in the panel of the page, the panel opens first.
+        revealElement(panel, (d) => {
+          if (d instanceof HTMLDetailsElement) d.open = true;
+          d.querySelector("summary")?.focus({ preventScroll: true });
+        });
       }}
     >
       <TierIcon tier={tier} />

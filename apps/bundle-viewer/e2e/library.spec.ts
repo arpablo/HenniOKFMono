@@ -91,10 +91,12 @@ test.describe("reading a bundle", () => {
     await expect(page.getByRole("dialog")).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(image).toBeFocused();
-    const panel = page.locator(".okf-local-graph");
-    await panel.locator("summary").click();
+    await page.getByRole("button", { name: "About the page" }).click();
+    const panel = page.getByRole("dialog", { name: "About the page" });
+    await panel.getByRole("tab", { name: "Graph" }).click();
     await expect(panel.locator(".okf-graph__canvas canvas").first()).toBeVisible();
     await accessible(page);
+    await page.keyboard.press("Escape");
     await page.locator(".okf-content").getByRole("link", { name: "care for the lamp" }).click();
     await expect(page).toHaveURL(/\/bundles\/lamp-manual\/read\/guide\/care$/);
   });
@@ -164,7 +166,56 @@ test.describe("reading a bundle in detail", () => {
       page.getByRole("navigation", { name: "Contents" }).locator('[aria-current="page"]'),
     ).toHaveText("Set up the lamp");
     await page.locator(".okf-content").getByRole("link", { name: "care for the lamp" }).click();
-    await expect(page.locator(".okf-linked-from")).toContainText("Set up the lamp");
+    await expect(page).toHaveURL(/\/read\/guide\/care$/);
+    // The details, among them the pages that link here, stand in the panel of the page.
+    await expect(page.locator(".okf-linked-from")).toBeHidden();
+    await page.getByRole("button", { name: "About the page" }).click();
+    const panel = page.getByRole("dialog", { name: "About the page" });
+    await expect(panel.getByRole("tab", { name: "Details" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    await expect(panel.locator(".okf-linked-from")).toContainText("Set up the lamp");
+    await expect(panel.locator(".okf-head")).toContainText("Keywords");
+    await accessible(page);
+    await page.keyboard.press("Escape");
+    await expect(panel).toBeHidden();
+    await expect(page.getByRole("button", { name: "About the page" })).toBeFocused();
+  });
+
+  test("a footnote to a source opens the panel at the source", async ({ page }) => {
+    await page.goto("/bundles/okf-acme-retail/read/metrics/revenue");
+    await page.locator('a[href="#source-revenue-policy"]').click();
+    const panel = page.getByRole("dialog", { name: "About the page" });
+    await expect(panel.locator("#source-revenue-policy")).toBeInViewport();
+    await page.keyboard.press("Escape");
+    await page.locator("article .okf-badge--tier").click();
+    await expect(panel.locator("#okf-provenance")).toHaveAttribute("open", "");
+  });
+
+  test("the panel of the page is pinned as a column on a wide screen", async ({ page }) => {
+    await page.setViewportSize({ width: 1600, height: 1000 });
+    await page.goto(`${R}/guide/setup`);
+    await page.getByRole("button", { name: "About the page" }).click();
+    await page.getByRole("button", { name: "Pin" }).click();
+    const column = page.locator('[data-page-panel-mode="pinned"] aside');
+    await expect(column).toBeVisible();
+    await expect(page.getByRole("dialog", { name: "About the page" })).toHaveCount(0);
+    // The text keeps its room beside the column.
+    const article = await page.locator("article").boundingBox();
+    expect(article!.width).toBeGreaterThanOrEqual(640);
+    await column.getByRole("tab", { name: "Graph" }).click();
+    await expect(column.locator(".okf-graph__canvas canvas").first()).toBeVisible();
+    // Another page: still pinned, back on "Details".
+    await page.locator(".okf-content").getByRole("link", { name: "care for the lamp" }).click();
+    await expect(page).toHaveURL(/\/read\/guide\/care$/);
+    await expect(column.getByRole("tab", { name: "Details" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    await accessible(page);
+    await column.getByRole("button", { name: "Unpin" }).click();
+    await expect(page.locator('[data-page-panel-mode="closed"]')).toHaveCount(1);
   });
 
   test("a deprecated page names its replacement", async ({ page }) => {
@@ -175,8 +226,12 @@ test.describe("reading a bundle in detail", () => {
 
   test("the local graph widens and goes full screen", async ({ page }) => {
     await page.goto(`${R}/guide/setup`);
-    const panel = page.locator(".okf-local-graph");
-    await panel.locator("summary").click();
+    await page.getByRole("button", { name: "About the page" }).click();
+    const panel = page.getByRole("dialog", { name: "About the page" });
+    await panel.getByRole("tab", { name: "Graph" }).click();
+    await expect(
+      panel.getByRole("link", { name: "Open the graph of the bundle" }),
+    ).toHaveAttribute("href", "/graph?bundle=lamp-manual");
     const canvas = panel.locator(".okf-graph__canvas");
     await expect(canvas.locator("canvas").first()).toBeVisible();
     const one = Number(await canvas.getAttribute("data-graph-nodes"));
@@ -230,6 +285,8 @@ test.describe("tags", () => {
 
   test("a tag of a page leads to its pages in the bundle", async ({ page }) => {
     await page.goto("/bundles/lamp-manual/read/guide/setup");
+    // The tags of a page stand in the details of its panel.
+    await page.getByRole("button", { name: "About the page" }).click();
     await page.getByRole("link", { name: "Pages with the tag lamp" }).click();
     await expect(page).toHaveURL(/\/tags\/lamp\?bundle=lamp-manual$/);
     await expect(page.locator(".okf-hit")).toHaveCount(2);
@@ -238,9 +295,10 @@ test.describe("tags", () => {
 
   test("the type of a concept leads to the concepts of that type", async ({ page }) => {
     await page.goto("/bundles/lamp-manual/read/guide/setup");
+    // The type above the title; the second link stands in the closed panel.
     const links = page.getByRole("link", { name: "Concepts of type Task" });
-    await expect(links).toHaveCount(2);
-    await links.last().click();
+    await expect(links).toHaveCount(1);
+    await links.click();
     await expect(page).toHaveURL(/\/types\/Task\?bundle=lamp-manual$/);
     const list = page.getByRole("list", { name: "Concepts of type Task" });
     await expect(list.locator(".okf-hit")).toHaveCount(3);

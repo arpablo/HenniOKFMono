@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-react"
 description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, the reading view with its folding contents, "Linked from", search results, the tag cloud, the graph, the image viewer, accounts with the user management, comments, and star ratings with the favorites), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
 tags: [package, react, rendering, i18n, trust, tailwind, graph, tags]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T22:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T23:00:00Z" }
 ---
 
 # What it is for
@@ -17,7 +17,7 @@ contents, the panel "Linked from", the parts of a search page, the tag
 cloud and the list of the pages of a tag, the graph
 of a bundle and the local graph of a page, and the image viewer, the forms of accounts and comments, and the choice and the editor of the style variants. The
 components are server components of React 19 except `tier-badge`,
-`graph-canvas`, `local-graph`, `image-viewer`, `search-field`, `search-scope`, `header-menu`, `reading-layout`, `accounts`, `auth-client` and the modules `style-*`, which are client
+`graph-canvas`, `local-graph`, `image-viewer`, `search-field`, `search-scope`, `header-menu`, `reading-layout`, `page-panel`, `page-panel-state`, `accounts`, `auth-client` and the modules `style-*`, which are client
 components; they set class names `okf-*`, take every word from a set of
 labels `t`, and get their look from the shared style sheet `styles.css`,
 which needs Tailwind CSS 4.
@@ -28,7 +28,7 @@ which needs Tailwind CSS 4.
 | --- | --- | --- |
 | `markdown` | the body as React elements: CommonMark with GFM, every link and image through the one resolver, footnotes kept and joined to sources, alerts of GitHub in the colour of their kind, headings one level down with ids, element ids on the places of the body | `OkfMarkdown`, `RenderContext`, `RenderLabels`, `ALERT_KINDS`, `AlertKind`, `headingId()`, `placeId()` |
 | `trust` | badges, the deprecated banner, the notice "due for review", the sources panel and the provenance panel | `Badges`, `DeprecatedBanner`, `StaleNotice`, `SourcesPanel`, `ProvenancePanel`, `ActorView`, `SourceCredibility`, `PROVENANCE_ID`, `SOURCES_ID` |
-| `tier-badge` | the badge of a trust tier that opens the provenance panel (client) | `TierBadge`, `TierIcon` |
+| `tier-badge` | the badge of a trust tier that opens the provenance panel, through `revealElement` also where it stands in the panel of the page (client) | `TierBadge`, `TierIcon` |
 | `contract-card` | the card of an Attested Computation: runtime, parameters, computation, executor, attester, attestability | `ContractCard` |
 | `head-line` | type, path, resource, tags and the last change of a page; the tags are links when the application gives `tagHref`, the type when it gives `typeHref` | `HeadLine`, `HeadLinePage` |
 | `path-field` | a path field as a link to a page or a file, or as text | `PathFieldView`, `Lookup` |
@@ -36,14 +36,16 @@ which needs Tailwind CSS 4.
 | `findings` | findings by severity, errors first and info folded, and grouped by bundle; the text of a finding stays English | `FindingItem`, `FindingGroups`, `FindingsByBundle` |
 | `sources` | the sources of an application with kind, place, layout, ref, path, the token variable (name and whether it is set, never the value), the fetched state, the bundles and the last error, from `loadSources()` of `@okfmono/okf-sources` | `SourceList` |
 | `navigation` | the breadcrumb, previous and next page with the number of the page, and the table of contents, from `pageNavigation()` and `tableOfContents()` of `@okfmono/okf-index/view` | `Breadcrumbs`, `PageNeighbours`, `TableOfContents` |
-| `reading-layout` | (client) the reading view: on wide screens the contents in a fixed column on the left that folds to a strip ("Contents · show"), the state kept in the browser under a key of the application; on narrow ones a reading bar below the header with the bundle, "Page n of m" and "Contents", which opens the contents as a drawer; sections and groups fold, open only where the current page is | `ReadingLayout`, `ReadingLayoutLabels` |
+| `reading-layout` | (client) the reading view: on wide screens the contents in a fixed column on the left that folds to a strip ("Contents · show"), the state kept in the browser under a key of the application; on narrow ones a reading bar below the header with the bundle, "Page n of m" (from 640px on) and "Contents" (`tocButton`), which opens the contents as a drawer; sections and groups fold, open only where the current page is. With `panel` it adds the panel of the page: its button in the reading bar, and the panel as the last column, which widens the view while it is pinned | `ReadingLayout`, `ReadingLayoutLabels` |
+| `page-panel` | (client) the panel of a page on the right with the views "Details" and "Graph" (tabs): over the page from the right, nearly the full width on a phone, with focus inside, Escape and the focus given back; from `PAGE_PANEL_WIDE` (90rem) on pinned as a sticky column. The details stay in the document while it is closed; a link within the page into them opens it first, a link from it over the page to the text closes it first. The graph is mounted only while chosen | `PagePanel`, `PagePanelButton`, `PagePanelLabels`, `PAGE_PANEL_WIDE`, `useWide`, `usePagePanelDocked` |
+| `page-panel-state` | (client) the state of the panel: open and the view "Graph" for the address they were set at, so that another page closes it and brings back "Details"; pinned in `localStorage` (`okf:page-panel-pinned`); `revealElement` opens the panel and the `details` around a target before it scrolls there | `usePagePanel`, `openPagePanel`, `closePagePanel`, `showPagePanelView`, `pinPagePanel`, `viewAt`, `revealElement`, `setPagePanelPlace` |
 | `linked-from` | the panel "Linked from" (on a deprecated page "Still linked from"), grouped by the kind of edge, from `edgesTo()` and `pageLink()` | `LinkedFrom` |
 | `search-results` | the parts of a search page: the count, the filter by one bundle (unused by the bundle viewer since "Search in"), the facets as fields of the application's form, the hits with markers and excerpt, the paging | `ResultCount`, `BundleFilter`, `SearchFacets`, `SearchHits`, `Excerpt`, `Paging` |
 | `tags` | the tag cloud, every tag a link sized in five steps with its count in words, and the list of the pages of a tag with place, markers and description, from `tagCloud()` and `pagesWithTag()`, or of the concepts of a type from `conceptsOfType()` with its own `label`; and the types of the concepts as a cloud of the same form, from `typeCounts()` | `TagCloud`, `TypeCloud`, `TaggedPages` |
 | `graph-canvas` | the drawing of a graph with Sigma.js, search, zoom, full screen for the local graph; a node and its label are links to its page (client) | `GraphCanvas`, `nodeSize()`, `iterations()`, `LABELS_ALL` |
 | `graph-parts` | the legend of the colours and the list of the pages with their links out and in | `GraphLegend`, `GraphList` |
 | `graph-view` | the graph of a bundle: count, drawing, legend, list, or a notice | `GraphView` |
-| `local-graph` | the panel of the local graph of a page, loaded from a route of the application, one or two steps (client) | `LocalGraph` |
+| `local-graph` | the panel of the local graph of a page, loaded from a route of the application, one or two steps; with `embedded` without the panel around it, loaded at once and smaller (client) | `LocalGraph` |
 | `search-field` | the search of a header: a magnifier that opens a panel below the header with a large field, a combobox that suggests up to eight titles from an address of the application while typing, optionally "Search in" (`ScopePicker`, from `SearchScope.initial`), whose choice goes with the suggestions and the search page as `folder` and `bundle`, and a hint; Enter opens the chosen suggestion or the search page, Escape closes and gives the focus back to the magnifier (client) | `SearchField`, `SearchSuggestion`, `SearchScope`, `Magnifier` |
 | `search-scope` | "Search in": the chosen folders and bundles as chips with a cross, "All bundles" when none is chosen, and "Choose", a list of the folders (indented by level) and bundles with boxes, the bundles with their hits when `counts` names them; with `inputs` the choice stands as hidden fields `folder` and `bundle` and sends the form on a change (client) | `ScopePicker`, `ScopeOptions`, `ScopeChoice`, `ScopeFolder`, `ScopeBundle`, `NO_SCOPE`, `scopeQuery()` |
 | `header-menu` | the menu of a header: wide a bar of muted links, the info sign, the speech bubble of the comment mode for whoever may comment, the gear of the settings and the account; narrow the same behind a button as a list below the header, closed after navigating; the current page from the address (client) | `HeaderMenu`, `MenuLink`, `HeaderMenuLabels`, `CommentSwitchLabels` |

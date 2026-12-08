@@ -1,0 +1,266 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import {
+  closePagePanel,
+  openPagePanel,
+  pinPagePanel,
+  revealElement,
+  setPagePanelPlace,
+  showPagePanelView,
+  usePagePanel,
+  viewAt,
+} from "./page-panel-state";
+
+/**
+ * The panel of a page on the right: what stands around the text of a page
+ * (its details: tags, date, sources, provenance, links to it, front matter)
+ * and its graph, as two views. It opens with "Details"; the graph is a small
+ * view, drawn only while it is chosen. Closed, it lays over the page from the
+ * right and leaves the reading position as it was. On wide screens
+ * (`PAGE_PANEL_WIDE`) it can be pinned and then stands as a column beside
+ * the text. Moving to another page closes it and brings it back to
+ * "Details".
+ *
+ * The details stay in the document while the panel is closed, so that a
+ * footnote or a badge that points into them finds its target: the panel
+ * opens first (`revealElement`).
+ */
+
+/** From this width on the panel can be pinned as a column; the text keeps its width beside it. */
+export const PAGE_PANEL_WIDE = "(min-width: 90rem)";
+
+/** The words of the panel. Strings, because they go from the server to the browser. */
+export interface PagePanelLabels {
+  /** The button that opens it, and its title. */
+  open: string;
+  views: string;
+  details: string;
+  graph: string;
+  pin: string;
+  unpin: string;
+  close: string;
+}
+
+function subscribeWide(notify: () => void): () => void {
+  const query = window.matchMedia(PAGE_PANEL_WIDE);
+  query.addEventListener("change", notify);
+  return () => query.removeEventListener("change", notify);
+}
+
+/** Whether the window is wide enough for the pinned column. */
+export function useWide(): boolean {
+  return useSyncExternalStore(
+    subscribeWide,
+    () => window.matchMedia(PAGE_PANEL_WIDE).matches,
+    () => false,
+  );
+}
+
+/** Whether the panel stands as a column: pinned, on a wide screen. */
+export function usePagePanelDocked(): boolean {
+  const { pinned } = usePagePanel();
+  return useWide() && pinned;
+}
+
+/** The button that opens the panel; it is not shown while the panel stands as a column. */
+export function PagePanelButton({
+  label,
+  className,
+  children,
+}: {
+  label: string;
+  className?: string;
+  children?: ReactNode;
+}) {
+  const docked = usePagePanelDocked();
+  const { openAt } = usePagePanel();
+  const pathname = usePathname();
+  if (docked) return null;
+  return (
+    <button
+      type="button"
+      onClick={() => openPagePanel()}
+      aria-expanded={openAt === pathname}
+      aria-controls="okf-page-panel"
+      className={className}
+    >
+      {children ?? label}
+    </button>
+  );
+}
+
+const TAB =
+  "-mb-px border-b-2 px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2";
+const ACTION = "text-sm text-okf-muted transition-colors hover:text-okf-accent";
+
+export function PagePanel({
+  details,
+  graph,
+  labels,
+  top,
+}: {
+  details: ReactNode;
+  /** The view "Graph", mounted only while it is chosen. */
+  graph: ReactNode;
+  labels: PagePanelLabels;
+  /** The distance from the top of the window where the column stands, below the header. */
+  top: number;
+}) {
+  const pathname = usePathname();
+  const state = usePagePanel();
+  const wide = useWide();
+  const docked = wide && state.pinned;
+  const open = state.openAt === pathname;
+  const overlay = open && !docked;
+  const view = viewAt(state, pathname);
+  const panelRef = useRef<HTMLElement>(null);
+  const opener = useRef<Element | null>(null);
+
+  useEffect(() => {
+    setPagePanelPlace(pathname);
+  }, [pathname]);
+
+  // Over the page: the focus moves in, Escape closes, closing gives the focus back.
+  useEffect(() => {
+    if (!overlay) return;
+    opener.current = document.activeElement;
+    panelRef.current?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closePagePanel();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      const back = opener.current;
+      if (back instanceof HTMLElement && back.isConnected) back.focus({ preventScroll: true });
+    };
+  }, [overlay]);
+
+  /**
+   * A link within the page: to the details while the panel is closed, it
+   * opens the panel first; from the panel over the page to the text, it
+   * closes the panel first.
+   */
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const link = (e.target as Element | null)?.closest?.("a[href^='#']");
+      if (!link) return;
+      const id = decodeURIComponent(link.getAttribute("href")!.slice(1));
+      const target = id ? document.getElementById(id) : null;
+      if (!target) return;
+      const panel = panelRef.current;
+      if (!panel) return;
+      const inPanel = panel.contains(target);
+      if (inPanel && (docked || open)) return;
+      if (inPanel) {
+        e.preventDefault();
+        revealElement(id);
+      } else if (overlay && panel.contains(link)) {
+        e.preventDefault();
+        closePagePanel();
+        requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+      }
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [docked, open, overlay]);
+
+  const column: CSSProperties | undefined = docked
+    ? { top: top + 24, maxHeight: `calc(100vh - ${top + 48}px)` }
+    : undefined;
+
+  return (
+    <div
+      className={docked ? "contents" : overlay ? "fixed inset-0 z-50" : "hidden"}
+      data-page-panel-mode={docked ? "pinned" : overlay ? "open" : "closed"}
+    >
+      {overlay && (
+        <div className="absolute inset-0 bg-black/30" onClick={closePagePanel} aria-hidden />
+      )}
+      <aside
+        id="okf-page-panel"
+        ref={panelRef}
+        data-page-panel=""
+        tabIndex={-1}
+        role={overlay ? "dialog" : undefined}
+        aria-modal={overlay ? true : undefined}
+        aria-label={labels.open}
+        style={column}
+        className={
+          docked
+            ? "okf-page-panel okf-page-panel--pinned sticky w-80 shrink-0 self-start overflow-y-auto overscroll-contain outline-none"
+            : "okf-page-panel absolute top-0 right-0 h-full w-[92%] max-w-[28rem] overflow-y-auto overscroll-contain bg-okf-canvas p-5 shadow-xl outline-none sm:p-6"
+        }
+      >
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <span className="text-xs font-semibold tracking-widest text-okf-muted uppercase">
+            {labels.open}
+          </span>
+          <span className="flex items-center gap-4">
+            {wide && (
+              <button
+                type="button"
+                onClick={() => pinPagePanel(!docked)}
+                aria-pressed={docked}
+                className={ACTION}
+              >
+                {docked ? labels.unpin : labels.pin}
+              </button>
+            )}
+            {!docked && (
+              <button type="button" onClick={closePagePanel} className={ACTION}>
+                {labels.close}
+              </button>
+            )}
+          </span>
+        </div>
+        <div
+          role="tablist"
+          aria-label={labels.views}
+          className="mb-4 flex gap-1 border-b border-okf-line"
+        >
+          {(["details", "graph"] as const).map((v) => (
+            <button
+              key={v}
+              type="button"
+              role="tab"
+              id={`okf-page-panel-tab-${v}`}
+              aria-selected={view === v}
+              aria-controls={`okf-page-panel-${v}`}
+              onClick={() => showPagePanelView(v)}
+              className={`${TAB} ${
+                view === v
+                  ? "border-okf-accent text-okf-accent"
+                  : "border-transparent text-okf-muted hover:text-okf-accent"
+              }`}
+            >
+              {v === "details" ? labels.details : labels.graph}
+            </button>
+          ))}
+        </div>
+        <div
+          role="tabpanel"
+          id="okf-page-panel-details"
+          aria-labelledby="okf-page-panel-tab-details"
+          hidden={view !== "details"}
+          className="okf-page-panel__details"
+        >
+          {details}
+        </div>
+        <div
+          role="tabpanel"
+          id="okf-page-panel-graph"
+          aria-labelledby="okf-page-panel-tab-graph"
+          hidden={view !== "graph"}
+          className="okf-page-panel__graph"
+        >
+          {view === "graph" && graph}
+        </div>
+      </aside>
+    </div>
+  );
+}

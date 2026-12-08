@@ -16,19 +16,24 @@ import type { OkfLabels } from "./labels-en";
  * graph of this page as JSON (`localGraph()` of `@okfmono/okf-index/graph`,
  * for instance through `readGraphRequest()`); the panel adds the parameter
  * `depth` with `1` or `2`.
+ *
+ * `embedded` shows it without the panel around it, loaded at once and
+ * smaller, as the view "Graph" of the panel of a page shows it.
  */
 export function LocalGraph({
   src,
   pageId,
+  embedded = false,
   t,
 }: {
   src: string;
+  embedded?: boolean;
   /** The page itself, drawn larger. */
   pageId: string;
   t: Pick<OkfLabels, "graph">;
 }) {
   const G = t.graph;
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(embedded);
   const [two, setTwo] = useState(false);
   const [data, setData] = useState<GraphData | null>(null);
   const [failed, setFailed] = useState(false);
@@ -51,6 +56,42 @@ export function LocalGraph({
     };
   }, [open, two, src]);
 
+  const body = (
+    <div className="okf-local-graph__body">
+      <p className="okf-local-graph__text">{G.localText}</p>
+      <label className="okf-local-graph__depth">
+        <input
+          type="checkbox"
+          checked={two}
+          onChange={(e) => {
+            setFailed(false);
+            setData(null);
+            setTwo(e.target.checked);
+          }}
+        />
+        {G.twoSteps}
+      </label>
+      <div className="okf-local-graph__drawing">
+        {failed ? (
+          <p role="status" className="okf-local-graph__state">
+            {G.failed}
+          </p>
+        ) : data === null ? (
+          <p role="status" className="okf-local-graph__state">
+            {G.loading}
+          </p>
+        ) : (
+          <>
+            <GraphCanvas data={data} focus={pageId} height={embedded ? 300 : 380} local t={t} />
+            <GraphLegend types={data.types} t={t} />
+            <GraphList data={data} t={t} />
+          </>
+        )}
+      </div>
+    </div>
+  );
+
+  if (embedded) return <div className="okf-local-graph okf-local-graph--embedded">{body}</div>;
   return (
     <details
       className="okf-panel okf-local-graph"
@@ -59,40 +100,7 @@ export function LocalGraph({
       <summary>
         <h2 className="okf-panel__title">{G.local}</h2>
       </summary>
-      {open && (
-        <div className="okf-local-graph__body">
-          <p className="okf-local-graph__text">{G.localText}</p>
-          <label className="okf-local-graph__depth">
-            <input
-              type="checkbox"
-              checked={two}
-              onChange={(e) => {
-                setFailed(false);
-                setData(null);
-                setTwo(e.target.checked);
-              }}
-            />
-            {G.twoSteps}
-          </label>
-          <div className="okf-local-graph__drawing">
-            {failed ? (
-              <p role="status" className="okf-local-graph__state">
-                {G.failed}
-              </p>
-            ) : data === null ? (
-              <p role="status" className="okf-local-graph__state">
-                {G.loading}
-              </p>
-            ) : (
-              <>
-                <GraphCanvas data={data} focus={pageId} height={380} local t={t} />
-                <GraphLegend types={data.types} t={t} />
-                <GraphList data={data} t={t} />
-              </>
-            )}
-          </div>
-        </div>
-      )}
+      {open && body}
     </details>
   );
 }

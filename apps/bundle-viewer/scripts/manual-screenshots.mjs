@@ -127,6 +127,10 @@ async function main() {
     await shot(page, "badges", both, {
       clip: { x: title.x - 24, y: title.y - 64, width: 800, height: 300 },
     });
+    await page.getByRole("button", { name: "About the page" }).click();
+    await page.getByRole("dialog", { name: "About the page" }).waitFor();
+    await shot(page, "page-panel", [MANUAL]);
+    await page.keyboard.press("Escape");
     await open(page, "/bundles/okf-acme-retail/read/metrics/gross-margin-legacy");
     await shot(page, "deprecated-page", both);
 
@@ -170,6 +174,9 @@ async function main() {
     const small = await phone.newPage();
     await open(small, `${READ}/cleaning-and-care/descaling`);
     await shot(small, "phone-page", both);
+    await small.getByRole("button", { name: "About the page" }).click();
+    await small.getByRole("dialog", { name: "About the page" }).waitFor();
+    await shot(small, "phone-panel", [MANUAL]);
     await phone.close();
 
     // The first admin.

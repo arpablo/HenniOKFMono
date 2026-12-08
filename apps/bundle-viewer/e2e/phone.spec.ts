@@ -15,6 +15,24 @@ test.describe("on a phone", () => {
     );
     expect(wide).toBeLessThanOrEqual(0);
   });
+
+  test("the panel of the page comes from the right and keeps the place", async ({ page }) => {
+    await page.goto("/bundles/lamp-manual/read/guide/setup");
+    await page.evaluate(() => window.scrollTo(0, 400));
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+    const before = await page.evaluate(() => window.scrollY);
+    await page.getByRole("button", { name: "About the page" }).click();
+    const panel = page.getByRole("dialog", { name: "About the page" });
+    await expect(panel).toBeVisible();
+    const box = await panel.boundingBox();
+    const width = page.viewportSize()!.width;
+    expect(box!.x + box!.width).toBeGreaterThanOrEqual(width - 1);
+    expect(box!.width).toBeGreaterThan(width * 0.8);
+    await expect(panel.getByRole("button", { name: "Pin" })).toHaveCount(0);
+    await panel.getByRole("button", { name: "Close" }).click();
+    await expect(panel).toBeHidden();
+    expect(await page.evaluate(() => window.scrollY)).toBe(before);
+  });
 });
 
 test.describe("the start page on a phone", () => {

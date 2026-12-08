@@ -3,7 +3,7 @@ type: Application
 title: Bundle viewer
 description: The web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T22:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T23:00:00Z" }
 ---
 
 # What it is for
@@ -47,11 +47,26 @@ contents in a column on the left, below the bar of the bundle with its
 graph, its tags and its folders; the column folds to a strip, and the
 browser keeps that under `okf-bundle-viewer:toc-collapsed`. A section of
 the contents is open only where the current page stands. On narrow
-screens a reading bar below the header names the bundle and "Page n of m"
-and opens the contents as a drawer. The page itself is 46rem wide: the
-breadcrumb, the type, the title with a short rule in the accent below it,
-the description, the head line, the badges, the body, the panels, and
-previous and next.
+screens a reading bar below the header names the bundle, "Page n of m"
+from 640px on, and the buttons "Contents" and "About the page", which open
+the contents as a drawer from the left and the panel of the page from the
+right. The page itself is 46rem wide: the breadcrumb (on narrow screens
+without the bundle, which the bar names), the type, the title with a short
+rule in the accent below it, the description, the badges with the button
+"About the page", the notice of staleness, the banner of a deprecated page
+with its replacement, the body, and previous and next.
+
+The panel of the page (`PagePanel` of
+[@okfmono/okf-react](../packages/okf-react.md), handed to `ReadingLayout`
+as `panel`) holds two views. "Details": the head line (type, resource,
+tags, last changed), the sources, the provenance, the contract card,
+"Linked from" and all front matter. "Graph": the local graph of the page
+(`LocalGraph` with `embedded`) and a link to the graph of the bundle. It
+opens on "Details" and returns to it on the next page; from 90rem on it
+can be pinned as a column, and the view widens by that column
+(`max-w-[97.5rem]`), so that the text keeps its width. The details stay in
+the document while the panel is closed: a footnote to a source or the
+tier badge opens the panel at its target.
 
 # Configuration
 
@@ -403,13 +418,17 @@ interface, run it again.
   several, and the fixture `okf-acme-retail` of `@okfmono/okf`) and a
   fresh `.data-e2e`. The start page with folders, photos and a cover image,
   the way through folders to a bundle, 404, a reading page with the image
-  viewer and the local graph, the root index of a bundle with its
-  contents, breadcrumb and "Linked from", a deprecated page with its
-  replacement, the local graph widened and in full screen, the search
+  viewer and the local graph in the panel of the page, the root index of a
+  bundle with its contents, breadcrumb and "Linked from" in the panel, a
+  footnote and the tier badge that open the panel at their target, the
+  panel pinned as a column at 1600px and back on "Details" on the next
+  page, a deprecated page with its replacement, the local graph widened
+  and in full screen, the search
   filtered by type, the language of the browser, the graph of a bundle and the choice of
   another, the graph from the header, the tag cloud over all, one bundle
   and a folder, the tags of a page, the media route, the search over all, by bundle and in a folder, the page about the library,
-  German, and the tiles and the drawer of the contents on a phone; axe
+  German, and the tiles, the drawer of the contents and the panel of the
+  page from the right, which keeps the reading position, on a phone; axe
   with WCAG 2.1 AA on every page, with reduced motion, so that the
   contents that fade in are measured in their final colours.
   The accounts: the project "setup" (`e2e/accounts.setup.ts`) creates the

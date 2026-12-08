@@ -28,6 +28,7 @@ import { LocalGraph } from "@okfmono/okf-react/local-graph";
 import { type RenderContext, OkfMarkdown } from "@okfmono/okf-react/markdown";
 import { outlineSuffix } from "@okfmono/okf-react/markers";
 import { Breadcrumbs, PageNeighbours } from "@okfmono/okf-react/navigation";
+import { PagePanelButton } from "@okfmono/okf-react/page-panel";
 import { ReadingLayout } from "@okfmono/okf-react/reading-layout";
 import type { Lookup } from "@okfmono/okf-react/path-field";
 import {
@@ -54,10 +55,11 @@ import type { Folder } from "../lib/folders";
  * A page of the bundle in the reading view: on wide screens the table of
  * contents in a column on the left that folds to a strip, on narrow ones in a
  * drawer opened from the reading bar; then the breadcrumb, the title with its
- * accent rule, the
- * head line, the badges and notices of trust and lifecycle, the body, the
- * panels, "Linked from", the local graph, the front matter and previous and
- * next. Above the table of contents the bundle with its graph and the
+ * accent rule and description, the badges of trust with the button of the
+ * panel, the notices of staleness and lifecycle, the body, and previous and
+ * next. The panel of the page on the right holds the details (head line,
+ * sources, provenance, contract, "Linked from", front matter) and the local
+ * graph. Above the table of contents the bundle with its graph and the
  * folders it stands in. Trust and staleness are computed now, never stored.
  */
 export function ReadingPage({
@@ -130,6 +132,70 @@ export function ReadingPage({
 
   const r = t.reading;
 
+  const details = (
+    <>
+      <HeadLine
+        page={page}
+        lookup={lookup}
+        locale={locale}
+        tagHref={(tag) => tagAddress(tag, slug)}
+        typeHref={(type) => typeAddress(type, slug)}
+        t={t}
+      />
+      {trust && (
+        <>
+          <SourcesPanel
+            sources={page.sources}
+            usageWindow={page.usageWindow}
+            lookup={lookup}
+            locale={locale}
+            t={t}
+            credibility={credibility}
+          />
+          <ProvenancePanel
+            trust={trust.trust}
+            tier={trust.trust.tier}
+            generated={page.generated}
+            staleness={trust.staleness}
+            usesTrust={bundle.usesTrust}
+            locale={locale}
+            t={t}
+          />
+          {contract && trust.attestability && (
+            <ContractCard
+              contract={contract}
+              attestability={trust.attestability}
+              lookup={lookup}
+              t={t}
+            />
+          )}
+        </>
+      )}
+      {concept && (
+        <LinkedFrom
+          edges={edgesTo(slug, page.pageId)}
+          page={(id) => pageLink(view, id)}
+          deprecated={deprecated}
+          t={t}
+        />
+      )}
+      <AllFrontMatter block={source ? source.block : null} t={t} />
+    </>
+  );
+  const graph = (
+    <>
+      <LocalGraph
+        src={localGraphAddress(slug, page.pageId)}
+        pageId={page.pageId}
+        embedded
+        t={{ graph: t.graph }}
+      />
+      <p className="okf-page-panel__full">
+        <Link href={graphAddress(slug)}>{r.panel.fullGraph}</Link>
+      </p>
+    </>
+  );
+
   return (
     <ReadingLayout
       sections={toc}
@@ -139,8 +205,10 @@ export function ReadingPage({
       storageKey="okf-bundle-viewer:toc-collapsed"
       foldable
       aside={<BundleBar bundle={bundle} folders={folders} t={t} />}
+      panel={{ details, graph, labels: r.panel }}
       labels={{
         toc: r.toc,
+        tocButton: r.tocButton,
         showToc: r.showToc,
         show: r.tocShow,
         collapse: r.tocCollapse,
@@ -176,29 +244,23 @@ export function ReadingPage({
         {page.description && (
           <p className="mt-6 text-xl leading-relaxed text-okf-text">{page.description}</p>
         )}
-        <HeadLine
-          page={page}
-          lookup={lookup}
-          locale={locale}
-          tagHref={(tag) => tagAddress(tag, slug)}
-          typeHref={(type) => typeAddress(type, slug)}
-          t={t}
-        />
-        {trust && (
-          <>
+        <div className="okf-page-head__actions">
+          {trust && (
             <Badges
               trust={trust.trust}
               lifecycle={trust.lifecycle}
               showTier={bundle.usesTrust}
               t={t}
             />
-            <StaleNotice staleness={trust.staleness} locale={locale} t={t} />
-          </>
-        )}
-        <div className="okf-body mt-10">
-          {deprecated && (
-            <DeprecatedBanner superseded={page.superseded} lookup={lookup} t={t} />
           )}
+          <PagePanelButton
+            label={r.panel.open}
+            className="okf-page-panel-button max-lg:hidden"
+          />
+        </div>
+        {trust && <StaleNotice staleness={trust.staleness} locale={locale} t={t} />}
+        {deprecated && <DeprecatedBanner superseded={page.superseded} lookup={lookup} t={t} />}
+        <div className="okf-body mt-10">
           {source ? (
             <div className="okf-content prose max-w-none" data-comment-body>
               <OkfMarkdown text={source.body} context={context} />
@@ -210,49 +272,6 @@ export function ReadingPage({
             </div>
           )}
         </div>
-        {trust && (
-          <div className="okf-panels">
-            <SourcesPanel
-              sources={page.sources}
-              usageWindow={page.usageWindow}
-              lookup={lookup}
-              locale={locale}
-              t={t}
-              credibility={credibility}
-            />
-            <ProvenancePanel
-              trust={trust.trust}
-              tier={trust.trust.tier}
-              generated={page.generated}
-              staleness={trust.staleness}
-              usesTrust={bundle.usesTrust}
-              locale={locale}
-              t={t}
-            />
-            {contract && trust.attestability && (
-              <ContractCard
-                contract={contract}
-                attestability={trust.attestability}
-                lookup={lookup}
-                t={t}
-              />
-            )}
-          </div>
-        )}
-        {concept && (
-          <LinkedFrom
-            edges={edgesTo(slug, page.pageId)}
-            page={(id) => pageLink(view, id)}
-            deprecated={deprecated}
-            t={t}
-          />
-        )}
-        <LocalGraph
-          src={localGraphAddress(slug, page.pageId)}
-          pageId={page.pageId}
-          t={{ graph: t.graph }}
-        />
-        <AllFrontMatter block={source ? source.block : null} t={t} />
         <PageNeighbours navigation={nav} t={t} />
         {comments}
       </article>

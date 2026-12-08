@@ -170,6 +170,20 @@ On 2026-12-06:
     revision number and a language, so that, among other things,
     identity and position in the bundle can be told apart.
     Determinations EK and EL.
+43. **The reading page with a panel on the right** (2026-12-08), from
+    suggestions for the interface: on a phone "Contents" and "About the
+    page" as actions of the reading bar, the panel from the right, nearly
+    the full width, the reading position kept on closing; on the desktop
+    the panel over the text, "Pin" turns it into a column on wide screens
+    without making the text too narrow; the views "Details" (sources,
+    date, tags, incoming links) and "Graph"; at the title only a compact
+    trust status and the notice of a deprecated page with its successor;
+    the bundle and the type not twice on a phone. The graph is a short
+    orientation: the panel opens on "Details", the graph is a small view
+    with a link to the large one, and another page brings back
+    "Details". First this step; the search, comments at the paragraph,
+    the start page and boxes of warnings follow one by one, each after
+    the user's agreement. Determination EM.
 
 ## Determined by Claude, confirmed
 
@@ -884,4 +898,26 @@ On 2026-12-08, confirmed with decision 41:
   marked "Place no longer found" with its excerpt, as before. The stored
   element ID is not changed; the place is found anew on each visit.
 
-The next determination gets the letters EM.
+- **EM. The panel of a page** (decision 43): the button is called
+  "About the page" ("Zur Seite"), the views "Details" and "Graph", the
+  pin "Pin" and "Unpin" ("Anheften", "Lösen"); the button of the
+  contents in the reading bar is called "Contents" ("Inhalt"), its
+  accessible name stays the long one. The panel can be pinned from a
+  width of 90rem (1440px) on; pinned, it is 20rem wide and the view
+  widens from 75rem to 97.5rem, so that the text keeps at least about
+  44rem; below that width a pinned panel lays over the page when opened.
+  Over the page it is at most 28rem wide, 92% on a phone, a modal
+  dialog with the focus inside. Open and the view hold for one address;
+  pinned is kept in `localStorage`. "Details" holds the head line (type,
+  resource, tags, last changed), the sources, the provenance, the
+  contract card, "Linked from" and all front matter; at the head stay
+  the type, the title, the description, the badges, the notice of
+  staleness and the banner of a deprecated page, which moves from the
+  top of the body to the head. The details stay in the document while
+  the panel is closed, so that a footnote to a source and the tier badge
+  open the panel at their target. On a phone "Page n of m" is left out
+  of the reading bar below 640px, and the breadcrumb leaves out the
+  bundle, which the bar names. The header keeps its width while the
+  panel is pinned.
+
+The next determination gets the letters EN.

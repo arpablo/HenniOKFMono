@@ -314,6 +314,13 @@ Update after every step.
   `places` of `@okfmono/okf-comments`; earlier records are adopted where
   the index knows their bundle. The comment mode finds a place whose
   text changed again by its excerpt (`comment-place`). No bundle changes.
+- **The panel of a page** (decision 43, determination EM): "About the
+  page" opens a panel on the right with "Details" and "Graph"
+  (`page-panel` of `@okfmono/okf-react`), over the page or pinned as a
+  column from 90rem on; the reading bar on a phone has "Contents" and
+  "About the page"; the head of a page keeps the title, the badges and
+  the notices. Next, each after the user's agreement: the search, comments
+  at the paragraph, the start page, boxes of warnings.
 
 ## Open
 

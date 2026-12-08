@@ -3,7 +3,7 @@ type: Guide
 title: Finding and reading
 description: The start page, folders, the reading page, the table of contents, images and the language.
 tags: [manual, guests, reading]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T23:00:00Z" }
 ---
 
 # The start page
@@ -38,14 +38,38 @@ On a phone the menu stands behind a button.
   section of the current page is open. Above it, the bar of the bundle
   leads to its graph, its tags and the folders it stands in. The column
   folds to a narrow strip; the browser remembers that.
-- **On a phone** a reading bar below the header names the bundle and
-  "Page n of m" and opens the contents as a drawer.
+- **On a phone** a reading bar below the header names the bundle; its
+  buttons **Contents** and **About the page** open the contents from the
+  left and the panel of the page from the right. Closing them leaves you
+  where you were in the text.
 - **The page** shows the breadcrumb, the type, the title, the
-  description, the head line with tags, the badges of
-  [Trust and lifecycle](trust-and-lifecycle.md), the text, and at the
-  end **Previous** and **Next** in the order of the contents.
+  description, the badges of [Trust and lifecycle](trust-and-lifecycle.md)
+  with the button **About the page**, the notices of a page due for
+  review or deprecated (with a link to its successor), the text, and at
+  the end **Previous** and **Next** in the order of the contents.
 - **Images** open large with a click; Escape closes them.
-- **Linked from** lists the pages that link to this one.
+
+# The panel of a page
+
+**About the page** opens a panel on the right with two views:
+
+- **Details**: the type, the tags and the date of the last change, the
+  sources, the provenance, the pages that link to this one (**Linked
+  from**) and all the front matter.
+- **Graph**: the page with its neighbours, small, and a link to the
+  graph of the whole bundle.
+
+The panel always opens on **Details** and goes back to it on the next
+page. A footnote that points to a source, or the badge of trust, opens
+it at the right place. Escape or **Close** closes it.
+
+On a wide screen **Pin** turns the panel into a column on the right,
+beside the text; the browser remembers that, and **Unpin** lays it over
+the page again.
+
+![The panel of a page with its details](../images/page-panel.png)
+
+![The panel on a phone, from the right](../images/phone-panel.png)
 
 ![A page with the contents, the label and the badge](../images/reading-page.png)
 

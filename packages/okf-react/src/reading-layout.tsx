@@ -5,10 +5,18 @@ import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import type { TocEntryView, TocGroupView, TocSectionView } from "@okfmono/okf-index/view";
+import {
+  PagePanel,
+  PagePanelButton,
+  type PagePanelLabels,
+  usePagePanelDocked,
+} from "./page-panel";
 
 /**
  * The reading view of a bundle: the table of contents on the left, the page
- * on the right. On wide screens the contents fold to a narrow strip and give
+ * beside it, and with `panel` the panel of the page on the right
+ * (`page-panel.tsx`), opened from the head of the page or the reading bar,
+ * pinned as a third column on the widest screens. On wide screens the contents fold to a narrow strip and give
  * their width to the page; on narrow ones they come as a drawer from the
  * left, opened from a reading bar that stays below the header.
  *
@@ -36,6 +44,8 @@ function hasActive(entries: (TocEntryView | TocGroupView)[]): boolean {
  */
 export interface ReadingLayoutLabels {
   toc: string;
+  /** The short word of the button of the reading bar. */
+  tocButton: string;
   showToc: string;
   show: string;
   collapse: string;
@@ -197,6 +207,7 @@ export function ReadingLayout({
   storageKey,
   foldable = false,
   aside,
+  panel,
   labels,
   children,
 }: {
@@ -211,10 +222,14 @@ export function ReadingLayout({
   foldable?: boolean;
   /** What stands above the contents, in the column and in the drawer. */
   aside?: ReactNode;
+  /** The panel of the page: its details and its graph. */
+  panel?: { details: ReactNode; graph: ReactNode; labels: PagePanelLabels };
   labels: ReadingLayoutLabels;
   children: ReactNode;
 }) {
   const pathname = usePathname();
+  // Pinned on a wide screen, the panel takes a column and the view widens by it.
+  const docked = usePagePanelDocked() && panel !== undefined;
   // Narrow: the drawer is closed at first, so that it does not cover the text.
   // It is open for the address it was opened at: navigating to a page closes it.
   const [drawerAt, setDrawerAt] = useState<string | null>(null);
@@ -299,7 +314,11 @@ export function ReadingLayout({
   }, [drawerOpen]);
 
   return (
-    <div className="mx-auto max-w-okf-page px-6 py-6 lg:flex lg:gap-10 lg:py-10">
+    <div
+      className={`mx-auto px-6 py-6 lg:flex lg:gap-10 lg:py-10 ${
+        docked ? "max-w-[97.5rem]" : "max-w-okf-page"
+      }`}
+    >
       {/* The column: the contents stand fixed beside the page and scroll in
           their own area. Folded, only a narrow strip stays, short enough to
           need no scrolling. */}
@@ -365,11 +384,15 @@ export function ReadingLayout({
         className="sticky z-30 -mx-6 mb-6 border-b border-okf-line bg-okf-canvas/95 px-6 py-2 backdrop-blur lg:hidden"
       >
         <div className="flex items-center gap-2 text-sm text-okf-muted">
-          <Link href={bundleHref} className="truncate text-okf-ink hover:text-okf-accent">
+          <Link
+            href={bundleHref}
+            className="min-w-0 truncate text-okf-ink hover:text-okf-accent"
+          >
             {bundleTitle}
           </Link>
+          {/* On a phone the bar has room for the bundle and the two buttons only. */}
           {current && (
-            <>
+            <span className="contents max-sm:hidden">
               <span aria-hidden className="text-okf-faint">
                 |
               </span>
@@ -378,9 +401,9 @@ export function ReadingLayout({
                   .replace("{number}", String(current.number))
                   .replace("{count}", String(current.count))}
               </span>
-            </>
+            </span>
           )}
-          <span aria-hidden className="text-okf-faint">
+          <span aria-hidden className="ml-auto text-okf-faint sm:ml-0">
             |
           </span>
           <button
@@ -388,10 +411,22 @@ export function ReadingLayout({
             onClick={() => setDrawerOpen(!drawerOpen)}
             aria-expanded={drawerOpen}
             aria-controls="reading-toc"
+            aria-label={labels.toc}
             className="shrink-0 font-medium text-okf-accent"
           >
-            {labels.toc}
+            {labels.tocButton}
           </button>
+          {panel && (
+            <>
+              <span aria-hidden className="text-okf-faint">
+                |
+              </span>
+              <PagePanelButton
+                label={panel.labels.open}
+                className="shrink-0 font-medium text-okf-accent"
+              />
+            </>
+          )}
         </div>
       </div>
 
@@ -437,6 +472,14 @@ export function ReadingLayout({
       )}
 
       <div className="min-w-0 flex-1">{children}</div>
+      {panel && (
+        <PagePanel
+          details={panel.details}
+          graph={panel.graph}
+          labels={panel.labels}
+          top={barTop}
+        />
+      )}
     </div>
   );
 }

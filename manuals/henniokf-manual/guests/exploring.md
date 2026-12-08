@@ -3,7 +3,7 @@ type: Guide
 title: Tags, types and the graph
 description: The tag cloud, the type cloud, the graph of a bundle, the local graph of a page and the page about the viewer.
 tags: [manual, guests, tags, types, graph]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T23:00:00Z" }
 ---
 
 # Tags
@@ -35,8 +35,10 @@ its label opens the page.
 
 # The local graph of a page
 
-On a reading page, the local graph shows the page with its neighbours,
-one or two steps away. It can be widened and shown in full screen.
+On a reading page, the view **Graph** of the panel **About the page**
+shows the page with its neighbours, one or two steps away. It can be
+widened and shown in full screen; a link below it opens the graph of the
+whole bundle.
 
 # About this viewer
 
