@@ -55,7 +55,7 @@ compiles them along with its own code.
 | `tests/` | tests across packages, the test of `examples/` and of `knowledge/` |
 | `test-support/` | helpers shared by the tests |
 | `knowledge/` | the OKF bundle that explains the repository, entry `knowledge/index.md` |
-| `manuals/` | three more OKF bundles for the people who use the viewer: `henniokf-quickstart` (beginners), `henniokf-manual` (every role, the installation) and `introducing-henniokf` (an article that presents the viewer) |
+| `manuals/` | four more OKF bundles: `henniokf-quickstart` (beginners), `henniokf-manual` (every role, the installation), `introducing-henniokf` (an article that presents the viewer) and `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile) |
 | `context/` | status, decisions, learnings, inventory |
 | `docker/` | the image of the bundle viewer, Compose for a VPS and for Traefik, the backup; `INSTALL.md` at the root describes the installation |
 | `.github/workflows/` | the check on every push and pull request, and the image after a green check of `main` |

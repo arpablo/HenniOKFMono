@@ -213,6 +213,11 @@ On 2026-12-06:
     motivation and its features, with concept pages that go into the
     detail, after the model of the earlier articles on the application;
     it lies in the folder Knowledge of the library.
+48. **The OKF Structured Concept Profile, a first draft** (2026-12-08):
+    the profile announced in decision 42 is called "OKF Structured
+    Concept Profile". A first specification is written as an OKF bundle,
+    for the user to review. Decision 4 stands: the packages do not read
+    the profile until the user agrees to it. Determinations ER and ES.
 
 ## Determined by Claude, confirmed
 
@@ -1003,4 +1008,21 @@ On 2026-12-08, confirmed with decision 47:
   handbooks and photos generated earlier for the articles on the
   application, and makes no new image.
 
-The next determination gets the letters ER.
+- **ER. The keys of the profile** (decision 48): only extension keys
+  with the producer `scp`, flat beside the keys of OKF, so that a
+  bundle that uses the profile stays valid OKF: `x-scp-profile` (the
+  version, quoted, at the root) and `x-scp-lang` (BCP 47, at the root as
+  the default and on a page), `x-scp-id` (lowercase letters, digits,
+  `-` and `.`, up to 128 characters, unique per bundle and language,
+  never reused, kept on a move) and `x-scp-revision` (a whole number
+  from 1, raised when the meaning changes; absent counts as 1). The id
+  SHOULD be on every concept; translations are pages of the same bundle
+  with the same id and another language, and share the revision; split,
+  merge and retire use `status` and `superseded_by` of OKF. A reader
+  that knows the profile reports findings `scp-...` and never rejects.
+  The open questions are in the page "Open questions" of the bundle.
+- **ES. The draft as a bundle** (decision 48) lies in
+  `manuals/okf-structured-concept-profile/`, beside the handbooks, in
+  the folder Knowledge of the library, and uses the profile itself.
+
+The next determination gets the letters ET.

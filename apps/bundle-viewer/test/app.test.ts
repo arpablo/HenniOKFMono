@@ -606,7 +606,7 @@ describe("the folders in the data directory", () => {
 });
 
 describe("the examples", () => {
-  it("are one library of nine bundles in three folders, the bundles of the repository among them", async () => {
+  it("are one library of ten bundles in three folders, the bundles of the repository among them", async () => {
     process.env.OKF_LIBRARY = path.join(__dirname, "../../../examples/library.json");
     process.env.OKF_DATA = tempDir("bundle-viewer-examples");
     const state = await currentLibrary();
@@ -621,6 +621,7 @@ describe("the examples", () => {
       "okf-crypto-bitcoin",
       "okf-ga4",
       "okf-stackoverflow",
+      "okf-structured-concept-profile",
     ]);
     const tree = new FolderTree(state.folders, new Set(state.bundles.map((b) => b.slug)));
     expect(tree.orphans()).toEqual([]);

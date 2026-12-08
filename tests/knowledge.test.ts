@@ -8,8 +8,8 @@ import { parseFrontMatter } from "@okfmono/okf/front-matter";
 
 /**
  * The bundles of the repository, read with its reading core: knowledge/,
- * which explains the repository, and the two handbooks and the article of
- * the bundle viewer under manuals/. Each is a conformant OKF 0.3 bundle without any
+ * which explains the repository, and the two handbooks, the article of
+ * the bundle viewer and the draft of the Structured Concept Profile under manuals/. Each is a conformant OKF 0.3 bundle without any
  * finding, in which every page is listed in the index.md of its folder and
  * carries complete front matter.
  */
@@ -28,6 +28,12 @@ const BUNDLES = [
     title: "Introducing HenniOKF",
     pages: 12,
     license: "CC-BY-4.0",
+  },
+  {
+    dir: "manuals/okf-structured-concept-profile",
+    title: "OKF Structured Concept Profile",
+    pages: 8,
+    license: "Apache-2.0",
   },
 ];
 const FIELDS = ["type", "title", "description", "tags", "generated"];

@@ -39,7 +39,13 @@
     {
       "id": "knowledge",
       "name": "Knowledge",
-      "bundles": ["knowledge", "henniokf-quickstart", "henniokf-manual", "introducing-henniokf"]
+      "bundles": [
+        "knowledge",
+        "henniokf-quickstart",
+        "henniokf-manual",
+        "introducing-henniokf",
+        "okf-structured-concept-profile"
+      ]
     }
   ]
 }
