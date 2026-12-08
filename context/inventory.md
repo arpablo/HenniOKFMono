@@ -116,7 +116,7 @@ State: 2026-12-06.
 | `accounts.tsx` | signing in, first admin, menu, own account, user management (client) | `AccountState`, `AccountAction`, `FirstAdminState`, `FirstAdminAction`, `SignInForm`, `FirstAdminForm`, `SignOutButton`, `AccountMenu`, `AccountManager`, `UserActions`, `UserManager` |
 | `auth-client.ts` | the client of Better Auth (client) | `authClient` |
 | `comment-place.ts` | finding the place of a comment again by its excerpt | `PlaceCandidate`, `PLACE_LIKENESS`, `PLACE_MARGIN`, `likeness`, `relocate` |
-| `comment-mode.tsx` | the comment mode of a reading page: places, marks, bar, dialog (client) | `COMMENTS_API`, `COMMENT_PARAM`, `CommentMode` |
+| `comment-mode.tsx` | the comments of a reading page: speech bubbles, the thread in the panel, and the comment mode with places, bar and dialog (client) | `COMMENTS_API`, `COMMENT_PARAM`, `CommentMode` |
 | `comment-list.tsx` | the list of all comments (client) | `CommentEntry`, `placeHref`, `StateLink`, `FilterOption`, `CommentChoice`, `CommentList` |
 | `comment-mode-state.ts` | whether the comment mode is on (client) | `useCommentMode`, `setCommentMode`, `rememberedCommentMode` |
 | `ratings.tsx` | the stars of a page and the favorites (client) | `starWord`, `averageText`, `summaryText`, `Star`, `StarRow`, `RateAction`, `RatingLine`, `FavoriteView`, `FavoriteList` |
@@ -129,14 +129,14 @@ State: 2026-12-06.
 | `graph-view.tsx` | the graph of a bundle with notices | `GraphView` |
 | `head-line.tsx` | the head line of a page | `HeadLinePage`, `HeadLine` |
 | `i18n.ts` | languages, Intl tags, format() | `LOCALES`, `Locale`, `DEFAULT_LOCALE`, `INTL_LOCALE`, `isLocale`, `toLocale`, `format` |
-| `icons.tsx` | line icons | `PersonIcon`, `GroupIcon`, `GearIcon`, `ToolIcon`, `ReviewedIcon`, `ConfirmedIcon`, `UnverifiedIcon`, `ClockIcon`, `ArchiveIcon`, `DraftIcon`, `CloseIcon` |
+| `icons.tsx` | line icons | `PersonIcon`, `GroupIcon`, `GearIcon`, `ToolIcon`, `ReviewedIcon`, `ConfirmedIcon`, `UnverifiedIcon`, `ClockIcon`, `ArchiveIcon`, `DraftIcon`, `SpeechIcon`, `CloseIcon` |
 | `image-viewer.tsx` | the dialog for images of a page body (client) | `VIEWER_IMAGES`, `ImageViewer` |
 | `labels-de.ts` | the German labels | `okfDe` |
 | `labels-en.ts` | the English labels and their type | `okfEn`, `OkfLabels` |
 | `linked-from.tsx` | the panel "Linked from" | `LinkedFrom` |
 | `local-graph.tsx` | the panel of the local graph, or embedded without it (client) | `LocalGraph` |
-| `page-panel.tsx` | the panel of a page with "Details" and "Graph", over the page or pinned (client) | `PagePanel`, `PagePanelButton`, `PagePanelLabels`, `PAGE_PANEL_WIDE`, `useWide`, `usePagePanelDocked` |
-| `page-panel-state.ts` | the state of the panel of a page and `revealElement` (client) | `usePagePanel`, `openPagePanel`, `closePagePanel`, `showPagePanelView`, `pinPagePanel`, `revealElement`, `setPagePanelPlace` |
+| `page-panel.tsx` | the panel of a page with "Details" and "Graph", over the page or pinned (client) | `PagePanel`, `PagePanelButton`, `PagePanelLabels`, `PAGE_PANEL_WIDE`, `PAGE_PANEL_THREAD_ID`, `useWide`, `usePagePanelDocked` |
+| `page-panel-state.ts` | the state of the panel of a page and `revealElement` (client) | `usePagePanel`, `openPagePanel`, `closePagePanel`, `showPagePanelView`, `pinPagePanel`, `revealElement`, `setPagePanelPlace`, `openThread`, `closeThread`, `threadAt`, `pagePanelPlace` |
 | `tags.tsx` | the tag cloud, the cloud of the types and the pages of a tag or a type | `TagCloud`, `TypeCloud`, `TaggedPages` |
 | `markdown.tsx` | the renderer of a body, with the alerts of GitHub | `RenderContext`, `RenderLabels`, `ALERT_KINDS`, `AlertKind`, `headingId`, `placeId`, `OkfMarkdown` |
 | `markers.tsx` | compact markers and their words | `CompactMarkers`, `outlineSuffix` |

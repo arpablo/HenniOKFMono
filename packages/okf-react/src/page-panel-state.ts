@@ -9,6 +9,10 @@ import { useSyncExternalStore } from "react";
  * the panel over the page. The view is kept from page to page: who follows
  * a link in the graph sees the graph of the next page. Pinned stands in
  * `localStorage`, so that the browser remembers it.
+ *
+ * A thread of comments can stand in the panel for a while (`openThread`):
+ * it takes the place of the views, which come back as they were when it
+ * closes, and the panel closes again where it was not open before.
  */
 
 export type PagePanelView = "details" | "graph";
@@ -18,11 +22,13 @@ export type PagePanelState = {
   openAt: string | null;
   view: PagePanelView;
   pinned: boolean;
+  /** The thread shown in the panel: its place on the page and its address, or null. */
+  thread: { place: string; at: string; wasOpen: boolean } | null;
 };
 
 const KEY = "okf:page-panel-pinned";
 const EVENT = "okf:page-panel";
-const INITIAL: PagePanelState = { openAt: null, view: "details", pinned: false };
+const INITIAL: PagePanelState = { openAt: null, view: "details", pinned: false, thread: null };
 
 let state: PagePanelState = INITIAL;
 let loaded = false;
@@ -66,11 +72,34 @@ export function openPagePanel(view?: PagePanelView): void {
 }
 
 export function closePagePanel(): void {
-  change({ openAt: null });
+  change({ openAt: null, thread: null });
+}
+
+/** Shows the thread of a place (an element ID, or "" for the page as a whole) in the panel. */
+export function openThread(place: string): void {
+  const s = read();
+  const wasOpen = s.thread?.at === here ? s.thread.wasOpen : s.openAt === here;
+  change({ openAt: here, thread: { place, at: here, wasOpen } });
+}
+
+/** Closes the thread: the views come back, or the panel closes where it was closed before. */
+export function closeThread(): void {
+  const s = read();
+  change(s.thread && !s.thread.wasOpen ? { thread: null, openAt: null } : { thread: null });
+}
+
+/** The thread shown on the page at `at`, or null. */
+export function threadAt(s: PagePanelState, at: string): string | null {
+  return s.thread && s.thread.at === at ? s.thread.place : null;
+}
+
+/** The address of the page the panel stands on. */
+export function pagePanelPlace(): string {
+  return here;
 }
 
 export function showPagePanelView(view: PagePanelView): void {
-  change({ view });
+  change({ view, thread: null });
 }
 
 export function pinPagePanel(pinned: boolean): void {
@@ -103,7 +132,7 @@ export function revealElement(id: string, then?: (el: HTMLElement) => void): boo
     then?.(el);
   };
   if (panel) {
-    openPagePanel("details");
+    change({ openAt: here, view: "details", thread: null });
     // The panel stands visible after the next paint.
     requestAnimationFrame(() => requestAnimationFrame(show));
   } else {

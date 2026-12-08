@@ -3,7 +3,7 @@ type: Guide
 title: Commenting
 description: The comment mode, comments on a place or the whole page, replies, and the list of all own comments.
 tags: [manual, users, comments]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T22:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T23:45:00Z" }
 ---
 
 # The comment mode
@@ -14,9 +14,23 @@ off; the browser remembers it. While it is on:
 ![The comment mode with its bar](../images/comment-mode.png)
 
 - every paragraph, list item, table, heading and image of a page is a
-  **place** to comment on; a mark shows the number of its open comments;
+  **place** to comment on;
 - a bar at the bottom says "Comment mode: choose a paragraph, list item,
   table, heading or image", with **Comments on this page** and **End**.
+
+# Finding comments at their place
+
+A place with open comments carries a small speech bubble with their
+number beside it, whether the comment mode is on or not. A click on it
+shows the comments of that place, its **thread**, in the panel of the
+page on the right: you can read, reply and add one there, and the text
+stays in view. **Close** or Escape closes the thread. Where the panel is
+pinned with **Details** or **Graph**, the thread takes its place for a
+while, and **Back** brings back the view you had.
+
+![A paragraph with the speech bubble of one open comment](../images/comment-bubble.png)
+
+![The thread of the paragraph in the panel of the page](../images/comment-thread.png)
 
 # Writing a comment
 

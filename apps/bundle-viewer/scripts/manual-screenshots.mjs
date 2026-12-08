@@ -249,6 +249,12 @@ async function main() {
     await dialog.getByRole("button", { name: "Close" }).first().click();
     await shot(user, "comment-mode", both);
     await user.getByRole("button", { name: "End" }).click();
+    await user.evaluate("window.scrollTo(0, 0)");
+    await shot(user, "comment-bubble", [MANUAL]);
+    await user.getByRole("button", { name: "1 open comment here, show it" }).click();
+    await user.getByRole("dialog", { name: "Comments" }).waitFor();
+    await shot(user, "comment-thread", [MANUAL]);
+    await user.keyboard.press("Escape");
     const rating = user.getByRole("region", { name: "Rate this page" });
     await rating.getByRole("radio", { name: "5 stars" }).click();
     await rating.scrollIntoViewIfNeeded();

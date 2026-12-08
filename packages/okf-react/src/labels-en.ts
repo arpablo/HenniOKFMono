@@ -27,6 +27,8 @@ export const okfEn = {
       unpin: "Unpin",
       close: "Close",
       fullGraph: "Open the graph of the bundle",
+      thread: "Comments",
+      back: "Back",
     },
     toBundle: "To the bundle",
     pageOf: "Page {number} of {count}",
@@ -798,6 +800,8 @@ export const okfEn = {
     saved: "The comment is saved.",
     failed: "That did not work. Please try again.",
     marks: "{n} open comments",
+    bubbleOne: "1 open comment here, show it",
+    bubble: "{n} open comments here, show them",
     reasons: {
       notFound: "This comment does not exist.",
       pageGone: "This page no longer exists.",

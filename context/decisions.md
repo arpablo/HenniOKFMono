@@ -195,6 +195,14 @@ On 2026-12-06:
     type, status, trust and review behind one button "Filter"; with no
     hit first an action that widens where the search looks and keeps the
     words. Determination EN.
+46. **Determination EN confirmed; comments at the paragraph** (2026-12-08):
+    EN as it stands below under "Determined by Claude, confirmed". The
+    third step of the suggestions of decision 43: a paragraph with
+    comments carries a small speech bubble with their number; a click
+    opens the thread; the comment mode stays to choose a new place. On
+    the desktop the thread opens in the panel on the right; where a graph
+    is pinned there, the thread takes its place for a while, and closing
+    it returns to the graph. Determination EO.
 
 ## Determined by Claude, confirmed
 
@@ -629,6 +637,23 @@ On 2026-12-08, confirmed with decision 44:
   bundle, which the bar names. The header keeps its width while the
   panel is pinned.
 
+On 2026-12-08, confirmed with decision 46:
+
+- **EN. The search page** (decision 45): the order is the field, "Search
+  in", the count with where it looked ("12 results in Machines and Lamp
+  Manual", "all bundles" without a choice, the names joined as a list of
+  the language), the chips of the filters set, then "Filter". "Filter" is
+  a `details` without script, closed at first, named "Filter (n)" with n
+  filters set, its fields sent by "Apply" or by "Search". A chip is a
+  link to the same search without that filter, from the first page; with
+  more than one filter "Remove all filters" stands beside them. With no
+  hit two ways are offered, each with the number of its hits and only
+  where that number is above 0: "Search all bundles" (without `folder`
+  and `bundle`, with the filters) where a choice is made, "Search without
+  filters" (with the choice) where filters are set; the first one stands
+  out as the main action. Each costs one more search of the index, only
+  after no hit.
+
 ## Determined by Claude, unconfirmed
 
 - **CD. The descriptions for agents** are ported as they are: `/llms.txt`,
@@ -934,19 +959,19 @@ On 2026-12-08, confirmed with decision 44:
   page 1; the count above the list names every comment after the
   filters. `Paging` takes only the labels of the search.
 
-- **EN. The search page** (decision 45): the order is the field, "Search
-  in", the count with where it looked ("12 results in Machines and Lamp
-  Manual", "all bundles" without a choice, the names joined as a list of
-  the language), the chips of the filters set, then "Filter". "Filter" is
-  a `details` without script, closed at first, named "Filter (n)" with n
-  filters set, its fields sent by "Apply" or by "Search". A chip is a
-  link to the same search without that filter, from the first page; with
-  more than one filter "Remove all filters" stands beside them. With no
-  hit two ways are offered, each with the number of its hits and only
-  where that number is above 0: "Search all bundles" (without `folder`
-  and `bundle`, with the filters) where a choice is made, "Search without
-  filters" (with the choice) where filters are set; the first one stands
-  out as the main action. Each costs one more search of the index, only
-  after no hit.
+- **EO. Comments at their place** (decision 46): the bubble stands for
+  the open comments of a place that is found on the page, for every
+  account that may comment (only such an account loads comments), in the
+  mode and outside it; the page as a whole keeps its button in the bar of
+  the mode and has no bubble. It stands beside the first line of its
+  place, 6px right of the text where at least 44px are free to the edge
+  of the window, else at the upper right corner of the place, in a layer
+  the component appends to the body of the page. A click shows the thread
+  in the panel of the page on a phone and on the desktop alike: over the
+  page, or in place of the views of a pinned panel, with "Back" where the
+  panel was open before and "Close" where it was not; Escape closes it.
+  The thread has the same parts as the dialog of the mode. A click on a
+  place in the mode still opens the dialog. The number after a place in
+  the mode gives way to the bubble; the tint of the place stays.
 
-The next determination gets the letters EO.
+The next determination gets the letters EP.

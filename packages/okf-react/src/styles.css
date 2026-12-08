@@ -1812,24 +1812,46 @@
   :root[data-comment-mode] [data-commentable]:has([data-commentable]:hover) {
     outline-color: transparent;
   }
-  :root[data-comment-mode] [data-comments] {
-    background: color-mix(in srgb, var(--color-okf-accent) 8%, transparent);
+  /* The speech bubbles of places with open comments, in a layer of the body. */
+  [data-comment-body] {
+    position: relative;
   }
-  :root[data-comment-mode] [data-comments]::after {
-    content: attr(data-comments);
-    display: inline-block;
-    min-width: 1.6em;
-    margin-left: 0.5em;
+  .okf-comment-bubbles {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 0;
+    height: 0;
+  }
+  .okf-comment-bubble {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    border: 1px solid var(--color-okf-accent);
     border-radius: 999px;
-    background: var(--color-okf-accent);
-    padding: 0 0.45em;
-    color: var(--color-okf-canvas);
+    background: var(--color-okf-canvas);
+    padding: 0.1rem 0.4rem;
     font-family: var(--font-okf-body);
     font-size: 0.75rem;
     font-weight: 600;
-    line-height: 1.6;
-    text-align: center;
-    vertical-align: middle;
+    line-height: 1.4;
+    color: var(--color-okf-accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .okf-comment-bubble svg {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+  .okf-comment-bubble:hover,
+  .okf-comment-bubble[aria-expanded="true"] {
+    background: var(--color-okf-accent);
+    color: var(--color-okf-canvas);
+  }
+  .okf-page-panel__thread .okf-comment-dialog__body {
+    padding: 0;
+  }
+  :root[data-comment-mode] [data-comments] {
+    background: color-mix(in srgb, var(--color-okf-accent) 8%, transparent);
   }
   /* The bar of the mode at the bottom, with room for it below the page. */
   .okf-comment-bar {

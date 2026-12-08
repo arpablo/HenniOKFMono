@@ -323,8 +323,12 @@ Update after every step.
 - **The search page** (decision 45, determination EN): the count with
   where the search looked below the field, the filters set as chips,
   the facets behind "Filter", and after no hit the same words in every
-  bundle or without the filters. Next, each after the user's agreement:
-  comments at the paragraph, the start page, boxes of warnings.
+  bundle or without the filters.
+- **Comments at their place** (decision 46, determination EO): a speech
+  bubble with the number of open comments beside each place, also
+  outside the comment mode; its thread in the panel of the page, in place
+  of a pinned view until it closes. Next, each after the user's
+  agreement: the start page, boxes of warnings.
 
 ## Open
 

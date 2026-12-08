@@ -23,6 +23,8 @@ export const okfDe: OkfLabels = {
       unpin: "Lösen",
       close: "Schließen",
       fullGraph: "Graph des Bundles öffnen",
+      thread: "Kommentare",
+      back: "Zurück",
     },
     toBundle: "Zum Bundle",
     pageOf: "Seite {number} von {count}",
@@ -796,6 +798,8 @@ export const okfDe: OkfLabels = {
     saved: "Der Kommentar ist gespeichert.",
     failed: "Das hat nicht geklappt. Bitte noch einmal versuchen.",
     marks: "{n} offene Kommentare",
+    bubbleOne: "1 offener Kommentar hier, anzeigen",
+    bubble: "{n} offene Kommentare hier, anzeigen",
     reasons: {
       notFound: "Diesen Kommentar gibt es nicht.",
       pageGone: "Diese Seite gibt es nicht mehr.",

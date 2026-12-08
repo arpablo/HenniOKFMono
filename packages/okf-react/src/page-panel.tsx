@@ -5,11 +5,13 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import {
   closePagePanel,
+  closeThread,
   openPagePanel,
   pinPagePanel,
   revealElement,
   setPagePanelPlace,
   showPagePanelView,
+  threadAt,
   usePagePanel,
 } from "./page-panel-state";
 
@@ -42,7 +44,14 @@ export interface PagePanelLabels {
   pin: string;
   unpin: string;
   close: string;
+  /** The title of a thread of comments shown in the panel. */
+  thread: string;
+  /** Back from the thread to the views. */
+  back: string;
 }
+
+/** The element a thread of comments is drawn into while the panel shows it. */
+export const PAGE_PANEL_THREAD_ID = "okf-page-panel-thread";
 
 function subscribeWide(notify: () => void): () => void {
   const query = window.matchMedia(PAGE_PANEL_WIDE);
@@ -116,6 +125,7 @@ export function PagePanel({
   const open = state.openAt === pathname;
   const overlay = open && !docked;
   const view = state.view;
+  const thread = threadAt(state, pathname);
   const panelRef = useRef<HTMLElement>(null);
   const opener = useRef<Element | null>(null);
 
@@ -123,21 +133,28 @@ export function PagePanel({
     setPagePanelPlace(pathname);
   }, [pathname]);
 
-  // Over the page: the focus moves in, Escape closes, closing gives the focus back.
+  // Over the page: the focus moves in, closing gives the focus back.
   useEffect(() => {
     if (!overlay) return;
     opener.current = document.activeElement;
     panelRef.current?.focus({ preventScroll: true });
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closePagePanel();
-    };
-    document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener("keydown", onKey);
       const back = opener.current;
       if (back instanceof HTMLElement && back.isConnected) back.focus({ preventScroll: true });
     };
   }, [overlay]);
+
+  // Escape closes a thread first, back to the views or with the panel; then the panel.
+  useEffect(() => {
+    if (!overlay && thread === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      if (thread !== null) closeThread();
+      else closePagePanel();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [overlay, thread]);
 
   /**
    * A link within the page: to the details while the panel is closed, it
@@ -188,7 +205,7 @@ export function PagePanel({
         tabIndex={-1}
         role={overlay ? "dialog" : undefined}
         aria-modal={overlay ? true : undefined}
-        aria-label={labels.open}
+        aria-label={thread !== null ? labels.thread : labels.open}
         style={column}
         className={
           docked
@@ -198,10 +215,15 @@ export function PagePanel({
       >
         <div className="mb-3 flex items-center justify-between gap-3">
           <span className="text-xs font-semibold tracking-widest text-okf-muted uppercase">
-            {labels.open}
+            {thread !== null ? labels.thread : labels.open}
           </span>
           <span className="flex items-center gap-4">
-            {wide && (
+            {thread !== null && (
+              <button type="button" onClick={closeThread} className={ACTION}>
+                {state.thread?.wasOpen ? labels.back : labels.close}
+              </button>
+            )}
+            {thread === null && wide && (
               <button
                 type="button"
                 onClick={() => pinPagePanel(!docked)}
@@ -211,16 +233,26 @@ export function PagePanel({
                 {docked ? labels.unpin : labels.pin}
               </button>
             )}
-            {!docked && (
+            {thread === null && !docked && (
               <button type="button" onClick={closePagePanel} className={ACTION}>
                 {labels.close}
               </button>
             )}
           </span>
         </div>
+        {thread !== null && (
+          <div
+            id={PAGE_PANEL_THREAD_ID}
+            tabIndex={-1}
+            role="region"
+            aria-label={labels.thread}
+            className="okf-page-panel__thread outline-none"
+          />
+        )}
         <div
           role="tablist"
           aria-label={labels.views}
+          hidden={thread !== null}
           className="mb-4 flex gap-1 border-b border-okf-line"
         >
           {(["details", "graph"] as const).map((v) => (
@@ -246,7 +278,7 @@ export function PagePanel({
           role="tabpanel"
           id="okf-page-panel-details"
           aria-labelledby="okf-page-panel-tab-details"
-          hidden={view !== "details"}
+          hidden={view !== "details" || thread !== null}
           className="okf-page-panel__details"
         >
           {details}
@@ -255,10 +287,10 @@ export function PagePanel({
           role="tabpanel"
           id="okf-page-panel-graph"
           aria-labelledby="okf-page-panel-tab-graph"
-          hidden={view !== "graph"}
+          hidden={view !== "graph" || thread !== null}
           className="okf-page-panel__graph"
         >
-          {view === "graph" && graph}
+          {view === "graph" && thread === null && graph}
         </div>
       </aside>
     </div>

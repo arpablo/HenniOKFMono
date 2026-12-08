@@ -122,6 +122,15 @@ export function DraftIcon(p: Props) {
 }
 
 /** A cross, for the button that closes a dialog; the button carries the name. */
+/** The speech bubble of a place with comments. */
+export function SpeechIcon(p: Props) {
+  return (
+    <Svg {...p}>
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+    </Svg>
+  );
+}
+
 export function CloseIcon(p: Props) {
   return (
     <Svg {...p}>

@@ -1,6 +1,8 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   type Comment,
   type CommentKind,
@@ -10,18 +12,25 @@ import {
 } from "@okfmono/okf-comments/model";
 import { type Locale, format } from "./i18n";
 import { type PlaceCandidate, relocate } from "./comment-place";
-import { CloseIcon } from "./icons";
+import { CloseIcon, SpeechIcon } from "./icons";
+import { PAGE_PANEL_THREAD_ID } from "./page-panel";
+import { closeThread, openThread, threadAt, usePagePanel } from "./page-panel-state";
 import type { OkfLabels } from "./labels-en";
 import { rememberedCommentMode, setCommentMode, useCommentMode } from "./comment-mode-state";
 import { formatInstant } from "./time";
 
 /**
+ * The comments of a reading page and the comment mode. A place with open
+ * comments carries a speech bubble with their number beside it, in the
+ * mode and outside it; a click shows the thread of the place in the panel
+ * of the page (`page-panel`), in place of its views until it closes, or in
+ * the dialog where the page has no panel.
+ *
  * The comment mode. While it is on, every paragraph, list item, table,
  * heading and image in the body of a reading page is a place: a click or
  * Enter opens the dialog of the place with its comments and the field for
  * a new one. Links and the image viewer do not react in the mode; this
- * component catches the click before they see it. Places with open
- * comments carry a mark with their number. A comment whose element ID is
+ * component catches the click before they see it. A comment whose element ID is
  * gone, because the text of its place changed, is found again by its
  * excerpt (`comment-place`). Comments on the page as a whole, and those
  * whose place is not found, with the excerpt they were written on, stand
@@ -150,13 +159,12 @@ export function CommentMode({
 
   // After a change of page the new content stands only in the next frame.
   useEffect(() => {
-    if (!active) return;
     const frame = requestAnimationFrame(() => setReady(!!document.querySelector(BODY)));
     return () => {
       cancelAnimationFrame(frame);
       setReady(false);
     };
-  }, [active, bundle, route]);
+  }, [bundle, route]);
 
   const load = useCallback(async () => {
     try {
@@ -172,10 +180,10 @@ export function CommentMode({
   }, [bundle, route]);
 
   useEffect(() => {
-    if (!active || !ready) return;
+    if (!ready) return;
     const frame = requestAnimationFrame(() => void load());
     return () => cancelAnimationFrame(frame);
-  }, [active, ready, load]);
+  }, [ready, load]);
 
   // The places become reachable with the keyboard; only on switching and on
   // a change of page, so that the place with the focus keeps it.
@@ -204,11 +212,11 @@ export function CommentMode({
   // excerpt, or "" for the page as a whole and a place not found.
   const where = useMemo(() => {
     const at = new Map<number, string>();
-    if (!active || !ready) return at;
+    if (!ready) return at;
     const places = placesOfPage();
     for (const c of list) at.set(c.id, relocate(c, places) ?? "");
     return at;
-  }, [active, ready, list]);
+  }, [ready, list]);
   const placeOfComment = useCallback((c: Comment) => where.get(c.id) ?? "", [where]);
 
   // Marks with the number of the open comments.
@@ -232,6 +240,105 @@ export function CommentMode({
     };
   }, [active, ready, list, C, placeOfComment]);
 
+  // The open comments per place with an element, for the speech bubbles.
+  const counts = useMemo(() => {
+    const n = new Map<string, number>();
+    for (const c of list) {
+      if (!UNDONE.includes(c.state)) continue;
+      const at = placeOfComment(c);
+      if (at && find(at)) n.set(at, (n.get(at) ?? 0) + 1);
+    }
+    return n;
+  }, [list, placeOfComment]);
+
+  // The layer of the bubbles stands in the body, so that they move with it.
+  const [layer, setLayer] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    if (!ready) return;
+    const body = document.querySelector<HTMLElement>(BODY);
+    if (!body) return;
+    const element = document.createElement("div");
+    element.className = "okf-comment-bubbles";
+    body.appendChild(element);
+    const frame = requestAnimationFrame(() => setLayer(element));
+    return () => {
+      cancelAnimationFrame(frame);
+      element.remove();
+      setLayer(null);
+    };
+  }, [ready, bundle, route]);
+
+  /**
+   * Where each bubble stands: beside the first line of its place, right of
+   * the text where there is room, else at the upper right corner of the
+   * place. Measured anew whenever the body changes its size.
+   */
+  const [spots, setSpots] = useState<Array<{ place: string; n: number; x: number; y: number }>>(
+    [],
+  );
+  useEffect(() => {
+    const body = layer?.parentElement;
+    if (!body) return;
+    const measure = () => {
+      const b = body.getBoundingClientRect();
+      const room = window.innerWidth - b.right >= 44;
+      const out: Array<{ place: string; n: number; x: number; y: number }> = [];
+      for (const [place, n] of counts) {
+        const element = find(place);
+        if (!element) continue;
+        const r = element.getBoundingClientRect();
+        out.push({
+          place,
+          n,
+          x: room ? r.right - b.left + 6 : r.right - b.left - 30,
+          y: r.top - b.top + (room ? 0 : -12),
+        });
+      }
+      setSpots(out);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(body);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [layer, counts]);
+
+  // The thread shown in the panel of the page, and the element it is drawn into.
+  const pathname = usePathname();
+  const threadPlace = threadAt(usePagePanel(), pathname);
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    // The panel draws the element in the same commit; it is there in the next frame.
+    const frame = requestAnimationFrame(() => {
+      const element =
+        threadPlace === null ? null : document.getElementById(PAGE_PANEL_THREAD_ID);
+      setSlot(element);
+      element?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [threadPlace]);
+  const thread = useMemo<Place | null>(() => {
+    if (threadPlace === null) return null;
+    const element = threadPlace ? find(threadPlace) : null;
+    return element ? describe(element) : WHOLE_PAGE;
+  }, [threadPlace]);
+
+  // Closing the thread gives the focus back to its bubble.
+  const bubble = useRef<HTMLElement | null>(null);
+  const shown = useRef<string | null>(null);
+  useEffect(() => {
+    if (shown.current !== null && threadPlace === null) {
+      const back = bubble.current;
+      if (back?.isConnected && !back.contains(document.activeElement)) {
+        requestAnimationFrame(() => back.focus({ preventScroll: true }));
+      }
+    }
+    shown.current = threadPlace;
+  }, [threadPlace]);
+
   const open = useCallback((p: Place, from: Element | null) => {
     chosen.current = from;
     setText("");
@@ -240,6 +347,21 @@ export function CommentMode({
     setShowDone(false);
     setPlace(p);
   }, []);
+
+  /** The thread of a place, from its bubble: in the panel of the page, or in the dialog. */
+  const showThread = (place: string, from: HTMLElement) => {
+    bubble.current = from;
+    setText("");
+    setMessage(null);
+    setReplyTo(null);
+    setShowDone(false);
+    if (document.getElementById("okf-page-panel")) {
+      openThread(place);
+      return;
+    }
+    const element = find(place);
+    open(element ? describe(element) : WHOLE_PAGE, from);
+  };
 
   // The comment named in the address: its place opens once the list is
   // there, with the archived shown when it is one; then the address
@@ -357,18 +479,196 @@ export function CommentMode({
 
   // The page as a whole holds its own comments and those whose place is gone.
   const atPage = (c: Comment) => placeOfComment(c) === "";
-  const here = place
-    ? list.filter((c) =>
-        place.element === "" ? atPage(c) : placeOfComment(c) === place.element,
-      )
-    : [];
-  const done = here.filter((c) => !UNDONE.includes(c.state)).length;
-  const shown = showDone ? here : here.filter((c) => UNDONE.includes(c.state));
+  const commentsAt = (p: Place) =>
+    list.filter((c) => (p.element === "" ? atPage(c) : placeOfComment(c) === p.element));
   const pageCount = list.filter((c) => UNDONE.includes(c.state) && atPage(c)).length;
   const when = (iso: string) => formatInstant(iso, locale);
 
+  /** The comments of a place with replies, archiving and the field for a new one. */
+  const threadBody = (p: Place, onClose: () => void) => {
+    const here = commentsAt(p);
+    const done = here.filter((c) => !UNDONE.includes(c.state)).length;
+    const shown = showDone ? here : here.filter((c) => UNDONE.includes(c.state));
+    return (
+      <div className="okf-style-dialog__body okf-comment-dialog__body">
+        <div>
+          <p className="okf-field__label">{C.place}</p>
+          <p className="okf-comment-dialog__excerpt">
+            {p.kind === "image" && `${C.image}: `}
+            {p.excerpt || C.wholePage}
+          </p>
+        </div>
+
+        {done > 0 && (
+          <label className="okf-comment-dialog__check">
+            <input
+              type="checkbox"
+              checked={showDone}
+              onChange={(e) => setShowDone(e.target.checked)}
+            />
+            {C.showDone} ({done})
+          </label>
+        )}
+
+        {shown.length === 0 ? (
+          <p className="okf-muted">{C.none}</p>
+        ) : (
+          <section aria-labelledby="okf-comment-dialog-existing">
+            <h3 id="okf-comment-dialog-existing" className="okf-field__label">
+              {C.existing}
+            </h3>
+            <ul className="okf-comments__list">
+              {shown.map((c) => (
+                <li key={c.id} className="okf-comment" data-comment={c.id}>
+                  {p.element === "" && c.element !== "" && (
+                    <p className="okf-comment__gone">
+                      {C.gone}: {c.excerpt || "–"}
+                    </p>
+                  )}
+                  <p className="okf-comment__meta">
+                    <strong className="okf-comment__author">{C.states[c.state]}</strong>
+                    {" · "}
+                    {c.name} · {when(c.created)}
+                  </p>
+                  <p className="okf-comment__body">{c.text}</p>
+                  {c.history.map((h, i) => (
+                    <p key={i} className="okf-comment__reply">
+                      <span className="okf-muted">
+                        {h.name} · {when(h.at)}:{" "}
+                      </span>
+                      {h.text}
+                    </p>
+                  ))}
+                  {replyTo === c.id ? (
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        void change(c.id, { text: reply });
+                      }}
+                      className="okf-form okf-comment__form"
+                    >
+                      <label className="okf-field">
+                        <span className="okf-field__label">{C.replyLabel}</span>
+                        <textarea
+                          required
+                          rows={3}
+                          maxLength={COMMENT_LIMITS.text}
+                          value={reply}
+                          onChange={(e) => setReply(e.target.value)}
+                          className="okf-input"
+                        />
+                      </label>
+                      <div className="okf-row-actions">
+                        <button
+                          type="button"
+                          onClick={() => setReplyTo(null)}
+                          className="okf-button"
+                        >
+                          {C.cancel}
+                        </button>
+                        <button
+                          type="submit"
+                          disabled={busy}
+                          className="okf-button okf-button--primary"
+                        >
+                          {C.sendReply}
+                        </button>
+                      </div>
+                    </form>
+                  ) : (
+                    <div className="okf-row-actions">
+                      {rights.canWrite && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setReply("");
+                            setReplyTo(c.id);
+                          }}
+                          className="okf-button"
+                        >
+                          {C.reply}
+                        </button>
+                      )}
+                      {rights.canArchive && (
+                        <button
+                          type="button"
+                          disabled={busy}
+                          onClick={() =>
+                            void change(c.id, {
+                              state: c.state === "archived" ? "open" : "archived",
+                            })
+                          }
+                          className="okf-button"
+                        >
+                          {c.state === "archived" ? C.reopen : C.archive}
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {rights.canWrite && (
+          <form onSubmit={save} className="okf-form okf-comment__form">
+            <label className="okf-field">
+              <span className="okf-field__label">{C.new}</span>
+              <textarea
+                required
+                rows={4}
+                maxLength={COMMENT_LIMITS.text}
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                className="okf-input"
+              />
+            </label>
+            {message && (
+              <p
+                role={message.ok ? "status" : "alert"}
+                className="okf-notice"
+                data-kind={message.ok ? "done" : "error"}
+              >
+                {message.text}
+              </p>
+            )}
+            <div className="okf-row-actions">
+              <button type="button" onClick={onClose} className="okf-button">
+                {C.close}
+              </button>
+              <button type="submit" disabled={busy} className="okf-button okf-button--primary">
+                {C.save}
+              </button>
+            </div>
+          </form>
+        )}
+      </div>
+    );
+  };
+
   return (
     <>
+      {layer &&
+        createPortal(
+          spots.map((spot) => (
+            <button
+              key={spot.place}
+              type="button"
+              className="okf-comment-bubble"
+              style={{ left: spot.x, top: spot.y }}
+              aria-label={format(spot.n === 1 ? C.bubbleOne : C.bubble, { n: spot.n })}
+              aria-expanded={threadPlace === spot.place}
+              data-place={spot.place}
+              onClick={(e) => showThread(spot.place, e.currentTarget)}
+            >
+              <SpeechIcon />
+              <span>{spot.n}</span>
+            </button>
+          )),
+          layer,
+        )}
+      {slot && thread && createPortal(threadBody(thread, closeThread), slot)}
       {active && ready && (
         <div className="okf-comment-bar">
           <div className="okf-comment-bar__inner">
@@ -420,164 +720,8 @@ export function CommentMode({
                 <CloseIcon />
               </button>
             </div>
-            <div className="okf-style-dialog__body okf-comment-dialog__body">
-              <div>
-                <p className="okf-field__label">{C.place}</p>
-                <p className="okf-comment-dialog__excerpt">
-                  {place.kind === "image" && `${C.image}: `}
-                  {place.excerpt || C.wholePage}
-                </p>
-              </div>
-
-              {done > 0 && (
-                <label className="okf-comment-dialog__check">
-                  <input
-                    type="checkbox"
-                    checked={showDone}
-                    onChange={(e) => setShowDone(e.target.checked)}
-                  />
-                  {C.showDone} ({done})
-                </label>
-              )}
-
-              {shown.length === 0 ? (
-                <p className="okf-muted">{C.none}</p>
-              ) : (
-                <section aria-labelledby="okf-comment-dialog-existing">
-                  <h3 id="okf-comment-dialog-existing" className="okf-field__label">
-                    {C.existing}
-                  </h3>
-                  <ul className="okf-comments__list">
-                    {shown.map((c) => (
-                      <li key={c.id} className="okf-comment" data-comment={c.id}>
-                        {place.element === "" && c.element !== "" && (
-                          <p className="okf-comment__gone">
-                            {C.gone}: {c.excerpt || "–"}
-                          </p>
-                        )}
-                        <p className="okf-comment__meta">
-                          <strong className="okf-comment__author">{C.states[c.state]}</strong>
-                          {" · "}
-                          {c.name} · {when(c.created)}
-                        </p>
-                        <p className="okf-comment__body">{c.text}</p>
-                        {c.history.map((h, i) => (
-                          <p key={i} className="okf-comment__reply">
-                            <span className="okf-muted">
-                              {h.name} · {when(h.at)}:{" "}
-                            </span>
-                            {h.text}
-                          </p>
-                        ))}
-                        {replyTo === c.id ? (
-                          <form
-                            onSubmit={(e) => {
-                              e.preventDefault();
-                              void change(c.id, { text: reply });
-                            }}
-                            className="okf-form okf-comment__form"
-                          >
-                            <label className="okf-field">
-                              <span className="okf-field__label">{C.replyLabel}</span>
-                              <textarea
-                                required
-                                rows={3}
-                                maxLength={COMMENT_LIMITS.text}
-                                value={reply}
-                                onChange={(e) => setReply(e.target.value)}
-                                className="okf-input"
-                              />
-                            </label>
-                            <div className="okf-row-actions">
-                              <button
-                                type="button"
-                                onClick={() => setReplyTo(null)}
-                                className="okf-button"
-                              >
-                                {C.cancel}
-                              </button>
-                              <button
-                                type="submit"
-                                disabled={busy}
-                                className="okf-button okf-button--primary"
-                              >
-                                {C.sendReply}
-                              </button>
-                            </div>
-                          </form>
-                        ) : (
-                          <div className="okf-row-actions">
-                            {rights.canWrite && (
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setReply("");
-                                  setReplyTo(c.id);
-                                }}
-                                className="okf-button"
-                              >
-                                {C.reply}
-                              </button>
-                            )}
-                            {rights.canArchive && (
-                              <button
-                                type="button"
-                                disabled={busy}
-                                onClick={() =>
-                                  void change(c.id, {
-                                    state: c.state === "archived" ? "open" : "archived",
-                                  })
-                                }
-                                className="okf-button"
-                              >
-                                {c.state === "archived" ? C.reopen : C.archive}
-                              </button>
-                            )}
-                          </div>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
-
-              {rights.canWrite && (
-                <form onSubmit={save} className="okf-form okf-comment__form">
-                  <label className="okf-field">
-                    <span className="okf-field__label">{C.new}</span>
-                    <textarea
-                      required
-                      rows={4}
-                      maxLength={COMMENT_LIMITS.text}
-                      value={text}
-                      onChange={(e) => setText(e.target.value)}
-                      className="okf-input"
-                    />
-                  </label>
-                  {message && (
-                    <p
-                      role={message.ok ? "status" : "alert"}
-                      className="okf-notice"
-                      data-kind={message.ok ? "done" : "error"}
-                    >
-                      {message.text}
-                    </p>
-                  )}
-                  <div className="okf-row-actions">
-                    <button type="button" onClick={close} className="okf-button">
-                      {C.close}
-                    </button>
-                    <button
-                      type="submit"
-                      disabled={busy}
-                      className="okf-button okf-button--primary"
-                    >
-                      {C.save}
-                    </button>
-                  </div>
-                </form>
-              )}
-            </div>
+            {/* eslint-disable-next-line react-hooks/refs -- close reads the ref only when clicked */}
+            {threadBody(place, close)}
           </div>
         )}
       </dialog>

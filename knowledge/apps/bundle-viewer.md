@@ -292,7 +292,9 @@ menu of the account. For a signed-in user or admin a speech bubble in the
 header switches the comment mode: every paragraph, list item, table,
 heading and image of the body of a reading page (`data-comment-body` in
 `src/components/reading-page.tsx`) is then a place to comment on, with a
-mark of its open comments, a bar at the bottom and a dialog;
+bar at the bottom and a dialog. In the mode and outside it a place with
+open comments carries a speech bubble with their number, which shows its
+thread in the panel of the page;
 `src/app/api/comments/` serves the routes of the package and takes the
 title of a page from the index. `src/lib/instance.ts`
 sets up the accounts with the data directory; `src/app/account-actions.ts`
@@ -442,7 +444,9 @@ interface, run it again.
   `/status` without the value of the setup token and with "Read now", a guest without the speech bubble, a user who
   switches the comment mode on, comments on a paragraph with markup that
   stays text, replies, sees the mark, comments on the page as a whole and
-  ends the mode after a reload, the admin who sees the comment of the
+  ends the mode after a reload, the speech bubble beside its place outside
+  the mode, its thread in the panel over the page and in place of a
+  pinned graph, which comes back with "Back", the admin who sees the comment of the
   user, replies, archives, shows archived and reopens, `/comments` for a
   user with his own comment, the filter by bundle without a choice of the
   author, and the comment opened at its place from the list, and for the

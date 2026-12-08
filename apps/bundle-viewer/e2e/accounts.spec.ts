@@ -105,6 +105,52 @@ test.describe("as a user", () => {
     await expect(place).not.toHaveAttribute("data-comments", /./);
   });
 
+  test("a speech bubble at the place opens its thread in the panel of the page", async ({
+    page,
+  }) => {
+    await page.goto(`${READ}/old-setup`);
+    await page.getByRole("button", { name: "Comment mode" }).click();
+    const place = page.locator("[data-comment-body] p").first();
+    await place.click();
+    const dialog = page.getByRole("dialog", { name: "Comments" });
+    await dialog.getByLabel("New comment").fill("Is this the newest manual?");
+    await dialog.getByRole("button", { name: "Save comment" }).click();
+    await expect(dialog.getByRole("status")).toHaveText("The comment is saved.");
+    await dialog.getByRole("button", { name: "Close" }).first().click();
+    await page.locator(".okf-comment-bar").getByRole("button", { name: "End" }).click();
+
+    // Outside the mode the bubble stays beside its place.
+    const speech = page.getByRole("button", { name: "1 open comment here, show it" });
+    await expect(speech).toBeVisible();
+    const at = await place.boundingBox();
+    const box = await speech.boundingBox();
+    expect(Math.abs(box!.y - at!.y)).toBeLessThan(24);
+    await speech.click();
+    const panel = page.getByRole("dialog", { name: "Comments" });
+    await expect(panel.locator(".okf-comment")).toContainText("Is this the newest manual?");
+    await expect(speech).toHaveAttribute("aria-expanded", "true");
+    await accessible(page);
+    await page.keyboard.press("Escape");
+    await expect(panel).toBeHidden();
+    await expect(speech).toBeFocused();
+
+    // A pinned graph gives way to the thread for a while and comes back.
+    await page.setViewportSize({ width: 1600, height: 1000 });
+    await page.getByRole("button", { name: "About the page" }).click();
+    await page.getByRole("button", { name: "Pin" }).click();
+    const column = page.locator('[data-page-panel-mode="pinned"] aside');
+    await column.getByRole("tab", { name: "Graph" }).click();
+    await speech.click();
+    await expect(column.getByRole("tab", { name: "Graph" })).toBeHidden();
+    await expect(column.locator(".okf-comment")).toContainText("Is this the newest manual?");
+    await column.getByRole("button", { name: "Back" }).click();
+    await expect(column.getByRole("tab", { name: "Graph" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    await column.getByRole("button", { name: "Unpin" }).click();
+  });
+
   test("comments on the start page of a bundle, whose route is empty", async ({ page }) => {
     await page.goto(READ.replace(/\/read$/, ""));
     await page.getByRole("button", { name: "Comment mode" }).click();

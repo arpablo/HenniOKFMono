@@ -73,7 +73,7 @@ describe("the style sheet of the components", () => {
       ".okf-comment-bar",
       ".okf-comment-list__filter",
       ".okf-dialog-close",
-      ":root[data-comment-mode] [data-comments]::after",
+      ".okf-comment-bubble",
       '.okf-notice[data-kind="error"]',
     ]) {
       expect(css, cls).toContain(cls);
