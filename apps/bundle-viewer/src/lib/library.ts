@@ -16,7 +16,7 @@ import { type Source, tokenFromEnvironment } from "@okfmono/okf-sources/source";
 import { bundleAddress, mediaAddress, pageAddress } from "./addresses";
 import { type Config, readConfig } from "./config";
 import type { Folder } from "./folders";
-import { parseLibraryFile } from "./library-file";
+import { type LibraryFile, parseLibraryFile } from "./library-file";
 import { readStoredText } from "./store";
 
 /**
@@ -27,8 +27,9 @@ import { readStoredText } from "./store";
  * again through `@okfmono/okf-sources`. When the list of sources or the
  * version of one of them changed, the index is built anew into a new file
  * and moved into place; a change of the folders or the title needs no new
- * index. When reading fails, the last state stays and the error goes to the
- * log.
+ * index. When the library file cannot be read or is not a JSON object with
+ * a list of sources, the last state stays with the reason; a source that
+ * cannot be fetched keeps its last fetched state (`@okfmono/okf-sources`).
  */
 
 /** A cover image of a folder that can be served: the file and its version. */
@@ -121,44 +122,49 @@ function imagesOf(folders: Folder[], base: string): Map<string, FolderImage> {
   return images;
 }
 
+/**
+ * The state when the library file cannot be taken: the last state with the
+ * reason, or, before any, an empty library. Neither the index nor the
+ * fetched sources are touched, so that the next good reading finds them.
+ */
+function keepLast(memory: Memory, reason: string): LibraryState {
+  memory.checkedAt = Date.now();
+  if (memory.state) {
+    memory.state = { ...memory.state, errors: [reason], run: failed(memory.state.run, reason) };
+    return memory.state;
+  }
+  const config = memory.config;
+  fs.mkdirSync(config.data, { recursive: true });
+  configure(config, []);
+  return (memory.state = {
+    config,
+    title: null,
+    sources: [],
+    results: [],
+    folders: [],
+    errors: [reason],
+    bundles: [],
+    builtAt: null,
+    findings: [],
+    images: new Map(),
+    run: failed(null, reason),
+  });
+}
+
 async function refresh(memory: Memory): Promise<LibraryState> {
   const started = Date.now();
   const config = memory.config;
   const { index, storage, base } = paths(config);
-  let text: string;
+  // A library file that cannot be read or taken as a whole leaves the last
+  // state, its index and the fetched sources as they are.
+  let file: LibraryFile;
   try {
-    text = readStoredText(config);
+    file = parseLibraryFile(readStoredText(config));
   } catch (error) {
-    const reason = `The library file cannot be read: ${(error as NodeJS.ErrnoException).code ?? "error"}.`;
-    if (memory.state) {
-      // The last good state stays; the reason is shown with it.
-      memory.checkedAt = Date.now();
-      memory.state = {
-        ...memory.state,
-        errors: [reason],
-        run: failed(memory.state.run, reason),
-      };
-      return memory.state;
-    }
-    text = JSON.stringify({ sources: [] });
-    memory.checkedAt = Date.now();
-    fs.mkdirSync(config.data, { recursive: true });
-    configure(config, []);
-    return (memory.state = {
-      config,
-      title: null,
-      sources: [],
-      results: [],
-      folders: [],
-      errors: [reason],
-      bundles: [],
-      builtAt: null,
-      findings: [],
-      images: new Map(),
-      run: failed(null, reason),
-    });
+    const code = (error as NodeJS.ErrnoException).code ?? "error";
+    return keepLast(memory, `The library file cannot be read: ${code}.`);
   }
-  const file = parseLibraryFile(text);
+  if (file.unusable) return keepLast(memory, file.unusable);
   fs.mkdirSync(config.data, { recursive: true });
   const options = {
     storage,

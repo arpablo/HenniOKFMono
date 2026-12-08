@@ -4,7 +4,12 @@
 // what docker/backup.sh does through cron: an archive of everything that
 // is not derived, the database of the accounts copied with the backup
 // function of SQLite and checked, archives older than BACKUP_DAYS removed.
-// It runs once at its start and then every BACKUP_EVERY_HOURS hours.
+// It runs once at its start and then every BACKUP_EVERY_HOURS hours; with
+// the argument --once it runs once and exits with 1 if the backup failed.
+//
+// Old archives are removed only after a backup that succeeded and was
+// checked: while backups fail, every older archive stays, so that a longer
+// fault never leaves the directory without a usable one.
 //
 // Settings through the environment, each with a default:
 //
@@ -33,6 +38,7 @@ const NAME = /^okf-bundle-viewer-.*\.tar\.gz$/;
 
 const report = (text) => console.log(`${new Date().toISOString()} backup: ${text}`);
 
+/** Makes one archive; true when it is complete and checked. */
 async function backUp() {
   const stamp = new Date()
     .toISOString()
@@ -40,8 +46,8 @@ async function backUp() {
     .replace(/\d{3}Z$/, "Z");
   const work = path.join(TARGET, `.work-${stamp}`);
   const tar = path.join(TARGET, `okf-bundle-viewer-${stamp}.tar`);
-  fs.mkdirSync(work, { recursive: true });
   try {
+    fs.mkdirSync(work, { recursive: true });
     for (const file of DATABASES) {
       const source = path.join(ROOT, file);
       if (!fs.existsSync(source)) continue;
@@ -81,6 +87,8 @@ async function backUp() {
     fs.rmSync(tar, { force: true });
     fs.rmSync(`${tar}.gz`, { force: true });
     report(`ERROR: ${error instanceof Error ? error.message : String(error)}`);
+    report("old archives are kept while backups fail");
+    return false;
   } finally {
     fs.rmSync(work, { recursive: true, force: true });
   }
@@ -92,11 +100,15 @@ async function backUp() {
       report(`removed: ${name}`);
     }
   }
+  return true;
 }
 
 if (!Number.isFinite(DAYS) || DAYS < 1 || !Number.isFinite(HOURS) || HOURS < 1) {
   report("ERROR: BACKUP_DAYS and BACKUP_EVERY_HOURS must be numbers of at least 1");
   process.exit(1);
+}
+if (process.argv.includes("--once")) {
+  process.exit((await backUp()) ? 0 : 1);
 }
 report(`every ${HOURS} hours to ${TARGET}, kept ${DAYS} days`);
 await backUp();

@@ -102,9 +102,10 @@ export async function createOkfMcpServer(
     { instructions: [INSTRUCTIONS, options.instructions].filter(Boolean).join("\n\n") },
   );
   const now = () => options.now?.() ?? new Date();
+  const allowed = () => options.bundles?.() ?? null;
   const visible = (slug: string) => {
-    const allowed = options.bundles?.() ?? null;
-    return allowed === null || allowed.has(slug);
+    const some = allowed();
+    return some === null || some.has(slug);
   };
   const bundleOf = (slug: string) => (visible(slug) ? getBundle(slug) : null);
   const readOnly = { readOnlyHint: true, openWorldHint: false } as const;
@@ -370,7 +371,8 @@ export async function createOkfMcpServer(
   );
 
   const comments = caller && options.comments ? options.comments(caller) : null;
-  if (comments) registerCommentTools(server, comments, { result, failure, visible, pageUri });
+  if (comments)
+    registerCommentTools(server, comments, { result, failure, visible, allowed, pageUri });
 
   (await skillCatalog(options.skills)).attach(server);
   return server;

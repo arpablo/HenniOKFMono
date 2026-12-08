@@ -4,7 +4,7 @@ import {
   changeComment,
   createComment,
   getComment,
-  listComments,
+  pageOfComments,
   mayComment,
   maySee,
 } from "@okfmono/okf-comments/comments";
@@ -36,8 +36,12 @@ export const mcpComments: McpComments = (caller) => {
     }
   };
   return {
-    list: ({ page, state }) =>
-      listComments(actor, { page, states: state === "all" ? null : [state] }),
+    list: ({ page, state, bundles, limit, offset }) =>
+      pageOfComments(
+        actor,
+        { page, states: state === "all" ? null : [state], bundles },
+        { limit, offset },
+      ),
     get: async (id) => {
       const c = await getComment(id);
       return c && maySee(actor, c) ? c : null;

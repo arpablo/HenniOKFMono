@@ -816,4 +816,37 @@ On 2026-12-08, confirmed with decision 41:
   page 1; the count above the list names every comment after the
   filters. `Paging` takes only the labels of the search.
 
-The next determination gets the letters EH.
+- **EH. A broken library file and the state of the sources** (from a
+  review, 2026-12-08): a library file that is not JSON, no object, or
+  has no list `sources` cannot be taken; the last state stays with the
+  reason, the index and the fetched sources are not touched, and before
+  any state the library is empty. `"sources": []` is a library without
+  sources; a faulty entry is still left out alone. The answer of
+  `POST /sync` adds `sources`, each with `id` and `state`: `read`,
+  `cached` (fetching failed, the last fetched state was read) or `failed`
+  (nothing to read); the status stays 200, and the reason stands on
+  `/status`, not in the answer.
+
+- **EI. The backup service** (from a review, 2026-12-08): old archives
+  are removed only after a backup that succeeded and was checked; while
+  backups fail, all stay. `--once` runs one backup and exits with 1 when
+  it failed, for the workflow and the tests. The workflow "Image" runs
+  the service so against the data directory of the started image,
+  restores the archive into a fresh directory and starts a second
+  container on it without `OKF_LIBRARY`; the restore of accounts,
+  comments with replies and the library is checked in
+  `tests/backup.test.ts`, since an account in the workflow would need the
+  setup by hand. A second copy on another machine is not built: its
+  target is for the user to choose.
+
+- **EJ. Comments paged by the database** (from a review, 2026-12-08):
+  `pageOfComments()` counts with `COUNT(*)` and pages with `LIMIT` and
+  `OFFSET`, the replies only of that page; `commentChoices()` gives the
+  bundles and authors of the filters (the name of the latest change of
+  each). A set of bundles goes to SQLite as one JSON array
+  (`json_each`). `CommentsPage` takes `bundleTitle` for the names of the
+  bundles among the choices. `McpCommentStore.list` takes the bundles,
+  `limit` and `offset` and gives `{ total, comments }`. An index
+  `page_comment_changed` on `(changed, id)`.
+
+The next determination gets the letters EK.

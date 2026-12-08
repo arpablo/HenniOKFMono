@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T18:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:45:00Z" }
 ---
 
 # Running tests
@@ -51,13 +51,14 @@ resolves from the bundle root") refers to
 | `packages/okf-next/test/paths.test.ts` | the addresses of accounts: where to return, the sign-in page, notices |
 | `packages/okf-next/test/contract.test.ts` | the own address of a request, `llms.txt`, the OpenAPI document from a list of routes, the instructions for agents |
 | `packages/okf-next/test/version.test.ts` | the commit and the time of the build from `OKF_COMMIT` and `OKF_BUILT_AT` |
-| `packages/okf-next/test/sync-route.test.ts` | `POST /sync`: the instance token, the session of the admin from the own address, a token in the address, a failed reading |
+| `packages/okf-next/test/sync-route.test.ts` | `POST /sync`: the instance token, the session of the admin from the own address, a token in the address, a failed reading, the state of each source (`read`, `cached`, `failed`) |
 | `apps/*/test/contract.test.ts` | the list of routes of each application against its route files (`test-support/routes.ts`), `/llms.txt`, `/agents.md` and `/openapi.json` with the address of the request |
 | `packages/okf-react/test/labels.test.ts` | the labels in both languages: keys, placeholders, every finding code |
 | `apps/bundle-viewer/test/app.test.ts` | the [Bundle viewer](../apps/bundle-viewer.md): configuration, the library file, folders and their tree, addresses, the type of an image, reading several sources, a new index only when a source changed, a missing library file, the copy in the data directory with its seed, the one bundle of `OKF_BUNDLE` as a directory or a zip file that the start page opens, the sources and the folders the admin changes, a cover image uploaded and deleted, the library file of `examples/` |
 | `tests/pipeline.test.tsx` | the way of [Using the packages](../guide/using-the-packages.md) |
 | `tests/examples.test.ts` | the bundles of `examples/`: exactly the five, each read without an error, conformant, OKF 0.3, and no key `x-` left in any front matter |
 | `tests/sources.test.ts` | from a list of sources to a searched index |
+| `tests/backup.test.ts` | the backup service `docker/backup-loop.mjs --once`: its archive restores the accounts with their passwords, a comment with its reply and the library into a fresh directory; old archives stay while backups fail and go after one that succeeded |
 | `tests/styles.test.ts` | the style sheet of `@okfmono/okf-react` compiled with the Tailwind CLI: tokens (also the colours of the graph), rules, utilities found through `@source`, no token without definition; with the fonts and the variants of `@okfmono/okf-styles` |
 | `tests/knowledge.test.ts` | this bundle: OKF 0.3, conformant, no finding, every page listed in its `index.md`, complete front matter |
 

@@ -31,8 +31,33 @@ describe("POST /sync", () => {
       post({ authorization: "Bearer a-long-instance-token" }),
     );
     expect(answer.status).toBe(200);
-    expect(await answer.json()).toEqual({ readAt: run.at, durationMs: 12, built: true });
+    expect(await answer.json()).toEqual({
+      readAt: run.at,
+      durationMs: 12,
+      built: true,
+      sources: [],
+    });
     expect(read).toHaveBeenCalledOnce();
+  });
+
+  it("names each source as read, read from its last state, or failed", async () => {
+    process.env.OKF_SYNC_TOKEN = "a-long-instance-token";
+    const results = [
+      { source: { id: "docs" }, version: "abc", error: null },
+      { source: { id: "git" }, version: "def", error: "git: could not reach /srv/secret" },
+      { source: { id: "new" }, version: null, error: "git: could not reach the host" },
+    ];
+    const answer = await syncRoute({ read: async () => ({ run, results }) }).POST(
+      post({ authorization: "Bearer a-long-instance-token" }),
+    );
+    expect(answer.status).toBe(200);
+    const body = await answer.json();
+    expect(body.sources).toEqual([
+      { id: "docs", state: "read" },
+      { id: "git", state: "cached" },
+      { id: "new", state: "failed" },
+    ]);
+    expect(JSON.stringify(body)).not.toContain("/srv/secret");
   });
 
   it("refuses a token in the address, a wrong token and no token", async () => {

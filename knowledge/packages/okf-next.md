@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-next"
 description: The accounts, comments, style variants and MCP endpoint of an OKF application in Next.js - the configuration from the environment, the first admin with a setup token, the server actions, the routes of the accounts library and of MCP, and the pages of accounts as server components.
 tags: [package, nextjs, accounts, comments, mcp]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T18:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:45:00Z" }
 ---
 
 # What it is for
@@ -24,7 +24,7 @@ routes and actions; both [apps](../apps/index.md) do so.
 | `actions` | the work behind the forms: the first admin and the user management answer in the shape of `useActionState` with a message in the language of the page; the stars answer the new state of the page or null | `firstAdminAction`, `createAccountAction`, `setRoleAction`, `setPasswordAction`, `banAction`, `removeAccountAction`, `createApiKeyAction`, `revokeApiKeyAction`, `readNowAction`, `rateAction` |
 | `auth-route` | `GET` and `POST` of `app/api/auth/[...all]/route.ts`: signing in and out, session, password, passkeys, served by the library | `authRoute()` |
 | `mcp-route` | `GET`, `POST` and `DELETE` of `app/mcp/route.ts`, which accept the API keys of agents; the comments of `@okfmono/okf-comments` for the comment tools, acting as the account of the key | `mcpRoute()`, `McpRouteOptions`, `mcpComments` |
-| `sync-route` | `POST /sync`: reads anew through a function of the application, for a script with the instance token or the session of an account with the permission `status` | `syncRoute()`, `SyncRouteOptions`, `SyncRun` |
+| `sync-route` | `POST /sync`: reads anew through a function of the application, for a script with the instance token or the session of an account with the permission `status` | `syncRoute()`, `SyncRouteOptions`, `SyncRun`, `SyncSourceResult`, `SyncSourceState`, `syncSourceState()` |
 | `comments-route` | the routes of the comments: `GET` and `POST` of `/api/comments` (the list of a page with what the account may do, and a new comment), `PATCH` of `/api/comments/<id>` (a reply, archiving and reopening), each with a session and the permission `comment`; the reason of a refusal names the label of the dialog | `commentsRoute()`, `commentRoute()`, `COMMENT_BODY_LIMIT` |
 | `styles-route` | the routes of the style variants: `/style.js`, `GET` and `PUT` of `/api/style` (the choice), `GET` of `/api/styles`, `PUT` and `DELETE` of `/api/styles/<id>` | `styleScriptRoute()`, `styleChoiceRoute()`, `customStylesRoute()`, `customStyleRoute()`, `STYLE_BODY_LIMITS` |
 | `contract` | the descriptions for agents, pure: the own address of a request (forwarded host and protocol only when they can be one), `/llms.txt` after llmstxt.org, an OpenAPI 3.1 document from a list of routes with Zod schemas, the parameters of search and graph, and the routes every application shares (descriptions, MCP, the accounts library, the style variants) | `baseAddress()`, `renderLlmsTxt()`, `toOpenApi()`, `RouteDefinition`, `RouteParameter`, `sharedRoutes()`, `searchParameters()`, `graphParameters()`, `pathParameter()`, `ANSWERS`, `SECURITY_DESCRIPTION` |
@@ -67,7 +67,7 @@ An application adds the packages to `transpilePackages` and:
    page, `/api/comments` and `/api/comments/[id]` with the routes of
    `comments-route`, `data-comment-body` on the element around the
    rendered body, and the words `comments` for the speech bubble of
-   `HeaderMenu` for whoever may comment; `/favorites` with `FavoritesPage`; `/comments` with `CommentsPage`, every comment an account may see with the filters `state` (`open` by default, `archived`, `all`), `bundle` and, for the admin, `author`, and `page`, `COMMENTS_PER_PAGE` (20) to a page with `Paging`, and a link to it in the menu for whoever may comment; in the head of the layout the script `/style.js`, and the texts
+   `HeaderMenu` for whoever may comment; `/favorites` with `FavoritesPage`; `/comments` with `CommentsPage`, every comment an account may see with the filters `state` (`open` by default, `archived`, `all`), `bundle` and, for the admin, `author`, and `page`, `COMMENTS_PER_PAGE` (20) to a page with `Paging`, filtered, counted and paged by the database (`pageOfComments()`, the choices from `commentChoices()`, the titles of the bundles from `bundleTitle`), and a link to it in the menu for whoever may comment; in the head of the layout the script `/style.js`, and the texts
    of `appliedShellTexts()` of [@okfmono/okf-styles](okf-styles.md) in
    the places marked `data-shell`;
 7. `/status` with the rows of `status`, `ReadNowButton` of

@@ -30,6 +30,7 @@ export default async function Page({ searchParams }: Props) {
           context: bundle?.title ?? c.bundle,
         };
       }}
+      bundleTitle={(slug) => bundleOf(loaded, slug)?.title ?? slug}
       locale={locale}
       t={t}
     />

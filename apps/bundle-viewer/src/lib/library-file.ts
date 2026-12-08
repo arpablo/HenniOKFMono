@@ -5,7 +5,10 @@ import { type Folder, checkFolders } from "./folders";
  * The library file: a JSON object with an optional `title`, the list
  * `sources` as `@okfmono/okf-sources` reads it, and the optional list
  * `folders`. What is faulty is left out and named in `errors`; the rest is
- * read.
+ * read. A file that is not a JSON object, or whose `sources` is not a list,
+ * cannot be read at all: `unusable` names why, so that the library keeps
+ * its last state instead of taking an empty list. `"sources": []` is a
+ * library without sources.
  *
  * ```json
  * {
@@ -29,38 +32,46 @@ export type LibraryFile = {
   sources: Source[];
   folders: Folder[];
   errors: string[];
+  /** Why the file as a whole cannot be taken, else null. */
+  unusable: string | null;
 };
 
 const FIELDS = ["title", "sources", "folders"];
+
+const unusable = (reason: string): LibraryFile => ({
+  title: null,
+  sources: [],
+  folders: [],
+  errors: [reason],
+  unusable: reason,
+});
 
 export function parseLibraryFile(json: string): LibraryFile {
   let data: unknown;
   try {
     data = JSON.parse(json);
   } catch {
-    return { title: null, sources: [], folders: [], errors: ["The library file is not JSON."] };
+    return unusable("The library file is not JSON.");
   }
   if (!data || typeof data !== "object" || Array.isArray(data)) {
-    return {
-      title: null,
-      sources: [],
-      folders: [],
-      errors: ["The library file is a JSON object."],
-    };
+    return unusable("The library file is a JSON object.");
   }
   const raw = data as Record<string, unknown>;
+  if (!Array.isArray(raw.sources))
+    return unusable('The library file needs the list "sources".');
   const errors = Object.keys(raw)
     .filter((k) => !FIELDS.includes(k))
     .map((k) => `The library file has the unknown field ${k}.`);
   let title: string | null = null;
   if (typeof raw.title === "string" && raw.title.trim()) title = raw.title.trim().slice(0, 120);
   else if (raw.title !== undefined) errors.push('"title" is a text.');
-  const list = parseSourceList(JSON.stringify({ sources: raw.sources ?? null }));
+  const list = parseSourceList(JSON.stringify({ sources: raw.sources }));
   const folders = checkFolders(raw.folders);
   return {
     title,
     sources: list.sources,
     folders: folders.folders,
     errors: [...errors, ...list.errors, ...folders.errors],
+    unusable: null,
   };
 }

@@ -3,9 +3,10 @@ import { redirect } from "next/navigation";
 import { countAccounts, listAccounts, mainOrigin } from "@okfmono/okf-accounts/users";
 import {
   type Comment,
-  listComments,
+  commentChoices,
   mayComment,
   moderates,
+  pageOfComments,
   seesAll,
 } from "@okfmono/okf-comments/comments";
 import { type CommentState, isState } from "@okfmono/okf-comments/model";
@@ -279,18 +280,22 @@ export const COMMENTS_PER_PAGE = 20;
  * `all`), `bundle` (a slug) and, for the admin, `author` (the id of an
  * account); the choices are the bundles and authors of the comments the
  * account sees, and a value that is none of them counts as no filter;
- * `page`, the page of the list, `COMMENTS_PER_PAGE` comments each. `place`
- * tells for a comment where its page lies now, null when it left the
- * index, and which bundle it belongs to.
+ * `page`, the page of the list, `COMMENTS_PER_PAGE` comments each. The
+ * database filters, counts and reads only the comments of the page.
+ * `place` tells for a comment where its page lies now, null when it left
+ * the index, and which bundle it belongs to; `bundleTitle` names a bundle
+ * among the choices.
  */
 export async function CommentsPage({
   searchParams,
   place,
+  bundleTitle,
   locale,
   t,
 }: {
   searchParams: Query;
   place: (c: Comment) => { href: string | null; context: string };
+  bundleTitle: (slug: string) => string;
   locale: Locale;
   t: Pick<OkfLabels, "comments" | "commentList" | "search">;
 }) {
@@ -299,16 +304,10 @@ export async function CommentsPage({
   const all = seesAll(current);
   const asked = param(query, "state");
   const state: CommentState | "all" = asked === "all" || isState(asked) ? asked : "open";
-  // Every comment the account may see gives the choices; the filter picks among them.
-  const every = await listComments(current);
-  const places = new Map(every.map((c) => [c.id, place(c)]));
-  const bundles = new Map<string, string>();
-  const authors = new Map<string, string>();
-  for (const c of every) {
-    if (!bundles.has(c.bundle)) bundles.set(c.bundle, places.get(c.id)!.context);
-    // The latest change comes first: its name is the newest of the account.
-    if (!authors.has(c.account)) authors.set(c.account, c.name);
-  }
+  // The bundles and authors of every comment the account may see give the choices.
+  const choices = await commentChoices(current);
+  const bundles = new Map(choices.bundles.map((slug) => [slug, bundleTitle(slug)]));
+  const authors = new Map(choices.authors.map((a) => [a.account, a.name]));
   const sorted = (m: Map<string, string>) =>
     [...m]
       .map(([value, label]) => ({ value, label }))
@@ -316,31 +315,36 @@ export async function CommentsPage({
   const bundle = bundles.has(param(query, "bundle") ?? "") ? param(query, "bundle")! : "";
   const author =
     all && authors.has(param(query, "author") ?? "") ? param(query, "author")! : "";
-  const matching = every.filter(
-    (c) =>
-      (state === "all" || c.state === state) &&
-      (!bundle || c.bundle === bundle) &&
-      (!author || c.account === author),
-  );
-  const pages = Math.max(1, Math.ceil(matching.length / COMMENTS_PER_PAGE));
+  const filter = {
+    states: state === "all" ? null : [state],
+    bundles: bundle ? [bundle] : null,
+    account: author || null,
+  };
   const wanted = Number(param(query, "page") ?? "1");
-  const page = Number.isInteger(wanted) ? Math.min(Math.max(wanted, 1), pages) : 1;
-  const entries: CommentEntry[] = matching
-    .slice((page - 1) * COMMENTS_PER_PAGE, page * COMMENTS_PER_PAGE)
-    .map((c) => ({
-      id: c.id,
-      pageTitle: c.pageTitle,
-      element: c.element,
-      kind: c.kind,
-      excerpt: c.excerpt,
-      text: c.text,
-      name: c.name,
-      state: c.state,
-      created: c.created,
-      changed: c.changed,
-      history: c.history,
-      ...places.get(c.id)!,
-    }));
+  let page = Number.isInteger(wanted) && wanted > 1 ? wanted : 1;
+  const at = (n: number) =>
+    pageOfComments(current, filter, {
+      limit: COMMENTS_PER_PAGE,
+      offset: (n - 1) * COMMENTS_PER_PAGE,
+    });
+  let found = await at(page);
+  const pages = Math.max(1, Math.ceil(found.total / COMMENTS_PER_PAGE));
+  // A page beyond the last shows the last.
+  if (page > pages) found = await at((page = pages));
+  const entries: CommentEntry[] = found.comments.map((c) => ({
+    id: c.id,
+    pageTitle: c.pageTitle,
+    element: c.element,
+    kind: c.kind,
+    excerpt: c.excerpt,
+    text: c.text,
+    name: c.name,
+    state: c.state,
+    created: c.created,
+    changed: c.changed,
+    history: c.history,
+    ...place(c),
+  }));
   const address = (to: {
     state: CommentState | "all";
     bundle: string;
@@ -380,7 +384,7 @@ export async function CommentsPage({
           author,
           reset: bundle || author ? address({ state, bundle: "", author: "" }) : null,
         }}
-        total={matching.length}
+        total={found.total}
         canArchive={moderates(current)}
         locale={locale}
         t={{ comments: t.comments, commentList: t.commentList }}

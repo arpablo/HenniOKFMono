@@ -3,7 +3,7 @@ type: Application
 title: Bundle viewer
 description: The web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:45:00Z" }
 ---
 
 # What it is for
@@ -204,16 +204,22 @@ library and every source again with `loadSources()`. When the list of
 sources or the version of one of them changed, or the index file is
 missing, the index is built into a new file and moved into place; a change
 of the folders or the title alone needs no new index. Requests that arrive
-meanwhile wait for the same check. When the library file cannot be read
-after a good state, that state stays and the reason is shown; when reading
-fails otherwise, the last state stays and the error goes to the log.
+meanwhile wait for the same check. When the library file cannot be read,
+is not JSON, is no object or has no list `sources`, the last state stays
+with the reason, and neither the index nor the fetched sources are
+touched; before any state the library is empty with the reason. A file
+with `"sources": []` is a library without sources. A source that cannot
+be fetched is read from its last fetched state, and its result names the
+reason.
 `instrumentation.ts` starts the first read when the server starts.
 
 "Read now" on `/status` waits for a read that is running, then reads
 the sources again and builds the index anew even when no version
 changed; so does `POST /sync`, for a script with `OKF_SYNC_TOKEN` or a
 signed-in admin. The state keeps the last read: when, how long, whether the
-index was built, and the last failure with its time.
+index was built, and the last failure with its time. The answer of
+`/sync` names each source with its state: `read`, `cached` when fetching
+failed and its last state was read, or `failed` when there is none.
 
 # Routes
 
@@ -243,7 +249,7 @@ index was built, and the last failure with its time.
 | `/settings` | the settings of the instance as tiles with a photo from `public/settings/`: users, layout, status, sources, folders; for an admin, the page to sign in for others |
 | `/settings/sources` | the sources of the library: Git sources to create, change and delete, a directory or zip file to delete; for an admin, the start page for others |
 | `/settings/folders`, `/settings/folders/<id>` | the folders of the library and one folder to edit: name, place, cover image, bundles, deleting; for an admin, the start page for others |
-| `/sync` | POST: reads the sources anew and builds the index anew; with `OKF_SYNC_TOKEN` as bearer token or the session of an admin from the own address; 400 for a token in the address, 401 without either, 403 for another address or role, 500 when reading fails |
+| `/sync` | POST: reads the sources anew and builds the index anew; with `OKF_SYNC_TOKEN` as bearer token or the session of an admin from the own address; 400 for a token in the address, 401 without either, 403 for another address or role, 500 when reading fails; else `readAt`, `durationMs`, `built` and `sources`, each with `id` and `state` (`read`, `cached`, `failed`) |
 | `/settings/styles` | the choice of the style variant for everyone, with the way to the editor; for an admin, the start page for others |
 | `/settings/styles/customize` | the editor of a custom style variant; for an admin |
 | `/style.js` | the script that sets the style variant that applies on the page before it is painted |
@@ -330,7 +336,12 @@ with the service `backup`, which runs `docker/backup-loop.mjs` from the
 image once at its start and then daily: an archive of `library.json`,
 `users/`, `styles/` and `folder-images/` with the database of the
 accounts copied by the backup function of SQLite and checked, kept 14
-days, in `OKF_BACKUP_DIR`. `docker/backup.sh` does the same through cron
+days, in `OKF_BACKUP_DIR`. Older archives are removed only after a backup
+that succeeded; with `--once` it runs once and exits with 1 when the
+backup failed. The workflow "Image" runs it so against the started
+image, restores the archive into a fresh data directory and starts a
+second container on it; `tests/backup.test.ts` restores accounts,
+comments and replies. `docker/backup.sh` does the same through cron
 where there is a terminal. The workflow "Image" publishes the image as
 `ghcr.io/<owner>/okf-bundle-viewer`; the workflow "Sync" calls `POST /sync`
 of an instance after a push to `main` that changes `examples/` or
@@ -382,7 +393,9 @@ interface, run it again.
   tree, orphans), the addresses, the type of an image, a library with a
   directory of several bundles and a zip file read relative to the library
   file, a new index after a change of a bundle but not of the folders, the
-  last state when the library file goes away, and no configuration.
+  last state when the library file goes away or is broken, with its index
+  and fetched sources, a list of sources empty on purpose, a source read
+  from its last state, and no configuration.
 - **Playwright** (`npm run test:e2e`): built and started on port 3383 with
   `e2e/library/library.json` (two bundles of its own in a directory of
   several, and the fixture `okf-acme-retail` of `@okfmono/okf`) and a

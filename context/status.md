@@ -300,6 +300,14 @@ Update after every step.
   search page.
 - **Screenshots in the handbooks** (decisions 40 and 41, determination EG), from
   `apps/bundle-viewer/scripts/manual-screenshots.mjs`.
+- **After a review** (2026-12-08, determinations EH to EJ): a broken
+  library file keeps the last state with its index and fetched sources,
+  and `POST /sync` names each source as `read`, `cached` or `failed`
+  (EH); the backup service removes old archives only after a backup that
+  succeeded, runs once with `--once`, and the workflow "Image" restores
+  its archive into a fresh container, `tests/backup.test.ts` with
+  accounts, comments and replies (EI); the list of all comments and
+  `list_comments` let the database filter, count and page (EJ).
 
 ## Open
 
@@ -307,7 +315,14 @@ Update after every step.
   only, not with large ones, and not in Firefox or Safari; the bundle viewer not
   with a Git source in the browser.
 - The image is built for amd64 only; the backups lie on the VPS only,
-  without a copy on another machine; a restore has not been tried.
+  without a copy on another machine; a restore is tried in the workflow
+  "Image" and in `tests/backup.test.ts`, not on the VPS.
+- Comments hang on the slug of a bundle and the route of a page: with two
+  bundles of the same name, the order of the sources decides which one
+  keeps the slug, and a comment can move to the other. A place hangs on
+  an element ID from the text; a changed text puts the comment on the
+  page as a whole. A lasting identity of a page and finding a place again
+  by its excerpt are open (from the review of 2026-12-08).
 - A dark variant of the tokens.
 - Publishing the packages to a registry.
 - Search: stemming.

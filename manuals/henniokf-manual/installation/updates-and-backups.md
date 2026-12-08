@@ -3,7 +3,7 @@ type: Guide
 title: Updates and backups
 description: Updating to a new version, going back, the daily backup and the restore.
 tags: [manual, installation, docker, backup, update]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:45:00Z" }
 ---
 
 # Updating
@@ -27,7 +27,8 @@ the server, first `git pull` and `docker/build.sh -t okf-bundle-viewer`.
 
 The service `backup` of the Compose file writes an archive at its start
 and then every 24 hours to `/srv/okf-bundle-viewer-backup`, and removes
-archives older than 14 days. The archive holds `library.json`,
+archives older than 14 days, but only after a backup that succeeded:
+while backups fail, the older archives stay. The archive holds `library.json`,
 `users/`, `styles/` and `folder-images/`; the database of the
 accounts is copied with the backup function of SQLite and checked. The
 index and the fetched sources are not backed up: they are built anew.

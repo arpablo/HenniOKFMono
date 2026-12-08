@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-comments"
 description: The comments and the star ratings of signed-in accounts on a page of a bundle, by bundle and route, in the database of the accounts; comments on a place of the page with replies and the states open and archived, ratings from one to five stars with an average open to everyone.
 tags: [package, comments, ratings, accounts, sqlite]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T19:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:45:00Z" }
 ---
 
 # What it is for
@@ -41,7 +41,9 @@ The storage; it exports `model` again.
 | Export | What |
 | --- | --- |
 | `mayComment()`, `seesAll()`, `moderates()`, `maySee()` | whether an account writes comments (`comment`), sees and answers every one (`review`), archives and reopens them (`moderate`), and may see a given one |
-| `listComments()` | the comments an account may see, the latest change first, by page and by state |
+| `listComments()` | the comments an account may see, the latest change first, by page, state, bundles and author (`CommentFilter`) |
+| `pageOfComments()` | one page of them, `limit` and `offset`, with the number that match (`CommentPage`): the database filters, counts and pages, and reads the replies of that page only |
+| `commentChoices()` | the bundles and the authors, each with the name of his latest change, of every comment an account may see (`CommentChoices`) |
 | `getComment()` | one comment by its number, whoever may see it |
 | `createComment()` | writes a comment; a function of the application gives the title of the page from the index, null when there is none |
 | `changeComment()` | a reply, or archiving and reopening |

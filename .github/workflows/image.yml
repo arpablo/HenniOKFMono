@@ -77,6 +77,36 @@ jobs:
           docker exec okf-bundle-viewer git --version
           # The backup script runs against the container.
           sudo env OKF_DATA_DIR="$RUNNER_TEMP/data" BACKUP_DIR="$RUNNER_TEMP/backup" docker/backup.sh
+      # The backup as docker/compose.vps.yml runs it, as service of its own
+      # beside the viewer, and its archive restored into a fresh data
+      # directory that a second container starts with. tests/backup.test.ts
+      # restores accounts, comments and replies in detail.
+      - name: Back up and restore
+        run: |
+          mkdir -p "$RUNNER_TEMP/service" && sudo chown 1000:1000 "$RUNNER_TEMP/service"
+          docker run --rm --network none -w /app --entrypoint node \
+            -e OKF_DATA=/data -e BACKUP_DIR=/backup \
+            -v "$RUNNER_TEMP/data:/data" -v "$RUNNER_TEMP/service:/backup" \
+            okf-bundle-viewer:check /app/docker/backup-loop.mjs --once
+          archive=$(ls "$RUNNER_TEMP"/service/okf-bundle-viewer-*.tar.gz)
+          tar -tzf "$archive"
+          tar -tzf "$archive" | grep -qx library.json
+          mkdir -p "$RUNNER_TEMP/restored"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/restored"
+          sudo chown -R 1000:1000 "$RUNNER_TEMP/restored"
+          # No OKF_LIBRARY: the restored data directory holds the library.
+          docker run -d --name okf-bundle-viewer-restored -p 3001:3000 \
+            -v "$RUNNER_TEMP/restored:/data" okf-bundle-viewer:check
+          status=""
+          for i in $(seq 1 60); do
+            status=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3001/ || true)
+            [ "$status" = "200" ] && break
+            sleep 2
+          done
+          docker logs okf-bundle-viewer-restored
+          [ "$status" = "200" ]
+          curl -s http://localhost:3001/ | grep -q "Machines"
+          [ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3001/bundles/fina-s1)" = "200" ]
       - name: Publish
         uses: docker/build-push-action@v7
         with:

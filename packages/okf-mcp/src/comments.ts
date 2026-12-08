@@ -49,11 +49,19 @@ export type McpCommentResult = { comment: McpComment } | { error: string };
 
 /** The comments as the application keeps them, acting as one account. */
 export type McpCommentStore = {
-  /** The comments the account may see, the latest change first. */
+  /**
+   * One page of the comments the account may see, the latest change first,
+   * and how many match in all: the store filters, counts and pages, so that
+   * a page costs no more with many comments.
+   */
   list: (filter: {
     page: { bundle: string; route: string } | null;
     state: (typeof MCP_COMMENT_STATES)[number];
-  }) => Promise<McpComment[]>;
+    /** Only these bundles, by slug; null for every bundle. */
+    bundles: readonly string[] | null;
+    limit: number;
+    offset: number;
+  }) => Promise<{ total: number; comments: McpComment[] }>;
   /** A comment the account may see, or null. */
   get: (id: number) => Promise<McpComment | null>;
   /** A new comment on the whole page. */
@@ -82,6 +90,8 @@ type Helpers = {
   };
   failure: (text: string) => { content: { type: "text"; text: string }[]; isError: boolean };
   visible: (bundle: string) => boolean;
+  /** The bundles an agent may see; null for every one. */
+  allowed: () => ReadonlySet<string> | null;
   pageUri: (bundle: string, route: string) => string;
 };
 
@@ -89,7 +99,7 @@ type Helpers = {
 export function registerCommentTools(
   server: McpServer,
   store: McpCommentStore,
-  { result, failure, visible, pageUri }: Helpers,
+  { result, failure, visible, allowed, pageUri }: Helpers,
 ): void {
   const shape = (c: McpComment) => {
     const page = visible(c.bundle) ? pageByRoute(c.bundle, c.route) : null;
@@ -142,17 +152,16 @@ export function registerCommentTools(
     async ({ bundle, route, state, limit, offset }) => {
       if (route !== undefined && !bundle) return failure("A route needs its bundle.");
       if (bundle && !visible(bundle)) return failure(`There is no bundle "${bundle}".`);
-      const all = await store.list({
+      const some = allowed();
+      const from = offset ?? 0;
+      const found = await store.list({
         page: bundle && route !== undefined ? { bundle, route } : null,
         state: state ?? "open",
-      });
-      const matching = all.filter((c) => visible(c.bundle) && (!bundle || c.bundle === bundle));
-      const from = offset ?? 0;
-      return result({
-        total: matching.length,
+        bundles: bundle ? [bundle] : some ? [...some] : null,
+        limit: limit ?? 20,
         offset: from,
-        comments: matching.slice(from, from + (limit ?? 20)).map(shape),
       });
+      return result({ total: found.total, offset: from, comments: found.comments.map(shape) });
     },
   );
 

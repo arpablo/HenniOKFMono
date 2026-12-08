@@ -3,7 +3,7 @@ type: Guide
 title: Status and reading anew
 description: The status page, "Read now", and reading the sources from a script.
 tags: [manual, admins, status, sync]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:45:00Z" }
 ---
 
 # The status page
@@ -32,3 +32,5 @@ curl -X POST -H "Authorization: Bearer <sync-token>" https://<subdomain>.<domain
 ```
 
 The token goes only into the header; a token in the address is refused.
+The answer names each source as `read`, `cached` (fetching failed, its
+last state was read) or `failed`; the reason stands on this page.

@@ -7,10 +7,12 @@ import {
   COMMENT_LIMITS,
   CommentRejected,
   changeComment,
+  commentChoices,
   createComment,
   getComment,
   listComments,
   maySee,
+  pageOfComments,
 } from "@okfmono/okf-comments/comments";
 import { checkChange, checkInput } from "@okfmono/okf-comments/model";
 import { cleanUp, idOf, setAccounts, signInAs, tempDir } from "../../../test-support/helpers";
@@ -203,5 +205,74 @@ describe("comments", () => {
       check.prepare("SELECT 1 FROM sqlite_master WHERE name = 'comment'").get(),
     ).toBeUndefined();
     check.close();
+  });
+});
+
+describe("a page of comments", () => {
+  // In the past, so that a later change by hand comes first.
+  const at = (minute: number) => new Date(Date.UTC(2020, 0, 1, 9, minute));
+  const many = async () => {
+    // Ada writes 25 on two bundles, Bob 5; the latest is minute 29.
+    for (let i = 0; i < 30; i++) {
+      const who = i % 6 === 5 ? bob : ada;
+      const bundle = i % 2 ? "shop" : "lab";
+      await createComment(
+        who,
+        { bundle, route: PAGE.route, text: `No. ${i}` },
+        () => "Revenue",
+        at(i),
+      );
+    }
+  };
+  const texts = (p: { comments: { text: string }[] }) => p.comments.map((c) => c.text);
+
+  it("is counted and cut by the database, the latest change first, as the list", async () => {
+    await many();
+    const first = await pageOfComments(admin, {}, { limit: 20, offset: 0 });
+    expect(first.total).toBe(30);
+    expect(texts(first)).toEqual((await listComments(admin)).slice(0, 20).map((c) => c.text));
+    expect(texts(first)[0]).toBe("No. 29");
+    const second = await pageOfComments(admin, {}, { limit: 20, offset: 20 });
+    expect(texts(second)).toHaveLength(10);
+    expect(texts(second).at(-1)).toBe("No. 0");
+    expect(new Set([...texts(first), ...texts(second)]).size).toBe(30);
+    expect((await pageOfComments(admin, {}, { limit: 20, offset: 40 })).comments).toEqual([]);
+  });
+
+  it("keeps to what each role may see and to the filters", async () => {
+    await many();
+    const count = async (who: SignedIn | null, filter = {}) =>
+      (await pageOfComments(who, filter, { limit: 5, offset: 0 })).total;
+    expect(await count(ada)).toBe(25);
+    expect(await count(bob)).toBe(5);
+    expect(await count(bot)).toBe(30);
+    expect(await count(null)).toBe(0);
+    expect(await count(admin, { bundles: ["shop"] })).toBe(15);
+    expect(await count(admin, { bundles: ["shop", "lab"] })).toBe(30);
+    expect(await count(admin, { bundles: [] })).toBe(0);
+    expect(await count(admin, { account: bob.id })).toBe(5);
+    // A user's filter for another author finds nothing of the other's.
+    expect(await count(ada, { account: bob.id })).toBe(0);
+    const [latest] = (await pageOfComments(admin, {}, { limit: 1, offset: 0 })).comments;
+    await changeComment(admin, latest.id, { state: "archived" });
+    expect(await count(admin, { states: ["archived"] })).toBe(1);
+    expect(await count(admin, { states: ["open"] })).toBe(29);
+    // The replies come with the comments of the page.
+    const [next] = (await pageOfComments(admin, { states: ["open"] }, { limit: 1, offset: 0 }))
+      .comments;
+    await changeComment(ada, next.id, { text: "Still open." });
+    const [replied] = (await pageOfComments(ada, {}, { limit: 1, offset: 0 })).comments;
+    expect(replied.id).toBe(next.id);
+    expect(replied.history.map((h) => h.text)).toEqual(["Still open."]);
+  });
+
+  it("offers the bundles and authors of what the account sees", async () => {
+    await many();
+    const all = await commentChoices(admin);
+    expect(all.bundles).toEqual(["lab", "shop"]);
+    expect(all.authors.map((a) => a.name).sort()).toEqual(["Test ada", "Test bob"]);
+    const own = await commentChoices(bob);
+    expect(own.authors).toEqual([{ account: bob.id, name: "Test bob" }]);
+    expect(await commentChoices(null)).toEqual({ bundles: [], authors: [] });
   });
 });

@@ -49,6 +49,7 @@ CREATE TABLE IF NOT EXISTS page_comment (
   changed TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS page_comment_page ON page_comment (bundle, route);
+CREATE INDEX IF NOT EXISTS page_comment_changed ON page_comment (changed, id);
 CREATE TABLE IF NOT EXISTS page_comment_reply (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   comment INTEGER NOT NULL REFERENCES page_comment (id),
@@ -172,7 +173,41 @@ export type CommentFilter = {
   /** The comments of one page. */
   page?: { bundle: string; route: string } | null;
   states?: readonly CommentState[] | null;
+  /** Only the comments on these bundles, by slug; null for every bundle. */
+  bundles?: readonly string[] | null;
+  /** Only the comments of this account, by its id. */
+  account?: string | null;
 };
+
+/** The condition of the comments an account may see that match a filter. */
+function whereOf(actor: SignedIn, filter: CommentFilter): { sql: string; values: string[] } {
+  const where: string[] = [];
+  const values: string[] = [];
+  if (!seesAll(actor)) {
+    where.push("account = ?");
+    values.push(actor.id);
+  }
+  if (filter.page) {
+    where.push("bundle = ? AND route = ?");
+    values.push(filter.page.bundle, filter.page.route);
+  }
+  if (filter.states && filter.states.length > 0) {
+    where.push(`state IN (${filter.states.map(() => "?").join(",")})`);
+    values.push(...filter.states);
+  }
+  if (filter.bundles) {
+    // A JSON array keeps the number of parameters at one, however many bundles.
+    where.push("bundle IN (SELECT value FROM json_each(?))");
+    values.push(JSON.stringify(filter.bundles));
+  }
+  if (filter.account) {
+    where.push("account = ?");
+    values.push(filter.account);
+  }
+  return { sql: where.length ? `WHERE ${where.join(" AND ")}` : "", values };
+}
+
+const LATEST_FIRST = "ORDER BY changed DESC, id DESC";
 
 /**
  * The comments an account may see, the latest change first: its own, or
@@ -184,27 +219,69 @@ export async function listComments(
 ): Promise<Comment[]> {
   if (!mayComment(actor)) return [];
   const d = await db();
-  const where: string[] = [];
-  const values: string[] = [];
-  if (!seesAll(actor)) {
-    where.push("account = ?");
-    values.push(actor!.id);
-  }
-  if (filter.page) {
-    where.push("bundle = ? AND route = ?");
-    values.push(filter.page.bundle, filter.page.route);
-  }
-  if (filter.states && filter.states.length > 0) {
-    where.push(`state IN (${filter.states.map(() => "?").join(",")})`);
-    values.push(...filter.states);
-  }
+  const where = whereOf(actor!, filter);
   const rows = d
-    .prepare(
-      `${SELECT} ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
-       ORDER BY changed DESC, id DESC`,
-    )
-    .all(...values) as Row[];
+    .prepare(`${SELECT} ${where.sql} ${LATEST_FIRST}`)
+    .all(...where.values) as Row[];
   return withHistory(d, rows);
+}
+
+/** One page of the comments that match a filter, and how many match in all. */
+export type CommentPage = { total: number; comments: Comment[] };
+
+/**
+ * One page of the comments an account may see, the latest change first, as
+ * `listComments` orders them: the database counts, skips `offset` and takes
+ * `limit`, and reads the replies of these comments only.
+ */
+export async function pageOfComments(
+  actor: SignedIn | null,
+  filter: CommentFilter,
+  { limit, offset }: { limit: number; offset: number },
+): Promise<CommentPage> {
+  if (!mayComment(actor)) return { total: 0, comments: [] };
+  const d = await db();
+  const where = whereOf(actor!, filter);
+  const { total } = d
+    .prepare(`SELECT COUNT(*) AS total FROM page_comment ${where.sql}`)
+    .get(...where.values) as { total: number };
+  const rows = d
+    .prepare(`${SELECT} ${where.sql} ${LATEST_FIRST} LIMIT ? OFFSET ?`)
+    .all(
+      ...where.values,
+      Math.max(0, Math.floor(limit)),
+      Math.max(0, Math.floor(offset)),
+    ) as Row[];
+  return { total, comments: withHistory(d, rows) };
+}
+
+/** What the comments an account may see can be filtered by. */
+export type CommentChoices = {
+  /** The slugs of the bundles that hold any of them. */
+  bundles: string[];
+  /** Their authors, each with the name of his latest change. */
+  authors: { account: string; name: string }[];
+};
+
+/** The bundles and authors of every comment an account may see, of every state. */
+export async function commentChoices(actor: SignedIn | null): Promise<CommentChoices> {
+  if (!mayComment(actor)) return { bundles: [], authors: [] };
+  const d = await db();
+  const where = whereOf(actor!, {});
+  const bundles = d
+    .prepare(`SELECT DISTINCT bundle FROM page_comment ${where.sql} ORDER BY bundle`)
+    .all(...where.values) as { bundle: string }[];
+  // With MAX, SQLite takes the other columns from the row of the maximum.
+  const authors = d
+    .prepare(
+      `SELECT account, account_name, MAX(changed) AS latest FROM page_comment ${where.sql}
+       GROUP BY account ORDER BY account`,
+    )
+    .all(...where.values) as { account: string; account_name: string }[];
+  return {
+    bundles: bundles.map((b) => b.bundle),
+    authors: authors.map((a) => ({ account: a.account, name: a.account_name })),
+  };
 }
 
 /** A comment by its number, whoever may see it; null if there is none. */

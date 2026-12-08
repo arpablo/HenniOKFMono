@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-mcp"
 description: An MCP server that reads the index of OKF bundles and, where the application hands over its comments, reads and writes comments, for agents with the API key of an account with the role agent, in the protocol 2026-07-28 with the skills extension and, for older clients, in Streamable HTTP of the 2025 era without a session.
 tags: [package, mcp, agents, skills, search]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T18:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:45:00Z" }
 ---
 
 # What it is for
@@ -55,7 +55,12 @@ a store acting as its account (`list`, `get`, `create`, `reply`), or null
 where the account does not comment; then the four tools are absent. The
 caller carries what the application needs in `account`, which the package
 does not read. The tools keep to the bundles of `bundles`: a comment on a
-bundle the agent may not see does not exist for it. A refusal of the
+bundle the agent may not see does not exist for it. `list` takes the
+page, the state, the bundles (null for every one), `limit` and `offset`
+and gives one page with the number that match, so that the store
+filters, counts and pages. The comment tools write: `comment_on_page`
+and `reply_to_comment` write as the account of the key, never a bundle.
+A refusal of the
 store (`{ error }`) becomes an error of the tool with its message.
 Archiving and reopening are not tools. In
 [@okfmono/okf-next](okf-next.md), `mcpComments` hands over the store of

@@ -64,7 +64,7 @@ State: 2026-12-06.
 | Module | What | Exports |
 | --- | --- | --- |
 | `model.ts` | the shape and the checks of a comment, also in the browser | `STATES`, `CommentState`, `isState`, `UNDONE`, `KINDS`, `CommentKind`, `isKind`, `COMMENT_LIMITS`, `ELEMENT`, `CommentReason`, `CommentRejected`, `HistoryEntry`, `Comment`, `CommentList`, `CommentInput`, `CommentChange`, `cleanText`, `checkInput`, `checkChange` |
-| `comments.ts` | the storage of the comments; exports `model` again | `mayComment`, `seesAll`, `moderates`, `maySee`, `CommentFilter`, `listComments`, `getComment`, `createComment`, `changeComment` |
+| `comments.ts` | the storage of the comments; exports `model` again | `mayComment`, `seesAll`, `moderates`, `maySee`, `CommentFilter`, `listComments`, `CommentPage`, `pageOfComments`, `CommentChoices`, `commentChoices`, `getComment`, `createComment`, `changeComment` |
 | `ratings.ts` | the stars of a page and the own ratings | `STARS`, `Stars`, `FAVORITE_FROM`, `Rating`, `RatingSummary`, `PageRating`, `RatingError`, `mayRate`, `minFromAddress`, `summaryOf`, `ratingSummary`, `pageRating`, `rate`, `ownRatings` |
 
 ## `@okfmono/okf-styles`
@@ -98,7 +98,7 @@ State: 2026-12-06.
 | `auth-route.ts` | the routes of Better Auth | `authRoute` |
 | `mcp-route.ts` | the route of MCP, and the comments for its tools | `McpRouteOptions`, `mcpComments`, `mcpRoute` |
 | `contract.ts` | descriptions for agents, pure | `baseAddress`, `LlmsTxtLink`, `LlmsTxtSection`, `renderLlmsTxt`, `RouteParameter`, `RouteResponse`, `RouteDefinition`, `toOpenApi`, `SECURITY_DESCRIPTION`, `pathParameter`, `ANSWERS`, `searchParameters`, `graphParameters`, `sharedRoutes` |
-| `sync-route.ts` | `POST /sync` | `SyncRun`, `SyncRouteOptions`, `syncRoute` |
+| `sync-route.ts` | `POST /sync`, with the state of each source | `SyncRun`, `SyncSourceResult`, `SyncSourceState`, `SyncRouteOptions`, `syncSourceState`, `syncRoute` |
 | `contract-route.ts` | `/llms.txt`, `/agents.md`, `/openapi.json` | `ContractOptions`, `llmsTxt`, `contractRoutes` |
 | `comments-route.ts` | the routes of the comments | `COMMENT_BODY_LIMIT`, `commentsRoute`, `commentRoute` |
 | `styles-route.ts` | the routes of the style variants | `STYLE_BODY_LIMITS`, `styleScriptRoute`, `styleChoiceRoute`, `customStylesRoute`, `customStyleRoute` |
@@ -162,7 +162,7 @@ State: 2026-12-06.
 | --- | --- |
 | `src/lib/config.ts` | `OKF_LIBRARY`, `OKF_BUNDLE`, `OKF_DATA`, `OKF_REFRESH_SECONDS`: `LIBRARY_FILE`, `Config`, `REFRESH_SECONDS`, `NotConfigured`, `readConfig`, `dataDirectory` |
 | `src/lib/instance.ts` | the accounts in the data directory: `ensureInstance`, `FALLBACK_URL` |
-| `src/lib/library-file.ts` | the library file: `LibraryFile`, `parseLibraryFile` |
+| `src/lib/library-file.ts` | the library file, with `unusable` when it cannot be taken as a whole: `LibraryFile`, `parseLibraryFile` |
 | `src/lib/folders.ts` | folders: `FOLDER_LIMITS`, `Folder`, `checkFolders`, `FolderTree`, `wayText`, `flat` |
 | `src/lib/folder-store.ts` | the folders of `library.json` as the admin changes them, and the uploaded cover images: `FolderRejected`, `FOLDER_IMAGES`, `FOLDER_IMAGE_BYTES`, `storedFolders`, `createFolder`, `renameFolder`, `moveFolder`, `setFolderBundles`, `removeFolderBundle`, `setFolderImage`, `removeFolderImage`, `deleteFolder` |
 | `src/lib/library.ts` | the library and its index: `FolderImage`, `ReadRun`, `LibraryState`, `currentLibrary`, `readNow`, `readSoon`, `resetLibrary` |
@@ -237,6 +237,7 @@ State: 2026-12-06.
 | `apps/bundle-viewer/test/app.test.ts` | the bundle viewer: configuration, library file, folders, addresses, reading and rebuilding, the library file of `examples/`, the scope of a search |
 | `tests/examples.test.ts` | the bundles of `examples/`, without keys `x-` |
 | `tests/sources.test.ts` | from a list of sources to the index |
+| `tests/backup.test.ts` | the backup service once, its restore, the archives kept while backups fail |
 | `tests/styles.test.ts` | the style sheet compiled with the Tailwind CLI, also with fonts and variants |
 | `tests/knowledge.test.ts` | the bundles `knowledge/`, `manuals/henniokf-quickstart/` and `manuals/henniokf-manual/` |
 | `tests/pipeline.test.tsx` | from a directory of bundles to a rendered page |
@@ -253,7 +254,7 @@ State: 2026-12-06.
 | `compose.traefik.yml` | Traefik for a VPS without one |
 | `vps.env.example`, `sources.env.example` | the templates of `docker/.env` and `docker/sources.env` |
 | `backup.sh` | the backup of the data directory, through cron |
-| `backup-loop.mjs` | the same as the service `backup` of `compose.vps.yml`, once at its start and then daily |
+| `backup-loop.mjs` | the same as the service `backup` of `compose.vps.yml`, once at its start and then daily, or once with `--once`; old archives go only after a backup that succeeded |
 | `library.json` | the empty seed of a library |
 
 ## Frame

@@ -3,7 +3,7 @@ type: Reference
 title: The tools
 description: Every tool of the MCP server, the resource of a page and the skill okf-reading.
 tags: [manual, llms, mcp, tools]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T21:00:00Z" }
 ---
 
 # Reading
@@ -18,7 +18,7 @@ generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
 | `list_tags` | the tags with their counts, of every bundle or one |
 | `pages_with_tag` | the pages that carry a tag |
 
-These tools only read. A page is addressed by the slug of its bundle and
+These seven tools only read. A page is addressed by the slug of its bundle and
 its **route**, as `search` and `bundle_outline` give it; the start page
 of a bundle has the empty route.
 
@@ -31,8 +31,10 @@ of a bundle has the empty route.
 | `reply_to_comment` | a reply to a comment |
 | `comment_on_page` | a new comment on a whole page |
 
-The agent writes as its own account: its name stands at its comments and
-replies. Archiving and reopening are left to an admin.
+So an API key does not only read: with `comment_on_page` and
+`reply_to_comment` the agent writes comments and replies, as its own
+account, and its name stands at them. It never changes a page.
+Archiving and reopening are left to an admin; no tool does them.
 
 # The resource and the skill
 

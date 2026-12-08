@@ -32,12 +32,17 @@ describe("the comments over MCP", () => {
     if ("error" in first) throw new Error(first.error);
     expect(first.comment).toMatchObject({ kind: "page", element: "", name: "Test ada" });
 
-    const listed = await bot.list({ page: null, state: "open" });
-    expect(listed.map((c) => c.text)).toEqual(["Which year?"]);
-    expect(await bot.list({ page: { bundle: "shop", route: "other" }, state: "all" })).toEqual(
-      [],
-    );
-    expect(await bot.list({ page: null, state: "archived" })).toEqual([]);
+    const every = { bundles: null, limit: 20, offset: 0 };
+    const listed = await bot.list({ ...every, page: null, state: "open" });
+    expect(listed.total).toBe(1);
+    expect(listed.comments.map((c) => c.text)).toEqual(["Which year?"]);
+    expect(
+      await bot.list({ ...every, page: { bundle: "shop", route: "other" }, state: "all" }),
+    ).toEqual({ total: 0, comments: [] });
+    expect((await bot.list({ ...every, page: null, state: "archived" })).total).toBe(0);
+    expect(
+      (await bot.list({ ...every, bundles: ["other"], page: null, state: "all" })).total,
+    ).toBe(0);
 
     const replied = await bot.reply(first.comment.id, "2026.");
     expect("comment" in replied && replied.comment.history.map((h) => h.name)).toEqual([
@@ -48,9 +53,9 @@ describe("the comments over MCP", () => {
 
     const own = await bot.create({ ...PAGE, text: "A source is missing." });
     expect("comment" in own && own.comment.name).toBe("Test bot");
-    expect((await ada.list({ page: null, state: "all" })).map((c) => c.text)).toEqual([
-      "Which year?",
-    ]);
+    const adas = await ada.list({ ...every, page: null, state: "all" });
+    expect(adas.comments.map((c) => c.text)).toEqual(["Which year?"]);
+    expect(adas.total).toBe(1);
     expect(await ada.get("comment" in own ? own.comment.id : 0)).toBeNull();
   });
 

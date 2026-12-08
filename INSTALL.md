@@ -365,7 +365,9 @@ and run `up -d` again. Remove old images now and then with
 The service `backup` of `docker/compose.vps.yml` backs up by itself: it
 starts with the viewer, writes an archive at once and then every 24 hours
 to `/srv/okf-bundle-viewer-backup` (`OKF_BACKUP_DIR`), and removes
-archives older than 14 days (`BACKUP_DAYS`, `BACKUP_EVERY_HOURS`). Its
+archives older than 14 days (`BACKUP_DAYS`, `BACKUP_EVERY_HOURS`), but
+only after a backup that succeeded: while backups fail, every older
+archive stays. Its
 log is the log of the container `okf-bundle-viewer-backup`; with the
 Docker Manager it needs no terminal. The archive holds the same as that
 of `docker/backup.sh` below.
@@ -426,7 +428,9 @@ curl -X POST -H "Authorization: Bearer <sync-token>" https://<subdomain>.<domain
 ```
 
 The token goes only in the header, never in the address; a token in the
-query is refused with 400.
+query is refused with 400. The answer names each source with its state:
+`read`, `cached` when fetching failed and its last fetched state was
+read, or `failed`; the reason stands on `/status`.
 
 With the Docker Manager, the browser terminal writes a new token into
 `sources.env` and shows it once, to be copied:

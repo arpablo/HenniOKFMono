@@ -12,6 +12,11 @@ import { ENV, syncToken } from "./instance";
  * A token in the address is refused, even if it is right: there it would
  * stand in every access log. The messages stay English.
  *
+ * The answer names each source with its state (`read`, `cached` or
+ * `failed`, `syncSourceState()`), so that a script sees a source that was
+ * not fetched although the reading as a whole succeeded. The reason of a
+ * failure stands on the status page, not in the answer.
+ *
  * - `app/sync/route.ts`: `export const { POST } = syncRoute({ prepare, read })`
  */
 
@@ -23,12 +28,37 @@ export type SyncRun = {
   failure: { at: string; error: string } | null;
 } | null;
 
+/** What a reading reports of one source: as `SourceResult` of `@okfmono/okf-sources` holds it. */
+export type SyncSourceResult = {
+  source: { id: string };
+  /** The version that was read: fetched now, or the last fetched one. */
+  version: string | null;
+  /** Why fetching failed, else null. */
+  error: string | null;
+};
+
+/**
+ * How one source came out of a reading: `read` when it was read now,
+ * `cached` when fetching failed and its last fetched state was read,
+ * `failed` when fetching failed and there is no state to read.
+ */
+export type SyncSourceState = "read" | "cached" | "failed";
+
 export type SyncRouteOptions = {
   /** Runs before each request, so that the accounts are configured. */
   prepare?: () => Promise<unknown>;
-  /** Reads the sources now and builds the index anew; returns the state with its last reading. */
-  read: () => Promise<{ run: SyncRun }>;
+  /**
+   * Reads the sources now and builds the index anew; returns the state with
+   * its last reading and, where there are any, the results of its sources.
+   */
+  read: () => Promise<{ run: SyncRun; results?: readonly SyncSourceResult[] }>;
 };
+
+/** The state of a source after a reading. */
+export function syncSourceState(result: SyncSourceResult): SyncSourceState {
+  if (!result.error) return "read";
+  return result.version ? "cached" : "failed";
+}
 
 const json = (body: unknown, status = 200) =>
   Response.json(body, { status, headers: { "cache-control": "no-store" } });
@@ -86,14 +116,15 @@ export function syncRoute(options: SyncRouteOptions) {
       const refused = await refusal(request);
       if (refused) return refused;
       try {
-        const { run } = await options.read();
+        const { run, results = [] } = await options.read();
         if (!run || run.failure) {
           return json(
             { error: "Reading the sources failed; the status page names the reason." },
             500,
           );
         }
-        return json({ readAt: run.at, durationMs: run.durationMs, built: run.built });
+        const sources = results.map((r) => ({ id: r.source.id, state: syncSourceState(r) }));
+        return json({ readAt: run.at, durationMs: run.durationMs, built: run.built, sources });
       } catch {
         console.error("sync: reading failed");
         return json({ error: "Reading the sources failed." }, 500);

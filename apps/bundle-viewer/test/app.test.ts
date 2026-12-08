@@ -5,6 +5,7 @@ import yazl from "yazl";
 import { mediaHrefOf, pageHrefOf } from "@okfmono/okf-index/config";
 import { pageByRoute } from "@okfmono/okf-index/read";
 import { search } from "@okfmono/okf-index/search";
+import { syncSourceState } from "@okfmono/okf-next/sync-route";
 import {
   folderAddress,
   localGraphAddress,
@@ -129,6 +130,14 @@ describe("the library file", () => {
     expect(file.errors).toHaveLength(2);
     expect(file.errors[0]).toMatch(/unknown field extra/);
     expect(parseLibraryFile("{}").errors[0]).toMatch(/needs the list "sources"/);
+  });
+
+  it("cannot be taken at all when it is not an object with a list of sources", () => {
+    expect(parseLibraryFile("{").unusable).toBe("The library file is not JSON.");
+    expect(parseLibraryFile("[]").unusable).toBe("The library file is a JSON object.");
+    expect(parseLibraryFile('{"sources": {}}').unusable).toMatch(/needs the list "sources"/);
+    expect(parseLibraryFile('{"sources": []}').unusable).toBeNull();
+    expect(parseLibraryFile('{"sources": [{"id": "B"}]}').unusable).toBeNull();
   });
 });
 
@@ -311,6 +320,52 @@ describe("the library", () => {
     expect(second.bundles).toEqual(first.bundles);
     expect(second.errors[0]).toMatch(/cannot be read: ENOENT/);
     expect(second.run?.failure?.error).toMatch(/cannot be read: ENOENT/);
+  });
+
+  it("keeps the last state, its index and the fetched sources when the file is broken", async () => {
+    const dir = await library();
+    const first = await currentLibrary();
+    const storage = path.join(dir, "data", "storage");
+    const stored = fs.readdirSync(storage, { recursive: true });
+    fs.writeFileSync(path.join(dir, "data", "library.json"), '{"sources": [');
+    vi.spyOn(Date, "now").mockReturnValue(Date.now() + 5001);
+    const second = await currentLibrary();
+    expect(second.bundles).toEqual(first.bundles);
+    expect(second.sources).toEqual(first.sources);
+    expect(second.errors).toEqual(["The library file is not JSON."]);
+    expect(second.run?.failure?.error).toBe("The library file is not JSON.");
+    expect(search("wipe", {}, 10, 0)?.total).toBe(1);
+    expect(fs.readdirSync(storage, { recursive: true })).toEqual(stored);
+    // "Read now" fails the same way and keeps the index.
+    const third = await readNow();
+    expect(third.run?.failure?.error).toBe("The library file is not JSON.");
+    expect(third.bundles).toEqual(first.bundles);
+  });
+
+  it("takes a list of sources that is empty on purpose", async () => {
+    const dir = await library();
+    await currentLibrary();
+    fs.writeFileSync(path.join(dir, "data", "library.json"), '{"sources": []}');
+    vi.spyOn(Date, "now").mockReturnValue(Date.now() + 5001);
+    const state = await currentLibrary();
+    expect(state.errors).toEqual([]);
+    expect(state.run?.failure).toBeNull();
+    expect(state.bundles).toEqual([]);
+    expect(search("wipe", {}, 10, 0)?.total).toBe(0);
+  });
+
+  it("reads a source that cannot be fetched from its last state and says so", async () => {
+    const dir = await library();
+    await currentLibrary();
+    fs.rmSync(path.join(dir, "lamp.zip"));
+    const state = await readNow();
+    const lamp = state.results.find((r) => r.source.id === "lamp")!;
+    expect(lamp.error).toMatch(/lamp\.zip/);
+    expect(lamp.version).not.toBeNull();
+    expect(syncSourceState(lamp)).toBe("cached");
+    expect(state.run?.failure).toBeNull();
+    expect(state.bundles.map((b) => b.slug)).toContain("lamp");
+    expect(search("wipe", {}, 10, 0)?.total).toBe(1);
   });
 
   it("is read now on request, and the index built anew although nothing changed", async () => {

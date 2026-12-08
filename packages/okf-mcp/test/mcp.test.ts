@@ -73,11 +73,14 @@ const store: McpComments = (caller) =>
   caller.username !== "agent"
     ? null
     : {
-        list: async ({ page, state }) =>
-          kept
+        list: async ({ page, state, bundles, limit, offset }) => {
+          const matching = kept
             .filter((c) => !page || (c.bundle === page.bundle && c.route === page.route))
             .filter((c) => state === "all" || c.state === state)
-            .reverse(),
+            .filter((c) => !bundles || bundles.includes(c.bundle))
+            .reverse();
+          return { total: matching.length, comments: matching.slice(offset, offset + limit) };
+        },
         get: async (id) => kept.find((c) => c.id === id) ?? null,
         create: async ({ bundle, route, pageTitle, text }) => ({
           comment: commentOf({ bundle, route, pageTitle, text, name: "Agent" }),
