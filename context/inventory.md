@@ -138,7 +138,8 @@ State: 2026-12-06.
 | `navigation.tsx` | breadcrumb, previous and next, table of contents | `Breadcrumbs`, `PageNeighbours`, `TableOfContents` |
 | `reading-layout.tsx` | the reading view with the folding contents and the drawer (client) | `ReadingLayout`, `ReadingLayoutLabels` |
 | `path-field.tsx` | a path field as link or text | `Lookup`, `PathFieldView` |
-| `search-field.tsx` | the search of a header: magnifier, panel, suggestions, scope (client) | `SearchSuggestion`, `SearchScope`, `Magnifier`, `SearchField` |
+| `search-field.tsx` | the search of a header: magnifier, panel, suggestions, "Search in" (client) | `SearchSuggestion`, `SearchScope`, `Magnifier`, `SearchField` |
+| `search-scope.tsx` | "Search in": the choice of folders and bundles as chips and a list (client) | `ScopeFolder`, `ScopeBundle`, `ScopeOptions`, `ScopeChoice`, `NO_SCOPE`, `scopeQuery`, `ScopePicker` |
 | `header-menu.tsx` | the menu of a header, behind a button on a phone (client) | `MenuLink`, `HeaderMenuLabels`, `HeaderMenu` |
 | `search-results.tsx` | the parts of a search page | `Excerpt`, `ResultCount`, `BundleFilter`, `SearchFacets`, `SearchHits`, `Paging` |
 | `sources.tsx` | the list of sources and their state | `SourceList` |
@@ -172,16 +173,18 @@ State: 2026-12-06.
 | `src/lib/shell.ts` | the texts of the shell without a custom variant: `shellDefaults` |
 | `src/lib/contract.ts` | the list of routes and the descriptions for agents: `ROUTES`, `contract` |
 | `src/lib/tag-scope.ts` | the scope of a tag page (bundle, folder or all): `TagScope`, `tagScope` |
+| `src/lib/search-scope.ts` | the folders and bundles of a search from an address, and the choices for `ScopePicker`: `Scope`, `readScope`, `scopeOptions` |
 | `src/i18n/en.ts`, `de.ts`, `server.ts` | the texts and the language: `en`, `Texts`, `de`, `LOCALE_COOKIE`, `localeOf`, `getLocale`, `getTexts`, `texts` |
 | `src/components/tiles.tsx` | `folderExtent`, `FolderGrid`, `BundleGrid` |
 | `src/components/reading-page.tsx` | `ReadingPage` in `ReadingLayout`, with the bar of the bundle and its folders above the contents, and a place for the comments |
 | `src/components/comments.tsx` | the stars and the comment mode below a page: `Comments` |
 | `src/components/bundle-choice.tsx` | `BundleChoice`, the form that picks a bundle for `/graph` and `/tags` |
-| `src/components/header-search.tsx` | `HeaderSearch`, the search of the header with the open bundle as its scope (client) |
+| `src/components/header-search.tsx` | `HeaderSearch`, the search of the header, the open bundle or folder chosen at first (client) |
 | `src/app/settings/page.tsx` | the settings of the instance as tiles, for the admin |
 | `src/components/language-switch.tsx`, `notices.tsx` | `LanguageSwitch`; `NotConfiguredNotice`, `EmptyNotice` |
 | `src/app/` | `layout`, `page` (start), `folders/[id]`, `bundles/[slug]` with `read/[...route]`, `graph`, `tags` with `[tag]`, `types` with `[type]`, `search`, `about`, `not-found`, `actions`, `media/[slug]/[...path]/route`, `folder-image/[id]/route`, `api/graph/route`, `api/search/route`, `api/comments/route`, `api/comments/[id]/route`, `globals.css`; `account-actions`, `sign-in`, `account`, `users`, `favorites`, `comments`, `api/auth/[...all]/route`, `mcp/route`; `settings/styles` with `customize`, `style.js/route`, `api/style/route`, `api/styles/route`, `api/styles/[id]/route`; `llms.txt/route`, `agents.md/route`, `openapi.json/route`; `status`; `sync/route`; `settings/sources` with `actions`; `settings/folders` with `[id]` and `actions` |
 | `public/illustrations/` | `folder.webp`, `bundle.webp` |
+| `scripts/manual-screenshots.mjs` | the screenshots of the handbooks in `manuals/` (`npm run screenshots`) |
 | `test/app.test.ts` | Vitest |
 | `e2e/library.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/ratings.spec.ts`, `e2e/styles.spec.ts`, `e2e/sources.spec.ts`, `e2e/folders.spec.ts`, `e2e/library/` | Playwright with axe, and the library they read |
 
@@ -231,7 +234,7 @@ State: 2026-12-06.
 | `packages/okf/test/okf-syntax.test.ts` | front matter, timestamps, actors |
 | `packages/okf-sources/test/source.test.ts` | the list of sources |
 | `packages/okf-sources/test/load.test.ts` | directory, zip and Git sources |
-| `apps/bundle-viewer/test/app.test.ts` | the bundle viewer: configuration, library file, folders, addresses, reading and rebuilding, the library file of `examples/` |
+| `apps/bundle-viewer/test/app.test.ts` | the bundle viewer: configuration, library file, folders, addresses, reading and rebuilding, the library file of `examples/`, the scope of a search |
 | `tests/examples.test.ts` | the bundles of `examples/`, without keys `x-` |
 | `tests/sources.test.ts` | from a list of sources to the index |
 | `tests/styles.test.ts` | the style sheet compiled with the Tailwind CLI, also with fonts and variants |
@@ -255,4 +258,4 @@ State: 2026-12-06.
 
 ## Frame
 
-`package.json` (workspaces, scripts), `package-lock.json`, `tsconfig.json`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.editorconfig`, `.nvmrc`, `.gitignore`, `.github/workflows/check.yml`, `.github/workflows/image.yml`, `.github/workflows/sync.yml`, `INSTALL.md`, `LICENSE`, `NOTICE`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `apps/README.md`, `knowledge/` (34 files), `manuals/` (two bundles: `henniokf-quickstart`, 12 files; `henniokf-manual`, 33 files).
+`package.json` (workspaces, scripts), `package-lock.json`, `tsconfig.json`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.editorconfig`, `.nvmrc`, `.gitignore`, `.github/workflows/check.yml`, `.github/workflows/image.yml`, `.github/workflows/sync.yml`, `INSTALL.md`, `LICENSE`, `NOTICE`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `apps/README.md`, `knowledge/` (34 files), `manuals/` (two bundles: `henniokf-quickstart`, 12 pages and `images/`; `henniokf-manual`, 33 pages and `images/`, the screenshots of `scripts/manual-screenshots.mjs`).

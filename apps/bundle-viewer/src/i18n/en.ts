@@ -86,13 +86,9 @@ export const en = {
     title: "Search",
     field: "Search all bundles",
     placeholder: "Search the bundles",
-    inBundle: "Search only this bundle",
-    placeholderBundle: "Search this bundle",
     submit: "Search",
     apply: "Apply filters",
     intro: "Every page of every bundle, with its title, description, tags and text.",
-    inFolder: "In the folder {name} and its subfolders.",
-    allFolders: "Search everywhere",
   },
   graphPage: {
     title: "Graph",

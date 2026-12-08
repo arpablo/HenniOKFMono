@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-index"
 description: The SQLite index of read bundles; its configuration, its tables, reading it, the full-text search with facets, the graph of a bundle or a page, the tags of the pages, and the views a reading page needs.
 tags: [package, index, sqlite, search, fts5, tags]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T16:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
 ---
 
 # What it is for
@@ -22,7 +22,7 @@ new file.
 | `schema` | the tables and the FTS5 table `search`; the schema version | `SCHEMA`, `SCHEMA_VERSION`, `SEARCH_SEPARATOR` |
 | `build` | building the index from bundle locations; slugs that stay unique across sources | `buildIndex()`, `assignSlugs()`, `BundleLocation`, `Counts` |
 | `read` | the open connection and every query: bundles, pages, outline, sequence, trail, edges, media, findings, the source of a page | `openIndex()`, `closeIndex()`, `listBundles()`, `getBundle()`, `listPages()`, `getPage()`, `pageByRoute()`, `pageByFile()`, `readPageSource()`, `conceptFields()`, `outlineTree()`, `sequence()`, `trail()`, `edgesFrom()`, `edgesTo()`, `getMedia()`, `listMedia()`, `listFindings()`, `staleFindings()`, `bundleRoot()` |
-| `search` | the full-text search with facets of type, status, tier and staleness, "Current only", markers, suggestions | `search()`, `suggestions()` (optionally of one bundle), `readFilter()`, `markersOf()`, `replacementOf()`, `ftsQuery()`, `Hit`, `SearchFilter`, `SearchResult`, `Markers` |
+| `search` | the full-text search with facets of type, status, tier and staleness, "Current only", markers, suggestions | `search()`, `suggestions()` (optionally of one bundle or several), `readFilter()`, `markersOf()`, `replacementOf()`, `ftsQuery()`, `Hit`, `SearchFilter`, `SearchResult`, `Markers` |
 | `graph` | the graph of a bundle and the local graph of a page, the request of a graph from an address | `bundleGraph()`, `localGraph()`, `readGraphRequest()`, `graphFor()`, `GraphOptions`, `GraphRequest`, and everything of `graph-model` |
 | `tags` | the tag cloud and the pages of a tag, from the tags in the front matter, over every bundle, one bundle or a set of bundles; null without an index | `tagCloud()`, `pagesWithTag()`, and everything of `tag-model` |
 | `type-pages` | the concepts of one type, over every bundle, one bundle or a set of bundles, by title and then bundle, in the shape of a tagged page; the type is compared as written; and the types of the concepts with their counts under the same filter, by name; null without an index | `conceptsOfType()`, `typeCounts()`, `TypeCount` |

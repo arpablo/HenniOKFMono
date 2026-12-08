@@ -3,7 +3,7 @@ type: Guide
 title: Finding and reading
 description: The start page, folders, the reading page, the table of contents, images and the language.
 tags: [manual, guests, reading]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
 ---
 
 # The start page
@@ -14,6 +14,10 @@ name and the extent, such as "1 folder · 2 bundles" or "17 pages". Open a
 folder to see its subfolders and bundles; a search field there searches
 only that folder. If the viewer holds exactly one bundle and no folder,
 the start page opens that bundle at once.
+
+![The start page](../images/start-page.png)
+
+![A folder with its bundles](../images/folder.png)
 
 # The header
 
@@ -42,6 +46,10 @@ On a phone the menu stands behind a button.
   end **Previous** and **Next** in the order of the contents.
 - **Images** open large with a click; Escape closes them.
 - **Linked from** lists the pages that link to this one.
+
+![A page with the contents, the label and the badge](../images/reading-page.png)
+
+![The same page on a phone, with the contents behind the bar](../images/phone-page.png)
 
 # The language
 

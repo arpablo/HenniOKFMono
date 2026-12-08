@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { format } from "@okfmono/okf-react/i18n";
 import { readFilter, search } from "@okfmono/okf-index/search";
 import {
-  BundleFilter,
   Paging,
   ResultCount,
   SearchFacets,
@@ -11,8 +8,9 @@ import {
 } from "@okfmono/okf-react/search-results";
 import { NotConfiguredNotice } from "../../components/notices";
 import { getTexts } from "../../i18n/server";
-import { folderAddress } from "../../lib/addresses";
+import { ScopePicker } from "@okfmono/okf-react/search-scope";
 import { loadLibrary } from "../../lib/load";
+import { readScope, scopeOptions } from "../../lib/search-scope";
 
 export const dynamic = "force-dynamic";
 
@@ -27,10 +25,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * The search over every bundle, or over the bundles of a folder and its
- * subfolders (`folder`): the field, the facets as fields of the same form,
- * the choice of a bundle, the hits and the paging. The state stands in the
- * address.
+ * The search over every bundle, or over the folders (each with its
+ * subfolders) and bundles chosen as `folder` and `bundle`, any number of
+ * each: the field, the choice of folders and bundles as chips, the facets
+ * as fields of the same form, the hits and the paging. The state stands in
+ * the address.
  */
 export default async function SearchPage({ searchParams }: Props) {
   const { locale, t } = await getTexts();
@@ -38,13 +37,16 @@ export default async function SearchPage({ searchParams }: Props) {
   if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
   const raw = await searchParams;
   const params = new URLSearchParams();
-  for (const [k, v] of Object.entries(raw)) if (typeof v === "string") params.set(k, v);
+  for (const [k, v] of Object.entries(raw)) {
+    for (const one of Array.isArray(v) ? v : v === undefined ? [] : [v]) params.append(k, one);
+  }
   const q = (params.get("q") ?? "").trim();
-  const folder = loaded.tree.get(params.get("folder") ?? "");
-  const filter = {
-    ...readFilter(params),
-    bundles: folder ? loaded.tree.deepBundles(folder.id) : null,
-  };
+  const scope = readScope(
+    params,
+    loaded.tree,
+    new Set(loaded.library.bundles.map((b) => b.slug)),
+  );
+  const filter = { ...readFilter(params), bundle: null, bundles: scope.slugs };
   const page = Math.max(1, Number.parseInt(params.get("page") ?? "1", 10) || 1);
   const result = q ? search(q, filter, PER_PAGE, (page - 1) * PER_PAGE) : null;
   const pages = result ? Math.max(1, Math.ceil(result.total / PER_PAGE)) : 1;
@@ -56,37 +58,14 @@ export default async function SearchPage({ searchParams }: Props) {
     }
     return `/search?${next}`;
   };
+  const counts = result
+    ? Object.fromEntries(result.bundles.map((b) => [b.value, b.count]))
+    : undefined;
   return (
     <section className="mx-auto max-w-3xl px-4 py-10">
       <h1 className="text-3xl font-medium">{t.searchPage.title}</h1>
-      <p className="mt-2 text-okf-muted">
-        {folder ? (
-          <>
-            {format(t.searchPage.inFolder, { name: folder.name })}{" "}
-            <Link
-              href={href({ folder: null, bundle: null, page: null })}
-              className="text-okf-accent underline"
-            >
-              {t.searchPage.allFolders}
-            </Link>
-          </>
-        ) : (
-          t.searchPage.intro
-        )}
-      </p>
-      {folder && (
-        <p className="mt-1 text-sm">
-          <Link href={folderAddress(folder.id)} className="text-okf-accent hover:underline">
-            {loaded.tree
-              .path(folder.id)
-              .map((f) => f.name)
-              .join(" › ")}
-          </Link>
-        </p>
-      )}
+      <p className="mt-2 text-okf-muted">{t.searchPage.intro}</p>
       <form action="/search" method="get" role="search" className="mt-6">
-        {folder && <input type="hidden" name="folder" value={folder.id} />}
-        {filter.bundle && <input type="hidden" name="bundle" value={filter.bundle} />}
         <div className="flex gap-2">
           <label htmlFor="q" className="sr-only">
             {t.searchPage.field}
@@ -105,16 +84,22 @@ export default async function SearchPage({ searchParams }: Props) {
             {t.searchPage.submit}
           </button>
         </div>
+        <div className="mt-4">
+          <ScopePicker
+            // A new address starts from its own choice.
+            key={`${scope.folders.join(",")}/${scope.bundles.join(",")}`}
+            options={scopeOptions(loaded.library)}
+            value={{ folders: scope.folders, bundles: scope.bundles }}
+            counts={counts}
+            inputs
+            locale={locale}
+            t={t}
+          />
+        </div>
         <SearchFacets result={result} filter={filter} t={t} />
       </form>
       {result && (
         <>
-          <BundleFilter
-            result={result}
-            active={filter.bundle ?? null}
-            href={(bundle) => href({ bundle, page: null })}
-            t={t}
-          />
           <ResultCount
             q={q}
             total={result.total}

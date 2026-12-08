@@ -3,7 +3,7 @@ type: Guide
 title: Can I trust this page?
 description: The badges of trust and the marks of a page's life - draft, deprecated, due for review - in plain words.
 tags: [quickstart, trust, lifecycle, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
 ---
 
 # Two questions about every page
@@ -21,6 +21,8 @@ into badges below the title.
 | **Human-reviewed** | a person checked the page after its last change |
 | **Machine-confirmed** | a program or an automatic check confirmed it, but no person |
 | **Unverified** | nobody checked it since it last changed |
+
+![The title of a page with its type, keywords, date and badge](images/badges.png)
 
 Click the badge, and the viewer shows who wrote the page and who checked
 it, and when.
@@ -44,6 +46,8 @@ Not every bundle uses these labels. Then no badge appears at all.
 | **Draft** | not finished; read it, but do not rely on it |
 | **Deprecated** | outdated, kept only so that old links still work; a banner leads to the replacement if there is one |
 | **Due for review** | the date by which someone should look at the page again has passed; it does not mean the page is wrong |
+
+![A deprecated page with the banner that leads to its replacement](images/deprecated-page.png)
 
 > [!TIP]
 > In the search, the switch "Current only" leaves deprecated

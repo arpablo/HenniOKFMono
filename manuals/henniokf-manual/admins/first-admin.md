@@ -3,7 +3,7 @@ type: Guide
 title: The first admin
 description: Creating the first account with the setup token, and removing the token afterwards.
 tags: [manual, admins, setup, accounts]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
 ---
 
 # Creating it
@@ -11,6 +11,8 @@ generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
 As long as there is no account, the page to sign in shows **Create the
 first admin**. It needs the setup token, `OKF_SETUP_TOKEN` of the
 installation; without it the page says that the token is not set.
+
+![The form for the first admin](../images/first-admin.png)
 
 1. Open `/sign-in`.
 2. Enter the **setup token**, your **name**, a **username** (3 to 30
@@ -37,3 +39,5 @@ the Docker Manager). `/status` shows whether it is still set.
 - Create accounts: [Accounts and API keys](accounts-and-keys.md).
 - Add bundles: [Sources](sources.md).
 - Optionally add a passkey under **Account**.
+
+![The settings as tiles](../images/settings.png)

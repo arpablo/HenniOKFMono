@@ -2297,20 +2297,123 @@
     text-transform: uppercase;
     color: var(--color-okf-muted);
   }
-  .okf-search-field__scope {
+  .okf-search-field__form .okf-scope {
+    margin-top: 1rem;
+  }
+
+  /* --- Where a search looks: chips and the list of folders and bundles ------ */
+
+  .okf-scope {
     display: flex;
-    width: fit-content;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
-    margin-top: 1rem;
     font-size: 0.875rem;
     color: var(--color-okf-ink);
+  }
+  .okf-scope__label {
+    margin-right: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-okf-muted);
+  }
+  .okf-scope__all {
+    color: var(--color-okf-muted);
+  }
+  .okf-scope__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 1px solid var(--color-okf-accent);
+    border-radius: 999px;
+    background: var(--color-okf-accent-soft);
+    padding: 0.15rem 0.35rem 0.15rem 0.75rem;
+    color: var(--color-okf-accent);
+  }
+  .okf-scope__mark {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-okf-accent-hover);
+  }
+  .okf-scope__remove {
+    display: inline-flex;
+    border-radius: 999px;
+    padding: 0.15rem;
+    color: inherit;
+  }
+  .okf-scope__remove svg {
+    width: 0.85rem;
+    height: 0.85rem;
+  }
+  .okf-scope__remove:hover {
+    background: color-mix(in oklab, var(--color-okf-accent) 15%, transparent);
+  }
+  .okf-scope__choose {
+    border: 1px dashed var(--color-okf-faint);
+    border-radius: 999px;
+    padding: 0.15rem 0.75rem;
+    color: var(--color-okf-accent);
+  }
+  .okf-scope__choose:hover,
+  .okf-scope__choose[aria-expanded="true"] {
+    border-color: var(--color-okf-accent);
+  }
+  .okf-scope__panel {
+    display: grid;
+    flex-basis: 100%;
+    gap: 1rem;
+    max-height: 22rem;
+    overflow-y: auto;
+    border: 1px solid var(--color-okf-line);
+    border-radius: var(--radius-okf);
+    background: var(--color-okf-canvas);
+    padding: 1rem;
+  }
+  .okf-scope__group legend {
+    margin-bottom: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-okf-muted);
+  }
+  .okf-scope__option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block: 0.2rem;
     cursor: pointer;
   }
-  .okf-search-field__scope input {
+  .okf-scope__option input {
     width: 1rem;
     height: 1rem;
     accent-color: var(--color-okf-accent);
+  }
+  .okf-scope__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+  }
+  .okf-scope__reset {
+    color: var(--color-okf-accent);
+  }
+  .okf-scope__reset:disabled {
+    color: var(--color-okf-faint);
+    cursor: default;
+  }
+  .okf-scope__done {
+    border-radius: var(--radius-okf);
+    background: var(--color-okf-accent);
+    padding: 0.25rem 0.9rem;
+    font-weight: 500;
+    color: var(--color-okf-canvas);
+  }
+  .okf-scope__done:hover {
+    background: var(--color-okf-accent-hover);
   }
   .okf-search-field__hint {
     margin-top: 0.75rem;

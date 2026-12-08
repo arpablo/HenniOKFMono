@@ -3,13 +3,15 @@ type: Guide
 title: Your first ten minutes
 description: Becoming the first admin with the setup token, creating accounts for others, and what each role may do.
 tags: [quickstart, admin, accounts, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
 ---
 
 # Minute 1 to 3: become the admin
 
 A fresh viewer has no accounts at all. The first account you create
 becomes the **admin**, the person who runs the viewer.
+
+![The form for the first admin](images/first-admin.png)
 
 1. Click **Sign in** at the top right.
 2. The page says **Create the first admin**. Enter:
@@ -37,6 +39,8 @@ own computer, since nobody else reaches it.
 # Minute 5 to 8: create accounts for others
 
 Nobody can sign up alone. You create every account.
+
+![The user management with three accounts](images/users.png)
 
 1. Click the **gear** in the header for the settings, then **Users**.
 2. Under **New account**, enter a name, a username, an initial password
@@ -66,6 +70,10 @@ Reading needs no account at all: anybody with the link is a **guest**.
 - **Layout** changes the look of the whole viewer for everyone: three
   ready-made styles, or your own colours and name.
 - **Status** shows whether everything is fine.
+
+![The settings of the admin as tiles](images/settings.png)
+
+![The three ready-made styles](images/layout.png)
 
 # Next
 

@@ -3,7 +3,7 @@ type: Concept
 title: What the viewer does
 description: The functions of the viewer at a glance, what it never does, and where its data lies.
 tags: [manual, overview]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
 ---
 
 # In one sentence
@@ -11,6 +11,8 @@ generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
 The OKF Bundle Viewer reads bundles in the Open Knowledge Format from
 their sources and shows them as a website, with search, trust display,
 folders, graphs, comments, ratings and an MCP server for language models.
+
+![The start page with the folders of the library](../images/start-page.png)
 
 # The functions
 
@@ -25,6 +27,8 @@ folders, graphs, comments, ratings and an MCP server for language models.
 | ratings with one to five stars, favorites | users, admins | [Ratings and favorites](../users/ratings-and-favorites.md) |
 | accounts, sources, folders, layout, status | admins | [Admins](../admins/index.md) |
 | an MCP server for language models | agents | [LLMs](../llms/index.md) |
+
+![A page of a bundle](../images/reading-page.png)
 
 # What it never does
 

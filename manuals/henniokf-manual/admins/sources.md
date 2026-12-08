@@ -3,7 +3,7 @@ type: Guide
 title: Sources
 description: Where bundles come from - Git repositories, directories and zip files, and tokens for private repositories.
 tags: [manual, admins, sources, git]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
 ---
 
 # Kinds of sources
@@ -13,6 +13,8 @@ generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
 | Git repository | in the browser, under **Sources** | the usual case on a server; GitHub, Gitea or any host over HTTPS |
 | directory | in `library.json` of the data directory | a path on the server, set by whoever runs it |
 | zip file | in `library.json` of the data directory | the same |
+
+![The sources and the form for a new Git source](../images/sources.png)
 
 Each holds **one bundle** or a **collection**, a folder of several
 bundles.

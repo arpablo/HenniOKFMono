@@ -291,6 +291,18 @@ export const okfEn = {
     previous: "Previous",
     next: "Next",
     pageOf: "Page {page} of {pages}",
+    scope: {
+      label: "Search in",
+      all: "All bundles",
+      choose: "Choose",
+      folders: "Folders, with their subfolders",
+      bundles: "Bundles",
+      folder: "Folder",
+      bundle: "Bundle",
+      remove: "Remove {name}",
+      reset: "All bundles",
+      done: "Done",
+    },
   },
   graph: {
     count: "{pages} pages, {links} links",

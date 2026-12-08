@@ -289,6 +289,18 @@ export const okfDe: OkfLabels = {
     previous: "Zurück",
     next: "Weiter",
     pageOf: "Seite {page} von {pages}",
+    scope: {
+      label: "Suchen in",
+      all: "Alle Bundles",
+      choose: "Auswählen",
+      folders: "Ordner, mit ihren Unterordnern",
+      bundles: "Bundles",
+      folder: "Ordner",
+      bundle: "Bundle",
+      remove: "{name} entfernen",
+      reset: "Alle Bundles",
+      done: "Fertig",
+    },
   },
   graph: {
     count: "{pages} Seiten, {links} Verweise",

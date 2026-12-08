@@ -3,7 +3,7 @@ type: Guide
 title: OKF in plain words
 description: The Open Knowledge Format without jargon - bundles, pages, the label at the top of a page, folders and links.
 tags: [quickstart, okf, beginners, format]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
 ---
 
 # A bundle is a folder
@@ -38,6 +38,8 @@ point.
 
 Most pages start with a small block between two lines of three dashes.
 This block is the page's label, called **front matter**:
+
+![A page in the viewer: the contents on the left, the label below the title](images/reading-page.png)
 
 ```yaml
 ---

@@ -1,16 +1,18 @@
 import { MAX_LENGTH, readFilter, search, suggestions } from "@okfmono/okf-index/search";
 import { loadLibrary } from "../../../lib/load";
+import { readScope } from "../../../lib/search-scope";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /**
- * GET /api/search?q=: the full-text search over every bundle as JSON, with
- * `bundle` (a slug) or `folder` (the identifier of a folder, with its
- * subfolders) and the facets `type`, `status`, `tier`, `stale` and
- * `current=1`; with `suggest=1` at most eight titles for the search field
- * instead, with `bundle` only of that bundle. A query over 200 characters answers 400, an unknown folder 404,
- * no library or no index 503. Open to everyone; the messages stay English.
+ * GET /api/search?q=: the full-text search over every bundle as JSON, or
+ * over the bundles named by `bundle` (slugs) and `folder` (identifiers of
+ * folders, each with its subfolders), any number of each, and the facets
+ * `type`, `status`, `tier`, `stale` and `current=1`; with `suggest=1` at most
+ * eight titles for the search field instead, of the same bundles. A query
+ * over 200 characters answers 400, an unknown folder 404, no library or no
+ * index 503. Open to everyone; the messages stay English.
  */
 export async function GET(request: Request): Promise<Response> {
   const params = new URL(request.url).searchParams;
@@ -23,19 +25,24 @@ export async function GET(request: Request): Promise<Response> {
   }
   const loaded = await loadLibrary();
   if (loaded.state !== "ready") return missing();
-  if (params.get("suggest") === "1") {
-    const list = suggestions(q, undefined, params.get("bundle") || null);
-    return list === null ? missing() : Response.json({ suggestions: list }, NO_STORE);
-  }
-  const folderId = params.get("folder");
-  const folder = folderId ? loaded.tree.get(folderId) : null;
-  if (folderId && !folder) {
+  const scope = readScope(
+    params,
+    loaded.tree,
+    new Set(loaded.library.bundles.map((b) => b.slug)),
+  );
+  if (scope.unknown.folders.length) {
     return Response.json({ error: "Unknown folder." }, { status: 404 });
   }
-  const result = search(q, {
-    ...readFilter(params),
-    bundles: folder ? loaded.tree.deepBundles(folder.id) : null,
-  });
+  // A bundle not in the index stays in the choice and finds nothing.
+  const slugs =
+    scope.unknown.bundles.length || scope.slugs
+      ? new Set([...(scope.slugs ?? []), ...scope.unknown.bundles])
+      : null;
+  if (params.get("suggest") === "1") {
+    const list = suggestions(q, undefined, slugs ? [...slugs] : null);
+    return list === null ? missing() : Response.json({ suggestions: list }, NO_STORE);
+  }
+  const result = search(q, { ...readFilter(params), bundle: null, bundles: slugs });
   return result === null ? missing() : Response.json(result, NO_STORE);
 }
 

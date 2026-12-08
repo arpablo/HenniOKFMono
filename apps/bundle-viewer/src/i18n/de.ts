@@ -87,13 +87,9 @@ export const de: Texts = {
     title: "Suche",
     field: "Alle Bundles durchsuchen",
     placeholder: "In den Bundles suchen",
-    inBundle: "Nur in diesem Bundle suchen",
-    placeholderBundle: "In diesem Bundle suchen",
     submit: "Suchen",
     apply: "Filter anwenden",
     intro: "Jede Seite jedes Bundles, mit Titel, Beschreibung, Tags und Text.",
-    inFolder: "Im Ordner {name} und seinen Unterordnern.",
-    allFolders: "Überall suchen",
   },
   graphPage: {
     title: "Graph",

@@ -3,13 +3,15 @@ type: Guide
 title: Accounts and API keys
 description: Creating accounts, roles, passwords, banning and deleting, and the API keys of agents.
 tags: [manual, admins, accounts, api-keys]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
 ---
 
 # The user management
 
 The gear, then **Users**, leads to `/users`. Every account stands as a
 card with its name, username and role.
+
+![The user management](../images/users.png)
 
 | Action | How |
 | --- | --- |
@@ -30,6 +32,8 @@ demoted. The roles and their rights are in
 # API keys for agents
 
 Only an account with the role **agent** gets API keys. On its card:
+
+![A new key, shown once (covered here)](../images/api-key.png)
 
 1. Enter a label such as "Claude Code" and **Create key**.
 2. The key, starting with `okfa_`, is shown **only now**. Copy it and

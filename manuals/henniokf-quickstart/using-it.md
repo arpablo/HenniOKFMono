@@ -3,13 +3,15 @@ type: Guide
 title: Using it every day
 description: Finding and reading pages, searching, switching the language, commenting, rating and finding your favorites.
 tags: [quickstart, reading, search, comments, ratings, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
 ---
 
 # Find a bundle
 
 The **start page** shows folders and bundles as tiles with a picture.
 Click a folder to open it, click a bundle to start reading.
+
+![The start page](images/start-page.png)
 
 # Read
 
@@ -21,15 +23,27 @@ Click a folder to open it, click a bundle to start reading.
 - Below the title stand the **badges** of
   [Can I trust this page?](trust-marks.md).
 
+![A page with its table of contents](images/reading-page.png)
+
+![The same page on a phone](images/phone-page.png)
+
 # Search
 
 Click the **magnifier** at the top. While you type, the viewer suggests
-page titles; Enter opens the full search. On a page of a bundle, the
-search looks only in that bundle at first; untick the box to search
-everywhere.
+page titles; Enter opens the full search.
 
-On the results page, filters on the side narrow the hits by bundle, type,
-status and trust. The switch **Current only** hides outdated pages.
+![The search field with suggestions](images/search-field.png)
+
+Below the field stands **Search in**: where the viewer looks. On a page
+of a bundle that bundle is chosen at first. Click the little cross to
+search everywhere, or **Choose** to tick the folders and bundles you
+want, as many as you like.
+
+![Choosing folders and bundles](images/search-scope.png)
+
+On the results page, **Search in** works the same way, and the filters
+below it narrow the hits by type, status and trust. The switch **Current
+only** hides outdated pages.
 
 > [!TIP]
 > Put words in quotes to find them as a phrase:
@@ -45,6 +59,8 @@ status and trust. The switch **Current only** hides outdated pages.
 | the **i** | "About this viewer": the bundles and anything that is off |
 | **EN \| DE** | switches between English and German |
 
+![The graph of a bundle](images/graph.png)
+
 # Comment (signed in)
 
 1. Click the **speech bubble** in the header. The comment mode is on; a
@@ -52,6 +68,10 @@ status and trust. The switch **Current only** hides outdated pages.
 2. Click a paragraph, a list item, a table, a heading or a picture. A
    window opens with the comments of that place.
 3. Write under **New comment** and click **Save comment**.
+
+![The comment mode: the chosen paragraph is marked, the bar at the bottom says what to do](images/comment-mode.png)
+
+![The window with the comments of a place](images/comment-dialog.png)
 
 To comment on the page as a whole, click **Comments on this page** in
 the bar. **End** switches the mode off. Places with open comments show a
@@ -74,11 +94,15 @@ At the end of every page stand five **stars**. Click one to rate. Everybody
 sees the average. **Favorites** in the header lists the pages you rated,
 from four stars up; a slider changes the limit.
 
+![The stars at the end of a page](images/rating.png)
+
 # Your account
 
 Click your name at the top right: change your **password**, add a
 **passkey** (sign in with a fingerprint, face or device PIN instead of a
 password), or **Sign out**.
+
+![The page of your account](images/account.png)
 
 # Next
 

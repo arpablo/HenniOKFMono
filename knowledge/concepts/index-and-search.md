@@ -3,7 +3,7 @@ type: Concept
 title: The index and the search
 description: The tables of the SQLite index, how it is built and swapped, the full-text search with its weights and facets, and "Current only".
 tags: [index, sqlite, search, fts5, facets]
-generated: { by: claude-code/2.1.337, at: "2026-12-06T06:40:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
 ---
 
 # The index
@@ -50,5 +50,11 @@ staleness are computed at query time with `now`. **"Current only"** drops
 deprecated pages and those with an unknown status, and puts the
 replacement of a deprecated hit in its place (`replacementFor`).
 
-`suggestions()` answers from titles only, at most eight. `readFilter()`
-reads the facets of an address; an unknown value counts as not set.
+A set of bundles (`SearchFilter.bundles`, such as the folders and bundles
+a search is limited to) limits the hits, not the counts per bundle
+(`SearchResult.bundles`): they show where the query finds pages in every
+bundle, so that a choice can be made before it is made.
+
+`suggestions()` answers from titles only, at most eight, optionally of one
+bundle or several. `readFilter()` reads the facets of an address; an
+unknown value counts as not set.

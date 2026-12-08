@@ -3,7 +3,7 @@ type: Concept
 title: Trust and lifecycle
 description: What the badges and banners on a page mean and where they come from.
 tags: [manual, guests, trust, lifecycle]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
 ---
 
 # Trust
@@ -11,6 +11,8 @@ generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
 A page can say who made it (`generated`) and who checked it
 (`verified`). From that the viewer computes a **trust tier** and shows
 it as a badge below the title:
+
+![The badge below the title](../images/badges.png)
 
 | Badge | Meaning |
 | --- | --- |
@@ -32,6 +34,8 @@ badges at all.
 | Draft | `status: draft`; not final |
 | Deprecated | `status: deprecated`; a banner says the page is kept for links and history, and leads to the replacement (`superseded_by`) if there is one |
 | Due for review | the date `stale_after` has passed; it never means "wrong" |
+
+![A deprecated page with its banner](../images/deprecated-page.png)
 
 > [!IMPORTANT]
 > These marks are advice to the reader. The viewer never

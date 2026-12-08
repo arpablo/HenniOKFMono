@@ -3,7 +3,7 @@ type: Guide
 title: Folders
 description: Sorting bundles into folders with cover images.
 tags: [manual, admins, folders]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
 ---
 
 # What folders do
@@ -15,6 +15,8 @@ top level and the bundles in no folder.
 # Keeping folders
 
 The gear, then **Folders**, shows every folder as a tree with its extent.
+
+![The folders and the form for a new one](../images/folders.png)
 
 - **Create** a folder from a name and a place: the top level or below
   another folder. At most three levels and 200 folders; names are unique

@@ -1,0 +1,269 @@
+/**
+ * Takes the screenshots of the handbooks in `manuals/`: starts the bundle
+ * viewer on the library of the examples with a fresh data directory, creates
+ * the first admin, a user and an agent, leaves a comment and a rating, and
+ * photographs the pages, in English, at a width of 1280 pixels. Each picture
+ * goes into `images/` of every handbook that names it.
+ *
+ *   npm run screenshots --workspace=apps/bundle-viewer
+ *
+ * Needs Playwright with its Chromium (`PLAYWRIGHT_BROWSERS_PATH` in a cloud
+ * container) and a free port 3393. The data directory is removed afterwards.
+ */
+
+/* global console, document, fetch, NodeFilter, process, setTimeout */
+
+import { spawn } from "node:child_process";
+import crypto from "node:crypto";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
+
+const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const ROOT = path.resolve(APP, "../..");
+const PORT = 3393;
+const BASE = `http://localhost:${PORT}`;
+const QUICK = path.join(ROOT, "manuals/henniokf-quickstart/images");
+const MANUAL = path.join(ROOT, "manuals/henniokf-manual/images");
+const TOKEN = crypto.randomBytes(24).toString("hex");
+const PASSWORD = crypto.randomBytes(12).toString("hex");
+const DATA = fs.mkdtempSync(path.join(os.tmpdir(), "okf-screenshots-"));
+
+const READ = "/bundles/fina-s1/read";
+
+/** Starts the viewer and waits until it answers. */
+async function start() {
+  const server = spawn("npx", ["next", "dev", "-p", String(PORT)], {
+    cwd: APP,
+    env: {
+      ...process.env,
+      OKF_DATA: DATA,
+      OKF_LIBRARY: path.join(ROOT, "examples/library.json"),
+      OKF_SETUP_TOKEN: TOKEN,
+      OKF_URL: BASE,
+    },
+    stdio: "ignore",
+    detached: true,
+  });
+  for (let i = 0; i < 240; i++) {
+    try {
+      const answer = await fetch(`${BASE}/`);
+      if (answer.ok) return server;
+    } catch {
+      // not yet
+    }
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+  throw new Error("The viewer did not start.");
+}
+
+/** Saves a picture into the folders of the handbooks that name it. */
+function save(name, buffer, ...folders) {
+  for (const folder of folders) {
+    fs.mkdirSync(folder, { recursive: true });
+    fs.writeFileSync(path.join(folder, `${name}.png`), buffer);
+  }
+  console.log(`${name}.png`);
+}
+
+/** A page, quiet: fonts loaded, no motion, the dev indicator hidden. */
+async function open(page, address) {
+  await page.goto(`${BASE}${address}`);
+  await page.waitForLoadState("networkidle");
+  await page.addStyleTag({
+    content: "nextjs-portal { display: none !important; } * { caret-color: transparent; }",
+  });
+  await page.evaluate(() => document.fonts.ready);
+  // No path of this computer goes into a picture: placeholders instead.
+  await page.evaluate(
+    ([root, data]) => {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        n.textContent = n.textContent.split(data).join("/data").split(root).join("/srv/okf");
+      }
+    },
+    [ROOT, DATA],
+  );
+}
+
+const shot = async (page, name, folders, options = {}) =>
+  save(name, await page.screenshot({ animations: "disabled", ...options }), ...folders);
+
+const element = async (locator, name, folders) =>
+  save(name, await locator.screenshot({ animations: "disabled" }), ...folders);
+
+async function signIn(page, username) {
+  await open(page, "/sign-in");
+  const form = page.getByRole("form", { name: "Sign in" });
+  await form.getByLabel("Username").fill(username);
+  await form.getByLabel("Password").fill(PASSWORD);
+  await form.getByRole("button", { name: "Sign in", exact: true }).click();
+  await page.waitForURL(`${BASE}/`);
+}
+
+async function main() {
+  const server = await start();
+  const browser = await chromium.launch();
+  try {
+    const context = await browser.newContext({
+      viewport: { width: 1280, height: 800 },
+      deviceScaleFactor: 1,
+      reducedMotion: "reduce",
+      locale: "en-US",
+    });
+    const page = await context.newPage();
+    const both = [QUICK, MANUAL];
+
+    // Reading, as a guest.
+    await open(page, "/");
+    await shot(page, "start-page", both);
+    await open(page, "/folders/knowledge");
+    await shot(page, "folder", both);
+    await open(page, `${READ}/cleaning-and-care/descaling`);
+    await shot(page, "reading-page", both);
+    const title = await page.locator("h1").first().boundingBox();
+    await shot(page, "badges", both, {
+      clip: { x: title.x - 24, y: title.y - 64, width: 800, height: 300 },
+    });
+    await open(page, "/bundles/okf-acme-retail/read/metrics/gross-margin-legacy");
+    await shot(page, "deprecated-page", both);
+
+    // Searching.
+    await open(page, `${READ}/cleaning-and-care/descaling`);
+    await page.getByRole("button", { name: "Search", exact: true }).click();
+    await page.getByRole("combobox", { name: "Search all bundles" }).fill("water");
+    await page.getByRole("listbox", { name: "Suggestions" }).waitFor();
+    await shot(page, "search-field", both);
+    await page.keyboard.press("Escape");
+    await open(page, "/search?q=margin");
+    await shot(page, "search-results", [MANUAL]);
+    const scope = page.getByRole("group", { name: "Search in" });
+    await scope.getByRole("button", { name: "Choose" }).click();
+    await element(page.locator("form[role=search]"), "search-scope", both);
+    await scope.getByRole("checkbox", { name: /Knowledge/ }).check();
+    await scope.getByRole("button", { name: "Done" }).click();
+    await page.waitForURL(/folder=knowledge/);
+    await open(page, "/search?q=install&folder=knowledge");
+    await shot(page, "search-in-folder", [MANUAL]);
+
+    // Looking around.
+    await open(page, "/graph?bundle=fina-s1");
+    await page.waitForTimeout(2500);
+    await shot(page, "graph", both);
+    await open(page, "/tags");
+    await shot(page, "tags", [MANUAL]);
+    await open(page, "/types");
+    await shot(page, "types", [MANUAL]);
+    await open(page, "/about");
+    await shot(page, "about", [MANUAL]);
+
+    // The phone.
+    const phone = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      deviceScaleFactor: 2,
+      isMobile: true,
+      hasTouch: true,
+      reducedMotion: "reduce",
+    });
+    const small = await phone.newPage();
+    await open(small, `${READ}/cleaning-and-care/descaling`);
+    await shot(small, "phone-page", both);
+    await phone.close();
+
+    // The first admin.
+    await open(page, "/sign-in");
+    const first = page.getByRole("form", { name: "Create the first admin" });
+    await first.getByLabel("Name", { exact: true }).fill("Anna Berg");
+    await first.getByLabel("Username").fill("anna.berg");
+    await shot(page, "first-admin", both);
+    await first.getByLabel("Setup token").fill(TOKEN);
+    await first.getByLabel("Password").fill(PASSWORD);
+    await first.getByRole("button", { name: "Create" }).click();
+    await page.locator("main").getByRole("status").waitFor();
+    await signIn(page, "anna.berg");
+
+    // The settings of the admin.
+    await open(page, "/settings");
+    await shot(page, "settings", both);
+    await open(page, "/users");
+    for (const [name, username, role] of [
+      ["Ben Lehmann", "ben", "user"],
+      ["Research Assistant", "assistant", "agent"],
+    ]) {
+      const create = page.getByRole("form", { name: "New account" });
+      await create.getByLabel("Name", { exact: true }).fill(name);
+      await create.getByLabel("Username").fill(username);
+      await create.getByLabel("Initial password").fill(PASSWORD);
+      await create.getByLabel("Role").selectOption(role);
+      await create.getByRole("button", { name: "Create" }).click();
+      await create.getByRole("status").waitFor();
+    }
+    await open(page, "/users");
+    await shot(page, "users", both, { fullPage: true });
+    const agent = page.locator('[data-user="assistant"]');
+    await agent.getByLabel("Label, such as “Claude Code”").fill("Claude Code");
+    await agent.getByRole("button", { name: /^Create key/ }).click();
+    await agent.locator("code.okf-token").waitFor();
+    // The key is a secret: its text is covered before the picture.
+    await agent
+      .locator("code.okf-token")
+      .evaluate((n) => (n.textContent = "okfa_••••••••••••••••••••••••••••••••"));
+    await element(agent, "api-key", [MANUAL]);
+    await open(page, "/settings/sources");
+    await shot(page, "sources", [MANUAL], { fullPage: true });
+    await open(page, "/settings/folders");
+    await shot(page, "folders", [MANUAL], { fullPage: true });
+    await open(page, "/settings/styles");
+    await shot(page, "layout", both);
+    await open(page, "/status");
+    await shot(page, "status", [MANUAL]);
+
+    // Commenting and rating, as a user.
+    const reader = await browser.newContext({
+      viewport: { width: 1280, height: 800 },
+      deviceScaleFactor: 1,
+      reducedMotion: "reduce",
+      locale: "en-US",
+    });
+    const user = await reader.newPage();
+    await signIn(user, "ben");
+    await open(user, `${READ}/cleaning-and-care/descaling`);
+    await user.getByRole("button", { name: "Comment mode" }).click();
+    await user.locator("[data-comment-body] p").first().click();
+    const dialog = user.getByRole("dialog", { name: "Comments" });
+    await dialog
+      .getByLabel("New comment")
+      .fill("How often do we descale with very soft water?");
+    await dialog.getByRole("button", { name: "Save comment" }).click();
+    await dialog.getByRole("status").waitFor();
+    await shot(user, "comment-dialog", both);
+    await dialog.getByRole("button", { name: "Close" }).first().click();
+    await shot(user, "comment-mode", both);
+    await user.getByRole("button", { name: "End" }).click();
+    const rating = user.getByRole("region", { name: "Rate this page" });
+    await rating.getByRole("radio", { name: "5 stars" }).click();
+    await rating.scrollIntoViewIfNeeded();
+    await element(rating, "rating", both);
+    await open(user, "/favorites");
+    await shot(user, "favorites", [MANUAL]);
+    await open(user, "/account");
+    await shot(user, "account", both, { fullPage: true });
+    await reader.close();
+
+    // The admin sees every comment.
+    await open(page, "/comments");
+    await shot(page, "comments", [MANUAL]);
+  } finally {
+    await browser.close();
+    try {
+      process.kill(-server.pid);
+    } catch {
+      // already gone
+    }
+    fs.rmSync(DATA, { recursive: true, force: true });
+  }
+}
+
+await main();

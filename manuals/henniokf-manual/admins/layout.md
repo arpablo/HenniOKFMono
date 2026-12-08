@@ -3,13 +3,15 @@ type: Guide
 title: Layout
 description: Choosing the style variant for everyone, and making one of your own.
 tags: [manual, admins, layout, styles]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
 ---
 
 # Choosing a variant
 
 The gear, then **Layout**: the variant chosen here applies to every
 page, for everyone.
+
+![The three style variants](../images/layout.png)
 
 | Variant | Look |
 | --- | --- |

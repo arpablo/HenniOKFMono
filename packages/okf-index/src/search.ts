@@ -190,7 +190,7 @@ export type SearchResult = {
   hits: Hit[];
   /** Every hit after all filters, before paging. */
   total: number;
-  /** Per bundle the number of pages the query finds there, before the bundle filter. */
+  /** Per bundle the number of pages the query finds there, before the filters of bundles. */
   bundles: FacetCount[];
   /** The values of the facets among the hits after bundle, folder and "Current only". */
   facets: {
@@ -268,8 +268,6 @@ export function search(
   } catch {
     return EMPTY;
   }
-  if (filter.bundles) rows = rows.filter((r) => filter.bundles!.has(r.bundle as string));
-
   let list: Candidate[] = rows.map((r) => {
     const page = pageRow(r)!;
     const usesTrust = r.uses_trust === 1;
@@ -298,6 +296,8 @@ export function search(
   const bundles = [...perBundle.values()].sort(
     (a, b) => b.count - a.count || a.title.localeCompare(b.title),
   );
+
+  if (filter.bundles) list = list.filter((c) => filter.bundles!.has(c.page.bundle));
 
   const chosen = filter.bundle ?? null;
   if (chosen && !isSlug(chosen)) return { ...EMPTY, bundles };
@@ -401,12 +401,16 @@ function startOfText(page: Pick<PageRow, "bundle" | "pageId">): Segment[] {
 
 export type Suggestion = { title: string; href: string; context: string };
 
-/** Suggestions while typing: titles that begin with the terms; with `bundle` only of that bundle. */
+/**
+ * Suggestions while typing: titles that begin with the terms; with `bundle`
+ * (a slug, or several) only of those bundles.
+ */
 export function suggestions(
   q: string,
   limit = SUGGESTIONS,
-  bundle: string | null = null,
+  bundle: string | readonly string[] | null = null,
 ): Suggestion[] | null {
+  const only = bundle === null ? null : typeof bundle === "string" ? [bundle] : [...bundle];
   const db = openIndex();
   if (!db) return null;
   const query = ftsQuery(q, "title");
@@ -418,11 +422,11 @@ export function suggestions(
          FROM search s
          JOIN page p ON p.bundle = s.bundle AND p.page_id = s.page_id
          JOIN bundle b ON b.slug = s.bundle
-         WHERE search MATCH ?${bundle === null ? "" : " AND s.bundle = ?"}
+         WHERE search MATCH ?${only === null ? "" : ` AND s.bundle IN (${only.map(() => "?").join(", ") || "NULL"})`}
          ORDER BY bm25(search, ${WEIGHTS}), b.title COLLATE NOCASE, s.title COLLATE NOCASE
          LIMIT ?`,
       )
-      .all(...(bundle === null ? [query, limit] : [query, bundle, limit])) as Array<{
+      .all(query, ...(only ?? []), limit) as Array<{
       bundle: string;
       route: string;
       title: string;

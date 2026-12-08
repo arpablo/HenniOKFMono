@@ -9,6 +9,7 @@
     "dev": "next dev -p 3382",
     "build": "next build",
     "start": "next start -p 3382",
+    "screenshots": "node scripts/manual-screenshots.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {

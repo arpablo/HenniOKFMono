@@ -3,7 +3,7 @@ type: Guide
 title: Signing in and the account
 description: Signing in with a password or a passkey, changing the password, passkeys and signing out.
 tags: [manual, users, account, passkeys]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
 ---
 
 # Getting an account
@@ -21,6 +21,8 @@ you to wait a minute.
 # The account
 
 Your name at the top right leads to **Account**:
+
+![The page of the account: password, passkeys, signing out](../images/account.png)
 
 - **Change password**: the current one and a new one of at least 10
   characters. Your other sessions are signed out.

@@ -30,6 +30,7 @@ import {
   storedFolders,
 } from "../src/lib/folder-store";
 import { parseLibraryFile } from "../src/lib/library-file";
+import { readScope } from "../src/lib/search-scope";
 import {
   SourceRejected,
   deleteSource,
@@ -583,5 +584,31 @@ describe("the examples", () => {
       fs.readFileSync(path.join(__dirname, "../../../examples/library.json"), "utf8"),
     );
     expect(file.folders).toEqual(local.folders);
+  });
+});
+
+describe("the scope of a search", () => {
+  const { folders } = checkFolders([
+    { id: "top", name: "Top", bundles: ["a"] },
+    { id: "sub", name: "Sub", parent: "top", bundles: ["b"] },
+    { id: "other", name: "Other", bundles: ["c"] },
+  ]);
+  const known = new Set(["a", "b", "c", "d"]);
+  const tree = new FolderTree(folders, known);
+  const of = (query: string) => readScope(new URLSearchParams(query), tree, known);
+
+  it("is every bundle when nothing is chosen", () => {
+    expect(of("q=x").slugs).toBeNull();
+  });
+  it("joins folders with their subfolders and bundles, each once", () => {
+    const s = of("folder=top&bundle=d&bundle=d&folder=top");
+    expect(s.folders).toEqual(["top"]);
+    expect(s.bundles).toEqual(["d"]);
+    expect([...s.slugs!].sort()).toEqual(["a", "b", "d"]);
+  });
+  it("names what does not exist and leaves it out", () => {
+    const s = of("folder=nowhere&bundle=zz&bundle=c");
+    expect(s.unknown).toEqual({ folders: ["nowhere"], bundles: ["zz"] });
+    expect([...s.slugs!]).toEqual(["c"]);
   });
 });

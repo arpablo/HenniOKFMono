@@ -130,9 +130,10 @@ describe("with the fixtures in the index", () => {
     expect(search("revenue", { bundle: "../x" }, 50, 0, NOW)!.hits).toEqual([]);
   });
 
-  it("a set of bundles, as from a folder, limits the search", () => {
+  it("a set of bundles, as from a folder, limits the hits, not the counts per bundle", () => {
     const r = search("revenue", { bundles: new Set(["okf-appendix-a"]) }, 50, 0, NOW)!;
-    expect(r.bundles.map((b) => b.value)).toEqual(["okf-appendix-a"]);
+    expect(new Set(r.hits.map((h) => h.bundle))).toEqual(new Set(["okf-appendix-a"]));
+    expect(r.bundles.map((b) => b.value)).toEqual(["okf-acme-retail", "okf-appendix-a"]);
     expect(search("revenue", { bundles: new Set() }, 50, 0, NOW)!.total).toBe(0);
   });
 
@@ -215,6 +216,8 @@ describe("with the fixtures in the index", () => {
     const slug = all[0].href.split("/")[2];
     expect(suggestions("gross", 8, slug)!.length).toBeGreaterThan(0);
     expect(suggestions("gross", 8, "no-such-bundle")).toEqual([]);
+    expect(suggestions("gross", 8, [slug, "no-such-bundle"])!.length).toBeGreaterThan(0);
+    expect(suggestions("gross", 8, [])).toEqual([]);
   });
 });
 

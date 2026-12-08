@@ -1,5 +1,6 @@
 # Changes to this bundle
 
 ## 2026-12-08
+* **Update**: screenshots of the viewer on the pages, from the folder `images/`; [Using it every day](using-it.md) explains "Search in", the choice of folders and bundles.
 * **Update**: the boxes are alerts in the form of GitHub (`> [!TIP]`), each in its own colour: Tip, Important (was Remember), Warning and Note (was Technical stuff); [Start here](start-here.md) explains them.
 * **Create**: the first edition, with [Start here](start-here.md), [What the viewer is for](what-it-is-for.md), [OKF in plain words](okf-in-plain-words.md), [Can I trust this page?](trust-marks.md), [Installing it](installing.md), [Your first ten minutes](first-ten-minutes.md), [Using it every day](using-it.md), [Making your own bundle](your-own-bundle.md), [Ten things to remember](ten-things.md) and the [Glossary](glossary.md).

@@ -3,7 +3,7 @@ type: Application
 title: Bundle viewer
 description: The web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T21:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
 ---
 
 # What it is for
@@ -30,9 +30,11 @@ every package of the repository.
 The frame is 75rem wide with a margin of 1.5rem. The header stands at the
 top while the page scrolls, translucent over it: on the left the mark and
 the name, on the right the magnifier, the menu and the languages as
-"EN | DE". The magnifier opens the search below the header; on a page of a
-bundle it searches only that bundle at first, a box widens it to every
-bundle. The menu (`HeaderMenu`) holds Graph, Tags, Favorites for a user
+"EN | DE". The magnifier opens the search below the header, with "Search
+in", the choice of folders and bundles (`ScopePicker`): on a page of a
+bundle that bundle is chosen at first, on the page of a folder that
+folder, elsewhere none, which searches every bundle. The layout hands the
+folders and bundles of the library to `HeaderSearch`. The menu (`HeaderMenu`) holds Graph, Tags, Favorites for a user
 and the admin, the info sign to "About this viewer", the gear to
 `/settings` for the admin, and "Sign in" or the name of the account,
 which leads to `/account`; on a phone it stands behind a button. The
@@ -226,11 +228,11 @@ index was built, and the last failure with its time.
 | `/tags/<tag>?bundle=…` or `?folder=…` | the pages with a tag in the same scope, by title and then bundle; a tag of the head line of a page links here for its bundle; a tag no page of the scope carries is 404 |
 | `/types?bundle=…` or `?folder=…` | the types of the concepts of every bundle, of one bundle, or of the bundles of a folder and its subfolders, as a cloud with their counts; linked in the header, from each bundle and from each folder |
 | `/types/<type>?bundle=…` or `?folder=…` | the concepts of a type in the same scope, by title and then bundle; the type in the head line of a concept and the label above its title link here for its bundle, and a link leads to the same type in every bundle; a type no concept of the scope carries is 404; "All types" leads back to the cloud of the same scope |
-| `/search?q=…&bundle=…&folder=…` | the search over every bundle, one bundle, or the bundles of a folder and its subfolders, with the facets of trust and lifecycle |
+| `/search?q=…&folder=…&bundle=…` | the search over every bundle, or over the folders (each with its subfolders) and bundles named, any number of each (`readScope()` of `src/lib/search-scope.ts`), with "Search in" as chips that send the form again on a change, the hits per bundle in its list, and the facets of trust and lifecycle |
 | `/about` | the library file, the bundles with their conformance, the errors of the file, folders that name missing bundles, the sources and every finding |
 | `/media/<slug>/<file>?v=…` | a file of a bundle that the index lists as media; everything else is 404 |
 | `/folder-image/<id>?v=…` | the cover image of a folder |
-| `/api/search?q=…&bundle=…&folder=…` | the search over every bundle as JSON, with the facets; with `suggest=1` at most eight titles of every bundle, or with `bundle` of one, for the search of the header, the title of the bundle as context; 400 for a query over 200 characters, 404 for an unknown folder, 503 without an index |
+| `/api/search?q=…&folder=…&bundle=…` | the search over every bundle as JSON, or over the folders and bundles named, any number of each, with the facets; with `suggest=1` at most eight titles of the same bundles, for the search of the header, the title of the bundle as context; 400 for a query over 200 characters, 404 for an unknown folder, 503 without an index |
 | `/api/graph?bundle=<slug>&page=<pageId>&depth=1\|2` | the local graph of a page as JSON; 400 for a malformed request, 404 for an unknown bundle |
 | `/sign-in?next=…` | signing in with username and password or a passkey; `next` is a path of the application to return to. While there is no account, the form for the first admin with the setup token |
 | `/account` | the own account: password, passkeys, signing out; for every signed-in role |
@@ -352,11 +354,26 @@ apps/bundle-viewer/
   src/i18n/                 the texts and the choice of language
   src/lib/                  configuration, the library file, folders, addresses,
                             the library and its index, the type of an image,
-                            the scope of a tag page, the setup of the accounts
+                            the scope of a tag page and of a search, the setup
+                            of the accounts
   src/instrumentation.ts    the first read and the setup of the accounts at start
+  scripts/manual-screenshots.mjs  the screenshots of the handbooks
   test/app.test.ts          Vitest
   e2e/                      Playwright specs and the library they read
 ```
+
+# The screenshots of the handbooks
+
+`npm run screenshots --workspace=apps/bundle-viewer` runs
+`scripts/manual-screenshots.mjs`: it starts `next dev` on port 3393 with
+the library of `examples/` in a fresh data directory and a setup token of
+its own, creates the first admin, a user and an agent with a key, leaves
+a comment and a rating, and photographs the pages at 1280 pixels in
+English (one at the width of a phone) into `images/` of the handbooks
+in `manuals/` that use them. Before a picture it puts placeholders in
+place of the paths of the computer, and covers a new API key. It needs a
+free port 3393 and Playwright with its Chromium. After a change of the
+interface, run it again.
 
 # Tests
 

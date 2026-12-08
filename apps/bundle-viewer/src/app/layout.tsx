@@ -20,6 +20,7 @@ import { getTexts } from "../i18n/server";
 import { ensureInstance } from "../lib/instance";
 import { SETTINGS_PATH } from "../lib/addresses";
 import { loadLibrary } from "../lib/load";
+import { scopeOptions } from "../lib/search-scope";
 import { shellDefaults } from "../lib/shell";
 
 import "./globals.css";
@@ -55,6 +56,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
   // Who is signed in decides the items of the menu; the browser marks the current one.
   const who = await currentVisitor();
   const admin = who?.role === "admin";
+  const loaded = await loadLibrary(locale);
   return (
     // The script sets the style variant on `html` before the first paint; React
     // must not take its attributes for a mismatch.
@@ -88,9 +90,9 @@ export default async function Layout({ children }: { children: ReactNode }) {
                   title: t.app.search,
                   field: t.searchPage.field,
                   placeholder: t.searchPage.placeholder,
-                  inBundle: t.searchPage.inBundle,
-                  placeholderBundle: t.searchPage.placeholderBundle,
                 }}
+                options={loaded.state === "ready" ? scopeOptions(loaded.library) : null}
+                locale={locale}
                 t={t}
               />
               <HeaderMenu

@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Searching
-description: The search field with its suggestions, the search page, its filters and "Current only".
+description: The search field with its suggestions, where a search looks - folders and bundles -, the search page, its filters and "Current only".
 tags: [manual, guests, search]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
 ---
 
 # The search field
@@ -11,8 +11,24 @@ generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
 The **magnifier** in the header opens a large field below the header.
 While you type, it suggests up to eight page titles; the arrow keys
 choose one, Enter opens it, or the search page when nothing is chosen,
-and Escape closes the field. On a page of a bundle the box **Search only
-this bundle** is ticked at first; untick it to search everywhere.
+and Escape closes the field.
+
+![The search field below the header, with three suggestions and the bundle that is open under "Search in"](../images/search-field.png)
+
+# Where a search looks
+
+Under the field stands **Search in**. With nothing chosen, the search
+looks in **all bundles**. On a page of a bundle that bundle is chosen at
+first, on the page of a folder that folder; the cross on its chip takes
+it away.
+
+**Choose** opens a list of the folders and the bundles. Tick as many as
+you like: a folder counts with all its subfolders, and a search in
+several folders and bundles looks in all of them together. **All
+bundles** clears the choice, **Done** closes the list. The suggestions
+and the search page keep to the choice.
+
+![The list of folders and bundles, with the number of hits beside each bundle](../images/search-scope.png)
 
 # The search page
 
@@ -20,11 +36,18 @@ The search finds words in the title, the description, the tags and the
 text of every page. Words are found by their beginning, so `clean`
 finds "cleaning"; quote a phrase to find it as a whole.
 
-The filters narrow the hits:
+![The search page with the field, "Search in", the filters and the first hits](../images/search-results.png)
+
+The search page shows the same **Search in** as the field. Each bundle
+in its list carries the number of its hits, so you see where a word
+stands before you choose; a change searches again at once.
+
+![A search in the folder Knowledge](../images/search-in-folder.png)
+
+The filters narrow the hits further:
 
 | Filter | Values |
 | --- | --- |
-| Bundle | every bundle with hits |
 | Type | the type of the page, such as Guide |
 | Status | Stable, Draft, Deprecated, Unknown status |
 | Trust | Human-reviewed, Machine-confirmed, Unverified |
@@ -38,4 +61,5 @@ The results come in pages; **Previous** and **Next** turn them.
 
 > [!TIP]
 > The search field of a folder page searches only the bundles of
-> that folder and its subfolders.
+> that folder and its subfolders. The address of the search page holds
+> the choice, so a link to it keeps it too.

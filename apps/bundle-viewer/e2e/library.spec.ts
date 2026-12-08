@@ -293,17 +293,29 @@ test.describe("the search field", () => {
     await expect(option).toContainText("Garden Guide");
     await option.click();
     await expect(page.getByRole("heading", { level: 1, name: "Water the beds" })).toBeVisible();
-    // In a bundle the search keeps to it at first; a click widens it again.
+    // In a bundle the search keeps to it at first; its cross widens it again.
     await page.getByRole("button", { name: "Search", exact: true }).click();
-    const only = page.getByRole("checkbox", { name: "Search only this bundle" });
-    await expect(only).toBeChecked();
+    const scope = page.getByRole("group", { name: "Search in" });
+    await expect(scope).toContainText("Garden Guide");
+    await accessible(page);
     await field.fill("lamp");
     await expect(page.getByRole("listbox", { name: "Suggestions" })).toBeHidden();
-    await only.uncheck();
+    await scope.getByRole("button", { name: "Remove Garden Guide" }).click();
+    await expect(scope).toContainText("All bundles");
     await field.fill("lamp ");
     await expect(
       page.getByRole("listbox", { name: "Suggestions" }).getByRole("option", { name: /lamp/i }),
     ).not.toHaveCount(0);
+    // A folder, with its subfolders, is chosen in the list.
+    await scope.getByRole("button", { name: "Choose" }).click();
+    await accessible(page);
+    await scope.getByRole("checkbox", { name: "Garden", exact: true }).check();
+    await scope.getByRole("button", { name: "Done" }).click();
+    await expect(
+      scope.getByRole("button", { name: "Remove Garden", exact: true }),
+    ).toBeVisible();
+    await field.fill("lamp");
+    await expect(page.getByRole("listbox", { name: "Suggestions" })).toBeHidden();
     await page.keyboard.press("Escape");
     await expect(field).toBeHidden();
     await expect(page.getByRole("button", { name: "Search", exact: true })).toBeFocused();
@@ -311,12 +323,17 @@ test.describe("the search field", () => {
     const titles = (await answer.json()).hits.map((h: { title: string }) => h.title);
     expect(titles).toContain("Set up the lamp");
     expect(titles).not.toContain("Water the beds");
+    const both = await page.request.get(
+      "/api/search?q=lamp&folder=machines&bundle=garden-guide",
+    );
+    const all = (await both.json()).hits.map((h: { title: string }) => h.title);
+    expect(all).toEqual(expect.arrayContaining(["Set up the lamp", "Water the beds"]));
     expect((await page.request.get("/api/search?q=lamp&folder=nowhere")).status()).toBe(404);
   });
 });
 
 test.describe("search", () => {
-  test("over every bundle, by bundle, and in a folder", async ({ page }) => {
+  test("over every bundle, in chosen bundles, and in a folder", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("button", { name: "Search", exact: true }).click();
     await page.getByRole("combobox", { name: "Search all bundles" }).fill("lamp");
@@ -325,17 +342,23 @@ test.describe("search", () => {
     await expect(hits.getByRole("link", { name: "Water the beds" })).toBeVisible();
     await expect(hits.getByRole("link", { name: "Set up the lamp" })).toBeVisible();
     await accessible(page);
-    await page
-      .getByRole("navigation", { name: "By bundle" })
-      .getByRole("link", { name: /Garden Guide/ })
-      .click();
+    const scope = page.getByRole("group", { name: "Search in" });
+    await expect(scope).toContainText("All bundles");
+    await scope.getByRole("button", { name: "Choose" }).click();
+    await scope.getByRole("checkbox", { name: /Garden Guide/ }).check();
+    await scope.getByRole("button", { name: "Done" }).click();
     await expect(page).toHaveURL(/bundle=garden-guide/);
     await expect(hits.getByRole("link", { name: "Set up the lamp" })).toHaveCount(0);
+    await accessible(page);
     await page.goto("/folders/machines");
     await page.getByRole("searchbox", { name: "Search in this folder" }).fill("lamp");
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/folder=machines/);
-    await expect(page.getByText("In the folder Machines and its subfolders.")).toBeVisible();
+    await expect(
+      page
+        .getByRole("group", { name: "Search in" })
+        .getByRole("button", { name: "Remove Machines" }),
+    ).toBeVisible();
     await expect(hits.getByRole("link", { name: "Set up the lamp" })).toBeVisible();
     await expect(hits.getByRole("link", { name: "Water the beds" })).toHaveCount(0);
   });

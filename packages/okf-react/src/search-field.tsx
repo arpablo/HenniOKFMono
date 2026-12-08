@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import type { OkfLabels } from "./labels-en";
+import { type ScopeChoice, type ScopeOptions, ScopePicker, scopeQuery } from "./search-scope";
 
 /**
  * The search of a header: the magnifier opens a panel below the header with
@@ -12,20 +13,19 @@ import type { OkfLabels } from "./labels-en";
  * else the search page `action`, Escape closes the panel and gives the focus
  * back to the magnifier, a click outside closes it too.
  *
- * With `scope` the panel offers to search only a part, such as the bundle
- * that is open: checked at first, a click decides; the query then carries
- * `param=value`, for the suggestions and the search page alike.
+ * With `scope` the panel offers the choice of folders and bundles
+ * (`ScopePicker`), starting from `scope.initial`, such as the bundle that
+ * is open; the query then carries `folder` and `bundle`, for the
+ * suggestions and the search page alike.
  */
 
 export type SearchSuggestion = { title: string; href: string; context: string };
 
 export type SearchScope = {
-  /** The words beside the box, such as "Search only this bundle". */
-  label: string;
-  /** The placeholder of the field while the scope applies. */
-  placeholder: string;
-  param: string;
-  value: string;
+  options: ScopeOptions;
+  /** The choice the panel opens with. */
+  initial: ScopeChoice;
+  locale?: string;
 };
 
 export function Magnifier() {
@@ -74,10 +74,9 @@ export function SearchField({
   const [q, setQ] = useState("");
   const [list, setList] = useState<SearchSuggestion[]>([]);
   const [chosen, setChosen] = useState(-1);
-  // The scope applies at first; a click on the box decides.
-  const [scopeChoice, setScopeChoice] = useState<boolean | null>(null);
-  const scoped = scope !== null && (scopeChoice ?? true);
-  const extra = scoped ? `&${scope.param}=${encodeURIComponent(scope.value)}` : "";
+  const [choice, setChoice] = useState<ScopeChoice | null>(scope?.initial ?? null);
+  const query = choice ? scopeQuery(choice) : "";
+  const extra = query ? `&${query}` : "";
   const button = useRef<HTMLButtonElement>(null);
   const field = useRef<HTMLInputElement>(null);
   const frame = useRef<HTMLDivElement>(null);
@@ -175,7 +174,7 @@ export function SearchField({
                 setChosen(-1);
               }}
               onKeyDown={key}
-              placeholder={scoped ? scope.placeholder : placeholder}
+              placeholder={placeholder}
               role="combobox"
               aria-label={label}
               aria-expanded={visible.length > 0}
@@ -211,19 +210,17 @@ export function SearchField({
                 </li>
               ))}
             </ul>
-            {scope && (
-              <label className="okf-search-field__scope">
-                <input
-                  type="checkbox"
-                  checked={scoped}
-                  onChange={(e) => {
-                    setScopeChoice(e.target.checked);
-                    setList([]);
-                    field.current?.focus();
-                  }}
-                />
-                {scope.label}
-              </label>
+            {scope && choice && (
+              <ScopePicker
+                options={scope.options}
+                value={choice}
+                onChange={(next) => {
+                  setChoice(next);
+                  setList([]);
+                }}
+                locale={scope.locale}
+                t={t}
+              />
             )}
             <p id={`${id}-hint`} className="okf-search-field__hint">
               {t.search.fieldHint}
