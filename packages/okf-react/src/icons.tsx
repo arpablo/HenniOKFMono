@@ -1,6 +1,6 @@
 /**
- * Line icons of the trust display. They are decoration next to a text that
- * says the same, so each is
+ * Line icons of the trust display and of the tools of a bundle (graph, tags,
+ * types). They are decoration next to a text that says the same, so each is
  * hidden from assistive technology. The stroke takes the colour of the text.
  */
 
@@ -135,6 +135,40 @@ export function CloseIcon(p: Props) {
   return (
     <Svg {...p}>
       <path d="M6 6l12 12M18 6L6 18" />
+    </Svg>
+  );
+}
+
+/** Three nodes joined by edges: the graph of a bundle. */
+export function GraphIcon(p: Props) {
+  return (
+    <Svg {...p}>
+      <circle cx="6" cy="6" r="2.5" />
+      <circle cx="18" cy="9" r="2.5" />
+      <circle cx="9" cy="18" r="2.5" />
+      <path d="M8.4 6.8 15.6 8.3M7.3 8.3l1.2 7.2M16.3 11l-5.4 5.3" />
+    </Svg>
+  );
+}
+
+/** A label with a hole: the tags of a bundle or a page. */
+export function TagIcon(p: Props) {
+  return (
+    <Svg {...p}>
+      <path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9z" />
+      <circle cx="8" cy="8" r="1.5" />
+    </Svg>
+  );
+}
+
+/** Stacked squares: the types of the concepts. */
+export function TypeIcon(p: Props) {
+  return (
+    <Svg {...p}>
+      <rect x="3" y="3" width="7" height="7" rx="1" />
+      <rect x="14" y="3" width="7" height="7" rx="1" />
+      <rect x="3" y="14" width="7" height="7" rx="1" />
+      <rect x="14" y="14" width="7" height="7" rx="1" />
     </Svg>
   );
 }

@@ -3,7 +3,7 @@ type: Application
 title: Bundle viewer
 description: The web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T23:55:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-09T00:05:00Z" }
 ---
 
 # What it is for
@@ -43,16 +43,18 @@ for the admin with the way to `/status`.
 
 A page of a bundle stands in `ReadingLayout` of
 [@okfmono/okf-react](../packages/okf-react.md): on wide screens the
-contents in a column on the left, below the bar of the bundle with its
-graph, its tags and its folders; the column folds to a strip, and the
+contents in a column on the left, below the bar of the bundle: its title,
+a row of three buttons, each an icon with a short word, to its graph, its
+tags and its types, and its folders; the column folds to a strip, and the
 browser keeps that under `okf-bundle-viewer:toc-collapsed`. A section of
 the contents is open only where the current page stands. On narrow
 screens a reading bar below the header names the bundle, "Page n of m"
 from 640px on, and the buttons "Contents" and "About the page", which open
 the contents as a drawer from the left and the panel of the page from the
 right. The page itself is 46rem wide: the breadcrumb (on narrow screens
-without the bundle, which the bar names), the type, the title with a short
-rule in the accent below it, the description, the badges with the button
+without the bundle, which the bar names), the type, the title, the tags of a
+concept as chips that lead to their pages (`PageTags`), a short rule in
+the accent, the description, the badges with the button
 "About the page", the notice of staleness, the banner of a deprecated page
 with its replacement, the body, and previous and next.
 

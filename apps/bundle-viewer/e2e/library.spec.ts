@@ -317,9 +317,11 @@ test.describe("tags", () => {
 
   test("a tag of a page leads to its pages in the bundle", async ({ page }) => {
     await page.goto("/bundles/lamp-manual/read/guide/setup");
-    // The tags of a page stand in the details of its panel.
-    await page.getByRole("button", { name: "About the page" }).click();
-    await page.getByRole("link", { name: "Pages with the tag lamp" }).click();
+    // The tags of a concept stand under its title; the second link is in the closed panel.
+    await page
+      .locator(".okf-page-tags")
+      .getByRole("link", { name: "Pages with the tag lamp" })
+      .click();
     await expect(page).toHaveURL(/\/tags\/lamp\?bundle=lamp-manual$/);
     await expect(page.locator(".okf-hit")).toHaveCount(2);
     expect((await page.request.get("/tags/water?bundle=lamp-manual")).status()).toBe(404);

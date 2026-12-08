@@ -22,6 +22,7 @@ import {
 import { ContractCard } from "@okfmono/okf-react/contract-card";
 import { AllFrontMatter } from "@okfmono/okf-react/front-matter";
 import { HeadLine } from "@okfmono/okf-react/head-line";
+import { GraphIcon, TagIcon, TypeIcon } from "@okfmono/okf-react/icons";
 import { type Locale, format } from "@okfmono/okf-react/i18n";
 import { LinkedFrom } from "@okfmono/okf-react/linked-from";
 import { LocalGraph } from "@okfmono/okf-react/local-graph";
@@ -29,6 +30,7 @@ import { type RenderContext, OkfMarkdown } from "@okfmono/okf-react/markdown";
 import { outlineSuffix } from "@okfmono/okf-react/markers";
 import { Breadcrumbs, PageNeighbours } from "@okfmono/okf-react/navigation";
 import { PagePanelButton } from "@okfmono/okf-react/page-panel";
+import { PageTags } from "@okfmono/okf-react/tags";
 import { ReadingLayout } from "@okfmono/okf-react/reading-layout";
 import type { Lookup } from "@okfmono/okf-react/path-field";
 import {
@@ -55,7 +57,7 @@ import type { Folder } from "../lib/folders";
  * A page of the bundle in the reading view: on wide screens the table of
  * contents in a column on the left that folds to a strip, on narrow ones in a
  * drawer opened from the reading bar; then the breadcrumb, the title with its
- * accent rule and description, the badges of trust with the button of the
+ * tags, the accent rule and description, the badges of trust with the button of the
  * panel, the notices of staleness and lifecycle, the body, and previous and
  * next. The panel of the page on the right holds the details (head line,
  * sources, provenance, contract, "Linked from", front matter) and the local
@@ -240,6 +242,7 @@ export function ReadingPage({
         <h1 className="mt-2 text-3xl font-medium leading-tight break-words hyphens-auto sm:text-4xl">
           {page.title}
         </h1>
+        {concept && <PageTags tags={page.tags} href={(tag) => tagAddress(tag, slug)} t={t} />}
         <div className="accent-rule mt-3" aria-hidden />
         {page.description && (
           <p className="mt-6 text-xl leading-relaxed text-okf-text">{page.description}</p>
@@ -279,7 +282,10 @@ export function ReadingPage({
   );
 }
 
-/** The bundle with a link to its graph, and the folders it stands in. */
+/**
+ * The bundle with a bar of its tools (graph, tags, types), each an icon with a
+ * short word, and the folders it stands in.
+ */
 function BundleBar({
   bundle,
   folders,
@@ -292,21 +298,22 @@ function BundleBar({
   return (
     <nav aria-label={t.bundleNav.label} className="mb-6 text-sm">
       <p className="font-medium text-okf-ink">{bundle.title}</p>
-      <p className="mt-1">
-        <Link href={graphAddress(bundle.slug)} className="text-okf-accent hover:underline">
-          {t.bundleNav.graph}
-        </Link>
-      </p>
-      <p className="mt-1">
-        <Link href={tagsAddress(bundle.slug)} className="text-okf-accent hover:underline">
-          {t.bundleNav.tags}
-        </Link>
-      </p>
-      <p className="mt-1">
-        <Link href={typesAddress(bundle.slug)} className="text-okf-accent hover:underline">
-          {t.bundleNav.types}
-        </Link>
-      </p>
+      <ul className="okf-bundle-tools mt-3">
+        {(
+          [
+            [graphAddress(bundle.slug), t.bundleNav.graph, t.bundleNav.graphShort, GraphIcon],
+            [tagsAddress(bundle.slug), t.bundleNav.tags, t.bundleNav.tagsShort, TagIcon],
+            [typesAddress(bundle.slug), t.bundleNav.types, t.bundleNav.typesShort, TypeIcon],
+          ] as const
+        ).map(([href, name, short, Icon]) => (
+          <li key={href}>
+            <Link href={href} aria-label={name} title={name} className="okf-bundle-tools__link">
+              <Icon />
+              <span>{short}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
       {folders.length > 0 && (
         <div className="mt-3">
           <p className="text-xs font-semibold uppercase tracking-wider text-okf-muted">

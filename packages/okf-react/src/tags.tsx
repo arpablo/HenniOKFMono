@@ -3,6 +3,7 @@ import { type TagCount, type TaggedPage, cloudStep } from "@okfmono/okf-index/ta
 import type { TypeCount } from "@okfmono/okf-index/type-pages";
 import { format } from "./i18n";
 import type { OkfLabels } from "./labels-en";
+import { TagIcon } from "./icons";
 import { CompactMarkers } from "./markers";
 
 /**
@@ -126,6 +127,39 @@ export function TaggedPages({
           </p>
           <CompactMarkers markers={p.markers} t={t} />
           {p.description && <p className="okf-excerpt">{p.description}</p>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * The tags of one page as a row of chips, shown under its title; each leads
+ * to the pages of its tag. Nothing when the page carries no tag.
+ */
+export function PageTags({
+  tags,
+  href,
+  t,
+}: {
+  tags: string[];
+  /** The address of the pages of a tag. */
+  href: (tag: string) => string;
+  t: OkfLabels;
+}) {
+  if (tags.length === 0) return null;
+  return (
+    <ul className="okf-page-tags" aria-label={t.reading.tags}>
+      {tags.map((tag) => (
+        <li key={tag}>
+          <Link
+            href={href(tag)}
+            className="okf-page-tags__tag"
+            aria-label={format(t.tags.link, { tag })}
+          >
+            <TagIcon />
+            {tag}
+          </Link>
         </li>
       ))}
     </ul>

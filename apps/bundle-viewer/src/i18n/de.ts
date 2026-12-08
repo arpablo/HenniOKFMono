@@ -72,6 +72,9 @@ export const de: Texts = {
     graph: "Graph des Bundles",
     tags: "Tags des Bundles",
     types: "Typen des Bundles",
+    graphShort: "Graph",
+    tagsShort: "Tags",
+    typesShort: "Typen",
     inFolders: "In Ordnern",
   },
   choice: {

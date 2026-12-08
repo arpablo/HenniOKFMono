@@ -71,6 +71,9 @@ export const en = {
     graph: "Graph of the bundle",
     tags: "Tags of the bundle",
     types: "Types of the bundle",
+    graphShort: "Graph",
+    tagsShort: "Tags",
+    typesShort: "Types",
     inFolders: "In folders",
   },
   choice: {

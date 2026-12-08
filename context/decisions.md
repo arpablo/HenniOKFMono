@@ -243,6 +243,11 @@ On 2026-12-06:
     bundle `examples/fina-s2`, the description of a variant of the
     machine of `fina-s1`, with most concepts the same; it does not use
     the Structured Concept Profile yet. Determination EW.
+54. **Tools of a bundle and tags of a page** (2026-12-08): the links to
+    the graph, the tags and the types of a bundle stand as a compact bar
+    of icon buttons with a short word under the title of the bundle; the
+    tags of a concept always stand directly under its title.
+    Determination EX.
 
 ## Determined by Claude, confirmed
 
@@ -1085,4 +1090,10 @@ On 2026-12-08, confirmed with decision 47:
   `generated`. The photos are those of `fina-s1`, and the spare parts
   keep their numbers `FS1-...`.
 
-The next determination gets the letters EX.
+- **EX. The look of the bar and the tags** (decision 54): three equal
+  buttons in a grid, an icon above a short word ("Graph", "Tags",
+  "Types"), the full name as accessible name and title; the tags as
+  chips with a tag icon on the soft accent ground, between the title and
+  the accent rule. The tags stay in the head line of "Details" as well.
+
+The next determination gets the letters EY.

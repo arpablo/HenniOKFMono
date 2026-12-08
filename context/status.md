@@ -343,6 +343,13 @@ Update after every step.
   and the concept id as a URN of decision 50 (determination EU) and its keys in one map `x-okf-scp` of decisions 51 and 52
   (determination EV); no package reads the profile yet.
 
+## 2026-12-08: the tools of a bundle and the tags of a page
+
+- The bar of the bundle in the reading view shows graph, tags and types
+  as three icon buttons in a row; a concept shows its tags as chips under
+  its title (decision 54, `PageTags`, `GraphIcon`, `TagIcon`,
+  `TypeIcon`).
+
 ## Open
 
 - The bundle viewer is tested with small bundles
