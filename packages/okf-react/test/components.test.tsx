@@ -14,11 +14,16 @@ import { LinkedFrom } from "@okfmono/okf-react/linked-from";
 import { Breadcrumbs, PageNeighbours, TableOfContents } from "@okfmono/okf-react/navigation";
 import {
   BundleFilter,
+  ActiveFilters,
   Excerpt,
+  FILTER_FIELDS,
   Paging,
   ResultCount,
   SearchFacets,
   SearchHits,
+  WiderSearch,
+  activeFilters,
+  scopeWords,
 } from "@okfmono/okf-react/search-results";
 import { SourceList } from "@okfmono/okf-react/sources";
 import { FIXTURES, cleanUp, setIndex, tempDir } from "../../../test-support/helpers";
@@ -146,6 +151,60 @@ describe("the parts of a search page", () => {
   it("count the hits and the range shown", () => {
     expect(html(<ResultCount q="x" total={0} from={0} to={0} t={en} />)).toContain("x");
     expect(html(<ResultCount q="x" total={30} from={21} to={30} t={en} />)).toContain("21");
+  });
+
+  it("say where the search looked", () => {
+    expect(scopeWords([], "en", en)).toBe("all bundles");
+    expect(scopeWords(["Machines", "Lamp Manual"], "en", en)).toBe("Machines and Lamp Manual");
+    expect(scopeWords(["Maschinen", "Lampe"], "de", de)).toBe("Maschinen und Lampe");
+    const where = "Machines";
+    expect(
+      html(<ResultCount q="x" total={1} from={1} to={1} where={where} t={en} />),
+    ).toContain("1 result in Machines");
+    expect(
+      html(<ResultCount q="x" total={0} from={0} to={0} where={where} t={en} />),
+    ).toContain("No results for “x” in Machines.");
+    expect(
+      html(<ResultCount q="x" total={30} from={21} to={30} where={where} t={de} />),
+    ).toContain("30 Treffer in Machines, 21 bis 30 gezeigt");
+  });
+
+  it("show the filters set as chips that remove them", () => {
+    expect(html(<ActiveFilters filter={{}} href={() => "?"} t={en} />)).toBe("");
+    const filter = { type: "Task", tier: "human-reviewed" as const, current: true };
+    expect(activeFilters(filter, en).map((a) => a.field)).toEqual(["type", "tier", "current"]);
+    const out = html(
+      <ActiveFilters
+        filter={filter}
+        href={(remove) => `?without=${remove.join(",")}`}
+        t={en}
+      />,
+    );
+    expect(out).toContain('href="?without=type"');
+    expect(out).toContain('aria-label="Remove the filter Type: Task"');
+    expect(out).toContain("Trust: Human-reviewed");
+    expect(out).toContain(`href="?without=${FILTER_FIELDS.join(",")}"`);
+    expect(out).toContain("Remove all filters");
+    const facets = html(<SearchFacets result={null} filter={filter} t={en} />);
+    expect(facets).toContain("Filter (3)");
+    expect(facets).not.toMatch(/<details[^>]*open/);
+  });
+
+  it("offer only the wider searches that find something", () => {
+    expect(html(<WiderSearch ways={[{ kind: "scope", href: "?a", total: 0 }]} t={en} />)).toBe(
+      "",
+    );
+    const out = html(
+      <WiderSearch
+        ways={[
+          { kind: "scope", href: "?a", total: 1 },
+          { kind: "filters", href: "?b", total: 4 },
+        ]}
+        t={en}
+      />,
+    );
+    expect(out).toContain("Search all bundles: 1 result");
+    expect(out).toContain("Search without filters: 4 results");
   });
 
   it("page with links, nothing for one page", () => {

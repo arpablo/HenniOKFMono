@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import { readFilter, search } from "@okfmono/okf-index/search";
 import {
+  ActiveFilters,
+  FILTER_FIELDS,
   Paging,
   ResultCount,
   SearchFacets,
   SearchHits,
+  WiderSearch,
+  activeFilters,
+  scopeWords,
 } from "@okfmono/okf-react/search-results";
 import { NotConfiguredNotice } from "../../components/notices";
 import { getTexts } from "../../i18n/server";
@@ -27,9 +32,11 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * The search over every bundle, or over the folders (each with its
  * subfolders) and bundles chosen as `folder` and `bundle`, any number of
- * each: the field, the choice of folders and bundles as chips, the facets
- * as fields of the same form, the hits and the paging. The state stands in
- * the address.
+ * each: the field, the choice of folders and bundles as chips, the count
+ * with where the search looked, the filters set as chips, the facets as
+ * fields of the same form behind "Filter", the hits and the paging. With no
+ * hit it offers the same words in every bundle and without the filters,
+ * where they find something. The state stands in the address.
  */
 export default async function SearchPage({ searchParams }: Props) {
   const { locale, t } = await getTexts();
@@ -58,6 +65,45 @@ export default async function SearchPage({ searchParams }: Props) {
     }
     return `/search?${next}`;
   };
+  // Removing something starts again on the first page.
+  const without = (names: readonly string[]) =>
+    href(Object.fromEntries([...names, "page"].map((n) => [n, null])));
+  const options = scopeOptions(loaded.library);
+  const folderName = new Map(options.folders.map((f) => [f.id, f.name]));
+  const bundleTitle = new Map(options.bundles.map((b) => [b.slug, b.title]));
+  const where = scopeWords(
+    [
+      ...scope.folders.map((f) => folderName.get(f) ?? f),
+      ...scope.bundles.map((b) => bundleTitle.get(b) ?? b),
+    ],
+    locale,
+    t,
+  );
+  const filtered = activeFilters(filter, t).length > 0;
+  // No hit: the same words more widely, each counted.
+  const wider =
+    result && result.total === 0
+      ? [
+          ...(scope.slugs
+            ? [
+                {
+                  kind: "scope" as const,
+                  href: without(["folder", "bundle"]),
+                  total: search(q, { ...filter, bundles: null }, 1)?.total ?? 0,
+                },
+              ]
+            : []),
+          ...(filtered
+            ? [
+                {
+                  kind: "filters" as const,
+                  href: without(FILTER_FIELDS),
+                  total: search(q, { bundle: null, bundles: scope.slugs }, 1)?.total ?? 0,
+                },
+              ]
+            : []),
+        ]
+      : [];
   const counts = result
     ? Object.fromEntries(result.bundles.map((b) => [b.value, b.count]))
     : undefined;
@@ -88,7 +134,7 @@ export default async function SearchPage({ searchParams }: Props) {
           <ScopePicker
             // A new address starts from its own choice.
             key={`${scope.folders.join(",")}/${scope.bundles.join(",")}`}
-            options={scopeOptions(loaded.library)}
+            options={options}
             value={{ folders: scope.folders, bundles: scope.bundles }}
             counts={counts}
             inputs
@@ -96,17 +142,28 @@ export default async function SearchPage({ searchParams }: Props) {
             t={t}
           />
         </div>
-        <SearchFacets result={result} filter={filter} t={t} />
-      </form>
-      {result && (
-        <>
+        {result && (
           <ResultCount
             q={q}
             total={result.total}
             from={result.total === 0 ? 0 : (page - 1) * PER_PAGE + 1}
             to={Math.min(result.total, page * PER_PAGE)}
+            where={where}
             t={t}
           />
+        )}
+        <ActiveFilters filter={filter} href={without} t={t} />
+        <SearchFacets
+          // A new address starts from its own filters, not from the fields as they were.
+          key={FILTER_FIELDS.map((f) => String(filter[f] ?? "")).join("/")}
+          result={result}
+          filter={filter}
+          t={t}
+        />
+      </form>
+      {result && (
+        <>
+          <WiderSearch ways={wider} t={t} />
           <SearchHits hits={result.hits} t={t} />
           <Paging page={page} pages={pages} href={(n) => href({ page: String(n) })} t={t} />
         </>

@@ -319,9 +319,12 @@ Update after every step.
   (`page-panel` of `@okfmono/okf-react`), over the page or pinned as a
   column from 90rem on; the reading bar on a phone has "Contents" and
   "About the page"; the head of a page keeps the title, the badges and
-  the notices; the view is kept from page to page (decision 44). Next,
-  each after the user's agreement: the search, comments
-  at the paragraph, the start page, boxes of warnings.
+  the notices; the view is kept from page to page (decision 44).
+- **The search page** (decision 45, determination EN): the count with
+  where the search looked below the field, the filters set as chips,
+  the facets behind "Filter", and after no hit the same words in every
+  bundle or without the filters. Next, each after the user's agreement:
+  comments at the paragraph, the start page, boxes of warnings.
 
 ## Open
 

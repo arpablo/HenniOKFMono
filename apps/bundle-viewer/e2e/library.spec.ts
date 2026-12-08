@@ -251,10 +251,35 @@ test.describe("reading a bundle in detail", () => {
     await page.goto("/search?q=shade");
     const hits = page.getByRole("list", { name: "Results" });
     await expect(hits.getByRole("link", { name: "Set up the lamp" })).toBeVisible();
+    await expect(page.locator(".okf-result-count")).toHaveText(/results? in all bundles/);
+    // The filters stand behind "Filter".
+    await expect(page.getByLabel("Type")).toBeHidden();
+    await page.getByText("Filter", { exact: true }).click();
     await page.getByLabel("Type").selectOption("Task");
-    await page.locator("#content").getByRole("button", { name: "Search", exact: true }).click();
+    await page.getByRole("button", { name: "Apply" }).click();
     await expect(page).toHaveURL(/type=Task/);
     await expect(hits.getByRole("link", { name: "Set up the lamp" })).toBeVisible();
+    const active = page.getByRole("list", { name: "Active filters" });
+    await expect(page.getByText("Filter (1)")).toBeVisible();
+    await accessible(page);
+    await active.getByRole("link", { name: "Remove the filter Type: Task" }).click();
+    await expect(page).not.toHaveURL(/type=/);
+    await expect(active).toHaveCount(0);
+  });
+
+  test("a search without hits offers to look more widely", async ({ page }) => {
+    await page.goto("/search?q=revenue&bundle=lamp-manual");
+    await expect(page.locator(".okf-result-count")).toHaveText(
+      "No results for “revenue” in Lamp Manual.",
+    );
+    await page.getByRole("link", { name: /^Search all bundles: \d+ results?$/ }).click();
+    await expect(page).toHaveURL(/\/search\?q=revenue$/);
+    await expect(
+      page.getByRole("list", { name: "Results" }).locator(".okf-hit").first(),
+    ).toBeVisible();
+    await page.goto("/search?q=lamp&status=deprecated");
+    await page.getByRole("link", { name: /^Search without filters: \d+ results?$/ }).click();
+    await expect(page).toHaveURL(/\/search\?q=lamp$/);
     await accessible(page);
   });
 });

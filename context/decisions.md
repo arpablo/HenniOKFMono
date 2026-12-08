@@ -189,6 +189,12 @@ On 2026-12-06:
     Claude, confirmed". Keeping the view of the panel from page to page
     is better: whoever follows a link in the graph sees the graph of the
     next page. This replaces the return to "Details" of decision 43.
+45. **The search page** (2026-12-08), the second step of the suggestions
+    of decision 43: right below the field where the search looks and how
+    many hits there are; the filters set as chips that can be removed;
+    type, status, trust and review behind one button "Filter"; with no
+    hit first an action that widens where the search looks and keeps the
+    words. Determination EN.
 
 ## Determined by Claude, confirmed
 
@@ -928,4 +934,19 @@ On 2026-12-08, confirmed with decision 44:
   page 1; the count above the list names every comment after the
   filters. `Paging` takes only the labels of the search.
 
-The next determination gets the letters EN.
+- **EN. The search page** (decision 45): the order is the field, "Search
+  in", the count with where it looked ("12 results in Machines and Lamp
+  Manual", "all bundles" without a choice, the names joined as a list of
+  the language), the chips of the filters set, then "Filter". "Filter" is
+  a `details` without script, closed at first, named "Filter (n)" with n
+  filters set, its fields sent by "Apply" or by "Search". A chip is a
+  link to the same search without that filter, from the first page; with
+  more than one filter "Remove all filters" stands beside them. With no
+  hit two ways are offered, each with the number of its hits and only
+  where that number is above 0: "Search all bundles" (without `folder`
+  and `bundle`, with the filters) where a choice is made, "Search without
+  filters" (with the choice) where filters are set; the first one stands
+  out as the main action. Each costs one more search of the index, only
+  after no hit.
+
+The next determination gets the letters EO.

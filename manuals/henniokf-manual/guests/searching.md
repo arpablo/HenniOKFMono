@@ -3,7 +3,7 @@ type: Guide
 title: Searching
 description: The search field with its suggestions, where a search looks - folders and bundles -, the search page, its filters and "Current only".
 tags: [manual, guests, search]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T23:30:00Z" }
 ---
 
 # The search field
@@ -40,11 +40,14 @@ finds "cleaning"; quote a phrase to find it as a whole.
 
 The search page shows the same **Search in** as the field. Each bundle
 in its list carries the number of its hits, so you see where a word
-stands before you choose; a change searches again at once.
+stands before you choose; a change searches again at once. Right below
+it a line says how many hits there are and where they were found, such
+as "12 results in Knowledge".
 
 ![A search in the folder Knowledge](../images/search-in-folder.png)
 
-The filters narrow the hits further:
+The filters narrow the hits further. They stand behind the button
+**Filter**, which says how many are set; **Apply** searches with them.
 
 | Filter | Values |
 | --- | --- |
@@ -56,6 +59,15 @@ The filters narrow the hits further:
 **Current only** leaves out deprecated pages and pages with an unknown
 status, and shows the replacement of a deprecated page instead. Drafts
 stay.
+
+Every filter that is set stands as a chip below the count; its cross
+removes it and searches again, **Remove all filters** removes them all.
+
+When a search finds nothing, the page offers to look more widely with
+the same words: **Search all bundles** when you chose folders or
+bundles, **Search without filters** when filters are set, each with the
+number of hits it would bring. Only a way that finds something is
+offered.
 
 The results come in pages; **Previous** and **Next** turn them.
 

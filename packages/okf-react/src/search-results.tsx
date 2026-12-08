@@ -11,12 +11,15 @@ import {
   type Segment,
 } from "@okfmono/okf-index/search";
 import { format } from "./i18n";
+import { CloseIcon } from "./icons";
 import type { OkfLabels } from "./labels-en";
 import { CompactMarkers } from "./markers";
 
 /**
- * The parts of a search page: the count, the filter by bundle, the facets as
- * fields of a form, the hits with excerpt and markers, and the paging. The
+ * The parts of a search page: the count with where it looked, the filter by
+ * bundle, the facets as fields of a form behind "Filter", the filters set as
+ * chips, the ways to search more widely after no hit, the hits with excerpt
+ * and markers, and the paging. The
  * state of a search stands in the address: the facets are fields of the
  * application's form with method GET (names as `readFilter()` of
  * `@okfmono/okf-index/search` reads them), the bundle filter and the paging
@@ -35,12 +38,21 @@ export function Excerpt({ segments }: { segments: Segment[] }) {
   );
 }
 
-/** How many hits, and which of them this page shows. */
+/** The text of a number of hits, "1 result" or "{n} results". */
+export function countText(n: number, t: Pick<OkfLabels, "search">): string {
+  return format(n === 1 ? t.search.countOne : t.search.count, { n });
+}
+
+/**
+ * How many hits, which of them this page shows, and with `where` where the
+ * search looked: "12 results in Machines and Lamp Manual".
+ */
 export function ResultCount({
   q,
   total,
   from,
   to,
+  where,
   t,
 }: {
   q: string;
@@ -49,18 +61,127 @@ export function ResultCount({
   from: number;
   /** The number of the last hit shown. */
   to: number;
+  /** Where the search looked, as words; without it the count stands alone. */
+  where?: string;
   t: OkfLabels;
 }) {
+  const S = t.search;
+  const range = from > 1 || to < total;
   const text =
-    total === 0
-      ? format(t.search.none, { q })
-      : from > 1 || to < total
-        ? format(t.search.countRange, { n: total, from, to })
-        : format(total === 1 ? t.search.countOne : t.search.count, { n: total });
+    where === undefined
+      ? total === 0
+        ? format(S.none, { q })
+        : range
+          ? format(S.countRange, { n: total, from, to })
+          : countText(total, t)
+      : total === 0
+        ? format(S.noneIn, { q, where })
+        : range
+          ? format(S.countRangeIn, { n: total, from, to, where })
+          : format(total === 1 ? S.countOneIn : S.countIn, { n: total, where });
   return (
     <p className="okf-result-count" aria-live="polite">
       {text}
     </p>
+  );
+}
+
+/** The names of the folders and bundles a search looks in, or "all bundles". */
+export function scopeWords(names: string[], locale: string, t: Pick<OkfLabels, "search">) {
+  if (names.length === 0) return t.search.everywhere;
+  return new Intl.ListFormat(locale, { type: "conjunction" }).format(names);
+}
+
+/** The names of the filter fields, as `readFilter()` of `@okfmono/okf-index/search` reads them. */
+export const FILTER_FIELDS = ["type", "status", "tier", "stale", "current"] as const;
+export type FilterField = (typeof FILTER_FIELDS)[number];
+
+/** The filters that are set, each with its name and value in words. */
+export function activeFilters(
+  filter: SearchFilter,
+  t: OkfLabels,
+): Array<{ field: FilterField; text: string }> {
+  const S = t.search;
+  const out: Array<{ field: FilterField; text: string }> = [];
+  if (filter.type) out.push({ field: "type", text: `${S.type}: ${filter.type}` });
+  if (filter.status) {
+    out.push({ field: "status", text: `${S.status}: ${S.statusValues[filter.status]}` });
+  }
+  if (filter.tier) out.push({ field: "tier", text: `${S.tier}: ${t.trust.tier[filter.tier]}` });
+  if (filter.stale) {
+    out.push({ field: "stale", text: `${S.stale}: ${S.staleValues[filter.stale]}` });
+  }
+  if (filter.current) out.push({ field: "current", text: S.current });
+  return out;
+}
+
+/**
+ * The filters that are set, as chips: each a link to the same search
+ * without it, and with more than one a link without any.
+ */
+export function ActiveFilters({
+  filter,
+  href,
+  t,
+}: {
+  filter: SearchFilter;
+  /** The address of the search without the named filters. */
+  href: (remove: readonly FilterField[]) => string;
+  t: OkfLabels;
+}) {
+  const active = activeFilters(filter, t);
+  if (active.length === 0) return null;
+  const S = t.search;
+  return (
+    <ul className="okf-active-filters" aria-label={S.active}>
+      {active.map((a) => (
+        <li key={a.field}>
+          <Link
+            href={href([a.field])}
+            className="okf-active-filter"
+            aria-label={format(S.removeFilter, { name: a.text })}
+          >
+            {a.text}
+            <CloseIcon />
+          </Link>
+        </li>
+      ))}
+      {active.length > 1 && (
+        <li>
+          <Link href={href(FILTER_FIELDS)} className="okf-active-filters__clear">
+            {S.clearFilters}
+          </Link>
+        </li>
+      )}
+    </ul>
+  );
+}
+
+/**
+ * What to try when a search found nothing: the same words in every bundle,
+ * or without the filters, each with the number of its hits. Only a way
+ * that finds something is offered.
+ */
+export function WiderSearch({
+  ways,
+  t,
+}: {
+  ways: Array<{ kind: "scope" | "filters"; href: string; total: number }>;
+  t: OkfLabels;
+}) {
+  const found = ways.filter((w) => w.total > 0);
+  if (found.length === 0) return null;
+  const S = t.search;
+  return (
+    <nav aria-label={S.wider} className="okf-wider-search">
+      {found.map((w) => (
+        <Link key={w.kind} href={w.href} className="okf-wider-search__link">
+          {format(w.kind === "scope" ? S.widenScope : S.dropFilters, {
+            count: countText(w.total, t),
+          })}
+        </Link>
+      ))}
+    </nav>
   );
 }
 
@@ -134,16 +255,20 @@ const countOf = (counts: FacetCount[] | undefined, value: string) =>
 
 /**
  * The facets type, status, trust and review and "Current only", as fields of
- * the application's search form. The values of type are those among the
- * hits; a chosen one stays even without hits.
+ * the application's search form, behind the button "Filter", which names
+ * how many are set; "Apply" sends the form. The values of type are those
+ * among the hits; a chosen one stays even without hits.
  */
 export function SearchFacets({
   result,
   filter,
+  open = false,
   t,
 }: {
   result: Pick<SearchResult, "facets"> | null;
   filter: SearchFilter;
+  /** Whether the fields stand open at first. */
+  open?: boolean;
   t: OkfLabels;
 }) {
   const S = t.search;
@@ -152,57 +277,66 @@ export function SearchFacets({
     types.push({ value: filter.type, title: filter.type, count: 0 });
   }
   types.sort((a, b) => a.title.localeCompare(b.title));
+  const set = activeFilters(filter, t).length;
   return (
-    <fieldset className="okf-facets">
-      <legend className="okf-facets__legend">{S.filters}</legend>
-      <div className="okf-facets__fields">
-        <FacetSelect
-          name="type"
-          label={S.type}
-          any={S.any}
-          value={filter.type ?? null}
-          options={types}
-        />
-        <FacetSelect
-          name="status"
-          label={S.status}
-          any={S.any}
-          value={filter.status ?? null}
-          options={STATUS_VALUES.map((v) => ({
-            value: v,
-            title: S.statusValues[v],
-            count: countOf(result?.facets.status, v),
-          }))}
-        />
-        <FacetSelect
-          name="tier"
-          label={S.tier}
-          any={S.any}
-          value={filter.tier ?? null}
-          options={TRUST_TIERS.map((v) => ({
-            value: v,
-            title: t.trust.tier[v],
-            count: countOf(result?.facets.tier, v),
-          }))}
-        />
-        <FacetSelect
-          name="stale"
-          label={S.stale}
-          any={S.any}
-          value={filter.stale ?? null}
-          options={STALE_VALUES.map((v) => ({
-            value: v,
-            title: S.staleValues[v],
-            count: countOf(result?.facets.stale, v),
-          }))}
-        />
-      </div>
-      <label className="okf-facets__current">
-        <input type="checkbox" name="current" value="1" defaultChecked={filter.current} />
-        {S.current}
-      </label>
-      <p className="okf-facets__hint">{S.currentHint}</p>
-    </fieldset>
+    <details className="okf-facets" open={open}>
+      <summary className="okf-facets__button">
+        {set > 0 ? format(S.filterButtonCount, { n: set }) : S.filterButton}
+      </summary>
+      <fieldset className="okf-facets__body">
+        <legend className="sr-only">{S.filters}</legend>
+        <div className="okf-facets__fields">
+          <FacetSelect
+            name="type"
+            label={S.type}
+            any={S.any}
+            value={filter.type ?? null}
+            options={types}
+          />
+          <FacetSelect
+            name="status"
+            label={S.status}
+            any={S.any}
+            value={filter.status ?? null}
+            options={STATUS_VALUES.map((v) => ({
+              value: v,
+              title: S.statusValues[v],
+              count: countOf(result?.facets.status, v),
+            }))}
+          />
+          <FacetSelect
+            name="tier"
+            label={S.tier}
+            any={S.any}
+            value={filter.tier ?? null}
+            options={TRUST_TIERS.map((v) => ({
+              value: v,
+              title: t.trust.tier[v],
+              count: countOf(result?.facets.tier, v),
+            }))}
+          />
+          <FacetSelect
+            name="stale"
+            label={S.stale}
+            any={S.any}
+            value={filter.stale ?? null}
+            options={STALE_VALUES.map((v) => ({
+              value: v,
+              title: S.staleValues[v],
+              count: countOf(result?.facets.stale, v),
+            }))}
+          />
+        </div>
+        <label className="okf-facets__current">
+          <input type="checkbox" name="current" value="1" defaultChecked={filter.current} />
+          {S.current}
+        </label>
+        <p className="okf-facets__hint">{S.currentHint}</p>
+        <button type="submit" className="okf-facets__apply">
+          {S.apply}
+        </button>
+      </fieldset>
+    </details>
   );
 }
 
