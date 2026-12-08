@@ -231,6 +231,11 @@ On 2026-12-06:
     not be a UUID. So it names a concept across bundles, and parallel
     bundles of a translation are related by it alone: determination ET
     (`x-scp-bundle-id`) is withdrawn. Determination EU.
+51. **The keys of the profile in one map** (2026-12-08): every key of
+    the profile lies in a map under the extension key `x-scp`
+    (`x-scp: { id, revision, lang }`, at the root `profile` and
+    `lang`), not as flat keys `x-scp-...`. This replaces that part of
+    determination ER. Determination EV.
 
 ## Determined by Claude, confirmed
 
@@ -1054,4 +1059,11 @@ On 2026-12-08, confirmed with decision 47:
   producer has no namespace of its own. The same id in one language in
   two bundles marks copies of one concept, the higher revision wins.
 
-The next determination gets the letters EV.
+- **EV. The map `x-scp`** (decision 51): its keys carry no prefix
+  `x-`; a value that is no mapping gives the finding `scp-not-mapping`
+  and the page is read without the profile; a key the profile does not
+  define is kept and ignored with `scp-key-unknown`, and a producer adds
+  no key of its own to the map. Whether `x-scp` should rather be named
+  with two parts, as `x-<producer>-<name>`, is an open question.
+
+The next determination gets the letters EW.

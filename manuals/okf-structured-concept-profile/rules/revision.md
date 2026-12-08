@@ -3,17 +3,18 @@ type: Specification
 title: Revision number
 description: A whole number that counts the changes of the meaning of a concept.
 tags: [profile, revision, change]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T17:10:00Z" }
-x-scp-id: urn:uuid:9f3a7c25-4b1e-4d08-a6f7-2c58e0b9d1a4
-x-scp-revision: 2
+generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
+x-scp:
+  id: urn:uuid:9f3a7c25-4b1e-4d08-a6f7-2c58e0b9d1a4
+  revision: 3
 ---
 
 # Form
 
-The revision number is the value of `x-scp-revision`: a whole number
-of 1 or more, written as a YAML integer (`x-scp-revision: 3`). A
+The revision number is the value of `x-scp.revision`: a whole number
+of 1 or more, written as a YAML integer (`revision: 3`). A
 consumer SHOULD also accept the same number as a string
-(`x-scp-revision: "3"`).
+(`revision: "3"`).
 
 When the key is absent, the concept has no stated revision. A consumer
 treats it as revision 1 when it compares.

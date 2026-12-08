@@ -3,31 +3,49 @@ type: Specification
 title: Declaring the profile
 description: The root index.md names the version of the profile and the language of the bundle.
 tags: [profile, declaration, root]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T17:20:00Z" }
-x-scp-id: urn:uuid:2e9b5d17-8a3c-4f60-9c4e-7b1a06d5f382
-x-scp-revision: 3
+generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
+x-scp:
+  id: urn:uuid:2e9b5d17-8a3c-4f60-9c4e-7b1a06d5f382
+  revision: 4
 ---
 
-# The key `x-scp-profile`
+# The map `x-scp`
+
+Every key of the profile lies in one map, the value of the extension
+key `x-scp`, at the root and on a page. The keys in the map need no
+prefix `x-` of their own: OKF names extension keys by their key at the
+top level. In these pages `x-scp.id` stands for the key `id` in that
+map.
+
+* The value of `x-scp` MUST be a mapping. Where it is not, a consumer
+  reports `scp-not-mapping` and reads the page as without the profile.
+* A consumer ignores a key in the map that the version of the profile
+  does not define, keeps it, and reports `scp-key-unknown`. A later
+  version of the profile may define more keys; a producer MUST NOT add
+  keys of its own to the map, but may add its own extension keys beside
+  it, as OKF allows.
+
+# The key `x-scp.profile`
 
 A bundle uses the profile when the front matter of its root `index.md`
-has the key `x-scp-profile` with the version of the profile as a
+has the key `x-scp.profile` with the version of the profile as a
 quoted string:
 
 ```yaml
 ---
 okf_version: "0.3"
 title: Plant handbook
-x-scp-profile: "0.1"
-x-scp-lang: de
+x-scp:
+  profile: "0.1"
+  lang: de
 ---
 ```
 
 * A producer MUST quote the version, as OKF asks for every value that
   looks like a number.
 * A consumer MUST apply the rules of the profile only to a bundle that
-  declares it. In a bundle without the declaration, keys `x-scp-...`
-  are ordinary extension keys: kept and shown, nothing more.
+  declares it. In a bundle without the declaration, the key `x-scp`
+  is an ordinary extension key: kept and shown, nothing more.
 * A consumer that does not know the declared version SHOULD apply the
   rules of the newest version it knows and report `scp-version-unknown`.
 
@@ -35,7 +53,7 @@ The profile belongs to OKF v0.3. A bundle that declares an earlier
 `okf_version` may still declare the profile; the rules do not depend on
 the version of OKF.
 
-# The key `x-scp-lang` at the root
+# The key `x-scp.lang` at the root
 
 The language of the bundle, as a BCP 47 tag (see
 [Language](language.md)). It is the language of every page that names
@@ -45,5 +63,5 @@ none of its own. A producer SHOULD set it.
 
 An `index.md` below the root has no front matter in OKF and so no
 concept id; neither has a `log.md`. The root `index.md` declares the
-profile but is not a concept and carries no `x-scp-id`. The profile
+profile but is not a concept and carries no `x-scp.id`. The profile
 gives an identity only to concepts, the pages with a `type`.

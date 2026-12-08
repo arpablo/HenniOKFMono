@@ -3,14 +3,17 @@ type: Note
 title: Open questions
 description: What this draft only guesses and what still has to be decided.
 tags: [profile, draft, questions]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T17:20:00Z" }
-x-scp-id: urn:uuid:c7e14b92-3f08-4a6d-b5e2-9d01f8a3c476
-x-scp-revision: 3
+generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
+x-scp:
+  id: urn:uuid:c7e14b92-3f08-4a6d-b5e2-9d01f8a3c476
+  revision: 4
 ---
 
 # Decided
 
 * **The name** is *OKF Structured Concept Profile*.
+* **One map**: every key of the profile lies in a map under the
+  extension key `x-scp`, not as flat keys `x-scp-...`.
 * **The concept id is optional**: a concept may have none, and a
   missing id is no finding.
 * **The concept id is a URN** of any namespace, not necessarily
@@ -22,10 +25,8 @@ x-scp-revision: 3
 
 # Guessed in this draft, to be confirmed
 
-1. **Extension keys with the producer `scp`**: `x-scp-profile`,
-   `x-scp-id`, `x-scp-revision`, `x-scp-lang`, flat beside the keys of
-   OKF. A nested map `x-scp: { id, revision, lang }` would also be
-   valid OKF; flat keys are easier to read and to search.
+1. **The keys in the map**: `profile`, `id`, `revision`, `lang`; no
+   other key of a producer in the map (`scp-key-unknown`).
 2. **Absent keys**: the revision MAY be absent and counts as 1; the
    language comes from the root when the page names none.
 3. **The URN** of the id: `uuid` offered where a producer has no
@@ -40,12 +41,16 @@ x-scp-revision: 3
 # Open
 
 * Should the profile name the **original language** of a concept, for
-  example with `x-scp-original: true`?
+  example with `x-scp.original: true`?
 * Should a body link be able to point at a **concept id** in place of a
   path? OKF turns only `http`, `https` and `mailto` into links, so a
   link to `urn:uuid:...` would be plain text, with a finding, in every
-  other reader. A front matter key such as `x-scp-related: [ids]`
+  other reader. A front matter key such as `x-scp.related: [ids]`
   would not.
+* OKF names extension keys `x-<producer>-<name>`. `x-scp` has only one
+  part; every reader takes it, since only the prefix `x-` counts, but a
+  name of two parts such as `x-okf-scp` would follow the convention
+  exactly. Which one?
 * Should other namespaces than `uuid` be limited, for example to
   registered ones?
 * How does the bundle viewer show it: comments hung on the concept id,

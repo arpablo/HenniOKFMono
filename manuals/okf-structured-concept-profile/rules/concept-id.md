@@ -3,14 +3,15 @@ type: Specification
 title: Concept id
 description: "The lasting name of a concept, a URN of any namespace: its form, its uniqueness, and what happens on a move, a split or a merge."
 tags: [profile, identity, concept-id, urn]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T17:20:00Z" }
-x-scp-id: urn:uuid:8b0c6f1e-2d4a-4f3b-9a51-6e7d2c9f0a13
-x-scp-revision: 3
+generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
+x-scp:
+  id: urn:uuid:8b0c6f1e-2d4a-4f3b-9a51-6e7d2c9f0a13
+  revision: 4
 ---
 
 # Form
 
-The concept id is the value of `x-scp-id`: a **URN** as RFC 8141
+The concept id is the value of `x-scp.id`: a **URN** as RFC 8141
 defines it, `urn:<NID>:<NSS>`, written as a string.
 
 * Any namespace is allowed. A producer that has names of its own, such

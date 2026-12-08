@@ -3,22 +3,23 @@ type: Specification
 title: Language
 description: The language of a page as a BCP 47 tag, and translations as pages with the same concept id.
 tags: [profile, language, translation]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T17:20:00Z" }
-x-scp-id: urn:uuid:64d0e8b1-7f2a-4c95-8e3b-1a9c5f07d26e
-x-scp-revision: 3
+generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
+x-scp:
+  id: urn:uuid:64d0e8b1-7f2a-4c95-8e3b-1a9c5f07d26e
+  revision: 4
 ---
 
 # Form
 
-The language is the value of `x-scp-lang`: a language tag of BCP 47,
+The language is the value of `x-scp.lang`: a language tag of BCP 47,
 such as `en`, `de`, `de-AT` or `pt-BR`. Case does not matter; a
 producer SHOULD write the language in lowercase and the region in
 uppercase.
 
 The language of a page is
 
-1. its own `x-scp-lang`, else
-2. the `x-scp-lang` of the root `index.md`, else
+1. its own `x-scp.lang`, else
+2. the `x-scp.lang` of the root `index.md`, else
 3. unknown.
 
 The key names the language of the body and of `title` and
@@ -34,7 +35,7 @@ concept. Each is a page of its own with its own path; the paths need
 not be related.
 
 **In parallel bundles.** One bundle per language, each with its own
-`x-scp-lang` at the root. A concept in one of them and a concept with
+`x-scp.lang` at the root. A concept in one of them and a concept with
 the same concept id in another are translations of one concept: the
 [concept id](concept-id.md) is a URN and names the concept in every
 bundle, so no key is needed to relate the bundles.
@@ -54,7 +55,7 @@ For both ways:
 * A consumer that shows a concept SHOULD offer its other languages,
   and MAY pick the one that fits the reader.
 
-A bundle with one language needs no `x-scp-lang` on its pages: the
+A bundle with one language needs no `x-scp.lang` on its pages: the
 key at the root says it once.
 
 The profile does not say which translation was the original. Whether
