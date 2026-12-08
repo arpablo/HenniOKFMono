@@ -151,6 +151,8 @@ On 2026-12-06:
     "Determined by Claude, confirmed".
 37. **The boxes of the handbooks in different colours** (2026-12-08):
     a box of one colour for every kind is not logical. Determination EE.
+38. **Determination EE confirmed** (2026-12-08), as it stands below under
+    "Determined by Claude, confirmed".
 
 ## Determined by Claude, confirmed
 
@@ -460,6 +462,21 @@ Confirmed with decision 36 (2026-12-08):
   their titles. The text of the role agent names commenting too.
   `tests/knowledge.test.ts` checks all three bundles.
 
+Confirmed with decision 38 (2026-12-08):
+
+- **EE. Alerts in the colour of their kind** (decision 37): the bundles
+  write a box as an alert of GitHub, a blockquote whose first line is
+  only `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]`,
+  so that GitHub shows it in colour too and any other reader a plain
+  blockquote. `OkfMarkdown` shows it under the title of its kind in the
+  language of the UI (Note/Hinweis, Tip/Tipp, Important/Wichtig,
+  Warning/Warnung, Caution/Vorsicht): note blue (the accent), tip green
+  (the colour of human-reviewed), important purple, warning amber,
+  caution red, from the existing tokens. A marker with text after it on
+  the same line is no alert, as on GitHub. The handbooks rename their
+  boxes to the kinds: Tip stays, Remember becomes Important, Warning
+  stays, Technical stuff becomes Note.
+
 ## Determined by Claude, unconfirmed
 
 - **CD. The descriptions for agents** are ported as they are: `/llms.txt`,
@@ -764,18 +781,5 @@ Confirmed with decision 36 (2026-12-08):
   nearest one. The links of the state, the filter and its reset start at
   page 1; the count above the list names every comment after the
   filters. `Paging` takes only the labels of the search.
-
-- **EE. Alerts in the colour of their kind** (decision 37): the bundles
-  write a box as an alert of GitHub, a blockquote whose first line is
-  only `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]`,
-  so that GitHub shows it in colour too and any other reader a plain
-  blockquote. `OkfMarkdown` shows it under the title of its kind in the
-  language of the UI (Note/Hinweis, Tip/Tipp, Important/Wichtig,
-  Warning/Warnung, Caution/Vorsicht): note blue (the accent), tip green
-  (the colour of human-reviewed), important purple, warning amber,
-  caution red, from the existing tokens. A marker with text after it on
-  the same line is no alert, as on GitHub. The handbooks rename their
-  boxes to the kinds: Tip stays, Remember becomes Important, Warning
-  stays, Technical stuff becomes Note.
 
 The next determination gets the letters EF.
