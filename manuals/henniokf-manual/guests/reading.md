@@ -59,8 +59,9 @@ On a phone the menu stands behind a button.
 - **Graph**: the page with its neighbours, small, and a link to the
   graph of the whole bundle.
 
-The panel always opens on **Details** and goes back to it on the next
-page. A footnote that points to a source, or the badge of trust, opens
+The panel opens on **Details** at first and then keeps the view you
+chose: whoever follows the graph from page to page sees the graph of
+each next page. A footnote that points to a source, or the badge of trust, opens
 it at the right place. Escape or **Close** closes it.
 
 On a wide screen **Pin** turns the panel into a column on the right,

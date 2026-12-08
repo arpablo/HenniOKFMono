@@ -136,7 +136,7 @@ State: 2026-12-06.
 | `linked-from.tsx` | the panel "Linked from" | `LinkedFrom` |
 | `local-graph.tsx` | the panel of the local graph, or embedded without it (client) | `LocalGraph` |
 | `page-panel.tsx` | the panel of a page with "Details" and "Graph", over the page or pinned (client) | `PagePanel`, `PagePanelButton`, `PagePanelLabels`, `PAGE_PANEL_WIDE`, `useWide`, `usePagePanelDocked` |
-| `page-panel-state.ts` | the state of the panel of a page and `revealElement` (client) | `usePagePanel`, `openPagePanel`, `closePagePanel`, `showPagePanelView`, `pinPagePanel`, `viewAt`, `revealElement`, `setPagePanelPlace` |
+| `page-panel-state.ts` | the state of the panel of a page and `revealElement` (client) | `usePagePanel`, `openPagePanel`, `closePagePanel`, `showPagePanelView`, `pinPagePanel`, `revealElement`, `setPagePanelPlace` |
 | `tags.tsx` | the tag cloud, the cloud of the types and the pages of a tag or a type | `TagCloud`, `TypeCloud`, `TaggedPages` |
 | `markdown.tsx` | the renderer of a body, with the alerts of GitHub | `RenderContext`, `RenderLabels`, `ALERT_KINDS`, `AlertKind`, `headingId`, `placeId`, `OkfMarkdown` |
 | `markers.tsx` | compact markers and their words | `CompactMarkers`, `outlineSuffix` |

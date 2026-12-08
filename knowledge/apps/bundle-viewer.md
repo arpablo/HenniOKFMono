@@ -62,7 +62,9 @@ as `panel`) holds two views. "Details": the head line (type, resource,
 tags, last changed), the sources, the provenance, the contract card,
 "Linked from" and all front matter. "Graph": the local graph of the page
 (`LocalGraph` with `embedded`) and a link to the graph of the bundle. It
-opens on "Details" and returns to it on the next page; from 90rem on it
+opens on "Details" at first and keeps the chosen view from page to page,
+so that a link followed in the graph shows the graph of the next page;
+from 90rem on it
 can be pinned as a column, and the view widens by that column
 (`max-w-[97.5rem]`), so that the text keeps its width. The details stay in
 the document while the panel is closed: a footnote to a source or the

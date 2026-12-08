@@ -319,7 +319,8 @@ Update after every step.
   (`page-panel` of `@okfmono/okf-react`), over the page or pinned as a
   column from 90rem on; the reading bar on a phone has "Contents" and
   "About the page"; the head of a page keeps the title, the badges and
-  the notices. Next, each after the user's agreement: the search, comments
+  the notices; the view is kept from page to page (decision 44). Next,
+  each after the user's agreement: the search, comments
   at the paragraph, the start page, boxes of warnings.
 
 ## Open

@@ -184,6 +184,11 @@ On 2026-12-06:
     "Details". First this step; the search, comments at the paragraph,
     the start page and boxes of warnings follow one by one, each after
     the user's agreement. Determination EM.
+44. **Determinations EH to EM confirmed, the view of the panel kept**
+    (2026-12-08): EH to EM as they stand below under "Determined by
+    Claude, confirmed". Keeping the view of the panel from page to page
+    is better: whoever follows a link in the graph sees the graph of the
+    next page. This replaces the return to "Details" of decision 43.
 
 ## Determined by Claude, confirmed
 
@@ -533,6 +538,91 @@ On 2026-12-08, confirmed with decision 41:
   the quickstart; the installation with Docker has none, since the Docker
   Manager and a terminal are outside the viewer.
 
+On 2026-12-08, confirmed with decision 44:
+
+- **EH. A broken library file and the state of the sources** (from a
+  review, 2026-12-08): a library file that is not JSON, no object, or
+  has no list `sources` cannot be taken; the last state stays with the
+  reason, the index and the fetched sources are not touched, and before
+  any state the library is empty. `"sources": []` is a library without
+  sources; a faulty entry is still left out alone. The answer of
+  `POST /sync` adds `sources`, each with `id` and `state`: `read`,
+  `cached` (fetching failed, the last fetched state was read) or `failed`
+  (nothing to read); the status stays 200, and the reason stands on
+  `/status`, not in the answer.
+
+- **EI. The backup service** (from a review, 2026-12-08): old archives
+  are removed only after a backup that succeeded and was checked; while
+  backups fail, all stay. `--once` runs one backup and exits with 1 when
+  it failed, for the workflow and the tests. The workflow "Image" runs
+  the service so against the data directory of the started image,
+  restores the archive into a fresh directory and starts a second
+  container on it without `OKF_LIBRARY`; the restore of accounts,
+  comments with replies and the library is checked in
+  `tests/backup.test.ts`, since an account in the workflow would need the
+  setup by hand. A second copy on another machine is not built: its
+  target is for the user to choose.
+
+- **EJ. Comments paged by the database** (from a review, 2026-12-08):
+  `pageOfComments()` counts with `COUNT(*)` and pages with `LIMIT` and
+  `OFFSET`, the replies only of that page; `commentChoices()` gives the
+  bundles and authors of the filters (the name of the latest change of
+  each). A set of bundles goes to SQLite as one JSON array
+  (`json_each`). `CommentsPage` takes `bundleTitle` for the names of the
+  bundles among the choices. `McpCommentStore.list` takes the bundles,
+  `limit` and `offset` and gives `{ total, comments }`. An index
+  `page_comment_changed` on `(changed, id)`.
+
+- **EK. The lasting identity of a page** (decision 42): the index gives
+  it, without writing into a bundle: the bundle as `dir:` and its
+  `directory` (the source id, or `<source id>/<name>` in a collection),
+  which does not depend on the order of the sources; the page as
+  `route:` and its route. The prefixes leave room for `id:<id>` from the
+  profile of decision 42. Renaming a source changes the identity of its
+  bundles. `@okfmono/okf-comments` does not import the index: the
+  application hands over a `PlaceResolver` (`identityPlaces` of
+  `@okfmono/okf-next`, set in `configureInstance()`). Comments get the
+  columns `bundle_ref` and `page_ref` beside `bundle` and `route`, which
+  keep the address of writing; the table `rating` is rebuilt with the
+  key account, `bundle_ref`, `page_ref`. Records of before, and records
+  written while the index did not know the bundle, carry
+  `slug:<slug>`; `adoptPlaces()` gives them the lasting identity at the
+  setup of the instance and after each build of the index, where the
+  index knows the slug, and they are found by their address until then.
+  A record whose bundle is gone keeps its address and stays.
+
+- **EL. A place found again by its excerpt** (decision 42): in the
+  browser, when the element ID of a comment is not on the page, the
+  places of the same kind are compared with its excerpt by the trigrams
+  of their normal text (Dice coefficient); the best one counts when it
+  reaches 0.6 and leads the second by 0.1. An image is found only by the
+  same file name. Otherwise the comment stands with the page as a whole,
+  marked "Place no longer found" with its excerpt, as before. The stored
+  element ID is not changed; the place is found anew on each visit.
+
+- **EM. The panel of a page** (decision 43): the button is called
+  "About the page" ("Zur Seite"), the views "Details" and "Graph", the
+  pin "Pin" and "Unpin" ("Anheften", "Lösen"); the button of the
+  contents in the reading bar is called "Contents" ("Inhalt"), its
+  accessible name stays the long one. The panel can be pinned from a
+  width of 90rem (1440px) on; pinned, it is 20rem wide and the view
+  widens from 75rem to 97.5rem, so that the text keeps at least about
+  44rem; below that width a pinned panel lays over the page when opened.
+  Over the page it is at most 28rem wide, 92% on a phone, a modal
+  dialog with the focus inside. Open holds for one address; the view is kept
+  from page to page (decision 44), and a footnote or badge that points
+  into the details opens "Details"; pinned is kept in `localStorage`. "Details" holds the head line (type,
+  resource, tags, last changed), the sources, the provenance, the
+  contract card, "Linked from" and all front matter; at the head stay
+  the type, the title, the description, the badges, the notice of
+  staleness and the banner of a deprecated page, which moves from the
+  top of the body to the head. The details stay in the document while
+  the panel is closed, so that a footnote to a source and the tier badge
+  open the panel at their target. On a phone "Page n of m" is left out
+  of the reading bar below 640px, and the breadcrumb leaves out the
+  bundle, which the bar names. The header keeps its width while the
+  panel is pinned.
+
 ## Determined by Claude, unconfirmed
 
 - **CD. The descriptions for agents** are ported as they are: `/llms.txt`,
@@ -837,87 +927,5 @@ On 2026-12-08, confirmed with decision 41:
   nearest one. The links of the state, the filter and its reset start at
   page 1; the count above the list names every comment after the
   filters. `Paging` takes only the labels of the search.
-
-- **EH. A broken library file and the state of the sources** (from a
-  review, 2026-12-08): a library file that is not JSON, no object, or
-  has no list `sources` cannot be taken; the last state stays with the
-  reason, the index and the fetched sources are not touched, and before
-  any state the library is empty. `"sources": []` is a library without
-  sources; a faulty entry is still left out alone. The answer of
-  `POST /sync` adds `sources`, each with `id` and `state`: `read`,
-  `cached` (fetching failed, the last fetched state was read) or `failed`
-  (nothing to read); the status stays 200, and the reason stands on
-  `/status`, not in the answer.
-
-- **EI. The backup service** (from a review, 2026-12-08): old archives
-  are removed only after a backup that succeeded and was checked; while
-  backups fail, all stay. `--once` runs one backup and exits with 1 when
-  it failed, for the workflow and the tests. The workflow "Image" runs
-  the service so against the data directory of the started image,
-  restores the archive into a fresh directory and starts a second
-  container on it without `OKF_LIBRARY`; the restore of accounts,
-  comments with replies and the library is checked in
-  `tests/backup.test.ts`, since an account in the workflow would need the
-  setup by hand. A second copy on another machine is not built: its
-  target is for the user to choose.
-
-- **EJ. Comments paged by the database** (from a review, 2026-12-08):
-  `pageOfComments()` counts with `COUNT(*)` and pages with `LIMIT` and
-  `OFFSET`, the replies only of that page; `commentChoices()` gives the
-  bundles and authors of the filters (the name of the latest change of
-  each). A set of bundles goes to SQLite as one JSON array
-  (`json_each`). `CommentsPage` takes `bundleTitle` for the names of the
-  bundles among the choices. `McpCommentStore.list` takes the bundles,
-  `limit` and `offset` and gives `{ total, comments }`. An index
-  `page_comment_changed` on `(changed, id)`.
-
-- **EK. The lasting identity of a page** (decision 42): the index gives
-  it, without writing into a bundle: the bundle as `dir:` and its
-  `directory` (the source id, or `<source id>/<name>` in a collection),
-  which does not depend on the order of the sources; the page as
-  `route:` and its route. The prefixes leave room for `id:<id>` from the
-  profile of decision 42. Renaming a source changes the identity of its
-  bundles. `@okfmono/okf-comments` does not import the index: the
-  application hands over a `PlaceResolver` (`identityPlaces` of
-  `@okfmono/okf-next`, set in `configureInstance()`). Comments get the
-  columns `bundle_ref` and `page_ref` beside `bundle` and `route`, which
-  keep the address of writing; the table `rating` is rebuilt with the
-  key account, `bundle_ref`, `page_ref`. Records of before, and records
-  written while the index did not know the bundle, carry
-  `slug:<slug>`; `adoptPlaces()` gives them the lasting identity at the
-  setup of the instance and after each build of the index, where the
-  index knows the slug, and they are found by their address until then.
-  A record whose bundle is gone keeps its address and stays.
-
-- **EL. A place found again by its excerpt** (decision 42): in the
-  browser, when the element ID of a comment is not on the page, the
-  places of the same kind are compared with its excerpt by the trigrams
-  of their normal text (Dice coefficient); the best one counts when it
-  reaches 0.6 and leads the second by 0.1. An image is found only by the
-  same file name. Otherwise the comment stands with the page as a whole,
-  marked "Place no longer found" with its excerpt, as before. The stored
-  element ID is not changed; the place is found anew on each visit.
-
-- **EM. The panel of a page** (decision 43): the button is called
-  "About the page" ("Zur Seite"), the views "Details" and "Graph", the
-  pin "Pin" and "Unpin" ("Anheften", "Lösen"); the button of the
-  contents in the reading bar is called "Contents" ("Inhalt"), its
-  accessible name stays the long one. The panel can be pinned from a
-  width of 90rem (1440px) on; pinned, it is 20rem wide and the view
-  widens from 75rem to 97.5rem, so that the text keeps at least about
-  44rem; below that width a pinned panel lays over the page when opened.
-  Over the page it is at most 28rem wide, 92% on a phone, a modal
-  dialog with the focus inside. Open and the view hold for one address;
-  pinned is kept in `localStorage`. "Details" holds the head line (type,
-  resource, tags, last changed), the sources, the provenance, the
-  contract card, "Linked from" and all front matter; at the head stay
-  the type, the title, the description, the badges, the notice of
-  staleness and the banner of a deprecated page, which moves from the
-  top of the body to the head. The details stay in the document while
-  the panel is closed, so that a footnote to a source and the tier badge
-  open the panel at their target. On a phone "Page n of m" is left out
-  of the reading bar below 640px, and the breadcrumb leaves out the
-  bundle, which the bar names. The header keeps its width while the
-  panel is pinned.
 
 The next determination gets the letters EN.

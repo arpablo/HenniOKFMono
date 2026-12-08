@@ -11,18 +11,18 @@ import {
   setPagePanelPlace,
   showPagePanelView,
   usePagePanel,
-  viewAt,
 } from "./page-panel-state";
 
 /**
  * The panel of a page on the right: what stands around the text of a page
  * (its details: tags, date, sources, provenance, links to it, front matter)
- * and its graph, as two views. It opens with "Details"; the graph is a small
- * view, drawn only while it is chosen. Closed, it lays over the page from the
- * right and leaves the reading position as it was. On wide screens
- * (`PAGE_PANEL_WIDE`) it can be pinned and then stands as a column beside
- * the text. Moving to another page closes it and brings it back to
- * "Details".
+ * and its graph, as two views. It opens first with "Details" and keeps the
+ * view chosen from page to page, so that who follows a link in the graph
+ * sees the graph of the next page; the graph is a small view, drawn only
+ * while it is chosen. Not pinned, it lays over the page from the right and
+ * leaves the reading position as it was; moving to another page closes it.
+ * On wide screens (`PAGE_PANEL_WIDE`) it can be pinned and then stands as a
+ * column beside the text.
  *
  * The details stay in the document while the panel is closed, so that a
  * footnote or a badge that points into them finds its target: the panel
@@ -115,7 +115,7 @@ export function PagePanel({
   const docked = wide && state.pinned;
   const open = state.openAt === pathname;
   const overlay = open && !docked;
-  const view = viewAt(state, pathname);
+  const view = state.view;
   const panelRef = useRef<HTMLElement>(null);
   const opener = useRef<Element | null>(null);
 

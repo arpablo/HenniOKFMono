@@ -206,13 +206,15 @@ test.describe("reading a bundle in detail", () => {
     expect(article!.width).toBeGreaterThanOrEqual(640);
     await column.getByRole("tab", { name: "Graph" }).click();
     await expect(column.locator(".okf-graph__canvas canvas").first()).toBeVisible();
-    // Another page: still pinned, back on "Details".
+    // Another page: still pinned, still on "Graph", now the graph of that page.
     await page.locator(".okf-content").getByRole("link", { name: "care for the lamp" }).click();
     await expect(page).toHaveURL(/\/read\/guide\/care$/);
-    await expect(column.getByRole("tab", { name: "Details" })).toHaveAttribute(
+    await expect(column.getByRole("tab", { name: "Graph" })).toHaveAttribute(
       "aria-selected",
       "true",
     );
+    await expect(column.locator(".okf-graph__canvas canvas").first()).toBeVisible();
+    await column.getByRole("tab", { name: "Details" }).click();
     await accessible(page);
     await column.getByRole("button", { name: "Unpin" }).click();
     await expect(page.locator('[data-page-panel-mode="closed"]')).toHaveCount(1);
