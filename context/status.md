@@ -295,10 +295,10 @@ Update after every step.
   HenniOKFQuickstart and HenniOKFManual.
 - **Alerts of GitHub** (decision 37, determination EE): `> [!TIP]` and
   the other kinds in their colours, in `OkfMarkdown`.
-- **"Search in"** (decision 39, determination EF): the search on any
+- **"Search in"** (decisions 39 and 41, determination EF): the search on any
   number of folders and bundles, in the field of the header and on the
   search page.
-- **Screenshots in the handbooks** (decision 40, determination EG), from
+- **Screenshots in the handbooks** (decisions 40 and 41, determination EG), from
   `apps/bundle-viewer/scripts/manual-screenshots.mjs`.
 
 ## Open

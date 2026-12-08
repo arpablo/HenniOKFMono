@@ -160,6 +160,8 @@ On 2026-12-06:
     bundles to folders, a bundle may stand in several. Determination EF.
 40. **Screenshots in the handbooks** (2026-12-08), many of them, taken
     automatically. Determination EG.
+41. **Determinations EF and EG confirmed** (2026-12-08), as they stand
+    below under "Determined by Claude, confirmed".
 
 ## Determined by Claude, confirmed
 
@@ -484,6 +486,31 @@ Confirmed with decision 38 (2026-12-08):
   boxes to the kinds: Tip stays, Remember becomes Important, Warning
   stays, Technical stuff becomes Note.
 
+On 2026-12-08, confirmed with decision 41:
+
+- **EF. "Search in"** (decision 39): the choice is any number of folders
+  (each with its subfolders) and bundles, as `folder` and `bundle` in the
+  address, repeated; none means every bundle, several look in all of them
+  together. It stands as chips with a cross and "Choose", a list with
+  boxes, under the field of the header (on a page of a bundle that bundle
+  chosen at first, on a folder page that folder) and on the search page,
+  where a change sends the form at once and each bundle shows its hits.
+  It replaces the box "Search only this bundle" and the row of bundles of
+  the search page (`BundleFilter` stays in the package). The counts per
+  bundle of `search()` now come before the set of bundles, so that they
+  show every bundle. The suggestions keep to the same choice. An unknown
+  folder answers 404 at `/api/search`, as before.
+
+- **EG. The screenshots of the handbooks** (decision 40): taken by
+  `apps/bundle-viewer/scripts/manual-screenshots.mjs` from the viewer on
+  the library of the examples, in English, at 1280 pixels (one at the
+  width of a phone), as PNG in `images/` of each handbook that uses them
+  (the two bundles stay independent, so a picture may stand twice), with
+  placeholders for the paths of the computer and a covered API key; no
+  caption beyond the alternative text. 28 pictures in the manual, 17 in
+  the quickstart; the installation with Docker has none, since the Docker
+  Manager and a terminal are outside the viewer.
+
 ## Determined by Claude, unconfirmed
 
 - **CD. The descriptions for agents** are ported as they are: `/llms.txt`,
@@ -788,28 +815,5 @@ Confirmed with decision 38 (2026-12-08):
   nearest one. The links of the state, the filter and its reset start at
   page 1; the count above the list names every comment after the
   filters. `Paging` takes only the labels of the search.
-
-- **EF. "Search in"** (decision 39): the choice is any number of folders
-  (each with its subfolders) and bundles, as `folder` and `bundle` in the
-  address, repeated; none means every bundle, several look in all of them
-  together. It stands as chips with a cross and "Choose", a list with
-  boxes, under the field of the header (on a page of a bundle that bundle
-  chosen at first, on a folder page that folder) and on the search page,
-  where a change sends the form at once and each bundle shows its hits.
-  It replaces the box "Search only this bundle" and the row of bundles of
-  the search page (`BundleFilter` stays in the package). The counts per
-  bundle of `search()` now come before the set of bundles, so that they
-  show every bundle. The suggestions keep to the same choice. An unknown
-  folder answers 404 at `/api/search`, as before.
-
-- **EG. The screenshots of the handbooks** (decision 40): taken by
-  `apps/bundle-viewer/scripts/manual-screenshots.mjs` from the viewer on
-  the library of the examples, in English, at 1280 pixels (one at the
-  width of a phone), as PNG in `images/` of each handbook that uses them
-  (the two bundles stay independent, so a picture may stand twice), with
-  placeholders for the paths of the computer and a covered API key; no
-  caption beyond the alternative text. 28 pictures in the manual, 17 in
-  the quickstart; the installation with Docker has none, since the Docker
-  Manager and a terminal are outside the viewer.
 
 The next determination gets the letters EH.
