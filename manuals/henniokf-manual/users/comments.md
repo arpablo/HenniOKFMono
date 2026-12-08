@@ -3,7 +3,7 @@ type: Guide
 title: Commenting
 description: The comment mode, comments on a place or the whole page, replies, and the list of all own comments.
 tags: [manual, users, comments]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T22:30:00Z" }
 ---
 
 # The comment mode
@@ -27,8 +27,10 @@ off; the browser remembers it. While it is on:
 ![The window of a place, with a comment just saved](../images/comment-dialog.png)
 
 For the page as a whole, click **Comments on this page** in the bar.
-A comment whose place no longer exists, because the page changed, stands
-with the page as a whole, marked "Place no longer found".
+When the text of a place changes a little, for instance after a
+correction, the comment stays with it. A comment whose place cannot be
+found any more stands with the page as a whole, marked "Place no longer
+found", with the text it was written on.
 
 The text stays text: markup is shown as written. Up to 4000 characters.
 

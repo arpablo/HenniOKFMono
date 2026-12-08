@@ -308,6 +308,12 @@ Update after every step.
   its archive into a fresh container, `tests/backup.test.ts` with
   accounts, comments and replies (EI); the list of all comments and
   `list_comments` let the database filter, count and page (EJ).
+- **The lasting identity of a page** (decision 42, determinations EK
+  and EL): comments and ratings hang on `dir:<source id>/<name>` and
+  `route:<route>` from `identity` of `@okfmono/okf-index`, through
+  `places` of `@okfmono/okf-comments`; earlier records are adopted where
+  the index knows their bundle. The comment mode finds a place whose
+  text changed again by its excerpt (`comment-place`). No bundle changes.
 
 ## Open
 
@@ -317,12 +323,12 @@ Update after every step.
 - The image is built for amd64 only; the backups lie on the VPS only,
   without a copy on another machine; a restore is tried in the workflow
   "Image" and in `tests/backup.test.ts`, not on the VPS.
-- Comments hang on the slug of a bundle and the route of a page: with two
-  bundles of the same name, the order of the sources decides which one
-  keeps the slug, and a comment can move to the other. A place hangs on
-  an element ID from the text; a changed text puts the comment on the
-  page as a whole. A lasting identity of a page and finding a place again
-  by its excerpt are open (from the review of 2026-12-08).
+- A page is identified by the source and name of its bundle and its
+  route: a page that moves within its bundle loses its comments and
+  ratings. A profile that gives a concept an id, a revision and a
+  language (decision 42) is to separate identity from position.
+- Finding a place again by its excerpt is tested in Vitest, not in the
+  browser.
 - A dark variant of the tokens.
 - Publishing the packages to a registry.
 - Search: stemming.

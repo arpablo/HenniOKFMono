@@ -3,7 +3,7 @@ type: Application
 title: Bundle viewer
 description: The web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T21:45:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T22:30:00Z" }
 ---
 
 # What it is for
@@ -202,7 +202,9 @@ takes up to 11 MB (`experimental.serverActions.bodySizeLimit` in
 request, and then at most every `OKF_REFRESH_SECONDS`, a request reads the
 library and every source again with `loadSources()`. When the list of
 sources or the version of one of them changed, or the index file is
-missing, the index is built into a new file and moved into place; a change
+missing, the index is built into a new file and moved into place, and the
+comments and ratings written before they had a lasting identity get it
+(`adoptPlaces()` of `@okfmono/okf-comments`); a change
 of the folders or the title alone needs no new index. Requests that arrive
 meanwhile wait for the same check. When the library file cannot be read,
 is not JSON, is no object or has no list `sources`, the last state stays

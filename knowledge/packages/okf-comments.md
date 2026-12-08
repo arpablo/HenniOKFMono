@@ -1,16 +1,17 @@
 ---
 type: Package
 title: "@okfmono/okf-comments"
-description: The comments and the star ratings of signed-in accounts on a page of a bundle, by bundle and route, in the database of the accounts; comments on a place of the page with replies and the states open and archived, ratings from one to five stars with an average open to everyone.
+description: The comments and the star ratings of signed-in accounts on a page of a bundle, on the lasting identity of the page, in the database of the accounts; comments on a place of the page with replies and the states open and archived, ratings from one to five stars with an average open to everyone.
 tags: [package, comments, ratings, accounts, sqlite]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T21:45:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T22:30:00Z" }
 ---
 
 # What it is for
 
 `@okfmono/okf-comments` keeps what users write about a page and how many
-stars they give it. A comment belongs to a page by the slug of its bundle
-and its route (empty for the start page of a bundle), never to a file,
+stars they give it. A comment belongs to a page by its lasting identity
+(module `places`), with the slug of the bundle and the route (empty for
+the start page of a bundle) it was written at beside it, never to a file,
 and to a place of the page: a paragraph,
 list item, table, heading or image by the element ID the renderer of
 [@okfmono/okf-react](okf-react.md) gives it, or the page as a whole. The
@@ -33,6 +34,35 @@ the inputs.
 | `CommentList` | what the route of the list answers: `canWrite`, `canArchive`, `seesAll`, `comments` |
 | `CommentRejected`, `CommentReason` | a refusal with its HTTP status and the reason `notFound`, `pageGone`, `forbidden`, `already`, `schema`, `empty` or `tooLarge` |
 | `checkInput()`, `checkChange()`, `cleanText()` | a new comment and a change, checked strictly: no other field, text cleaned and within its limits; a place without an element is the page |
+
+# Module `places`
+
+Comments and ratings hang on the lasting identity of a page, not on its
+address: a bundle as `dir:<source id>/<name>`, a page as `route:<route>`.
+The address can change, the identity does not: when two bundles of the
+same name exchange their places in the list of sources, their slugs
+change, and each record stays with its bundle. The package does not know
+the index; the application hands over a resolver.
+
+| Export | What |
+| --- | --- |
+| `PlaceResolver` | `identify(bundle, route)`, `identifyBundle(bundle)` and `locate(identity)`; `@okfmono/okf-next` builds it from `identity` of [@okfmono/okf-index](okf-index.md) (`identityPlaces`) |
+| `configurePlaces()` | sets the resolver of the process, on `globalThis`; null forgets it |
+| `PlaceIdentity`, `PlaceAddress` | `{ bundle, page }` as stored; `{ bundle, route }` as read |
+| `identityOf()`, `identitiesOf()`, `bundleIdentitiesOf()` | the identity to store for a page; the identities its records may stand under (the lasting one and the address itself); the same for a bundle |
+| `addressOf()` | the address of a record now, else the address it was written at |
+| `addressIdentity()`, `isAddressIdentity()` | the identity that is the address itself (`slug:<slug>`), as records before a resolver have it |
+| `addPlaceColumns()`, `placeCondition()`, `adoptable()` | for the storage: the columns `bundle_ref` and `page_ref`, a condition on them, the records that can be given their lasting identity |
+
+Without a resolver, and for records written before there was one, the
+identity is the address itself. The module `adopt` gives them the
+lasting one (`adoptPlaces()`, also `adoptCommentPlaces()` of `comments`
+and `adoptRatingPlaces()` of `ratings`), where the index knows the slug
+they were written at; the others stay as they are and are still found by
+their address. The application calls it after each build of its index;
+without accounts it does nothing. A later kind of page identity, such as
+an id a profile gives a page (`id:<id>`), is a matter of the resolver
+alone.
 
 # Module `comments`
 
@@ -64,15 +94,21 @@ Every function is asynchronous and takes the `SignedIn` of
   characters other than line end and tab go, the ends are trimmed. The
   components show it as text; nothing in it becomes a link or markup.
 - **Moved places.** A comment keeps the element ID and the excerpt of
-  its place. When the page changes and the ID is no longer found, the
-  comment mode shows it with the comments on the page as a whole.
+  its place. When the text of the place changes, its ID changes too; the
+  comment mode of [@okfmono/okf-react](okf-react.md) then finds the place
+  again by the excerpt (`comment-place`). Where no place is like enough,
+  or two are alike, it shows the comment with the comments on the page as
+  a whole, with the excerpt it was written on.
 - **Removed accounts.** The author is kept as the id of the account and
   his name at writing, without a foreign key, because the tables of the
   accounts belong to the library. A comment stays when its author is
   removed.
 - **The tables** `page_comment` and `page_comment_reply` are made on
-  first use. A table `comment` of the earlier, simpler comments becomes
-  open comments on the page as a whole and is then dropped.
+  first use; `page_comment` holds the identity in `bundle_ref` and
+  `page_ref` and the address in `bundle` and `route`. A table without the
+  identity gets the columns, each comment the identity of its address. A
+  table `comment` of the earlier, simpler comments becomes open comments
+  on the page as a whole and is then dropped.
 
 # Module `ratings`
 
@@ -99,8 +135,11 @@ Every function is asynchronous and takes the `SignedIn` of
 - **The title** of the page is kept with the rating, at most 300
   characters, so that a list of favorites can name a page that has left
   the index.
-- **The table** `rating` is made on first use, keyed by account, bundle
-  and route, with an index by bundle and route.
+- **The table** `rating` is made on first use, keyed by account and the
+  identity of the page (`bundle_ref`, `page_ref`), with the address beside
+  it. A table of the earlier form, keyed by account, bundle and route, is
+  rebuilt, each rating with the identity of its address. Rating again
+  replaces the rating under any identity of the page.
 
 # Tests
 
@@ -109,7 +148,14 @@ inputs; a comment on a place with the title of its page; a user sees his
 own, the admin every one, agents and guests none; the author and the
 admin reply, another user gets 404; only the admin archives and reopens,
 twice the same state is refused; a comment stays when its author is
-removed; the earlier table `comment` is taken over.
+removed; the earlier table `comment` is taken over; a page of comments
+from the database, its filters and choices.
+
+`apps/bundle-viewer/test/places.test.ts`: comments and ratings stay
+with their bundle when two bundles of the same name exchange their
+slugs; records written on the address and an earlier table of ratings
+are given their lasting identity where the index knows the bundle, and
+a record of a bundle gone stays.
 
 `packages/okf-comments/test/ratings.test.ts`: users and admins rate,
 replace and remove their stars; the average counts every account; agents

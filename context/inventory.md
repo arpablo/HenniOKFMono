@@ -43,6 +43,7 @@ State: 2026-12-06.
 | `config.ts` | the configuration of the index and the addresses | `IndexConfig`, `configureIndex`, `indexConfig`, `pageHrefOf`, `mediaHrefOf`, `bundleHrefOf`, `clearIndexConfig` |
 | `read.ts` | the connection and every query | `closeIndex`, `openIndex`, `indexCommit`, `BundleRow`, `listBundles`, `getBundle`, `bundleRoot`, `PageRow`, `pageRow`, `conceptFields`, `listPages`, `getPage`, `pageByRoute`, `pageByFile`, `PageSource`, `readPageSource`, `NodeRow`, `outline`, `TreeNode`, `outlineTree`, `sequence`, `trail`, `EdgeRow`, `edgesFrom`, `edgesTo`, `MediaRow`, `getMedia`, `listMedia`, `listFindings`, `staleFindings` |
 | `schema.ts` | the tables and the FTS5 table | `SCHEMA_VERSION`, `SCHEMA`, `SEARCH_SEPARATOR` |
+| `identity.ts` | the lasting identity of a page apart from its address | `PageIdentity`, `PageAddress`, `bundleIdentity`, `pageIdentity`, `bundleSlugOf`, `pageAddressOf` |
 | `search.ts` | the full-text search with facets | `Segment`, `MIN_LENGTH`, `MAX_LENGTH`, `PAGE_SIZE`, `API_LIMIT`, `SUGGESTIONS`, `OPEN`, `CLOSE`, `STATUS_VALUES`, `STALE_VALUES`, `StaleValue`, `ftsQuery`, `segments`, `Markers`, `NO_MARKERS`, `PageFacts`, `pageFacts`, `markersOf`, `replacementOf`, `SearchFilter`, `hasFacet`, `Hit`, `FacetCount`, `SearchResult`, `search`, `locationOf`, `Suggestion`, `suggestions`, `readFilter` |
 | `tag-model.ts` | the shape of tags, the normal form, the step in a cloud; imports only a type | `TagFilter`, `TagCount`, `TaggedPage`, `normalizeTag`, `cloudStep` |
 | `tags.ts` | the tag cloud and the pages of a tag from the index | `tagCloud`, `pagesWithTag`, everything of `tag-model` |
@@ -64,8 +65,10 @@ State: 2026-12-06.
 | Module | What | Exports |
 | --- | --- | --- |
 | `model.ts` | the shape and the checks of a comment, also in the browser | `STATES`, `CommentState`, `isState`, `UNDONE`, `KINDS`, `CommentKind`, `isKind`, `COMMENT_LIMITS`, `ELEMENT`, `CommentReason`, `CommentRejected`, `HistoryEntry`, `Comment`, `CommentList`, `CommentInput`, `CommentChange`, `cleanText`, `checkInput`, `checkChange` |
-| `comments.ts` | the storage of the comments; exports `model` again | `mayComment`, `seesAll`, `moderates`, `maySee`, `CommentFilter`, `listComments`, `CommentPage`, `pageOfComments`, `CommentChoices`, `commentChoices`, `getComment`, `createComment`, `changeComment` |
-| `ratings.ts` | the stars of a page and the own ratings | `STARS`, `Stars`, `FAVORITE_FROM`, `Rating`, `RatingSummary`, `PageRating`, `RatingError`, `mayRate`, `minFromAddress`, `summaryOf`, `ratingSummary`, `pageRating`, `rate`, `ownRatings` |
+| `places.ts` | the lasting identity of the place of a comment or rating, through the resolver of the application | `PlaceIdentity`, `PlaceAddress`, `PlaceResolver`, `configurePlaces`, `addressIdentity`, `isAddressIdentity`, `identityOf`, `identitiesOf`, `bundleIdentitiesOf`, `addressOf`, `placeCondition`, `addPlaceColumns`, `adoptable` |
+| `adopt.ts` | gives earlier comments and ratings their lasting identity | `adoptPlaces` |
+| `comments.ts` | the storage of the comments; exports `model` again | `mayComment`, `seesAll`, `moderates`, `maySee`, `CommentFilter`, `listComments`, `CommentPage`, `pageOfComments`, `CommentChoices`, `commentChoices`, `getComment`, `createComment`, `changeComment`, `adoptCommentPlaces` |
+| `ratings.ts` | the stars of a page and the own ratings | `STARS`, `Stars`, `FAVORITE_FROM`, `Rating`, `RatingSummary`, `PageRating`, `RatingError`, `mayRate`, `minFromAddress`, `summaryOf`, `ratingSummary`, `pageRating`, `rate`, `ownRatings`, `adoptRatingPlaces` |
 
 ## `@okfmono/okf-styles`
 
@@ -92,7 +95,7 @@ State: 2026-12-06.
 | Module | What | Exports |
 | --- | --- | --- |
 | `paths.ts` | addresses of accounts, of the style variants, of the status, of the favorites and of the comments | `ACCOUNT_PATHS`, `STYLE_PATHS`, `STATUS_PATH`, `FAVORITES_PATH`, `COMMENTS_PATH`, `signInPath`, `safeReturn`, `withNotice` |
-| `instance.ts` | setup from the environment, once per process | `ENV`, `USERS_DIRECTORY`, `STYLES_DIRECTORY`, `InstanceOptions`, `InstanceSetup`, `mainUrl`, `setupToken`, `syncToken`, `configureInstance`, `setUpInstance`, `resetInstanceSetup` |
+| `instance.ts` | setup from the environment, once per process, with the places of comments and ratings | `identityPlaces`, `ENV`, `USERS_DIRECTORY`, `STYLES_DIRECTORY`, `InstanceOptions`, `InstanceSetup`, `mainUrl`, `setupToken`, `syncToken`, `configureInstance`, `setUpInstance`, `resetInstanceSetup` |
 | `session.ts` | who calls, and the gate of a page | `currentVisitor`, `pageRequires` |
 | `actions.ts` | the work of the forms | `firstAdminAction`, `createAccountAction`, `setRoleAction`, `setPasswordAction`, `banAction`, `removeAccountAction`, `createApiKeyAction`, `revokeApiKeyAction`, `readNowAction`, `rateAction` |
 | `auth-route.ts` | the routes of Better Auth | `authRoute` |
@@ -112,6 +115,7 @@ State: 2026-12-06.
 | --- | --- | --- |
 | `accounts.tsx` | signing in, first admin, menu, own account, user management (client) | `AccountState`, `AccountAction`, `FirstAdminState`, `FirstAdminAction`, `SignInForm`, `FirstAdminForm`, `SignOutButton`, `AccountMenu`, `AccountManager`, `UserActions`, `UserManager` |
 | `auth-client.ts` | the client of Better Auth (client) | `authClient` |
+| `comment-place.ts` | finding the place of a comment again by its excerpt | `PlaceCandidate`, `PLACE_LIKENESS`, `PLACE_MARGIN`, `likeness`, `relocate` |
 | `comment-mode.tsx` | the comment mode of a reading page: places, marks, bar, dialog (client) | `COMMENTS_API`, `COMMENT_PARAM`, `CommentMode` |
 | `comment-list.tsx` | the list of all comments (client) | `CommentEntry`, `placeHref`, `StateLink`, `FilterOption`, `CommentChoice`, `CommentList` |
 | `comment-mode-state.ts` | whether the comment mode is on (client) | `useCommentMode`, `setCommentMode`, `rememberedCommentMode` |
@@ -222,6 +226,7 @@ State: 2026-12-06.
 | `packages/okf-next/test/version.test.ts` | the commit and the time of the build |
 | `packages/okf-next/test/sync-route.test.ts` | `POST /sync` |
 | `packages/okf-react/test/comment-list.test.tsx` | the address of the place of a comment |
+| `packages/okf-react/test/comment-place.test.ts` | finding a place again by its excerpt |
 | `packages/okf-next/test/comments-route.test.ts` | the routes of the comments |
 | `apps/bundle-viewer/test/contract.test.ts` | the list of routes against the route files, the three descriptions |
 | `packages/okf-react/test/tags.test.tsx` | the tag cloud and the pages of a tag |
@@ -235,6 +240,7 @@ State: 2026-12-06.
 | `packages/okf-sources/test/source.test.ts` | the list of sources |
 | `packages/okf-sources/test/load.test.ts` | directory, zip and Git sources |
 | `apps/bundle-viewer/test/app.test.ts` | the bundle viewer: configuration, library file, folders, addresses, reading and rebuilding, the library file of `examples/`, the scope of a search |
+| `apps/bundle-viewer/test/places.test.ts` | comments and ratings on the lasting identity of a page |
 | `tests/examples.test.ts` | the bundles of `examples/`, without keys `x-` |
 | `tests/sources.test.ts` | from a list of sources to the index |
 | `tests/backup.test.ts` | the backup service once, its restore, the archives kept while backups fail |

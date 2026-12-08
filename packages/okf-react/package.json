@@ -11,6 +11,7 @@
     "./comment-list": "./src/comment-list.tsx",
     "./comment-mode": "./src/comment-mode.tsx",
     "./comment-mode-state": "./src/comment-mode-state.ts",
+    "./comment-place": "./src/comment-place.ts",
     "./contract-card": "./src/contract-card.tsx",
     "./fill": "./src/fill.tsx",
     "./findings": "./src/findings.tsx",

@@ -2,6 +2,16 @@ import type Database from "better-sqlite3";
 import { type SignedIn, can } from "@okfmono/okf-accounts/roles";
 import { accountsDb } from "@okfmono/okf-accounts/users";
 import {
+  type PlaceIdentity,
+  addPlaceColumns,
+  addressOf,
+  adoptable,
+  bundleIdentitiesOf,
+  identitiesOf,
+  identityOf,
+  placeCondition,
+} from "./places";
+import {
   type Comment,
   type CommentKind,
   type CommentState,
@@ -16,9 +26,11 @@ export * from "./model";
 
 /**
  * Comments on the pages of bundles, kept in the database of the accounts.
- * A comment hangs on a page by the slug of its bundle and its route, so
- * that it outlives a new index, and on a place of the page by the element
- * ID the renderer gives it, or on the page as a whole. Its text is plain:
+ * A comment hangs on a page by its lasting identity (`places`), so that it
+ * outlives a new index and stays with its bundle when the slugs change; it
+ * keeps the address it was written at beside it. On a place of the page it
+ * hangs by the element ID the renderer gives it, with the text of the
+ * place as excerpt, or on the page as a whole. Its text is plain:
  * an application shows it as text, never as HTML or Markdown.
  *
  * Whoever has the permission `comment` writes comments and replies to his
@@ -46,7 +58,9 @@ CREATE TABLE IF NOT EXISTS page_comment (
   account_name TEXT NOT NULL,
   state TEXT NOT NULL,
   created TEXT NOT NULL,
-  changed TEXT NOT NULL
+  changed TEXT NOT NULL,
+  bundle_ref TEXT NOT NULL DEFAULT '',
+  page_ref TEXT NOT NULL DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS page_comment_page ON page_comment (bundle, route);
 CREATE INDEX IF NOT EXISTS page_comment_changed ON page_comment (changed, id);
@@ -74,10 +88,10 @@ function migrate(d: Database.Database): void {
   d.transaction(() => {
     d.exec(`
       INSERT INTO page_comment (bundle, route, page_title, element, kind, excerpt, text,
-        account, account_name, state, created, changed)
+        account, account_name, state, created, changed, bundle_ref, page_ref)
       SELECT c.bundle, c.route, c.route, '', 'page', '', c.body, c.author,
         coalesce(substr(a.name, 1, ${COMMENT_LIMITS.name}), ''), 'open', c.created_at,
-        coalesce(c.edited_at, c.created_at)
+        coalesce(c.edited_at, c.created_at), 'slug:' || c.bundle, 'route:' || c.route
       FROM comment c LEFT JOIN "user" a ON a.id = c.author
       ORDER BY c.created_at, c.id;
       DROP TABLE comment;
@@ -92,6 +106,10 @@ async function db(): Promise<Database.Database> {
   if (!ready.has(d)) {
     d.exec(SCHEMA);
     migrate(d);
+    addPlaceColumns(d, "page_comment");
+    d.exec(
+      "CREATE INDEX IF NOT EXISTS page_comment_place ON page_comment (bundle_ref, page_ref)",
+    );
     ready.add(d);
   }
   return d;
@@ -111,6 +129,8 @@ type Row = {
   state: string;
   created: string;
   changed: string;
+  bundle_ref: string;
+  page_ref: string;
 };
 
 type HistoryRow = { comment: number; at: string; account_name: string; text: string };
@@ -133,8 +153,10 @@ function withHistory(d: Database.Database, rows: Row[]): Comment[] {
   }
   return rows.map((r) => ({
     id: r.id,
-    bundle: r.bundle,
-    route: r.route,
+    ...addressOf(
+      { bundle: r.bundle_ref, page: r.page_ref },
+      { bundle: r.bundle, route: r.route },
+    ),
     pageTitle: r.page_title,
     element: r.element,
     kind: r.kind as CommentKind,
@@ -188,8 +210,9 @@ function whereOf(actor: SignedIn, filter: CommentFilter): { sql: string; values:
     values.push(actor.id);
   }
   if (filter.page) {
-    where.push("bundle = ? AND route = ?");
-    values.push(filter.page.bundle, filter.page.route);
+    const place = placeCondition(identitiesOf(filter.page.bundle, filter.page.route));
+    where.push(place.sql);
+    values.push(...place.values);
   }
   if (filter.states && filter.states.length > 0) {
     where.push(`state IN (${filter.states.map(() => "?").join(",")})`);
@@ -197,8 +220,8 @@ function whereOf(actor: SignedIn, filter: CommentFilter): { sql: string; values:
   }
   if (filter.bundles) {
     // A JSON array keeps the number of parameters at one, however many bundles.
-    where.push("bundle IN (SELECT value FROM json_each(?))");
-    values.push(JSON.stringify(filter.bundles));
+    where.push("bundle_ref IN (SELECT value FROM json_each(?))");
+    values.push(JSON.stringify(filter.bundles.flatMap(bundleIdentitiesOf)));
   }
   if (filter.account) {
     where.push("account = ?");
@@ -268,9 +291,19 @@ export async function commentChoices(actor: SignedIn | null): Promise<CommentCho
   if (!mayComment(actor)) return { bundles: [], authors: [] };
   const d = await db();
   const where = whereOf(actor!, {});
-  const bundles = d
-    .prepare(`SELECT DISTINCT bundle FROM page_comment ${where.sql} ORDER BY bundle`)
-    .all(...where.values) as { bundle: string }[];
+  const refs = d
+    .prepare(
+      `SELECT bundle_ref, MAX(bundle) AS bundle FROM page_comment ${where.sql} GROUP BY bundle_ref`,
+    )
+    .all(...where.values) as { bundle_ref: string; bundle: string }[];
+  const bundles = [
+    ...new Set(
+      refs.map(
+        (r) =>
+          addressOf({ bundle: r.bundle_ref, page: "" }, { bundle: r.bundle, route: "" }).bundle,
+      ),
+    ),
+  ].sort();
   // With MAX, SQLite takes the other columns from the row of the maximum.
   const authors = d
     .prepare(
@@ -279,7 +312,7 @@ export async function commentChoices(actor: SignedIn | null): Promise<CommentCho
     )
     .all(...where.values) as { account: string; account_name: string }[];
   return {
-    bundles: bundles.map((b) => b.bundle),
+    bundles,
     authors: authors.map((a) => ({ account: a.account, name: a.account_name })),
   };
 }
@@ -310,11 +343,12 @@ export async function createComment(
   if (title === null) throw new CommentRejected(404, "pageGone", "There is no such page.");
   const d = await db();
   const at = now.toISOString();
+  const place: PlaceIdentity = identityOf(e.bundle, e.route);
   const created = d
     .prepare(
       `INSERT INTO page_comment (bundle, route, page_title, element, kind, excerpt, text,
-         account, account_name, state, created, changed)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'open', ?, ?)`,
+         account, account_name, state, created, changed, bundle_ref, page_ref)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'open', ?, ?, ?, ?)`,
     )
     .run(
       e.bundle,
@@ -328,6 +362,8 @@ export async function createComment(
       actor!.name.slice(0, COMMENT_LIMITS.name),
       at,
       at,
+      place.bundle,
+      place.page,
     );
   return (await getComment(Number(created.lastInsertRowid)))!;
 }
@@ -374,4 +410,20 @@ export async function changeComment(
     }
   })();
   return (await getComment(id))!;
+}
+
+/**
+ * Gives the comments that still hang on the address they were written at
+ * their lasting identity, where the resolver knows their bundle now; the
+ * number of comments it changed. An application calls it after it built its
+ * index.
+ */
+export async function adoptCommentPlaces(): Promise<number> {
+  const d = await db();
+  const found = adoptable(d, "page_comment", "id");
+  const update = d.prepare("UPDATE page_comment SET bundle_ref = ?, page_ref = ? WHERE id = ?");
+  d.transaction(() => {
+    for (const f of found) update.run(f.identity.bundle, f.identity.page, f.key);
+  })();
+  return found.length;
 }

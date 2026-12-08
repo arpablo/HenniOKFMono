@@ -162,6 +162,14 @@ On 2026-12-06:
     automatically. Determination EG.
 41. **Determinations EF and EG confirmed** (2026-12-08), as they stand
     below under "Determined by Claude, confirmed".
+42. **Comments anchored lastingly, no second copy of the backups**
+    (2026-12-08): no second copy of the backups on another machine. The
+    anchoring of comments is built, but no change of a bundle is
+    allowed. In a next step the user wants to define an OKF Structured
+    Concept Profile: bundles that use it can give a concept an id, a
+    revision number and a language, so that, among other things,
+    identity and position in the bundle can be told apart.
+    Determinations EK and EL.
 
 ## Determined by Claude, confirmed
 
@@ -849,4 +857,31 @@ On 2026-12-08, confirmed with decision 41:
   `limit` and `offset` and gives `{ total, comments }`. An index
   `page_comment_changed` on `(changed, id)`.
 
-The next determination gets the letters EK.
+- **EK. The lasting identity of a page** (decision 42): the index gives
+  it, without writing into a bundle: the bundle as `dir:` and its
+  `directory` (the source id, or `<source id>/<name>` in a collection),
+  which does not depend on the order of the sources; the page as
+  `route:` and its route. The prefixes leave room for `id:<id>` from the
+  profile of decision 42. Renaming a source changes the identity of its
+  bundles. `@okfmono/okf-comments` does not import the index: the
+  application hands over a `PlaceResolver` (`identityPlaces` of
+  `@okfmono/okf-next`, set in `configureInstance()`). Comments get the
+  columns `bundle_ref` and `page_ref` beside `bundle` and `route`, which
+  keep the address of writing; the table `rating` is rebuilt with the
+  key account, `bundle_ref`, `page_ref`. Records of before, and records
+  written while the index did not know the bundle, carry
+  `slug:<slug>`; `adoptPlaces()` gives them the lasting identity at the
+  setup of the instance and after each build of the index, where the
+  index knows the slug, and they are found by their address until then.
+  A record whose bundle is gone keeps its address and stays.
+
+- **EL. A place found again by its excerpt** (decision 42): in the
+  browser, when the element ID of a comment is not on the page, the
+  places of the same kind are compared with its excerpt by the trigrams
+  of their normal text (Dice coefficient); the best one counts when it
+  reaches 0.6 and leads the second by 0.1. An image is found only by the
+  same file name. Otherwise the comment stands with the page as a whole,
+  marked "Place no longer found" with its excerpt, as before. The stored
+  element ID is not changed; the place is found anew on each visit.
+
+The next determination gets the letters EM.

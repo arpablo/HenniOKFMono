@@ -3,7 +3,7 @@ type: Concept
 title: Accounts, comments and MCP
 description: The three roles of an application - users comment, admins manage accounts, agents read over MCP with an API key and comment there - and how the packages okf-accounts, okf-comments, okf-mcp, okf-next and the components share the work.
 tags: [concept, accounts, roles, comments, mcp, agents, security]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T21:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T22:30:00Z" }
 ---
 
 # The roles
@@ -49,7 +49,11 @@ no account; every further account is made by an admin.
 The data lies in `users/users.sqlite` in the data directory of the
 application (`OKF_DATA`), next to the index, and belongs in the backup.
 The bundles are never changed: a comment is a record of the application
-about a page.
+about a page. Comments and ratings hang on the lasting identity of the
+page that the index gives (the source and name of its bundle, and its
+route), not on the slug, which can change when two bundles of the same
+name exchange their places; a comment on a place whose text changed is
+found again by its excerpt.
 
 # An agent at work
 

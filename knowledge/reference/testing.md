@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T21:45:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-08T22:30:00Z" }
 ---
 
 # Running tests
@@ -44,6 +44,7 @@ resolves from the bundle root") refers to
 | `packages/okf-accounts/test/accounts.test.ts` | roles and permissions (also `styles`), the first admin once, the checks of an account, passwords only as a hash, the last admin, API keys only for agents, who sends a request, no self-registration, the secret, the host of passkeys |
 | `packages/okf-comments/test/comments.test.ts` | the checks of the inputs, who sees, writes, answers, archives and reopens comments; a removed author; the earlier table taken over |
 | `packages/okf-react/test/comment-list.test.tsx` | the address of the place of a comment from the list |
+| `packages/okf-react/test/comment-place.test.ts` | finding the place of a comment again by its excerpt: the stored place while it is there, a corrected text, nothing when no text is like enough or two are alike, the kind, an image by its file name |
 | `packages/okf-next/test/comments-route.test.ts` | the routes of the comments with real sessions: by role, 401, 403, 404, 409, 413, a strict body |
 | `packages/okf-mcp/test/mcp.test.ts` | 401 without a key or with a session, 403, 413, 405 for GET and DELETE; tools, search, reading and a resource in the protocol 2026-07-28; the skills; clients of the 2025 era (SDK 2 and SDK 1); the comment tools over a store in memory |
 | `packages/okf-next/test/mcp-comments.test.ts` | the comments of the MCP tools with real accounts: the agent lists, reads, writes and answers; a user sees only the own |
@@ -55,6 +56,7 @@ resolves from the bundle root") refers to
 | `apps/*/test/contract.test.ts` | the list of routes of each application against its route files (`test-support/routes.ts`), `/llms.txt`, `/agents.md` and `/openapi.json` with the address of the request |
 | `packages/okf-react/test/labels.test.ts` | the labels in both languages: keys, placeholders, every finding code |
 | `apps/bundle-viewer/test/app.test.ts` | the [Bundle viewer](../apps/bundle-viewer.md): configuration, the library file, folders and their tree, addresses, the type of an image, reading several sources, a new index only when a source changed, a missing library file, the copy in the data directory with its seed, the one bundle of `OKF_BUNDLE` as a directory or a zip file that the start page opens, the sources and the folders the admin changes, a cover image uploaded and deleted, the library file of `examples/` |
+| `apps/bundle-viewer/test/places.test.ts` | comments and ratings stay with their bundle when two bundles of the same name exchange their slugs; records on the address and an earlier table of ratings get their lasting identity, a bundle gone stays; no bundle changes |
 | `tests/pipeline.test.tsx` | the way of [Using the packages](../guide/using-the-packages.md) |
 | `tests/examples.test.ts` | the bundles of `examples/`: exactly the five, each read without an error, conformant, OKF 0.3, and no key `x-` left in any front matter |
 | `tests/sources.test.ts` | from a list of sources to a searched index |

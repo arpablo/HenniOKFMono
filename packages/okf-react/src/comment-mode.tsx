@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   type Comment,
   type CommentKind,
@@ -9,6 +9,7 @@ import {
   UNDONE,
 } from "@okfmono/okf-comments/model";
 import { type Locale, format } from "./i18n";
+import { type PlaceCandidate, relocate } from "./comment-place";
 import { CloseIcon } from "./icons";
 import type { OkfLabels } from "./labels-en";
 import { rememberedCommentMode, setCommentMode, useCommentMode } from "./comment-mode-state";
@@ -20,9 +21,11 @@ import { formatInstant } from "./time";
  * Enter opens the dialog of the place with its comments and the field for
  * a new one. Links and the image viewer do not react in the mode; this
  * component catches the click before they see it. Places with open
- * comments carry a mark with their number. Comments on the page as a
- * whole, and those whose place is no longer found, stand behind the button
- * "Comments on this page" in the bar of the mode.
+ * comments carry a mark with their number. A comment whose element ID is
+ * gone, because the text of its place changed, is found again by its
+ * excerpt (`comment-place`). Comments on the page as a whole, and those
+ * whose place is not found, with the excerpt they were written on, stand
+ * behind the button "Comments on this page" in the bar of the mode.
  *
  * The renderer stays unchanged: it gives every place its element ID. The
  * body is the element with `data-comment-body` the application puts around
@@ -98,6 +101,15 @@ function find(element: string): Element | null {
 }
 
 const WHOLE_PAGE: Place = { element: "", kind: "page", excerpt: "" };
+
+/** Every place of the body that has an element ID of its own, described as a comment keeps it. */
+function placesOfPage(): PlaceCandidate[] {
+  const body = document.querySelector(BODY);
+  if (!body) return [];
+  return [...body.querySelectorAll(PLACES)]
+    .filter((e) => e.id && placeOf(e) === e)
+    .map((e) => describe(e));
+}
 
 export function CommentMode({
   bundle,
@@ -188,13 +200,24 @@ export function CommentMode({
     };
   }, [active, ready, bundle, route]);
 
+  // Where each comment stands now: its element, one found again by its
+  // excerpt, or "" for the page as a whole and a place not found.
+  const where = useMemo(() => {
+    const at = new Map<number, string>();
+    if (!active || !ready) return at;
+    const places = placesOfPage();
+    for (const c of list) at.set(c.id, relocate(c, places) ?? "");
+    return at;
+  }, [active, ready, list]);
+  const placeOfComment = useCallback((c: Comment) => where.get(c.id) ?? "", [where]);
+
   // Marks with the number of the open comments.
   useEffect(() => {
     if (!active || !ready) return;
     const count = new Map<Element, number>();
     for (const c of list) {
       if (!UNDONE.includes(c.state)) continue;
-      const at = find(c.element);
+      const at = find(placeOfComment(c));
       if (at) count.set(at, (count.get(at) ?? 0) + 1);
     }
     for (const [at, n] of count) {
@@ -207,7 +230,7 @@ export function CommentMode({
         e.removeAttribute("aria-description");
       }
     };
-  }, [active, ready, list, C]);
+  }, [active, ready, list, C, placeOfComment]);
 
   const open = useCallback((p: Place, from: Element | null) => {
     chosen.current = from;
@@ -226,14 +249,14 @@ export function CommentMode({
     const c = list.find((x) => x.id === named.current);
     if (!c) return;
     named.current = null;
-    const at = find(c.element);
+    const at = find(placeOfComment(c));
     at?.scrollIntoView({ block: "center" });
     open(at ? describe(at) : WHOLE_PAGE, at);
     if (!UNDONE.includes(c.state)) setShowDone(true);
     const address = new URL(window.location.href);
     address.searchParams.delete(COMMENT_PARAM);
     window.history.replaceState(window.history.state, "", address);
-  }, [active, ready, list, open]);
+  }, [active, ready, list, open, placeOfComment]);
 
   // Click and Enter are caught before links or the image viewer see them.
   useEffect(() => {
@@ -333,9 +356,11 @@ export function CommentMode({
   }
 
   // The page as a whole holds its own comments and those whose place is gone.
-  const atPage = (c: Comment) => c.element === "" || find(c.element) === null;
+  const atPage = (c: Comment) => placeOfComment(c) === "";
   const here = place
-    ? list.filter((c) => (place.element === "" ? atPage(c) : c.element === place.element))
+    ? list.filter((c) =>
+        place.element === "" ? atPage(c) : placeOfComment(c) === place.element,
+      )
     : [];
   const done = here.filter((c) => !UNDONE.includes(c.state)).length;
   const shown = showDone ? here : here.filter((c) => UNDONE.includes(c.state));

@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Finding } from "@okfmono/okf/findings";
 import { buildIndex } from "@okfmono/okf-index/build";
+import { adoptPlaces } from "@okfmono/okf-comments/adopt";
 import { configureIndex } from "@okfmono/okf-index/config";
 import { type BundleRow, closeIndex, listBundles } from "@okfmono/okf-index/read";
 import {
@@ -189,6 +190,8 @@ async function refresh(memory: Memory): Promise<LibraryState> {
     closeIndex();
     fs.renameSync(next, index);
     cleanUpStorage(storage, statesOf(loaded.results));
+    // Comments and ratings written before they had a lasting identity get it.
+    await adoptPlaces().catch(() => console.error("library: adopting places failed"));
     builtAt = new Date().toISOString();
     memory.key = key;
     memory.force = false;

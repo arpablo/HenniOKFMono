@@ -5,6 +5,9 @@ import {
   countAccounts,
   setUpUsers,
 } from "@okfmono/okf-accounts/users";
+import { adoptPlaces } from "@okfmono/okf-comments/adopt";
+import { configurePlaces } from "@okfmono/okf-comments/places";
+import { bundleIdentity, pageAddressOf, pageIdentity } from "@okfmono/okf-index/identity";
 import { configureStyles } from "@okfmono/okf-styles/store";
 
 /**
@@ -24,7 +27,18 @@ import { configureStyles } from "@okfmono/okf-styles/store";
  *   directory.
  * - `OKF_SYNC_TOKEN`: the instance token with which a script reads the
  *   sources anew at `POST /sync`, as bearer token.
+ *
+ * Comments and ratings hang on the lasting identity of a page, which the
+ * index gives (`identityPlaces`); the application calls `adoptPlaces()` of
+ * `@okfmono/okf-comments/adopt` after it built its index.
  */
+
+/** The places of comments and ratings through the index: its lasting identities. */
+export const identityPlaces = {
+  identify: pageIdentity,
+  identifyBundle: bundleIdentity,
+  locate: pageAddressOf,
+};
 
 export const ENV = {
   url: "OKF_URL",
@@ -97,6 +111,7 @@ export function configureInstance(options: InstanceOptions): void {
     },
     appName: options.appName,
   });
+  configurePlaces(identityPlaces);
   configureStyles({
     directory: path.join(options.dataDirectory, STYLES_DIRECTORY),
     fallback: value(env, ENV.style),
@@ -116,6 +131,8 @@ export function setUpInstance(options: InstanceOptions): Promise<InstanceSetup> 
   slot[KEY] ??= (async (): Promise<InstanceSetup> => {
     configureInstance(options);
     await setUpUsers();
+    // Where the index is there already, earlier records get their lasting identity.
+    await adoptPlaces();
     if ((await countAccounts()) > 0) return { state: "ready" };
     const env = options.env ?? process.env;
     return {
