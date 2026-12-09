@@ -675,22 +675,26 @@
   .okf-contract__state {
     margin-top: 0.75rem;
   }
-  .okf-contract__fields {
+  .okf-contract__fields,
+  .okf-concept__fields {
     margin-top: 0.75rem;
     border-top: 1px solid var(--color-okf-line);
   }
-  .okf-contract__fields > div {
+  .okf-contract__fields > div,
+  .okf-concept__fields > div {
     display: grid;
     gap: 0.25rem;
     border-bottom: 1px solid var(--color-okf-line);
     padding: 0.5rem 0;
   }
   @media (min-width: 640px) {
-    .okf-contract__fields > div {
+    .okf-contract__fields > div,
+    .okf-concept__fields > div {
       grid-template-columns: 9rem 1fr;
     }
   }
-  .okf-contract__fields dt {
+  .okf-contract__fields dt,
+  .okf-concept__fields dt {
     color: var(--color-okf-muted);
   }
   .okf-contract__parameters {
@@ -707,6 +711,16 @@
   }
   .okf-missing {
     font-style: italic;
+    color: var(--color-okf-muted);
+  }
+  .okf-concept__id {
+    overflow-wrap: anywhere;
+  }
+  .okf-concept__fields ul {
+    list-style: none;
+  }
+  .okf-concept__bundle,
+  .okf-concept__unresolved {
     color: var(--color-okf-muted);
   }
   .okf-linked-from__kind {

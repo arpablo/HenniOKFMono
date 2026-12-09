@@ -87,6 +87,13 @@ export const de: Texts = {
     inBundle: "Im Bundle {name}.",
     inFolder: "Im Ordner {name} und seinen Unterordnern.",
   },
+  conceptPage: {
+    title: "Konzept",
+    intro: "Diese Seiten tragen die Konzept-ID {id}, die höchste Revision zuerst.",
+    choose: "Mehrere Seiten tragen sie in derselben Revision; wähle eine.",
+    revision: "Revision {n}",
+    noLang: "ohne Sprache",
+  },
   typePage: {
     allBundles: "Konzepte dieses Typs in allen Bundles zeigen",
   },

@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T08:05:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T17:00:00Z" }
 ---
 
 # What it is for
@@ -330,6 +330,7 @@ failed and its last state was read, or `failed` when there is none.
 | `/types?bundle=…` or `?folder=…` | the types of the concepts of every bundle, of one bundle, or of the bundles of a folder and its subfolders, as a cloud with their counts; linked in the header, from each bundle and from each folder |
 | `/types/<type>?bundle=…` or `?folder=…` | the concepts of a type in the same scope, by title and then bundle; the type in the head line of a concept and the label above its title link here for its bundle, and a link leads to the same type in every bundle; a type no concept of the scope carries is 404; "All types" leads back to the cloud of the same scope |
 | `/search?q=…&folder=…&bundle=…` | the search over every bundle, or over the folders (each with its subfolders) and bundles named, any number of each (`readScope()` of `src/lib/search-scope.ts`), with "Search in" as chips that send the form again on a change, the hits per bundle in its list, below it the count with where the search looked, the filters set as chips that remove them, and the facets of trust and lifecycle behind "Filter"; with no hit the same words in every bundle and without the filters, each counted, where they find something |
+| `/concept/<id>?bundle=…&all=1` | a concept by its id under the OKF Structured Concept Profile (`src/lib/concept.ts`): leads to the page that carries it at the highest revision, in the language of the reader if a page has it, in the bundle named if it is among them; with several such pages, or with `all=1`, the list of every page with the id; an id no page of the library carries is 404. The concept id in the panel "Concept" of a page links here with `all=1` |
 | `/welcome` | the welcome page, the landing page of the application; the first visit to `/` leads here once |
 | `/about` | the library file, the bundles with their conformance, the errors of the file, folders that name missing bundles, the sources and every finding; for the admin "Read now" below the first rows |
 | `/media/<slug>/<file>?v=…` | a file of a bundle that the index lists as media; everything else is 404 |

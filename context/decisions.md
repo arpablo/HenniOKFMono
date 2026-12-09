@@ -1284,4 +1284,19 @@ On 2026-12-08, confirmed with decision 47:
   several bundles (copies, `scp-revision-diverged`, a revision that
   went down, outdated translations) follows in the index.
 
-The next determination gets the letters FL.
+- **FL. The profile in the index and on a page** (decision 63, step
+  2): a relation whose end is a page also keeps the key of that page's
+  concept id, so a relation stated about one copy of a concept shows on
+  every copy, in any bundle. An end with an id leads to its best place:
+  the bundle of the page shown, then its language, then the highest
+  revision, then the order of the sources. The panel "Concept" stands
+  first in "Details", before the sources; it shows the id, revision,
+  language, the role, and the relations by their name as seen from the
+  page ("Has the variant" for the inverse of `variant-of`), a page of
+  another bundle with "in <bundle>". `/concept/<id>` prefers the
+  language of the reader among the places, then the highest revision; a
+  `bundle` in the query wins a tie; otherwise, and with `all=1`, it lists
+  every place. The id in the panel links to that list. Copies, "Also
+  in" and the warnings across bundles follow in step 3.
+
+The next determination gets the letters FM.

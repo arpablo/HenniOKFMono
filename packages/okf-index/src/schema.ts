@@ -10,7 +10,7 @@
  * shown (`@okfmono/okf/trust`).
  */
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export const SCHEMA = `
   CREATE TABLE meta (
@@ -48,7 +48,9 @@ export const SCHEMA = `
     warnings INTEGER NOT NULL,
     infos INTEGER NOT NULL,
     conformance_errors INTEGER NOT NULL,
-    state TEXT NOT NULL
+    state TEXT NOT NULL,
+    scp_version TEXT,
+    scp_lang TEXT
   );
 
   -- Every Markdown file that was read, of every kind. route is the path in
@@ -88,10 +90,16 @@ export const SCHEMA = `
     fingerprint TEXT NOT NULL,
     size INTEGER NOT NULL,
     body_line INTEGER NOT NULL,
+    scp_id TEXT,
+    scp_key TEXT,
+    scp_revision INTEGER,
+    scp_lang TEXT,
+    scp_role TEXT,
     PRIMARY KEY (bundle, page_id),
     UNIQUE (bundle, route)
   );
   CREATE INDEX page_kind ON page (bundle, kind);
+  CREATE INDEX page_scp_key ON page (scp_key);
 
   -- The bundle graph: links between concepts and path fields that
   -- resolve to a concept. kind is 'link' or the name of the path field.
@@ -111,6 +119,42 @@ export const SCHEMA = `
     from_page TEXT NOT NULL,
     to_page TEXT NOT NULL,
     PRIMARY KEY (bundle, from_page, to_page)
+  );
+
+  -- The relations of the OKF Structured Concept Profile, each once, in the
+  -- direction of the vocabulary. An end is a page of the bundle (from_page,
+  -- to_page) or a concept id (from_id, to_id as written). from_key, to_key
+  -- hold the key of the id for comparison, for a page the key of its own id.
+  -- source_page is the page that states it.
+  CREATE TABLE scp_relation (
+    bundle TEXT NOT NULL,
+    type TEXT NOT NULL,
+    from_page TEXT,
+    from_id TEXT,
+    from_key TEXT,
+    to_page TEXT,
+    to_id TEXT,
+    to_key TEXT,
+    source_page TEXT NOT NULL
+  );
+  CREATE INDEX scp_relation_from ON scp_relation (bundle, from_page);
+  CREATE INDEX scp_relation_to ON scp_relation (bundle, to_page);
+  CREATE INDEX scp_relation_from_key ON scp_relation (from_key);
+  CREATE INDEX scp_relation_to_key ON scp_relation (to_key);
+
+  -- The entries of the maps of the profile, as a tree like the outline.
+  -- page_id is NULL for a folder without index.md; dir then names it.
+  CREATE TABLE scp_map_entry (
+    bundle TEXT NOT NULL,
+    map_page TEXT NOT NULL,
+    id INTEGER NOT NULL,
+    parent INTEGER,
+    depth INTEGER NOT NULL,
+    title TEXT NOT NULL,
+    description TEXT,
+    page_id TEXT,
+    dir TEXT,
+    PRIMARY KEY (bundle, map_page, id)
   );
 
   -- The outline. page_id is NULL for a directory without index.md.

@@ -7,6 +7,7 @@ import {
   type PageRow,
   conceptFields,
   edgesTo,
+  getBundle,
   outlineTree,
   readPageSource,
 } from "@okfmono/okf-index/read";
@@ -19,6 +20,8 @@ import {
   pageNavigation,
   tableOfContents,
 } from "@okfmono/okf-index/view";
+import { pageRelations } from "@okfmono/okf-index/profile";
+import { ConceptPanel } from "@okfmono/okf-react/concept-panel";
 import { ContractCard } from "@okfmono/okf-react/contract-card";
 import { AllFrontMatter } from "@okfmono/okf-react/front-matter";
 import { HeadLine } from "@okfmono/okf-react/head-line";
@@ -43,6 +46,7 @@ import {
 } from "@okfmono/okf-react/trust";
 import type { Texts } from "../i18n/en";
 import {
+  conceptAddress,
   folderAddress,
   graphAddress,
   localGraphAddress,
@@ -50,6 +54,7 @@ import {
   tagsAddress,
   typeAddress,
   typesAddress,
+  pageAddress,
 } from "../lib/addresses";
 import type { Folder } from "../lib/folders";
 
@@ -60,7 +65,7 @@ import type { Folder } from "../lib/folders";
  * tags, the accent rule and description, the badges of trust with the button of the
  * panel, the notices of staleness and lifecycle, the body, and previous and
  * next. The panel of the page on the right holds the details (head line,
- * sources, provenance, contract, "Linked from", front matter) and the local
+ * the concept of the Structured Concept Profile, sources, provenance, contract, "Linked from", front matter) and the local
  * graph. Above the table of contents the bundle with its graph and the
  * folders it stands in. Trust and staleness are computed now, never stored.
  */
@@ -144,6 +149,17 @@ export function ReadingPage({
         typeHref={(type) => typeAddress(type, slug)}
         t={t}
       />
+      {page.scp && (
+        <ConceptPanel
+          scp={page.scp}
+          relations={pageRelations(slug, page.pageId)}
+          bundle={slug}
+          conceptHref={(id) => conceptAddress(id, true)}
+          href={(target) => pageAddress(target.bundle, target.route)}
+          bundleTitle={(other) => getBundle(other)?.title ?? null}
+          t={t}
+        />
+      )}
       {trust && (
         <>
           <SourcesPanel

@@ -119,6 +119,10 @@ export type BundleRow = {
   /** The findings that decide conformance; 0 means "Conformant with OKF 0.3". */
   conformanceErrors: number;
   state: "ok" | "empty";
+  /** The version of the OKF Structured Concept Profile the root declares, or null. */
+  scpVersion: string | null;
+  /** The language of the bundle under the profile, canonical, or null. */
+  scpLang: string | null;
 };
 
 type RawBundle = Record<string, unknown> & {
@@ -167,6 +171,8 @@ function bundleRow(r: RawBundle | undefined): BundleRow | null {
     infos: r.infos as number,
     conformanceErrors: r.conformance_errors,
     state: r.state as "ok" | "empty",
+    scpVersion: (r.scp_version as string | null) ?? null,
+    scpLang: (r.scp_lang as string | null) ?? null,
   };
 }
 
@@ -244,6 +250,19 @@ export type PageRow = {
   size: number;
   /** The line of the file on which the body starts; for findings and comments. */
   bodyLine: number;
+  /** The fields of the OKF Structured Concept Profile; null when the page is no concept under it. */
+  scp: PageScp | null;
+};
+
+/** A concept under the OKF Structured Concept Profile. */
+export type PageScp = {
+  /** The concept id as written, or null when it has none (or an invalid or duplicate one). */
+  id: string | null;
+  /** The revision; 1 when the concept states none. */
+  revision: number;
+  /** The effective language, canonical, or null. */
+  lang: string | null;
+  role: "map" | null;
 };
 
 type RawPage = Record<string, unknown>;
@@ -287,6 +306,15 @@ export function pageRow(r: RawPage | undefined): PageRow | null {
     fingerprint: r.fingerprint as string,
     size: r.size as number,
     bodyLine: r.body_line as number,
+    scp:
+      r.scp_revision === null || r.scp_revision === undefined
+        ? null
+        : {
+            id: s("scp_id"),
+            revision: r.scp_revision as number,
+            lang: s("scp_lang"),
+            role: s("scp_role") as "map" | null,
+          },
   };
 }
 

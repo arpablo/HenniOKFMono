@@ -403,6 +403,18 @@ Update after every step.
   info sign of the header leads there). Texts from the article
   `introducing-henniokf`; determination FF, unconfirmed.
 
+## 2026-12-09: the profile in the index and on a page
+
+- Step 2 of decision 63: the index keeps the declaration of the
+  Structured Concept Profile, the id, revision, language and role of each
+  concept, its relations and the entries of its maps (schema version 2);
+  `profile` of `@okfmono/okf-index` finds the places of an id and the
+  relations of a page across bundles. The panel "Concept" stands in the
+  details of a page, `/concept/<id>` leads to the best place of an id or
+  lists them. Determination FL, unconfirmed. Open: steps 3 to 5 (copies
+  across bundles with "Also in", translations, `scp-revision-diverged`,
+  comments on the id; maps as navigation; MCP and the documentation).
+
 ## Open
 
 - The bundle viewer is tested with small bundles
