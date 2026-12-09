@@ -3,10 +3,10 @@ type: Overview
 title: Overview of the profile
 description: Why the profile exists, what it adds to OKF and what it leaves alone.
 tags: [profile, identity, overview]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T07:30:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T11:40:00Z" }
 x-okf-scp:
   id: urn:uuid:1d5e7a40-6c2b-4e8f-a3d9-04b7f6c21e58
-  revision: 6
+  revision: 7
 ---
 
 # The problem: a page is known by its place
@@ -39,6 +39,7 @@ All keys lie in one block under the extension key `x-okf-scp`;
 | `x-okf-scp.id` | concept | the concept id, optional: a URN of any namespace, such as `urn:uuid:...`, lasting and unique |
 | `x-okf-scp.revision` | concept | the revision number: a whole number from 1, raised when the meaning changes |
 | `x-okf-scp.lang` | concept | the language of the page, where it differs from the bundle |
+| `x-okf-scp.relations` | concept | classified links to other concepts: `contains`, `supersedes`, `variant-of`, `requires`, `see-also` ([Relations](rules/relations.md)) |
 | `x-okf-scp.role` | concept | `map` for a [map](rules/maps.md): a concept that holds the structure of the content |
 
 The **identity** of a concept is its concept id, a URN that names it
@@ -60,7 +61,7 @@ The rules are on the pages of [Rules](rules/index.md).
 3. **Never reject.** As in OKF, a consumer that knows the profile shows
    every bundle; whatever does not follow the profile becomes a finding,
    and the page falls back to being known by its path.
-4. **Small.** Four keys per page, all optional, and two at the root. What is not needed
+4. **Small.** Five keys per page, all optional, and two at the root. What is not needed
    to tell identity, change and language apart is left out of version
    0.1.
 

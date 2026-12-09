@@ -272,7 +272,13 @@ On 2026-12-06:
     language. A bundle may hold several maps. The profile defines no type
     for them; the author chooses the type, and the front matter marks the
     concept as a map of the profile. Determination FE.
-
+60. **Relations in the profile** (2026-12-09): the Structured Concept
+    Profile takes up classified links in the front matter, such as
+    contains and supersedes, with their inverses such as part-of. Based
+    on the proposal: `x-okf-scp.relations`, a fixed vocabulary, one
+    direction stored and the inverse derived, targets as path or URN,
+    `supersedes` in step with `superseded_by` of OKF. Determinations FH
+    and FI.
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -1217,4 +1223,22 @@ On 2026-12-08, confirmed with decision 47:
   are invented (`human:lena`, `process:link-check`). The photo of the
   stage and the section of figures fell away.
 
-The next determination gets the letters FH.
+- **FH. The vocabulary of relations** (decision 60): `contains`
+  (`part-of`), `supersedes` (`superseded-by`), `variant-of`
+  (`has-variant`), `requires` (`required-by`), `see-also` (symmetric).
+  A producer may write either name; a reader turns the inverse around
+  and keeps each relation once. A single target may stand without a
+  list. A path target must lead to a concept of the same bundle; a URN
+  may reach other bundles. `superseded_by: b` on `a` counts as
+  `supersedes: [a]` on `b`. No relation for translations: the same id
+  in another language says it. Findings `scp-relation-shape`,
+  `scp-relation-unknown`, `scp-relation-target`, `scp-relation-cycle`,
+  `scp-relation-superseded`.
+- **FI. `contains` and maps are independent** (decision 60):
+  `contains` describes the matter (what is a part of what), a map the
+  reading (order and headings); a map implies no `contains`, and
+  `contains` places no page in a map. A reader may offer the `contains`
+  relations as a further tree. The alternative, a map as a concept with
+  `contains` relations, is named as an open question.
+
+The next determination gets the letters FJ.

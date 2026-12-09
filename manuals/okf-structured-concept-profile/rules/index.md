@@ -8,4 +8,5 @@ consumer does with it, and the rules for consumers as a whole.
 * [Revision number](revision.md) - A whole number that counts the changes of the meaning of a concept.
 * [Language](language.md) - The language of a page as a BCP 47 tag, and translations as pages with the same concept id.
 * [Maps](maps.md) - A concept that holds the structure of the content of a bundle, marked with role map, with any type.
+* [Relations](relations.md) - Classified links in the front matter: contains, supersedes, variant-of, requires, see-also, with derived inverses.
 * [Consumers](consumers.md) - What a reader that knows the profile does, and the findings it reports.

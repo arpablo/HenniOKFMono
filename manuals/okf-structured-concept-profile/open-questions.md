@@ -3,10 +3,10 @@ type: Note
 title: Open questions
 description: What this draft only guesses and what still has to be decided.
 tags: [profile, draft, questions]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T07:30:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T11:40:00Z" }
 x-okf-scp:
   id: urn:uuid:c7e14b92-3f08-4a6d-b5e2-9d01f8a3c476
-  revision: 6
+  revision: 7
 ---
 
 # Decided
@@ -27,10 +27,14 @@ x-okf-scp:
   structure of its content, with id, revision and language like every
   concept. The profile defines no type for them; the author chooses one,
   and the front matter marks the concept as a map.
+* **Relations**: classified links in the front matter, from a fixed
+  vocabulary, stored in one direction, the inverse derived; a target is
+  a path or a URN; `supersedes` fits the `superseded_by` of OKF.
 
 # Guessed in this draft, to be confirmed
 
-1. **The keys in the block**: `profile`, `id`, `revision`, `lang`, `role`; no
+1. **The keys in the block**: `profile`, `id`, `revision`, `lang`, `role`,
+   `relations`; no
    other key of a producer in the block (`scp-key-unknown`).
 2. **Absent keys**: the revision MAY be absent and counts as 1; the
    language comes from the root when the page names none.
@@ -44,7 +48,13 @@ x-okf-scp:
 6. **The mark of a map** is `role: map` in `x-okf-scp`, and its
    structure is the first nested list of links in its body; a map may
    link other maps, and a change of its structure raises its revision.
-7. **The finding codes** `scp-...` and their severities.
+7. **The vocabulary of relations**: `contains`, `supersedes`,
+   `variant-of`, `requires`, `see-also`, each also under its inverse
+   name, which a reader turns around. Translations need no relation:
+   the same id in another language says it.
+8. **`contains` and maps are independent**: `contains` describes the
+   matter, a map the reading; neither implies the other.
+9. **The finding codes** `scp-...` and their severities.
 
 # Open
 
@@ -62,5 +72,9 @@ x-okf-scp:
 * Should a map list its entries **by concept id** in the front matter
   as well, so that it survives a move without being edited?
 * Should a map be able to link concepts of **other bundles**?
+* Should a map be a concept with `contains` relations in place of its
+  list, or should a map imply `contains` for its entries?
+* Which further relation types are needed, such as `derived-from`,
+  `example-of` or `implements`?
 * How does the bundle viewer show it: comments hung on the concept id,
   "written on revision n", a switch of language?
