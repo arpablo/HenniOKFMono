@@ -329,7 +329,8 @@ waiting for confirmation, such as the exact list of finding codes. Some
 questions are still open: whether a concept should name its original
 language, whether a link in the text may point to a concept id, whether
 a map may reach into other bundles, and which further relations are
-needed. The viewer reads none of it yet; that is the next step.
+needed. In the viewer, the reading core already understands the
+profile; showing it on the pages follows step by step.
 
 # Try it
 
