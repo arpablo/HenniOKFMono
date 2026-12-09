@@ -146,7 +146,7 @@ State: 2026-12-06.
 | `path-field.tsx` | a path field as link or text | `Lookup`, `PathFieldView` |
 | `search-field.tsx` | the search of a header: magnifier, panel, suggestions, "Search in" (client) | `SearchSuggestion`, `SearchScope`, `Magnifier`, `SearchField` |
 | `search-scope.tsx` | "Search in": the choice of folders and bundles as chips and a list (client) | `ScopeFolder`, `ScopeBundle`, `ScopeOptions`, `ScopeChoice`, `NO_SCOPE`, `scopeQuery`, `ScopePicker` |
-| `header-menu.tsx` | the menu of a header, behind a button on a phone (client) | `MenuLink`, `HeaderMenuLabels`, `HeaderMenu` |
+| `header-menu.tsx` | the menu of a header with groups that open as a small list, behind a button on a phone (client) | `MenuLink`, `MenuGroup`, `MenuItem`, `HeaderMenuLabels`, `HeaderMenu` |
 | `search-results.tsx` | the parts of a search page | `Excerpt`, `ResultCount`, `countText`, `scopeWords`, `BundleFilter`, `SearchFacets`, `ActiveFilters`, `activeFilters`, `FILTER_FIELDS`, `WiderSearch`, `SearchHits`, `Paging` |
 | `sources.tsx` | the list of sources and their state | `SourceList` |
 | `status.tsx` | the rows of `/status` and "Read now" (client) | `StatusRow`, `StatusRows`, `ReadState`, `ReadAction`, `ReadNowButton` |

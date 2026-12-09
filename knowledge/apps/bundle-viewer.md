@@ -3,7 +3,7 @@ type: Application
 title: Bundle viewer
 description: The web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-09T06:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-09T06:30:00Z" }
 ---
 
 # What it is for
@@ -34,7 +34,7 @@ the name, on the right the magnifier, the menu and the languages as
 in", the choice of folders and bundles (`ScopePicker`): on a page of a
 bundle that bundle is chosen at first, on the page of a folder that
 folder, elsewhere none, which searches every bundle. The layout hands the
-folders and bundles of the library to `HeaderSearch`. The menu (`HeaderMenu`) holds Graph, Tags, Favorites for a user
+folders and bundles of the library to `HeaderSearch`. The menu (`HeaderMenu`) holds "Explore", a button that opens Graph, Tags and Types with their icons as a small list (on a phone they stand under the word "Explore"), Favorites for a user
 and the admin, the info sign to "About this viewer", the gear to
 `/settings` for the admin, and "Sign in" or the name of the account,
 which leads to `/account`; on a phone it stands behind a button. The

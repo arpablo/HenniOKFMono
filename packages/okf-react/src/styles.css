@@ -305,6 +305,58 @@
     text-decoration: underline;
   }
 
+  /* --- A group of the header menu ------------------------------------------ */
+
+  .okf-menu-group-bar {
+    position: relative;
+  }
+
+  .okf-menu-group-bar__list {
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    left: 50%;
+    z-index: 50;
+    min-width: 11rem;
+    transform: translateX(-50%);
+    border: 1px solid var(--color-okf-line);
+    border-radius: var(--radius-okf);
+    background: var(--color-okf-canvas);
+    padding: 0.375rem;
+    box-shadow: 0 10px 25px -10px rgb(0 0 0 / 0.2);
+  }
+
+  .okf-menu-group-bar__link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-radius: var(--radius-okf-sm);
+    padding: 0.5rem 0.75rem;
+    color: var(--color-okf-text);
+  }
+
+  .okf-menu-group-bar__link:hover {
+    background: var(--color-okf-surface);
+    color: var(--color-okf-ink);
+  }
+
+  .okf-menu-group-bar__link--active,
+  .okf-menu-group-bar__link--active:hover {
+    background: var(--color-okf-accent-soft);
+    color: var(--color-okf-accent);
+  }
+
+  .okf-menu-group {
+    padding: 0.5rem 0;
+  }
+
+  .okf-menu-group__title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-okf-muted);
+  }
+
   /* --- Tags of a page, under its title ------------------------------------- */
 
   .okf-page-tags {

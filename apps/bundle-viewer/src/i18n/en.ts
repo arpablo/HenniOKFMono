@@ -11,6 +11,7 @@ export const en = {
     closeMenu: "Close menu",
     settings: "Settings",
     home: "Start",
+    explore: "Explore",
     graph: "Graph",
     tags: "Tags",
     types: "Types",

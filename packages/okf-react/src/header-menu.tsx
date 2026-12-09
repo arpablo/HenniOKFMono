@@ -2,13 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { setCommentMode, useCommentMode } from "./comment-mode-state";
 
 /**
  * The menu of a header. Wide, it stands as a bar: the items, the info sign,
  * the gear of the settings and the account; narrow, behind a button that
- * opens the same as a list below the header. It never disappears
+ * opens the same as a list below the header. Links may be gathered in a
+ * group: wide, a button opens them as a small list below it; narrow, they
+ * stand under the name of the group. It never disappears
  * completely: a menu is a way out of the page, not decoration. What the
  * visitor may see the server decides; the browser marks the current page.
  */
@@ -81,7 +83,16 @@ export type MenuLink = {
   href: string;
   /** Further addresses on which the link counts as current, such as the pages behind the gear. */
   also?: readonly string[];
+  /** An icon before the title, in a group; decoration, hidden from assistive technology. */
+  icon?: ReactNode;
 };
+
+/** Links under one name, such as "Explore" for graph, tags and types. */
+export type MenuGroup = { title: string; items: readonly MenuLink[] };
+
+export type MenuItem = MenuLink | MenuGroup;
+
+const isGroup = (item: MenuItem): item is MenuGroup => "items" in item;
 
 export type HeaderMenuLabels = { mainMenu: string; openMenu: string; closeMenu: string };
 
@@ -96,7 +107,7 @@ export function HeaderMenu({
   comments = null,
   labels,
 }: {
-  items: readonly MenuLink[];
+  items: readonly MenuItem[];
   /** The info sign. */
   info: MenuLink;
   /** The gear, for whoever may change the settings; null, no gear. */
@@ -121,6 +132,7 @@ export function HeaderMenu({
   const settingsActive = settings ? isActive(settings) : false;
   const accountActive = isActive(account);
   const commenting = useCommentMode();
+  const groupActive = (g: MenuGroup) => g.items.some(isActive);
 
   return (
     <>
@@ -128,16 +140,20 @@ export function HeaderMenu({
         aria-label={labels.mainMenu}
         className="hidden items-center gap-x-6 text-[15px] md:flex"
       >
-        {items.map((p) => (
-          <Link
-            key={p.href}
-            href={p.href}
-            aria-current={isActive(p) ? "page" : undefined}
-            className={isActive(p) ? ACTIVE : NORMAL}
-          >
-            {p.title}
-          </Link>
-        ))}
+        {items.map((p) =>
+          isGroup(p) ? (
+            <GroupMenu key={p.title} group={p} active={groupActive(p)} isActive={isActive} />
+          ) : (
+            <Link
+              key={p.href}
+              href={p.href}
+              aria-current={isActive(p) ? "page" : undefined}
+              className={isActive(p) ? ACTIVE : NORMAL}
+            >
+              {p.title}
+            </Link>
+          ),
+        )}
         <Link
           href={info.href}
           aria-label={info.title}
@@ -219,18 +235,44 @@ export function HeaderMenu({
           className="absolute top-full right-0 left-0 z-50 border-b border-okf-line bg-okf-canvas shadow-lg md:hidden"
         >
           <ul className="mx-auto flex max-w-okf-page flex-col px-6 py-2 text-base">
-            {items.map((p) => (
-              <li key={p.href}>
-                <Link
-                  href={p.href}
-                  onClick={close}
-                  aria-current={isActive(p) ? "page" : undefined}
-                  className={`block py-3 ${isActive(p) ? ACTIVE : NORMAL}`}
-                >
-                  {p.title}
-                </Link>
-              </li>
-            ))}
+            {items.map((p) =>
+              isGroup(p) ? (
+                <li key={p.title} className="okf-menu-group">
+                  <p
+                    className="okf-menu-group__title"
+                    id={`menu-group-${p.title.replace(/\W+/g, "-")}`}
+                  >
+                    {p.title}
+                  </p>
+                  <ul aria-labelledby={`menu-group-${p.title.replace(/\W+/g, "-")}`}>
+                    {p.items.map((l) => (
+                      <li key={l.href}>
+                        <Link
+                          href={l.href}
+                          onClick={close}
+                          aria-current={isActive(l) ? "page" : undefined}
+                          className={`flex items-center gap-2 py-2.5 ${isActive(l) ? ACTIVE : NORMAL}`}
+                        >
+                          {l.icon}
+                          {l.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ) : (
+                <li key={p.href}>
+                  <Link
+                    href={p.href}
+                    onClick={close}
+                    aria-current={isActive(p) ? "page" : undefined}
+                    className={`block py-3 ${isActive(p) ? ACTIVE : NORMAL}`}
+                  >
+                    {p.title}
+                  </Link>
+                </li>
+              ),
+            )}
             <li>
               <Link
                 href={info.href}
@@ -285,5 +327,91 @@ export function HeaderMenu({
         </nav>
       )}
     </>
+  );
+}
+
+/**
+ * A group in the wide bar: a button with the name of the group that opens
+ * its links as a small list below it. It closes on a choice, on Escape, on a
+ * click elsewhere and after navigating.
+ */
+function GroupMenu({
+  group,
+  active,
+  isActive,
+}: {
+  group: MenuGroup;
+  active: boolean;
+  isActive: (link: MenuLink) => boolean;
+}) {
+  const path = usePathname();
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === path;
+  const box = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const id = `menu-group-${group.title.replace(/\W+/g, "-")}-list`;
+
+  useEffect(() => {
+    if (!open) return;
+    const outside = (e: PointerEvent) => {
+      if (box.current && !box.current.contains(e.target as Node)) setOpenOn(null);
+    };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpenOn(null);
+      button.current?.focus();
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+
+  return (
+    <div ref={box} className="okf-menu-group-bar">
+      <button
+        ref={button}
+        type="button"
+        onClick={() => setOpenOn(open ? null : path)}
+        aria-expanded={open}
+        aria-controls={id}
+        className={`inline-flex items-center gap-1 ${active ? ACTIVE : NORMAL}`}
+      >
+        {group.title}
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden
+          className={open ? "rotate-180 transition-transform" : "transition-transform"}
+        >
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </button>
+      {open && (
+        <ul id={id} className="okf-menu-group-bar__list">
+          {group.items.map((l) => (
+            <li key={l.href}>
+              <Link
+                href={l.href}
+                onClick={() => setOpenOn(null)}
+                aria-current={isActive(l) ? "page" : undefined}
+                className={`okf-menu-group-bar__link${isActive(l) ? " okf-menu-group-bar__link--active" : ""}`}
+              >
+                {l.icon}
+                {l.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }

@@ -356,6 +356,12 @@ Update after every step.
   each on its own; its boxes take effect at once, without "Apply"
   (determination EY, `GraphOptions`).
 
+## 2026-12-09: "Explore" in the header menu
+
+- Graph, Tags and Types stand in the header menu under "Explore", a
+  button that opens them as a small list; on a phone under the word in the
+  open menu (decision 55, determination EZ, `MenuGroup`).
+
 ## Open
 
 - The bundle viewer is tested with small bundles

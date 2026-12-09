@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ImageViewer } from "@okfmono/okf-react/image-viewer";
 import { HeaderMenu } from "@okfmono/okf-react/header-menu";
+import { GraphIcon, TagIcon, TypeIcon } from "@okfmono/okf-react/icons";
 import { can } from "@okfmono/okf-accounts/roles";
 import {
   ACCOUNT_PATHS,
@@ -97,9 +98,14 @@ export default async function Layout({ children }: { children: ReactNode }) {
               />
               <HeaderMenu
                 items={[
-                  { title: t.app.graph, href: "/graph" },
-                  { title: t.app.tags, href: "/tags" },
-                  { title: t.app.types, href: "/types" },
+                  {
+                    title: t.app.explore,
+                    items: [
+                      { title: t.app.graph, href: "/graph", icon: <GraphIcon /> },
+                      { title: t.app.tags, href: "/tags", icon: <TagIcon /> },
+                      { title: t.app.types, href: "/types", icon: <TypeIcon /> },
+                    ],
+                  },
                   ...(who && can(who.role, "rate")
                     ? [{ title: t.ratings.favorites, href: FAVORITES_PATH }]
                     : []),

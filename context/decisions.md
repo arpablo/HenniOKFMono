@@ -248,6 +248,9 @@ On 2026-12-06:
     of icon buttons with a short word under the title of the bundle; the
     tags of a concept always stand directly under its title.
     Determination EX.
+55. **"Explore" in the header menu** (2026-12-09): Graph, Tags and Types
+    stand in the main menu under one entry "Explore" ("Erkunden").
+    Determination EZ.
 
 ## Determined by Claude, confirmed
 
@@ -1108,4 +1111,12 @@ On 2026-12-08, confirmed with decision 47:
   A change costs one query of the index and one new layout in the browser,
   as a click on "Apply" did before.
 
-The next determination gets the letters EZ.
+- **EZ. The form of "Explore"** (decision 55): wide, a button with a
+  chevron opens the three links with their icons as a small list below
+  it, closed by a choice, Escape (focus back on the button), a click
+  elsewhere or navigating; the button counts as current when one of its
+  pages is. On a phone the three links stand under the word "Explore" in
+  the open menu, without a further button. The group stands first in the
+  menu, where the three links stood.
+
+The next determination gets the letters FA.

@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-09
+* **Update**: the header menu of the [Bundle viewer](apps/bundle-viewer.md) gathers Graph, Tags and Types under "Explore" (`app.explore`). `header-menu` of [@okfmono/okf-react](packages/okf-react.md) takes groups (`MenuGroup`, `MenuItem`) and an `icon` on a `MenuLink`, with the classes `okf-menu-group-bar` and `okf-menu-group`.
 * **Update**: the graph of a bundle. `bundleGraph()` of [@okfmono/okf-index](packages/okf-index.md) takes `index` and `log` in place of `files`, and `readGraphRequest()` reads them (the older `files` still stands for both); `/api/graph` of [@okfmono/okf-next](packages/okf-next.md) describes them. The [Bundle viewer](apps/bundle-viewer.md) shows index files and the log as two boxes on `/graph` that take effect at once, without "Apply". [The graph](concepts/graph.md) follows.
 
 ## 2026-12-08

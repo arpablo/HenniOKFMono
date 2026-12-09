@@ -132,9 +132,22 @@ test.describe("reading a bundle", () => {
 
   test("the graph in the header opens a bundle", async ({ page }) => {
     await page.goto("/");
+    await page.getByRole("banner").getByRole("button", { name: "Explore" }).click();
     await page.getByRole("banner").getByRole("link", { name: "Graph" }).click();
     await expect(page).toHaveURL(/\/graph$/);
     await expect(page.locator(".okf-graph__canvas canvas").first()).toBeVisible();
+  });
+
+  test("Explore in the header gathers graph, tags and types", async ({ page }) => {
+    await page.goto("/");
+    const explore = page.getByRole("banner").getByRole("button", { name: "Explore" });
+    await expect(page.getByRole("banner").getByRole("link", { name: "Tags" })).toBeHidden();
+    await explore.click();
+    await expect(explore).toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByRole("banner").getByRole("link", { name: "Types" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(explore).toHaveAttribute("aria-expanded", "false");
+    await expect(explore).toBeFocused();
   });
 
   test("files of a bundle are served only when listed", async ({ request }) => {
@@ -299,6 +312,7 @@ test.describe("reading a bundle in detail", () => {
 test.describe("tags", () => {
   test("the cloud of every bundle, of one and of a folder", async ({ page }) => {
     await page.goto("/");
+    await page.getByRole("banner").getByRole("button", { name: "Explore" }).click();
     await page.getByRole("banner").getByRole("link", { name: "Tags" }).click();
     await expect(page).toHaveURL(/\/tags$/);
     const cloud = page.getByRole("navigation", { name: "Tag cloud" });
@@ -358,6 +372,7 @@ test.describe("tags", () => {
 test.describe("types", () => {
   test("the types of every bundle and of one lead to their concepts", async ({ page }) => {
     await page.goto("/");
+    await page.getByRole("banner").getByRole("button", { name: "Explore" }).click();
     await page.getByRole("banner").getByRole("link", { name: "Types" }).click();
     await expect(page).toHaveURL(/\/types$/);
     const cloud = page.getByRole("navigation", { name: "Types" });

@@ -12,6 +12,7 @@ export const de: Texts = {
     closeMenu: "Menü schließen",
     settings: "Einstellungen",
     home: "Start",
+    explore: "Erkunden",
     graph: "Graph",
     tags: "Tags",
     types: "Typen",
