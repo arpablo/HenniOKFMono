@@ -191,7 +191,7 @@ State: 2026-12-06.
 | `src/components/language-switch.tsx`, `notices.tsx` | `LanguageSwitch`; `NotConfiguredNotice`, `EmptyNotice` |
 | `src/app/` | `layout`, `page` (start), `folders/[id]`, `bundles/[slug]` with `read/[...route]`, `graph`, `tags` with `[tag]`, `types` with `[type]`, `search`, `about`, `not-found`, `actions`, `media/[slug]/[...path]/route`, `folder-image/[id]/route`, `api/graph/route`, `api/search/route`, `api/comments/route`, `api/comments/[id]/route`, `globals.css`; `account-actions`, `sign-in`, `account`, `users`, `favorites`, `comments`, `api/auth/[...all]/route`, `mcp/route`; `settings/styles` with `customize`, `style.js/route`, `api/style/route`, `api/styles/route`, `api/styles/[id]/route`; `llms.txt/route`, `agents.md/route`, `openapi.json/route`; `status`; `sync/route`; `settings/sources` with `actions`; `settings/folders` with `[id]` and `actions` |
 | `public/illustrations/` | `folder.webp`, `bundle.webp` |
-| `scripts/manual-screenshots.mjs` | the screenshots of the handbooks in `manuals/` (`npm run screenshots`) |
+| `scripts/manual-screenshots.mjs` | the screenshots of the handbooks in `manuals/` and, where it holds one of the same name, of the article (`npm run screenshots`) |
 | `scripts/viewer.mjs` | the quick start on one path, a bundle, a directory of bundles, a zip file or a library file (`npm run viewer -- <path>` in the root) |
 | `test/app.test.ts` | Vitest |
 | `e2e/library.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/ratings.spec.ts`, `e2e/styles.spec.ts`, `e2e/sources.spec.ts`, `e2e/folders.spec.ts`, `e2e/library/` | Playwright with axe, and the library they read |

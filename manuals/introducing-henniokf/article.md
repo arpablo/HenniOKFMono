@@ -1,9 +1,9 @@
 ---
 type: Article
-title: "Knowledge as plain files, read by people and agents alike"
+title: "Who checked this page? Knowledge that people and AI agents can trust"
 description: "Why I wanted a viewer for the Open Knowledge Format, what the OKF Viewer does for readers, admins and AI agents, and what three days of building it with an AI coding agent taught me."
 tags: [okf, ai, knowledge, agents, trust]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T06:15:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T06:40:00Z" }
 ---
 
 ![A stack of white pages in a steel tray, a walnut stamp beside a single sheet](images/photo-cover.jpg)

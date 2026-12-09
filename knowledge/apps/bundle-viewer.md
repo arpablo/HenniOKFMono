@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-09T06:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-09T06:40:00Z" }
 ---
 
 # What it is for
@@ -430,7 +430,7 @@ apps/bundle-viewer/
                             the scope of a tag page and of a search, the setup
                             of the accounts
   src/instrumentation.ts    the first read and the setup of the accounts at start
-  scripts/manual-screenshots.mjs  the screenshots of the handbooks
+  scripts/manual-screenshots.mjs  the screenshots of the handbooks and the article
   test/app.test.ts          Vitest
   e2e/                      Playwright specs and the library they read
 ```

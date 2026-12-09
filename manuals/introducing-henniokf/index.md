@@ -24,6 +24,6 @@ itself, with the example bundles and invented accounts.
 
 # Pages
 
-* [Knowledge as plain files, read by people and agents alike](article.md) - The article: why I wanted a viewer for the Open Knowledge Format, what the OKF Viewer does for readers, admins and AI agents, and what three days of building it with an AI coding agent taught me.
+* [Who checked this page? Knowledge that people and AI agents can trust](article.md) - The article: why I wanted a viewer for the Open Knowledge Format, what the OKF Viewer does for readers, admins and AI agents, and what three days of building it with an AI coding agent taught me.
 * [Glossary](glossary.md) - The terms of the article and its detail pages, each in a few words.
 * [Details](details/index.md) - One page per feature of the article, with what each part of the OKF Viewer does and how you use it.

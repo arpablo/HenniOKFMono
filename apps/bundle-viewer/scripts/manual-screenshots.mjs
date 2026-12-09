@@ -3,7 +3,8 @@
  * viewer on the library of the examples with a fresh data directory, creates
  * the first admin, a user and an agent, leaves a comment and a rating, and
  * photographs the pages, in English, at a width of 1280 pixels. Each picture
- * goes into `images/` of every handbook that names it.
+ * goes into `images/` of every handbook that names it, and into those of
+ * the article `introducing-henniokf` when it holds a picture of that name.
  *
  *   npm run screenshots --workspace=apps/bundle-viewer
  *
@@ -27,6 +28,8 @@ const PORT = 3393;
 const BASE = `http://localhost:${PORT}`;
 const QUICK = path.join(ROOT, "manuals/henniokf-quickstart/images");
 const MANUAL = path.join(ROOT, "manuals/henniokf-manual/images");
+/** The article takes a picture of the handbooks when it already holds one of that name. */
+const ARTICLE = path.join(ROOT, "manuals/introducing-henniokf/images");
 const TOKEN = crypto.randomBytes(24).toString("hex");
 const PASSWORD = crypto.randomBytes(12).toString("hex");
 const DATA = fs.mkdtempSync(path.join(os.tmpdir(), "okf-screenshots-"));
@@ -61,6 +64,7 @@ async function start() {
 
 /** Saves a picture into the folders of the handbooks that name it. */
 function save(name, buffer, ...folders) {
+  if (fs.existsSync(path.join(ARTICLE, `${name}.png`))) folders.push(ARTICLE);
   for (const folder of folders) {
     fs.mkdirSync(folder, { recursive: true });
     fs.writeFileSync(path.join(folder, `${name}.png`), buffer);
