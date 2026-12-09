@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-09
+* **Update**: [@okfmono/okf](packages/okf.md) gains `scp`, which reads the OKF Structured Concept Profile, draft 0.1, in a bundle whose root declares it: concept ids, revisions, languages, maps and relations; `readBundle()` returns it as `profile`. Seventeen finding codes `scp-...` with the rule "SCP 0.1" join [Finding codes](reference/findings.md), with their labels; [Tests](reference/testing.md) names `okf-scp.test.ts`.
 * **Update**: in `examples/fina-s2-scp` a page shares its concept id with `fina-s1-scp` only where its text is the same word for word; the others carry `relations: variant-of` to their page of the Fina S1. [Tests](reference/testing.md) follows.
 * **Update**: the stage of the welcome page of the [OKF Viewer](apps/bundle-viewer.md) is new: a grid with a wash of the accent, a pill to okf.md, a third button for AI agents, facts in place of the figures section, and a demonstration of the trust tiers in place of the photo; `test/welcome.test.ts` checks its examples.
 * **Update**: the [OKF Viewer](apps/bundle-viewer.md) gains a landing page, `/welcome`, with fixed texts and images, three roles to start from and six chapters; `src/proxy.ts` leads the first visit to `/` there once and remembers it in the cookie `okf-welcome`. The info sign of the header leads to it; `/about` moves to the footer. The browser tests start with that cookie (`e2e/welcome-seen.json`), `e2e/welcome.spec.ts` tests the page.

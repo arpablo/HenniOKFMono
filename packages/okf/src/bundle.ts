@@ -15,6 +15,7 @@ import {
   readVersion,
 } from "./metadata";
 import { type OutlineNode, buildOutline } from "./outline";
+import { type ScpProfile, readProfile } from "./scp";
 import {
   type BundleFiles,
   INDEX_FILE,
@@ -200,6 +201,8 @@ export type ReadBundle = {
   rootFingerprint: string | null;
   /** The raw front matter of the root `index.md`. */
   rootFrontMatter: Record<string, unknown> | null;
+  /** The OKF Structured Concept Profile, when the root declares it (`scp.ts`). */
+  profile: ScpProfile | null;
   findings: LocalFinding[];
 };
 
@@ -634,6 +637,24 @@ export function readBundle(bundleRoot: string, directory: string): ReadBundle {
   findings.push(...bundleMeta.findings);
   const rootPage = pages.find((p) => p.file === INDEX_FILE);
 
+  const parsedByFile = new Map(parsed.map((p) => [p.file, p]));
+  const scp = readProfile(
+    pages.map((p) => {
+      const source = parsedByFile.get(p.file);
+      const superseded = p.meta?.supersededBy;
+      return {
+        file: p.file,
+        kind: p.kind,
+        frontMatter: p.frontMatter,
+        body: source?.fm.body ?? "",
+        bodyLine: source?.fm.bodyLine ?? 1,
+        supersededBy: superseded?.state === "page" && superseded.file ? superseded.file : null,
+      };
+    }),
+    files,
+  );
+  findings.push(...scp.findings);
+
   return {
     directory,
     hasRootIndex: root !== null,
@@ -653,6 +674,7 @@ export function readBundle(bundleRoot: string, directory: string): ReadBundle {
     ),
     rootFingerprint: rootPage?.fingerprint ?? null,
     rootFrontMatter: rootData,
+    profile: scp.profile,
     findings,
   };
 }

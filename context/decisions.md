@@ -22,7 +22,8 @@ On 2026-12-06:
 3. **Language.** The chat with the user is German; every file of the
    repository is English.
 4. **OKF as the standard defines it.** The packages read OKF v0.3 and add
-   no extension of the format of their own.
+   no extension of the format of their own; since decision 63 they also
+   read the OKF Structured Concept Profile where a bundle declares it.
 5. **Sources of bundles, for several applications.** A package knows five
    ways to hold bundles: a directory that is one bundle, a zip file that is
    one bundle, a Git repository (GitHub, Gitea or any other host) that is
@@ -290,6 +291,13 @@ On 2026-12-06:
     from, else a choice. Comments stay with their bundle; a copy in
     another bundle shows how many there are, such as "2 comments in
     Fina S1". Determination FJ.
+63. **The packages read the profile** (2026-12-09): decision 4 is
+    loosened. The packages read OKF v0.3 and, in a bundle whose root
+    declares it, the OKF Structured Concept Profile; they add no other
+    extension of the format. The implementation follows the plan of
+    five steps: reading and checking in `@okfmono/okf`, the index and
+    the details of a page, across bundles, maps as navigation, MCP and
+    the documentation. Determination FK.
 
 ## Determined by Claude, confirmed
 
@@ -1262,4 +1270,18 @@ On 2026-12-08, confirmed with decision 47:
   `relations: variant-of`. This replaces the rule of determination FD
   that ignored the name. `tests/examples.test.ts` checks it.
 
-The next determination gets the letters FK.
+- **FK. Reading the profile** (decision 63): `scp.ts` of
+  `@okfmono/okf`, called by `readBundle()`, which returns `profile`.
+  Seventeen codes `scp-...` with the rule "SCP 0.1"; none decides
+  conformance. A URN is checked against RFC 8141 without r-, q- and
+  f-component, a language with `Intl.getCanonicalLocales()` and kept
+  canonical (`de-at` becomes `de-AT`). A map entry whose link leads
+  nowhere is left to `link-broken`; one that leads out of the bundle,
+  to a URL or to an asset is `scp-map-entry`. A relation whose type is
+  unknown or whose target leads to no concept is reported and left out
+  of `profile.relations`; the front matter keeps it. A concept with
+  neither id nor block takes the language of the bundle. What needs
+  several bundles (copies, `scp-revision-diverged`, a revision that
+  went down, outdated translations) follows in the index.
+
+The next determination gets the letters FL.
