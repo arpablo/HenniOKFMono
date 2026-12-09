@@ -32,7 +32,7 @@ describe("finding codes", () => {
   it("have the severities of the table; the application's codes too", () => {
     const by = (s: string) =>
       Object.entries(FINDING_CODES)
-        .filter(([, v]) => v.severity === s)
+        .filter(([k, v]) => v.severity === s && !k.startsWith("scp-"))
         .map(([k]) => k)
         .sort();
     expect(by("error")).toEqual([
@@ -55,6 +55,28 @@ describe("finding codes", () => {
       "stale",
       "verification-outdated",
     ]);
+    const scp = (s: string) =>
+      Object.entries(FINDING_CODES)
+        .filter(([k, v]) => v.severity === s && k.startsWith("scp-"))
+        .map(([k]) => k)
+        .sort();
+    // The codes of the Structured Concept Profile, as its page "Consumers" lists them.
+    expect(scp("error")).toEqual([
+      "scp-id-duplicate",
+      "scp-id-invalid",
+      "scp-lang-invalid",
+      "scp-not-mapping",
+      "scp-relation-shape",
+      "scp-revision-invalid",
+    ]);
+    expect(scp("info")).toEqual([
+      "scp-key-unknown",
+      "scp-relation-unknown",
+      "scp-role-unknown",
+    ]);
+    for (const [k, v] of Object.entries(FINDING_CODES)) {
+      if (k.startsWith("scp-")) expect(v.rule, k).toBe("SCP 0.1");
+    }
     expect(countBySeverity([{ code: "stale" }, { code: "path-hidden" }])).toEqual({
       error: 0,
       warning: 1,
