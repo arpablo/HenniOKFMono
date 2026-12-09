@@ -342,6 +342,16 @@ test.describe("as an admin", () => {
     );
   });
 
+  test("reads the sources now from About and from Sources too", async ({ page }) => {
+    for (const address of ["/about", "/settings/sources"]) {
+      await page.goto(address);
+      await page.getByRole("button", { name: "Read now" }).click();
+      await expect(page.getByRole("status").filter({ hasText: "Read;" })).toHaveText(
+        "Read; the index was built anew.",
+      );
+    }
+  });
+
   test("the last admin can be neither banned nor demoted", async ({ page }) => {
     await page.goto("/users");
     const self = page.locator(`[data-user="${ACCOUNTS.admin.username}"]`);

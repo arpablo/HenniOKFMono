@@ -7,10 +7,14 @@ import { SourceList } from "@okfmono/okf-react/sources";
 import { Instant } from "@okfmono/okf-react/time";
 import type { SourceResult } from "@okfmono/okf-sources/load";
 import { tokenFromEnvironment } from "@okfmono/okf-sources/source";
+import { can } from "@okfmono/okf-accounts/roles";
+import { currentVisitor } from "@okfmono/okf-next/session";
+import { ReadNowButton } from "@okfmono/okf-react/status";
 import { NotConfiguredNotice } from "../../components/notices";
 import { getTexts } from "../../i18n/server";
 import { bundleAddress } from "../../lib/addresses";
 import { loadLibrary } from "../../lib/load";
+import { readSourcesNow } from "../account-actions";
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +27,8 @@ export async function generateMetadata(): Promise<Metadata> {
  * The library: its bundles with their conformance, the library file and
  * what is wrong with it, the sources and every finding. A reader sees the
  * names of directories and files, never where they lie on the server.
+ * Whoever may see the status (the admin) reads the sources anew here with
+ * "Read now", as on the status page.
  */
 export default async function AboutPage() {
   const { locale, t } = await getTexts();
@@ -64,6 +70,7 @@ export default async function AboutPage() {
     rows.push([A.builtAt, <Instant key="at" iso={library.builtAt} locale={locale} />]);
   }
   const orphans = tree.orphans();
+  const who = await currentVisitor();
   return (
     <section className="mx-auto max-w-4xl px-4 py-10">
       <h1 className="text-3xl font-medium">{A.title}</h1>
@@ -78,6 +85,7 @@ export default async function AboutPage() {
           </div>
         ))}
       </dl>
+      {who && can(who.role, "status") && <ReadNowButton action={readSourcesNow} t={t} />}
       {library.bundles.length > 0 && (
         <div className="mt-10 overflow-x-auto">
           <table className="w-full text-left text-sm">

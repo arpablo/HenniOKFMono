@@ -485,6 +485,8 @@ test.describe("about the library", () => {
     page,
   }) => {
     await page.goto("/about");
+    // A guest cannot read the sources anew.
+    await expect(page.getByRole("button", { name: "Read now" })).toHaveCount(0);
     const table = page.getByRole("table", { name: "The bundles" });
     await expect(table.getByRole("row")).toHaveCount(4);
     await expect(page.getByText('The folder "Bad Id" is invalid')).toBeVisible();

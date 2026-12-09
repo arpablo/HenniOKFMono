@@ -378,6 +378,11 @@ Update after every step.
   "The start configuration" of the manual describes it with examples.
 - The screenshots of the handbooks are taken anew with the new name.
 
+## 2026-12-09: "Read now" on About and Sources
+
+- The admin reads the sources anew from `/about` and `/settings/sources`
+  too, not only from `/status`.
+
 ## Open
 
 - The bundle viewer is tested with small bundles

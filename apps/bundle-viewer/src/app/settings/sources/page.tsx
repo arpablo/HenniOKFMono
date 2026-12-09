@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { pageRequires } from "@okfmono/okf-next/session";
 import { type SourceView, SourceManager } from "@okfmono/okf-react/source-manager";
 import { tokenFromEnvironment } from "@okfmono/okf-sources/source";
+import { ReadNowButton } from "@okfmono/okf-react/status";
 import { NotConfiguredNotice } from "../../../components/notices";
 import { getTexts } from "../../../i18n/server";
 import { SOURCES_PATH } from "../../../lib/addresses";
 import { ensureInstance } from "../../../lib/instance";
 import { loadLibrary } from "../../../lib/load";
 import { storedSources } from "../../../lib/store";
+import { readSourcesNow } from "../../account-actions";
 import { deleteSourceAction, saveSourceAction } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -19,7 +21,8 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * The sources of the library for the admin: Git sources to create, change
  * and delete; a directory or zip file only to delete. Of a token the page
- * knows only the name of the variable and whether it is set.
+ * knows only the name of the variable and whether it is set. "Read now"
+ * reads the sources at once, so that a change takes effect.
  */
 export default async function SourcesPage() {
   await ensureInstance();
@@ -42,7 +45,10 @@ export default async function SourcesPage() {
   return (
     <section className="mx-auto max-w-3xl px-4 py-10">
       <h1 className="okf-title">{t.sourceSettings.title}</h1>
-      <p className="okf-muted mb-8">{t.sourceSettings.text}</p>
+      <p className="okf-muted">{t.sourceSettings.text}</p>
+      <div className="mb-8">
+        <ReadNowButton action={readSourcesNow} t={t} />
+      </div>
       <SourceManager
         sources={sources}
         fileErrors={stored.errors}

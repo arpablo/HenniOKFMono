@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-09T06:40:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-09T06:45:00Z" }
 ---
 
 # What it is for
@@ -295,7 +295,7 @@ failed and its last state was read, or `failed` when there is none.
 | `/types?bundle=…` or `?folder=…` | the types of the concepts of every bundle, of one bundle, or of the bundles of a folder and its subfolders, as a cloud with their counts; linked in the header, from each bundle and from each folder |
 | `/types/<type>?bundle=…` or `?folder=…` | the concepts of a type in the same scope, by title and then bundle; the type in the head line of a concept and the label above its title link here for its bundle, and a link leads to the same type in every bundle; a type no concept of the scope carries is 404; "All types" leads back to the cloud of the same scope |
 | `/search?q=…&folder=…&bundle=…` | the search over every bundle, or over the folders (each with its subfolders) and bundles named, any number of each (`readScope()` of `src/lib/search-scope.ts`), with "Search in" as chips that send the form again on a change, the hits per bundle in its list, below it the count with where the search looked, the filters set as chips that remove them, and the facets of trust and lifecycle behind "Filter"; with no hit the same words in every bundle and without the filters, each counted, where they find something |
-| `/about` | the library file, the bundles with their conformance, the errors of the file, folders that name missing bundles, the sources and every finding |
+| `/about` | the library file, the bundles with their conformance, the errors of the file, folders that name missing bundles, the sources and every finding; for the admin "Read now" below the first rows |
 | `/media/<slug>/<file>?v=…` | a file of a bundle that the index lists as media; everything else is 404 |
 | `/folder-image/<id>?v=…` | the cover image of a folder |
 | `/api/search?q=…&folder=…&bundle=…` | the search over every bundle as JSON, or over the folders and bundles named, any number of each, with the facets; with `suggest=1` at most eight titles of the same bundles, for the search of the header, the title of the bundle as context; 400 for a query over 200 characters, 404 for an unknown folder, 503 without an index |
@@ -307,7 +307,7 @@ failed and its last state was read, or `failed` when there is none.
 | `/favorites` | the own favorites across the bundles, each with its bundle: the pages a user or the admin rated, from the stars of a slider on (four by default, `min` in the address); a page no longer there is named without a link; a guest is sent to sign in |
 | `/status` | the state of the instance for an admin: the last read with its duration and result, the button "Read now", the sources, the findings, the configuration (`library.json`, the library file of `OKF_LIBRARY` it was seeded from, the data directory, the accounts, whether the setup token and the instance token are set, the main address, where the secret comes from, the sign-in limit, the style variant) and the version with `OKF_COMMIT` and `OKF_BUILT_AT` |
 | `/settings` | the settings of the instance as tiles with a photo from `public/settings/`: users, layout, status, sources, folders; for an admin, the page to sign in for others |
-| `/settings/sources` | the sources of the library: Git sources to create, change and delete, a directory or zip file to delete; for an admin, the start page for others |
+| `/settings/sources` | the sources of the library: Git sources to create, change and delete, a directory or zip file to delete, and "Read now" below the introduction; for an admin, the start page for others |
 | `/settings/folders`, `/settings/folders/<id>` | the folders of the library and one folder to edit: name, place, cover image, bundles, deleting; for an admin, the start page for others |
 | `/sync` | POST: reads the sources anew and builds the index anew; with `OKF_SYNC_TOKEN` as bearer token or the session of an admin from the own address; 400 for a token in the address, 401 without either, 403 for another address or role, 500 when reading fails; else `readAt`, `durationMs`, `built` and `sources`, each with `id` and `state` (`read`, `cached`, `failed`) |
 | `/settings/styles` | the choice of the style variant for everyone, with the way to the editor; for an admin, the start page for others |

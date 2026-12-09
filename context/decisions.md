@@ -258,6 +258,9 @@ On 2026-12-06:
     with examples; in a clone of the repository a path to a bundle or to
     a folder of bundles is enough, a full configuration stays possible.
     Determinations FA, FB and FC.
+57. **"Read now" where the admin looks for it** (2026-12-09): the button
+    that reads the sources anew stands on "About this viewer" and on
+    "Sources" too, not only on the status page.
 
 ## Determined by Claude, confirmed
 
