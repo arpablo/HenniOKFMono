@@ -279,6 +279,7 @@ On 2026-12-06:
     direction stored and the inverse derived, targets as path or URN,
     `supersedes` in step with `superseded_by` of OKF. Determinations FH
     and FI.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
