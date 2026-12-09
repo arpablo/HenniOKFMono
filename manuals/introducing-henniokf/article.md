@@ -3,7 +3,7 @@ type: Article
 title: "Who checked this page? Knowledge that people and AI agents can trust"
 description: "Why I wanted a viewer for the Open Knowledge Format, what the OKF Viewer does for readers, admins and AI agents, and what three days of building it with an AI coding agent taught me."
 tags: [okf, ai, knowledge, agents, trust]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T06:55:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T17:00:00Z" }
 ---
 
 ![A stack of white pages in a steel tray, a walnut stamp beside a single sheet](images/photo-cover.jpg)
@@ -389,7 +389,8 @@ their stem. A dark variant of the look is missing.
 One bigger question is open too. A comment hangs on the bundle and the
 route of a page, so a page that moves within its bundle loses its
 comments. Telling the identity of a page apart from its place is the
-next thing I want to solve.
+next thing I want to solve; the
+[second article](structured-concept-profile.md) explains how.
 
 # Try it
 

@@ -3,7 +3,7 @@ type: Glossary
 title: Glossary
 description: The terms of the article and its detail pages, each in a few words.
 tags: [glossary, okf, okf-viewer]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T06:15:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T17:00:00Z" }
 ---
 
 # Admin
@@ -50,6 +50,13 @@ then a place to comment on.
 A page whose front matter has a `type`, such as Procedure or Definition.
 The clouds of types count concepts. A Markdown file without a `type`
 is still shown, with a finding.
+
+# Concept id
+
+The lasting name of a concept in the OKF Structured Concept Profile: a
+URN, such as `urn:uuid:` with a random UUID, in the front matter under
+`x-okf-scp`. It stays when the page moves or is renamed, and names the
+same concept in every bundle.
 
 # Data directory
 
@@ -102,6 +109,12 @@ that replaces a deprecated one, and whether its review date has passed.
 The graph of one page with its neighbours, one or two steps away, in the
 panel of the page.
 
+# Map
+
+In the OKF Structured Concept Profile, a concept marked with `role: map`
+whose text is a nested list of links: a way through a bundle beside its
+folders, such as a reading path for beginners.
+
 # MCP
 
 The Model Context Protocol, an open protocol through which an AI agent
@@ -113,6 +126,12 @@ revision 2026-07-28 and in the revisions of 2025.
 The Open Knowledge Format (https://okf.md): a standard that stores
 knowledge as folders of Markdown files with front matter. The OKF Viewer reads
 its version 0.3.
+
+# OKF Structured Concept Profile
+
+A small, optional profile on top of OKF, SCP for short: one extension key
+`x-okf-scp` that gives a concept an id, a revision, a language, a role as
+a map and relations. A bundle that uses it stays plain OKF.
 
 # Page panel
 
@@ -133,6 +152,19 @@ generated its current content and when, and who verified it afterwards.
 
 One to five stars that a user or the admin gives a page. Everybody sees
 the average and the number of ratings.
+
+# Relation
+
+In the OKF Structured Concept Profile, a link in the front matter that
+says how two concepts relate: contains, supersedes, variant-of, requires
+or see-also. The author writes one direction, the reader derives the
+other, such as part-of.
+
+# Revision
+
+In the OKF Structured Concept Profile, a whole number from 1 that the
+author raises when the meaning of a concept changes, not for a typo or
+a new link.
 
 # Role
 
