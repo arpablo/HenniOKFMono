@@ -1096,4 +1096,16 @@ On 2026-12-08, confirmed with decision 47:
   chips with a tag icon on the soft accent ground, between the title and
   the accent rule. The tags stay in the head line of "Details" as well.
 
-The next determination gets the letters EY.
+- **EY. Index and log apart in the graph, without "Apply"** (asked by the
+  user on 2026-12-09): `GraphOptions` has `index` and `log` in place of
+  `files`; the address takes `index=hide` and `log=hide`, and the older
+  `files` still stands for both where they are absent, so that old
+  addresses keep working. On `/graph` the three boxes ("Index files",
+  "Log", "Pages without links") change the address in place with
+  `router.replace()` as soon as one is ticked or cleared, and the server
+  draws the graph anew; the box shows the choice at once
+  (`useOptimistic`). The button "Apply" remains only inside `noscript`.
+  A change costs one query of the index and one new layout in the browser,
+  as a click on "Apply" did before.
+
+The next determination gets the letters EZ.

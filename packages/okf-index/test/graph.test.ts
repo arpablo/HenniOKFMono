@@ -34,10 +34,28 @@ describe("the colour slots of the types", () => {
 
 describe("the request of a graph", () => {
   it("reads the graph of a bundle and the local graph of a page", () => {
-    expect(readGraphRequest(params(""))).toEqual({ page: null, files: true, orphans: true });
+    expect(readGraphRequest(params(""))).toEqual({
+      page: null,
+      index: true,
+      log: true,
+      orphans: true,
+    });
+    expect(readGraphRequest(params("index=hide&log=show"))).toEqual({
+      page: null,
+      index: false,
+      log: true,
+      orphans: true,
+    });
+    expect(readGraphRequest(params("files=hide&log=show"))).toEqual({
+      page: null,
+      index: false,
+      log: true,
+      orphans: true,
+    });
     expect(readGraphRequest(params("files=hide&orphans=show"))).toEqual({
       page: null,
-      files: false,
+      index: false,
+      log: false,
       orphans: true,
     });
     const id = "0".repeat(32);
@@ -47,6 +65,7 @@ describe("the request of a graph", () => {
 
   it("refuses a malformed value", () => {
     expect(readGraphRequest(params("files=maybe"))).toBeNull();
+    expect(readGraphRequest(params("log=maybe"))).toBeNull();
     expect(readGraphRequest(params("page=../x"))).toBeNull();
     expect(readGraphRequest(params(`page=${"0".repeat(32)}&depth=3`))).toBeNull();
   });
@@ -103,9 +122,19 @@ describe("from the index of the fixtures", () => {
     expect(g.types.reduce((s, t) => s + t.count, 0)).toBe(g.nodes.length);
   });
 
-  it("leaves out index and log files, and pages without edges, on request", () => {
+  it("leaves out index files, the log, and pages without edges, on request", () => {
     const all = bundleGraph("okf-acme-retail")!;
-    const files = bundleGraph("okf-acme-retail", { files: false })!;
+    const count = (g: typeof all, kind: string) =>
+      g.nodes.filter((n) => n.kind === kind).length;
+    expect(count(all, "index")).toBeGreaterThan(0);
+    expect(count(all, "log")).toBeGreaterThan(0);
+    const noIndex = bundleGraph("okf-acme-retail", { index: false })!;
+    expect(count(noIndex, "index")).toBe(0);
+    expect(count(noIndex, "log")).toBe(count(all, "log"));
+    const noLog = bundleGraph("okf-acme-retail", { log: false })!;
+    expect(count(noLog, "log")).toBe(0);
+    expect(count(noLog, "index")).toBe(count(all, "index"));
+    const files = bundleGraph("okf-acme-retail", { index: false, log: false })!;
     expect(files.nodes.some((n) => n.kind === "index" || n.kind === "log")).toBe(false);
     expect(files.nodes.length).toBeLessThan(all.nodes.length);
     const linked = bundleGraph("okf-acme-retail", { orphans: false })!;

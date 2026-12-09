@@ -3,7 +3,7 @@ type: Guide
 title: Tags, types and the graph
 description: How the tag cloud, the cloud of types and the graph view show what a collection of bundles is about and how its pages hang together.
 tags: [tags, types, graph]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T12:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T06:00:00Z" }
 ---
 
 # The tag cloud
@@ -31,8 +31,9 @@ there too.
 # The graph of a bundle
 
 **Graph** shows every page of a bundle as a dot and every link as a line,
-coloured by type. Choose the bundle in the list. Two boxes decide
-whether the index and log files and the pages without links are shown.
+coloured by type. Choose the bundle in the list. Three boxes decide
+whether the index files, the log and the pages without links are shown;
+the graph changes as soon as a box is ticked or cleared.
 The buttons zoom in and out and fit the graph, and a field finds a page.
 A click on a dot or its label opens the page.
 

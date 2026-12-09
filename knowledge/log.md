@@ -1,5 +1,8 @@
 # Changes to this bundle
 
+## 2026-12-09
+* **Update**: the graph of a bundle. `bundleGraph()` of [@okfmono/okf-index](packages/okf-index.md) takes `index` and `log` in place of `files`, and `readGraphRequest()` reads them (the older `files` still stands for both); `/api/graph` of [@okfmono/okf-next](packages/okf-next.md) describes them. The [Bundle viewer](apps/bundle-viewer.md) shows index files and the log as two boxes on `/graph` that take effect at once, without "Apply". [The graph](concepts/graph.md) follows.
+
 ## 2026-12-08
 * **Update**: the bar of the bundle in the reading view of the [Bundle viewer](apps/bundle-viewer.md) shows its graph, tags and types as a row of three buttons, each an icon with a short word (`bundleNav.graphShort`, `tagsShort`, `typesShort`), in place of three links; a concept shows its tags as chips under its title. [@okfmono/okf-react](packages/okf-react.md) gains `PageTags` in `tags` with the classes `okf-page-tags` and `okf-bundle-tools`, and `GraphIcon`, `TagIcon` and `TypeIcon` in `icons`.
 * **Update**: `examples/` gains `fina-s2`, the manual of a variant of the espresso machine of `fina-s1` with a steam boiler in place of the thermoblock, made from `fina-s1` with most pages the same; it is in the folder Machines of `library.json` and `library-github.json`. [Repository layout](structure/repository-layout.md), [Start here](guide/start-here.md) and [Tests](reference/testing.md) follow.

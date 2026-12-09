@@ -19,8 +19,10 @@ export * from "./graph-model";
  */
 
 export type GraphOptions = {
-  /** Whether `index.md` and `log.md` are nodes; true by default. */
-  files?: boolean;
+  /** Whether the `index.md` files are nodes; true by default. */
+  index?: boolean;
+  /** Whether `log.md` is a node; true by default. */
+  log?: boolean;
   /** Whether pages without an edge are nodes; true by default. */
   orphans?: boolean;
 };
@@ -91,8 +93,11 @@ export function bundleGraph(bundle: string, options: GraphOptions = {}): GraphDa
   const db = openIndex();
   if (!db) return null;
   let pages = db.prepare(PAGES).all(bundle) as PageRaw[];
-  if (options.files === false)
-    pages = pages.filter((p) => p.kind !== "index" && p.kind !== "log");
+  pages = pages.filter(
+    (p) =>
+      !(p.kind === "index" && options.index === false) &&
+      !(p.kind === "log" && options.log === false),
+  );
   if (pages.length > GRAPH_LIMIT) return { ...empty(bundle), truncated: true };
   const links = db
     .prepare("SELECT from_page, to_page FROM page_link WHERE bundle = ?")
@@ -171,9 +176,10 @@ export type GraphRequest =
 
 /**
  * Reads the request of a graph from an address or a form: `page` (a
- * `pageId`) with `depth` `1` or `2` for a local graph, otherwise `files` and
- * `orphans` (`show` or `hide`) for the graph of the bundle. Null for a
- * malformed value; the bundle is the application's, in its route.
+ * `pageId`) with `depth` `1` or `2` for a local graph, otherwise `index`,
+ * `log` and `orphans` (`show` or `hide`) for the graph of the bundle. The
+ * older `files` stands for `index` and `log` together where they are absent.
+ * Null for a malformed value; the bundle is the application's, in its route.
  */
 export function readGraphRequest(params: {
   get(name: string): string | null;
@@ -185,14 +191,23 @@ export function readGraphRequest(params: {
     if (depth !== "1" && depth !== "2") return null;
     return { page, depth: depth === "2" ? 2 : 1 };
   }
-  const flag = (name: string) => {
+  const flag = (name: string, fallback = true) => {
     const v = params.get(name);
-    return v === null || v === "" || v === "show" ? true : v === "hide" ? false : null;
+    return v === null || v === ""
+      ? fallback
+      : v === "show"
+        ? true
+        : v === "hide"
+          ? false
+          : null;
   };
   const files = flag("files");
+  if (files === null) return null;
+  const index = flag("index", files);
+  const log = flag("log", files);
   const orphans = flag("orphans");
-  if (files === null || orphans === null) return null;
-  return { page: null, files, orphans };
+  if (index === null || log === null || orphans === null) return null;
+  return { page: null, index, log, orphans };
 }
 
 /** The graph a request asks for. */

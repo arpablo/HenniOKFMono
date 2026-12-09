@@ -3,7 +3,7 @@ type: Concept
 title: The graph
 description: The graph of a bundle and the local graph of a page, which pages and links they hold, the colours by type, the drawing in the browser, the list for readers without a canvas, and what the application adds.
 tags: [graph, bundle, local-graph, sigma, accessibility]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T23:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-09T06:00:00Z" }
 ---
 
 # Two graphs, both inside one bundle
@@ -11,9 +11,9 @@ generated: { by: claude-code/2.1.337, at: "2026-12-08T23:00:00Z" }
 A graph never leaves its bundle. There are two:
 
 - **The graph of a bundle** (`bundleGraph()` of `@okfmono/okf-index/graph`):
-  every page of the bundle and every edge between them. Two options leave
-  out `index.md` and `log.md` (`files: false`) or pages without an edge
-  (`orphans: false`). With more than 5000 pages (`GRAPH_LIMIT`) the graph
+  every page of the bundle and every edge between them. Three options leave
+  out the `index.md` files (`index: false`), `log.md` (`log: false`) or
+  pages without an edge (`orphans: false`). With more than 5000 pages (`GRAPH_LIMIT`) the graph
   is `truncated` and holds nothing.
 - **The local graph of a page** (`localGraph()`): the page and every page
   of its bundle within one or two steps along an edge, in either direction,
@@ -80,7 +80,8 @@ and the list stays.
   `GraphView`, which brings the count, the drawing, the legend and the
   list, or a notice when the graph is truncated or empty.
 - A route that answers the local graph as JSON. `readGraphRequest()` reads
-  `page` and `depth`, or `files` and `orphans`, from its address;
+  `page` and `depth`, or `index`, `log` and `orphans`, from its address
+  (the older `files` stands for `index` and `log` where they are absent);
   `graphFor()` answers. The bundle comes from the route of the
   application.
 - The panel `LocalGraph` on a reading page, with the address of that route

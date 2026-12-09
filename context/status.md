@@ -350,6 +350,12 @@ Update after every step.
   its title (decision 54, `PageTags`, `GraphIcon`, `TagIcon`,
   `TypeIcon`).
 
+## 2026-12-09: index and log apart in the graph
+
+- The graph of a bundle shows or hides the index files and the log
+  each on its own; its boxes take effect at once, without "Apply"
+  (determination EY, `GraphOptions`).
+
 ## Open
 
 - The bundle viewer is tested with small bundles

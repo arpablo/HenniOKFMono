@@ -99,7 +99,8 @@ export const en = {
     intro:
       "The pages of the bundle and the links between them, coloured by type. A click on a page opens it.",
     options: "Show",
-    files: "Index and log files",
+    index: "Index files",
+    log: "Log",
     orphans: "Pages without links",
     apply: "Apply",
   },

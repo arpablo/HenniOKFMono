@@ -3,7 +3,7 @@ type: Application
 title: Bundle viewer
 description: The web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-09T00:05:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-09T06:00:00Z" }
 ---
 
 # What it is for
@@ -259,7 +259,7 @@ failed and its last state was read, or `failed` when there is none.
 | `/folders/<id>` | a folder; an unknown id is 404 |
 | `/bundles/<slug>` | the root `index.md` of a bundle, or its first page |
 | `/bundles/<slug>/read/<route>` | a page by its route; an unknown route is 404 |
-| `/graph?bundle=<slug>&files=…&orphans=…` | the graph of one bundle, chosen in a list; without a choice the first bundle by title; linked in the header and from each bundle |
+| `/graph?bundle=<slug>&index=…&log=…&orphans=…` | the graph of one bundle, chosen in a list; without a choice the first bundle by title; three boxes for index files, the log and pages without links take effect at once (`GraphOptions` in `src/components/graph-options.tsx`, a button only without JavaScript); linked in the header and from each bundle |
 | `/tags?bundle=…` or `?folder=…` | the tag cloud of every bundle, of one bundle, or of the bundles of a folder and its subfolders; linked in the header, from each bundle and from each folder |
 | `/tags/<tag>?bundle=…` or `?folder=…` | the pages with a tag in the same scope, by title and then bundle; a tag of the head line of a page links here for its bundle; a tag no page of the scope carries is 404 |
 | `/types?bundle=…` or `?folder=…` | the types of the concepts of every bundle, of one bundle, or of the bundles of a folder and its subfolders, as a cloud with their counts; linked in the header, from each bundle and from each folder |

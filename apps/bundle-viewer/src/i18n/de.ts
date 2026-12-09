@@ -100,7 +100,8 @@ export const de: Texts = {
     intro:
       "Die Seiten des Bundles und die Links zwischen ihnen, nach Typ gefärbt. Ein Klick auf eine Seite öffnet sie.",
     options: "Zeigen",
-    files: "Index- und Log-Dateien",
+    index: "Index-Dateien",
+    log: "Log",
     orphans: "Seiten ohne Links",
     apply: "Anwenden",
   },

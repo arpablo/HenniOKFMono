@@ -241,7 +241,13 @@ export function searchParameters(extra: readonly RouteParameter[] = []): RoutePa
 export function graphParameters(extra: readonly RouteParameter[] = []): RouteParameter[] {
   return [
     ...extra,
-    query("files", z.enum(["show", "hide"]), "hide leaves out index.md and log.md."),
+    query("index", z.enum(["show", "hide"]), "hide leaves out the index.md files."),
+    query("log", z.enum(["show", "hide"]), "hide leaves out log.md."),
+    query(
+      "files",
+      z.enum(["show", "hide"]),
+      "Older: index and log together, where they are not given.",
+    ),
     query("orphans", z.enum(["show", "hide"]), "hide leaves out pages without links."),
     query(
       "page",

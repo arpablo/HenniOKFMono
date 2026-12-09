@@ -3,6 +3,7 @@ import Link from "next/link";
 import { bundleGraph, readGraphRequest } from "@okfmono/okf-index/graph";
 import { GraphView } from "@okfmono/okf-react/graph-view";
 import { BundleChoice } from "../../components/bundle-choice";
+import { GraphOptions } from "../../components/graph-options";
 import { EmptyNotice, NotConfiguredNotice } from "../../components/notices";
 import { getTexts } from "../../i18n/server";
 import { bundleAddress } from "../../lib/addresses";
@@ -20,7 +21,8 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * The graph of one bundle, chosen in a list (a graph never leaves its
  * bundle); without a choice the first bundle by title. With the choice of
- * index and log files and of pages without links.
+ * index files, of the log and of pages without links, each on its own and
+ * in effect at once.
  */
 export default async function GraphPage({ searchParams }: Props) {
   const { locale, t } = await getTexts();
@@ -46,7 +48,8 @@ export default async function GraphPage({ searchParams }: Props) {
     );
   }
   const request = readGraphRequest({ get: (name) => (name === "page" ? null : one(name)) });
-  const options = request && request.page === null ? request : { files: true, orphans: true };
+  const options =
+    request && request.page === null ? request : { index: true, log: true, orphans: true };
   const data = bundleGraph(bundle.slug, options);
   return (
     <section className="mx-auto max-w-6xl px-4 py-10">
@@ -60,37 +63,17 @@ export default async function GraphPage({ searchParams }: Props) {
           {bundle.title}
         </Link>
       </p>
-      <form
-        method="get"
-        action="/graph"
-        className="mt-4 flex flex-wrap items-end gap-6 text-sm"
-      >
-        <input type="hidden" name="bundle" value={bundle.slug} />
-        <fieldset className="flex flex-wrap gap-4">
-          <legend className="mb-2 text-xs font-semibold uppercase tracking-wider text-okf-muted">
-            {G.options}
-          </legend>
-          {(["files", "orphans"] as const).map((name) => (
-            <label key={name} className="flex items-center gap-2 text-okf-ink">
-              <input
-                type="checkbox"
-                name={name}
-                value="show"
-                defaultChecked={options[name]}
-                className="accent-okf-accent"
-              />
-              <input type="hidden" name={name} value="hide" />
-              {G[name]}
-            </label>
-          ))}
-        </fieldset>
-        <button
-          type="submit"
-          className="rounded-okf border border-okf-line px-3 py-1.5 text-okf-ink hover:border-okf-accent hover:text-okf-accent"
-        >
-          {G.apply}
-        </button>
-      </form>
+      <GraphOptions
+        bundle={bundle.slug}
+        options={options}
+        labels={{
+          options: G.options,
+          apply: G.apply,
+          index: G.index,
+          log: G.log,
+          orphans: G.orphans,
+        }}
+      />
       <div className="mt-6">{data && <GraphView data={data} t={{ graph: t.graph }} />}</div>
     </section>
   );
