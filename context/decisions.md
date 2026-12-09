@@ -279,6 +279,9 @@ On 2026-12-06:
     direction stored and the inverse derived, targets as path or URN,
     `supersedes` in step with `superseded_by` of OKF. Determinations FH
     and FI.
+61. **`contains` and maps independent** (2026-12-09): determination FI
+    is confirmed: `contains` describes the matter, a map the reading,
+    and neither implies the other.
 
 ## Determined by Claude, confirmed
 
@@ -1235,7 +1238,8 @@ On 2026-12-08, confirmed with decision 47:
   in another language says it. Findings `scp-relation-shape`,
   `scp-relation-unknown`, `scp-relation-target`, `scp-relation-cycle`,
   `scp-relation-superseded`.
-- **FI. `contains` and maps are independent** (decision 60):
+- **FI. `contains` and maps are independent** (decision 60, confirmed
+  by decision 61):
   `contains` describes the matter (what is a part of what), a map the
   reading (order and headings); a map implies no `contains`, and
   `contains` places no page in a map. A reader may offer the `contains`

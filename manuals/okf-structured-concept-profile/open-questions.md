@@ -6,7 +6,7 @@ tags: [profile, draft, questions]
 generated: { by: claude-code/2.1.339, at: "2026-12-09T11:40:00Z" }
 x-okf-scp:
   id: urn:uuid:c7e14b92-3f08-4a6d-b5e2-9d01f8a3c476
-  revision: 7
+  revision: 8
 ---
 
 # Decided
@@ -30,6 +30,8 @@ x-okf-scp:
 * **Relations**: classified links in the front matter, from a fixed
   vocabulary, stored in one direction, the inverse derived; a target is
   a path or a URN; `supersedes` fits the `superseded_by` of OKF.
+* **`contains` and maps are independent**: `contains` describes the
+  matter, a map the reading; neither implies the other.
 
 # Guessed in this draft, to be confirmed
 
@@ -52,9 +54,7 @@ x-okf-scp:
    `variant-of`, `requires`, `see-also`, each also under its inverse
    name, which a reader turns around. Translations need no relation:
    the same id in another language says it.
-8. **`contains` and maps are independent**: `contains` describes the
-   matter, a map the reading; neither implies the other.
-9. **The finding codes** `scp-...` and their severities.
+8. **The finding codes** `scp-...` and their severities.
 
 # Open
 
@@ -72,8 +72,6 @@ x-okf-scp:
 * Should a map list its entries **by concept id** in the front matter
   as well, so that it survives a move without being edited?
 * Should a map be able to link concepts of **other bundles**?
-* Should a map be a concept with `contains` relations in place of its
-  list, or should a map imply `contains` for its entries?
 * Which further relation types are needed, such as `derived-from`,
   `example-of` or `implements`?
 * How does the bundle viewer show it: comments hung on the concept id,
