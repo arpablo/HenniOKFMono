@@ -389,6 +389,14 @@ Update after every step.
 - The admin reads the sources anew from `/about` and `/settings/sources`
   too, not only from `/status`.
 
+## 2026-12-09: a landing page
+
+- `/welcome` introduces the OKF Viewer to new visitors, after the welcome
+  page of the earlier application of the user: the same structure, motion
+  and way of hooking it in (the first visit to `/` leads there once, the
+  info sign of the header leads there). Texts from the article
+  `introducing-henniokf`; determination FF, unconfirmed.
+
 ## Open
 
 - The bundle viewer is tested with small bundles

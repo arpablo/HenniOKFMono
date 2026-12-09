@@ -1,0 +1,53 @@
+import { type NextRequest, NextResponse } from "next/server";
+import {
+  WELCOME_COOKIE,
+  WELCOME_COOKIE_MAX_AGE,
+  WELCOME_COOKIE_VALUE,
+  WELCOME_PATH,
+} from "./lib/welcome";
+
+/**
+ * The first visit. A browser that opens the start page as its first page of
+ * this instance is led to the welcome page once; whoever arrives through a
+ * link to another page is not interrupted. The answer to the first page
+ * request of a browser, whatever the page, carries the cookie that remembers
+ * the visit. Other requests (an API call, an image, a request with an API
+ * key) are neither led anywhere nor marked. Access stays with the pages and
+ * routes themselves: this proxy guards nothing.
+ */
+export function proxy(request: NextRequest): NextResponse {
+  if (!isPageRequest(request) || request.cookies.has(WELCOME_COOKIE)) {
+    return NextResponse.next();
+  }
+  const response =
+    request.nextUrl.pathname === "/"
+      ? NextResponse.redirect(new URL(WELCOME_PATH, request.url))
+      : NextResponse.next();
+  response.cookies.set(WELCOME_COOKIE, WELCOME_COOKIE_VALUE, {
+    path: "/",
+    maxAge: WELCOME_COOKIE_MAX_AGE,
+    sameSite: "lax",
+    httpOnly: true,
+    // Behind a reverse proxy the request arrives as http; the header tells.
+    secure:
+      request.nextUrl.protocol === "https:" ||
+      request.headers.get("x-forwarded-proto") === "https",
+  });
+  return response;
+}
+
+/** A request of a browser for a page: GET or HEAD, for HTML or for the page data of Next.js. */
+export function isPageRequest(request: NextRequest): boolean {
+  if (!["GET", "HEAD"].includes(request.method)) return false;
+  if (request.headers.has("authorization")) return false;
+  const h = request.headers;
+  return h.has("rsc") || (h.get("accept") ?? "").includes("text/html");
+}
+
+export const config = {
+  // The built files, the files of `public/`, the API, MCP and the texts for
+  // agents are never pages.
+  matcher: [
+    "/((?!_next/|api/|mcp|favicon\\.ico|icons/|illustrations/|settings/.+\\.webp|fonts/|style\\.js|agents\\.md|llms\\.txt|openapi\\.json).*)",
+  ],
+};

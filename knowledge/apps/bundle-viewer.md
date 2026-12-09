@@ -2,8 +2,8 @@
 type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
-tags: [app, nextjs, library, folders, sources, configuration, playwright]
-generated: { by: claude-code/2.1.337, at: "2026-12-09T06:45:00Z" }
+tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
+generated: { by: claude-code/2.1.339, at: "2026-12-09T07:40:00Z" }
 ---
 
 # What it is for
@@ -37,11 +37,38 @@ in", the choice of folders and bundles (`ScopePicker`): on a page of a
 bundle that bundle is chosen at first, on the page of a folder that
 folder, elsewhere none, which searches every bundle. The layout hands the
 folders and bundles of the library to `HeaderSearch`. The menu (`HeaderMenu`) holds "Explore", a button that opens Graph, Tags and Types with their icons as a small list (on a phone they stand under the word "Explore"), Favorites for a user
-and the admin, the info sign to "About this viewer", the gear to
+and the admin, the info sign to the welcome page ("Introduction"), the gear to
 `/settings` for the admin, and "Sign in" or the name of the account,
 which leads to `/account`; on a phone it stands behind a button. The
 footer names the application and its text in a small monospaced line,
-for the admin with the way to `/status`.
+with the way to `/about` ("About this viewer") and, for the admin, to `/status`.
+
+# The welcome page
+
+`/welcome` is the landing page of the application, open to everyone and
+the same for every visitor: only fixed texts (`welcome` in the label
+sets) and images under `public/`, no bundle, account or number of the
+library. It names the application by `app.title`, not by the title of the
+library. Its parts: the stage with "Read it. Find it. Trust it.", the
+buttons "To the app" and "Take the tour" and a photo; a running band of
+terms; "Where do you start?", a choice of reader, admin and AI agent as
+radio buttons, each with three tasks and a link to where it begins (`/`,
+`/settings`, `/agents.md`); six chapters as cards that pile up on a
+large window (reading, trust, finding, sources, agents, layout, `CHAPTERS`
+of `src/lib/welcome.ts`); three figures; the end with "To the app" and
+"About this viewer". Colours, fonts and corners come from the tokens of
+the style variant that applies (`src/app/welcome/welcome.css`). The
+motion (`WelcomeMotion` in `src/components/welcome-motion.tsx`) stops with
+`prefers-reduced-motion`, and without JavaScript everything is visible.
+
+**The first visit.** `src/proxy.ts` leads a browser that opens `/` as
+its first page of the instance to `/welcome` once (307). The answer to
+the first page request of a browser, whatever the page, sets the cookie
+`okf-welcome` (`seen`, `HttpOnly`, `SameSite=Lax`, `Secure` under https or
+behind a proxy that says so, 400 days); a link to another page is not
+interrupted. Requests that are no pages (an API call, a file of
+`public/`, MCP, a request with an `Authorization` header) pass untouched.
+The proxy guards nothing: access stays with the pages and routes.
 
 A page of a bundle stands in `ReadingLayout` of
 [@okfmono/okf-react](../packages/okf-react.md): on wide screens the
@@ -295,6 +322,7 @@ failed and its last state was read, or `failed` when there is none.
 | `/types?bundle=…` or `?folder=…` | the types of the concepts of every bundle, of one bundle, or of the bundles of a folder and its subfolders, as a cloud with their counts; linked in the header, from each bundle and from each folder |
 | `/types/<type>?bundle=…` or `?folder=…` | the concepts of a type in the same scope, by title and then bundle; the type in the head line of a concept and the label above its title link here for its bundle, and a link leads to the same type in every bundle; a type no concept of the scope carries is 404; "All types" leads back to the cloud of the same scope |
 | `/search?q=…&folder=…&bundle=…` | the search over every bundle, or over the folders (each with its subfolders) and bundles named, any number of each (`readScope()` of `src/lib/search-scope.ts`), with "Search in" as chips that send the form again on a change, the hits per bundle in its list, below it the count with where the search looked, the filters set as chips that remove them, and the facets of trust and lifecycle behind "Filter"; with no hit the same words in every bundle and without the filters, each counted, where they find something |
+| `/welcome` | the welcome page, the landing page of the application; the first visit to `/` leads here once |
 | `/about` | the library file, the bundles with their conformance, the errors of the file, folders that name missing bundles, the sources and every finding; for the admin "Read now" below the first rows |
 | `/media/<slug>/<file>?v=…` | a file of a bundle that the index lists as media; everything else is 404 |
 | `/folder-image/<id>?v=…` | the cover image of a folder |

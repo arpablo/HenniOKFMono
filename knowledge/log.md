@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-09
+* **Update**: the [OKF Viewer](apps/bundle-viewer.md) gains a landing page, `/welcome`, with fixed texts and images, three roles to start from and six chapters; `src/proxy.ts` leads the first visit to `/` there once and remembers it in the cookie `okf-welcome`. The info sign of the header leads to it; `/about` moves to the footer. The browser tests start with that cookie (`e2e/welcome-seen.json`), `e2e/welcome.spec.ts` tests the page.
 * **Update**: `examples/` gains `fina-s1-scp` and `fina-s2-scp`, copies of the two manuals of the espresso machine with the map `x-okf-scp` of the OKF Structured Concept Profile: a concept id `urn:uuid:` and revision 1 on every concept, the same id where both manuals say the same, an id of its own where the Fina S2 differs. They are in the folder Machines of `library.json` and `library-github.json`; `tests/examples.test.ts` checks them. [Repository layout](structure/repository-layout.md), [Start here](guide/start-here.md) and [Tests](reference/testing.md) follow.
 * **Update**: `scripts/manual-screenshots.mjs` of the [OKF Viewer](apps/bundle-viewer.md) takes two pictures for the article alone, `trust-reviewed` and `trust-provenance`: a page with the badge Human-reviewed and its provenance in the panel.
 * **Update**: "Read now" (`ReadNowButton` with `readSourcesNow`) stands in the [OKF Viewer](apps/bundle-viewer.md) also on `/about`, for whoever may see the status, and on `/settings/sources`, besides `/status`.

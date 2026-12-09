@@ -1,0 +1,710 @@
+/*
+ * The welcome page, the landing page of the OKF Viewer
+ * (`knowledge/apps/bundle-viewer.md`). Every colour, font and corner comes
+ * from the tokens of the style variant that applies; there is no colour value
+ * here. Every class begins with `welcome`. What moves stands under
+ * `.welcome-js` or in an animation that `prefers-reduced-motion` stops.
+ * On this page a transition may last up to 700 ms: it is the one page made to
+ * be looked at.
+ */
+
+.welcome {
+  position: relative;
+  overflow-x: clip;
+  margin-bottom: -6rem; /* takes back the space above the footer */
+  padding-bottom: 6rem;
+  color: var(--color-okf-ink);
+}
+
+.welcome-roof {
+  margin: 0;
+  font-family: var(--font-okf-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-okf-muted);
+}
+
+.welcome-h2 {
+  margin: 0;
+  font-family: var(--font-okf-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-okf-ink);
+}
+
+.welcome-h3 {
+  margin: 0.6rem 0 0;
+  font-family: var(--font-okf-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-okf-ink);
+}
+
+.welcome-lead {
+  max-width: 38rem;
+  margin: 1.75rem 0 0;
+  font-family: var(--font-okf-display);
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  line-height: var(--leading-okf-body);
+  color: var(--color-okf-text);
+}
+
+.welcome-sentence,
+.welcome-paragraph {
+  margin: 1rem 0 0;
+  max-width: 36rem;
+  font-family: var(--font-okf-display);
+  font-size: 1.075rem;
+  line-height: var(--leading-okf-body);
+  color: var(--color-okf-text);
+}
+
+/* ---------- The bar of the scroll position ---------- */
+
+.welcome-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 100%;
+  height: 3px;
+  background: var(--color-okf-accent);
+  transform-origin: left;
+  transform: scaleX(var(--welcome-scroll, 0));
+  pointer-events: none;
+}
+
+/* ---------- The stage ---------- */
+
+.welcome-stage {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  max-width: var(--container-okf-page);
+  margin: 0 auto;
+  padding: 4rem 1.5rem 3rem;
+}
+
+@media (min-width: 900px) {
+  .welcome-stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    min-height: calc(100dvh - 5rem);
+    padding: 3rem 1.5rem 5rem;
+  }
+}
+
+.welcome-title {
+  margin: 1.25rem 0 0;
+  font-family: var(--font-okf-display);
+  font-size: clamp(2.8rem, 6.5vw, 5.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-okf-ink);
+}
+
+.welcome-line {
+  display: block;
+}
+
+/* The last line carries a marker that draws itself. */
+.welcome-line:last-child {
+  width: fit-content;
+  color: var(--color-okf-accent);
+  background: linear-gradient(var(--color-okf-accent-soft), var(--color-okf-accent-soft))
+    no-repeat 0 88% / 100% 0.32em;
+  animation:
+    welcome-enter 280ms ease-out both,
+    welcome-marker 700ms cubic-bezier(0.2, 0.8, 0.2, 1) 900ms both;
+  animation-delay: calc(var(--welcome-i, 0) * 90ms), 900ms;
+}
+
+@keyframes welcome-marker {
+  from {
+    background-size: 0% 0.32em;
+  }
+}
+
+.welcome-stage__visual {
+  position: relative;
+}
+
+.welcome-stage__image {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-okf-line);
+  border-radius: var(--radius-okf-lg);
+  background: var(--color-okf-surface);
+}
+
+.welcome-stage__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: translate3d(0, var(--welcome-y, 0), 0) scale(1.14);
+  animation: welcome-drift 20s ease-in-out infinite alternate;
+}
+
+/* The photo of the stage breathes slowly, and a band of light crosses it once. */
+@keyframes welcome-drift {
+  to {
+    scale: 1.06;
+  }
+}
+
+.welcome-stage__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    color-mix(in srgb, var(--color-okf-canvas) 45%, transparent) 50%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+  animation: welcome-sweep 1100ms ease-out 700ms 1 both;
+}
+
+@keyframes welcome-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.welcome-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+}
+
+.welcome-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.4rem;
+  border: 1px solid var(--color-okf-accent);
+  border-radius: var(--radius-okf-lg);
+  background: var(--color-okf-accent);
+  font-family: var(--font-okf-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-okf-canvas);
+  text-decoration: none;
+  transition:
+    background-color 200ms ease,
+    transform 200ms ease;
+}
+
+.welcome-button span {
+  transition: transform 200ms ease;
+}
+
+.welcome-button:hover {
+  background: var(--color-okf-accent-soft);
+  border-color: var(--color-okf-accent-soft);
+  transform: translateY(-1px);
+}
+
+.welcome-button:hover span {
+  transform: translateX(3px);
+}
+
+.welcome-button--quiet {
+  background: transparent;
+  color: var(--color-okf-accent);
+}
+
+.welcome-button--quiet:hover {
+  background: var(--color-okf-accent-soft);
+  border-color: var(--color-okf-accent);
+}
+
+.welcome-button--quiet:hover span {
+  transform: translateY(3px);
+}
+
+/* The heading comes in line by line, briefly. */
+.welcome-enter {
+  animation: welcome-enter 280ms ease-out both;
+  animation-delay: calc(var(--welcome-i, 0) * 90ms);
+}
+
+@keyframes welcome-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+}
+
+/* ---------- The band ---------- */
+
+.welcome-band {
+  display: flex;
+  overflow: hidden;
+  border-block: 1px solid var(--color-okf-line);
+  background: var(--color-okf-surface);
+}
+
+.welcome-band__row {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2.5rem;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  list-style: none;
+  font-family: var(--font-okf-display);
+  font-size: 1.15rem;
+  white-space: nowrap;
+  color: var(--color-okf-muted);
+  animation: welcome-band 48s linear infinite;
+}
+
+.welcome-band__row li::after {
+  content: "·";
+  margin-left: 2.5rem;
+  color: var(--color-okf-accent);
+}
+
+@keyframes welcome-band {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* ---------- Where do you start? ---------- */
+
+.welcome-roles {
+  max-width: var(--container-okf-page);
+  margin: 0 auto;
+  padding: 6rem 1.5rem 1rem;
+}
+
+.welcome-roles .welcome-head {
+  margin-bottom: 2rem;
+}
+
+.welcome-roles__choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.welcome-role {
+  position: relative;
+  cursor: pointer;
+}
+
+/* The radio button itself is not drawn; its label is the pill. */
+.welcome-role input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.welcome-role span {
+  display: block;
+  padding: 0.6rem 1.3rem;
+  border: 1px solid var(--color-okf-line);
+  border-radius: 999px;
+  background: var(--color-okf-canvas);
+  font-family: var(--font-okf-body);
+  font-weight: 600;
+  color: var(--color-okf-ink);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    transform 200ms ease;
+}
+
+.welcome-role:hover span {
+  border-color: var(--color-okf-accent);
+  transform: translateY(-1px);
+}
+
+.welcome-role input:checked + span {
+  border-color: var(--color-okf-accent);
+  background: var(--color-okf-accent);
+  color: var(--color-okf-canvas);
+}
+
+.welcome-role input:focus-visible + span {
+  outline: 2px solid var(--color-okf-accent);
+  outline-offset: 3px;
+}
+
+.welcome-roles__panels {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.welcome-role-panel {
+  padding: 2rem;
+  border: 1px solid var(--color-okf-line);
+  border-radius: var(--radius-okf-lg);
+  background: var(--color-okf-surface);
+}
+
+.welcome-role-panel__tasks {
+  display: grid;
+  gap: 0.9rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: welcome-task;
+  font-family: var(--font-okf-display);
+  font-size: 1.075rem;
+  line-height: var(--leading-okf-body);
+  color: var(--color-okf-text);
+}
+
+@media (min-width: 900px) {
+  .welcome-role-panel__tasks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+.welcome-role-panel__tasks li {
+  counter-increment: welcome-task;
+  padding-top: 0.9rem;
+  border-top: 2px solid var(--color-okf-accent);
+}
+
+.welcome-role-panel__tasks li::before {
+  content: counter(welcome-task);
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--font-okf-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-okf-accent);
+}
+
+.welcome-role-panel__guide {
+  display: inline-flex;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+  font-family: var(--font-okf-body);
+  font-weight: 600;
+  color: var(--color-okf-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.welcome-role-panel__guide span {
+  transition: transform 200ms ease;
+}
+
+.welcome-role-panel__guide:hover span {
+  transform: translateX(4px);
+}
+
+/* One panel at a time, where the browser can tell which role is chosen. */
+@supports selector(:has(*)) {
+  .welcome-roles:has(input[value="reader"]:checked)
+    .welcome-role-panel:not([data-role="reader"]),
+  .welcome-roles:has(input[value="admin"]:checked) .welcome-role-panel:not([data-role="admin"]),
+  .welcome-roles:has(input[value="agent"]:checked)
+    .welcome-role-panel:not([data-role="agent"]) {
+    display: none;
+  }
+
+  .welcome-role-panel {
+    animation: welcome-panel 450ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .welcome-role-panel li {
+    animation: welcome-panel 450ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .welcome-role-panel li:nth-child(2) {
+    animation-delay: 90ms;
+  }
+
+  .welcome-role-panel li:nth-child(3) {
+    animation-delay: 180ms;
+  }
+}
+
+@keyframes welcome-panel {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+/* ---------- The chapters: cards that pile up ---------- */
+
+.welcome-chapters {
+  max-width: var(--container-okf-page);
+  margin: 0 auto;
+  padding: 6rem 1.5rem 2rem;
+}
+
+.welcome-head {
+  max-width: 44rem;
+  margin-bottom: 4rem;
+}
+
+.welcome-chapter {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--color-okf-line);
+  border-radius: var(--radius-okf-lg);
+  background: var(--color-okf-canvas);
+  box-shadow: 0 -0.75rem 2rem -1.5rem color-mix(in srgb, var(--color-okf-ink) 30%, transparent);
+}
+
+@media (min-width: 900px) {
+  .welcome-chapter {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 3.5rem;
+    padding: 2.5rem;
+  }
+  .welcome-chapter--right .welcome-frame {
+    order: 2;
+  }
+}
+
+/*
+ * A card stays at the upper edge while the next slides over it; each a
+ * little lower than the one before, so the edges of the pile show. Only where
+ * a whole card fits into the window.
+ */
+@media (min-width: 900px) and (min-height: 820px) {
+  .welcome-chapter {
+    position: sticky;
+    top: calc(5.5rem + var(--welcome-n, 0) * 0.7rem);
+  }
+}
+
+.welcome-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-okf-line);
+  border-radius: var(--radius-okf-lg);
+  background: var(--color-okf-surface);
+}
+
+/* A soft light that follows the pointer (`--welcome-light-x`, `-y`). */
+.welcome-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--welcome-light-x, 50%) var(--welcome-light-y, 50%),
+    color-mix(in srgb, var(--color-okf-canvas) 45%, transparent),
+    transparent 60%
+  );
+  transition: opacity 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .welcome-frame:hover::after {
+    opacity: 1;
+  }
+}
+
+.welcome-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: translate3d(0, var(--welcome-y, 0), 0) scale(1.12);
+}
+
+.welcome-text {
+  position: relative;
+}
+
+.welcome-number {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-okf-display);
+  font-size: 3.5rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-okf-accent);
+}
+
+.welcome-where {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0;
+  font-family: var(--font-okf-body);
+  font-size: 0.875rem;
+}
+
+.welcome-where__title {
+  margin-right: 0.25rem;
+  font-weight: 600;
+  color: var(--color-okf-muted);
+}
+
+.welcome-mark {
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--color-okf-accent-soft);
+  color: var(--color-okf-ink);
+}
+
+/* ---------- The figures ---------- */
+
+.welcome-figures {
+  border-block: 1px solid var(--color-okf-line);
+  background: var(--color-okf-surface);
+}
+
+.welcome-figures__list {
+  display: grid;
+  gap: 2rem;
+  max-width: var(--container-okf-page);
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .welcome-figures__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.welcome-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.welcome-figure__value {
+  font-family: var(--font-okf-display);
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-okf-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.welcome-figure__text {
+  font-family: var(--font-okf-body);
+  color: var(--color-okf-text);
+}
+
+/* ---------- The end ---------- */
+
+.welcome-end {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  max-width: var(--container-okf-page);
+  margin: 0 auto;
+  padding: 6rem 1.5rem 2rem;
+}
+
+@media (min-width: 900px) {
+  .welcome-end {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4rem;
+  }
+}
+
+.welcome-end__image {
+  overflow: hidden;
+  border: 1px solid var(--color-okf-line);
+  border-radius: var(--radius-okf-lg);
+  background: var(--color-okf-surface);
+}
+
+.welcome-end__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 280ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .welcome-end__image:hover img {
+    transform: scale(1.04);
+  }
+}
+
+/* ---------- Appearing, only with JavaScript ---------- */
+
+.welcome-js [data-welcome-appear] {
+  opacity: 0;
+  transform: translateY(1.75rem);
+  transition:
+    opacity 600ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--welcome-i, 0) * 80ms);
+}
+
+.welcome-js [data-welcome-appear].welcome-shown {
+  opacity: 1;
+  transform: none;
+}
+
+/* The content of a chapter is there at once: its card slides over the one before. */
+.welcome-js .welcome-chapter [data-welcome-appear] {
+  opacity: 1;
+  transform: none;
+}
+
+/* The photo of a card comes closer as its frame appears. */
+.welcome-js .welcome-frame[data-welcome-appear] .welcome-image {
+  scale: 1.18;
+  transition: scale 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.welcome-js .welcome-frame[data-welcome-appear].welcome-shown .welcome-image {
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-progress,
+  .welcome-frame::after {
+    display: none;
+  }
+  .welcome *,
+  .welcome *::before,
+  .welcome *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .welcome-js [data-welcome-appear] {
+    opacity: 1;
+    transform: none;
+  }
+  .welcome-stage__image img,
+  .welcome-image,
+  .welcome-end__image img,
+  .welcome-end__image:hover img {
+    transform: none;
+    scale: 1;
+  }
+  .welcome-chapter {
+    position: static;
+  }
+}

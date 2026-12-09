@@ -1196,4 +1196,16 @@ On 2026-12-08, confirmed with decision 47:
   only the concept. Open: a main map named at the root, entries by id,
   links to other bundles.
 
-The next determination gets the letters FF.
+- **FF. The landing page** (2026-12-09, asked for as "like the page of
+  the earlier application, hooked in the same way"): `/welcome` with the
+  stage, a band, three roles (reader, admin, AI agent) linking to `/`,
+  `/settings` and `/agents.md`, six chapters (reading, trust, finding,
+  sources, agents, layout) with texts from the article, three figures
+  (3 roles, 3 variants, 0 changes) and the end. It names the application
+  by `app.title`, not by the library. The first visit to `/` leads there
+  once (cookie `okf-welcome`, 400 days); the info sign of the header
+  leads there in place of `/about`, which moves to the footer. The images
+  are the hero and start page photos of the earlier application, the
+  tiles of `public/settings/` and two photos of the article as WebP.
+
+The next determination gets the letters FG.

@@ -17,6 +17,9 @@ export default defineConfig({
   reporter: process.env.CI ? "github" : "list",
   use: {
     baseURL: `http://localhost:${PORT}`,
+    // A guest has been here before, so the start page does not lead to the
+    // welcome page; `e2e/welcome.spec.ts` tests the first visit.
+    storageState: "e2e/welcome-seen.json",
     trace: "off",
     launchOptions: { args: ["--use-gl=swiftshader", "--enable-unsafe-swiftshader"] },
   },

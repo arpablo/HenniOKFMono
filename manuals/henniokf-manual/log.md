@@ -1,12 +1,13 @@
 # Changes to this bundle
 
 ## 2026-12-09
+* **Update**: [Reading](guests/reading.md) and [Tags, types and the graph](guests/exploring.md): the **i** in the header leads to the welcome page, an introduction that a browser also sees on its first visit to the start page; "About this viewer" stands at the foot of every page.
 * **Update**: the application is named OKF Viewer, the bundle OKF Viewer Manual. [Quick install](installation/quick-install.md) starts with `npm run viewer`, with one path to a bundle, a folder of bundles, a zip file or a library file; the new page [The start configuration](installation/start-configuration.md) describes the library file with its sources and folders, flat or as an outline, with examples; [Settings](installation/settings.md) names the files of the data directory, and [Folders](admins/folders.md) points to the start configuration.
 
 ## 2026-12-08
 * **Update**: [Reading](guests/reading.md) explains the start page with its search field and the folders and bundles as cards.
 * **Update**: [Comments](users/comments.md) explains the speech bubble beside a place with open comments and its thread in the panel of the page.
-* **Update**: [Reading](guests/reading.md) explains the panel of a page, "About the page", with Details and Graph, pinned on a wide screen; [Exploring](guests/exploring.md) finds the local graph there.
+* **Update**: [Reading](guests/reading.md) explains the panel of a page, "About the page", with Details and Graph, pinned on a wide screen; [Tags, types and the graph](guests/exploring.md) finds the local graph there.
 * **Update**: screenshots of the viewer on the pages, from the folder `images/`; [Searching](guests/searching.md) explains "Search in", the choice of folders and bundles.
 * **Update**: the boxes are alerts in the form of GitHub (`> [!TIP]`), each in its own colour: Tip, Important, Warning and Note.
 * **Create**: the first edition, with the folders [Overview](overview/index.md), [Installation](installation/index.md), [Guests](guests/index.md), [Users](users/index.md), [Admins](admins/index.md) and [LLMs](llms/index.md).

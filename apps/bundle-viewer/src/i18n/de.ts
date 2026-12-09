@@ -18,6 +18,8 @@ export const de: Texts = {
     types: "Typen",
     search: "Suche",
     about: "Über diesen Viewer",
+    welcome: "Einführung",
+    footerMenu: "Fußzeile",
     language: "Sprache",
     languages: { en: "English", de: "Deutsch" },
     footer: "Zeigt Bundles im Open Knowledge Format",
@@ -105,6 +107,103 @@ export const de: Texts = {
     log: "Log",
     orphans: "Seiten ohne Links",
     apply: "Anwenden",
+  },
+  welcome: {
+    title: "Willkommen",
+    description:
+      "Was der OKF Viewer mit Wissen im Open Knowledge Format macht, für Menschen und für KI-Agenten.",
+    roof: "Willkommen beim",
+    line1: "Lesen.",
+    line2: "Finden.",
+    line3: "Vertrauen.",
+    intro:
+      "macht aus Ordnern mit Markdown-Seiten im Open Knowledge Format eine Website, die man gern liest. Auf jeder Seite steht, wer sie geschrieben und wer sie geprüft hat, für Menschen im Browser und für KI-Agenten über MCP.",
+    toApp: "Zur App",
+    tour: "Rundgang",
+    band: "OKF-Bundles|Vertrauensstufen|Herkunft|Volltextsuche|Ordner|Git-Quellen|Tag-Wolke|Graph|Kommentare|MCP|Passkeys|Stilvarianten",
+    rolesTitle: "Wo fängst du an?",
+    rolesText: "Wähl, was zu dir passt. Du siehst, was du tun kannst und wo es losgeht.",
+    rolesLegend: "Ich bin",
+    rolesGuide: "Hier geht's los",
+    roles: {
+      reader: {
+        name: "Leser",
+        title: "Du willst lesen und Dinge finden",
+        tasks:
+          "Öffne ein Bundle und lies es wie eine Website, ganz ohne Konto|Durchsuch alle Bundles auf einmal und filter nach Typ, Status und Vertrauen|Sieh auf jeder Seite, wer sie geschrieben und wer sie geprüft hat, und kommentiere, wo etwas nicht stimmt",
+      },
+      admin: {
+        name: "Admin",
+        title: "Du betreibst die Instanz für alle",
+        tasks:
+          "Trag die Quellen ein: Verzeichnisse, Zip-Dateien und Git-Repositorys|Sortier die Bundles in Ordner und leg die Konten an|Wähl das Aussehen für alle und behalt den Status im Blick",
+      },
+      agent: {
+        name: "KI-Agent",
+        title: "Du liest im Auftrag von jemandem",
+        tasks:
+          "Verbinde dich mit dem MCP-Endpunkt und dem API-Schlüssel deines Kontos|Such, lies eine Seite mit ihrer Vertrauensstufe und folge ihren Verweisen|Hinterlass einen Kommentar, wo etwas nicht stimmt, immer unter deinem eigenen Namen",
+      },
+    },
+    chaptersTitle: "Sechs Gründe, reinzuschauen",
+    chaptersText: "Scroll weiter. Jeder braucht nur ein paar Zeilen.",
+    where: "Wo",
+    chapters: {
+      read: {
+        roof: "Lesen",
+        title: "Markdown rein, Website raus",
+        text: "Zeig dem Viewer einen Ordner mit Markdown-Seiten im Open Knowledge Format, und du bekommst eine Website: links der Inhalt, in der Mitte die Seite, am Ende der Weg zur vorigen und zur nächsten Seite. Das Feld Über die Seite zeigt ihre Angaben und ihre Nachbarn im Graphen.",
+        where: "Startseite|Bundles|Jede Seite",
+        alt: "Ein Lesepult mit einem aufgeschlagenen Bündel Seiten",
+      },
+      trust: {
+        roof: "Vertrauen",
+        title: "Wer hat diese Seite geprüft?",
+        text: "Eine Seite in OKF kann sagen, wer sie geschrieben und wer sie geprüft hat. Der Viewer macht daraus ein Abzeichen unter dem Titel: von Menschen geprüft, maschinell bestätigt oder ungeprüft. Es zählt nur eine Prüfung nach der letzten Änderung. Der Viewer versteckt deswegen nie eine Seite; er sorgt nur dafür, dass du es siehst.",
+        where: "Unter jedem Titel|Über die Seite|Suchfilter",
+        alt: "Ein Stapel weißer Seiten in einer Ablage aus Stahl, daneben ein Stempel aus Walnuss auf einem einzelnen Blatt",
+      },
+      find: {
+        roof: "Finden",
+        title: "Nichts bleibt verschollen",
+        text: "Eine Suche über alle Bundles, in Titel, Beschreibung, Tags und Text, eingegrenzt nach Typ, Status, Vertrauen und Prüftermin. Die Tag-Wolke zeigt, worum es in einer Sammlung geht, und der Graph, wie ihre Seiten zusammenhängen.",
+        where: "Suche|Tags|Typen|Graph",
+        alt: "Ein leerer Ordner aus Stahl mit einem Reiter aus Walnuss",
+      },
+      sources: {
+        roof: "Quellen",
+        title: "Direkt aus Git",
+        text: "Bundles kommen aus einem Verzeichnis, einer Zip-Datei oder einem Git-Repository, auch einem privaten. Der Viewer schaut jede Minute nach Änderungen und hält seinen Index von selbst aktuell. Der Token eines privaten Repositorys kommt nie in den Browser.",
+        where: "Einstellungen|Quellen|Ordner",
+        alt: "Verbundene Rohre aus Stahl mit einem Ventil",
+      },
+      agents: {
+        roof: "Agenten",
+        title: "Eine Bibliothek für Menschen und Agenten",
+        text: "KI-Agenten lesen dieselben Seiten über das Model Context Protocol, mit derselben Suche und denselben Vertrauensstufen. Findet ein Agent einen Fehler, hinterlässt er einen Kommentar wie ein Mensch, und sein Name steht daneben. Eine Seite ändert er nie.",
+        where: "MCP|agents.md|llms.txt",
+        alt: "Ein kleiner Karteischrank aus Walnuss mit einer offenen Schublade, darauf ein Gehirn aus gebürstetem Stahl",
+      },
+      layout: {
+        roof: "Layout",
+        title: "Mach es zu deinem",
+        text: "Drei Stilvarianten bringt der Viewer mit: OKF, Standard und Elegant. Reicht nicht? Der Editor baut deine eigene aus Farben, Schriften, Ecken, der Lesebreite und dem Namen im Kopf.",
+        where: "Einstellungen|Layout",
+        alt: "Ein Fächer aus Farbmustern auf einem Ständer aus Walnuss",
+      },
+    },
+    figuresTitle: "In Zahlen",
+    figures: {
+      roles: "Rollen: Nutzer, Admin und KI-Agent, und Gäste lesen ohne Konto",
+      styles: "Stilvarianten, dazu deine eigenen",
+      changes: "Änderungen, die der Viewer an einem Bundle macht",
+    },
+    endTitle: "Genug darüber gelesen.",
+    endText:
+      "Öffne ein Bundle und sieh dich um. Was die Bibliothek enthält und was darin nicht OKF folgt, steht auf der Seite über diesen Viewer.",
+    about: "Über diesen Viewer",
+    endAlt:
+      "Ein Stapel weißer Seiten, kreuzweise mit Bändern aus Stahl verschnürt, auf Walnuss",
   },
   aboutPage: {
     title: "Über diesen Viewer",

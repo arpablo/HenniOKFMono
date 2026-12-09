@@ -23,6 +23,7 @@ import { SETTINGS_PATH } from "../lib/addresses";
 import { loadLibrary } from "../lib/load";
 import { scopeOptions } from "../lib/search-scope";
 import { shellDefaults } from "../lib/shell";
+import { WELCOME_PATH } from "../lib/welcome";
 
 import "./globals.css";
 
@@ -113,7 +114,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
                     ? [{ title: t.commentList.title, href: COMMENTS_PATH }]
                     : []),
                 ]}
-                info={{ title: t.app.about, href: "/about" }}
+                info={{ title: t.app.welcome, href: WELCOME_PATH }}
                 settings={
                   admin
                     ? {
@@ -165,11 +166,16 @@ export default async function Layout({ children }: { children: ReactNode }) {
               </span>
               <span data-shell="footer">{shell.footer}</span>
             </p>
-            {admin && (
-              <Link href={STATUS_PATH} className="hover:text-okf-accent">
-                {t.accounts.status}
+            <nav aria-label={t.app.footerMenu} className="flex gap-5">
+              <Link href="/about" className="hover:text-okf-accent">
+                {t.app.about}
               </Link>
-            )}
+              {admin && (
+                <Link href={STATUS_PATH} className="hover:text-okf-accent">
+                  {t.accounts.status}
+                </Link>
+              )}
+            </nav>
           </div>
         </footer>
         <ImageViewer t={{ reading: t.reading }} />

@@ -3,7 +3,7 @@ type: Guide
 title: Using it every day
 description: Finding and reading pages, searching, switching the language, commenting, rating and finding your favorites.
 tags: [quickstart, reading, search, comments, ratings, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T23:55:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T07:40:00Z" }
 ---
 
 # Find a bundle
@@ -57,7 +57,7 @@ only** hides outdated pages.
 | **Graph** | a map of all pages of a bundle and how they link to each other |
 | **Tags** | all keywords as a cloud; click one to see its pages |
 | **Types** | all kinds of pages, such as guides or definitions |
-| the **i** | "About this viewer": the bundles and anything that is off |
+| the **i** | the welcome page, an introduction to the viewer |
 | **EN \| DE** | switches between English and German |
 
 ![The graph of a bundle](images/graph.png)

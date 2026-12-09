@@ -55,7 +55,7 @@ test.describe("the menu on a phone", () => {
     await expect(page.getByRole("link", { name: "Tags" })).toBeHidden();
     await page.getByRole("button", { name: "Open menu" }).click();
     const menu = page.locator("#menu-narrow");
-    await expect(menu.getByRole("link", { name: "About this viewer" })).toBeVisible();
+    await expect(menu.getByRole("link", { name: "Introduction" })).toBeVisible();
     await menu.getByRole("link", { name: "Tags" }).click();
     await expect(page).toHaveURL(/\/tags$/);
     await expect(menu).toBeHidden();

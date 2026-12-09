@@ -3,7 +3,7 @@ type: Guide
 title: Finding and reading
 description: The start page, folders, the reading page, the table of contents, images and the language.
 tags: [manual, guests, reading]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T23:55:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T07:40:00Z" }
 ---
 
 # The start page
@@ -29,7 +29,7 @@ the start page opens that bundle at once.
 | the mark and the name | back to the start page |
 | the magnifier | the search ([Searching](searching.md)) |
 | **Graph**, **Tags**, **Types** | [Tags, types and the graph](exploring.md) |
-| the **i** | "About this viewer" |
+| the **i** | the welcome page, an introduction to the viewer |
 | **Sign in** | for users and admins |
 | **EN \| DE** | the language |
 

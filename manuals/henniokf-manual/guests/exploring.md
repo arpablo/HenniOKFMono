@@ -3,7 +3,7 @@ type: Guide
 title: Tags, types and the graph
 description: The tag cloud, the type cloud, the graph of a bundle, the local graph of a page and the page about the viewer.
 tags: [manual, guests, tags, types, graph]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T23:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T07:40:00Z" }
 ---
 
 # Tags
@@ -42,7 +42,7 @@ whole bundle.
 
 # About this viewer
 
-The **i** in the header leads to the page about the viewer: the
+The link "About this viewer" at the foot of every page leads to the page about the viewer: the
 bundles with their conformance to OKF, the sources, the folders, and
 every **finding**, a note on what in a bundle is not as OKF wants it. A
 finding never hides a page.

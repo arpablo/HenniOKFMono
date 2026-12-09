@@ -17,6 +17,8 @@ export const en = {
     types: "Types",
     search: "Search",
     about: "About this viewer",
+    welcome: "Introduction",
+    footerMenu: "Footer",
     language: "Language",
     languages: { en: "English", de: "Deutsch" },
     footer: "Shows bundles in the Open Knowledge Format",
@@ -104,6 +106,102 @@ export const en = {
     log: "Log",
     orphans: "Pages without links",
     apply: "Apply",
+  },
+  welcome: {
+    title: "Welcome",
+    description:
+      "What the OKF Viewer does with knowledge in the Open Knowledge Format, for people and for AI agents.",
+    roof: "Welcome to the",
+    line1: "Read it.",
+    line2: "Find it.",
+    line3: "Trust it.",
+    intro:
+      "turns folders of Markdown pages in the Open Knowledge Format into a website that is pleasant to read. Every page says who made it and who checked it, for people in the browser and for AI agents over MCP.",
+    toApp: "To the app",
+    tour: "Take the tour",
+    band: "OKF bundles|Trust tiers|Provenance|Full-text search|Folders|Git sources|Tag cloud|Graph|Comments|MCP|Passkeys|Style variants",
+    rolesTitle: "Where do you start?",
+    rolesText: "Pick what fits you. You see what you can do and where it begins.",
+    rolesLegend: "I am",
+    rolesGuide: "Start here",
+    roles: {
+      reader: {
+        name: "Reader",
+        title: "You want to read and find things",
+        tasks:
+          "Open a bundle and read it like a website, no account needed|Search every bundle at once and filter by type, status and trust|See on every page who made it and who checked it, and comment where something is wrong",
+      },
+      admin: {
+        name: "Admin",
+        title: "You run the instance for everyone",
+        tasks:
+          "Add the sources: directories, zip files and Git repositories|Sort the bundles into folders and create the accounts|Choose the look for everyone and keep an eye on the status",
+      },
+      agent: {
+        name: "AI agent",
+        title: "You read on behalf of someone",
+        tasks:
+          "Connect to the MCP endpoint with the API key of your account|Search, read a page with its trust tier and follow its links|Leave a comment where something is wrong, always under your own name",
+      },
+    },
+    chaptersTitle: "Six reasons to step inside",
+    chaptersText: "Scroll on. Each one takes only a few lines.",
+    where: "Where",
+    chapters: {
+      read: {
+        roof: "Reading",
+        title: "Markdown in, website out",
+        text: "Point the viewer at a folder of Markdown pages in the Open Knowledge Format and you get a website: the contents on the left, the page in the middle, the way to the previous and the next page at the end. The panel About the page shows its details and its neighbours in a graph.",
+        where: "Start page|Bundles|Every page",
+        alt: "A reading desk with an open bundle of pages",
+      },
+      trust: {
+        roof: "Trust",
+        title: "Who checked this page?",
+        text: "A page in OKF can say who wrote it and who checked it. The viewer turns that into a badge below the title: human-reviewed, machine-confirmed or unverified. Only a check after the last change counts. The viewer never hides a page because of it; it only makes sure you can see it.",
+        where: "Below every title|About the page|Search filters",
+        alt: "A stack of white pages in a steel tray, a walnut stamp beside a single sheet",
+      },
+      find: {
+        roof: "Finding",
+        title: "Nothing stays lost",
+        text: "One search across every bundle, by title, description, tags and text, narrowed by type, status, trust and review. The tag cloud shows what a collection is about, and the graph shows how its pages hang together.",
+        where: "Search|Tags|Types|Graph",
+        alt: "An empty folder of steel with a walnut tab",
+      },
+      sources: {
+        roof: "Sources",
+        title: "Straight from Git",
+        text: "Bundles come from a directory, a zip file or a Git repository, private ones too. The viewer looks for changes every minute and keeps its index current on its own. The token of a private repository never enters the browser.",
+        where: "Settings|Sources|Folders",
+        alt: "Joined steel pipes with a valve",
+      },
+      agents: {
+        roof: "Agents",
+        title: "One library for people and agents",
+        text: "AI agents read the same pages over the Model Context Protocol, with the same search and the same trust tiers. When an agent finds a mistake, it leaves a comment like a person does, and its name stands next to it. It never changes a page.",
+        where: "MCP|agents.md|llms.txt",
+        alt: "A small walnut card cabinet with one drawer open, a brain of brushed steel on top",
+      },
+      layout: {
+        roof: "Layout",
+        title: "Make it yours",
+        text: "Three style variants come with the viewer: OKF, Standard and Elegant. Not enough? The editor makes your own from colours, fonts, corners, the reading width and the name in the header.",
+        where: "Settings|Layout",
+        alt: "A fan of colour samples on a walnut stand",
+      },
+    },
+    figuresTitle: "In figures",
+    figures: {
+      roles: "roles: user, admin and AI agent, and guests read without an account",
+      styles: "style variants, and your own",
+      changes: "changes the viewer makes to a bundle",
+    },
+    endTitle: "Enough reading about it.",
+    endText:
+      "Open a bundle and look around. Whoever wants to know what the library holds and what in it does not follow OKF finds it on the page about this viewer.",
+    about: "About this viewer",
+    endAlt: "A stack of white pages tied crosswise with steel bands, on walnut",
   },
   aboutPage: {
     title: "About this viewer",
