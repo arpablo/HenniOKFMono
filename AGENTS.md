@@ -76,6 +76,7 @@ requires it:
 | `context/memory.md` | learned while building: pitfalls, causes of errors, installed versions | you work at a place that caused trouble before (npm, ESLint, the index, tests) or an unexpected error occurs |
 | `context/decisions.md` | the decisions of the user (numbered, with date) and the unconfirmed determinations of Claude | you change a determination, want to ask a question that may be decided already, or enter a new decision |
 | `context/inventory.md` | every module and test file and what it holds | you look for a function or build something that may exist already |
+| `context/writing-rules.md` | the binding rules for prose: no dashes, no semicolons, no colons in articles, sentence length, phrases to avoid, tone | you write or rewrite a page of a bundle, `README.md` or `INSTALL.md` |
 
 New learnings go into `context/memory.md`, new decisions into
 `context/decisions.md`, a new status into `context/status.md`, not here.
@@ -122,6 +123,8 @@ Rules:
   messages. German stands only in `packages/okf-react/src/labels-de.ts`
   and in `apps/*/src/i18n/de.ts`.
   File names lowercase, with hyphens.
+- **Writing rules.** Prose of a bundle, `README.md` and `INSTALL.md`
+  follows `context/writing-rules.md`: read it before the first sentence.
 - **Standalone.** This repository names no other repository as its origin
   and depends on none.
 - **Invent nothing.** Statements about a library are checked against its

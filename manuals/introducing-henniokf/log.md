@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-09
+* **Update**: [Same page, new place, same name](structured-concept-profile.md) follows the writing rules of `context/writing-rules.md` and says what of the profile the viewer shows already (the concept in the panel, the address of a concept id) and what is still to come.
 * **Update**: [Same page, new place, same name](structured-concept-profile.md) (was "Same page, new place: a small profile that gives knowledge a lasting name") is written without colons in its text.
 * **Create**: [Same page, new place, same name](structured-concept-profile.md), a second article on why the OKF Structured Concept Profile exists, what it adds, what it is meant to do in the OKF Viewer and for AI agents, and why it stays simple, with a photo (`photo-two-machines.jpg`). The [glossary](glossary.md) gains Concept id, Map, OKF Structured Concept Profile, Relation and Revision. The first article links the second where it names the open question of identity and place.
 * **Update**: the [article](article.md) explains trust and provenance at length, with two new screenshots (`trust-reviewed.png`, `trust-provenance.png`) and the deprecated page; "Installing it" shows the start from the source code with `npm run viewer`, and the new section "Configuring it" points to the start configuration. [Installing it](details/installation.md) (was Installing with Docker) gains the start with npm; the new detail page [Configuring it](details/configuration.md) describes the start configuration, the variables of the environment and the settings in the browser.

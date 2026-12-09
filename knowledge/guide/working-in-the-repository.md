@@ -3,7 +3,7 @@ type: Guide
 title: Working in the repository
 description: The commands, what the checks do, the rules of the work, the pitfalls found so far and the files that change along with the code.
 tags: [development, commands, checks, rules]
-generated: { by: claude-code/2.1.337, at: "2026-12-09T06:15:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T17:30:00Z" }
 ---
 
 # Commands
@@ -60,6 +60,7 @@ Node 22 or later (`.nvmrc`). The workspaces are `packages/*` and
 | a module, an export or a behaviour changes | the page of the package in `knowledge/packages/`, its `generated.at`, and an entry in `knowledge/log.md` |
 | a package is added | [Adding a package or an app](adding-a-package.md) |
 | a finding code is added | its label in both label sets and its row in [Finding codes](../reference/findings.md) |
+| prose is written in a bundle, `README.md` or `INSTALL.md` | it follows `context/writing-rules.md` |
 | something is decided | `context/decisions.md` |
 | something is learned the hard way | `context/memory.md` |
 | the state changes | `context/status.md`; the inventory in `context/inventory.md` |

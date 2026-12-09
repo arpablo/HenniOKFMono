@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-09
+* **Update**: `context/writing-rules.md` holds the writing rules for prose; [Repository layout](structure/repository-layout.md) lists it, and [Working in the repository](guide/working-in-the-repository.md) names it among the files that change along.
 * **Update**: the OKF Structured Concept Profile in the index and on a page. [@okfmono/okf-index](packages/okf-index.md) stores the declaration of a bundle, the fields of each concept and the tables `scp_relation` and `scp_map_entry` (schema version 2), and gains `profile` with `conceptPlaces()`, `bestPlace()` and `pageRelations()`. [@okfmono/okf-react](packages/okf-react.md) gains `concept-panel` with the labels `concept`; the [OKF Viewer](apps/bundle-viewer.md) shows it in "Details" and gains `/concept/<id>`. [Tests](reference/testing.md) names `profile.test.ts` and `concept.test.ts`.
 * **Update**: [@okfmono/okf](packages/okf.md) gains `scp`, which reads the OKF Structured Concept Profile, draft 0.1, in a bundle whose root declares it: concept ids, revisions, languages, maps and relations; `readBundle()` returns it as `profile`. Seventeen finding codes `scp-...` with the rule "SCP 0.1" join [Finding codes](reference/findings.md), with their labels; [Tests](reference/testing.md) names `okf-scp.test.ts`.
 * **Update**: in `examples/fina-s2-scp` a page shares its concept id with `fina-s1-scp` only where its text is the same word for word; the others carry `relations: variant-of` to their page of the Fina S1. [Tests](reference/testing.md) follows.

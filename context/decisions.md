@@ -298,6 +298,12 @@ On 2026-12-06:
     five steps: reading and checking in `@okfmono/okf`, the index and
     the details of a page, across bundles, maps as navigation, MCP and
     the documentation. Determination FK.
+64. **Writing rules** (2026-12-09): the prose of this repository follows
+    binding writing rules, kept in `context/writing-rules.md` and named
+    in `AGENTS.md`. No dash, no semicolon, no colon in the prose of an
+    article, sentences of at most 35 words, a list of phrases and stems
+    to avoid, plain tone without artificial conclusions. Determination
+    FM.
 
 ## Determined by Claude, confirmed
 
@@ -1299,4 +1305,14 @@ On 2026-12-08, confirmed with decision 47:
   every place. The id in the panel links to that list. Copies, "Also
   in" and the warnings across bundles follow in step 3.
 
-The next determination gets the letters FM.
+- **FM. The scope of the writing rules** (decision 64): they apply to
+  text written new or rewritten in the bundles of `manuals/`,
+  `knowledge/` and, when written anew, `examples/`, and to `README.md`
+  and `INSTALL.md`. Existing text stays unless the task asks for a
+  revision of the language. The ban on colons holds for articles only
+  (a page of `type: Article` and the other pages of its bundle), as asked
+  for the article on the profile. Code, YAML, URNs, warning blocks and
+  quotations are not prose. There is no checking program in the
+  repository; a `grep` finds the hard errors.
+
+The next determination gets the letters FN.

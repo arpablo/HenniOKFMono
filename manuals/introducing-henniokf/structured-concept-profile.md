@@ -3,7 +3,7 @@ type: Article
 title: "Same page, new place, same name"
 description: "Why I wrote the OKF Structured Concept Profile, a small and optional extension of the Open Knowledge Format. What it adds, what it is good for in the OKF Viewer and for AI agents, and why it does not make OKF complicated."
 tags: [okf, profile, identity, agents, knowledge]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T17:20:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T17:30:00Z" }
 ---
 
 ![Two espresso machines of brushed steel side by side, the same walnut tag with the number 4827 hanging on both](images/photo-two-machines.jpg)
@@ -219,44 +219,51 @@ bundle or a concept id, which can reach into another bundle.
 # The profile in the OKF Viewer
 
 The specification is written as an OKF bundle of its own, draft 0.1, and
-the two espresso machines exist as example bundles that use it. Teaching
-the viewer to read the profile is the work of these days, in steps. So
-this section describes what the profile is meant to do in the OKF
-Viewer, not what you can click today.
+the two espresso machines exist as example bundles that use it. The
+viewer learns the profile in steps, and the first ones are built. It
+reads and checks the profile, shows the concept of a page in the panel
+*About the page*, and has an address for every concept id. The rest of
+this section is what the profile is meant to do and is still being
+built.
 
-**A page that keeps its comments.** The viewer names a concept with an
-id by that id. Comments, ratings and favorites hang on the bundle and
-the id, so they stay when the page moves. A concept without an id is
-named by its path, as before.
+**The concept in the panel.** Beside the details of a page, the panel
+shows its concept id, its revision, its language and, for a map, its
+role. Below them stand the relations in both directions, with their
+names, such as contains, part of, variant of and has the variant.
 
-**An address that survives moves.** A concept with an id gets an address
-built from it, so a link to it in a mail or a ticket keeps working after
-a reorganisation of the bundle.
+**An address that survives moves.** A concept with an id has an address
+built from it. It leads to the page with the highest revision, in the
+language of the reader where one fits. A link to it in a mail or a
+ticket keeps working after a reorganisation of the bundle. Where several
+pages carry the id, the address lists them all.
+
+**A page that keeps its comments.** This is the next step. Comments,
+ratings and favorites are to hang on the bundle and the id, so that they
+stay when the page moves. A concept without an id stays named by its
+path, as before.
 
 **Copies that know about each other.** On "Daily cleaning" of the Fina
-S2 the viewer can say that the same concept stands in the Fina S1, and
-how many comments it has there, such as "2 comments in Fina S1". The comments
-stay in the bundle they were written in. The other copy only points to
-them. A comment can note the revision it was written on, so the viewer
-can say "written on revision 2, the page is now at revision 4".
+S2 the viewer is to say how many comments the same concept has in the
+Fina S1, such as "2 comments in Fina S1". The comments stay in the
+bundle they were written in. The other copy only points to them. A
+comment is to note the revision it was written on, so the viewer can
+say "written on revision 2, the page is now at revision 4".
 
-**Translations a click away.** A page offers its other languages, and
-says when a translation lags behind.
+**Translations a click away.** A page is to offer its other languages,
+and say when a translation lags behind.
 
-**Maps as navigation.** The maps of a bundle stand beside its table of
-contents, each as a way through the bundle of its own.
+**Maps as navigation.** The maps of a bundle are to stand beside its
+table of contents, each as a way through the bundle of its own.
 
-**Relations you can see.** The panel *About the page* lists the
-relations in both directions, with their names, such as contains, part of,
-variant of, has variant. The graph can draw them as edges of their kind,
-so the Fina S2 shows at a glance which of its pages are variants and
-which are shared.
+**Relations in the graph.** The graph is to draw relations as edges of
+their kind, so the Fina S2 shows at a glance which of its pages are
+variants and which are shared.
 
 **Findings, never refusals.** As for OKF itself, the viewer never
-rejects a bundle because of the profile. An id that is no URN, two pages
-with the same id, a relation to a page that does not exist. Each becomes
-a [finding](glossary.md#finding), and the page falls back to being known
-by its path.
+rejects a bundle because of the profile. An id that is no URN, two
+pages with the same id and a relation to a page that does not exist
+each become a [finding](glossary.md#finding). The page then falls back
+to being known by its path.
 
 # What an agent gets out of it
 
@@ -324,8 +331,9 @@ The profile is a draft. Several of its rules are my best guess and are
 waiting for confirmation, such as the exact list of finding codes. Some
 questions are still open. Should a concept name its original
 language? May a link in the text point to a concept id? May a map reach
-into other bundles? Which further relations are needed? In the viewer, the reading core already understands the
-profile. Showing it on the pages follows step by step.
+into other bundles? Which further relations are needed? In the viewer,
+comments on the concept id, maps as navigation and relations in the
+graph are still to come.
 
 # Try it
 

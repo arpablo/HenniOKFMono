@@ -3,7 +3,7 @@ type: Reference
 title: Repository layout
 description: Every directory and every file of the root of the repository with its task, and the layout inside a package.
 tags: [structure, files, layout]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T07:30:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T17:30:00Z" }
 ---
 
 # The root
@@ -88,3 +88,4 @@ changes are in `THIRD-PARTY.md` next to them.
 | `context/decisions.md` | the decisions, numbered, with date; unconfirmed ones marked |
 | `context/memory.md` | what was learned: pitfalls, causes of errors, installed versions |
 | `context/inventory.md` | every module and test file with what it holds |
+| `context/writing-rules.md` | the rules for prose: dashes, semicolons, colons in articles, sentence length, phrases to avoid, tone |

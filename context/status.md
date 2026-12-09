@@ -425,6 +425,13 @@ Update after every step.
   across bundles with "Also in", translations, `scp-revision-diverged`,
   comments on the id; maps as navigation; MCP and the documentation).
 
+## 2026-12-09: writing rules
+
+- `context/writing-rules.md` holds the binding writing rules (decision
+  64, determination FM), named in `AGENTS.md`. The second article of
+  `introducing-henniokf` follows them and says what of the profile the
+  viewer shows already.
+
 ## Open
 
 - The bundle viewer is tested with small bundles
