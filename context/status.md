@@ -344,7 +344,8 @@ Update after every step.
   `role: map` that holds the structure of a bundle.
 - **The espresso machines with the profile** (decision 58,
   determination FD): `fina-s1-scp` and `fina-s2-scp`, copies with the
-  map `x-okf-scp`; shared pages share their concept id.
+  map `x-okf-scp`; pages with the same text share their concept id,
+  the others relate as `variant-of` (decision 62, determination FJ).
 - **The draft of the OKF Structured Concept Profile** (decision 48,
   determinations ER and ES): the bundle `okf-structured-concept-profile`
   in `manuals/`, version 0.1, with the answers of decision 49

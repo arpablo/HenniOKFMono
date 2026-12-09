@@ -5,8 +5,10 @@ description: What the Fina S2 is built for and what it is not.
 tags: [safety, intended use]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
 x-okf-scp:
-  id: urn:uuid:c7c09c4a-8dbc-4b38-90c9-0b07ec9b75ce
+  id: urn:uuid:b6c181fc-d5d0-4d07-9931-aa11b001c205
   revision: 1
+  relations:
+    variant-of: [urn:uuid:c7c09c4a-8dbc-4b38-90c9-0b07ec9b75ce]
 ---
 
 The Fina S2 makes espresso and espresso-based drinks from ground coffee. It

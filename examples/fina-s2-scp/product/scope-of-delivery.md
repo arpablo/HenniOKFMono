@@ -5,8 +5,10 @@ description: What is in the box and what each part is for.
 tags: [scope of delivery, accessories]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
 x-okf-scp:
-  id: urn:uuid:a932d409-6060-45bf-95c2-167c29c3f0b6
+  id: urn:uuid:fd049053-79f2-43af-91df-1d746e210418
   revision: 1
+  relations:
+    variant-of: [urn:uuid:a932d409-6060-45bf-95c2-167c29c3f0b6]
 ---
 
 After unpacking, check that all parts are present and undamaged. If a part

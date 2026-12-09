@@ -7,6 +7,8 @@ generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
 x-okf-scp:
   id: urn:uuid:a13b04d2-e0bc-425d-b8f2-8db60a47005e
   revision: 1
+  relations:
+    variant-of: [urn:uuid:b5135ee6-72cf-454b-8977-fd95e0ca445e]
 ---
 
 | Item | Value |

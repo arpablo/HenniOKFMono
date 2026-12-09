@@ -3,10 +3,10 @@ type: Specification
 title: Concept id
 description: "The lasting name of a concept, a URN of any namespace: its form, its uniqueness, and what happens on a move, a split or a merge."
 tags: [profile, identity, concept-id, urn]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T17:40:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T11:45:00Z" }
 x-okf-scp:
   id: urn:uuid:8b0c6f1e-2d4a-4f3b-9a51-6e7d2c9f0a13
-  revision: 5
+  revision: 6
 ---
 
 # Form
@@ -50,7 +50,13 @@ in its bundle but across bundles:
   [Language](language.md)).
 * Concepts of the **same language** with the same id in **different
   bundles** are copies of one concept, such as two versions of a
-  bundle; their revisions tell which is newer.
+  bundle, or the pages that the manuals of two variants of a product
+  share; their revisions tell which is newer.
+* Copies with the **same revision** MUST have the same text, but for
+  `generated` and the block `x-okf-scp`. A page whose text differs in
+  another bundle, if only in a name, is another concept: it gets an id
+  of its own and MAY name the first with the relation `variant-of`
+  (see [Relations](relations.md)).
 
 # Lasting
 

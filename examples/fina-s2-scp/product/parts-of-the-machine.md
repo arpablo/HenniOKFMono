@@ -7,6 +7,8 @@ generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
 x-okf-scp:
   id: urn:uuid:a0424474-f42d-41f5-9483-43f59378f8c2
   revision: 1
+  relations:
+    variant-of: [urn:uuid:b0dca30a-d998-4a1c-84c5-78cab9cc8b93]
 ---
 
 The Fina S2 is a

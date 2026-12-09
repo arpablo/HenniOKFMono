@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-09
+* **Update**: copies of a concept in several bundles: the same revision means the same text, else the warning `scp-revision-diverged` ([Concept id](rules/concept-id.md), [Consumers](rules/consumers.md)); among equal revisions the copy of the bundle the reader comes from; records stay with their bundle, and the other copies show how many there are ([Open questions](open-questions.md)).
 * **Update**: [Open questions](open-questions.md): that `contains` and maps are independent is decided.
 * **Create**: [Relations](rules/relations.md): `x-okf-scp.relations`, classified links from a vocabulary of five types with derived inverses, targets as paths or URNs, `supersedes` in step with `superseded_by` of OKF; `contains` independent of maps. [Overview](overview.md), [Consumers](rules/consumers.md) and [Open questions](open-questions.md) follow.
 * **Create**: [Maps](rules/maps.md): a concept marked with `role: map` in `x-okf-scp`, of any type, that holds the structure of the content of a bundle as a nested list of links; a bundle may hold several. [Overview](overview.md), [Consumers](rules/consumers.md) and [Open questions](open-questions.md) follow.

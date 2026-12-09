@@ -3,10 +3,10 @@ type: Note
 title: Open questions
 description: What this draft only guesses and what still has to be decided.
 tags: [profile, draft, questions]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T11:40:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T11:45:00Z" }
 x-okf-scp:
   id: urn:uuid:c7e14b92-3f08-4a6d-b5e2-9d01f8a3c476
-  revision: 8
+  revision: 9
 ---
 
 # Decided
@@ -32,6 +32,11 @@ x-okf-scp:
   a path or a URN; `supersedes` fits the `superseded_by` of OKF.
 * **`contains` and maps are independent**: `contains` describes the
   matter, a map the reading; neither implies the other.
+* **Copies in several bundles**: copies of the same revision have the
+  same text, else they diverge (`scp-revision-diverged`); among equal
+  revisions the reader shows the copy of the bundle it comes from;
+  comments stay with their bundle, and the other copies say how many
+  there are.
 
 # Guessed in this draft, to be confirmed
 

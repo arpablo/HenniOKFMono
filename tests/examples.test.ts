@@ -81,13 +81,17 @@ function frontMatters(name: string): Map<string, Record<string, unknown>> {
   return out;
 }
 
-/** A file without the map of the profile, without `generated` and with one name of the machine. */
-function content(file: string): string {
+/** A file without the block of the profile and without `generated`. */
+function text(file: string): string {
   return fs
     .readFileSync(file, "utf8")
     .replace(/^x-okf-scp:\n(?: {2}.*\n)+/m, "")
-    .replace(/^generated:.*$/m, "")
-    .replaceAll("Fina S1", "Fina S2");
+    .replace(/^generated:.*$/m, "");
+}
+
+/** The text of a file with one name of the machine. */
+function content(file: string): string {
+  return text(file).replaceAll("Fina S1", "Fina S2");
 }
 
 describe("the copies with the Structured Concept Profile", () => {
@@ -116,18 +120,22 @@ describe("the copies with the Structured Concept Profile", () => {
     }
   });
 
-  it("share a concept id exactly where the two manuals say the same", () => {
+  it("share a concept id exactly where the two texts are the same, else relate as variants", () => {
     const s1 = frontMatters("fina-s1-scp");
     const s2 = frontMatters("fina-s2-scp");
-    const idOf = (data: Record<string, unknown> | undefined) =>
-      (data?.[PROFILE_KEY] as { id?: string } | undefined)?.id;
+    const block = (data: Record<string, unknown> | undefined) =>
+      data?.[PROFILE_KEY] as
+        { id?: string; relations?: { "variant-of"?: string[] } } | undefined;
     let shared = 0;
     for (const [file, data] of s1) {
       if (file === "index.md" || !data.type) continue;
       const same =
-        content(path.join(EXAMPLES, "fina-s1-scp", file)) ===
-        content(path.join(EXAMPLES, "fina-s2-scp", file));
-      expect(idOf(data) === idOf(s2.get(file)), file).toBe(same);
+        text(path.join(EXAMPLES, "fina-s1-scp", file)) ===
+        text(path.join(EXAMPLES, "fina-s2-scp", file));
+      const a = block(data);
+      const b = block(s2.get(file));
+      expect(a?.id === b?.id, file).toBe(same);
+      expect(b?.relations?.["variant-of"], file).toEqual(same ? undefined : [a?.id]);
       if (same) shared++;
     }
     expect(shared).toBeGreaterThan(10);

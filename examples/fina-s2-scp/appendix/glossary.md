@@ -7,6 +7,8 @@ generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
 x-okf-scp:
   id: urn:uuid:acfa02de-6241-41c0-b6af-9d4f3ea08bd3
   revision: 1
+  relations:
+    variant-of: [urn:uuid:a2fc611a-1cf6-46c0-8a70-69c6a8c44135]
 ---
 
 # Backflushing

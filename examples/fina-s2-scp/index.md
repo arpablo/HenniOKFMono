@@ -39,7 +39,7 @@ International License (CC BY 4.0).
 This copy of the bundle `fina-s2` uses the OKF Structured Concept Profile,
 draft 0.1: its root declares the profile and the language English, and
 every concept carries a concept id (a URN of the namespace `uuid`) and a
-revision in the map `x-okf-scp`. Pages that are the same in both manuals carry the same concept id and revision; a page whose content differs for the Fina S2 is a concept of its own with an id of its own. The bundle `fina-s1-scp` is its
+revision in the map `x-okf-scp`. Pages whose text is the same in both manuals carry the same concept id and revision; a page whose text differs for the Fina S2, if only in the name of the machine, is a concept of its own with an id of its own and the relation `variant-of` to its page of the Fina S1. The bundle `fina-s1-scp` is its
 counterpart.
 
 # Pages

@@ -282,6 +282,14 @@ On 2026-12-06:
 61. **`contains` and maps independent** (2026-12-09): determination FI
     is confirmed: `contains` describes the matter, a map the reading,
     and neither implies the other.
+62. **The same id in two bundles** (2026-12-09): copies of a concept
+    with the same id, language and revision must have the same text;
+    when they differ, the reader warns (`scp-revision-diverged`, found
+    by the text without `generated` and `x-okf-scp`). Among copies of
+    the same revision the reader shows the one of the bundle it comes
+    from, else a choice. Comments stay with their bundle; a copy in
+    another bundle shows how many there are, such as "2 comments in
+    Fina S1". Determination FJ.
 
 ## Determined by Claude, confirmed
 
@@ -1246,4 +1254,12 @@ On 2026-12-08, confirmed with decision 47:
   relations as a further tree. The alternative, a map as a concept with
   `contains` relations, is named as an open question.
 
-The next determination gets the letters FJ.
+- **FJ. The espresso machines follow decision 62**: a page of the Fina
+  S2 shares its id with the Fina S1 only where its text is the same
+  word for word; 12 pages do. The 6 pages that differ only in the name
+  of the machine got ids of their own, like the 14 that differ in
+  content, and each of those 20 names its page of the Fina S1 with
+  `relations: variant-of`. This replaces the rule of determination FD
+  that ignored the name. `tests/examples.test.ts` checks it.
+
+The next determination gets the letters FK.

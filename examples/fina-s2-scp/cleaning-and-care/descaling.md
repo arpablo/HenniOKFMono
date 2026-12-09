@@ -7,6 +7,8 @@ generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
 x-okf-scp:
   id: urn:uuid:3cde7667-ea7d-4f81-905d-3cb7b4579c60
   revision: 1
+  relations:
+    variant-of: [urn:uuid:7218ef75-aa53-4d95-a094-faf9e2fbfd15]
 ---
 
 When the limescale crystal lights up on the display, the machine must be

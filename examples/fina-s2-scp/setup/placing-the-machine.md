@@ -7,6 +7,8 @@ generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
 x-okf-scp:
   id: urn:uuid:4211a8aa-f913-4d07-a21f-1beb6277be46
   revision: 1
+  relations:
+    variant-of: [urn:uuid:c199a38a-14a0-45fe-8516-eb8ae07807c7]
 ---
 
 ![The Fina S2 on a light wooden worktop in front of a white wall, a socket on the right](../images/location.jpg)

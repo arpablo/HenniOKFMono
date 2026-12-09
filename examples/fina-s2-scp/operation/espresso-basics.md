@@ -5,8 +5,10 @@ description: The five variables that determine the taste of an espresso, and a r
 tags: [espresso, extraction, recipes]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
 x-okf-scp:
-  id: urn:uuid:1f6a17b8-be5c-4048-9af9-ea0742de4af5
+  id: urn:uuid:c9d9c644-fb6e-4b8c-a178-5cd29ce75042
   revision: 1
+  relations:
+    variant-of: [urn:uuid:1f6a17b8-be5c-4048-9af9-ea0742de4af5]
 ---
 
 An espresso is made when hot water is pressed at about 9 bar through

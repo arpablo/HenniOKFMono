@@ -7,6 +7,8 @@ generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
 x-okf-scp:
   id: urn:uuid:60bec48c-33ae-4e5d-b4a3-bfc221faee2c
   revision: 1
+  relations:
+    variant-of: [urn:uuid:eb73c06a-ed4a-4190-9fa1-4c226b1566e5]
 ---
 
 # Changing a setting

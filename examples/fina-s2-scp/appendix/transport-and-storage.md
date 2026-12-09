@@ -7,6 +7,8 @@ generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
 x-okf-scp:
   id: urn:uuid:13bc2c8d-d302-49af-8be3-3733ed571c7e
   revision: 1
+  relations:
+    variant-of: [urn:uuid:30d8624e-54df-4cc0-b6d9-7992be836c60]
 ---
 
 Before you transport the machine or leave it unused for more than two

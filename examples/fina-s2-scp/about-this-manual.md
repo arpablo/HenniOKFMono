@@ -7,6 +7,8 @@ generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
 x-okf-scp:
   id: urn:uuid:accc4390-cca1-4cb8-81d5-cf6b72bd5fc8
   revision: 1
+  relations:
+    variant-of: [urn:uuid:8293b09e-8fb6-4347-90f0-895bceb2e592]
 ---
 
 This manual describes the portafilter espresso machine Fina S2, the

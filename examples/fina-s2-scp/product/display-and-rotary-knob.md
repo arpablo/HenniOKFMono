@@ -7,6 +7,8 @@ generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
 x-okf-scp:
   id: urn:uuid:67a8462f-7cdc-4915-b0ee-ca56c3c02dca
   revision: 1
+  relations:
+    variant-of: [urn:uuid:aff34286-d45b-4a9d-8b1c-b40ab3ac7d6e]
 ---
 
 ![Close-up of the round display with a progress ring and of the knurled rotary knob](../images/display-and-knob.jpg)

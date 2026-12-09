@@ -7,6 +7,8 @@ generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
 x-okf-scp:
   id: urn:uuid:3a3c28c8-230e-4bcd-a9e0-42efe8a69438
   revision: 1
+  relations:
+    variant-of: [urn:uuid:b2d3016e-de05-4425-8619-9f311f45dcbc]
 ---
 
 If a fault occurs that you have not caused by operating the machine, the

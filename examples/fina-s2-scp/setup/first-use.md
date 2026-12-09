@@ -7,6 +7,8 @@ generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
 x-okf-scp:
   id: urn:uuid:98d43af5-0faf-4573-8a4f-d74d6aafaed8
   revision: 1
+  relations:
+    variant-of: [urn:uuid:df661102-5e38-4605-bbf2-4eefe6b8ab81]
 ---
 
 On first use, the two boilers and the pipes are empty. The machine fills them

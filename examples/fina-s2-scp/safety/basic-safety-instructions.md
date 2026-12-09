@@ -5,8 +5,10 @@ description: Hazards from electricity, steam, hot water and hot surfaces and how
 tags: [safety, electricity, scalding, burns, children]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
 x-okf-scp:
-  id: urn:uuid:b6514e46-ab66-462c-805a-541f7e34a254
+  id: urn:uuid:daac8f19-6c5d-4594-be00-4b45e18910a9
   revision: 1
+  relations:
+    variant-of: [urn:uuid:b6514e46-ab66-462c-805a-541f7e34a254]
 ---
 
 The Fina S2 works with mains voltage, with water at a pressure of up to

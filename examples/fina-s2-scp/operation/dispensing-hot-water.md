@@ -7,6 +7,8 @@ generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
 x-okf-scp:
   id: urn:uuid:8c1b35e5-5a72-43f4-9076-c6f5a61738dd
   revision: 1
+  relations:
+    variant-of: [urn:uuid:87d58c83-29ef-4e43-9940-f31cfbef2f68]
 ---
 
 ![The Fina S2 fills a tea glass with hot water from the steam wand](../images/hot-water.jpg)

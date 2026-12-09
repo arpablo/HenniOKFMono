@@ -3,10 +3,10 @@ type: Specification
 title: Consumers
 description: What a reader that knows the profile does, and the findings it reports.
 tags: [profile, consumer, findings]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T11:40:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T11:45:00Z" }
 x-okf-scp:
   id: urn:uuid:b81c3e06-5d9f-4a27-9b40-e6f2a7c18d53
-  revision: 7
+  revision: 8
 ---
 
 # A reader that does not know the profile
@@ -22,13 +22,19 @@ bundle that uses the profile loses nothing in such a reader.
 2. It MUST NOT reject a bundle or a page because of the profile, and
    MUST NOT change a bundle. Whatever does not follow the profile
    becomes a finding.
-3. It names a concept with a valid and unique concept id by that id, and its records, such as comments, ratings and
-   bookmarks, hang on that name, so that they stay when the page moves.
+3. It names a concept with a valid and unique concept id by that id.
+   Its records, such as comments, ratings and bookmarks, hang on the
+   bundle and the id, so that they stay when the page moves. A record
+   stays with the bundle it was made in; on a copy of the concept in
+   another bundle the reader SHOULD say how many records the other
+   copies hold, such as "2 comments in Fina S1", and link them.
    A concept without a valid and unique id, which the profile allows, is
    named by its path, as in plain OKF; a missing id is no finding.
 4. It finds a concept by its id as well as by its path. Where several
    bundles hold the same id in the same language, it SHOULD show the
-   one with the highest revision and MAY offer the others.
+   one with the highest revision and MAY offer the others. Among copies
+   of the same revision it SHOULD show the one in the bundle the reader
+   comes from, and else offer the copies to choose from.
 5. It determines the language and the revision of every concept, and
    relates translations by their id, in one bundle and across all the
    bundles it reads.
@@ -53,6 +59,7 @@ keep, a warning one it SHOULD keep, an info a remark.
 | `scp-id-duplicate` | error | two concepts of one language in one bundle share an id | gives the id to neither; names both by their paths |
 | `scp-id-outside` | warning | `x-okf-scp.id` on the root `index.md` or on a page without `type` | ignores it |
 | `scp-revision-invalid` | error | `x-okf-scp.revision` is no whole number of 1 or more | treats the concept as without revision |
+| `scp-revision-diverged` | warning | two copies of a concept with the same id, language and revision differ in their text, but for `generated` and `x-okf-scp` | shows each copy as it is |
 | `scp-revision-decreased` | warning | the revision is lower than the reader saw before | shows the page; keeps the records |
 | `scp-lang-invalid` | error | `x-okf-scp.lang` is no BCP 47 tag | treats the language as unknown |
 | `scp-role-unknown`, `scp-map-empty`, `scp-map-entry`, `scp-map-cycle` | info, warning | see [Maps](maps.md) | see there |

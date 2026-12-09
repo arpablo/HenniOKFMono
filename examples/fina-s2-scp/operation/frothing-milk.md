@@ -7,6 +7,8 @@ generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
 x-okf-scp:
   id: urn:uuid:22225139-2739-4454-9eee-16d7b7562cb1
   revision: 1
+  relations:
+    variant-of: [urn:uuid:11ba1c3f-51b5-497c-b8c6-867a0f68ab63]
 ---
 
 Good milk foam is glossy, has no visible bubbles and can be poured like

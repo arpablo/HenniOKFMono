@@ -5,8 +5,10 @@ description: How you free the group head and the valve from coffee oil with the 
 tags: [backflushing, blind basket, cleaning powder]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
 x-okf-scp:
-  id: urn:uuid:7a101607-7f90-4820-8d60-694ff26d8eb0
+  id: urn:uuid:33197169-8c26-4dcc-aec6-285dc1894ca4
   revision: 1
+  relations:
+    variant-of: [urn:uuid:7a101607-7f90-4820-8d60-694ff26d8eb0]
 ---
 
 During [backflushing](../appendix/glossary.md#backflushing), the pump
