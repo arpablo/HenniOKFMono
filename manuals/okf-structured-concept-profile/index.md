@@ -20,7 +20,7 @@ give each concept
 * a **language**, so that translations of one concept can be told apart
   and related.
 
-Every key of the profile lies in one map under the extension key
+Every key of the profile lies in one block, a YAML mapping, under the extension key
 `x-okf-scp`. OKF v0.3 lets a producer add extension keys at any level and forbids a consumer to reject
 them, so a bundle that uses the profile is an ordinary OKF bundle for
 every reader, and a reader that knows the profile gets more out of it.
@@ -28,7 +28,7 @@ every reader, and a reader that knows the profile gets more out of it.
 This bundle uses the profile itself: its root declares it, and every page
 carries a concept id and a revision.
 
-`x-okf-scp.id` stands for the key `id` in the map `x-okf-scp`, and so on.
+`x-okf-scp.id` stands for the key `id` in the block `x-okf-scp`, and so on. A *map* of the profile is something else: a concept that holds the structure of a bundle ([Maps](rules/maps.md)).
 
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be read
 as in RFC 2119.

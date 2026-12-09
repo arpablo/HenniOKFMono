@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-09
+* **Create**: [Maps](rules/maps.md): a concept marked with `role: map` in `x-okf-scp`, of any type, that holds the structure of the content of a bundle as a nested list of links; a bundle may hold several. [Overview](overview.md), [Consumers](rules/consumers.md) and [Open questions](open-questions.md) follow.
+
 ## 2026-12-08
 * **Update**: the map of the profile is named `x-okf-scp` in place of `x-scp`, in two parts as OKF names extension keys. Every page follows, at a revision one higher.
 * **Update**: every key of the profile lies in one map under the extension key `x-scp` in place of flat keys `x-scp-...`; [Declaring the profile](rules/declaration.md) describes the map, [Consumers](rules/consumers.md) gains `scp-not-mapping` and `scp-key-unknown`. Every page follows, at a revision one higher.

@@ -3,10 +3,10 @@ type: Specification
 title: Consumers
 description: What a reader that knows the profile does, and the findings it reports.
 tags: [profile, consumer, findings]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T17:40:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T07:30:00Z" }
 x-okf-scp:
   id: urn:uuid:b81c3e06-5d9f-4a27-9b40-e6f2a7c18d53
-  revision: 5
+  revision: 6
 ---
 
 # A reader that does not know the profile
@@ -32,7 +32,8 @@ bundle that uses the profile loses nothing in such a reader.
 5. It determines the language and the revision of every concept, and
    relates translations by their id, in one bundle and across all the
    bundles it reads.
-6. It MAY remember the revision of a concept between two readings of
+6. It finds the [maps](maps.md) of a bundle and reads their structure.
+7. It MAY remember the revision of a concept between two readings of
    the bundle and report a revision that went down.
 
 # Findings
@@ -52,7 +53,7 @@ keep, a warning one it SHOULD keep, an info a remark.
 | `scp-revision-invalid` | error | `x-okf-scp.revision` is no whole number of 1 or more | treats the concept as without revision |
 | `scp-revision-decreased` | warning | the revision is lower than the reader saw before | shows the page; keeps the records |
 | `scp-lang-invalid` | error | `x-okf-scp.lang` is no BCP 47 tag | treats the language as unknown |
-
+| `scp-role-unknown`, `scp-map-empty`, `scp-map-entry`, `scp-map-cycle` | info, warning | see [Maps](maps.md) | see there |
 | `scp-translation-outdated` | info | a translation has a lower revision than another of its concept | shows the page with a notice |
 
 A finding of the profile never decides whether the bundle is conformant

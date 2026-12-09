@@ -266,6 +266,12 @@ On 2026-12-06:
     A page that says the same in both manuals carries the same concept
     id and revision in both; a page whose content differs for the Fina
     S2 is a concept of its own with an id of its own. Determination FD.
+59. **Maps in the profile** (2026-12-09): the Structured Concept Profile
+    defines maps. A map holds the structure of the content of a bundle,
+    like an `index.md`, but is an ordinary concept with id, revision and
+    language. A bundle may hold several maps. The profile defines no type
+    for them; the author chooses the type, and the front matter marks the
+    concept as a map of the profile. Determination FE.
 
 ## Determined by Claude, confirmed
 
@@ -1176,4 +1182,18 @@ On 2026-12-08, confirmed with decision 47:
   `about-this-manual.md` of the Fina S2 is one of them, since it names
   the variant. `tests/examples.test.ts` checks the rule.
 
-The next determination gets the letters FE.
+- **FE. How a map is marked and built** (decision 59): `role: map` in
+  the block `x-okf-scp` marks a map; the key `role` is reserved for
+  further roles. The structure is the first list of the body: entries
+  are list items that begin with a link, nested for what stands below
+  what, in reading order; the links are ordinary OKF links, so a reader
+  without the profile shows a working page. An entry may link a folder,
+  a concept or another map, which then stands for its structure; a
+  cycle is reported. A change of the structure raises the revision of
+  the map. Findings `scp-role-unknown`, `scp-map-empty`,
+  `scp-map-entry`, `scp-map-cycle`. In the pages of the profile the
+  YAML mapping `x-okf-scp` is now called a "block", so that "map" means
+  only the concept. Open: a main map named at the root, entries by id,
+  links to other bundles.
+
+The next determination gets the letters FF.

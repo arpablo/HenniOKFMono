@@ -337,6 +337,9 @@ Update after every step.
   `introducing-henniokf` in `manuals/`, in the folder Knowledge.
 - **A variant of the espresso machine** (decision 53, determination
   EW): the example bundle `fina-s2`, without keys of the profile.
+- **Maps in the profile** (decision 59, determination FE): the page
+  "Maps" of `okf-structured-concept-profile`, a concept marked with
+  `role: map` that holds the structure of a bundle.
 - **The espresso machines with the profile** (decision 58,
   determination FD): `fina-s1-scp` and `fina-s2-scp`, copies with the
   map `x-okf-scp`; shared pages share their concept id.

@@ -3,16 +3,16 @@ type: Note
 title: Open questions
 description: What this draft only guesses and what still has to be decided.
 tags: [profile, draft, questions]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T17:40:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T07:30:00Z" }
 x-okf-scp:
   id: urn:uuid:c7e14b92-3f08-4a6d-b5e2-9d01f8a3c476
-  revision: 5
+  revision: 6
 ---
 
 # Decided
 
 * **The name** is *OKF Structured Concept Profile*.
-* **One map**: every key of the profile lies in a map under the
+* **One block**: every key of the profile lies in a block under the
   extension key `x-okf-scp`, not as flat keys, named
   `x-<producer>-<name>` as OKF asks.
 * **The concept id is optional**: a concept may have none, and a
@@ -23,11 +23,15 @@ x-okf-scp:
   bundles, one per language.
 * **The revision** is raised for changes of meaning only, such as a new
   variant of the concept.
+* **Maps**: a bundle may hold several maps, concepts that hold the
+  structure of its content, with id, revision and language like every
+  concept. The profile defines no type for them; the author chooses one,
+  and the front matter marks the concept as a map.
 
 # Guessed in this draft, to be confirmed
 
-1. **The keys in the map**: `profile`, `id`, `revision`, `lang`; no
-   other key of a producer in the map (`scp-key-unknown`).
+1. **The keys in the block**: `profile`, `id`, `revision`, `lang`, `role`; no
+   other key of a producer in the block (`scp-key-unknown`).
 2. **Absent keys**: the revision MAY be absent and counts as 1; the
    language comes from the root when the page names none.
 3. **The URN** of the id: `uuid` offered where a producer has no
@@ -37,7 +41,10 @@ x-okf-scp:
    their own: the URN relates their concepts.
 5. **Split, merge and retire** use `status: deprecated` and
    `superseded_by` of OKF, with no key of the profile.
-6. **The finding codes** `scp-...` and their severities.
+6. **The mark of a map** is `role: map` in `x-okf-scp`, and its
+   structure is the first nested list of links in its body; a map may
+   link other maps, and a change of its structure raises its revision.
+7. **The finding codes** `scp-...` and their severities.
 
 # Open
 
@@ -50,5 +57,10 @@ x-okf-scp:
   would not.
 * Should other namespaces than `uuid` be limited, for example to
   registered ones?
+* Should the root name a **main map** that a reader shows first, for
+  example `x-okf-scp.map: <path>` in the root `index.md`?
+* Should a map list its entries **by concept id** in the front matter
+  as well, so that it survives a move without being edited?
+* Should a map be able to link concepts of **other bundles**?
 * How does the bundle viewer show it: comments hung on the concept id,
   "written on revision n", a switch of language?

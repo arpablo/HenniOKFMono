@@ -3,26 +3,26 @@ type: Specification
 title: Declaring the profile
 description: The root index.md names the version of the profile and the language of the bundle.
 tags: [profile, declaration, root]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T17:40:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T07:30:00Z" }
 x-okf-scp:
   id: urn:uuid:2e9b5d17-8a3c-4f60-9c4e-7b1a06d5f382
   revision: 5
 ---
 
-# The map `x-okf-scp`
+# The block `x-okf-scp`
 
-Every key of the profile lies in one map, the value of the extension
-key `x-okf-scp`, at the root and on a page. The keys in the map need no
+Every key of the profile lies in one block, a YAML mapping that is the value of the extension
+key `x-okf-scp`, at the root and on a page. The keys in the block need no
 prefix `x-` of their own: OKF names extension keys by their key at the
 top level. In these pages `x-okf-scp.id` stands for the key `id` in that
-map.
+block.
 
 * The value of `x-okf-scp` MUST be a mapping. Where it is not, a consumer
   reports `scp-not-mapping` and reads the page as without the profile.
-* A consumer ignores a key in the map that the version of the profile
+* A consumer ignores a key in the block that the version of the profile
   does not define, keeps it, and reports `scp-key-unknown`. A later
   version of the profile may define more keys; a producer MUST NOT add
-  keys of its own to the map, but may add its own extension keys beside
+  keys of its own to the block, but may add its own extension keys beside
   it, as OKF allows.
 
 # The key `x-okf-scp.profile`
