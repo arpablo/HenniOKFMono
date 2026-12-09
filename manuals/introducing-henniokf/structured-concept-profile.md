@@ -1,9 +1,9 @@
 ---
 type: Article
-title: "Same page, new place: a small profile that gives knowledge a lasting name"
-description: "Why I wrote the OKF Structured Concept Profile, a small and optional extension of the Open Knowledge Format: an id, a revision and a language per concept, maps and classified relations, what it is good for in the OKF Viewer and for AI agents, and why it does not make OKF complicated."
+title: "Same page, new place, same name"
+description: "Why I wrote the OKF Structured Concept Profile, a small and optional extension of the Open Knowledge Format with an id, a revision and a language per concept, maps and classified relations, what it is good for in the OKF Viewer and for AI agents, and why it does not make OKF complicated."
 tags: [okf, profile, identity, agents, knowledge]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T17:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T17:20:00Z" }
 ---
 
 ![Two espresso machines of brushed steel side by side, the same walnut tag with the number 4827 hanging on both](images/photo-two-machines.jpg)
@@ -14,9 +14,9 @@ page into another folder, rename its file, and the comment has lost its
 place. The page is the same; only its address changed.
 
 That sounds like a small bug. It is not. It is a question every tool
-that keeps something *about* a page has to answer: comments, ratings,
-bookmarks, links from another bundle, and the notes an AI agent keeps
-between two conversations. In the
+that keeps something *about* a page has to answer. Comments, ratings,
+bookmarks, links from another bundle and the notes an AI agent keeps
+between two conversations all hang on the page. In the
 [Open Knowledge Format](glossary.md#okf) a page has exactly one name,
 its path. When the path changes, everything that hung on it falls off.
 
@@ -41,7 +41,7 @@ say which page is which.
 invented espresso machine, the Fina S1. I added a variant, the Fina S2,
 which heats with a steam boiler in place of a thermoblock. Its manual has
 the same 32 pages. Twelve of them say word for word the same as in the
-Fina S1: daily cleaning, making espresso, the water tank. The other
+Fina S1, such as daily cleaning, making espresso and the water tank. The other
 twenty differ, sometimes in a whole procedure, sometimes only in the name
 of the machine. For plain OKF these are 64 unrelated pages in two
 bundles. For a reader they are obviously not.
@@ -51,15 +51,15 @@ a German one. OKF has no key for the language of a page, and two files
 are always two concepts. A German page and its English translation have
 nothing that ties them together.
 
-All three questions have the same answer: a page needs a name that does
+All three questions have the same answer. A page needs a name that does
 not depend on where it lies.
 
 # What the profile adds
 
-OKF calls the unit of knowledge a [concept](glossary.md#concept): a
+OKF calls the unit of knowledge a [concept](glossary.md#concept), a
 Markdown page with front matter and a `type`. The profile gives a
 concept up to five things, all in one block of the front matter under the
-key `x-okf-scp`:
+key `x-okf-scp`.
 
 | Key | What it says |
 | --- | --- |
@@ -67,10 +67,10 @@ key `x-okf-scp`:
 | `revision` | the [revision](glossary.md#revision), a number that goes up when the meaning changes |
 | `lang` | the language of the page, where it differs from the bundle |
 | `role` | `map`, for a concept that holds a [map](glossary.md#map) of the bundle |
-| `relations` | [relations](glossary.md#relation) to other concepts: contains, supersedes, variant-of, requires, see-also |
+| `relations` | [relations](glossary.md#relation) to other concepts, such as contains, supersedes, variant-of, requires and see-also |
 
 The root `index.md` of the bundle says that the profile is used, and in
-which language the bundle is written:
+which language the bundle is written.
 
 ```yaml
 ---
@@ -86,7 +86,7 @@ And this is the page Descaling of the Fina S2. Its text differs from the
 Fina S1, so it is a concept of its own, and it says that it is a variant
 of the page of the Fina S1. For this article I write the ids as readable
 names; why the example bundles use another form comes
-[further down](#why-a-uuid-anyway):
+[further down](#why-a-uuid-anyway).
 
 ```yaml
 ---
@@ -127,17 +127,17 @@ bundle stops working anywhere.
 ## A name that lasts
 
 The concept id is a [URN](https://www.rfc-editor.org/rfc/rfc8141), a
-standard form for names that are not addresses: `urn:`, a namespace,
-and a name in it, such as `urn:fina:daily-cleaning`. The id is given
-once, when the concept is made, and then never changes: not when the
-file moves, not when it is renamed, not when the text is reworded, and
-not when the page is copied into another bundle.
+standard form for names that are not addresses. It consists of `urn:`,
+a namespace and a name in it, such as `urn:fina:daily-cleaning`. The id
+is given once, when the concept is made, and then never changes. It
+stays when the file moves, when it is renamed, when the text is reworded
+and when the page is copied into another bundle.
 
 Because a URN names one thing everywhere, the id works across bundles.
 The twelve shared pages of the two espresso machines carry the same id
 in both manuals. A reader that knows the profile can see at once that
-"Daily cleaning" of the Fina S2 *is* "Daily cleaning" of the Fina S1:
-both say `urn:fina:daily-cleaning`.
+"Daily cleaning" of the Fina S2 *is* "Daily cleaning" of the Fina S1,
+because both say `urn:fina:daily-cleaning`.
 
 ### Why a UUID anyway
 
@@ -152,8 +152,8 @@ example bundles use, and there are good reasons for it.
   "Descaling programme", the id lies. Then someone wants to fix it, and
   changing an id is exactly what must never happen.
 - **A readable name invites a reader to guess.** The profile says an id
-  is opaque: no program may read a folder, a product or an order out of
-  it. A UUID makes that obvious.
+  is opaque, so no program may read a folder, a product or an order out
+  of it. A UUID makes that obvious.
 - **Readable names collide.** Two teams that never met can both choose
   `urn:fina:descaling`, and the profile is built for bundles to meet. A
   random UUID is unique without anyone coordinating anything.
@@ -162,8 +162,8 @@ example bundles use, and there are good reasons for it.
   spelling.
 
 Readable URNs are still allowed. If your organisation already has a
-managed scheme of document or article numbers, use it: it is unique and
-nobody will rename it. Everyone else is better off with `urn:uuid:`.
+managed scheme of document or article numbers, use it. It is unique,
+and nobody will rename it. Everyone else is better off with `urn:uuid:`.
 
 ## A number for the meaning
 
@@ -171,7 +171,7 @@ OKF already says *when* a page changed. The revision says *how often its
 meaning* changed. It starts at 1, and the author raises it when a
 statement, a value, a rule or an example changes, not for a typo or a
 new link. It is a judgement, like a version number of software, and that
-is the point: a reader can trust that a higher revision means something
+is the point. A reader can trust that a higher revision means something
 it should read again.
 
 Two copies of a concept with the same id and the same revision must have
@@ -183,15 +183,15 @@ shared pages of the two manuals honest.
 The root names the language of the bundle once. A page names its own
 only when it differs. A translation is simply a concept with the same id
 in another language, in the same bundle or in a parallel bundle. The
-revision tells whether a translation is up to date: a German page at
+revision tells whether a translation is up to date. A German page at
 revision 2 beside an English one at revision 3 is outdated, and a reader
 can say so.
 
 ## Maps beside the folders
 
 The folders of a bundle and their `index.md` files are one way to read
-it. Often you want another: a reading path for beginners, the pages of
-one audience, a quick guide. A map is an ordinary concept whose block
+it. Often you want another, such as a reading path for beginners, the
+pages of one audience or a quick guide. A map is an ordinary concept whose block
 says `role: map`, and whose text is a nested list of links. Any reader
 shows it as a page with working links. A reader that knows the profile
 can offer it as a navigation of its own, beside the folders. A map has
@@ -201,16 +201,16 @@ commented on and changed with care.
 ## Relations with a name
 
 A link in the text says only that two pages are connected. A relation
-says how. The vocabulary is short on purpose:
+says how. The vocabulary is short on purpose.
 
-- **contains** and its inverse **part-of**: the machine contains a pump,
+- **contains** and its inverse **part-of**. The machine contains a pump,
   the procedure contains a step.
-- **supersedes** and **superseded-by**: this concept takes the place of
+- **supersedes** and **superseded-by**. This concept takes the place of
   that one. It works together with `superseded_by` of OKF.
-- **variant-of** and **has-variant**: the same thing for another model,
+- **variant-of** and **has-variant**. The same thing for another model,
   edition or case, like the twenty pages of the Fina S2.
-- **requires** and **required-by**: read or do that first.
-- **see-also**: worth reading beside it.
+- **requires** and **required-by**. Read or do that first.
+- **see-also**. Worth reading beside it.
 
 The author writes a relation once, on the concept it belongs to best,
 and the reader works out the other direction. A target is a path in the
@@ -235,7 +235,7 @@ a reorganisation of the bundle.
 
 **Copies that know about each other.** On "Daily cleaning" of the Fina
 S2 the viewer can say that the same concept stands in the Fina S1, and
-how many comments it has there: "2 comments in Fina S1". The comments
+how many comments it has there, such as "2 comments in Fina S1". The comments
 stay in the bundle they were written in; the other copy only points to
 them. A comment can note the revision it was written on, so the viewer
 can say "written on revision 2, the page is now at revision 4".
@@ -247,14 +247,14 @@ says when a translation lags behind.
 contents, each as a way through the bundle of its own.
 
 **Relations you can see.** The panel *About the page* lists the
-relations in both directions, with their names: contains, part of,
+relations in both directions, with their names, such as contains, part of,
 variant of, has variant. The graph can draw them as edges of their kind,
 so the Fina S2 shows at a glance which of its pages are variants and
 which are shared.
 
 **Findings, never refusals.** As for OKF itself, the viewer never
 rejects a bundle because of the profile. An id that is no URN, two pages
-with the same id, a relation to a page that does not exist: each becomes
+with the same id, a relation to a page that does not exist. Each becomes
 a [finding](glossary.md#finding), and the page falls back to being known
 by its path.
 
@@ -288,7 +288,7 @@ text.
 by their id, an agent can read the English page and point a German
 reader to the German one, and say when that one is behind.
 
-The OKF Viewer already gives agents a door: the MCP endpoint, through
+The OKF Viewer already gives agents a door, the MCP endpoint, through
 which they search, read pages with their trust tier and comment. The
 profile is meant to come through the same door, with lookups by id and
 the relations of a page among the things an agent reads.
@@ -314,8 +314,8 @@ place across moves. Most authors will never need more.
 ontology to learn, no schema to design. What is not needed to tell
 identity, change and language apart is left out of version 0.1.
 
-**The work lies with the reader.** Inverse relations, outdated
-translations, copies in other bundles: a program works them out. The
+**The work lies with the reader.** A program works out inverse
+relations, outdated translations and copies in other bundles. The
 author writes one direction and one number.
 
 Complexity in knowledge does not come from a few extra keys. It comes
@@ -326,10 +326,9 @@ that drift visible.
 
 The profile is a draft. Several of its rules are my best guess and are
 waiting for confirmation, such as the exact list of finding codes. Some
-questions are still open: whether a concept should name its original
-language, whether a link in the text may point to a concept id, whether
-a map may reach into other bundles, and which further relations are
-needed. In the viewer, the reading core already understands the
+questions are still open. Should a concept name its original
+language? May a link in the text point to a concept id? May a map reach
+into other bundles? Which further relations are needed? In the viewer, the reading core already understands the
 profile; showing it on the pages follows step by step.
 
 # Try it
