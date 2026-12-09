@@ -86,6 +86,13 @@ export const en = {
     inBundle: "In the bundle {name}.",
     inFolder: "In the folder {name} and its subfolders.",
   },
+  conceptPage: {
+    title: "Concept",
+    intro: "These pages carry the concept id {id}, the highest revision first.",
+    choose: "Several pages carry it at the same revision; choose one.",
+    revision: "revision {n}",
+    noLang: "no language",
+  },
   typePage: {
     allBundles: "Show the concepts of this type in all bundles",
   },

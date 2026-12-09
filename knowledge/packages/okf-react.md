@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-react"
 description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, the reading view with its folding contents, "Linked from", search results, the tag cloud, the graph, the image viewer, accounts with the user management, comments, and star ratings with the favorites), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
 tags: [package, react, rendering, i18n, trust, tailwind, graph, tags]
-generated: { by: claude-code/2.1.337, at: "2026-12-09T06:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-09T17:00:00Z" }
 ---
 
 # What it is for
@@ -29,6 +29,7 @@ which needs Tailwind CSS 4.
 | `markdown` | the body as React elements: CommonMark with GFM, every link and image through the one resolver, footnotes kept and joined to sources, alerts of GitHub in the colour of their kind, headings one level down with ids, element ids on the places of the body | `OkfMarkdown`, `RenderContext`, `RenderLabels`, `ALERT_KINDS`, `AlertKind`, `headingId()`, `placeId()` |
 | `trust` | badges, the deprecated banner, the notice "due for review", the sources panel and the provenance panel | `Badges`, `DeprecatedBanner`, `StaleNotice`, `SourcesPanel`, `ProvenancePanel`, `ActorView`, `SourceCredibility`, `PROVENANCE_ID`, `SOURCES_ID` |
 | `tier-badge` | the badge of a trust tier that opens the provenance panel, through `revealElement` also where it stands in the panel of the page (client) | `TierBadge`, `TierIcon` |
+| `concept-panel` | the panel "Concept" of a page under the OKF Structured Concept Profile: the concept id with a link to its places, revision, language, role, and the relations grouped by their name as seen from the page, a page of another bundle with the name of its bundle, from `pageRelations()` | `ConceptPanel` |
 | `contract-card` | the card of an Attested Computation: runtime, parameters, computation, executor, attester, attestability | `ContractCard` |
 | `head-line` | type, path, resource, tags and the last change of a page; the tags are links when the application gives `tagHref`, the type when it gives `typeHref` | `HeadLine`, `HeadLinePage` |
 | `path-field` | a path field as a link to a page or a file, or as text | `PathFieldView`, `Lookup` |

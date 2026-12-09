@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-index"
 description: The SQLite index of read bundles; its configuration, its tables, reading it, the full-text search with facets, the graph of a bundle or a page, the tags of the pages, and the views a reading page needs.
 tags: [package, index, sqlite, search, fts5, tags]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T22:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-09T17:00:00Z" }
 ---
 
 # What it is for
@@ -22,6 +22,7 @@ new file.
 | `schema` | the tables and the FTS5 table `search`; the schema version | `SCHEMA`, `SCHEMA_VERSION`, `SEARCH_SEPARATOR` |
 | `build` | building the index from bundle locations; slugs that stay unique across sources | `buildIndex()`, `assignSlugs()`, `BundleLocation`, `Counts` |
 | `read` | the open connection and every query: bundles, pages, outline, sequence, trail, edges, media, findings, the source of a page | `openIndex()`, `closeIndex()`, `listBundles()`, `getBundle()`, `listPages()`, `getPage()`, `pageByRoute()`, `pageByFile()`, `readPageSource()`, `conceptFields()`, `outlineTree()`, `sequence()`, `trail()`, `edgesFrom()`, `edgesTo()`, `getMedia()`, `listMedia()`, `listFindings()`, `staleFindings()`, `bundleRoot()` |
+| `profile` | the OKF Structured Concept Profile in the index: every page that carries a concept id across the bundles, compared by its key, the highest revision first; the best place of an id as seen from a bundle and a language; the relations of a page, also those another bundle states about its id, with an id at the other end led to its best place | `conceptPlaces()`, `bestPlace()`, `pageRelations()`, `ConceptPlace`, `PageRelation`, `RelationTarget` |
 | `identity` | the lasting identity of a page apart from its address: the bundle as `dir:<directory>` (its source and name, the same whatever the order of the sources), the page as `route:<route>`; and the address of an identity now. Nothing is written into a bundle; a later kind such as `id:<id>` can follow | `bundleIdentity()`, `pageIdentity()`, `bundleSlugOf()`, `pageAddressOf()`, `PageIdentity`, `PageAddress` |
 | `search` | the full-text search with facets of type, status, tier and staleness, "Current only", markers, suggestions | `search()`, `suggestions()` (optionally of one bundle or several), `readFilter()`, `markersOf()`, `replacementOf()`, `ftsQuery()`, `Hit`, `SearchFilter`, `SearchResult`, `Markers` |
 | `graph` | the graph of a bundle and the local graph of a page, the request of a graph from an address | `bundleGraph()`, `localGraph()`, `readGraphRequest()`, `graphFor()`, `GraphOptions`, `GraphRequest`, and everything of `graph-model` |
@@ -49,6 +50,14 @@ new file.
   others get a suffix and the finding `bundle-duplicate`.
 - **Time.** Staleness and tier are computed at query time from the stored
   instants and `now`; `search()` and `markersOf()` take `now`.
+- **The profile.** A bundle under the OKF Structured Concept Profile
+  keeps its declaration (`scpVersion`, `scpLang` of a bundle row), each of
+  its concepts the id, the key of the id (RFC 8141), the revision, the
+  language and the role (`scp` of a page row, null outside the profile).
+  The table `scp_relation` keeps each relation once in the direction of
+  the vocabulary; an end that is a page also keeps the key of its own id,
+  so that a relation stated about one copy of a concept shows on every
+  copy. `scp_map_entry` keeps the entries of the maps as a tree.
 - **Source of a page.** `readPageSource()` reads the file through
   `bundleRoot()` of the configuration and says whether it changed since the
   index was built.
@@ -57,7 +66,7 @@ More in [The index and the search](../concepts/index-and-search.md).
 
 # Tests
 
-`packages/okf-index/test/`: `tags` (the normal form, the steps, the cloud and the pages of a tag per bundle and across bundles, no index), `type-pages` (the concepts of a type per bundle and across bundles, a type in other letters or unknown, the counts of the types, no index), `graph` (colour slots, the request, the graph of a bundle and the local graph on the index of the fixtures, no index), `okf-trust` (tiers, staleness, replacements,
+`packages/okf-index/test/`: `profile` (the profile of two bundles: the fields of bundle and page, the places of an id by its key, the best place, the relations of a page across bundles, the entries of a map), `tags` (the normal form, the steps, the cloud and the pages of a tag per bundle and across bundles, no index), `type-pages` (the concepts of a type per bundle and across bundles, a type in other letters or unknown, the counts of the types, no index), `graph` (colour slots, the request, the graph of a bundle and the local graph on the index of the fixtures, no index), `okf-trust` (tiers, staleness, replacements,
 the worked example with a fixed clock, on the index of the fixtures) and
 `search` (query, weights, diacritics, facets, "Current only", paging,
 suggestions, no index). `tests/pipeline.test.tsx` uses the configuration

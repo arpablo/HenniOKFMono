@@ -9,6 +9,7 @@ import {
   severityOf,
 } from "@okfmono/okf/findings";
 import { type ReadBundle, pageIdOf, readBundle } from "@okfmono/okf/bundle";
+import { type ScpMapEntry, type ScpRef, urnKey } from "@okfmono/okf/scp";
 import { slugify } from "@okfmono/okf/slug";
 import { SCHEMA, SCHEMA_VERSION, SEARCH_SEPARATOR } from "./schema";
 
@@ -123,23 +124,33 @@ export function buildIndex(
       `INSERT INTO bundle (slug, directory, source, location, commit_id, position, title,
          description, okf_version, okf_version_known, legacy, license_raw, license, cover,
          has_root_index, start_page, concepts, other_pages, uses_trust, fingerprint,
-         front_matter, errors, warnings, infos, conformance_errors, state)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         front_matter, errors, warnings, infos, conformance_errors, state, scp_version, scp_lang)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+         ?)`,
     );
     const insertPage = db.prepare(
       `INSERT INTO page (bundle, page_id, file, route, kind, title, type, description, resource,
          tags, last_changed, last_changed_raw, last_changed_from, generated_by, generated_at,
          generated, verified, status_raw, status_effective, superseded_raw, superseded_page,
          superseded, stale_after_raw, stale_after, sources, usage_window, contract, citations,
-         extension_keys, has_extensions, front_matter, fingerprint, size, body_line)
+         extension_keys, has_extensions, front_matter, fingerprint, size, body_line, scp_id,
+         scp_key, scp_revision, scp_lang, scp_role)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
-         ?, ?, ?, ?, ?, ?, ?)`,
+         ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     );
     const insertEdge = db.prepare(
       "INSERT INTO edge (bundle, from_page, to_page, kind) VALUES (?, ?, ?, ?)",
     );
     const insertPageLink = db.prepare(
       "INSERT OR IGNORE INTO page_link (bundle, from_page, to_page) VALUES (?, ?, ?)",
+    );
+    const insertRelation = db.prepare(
+      `INSERT INTO scp_relation (bundle, type, from_page, from_id, from_key, to_page, to_id,
+         to_key, source_page) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    );
+    const insertMapEntry = db.prepare(
+      `INSERT INTO scp_map_entry (bundle, map_page, id, parent, depth, title, description,
+         page_id, dir) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     );
     const insertNode = db.prepare(
       `INSERT INTO node (bundle, id, position, parent, depth, title, page_id)
@@ -203,9 +214,13 @@ export function buildIndex(
           severities.info,
           conformance(all).errors,
           b.pages.length > 0 ? "ok" : "empty",
+          b.profile?.version ?? null,
+          b.profile?.lang ?? null,
         );
+        const conceptByFile = new Map((b.profile?.concepts ?? []).map((c) => [c.file, c]));
         for (const p of b.pages) {
           const m = p.meta;
+          const c = conceptByFile.get(p.file);
           insertPage.run(
             slug,
             p.pageId,
@@ -245,11 +260,55 @@ export function buildIndex(
             p.fingerprint,
             p.size,
             p.bodyLine,
+            c?.id ?? null,
+            c?.id ? urnKey(c.id) : null,
+            c ? (c.revision ?? 1) : null,
+            c?.lang ?? null,
+            c?.role ?? null,
           );
         }
         for (const e of b.edges) insertEdge.run(slug, e.from, e.to, e.kind);
         for (const l of b.pageLinks) insertPageLink.run(slug, l.from, l.to);
         const pageIdByFile = new Map(b.pages.map((p) => [p.file, p.pageId]));
+        // An end that is a page keeps the key of its concept id too, so that a
+        // relation about one copy of a concept is found from every copy.
+        const end = (ref: ScpRef) => {
+          if ("id" in ref) return [null, ref.id, urnKey(ref.id)];
+          const id = conceptByFile.get(ref.file)?.id ?? null;
+          return [pageIdByFile.get(ref.file) ?? null, null, id ? urnKey(id) : null];
+        };
+        for (const r of b.profile?.relations ?? []) {
+          insertRelation.run(
+            slug,
+            r.type,
+            ...end(r.from),
+            ...end(r.to),
+            pageIdByFile.get(r.source) ?? r.source,
+          );
+        }
+        for (const map of b.profile?.maps ?? []) {
+          const mapPage = pageIdByFile.get(map.file);
+          if (!mapPage) continue;
+          let next = 0;
+          const walk = (entries: ScpMapEntry[], parent: number | null, depth: number) => {
+            for (const e of entries) {
+              const id = next++;
+              insertMapEntry.run(
+                slug,
+                mapPage,
+                id,
+                parent,
+                depth,
+                e.title,
+                e.description,
+                e.file ? (pageIdByFile.get(e.file) ?? null) : null,
+                e.dir,
+              );
+              walk(e.children, id, depth + 1);
+            }
+          };
+          walk(map.entries, null, 0);
+        }
         for (const n of b.outline) {
           insertNode.run(
             slug,

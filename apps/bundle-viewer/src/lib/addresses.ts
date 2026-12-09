@@ -16,6 +16,14 @@ export function pageAddress(slug: string, route: string, fragment?: string | nul
   return fragment ? `${base}#${encodeURIComponent(fragment)}` : base;
 }
 
+/**
+ * A concept by its id (OKF Structured Concept Profile): leads to its best
+ * place, or with `all` lists every page that carries the id.
+ */
+export function conceptAddress(id: string, all = false): string {
+  return `/concept/${encodeURIComponent(id)}${all ? "?all=1" : ""}`;
+}
+
 export function graphAddress(slug: string): string {
   return `/graph?bundle=${encodeURIComponent(slug)}`;
 }
