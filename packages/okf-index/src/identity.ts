@@ -11,14 +11,16 @@ import { openIndex } from "./read";
  * find the address anew through the index. Nothing is written into a
  * bundle.
  *
- * Each part carries its kind as prefix, so that further kinds can follow:
- * a page that a profile gives an id of its own can be named `id:<id>`,
- * and then keeps its records when it moves within its bundle.
+ * Each part carries its kind as prefix. A concept that the OKF Structured
+ * Concept Profile gives a valid and unique id is named by it,
+ * `id:<key of the id>#<language>` (the language left out when it has none;
+ * a URN of the profile holds no `#`), and keeps its records when it moves
+ * within its bundle. Every other page is `route:<route>`.
  */
 export type PageIdentity = {
   /** The bundle: `dir:<directory>`. */
   bundle: string;
-  /** The page in the bundle: `route:<route>`. */
+  /** The page in the bundle: `id:<key>#<lang>` or `route:<route>`. */
   page: string;
 };
 
@@ -27,6 +29,7 @@ export type PageAddress = { bundle: string; route: string };
 
 const DIR = "dir:";
 const ROUTE = "route:";
+const ID = "id:";
 
 /** The identity of a bundle by its slug; null without an index or such a bundle. */
 export function bundleIdentity(slug: string): string | null {
@@ -36,13 +39,20 @@ export function bundleIdentity(slug: string): string | null {
 }
 
 /**
- * The identity of a page by its address. The bundle must be in the index;
- * the route is taken as it is, so that a page that left its bundle keeps
- * its identity.
+ * The identity of a page by its address. The bundle must be in the index.
+ * A concept with an id is named by it; any other route is taken as it is,
+ * so that a page that left its bundle keeps its identity.
  */
 export function pageIdentity(slug: string, route: string): PageIdentity | null {
   const bundle = bundleIdentity(slug);
-  return bundle ? { bundle, page: `${ROUTE}${route}` } : null;
+  if (!bundle) return null;
+  const row = openIndex()
+    ?.prepare("SELECT scp_key, scp_lang FROM page WHERE bundle = ? AND route = ?")
+    .get(slug, route) as { scp_key: string | null; scp_lang: string | null } | undefined;
+  if (row?.scp_key) {
+    return { bundle, page: `${ID}${row.scp_key}${row.scp_lang ? `#${row.scp_lang}` : ""}` };
+  }
+  return { bundle, page: `${ROUTE}${route}` };
 }
 
 /** The slug of a bundle by its identity; null when it is not in the index. */
@@ -60,7 +70,17 @@ export function bundleSlugOf(identity: string): string | null {
  * a kind this index does not know.
  */
 export function pageAddressOf(identity: PageIdentity): PageAddress | null {
-  if (!identity.page.startsWith(ROUTE)) return null;
   const bundle = bundleSlugOf(identity.bundle);
-  return bundle === null ? null : { bundle, route: identity.page.slice(ROUTE.length) };
+  if (bundle === null) return null;
+  if (identity.page.startsWith(ROUTE)) {
+    return { bundle, route: identity.page.slice(ROUTE.length) };
+  }
+  if (!identity.page.startsWith(ID)) return null;
+  const [key, lang] = identity.page.slice(ID.length).split("#");
+  const row = openIndex()
+    ?.prepare(
+      "SELECT route FROM page WHERE bundle = ? AND scp_key = ? AND scp_lang IS ? ORDER BY route LIMIT 1",
+    )
+    .get(bundle, key, lang ?? null) as { route: string } | undefined;
+  return row ? { bundle, route: row.route } : null;
 }

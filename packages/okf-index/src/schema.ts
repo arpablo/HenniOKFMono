@@ -10,7 +10,7 @@
  * shown (`@okfmono/okf/trust`).
  */
 
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 export const SCHEMA = `
   CREATE TABLE meta (
@@ -95,6 +95,7 @@ export const SCHEMA = `
     scp_revision INTEGER,
     scp_lang TEXT,
     scp_role TEXT,
+    scp_text TEXT,
     PRIMARY KEY (bundle, page_id),
     UNIQUE (bundle, route)
   );
@@ -141,6 +142,17 @@ export const SCHEMA = `
   CREATE INDEX scp_relation_to ON scp_relation (bundle, to_page);
   CREATE INDEX scp_relation_from_key ON scp_relation (from_key);
   CREATE INDEX scp_relation_to_key ON scp_relation (to_key);
+
+  -- The highest revision of each concept id and language a bundle has
+  -- shown, by the directory of the bundle, carried from index to index so
+  -- that a revision that went down is reported (scp-revision-decreased).
+  CREATE TABLE scp_seen (
+    directory TEXT NOT NULL,
+    key TEXT NOT NULL,
+    lang TEXT NOT NULL,
+    revision INTEGER NOT NULL,
+    PRIMARY KEY (directory, key, lang)
+  );
 
   -- The entries of the maps of the profile, as a tree like the outline.
   -- page_id is NULL for a folder without index.md; dir then names it.

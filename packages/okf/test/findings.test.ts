@@ -73,6 +73,7 @@ describe("finding codes", () => {
       "scp-key-unknown",
       "scp-relation-unknown",
       "scp-role-unknown",
+      "scp-translation-outdated",
     ]);
     for (const [k, v] of Object.entries(FINDING_CODES)) {
       if (k.startsWith("scp-")) expect(v.rule, k).toBe("SCP 0.1");

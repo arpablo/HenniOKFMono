@@ -68,6 +68,7 @@ describe("declaring the profile", () => {
       revision: 2,
       lang: "en",
       role: null,
+      text: expect.stringMatching(/^[0-9a-f]{32}$/),
     });
     expect(scp(b)).toEqual([]);
   });
@@ -95,6 +96,19 @@ describe("declaring the profile", () => {
   });
 });
 
+describe("the text of a concept", () => {
+  const textOf = (page: string) =>
+    conceptOf(read({ "index.md": ROOT(), "a.md": page }), "a.md").text;
+  it("leaves out generated, the profile block and the order of the keys", () => {
+    const one = textOf(
+      `---\ntype: Thing\ntitle: A\ngenerated: { by: x, at: "2026-01-01T00:00:00Z" }\nx-okf-scp:\n  id: ${U(1)}\n---\n\nBody.\n`,
+    );
+    expect(textOf("---\ntitle: A\ntype: Thing\n---\n\nBody.\n")).toBe(one);
+    expect(textOf("---\ntitle: B\ntype: Thing\n---\n\nBody.\n")).not.toBe(one);
+    expect(textOf("---\ntitle: A\ntype: Thing\n---\n\nOther.\n")).not.toBe(one);
+  });
+});
+
 describe("the keys of a concept", () => {
   it("keeps a concept without id, revision or language; it takes the bundle's language", () => {
     const b = read({ "index.md": ROOT(), "a.md": "---\ntype: Thing\n---\n" });
@@ -104,6 +118,7 @@ describe("the keys of a concept", () => {
       revision: null,
       lang: "en",
       role: null,
+      text: expect.stringMatching(/^[0-9a-f]{32}$/),
     });
     expect(scp(b)).toEqual([]);
   });

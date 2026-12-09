@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T17:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T19:00:00Z" }
 ---
 
 # Running tests
@@ -32,7 +32,7 @@ resolves from the bundle root") refers to
 | `packages/okf/test/okf-examples.test.ts` | the fixtures; the upstream example bundles when `OKF_TEST_BUNDLES` names their directory |
 | `packages/okf/test/findings.test.ts` | codes, severities, conformance |
 | `packages/okf-index/test/graph.test.ts` | colour slots, the request of a graph, the graph of a bundle with its options, the local graph in one and two steps, unknown bundle and page, no index |
-| `packages/okf-index/test/profile.test.ts` | the Structured Concept Profile in the index: two bundles, the fields of bundle and page, the places of an id by its key, the best place, the relations of a page across bundles, the entries of a map |
+| `packages/okf-index/test/profile.test.ts` | the Structured Concept Profile in the index. Two bundles with the fields of bundle and page, the places of an id by its key, the best place, the relations of a page across bundles and the entries of a map. Copies that differ, translations behind, the copies and translations of a page, the identity by id, a revision that went down from index to index, and the copies of the espresso machine in `examples/` without a finding |
 | `packages/okf-index/test/tags.test.ts` | the normal form of a tag, the steps of the cloud, the cloud of a bundle and across bundles, a set of bundles, the pages of a tag with address and markers, no index |
 | `packages/okf-index/test/okf-trust.test.ts` | tiers, staleness, replacements, the worked example of the standard with a fixed clock |
 | `packages/okf-index/test/search.test.ts` | query, weights, diacritics, facets, staleness at query time, "Current only", paging, suggestions, no index |
@@ -59,7 +59,7 @@ resolves from the bundle root") refers to
 | `packages/okf-react/test/labels.test.ts` | the labels in both languages: keys, placeholders, every finding code |
 | `apps/bundle-viewer/test/app.test.ts` | the [OKF Viewer](../apps/bundle-viewer.md): configuration, the library file, folders and their tree, addresses, the type of an image, reading several sources, a new index only when a source changed, a missing library file, the copy in the data directory with its seed, the path of `OKF_BUNDLE` as a bundle that the start page opens, a directory of bundles or a zip file, a new seed when the path changes, folders written as an outline, the sources and the folders the admin changes, a cover image uploaded and deleted, the library file of `examples/` |
 | `apps/bundle-viewer/test/concept.test.ts` | where `/concept/<id>` leads: the highest revision, the language of the reader, the bundle asked for, the list when several tie or when asked |
-| `apps/bundle-viewer/test/places.test.ts` | comments and ratings stay with their bundle when two bundles of the same name exchange their slugs; records on the address and an earlier table of ratings get their lasting identity, a bundle gone stays; no bundle changes |
+| `apps/bundle-viewer/test/places.test.ts` | comments and ratings stay with their bundle when two bundles of the same name exchange their slugs; records on the address and an earlier table of ratings get their lasting identity, a bundle gone stays; no bundle changes. A comment on a concept with an id hangs on the id, follows its page when it moves, shows as a number on a copy in another bundle, and a comment on its route is adopted to the id |
 | `tests/pipeline.test.tsx` | the way of [Using the packages](../guide/using-the-packages.md) |
 | `tests/examples.test.ts` | the bundles of `examples/`: exactly the eight, each read without an error, conformant, OKF 0.3, and no key `x-` left in any front matter but `x-okf-scp` in the two copies with the Structured Concept Profile; those are their bundles with the profile and nothing else, give every concept a URN `urn:uuid:` at revision 1, share a concept id exactly where their texts are the same, and else relate the page of the Fina S2 to that of the Fina S1 with `variant-of` |
 | `tests/sources.test.ts` | from a list of sources to a searched index |

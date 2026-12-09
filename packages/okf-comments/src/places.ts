@@ -13,8 +13,9 @@ import type Database from "better-sqlite3";
  * (`slug:<slug>`); `adoptPlaces()` turns such records into lasting ones
  * where the index knows their bundle.
  *
- * The page is `route:<route>` today. The resolver decides it; a later kind,
- * such as the id a profile gives a page, needs no change of the storage.
+ * The page is `route:<route>`, or `id:<id>` for a concept with an id of
+ * the OKF Structured Concept Profile. The resolver decides it; a record
+ * whose page gets another kind of identity is adopted anew.
  */
 
 export type PlaceIdentity = { bundle: string; page: string };
@@ -108,9 +109,10 @@ export function addPlaceColumns(d: Database.Database, table: string): void {
 }
 
 /**
- * The records of a table whose identity is still their address, each with
- * the lasting identity the resolver gives it now; those it does not know
- * are left out.
+ * The records of a table whose identity is not the one the resolver gives
+ * their page now: those still on their address, and those on a route of a
+ * page that has an id by now. Each comes with its identity now; those the
+ * resolver does not know are left out.
  */
 export function adoptable(
   d: Database.Database,
@@ -121,13 +123,31 @@ export function adoptable(
   if (!r) return [];
   const rows = d
     .prepare(
-      `SELECT ${key} AS key, bundle, route FROM ${table} WHERE bundle_ref LIKE '${SLUG}%'`,
+      `SELECT ${key} AS key, bundle, route, bundle_ref, page_ref FROM ${table}
+       WHERE bundle_ref LIKE '${SLUG}%' OR page_ref LIKE '${ROUTE}%'`,
     )
-    .all() as { key: unknown; bundle: string; route: string }[];
+    .all() as {
+    key: unknown;
+    bundle: string;
+    route: string;
+    bundle_ref: string;
+    page_ref: string;
+  }[];
   const found: { key: unknown; identity: PlaceIdentity }[] = [];
   for (const row of rows) {
-    const identity = r.identify(row.bundle, row.route);
-    if (identity && !isAddressIdentity(identity)) found.push({ key: row.key, identity });
+    const stored = { bundle: row.bundle_ref, page: row.page_ref };
+    const address = isAddressIdentity(stored)
+      ? { bundle: row.bundle, route: row.route }
+      : r.locate(stored);
+    if (!address) continue;
+    const identity = r.identify(address.bundle, address.route);
+    if (
+      identity &&
+      !isAddressIdentity(identity) &&
+      (identity.bundle !== stored.bundle || identity.page !== stored.page)
+    ) {
+      found.push({ key: row.key, identity });
+    }
   }
   return found;
 }

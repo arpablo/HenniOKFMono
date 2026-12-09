@@ -3,7 +3,7 @@ type: Reference
 title: Finding codes
 description: Every finding code of the reading core with its severity, the rule of OKF it concerns, whether it decides conformance, and its English label.
 tags: [okf, findings, conformance]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T17:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T19:00:00Z" }
 ---
 
 # What a finding is
@@ -26,6 +26,9 @@ application could read, not the format.
 Structured Concept Profile, draft 0.1 (`@okfmono/okf/scp`, the bundle
 `manuals/okf-structured-concept-profile`); it is reported only in a
 bundle whose root declares the profile and never decides conformance.
+`scp-revision-diverged`, `scp-revision-decreased` and
+`scp-translation-outdated` need more than one bundle or an earlier
+reading. `buildIndex()` of `@okfmono/okf-index` reports them.
 
 "application" in the column "Rule" means the code belongs to the
 application, not to OKF: `source-fetch` and `source-empty` come from
@@ -91,6 +94,9 @@ reports the errors of `parseSourceList()`.
 | `scp-relation-target` | warning | SCP 0.1 |  | Relation without target |
 | `scp-relation-cycle` | warning | SCP 0.1 |  | Relations in a cycle |
 | `scp-relation-superseded` | warning | SCP 0.1 |  | Replacement named twice |
+| `scp-revision-diverged` | warning | SCP 0.1 |  | Copies differ |
+| `scp-revision-decreased` | warning | SCP 0.1 |  | Revision went down |
+| `scp-translation-outdated` | info | SCP 0.1 |  | Translation outdated |
 | `bundle-size` | error | application |  | Bundle too large |
 | `bundle-duplicate` | warning | application |  | Bundle twice |
 | `sources-file` | error | application |  | List of sources faulty |

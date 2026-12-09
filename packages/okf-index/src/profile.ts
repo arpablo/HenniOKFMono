@@ -209,3 +209,55 @@ export function pageRelations(slug: string, pageId: string): PageRelation[] {
       ),
   );
 }
+
+/** The other places of the concept of a page. */
+export type ConceptCopies = {
+  /** The same id in the same language on other pages, mostly in other bundles. */
+  copies: ConceptPlace[];
+  /** The same id in other languages: per language its best place, by language. */
+  translations: ConceptPlace[];
+  /** A place of a higher revision, in the language of the page if there is one; else null. */
+  newer: ConceptPlace | null;
+};
+
+/**
+ * The copies and translations of the concept of a page, in every bundle of
+ * the index (decision 62). Empty for a page without a concept id.
+ */
+export function conceptCopies(slug: string, pageId: string): ConceptCopies {
+  const none: ConceptCopies = { copies: [], translations: [], newer: null };
+  const db = openIndex();
+  if (!db) return none;
+  const page = db
+    .prepare(
+      "SELECT scp_key, scp_lang, scp_revision FROM page WHERE bundle = ? AND page_id = ?",
+    )
+    .get(slug, pageId) as
+    | { scp_key: string | null; scp_lang: string | null; scp_revision: number | null }
+    | undefined;
+  if (!page?.scp_key) return none;
+  const others = placesOf(page.scp_key).filter(
+    (p) => !(p.bundle === slug && p.pageId === pageId),
+  );
+  const copies = others.filter((p) => p.lang === page.scp_lang);
+  const langs = [...new Set(others.filter((p) => p.lang !== page.scp_lang).map((p) => p.lang))];
+  const translations = langs
+    .map((lang) =>
+      bestPlace(
+        others.filter((p) => p.lang === lang),
+        { bundle: slug, lang },
+      ),
+    )
+    .filter((p): p is ConceptPlace => p !== null)
+    .sort((a, b) => (a.lang ?? "").localeCompare(b.lang ?? ""));
+  // The newest revision, in the language of the page where it has one.
+  const higher = others.filter((p) => p.revision > (page.scp_revision ?? 1));
+  const sameLang = higher.filter((p) => p.lang === page.scp_lang);
+  const pool = sameLang.length > 0 ? sameLang : higher;
+  const top = Math.max(0, ...pool.map((p) => p.revision));
+  const newer = bestPlace(
+    pool.filter((p) => p.revision === top),
+    { bundle: slug, lang: page.scp_lang },
+  );
+  return { copies, translations, newer };
+}

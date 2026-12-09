@@ -1,20 +1,28 @@
 import Link from "next/link";
-import type { PageRelation, RelationTarget } from "@okfmono/okf-index/profile";
+import type { ConceptCopies, ConceptPlace, PageRelation } from "@okfmono/okf-index/profile";
 import type { PageScp } from "@okfmono/okf-index/read";
+import { fill } from "./fill";
 import { format } from "./i18n";
 import type { OkfLabels } from "./labels-en";
+
+/** The open comments on another copy of the concept: its bundle, its route, how many. */
+export type CopyCommentCount = { bundle: string; route: string; count: number };
 
 /**
  * The panel "Concept" of a page under the OKF Structured Concept Profile:
  * the concept id with a link to all its places, the revision, the language,
- * the role, and the relations grouped by their name as seen from the page.
- * `relations` come from `pageRelations()` of `@okfmono/okf-index/profile`;
- * `href` gives the address of a page at the other end, `bundleTitle` the
- * title of a bundle that is not the page's own.
+ * the role, the relations grouped by their name as seen from the page, the
+ * copies in other bundles with the number of their comments ("Also in"),
+ * and the translations by language. `relations` come from `pageRelations()`
+ * and `copies` from `conceptCopies()` of `@okfmono/okf-index/profile`;
+ * `href` gives the address of a page, `bundleTitle` the title of a bundle
+ * that is not the page's own.
  */
 export function ConceptPanel({
   scp,
   relations,
+  copies = { copies: [], translations: [], newer: null },
+  comments = [],
   bundle,
   conceptHref,
   href,
@@ -23,10 +31,13 @@ export function ConceptPanel({
 }: {
   scp: PageScp;
   relations: PageRelation[];
+  copies?: ConceptCopies;
+  /** The open comments on other copies the reader may see, from `commentsOnCopies()`. */
+  comments?: CopyCommentCount[];
   /** The slug of the page's bundle. */
   bundle: string;
   conceptHref: (id: string) => string;
-  href: (target: Extract<RelationTarget, { kind: "page" }>) => string;
+  href: (target: Pick<ConceptPlace, "bundle" | "route">) => string;
   bundleTitle: (slug: string) => string | null;
   t: OkfLabels;
 }) {
@@ -108,7 +119,94 @@ export function ConceptPanel({
             </dd>
           </div>
         ))}
+        {copies.copies.length > 0 && (
+          <div data-concept="copies">
+            <dt>{c.alsoIn}</dt>
+            <dd>
+              <ul>
+                {copies.copies.map((p) => {
+                  const n = comments
+                    .filter((x) => x.bundle === p.bundle)
+                    .reduce((sum, x) => sum + x.count, 0);
+                  return (
+                    <li key={`${p.bundle}/${p.pageId}`}>
+                      <Link href={href(p)}>
+                        {p.bundle === bundle
+                          ? p.title
+                          : (bundleTitle(p.bundle) ?? p.bundleTitle)}
+                      </Link>
+                      {p.revision !== scp.revision && (
+                        <span className="okf-concept__bundle">
+                          {" "}
+                          · {format(c.revisionN, { n: p.revision })}
+                        </span>
+                      )}
+                      {n > 0 && (
+                        <span className="okf-concept__bundle">
+                          {" "}
+                          · {n === 1 ? c.commentsOne : format(c.commentsMany, { n })}
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </dd>
+          </div>
+        )}
+        {copies.translations.length > 0 && (
+          <div data-concept="translations">
+            <dt>{c.translations}</dt>
+            <dd>
+              <ul className="okf-concept__langs">
+                {copies.translations.map((p) => (
+                  <li key={`${p.bundle}/${p.pageId}`}>
+                    <Link href={href(p)} hrefLang={p.lang ?? undefined} title={p.title}>
+                      <code>{p.lang ?? c.none}</code>
+                    </Link>
+                    {p.bundle !== bundle && (
+                      <span className="okf-concept__bundle">
+                        {" "}
+                        {format(c.inBundle, { bundle: bundleTitle(p.bundle) ?? p.bundleTitle })}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        )}
       </dl>
     </section>
+  );
+}
+
+/**
+ * The notice above the body of a page whose concept has a higher revision
+ * elsewhere: an older copy, or a translation behind the newest revision
+ * (`scp-translation-outdated`). `newer` comes from `conceptCopies()`.
+ */
+export function NewerRevisionNotice({
+  scp,
+  newer,
+  href,
+  t,
+}: {
+  scp: PageScp;
+  newer: ConceptPlace | null;
+  href: (place: Pick<ConceptPlace, "bundle" | "route">) => string;
+  t: OkfLabels;
+}) {
+  if (!newer || newer.revision <= scp.revision) return null;
+  const place = (
+    <Link href={href(newer)}>
+      {newer.title}
+      {newer.lang && newer.lang !== scp.lang ? ` (${newer.lang})` : ""}
+    </Link>
+  );
+  return (
+    <div className="okf-notice okf-notice--newer" role="note">
+      <p>{fill(t.concept.newer, { revision: scp.revision, newer: newer.revision, place })}</p>
+    </div>
   );
 }

@@ -3,7 +3,7 @@ type: Concept
 title: Accounts, comments and MCP
 description: The three roles of an application - users comment, admins manage accounts, agents read over MCP with an API key and comment there - and how the packages okf-accounts, okf-comments, okf-mcp, okf-next and the components share the work.
 tags: [concept, accounts, roles, comments, mcp, agents, security]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T22:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-09T19:00:00Z" }
 ---
 
 # The roles
@@ -54,6 +54,11 @@ page that the index gives (the source and name of its bundle, and its
 route), not on the slug, which can change when two bundles of the same
 name exchange their places; a comment on a place whose text changed is
 found again by its excerpt.
+
+A concept with an id of the OKF Structured Concept Profile is named by
+its id and language instead of its route. Its comments follow it when it
+moves within its bundle. They stay with the bundle they were written in,
+and a copy of the concept in another bundle shows how many there are.
 
 # An agent at work
 

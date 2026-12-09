@@ -179,6 +179,13 @@ export const okfDe: OkfLabels = {
     },
     inBundle: "in {bundle}",
     notInLibrary: "nicht in der Bibliothek",
+    alsoIn: "Auch in",
+    translations: "Übersetzungen",
+    revisionN: "Revision {n}",
+    commentsOne: "1 Kommentar",
+    commentsMany: "{n} Kommentare",
+    newer:
+      "Diese Seite folgt Revision {revision} ihres Konzepts. Revision {newer} steht in {place}.",
   },
   contract: {
     title: "Vertrag der Berechnung",
@@ -266,6 +273,9 @@ export const okfDe: OkfLabels = {
       "scp-relation-target": "Relation ohne Ziel",
       "scp-relation-cycle": "Relationen im Kreis",
       "scp-relation-superseded": "Ersatz doppelt benannt",
+      "scp-revision-diverged": "Kopien weichen ab",
+      "scp-revision-decreased": "Revision gesunken",
+      "scp-translation-outdated": "Übersetzung veraltet",
       "bundle-size": "Bundle zu groß",
       "bundle-duplicate": "Bundle doppelt",
       "sources-file": "Liste der Quellen fehlerhaft",

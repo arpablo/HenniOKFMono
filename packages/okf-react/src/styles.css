@@ -719,6 +719,14 @@
   .okf-concept__fields ul {
     list-style: none;
   }
+  .okf-concept__langs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+  }
+  .okf-notice--newer {
+    border-left-color: var(--color-okf-accent);
+  }
   .okf-concept__bundle,
   .okf-concept__unresolved {
     color: var(--color-okf-muted);

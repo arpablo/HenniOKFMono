@@ -412,9 +412,49 @@ export async function changeComment(
   return (await getComment(id))!;
 }
 
+/** The open comments on another copy of a concept: where it is now and how many. */
+export type CopyComments = { bundle: string; route: string; count: number };
+
+/**
+ * The open comments an account may see on the other copies of the concept
+ * of a page: the same id and language in other bundles (OKF Structured
+ * Concept Profile, decision 62). A comment stays with the bundle it was
+ * written in; a copy only says how many there are. Empty for a page that
+ * has no id, and for an account that may not comment.
+ */
+export async function commentsOnCopies(
+  actor: SignedIn | null,
+  bundle: string,
+  route: string,
+): Promise<CopyComments[]> {
+  if (!mayComment(actor)) return [];
+  const own = identityOf(bundle, route);
+  if (!own.page.startsWith("id:")) return [];
+  const d = await db();
+  const where = ["page_ref = ?", "bundle_ref <> ?", "state = 'open'"];
+  const values: string[] = [own.page, own.bundle];
+  if (!seesAll(actor)) {
+    where.push("account = ?");
+    values.push(actor!.id);
+  }
+  const rows = d
+    .prepare(
+      `SELECT bundle_ref, MIN(bundle) AS bundle, MIN(route) AS route, COUNT(*) AS count
+       FROM page_comment WHERE ${where.join(" AND ")} GROUP BY bundle_ref`,
+    )
+    .all(...values) as { bundle_ref: string; bundle: string; route: string; count: number }[];
+  return rows
+    .map((r) => ({
+      ...addressOf({ bundle: r.bundle_ref, page: own.page }, r),
+      count: r.count,
+    }))
+    .filter((r) => r.bundle !== bundle);
+}
+
 /**
  * Gives the comments that still hang on the address they were written at
- * their lasting identity, where the resolver knows their bundle now; the
+ * their lasting identity, where the resolver knows their bundle now, and
+ * those on the route of a page that has an id by now; the
  * number of comments it changed. An application calls it after it built its
  * index.
  */

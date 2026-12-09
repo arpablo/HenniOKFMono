@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { decodeSegments } from "@okfmono/okf/addresses";
+import { commentsOnCopies } from "@okfmono/okf-comments/comments";
 import { pageByRoute } from "@okfmono/okf-index/read";
+import { currentVisitor } from "@okfmono/okf-next/session";
 import { Comments } from "../../../../../components/comments";
 import { NotConfiguredNotice } from "../../../../../components/notices";
 import { ReadingPage } from "../../../../../components/reading-page";
@@ -37,12 +39,17 @@ export default async function Page({ params }: Props) {
   const comments = page && (
     <Comments bundle={bundle.slug} route={page.route} locale={locale} t={t} />
   );
+  // A comment stays with its bundle; the copies elsewhere only say how many they hold.
+  const copyComments = page?.scp?.id
+    ? await commentsOnCopies(await currentVisitor(), bundle.slug, page.route).catch(() => [])
+    : [];
   return (
     <ReadingPage
       bundle={bundle}
       page={page}
       folders={folders}
       comments={comments}
+      copyComments={copyComments}
       locale={locale}
       t={t}
     />

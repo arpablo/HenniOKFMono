@@ -186,7 +186,7 @@ async function refresh(memory: Memory): Promise<LibraryState> {
     // A new file, moved into place: a reader never sees half an index.
     const next = `${index}.${process.pid}.new`;
     fs.rmSync(next, { force: true });
-    findings = buildIndex(loaded.bundles, next, loaded.findings).findings;
+    findings = buildIndex(loaded.bundles, next, loaded.findings, null, index).findings;
     closeIndex();
     fs.renameSync(next, index);
     cleanUpStorage(storage, statesOf(loaded.results));

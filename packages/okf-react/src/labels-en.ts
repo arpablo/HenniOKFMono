@@ -181,6 +181,13 @@ export const okfEn = {
     },
     inBundle: "in {bundle}",
     notInLibrary: "not in the library",
+    alsoIn: "Also in",
+    translations: "Translations",
+    revisionN: "revision {n}",
+    commentsOne: "1 comment",
+    commentsMany: "{n} comments",
+    newer:
+      "This page follows revision {revision} of its concept. Revision {newer} is in {place}.",
   },
   contract: {
     title: "Contract of the computation",
@@ -268,6 +275,9 @@ export const okfEn = {
       "scp-relation-target": "Relation without target",
       "scp-relation-cycle": "Relations in a cycle",
       "scp-relation-superseded": "Replacement named twice",
+      "scp-revision-diverged": "Copies differ",
+      "scp-revision-decreased": "Revision went down",
+      "scp-translation-outdated": "Translation outdated",
       "bundle-size": "Bundle too large",
       "bundle-duplicate": "Bundle twice",
       "sources-file": "List of sources faulty",

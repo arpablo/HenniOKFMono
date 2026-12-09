@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf"
 description: The reading core of OKF v0.3 in pure Node; what every module of packages/okf/src does, its main exports, and the guarantees it keeps.
 tags: [package, okf, reading, resolver, metadata, trust, findings]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T17:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T19:00:00Z" }
 ---
 
 # What it is for
@@ -27,7 +27,7 @@ except `bundle.ts` and `image-size.ts` is pure and runs in a browser too.
 | `markdown` | parsing a body with GFM; the facts the index needs (links, images, footnotes, headings, fenced blocks); the visible text | `parseBody()`, `bodyFacts()`, `visibleText()`, `bodyWithoutTitle()` |
 | `outline` | the outline of a bundle from its directory tree and the order of the links in each `index.md` | `buildOutline()`, `OutlineNode` |
 | `bundle` | reading a whole bundle, with its profile (`ReadBundle.profile`); finding bundles in a directory; addresses of pages | `readBundle()`, `findBundles()`, `subBundles()`, `listFiles()`, `realFile()`, `pageIdOf()`, `routeOf()`, `fingerprintOf()`, `ReadBundle`, `BundlePage`, `BUNDLE_LIMITS` |
-| `scp` | the OKF Structured Concept Profile, draft 0.1, for a bundle whose root declares it in `x-okf-scp`: concept ids as URNs (RFC 8141), revisions, languages (BCP 47), the role `map` with the structure of a map from the first list of its body, relations with their inverses and `superseded_by`; duplicate ids, relation targets and cycles become findings `scp-...` | `readProfile()`, `isUrn()`, `urnKey()`, `canonicalLang()`, `ScpProfile`, `ScpConcept`, `ScpMap`, `ScpRelation`, `RELATION_TYPES`, `SCP_VERSIONS` |
+| `scp` | the OKF Structured Concept Profile, draft 0.1, for a bundle whose root declares it in `x-okf-scp`: concept ids as URNs (RFC 8141), revisions, languages (BCP 47), the role `map` with the structure of a map from the first list of its body, relations with their inverses and `superseded_by`; duplicate ids, relation targets and cycles become findings `scp-...`. Each concept carries the fingerprint of its text without `generated` and `x-okf-scp` (`conceptText()`), for the comparison of copies in the index | `readProfile()`, `conceptText()`, `isUrn()`, `urnKey()`, `canonicalLang()`, `ScpProfile`, `ScpConcept`, `ScpMap`, `ScpRelation`, `RELATION_TYPES`, `SCP_VERSIONS` |
 | `yaml-text` | the front matter as text: setting keys and appending a `verified` event without touching another line | `topLevelSegments()`, `setKeys()`, `appendVerified()` |
 | `findings` | the finding codes with severity and rule; conformance | `FINDING_CODES`, `severityOf()`, `conformance()`, `countBySeverity()`, `compareFindings()`, `Finding` |
 | `addresses` | the default addresses of a reading application | `readHref()`, `mediaHref()`, `bundleHref()`, `decodeSegments()` |

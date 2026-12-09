@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-comments"
 description: The comments and the star ratings of signed-in accounts on a page of a bundle, on the lasting identity of the page, in the database of the accounts; comments on a place of the page with replies and the states open and archived, ratings from one to five stars with an average open to everyone.
 tags: [package, comments, ratings, accounts, sqlite]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T22:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-09T19:00:00Z" }
 ---
 
 # What it is for
@@ -38,7 +38,9 @@ the inputs.
 # Module `places`
 
 Comments and ratings hang on the lasting identity of a page, not on its
-address: a bundle as `dir:<source id>/<name>`, a page as `route:<route>`.
+address: a bundle as `dir:<source id>/<name>`, a page as `route:<route>`,
+a concept with an id of the OKF Structured Concept Profile as
+`id:<key>#<language>`.
 The address can change, the identity does not: when two bundles of the
 same name exchange their places in the list of sources, their slugs
 change, and each record stays with its bundle. The package does not know
@@ -60,9 +62,9 @@ lasting one (`adoptPlaces()`, also `adoptCommentPlaces()` of `comments`
 and `adoptRatingPlaces()` of `ratings`), where the index knows the slug
 they were written at; the others stay as they are and are still found by
 their address. The application calls it after each build of its index;
-without accounts it does nothing. A later kind of page identity, such as
-an id a profile gives a page (`id:<id>`), is a matter of the resolver
-alone.
+without accounts it does nothing. A record on the route of a page that
+has an id by now is adopted to the id in the same way. The kind of page
+identity is a matter of the resolver alone.
 
 # Module `comments`
 
@@ -75,6 +77,7 @@ The storage; it exports `model` again.
 | `pageOfComments()` | one page of them, `limit` and `offset`, with the number that match (`CommentPage`): the database filters, counts and pages, and reads the replies of that page only |
 | `commentChoices()` | the bundles and the authors, each with the name of his latest change, of every comment an account may see (`CommentChoices`) |
 | `getComment()` | one comment by its number, whoever may see it |
+| `commentsOnCopies()` | the open comments an account may see on the other copies of the concept of a page, the same id and language in other bundles, with their address now and their number (`CopyComments`). A comment stays with its bundle, and a copy only says how many there are |
 | `createComment()` | writes a comment; a function of the application gives the title of the page from the index, null when there is none |
 | `changeComment()` | a reply, or archiving and reopening |
 

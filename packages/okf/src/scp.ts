@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import type { List, ListItem, Nodes, Paragraph } from "mdast";
 import { toString } from "mdast-util-to-string";
 import type { FindingCode, LocalFinding } from "./findings";
@@ -60,6 +61,12 @@ export type ScpConcept = {
   /** The effective language, canonical: the page's own, else the bundle's, else null. */
   lang: string | null;
   role: "map" | null;
+  /**
+   * The fingerprint of the text of the concept: its front matter but for
+   * `generated` and `x-okf-scp`, and its body. Two copies of the same
+   * revision must have the same (decision 62).
+   */
+  text: string;
 };
 
 export type ScpMapEntry = {
@@ -130,6 +137,35 @@ export function canonicalLang(value: unknown): string | null {
   } catch {
     return null;
   }
+}
+
+/** A value as JSON with the keys of every mapping sorted, so that their order does not count. */
+function stableJson(v: unknown): string {
+  if (Array.isArray(v)) return `[${v.map(stableJson).join(",")}]`;
+  if (v instanceof Date) return JSON.stringify(v.toISOString());
+  if (isMapping(v))
+    return `{${Object.keys(v)
+      .sort()
+      .map((k) => `${JSON.stringify(k)}:${stableJson(v[k])}`)
+      .join(",")}}`;
+  return JSON.stringify(v) ?? "null";
+}
+
+/**
+ * The fingerprint of the text of a concept: its front matter without
+ * `generated` and `x-okf-scp`, its keys in any order, and its body with its
+ * line ends normalized.
+ */
+export function conceptText(frontMatter: Record<string, unknown> | null, body: string): string {
+  const rest = Object.fromEntries(
+    Object.entries(frontMatter ?? {}).filter(([k]) => k !== "generated" && k !== SCP_KEY),
+  );
+  return createHash("sha256")
+    .update(stableJson(rest))
+    .update("\n---\n")
+    .update(body.replace(/\r\n?/g, "\n").trim())
+    .digest("hex")
+    .slice(0, 32);
 }
 
 function isMapping(v: unknown): v is Record<string, unknown> {
@@ -205,6 +241,7 @@ export function readProfile(
           revision: null,
           lang: bundleLang,
           role: null,
+          text: conceptText(page.frontMatter, page.body),
         });
       }
       continue;
@@ -222,6 +259,7 @@ export function readProfile(
           revision: null,
           lang: bundleLang,
           role: null,
+          text: conceptText(page.frontMatter, page.body),
         });
       }
       continue;
@@ -296,7 +334,14 @@ export function readProfile(
           `${SCP_KEY}.role ${JSON.stringify(block.role)} is not defined by the profile.`,
         );
     }
-    concepts.push({ file: page.file, id, revision, lang, role });
+    concepts.push({
+      file: page.file,
+      id,
+      revision,
+      lang,
+      role,
+      text: conceptText(page.frontMatter, page.body),
+    });
   }
 
   // The same id twice in one language: neither keeps it.

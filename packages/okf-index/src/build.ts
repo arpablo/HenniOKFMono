@@ -11,6 +11,7 @@ import {
 import { type ReadBundle, pageIdOf, readBundle } from "@okfmono/okf/bundle";
 import { type ScpMapEntry, type ScpRef, urnKey } from "@okfmono/okf/scp";
 import { slugify } from "@okfmono/okf/slug";
+import { type ScpEntry, checkAcrossBundles, nextSeen, readSeen } from "./profile-check";
 import { SCHEMA, SCHEMA_VERSION, SEARCH_SEPARATOR } from "./schema";
 
 /**
@@ -98,13 +99,16 @@ const json = (v: unknown) => (v === null || v === undefined ? null : JSON.string
 
 /**
  * Builds the index from the bundles at the given locations. `early` are
- * findings that arose before, while fetching the sources.
+ * findings that arose before, while fetching the sources. `previous` is the
+ * index in use, if any: what it remembers of the revisions of the
+ * Structured Concept Profile is carried over.
  */
 export function buildIndex(
   locations: BundleLocation[],
   target: string,
   early: Finding[] = [],
   commit: string | null = null,
+  previous: string | null = null,
 ): { counts: Counts; findings: Finding[] } {
   const findings: Finding[] = [...early];
   const read: Array<{ loc: BundleLocation; bundle: ReadBundle }> = [];
@@ -112,6 +116,29 @@ export function buildIndex(
   for (const loc of locations) {
     read.push({ loc, bundle: readBundle(loc.root, loc.directory) });
   }
+  // The rules of the profile across bundles, before the counts of each bundle.
+  const entries: ScpEntry[] = read.flatMap(({ loc, bundle: b }) =>
+    (b.profile?.concepts ?? []).flatMap((c) =>
+      c.id
+        ? [
+            {
+              bundle: slugs.get(loc.directory)!,
+              directory: loc.directory,
+              bundleTitle: b.title,
+              file: c.file,
+              key: urnKey(c.id),
+              id: c.id,
+              lang: c.lang,
+              revision: c.revision ?? 1,
+              text: c.text,
+            },
+          ]
+        : [],
+    ),
+  );
+  const seenBefore = readSeen(previous);
+  findings.push(...checkAcrossBundles(entries, seenBefore));
+  const seen = nextSeen(entries, seenBefore);
 
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.rmSync(target, { force: true });
@@ -134,9 +161,9 @@ export function buildIndex(
          generated, verified, status_raw, status_effective, superseded_raw, superseded_page,
          superseded, stale_after_raw, stale_after, sources, usage_window, contract, citations,
          extension_keys, has_extensions, front_matter, fingerprint, size, body_line, scp_id,
-         scp_key, scp_revision, scp_lang, scp_role)
+         scp_key, scp_revision, scp_lang, scp_role, scp_text)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
-         ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     );
     const insertEdge = db.prepare(
       "INSERT INTO edge (bundle, from_page, to_page, kind) VALUES (?, ?, ?, ?)",
@@ -265,6 +292,7 @@ export function buildIndex(
             c ? (c.revision ?? 1) : null,
             c?.lang ?? null,
             c?.role ?? null,
+            c?.text ?? null,
           );
         }
         for (const e of b.edges) insertEdge.run(slug, e.from, e.to, e.kind);
@@ -353,6 +381,13 @@ export function buildIndex(
         counts.concepts += concepts;
         counts.media += b.media.length;
       });
+      const insertSeen = db.prepare(
+        "INSERT INTO scp_seen (directory, key, lang, revision) VALUES (?, ?, ?, ?)",
+      );
+      for (const [k, revision] of seen) {
+        const [directory, key, lang] = k.split("\u0001");
+        insertSeen.run(directory, key, lang, revision);
+      }
       for (const f of findings) {
         insertFinding.run(f.bundle, f.scope, f.file, f.line, f.code, f.severity, f.text);
       }

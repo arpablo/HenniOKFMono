@@ -432,6 +432,16 @@ Update after every step.
   `introducing-henniokf` follows them and says what of the profile the
   viewer shows already.
 
+## 2026-12-09: the profile across bundles
+
+- Step 3 of decision 63: copies that differ, outdated translations and a
+  revision that went down are findings across bundles. The panel
+  "Concept" shows the copies ("Also in") with their comments and the
+  translations, a page behind the newest revision has a notice, and
+  comments and ratings on a concept hang on its id and language. Schema
+  version 3. Determination FN, unconfirmed. Open: step 4 (maps as
+  navigation) and step 5 (MCP and the documentation).
+
 ## Open
 
 - The bundle viewer is tested with small bundles

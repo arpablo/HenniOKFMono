@@ -1,7 +1,14 @@
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { buildIndex } from "@okfmono/okf-index/build";
-import { bestPlace, conceptPlaces, pageRelations } from "@okfmono/okf-index/profile";
+import {
+  bestPlace,
+  conceptCopies,
+  conceptPlaces,
+  pageRelations,
+} from "@okfmono/okf-index/profile";
+import { pageAddressOf, pageIdentity } from "@okfmono/okf-index/identity";
 import { getBundle, openIndex, pageByFile } from "@okfmono/okf-index/read";
 import { cleanUp, makeBundle, setIndex, tempDir } from "../../../test-support/helpers";
 
@@ -120,5 +127,124 @@ describe("a library with two profiled bundles", () => {
       { id: 0, parent: null, depth: 0, title: "A", description: "the first" },
       { id: 1, parent: 0, depth: 1, title: "B", description: null },
     ]);
+  });
+});
+
+describe("the copies of the espresso machine in examples/", () => {
+  it("read the same where they share an id, with no finding across bundles", () => {
+    const examples = fileURLToPath(new URL("../../../examples", import.meta.url));
+    const dir = tempDir("profile-examples");
+    const locations = ["fina-s1-scp", "fina-s2-scp"].map((name, rank) => ({
+      name,
+      directory: name,
+      root: path.join(examples, name),
+      source: "",
+      location: name,
+      commit: null,
+      rank,
+    }));
+    const { findings } = buildIndex(locations, path.join(dir, "index.sqlite"));
+    expect(findings.filter((f) => f.code.startsWith("scp-"))).toEqual([]);
+    cleanUp();
+  });
+});
+
+describe("copies and translations across bundles", () => {
+  const page = (title: string, block: string, body = "Text.\n") => concept(title, block, body);
+  const build = (
+    bundles: Record<string, Record<string, string>>,
+    dir: string,
+    previous?: string,
+  ) => {
+    const roots = Object.fromEntries(
+      Object.entries(bundles).map(([name, files]) => [name, makeBundle(files, name)]),
+    );
+    const restore = setIndex(dir, roots);
+    const locations = Object.keys(bundles).map((name, rank) => ({
+      name,
+      directory: name,
+      root: roots[name],
+      source: "",
+      location: name,
+      commit: null,
+      rank,
+    }));
+    const target = path.join(dir, "index.sqlite");
+    const { findings } = buildIndex(locations, target, [], null, previous ?? null);
+    return {
+      restore,
+      target,
+      scp: findings
+        .filter((f) => f.code.startsWith("scp-"))
+        .map((f) => `${f.code} ${f.bundle}/${f.file}`)
+        .sort(),
+    };
+  };
+  afterAll(() => cleanUp());
+
+  it("reports copies that differ, translations behind, and finds them for a page", () => {
+    const dir = tempDir("profile-copies");
+    const { restore, scp } = build(
+      {
+        one: {
+          "index.md": ROOT("en"),
+          "a.md": page("A", "  id: urn:example:a\n  revision: 2\n"),
+          "b.md": page("B", "  id: urn:example:b\n"),
+          "a-de.md": page("A de", "  id: urn:example:a\n  revision: 1\n  lang: de\n"),
+        },
+        two: {
+          "index.md": ROOT("en"),
+          "a.md": page("A", "  id: urn:example:a\n  revision: 2\n"),
+          "b.md": page("B", "  id: urn:example:b\n", "Another text.\n"),
+          "a-fr.md": page("A fr", "  id: urn:example:a\n  revision: 2\n  lang: fr\n"),
+        },
+      },
+      dir,
+    );
+    expect(scp).toEqual([
+      "scp-revision-diverged one/b.md",
+      "scp-revision-diverged two/b.md",
+      "scp-translation-outdated one/a-de.md",
+    ]);
+    const a = pageByFile("one", "a.md")!;
+    const copies = conceptCopies("one", a.pageId);
+    expect(copies.copies.map((p) => `${p.bundle}/${p.route}`)).toEqual(["two/a"]);
+    expect(copies.translations.map((p) => `${p.lang} ${p.bundle}/${p.route}`)).toEqual([
+      "de one/a-de",
+      "fr two/a-fr",
+    ]);
+    expect(copies.newer).toBeNull();
+    const de = pageByFile("one", "a-de.md")!;
+    expect(conceptCopies("one", de.pageId).newer).toMatchObject({ bundle: "one", lang: "en" });
+    // A concept is named by its id and language, and found again by it.
+    expect(pageIdentity("one", "a-de")).toEqual({
+      bundle: "dir:one",
+      page: "id:urn:example:a#de",
+    });
+    expect(pageAddressOf({ bundle: "dir:one", page: "id:urn:example:a#de" })).toEqual({
+      bundle: "one",
+      route: "a-de",
+    });
+    expect(pageIdentity("one", "index")?.page).toMatch(/^route:/);
+    restore();
+  });
+
+  it("remembers the revisions from index to index and reports one that went down", () => {
+    const files = (revision: number) => ({
+      "index.md": ROOT("en"),
+      "a.md": page("A", `  id: urn:example:a\n  revision: ${revision}\n`),
+    });
+    const first = build({ one: files(3) }, tempDir("profile-seen-1"));
+    first.restore();
+    const second = build({ one: files(2) }, tempDir("profile-seen-2"), first.target);
+    second.restore();
+    expect(second.scp).toEqual(["scp-revision-decreased one/a.md"]);
+    // Still reported from the index after, until the revision rises again.
+    const third = build({ one: files(2) }, tempDir("profile-seen-3"), second.target);
+    third.restore();
+    expect(third.scp).toEqual(["scp-revision-decreased one/a.md"]);
+    const fourth = build({ one: files(3) }, tempDir("profile-seen-4"), third.target);
+    fourth.restore();
+    expect(fourth.scp).toEqual([]);
   });
 });

@@ -3,7 +3,12 @@ import path from "node:path";
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { accountsDb, identify } from "@okfmono/okf-accounts/users";
 import { adoptPlaces } from "@okfmono/okf-comments/adopt";
-import { createComment, listComments, pageOfComments } from "@okfmono/okf-comments/comments";
+import {
+  commentsOnCopies,
+  createComment,
+  listComments,
+  pageOfComments,
+} from "@okfmono/okf-comments/comments";
 import { configurePlaces } from "@okfmono/okf-comments/places";
 import { ownRatings, pageRating, rate } from "@okfmono/okf-comments/ratings";
 import { getBundle } from "@okfmono/okf-index/read";
@@ -154,6 +159,77 @@ describe("comments and ratings on the lasting identity of a page", () => {
     expect((await listComments(admin)).map((c) => [c.text, c.bundle])).toEqual([
       ["Lost", "gone"],
       ["Before", "notes-red"],
+    ]);
+  });
+});
+
+/** A bundle under the Structured Concept Profile whose page carries the concept id of "one". */
+const PROFILED = (title: string, file = "one.md") => ({
+  "index.md": `---\nokf_version: "0.3"\ntitle: ${title}\nx-okf-scp:\n  profile: "0.1"\n  lang: en\n---\n\n* [One](${file})\n`,
+  [file]: `---\ntype: Note\ntitle: One\nx-okf-scp:\n  id: urn:example:one\n---\n\nThe same text.\n`,
+});
+
+describe("comments on a concept with an id (Structured Concept Profile)", () => {
+  it("hang on the id, follow a page that moves, and show as a number on a copy", async () => {
+    const dir = tempDir("places-scp");
+    writeFiles(path.join(dir, "src", "alpha"), PROFILED("Alpha"));
+    writeFiles(path.join(dir, "src", "beta"), PROFILED("Beta"));
+    fs.mkdirSync(path.join(dir, "data"));
+    const library = () =>
+      fs.writeFileSync(
+        path.join(dir, "data", "library.json"),
+        JSON.stringify({
+          sources: [
+            {
+              id: "src",
+              kind: "directory",
+              directory: path.join(dir, "src"),
+              layout: "collection",
+            },
+          ],
+        }),
+      );
+    library();
+    process.env.OKF_DATA = path.join(dir, "data");
+    process.env.OKF_REFRESH_SECONDS = "5";
+    forget = await setAccounts(path.join(dir, "data", "users"));
+    configurePlaces(identityPlaces);
+    const admin = (await identify(new Headers(await signInAs("admin", "root"))))!;
+    await currentLibrary();
+
+    await createComment(
+      admin,
+      { bundle: "alpha", route: "one", text: "On alpha" },
+      () => "One",
+    );
+    const refs = () =>
+      accountsDb().then((d) =>
+        d.prepare("SELECT bundle_ref, page_ref FROM page_comment").all(),
+      );
+    expect(await refs()).toEqual([
+      { bundle_ref: "dir:src/alpha", page_ref: "id:urn:example:one#en" },
+    ]);
+    // The copy in beta says how many the other copies hold; alpha itself none.
+    expect(await commentsOnCopies(admin, "beta", "one")).toEqual([
+      { bundle: "alpha", route: "one", count: 1 },
+    ]);
+    expect(await commentsOnCopies(admin, "alpha", "one")).toEqual([]);
+
+    // The page moves within alpha: the comment goes along.
+    fs.rmSync(path.join(dir, "src", "alpha"), { recursive: true });
+    writeFiles(path.join(dir, "src", "alpha"), PROFILED("Alpha", "moved.md"));
+    vi.spyOn(Date, "now").mockReturnValue(Date.now() + 5001);
+    await currentLibrary();
+    expect((await listComments(admin)).map((c) => [c.bundle, c.route])).toEqual([
+      ["alpha", "moved"],
+    ]);
+
+    // A comment written on the route before the page had an id is adopted to the id.
+    const d = await accountsDb();
+    d.exec("UPDATE page_comment SET page_ref = 'route:moved'");
+    expect(await adoptPlaces()).toBe(1);
+    expect(await refs()).toEqual([
+      { bundle_ref: "dir:src/alpha", page_ref: "id:urn:example:one#en" },
     ]);
   });
 });

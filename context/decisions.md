@@ -1315,4 +1315,22 @@ On 2026-12-08, confirmed with decision 47:
   quotations are not prose. There is no checking program in the
   repository; a `grep` finds the hard errors.
 
-The next determination gets the letters FN.
+- **FN. The profile across bundles** (decision 63, step 3): the text of
+  a concept for `scp-revision-diverged` is its front matter without
+  `generated` and `x-okf-scp`, its keys in any order, and its body with
+  its line ends normalized and trimmed, compared by fingerprint. The
+  finding stands on each copy that differs. A translation is outdated
+  when a page with the same id in another language has a higher
+  revision, wherever it lies. The index remembers the highest revision
+  each bundle (by its directory) showed for an id and language in the
+  table `scp_seen`, carried from index to index, so
+  `scp-revision-decreased` stays until the revision rises again. A
+  concept with an id is named `id:<key>#<language>` in the records of
+  comments and ratings; records on its route are adopted to it after
+  the next build. The panel "Concept" shows "Also in" (copies in the same
+  language, with the number of open comments the reader may see) and
+  the translations by language code. A page with a higher revision
+  elsewhere gets a notice above its body, preferring a copy in its own
+  language.
+
+The next determination gets the letters FO.

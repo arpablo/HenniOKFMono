@@ -20,8 +20,12 @@ import {
   pageNavigation,
   tableOfContents,
 } from "@okfmono/okf-index/view";
-import { pageRelations } from "@okfmono/okf-index/profile";
-import { ConceptPanel } from "@okfmono/okf-react/concept-panel";
+import { conceptCopies, pageRelations } from "@okfmono/okf-index/profile";
+import {
+  ConceptPanel,
+  type CopyCommentCount,
+  NewerRevisionNotice,
+} from "@okfmono/okf-react/concept-panel";
 import { ContractCard } from "@okfmono/okf-react/contract-card";
 import { AllFrontMatter } from "@okfmono/okf-react/front-matter";
 import { HeadLine } from "@okfmono/okf-react/head-line";
@@ -74,6 +78,7 @@ export function ReadingPage({
   page,
   folders,
   comments,
+  copyComments = [],
   locale,
   t,
 }: {
@@ -83,6 +88,8 @@ export function ReadingPage({
   folders: Folder[][];
   /** The stars and the comment mode of the page, below it; the caller renders them. */
   comments?: ReactNode;
+  /** The open comments on the copies of its concept in other bundles. */
+  copyComments?: CopyCommentCount[];
   locale: Locale;
   t: Texts;
 }) {
@@ -138,6 +145,8 @@ export function ReadingPage({
   const root = page.file === "index.md";
 
   const r = t.reading;
+  const copies = page.scp ? conceptCopies(slug, page.pageId) : null;
+  const placeHref = (p: { bundle: string; route: string }) => pageAddress(p.bundle, p.route);
 
   const details = (
     <>
@@ -153,9 +162,11 @@ export function ReadingPage({
         <ConceptPanel
           scp={page.scp}
           relations={pageRelations(slug, page.pageId)}
+          copies={copies ?? undefined}
+          comments={copyComments}
           bundle={slug}
           conceptHref={(id) => conceptAddress(id, true)}
-          href={(target) => pageAddress(target.bundle, target.route)}
+          href={placeHref}
           bundleTitle={(other) => getBundle(other)?.title ?? null}
           t={t}
         />
@@ -278,6 +289,9 @@ export function ReadingPage({
           />
         </div>
         {trust && <StaleNotice staleness={trust.staleness} locale={locale} t={t} />}
+        {page.scp && copies && (
+          <NewerRevisionNotice scp={page.scp} newer={copies.newer} href={placeHref} t={t} />
+        )}
         {deprecated && <DeprecatedBanner superseded={page.superseded} lookup={lookup} t={t} />}
         <div className="okf-body mt-10">
           {source ? (
