@@ -1,10 +1,53 @@
 ---
 type: Guide
-title: Installing with Docker
-description: How the OKF Viewer comes as a Docker image, how to run it on your own computer with one command, how to run it on a server behind Traefik with Compose, and how the daily backup works.
-tags: [installation, docker, backup]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T06:15:00Z" }
+title: Installing it
+description: How to start the OKF Viewer from the source code with npm, as a developer or to look at your own bundles, how it comes as a Docker image, how to run it on your own computer with one command, how to run it on a server behind Traefik with Compose, and how the daily backup works.
+tags: [installation, docker, backup, development, npm]
+generated: { by: claude-code/2.1.339, at: "2026-12-09T06:55:00Z" }
 ---
+
+# From the source code, with npm
+
+For developers, and for anyone who wants to look at their own bundles
+quickly, Docker is not needed. You need **Node.js 22** or newer and
+**Git**. Fetch the code, install the dependencies once, and start the
+viewer:
+
+```bash
+git clone https://github.com/<github-user>/<repository>.git okf-viewer
+cd okf-viewer
+npm ci
+npm run viewer
+```
+
+It runs as a development server at `http://localhost:3382` with the
+example bundles and the handbooks. It prints a token at the start; with
+it you create the first admin on the page to sign in. Set
+`OKF_SETUP_TOKEN` before to choose the token yourself. Ctrl+C stops it.
+
+After `npm run viewer --` one path chooses what it shows, counted from
+the folder you are in:
+
+| Path | What the viewer shows |
+| --- | --- |
+| a folder with an `index.md` | this one bundle; the start page opens it |
+| a folder whose subfolders are bundles | every bundle of it, as cards |
+| a zip file | the bundle in it |
+| a file ending in `.json` | a full [start configuration](configuration.md) with sources and folders |
+
+```bash
+npm run viewer -- examples/fina-s1        # one bundle
+npm run viewer -- ../my-handbooks         # a folder of bundles
+npm run viewer -- ../my-library.json      # sources and folders
+```
+
+Everything the server keeps lies in `apps/bundle-viewer/.data`: the
+library, the index, accounts and comments. Start with another path, and
+the library is set up anew from it; the old one is kept as
+`library.previous.json`. Delete the folder to start from nothing.
+
+For work on the code, `npm run check` runs formatting, linting, the
+types and the unit tests, and `npm run test:e2e` the browser tests.
 
 # The image
 
@@ -17,7 +60,8 @@ the container registry of GitHub.
 The image brings three seeds for the library, chosen with the variable
 `OKF_LIBRARY`: an empty library to which the admin adds sources, the
 example bundles and handbooks from the image, or the same fetched from
-GitHub.
+GitHub. A start configuration of your own works the same way, mounted
+into the container ([Configuring it](configuration.md)).
 
 # On your own computer
 

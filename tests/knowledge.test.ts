@@ -31,7 +31,7 @@ const BUNDLES = [
   {
     dir: "manuals/introducing-henniokf",
     title: "Introducing the OKF Viewer",
-    pages: 12,
+    pages: 13,
     license: "CC-BY-4.0",
   },
   {

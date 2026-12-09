@@ -64,7 +64,9 @@ async function start() {
 
 /** Saves a picture into the folders of the handbooks that name it. */
 function save(name, buffer, ...folders) {
-  if (fs.existsSync(path.join(ARTICLE, `${name}.png`))) folders.push(ARTICLE);
+  if (!folders.includes(ARTICLE) && fs.existsSync(path.join(ARTICLE, `${name}.png`))) {
+    folders.push(ARTICLE);
+  }
   for (const folder of folders) {
     fs.mkdirSync(folder, { recursive: true });
     fs.writeFileSync(path.join(folder, `${name}.png`), buffer);
@@ -137,6 +139,17 @@ async function main() {
     await page.keyboard.press("Escape");
     await open(page, "/bundles/okf-acme-retail/read/metrics/gross-margin-legacy");
     await shot(page, "deprecated-page", both);
+    // Trust for the article: a reviewed page, then its provenance in the panel.
+    await open(page, "/bundles/okf-acme-retail/read/metrics/gross-margin");
+    const metric = await page.locator("h1").first().boundingBox();
+    await shot(page, "trust-reviewed", [ARTICLE], {
+      clip: { x: metric.x - 24, y: metric.y - 64, width: 800, height: 300 },
+    });
+    await page.getByRole("button", { name: /Human-reviewed, show the provenance/ }).click();
+    await page.getByRole("dialog", { name: "About the page" }).waitFor();
+    await page.waitForTimeout(500);
+    await shot(page, "trust-provenance", [ARTICLE]);
+    await page.keyboard.press("Escape");
 
     // Searching.
     await open(page, `${READ}/cleaning-and-care/descaling`);

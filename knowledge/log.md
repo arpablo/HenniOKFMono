@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-09
+* **Update**: `scripts/manual-screenshots.mjs` of the [OKF Viewer](apps/bundle-viewer.md) takes two pictures for the article alone, `trust-reviewed` and `trust-provenance`: a page with the badge Human-reviewed and its provenance in the panel.
 * **Update**: "Read now" (`ReadNowButton` with `readSourcesNow`) stands in the [OKF Viewer](apps/bundle-viewer.md) also on `/about`, for whoever may see the status, and on `/settings/sources`, besides `/status`.
 * **Update**: `scripts/manual-screenshots.mjs` of the [OKF Viewer](apps/bundle-viewer.md) also writes a picture into `images/` of the article `introducing-henniokf` when it holds one of that name.
 * **Update**: the application is named **OKF Viewer** ([OKF Viewer](apps/bundle-viewer.md), the title of the interface `app.title`, the name of the passkeys and of the description for agents); its directory, package, image and container keep their names. `npm run viewer -- <path>` (`apps/bundle-viewer/scripts/viewer.mjs`) starts it on one path: a bundle, a directory of bundles, a zip file or a library file. `OKF_BUNDLE` takes a directory of bundles too. The library file may write its folders as an outline, with subfolders in `folders` and ids from the names (`outlineFolders()`); the data directory notes the seed in `library-seed.json` and seeds the library anew from another seed. [Working in the repository](guide/working-in-the-repository.md), [Tests](reference/testing.md) and the pages that name the application follow.

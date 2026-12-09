@@ -3,7 +3,7 @@ type: Article
 title: "Who checked this page? Knowledge that people and AI agents can trust"
 description: "Why I wanted a viewer for the Open Knowledge Format, what the OKF Viewer does for readers, admins and AI agents, and what three days of building it with an AI coding agent taught me."
 tags: [okf, ai, knowledge, agents, trust]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T06:40:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T06:55:00Z" }
 ---
 
 ![A stack of white pages in a steel tray, a walnut stamp beside a single sheet](images/photo-cover.jpg)
@@ -176,15 +176,52 @@ More: [Tags, types and the graph](details/tags-and-graph.md).
 
 ## Trust and provenance on every page
 
-Below every title stands the trust badge. A click on it opens the
-provenance: who generated the page and when, every verification, and
-which of them happened before the last change. A deprecated page carries
-a banner that says it is kept for links and history and leads to its
-replacement. A page past its review date says so.
+This is the feature the title of this article asks about. An OKF page
+can say in its front matter who made it and who checked it: `generated`
+names the person, team or tool that wrote the current content and when,
+`verified` lists every check with who and when. The OKF Viewer reads both
+and turns them into one of three [trust tiers](glossary.md#trust-tier):
 
-The OKF Viewer never hides a page because of these marks, and it never refuses
-a bundle. Whatever in a bundle does not follow OKF becomes a
-[finding](glossary.md#finding) on the page about the viewer.
+- **Human-reviewed**: a person checked the page after its last change.
+- **Machine-confirmed**: a team or an automated process checked it, but
+  no person.
+- **Unverified**: nobody checked it since it last changed.
+
+The rule behind it is simple and strict: only a check that is not older
+than the last change counts. Change a page after it was reviewed, and it
+falls back to Unverified until someone looks at it again. The old check
+stays in the history, marked as made before the last change.
+
+The tier stands as a badge directly below the title, where nobody can
+miss it. Here the metric Gross Margin of an example retailer: written by
+an AI agent, checked by a person a day later.
+
+![The metric Gross Margin with its tags and the green badge Human-reviewed below the title](images/trust-reviewed.png)
+
+A click on the badge opens the [provenance](glossary.md#provenance) in
+the panel beside the text: who generated the page and when, when it is
+due for review, and every verification, each marked as current or as
+older than the last change. Above it the panel lists the sources the page
+is based on, each with its own badge, and below it the pages that link
+here and the page this one replaces.
+
+![The panel About the page beside the metric: the sources with their badges, the provenance with the agent that generated it, the review date and the verification by a person, marked current](images/trust-provenance.png)
+
+Two more marks belong to the lifecycle of a page. A deprecated page
+carries a banner that says it is kept for links and history and leads to
+its replacement, so an old link never ends in a dead end. A page past its
+review date says it is due for review; that never means it is wrong,
+only that someone should look again.
+
+![A deprecated metric with its banner: kept for links and history, replaced by Gross Margin](images/deprecated-page.png)
+
+The OKF Viewer never hides a page because of these marks, and it never
+refuses a bundle. A reader decides what to do with a page marked
+Unverified; the viewer only makes sure they can see it. Whatever in a
+bundle does not follow OKF becomes a [finding](glossary.md#finding) on
+the page about the viewer. An agent reading over MCP gets the same tier
+with every page, so it can weigh a reviewed definition higher than a
+draft.
 
 More: [Trust and provenance](details/trust.md).
 
@@ -270,7 +307,42 @@ The OKF Viewer comes as a Docker image. On your own computer, one
 Compose files for a setup behind Traefik, with certificates from Let's
 Encrypt and a daily backup of accounts, comments and settings.
 
-More: [Installing with Docker](details/installation.md).
+If you are a developer, or just want to look at your own bundles, you do
+not need Docker. Clone the repository, install the dependencies once and
+start it with npm; it needs Node.js 22 and Git:
+
+```bash
+git clone https://github.com/<github-user>/<repository>.git okf-viewer
+cd okf-viewer
+npm ci
+npm run viewer                        # the example bundles
+npm run viewer -- ../my-bundle        # one bundle of your own
+npm run viewer -- ../my-handbooks     # a folder with several bundles
+```
+
+The viewer then runs at `http://localhost:3382`, and the command prints
+the token with which you become the first admin. One path is enough: a
+folder with an `index.md` is one bundle, a folder of such folders is a
+collection, and a zip file works too.
+
+More: [Installing it](details/installation.md).
+
+## Configuring it
+
+For more than one path there is the start configuration, a small JSON
+file: a title, the [sources](glossary.md#source) (directories, zip files
+and Git repositories, public or with a token) and the
+[folders](glossary.md#folder) with the bundles in them, written as a
+list or as an outline of folders and subfolders. Start the viewer with
+that file, `npm run viewer -- library.json` or `OKF_LIBRARY` in Docker,
+and it becomes the library. From then on the admin changes sources and
+folders in the browser.
+
+Everything else is set with a few variables of the environment: the
+address of the instance, the setup token, how often the sources are
+read, and the look that applies before the admin chooses one.
+
+More: [Configuring it](details/configuration.md).
 
 # What I learned
 

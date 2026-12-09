@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-09
+* **Update**: the [article](article.md) explains trust and provenance at length, with two new screenshots (`trust-reviewed.png`, `trust-provenance.png`) and the deprecated page; "Installing it" shows the start from the source code with `npm run viewer`, and the new section "Configuring it" points to the start configuration. [Installing it](details/installation.md) (was Installing with Docker) gains the start with npm; the new detail page [Configuring it](details/configuration.md) describes the start configuration, the variables of the environment and the settings in the browser.
 * **Update**: the [article](article.md) is titled "Who checked this page? Knowledge that people and AI agents can trust"; its screenshots and those of the detail pages show the viewer as it is now, with the menu Explore, the tools of a bundle as icon buttons and the boxes of the graph.
 * **Update**: the application is named OKF Viewer; the article and its pages say so, the bundle is named Introducing the OKF Viewer.
 * **Update**: [Tags, types and the graph](details/tags-and-graph.md): the graph has a box each for the index files and the log, and a box takes effect at once.
