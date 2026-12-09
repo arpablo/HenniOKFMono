@@ -1,7 +1,7 @@
 ---
 type: Article
 title: "Same page, new place, same name"
-description: "Why I wrote the OKF Structured Concept Profile, a small and optional extension of the Open Knowledge Format with an id, a revision and a language per concept, maps and classified relations, what it is good for in the OKF Viewer and for AI agents, and why it does not make OKF complicated."
+description: "Why I wrote the OKF Structured Concept Profile, a small and optional extension of the Open Knowledge Format. What it adds, what it is good for in the OKF Viewer and for AI agents, and why it does not make OKF complicated."
 tags: [okf, profile, identity, agents, knowledge]
 generated: { by: claude-code/2.1.339, at: "2026-12-09T17:20:00Z" }
 ---
@@ -11,10 +11,10 @@ generated: { by: claude-code/2.1.339, at: "2026-12-09T17:20:00Z" }
 My [first article](article.md) on the OKF Viewer ended with an open
 question. A comment hangs on the bundle and the path of a page. Move the
 page into another folder, rename its file, and the comment has lost its
-place. The page is the same; only its address changed.
+place. The page is the same. Only its address changed.
 
-That sounds like a small bug. It is not. It is a question every tool
-that keeps something *about* a page has to answer. Comments, ratings,
+Every tool that keeps something *about* a page has to answer that
+question. Comments, ratings,
 bookmarks, links from another bundle and the notes an AI agent keeps
 between two conversations all hang on the page. In the
 [Open Knowledge Format](glossary.md#okf) a page has exactly one name,
@@ -56,8 +56,8 @@ not depend on where it lies.
 
 # What the profile adds
 
-OKF calls the unit of knowledge a [concept](glossary.md#concept), a
-Markdown page with front matter and a `type`. The profile gives a
+OKF calls the unit of knowledge a [concept](glossary.md#concept). It is
+a Markdown page with front matter and a `type`. The profile gives a
 concept up to five things, all in one block of the front matter under the
 key `x-okf-scp`.
 
@@ -85,7 +85,7 @@ x-okf-scp:
 And this is the page Descaling of the Fina S2. Its text differs from the
 Fina S1, so it is a concept of its own, and it says that it is a variant
 of the page of the Fina S1. For this article I write the ids as readable
-names; why the example bundles use another form comes
+names. Why the example bundles use another form comes
 [further down](#why-a-uuid-anyway).
 
 ```yaml
@@ -142,7 +142,7 @@ because both say `urn:fina:daily-cleaning`.
 ### Why a UUID anyway
 
 Readable names are pleasant in an article. In a real bundle I recommend
-something duller: `urn:uuid:` followed by a random UUID, like
+something duller, namely `urn:uuid:` followed by a random UUID, such as
 `urn:uuid:cbee3cdc-af03-4f72-9a09-046ea54ed238`. That is what the
 example bundles use, and there are good reasons for it.
 
@@ -236,7 +236,7 @@ a reorganisation of the bundle.
 **Copies that know about each other.** On "Daily cleaning" of the Fina
 S2 the viewer can say that the same concept stands in the Fina S1, and
 how many comments it has there, such as "2 comments in Fina S1". The comments
-stay in the bundle they were written in; the other copy only points to
+stay in the bundle they were written in. The other copy only points to
 them. A comment can note the revision it was written on, so the viewer
 can say "written on revision 2, the page is now at revision 4".
 
@@ -318,10 +318,6 @@ identity, change and language apart is left out of version 0.1.
 relations, outdated translations and copies in other bundles. The
 author writes one direction and one number.
 
-Complexity in knowledge does not come from a few extra keys. It comes
-from pages that drift apart without anyone noticing. The profile makes
-that drift visible.
-
 # What is open
 
 The profile is a draft. Several of its rules are my best guess and are
@@ -329,7 +325,7 @@ waiting for confirmation, such as the exact list of finding codes. Some
 questions are still open. Should a concept name its original
 language? May a link in the text point to a concept id? May a map reach
 into other bundles? Which further relations are needed? In the viewer, the reading core already understands the
-profile; showing it on the pages follows step by step.
+profile. Showing it on the pages follows step by step.
 
 # Try it
 

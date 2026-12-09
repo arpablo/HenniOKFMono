@@ -129,8 +129,8 @@ its version 0.3.
 
 # OKF Structured Concept Profile
 
-A small, optional profile on top of OKF, SCP for short: one extension key
-`x-okf-scp` that gives a concept an id, a revision, a language, a role as
+A small, optional profile on top of OKF, SCP for short. One extension key,
+`x-okf-scp`, gives a concept an id, a revision, a language, a role as
 a map and relations. A bundle that uses it stays plain OKF.
 
 # Page panel

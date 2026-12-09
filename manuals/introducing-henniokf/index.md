@@ -18,8 +18,8 @@ the configuration. It ends with
 what I learned about building software with AI in 2026, and with what is
 still open. Eleven detail pages go deeper.
 
-A second article presents the OKF Structured Concept Profile: why a page
-needs a name that does not depend on its place, what the profile adds to
+A second article presents the OKF Structured Concept Profile. It explains
+why a page needs a name that does not depend on its place, what the profile adds to
 OKF, what it is meant to do in the OKF Viewer and for AI agents, and why
 it stays simple.
 
@@ -31,6 +31,6 @@ itself, with the example bundles and invented accounts.
 # Pages
 
 * [Who checked this page? Knowledge that people and AI agents can trust](article.md) - The article: why I wanted a viewer for the Open Knowledge Format, what the OKF Viewer does for readers, admins and AI agents, and what three days of building it with an AI coding agent taught me.
-* [Same page, new place, same name](structured-concept-profile.md) - Why I wrote the OKF Structured Concept Profile, a small and optional extension of the Open Knowledge Format with an id, a revision and a language per concept, maps and classified relations, what it is good for in the OKF Viewer and for AI agents, and why it does not make OKF complicated.
+* [Same page, new place, same name](structured-concept-profile.md) - Why I wrote the OKF Structured Concept Profile, a small and optional extension of the Open Knowledge Format. What it adds, what it is good for in the OKF Viewer and for AI agents, and why it does not make OKF complicated.
 * [Glossary](glossary.md) - The terms of the article and its detail pages, each in a few words.
 * [Details](details/index.md) - One page per feature of the article, with what each part of the OKF Viewer does and how you use it.
