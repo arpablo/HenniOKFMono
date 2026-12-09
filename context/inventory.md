@@ -169,10 +169,10 @@ State: 2026-12-06.
 | `src/lib/config.ts` | `OKF_LIBRARY`, `OKF_BUNDLE`, `OKF_DATA`, `OKF_REFRESH_SECONDS`: `LIBRARY_FILE`, `Config`, `REFRESH_SECONDS`, `NotConfigured`, `readConfig`, `dataDirectory` |
 | `src/lib/instance.ts` | the accounts in the data directory: `ensureInstance`, `FALLBACK_URL` |
 | `src/lib/library-file.ts` | the library file, with `unusable` when it cannot be taken as a whole: `LibraryFile`, `parseLibraryFile` |
-| `src/lib/folders.ts` | folders: `FOLDER_LIMITS`, `Folder`, `checkFolders`, `FolderTree`, `wayText`, `flat` |
+| `src/lib/folders.ts` | folders: `FOLDER_LIMITS`, `Folder`, `outlineFolders`, `checkFolders`, `FolderTree`, `wayText`, `flat` |
 | `src/lib/folder-store.ts` | the folders of `library.json` as the admin changes them, and the uploaded cover images: `FolderRejected`, `FOLDER_IMAGES`, `FOLDER_IMAGE_BYTES`, `storedFolders`, `createFolder`, `renameFolder`, `moveFolder`, `setFolderBundles`, `removeFolderBundle`, `setFolderImage`, `removeFolderImage`, `deleteFolder` |
 | `src/lib/library.ts` | the library and its index: `FolderImage`, `ReadRun`, `LibraryState`, `currentLibrary`, `readNow`, `readSoon`, `resetLibrary` |
-| `src/lib/store.ts` | `library.json` in the data directory, its seed and its sources: `SourceRejected`, `oneBundleLibrary`, `seeded`, `writeWhole`, `readStoredText`, `storedSources`, `GitInput`, `saveGitSource`, `deleteSource` |
+| `src/lib/store.ts` | `library.json` in the data directory, its seed and its sources: `SourceRejected`, `oneBundleLibrary`, `SEED_NOTE`, `PREVIOUS_LIBRARY`, `seeded`, `writeWhole`, `readStoredText`, `storedSources`, `GitInput`, `saveGitSource`, `deleteSource` |
 | `src/lib/load.ts` | the state for a page: `Loaded`, `loadLibrary`, `bundleOf`, `onlyBundle` |
 | `src/lib/addresses.ts` | `bundleAddress`, `pageAddress`, `graphAddress`, `tagsAddress`, `tagAddress`, `typesAddress`, `typeAddress`, `mediaAddress`, `localGraphAddress`, `folderAddress`, `folderImageAddress`, `FOLDER_PHOTO`, `BUNDLE_PHOTO`, `SOURCES_PATH`, `FOLDERS_PATH`, `folderSettingsAddress` |
 | `src/lib/images.ts` | `imageType` by the first bytes |
@@ -192,6 +192,7 @@ State: 2026-12-06.
 | `src/app/` | `layout`, `page` (start), `folders/[id]`, `bundles/[slug]` with `read/[...route]`, `graph`, `tags` with `[tag]`, `types` with `[type]`, `search`, `about`, `not-found`, `actions`, `media/[slug]/[...path]/route`, `folder-image/[id]/route`, `api/graph/route`, `api/search/route`, `api/comments/route`, `api/comments/[id]/route`, `globals.css`; `account-actions`, `sign-in`, `account`, `users`, `favorites`, `comments`, `api/auth/[...all]/route`, `mcp/route`; `settings/styles` with `customize`, `style.js/route`, `api/style/route`, `api/styles/route`, `api/styles/[id]/route`; `llms.txt/route`, `agents.md/route`, `openapi.json/route`; `status`; `sync/route`; `settings/sources` with `actions`; `settings/folders` with `[id]` and `actions` |
 | `public/illustrations/` | `folder.webp`, `bundle.webp` |
 | `scripts/manual-screenshots.mjs` | the screenshots of the handbooks in `manuals/` (`npm run screenshots`) |
+| `scripts/viewer.mjs` | the quick start on one path, a bundle, a directory of bundles, a zip file or a library file (`npm run viewer -- <path>` in the root) |
 | `test/app.test.ts` | Vitest |
 | `e2e/library.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/ratings.spec.ts`, `e2e/styles.spec.ts`, `e2e/sources.spec.ts`, `e2e/folders.spec.ts`, `e2e/library/` | Playwright with axe, and the library they read |
 

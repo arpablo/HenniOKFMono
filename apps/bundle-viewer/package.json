@@ -2,7 +2,7 @@
   "name": "@okfmono/bundle-viewer",
   "version": "0.1.0",
   "private": true,
-  "description": "A web application that shows several OKF bundles from configured sources, in folders",
+  "description": "The OKF Viewer: a web application that shows several OKF bundles from configured sources, in folders",
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
@@ -10,7 +10,8 @@
     "build": "next build",
     "start": "next start -p 3382",
     "screenshots": "node scripts/manual-screenshots.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "viewer": "node scripts/viewer.mjs"
   },
   "dependencies": {
     "@okfmono/okf": "*",

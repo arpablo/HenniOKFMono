@@ -11,6 +11,6 @@ export const FALLBACK_URL = "http://localhost:3382";
 export const ensureInstance = () =>
   setUpInstance({
     dataDirectory: dataDirectory(),
-    appName: "OKF Bundle Viewer",
+    appName: "OKF Viewer",
     fallbackUrl: FALLBACK_URL,
   });

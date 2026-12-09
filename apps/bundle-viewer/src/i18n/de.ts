@@ -5,7 +5,7 @@ import type { Texts } from "./en";
 export const de: Texts = {
   ...okfDe,
   app: {
-    title: "OKF Bundle Viewer",
+    title: "OKF Viewer",
     skip: "Zum Inhalt springen",
     menu: "Hauptmenü",
     openMenu: "Menü öffnen",

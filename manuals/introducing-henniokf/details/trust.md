@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Trust and provenance
-description: How HenniOKF computes the trust tier of a page from its provenance, what the badges, the lifecycle marks and the review date mean, and why no mark ever hides a page.
+description: How the OKF Viewer computes the trust tier of a page from its provenance, what the badges, the lifecycle marks and the review date mean, and why no mark ever hides a page.
 tags: [trust, provenance, lifecycle]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T12:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T06:15:00Z" }
 ---
 
 # Generated and verified
@@ -16,7 +16,7 @@ person, `team:` for a group, `process:` for an automated check.
 
 # The trust tier
 
-From these fields HenniOKF computes the [trust tier](../glossary.md#trust-tier)
+From these fields the OKF Viewer computes the [trust tier](../glossary.md#trust-tier)
 and shows it as a badge below the title:
 
 | Badge | Meaning |
@@ -38,7 +38,7 @@ say.
 
 # Sources
 
-The field `sources` lists what a page is based on. HenniOKF shows them
+The field `sources` lists what a page is based on. The OKF Viewer shows them
 under Details in the page panel. A footnote in the text that carries the
 label of a source opens the panel at that source.
 
@@ -52,13 +52,13 @@ label of a source opens the panel at that source.
 
 ![A deprecated metric with its banner: kept for links and history, replaced by Gross Margin](../images/deprecated-page.png)
 
-These marks are advice to the reader. HenniOKF never hides a page because
+These marks are advice to the reader. The OKF Viewer never hides a page because
 of them. The search can leave deprecated pages out with **Current only**
 and show their replacement instead.
 
 # Findings instead of refusals
 
-HenniOKF never refuses a bundle. Whatever in a bundle does not follow
+The OKF Viewer never refuses a bundle. Whatever in a bundle does not follow
 OKF, such as a missing `index.md` or a link that leads nowhere, becomes
 a [finding](../glossary.md#finding). The **i** in the header leads to
 the page about the viewer, which lists the bundles with their

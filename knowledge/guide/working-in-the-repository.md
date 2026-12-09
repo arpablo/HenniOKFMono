@@ -3,7 +3,7 @@ type: Guide
 title: Working in the repository
 description: The commands, what the checks do, the rules of the work, the pitfalls found so far and the files that change along with the code.
 tags: [development, commands, checks, rules]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T23:45:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-09T06:15:00Z" }
 ---
 
 # Commands
@@ -16,6 +16,7 @@ npm run typecheck  # tsc over every package, test and app
 npm run test:e2e   # the browser tests of the library (Playwright)
 npm run lint       # ESLint
 npm run format     # Prettier writes all files
+npm run viewer -- <path>   # the OKF Viewer on a bundle, a directory of bundles, a zip or a library file
 docker/build.sh -t okf-bundle-viewer   # the image of the library
 ```
 

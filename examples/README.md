@@ -17,10 +17,11 @@ Where they come from and what was changed is in
 [THIRD-PARTY.md](THIRD-PARTY.md). In every bundle the extension keys of
 the front matter (`x-…`) are removed; nothing else is changed.
 
-To see all of them in the bundle viewer:
+To see all of them in the OKF Viewer, in the root of the repository:
 
 ```bash
-OKF_LIBRARY=../../examples/library.json npm run dev --workspace=apps/bundle-viewer
+npm run viewer                  # examples/library.json, with its folders
+npm run viewer -- examples      # this folder alone, one bundle per subfolder
 ```
 
 `library.json` names this folder as one source with one bundle per
@@ -34,8 +35,10 @@ folders. As the seed of an instance it brings every push without a new
 image: the viewer fetches them anew. One of them alone:
 
 ```bash
+npm run viewer -- examples/fina-s1
 OKF_BUNDLE=../../examples/fina-s1 npm run dev --workspace=apps/bundle-viewer
 ```
 
-A relative path counts from the working directory of the server, which
-`npm run dev --workspace=…` sets to `apps/<name>/`.
+`npm run viewer` counts a relative path from the directory it is called
+in. With `OKF_BUNDLE` it counts from the working directory of the server,
+which `npm run dev --workspace=…` sets to `apps/<name>/`.

@@ -2,19 +2,19 @@
 type: Glossary
 title: Glossary
 description: The terms of the article and its detail pages, each in a few words.
-tags: [glossary, okf, henniokf]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T12:00:00Z" }
+tags: [glossary, okf, okf-viewer]
+generated: { by: claude-code/2.1.339, at: "2026-12-09T06:15:00Z" }
 ---
 
 # Admin
 
-The role that runs an instance of HenniOKF: accounts and API keys,
+The role that runs an instance of the OKF Viewer: accounts and API keys,
 sources, folders, the style variant for everyone, and the status. The
 admin sees every comment and archives it once it is settled.
 
 # Agent
 
-A language model that works with HenniOKF on behalf of a person. As a
+A language model that works with the OKF Viewer on behalf of a person. As a
 role, an account that reads the bundles over MCP with an API key, sees
 and answers every comment there and writes comments on a whole page. It
 never changes a page and cannot archive a comment.
@@ -23,7 +23,7 @@ never changes a page and cannot archive a comment.
 
 The secret with which an agent signs in at the MCP endpoint. Only an
 account with the role agent gets one. It begins with `okfa_`, is shown
-once, and HenniOKF keeps only a hash of it. Revoking it, banning the
+once, and the OKF Viewer keeps only a hash of it. Revoking it, banning the
 account or changing its role ends the access at once.
 
 # Bundle
@@ -35,7 +35,7 @@ glossary can each be a bundle.
 # Comment
 
 A note of a user, an admin or an agent on one place of a page or on the
-page as a whole. HenniOKF keeps comments beside the bundles, never in
+page as a whole. The OKF Viewer keeps comments beside the bundles, never in
 them. A comment is open until the admin archives it; nothing is
 deleted.
 
@@ -53,7 +53,7 @@ is still shown, with a finding.
 
 # Data directory
 
-The one directory in which HenniOKF keeps everything of its own: the
+The one directory in which the OKF Viewer keeps everything of its own: the
 library, the accounts with comments and ratings, the style variants, the
 cover images of folders, the search index and fetched sources. It is
 what the backup saves.
@@ -67,7 +67,7 @@ from four stars up unless the slider says otherwise.
 
 A note on something in a bundle that is not as OKF wants it, such as a
 missing `index.md`. A finding never hides a page or refuses a bundle.
-HenniOKF lists the findings on the page about the viewer.
+The OKF Viewer lists the findings on the page about the viewer.
 
 # Folder
 
@@ -88,7 +88,7 @@ looks at the tags, the types and the graph.
 
 # Library
 
-The sources and folders of an instance of HenniOKF, kept as
+The sources and folders of an instance of the OKF Viewer, kept as
 `library.json` in the data directory. It is seeded from a library file
 on the first start; after that the admin changes it in the browser.
 
@@ -105,13 +105,13 @@ panel of the page.
 # MCP
 
 The Model Context Protocol, an open protocol through which an AI agent
-uses the tools of another program. HenniOKF serves it at `/mcp`, in the
+uses the tools of another program. The OKF Viewer serves it at `/mcp`, in the
 revision 2026-07-28 and in the revisions of 2025.
 
 # OKF
 
 The Open Knowledge Format (https://okf.md): a standard that stores
-knowledge as folders of Markdown files with front matter. HenniOKF reads
+knowledge as folders of Markdown files with front matter. The OKF Viewer reads
 its version 0.3.
 
 # Page panel
@@ -141,7 +141,7 @@ agent. Without an account, everybody is a guest.
 
 # Source
 
-Where HenniOKF gets bundles: a directory on the server, a zip file or a
+Where the OKF Viewer gets bundles: a directory on the server, a zip file or a
 Git repository. Each holds one bundle or a collection of several.
 
 # Style variant
@@ -157,7 +157,7 @@ folder.
 
 # Trust tier
 
-What HenniOKF computes from the provenance of a page: human-reviewed when
+What the OKF Viewer computes from the provenance of a page: human-reviewed when
 a person verified it after its last change, machine-confirmed when only
 a team or a process did, and unverified when nobody did.
 

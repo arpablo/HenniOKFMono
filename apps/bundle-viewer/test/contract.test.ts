@@ -39,7 +39,7 @@ describe("the descriptions for agents", () => {
     const answer = llms(request("/llms.txt"));
     expect(answer.headers.get("content-type")).toContain("text/markdown");
     const text = await answer.text();
-    expect(text).toMatch(/^# OKF bundle/);
+    expect(text).toMatch(/^# OKF Viewer/);
     for (const path of ["/agents.md", "/mcp", "/openapi.json", "/api/search?q="]) {
       expect(text).toContain(`https://docs.example.org${path}`);
     }

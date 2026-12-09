@@ -1,4 +1,4 @@
-import { SLUG } from "@okfmono/okf/slug";
+import { SLUG, slugify } from "@okfmono/okf/slug";
 
 /**
  * The folders of the library, as the library file names them. A folder has
@@ -34,6 +34,7 @@ function checkOne(input: unknown): Checked {
     return fail("A folder is an object.");
   }
   const raw = input as Record<string, unknown>;
+  if (raw.folders !== undefined) return fail("folders: a list of folders.");
   const unknown = Object.keys(raw).find((k) => !FIELDS.includes(k));
   if (unknown) return fail(`${unknown}: no field of a folder.`);
   const id = typeof raw.id === "string" ? raw.id.trim() : "";
@@ -71,6 +72,58 @@ function checkOne(input: unknown): Checked {
       bundles: [...new Set((bundles as string[]).map((b) => b.trim()).filter(Boolean))],
     },
   };
+}
+
+/**
+ * The folders of a library file written as an outline, made into the flat
+ * list that `checkFolders` reads and the admin changes. In the outline a
+ * folder may hold its subfolders in `folders`, which gives them their
+ * parent, and may leave out its `id`, which then comes from its name as
+ * when the admin creates a folder: a slug, with `-2`, `-3` … when it is
+ * taken. The flat form, with `id` and `parent`, stays as it is, and both
+ * may be mixed. Entries that are not objects, and a `folders` that is not
+ * a list, stay so that `checkFolders` names them. Anything but a list is
+ * returned as it is.
+ */
+export function outlineFolders(input: unknown): unknown {
+  if (!Array.isArray(input)) return input;
+  const isEntry = (e: unknown): e is Record<string, unknown> =>
+    !!e && typeof e === "object" && !Array.isArray(e);
+  // The ids that are written come first, wherever they stand.
+  const taken = new Set<string>();
+  const collect = (list: unknown[]) => {
+    for (const e of list) {
+      if (!isEntry(e)) continue;
+      if (typeof e.id === "string" && e.id.trim()) taken.add(e.id.trim());
+      if (Array.isArray(e.folders)) collect(e.folders);
+    }
+  };
+  collect(input);
+  const out: unknown[] = [];
+  const walk = (list: unknown[], parent: string | null) => {
+    for (const e of list) {
+      if (!isEntry(e)) {
+        out.push(e);
+        continue;
+      }
+      const { folders: children, ...entry } = e;
+      if (entry.id === undefined && typeof entry.name === "string" && entry.name.trim()) {
+        const base = slugify(entry.name, FOLDER_LIMITS.id - 4) || "folder";
+        let id = base;
+        for (let i = 2; taken.has(id); i++) id = `${base}-${i}`;
+        taken.add(id);
+        entry.id = id;
+      }
+      if (parent !== null && entry.parent === undefined) entry.parent = parent;
+      if (children !== undefined && !Array.isArray(children)) entry.folders = children;
+      out.push(entry);
+      if (Array.isArray(children)) {
+        walk(children, typeof entry.id === "string" ? entry.id.trim() : "(without id)");
+      }
+    }
+  };
+  walk(input, null);
+  return out;
 }
 
 /**

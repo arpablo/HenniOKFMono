@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: What the viewer is for
-description: The problem the OKF Bundle Viewer solves, what it does and does not do, and who uses it.
+description: The problem the OKF Viewer solves, what it does and does not do, and who uses it.
 tags: [quickstart, overview, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T23:55:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-09T06:15:00Z" }
 ---
 
 # The problem
@@ -29,7 +29,7 @@ The page [OKF in plain words](okf-in-plain-words.md) explains the format.
 
 # What the viewer does
 
-The **OKF Bundle Viewer** turns bundles into a website that is pleasant
+The **OKF Viewer** turns bundles into a website that is pleasant
 to read:
 
 ![The start page with the search field and the folders as cards](images/start-page.png)

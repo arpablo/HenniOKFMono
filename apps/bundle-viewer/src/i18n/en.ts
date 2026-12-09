@@ -4,7 +4,7 @@ import { okfEn } from "@okfmono/okf-react/labels-en";
 export const en = {
   ...okfEn,
   app: {
-    title: "OKF Bundle Viewer",
+    title: "OKF Viewer",
     skip: "Skip to the content",
     menu: "Main menu",
     openMenu: "Open menu",

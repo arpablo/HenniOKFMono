@@ -3,7 +3,7 @@ type: Guide
 title: Ten things to remember
 description: The ten most important points of this book on one page.
 tags: [quickstart, summary, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-09T06:15:00Z" }
 ---
 
 # The whole book on one page
@@ -32,6 +32,6 @@ generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
 
 # Where to go from here
 
-The **HenniOKFManual** in the same folder of the viewer describes every
+The **OKF Viewer Manual** in the same folder of the viewer describes every
 role in detail, and both ways of installing: the quick one and the one
 with Docker.

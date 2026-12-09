@@ -3,14 +3,14 @@ type: Guide
 title: Start here
 description: How this book works, who it is for, and what the boxes Tip, Important, Warning and Note mean.
 tags: [quickstart, introduction, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-09T06:15:00Z" }
 ---
 
 # Who this book is for
 
 You are in the right place if one of these sounds like you:
 
-- Someone sent you a link to the OKF Bundle Viewer, and you want to know
+- Someone sent you a link to the OKF Viewer, and you want to know
   what you are looking at.
 - Your team wants to keep its manuals, rules or how-tos in one place, and
   somebody said "let's use OKF".

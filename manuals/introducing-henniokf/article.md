@@ -1,9 +1,9 @@
 ---
 type: Article
 title: "Knowledge as plain files, read by people and agents alike"
-description: "Why I wanted a viewer for the Open Knowledge Format, what HenniOKF does for readers, admins and AI agents, and what three days of building it with an AI coding agent taught me."
+description: "Why I wanted a viewer for the Open Knowledge Format, what the OKF Viewer does for readers, admins and AI agents, and what three days of building it with an AI coding agent taught me."
 tags: [okf, ai, knowledge, agents, trust]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T12:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T06:15:00Z" }
 ---
 
 ![A stack of white pages in a steel tray, a walnut stamp beside a single sheet](images/photo-cover.jpg)
@@ -14,7 +14,7 @@ since this year there is an AI assistant that has read both and answers
 with full confidence. Which page did it believe? Who checked that page
 last, and when?
 
-I kept running into that question. **HenniOKF** is my answer to it. It
+I kept running into that question. **The OKF Viewer** is my answer to it. It
 is a web application that reads knowledge written in the
 [Open Knowledge Format](glossary.md#okf) and shows it as a website that
 is pleasant to read. Every page says who made it and who checked it.
@@ -99,7 +99,7 @@ coding agent? Not a demo. Software with accounts, permissions, tests and
 a server it runs on.
 
 So I tried. I described what I wanted, an AI coding agent wrote the code,
-and I decided what came next. The repository of HenniOKF started on 6
+and I decided what came next. The repository of the OKF Viewer started on 6
 December 2026. Three days later it holds nine packages and one web
 application, more than 60 commits, more than 350 unit tests and about 60
 browser tests with accessibility checks. It runs on a small server
@@ -107,7 +107,7 @@ behind a reverse proxy, with a daily backup.
 
 What it does is the rest of this article.
 
-# What HenniOKF does
+# What the OKF Viewer does
 
 ## Reading a page
 
@@ -182,7 +182,7 @@ which of them happened before the last change. A deprecated page carries
 a banner that says it is kept for links and history and leads to its
 replacement. A page past its review date says so.
 
-HenniOKF never hides a page because of these marks, and it never refuses
+The OKF Viewer never hides a page because of these marks, and it never refuses
 a bundle. Whatever in a bundle does not follow OKF becomes a
 [finding](glossary.md#finding) on the page about the viewer.
 
@@ -190,12 +190,12 @@ More: [Trust and provenance](details/trust.md).
 
 ## Sources and folders
 
-Knowledge rarely sits in one place. HenniOKF reads bundles from three
+Knowledge rarely sits in one place. The OKF Viewer reads bundles from three
 kinds of [sources](glossary.md#source): a directory on the server, a zip
 file, or a Git repository on GitHub, Gitea or any other host. Each holds
 one bundle or a collection of several. The token of a private repository
 never enters the browser: the admin names a variable, and the server
-holds the value. Every minute HenniOKF looks whether a source changed and
+holds the value. Every minute the OKF Viewer looks whether a source changed and
 builds its index anew if so.
 
 The admin sorts the bundles into [folders](glossary.md#folder), up to
@@ -248,7 +248,7 @@ More: [Style variants](details/styles.md).
 
 ## A door for agents
 
-An agent connects to the MCP endpoint of HenniOKF with its API key. It
+An agent connects to the MCP endpoint of the OKF Viewer with its API key. It
 lists the bundles, searches, reads a page with its trust tier and
 follows links. It also reads the comments, answers them and writes new
 ones on a page, always as its own account. It never changes a page and
@@ -256,7 +256,7 @@ cannot archive a comment.
 
 ![The card of an agent account with its API key "Claude Code", and a new key shown once, covered here](images/api-key.png)
 
-For an agent that needs instructions, HenniOKF delivers them itself:
+For an agent that needs instructions, the OKF Viewer delivers them itself:
 `/agents.md` explains how to connect and which tool to use when, and
 `/llms.txt` is a short orientation for language models. Often it is
 enough to give an agent that one link.
@@ -265,7 +265,7 @@ More: [MCP for agents](details/mcp.md).
 
 ## Installing it
 
-HenniOKF comes as a Docker image. On your own computer, one
+The OKF Viewer comes as a Docker image. On your own computer, one
 `docker run` command starts it. On a server, the repository brings
 Compose files for a setup behind Traefik, with certificates from Let's
 Encrypt and a daily backup of accounts, comments and settings.
@@ -290,11 +290,11 @@ user management that already runs in practice, on an established
 library for sign-in. New code is new risk, even when an AI writes it.
 
 **Stay with the standard.** On the first day I had extensions of the
-format removed again. HenniOKF reads OKF as the standard defines it and
-adds nothing of its own. A bundle that works in HenniOKF works in any
+format removed again. The OKF Viewer reads OKF as the standard defines it and
+adds nothing of its own. A bundle that works in the OKF Viewer works in any
 other OKF tool, and the other way round.
 
-**Never change the source.** HenniOKF reads and never writes a bundle.
+**Never change the source.** The OKF Viewer reads and never writes a bundle.
 Comments and ratings live beside the bundles, in the application. This
 rule made many questions disappear before they came up: there is no
 conflict with Git, no lost edit and no second copy of the truth.
@@ -306,7 +306,7 @@ tests.
 
 # What is open
 
-A good deal. HenniOKF is tested with small bundles, and in the browser
+A good deal. The OKF Viewer is tested with small bundles, and in the browser
 only with Chromium. Fetching from GitHub or Gitea over the network and
 with a token is not covered by the tests yet. Passkeys are built but not
 tested in a real browser, and there is no reset of a forgotten password.
@@ -321,7 +321,7 @@ next thing I want to solve.
 
 # Try it
 
-HenniOKF is open to read: the [glossary](glossary.md) explains every term
+The OKF Viewer is open to read: the [glossary](glossary.md) explains every term
 of this article, and the [details](details/index.md) go deeper, one page
 per feature. If you work with documentation, with AI agents or with
 both, I would like to hear what you would build on a standard for

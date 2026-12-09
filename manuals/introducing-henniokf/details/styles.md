@@ -3,7 +3,7 @@ type: Guide
 title: Style variants
 description: How the admin chooses one look for every page and everyone - OKF, Standard or Elegant - and makes a variant of their own in the editor.
 tags: [styles, layout, fonts]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T12:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T06:15:00Z" }
 ---
 
 # One look for everyone
@@ -31,13 +31,13 @@ of the footer, the fonts, the sizes, the corners and the reading width,
 with a preview. Save the result under a name, choose it, and change or
 delete it later.
 
-The fonts Inter, Space Grotesk and JetBrains Mono come with HenniOKF as
+The fonts Inter, Space Grotesk and JetBrains Mono come with the OKF Viewer as
 files, and the instance serves them itself. Custom variants lie in
 the data directory and are part of the backup.
 
 # What a variant does not change
 
-A variant changes how HenniOKF looks, never what a bundle says. The
+A variant changes how the OKF Viewer looks, never what a bundle says. The
 text of a page, its trust badge and its notices are the same in every
 variant; only colours, fonts and forms differ.
 

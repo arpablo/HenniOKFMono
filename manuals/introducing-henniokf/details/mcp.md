@@ -1,17 +1,17 @@
 ---
 type: Guide
 title: MCP for agents
-description: How an AI agent connects to HenniOKF over the Model Context Protocol with an API key, which tools it gets for reading and for comments, the skill and the resources, and the open descriptions at /agents.md and /llms.txt.
+description: How an AI agent connects to the OKF Viewer over the Model Context Protocol with an API key, which tools it gets for reading and for comments, the skill and the resources, and the open descriptions at /agents.md and /llms.txt.
 tags: [mcp, agents, api-key, llms]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T12:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T06:15:00Z" }
 ---
 
 # The door for agents
 
-An [agent](../glossary.md#agent) reaches HenniOKF at `/mcp`, the
+An [agent](../glossary.md#agent) reaches the OKF Viewer at `/mcp`, the
 endpoint of the [Model Context Protocol](../glossary.md#mcp). It speaks
 the revision 2026-07-28 with skills, and the Streamable HTTP of the 2025
-revisions, without a session. The handbook of HenniOKF gives the
+revisions, without a session. The handbook of the OKF Viewer gives the
 commands for Claude Code and Codex; another client needs the transport
 Streamable HTTP, the address and the key.
 
@@ -20,7 +20,7 @@ Streamable HTTP, the address and the key.
 The endpoint takes only an [API key](../glossary.md#api-key), never a
 browser session, even for reading. The admin creates an account with the
 role agent and a key on its card. The key begins with `okfa_` and is
-shown only once; HenniOKF keeps a hash of it.
+shown only once; the OKF Viewer keeps a hash of it.
 
 ![The card of an agent account with its key "Claude Code", the button Revoke, and a new key shown once, covered here](../images/api-key.png)
 

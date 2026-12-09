@@ -3,7 +3,7 @@ type: Guide
 title: Making your own bundle
 description: The smallest possible bundle, step by step, and how to get it into the viewer.
 tags: [quickstart, okf, bundle, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T23:55:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-09T06:15:00Z" }
 ---
 
 # The smallest bundle in the world
@@ -70,7 +70,7 @@ The simplest way without any tools:
 2. As admin, open the gear in the header, then **Sources**, and add a
    Git source: an id such as `coffee`, the address of the repository,
    and the layout "one bundle". If the repository is private, the source
-   also needs a token; the **HenniOKFManual** explains how.
+   also needs a token; the **OKF Viewer Manual** explains how.
 3. Under **Status**, click **Read now**, or wait a minute.
 4. Under **Folders**, put the new bundle into a folder if you like.
 

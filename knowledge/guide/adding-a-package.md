@@ -3,7 +3,7 @@ type: Guide
 title: Adding a package or an app
 description: The steps for a new package under packages/ or a new application under apps/, from the manifest to the page in this bundle.
 tags: [development, packages, apps]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T23:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-09T06:15:00Z" }
 ---
 
 # A new package
@@ -40,5 +40,5 @@ packages it uses in `transpilePackages`, because they ship TypeScript
 source. It calls `configureIndex()` once at start, for example in
 `instrumentation.ts`. Browser tests lie in `apps/<name>/e2e/` with a
 `playwright.config.ts` in the folder of the application; see the
-[Bundle viewer](../apps/bundle-viewer.md). Images of the application lie
+[OKF Viewer](../apps/bundle-viewer.md). Images of the application lie
 in `apps/<name>/public/`, served by Next.js at the root.

@@ -3,7 +3,7 @@ type: Guide
 title: Comments, ratings and favorites
 description: How users comment on any place of a page in the comment mode, find comments at their place by the speech bubble, reply and see their own list, how the admin archives, and how stars lead to favorites.
 tags: [comments, ratings, favorites]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T12:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T06:15:00Z" }
 ---
 
 # The comment mode
@@ -53,7 +53,7 @@ with the dialog of the place.
 
 ![The list of comments with its filters](../images/comments.png)
 
-A comment is kept by HenniOKF, never in the bundle. Whoever maintains the
+A comment is kept by the OKF Viewer, never in the bundle. Whoever maintains the
 bundle reads the comments and changes the page.
 
 # Ratings and favorites

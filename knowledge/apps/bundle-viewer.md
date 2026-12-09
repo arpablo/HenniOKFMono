@@ -1,14 +1,14 @@
 ---
 type: Application
-title: Bundle viewer
-description: The web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
+title: OKF Viewer
+description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, playwright]
 generated: { by: claude-code/2.1.337, at: "2026-12-09T06:30:00Z" }
 ---
 
 # What it is for
 
-`apps/bundle-viewer` (`@okfmono/bundle-viewer`) is a Next.js application
+The **OKF Viewer**, `apps/bundle-viewer` (`@okfmono/bundle-viewer`), is a Next.js application
 that shows the OKF bundles of its sources, one or many. Which bundles it shows is configured
 in its library, `library.json` in the data directory, seeded from a
 library file on the first start: a list of sources (directories, zip files, Git
@@ -21,9 +21,11 @@ page, an image viewer, and a page about the library.
 It never changes a bundle, needs no account and writes only into its own
 data directory.
 
-With `OKF_BUNDLE` it shows exactly one bundle: the library is seeded with
-that one source, and the start page opens the bundle at once. It uses
-every package of the repository.
+With `OKF_BUNDLE` it shows one path: a bundle, which the start page opens
+at once, a directory of bundles or a zip file; the library is seeded with
+that one source. `npm run viewer -- <path>` in the root of the repository
+(`scripts/viewer.mjs`) sets `OKF_BUNDLE` or `OKF_LIBRARY` from one path and
+starts the development server. It uses every package of the repository.
 
 # The frame and the reading view
 
@@ -79,7 +81,7 @@ The variables of the environment, read by `src/lib/config.ts` and `@okfmono/okf-
 | Variable | Meaning |
 | --- | --- |
 | `OKF_LIBRARY` | the path of the library file that seeds `library.json` in the data directory on the first start; relative paths count from the working directory of the server. Required while that copy does not exist; afterwards a change of the file has no effect. |
-| `OKF_BUNDLE` | the short way to one bundle, a directory or a zip file: it seeds `library.json` with this one source (id `bundle`), in place of `OKF_LIBRARY`. A library of one bundle without folders opens that bundle on `/`. |
+| `OKF_BUNDLE` | the short way to one path: it seeds `library.json` with this one source (id `bundle`), in place of `OKF_LIBRARY`. A zip file is one bundle; a directory is one bundle when it has an `index.md` at its top or no subdirectory holds a Markdown file at its top, else a collection (`oneBundleLibrary()` of `src/lib/store.ts`). A library of one bundle without folders opens that bundle on `/`. |
 | `OKF_DATA` | the directory of the library (`library.json`), of the index (`index.sqlite`) and of fetched and unpacked sources (`storage/`) and of the accounts (`users/`) and the style variants (`styles/`); `.data` by default. It belongs to the application alone. |
 | `OKF_REFRESH_SECONDS` | how often a request looks whether the library or a source changed; 60 by default, at least 5 |
 | `OKF_SETUP_TOKEN` | the token that creates the first admin on the page to sign in while there is no account; afterwards it may be removed |
@@ -96,9 +98,16 @@ into the library file, and the page about the library says only whether it
 is set.
 
 ```bash
+npm run viewer -- <bundle | directory of bundles | zip | library.json>
 OKF_LIBRARY=<path-to-library.json> npm run dev --workspace=apps/bundle-viewer
 # http://localhost:3382
 ```
+
+`npm run viewer` resolves the path against the directory it was called
+in (`INIT_CWD`), takes a `*.json` file as `OKF_LIBRARY` and anything else
+as `OKF_BUNDLE`, removes the other variable, makes and prints an
+`OKF_SETUP_TOKEN` when none is set, and runs `next dev` on port 3382 or
+`PORT`. Without a path it starts `examples/library.json`.
 
 Without `OKF_LIBRARY` and without `library.json` in the data directory
 every page says that no library is configured and names the variable.
@@ -124,7 +133,7 @@ A JSON object, read by `src/lib/library-file.ts`:
 ```
 
 - `title` names the library in the header and on the start page;
-  "OKF Bundle Viewer" without it.
+  "OKF Viewer" (`app.title`) without it.
 - `sources` is the list of sources as `parseSourceList()` of
   [@okfmono/okf-sources](../packages/okf-sources.md) reads it, with the
   same fields and limits (see [Sources](../concepts/sources.md)). A
@@ -135,12 +144,33 @@ A JSON object, read by `src/lib/library-file.ts`:
   folder), an `image` (a JPEG, PNG or WebP file, relative to the library
   file) and `bundles` (slugs). At most three levels and 200 folders; names
   are unique among siblings, regardless of case.
+- The folders may also be written as an outline: a folder holds its
+  subfolders in `folders`, which gives them their `parent`, and may leave
+  out its `id`, which then comes from its name as on `/settings/folders`
+  (a slug of at most 36 characters, `-2`, `-3` … when taken; ids written
+  anywhere in the list count as taken). `outlineFolders()` of
+  `src/lib/folders.ts` makes the flat list from it before
+  `checkFolders()`; a `folders` that is not a list is named as a fault,
+  and a subfolder of a folder without an id is left out.
+
+```json
+"folders": [
+  { "name": "Machines", "image": "covers/machines.webp",
+    "folders": [{ "name": "Lamps", "bundles": ["lamp"] }] }
+]
+```
 
 **The copy in the data directory.** On the first reading, when
 `library.json` is missing in `OKF_DATA`, `src/lib/store.ts` copies the
-library file there and makes the relative paths of `directory`, `file`
-and `image` absolute against the folder of the library file, so that they
-keep pointing at the same place; faulty entries are copied as they are.
+library file there, writes the folders of an outline as the flat list,
+and makes the relative paths of `directory`, `file` and `image` absolute
+against the folder of the library file, so that they keep pointing at the
+same place; faulty entries are copied as they are. It notes the seed,
+`{ "kind": "library" | "bundle", "path": … }`, in `library-seed.json`.
+When a later start names another seed (another kind or path), the copy
+is moved to `library.previous.json` and seeded anew; a copy without that
+note, from before it existed, is never replaced, and neither is one whose
+seed only changed its content.
 From then on the application reads only the copy; relative paths in it
 count from the data directory. The admin changes the sources of the copy
 on `/settings/sources` and its folders on `/settings/folders`.

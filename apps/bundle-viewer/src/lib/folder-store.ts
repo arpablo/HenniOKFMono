@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { slugify } from "@okfmono/okf/slug";
 import type { Config } from "./config";
-import { FOLDER_LIMITS, type Folder, checkFolders } from "./folders";
+import { FOLDER_LIMITS, type Folder, checkFolders, outlineFolders } from "./folders";
 import { imageType } from "./images";
 import { readStoredText, writeWhole } from "./store";
 
@@ -65,7 +65,7 @@ export function storedFolders(config: Config): Stored {
     throw new FolderRejected(409, "library.json is a JSON object.");
   }
   const obj = raw as Record<string, unknown>;
-  const entries = obj.folders === undefined ? [] : obj.folders;
+  const entries = obj.folders === undefined ? [] : outlineFolders(obj.folders);
   if (!Array.isArray(entries)) throw new FolderRejected(409, '"folders" is a list.');
   const checked = checkFolders(entries);
   return { raw: obj, entries, folders: checked.folders, errors: checked.errors };

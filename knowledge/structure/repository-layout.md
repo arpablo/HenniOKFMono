@@ -3,7 +3,7 @@ type: Reference
 title: Repository layout
 description: Every directory and every file of the root of the repository with its task, and the layout inside a package.
 tags: [structure, files, layout]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T06:15:00Z" }
 ---
 
 # The root
@@ -12,7 +12,7 @@ generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
 AGENTS.md              rules and state of knowledge for people and agents
 CLAUDE.md              loads AGENTS.md for Claude Code
 README.md              the short introduction for visitors
-INSTALL.md             installing the bundle viewer on a VPS with Docker and Traefik
+INSTALL.md             installing the OKF Viewer on a VPS with Docker and Traefik
 LICENSE, NOTICE        Apache 2.0 and the attribution notice
 package.json           the workspace: scripts and development dependencies
 package-lock.json      the lock file; install with npm ci

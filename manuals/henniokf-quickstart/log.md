@@ -1,5 +1,8 @@
 # Changes to this bundle
 
+## 2026-12-09
+* **Update**: the application is named OKF Viewer, the bundle OKF Viewer Quickstart; [Installing it](installing.md) starts the source code with `npm run viewer` and a path.
+
 ## 2026-12-08
 * **Update**: [Using it every day](using-it.md) explains the search field of the start page and the folders and bundles as cards.
 * **Update**: screenshots of the viewer on the pages, from the folder `images/`; [Using it every day](using-it.md) explains "Search in", the choice of folders and bundles.

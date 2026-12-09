@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T06:15:00Z" }
 ---
 
 # Running tests
@@ -55,7 +55,7 @@ resolves from the bundle root") refers to
 | `packages/okf-next/test/sync-route.test.ts` | `POST /sync`: the instance token, the session of the admin from the own address, a token in the address, a failed reading, the state of each source (`read`, `cached`, `failed`) |
 | `apps/*/test/contract.test.ts` | the list of routes of each application against its route files (`test-support/routes.ts`), `/llms.txt`, `/agents.md` and `/openapi.json` with the address of the request |
 | `packages/okf-react/test/labels.test.ts` | the labels in both languages: keys, placeholders, every finding code |
-| `apps/bundle-viewer/test/app.test.ts` | the [Bundle viewer](../apps/bundle-viewer.md): configuration, the library file, folders and their tree, addresses, the type of an image, reading several sources, a new index only when a source changed, a missing library file, the copy in the data directory with its seed, the one bundle of `OKF_BUNDLE` as a directory or a zip file that the start page opens, the sources and the folders the admin changes, a cover image uploaded and deleted, the library file of `examples/` |
+| `apps/bundle-viewer/test/app.test.ts` | the [OKF Viewer](../apps/bundle-viewer.md): configuration, the library file, folders and their tree, addresses, the type of an image, reading several sources, a new index only when a source changed, a missing library file, the copy in the data directory with its seed, the path of `OKF_BUNDLE` as a bundle that the start page opens, a directory of bundles or a zip file, a new seed when the path changes, folders written as an outline, the sources and the folders the admin changes, a cover image uploaded and deleted, the library file of `examples/` |
 | `apps/bundle-viewer/test/places.test.ts` | comments and ratings stay with their bundle when two bundles of the same name exchange their slugs; records on the address and an earlier table of ratings get their lasting identity, a bundle gone stays; no bundle changes |
 | `tests/pipeline.test.tsx` | the way of [Using the packages](../guide/using-the-packages.md) |
 | `tests/examples.test.ts` | the bundles of `examples/`: exactly the six, each read without an error, conformant, OKF 0.3, and no key `x-` left in any front matter |
@@ -67,7 +67,7 @@ resolves from the bundle root") refers to
 # Browser tests
 
 `apps/bundle-viewer/e2e/` holds the Playwright specs of the
-[Bundle viewer](../apps/bundle-viewer.md) and the library they read
+[OKF Viewer](../apps/bundle-viewer.md) and the library they read
 (`e2e/library/library.json`). `npm run test:e2e` builds the application,
 starts it (port 3383) with a fresh `.data-e2e`, and runs
 Chromium on a desktop and a phone, with axe (WCAG 2.1 AA) on every page.

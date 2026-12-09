@@ -1,6 +1,6 @@
-# Installing the bundle viewer on a VPS
+# Installing the OKF Viewer on a VPS
 
-This guide puts the bundle viewer (`apps/bundle-viewer`) on a virtual
+This guide puts the OKF Viewer (`apps/bundle-viewer`) on a virtual
 server with Docker, such as a VPS of Hostinger, behind Traefik with a
 certificate of Let's Encrypt. At the end the library answers at
 `https://<subdomain>.<domain>`, you are its admin, and a daily backup runs.
@@ -35,7 +35,7 @@ angle brackets, such as `<subdomain>.<domain>`, stands for your own value.
 | --- | --- |
 | `docker/Dockerfile` | the image: the server of the library on Node 22, with `git` for Git sources, running as the user `node` (UID 1000) on port 3000 |
 | `docker/build.sh` | builds the image with its commit and build time, which `/status` shows |
-| `docker/compose.vps.yml` | the bundle viewer on the VPS, attached to the network of Traefik, with the short service `data-owner` that gives the data directory to UID 1000 before each start |
+| `docker/compose.vps.yml` | the OKF Viewer on the VPS, attached to the network of Traefik, with the short service `data-owner` that gives the data directory to UID 1000 before each start |
 | `docker/compose.traefik.yml` | Traefik itself, for a VPS that has none yet |
 | `docker/vps.env.example` | the template of `docker/.env`, the settings of the VPS |
 | `docker/sources.env.example` | the template of `docker/sources.env`, the tokens of Git sources |
@@ -498,7 +498,7 @@ latest after `OKF_REFRESH_SECONDS`.
 ## Without a terminal: the Docker Manager of Hostinger
 
 On a Hostinger VPS with the template "Ubuntu 24.04 with Docker and
-Traefik", the bundle viewer can be installed in hPanel alone, without a
+Traefik", the OKF Viewer can be installed in hPanel alone, without a
 clone and without a terminal:
 
 1. Point the domain at the VPS (step 2). Traefik of the template runs

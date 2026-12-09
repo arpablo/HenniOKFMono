@@ -1,0 +1,190 @@
+---
+type: Reference
+title: The start configuration
+description: The library file with which the viewer starts - its title, its sources and its folders with their bundles, flat or as an outline - with examples from one path to a full configuration.
+tags: [manual, installation, configuration, folders, sources]
+generated: { by: claude-code/2.1.337, at: "2026-12-09T06:15:00Z" }
+---
+
+# Two ways to start
+
+| You have | You give | Good for |
+| --- | --- | --- |
+| one bundle, a folder of bundles or a zip file | its path: `npm run viewer -- <path>` or `OKF_BUNDLE=<path>` | a quick look, developing a bundle |
+| several sources, folders, a title | a **library file**: `npm run viewer -- <file>.json` or `OKF_LIBRARY=<file>` | everything else |
+
+Both only **seed** the library: on the first start the viewer writes it
+to `library.json` in the data directory, and from then on the admin
+changes sources and folders in the browser
+([Sources](../admins/sources.md), [Folders](../admins/folders.md)). When
+both variables are set, `OKF_BUNDLE` wins.
+
+# One path
+
+A path is enough when the viewer is to show what lies in one place:
+
+- a folder with an `index.md` at its top is **one bundle**; the start
+  page opens it at once;
+- a folder whose subfolders hold Markdown files is a **folder of
+  bundles**; each subfolder is one bundle, named after it;
+- a file ending in `.zip` is one bundle.
+
+```bash
+npm run viewer -- examples                  # the six example bundles
+npm run viewer -- examples/okf-ga4          # one of them
+```
+
+A path makes a library with one source and no folders.
+
+# The library file
+
+A JSON file with three fields:
+
+| Field | Meaning |
+| --- | --- |
+| `title` | optional: the name on the start page and in the tab of the browser; without it "OKF Viewer" |
+| `sources` | required: where the bundles come from, a list |
+| `folders` | optional: the folders and which bundles stand in them, a list |
+
+Relative paths count from the folder of the library file.
+
+## The smallest library
+
+```json
+{
+  "title": "Our handbooks",
+  "sources": [
+    { "id": "handbooks", "kind": "directory", "directory": "handbooks", "layout": "collection" }
+  ]
+}
+```
+
+## Sources
+
+Each source has an `id` (lowercase letters, digits and hyphens) and a
+`kind`:
+
+| `kind` | Fields | Holds |
+| --- | --- | --- |
+| `directory` | `directory`, `layout` | a folder on the server |
+| `zip` | `file` | one bundle in a zip file |
+| `git` | `url`, `layout`, optionally `ref`, `path`, `tokenVariable` | a Git repository |
+
+`layout` says whether the place holds one bundle (`bundle`) or one
+bundle per subfolder (`collection`). The slug of a bundle, its part of
+the address and its name in the folders, comes from the name of its
+folder; a single bundle takes the name of its folder, of its zip file
+without `.zip`, or of the last part of the `path` or the address of its
+repository.
+
+```json
+"sources": [
+  { "id": "handbooks", "kind": "directory", "directory": "handbooks", "layout": "collection" },
+  { "id": "lamp", "kind": "zip", "file": "lamp.zip" },
+  { "id": "docs", "kind": "git", "url": "https://<host>/<owner>/<repo>.git",
+    "ref": "main", "path": "bundles", "layout": "collection",
+    "tokenVariable": "OKF_SOURCE_DOCS" }
+]
+```
+
+The token of a private repository never stands in the file: the source
+names the variable of the environment that holds it, starting with
+`OKF_SOURCE_` ([Settings](settings.md)).
+
+## Folders and what is in them
+
+A folder has a `name`, optionally a cover image `image` (JPEG, PNG or
+WebP) and the list `bundles` with the slugs of the bundles in it.
+Folders only order: a bundle may stand in several folders or in none,
+and a bundle in no folder shows on the start page as a card of its own.
+At most three levels and 200 folders; names are unique among siblings.
+
+Folders can be written in two ways, which may be mixed.
+
+**As an outline.** A folder holds its subfolders in `folders`. The `id`,
+the part of the address of the folder (`/folders/<id>`), may be left
+out; it then comes from the name, as when the admin creates a folder:
+"Maschinen & Geräte" becomes `maschinen-gerate`, and a second
+"Lampen" becomes `lampen-2`.
+
+```json
+"folders": [
+  {
+    "name": "Machines",
+    "image": "covers/machines.jpg",
+    "bundles": ["fina-s1"],
+    "folders": [
+      { "name": "Espresso", "bundles": ["fina-s1", "fina-s2"] },
+      { "name": "Lamps", "bundles": ["lamp"] }
+    ]
+  },
+  { "name": "Handbooks", "bundles": ["henniokf-manual", "henniokf-quickstart"] }
+]
+```
+
+**Flat.** Every folder stands in one list, with its `id`; a subfolder
+names its folder in `parent`. This is the form in which the viewer keeps
+the folders in `library.json`: an outline is turned into it on the
+first start.
+
+```json
+"folders": [
+  { "id": "machines", "name": "Machines", "image": "covers/machines.jpg", "bundles": ["fina-s1"] },
+  { "id": "espresso", "name": "Espresso", "parent": "machines", "bundles": ["fina-s1", "fina-s2"] },
+  { "id": "lamps", "name": "Lamps", "parent": "machines", "bundles": ["lamp"] },
+  { "id": "handbooks", "name": "Handbooks", "bundles": ["henniokf-manual", "henniokf-quickstart"] }
+]
+```
+
+Give the `id` yourself when the address of a folder must stay the same,
+for instance because people keep links to it.
+
+## A full example
+
+```json
+{
+  "title": "Workshop library",
+  "sources": [
+    { "id": "machines", "kind": "directory", "directory": "bundles/machines", "layout": "collection" },
+    { "id": "lamp", "kind": "zip", "file": "bundles/lamp.zip" },
+    { "id": "manuals", "kind": "git", "url": "https://<host>/<owner>/<repo>.git",
+      "path": "manuals", "layout": "collection" }
+  ],
+  "folders": [
+    {
+      "id": "workshop",
+      "name": "Workshop",
+      "image": "covers/workshop.jpg",
+      "folders": [
+        { "name": "Espresso machines", "bundles": ["fina-s1", "fina-s2"] },
+        { "name": "Lighting", "bundles": ["lamp"] }
+      ]
+    },
+    { "name": "Handbooks", "bundles": ["henniokf-manual", "henniokf-quickstart"] }
+  ]
+}
+```
+
+The library of the examples of the repository, `examples/library.json`,
+is another one to copy from.
+
+# When something is wrong
+
+The viewer never refuses a library file for one faulty entry: it leaves
+out the faulty source or folder, and the page **About this viewer**
+names why, such as a folder whose parent does not exist or two folders
+of the same name. A file that is not JSON or has no list `sources` is
+not taken at all; the viewer then keeps the last library it read.
+
+A folder that names a bundle which is not in the library shows without
+it; the admin sees the name under [Folders](../admins/folders.md) and can
+remove it.
+
+# Starting afresh
+
+The data directory notes which path or library file seeded it. Start
+with **another** path or file and the library is seeded anew; the old
+one stays as `library.previous.json` in the data directory. A changed
+**content** of the same library file is not taken, because the admin may
+have changed the library since: delete `library.json` in the data
+directory to take it.

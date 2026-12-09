@@ -1,13 +1,13 @@
 ---
 okf_version: "0.3"
-title: HenniOKFManual
-description: The handbook of the OKF Bundle Viewer for every audience - guests, users, admins and language models - with the quick installation and the installation with Docker.
+title: OKF Viewer Manual
+description: The handbook of the OKF Viewer for every audience - guests, users, admins and language models - with the quick installation and the installation with Docker.
 license: Apache-2.0
 ---
 
-# HenniOKFManual
+# OKF Viewer Manual
 
-This is the handbook of the **OKF Bundle Viewer**, the web application
+This is the handbook of the **OKF Viewer**, the web application
 that shows bundles in the [Open Knowledge Format](https://okf.md) (OKF).
 It is ordered by who you are. Find your row, read its folder, and skip
 the rest.
@@ -22,7 +22,7 @@ the rest.
 | an **LLM**, or the person connecting one | read and comment through MCP | [LLMs](llms/index.md) |
 
 New to OKF and to computers in general? Start with the bundle
-**HenniOKFQuickstart** in the same folder of the viewer; it explains
+**OKF Viewer Quickstart** in the same folder of the viewer; it explains
 everything in plain words. How the code is built is in the bundle
 **HenniOKFMono**.
 

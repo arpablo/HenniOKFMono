@@ -3,12 +3,12 @@ type: Concept
 title: What the viewer does
 description: The functions of the viewer at a glance, what it never does, and where its data lies.
 tags: [manual, overview]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T23:55:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-09T06:15:00Z" }
 ---
 
 # In one sentence
 
-The OKF Bundle Viewer reads bundles in the Open Knowledge Format from
+The OKF Viewer reads bundles in the Open Knowledge Format from
 their sources and shows them as a website, with search, trust display,
 folders, graphs, comments, ratings and an MCP server for language models.
 

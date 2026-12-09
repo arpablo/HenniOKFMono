@@ -1,14 +1,14 @@
 ---
 type: Guide
 title: Sources and folders
-description: Where HenniOKF gets its bundles - directories, zip files and Git repositories, each with one bundle or several - how it keeps them current, how a private repository gets its token, and how the admin sorts bundles into folders.
+description: Where the OKF Viewer gets its bundles - directories, zip files and Git repositories, each with one bundle or several - how it keeps them current, how a private repository gets its token, and how the admin sorts bundles into folders.
 tags: [sources, git, folders, library]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T12:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T06:15:00Z" }
 ---
 
 # The library
 
-An instance of HenniOKF shows the bundles of its
+An instance of the OKF Viewer shows the bundles of its
 [library](../glossary.md#library): a list of sources and, optionally,
 folders. On the first start it is seeded from a library file, or from a
 single bundle. After that the admin changes it in the browser, and the
@@ -38,7 +38,7 @@ The page says whether the variable is set, never its value.
 
 # Keeping current
 
-HenniOKF looks at most every 60 seconds, at a request, whether a source
+The OKF Viewer looks at most every 60 seconds, at a request, whether a source
 changed, and builds its search index anew if so. For a Git source it
 asks for the commit first and fetches only when the commit is new. When
 fetching fails, the last state stays and the reason becomes a finding.

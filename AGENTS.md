@@ -13,10 +13,12 @@ Status 2026-12-09: **one application with accounts, the comment mode, MCP and st
 Tailwind CSS 4), `@okfmono/okf-styles` (the style variants and fonts), and `@okfmono/okf-accounts`, `@okfmono/okf-comments`,
 `@okfmono/okf-mcp` and `@okfmono/okf-next` (the roles user, admin and
 agent, comments, the MCP endpoint, and their pages in Next.js) carry
-`apps/bundle-viewer`, a Next.js web application that shows the bundles
-from the sources of its library in the data directory, seeded from a
-library file (`OKF_LIBRARY`) or from one bundle (`OKF_BUNDLE`, which it
-opens at once) and changed by the admin, sorted into folders. It has a tag
+`apps/bundle-viewer`, the **OKF Viewer**, a Next.js web application that
+shows the bundles from the sources of its library in the data directory,
+seeded from a library file (`OKF_LIBRARY`, with folders flat or as an
+outline) or from one path (`OKF_BUNDLE`: a bundle, which it opens at once,
+a directory of bundles or a zip file; `npm run viewer -- <path>`) and
+changed by the admin, sorted into folders. It has a tag
 cloud, the graph view, sign-in, comments, `/users`, `/mcp` and the style
 variants an admin chooses at `/settings/styles`; `examples/`
 holds six example bundles.
@@ -154,8 +156,10 @@ npm run typecheck   # TypeScript only
 npm run format      # Prettier writes all files
 npx vitest run packages/okf   # the tests of one package
 npm run test:e2e    # the browser tests of the bundle viewer (Playwright)
+npm run viewer -- <path>   # the OKF Viewer on a bundle, a directory of
+                           # bundles, a zip or a library file; port 3382
 OKF_LIBRARY=<file> npm run dev --workspace=apps/bundle-viewer # port 3382
-OKF_BUNDLE=<path> npm run dev --workspace=apps/bundle-viewer  # one bundle
+OKF_BUNDLE=<path> npm run dev --workspace=apps/bundle-viewer  # one path
 ```
 
 ## Pitfalls in nearly every change

@@ -185,4 +185,4 @@ the user management with API keys only for an agent) and
 `labels`. `tests/styles.test.ts` compiles the
 style sheet. The drawing, the full screen, a click on a node and the image
 viewer need a browser; the browser tests of the
-[Bundle viewer](../apps/bundle-viewer.md) cover them.
+[OKF Viewer](../apps/bundle-viewer.md) cover them.

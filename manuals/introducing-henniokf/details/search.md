@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Searching
-description: How the search of HenniOKF finds pages - the field with its suggestions, the choice of folders and bundles under "Search in", the filters, "Current only" and what happens when nothing is found.
+description: How the search of the OKF Viewer finds pages - the field with its suggestions, the choice of folders and bundles under "Search in", the filters, "Current only" and what happens when nothing is found.
 tags: [search, filters, scope]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T12:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T06:15:00Z" }
 ---
 
 # The search field

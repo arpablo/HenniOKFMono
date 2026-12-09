@@ -251,6 +251,13 @@ On 2026-12-06:
 55. **"Explore" in the header menu** (2026-12-09): Graph, Tags and Types
     stand in the main menu under one entry "Explore" ("Erkunden").
     Determination EZ.
+56. **The application is named OKF Viewer; folders in the start
+    configuration; a quick start with one path** (2026-12-09): the name
+    in the documentation and the initial configuration; folders and their
+    bundles can be defined in the start configuration and are described
+    with examples; in a clone of the repository a path to a bundle or to
+    a folder of bundles is enough, a full configuration stays possible.
+    Determinations FA, FB and FC.
 
 ## Determined by Claude, confirmed
 
@@ -1119,4 +1126,35 @@ On 2026-12-08, confirmed with decision 47:
   the open menu, without a further button. The group stands first in the
   menu, where the three links stood.
 
-The next determination gets the letters FA.
+- **FA. What the name OKF Viewer reaches** (decision 56): every text
+  that names the application (`app.title`, the name of the passkeys, the
+  description for agents, the handbooks with their titles, `knowledge/`,
+  `README.md`, `INSTALL.md`) and the title of `examples/library.json` and
+  `library-github.json`. Not renamed, to keep running installations and
+  addresses: the directory `apps/bundle-viewer`, the package
+  `@okfmono/bundle-viewer`, the image and container `okf-bundle-viewer`,
+  the MCP server name, the variable `OKF_BUNDLE_VIEWER_KEY`, the data
+  directory on the VPS, and the slugs of the handbooks
+  (`henniokf-quickstart`, `henniokf-manual`, `introducing-henniokf`).
+  Earlier entries of the logs keep the old names.
+
+- **FB. Folders as an outline** (decision 56): folders were already part
+  of the library file as a flat list with `parent`; it may now also hold
+  subfolders in `folders` and leave out `id`, which comes from the name as
+  on `/settings/folders`. The outline is made flat when the library is
+  seeded, so the admin keeps changing a flat list. No folder takes "every
+  bundle of a source", because the slugs of a Git source are not known
+  before it is fetched.
+
+- **FC. One path for the quick start** (decision 56): `OKF_BUNDLE` takes a
+  directory of bundles as well (a directory with an `index.md` at its top,
+  or without a subdirectory holding Markdown, is one bundle; else a
+  collection), and `npm run viewer -- <path>` sets it, or `OKF_LIBRARY`
+  for a `*.json` file, from the directory it is called in, and makes and
+  prints a setup token when none is set. The data directory notes its
+  seed in `library-seed.json`; another seed seeds the library anew and
+  keeps the old one as `library.previous.json`, so that switching paths
+  works without deleting `.data`. A copy without the note, such as the
+  one on a running VPS, is never replaced.
+
+The next determination gets the letters FD.

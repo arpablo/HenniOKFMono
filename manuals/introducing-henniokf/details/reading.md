@@ -1,14 +1,14 @@
 ---
 type: Guide
 title: Reading a page
-description: How HenniOKF shows a bundle - the start page, the table of contents, the page with its badge, the page panel with Details and the local graph, the phone, and the two languages of the interface.
+description: How the OKF Viewer shows a bundle - the start page, the table of contents, the page with its badge, the page panel with Details and the local graph, the phone, and the two languages of the interface.
 tags: [reading, outline, page panel, local graph]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T12:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T06:15:00Z" }
 ---
 
 # Reading needs no account
 
-HenniOKF shows every [bundle](../glossary.md#bundle) of its library to
+The OKF Viewer shows every [bundle](../glossary.md#bundle) of its library to
 everyone, without signing in. The start page offers a search field over
 every bundle, and below it the [folders](../glossary.md#folder) of the
 top level as small cards, then the bundles that stand in no folder. A
@@ -73,7 +73,7 @@ were in the text.
 # Two languages
 
 **EN | DE** switches the texts of the interface between English and
-German and is remembered for a year. Without a choice, HenniOKF follows
+German and is remembered for a year. Without a choice, the OKF Viewer follows
 the language of the browser. The texts of a bundle stay as the bundle
 wrote them.
 

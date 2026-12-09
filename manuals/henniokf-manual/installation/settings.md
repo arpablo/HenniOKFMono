@@ -3,7 +3,7 @@ type: Reference
 title: Settings
 description: Every variable of the environment, the library file, and the data directory.
 tags: [manual, installation, configuration, environment]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-09T06:15:00Z" }
 ---
 
 # The variables of the viewer
@@ -11,7 +11,7 @@ generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
 | Variable | Meaning |
 | --- | --- |
 | `OKF_LIBRARY` | the library file that seeds `library.json` in the data directory on the first start; afterwards a change of the file has no effect |
-| `OKF_BUNDLE` | one bundle, a directory or a zip file, in place of `OKF_LIBRARY`; the start page opens it |
+| `OKF_BUNDLE` | in place of `OKF_LIBRARY`, one path: a bundle, which the start page opens, a folder of bundles, or a zip file |
 | `OKF_DATA` | the data directory; `.data` beside the server by default, `/data` in the image |
 | `OKF_URL` | the main address, such as `https://<subdomain>.<domain>`; passkeys are bound to its host. Behind Compose it is set from `OKF_HOST` |
 | `OKF_SETUP_TOKEN` | the token that creates the first admin while there is no account; remove it afterwards |
@@ -36,31 +36,40 @@ generated: { by: claude-code/2.1.337, at: "2026-12-08T21:30:00Z" }
 
 # The library file
 
-A JSON file with a title, the sources and, optionally, folders:
+The library file is the start configuration: a title, the sources and the
+folders with their bundles. [The start configuration](start-configuration.md)
+describes it with examples, the folders as an outline among them.
 
 ```json
 {
   "title": "Workshop Library",
   "sources": [
     { "id": "handbooks", "kind": "directory", "directory": "bundles", "layout": "collection" },
-    { "id": "lamp", "kind": "zip", "file": "lamp.zip" },
-    { "id": "docs", "kind": "git", "url": "https://<host>/<owner>/<repo>.git",
-      "layout": "bundle", "tokenVariable": "OKF_SOURCE_DOCS" }
+    { "id": "lamp", "kind": "zip", "file": "lamp.zip" }
   ],
   "folders": [
-    { "id": "machines", "name": "Machines" },
-    { "id": "lamps", "name": "Lamps", "parent": "machines", "bundles": ["lamp"] }
+    { "name": "Machines", "folders": [{ "name": "Lamps", "bundles": ["lamp"] }] }
   ]
 }
 ```
-
-`layout` says whether a source is one bundle (`bundle`) or a folder of
-several (`collection`). The slug of a bundle, its part of the address,
-comes from the name of its directory. Relative paths count from the
-folder of the library file.
 
 > [!IMPORTANT]
 > The library file is only the seed. Once `library.json`
 > lies in the data directory, the admin changes sources and folders in
 > the browser ([Sources](../admins/sources.md),
-> [Folders](../admins/folders.md)).
+> [Folders](../admins/folders.md)). Another library file or path seeds it
+> anew; the old one stays as `library.previous.json`.
+
+# The data directory
+
+It belongs to the viewer alone. Among its files:
+
+| File | Content |
+| --- | --- |
+| `library.json` | the library: sources and folders, as the admin changes them |
+| `library-seed.json` | which library file or path seeded it |
+| `library.previous.json` | the library before it was seeded anew from another seed |
+| `index.sqlite` | the search index, built anew from the sources when it is missing |
+| `storage/` | the fetched Git repositories and unpacked zip files |
+| `folder-images/` | the cover images the admin uploaded |
+| `users/` | accounts, sessions, API keys, comments and ratings |

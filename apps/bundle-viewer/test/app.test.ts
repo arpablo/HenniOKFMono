@@ -13,7 +13,7 @@ import {
   pageAddress,
 } from "../src/lib/addresses";
 import { NotConfigured, readConfig } from "../src/lib/config";
-import { FOLDER_LIMITS, FolderTree, checkFolders } from "../src/lib/folders";
+import { FOLDER_LIMITS, FolderTree, checkFolders, outlineFolders } from "../src/lib/folders";
 import { imageType } from "../src/lib/images";
 import { currentLibrary, readNow, resetLibrary } from "../src/lib/library";
 import { loadLibrary, onlyBundle } from "../src/lib/load";
@@ -170,6 +170,57 @@ describe("the folders", () => {
     expect(errors.join("\n")).toMatch(/"k" is invalid \(name/);
     expect(checkFolders(undefined)).toEqual({ folders: [], errors: [] });
     expect(checkFolders({}).errors).toEqual(['"folders" is a list.']);
+  });
+
+  it("may be written as an outline, with ids from their names", () => {
+    const outline = [
+      {
+        name: "Maschinen & Geräte",
+        image: "covers/m.png",
+        bundles: ["fina-s1"],
+        folders: [
+          { name: "Lampen", bundles: ["lamp"], folders: [{ name: "Alt" }] },
+          { id: "lampen", name: "Taken" },
+        ],
+      },
+      { id: "flat", name: "Flat" },
+      { id: "below", name: "Below", parent: "flat" },
+      { name: "Odd", folders: "none" },
+      7,
+    ];
+    expect(outlineFolders(outline)).toEqual([
+      {
+        id: "maschinen-gerate",
+        name: "Maschinen & Geräte",
+        image: "covers/m.png",
+        bundles: ["fina-s1"],
+      },
+      { id: "lampen-2", name: "Lampen", parent: "maschinen-gerate", bundles: ["lamp"] },
+      { id: "alt", name: "Alt", parent: "lampen-2" },
+      { id: "lampen", name: "Taken", parent: "maschinen-gerate" },
+      { id: "flat", name: "Flat" },
+      { id: "below", name: "Below", parent: "flat" },
+      { id: "odd", name: "Odd", folders: "none" },
+      7,
+    ]);
+    const { folders, errors } = checkFolders(outlineFolders(outline));
+    expect(folders.map((f) => f.id)).toEqual([
+      "maschinen-gerate",
+      "lampen-2",
+      "alt",
+      "lampen",
+      "flat",
+      "below",
+    ]);
+    expect(errors.join("\n")).toMatch(/"odd" is invalid \(folders: a list of folders/);
+    // A subfolder of a folder that cannot get an id is left out, not lifted up.
+    expect(
+      checkFolders(outlineFolders([{ name: " ", folders: [{ name: "Kid" }] }])).folders,
+    ).toEqual([]);
+    expect(outlineFolders(undefined)).toBeUndefined();
+    expect(
+      parseLibraryFile(JSON.stringify({ sources: [], folders: outline })).folders,
+    ).toHaveLength(6);
   });
 
   it("stop at the limit", () => {
@@ -443,6 +494,60 @@ describe("the library in the data directory", () => {
     const loaded = await loadLibrary();
     expect(loaded.state === "ready" && loaded.library.bundles.length).toBe(1);
     expect(onlyBundle(loaded)).toBeNull();
+  });
+
+  it("is seeded from a directory of bundles, and anew when the path changes", async () => {
+    const dir = await library();
+    delete process.env.OKF_LIBRARY;
+    process.env.OKF_BUNDLE = path.join(dir, "bundles");
+    const shelf = await loadLibrary();
+    expect(shelf.state === "ready" && shelf.library.bundles.map((b) => b.slug).sort()).toEqual([
+      "acme",
+      "notes",
+    ]);
+    expect(onlyBundle(shelf)).toBeNull();
+    const data = path.join(dir, "data");
+    expect(JSON.parse(fs.readFileSync(path.join(data, "library-seed.json"), "utf8"))).toEqual({
+      kind: "bundle",
+      path: path.join(dir, "bundles"),
+    });
+    // Another path: the library is seeded anew, the old one kept.
+    resetLibrary();
+    process.env.OKF_BUNDLE = path.join(dir, "bundles", "notes");
+    expect(onlyBundle(await loadLibrary())).toBe("notes");
+    expect(
+      JSON.parse(fs.readFileSync(path.join(data, "library.previous.json"), "utf8")).sources[0]
+        .layout,
+    ).toBe("collection");
+    // The library file seeds it anew too; its outline of folders becomes the flat list.
+    const raw = JSON.parse(fs.readFileSync(path.join(dir, "library.json"), "utf8"));
+    raw.folders = [{ name: "Everything", folders: [{ name: "Lamps", bundles: ["lamp"] }] }];
+    fs.writeFileSync(path.join(dir, "library.json"), JSON.stringify(raw));
+    resetLibrary();
+    delete process.env.OKF_BUNDLE;
+    process.env.OKF_LIBRARY = path.join(dir, "library.json");
+    expect((await currentLibrary()).folders.map((f) => [f.id, f.parent])).toEqual([
+      ["everything", null],
+      ["lamps", "everything"],
+    ]);
+    const stored = JSON.parse(fs.readFileSync(path.join(data, "library.json"), "utf8"));
+    expect(stored.folders[1]).toEqual({
+      name: "Lamps",
+      bundles: ["lamp"],
+      id: "lamps",
+      parent: "everything",
+    });
+  });
+
+  it("keeps a library without a note of its seed, whatever the seed", async () => {
+    const dir = await library();
+    await currentLibrary();
+    fs.rmSync(path.join(dir, "data", "library-seed.json"));
+    resetLibrary();
+    delete process.env.OKF_LIBRARY;
+    process.env.OKF_BUNDLE = path.join(dir, "lamp.zip");
+    expect((await currentLibrary()).title).toBe("Test library");
+    expect(fs.existsSync(path.join(dir, "data", "library.previous.json"))).toBe(false);
   });
 
   it("keeps faulty entries of the seed, so that they are named", () => {

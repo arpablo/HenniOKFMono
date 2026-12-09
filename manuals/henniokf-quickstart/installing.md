@@ -3,7 +3,7 @@ type: Guide
 title: Installing it
 description: Three ways to get the viewer running, from the easiest to the most flexible, and which one to pick.
 tags: [quickstart, installation, docker, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T23:55:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-09T06:15:00Z" }
 ---
 
 # First: do you need to install anything?
@@ -68,7 +68,7 @@ has a **Docker Manager**. Other providers have similar panels.
 > [!NOTE]
 > If the image is private, the server must log in
 > to the image registry once (`docker login ghcr.io`) in the browser
-> terminal of hPanel. The **HenniOKFManual** describes this and the
+> terminal of hPanel. The **OKF Viewer Manual** describes this and the
 > installation with a terminal in detail.
 
 # Way B: on your own computer with Docker Desktop
@@ -107,8 +107,10 @@ container with start and stop buttons.
 # Way C: from the source code
 
 For this you install Node.js 22 or newer and Git, download the code, and
-start a development server. The **HenniOKFManual** explains it under
-"Quick install".
+start a development server with one command, `npm run viewer`. After it
+you may give the path of your own bundle or of a folder of bundles:
+`npm run viewer -- ../my-bundle`. The **OKF Viewer Manual** explains it
+under "Quick install".
 
 # Did it work?
 

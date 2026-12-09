@@ -362,6 +362,22 @@ Update after every step.
   button that opens them as a small list; on a phone under the word in the
   open menu (decision 55, determination EZ, `MenuGroup`).
 
+## 2026-12-09: the OKF Viewer and its start configuration
+
+- The application is named **OKF Viewer** in the interface, for passkeys
+  and agents, in the handbooks (OKF Viewer Quickstart, OKF Viewer Manual,
+  Introducing the OKF Viewer), `knowledge/`, `README.md`, `INSTALL.md` and
+  the library files of `examples/`; directory, package, image, container
+  and the slugs of the handbooks keep their names (decision 56,
+  determination FA).
+- `npm run viewer -- <path>` starts the development server on a bundle,
+  a directory of bundles, a zip file or a library file; `OKF_BUNDLE`
+  takes a directory of bundles too. The library file may write its
+  folders as an outline; another seed seeds the library anew, the old one
+  kept as `library.previous.json` (determinations FB, FC). The new page
+  "The start configuration" of the manual describes it with examples.
+- The screenshots of the handbooks are taken anew with the new name.
+
 ## Open
 
 - The bundle viewer is tested with small bundles

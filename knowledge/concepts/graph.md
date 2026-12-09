@@ -3,7 +3,7 @@ type: Concept
 title: The graph
 description: The graph of a bundle and the local graph of a page, which pages and links they hold, the colours by type, the drawing in the browser, the list for readers without a canvas, and what the application adds.
 tags: [graph, bundle, local-graph, sigma, accessibility]
-generated: { by: claude-code/2.1.337, at: "2026-12-09T06:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-09T06:15:00Z" }
 ---
 
 # Two graphs, both inside one bundle
@@ -85,6 +85,6 @@ and the list stays.
   `graphFor()` answers. The bundle comes from the route of the
   application.
 - The panel `LocalGraph` on a reading page, with the address of that route
-  as `src`; the panel adds `depth`. The bundle viewer shows it with
+  as `src`; the panel adds `depth`. The OKF Viewer shows it with
   `embedded` in the view "Graph" of the panel of the page, which mounts it
   only while that view is chosen.

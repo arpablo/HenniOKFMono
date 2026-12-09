@@ -15,27 +15,31 @@ the [Open Knowledge Format](https://okf.md) (OKF).
 | `@okfmono/okf-mcp` | an MCP server over the index for agents with an API key, with tools to read and answer comments: the protocol 2026-07-28 with skills, and the revisions of 2025 without a session |
 | `@okfmono/okf-next` | accounts, comments, style variants and the MCP endpoint in Next.js: the environment, server actions, pages, the routes of the accounts, of the style variants and of MCP |
 
-The application `apps/bundle-viewer` is built from them: it shows the
-bundles of its sources, sorted into folders, or with `OKF_BUNDLE` exactly
-one bundle, which its start page then opens. It has a tag cloud and the
+The application built from them is the **OKF Viewer** in
+`apps/bundle-viewer`: it shows the bundles of its sources, sorted into
+folders, or the bundles of one path. It has a tag cloud and the
 graph view, sign-in with the roles user, admin and agent, a comment mode on
 every page, the user management at `/users`, and the MCP endpoint `/mcp`
 for agents with an API key; the first admin is created on the page
-`/sign-in` with the setup token `OKF_SETUP_TOKEN`. [`examples/`](examples/README.md) holds five example bundles
+`/sign-in` with the setup token `OKF_SETUP_TOKEN`. [`examples/`](examples/README.md) holds six example bundles
 and a library file for them:
 
 ```bash
 npm ci
 npm run check
-OKF_LIBRARY=<path-to-library.json> npm run dev --workspace=apps/bundle-viewer
-# http://localhost:3382; see knowledge/apps/bundle-viewer.md
-OKF_LIBRARY=../../examples/library.json npm run dev --workspace=apps/bundle-viewer
-OKF_BUNDLE=<path-to-bundle> npm run dev --workspace=apps/bundle-viewer
-# one bundle, a directory or a .zip file
+npm run viewer                          # the examples, http://localhost:3382
+npm run viewer -- <path-to-bundle>      # one bundle, which the start page opens
+npm run viewer -- <directory-of-bundles> # one bundle per subdirectory
+npm run viewer -- <path-to-library.json> # the full start configuration
 npm run test:e2e   # the browser tests
 ```
 
-[`INSTALL.md`](INSTALL.md) puts the bundle viewer on a VPS with Docker and
+The library file names the sources and the folders with their bundles,
+flat or as an outline; the handbook describes it with examples in
+[`manuals/henniokf-manual/installation/start-configuration.md`](manuals/henniokf-manual/installation/start-configuration.md),
+the code in [`knowledge/apps/bundle-viewer.md`](knowledge/apps/bundle-viewer.md).
+
+[`INSTALL.md`](INSTALL.md) puts the OKF Viewer on a VPS with Docker and
 Traefik, step by step.
 
 The folder [`knowledge/`](knowledge/index.md) is an OKF bundle that
@@ -43,12 +47,14 @@ explains the structure and the packages of this repository, for people and
 for language models. Start with
 [`knowledge/guide/start-here.md`](knowledge/guide/start-here.md).
 
-The folder [`manuals/`](manuals/) holds two more bundles for the people
-who use the viewer: [`henniokf-quickstart`](manuals/henniokf-quickstart/index.md),
-the viewer and OKF in plain words for beginners, and
-[`henniokf-manual`](manuals/henniokf-manual/index.md), the handbook for
+The folder [`manuals/`](manuals/) holds more bundles for the people
+who use the viewer: the OKF Viewer Quickstart
+([`henniokf-quickstart`](manuals/henniokf-quickstart/index.md)), the viewer
+and OKF in plain words for beginners, the OKF Viewer Manual
+([`henniokf-manual`](manuals/henniokf-manual/index.md)), the handbook for
 guests, users, admins and language models, with the quick installation
-and the installation with Docker.
+and the installation with Docker, the article Introducing the OKF Viewer
+and the draft of the OKF Structured Concept Profile.
 
 Licensed under the Apache License 2.0; see [LICENSE](LICENSE) and
 [NOTICE](NOTICE).

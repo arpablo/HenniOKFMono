@@ -1,14 +1,14 @@
 ---
 type: Guide
 title: Installing with Docker
-description: How HenniOKF comes as a Docker image, how to run it on your own computer with one command, how to run it on a server behind Traefik with Compose, and how the daily backup works.
+description: How the OKF Viewer comes as a Docker image, how to run it on your own computer with one command, how to run it on a server behind Traefik with Compose, and how the daily backup works.
 tags: [installation, docker, backup]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T12:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T06:15:00Z" }
 ---
 
 # The image
 
-HenniOKF comes as a Docker image: Node 22 with Git, running as an
+The OKF Viewer comes as a Docker image: Node 22 with Git, running as an
 ordinary user on port 3000, with its
 [data directory](../glossary.md#data-directory) at `/data`. A workflow
 of the repository builds it after every green check and publishes it to
@@ -55,7 +55,7 @@ short:
 ![The settings of the admin as tiles: users, layout, status, sources and folders](../images/settings.png)
 
 A guide in the repository, `INSTALL.md`, describes every step with its
-checks, and the handbook of HenniOKF also covers an installation without
+checks, and the handbook of the OKF Viewer also covers an installation without
 a terminal.
 
 # The backup
@@ -68,7 +68,7 @@ backup function of SQLite and checked. Archives are kept for 14 days, and
 older ones are removed only after a backup that succeeded.
 
 The search index and the fetched sources are not part of the backup.
-HenniOKF builds them anew when they are missing.
+The OKF Viewer builds them anew when they are missing.
 
 # Updates
 

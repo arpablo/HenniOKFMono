@@ -1,19 +1,19 @@
 ---
 okf_version: "0.3"
-title: HenniOKFQuickstart
-description: The OKF Bundle Viewer in plain words, for people with little IT know-how - what it is for, what the Open Knowledge Format is, how to install it and how to use it.
+title: OKF Viewer Quickstart
+description: The OKF Viewer in plain words, for people with little IT know-how - what it is for, what the Open Knowledge Format is, how to install it and how to use it.
 license: Apache-2.0
 ---
 
-# HenniOKFQuickstart
+# OKF Viewer Quickstart
 
 Welcome! This little book is for you if you have heard of the **OKF
-Bundle Viewer**, want to use it, and do not want to become a computer
+Viewer**, want to use it, and do not want to become a computer
 expert to do so. No prior knowledge needed. Every new word is explained
 the first time it shows up, and the glossary at the end collects them
 all.
 
-You are reading this book in the OKF Bundle Viewer itself, and the book
+You are reading this book in the OKF Viewer itself, and the book
 is a bundle in the Open Knowledge Format. So while you learn about the
 viewer, you are already using it.
 
@@ -40,13 +40,13 @@ Read the pages in this order. Each takes five to ten minutes.
 9. [Ten things to remember](ten-things.md) - the whole book on one page.
 
 Look words up in the glossary, the last page of the list below. The
-detailed handbook for every role is the bundle **HenniOKFManual** in the
+detailed handbook for every role is the bundle **OKF Viewer Manual** in the
 same folder of the viewer.
 
 # Pages
 
 * [Start here](start-here.md) - How this book works, who it is for, and what the boxes Tip, Important, Warning and Note mean.
-* [What the viewer is for](what-it-is-for.md) - The problem the OKF Bundle Viewer solves, what it does and does not do, and who uses it.
+* [What the viewer is for](what-it-is-for.md) - The problem the OKF Viewer solves, what it does and does not do, and who uses it.
 * [OKF in plain words](okf-in-plain-words.md) - The Open Knowledge Format without jargon: bundles, pages, the label at the top of a page, folders and links.
 * [Can I trust this page?](trust-marks.md) - The badges of trust and the marks of a page's life - draft, deprecated, due for review - in plain words.
 * [Installing it](installing.md) - Three ways to get the viewer running, from the easiest to the most flexible, and which one to pick.

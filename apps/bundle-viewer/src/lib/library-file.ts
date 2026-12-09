@@ -1,5 +1,5 @@
 import { type Source, parseSourceList } from "@okfmono/okf-sources/source";
-import { type Folder, checkFolders } from "./folders";
+import { type Folder, checkFolders, outlineFolders } from "./folders";
 
 /**
  * The library file: a JSON object with an optional `title`, the list
@@ -24,6 +24,15 @@ import { type Folder, checkFolders } from "./folders";
  *     { "id": "lamps", "name": "Lamps", "parent": "machines", "bundles": ["lamp"] }
  *   ]
  * }
+ * ```
+ *
+ * The folders may also be written as an outline, a folder with its
+ * subfolders in `folders` and without `id` (`outlineFolders`):
+ *
+ * ```json
+ * "folders": [
+ *   { "name": "Machines", "folders": [{ "name": "Lamps", "bundles": ["lamp"] }] }
+ * ]
  * ```
  */
 
@@ -66,7 +75,7 @@ export function parseLibraryFile(json: string): LibraryFile {
   if (typeof raw.title === "string" && raw.title.trim()) title = raw.title.trim().slice(0, 120);
   else if (raw.title !== undefined) errors.push('"title" is a text.');
   const list = parseSourceList(JSON.stringify({ sources: raw.sources }));
-  const folders = checkFolders(raw.folders);
+  const folders = checkFolders(outlineFolders(raw.folders));
   return {
     title,
     sources: list.sources,

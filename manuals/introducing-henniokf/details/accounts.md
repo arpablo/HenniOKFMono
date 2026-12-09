@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Accounts and roles
-description: Who may do what in HenniOKF - guests, users, admins and agents - how the first admin is created, how the admin manages accounts, and how passkeys replace the password.
+description: Who may do what in the OKF Viewer - guests, users, admins and agents - how the first admin is created, how the admin manages accounts, and how passkeys replace the password.
 tags: [accounts, roles, passkeys, security]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T12:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T06:15:00Z" }
 ---
 
 # Four audiences, three roles
@@ -27,7 +27,7 @@ keys, sources, folders, the look and the status belong to the
 
 There is no registration. As long as there is no account, the page to
 sign in shows **Create the first admin**. It needs the setup token of
-the installation, a secret word set by whoever installs HenniOKF. After
+the installation, a secret word set by whoever installs the OKF Viewer. After
 the first admin exists, the token is removed from the settings.
 
 ![The form for the first admin with the setup token, name, username and password](../images/first-admin.png)
