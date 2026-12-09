@@ -3,7 +3,7 @@ type: Guide
 title: Start here
 description: The repository in one page, the four packages in one line each, the rules that matter most, and how to read this bundle as a person or a language model.
 tags: [overview, onboarding, agents]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T06:15:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T07:30:00Z" }
 ---
 
 # What this repository is
@@ -12,7 +12,7 @@ An npm workspace of four TypeScript packages for applications that work with
 OKF bundles, and in `apps/` the application built from them: the
 [OKF Viewer](../apps/bundle-viewer.md), which shows the bundles of
 configured sources, sorted into folders, or one configured bundle. It has
-a tag cloud and the graph view. `examples/` holds six example bundles and a library file
+a tag cloud and the graph view. `examples/` holds eight example bundles and a library file
 that shows them in the OKF Viewer, together with this bundle and the
 two handbooks of `manuals/` (a quickstart for beginners and a manual for
 every role) and an article that presents the viewer, in the folder

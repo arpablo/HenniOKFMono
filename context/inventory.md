@@ -203,6 +203,7 @@ State: 2026-12-06.
 | `okf-acme-retail/`, `okf-ga4/`, `okf-stackoverflow/`, `okf-crypto-bitcoin/` | the example bundles of the OKF project, Apache 2.0, keys `x-` removed |
 | `fina-s1/` | the bundle of a coffee machine, CC BY 4.0, keys `x-` removed |
 | `fina-s2/` | the bundle of a variant of that machine with a steam boiler, made from `fina-s1/`, CC BY 4.0 |
+| `fina-s1-scp/`, `fina-s2-scp/` | copies of `fina-s1/` and `fina-s2/` with the map `x-okf-scp` of the Structured Concept Profile; shared pages share their concept id |
 | `LICENSE-APACHE-2.0`, `THIRD-PARTY.md`, `README.md` | licence, origins and changes, how to show them |
 | `library.json` | a library file for `apps/bundle-viewer` with three folders, `../knowledge` and `../manuals` (collection) as further sources |
 | `library-github.json` | the same library from GitHub, with the token in `OKF_SOURCE_OKFMONO` |

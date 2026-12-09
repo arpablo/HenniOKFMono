@@ -11,7 +11,11 @@
       "name": "The OKF project",
       "bundles": ["okf-acme-retail", "okf-ga4", "okf-stackoverflow", "okf-crypto-bitcoin"]
     },
-    { "id": "machines", "name": "Machines", "bundles": ["fina-s1", "fina-s2"] },
+    {
+      "id": "machines",
+      "name": "Machines",
+      "bundles": ["fina-s1", "fina-s2", "fina-s1-scp", "fina-s2-scp"]
+    },
     {
       "id": "knowledge",
       "name": "Knowledge",

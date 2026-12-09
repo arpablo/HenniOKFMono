@@ -261,6 +261,11 @@ On 2026-12-06:
 57. **"Read now" where the admin looks for it** (2026-12-09): the button
     that reads the sources anew stands on "About this viewer" and on
     "Sources" too, not only on the status page.
+58. **The espresso machines with the profile** (2026-12-09): copies of
+    `fina-s1` and `fina-s2` that use the OKF Structured Concept Profile.
+    A page that says the same in both manuals carries the same concept
+    id and revision in both; a page whose content differs for the Fina
+    S2 is a concept of its own with an id of its own. Determination FD.
 
 ## Determined by Claude, confirmed
 
@@ -1160,4 +1165,15 @@ On 2026-12-08, confirmed with decision 47:
   works without deleting `.data`. A copy without the note, such as the
   one on a running VPS, is never replaced.
 
-The next determination gets the letters FD.
+- **FD. The copies with the profile** (decision 58) lie in
+  `examples/fina-s1-scp/` and `examples/fina-s2-scp/`, in the folder
+  Machines; their titles end in " (SCP)", the root `index.md` gains a
+  paragraph on the profile and the log an entry. Every concept has an id
+  `urn:uuid:` (random, version 4) and revision 1, the root `profile:
+  "0.1"` and `lang: en`. A page counts as the same in both manuals when
+  its text is the same but for the name of the machine and `generated`;
+  so 18 pages share their id, and 14 of the Fina S2 have their own.
+  `about-this-manual.md` of the Fina S2 is one of them, since it names
+  the variant. `tests/examples.test.ts` checks the rule.
+
+The next determination gets the letters FE.

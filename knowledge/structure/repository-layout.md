@@ -3,7 +3,7 @@ type: Reference
 title: Repository layout
 description: Every directory and every file of the root of the repository with its task, and the layout inside a package.
 tags: [structure, files, layout]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T06:15:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T07:30:00Z" }
 ---
 
 # The root
@@ -25,7 +25,8 @@ eslint.config.mjs      lint rules
 packages/              the reusable packages
 apps/                  the application built from the packages: bundle-viewer
 examples/              example bundles: four of the OKF project, fina-s1 and its
-                       variant fina-s2, with their licences, THIRD-PARTY.md, library.json (with
+                       variant fina-s2, their copies with the Structured
+                       Concept Profile (fina-s1-scp, fina-s2-scp), with their licences, THIRD-PARTY.md, library.json (with
                        knowledge/ and manuals/ as further sources) and
                        library-github.json
 tests/                 tests across packages, and the test of knowledge/

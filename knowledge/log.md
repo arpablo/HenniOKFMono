@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-09
+* **Update**: `examples/` gains `fina-s1-scp` and `fina-s2-scp`, copies of the two manuals of the espresso machine with the map `x-okf-scp` of the OKF Structured Concept Profile: a concept id `urn:uuid:` and revision 1 on every concept, the same id where both manuals say the same, an id of its own where the Fina S2 differs. They are in the folder Machines of `library.json` and `library-github.json`; `tests/examples.test.ts` checks them. [Repository layout](structure/repository-layout.md), [Start here](guide/start-here.md) and [Tests](reference/testing.md) follow.
 * **Update**: `scripts/manual-screenshots.mjs` of the [OKF Viewer](apps/bundle-viewer.md) takes two pictures for the article alone, `trust-reviewed` and `trust-provenance`: a page with the badge Human-reviewed and its provenance in the panel.
 * **Update**: "Read now" (`ReadNowButton` with `readSourcesNow`) stands in the [OKF Viewer](apps/bundle-viewer.md) also on `/about`, for whoever may see the status, and on `/settings/sources`, besides `/status`.
 * **Update**: `scripts/manual-screenshots.mjs` of the [OKF Viewer](apps/bundle-viewer.md) also writes a picture into `images/` of the article `introducing-henniokf` when it holds one of that name.

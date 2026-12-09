@@ -34,3 +34,9 @@ The folder `fina-s2/` is derived from `fina-s1/`, under the same licence:
 the manual of a variant of the machine with a steam boiler in place of
 the thermoblock. Its log names the pages that changed in content; the
 photos and signs are those of `fina-s1/`.
+
+The folders `fina-s1-scp/` and `fina-s2-scp/` are copies of `fina-s1/`
+and `fina-s2/`, under the same licence, with the map `x-okf-scp` of the
+OKF Structured Concept Profile added to the front matter, " (SCP)" added
+to the title, a paragraph on the profile in the root `index.md` and an
+entry in the log. Everything else is unchanged.
