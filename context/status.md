@@ -403,6 +403,16 @@ Update after every step.
   info sign of the header leads there). Texts from the article
   `introducing-henniokf`; determination FF, unconfirmed.
 
+## 2026-12-09: a second article, on the profile
+
+- `manuals/introducing-henniokf` holds a second article,
+  `structured-concept-profile.md`: why the OKF Structured Concept Profile
+  exists, what it adds, what it is meant to do in the OKF Viewer and for
+  agents (described as planned, since no package reads the profile yet),
+  and why it stays simple. Its examples use readable URNs and it explains
+  why `urn:uuid:` is recommended. A generated photo
+  `photo-two-machines.jpg`; five terms more in the glossary.
+
 ## 2026-12-09: the profile in the index and on a page
 
 - Step 2 of decision 63: the index keeps the declaration of the
