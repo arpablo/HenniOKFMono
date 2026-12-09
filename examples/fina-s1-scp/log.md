@@ -1,7 +1,7 @@
 # Update Log
 
 ## 2026-12-09
-* **Create**: this copy of `fina-s1` with the OKF Structured Concept Profile, draft 0.1: the map `x-okf-scp` at the root (profile, language) and on every concept (concept id, revision). Nothing else is changed. Pages that are the same in both manuals carry the same concept id and revision; a page whose content differs for the Fina S2 is a concept of its own with an id of its own.
+* **Create**: this copy of `fina-s1` with the OKF Structured Concept Profile, draft 0.1: the map `x-okf-scp` at the root (profile, language) and on every concept (concept id, revision). Nothing else is changed. Pages whose text is the same in both manuals carry the same concept id and revision; a page whose text differs for the Fina S2, if only in the name of the machine, is a concept of its own with an id of its own and the relation `variant-of` to its page of the Fina S1.
 
 ## 2026-12-01
 * **Update**: [Reading the pressure gauge](operation/reading-the-pressure-gauge.md) no longer names a pressure of over 11 bar, which the overpressure valve rules out. Now the needle reaches 9.5 bar at once, and the espresso only drips. Corrected in the German source as well.
