@@ -41,12 +41,12 @@ test.describe("the first visit", () => {
 });
 
 test.describe("the page", () => {
-  test("shows the chapters, the roles, the figures and loads every image", async ({ page }) => {
+  test("shows the chapters, the roles, the facts and loads every image", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/welcome");
-    await expect(page.locator(".welcome-roof").first()).toContainText("OKF Viewer");
+    await expect(page.locator("h1")).toContainText("Welcome to the OKF Viewer");
     await expect(page.locator("article.welcome-chapter")).toHaveCount(6);
-    await expect(page.locator(".welcome-figure")).toHaveCount(3);
+    await expect(page.locator(".welcome-facts li")).toHaveCount(3);
     for (const img of await page.locator(".welcome img").all()) {
       await img.scrollIntoViewIfNeeded();
       await expect
@@ -75,6 +75,18 @@ test.describe("the page", () => {
       "href",
       "/agents.md",
     );
+  });
+
+  test("the demonstration shows the tier that is chosen", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/welcome");
+    const shown = page.locator(".welcome-tier").filter({ visible: true });
+    await expect(shown).toHaveCount(1);
+    await expect(shown.locator(".welcome-badge")).toHaveText("Human-reviewed");
+    await page.getByRole("radio", { name: "Unverified" }).check({ force: true });
+    await expect(shown).toHaveCount(1);
+    await expect(shown.locator(".welcome-badge")).toHaveText("Unverified");
+    await expect(shown.locator(".welcome-yaml")).toContainText("2026-12-06");
   });
 
   test("is readable without JavaScript", async ({ browser, baseURL }) => {

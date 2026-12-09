@@ -1208,4 +1208,13 @@ On 2026-12-08, confirmed with decision 47:
   are the hero and start page photos of the earlier application, the
   tiles of `public/settings/` and two photos of the article as WebP.
 
-The next determination gets the letters FG.
+- **FG. The intro after blitztext.de** (2026-12-09, asked for by the
+  user): the stage takes the pattern of that page (a grid with a wash of
+  colour, a pill above the heading, the last line of the heading as a
+  gradient, round buttons with icons, a line of facts, an interactive
+  window beside it with pills to switch). The window shows the trust
+  tier from front matter, the one thing this viewer adds; the examples
+  are invented (`human:lena`, `process:link-check`). The photo of the
+  stage and the section of figures fell away.
+
+The next determination gets the letters FH.

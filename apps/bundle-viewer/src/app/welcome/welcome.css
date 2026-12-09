@@ -82,30 +82,105 @@
 
 /* ---------- The stage ---------- */
 
+/*
+ * A fine grid on a soft wash of the accent colour, fading out downwards,
+ * behind the text and the demonstration.
+ */
 .welcome-stage {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  gap: 2.5rem;
+  gap: 3rem;
   align-items: center;
   max-width: var(--container-okf-page);
   margin: 0 auto;
-  padding: 4rem 1.5rem 3rem;
+  padding: 3.5rem 1.5rem 3rem;
 }
 
-@media (min-width: 900px) {
+.welcome-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+        to right,
+        color-mix(in srgb, var(--color-okf-line) 55%, transparent) 1px,
+        transparent 1px
+      )
+      0 0 / 48px 48px,
+    linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--color-okf-line) 55%, transparent) 1px,
+        transparent 1px
+      )
+      0 0 / 48px 48px,
+    radial-gradient(
+      ellipse 60% 70% at 15% 10%,
+      color-mix(in srgb, var(--color-okf-accent) 14%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 60% at 90% 30%,
+      color-mix(in srgb, var(--color-okf-accent) 10%, transparent),
+      transparent 70%
+    );
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+}
+
+@media (min-width: 960px) {
   .welcome-stage {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 4rem;
     min-height: calc(100dvh - 5rem);
-    padding: 3rem 1.5rem 5rem;
+    padding: 3rem 1.5rem 4rem;
   }
 }
 
+/* The small pill above the heading. */
+.welcome-news {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 100%;
+  padding: 0.3rem 0.85rem 0.3rem 0.3rem;
+  border: 1px solid var(--color-okf-line);
+  border-radius: 999px;
+  background: var(--color-okf-canvas);
+  font-family: var(--font-okf-body);
+  font-size: 0.875rem;
+  color: var(--color-okf-text);
+  text-decoration: none;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-okf-ink) 6%, transparent);
+  transition:
+    border-color 200ms ease,
+    transform 200ms ease;
+}
+
+.welcome-news:hover {
+  border-color: var(--color-okf-accent);
+  transform: translateY(-1px);
+}
+
+.welcome-news__tag {
+  flex: none;
+  white-space: nowrap;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--color-okf-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-okf-canvas);
+}
+
 .welcome-title {
-  margin: 1.25rem 0 0;
+  margin: 1.75rem 0 0;
   font-family: var(--font-okf-display);
-  font-size: clamp(2.8rem, 6.5vw, 5.5rem);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.02em;
+  font-size: clamp(3rem, 7vw, 5.75rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
   color: var(--color-okf-ink);
 }
 
@@ -113,70 +188,25 @@
   display: block;
 }
 
-/* The last line carries a marker that draws itself. */
+/* The last line in the accent, running into a lighter shade of it. */
 .welcome-line:last-child {
   width: fit-content;
+  padding-bottom: 0.08em;
   color: var(--color-okf-accent);
-  background: linear-gradient(var(--color-okf-accent-soft), var(--color-okf-accent-soft))
-    no-repeat 0 88% / 100% 0.32em;
-  animation:
-    welcome-enter 280ms ease-out both,
-    welcome-marker 700ms cubic-bezier(0.2, 0.8, 0.2, 1) 900ms both;
-  animation-delay: calc(var(--welcome-i, 0) * 90ms), 900ms;
-}
-
-@keyframes welcome-marker {
-  from {
-    background-size: 0% 0.32em;
-  }
-}
-
-.welcome-stage__visual {
-  position: relative;
-}
-
-.welcome-stage__image {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--color-okf-line);
-  border-radius: var(--radius-okf-lg);
-  background: var(--color-okf-surface);
-}
-
-.welcome-stage__image img {
-  display: block;
-  width: 100%;
-  height: auto;
-  transform: translate3d(0, var(--welcome-y, 0), 0) scale(1.14);
-  animation: welcome-drift 20s ease-in-out infinite alternate;
-}
-
-/* The photo of the stage breathes slowly, and a band of light crosses it once. */
-@keyframes welcome-drift {
-  to {
-    scale: 1.06;
-  }
-}
-
-.welcome-stage__image::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
   background: linear-gradient(
-    105deg,
-    transparent 40%,
-    color-mix(in srgb, var(--color-okf-canvas) 45%, transparent) 50%,
-    transparent 60%
+    100deg,
+    var(--color-okf-accent) 10%,
+    color-mix(in srgb, var(--color-okf-accent) 45%, var(--color-okf-canvas)) 95%
   );
-  transform: translateX(-100%);
-  animation: welcome-sweep 1100ms ease-out 700ms 1 both;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-@keyframes welcome-sweep {
-  to {
-    transform: translateX(100%);
-  }
+.welcome-stage .welcome-lead {
+  max-width: 34rem;
+  font-family: var(--font-okf-body);
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
 }
 
 .welcome-buttons {
@@ -189,47 +219,301 @@
 .welcome-button {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
   padding: 0.8rem 1.4rem;
   border: 1px solid var(--color-okf-accent);
-  border-radius: var(--radius-okf-lg);
+  border-radius: 999px;
   background: var(--color-okf-accent);
   font-family: var(--font-okf-body);
   font-size: 1rem;
   font-weight: 600;
   color: var(--color-okf-canvas);
   text-decoration: none;
+  box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--color-okf-accent) 70%, transparent);
   transition:
     background-color 200ms ease,
+    box-shadow 200ms ease,
     transform 200ms ease;
 }
 
-.welcome-button span {
-  transition: transform 200ms ease;
-}
-
 .welcome-button:hover {
-  background: var(--color-okf-accent-soft);
-  border-color: var(--color-okf-accent-soft);
+  background: var(--color-okf-accent-hover);
+  border-color: var(--color-okf-accent-hover);
   transform: translateY(-1px);
 }
 
-.welcome-button:hover span {
-  transform: translateX(3px);
-}
-
 .welcome-button--quiet {
-  background: transparent;
-  color: var(--color-okf-accent);
+  border-color: var(--color-okf-line);
+  background: var(--color-okf-canvas);
+  color: var(--color-okf-ink);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-okf-ink) 6%, transparent);
 }
 
 .welcome-button--quiet:hover {
+  border-color: var(--color-okf-accent);
+  background: var(--color-okf-canvas);
+}
+
+.welcome-meta {
+  margin: 1rem 0 0;
+  font-family: var(--font-okf-body);
+  font-size: 0.85rem;
+  color: var(--color-okf-muted);
+}
+
+.welcome-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-okf-body);
+  font-size: 0.9rem;
+  color: var(--color-okf-muted);
+}
+
+.welcome-facts strong {
+  font-weight: 700;
+  color: var(--color-okf-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- The demonstration: a page and its trust tier ---------- */
+
+.welcome-demo {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+}
+
+.welcome-window {
+  width: 100%;
+  max-width: 27rem;
+  overflow: hidden;
+  border: 1px solid var(--color-okf-line);
+  border-radius: 1rem;
+  background: var(--color-okf-canvas);
+  box-shadow:
+    0 30px 60px -25px color-mix(in srgb, var(--color-okf-ink) 30%, transparent),
+    0 0 0 6px color-mix(in srgb, var(--color-okf-accent) 6%, transparent);
+}
+
+.welcome-window__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--color-okf-line);
+  font-family: var(--font-okf-body);
+  font-size: 0.8rem;
+  color: var(--color-okf-muted);
+}
+
+.welcome-window__dots {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.welcome-window__dots i {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--color-okf-line);
+}
+
+.welcome-window__name {
+  flex: 1;
+  text-align: center;
+  font-family: var(--font-okf-mono);
+}
+
+.welcome-window__tag {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
   background: var(--color-okf-accent-soft);
+  font-weight: 600;
+  color: var(--color-okf-accent);
+}
+
+.welcome-window__body {
+  padding: 1.25rem 1.4rem 1.5rem;
+}
+
+.welcome-window__type,
+.welcome-window__label {
+  margin: 0;
+  font-family: var(--font-okf-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-okf-muted);
+}
+
+.welcome-window__title {
+  margin: 0.3rem 0 0;
+  font-family: var(--font-okf-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-okf-ink);
+}
+
+.welcome-badge {
+  display: inline-block;
+  margin: 0.7rem 0 1.1rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-family: var(--font-okf-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  --welcome-tier: var(--color-okf-unverified);
+  color: var(--welcome-tier);
+  background: color-mix(in srgb, var(--welcome-tier) 12%, var(--color-okf-canvas));
+  border: 1px solid color-mix(in srgb, var(--welcome-tier) 35%, transparent);
+}
+
+.welcome-badge[data-tier="human-reviewed"] {
+  --welcome-tier: var(--color-okf-human);
+}
+
+.welcome-badge[data-tier="machine-confirmed"] {
+  --welcome-tier: var(--color-okf-machine);
+}
+
+.welcome-yaml {
+  margin: 0.45rem 0 1.1rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px dashed var(--color-okf-line);
+  border-radius: 0.6rem;
+  background: var(--color-okf-surface);
+  font-family: var(--font-okf-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--color-okf-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.welcome-window__label--accent {
+  color: var(--color-okf-accent);
+}
+
+/* The verdict is wiped in from the left, with a blinking caret after it. */
+.welcome-verdict {
+  min-height: 3em;
+  margin: 0.45rem 0 0;
+  font-family: var(--font-okf-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--color-okf-ink);
+}
+
+.welcome-verdict::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  background: var(--color-okf-accent);
+  animation: welcome-caret 1s step-end infinite;
+}
+
+@keyframes welcome-write {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes welcome-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* The choice of a tier, as pills below the window. */
+.welcome-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.welcome-chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.welcome-chip input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.welcome-chip span {
+  display: block;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid var(--color-okf-line);
+  border-radius: 999px;
+  background: var(--color-okf-canvas);
+  font-family: var(--font-okf-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-okf-ink);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.welcome-chip:hover span {
   border-color: var(--color-okf-accent);
 }
 
-.welcome-button--quiet:hover span {
-  transform: translateY(3px);
+.welcome-chip input:checked + span {
+  border-color: var(--color-okf-accent);
+  background: var(--color-okf-accent);
+  color: var(--color-okf-canvas);
+}
+
+.welcome-chip input:focus-visible + span {
+  outline: 2px solid var(--color-okf-accent);
+  outline-offset: 3px;
+}
+
+.welcome-hint {
+  max-width: 27rem;
+  margin: 0;
+  font-family: var(--font-okf-body);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--color-okf-muted);
+}
+
+/* One tier at a time, where the browser can tell which one is chosen. */
+@supports selector(:has(*)) {
+  .welcome-demo:has(input[value="human-reviewed"]:checked)
+    .welcome-tier:not([data-tier="human-reviewed"]),
+  .welcome-demo:has(input[value="machine-confirmed"]:checked)
+    .welcome-tier:not([data-tier="machine-confirmed"]),
+  .welcome-demo:has(input[value="unverified"]:checked)
+    .welcome-tier:not([data-tier="unverified"]) {
+    display: none;
+  }
 }
 
 /* The heading comes in line by line, briefly. */
@@ -570,48 +854,6 @@
   color: var(--color-okf-ink);
 }
 
-/* ---------- The figures ---------- */
-
-.welcome-figures {
-  border-block: 1px solid var(--color-okf-line);
-  background: var(--color-okf-surface);
-}
-
-.welcome-figures__list {
-  display: grid;
-  gap: 2rem;
-  max-width: var(--container-okf-page);
-  margin: 0 auto;
-  padding: 4rem 1.5rem;
-  list-style: none;
-}
-
-@media (min-width: 768px) {
-  .welcome-figures__list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.welcome-figure {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.welcome-figure__value {
-  font-family: var(--font-okf-display);
-  font-size: clamp(3rem, 6vw, 4.5rem);
-  font-weight: 500;
-  line-height: 1;
-  color: var(--color-okf-accent);
-  font-variant-numeric: tabular-nums;
-}
-
-.welcome-figure__text {
-  font-family: var(--font-okf-body);
-  color: var(--color-okf-text);
-}
-
 /* ---------- The end ---------- */
 
 .welcome-end {
@@ -697,7 +939,6 @@
     opacity: 1;
     transform: none;
   }
-  .welcome-stage__image img,
   .welcome-image,
   .welcome-end__image img,
   .welcome-end__image:hover img {

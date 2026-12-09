@@ -21,8 +21,13 @@ export const WELCOME_COOKIE_MAX_AGE = 60 * 60 * 24 * 400;
 
 /** The images of the page; everything under `public/` is open to a guest. */
 const IMAGES = "/illustrations/welcome";
-export const HERO_IMAGE = `${IMAGES}/hero.webp`;
 export const END_IMAGE = "/illustrations/bundle.webp";
+
+/**
+ * The trust tiers of the demonstration at the top, each with an example of
+ * front matter that leads to it (the texts under `welcome.demo.tiers`).
+ */
+export const TIERS = ["human-reviewed", "machine-confirmed", "unverified"] as const;
 
 /** The chapters in their order, each with the key of its texts and its image. */
 export const CHAPTERS = [

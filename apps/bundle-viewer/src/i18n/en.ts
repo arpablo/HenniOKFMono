@@ -116,7 +116,42 @@ export const en = {
     line2: "Find it.",
     line3: "Trust it.",
     intro:
-      "turns folders of Markdown pages in the Open Knowledge Format into a website that is pleasant to read. Every page says who made it and who checked it, for people in the browser and for AI agents over MCP.",
+      "The {name} turns folders of Markdown pages in the Open Knowledge Format into a website that is pleasant to read. Every page says who made it and who checked it, for people in the browser and for AI agents over MCP.",
+    newsTag: "OKF v0.3",
+    news: "Every rule for readers of the Open Knowledge Format",
+    forAgents: "For AI agents",
+    meta: "Free to read, no account needed|English and German|Docker image or npm",
+    facts: {
+      roles: "roles",
+      styles: "style variants",
+      changes: "changes to your bundles",
+    },
+    demo: {
+      window: "fina-s1 / Descaling",
+      type: "Procedure",
+      title: "Descaling the machine",
+      says: "The front matter says",
+      shows: "The viewer shows",
+      legend: "Trust tier of the example",
+      hint: "Try it: choose a tier. Only an example, nothing is stored.",
+      tiers: {
+        "human-reviewed": {
+          badge: "Human-reviewed",
+          yaml: "generated:\n  by: claude-code/2.1\n  at: 2026-12-07T09:00:00Z\nverified:\n  - by: human:lena\n    at: 2026-12-08T09:00:00Z",
+          verdict: "A person checked this page after its last change.",
+        },
+        "machine-confirmed": {
+          badge: "Machine-confirmed",
+          yaml: "generated:\n  by: claude-code/2.1\n  at: 2026-12-07T09:00:00Z\nverified:\n  - by: process:link-check\n    at: 2026-12-08T09:00:00Z",
+          verdict: "An automated check confirmed it after its last change, no person.",
+        },
+        unverified: {
+          badge: "Unverified",
+          yaml: "generated:\n  by: claude-code/2.1\n  at: 2026-12-07T09:00:00Z\nverified:\n  - by: human:lena\n    at: 2026-12-06T09:00:00Z",
+          verdict: "Nobody checked it since it changed: the review is older than the change.",
+        },
+      },
+    },
     toApp: "To the app",
     tour: "Take the tour",
     band: "OKF bundles|Trust tiers|Provenance|Full-text search|Folders|Git sources|Tag cloud|Graph|Comments|MCP|Passkeys|Style variants",
@@ -190,12 +225,6 @@ export const en = {
         where: "Settings|Layout",
         alt: "A fan of colour samples on a walnut stand",
       },
-    },
-    figuresTitle: "In figures",
-    figures: {
-      roles: "roles: user, admin and AI agent, and guests read without an account",
-      styles: "style variants, and your own",
-      changes: "changes the viewer makes to a bundle",
     },
     endTitle: "Enough reading about it.",
     endText:

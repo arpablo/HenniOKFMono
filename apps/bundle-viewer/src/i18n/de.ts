@@ -117,7 +117,44 @@ export const de: Texts = {
     line2: "Finden.",
     line3: "Vertrauen.",
     intro:
-      "macht aus Ordnern mit Markdown-Seiten im Open Knowledge Format eine Website, die man gern liest. Auf jeder Seite steht, wer sie geschrieben und wer sie geprüft hat, für Menschen im Browser und für KI-Agenten über MCP.",
+      "Der {name} macht aus Ordnern mit Markdown-Seiten im Open Knowledge Format eine Website, die man gern liest. Auf jeder Seite steht, wer sie geschrieben und wer sie geprüft hat, für Menschen im Browser und für KI-Agenten über MCP.",
+    newsTag: "OKF v0.3",
+    news: "Jede Regel für Leser des Open Knowledge Format",
+    forAgents: "Für KI-Agenten",
+    meta: "Lesen ohne Konto|Englisch und Deutsch|Docker-Image oder npm",
+    facts: {
+      roles: "Rollen",
+      styles: "Stilvarianten",
+      changes: "Änderungen an deinen Bundles",
+    },
+    demo: {
+      window: "fina-s1 / Entkalken",
+      type: "Procedure",
+      title: "Die Maschine entkalken",
+      says: "Die Front Matter sagt",
+      shows: "Der Viewer zeigt",
+      legend: "Vertrauensstufe des Beispiels",
+      hint: "Probier's aus: wähl eine Stufe. Nur ein Beispiel, gespeichert wird nichts.",
+      tiers: {
+        "human-reviewed": {
+          badge: "Von Menschen geprüft",
+          yaml: "generated:\n  by: claude-code/2.1\n  at: 2026-12-07T09:00:00Z\nverified:\n  - by: human:lena\n    at: 2026-12-08T09:00:00Z",
+          verdict: "Ein Mensch hat die Seite nach ihrer letzten Änderung geprüft.",
+        },
+        "machine-confirmed": {
+          badge: "Maschinell bestätigt",
+          yaml: "generated:\n  by: claude-code/2.1\n  at: 2026-12-07T09:00:00Z\nverified:\n  - by: process:link-check\n    at: 2026-12-08T09:00:00Z",
+          verdict:
+            "Eine automatische Prüfung hat sie nach der letzten Änderung bestätigt, kein Mensch.",
+        },
+        unverified: {
+          badge: "Ungeprüft",
+          yaml: "generated:\n  by: claude-code/2.1\n  at: 2026-12-07T09:00:00Z\nverified:\n  - by: human:lena\n    at: 2026-12-06T09:00:00Z",
+          verdict:
+            "Seit der Änderung hat niemand geprüft: die Prüfung ist älter als die Änderung.",
+        },
+      },
+    },
     toApp: "Zur App",
     tour: "Rundgang",
     band: "OKF-Bundles|Vertrauensstufen|Herkunft|Volltextsuche|Ordner|Git-Quellen|Tag-Wolke|Graph|Kommentare|MCP|Passkeys|Stilvarianten",
@@ -191,12 +228,6 @@ export const de: Texts = {
         where: "Einstellungen|Layout",
         alt: "Ein Fächer aus Farbmustern auf einem Ständer aus Walnuss",
       },
-    },
-    figuresTitle: "In Zahlen",
-    figures: {
-      roles: "Rollen: Nutzer, Admin und KI-Agent, und Gäste lesen ohne Konto",
-      styles: "Stilvarianten, dazu deine eigenen",
-      changes: "Änderungen, die der Viewer an einem Bundle macht",
     },
     endTitle: "Genug darüber gelesen.",
     endText:

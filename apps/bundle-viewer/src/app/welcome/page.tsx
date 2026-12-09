@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { WelcomeMotion } from "../../components/welcome-motion";
 import { getTexts } from "../../i18n/server";
-import { CHAPTERS, END_IMAGE, FIGURES, HERO_IMAGE, ROLES, parts } from "../../lib/welcome";
+import { CHAPTERS, END_IMAGE, FIGURES, ROLES, TIERS, parts } from "../../lib/welcome";
 import "./welcome.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -37,20 +37,26 @@ export default async function Welcome() {
 
       <section className="welcome-stage" aria-labelledby="welcome-title">
         <div className="welcome-stage__text">
-          <p
-            className="welcome-roof welcome-enter"
+          <a
+            href="https://okf.md"
+            className="welcome-news welcome-enter"
             style={{ "--welcome-i": 0 } as React.CSSProperties}
           >
-            {w.roof} {name}
-          </p>
+            <span className="welcome-news__tag">{w.newsTag}</span>
+            {w.news}
+            <span aria-hidden="true">→</span>
+          </a>
           <h1 id="welcome-title" className="welcome-title">
+            <span className="sr-only">
+              {w.roof} {name}:{" "}
+            </span>
             {[w.line1, w.line2, w.line3].map((line, i) => (
               <span
                 key={line}
                 className="welcome-line welcome-enter"
                 style={{ "--welcome-i": i + 1 } as React.CSSProperties}
               >
-                {line}
+                {line}{" "}
               </span>
             ))}
           </h1>
@@ -58,27 +64,89 @@ export default async function Welcome() {
             className="welcome-lead welcome-enter"
             style={{ "--welcome-i": 4 } as React.CSSProperties}
           >
-            {name} {w.intro}
+            {w.intro.replace("{name}", name)}
           </p>
           <div
             className="welcome-buttons welcome-enter"
             style={{ "--welcome-i": 5 } as React.CSSProperties}
           >
             <Link href="/" className="welcome-button">
+              <BookIcon />
               {w.toApp}
-              <span aria-hidden="true">→</span>
             </Link>
-            <a href="#welcome-chapters" className="welcome-button welcome-button--quiet">
+            <a href="#welcome-chapters" className="welcome-button">
+              <ArrowDownIcon />
               {w.tour}
-              <span aria-hidden="true">↓</span>
+            </a>
+            <a href="/agents.md" className="welcome-button welcome-button--quiet">
+              <SparkIcon />
+              {w.forAgents}
             </a>
           </div>
+          <p
+            className="welcome-meta welcome-enter"
+            style={{ "--welcome-i": 6 } as React.CSSProperties}
+          >
+            {parts(w.meta).join(" · ")}
+          </p>
+          <ul
+            className="welcome-facts welcome-enter"
+            style={{ "--welcome-i": 7 } as React.CSSProperties}
+          >
+            {FIGURES.map((f) => (
+              <li key={f.id}>
+                <strong>{f.value}</strong> {w.facts[f.id]}
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="welcome-stage__visual">
-          <div className="welcome-stage__image">
-            {/* Decoration: the text beside it says what the page is about. */}
-            <img src={HERO_IMAGE} alt="" width={1024} height={765} data-welcome-depth="0.06" />
+
+        <div
+          className="welcome-demo welcome-enter"
+          style={{ "--welcome-i": 3 } as React.CSSProperties}
+        >
+          <div className="welcome-window">
+            <div className="welcome-window__bar">
+              <span className="welcome-window__dots" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+              <span className="welcome-window__name">{w.demo.window}</span>
+              <span className="welcome-window__tag">OKF</span>
+            </div>
+            <div className="welcome-window__body">
+              <p className="welcome-window__type">{w.demo.type}</p>
+              <p className="welcome-window__title">{w.demo.title}</p>
+              {TIERS.map((tier) => (
+                <div key={tier} className="welcome-tier" data-tier={tier}>
+                  <span className="welcome-badge" data-tier={tier}>
+                    {w.demo.tiers[tier].badge}
+                  </span>
+                  <p className="welcome-window__label">{w.demo.says}</p>
+                  <pre className="welcome-yaml">{w.demo.tiers[tier].yaml}</pre>
+                  <p className="welcome-window__label welcome-window__label--accent">
+                    {w.demo.shows}
+                  </p>
+                  <p className="welcome-verdict">
+                    <span>{w.demo.tiers[tier].verdict}</span>
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
+          <fieldset className="welcome-chips">
+            <legend className="sr-only">{w.demo.legend}</legend>
+            {TIERS.map((tier, i) => (
+              <label key={tier} className="welcome-chip">
+                <input type="radio" name="welcome-tier" value={tier} defaultChecked={i === 0} />
+                <span>{w.demo.tiers[tier].badge}</span>
+              </label>
+            ))}
+          </fieldset>
+          <p className="welcome-hint">
+            <span aria-hidden="true">ⓘ</span> {w.demo.hint}
+          </p>
         </div>
       </section>
 
@@ -192,22 +260,6 @@ export default async function Welcome() {
         })}
       </section>
 
-      <section className="welcome-figures" aria-labelledby="welcome-figures-title">
-        <h2 id="welcome-figures-title" className="sr-only">
-          {w.figuresTitle}
-        </h2>
-        <ul className="welcome-figures__list">
-          {FIGURES.map((f) => (
-            <li key={f.id} className="welcome-figure" data-welcome-appear>
-              <span className="welcome-figure__value" data-welcome-count={f.value}>
-                {f.value}
-              </span>
-              <span className="welcome-figure__text">{w.figures[f.id]}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <section className="welcome-end" aria-labelledby="welcome-end-title">
         <div className="welcome-end__image" data-welcome-appear>
           <img src={END_IMAGE} alt={w.endAlt} width={720} height={480} loading="lazy" />
@@ -231,3 +283,39 @@ export default async function Welcome() {
     </div>
   );
 }
+
+/** A book: to the bundles. Decoration, the word names the link. */
+function BookIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" {...LINE}>
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" />
+      <path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" />
+    </svg>
+  );
+}
+
+/** An arrow down: to the tour on the same page. */
+function ArrowDownIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" {...LINE}>
+      <path d="M12 4v16M6 14l6 6 6-6" />
+    </svg>
+  );
+}
+
+/** A spark: the instructions for AI agents. */
+function SparkIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" {...LINE}>
+      <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" />
+    </svg>
+  );
+}
+
+const LINE = {
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.8,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+} as const;

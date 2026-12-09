@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T07:40:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-09T08:05:00Z" }
 ---
 
 # What it is for
@@ -49,13 +49,21 @@ with the way to `/about` ("About this viewer") and, for the admin, to `/status`.
 the same for every visitor: only fixed texts (`welcome` in the label
 sets) and images under `public/`, no bundle, account or number of the
 library. It names the application by `app.title`, not by the title of the
-library. Its parts: the stage with "Read it. Find it. Trust it.", the
-buttons "To the app" and "Take the tour" and a photo; a running band of
+library. Its parts: the stage, on a fine grid with a wash of the accent
+colour: a pill to https://okf.md, "Read it. Find it. Trust it." with the
+last line running from the accent into a lighter shade, the lead, the
+buttons "To the app", "Take the tour" and "For AI agents" (`/agents.md`),
+a line of facts and three figures (3 roles, 3 style variants, 0 changes,
+`FIGURES`); beside it a demonstration, a small window with a page of the
+espresso machine, its front matter and the trust tier the viewer reads from
+it, switched by three pills (`TIERS`, radio buttons that work without
+JavaScript; `test/welcome.test.ts` checks that each example gives its
+tier). Then a running band of
 terms; "Where do you start?", a choice of reader, admin and AI agent as
 radio buttons, each with three tasks and a link to where it begins (`/`,
 `/settings`, `/agents.md`); six chapters as cards that pile up on a
 large window (reading, trust, finding, sources, agents, layout, `CHAPTERS`
-of `src/lib/welcome.ts`); three figures; the end with "To the app" and
+of `src/lib/welcome.ts`); the end with "To the app" and
 "About this viewer". Colours, fonts and corners come from the tokens of
 the style variant that applies (`src/app/welcome/welcome.css`). The
 motion (`WelcomeMotion` in `src/components/welcome-motion.tsx`) stops with
