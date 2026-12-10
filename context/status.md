@@ -506,6 +506,15 @@ bundles of an agent today, so this shows nowhere.
   details of a page name the role. Nothing else reads skills or plugins
   yet. Decision 68, determination FT.
 
+## 2026-12-10: a public repository
+
+- The repository is public (at the wish of the user, as GitHub Actions
+  cost nothing there). `image.yml` now builds only after a green "Check"
+  of a push to `main` of this repository: the filter `branches` of
+  `workflow_run` matches only the name of a branch, so a pull request from
+  a fork with a branch called `main` would have published its code as
+  `latest`. The package in the GitHub Container Registry stays private.
+
 ## 2026-12-10: findings per bundle
 
 - **`apps/bundle-viewer`:** the page `/bundles/<slug>/findings` shows the
