@@ -143,7 +143,7 @@ export const SCHEMA = `
   CREATE INDEX scp_relation_from_key ON scp_relation (from_key);
   CREATE INDEX scp_relation_to_key ON scp_relation (to_key);
 
-  -- The highest revision of each concept id and language a bundle has
+  -- The last revision of each concept id and language a bundle has
   -- shown, by the directory of the bundle, carried from index to index so
   -- that a revision that went down is reported (scp-revision-decreased).
   CREATE TABLE scp_seen (

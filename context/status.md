@@ -482,6 +482,20 @@ Update after every step.
   application; `tests/examples.test.ts` checks which codes each raises.
   Decision 66, determination FR.
 
+## 2026-12-10: fixes after a review of the profile
+
+A code review of the five steps of decision 63 found eight points. Fixed
+(decision 67, determination FS): `scp-revision-decreased` is reported
+once and the lower revision taken over; a relation between two pages of
+one concept shows; the nodes of `mapTree()` have ids of their own below a
+linked map; the text of `scp-version-unknown` for a version without
+quotes; the class `okf-concept` has its rule. Not fixed yet: records of
+comments on `id:` are not adopted when the identity of a concept changes
+(`adoptable()` of `@okfmono/okf-comments`, which also walks every record
+on a route at each refresh), and `read_page` of MCP picks copies,
+translations and relations before it leaves out the bundles an agent may
+not see.
+
 ## Open
 
 - The bundle viewer is tested with small bundles

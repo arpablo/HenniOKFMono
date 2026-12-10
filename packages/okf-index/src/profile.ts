@@ -156,8 +156,10 @@ export function pageRelations(slug: string, pageId: string): PageRelation[] {
     )
     .all(slug, pageId, pageId, key, key, key) as RawRelation[];
   const pageOf = db.prepare("SELECT route, title FROM page WHERE bundle = ? AND page_id = ?");
+  const isPage = (bundle: string, p: string | null) =>
+    p !== null && bundle === slug && p === pageId;
   const isSelf = (bundle: string, p: string | null, k: string | null) =>
-    (p !== null && bundle === slug && p === pageId) || (k !== null && k === key);
+    isPage(bundle, p) || (k !== null && k === key);
 
   // An end with a concept id leads to its best place as seen from this page;
   // a page without an id is itself the end.
@@ -166,8 +168,10 @@ export function pageRelations(slug: string, pageId: string): PageRelation[] {
     p: string | null,
     id: string | null,
     k: string | null,
+    asPage = false,
   ): RelationTarget => {
-    const best = k ? bestPlace(placesOf(k), { bundle: slug, lang: page.scp_lang }) : null;
+    const best =
+      k && !asPage ? bestPlace(placesOf(k), { bundle: slug, lang: page.scp_lang }) : null;
     if (best)
       return {
         kind: "page",
@@ -185,13 +189,22 @@ export function pageRelations(slug: string, pageId: string): PageRelation[] {
 
   const out = new Map<string, PageRelation>();
   for (const r of rows) {
-    const fromSelf = isSelf(r.bundle, r.from_page, r.from_key);
-    const toSelf = isSelf(r.bundle, r.to_page, r.to_key);
+    let fromSelf = isSelf(r.bundle, r.from_page, r.from_key);
+    let toSelf = isSelf(r.bundle, r.to_page, r.to_key);
+    // Both ends are the concept of this page: a relation between two of its
+    // pages, such as two languages. The page decides, and the other end is
+    // the page the relation names, not the best place of the id.
+    const within = fromSelf && toSelf;
+    if (within) {
+      fromSelf = isPage(r.bundle, r.from_page);
+      toSelf = isPage(r.bundle, r.to_page);
+    }
     if (fromSelf === toSelf) continue;
     const inverse = toSelf;
+    if (within && (inverse ? r.from_page : r.to_page) === null) continue;
     const target = inverse
-      ? resolve(r.bundle, r.from_page, r.from_id, r.from_key)
-      : resolve(r.bundle, r.to_page, r.to_id, r.to_key);
+      ? resolve(r.bundle, r.from_page, r.from_id, r.from_key, within)
+      : resolve(r.bundle, r.to_page, r.to_id, r.to_key, within);
     if (target.kind === "page" && target.bundle === slug && target.pageId === pageId) continue;
     const name = inverse ? RELATION_TYPES[r.type] : r.type;
     const where =
@@ -318,11 +331,12 @@ export function mapTree(slug: string, mapPageId: string): TreeNode[] {
     parentId: string | null,
     depth: number,
     way: Set<string>,
+    prefix: string = parentId ?? map,
   ): TreeNode[] =>
     (byMap.get(map) ?? [])
       .filter((r) => r.parent === parent)
       .map((r) => {
-        const id = `${parentId ?? map}/${r.id}`;
+        const id = `${prefix}/${r.id}`;
         const node: TreeNode = {
           id,
           position: position++,
@@ -332,10 +346,18 @@ export function mapTree(slug: string, mapPageId: string): TreeNode[] {
           pageId: r.page_id,
           children: build(map, r.id, id, depth + 1, way),
         };
-        // A linked map lends its structure, below its own entry.
+        // A linked map lends its structure, below its own entry. Its entries
+        // carry its page in their id, apart from the entries nested here.
         if (r.page_id && byMap.has(r.page_id) && !way.has(r.page_id)) {
           node.children.push(
-            ...build(r.page_id, null, id, depth + 1, new Set([...way, r.page_id])),
+            ...build(
+              r.page_id,
+              null,
+              id,
+              depth + 1,
+              new Set([...way, r.page_id]),
+              `${id}/${r.page_id}`,
+            ),
           );
         }
         return node;
