@@ -44,7 +44,7 @@ State: 2026-12-06.
 | `config.ts` | the configuration of the index and the addresses | `IndexConfig`, `configureIndex`, `indexConfig`, `pageHrefOf`, `mediaHrefOf`, `bundleHrefOf`, `clearIndexConfig` |
 | `read.ts` | the connection and every query | `closeIndex`, `openIndex`, `indexCommit`, `BundleRow`, `PageScp`, `listBundles`, `getBundle`, `bundleRoot`, `PageRow`, `pageRow`, `conceptFields`, `listPages`, `getPage`, `pageByRoute`, `pageByFile`, `PageSource`, `readPageSource`, `NodeRow`, `outline`, `TreeNode`, `outlineTree`, `sequence`, `trail`, `EdgeRow`, `edgesFrom`, `edgesTo`, `MediaRow`, `getMedia`, `listMedia`, `listFindings`, `staleFindings` |
 | `schema.ts` | the tables and the FTS5 table | `SCHEMA_VERSION`, `SCHEMA`, `SEARCH_SEPARATOR` |
-| `profile.ts` | the Structured Concept Profile in the index: the places of a concept id, the best place, the relations of a page | `ConceptPlace`, `conceptPlaces`, `bestPlace`, `RelationTarget`, `PageRelation`, `pageRelations`, `ConceptCopies`, `conceptCopies` |
+| `profile.ts` | the Structured Concept Profile in the index: the places of a concept id, the best place, the relations of a page | `ConceptPlace`, `conceptPlaces`, `bestPlace`, `RelationTarget`, `PageRelation`, `pageRelations`, `ConceptCopies`, `conceptCopies`, `MapRow`, `bundleMaps`, `mapByRoute`, `mapTree` |
 | `profile-check.ts` | the rules of the Structured Concept Profile across bundles and readings | `ScpEntry`, `Seen`, `seenKey`, `checkAcrossBundles`, `nextSeen`, `readSeen` |
 | `identity.ts` | the lasting identity of a page apart from its address | `PageIdentity`, `PageAddress`, `bundleIdentity`, `pageIdentity`, `bundleSlugOf`, `pageAddressOf` |
 | `search.ts` | the full-text search with facets | `Segment`, `MIN_LENGTH`, `MAX_LENGTH`, `PAGE_SIZE`, `API_LIMIT`, `SUGGESTIONS`, `OPEN`, `CLOSE`, `STATUS_VALUES`, `STALE_VALUES`, `StaleValue`, `ftsQuery`, `segments`, `Markers`, `NO_MARKERS`, `PageFacts`, `pageFacts`, `markersOf`, `replacementOf`, `SearchFilter`, `hasFacet`, `Hit`, `FacetCount`, `SearchResult`, `search`, `locationOf`, `Suggestion`, `suggestions`, `readFilter` |
@@ -53,7 +53,7 @@ State: 2026-12-06.
 | `type-pages.ts` | the concepts of a type and the counts of the types from the index | `conceptsOfType`, `TypeCount`, `typeCounts` |
 | `graph-model.ts` | the shape of a graph, colour slots; no import | `GRAPH_LIMIT`, `TYPE_COLOURS`, `ColourSlot`, `GraphNode`, `GraphEdge`, `GraphType`, `GraphData`, `typeSlots`, `degreesOf` |
 | `graph.ts` | the graph of a bundle, the local graph of a page, the request | `GraphOptions`, `bundleGraph`, `localGraph`, `GraphRequest`, `readGraphRequest`, `graphFor` |
-| `view.ts` | what a reading page needs: files, addresses, start page, table of contents | `TocEntryView`, `TocGroupView`, `TocSectionView`, `MediaView`, `BundleView`, `bundleView`, `pageHref`, `mediaView`, `startHref`, `tableOfContents`, `PageLink`, `pageLink`, `PageNavigation`, `pageNavigation` |
+| `view.ts` | what a reading page needs: files, addresses, start page, table of contents | `TocEntryView`, `TocGroupView`, `TocSectionView`, `MediaView`, `BundleView`, `bundleView`, `pageHref`, `mediaView`, `startHref`, `tableOfContents`, `PageLink`, `pageLink`, `PageNavigation`, `pageNavigation`, `treeSequence`, `treeTrail` |
 
 ## `@okfmono/okf-accounts`
 
@@ -178,7 +178,7 @@ State: 2026-12-06.
 | `src/lib/library.ts` | the library and its index: `FolderImage`, `ReadRun`, `LibraryState`, `currentLibrary`, `readNow`, `readSoon`, `resetLibrary` |
 | `src/lib/store.ts` | `library.json` in the data directory, its seed and its sources: `SourceRejected`, `oneBundleLibrary`, `SEED_NOTE`, `PREVIOUS_LIBRARY`, `seeded`, `writeWhole`, `readStoredText`, `storedSources`, `GitInput`, `saveGitSource`, `deleteSource` |
 | `src/lib/load.ts` | the state for a page: `Loaded`, `loadLibrary`, `bundleOf`, `onlyBundle` |
-| `src/lib/addresses.ts` | `bundleAddress`, `pageAddress`, `conceptAddress`, `graphAddress`, `tagsAddress`, `tagAddress`, `typesAddress`, `typeAddress`, `mediaAddress`, `localGraphAddress`, `folderAddress`, `folderImageAddress`, `FOLDER_PHOTO`, `BUNDLE_PHOTO`, `SOURCES_PATH`, `FOLDERS_PATH`, `folderSettingsAddress` |
+| `src/lib/addresses.ts` | `bundleAddress`, `pageAddress`, `conceptAddress`, `mapParam`, `graphAddress`, `tagsAddress`, `tagAddress`, `typesAddress`, `typeAddress`, `mediaAddress`, `localGraphAddress`, `folderAddress`, `folderImageAddress`, `FOLDER_PHOTO`, `BUNDLE_PHOTO`, `SOURCES_PATH`, `FOLDERS_PATH`, `folderSettingsAddress` |
 | `src/lib/images.ts` | `imageType` by the first bytes |
 | `src/lib/shell.ts` | the texts of the shell without a custom variant: `shellDefaults` |
 | `src/lib/welcome.ts` | the fixed parts of the welcome page: `WELCOME_PATH`, `WELCOME_COOKIE`, `WELCOME_COOKIE_VALUE`, `WELCOME_COOKIE_MAX_AGE`, `END_IMAGE`, `TIERS`, `CHAPTERS`, `ROLES`, `FIGURES`, `parts` |

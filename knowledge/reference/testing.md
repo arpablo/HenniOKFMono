@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T19:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-10T07:30:00Z" }
 ---
 
 # Running tests
@@ -32,7 +32,7 @@ resolves from the bundle root") refers to
 | `packages/okf/test/okf-examples.test.ts` | the fixtures; the upstream example bundles when `OKF_TEST_BUNDLES` names their directory |
 | `packages/okf/test/findings.test.ts` | codes, severities, conformance |
 | `packages/okf-index/test/graph.test.ts` | colour slots, the request of a graph, the graph of a bundle with its options, the local graph in one and two steps, unknown bundle and page, no index |
-| `packages/okf-index/test/profile.test.ts` | the Structured Concept Profile in the index. Two bundles with the fields of bundle and page, the places of an id by its key, the best place, the relations of a page across bundles and the entries of a map. Copies that differ, translations behind, the copies and translations of a page, the identity by id, a revision that went down from index to index, and the copies of the espresso machine in `examples/` without a finding |
+| `packages/okf-index/test/profile.test.ts` | the Structured Concept Profile in the index. Two bundles with the fields of bundle and page, the places of an id by its key, the best place, the relations of a page across bundles and the entries of a map. Copies that differ, translations behind, the copies and translations of a page, the identity by id, a revision that went down from index to index, the copies of the espresso machine in `examples/` without a finding, the maps of a bundle and the structure of one with a linked map taken in once |
 | `packages/okf-index/test/tags.test.ts` | the normal form of a tag, the steps of the cloud, the cloud of a bundle and across bundles, a set of bundles, the pages of a tag with address and markers, no index |
 | `packages/okf-index/test/okf-trust.test.ts` | tiers, staleness, replacements, the worked example of the standard with a fixed clock |
 | `packages/okf-index/test/search.test.ts` | query, weights, diacritics, facets, staleness at query time, "Current only", paging, suggestions, no index |

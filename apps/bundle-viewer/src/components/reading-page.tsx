@@ -20,7 +20,8 @@ import {
   pageNavigation,
   tableOfContents,
 } from "@okfmono/okf-index/view";
-import { conceptCopies, pageRelations } from "@okfmono/okf-index/profile";
+import { bundleMaps, conceptCopies, mapTree, pageRelations } from "@okfmono/okf-index/profile";
+import { treeSequence } from "@okfmono/okf-index/view";
 import {
   ConceptPanel,
   type CopyCommentCount,
@@ -79,6 +80,7 @@ export function ReadingPage({
   folders,
   comments,
   copyComments = [],
+  map = null,
   locale,
   t,
 }: {
@@ -90,6 +92,8 @@ export function ReadingPage({
   comments?: ReactNode;
   /** The open comments on the copies of its concept in other bundles. */
   copyComments?: CopyCommentCount[];
+  /** The route of the map chosen as the contents (`?map=…`), or null for the folders. */
+  map?: string | null;
   locale: Locale;
   t: Texts;
 }) {
@@ -97,10 +101,43 @@ export function ReadingPage({
   const slug = bundle.slug;
   const view = bundleView(bundle);
   const now = new Date();
-  const nav = pageNavigation(view, page.pageId);
-  const toc = tableOfContents(view, outlineTree(slug), page.pageId, (p) =>
-    outlineSuffix(markersOf(p, bundle.usesTrust, now), t),
+  // The contents: the folders, or a map of the Structured Concept Profile.
+  const maps = bundleMaps(slug);
+  const chosen = map ? (maps.find((m) => m.route === map) ?? null) : null;
+  const tree = chosen ? mapTree(slug, chosen.pageId) : outlineTree(slug);
+  const query = chosen ? mapQuery(chosen.route) : "";
+  const nav = pageNavigation(view, page.pageId, chosen ? tree : null, query);
+  const toc = tableOfContents(
+    view,
+    tree,
+    page.pageId,
+    (p) => outlineSuffix(markersOf(p, bundle.usesTrust, now), t),
+    query,
   );
+  // Each map leads to this page where it shows it, else to its own page.
+  const structures =
+    maps.length === 0
+      ? []
+      : [
+          {
+            key: "",
+            title: t.bundleNav.folders,
+            href: pageAddress(slug, page.route),
+            active: !chosen,
+          },
+          ...maps.map((m) => ({
+            key: m.pageId,
+            title: m.title,
+            href:
+              pageAddress(
+                slug,
+                treeSequence(mapTree(slug, m.pageId)).includes(page.pageId)
+                  ? page.route
+                  : m.route,
+              ) + mapQuery(m.route),
+            active: chosen?.pageId === m.pageId,
+          })),
+        ];
   const source = readPageSource(bundle, page);
   const lookup: Lookup = {
     page: (file) => {
@@ -233,7 +270,7 @@ export function ReadingPage({
       current={nav.position}
       storageKey="okf-bundle-viewer:toc-collapsed"
       foldable
-      aside={<BundleBar bundle={bundle} folders={folders} t={t} />}
+      aside={<BundleBar bundle={bundle} folders={folders} structures={structures} t={t} />}
       panel={{ details, graph, labels: r.panel }}
       labels={{
         toc: r.toc,
@@ -316,13 +353,23 @@ export function ReadingPage({
  * The bundle with a bar of its tools (graph, tags, types), each an icon with a
  * short word, and the folders it stands in.
  */
+/** The query of an address that chooses a map as the contents. */
+function mapQuery(route: string): string {
+  return `?map=${encodeURIComponent(route)}`;
+}
+
+type Structure = { key: string; title: string; href: string; active: boolean };
+
 function BundleBar({
   bundle,
   folders,
+  structures,
   t,
 }: {
   bundle: BundleRow;
   folders: Folder[][];
+  /** The folders and the maps to choose the contents from; empty without maps. */
+  structures: Structure[];
   t: Texts;
 }) {
   return (
@@ -344,6 +391,30 @@ function BundleBar({
           </li>
         ))}
       </ul>
+      {structures.length > 0 && (
+        <div className="mt-3" data-structures>
+          <p className="text-xs font-semibold uppercase tracking-wider text-okf-muted">
+            {t.bundleNav.structure}
+          </p>
+          <ul className="mt-1 space-y-1">
+            {structures.map((s) => (
+              <li key={s.key}>
+                <Link
+                  href={s.href}
+                  aria-current={s.active ? "true" : undefined}
+                  className={
+                    s.active
+                      ? "font-medium text-okf-accent"
+                      : "text-okf-ink hover:text-okf-accent"
+                  }
+                >
+                  {s.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {folders.length > 0 && (
         <div className="mt-3">
           <p className="text-xs font-semibold uppercase tracking-wider text-okf-muted">

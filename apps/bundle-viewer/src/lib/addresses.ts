@@ -24,6 +24,13 @@ export function conceptAddress(id: string, all = false): string {
   return `/concept/${encodeURIComponent(id)}${all ? "?all=1" : ""}`;
 }
 
+/** The route of the map chosen as the contents of a reading page (`?map=<route>`), or null. */
+export function mapParam(query: Record<string, string | string[] | undefined>): string | null {
+  const v = query.map;
+  const one = Array.isArray(v) ? v[0] : v;
+  return one && one.length < 1024 ? one : null;
+}
+
 export function graphAddress(slug: string): string {
   return `/graph?bundle=${encodeURIComponent(slug)}`;
 }

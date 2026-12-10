@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T19:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-10T07:30:00Z" }
 ---
 
 # What it is for
@@ -94,6 +94,14 @@ concept as chips that lead to their pages (`PageTags`), a short rule in
 the accent, the description, the badges with the button
 "About the page", the notice of staleness, the banner of a deprecated page
 with its replacement, the body, and previous and next.
+
+**Maps.** A bundle with maps of the OKF Structured Concept Profile shows
+"Contents by" in the bar of the bundle, with "Folders" and each map
+(`bundleMaps()`). A map chosen stands in the address as `?map=<route of
+the map>`. The contents, the breadcrumb, previous and next and "Page n of
+m" then follow the map (`mapTree()`), and their links keep the choice. A
+link in the body leads back to the folders. A map leads to the page shown
+where it holds it, else to its own page.
 
 The panel of the page (`PagePanel` of
 [@okfmono/okf-react](../packages/okf-react.md), handed to `ReadingLayout`

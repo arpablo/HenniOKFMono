@@ -8,12 +8,14 @@ import { Comments } from "../../../../../components/comments";
 import { NotConfiguredNotice } from "../../../../../components/notices";
 import { ReadingPage } from "../../../../../components/reading-page";
 import { getTexts } from "../../../../../i18n/server";
+import { mapParam } from "../../../../../lib/addresses";
 import { bundleOf, loadLibrary } from "../../../../../lib/load";
 
 export const dynamic = "force-dynamic";
 
 type Props = {
   params: Promise<{ slug: string; route: string[] }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
 /** The address is looked up in the index; it never becomes a file path. */
@@ -30,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return page ? { title: page.title, description: page.description ?? undefined } : {};
 }
 
-export default async function Page({ params }: Props) {
+export default async function Page({ params, searchParams }: Props) {
   const { locale, t } = await getTexts();
   const { loaded, bundle, page } = await find(params, locale);
   if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
@@ -50,6 +52,7 @@ export default async function Page({ params }: Props) {
       folders={folders}
       comments={comments}
       copyComments={copyComments}
+      map={mapParam(await searchParams)}
       locale={locale}
       t={t}
     />

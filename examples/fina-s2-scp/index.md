@@ -53,6 +53,10 @@ counterpart.
 * [Faults](faults/index.md) - Troubleshooting, Error messages
 * [Appendix](appendix/index.md) - Technical data, Transport and storage, Disposal, Customer service and spare parts, Glossary
 
+# Reading paths
+
+* [Your first espresso](first-espresso.md) - A map of the Structured Concept Profile, the pages for the first cup in reading order
+
 # Maintenance
 
 * [Update log](log.md) - Changes to this manual

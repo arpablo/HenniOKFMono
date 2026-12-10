@@ -442,6 +442,15 @@ Update after every step.
   version 3. Determination FN, unconfirmed. Open: step 4 (maps as
   navigation) and step 5 (MCP and the documentation).
 
+## 2026-12-10: maps as navigation
+
+- Step 4 of decision 63: the bar of a bundle with maps offers "Contents
+  by" (folders or a map, `?map=`), and the contents, breadcrumb and
+  previous and next follow the map chosen. The two Fina SCP bundles hold
+  the map "Your first espresso". Determination FO, unconfirmed. Open:
+  step 5 (MCP and the documentation), a main map named at the root, map
+  entries by id, maps that link other bundles.
+
 ## Open
 
 - The bundle viewer is tested with small bundles

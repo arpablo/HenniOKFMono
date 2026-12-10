@@ -1,5 +1,8 @@
 # Changes to this bundle
 
+## 2026-12-10
+* **Update**: maps as navigation. `profile` of [@okfmono/okf-index](packages/okf-index.md) gains `bundleMaps()`, `mapByRoute()` and `mapTree()`, and `view` gains `treeSequence()` and `treeTrail()`, with a tree and a query for `pageNavigation()` and `tableOfContents()`. The [OKF Viewer](apps/bundle-viewer.md) offers "Contents by" with the folders and each map of a bundle (`?map=`). `examples/fina-s1-scp` and `fina-s2-scp` gain the map "Your first espresso". [Tests](reference/testing.md) follows.
+
 ## 2026-12-09
 * **Update**: the OKF Structured Concept Profile across bundles. [@okfmono/okf](packages/okf.md) gives each concept the fingerprint of its text (`conceptText()`). [@okfmono/okf-index](packages/okf-index.md) gains `profile-check` with the codes `scp-revision-diverged`, `scp-revision-decreased` and `scp-translation-outdated` ([Finding codes](reference/findings.md)), `conceptCopies()` in `profile`, the table `scp_seen` and the argument `previous` of `buildIndex()` (schema version 3). `identity` names a concept with an id as `id:<key>#<language>`. [@okfmono/okf-comments](packages/okf-comments.md) adopts records on its route to the id and gains `commentsOnCopies()`. The panel of [@okfmono/okf-react](packages/okf-react.md) shows "Also in" and the translations, and `NewerRevisionNotice` stands above a page behind the newest revision. The [OKF Viewer](apps/bundle-viewer.md) shows both and passes the index in use to the build. [Tests](reference/testing.md) follows.
 * **Update**: `context/writing-rules.md` holds the writing rules for prose; [Repository layout](structure/repository-layout.md) lists it, and [Working in the repository](guide/working-in-the-repository.md) names it among the files that change along.

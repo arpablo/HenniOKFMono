@@ -4,12 +4,22 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { buildIndex } from "@okfmono/okf-index/build";
 import {
   bestPlace,
+  bundleMaps,
   conceptCopies,
+  mapByRoute,
+  mapTree,
   conceptPlaces,
   pageRelations,
 } from "@okfmono/okf-index/profile";
 import { pageAddressOf, pageIdentity } from "@okfmono/okf-index/identity";
-import { getBundle, openIndex, pageByFile } from "@okfmono/okf-index/read";
+import {
+  type TreeNode,
+  getBundle,
+  getPage,
+  openIndex,
+  pageByFile,
+} from "@okfmono/okf-index/read";
+import { treeSequence, treeTrail } from "@okfmono/okf-index/view";
 import { cleanUp, makeBundle, setIndex, tempDir } from "../../../test-support/helpers";
 
 /**
@@ -246,5 +256,64 @@ describe("copies and translations across bundles", () => {
     const fourth = build({ one: files(3) }, tempDir("profile-seen-4"), third.target);
     fourth.restore();
     expect(fourth.scp).toEqual([]);
+  });
+});
+
+describe("maps as navigation", () => {
+  it("lists the maps of a bundle and gives the structure of one, with a linked map taken in once", () => {
+    const dir = tempDir("profile-maps");
+    const root = makeBundle(
+      {
+        "index.md": ROOT("en") + "\n- [Main](main.md)\n- [Part](part.md)\n",
+        "a.md": concept("A", "  id: urn:example:a\n"),
+        "b.md": concept("B", "  id: urn:example:b\n"),
+        "main.md": concept(
+          "Main",
+          "  id: urn:example:main\n  role: map\n",
+          "- [Start](a.md)\n- [The part](part.md)\n",
+        ),
+        "part.md": concept(
+          "Part",
+          "  id: urn:example:part\n  role: map\n",
+          "- [B](b.md)\n- [Back](main.md)\n",
+        ),
+      },
+      "maps",
+    );
+    const restore = setIndex(dir, { maps: root });
+    buildIndex(
+      [
+        {
+          name: "maps",
+          directory: "maps",
+          root,
+          source: "",
+          location: "maps",
+          commit: null,
+          rank: 0,
+        },
+      ],
+      path.join(dir, "index.sqlite"),
+    );
+    expect(bundleMaps("maps").map((m) => m.route)).toEqual(["main", "part"]);
+    expect(mapByRoute("maps", "main")?.title).toBe("Main");
+    expect(mapByRoute("maps", "a")).toBeNull();
+    const main = pageByFile("maps", "main.md")!;
+    const titles = (nodes: TreeNode[]): unknown[] =>
+      nodes.map((n) => (n.children.length ? [n.title, titles(n.children)] : n.title));
+    // The part lends its structure; its link back to the main map is not followed.
+    expect(titles(mapTree("maps", main.pageId))).toEqual([
+      "Start",
+      ["The part", ["B", "Back"]],
+    ]);
+    const order = treeSequence(mapTree("maps", main.pageId));
+    expect(order.map((id) => getPage("maps", id)?.route)).toEqual(["a", "part", "b", "main"]);
+    expect(
+      treeTrail(mapTree("maps", main.pageId), pageByFile("maps", "b.md")!.pageId).map(
+        (n) => n.title,
+      ),
+    ).toEqual(["The part", "B"]);
+    restore();
+    cleanUp();
   });
 });

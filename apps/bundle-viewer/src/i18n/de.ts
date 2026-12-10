@@ -79,6 +79,8 @@ export const de: Texts = {
     tagsShort: "Tags",
     typesShort: "Typen",
     inFolders: "In Ordnern",
+    structure: "Gliederung",
+    folders: "Ordner",
   },
   choice: {
     bundle: "Bundle",

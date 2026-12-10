@@ -6,11 +6,13 @@ import { NotConfiguredNotice } from "../../../components/notices";
 import { ReadingPage } from "../../../components/reading-page";
 import { getTexts } from "../../../i18n/server";
 import { bundleOf, loadLibrary } from "../../../lib/load";
+import { mapParam } from "../../../lib/addresses";
 
 export const dynamic = "force-dynamic";
 
 type Props = {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -19,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /** The start of a bundle: its root `index.md`, or the start page of its outline. */
-export default async function BundlePage({ params }: Props) {
+export default async function BundlePage({ params, searchParams }: Props) {
   const { locale, t } = await getTexts();
   const loaded = await loadLibrary(locale);
   if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
@@ -38,6 +40,7 @@ export default async function BundlePage({ params }: Props) {
       page={page}
       folders={folders}
       comments={comments}
+      map={mapParam(await searchParams)}
       locale={locale}
       t={t}
     />

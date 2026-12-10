@@ -126,12 +126,14 @@ export function tableOfContents(
   active: string | null,
   /** What follows the title of a page, such as its lifecycle markers. */
   suffix: (page: PageRow) => string = () => "",
+  /** A query that every address carries, such as the map chosen (`?map=…`). */
+  query = "",
 ): TocSectionView[] {
   const entry = (n: TreeNode): TocEntryView => {
     const page = n.pageId ? view.byId.get(n.pageId) : undefined;
     return {
       text: page ? n.title + suffix(page) : n.title,
-      href: page ? pageHrefOf(view.bundle.slug, page.route) : null,
+      href: page ? pageHrefOf(view.bundle.slug, page.route) + query : null,
       active: n.pageId !== null && n.pageId === active,
     };
   };
@@ -178,21 +180,55 @@ export type PageNavigation = {
   position: { number: number; count: number } | null;
 };
 
-/** The navigation of a page from the outline of its bundle. */
-export function pageNavigation(view: BundleView, pageId: string): PageNavigation {
+/**
+ * The navigation of a page from the outline of its bundle, or from another
+ * tree in its shape, such as a map of the Structured Concept Profile
+ * (`mapTree()`); `query` then goes along on every address but the bundle's.
+ */
+export function pageNavigation(
+  view: BundleView,
+  pageId: string,
+  tree: TreeNode[] | null = null,
+  query = "",
+): PageNavigation {
   const slug = view.bundle.slug;
-  const order = sequence(slug).map((s) => s.pageId);
+  const order = tree ? treeSequence(tree) : sequence(slug).map((s) => s.pageId);
   const at = order.indexOf(pageId);
+  const link = (id: string) => {
+    const l = pageLink(view, id);
+    return l ? { ...l, href: l.href + query } : null;
+  };
   return {
     bundle: { title: view.bundle.title, href: bundleHrefOf(slug) },
-    trail: trail(slug, pageId)
-      .slice(0, -1)
-      .map((n) => {
-        const link = n.pageId ? pageLink(view, n.pageId) : null;
-        return { title: n.title, href: link?.href ?? null };
-      }),
-    previous: at > 0 ? pageLink(view, order[at - 1]) : null,
-    next: at >= 0 && at + 1 < order.length ? pageLink(view, order[at + 1]) : null,
+    trail: (tree ? treeTrail(tree, pageId) : trail(slug, pageId)).slice(0, -1).map((n) => {
+      const l = n.pageId ? link(n.pageId) : null;
+      return { title: n.title, href: l?.href ?? null };
+    }),
+    previous: at > 0 ? link(order[at - 1]) : null,
+    next: at >= 0 && at + 1 < order.length ? link(order[at + 1]) : null,
     position: at >= 0 ? { number: at + 1, count: order.length } : null,
   };
+}
+
+/** Every page of a tree once, in its order. */
+export function treeSequence(tree: TreeNode[]): string[] {
+  const seen = new Set<string>();
+  const walk = (nodes: TreeNode[]) => {
+    for (const n of nodes) {
+      if (n.pageId) seen.add(n.pageId);
+      walk(n.children);
+    }
+  };
+  walk(tree);
+  return [...seen];
+}
+
+/** The way from the top of a tree to the first node of a page; empty if none shows it. */
+export function treeTrail(tree: TreeNode[], pageId: string): TreeNode[] {
+  for (const n of tree) {
+    if (n.pageId === pageId) return [n];
+    const below = treeTrail(n.children, pageId);
+    if (below.length > 0) return [n, ...below];
+  }
+  return [];
 }

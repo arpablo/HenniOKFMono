@@ -78,6 +78,8 @@ export const en = {
     tagsShort: "Tags",
     typesShort: "Types",
     inFolders: "In folders",
+    structure: "Contents by",
+    folders: "Folders",
   },
   choice: {
     bundle: "Bundle",

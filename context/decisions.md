@@ -1333,4 +1333,16 @@ On 2026-12-08, confirmed with decision 47:
   elsewhere gets a notice above its body, preferring a copy in its own
   language.
 
-The next determination gets the letters FO.
+- **FO. Maps as navigation** (decision 63, step 4): a bundle with maps
+  shows "Contents by" in the bar of the bundle, with "Folders" and each
+  map by title. The choice stands in the address as `?map=<route of the
+  map>`; the contents, the breadcrumb, previous and next and the page
+  number follow the map, and their links keep the choice. Links in the
+  body do not carry it and lead back to the folders. A map entry that
+  links another map takes in that map's structure below the entry, once
+  on each way. Choosing a map leads to the page shown where the map
+  holds it, else to the map page. The example map "Your first espresso"
+  (type `Reading path`) is the same in both Fina SCP bundles, with one
+  id.
+
+The next determination gets the letters FP.
