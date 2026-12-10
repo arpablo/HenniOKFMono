@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-mcp"
 description: An MCP server that reads the index of OKF bundles and, where the application hands over its comments, reads and writes comments, for agents with the API key of an account with the role agent, in the protocol 2026-07-28 with the skills extension and, for older clients, in Streamable HTTP of the 2025 era without a session.
 tags: [package, mcp, agents, skills, search]
-generated: { by: claude-code/2.1.337, at: "2026-12-10T11:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-10T13:00:00Z" }
 ---
 
 # What it is for
@@ -22,7 +22,7 @@ accounts is in [Accounts, comments and MCP](../concepts/accounts-and-mcp.md).
 | `server` | the MCP server: ten read-only tools, the comment tools where `comments` is given, the resource of a page, the skills | `OkfMcpOptions`, `createOkfMcpServer()`, `skillCatalog()`, `pageUri()`, `PAGE_URI_PREFIX`, `MCP_LIMIT`, `NO_INDEX` |
 | `handler` | a handler in the shape of `fetch`, free of a framework: the gate, then a server for each request, built for the caller | `createOkfMcpHandler()`, `OkfMcpHandler`, `OkfMcpHandlerOptions`, `McpCaller`, `MCP_MAX_BYTES` |
 | `comments` | the comment tools over a store the application hands over, acting as the account of the request | `McpCaller`, `McpComment`, `McpCommentStore`, `McpComments`, `McpCommentResult`, `registerCommentTools()`, `MCP_COMMENT_LIMIT`, `MCP_COMMENT_TEXT`, `MCP_COMMENT_STATES` |
-| `agents` | the instructions for agents that an application delivers at `/agents.md`: what it shows, setting up Claude Code, Codex or another harness with the key in a variable, the tools, reading well, fixed rules, the messages; with the base address, the name of the application and of the server | `agentInstructions()`, `keyVariable()`, `AgentInstructionsInput` |
+| `agents` | the instructions for agents that an application delivers at `/agents.md`: what it shows, setting up Claude Code, Codex or another harness with the key in a variable, the tools, reading well, fixed rules, the messages; with the base address, the name of the application and of the server, and, where `plugins` names the address of the instructions for plugins, a section that points there | `agentInstructions()`, `keyVariable()`, `AgentInstructionsInput` |
 | `skills` | the skill `okf-reading`: how to find, read and cite pages, report trust in the words of the standard, and read concepts with an id of the OKF Structured Concept Profile | `OKF_SKILLS` |
 
 # Tools and resources

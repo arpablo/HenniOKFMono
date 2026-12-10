@@ -105,6 +105,11 @@ x-okf-scp:
   plugins. Spec: `rules/skills-and-plugins.md` of the profile.
 - Raise a skill's revision when what an agent does changes, a plugin's
   when it gains or loses a skill.
+- The OKF Viewer offers the skills of a bundle and each plugin concept
+  as plugins for Claude Code and Codex at `/plugins` (decision 71). A
+  page a skill needs travels with it only when the skill names it with
+  `requires`. The name of a skill in a plugin is its file name. An
+  example is `examples/okf-review-skills`.
 
 ## Maps (decision 59)
 

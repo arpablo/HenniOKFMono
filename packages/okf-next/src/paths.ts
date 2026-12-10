@@ -20,6 +20,24 @@ export const FAVORITES_PATH = "/favorites";
 /** Every comment an account may see: its own, or every one for the admin. */
 export const COMMENTS_PATH = "/comments";
 
+/** The page of the plugins made from the skills of the bundles, and the route of their files below it. */
+export const PLUGINS_PATH = "/plugins";
+
+/** The files of the route `app/plugins/[file]/route.ts` with a fixed name. */
+export const PLUGIN_FILES = {
+  /** The marketplace of Claude Code, added by its address. */
+  marketplace: "marketplace.json",
+  /** The marketplace as a directory in a zip file, for Codex. */
+  archive: "marketplace.zip",
+  /** How an agent loads a plugin, as Markdown. */
+  install: "install.md",
+} as const;
+
+/** The archive of one plugin. */
+export function pluginArchivePath(name: string): string {
+  return `${PLUGINS_PATH}/${encodeURIComponent(name)}.zip`;
+}
+
 /** The addresses of the style variants: the choice, the editor, the routes. */
 export const STYLE_PATHS = {
   choice: "/settings/styles",

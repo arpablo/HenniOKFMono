@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ImageViewer } from "@okfmono/okf-react/image-viewer";
 import { HeaderMenu } from "@okfmono/okf-react/header-menu";
-import { GraphIcon, TagIcon, TypeIcon } from "@okfmono/okf-react/icons";
+import { GraphIcon, PluginIcon, TagIcon, TypeIcon } from "@okfmono/okf-react/icons";
 import { can } from "@okfmono/okf-accounts/roles";
 import {
   ACCOUNT_PATHS,
@@ -105,6 +105,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
                       { title: t.app.graph, href: "/graph", icon: <GraphIcon /> },
                       { title: t.app.tags, href: "/tags", icon: <TagIcon /> },
                       { title: t.app.types, href: "/types", icon: <TypeIcon /> },
+                      { title: t.app.plugins, href: "/plugins", icon: <PluginIcon /> },
                     ],
                   },
                   ...(who && can(who.role, "rate")

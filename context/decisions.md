@@ -341,6 +341,18 @@ On 2026-12-06:
     in the same bundle). They lie in the folder SCP Samples. Example
     bundles may so hold German text. Determination FV.
 
+71. **Skills of a bundle as plugins for Claude Code and Codex**
+    (2026-12-10): a new example bundle holds three skills for reviewing
+    a bundle (against OKF, against the profile, against the writing
+    rules) and pages that say what it is for and how it is used. The
+    viewer makes a plugin for Claude Code and Codex from the skills of a
+    bundle, always and by itself, refers to it, and says how an agent
+    loads it. Every plugin concept of a bundle is published as a plugin
+    too. Codex gets the plugins as a zip file with a marketplace to
+    unpack, since it takes a marketplace only from a directory or a Git
+    repository. The user confirmed the details of determination FW
+    ("Passt alles"), so FW is confirmed.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -1472,4 +1484,31 @@ On 2026-12-08, confirmed with decision 47:
   keeps " (SCP)". The text is translated from the English bundles, not
   from the German source the English manual names.
 
-The next determination gets the letters FW.
+- **FW. The plugins of the viewer** (decision 71, confirmed by the
+  user on 2026-12-10): the export holds for every bundle of the library.
+  A bundle with a skill gives one plugin with all its skills, named
+  after its slug. A plugin concept gives a plugin `<slug>-<file name>`
+  with the skills of its `contains`. A skill carries the concepts of
+  its `requires` as `references/`. Links to them lead into the plugin,
+  every other link of the bundle to the page in the viewer. The files
+  are made at each request from the index. One marketplace per
+  instance, named after the title of the library as a slug
+  (`okf-viewer` without one), open like the pages. Routes
+  `/plugins/marketplace.json` (Claude Code, each plugin an archive with
+  its digest), `/plugins/marketplace.zip` (a marketplace directory for
+  Codex and for Claude Code from the disk), `/plugins/<plugin>.zip` and
+  `/plugins/install.md` (the instructions for an agent), and the page
+  `/plugins`. One plugin directory serves both agents, with
+  `.claude-plugin/plugin.json`, `plugin.json` and
+  `.codex-plugin/plugin.json`. The version is
+  `<revision of the plugin>.<number of skills>.<sum of their revisions>`.
+  The manifest of Claude Code carries no version, so Claude Code takes
+  the digest of the archive. The new package is `@okfmono/okf-plugins`.
+  The bundle is `examples/okf-review-skills`, in English, in the folder
+  SCP Samples, with the plugin concept "Conformance checks" that names
+  two of the three skills. Not checked with the programs themselves:
+  the formats follow the documentation of Claude Code and of Codex as
+  read on 2026-12-10, and neither `claude plugin validate` nor Codex
+  was run on the files.
+
+The next determination gets the letters FX.

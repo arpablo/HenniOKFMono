@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-react"
 description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, the reading view with its folding contents, "Linked from", search results, the tag cloud, the graph, the image viewer, accounts with the user management, comments, and star ratings with the favorites), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
 tags: [package, react, rendering, i18n, trust, tailwind, graph, tags]
-generated: { by: claude-code/2.1.337, at: "2026-12-10T11:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-10T13:00:00Z" }
 ---
 
 # What it is for
@@ -65,7 +65,7 @@ which needs Tailwind CSS 4.
 | `styles.css` | the shared style sheet for Tailwind CSS 4: `@source`, the tokens `okf`, the rules of the classes `okf-*` | (a CSS file) |
 | `markers` | the compact markers of a list entry (tier, deprecated, stale, malformed) and the same as words | `CompactMarkers`, `outlineSuffix()` |
 | `time` | an instant in UTC in the language of the UI, the raw value as tooltip | `Instant`, `formatInstant()` |
-| `icons` | the line icons of actors, tiers and lifecycle, of the tools of a bundle (graph, tags, types), and the cross that closes a dialog | `PersonIcon`, `GroupIcon`, `GearIcon`, `ToolIcon`, `ReviewedIcon`, `ConfirmedIcon`, `UnverifiedIcon`, `ClockIcon`, `ArchiveIcon`, `DraftIcon`, `SpeechIcon`, `CloseIcon`, `GraphIcon`, `TagIcon`, `TypeIcon` |
+| `icons` | the line icons of actors, tiers and lifecycle, of the tools of a bundle (graph, tags, types, findings, plugins), and the cross that closes a dialog | `PersonIcon`, `GroupIcon`, `GearIcon`, `ToolIcon`, `ReviewedIcon`, `ConfirmedIcon`, `UnverifiedIcon`, `ClockIcon`, `ArchiveIcon`, `DraftIcon`, `SpeechIcon`, `CloseIcon`, `GraphIcon`, `TagIcon`, `TypeIcon`, `PluginIcon` |
 | `fill` | placeholders of a label filled with React nodes | `fill()` |
 | `status` | (client) the rows of the page `/status` and the button "Read now" with its message, a server action in the shape of `useActionState` | `StatusRows`, `StatusRow`, `ReadNowButton`, `ReadState`, `ReadAction` |
 | `ratings` | (client) the stars at the end of a page: the average for everyone, a group of radio buttons with arrow keys for whoever rates, saved through a server action without losing a choice made while saving, or the way to sign in; the list of favorites with a slider that keeps `min` in the address and marks a page no longer there | `RatingLine`, `RateAction`, `FavoriteList`, `FavoriteView`, `StarRow`, `Star`, `starWord()`, `averageText()`, `summaryText()` |

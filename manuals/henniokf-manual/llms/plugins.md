@@ -1,0 +1,90 @@
+---
+type: Guide
+title: Skills as plugins
+description: How the viewer turns the skills of a bundle into plugins for Claude Code and Codex, where it offers them and how an agent loads one.
+tags: [manual, llms, plugins, skills]
+generated: { by: claude-code/2.1.339, at: "2026-12-10T13:00:00Z" }
+---
+
+# What a skill and a plugin are here
+
+A bundle that follows the OKF Structured Concept Profile can hold
+**skills**. A skill is a page with instructions for an agent, marked
+with `role: skill`. A **plugin** is a page marked with `role: plugin`
+that names the skills that belong together.
+
+The viewer makes plugins for Claude Code and Codex from these pages. No
+one has to build or upload anything. Every download is made from the
+bundles as they are at that moment.
+
+* A bundle with at least one skill gives one plugin with all its
+  skills. It is named after the bundle.
+* Every plugin page of a bundle gives a plugin of its own, with the
+  skills it names.
+* The pages a skill requires travel with it, as its references.
+
+The bundle "Review skills for OKF bundles" in the folder SCP Samples is
+an example. It gives two plugins.
+
+# Where to find them
+
+The page **Plugins** under "Explore" lists every plugin of the viewer
+with its skills, and shows the commands with the address of your viewer
+filled in. A bundle that has a plugin shows the tool "Plugins" beside
+Graph, Tags, Types and Findings. The page of a skill or a plugin says
+that it is offered as a plugin.
+
+Everything is open. No account and no key is needed.
+
+| Address | What it is |
+| --- | --- |
+| `/plugins` | the page for people |
+| `/plugins/install.md` | the instructions for an agent |
+| `/plugins/marketplace.json` | the marketplace for Claude Code |
+| `/plugins/marketplace.zip` | the marketplace as a folder, for Codex |
+| `/plugins/<plugin>.zip` | one plugin |
+
+# Loading a plugin
+
+The shortest way is to give your agent the address of
+`/plugins/install.md` of your viewer and ask it to install a plugin. The
+page names the commands for its harness, and the agent names each
+command to you before it runs it.
+
+**Claude Code** adds the marketplace by its address and installs from
+it. The name of the marketplace stands on the page Plugins.
+
+```bash
+claude plugin marketplace add https://<subdomain>.<domain>/plugins/marketplace.json
+claude plugin install <plugin>@<marketplace>
+```
+
+Then run `/reload-plugins` or start a new session. Claude Code fetches a
+plugin over `https` only. For a viewer on your own computer, take the
+zip file and add the unpacked folder instead.
+
+**Codex** takes a marketplace from a folder, not from an address.
+
+```bash
+curl -fsSL -o plugins.zip https://<subdomain>.<domain>/plugins/marketplace.zip
+unzip -q plugins.zip -d "$HOME/okf-plugins"
+codex plugin marketplace add "$HOME/okf-plugins"
+```
+
+Then enter `/plugins` in Codex, choose the marketplace and install the
+plugin.
+
+# Updates
+
+A plugin changes when its pages change. In Claude Code, update the
+marketplace and then the plugin. For Codex, fetch and unpack the zip
+file again and restart Codex.
+
+The version of a plugin has three numbers: the revision of the plugin
+page, the number of its skills and the sum of their revisions.
+
+# What a plugin does not do
+
+A plugin gives an agent instructions. It holds no key and connects to
+nothing. To let the agent read the bundles of the viewer as well,
+connect it over MCP ([Connecting an agent](connecting.md)).

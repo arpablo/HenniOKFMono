@@ -545,6 +545,26 @@ bundles of an agent today, so this shows nowhere.
 - **Dependencies:** `postcss-selector-parser` is overridden to 6.1.6
   (Dependabot alert, from another thread).
 
+## 2026-12-10: skills as plugins
+
+- **`@okfmono/okf-plugins`:** new. Makes plugins for Claude Code and
+  Codex from the concepts with `role: skill` and `role: plugin` in the
+  index, a marketplace as one file and as a directory, a zip file
+  without a clock and the instructions for an agent (decision 71,
+  determination FW).
+- **`@okfmono/okf-next`:** `plugins-route` with `GET /plugins/<file>`,
+  the paths of the plugins, and `pluginsPath` for `/agents.md`.
+- **OKF Viewer:** the page `/plugins`, the route `/plugins/[file]`,
+  "Plugins" under "Explore", the tool "Plugins" of a bundle with a
+  plugin, a line on the page of a skill or a plugin. `/llms.txt`,
+  `/agents.md` and `/openapi.json` name the plugins.
+- **`examples/okf-review-skills`:** three skills, a plugin concept, four
+  reference pages and a guide, in the folder SCP Samples. On a VPS the
+  admin sorts it into its folder at `/settings/folders`.
+- **Tests:** `packages/okf-plugins/test/plugins.test.ts`, the route in
+  `apps/bundle-viewer/test/app.test.ts`, the bundle in
+  `tests/examples.test.ts`.
+
 ## Open
 
 - The bundle viewer is tested with small bundles
@@ -562,6 +582,11 @@ bundles of an agent today, so this shows nowhere.
 - The page of findings is tested in the browser with `faulty-okf` only;
   the four other faulty bundles in Vitest. The pictures `about.png` and
   `status.png` of the manual show the earlier list of findings.
+- Plugins: the files follow the documentation of Claude Code and Codex
+  and were not installed with either program. No browser test of
+  `/plugins`. A plugin of Codex is updated by fetching the zip file
+  again, a Git address of the viewer is not built. Delivering a skill
+  over MCP is open.
 - A dark variant of the tokens.
 - Publishing the packages to a registry.
 - Search: stemming.

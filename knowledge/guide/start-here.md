@@ -3,7 +3,7 @@ type: Guide
 title: Start here
 description: The repository in one page, the four packages in one line each, the rules that matter most, and how to read this bundle as a person or a language model.
 tags: [overview, onboarding, agents]
-generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-10T13:00:00Z" }
 ---
 
 # What this repository is
@@ -12,7 +12,7 @@ An npm workspace of four TypeScript packages for applications that work with
 OKF bundles, and in `apps/` the application built from them: the
 [OKF Viewer](../apps/bundle-viewer.md), which shows the bundles of
 configured sources, sorted into folders, or one configured bundle. It has
-a tag cloud and the graph view. `examples/` holds ten example bundles, five bundles that break the rules on purpose, and a library file
+a tag cloud and the graph view. `examples/` holds eleven example bundles, five bundles that break the rules on purpose, and a library file
 that shows them in the OKF Viewer, together with this bundle and the
 two handbooks of `manuals/` (a quickstart for beginners and a manual for
 every role) and an article that presents the viewer, in the folder
@@ -31,6 +31,7 @@ compiles them along with its own code.
 | [`@okfmono/okf-accounts`](../packages/okf-accounts.md) | keeps accounts with the roles user, admin and agent on Better Auth: passwords, passkeys, sessions and the API keys of agents |
 | [`@okfmono/okf-comments`](../packages/okf-comments.md) | keeps the comments of users on the pages of a bundle |
 | [`@okfmono/okf-mcp`](../packages/okf-mcp.md) | serves the index to agents over MCP, in the protocol 2026-07-28 with skills and in the stateless transport of 2025 |
+| [`@okfmono/okf-plugins`](../packages/okf-plugins.md) | makes plugins for Claude Code and Codex from the skills of the bundles, with a marketplace |
 | [`@okfmono/okf-next`](../packages/okf-next.md) | joins accounts, comments, style variants and MCP to Next.js: cookie, server actions, pages, the routes of MCP and of the style variants |
 
 # The rules that matter most

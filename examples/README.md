@@ -1,7 +1,7 @@
 # Example bundles
 
 Bundles in the [Open Knowledge Format](https://okf.md) to try the packages
-and the applications with. Each folder is one bundle. The ten in the
+and the applications with. Each folder is one bundle. The eleven in the
 first table are read as OKF 0.3 and are conformant. The five in the
 second break the rules on purpose (`tests/examples.test.ts`).
 
@@ -15,6 +15,7 @@ second break the rules on purpose (`tests/examples.test.ts`).
 | `fina-s2/` | "Portafilter espresso machine Fina S2": the manual of a variant of the Fina S1 with a steam boiler in place of the thermoblock; most pages are those of `fina-s1` | CC BY 4.0 |
 | `fina-s1-scp/`, `fina-s2-scp/` | copies of `fina-s1` and `fina-s2` that use the OKF Structured Concept Profile (draft 0.1, `manuals/okf-structured-concept-profile`): the map `x-okf-scp` with a concept id (`urn:uuid:…`) and a revision on every concept; pages with the same text in both manuals share their id, the others of the Fina S2 name their page of the Fina S1 with `variant-of`. Both hold the same map `first-espresso.md`, a reading path for the first cup (`role: map`) | CC BY 4.0 |
 | `fina-s1-scp-de/`, `fina-s2-scp-de/` | German translations of `fina-s1-scp` and `fina-s2-scp` as parallel bundles: every page carries the concept id, revision and relations of its English page, the root the language `de`, so the viewer shows both languages as one concept. Pages the two manuals share read the same in both translations | CC BY 4.0 |
+| `okf-review-skills/` | "Review skills for OKF bundles": three skills for an agent that reviews a bundle against OKF 0.3, against the OKF Structured Concept Profile and against a set of writing rules, each a concept with `role: skill`. A plugin concept names two of them, and a guide says how to use them. The viewer offers them as plugins for Claude Code and Codex at `/plugins` | CC BY 4.0 |
 
 The bundles `faulty-…` show the checks of the reader. Each page says
 which findings it should raise, and the viewer lists them on the page and

@@ -14,7 +14,8 @@ import { setIndex } from "../test-support/helpers";
  * The example bundles under examples/: the four bundles of the OKF project,
  * the manuals of an espresso machine and of its variant, and copies of the
  * two that use the OKF Structured Concept Profile, and the German
- * translations of those copies. Each is read with the reading core as an
+ * translations of those copies, and a bundle of skills for reviewing
+ * bundles, which raises no finding at all. Each is read with the reading core as an
  * application would; none carries an extension key `x-…` but the map
  * `x-okf-scp` of the profile in the copies and translations. The bundles
  * `faulty-…` break the rules on purpose, so that the findings can be seen
@@ -33,6 +34,7 @@ const BUNDLES = [
   "fina-s2-scp",
   "fina-s1-scp-de",
   "fina-s2-scp-de",
+  "okf-review-skills",
 ];
 /** The bundles that break OKF or the profile on purpose. */
 const FAULTY = [
@@ -99,6 +101,30 @@ describe("the example bundles", () => {
       const keys = Object.keys(fm.data).filter((k) => k.startsWith("x-") && k !== PROFILE_KEY);
       expect(keys, path.relative(EXAMPLES, file)).toEqual([]);
     }
+  });
+});
+
+describe("the bundle of review skills", () => {
+  it("raises no finding and holds three skills and a plugin that names two of them", () => {
+    const bundle = readBundle(path.join(EXAMPLES, "okf-review-skills"), "okf-review-skills");
+    expect(bundle.findings.map((f) => `${f.code} ${f.file}: ${f.text}`)).toEqual([]);
+    const roles = (role: string) =>
+      [...frontMatters("okf-review-skills")]
+        .filter(([, data]) => (data[PROFILE_KEY] as { role?: string })?.role === role)
+        .map(([file]) => file)
+        .sort();
+    expect(roles("skill")).toEqual([
+      "skills/check-okf-bundle.md",
+      "skills/check-scp-bundle.md",
+      "skills/check-writing-rules.md",
+    ]);
+    expect(roles("plugin")).toEqual(["plugins/conformance.md"]);
+    const plugin = frontMatters("okf-review-skills").get("plugins/conformance.md");
+    expect(plugin?.[PROFILE_KEY]).toMatchObject({
+      relations: {
+        contains: ["../skills/check-okf-bundle.md", "../skills/check-scp-bundle.md"],
+      },
+    });
   });
 });
 

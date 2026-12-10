@@ -7,6 +7,7 @@ import {
   searchParameters,
   sharedRoutes,
 } from "@okfmono/okf-next/contract";
+import { PLUGIN_FILES, PLUGINS_PATH } from "@okfmono/okf-next/paths";
 import { StyleInput } from "@okfmono/okf-styles/style";
 import { z } from "zod";
 
@@ -90,6 +91,26 @@ export const ROUTES: readonly RouteDefinition[] = [
     parameters: [pathParameter("id", "The identifier of the folder.")],
     responses: { "200": { description: "The image." }, "404": ANSWERS.notFound },
   },
+  {
+    method: "get",
+    path: "/plugins/{file}",
+    operationId: "plugins",
+    summary: "The plugins made from the skills of the bundles",
+    description:
+      "The skills and plugins of the OKF Structured Concept Profile as plugins for Claude Code and Codex, made at the request from the bundles. marketplace.json is the marketplace of Claude Code, added by its address. marketplace.zip is the marketplace as a directory, for Codex. <plugin>.zip is one plugin. install.md says how an agent loads a plugin. Open.",
+    secured: false,
+    parameters: [
+      pathParameter(
+        "file",
+        "marketplace.json, marketplace.zip, install.md, or the name of a plugin with .zip.",
+      ),
+    ],
+    responses: {
+      "200": { description: "The file: JSON, a zip file or Markdown." },
+      "304": { description: "The zip file has the digest of If-None-Match." },
+      "404": ANSWERS.notFound,
+    },
+  },
   ...sharedRoutes(StyleInput),
 ];
 
@@ -112,7 +133,13 @@ bearer token, even for reading; this file, \`/agents.md\` and
     { label: "Start page", href: `${base}/`, note: "the folders and bundles" },
     { label: "Search page", href: `${base}/search`, note: "the same search as HTML" },
     { label: "About the library", href: `${base}/about`, note: "sources and findings" },
+    {
+      label: "Plugins",
+      href: `${base}/plugins/install.md`,
+      note: "how an agent loads the skills of the bundles as plugins for Claude Code and Codex",
+    },
   ],
   serverName: "okf-bundle-viewer",
+  pluginsPath: `${PLUGINS_PATH}/${PLUGIN_FILES.install}`,
   routes: ROUTES,
 });

@@ -93,11 +93,19 @@ State: 2026-12-06.
 | `skills.ts` | the skill `okf-reading` | `OKF_SKILLS` |
 | `agents.ts` | the text of `/agents.md` | `AgentInstructionsInput`, `keyVariable`, `agentInstructions` |
 
+## `@okfmono/okf-plugins`
+
+| Module | What | Exports |
+| --- | --- | --- |
+| `plugins.ts` | the plugins of the bundles from the index: one per bundle with skills, one per plugin concept | `PluginPage`, `PluginReference`, `PluginSkill`, `PluginKind`, `Plugin`, `NAME_LENGTH`, `nameOfFile`, `pluginsOfBundle`, `pluginsOf` |
+| `export.ts` | the files of a plugin for Claude Code and Codex, both marketplaces, the commands and the instructions for an agent | `ExportContext`, `MarketplaceInfo`, `DESCRIPTION_LENGTH`, `pluginDescription`, `skillDescription`, `rewriteLinks`, `pluginFiles`, `pluginArchive`, `sha256`, `ArchiveUrl`, `claudeMarketplace`, `marketplaceFiles`, `marketplaceArchive`, `PluginAddresses`, `claudeCommands`, `codexCommands`, `installInstructions` |
+| `zip.ts` | a zip file from texts, stored, sorted, without a clock | `ZipFiles`, `ZipRejected`, `isZipPath`, `zipFiles` |
+
 ## `@okfmono/okf-next`
 
 | Module | What | Exports |
 | --- | --- | --- |
-| `paths.ts` | addresses of accounts, of the style variants, of the status, of the favorites and of the comments | `ACCOUNT_PATHS`, `STYLE_PATHS`, `STATUS_PATH`, `FAVORITES_PATH`, `COMMENTS_PATH`, `signInPath`, `safeReturn`, `withNotice` |
+| `paths.ts` | addresses of accounts, of the style variants, of the status, of the favorites and of the comments | `ACCOUNT_PATHS`, `STYLE_PATHS`, `STATUS_PATH`, `FAVORITES_PATH`, `COMMENTS_PATH`, `signInPath`, `safeReturn`, `withNotice`, `PLUGINS_PATH`, `PLUGIN_FILES`, `pluginArchivePath` |
 | `instance.ts` | setup from the environment, once per process, with the places of comments and ratings | `identityPlaces`, `ENV`, `USERS_DIRECTORY`, `STYLES_DIRECTORY`, `InstanceOptions`, `InstanceSetup`, `mainUrl`, `setupToken`, `syncToken`, `configureInstance`, `setUpInstance`, `resetInstanceSetup` |
 | `session.ts` | who calls, and the gate of a page | `currentVisitor`, `pageRequires` |
 | `actions.ts` | the work of the forms | `firstAdminAction`, `createAccountAction`, `setRoleAction`, `setPasswordAction`, `banAction`, `removeAccountAction`, `createApiKeyAction`, `revokeApiKeyAction`, `readNowAction`, `rateAction` |
@@ -108,6 +116,7 @@ State: 2026-12-06.
 | `contract-route.ts` | `/llms.txt`, `/agents.md`, `/openapi.json` | `ContractOptions`, `llmsTxt`, `contractRoutes` |
 | `comments-route.ts` | the routes of the comments | `COMMENT_BODY_LIMIT`, `commentsRoute`, `commentRoute` |
 | `styles-route.ts` | the routes of the style variants | `STYLE_BODY_LIMITS`, `styleScriptRoute`, `styleChoiceRoute`, `customStylesRoute`, `customStyleRoute` |
+| `plugins-route.ts` | `GET /plugins/<file>`: marketplace, archives and instructions | `PluginsRouteOptions`, `pluginAddresses`, `pluginsRoute` |
 | `version.ts` | the commit and the time of the build | `BUILD_ENV`, `DIRTY`, `BuildInfo`, `buildInfo` |
 | `status.tsx` | the rows of `/status` (server) | `instanceRows`, `buildRows` |
 | `pages.tsx` | pages as server components | `param`, `accountsMetadata`, `SignInPage`, `AccountPage`, `UsersPage`, `StylesPage`, `CustomizeStylePage`, `HeaderAccountMenu`, `PageRating`, `PageCommentMode`, `FavoritesPage`, `COMMENTS_PER_PAGE`, `CommentsPage` |
@@ -187,6 +196,8 @@ State: 2026-12-06.
 | `src/components/welcome-motion.tsx` | `WelcomeMotion`, the motion of the welcome page (client) |
 | `src/lib/contract.ts` | the list of routes and the descriptions for agents: `ROUTES`, `contract` |
 | `src/lib/concept.ts` | where `/concept/<id>` leads: `conceptChoice` |
+| `src/lib/plugins.ts` | the marketplace of the instance and what the route of the plugins loads: `MARKETPLACE_NAME`, `MARKETPLACE_TITLE`, `marketplaceOf`, `loadPlugins` |
+| `src/app/plugins/page.tsx`, `src/app/plugins/[file]/route.ts` | the page of the plugins with the commands for Claude Code and Codex, and their files |
 | `src/lib/tag-scope.ts` | the scope of a tag page (bundle, folder or all): `TagScope`, `tagScope` |
 | `src/lib/search-scope.ts` | the folders and bundles of a search from an address, and the choices for `ScopePicker`: `Scope`, `readScope`, `scopeOptions` |
 | `src/i18n/en.ts`, `de.ts`, `server.ts` | the texts and the language: `en`, `Texts`, `de`, `LOCALE_COOKIE`, `localeOf`, `getLocale`, `getTexts`, `texts` |
@@ -211,6 +222,7 @@ State: 2026-12-06.
 | --- | --- |
 | `okf-acme-retail/`, `okf-ga4/`, `okf-stackoverflow/`, `okf-crypto-bitcoin/` | the example bundles of the OKF project, Apache 2.0, keys `x-` removed |
 | `fina-s1/` | the bundle of a coffee machine, CC BY 4.0, keys `x-` removed |
+| `okf-review-skills/` | three skills for reviewing a bundle, a plugin concept, their reference pages and a guide, with the profile, CC BY 4.0 |
 | `fina-s2/` | the bundle of a variant of that machine with a steam boiler, made from `fina-s1/`, CC BY 4.0 |
 | `fina-s1-scp/`, `fina-s2-scp/` | copies of `fina-s1/` and `fina-s2/` with the map `x-okf-scp` of the Structured Concept Profile; shared pages share their concept id |
 | `fina-s1-scp-de/`, `fina-s2-scp-de/` | German translations of `fina-s1-scp/` and `fina-s2-scp/` as parallel bundles, with the same paths, images, concept ids, revisions and relations and the root language `de` |
@@ -237,6 +249,7 @@ State: 2026-12-06.
 | `packages/okf-accounts/test/accounts.test.ts` | roles, the first admin, accounts, the last admin, API keys, who sends a request |
 | `packages/okf-comments/test/comments.test.ts` | the checks, the roles, replies, states and the earlier table of the comments |
 | `packages/okf-mcp/test/mcp.test.ts` | the MCP server with modern and older clients, and its comment tools |
+| `packages/okf-plugins/test/plugins.test.ts` | the zip file, the links of a body, the plugins, their files, the marketplaces, the instructions |
 | `packages/okf-styles/test/styles.test.ts` | the variants, fonts, schema, CSS, script and storage |
 | `packages/okf-next/test/paths.test.ts` | the addresses of accounts |
 | `packages/okf-next/test/contract.test.ts` | the own address, llms.txt, OpenAPI, the instructions for agents |

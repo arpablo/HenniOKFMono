@@ -13,6 +13,7 @@ const config: NextConfig = {
     "@okfmono/okf-index",
     "@okfmono/okf-mcp",
     "@okfmono/okf-next",
+    "@okfmono/okf-plugins",
     "@okfmono/okf-react",
     "@okfmono/okf-sources",
     "@okfmono/okf-styles",

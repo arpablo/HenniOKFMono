@@ -45,9 +45,9 @@ export function isPageRequest(request: NextRequest): boolean {
 }
 
 export const config = {
-  // The built files, the files of `public/`, the API, MCP and the texts for
-  // agents are never pages.
+  // The built files, the files of `public/`, the API, MCP, the files of the
+  // plugins and the texts for agents are never pages.
   matcher: [
-    "/((?!_next/|api/|mcp|favicon\\.ico|icons/|illustrations/|settings/.+\\.webp|fonts/|style\\.js|agents\\.md|llms\\.txt|openapi\\.json).*)",
+    "/((?!_next/|api/|mcp|favicon\\.ico|icons/|illustrations/|settings/.+\\.webp|fonts/|plugins/|style\\.js|agents\\.md|llms\\.txt|openapi\\.json).*)",
   ],
 };

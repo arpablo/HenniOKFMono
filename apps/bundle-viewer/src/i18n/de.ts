@@ -16,6 +16,7 @@ export const de: Texts = {
     graph: "Graph",
     tags: "Tags",
     types: "Typen",
+    plugins: "Plugins",
     search: "Suche",
     about: "Über diesen Viewer",
     welcome: "Einführung",
@@ -80,6 +81,8 @@ export const de: Texts = {
     typesShort: "Typen",
     findings: "Befunde des Bundles",
     findingsShort: "Befunde",
+    plugins: "Plugins des Bundles",
+    pluginsShort: "Plugins",
     inFolders: "In Ordnern",
     structure: "Gliederung",
     folders: "Ordner",
@@ -246,6 +249,34 @@ export const de: Texts = {
     about: "Über diesen Viewer",
     endAlt:
       "Ein Stapel weißer Seiten, kreuzweise mit Bändern aus Stahl verschnürt, auf Walnuss",
+  },
+  plugins: {
+    title: "Plugins",
+    intro:
+      "Dieser Viewer erzeugt aus den Skills seiner Bundles Plugins für Claude Code und Codex. Ein Skill ist eine Seite mit Anweisungen für einen Agenten. Jeder Download entsteht aus den Bundles, wie sie jetzt sind.",
+    empty: "Kein Bundle hier enthält einen Skill, also gibt es kein Plugin.",
+    agent: "Für deinen Agenten",
+    agentText:
+      "Gib deinem Agenten diese Adresse. Dort steht, wie er ein Plugin lädt, und welche Plugins es gibt.",
+    claude: "Claude Code",
+    claudeText:
+      "Füge den Marketplace dieses Viewers über seine Adresse hinzu und installiere dann ein Plugin.",
+    claudeAfter:
+      "Führe /reload-plugins aus oder starte eine neue Sitzung. Claude Code braucht dafür https. Bei einer lokalen Adresse nimm die Zip-Datei unten und füge das entpackte Verzeichnis hinzu.",
+    codex: "Codex",
+    codexText:
+      "Codex nimmt einen Marketplace aus einem Verzeichnis. Lade die Zip-Datei, entpacke sie und nenne das Verzeichnis.",
+    codexAfter:
+      "Gib danach in Codex /plugins ein, wähle den Marketplace und installiere ein Plugin.",
+    list: "Die Plugins",
+    marketplace: "Marketplace {name}.",
+    downloadAll: "Alle als Zip-Datei laden",
+    version: "Version {version}",
+    fromBundle: "alle Skills von {bundle}",
+    fromPlugin: "ein Plugin von {bundle}",
+    download: "Zip-Datei",
+    onSkill: "Diesen Skill gibt es in einem Plugin für Claude Code und Codex.",
+    onPlugin: "Dieses Plugin gibt es für Claude Code und Codex.",
   },
   bundleFindings: {
     title: "Befunde von {bundle}",

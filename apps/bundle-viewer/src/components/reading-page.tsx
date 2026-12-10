@@ -33,7 +33,14 @@ import { ContractCard } from "@okfmono/okf-react/contract-card";
 import { AllFrontMatter } from "@okfmono/okf-react/front-matter";
 import { HeadLine } from "@okfmono/okf-react/head-line";
 import { FindingCounts, findingSectionId } from "@okfmono/okf-react/findings";
-import { FindingIcon, GraphIcon, TagIcon, TypeIcon } from "@okfmono/okf-react/icons";
+import {
+  FindingIcon,
+  GraphIcon,
+  PluginIcon,
+  TagIcon,
+  TypeIcon,
+} from "@okfmono/okf-react/icons";
+import { pluginsOfBundle } from "@okfmono/okf-plugins/plugins";
 import { type Locale, format } from "@okfmono/okf-react/i18n";
 import { LinkedFrom } from "@okfmono/okf-react/linked-from";
 import { LocalGraph } from "@okfmono/okf-react/local-graph";
@@ -56,6 +63,7 @@ import type { Texts } from "../i18n/en";
 import {
   conceptAddress,
   findingsAddress,
+  pluginsAddress,
   folderAddress,
   graphAddress,
   localGraphAddress,
@@ -108,6 +116,14 @@ export function ReadingPage({
   // Only the numbers: the findings themselves stand on the page of the bundle.
   const findings = bundleFindings(slug, now);
   const onPage = findings.filter((f) => f.file === page.file).length;
+  // A skill or a plugin of the profile that the plugins of the bundle carry.
+  const asPlugin =
+    (page.scp?.role === "skill" || page.scp?.role === "plugin") &&
+    pluginsOfBundle(bundle).some(
+      (p) =>
+        p.page?.pageId === page.pageId ||
+        p.skills.some((s) => s.bundle === slug && s.pageId === page.pageId),
+    );
   // The contents: the folders, or a map of the Structured Concept Profile.
   const maps = bundleMaps(slug);
   const chosen = map ? (maps.find((m) => m.route === map) ?? null) : null;
@@ -354,6 +370,16 @@ export function ReadingPage({
             </Link>
           </p>
         )}
+        {asPlugin && (
+          <p className="mt-3 text-sm" data-page-plugin>
+            <Link
+              href={pluginsAddress(slug)}
+              className="text-okf-muted hover:text-okf-accent hover:underline"
+            >
+              {page.scp?.role === "plugin" ? t.plugins.onPlugin : t.plugins.onSkill}
+            </Link>
+          </p>
+        )}
         {deprecated && <DeprecatedBanner superseded={page.superseded} lookup={lookup} t={t} />}
         <div className="okf-body mt-10">
           {source ? (
@@ -415,6 +441,16 @@ function BundleBar({
               t.bundleNav.findingsShort,
               FindingIcon,
             ],
+            ...(pluginsOfBundle(bundle).length > 0
+              ? ([
+                  [
+                    pluginsAddress(bundle.slug),
+                    t.bundleNav.plugins,
+                    t.bundleNav.pluginsShort,
+                    PluginIcon,
+                  ],
+                ] as const)
+              : []),
           ] as const
         ).map(([href, name, short, Icon]) => (
           <li key={href}>
