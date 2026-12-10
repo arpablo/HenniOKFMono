@@ -451,6 +451,15 @@ Update after every step.
   step 5 (MCP and the documentation), a main map named at the root, map
   entries by id, maps that link other bundles.
 
+## 2026-12-10: skills for agents
+
+- `.claude/skills/` holds three skills in English (decision 65,
+  determination FP): `vps-deploy` updates the OKF Viewer on a Hostinger
+  VPS after a green image, `article-writing` writes the articles of
+  `introducing-henniokf` by the writing rules, and
+  `scp-bundle-authoring` writes bundles with the OKF Structured Concept
+  Profile.
+
 ## Open
 
 - The bundle viewer is tested with small bundles
