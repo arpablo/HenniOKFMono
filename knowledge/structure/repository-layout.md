@@ -3,7 +3,7 @@ type: Reference
 title: Repository layout
 description: Every directory and every file of the root of the repository with its task, and the layout inside a package.
 tags: [structure, files, layout]
-generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+generated: { by: claude-code/2.1.341, at: "2026-12-10T13:00:00Z" }
 ---
 
 # The root
@@ -28,7 +28,8 @@ examples/              example bundles: four of the OKF project, fina-s1 and its
                        variant fina-s2, their copies with the Structured
                        Concept Profile (fina-s1-scp, fina-s2-scp) and
                        their German translations (fina-s1-scp-de,
-                       fina-s2-scp-de), five
+                       fina-s2-scp-de), the four in one bundle
+                       (fina-scp-combined), five
                        bundles faulty-… that raise the findings on
                        purpose, with their licences, THIRD-PARTY.md, library.json (with
                        knowledge/ and manuals/ as further sources) and

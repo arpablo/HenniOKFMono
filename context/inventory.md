@@ -214,6 +214,7 @@ State: 2026-12-06.
 | `fina-s2/` | the bundle of a variant of that machine with a steam boiler, made from `fina-s1/`, CC BY 4.0 |
 | `fina-s1-scp/`, `fina-s2-scp/` | copies of `fina-s1/` and `fina-s2/` with the map `x-okf-scp` of the Structured Concept Profile; shared pages share their concept id |
 | `fina-s1-scp-de/`, `fina-s2-scp-de/` | German translations of `fina-s1-scp/` and `fina-s2-scp/` as parallel bundles, with the same paths, images, concept ids, revisions and relations and the root language `de` |
+| `fina-scp-combined/` | the four bundles above in one bundle, a folder for each, a shared page only once in the folder of the Fina S1, with a map for each former bundle in `maps/` |
 | `faulty-okf/`, `faulty-okf-no-index/`, `faulty-scp/`, `faulty-scp-copy/`, `faulty-scp-root/` | bundles that break OKF or the profile on purpose; each page names the findings it should raise |
 | `LICENSE-APACHE-2.0`, `THIRD-PARTY.md`, `README.md` | licence, origins and changes, how to show them |
 | `library.json` | a library file for `apps/bundle-viewer` with four folders, `../knowledge` and `../manuals` (collection) as further sources |

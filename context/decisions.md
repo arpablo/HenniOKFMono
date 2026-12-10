@@ -340,6 +340,11 @@ On 2026-12-06:
     parallel bundles `fina-s1-scp-de` and `fina-s2-scp-de` (not as pages
     in the same bundle). They lie in the folder SCP Samples. Example
     bundles may so hold German text. Determination FV.
+71. **The four correct bundles with the profile in one bundle**
+    (2026-12-10): `fina-s1-scp`, `fina-s2-scp`, `fina-s1-scp-de` and
+    `fina-s2-scp-de` are united in one bundle, with one map for each
+    former bundle. It lies in the folder SCP Samples. The faulty bundles
+    stay out. Determination FW.
 
 ## Determined by Claude, confirmed
 
@@ -1472,4 +1477,25 @@ On 2026-12-08, confirmed with decision 47:
   keeps " (SCP)". The text is translated from the English bundles, not
   from the German source the English manual names.
 
-The next determination gets the letters FW.
+- **FW. The form of the combined bundle** (decision 71): the bundle
+  `examples/fina-scp-combined` holds each former bundle as a folder
+  (`fina-s1`, `fina-s2`, `fina-s1-de`, `fina-s2-de`). The root declares
+  English, so every German concept carries `lang: de`. Decision 62 and
+  the rule against one id twice in one language let a page the two
+  machines share stand only once, in the folder of the Fina S1, with the
+  text, id and revision of its former bundles, so that no copy diverges.
+  The folders of the Fina S2 hold their own pages, the images these use,
+  and lists that link the shared pages in the folders of the Fina S1. The
+  text of a page is not changed, so a link keeps its former target: six
+  pages of the Fina S2 link a shared page that is not in their folder
+  (`link-broken`, twelve with German), and a shared page links the pages
+  of the Fina S1. The four maps in `maps/` (`type: Table of contents`,
+  `role: map`) follow the chapters of the former root `index.md` and the
+  folder lists. The German maps are translations of the English ones
+  (same id, `lang: de`), so the bundle holds two map concepts in two
+  languages, beside the map `first-espresso.md` in both languages. The
+  former root `index.md` becomes the `index.md` of its folder, with a
+  paragraph on the combined bundle in place of the one on the profile,
+  and without the link to the former log.
+
+The next determination gets the letters FX.

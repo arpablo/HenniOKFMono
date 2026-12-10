@@ -48,6 +48,14 @@ the concept id, the revision and the relations of its English page, the
 root declares the language `de`, and the images are the same. Pages the
 two manuals share have the same German text in both translations.
 
+The folder `fina-scp-combined/` unites `fina-s1-scp/`, `fina-s2-scp/`,
+`fina-s1-scp-de/` and `fina-s2-scp-de/` under the same licence. Each is a
+folder of it, and a page the two machines share stands only once, in the
+folder of the Fina S1. The texts and images of the pages are unchanged.
+The German pages carry the language `de` in the map `x-okf-scp`. The
+`index.md` files, the four maps in `maps/` and the log were written for
+this repository.
+
 ## The faulty bundles
 
 The folders `faulty-okf/`, `faulty-okf-no-index/`, `faulty-scp/`,

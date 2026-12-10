@@ -48,6 +48,7 @@
         "fina-s2-scp",
         "fina-s1-scp-de",
         "fina-s2-scp-de",
+        "fina-scp-combined",
         "faulty-scp",
         "faulty-scp-copy",
         "faulty-scp-root"

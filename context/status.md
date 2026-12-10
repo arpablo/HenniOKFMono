@@ -545,6 +545,17 @@ bundles of an agent today, so this shows nowhere.
 - **Dependencies:** `postcss-selector-parser` is overridden to 6.1.6
   (Dependabot alert, from another thread).
 
+## 2026-12-10: the bundles with the profile in one bundle
+
+- **`examples/`:** `fina-scp-combined` unites `fina-s1-scp`,
+  `fina-s2-scp`, `fina-s1-scp-de` and `fina-s2-scp-de`, a folder for each,
+  a shared page only once, with four maps for the former bundles, in the
+  folder SCP Samples. It raises no finding `scp-…`, alone or with the
+  four, and twelve `link-broken` for links of the Fina S2 to shared
+  pages. Decision 71, determination FW.
+- **Tests:** `tests/examples.test.ts` compares every concept with its
+  former page and checks the maps and the findings.
+
 ## Open
 
 - The bundle viewer is tested with small bundles
