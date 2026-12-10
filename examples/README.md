@@ -1,8 +1,9 @@
 # Example bundles
 
 Bundles in the [Open Knowledge Format](https://okf.md) to try the packages
-and the applications with. Each folder is one bundle; every one of them is
-read as OKF 0.3 and is conformant (`tests/examples.test.ts`).
+and the applications with. Each folder is one bundle. The eight in the
+first table are read as OKF 0.3 and are conformant. The five in the
+second break the rules on purpose (`tests/examples.test.ts`).
 
 | Folder | What it is | License |
 | --- | --- | --- |
@@ -13,6 +14,25 @@ read as OKF 0.3 and is conformant (`tests/examples.test.ts`).
 | `fina-s1/` | "Portafilter espresso machine Fina S1": the operating manual of an invented espresso machine in 32 pages, with photos, warning blocks, a glossary and trust fields | CC BY 4.0 |
 | `fina-s2/` | "Portafilter espresso machine Fina S2": the manual of a variant of the Fina S1 with a steam boiler in place of the thermoblock; most pages are those of `fina-s1` | CC BY 4.0 |
 | `fina-s1-scp/`, `fina-s2-scp/` | copies of `fina-s1` and `fina-s2` that use the OKF Structured Concept Profile (draft 0.1, `manuals/okf-structured-concept-profile`): the map `x-okf-scp` with a concept id (`urn:uuid:…`) and a revision on every concept; pages with the same text in both manuals share their id, the others of the Fina S2 name their page of the Fina S1 with `variant-of`. Both hold the same map `first-espresso.md`, a reading path for the first cup (`role: map`) | CC BY 4.0 |
+
+The bundles `faulty-…` show the checks of the reader. Each page says
+which findings it should raise, and the viewer lists them on the page and
+on the status page.
+
+| Folder | What it breaks |
+| --- | --- |
+| `faulty-okf/` | the rules of OKF: front matter, values, provenance, paths, links and images, computations, reserved files, a review date that has passed |
+| `faulty-okf-no-index/` | a bundle without a root `index.md`, and so without a version, with a path that resolves only from the root |
+| `faulty-scp/` | the rules of the OKF Structured Concept Profile: ids, revisions, languages, roles, maps and relations, and a translation behind its concept |
+| `faulty-scp-copy/` | a second bundle with a copy of a concept of `faulty-scp` that reads differently, and a root language that cannot be read |
+| `faulty-scp-root/` | a root whose block `x-okf-scp` is no mapping, so that the profile is not read |
+
+Together they raise every finding code of the reader and the index with
+three kinds of exception. `path-case-clash` needs two file names that
+differ only by case, which a Mac cannot keep in one folder.
+`scp-revision-decreased` needs an earlier reading, and `faulty-scp-copy`
+says how to raise it. The codes of the application concern sources and
+sizes, not a bundle.
 
 Where they come from and what was changed is in
 [THIRD-PARTY.md](THIRD-PARTY.md). In every bundle the extension keys of
@@ -28,8 +48,10 @@ npm run viewer -- examples      # this folder alone, one bundle per subfolder
 
 `library.json` names this folder as one source with one bundle per
 subfolder, and `../knowledge`, the bundle that explains this repository,
-as a second; it sorts the bundles into three folders: the OKF project,
-Machines, and Knowledge.
+as a second; it sorts the bundles into four folders: the OKF project,
+OKF Samples (the espresso machine and the faulty bundles of OKF), SCP
+Samples (the espresso machine with the profile and the faulty bundles of
+the profile), and Knowledge.
 
 `library-github.json` names the same two folders of this repository on
 GitHub, `main`, with the token in `OKF_SOURCE_OKFMONO`, and the same

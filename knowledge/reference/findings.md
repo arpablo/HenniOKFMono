@@ -3,7 +3,7 @@ type: Reference
 title: Finding codes
 description: Every finding code of the reading core with its severity, the rule of OKF it concerns, whether it decides conformance, and its English label.
 tags: [okf, findings, conformance]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T19:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-10T09:30:00Z" }
 ---
 
 # What a finding is
@@ -29,6 +29,11 @@ bundle whose root declares the profile and never decides conformance.
 `scp-revision-diverged`, `scp-revision-decreased` and
 `scp-translation-outdated` need more than one bundle or an earlier
 reading. `buildIndex()` of `@okfmono/okf-index` reports them.
+
+The bundles `faulty-…` of `examples/` raise these codes on purpose, each
+on a page that names it. They miss only `path-case-clash`,
+`scp-revision-decreased` and the codes of the application
+(`examples/README.md`).
 
 "application" in the column "Rule" means the code belongs to the
 application, not to OKF: `source-fetch` and `source-empty` come from

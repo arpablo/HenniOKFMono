@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.339, at: "2026-12-10T08:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-10T09:30:00Z" }
 ---
 
 # Running tests
@@ -61,7 +61,7 @@ resolves from the bundle root") refers to
 | `apps/bundle-viewer/test/concept.test.ts` | where `/concept/<id>` leads: the highest revision, the language of the reader, the bundle asked for, the list when several tie or when asked |
 | `apps/bundle-viewer/test/places.test.ts` | comments and ratings stay with their bundle when two bundles of the same name exchange their slugs; records on the address and an earlier table of ratings get their lasting identity, a bundle gone stays; no bundle changes. A comment on a concept with an id hangs on the id, follows its page when it moves, shows as a number on a copy in another bundle, and a comment on its route is adopted to the id |
 | `tests/pipeline.test.tsx` | the way of [Using the packages](../guide/using-the-packages.md) |
-| `tests/examples.test.ts` | the bundles of `examples/`: exactly the eight, each read without an error, conformant, OKF 0.3, and no key `x-` left in any front matter but `x-okf-scp` in the two copies with the Structured Concept Profile; those are their bundles with the profile and nothing else, give every concept a URN `urn:uuid:` at revision 1, share a concept id exactly where their texts are the same, and else relate the page of the Fina S2 to that of the Fina S1 with `variant-of` |
+| `tests/examples.test.ts` | the bundles of `examples/`: exactly the eight and the five faulty ones, the eight each read without an error, conformant, OKF 0.3, and no key `x-` left in any front matter but `x-okf-scp` in the two copies with the Structured Concept Profile; those are their bundles with the profile and nothing else, give every concept a URN `urn:uuid:` at revision 1, share a concept id exactly where their texts are the same, and else relate the page of the Fina S2 to that of the Fina S1 with `variant-of`. Each faulty bundle raises exactly its codes when read alone, and in the index together they raise the findings across bundles, `stale` and every other code but those named as not shown |
 | `tests/sources.test.ts` | from a list of sources to a searched index |
 | `tests/backup.test.ts` | the backup service `docker/backup-loop.mjs --once`: its archive restores the accounts with their passwords, a comment with its reply and the library into a fresh directory; old archives stay while backups fail and go after one that succeeded |
 | `tests/styles.test.ts` | the style sheet of `@okfmono/okf-react` compiled with the Tailwind CLI: tokens (also the colours of the graph), rules, utilities found through `@source`, no token without definition; with the fonts and the variants of `@okfmono/okf-styles` |

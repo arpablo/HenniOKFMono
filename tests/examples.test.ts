@@ -1,17 +1,23 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { readBundle } from "@okfmono/okf/bundle";
-import { conformance, severityOf } from "@okfmono/okf/findings";
+import { conformance, FINDING_CODES, severityOf } from "@okfmono/okf/findings";
 import { parseFrontMatter } from "@okfmono/okf/front-matter";
+import { buildIndex } from "@okfmono/okf-index/build";
+import { listFindings, staleFindings } from "@okfmono/okf-index/read";
+import { setIndex } from "../test-support/helpers";
 
 /**
  * The example bundles under examples/: the four bundles of the OKF project,
  * the manuals of an espresso machine and of its variant, and copies of the
  * two that use the OKF Structured Concept Profile. Each is read with the
  * reading core as an application would; none carries an extension key
- * `x-…` but the map `x-okf-scp` of the profile in the copies.
+ * `x-…` but the map `x-okf-scp` of the profile in the copies. The bundles
+ * `faulty-…` break the rules on purpose, so that the findings can be seen
+ * in the viewer; each raises the findings its pages name.
  */
 
 const EXAMPLES = fileURLToPath(new URL("../examples", import.meta.url));
@@ -24,6 +30,14 @@ const BUNDLES = [
   "fina-s2",
   "fina-s1-scp",
   "fina-s2-scp",
+];
+/** The bundles that break OKF or the profile on purpose. */
+const FAULTY = [
+  "faulty-okf",
+  "faulty-okf-no-index",
+  "faulty-scp",
+  "faulty-scp-copy",
+  "faulty-scp-root",
 ];
 /** The copies with the profile, each with the bundle it was made from. */
 const PROFILED = [
@@ -46,7 +60,7 @@ describe("the example bundles", () => {
       .filter((e) => e.isDirectory())
       .map((e) => e.name)
       .sort();
-    expect(folders).toEqual([...BUNDLES].sort());
+    expect(folders).toEqual([...BUNDLES, ...FAULTY].sort());
   });
 
   it.each(BUNDLES)("%s declares OKF 0.3 and is conformant", (name) => {
@@ -60,7 +74,7 @@ describe("the example bundles", () => {
     expect(bundle.pages.length).toBeGreaterThan(5);
   });
 
-  it.each(BUNDLES)("%s carries no key x-…", (name) => {
+  it.each([...BUNDLES, ...FAULTY])("%s carries no key x-…", (name) => {
     for (const file of markdownFiles(path.join(EXAMPLES, name))) {
       const fm = parseFrontMatter(fs.readFileSync(file, "utf8"));
       if (fm.state !== "ok") continue;
@@ -139,5 +153,136 @@ describe("the copies with the Structured Concept Profile", () => {
       if (same) shared++;
     }
     expect(shared).toBeGreaterThan(10);
+  });
+});
+
+/** The codes of the findings of a bundle read alone, each once and sorted. */
+function codesOf(name: string): string[] {
+  const bundle = readBundle(path.join(EXAMPLES, name), name);
+  return [...new Set(bundle.findings.map((f) => f.code))].sort();
+}
+
+/** Every code the reading core reports in each faulty bundle read alone. */
+const FAULTY_CODES: Record<string, string[]> = {
+  "faulty-okf": [
+    "actor-malformed",
+    "attester-missing",
+    "computation-blocks",
+    "computation-missing",
+    "computation-twice",
+    "entry-incomplete",
+    "extension-unprefixed",
+    "footnote-source",
+    "front-matter",
+    "index-front-matter",
+    "legacy-key",
+    "link-broken",
+    "link-scheme",
+    "log-date",
+    "log-front-matter",
+    "log-order",
+    "media-missing",
+    "media-type",
+    "not-a-concept",
+    "okf-version-unknown",
+    "path-hidden",
+    "path-outside",
+    "path-unresolved",
+    "runtime-missing",
+    "source-id-duplicate",
+    "superseded-not-deprecated",
+    "tags-scalar",
+    "timestamp-date-only",
+    "timestamp-malformed",
+    "usage-window-missing",
+    "value-unknown",
+    "value-unquoted",
+    "verification-outdated",
+  ],
+  "faulty-okf-no-index": ["index-missing", "okf-version-missing", "path-fallback"],
+  "faulty-scp": [
+    "not-a-concept",
+    "scp-id-duplicate",
+    "scp-id-invalid",
+    "scp-id-outside",
+    "scp-key-unknown",
+    "scp-lang-invalid",
+    "scp-map-cycle",
+    "scp-map-empty",
+    "scp-map-entry",
+    "scp-not-mapping",
+    "scp-relation-cycle",
+    "scp-relation-shape",
+    "scp-relation-superseded",
+    "scp-relation-target",
+    "scp-relation-unknown",
+    "scp-revision-invalid",
+    "scp-role-unknown",
+    "scp-version-unknown",
+  ],
+  "faulty-scp-copy": ["scp-lang-invalid"],
+  "faulty-scp-root": ["scp-not-mapping"],
+};
+
+/**
+ * The codes no faulty bundle raises: two files whose names differ only by
+ * case cannot stand in one folder on every system, a lower revision needs
+ * an earlier reading, and the rest belong to the application.
+ */
+const NOT_SHOWN = [
+  "path-case-clash",
+  "scp-revision-decreased",
+  "bundle-size",
+  "bundle-duplicate",
+  "sources-file",
+  "source-fetch",
+  "source-empty",
+];
+
+describe("the faulty bundles", () => {
+  it.each(FAULTY)("%s raises the findings its pages name", (name) => {
+    expect(codesOf(name)).toEqual(FAULTY_CODES[name]);
+  });
+
+  it("raise the findings across bundles and the time in the index, and every other code", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "okfmono-faulty-"));
+    const done = setIndex(
+      dir,
+      Object.fromEntries(FAULTY.map((n) => [n, path.join(EXAMPLES, n)])),
+    );
+    try {
+      buildIndex(
+        FAULTY.map((name) => ({
+          name,
+          directory: name,
+          root: path.join(EXAMPLES, name),
+          source: "",
+          location: name,
+          commit: null,
+          rank: 0,
+        })),
+        path.join(dir, "index.sqlite"),
+      );
+      const indexed = [...listFindings(), ...staleFindings(new Date())];
+      const at = (code: string) =>
+        indexed
+          .filter((f) => f.code === code)
+          .map((f) => `${f.bundle} ${f.file}`)
+          .sort();
+      expect(at("scp-revision-diverged")).toEqual([
+        "faulty-scp copies/shared.md",
+        "faulty-scp-copy shared.md",
+      ]);
+      expect(at("scp-translation-outdated")).toEqual(["faulty-scp copies/hardness-de.md"]);
+      expect(at("stale")).toEqual(["faulty-okf trust/stale.md"]);
+      const raised = new Set(indexed.map((f) => f.code));
+      const missing = Object.keys(FINDING_CODES).filter(
+        (c) => !raised.has(c as keyof typeof FINDING_CODES) && !NOT_SHOWN.includes(c),
+      );
+      expect(missing).toEqual([]);
+    } finally {
+      done();
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   });
 });

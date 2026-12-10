@@ -470,6 +470,18 @@ Update after every step.
   root, map entries by id, maps that link other bundles, the questions
   of the draft.
 
+## 2026-12-10: sample folders with faulty bundles
+
+- **`examples/`:** the folder Machines of `library.json` and
+  `library-github.json` is OKF Samples (`okf-samples`); SCP Samples
+  (`scp-samples`) is new and holds `fina-s1-scp` and `fina-s2-scp`.
+  Five bundles break the rules on purpose: `faulty-okf`,
+  `faulty-okf-no-index`, `faulty-scp`, `faulty-scp-copy` and
+  `faulty-scp-root`. Together they raise every finding code but
+  `path-case-clash`, `scp-revision-decreased` and those of the
+  application; `tests/examples.test.ts` checks which codes each raises.
+  Decision 66, determination FR.
+
 ## Open
 
 - The bundle viewer is tested with small bundles

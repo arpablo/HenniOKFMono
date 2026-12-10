@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-10
+* **Update**: [Concepts with an id](guests/concepts.md) names the folder SCP Samples, which holds the espresso machines with the profile.
 * **Create**: [Concepts with an id](guests/concepts.md) explains what the viewer shows for a bundle that follows the OKF Structured Concept Profile: the panel Concept, copies, translations, comments and the maps.
 * **Update**: [The tools](llms/tools.md) names `find_concept`, `bundle_maps` and the field `concept` of `read_page`.
 

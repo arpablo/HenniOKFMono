@@ -12,9 +12,20 @@
       "bundles": ["okf-acme-retail", "okf-ga4", "okf-stackoverflow", "okf-crypto-bitcoin"]
     },
     {
-      "id": "machines",
-      "name": "Machines",
-      "bundles": ["fina-s1", "fina-s2", "fina-s1-scp", "fina-s2-scp"]
+      "id": "okf-samples",
+      "name": "OKF Samples",
+      "bundles": ["fina-s1", "fina-s2", "faulty-okf", "faulty-okf-no-index"]
+    },
+    {
+      "id": "scp-samples",
+      "name": "SCP Samples",
+      "bundles": [
+        "fina-s1-scp",
+        "fina-s2-scp",
+        "faulty-scp",
+        "faulty-scp-copy",
+        "faulty-scp-root"
+      ]
     },
     {
       "id": "knowledge",

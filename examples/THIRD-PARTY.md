@@ -40,3 +40,12 @@ and `fina-s2/`, under the same licence, with the map `x-okf-scp` of the
 OKF Structured Concept Profile added to the front matter, " (SCP)" added
 to the title, a paragraph on the profile in the root `index.md` and an
 entry in the log. Everything else is unchanged.
+
+## The faulty bundles
+
+The folders `faulty-okf/`, `faulty-okf-no-index/`, `faulty-scp/`,
+`faulty-scp-copy/` and `faulty-scp-root/` were written for this
+repository and are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0),
+https://creativecommons.org/licenses/by/4.0/. They break the rules on
+purpose.

@@ -308,6 +308,11 @@ On 2026-12-06:
     work are kept in English in this repository, for deploying to the
     VPS, writing the articles and writing bundles with the profile.
     Determination FP.
+66. **Sample folders with faulty bundles** (2026-12-10): the folder
+    Machines of the example libraries is named OKF Samples, a new folder
+    SCP Samples holds the two espresso machines with the profile, and
+    both folders gain bundles that break the rules on purpose, so that
+    the checks and findings can be tried in the viewer. Determination FR.
 
 ## Determined by Claude, confirmed
 
@@ -1365,5 +1370,19 @@ On 2026-12-08, confirmed with decision 47:
   The handbook gains the page "Concepts with an id" for guests,
   `knowledge/` the page "The Structured Concept Profile".
 
+- **FR. The faulty sample bundles** (decision 66): the folders have the
+  ids `okf-samples` and `scp-samples`; `fina-s1-scp` and `fina-s2-scp`
+  move from OKF Samples to SCP Samples and stand in no other folder. The
+  faulty bundles lie in `examples/` beside the others, named `faulty-…`:
+  `faulty-okf` and `faulty-okf-no-index` in OKF Samples, `faulty-scp`,
+  `faulty-scp-copy` and `faulty-scp-root` in SCP Samples. Each page
+  names the findings it should raise. They raise every code of the
+  reading core and the index but `path-case-clash` (two names that differ
+  only by case do not fit in one folder on a Mac), `scp-revision-decreased`
+  (it needs an earlier reading; `faulty-scp-copy` says how to raise it)
+  and the codes of the application. URNs use the namespace `example`
+  (`urn:example:faulty-scp:…`). `tests/examples.test.ts` fixes the codes
+  of each bundle.
 
-The next determination gets the letters FR.
+
+The next determination gets the letters FS.
