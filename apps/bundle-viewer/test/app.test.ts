@@ -730,6 +730,7 @@ describe("the examples", () => {
       "fina-s2",
       "fina-s2-scp",
       "fina-s2-scp-de",
+      "fina-scp-combined",
       "henniokf-manual",
       "henniokf-quickstart",
       "introducing-henniokf",

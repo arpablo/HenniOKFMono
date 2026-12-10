@@ -1,0 +1,6 @@
+# Aufstellen
+
+* [Maschine aufstellen](placing-the-machine.md) - Der richtige Platz für die Fina S1 und die Abstände, die sie braucht.
+* [Wasserhärte bestimmen](determining-the-water-hardness.md) - Wie Sie die Wasserhärte messen und warum die Maschine sie kennen muss.
+* [Wassertank füllen](filling-the-water-tank.md) - Wie Sie den Wassertank herausnehmen, füllen und wieder einsetzen.
+* [Erste Inbetriebnahme](first-use.md) - Wie Sie die Maschine vor dem ersten Espresso mit Wasser füllen und durchspülen.

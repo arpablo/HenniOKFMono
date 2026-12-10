@@ -545,13 +545,24 @@ bundles of an agent today, so this shows nowhere.
 - **Dependencies:** `postcss-selector-parser` is overridden to 6.1.6
   (Dependabot alert, from another thread).
 
+## 2026-12-10: the bundles with the profile in one bundle
+
+- **`examples/`:** `fina-scp-combined` unites `fina-s1-scp`,
+  `fina-s2-scp`, `fina-s1-scp-de` and `fina-s2-scp-de`, a folder for each,
+  a shared page only once, with four maps for the former bundles, in the
+  folder SCP Samples. It raises no finding `scp-…`, alone or with the
+  four, and twelve `link-broken` for links of the Fina S2 to shared
+  pages. Decision 71, determination FW.
+- **Tests:** `tests/examples.test.ts` compares every concept with its
+  former page and checks the maps and the findings.
+
 ## 2026-12-10: skills as plugins
 
 - **`@okfmono/okf-plugins`:** new. Makes plugins for Claude Code and
   Codex from the concepts with `role: skill` and `role: plugin` in the
   index, a marketplace as one file and as a directory, a zip file
-  without a clock and the instructions for an agent (decision 71,
-  determination FW).
+  without a clock and the instructions for an agent (decision 72,
+  determination FX).
 - **`@okfmono/okf-next`:** `plugins-route` with `GET /plugins/<file>`,
   the paths of the plugins, and `pluginsPath` for `/agents.md`.
 - **OKF Viewer:** the page `/plugins`, the route `/plugins/[file]`,

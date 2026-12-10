@@ -340,8 +340,13 @@ On 2026-12-06:
     parallel bundles `fina-s1-scp-de` and `fina-s2-scp-de` (not as pages
     in the same bundle). They lie in the folder SCP Samples. Example
     bundles may so hold German text. Determination FV.
+71. **The four correct bundles with the profile in one bundle**
+    (2026-12-10): `fina-s1-scp`, `fina-s2-scp`, `fina-s1-scp-de` and
+    `fina-s2-scp-de` are united in one bundle, with one map for each
+    former bundle. It lies in the folder SCP Samples. The faulty bundles
+    stay out. Determination FW.
 
-71. **Skills of a bundle as plugins for Claude Code and Codex**
+72. **Skills of a bundle as plugins for Claude Code and Codex**
     (2026-12-10): a new example bundle holds three skills for reviewing
     a bundle (against OKF, against the profile, against the writing
     rules) and pages that say what it is for and how it is used. The
@@ -350,8 +355,8 @@ On 2026-12-06:
     loads it. Every plugin concept of a bundle is published as a plugin
     too. Codex gets the plugins as a zip file with a marketplace to
     unpack, since it takes a marketplace only from a directory or a Git
-    repository. The user confirmed the details of determination FW
-    ("Passt alles"), so FW is confirmed.
+    repository. The user confirmed the details of determination FX
+    ("Passt alles"), so FX is confirmed.
 
 ## Determined by Claude, confirmed
 
@@ -1484,7 +1489,28 @@ On 2026-12-08, confirmed with decision 47:
   keeps " (SCP)". The text is translated from the English bundles, not
   from the German source the English manual names.
 
-- **FW. The plugins of the viewer** (decision 71, confirmed by the
+- **FW. The form of the combined bundle** (decision 71): the bundle
+  `examples/fina-scp-combined` holds each former bundle as a folder
+  (`fina-s1`, `fina-s2`, `fina-s1-de`, `fina-s2-de`). The root declares
+  English, so every German concept carries `lang: de`. Decision 62 and
+  the rule against one id twice in one language let a page the two
+  machines share stand only once, in the folder of the Fina S1, with the
+  text, id and revision of its former bundles, so that no copy diverges.
+  The folders of the Fina S2 hold their own pages, the images these use,
+  and lists that link the shared pages in the folders of the Fina S1. The
+  text of a page is not changed, so a link keeps its former target: six
+  pages of the Fina S2 link a shared page that is not in their folder
+  (`link-broken`, twelve with German), and a shared page links the pages
+  of the Fina S1. The four maps in `maps/` (`type: Table of contents`,
+  `role: map`) follow the chapters of the former root `index.md` and the
+  folder lists. The German maps are translations of the English ones
+  (same id, `lang: de`), so the bundle holds two map concepts in two
+  languages, beside the map `first-espresso.md` in both languages. The
+  former root `index.md` becomes the `index.md` of its folder, with a
+  paragraph on the combined bundle in place of the one on the profile,
+  and without the link to the former log.
+
+- **FX. The plugins of the viewer** (decision 72, confirmed by the
   user on 2026-12-10): the export holds for every bundle of the library.
   A bundle with a skill gives one plugin with all its skills, named
   after its slug. A plugin concept gives a plugin `<slug>-<file name>`
@@ -1511,4 +1537,4 @@ On 2026-12-08, confirmed with decision 47:
   read on 2026-12-10, and neither `claude plugin validate` nor Codex
   was run on the files.
 
-The next determination gets the letters FX.
+The next determination gets the letters FY.
