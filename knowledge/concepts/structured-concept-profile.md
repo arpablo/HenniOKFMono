@@ -42,6 +42,6 @@ add no other extension of the format and never change a bundle.
 - A map that links another map takes in its structure once.
 - No finding of the profile decides conformance with OKF.
 
-The determinations of these rules that Claude made are FK to FP in
+The determinations of these rules that Claude made are FK to FO and FQ in
 `context/decisions.md`. The [Finding codes](../reference/findings.md)
 list every code `scp-...`.

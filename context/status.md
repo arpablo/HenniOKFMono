@@ -451,12 +451,21 @@ Update after every step.
   step 5 (MCP and the documentation), a main map named at the root, map
   entries by id, maps that link other bundles.
 
+## 2026-12-10: skills for agents
+
+- `.claude/skills/` holds three skills in English (decision 65,
+  determination FP): `vps-deploy` updates the OKF Viewer on a Hostinger
+  VPS after a green image, `article-writing` writes the articles of
+  `introducing-henniokf` by the writing rules, and
+  `scp-bundle-authoring` writes bundles with the OKF Structured Concept
+  Profile.
+
 ## 2026-12-10: the profile for agents, and its documentation
 
 - Step 5 of decision 63, the last: MCP gives the concept of a page,
   `find_concept` and `bundle_maps`; the skill, the handbook (page
   "Concepts with an id", the tools) and `knowledge/` (page "The
-  Structured Concept Profile") describe it. Determination FP,
+  Structured Concept Profile") describe it. Determination FQ,
   unconfirmed. The plan of decision 63 is done. Open: a main map at the
   root, map entries by id, maps that link other bundles, the questions
   of the draft.

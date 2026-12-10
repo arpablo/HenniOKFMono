@@ -3,7 +3,7 @@ type: Reference
 title: Repository layout
 description: Every directory and every file of the root of the repository with its task, and the layout inside a package.
 tags: [structure, files, layout]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T17:30:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-10T07:40:00Z" }
 ---
 
 # The root
@@ -44,6 +44,8 @@ docker/                the image (Dockerfile, build.sh), Compose for a VPS and f
                        the backup, and the empty seed library.json
 .github/workflows/     check.yml on every push; image.yml builds and publishes the
                        image after a green check of main
+.claude/skills/        skills for agents: vps-deploy, article-writing and
+                       scp-bundle-authoring, each a SKILL.md
 ```
 
 # Inside a package

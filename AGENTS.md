@@ -61,6 +61,7 @@ compiles them along with its own code.
 | `context/` | status, decisions, learnings, inventory |
 | `docker/` | the image of the bundle viewer, Compose for a VPS and for Traefik, the backup; `INSTALL.md` at the root describes the installation |
 | `.github/workflows/` | the check on every push and pull request, and the image after a green check of `main` |
+| `.claude/skills/` | skills for agents: `vps-deploy` (updating the VPS), `article-writing` (the articles of `introducing-henniokf`) and `scp-bundle-authoring` (bundles with the OKF Structured Concept Profile) |
 
 Working files of agents belong in a scratch directory outside the
 repository.

@@ -304,6 +304,10 @@ On 2026-12-06:
     article, sentences of at most 35 words, a list of phrases and stems
     to avoid, plain tone without artificial conclusions. Determination
     FM.
+65. **Skills in the repository** (2026-12-10): the skills for recurring
+    work are kept in English in this repository, for deploying to the
+    VPS, writing the articles and writing bundles with the profile.
+    Determination FP.
 
 ## Determined by Claude, confirmed
 
@@ -1345,7 +1349,14 @@ On 2026-12-08, confirmed with decision 47:
   (type `Reading path`) is the same in both Fina SCP bundles, with one
   id.
 
-- **FP. The profile for agents and in the documentation** (decision 63,
+- **FP. Where the skills lie** (decision 65): in `.claude/skills/<name>/SKILL.md`,
+  where Claude Code finds project skills, named `vps-deploy`,
+  `article-writing` and `scp-bundle-authoring`. They hold no private
+  name, domain or id of a machine: the deploy skill finds the machine
+  with the connector. The specification, the writing rules and
+  `INSTALL.md` stay the ground truth, the skills point to them.
+
+- **FQ. The profile for agents and in the documentation** (decision 63,
   step 5): `read_page` of MCP gives `concept` (id, revision, language,
   role, relations, copies, translations, a page of a higher revision),
   leaving out what lies in bundles the agent may not see; `list_bundles`
@@ -1354,4 +1365,5 @@ On 2026-12-08, confirmed with decision 47:
   The handbook gains the page "Concepts with an id" for guests,
   `knowledge/` the page "The Structured Concept Profile".
 
-The next determination gets the letters FQ.
+
+The next determination gets the letters FR.
