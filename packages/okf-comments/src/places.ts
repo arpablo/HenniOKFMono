@@ -15,7 +15,10 @@ import type Database from "better-sqlite3";
  *
  * The page is `route:<route>`, or `id:<id>` for a concept with an id of
  * the OKF Structured Concept Profile. The resolver decides it; a record
- * whose page gets another kind of identity is adopted anew.
+ * whose page gets another kind of identity is adopted anew. A record on an
+ * id the resolver no longer finds (the language was added, the id changed
+ * or left) is found again by the address beside it, which is kept up to
+ * date while the id leads to its page.
  */
 
 export type PlaceIdentity = { bundle: string; page: string };
@@ -28,10 +31,16 @@ export type PlaceResolver = {
   identifyBundle: (bundle: string) => string | null;
   /** The address of a lasting identity now; null when the index does not know it. */
   locate: (identity: PlaceIdentity) => PlaceAddress | null;
+  /**
+   * Whether there is a page at an address now. Without it, a record whose
+   * identity is no longer found stays as it is.
+   */
+  exists?: (bundle: string, route: string) => boolean;
 };
 
 const SLUG = "slug:";
 const ROUTE = "route:";
+const ID = "id:";
 
 const KEY = Symbol.for("okfmono.comments.places");
 const slot = globalThis as unknown as Record<symbol, PlaceResolver | null | undefined>;
@@ -110,9 +119,13 @@ export function addPlaceColumns(d: Database.Database, table: string): void {
 
 /**
  * The records of a table whose identity is not the one the resolver gives
- * their page now: those still on their address, and those on a route of a
- * page that has an id by now. Each comes with its identity now; those the
- * resolver does not know are left out.
+ * their page now: those still on their address, those on a route of a
+ * page that has an id by now, and those on an id the resolver no longer
+ * finds while a page still stands at the address they were last seen at.
+ * Each comes with its identity now; those the resolver does not know are
+ * left out. Along the way, the address beside a record on an id is set to
+ * where its page is now, so that it is the last one known when the id is
+ * lost. Each place is asked once, however many records hang on it.
  */
 export function adoptable(
   d: Database.Database,
@@ -122,10 +135,7 @@ export function adoptable(
   const r = resolver();
   if (!r) return [];
   const rows = d
-    .prepare(
-      `SELECT ${key} AS key, bundle, route, bundle_ref, page_ref FROM ${table}
-       WHERE bundle_ref LIKE '${SLUG}%' OR page_ref LIKE '${ROUTE}%'`,
-    )
+    .prepare(`SELECT ${key} AS key, bundle, route, bundle_ref, page_ref FROM ${table}`)
     .all() as {
     key: unknown;
     bundle: string;
@@ -133,21 +143,42 @@ export function adoptable(
     bundle_ref: string;
     page_ref: string;
   }[];
-  const found: { key: unknown; identity: PlaceIdentity }[] = [];
-  for (const row of rows) {
+  type Now = { identity: PlaceIdentity | null; moved: PlaceAddress | null };
+  const places = new Map<string, Now>();
+  const now = (row: (typeof rows)[number]): Now => {
     const stored = { bundle: row.bundle_ref, page: row.page_ref };
-    const address = isAddressIdentity(stored)
-      ? { bundle: row.bundle, route: row.route }
-      : r.locate(stored);
-    if (!address) continue;
+    const written = { bundle: row.bundle, route: row.route };
+    let address = isAddressIdentity(stored) ? written : r.locate(stored);
+    let moved: PlaceAddress | null = null;
+    if (stored.page.startsWith(ID) && !isAddressIdentity(stored)) {
+      if (address) {
+        if (address.bundle !== written.bundle || address.route !== written.route) {
+          moved = address;
+        }
+      } else {
+        // The id is lost: the page at the last address known, in the bundle as it is named now.
+        const last = r.locate({ bundle: stored.bundle, page: `${ROUTE}${row.route}` });
+        if (last && r.exists?.(last.bundle, last.route)) address = last;
+      }
+    }
+    if (!address) return { identity: null, moved };
     const identity = r.identify(address.bundle, address.route);
-    if (
+    const other =
       identity &&
       !isAddressIdentity(identity) &&
-      (identity.bundle !== stored.bundle || identity.page !== stored.page)
-    ) {
-      found.push({ key: row.key, identity });
+      (identity.bundle !== stored.bundle || identity.page !== stored.page);
+    return { identity: other ? identity : null, moved };
+  };
+  const found: { key: unknown; identity: PlaceIdentity }[] = [];
+  const move = d.prepare(`UPDATE ${table} SET bundle = ?, route = ? WHERE ${key} = ?`);
+  d.transaction(() => {
+    for (const row of rows) {
+      const place = [row.bundle_ref, row.page_ref, row.bundle, row.route].join("\u0001");
+      let n = places.get(place);
+      if (!n) places.set(place, (n = now(row)));
+      if (n.moved) move.run(n.moved.bundle, n.moved.route, row.key);
+      if (n.identity) found.push({ key: row.key, identity: n.identity });
     }
-  }
+  })();
   return found;
 }

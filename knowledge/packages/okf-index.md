@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-index"
 description: The SQLite index of read bundles; its configuration, its tables, reading it, the full-text search with facets, the graph of a bundle or a page, the tags of the pages, and the views a reading page needs.
 tags: [package, index, sqlite, search, fts5, tags]
-generated: { by: claude-code/2.1.337, at: "2026-12-10T07:30:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-10T09:40:00Z" }
 ---
 
 # What it is for
@@ -22,9 +22,9 @@ new file.
 | `schema` | the tables and the FTS5 table `search`; the schema version | `SCHEMA`, `SCHEMA_VERSION`, `SEARCH_SEPARATOR` |
 | `build` | building the index from bundle locations; slugs that stay unique across sources | `buildIndex()`, `assignSlugs()`, `BundleLocation`, `Counts` |
 | `read` | the open connection and every query: bundles, pages, outline, sequence, trail, edges, media, findings, the source of a page | `openIndex()`, `closeIndex()`, `listBundles()`, `getBundle()`, `listPages()`, `getPage()`, `pageByRoute()`, `pageByFile()`, `readPageSource()`, `conceptFields()`, `outlineTree()`, `sequence()`, `trail()`, `edgesFrom()`, `edgesTo()`, `getMedia()`, `listMedia()`, `listFindings()`, `staleFindings()`, `bundleRoot()` |
-| `profile` | the OKF Structured Concept Profile in the index. It finds every page that carries a concept id across the bundles, compared by its key, the highest revision first, and the best place of an id as seen from a bundle and a language. It gives the relations of a page, also those another bundle states about its id, and leads an id at the other end to its best place. It gives the copies of a concept in the same language, its translations by language and a place of a higher revision. It lists the maps of a bundle and gives the structure of a map as a tree in the shape of the outline, a linked map taken in once | `conceptPlaces()`, `bestPlace()`, `pageRelations()`, `conceptCopies()`, `bundleMaps()`, `mapByRoute()`, `mapTree()`, `ConceptPlace`, `MapRow`, `ConceptCopies`, `PageRelation`, `RelationTarget` |
-| `profile-check` | the rules of the profile across bundles and readings, called by `buildIndex()`. Copies with the same id, language and revision and another text are `scp-revision-diverged`, a translation behind the newest revision is `scp-translation-outdated`, a revision below the one a bundle showed before is `scp-revision-decreased`. What a bundle showed is read from the index before (`readSeen()`) and carried on | `checkAcrossBundles()`, `nextSeen()`, `readSeen()`, `seenKey()`, `ScpEntry`, `Seen` |
-| `identity` | the lasting identity of a page apart from its address, and the address of an identity now. The bundle is `dir:<directory>`, its source and name, the same whatever the order of the sources. A concept with an id of the profile is `id:<key>#<language>`, without `#<language>` when it has none, and keeps its records when it moves. Any other page is `route:<route>`. Nothing is written into a bundle | `bundleIdentity()`, `pageIdentity()`, `bundleSlugOf()`, `pageAddressOf()`, `PageIdentity`, `PageAddress` |
+| `profile` | the OKF Structured Concept Profile in the index. It finds every page that carries a concept id across the bundles, compared by its key, the highest revision first, and the best place of an id as seen from a bundle and a language. It gives the relations of a page, also those another bundle states about its id, and leads an id at the other end to its best place. A relation between two pages of one concept, such as two languages, shows on both and leads to the page it names. It gives the copies of a concept in the same language, its translations by language and a place of a higher revision. It lists the maps of a bundle and gives the structure of a map as a tree in the shape of the outline, a linked map taken in once, each node with an id of its own | `conceptPlaces()`, `bestPlace()`, `pageRelations()`, `conceptCopies()`, `bundleMaps()`, `mapByRoute()`, `mapTree()`, `ConceptPlace`, `MapRow`, `ConceptCopies`, `PageRelation`, `RelationTarget` |
+| `profile-check` | the rules of the profile across bundles and readings, called by `buildIndex()`. Copies with the same id, language and revision and another text are `scp-revision-diverged`, a translation behind the newest revision is `scp-translation-outdated`, a revision below the one a bundle showed before is `scp-revision-decreased`. What a bundle showed is read from the index before (`readSeen()`), and what it shows now is carried on, so a decrease is reported once | `checkAcrossBundles()`, `nextSeen()`, `readSeen()`, `seenKey()`, `ScpEntry`, `Seen` |
+| `identity` | the lasting identity of a page apart from its address, and the address of an identity now. The bundle is `dir:<directory>`, its source and name, the same whatever the order of the sources. A concept with an id of the profile is `id:<key>#<language>`, without `#<language>` when it has none, and keeps its records when it moves. Any other page is `route:<route>`. Nothing is written into a bundle | `bundleIdentity()`, `pageIdentity()`, `pageAt()`, `bundleSlugOf()`, `pageAddressOf()`, `PageIdentity`, `PageAddress` |
 | `search` | the full-text search with facets of type, status, tier and staleness, "Current only", markers, suggestions | `search()`, `suggestions()` (optionally of one bundle or several), `readFilter()`, `markersOf()`, `replacementOf()`, `ftsQuery()`, `Hit`, `SearchFilter`, `SearchResult`, `Markers` |
 | `graph` | the graph of a bundle and the local graph of a page, the request of a graph from an address | `bundleGraph()`, `localGraph()`, `readGraphRequest()`, `graphFor()`, `GraphOptions`, `GraphRequest`, and everything of `graph-model` |
 | `tags` | the tag cloud and the pages of a tag, from the tags in the front matter, over every bundle, one bundle or a set of bundles; null without an index | `tagCloud()`, `pagesWithTag()`, and everything of `tag-model` |
@@ -62,9 +62,10 @@ new file.
   page keeps the fingerprint of its text (`scp_text`) for the comparison
   of copies.
 - **Across bundles and readings.** `buildIndex()` takes the index in use
-  as `previous` and carries the highest revision each bundle showed for
-  an id and a language into the table `scp_seen` of the new one. A
-  revision below it stays `scp-revision-decreased` until it rises again.
+  as `previous` and carries the revision each bundle shows for an id and
+  a language into the table `scp_seen` of the new one. A revision below
+  the one before is `scp-revision-decreased` in that index only. The next
+  one compares with the lower revision (decision 67).
 - **Source of a page.** `readPageSource()` reads the file through
   `bundleRoot()` of the configuration and says whether it changed since the
   index was built.

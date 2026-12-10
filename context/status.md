@@ -482,6 +482,20 @@ Update after every step.
   application; `tests/examples.test.ts` checks which codes each raises.
   Decision 66, determination FR.
 
+## 2026-12-10: fixes after a review of the profile
+
+A code review of the five steps of decision 63 found eight points. Fixed
+(decision 67, determination FS): `scp-revision-decreased` is reported
+once and the lower revision taken over; a relation between two pages of
+one concept shows; the nodes of `mapTree()` have ids of their own below a
+linked map; the text of `scp-version-unknown` for a version without
+quotes; the class `okf-concept` has its rule; comments and ratings on an
+id the index no longer finds are adopted to the page at their last
+address, and `adoptable()` asks once for each place. Not fixed yet:
+`read_page` of MCP picks copies, translations and relations before it
+leaves out the bundles an agent may not see. No application limits the
+bundles of an agent today, so this shows nowhere.
+
 ## 2026-12-10: skills and plugins in the profile
 
 - **`manuals/okf-structured-concept-profile/`:** the page "Skills and
@@ -490,7 +504,7 @@ Update after every step.
   skill `scp-bundle-authoring` follow.
 - **`@okfmono/okf`:** `SCP_ROLES` holds `map`, `skill` and `plugin`; the
   details of a page name the role. Nothing else reads skills or plugins
-  yet. Decision 67, determination FS.
+  yet. Decision 68, determination FT.
 
 ## Open
 

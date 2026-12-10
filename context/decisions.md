@@ -313,12 +313,18 @@ On 2026-12-06:
     SCP Samples holds the two espresso machines with the profile, and
     both folders gain bundles that break the rules on purpose, so that
     the checks and findings can be tried in the viewer. Determination FR.
-67. **Skills and plugins in the profile** (2026-12-10): the profile gains
+67. **A revision that went down is reported once** (2026-12-10): the
+    index reports `scp-revision-decreased` in the index built after the
+    decrease and then takes the lower revision over, so a corrected
+    mistake does not warn for ever. This replaces the sentence of
+    determination FN that the finding stays until the revision rises
+    again. Determination FS.
+68. **Skills and plugins in the profile** (2026-12-10): the profile gains
     the roles `skill` and `plugin` beside `map`. A plugin names its
     skills with the relation `contains`; a skill may stand in several
     plugins; both have their own id and revision, so a reader can say
     that a newer one exists. Delivering a plugin over MCP and further
-    roles such as `agent` or `command` come later. Determination FS.
+    roles such as `agent` or `command` come later. Determination FT.
 
 ## Determined by Claude, confirmed
 
@@ -1339,7 +1345,8 @@ On 2026-12-08, confirmed with decision 47:
   revision, wherever it lies. The index remembers the highest revision
   each bundle (by its directory) showed for an id and language in the
   table `scp_seen`, carried from index to index, so
-  `scp-revision-decreased` stays until the revision rises again. A
+  `scp-revision-decreased` stays until the revision rises again
+  (replaced by decision 67: reported once, then taken over). A
   concept with an id is named `id:<key>#<language>` in the records of
   comments and ratings; records on its route are adopted to it after
   the next build. The panel "Concept" shows "Also in" (copies in the same
@@ -1391,7 +1398,23 @@ On 2026-12-08, confirmed with decision 47:
   of each bundle.
 
 
-- **FS. Skills and plugins** (decision 67): the page "Skills and
+- **FS. Fixes after the review of the profile** (decision 67): `scp_seen`
+  keeps the revision a bundle shows at each reading, not the highest
+  ever. A relation between two pages of one concept (two languages) is
+  shown on both pages and leads to the page it names, not to the best
+  place of the id. On a third page of that concept it is not shown. A
+  node of `mapTree()` below a linked map carries the page of that map
+  in its id. A version of the profile without quotes keeps the warning
+  `scp-version-unknown`, as the profile asks for a quoted string, and
+  its text says so. The class `okf-concept` is used by the rule of the
+  lists of the panel. A comment or rating on an id the index no longer
+  finds is adopted to the page that stands at the address it was last
+  seen at (asked for by the user on 2026-12-10). The columns `bundle` and
+  `route` of a record on an id therefore follow its page at each
+  adoption and are no longer the address it was written at. A record
+  whose page is gone keeps its id. A page that moves and gets another id
+  in the same build loses its records.
+- **FT. Skills and plugins** (decision 68): the page "Skills and
   plugins" of the profile. A skill has any type, its body holds the
   instructions, its OKF `description` says when to use it (SHOULD); it
   names concepts it needs with `requires`. A plugin's skills are the
@@ -1403,4 +1426,4 @@ On 2026-12-08, confirmed with decision 47:
   no `scp-role-unknown`; nothing else reads them yet.
 
 
-The next determination gets the letters FT.
+The next determination gets the letters FU.

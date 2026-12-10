@@ -96,7 +96,7 @@ x-okf-scp:
 - Whoever writes `supersedes` also marks the old concept as OKF asks,
   with `status: deprecated` and `superseded_by`.
 
-## Skills and plugins (decision 67)
+## Skills and plugins (decision 68)
 
 - A skill is a concept with `role: skill`: its body holds instructions
   for an agent, its `description` says when to use it. A plugin is a
