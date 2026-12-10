@@ -16,4 +16,5 @@ This bundle is broken on purpose. Its root declares the language
 
 `scp-revision-decreased` needs an earlier reading. Raise the revision of
 `shared.md` to 2, let the index read the bundle, then set it back to 1.
-The next build of the index reports the finding.
+The next build of the index reports the finding once. The build after
+it takes the lower revision over.

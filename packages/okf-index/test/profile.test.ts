@@ -239,7 +239,7 @@ describe("copies and translations across bundles", () => {
     restore();
   });
 
-  it("remembers the revisions from index to index and reports one that went down", () => {
+  it("remembers the revisions from index to index and reports one that went down once", () => {
     const files = (revision: number) => ({
       "index.md": ROOT("en"),
       "a.md": page("A", `  id: urn:example:a\n  revision: ${revision}\n`),
@@ -249,17 +249,108 @@ describe("copies and translations across bundles", () => {
     const second = build({ one: files(2) }, tempDir("profile-seen-2"), first.target);
     second.restore();
     expect(second.scp).toEqual(["scp-revision-decreased one/a.md"]);
-    // Still reported from the index after, until the revision rises again.
+    // Taken over: the index after compares with the lower revision.
     const third = build({ one: files(2) }, tempDir("profile-seen-3"), second.target);
     third.restore();
-    expect(third.scp).toEqual(["scp-revision-decreased one/a.md"]);
+    expect(third.scp).toEqual([]);
     const fourth = build({ one: files(3) }, tempDir("profile-seen-4"), third.target);
     fourth.restore();
     expect(fourth.scp).toEqual([]);
+    const fifth = build({ one: files(1) }, tempDir("profile-seen-5"), fourth.target);
+    fifth.restore();
+    expect(fifth.scp).toEqual(["scp-revision-decreased one/a.md"]);
+  });
+});
+
+describe("two pages of one concept", () => {
+  it("shows a relation between two languages of a concept on both pages", () => {
+    const dir = tempDir("profile-languages");
+    const root = makeBundle(
+      {
+        "index.md": ROOT("en") + "\n- [Intro](en/intro.md)\n- [Einstieg](de/intro.md)\n",
+        "en/index.md": "- [Intro](intro.md)\n",
+        "de/index.md": "- [Einstieg](intro.md)\n",
+        "en/intro.md": concept(
+          "Intro",
+          "  id: urn:example:intro\n  relations:\n    see-also: [../de/intro.md]\n",
+        ),
+        "de/intro.md": concept("Einstieg", "  id: urn:example:intro\n  lang: de\n"),
+      },
+      "languages",
+    );
+    const restore = setIndex(dir, { languages: root });
+    buildIndex(
+      [
+        {
+          name: "languages",
+          directory: "languages",
+          root,
+          source: "",
+          location: "languages",
+          commit: null,
+          rank: 0,
+        },
+      ],
+      path.join(dir, "index.sqlite"),
+    );
+    const names = (file: string) =>
+      pageRelations("languages", pageByFile("languages", file)!.pageId).map(
+        (r) => `${r.name} ${r.target.kind === "page" ? r.target.title : r.target.id}`,
+      );
+    expect(names("en/intro.md")).toEqual(["see-also Einstieg"]);
+    expect(names("de/intro.md")).toEqual(["see-also Intro"]);
+    restore();
+    cleanUp();
   });
 });
 
 describe("maps as navigation", () => {
+  it("gives every entry its own id where an entry links a map and has entries below", () => {
+    const dir = tempDir("profile-map-ids");
+    const root = makeBundle(
+      {
+        "index.md": ROOT("en") + "\n- [Main](main.md)\n- [Part](part.md)\n",
+        "a.md": concept("A", "  id: urn:example:a\n"),
+        "b.md": concept("B", "  id: urn:example:b\n"),
+        "c.md": concept("C", "  id: urn:example:c\n"),
+        "main.md": concept(
+          "Main",
+          "  id: urn:example:main\n  role: map\n",
+          "- [The part](part.md)\n  - [Own](a.md)\n",
+        ),
+        "part.md": concept(
+          "Part",
+          "  id: urn:example:part\n  role: map\n",
+          "- [B](b.md)\n- [C](c.md)\n",
+        ),
+      },
+      "ids",
+    );
+    const restore = setIndex(dir, { ids: root });
+    buildIndex(
+      [
+        {
+          name: "ids",
+          directory: "ids",
+          root,
+          source: "",
+          location: "ids",
+          commit: null,
+          rank: 0,
+        },
+      ],
+      path.join(dir, "index.sqlite"),
+    );
+    const all = (nodes: TreeNode[]): TreeNode[] =>
+      nodes.flatMap((n) => [n, ...all(n.children)]);
+    const nodes = all(mapTree("ids", pageByFile("ids", "main.md")!.pageId));
+    expect(nodes.map((n) => n.title)).toEqual(["The part", "Own", "B", "C"]);
+    expect(new Set(nodes.map((n) => n.id)).size).toBe(nodes.length);
+    expect(nodes.slice(1).every((n) => n.parent === nodes[0].id)).toBe(true);
+    restore();
+    cleanUp();
+  });
+
   it("lists the maps of a bundle and gives the structure of one, with a linked map taken in once", () => {
     const dir = tempDir("profile-maps");
     const root = makeBundle(

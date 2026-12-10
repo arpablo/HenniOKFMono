@@ -73,6 +73,15 @@ describe("declaring the profile", () => {
     expect(scp(b)).toEqual([]);
   });
 
+  it("says of a version without quotes that it is no string, not that it is unknown", () => {
+    const b = read({ "index.md": ROOT("  profile: 0.1\n  lang: en\n") });
+    expect(b.profile).toMatchObject({ lang: "en" });
+    const found = b.findings.filter((f) => f.code === "scp-version-unknown");
+    expect(found.map((f) => f.text)).toEqual([
+      "x-okf-scp.profile is 0.1, which is no string; write the version in quotes. Version 0.1 is applied.",
+    ]);
+  });
+
   it("reports a block that is no mapping, an unknown version, key and language", () => {
     expect(scp(read({ "index.md": '---\nokf_version: "0.3"\nx-okf-scp: yes\n---\n' }))).toEqual(
       ["scp-not-mapping index.md"],

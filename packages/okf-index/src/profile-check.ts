@@ -8,8 +8,9 @@ import { type Finding, severityOf } from "@okfmono/okf/findings";
  * same id, language and revision must read the same
  * (`scp-revision-diverged`); a translation behind the newest revision of
  * its concept is outdated (`scp-translation-outdated`); a revision must not
- * go down (`scp-revision-decreased`). `buildIndex()` calls it with the
- * concepts of every bundle it reads.
+ * go down (`scp-revision-decreased`, reported once and then taken over,
+ * decision 67). `buildIndex()` calls it with the concepts of every bundle
+ * it reads.
  */
 
 /** A concept with an id as the check needs it. */
@@ -29,7 +30,7 @@ export type ScpEntry = {
   text: string;
 };
 
-/** The highest revision a bundle has shown, by its directory, the key and the language. */
+/** The revision a bundle showed at the reading before, by its directory, the key and the language. */
 export type Seen = Map<string, number>;
 
 export const seenKey = (directory: string, key: string, lang: string | null) =>
@@ -107,14 +108,18 @@ export function checkAcrossBundles(entries: readonly ScpEntry[], seen: Seen): Fi
   return out;
 }
 
-/** What a bundle has shown now and before: the higher revision of each. */
+/**
+ * What the next reading compares with: the revision each bundle shows now,
+ * also where it went down, so that a decrease is reported once and then
+ * taken over. What a bundle does not show now keeps what was seen before.
+ */
 export function nextSeen(entries: readonly ScpEntry[], seen: Seen): Seen {
-  const next = new Map(seen);
+  const now: Seen = new Map();
   for (const e of entries) {
     const k = seenKey(e.directory, e.key, e.lang);
-    next.set(k, Math.max(next.get(k) ?? 0, e.revision));
+    now.set(k, Math.max(now.get(k) ?? 0, e.revision));
   }
-  return next;
+  return new Map([...seen, ...now]);
 }
 
 /**

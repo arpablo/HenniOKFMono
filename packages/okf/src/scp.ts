@@ -197,7 +197,14 @@ export function readProfile(
   }
   const version =
     typeof rootBlock.profile === "string" ? rootBlock.profile : String(rootBlock.profile);
-  if (typeof rootBlock.profile !== "string" || !SCP_VERSIONS.includes(version)) {
+  if (typeof rootBlock.profile !== "string") {
+    // The profile asks for a quoted string: YAML reads 0.1 as a number.
+    report(
+      "scp-version-unknown",
+      INDEX_FILE,
+      `${SCP_KEY}.profile is ${JSON.stringify(rootBlock.profile)}, which is no string; write the version in quotes. Version ${SCP_VERSIONS.at(-1)} is applied.`,
+    );
+  } else if (!SCP_VERSIONS.includes(version)) {
     report(
       "scp-version-unknown",
       INDEX_FILE,
