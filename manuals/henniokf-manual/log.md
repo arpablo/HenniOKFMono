@@ -1,5 +1,9 @@
 # Changes to this bundle
 
+## 2026-12-10
+* **Create**: [Concepts with an id](guests/concepts.md) explains what the viewer shows for a bundle that follows the OKF Structured Concept Profile: the panel Concept, copies, translations, comments and the maps.
+* **Update**: [The tools](llms/tools.md) names `find_concept`, `bundle_maps` and the field `concept` of `read_page`.
+
 ## 2026-12-09
 * **Update**: [Reading](guests/reading.md) and [Tags, types and the graph](guests/exploring.md): the **i** in the header leads to the welcome page, an introduction that a browser also sees on its first visit to the start page; "About this viewer" stands at the foot of every page.
 * **Update**: the application is named OKF Viewer, the bundle OKF Viewer Manual. [Quick install](installation/quick-install.md) starts with `npm run viewer`, with one path to a bundle, a folder of bundles, a zip file or a library file; the new page [The start configuration](installation/start-configuration.md) describes the library file with its sources and folders, flat or as an outline, with examples; [Settings](installation/settings.md) names the files of the data directory, and [Folders](admins/folders.md) points to the start configuration.

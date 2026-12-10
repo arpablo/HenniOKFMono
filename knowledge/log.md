@@ -1,6 +1,8 @@
 # Changes to this bundle
 
 ## 2026-12-10
+* **Create**: [The Structured Concept Profile](concepts/structured-concept-profile.md), which package reads which part of the profile and the rules they apply.
+* **Update**: [@okfmono/okf-mcp](packages/okf-mcp.md) gains the tools `find_concept` and `bundle_maps`, `concept` in `read_page`, the profile in `list_bundles` and a section of the skill `okf-reading`. [Accounts, comments and MCP](concepts/accounts-and-mcp.md) counts nine tools of reading. [Tests](reference/testing.md) follows.
 * **Update**: maps as navigation. `profile` of [@okfmono/okf-index](packages/okf-index.md) gains `bundleMaps()`, `mapByRoute()` and `mapTree()`, and `view` gains `treeSequence()` and `treeTrail()`, with a tree and a query for `pageNavigation()` and `tableOfContents()`. The [OKF Viewer](apps/bundle-viewer.md) offers "Contents by" with the folders and each map of a bundle (`?map=`). `examples/fina-s1-scp` and `fina-s2-scp` gain the map "Your first espresso". [Tests](reference/testing.md) follows.
 
 ## 2026-12-09

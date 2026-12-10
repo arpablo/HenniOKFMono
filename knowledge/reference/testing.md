@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.339, at: "2026-12-10T07:30:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-10T08:00:00Z" }
 ---
 
 # Running tests
@@ -48,7 +48,7 @@ resolves from the bundle root") refers to
 | `packages/okf-react/test/comment-list.test.tsx` | the address of the place of a comment from the list |
 | `packages/okf-react/test/comment-place.test.ts` | finding the place of a comment again by its excerpt: the stored place while it is there, a corrected text, nothing when no text is like enough or two are alike, the kind, an image by its file name |
 | `packages/okf-next/test/comments-route.test.ts` | the routes of the comments with real sessions: by role, 401, 403, 404, 409, 413, a strict body |
-| `packages/okf-mcp/test/mcp.test.ts` | 401 without a key or with a session, 403, 413, 405 for GET and DELETE; tools, search, reading and a resource in the protocol 2026-07-28; the skills; clients of the 2025 era (SDK 2 and SDK 1); the comment tools over a store in memory |
+| `packages/okf-mcp/test/mcp.test.ts` | 401 without a key or with a session, 403, 413, 405 for GET and DELETE; tools, search, reading and a resource in the protocol 2026-07-28; the skills; clients of the 2025 era (SDK 2 and SDK 1); the comment tools over a store in memory. The concept of a page, the places of an id and the maps of a bundle on the two Fina manuals with the profile |
 | `packages/okf-next/test/mcp-comments.test.ts` | the comments of the MCP tools with real accounts: the agent lists, reads, writes and answers; a user sees only the own |
 | `packages/okf-styles/test/styles.test.ts` | the shipped variants and their token blocks, the font catalogue, the schema of a custom variant and what it refuses, CSS properties, attributes, the script, the contrast, the storage with choice, fall back and refusals |
 | `packages/okf-next/test/paths.test.ts` | the addresses of accounts: where to return, the sign-in page, notices |

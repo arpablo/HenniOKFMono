@@ -35,6 +35,22 @@ review, its replacement, and the pages it links to and that link to it.
 \`page_links\` returns only the links. Follow links with \`read_page\` on the
 route they name, never by guessing a route.
 
+## Concepts with an id
+
+Some bundles follow the OKF Structured Concept Profile: \`list_bundles\`
+names it under \`profile\`. A page of such a bundle may carry a concept id,
+a URN, with a revision and a language. \`read_page\` then gives
+\`concept\`: the id, the revision, the language, the relations to other
+pages (\`contains\`, \`part-of\`, \`variant-of\`, \`requires\`,
+\`see-also\` and their like), the copies in other bundles, the
+translations, and a page of a higher revision where there is one.
+\`find_concept\` finds every page of an id. \`bundle_maps\` gives the maps
+of a bundle, such as a reading path, in their order.
+
+- A copy with the same id, language and revision says the same as the page.
+- A page of a lower revision is older. Name the newer one when it exists.
+- A variant is another product or case, not the same one.
+
 ## Report
 
 - Cite every statement with its bundle and route.

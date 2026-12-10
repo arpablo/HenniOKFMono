@@ -1345,4 +1345,13 @@ On 2026-12-08, confirmed with decision 47:
   (type `Reading path`) is the same in both Fina SCP bundles, with one
   id.
 
-The next determination gets the letters FP.
+- **FP. The profile for agents and in the documentation** (decision 63,
+  step 5): `read_page` of MCP gives `concept` (id, revision, language,
+  role, relations, copies, translations, a page of a higher revision),
+  leaving out what lies in bundles the agent may not see; `list_bundles`
+  names the profile; `find_concept` and `bundle_maps` are new read-only
+  tools; the skill `okf-reading` has a section on concepts with an id.
+  The handbook gains the page "Concepts with an id" for guests,
+  `knowledge/` the page "The Structured Concept Profile".
+
+The next determination gets the letters FQ.

@@ -3,7 +3,7 @@ type: Concept
 title: Accounts, comments and MCP
 description: The three roles of an application - users comment, admins manage accounts, agents read over MCP with an API key and comment there - and how the packages okf-accounts, okf-comments, okf-mcp, okf-next and the components share the work.
 tags: [concept, accounts, roles, comments, mcp, agents, security]
-generated: { by: claude-code/2.1.337, at: "2026-12-09T19:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-10T08:00:00Z" }
 ---
 
 # The roles
@@ -88,7 +88,7 @@ and a copy of the concept in another bundle shows how many there are.
   403, 413 and 503 come before the server sees the request.
 - A return address after signing in is only a path of the application.
 - The text of a comment is shown as text.
-- The seven tools of reading and the resource only read, and see only
+- The nine tools of reading and the resource only read, and see only
   the index. An API key of an agent also writes: `comment_on_page` and
   `reply_to_comment` write a comment and a reply as its account, never a
   bundle. Archiving and reopening stay with the admin; no tool does them.

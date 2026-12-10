@@ -9,4 +9,5 @@ The ideas the packages implement, independent of a single module.
 * [Sources](sources.md) - The kinds of sources and their layouts, the list of sources, fetching a Git repository, unpacking a zip file, tokens and security.
 * [The index and the search](index-and-search.md) - The tables of the SQLite index, the full-text search with its weights and facets.
 * [Accounts, comments and MCP](accounts-and-mcp.md) - The roles user, admin and agent, comments on pages, API keys and the MCP endpoint, and which package does what.
+* [The Structured Concept Profile](structured-concept-profile.md) - How the packages read the OKF Structured Concept Profile, from the reading core through the index to the viewer, the comments and MCP.
 * [The graph](graph.md) - The graph of a bundle and the local graph of a page, their nodes and edges, the colours by type, the drawing, the list for readers without a canvas.

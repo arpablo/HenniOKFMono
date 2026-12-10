@@ -15,6 +15,13 @@ import {
   pageByRoute,
   readPageSource,
 } from "@okfmono/okf-index/read";
+import {
+  bundleMaps,
+  conceptCopies,
+  conceptPlaces,
+  mapTree,
+  pageRelations,
+} from "@okfmono/okf-index/profile";
 import { type Hit, pageFacts, replacementOf, search } from "@okfmono/okf-index/search";
 import { pagesWithTag, tagCloud } from "@okfmono/okf-index/tags";
 import { type McpCaller, type McpComments, registerCommentTools } from "./comments";
@@ -130,6 +137,9 @@ export async function createOkfMcpServer(
           pages: b.concepts + b.otherPages,
           conformant: b.conformanceErrors === 0,
           license: b.licenseRaw,
+          profile: b.scpVersion
+            ? { name: "OKF Structured Concept Profile", version: b.scpVersion, lang: b.scpLang }
+            : null,
         })),
       });
     },
@@ -214,6 +224,51 @@ export async function createOkfMcpServer(
     };
   };
 
+  // The concept of a page under the OKF Structured Concept Profile, as far as
+  // the agent may see the bundles of its copies and relations.
+  const conceptOf = (bundle: string, pageId: string) => {
+    const page = getPage(bundle, pageId);
+    if (!page?.scp) return null;
+    const place = (p: { bundle: string; route: string; title: string }) => ({
+      bundle: p.bundle,
+      route: p.route,
+      title: p.title,
+    });
+    const copies = conceptCopies(bundle, pageId);
+    return {
+      id: page.scp.id,
+      revision: page.scp.revision,
+      lang: page.scp.lang,
+      role: page.scp.role,
+      relations: pageRelations(bundle, pageId).flatMap(
+        (
+          r,
+        ): Array<{
+          name: string;
+          id?: string;
+          bundle?: string;
+          route?: string;
+          title?: string;
+        }> =>
+          r.target.kind === "id"
+            ? [{ name: r.name, id: r.target.id }]
+            : visible(r.target.bundle)
+              ? [{ name: r.name, ...place(r.target) }]
+              : [],
+      ),
+      copies: copies.copies
+        .filter((p) => visible(p.bundle))
+        .map((p) => ({ ...place(p), revision: p.revision })),
+      translations: copies.translations
+        .filter((p) => visible(p.bundle))
+        .map((p) => ({ ...place(p), lang: p.lang, revision: p.revision })),
+      newerRevision:
+        copies.newer && visible(copies.newer.bundle)
+          ? { ...place(copies.newer), lang: copies.newer.lang, revision: copies.newer.revision }
+          : null,
+    };
+  };
+
   server.registerTool(
     "read_page",
     {
@@ -248,6 +303,7 @@ export async function createOkfMcpServer(
           ? { route: replacement.route, title: replacement.title }
           : null,
         ...linksOf(bundle, page.pageId),
+        concept: conceptOf(bundle, page.pageId),
         text: source?.raw ?? null,
       };
       return result(data);
@@ -288,6 +344,64 @@ export async function createOkfMcpServer(
         route: n.pageId ? (getPage(bundle, n.pageId)?.route ?? null) : null,
       }));
       return result({ bundle, nodes });
+    },
+  );
+
+  server.registerTool(
+    "find_concept",
+    {
+      title: "Find a concept by its id",
+      description:
+        "Every page that carries a concept id of the OKF Structured Concept Profile (a URN), in every bundle: copies and translations, the highest revision first.",
+      inputSchema: z.object({
+        id: z.string().min(5).max(500).describe("The concept id, a URN such as urn:uuid:…"),
+      }),
+      annotations: readOnly,
+    },
+    async ({ id }) => {
+      const places = conceptPlaces(id).filter((p) => visible(p.bundle));
+      if (places.length === 0) return failure(`No page carries the concept id "${id}".`);
+      return result({
+        id,
+        places: places.map((p) => ({
+          bundle: p.bundle,
+          route: p.route,
+          title: p.title,
+          revision: p.revision,
+          lang: p.lang,
+          role: p.role,
+          uri: pageUri(p.bundle, p.route),
+        })),
+      });
+    },
+  );
+
+  server.registerTool(
+    "bundle_maps",
+    {
+      title: "Maps of a bundle",
+      description:
+        "The maps of a bundle under the OKF Structured Concept Profile: concepts that give its content another order than the folders, such as a reading path, each with its entries nested and in order.",
+      inputSchema: z.object({ bundle: z.string().describe("The slug of the bundle.") }),
+      annotations: readOnly,
+    },
+    async ({ bundle }) => {
+      if (!bundleOf(bundle)) return failure(`There is no bundle "${bundle}".`);
+      type Entry = { title: string; route: string | null; entries: Entry[] };
+      const entries = (nodes: ReturnType<typeof mapTree>): Entry[] =>
+        nodes.map((n) => ({
+          title: n.title,
+          route: n.pageId ? (getPage(bundle, n.pageId)?.route ?? null) : null,
+          entries: entries(n.children),
+        }));
+      return result({
+        bundle,
+        maps: bundleMaps(bundle).map((m) => ({
+          title: m.title,
+          route: m.route,
+          entries: entries(mapTree(bundle, m.pageId)),
+        })),
+      });
     },
   );
 

@@ -3,24 +3,45 @@ type: Reference
 title: The tools
 description: Every tool of the MCP server, the resource of a page and the skill okf-reading.
 tags: [manual, llms, mcp, tools]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T21:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-10T08:00:00Z" }
 ---
 
 # Reading
 
 | Tool | What it gives |
 | --- | --- |
-| `list_bundles` | the bundles: slug, title, description, OKF version, number of pages, conformance, licence |
+| `list_bundles` | the bundles: slug, title, description, OKF version, number of pages, conformance, licence, and the OKF Structured Concept Profile where a bundle declares it |
 | `search` | the full-text search over title, description, tags and text; by `bundle`, `type`, `current` (no deprecated pages), at most 50 hits |
 | `bundle_outline` | the folders and pages of a bundle in reading order, with their routes |
-| `read_page` | the whole file of a page with its facts: kind, type, status, trust tier, due for review, replacement, tags, links in and out |
+| `read_page` | the whole file of a page with its facts: kind, type, status, trust tier, due for review, replacement, tags, links in and out, and for a concept with an id its `concept` (see below) |
 | `page_links` | the pages a page links to and those that link to it |
 | `list_tags` | the tags with their counts, of every bundle or one |
 | `pages_with_tag` | the pages that carry a tag |
+| `find_concept` | every page that carries a concept id, in every bundle, the highest revision first |
+| `bundle_maps` | the maps of a bundle with their entries in order and nested |
 
-These seven tools only read. A page is addressed by the slug of its bundle and
+These nine tools only read. A page is addressed by the slug of its bundle and
 its **route**, as `search` and `bundle_outline` give it; the start page
 of a bundle has the empty route.
+
+# Concepts with an id
+
+A bundle can follow the OKF Structured Concept Profile. Its pages then
+carry a concept id, a URN such as `urn:uuid:...`, with a revision and a
+language. For such a page `read_page` gives `concept` with these fields:
+
+| Field | What it holds |
+| --- | --- |
+| `id`, `revision`, `lang`, `role` | the id, the revision, the language and `map` for a map |
+| `relations` | the relations to other pages by name, such as `variant-of`, `has-variant`, `contains` or `part-of`, each with bundle, route and title |
+| `copies` | the same id in the same language in other bundles |
+| `translations` | the same id in other languages |
+| `newerRevision` | a page of a higher revision, or null |
+
+A copy with the same id, language and revision says the same as the page.
+A variant describes another product or case. `find_concept` finds every
+page of an id, and `bundle_maps` gives the maps of a bundle, such as a
+reading path.
 
 # Comments
 

@@ -1,4 +1,5 @@
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { Client } from "@modelcontextprotocol/client";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { SkillsClient } from "@modelcontextprotocol/client/ext/skills";
@@ -103,13 +104,20 @@ const commenting = createOkfMcpHandler({
   comments: store,
 });
 
+const EXAMPLES = fileURLToPath(new URL("../../../examples", import.meta.url));
+/** The two manuals of the espresso machine under the Structured Concept Profile. */
+const PROFILED = ["fina-s1-scp", "fina-s2-scp"];
+
 beforeAll(() => {
   const dir = tempDir("mcp");
-  restore = setIndex(dir);
-  const locations = ["okf-acme-retail", "okf-appendix-a"].map((name) => ({
+  restore = setIndex(
+    dir,
+    Object.fromEntries(PROFILED.map((name) => [name, path.join(EXAMPLES, name)])),
+  );
+  const locations = ["okf-acme-retail", "okf-appendix-a", ...PROFILED].map((name) => ({
     name,
     directory: name,
-    root: path.join(FIXTURES, name),
+    root: PROFILED.includes(name) ? path.join(EXAMPLES, name) : path.join(FIXTURES, name),
     source: "",
     location: name,
     commit: null,
@@ -191,7 +199,9 @@ describe("the current protocol", () => {
     expect(client.getNegotiatedProtocolVersion()).toBe("2026-07-28");
     const { tools } = await client.listTools();
     expect(tools.map((t) => t.name).sort()).toEqual([
+      "bundle_maps",
       "bundle_outline",
+      "find_concept",
       "list_bundles",
       "list_tags",
       "page_links",
@@ -209,6 +219,8 @@ describe("the current protocol", () => {
       await client.callTool({ name: "list_bundles", arguments: {} }),
     ).bundles;
     expect(bundles.map((b: { bundle: string }) => b.bundle).sort()).toEqual([
+      "fina-s1-scp",
+      "fina-s2-scp",
       "okf-acme-retail",
       "okf-appendix-a",
     ]);
@@ -241,6 +253,75 @@ describe("the current protocol", () => {
     expect(tags.tags.find((t: { tag: string }) => t.tag === "finance")?.count).toBe(7);
     const resource = await client.readResource({ uri: pageUri(hit.bundle, hit.route) });
     expect((resource.contents[0] as { text: string }).text).toBe(page.text);
+    await client.close();
+  });
+
+  it("gives the concept of a page, its places and the maps of a bundle", async () => {
+    const client = await modern();
+    const call = async (name: string, args: Record<string, unknown>) =>
+      json(await client.callTool({ name, arguments: args }));
+    const bundles = (await call("list_bundles", {})).bundles;
+    expect(bundles.find((b: { bundle: string }) => b.bundle === "fina-s1-scp").profile).toEqual(
+      {
+        name: "OKF Structured Concept Profile",
+        version: "0.1",
+        lang: "en",
+      },
+    );
+    expect(
+      bundles.find((b: { bundle: string }) => b.bundle === "okf-acme-retail").profile,
+    ).toBeNull();
+
+    // A page the two manuals share: one id, a copy in the other bundle.
+    const shared = await call("read_page", {
+      bundle: "fina-s1-scp",
+      route: "faults/troubleshooting",
+    });
+    expect(shared.concept).toMatchObject({ revision: 1, lang: "en", role: null });
+    expect(shared.concept.id).toMatch(/^urn:uuid:/);
+    expect(shared.concept.copies).toEqual([
+      {
+        bundle: "fina-s2-scp",
+        route: "faults/troubleshooting",
+        title: expect.any(String),
+        revision: 1,
+      },
+    ]);
+    const places = await call("find_concept", { id: shared.concept.id });
+    expect(places.places.map((p: { bundle: string }) => p.bundle).sort()).toEqual([
+      "fina-s1-scp",
+      "fina-s2-scp",
+    ]);
+    expect(
+      (await client.callTool({ name: "find_concept", arguments: { id: "urn:example:none" } }))
+        .isError,
+    ).toBe(true);
+
+    // A page of the Fina S2 that differs: its variant in the Fina S1.
+    const variant = await call("read_page", {
+      bundle: "fina-s2-scp",
+      route: "about-this-manual",
+    });
+    expect(variant.concept.relations).toEqual([
+      {
+        name: "variant-of",
+        bundle: "fina-s1-scp",
+        route: "about-this-manual",
+        title: "About this manual",
+      },
+    ]);
+    expect(
+      (await call("read_page", { bundle: "okf-acme-retail", route: "" })).concept,
+    ).toBeNull();
+
+    const maps = (await call("bundle_maps", { bundle: "fina-s1-scp" })).maps;
+    expect(maps.map((m: { route: string }) => m.route)).toEqual(["first-espresso"]);
+    expect(maps[0].entries[0]).toEqual({
+      title: "Basic safety instructions",
+      route: "safety/basic-safety-instructions",
+      entries: [],
+    });
+    expect((await call("bundle_maps", { bundle: "okf-acme-retail" })).maps).toEqual([]);
     await client.close();
   });
 
@@ -283,7 +364,7 @@ describe("the 2025 protocol", () => {
     const result = (await client.callTool({ name: "list_bundles", arguments: {} })) as {
       structuredContent?: unknown;
     };
-    expect(json(result).bundles).toHaveLength(2);
+    expect(json(result).bundles).toHaveLength(4);
     await client.close();
   });
 });

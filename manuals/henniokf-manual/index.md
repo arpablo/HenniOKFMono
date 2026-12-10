@@ -30,7 +30,7 @@ everything in plain words. How the code is built is in the bundle
 
 * [Overview](overview/index.md) - What the viewer does, and the roles with their rights.
 * [Installation](installation/index.md) - The quick installation from the source code, the installation with Docker, the settings, updates and backups.
-* [Guests](guests/index.md) - Reading, searching, the tag and type clouds, the graph, trust and lifecycle; no account needed.
+* [Guests](guests/index.md) - Reading, searching, the tag and type clouds, the graph, trust and lifecycle, concepts with an id. No account needed.
 * [Users](users/index.md) - The own account, commenting in the comment mode, the list of comments, ratings and favorites.
 * [Admins](admins/index.md) - The first admin, accounts and API keys, sources, folders, the layout, comments of everyone, status and troubleshooting.
 * [LLMs](llms/index.md) - Connecting an agent over MCP, its tools and the rules it works by.

@@ -7,3 +7,4 @@ do it as well.
 * [Searching](searching.md) - The search field with its suggestions, the search page, its filters and "Current only".
 * [Tags, types and the graph](exploring.md) - The tag cloud, the type cloud, the graph of a bundle, the local graph of a page and the page about the viewer.
 * [Trust and lifecycle](trust-and-lifecycle.md) - What the badges and banners on a page mean and where they come from.
+* [Concepts with an id](concepts.md) - The panel Concept, copies and translations, comments on a concept and the maps of a bundle that follows the OKF Structured Concept Profile.
