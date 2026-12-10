@@ -34,6 +34,11 @@ when an unexpected error occurs. New entries with date.
   missing. The root `overrides` pins `playwright-core` to the version of
   `@playwright/test`; the stale entries of the lock file and their
   `node_modules` had to be removed before the install.
+- **`@tailwindcss/typography` 0.5.20 pins `postcss-selector-parser`
+  6.0.10** (2026-12-10), which has the advisory GHSA-rj75-hqrm-r3gf. The
+  root `overrides` sets 6.1.6. A plain `npm install` kept the old entry of
+  the lock file; `npx npm@11 update postcss-selector-parser` applied the
+  override. Remove it once the plugin needs 6.1.5 or later itself.
 - **A workspace dependency is written `"*"`**; npm links the package from
   `packages/` into `node_modules/@okfmono/`.
 
