@@ -74,6 +74,11 @@ export function typeAddress(type: string, slug?: string | null): string {
   return slug ? `${base}?bundle=${encodeURIComponent(slug)}` : base;
 }
 
+/** The plugins made from the skills of every bundle or of one. */
+export function pluginsAddress(slug?: string | null): string {
+  return slug ? `/plugins?bundle=${encodeURIComponent(slug)}` : "/plugins";
+}
+
 export function mediaAddress(slug: string, file: string, version?: string): string {
   return `/media/${encodeURIComponent(slug)}/${encodePath(file)}${version ? `?v=${version}` : ""}`;
 }

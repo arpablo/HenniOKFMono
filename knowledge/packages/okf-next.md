@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-next"
 description: The accounts, comments, style variants and MCP endpoint of an OKF application in Next.js - the configuration from the environment, the first admin with a setup token, the server actions, the routes of the accounts library and of MCP, and the pages of accounts as server components.
 tags: [package, nextjs, accounts, comments, mcp]
-generated: { by: claude-code/2.1.337, at: "2026-12-10T11:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-10T13:00:00Z" }
 ---
 
 # What it is for
@@ -18,7 +18,7 @@ routes and actions; both [apps](../apps/index.md) do so.
 
 | Module | What | Main exports |
 | --- | --- | --- |
-| `paths` | the addresses of accounts, of the style variants, of the status and of the favorites, and the check of an address to return to | `ACCOUNT_PATHS`, `STYLE_PATHS`, `STATUS_PATH`, `FAVORITES_PATH`, `COMMENTS_PATH`, `signInPath()`, `safeReturn()`, `withNotice()` |
+| `paths` | the addresses of accounts, of the style variants, of the status and of the favorites, and the check of an address to return to | `ACCOUNT_PATHS`, `STYLE_PATHS`, `STATUS_PATH`, `FAVORITES_PATH`, `COMMENTS_PATH`, `signInPath()`, `safeReturn()`, `withNotice()`, `PLUGINS_PATH`, `PLUGIN_FILES`, `pluginArchivePath()` |
 | `instance` | the accounts in `users/` and the style variants in `styles/` of the data directory, configured from the environment, once per process; the places of comments and ratings through the lasting identities of the index, and the adoption of earlier records at the setup | `identityPlaces`, `setUpInstance()`, `configureInstance()`, `InstanceOptions`, `ENV`, `mainUrl()`, `setupToken()`, `syncToken()`, `resetInstanceSetup()`, `USERS_DIRECTORY`, `STYLES_DIRECTORY` |
 | `session` | who calls a page, and the gate of a page | `currentVisitor()`, `pageRequires()` |
 | `actions` | the work behind the forms: the first admin and the user management answer in the shape of `useActionState` with a message in the language of the page; the stars answer the new state of the page or null | `firstAdminAction`, `createAccountAction`, `setRoleAction`, `setPasswordAction`, `banAction`, `removeAccountAction`, `createApiKeyAction`, `revokeApiKeyAction`, `readNowAction`, `rateAction` |
@@ -27,6 +27,7 @@ routes and actions; both [apps](../apps/index.md) do so.
 | `sync-route` | `POST /sync`: reads anew through a function of the application, for a script with the instance token or the session of an account with the permission `status` | `syncRoute()`, `SyncRouteOptions`, `SyncRun`, `SyncSourceResult`, `SyncSourceState`, `syncSourceState()` |
 | `comments-route` | the routes of the comments: `GET` and `POST` of `/api/comments` (the list of a page with what the account may do, and a new comment), `PATCH` of `/api/comments/<id>` (a reply, archiving and reopening), each with a session and the permission `comment`; the reason of a refusal names the label of the dialog | `commentsRoute()`, `commentRoute()`, `COMMENT_BODY_LIMIT` |
 | `styles-route` | the routes of the style variants: `/style.js`, `GET` and `PUT` of `/api/style` (the choice), `GET` of `/api/styles`, `PUT` and `DELETE` of `/api/styles/<id>` | `styleScriptRoute()`, `styleChoiceRoute()`, `customStylesRoute()`, `customStyleRoute()`, `STYLE_BODY_LIMITS` |
+| `plugins-route` | `GET /plugins/<file>`: the plugins of [@okfmono/okf-plugins](okf-plugins.md) made at the request, with the base address of the request. `marketplace.json` is the marketplace of Claude Code, `marketplace.zip` the marketplace as a directory for Codex, `<plugin>.zip` one plugin, `install.md` the instructions for an agent. A zip file carries its digest as `ETag` and answers 304 to `If-None-Match`. Open | `pluginsRoute()`, `PluginsRouteOptions`, `pluginAddresses()` |
 | `contract` | the descriptions for agents, pure: the own address of a request (forwarded host and protocol only when they can be one), `/llms.txt` after llmstxt.org, an OpenAPI 3.1 document from a list of routes with Zod schemas, the parameters of search and graph, and the routes every application shares (descriptions, MCP, the accounts library, the style variants) | `baseAddress()`, `renderLlmsTxt()`, `toOpenApi()`, `RouteDefinition`, `RouteParameter`, `sharedRoutes()`, `searchParameters()`, `graphParameters()`, `pathParameter()`, `ANSWERS`, `SECURITY_DESCRIPTION` |
 | `contract-route` | `GET` of `/llms.txt`, `/agents.md` and `/openapi.json` from the name, summary, intro, pages and routes of the application | `contractRoutes()`, `llmsTxt()`, `ContractOptions` |
 | `version` | the commit and the time of the build from `OKF_COMMIT` and `OKF_BUILT_AT` | `buildInfo()`, `BUILD_ENV`, `BuildInfo` |

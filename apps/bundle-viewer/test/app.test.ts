@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
@@ -17,6 +18,7 @@ import { FOLDER_LIMITS, FolderTree, checkFolders, outlineFolders } from "../src/
 import { imageType } from "../src/lib/images";
 import { currentLibrary, readNow, resetLibrary } from "../src/lib/library";
 import { loadLibrary, onlyBundle } from "../src/lib/load";
+import { marketplaceOf } from "../src/lib/plugins";
 import {
   FOLDER_IMAGES,
   FolderRejected,
@@ -711,7 +713,7 @@ describe("the folders in the data directory", () => {
 });
 
 describe("the examples", () => {
-  it("are one library of eighteen bundles in four folders, the bundles of the repository among them", async () => {
+  it("are one library of twenty-one bundles in four folders, the bundles of the repository among them", async () => {
     process.env.OKF_LIBRARY = path.join(__dirname, "../../../examples/library.json");
     process.env.OKF_DATA = tempDir("bundle-viewer-examples");
     const state = await currentLibrary();
@@ -736,12 +738,78 @@ describe("the examples", () => {
       "okf-acme-retail",
       "okf-crypto-bitcoin",
       "okf-ga4",
+      "okf-review-skills",
       "okf-stackoverflow",
       "okf-structured-concept-profile",
     ]);
     const tree = new FolderTree(state.folders, new Set(state.bundles.map((b) => b.slug)));
     expect(tree.orphans()).toEqual([]);
     expect(tree.loose(state.bundles.map((b) => b.slug))).toEqual([]);
+  });
+  it("offer the skills of their bundles as plugins, at the address of the request", async () => {
+    process.env.OKF_LIBRARY = path.join(__dirname, "../../../examples/library.json");
+    process.env.OKF_DATA = tempDir("bundle-viewer-plugins");
+    const { GET } = await import("../src/app/plugins/[file]/route");
+    const get = (file: string, headers: Record<string, string> = {}) =>
+      GET(
+        new Request(`http://localhost:3382/plugins/${file}`, {
+          headers: {
+            "x-forwarded-host": "docs.example.org",
+            "x-forwarded-proto": "https",
+            ...headers,
+          },
+        }),
+        { params: Promise.resolve({ file }) },
+      );
+    const market = (await (await get("marketplace.json")).json()) as {
+      name: string;
+      plugins: { name: string; source: { source: string; url: string; sha256: string } }[];
+    };
+    expect(market.name).toBe("okf-viewer");
+    expect(market.plugins.map((p) => p.name)).toEqual([
+      "okf-review-skills",
+      "okf-review-skills-conformance",
+    ]);
+    const { source } = market.plugins[0];
+    expect(source.url).toBe("https://docs.example.org/plugins/okf-review-skills.zip");
+
+    // The archive has the digest the marketplace names, and says so as its tag.
+    const zip = await get("okf-review-skills.zip");
+    expect(zip.headers.get("content-type")).toBe("application/zip");
+    expect(zip.headers.get("etag")).toBe(`"${source.sha256}"`);
+    const data = Buffer.from(await zip.arrayBuffer());
+    expect(createHash("sha256").update(data).digest("hex")).toBe(source.sha256);
+    expect(data.includes("skills/check-okf-bundle/SKILL.md")).toBe(true);
+    expect(
+      (await get("okf-review-skills.zip", { "if-none-match": `"${source.sha256}"` })).status,
+    ).toBe(304);
+
+    const all = await get("marketplace.zip");
+    expect(all.headers.get("content-disposition")).toBe(
+      'attachment; filename="okf-viewer.zip"',
+    );
+    expect(
+      Buffer.from(await all.arrayBuffer()).includes(".agents/plugins/marketplace.json"),
+    ).toBe(true);
+
+    const install = await (await get("install.md")).text();
+    expect(install).toContain(
+      "claude plugin marketplace add https://docs.example.org/plugins/marketplace.json",
+    );
+    expect(install).toContain("## `okf-review-skills-conformance`");
+    expect(install).not.toMatch(/OKF_DATA|\/home\/|\.data/);
+
+    for (const file of ["nothing.zip", "okf-review-skills", "../x.zip"]) {
+      expect((await get(file)).status, file).toBe(404);
+    }
+  });
+  it("name the marketplace after the title of the library", () => {
+    expect(marketplaceOf({ title: "Wissen für Alle" }).name).toBe("wissen-fur-alle");
+    expect(marketplaceOf({ title: null })).toMatchObject({
+      name: "okf-viewer",
+      title: "OKF Viewer",
+    });
+    expect(marketplaceOf({ title: "  " }).name).toBe("okf-viewer");
   });
   it("name the same bundles and folders from GitHub, with a token", () => {
     const file = parseLibraryFile(

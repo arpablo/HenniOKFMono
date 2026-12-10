@@ -3,7 +3,7 @@ type: Concept
 title: The Structured Concept Profile
 description: How the packages read the OKF Structured Concept Profile, from the reading core through the index to the viewer, the comments and MCP.
 tags: [profile, scp, concept-id, maps, relations]
-generated: { by: claude-code/2.1.339, at: "2026-12-10T08:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-10T13:00:00Z" }
 ---
 
 # What it is
@@ -26,6 +26,7 @@ add no other extension of the format and never change a bundle.
 | Questions to the index | `profile` | the places of an id, the best place, the relations of a page, its copies and translations, the maps of a bundle and the structure of one |
 | Records | `identity`, [@okfmono/okf-comments](../packages/okf-comments.md) | a concept with an id is named `id:<key>#<language>`, so its comments and ratings follow it. A copy elsewhere shows how many it has |
 | Showing it | [@okfmono/okf-react](../packages/okf-react.md), the [OKF Viewer](../apps/bundle-viewer.md) | the panel Concept, the notice of a newer revision, Contents by with the maps, the address `/concept/<id>` |
+| Skills and plugins | [@okfmono/okf-plugins](../packages/okf-plugins.md), `plugins-route` of [@okfmono/okf-next](../packages/okf-next.md) | a plugin for Claude Code and Codex per bundle with skills and per plugin concept, a marketplace, served at `/plugins/<file>` |
 | Agents | [@okfmono/okf-mcp](../packages/okf-mcp.md) | `concept` in `read_page`, `find_concept`, `bundle_maps`, the profile in `list_bundles`, a section of the skill `okf-reading` |
 
 # Rules the packages apply

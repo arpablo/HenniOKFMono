@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-10
+* **Create**: [Skills as plugins](llms/plugins.md) says how the viewer turns the skills of a bundle into plugins for Claude Code and Codex, where it offers them and how an agent loads one.
 * **Update**: [Concepts with an id](guests/concepts.md) says that the espresso machines of the folder SCP Samples are there in English and in German.
 * **Update**: [Tags, types and the graph](guests/exploring.md) describes the page of findings of a bundle. [Status and reading anew](admins/status.md) and [What it does](overview/what-it-does.md) follow, and [The tools](llms/tools.md) names `list_findings`.
 * **Update**: [Concepts with an id](guests/concepts.md) names the folder SCP Samples, which holds the espresso machines with the profile.

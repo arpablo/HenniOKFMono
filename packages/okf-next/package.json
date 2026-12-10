@@ -16,6 +16,7 @@
     "@okfmono/okf-comments": "*",
     "@okfmono/okf-index": "*",
     "@okfmono/okf-mcp": "*",
+    "@okfmono/okf-plugins": "*",
     "@okfmono/okf-react": "*",
     "@okfmono/okf-styles": "*",
     "zod": "^4.6.7"

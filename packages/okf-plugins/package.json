@@ -1,0 +1,15 @@
+{
+  "name": "@okfmono/okf-plugins",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The skills and plugins of OKF bundles under the Structured Concept Profile as plugins for Claude Code and Codex, with a marketplace",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "@okfmono/okf": "*",
+    "@okfmono/okf-index": "*"
+  }
+}

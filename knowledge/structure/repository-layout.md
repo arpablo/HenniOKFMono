@@ -29,7 +29,8 @@ examples/              example bundles: four of the OKF project, fina-s1 and its
                        Concept Profile (fina-s1-scp, fina-s2-scp) and
                        their German translations (fina-s1-scp-de,
                        fina-s2-scp-de), the four in one bundle
-                       (fina-scp-combined), five
+                       (fina-scp-combined), okf-review-skills with
+                       three skills for reviewing a bundle, five
                        bundles faulty-… that raise the findings on
                        purpose, with their licences, THIRD-PARTY.md, library.json (with
                        knowledge/ and manuals/ as further sources) and

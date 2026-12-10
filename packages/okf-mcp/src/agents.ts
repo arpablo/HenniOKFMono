@@ -12,6 +12,8 @@ export type AgentInstructionsInput = {
   base: string;
   /** The name of the server in the configuration of the agent, lowercase with hyphens. */
   serverName: string;
+  /** The address of the instructions for loading plugins, or null when there are none. */
+  plugins?: string | null;
 };
 
 /** The variable of the environment of the agent that carries the key. */
@@ -19,7 +21,12 @@ export function keyVariable(serverName: string): string {
   return `${serverName.toUpperCase().replace(/[^A-Z0-9]+/g, "_")}_KEY`;
 }
 
-export function agentInstructions({ name, base, serverName }: AgentInstructionsInput): string {
+export function agentInstructions({
+  name,
+  base,
+  serverName,
+  plugins = null,
+}: AgentInstructionsInput): string {
   const key = keyVariable(serverName);
   return `# ${name} for agents
 
@@ -127,7 +134,17 @@ tools write, and only comments.
 The server also brings the skill \`okf-reading\`; read it if your harness
 offers skills of an MCP server.
 
-# Reading well
+${
+  plugins
+    ? `# Skills as plugins
+
+A bundle may hold skills: pages with instructions for an agent. ${name}
+makes plugins for Claude Code and Codex from them, without a key.
+\`${plugins}\` says how you load one and lists the plugins.
+
+`
+    : ""
+}# Reading well
 
 1. **Orient.** \`list_bundles\`, then \`bundle_outline\` of the bundle the
    question concerns, or \`search\` with the terms of the question.
@@ -174,6 +191,8 @@ offers skills of an MCP server.
 # More
 
 - orientation for agents: \`${base}/llms.txt\`
-- every HTTP route with its inputs: \`${base}/openapi.json\`
+- every HTTP route with its inputs: \`${base}/openapi.json\`${
+    plugins ? `\n- the plugins made from the skills of the bundles: \`${plugins}\`` : ""
+  }
 `;
 }

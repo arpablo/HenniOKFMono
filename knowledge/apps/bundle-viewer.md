@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.339, at: "2026-12-10T11:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-10T13:00:00Z" }
 ---
 
 # What it is for
@@ -344,6 +344,8 @@ failed and its last state was read, or `failed` when there is none.
 | `/welcome` | the welcome page, the landing page of the application; the first visit to `/` leads here once |
 | `/about` | the library file, the bundles with their conformance, the errors of the file, folders that name missing bundles, the sources, a table of the bundles that have findings with a link to the findings of each, and the findings of the sources, which belong to no bundle; for the admin "Read now" below the first rows |
 | `/media/<slug>/<file>?v=…` | a file of a bundle that the index lists as media; everything else is 404 |
+| `/plugins`, `/plugins?bundle=<slug>` | the plugins made from the skills of every bundle or of one (`src/app/plugins/page.tsx`): the address of the instructions for an agent, the commands for Claude Code and Codex with the address of the visitor, and every plugin with its version, its origin, its zip file and its skills. "Plugins" under "Explore" leads there, the tool "Plugins" of a bundle that has a plugin, and a line on the page of a skill or a plugin |
+| `/plugins/<file>` | `marketplace.json`, `marketplace.zip`, `<plugin>.zip` and `install.md` (`pluginsRoute()` of [@okfmono/okf-next](../packages/okf-next.md)). The marketplace is named after the title of the library as a slug, `okf-viewer` without one (`marketplaceOf()` in `src/lib/plugins.ts`); open |
 | `/folder-image/<id>?v=…` | the cover image of a folder |
 | `/api/search?q=…&folder=…&bundle=…` | the search over every bundle as JSON, or over the folders and bundles named, any number of each, with the facets; with `suggest=1` at most eight titles of the same bundles, for the search of the header, the title of the bundle as context; 400 for a query over 200 characters, 404 for an unknown folder, 503 without an index |
 | `/api/graph?bundle=<slug>&page=<pageId>&depth=1\|2` | the local graph of a page as JSON; 400 for a malformed request, 404 for an unknown bundle |

@@ -7,10 +7,10 @@ rest of the knowledge is. What is not needed for every task lies under
 
 ## Status
 
-Status 2026-12-10: **one application with accounts, the comment mode, MCP and style variants.** The packages
+Status 2026-12-10: **one application with accounts, the comment mode, MCP, style variants and plugins from the skills of bundles.** The packages
 `@okfmono/okf`, `@okfmono/okf-sources`, `@okfmono/okf-index` and
 `@okfmono/okf-react` (with the shared components and a style sheet for
-Tailwind CSS 4), `@okfmono/okf-styles` (the style variants and fonts), and `@okfmono/okf-accounts`, `@okfmono/okf-comments`,
+Tailwind CSS 4), `@okfmono/okf-styles` (the style variants and fonts), `@okfmono/okf-plugins` (plugins for Claude Code and Codex from the skills of a bundle), and `@okfmono/okf-accounts`, `@okfmono/okf-comments`,
 `@okfmono/okf-mcp` and `@okfmono/okf-next` (the roles user, admin and
 agent, comments, the MCP endpoint, and their pages in Next.js) carry
 `apps/bundle-viewer`, the **OKF Viewer**, a Next.js web application that
@@ -19,9 +19,9 @@ seeded from a library file (`OKF_LIBRARY`, with folders flat or as an
 outline) or from one path (`OKF_BUNDLE`: a bundle, which it opens at once,
 a directory of bundles or a zip file; `npm run viewer -- <path>`) and
 changed by the admin, sorted into folders. It has a tag
-cloud, the graph view, sign-in, comments, `/users`, `/mcp` and the style
+cloud, the graph view, sign-in, comments, `/users`, `/mcp`, `/plugins` and the style
 variants an admin chooses at `/settings/styles`; `examples/`
-holds eleven example bundles and five that break the rules on purpose.
+holds twelve example bundles and five that break the rules on purpose.
 The bundle `knowledge/` explains the repository; `manuals/` holds a
 quickstart, a manual and an article for the people who use the viewer. Details in
 `context/status.md`, open points below.
@@ -48,12 +48,13 @@ compiles them along with its own code.
 | `packages/okf-index/` | the SQLite index: configuration, schema, build, read, search, the views of a reading page |
 | `packages/okf-react/` | the React components, their labels in English and German, and the shared style sheet `src/styles.css` for Tailwind CSS 4 |
 | `packages/okf-styles/` | the style variants OKF, Standard and Elegant with their style sheet, the fonts Inter, Space Grotesk and JetBrains Mono as files, custom variants with their schema and storage |
+| `packages/okf-plugins/` | plugins for Claude Code and Codex from the concepts with `role: skill` and `role: plugin` of the Structured Concept Profile: the files of a plugin, a marketplace, a zip file, the instructions for an agent |
 | `packages/okf-accounts/` | accounts with the roles user, admin and agent on Better Auth: passwords, passkeys, sessions, the API keys of agents, in one SQLite file |
 | `packages/okf-comments/` | the comments on the pages of a bundle |
 | `packages/okf-mcp/` | the MCP server over the index, with skills, for agents with an API key |
-| `packages/okf-next/` | accounts, comments, style variants and MCP in Next.js: the environment, server actions, the pages as server components, the routes of the accounts, of the style variants and of MCP |
+| `packages/okf-next/` | accounts, comments, style variants, MCP and plugins in Next.js: the environment, server actions, the pages as server components, the routes of the accounts, of the style variants, of MCP and of the plugins |
 | `apps/bundle-viewer/` | the web application that shows the bundles from the sources and folders of its library in the data directory, seeded from a library file (`OKF_LIBRARY`) or one bundle (`OKF_BUNDLE`), with the photos of folder and bundle in `public/illustrations/`, Vitest in `test/` and Playwright in `e2e/` |
-| `examples/` | eleven example bundles (four of the OKF project, `fina-s1` and its variant `fina-s2` without keys `x-`, their copies `fina-s1-scp` and `fina-s2-scp` with the Structured Concept Profile, and the German translations of these, `fina-s1-scp-de` and `fina-s2-scp-de`, and the four in one bundle, `fina-scp-combined`), five bundles `faulty-…` that raise the findings on purpose, their licences and origins, `library.json` for the library with `knowledge/` and the bundles of `manuals/` in its folder Knowledge, and `library-github.json`, the same from GitHub |
+| `examples/` | twelve example bundles (four of the OKF project, `fina-s1` and its variant `fina-s2` without keys `x-`, their copies `fina-s1-scp` and `fina-s2-scp` with the Structured Concept Profile, and the German translations of these, `fina-s1-scp-de` and `fina-s2-scp-de`, the four in one bundle, `fina-scp-combined`, and `okf-review-skills` with three skills for reviewing a bundle), five bundles `faulty-…` that raise the findings on purpose, their licences and origins, `library.json` for the library with `knowledge/` and the bundles of `manuals/` in its folder Knowledge, and `library-github.json`, the same from GitHub |
 | `tests/` | tests across packages, the test of `examples/` and of `knowledge/` |
 | `test-support/` | helpers shared by the tests |
 | `knowledge/` | the OKF bundle that explains the repository, entry `knowledge/index.md` |

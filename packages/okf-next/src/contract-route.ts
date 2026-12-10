@@ -31,6 +31,8 @@ export type ContractOptions = {
   pages: (base: string) => LlmsTxtSection["links"];
   /** The name of the MCP server in the configuration of an agent. */
   serverName: string;
+  /** The path of the instructions for loading plugins, when the application offers plugins. */
+  pluginsPath?: string;
   /** Every route of the application. */
   routes: readonly RouteDefinition[];
 };
@@ -89,6 +91,9 @@ export function contractRoutes(options: ContractOptions) {
             name: options.name,
             base: baseAddress(request),
             serverName: options.serverName,
+            plugins: options.pluginsPath
+              ? `${baseAddress(request)}${options.pluginsPath}`
+              : null,
           }),
           "text/markdown",
         ),

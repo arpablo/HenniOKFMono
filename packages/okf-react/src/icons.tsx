@@ -182,3 +182,12 @@ export function FindingIcon(p: Props) {
     </Svg>
   );
 }
+
+/** A plug: the plugins made from the skills of a bundle. */
+export function PluginIcon(p: Props) {
+  return (
+    <Svg {...p}>
+      <path d="M9 3v5M15 3v5M6.5 8h11v4a5.5 5.5 0 0 1-11 0zM12 17.5V21" />
+    </Svg>
+  );
+}
