@@ -334,6 +334,12 @@ On 2026-12-06:
     profile gets a type or a role `finding`: a finding is derived at each
     reading, depends on the time and on the other bundles of the library,
     and is never written into a bundle. Determination FU.
+70. **German translations of the espresso machines with the profile**
+    (2026-12-10): the two correct bundles with the profile,
+    `fina-s1-scp` and `fina-s2-scp`, get a German translation, as
+    parallel bundles `fina-s1-scp-de` and `fina-s2-scp-de` (not as pages
+    in the same bundle). They lie in the folder SCP Samples. Example
+    bundles may so hold German text. Determination FV.
 
 ## Determined by Claude, confirmed
 
@@ -1453,5 +1459,17 @@ On 2026-12-08, confirmed with decision 47:
   `examples/faulty-okf` in their library. The four other faulty bundles
   are tested in Vitest. The pictures of the manual that show the earlier
   list are not taken anew.
+- **FV. The form of the German translations** (decision 70): a
+  translation keeps the folders, file names, images and `type` of its
+  English bundle, so only the text and the anchors of the glossary,
+  which follow the German terms, differ. Every concept carries the
+  `x-okf-scp` block of its English page unchanged (id, revision,
+  relations, role), the root the language `de`; `generated` names the
+  translation. Tags are translated. The labels of the display and the
+  signal words are German (GEFAHR, WARNUNG, VORSICHT, HINWEIS, UMWELT).
+  A page the two English manuals share has the same German text in both
+  translations, so that decision 62 holds in German as well. The title
+  keeps " (SCP)". The text is translated from the English bundles, not
+  from the German source the English manual names.
 
-The next determination gets the letters FV.
+The next determination gets the letters FW.

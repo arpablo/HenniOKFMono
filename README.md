@@ -21,7 +21,7 @@ folders, or the bundles of one path. It has a tag cloud and the
 graph view, sign-in with the roles user, admin and agent, a comment mode on
 every page, the user management at `/users`, and the MCP endpoint `/mcp`
 for agents with an API key; the first admin is created on the page
-`/sign-in` with the setup token `OKF_SETUP_TOKEN`. [`examples/`](examples/README.md) holds eight example bundles,
+`/sign-in` with the setup token `OKF_SETUP_TOKEN`. [`examples/`](examples/README.md) holds ten example bundles,
 five that break the rules on purpose, and a library file for them:
 
 ```bash

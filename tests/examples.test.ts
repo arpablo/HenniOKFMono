@@ -13,9 +13,10 @@ import { setIndex } from "../test-support/helpers";
 /**
  * The example bundles under examples/: the four bundles of the OKF project,
  * the manuals of an espresso machine and of its variant, and copies of the
- * two that use the OKF Structured Concept Profile. Each is read with the
- * reading core as an application would; none carries an extension key
- * `x-…` but the map `x-okf-scp` of the profile in the copies. The bundles
+ * two that use the OKF Structured Concept Profile, and the German
+ * translations of those copies. Each is read with the reading core as an
+ * application would; none carries an extension key `x-…` but the map
+ * `x-okf-scp` of the profile in the copies and translations. The bundles
  * `faulty-…` break the rules on purpose, so that the findings can be seen
  * in the viewer; each raises the findings its pages name.
  */
@@ -30,6 +31,8 @@ const BUNDLES = [
   "fina-s2",
   "fina-s1-scp",
   "fina-s2-scp",
+  "fina-s1-scp-de",
+  "fina-s2-scp-de",
 ];
 /** The bundles that break OKF or the profile on purpose. */
 const FAULTY = [
@@ -44,7 +47,22 @@ const PROFILED = [
   ["fina-s1-scp", "fina-s1"],
   ["fina-s2-scp", "fina-s2"],
 ] as const;
+/** The German translations of the copies, each with the bundle it translates. */
+const TRANSLATED = [
+  ["fina-s1-scp-de", "fina-s1-scp"],
+  ["fina-s2-scp-de", "fina-s2-scp"],
+] as const;
 const PROFILE_KEY = "x-okf-scp";
+
+/** Every file of a bundle, by its path in the bundle. */
+function filesOf(name: string): string[] {
+  const dir = path.join(EXAMPLES, name);
+  return fs
+    .readdirSync(dir, { recursive: true, withFileTypes: true })
+    .filter((e) => e.isFile())
+    .map((e) => path.relative(dir, path.join(e.parentPath, e.name)).split(path.sep).join("/"))
+    .sort();
+}
 
 function markdownFiles(dir: string): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -153,6 +171,77 @@ describe("the copies with the Structured Concept Profile", () => {
       if (same) shared++;
     }
     expect(shared).toBeGreaterThan(10);
+  });
+});
+
+describe("the German translations of the copies", () => {
+  it.each(TRANSLATED)("%s has the files and the images of %s", (de, en) => {
+    expect(filesOf(de)).toEqual(filesOf(en));
+    for (const file of filesOf(en).filter((f) => !f.endsWith(".md"))) {
+      expect(fs.readFileSync(path.join(EXAMPLES, de, file)), file).toEqual(
+        fs.readFileSync(path.join(EXAMPLES, en, file)),
+      );
+    }
+  });
+
+  it.each(TRANSLATED)(
+    "%s gives every concept the id, revision and relations of %s",
+    (de, en) => {
+      const all = frontMatters(de);
+      const origin = frontMatters(en);
+      expect(all.get("index.md")?.[PROFILE_KEY]).toEqual({ profile: "0.1", lang: "de" });
+      expect([...all.keys()].sort()).toEqual([...origin.keys()].sort());
+      for (const [file, data] of all) {
+        if (file === "index.md") continue;
+        expect(data.type, file).toBe(origin.get(file)?.type);
+        expect(data[PROFILE_KEY], file).toEqual(origin.get(file)?.[PROFILE_KEY]);
+        expect(data.title, file).not.toBe(origin.get(file)?.title);
+      }
+    },
+  );
+
+  it("share a text exactly where the two German manuals share a concept id", () => {
+    const s1 = frontMatters("fina-s1-scp-de");
+    const s2 = frontMatters("fina-s2-scp-de");
+    const id = (data: Record<string, unknown> | undefined) =>
+      (data?.[PROFILE_KEY] as { id?: string } | undefined)?.id;
+    for (const [file, data] of s1) {
+      if (file === "index.md" || !data.type) continue;
+      const same =
+        text(path.join(EXAMPLES, "fina-s1-scp-de", file)) ===
+        text(path.join(EXAMPLES, "fina-s2-scp-de", file));
+      expect(id(data) === id(s2.get(file)), file).toBe(same);
+    }
+  });
+
+  it("raise no finding across bundles together with the English copies", () => {
+    const names = ["fina-s1-scp", "fina-s2-scp", "fina-s1-scp-de", "fina-s2-scp-de"];
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "okfmono-translations-"));
+    const done = setIndex(
+      dir,
+      Object.fromEntries(names.map((n) => [n, path.join(EXAMPLES, n)])),
+    );
+    try {
+      buildIndex(
+        names.map((name) => ({
+          name,
+          directory: name,
+          root: path.join(EXAMPLES, name),
+          source: "",
+          location: name,
+          commit: null,
+          rank: 0,
+        })),
+        path.join(dir, "index.sqlite"),
+      );
+      const scp = listFindings()
+        .filter((f) => f.code.startsWith("scp-"))
+        .map((f) => `${f.code} ${f.bundle} ${f.file}`);
+      expect(scp).toEqual([]);
+    } finally {
+      done();
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
 

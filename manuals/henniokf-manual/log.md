@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-10
+* **Update**: [Concepts with an id](guests/concepts.md) says that the espresso machines of the folder SCP Samples are there in English and in German.
 * **Update**: [Tags, types and the graph](guests/exploring.md) describes the page of findings of a bundle. [Status and reading anew](admins/status.md) and [What it does](overview/what-it-does.md) follow, and [The tools](llms/tools.md) names `list_findings`.
 * **Update**: [Concepts with an id](guests/concepts.md) names the folder SCP Samples, which holds the espresso machines with the profile.
 * **Create**: [Concepts with an id](guests/concepts.md) explains what the viewer shows for a bundle that follows the OKF Structured Concept Profile: the panel Concept, copies, translations, comments and the maps.

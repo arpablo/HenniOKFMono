@@ -46,6 +46,8 @@
       "bundles": [
         "fina-s1-scp",
         "fina-s2-scp",
+        "fina-s1-scp-de",
+        "fina-s2-scp-de",
         "faulty-scp",
         "faulty-scp-copy",
         "faulty-scp-root"

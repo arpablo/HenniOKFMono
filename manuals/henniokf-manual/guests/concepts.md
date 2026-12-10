@@ -3,7 +3,7 @@ type: Concept
 title: Concepts with an id
 description: What the viewer shows for a bundle that follows the OKF Structured Concept Profile, from the panel Concept to the maps.
 tags: [manual, guests, concepts, profile, maps]
-generated: { by: claude-code/2.1.339, at: "2026-12-10T09:30:00Z" }
+generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
 ---
 
 # What a concept id is
@@ -13,7 +13,10 @@ the bundle of the same name in the folder Knowledge. In such a bundle a
 page can carry a **concept id**, a lasting name for its matter, together
 with a revision and a language. The id stays the same when the page moves
 to another folder or appears in another bundle. The examples in the
-folder SCP Samples show it with two espresso machines that share many pages.
+folder SCP Samples show it with two espresso machines that share many
+pages, each in English and in German. A German page carries the id of its
+English page, so the panel Concept lists the other language as its
+translation.
 
 # The panel Concept
 

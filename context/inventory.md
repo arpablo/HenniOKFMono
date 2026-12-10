@@ -213,6 +213,7 @@ State: 2026-12-06.
 | `fina-s1/` | the bundle of a coffee machine, CC BY 4.0, keys `x-` removed |
 | `fina-s2/` | the bundle of a variant of that machine with a steam boiler, made from `fina-s1/`, CC BY 4.0 |
 | `fina-s1-scp/`, `fina-s2-scp/` | copies of `fina-s1/` and `fina-s2/` with the map `x-okf-scp` of the Structured Concept Profile; shared pages share their concept id |
+| `fina-s1-scp-de/`, `fina-s2-scp-de/` | German translations of `fina-s1-scp/` and `fina-s2-scp/` as parallel bundles, with the same paths, images, concept ids, revisions and relations and the root language `de` |
 | `faulty-okf/`, `faulty-okf-no-index/`, `faulty-scp/`, `faulty-scp-copy/`, `faulty-scp-root/` | bundles that break OKF or the profile on purpose; each page names the findings it should raise |
 | `LICENSE-APACHE-2.0`, `THIRD-PARTY.md`, `README.md` | licence, origins and changes, how to show them |
 | `library.json` | a library file for `apps/bundle-viewer` with four folders, `../knowledge` and `../manuals` (collection) as further sources |
@@ -260,7 +261,7 @@ State: 2026-12-06.
 | `apps/bundle-viewer/test/app.test.ts` | the bundle viewer: configuration, library file, folders, addresses, reading and rebuilding, the library file of `examples/`, the scope of a search |
 | `apps/bundle-viewer/test/concept.test.ts` | where `/concept/<id>` leads |
 | `apps/bundle-viewer/test/places.test.ts` | comments and ratings on the lasting identity of a page |
-| `tests/examples.test.ts` | the bundles of `examples/`, without keys `x-`; the faulty bundles with the codes each raises, alone and in the index |
+| `tests/examples.test.ts` | the bundles of `examples/`, without keys `x-`; the German translations against their English bundles and in one index with them; the faulty bundles with the codes each raises, alone and in the index |
 | `tests/sources.test.ts` | from a list of sources to the index |
 | `tests/backup.test.ts` | the backup service once, its restore, the archives kept while backups fail |
 | `tests/styles.test.ts` | the style sheet compiled with the Tailwind CLI, also with fonts and variants |

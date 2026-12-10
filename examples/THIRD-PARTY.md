@@ -41,6 +41,13 @@ OKF Structured Concept Profile added to the front matter, " (SCP)" added
 to the title, a paragraph on the profile in the root `index.md` and an
 entry in the log. Everything else is unchanged.
 
+The folders `fina-s1-scp-de/` and `fina-s2-scp-de/` are German
+translations of `fina-s1-scp/` and `fina-s2-scp/`, under the same licence,
+made for this repository from the English text. Each page keeps the type,
+the concept id, the revision and the relations of its English page, the
+root declares the language `de`, and the images are the same. Pages the
+two manuals share have the same German text in both translations.
+
 ## The faulty bundles
 
 The folders `faulty-okf/`, `faulty-okf-no-index/`, `faulty-scp/`,

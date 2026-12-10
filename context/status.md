@@ -531,6 +531,20 @@ bundles of an agent today, so this shows nowhere.
 - **Tests:** the browser tests read `examples/faulty-okf` in the folder
   Lamps of their library.
 
+## 2026-12-10: German translations of the espresso machines
+
+- **`examples/`:** `fina-s1-scp-de` and `fina-s2-scp-de`, German
+  translations of `fina-s1-scp` and `fina-s2-scp` as parallel bundles,
+  with the concept ids, revisions and relations of the English pages and
+  the root language `de`, in the folder SCP Samples of `library.json` and
+  `library-github.json`. Decision 70, determination FV.
+- **Tests:** `tests/examples.test.ts` compares each translation with its
+  English bundle, checks that the German manuals share a text exactly
+  where they share an id, and finds no finding `scp-…` in one index of
+  all four.
+- **Dependencies:** `postcss-selector-parser` is overridden to 6.1.6
+  (Dependabot alert, from another thread).
+
 ## Open
 
 - The bundle viewer is tested with small bundles
