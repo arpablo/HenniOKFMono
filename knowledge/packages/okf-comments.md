@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-comments"
 description: The comments and the star ratings of signed-in accounts on a page of a bundle, on the lasting identity of the page, in the database of the accounts; comments on a place of the page with replies and the states open and archived, ratings from one to five stars with an average open to everyone.
 tags: [package, comments, ratings, accounts, sqlite]
-generated: { by: claude-code/2.1.337, at: "2026-12-09T19:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-10T09:40:00Z" }
 ---
 
 # What it is for
@@ -48,7 +48,7 @@ the index; the application hands over a resolver.
 
 | Export | What |
 | --- | --- |
-| `PlaceResolver` | `identify(bundle, route)`, `identifyBundle(bundle)` and `locate(identity)`; `@okfmono/okf-next` builds it from `identity` of [@okfmono/okf-index](okf-index.md) (`identityPlaces`) |
+| `PlaceResolver` | `identify(bundle, route)`, `identifyBundle(bundle)`, `locate(identity)` and, optional, `exists(bundle, route)`; `@okfmono/okf-next` builds it from `identity` of [@okfmono/okf-index](okf-index.md) (`identityPlaces`) |
 | `configurePlaces()` | sets the resolver of the process, on `globalThis`; null forgets it |
 | `PlaceIdentity`, `PlaceAddress` | `{ bundle, page }` as stored; `{ bundle, route }` as read |
 | `identityOf()`, `identitiesOf()`, `bundleIdentitiesOf()` | the identity to store for a page; the identities its records may stand under (the lasting one and the address itself); the same for a bundle |
@@ -63,7 +63,13 @@ and `adoptRatingPlaces()` of `ratings`), where the index knows the slug
 they were written at; the others stay as they are and are still found by
 their address. The application calls it after each build of its index;
 without accounts it does nothing. A record on the route of a page that
-has an id by now is adopted to the id in the same way. The kind of page
+has an id by now is adopted to the id in the same way. A record on an id
+the resolver no longer finds, because the bundle got a language or the id
+changed or left, is adopted to the page at the address it was last seen
+at, where the resolver says a page is there (`exists`). For that, the
+address beside a record on an id follows its page at each call. A record
+whose page is gone stays on its id. `adoptable()` asks the resolver once
+for each place, however many records hang on it. The kind of page
 identity is a matter of the resolver alone.
 
 # Module `comments`

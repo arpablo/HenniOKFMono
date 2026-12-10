@@ -55,6 +55,15 @@ export function pageIdentity(slug: string, route: string): PageIdentity | null {
   return { bundle, page: `${ROUTE}${route}` };
 }
 
+/** Whether the index holds a page at an address. */
+export function pageAt(slug: string, route: string): boolean {
+  return (
+    openIndex()
+      ?.prepare("SELECT 1 FROM page WHERE bundle = ? AND route = ?")
+      .get(slug, route) !== undefined
+  );
+}
+
 /** The slug of a bundle by its identity; null when it is not in the index. */
 export function bundleSlugOf(identity: string): string | null {
   if (!identity.startsWith(DIR)) return null;

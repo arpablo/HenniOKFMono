@@ -489,12 +489,12 @@ A code review of the five steps of decision 63 found eight points. Fixed
 once and the lower revision taken over; a relation between two pages of
 one concept shows; the nodes of `mapTree()` have ids of their own below a
 linked map; the text of `scp-version-unknown` for a version without
-quotes; the class `okf-concept` has its rule. Not fixed yet: records of
-comments on `id:` are not adopted when the identity of a concept changes
-(`adoptable()` of `@okfmono/okf-comments`, which also walks every record
-on a route at each refresh), and `read_page` of MCP picks copies,
-translations and relations before it leaves out the bundles an agent may
-not see.
+quotes; the class `okf-concept` has its rule; comments and ratings on an
+id the index no longer finds are adopted to the page at their last
+address, and `adoptable()` asks once for each place. Not fixed yet:
+`read_page` of MCP picks copies, translations and relations before it
+leaves out the bundles an agent may not see. No application limits the
+bundles of an agent today, so this shows nowhere.
 
 ## Open
 
