@@ -335,6 +335,11 @@ test.describe("as an admin", () => {
       await expect(page.getByRole("heading", { level: 2, name: heading })).toBeVisible();
     }
     await expect(page.locator("body")).not.toContainText("only-for-the-browser-tests");
+    // The findings of a bundle are named and linked, not listed.
+    await expect(
+      page.locator(".okf-finding-summary").getByRole("link", { name: "Faulty OKF bundle" }),
+    ).toHaveAttribute("href", "/bundles/faulty-okf/findings");
+    await expect(page.locator(".okf-finding")).toHaveCount(0);
     await accessible(page);
     await page.getByRole("button", { name: "Read now" }).click();
     await expect(page.getByRole("status").filter({ hasText: "Read;" })).toHaveText(

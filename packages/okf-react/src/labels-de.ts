@@ -287,6 +287,9 @@ export const okfDe: OkfLabels = {
     none: "Keine Befunde.",
     line: "Zeile {n}",
     wholeBundle: "das ganze Bundle",
+    filter: "Befunde filtern",
+    all: "Alle",
+    bundle: "Bundle",
     severity: { error: "Fehler", warning: "Warnung", info: "Hinweis" },
   },
   sources: {

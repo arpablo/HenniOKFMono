@@ -42,7 +42,7 @@ State: 2026-12-06.
 | --- | --- | --- |
 | `build.ts` | building the index | `BundleLocation`, `Counts`, `assignSlugs`, `buildIndex` |
 | `config.ts` | the configuration of the index and the addresses | `IndexConfig`, `configureIndex`, `indexConfig`, `pageHrefOf`, `mediaHrefOf`, `bundleHrefOf`, `clearIndexConfig` |
-| `read.ts` | the connection and every query | `closeIndex`, `openIndex`, `indexCommit`, `BundleRow`, `PageScp`, `listBundles`, `getBundle`, `bundleRoot`, `PageRow`, `pageRow`, `conceptFields`, `listPages`, `getPage`, `pageByRoute`, `pageByFile`, `PageSource`, `readPageSource`, `NodeRow`, `outline`, `TreeNode`, `outlineTree`, `sequence`, `trail`, `EdgeRow`, `edgesFrom`, `edgesTo`, `MediaRow`, `getMedia`, `listMedia`, `listFindings`, `staleFindings` |
+| `read.ts` | the connection and every query | `closeIndex`, `openIndex`, `indexCommit`, `BundleRow`, `PageScp`, `listBundles`, `getBundle`, `bundleRoot`, `PageRow`, `pageRow`, `conceptFields`, `listPages`, `getPage`, `pageByRoute`, `pageByFile`, `PageSource`, `readPageSource`, `NodeRow`, `outline`, `TreeNode`, `outlineTree`, `sequence`, `trail`, `EdgeRow`, `edgesFrom`, `edgesTo`, `MediaRow`, `getMedia`, `listMedia`, `listFindings`, `staleFindings`, `bundleFindings` |
 | `schema.ts` | the tables and the FTS5 table | `SCHEMA_VERSION`, `SCHEMA`, `SEARCH_SEPARATOR` |
 | `profile.ts` | the Structured Concept Profile in the index: the places of a concept id, the best place, the relations of a page | `ConceptPlace`, `conceptPlaces`, `bestPlace`, `RelationTarget`, `PageRelation`, `pageRelations`, `ConceptCopies`, `conceptCopies`, `MapRow`, `bundleMaps`, `mapByRoute`, `mapTree` |
 | `profile-check.ts` | the rules of the Structured Concept Profile across bundles and readings | `ScpEntry`, `Seen`, `seenKey`, `checkAcrossBundles`, `nextSeen`, `readSeen` |
@@ -87,7 +87,7 @@ State: 2026-12-06.
 
 | Module | What | Exports |
 | --- | --- | --- |
-| `server.ts` | the MCP server with tools, resource and skills | `OkfMcpOptions`, `MCP_LIMIT`, `PAGE_URI_PREFIX`, `NO_INDEX`, `pageUri`, `skillCatalog`, `createOkfMcpServer` |
+| `server.ts` | the MCP server with tools, resource and skills | `OkfMcpOptions`, `MCP_LIMIT`, `FINDINGS_LIMIT`, `PAGE_URI_PREFIX`, `NO_INDEX`, `pageUri`, `skillCatalog`, `createOkfMcpServer` |
 | `handler.ts` | the fetch handler: gate, modern and 2025 transport, a server per request for its caller | `McpCaller`, `OkfMcpHandlerOptions`, `OkfMcpHandler`, `MCP_MAX_BYTES`, `createOkfMcpHandler` |
 | `comments.ts` | the comment tools over a store of the application | `McpCaller`, `MCP_COMMENT_STATES`, `McpComment`, `McpCommentResult`, `McpCommentStore`, `McpComments`, `MCP_COMMENT_LIMIT`, `MCP_COMMENT_TEXT`, `registerCommentTools` |
 | `skills.ts` | the skill `okf-reading` | `OKF_SKILLS` |
@@ -125,14 +125,14 @@ State: 2026-12-06.
 | `ratings.tsx` | the stars of a page and the favorites (client) | `starWord`, `averageText`, `summaryText`, `Star`, `StarRow`, `RateAction`, `RatingLine`, `FavoriteView`, `FavoriteList` |
 | `contract-card.tsx` | the card of an Attested Computation | `ContractCard` |
 | `fill.tsx` | placeholders filled with React nodes | `fill` |
-| `findings.tsx` | findings by severity and by bundle | `FindingItem`, `FindingGroups`, `FindingsByBundle` |
+| `findings.tsx` | findings by severity and by bundle; of one bundle by file, with filter, counts and the table of bundles | `FindingItem`, `FindingGroups`, `FindingsByBundle`, `FindingsByFile`, `FindingFilter`, `FindingFilterValue`, `filterFindings`, `FindingCounts`, `FindingSummary`, `FindingSummaryRow`, `findingSectionId`, `WHOLE_BUNDLE` |
 | `front-matter.tsx` | the raw front matter | `AllFrontMatter` |
 | `graph-canvas.tsx` | the drawing with Sigma.js (client) | `GraphCanvasProps`, `LABELS_ALL`, `nodeSize`, `iterations`, `GraphCanvas` |
 | `graph-parts.tsx` | legend and list of a graph | `GraphLegend`, `GraphList` |
 | `graph-view.tsx` | the graph of a bundle with notices | `GraphView` |
 | `head-line.tsx` | the head line of a page | `HeadLinePage`, `HeadLine` |
 | `i18n.ts` | languages, Intl tags, format() | `LOCALES`, `Locale`, `DEFAULT_LOCALE`, `INTL_LOCALE`, `isLocale`, `toLocale`, `format` |
-| `icons.tsx` | line icons | `PersonIcon`, `GroupIcon`, `GearIcon`, `ToolIcon`, `ReviewedIcon`, `ConfirmedIcon`, `UnverifiedIcon`, `ClockIcon`, `ArchiveIcon`, `DraftIcon`, `SpeechIcon`, `CloseIcon`, `GraphIcon`, `TagIcon`, `TypeIcon` |
+| `icons.tsx` | line icons | `PersonIcon`, `GroupIcon`, `GearIcon`, `ToolIcon`, `ReviewedIcon`, `ConfirmedIcon`, `UnverifiedIcon`, `ClockIcon`, `ArchiveIcon`, `DraftIcon`, `SpeechIcon`, `CloseIcon`, `GraphIcon`, `TagIcon`, `TypeIcon`, `FindingIcon` |
 | `image-viewer.tsx` | the dialog for images of a page body (client) | `VIEWER_IMAGES`, `ImageViewer` |
 | `labels-de.ts` | the German labels | `okfDe` |
 | `labels-en.ts` | the English labels and their type | `okfEn`, `OkfLabels` |
@@ -178,7 +178,8 @@ State: 2026-12-06.
 | `src/lib/library.ts` | the library and its index: `FolderImage`, `ReadRun`, `LibraryState`, `currentLibrary`, `readNow`, `readSoon`, `resetLibrary` |
 | `src/lib/store.ts` | `library.json` in the data directory, its seed and its sources: `SourceRejected`, `oneBundleLibrary`, `SEED_NOTE`, `PREVIOUS_LIBRARY`, `seeded`, `writeWhole`, `readStoredText`, `storedSources`, `GitInput`, `saveGitSource`, `deleteSource` |
 | `src/lib/load.ts` | the state for a page: `Loaded`, `loadLibrary`, `bundleOf`, `onlyBundle` |
-| `src/lib/addresses.ts` | `bundleAddress`, `pageAddress`, `conceptAddress`, `mapParam`, `graphAddress`, `tagsAddress`, `tagAddress`, `typesAddress`, `typeAddress`, `mediaAddress`, `localGraphAddress`, `folderAddress`, `folderImageAddress`, `FOLDER_PHOTO`, `BUNDLE_PHOTO`, `SOURCES_PATH`, `FOLDERS_PATH`, `folderSettingsAddress` |
+| `src/lib/findings.ts` | the findings as the application shows them: `pathHider`, `findingsOfBundle`, `findingRows`, `findingFilter` |
+| `src/lib/addresses.ts` | `bundleAddress`, `pageAddress`, `findingsAddress`, `conceptAddress`, `mapParam`, `graphAddress`, `tagsAddress`, `tagAddress`, `typesAddress`, `typeAddress`, `mediaAddress`, `localGraphAddress`, `folderAddress`, `folderImageAddress`, `FOLDER_PHOTO`, `BUNDLE_PHOTO`, `SOURCES_PATH`, `FOLDERS_PATH`, `folderSettingsAddress` |
 | `src/lib/images.ts` | `imageType` by the first bytes |
 | `src/lib/shell.ts` | the texts of the shell without a custom variant: `shellDefaults` |
 | `src/lib/welcome.ts` | the fixed parts of the welcome page: `WELCOME_PATH`, `WELCOME_COOKIE`, `WELCOME_COOKIE_VALUE`, `WELCOME_COOKIE_MAX_AGE`, `END_IMAGE`, `TIERS`, `CHAPTERS`, `ROLES`, `FIGURES`, `parts` |
@@ -190,7 +191,7 @@ State: 2026-12-06.
 | `src/lib/search-scope.ts` | the folders and bundles of a search from an address, and the choices for `ScopePicker`: `Scope`, `readScope`, `scopeOptions` |
 | `src/i18n/en.ts`, `de.ts`, `server.ts` | the texts and the language: `en`, `Texts`, `de`, `LOCALE_COOKIE`, `localeOf`, `getLocale`, `getTexts`, `texts` |
 | `src/components/tiles.tsx` | `folderExtent`, `FolderGrid`, `BundleGrid` (the tiles of a folder page), `contentsText`, `FolderCards`, `BundleCards` (the cards of the start page) |
-| `src/components/reading-page.tsx` | `ReadingPage` in `ReadingLayout`, with the bar of the bundle (icon buttons to graph, tags, types) and its folders above the contents, the tags of a concept under its title, and a place for the comments |
+| `src/components/reading-page.tsx` | `ReadingPage` in `ReadingLayout`, with the bar of the bundle (icon buttons to graph, tags, types, findings, and the counts of its findings) and its folders above the contents, the tags of a concept under its title, and a place for the comments |
 | `src/components/comments.tsx` | the stars and the comment mode below a page: `Comments` |
 | `src/components/bundle-choice.tsx` | `BundleChoice`, the form that picks a bundle for `/graph` and `/tags` |
 | `src/components/graph-options.tsx` | `GraphOptions`, the boxes of `/graph` for index files, the log and pages without links, in effect at once (client) |

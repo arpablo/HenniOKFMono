@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-next"
 description: The accounts, comments, style variants and MCP endpoint of an OKF application in Next.js - the configuration from the environment, the first admin with a setup token, the server actions, the routes of the accounts library and of MCP, and the pages of accounts as server components.
 tags: [package, nextjs, accounts, comments, mcp]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T22:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-10T11:00:00Z" }
 ---
 
 # What it is for
@@ -100,8 +100,8 @@ An application adds the packages to `transpilePackages` and:
   The OpenAPI document describes the inputs as JSON Schema from Zod and
   the answers in words.
 - **The status.** `/status` needs the permission `status` (the admin
-  only). It shows the last read, the sources, the findings, the
-  configuration and the version; of the setup token and the secret only
+  only). It shows the last read, the sources, the bundles that have findings
+  with a link to the findings of each, the configuration and the version; of the setup token and the secret only
   whether they are set or where they come from. "Read now" reads the
   sources again and always builds the index anew; `readNowAction()`
   checks the permission itself.

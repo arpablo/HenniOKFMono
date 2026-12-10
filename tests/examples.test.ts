@@ -7,7 +7,7 @@ import { readBundle } from "@okfmono/okf/bundle";
 import { conformance, FINDING_CODES, severityOf } from "@okfmono/okf/findings";
 import { parseFrontMatter } from "@okfmono/okf/front-matter";
 import { buildIndex } from "@okfmono/okf-index/build";
-import { listFindings, staleFindings } from "@okfmono/okf-index/read";
+import { bundleFindings, listFindings, staleFindings } from "@okfmono/okf-index/read";
 import { setIndex } from "../test-support/helpers";
 
 /**
@@ -275,6 +275,16 @@ describe("the faulty bundles", () => {
       ]);
       expect(at("scp-translation-outdated")).toEqual(["faulty-scp copies/hardness-de.md"]);
       expect(at("stale")).toEqual(["faulty-okf trust/stale.md"]);
+      // The page of findings of a bundle shows the codes of the bundle read
+      // alone, and those across bundles and of the time on top.
+      for (const name of FAULTY) {
+        const shown = new Set(bundleFindings(name, new Date()).map((f) => f.code));
+        expect(
+          FAULTY_CODES[name].filter((c) => !shown.has(c as keyof typeof FINDING_CODES)),
+          name,
+        ).toEqual([]);
+        expect(bundleFindings(name, new Date()).every((f) => f.bundle === name)).toBe(true);
+      }
       const raised = new Set(indexed.map((f) => f.code));
       const missing = Object.keys(FINDING_CODES).filter(
         (c) => !raised.has(c as keyof typeof FINDING_CODES) && !NOT_SHOWN.includes(c),

@@ -203,6 +203,7 @@ describe("the current protocol", () => {
       "bundle_outline",
       "find_concept",
       "list_bundles",
+      "list_findings",
       "list_tags",
       "page_links",
       "pages_with_tag",
@@ -253,6 +254,44 @@ describe("the current protocol", () => {
     expect(tags.tags.find((t: { tag: string }) => t.tag === "finance")?.count).toBe(7);
     const resource = await client.readResource({ uri: pageUri(hit.bundle, hit.route) });
     expect((resource.contents[0] as { text: string }).text).toBe(page.text);
+    await client.close();
+  });
+
+  it("lists the findings of a bundle, narrowed by severity, code and route", async () => {
+    const client = await modern();
+    const call = async (args: Record<string, unknown>) =>
+      client.callTool({ name: "list_findings", arguments: args });
+    const all = json(await call({ bundle: "okf-appendix-a" }));
+    const { counts } = all;
+    expect(all.total).toBe(counts.error + counts.warning + counts.info);
+    expect(all.total).toBeGreaterThan(0);
+    expect(typeof all.conformant).toBe("boolean");
+    const first = all.findings[0];
+    expect(Object.keys(first).sort()).toEqual([
+      "code",
+      "file",
+      "line",
+      "route",
+      "rule",
+      "severity",
+      "text",
+    ]);
+    const some = json(await call({ bundle: "okf-appendix-a", severity: first.severity }));
+    expect(some.total).toBe(counts[first.severity]);
+    const one = json(await call({ bundle: "okf-appendix-a", code: first.code }));
+    expect(one.findings.every((f: { code: string }) => f.code === first.code)).toBe(true);
+    const onPage = all.findings.find((f: { route: string | null }) => f.route !== null);
+    if (onPage) {
+      const page = json(await call({ bundle: "okf-appendix-a", route: onPage.route }));
+      expect(page.findings.every((f: { file: string }) => f.file === onPage.file)).toBe(true);
+    }
+    for (const args of [
+      { bundle: "nowhere" },
+      { bundle: "okf-appendix-a", code: "no-such-code" },
+      { bundle: "okf-appendix-a", route: "no/such/page" },
+    ]) {
+      expect((await call(args)).isError, JSON.stringify(args)).toBe(true);
+    }
     await client.close();
   });
 

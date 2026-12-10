@@ -39,6 +39,10 @@ describe("the style sheet of the components", () => {
   it("holds the rules of the components", () => {
     for (const cls of [
       ".okf-finding",
+      ".okf-findings-by-file__title",
+      ".okf-finding-counts__item",
+      ".okf-finding-filter__link",
+      ".okf-finding-summary",
       ".okf-source-state__rows",
       ".okf-breadcrumbs",
       ".okf-neighbour--next",

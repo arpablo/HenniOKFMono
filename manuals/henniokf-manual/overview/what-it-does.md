@@ -3,7 +3,7 @@ type: Concept
 title: What the viewer does
 description: The functions of the viewer at a glance, what it never does, and where its data lies.
 tags: [manual, overview]
-generated: { by: claude-code/2.1.337, at: "2026-12-09T06:15:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-10T11:00:00Z" }
 ---
 
 # In one sentence
@@ -36,7 +36,7 @@ folders, graphs, comments, ratings and an MCP server for language models.
   editor; the viewer reads them. A change in the source shows within a
   minute.
 - **It never refuses a bundle.** Whatever does not follow OKF is still
-  shown and noted as a **finding** on the page "About this viewer".
+  shown and noted as a **finding** on the page of findings of its bundle.
 - **It has no self-registration.** Only the admin creates accounts.
 
 # Where its data lies

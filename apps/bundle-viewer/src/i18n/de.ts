@@ -78,6 +78,8 @@ export const de: Texts = {
     graphShort: "Graph",
     tagsShort: "Tags",
     typesShort: "Typen",
+    findings: "Befunde des Bundles",
+    findingsShort: "Befunde",
     inFolders: "In Ordnern",
     structure: "Gliederung",
     folders: "Ordner",
@@ -245,6 +247,16 @@ export const de: Texts = {
     endAlt:
       "Ein Stapel weißer Seiten, kreuzweise mit Bändern aus Stahl verschnürt, auf Walnuss",
   },
+  bundleFindings: {
+    title: "Befunde von {bundle}",
+    back: "Zurück zu {bundle}",
+    text: "Was dieses Bundle von OKF oder vom OKF Structured Concept Profile nicht einhält und was der Viewer nicht so zeigen kann, wie es gemeint ist. Nichts davon hindert am Lesen. Der Text eines Befunds ist englisch.",
+    conformance: "Konformität",
+    conformant: "Konform mit OKF 0.3",
+    notConformant: "Nicht konform mit OKF 0.3, Befunde, die das entscheiden: {n}",
+    counts: "Befunde",
+    onPage: "Befunde auf dieser Seite: {n}",
+  },
   aboutPage: {
     title: "Über diesen Viewer",
     bundles: "Bundles",
@@ -259,6 +271,8 @@ export const de: Texts = {
     orphan: "{folder}: {slugs}",
     sources: "Quellen",
     findings: "Befunde",
+    findingsText:
+      "Die Befunde eines Bundles stehen auf seiner eigenen Seite. Diese Tabelle nennt die Bundles mit Befunden und führt dorthin.",
     bundleTable: "Die Bundles",
     bundle: "Bundle",
     version: "OKF-Version",

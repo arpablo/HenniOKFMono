@@ -1,6 +1,6 @@
 /**
  * Line icons of the trust display and of the tools of a bundle (graph, tags,
- * types). They are decoration next to a text that says the same, so each is
+ * types, findings). They are decoration next to a text that says the same, so each is
  * hidden from assistive technology. The stroke takes the colour of the text.
  */
 
@@ -169,6 +169,16 @@ export function TypeIcon(p: Props) {
       <rect x="14" y="3" width="7" height="7" rx="1" />
       <rect x="3" y="14" width="7" height="7" rx="1" />
       <rect x="14" y="14" width="7" height="7" rx="1" />
+    </Svg>
+  );
+}
+
+/** An exclamation mark in a circle: the findings of a bundle. */
+export function FindingIcon(p: Props) {
+  return (
+    <Svg {...p}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7.5v5.5M12 16.5v.01" />
     </Svg>
   );
 }

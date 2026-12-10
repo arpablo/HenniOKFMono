@@ -1,7 +1,7 @@
 import path from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FindingsByBundle } from "@okfmono/okf-react/findings";
+import { FindingSummary, FindingsByBundle } from "@okfmono/okf-react/findings";
 import { format } from "@okfmono/okf-react/i18n";
 import { SourceList } from "@okfmono/okf-react/sources";
 import { Instant } from "@okfmono/okf-react/time";
@@ -12,7 +12,8 @@ import { currentVisitor } from "@okfmono/okf-next/session";
 import { ReadNowButton } from "@okfmono/okf-react/status";
 import { NotConfiguredNotice } from "../../components/notices";
 import { getTexts } from "../../i18n/server";
-import { bundleAddress } from "../../lib/addresses";
+import { bundleAddress, findingsAddress } from "../../lib/addresses";
+import { findingRows, pathHider } from "../../lib/findings";
 import { loadLibrary } from "../../lib/load";
 import { readSourcesNow } from "../account-actions";
 
@@ -25,7 +26,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * The library: its bundles with their conformance, the library file and
- * what is wrong with it, the sources and every finding. A reader sees the
+ * what is wrong with it, the sources, and the bundles that have findings,
+ * each with a link to its page of findings. A reader sees the
  * names of directories and files, never where they lie on the server.
  * Whoever may see the status (the admin) reads the sources anew here with
  * "Read now", as on the status page.
@@ -36,17 +38,7 @@ export default async function AboutPage() {
   if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
   const { library, tree } = loaded;
   const A = t.aboutPage;
-  const base = path.dirname(library.config.file);
-  // The paths of the seed were made absolute against its directory.
-  const seedOf = library.config.seed ?? library.config.bundle;
-  const seedBase = seedOf ? path.dirname(seedOf) + path.sep : null;
-  const hidePath = (text: string) => {
-    const shorter = text
-      .replaceAll(library.config.file, path.basename(library.config.file))
-      .replaceAll(base + path.sep, "")
-      .replaceAll(library.config.data + path.sep, "");
-    return seedBase ? shorter.replaceAll(seedBase, "") : shorter;
-  };
+  const hidePath = pathHider(library.config);
   const results: SourceResult[] = library.results.map((r) => ({
     ...r,
     source:
@@ -57,8 +49,10 @@ export default async function AboutPage() {
           : r.source,
     error: r.error && hidePath(r.error),
   }));
-  const findings = library.findings.map((f) => ({ ...f, text: hidePath(f.text) }));
-  const titles = new Map(library.bundles.map((b) => [b.slug, b.title]));
+  // The findings of a bundle stand on its own page; here only those of the sources.
+  const findings = library.findings
+    .filter((f) => f.bundle === null)
+    .map((f) => ({ ...f, text: hidePath(f.text) }));
   const pages = library.bundles.reduce((n, b) => n + b.concepts + b.otherPages, 0);
   const rows: Array<[string, React.ReactNode]> = [
     [A.file, path.basename(library.config.file)],
@@ -122,9 +116,14 @@ export default async function AboutPage() {
                   <td className="py-2 pr-4">{b.okfVersion ?? "—"}</td>
                   <td className="py-2 pr-4">{b.concepts + b.otherPages}</td>
                   <td className="py-2">
-                    {b.conformanceErrors === 0
-                      ? A.yes
-                      : format(A.no, { n: b.conformanceErrors })}
+                    <Link
+                      href={findingsAddress(b.slug)}
+                      className="text-okf-accent hover:underline"
+                    >
+                      {b.conformanceErrors === 0
+                        ? A.yes
+                        : format(A.no, { n: b.conformanceErrors })}
+                    </Link>
                   </td>
                 </tr>
               ))}
@@ -165,12 +164,15 @@ export default async function AboutPage() {
       </div>
       <h2 className="mt-10 text-xl font-medium">{A.findings}</h2>
       <div className="mt-4">
-        <FindingsByBundle
-          findings={findings}
-          bundles={library.bundles.map((b) => b.slug)}
-          title={(key) => titles.get(key) ?? key}
-          t={t}
-        />
+        <p className="okf-muted">{A.findingsText}</p>
+        <div className="mt-4 overflow-x-auto">
+          <FindingSummary rows={findingRows(library)} t={t} />
+        </div>
+        {findings.length > 0 && (
+          <div className="mt-8" data-findings="sources">
+            <FindingsByBundle findings={findings} t={t} />
+          </div>
+        )}
       </div>
     </section>
   );
