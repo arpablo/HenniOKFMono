@@ -52,6 +52,7 @@
   "overrides": {
     "playwright-core": "1.63.0",
     "@better-auth/core": "1.7.26",
-    "@better-auth/utils": "0.5.1"
+    "@better-auth/utils": "0.5.1",
+    "postcss-selector-parser": "6.1.6"
   }
 }
