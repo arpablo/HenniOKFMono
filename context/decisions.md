@@ -1401,7 +1401,13 @@ On 2026-12-08, confirmed with decision 47:
   in its id. A version of the profile without quotes keeps the warning
   `scp-version-unknown`, as the profile asks for a quoted string, and
   its text says so. The class `okf-concept` is used by the rule of the
-  lists of the panel.
+  lists of the panel. A comment or rating on an id the index no longer
+  finds is adopted to the page that stands at the address it was last
+  seen at (asked for by the user on 2026-12-10). The columns `bundle` and
+  `route` of a record on an id therefore follow its page at each
+  adoption and are no longer the address it was written at. A record
+  whose page is gone keeps its id. A page that moves and gets another id
+  in the same build loses its records.
 
 
 The next determination gets the letters FT.

@@ -232,4 +232,89 @@ describe("comments on a concept with an id (Structured Concept Profile)", () => 
       { bundle_ref: "dir:src/alpha", page_ref: "id:urn:example:one#en" },
     ]);
   });
+
+  it("stay with a page whose id is lost, by the address they were last seen at", async () => {
+    const dir = tempDir("places-scp-lost");
+    const page = (block: string) =>
+      `---\ntype: Note\ntitle: One\n${block}---\n\nThe same text.\n`;
+    const alpha = (file: string | null, block = "", lang = "") => {
+      fs.rmSync(path.join(dir, "src", "alpha"), { recursive: true, force: true });
+      writeFiles(path.join(dir, "src", "alpha"), {
+        "index.md": `---\nokf_version: "0.3"\ntitle: Alpha\nx-okf-scp:\n  profile: "0.1"\n${lang}---\n\n* [Other](other.md)\n`,
+        "other.md": page(""),
+        ...(file ? { [file]: page(block) } : {}),
+      });
+    };
+    const ID = (name: string) => `x-okf-scp:\n  id: urn:example:${name}\n`;
+    alpha("one.md", ID("one"));
+    fs.mkdirSync(path.join(dir, "data"));
+    fs.writeFileSync(
+      path.join(dir, "data", "library.json"),
+      JSON.stringify({
+        sources: [
+          {
+            id: "src",
+            kind: "directory",
+            directory: path.join(dir, "src"),
+            layout: "collection",
+          },
+        ],
+      }),
+    );
+    process.env.OKF_DATA = path.join(dir, "data");
+    process.env.OKF_REFRESH_SECONDS = "5";
+    forget = await setAccounts(path.join(dir, "data", "users"));
+    configurePlaces(identityPlaces);
+    const admin = (await identify(new Headers(await signInAs("admin", "root"))))!;
+    await currentLibrary();
+    await createComment(admin, { bundle: "alpha", route: "one", text: "Kept" }, () => "One");
+    await rate(admin, { bundle: "alpha", route: "one", title: "One" }, 4);
+
+    const start = Date.now();
+    let builds = 0;
+    const rebuilt = async () => {
+      vi.spyOn(Date, "now").mockReturnValue(start + ++builds * 6000);
+      await currentLibrary();
+      const d = await accountsDb();
+      return [
+        d.prepare("SELECT page_ref, route FROM page_comment").all(),
+        d.prepare("SELECT page_ref, route FROM rating").all(),
+      ];
+    };
+    const both = (page_ref: string, route: string) => [
+      [{ page_ref, route }],
+      [{ page_ref, route }],
+    ];
+    expect(await rebuilt()).toEqual(both("id:urn:example:one", "one"));
+
+    // The bundle gets a language: the id is another identity, on the same page.
+    alpha("one.md", ID("one"), "  lang: en\n");
+    expect(await rebuilt()).toEqual(both("id:urn:example:one#en", "one"));
+
+    // The page moves with its id: the address beside the records follows.
+    alpha("moved.md", ID("one"), "  lang: en\n");
+    expect(await rebuilt()).toEqual(both("id:urn:example:one#en", "moved"));
+
+    // Its id changes where it lies now: found by that address.
+    alpha("moved.md", ID("two"), "  lang: en\n");
+    expect(await rebuilt()).toEqual(both("id:urn:example:two#en", "moved"));
+    expect((await listComments(admin)).map((c) => [c.text, c.route])).toEqual([
+      ["Kept", "moved"],
+    ]);
+    expect((await pageRating(admin, "alpha", "moved")).stars).toBe(4);
+
+    // The id leaves: the records hang on the route.
+    alpha("moved.md", "", "  lang: en\n");
+    expect(await rebuilt()).toEqual(both("route:moved", "moved"));
+
+    // And comes back: adopted to it again.
+    alpha("moved.md", ID("two"), "  lang: en\n");
+    expect(await rebuilt()).toEqual(both("id:urn:example:two#en", "moved"));
+
+    // The page is gone: the records keep their id, for the day it returns elsewhere.
+    alpha(null, "", "  lang: en\n");
+    expect(await rebuilt()).toEqual(both("id:urn:example:two#en", "moved"));
+    alpha("back.md", ID("two"), "  lang: en\n");
+    expect(await rebuilt()).toEqual(both("id:urn:example:two#en", "back"));
+  });
 });

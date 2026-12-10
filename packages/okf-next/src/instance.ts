@@ -7,7 +7,12 @@ import {
 } from "@okfmono/okf-accounts/users";
 import { adoptPlaces } from "@okfmono/okf-comments/adopt";
 import { configurePlaces } from "@okfmono/okf-comments/places";
-import { bundleIdentity, pageAddressOf, pageIdentity } from "@okfmono/okf-index/identity";
+import {
+  bundleIdentity,
+  pageAddressOf,
+  pageAt,
+  pageIdentity,
+} from "@okfmono/okf-index/identity";
 import { configureStyles } from "@okfmono/okf-styles/store";
 
 /**
@@ -38,6 +43,7 @@ export const identityPlaces = {
   identify: pageIdentity,
   identifyBundle: bundleIdentity,
   locate: pageAddressOf,
+  exists: pageAt,
 };
 
 export const ENV = {
