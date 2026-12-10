@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-react"
 description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, the reading view with its folding contents, "Linked from", search results, the tag cloud, the graph, the image viewer, accounts with the user management, comments, and star ratings with the favorites), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
 tags: [package, react, rendering, i18n, trust, tailwind, graph, tags]
-generated: { by: claude-code/2.1.337, at: "2026-12-09T19:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-10T11:00:00Z" }
 ---
 
 # What it is for
@@ -34,7 +34,7 @@ which needs Tailwind CSS 4.
 | `head-line` | type, path, resource, tags and the last change of a page; the tags are links when the application gives `tagHref`, the type when it gives `typeHref` | `HeadLine`, `HeadLinePage` |
 | `path-field` | a path field as a link to a page or a file, or as text | `PathFieldView`, `Lookup` |
 | `front-matter` | the disclosure with the raw front matter | `AllFrontMatter` |
-| `findings` | findings by severity, errors first and info folded, and grouped by bundle; the text of a finding stays English | `FindingItem`, `FindingGroups`, `FindingsByBundle` |
+| `findings` | findings by severity, errors first and info folded, and grouped by bundle. For one bundle its findings by file, each section with the id of `findingSectionId()` and a link to the page of the file, a filter by severity and code as links, the counts per severity in a line, and the table that leads from a list of bundles to the findings of each. The text of a finding stays English | `FindingItem`, `FindingGroups`, `FindingsByBundle`, `FindingsByFile`, `FindingFilter`, `FindingFilterValue`, `filterFindings()`, `FindingCounts`, `FindingSummary`, `FindingSummaryRow`, `findingSectionId()`, `WHOLE_BUNDLE` |
 | `sources` | the sources of an application with kind, place, layout, ref, path, the token variable (name and whether it is set, never the value), the fetched state, the bundles and the last error, from `loadSources()` of `@okfmono/okf-sources` | `SourceList` |
 | `navigation` | the breadcrumb, previous and next page with the number of the page, and the table of contents, from `pageNavigation()` and `tableOfContents()` of `@okfmono/okf-index/view` | `Breadcrumbs`, `PageNeighbours`, `TableOfContents` |
 | `reading-layout` | (client) the reading view: on wide screens the contents in a fixed column on the left that folds to a strip ("Contents · show"), the state kept in the browser under a key of the application; on narrow ones a reading bar below the header with the bundle, "Page n of m" (from 640px on) and "Contents" (`tocButton`), which opens the contents as a drawer; sections and groups fold, open only where the current page is. With `panel` it adds the panel of the page: its button in the reading bar, and the panel as the last column, which widens the view while it is pinned | `ReadingLayout`, `ReadingLayoutLabels` |

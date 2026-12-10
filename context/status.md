@@ -515,6 +515,22 @@ bundles of an agent today, so this shows nowhere.
   a fork with a branch called `main` would have published its code as
   `latest`. The package in the GitHub Container Registry stays private.
 
+## 2026-12-10: findings per bundle
+
+- **`apps/bundle-viewer`:** the page `/bundles/<slug>/findings` shows the
+  findings of one bundle by file, with conformance, counts and a filter by
+  severity and code, `stale` of now included, without paths of the server.
+  The bar of a bundle has a fourth button "Findings" and the counts, a
+  page with findings names their number and leads to its section.
+  `/about` and `/status` name the bundles with findings in a table and
+  list only the findings of the sources. Decision 69, determination FU.
+- **`@okfmono/okf-react`:** `FindingsByFile`, `FindingFilter`,
+  `FindingCounts`, `FindingSummary`, the icon `FindingIcon`.
+- **`@okfmono/okf-index`:** `bundleFindings()`.
+- **`@okfmono/okf-mcp`:** the tool `list_findings`.
+- **Tests:** the browser tests read `examples/faulty-okf` in the folder
+  Lamps of their library.
+
 ## Open
 
 - The bundle viewer is tested with small bundles
@@ -529,6 +545,9 @@ bundles of an agent today, so this shows nowhere.
   language (decision 42) is to separate identity from position.
 - Finding a place again by its excerpt is tested in Vitest, not in the
   browser.
+- The page of findings is tested in the browser with `faulty-okf` only;
+  the four other faulty bundles in Vitest. The pictures `about.png` and
+  `status.png` of the manual show the earlier list of findings.
 - A dark variant of the tokens.
 - Publishing the packages to a registry.
 - Search: stemming.

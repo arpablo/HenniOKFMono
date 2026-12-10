@@ -290,6 +290,9 @@ export const okfEn = {
     none: "No findings.",
     line: "line {n}",
     wholeBundle: "the whole bundle",
+    filter: "Filter the findings",
+    all: "All",
+    bundle: "Bundle",
   },
   sources: {
     title: "Sources",

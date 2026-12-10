@@ -3,7 +3,7 @@ type: Reference
 title: The tools
 description: Every tool of the MCP server, the resource of a page and the skill okf-reading.
 tags: [manual, llms, mcp, tools]
-generated: { by: claude-code/2.1.337, at: "2026-12-10T08:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-10T11:00:00Z" }
 ---
 
 # Reading
@@ -16,11 +16,12 @@ generated: { by: claude-code/2.1.337, at: "2026-12-10T08:00:00Z" }
 | `read_page` | the whole file of a page with its facts: kind, type, status, trust tier, due for review, replacement, tags, links in and out, and for a concept with an id its `concept` (see below) |
 | `page_links` | the pages a page links to and those that link to it |
 | `list_tags` | the tags with their counts, of every bundle or one |
+| `list_findings` | what a bundle does not follow of OKF or of the profile: per finding the code, severity, rule, file, route, line and text, narrowed by `severity`, `code` or `route` |
 | `pages_with_tag` | the pages that carry a tag |
 | `find_concept` | every page that carries a concept id, in every bundle, the highest revision first |
 | `bundle_maps` | the maps of a bundle with their entries in order and nested |
 
-These nine tools only read. A page is addressed by the slug of its bundle and
+These ten tools only read. A page is addressed by the slug of its bundle and
 its **route**, as `search` and `bundle_outline` give it; the start page
 of a bundle has the empty route.
 

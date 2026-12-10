@@ -3,7 +3,7 @@ type: Guide
 title: Tags, types and the graph
 description: The tag cloud, the type cloud, the graph of a bundle, the local graph of a page and the page about the viewer.
 tags: [manual, guests, tags, types, graph]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T07:40:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-10T11:00:00Z" }
 ---
 
 # Tags
@@ -44,7 +44,19 @@ whole bundle.
 
 The link "About this viewer" at the foot of every page leads to the page about the viewer: the
 bundles with their conformance to OKF, the sources, the folders, and
-every **finding**, a note on what in a bundle is not as OKF wants it. A
-finding never hides a page.
+the bundles that have findings. A **finding** is a note on what in a
+bundle is not as OKF wants it. A finding never hides a page.
+
+# The findings of a bundle
+
+Each bundle has a page with its own findings. The button **Findings** in
+the bar of the bundle leads there, and the line below the buttons counts
+the errors, warnings and infos. A page that has findings names their
+number under its title and leads to its own section.
+
+The page says whether the bundle conforms with OKF 0.3 and lists the
+findings by file. The name of a file leads to its page. The chips above
+the list keep one severity or one code, and the active chip leads back to
+all findings.
 
 ![About this viewer](../images/about.png)

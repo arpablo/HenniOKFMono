@@ -27,6 +27,14 @@ the slug of its bundle and its route.
 4. \`list_tags\` and \`pages_with_tag\` find pages by the tags of their front
    matter.
 
+## Check
+
+\`list_findings\` names what a bundle does not follow of OKF or of the OKF
+Structured Concept Profile: per finding the code, the severity, the rule,
+the file with its route, the line and a text. \`conformant\` says whether
+the bundle conforms with OKF. A finding is fixed at the source of the
+bundle, never on this server.
+
 ## Read
 
 \`read_page\` returns the whole file, front matter and body, and the facts

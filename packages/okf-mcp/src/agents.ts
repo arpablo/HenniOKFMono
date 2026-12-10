@@ -118,6 +118,7 @@ tools write, and only comments.
 | \`read_page\` | read a page: the whole file with its facts (kind, type, status, trust tier, due for review, replacement, tags, links) |
 | \`page_links\` | the pages a page links to and those that link to it |
 | \`list_tags\`, \`pages_with_tag\` | find pages by the tags of their front matter |
+| \`list_findings\` | what a bundle does not follow of OKF or of the profile, per finding the code, severity, rule, file, route, line and text; narrow it with \`severity\`, \`code\` or \`route\` |
 | \`find_concept\`, \`bundle_maps\` | in a bundle with the OKF Structured Concept Profile: every page of a concept id, and the maps of a bundle in their order |
 | \`list_comments\`, \`get_comment\` | the comments people wrote on the pages, open by default, with place, author, text and replies |
 | \`reply_to_comment\` | answer a comment, as the account of the key |

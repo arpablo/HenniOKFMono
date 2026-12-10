@@ -578,3 +578,11 @@ export function staleFindings(now: Date, slug?: string): Finding[] {
   }
   return found;
 }
+
+/**
+ * Every finding of one bundle as an application shows it: those of the
+ * last sync, the findings across bundles among them, and the `stale` of now.
+ */
+export function bundleFindings(slug: string, now: Date): Finding[] {
+  return [...listFindings(slug), ...staleFindings(now, slug)];
+}

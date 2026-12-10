@@ -325,6 +325,15 @@ On 2026-12-06:
     plugins; both have their own id and revision, so a reader can say
     that a newer one exists. Delivering a plugin over MCP and further
     roles such as `agent` or `command` come later. Determination FT.
+69. **Findings per bundle, no type or role "finding"** (2026-12-10): the
+    findings of a bundle stand on a page of their own under the bundle,
+    for everyone who reads the bundle and without paths of the server,
+    with the pages due for review now. A page names the number of its
+    own findings. `/status` and `/about` only refer to these pages.
+    Agents get a tool for the findings over MCP. Neither OKF nor the
+    profile gets a type or a role `finding`: a finding is derived at each
+    reading, depends on the time and on the other bundles of the library,
+    and is never written into a bundle. Determination FU.
 
 ## Determined by Claude, confirmed
 
@@ -1425,5 +1434,24 @@ On 2026-12-08, confirmed with decision 47:
   codes. `@okfmono/okf` knows the two roles (`SCP_ROLES`), so they raise
   no `scp-role-unknown`; nothing else reads them yet.
 
+- **FU. The page of findings** (decision 69): the address is
+  `/bundles/<slug>/findings`, with the filter in the query (`severity`,
+  `code`). An unknown value chooses nothing. The findings stand by file,
+  those of the whole bundle first, and the section of a file has the path
+  of the file as its id (`whole-bundle` for the bundle). The bar of a
+  bundle gets a fourth button "Findings" and below the buttons the counts
+  per severity as a link. A page with findings shows "Findings on this
+  page" with their number under its notices. `/about` and `/status` show a
+  table of the bundles that have findings and keep the list of the
+  findings of the sources, which belong to no bundle. The conformance in
+  the table of bundles of `/about` links to the findings too. The count of
+  findings on `/status` includes `stale`. The tool of MCP is named
+  `list_findings`, takes `bundle` and optionally `severity`, `code` and
+  `route`, and answers at most 500 findings with `total`, the counts and
+  `conformant`. The application takes the paths of its server out of the
+  texts through the option `findingText`. The browser tests read
+  `examples/faulty-okf` in their library. The four other faulty bundles
+  are tested in Vitest. The pictures of the manual that show the earlier
+  list are not taken anew.
 
-The next determination gets the letters FU.
+The next determination gets the letters FV.

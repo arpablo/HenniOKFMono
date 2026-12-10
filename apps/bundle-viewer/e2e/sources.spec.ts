@@ -32,7 +32,7 @@ test.describe("as an admin", () => {
     await page.getByRole("link", { name: /^Sources/ }).click();
     await expect(page).toHaveURL(new RegExp(`${SOURCES}$`));
     await expect(page.locator("h1")).toHaveText("Sources");
-    await expect(page.locator("[data-source]")).toHaveCount(2);
+    await expect(page.locator("[data-source]")).toHaveCount(3);
     await expect(page.locator('[data-source="handbooks"]')).toContainText(
       "Set on the server; it cannot be changed here.",
     );
@@ -62,7 +62,7 @@ test.describe("as an admin", () => {
     page.once("dialog", (dialog) => dialog.accept());
     await card.getByRole("button", { name: "Delete docs" }).click();
     await expect(page.locator('[data-source="docs"]')).toHaveCount(0);
-    await expect(page.locator("[data-source]")).toHaveCount(2);
+    await expect(page.locator("[data-source]")).toHaveCount(3);
   });
 
   test("reads the sources anew at /sync from the own address", async ({ page }) => {

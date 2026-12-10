@@ -1,7 +1,8 @@
 /**
  * The addresses of this application. A bundle lives under
  * `/bundles/<slug>`: its root page there, every other page under
- * `/bundles/<slug>/read/<route>`, its graph under `/graph?bundle=<slug>`;
+ * `/bundles/<slug>/read/<route>`, its findings under
+ * `/bundles/<slug>/findings`, its graph under `/graph?bundle=<slug>`;
  * its files under `/media/<slug>/<path>`. A folder is `/folders/<id>`.
  */
 
@@ -14,6 +15,22 @@ export function bundleAddress(slug: string): string {
 export function pageAddress(slug: string, route: string, fragment?: string | null): string {
   const base = route ? `${bundleAddress(slug)}/read/${encodePath(route)}` : bundleAddress(slug);
   return fragment ? `${base}#${encodeURIComponent(fragment)}` : base;
+}
+
+/**
+ * The findings of a bundle, with a filter by severity and code, and the
+ * section of one file as the fragment (`null` is the whole bundle).
+ */
+export function findingsAddress(
+  slug: string,
+  filter: { severity?: string | null; code?: string | null } = {},
+  section?: string,
+): string {
+  const query = new URLSearchParams();
+  if (filter.severity) query.set("severity", filter.severity);
+  if (filter.code) query.set("code", filter.code);
+  const q = query.size > 0 ? `?${query}` : "";
+  return `${bundleAddress(slug)}/findings${q}${section ? `#${encodeURIComponent(section)}` : ""}`;
 }
 
 /**

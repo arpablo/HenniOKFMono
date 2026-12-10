@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
 import {
   type Finding,
+  type FindingCode,
   SEVERITIES,
   type Severity,
   compareFindings,
+  countBySeverity,
 } from "@okfmono/okf/findings";
 import { format } from "./i18n";
 import type { OkfLabels } from "./labels-en";
@@ -11,21 +13,38 @@ import type { OkfLabels } from "./labels-en";
 /**
  * Findings as lists: one finding with its label, code, severity, file, line
  * and text; the findings of a group by severity, errors first, the info
- * findings folded; and all findings grouped by bundle or by the source they
- * concern. The text of a finding is English and stays so.
+ * findings folded; all findings grouped by bundle or by the source they
+ * concern; and the views of one bundle: its findings by file with a filter,
+ * the counts per severity in a line, and the table that leads from a list of
+ * bundles to the findings of each. The text of a finding is English and
+ * stays so.
  */
 
-export function FindingItem({ finding: f, t }: { finding: Finding; t: OkfLabels }) {
+export function FindingItem({
+  finding: f,
+  showFile = true,
+  t,
+}: {
+  finding: Finding;
+  /** Whether the place names the file; a list under the file names the line alone. */
+  showFile?: boolean;
+  t: OkfLabels;
+}) {
+  const line = f.line ? format(t.findings.line, { n: f.line }) : "";
   return (
     <li className="okf-finding" data-code={f.code} data-severity={f.severity}>
       <span className="okf-finding__label">{t.findings.codes[f.code]}</span>{" "}
       <code className="okf-finding__code">
         {f.code} · {t.findings.severity[f.severity]}
       </code>
-      <span className="okf-finding__place">
-        {f.file ?? t.findings.wholeBundle}
-        {f.line ? `, ${format(t.findings.line, { n: f.line })}` : ""}
-      </span>
+      {showFile ? (
+        <span className="okf-finding__place">
+          {f.file ?? t.findings.wholeBundle}
+          {line && `, ${line}`}
+        </span>
+      ) : (
+        line && <span className="okf-finding__place">{line}</span>
+      )}
       <span lang="en" className="okf-finding__text">
         {f.text}
       </span>
@@ -116,5 +135,214 @@ export function FindingsByBundle({
         </section>
       ))}
     </div>
+  );
+}
+
+/**
+ * The counts per severity in a line, errors first: "Errors 2 · Warnings 3".
+ * A severity without findings is left out; without any the line says so.
+ */
+export function FindingCounts({
+  counts,
+  t,
+}: {
+  counts: Record<Severity, number>;
+  t: OkfLabels;
+}) {
+  const some = SEVERITIES.filter((s) => counts[s] > 0);
+  if (some.length === 0) return <span className="okf-finding-counts">{t.findings.none}</span>;
+  return (
+    <span className="okf-finding-counts">
+      {some.map((s) => (
+        <span key={s} className="okf-finding-counts__item" data-severity={s}>
+          {t.findings.severities[s]} {counts[s]}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** What a filter of findings chooses: a severity, a code, both or neither. */
+export type FindingFilterValue = { severity: Severity | null; code: FindingCode | null };
+
+/** The findings a filter leaves. */
+export function filterFindings(findings: Finding[], value: FindingFilterValue): Finding[] {
+  return findings.filter(
+    (f) =>
+      (value.severity === null || f.severity === value.severity) &&
+      (value.code === null || f.code === value.code),
+  );
+}
+
+/**
+ * The filter of a list of findings as links: every severity and every code
+ * that occurs, each with its count. `href` gives the address of a choice; the
+ * choice that is active leads back to all findings.
+ */
+export function FindingFilter({
+  findings,
+  value,
+  href,
+  t,
+}: {
+  /** All findings, unfiltered: the counts come from them. */
+  findings: Finding[];
+  value: FindingFilterValue;
+  href: (value: FindingFilterValue) => string;
+  t: OkfLabels;
+}) {
+  if (findings.length === 0) return null;
+  const counts = countBySeverity(findings);
+  const codes = new Map<FindingCode, number>();
+  for (const f of findings) {
+    if (value.severity !== null && f.severity !== value.severity) continue;
+    codes.set(f.code, (codes.get(f.code) ?? 0) + 1);
+  }
+  const chip = (key: string, label: string, n: number, active: boolean, to: string) => (
+    <li key={key}>
+      <a href={to} className="okf-finding-filter__link" aria-current={active || undefined}>
+        {label} <span className="okf-finding-filter__count">{n}</span>
+      </a>
+    </li>
+  );
+  const none = value.severity === null && value.code === null;
+  return (
+    <nav className="okf-finding-filter" aria-label={t.findings.filter}>
+      <ul className="okf-finding-filter__row" data-filter="severity">
+        {chip(
+          "all",
+          t.findings.all,
+          findings.length,
+          none,
+          href({ severity: null, code: null }),
+        )}
+        {SEVERITIES.filter((s) => counts[s] > 0).map((s) =>
+          chip(
+            s,
+            t.findings.severities[s],
+            counts[s],
+            value.severity === s,
+            href({ severity: value.severity === s ? null : s, code: null }),
+          ),
+        )}
+      </ul>
+      <ul className="okf-finding-filter__row" data-filter="code">
+        {[...codes.keys()]
+          .sort()
+          .map((c) =>
+            chip(
+              c,
+              c,
+              codes.get(c) ?? 0,
+              value.code === c,
+              href({ severity: value.severity, code: value.code === c ? null : c }),
+            ),
+          )}
+      </ul>
+    </nav>
+  );
+}
+
+/** The id of the section of a file in `FindingsByFile`; the whole bundle has `WHOLE_BUNDLE`. */
+export const WHOLE_BUNDLE = "whole-bundle";
+export function findingSectionId(file: string | null): string {
+  return file ?? WHOLE_BUNDLE;
+}
+
+/**
+ * The findings of one bundle by file: first those about the whole bundle,
+ * then one section per file in the order of the names, inside errors first.
+ * A section has the id of `findingSectionId()`, so that a page can lead to
+ * its own findings. `fileHref` gives the address of the page of a file.
+ */
+export function FindingsByFile({
+  findings,
+  fileHref = () => null,
+  t,
+}: {
+  findings: Finding[];
+  fileHref?: (file: string) => string | null;
+  t: OkfLabels;
+}) {
+  if (findings.length === 0) return <p className="okf-findings__none">{t.findings.none}</p>;
+  const files = [...new Set(findings.map((f) => f.file))].sort((a, b) =>
+    a === null ? -1 : b === null ? 1 : a < b ? -1 : a > b ? 1 : 0,
+  );
+  return (
+    <div className="okf-findings-by-file">
+      {files.map((file) => {
+        const list = findings.filter((f) => f.file === file).sort(compareFindings);
+        const to = file === null ? null : fileHref(file);
+        return (
+          <section
+            key={file ?? ""}
+            id={findingSectionId(file)}
+            className="okf-findings-by-file__group"
+            data-file={file ?? ""}
+          >
+            <h3 className="okf-findings-by-file__title">
+              {file === null ? t.findings.wholeBundle : to ? <a href={to}>{file}</a> : file}{" "}
+              <span className="okf-findings-by-file__count">({list.length})</span>
+            </h3>
+            <ul className="okf-findings__list">
+              {list.map((f, i) => (
+                <FindingItem key={i} finding={f} showFile={false} t={t} />
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
+/** A bundle in the table of `FindingSummary`. */
+export type FindingSummaryRow = {
+  key: string;
+  title: ReactNode;
+  /** The address of the findings of the bundle. */
+  href: string;
+  counts: Record<Severity, number>;
+};
+
+/**
+ * The bundles that have findings as a table: the title, which leads to the
+ * findings of the bundle, and the count per severity. It stands where an
+ * application names the findings without listing them.
+ */
+export function FindingSummary({ rows, t }: { rows: FindingSummaryRow[]; t: OkfLabels }) {
+  const some = rows.filter((r) => SEVERITIES.some((s) => r.counts[s] > 0));
+  if (some.length === 0) return <p className="okf-findings__none">{t.findings.none}</p>;
+  return (
+    <table className="okf-finding-summary">
+      <thead>
+        <tr>
+          <th scope="col">{t.findings.bundle}</th>
+          {SEVERITIES.map((s) => (
+            <th key={s} scope="col" className="okf-finding-summary__number">
+              {t.findings.severities[s]}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {some.map((r) => (
+          <tr key={r.key} data-bundle={r.key}>
+            <th scope="row">
+              <a href={r.href}>{r.title}</a>
+            </th>
+            {SEVERITIES.map((s) => (
+              <td
+                key={s}
+                className="okf-finding-summary__number"
+                data-severity={r.counts[s] > 0 ? s : undefined}
+              >
+                {r.counts[s]}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }

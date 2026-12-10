@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.339, at: "2026-12-10T09:30:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-10T11:00:00Z" }
 ---
 
 # Running tests
@@ -39,7 +39,7 @@ resolves from the bundle root") refers to
 | `packages/okf-sources/test/source.test.ts` | checking a source, the list of sources, token variables |
 | `packages/okf-sources/test/load.test.ts` | a directory, a zip file and a Git repository, each with one bundle or several; fetching only on change, failures, limits, the token as a header |
 | `packages/okf-react/test/reading.test.tsx` | the renderer, the contract card, badges, banners and panels, the table of contents |
-| `packages/okf-react/test/components.test.tsx` | findings, the list of sources, breadcrumb, neighbours and table of contents, "Linked from", count, bundle filter, facets, hits and paging of a search page |
+| `packages/okf-react/test/components.test.tsx` | findings, the findings of one bundle by file with filter, counts and the table of bundles, the list of sources, breadcrumb, neighbours and table of contents, "Linked from", count, bundle filter, facets, hits and paging of a search page |
 | `packages/okf-react/test/graph.test.tsx` | the sizes of the drawing, legend and list from the graph of a bundle, the notices, the closed panel of the local graph, the empty image viewer |
 | `packages/okf-react/test/tags.test.tsx` | the tag cloud with links, steps and counts in both languages, no tag, the pages of a tag |
 | `packages/okf-react/test/accounts.test.tsx` | signing in, the first admin, the menu by role, the user management with API keys only for an agent |

@@ -3,7 +3,7 @@ import { pageRequires } from "@okfmono/okf-next/session";
 import { STATUS_PATH } from "@okfmono/okf-next/paths";
 import { buildRows, instanceRows } from "@okfmono/okf-next/status";
 import { fill } from "@okfmono/okf-react/fill";
-import { FindingsByBundle } from "@okfmono/okf-react/findings";
+import { FindingSummary, FindingsByBundle } from "@okfmono/okf-react/findings";
 import { format } from "@okfmono/okf-react/i18n";
 import { SourceList } from "@okfmono/okf-react/sources";
 import { ReadNowButton, type StatusRow, StatusRows } from "@okfmono/okf-react/status";
@@ -13,6 +13,7 @@ import { NotConfiguredNotice } from "../../components/notices";
 import { getTexts } from "../../i18n/server";
 import { SOURCES_PATH } from "../../lib/addresses";
 import { dataDirectory } from "../../lib/config";
+import { findingRows } from "../../lib/findings";
 import { FALLBACK_URL, ensureInstance } from "../../lib/instance";
 import { loadLibrary } from "../../lib/load";
 import { readSourcesNow } from "../account-actions";
@@ -25,7 +26,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * The state of the instance for the admin: the last reading with "Read
- * now", the sources, the findings, the configuration and the build. Unlike
+ * now", the sources, the bundles that have findings with a link to the
+ * findings of each, the findings of the sources, the configuration and the build. Unlike
  * the page about the library it shows the paths on the server.
  */
 export default async function StatusPage() {
@@ -37,6 +39,9 @@ export default async function StatusPage() {
   const { library } = loaded;
   const S = t.status;
   const run = library.run;
+  // The findings of a bundle stand on its own page; here only those of the sources.
+  const rows = findingRows(library);
+  const ofSources = library.findings.filter((f) => f.bundle === null);
   const reading: StatusRow[] = [
     { name: S.lastRead, value: run ? <Instant iso={run.at} locale={locale} /> : S.never },
   ];
@@ -63,7 +68,9 @@ export default async function StatusPage() {
       value: format(S.contentsValue, {
         bundles: library.bundles.length,
         pages: library.bundles.reduce((n, b) => n + b.concepts + b.otherPages, 0),
-        findings: library.findings.length,
+        findings:
+          ofSources.length +
+          rows.reduce((n, r) => n + r.counts.error + r.counts.warning + r.counts.info, 0),
       }),
     },
     {
@@ -79,7 +86,6 @@ export default async function StatusPage() {
       : { name: S.seed, value: library.config.seed ?? S.notSet, hint: "OKF_LIBRARY" },
     ...(await instanceRows({ dataDirectory: dataDirectory(), fallbackUrl: FALLBACK_URL, t })),
   ];
-  const titles = new Map(library.bundles.map((b) => [b.slug, b.title]));
   return (
     <section className="mx-auto max-w-3xl px-4 py-10">
       <h1 className="okf-title">{S.title}</h1>
@@ -110,12 +116,15 @@ export default async function StatusPage() {
       </div>
       <h2 className="mt-10 text-xl font-medium">{S.findings}</h2>
       <div className="mt-4">
-        <FindingsByBundle
-          findings={library.findings}
-          bundles={library.bundles.map((b) => b.slug)}
-          title={(key) => titles.get(key) ?? key}
-          t={t}
-        />
+        <p className="okf-muted">{t.aboutPage.findingsText}</p>
+        <div className="mt-4 overflow-x-auto">
+          <FindingSummary rows={rows} t={t} />
+        </div>
+        {ofSources.length > 0 && (
+          <div className="mt-8" data-findings="sources">
+            <FindingsByBundle findings={ofSources} t={t} />
+          </div>
+        )}
       </div>
       <h2 className="mt-10 text-xl font-medium">{S.configuration}</h2>
       <StatusRows rows={configuration} />

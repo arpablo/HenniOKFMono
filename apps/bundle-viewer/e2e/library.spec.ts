@@ -488,13 +488,78 @@ test.describe("about the library", () => {
     // A guest cannot read the sources anew.
     await expect(page.getByRole("button", { name: "Read now" })).toHaveCount(0);
     const table = page.getByRole("table", { name: "The bundles" });
-    await expect(table.getByRole("row")).toHaveCount(4);
+    await expect(table.getByRole("row")).toHaveCount(5);
     await expect(page.getByText('The folder "Bad Id" is invalid')).toBeVisible();
     await expect(page.getByText("Garden: no-such-bundle")).toBeVisible();
-    await expect(page.locator(".okf-source-state")).toHaveCount(2);
+    await expect(page.locator(".okf-source-state")).toHaveCount(3);
     await expect(page.locator("body")).not.toContainText("/e2e/library");
     await expect(page.locator("body")).not.toContainText("/packages/okf");
     await accessible(page);
+  });
+});
+
+test.describe("the findings of a bundle", () => {
+  const F = "/bundles/faulty-okf/findings";
+
+  test("stand on a page of the bundle, by file, with a filter", async ({ page }) => {
+    await page.goto("/bundles/faulty-okf");
+    // The bar of the bundle counts them, and the page names its own.
+    await expect(page.locator("[data-bundle-findings]")).toContainText("Errors 4");
+    await expect(page.getByRole("link", { name: "Findings of the bundle" })).toHaveAttribute(
+      "href",
+      F,
+    );
+    await page.getByRole("link", { name: /^Findings on this page: \d+$/ }).click();
+    await expect(page).toHaveURL(new RegExp(`${F}#index\\.md$`));
+    await expect(page.locator("h1")).toHaveText("Findings of Faulty OKF bundle");
+    await expect(page.locator("[data-conformant]")).toHaveText(
+      "Not conformant with OKF 0.3, findings that decide it: 4",
+    );
+    await expect(page.locator('[id="index.md"]')).toBeVisible();
+    await expect(page.locator("body")).not.toContainText("/examples/");
+    await accessible(page);
+    // The page due for review now is among them, though the index does not hold it.
+    await expect(page.locator('.okf-finding[data-code="stale"]')).toHaveCount(1);
+    const filter = page.getByRole("navigation", { name: "Filter the findings" });
+    await filter.getByRole("link", { name: "Errors 4" }).click();
+    await expect(page).toHaveURL(new RegExp(`${F}\\?severity=error$`));
+    await expect(page.locator(".okf-finding")).toHaveCount(4);
+    await expect(page.locator('.okf-finding:not([data-severity="error"])')).toHaveCount(0);
+    await filter.getByRole("link", { name: "front-matter 1", exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${F}\\?severity=error&code=front-matter$`));
+    await expect(page.locator(".okf-finding")).toHaveCount(1);
+    // The active choice leads back.
+    await filter.getByRole("link", { name: /^All/ }).click();
+    await expect(page).toHaveURL(new RegExp(`${F}$`));
+    // A file that is a page leads to it.
+    await page.locator('[data-file="trust/stale.md"] h3 a').click();
+    await expect(page).toHaveURL(/\/bundles\/faulty-okf\/read\/trust\/stale$/);
+  });
+
+  test("says so for a bundle without any, and knows only bundles and filters that exist", async ({
+    page,
+  }) => {
+    await page.goto("/bundles/lamp-manual/findings?severity=nothing&code=nothing");
+    await expect(page.locator("[data-conformant]")).toHaveText("Conformant with OKF 0.3");
+    await expect(page.locator(".okf-findings-by-file")).toHaveCount(0);
+    await expect(page.locator("#content")).toContainText("No findings.");
+    await accessible(page);
+    await page.goto("/bundles/lamp-manual");
+    await expect(page.getByRole("link", { name: /^Findings on this page/ })).toHaveCount(0);
+    expect((await page.goto("/bundles/nowhere/findings"))?.status()).toBe(404);
+  });
+
+  test("are only named on the page about the library, which leads to them", async ({
+    page,
+  }) => {
+    await page.goto("/about");
+    const table = page.locator(".okf-finding-summary");
+    await expect(table.locator("tbody tr")).toHaveCount(1);
+    await expect(table.getByRole("link", { name: "Faulty OKF bundle" })).toHaveAttribute(
+      "href",
+      F,
+    );
+    await expect(page.locator(".okf-finding")).toHaveCount(0);
   });
 });
 

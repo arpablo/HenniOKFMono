@@ -1,4 +1,6 @@
 import { mcpRoute } from "@okfmono/okf-next/mcp-route";
+import { readConfig } from "../../lib/config";
+import { pathHider } from "../../lib/findings";
 import { currentLibrary } from "../../lib/library";
 import { ensureInstance } from "../../lib/instance";
 
@@ -12,6 +14,14 @@ export const dynamic = "force-dynamic";
 export const { GET, POST, DELETE } = mcpRoute({
   name: "okf-bundle-viewer",
   version: "0.1.0",
+  // As on the pages: no finding names a path of the server.
+  findingText: (text) => {
+    try {
+      return pathHider(readConfig())(text);
+    } catch {
+      return text;
+    }
+  },
   prepare: async () => {
     await ensureInstance();
     await currentLibrary();

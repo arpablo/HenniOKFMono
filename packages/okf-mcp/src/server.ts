@@ -6,12 +6,21 @@ import {
 } from "@modelcontextprotocol/server/ext/skills";
 import * as z from "zod/v4";
 import {
+  FINDING_CODES,
+  SEVERITIES,
+  conformance,
+  countBySeverity,
+  isFindingCode,
+} from "@okfmono/okf/findings";
+import {
+  bundleFindings,
   edgesFrom,
   edgesTo,
   getBundle,
   getPage,
   listBundles,
   outline,
+  pageByFile,
   pageByRoute,
   readPageSource,
 } from "@okfmono/okf-index/read";
@@ -48,12 +57,19 @@ export type OkfMcpOptions = {
   bundles?: () => ReadonlySet<string> | null;
   /** The clock for staleness; `new Date()` by default. */
   now?: () => Date;
+  /**
+   * Changes the text of a finding before `list_findings` answers it: an
+   * application takes the paths of its server out. The text as it is when absent.
+   */
+  findingText?: (text: string) => string;
   /** The comments of the application, for the account of a request; no comment tools when absent. */
   comments?: McpComments;
 };
 
 /** The most hits `search` and `pages_with_tag` return. */
 export const MCP_LIMIT = 50;
+/** The most findings `list_findings` returns; `total` says how many there are. */
+export const FINDINGS_LIMIT = 500;
 /** The scheme of the resource of a page: `okf://page/<bundle>/<route, encoded>`. */
 export const PAGE_URI_PREFIX = "okf://page/";
 
@@ -460,6 +476,55 @@ export async function createOkfMcpServer(
             deprecated: p.markers.deprecated,
           };
         }),
+      });
+    },
+  );
+
+  server.registerTool(
+    "list_findings",
+    {
+      title: "Findings of a bundle",
+      description:
+        "What a bundle does not follow of OKF or of the OKF Structured Concept Profile, and what the server cannot show as it is meant: per finding the code, severity, rule, file, route of the page, line and text. With the counts per severity and whether the bundle conforms with OKF. Narrow it with severity, code or route.",
+      inputSchema: z.object({
+        bundle: z.string().describe("The slug of the bundle."),
+        severity: z.enum(SEVERITIES).optional().describe("Only findings of this severity."),
+        code: z.string().optional().describe("Only findings with this code."),
+        route: z.string().optional().describe("Only the findings on the page of this route."),
+      }),
+      annotations: readOnly,
+    },
+    async ({ bundle, severity, code, route }) => {
+      if (!bundleOf(bundle)) return failure(`There is no bundle "${bundle}".`);
+      if (code !== undefined && !isFindingCode(code)) {
+        return failure(`There is no finding code "${code}".`);
+      }
+      const page = route === undefined ? null : pageByRoute(bundle, route);
+      if (route !== undefined && !page) {
+        return failure(`There is no page "${route}" in "${bundle}".`);
+      }
+      const all = bundleFindings(bundle, now());
+      const chosen = all.filter(
+        (f) =>
+          (severity === undefined || f.severity === severity) &&
+          (code === undefined || f.code === code) &&
+          (page === null || f.file === page.file),
+      );
+      const text = options.findingText ?? ((t: string) => t);
+      return result({
+        bundle,
+        conformant: conformance(all).conformant,
+        counts: countBySeverity(all),
+        total: chosen.length,
+        findings: chosen.slice(0, FINDINGS_LIMIT).map((f) => ({
+          code: f.code,
+          severity: f.severity,
+          rule: FINDING_CODES[f.code].rule,
+          file: f.file,
+          route: f.file === null ? null : (pageByFile(bundle, f.file)?.route ?? null),
+          line: f.line,
+          text: text(f.text),
+        })),
       });
     },
   );

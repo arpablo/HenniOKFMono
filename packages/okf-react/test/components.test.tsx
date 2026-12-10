@@ -7,7 +7,15 @@ import { edgesTo, getBundle, outlineTree, pageByRoute } from "@okfmono/okf-index
 import { search } from "@okfmono/okf-index/search";
 import { bundleView, pageLink, pageNavigation, tableOfContents } from "@okfmono/okf-index/view";
 import type { SourceResult } from "@okfmono/okf-sources/load";
-import { FindingGroups, FindingsByBundle } from "@okfmono/okf-react/findings";
+import {
+  FindingCounts,
+  FindingFilter,
+  FindingGroups,
+  FindingSummary,
+  FindingsByBundle,
+  FindingsByFile,
+  filterFindings,
+} from "@okfmono/okf-react/findings";
 import { okfDe as de } from "@okfmono/okf-react/labels-de";
 import { okfEn as en } from "@okfmono/okf-react/labels-en";
 import { LinkedFrom } from "@okfmono/okf-react/linked-from";
@@ -81,6 +89,102 @@ describe("findings", () => {
       />,
     );
     expect(out.indexOf(">sources</h3>")).toBeLessThan(out.indexOf(">demo</h3>"));
+  });
+});
+
+describe("the findings of one bundle", () => {
+  const list = [
+    finding({ file: "b.md", line: 4 }),
+    finding({ code: "front-matter", severity: "error", file: "a.md" }),
+    finding({ code: "index-missing", file: null }),
+    finding({ code: "stale", severity: "info", file: "a.md" }),
+  ];
+
+  it("stand by file, the whole bundle first, each file with a link and an id", () => {
+    const out = html(
+      <FindingsByFile
+        findings={list}
+        fileHref={(file) => (file === "a.md" ? "/read/a" : null)}
+        t={en}
+      />,
+    );
+    expect(out.indexOf('id="whole-bundle"')).toBeLessThan(out.indexOf('id="a.md"'));
+    expect(out.indexOf('id="a.md"')).toBeLessThan(out.indexOf('id="b.md"'));
+    expect(out).toContain('<a href="/read/a">a.md</a>');
+    expect(out).not.toContain('">b.md</a>');
+    // Under a file only the line is named, and errors stand first.
+    expect(out).toContain('<span class="okf-finding__place">line 4</span>');
+    expect(out.indexOf('data-code="front-matter"')).toBeLessThan(
+      out.indexOf('data-code="stale"'),
+    );
+    expect(html(<FindingsByFile findings={[]} t={de} />)).toContain("Keine Befunde.");
+  });
+
+  it("are counted per severity in a line", () => {
+    const out = html(<FindingCounts counts={{ error: 1, warning: 0, info: 2 }} t={en} />);
+    expect(out).toContain('data-severity="error">Errors 1<');
+    expect(out).toContain('data-severity="info">Info 2<');
+    expect(out).not.toContain("Warnings");
+    expect(html(<FindingCounts counts={{ error: 0, warning: 0, info: 0 }} t={en} />)).toContain(
+      "No findings.",
+    );
+  });
+
+  it("are filtered by severity and code through links", () => {
+    expect(filterFindings(list, { severity: "warning", code: null })).toHaveLength(2);
+    expect(filterFindings(list, { severity: "warning", code: "index-missing" })).toHaveLength(
+      1,
+    );
+    const href = (v: { severity: string | null; code: string | null }) =>
+      `?s=${v.severity ?? ""}&c=${v.code ?? ""}`;
+    const out = html(
+      <FindingFilter
+        findings={list}
+        value={{ severity: "warning", code: null }}
+        href={href}
+        t={en}
+      />,
+    );
+    expect(out).toContain('aria-label="Filter the findings"');
+    // The active choice leads back to all; the codes are those of the severity.
+    expect(out).toContain('<a href="?s=&amp;c=" class="okf-finding-filter__link" aria-current');
+    expect(out).toContain('href="?s=warning&amp;c=index-missing"');
+    expect(out).not.toContain("c=front-matter");
+    expect(
+      html(
+        <FindingFilter
+          findings={[]}
+          value={{ severity: null, code: null }}
+          href={href}
+          t={en}
+        />,
+      ),
+    ).toBe("");
+  });
+
+  it("are named per bundle in a table that leaves out a bundle without any", () => {
+    const out = html(
+      <FindingSummary
+        rows={[
+          {
+            key: "a",
+            title: "A",
+            href: "/a/findings",
+            counts: { error: 1, warning: 0, info: 3 },
+          },
+          {
+            key: "b",
+            title: "B",
+            href: "/b/findings",
+            counts: { error: 0, warning: 0, info: 0 },
+          },
+        ]}
+        t={en}
+      />,
+    );
+    expect(out).toContain('<a href="/a/findings">A</a>');
+    expect(out).not.toContain("/b/findings");
+    expect(html(<FindingSummary rows={[]} t={en} />)).toContain("okf-findings__none");
   });
 });
 
