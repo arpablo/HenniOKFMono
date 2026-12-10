@@ -3,10 +3,10 @@ type: Overview
 title: Overview of the profile
 description: Why the profile exists, what it adds to OKF and what it leaves alone.
 tags: [profile, identity, overview]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T11:40:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-10T09:45:00Z" }
 x-okf-scp:
   id: urn:uuid:1d5e7a40-6c2b-4e8f-a3d9-04b7f6c21e58
-  revision: 7
+  revision: 8
 ---
 
 # The problem: a page is known by its place
@@ -40,7 +40,7 @@ All keys lie in one block under the extension key `x-okf-scp`;
 | `x-okf-scp.revision` | concept | the revision number: a whole number from 1, raised when the meaning changes |
 | `x-okf-scp.lang` | concept | the language of the page, where it differs from the bundle |
 | `x-okf-scp.relations` | concept | classified links to other concepts: `contains`, `supersedes`, `variant-of`, `requires`, `see-also` ([Relations](rules/relations.md)) |
-| `x-okf-scp.role` | concept | `map` for a [map](rules/maps.md): a concept that holds the structure of the content |
+| `x-okf-scp.role` | concept | `map` for a [map](rules/maps.md): a concept that holds the structure of the content. `skill` and `plugin` for [skills and plugins](rules/skills-and-plugins.md): instructions for agents and the pieces that bundle them |
 
 The **identity** of a concept is its concept id, a URN that names it
 in every bundle. Its **position** is its bundle and its path. The profile keeps the two apart: the position

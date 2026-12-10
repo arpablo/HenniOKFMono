@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-10
+* **Create**: [Skills and plugins](rules/skills-and-plugins.md): the roles `skill` and `plugin` in `x-okf-scp`. A plugin names its skills with `contains`, a skill may stand in several plugins, and each has its own revision. [Maps](rules/maps.md), [Overview](overview.md) and [Open questions](open-questions.md) follow.
+
 ## 2026-12-09
 * **Update**: copies of a concept in several bundles: the same revision means the same text, else the warning `scp-revision-diverged` ([Concept id](rules/concept-id.md), [Consumers](rules/consumers.md)); among equal revisions the copy of the bundle the reader comes from; records stay with their bundle, and the other copies show how many there are ([Open questions](open-questions.md)).
 * **Update**: [Open questions](open-questions.md): that `contains` and maps are independent is decided.

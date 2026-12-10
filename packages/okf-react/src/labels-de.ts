@@ -163,7 +163,7 @@ export const okfDe: OkfLabels = {
     revision: "Revision",
     language: "Sprache",
     role: "Rolle",
-    roles: { map: "Map" },
+    roles: { map: "Map", skill: "Skill", plugin: "Plugin" },
     none: "keine",
     places: "Alle Stellen dieser ID zeigen",
     names: {

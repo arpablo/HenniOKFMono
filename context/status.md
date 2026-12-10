@@ -482,6 +482,16 @@ Update after every step.
   application; `tests/examples.test.ts` checks which codes each raises.
   Decision 66, determination FR.
 
+## 2026-12-10: skills and plugins in the profile
+
+- **`manuals/okf-structured-concept-profile/`:** the page "Skills and
+  plugins" defines the roles `skill` and `plugin`; a plugin names its
+  skills with `contains`. Maps, the overview, the open questions and the
+  skill `scp-bundle-authoring` follow.
+- **`@okfmono/okf`:** `SCP_ROLES` holds `map`, `skill` and `plugin`; the
+  details of a page name the role. Nothing else reads skills or plugins
+  yet. Decision 67, determination FS.
+
 ## Open
 
 - The bundle viewer is tested with small bundles

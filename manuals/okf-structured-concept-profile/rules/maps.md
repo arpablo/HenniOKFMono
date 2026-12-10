@@ -3,10 +3,10 @@ type: Specification
 title: Maps
 description: "A map is a concept that holds the structure of the content of a bundle: a nested list of links to its concepts, marked as a map in x-okf-scp, with any type the author chooses."
 tags: [profile, maps, structure, navigation]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T07:30:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-10T09:45:00Z" }
 x-okf-scp:
   id: urn:uuid:9cc3cff2-8113-4bbb-8442-41b1b321b397
-  revision: 1
+  revision: 2
 ---
 
 # What a map is
@@ -47,8 +47,9 @@ x-okf-scp:
   `Reading path` or `Variant`.
 * Only `role: map` makes a concept a map. A reader MUST NOT take a
   concept for a map because of its `type` or its title.
-* A concept without `role` is an ordinary concept. The profile reserves
-  the key `role` for further roles in later versions.
+* A concept without `role` is an ordinary concept. The roles `skill`
+  and `plugin` are described in [Skills and plugins](skills-and-plugins.md).
+  The profile reserves the key `role` for further roles in later versions.
 
 # The structure
 

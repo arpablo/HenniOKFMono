@@ -14,6 +14,7 @@ import type {
   VerifiedEvent,
 } from "@okfmono/okf/metadata";
 import type { PathField } from "@okfmono/okf/resolve";
+import type { ScpRole } from "@okfmono/okf/scp";
 import { computeStaleness } from "@okfmono/okf/trust";
 import { indexConfig } from "./config";
 import { SCHEMA_VERSION } from "./schema";
@@ -262,7 +263,7 @@ export type PageScp = {
   revision: number;
   /** The effective language, canonical, or null. */
   lang: string | null;
-  role: "map" | null;
+  role: ScpRole | null;
 };
 
 type RawPage = Record<string, unknown>;
@@ -313,7 +314,7 @@ export function pageRow(r: RawPage | undefined): PageRow | null {
             id: s("scp_id"),
             revision: r.scp_revision as number,
             lang: s("scp_lang"),
-            role: s("scp_role") as "map" | null,
+            role: s("scp_role") as ScpRole | null,
           },
   };
 }

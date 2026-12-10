@@ -155,6 +155,26 @@ describe("the keys of a concept", () => {
     ]);
   });
 
+  it("knows the roles skill and plugin, and a plugin names its skills with contains", () => {
+    const b = read({
+      "index.md": ROOT(),
+      "plugin.md": concept(
+        `  id: ${U(1)}\n  role: plugin\n  relations:\n    contains: [skill.md]\n`,
+      ),
+      "skill.md": concept(`  id: ${U(2)}\n  role: skill\n`, "Do this.\n"),
+    });
+    expect(conceptOf(b, "plugin.md").role).toBe("plugin");
+    expect(conceptOf(b, "skill.md").role).toBe("skill");
+    expect(scp(b)).toEqual([]);
+    expect(b.profile!.relations).toContainEqual(
+      expect.objectContaining({
+        type: "contains",
+        from: { file: "plugin.md" },
+        to: { file: "skill.md" },
+      }),
+    );
+  });
+
   it("reports an id on a page that is no concept", () => {
     const b = read({
       "index.md": ROOT(),

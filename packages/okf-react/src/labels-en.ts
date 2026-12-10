@@ -165,7 +165,7 @@ export const okfEn = {
     revision: "Revision",
     language: "Language",
     role: "Role",
-    roles: { map: "Map" },
+    roles: { map: "Map", skill: "Skill", plugin: "Plugin" },
     none: "none",
     places: "Show every place of this id",
     names: {

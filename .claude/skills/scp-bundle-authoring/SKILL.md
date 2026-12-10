@@ -46,7 +46,7 @@ x-okf-scp:
   id: urn:uuid:<a new random v4 or v7, lowercase>
   revision: 1
   # lang: de       # only when it differs from the root
-  # role: map      # only for a map
+  # role: map      # only for a map; skill or plugin for those
   # relations: ...
 ---
 ```
@@ -95,6 +95,16 @@ x-okf-scp:
   of maps.
 - Whoever writes `supersedes` also marks the old concept as OKF asks,
   with `status: deprecated` and `superseded_by`.
+
+## Skills and plugins (decision 67)
+
+- A skill is a concept with `role: skill`: its body holds instructions
+  for an agent, its `description` says when to use it. A plugin is a
+  concept with `role: plugin` that names its skills in
+  `relations.contains`, by path or URN. A skill may stand in several
+  plugins. Spec: `rules/skills-and-plugins.md` of the profile.
+- Raise a skill's revision when what an agent does changes, a plugin's
+  when it gains or loses a skill.
 
 ## Maps (decision 59)
 

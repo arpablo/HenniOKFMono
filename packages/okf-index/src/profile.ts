@@ -1,4 +1,10 @@
-import { type RelationType, RELATION_TYPES, isUrn, urnKey } from "@okfmono/okf/scp";
+import {
+  type RelationType,
+  type ScpRole,
+  RELATION_TYPES,
+  isUrn,
+  urnKey,
+} from "@okfmono/okf/scp";
 import { type TreeNode, openIndex } from "./read";
 
 /**
@@ -20,7 +26,7 @@ export type ConceptPlace = {
   id: string;
   revision: number;
   lang: string | null;
-  role: "map" | null;
+  role: ScpRole | null;
 };
 
 type RawPlace = {
@@ -33,7 +39,7 @@ type RawPlace = {
   scp_id: string;
   scp_revision: number;
   scp_lang: string | null;
-  scp_role: "map" | null;
+  scp_role: ScpRole | null;
 };
 
 const place = (r: RawPlace): ConceptPlace => ({

@@ -9,7 +9,7 @@ import { INDEX_FILE, resolve, type BundleFiles } from "./resolve";
  * The OKF Structured Concept Profile (SCP), draft 0.1, as the reading core
  * reads it: the block `x-okf-scp` of the root `index.md` declares the profile
  * and the language of the bundle; on a concept it gives the concept id (a
- * URN), the revision, the language, the role `map` and the relations. The
+ * URN), the revision, the language, the role (`map`, `skill`, `plugin`) and the relations. The
  * specification is the bundle `manuals/okf-structured-concept-profile`.
  *
  * The profile applies only to a bundle whose root declares it. Nothing is
@@ -36,7 +36,9 @@ export const RELATION_TYPES = {
 export type RelationType = keyof typeof RELATION_TYPES;
 
 /** The roles of a concept the profile defines. */
-export const SCP_ROLES: readonly string[] = ["map"];
+export const SCP_ROLES = ["map", "skill", "plugin"] as const;
+
+export type ScpRole = (typeof SCP_ROLES)[number];
 
 const ROOT_KEYS = ["profile", "lang"];
 const CONCEPT_KEYS = ["id", "revision", "lang", "role", "relations"];
@@ -60,7 +62,7 @@ export type ScpConcept = {
   revision: number | null;
   /** The effective language, canonical: the page's own, else the bundle's, else null. */
   lang: string | null;
-  role: "map" | null;
+  role: ScpRole | null;
   /**
    * The fingerprint of the text of the concept: its front matter but for
    * `generated` and `x-okf-scp`, and its body. Two copies of the same
@@ -324,9 +326,10 @@ export function readProfile(
         lang = null;
       }
     }
-    let role: "map" | null = null;
+    let role: ScpRole | null = null;
     if (block.role !== undefined && block.role !== null) {
-      if (block.role === "map") role = "map";
+      const known = SCP_ROLES.find((r) => r === block.role);
+      if (known) role = known;
       else
         report(
           "scp-role-unknown",

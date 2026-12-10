@@ -3,10 +3,10 @@ type: Note
 title: Open questions
 description: What this draft only guesses and what still has to be decided.
 tags: [profile, draft, questions]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T11:45:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-10T09:45:00Z" }
 x-okf-scp:
   id: urn:uuid:c7e14b92-3f08-4a6d-b5e2-9d01f8a3c476
-  revision: 9
+  revision: 10
 ---
 
 # Decided
@@ -59,7 +59,11 @@ x-okf-scp:
    `variant-of`, `requires`, `see-also`, each also under its inverse
    name, which a reader turns around. Translations need no relation:
    the same id in another language says it.
-8. **The finding codes** `scp-...` and their severities.
+8. **Skills and plugins** are concepts with `role: skill` and
+   `role: plugin`. A plugin names its skills with `contains`, a skill may
+   stand in several plugins, and a new revision of a skill does not raise
+   the revision of its plugins.
+9. **The finding codes** `scp-...` and their severities.
 
 # Open
 
@@ -72,6 +76,10 @@ x-okf-scp:
   would not.
 * Should other namespaces than `uuid` be limited, for example to
   registered ones?
+* Which further **roles** for agents are needed, such as `agent` or
+  `command`?
+* How does a reader hand a **plugin with its skills** to an agent, for
+  example over MCP, and in which form?
 * Should the root name a **main map** that a reader shows first, for
   example `x-okf-scp.map: <path>` in the root `index.md`?
 * Should a map list its entries **by concept id** in the front matter

@@ -313,6 +313,12 @@ On 2026-12-06:
     SCP Samples holds the two espresso machines with the profile, and
     both folders gain bundles that break the rules on purpose, so that
     the checks and findings can be tried in the viewer. Determination FR.
+67. **Skills and plugins in the profile** (2026-12-10): the profile gains
+    the roles `skill` and `plugin` beside `map`. A plugin names its
+    skills with the relation `contains`; a skill may stand in several
+    plugins; both have their own id and revision, so a reader can say
+    that a newer one exists. Delivering a plugin over MCP and further
+    roles such as `agent` or `command` come later. Determination FS.
 
 ## Determined by Claude, confirmed
 
@@ -1385,4 +1391,16 @@ On 2026-12-08, confirmed with decision 47:
   of each bundle.
 
 
-The next determination gets the letters FS.
+- **FS. Skills and plugins** (decision 67): the page "Skills and
+  plugins" of the profile. A skill has any type, its body holds the
+  instructions, its OKF `description` says when to use it (SHOULD); it
+  names concepts it needs with `requires`. A plugin's skills are the
+  targets of its `contains` that are skills; it may contain other
+  concepts too; its body holds no structure. A skill raises its revision
+  when what an agent does changes, a plugin when it gains or loses a
+  skill, not when one of its skills gets a new revision. No new finding
+  codes. `@okfmono/okf` knows the two roles (`SCP_ROLES`), so they raise
+  no `scp-role-unknown`; nothing else reads them yet.
+
+
+The next determination gets the letters FT.
