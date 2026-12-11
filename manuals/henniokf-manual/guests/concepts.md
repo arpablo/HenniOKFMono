@@ -3,7 +3,7 @@ type: Concept
 title: Concepts with an id
 description: What the viewer shows for a bundle that follows the OKF Structured Concept Profile, from the panel Concept to the maps.
 tags: [manual, guests, concepts, profile, maps]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T09:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
 ---
 
 # What a concept id is
@@ -30,10 +30,7 @@ first. It shows:
 | Language | the language of the page |
 | Contains, Part of, Variant of and others | the relations the bundle names for this page, read in both directions |
 | Also in | the same concept in another bundle, with the number of open comments there |
-| Has the hazard | the [safety messages](hazards.md) the bundle joins with this page |
 | Translations | the same concept in other languages |
-
-![The panel About the page of the procedure Descaling with the section Concept](../images/concept-panel.png)
 
 A page whose concept has a higher revision elsewhere shows a notice above
 its text, with a link to the newer page.
@@ -54,8 +51,6 @@ bundle has maps, the bar on the left shows **Contents by** with
 **Folders** and each map. Choose a map, and the table of contents, the
 breadcrumb and **Previous** and **Next** follow it. Choose **Folders** to
 go back. A link in the text of a page also leads back to the folders.
-
-![A page read along the map Your first espresso, with Contents by in the bar on the left](../images/contents-by-map.png)
 
 # The address of a concept
 

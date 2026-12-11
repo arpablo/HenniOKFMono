@@ -51,7 +51,7 @@ same folder of the viewer.
 * [Can I trust this page?](trust-marks.md) - The badges of trust and the marks of a page's life - draft, deprecated, due for review - in plain words.
 * [Installing it](installing.md) - Three ways to get the viewer running, from the easiest to the most flexible, and which one to pick.
 * [Your first ten minutes](first-ten-minutes.md) - Becoming the first admin with the setup token, creating accounts for others, and what each role may do.
-* [Using it every day](using-it.md) - Finding and reading pages, safety messages, searching, switching the language, commenting, rating and finding your favorites.
+* [Using it every day](using-it.md) - Finding and reading pages, searching, switching the language, commenting, rating and finding your favorites.
 * [Making your own bundle](your-own-bundle.md) - The smallest possible bundle, step by step, and how to get it into the viewer.
 * [Ten things to remember](ten-things.md) - The ten most important points of this book on one page.
 * [Glossary](glossary.md) - Every special word of this book, explained in one or two sentences.
