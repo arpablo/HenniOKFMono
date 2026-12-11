@@ -659,10 +659,6 @@ bundles of an agent today, so this shows nowhere.
   plain core" is the second part of the series, the article on the
   profile the third, with the detail page "Extensions and hazards" and
   17 screenshots. Decision 74, determination GC.
-- **`manuals/henniokf-manual`:** the page "Safety messages" for guests,
-  screenshots of the extensions, a map, the panel Concept and the
-  plugins. **`manuals/henniokf-quickstart`:** safety messages in "Using
-  it every day" and the glossary.
 
 ## Open
 

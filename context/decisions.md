@@ -1654,10 +1654,9 @@ On 2026-12-08, confirmed with decision 47:
   with a generated photo and 17 screenshots `ext-*.png`, taken from the
   viewer on `main` with the library of the examples by a script outside
   the repository, and the detail page "Extensions and hazards". The
-  first and third articles point to the parts of the series. The manual
-  gains the page "Safety messages" for guests and screenshots of the
-  extensions, the map, the panel Concept and the plugins. The
-  quickstart explains safety messages in "Using it every day". The
-  screenshots are not part of `manual-screenshots.mjs`.
+  first and third articles point to the parts of the series. The
+  manual and the quickstart are left to pull request 5, which documents
+  the rebuild there. The screenshots are not part of
+  `manual-screenshots.mjs`.
 
 The next determination gets the letters GD.
