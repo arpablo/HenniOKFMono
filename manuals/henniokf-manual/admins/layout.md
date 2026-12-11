@@ -3,7 +3,7 @@ type: Guide
 title: Layout
 description: Choosing the style variant for everyone, and making one of your own.
 tags: [manual, admins, layout, styles]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-11T11:30:00Z" }
 ---
 
 # Choosing a variant
@@ -25,6 +25,10 @@ Until a variant is chosen, `OKF_STYLE` of the installation applies.
 
 The editor makes a variant of your own from one of the three: the
 colours, the name in the header, the text of the footer, the fonts, the
-sizes, the corners and the reading width, with a preview. Save it under
+sizes, the corners, the reading width and the form of the safety
+messages, with a preview. A safety message is subtle, with its level as
+the left edge, or it follows ISO 3864 or ANSI Z535.6, with the signal
+word in a panel on the safety colour of its level. The safety colours
+themselves are fixed. Save it under
 a name, choose it, change or delete it later. Custom variants lie in
 `styles/` of the data directory and are part of the backup.

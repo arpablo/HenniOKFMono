@@ -209,38 +209,60 @@
   padding: 0 0.1em;
   font-family: var(--font-okf-mono);
 }
-/* A safety message (`hazard-box`): the signal word on the colour of its
-   level, after ANSI Z535 and ISO 3864. These colours say how grave a hazard
-   is, so no style variant changes them. */
+/* A safety message (`hazard-box`). The safety colours are sRGB
+   approximations of signal red RAL 3001, orange RAL 2010, signal yellow
+   RAL 1003 and signal blue RAL 5005. They say how grave a hazard is, so no
+   style variant changes them. A variant chooses the form only: the subtle
+   form here, or `iso` and `ansi` below (`data-hazard-form` on `html`). */
+:root {
+  --okf-safety-red: #9b2423;
+  --okf-safety-orange: #d05d29;
+  --okf-safety-yellow: #f9a900;
+  --okf-safety-blue: #215e8f;
+  --okf-safety-light: #ffffff;
+  --okf-safety-dark: #000000;
+}
+/* The subtle form: the signal word in bold in the colour of its level, and
+   the level as the left edge too, never the colour alone. */
 .okf-hazard {
   --okf-hazard: #475569;
-  margin: 1.5rem 0;
-  border: 2px solid var(--okf-hazard);
-  border-radius: 4px;
-  background: var(--color-okf-canvas);
-  overflow: hidden;
+  --okf-hazard-panel: #475569;
+  --okf-hazard-panel-ink: var(--okf-safety-light);
+  margin: 1.75em 0;
+  border: 1px solid var(--color-okf-line);
+  border-left: 3px solid var(--okf-hazard);
+  border-radius: 0 var(--radius-okf-lg) var(--radius-okf-lg) 0;
+  background: var(--color-okf-surface);
+  padding: 0.9em 1.2em;
+  font-size: 0.95em;
 }
 .okf-hazard--danger {
-  --okf-hazard: #b91c1c;
+  --okf-hazard: #9b2423;
+  --okf-hazard-panel: var(--okf-safety-red);
 }
 .okf-hazard--warning {
-  --okf-hazard: #c2410c;
+  --okf-hazard: #a8461c;
+  --okf-hazard-panel: var(--okf-safety-orange);
+  --okf-hazard-panel-ink: var(--okf-safety-dark);
 }
 .okf-hazard--caution {
-  --okf-hazard: #a16207;
+  --okf-hazard: #7a5a00;
+  --okf-hazard-panel: var(--okf-safety-yellow);
+  --okf-hazard-panel-ink: var(--okf-safety-dark);
 }
 .okf-hazard--notice {
-  --okf-hazard: #1d4ed8;
+  --okf-hazard: #215e8f;
+  --okf-hazard-panel: var(--okf-safety-blue);
 }
 /* The signal word alone, in a list of hazards. */
 .okf-hazard-word {
   display: inline-block;
-  margin-right: 0.4rem;
+  margin: 0 0.4rem 0 0;
   padding: 0.05rem 0.5rem;
   border: 0;
   border-radius: 3px;
-  background: var(--okf-hazard, #475569);
-  color: #fff;
+  background: var(--okf-hazard-panel);
+  color: var(--okf-hazard-panel-ink);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -248,48 +270,147 @@
 .okf-hazard .okf-hazard__head {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  margin: 0;
-  padding: 0.4rem 0.9rem;
-  background: var(--okf-hazard);
-  color: #fff;
+  gap: 0.75em;
+  margin: 0 0 0.4em;
+  font-family: var(--font-okf-body);
+}
+.okf-hazard .okf-hazard__signal {
+  font-size: 0.85em;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--okf-hazard);
 }
 .okf-hazard .okf-hazard__sign {
-  width: 1.6rem;
-  height: 1.6rem;
+  width: auto;
+  height: 2em;
   margin: 0;
 }
 .okf-hazard__body {
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
-  padding: 0.9rem;
+  gap: 1em;
 }
 .okf-hazard .okf-hazard__symbol {
   flex: none;
-  width: 3.5rem;
-  height: 3.5rem;
+  width: auto;
+  height: 3em;
   margin: 0;
 }
 .okf-hazard__text {
   min-width: 0;
   flex: 1;
 }
-.okf-hazard__text > :first-child {
+.okf-hazard .okf-hazard__text :is(p, ul, ol) {
+  margin-top: 0.4em;
+  margin-bottom: 0.4em;
+}
+.okf-hazard .okf-hazard__text li {
+  margin-top: 0.15em;
+  margin-bottom: 0.15em;
+}
+.okf-hazard .okf-hazard__text > :first-child {
   margin-top: 0;
 }
-.okf-hazard__text > :last-child {
+.okf-hazard .okf-hazard__text > :last-child {
   margin-bottom: 0;
 }
 .okf-hazard .okf-hazard__title {
-  margin: 0 0 0.5rem;
   color: var(--color-okf-ink);
   font-weight: 600;
 }
 .okf-hazard .okf-hazard__title a {
   color: inherit;
+}
+
+/* The forms `iso` and `ansi`: the signal word stands in a panel on the
+   safety colour of its level. A hazard without a level stays subtle, and in
+   `iso` a notice too, which has no signal colour there. */
+:root[data-hazard-form]
+  .okf-hazard:is(.okf-hazard--danger, .okf-hazard--warning, .okf-hazard--caution),
+:root[data-hazard-form="ansi"] .okf-hazard--notice {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+:root[data-hazard-form]
+  .okf-hazard:is(.okf-hazard--danger, .okf-hazard--warning, .okf-hazard--caution)
+  > .okf-hazard__head,
+:root[data-hazard-form="ansi"] .okf-hazard--notice > .okf-hazard__head {
+  margin: 0;
+  background: var(--okf-hazard-panel);
+  padding: 0.45em 0.9em;
+}
+:root[data-hazard-form]
+  .okf-hazard:is(.okf-hazard--danger, .okf-hazard--warning, .okf-hazard--caution)
+  .okf-hazard__signal,
+:root[data-hazard-form="ansi"] .okf-hazard--notice .okf-hazard__signal {
+  font-size: 1em;
+  color: var(--okf-hazard-panel-ink);
+}
+:root[data-hazard-form]
+  .okf-hazard:is(.okf-hazard--danger, .okf-hazard--warning, .okf-hazard--caution)
+  .okf-hazard__sign,
+:root[data-hazard-form="ansi"] .okf-hazard--notice .okf-hazard__sign {
+  height: 1.9em;
+}
+/* After ISO 3864: a thin frame around the whole, the panel as its head, the
+   symbol of the hazard on the left and the message beside it. */
+:root[data-hazard-form="iso"]
+  .okf-hazard:is(.okf-hazard--danger, .okf-hazard--warning, .okf-hazard--caution) {
+  border: 1px solid color-mix(in oklab, var(--color-okf-ink) 35%, transparent);
+  background: var(--color-okf-canvas);
+}
+:root[data-hazard-form="iso"]
+  .okf-hazard:is(.okf-hazard--danger, .okf-hazard--warning, .okf-hazard--caution)
+  > .okf-hazard__body {
+  padding: 0.9em 1.1em;
+}
+/* After ANSI Z535.6: no frame and no ground behind the message, the word of
+   a notice in italics. */
+:root[data-hazard-form="ansi"] .okf-hazard:not(.okf-hazard--unknown) {
+  background: none;
+}
+:root[data-hazard-form="ansi"] .okf-hazard:not(.okf-hazard--unknown) > .okf-hazard__body {
+  margin-top: 0.6em;
+}
+:root[data-hazard-form="ansi"] .okf-hazard:not(.okf-hazard--unknown) .okf-hazard__signal {
+  letter-spacing: 0.04em;
+}
+:root[data-hazard-form="ansi"] .okf-hazard--notice .okf-hazard__signal {
+  font-style: italic;
+}
+/* `ansi` in a step of a numbered list: without panel and colour, the sign
+   and the signal word in bold in one line, the message in the flow of the
+   step. */
+:root[data-hazard-form="ansi"] ol > li .okf-hazard:not(.okf-hazard--unknown) {
+  margin: 0.8em 0;
+}
+:root[data-hazard-form="ansi"]
+  ol
+  > li
+  .okf-hazard:not(.okf-hazard--unknown)
+  > .okf-hazard__head {
+  background: none;
+  padding: 0;
+}
+:root[data-hazard-form="ansi"]
+  ol
+  > li
+  .okf-hazard:not(.okf-hazard--unknown)
+  .okf-hazard__signal {
+  font-style: normal;
+  color: var(--color-okf-ink);
+}
+:root[data-hazard-form="ansi"] ol > li .okf-hazard:not(.okf-hazard--unknown) .okf-hazard__sign {
+  height: 1.4em;
+}
+:root[data-hazard-form="ansi"]
+  ol
+  > li
+  .okf-hazard:not(.okf-hazard--unknown)
+  > .okf-hazard__body {
+  margin-top: 0.2em;
 }
 
 /* A text set in from another concept (`embed-frame`): a quiet frame with

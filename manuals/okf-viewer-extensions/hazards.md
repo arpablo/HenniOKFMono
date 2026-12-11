@@ -3,7 +3,7 @@ type: Specification
 title: Hazards
 description: "A hazard is a concept of the type OKF-Hazard. It is a safety message as a page of its own, with a level in the block x-okf-hazard, and it belongs to the concepts that link or name it."
 tags: [extensions, hazards, safety, warnings]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T11:30:00Z" }
 x-okf-scp:
   id: urn:uuid:d4fbecda-e196-482d-8bb9-af086f5bbdab
   revision: 1
@@ -125,8 +125,11 @@ it. It fits a note that belongs to one place of one page.
 
 # What the viewer does
 
-* The page of a hazard is a box in the colour of its level, with the
-  signal word, the sign and the symbol. Below it stand the pages the
+* The page of a hazard is a box with the signal word in the colour of
+  its level, the sign and the symbol. A style variant chooses one of
+  three forms. The subtle form shows the level as the left edge of the
+  box. The forms after ISO 3864 and ANSI Z535.6 set the signal word in
+  a panel on the safety colour of the level. Below it stand the pages the
   hazard belongs to.
 * Every page that has a hazard shows it before its text, the gravest
   level first, with the whole message. The title leads to the hazard.

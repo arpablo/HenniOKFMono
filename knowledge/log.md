@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-11
+* **Update**: the forms of a safety message (decision 76). [@okfmono/okf-styles](packages/okf-styles.md) gains `HAZARD_FORMS` and the value `hazardForm` of a custom variant, which stands as `data-hazard-form` on `html`. The style sheet of [@okfmono/okf-react](packages/okf-react.md) draws the box of a hazard in the forms subtle, `iso` and `ansi` with the safety colours `--okf-safety-*`, and the editor of a variant offers the three.
 * **Update**: embeds (decision 75). [@okfmono/okf](packages/okf.md) gains `embeds` with the extension `embeds`, the edge kind `embed` and the findings `embed-...`, and `markdown` gains `headingId()` and `sections()`. [@okfmono/okf-scp](packages/okf-scp.md) gains `scp-embed-language`. [@okfmono/okf-react](packages/okf-react.md) gains `embed-frame`, and its renderer hands an embed to `RenderContext.embed`. [@okfmono/okf-mcp](packages/okf-mcp.md) gives `embeds` and `resolved` in `read_page`. The [OKF Viewer](apps/bundle-viewer.md) sets embeds in on the reading page and keeps the view a reader chose. [Findings](reference/findings.md) and [Testing](reference/testing.md) follow.
 * **Update**: [Repository layout](structure/repository-layout.md) names three articles in `manuals/introducing-henniokf`, a series on the viewer, its extensions and the profile.
 * **Update**: `scripts/manual-screenshots.mjs` of the [OKF Viewer](apps/bundle-viewer.md) also takes the pictures of the extensions for the manual, and one of them for the quickstart.

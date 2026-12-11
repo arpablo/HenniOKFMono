@@ -27,6 +27,8 @@ export type HeaderPart = (typeof HEADER_PARTS)[number];
 type Presets = {
   /** The parts of the header the variant colours through its `--color-okf-header*` tokens. */
   header?: readonly HeaderPart[];
+  /** The form of the safety messages; without it `subtle`. */
+  hazardForm?: "subtle" | "iso" | "ansi";
 };
 
 export const STYLES = [
@@ -150,6 +152,15 @@ export const READING_WIDTHS = [
   { value: "wide", measure: "56rem" },
 ] as const;
 
+/**
+ * The form of a safety message. `subtle` is the quiet box with the level as
+ * its left edge, `iso` the signal word panel in a thin frame (after
+ * ISO 3864), `ansi` the panel without a frame (after ANSI Z535.6). It stands
+ * as `data-hazard-form` on `html`; `subtle` sets no attribute.
+ */
+export const HAZARD_FORMS = ["subtle", "iso", "ansi"] as const;
+export type HazardForm = (typeof HAZARD_FORMS)[number];
+
 export const LIMITS = {
   /** In percent of the font size of the browser. */
   fontSize: { min: 90, max: 125, step: 5, base: 100 },
@@ -201,6 +212,7 @@ export const StyleValues = z
       .multipleOf(LIMITS.lineHeight.step),
     radius: z.number().int().min(LIMITS.radius.min).max(LIMITS.radius.max),
     readingWidth: z.enum(["narrow", "normal", "wide"]),
+    hazardForm: z.enum(HAZARD_FORMS),
   })
   .partial()
   .strict();
@@ -301,7 +313,7 @@ export function styleCss(values: StyleValues): Record<string, string> {
 }
 
 /** Every attribute a variant can set on the element `html`. The rules stand in `variants.css`. */
-export const ATTRIBUTES = ["data-header", "data-heading-weight"] as const;
+export const ATTRIBUTES = ["data-header", "data-heading-weight", "data-hazard-form"] as const;
 
 /**
  * The settings that act as attributes: the presets of the base, extended by
@@ -321,6 +333,8 @@ export function styleAttributes(
     attributes["data-header"] = HEADER_PARTS.filter((p) => parts.has(p)).join(" ");
   }
   if (values.headingWeight) attributes["data-heading-weight"] = "";
+  const form = values.hazardForm ?? presets.hazardForm;
+  if (form && form !== "subtle") attributes["data-hazard-form"] = form;
   return attributes;
 }
 

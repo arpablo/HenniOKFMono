@@ -655,6 +655,8 @@ export const okfDe: OkfLabels = {
     radius: "Eckenradius",
     readingWidth: "Lesebreite",
     widths: { narrow: "Schmal", normal: "Normal", wide: "Breit" },
+    hazardForm: "Warnhinweise",
+    hazardForms: { subtle: "Dezent", iso: "ISO 3864", ansi: "ANSI Z535.6" },
     preview: "Vorschau",
     previewText: "So sieht Fließtext in dieser Variante aus, mit einem",
     previewSecondary: "Nebentext, etwa ein Datum oder eine Anzahl.",

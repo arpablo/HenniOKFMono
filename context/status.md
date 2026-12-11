@@ -691,6 +691,16 @@ bundles of an agent today, so this shows nowhere.
   `packages/okf-scp/test/embed-language.test.ts`, the embeds in
   `e2e/extensions.spec.ts`.
 
+## 2026-12-11: the forms of a safety message
+
+- **Decision 76:** a safety message is subtle or follows ISO 3864 or
+  ANSI Z535.6 (determination GE).
+- **`@okfmono/okf-styles`:** `HAZARD_FORMS`, the value `hazardForm`, the
+  attribute `data-hazard-form`.
+- **`@okfmono/okf-react`:** the three forms and the safety colours
+  `--okf-safety-*` in the style sheet, the choice in the editor of a
+  variant.
+
 ## Open
 
 - Embeds: no embed across bundles and none of an address in the web. A
@@ -743,7 +753,7 @@ bundles of an agent today, so this shows nowhere.
   phone in the browser tests; a comment on a place of a page over MCP
   (only the whole page now).
 - Style variants: the editor is tested in the browser only on a desktop;
-  a dark variant and the colours of warnings are not there.
+  a dark variant is not there. Folding a safety message is not there.
 - Sources: fetching from GitHub and Gitea over the network and with a
   token is not tested; downloading a zip file from an address is not part
   of the package.
