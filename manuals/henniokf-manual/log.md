@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-11
+* **Update**: `warning-block.png` shows the safety message in its current form.
 * **Update**: [Layout](admins/layout.md) names the tab Safety messages of the editor, with folding and the sign of a notice.
 * **Update**: the screenshots show the subtle form of the safety messages and the embeds, and the picture of [Extensions](admins/extensions.md) shows all five cards.
 * **Update**: [Layout](admins/layout.md) names the form of the safety messages, which the editor of a variant sets.
