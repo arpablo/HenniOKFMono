@@ -3,11 +3,13 @@ type: Procedure
 title: Placing the machine
 description: The right place for the Fina S2 and the clearances it needs.
 tags: [setup, location, connecting]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:4211a8aa-f913-4d07-a21f-1beb6277be46
-  revision: 1
+  revision: 2
   relations:
+    has-hazard:
+      - urn:uuid:a414bc08-a72b-4410-93e4-cd53f5310011
     variant-of: [urn:uuid:c199a38a-14a0-45fe-8516-eb8ae07807c7]
 ---
 
@@ -22,18 +24,6 @@ When you choose the place, pay attention to the following:
 - Keep a clearance of at least 5 cm to walls and furniture at the sides and at the back.
 - Do not place the machine under wall cupboards whose underside cannot withstand steam.
 - The socket must be easy to reach so that you can pull out the plug in an emergency.
-
-```warning
-level: notice
-signal: NOTICE
-title: Frost damage
-standard: iso_7010
-
-If residual water freezes in the boiler or in the pipes, components burst.
-
-- Do not store or transport the machine below 5 °C while it contains water.
-- Bring a machine that was delivered cold to room temperature two hours before you switch it on for the first time.
-```
 
 # Connecting the machine
 

@@ -3,10 +3,13 @@ type: Procedure
 title: Espresso zubereiten
 description: Vom Dosieren des Kaffeemehls bis zum fertigen Espresso in der Tasse.
 tags: [Espresso, Dosieren, Tampen]
-generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:a075004f-b6b0-49b3-9f59-810ab10bbb5d
-  revision: 1
+  revision: 2
+  relations:
+    has-hazard:
+      - urn:uuid:fb926c06-fd39-4513-95f7-252bb943d1a0
 ---
 
 Diese Anleitung beschreibt einen doppelten Espresso mit 18 g Kaffee. Für
@@ -51,18 +54,6 @@ einen einfachen Espresso nehmen Sie das Einersieb und 9 g. Die Maschine muss
 
 **Ergebnis:** In der Tasse ist ein doppelter Espresso mit haselnussbrauner
 Crema. Das Display zeigt die Bezugszeit.
-
-```warning
-level: warning
-signal: WARNUNG
-title: Verbrühungsgefahr am Siebträger
-sign: ../images/safety-alert.svg
-standard: iso_7010
-
-Direkt nach dem Brühen steht die Brühgruppe noch unter Druck.
-
-- Warten Sie nach dem Stoppen 5 Sekunden, bevor Sie den Siebträger lösen.
-```
 
 # Nach dem Brühen
 

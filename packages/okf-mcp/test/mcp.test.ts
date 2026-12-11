@@ -199,6 +199,7 @@ describe("the current protocol", () => {
     expect(client.getNegotiatedProtocolVersion()).toBe("2026-07-28");
     const { tools } = await client.listTools();
     expect(tools.map((t) => t.name).sort()).toEqual([
+      "bundle_hazards",
       "bundle_maps",
       "bundle_outline",
       "find_concept",
@@ -361,6 +362,45 @@ describe("the current protocol", () => {
       entries: [],
     });
     expect((await call("bundle_maps", { bundle: "okf-acme-retail" })).maps).toEqual([]);
+
+    // The hazards of a page, the gravest first, and those of a bundle.
+    const safety = await call("read_page", {
+      bundle: "fina-s1-scp",
+      route: "safety/basic-safety-instructions",
+    });
+    expect(safety.hazards.map((h: { level: string }) => h.level)).toEqual([
+      "danger",
+      "warning",
+      "caution",
+    ]);
+    expect(safety.hazards[0]).toEqual({
+      level: "danger",
+      title: "Danger to life from electric shock",
+      description: expect.stringContaining("fatal electric shock"),
+      bundle: "fina-s1-scp",
+      route: "safety/hazards/danger-to-life-from-electric-shock",
+      uri: expect.stringContaining("okf://page/fina-s1-scp/"),
+    });
+    expect(shared.hazards).toEqual([]);
+    const hazards = (await call("bundle_hazards", { bundle: "fina-s1-scp" })).hazards;
+    expect(hazards.length).toBe(15);
+    expect(hazards[0]).toMatchObject({
+      level: "danger",
+      appliesTo: [
+        {
+          bundle: "fina-s1-scp",
+          route: "safety/basic-safety-instructions",
+          title: "Basic safety instructions",
+        },
+        // The copy of the hazard in the other manual belongs to its page there.
+        {
+          bundle: "fina-s2-scp",
+          route: "safety/basic-safety-instructions",
+          title: "Basic safety instructions",
+        },
+      ],
+    });
+    expect((await call("bundle_hazards", { bundle: "okf-acme-retail" })).hazards).toEqual([]);
     await client.close();
   });
 

@@ -621,7 +621,32 @@ bundles of an agent today, so this shows nowhere.
 - **`manuals/`:** the page "Extensions" for admins in the manual.
 - **Tests:** `tests/extensions.test.ts`, `e2e/extensions.spec.ts`.
 
+## 2026-12-11: hazards
+
+- **Decision 73:** step 3 of four. A safety message is a concept of the
+  type `OKF-Hazard`, and the relation `has-hazard` of the profile
+  connects it with any concept (determination GA).
+- **`@okfmono/okf`:** `hazards`, the extension `hazards`, the findings
+  `hazard-level`, `hazard-image`, `hazard-block` and `scp-hazard-target`,
+  the relation `has-hazard` with its inverse `hazard-of`.
+- **`@okfmono/okf-index`:** `hazards`, `hazard` of a page row, schema 5.
+- **`@okfmono/okf-react`:** `hazard-box`, `HazardIcon`, a block `warning`
+  as a box.
+- **`@okfmono/okf-mcp`:** `hazards` in `read_page`, the tool
+  `bundle_hazards`.
+- **OKF Viewer:** a hazard as a box, the hazards of a concept above its
+  body, `/bundles/<slug>/hazards`, the tool "Hazards" of a bundle.
+- **`examples/`:** the bundles with the profile hold their hazards as
+  pages under `safety/hazards/`, `faulty-scp` raises the four findings.
+- **`manuals/`:** the page "Hazards" in `okf-viewer-extensions`, the
+  relation in the draft of the profile, the manual.
+- **Tests:** `packages/okf/test/okf-hazards.test.ts`,
+  `packages/okf-index/test/hazards.test.ts`.
+
 ## Open
+
+- Pages with hazards carry no mark in the navigation, the search and the
+  graph yet.
 
 - The tile "Extensions" of `/settings` shows the photo of the sources,
   since it has none of its own.
@@ -641,9 +666,8 @@ bundles of an agent today, so this shows nowhere.
 - The page of findings is tested in the browser with `faulty-okf` only;
   the four other faulty bundles in Vitest. The pictures `about.png` and
   `status.png` of the manual show the earlier list of findings.
-- Extensions: the admin cannot switch them yet, the type `OKF-Hazard`
-  and the relation `has-hazard` are not built, and the profile still
-  lies in the core packages (decision 73, steps 2 to 4). On a VPS the
+- Extensions: the profile still lies in the core packages (decision 73,
+  step 4). On a VPS the
   admin sorts the bundle `okf-viewer-extensions` into its folder at
   `/settings/folders`.
 - Plugins: the files follow the documentation of Claude Code and Codex

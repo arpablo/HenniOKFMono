@@ -3,11 +3,13 @@ type: Procedure
 title: Erste Inbetriebnahme
 description: Wie Sie die Maschine vor dem ersten Espresso mit Wasser füllen und durchspülen.
 tags: [Aufstellen, erste Inbetriebnahme, Spülen]
-generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:98d43af5-0faf-4573-8a4f-d74d6aafaed8
-  revision: 1
+  revision: 2
   relations:
+    has-hazard:
+      - urn:uuid:4e0c2bb5-f1fe-4626-9acd-6d67b6551384
     variant-of: [urn:uuid:df661102-5e38-4605-bbf2-4eefe6b8ab81]
 ---
 
@@ -46,16 +48,3 @@ aus der Fertigung zu entfernen. Rechnen Sie mit etwa 15 Minuten.
 10. Leeren Sie die Gefäße und die Abtropfschale.
 
 **Ergebnis:** Die Maschine ist gespült und bereit für den ersten Espresso.
-
-```warning
-level: warning
-signal: WARNUNG
-title: Verbrühungsgefahr beim Spülen
-sign: ../images/safety-alert.svg
-standard: iso_7010
-
-Das Spülwasser ist heißer als 90 °C.
-
-- Halten Sie die Hände von der Brühgruppe und der Dampflanze fern, solange Wasser austritt.
-- Leeren Sie die Gefäße erst, wenn das Wasser abgekühlt ist.
-```

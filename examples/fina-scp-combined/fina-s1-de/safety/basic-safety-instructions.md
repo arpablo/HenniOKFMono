@@ -3,63 +3,21 @@ type: Safety
 title: Grundlegende Sicherheitshinweise
 description: Gefahren durch Strom, Dampf, heißes Wasser und heiße Oberflächen und wie Sie sich schützen.
 tags: [Sicherheit, Strom, Verbrühung, Verbrennung, Kinder]
-generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:b6514e46-ab66-462c-805a-541f7e34a254
-  revision: 1
+  revision: 2
   lang: de
+  relations:
+    has-hazard:
+      - urn:uuid:0e62745a-f5ea-47b8-81e3-9927816b0d61
+      - urn:uuid:ce6b8b65-173b-45e9-98f7-a1dfc8ff10e8
+      - urn:uuid:b6a5677e-531f-48a1-913c-15ad995919c6
 ---
 
 Die Fina S1 arbeitet mit Netzspannung, mit Wasser unter einem Druck von bis
 zu 15 bar und mit Dampf von über 120 °C. Lesen Sie deshalb vor dem ersten
 Gebrauch die folgenden Hinweise.
-
-```warning
-level: danger
-signal: GEFAHR
-title: Lebensgefahr durch Stromschlag
-sign: ../images/safety-alert.svg
-symbol: ../images/symbol-electricity.svg
-standard: iso_7010
-
-Beschädigte Kabel und Wasser an spannungsführenden Teilen können einen tödlichen Stromschlag verursachen.
-
-- Schließen Sie die Maschine nur an eine geerdete Steckdose mit 220 bis 240 V an.
-- Benutzen Sie die Maschine nicht, wenn das Netzkabel oder das Gehäuse beschädigt ist.
-- Tauchen Sie die Maschine, das Netzkabel und den Stecker nie in Wasser.
-- Ziehen Sie vor dem Reinigen und bei Störungen den Netzstecker.
-- Lassen Sie Reparaturen nur vom Kundendienst ausführen.
-```
-
-```warning
-level: warning
-signal: WARNUNG
-title: Verbrühungsgefahr durch Dampf und heißes Wasser
-sign: ../images/safety-alert.svg
-symbol: ../images/symbol-hot-surface.svg
-standard: iso_7010
-
-Aus der Dampflanze tritt Dampf von über 120 °C aus. Wenn Sie den Siebträger während des Brühens lösen, spritzt heißes Wasser unter Druck heraus.
-
-- Richten Sie die Dampflanze nie auf Personen.
-- Fassen Sie die Dampflanze nur am isolierten Gelenk an.
-- Lösen Sie den Siebträger nie, solange Wasser durch die Brühgruppe fließt.
-- Halten Sie Kinder von der heißen Maschine fern.
-```
-
-```warning
-level: caution
-signal: VORSICHT
-title: Verbrennungsgefahr an heißen Oberflächen
-sign: ../images/safety-alert.svg
-symbol: ../images/symbol-hot-surface.svg
-standard: iso_7010
-
-Die Brühgruppe, der metallene Siebträger, die Dampflanze und die Tassenablage werden im Betrieb heiß.
-
-- Fassen Sie den Siebträger nur am Holzgriff an.
-- Lassen Sie die Maschine vor dem Reinigen mindestens 30 Minuten abkühlen.
-```
 
 # Kinder und Personen mit eingeschränkten Fähigkeiten
 

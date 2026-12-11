@@ -8,3 +8,5 @@ license: CC-BY-4.0
 # Garden Guide
 
 * [Water the beds](watering.md) - When and how much to water.
+* [Prune the roses](pruning.md) - Cut back the roses in early spring.
+* [Hazards](hazards/index.md) - What can hurt in the garden.

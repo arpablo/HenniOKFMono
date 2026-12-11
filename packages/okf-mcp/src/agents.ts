@@ -137,6 +137,9 @@ tools write, and only comments.
   )}${row(
     extensions.has("maps"),
     "| `bundle_maps` | the maps of a bundle, its concepts of the type OKF-Map, in their order |",
+  )}${row(
+    extensions.has("hazards"),
+    "| `bundle_hazards` | the safety messages of a bundle, its concepts of the type OKF-Hazard, the gravest first, each with the pages it belongs to |",
   )}
 | \`list_comments\`, \`get_comment\` | the comments people wrote on the pages, open by default, with place, author, text and replies |
 | \`reply_to_comment\` | answer a comment, as the account of the key |
@@ -177,6 +180,9 @@ makes plugins for Claude Code and Codex from them, without a key.
 - **Comment only when asked to.** Write or answer a comment only when the
   user asks you to; read the page first, and keep the text short and
   grounded in the bundles. Archiving stays with an admin.
+- **Name the hazards.** Where \`read_page\` lists \`hazards\`, say them
+  with their level before you pass on a step of that page, and read the
+  page of a hazard before you act on it.
 - **Run no computation.** A page of \`type: Attested Computation\` describes
   one; no tool runs it, and you do not present a result of your own as
   attested.

@@ -26,6 +26,12 @@ import {
   readPageSource,
 } from "@okfmono/okf-index/read";
 import { conceptCopies, conceptPlaces, pageRelations } from "@okfmono/okf-index/profile";
+import {
+  type HazardRow,
+  bundleHazards,
+  hazardConcepts,
+  pageHazards,
+} from "@okfmono/okf-index/hazards";
 import { bundleMaps, mapTree } from "@okfmono/okf-index/maps";
 import { type Hit, pageFacts, replacementOf, search } from "@okfmono/okf-index/search";
 import { pagesWithTag, tagCloud } from "@okfmono/okf-index/tags";
@@ -72,6 +78,7 @@ export const PAGE_URI_PREFIX = "okf://page/";
 const INSTRUCTIONS = `This server reads knowledge bundles in the Open Knowledge Format (OKF). \
 Start with list_bundles or search, read with read_page, and cite bundle and route. \
 Report the trust tier and the lifecycle in the words the tools give; a deprecated page is outdated. \
+Where read_page lists hazards, name them before any step of the page. \
 The skill okf-reading says more. \
 Where the comment tools are listed, people's comments on the pages can be read and answered; they never change a page.`;
 
@@ -280,12 +287,22 @@ export async function createOkfMcpServer(
     };
   };
 
+  // A hazard as an agent needs it before the first step: how grave, what, and where it stands.
+  const hazardOf = (h: HazardRow) => ({
+    level: h.level,
+    title: h.title,
+    description: h.description,
+    bundle: h.bundle,
+    route: h.route,
+    uri: pageUri(h.bundle, h.route),
+  });
+
   server.registerTool(
     "read_page",
     {
       title: "Read a page",
       description:
-        "The whole file of a page (front matter and body) with its facts: kind, type, status, trust tier, due for review, replacement, tags, and its links in and out.",
+        "The whole file of a page (front matter and body) with its facts: kind, type, status, trust tier, due for review, replacement, tags, its links in and out, and under hazards the safety messages that belong to it, the gravest first.",
       inputSchema: pageArgs,
       annotations: readOnly,
     },
@@ -315,6 +332,9 @@ export async function createOkfMcpServer(
           : null,
         ...linksOf(bundle, page.pageId),
         concept: conceptOf(bundle, page.pageId),
+        hazards: pageHazards(bundle, page.pageId)
+          .filter((h) => visible(h.bundle))
+          .map(hazardOf),
         text: source?.raw ?? null,
       };
       return result(data);
@@ -414,6 +434,30 @@ export async function createOkfMcpServer(
             title: m.title,
             route: m.route,
             entries: entries(mapTree(bundle, m.pageId)),
+          })),
+        });
+      },
+    );
+
+  if (extensionOn("hazards"))
+    server.registerTool(
+      "bundle_hazards",
+      {
+        title: "Hazards of a bundle",
+        description:
+          "The safety messages of a bundle: its concepts of the type OKF-Hazard, the gravest level first (danger, warning, caution, notice), each with the pages it belongs to.",
+        inputSchema: z.object({ bundle: z.string().describe("The slug of the bundle.") }),
+        annotations: readOnly,
+      },
+      async ({ bundle }) => {
+        if (!bundleOf(bundle)) return failure(`There is no bundle "${bundle}".`);
+        return result({
+          bundle,
+          hazards: bundleHazards(bundle).map((h) => ({
+            ...hazardOf(h),
+            appliesTo: hazardConcepts(h.bundle, h.pageId)
+              .filter((c) => visible(c.bundle))
+              .map((c) => ({ bundle: c.bundle, route: c.route, title: c.title })),
           })),
         });
       },

@@ -11,6 +11,7 @@ import {
   extensionSet,
 } from "@okfmono/okf/extensions";
 import { parseFrontMatter } from "@okfmono/okf/front-matter";
+import { type HazardLevel, hazardLevel } from "@okfmono/okf/hazards";
 import type {
   ConceptMetadata,
   Contract,
@@ -233,6 +234,14 @@ export function bundleRoot(b: Pick<BundleRow, "source" | "location">): string {
 
 /* --- Pages -------------------------------------------------------------- */
 
+/** The block `x-okf-hazard` of a hazard as read: the level and the images, files of the bundle. */
+export type PageHazard = {
+  level: HazardLevel | null;
+  sign: string | null;
+  symbol: string | null;
+  standard: string | null;
+};
+
 export type PageRow = {
   bundle: string;
   pageId: string;
@@ -284,6 +293,8 @@ export type PageRow = {
    * other page, and while the extension of the type is off.
    */
   extension: ExtensionType | null;
+  /** What a concept of the type `OKF-Hazard` states in `x-okf-hazard`; null for any other page. */
+  hazard: PageHazard | null;
   /** The fields of the OKF Structured Concept Profile; null when the page is no concept under it. */
   scp: PageScp | null;
 };
@@ -340,6 +351,14 @@ export function pageRow(r: RawPage | undefined): PageRow | null {
     size: r.size as number,
     bodyLine: r.body_line as number,
     extension: r.kind === "concept" ? activeType(s("type"), indexExtensions()) : null,
+    hazard: r.hazard
+      ? {
+          level: hazardLevel(r.hazard_level),
+          sign: s("hazard_sign"),
+          symbol: s("hazard_symbol"),
+          standard: s("hazard_standard"),
+        }
+      : null,
     scp:
       r.scp_revision === null || r.scp_revision === undefined
         ? null

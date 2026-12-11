@@ -10,7 +10,7 @@
  * shown (`@okfmono/okf/trust`).
  */
 
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 
 export const SCHEMA = `
   CREATE TABLE meta (
@@ -95,6 +95,11 @@ export const SCHEMA = `
     scp_revision INTEGER,
     scp_lang TEXT,
     scp_text TEXT,
+    hazard INTEGER NOT NULL DEFAULT 0,
+    hazard_level TEXT,
+    hazard_sign TEXT,
+    hazard_symbol TEXT,
+    hazard_standard TEXT,
     PRIMARY KEY (bundle, page_id),
     UNIQUE (bundle, route)
   );

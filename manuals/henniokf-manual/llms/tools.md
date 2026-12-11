@@ -3,7 +3,7 @@ type: Reference
 title: The tools
 description: Every tool of the MCP server, the resource of a page and the skill okf-reading.
 tags: [manual, llms, mcp, tools]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T11:00:00Z" }
 ---
 
 # Reading
@@ -13,15 +13,16 @@ generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
 | `list_bundles` | the bundles: slug, title, description, OKF version, number of pages, conformance, licence, and the OKF Structured Concept Profile where a bundle declares it |
 | `search` | the full-text search over title, description, tags and text; by `bundle`, `type`, `current` (no deprecated pages), at most 50 hits |
 | `bundle_outline` | the folders and pages of a bundle in reading order, with their routes |
-| `read_page` | the whole file of a page with its facts: kind, type, status, trust tier, due for review, replacement, tags, links in and out, and for a concept with an id its `concept` (see below) |
+| `read_page` | the whole file of a page with its facts: kind, type, status, trust tier, due for review, replacement, tags, links in and out, and for a concept with an id its `concept` (see below), and `hazards`, the hazards that belong to the page, each with level, title, description and route |
 | `page_links` | the pages a page links to and those that link to it |
 | `list_tags` | the tags with their counts, of every bundle or one |
 | `list_findings` | what a bundle does not follow of OKF or of the profile: per finding the code, severity, rule, file, route, line and text, narrowed by `severity`, `code` or `route` |
 | `pages_with_tag` | the pages that carry a tag |
 | `find_concept` | every page that carries a concept id, in every bundle, the highest revision first |
 | `bundle_maps` | the maps of a bundle with their entries in order and nested |
+| `bundle_hazards` | the hazards of a bundle, the gravest first, each with its level and the pages it applies to |
 
-These ten tools only read. A page is addressed by the slug of its bundle and
+These eleven tools only read. A page is addressed by the slug of its bundle and
 its **route**, as `search` and `bundle_outline` give it; the start page
 of a bundle has the empty route.
 
@@ -43,6 +44,14 @@ A copy with the same id, language and revision says the same as the page.
 A variant describes another product or case. `find_concept` finds every
 page of an id, and `bundle_maps` gives the maps of a bundle, such as a
 reading path.
+
+# Hazards
+
+A page of the type `OKF-Hazard` is a safety message with a level, `danger`,
+`warning`, `caution` or `notice`. It belongs to a page that names it with
+the relation `has-hazard` or links it in its text. `read_page` lists these
+hazards under `hazards`, the gravest first. An agent that answers from
+such a page names them. `bundle_hazards` gives every hazard of a bundle.
 
 # Comments
 

@@ -20,9 +20,10 @@ State: 2026-12-06.
 | `media.ts` | the types of served files | `MEDIA_TYPES`, `TEXT_NAMES`, `IMAGE_EXTENSIONS`, `extension`, `mediaType`, `isImage`, `isText` |
 | `metadata.ts` | the metadata model of concepts and bundles | `STANDARD_KEYS`, `LEGACY_KEY`, `ROOT_KEYS`, `STATUS_VALUES`, `EffectiveStatus`, `ATTESTED_COMPUTATION`, `UsageWindow`, `SourceEntry`, `Generated`, `VerifiedEvent`, `Parameter`, `Contract`, `ConceptMetadata`, `NormalizeContext`, `isAbsent`, `readString`, `normalizeTag`, `normalizeConcept`, `KNOWN_VERSIONS`, `LEGACY_VERSIONS`, `License`, `BundleMetadata`, `isSpdx`, `readVersion`, `normalizeBundle` |
 | `outline.ts` | the outline | `OutlineNode`, `buildOutline` |
-| `extension-types.ts` | the types `OKF-Map`, `OKF-Skill` and `OKF-Plugin` | `EXTENSION_TYPES`, `ExtensionType`, `extensionType` |
+| `extension-types.ts` | the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard` | `EXTENSION_TYPES`, `ExtensionType`, `extensionType` |
 | `extensions.ts` | the register of the extensions and the set that is on | `EXTENSION_IDS`, `ExtensionId`, `Extension`, `EXTENSIONS`, `ExtensionSet`, `ALL_EXTENSIONS`, `isExtensionId`, `extensionSet`, `extensionList`, `extensionOfType`, `activeType` |
 | `maps.ts` | the maps of a bundle, concepts of the type `OKF-Map` | `MapEntry`, `BundleMap`, `MapPageInput`, `readMaps` |
+| `hazards.ts` | the hazards of a bundle, concepts of the type `OKF-Hazard`, and the block `warning` of a body | `HAZARD_KEY`, `HAZARD_LEVELS`, `HazardLevel`, `isHazardLevel`, `hazardLevel`, `hazardRank`, `BundleHazard`, `HazardPageInput`, `readHazards`, `WARNING_BLOCK`, `WarningBlock`, `readWarningBlock` |
 | `cycles.ts` | the cycles of a directed graph | `cycles` |
 | `scp.ts` | the OKF Structured Concept Profile, draft 0.2 | `SCP_KEY`, `SCP_VERSIONS`, `RELATION_TYPES`, `RelationType`, `ScpRef`, `ScpRelation`, `ScpConcept`, `ScpProfile`, `ScpPageInput`, `isUrn`, `urnKey`, `canonicalLang`, `conceptText`, `readProfile` |
 | `resolve.ts` | the one resolver | `BundleFiles`, `INDEX_FILE`, `LOG_FILE`, `LINK_SCHEMES`, `Resolved`, `dirOf`, `isHiddenPath`, `resolve`, `PathField`, `toPathField`, `LinkDecision`, `decideLink` |
@@ -50,6 +51,7 @@ State: 2026-12-06.
 | `schema.ts` | the tables and the FTS5 table | `SCHEMA_VERSION`, `SCHEMA`, `SEARCH_SEPARATOR` |
 | `profile.ts` | the Structured Concept Profile in the index: the places of a concept id, the best place, the relations of a page | `ConceptPlace`, `conceptPlaces`, `bestPlace`, `RelationTarget`, `PageRelation`, `pageRelations`, `ConceptCopies`, `conceptCopies` |
 | `maps.ts` | the maps in the index: the maps of a bundle and the structure of one | `MapRow`, `bundleMaps`, `mapByRoute`, `mapTree` |
+| `hazards.ts` | the hazards in the index: the hazards of a bundle, of a page, and the concepts of a hazard | `HazardRow`, `HazardConcept`, `bundleHazards`, `pageHazards`, `hazardConcepts` |
 | `profile-check.ts` | the rules of the Structured Concept Profile across bundles and readings | `ScpEntry`, `Seen`, `seenKey`, `checkAcrossBundles`, `nextSeen`, `readSeen` |
 | `identity.ts` | the lasting identity of a page apart from its address | `PageIdentity`, `PageAddress`, `bundleIdentity`, `pageIdentity`, `pageAt`, `bundleSlugOf`, `pageAddressOf` |
 | `search.ts` | the full-text search with facets | `Segment`, `MIN_LENGTH`, `MAX_LENGTH`, `PAGE_SIZE`, `API_LIMIT`, `SUGGESTIONS`, `OPEN`, `CLOSE`, `STATUS_VALUES`, `STALE_VALUES`, `StaleValue`, `ftsQuery`, `segments`, `Markers`, `NO_MARKERS`, `PageFacts`, `pageFacts`, `markersOf`, `replacementOf`, `SearchFilter`, `hasFacet`, `Hit`, `FacetCount`, `SearchResult`, `search`, `locationOf`, `Suggestion`, `suggestions`, `readFilter` |
@@ -156,6 +158,7 @@ State: 2026-12-06.
 | `page-panel.tsx` | the panel of a page with "Details" and "Graph", over the page or pinned (client) | `PagePanel`, `PagePanelButton`, `PagePanelLabels`, `PAGE_PANEL_WIDE`, `PAGE_PANEL_THREAD_ID`, `useWide`, `usePagePanelDocked` |
 | `page-panel-state.ts` | the state of the panel of a page and `revealElement` (client) | `usePagePanel`, `openPagePanel`, `closePagePanel`, `showPagePanelView`, `pinPagePanel`, `revealElement`, `setPagePanelPlace`, `openThread`, `closeThread`, `threadAt`, `pagePanelPlace` |
 | `tags.tsx` | the tag cloud, the cloud of the types and the pages of a tag or a type, the tags of a page as chips | `TagCloud`, `TypeCloud`, `TaggedPages`, `PageTags` |
+| `hazard-box.tsx` | the box of a safety message in the colour of its level | `HazardLabels`, `HazardBox` |
 | `markdown.tsx` | the renderer of a body, with the alerts of GitHub | `RenderContext`, `RenderLabels`, `ALERT_KINDS`, `AlertKind`, `headingId`, `placeId`, `OkfMarkdown` |
 | `markers.tsx` | compact markers and their words | `CompactMarkers`, `outlineSuffix` |
 | `media-view.ts` | the shape of a file to embed or link | `MediaView` |
@@ -209,6 +212,8 @@ State: 2026-12-06.
 | `src/i18n/en.ts`, `de.ts`, `server.ts` | the texts and the language: `en`, `Texts`, `de`, `LOCALE_COOKIE`, `localeOf`, `getLocale`, `getTexts`, `texts` |
 | `src/components/tiles.tsx` | `folderExtent`, `FolderGrid`, `BundleGrid` (the tiles of a folder page), `contentsText`, `FolderCards`, `BundleCards` (the cards of the start page) |
 | `src/components/reading-page.tsx` | `ReadingPage` in `ReadingLayout`, with the bar of the bundle (icon buttons to graph, tags, types, findings, and the counts of its findings) and its folders above the contents, the tags of a concept under its title, and a place for the comments |
+| `src/components/hazards.tsx` | `PageHazards`, the hazards of a concept as boxes above its body |
+| `src/app/bundles/[slug]/hazards/page.tsx` | the hazards of a bundle with the concepts each applies to |
 | `src/components/comments.tsx` | the stars and the comment mode below a page: `Comments` |
 | `src/components/bundle-choice.tsx` | `BundleChoice`, the form that picks a bundle for `/graph` and `/tags` |
 | `src/components/graph-options.tsx` | `GraphOptions`, the boxes of `/graph` for index files, the log and pages without links, in effect at once (client) |
@@ -273,6 +278,8 @@ State: 2026-12-06.
 | `packages/okf/test/okf-bundle.test.ts` | reading a bundle, the outline |
 | `packages/okf/test/okf-scp.test.ts` | the Structured Concept Profile |
 | `packages/okf/test/okf-maps.test.ts` | the extension types and maps |
+| `packages/okf/test/okf-hazards.test.ts` | hazards, their findings, the relation `has-hazard`, the block `warning` |
+| `packages/okf-index/test/hazards.test.ts` | hazards in the index, by relation and by link |
 | `packages/okf/test/okf-examples.test.ts` | the fixtures and, with `OKF_TEST_BUNDLES`, the upstream bundles |
 | `packages/okf/test/okf-metadata.test.ts` | the metadata model |
 | `packages/okf/test/okf-resolve.test.ts` | the resolver |

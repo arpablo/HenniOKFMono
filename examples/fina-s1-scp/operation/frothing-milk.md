@@ -3,10 +3,13 @@ type: Procedure
 title: Frothing milk
 description: How you make fine-pored milk foam for cappuccino and latte macchiato with the steam wand.
 tags: [milk foam, steam wand, cappuccino]
-generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:11ba1c3f-51b5-497c-b8c6-867a0f68ab63
-  revision: 1
+  revision: 2
+  relations:
+    has-hazard:
+      - urn:uuid:ed30a9a7-faec-4eaa-95d8-99124210dc46
 ---
 
 Good milk foam is glossy, has no visible bubbles and can be poured like
@@ -18,20 +21,6 @@ the milk, then it swirls milk and air into a fine foam.
 - Cold milk from the fridge, 4 to 6 °C. It gives you more time until the target temperature.
 - Whole milk with 3.5 % fat gives the creamiest foam. Barista oat drinks are suitable as well.
 - Fill the milk jug at most up to the base of the spout, for a cappuccino about 150 ml.
-
-```warning
-level: warning
-signal: WARNING
-title: Risk of scalding from steam
-sign: ../images/safety-alert.svg
-symbol: ../images/symbol-hot-surface.svg
-standard: iso_7010
-
-If you pull the wand out of the milk while the steam is running, hot milk sprays out.
-
-- Stop the steam before you take the wand out of the milk.
-- Hold the jug only by its handle.
-```
 
 # Frothing milk
 

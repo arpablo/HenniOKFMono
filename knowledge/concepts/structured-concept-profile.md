@@ -3,7 +3,7 @@ type: Concept
 title: The Structured Concept Profile
 description: How the packages read the OKF Structured Concept Profile, from the reading core through the index to the viewer, the comments and MCP.
 tags: [profile, scp, concept-id, relations]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T11:00:00Z" }
 ---
 
 # What it is
@@ -22,6 +22,13 @@ Maps, skills and plugins are no part of the profile since draft 0.2
 `maps` of [@okfmono/okf](../packages/okf.md), the bundle
 `manuals/okf-viewer-extensions`). The key `role` of draft 0.1 is
 reported as `scp-role-retired` and ignored.
+
+The relation `has-hazard`, with its inverse `hazard-of`, connects a
+concept with a hazard, a concept of the type `OKF-Hazard`. A target that
+is no hazard is the finding `scp-hazard-target`. The hazards themselves
+belong to the extension Hazards (`hazards` of
+[@okfmono/okf](../packages/okf.md) and of
+[@okfmono/okf-index](../packages/okf-index.md)).
 
 # Where each part lives
 

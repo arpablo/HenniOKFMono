@@ -1605,4 +1605,29 @@ On 2026-12-08, confirmed with decision 47:
   it has one of its own. Comments and ratings on a concept id stay on
   their page through the address last seen while `scp` is off.
 
-The next determination gets the letters GA.
+- **GA. Hazards** (decision 73, step 3): a hazard is a concept of the type
+  `OKF-Hazard` with the block `x-okf-hazard` and the keys `level`, `sign`,
+  `symbol` and `standard`. The findings are `hazard-level` and
+  `hazard-image` (warnings), `hazard-block` (info) and `scp-hazard-target`
+  (info). A concept and a hazard belong together through `has-hazard` of
+  the profile from either end, also across bundles by a URN, or through a
+  link in the body of a concept that is no hazard and no map. An
+  `index.md` joins nothing, and nothing is inherited over `contains`. A
+  concept shows each of its hazards in full above its body, the gravest
+  first. The page of a hazard shows its body as the box, without a title
+  in the box and without its description as a lead, and names the
+  concepts it applies to. The four colours of the levels are fixed and
+  belong to no style variant. A block `warning` in a body shows as a box,
+  with its level as the signal word when the level is not one of the
+  four. MCP gives `hazards` in `read_page` and the tool `bundle_hazards`.
+  The index has schema 5. In the examples with the profile the 15 hazards
+  of each manual stand under `safety/hazards/`, the pages that held them
+  name them with `has-hazard` by URN and got revision 2. The three blocks
+  of the level `environment` stay in their pages. One step of a list that
+  was a block became a sentence with a link to the hazard. In
+  `fina-scp-combined` the hazards stand once per language, in the folders
+  of the Fina S1. `fina-s1` and `fina-s2` are unchanged. Left open: a
+  mark for pages with hazards in the navigation, the search and the
+  graph.
+
+The next determination gets the letters GB.

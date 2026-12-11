@@ -3,7 +3,7 @@ type: Reference
 title: Finding codes
 description: Every finding code of the reading core with its severity, the rule of OKF it concerns, whether it decides conformance, and its English label.
 tags: [okf, findings, conformance]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T11:00:00Z" }
 ---
 
 # What a finding is
@@ -85,6 +85,9 @@ reports the errors of `parseSourceList()`.
 | `map-empty` | warning | OKF-Map |  | Map without structure |
 | `map-entry` | warning | OKF-Map |  | Map entry without target |
 | `map-cycle` | warning | OKF-Map |  | Maps in a cycle |
+| `hazard-level` | warning | OKF-Hazard |  | Hazard without a level |
+| `hazard-image` | warning | OKF-Hazard |  | Hazard image not found |
+| `hazard-block` | info | OKF-Hazard |  | Hazard block with an unknown key |
 | `scp-not-mapping` | error | SCP 0.2 |  | Profile block not readable |
 | `scp-key-unknown` | info | SCP 0.2 |  | Profile key unknown |
 | `scp-version-unknown` | warning | SCP 0.2 |  | Profile version unknown |
@@ -98,6 +101,7 @@ reports the errors of `parseSourceList()`.
 | `scp-relation-unknown` | info | SCP 0.2 |  | Relation type unknown |
 | `scp-relation-target` | warning | SCP 0.2 |  | Relation without target |
 | `scp-relation-cycle` | warning | SCP 0.2 |  | Relations in a cycle |
+| `scp-hazard-target` | info | SCP 0.2 |  | Hazard relation to a page of another type |
 | `scp-relation-superseded` | warning | SCP 0.2 |  | Replacement named twice |
 | `scp-revision-diverged` | warning | SCP 0.2 |  | Copies differ |
 | `scp-revision-decreased` | warning | SCP 0.2 |  | Revision went down |

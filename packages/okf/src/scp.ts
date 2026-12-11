@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { cycles } from "./cycles";
+import { EXTENSION_TYPES, extensionType } from "./extension-types";
 import type { FindingCode, LocalFinding } from "./findings";
 import { INDEX_FILE, resolve, type BundleFiles } from "./resolve";
 
@@ -31,6 +32,7 @@ export const RELATION_TYPES = {
   "variant-of": "has-variant",
   requires: "required-by",
   "see-also": "see-also",
+  "has-hazard": "hazard-of",
 } as const;
 
 export type RelationType = keyof typeof RELATION_TYPES;
@@ -354,6 +356,7 @@ export function readProfile(
 
   const relations = readRelations(pages, blocks, files, conceptFiles, report);
   checkRelationCycles(relations, fileOfId, report);
+  checkHazardTargets(relations, pages, fileOfId, report);
 
   return { profile: { version, lang: bundleLang, concepts, relations }, findings };
 }
@@ -472,6 +475,30 @@ function targetRef(
   if (isUrn(target.trim())) return { id: target.trim() };
   const r = resolve(from, target, files, { pathField: true });
   return r.kind === "page" && conceptFiles.has(r.file) ? { file: r.file } : null;
+}
+
+/**
+ * Reports each `has-hazard` whose hazard is a page of the bundle of another
+ * type than `OKF-Hazard`. A hazard named by an id that no page of the bundle
+ * carries may lie in another bundle and is left alone.
+ */
+function checkHazardTargets(
+  relations: ScpRelation[],
+  pages: readonly ScpPageInput[],
+  fileOfId: Map<string, string>,
+  report: Report,
+): void {
+  const typeOf = new Map(pages.map((p) => [p.file, p.frontMatter?.type]));
+  for (const r of relations) {
+    if (r.type !== "has-hazard") continue;
+    const file = "file" in r.to ? r.to.file : fileOfId.get(urnKey(r.to.id));
+    if (!file || extensionType(typeOf.get(file)) === "hazard") continue;
+    report(
+      "scp-hazard-target",
+      r.source,
+      `has-hazard names ${file}, which is not of the type ${EXTENSION_TYPES.hazard}.`,
+    );
+  }
 }
 
 /** Reports each cycle of `contains` or `supersedes` once, at a file in it. */

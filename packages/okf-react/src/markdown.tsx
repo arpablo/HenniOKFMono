@@ -8,7 +8,9 @@ import remarkGfm from "remark-gfm";
 import { format } from "./i18n";
 import type { Citation } from "@okfmono/okf/bundle";
 import { type BundleFiles, decideLink, resolve } from "@okfmono/okf/resolve";
+import { WARNING_BLOCK, readWarningBlock } from "@okfmono/okf/hazards";
 import { isImage } from "@okfmono/okf/media";
+import { type HazardLabels, HazardBox } from "./hazard-box";
 import type { MediaView } from "./media-view";
 import { slugify } from "@okfmono/okf/slug";
 
@@ -25,6 +27,11 @@ import { slugify } from "@okfmono/okf/slug";
  * A blockquote that opens with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`,
  * `[!WARNING]` or `[!CAUTION]` alone on its first line is an alert, as on
  * GitHub: it stands in the colour of its kind, under its title.
+ *
+ * A fenced block of the language `warning` is a safety message
+ * (`@okfmono/okf/hazards`): where the context asks for it (`warningBlocks`),
+ * it stands as a box with the signal word of its level, else as the code
+ * block it is.
  *
  * Footnotes keep what `remark-gfm` gives them: the `id` of the reference and
  * of the definition, `data-footnote-ref`, `data-footnote-backref` and the
@@ -51,6 +58,8 @@ export type RenderContext = {
   sanctionedLine: number | null;
   /** Element IDs on the places of the body; on unless set to false. */
   elementIds?: boolean;
+  /** Whether a fenced block of the language `warning` is shown as a safety message. */
+  warningBlocks?: boolean;
   labels: RenderLabels;
 };
 
@@ -71,6 +80,8 @@ export type RenderLabels = {
   sanctioned: string;
   /** The title of each kind of alert. */
   alerts: Record<AlertKind, string>;
+  /** The words of a safety message. */
+  hazards: HazardLabels;
 };
 
 /** The kinds of alert a blockquote may open with, as GitHub writes them: `> [!TIP]`. */
@@ -308,6 +319,40 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
       </div>
     ),
     pre: ({ node, children }) => {
+      // A safety message written into the text.
+      const code = node?.children.find(
+        (n): n is HastElement => n.type === "element" && n.tagName === "code",
+      );
+      const classes = code?.properties?.className;
+      if (
+        c.warningBlocks &&
+        code &&
+        Array.isArray(classes) &&
+        classes.includes(`language-${WARNING_BLOCK}`)
+      ) {
+        const w = readWarningBlock(hastText(code));
+        const image = (value: string | null) => {
+          const r = value ? resolve(c.file, value, c.files) : null;
+          return r?.kind === "asset" && isImage(r.file) ? c.media(r.file) : null;
+        };
+        return (
+          <HazardBox
+            level={w.level}
+            signal={w.signal}
+            title={w.title}
+            sign={image(w.sign)}
+            symbol={image(w.symbol)}
+            labels={c.labels.hazards}
+          >
+            {w.body && (
+              <OkfMarkdown
+                text={w.body}
+                context={{ ...c, elementIds: false, sanctionedLine: null }}
+              />
+            )}
+          </HazardBox>
+        );
+      }
       const block = (
         <pre role="region" aria-label={c.labels.codeBlock} tabIndex={0}>
           {children}

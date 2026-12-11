@@ -3,10 +3,10 @@ type: Specification
 title: Consumers
 description: What a reader that knows the profile does, and the findings it reports.
 tags: [profile, consumer, findings]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:b81c3e06-5d9f-4a27-9b40-e6f2a7c18d53
-  revision: 9
+  revision: 10
 ---
 
 # A reader that does not know the profile
@@ -62,7 +62,7 @@ keep, a warning one it SHOULD keep, an info a remark.
 | `scp-revision-decreased` | warning | the revision is lower than the reader saw before | shows the page; keeps the records |
 | `scp-lang-invalid` | error | `x-okf-scp.lang` is no BCP 47 tag | treats the language as unknown |
 | `scp-role-retired` | info | a concept has the key `x-okf-scp.role` of draft 0.1 | ignores the key, the `type` of the page decides what it is |
-| `scp-relation-shape`, `scp-relation-unknown`, `scp-relation-target`, `scp-relation-cycle`, `scp-relation-superseded` | error, info, warning | see [Relations](relations.md) | see there |
+| `scp-relation-shape`, `scp-relation-unknown`, `scp-relation-target`, `scp-hazard-target`, `scp-relation-cycle`, `scp-relation-superseded` | error, info, warning | see [Relations](relations.md) | see there |
 | `scp-translation-outdated` | info | a translation has a lower revision than another of its concept | shows the page with a notice |
 
 A finding of the profile never decides whether the bundle is conformant

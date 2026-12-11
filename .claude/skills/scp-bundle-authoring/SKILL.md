@@ -87,8 +87,8 @@ x-okf-scp:
 ```
 
 - Types `contains`/`part-of`, `supersedes`/`superseded-by`,
-  `variant-of`/`has-variant`, `requires`/`required-by` and the symmetric
-  `see-also`. Write each relation once, on the concept it belongs to
+  `variant-of`/`has-variant`, `requires`/`required-by`,
+  `has-hazard`/`hazard-of` and the symmetric `see-also`. Write each relation once, on the concept it belongs to
   best.
 - A target is a path (as an OKF path field, relative or from the root
   with a leading `/`, inside the bundle) or a URN (in any bundle).
@@ -96,6 +96,20 @@ x-okf-scp:
   of maps.
 - Whoever writes `supersedes` also marks the old concept as OKF asks,
   with `status: deprecated` and `superseded_by`.
+
+## Hazards (decision 73)
+
+- A safety message is a concept of its own with `type: OKF-Hazard` and
+  the block `x-okf-hazard` with `level` (`danger`, `warning`, `caution`
+  or `notice`) and, where needed, `sign`, `symbol` and `standard`. The
+  body is the message. Do not write the signal word: the viewer sets it
+  from the level in the language of the reader.
+- A concept names its hazards with `relations: { has-hazard: [...] }`,
+  by path or URN. Write it on the concept, not `hazard-of` on the
+  hazard. Nothing is inherited over `contains`.
+- Raise the revision of a concept that gains or loses a hazard.
+- The rules are in `manuals/okf-viewer-extensions/hazards.md`, an
+  example is `examples/fina-s1-scp/safety/hazards/`.
 
 ## Maps, skills and plugins (decision 73)
 

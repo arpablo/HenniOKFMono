@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Extensions
-description: Switching on and off what the viewer does beyond plain OKF, such as maps, skills as plugins and the OKF Structured Concept Profile.
+description: Switching on and off what the viewer does beyond plain OKF, such as maps, skills as plugins, hazards and the OKF Structured Concept Profile.
 tags: [manual, admins, extensions]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T09:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 ---
 
 # What an extension is
@@ -15,6 +15,7 @@ beyond that for pages of a certain type or with a certain key.
 | --- | --- | --- |
 | Maps | pages of the type `OKF-Map` | offers the map as a table of contents under "Contents by" |
 | Skills and plugins | pages of the types `OKF-Skill` and `OKF-Plugin` | offers them as plugins for Claude Code and Codex |
+| Hazards | pages of the type `OKF-Hazard` and blocks `warning` in a text | shows a safety message as a box, on its page and on every page it belongs to |
 | Structured Concept Profile | the key `x-okf-scp` | shows the panel "Concept" with copies, translations and newer revisions |
 
 [Concepts with an id](../guests/concepts.md) and
@@ -23,7 +24,7 @@ see of them.
 
 # Switching an extension
 
-The gear, then **Extensions**, lists the three with their state. The
+The gear, then **Extensions**, lists the four with their state. The
 button of an extension switches it off or on. Every extension is on until
 you switch it off.
 
@@ -41,6 +42,9 @@ extension are not reported.
 * **Skills and plugins off.** The menu has no entry "Plugins", and the
   page and the downloads of the plugins answer "not found". An agent that
   installed a plugin keeps it but gets no update.
+* **Hazards off.** A hazard is an ordinary page, no page shows the box of
+  a hazard, and a block `warning` is a code block. The tool
+  `bundle_hazards` of MCP is gone.
 * **Structured Concept Profile off.** No page shows the panel "Concept",
   an address `/concept/<id>` answers "not found", and the tool
   `find_concept` of MCP is gone. Comments and ratings stay on their pages.

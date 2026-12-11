@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-react"
 description: React components for a page of an OKF bundle and for the pages around it (findings, sources, navigation, the reading view with its folding contents, "Linked from", search results, the tag cloud, the graph, the image viewer, accounts with the user management, comments, and star ratings with the favorites), the shared style sheet for Tailwind CSS 4, the labels in English and German, and the rules the components keep.
 tags: [package, react, rendering, i18n, trust, tailwind, graph, tags]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T11:00:00Z" }
 ---
 
 # What it is for
@@ -26,7 +26,7 @@ which needs Tailwind CSS 4.
 
 | Module | What | Main exports |
 | --- | --- | --- |
-| `markdown` | the body as React elements: CommonMark with GFM, every link and image through the one resolver, footnotes kept and joined to sources, alerts of GitHub in the colour of their kind, headings one level down with ids, element ids on the places of the body | `OkfMarkdown`, `RenderContext`, `RenderLabels`, `ALERT_KINDS`, `AlertKind`, `headingId()`, `placeId()` |
+| `markdown` | the body as React elements: CommonMark with GFM, every link and image through the one resolver, footnotes kept and joined to sources, alerts of GitHub in the colour of their kind, a fenced block of the language `warning` as a `HazardBox` while `RenderContext.warningBlocks` is set, headings one level down with ids, element ids on the places of the body | `OkfMarkdown`, `RenderContext`, `RenderLabels`, `ALERT_KINDS`, `AlertKind`, `headingId()`, `placeId()` |
 | `trust` | badges, the deprecated banner, the notice "due for review", the sources panel and the provenance panel | `Badges`, `DeprecatedBanner`, `StaleNotice`, `SourcesPanel`, `ProvenancePanel`, `ActorView`, `SourceCredibility`, `PROVENANCE_ID`, `SOURCES_ID` |
 | `tier-badge` | the badge of a trust tier that opens the provenance panel, through `revealElement` also where it stands in the panel of the page (client) | `TierBadge`, `TierIcon` |
 | `concept-panel` | the panel "Concept" of a page under the OKF Structured Concept Profile. It shows the concept id with a link to its places, revision and language, the relations by their name as seen from the page, "Also in" with the copies in other bundles and the number of their comments, and the translations by language (`pageRelations()`, `conceptCopies()`). `NewerRevisionNotice` stands above the body when the concept has a higher revision elsewhere | `ConceptPanel`, `NewerRevisionNotice`, `CopyCommentCount` |
@@ -65,7 +65,8 @@ which needs Tailwind CSS 4.
 | `styles.css` | the shared style sheet for Tailwind CSS 4: `@source`, the tokens `okf`, the rules of the classes `okf-*` | (a CSS file) |
 | `markers` | the compact markers of a list entry (tier, deprecated, stale, malformed) and the same as words | `CompactMarkers`, `outlineSuffix()` |
 | `time` | an instant in UTC in the language of the UI, the raw value as tooltip | `Instant`, `formatInstant()` |
-| `icons` | the line icons of actors, tiers and lifecycle, of the tools of a bundle (graph, tags, types, findings, plugins), and the cross that closes a dialog | `PersonIcon`, `GroupIcon`, `GearIcon`, `ToolIcon`, `ReviewedIcon`, `ConfirmedIcon`, `UnverifiedIcon`, `ClockIcon`, `ArchiveIcon`, `DraftIcon`, `SpeechIcon`, `CloseIcon`, `GraphIcon`, `TagIcon`, `TypeIcon`, `PluginIcon` |
+| `hazard-box` | the box of a safety message in the colour of its level, with the signal word in the language of the reader, a sign and a symbol where given. The colours are fixed and belong to no style variant | `HazardBox`, `HazardLabels` |
+| `icons` | the line icons of actors, tiers and lifecycle, of the tools of a bundle (graph, tags, types, findings, plugins, hazards), and the cross that closes a dialog | `PersonIcon`, `GroupIcon`, `GearIcon`, `ToolIcon`, `ReviewedIcon`, `ConfirmedIcon`, `UnverifiedIcon`, `ClockIcon`, `ArchiveIcon`, `DraftIcon`, `SpeechIcon`, `CloseIcon`, `GraphIcon`, `TagIcon`, `TypeIcon`, `PluginIcon`, `HazardIcon` |
 | `fill` | placeholders of a label filled with React nodes | `fill()` |
 | `status` | (client) the rows of the page `/status` and the button "Read now" with its message, a server action in the shape of `useActionState` | `StatusRows`, `StatusRow`, `ReadNowButton`, `ReadState`, `ReadAction` |
 | `ratings` | (client) the stars at the end of a page: the average for everyone, a group of radio buttons with arrow keys for whoever rates, saved through a server action without losing a choice made while saving, or the way to sign in; the list of favorites with a slider that keeps `min` in the address and marks a page no longer there | `RatingLine`, `RateAction`, `FavoriteList`, `FavoriteView`, `StarRow`, `Star`, `starWord()`, `averageText()`, `summaryText()` |

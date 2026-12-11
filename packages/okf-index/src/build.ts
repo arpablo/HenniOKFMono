@@ -172,9 +172,10 @@ export function buildIndex(
          generated, verified, status_raw, status_effective, superseded_raw, superseded_page,
          superseded, stale_after_raw, stale_after, sources, usage_window, contract, citations,
          extension_keys, has_extensions, front_matter, fingerprint, size, body_line, scp_id,
-         scp_key, scp_revision, scp_lang, scp_text)
+         scp_key, scp_revision, scp_lang, scp_text, hazard, hazard_level, hazard_sign,
+         hazard_symbol, hazard_standard)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
-         ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     );
     const insertEdge = db.prepare(
       "INSERT INTO edge (bundle, from_page, to_page, kind) VALUES (?, ?, ?, ?)",
@@ -257,9 +258,11 @@ export function buildIndex(
           b.profile?.lang ?? null,
         );
         const conceptByFile = new Map((b.profile?.concepts ?? []).map((c) => [c.file, c]));
+        const hazardByFile = new Map(b.hazards.map((h) => [h.file, h]));
         for (const p of b.pages) {
           const m = p.meta;
           const c = conceptByFile.get(p.file);
+          const h = hazardByFile.get(p.file);
           insertPage.run(
             slug,
             p.pageId,
@@ -304,6 +307,11 @@ export function buildIndex(
             c ? (c.revision ?? 1) : null,
             c?.lang ?? null,
             c?.text ?? null,
+            h ? 1 : 0,
+            h?.level ?? null,
+            h?.sign ?? null,
+            h?.symbol ?? null,
+            h?.standard ?? null,
           );
         }
         for (const e of b.edges) insertEdge.run(slug, e.from, e.to, e.kind);

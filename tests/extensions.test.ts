@@ -75,10 +75,10 @@ const tools = async () =>
   );
 
 describe("the register", () => {
-  it("names maps, skills and the profile, each type in one extension", () => {
-    expect([...EXTENSION_IDS]).toEqual(["maps", "skills", "scp"]);
+  it("names maps, skills, hazards and the profile, each type in one extension", () => {
+    expect([...EXTENSION_IDS]).toEqual(["maps", "skills", "hazards", "scp"]);
     expect(EXTENSIONS.map((e) => e.id)).toEqual([...EXTENSION_IDS]);
-    expect(extensionList(ALL_EXTENSIONS)).toEqual(["maps", "skills", "scp"]);
+    expect(extensionList(ALL_EXTENSIONS)).toEqual(["maps", "skills", "hazards", "scp"]);
     expect(extensionList(extensionSet(["scp", "nothing", 7, "maps"]))).toEqual(["maps", "scp"]);
   });
 
@@ -97,11 +97,11 @@ describe("the reader", () => {
     new Set(read(name, on).findings.map((f) => f.code.split("-")[0]));
 
   it("reads no profile and reports none of its findings while it is off", () => {
-    expect(read("fina-s1-scp", ["maps", "skills", "scp"]).profile).not.toBeNull();
+    expect(read("fina-s1-scp", ["maps", "skills", "hazards", "scp"]).profile).not.toBeNull();
     const off = read("fina-s1-scp", ["maps", "skills"]);
     expect(off.profile).toBeNull();
     expect(off.maps.length).toBeGreaterThan(0);
-    expect(prefixes("faulty-scp", ["maps", "skills", "scp"]).has("scp")).toBe(true);
+    expect(prefixes("faulty-scp", ["maps", "skills", "hazards", "scp"]).has("scp")).toBe(true);
     expect(prefixes("faulty-scp", ["maps", "skills"]).has("scp")).toBe(false);
   });
 
@@ -116,7 +116,7 @@ describe("the reader", () => {
 describe("the index", () => {
   it("has every extension on unless told otherwise", async () => {
     build();
-    expect(extensionList(indexExtensions())).toEqual(["maps", "skills", "scp"]);
+    expect(extensionList(indexExtensions())).toEqual(["maps", "skills", "hazards", "scp"]);
     expect(pageByRoute("fina-s1-scp", "first-espresso")?.extension).toBe("map");
     expect(bundleMaps("fina-s1-scp").length).toBe(1);
     expect(getBundle("fina-s1-scp")?.scpVersion).toBe("0.2");

@@ -3,40 +3,20 @@ type: Procedure
 title: Descaling
 description: The descaling programme step by step, with amounts and duration.
 tags: [descaling, limescale, descaler]
-generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:7218ef75-aa53-4d95-a094-faf9e2fbfd15
-  revision: 1
+  revision: 2
+  relations:
+    has-hazard:
+      - urn:uuid:8f7db21b-4473-47c6-b5c2-c49961b42b2c
+      - urn:uuid:ef353429-40b2-4790-84b0-e173be0a92ee
 ---
 
 When the limescale crystal lights up on the display, the machine must be
 descaled. You can still make about 20 shots, then the machine locks the
 espresso until it has been descaled. The programme takes about 40 minutes
 and runs on its own. You only have to change the tank twice.
-
-```warning
-level: caution
-signal: CAUTION
-title: Irritation from descaler
-sign: ../images/safety-alert.svg
-standard: iso_7010
-
-Descaler contains acid. It irritates skin and eyes.
-
-- Wear protective gloves when you handle descaler.
-- Rinse splashes on the skin or in the eyes immediately with plenty of water.
-```
-
-```warning
-level: notice
-signal: NOTICE
-title: Damage from the wrong descaler
-standard: iso_7010
-
-Vinegar and vinegar essence attack the gaskets. Citric acid can settle in the pipes when heated.
-
-- Use only the Fina descaler or a liquid descaler for espresso machines based on lactic acid.
-```
 
 ![The Fina S1 with a filled water tank, a glass jug under the group head and the steam wand, and a bottle of descaler](../images/descaling.jpg)
 

@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { readBundle } from "@okfmono/okf/bundle";
 import { extensionType } from "@okfmono/okf/extension-types";
+import { HAZARD_KEY } from "@okfmono/okf/hazards";
 import { conformance, FINDING_CODES, severityOf } from "@okfmono/okf/findings";
 import { parseFrontMatter } from "@okfmono/okf/front-matter";
 import { buildIndex } from "@okfmono/okf-index/build";
@@ -97,14 +98,21 @@ describe("the example bundles", () => {
     expect(bundle.pages.length).toBeGreaterThan(5);
   });
 
-  it.each([...BUNDLES, ...FAULTY])("%s carries no key x-…", (name) => {
-    for (const file of markdownFiles(path.join(EXAMPLES, name))) {
-      const fm = parseFrontMatter(fs.readFileSync(file, "utf8"));
-      if (fm.state !== "ok") continue;
-      const keys = Object.keys(fm.data).filter((k) => k.startsWith("x-") && k !== PROFILE_KEY);
-      expect(keys, path.relative(EXAMPLES, file)).toEqual([]);
-    }
-  });
+  it.each([...BUNDLES, ...FAULTY])(
+    "%s carries no key x- but those of the extensions",
+    (name) => {
+      for (const file of markdownFiles(path.join(EXAMPLES, name))) {
+        const fm = parseFrontMatter(fs.readFileSync(file, "utf8"));
+        if (fm.state !== "ok") continue;
+        const keys = Object.keys(fm.data).filter(
+          (k) => k.startsWith("x-") && k !== PROFILE_KEY,
+        );
+        // The block of a hazard stands only on a page of the type OKF-Hazard.
+        const own = extensionType(fm.data.type) === "hazard" ? [HAZARD_KEY] : [];
+        expect(keys, path.relative(EXAMPLES, file)).toEqual(own);
+      }
+    },
+  );
 });
 
 describe("the bundle of review skills", () => {
@@ -156,15 +164,58 @@ function content(file: string): string {
   return text(file).replaceAll("Fina S1", "Fina S2");
 }
 
+/** A block `warning` of one of the four levels, with the number of a list item it may stand in. */
+const HAZARD_BLOCK =
+  /^([ \t]*)(\d+\. )?```warning\n[ \t]*level: (?:danger|warning|caution|notice)\n[^]*?\n[ \t]*```[ \t]*\n\n?/gm;
+
+/** Whether a file of an origin holds a safety message that became a hazard in the copy. */
+function hasHazardBlock(file: string): boolean {
+  return fs.readFileSync(file, "utf8").search(HAZARD_BLOCK) !== -1;
+}
+
+/**
+ * The text of a page of an origin as its copy has it: without the safety
+ * messages, which are pages of their own there. A message that was a step
+ * of a list leaves the step, which the copy fills with a link to the hazard.
+ */
+function withoutHazards(value: string): string {
+  return (
+    value
+      .replace(HAZARD_BLOCK, (_, indent: string, item?: string) =>
+        item ? `${indent}${item}HAZARD\n\n` : "",
+      )
+      .replace(/^(\d+\. )Mind the hazard \[.*$/m, "$1HAZARD")
+      .trimEnd() + "\n"
+  );
+}
+
 describe("the copies with the Structured Concept Profile", () => {
-  it.each(PROFILED)("%s is %s with the profile and nothing else", (copy, origin) => {
-    for (const [file] of frontMatters(origin)) {
-      if (file === "index.md") continue;
-      expect(content(path.join(EXAMPLES, copy, file)), file).toBe(
-        content(path.join(EXAMPLES, origin, file)),
+  it.each(PROFILED)(
+    "%s is %s with the profile and its safety messages as hazards",
+    (copy, origin) => {
+      let moved = 0;
+      for (const [file] of frontMatters(origin)) {
+        if (file === "index.md") continue;
+        if (hasHazardBlock(path.join(EXAMPLES, origin, file))) moved++;
+        expect(withoutHazards(content(path.join(EXAMPLES, copy, file))), file).toBe(
+          withoutHazards(content(path.join(EXAMPLES, origin, file))),
+        );
+      }
+      expect(moved).toBe(12);
+      const bundle = readBundle(path.join(EXAMPLES, copy), copy);
+      expect(bundle.hazards.length).toBe(15);
+      expect(bundle.hazards.every((h) => h.level !== null && h.standard === "iso_7010")).toBe(
+        true,
       );
-    }
-  });
+      // Each hazard belongs to the page that held it.
+      const named = new Set(
+        (bundle.profile?.relations ?? [])
+          .filter((r) => r.type === "has-hazard")
+          .map((r) => ("file" in r.to ? r.to.file : r.to.id)),
+      );
+      expect(named.size).toBe(15);
+    },
+  );
 
   it.each(PROFILED)("%s declares the profile and gives every concept a URN", (copy) => {
     const all = frontMatters(copy);
@@ -176,7 +227,10 @@ describe("the copies with the Structured Concept Profile", () => {
       expect(map.id, file).toMatch(
         /^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
       );
-      expect(map.revision, file).toBe(1);
+      // A page whose safety messages moved to hazards changed, so its revision rose.
+      const origin = path.join(EXAMPLES, copy.replace("-scp", ""), file);
+      const changed = fs.existsSync(origin) && hasHazardBlock(origin);
+      expect(map.revision, file).toBe(changed ? 2 : 1);
       expect(ids.has(map.id), file).toBe(false);
       ids.add(map.id);
     }
@@ -396,10 +450,14 @@ const FAULTY_CODES: Record<string, string[]> = {
   ],
   "faulty-okf-no-index": ["index-missing", "okf-version-missing", "path-fallback"],
   "faulty-scp": [
+    "hazard-block",
+    "hazard-image",
+    "hazard-level",
     "map-cycle",
     "map-empty",
     "map-entry",
     "not-a-concept",
+    "scp-hazard-target",
     "scp-id-duplicate",
     "scp-id-invalid",
     "scp-id-outside",

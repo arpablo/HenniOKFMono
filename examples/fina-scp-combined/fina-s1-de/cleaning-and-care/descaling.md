@@ -3,41 +3,21 @@ type: Procedure
 title: Entkalken
 description: Das Entkalkungsprogramm Schritt für Schritt, mit Mengen und Dauer.
 tags: [Entkalken, Kalk, Entkalker]
-generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:7218ef75-aa53-4d95-a094-faf9e2fbfd15
-  revision: 1
+  revision: 2
   lang: de
+  relations:
+    has-hazard:
+      - urn:uuid:8f7db21b-4473-47c6-b5c2-c49961b42b2c
+      - urn:uuid:ef353429-40b2-4790-84b0-e173be0a92ee
 ---
 
 Wenn der Kalkkristall im Display leuchtet, muss die Maschine entkalkt
 werden. Sie können noch etwa 20 Bezüge machen, dann sperrt die Maschine den
 Espresso, bis sie entkalkt ist. Das Programm dauert etwa 40 Minuten und
 läuft von selbst. Sie müssen nur zweimal den Tank wechseln.
-
-```warning
-level: caution
-signal: VORSICHT
-title: Reizung durch Entkalker
-sign: ../images/safety-alert.svg
-standard: iso_7010
-
-Entkalker enthält Säure. Er reizt Haut und Augen.
-
-- Tragen Sie Schutzhandschuhe, wenn Sie mit Entkalker umgehen.
-- Spülen Sie Spritzer auf der Haut oder in den Augen sofort mit viel Wasser ab.
-```
-
-```warning
-level: notice
-signal: HINWEIS
-title: Schäden durch falschen Entkalker
-standard: iso_7010
-
-Essig und Essigessenz greifen die Dichtungen an. Zitronensäure kann sich beim Erhitzen in den Leitungen absetzen.
-
-- Verwenden Sie nur den Fina-Entkalker oder einen flüssigen Entkalker für Espressomaschinen auf Milchsäurebasis.
-```
 
 ![Die Fina S1 mit gefülltem Wassertank, einer Glaskanne unter Brühgruppe und Dampflanze und einer Flasche Entkalker](../images/descaling.jpg)
 

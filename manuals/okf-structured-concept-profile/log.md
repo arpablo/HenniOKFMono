@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-11
+* **Update**: [Relations](rules/relations.md) gains the relation `has-hazard` with the inverse `hazard-of`. It joins a concept with a hazard, a concept of the type `OKF-Hazard`. A hazard is not inherited through `contains`, and a target of another type raises `scp-hazard-target`. [Consumers](rules/consumers.md) follows.
 * **Update**: draft 0.2. The key `role` is retired, and maps, skills and plugins are no part of the profile. Their `type` marks them (`OKF-Map`, `OKF-Skill`, `OKF-Plugin`), in a bundle with or without the profile. A reader reports `scp-role-retired` for a page that still writes the key. The pages "Maps" and "Skills and plugins" moved to the bundle "Extension types of the OKF Viewer" and keep their concept ids. [Overview](overview.md), [Consumers](rules/consumers.md), [Relations](rules/relations.md), [Declaring the profile](rules/declaration.md), [Examples](examples.md) and [Open questions](open-questions.md) follow.
 
 ## 2026-12-10

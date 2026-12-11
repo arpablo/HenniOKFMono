@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-11
+* **Update**: the safety messages are pages of their own of the type `OKF-Hazard` under [Hazards](safety/hazards/index.md), each with its level in `x-okf-hazard`. The pages that held them name them with the relation `has-hazard` and carry a higher revision. The three notes on the environment stay in the text as blocks.
+
 ## 2026-12-10
 * **Create**: [Your first espresso](first-espresso.md), a reading path from unpacking the machine to the first cup. It is a map (`type: OKF-Map`) and the same in both manuals.
 

@@ -51,12 +51,15 @@ export const de: Texts = {
     names: {
       maps: "Maps",
       skills: "Skills und Plugins",
+      hazards: "Gefahrenhinweise",
       scp: "Structured Concept Profile",
     },
     texts: {
       maps: "Eine Seite vom Typ OKF-Map gibt den Seiten ihres Bundles eine andere Ordnung als die Ordner. Der Viewer bietet sie als Inhaltsverzeichnis an.",
       skills:
         "Seiten der Typen OKF-Skill und OKF-Plugin enthalten Anweisungen für einen Agenten. Der Viewer bietet sie als Plugins für Claude Code und Codex an.",
+      hazards:
+        "Eine Seite vom Typ OKF-Hazard ist ein Sicherheitshinweis. Der Viewer zeigt ihn als Box mit Signalwort, auf seiner eigenen Seite und auf jeder Seite, zu der er gehört. Blöcke der Sprache warning im Text werden ebenfalls zu solchen Boxen.",
       scp: "Konzept-ids, Revisionen, Sprachen und Relationen zwischen Konzepten. Der Viewer zeigt Kopien, Übersetzungen und neuere Revisionen einer Seite.",
     },
   },
@@ -106,6 +109,8 @@ export const de: Texts = {
     findingsShort: "Befunde",
     plugins: "Plugins des Bundles",
     pluginsShort: "Plugins",
+    hazards: "Gefahrenhinweise des Bundles",
+    hazardsShort: "Gefahren",
     inFolders: "In Ordnern",
     structure: "Gliederung",
     folders: "Ordner",
@@ -300,6 +305,15 @@ export const de: Texts = {
     download: "Zip-Datei",
     onSkill: "Diesen Skill gibt es in einem Plugin für Claude Code und Codex.",
     onPlugin: "Dieses Plugin gibt es für Claude Code und Codex.",
+  },
+  hazards: {
+    title: "Gefahrenhinweise von {bundle}",
+    back: "Zurück zu {bundle}",
+    text: "Die Sicherheitshinweise dieses Bundles, die schwersten zuerst, jeder mit den Seiten, zu denen er gehört.",
+    none: "Dieses Bundle enthält keinen Gefahrenhinweis.",
+    appliesTo: "Gilt für",
+    noConcept: "Keine Seite nennt diesen Gefahrenhinweis.",
+    onPage: "Gefahrenhinweise dieser Seite",
   },
   bundleFindings: {
     title: "Befunde von {bundle}",

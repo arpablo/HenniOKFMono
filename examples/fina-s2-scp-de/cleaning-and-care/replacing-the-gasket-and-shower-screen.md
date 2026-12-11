@@ -3,10 +3,13 @@ type: Procedure
 title: Dichtung und Duschsieb wechseln
 description: Wann und wie Sie die Verschleißteile der Brühgruppe wechseln.
 tags: [Dichtung, Duschsieb, Verschleißteile]
-generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:14ea506f-4694-4482-9a63-67f62403260e
-  revision: 1
+  revision: 2
+  relations:
+    has-hazard:
+      - urn:uuid:11035897-6882-4c49-a096-326e7b254159
 ---
 
 ![Schraube, Duschsieb, Brühgruppendichtung und Gruppenbürste übereinander angeordnet](../images/wear-parts.jpg)
@@ -21,18 +24,7 @@ Teile gibt es zusammen als Wartungsset beim
 
 # Dichtung und Duschsieb wechseln
 
-1. ```warning
-   level: caution
-   signal: VORSICHT
-   title: Verbrennungsgefahr an der Brühgruppe
-   sign: ../images/safety-alert.svg
-   symbol: ../images/symbol-hot-surface.svg
-   standard: iso_7010
-
-   Die Brühgruppe hält ihre Wärme lange.
-
-   - Prüfen Sie mit dem Handrücken, ob die Brühgruppe abgekühlt ist.
-   ```
+1. Beachten Sie vor Beginn den Gefahrenhinweis [Verbrennungsgefahr an der Brühgruppe](../safety/hazards/risk-of-burns-at-the-group-head.md).
 
    Schalten Sie die Maschine aus, ziehen Sie den Netzstecker und lassen Sie die Maschine 60 Minuten abkühlen.
 

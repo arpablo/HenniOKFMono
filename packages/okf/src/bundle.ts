@@ -16,6 +16,7 @@ import {
 } from "./metadata";
 import { type OutlineNode, buildOutline } from "./outline";
 import { type ExtensionSet, ALL_EXTENSIONS } from "./extensions";
+import { type BundleHazard, readHazards } from "./hazards";
 import { type BundleMap, readMaps } from "./maps";
 import { type ScpProfile, readProfile } from "./scp";
 import {
@@ -207,6 +208,8 @@ export type ReadBundle = {
   profile: ScpProfile | null;
   /** The maps of the bundle: its concepts of the type `OKF-Map` (`maps.ts`). */
   maps: BundleMap[];
+  /** The hazards of the bundle: its concepts of the type `OKF-Hazard` (`hazards.ts`). */
+  hazards: BundleHazard[];
   findings: LocalFinding[];
 };
 
@@ -688,6 +691,13 @@ export function readBundle(
         files,
       );
   findings.push(...maps.findings);
+  const hazards = !extensions.has("hazards")
+    ? { hazards: [], findings: [] }
+    : readHazards(
+        pages.map((p) => ({ file: p.file, kind: p.kind, frontMatter: p.frontMatter })),
+        files,
+      );
+  findings.push(...hazards.findings);
 
   return {
     directory,
@@ -710,6 +720,7 @@ export function readBundle(
     rootFrontMatter: rootData,
     profile: scp.profile,
     maps: maps.maps,
+    hazards: hazards.hazards,
     findings,
   };
 }

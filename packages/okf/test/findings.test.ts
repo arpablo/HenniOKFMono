@@ -48,6 +48,7 @@ describe("finding codes", () => {
       "attester-missing",
       "extension-unprefixed",
       "footnote-source",
+      "hazard-block",
       "link-broken",
       "link-scheme",
       "media-type",
@@ -70,6 +71,7 @@ describe("finding codes", () => {
       "scp-revision-invalid",
     ]);
     expect(scp("info")).toEqual([
+      "scp-hazard-target",
       "scp-key-unknown",
       "scp-relation-unknown",
       "scp-role-retired",

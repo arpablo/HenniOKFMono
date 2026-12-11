@@ -3,10 +3,13 @@ type: Procedure
 title: First use
 description: How you fill the machine with water and rinse it through before the first espresso.
 tags: [setup, first use, rinsing]
-generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:df661102-5e38-4605-bbf2-4eefe6b8ab81
-  revision: 1
+  revision: 2
+  relations:
+    has-hazard:
+      - urn:uuid:4e0c2bb5-f1fe-4626-9acd-6d67b6551384
 ---
 
 On first use, the boiler and the pipes are empty. The machine fills them
@@ -44,16 +47,3 @@ production. Allow about 15 minutes.
 10. Empty the containers and the drip tray.
 
 **Result:** The machine is rinsed and ready for the first espresso.
-
-```warning
-level: warning
-signal: WARNING
-title: Risk of scalding during rinsing
-sign: ../images/safety-alert.svg
-standard: iso_7010
-
-The rinsing water is hotter than 90 °C.
-
-- Keep your hands away from the group head and the steam wand while water is coming out.
-- Empty the containers only when the water has cooled down.
-```

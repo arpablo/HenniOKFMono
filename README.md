@@ -55,7 +55,8 @@ and OKF in plain words for beginners, the OKF Viewer Manual
 guests, users, admins and language models, with the quick installation
 and the installation with Docker, the article Introducing the OKF Viewer,
 the draft of the OKF Structured Concept Profile and the types of the
-extensions of the viewer, `OKF-Map`, `OKF-Skill` and `OKF-Plugin`.
+extensions of the viewer, `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and
+`OKF-Hazard`.
 
 Licensed under the Apache License 2.0; see [LICENSE](LICENSE) and
 [NOTICE](NOTICE).

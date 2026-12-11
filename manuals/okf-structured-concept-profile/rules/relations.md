@@ -3,10 +3,10 @@ type: Specification
 title: Relations
 description: "Classified links in the front matter: x-okf-scp.relations names how a concept relates to others, from a small vocabulary; one direction is written, the inverse is derived."
 tags: [profile, relations, links, graph]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:56bf80aa-de45-48c1-9189-b4f358848f0a
-  revision: 2
+  revision: 3
 ---
 
 # What a relation is
@@ -42,6 +42,7 @@ derives:
 | `variant-of` | `has-variant` | this concept is a variant of the target: the same thing for another model, edition or case |
 | `requires` | `required-by` | the target must be known or done before this concept |
 | `see-also` | `see-also` | the target is worth reading beside this one; the relation is symmetric |
+| `has-hazard` | `hazard-of` | the target is a hazard that is connected with this concept: a safety message people and agents must know before they act on it |
 
 **One relation, two names.** A producer MAY write a relation under its
 type or under its inverse on the other concept: `contains: [b]` on `a`
@@ -79,6 +80,21 @@ bundles. A target that leads to no concept is reported with
 * **Links.** A relation is no link of the body and does not replace one.
   A reader MAY show relations in the graph, as edges of their type.
 
+# Relations and hazards
+
+`has-hazard` joins a concept with a **hazard**, a concept of the type
+`OKF-Hazard` that holds a safety message. The type is an extension of
+the OKF Viewer and no part of the profile. The bundle
+"Extension types of the OKF Viewer" describes it.
+
+* The target SHOULD be a concept of the type `OKF-Hazard`. A target of
+  another type is kept and reported with `scp-hazard-target`.
+* The target MAY be a concept id of another bundle. So a maker can keep
+  its hazards in one bundle and name them from every manual.
+* A hazard is **not inherited** through `contains`. When a part has a
+  hazard, the whole does not have it by itself. A producer who means the
+  whole names the hazard there as well.
+
 # Relations and maps
 
 `contains` describes the **matter**: what is a part of what in the
@@ -107,5 +123,6 @@ The two are independent: a map does not state `contains`, and a
 | `scp-relation-shape` | error | `relations` is no mapping, or a target is no string |
 | `scp-relation-unknown` | info | a relation type outside the vocabulary |
 | `scp-relation-target` | warning | a target leads to no concept, or a path leads out of the bundle |
+| `scp-hazard-target` | info | `has-hazard` names a concept of the bundle that is not of the type `OKF-Hazard` |
 | `scp-relation-cycle` | warning | `contains` or `supersedes` leads back to the concept |
 | `scp-relation-superseded` | warning | `supersedes` names a concept whose OKF `superseded_by` names another |

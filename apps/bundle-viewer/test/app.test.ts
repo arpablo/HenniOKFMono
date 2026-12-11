@@ -841,8 +841,12 @@ describe("the extensions", () => {
   it("are all on until the admin switches one off, and the file keeps the choice", async () => {
     const dir = await library();
     const config = readConfig();
-    expect(extensionList(readExtensions(config))).toEqual(["maps", "skills", "scp"]);
-    expect(extensionList(switchExtension(config, "skills", false))).toEqual(["maps", "scp"]);
+    expect(extensionList(readExtensions(config))).toEqual(["maps", "skills", "hazards", "scp"]);
+    expect(extensionList(switchExtension(config, "skills", false))).toEqual([
+      "maps",
+      "hazards",
+      "scp",
+    ]);
     expect(
       JSON.parse(fs.readFileSync(path.join(dir, "data", "extensions.json"), "utf8")),
     ).toEqual({ off: ["skills"] });
@@ -851,14 +855,15 @@ describe("the extensions", () => {
     expect(extensionList(switchExtension(config, "skills", true))).toEqual([
       "maps",
       "skills",
+      "hazards",
       "scp",
     ]);
     expect(() => switchExtension(config, "nothing", false)).toThrow(ExtensionRejected);
     // A file that says nothing usable leaves every extension on.
     fs.writeFileSync(path.join(dir, "data", "extensions.json"), "{ not json");
-    expect(readExtensions(config).size).toBe(3);
+    expect(readExtensions(config).size).toBe(4);
     fs.writeFileSync(path.join(dir, "data", "extensions.json"), '{"off":["later","scp"]}');
-    expect(extensionList(readExtensions(config))).toEqual(["maps", "skills"]);
+    expect(extensionList(readExtensions(config))).toEqual(["maps", "skills", "hazards"]);
   });
 
   it("build the index anew when one is switched", async () => {

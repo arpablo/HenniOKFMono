@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-mcp"
 description: An MCP server that reads the index of OKF bundles and, where the application hands over its comments, reads and writes comments, for agents with the API key of an account with the role agent, in the protocol 2026-07-28 with the skills extension and, for older clients, in Streamable HTTP of the 2025 era without a session.
 tags: [package, mcp, agents, skills, search]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T09:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T11:00:00Z" }
 ---
 
 # What it is for
@@ -31,7 +31,7 @@ accounts is in [Accounts, comments and MCP](../concepts/accounts-and-mcp.md).
 | --- | --- |
 | `list_bundles` | the bundles with title, OKF version, page count, conformance and the profile a bundle declares |
 | `search` | the full-text search, by bundle and type, at most `MCP_LIMIT` (50) hits |
-| `read_page` | a page by bundle and route: front matter, trust tier, lifecycle, staleness and body. For a concept with an id also `concept`, with id, revision, language, relations, copies, translations and a page of a higher revision, as far as the agent may see their bundles |
+| `read_page` | a page by bundle and route: front matter, trust tier, lifecycle, staleness and body. For a concept with an id also `concept`, with id, revision, language, relations, copies, translations and a page of a higher revision, as far as the agent may see their bundles. `hazards` lists the hazards that belong to the page, the gravest first, each with level, title, description, bundle, route and `uri` |
 | `page_links` | the links out of a page and into it |
 | `bundle_outline` | the outline of a bundle |
 | `list_tags` | the tags of a bundle with their counts |
@@ -39,6 +39,7 @@ accounts is in [Accounts, comments and MCP](../concepts/accounts-and-mcp.md).
 | `pages_with_tag` | the pages with a tag |
 | `find_concept` | every page that carries a concept id of the OKF Structured Concept Profile, in every bundle the agent may see, the highest revision first, each with the `type` of its page |
 | `bundle_maps` | the maps of a bundle, its concepts of the type `OKF-Map`, each with its entries nested and in order |
+| `bundle_hazards` | the hazards of a bundle, its concepts of the type `OKF-Hazard`, the gravest first, each with its level and the pages it applies to |
 | `list_comments` | the comments the account may see, the latest change first, by bundle, page and state (open by default, `archived`, `all`), with `limit` (at most 50) and `offset`; each with page, `uri`, place, state, author, text and replies |
 | `get_comment` | one comment by its number |
 | `comment_on_page` | a new comment on a whole page, as the account |
@@ -121,7 +122,8 @@ refusal of the store as an error, in both protocols.
 # Extensions
 
 The server registers `find_concept` only while the extension `scp` was on
-when the index was built, and `bundle_maps` only while `maps` was
+when the index was built, `bundle_maps` only while `maps` was and
+`bundle_hazards` only while `hazards` was
 (`extensionOn()` of `@okfmono/okf-index/read`). `agentInstructions()` takes
-`extensions` and leaves the rows of these two tools out of its table
-accordingly. The skill `okf-reading` keeps its sections on both.
+`extensions` and leaves the rows of these tools out of its table
+accordingly. The skill `okf-reading` keeps its sections on all three.

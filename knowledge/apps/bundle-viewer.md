@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T09:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T11:00:00Z" }
 ---
 
 # What it is for
@@ -276,7 +276,7 @@ next request reads the library again.
 
 `/settings/extensions`, for the admin (permission `extensions`), lists the
 extensions of the register of [@okfmono/okf](../packages/okf.md): Maps,
-Skills and plugins, and the Structured Concept Profile. Each stands with
+Skills and plugins, Hazards, and the Structured Concept Profile. Each stands with
 what it reads and a button that switches it. The server action in
 `src/app/settings/extensions/actions.ts` checks the permission itself and
 writes through `src/lib/extensions.ts`.
@@ -289,11 +289,28 @@ not name. The set belongs to what the index is built from
 While Skills and plugins is off, the menu has no entry "Plugins", the page
 `/plugins` and the route `/plugins/<file>` answer 404, and `/llms.txt`,
 `/agents.md` and `/openapi.json` name no plugins. While Maps is off, a
-bundle offers no "Contents by" and MCP has no tool `bundle_maps`. While the
+bundle offers no "Contents by" and MCP has no tool `bundle_maps`. While
+Hazards is off, a page of the type `OKF-Hazard` shows as any page, a
+block `warning` shows as code, `/bundles/<slug>/hazards` answers 404 and
+MCP has no tool `bundle_hazards`. While the
 profile is off, no page shows the panel "Concept", `/concept/<id>` answers
 404 and MCP has no tool `find_concept`. Comments and ratings stay on their
 pages through the address they were last seen at
 ([@okfmono/okf-comments](../packages/okf-comments.md)).
+
+# Hazards
+
+A concept of the type `OKF-Hazard` shows its body in a box in the colour
+of its level (`HazardBox` of [@okfmono/okf-react](../packages/okf-react.md)),
+without its description as a lead, and below it "Applies to" with the
+concepts it belongs to, with the name of their bundle when it is another.
+A concept with hazards shows each of them in full above its body, the
+gravest first, the title leading to the page of the hazard
+(`src/components/hazards.tsx`, `pageHazards()` and `hazardConcepts()` of
+[@okfmono/okf-index](../packages/okf-index.md)). A fenced block of the
+language `warning` in any body shows as a box too. The bar of a bundle
+with hazards has the tool "Hazards", which leads to
+`/bundles/<slug>/hazards`.
 
 # The folders in the settings
 
@@ -381,6 +398,7 @@ failed and its last state was read, or `failed` when there is none.
 | `/settings` | the settings of the instance as tiles with a photo from `public/settings/`: users, layout, status, sources, folders, extensions; for an admin, the page to sign in for others |
 | `/settings/sources` | the sources of the library: Git sources to create, change and delete, a directory or zip file to delete, and "Read now" below the introduction; for an admin, the start page for others |
 | `/settings/folders`, `/settings/folders/<id>` | the folders of the library and one folder to edit: name, place, cover image, bundles, deleting; for an admin, the start page for others |
+| `/bundles/<slug>/hazards` | the hazards of a bundle, the gravest first, each with its level, title, description and the concepts it applies to; 404 while the extension Hazards is off |
 | `/settings/extensions` | the extensions of the viewer, each with a switch; for an admin, the start page for others |
 | `/sync` | POST: reads the sources anew and builds the index anew; with `OKF_SYNC_TOKEN` as bearer token or the session of an admin from the own address; 400 for a token in the address, 401 without either, 403 for another address or role, 500 when reading fails; else `readAt`, `durationMs`, `built` and `sources`, each with `id` and `state` (`read`, `cached`, `failed`) |
 | `/settings/styles` | the choice of the style variant for everyone, with the way to the editor; for an admin, the start page for others |
@@ -584,7 +602,8 @@ interface, run it again.
   `e2e/extensions.spec.ts` runs in the project "extensions" after all
   others: a guest and a user who do not reach `/settings/extensions`, and
   the admin who switches Skills and plugins off, finds `/plugins` gone and
-  switches it on again, then the same for Maps.
+  switches it on again, then the same for Maps, and who sees the hazards of
+  the garden guide as boxes, switches Hazards off and sees plain pages.
   `e2e/sources.spec.ts` and `e2e/folders.spec.ts` run in the project
   "settings" after all others, because a new source or folder is seen by
   every request that follows. The sources: a guest
