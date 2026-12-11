@@ -659,6 +659,12 @@ bundles of an agent today, so this shows nowhere.
   plain core" is the second part of the series, the article on the
   profile the third, with the detail page "Extensions and hazards" and
   17 screenshots. Decision 74, determination GC.
+- **Later the same day:** the second part is titled "Five switches and a
+  plain core", explains skills and plugins first, has a section on
+  embeds, and none of the three parts refers to unpublished earlier
+  states. Its screenshots, those of the hazards in the handbooks and the
+  picture of the page Extensions show the subtle form of the safety
+  messages and five extensions.
 
 ## 2026-12-11: the handbooks after decision 73
 

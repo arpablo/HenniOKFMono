@@ -264,7 +264,7 @@ async function main() {
     await open(page, "/settings/folders");
     await shot(page, "folders", [MANUAL], { fullPage: true });
     await open(page, "/settings/extensions");
-    await shot(page, "extensions", [MANUAL]);
+    await shot(page, "extensions", [MANUAL], { fullPage: true });
     await open(page, "/settings/styles");
     await shot(page, "layout", both);
     await open(page, "/status");

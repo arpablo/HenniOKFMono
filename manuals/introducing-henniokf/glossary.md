@@ -65,11 +65,17 @@ library, the accounts with comments and ratings, the style variants, the
 cover images of folders, the search index and fetched sources. It is
 what the backup saves.
 
+# Embed
+
+A link with the title `embed` that stands alone in its paragraph. The
+OKF Viewer sets the text of the linked page in its place, a hazard as
+its box. Any other reader shows the link.
+
 # Extension
 
 Something the OKF Viewer does beyond plain OKF for pages of a certain
-type or with a certain key. There are four, maps, skills and plugins,
-hazards and the OKF Structured Concept Profile. The admin switches each
+type or with a certain key. There are five, maps, skills and plugins,
+hazards, embeds and the OKF Structured Concept Profile. The admin switches each
 on or off at the page Extensions.
 
 # Favorites

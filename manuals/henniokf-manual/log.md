@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-11
+* **Update**: the screenshots show the subtle form of the safety messages and the embeds, and the picture of [Extensions](admins/extensions.md) shows all five cards.
 * **Update**: [Layout](admins/layout.md) names the form of the safety messages, which the editor of a variant sets.
 * **Create**: [Embedded texts](guests/embeds.md) for readers, with the frame, the box of an embedded hazard and the switch between Resolved and Source. [Extensions](admins/extensions.md) names the extension Embeds, and [The tools](llms/tools.md) names `embeds` and `resolved` of `read_page`.
 * **Create**: [Hazards](guests/hazards.md) and [Maps](guests/maps.md) for readers. The section on maps moved out of [Concepts with an id](guests/concepts.md), which gains a picture of the panel Concept.

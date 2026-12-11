@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-11
+* **Update**: the screenshots show the subtle form of the safety messages and the embeds.
 * **Update**: [Using it every day](using-it.md) explains safety messages and reading paths, and the [Glossary](glossary.md) gains Extension, Hazard and Map. Every picture is taken anew.
 
 ## 2026-12-09

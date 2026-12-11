@@ -3,14 +3,14 @@ type: Article
 title: "Same page, new place, same name"
 description: "Why I wrote the OKF Structured Concept Profile, a small and optional extension of the Open Knowledge Format. What it adds, what it is good for in the OKF Viewer and for AI agents, and why it does not make OKF complicated."
 tags: [okf, profile, identity, agents, knowledge]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T10:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T12:00:00Z" }
 ---
 
 ![Two espresso machines of brushed steel side by side, the same walnut tag with the number 4827 hanging on both](images/photo-two-machines.jpg)
 
 This is the third part of a series on the OKF Viewer. The
 [second part](extensions.md) split the viewer into a core for plain OKF
-and four extensions, and the profile is one of them. The
+and five extensions, and the profile is one of them. The
 [first part](article.md) ended with an open question. A comment hangs on the bundle and the path of a page. Move the
 page into another folder, rename its file, and the comment has lost its
 place. The page is the same. Only its address changed.
@@ -211,7 +211,7 @@ bundle or a concept id, which can reach into another bundle.
 
 The specification is written as an OKF bundle of its own, and the
 espresso machines exist as example bundles that use it, in English and
-in German. In the OKF Viewer the profile is one of the four
+in German. In the OKF Viewer the profile is one of the five
 [extensions](glossary.md#extension), and the admin can switch it off.
 
 **The concept in the panel.** Beside the details of a page, the panel

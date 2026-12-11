@@ -3,7 +3,7 @@ type: Article
 title: "Who checked this page? Knowledge that people and AI agents can trust"
 description: "Why I wanted a viewer for the Open Knowledge Format, what the OKF Viewer does for readers, admins and AI agents, and what three days of building it with an AI coding agent taught me."
 tags: [okf, ai, knowledge, agents, trust]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T10:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T12:00:00Z" }
 ---
 
 ![A stack of white pages in a steel tray, a walnut stamp beside a single sheet](images/photo-cover.jpg)
@@ -27,7 +27,7 @@ about building software with AI along the way. Every feature has a
 detail page of its own if you want to go deeper.
 
 It is the first part of a series. The [second part](extensions.md)
-explains how the viewer is split into a core for plain OKF and four
+explains how the viewer is split into a core for plain OKF and five
 extensions an admin switches on and off. The
 [third part](structured-concept-profile.md) explains the profile that
 gives every page a lasting name.

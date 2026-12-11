@@ -33,8 +33,6 @@ you switch it off.
 
 ![The extensions with their switches](../images/extensions.png)
 
-The picture shows the page before the extension Embeds was added.
-
 The viewer reads the bundles again with the next page anyone opens. With
 many bundles that page takes a moment.
 
