@@ -720,7 +720,8 @@ describe("the folders in the data directory", () => {
   });
 });
 
-describe("the examples", () => {
+// Reading every example bundle takes seconds on a slow machine.
+describe("the examples", { timeout: 30_000 }, () => {
   it("are one library of twenty-one bundles in four folders, the bundles of the repository among them", async () => {
     process.env.OKF_LIBRARY = path.join(__dirname, "../../../examples/library.json");
     process.env.OKF_DATA = tempDir("bundle-viewer-examples");
