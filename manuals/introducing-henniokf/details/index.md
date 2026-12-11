@@ -13,4 +13,9 @@ One page per feature of the [article](../article.md), in its order, and one for 
 * [MCP for agents](mcp.md) - How an AI agent connects to the OKF Viewer over the Model Context Protocol with an API key, which tools it gets for reading and for comments, the skill and the resources, and the open descriptions at /agents.md and /llms.txt.
 * [Installing it](installation.md) - How to start the OKF Viewer from the source code with npm, as a developer or to look at your own bundles, how it comes as a Docker image, how to run it on your own computer with one command, how to run it on a server behind Traefik with Compose, and how the daily backup works.
 * [Configuring it](configuration.md) - What can be configured in the OKF Viewer - the start configuration with its title, sources and folders, one path in its place, the variables of the environment, and what the admin changes later in the browser.
-* [Extensions and hazards](extensions.md) - What the five extensions of the OKF Viewer do, how the admin switches them, how a reader meets maps, plugins, hazards and embeds, and what an agent gets over MCP.
+* [Extensions](extensions.md) - What an extension of the OKF Viewer is, which five there are, how the admin switches them on and off, and what changes while one is off.
+* [Maps](maps.md) - How a map of the type OKF-Map gives a bundle a reading order beside its folders, and how a reader follows it.
+* [Skills and plugins](skills-and-plugins.md) - How skills for AI agents are written as pages of an OKF bundle, and how the OKF Viewer offers them as plugins for Claude Code and Codex.
+* [Hazards](hazards.md) - How a safety message becomes a page of the type OKF-Hazard, how the OKF Viewer shows it on every page it belongs to, and how a style variant sets its form.
+* [Embeds](embeds.md) - How a page takes in the text of another page with a link titled embed, how a reader switches between Resolved and Source, and what an agent gets.
+* [The concept profile](concept-profile.md) - What the OKF Viewer shows for a bundle that follows the OKF Structured Concept Profile, from the panel Concept to copies, translations and the address of a concept id.
