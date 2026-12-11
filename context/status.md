@@ -653,6 +653,16 @@ bundles of an agent today, so this shows nowhere.
   reader to the core.
 - **Tests:** `packages/okf-scp/test/`.
 
+## 2026-12-11: the handbooks after decision 73
+
+- **`manuals/henniokf-manual`:** the pages "Hazards" and "Maps" for
+  readers, the extensions in "What the viewer does", the hazards in the
+  working rules for agents, eight new pictures.
+- **`manuals/henniokf-quickstart`:** safety messages and reading paths in
+  "Using it every day", three words in the glossary.
+- **Screenshots:** every picture of the two handbooks is taken anew. The
+  pictures of the article `introducing-henniokf` are left as they were.
+
 ## Open
 
 - The tables and the questions of the profile lie in

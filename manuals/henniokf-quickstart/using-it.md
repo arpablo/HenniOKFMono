@@ -3,7 +3,7 @@ type: Guide
 title: Using it every day
 description: Finding and reading pages, searching, switching the language, commenting, rating and finding your favorites.
 tags: [quickstart, reading, search, comments, ratings, beginners]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T07:40:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T13:00:00Z" }
 ---
 
 # Find a bundle
@@ -61,6 +61,21 @@ only** hides outdated pages.
 | **EN \| DE** | switches between English and German |
 
 ![The graph of a bundle](images/graph.png)
+
+# Safety messages and reading paths
+
+Some bundles hold more than plain pages. The viewer shows two kinds in a
+special way.
+
+- A **hazard** is a safety message. It appears as a coloured box above
+  the text of every page it belongs to, with a signal word such as
+  WARNING or CAUTION. The tool **Hazards** in the bar on the left lists
+  all hazards of a bundle.
+- A **map** is a reading path. When a bundle has maps, the bar on the
+  left shows **Contents by**. Choose a map there, and the contents and
+  **Next** follow its order.
+
+![A page with two safety messages above its text](images/hazards-on-page.png)
 
 # Comment (signed in)
 

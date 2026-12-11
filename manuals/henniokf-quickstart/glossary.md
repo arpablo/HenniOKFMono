@@ -3,7 +3,7 @@ type: Glossary
 title: Glossary
 description: Every special word of this book, explained in one or two sentences.
 tags: [quickstart, glossary, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T13:00:00Z" }
 ---
 
 # Words, from A to Z
@@ -21,16 +21,19 @@ generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
 | **Domain** | a web address, such as `<subdomain>.<domain>` |
 | **Draft** | a page that is not finished |
 | **Due for review** | the date for looking at a page again has passed |
+| **Extension** | something the viewer does beyond plain OKF, such as maps or hazards; the admin can switch each one on and off |
 | **Finding** | a short note of the viewer that something in a bundle is not quite as OKF wants it |
 | **Folder** | in the viewer: a shelf that sorts bundles; in a bundle: a sub-folder with its own `index.md` |
 | **Front matter** | the label at the top of a page, between two lines of `---` |
 | **Git repository** | an online folder that remembers every change, such as on GitHub |
 | **Guest** | anybody who reads without signing in |
+| **Hazard** | a safety message on a page of its own; the viewer shows it as a coloured box on every page it belongs to |
 | **Human-reviewed** | a person checked the page after its last change |
 | **Image** | a ready-made package of software for Docker |
 | **`index.md`** | the cover or table of contents of a folder |
 | **`log.md`** | the list of changes of a bundle, newest first |
 | **Machine-confirmed** | a program or a team, but no single person, checked the page after its last change |
+| **Map** | a page that puts the pages of a bundle in another order than its folders, such as a reading path |
 | **Markdown** | plain text with a few marks for headings, lists and bold |
 | **MCP** | Model Context Protocol: the door through which an AI assistant talks to the viewer |
 | **OKF** | Open Knowledge Format, the open rules for writing knowledge as bundles; see `https://okf.md` |
