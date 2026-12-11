@@ -3,10 +3,13 @@ type: Procedure
 title: Replacing the gasket and shower screen
 description: When and how you replace the wear parts of the group head.
 tags: [gasket, shower screen, wear parts]
-generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:14ea506f-4694-4482-9a63-67f62403260e
-  revision: 1
+  revision: 2
+  relations:
+    has-hazard:
+      - urn:uuid:11035897-6882-4c49-a096-326e7b254159
 ---
 
 ![Screw, shower screen, group gasket and group brush arranged one above the other](../images/wear-parts.jpg)
@@ -21,18 +24,7 @@ available together as a maintenance kit from
 
 # Replacing the gasket and shower screen
 
-1. ```warning
-   level: caution
-   signal: CAUTION
-   title: Risk of burns at the group head
-   sign: ../images/safety-alert.svg
-   symbol: ../images/symbol-hot-surface.svg
-   standard: iso_7010
-
-   The group head keeps its heat for a long time.
-
-   - Check with the back of your hand whether the group head has cooled down.
-   ```
+1. Mind the hazard [Risk of burns at the group head](../safety/hazards/risk-of-burns-at-the-group-head.md) before you start.
 
    Switch the machine off, pull out the mains plug and let the machine cool down for 60 minutes.
 

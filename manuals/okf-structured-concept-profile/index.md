@@ -1,16 +1,16 @@
 ---
 okf_version: "0.3"
 title: OKF Structured Concept Profile
-description: "Draft 0.1 of a profile on top of OKF v0.3: a concept gets a lasting id, a revision number and a language, so that its identity is told apart from its position in the bundle. Every key lies under the extension key x-okf-scp, so a bundle that uses the profile stays valid OKF."
+description: "Draft 0.2 of a profile on top of OKF v0.3: a concept gets a lasting id, a revision number and a language, so that its identity is told apart from its position in the bundle. Every key lies under the extension key x-okf-scp, so a bundle that uses the profile stays valid OKF."
 license: Apache-2.0
 x-okf-scp:
-  profile: "0.1"
+  profile: "0.2"
   lang: en
 ---
 
 # OKF Structured Concept Profile
 
-**Status: draft 0.1, not yet confirmed.** This bundle specifies the
+**Status: draft 0.2, not yet confirmed.** This bundle specifies the
 *OKF Structured Concept Profile* (SCP): a small set of front matter keys
 that a bundle in the [Open Knowledge Format](https://okf.md) may use to
 give each concept
@@ -28,7 +28,9 @@ every reader, and a reader that knows the profile gets more out of it.
 This bundle uses the profile itself: its root declares it, and every page
 carries a concept id and a revision.
 
-`x-okf-scp.id` stands for the key `id` in the block `x-okf-scp`, and so on. A *map* of the profile is something else: a concept that holds the structure of a bundle ([Maps](rules/maps.md)).
+`x-okf-scp.id` stands for the key `id` in the block `x-okf-scp`, and so on.
+
+Draft 0.1 also marked maps, skills and plugins, with a key `role`. Draft 0.2 leaves them to the `type` of a page (`OKF-Map`, `OKF-Skill`, `OKF-Plugin`), which needs no profile. The bundle "Extension types of the OKF Viewer" describes these types.
 
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be read
 as in RFC 2119.

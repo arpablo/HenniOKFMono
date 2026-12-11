@@ -3,12 +3,14 @@ type: Procedure
 title: Milch aufschäumen
 description: Wie Sie mit der Dampflanze feinporigen Milchschaum für Cappuccino und Latte macchiato herstellen.
 tags: [Milchschaum, Dampflanze, Cappuccino]
-generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:22225139-2739-4454-9eee-16d7b7562cb1
-  revision: 1
+  revision: 2
   lang: de
   relations:
+    has-hazard:
+      - urn:uuid:ed30a9a7-faec-4eaa-95d8-99124210dc46
     variant-of: [urn:uuid:11ba1c3f-51b5-497c-b8c6-867a0f68ab63]
 ---
 
@@ -21,20 +23,6 @@ Luft in die Milch, dann verwirbelt sie Milch und Luft zu feinem Schaum.
 - Kalte Milch aus dem Kühlschrank, 4 bis 6 °C. Sie gibt Ihnen mehr Zeit bis zur Zieltemperatur.
 - Vollmilch mit 3,5 % Fett ergibt den cremigsten Schaum. Barista-Haferdrinks eignen sich ebenfalls.
 - Füllen Sie das Milchkännchen höchstens bis zum Ansatz der Schnaupe, für einen Cappuccino etwa 150 ml.
-
-```warning
-level: warning
-signal: WARNUNG
-title: Verbrühungsgefahr durch Dampf
-sign: ../images/safety-alert.svg
-symbol: ../images/symbol-hot-surface.svg
-standard: iso_7010
-
-Ziehen Sie die Lanze bei laufendem Dampf aus der Milch, spritzt heiße Milch heraus.
-
-- Stoppen Sie den Dampf, bevor Sie die Lanze aus der Milch nehmen.
-- Halten Sie das Kännchen nur am Griff.
-```
 
 # Milch aufschäumen
 

@@ -17,6 +17,7 @@ import {
   edgesFrom,
   edgesTo,
   getBundle,
+  extensionOn,
   getPage,
   listBundles,
   outline,
@@ -24,13 +25,14 @@ import {
   pageByRoute,
   readPageSource,
 } from "@okfmono/okf-index/read";
+import { conceptCopies, conceptPlaces, pageRelations } from "@okfmono/okf-index/profile";
 import {
-  bundleMaps,
-  conceptCopies,
-  conceptPlaces,
-  mapTree,
-  pageRelations,
-} from "@okfmono/okf-index/profile";
+  type HazardRow,
+  bundleHazards,
+  hazardConcepts,
+  pageHazards,
+} from "@okfmono/okf-index/hazards";
+import { bundleMaps, mapTree } from "@okfmono/okf-index/maps";
 import { type Hit, pageFacts, replacementOf, search } from "@okfmono/okf-index/search";
 import { pagesWithTag, tagCloud } from "@okfmono/okf-index/tags";
 import { type McpCaller, type McpComments, registerCommentTools } from "./comments";
@@ -76,6 +78,7 @@ export const PAGE_URI_PREFIX = "okf://page/";
 const INSTRUCTIONS = `This server reads knowledge bundles in the Open Knowledge Format (OKF). \
 Start with list_bundles or search, read with read_page, and cite bundle and route. \
 Report the trust tier and the lifecycle in the words the tools give; a deprecated page is outdated. \
+Where read_page lists hazards, name them before any step of the page. \
 The skill okf-reading says more. \
 Where the comment tools are listed, people's comments on the pages can be read and answered; they never change a page.`;
 
@@ -255,7 +258,6 @@ export async function createOkfMcpServer(
       id: page.scp.id,
       revision: page.scp.revision,
       lang: page.scp.lang,
-      role: page.scp.role,
       relations: pageRelations(bundle, pageId).flatMap(
         (
           r,
@@ -285,12 +287,22 @@ export async function createOkfMcpServer(
     };
   };
 
+  // A hazard as an agent needs it before the first step: how grave, what, and where it stands.
+  const hazardOf = (h: HazardRow) => ({
+    level: h.level,
+    title: h.title,
+    description: h.description,
+    bundle: h.bundle,
+    route: h.route,
+    uri: pageUri(h.bundle, h.route),
+  });
+
   server.registerTool(
     "read_page",
     {
       title: "Read a page",
       description:
-        "The whole file of a page (front matter and body) with its facts: kind, type, status, trust tier, due for review, replacement, tags, and its links in and out.",
+        "The whole file of a page (front matter and body) with its facts: kind, type, status, trust tier, due for review, replacement, tags, its links in and out, and under hazards the safety messages that belong to it, the gravest first.",
       inputSchema: pageArgs,
       annotations: readOnly,
     },
@@ -320,6 +332,9 @@ export async function createOkfMcpServer(
           : null,
         ...linksOf(bundle, page.pageId),
         concept: conceptOf(bundle, page.pageId),
+        hazards: pageHazards(bundle, page.pageId)
+          .filter((h) => visible(h.bundle))
+          .map(hazardOf),
         text: source?.raw ?? null,
       };
       return result(data);
@@ -363,63 +378,90 @@ export async function createOkfMcpServer(
     },
   );
 
-  server.registerTool(
-    "find_concept",
-    {
-      title: "Find a concept by its id",
-      description:
-        "Every page that carries a concept id of the OKF Structured Concept Profile (a URN), in every bundle: copies and translations, the highest revision first.",
-      inputSchema: z.object({
-        id: z.string().min(5).max(500).describe("The concept id, a URN such as urn:uuid:…"),
-      }),
-      annotations: readOnly,
-    },
-    async ({ id }) => {
-      const places = conceptPlaces(id).filter((p) => visible(p.bundle));
-      if (places.length === 0) return failure(`No page carries the concept id "${id}".`);
-      return result({
-        id,
-        places: places.map((p) => ({
-          bundle: p.bundle,
-          route: p.route,
-          title: p.title,
-          revision: p.revision,
-          lang: p.lang,
-          role: p.role,
-          uri: pageUri(p.bundle, p.route),
-        })),
-      });
-    },
-  );
+  // The tools of an extension exist only while it was on when the index was built.
+  if (extensionOn("scp"))
+    server.registerTool(
+      "find_concept",
+      {
+        title: "Find a concept by its id",
+        description:
+          "Every page that carries a concept id of the OKF Structured Concept Profile (a URN), in every bundle: copies and translations, the highest revision first.",
+        inputSchema: z.object({
+          id: z.string().min(5).max(500).describe("The concept id, a URN such as urn:uuid:…"),
+        }),
+        annotations: readOnly,
+      },
+      async ({ id }) => {
+        const places = conceptPlaces(id).filter((p) => visible(p.bundle));
+        if (places.length === 0) return failure(`No page carries the concept id "${id}".`);
+        return result({
+          id,
+          places: places.map((p) => ({
+            bundle: p.bundle,
+            route: p.route,
+            title: p.title,
+            revision: p.revision,
+            lang: p.lang,
+            type: p.type,
+            uri: pageUri(p.bundle, p.route),
+          })),
+        });
+      },
+    );
 
-  server.registerTool(
-    "bundle_maps",
-    {
-      title: "Maps of a bundle",
-      description:
-        "The maps of a bundle under the OKF Structured Concept Profile: concepts that give its content another order than the folders, such as a reading path, each with its entries nested and in order.",
-      inputSchema: z.object({ bundle: z.string().describe("The slug of the bundle.") }),
-      annotations: readOnly,
-    },
-    async ({ bundle }) => {
-      if (!bundleOf(bundle)) return failure(`There is no bundle "${bundle}".`);
-      type Entry = { title: string; route: string | null; entries: Entry[] };
-      const entries = (nodes: ReturnType<typeof mapTree>): Entry[] =>
-        nodes.map((n) => ({
-          title: n.title,
-          route: n.pageId ? (getPage(bundle, n.pageId)?.route ?? null) : null,
-          entries: entries(n.children),
-        }));
-      return result({
-        bundle,
-        maps: bundleMaps(bundle).map((m) => ({
-          title: m.title,
-          route: m.route,
-          entries: entries(mapTree(bundle, m.pageId)),
-        })),
-      });
-    },
-  );
+  if (extensionOn("maps"))
+    server.registerTool(
+      "bundle_maps",
+      {
+        title: "Maps of a bundle",
+        description:
+          "The maps of a bundle: concepts of the type OKF-Map that give its content another order than the folders, such as a reading path, each with its entries nested and in order.",
+        inputSchema: z.object({ bundle: z.string().describe("The slug of the bundle.") }),
+        annotations: readOnly,
+      },
+      async ({ bundle }) => {
+        if (!bundleOf(bundle)) return failure(`There is no bundle "${bundle}".`);
+        type Entry = { title: string; route: string | null; entries: Entry[] };
+        const entries = (nodes: ReturnType<typeof mapTree>): Entry[] =>
+          nodes.map((n) => ({
+            title: n.title,
+            route: n.pageId ? (getPage(bundle, n.pageId)?.route ?? null) : null,
+            entries: entries(n.children),
+          }));
+        return result({
+          bundle,
+          maps: bundleMaps(bundle).map((m) => ({
+            title: m.title,
+            route: m.route,
+            entries: entries(mapTree(bundle, m.pageId)),
+          })),
+        });
+      },
+    );
+
+  if (extensionOn("hazards"))
+    server.registerTool(
+      "bundle_hazards",
+      {
+        title: "Hazards of a bundle",
+        description:
+          "The safety messages of a bundle: its concepts of the type OKF-Hazard, the gravest level first (danger, warning, caution, notice), each with the pages it belongs to.",
+        inputSchema: z.object({ bundle: z.string().describe("The slug of the bundle.") }),
+        annotations: readOnly,
+      },
+      async ({ bundle }) => {
+        if (!bundleOf(bundle)) return failure(`There is no bundle "${bundle}".`);
+        return result({
+          bundle,
+          hazards: bundleHazards(bundle).map((h) => ({
+            ...hazardOf(h),
+            appliesTo: hazardConcepts(h.bundle, h.pageId)
+              .filter((c) => visible(c.bundle))
+              .map((c) => ({ bundle: c.bundle, route: c.route, title: c.title })),
+          })),
+        });
+      },
+    );
 
   server.registerTool(
     "list_tags",

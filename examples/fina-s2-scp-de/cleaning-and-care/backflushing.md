@@ -3,11 +3,13 @@ type: Procedure
 title: Rückspülen
 description: Wie Sie die Brühgruppe und das Ventil mit dem Blindsieb von Kaffeeöl befreien.
 tags: [Rückspülen, Blindsieb, Reinigungspulver]
-generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:33197169-8c26-4dcc-aec6-285dc1894ca4
-  revision: 1
+  revision: 2
   relations:
+    has-hazard:
+      - urn:uuid:8594dfdd-f70b-41bb-8fc3-3e7ff70780df
     variant-of: [urn:uuid:7a101607-7f90-4820-8d60-694ff26d8eb0]
 ---
 
@@ -20,18 +22,6 @@ mit Reinigungspulver.
 ![Die Fina S2 beim Rückspülen, an der Brühgruppe tritt Schaum aus](../images/backflushing.jpg)
 
 *Abbildung: Rückspülen mit dem Blindsieb*
-
-```warning
-level: warning
-signal: WARNUNG
-title: Verbrühungsgefahr beim Rückspülen
-sign: ../images/safety-alert.svg
-standard: iso_7010
-
-Das Reinigungsprogramm baut Druck auf. Lösen Sie den Siebträger zu früh, spritzt heiße Reinigungslösung heraus.
-
-- Lösen Sie den Siebträger erst, wenn das Display Fertig zeigt.
-```
 
 # Mit Reinigungspulver rückspülen
 

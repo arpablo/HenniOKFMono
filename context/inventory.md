@@ -20,12 +20,22 @@ State: 2026-12-06.
 | `media.ts` | the types of served files | `MEDIA_TYPES`, `TEXT_NAMES`, `IMAGE_EXTENSIONS`, `extension`, `mediaType`, `isImage`, `isText` |
 | `metadata.ts` | the metadata model of concepts and bundles | `STANDARD_KEYS`, `LEGACY_KEY`, `ROOT_KEYS`, `STATUS_VALUES`, `EffectiveStatus`, `ATTESTED_COMPUTATION`, `UsageWindow`, `SourceEntry`, `Generated`, `VerifiedEvent`, `Parameter`, `Contract`, `ConceptMetadata`, `NormalizeContext`, `isAbsent`, `readString`, `normalizeTag`, `normalizeConcept`, `KNOWN_VERSIONS`, `LEGACY_VERSIONS`, `License`, `BundleMetadata`, `isSpdx`, `readVersion`, `normalizeBundle` |
 | `outline.ts` | the outline | `OutlineNode`, `buildOutline` |
-| `scp.ts` | the OKF Structured Concept Profile, draft 0.1 | `SCP_KEY`, `SCP_VERSIONS`, `RELATION_TYPES`, `RelationType`, `SCP_ROLES`, `ScpRole`, `ScpRef`, `ScpRelation`, `ScpConcept`, `ScpMapEntry`, `ScpMap`, `ScpProfile`, `ScpPageInput`, `isUrn`, `urnKey`, `canonicalLang`, `conceptText`, `readProfile` |
+| `extension-types.ts` | the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard` | `EXTENSION_TYPES`, `ExtensionType`, `extensionType` |
+| `extensions.ts` | the register of the extensions and the set that is on | `EXTENSION_IDS`, `ExtensionId`, `Extension`, `EXTENSIONS`, `ExtensionSet`, `ALL_EXTENSIONS`, `isExtensionId`, `extensionSet`, `extensionList`, `extensionOfType`, `activeType` |
+| `maps.ts` | the maps of a bundle, concepts of the type `OKF-Map` | `MapEntry`, `BundleMap`, `MapPageInput`, `readMaps` |
+| `hazards.ts` | the hazards of a bundle, concepts of the type `OKF-Hazard`, and the block `warning` of a body | `HAZARD_KEY`, `HAZARD_LEVELS`, `HazardLevel`, `isHazardLevel`, `hazardLevel`, `hazardRank`, `BundleHazard`, `HazardPageInput`, `readHazards`, `WARNING_BLOCK`, `WarningBlock`, `readWarningBlock` |
+| `cycles.ts` | the cycles of a directed graph | `cycles` |
 | `resolve.ts` | the one resolver | `BundleFiles`, `INDEX_FILE`, `LOG_FILE`, `LINK_SCHEMES`, `Resolved`, `dirOf`, `isHiddenPath`, `resolve`, `PathField`, `toPathField`, `LinkDecision`, `decideLink` |
 | `slug.ts` | the slug rule | `SLUG`, `SLUG_LENGTH`, `slugify`, `isSlug` |
 | `timestamp.ts` | RFC 3339 timestamps | `Timestamp`, `rawText`, `parseTimestamp` |
 | `trust.ts` | trust, staleness, lifecycle, attestability, replacements; computed at read time | `TRUST_TIERS`, `TrustTier`, `TrustInput`, `HistoryEntry`, `Trust`, `computeTrust`, `showsTierBadge`, `Staleness`, `computeStaleness`, `isFresh`, `Lifecycle`, `computeLifecycle`, `Attestability`, `computeAttestability`, `REPLACEMENT_STEPS`, `followReplacement`, `pageTrust` |
 | `yaml-text.ts` | front matter as text: setting keys, appending a verified event | `Segment`, `topLevelSegments`, `AppendedEvent`, `verifiedList`, `sameValue`, `AppendFailed`, `appendVerified`, `KeyValue`, `setKeys` |
+
+## `@okfmono/okf-scp`
+
+| Module | What | Exports |
+| --- | --- | --- |
+| `scp.ts` | the OKF Structured Concept Profile, draft 0.2 | `SCP_KEY`, `SCP_VERSIONS`, `RELATION_TYPES`, `RelationType`, `ScpRef`, `ScpRelation`, `ScpConcept`, `ScpProfile`, `ScpPageInput`, `isUrn`, `urnKey`, `canonicalLang`, `conceptText`, `readProfile`, `scpReader`, `profileOf` |
 
 ## `@okfmono/okf-sources`
 
@@ -44,7 +54,9 @@ State: 2026-12-06.
 | `config.ts` | the configuration of the index and the addresses | `IndexConfig`, `configureIndex`, `indexConfig`, `pageHrefOf`, `mediaHrefOf`, `bundleHrefOf`, `clearIndexConfig` |
 | `read.ts` | the connection and every query | `closeIndex`, `openIndex`, `indexCommit`, `BundleRow`, `PageScp`, `listBundles`, `getBundle`, `bundleRoot`, `PageRow`, `pageRow`, `conceptFields`, `listPages`, `getPage`, `pageByRoute`, `pageByFile`, `PageSource`, `readPageSource`, `NodeRow`, `outline`, `TreeNode`, `outlineTree`, `sequence`, `trail`, `EdgeRow`, `edgesFrom`, `edgesTo`, `MediaRow`, `getMedia`, `listMedia`, `listFindings`, `staleFindings`, `bundleFindings` |
 | `schema.ts` | the tables and the FTS5 table | `SCHEMA_VERSION`, `SCHEMA`, `SEARCH_SEPARATOR` |
-| `profile.ts` | the Structured Concept Profile in the index: the places of a concept id, the best place, the relations of a page | `ConceptPlace`, `conceptPlaces`, `bestPlace`, `RelationTarget`, `PageRelation`, `pageRelations`, `ConceptCopies`, `conceptCopies`, `MapRow`, `bundleMaps`, `mapByRoute`, `mapTree` |
+| `profile.ts` | the Structured Concept Profile in the index: the places of a concept id, the best place, the relations of a page | `ConceptPlace`, `conceptPlaces`, `bestPlace`, `RelationTarget`, `PageRelation`, `pageRelations`, `ConceptCopies`, `conceptCopies` |
+| `maps.ts` | the maps in the index: the maps of a bundle and the structure of one | `MapRow`, `bundleMaps`, `mapByRoute`, `mapTree` |
+| `hazards.ts` | the hazards in the index: the hazards of a bundle, of a page, and the concepts of a hazard | `HazardRow`, `HazardConcept`, `bundleHazards`, `pageHazards`, `hazardConcepts` |
 | `profile-check.ts` | the rules of the Structured Concept Profile across bundles and readings | `ScpEntry`, `Seen`, `seenKey`, `checkAcrossBundles`, `nextSeen`, `readSeen` |
 | `identity.ts` | the lasting identity of a page apart from its address | `PageIdentity`, `PageAddress`, `bundleIdentity`, `pageIdentity`, `pageAt`, `bundleSlugOf`, `pageAddressOf` |
 | `search.ts` | the full-text search with facets | `Segment`, `MIN_LENGTH`, `MAX_LENGTH`, `PAGE_SIZE`, `API_LIMIT`, `SUGGESTIONS`, `OPEN`, `CLOSE`, `STATUS_VALUES`, `STALE_VALUES`, `StaleValue`, `ftsQuery`, `segments`, `Markers`, `NO_MARKERS`, `PageFacts`, `pageFacts`, `markersOf`, `replacementOf`, `SearchFilter`, `hasFacet`, `Hit`, `FacetCount`, `SearchResult`, `search`, `locationOf`, `Suggestion`, `suggestions`, `readFilter` |
@@ -151,6 +163,7 @@ State: 2026-12-06.
 | `page-panel.tsx` | the panel of a page with "Details" and "Graph", over the page or pinned (client) | `PagePanel`, `PagePanelButton`, `PagePanelLabels`, `PAGE_PANEL_WIDE`, `PAGE_PANEL_THREAD_ID`, `useWide`, `usePagePanelDocked` |
 | `page-panel-state.ts` | the state of the panel of a page and `revealElement` (client) | `usePagePanel`, `openPagePanel`, `closePagePanel`, `showPagePanelView`, `pinPagePanel`, `revealElement`, `setPagePanelPlace`, `openThread`, `closeThread`, `threadAt`, `pagePanelPlace` |
 | `tags.tsx` | the tag cloud, the cloud of the types and the pages of a tag or a type, the tags of a page as chips | `TagCloud`, `TypeCloud`, `TaggedPages`, `PageTags` |
+| `hazard-box.tsx` | the box of a safety message in the colour of its level | `HazardLabels`, `HazardBox` |
 | `markdown.tsx` | the renderer of a body, with the alerts of GitHub | `RenderContext`, `RenderLabels`, `ALERT_KINDS`, `AlertKind`, `headingId`, `placeId`, `OkfMarkdown` |
 | `markers.tsx` | compact markers and their words | `CompactMarkers`, `outlineSuffix` |
 | `media-view.ts` | the shape of a file to embed or link | `MediaView` |
@@ -185,6 +198,7 @@ State: 2026-12-06.
 | `src/lib/folders.ts` | folders: `FOLDER_LIMITS`, `Folder`, `outlineFolders`, `checkFolders`, `FolderTree`, `wayText`, `flat` |
 | `src/lib/folder-store.ts` | the folders of `library.json` as the admin changes them, and the uploaded cover images: `FolderRejected`, `FOLDER_IMAGES`, `FOLDER_IMAGE_BYTES`, `storedFolders`, `createFolder`, `renameFolder`, `moveFolder`, `setFolderBundles`, `removeFolderBundle`, `setFolderImage`, `removeFolderImage`, `deleteFolder` |
 | `src/lib/library.ts` | the library and its index: `FolderImage`, `ReadRun`, `LibraryState`, `currentLibrary`, `readNow`, `readSoon`, `resetLibrary` |
+| `src/lib/extensions.ts` | the extensions the admin left on, in `extensions.json` of the data directory: `ExtensionRejected`, `readExtensions`, `switchExtension`, `readExtensionsNow`, `extensionActive`, `extensionsKey` |
 | `src/lib/store.ts` | `library.json` in the data directory, its seed and its sources: `SourceRejected`, `oneBundleLibrary`, `SEED_NOTE`, `PREVIOUS_LIBRARY`, `seeded`, `writeWhole`, `readStoredText`, `storedSources`, `GitInput`, `saveGitSource`, `deleteSource` |
 | `src/lib/load.ts` | the state for a page: `Loaded`, `loadLibrary`, `bundleOf`, `onlyBundle` |
 | `src/lib/findings.ts` | the findings as the application shows them: `pathHider`, `findingsOfBundle`, `findingRows`, `findingFilter` |
@@ -203,6 +217,8 @@ State: 2026-12-06.
 | `src/i18n/en.ts`, `de.ts`, `server.ts` | the texts and the language: `en`, `Texts`, `de`, `LOCALE_COOKIE`, `localeOf`, `getLocale`, `getTexts`, `texts` |
 | `src/components/tiles.tsx` | `folderExtent`, `FolderGrid`, `BundleGrid` (the tiles of a folder page), `contentsText`, `FolderCards`, `BundleCards` (the cards of the start page) |
 | `src/components/reading-page.tsx` | `ReadingPage` in `ReadingLayout`, with the bar of the bundle (icon buttons to graph, tags, types, findings, and the counts of its findings) and its folders above the contents, the tags of a concept under its title, and a place for the comments |
+| `src/components/hazards.tsx` | `PageHazards`, the hazards of a concept as boxes above its body |
+| `src/app/bundles/[slug]/hazards/page.tsx` | the hazards of a bundle with the concepts each applies to |
 | `src/components/comments.tsx` | the stars and the comment mode below a page: `Comments` |
 | `src/components/bundle-choice.tsx` | `BundleChoice`, the form that picks a bundle for `/graph` and `/tags` |
 | `src/components/graph-options.tsx` | `GraphOptions`, the boxes of `/graph` for index files, the log and pages without links, in effect at once (client) |
@@ -214,7 +230,7 @@ State: 2026-12-06.
 | `scripts/manual-screenshots.mjs` | the screenshots of the handbooks in `manuals/` and, where it holds one of the same name, of the article (`npm run screenshots`) |
 | `scripts/viewer.mjs` | the quick start on one path, a bundle, a directory of bundles, a zip file or a library file (`npm run viewer -- <path>` in the root) |
 | `test/app.test.ts`, `test/welcome.test.ts` | Vitest; the examples of the trust demonstration give their tiers |
-| `e2e/library.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/ratings.spec.ts`, `e2e/styles.spec.ts`, `e2e/sources.spec.ts`, `e2e/folders.spec.ts`, `e2e/welcome.spec.ts`, `e2e/library/`, `e2e/welcome-seen.json` (the cookie of the first visit, for every test) | Playwright with axe, and the library they read |
+| `e2e/library.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/ratings.spec.ts`, `e2e/styles.spec.ts`, `e2e/sources.spec.ts`, `e2e/folders.spec.ts`, `e2e/extensions.spec.ts`, `e2e/welcome.spec.ts`, `e2e/library/`, `e2e/welcome-seen.json` (the cookie of the first visit, for every test) | Playwright with axe, and the library they read |
 
 ## `examples/`
 
@@ -265,7 +281,11 @@ State: 2026-12-06.
 | `packages/okf-react/test/reading.test.tsx` | the components |
 | `packages/okf/test/findings.test.ts` | codes, severities, conformance |
 | `packages/okf/test/okf-bundle.test.ts` | reading a bundle, the outline |
-| `packages/okf/test/okf-scp.test.ts` | the Structured Concept Profile |
+| `packages/okf-scp/test/scp.test.ts` | the Structured Concept Profile |
+| `packages/okf-scp/test/hazard-relation.test.ts` | the relation `has-hazard` |
+| `packages/okf/test/okf-maps.test.ts` | the extension types and maps |
+| `packages/okf/test/okf-hazards.test.ts` | hazards, their findings, the block `warning` |
+| `packages/okf-index/test/hazards.test.ts` | hazards in the index, by relation and by link |
 | `packages/okf/test/okf-examples.test.ts` | the fixtures and, with `OKF_TEST_BUNDLES`, the upstream bundles |
 | `packages/okf/test/okf-metadata.test.ts` | the metadata model |
 | `packages/okf/test/okf-resolve.test.ts` | the resolver |
@@ -276,6 +296,7 @@ State: 2026-12-06.
 | `apps/bundle-viewer/test/concept.test.ts` | where `/concept/<id>` leads |
 | `apps/bundle-viewer/test/places.test.ts` | comments and ratings on the lasting identity of a page |
 | `tests/examples.test.ts` | the bundles of `examples/`, without keys `x-`; the German translations against their English bundles and in one index with them; the faulty bundles with the codes each raises, alone and in the index |
+| `tests/extensions.test.ts` | the extensions switched on and off, from the reader to the tools of MCP |
 | `tests/sources.test.ts` | from a list of sources to the index |
 | `tests/backup.test.ts` | the backup service once, its restore, the archives kept while backups fail |
 | `tests/styles.test.ts` | the style sheet compiled with the Tailwind CLI, also with fonts and variants |

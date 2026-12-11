@@ -182,7 +182,7 @@ export type PageNavigation = {
 
 /**
  * The navigation of a page from the outline of its bundle, or from another
- * tree in its shape, such as a map of the Structured Concept Profile
+ * tree in its shape, such as a map (a concept of the type `OKF-Map`)
  * (`mapTree()`); `query` then goes along on every address but the bundle's.
  */
 export function pageNavigation(

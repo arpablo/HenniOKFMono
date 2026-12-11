@@ -576,7 +576,94 @@ bundles of an agent today, so this shows nowhere.
   `apps/bundle-viewer/test/app.test.ts`, the bundle in
   `tests/examples.test.ts`.
 
+## 2026-12-11: types in place of the role
+
+- **Decision 73:** the viewer, its extensions and the profile are three
+  layers. Step 1 of four is done: a map, a skill and a plugin are marked
+  by their type, `OKF-Map`, `OKF-Skill` and `OKF-Plugin`, in every
+  bundle. The register with the switches of the admin, the type
+  `OKF-Hazard` with the relation `has-hazard`, and moving the profile out
+  of the core follow (determination FY).
+- **`@okfmono/okf`:** `extension-types`, `maps` (`ReadBundle.maps`, the
+  findings `map-empty`, `map-entry`, `map-cycle`) and `cycles`. `scp`
+  reads draft 0.2 without `role` and reports `scp-role-retired`.
+- **`@okfmono/okf-index`:** schema 4, the module `maps`, `extension` of a
+  page row, the table `map_entry`.
+- **`@okfmono/okf-plugins`:** skills and plugins by their type. A plugin
+  holds the skills its body links, with or without the profile.
+- **`@okfmono/okf-mcp`, `@okfmono/okf-react`, OKF Viewer:** no role in
+  `read_page` and in the panel "Concept", the `type` in `find_concept`.
+- **`manuals/`:** the new bundle `okf-viewer-extensions` with the pages
+  "Maps" and "Skills and plugins" of the profile. The bundle of the
+  profile is draft 0.2. The manual, the article and the glossary follow.
+- **`examples/`:** ten maps, three skills and a plugin carry their type,
+  every bundle with the profile declares 0.2, `faulty-scp` shows
+  `scp-role-retired`.
+- **Tests:** `packages/okf/test/okf-maps.test.ts`, a bundle without the
+  profile in `packages/okf-plugins/test/plugins.test.ts`.
+
+## 2026-12-11: the register and the switches
+
+- **Decision 73:** step 2 of four. The extensions `maps`, `skills` and
+  `scp` stand in a register, and the admin switches each at
+  `/settings/extensions` (determination FZ).
+- **`@okfmono/okf`:** `extensions`, and `readBundle()` with the set that
+  is on.
+- **`@okfmono/okf-index`:** `buildIndex()` with `BuildOptions`, the list
+  in `meta`, `indexExtensions()` and `extensionOn()`.
+- **`@okfmono/okf-mcp`, `@okfmono/okf-next`, `@okfmono/okf-accounts`:**
+  the tools `find_concept` and `bundle_maps` only while their extension is
+  on, `extensions` in the descriptions for agents, the permission
+  `extensions`.
+- **OKF Viewer:** `/settings/extensions`, `extensions.json` in the data
+  directory, a new index after a switch, no plugins while Skills and
+  plugins is off.
+- **`manuals/`:** the page "Extensions" for admins in the manual.
+- **Tests:** `tests/extensions.test.ts`, `e2e/extensions.spec.ts`.
+
+## 2026-12-11: hazards
+
+- **Decision 73:** step 3 of four. A safety message is a concept of the
+  type `OKF-Hazard`, and the relation `has-hazard` of the profile
+  connects it with any concept (determination GA).
+- **`@okfmono/okf`:** `hazards`, the extension `hazards`, the findings
+  `hazard-level`, `hazard-image`, `hazard-block` and `scp-hazard-target`,
+  the relation `has-hazard` with its inverse `hazard-of`.
+- **`@okfmono/okf-index`:** `hazards`, `hazard` of a page row, schema 5.
+- **`@okfmono/okf-react`:** `hazard-box`, `HazardIcon`, a block `warning`
+  as a box.
+- **`@okfmono/okf-mcp`:** `hazards` in `read_page`, the tool
+  `bundle_hazards`.
+- **OKF Viewer:** a hazard as a box, the hazards of a concept above its
+  body, `/bundles/<slug>/hazards`, the tool "Hazards" of a bundle.
+- **`examples/`:** the bundles with the profile hold their hazards as
+  pages under `safety/hazards/`, `faulty-scp` raises the four findings.
+- **`manuals/`:** the page "Hazards" in `okf-viewer-extensions`, the
+  relation in the draft of the profile, the manual.
+- **Tests:** `packages/okf/test/okf-hazards.test.ts`,
+  `packages/okf-index/test/hazards.test.ts`.
+
+## 2026-12-11: the profile as a package
+
+- **Decision 73:** step 4 of four. The reader of the profile is the
+  package `@okfmono/okf-scp` (determination GB).
+- **`@okfmono/okf`:** no module `scp`; `ReadOptions.readers`,
+  `BundleReader`, `ReadBundle.parts`.
+- **`@okfmono/okf-index`:** stands on `@okfmono/okf-scp` and hands its
+  reader to the core.
+- **Tests:** `packages/okf-scp/test/`.
+
 ## Open
+
+- The tables and the questions of the profile lie in
+  `@okfmono/okf-index`, its finding codes and its entry of the register
+  in `@okfmono/okf`.
+
+- Pages with hazards carry no mark in the navigation, the search and the
+  graph yet.
+
+- The tile "Extensions" of `/settings` shows the photo of the sources,
+  since it has none of its own.
 
 - The bundle viewer is tested with small bundles
   only, not with large ones, and not in Firefox or Safari; the bundle viewer not
@@ -593,6 +680,9 @@ bundles of an agent today, so this shows nowhere.
 - The page of findings is tested in the browser with `faulty-okf` only;
   the four other faulty bundles in Vitest. The pictures `about.png` and
   `status.png` of the manual show the earlier list of findings.
+- Extensions: on a VPS the
+  admin sorts the bundle `okf-viewer-extensions` into its folder at
+  `/settings/folders`.
 - Plugins: the files follow the documentation of Claude Code and Codex
   and were not installed with either program. No browser test of
   `/plugins`. A plugin of Codex is updated by fetching the zip file

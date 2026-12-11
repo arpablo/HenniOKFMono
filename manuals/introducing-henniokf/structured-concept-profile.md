@@ -3,7 +3,7 @@ type: Article
 title: "Same page, new place, same name"
 description: "Why I wrote the OKF Structured Concept Profile, a small and optional extension of the Open Knowledge Format. What it adds, what it is good for in the OKF Viewer and for AI agents, and why it does not make OKF complicated."
 tags: [okf, profile, identity, agents, knowledge]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T17:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
 ---
 
 ![Two espresso machines of brushed steel side by side, the same walnut tag with the number 4827 hanging on both](images/photo-two-machines.jpg)
@@ -58,7 +58,7 @@ not depend on where it lies.
 
 OKF calls the unit of knowledge a [concept](glossary.md#concept). It is
 a Markdown page with front matter and a `type`. The profile gives a
-concept up to five things, all in one block of the front matter under the
+concept up to four things, all in one block of the front matter under the
 key `x-okf-scp`.
 
 | Key | What it says |
@@ -66,7 +66,6 @@ key `x-okf-scp`.
 | `id` | the [concept id](glossary.md#concept-id), a lasting name for the concept, written as a URN |
 | `revision` | the [revision](glossary.md#revision), a number that goes up when the meaning changes |
 | `lang` | the language of the page, where it differs from the bundle |
-| `role` | `map`, for a concept that holds a [map](glossary.md#map) of the bundle |
 | `relations` | [relations](glossary.md#relation) to other concepts, such as contains, supersedes, variant-of, requires and see-also |
 
 The root `index.md` of the bundle says that the profile is used, and in
@@ -77,7 +76,7 @@ which language the bundle is written.
 okf_version: "0.3"
 title: Portafilter espresso machine Fina S2 (SCP)
 x-okf-scp:
-  profile: "0.1"
+  profile: "0.2"
   lang: en
 ---
 ```
@@ -191,12 +190,14 @@ can say so.
 
 The folders of a bundle and their `index.md` files are one way to read
 it. Often you want another, such as a reading path for beginners, the
-pages of one audience or a quick guide. A map is an ordinary concept whose block
-says `role: map`, and whose text is a nested list of links. Any reader
-shows it as a page with working links. A reader that knows the profile
-can offer it as a navigation of its own, beside the folders. A map has
-an id and a revision like every other concept, so it can be translated,
-commented on and changed with care.
+pages of one audience or a quick guide. A [map](glossary.md#map) is an
+ordinary concept of the type `OKF-Map` whose text is a nested list of
+links. Any reader shows it as a page with working links. The OKF Viewer
+offers it as a navigation of its own, beside the folders. A map is no
+part of the profile and works in every bundle. Draft 0.1 marked it with
+a key `role`, and draft 0.2 leaves that to the type. With the profile a
+map has an id and a revision like every other concept, so it can be
+translated, commented on and changed with care.
 
 ## Relations with a name
 
@@ -218,7 +219,7 @@ bundle or a concept id, which can reach into another bundle.
 
 # The profile in the OKF Viewer
 
-The specification is written as an OKF bundle of its own, draft 0.1, and
+The specification is written as an OKF bundle of its own, draft 0.2, and
 the two espresso machines exist as example bundles that use it. The
 viewer learns the profile in steps, and the first ones are built. It
 reads and checks the profile, shows the concept of a page in the panel
@@ -227,8 +228,7 @@ this section is what the profile is meant to do and is still being
 built.
 
 **The concept in the panel.** Beside the details of a page, the panel
-shows its concept id, its revision, its language and, for a map, its
-role. Below them stand the relations in both directions, with their
+shows its concept id, its revision and its language. Below them stand the relations in both directions, with their
 names, such as contains, part of, variant of and has the variant.
 
 **An address that survives moves.** A concept with an id has an address
@@ -307,7 +307,7 @@ the answer.
 
 **Everything is optional.** A concept without an id is fine and causes
 no finding. A bundle can give ids only to the pages that matter, and add
-the rest later. Revision, language, maps and relations are optional as
+the rest later. Revision, language and relations are optional as
 well.
 
 **The start is two lines.** Declare the profile at the root, give each
@@ -317,9 +317,9 @@ place across moves. Most authors will never need more.
 **It is valid OKF, always.** There is no moment at which a bundle is
 "half converted". Every step is an ordinary OKF bundle.
 
-**The vocabulary is closed.** Five keys, five relations, one role. No
+**The vocabulary is closed.** Four keys and five relations. No
 ontology to learn, no schema to design. What is not needed to tell
-identity, change and language apart is left out of version 0.1.
+identity, change and language apart is left out.
 
 **The work lies with the reader.** A program works out inverse
 relations, outdated translations and copies in other bundles. The
@@ -330,8 +330,8 @@ author writes one direction and one number.
 The profile is a draft. Several of its rules are my best guess and are
 waiting for confirmation, such as the exact list of finding codes. Some
 questions are still open. Should a concept name its original
-language? May a link in the text point to a concept id? May a map reach
-into other bundles? Which further relations are needed? In the viewer,
+language? May a link in the text point to a concept id? Which further
+relations are needed? In the viewer,
 comments on the concept id, maps as navigation and relations in the
 graph are still to come.
 

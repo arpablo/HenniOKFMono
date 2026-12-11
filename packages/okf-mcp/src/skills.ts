@@ -52,12 +52,28 @@ a URN, with a revision and a language. \`read_page\` then gives
 pages (\`contains\`, \`part-of\`, \`variant-of\`, \`requires\`,
 \`see-also\` and their like), the copies in other bundles, the
 translations, and a page of a higher revision where there is one.
-\`find_concept\` finds every page of an id. \`bundle_maps\` gives the maps
-of a bundle, such as a reading path, in their order.
+\`find_concept\` finds every page of an id.
 
 - A copy with the same id, language and revision says the same as the page.
 - A page of a lower revision is older. Name the newer one when it exists.
 - A variant is another product or case, not the same one.
+
+## Maps
+
+A page of the type \`OKF-Map\` gives the pages of its bundle another order
+than the folders, such as a reading path. \`bundle_maps\` gives the maps of
+a bundle with their entries in order, in every bundle, with or without the
+profile.
+
+## Hazards
+
+A page of the type \`OKF-Hazard\` is a safety message with a level:
+\`danger\`, \`warning\`, \`caution\` or \`notice\`. \`read_page\` lists
+under \`hazards\` the messages that belong to a page, the gravest first.
+Name them before any step of the page, and read the page of a hazard for
+what follows from it and how to avoid it. \`bundle_hazards\` gives every
+hazard of a bundle with the pages it belongs to. A hazard of a part is not
+by itself a hazard of the whole.
 
 ## Report
 

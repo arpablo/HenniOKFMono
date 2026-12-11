@@ -33,6 +33,11 @@ export function findingsAddress(
   return `${bundleAddress(slug)}/findings${q}${section ? `#${encodeURIComponent(section)}` : ""}`;
 }
 
+/** The hazards of a bundle: its concepts of the type `OKF-Hazard`. */
+export function hazardsAddress(slug: string): string {
+  return `${bundleAddress(slug)}/hazards`;
+}
+
 /**
  * A concept by its id (OKF Structured Concept Profile): leads to its best
  * place, or with `all` lists every page that carries the id.
@@ -108,6 +113,9 @@ export const SOURCES_PATH = "/settings/sources";
 
 /** The settings of the folders, for the admin. */
 export const FOLDERS_PATH = "/settings/folders";
+
+/** The extensions of the viewer, for the admin to switch. */
+export const EXTENSIONS_PATH = "/settings/extensions";
 
 /** The settings of one folder. */
 export function folderSettingsAddress(id: string): string {

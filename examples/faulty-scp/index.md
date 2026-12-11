@@ -21,7 +21,8 @@ key `colour` raises `scp-key-unknown`.
 The bundles `faulty-scp-copy` and `faulty-scp-root` show the findings
 that need a second bundle or a root that cannot be read.
 
-* [Identity](identity/index.md) - Ids, revisions, languages and roles that cannot be read.
+* [Identity](identity/index.md) - Ids, revisions and languages that cannot be read, and the retired key role.
 * [Maps](maps/index.md) - Maps without structure, with entries that lead nowhere, and maps in a cycle.
+* [Hazards](hazards/index.md) - Hazards without a level, with a missing image, and a relation to a page that is no hazard.
 * [Relations](relations/index.md) - Relations that cannot be read, are unknown, lead nowhere or go in a cycle.
 * [Copies and translations](copies/index.md) - A concept that reads differently in another bundle, and a translation behind its concept.

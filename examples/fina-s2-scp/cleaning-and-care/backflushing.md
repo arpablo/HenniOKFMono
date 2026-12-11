@@ -3,11 +3,13 @@ type: Procedure
 title: Backflushing
 description: How you free the group head and the valve from coffee oil with the blind basket.
 tags: [backflushing, blind basket, cleaning powder]
-generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:33197169-8c26-4dcc-aec6-285dc1894ca4
-  revision: 1
+  revision: 2
   relations:
+    has-hazard:
+      - urn:uuid:8594dfdd-f70b-41bb-8fc3-3e7ff70780df
     variant-of: [urn:uuid:7a101607-7f90-4820-8d60-694ff26d8eb0]
 ---
 
@@ -20,18 +22,6 @@ once a month with cleaning powder.
 ![The Fina S2 during backflushing, foam comes out at the group head](../images/backflushing.jpg)
 
 *Figure: Backflushing with the blind basket*
-
-```warning
-level: warning
-signal: WARNING
-title: Risk of scalding during backflushing
-sign: ../images/safety-alert.svg
-standard: iso_7010
-
-The cleaning programme builds up pressure. If you release the portafilter too early, hot cleaning solution sprays out.
-
-- Release the portafilter only when the display shows Done.
-```
 
 # Backflushing with cleaning powder
 

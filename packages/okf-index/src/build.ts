@@ -9,7 +9,9 @@ import {
   severityOf,
 } from "@okfmono/okf/findings";
 import { type ReadBundle, pageIdOf, readBundle } from "@okfmono/okf/bundle";
-import { type ScpMapEntry, type ScpRef, urnKey } from "@okfmono/okf/scp";
+import { type ExtensionSet, ALL_EXTENSIONS, extensionList } from "@okfmono/okf/extensions";
+import type { MapEntry } from "@okfmono/okf/maps";
+import { type ScpRef, profileOf, scpReader, urnKey } from "@okfmono/okf-scp/scp";
 import { slugify } from "@okfmono/okf/slug";
 import { type ScpEntry, checkAcrossBundles, nextSeen, readSeen } from "./profile-check";
 import { SCHEMA, SCHEMA_VERSION, SEARCH_SEPARATOR } from "./schema";
@@ -97,11 +99,18 @@ function toFinding(f: LocalFinding, slug: string | null, scope: string): Finding
 
 const json = (v: unknown) => (v === null || v === undefined ? null : JSON.stringify(v));
 
+/** How an index is built. */
+export type BuildOptions = {
+  /** The extensions that are on (`@okfmono/okf/extensions`); all of them by default. */
+  extensions?: ExtensionSet;
+};
+
 /**
  * Builds the index from the bundles at the given locations. `early` are
  * findings that arose before, while fetching the sources. `previous` is the
  * index in use, if any: what it remembers of the revisions of the
- * Structured Concept Profile is carried over.
+ * Structured Concept Profile is carried over. The index keeps which
+ * extensions were on (`indexExtensions()` of `read`).
  */
 export function buildIndex(
   locations: BundleLocation[],
@@ -109,16 +118,21 @@ export function buildIndex(
   early: Finding[] = [],
   commit: string | null = null,
   previous: string | null = null,
+  options: BuildOptions = {},
 ): { counts: Counts; findings: Finding[] } {
+  const extensions = options.extensions ?? ALL_EXTENSIONS;
   const findings: Finding[] = [...early];
   const read: Array<{ loc: BundleLocation; bundle: ReadBundle }> = [];
   const slugs = assignSlugs(locations, findings);
   for (const loc of locations) {
-    read.push({ loc, bundle: readBundle(loc.root, loc.directory) });
+    read.push({
+      loc,
+      bundle: readBundle(loc.root, loc.directory, { extensions, readers: [scpReader] }),
+    });
   }
   // The rules of the profile across bundles, before the counts of each bundle.
   const entries: ScpEntry[] = read.flatMap(({ loc, bundle: b }) =>
-    (b.profile?.concepts ?? []).flatMap((c) =>
+    (profileOf(b)?.concepts ?? []).flatMap((c) =>
       c.id
         ? [
             {
@@ -161,9 +175,10 @@ export function buildIndex(
          generated, verified, status_raw, status_effective, superseded_raw, superseded_page,
          superseded, stale_after_raw, stale_after, sources, usage_window, contract, citations,
          extension_keys, has_extensions, front_matter, fingerprint, size, body_line, scp_id,
-         scp_key, scp_revision, scp_lang, scp_role, scp_text)
+         scp_key, scp_revision, scp_lang, scp_text, hazard, hazard_level, hazard_sign,
+         hazard_symbol, hazard_standard)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
-         ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     );
     const insertEdge = db.prepare(
       "INSERT INTO edge (bundle, from_page, to_page, kind) VALUES (?, ?, ?, ?)",
@@ -176,7 +191,7 @@ export function buildIndex(
          to_key, source_page) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     );
     const insertMapEntry = db.prepare(
-      `INSERT INTO scp_map_entry (bundle, map_page, id, parent, depth, title, description,
+      `INSERT INTO map_entry (bundle, map_page, id, parent, depth, title, description,
          page_id, dir) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     );
     const insertNode = db.prepare(
@@ -198,6 +213,7 @@ export function buildIndex(
 
     db.transaction(() => {
       insertMeta.run("schema", String(SCHEMA_VERSION));
+      insertMeta.run("extensions", JSON.stringify(extensionList(extensions)));
       // Which state of the application built it; compared at start.
       if (commit) insertMeta.run("commit", commit);
       read.forEach(({ loc, bundle: b }, position) => {
@@ -241,13 +257,15 @@ export function buildIndex(
           severities.info,
           conformance(all).errors,
           b.pages.length > 0 ? "ok" : "empty",
-          b.profile?.version ?? null,
-          b.profile?.lang ?? null,
+          profileOf(b)?.version ?? null,
+          profileOf(b)?.lang ?? null,
         );
-        const conceptByFile = new Map((b.profile?.concepts ?? []).map((c) => [c.file, c]));
+        const conceptByFile = new Map((profileOf(b)?.concepts ?? []).map((c) => [c.file, c]));
+        const hazardByFile = new Map(b.hazards.map((h) => [h.file, h]));
         for (const p of b.pages) {
           const m = p.meta;
           const c = conceptByFile.get(p.file);
+          const h = hazardByFile.get(p.file);
           insertPage.run(
             slug,
             p.pageId,
@@ -291,8 +309,12 @@ export function buildIndex(
             c?.id ? urnKey(c.id) : null,
             c ? (c.revision ?? 1) : null,
             c?.lang ?? null,
-            c?.role ?? null,
             c?.text ?? null,
+            h ? 1 : 0,
+            h?.level ?? null,
+            h?.sign ?? null,
+            h?.symbol ?? null,
+            h?.standard ?? null,
           );
         }
         for (const e of b.edges) insertEdge.run(slug, e.from, e.to, e.kind);
@@ -305,7 +327,7 @@ export function buildIndex(
           const id = conceptByFile.get(ref.file)?.id ?? null;
           return [pageIdByFile.get(ref.file) ?? null, null, id ? urnKey(id) : null];
         };
-        for (const r of b.profile?.relations ?? []) {
+        for (const r of profileOf(b)?.relations ?? []) {
           insertRelation.run(
             slug,
             r.type,
@@ -314,11 +336,11 @@ export function buildIndex(
             pageIdByFile.get(r.source) ?? r.source,
           );
         }
-        for (const map of b.profile?.maps ?? []) {
+        for (const map of b.maps) {
           const mapPage = pageIdByFile.get(map.file);
           if (!mapPage) continue;
           let next = 0;
-          const walk = (entries: ScpMapEntry[], parent: number | null, depth: number) => {
+          const walk = (entries: MapEntry[], parent: number | null, depth: number) => {
             for (const e of entries) {
               const id = next++;
               insertMapEntry.run(

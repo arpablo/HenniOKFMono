@@ -1,3 +1,5 @@
+import { type ExtensionSet, ALL_EXTENSIONS } from "@okfmono/okf/extensions";
+
 /**
  * The instructions an agent reads to work with an application of these
  * packages: connecting as MCP client, the key, which tool serves when,
@@ -14,6 +16,8 @@ export type AgentInstructionsInput = {
   serverName: string;
   /** The address of the instructions for loading plugins, or null when there are none. */
   plugins?: string | null;
+  /** The extensions that are on (`@okfmono/okf/extensions`); all of them by default. */
+  extensions?: ExtensionSet;
 };
 
 /** The variable of the environment of the agent that carries the key. */
@@ -26,7 +30,9 @@ export function agentInstructions({
   base,
   serverName,
   plugins = null,
+  extensions = ALL_EXTENSIONS,
 }: AgentInstructionsInput): string {
+  const row = (on: boolean, line: string) => (on ? `\n${line}` : "");
   const key = keyVariable(serverName);
   return `# ${name} for agents
 
@@ -125,8 +131,16 @@ tools write, and only comments.
 | \`read_page\` | read a page: the whole file with its facts (kind, type, status, trust tier, due for review, replacement, tags, links) |
 | \`page_links\` | the pages a page links to and those that link to it |
 | \`list_tags\`, \`pages_with_tag\` | find pages by the tags of their front matter |
-| \`list_findings\` | what a bundle does not follow of OKF or of the profile, per finding the code, severity, rule, file, route, line and text; narrow it with \`severity\`, \`code\` or \`route\` |
-| \`find_concept\`, \`bundle_maps\` | in a bundle with the OKF Structured Concept Profile: every page of a concept id, and the maps of a bundle in their order |
+| \`list_findings\` | what a bundle does not follow of OKF or of the profile, per finding the code, severity, rule, file, route, line and text; narrow it with \`severity\`, \`code\` or \`route\` |${row(
+    extensions.has("scp"),
+    "| `find_concept` | in a bundle with the OKF Structured Concept Profile: every page of a concept id |",
+  )}${row(
+    extensions.has("maps"),
+    "| `bundle_maps` | the maps of a bundle, its concepts of the type OKF-Map, in their order |",
+  )}${row(
+    extensions.has("hazards"),
+    "| `bundle_hazards` | the safety messages of a bundle, its concepts of the type OKF-Hazard, the gravest first, each with the pages it belongs to |",
+  )}
 | \`list_comments\`, \`get_comment\` | the comments people wrote on the pages, open by default, with place, author, text and replies |
 | \`reply_to_comment\` | answer a comment, as the account of the key |
 | \`comment_on_page\` | write a new comment on a whole page |
@@ -166,6 +180,9 @@ makes plugins for Claude Code and Codex from them, without a key.
 - **Comment only when asked to.** Write or answer a comment only when the
   user asks you to; read the page first, and keep the text short and
   grounded in the bundles. Archiving stays with an admin.
+- **Name the hazards.** Where \`read_page\` lists \`hazards\`, say them
+  with their level before you pass on a step of that page, and read the
+  page of a hazard before you act on it.
 - **Run no computation.** A page of \`type: Attested Computation\` describes
   one; no tool runs it, and you do not present a result of your own as
   attested.

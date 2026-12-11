@@ -3,7 +3,7 @@ type: Glossary
 title: Glossary
 description: The terms of the article and its detail pages, each in a few words.
 tags: [glossary, okf, okf-viewer]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T17:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
 ---
 
 # Admin
@@ -111,9 +111,10 @@ panel of the page.
 
 # Map
 
-In the OKF Structured Concept Profile, a concept marked with `role: map`
-whose text is a nested list of links: a way through a bundle beside its
-folders, such as a reading path for beginners.
+A concept of the type `OKF-Map` whose text is a nested list of links. It
+is a way through a bundle beside its folders, such as a reading path for
+beginners. The OKF Viewer offers every map as a navigation. A map needs
+no profile.
 
 # MCP
 

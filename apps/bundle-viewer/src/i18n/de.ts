@@ -36,6 +36,32 @@ export const de: Texts = {
     statusArea: "Zustand der Einrichtung und die laufende Fassung.",
     sourcesArea: "Woher die Bundles kommen: Verzeichnisse, Zip-Dateien und Git-Repositories.",
     foldersArea: "Die Bundles in Ordner und Unterordner sortieren, mit Titelbildern.",
+    extensionsArea: "Ein- und ausschalten, was der Viewer über reines OKF hinaus kann.",
+  },
+  extensionSettings: {
+    title: "Erweiterungen",
+    text: "Was dieser Viewer über reines OKF hinaus kann. Solange eine Erweiterung aus ist, sind ihre Seiten gewöhnliche Konzepte, und keiner ihrer Befunde wird gemeldet. Nach einer Änderung liest der Viewer die Bundles neu.",
+    on: "An",
+    off: "Aus",
+    switchOn: "Einschalten",
+    switchOff: "Ausschalten",
+    switchOnLabel: "{name} einschalten",
+    switchOffLabel: "{name} ausschalten",
+    reads: "Liest",
+    names: {
+      maps: "Maps",
+      skills: "Skills und Plugins",
+      hazards: "Gefahrenhinweise",
+      scp: "Structured Concept Profile",
+    },
+    texts: {
+      maps: "Eine Seite vom Typ OKF-Map gibt den Seiten ihres Bundles eine andere Ordnung als die Ordner. Der Viewer bietet sie als Inhaltsverzeichnis an.",
+      skills:
+        "Seiten der Typen OKF-Skill und OKF-Plugin enthalten Anweisungen für einen Agenten. Der Viewer bietet sie als Plugins für Claude Code und Codex an.",
+      hazards:
+        "Eine Seite vom Typ OKF-Hazard ist ein Sicherheitshinweis. Der Viewer zeigt ihn als Box mit Signalwort, auf seiner eigenen Seite und auf jeder Seite, zu der er gehört. Blöcke der Sprache warning im Text werden ebenfalls zu solchen Boxen.",
+      scp: "Konzept-ids, Revisionen, Sprachen und Relationen zwischen Konzepten. Der Viewer zeigt Kopien, Übersetzungen und neuere Revisionen einer Seite.",
+    },
   },
   setup: {
     title: "Keine Bibliothek konfiguriert",
@@ -83,6 +109,8 @@ export const de: Texts = {
     findingsShort: "Befunde",
     plugins: "Plugins des Bundles",
     pluginsShort: "Plugins",
+    hazards: "Gefahrenhinweise des Bundles",
+    hazardsShort: "Gefahren",
     inFolders: "In Ordnern",
     structure: "Gliederung",
     folders: "Ordner",
@@ -277,6 +305,15 @@ export const de: Texts = {
     download: "Zip-Datei",
     onSkill: "Diesen Skill gibt es in einem Plugin für Claude Code und Codex.",
     onPlugin: "Dieses Plugin gibt es für Claude Code und Codex.",
+  },
+  hazards: {
+    title: "Gefahrenhinweise von {bundle}",
+    back: "Zurück zu {bundle}",
+    text: "Die Sicherheitshinweise dieses Bundles, die schwersten zuerst, jeder mit den Seiten, zu denen er gehört.",
+    none: "Dieses Bundle enthält keinen Gefahrenhinweis.",
+    appliesTo: "Gilt für",
+    noConcept: "Keine Seite nennt diesen Gefahrenhinweis.",
+    onPage: "Gefahrenhinweise dieser Seite",
   },
   bundleFindings: {
     title: "Befunde von {bundle}",

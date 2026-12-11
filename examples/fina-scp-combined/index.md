@@ -4,7 +4,7 @@ title: Fina S1 and Fina S2, English and German (SCP)
 description: "The four example bundles of the OKF Structured Concept Profile in one bundle: the operating manuals of the Fina S1 and the Fina S2, each in English and in German, with one map for each former bundle. A page that is the same in two manuals stands only once."
 license: CC-BY-4.0
 x-okf-scp:
-  profile: "0.1"
+  profile: "0.2"
   lang: en
 ---
 

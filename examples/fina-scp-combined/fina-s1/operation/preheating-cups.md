@@ -3,10 +3,13 @@ type: Procedure
 title: Preheating cups
 description: Why preheated cups improve the espresso and how you preheat them.
 tags: [cups, cup tray]
-generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:cbe1990d-b4a6-4598-9412-583e9622ac86
-  revision: 1
+  revision: 2
+  relations:
+    has-hazard:
+      - urn:uuid:0c317b04-6663-411f-bd5a-0b664a0e1feb
 ---
 
 ![Top view of the Fina S1 with six upturned cups on the cup tray](../images/cup-tray.jpg)
@@ -28,14 +31,3 @@ the machine on, put the cups on it with the opening facing down. After
 3. Pour the water out after 30 seconds.
 
 **Result:** The cup is preheated.
-
-```warning
-level: notice
-signal: NOTICE
-title: Scratches and breakage
-standard: iso_7010
-
-The cup tray carries at most 1.5 kg.
-
-- Do not put jugs, glasses with liquid or objects made of plastic on it.
-```

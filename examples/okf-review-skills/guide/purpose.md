@@ -41,7 +41,7 @@ short.
 
 In this bundle a skill is a page like every other. It has a concept id
 and a revision, so it can be named, related, translated and commented
-on. The plugin [Conformance checks](../plugins/conformance.md) names two
-of the skills with the relation `contains`. A viewer that knows the
-profile turns the skills and the plugin into files an agent can install.
+on. The plugin [Conformance checks](../plugins/conformance.md) links two
+of the skills and names them with the relation `contains`. The OKF Viewer
+turns the skills and the plugin into files an agent can install.
 [Loading the plugins into an agent](loading-the-plugins.md) says how.

@@ -363,7 +363,7 @@ test.describe("tags", () => {
       .getByRole("link", { name: "Show the concepts of this type in all bundles" })
       .click();
     await expect(page).toHaveURL(/\/types\/Task$/);
-    await expect(list.locator(".okf-hit")).toHaveCount(4);
+    await expect(list.locator(".okf-hit")).toHaveCount(5);
     await expect(list).toContainText("Water the beds");
     expect((await page.request.get("/types/Nothing")).status()).toBe(404);
   });
@@ -380,7 +380,7 @@ test.describe("types", () => {
     await cloud.getByRole("link", { name: /^Task/ }).click();
     await expect(page).toHaveURL(/\/types\/Task$/);
     const list = page.getByRole("list", { name: "Concepts of type Task" });
-    await expect(list.locator(".okf-hit")).toHaveCount(4);
+    await expect(list.locator(".okf-hit")).toHaveCount(5);
 
     await page.goto("/bundles/lamp-manual/read/guide/setup");
     await page.getByRole("link", { name: "Types of the bundle" }).click();

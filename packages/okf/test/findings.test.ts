@@ -48,6 +48,7 @@ describe("finding codes", () => {
       "attester-missing",
       "extension-unprefixed",
       "footnote-source",
+      "hazard-block",
       "link-broken",
       "link-scheme",
       "media-type",
@@ -70,13 +71,14 @@ describe("finding codes", () => {
       "scp-revision-invalid",
     ]);
     expect(scp("info")).toEqual([
+      "scp-hazard-target",
       "scp-key-unknown",
       "scp-relation-unknown",
-      "scp-role-unknown",
+      "scp-role-retired",
       "scp-translation-outdated",
     ]);
     for (const [k, v] of Object.entries(FINDING_CODES)) {
-      if (k.startsWith("scp-")) expect(v.rule, k).toBe("SCP 0.1");
+      if (k.startsWith("scp-")) expect(v.rule, k).toBe("SCP 0.2");
     }
     expect(countBySeverity([{ code: "stale" }, { code: "path-hidden" }])).toEqual({
       error: 0,

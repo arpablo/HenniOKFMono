@@ -3,12 +3,14 @@ type: Safety
 title: Bestimmungsgemäße Verwendung
 description: Wofür die Fina S2 gebaut ist und wofür nicht.
 tags: [Sicherheit, bestimmungsgemäße Verwendung]
-generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:b6c181fc-d5d0-4d07-9931-aa11b001c205
-  revision: 1
+  revision: 2
   lang: de
   relations:
+    has-hazard:
+      - urn:uuid:340dc1bc-7c03-4b44-ab77-ec69cdec8688
     variant-of: [urn:uuid:c7c09c4a-8dbc-4b38-90c9-0b07ec9b75ce]
 ---
 
@@ -29,14 +31,3 @@ Als nicht bestimmungsgemäß gilt insbesondere:
 - das Aufbrühen von löslichem Kaffee, Kakao oder Kaffeepads im Siebträger
 - der gewerbliche Dauerbetrieb, zum Beispiel in Gaststätten
 - Umbauten an der Maschine und Ersatzteile, die nicht von Fina stammen
-
-```warning
-level: notice
-signal: HINWEIS
-title: Schäden durch falschen Gebrauch
-standard: iso_7010
-
-Für Schäden durch nicht bestimmungsgemäße Verwendung haftet der Hersteller nicht. Die Garantie erlischt.
-
-- Verwenden Sie die Maschine nur so, wie es diese Anleitung beschreibt.
-```

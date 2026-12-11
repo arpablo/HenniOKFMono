@@ -1,16 +1,18 @@
 import { createHash } from "node:crypto";
-import type { List, ListItem, Nodes, Paragraph } from "mdast";
-import { toString } from "mdast-util-to-string";
-import type { FindingCode, LocalFinding } from "./findings";
-import { parseBody } from "./markdown";
-import { INDEX_FILE, resolve, type BundleFiles } from "./resolve";
+import type { BundleReader, ReadBundle, ReaderPage } from "@okfmono/okf/bundle";
+import { cycles } from "@okfmono/okf/cycles";
+import { EXTENSION_TYPES, extensionType } from "@okfmono/okf/extension-types";
+import type { FindingCode, LocalFinding } from "@okfmono/okf/findings";
+import { INDEX_FILE, resolve, type BundleFiles } from "@okfmono/okf/resolve";
 
 /**
- * The OKF Structured Concept Profile (SCP), draft 0.1, as the reading core
+ * The OKF Structured Concept Profile (SCP), draft 0.2, as the reading core
  * reads it: the block `x-okf-scp` of the root `index.md` declares the profile
  * and the language of the bundle; on a concept it gives the concept id (a
- * URN), the revision, the language, the role (`map`, `skill`, `plugin`) and the relations. The
- * specification is the bundle `manuals/okf-structured-concept-profile`.
+ * URN), the revision, the language and the relations. The specification is
+ * the bundle `manuals/okf-structured-concept-profile`. Maps, skills and
+ * plugins are no part of the profile: their `type` makes them
+ * (`extension-types.ts`), and the key `role` of draft 0.1 is retired.
  *
  * The profile applies only to a bundle whose root declares it. Nothing is
  * rejected: whatever does not follow the profile becomes a finding `scp-...`,
@@ -22,7 +24,7 @@ import { INDEX_FILE, resolve, type BundleFiles } from "./resolve";
 export const SCP_KEY = "x-okf-scp";
 
 /** The versions of the profile the reader knows; the last is applied to an unknown one. */
-export const SCP_VERSIONS: readonly string[] = ["0.1"];
+export const SCP_VERSIONS: readonly string[] = ["0.1", "0.2"];
 
 /** The relation types of the vocabulary, each with its inverse. */
 export const RELATION_TYPES = {
@@ -31,17 +33,16 @@ export const RELATION_TYPES = {
   "variant-of": "has-variant",
   requires: "required-by",
   "see-also": "see-also",
+  "has-hazard": "hazard-of",
 } as const;
 
 export type RelationType = keyof typeof RELATION_TYPES;
 
-/** The roles of a concept the profile defines. */
-export const SCP_ROLES = ["map", "skill", "plugin"] as const;
-
-export type ScpRole = (typeof SCP_ROLES)[number];
-
 const ROOT_KEYS = ["profile", "lang"];
-const CONCEPT_KEYS = ["id", "revision", "lang", "role", "relations"];
+const CONCEPT_KEYS = ["id", "revision", "lang", "relations"];
+
+/** The key of draft 0.1 that marked a map, a skill or a plugin. */
+const RETIRED_ROLE = "role";
 
 /** An end of a relation: a page of the bundle, or a concept id. */
 export type ScpRef = { file: string } | { id: string };
@@ -62,7 +63,6 @@ export type ScpConcept = {
   revision: number | null;
   /** The effective language, canonical: the page's own, else the bundle's, else null. */
   lang: string | null;
-  role: ScpRole | null;
   /**
    * The fingerprint of the text of the concept: its front matter but for
    * `generated` and `x-okf-scp`, and its body. Two copies of the same
@@ -71,43 +71,18 @@ export type ScpConcept = {
   text: string;
 };
 
-export type ScpMapEntry = {
-  /** The text of the link. */
-  title: string;
-  /** The page the link leads to, or null for a folder without `index.md`. */
-  file: string | null;
-  /** The folder for a link to a directory without `index.md`. */
-  dir: string | null;
-  /** The text after the link, without a leading separator; null when there is none. */
-  description: string | null;
-  line: number | null;
-  children: ScpMapEntry[];
-};
-
-export type ScpMap = { file: string; entries: ScpMapEntry[] };
-
 export type ScpProfile = {
   /** The version as declared. */
   version: string;
   /** The language of the bundle, canonical, or null. */
   lang: string | null;
   concepts: ScpConcept[];
-  maps: ScpMap[];
   /** Each relation once, in the direction of the vocabulary. */
   relations: ScpRelation[];
 };
 
 /** What the reader needs of a page. */
-export type ScpPageInput = {
-  file: string;
-  kind: "concept" | "index" | "log" | "other";
-  frontMatter: Record<string, unknown> | null;
-  body: string;
-  /** The line of the file on which the body starts. */
-  bodyLine: number;
-  /** The page that the OKF key `superseded_by` resolves to, if any. */
-  supersededBy: string | null;
-};
+export type ScpPageInput = ReaderPage;
 
 const NID = "[a-z0-9][a-z0-9-]{0,30}[a-z0-9]";
 const PCHAR = "(?:[a-z0-9\\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})";
@@ -249,7 +224,6 @@ export function readProfile(
           id: null,
           revision: null,
           lang: bundleLang,
-          role: null,
           text: conceptText(page.frontMatter, page.body),
         });
       }
@@ -267,7 +241,6 @@ export function readProfile(
           id: null,
           revision: null,
           lang: bundleLang,
-          role: null,
           text: conceptText(page.frontMatter, page.body),
         });
       }
@@ -285,7 +258,13 @@ export function readProfile(
     }
     blocks.set(page.file, block);
     for (const key of Object.keys(block)) {
-      if (!CONCEPT_KEYS.includes(key)) {
+      if (key === RETIRED_ROLE) {
+        report(
+          "scp-role-retired",
+          page.file,
+          `${SCP_KEY}.role is no key of the profile since draft 0.2 and is ignored; the type of a page makes it a map, a skill or a plugin (OKF-Map, OKF-Skill, OKF-Plugin).`,
+        );
+      } else if (!CONCEPT_KEYS.includes(key)) {
         report(
           "scp-key-unknown",
           page.file,
@@ -333,23 +312,11 @@ export function readProfile(
         lang = null;
       }
     }
-    let role: ScpRole | null = null;
-    if (block.role !== undefined && block.role !== null) {
-      const known = SCP_ROLES.find((r) => r === block.role);
-      if (known) role = known;
-      else
-        report(
-          "scp-role-unknown",
-          page.file,
-          `${SCP_KEY}.role ${JSON.stringify(block.role)} is not defined by the profile.`,
-        );
-    }
     concepts.push({
       file: page.file,
       id,
       revision,
       lang,
-      role,
       text: conceptText(page.frontMatter, page.body),
     });
   }
@@ -381,16 +348,9 @@ export function readProfile(
 
   const relations = readRelations(pages, blocks, files, conceptFiles, report);
   checkRelationCycles(relations, fileOfId, report);
+  checkHazardTargets(relations, pages, fileOfId, report);
 
-  const maps: ScpMap[] = [];
-  for (const c of concepts) {
-    if (c.role !== "map") continue;
-    const page = pages.find((p) => p.file === c.file)!;
-    maps.push({ file: c.file, entries: readMap(page, files, report) });
-  }
-  checkMapCycles(maps, report);
-
-  return { profile: { version, lang: bundleLang, concepts, maps, relations }, findings };
+  return { profile: { version, lang: bundleLang, concepts, relations }, findings };
 }
 
 type Report = (
@@ -509,6 +469,30 @@ function targetRef(
   return r.kind === "page" && conceptFiles.has(r.file) ? { file: r.file } : null;
 }
 
+/**
+ * Reports each `has-hazard` whose hazard is a page of the bundle of another
+ * type than `OKF-Hazard`. A hazard named by an id that no page of the bundle
+ * carries may lie in another bundle and is left alone.
+ */
+function checkHazardTargets(
+  relations: ScpRelation[],
+  pages: readonly ScpPageInput[],
+  fileOfId: Map<string, string>,
+  report: Report,
+): void {
+  const typeOf = new Map(pages.map((p) => [p.file, p.frontMatter?.type]));
+  for (const r of relations) {
+    if (r.type !== "has-hazard") continue;
+    const file = "file" in r.to ? r.to.file : fileOfId.get(urnKey(r.to.id));
+    if (!file || extensionType(typeOf.get(file)) === "hazard") continue;
+    report(
+      "scp-hazard-target",
+      r.source,
+      `has-hazard names ${file}, which is not of the type ${EXTENSION_TYPES.hazard}.`,
+    );
+  }
+}
+
 /** Reports each cycle of `contains` or `supersedes` once, at a file in it. */
 function checkRelationCycles(
   relations: ScpRelation[],
@@ -534,91 +518,20 @@ function checkRelationCycles(
   }
 }
 
-/** The cycles of a directed graph, each once, starting at its smallest node. */
-function cycles(next: Map<string, string[]>): string[][] {
-  const found = new Map<string, string[]>();
-  const walk = (start: string, node: string, pathSoFar: string[], seen: Set<string>) => {
-    for (const n of next.get(node) ?? []) {
-      if (n === start) {
-        const min = pathSoFar.reduce((a, b) => (b < a ? b : a));
-        const i = pathSoFar.indexOf(min);
-        const c = [...pathSoFar.slice(i), ...pathSoFar.slice(0, i)];
-        found.set(c.join("\n"), c);
-      } else if (!seen.has(n) && n > start) {
-        seen.add(n);
-        walk(start, n, [...pathSoFar, n], seen);
-      }
-    }
-  };
-  for (const start of [...next.keys()].sort()) walk(start, start, [start], new Set([start]));
-  return [...found.values()];
-}
+/**
+ * The reader of the profile for `readBundle()` of `@okfmono/okf/bundle`. An
+ * application hands it over in `ReadOptions.readers`; it runs while the
+ * extension `scp` is on.
+ */
+export const scpReader: BundleReader = {
+  extension: "scp",
+  read(pages, files) {
+    const { profile, findings } = readProfile(pages, files);
+    return { data: profile, findings };
+  },
+};
 
-/** The structure of a map: the first list at the top level of its body. */
-function readMap(page: ScpPageInput, files: BundleFiles, report: Report): ScpMapEntry[] {
-  const tree = parseBody(page.body);
-  const list = tree.children.find((n): n is List => n.type === "list");
-  const lineOf = (n: Nodes) => (n.position ? n.position.start.line + page.bodyLine - 1 : null);
-  if (!list) {
-    report("scp-map-empty", page.file, "The map has no list in its body; it has no structure.");
-    return [];
-  }
-  const entries = (l: List): ScpMapEntry[] =>
-    l.children.flatMap((item: ListItem) => {
-      const para = item.children.find((c): c is Paragraph => c.type === "paragraph");
-      const nested = item.children.find((c): c is List => c.type === "list");
-      const children = nested ? entries(nested) : [];
-      const first = para?.children[0];
-      if (!para || !first || first.type !== "link") {
-        report(
-          "scp-map-entry",
-          page.file,
-          "An entry of the map does not begin with a link; its entries below are kept.",
-          lineOf(item),
-        );
-        return children;
-      }
-      const r = resolve(page.file, first.url, files);
-      const rest = toString({ ...para, children: para.children.slice(1) } as Paragraph)
-        .replace(/^\s*(?:[-–—:]\s*)?/, "")
-        .trim();
-      const entry = {
-        title: toString(first),
-        description: rest || null,
-        line: lineOf(item),
-        children,
-      };
-      if (r.kind === "page") return [{ ...entry, file: r.file, dir: null }];
-      if (r.kind === "directory") return [{ ...entry, file: null, dir: r.dir }];
-      if (r.kind !== "unresolved") {
-        report(
-          "scp-map-entry",
-          page.file,
-          `The entry ${first.url} leads to no page or folder of the bundle.`,
-          lineOf(item),
-        );
-      }
-      return children;
-    });
-  return entries(list);
-}
-
-/** Reports each cycle of maps that link maps once. */
-function checkMapCycles(maps: ScpMap[], report: Report): void {
-  const isMap = new Set(maps.map((m) => m.file));
-  const next = new Map<string, string[]>();
-  const collect = (from: string, list: ScpMapEntry[]) => {
-    for (const e of list) {
-      if (e.file && isMap.has(e.file)) next.set(from, [...(next.get(from) ?? []), e.file]);
-      collect(from, e.children);
-    }
-  };
-  for (const m of maps) collect(m.file, m.entries);
-  for (const cycle of cycles(next)) {
-    report(
-      "scp-map-cycle",
-      cycle[0],
-      `The maps lead back to themselves: ${[...cycle, cycle[0]].join(" → ")}.`,
-    );
-  }
+/** The profile of a bundle that was read with `scpReader`, or null. */
+export function profileOf(bundle: Pick<ReadBundle, "parts">): ScpProfile | null {
+  return (bundle.parts.scp as ScpProfile | null | undefined) ?? null;
 }

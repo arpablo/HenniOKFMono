@@ -18,6 +18,7 @@
     "./findings": "./src/findings.tsx",
     "./folder-manager": "./src/folder-manager.tsx",
     "./front-matter": "./src/front-matter.tsx",
+    "./hazard-box": "./src/hazard-box.tsx",
     "./graph-canvas": "./src/graph-canvas.tsx",
     "./graph-parts": "./src/graph-parts.tsx",
     "./graph-view": "./src/graph-view.tsx",

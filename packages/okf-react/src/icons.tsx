@@ -183,6 +183,15 @@ export function FindingIcon(p: Props) {
   );
 }
 
+/** A warning triangle: the hazards of a bundle. */
+export function HazardIcon(p: Props) {
+  return (
+    <Svg {...p}>
+      <path d="M12 3.5 21.5 20h-19zM12 10v4.5M12 17.2v.01" />
+    </Svg>
+  );
+}
+
 /** A plug: the plugins made from the skills of a bundle. */
 export function PluginIcon(p: Props) {
   return (

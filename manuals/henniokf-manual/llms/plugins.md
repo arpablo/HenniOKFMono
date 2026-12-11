@@ -3,15 +3,16 @@ type: Guide
 title: Skills as plugins
 description: How the viewer turns the skills of a bundle into plugins for Claude Code and Codex, where it offers them and how an agent loads one.
 tags: [manual, llms, plugins, skills]
-generated: { by: claude-code/2.1.339, at: "2026-12-10T13:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
 ---
 
 # What a skill and a plugin are here
 
-A bundle that follows the OKF Structured Concept Profile can hold
-**skills**. A skill is a page with instructions for an agent, marked
-with `role: skill`. A **plugin** is a page marked with `role: plugin`
-that names the skills that belong together.
+A bundle can hold **skills**. A skill is a page with instructions for an
+agent. Its `type` is `OKF-Skill`. A **plugin** is a page of the type
+`OKF-Plugin` that links the skills that belong together. The type alone
+decides, and the bundle needs no profile. The bundle "Extension types of
+the OKF Viewer" in the folder Knowledge describes both types.
 
 The viewer makes plugins for Claude Code and Codex from these pages. No
 one has to build or upload anything. Every download is made from the
@@ -20,8 +21,8 @@ bundles as they are at that moment.
 * A bundle with at least one skill gives one plugin with all its
   skills. It is named after the bundle.
 * Every plugin page of a bundle gives a plugin of its own, with the
-  skills it names.
-* The pages a skill requires travel with it, as its references.
+  skills it links.
+* The pages a skill links travel with it, as its references.
 
 The bundle "Review skills for OKF bundles" in the folder SCP Samples is
 an example. It gives two plugins.

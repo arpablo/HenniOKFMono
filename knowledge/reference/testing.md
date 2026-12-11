@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.339, at: "2026-12-10T13:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T12:00:00Z" }
 ---
 
 # Running tests
@@ -28,11 +28,15 @@ resolves from the bundle root") refers to
 | `packages/okf/test/okf-resolve.test.ts` | the resolver (rules 9, 48 to 54, 57 to 59) |
 | `packages/okf/test/okf-metadata.test.ts` | the metadata model |
 | `packages/okf/test/okf-bundle.test.ts` | reading a bundle, kinds, titles, addresses, edges, the outline |
-| `packages/okf/test/okf-scp.test.ts` | the Structured Concept Profile: URNs and languages, the declaration, the keys of a concept, duplicate ids, relations, maps |
+| `packages/okf-scp/test/scp.test.ts` | the Structured Concept Profile: URNs and languages, the declaration, the keys of a concept, the retired key `role`, duplicate ids, relations |
+| `packages/okf/test/okf-maps.test.ts` | the extension types by their name, and maps: the first list of the body as nested entries, a map without the profile, a map without list, an entry without link, a cycle of maps |
 | `packages/okf/test/okf-examples.test.ts` | the fixtures; the upstream example bundles when `OKF_TEST_BUNDLES` names their directory |
 | `packages/okf/test/findings.test.ts` | codes, severities, conformance |
 | `packages/okf-index/test/graph.test.ts` | colour slots, the request of a graph, the graph of a bundle with its options, the local graph in one and two steps, unknown bundle and page, no index |
-| `packages/okf-index/test/profile.test.ts` | the Structured Concept Profile in the index. Two bundles with the fields of bundle and page, the places of an id by its key, the best place, the relations of a page across bundles and the entries of a map. Copies that differ, translations behind, the copies and translations of a page, the identity by id, a revision that went down from index to index, the copies of the espresso machine in `examples/` without a finding, the maps of a bundle and the structure of one with a linked map taken in once |
+| `packages/okf-scp/test/hazard-relation.test.ts` | the relation `has-hazard` with its inverse, and a target that is no hazard |
+| `packages/okf/test/okf-hazards.test.ts` | hazards: the type and the block `x-okf-hazard`, the levels and their order, a hazard without a level, with an unknown one, with a sign that names no file, a block with an unknown key, the reader without the extension, and the fields and message of a block `warning` |
+| `packages/okf-index/test/hazards.test.ts` | hazards in the index: the hazards of a bundle by level, the hazards of a page by relation, by link and across bundles by an id, the concepts of a hazard, nothing inherited over `contains`, nothing while the extension is off |
+| `packages/okf-index/test/profile.test.ts` | the Structured Concept Profile in the index. Two bundles with the fields of bundle and page, the places of an id by its key, the best place, the relations of a page across bundles and the entries of a map (a concept of the type `OKF-Map`). Copies that differ, translations behind, the copies and translations of a page, the identity by id, a revision that went down from index to index, the copies of the espresso machine in `examples/` without a finding, the maps of a bundle and the structure of one with a linked map taken in once |
 | `packages/okf-index/test/tags.test.ts` | the normal form of a tag, the steps of the cloud, the cloud of a bundle and across bundles, a set of bundles, the pages of a tag with address and markers, no index |
 | `packages/okf-index/test/okf-trust.test.ts` | tiers, staleness, replacements, the worked example of the standard with a fixed clock |
 | `packages/okf-index/test/search.test.ts` | query, weights, diacritics, facets, staleness at query time, "Current only", paging, suggestions, no index |
@@ -49,7 +53,7 @@ resolves from the bundle root") refers to
 | `packages/okf-react/test/comment-place.test.ts` | finding the place of a comment again by its excerpt: the stored place while it is there, a corrected text, nothing when no text is like enough or two are alike, the kind, an image by its file name |
 | `packages/okf-next/test/comments-route.test.ts` | the routes of the comments with real sessions: by role, 401, 403, 404, 409, 413, a strict body |
 | `packages/okf-mcp/test/mcp.test.ts` | 401 without a key or with a session, 403, 413, 405 for GET and DELETE; tools, search, reading and a resource in the protocol 2026-07-28; the skills; clients of the 2025 era (SDK 2 and SDK 1); the comment tools over a store in memory. The concept of a page, the places of an id and the maps of a bundle on the two Fina manuals with the profile |
-| `packages/okf-plugins/test/plugins.test.ts` | the zip file read with another library, the same bytes for the same files, a refused path; the links of a body; the plugins of bundles and of plugin concepts, a skill of another bundle, versions, the manifests of Claude Code and Codex, references and links of a skill, both marketplaces, the instructions for an agent; the plugins of `examples/okf-review-skills` |
+| `packages/okf-plugins/test/plugins.test.ts` | the zip file read with another library, the same bytes for the same files, a refused path; the links of a body; the plugins of bundles and of plugin concepts, a skill of another bundle, versions, a bundle without the profile whose plugin holds the skills it links, the manifests of Claude Code and Codex, references and links of a skill, both marketplaces, the instructions for an agent; the plugins of `examples/okf-review-skills` |
 | `packages/okf-next/test/mcp-comments.test.ts` | the comments of the MCP tools with real accounts: the agent lists, reads, writes and answers; a user sees only the own |
 | `packages/okf-styles/test/styles.test.ts` | the shipped variants and their token blocks, the font catalogue, the schema of a custom variant and what it refuses, CSS properties, attributes, the script, the contrast, the storage with choice, fall back and refusals |
 | `packages/okf-next/test/paths.test.ts` | the addresses of accounts: where to return, the sign-in page, notices |
@@ -63,6 +67,7 @@ resolves from the bundle root") refers to
 | `apps/bundle-viewer/test/places.test.ts` | comments and ratings stay with their bundle when two bundles of the same name exchange their slugs; records on the address and an earlier table of ratings get their lasting identity, a bundle gone stays; no bundle changes. A comment on a concept with an id hangs on the id, follows its page when it moves, shows as a number on a copy in another bundle, and a comment on its route is adopted to the id |
 | `tests/pipeline.test.tsx` | the way of [Using the packages](../guide/using-the-packages.md) |
 | `tests/examples.test.ts` | the bundles of `examples/`: exactly the eight and the five faulty ones, the eight each read without an error, conformant, OKF 0.3, and no key `x-` left in any front matter but `x-okf-scp` in the two copies with the Structured Concept Profile; those are their bundles with the profile and nothing else, give every concept a URN `urn:uuid:` at revision 1, share a concept id exactly where their texts are the same, and else relate the page of the Fina S2 to that of the Fina S1 with `variant-of`. Each faulty bundle raises exactly its codes when read alone, and in the index together they raise the findings across bundles, `stale` and every other code but those named as not shown; `okf-review-skills` raises no finding and holds three skills and a plugin that names two of them |
+| `tests/extensions.test.ts` | the extensions switched on and off: the register, the reader without the profile, without maps and without hazards, the index that leaves no trace of an extension that is off, the plugins, the tools of MCP and the instructions for agents |
 | `tests/sources.test.ts` | from a list of sources to a searched index |
 | `tests/backup.test.ts` | the backup service `docker/backup-loop.mjs --once`: its archive restores the accounts with their passwords, a comment with its reply and the library into a fresh directory; old archives stay while backups fail and go after one that succeeded |
 | `tests/styles.test.ts` | the style sheet of `@okfmono/okf-react` compiled with the Tailwind CLI: tokens (also the colours of the graph), rules, utilities found through `@source`, no token without definition; with the fonts and the variants of `@okfmono/okf-styles` |

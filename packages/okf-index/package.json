@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@okfmono/okf": "*",
+    "@okfmono/okf-scp": "*",
     "better-sqlite3": "^13.0.3"
   }
 }

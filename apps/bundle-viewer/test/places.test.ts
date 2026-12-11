@@ -165,7 +165,7 @@ describe("comments and ratings on the lasting identity of a page", () => {
 
 /** A bundle under the Structured Concept Profile whose page carries the concept id of "one". */
 const PROFILED = (title: string, file = "one.md") => ({
-  "index.md": `---\nokf_version: "0.3"\ntitle: ${title}\nx-okf-scp:\n  profile: "0.1"\n  lang: en\n---\n\n* [One](${file})\n`,
+  "index.md": `---\nokf_version: "0.3"\ntitle: ${title}\nx-okf-scp:\n  profile: "0.2"\n  lang: en\n---\n\n* [One](${file})\n`,
   [file]: `---\ntype: Note\ntitle: One\nx-okf-scp:\n  id: urn:example:one\n---\n\nThe same text.\n`,
 });
 
@@ -240,7 +240,7 @@ describe("comments on a concept with an id (Structured Concept Profile)", () => 
     const alpha = (file: string | null, block = "", lang = "") => {
       fs.rmSync(path.join(dir, "src", "alpha"), { recursive: true, force: true });
       writeFiles(path.join(dir, "src", "alpha"), {
-        "index.md": `---\nokf_version: "0.3"\ntitle: Alpha\nx-okf-scp:\n  profile: "0.1"\n${lang}---\n\n* [Other](other.md)\n`,
+        "index.md": `---\nokf_version: "0.3"\ntitle: Alpha\nx-okf-scp:\n  profile: "0.2"\n${lang}---\n\n* [Other](other.md)\n`,
         "other.md": page(""),
         ...(file ? { [file]: page(block) } : {}),
       });

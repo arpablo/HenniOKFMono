@@ -32,6 +32,7 @@ const LABELS: RenderContext["labels"] = {
   table: en.reading.table,
   codeBlock: en.reading.codeBlock,
   footnotes: en.reading.footnotes,
+  hazards: en.reading.hazards,
   backToReference: en.reading.backToReference,
   sourceLink: en.reading.sourceLink,
   notWritten: en.reading.notWritten,
@@ -278,6 +279,35 @@ describe("the renderer: alerts", () => {
     const out = html("> Plain.\n\n> [!TIP] Inline.\n\n> [!OTHER]\n> x");
     expect(out.match(/<blockquote>/g)).toHaveLength(3);
     expect(out).not.toContain("okf-alert");
+  });
+});
+
+describe("the renderer: safety messages", () => {
+  const block =
+    "```warning\nlevel: caution\nsignal: ANYTHING\ntitle: Hot surface\nsymbol: ../images/a.png\n\nKeep away.\n\n- Wait.\n```";
+
+  it("show a block warning as a box with the signal word of its level", () => {
+    const out = html(block, { warningBlocks: true });
+    expect(out).toContain('class="okf-hazard okf-hazard--caution" data-okf-hazard="caution"');
+    expect(out).toContain('aria-label="Safety message: CAUTION"');
+    expect(out).toContain('<span class="okf-hazard__signal">CAUTION</span>');
+    expect(out).toContain('<p class="okf-hazard__title">Hot surface</p>');
+    expect(out).toContain('src="/media/demo/images/a.png?v=1"');
+    expect(out).toContain("<li>Wait.</li>");
+    expect(out).not.toContain("<pre");
+    expect(out).not.toContain("ANYTHING");
+  });
+  it("take the word of the author for a level they do not know", () => {
+    const out = html("```warning\nlevel: environment\nsignal: ENVIRONMENT\n\nRecycle.\n```", {
+      warningBlocks: true,
+    });
+    expect(out).toContain('data-okf-hazard="unknown"');
+    expect(out).toContain('<span class="okf-hazard__signal">ENVIRONMENT</span>');
+  });
+  it("leave the block a code block where the context does not ask for boxes", () => {
+    const out = html(block);
+    expect(out).toContain("<pre");
+    expect(out).not.toContain("okf-hazard");
   });
 });
 

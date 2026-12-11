@@ -3,10 +3,13 @@ type: Procedure
 title: Filling the water tank
 description: How you take out the water tank, fill it and put it back.
 tags: [water tank, drinking water]
-generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:bb1763a6-046d-426b-bbf4-1a6ea7a88359
-  revision: 1
+  revision: 2
+  relations:
+    has-hazard:
+      - urn:uuid:e355a826-1ba4-4d83-b9a4-6f981cfbdbb1
 ---
 
 The water tank (9) sits at the back of the machine and holds 2.0 litres. It
@@ -36,15 +39,3 @@ encourages germs.
 
 **Result:** The tank is filled. If the drop was blinking on the display
 before, it goes out.
-
-```warning
-level: notice
-signal: NOTICE
-title: Damage to the pump
-standard: iso_7010
-
-If the pump runs without water, it overheats.
-
-- Fill in only cold drinking water, no milk and no carbonated mineral water.
-- Refill the tank as soon as the drop blinks on the display.
-```

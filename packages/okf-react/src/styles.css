@@ -209,6 +209,89 @@
   padding: 0 0.1em;
   font-family: var(--font-okf-mono);
 }
+/* A safety message (`hazard-box`): the signal word on the colour of its
+   level, after ANSI Z535 and ISO 3864. These colours say how grave a hazard
+   is, so no style variant changes them. */
+.okf-hazard {
+  --okf-hazard: #475569;
+  margin: 1.5rem 0;
+  border: 2px solid var(--okf-hazard);
+  border-radius: 4px;
+  background: var(--color-okf-canvas);
+  overflow: hidden;
+}
+.okf-hazard--danger {
+  --okf-hazard: #b91c1c;
+}
+.okf-hazard--warning {
+  --okf-hazard: #c2410c;
+}
+.okf-hazard--caution {
+  --okf-hazard: #a16207;
+}
+.okf-hazard--notice {
+  --okf-hazard: #1d4ed8;
+}
+/* The signal word alone, in a list of hazards. */
+.okf-hazard-word {
+  display: inline-block;
+  margin-right: 0.4rem;
+  padding: 0.05rem 0.5rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--okf-hazard, #475569);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.okf-hazard .okf-hazard__head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.4rem 0.9rem;
+  background: var(--okf-hazard);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.okf-hazard .okf-hazard__sign {
+  width: 1.6rem;
+  height: 1.6rem;
+  margin: 0;
+}
+.okf-hazard__body {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.9rem;
+}
+.okf-hazard .okf-hazard__symbol {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0;
+}
+.okf-hazard__text {
+  min-width: 0;
+  flex: 1;
+}
+.okf-hazard__text > :first-child {
+  margin-top: 0;
+}
+.okf-hazard__text > :last-child {
+  margin-bottom: 0;
+}
+.okf-hazard .okf-hazard__title {
+  margin: 0 0 0.5rem;
+  color: var(--color-okf-ink);
+  font-weight: 600;
+}
+.okf-hazard .okf-hazard__title a {
+  color: inherit;
+}
+
 /* An alert of GitHub (`> [!TIP]`): the colour of its kind on the left, its
      soft ground, and its title. */
 .okf-content .okf-alert {

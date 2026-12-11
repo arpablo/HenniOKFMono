@@ -1,5 +1,5 @@
 ---
-type: Skill
+type: OKF-Skill
 title: Check a bundle against the writing rules
 description: Use when the prose of an OKF bundle, of single pages or of a README should be checked against the writing rules, before a commit, a review or a publication. Finds dashes, semicolons, hidden characters, long sentences and worn phrases, and proposes a rewording for each, without changing a file.
 tags: [skill, writing, style, review]
@@ -7,7 +7,6 @@ generated: { by: claude-code/2.1.339, at: "2026-12-10T13:00:00Z" }
 x-okf-scp:
   id: urn:uuid:dbe0a52d-9a59-4180-8de9-e89189964536
   revision: 1
-  role: skill
   relations:
     requires:
       - ../reference/writing-rules.md

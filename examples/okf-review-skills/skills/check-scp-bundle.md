@@ -1,13 +1,12 @@
 ---
-type: Skill
+type: OKF-Skill
 title: Check a bundle against the Structured Concept Profile
-description: Use when a bundle declares the OKF Structured Concept Profile (the block x-okf-scp) and its concept ids, revisions, languages, roles, maps or relations should be checked, or when the profile is added to a bundle. Reports the findings of the profile with code and severity, without changing the bundle.
+description: Use when a bundle declares the OKF Structured Concept Profile (the block x-okf-scp) and its concept ids, revisions, languages or relations should be checked, or when the profile is added to a bundle. Reports the findings of the profile with code and severity, without changing the bundle.
 tags: [skill, profile, conformance, review]
-generated: { by: claude-code/2.1.339, at: "2026-12-10T13:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
 x-okf-scp:
   id: urn:uuid:c993d492-f73a-47c5-99dc-36137bd891c1
-  revision: 1
-  role: skill
+  revision: 2
   relations:
     requires:
       - ../reference/scp-checklist.md
@@ -18,9 +17,9 @@ x-okf-scp:
 # Check a bundle against the Structured Concept Profile
 
 You review a bundle that uses the OKF Structured Concept Profile, draft
-0.1, and report what does not follow the profile. The profile adds one
+0.2, and report what does not follow the profile. The profile adds one
 block to the front matter, `x-okf-scp`, with a concept id, a revision, a
-language, a role and relations. Its specification decides. The
+language and relations. Its specification decides. The
 [checklist of the profile](../reference/scp-checklist.md) names its rules
 in short, each with a finding code and a severity.
 
@@ -57,11 +56,11 @@ Without a viewer, go through the
 [checklist](../reference/scp-checklist.md) in its order.
 
 1. Check the block of the root.
-2. Read the block of every page. Keep a table of id, language, revision,
-   role and file as you go.
+2. Read the block of every page. Keep a table of id, language, revision
+   and file as you go.
 3. Look for an id that two concepts of the same language share.
 4. Check every relation and its target.
-5. Check every map, and the skills and plugins.
+5. Look for the key `role` of draft 0.1, which the profile no longer has.
 6. Compare translations in the bundle by their revisions.
 
 Three checks need more than one folder. Copies of a concept in another

@@ -3,10 +3,13 @@ type: Procedure
 title: Wassertank füllen
 description: Wie Sie den Wassertank herausnehmen, füllen und wieder einsetzen.
 tags: [Wassertank, Trinkwasser]
-generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:bb1763a6-046d-426b-bbf4-1a6ea7a88359
-  revision: 1
+  revision: 2
+  relations:
+    has-hazard:
+      - urn:uuid:e355a826-1ba4-4d83-b9a4-6f981cfbdbb1
 ---
 
 Der Wassertank (9) sitzt hinten an der Maschine und fasst 2,0 Liter. Er
@@ -36,15 +39,3 @@ und fördert Keime.
 
 **Ergebnis:** Der Tank ist gefüllt. Hat der Tropfen im Display vorher
 geblinkt, erlischt er.
-
-```warning
-level: notice
-signal: HINWEIS
-title: Schäden an der Pumpe
-standard: iso_7010
-
-Läuft die Pumpe ohne Wasser, überhitzt sie.
-
-- Füllen Sie nur kaltes Trinkwasser ein, keine Milch und kein kohlensäurehaltiges Mineralwasser.
-- Füllen Sie den Tank nach, sobald der Tropfen im Display blinkt.
-```

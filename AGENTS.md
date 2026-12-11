@@ -7,8 +7,8 @@ rest of the knowledge is. What is not needed for every task lies under
 
 ## Status
 
-Status 2026-12-10: **one application with accounts, the comment mode, MCP, style variants and plugins from the skills of bundles.** The packages
-`@okfmono/okf`, `@okfmono/okf-sources`, `@okfmono/okf-index` and
+Status 2026-12-11: **one application with accounts, the comment mode, MCP, style variants, plugins from the skills of bundles and hazards.** The packages
+`@okfmono/okf`, `@okfmono/okf-scp`, `@okfmono/okf-sources`, `@okfmono/okf-index` and
 `@okfmono/okf-react` (with the shared components and a style sheet for
 Tailwind CSS 4), `@okfmono/okf-styles` (the style variants and fonts), `@okfmono/okf-plugins` (plugins for Claude Code and Codex from the skills of a bundle), and `@okfmono/okf-accounts`, `@okfmono/okf-comments`,
 `@okfmono/okf-mcp` and `@okfmono/okf-next` (the roles user, admin and
@@ -19,8 +19,9 @@ seeded from a library file (`OKF_LIBRARY`, with folders flat or as an
 outline) or from one path (`OKF_BUNDLE`: a bundle, which it opens at once,
 a directory of bundles or a zip file; `npm run viewer -- <path>`) and
 changed by the admin, sorted into folders. It has a tag
-cloud, the graph view, sign-in, comments, `/users`, `/mcp`, `/plugins` and the style
-variants an admin chooses at `/settings/styles`; `examples/`
+cloud, the graph view, sign-in, comments, `/users`, `/mcp`, `/plugins`, the style
+variants an admin chooses at `/settings/styles` and the extensions the admin
+switches at `/settings/extensions`; `examples/`
 holds twelve example bundles and five that break the rules on purpose.
 The bundle `knowledge/` explains the repository; `manuals/` holds a
 quickstart, a manual and an article for the people who use the viewer. Details in
@@ -43,12 +44,13 @@ compiles them along with its own code.
 
 | Path | Content |
 | --- | --- |
-| `packages/okf/` | the reading core: front matter, timestamps, actors, the resolver, the metadata model, trust, the outline, the bundle reader, findings; the fixtures in `test/fixtures/bundles/` |
+| `packages/okf/` | the reading core: front matter, timestamps, actors, the resolver, the metadata model, trust, the outline, the bundle reader, the extension types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`, the register of the extensions, the readers of extensions, maps, hazards, findings; the fixtures in `test/fixtures/bundles/` |
+| `packages/okf-scp/` | the OKF Structured Concept Profile as an extension of the reading core: the reader of concept ids, revisions, languages and relations of a bundle |
 | `packages/okf-sources/` | the sources of bundles: directory, zip file, Git repository, each with one bundle or several; the list of sources, fetching, unpacking |
 | `packages/okf-index/` | the SQLite index: configuration, schema, build, read, search, the views of a reading page |
 | `packages/okf-react/` | the React components, their labels in English and German, and the shared style sheet `src/styles.css` for Tailwind CSS 4 |
 | `packages/okf-styles/` | the style variants OKF, Standard and Elegant with their style sheet, the fonts Inter, Space Grotesk and JetBrains Mono as files, custom variants with their schema and storage |
-| `packages/okf-plugins/` | plugins for Claude Code and Codex from the concepts with `role: skill` and `role: plugin` of the Structured Concept Profile: the files of a plugin, a marketplace, a zip file, the instructions for an agent |
+| `packages/okf-plugins/` | plugins for Claude Code and Codex from the concepts of the types `OKF-Skill` and `OKF-Plugin`: the files of a plugin, a marketplace, a zip file, the instructions for an agent |
 | `packages/okf-accounts/` | accounts with the roles user, admin and agent on Better Auth: passwords, passkeys, sessions, the API keys of agents, in one SQLite file |
 | `packages/okf-comments/` | the comments on the pages of a bundle |
 | `packages/okf-mcp/` | the MCP server over the index, with skills, for agents with an API key |
@@ -58,7 +60,7 @@ compiles them along with its own code.
 | `tests/` | tests across packages, the test of `examples/` and of `knowledge/` |
 | `test-support/` | helpers shared by the tests |
 | `knowledge/` | the OKF bundle that explains the repository, entry `knowledge/index.md` |
-| `manuals/` | four more OKF bundles: `henniokf-quickstart` (beginners), `henniokf-manual` (every role, the installation), `introducing-henniokf` (an article that presents the viewer) and `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile) |
+| `manuals/` | five more OKF bundles: `henniokf-quickstart` (beginners), `henniokf-manual` (every role, the installation), `introducing-henniokf` (an article that presents the viewer), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile) and `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`) |
 | `context/` | status, decisions, learnings, inventory |
 | `docker/` | the image of the bundle viewer, Compose for a VPS and for Traefik, the backup; `INSTALL.md` at the root describes the installation |
 | `.github/workflows/` | the check on every push and pull request, and the image after a green check of `main` |

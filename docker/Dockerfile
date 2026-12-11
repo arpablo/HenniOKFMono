@@ -26,6 +26,7 @@ COPY packages/okf-sources/package.json packages/okf-sources/
 COPY packages/okf-index/package.json packages/okf-index/
 COPY packages/okf-react/package.json packages/okf-react/
 COPY packages/okf-plugins/package.json packages/okf-plugins/
+COPY packages/okf-scp/package.json packages/okf-scp/
 COPY packages/okf-styles/package.json packages/okf-styles/
 COPY packages/okf-accounts/package.json packages/okf-accounts/
 COPY packages/okf-comments/package.json packages/okf-comments/

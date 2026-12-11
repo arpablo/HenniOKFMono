@@ -15,7 +15,9 @@ import {
   readVersion,
 } from "./metadata";
 import { type OutlineNode, buildOutline } from "./outline";
-import { type ScpProfile, readProfile } from "./scp";
+import { type ExtensionId, type ExtensionSet, ALL_EXTENSIONS } from "./extensions";
+import { type BundleHazard, readHazards } from "./hazards";
+import { type BundleMap, readMaps } from "./maps";
 import {
   type BundleFiles,
   INDEX_FILE,
@@ -201,8 +203,15 @@ export type ReadBundle = {
   rootFingerprint: string | null;
   /** The raw front matter of the root `index.md`. */
   rootFrontMatter: Record<string, unknown> | null;
-  /** The OKF Structured Concept Profile, when the root declares it (`scp.ts`). */
-  profile: ScpProfile | null;
+  /**
+   * What the readers of `ReadOptions.readers` gave, by the extension each
+   * belongs to. A reader that did not run left no entry.
+   */
+  parts: Partial<Record<ExtensionId, unknown>>;
+  /** The maps of the bundle: its concepts of the type `OKF-Map` (`maps.ts`). */
+  maps: BundleMap[];
+  /** The hazards of the bundle: its concepts of the type `OKF-Hazard` (`hazards.ts`). */
+  hazards: BundleHazard[];
   findings: LocalFinding[];
 };
 
@@ -235,7 +244,48 @@ type Parsed = {
  * Never throws for the content of a bundle; a file that cannot be read is a
  * finding.
  */
-export function readBundle(bundleRoot: string, directory: string): ReadBundle {
+/** How a bundle is read. */
+export type ReadOptions = {
+  /** The extensions that are on (`extensions.ts`); all of them by default. */
+  extensions?: ExtensionSet;
+  /**
+   * Readers of extensions that live outside this package. Each runs while
+   * its extension is on, after the pages are read, and changes nothing.
+   */
+  readers?: readonly BundleReader[];
+};
+
+/** What a reader of an extension gets of a page. */
+export type ReaderPage = {
+  file: string;
+  kind: "concept" | "index" | "log" | "other";
+  frontMatter: Record<string, unknown> | null;
+  body: string;
+  /** The line of the file on which the body starts. */
+  bodyLine: number;
+  /** The page that the OKF key `superseded_by` resolves to, if any. */
+  supersededBy: string | null;
+};
+
+/**
+ * A reader of an extension: it checks the pages of a bundle and gives its
+ * findings and its own data, which `ReadBundle.parts` keeps under the id of
+ * the extension.
+ */
+export type BundleReader = {
+  extension: ExtensionId;
+  read(
+    pages: readonly ReaderPage[],
+    files: BundleFiles,
+  ): { data: unknown; findings: LocalFinding[] };
+};
+
+export function readBundle(
+  bundleRoot: string,
+  directory: string,
+  options: ReadOptions = {},
+): ReadBundle {
+  const extensions = options.extensions ?? ALL_EXTENSIONS;
   const findings: LocalFinding[] = [];
   const report = (code: FindingCode, file: string | null, text: string, line?: number | null) =>
     findings.push({ code, file, line: line ?? null, text });
@@ -638,8 +688,10 @@ export function readBundle(bundleRoot: string, directory: string): ReadBundle {
   const rootPage = pages.find((p) => p.file === INDEX_FILE);
 
   const parsedByFile = new Map(parsed.map((p) => [p.file, p]));
-  const scp = readProfile(
-    pages.map((p) => {
+  const parts: Partial<Record<ExtensionId, unknown>> = {};
+  const readers = (options.readers ?? []).filter((r) => extensions.has(r.extension));
+  if (readers.length > 0) {
+    const readerPages: ReaderPage[] = pages.map((p) => {
       const source = parsedByFile.get(p.file);
       const superseded = p.meta?.supersededBy;
       return {
@@ -650,10 +702,36 @@ export function readBundle(bundleRoot: string, directory: string): ReadBundle {
         bodyLine: source?.fm.bodyLine ?? 1,
         supersededBy: superseded?.state === "page" && superseded.file ? superseded.file : null,
       };
-    }),
-    files,
-  );
-  findings.push(...scp.findings);
+    });
+    for (const reader of readers) {
+      const part = reader.read(readerPages, files);
+      parts[reader.extension] = part.data;
+      findings.push(...part.findings);
+    }
+  }
+  const maps = !extensions.has("maps")
+    ? { maps: [], findings: [] }
+    : readMaps(
+        pages.map((p) => {
+          const source = parsedByFile.get(p.file);
+          return {
+            file: p.file,
+            kind: p.kind,
+            type: typeof p.frontMatter?.type === "string" ? p.frontMatter.type : null,
+            body: source?.fm.body ?? "",
+            bodyLine: source?.fm.bodyLine ?? 1,
+          };
+        }),
+        files,
+      );
+  findings.push(...maps.findings);
+  const hazards = !extensions.has("hazards")
+    ? { hazards: [], findings: [] }
+    : readHazards(
+        pages.map((p) => ({ file: p.file, kind: p.kind, frontMatter: p.frontMatter })),
+        files,
+      );
+  findings.push(...hazards.findings);
 
   return {
     directory,
@@ -674,7 +752,9 @@ export function readBundle(bundleRoot: string, directory: string): ReadBundle {
     ),
     rootFingerprint: rootPage?.fingerprint ?? null,
     rootFrontMatter: rootData,
-    profile: scp.profile,
+    parts,
+    maps: maps.maps,
+    hazards: hazards.hazards,
     findings,
   };
 }

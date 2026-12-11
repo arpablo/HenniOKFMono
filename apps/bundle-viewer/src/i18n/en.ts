@@ -35,6 +35,32 @@ export const en = {
     statusArea: "State of the configuration and the running version.",
     sourcesArea: "Where the bundles come from: directories, zip files and Git repositories.",
     foldersArea: "Sort the bundles into folders and subfolders, with cover images.",
+    extensionsArea: "Switch on and off what the viewer does beyond plain OKF.",
+  },
+  extensionSettings: {
+    title: "Extensions",
+    text: "What this viewer does beyond plain OKF. While an extension is off, its pages are ordinary concepts and none of its findings is reported. After a change the viewer reads the bundles again.",
+    on: "On",
+    off: "Off",
+    switchOn: "Switch on",
+    switchOff: "Switch off",
+    switchOnLabel: "Switch on {name}",
+    switchOffLabel: "Switch off {name}",
+    reads: "Reads",
+    names: {
+      maps: "Maps",
+      skills: "Skills and plugins",
+      hazards: "Hazards",
+      scp: "Structured Concept Profile",
+    },
+    texts: {
+      maps: "A page of the type OKF-Map gives the pages of its bundle another order than the folders. The viewer offers it as a table of contents.",
+      skills:
+        "Pages of the types OKF-Skill and OKF-Plugin hold instructions for an agent. The viewer offers them as plugins for Claude Code and Codex.",
+      hazards:
+        "A page of the type OKF-Hazard is a safety message. The viewer shows it as a box with its signal word, on its own page and on every page it belongs to. Blocks of the language warning in a text become such boxes too.",
+      scp: "Concept ids, revisions, languages and relations between concepts. The viewer shows copies, translations and newer revisions of a page.",
+    },
   },
   setup: {
     title: "No library configured",
@@ -82,6 +108,8 @@ export const en = {
     findingsShort: "Findings",
     plugins: "Plugins of the bundle",
     pluginsShort: "Plugins",
+    hazards: "Hazards of the bundle",
+    hazardsShort: "Hazards",
     inFolders: "In folders",
     structure: "Contents by",
     folders: "Folders",
@@ -271,6 +299,15 @@ export const en = {
     download: "Zip file",
     onSkill: "This skill is offered in a plugin for Claude Code and Codex.",
     onPlugin: "This plugin is offered for Claude Code and Codex.",
+  },
+  hazards: {
+    title: "Hazards of {bundle}",
+    back: "Back to {bundle}",
+    text: "The safety messages of this bundle, the gravest first, each with the pages it belongs to.",
+    none: "This bundle holds no hazard.",
+    appliesTo: "Applies to",
+    noConcept: "No page names this hazard.",
+    onPage: "Hazards of this page",
   },
   bundleFindings: {
     title: "Findings of {bundle}",

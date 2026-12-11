@@ -3,10 +3,10 @@ type: Specification
 title: Consumers
 description: What a reader that knows the profile does, and the findings it reports.
 tags: [profile, consumer, findings]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T11:45:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:b81c3e06-5d9f-4a27-9b40-e6f2a7c18d53
-  revision: 8
+  revision: 10
 ---
 
 # A reader that does not know the profile
@@ -38,8 +38,7 @@ bundle that uses the profile loses nothing in such a reader.
 5. It determines the language and the revision of every concept, and
    relates translations by their id, in one bundle and across all the
    bundles it reads.
-6. It finds the [maps](maps.md) of a bundle and reads their structure,
-   and reads the [relations](relations.md) of every concept in both
+6. It reads the [relations](relations.md) of every concept in both
    directions.
 7. It MAY remember the revision of a concept between two readings of
    the bundle and report a revision that went down.
@@ -62,8 +61,8 @@ keep, a warning one it SHOULD keep, an info a remark.
 | `scp-revision-diverged` | warning | two copies of a concept with the same id, language and revision differ in their text, but for `generated` and `x-okf-scp` | shows each copy as it is |
 | `scp-revision-decreased` | warning | the revision is lower than the reader saw before | shows the page; keeps the records |
 | `scp-lang-invalid` | error | `x-okf-scp.lang` is no BCP 47 tag | treats the language as unknown |
-| `scp-role-unknown`, `scp-map-empty`, `scp-map-entry`, `scp-map-cycle` | info, warning | see [Maps](maps.md) | see there |
-| `scp-relation-shape`, `scp-relation-unknown`, `scp-relation-target`, `scp-relation-cycle`, `scp-relation-superseded` | error, info, warning | see [Relations](relations.md) | see there |
+| `scp-role-retired` | info | a concept has the key `x-okf-scp.role` of draft 0.1 | ignores the key, the `type` of the page decides what it is |
+| `scp-relation-shape`, `scp-relation-unknown`, `scp-relation-target`, `scp-hazard-target`, `scp-relation-cycle`, `scp-relation-superseded` | error, info, warning | see [Relations](relations.md) | see there |
 | `scp-translation-outdated` | info | a translation has a lower revision than another of its concept | shows the page with a notice |
 
 A finding of the profile never decides whether the bundle is conformant

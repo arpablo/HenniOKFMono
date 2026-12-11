@@ -8,4 +8,4 @@
 * [Id outside a concept](id-outside.md) - A page without type that carries an id.
 * [Revision not readable](invalid-revision.md) - A revision that is no whole number of 1 or more.
 * [Language not readable](invalid-lang.md) - A language that is no BCP 47 tag.
-* [Unknown role](unknown-role.md) - A role the profile does not define.
+* [Retired role](retired-role.md) - The key role of draft 0.1, which the profile no longer has.

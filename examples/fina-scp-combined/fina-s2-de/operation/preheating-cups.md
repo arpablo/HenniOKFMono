@@ -3,12 +3,14 @@ type: Procedure
 title: Tassen vorwärmen
 description: Warum vorgewärmte Tassen den Espresso verbessern und wie Sie sie vorwärmen.
 tags: [Tassen, Tassenablage]
-generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:32cbe90b-2b00-4c21-9d13-bb376483e56b
-  revision: 1
+  revision: 2
   lang: de
   relations:
+    has-hazard:
+      - urn:uuid:0c317b04-6663-411f-bd5a-0b664a0e1feb
     variant-of: [urn:uuid:cbe1990d-b4a6-4598-9412-583e9622ac86]
 ---
 
@@ -31,14 +33,3 @@ Nach 20 Minuten sind sie gut vorgewärmt.
 3. Gießen Sie das Wasser nach 30 Sekunden aus.
 
 **Ergebnis:** Die Tasse ist vorgewärmt.
-
-```warning
-level: notice
-signal: HINWEIS
-title: Kratzer und Bruch
-standard: iso_7010
-
-Die Tassenablage trägt höchstens 1,5 kg.
-
-- Stellen Sie keine Kannen, Gläser mit Flüssigkeit oder Gegenstände aus Kunststoff darauf.
-```

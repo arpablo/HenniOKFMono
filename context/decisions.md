@@ -358,6 +358,27 @@ On 2026-12-06:
     repository. The user confirmed the details of determination FX
     ("Passt alles"), so FX is confirmed.
 
+73. **Three layers: the viewer, its extensions, the profile**
+    (2026-12-11). The OKF Viewer reads ordinary OKF bundles. Its
+    extensions are types the viewer treats in a special way: maps, skills,
+    plugins and, new, hazards as a type of their own beside the warnings
+    in the text. They do not hang on the profile, and the key `role` goes.
+    The OKF Structured Concept Profile keeps identity, the lifecycle with
+    revisions, the language and the relations, and gains a relation that
+    joins a hazard with any concept. The extensions and the profile are
+    to be switched on and off by the admin. The user confirmed every
+    recommendation of the concept on 2026-12-11 ("implement everything as
+    recommended"): the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and
+    `OKF-Hazard` by the key `type` of OKF, the relation `has-hazard` with
+    the inverse `hazard-of`, extensions built into the repository with a
+    register and switches at `/settings/extensions` (no code loaded at
+    run time), the word "extension" in the application because "plugin"
+    means the plugins for agents, links in the body where there is no
+    profile, a hard cut for `role`, and the warning blocks of the copies
+    with the profile as pages of the type `OKF-Hazard`. Four steps: types
+    in place of `role`, the register with the switches, hazards, moving
+    the profile out of the core. Step 1 is done (determination FY).
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -1537,4 +1558,89 @@ On 2026-12-08, confirmed with decision 47:
   read on 2026-12-10, and neither `claude plugin validate` nor Codex
   was run on the files.
 
-The next determination gets the letters FY.
+- **FY. Types in place of `role`** (decision 73, step 1): the names are
+  compared without regard to case and without spaces around them
+  (`extensionType()` in `extension-types.ts` of `@okfmono/okf`), and only
+  a concept counts. Maps are read in every bundle (`maps.ts`,
+  `ReadBundle.maps`), and their findings are `map-empty`, `map-entry` and
+  `map-cycle` with the rule "OKF-Map" in place of `scp-map-...`. The
+  profile is draft 0.2. The reader takes the versions 0.1 and 0.2 and
+  applies the same rules to both. The key `role` raises
+  `scp-role-retired` (info) on every concept that writes it, in place of
+  `scp-role-unknown`, and is ignored. The rule of the codes `scp-...` is
+  named "SCP 0.2". The index has schema 4: the column `scp_role` goes,
+  the table of the entries of a map is `map_entry`, and a page row says
+  what its type makes of it (`extension`). The questions about maps
+  moved from `profile` to `maps` of `@okfmono/okf-index`. `find_concept`
+  of MCP gives the `type` of a page in place of `role`, and `concept` of
+  `read_page` has no `role`. The panel "Concept" shows no role, since the
+  head line of a page shows its type. A plugin holds the skills its body
+  links and the skills of its `contains`. A skill takes along the
+  concepts its body links and those of its `requires`, but no map, skill
+  or plugin. So the page of the plugin "Conformance checks" names the
+  third skill without a link. The pages "Maps" and "Skills and plugins"
+  moved from the bundle of the profile to the new bundle
+  `manuals/okf-viewer-extensions`, with their concept ids and a higher
+  revision. The map pages of the examples have the type `OKF-Map` in
+  place of "Reading path" and "Table of contents", at the same revision,
+  since every copy changed alike. The page `unknown-role.md` of
+  `faulty-scp` is `retired-role.md`. The checks of maps moved from the
+  checklist of the profile to the checklist of OKF in
+  `examples/okf-review-skills`.
+
+- **FZ. The register and the switches** (decision 73, step 2): the register is
+  `EXTENSION_IDS` in `extensions.ts` of `@okfmono/okf` with `maps`,
+  `skills` and `scp`. The reader and the build of the index take the set
+  that is on, and the index keeps it. An extension that is off leaves no
+  trace: its pages are ordinary concepts of a type the reader does not
+  know, and none of its findings is reported. The viewer keeps the choice
+  in `extensions.json` of the data directory as the list `off`, so an
+  extension added later is on at once. A switch builds the index anew with
+  the next request. While `skills` is off, the menu entry, the page and
+  the route of the plugins and their lines in `/llms.txt`, `/agents.md`
+  and `/openapi.json` are gone. While `maps` or `scp` is off, MCP does not
+  register `bundle_maps` or `find_concept`. The skill `okf-reading` of
+  MCP keeps its sections on both. The permission is `extensions`, for the
+  admin only. The tile of `/settings` shows the photo of the sources until
+  it has one of its own. Comments and ratings on a concept id stay on
+  their page through the address last seen while `scp` is off.
+
+- **GA. Hazards** (decision 73, step 3): a hazard is a concept of the type
+  `OKF-Hazard` with the block `x-okf-hazard` and the keys `level`, `sign`,
+  `symbol` and `standard`. The findings are `hazard-level` and
+  `hazard-image` (warnings), `hazard-block` (info) and `scp-hazard-target`
+  (info). A concept and a hazard belong together through `has-hazard` of
+  the profile from either end, also across bundles by a URN, or through a
+  link in the body of a concept that is no hazard and no map. An
+  `index.md` joins nothing, and nothing is inherited over `contains`. A
+  concept shows each of its hazards in full above its body, the gravest
+  first. The page of a hazard shows its body as the box, without a title
+  in the box and without its description as a lead, and names the
+  concepts it applies to. The four colours of the levels are fixed and
+  belong to no style variant. A block `warning` in a body shows as a box,
+  with its level as the signal word when the level is not one of the
+  four. MCP gives `hazards` in `read_page` and the tool `bundle_hazards`.
+  The index has schema 5. In the examples with the profile the 15 hazards
+  of each manual stand under `safety/hazards/`, the pages that held them
+  name them with `has-hazard` by URN and got revision 2. The three blocks
+  of the level `environment` stay in their pages. One step of a list that
+  was a block became a sentence with a link to the hazard. In
+  `fina-scp-combined` the hazards stand once per language, in the folders
+  of the Fina S1. `fina-s1` and `fina-s2` are unchanged. Left open: a
+  mark for pages with hazards in the navigation, the search and the
+  graph.
+
+- **GB. The profile as a package** (decision 73, step 4): the reader of
+  the profile is `@okfmono/okf-scp`, between `@okfmono/okf` and
+  `@okfmono/okf-index`. `readBundle()` takes readers of extensions in
+  `ReadOptions.readers` and keeps what each gave in `ReadBundle.parts`.
+  `ReadBundle.profile` is gone, `profileOf()` reads it. Without a reader
+  the core reads no profile, so a caller of `readBundle()` hands
+  `scpReader` over, as `buildIndex()` does. The codes `scp-...` stay in
+  `FINDING_CODES` and the extension `scp` in the register of the core,
+  since the labels and the switches read both. The tables and the
+  questions of the profile stay in `@okfmono/okf-index` (`profile`,
+  `profile-check`), since the page rows carry its fields. Maps and
+  hazards stay modules of the core. No behaviour changes.
+
+The next determination gets the letters GC.

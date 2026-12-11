@@ -9,6 +9,7 @@ import {
   bundleFindings,
   conceptFields,
   edgesTo,
+  extensionOn,
   getBundle,
   outlineTree,
   readPageSource,
@@ -22,7 +23,9 @@ import {
   pageNavigation,
   tableOfContents,
 } from "@okfmono/okf-index/view";
-import { bundleMaps, conceptCopies, mapTree, pageRelations } from "@okfmono/okf-index/profile";
+import { bundleHazards, hazardConcepts, pageHazards } from "@okfmono/okf-index/hazards";
+import { bundleMaps, mapTree } from "@okfmono/okf-index/maps";
+import { conceptCopies, pageRelations } from "@okfmono/okf-index/profile";
 import { treeSequence } from "@okfmono/okf-index/view";
 import {
   ConceptPanel,
@@ -31,11 +34,13 @@ import {
 } from "@okfmono/okf-react/concept-panel";
 import { ContractCard } from "@okfmono/okf-react/contract-card";
 import { AllFrontMatter } from "@okfmono/okf-react/front-matter";
+import { HazardBox } from "@okfmono/okf-react/hazard-box";
 import { HeadLine } from "@okfmono/okf-react/head-line";
 import { FindingCounts, findingSectionId } from "@okfmono/okf-react/findings";
 import {
   FindingIcon,
   GraphIcon,
+  HazardIcon,
   PluginIcon,
   TagIcon,
   TypeIcon,
@@ -60,9 +65,11 @@ import {
   StaleNotice,
 } from "@okfmono/okf-react/trust";
 import type { Texts } from "../i18n/en";
+import { PageHazards } from "./hazards";
 import {
   conceptAddress,
   findingsAddress,
+  hazardsAddress,
   pluginsAddress,
   folderAddress,
   graphAddress,
@@ -116,15 +123,15 @@ export function ReadingPage({
   // Only the numbers: the findings themselves stand on the page of the bundle.
   const findings = bundleFindings(slug, now);
   const onPage = findings.filter((f) => f.file === page.file).length;
-  // A skill or a plugin of the profile that the plugins of the bundle carry.
+  // A skill or a plugin that the plugins of the bundle carry.
   const asPlugin =
-    (page.scp?.role === "skill" || page.scp?.role === "plugin") &&
+    (page.extension === "skill" || page.extension === "plugin") &&
     pluginsOfBundle(bundle).some(
       (p) =>
         p.page?.pageId === page.pageId ||
         p.skills.some((s) => s.bundle === slug && s.pageId === page.pageId),
     );
-  // The contents: the folders, or a map of the Structured Concept Profile.
+  // The contents: the folders, or a map (a concept of the type OKF-Map).
   const maps = bundleMaps(slug);
   const chosen = map ? (maps.find((m) => m.route === map) ?? null) : null;
   const tree = chosen ? mapTree(slug, chosen.pageId) : outlineTree(slug);
@@ -198,8 +205,14 @@ export function ReadingPage({
       page.sources.filter((s) => s.joinable).map((s) => [s.anchor, s.label]),
     ),
     sanctionedLine: sanctioned,
+    // A block `warning` is a safety message while the extension is on.
+    warningBlocks: extensionOn("hazards"),
     labels: t.reading,
   };
+  // The hazards the page has, and for a hazard the pages it belongs to.
+  const hazards = pageHazards(slug, page.pageId);
+  const isHazard = page.extension === "hazard";
+  const hazardOf = isHazard ? hazardConcepts(slug, page.pageId) : [];
   const label = concept ? page.type : t.reading.kind[page.kind as "index" | "log" | "other"];
   const deprecated = trust?.lifecycle.display === "deprecated";
   const root = page.file === "index.md";
@@ -339,7 +352,8 @@ export function ReadingPage({
         </h1>
         {concept && <PageTags tags={page.tags} href={(tag) => tagAddress(tag, slug)} t={t} />}
         <div className="accent-rule mt-3" aria-hidden />
-        {page.description && (
+        {/* The box of a hazard begins with the same sentence. */}
+        {page.description && !isHazard && (
           <p className="mt-6 text-xl leading-relaxed text-okf-text">{page.description}</p>
         )}
         <div className="okf-page-head__actions">
@@ -376,15 +390,28 @@ export function ReadingPage({
               href={pluginsAddress(slug)}
               className="text-okf-muted hover:text-okf-accent hover:underline"
             >
-              {page.scp?.role === "plugin" ? t.plugins.onPlugin : t.plugins.onSkill}
+              {page.extension === "plugin" ? t.plugins.onPlugin : t.plugins.onSkill}
             </Link>
           </p>
         )}
         {deprecated && <DeprecatedBanner superseded={page.superseded} lookup={lookup} t={t} />}
+        <PageHazards hazards={hazards} t={t} />
         <div className="okf-body mt-10">
           {source ? (
             <div className="okf-content prose max-w-none" data-comment-body>
-              <OkfMarkdown text={source.body} context={context} />
+              {isHazard ? (
+                <HazardBox
+                  level={page.hazard?.level ?? null}
+                  title={null}
+                  sign={page.hazard?.sign ? mediaView(view, page.hazard.sign) : null}
+                  symbol={page.hazard?.symbol ? mediaView(view, page.hazard.symbol) : null}
+                  labels={t.reading.hazards}
+                >
+                  <OkfMarkdown text={source.body} context={context} />
+                </HazardBox>
+              ) : (
+                <OkfMarkdown text={source.body} context={context} />
+              )}
             </div>
           ) : (
             <div role="alert" className="okf-unreadable">
@@ -393,6 +420,28 @@ export function ReadingPage({
             </div>
           )}
         </div>
+        {hazardOf.length > 0 && (
+          <section className="mt-10" data-hazard-of>
+            <h2 className="text-lg font-medium text-okf-ink">{t.hazards.appliesTo}</h2>
+            <ul className="mt-3 list-disc space-y-1 pl-5">
+              {hazardOf.map((c) => (
+                <li key={`${c.bundle}/${c.pageId}`}>
+                  <Link href={pageAddress(c.bundle, c.route)} className="okf-link">
+                    {c.title}
+                  </Link>
+                  {c.bundle !== slug && (
+                    <span className="text-okf-muted">
+                      {" "}
+                      {format(t.concept.inBundle, {
+                        bundle: getBundle(c.bundle)?.title ?? c.bundle,
+                      })}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <PageNeighbours navigation={nav} t={t} />
         {comments}
       </article>
@@ -441,6 +490,16 @@ function BundleBar({
               t.bundleNav.findingsShort,
               FindingIcon,
             ],
+            ...(bundleHazards(bundle.slug).length > 0
+              ? ([
+                  [
+                    hazardsAddress(bundle.slug),
+                    t.bundleNav.hazards,
+                    t.bundleNav.hazardsShort,
+                    HazardIcon,
+                  ],
+                ] as const)
+              : []),
             ...(pluginsOfBundle(bundle).length > 0
               ? ([
                   [

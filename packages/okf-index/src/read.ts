@@ -2,7 +2,16 @@ import fs from "node:fs";
 import Database from "better-sqlite3";
 import type { Finding, FindingCode, Severity } from "@okfmono/okf/findings";
 import { type Citation, type PageKind, fingerprintOf, realFile } from "@okfmono/okf/bundle";
+import type { ExtensionType } from "@okfmono/okf/extension-types";
+import {
+  type ExtensionId,
+  type ExtensionSet,
+  ALL_EXTENSIONS,
+  activeType,
+  extensionSet,
+} from "@okfmono/okf/extensions";
 import { parseFrontMatter } from "@okfmono/okf/front-matter";
+import { type HazardLevel, hazardLevel } from "@okfmono/okf/hazards";
 import type {
   ConceptMetadata,
   Contract,
@@ -14,7 +23,6 @@ import type {
   VerifiedEvent,
 } from "@okfmono/okf/metadata";
 import type { PathField } from "@okfmono/okf/resolve";
-import type { ScpRole } from "@okfmono/okf/scp";
 import { computeStaleness } from "@okfmono/okf/trust";
 import { indexConfig } from "./config";
 import { SCHEMA_VERSION } from "./schema";
@@ -32,7 +40,7 @@ import { SCHEMA_VERSION } from "./schema";
  * (`readPageSource`, `mediaFile`).
  */
 
-type Open = { db: Database.Database; ino: number; file: string };
+type Open = { db: Database.Database; ino: number; file: string; extensions?: ExtensionSet };
 const SLOT = Symbol.for("okfmono.index");
 const slot = globalThis as unknown as Record<symbol, Open | null | undefined>;
 
@@ -70,6 +78,27 @@ export function openIndex(): Database.Database | null {
   }
   slot[SLOT] = { db, ino, file };
   return db;
+}
+
+/**
+ * The extensions that were on when the index was built
+ * (`@okfmono/okf/extensions`); all of them for an index that does not say.
+ */
+export function indexExtensions(): ExtensionSet {
+  const db = openIndex();
+  const open = slot[SLOT];
+  if (!db || !open) return ALL_EXTENSIONS;
+  if (!open.extensions) {
+    const row = db.prepare("SELECT value FROM meta WHERE key = 'extensions'").get() as
+      { value: string } | undefined;
+    open.extensions = row ? extensionSet(JSON.parse(row.value) as unknown[]) : ALL_EXTENSIONS;
+  }
+  return open.extensions;
+}
+
+/** Whether an extension was on when the index was built. */
+export function extensionOn(id: ExtensionId): boolean {
+  return indexExtensions().has(id);
 }
 
 /** The commit of the application that built the index, or null. */
@@ -205,6 +234,14 @@ export function bundleRoot(b: Pick<BundleRow, "source" | "location">): string {
 
 /* --- Pages -------------------------------------------------------------- */
 
+/** The block `x-okf-hazard` of a hazard as read: the level and the images, files of the bundle. */
+export type PageHazard = {
+  level: HazardLevel | null;
+  sign: string | null;
+  symbol: string | null;
+  standard: string | null;
+};
+
 export type PageRow = {
   bundle: string;
   pageId: string;
@@ -251,6 +288,13 @@ export type PageRow = {
   size: number;
   /** The line of the file on which the body starts; for findings and comments. */
   bodyLine: number;
+  /**
+   * What the `type` makes of a concept: a map, a skill or a plugin. Null for any
+   * other page, and while the extension of the type is off.
+   */
+  extension: ExtensionType | null;
+  /** What a concept of the type `OKF-Hazard` states in `x-okf-hazard`; null for any other page. */
+  hazard: PageHazard | null;
   /** The fields of the OKF Structured Concept Profile; null when the page is no concept under it. */
   scp: PageScp | null;
 };
@@ -263,7 +307,6 @@ export type PageScp = {
   revision: number;
   /** The effective language, canonical, or null. */
   lang: string | null;
-  role: ScpRole | null;
 };
 
 type RawPage = Record<string, unknown>;
@@ -307,6 +350,15 @@ export function pageRow(r: RawPage | undefined): PageRow | null {
     fingerprint: r.fingerprint as string,
     size: r.size as number,
     bodyLine: r.body_line as number,
+    extension: r.kind === "concept" ? activeType(s("type"), indexExtensions()) : null,
+    hazard: r.hazard
+      ? {
+          level: hazardLevel(r.hazard_level),
+          sign: s("hazard_sign"),
+          symbol: s("hazard_symbol"),
+          standard: s("hazard_standard"),
+        }
+      : null,
     scp:
       r.scp_revision === null || r.scp_revision === undefined
         ? null
@@ -314,7 +366,6 @@ export function pageRow(r: RawPage | undefined): PageRow | null {
             id: s("scp_id"),
             revision: r.scp_revision as number,
             lang: s("scp_lang"),
-            role: s("scp_role") as ScpRole | null,
           },
   };
 }

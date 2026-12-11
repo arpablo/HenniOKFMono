@@ -4,7 +4,7 @@ title: Siebträger-Espressomaschine Fina S2 (SCP)
 description: "Bedienungsanleitung der Siebträger-Espressomaschine Fina S2 von Fina Kaffeetechnik, einem erfundenen Produkt und einer Variante der Fina S1 mit Dampfkessel statt Thermoblock: Sicherheit, die Maschine, Aufstellen, Bedienung, Reinigung und Pflege, Störungen und Anhang. Deutsche Fassung des Bundles fina-s2-scp."
 license: CC-BY-4.0
 x-okf-scp:
-  profile: "0.1"
+  profile: "0.2"
   lang: de
 ---
 

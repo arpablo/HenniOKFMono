@@ -3,7 +3,7 @@ type: Concept
 title: Concepts with an id
 description: What the viewer shows for a bundle that follows the OKF Structured Concept Profile, from the panel Concept to the maps.
 tags: [manual, guests, concepts, profile, maps]
-generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
 ---
 
 # What a concept id is
@@ -28,7 +28,6 @@ first. It shows:
 | Concept id | the id of the page. A click lists every page that carries it |
 | Revision | the revision of the concept. It rises when its meaning changes |
 | Language | the language of the page |
-| Role | **Map** for a page that orders other pages |
 | Contains, Part of, Variant of and others | the relations the bundle names for this page, read in both directions |
 | Also in | the same concept in another bundle, with the number of open comments there |
 | Translations | the same concept in other languages |
@@ -45,8 +44,9 @@ same concept in another bundle only shows how many there are, under
 
 # Maps
 
-A **map** is a page that puts other pages of the bundle in an order of
-its own, such as a reading path for the first cup of espresso. When a
+A **map** is a page of the type `OKF-Map` that puts other pages of the
+bundle in an order of its own, such as a reading path for the first cup
+of espresso. A map needs no concept id and no profile. When a
 bundle has maps, the bar on the left shows **Contents by** with
 **Folders** and each map. Choose a map, and the table of contents, the
 breadcrumb and **Previous** and **Next** follow it. Choose **Folders** to

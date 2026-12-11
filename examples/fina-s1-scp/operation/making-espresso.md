@@ -3,10 +3,13 @@ type: Procedure
 title: Making espresso
 description: From dosing the ground coffee to the finished espresso in the cup.
 tags: [espresso, dosing, tamping]
-generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:a075004f-b6b0-49b3-9f59-810ab10bbb5d
-  revision: 1
+  revision: 2
+  relations:
+    has-hazard:
+      - urn:uuid:fb926c06-fd39-4513-95f7-252bb943d1a0
 ---
 
 This procedure describes a double espresso with 18 g of coffee. For a
@@ -51,18 +54,6 @@ single espresso, take the single basket and 9 g. The machine must be
 
 **Result:** The cup holds a double espresso with a hazelnut-brown crema.
 The display shows the shot time.
-
-```warning
-level: warning
-signal: WARNING
-title: Risk of scalding at the portafilter
-sign: ../images/safety-alert.svg
-standard: iso_7010
-
-Directly after brewing, the group head is still under pressure.
-
-- After stopping, wait 5 seconds before you release the portafilter.
-```
 
 # After brewing
 
