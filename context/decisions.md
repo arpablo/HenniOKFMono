@@ -399,6 +399,14 @@ On 2026-12-06:
     finding. Four steps: the reading core, the viewer, MCP, the examples
     with the documentation. Determination GD.
 
+76. **The forms of a safety message** (2026-12-11): the user asked to
+    take over the look of the safety messages of his earlier viewer. A
+    safety message has the subtle form, with the signal word in the
+    colour of its level and the level as the left edge, or one of the
+    forms after ISO 3864 and ANSI Z535.6, with the signal word in a
+    panel on the safety colour of its level. The form is a value of the
+    style variant. The safety colours are fixed. Determination GE.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -1711,4 +1719,16 @@ On 2026-12-08, confirmed with decision 47:
   still speak of four switches. The picture `extensions.png` of the
   manual shows four, and the page says so.
 
-The next determination gets the letters GE.
+- **GE. The forms of a safety message** (decision 76): a style variant
+  chooses the form with `hazardForm`, `subtle`, `iso` or `ansi`, which
+  stands as `data-hazard-form` on `html`. `subtle` is the default of
+  every shipped variant and sets no attribute. The safety colours are
+  the tokens `--okf-safety-*` in the style sheet of `@okfmono/okf-react`,
+  sRGB approximations of RAL 3001, RAL 2010, RAL 1003 and RAL 5005, and
+  no variant changes them. The same values serve `ansi`. In `iso` a
+  notice stays subtle, and a hazard without a level stays subtle in
+  every form. In `ansi` a box in a step of a numbered list shows no
+  panel. The signal word comes from the labels as before. Folding a
+  safety message and hiding the sign of a notice are not built.
+
+The next determination gets the letters GF.

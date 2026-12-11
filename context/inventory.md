@@ -165,7 +165,7 @@ State: 2026-12-06.
 | `page-panel-state.ts` | the state of the panel of a page and `revealElement` (client) | `usePagePanel`, `openPagePanel`, `closePagePanel`, `showPagePanelView`, `pinPagePanel`, `revealElement`, `setPagePanelPlace`, `openThread`, `closeThread`, `threadAt`, `pagePanelPlace` |
 | `tags.tsx` | the tag cloud, the cloud of the types and the pages of a tag or a type, the tags of a page as chips | `TagCloud`, `TypeCloud`, `TaggedPages`, `PageTags` |
 | `embed-frame.tsx` | the frame of a text set in from another concept, and the choice between the embeds set in and the links | `EmbedFrame`, `EmbedLabels`, `EmbedViewSwitch`, `EmbedView`, `isEmbedView` |
-| `hazard-box.tsx` | the box of a safety message in the colour of its level | `HazardLabels`, `HazardBox` |
+| `hazard-box.tsx` | the box of a safety message, drawn by the style sheet in the forms subtle, `iso` and `ansi` | `HazardLabels`, `HazardBox` |
 | `markdown.tsx` | the renderer of a body, with the alerts of GitHub | `RenderContext`, `RenderLabels`, `ALERT_KINDS`, `AlertKind`, `headingId`, `placeId`, `OkfMarkdown` |
 | `markers.tsx` | compact markers and their words | `CompactMarkers`, `outlineSuffix` |
 | `media-view.ts` | the shape of a file to embed or link | `MediaView` |

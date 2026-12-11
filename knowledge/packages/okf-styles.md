@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-styles"
 description: The style variants of an application - the shipped variants OKF, Standard and Elegant with their token blocks, three font files, the values of a custom variant and their checks, the CSS and the script that set a variant on the page, and the storage of the custom variants and of the choice of the admin.
 tags: [package, styles, design, fonts, tailwind]
-generated: { by: claude-code/2.1.337, at: "2026-12-07T12:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-11T11:30:00Z" }
 ---
 
 # What it is for
@@ -66,6 +66,7 @@ base and only the values that differ from it:
 | `bodyFont`, `headingFont`, `headingWeight` | a key of the catalogue each; 400, 600 or 700 |
 | `fontSize`, `lineHeight` | 90 to 125 per cent; 1.30 to 2.20 |
 | `radius`, `readingWidth` | 0 to 24 pixels; narrow, normal or wide (40, 48, 56 rem) |
+| `hazardForm` | the form of a safety message, `subtle`, `iso` or `ansi` (`HAZARD_FORMS`); `iso` and `ansi` stand as `data-hazard-form` on `html` |
 
 # Behaviour
 

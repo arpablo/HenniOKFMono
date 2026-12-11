@@ -659,6 +659,8 @@ export const okfEn = {
     radius: "Corner radius",
     readingWidth: "Reading width",
     widths: { narrow: "Narrow", normal: "Normal", wide: "Wide" },
+    hazardForm: "Safety messages",
+    hazardForms: { subtle: "Subtle", iso: "ISO 3864", ansi: "ANSI Z535.6" },
     preview: "Preview",
     previewText: "This is how running text looks in this variant, with a",
     previewSecondary: "Secondary text, such as a date or a count.",

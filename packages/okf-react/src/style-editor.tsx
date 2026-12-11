@@ -15,6 +15,7 @@ import {
   HEADER_COLOURS,
   type HeaderColourKey,
   LIMITS,
+  HAZARD_FORMS,
   READING_WIDTHS,
   SHELL_TEXTS,
   type ShellTexts,
@@ -753,6 +754,15 @@ export function StyleEditor({
                       name: t.styles.widths[w.value],
                     }))}
                     set={(w) => put("readingWidth", w === "normal" ? undefined : w)}
+                  />
+                  <Choice
+                    name={t.styles.hazardForm}
+                    value={values.hazardForm ?? "subtle"}
+                    options={HAZARD_FORMS.map((f) => ({
+                      value: f,
+                      name: t.styles.hazardForms[f],
+                    }))}
+                    set={(f) => put("hazardForm", f === "subtle" ? undefined : f)}
                   />
                 </Group>
               </>
