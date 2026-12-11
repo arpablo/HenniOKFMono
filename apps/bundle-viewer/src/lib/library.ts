@@ -16,6 +16,7 @@ import {
 import { type Source, tokenFromEnvironment } from "@okfmono/okf-sources/source";
 import { bundleAddress, mediaAddress, pageAddress } from "./addresses";
 import { type Config, readConfig } from "./config";
+import { extensionsKey, readExtensions } from "./extensions";
 import type { Folder } from "./folders";
 import { type LibraryFile, parseLibraryFile } from "./library-file";
 import { readStoredText } from "./store";
@@ -26,7 +27,8 @@ import { readStoredText } from "./store";
  * `config.refreshMs`, a request reads `library.json` of the data directory
  * (seeded from the library file, `store.ts`) and the sources
  * again through `@okfmono/okf-sources`. When the list of sources or the
- * version of one of them changed, the index is built anew into a new file
+ * version of one of them changed, or the admin switched an extension
+ * (`extensions.ts`), the index is built anew into a new file
  * and moved into place; a change of the folders or the title needs no new
  * index. When the library file cannot be read or is not a JSON object with
  * a list of sources, the last state stays with the reason; a source that
@@ -70,7 +72,7 @@ export type LibraryState = {
 
 type Memory = {
   config: Config;
-  /** What the index was built from: the sources and their versions. */
+  /** What the index was built from: the extensions, the sources and their versions. */
   key: string | null;
   checkedAt: number;
   state: LibraryState | null;
@@ -173,7 +175,12 @@ async function refresh(memory: Memory): Promise<LibraryState> {
     token: (s: Source) => tokenFromEnvironment(s),
   };
   const loaded = await loadSources(file.sources, options);
-  const key = JSON.stringify(loaded.results.map((r) => [r.source, r.version]));
+  // The extensions belong to what the index is built from: a switch builds it anew.
+  const extensions = readExtensions(config);
+  const key = JSON.stringify([
+    extensionsKey(extensions),
+    loaded.results.map((r) => [r.source, r.version]),
+  ]);
   configure(config, file.sources);
   let findings = memory.state?.findings ?? [];
   let builtAt = memory.state?.builtAt ?? null;
@@ -186,7 +193,9 @@ async function refresh(memory: Memory): Promise<LibraryState> {
     // A new file, moved into place: a reader never sees half an index.
     const next = `${index}.${process.pid}.new`;
     fs.rmSync(next, { force: true });
-    findings = buildIndex(loaded.bundles, next, loaded.findings, null, index).findings;
+    findings = buildIndex(loaded.bundles, next, loaded.findings, null, index, {
+      extensions,
+    }).findings;
     closeIndex();
     fs.renameSync(next, index);
     cleanUpStorage(storage, statesOf(loaded.results));

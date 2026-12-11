@@ -36,6 +36,29 @@ export const de: Texts = {
     statusArea: "Zustand der Einrichtung und die laufende Fassung.",
     sourcesArea: "Woher die Bundles kommen: Verzeichnisse, Zip-Dateien und Git-Repositories.",
     foldersArea: "Die Bundles in Ordner und Unterordner sortieren, mit Titelbildern.",
+    extensionsArea: "Ein- und ausschalten, was der Viewer über reines OKF hinaus kann.",
+  },
+  extensionSettings: {
+    title: "Erweiterungen",
+    text: "Was dieser Viewer über reines OKF hinaus kann. Solange eine Erweiterung aus ist, sind ihre Seiten gewöhnliche Konzepte, und keiner ihrer Befunde wird gemeldet. Nach einer Änderung liest der Viewer die Bundles neu.",
+    on: "An",
+    off: "Aus",
+    switchOn: "Einschalten",
+    switchOff: "Ausschalten",
+    switchOnLabel: "{name} einschalten",
+    switchOffLabel: "{name} ausschalten",
+    reads: "Liest",
+    names: {
+      maps: "Maps",
+      skills: "Skills und Plugins",
+      scp: "Structured Concept Profile",
+    },
+    texts: {
+      maps: "Eine Seite vom Typ OKF-Map gibt den Seiten ihres Bundles eine andere Ordnung als die Ordner. Der Viewer bietet sie als Inhaltsverzeichnis an.",
+      skills:
+        "Seiten der Typen OKF-Skill und OKF-Plugin enthalten Anweisungen für einen Agenten. Der Viewer bietet sie als Plugins für Claude Code und Codex an.",
+      scp: "Konzept-ids, Revisionen, Sprachen und Relationen zwischen Konzepten. Der Viewer zeigt Kopien, Übersetzungen und neuere Revisionen einer Seite.",
+    },
   },
   setup: {
     title: "Keine Bibliothek konfiguriert",

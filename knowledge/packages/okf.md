@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf"
 description: The reading core of OKF v0.3 in pure Node; what every module of packages/okf/src does, its main exports, and the guarantees it keeps.
 tags: [package, okf, reading, resolver, metadata, trust, findings]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T09:00:00Z" }
 ---
 
 # What it is for
@@ -26,8 +26,9 @@ except `bundle.ts` and `image-size.ts` is pure and runs in a browser too.
 | `trust` | computed at read time: the trust tier from current verification events, staleness from `stale_after`, lifecycle, attestability of an Attested Computation, following replacements | `computeTrust()`, `computeStaleness()`, `computeLifecycle()`, `computeAttestability()`, `pageTrust()`, `followReplacement()`, `TRUST_TIERS` |
 | `markdown` | parsing a body with GFM; the facts the index needs (links, images, footnotes, headings, fenced blocks); the visible text | `parseBody()`, `bodyFacts()`, `visibleText()`, `bodyWithoutTitle()` |
 | `outline` | the outline of a bundle from its directory tree and the order of the links in each `index.md` | `buildOutline()`, `OutlineNode` |
-| `bundle` | reading a whole bundle, with its profile (`ReadBundle.profile`) and its maps (`ReadBundle.maps`); finding bundles in a directory; addresses of pages | `readBundle()`, `findBundles()`, `subBundles()`, `listFiles()`, `realFile()`, `pageIdOf()`, `routeOf()`, `fingerprintOf()`, `ReadBundle`, `BundlePage`, `BUNDLE_LIMITS` |
+| `bundle` | reading a whole bundle, with its profile (`ReadBundle.profile`) and its maps (`ReadBundle.maps`); finding bundles in a directory; addresses of pages | `readBundle()`, `ReadOptions`, `findBundles()`, `subBundles()`, `listFiles()`, `realFile()`, `pageIdOf()`, `routeOf()`, `fingerprintOf()`, `ReadBundle`, `BundlePage`, `BUNDLE_LIMITS` |
 | `extension-types` | the types the extensions of a viewer know: a concept whose `type` is `OKF-Map`, `OKF-Skill` or `OKF-Plugin`, compared without regard to case, is a map, a skill or a plugin. No profile is needed | `EXTENSION_TYPES`, `ExtensionType`, `extensionType()` |
+| `extensions` | the register of the extensions `maps`, `skills` and `scp`, each with the types it knows, the key it reads and the start of its finding codes. An application passes the set that is on to `readBundle()`. While `scp` is off the reader reads no profile, and while `maps` is off it reads no map. Without a set every extension is on | `EXTENSION_IDS`, `ExtensionId`, `Extension`, `EXTENSIONS`, `ExtensionSet`, `ALL_EXTENSIONS`, `isExtensionId()`, `extensionSet()`, `extensionList()`, `extensionOfType()`, `activeType()` |
 | `maps` | the maps of a bundle (`ReadBundle.maps`): every concept of the type `OKF-Map`, with its structure from the first list of its body as nested entries. A map without a list, an entry without a link and maps that link each other in a cycle become findings `map-...` | `readMaps()`, `BundleMap`, `MapEntry`, `MapPageInput` |
 | `cycles` | the cycles of a directed graph, each once, for relations and maps | `cycles()` |
 | `scp` | the OKF Structured Concept Profile, draft 0.2, for a bundle whose root declares it in `x-okf-scp` with version 0.1 or 0.2: concept ids as URNs (RFC 8141), revisions, languages (BCP 47), relations with their inverses and `superseded_by`. Duplicate ids, relation targets and cycles become findings `scp-...`, and the key `role` of draft 0.1 becomes `scp-role-retired`. Each concept carries the fingerprint of its text without `generated` and `x-okf-scp` (`conceptText()`), for the comparison of copies in the index | `readProfile()`, `conceptText()`, `isUrn()`, `urnKey()`, `canonicalLang()`, `ScpProfile`, `ScpConcept`, `ScpRelation`, `RELATION_TYPES`, `SCP_VERSIONS` |

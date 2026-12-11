@@ -2,6 +2,7 @@ import { slugify } from "@okfmono/okf/slug";
 import type { BundleRow } from "@okfmono/okf-index/read";
 import type { MarketplaceInfo } from "@okfmono/okf-plugins/export";
 import { NAME_LENGTH } from "@okfmono/okf-plugins/plugins";
+import { extensionActive } from "./extensions";
 import type { LibraryState } from "./library";
 import { loadLibrary } from "./load";
 
@@ -26,11 +27,15 @@ export function marketplaceOf(library: Pick<LibraryState, "title">): Marketplace
   };
 }
 
-/** What the route of the plugins needs; null while no library is configured. */
+/**
+ * What the route of the plugins needs; null while no library is configured
+ * and while the extension `skills` is off.
+ */
 export async function loadPlugins(): Promise<{
   bundles: readonly BundleRow[];
   marketplace: MarketplaceInfo;
 } | null> {
+  if (!extensionActive("skills")) return null;
   const loaded = await loadLibrary();
   if (loaded.state !== "ready") return null;
   return { bundles: loaded.library.bundles, marketplace: marketplaceOf(loaded.library) };

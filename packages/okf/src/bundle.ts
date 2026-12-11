@@ -15,6 +15,7 @@ import {
   readVersion,
 } from "./metadata";
 import { type OutlineNode, buildOutline } from "./outline";
+import { type ExtensionSet, ALL_EXTENSIONS } from "./extensions";
 import { type BundleMap, readMaps } from "./maps";
 import { type ScpProfile, readProfile } from "./scp";
 import {
@@ -238,7 +239,18 @@ type Parsed = {
  * Never throws for the content of a bundle; a file that cannot be read is a
  * finding.
  */
-export function readBundle(bundleRoot: string, directory: string): ReadBundle {
+/** How a bundle is read. */
+export type ReadOptions = {
+  /** The extensions that are on (`extensions.ts`); all of them by default. */
+  extensions?: ExtensionSet;
+};
+
+export function readBundle(
+  bundleRoot: string,
+  directory: string,
+  options: ReadOptions = {},
+): ReadBundle {
+  const extensions = options.extensions ?? ALL_EXTENSIONS;
   const findings: LocalFinding[] = [];
   const report = (code: FindingCode, file: string | null, text: string, line?: number | null) =>
     findings.push({ code, file, line: line ?? null, text });
@@ -641,35 +653,40 @@ export function readBundle(bundleRoot: string, directory: string): ReadBundle {
   const rootPage = pages.find((p) => p.file === INDEX_FILE);
 
   const parsedByFile = new Map(parsed.map((p) => [p.file, p]));
-  const scp = readProfile(
-    pages.map((p) => {
-      const source = parsedByFile.get(p.file);
-      const superseded = p.meta?.supersededBy;
-      return {
-        file: p.file,
-        kind: p.kind,
-        frontMatter: p.frontMatter,
-        body: source?.fm.body ?? "",
-        bodyLine: source?.fm.bodyLine ?? 1,
-        supersededBy: superseded?.state === "page" && superseded.file ? superseded.file : null,
-      };
-    }),
-    files,
-  );
+  const scp = !extensions.has("scp")
+    ? { profile: null, findings: [] }
+    : readProfile(
+        pages.map((p) => {
+          const source = parsedByFile.get(p.file);
+          const superseded = p.meta?.supersededBy;
+          return {
+            file: p.file,
+            kind: p.kind,
+            frontMatter: p.frontMatter,
+            body: source?.fm.body ?? "",
+            bodyLine: source?.fm.bodyLine ?? 1,
+            supersededBy:
+              superseded?.state === "page" && superseded.file ? superseded.file : null,
+          };
+        }),
+        files,
+      );
   findings.push(...scp.findings);
-  const maps = readMaps(
-    pages.map((p) => {
-      const source = parsedByFile.get(p.file);
-      return {
-        file: p.file,
-        kind: p.kind,
-        type: typeof p.frontMatter?.type === "string" ? p.frontMatter.type : null,
-        body: source?.fm.body ?? "",
-        bodyLine: source?.fm.bodyLine ?? 1,
-      };
-    }),
-    files,
-  );
+  const maps = !extensions.has("maps")
+    ? { maps: [], findings: [] }
+    : readMaps(
+        pages.map((p) => {
+          const source = parsedByFile.get(p.file);
+          return {
+            file: p.file,
+            kind: p.kind,
+            type: typeof p.frontMatter?.type === "string" ? p.frontMatter.type : null,
+            body: source?.fm.body ?? "",
+            bodyLine: source?.fm.bodyLine ?? 1,
+          };
+        }),
+        files,
+      );
   findings.push(...maps.findings);
 
   return {

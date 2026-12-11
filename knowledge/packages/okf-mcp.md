@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-mcp"
 description: An MCP server that reads the index of OKF bundles and, where the application hands over its comments, reads and writes comments, for agents with the API key of an account with the role agent, in the protocol 2026-07-28 with the skills extension and, for older clients, in Streamable HTTP of the 2025 era without a session.
 tags: [package, mcp, agents, skills, search]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T09:00:00Z" }
 ---
 
 # What it is for
@@ -117,3 +117,11 @@ skills; a client of the SDK 2 in 2025 mode and a client of the SDK 1;
 the comment tools over a store in memory: absent without one, listed,
 read, written and answered, a bundle the agent may not see hidden, a
 refusal of the store as an error, in both protocols.
+
+# Extensions
+
+The server registers `find_concept` only while the extension `scp` was on
+when the index was built, and `bundle_maps` only while `maps` was
+(`extensionOn()` of `@okfmono/okf-index/read`). `agentInstructions()` takes
+`extensions` and leaves the rows of these two tools out of its table
+accordingly. The skill `okf-reading` keeps its sections on both.

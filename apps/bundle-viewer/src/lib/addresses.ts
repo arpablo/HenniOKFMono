@@ -109,6 +109,9 @@ export const SOURCES_PATH = "/settings/sources";
 /** The settings of the folders, for the admin. */
 export const FOLDERS_PATH = "/settings/folders";
 
+/** The extensions of the viewer, for the admin to switch. */
+export const EXTENSIONS_PATH = "/settings/extensions";
+
 /** The settings of one folder. */
 export function folderSettingsAddress(id: string): string {
   return `${FOLDERS_PATH}/${encodeURIComponent(id)}`;

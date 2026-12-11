@@ -4,7 +4,8 @@ import path from "node:path";
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import yazl from "yazl";
 import { mediaHrefOf, pageHrefOf } from "@okfmono/okf-index/config";
-import { pageByRoute } from "@okfmono/okf-index/read";
+import { extensionList } from "@okfmono/okf/extensions";
+import { extensionOn, pageByRoute } from "@okfmono/okf-index/read";
 import { search } from "@okfmono/okf-index/search";
 import { syncSourceState } from "@okfmono/okf-next/sync-route";
 import {
@@ -18,7 +19,14 @@ import { FOLDER_LIMITS, FolderTree, checkFolders, outlineFolders } from "../src/
 import { imageType } from "../src/lib/images";
 import { currentLibrary, readNow, resetLibrary } from "../src/lib/library";
 import { loadLibrary, onlyBundle } from "../src/lib/load";
-import { marketplaceOf } from "../src/lib/plugins";
+import { loadPlugins, marketplaceOf } from "../src/lib/plugins";
+import { contract } from "../src/lib/contract";
+import {
+  ExtensionRejected,
+  extensionActive,
+  readExtensions,
+  switchExtension,
+} from "../src/lib/extensions";
 import {
   FOLDER_IMAGES,
   FolderRejected,
@@ -826,6 +834,58 @@ describe("the examples", () => {
       fs.readFileSync(path.join(__dirname, "../../../examples/library.json"), "utf8"),
     );
     expect(file.folders).toEqual(local.folders);
+  });
+});
+
+describe("the extensions", () => {
+  it("are all on until the admin switches one off, and the file keeps the choice", async () => {
+    const dir = await library();
+    const config = readConfig();
+    expect(extensionList(readExtensions(config))).toEqual(["maps", "skills", "scp"]);
+    expect(extensionList(switchExtension(config, "skills", false))).toEqual(["maps", "scp"]);
+    expect(
+      JSON.parse(fs.readFileSync(path.join(dir, "data", "extensions.json"), "utf8")),
+    ).toEqual({ off: ["skills"] });
+    expect(extensionActive("skills")).toBe(false);
+    expect(extensionActive("maps")).toBe(true);
+    expect(extensionList(switchExtension(config, "skills", true))).toEqual([
+      "maps",
+      "skills",
+      "scp",
+    ]);
+    expect(() => switchExtension(config, "nothing", false)).toThrow(ExtensionRejected);
+    // A file that says nothing usable leaves every extension on.
+    fs.writeFileSync(path.join(dir, "data", "extensions.json"), "{ not json");
+    expect(readExtensions(config).size).toBe(3);
+    fs.writeFileSync(path.join(dir, "data", "extensions.json"), '{"off":["later","scp"]}');
+    expect(extensionList(readExtensions(config))).toEqual(["maps", "skills"]);
+  });
+
+  it("build the index anew when one is switched", async () => {
+    await library();
+    const first = await currentLibrary();
+    expect(extensionOn("scp")).toBe(true);
+    switchExtension(readConfig(), "scp", false);
+    vi.spyOn(Date, "now").mockReturnValue(Date.now() + 5001);
+    const second = await currentLibrary();
+    expect(second.run?.built).toBe(true);
+    expect(second.builtAt).not.toBe(first.builtAt);
+    expect(extensionOn("scp")).toBe(false);
+    expect(extensionOn("maps")).toBe(true);
+  });
+
+  it("take the plugins out of the descriptions for agents and of their route", async () => {
+    await library();
+    const request = new Request("https://docs.example.org/llms.txt");
+    expect(await contract.llmsTxt.GET(request).text()).toContain("/plugins/install.md");
+    expect(await contract.agentsMd.GET(request).text()).toContain("# Skills as plugins");
+    expect(await loadPlugins()).not.toBeNull();
+    switchExtension(readConfig(), "skills", false);
+    expect(await contract.llmsTxt.GET(request).text()).not.toContain("plugins");
+    expect(await contract.agentsMd.GET(request).text()).not.toContain("# Skills as plugins");
+    const doc = (await contract.openApi.GET(request).json()) as { paths: object };
+    expect(Object.keys(doc.paths)).not.toContain("/plugins/{file}");
+    expect(await loadPlugins()).toBeNull();
   });
 });
 

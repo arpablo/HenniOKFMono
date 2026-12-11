@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T09:00:00Z" }
 ---
 
 # Running tests
@@ -64,6 +64,7 @@ resolves from the bundle root") refers to
 | `apps/bundle-viewer/test/places.test.ts` | comments and ratings stay with their bundle when two bundles of the same name exchange their slugs; records on the address and an earlier table of ratings get their lasting identity, a bundle gone stays; no bundle changes. A comment on a concept with an id hangs on the id, follows its page when it moves, shows as a number on a copy in another bundle, and a comment on its route is adopted to the id |
 | `tests/pipeline.test.tsx` | the way of [Using the packages](../guide/using-the-packages.md) |
 | `tests/examples.test.ts` | the bundles of `examples/`: exactly the eight and the five faulty ones, the eight each read without an error, conformant, OKF 0.3, and no key `x-` left in any front matter but `x-okf-scp` in the two copies with the Structured Concept Profile; those are their bundles with the profile and nothing else, give every concept a URN `urn:uuid:` at revision 1, share a concept id exactly where their texts are the same, and else relate the page of the Fina S2 to that of the Fina S1 with `variant-of`. Each faulty bundle raises exactly its codes when read alone, and in the index together they raise the findings across bundles, `stale` and every other code but those named as not shown; `okf-review-skills` raises no finding and holds three skills and a plugin that names two of them |
+| `tests/extensions.test.ts` | the extensions switched on and off: the register, the reader without the profile and without maps, the index that leaves no trace of an extension that is off, the plugins, the tools of MCP and the instructions for agents |
 | `tests/sources.test.ts` | from a list of sources to a searched index |
 | `tests/backup.test.ts` | the backup service `docker/backup-loop.mjs --once`: its archive restores the accounts with their passwords, a comment with its reply and the library into a fresh directory; old archives stay while backups fail and go after one that succeeded |
 | `tests/styles.test.ts` | the style sheet of `@okfmono/okf-react` compiled with the Tailwind CLI: tokens (also the colours of the graph), rules, utilities found through `@source`, no token without definition; with the fonts and the variants of `@okfmono/okf-styles` |

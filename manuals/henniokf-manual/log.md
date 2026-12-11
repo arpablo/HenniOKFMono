@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-11
+* **Create**: [Extensions](admins/extensions.md) says how the admin switches maps, skills as plugins and the OKF Structured Concept Profile on and off, and what changes while one is off.
 * **Update**: [Skills as plugins](llms/plugins.md), [Concepts with an id](guests/concepts.md) and [The tools](llms/tools.md) follow the types `OKF-Skill`, `OKF-Plugin` and `OKF-Map`. The type of a page marks a skill, a plugin and a map, and no longer the key `role` of the OKF Structured Concept Profile.
 
 ## 2026-12-10

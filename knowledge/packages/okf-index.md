@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-index"
 description: The SQLite index of read bundles; its configuration, its tables, reading it, the full-text search with facets, the graph of a bundle or a page, the tags of the pages, and the views a reading page needs.
 tags: [package, index, sqlite, search, fts5, tags]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T09:00:00Z" }
 ---
 
 # What it is for
@@ -20,8 +20,8 @@ new file.
 | --- | --- | --- |
 | `config` | what the index needs of the application: the file, where a bundle lies, the addresses | `configureIndex()`, `indexConfig()`, `clearIndexConfig()`, `pageHrefOf()`, `mediaHrefOf()`, `bundleHrefOf()`, `IndexConfig` |
 | `schema` | the tables and the FTS5 table `search`; the schema version | `SCHEMA`, `SCHEMA_VERSION`, `SEARCH_SEPARATOR` |
-| `build` | building the index from bundle locations; slugs that stay unique across sources | `buildIndex()`, `assignSlugs()`, `BundleLocation`, `Counts` |
-| `read` | the open connection and every query: bundles, pages, outline, sequence, trail, edges, media, findings, the source of a page | `openIndex()`, `closeIndex()`, `listBundles()`, `getBundle()`, `listPages()`, `getPage()`, `pageByRoute()`, `pageByFile()`, `readPageSource()`, `conceptFields()`, `outlineTree()`, `sequence()`, `trail()`, `edgesFrom()`, `edgesTo()`, `getMedia()`, `listMedia()`, `listFindings()`, `staleFindings()`, `bundleFindings()`, `bundleRoot()` |
+| `build` | building the index from bundle locations; slugs that stay unique across sources. `BuildOptions.extensions` names the extensions that are on, and the index keeps the list in its table `meta` | `buildIndex()`, `BuildOptions`, `assignSlugs()`, `BundleLocation`, `Counts` |
+| `read` | the open connection and every query: bundles, pages, outline, sequence, trail, edges, media, findings, the source of a page | `openIndex()`, `closeIndex()`, `indexExtensions()`, `extensionOn()`, `listBundles()`, `getBundle()`, `listPages()`, `getPage()`, `pageByRoute()`, `pageByFile()`, `readPageSource()`, `conceptFields()`, `outlineTree()`, `sequence()`, `trail()`, `edgesFrom()`, `edgesTo()`, `getMedia()`, `listMedia()`, `listFindings()`, `staleFindings()`, `bundleFindings()`, `bundleRoot()` |
 | `profile` | the OKF Structured Concept Profile in the index. It finds every page that carries a concept id across the bundles, compared by its key, the highest revision first, and the best place of an id as seen from a bundle and a language. It gives the relations of a page, also those another bundle states about its id, and leads an id at the other end to its best place. A relation between two pages of one concept, such as two languages, shows on both and leads to the page it names. It gives the copies of a concept in the same language, its translations by language and a place of a higher revision. | `conceptPlaces()`, `bestPlace()`, `pageRelations()`, `conceptCopies()`, `ConceptPlace`, `ConceptCopies`, `PageRelation`, `RelationTarget` |
 | `maps` | the maps in the index, the concepts of the type `OKF-Map` of any bundle. It lists the maps of a bundle and gives the structure of a map as a tree in the shape of the outline, a linked map taken in once, each node with an id of its own | `bundleMaps()`, `mapByRoute()`, `mapTree()`, `MapRow` |
 | `profile-check` | the rules of the profile across bundles and readings, called by `buildIndex()`. Copies with the same id, language and revision and another text are `scp-revision-diverged`, a translation behind the newest revision is `scp-translation-outdated`, a revision below the one a bundle showed before is `scp-revision-decreased`. What a bundle showed is read from the index before (`readSeen()`), and what it shows now is carried on, so a decrease is reported once | `checkAcrossBundles()`, `nextSeen()`, `readSeen()`, `seenKey()`, `ScpEntry`, `Seen` |
@@ -83,3 +83,16 @@ the worked example with a fixed clock, on the index of the fixtures) and
 suggestions, no index). `tests/pipeline.test.tsx` uses the configuration
 and the view; `packages/okf-react/test/components.test.tsx` uses
 `pageLink()` and `pageNavigation()`.
+
+# Extensions
+
+`buildIndex()` takes the set of the extensions that are on
+(`@okfmono/okf/extensions`) and passes it to the reader. The index keeps
+the list under `extensions` in its table `meta`, and `indexExtensions()`
+reads it once per open file. An index that does not say has every
+extension on.
+
+What reads the index follows that list. `extension` of a page row is null
+while the extension of its type is off, so `@okfmono/okf-plugins` finds no
+skill and no plugin. `bundleMaps()` and `mapByRoute()` find no map. With
+`scp` off no row carries a field of the profile, since the reader read none.

@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-next"
 description: The accounts, comments, style variants and MCP endpoint of an OKF application in Next.js - the configuration from the environment, the first admin with a setup token, the server actions, the routes of the accounts library and of MCP, and the pages of accounts as server components.
 tags: [package, nextjs, accounts, comments, mcp]
-generated: { by: claude-code/2.1.339, at: "2026-12-10T13:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T09:00:00Z" }
 ---
 
 # What it is for
@@ -29,7 +29,7 @@ routes and actions; both [apps](../apps/index.md) do so.
 | `styles-route` | the routes of the style variants: `/style.js`, `GET` and `PUT` of `/api/style` (the choice), `GET` of `/api/styles`, `PUT` and `DELETE` of `/api/styles/<id>` | `styleScriptRoute()`, `styleChoiceRoute()`, `customStylesRoute()`, `customStyleRoute()`, `STYLE_BODY_LIMITS` |
 | `plugins-route` | `GET /plugins/<file>`: the plugins of [@okfmono/okf-plugins](okf-plugins.md) made at the request, with the base address of the request. `marketplace.json` is the marketplace of Claude Code, `marketplace.zip` the marketplace as a directory for Codex, `<plugin>.zip` one plugin, `install.md` the instructions for an agent. A zip file carries its digest as `ETag` and answers 304 to `If-None-Match`. Open | `pluginsRoute()`, `PluginsRouteOptions`, `pluginAddresses()` |
 | `contract` | the descriptions for agents, pure: the own address of a request (forwarded host and protocol only when they can be one), `/llms.txt` after llmstxt.org, an OpenAPI 3.1 document from a list of routes with Zod schemas, the parameters of search and graph, and the routes every application shares (descriptions, MCP, the accounts library, the style variants) | `baseAddress()`, `renderLlmsTxt()`, `toOpenApi()`, `RouteDefinition`, `RouteParameter`, `sharedRoutes()`, `searchParameters()`, `graphParameters()`, `pathParameter()`, `ANSWERS`, `SECURITY_DESCRIPTION` |
-| `contract-route` | `GET` of `/llms.txt`, `/agents.md` and `/openapi.json` from the name, summary, intro, pages and routes of the application | `contractRoutes()`, `llmsTxt()`, `ContractOptions` |
+| `contract-route` | `GET` of `/llms.txt`, `/agents.md` and `/openapi.json` from the name, summary, intro, pages and routes of the application. `ContractOptions.extensions` names the extensions that are on, for the instructions for agents | `contractRoutes()`, `llmsTxt()`, `ContractOptions` |
 | `version` | the commit and the time of the build from `OKF_COMMIT` and `OKF_BUILT_AT` | `buildInfo()`, `BUILD_ENV`, `BuildInfo` |
 | `status` | the rows of the page `/status` as server components: the configuration of the instance without any value of a secret (whether the setup token and the instance token are set), and the version | `instanceRows()`, `buildRows()` |
 | `pages` | the pages as server components, and the menu, the stars and the comment mode of a page, and the favorites | `SignInPage`, `AccountPage`, `UsersPage`, `StylesPage`, `CustomizeStylePage`, `HeaderAccountMenu` (with further links of the admin as `adminLinks`, and the favorites for a user and the admin), `PageRating`, `PageCommentMode`, `FavoritesPage`, `CommentsPage`, `accountsMetadata()`, `param()` |

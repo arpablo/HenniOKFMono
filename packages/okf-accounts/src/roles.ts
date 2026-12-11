@@ -43,7 +43,9 @@ export type Permission =
   /** Change the sources of a library. */
   | "sources"
   /** Keep the folders of a library. */
-  | "folders";
+  | "folders"
+  /** Switch the extensions of the application on and off. */
+  | "extensions";
 
 /** What a guest may do, without signing in. */
 const GUEST: readonly Permission[] = ["read"];
@@ -62,6 +64,7 @@ const PERMISSIONS: Record<Role, readonly Permission[]> = {
     "status",
     "sources",
     "folders",
+    "extensions",
   ],
   /** The agent reads over MCP, and comments and answers comments there. */
   agent: [...GUEST, "account", "comment", "review", "mcp"],

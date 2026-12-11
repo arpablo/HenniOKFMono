@@ -602,7 +602,29 @@ bundles of an agent today, so this shows nowhere.
 - **Tests:** `packages/okf/test/okf-maps.test.ts`, a bundle without the
   profile in `packages/okf-plugins/test/plugins.test.ts`.
 
+## 2026-12-11: the register and the switches
+
+- **Decision 73:** step 2 of four. The extensions `maps`, `skills` and
+  `scp` stand in a register, and the admin switches each at
+  `/settings/extensions` (determination FZ).
+- **`@okfmono/okf`:** `extensions`, and `readBundle()` with the set that
+  is on.
+- **`@okfmono/okf-index`:** `buildIndex()` with `BuildOptions`, the list
+  in `meta`, `indexExtensions()` and `extensionOn()`.
+- **`@okfmono/okf-mcp`, `@okfmono/okf-next`, `@okfmono/okf-accounts`:**
+  the tools `find_concept` and `bundle_maps` only while their extension is
+  on, `extensions` in the descriptions for agents, the permission
+  `extensions`.
+- **OKF Viewer:** `/settings/extensions`, `extensions.json` in the data
+  directory, a new index after a switch, no plugins while Skills and
+  plugins is off.
+- **`manuals/`:** the page "Extensions" for admins in the manual.
+- **Tests:** `tests/extensions.test.ts`, `e2e/extensions.spec.ts`.
+
 ## Open
+
+- The tile "Extensions" of `/settings` shows the photo of the sources,
+  since it has none of its own.
 
 - The bundle viewer is tested with small bundles
   only, not with large ones, and not in Firefox or Safari; the bundle viewer not

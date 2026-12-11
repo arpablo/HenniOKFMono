@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { baseAddress } from "@okfmono/okf-next/contract";
 import { PLUGIN_FILES, PLUGINS_PATH, pluginArchivePath } from "@okfmono/okf-next/paths";
 import { pluginAddresses } from "@okfmono/okf-next/plugins-route";
@@ -15,6 +16,7 @@ import { format } from "@okfmono/okf-react/i18n";
 import { NotConfiguredNotice } from "../../components/notices";
 import { getTexts } from "../../i18n/server";
 import { bundleAddress, pageAddress, pluginsAddress } from "../../lib/addresses";
+import { extensionActive } from "../../lib/extensions";
 import { bundleOf, loadLibrary } from "../../lib/load";
 import { marketplaceOf } from "../../lib/plugins";
 
@@ -46,6 +48,8 @@ const Commands = ({ lines }: { lines: string[] }) => (
  * same for an agent stands under `/plugins/install.md`.
  */
 export default async function PluginsPage({ searchParams }: Props) {
+  // Without the extension the viewer offers no plugins.
+  if (!extensionActive("skills")) notFound();
   const { locale, t } = await getTexts();
   const loaded = await loadLibrary(locale);
   if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;

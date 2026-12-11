@@ -9,7 +9,9 @@ import {
 } from "@okfmono/okf-next/contract";
 import { PLUGIN_FILES, PLUGINS_PATH } from "@okfmono/okf-next/paths";
 import { StyleInput } from "@okfmono/okf-styles/style";
+import type { ExtensionSet } from "@okfmono/okf/extensions";
 import { z } from "zod";
+import { readExtensionsNow } from "./extensions";
 
 /**
  * The descriptions of the OKF Viewer for agents: every route with its
@@ -114,12 +116,15 @@ export const ROUTES: readonly RouteDefinition[] = [
   ...sharedRoutes(StyleInput),
 ];
 
-export const contract = contractRoutes({
-  name: "OKF Viewer",
-  version: "0.1.0",
-  summary:
-    "A library of bundles in the Open Knowledge Format (OKF, https://okf.md), sorted into folders: Markdown pages with YAML front matter, shown as HTML with provenance, trust tiers and lifecycle.",
-  intro: (base) => `The library shows several bundles and never changes one. A bundle stands
+/** The descriptions with the extensions that are on: without `skills` they name no plugins. */
+function contractWith(on: ExtensionSet) {
+  const plugins = on.has("skills");
+  return contractRoutes({
+    name: "OKF Viewer",
+    version: "0.1.0",
+    summary:
+      "A library of bundles in the Open Knowledge Format (OKF, https://okf.md), sorted into folders: Markdown pages with YAML front matter, shown as HTML with provenance, trust tiers and lifecycle.",
+    intro: (base) => `The library shows several bundles and never changes one. A bundle stands
 under \`${base}/bundles/<bundle>\`, a page under
 \`${base}/bundles/<bundle>/read/<route>\`, a file of a bundle under
 \`${base}/media/<bundle>/<path>\`; \`<bundle>\` is the slug of the bundle,
@@ -129,17 +134,34 @@ Reading is public: bundles, pages, files and the search need no account.
 The MCP server requires the API key of an account with the role agent as
 bearer token, even for reading; this file, \`/agents.md\` and
 \`/openapi.json\` are open and contain no data.`,
-  pages: (base) => [
-    { label: "Start page", href: `${base}/`, note: "the folders and bundles" },
-    { label: "Search page", href: `${base}/search`, note: "the same search as HTML" },
-    { label: "About the library", href: `${base}/about`, note: "sources and findings" },
-    {
-      label: "Plugins",
-      href: `${base}/plugins/install.md`,
-      note: "how an agent loads the skills of the bundles as plugins for Claude Code and Codex",
-    },
-  ],
-  serverName: "okf-bundle-viewer",
-  pluginsPath: `${PLUGINS_PATH}/${PLUGIN_FILES.install}`,
-  routes: ROUTES,
-});
+    pages: (base) => [
+      { label: "Start page", href: `${base}/`, note: "the folders and bundles" },
+      { label: "Search page", href: `${base}/search`, note: "the same search as HTML" },
+      { label: "About the library", href: `${base}/about`, note: "sources and findings" },
+      ...(plugins
+        ? [
+            {
+              label: "Plugins",
+              href: `${base}/plugins/install.md`,
+              note: "how an agent loads the skills of the bundles as plugins for Claude Code and Codex",
+            },
+          ]
+        : []),
+    ],
+    serverName: "okf-bundle-viewer",
+    pluginsPath: plugins ? `${PLUGINS_PATH}/${PLUGIN_FILES.install}` : undefined,
+    extensions: on,
+    routes: plugins ? ROUTES : ROUTES.filter((r) => r.operationId !== "plugins"),
+  });
+}
+
+/**
+ * The routes of the descriptions, each made at the request with the
+ * extensions the admin left on (`extensions.ts`).
+ */
+const now = () => contractWith(readExtensionsNow());
+export const contract = {
+  llmsTxt: { GET: (request: Request) => now().llmsTxt.GET(request) },
+  agentsMd: { GET: (request: Request) => now().agentsMd.GET(request) },
+  openApi: { GET: (request: Request) => now().openApi.GET(request) },
+};

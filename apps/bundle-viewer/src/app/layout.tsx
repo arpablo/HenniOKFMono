@@ -18,6 +18,7 @@ import { appliedShellTexts } from "@okfmono/okf-styles/store";
 import { HeaderSearch } from "../components/header-search";
 import { LanguageSwitch } from "../components/language-switch";
 import { getTexts } from "../i18n/server";
+import { extensionActive } from "../lib/extensions";
 import { ensureInstance } from "../lib/instance";
 import { SETTINGS_PATH } from "../lib/addresses";
 import { loadLibrary } from "../lib/load";
@@ -105,7 +106,9 @@ export default async function Layout({ children }: { children: ReactNode }) {
                       { title: t.app.graph, href: "/graph", icon: <GraphIcon /> },
                       { title: t.app.tags, href: "/tags", icon: <TagIcon /> },
                       { title: t.app.types, href: "/types", icon: <TypeIcon /> },
-                      { title: t.app.plugins, href: "/plugins", icon: <PluginIcon /> },
+                      ...(extensionActive("skills")
+                        ? [{ title: t.app.plugins, href: "/plugins", icon: <PluginIcon /> }]
+                        : []),
                     ],
                   },
                   ...(who && can(who.role, "rate")

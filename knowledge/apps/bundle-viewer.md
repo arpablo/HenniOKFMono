@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T09:00:00Z" }
 ---
 
 # What it is for
@@ -272,6 +272,29 @@ it stands, faulty folders included. While the list of sources has an
 error, nothing is written and the page names the error. After a change the
 next request reads the library again.
 
+# The extensions in the settings
+
+`/settings/extensions`, for the admin (permission `extensions`), lists the
+extensions of the register of [@okfmono/okf](../packages/okf.md): Maps,
+Skills and plugins, and the Structured Concept Profile. Each stands with
+what it reads and a button that switches it. The server action in
+`src/app/settings/extensions/actions.ts` checks the permission itself and
+writes through `src/lib/extensions.ts`.
+
+The choice stands in `extensions.json` of the data directory as the list
+`off`. Without the file every extension is on, and so is one the file does
+not name. The set belongs to what the index is built from
+(`src/lib/library.ts`), so the request after a switch builds it anew.
+
+While Skills and plugins is off, the menu has no entry "Plugins", the page
+`/plugins` and the route `/plugins/<file>` answer 404, and `/llms.txt`,
+`/agents.md` and `/openapi.json` name no plugins. While Maps is off, a
+bundle offers no "Contents by" and MCP has no tool `bundle_maps`. While the
+profile is off, no page shows the panel "Concept", `/concept/<id>` answers
+404 and MCP has no tool `find_concept`. Comments and ratings stay on their
+pages through the address they were last seen at
+([@okfmono/okf-comments](../packages/okf-comments.md)).
+
 # The folders in the settings
 
 `/settings/folders`, for the admin (permission `folders`), shows every
@@ -355,9 +378,10 @@ failed and its last state was read, or `failed` when there is none.
 | `/comments?state=open\|archived\|all&bundle=<slug>&author=<id>&page=<n>` | every comment an account may see, the latest change first: a user his own, the admin every one, who archives and reopens here; open ones by default; filtered by bundle and, for the admin, by author, chosen among the bundles and authors of the comments the account sees; 20 to a page, with "Previous" and "Next" that keep the filters; each with its page, bundle and place, and "Open at its place", which opens the page in the comment mode with the dialog of the place; a guest is sent to sign in |
 | `/favorites` | the own favorites across the bundles, each with its bundle: the pages a user or the admin rated, from the stars of a slider on (four by default, `min` in the address); a page no longer there is named without a link; a guest is sent to sign in |
 | `/status` | the state of the instance for an admin: the last read with its duration and result, the button "Read now", the sources, the table of the bundles that have findings as on `/about` and the findings of the sources, the configuration (`library.json`, the library file of `OKF_LIBRARY` it was seeded from, the data directory, the accounts, whether the setup token and the instance token are set, the main address, where the secret comes from, the sign-in limit, the style variant) and the version with `OKF_COMMIT` and `OKF_BUILT_AT` |
-| `/settings` | the settings of the instance as tiles with a photo from `public/settings/`: users, layout, status, sources, folders; for an admin, the page to sign in for others |
+| `/settings` | the settings of the instance as tiles with a photo from `public/settings/`: users, layout, status, sources, folders, extensions; for an admin, the page to sign in for others |
 | `/settings/sources` | the sources of the library: Git sources to create, change and delete, a directory or zip file to delete, and "Read now" below the introduction; for an admin, the start page for others |
 | `/settings/folders`, `/settings/folders/<id>` | the folders of the library and one folder to edit: name, place, cover image, bundles, deleting; for an admin, the start page for others |
+| `/settings/extensions` | the extensions of the viewer, each with a switch; for an admin, the start page for others |
 | `/sync` | POST: reads the sources anew and builds the index anew; with `OKF_SYNC_TOKEN` as bearer token or the session of an admin from the own address; 400 for a token in the address, 401 without either, 403 for another address or role, 500 when reading fails; else `readAt`, `durationMs`, `built` and `sources`, each with `id` and `state` (`read`, `cached`, `failed`) |
 | `/settings/styles` | the choice of the style variant for everyone, with the way to the editor; for an admin, the start page for others |
 | `/settings/styles/customize` | the editor of a custom style variant; for an admin |
@@ -557,6 +581,10 @@ interface, run it again.
   through the menu with axe on the choice and on a reading page, and who
   saves a variant with a name in the header in the editor, sees it on a
   reading page and deletes it again.
+  `e2e/extensions.spec.ts` runs in the project "extensions" after all
+  others: a guest and a user who do not reach `/settings/extensions`, and
+  the admin who switches Skills and plugins off, finds `/plugins` gone and
+  switches it on again, then the same for Maps.
   `e2e/sources.spec.ts` and `e2e/folders.spec.ts` run in the project
   "settings" after all others, because a new source or folder is seen by
   every request that follows. The sources: a guest

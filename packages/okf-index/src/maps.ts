@@ -1,10 +1,11 @@
 import { EXTENSION_TYPES } from "@okfmono/okf/extension-types";
-import { type TreeNode, openIndex } from "./read";
+import { type TreeNode, extensionOn, openIndex } from "./read";
 
 /**
  * The maps of the bundles in the index: the concepts of the type `OKF-Map`
  * and their structure. The maps are read by `@okfmono/okf/maps`; this module
- * only reads what the build stored.
+ * only reads what the build stored. While the extension `maps` is off, a
+ * bundle has no maps.
  */
 
 const MAP_TYPE = EXTENSION_TYPES.map.toLowerCase();
@@ -14,6 +15,7 @@ export type MapRow = { pageId: string; route: string; title: string };
 
 /** The maps of a bundle, by title. */
 export function bundleMaps(slug: string): MapRow[] {
+  if (!extensionOn("maps")) return [];
   return (openIndex()
     ?.prepare(
       `SELECT page_id AS pageId, route, title FROM page
@@ -24,6 +26,7 @@ export function bundleMaps(slug: string): MapRow[] {
 
 /** The map of a bundle at a route, or null when the page there is no map. */
 export function mapByRoute(slug: string, route: string): MapRow | null {
+  if (!extensionOn("maps")) return null;
   return (
     (openIndex()
       ?.prepare(

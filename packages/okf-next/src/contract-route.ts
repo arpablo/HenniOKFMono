@@ -1,3 +1,4 @@
+import type { ExtensionSet } from "@okfmono/okf/extensions";
 import { agentInstructions } from "@okfmono/okf-mcp/agents";
 import {
   type LlmsTxtSection,
@@ -33,6 +34,8 @@ export type ContractOptions = {
   serverName: string;
   /** The path of the instructions for loading plugins, when the application offers plugins. */
   pluginsPath?: string;
+  /** The extensions that are on (`@okfmono/okf/extensions`); all of them by default. */
+  extensions?: ExtensionSet;
   /** Every route of the application. */
   routes: readonly RouteDefinition[];
 };
@@ -94,6 +97,7 @@ export function contractRoutes(options: ContractOptions) {
             plugins: options.pluginsPath
               ? `${baseAddress(request)}${options.pluginsPath}`
               : null,
+            extensions: options.extensions,
           }),
           "text/markdown",
         ),

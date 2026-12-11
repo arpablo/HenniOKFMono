@@ -19,8 +19,9 @@ seeded from a library file (`OKF_LIBRARY`, with folders flat or as an
 outline) or from one path (`OKF_BUNDLE`: a bundle, which it opens at once,
 a directory of bundles or a zip file; `npm run viewer -- <path>`) and
 changed by the admin, sorted into folders. It has a tag
-cloud, the graph view, sign-in, comments, `/users`, `/mcp`, `/plugins` and the style
-variants an admin chooses at `/settings/styles`; `examples/`
+cloud, the graph view, sign-in, comments, `/users`, `/mcp`, `/plugins`, the style
+variants an admin chooses at `/settings/styles` and the extensions the admin
+switches at `/settings/extensions`; `examples/`
 holds twelve example bundles and five that break the rules on purpose.
 The bundle `knowledge/` explains the repository; `manuals/` holds a
 quickstart, a manual and an article for the people who use the viewer. Details in
@@ -43,7 +44,7 @@ compiles them along with its own code.
 
 | Path | Content |
 | --- | --- |
-| `packages/okf/` | the reading core: front matter, timestamps, actors, the resolver, the metadata model, trust, the outline, the bundle reader, the extension types `OKF-Map`, `OKF-Skill` and `OKF-Plugin`, maps, the Structured Concept Profile, findings; the fixtures in `test/fixtures/bundles/` |
+| `packages/okf/` | the reading core: front matter, timestamps, actors, the resolver, the metadata model, trust, the outline, the bundle reader, the extension types `OKF-Map`, `OKF-Skill` and `OKF-Plugin`, the register of the extensions, maps, the Structured Concept Profile, findings; the fixtures in `test/fixtures/bundles/` |
 | `packages/okf-sources/` | the sources of bundles: directory, zip file, Git repository, each with one bundle or several; the list of sources, fetching, unpacking |
 | `packages/okf-index/` | the SQLite index: configuration, schema, build, read, search, the views of a reading page |
 | `packages/okf-react/` | the React components, their labels in English and German, and the shared style sheet `src/styles.css` for Tailwind CSS 4 |

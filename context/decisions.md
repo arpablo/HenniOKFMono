@@ -1588,4 +1588,21 @@ On 2026-12-08, confirmed with decision 47:
   checklist of the profile to the checklist of OKF in
   `examples/okf-review-skills`.
 
-The next determination gets the letters FZ.
+- **FZ. The register and the switches** (decision 73, step 2): the register is
+  `EXTENSION_IDS` in `extensions.ts` of `@okfmono/okf` with `maps`,
+  `skills` and `scp`. The reader and the build of the index take the set
+  that is on, and the index keeps it. An extension that is off leaves no
+  trace: its pages are ordinary concepts of a type the reader does not
+  know, and none of its findings is reported. The viewer keeps the choice
+  in `extensions.json` of the data directory as the list `off`, so an
+  extension added later is on at once. A switch builds the index anew with
+  the next request. While `skills` is off, the menu entry, the page and
+  the route of the plugins and their lines in `/llms.txt`, `/agents.md`
+  and `/openapi.json` are gone. While `maps` or `scp` is off, MCP does not
+  register `bundle_maps` or `find_concept`. The skill `okf-reading` of
+  MCP keeps its sections on both. The permission is `extensions`, for the
+  admin only. The tile of `/settings` shows the photo of the sources until
+  it has one of its own. Comments and ratings on a concept id stay on
+  their page through the address last seen while `scp` is off.
+
+The next determination gets the letters GA.

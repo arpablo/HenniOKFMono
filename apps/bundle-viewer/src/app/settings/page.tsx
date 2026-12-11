@@ -3,7 +3,12 @@ import Link from "next/link";
 import { ACCOUNT_PATHS, STATUS_PATH, STYLE_PATHS } from "@okfmono/okf-next/paths";
 import { pageRequires } from "@okfmono/okf-next/session";
 import { getTexts } from "../../i18n/server";
-import { FOLDERS_PATH, SETTINGS_PATH, SOURCES_PATH } from "../../lib/addresses";
+import {
+  EXTENSIONS_PATH,
+  FOLDERS_PATH,
+  SETTINGS_PATH,
+  SOURCES_PATH,
+} from "../../lib/addresses";
 import { ensureInstance } from "../../lib/instance";
 
 export const dynamic = "force-dynamic";
@@ -42,6 +47,13 @@ export default async function SettingsPage() {
       text: S.foldersArea,
       href: FOLDERS_PATH,
       image: "folders",
+    },
+    {
+      title: t.extensionSettings.title,
+      text: S.extensionsArea,
+      href: EXTENSIONS_PATH,
+      // No photo of its own yet: the one of the sources stands in.
+      image: "sources",
     },
   ];
   return (

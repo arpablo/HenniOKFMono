@@ -8,6 +8,7 @@ header.
 * [Accounts and API keys](accounts-and-keys.md) - Creating accounts, roles, passwords, banning and deleting, and the API keys of agents.
 * [Sources](sources.md) - Where bundles come from: Git repositories, directories and zip files, and tokens for private repositories.
 * [Folders](folders.md) - Sorting bundles into folders with cover images.
+* [Extensions](extensions.md) - Switching on and off what the viewer does beyond plain OKF.
 * [Layout](layout.md) - Choosing the style variant for everyone, and making one of your own.
 * [Comments of everyone](comments.md) - Seeing, answering, archiving and reopening the comments of every account.
 * [Status and reading anew](status.md) - The status page, "Read now", and reading the sources from a script.

@@ -17,6 +17,7 @@ import {
   edgesFrom,
   edgesTo,
   getBundle,
+  extensionOn,
   getPage,
   listBundles,
   outline,
@@ -357,63 +358,66 @@ export async function createOkfMcpServer(
     },
   );
 
-  server.registerTool(
-    "find_concept",
-    {
-      title: "Find a concept by its id",
-      description:
-        "Every page that carries a concept id of the OKF Structured Concept Profile (a URN), in every bundle: copies and translations, the highest revision first.",
-      inputSchema: z.object({
-        id: z.string().min(5).max(500).describe("The concept id, a URN such as urn:uuid:…"),
-      }),
-      annotations: readOnly,
-    },
-    async ({ id }) => {
-      const places = conceptPlaces(id).filter((p) => visible(p.bundle));
-      if (places.length === 0) return failure(`No page carries the concept id "${id}".`);
-      return result({
-        id,
-        places: places.map((p) => ({
-          bundle: p.bundle,
-          route: p.route,
-          title: p.title,
-          revision: p.revision,
-          lang: p.lang,
-          type: p.type,
-          uri: pageUri(p.bundle, p.route),
-        })),
-      });
-    },
-  );
+  // The tools of an extension exist only while it was on when the index was built.
+  if (extensionOn("scp"))
+    server.registerTool(
+      "find_concept",
+      {
+        title: "Find a concept by its id",
+        description:
+          "Every page that carries a concept id of the OKF Structured Concept Profile (a URN), in every bundle: copies and translations, the highest revision first.",
+        inputSchema: z.object({
+          id: z.string().min(5).max(500).describe("The concept id, a URN such as urn:uuid:…"),
+        }),
+        annotations: readOnly,
+      },
+      async ({ id }) => {
+        const places = conceptPlaces(id).filter((p) => visible(p.bundle));
+        if (places.length === 0) return failure(`No page carries the concept id "${id}".`);
+        return result({
+          id,
+          places: places.map((p) => ({
+            bundle: p.bundle,
+            route: p.route,
+            title: p.title,
+            revision: p.revision,
+            lang: p.lang,
+            type: p.type,
+            uri: pageUri(p.bundle, p.route),
+          })),
+        });
+      },
+    );
 
-  server.registerTool(
-    "bundle_maps",
-    {
-      title: "Maps of a bundle",
-      description:
-        "The maps of a bundle: concepts of the type OKF-Map that give its content another order than the folders, such as a reading path, each with its entries nested and in order.",
-      inputSchema: z.object({ bundle: z.string().describe("The slug of the bundle.") }),
-      annotations: readOnly,
-    },
-    async ({ bundle }) => {
-      if (!bundleOf(bundle)) return failure(`There is no bundle "${bundle}".`);
-      type Entry = { title: string; route: string | null; entries: Entry[] };
-      const entries = (nodes: ReturnType<typeof mapTree>): Entry[] =>
-        nodes.map((n) => ({
-          title: n.title,
-          route: n.pageId ? (getPage(bundle, n.pageId)?.route ?? null) : null,
-          entries: entries(n.children),
-        }));
-      return result({
-        bundle,
-        maps: bundleMaps(bundle).map((m) => ({
-          title: m.title,
-          route: m.route,
-          entries: entries(mapTree(bundle, m.pageId)),
-        })),
-      });
-    },
-  );
+  if (extensionOn("maps"))
+    server.registerTool(
+      "bundle_maps",
+      {
+        title: "Maps of a bundle",
+        description:
+          "The maps of a bundle: concepts of the type OKF-Map that give its content another order than the folders, such as a reading path, each with its entries nested and in order.",
+        inputSchema: z.object({ bundle: z.string().describe("The slug of the bundle.") }),
+        annotations: readOnly,
+      },
+      async ({ bundle }) => {
+        if (!bundleOf(bundle)) return failure(`There is no bundle "${bundle}".`);
+        type Entry = { title: string; route: string | null; entries: Entry[] };
+        const entries = (nodes: ReturnType<typeof mapTree>): Entry[] =>
+          nodes.map((n) => ({
+            title: n.title,
+            route: n.pageId ? (getPage(bundle, n.pageId)?.route ?? null) : null,
+            entries: entries(n.children),
+          }));
+        return result({
+          bundle,
+          maps: bundleMaps(bundle).map((m) => ({
+            title: m.title,
+            route: m.route,
+            entries: entries(mapTree(bundle, m.pageId)),
+          })),
+        });
+      },
+    );
 
   server.registerTool(
     "list_tags",

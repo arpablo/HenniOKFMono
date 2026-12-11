@@ -9,6 +9,7 @@ import {
   severityOf,
 } from "@okfmono/okf/findings";
 import { type ReadBundle, pageIdOf, readBundle } from "@okfmono/okf/bundle";
+import { type ExtensionSet, ALL_EXTENSIONS, extensionList } from "@okfmono/okf/extensions";
 import type { MapEntry } from "@okfmono/okf/maps";
 import { type ScpRef, urnKey } from "@okfmono/okf/scp";
 import { slugify } from "@okfmono/okf/slug";
@@ -98,11 +99,18 @@ function toFinding(f: LocalFinding, slug: string | null, scope: string): Finding
 
 const json = (v: unknown) => (v === null || v === undefined ? null : JSON.stringify(v));
 
+/** How an index is built. */
+export type BuildOptions = {
+  /** The extensions that are on (`@okfmono/okf/extensions`); all of them by default. */
+  extensions?: ExtensionSet;
+};
+
 /**
  * Builds the index from the bundles at the given locations. `early` are
  * findings that arose before, while fetching the sources. `previous` is the
  * index in use, if any: what it remembers of the revisions of the
- * Structured Concept Profile is carried over.
+ * Structured Concept Profile is carried over. The index keeps which
+ * extensions were on (`indexExtensions()` of `read`).
  */
 export function buildIndex(
   locations: BundleLocation[],
@@ -110,12 +118,14 @@ export function buildIndex(
   early: Finding[] = [],
   commit: string | null = null,
   previous: string | null = null,
+  options: BuildOptions = {},
 ): { counts: Counts; findings: Finding[] } {
+  const extensions = options.extensions ?? ALL_EXTENSIONS;
   const findings: Finding[] = [...early];
   const read: Array<{ loc: BundleLocation; bundle: ReadBundle }> = [];
   const slugs = assignSlugs(locations, findings);
   for (const loc of locations) {
-    read.push({ loc, bundle: readBundle(loc.root, loc.directory) });
+    read.push({ loc, bundle: readBundle(loc.root, loc.directory, { extensions }) });
   }
   // The rules of the profile across bundles, before the counts of each bundle.
   const entries: ScpEntry[] = read.flatMap(({ loc, bundle: b }) =>
@@ -199,6 +209,7 @@ export function buildIndex(
 
     db.transaction(() => {
       insertMeta.run("schema", String(SCHEMA_VERSION));
+      insertMeta.run("extensions", JSON.stringify(extensionList(extensions)));
       // Which state of the application built it; compared at start.
       if (commit) insertMeta.run("commit", commit);
       read.forEach(({ loc, bundle: b }, position) => {
