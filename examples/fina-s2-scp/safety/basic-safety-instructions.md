@@ -6,7 +6,7 @@ tags: [safety, electricity, scalding, burns, children]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:daac8f19-6c5d-4594-be00-4b45e18910a9
-  revision: 2
+  revision: 3
   relations:
     has-hazard:
       - urn:uuid:0e62745a-f5ea-47b8-81e3-9927816b0d61
@@ -18,6 +18,12 @@ x-okf-scp:
 The Fina S2 works with mains voltage, with water at a pressure of up to
 15 bar and with steam of over 120 °C. For this reason, read the following
 notes before first use.
+
+[Danger to life from electric shock](hazards/danger-to-life-from-electric-shock.md "embed")
+
+[Risk of scalding from steam and hot water](hazards/risk-of-scalding-from-steam-and-hot-water.md "embed")
+
+[Risk of burns from hot surfaces](hazards/risk-of-burns-from-hot-surfaces.md "embed")
 
 # Children and persons with reduced capabilities
 

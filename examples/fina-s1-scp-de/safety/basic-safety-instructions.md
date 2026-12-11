@@ -6,7 +6,7 @@ tags: [Sicherheit, Strom, Verbrühung, Verbrennung, Kinder]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:b6514e46-ab66-462c-805a-541f7e34a254
-  revision: 2
+  revision: 3
   relations:
     has-hazard:
       - urn:uuid:0e62745a-f5ea-47b8-81e3-9927816b0d61
@@ -17,6 +17,12 @@ x-okf-scp:
 Die Fina S1 arbeitet mit Netzspannung, mit Wasser unter einem Druck von bis
 zu 15 bar und mit Dampf von über 120 °C. Lesen Sie deshalb vor dem ersten
 Gebrauch die folgenden Hinweise.
+
+[Lebensgefahr durch Stromschlag](hazards/danger-to-life-from-electric-shock.md "embed")
+
+[Verbrühungsgefahr durch Dampf und heißes Wasser](hazards/risk-of-scalding-from-steam-and-hot-water.md "embed")
+
+[Verbrennungsgefahr an heißen Oberflächen](hazards/risk-of-burns-from-hot-surfaces.md "embed")
 
 # Kinder und Personen mit eingeschränkten Fähigkeiten
 

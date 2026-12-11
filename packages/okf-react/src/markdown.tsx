@@ -8,11 +8,12 @@ import remarkGfm from "remark-gfm";
 import { format } from "./i18n";
 import type { Citation } from "@okfmono/okf/bundle";
 import { type BundleFiles, decideLink, resolve } from "@okfmono/okf/resolve";
+import { isEmbedTitle } from "@okfmono/okf/embeds";
 import { WARNING_BLOCK, readWarningBlock } from "@okfmono/okf/hazards";
 import { isImage } from "@okfmono/okf/media";
 import { type HazardLabels, HazardBox } from "./hazard-box";
 import type { MediaView } from "./media-view";
-import { slugify } from "@okfmono/okf/slug";
+import { headingId } from "@okfmono/okf/markdown";
 
 /**
  * The body of a page of a bundle as React elements: CommonMark with the extensions of GFM, set with
@@ -32,6 +33,10 @@ import { slugify } from "@okfmono/okf/slug";
  * (`@okfmono/okf/hazards`): where the context asks for it (`warningBlocks`),
  * it stands as a box with the signal word of its level, else as the code
  * block it is.
+ *
+ * A link with the title `embed` that stands alone in its paragraph is an
+ * embed (`@okfmono/okf/embeds`): where the context sets it in (`embed`), the
+ * text of the concept it leads to stands in its place, else the link.
  *
  * Footnotes keep what `remark-gfm` gives them: the `id` of the reference and
  * of the definition, `data-footnote-ref`, `data-footnote-backref` and the
@@ -60,7 +65,23 @@ export type RenderContext = {
   elementIds?: boolean;
   /** Whether a fenced block of the language `warning` is shown as a safety message. */
   warningBlocks?: boolean;
+  /**
+   * Sets an embed in: what stands in the place of the paragraph of its link,
+   * or null where the link stays. Without it every embed is its link.
+   */
+  embed?: (target: EmbedPlace) => ReactNode | null;
+  /** How many levels the headings move down besides the one of the title; for a text set in. */
+  headingShift?: number;
   labels: RenderLabels;
+};
+
+/** An embed as the renderer found it: the concept it leads to and where its link stands. */
+export type EmbedPlace = {
+  file: string;
+  /** The ID of the heading whose section is meant, or null for the whole page. */
+  fragment: string | null;
+  /** The paragraph of the link as an offset into the text that is rendered, or null. */
+  offset: number | null;
 };
 
 /** The words of the renderer in the language of the UI. */
@@ -132,10 +153,7 @@ function idGiver() {
   };
 }
 
-/** The ID of a heading: the slug of its text. */
-export function headingId(text: string): string {
-  return slugify(text, 0) || "section";
-}
+export { headingId };
 
 /** The ID of a paragraph, list item, table or image. */
 export function placeId(text: string): string {
@@ -215,8 +233,31 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
       </span>
     );
 
+  /** A heading one level below the one written, and below the place of a text set in. */
+  const h = (depth: number, node: HastElement | undefined, children: ReactNode) => {
+    const level = Math.min(6, Math.max(2, depth + 1 + (c.headingShift ?? 0)));
+    const Tag = `h${level}` as "h2" | "h3" | "h4" | "h5" | "h6";
+    return <Tag id={heading(node)}>{children}</Tag>;
+  };
+  /** The concept a paragraph embeds: it holds one link with the title of an embed and no more. */
+  const embedOf = (node: HastElement | undefined): EmbedPlace | null => {
+    const inner = (node?.children ?? []).filter(
+      (n) => !(n.type === "text" && n.value.trim() === ""),
+    );
+    const link = inner.length === 1 ? inner[0] : null;
+    if (link?.type !== "element" || link.tagName !== "a") return null;
+    if (!isEmbedTitle(link.properties?.title)) return null;
+    const r = resolve(c.file, rawOf(link, link.properties?.href), c.files);
+    if (r.kind !== "page") return null;
+    return {
+      file: r.file,
+      fragment: r.fragment ?? null,
+      offset: node?.position?.start.offset ?? null,
+    };
+  };
+
   const parts: Components = {
-    h1: ({ node, children }) => <h2 id={heading(node)}>{children}</h2>,
+    h1: ({ node, children }) => h(1, node, children),
     // The heading of the footnotes stays as remark-gfm makes it: visually
     // hidden, with the id the references describe themselves with.
     h2: ({ node, children, className, id: given }) =>
@@ -225,13 +266,17 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
           {children}
         </h2>
       ) : (
-        <h3 id={heading(node)}>{children}</h3>
+        h(2, node, children)
       ),
-    h3: ({ node, children }) => <h4 id={heading(node)}>{children}</h4>,
-    h4: ({ node, children }) => <h5 id={heading(node)}>{children}</h5>,
-    h5: ({ node, children }) => <h6 id={heading(node)}>{children}</h6>,
-    h6: ({ node, children }) => <h6 id={heading(node)}>{children}</h6>,
-    p: ({ node, children }) => <p id={place(node)}>{children}</p>,
+    h3: ({ node, children }) => h(3, node, children),
+    h4: ({ node, children }) => h(4, node, children),
+    h5: ({ node, children }) => h(5, node, children),
+    h6: ({ node, children }) => h(6, node, children),
+    p: ({ node, children }) => {
+      const target = c.embed ? embedOf(node) : null;
+      const set = target ? c.embed!(target) : null;
+      return set ?? <p id={place(node)}>{children}</p>;
+    },
     li: ({ node, children, className, id: given }) => {
       // A footnote definition keeps its id; a citation links to its source.
       if (typeof given === "string" && given.startsWith("user-content-fn-")) {
@@ -347,7 +392,7 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
             {w.body && (
               <OkfMarkdown
                 text={w.body}
-                context={{ ...c, elementIds: false, sanctionedLine: null }}
+                context={{ ...c, elementIds: false, sanctionedLine: null, embed: undefined }}
               />
             )}
           </HazardBox>

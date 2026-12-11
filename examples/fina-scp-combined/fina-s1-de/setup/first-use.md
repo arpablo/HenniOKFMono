@@ -6,7 +6,7 @@ tags: [Aufstellen, erste Inbetriebnahme, Spülen]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:df661102-5e38-4605-bbf2-4eefe6b8ab81
-  revision: 2
+  revision: 3
   lang: de
   relations:
     has-hazard:
@@ -48,3 +48,5 @@ aus der Fertigung zu entfernen. Rechnen Sie mit etwa 15 Minuten.
 10. Leeren Sie die Gefäße und die Abtropfschale.
 
 **Ergebnis:** Die Maschine ist gespült und bereit für den ersten Espresso.
+
+[Verbrühungsgefahr beim Spülen](../safety/hazards/risk-of-scalding-during-rinsing.md "embed")

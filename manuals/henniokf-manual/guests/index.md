@@ -9,4 +9,5 @@ do it as well.
 * [Trust and lifecycle](trust-and-lifecycle.md) - What the badges and banners on a page mean and where they come from.
 * [Maps](maps.md) - A map as another order of the pages of a bundle, and reading along it.
 * [Hazards](hazards.md) - Safety messages as boxes, on their own page, on the pages they belong to and as a list of the bundle.
+* [Embedded texts](embeds.md) - A text that a page takes in from another page, in a frame or as the box of a hazard, and the switch between Resolved and Source.
 * [Concepts with an id](concepts.md) - The panel Concept, copies, translations and relations in a bundle that follows the OKF Structured Concept Profile.

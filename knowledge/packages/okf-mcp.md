@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-mcp"
 description: An MCP server that reads the index of OKF bundles and, where the application hands over its comments, reads and writes comments, for agents with the API key of an account with the role agent, in the protocol 2026-07-28 with the skills extension and, for older clients, in Streamable HTTP of the 2025 era without a session.
 tags: [package, mcp, agents, skills, search]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T11:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T14:00:00Z" }
 ---
 
 # What it is for
@@ -31,7 +31,7 @@ accounts is in [Accounts, comments and MCP](../concepts/accounts-and-mcp.md).
 | --- | --- |
 | `list_bundles` | the bundles with title, OKF version, page count, conformance and the profile a bundle declares |
 | `search` | the full-text search, by bundle and type, at most `MCP_LIMIT` (50) hits |
-| `read_page` | a page by bundle and route: front matter, trust tier, lifecycle, staleness and body. For a concept with an id also `concept`, with id, revision, language, relations, copies, translations and a page of a higher revision, as far as the agent may see their bundles. `hazards` lists the hazards that belong to the page, the gravest first, each with level, title, description, bundle, route and `uri` |
+| `read_page` | a page by bundle and route: front matter, trust tier, lifecycle, staleness and body. For a concept with an id also `concept`, with id, revision, language, relations, copies, translations and a page of a higher revision, as far as the agent may see their bundles. `hazards` lists the hazards that belong to the page, the gravest first, each with level, title, description, bundle, route and `uri`. While the extension `embeds` is on, `embeds` lists the pages whose text the page takes in, each with route, title, section, line and `uri`, and with `resolved: true` the answer holds `resolved`, the body with those texts set in (`resolvedBody()` of `@okfmono/okf/embeds`) |
 | `page_links` | the links out of a page and into it |
 | `bundle_outline` | the outline of a bundle |
 | `list_tags` | the tags of a bundle with their counts |
@@ -123,7 +123,8 @@ refusal of the store as an error, in both protocols.
 
 The server registers `find_concept` only while the extension `scp` was on
 when the index was built, `bundle_maps` only while `maps` was and
-`bundle_hazards` only while `hazards` was
+`bundle_hazards` only while `hazards` was, and `read_page` gives `embeds`
+and `resolved` only while `embeds` was
 (`extensionOn()` of `@okfmono/okf-index/read`). `agentInstructions()` takes
 `extensions` and leaves the rows of these tools out of its table
-accordingly. The skill `okf-reading` keeps its sections on all three.
+accordingly. The skill `okf-reading` keeps its sections on all of them.

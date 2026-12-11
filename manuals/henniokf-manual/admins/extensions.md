@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Extensions
-description: Switching on and off what the viewer does beyond plain OKF, such as maps, skills as plugins, hazards and the OKF Structured Concept Profile.
+description: Switching on and off what the viewer does beyond plain OKF, such as maps, skills as plugins, hazards, embeds and the OKF Structured Concept Profile.
 tags: [manual, admins, extensions]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T13:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T14:00:00Z" }
 ---
 
 # What an extension is
@@ -16,20 +16,24 @@ beyond that for pages of a certain type or with a certain key.
 | Maps | pages of the type `OKF-Map` | offers the map as a table of contents under "Contents by" |
 | Skills and plugins | pages of the types `OKF-Skill` and `OKF-Plugin` | offers them as plugins for Claude Code and Codex |
 | Hazards | pages of the type `OKF-Hazard` and blocks `warning` in a text | shows a safety message as a box, on its page and on every page it belongs to |
+| Embeds | links with the title `embed` that stand alone in their paragraph | sets the text of the linked page in the place of the link |
 | Structured Concept Profile | the key `x-okf-scp` | shows the panel "Concept" with copies, translations and newer revisions |
 
 [Maps](../guests/maps.md), [Hazards](../guests/hazards.md),
+[Embedded texts](../guests/embeds.md),
 [Concepts with an id](../guests/concepts.md) and
 [Skills as plugins](../llms/plugins.md) describe what readers and agents
 see of them.
 
 # Switching an extension
 
-The gear, then **Extensions**, lists the four with their state. The
+The gear, then **Extensions**, lists the five with their state. The
 button of an extension switches it off or on. Every extension is on until
 you switch it off.
 
 ![The extensions with their switches](../images/extensions.png)
+
+The picture shows the page before the extension Embeds was added.
 
 The viewer reads the bundles again with the next page anyone opens. With
 many bundles that page takes a moment.
@@ -48,6 +52,9 @@ extension are not reported.
 * **Hazards off.** A hazard is an ordinary page, no page shows the box of
   a hazard, and a block `warning` is a code block. The tool
   `bundle_hazards` of MCP is gone.
+* **Embeds off.** An embed is the link it is written as, no page has the
+  switch "Embeds", and `read_page` of MCP gives neither `embeds` nor
+  `resolved`.
 * **Structured Concept Profile off.** No page shows the panel "Concept",
   an address `/concept/<id>` answers "not found", and the tool
   `find_concept` of MCP is gone. Comments and ratings stay on their pages.

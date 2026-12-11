@@ -1,5 +1,7 @@
 # Update Log
 
 ## 2026-12-11
+* **Update**: [Hazards](hazards.md) names the three forms of a box, the subtle one and those after ISO 3864 and ANSI Z535.6.
+* **Create**: [Embeds](embeds.md), a link with the title `embed` that stands alone in its paragraph and takes in the text of the concept it leads to, with the two states of the reading view, the limits, what stays with the target and the findings. The start page and the [Overview](overview.md) name it.
 * **Create**: [Hazards](hazards.md), the type `OKF-Hazard` for a safety message as a page of its own, with the block `x-okf-hazard`, the four levels, the two ways to join a hazard with a concept and the block `warning` in a text. [Overview](overview.md) follows.
 * **Create**: the bundle with the [Overview](overview.md), [Maps](maps.md) and [Skills and plugins](skills-and-plugins.md). The two pages come from the bundle of the OKF Structured Concept Profile and keep their concept ids. A map, a skill and a plugin are now marked by their type, `OKF-Map`, `OKF-Skill` and `OKF-Plugin`, and no longer by the key `role` of the profile.

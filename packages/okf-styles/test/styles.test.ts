@@ -145,6 +145,15 @@ describe("from values to CSS", () => {
     });
   });
 
+  it("sets the form of the safety messages, except the subtle one", () => {
+    expect(styleAttributes("okf", { hazardForm: "iso" })).toEqual({
+      "data-hazard-form": "iso",
+    });
+    expect(styleAttributes("okf", { hazardForm: "ansi" })["data-hazard-form"]).toBe("ansi");
+    expect(styleAttributes("okf", { hazardForm: "subtle" })).toEqual({});
+    expect(StyleValues.safeParse({ hazardForm: "loud" }).success).toBe(false);
+  });
+
   it("keeps the texts of the shell out of the script", () => {
     const custom: CustomStyle = {
       id: "mine",

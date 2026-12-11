@@ -3,6 +3,7 @@ import { fromMarkdown } from "mdast-util-from-markdown";
 import { gfmFromMarkdown } from "mdast-util-gfm";
 import { toString } from "mdast-util-to-string";
 import { gfm } from "micromark-extension-gfm";
+import { slugify } from "./slug";
 
 /**
  * The body of a page as a Markdown tree, read as the page shows it:
@@ -266,4 +267,59 @@ export function visibleText(body: string, title: string): string {
   };
   walk(tree, "");
   return blocks.join("\n\n");
+}
+
+/** The ID of a heading on a page: the slug of its text. */
+export function headingId(text: string): string {
+  return slugify(text, 0) || "section";
+}
+
+/** A section of a body: a heading of the top level with what stands under it. */
+export type Section = {
+  /** The ID of its heading as the page shows it; a repeated one counts up (`-2`). */
+  id: string;
+  /** The level of the heading as written, 1 to 6. */
+  depth: number;
+  /** The line of the body on which the heading stands, 1-based. */
+  line: number;
+  /** Offsets into the body: from the heading to the next one of its level or above. */
+  start: number;
+  end: number;
+};
+
+/**
+ * The sections of a body, in the order of the text. The IDs are those the
+ * page gives its headings: the heading that became the title has none and is
+ * left out.
+ */
+export function sections(body: string, title: string): Section[] {
+  const tree = parseBody(body);
+  const skip = titleHeading(tree, title);
+  const given = new Map<string, number>();
+  const idOf = (h: Heading) => {
+    const base = headingId(toString(h, { includeHtml: false }));
+    const n = given.get(base) ?? 0;
+    given.set(base, n + 1);
+    return n === 0 ? base : `${base}-${n + 1}`;
+  };
+  const ids = new Map<Heading, string>();
+  const visit = (n: Nodes) => {
+    if (n.type === "heading" && n.position?.start.offset !== skip?.start) ids.set(n, idOf(n));
+    if ("children" in n) for (const c of n.children) visit(c);
+  };
+  visit(tree);
+  const top = tree.children;
+  const found: Section[] = [];
+  top.forEach((n, i) => {
+    if (n.type !== "heading" || !ids.has(n) || !n.position) return;
+    const next = top.slice(i + 1).find((m) => m.type === "heading" && m.depth <= n.depth);
+    found.push({
+      id: ids.get(n)!,
+      depth: n.depth,
+      line: n.position.start.line,
+      start: n.position.start.offset ?? 0,
+      end: next?.position?.start.offset ?? body.length,
+    });
+  });
+  return found;
 }

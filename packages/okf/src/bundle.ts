@@ -16,6 +16,7 @@ import {
 } from "./metadata";
 import { type OutlineNode, buildOutline } from "./outline";
 import { type ExtensionId, type ExtensionSet, ALL_EXTENSIONS } from "./extensions";
+import { type BundleEmbed, readEmbeds } from "./embeds";
 import { type BundleHazard, readHazards } from "./hazards";
 import { type BundleMap, readMaps } from "./maps";
 import {
@@ -212,6 +213,8 @@ export type ReadBundle = {
   maps: BundleMap[];
   /** The hazards of the bundle: its concepts of the type `OKF-Hazard` (`hazards.ts`). */
   hazards: BundleHazard[];
+  /** The embeds of the bundle: the links that take in another concept (`embeds.ts`). */
+  embeds: BundleEmbed[];
   findings: LocalFinding[];
 };
 
@@ -277,6 +280,8 @@ export type BundleReader = {
   read(
     pages: readonly ReaderPage[],
     files: BundleFiles,
+    /** The extensions that are on. */
+    extensions: ExtensionSet,
   ): { data: unknown; findings: LocalFinding[] };
 };
 
@@ -704,7 +709,7 @@ export function readBundle(
       };
     });
     for (const reader of readers) {
-      const part = reader.read(readerPages, files);
+      const part = reader.read(readerPages, files, extensions);
       parts[reader.extension] = part.data;
       findings.push(...part.findings);
     }
@@ -732,6 +737,24 @@ export function readBundle(
         files,
       );
   findings.push(...hazards.findings);
+  const embeds = !extensions.has("embeds")
+    ? { embeds: [], findings: [] }
+    : readEmbeds(
+        pages.map((p) => {
+          const source = parsedByFile.get(p.file);
+          return {
+            file: p.file,
+            kind: p.kind,
+            title: p.title,
+            body: source?.fm.body ?? "",
+            bodyLine: source?.fm.bodyLine ?? 1,
+          };
+        }),
+        files,
+      );
+  findings.push(...embeds.findings);
+  // An embed is a link too; the edge of its own kind says who takes a text in.
+  for (const e of embeds.embeds) addEdge(e.from, e.file, "embed");
 
   return {
     directory,
@@ -755,6 +778,7 @@ export function readBundle(
     parts,
     maps: maps.maps,
     hazards: hazards.hazards,
+    embeds: embeds.embeds,
     findings,
   };
 }

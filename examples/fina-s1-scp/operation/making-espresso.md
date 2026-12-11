@@ -6,7 +6,7 @@ tags: [espresso, dosing, tamping]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:a075004f-b6b0-49b3-9f59-810ab10bbb5d
-  revision: 2
+  revision: 3
   relations:
     has-hazard:
       - urn:uuid:fb926c06-fd39-4513-95f7-252bb943d1a0
@@ -54,6 +54,8 @@ single espresso, take the single basket and 9 g. The machine must be
 
 **Result:** The cup holds a double espresso with a hazelnut-brown crema.
 The display shows the shot time.
+
+[Risk of scalding at the portafilter](../safety/hazards/risk-of-scalding-at-the-portafilter.md "embed")
 
 # After brewing
 

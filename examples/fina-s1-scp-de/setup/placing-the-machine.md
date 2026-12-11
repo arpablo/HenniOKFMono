@@ -6,7 +6,7 @@ tags: [Aufstellen, Standort, Anschließen]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:c199a38a-14a0-45fe-8516-eb8ae07807c7
-  revision: 2
+  revision: 3
   relations:
     has-hazard:
       - urn:uuid:a414bc08-a72b-4410-93e4-cd53f5310011
@@ -23,6 +23,8 @@ Achten Sie bei der Wahl des Platzes auf Folgendes:
 - Halten Sie seitlich und hinten mindestens 5 cm Abstand zu Wänden und Möbeln.
 - Stellen Sie die Maschine nicht unter Hängeschränke, deren Unterseite keinen Dampf verträgt.
 - Die Steckdose muss gut erreichbar sein, damit Sie im Notfall den Stecker ziehen können.
+
+[Frostschäden](../safety/hazards/frost-damage.md "embed")
 
 # Maschine anschließen
 

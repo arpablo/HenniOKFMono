@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-scp"
 description: The OKF Structured Concept Profile as an extension of the reading core; its one module, the reader it hands to readBundle(), and what stays in the index.
 tags: [package, scp, profile, extensions, relations]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T12:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T14:00:00Z" }
 ---
 
 # What it is for
@@ -19,7 +19,7 @@ it (decision 73, step 4).
 
 | Module | What | Exports |
 | --- | --- | --- |
-| `scp` | the profile, draft 0.2, for a bundle whose root declares it in `x-okf-scp` with version 0.1 or 0.2: concept ids as URNs (RFC 8141), revisions, languages (BCP 47), relations with their inverses and `superseded_by`. Duplicate ids, relation targets and cycles become findings `scp-...`, the key `role` of draft 0.1 becomes `scp-role-retired`, and a target of `has-hazard` that is no hazard becomes `scp-hazard-target`. Each concept carries the fingerprint of its text without `generated` and `x-okf-scp` (`conceptText()`), for the comparison of copies in the index | `scpReader`, `profileOf()`, `readProfile()`, `conceptText()`, `isUrn()`, `urnKey()`, `canonicalLang()`, `ScpProfile`, `ScpConcept`, `ScpRelation`, `ScpRef`, `RelationType`, `RELATION_TYPES`, `SCP_KEY`, `SCP_VERSIONS` |
+| `scp` | the profile, draft 0.2, for a bundle whose root declares it in `x-okf-scp` with version 0.1 or 0.2: concept ids as URNs (RFC 8141), revisions, languages (BCP 47), relations with their inverses and `superseded_by`. Duplicate ids, relation targets and cycles become findings `scp-...`, the key `role` of draft 0.1 becomes `scp-role-retired`, and a target of `has-hazard` that is no hazard becomes `scp-hazard-target`. While the extension `embeds` is on too, an embed that leads to a copy in another language than its page, although the bundle holds the copy in that language, becomes `scp-embed-language` (`embedLanguages()`). Each concept carries the fingerprint of its text without `generated` and `x-okf-scp` (`conceptText()`), for the comparison of copies in the index | `scpReader`, `profileOf()`, `readProfile()`, `embedLanguages()`, `conceptText()`, `isUrn()`, `urnKey()`, `canonicalLang()`, `ScpProfile`, `ScpConcept`, `ScpRelation`, `ScpRef`, `RelationType`, `RELATION_TYPES`, `SCP_KEY`, `SCP_VERSIONS` |
 
 # How it joins the reader
 

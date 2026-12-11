@@ -6,7 +6,7 @@ tags: [setup, first use, rinsing]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:df661102-5e38-4605-bbf2-4eefe6b8ab81
-  revision: 2
+  revision: 3
   relations:
     has-hazard:
       - urn:uuid:4e0c2bb5-f1fe-4626-9acd-6d67b6551384
@@ -47,3 +47,5 @@ production. Allow about 15 minutes.
 10. Empty the containers and the drip tray.
 
 **Result:** The machine is rinsed and ready for the first espresso.
+
+[Risk of scalding during rinsing](../safety/hazards/risk-of-scalding-during-rinsing.md "embed")

@@ -14,6 +14,7 @@
     "./comment-place": "./src/comment-place.ts",
     "./concept-panel": "./src/concept-panel.tsx",
     "./contract-card": "./src/contract-card.tsx",
+    "./embed-frame": "./src/embed-frame.tsx",
     "./fill": "./src/fill.tsx",
     "./findings": "./src/findings.tsx",
     "./folder-manager": "./src/folder-manager.tsx",

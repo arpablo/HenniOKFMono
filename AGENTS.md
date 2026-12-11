@@ -7,7 +7,7 @@ rest of the knowledge is. What is not needed for every task lies under
 
 ## Status
 
-Status 2026-12-11: **one application with accounts, the comment mode, MCP, style variants, plugins from the skills of bundles and hazards.** The packages
+Status 2026-12-11: **one application with accounts, the comment mode, MCP, style variants, plugins from the skills of bundles, hazards and embeds.** The packages
 `@okfmono/okf`, `@okfmono/okf-scp`, `@okfmono/okf-sources`, `@okfmono/okf-index` and
 `@okfmono/okf-react` (with the shared components and a style sheet for
 Tailwind CSS 4), `@okfmono/okf-styles` (the style variants and fonts), `@okfmono/okf-plugins` (plugins for Claude Code and Codex from the skills of a bundle), and `@okfmono/okf-accounts`, `@okfmono/okf-comments`,
@@ -19,7 +19,7 @@ seeded from a library file (`OKF_LIBRARY`, with folders flat or as an
 outline) or from one path (`OKF_BUNDLE`: a bundle, which it opens at once,
 a directory of bundles or a zip file; `npm run viewer -- <path>`) and
 changed by the admin, sorted into folders. It has a tag
-cloud, the graph view, sign-in, comments, `/users`, `/mcp`, `/plugins`, the style
+cloud, the graph view, sign-in, comments, `/users`, `/mcp`, `/plugins`, embeds of one page in another, the style
 variants an admin chooses at `/settings/styles` and the extensions the admin
 switches at `/settings/extensions`; `examples/`
 holds twelve example bundles and five that break the rules on purpose.
@@ -44,7 +44,7 @@ compiles them along with its own code.
 
 | Path | Content |
 | --- | --- |
-| `packages/okf/` | the reading core: front matter, timestamps, actors, the resolver, the metadata model, trust, the outline, the bundle reader, the extension types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`, the register of the extensions, the readers of extensions, maps, hazards, findings; the fixtures in `test/fixtures/bundles/` |
+| `packages/okf/` | the reading core: front matter, timestamps, actors, the resolver, the metadata model, trust, the outline, the bundle reader, the extension types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`, the register of the extensions, the readers of extensions, maps, hazards, embeds, findings; the fixtures in `test/fixtures/bundles/` |
 | `packages/okf-scp/` | the OKF Structured Concept Profile as an extension of the reading core: the reader of concept ids, revisions, languages and relations of a bundle |
 | `packages/okf-sources/` | the sources of bundles: directory, zip file, Git repository, each with one bundle or several; the list of sources, fetching, unpacking |
 | `packages/okf-index/` | the SQLite index: configuration, schema, build, read, search, the views of a reading page |

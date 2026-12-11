@@ -23,6 +23,7 @@ State: 2026-12-06.
 | `extension-types.ts` | the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard` | `EXTENSION_TYPES`, `ExtensionType`, `extensionType` |
 | `extensions.ts` | the register of the extensions and the set that is on | `EXTENSION_IDS`, `ExtensionId`, `Extension`, `EXTENSIONS`, `ExtensionSet`, `ALL_EXTENSIONS`, `isExtensionId`, `extensionSet`, `extensionList`, `extensionOfType`, `activeType` |
 | `maps.ts` | the maps of a bundle, concepts of the type `OKF-Map` | `MapEntry`, `BundleMap`, `MapPageInput`, `readMaps` |
+| `embeds.ts` | the embeds of a bundle, links with the title `embed` alone in their paragraph, the text an embed sets in and the body with its embeds set in | `EMBED_TITLE`, `EMBED_DEPTH`, `isEmbedTitle`, `bodyEmbeds`, `readEmbeds`, `embedText`, `mayEmbed`, `resolvedBody`, `headingDepthAt`, `topHeadingDepth`, `Embed`, `BundleEmbed` |
 | `hazards.ts` | the hazards of a bundle, concepts of the type `OKF-Hazard`, and the block `warning` of a body | `HAZARD_KEY`, `HAZARD_LEVELS`, `HazardLevel`, `isHazardLevel`, `hazardLevel`, `hazardRank`, `BundleHazard`, `HazardPageInput`, `readHazards`, `WARNING_BLOCK`, `WarningBlock`, `readWarningBlock` |
 | `cycles.ts` | the cycles of a directed graph | `cycles` |
 | `resolve.ts` | the one resolver | `BundleFiles`, `INDEX_FILE`, `LOG_FILE`, `LINK_SCHEMES`, `Resolved`, `dirOf`, `isHiddenPath`, `resolve`, `PathField`, `toPathField`, `LinkDecision`, `decideLink` |
@@ -163,7 +164,8 @@ State: 2026-12-06.
 | `page-panel.tsx` | the panel of a page with "Details" and "Graph", over the page or pinned (client) | `PagePanel`, `PagePanelButton`, `PagePanelLabels`, `PAGE_PANEL_WIDE`, `PAGE_PANEL_THREAD_ID`, `useWide`, `usePagePanelDocked` |
 | `page-panel-state.ts` | the state of the panel of a page and `revealElement` (client) | `usePagePanel`, `openPagePanel`, `closePagePanel`, `showPagePanelView`, `pinPagePanel`, `revealElement`, `setPagePanelPlace`, `openThread`, `closeThread`, `threadAt`, `pagePanelPlace` |
 | `tags.tsx` | the tag cloud, the cloud of the types and the pages of a tag or a type, the tags of a page as chips | `TagCloud`, `TypeCloud`, `TaggedPages`, `PageTags` |
-| `hazard-box.tsx` | the box of a safety message in the colour of its level | `HazardLabels`, `HazardBox` |
+| `embed-frame.tsx` | the frame of a text set in from another concept, and the choice between the embeds set in and the links | `EmbedFrame`, `EmbedLabels`, `EmbedViewSwitch`, `EmbedView`, `isEmbedView` |
+| `hazard-box.tsx` | the box of a safety message, drawn by the style sheet in the forms subtle, `iso` and `ansi` | `HazardLabels`, `HazardBox` |
 | `markdown.tsx` | the renderer of a body, with the alerts of GitHub | `RenderContext`, `RenderLabels`, `ALERT_KINDS`, `AlertKind`, `headingId`, `placeId`, `OkfMarkdown` |
 | `markers.tsx` | compact markers and their words | `CompactMarkers`, `outlineSuffix` |
 | `media-view.ts` | the shape of a file to embed or link | `MediaView` |
@@ -217,6 +219,8 @@ State: 2026-12-06.
 | `src/i18n/en.ts`, `de.ts`, `server.ts` | the texts and the language: `en`, `Texts`, `de`, `LOCALE_COOKIE`, `localeOf`, `getLocale`, `getTexts`, `texts` |
 | `src/components/tiles.tsx` | `folderExtent`, `FolderGrid`, `BundleGrid` (the tiles of a folder page), `contentsText`, `FolderCards`, `BundleCards` (the cards of the start page) |
 | `src/components/reading-page.tsx` | `ReadingPage` in `ReadingLayout`, with the bar of the bundle (icon buttons to graph, tags, types, findings, and the counts of its findings) and its folders above the contents, the tags of a concept under its title, and a place for the comments |
+| `src/components/embeds.tsx` | `embedder`, which sets the embeds of a page in for the renderer, and `embeddedPages`, the concepts a page takes in |
+| `src/lib/embed-view.ts` | the view of the embeds a reader chose, from the cookie `okf-embeds` |
 | `src/components/hazards.tsx` | `PageHazards`, the hazards of a concept as boxes above its body |
 | `src/app/bundles/[slug]/hazards/page.tsx` | the hazards of a bundle with the concepts each applies to |
 | `src/components/comments.tsx` | the stars and the comment mode below a page: `Comments` |
@@ -284,6 +288,8 @@ State: 2026-12-06.
 | `packages/okf-scp/test/scp.test.ts` | the Structured Concept Profile |
 | `packages/okf-scp/test/hazard-relation.test.ts` | the relation `has-hazard` |
 | `packages/okf/test/okf-maps.test.ts` | the extension types and maps |
+| `packages/okf/test/okf-embeds.test.ts` | embeds, their findings, the text of an embed, the resolved body |
+| `packages/okf-scp/test/embed-language.test.ts` | an embed in another language than its page |
 | `packages/okf/test/okf-hazards.test.ts` | hazards, their findings, the block `warning` |
 | `packages/okf-index/test/hazards.test.ts` | hazards in the index, by relation and by link |
 | `packages/okf/test/okf-examples.test.ts` | the fixtures and, with `OKF_TEST_BUNDLES`, the upstream bundles |

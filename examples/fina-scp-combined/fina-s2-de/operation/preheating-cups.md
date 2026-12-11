@@ -6,7 +6,7 @@ tags: [Tassen, Tassenablage]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:32cbe90b-2b00-4c21-9d13-bb376483e56b
-  revision: 2
+  revision: 3
   lang: de
   relations:
     has-hazard:
@@ -33,3 +33,5 @@ Nach 20 Minuten sind sie gut vorgewärmt.
 3. Gießen Sie das Wasser nach 30 Sekunden aus.
 
 **Ergebnis:** Die Tasse ist vorgewärmt.
+
+[Kratzer und Bruch](../safety/hazards/scratches-and-breakage.md "embed")

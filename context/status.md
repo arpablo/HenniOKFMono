@@ -670,7 +670,43 @@ bundles of an agent today, so this shows nowhere.
 - **Screenshots:** every picture of the two handbooks is taken anew. The
   pictures of the article `introducing-henniokf` are left as they were.
 
+## 2026-12-11: embeds
+
+- **Decision 75:** a page takes in the text of another concept with a
+  link of the title `embed` alone in its paragraph (determination GD).
+- **`@okfmono/okf`:** `embeds`, the extension `embeds`, the edge kind
+  `embed`, the findings `embed-...`, and `headingId()` and `sections()`
+  in `markdown`.
+- **`@okfmono/okf-scp`:** the finding `scp-embed-language`.
+- **`@okfmono/okf-react`:** `embed-frame`, `RenderContext.embed` and
+  `headingShift`, the group "Embed it" of "Linked from".
+- **`@okfmono/okf-mcp`:** `embeds` and `resolved` in `read_page`.
+- **OKF Viewer:** embeds set in on the reading page, the switch
+  "Embeds" with "Resolved" and "Source", the cookie `okf-embeds`.
+- **`examples/`:** the copies with the profile embed their hazards where
+  the blocks stood, `faulty-scp/embeds/` shows the findings.
+- **`manuals/`:** "Embeds" in `okf-viewer-extensions`, "Embedded texts"
+  in the manual.
+- **Tests:** `packages/okf/test/okf-embeds.test.ts`,
+  `packages/okf-scp/test/embed-language.test.ts`, the embeds in
+  `e2e/extensions.spec.ts`.
+
+## 2026-12-11: the forms of a safety message
+
+- **Decision 76:** a safety message is subtle or follows ISO 3864 or
+  ANSI Z535.6 (determination GE).
+- **`@okfmono/okf-styles`:** `HAZARD_FORMS`, the value `hazardForm`, the
+  attribute `data-hazard-form`.
+- **`@okfmono/okf-react`:** the three forms and the safety colours
+  `--okf-safety-*` in the style sheet, the choice in the editor of a
+  variant.
+
 ## Open
+
+- Embeds: no embed across bundles and none of an address in the web. A
+  page of the Fina S2 in `fina-scp-combined` shows its embed of a shared
+  hazard as a broken link. The articles of `introducing-henniokf` and
+  the picture `extensions.png` of the manual show four extensions.
 
 - The tables and the questions of the profile lie in
   `@okfmono/okf-index`, its finding codes and its entry of the register
@@ -717,7 +753,7 @@ bundles of an agent today, so this shows nowhere.
   phone in the browser tests; a comment on a place of a page over MCP
   (only the whole page now).
 - Style variants: the editor is tested in the browser only on a desktop;
-  a dark variant and the colours of warnings are not there.
+  a dark variant is not there. Folding a safety message is not there.
 - Sources: fetching from GitHub and Gitea over the network and with a
   token is not tested; downloading a zip file from an address is not part
   of the package.
