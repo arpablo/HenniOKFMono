@@ -85,6 +85,26 @@ test.describe("as an admin", () => {
     await page.getByRole("link", { name: "Customize the layout" }).click();
     await expect(page.getByRole("tablist")).toBeVisible();
     await accessible(page);
+
+    // The safety messages: the preview shows three, in the form chosen.
+    await page.getByRole("tab", { name: "Safety messages" }).click();
+    const samples = page.locator(".okf-style-preview .okf-hazard");
+    await expect(samples).toHaveCount(3);
+    await page.getByRole("button", { name: "ISO 3864" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-hazard-form", "iso");
+    await page.getByRole("button", { name: "Yes, collapsed" }).click();
+    const panel = samples.first().locator(".okf-hazard__head");
+    await expect(panel).toHaveAttribute("aria-expanded", "false");
+    await expect(samples.first().getByText("Let the device cool down")).toBeHidden();
+    await panel.click();
+    await expect(panel).toHaveAttribute("aria-expanded", "true");
+    await expect(samples.first().getByText("Let the device cool down")).toBeVisible();
+    await accessible(page);
+    await page.getByRole("button", { name: "No", exact: true }).click();
+    await expect(panel).not.toHaveAttribute("role", "button");
+    await page.getByRole("button", { name: "Subtle" }).click();
+    await expect(page.locator("html")).not.toHaveAttribute("data-hazard-form", /.+/);
+
     await page.getByRole("tab", { name: "Header and footer" }).click();
     await page.getByLabel("Name in the header").fill("House handbook");
     await expect(page.locator('[data-shell="title"]')).toHaveText("House handbook");

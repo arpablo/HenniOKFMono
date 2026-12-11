@@ -223,7 +223,8 @@
   --okf-safety-dark: #000000;
 }
 /* The subtle form: the signal word in bold in the colour of its level, and
-   the level as the left edge too, never the colour alone. */
+   the level as the left edge too, never the colour alone. The paragraphs of
+   the message keep the small spacing of a block. */
 .okf-hazard {
   --okf-hazard: #475569;
   --okf-hazard-panel: #475569;
@@ -254,6 +255,9 @@
   --okf-hazard: #215e8f;
   --okf-hazard-panel: var(--okf-safety-blue);
 }
+.okf-hazard--environment {
+  --okf-hazard: #2f6b3a;
+}
 /* The signal word alone, in a list of hazards. */
 .okf-hazard-word {
   display: inline-block;
@@ -267,7 +271,7 @@
   font-weight: 700;
   letter-spacing: 0.06em;
 }
-.okf-hazard .okf-hazard__head {
+.okf-hazard__head {
   display: flex;
   align-items: center;
   gap: 0.75em;
@@ -282,24 +286,21 @@
   color: var(--okf-hazard);
 }
 .okf-hazard .okf-hazard__sign {
+  flex: none;
   width: auto;
   height: 2em;
   margin: 0;
 }
-.okf-hazard__body {
+.okf-hazard__signs {
   display: flex;
-  align-items: flex-start;
-  gap: 1em;
+  flex-wrap: wrap;
+  gap: 0.75em;
+  margin: 0.5em 0;
 }
 .okf-hazard .okf-hazard__symbol {
-  flex: none;
   width: auto;
   height: 3em;
   margin: 0;
-}
-.okf-hazard__text {
-  min-width: 0;
-  flex: 1;
 }
 .okf-hazard .okf-hazard__text :is(p, ul, ol) {
   margin-top: 0.4em;
@@ -324,8 +325,9 @@
 }
 
 /* The forms `iso` and `ansi`: the signal word stands in a panel on the
-   safety colour of its level. A hazard without a level stays subtle, and in
-   `iso` a notice too, which has no signal colour there. */
+   safety colour of its level. A message on harm to nature and a hazard
+   without a level stay subtle in every form, and in `iso` a notice too,
+   which has no signal colour there. */
 :root[data-hazard-form]
   .okf-hazard:is(.okf-hazard--danger, .okf-hazard--warning, .okf-hazard--caution),
 :root[data-hazard-form="ansi"] .okf-hazard--notice {
@@ -340,6 +342,7 @@
   margin: 0;
   background: var(--okf-hazard-panel);
   padding: 0.45em 0.9em;
+  color: var(--okf-hazard-panel-ink);
 }
 :root[data-hazard-form]
   .okf-hazard:is(.okf-hazard--danger, .okf-hazard--warning, .okf-hazard--caution)
@@ -358,23 +361,57 @@
    symbol of the hazard on the left and the message beside it. */
 :root[data-hazard-form="iso"]
   .okf-hazard:is(.okf-hazard--danger, .okf-hazard--warning, .okf-hazard--caution) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   border: 1px solid color-mix(in oklab, var(--color-okf-ink) 35%, transparent);
   background: var(--color-okf-canvas);
 }
 :root[data-hazard-form="iso"]
   .okf-hazard:is(.okf-hazard--danger, .okf-hazard--warning, .okf-hazard--caution)
-  > .okf-hazard__body {
+  > .okf-hazard__head {
+  grid-column: 1 / -1;
+}
+:root[data-hazard-form="iso"]
+  .okf-hazard:is(.okf-hazard--danger, .okf-hazard--warning, .okf-hazard--caution)
+  > .okf-hazard__signs {
+  flex-direction: column;
+  margin: 0;
+  padding: 0.9em 0 0.9em 1.1em;
+}
+:root[data-hazard-form="iso"]
+  .okf-hazard:is(.okf-hazard--danger, .okf-hazard--warning, .okf-hazard--caution)
+  > .okf-hazard__text {
+  grid-column: 2;
   padding: 0.9em 1.1em;
+}
+@media (max-width: 40rem) {
+  :root[data-hazard-form="iso"]
+    .okf-hazard:is(.okf-hazard--danger, .okf-hazard--warning, .okf-hazard--caution) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root[data-hazard-form="iso"]
+    .okf-hazard:is(.okf-hazard--danger, .okf-hazard--warning, .okf-hazard--caution)
+    > :is(.okf-hazard__signs, .okf-hazard__text) {
+    grid-column: 1;
+    flex-direction: row;
+  }
 }
 /* After ANSI Z535.6: no frame and no ground behind the message, the word of
    a notice in italics. */
-:root[data-hazard-form="ansi"] .okf-hazard:not(.okf-hazard--unknown) {
+:root[data-hazard-form="ansi"] .okf-hazard:not(.okf-hazard--environment, .okf-hazard--unknown) {
+  border: 0;
+  border-radius: 0;
   background: none;
+  padding: 0;
 }
-:root[data-hazard-form="ansi"] .okf-hazard:not(.okf-hazard--unknown) > .okf-hazard__body {
+:root[data-hazard-form="ansi"]
+  .okf-hazard:not(.okf-hazard--environment, .okf-hazard--unknown)
+  > :not(.okf-hazard__head) {
   margin-top: 0.6em;
 }
-:root[data-hazard-form="ansi"] .okf-hazard:not(.okf-hazard--unknown) .okf-hazard__signal {
+:root[data-hazard-form="ansi"]
+  .okf-hazard:not(.okf-hazard--environment, .okf-hazard--unknown)
+  .okf-hazard__signal {
   letter-spacing: 0.04em;
 }
 :root[data-hazard-form="ansi"] .okf-hazard--notice .okf-hazard__signal {
@@ -383,13 +420,16 @@
 /* `ansi` in a step of a numbered list: without panel and colour, the sign
    and the signal word in bold in one line, the message in the flow of the
    step. */
-:root[data-hazard-form="ansi"] ol > li .okf-hazard:not(.okf-hazard--unknown) {
+:root[data-hazard-form="ansi"]
+  ol
+  > li
+  .okf-hazard:not(.okf-hazard--environment, .okf-hazard--unknown) {
   margin: 0.8em 0;
 }
 :root[data-hazard-form="ansi"]
   ol
   > li
-  .okf-hazard:not(.okf-hazard--unknown)
+  .okf-hazard:not(.okf-hazard--environment, .okf-hazard--unknown)
   > .okf-hazard__head {
   background: none;
   padding: 0;
@@ -397,20 +437,65 @@
 :root[data-hazard-form="ansi"]
   ol
   > li
-  .okf-hazard:not(.okf-hazard--unknown)
+  .okf-hazard:not(.okf-hazard--environment, .okf-hazard--unknown)
   .okf-hazard__signal {
   font-style: normal;
   color: var(--color-okf-ink);
 }
-:root[data-hazard-form="ansi"] ol > li .okf-hazard:not(.okf-hazard--unknown) .okf-hazard__sign {
+:root[data-hazard-form="ansi"]
+  ol
+  > li
+  .okf-hazard:not(.okf-hazard--environment, .okf-hazard--unknown)
+  .okf-hazard__sign {
   height: 1.4em;
 }
 :root[data-hazard-form="ansi"]
   ol
   > li
-  .okf-hazard:not(.okf-hazard--unknown)
-  > .okf-hazard__body {
+  .okf-hazard:not(.okf-hazard--environment, .okf-hazard--unknown)
+  > :not(.okf-hazard__head) {
   margin-top: 0.2em;
+}
+
+/* Without the safety alert sign where nobody comes to harm, on request, as
+   ANSI provides for a notice. The file of the bundle stays untouched. */
+:root[data-notice-sign="hide"] .okf-hazard--notice .okf-hazard__sign {
+  display: none;
+}
+
+/* Safety messages a reader folds. `collapsible-hazards` makes the signal
+   word panel a switch and sets `data-collapsed`. Without JavaScript every
+   box stays open. Collapsed, the panel and the title stay. */
+.okf-hazard > .okf-hazard__head[role="button"] {
+  cursor: pointer;
+}
+.okf-hazard > .okf-hazard__head[role="button"]:focus-visible {
+  outline: 2px solid var(--color-okf-accent);
+  outline-offset: 2px;
+}
+.okf-hazard > .okf-hazard__head[role="button"]::after {
+  content: "";
+  flex: none;
+  width: 0.55em;
+  height: 0.55em;
+  margin-left: auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-25%) rotate(225deg);
+}
+.okf-hazard[data-collapsed] > .okf-hazard__head[role="button"]::after {
+  transform: translateY(-50%) rotate(45deg);
+}
+.okf-hazard[data-collapsed] > .okf-hazard__head {
+  margin-bottom: 0;
+}
+.okf-hazard[data-collapsed] > :not(.okf-hazard__head, .okf-hazard__text),
+.okf-hazard[data-collapsed] > .okf-hazard__text > :not(.okf-hazard__title:first-child),
+.okf-hazard[data-collapsed] > .okf-hazard__text:not(:has(> .okf-hazard__title:first-child)) {
+  display: none;
+}
+.okf-hazard[data-collapsed] > .okf-hazard__text > .okf-hazard__title:first-child {
+  margin-top: 0.4em;
 }
 
 /* A text set in from another concept (`embed-frame`): a quiet frame with
@@ -2848,6 +2933,12 @@
     margin-top: 1rem;
     font-size: 1.0625rem;
     line-height: var(--leading-okf-body);
+  }
+  .okf-style-preview__hazards {
+    margin-top: 0.5rem;
+  }
+  .okf-style-preview__hazards .okf-hazard {
+    margin: 1em 0;
   }
 
   /* The dialogs of the choice and the editor: centred, with a darkened ground. */
