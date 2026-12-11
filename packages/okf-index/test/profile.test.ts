@@ -4,13 +4,11 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { buildIndex } from "@okfmono/okf-index/build";
 import {
   bestPlace,
-  bundleMaps,
   conceptCopies,
-  mapByRoute,
-  mapTree,
   conceptPlaces,
   pageRelations,
 } from "@okfmono/okf-index/profile";
+import { bundleMaps, mapByRoute, mapTree } from "@okfmono/okf-index/maps";
 import { pageAddressOf, pageIdentity } from "@okfmono/okf-index/identity";
 import {
   type TreeNode,
@@ -29,9 +27,11 @@ import { cleanUp, makeBundle, setIndex, tempDir } from "../../../test-support/he
  */
 
 const ROOT = (lang: string) =>
-  `---\nokf_version: "0.3"\ntitle: T ${lang}\nx-okf-scp:\n  profile: "0.1"\n  lang: ${lang}\n---\n\n# T\n`;
+  `---\nokf_version: "0.3"\ntitle: T ${lang}\nx-okf-scp:\n  profile: "0.2"\n  lang: ${lang}\n---\n\n# T\n`;
 const concept = (title: string, block: string, body = "") =>
   `---\ntype: Thing\ntitle: ${title}\nx-okf-scp:\n${block}---\n\n${body}`;
+const map = (title: string, block: string, body = "") =>
+  concept(title, block, body).replace("type: Thing", "type: OKF-Map");
 
 describe("a library with two profiled bundles", () => {
   let restore: () => void;
@@ -44,9 +44,9 @@ describe("a library with two profiled bundles", () => {
           "  id: urn:example:a\n  relations:\n    contains: [b.md]\n    see-also: [urn:example:x]\n",
         ),
         "b.md": concept("B", "  id: urn:example:b\n  revision: 2\n"),
-        "map.md": concept(
+        "map.md": map(
           "Map",
-          "  id: urn:example:map\n  role: map\n",
+          "  id: urn:example:map\n",
           "- [A](a.md) the first\n  - [B](b.md)\n",
         ),
         "plain.md": "---\ntype: Thing\ntitle: Plain\n---\n\nNo block.\n",
@@ -86,14 +86,14 @@ describe("a library with two profiled bundles", () => {
   });
 
   it("stores the declaration of a bundle and the fields of each concept", () => {
-    expect(getBundle("alpha")).toMatchObject({ scpVersion: "0.1", scpLang: "en" });
+    expect(getBundle("alpha")).toMatchObject({ scpVersion: "0.2", scpLang: "en" });
     expect(pageByFile("alpha", "b.md")?.scp).toEqual({
       id: "urn:example:b",
       revision: 2,
       lang: "en",
-      role: null,
     });
-    expect(pageByFile("alpha", "map.md")?.scp?.role).toBe("map");
+    expect(pageByFile("alpha", "map.md")?.extension).toBe("map");
+    expect(pageByFile("alpha", "b.md")?.extension).toBeNull();
     expect(pageByFile("alpha", "plain.md")?.scp).toMatchObject({ id: null, revision: 1 });
     expect(pageByFile("beta", "a.md")?.scp).toMatchObject({ id: "URN:example:a", lang: "de" });
   });
@@ -130,7 +130,7 @@ describe("a library with two profiled bundles", () => {
     const map = pageByFile("alpha", "map.md")!;
     const rows = openIndex()!
       .prepare(
-        "SELECT id, parent, depth, title, description FROM scp_map_entry WHERE bundle = ? AND map_page = ? ORDER BY id",
+        "SELECT id, parent, depth, title, description FROM map_entry WHERE bundle = ? AND map_page = ? ORDER BY id",
       )
       .all("alpha", map.pageId);
     expect(rows).toEqual([
@@ -313,16 +313,12 @@ describe("maps as navigation", () => {
         "a.md": concept("A", "  id: urn:example:a\n"),
         "b.md": concept("B", "  id: urn:example:b\n"),
         "c.md": concept("C", "  id: urn:example:c\n"),
-        "main.md": concept(
+        "main.md": map(
           "Main",
-          "  id: urn:example:main\n  role: map\n",
+          "  id: urn:example:main\n",
           "- [The part](part.md)\n  - [Own](a.md)\n",
         ),
-        "part.md": concept(
-          "Part",
-          "  id: urn:example:part\n  role: map\n",
-          "- [B](b.md)\n- [C](c.md)\n",
-        ),
+        "part.md": map("Part", "  id: urn:example:part\n", "- [B](b.md)\n- [C](c.md)\n"),
       },
       "ids",
     );
@@ -358,16 +354,12 @@ describe("maps as navigation", () => {
         "index.md": ROOT("en") + "\n- [Main](main.md)\n- [Part](part.md)\n",
         "a.md": concept("A", "  id: urn:example:a\n"),
         "b.md": concept("B", "  id: urn:example:b\n"),
-        "main.md": concept(
+        "main.md": map(
           "Main",
-          "  id: urn:example:main\n  role: map\n",
+          "  id: urn:example:main\n",
           "- [Start](a.md)\n- [The part](part.md)\n",
         ),
-        "part.md": concept(
-          "Part",
-          "  id: urn:example:part\n  role: map\n",
-          "- [B](b.md)\n- [Back](main.md)\n",
-        ),
+        "part.md": map("Part", "  id: urn:example:part\n", "- [B](b.md)\n- [Back](main.md)\n"),
       },
       "maps",
     );

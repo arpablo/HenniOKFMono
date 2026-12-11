@@ -1,5 +1,5 @@
 ---
-type: Table of contents
+type: OKF-Map
 title: Operating manual of the Fina S1
 description: The operating manual of the Fina S1 in English, chapter by chapter, as the bundle fina-s1-scp holds it.
 tags: [map, operating manual, Fina S1]
@@ -7,7 +7,6 @@ generated: { by: claude-code/2.1.341, at: "2026-12-10T13:00:00Z" }
 x-okf-scp:
   id: urn:uuid:59f60642-acfd-4c03-ae94-66a62217d900
   revision: 1
-  role: map
 ---
 
 The chapters and pages of the operating manual of the Fina S1, in the order of the bundle `fina-s1-scp`.

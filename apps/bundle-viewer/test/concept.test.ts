@@ -15,7 +15,7 @@ const place = (bundle: string, revision: number, lang: string | null): ConceptPl
   id: "urn:example:a",
   revision,
   lang,
-  role: null,
+  type: "Thing",
 });
 
 const where = (c: ReturnType<typeof conceptChoice>) =>

@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.339, at: "2026-12-10T13:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
 ---
 
 # Running tests
@@ -28,11 +28,12 @@ resolves from the bundle root") refers to
 | `packages/okf/test/okf-resolve.test.ts` | the resolver (rules 9, 48 to 54, 57 to 59) |
 | `packages/okf/test/okf-metadata.test.ts` | the metadata model |
 | `packages/okf/test/okf-bundle.test.ts` | reading a bundle, kinds, titles, addresses, edges, the outline |
-| `packages/okf/test/okf-scp.test.ts` | the Structured Concept Profile: URNs and languages, the declaration, the keys of a concept, duplicate ids, relations, maps |
+| `packages/okf/test/okf-scp.test.ts` | the Structured Concept Profile: URNs and languages, the declaration, the keys of a concept, the retired key `role`, duplicate ids, relations |
+| `packages/okf/test/okf-maps.test.ts` | the extension types by their name, and maps: the first list of the body as nested entries, a map without the profile, a map without list, an entry without link, a cycle of maps |
 | `packages/okf/test/okf-examples.test.ts` | the fixtures; the upstream example bundles when `OKF_TEST_BUNDLES` names their directory |
 | `packages/okf/test/findings.test.ts` | codes, severities, conformance |
 | `packages/okf-index/test/graph.test.ts` | colour slots, the request of a graph, the graph of a bundle with its options, the local graph in one and two steps, unknown bundle and page, no index |
-| `packages/okf-index/test/profile.test.ts` | the Structured Concept Profile in the index. Two bundles with the fields of bundle and page, the places of an id by its key, the best place, the relations of a page across bundles and the entries of a map. Copies that differ, translations behind, the copies and translations of a page, the identity by id, a revision that went down from index to index, the copies of the espresso machine in `examples/` without a finding, the maps of a bundle and the structure of one with a linked map taken in once |
+| `packages/okf-index/test/profile.test.ts` | the Structured Concept Profile in the index. Two bundles with the fields of bundle and page, the places of an id by its key, the best place, the relations of a page across bundles and the entries of a map (a concept of the type `OKF-Map`). Copies that differ, translations behind, the copies and translations of a page, the identity by id, a revision that went down from index to index, the copies of the espresso machine in `examples/` without a finding, the maps of a bundle and the structure of one with a linked map taken in once |
 | `packages/okf-index/test/tags.test.ts` | the normal form of a tag, the steps of the cloud, the cloud of a bundle and across bundles, a set of bundles, the pages of a tag with address and markers, no index |
 | `packages/okf-index/test/okf-trust.test.ts` | tiers, staleness, replacements, the worked example of the standard with a fixed clock |
 | `packages/okf-index/test/search.test.ts` | query, weights, diacritics, facets, staleness at query time, "Current only", paging, suggestions, no index |
@@ -49,7 +50,7 @@ resolves from the bundle root") refers to
 | `packages/okf-react/test/comment-place.test.ts` | finding the place of a comment again by its excerpt: the stored place while it is there, a corrected text, nothing when no text is like enough or two are alike, the kind, an image by its file name |
 | `packages/okf-next/test/comments-route.test.ts` | the routes of the comments with real sessions: by role, 401, 403, 404, 409, 413, a strict body |
 | `packages/okf-mcp/test/mcp.test.ts` | 401 without a key or with a session, 403, 413, 405 for GET and DELETE; tools, search, reading and a resource in the protocol 2026-07-28; the skills; clients of the 2025 era (SDK 2 and SDK 1); the comment tools over a store in memory. The concept of a page, the places of an id and the maps of a bundle on the two Fina manuals with the profile |
-| `packages/okf-plugins/test/plugins.test.ts` | the zip file read with another library, the same bytes for the same files, a refused path; the links of a body; the plugins of bundles and of plugin concepts, a skill of another bundle, versions, the manifests of Claude Code and Codex, references and links of a skill, both marketplaces, the instructions for an agent; the plugins of `examples/okf-review-skills` |
+| `packages/okf-plugins/test/plugins.test.ts` | the zip file read with another library, the same bytes for the same files, a refused path; the links of a body; the plugins of bundles and of plugin concepts, a skill of another bundle, versions, a bundle without the profile whose plugin holds the skills it links, the manifests of Claude Code and Codex, references and links of a skill, both marketplaces, the instructions for an agent; the plugins of `examples/okf-review-skills` |
 | `packages/okf-next/test/mcp-comments.test.ts` | the comments of the MCP tools with real accounts: the agent lists, reads, writes and answers; a user sees only the own |
 | `packages/okf-styles/test/styles.test.ts` | the shipped variants and their token blocks, the font catalogue, the schema of a custom variant and what it refuses, CSS properties, attributes, the script, the contrast, the storage with choice, fall back and refusals |
 | `packages/okf-next/test/paths.test.ts` | the addresses of accounts: where to return, the sign-in page, notices |

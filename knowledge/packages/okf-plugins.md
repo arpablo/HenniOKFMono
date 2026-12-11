@@ -1,16 +1,17 @@
 ---
 type: Package
 title: "@okfmono/okf-plugins"
-description: Makes plugins for Claude Code and Codex from the skills and plugins of the OKF Structured Concept Profile in the index, with a marketplace, a zip file without a clock and the instructions for an agent.
-tags: [package, plugins, skills, agents, profile]
-generated: { by: claude-code/2.1.339, at: "2026-12-10T13:00:00Z" }
+description: Makes plugins for Claude Code and Codex from the concepts of the types OKF-Skill and OKF-Plugin in the index, with a marketplace, a zip file without a clock and the instructions for an agent.
+tags: [package, plugins, skills, agents, types]
+generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
 ---
 
 # What it is for
 
-A bundle under the OKF Structured Concept Profile may hold skills
-(`role: skill`) and plugins (`role: plugin`,
-[The Structured Concept Profile](../concepts/structured-concept-profile.md)).
+A bundle may hold skills, concepts of the type `OKF-Skill`, and plugins,
+concepts of the type `OKF-Plugin` (`extensionType()` of
+[@okfmono/okf](okf.md)). The type alone decides, with or without
+[the Structured Concept Profile](../concepts/structured-concept-profile.md).
 `@okfmono/okf-plugins` turns them into files an agent installs: a plugin
 directory that Claude Code and Codex both read, a marketplace that lists
 the plugins, and a text that tells an agent how to load one. It reads the
@@ -32,13 +33,15 @@ serves what it makes.
   of the bundle**. Its name is the slug of the bundle, its title and
   description those of the bundle.
 * Every **plugin concept** with at least one skill gives a plugin of its
-  own, named `<slug>-<file name>`. Its skills are the targets of its
-  relation `contains` that are skills, resolved with `pageRelations()`,
-  so a skill may live in another bundle and be named by its concept id.
-  A target that is no skill is left out. A plugin concept without a
-  skill gives no plugin.
-* A skill takes along the concepts it names with `requires`, as its
-  **references**.
+  own, named `<slug>-<file name>`. Its skills are the skills its body
+  links (`edgesFrom()`) and the targets of its relation `contains` of the
+  profile that are skills, resolved with `pageRelations()`. So a skill
+  may live in another bundle and be named by its concept id. A target
+  that is no skill is left out. A plugin concept without a skill gives
+  no plugin.
+* A skill takes along the concepts its body links and the concepts it
+  names with `requires`, as its **references**. A map, a skill or a
+  plugin is no reference.
 
 The name of a skill or a reference is the name of its file without
 `.md`, as a slug, or the name of its folder for an `index.md`. Where two
@@ -48,7 +51,7 @@ way.
 
 The version of a plugin has three numbers: the revision of the plugin
 concept (1 for the plugin of a bundle), the number of its skills and the
-sum of their revisions.
+sum of their revisions. A page outside the profile counts as revision 1.
 
 # The files of a plugin
 

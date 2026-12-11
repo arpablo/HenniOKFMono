@@ -37,7 +37,13 @@ const BUNDLES = [
   {
     dir: "manuals/okf-structured-concept-profile",
     title: "OKF Structured Concept Profile",
-    pages: 8,
+    pages: 6,
+    license: "Apache-2.0",
+  },
+  {
+    dir: "manuals/okf-viewer-extensions",
+    title: "Extension types of the OKF Viewer",
+    pages: 4,
     license: "Apache-2.0",
   },
 ];

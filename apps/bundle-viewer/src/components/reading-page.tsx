@@ -22,7 +22,8 @@ import {
   pageNavigation,
   tableOfContents,
 } from "@okfmono/okf-index/view";
-import { bundleMaps, conceptCopies, mapTree, pageRelations } from "@okfmono/okf-index/profile";
+import { bundleMaps, mapTree } from "@okfmono/okf-index/maps";
+import { conceptCopies, pageRelations } from "@okfmono/okf-index/profile";
 import { treeSequence } from "@okfmono/okf-index/view";
 import {
   ConceptPanel,
@@ -116,15 +117,15 @@ export function ReadingPage({
   // Only the numbers: the findings themselves stand on the page of the bundle.
   const findings = bundleFindings(slug, now);
   const onPage = findings.filter((f) => f.file === page.file).length;
-  // A skill or a plugin of the profile that the plugins of the bundle carry.
+  // A skill or a plugin that the plugins of the bundle carry.
   const asPlugin =
-    (page.scp?.role === "skill" || page.scp?.role === "plugin") &&
+    (page.extension === "skill" || page.extension === "plugin") &&
     pluginsOfBundle(bundle).some(
       (p) =>
         p.page?.pageId === page.pageId ||
         p.skills.some((s) => s.bundle === slug && s.pageId === page.pageId),
     );
-  // The contents: the folders, or a map of the Structured Concept Profile.
+  // The contents: the folders, or a map (a concept of the type OKF-Map).
   const maps = bundleMaps(slug);
   const chosen = map ? (maps.find((m) => m.route === map) ?? null) : null;
   const tree = chosen ? mapTree(slug, chosen.pageId) : outlineTree(slug);
@@ -376,7 +377,7 @@ export function ReadingPage({
               href={pluginsAddress(slug)}
               className="text-okf-muted hover:text-okf-accent hover:underline"
             >
-              {page.scp?.role === "plugin" ? t.plugins.onPlugin : t.plugins.onSkill}
+              {page.extension === "plugin" ? t.plugins.onPlugin : t.plugins.onSkill}
             </Link>
           </p>
         )}

@@ -1,5 +1,5 @@
 ---
-type: Reading path
+type: OKF-Map
 title: Ihr erster Espresso
 description: Die Seiten vom Auspacken der Maschine bis zur ersten Tasse, in Lesereihenfolge.
 tags: [Map, Lesepfad, erste Inbetriebnahme]
@@ -8,7 +8,6 @@ x-okf-scp:
   id: urn:uuid:ff39b316-a8a8-4944-aab3-f14506c82e76
   revision: 1
   lang: de
-  role: map
 ---
 
 Lesen Sie diese Seiten in dieser Reihenfolge, bevor Sie Ihren ersten

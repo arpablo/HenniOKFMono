@@ -11,7 +11,7 @@ export type CopyCommentCount = { bundle: string; route: string; count: number };
 /**
  * The panel "Concept" of a page under the OKF Structured Concept Profile:
  * the concept id with a link to all its places, the revision, the language,
- * the role, the relations grouped by their name as seen from the page, the
+ * the relations grouped by their name as seen from the page, the
  * copies in other bundles with the number of their comments ("Also in"),
  * and the translations by language. `relations` come from `pageRelations()`
  * and `copies` from `conceptCopies()` of `@okfmono/okf-index/profile`;
@@ -76,12 +76,6 @@ export function ConceptPanel({
             {scp.lang ? <code>{scp.lang}</code> : <span className="okf-missing">{c.none}</span>}
           </dd>
         </div>
-        {scp.role && (
-          <div>
-            <dt>{c.role}</dt>
-            <dd>{c.roles[scp.role]}</dd>
-          </div>
-        )}
         {groups.map((g) => (
           <div key={g.name} data-relation={g.name}>
             <dt>{c.names[g.name as keyof typeof c.names] ?? g.name}</dt>

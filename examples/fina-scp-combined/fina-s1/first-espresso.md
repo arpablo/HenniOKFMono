@@ -1,5 +1,5 @@
 ---
-type: Reading path
+type: OKF-Map
 title: Your first espresso
 description: The pages to read from unpacking the machine to the first cup, in reading order.
 tags: [map, reading path, first use]
@@ -7,7 +7,6 @@ generated: { by: claude-code/2.1.339, at: "2026-12-10T07:00:00Z" }
 x-okf-scp:
   id: urn:uuid:ff39b316-a8a8-4944-aab3-f14506c82e76
   revision: 1
-  role: map
 ---
 
 Read these pages in this order before you make your first espresso. The

@@ -1,5 +1,8 @@
 # Changes to this bundle
 
+## 2026-12-11
+* **Update**: [Skills as plugins](llms/plugins.md), [Concepts with an id](guests/concepts.md) and [The tools](llms/tools.md) follow the types `OKF-Skill`, `OKF-Plugin` and `OKF-Map`. The type of a page marks a skill, a plugin and a map, and no longer the key `role` of the OKF Structured Concept Profile.
+
 ## 2026-12-10
 * **Create**: [Skills as plugins](llms/plugins.md) says how the viewer turns the skills of a bundle into plugins for Claude Code and Codex, where it offers them and how an agent loads one.
 * **Update**: [Concepts with an id](guests/concepts.md) says that the espresso machines of the folder SCP Samples are there in English and in German.

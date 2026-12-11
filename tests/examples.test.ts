@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { readBundle } from "@okfmono/okf/bundle";
+import { extensionType } from "@okfmono/okf/extension-types";
 import { conformance, FINDING_CODES, severityOf } from "@okfmono/okf/findings";
 import { parseFrontMatter } from "@okfmono/okf/front-matter";
 import { buildIndex } from "@okfmono/okf-index/build";
@@ -110,17 +111,18 @@ describe("the bundle of review skills", () => {
   it("raises no finding and holds three skills and a plugin that names two of them", () => {
     const bundle = readBundle(path.join(EXAMPLES, "okf-review-skills"), "okf-review-skills");
     expect(bundle.findings.map((f) => `${f.code} ${f.file}: ${f.text}`)).toEqual([]);
-    const roles = (role: string) =>
+    const typed = (kind: string) =>
       [...frontMatters("okf-review-skills")]
-        .filter(([, data]) => (data[PROFILE_KEY] as { role?: string })?.role === role)
+        .filter(([, data]) => extensionType(data.type) === kind)
         .map(([file]) => file)
         .sort();
-    expect(roles("skill")).toEqual([
+    expect(typed("skill")).toEqual([
       "skills/check-okf-bundle.md",
       "skills/check-scp-bundle.md",
       "skills/check-writing-rules.md",
     ]);
-    expect(roles("plugin")).toEqual(["plugins/conformance.md"]);
+    expect(typed("plugin")).toEqual(["plugins/conformance.md"]);
+    expect(typed("map")).toEqual([]);
     const plugin = frontMatters("okf-review-skills").get("plugins/conformance.md");
     expect(plugin?.[PROFILE_KEY]).toMatchObject({
       relations: {
@@ -166,7 +168,7 @@ describe("the copies with the Structured Concept Profile", () => {
 
   it.each(PROFILED)("%s declares the profile and gives every concept a URN", (copy) => {
     const all = frontMatters(copy);
-    expect(all.get("index.md")?.[PROFILE_KEY]).toEqual({ profile: "0.1", lang: "en" });
+    expect(all.get("index.md")?.[PROFILE_KEY]).toEqual({ profile: "0.2", lang: "en" });
     const ids = new Set<string>();
     for (const [file, data] of all) {
       if (file === "index.md" || !data.type) continue;
@@ -218,7 +220,7 @@ describe("the German translations of the copies", () => {
     (de, en) => {
       const all = frontMatters(de);
       const origin = frontMatters(en);
-      expect(all.get("index.md")?.[PROFILE_KEY]).toEqual({ profile: "0.1", lang: "de" });
+      expect(all.get("index.md")?.[PROFILE_KEY]).toEqual({ profile: "0.2", lang: "de" });
       expect([...all.keys()].sort()).toEqual([...origin.keys()].sort());
       for (const [file, data] of all) {
         if (file === "index.md") continue;
@@ -324,7 +326,7 @@ describe("the four bundles with the profile in one bundle", () => {
 
   it("has one map for each former bundle, the German maps translating the English", () => {
     const maps = [...combined]
-      .filter(([, d]) => (d[PROFILE_KEY] as { role?: string } | undefined)?.role === "map")
+      .filter(([, d]) => extensionType(d.type) === "map")
       .map(([file, d]) => [file, d[PROFILE_KEY] as Record<string, unknown>] as const);
     const own = maps.filter(([file]) => file.startsWith("maps/"));
     expect(own.map(([file]) => file).sort()).toEqual([
@@ -340,7 +342,7 @@ describe("the four bundles with the profile in one bundle", () => {
 
   it("raises no finding of the profile, only the links of the Fina S2 to shared pages", () => {
     const bundle = readBundle(path.join(EXAMPLES, "fina-scp-combined"), "fina-scp-combined");
-    expect(bundle.profile?.maps.length).toBe(6);
+    expect(bundle.maps.length).toBe(6);
     const other = bundle.findings.filter(
       (f) => !(f.code === "link-broken" && /^fina-s2(-de)?\//.test(f.file ?? "")),
     );
@@ -394,15 +396,15 @@ const FAULTY_CODES: Record<string, string[]> = {
   ],
   "faulty-okf-no-index": ["index-missing", "okf-version-missing", "path-fallback"],
   "faulty-scp": [
+    "map-cycle",
+    "map-empty",
+    "map-entry",
     "not-a-concept",
     "scp-id-duplicate",
     "scp-id-invalid",
     "scp-id-outside",
     "scp-key-unknown",
     "scp-lang-invalid",
-    "scp-map-cycle",
-    "scp-map-empty",
-    "scp-map-entry",
     "scp-not-mapping",
     "scp-relation-cycle",
     "scp-relation-shape",
@@ -410,7 +412,7 @@ const FAULTY_CODES: Record<string, string[]> = {
     "scp-relation-target",
     "scp-relation-unknown",
     "scp-revision-invalid",
-    "scp-role-unknown",
+    "scp-role-retired",
     "scp-version-unknown",
   ],
   "faulty-scp-copy": ["scp-lang-invalid"],

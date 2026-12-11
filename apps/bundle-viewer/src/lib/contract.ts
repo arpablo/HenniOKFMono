@@ -97,7 +97,7 @@ export const ROUTES: readonly RouteDefinition[] = [
     operationId: "plugins",
     summary: "The plugins made from the skills of the bundles",
     description:
-      "The skills and plugins of the OKF Structured Concept Profile as plugins for Claude Code and Codex, made at the request from the bundles. marketplace.json is the marketplace of Claude Code, added by its address. marketplace.zip is the marketplace as a directory, for Codex. <plugin>.zip is one plugin. install.md says how an agent loads a plugin. Open.",
+      "The concepts of the types OKF-Skill and OKF-Plugin as plugins for Claude Code and Codex, made at the request from the bundles. marketplace.json is the marketplace of Claude Code, added by its address. marketplace.zip is the marketplace as a directory, for Codex. <plugin>.zip is one plugin. install.md says how an agent loads a plugin. Open.",
     secured: false,
     parameters: [
       pathParameter(

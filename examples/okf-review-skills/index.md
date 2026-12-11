@@ -1,10 +1,10 @@
 ---
 okf_version: "0.3"
 title: Review skills for OKF bundles
-description: "Three skills for an agent that reviews an OKF bundle: against OKF 0.3, against the OKF Structured Concept Profile and against a set of writing rules. A viewer that knows the profile offers them as plugins for Claude Code and Codex."
+description: "Three skills for an agent that reviews an OKF bundle: against OKF 0.3, against the OKF Structured Concept Profile and against a set of writing rules. The OKF Viewer offers them as plugins for Claude Code and Codex."
 license: CC-BY-4.0
 x-okf-scp:
-  profile: "0.1"
+  profile: "0.2"
   lang: en
 ---
 
@@ -16,11 +16,14 @@ Each skill here reviews a bundle in the
 [Open Knowledge Format](https://okf.md) and reports what it finds. None
 of them changes a bundle.
 
-The bundle uses the OKF Structured Concept Profile, draft 0.1. A skill is
-a concept with `role: skill` in its block `x-okf-scp`, and a plugin is a
-concept with `role: plugin` that names its skills. A reader that knows
-the profile finds both by their role. The OKF Viewer makes plugins for
-Claude Code and Codex from them at every request.
+A skill is a concept of the type `OKF-Skill`, and a plugin is a concept
+of the type `OKF-Plugin` that links its skills. The OKF Viewer finds both
+by their type and makes plugins for Claude Code and Codex from them at
+every request. A reader that does not know the types shows them as pages.
+
+The bundle also uses the OKF Structured Concept Profile, draft 0.2, so
+every page has a concept id and a revision. The skills and the plugin do
+not need the profile.
 
 Start with [What this bundle is for](guide/purpose.md). To give the
 skills to an agent, read
@@ -29,6 +32,6 @@ skills to an agent, read
 # Folders
 
 * [Guide](guide/index.md) - What the bundle is for, how to use the skills and how an agent loads them as a plugin.
-* [Skills](skills/index.md) - The three skills, each a concept with role skill.
+* [Skills](skills/index.md) - The three skills, each a concept of the type OKF-Skill.
 * [Plugins](plugins/index.md) - A plugin that bundles two of the skills.
 * [Reference](reference/index.md) - The checklists, the writing rules and the form of a report, which the skills require.

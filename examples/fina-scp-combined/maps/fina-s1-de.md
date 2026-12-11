@@ -1,5 +1,5 @@
 ---
-type: Table of contents
+type: OKF-Map
 title: Bedienungsanleitung der Fina S1
 description: Die Bedienungsanleitung der Fina S1 auf Deutsch, Kapitel für Kapitel, wie das Bundle fina-s1-scp-de sie enthält.
 tags: [Map, Bedienungsanleitung, Fina S1]
@@ -8,7 +8,6 @@ x-okf-scp:
   id: urn:uuid:59f60642-acfd-4c03-ae94-66a62217d900
   revision: 1
   lang: de
-  role: map
 ---
 
 Die Kapitel und Seiten der Bedienungsanleitung der Fina S1, in der Reihenfolge des Bundles `fina-s1-scp-de`.

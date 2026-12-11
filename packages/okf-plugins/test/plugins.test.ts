@@ -21,15 +21,20 @@ import { ZipRejected, isZipPath, zipFiles } from "@okfmono/okf-plugins/zip";
 import { cleanUp, makeBundle, setIndex, tempDir } from "../../../test-support/helpers";
 
 /**
- * The plugins made from the skills and plugins of the OKF Structured
- * Concept Profile: which plugins the index gives, the files of a plugin for
+ * The plugins made from the concepts of the types `OKF-Skill` and
+ * `OKF-Plugin`, with and without the OKF Structured Concept Profile: which
+ * plugins the index gives, the files of a plugin for
  * Claude Code and Codex, the marketplace, and the zip file.
  */
 
 const ROOT = (title: string) =>
-  `---\nokf_version: "0.3"\ntitle: ${title}\ndescription: The bundle ${title}.\nx-okf-scp:\n  profile: "0.1"\n  lang: en\n---\n\n# ${title}\n`;
-const concept = (title: string, description: string, block: string, body: string) =>
-  `---\ntype: Thing\ntitle: ${title}\ndescription: ${JSON.stringify(description)}\nx-okf-scp:\n${block}---\n\n${body}`;
+  `---\nokf_version: "0.3"\ntitle: ${title}\ndescription: The bundle ${title}.\nx-okf-scp:\n  profile: "0.2"\n  lang: en\n---\n\n# ${title}\n`;
+const page =
+  (type: string) => (title: string, description: string, block: string, body: string) =>
+    `---\ntype: ${type}\ntitle: ${title}\ndescription: ${JSON.stringify(description)}\n${block ? `x-okf-scp:\n${block}` : ""}---\n\n${body}`;
+const concept = page("Thing");
+const skill = page("OKF-Skill");
+const plugin = page("okf-plugin");
 
 const CTX = { base: "https://docs.example.org" };
 const INFO = {
@@ -122,19 +127,19 @@ describe("the plugins of a library", () => {
       {
         "index.md": ROOT("Tools"),
         "skills/index.md": "# Skills\n\n* [Check](check.md)\n",
-        "skills/check.md": concept(
+        "skills/check.md": skill(
           "Check a thing",
           "Use when a thing\nshould be checked.",
-          "  id: urn:example:check\n  revision: 3\n  role: skill\n  relations:\n    requires: [../ref/list.md]\n",
+          "  id: urn:example:check\n  revision: 3\n  relations:\n    requires: [../ref/list.md]\n",
           "# Check\n\nRead [the list](../ref/list.md#top), then [the plain page](../plain.md).\n\n![shot](../img/shot.png)\n",
         ),
-        "skills/clean.md": concept(
+        "skills/clean.md": skill(
           "Clean",
           "Use to clean.",
-          "  role: skill\n",
+          "",
           "# Clean\n\nSee [Check](check.md) and [the web](https://example.org/x).\n",
         ),
-        "zz/check.md": concept("Other check", "Use otherwise.", "  role: skill\n", "# Other\n"),
+        "zz/check.md": skill("Other check", "Use otherwise.", "", "# Other\n"),
         "ref/list.md": concept(
           "The list",
           "A list.",
@@ -143,25 +148,20 @@ describe("the plugins of a library", () => {
         ),
         "plain.md": "---\ntype: Thing\ntitle: Plain\n---\n\nPlain.\n",
         "img/shot.png": Buffer.from("89504e470d0a1a0a", "hex"),
-        "kit.md": concept(
+        "kit.md": plugin(
           "The kit",
           "Two skills.",
-          "  id: urn:example:kit\n  revision: 2\n  role: plugin\n  relations:\n    contains:\n      - skills/check.md\n      - urn:example:far\n      - plain.md\n",
+          "  id: urn:example:kit\n  revision: 2\n  relations:\n    contains:\n      - skills/check.md\n      - urn:example:far\n      - plain.md\n",
           "# Kit\n",
         ),
-        "empty.md": concept("Empty", "None.", "  role: plugin\n", "# Empty\n"),
+        "empty.md": plugin("Empty", "None.", "", "# Empty\nSee [Plain](plain.md).\n"),
       },
       "tools",
     );
     const far = makeBundle(
       {
         "index.md": ROOT("Far"),
-        "far.md": concept(
-          "Far skill",
-          "Use from afar.",
-          "  id: urn:example:far\n  role: skill\n",
-          "# Far\n",
-        ),
+        "far.md": skill("Far skill", "Use from afar.", "  id: urn:example:far\n", "# Far\n"),
       },
       "far",
     );
@@ -234,21 +234,22 @@ describe("the plugins of a library", () => {
       "plugin.json",
       "skills/check/SKILL.md",
       "skills/check/references/list.md",
+      "skills/check/references/plain.md",
       "skills/far/SKILL.md",
     ]);
   });
 
-  it("write a skill with its front matter, its references beside it and every other link to the application", () => {
+  it("write a skill with its front matter, the concepts it links or requires beside it and every other link to the application", () => {
     const files = pluginFiles(byName("tools"), CTX);
-    const skill = files["skills/check/SKILL.md"];
-    expect(skill.startsWith("---\nname: check\n")).toBe(true);
-    expect(skill).toContain('description: "Use when a thing should be checked."');
-    expect(skill).toContain('  source: "https://docs.example.org/read/tools/skills/check"');
-    expect(skill).toContain('  revision: "3"');
-    expect(skill).toContain('  concept-id: "urn:example:check"');
-    expect(skill).toContain("[the list](references/list.md#top)");
-    expect(skill).toContain("[the plain page](https://docs.example.org/read/tools/plain)");
-    expect(skill).toContain("![shot](https://docs.example.org/media/tools/img/shot.png)");
+    const check = files["skills/check/SKILL.md"];
+    expect(check.startsWith("---\nname: check\n")).toBe(true);
+    expect(check).toContain('description: "Use when a thing should be checked."');
+    expect(check).toContain('  source: "https://docs.example.org/read/tools/skills/check"');
+    expect(check).toContain('  revision: "3"');
+    expect(check).toContain('  concept-id: "urn:example:check"');
+    expect(check).toContain("[the list](references/list.md#top)");
+    expect(check).toContain("[the plain page](references/plain.md)");
+    expect(check).toContain("![shot](https://docs.example.org/media/tools/img/shot.png)");
     expect(files["skills/check/references/list.md"]).toContain(
       "[Check](https://docs.example.org/read/tools/skills/check)",
     );
@@ -402,5 +403,68 @@ describe("the example bundle okf-review-skills", () => {
         path.join(out, "plugins/okf-review-skills/skills/check-okf-bundle/SKILL.md"),
       ),
     ).toBe(true);
+  });
+});
+
+describe("the plugins of a bundle without the profile", () => {
+  let restore: () => void;
+  beforeAll(() => {
+    const bare = makeBundle(
+      {
+        "index.md": `---\nokf_version: "0.3"\ntitle: Bare\n---\n\n# Bare\n`,
+        "do.md": skill("Do", "Use to do.", "", "# Do\n\nRead [the table](table.md).\n"),
+        "undo.md": skill("Undo", "Use to undo.", "", "# Undo\n\nFirst [Do](do.md).\n"),
+        "skip.md": skill("Skip", "Use to skip.", "", "# Skip\n"),
+        "table.md": concept("Table", "A table.", "", "# Table\n"),
+        "pair.md": plugin(
+          "The pair",
+          "Do and undo.",
+          "",
+          "# Pair\n\n* [Do](do.md)\n* [Undo](undo.md)\n\nNot the skill Skip. See [the table](table.md).\n",
+        ),
+        "old.md": `---\ntype: Skill\ntitle: Old\nx-okf-scp:\n  role: skill\n---\n\n# Old\n`,
+      },
+      "bare",
+    );
+    const dir = tempDir("plugins-bare");
+    restore = setIndex(dir, { bare });
+    buildIndex(
+      [
+        {
+          name: "bare",
+          directory: "bare",
+          root: bare,
+          source: "",
+          location: "bare",
+          commit: null,
+          rank: 0,
+        },
+      ],
+      path.join(dir, "index.sqlite"),
+    );
+  });
+  afterAll(() => {
+    restore();
+    cleanUp();
+  });
+
+  it("are found by the type alone: a plugin holds the skills its body links", () => {
+    const plugins = pluginsOf(listBundles());
+    expect(plugins.map((p) => [p.name, p.skills.map((s) => s.name)])).toEqual([
+      ["bare", ["do", "skip", "undo"]],
+      ["bare-pair", ["do", "undo"]],
+    ]);
+    // Without the profile every page counts as revision 1.
+    expect(plugins.map((p) => p.version)).toEqual(["1.3.3", "1.2.2"]);
+  });
+
+  it("take along the concepts a skill links, but no skill", () => {
+    const [, pair] = pluginsOf(listBundles());
+    expect(pair.skills.map((s) => s.references.map((r) => r.name))).toEqual([["table"], []]);
+    const files = pluginFiles(pair, CTX);
+    expect(files["skills/do/SKILL.md"]).toContain("[the table](references/table.md)");
+    expect(files["skills/undo/SKILL.md"]).toContain(
+      "[Do](https://docs.example.org/read/bare/do)",
+    );
   });
 });

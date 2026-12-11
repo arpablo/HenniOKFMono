@@ -741,6 +741,7 @@ describe("the examples", () => {
       "okf-review-skills",
       "okf-stackoverflow",
       "okf-structured-concept-profile",
+      "okf-viewer-extensions",
     ]);
     const tree = new FolderTree(state.folders, new Set(state.bundles.map((b) => b.slug)));
     expect(tree.orphans()).toEqual([]);

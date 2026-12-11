@@ -9,7 +9,8 @@ import {
   severityOf,
 } from "@okfmono/okf/findings";
 import { type ReadBundle, pageIdOf, readBundle } from "@okfmono/okf/bundle";
-import { type ScpMapEntry, type ScpRef, urnKey } from "@okfmono/okf/scp";
+import type { MapEntry } from "@okfmono/okf/maps";
+import { type ScpRef, urnKey } from "@okfmono/okf/scp";
 import { slugify } from "@okfmono/okf/slug";
 import { type ScpEntry, checkAcrossBundles, nextSeen, readSeen } from "./profile-check";
 import { SCHEMA, SCHEMA_VERSION, SEARCH_SEPARATOR } from "./schema";
@@ -161,9 +162,9 @@ export function buildIndex(
          generated, verified, status_raw, status_effective, superseded_raw, superseded_page,
          superseded, stale_after_raw, stale_after, sources, usage_window, contract, citations,
          extension_keys, has_extensions, front_matter, fingerprint, size, body_line, scp_id,
-         scp_key, scp_revision, scp_lang, scp_role, scp_text)
+         scp_key, scp_revision, scp_lang, scp_text)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
-         ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     );
     const insertEdge = db.prepare(
       "INSERT INTO edge (bundle, from_page, to_page, kind) VALUES (?, ?, ?, ?)",
@@ -176,7 +177,7 @@ export function buildIndex(
          to_key, source_page) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     );
     const insertMapEntry = db.prepare(
-      `INSERT INTO scp_map_entry (bundle, map_page, id, parent, depth, title, description,
+      `INSERT INTO map_entry (bundle, map_page, id, parent, depth, title, description,
          page_id, dir) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     );
     const insertNode = db.prepare(
@@ -291,7 +292,6 @@ export function buildIndex(
             c?.id ? urnKey(c.id) : null,
             c ? (c.revision ?? 1) : null,
             c?.lang ?? null,
-            c?.role ?? null,
             c?.text ?? null,
           );
         }
@@ -314,11 +314,11 @@ export function buildIndex(
             pageIdByFile.get(r.source) ?? r.source,
           );
         }
-        for (const map of b.profile?.maps ?? []) {
+        for (const map of b.maps) {
           const mapPage = pageIdByFile.get(map.file);
           if (!mapPage) continue;
           let next = 0;
-          const walk = (entries: ScpMapEntry[], parent: number | null, depth: number) => {
+          const walk = (entries: MapEntry[], parent: number | null, depth: number) => {
             for (const e of entries) {
               const id = next++;
               insertMapEntry.run(

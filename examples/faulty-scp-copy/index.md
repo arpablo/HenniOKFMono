@@ -4,7 +4,7 @@ title: Faulty SCP bundle, second copy
 description: The second bundle for the findings of the OKF Structured Concept Profile that need more than one bundle, and a root language that cannot be read.
 license: CC-BY-4.0
 x-okf-scp:
-  profile: "0.1"
+  profile: "0.2"
   lang: english language
 ---
 

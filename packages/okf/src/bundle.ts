@@ -15,6 +15,7 @@ import {
   readVersion,
 } from "./metadata";
 import { type OutlineNode, buildOutline } from "./outline";
+import { type BundleMap, readMaps } from "./maps";
 import { type ScpProfile, readProfile } from "./scp";
 import {
   type BundleFiles,
@@ -203,6 +204,8 @@ export type ReadBundle = {
   rootFrontMatter: Record<string, unknown> | null;
   /** The OKF Structured Concept Profile, when the root declares it (`scp.ts`). */
   profile: ScpProfile | null;
+  /** The maps of the bundle: its concepts of the type `OKF-Map` (`maps.ts`). */
+  maps: BundleMap[];
   findings: LocalFinding[];
 };
 
@@ -654,6 +657,20 @@ export function readBundle(bundleRoot: string, directory: string): ReadBundle {
     files,
   );
   findings.push(...scp.findings);
+  const maps = readMaps(
+    pages.map((p) => {
+      const source = parsedByFile.get(p.file);
+      return {
+        file: p.file,
+        kind: p.kind,
+        type: typeof p.frontMatter?.type === "string" ? p.frontMatter.type : null,
+        body: source?.fm.body ?? "",
+        bodyLine: source?.fm.bodyLine ?? 1,
+      };
+    }),
+    files,
+  );
+  findings.push(...maps.findings);
 
   return {
     directory,
@@ -675,6 +692,7 @@ export function readBundle(bundleRoot: string, directory: string): ReadBundle {
     rootFingerprint: rootPage?.fingerprint ?? null,
     rootFrontMatter: rootData,
     profile: scp.profile,
+    maps: maps.maps,
     findings,
   };
 }

@@ -3,10 +3,10 @@ type: Guide
 title: Examples
 description: Front matter of a bundle and of pages that use the profile, with a move, a revision and a translation.
 tags: [profile, examples]
-generated: { by: claude-code/2.1.339, at: "2026-12-08T17:40:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
 x-okf-scp:
   id: urn:uuid:5a2f9c83-0e47-4b1d-8f6a-c39d1e7b2054
-  revision: 5
+  revision: 6
 ---
 
 # A bundle that uses the profile
@@ -20,7 +20,7 @@ title: Plant handbook
 description: Pumps, valves and limits of the plant.
 license: CC-BY-4.0
 x-okf-scp:
-  profile: "0.1"
+  profile: "0.2"
   lang: en
 ---
 ```

@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-11
+* **Update**: [Same page, new place, same name](structured-concept-profile.md) follows draft 0.2 of the profile. A map is a concept of the type `OKF-Map` and no part of the profile, and the key `role` is gone. The [glossary](glossary.md) says the same under Map.
+
 ## 2026-12-09
 * **Update**: [Same page, new place, same name](structured-concept-profile.md) follows the writing rules of `context/writing-rules.md` and says what of the profile the viewer shows already (the concept in the panel, the address of a concept id) and what is still to come.
 * **Update**: [Same page, new place, same name](structured-concept-profile.md) (was "Same page, new place: a small profile that gives knowledge a lasting name") is written without colons in its text.

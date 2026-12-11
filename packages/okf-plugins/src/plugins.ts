@@ -1,19 +1,28 @@
 import path from "node:path";
 import { slugify } from "@okfmono/okf/slug";
 import { pageRelations } from "@okfmono/okf-index/profile";
-import { type BundleRow, type PageRow, getPage, listPages } from "@okfmono/okf-index/read";
+import {
+  type BundleRow,
+  type PageRow,
+  edgesFrom,
+  getPage,
+  listPages,
+} from "@okfmono/okf-index/read";
 
 /**
- * The plugins of the bundles in the index, after the OKF Structured Concept
- * Profile: a concept with `role: skill` is a skill, a concept with
- * `role: plugin` names its skills with the relation `contains`.
+ * The plugins of the bundles in the index. The `type` of a concept decides:
+ * a concept of the type `OKF-Skill` is a skill, a concept of the type
+ * `OKF-Plugin` is a plugin. No profile is needed.
  *
  * - A bundle with at least one skill gives one plugin with every skill of
  *   the bundle, named after the slug of the bundle.
  * - Every plugin concept with at least one skill gives a plugin of its own,
- *   named `<slug>-<file name>`. Its skills may live in other bundles.
- * - A skill takes along the concepts it names with `requires`, as
- *   references.
+ *   named `<slug>-<file name>`. Its skills are the skills its body links,
+ *   and those it names with the relation `contains` of the OKF Structured
+ *   Concept Profile, which may live in other bundles.
+ * - A skill takes along the concepts its body links, and those it names
+ *   with the relation `requires` of the profile, as references. Maps,
+ *   skills and plugins are no references.
  *
  * This module only reads the index. `export.ts` makes the files.
  */
@@ -97,14 +106,24 @@ function unique<T>(items: readonly T[], nameOf: (item: T) => string): (T & { nam
   });
 }
 
-/** The pages a page names with a relation, in the direction of the vocabulary. */
-function related(page: PageRow, type: "contains" | "requires"): PageRow[] {
+/**
+ * The pages a page names: the concepts of its bundle that its body links,
+ * in the order of the index, then the targets of a relation of the profile
+ * in the direction of the vocabulary. Each page once.
+ */
+function namedBy(page: PageRow, relation: "contains" | "requires"): PageRow[] {
   const out: PageRow[] = [];
-  for (const r of pageRelations(page.bundle, page.pageId)) {
-    if (r.type !== type || r.inverse || r.target.kind !== "page") continue;
-    const target = getPage(r.target.bundle, r.target.pageId);
-    if (target && !out.some((p) => p.bundle === target.bundle && p.pageId === target.pageId))
+  const add = (target: PageRow | null) => {
+    if (!target || (target.bundle === page.bundle && target.pageId === page.pageId)) return;
+    if (!out.some((p) => p.bundle === target.bundle && p.pageId === target.pageId))
       out.push(target);
+  };
+  for (const e of edgesFrom(page.bundle, page.pageId)) {
+    if (e.kind === "link") add(getPage(page.bundle, e.to));
+  }
+  for (const r of pageRelations(page.bundle, page.pageId)) {
+    if (r.type !== relation || r.inverse || r.target.kind !== "page") continue;
+    add(getPage(r.target.bundle, r.target.pageId));
   }
   return out;
 }
@@ -113,8 +132,11 @@ function skillsOf(pages: readonly PageRow[]): PluginSkill[] {
   const named = unique(pages.map(pluginPage), (p) => nameOfFile(p.file));
   return named.map((skill, i) => ({
     ...skill,
-    references: unique(related(pages[i], "requires").map(pluginPage), (p) =>
-      nameOfFile(p.file),
+    references: unique(
+      namedBy(pages[i], "requires")
+        .filter((p) => p.kind === "concept" && p.extension === null)
+        .map(pluginPage),
+      (p) => nameOfFile(p.file),
     ),
   }));
 }
@@ -126,7 +148,7 @@ const versionOf = (revision: number, skills: readonly PluginSkill[]) =>
 export function pluginsOfBundle(bundle: BundleRow): Plugin[] {
   const pages = listPages(bundle.slug);
   const out: Plugin[] = [];
-  const own = skillsOf(pages.filter((p) => p.scp?.role === "skill"));
+  const own = skillsOf(pages.filter((p) => p.extension === "skill"));
   if (own.length > 0) {
     out.push({
       name: bundle.slug.slice(0, NAME_LENGTH),
@@ -140,8 +162,8 @@ export function pluginsOfBundle(bundle: BundleRow): Plugin[] {
       skills: own,
     });
   }
-  for (const page of pages.filter((p) => p.scp?.role === "plugin")) {
-    const skills = skillsOf(related(page, "contains").filter((p) => p.scp?.role === "skill"));
+  for (const page of pages.filter((p) => p.extension === "plugin")) {
+    const skills = skillsOf(namedBy(page, "contains").filter((p) => p.extension === "skill"));
     if (skills.length === 0) continue;
     const concept = pluginPage(page);
     out.push({

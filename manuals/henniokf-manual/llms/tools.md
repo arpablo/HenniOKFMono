@@ -3,7 +3,7 @@ type: Reference
 title: The tools
 description: Every tool of the MCP server, the resource of a page and the skill okf-reading.
 tags: [manual, llms, mcp, tools]
-generated: { by: claude-code/2.1.337, at: "2026-12-10T11:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
 ---
 
 # Reading
@@ -33,7 +33,7 @@ language. For such a page `read_page` gives `concept` with these fields:
 
 | Field | What it holds |
 | --- | --- |
-| `id`, `revision`, `lang`, `role` | the id, the revision, the language and `map` for a map |
+| `id`, `revision`, `lang` | the id, the revision and the language |
 | `relations` | the relations to other pages by name, such as `variant-of`, `has-variant`, `contains` or `part-of`, each with bundle, route and title |
 | `copies` | the same id in the same language in other bundles |
 | `translations` | the same id in other languages |

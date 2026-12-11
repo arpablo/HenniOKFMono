@@ -4,7 +4,7 @@ title: Portafilter espresso machine Fina S1 (SCP)
 description: "Operating manual for the portafilter espresso machine Fina S1 by Fina Kaffeetechnik, an invented product: safety, the machine, setting up, operation, cleaning and care, faults and the appendix. English translation of the German manual."
 license: CC-BY-4.0
 x-okf-scp:
-  profile: "0.1"
+  profile: "0.2"
   lang: en
 ---
 

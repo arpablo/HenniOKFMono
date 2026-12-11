@@ -3,15 +3,15 @@ type: Guide
 title: Loading the plugins into an agent
 description: The plugins a viewer makes from this bundle, where it offers them, and how Claude Code, Codex or another agent loads them.
 tags: [guide, plugins, agents, claude-code, codex]
-generated: { by: claude-code/2.1.339, at: "2026-12-10T13:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
 x-okf-scp:
   id: urn:uuid:258f9a3c-16fe-43a2-bae8-fc379749a23f
-  revision: 1
+  revision: 2
 ---
 
 # The plugins a viewer makes
 
-The OKF Viewer reads the roles of the profile. From this bundle it makes
+The OKF Viewer reads the types `OKF-Skill` and `OKF-Plugin`. From this bundle it makes
 two plugins, anew at every request, so they are as current as the pages.
 
 | Plugin | Made from | Skills |
@@ -21,7 +21,7 @@ two plugins, anew at every request, so they are as current as the pages.
 
 The first is named after the folder of the bundle. The second adds the
 file name of its plugin concept. Each plugin holds its skills as
-`skills/<name>/SKILL.md`. The pages a skill names with `requires` lie
+`skills/<name>/SKILL.md`. The pages a skill links or names with `requires` lie
 beside it under `references/`. One plugin serves Claude Code and Codex.
 
 # Where a viewer offers them
@@ -98,6 +98,7 @@ the change with `claude plugin marketplace update <marketplace>` and
 `claude plugin update okf-review-skills@<marketplace>`. For Codex,
 fetch and unpack the zip file again and restart Codex.
 
-The version of a plugin comes from the revisions of the profile. It has
+The version of a plugin comes from the revisions of the profile, and a
+page without the profile counts as revision 1. It has
 three numbers: the revision of the plugin, the number of its skills and
 the sum of their revisions.

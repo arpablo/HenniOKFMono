@@ -303,7 +303,7 @@ describe("the current protocol", () => {
     expect(bundles.find((b: { bundle: string }) => b.bundle === "fina-s1-scp").profile).toEqual(
       {
         name: "OKF Structured Concept Profile",
-        version: "0.1",
+        version: "0.2",
         lang: "en",
       },
     );
@@ -316,7 +316,7 @@ describe("the current protocol", () => {
       bundle: "fina-s1-scp",
       route: "faults/troubleshooting",
     });
-    expect(shared.concept).toMatchObject({ revision: 1, lang: "en", role: null });
+    expect(shared.concept).toMatchObject({ revision: 1, lang: "en" });
     expect(shared.concept.id).toMatch(/^urn:uuid:/);
     expect(shared.concept.copies).toEqual([
       {

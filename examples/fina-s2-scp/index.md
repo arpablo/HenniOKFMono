@@ -4,7 +4,7 @@ title: Portafilter espresso machine Fina S2 (SCP)
 description: "Operating manual for the portafilter espresso machine Fina S2 by Fina Kaffeetechnik, an invented product and a variant of the Fina S1 with a steam boiler in place of the thermoblock: safety, the machine, setting up, operation, cleaning and care, faults and the appendix."
 license: CC-BY-4.0
 x-okf-scp:
-  profile: "0.1"
+  profile: "0.2"
   lang: en
 ---
 

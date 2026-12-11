@@ -24,13 +24,8 @@ import {
   pageByRoute,
   readPageSource,
 } from "@okfmono/okf-index/read";
-import {
-  bundleMaps,
-  conceptCopies,
-  conceptPlaces,
-  mapTree,
-  pageRelations,
-} from "@okfmono/okf-index/profile";
+import { conceptCopies, conceptPlaces, pageRelations } from "@okfmono/okf-index/profile";
+import { bundleMaps, mapTree } from "@okfmono/okf-index/maps";
 import { type Hit, pageFacts, replacementOf, search } from "@okfmono/okf-index/search";
 import { pagesWithTag, tagCloud } from "@okfmono/okf-index/tags";
 import { type McpCaller, type McpComments, registerCommentTools } from "./comments";
@@ -255,7 +250,6 @@ export async function createOkfMcpServer(
       id: page.scp.id,
       revision: page.scp.revision,
       lang: page.scp.lang,
-      role: page.scp.role,
       relations: pageRelations(bundle, pageId).flatMap(
         (
           r,
@@ -385,7 +379,7 @@ export async function createOkfMcpServer(
           title: p.title,
           revision: p.revision,
           lang: p.lang,
-          role: p.role,
+          type: p.type,
           uri: pageUri(p.bundle, p.route),
         })),
       });
@@ -397,7 +391,7 @@ export async function createOkfMcpServer(
     {
       title: "Maps of a bundle",
       description:
-        "The maps of a bundle under the OKF Structured Concept Profile: concepts that give its content another order than the folders, such as a reading path, each with its entries nested and in order.",
+        "The maps of a bundle: concepts of the type OKF-Map that give its content another order than the folders, such as a reading path, each with its entries nested and in order.",
       inputSchema: z.object({ bundle: z.string().describe("The slug of the bundle.") }),
       annotations: readOnly,
     },

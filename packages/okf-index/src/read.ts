@@ -2,6 +2,7 @@ import fs from "node:fs";
 import Database from "better-sqlite3";
 import type { Finding, FindingCode, Severity } from "@okfmono/okf/findings";
 import { type Citation, type PageKind, fingerprintOf, realFile } from "@okfmono/okf/bundle";
+import { type ExtensionType, extensionType } from "@okfmono/okf/extension-types";
 import { parseFrontMatter } from "@okfmono/okf/front-matter";
 import type {
   ConceptMetadata,
@@ -14,7 +15,6 @@ import type {
   VerifiedEvent,
 } from "@okfmono/okf/metadata";
 import type { PathField } from "@okfmono/okf/resolve";
-import type { ScpRole } from "@okfmono/okf/scp";
 import { computeStaleness } from "@okfmono/okf/trust";
 import { indexConfig } from "./config";
 import { SCHEMA_VERSION } from "./schema";
@@ -251,6 +251,8 @@ export type PageRow = {
   size: number;
   /** The line of the file on which the body starts; for findings and comments. */
   bodyLine: number;
+  /** What the `type` makes of a concept: a map, a skill or a plugin; null for any other page. */
+  extension: ExtensionType | null;
   /** The fields of the OKF Structured Concept Profile; null when the page is no concept under it. */
   scp: PageScp | null;
 };
@@ -263,7 +265,6 @@ export type PageScp = {
   revision: number;
   /** The effective language, canonical, or null. */
   lang: string | null;
-  role: ScpRole | null;
 };
 
 type RawPage = Record<string, unknown>;
@@ -307,6 +308,7 @@ export function pageRow(r: RawPage | undefined): PageRow | null {
     fingerprint: r.fingerprint as string,
     size: r.size as number,
     bodyLine: r.body_line as number,
+    extension: r.kind === "concept" ? extensionType(s("type")) : null,
     scp:
       r.scp_revision === null || r.scp_revision === undefined
         ? null
@@ -314,7 +316,6 @@ export function pageRow(r: RawPage | undefined): PageRow | null {
             id: s("scp_id"),
             revision: r.scp_revision as number,
             lang: s("scp_lang"),
-            role: s("scp_role") as ScpRole | null,
           },
   };
 }

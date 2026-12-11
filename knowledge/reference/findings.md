@@ -3,7 +3,7 @@ type: Reference
 title: Finding codes
 description: Every finding code of the reading core with its severity, the rule of OKF it concerns, whether it decides conformance, and its English label.
 tags: [okf, findings, conformance]
-generated: { by: claude-code/2.1.339, at: "2026-12-10T09:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
 ---
 
 # What a finding is
@@ -22,8 +22,8 @@ it has no finding whose code is marked "decides conformance"
 (`conformance()`); other errors, such as `bundle-size`, concern what the
 application could read, not the format.
 
-"SCP 0.1" in the column "Rule" means the code belongs to the OKF
-Structured Concept Profile, draft 0.1 (`@okfmono/okf/scp`, the bundle
+"SCP 0.2" in the column "Rule" means the code belongs to the OKF
+Structured Concept Profile, draft 0.2 (`@okfmono/okf/scp`, the bundle
 `manuals/okf-structured-concept-profile`); it is reported only in a
 bundle whose root declares the profile and never decides conformance.
 `scp-revision-diverged`, `scp-revision-decreased` and
@@ -82,26 +82,26 @@ reports the errors of `parseSourceList()`.
 | `computation-blocks` | warning | §10.3 |  | Several computation blocks |
 | `attester-missing` | info | §10.2 |  | Computation without attester |
 | `stale` | info | §5.5 |  | Due for review |
-| `scp-not-mapping` | error | SCP 0.1 |  | Profile block not readable |
-| `scp-key-unknown` | info | SCP 0.1 |  | Profile key unknown |
-| `scp-version-unknown` | warning | SCP 0.1 |  | Profile version unknown |
-| `scp-id-invalid` | error | SCP 0.1 |  | Concept id not a URN |
-| `scp-id-duplicate` | error | SCP 0.1 |  | Concept id twice |
-| `scp-id-outside` | warning | SCP 0.1 |  | Concept id outside a concept |
-| `scp-revision-invalid` | error | SCP 0.1 |  | Revision not readable |
-| `scp-lang-invalid` | error | SCP 0.1 |  | Language not readable |
-| `scp-role-unknown` | info | SCP 0.1 |  | Role unknown |
-| `scp-map-empty` | warning | SCP 0.1 |  | Map without structure |
-| `scp-map-entry` | warning | SCP 0.1 |  | Map entry without target |
-| `scp-map-cycle` | warning | SCP 0.1 |  | Maps in a cycle |
-| `scp-relation-shape` | error | SCP 0.1 |  | Relations not readable |
-| `scp-relation-unknown` | info | SCP 0.1 |  | Relation type unknown |
-| `scp-relation-target` | warning | SCP 0.1 |  | Relation without target |
-| `scp-relation-cycle` | warning | SCP 0.1 |  | Relations in a cycle |
-| `scp-relation-superseded` | warning | SCP 0.1 |  | Replacement named twice |
-| `scp-revision-diverged` | warning | SCP 0.1 |  | Copies differ |
-| `scp-revision-decreased` | warning | SCP 0.1 |  | Revision went down |
-| `scp-translation-outdated` | info | SCP 0.1 |  | Translation outdated |
+| `map-empty` | warning | OKF-Map |  | Map without structure |
+| `map-entry` | warning | OKF-Map |  | Map entry without target |
+| `map-cycle` | warning | OKF-Map |  | Maps in a cycle |
+| `scp-not-mapping` | error | SCP 0.2 |  | Profile block not readable |
+| `scp-key-unknown` | info | SCP 0.2 |  | Profile key unknown |
+| `scp-version-unknown` | warning | SCP 0.2 |  | Profile version unknown |
+| `scp-id-invalid` | error | SCP 0.2 |  | Concept id not a URN |
+| `scp-id-duplicate` | error | SCP 0.2 |  | Concept id twice |
+| `scp-id-outside` | warning | SCP 0.2 |  | Concept id outside a concept |
+| `scp-revision-invalid` | error | SCP 0.2 |  | Revision not readable |
+| `scp-lang-invalid` | error | SCP 0.2 |  | Language not readable |
+| `scp-role-retired` | info | SCP 0.2 |  | Role no longer part of the profile |
+| `scp-relation-shape` | error | SCP 0.2 |  | Relations not readable |
+| `scp-relation-unknown` | info | SCP 0.2 |  | Relation type unknown |
+| `scp-relation-target` | warning | SCP 0.2 |  | Relation without target |
+| `scp-relation-cycle` | warning | SCP 0.2 |  | Relations in a cycle |
+| `scp-relation-superseded` | warning | SCP 0.2 |  | Replacement named twice |
+| `scp-revision-diverged` | warning | SCP 0.2 |  | Copies differ |
+| `scp-revision-decreased` | warning | SCP 0.2 |  | Revision went down |
+| `scp-translation-outdated` | info | SCP 0.2 |  | Translation outdated |
 | `bundle-size` | error | application |  | Bundle too large |
 | `bundle-duplicate` | warning | application |  | Bundle twice |
 | `sources-file` | error | application |  | List of sources faulty |

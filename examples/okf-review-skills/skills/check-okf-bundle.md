@@ -1,13 +1,12 @@
 ---
-type: Skill
+type: OKF-Skill
 title: Check a bundle against OKF
 description: Use when someone asks whether a folder of Markdown pages or a bundle follows the Open Knowledge Format 0.3, or before a bundle is published or handed over. Checks the files against the rules of OKF and reports the findings with code and severity, without changing the bundle.
 tags: [skill, okf, conformance, review]
-generated: { by: claude-code/2.1.339, at: "2026-12-10T13:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
 x-okf-scp:
   id: urn:uuid:85450ed9-3291-4d0f-87bb-854d4a1b42e2
-  revision: 1
-  role: skill
+  revision: 2
   relations:
     requires:
       - ../reference/okf-checklist.md
@@ -62,6 +61,7 @@ Without a viewer, go through the
 4. Check provenance, trust and lifecycle of every concept.
 5. Resolve every link, image and path field.
 6. Check every concept of the type `Attested Computation`.
+7. Check every concept of the type `OKF-Map`, `OKF-Skill` or `OKF-Plugin`.
 
 In a large bundle, work folder by folder and keep a list of findings as
 you go. Do not stop at the first finding.

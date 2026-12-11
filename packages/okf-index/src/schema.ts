@@ -10,7 +10,7 @@
  * shown (`@okfmono/okf/trust`).
  */
 
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 
 export const SCHEMA = `
   CREATE TABLE meta (
@@ -94,7 +94,6 @@ export const SCHEMA = `
     scp_key TEXT,
     scp_revision INTEGER,
     scp_lang TEXT,
-    scp_role TEXT,
     scp_text TEXT,
     PRIMARY KEY (bundle, page_id),
     UNIQUE (bundle, route)
@@ -154,9 +153,10 @@ export const SCHEMA = `
     PRIMARY KEY (directory, key, lang)
   );
 
-  -- The entries of the maps of the profile, as a tree like the outline.
-  -- page_id is NULL for a folder without index.md; dir then names it.
-  CREATE TABLE scp_map_entry (
+  -- The entries of the maps (concepts of the type OKF-Map), as a tree like
+  -- the outline. page_id is NULL for a folder without index.md; dir then
+  -- names it.
+  CREATE TABLE map_entry (
     bundle TEXT NOT NULL,
     map_page TEXT NOT NULL,
     id INTEGER NOT NULL,

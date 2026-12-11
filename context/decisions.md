@@ -358,6 +358,27 @@ On 2026-12-06:
     repository. The user confirmed the details of determination FX
     ("Passt alles"), so FX is confirmed.
 
+73. **Three layers: the viewer, its extensions, the profile**
+    (2026-12-11). The OKF Viewer reads ordinary OKF bundles. Its
+    extensions are types the viewer treats in a special way: maps, skills,
+    plugins and, new, hazards as a type of their own beside the warnings
+    in the text. They do not hang on the profile, and the key `role` goes.
+    The OKF Structured Concept Profile keeps identity, the lifecycle with
+    revisions, the language and the relations, and gains a relation that
+    joins a hazard with any concept. The extensions and the profile are
+    to be switched on and off by the admin. The user confirmed every
+    recommendation of the concept on 2026-12-11 ("implement everything as
+    recommended"): the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and
+    `OKF-Hazard` by the key `type` of OKF, the relation `has-hazard` with
+    the inverse `hazard-of`, extensions built into the repository with a
+    register and switches at `/settings/extensions` (no code loaded at
+    run time), the word "extension" in the application because "plugin"
+    means the plugins for agents, links in the body where there is no
+    profile, a hard cut for `role`, and the warning blocks of the copies
+    with the profile as pages of the type `OKF-Hazard`. Four steps: types
+    in place of `role`, the register with the switches, hazards, moving
+    the profile out of the core. Step 1 is done (determination FY).
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -1537,4 +1558,34 @@ On 2026-12-08, confirmed with decision 47:
   read on 2026-12-10, and neither `claude plugin validate` nor Codex
   was run on the files.
 
-The next determination gets the letters FY.
+- **FY. Types in place of `role`** (decision 73, step 1): the names are
+  compared without regard to case and without spaces around them
+  (`extensionType()` in `extension-types.ts` of `@okfmono/okf`), and only
+  a concept counts. Maps are read in every bundle (`maps.ts`,
+  `ReadBundle.maps`), and their findings are `map-empty`, `map-entry` and
+  `map-cycle` with the rule "OKF-Map" in place of `scp-map-...`. The
+  profile is draft 0.2. The reader takes the versions 0.1 and 0.2 and
+  applies the same rules to both. The key `role` raises
+  `scp-role-retired` (info) on every concept that writes it, in place of
+  `scp-role-unknown`, and is ignored. The rule of the codes `scp-...` is
+  named "SCP 0.2". The index has schema 4: the column `scp_role` goes,
+  the table of the entries of a map is `map_entry`, and a page row says
+  what its type makes of it (`extension`). The questions about maps
+  moved from `profile` to `maps` of `@okfmono/okf-index`. `find_concept`
+  of MCP gives the `type` of a page in place of `role`, and `concept` of
+  `read_page` has no `role`. The panel "Concept" shows no role, since the
+  head line of a page shows its type. A plugin holds the skills its body
+  links and the skills of its `contains`. A skill takes along the
+  concepts its body links and those of its `requires`, but no map, skill
+  or plugin. So the page of the plugin "Conformance checks" names the
+  third skill without a link. The pages "Maps" and "Skills and plugins"
+  moved from the bundle of the profile to the new bundle
+  `manuals/okf-viewer-extensions`, with their concept ids and a higher
+  revision. The map pages of the examples have the type `OKF-Map` in
+  place of "Reading path" and "Table of contents", at the same revision,
+  since every copy changed alike. The page `unknown-role.md` of
+  `faulty-scp` is `retired-role.md`. The checks of maps moved from the
+  checklist of the profile to the checklist of OKF in
+  `examples/okf-review-skills`.
+
+The next determination gets the letters FZ.

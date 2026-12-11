@@ -3,10 +3,10 @@ type: Specification
 title: Relations
 description: "Classified links in the front matter: x-okf-scp.relations names how a concept relates to others, from a small vocabulary; one direction is written, the inverse is derived."
 tags: [profile, relations, links, graph]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T11:40:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
 x-okf-scp:
   id: urn:uuid:56bf80aa-de45-48c1-9189-b4f358848f0a
-  revision: 1
+  revision: 2
 ---
 
 # What a relation is
@@ -82,7 +82,8 @@ bundles. A target that leads to no concept is reported with
 # Relations and maps
 
 `contains` describes the **matter**: what is a part of what in the
-thing the bundle is about. A [map](maps.md) describes the **reading**:
+thing the bundle is about. A map, a concept of the type `OKF-Map`,
+describes the **reading**:
 in which order and below which heading the pages of a bundle are read.
 The two are independent: a map does not state `contains`, and a
 `contains` does not place a page in a map. A reader MAY offer the

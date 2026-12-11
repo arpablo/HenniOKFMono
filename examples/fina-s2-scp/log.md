@@ -1,7 +1,7 @@
 # Update Log
 
 ## 2026-12-10
-* **Create**: [Your first espresso](first-espresso.md), a reading path from unpacking the machine to the first cup. It is a map of the OKF Structured Concept Profile (`role: map`) and the same in both manuals.
+* **Create**: [Your first espresso](first-espresso.md), a reading path from unpacking the machine to the first cup. It is a map (`type: OKF-Map`) and the same in both manuals.
 
 ## 2026-12-09
 * **Create**: this copy of `fina-s2` with the OKF Structured Concept Profile, draft 0.1: the map `x-okf-scp` at the root (profile, language) and on every concept (concept id, revision). Nothing else is changed. Pages whose text is the same in both manuals carry the same concept id and revision; a page whose text differs for the Fina S2, if only in the name of the machine, is a concept of its own with an id of its own and the relation `variant-of` to its page of the Fina S1.

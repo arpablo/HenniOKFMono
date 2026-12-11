@@ -3,10 +3,10 @@ type: Specification
 title: Declaring the profile
 description: The root index.md names the version of the profile and the language of the bundle.
 tags: [profile, declaration, root]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T07:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
 x-okf-scp:
   id: urn:uuid:2e9b5d17-8a3c-4f60-9c4e-7b1a06d5f382
-  revision: 5
+  revision: 6
 ---
 
 # The block `x-okf-scp`
@@ -36,7 +36,7 @@ quoted string:
 okf_version: "0.3"
 title: Plant handbook
 x-okf-scp:
-  profile: "0.1"
+  profile: "0.2"
   lang: de
 ---
 ```

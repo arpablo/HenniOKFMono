@@ -576,6 +576,32 @@ bundles of an agent today, so this shows nowhere.
   `apps/bundle-viewer/test/app.test.ts`, the bundle in
   `tests/examples.test.ts`.
 
+## 2026-12-11: types in place of the role
+
+- **Decision 73:** the viewer, its extensions and the profile are three
+  layers. Step 1 of four is done: a map, a skill and a plugin are marked
+  by their type, `OKF-Map`, `OKF-Skill` and `OKF-Plugin`, in every
+  bundle. The register with the switches of the admin, the type
+  `OKF-Hazard` with the relation `has-hazard`, and moving the profile out
+  of the core follow (determination FY).
+- **`@okfmono/okf`:** `extension-types`, `maps` (`ReadBundle.maps`, the
+  findings `map-empty`, `map-entry`, `map-cycle`) and `cycles`. `scp`
+  reads draft 0.2 without `role` and reports `scp-role-retired`.
+- **`@okfmono/okf-index`:** schema 4, the module `maps`, `extension` of a
+  page row, the table `map_entry`.
+- **`@okfmono/okf-plugins`:** skills and plugins by their type. A plugin
+  holds the skills its body links, with or without the profile.
+- **`@okfmono/okf-mcp`, `@okfmono/okf-react`, OKF Viewer:** no role in
+  `read_page` and in the panel "Concept", the `type` in `find_concept`.
+- **`manuals/`:** the new bundle `okf-viewer-extensions` with the pages
+  "Maps" and "Skills and plugins" of the profile. The bundle of the
+  profile is draft 0.2. The manual, the article and the glossary follow.
+- **`examples/`:** ten maps, three skills and a plugin carry their type,
+  every bundle with the profile declares 0.2, `faulty-scp` shows
+  `scp-role-retired`.
+- **Tests:** `packages/okf/test/okf-maps.test.ts`, a bundle without the
+  profile in `packages/okf-plugins/test/plugins.test.ts`.
+
 ## Open
 
 - The bundle viewer is tested with small bundles
@@ -593,6 +619,11 @@ bundles of an agent today, so this shows nowhere.
 - The page of findings is tested in the browser with `faulty-okf` only;
   the four other faulty bundles in Vitest. The pictures `about.png` and
   `status.png` of the manual show the earlier list of findings.
+- Extensions: the admin cannot switch them yet, the type `OKF-Hazard`
+  and the relation `has-hazard` are not built, and the profile still
+  lies in the core packages (decision 73, steps 2 to 4). On a VPS the
+  admin sorts the bundle `okf-viewer-extensions` into its folder at
+  `/settings/folders`.
 - Plugins: the files follow the documentation of Claude Code and Codex
   and were not installed with either program. No browser test of
   `/plugins`. A plugin of Codex is updated by fetching the zip file

@@ -3,10 +3,10 @@ type: Reference
 title: Checklist of OKF 0.3
 description: What to check in a bundle against the Open Knowledge Format 0.3, in the order of a review, with the finding code and severity of each check and whether it decides conformance.
 tags: [reference, okf, conformance, checklist]
-generated: { by: claude-code/2.1.339, at: "2026-12-10T13:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
 x-okf-scp:
   id: urn:uuid:968d8998-d4ae-4bb3-9caf-5449d2ad1f20
-  revision: 1
+  revision: 2
 ---
 
 # Checklist of OKF 0.3
@@ -119,6 +119,25 @@ Only for a concept of the type `Attested Computation`.
 
 Never write or change a computation yourself, and never present a value
 as attested.
+
+## 6. Maps, skills and plugins
+
+These checks are no rules of OKF. The OKF Viewer knows three types by
+their name, and none of these findings decides conformance.
+
+| Check | Code | Severity |
+| --- | --- | --- |
+| The body of a concept of the type `OKF-Map` holds a list. | `map-empty` | warning |
+| Every item of that list begins with a link to a concept, a folder or a map of the bundle. | `map-entry` | warning |
+| Following the maps a map links never leads back to it. | `map-cycle` | warning |
+
+The viewer has no finding for skills and plugins. Check them all the
+same and name what you see as a remark.
+
+* A concept of the type `OKF-Skill` has a `description` that says when
+  it applies.
+* A concept of the type `OKF-Plugin` links at least one skill.
+* A page a skill needs for its work is linked in its body.
 
 ## What is no finding
 

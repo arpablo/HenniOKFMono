@@ -1,0 +1,34 @@
+---
+okf_version: "0.3"
+title: Extension types of the OKF Viewer
+description: "The types of concepts the OKF Viewer treats in a special way: a map, a skill and a plugin. The type of a page alone makes it one, so every bundle in the Open Knowledge Format can use them, with or without a profile."
+license: Apache-2.0
+x-okf-scp:
+  profile: "0.2"
+  lang: en
+---
+
+# Extension types of the OKF Viewer
+
+The [Open Knowledge Format](https://okf.md) leaves the `type` of a concept
+free. The OKF Viewer knows three types by their name and does more with a
+page of such a type than show it.
+
+| Type | What the page is | What the viewer does |
+| --- | --- | --- |
+| `OKF-Map` | a structure of the content of a bundle | offers it as a navigation beside the folders |
+| `OKF-Skill` | instructions for an agent | offers it in a plugin for Claude Code and Codex |
+| `OKF-Plugin` | a set of skills | offers it as a plugin of its own |
+
+The types are a convention of the viewer. They are no part of OKF and no
+part of the OKF Structured Concept Profile. A reader that does not know
+them shows such a page as any other.
+
+The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be read
+as in RFC 2119.
+
+# Pages
+
+* [Overview](overview.md) - How a type is recognised, what it needs and how it goes together with the OKF Structured Concept Profile.
+* [Maps](maps.md) - A concept of the type OKF-Map holds the structure of the content of a bundle as a nested list of links.
+* [Skills and plugins](skills-and-plugins.md) - A concept of the type OKF-Skill holds instructions for an agent, and a concept of the type OKF-Plugin links the skills that belong together.

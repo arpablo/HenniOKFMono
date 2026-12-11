@@ -52,12 +52,18 @@ a URN, with a revision and a language. \`read_page\` then gives
 pages (\`contains\`, \`part-of\`, \`variant-of\`, \`requires\`,
 \`see-also\` and their like), the copies in other bundles, the
 translations, and a page of a higher revision where there is one.
-\`find_concept\` finds every page of an id. \`bundle_maps\` gives the maps
-of a bundle, such as a reading path, in their order.
+\`find_concept\` finds every page of an id.
 
 - A copy with the same id, language and revision says the same as the page.
 - A page of a lower revision is older. Name the newer one when it exists.
 - A variant is another product or case, not the same one.
+
+## Maps
+
+A page of the type \`OKF-Map\` gives the pages of its bundle another order
+than the folders, such as a reading path. \`bundle_maps\` gives the maps of
+a bundle with their entries in order, in every bundle, with or without the
+profile.
 
 ## Report
 

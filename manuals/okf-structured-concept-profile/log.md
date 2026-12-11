@@ -1,13 +1,16 @@
 # Update Log
 
+## 2026-12-11
+* **Update**: draft 0.2. The key `role` is retired, and maps, skills and plugins are no part of the profile. Their `type` marks them (`OKF-Map`, `OKF-Skill`, `OKF-Plugin`), in a bundle with or without the profile. A reader reports `scp-role-retired` for a page that still writes the key. The pages "Maps" and "Skills and plugins" moved to the bundle "Extension types of the OKF Viewer" and keep their concept ids. [Overview](overview.md), [Consumers](rules/consumers.md), [Relations](rules/relations.md), [Declaring the profile](rules/declaration.md), [Examples](examples.md) and [Open questions](open-questions.md) follow.
+
 ## 2026-12-10
-* **Create**: [Skills and plugins](rules/skills-and-plugins.md): the roles `skill` and `plugin` in `x-okf-scp`. A plugin names its skills with `contains`, a skill may stand in several plugins, and each has its own revision. [Maps](rules/maps.md), [Overview](overview.md) and [Open questions](open-questions.md) follow.
+* **Create**: Skills and plugins: the roles `skill` and `plugin` in `x-okf-scp`. A plugin names its skills with `contains`, a skill may stand in several plugins, and each has its own revision. Maps, [Overview](overview.md) and [Open questions](open-questions.md) follow.
 
 ## 2026-12-09
 * **Update**: copies of a concept in several bundles: the same revision means the same text, else the warning `scp-revision-diverged` ([Concept id](rules/concept-id.md), [Consumers](rules/consumers.md)); among equal revisions the copy of the bundle the reader comes from; records stay with their bundle, and the other copies show how many there are ([Open questions](open-questions.md)).
 * **Update**: [Open questions](open-questions.md): that `contains` and maps are independent is decided.
 * **Create**: [Relations](rules/relations.md): `x-okf-scp.relations`, classified links from a vocabulary of five types with derived inverses, targets as paths or URNs, `supersedes` in step with `superseded_by` of OKF; `contains` independent of maps. [Overview](overview.md), [Consumers](rules/consumers.md) and [Open questions](open-questions.md) follow.
-* **Create**: [Maps](rules/maps.md): a concept marked with `role: map` in `x-okf-scp`, of any type, that holds the structure of the content of a bundle as a nested list of links; a bundle may hold several. [Overview](overview.md), [Consumers](rules/consumers.md) and [Open questions](open-questions.md) follow.
+* **Create**: Maps: a concept marked with `role: map` in `x-okf-scp`, of any type, that holds the structure of the content of a bundle as a nested list of links; a bundle may hold several. [Overview](overview.md), [Consumers](rules/consumers.md) and [Open questions](open-questions.md) follow.
 
 ## 2026-12-08
 * **Update**: the map of the profile is named `x-okf-scp` in place of `x-scp`, in two parts as OKF names extension keys. Every page follows, at a revision one higher.

@@ -4,7 +4,7 @@ title: Siebträger-Espressomaschine Fina S1 (SCP)
 description: "Bedienungsanleitung der Siebträger-Espressomaschine Fina S1 von Fina Kaffeetechnik, einem erfundenen Produkt: Sicherheit, die Maschine, Aufstellen, Bedienung, Reinigung und Pflege, Störungen und Anhang. Deutsche Fassung des Bundles fina-s1-scp."
 license: CC-BY-4.0
 x-okf-scp:
-  profile: "0.1"
+  profile: "0.2"
   lang: de
 ---
 

@@ -53,8 +53,9 @@ who use the viewer: the OKF Viewer Quickstart
 and OKF in plain words for beginners, the OKF Viewer Manual
 ([`henniokf-manual`](manuals/henniokf-manual/index.md)), the handbook for
 guests, users, admins and language models, with the quick installation
-and the installation with Docker, the article Introducing the OKF Viewer
-and the draft of the OKF Structured Concept Profile.
+and the installation with Docker, the article Introducing the OKF Viewer,
+the draft of the OKF Structured Concept Profile and the types of the
+extensions of the viewer, `OKF-Map`, `OKF-Skill` and `OKF-Plugin`.
 
 Licensed under the Apache License 2.0; see [LICENSE](LICENSE) and
 [NOTICE](NOTICE).
