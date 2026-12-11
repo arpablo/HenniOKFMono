@@ -6,7 +6,7 @@ tags: [Sicherheit, bestimmungsgemäße Verwendung]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:c7c09c4a-8dbc-4b38-90c9-0b07ec9b75ce
-  revision: 2
+  revision: 3
   lang: de
   relations:
     has-hazard:
@@ -30,3 +30,5 @@ Als nicht bestimmungsgemäß gilt insbesondere:
 - das Aufbrühen von löslichem Kaffee, Kakao oder Kaffeepads im Siebträger
 - der gewerbliche Dauerbetrieb, zum Beispiel in Gaststätten
 - Umbauten an der Maschine und Ersatzteile, die nicht von Fina stammen
+
+[Schäden durch falschen Gebrauch](hazards/damage-from-incorrect-use.md "embed")

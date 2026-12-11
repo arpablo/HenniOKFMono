@@ -110,6 +110,11 @@ x-okf-scp:
 - Raise the revision of a concept that gains or loses a hazard.
 - The rules are in `manuals/okf-viewer-extensions/hazards.md`, an
   example is `examples/fina-s1-scp/safety/hazards/`.
+- To show a hazard at the step it warns about, or to reuse any text,
+  embed it: a link with the title `embed` alone in its paragraph,
+  `[Hot surface](../safety/hazards/hot-surface.md "embed")`. Link the
+  copy in the language of the page, and only a concept of the same
+  bundle. The rules are in `manuals/okf-viewer-extensions/embeds.md`.
 
 ## Maps, skills and plugins (decision 73)
 

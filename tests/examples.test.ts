@@ -178,8 +178,9 @@ function hasHazardBlock(file: string): boolean {
 
 /**
  * The text of a page of an origin as its copy has it: without the safety
- * messages, which are pages of their own there. A message that was a step
- * of a list leaves the step, which the copy fills with a link to the hazard.
+ * messages, which are pages of their own there, and without the embeds
+ * that take those pages in where the messages stood. A message that was a
+ * step of a list leaves the step, which the copy fills with its embed.
  */
 function withoutHazards(value: string): string {
   return (
@@ -187,7 +188,8 @@ function withoutHazards(value: string): string {
       .replace(HAZARD_BLOCK, (_, indent: string, item?: string) =>
         item ? `${indent}${item}HAZARD\n\n` : "",
       )
-      .replace(/^(\d+\. )Mind the hazard \[.*$/m, "$1HAZARD")
+      .replace(/^(\d+\. )\[[^\]]*\]\([^)]*hazards\/[^)]* "embed"\)$/m, "$1HAZARD")
+      .replace(/^[ \t]*\[[^\]]*\]\([^)]*hazards\/[^)]* "embed"\)\n\n?/gm, "")
       .trimEnd() + "\n"
   );
 }
@@ -230,10 +232,11 @@ describe("the copies with the Structured Concept Profile", () => {
       expect(map.id, file).toMatch(
         /^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
       );
-      // A page whose safety messages moved to hazards changed, so its revision rose.
+      // A page whose safety messages moved to hazards changed, and again when
+      // it took them in as embeds, so its revision rose twice.
       const origin = path.join(EXAMPLES, copy.replace("-scp", ""), file);
       const changed = fs.existsSync(origin) && hasHazardBlock(origin);
-      expect(map.revision, file).toBe(changed ? 2 : 1);
+      expect(map.revision, file).toBe(changed ? 3 : 1);
       expect(ids.has(map.id), file).toBe(false);
       ids.add(map.id);
     }
@@ -406,7 +409,7 @@ describe("the four bundles with the profile in one bundle", () => {
       (f) => !(f.code === "link-broken" && /^fina-s2(-de)?\//.test(f.file ?? "")),
     );
     expect(other).toEqual([]);
-    expect(bundle.findings.length).toBe(12);
+    expect(bundle.findings.length).toBe(34);
   });
 });
 
@@ -455,6 +458,11 @@ const FAULTY_CODES: Record<string, string[]> = {
   ],
   "faulty-okf-no-index": ["index-missing", "okf-version-missing", "path-fallback"],
   "faulty-scp": [
+    "embed-cycle",
+    "embed-depth",
+    "embed-inline",
+    "embed-section",
+    "embed-target",
     "hazard-block",
     "hazard-image",
     "hazard-level",
@@ -462,6 +470,7 @@ const FAULTY_CODES: Record<string, string[]> = {
     "map-empty",
     "map-entry",
     "not-a-concept",
+    "scp-embed-language",
     "scp-hazard-target",
     "scp-id-duplicate",
     "scp-id-invalid",

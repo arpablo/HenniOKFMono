@@ -6,7 +6,7 @@ tags: [backflushing, blind basket, cleaning powder]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:7a101607-7f90-4820-8d60-694ff26d8eb0
-  revision: 2
+  revision: 3
   relations:
     has-hazard:
       - urn:uuid:8594dfdd-f70b-41bb-8fc3-3e7ff70780df
@@ -21,6 +21,8 @@ once a month with cleaning powder.
 ![The Fina S1 during backflushing, foam comes out at the group head](../images/backflushing.jpg)
 
 *Figure: Backflushing with the blind basket*
+
+[Risk of scalding during backflushing](../safety/hazards/risk-of-scalding-during-backflushing.md "embed")
 
 # Backflushing with cleaning powder
 

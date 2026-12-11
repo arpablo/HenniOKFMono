@@ -29,8 +29,8 @@ test.describe("as an admin", () => {
     await page.getByRole("link", { name: /^Extensions/ }).click();
     await expect(page).toHaveURL(new RegExp(`${EXTENSIONS}$`));
     await expect(page.locator("h1")).toHaveText("Extensions");
-    await expect(page.locator("[data-extension]")).toHaveCount(4);
-    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(4);
+    await expect(page.locator("[data-extension]")).toHaveCount(5);
+    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(5);
     await accessible(page);
     expect((await page.request.get("/plugins")).status()).toBe(200);
     expect(await (await page.request.get("/llms.txt")).text()).toContain("/plugins/install.md");
@@ -38,7 +38,7 @@ test.describe("as an admin", () => {
     await page.getByRole("button", { name: "Switch off Skills and plugins" }).click();
     const skills = page.locator('[data-extension="skills"]');
     await expect(skills).toHaveAttribute("data-on", "0");
-    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(3);
+    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(4);
     expect((await page.request.get("/plugins")).status()).toBe(404);
     expect((await page.request.get("/plugins/install.md")).status()).toBe(404);
     expect(await (await page.request.get("/llms.txt")).text()).not.toContain("plugins");
@@ -72,6 +72,7 @@ test.describe("as an admin", () => {
     await expect(page).toHaveURL(new RegExp(`${HAZARD}$`));
     await expect(page.locator("[data-okf-hazard]")).toHaveCount(1);
     await expect(page.locator("[data-hazard-of]").getByRole("link")).toHaveText([
+      "Mow the lawn",
       "Prune the roses",
     ]);
     await accessible(page);
@@ -99,12 +100,65 @@ test.describe("as an admin", () => {
     await expect(page.locator("[data-okf-hazard]")).toHaveCount(2);
   });
 
+  test("sets embeds in, shows them as links on request and while the extension is off", async ({
+    page,
+  }) => {
+    const MOWING = "/bundles/garden-guide/read/mowing";
+    // The hazard stands in the text as its box, the section in a frame.
+    await page.goto(MOWING);
+    const body = page.locator("[data-comment-body]");
+    await expect(body.locator("[data-okf-embed]")).toHaveCount(2);
+    await expect(body.locator('[data-okf-hazard="caution"]')).toContainText("Wear gloves.");
+    await expect(page.locator("[data-page-hazards]")).toHaveCount(0);
+    const frame = body.locator("aside.okf-embed");
+    await expect(frame).toContainText("Embedded from");
+    await expect(frame).toContainText("Water the beds in the early morning");
+    await expect(frame.getByRole("link", { name: "Water the beds" })).toHaveAttribute(
+      "href",
+      "/bundles/garden-guide/read/watering#when",
+    );
+    await accessible(page);
+    // The page that is taken in says by whom, in its panel.
+    await page.goto("/bundles/garden-guide/read/watering");
+    await expect(page.locator('.okf-linked-from [data-kind="embed"] a')).toHaveText([
+      "Mow the lawn",
+    ]);
+
+    // As links: the choice stays with the reader.
+    await page.goto(MOWING);
+    await page.getByRole("button", { name: "Source" }).click();
+    await expect(body.locator("[data-okf-embed]")).toHaveCount(0);
+    await expect(body.getByRole("link", { name: "When to water" })).toBeVisible();
+    await expect(page.locator("[data-page-hazards] [data-okf-hazard]")).toHaveCount(1);
+    await page.reload();
+    await expect(page.getByRole("button", { name: "Source" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await page.getByRole("button", { name: "Resolved" }).click();
+    await expect(body.locator("[data-okf-embed]")).toHaveCount(2);
+
+    await page.goto(EXTENSIONS);
+    await page.getByRole("button", { name: "Switch off Embeds" }).click();
+    await expect(page.locator('[data-extension="embeds"]')).toHaveAttribute("data-on", "0");
+    await page.goto(MOWING);
+    await expect(body.locator("[data-okf-embed]")).toHaveCount(0);
+    await expect(page.locator(".okf-embed-view")).toHaveCount(0);
+    await expect(body.getByRole("link", { name: "When to water" })).toBeVisible();
+
+    await page.goto(EXTENSIONS);
+    await page.getByRole("button", { name: "Switch on Embeds" }).click();
+    await expect(page.locator('[data-extension="embeds"]')).toHaveAttribute("data-on", "1");
+    await page.goto(MOWING);
+    await expect(body.locator("[data-okf-embed]")).toHaveCount(2);
+  });
+
   test("switches the maps off and on again", async ({ page }) => {
     await page.goto(EXTENSIONS);
     await page.getByRole("button", { name: "Switch off Maps" }).click();
     await expect(page.locator('[data-extension="maps"]')).toHaveAttribute("data-on", "0");
     await page.getByRole("button", { name: "Switch on Maps" }).click();
     await expect(page.locator('[data-extension="maps"]')).toHaveAttribute("data-on", "1");
-    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(4);
+    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(5);
   });
 });

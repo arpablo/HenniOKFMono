@@ -6,7 +6,7 @@ tags: [Rückspülen, Blindsieb, Reinigungspulver]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:33197169-8c26-4dcc-aec6-285dc1894ca4
-  revision: 2
+  revision: 3
   lang: de
   relations:
     has-hazard:
@@ -23,6 +23,8 @@ mit Reinigungspulver.
 ![Die Fina S2 beim Rückspülen, an der Brühgruppe tritt Schaum aus](../images/backflushing.jpg)
 
 *Abbildung: Rückspülen mit dem Blindsieb*
+
+[Verbrühungsgefahr beim Rückspülen](../safety/hazards/risk-of-scalding-during-backflushing.md "embed")
 
 # Mit Reinigungspulver rückspülen
 

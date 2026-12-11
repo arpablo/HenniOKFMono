@@ -385,6 +385,20 @@ On 2026-12-06:
     the profile the third, with many more screenshots than before. The
     documentation follows the rebuild. Determination GC.
 
+75. **Embeds as an extension** (2026-12-11): a page takes in the text of
+    another concept of its bundle, and the bundle stays plain OKF. The
+    user asked for an extension "embeddings" with a reading mode
+    "resolved" and confirmed all six recommendations of the concept on
+    2026-12-11 ("I accept your recommendations for all decisions"). The
+    syntax is a link with the title `embed` alone in its paragraph. The
+    extension is called `embeds`, "Embeds" and "Einbettungen". "Resolved"
+    is the reading mode while the extension is on, with "Source" to
+    choose. At most three levels are resolved, as a fixed number.
+    Comments belong to the page a text comes from. With the profile the
+    link is taken as written, and a link to the wrong language is a
+    finding. Four steps: the reading core, the viewer, MCP, the examples
+    with the documentation. Determination GD.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -1659,4 +1673,42 @@ On 2026-12-08, confirmed with decision 47:
   the rebuild there. The screenshots are not part of
   `manual-screenshots.mjs`.
 
-The next determination gets the letters GD.
+- **GD. Embeds** (decision 75): `@okfmono/okf/embeds` reads them, and the
+  extension `embeds` stands in the register between `hazards` and `scp`.
+  The title is compared without regard to case, and a reference-style
+  link whose definition has it counts. The paragraph may stand in a list
+  item. Only a concept of the same bundle is embedded. With a fragment
+  the section under the heading of that ID is taken, the heading
+  included, else the body without the heading that became the title.
+  Findings, all warnings: `embed-inline`, `embed-target`,
+  `embed-section`, `embed-cycle`, `embed-depth` and, from
+  `@okfmono/okf-scp` while both extensions are on, `scp-embed-language`.
+  A broken target stays `link-broken` alone. A circle is reported once,
+  at its first page, and a chain that is too deep at the page where it
+  begins. An embed is an edge of the kind `link` as before and one of
+  the kind `embed` besides, so the index keeps schema 5 and a hazard
+  that is embedded belongs to its page as a linked one does. "Linked
+  from" lists a page that embeds under "Embed it" and not again among
+  the links. The viewer resolves when it renders a page and stores no
+  resolved text. The frame names the target with its badges, its
+  revision and the open comments the reader may see. A target of the
+  type `OKF-Hazard` stands as its box in place of the frame while
+  Hazards is on, and the page then leaves that hazard out of the boxes
+  above its body. The headings of a text stand one level below the
+  heading of the top level under which its embed stands. Footnotes of a
+  text set in are not joined to sources. The switch "Embeds" shows only
+  on a page with at least one embed, the choice lies in the cookie
+  `okf-embeds` for a year and holds for every page. MCP gives `embeds`
+  in `read_page` and, with `resolved: true`, `resolved`, the body with
+  the texts set in between the comments `<!-- embed: <file> -->` and
+  `<!-- /embed: <file> -->`. `text` stays the file. In the examples with
+  the profile each of the twelve pages per manual embeds its hazards
+  where the blocks stood and carries revision 3. The German copies got
+  the embeds at the same paragraphs. In `fina-scp-combined` a page of
+  the Fina S2 keeps the text of its former bundle, so an embed of a
+  hazard that stands only with the Fina S1 is a broken link there, 34
+  broken links in place of 12. The articles of `introducing-henniokf`
+  still speak of four switches. The picture `extensions.png` of the
+  manual shows four, and the page says so.
+
+The next determination gets the letters GE.

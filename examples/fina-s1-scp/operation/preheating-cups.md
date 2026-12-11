@@ -6,7 +6,7 @@ tags: [cups, cup tray]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:cbe1990d-b4a6-4598-9412-583e9622ac86
-  revision: 2
+  revision: 3
   relations:
     has-hazard:
       - urn:uuid:0c317b04-6663-411f-bd5a-0b664a0e1feb
@@ -31,3 +31,5 @@ the machine on, put the cups on it with the opening facing down. After
 3. Pour the water out after 30 seconds.
 
 **Result:** The cup is preheated.
+
+[Scratches and breakage](../safety/hazards/scratches-and-breakage.md "embed")

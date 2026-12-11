@@ -670,7 +670,33 @@ bundles of an agent today, so this shows nowhere.
 - **Screenshots:** every picture of the two handbooks is taken anew. The
   pictures of the article `introducing-henniokf` are left as they were.
 
+## 2026-12-11: embeds
+
+- **Decision 75:** a page takes in the text of another concept with a
+  link of the title `embed` alone in its paragraph (determination GD).
+- **`@okfmono/okf`:** `embeds`, the extension `embeds`, the edge kind
+  `embed`, the findings `embed-...`, and `headingId()` and `sections()`
+  in `markdown`.
+- **`@okfmono/okf-scp`:** the finding `scp-embed-language`.
+- **`@okfmono/okf-react`:** `embed-frame`, `RenderContext.embed` and
+  `headingShift`, the group "Embed it" of "Linked from".
+- **`@okfmono/okf-mcp`:** `embeds` and `resolved` in `read_page`.
+- **OKF Viewer:** embeds set in on the reading page, the switch
+  "Embeds" with "Resolved" and "Source", the cookie `okf-embeds`.
+- **`examples/`:** the copies with the profile embed their hazards where
+  the blocks stood, `faulty-scp/embeds/` shows the findings.
+- **`manuals/`:** "Embeds" in `okf-viewer-extensions`, "Embedded texts"
+  in the manual.
+- **Tests:** `packages/okf/test/okf-embeds.test.ts`,
+  `packages/okf-scp/test/embed-language.test.ts`, the embeds in
+  `e2e/extensions.spec.ts`.
+
 ## Open
+
+- Embeds: no embed across bundles and none of an address in the web. A
+  page of the Fina S2 in `fina-scp-combined` shows its embed of a shared
+  hazard as a broken link. The articles of `introducing-henniokf` and
+  the picture `extensions.png` of the manual show four extensions.
 
 - The tables and the questions of the profile lie in
   `@okfmono/okf-index`, its finding codes and its entry of the register

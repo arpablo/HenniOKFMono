@@ -51,6 +51,7 @@ export const en = {
       maps: "Maps",
       skills: "Skills and plugins",
       hazards: "Hazards",
+      embeds: "Embeds",
       scp: "Structured Concept Profile",
     },
     texts: {
@@ -59,6 +60,8 @@ export const en = {
         "Pages of the types OKF-Skill and OKF-Plugin hold instructions for an agent. The viewer offers them as plugins for Claude Code and Codex.",
       hazards:
         "A page of the type OKF-Hazard is a safety message. The viewer shows it as a box with its signal word, on its own page and on every page it belongs to. Blocks of the language warning in a text become such boxes too.",
+      embeds:
+        "A link with the title embed that stands alone in its paragraph takes in the text of the concept it leads to. The viewer shows that text in its place, and a hazard as its box. Every other reader shows the link.",
       scp: "Concept ids, revisions, languages and relations between concepts. The viewer shows copies, translations and newer revisions of a page.",
     },
   },

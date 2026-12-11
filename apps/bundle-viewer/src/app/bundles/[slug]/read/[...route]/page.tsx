@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { decodeSegments } from "@okfmono/okf/addresses";
-import { commentsOnCopies } from "@okfmono/okf-comments/comments";
-import { pageByRoute } from "@okfmono/okf-index/read";
+import { commentsOnCopies, listComments } from "@okfmono/okf-comments/comments";
+import { extensionOn, pageByRoute } from "@okfmono/okf-index/read";
+import { bundleView } from "@okfmono/okf-index/view";
 import { currentVisitor } from "@okfmono/okf-next/session";
 import { Comments } from "../../../../../components/comments";
+import { embeddedPages } from "../../../../../components/embeds";
 import { NotConfiguredNotice } from "../../../../../components/notices";
 import { ReadingPage } from "../../../../../components/reading-page";
 import { getTexts } from "../../../../../i18n/server";
 import { mapParam } from "../../../../../lib/addresses";
+import { getEmbedView } from "../../../../../lib/embed-view";
+import { setEmbedView } from "../../../../actions";
 import { bundleOf, loadLibrary } from "../../../../../lib/load";
 
 export const dynamic = "force-dynamic";
@@ -45,6 +49,19 @@ export default async function Page({ params, searchParams }: Props) {
   const copyComments = page?.scp?.id
     ? await commentsOnCopies(await currentVisitor(), bundle.slug, page.route).catch(() => [])
     : [];
+  // A comment stays with the concept it was written on; a page that takes
+  // the concept in only says how many there are.
+  const embedComments = new Map<string, number>();
+  if (page && extensionOn("embeds")) {
+    const visitor = await currentVisitor();
+    for (const p of embeddedPages(bundle, bundleView(bundle), page)) {
+      const open = await listComments(visitor, {
+        page: { bundle: bundle.slug, route: p.route },
+        states: ["open"],
+      }).catch(() => []);
+      embedComments.set(p.file, open.length);
+    }
+  }
   return (
     <ReadingPage
       bundle={bundle}
@@ -53,6 +70,7 @@ export default async function Page({ params, searchParams }: Props) {
       comments={comments}
       copyComments={copyComments}
       map={mapParam(await searchParams)}
+      embeds={{ view: await getEmbedView(), action: setEmbedView, comments: embedComments }}
       locale={locale}
       t={t}
     />

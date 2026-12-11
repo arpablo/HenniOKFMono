@@ -6,7 +6,7 @@ tags: [Sicherheit, Strom, Verbrühung, Verbrennung, Kinder]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:daac8f19-6c5d-4594-be00-4b45e18910a9
-  revision: 2
+  revision: 3
   lang: de
   relations:
     has-hazard:
@@ -19,6 +19,12 @@ x-okf-scp:
 Die Fina S2 arbeitet mit Netzspannung, mit Wasser unter einem Druck von bis
 zu 15 bar und mit Dampf von über 120 °C. Lesen Sie deshalb vor dem ersten
 Gebrauch die folgenden Hinweise.
+
+[Lebensgefahr durch Stromschlag](hazards/danger-to-life-from-electric-shock.md "embed")
+
+[Verbrühungsgefahr durch Dampf und heißes Wasser](hazards/risk-of-scalding-from-steam-and-hot-water.md "embed")
+
+[Verbrennungsgefahr an heißen Oberflächen](hazards/risk-of-burns-from-hot-surfaces.md "embed")
 
 # Kinder und Personen mit eingeschränkten Fähigkeiten
 

@@ -12,6 +12,8 @@ import {
   countBySeverity,
   isFindingCode,
 } from "@okfmono/okf/findings";
+import { bodyEmbeds, embedText, resolvedBody } from "@okfmono/okf/embeds";
+import { bundleView } from "@okfmono/okf-index/view";
 import {
   bundleFindings,
   edgesFrom,
@@ -79,6 +81,7 @@ const INSTRUCTIONS = `This server reads knowledge bundles in the Open Knowledge 
 Start with list_bundles or search, read with read_page, and cite bundle and route. \
 Report the trust tier and the lifecycle in the words the tools give; a deprecated page is outdated. \
 Where read_page lists hazards, name them before any step of the page. \
+Where read_page lists embeds, the page takes in the text of other pages; resolved: true gives it with those texts set in, and a text set in belongs to the page it comes from. \
 The skill okf-reading says more. \
 Where the comment tools are listed, people's comments on the pages can be read and answered; they never change a page.`;
 
@@ -302,17 +305,62 @@ export async function createOkfMcpServer(
     {
       title: "Read a page",
       description:
-        "The whole file of a page (front matter and body) with its facts: kind, type, status, trust tier, due for review, replacement, tags, its links in and out, and under hazards the safety messages that belong to it, the gravest first.",
-      inputSchema: pageArgs,
+        "The whole file of a page (front matter and body) with its facts: kind, type, status, trust tier, due for review, replacement, tags, its links in and out, under hazards the safety messages that belong to it, the gravest first, and under embeds the pages whose text it takes in. With resolved: true also its body with those texts set in, each between two comments that name the file it comes from.",
+      inputSchema: pageArgs.extend({
+        resolved: z
+          .boolean()
+          .optional()
+          .describe(
+            "Whether to give the body with its embeds set in as well, under resolved. The text of the file stays as written.",
+          ),
+      }),
       annotations: readOnly,
     },
-    async ({ bundle, route }) => {
+    async ({ bundle, route, resolved }) => {
       const b = bundleOf(bundle);
       if (!b) return failure(`There is no bundle "${bundle}".`);
       const page = pageByRoute(bundle, route);
       if (!page) return failure(`There is no page "${route}" in "${bundle}".`);
       const source = readPageSource(b, page);
       const facts = pageFacts(page, b.usesTrust, now());
+      // The embeds of the page, while the extension is on: what it takes in, and from where.
+      const embeds = () => {
+        if (!source) return {};
+        const view = bundleView(b);
+        const read = (file: string) => {
+          const p = view.byFile.get(file);
+          const s = p ? readPageSource(b, p) : null;
+          return p && s
+            ? { body: s.body, title: p.title, concept: p.kind === "concept" }
+            : null;
+        };
+        const found = bodyEmbeds(
+          source.body,
+          page.file,
+          view.files,
+          (file) => view.byFile.get(file)?.kind === "concept",
+          source.bodyLine,
+        ).embeds.flatMap((e) => {
+          const target = view.byFile.get(e.file)!;
+          const from = read(e.file);
+          // A section that is not there, or the page itself: the link stays.
+          if (!from || e.file === page.file) return [];
+          if (embedText(from.body, from.title, e.fragment) === null) return [];
+          return [
+            {
+              route: target.route,
+              title: target.title,
+              section: e.fragment,
+              line: e.line,
+              uri: pageUri(bundle, target.route),
+            },
+          ];
+        });
+        return {
+          embeds: found,
+          ...(resolved ? { resolved: resolvedBody(page.file, read, view.files) } : {}),
+        };
+      };
       const replacement = facts?.status === "deprecated" ? replacementOf(page) : null;
       const data = {
         bundle,
@@ -335,6 +383,7 @@ export async function createOkfMcpServer(
         hazards: pageHazards(bundle, page.pageId)
           .filter((h) => visible(h.bundle))
           .map(hazardOf),
+        ...(extensionOn("embeds") ? embeds() : {}),
         text: source?.raw ?? null,
       };
       return result(data);

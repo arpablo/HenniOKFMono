@@ -6,7 +6,7 @@ tags: [Wassertank, Trinkwasser]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:bb1763a6-046d-426b-bbf4-1a6ea7a88359
-  revision: 2
+  revision: 3
   relations:
     has-hazard:
       - urn:uuid:e355a826-1ba4-4d83-b9a4-6f981cfbdbb1
@@ -39,3 +39,5 @@ und fördert Keime.
 
 **Ergebnis:** Der Tank ist gefüllt. Hat der Tropfen im Display vorher
 geblinkt, erlischt er.
+
+[Schäden an der Pumpe](../safety/hazards/damage-to-the-pump.md "embed")

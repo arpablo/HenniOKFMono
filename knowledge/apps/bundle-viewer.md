@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T13:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T14:00:00Z" }
 ---
 
 # What it is for
@@ -292,7 +292,9 @@ While Skills and plugins is off, the menu has no entry "Plugins", the page
 bundle offers no "Contents by" and MCP has no tool `bundle_maps`. While
 Hazards is off, a page of the type `OKF-Hazard` shows as any page, a
 block `warning` shows as code, `/bundles/<slug>/hazards` answers 404 and
-MCP has no tool `bundle_hazards`. While the
+MCP has no tool `bundle_hazards`. While Embeds is off, an embed shows as
+the link it is, no page has the switch "Embeds", and `read_page` of MCP
+gives neither `embeds` nor `resolved`. While the
 profile is off, no page shows the panel "Concept", `/concept/<id>` answers
 404 and MCP has no tool `find_concept`. Comments and ratings stay on their
 pages through the address they were last seen at
@@ -311,6 +313,35 @@ gravest first, the title leading to the page of the hazard
 language `warning` in any body shows as a box too. The bar of a bundle
 with hazards has the tool "Hazards", which leads to
 `/bundles/<slug>/hazards`.
+
+# Embeds
+
+A link with the title `embed` that stands alone in its paragraph is an
+embed (`embeds` of [@okfmono/okf](../packages/okf.md)). The reading page
+sets the text of the concept it leads to in its place
+(`src/components/embeds.tsx`). `embedder()` gives `RenderContext.embed` of
+the renderer. It reads the target from its own file, takes the whole body
+without the title or one section, and renders it with a context of its
+own, so that links and images resolve from the target and its places
+carry no IDs. An embed inside that text is set in the same way, up to
+three levels deep and never a page that is being set in already
+(`mayEmbed()`). What cannot be set in stays a link.
+
+The text stands in `EmbedFrame` of
+[@okfmono/okf-react](../packages/okf-react.md), with the badges of the
+target, its revision in a bundle with the profile and the number of open
+comments the reader may see on it. The route counts them before it
+renders (`embeddedPages()`, `listComments()` of
+[@okfmono/okf-comments](../packages/okf-comments.md)). A target of the
+type `OKF-Hazard` stands as its `HazardBox` while Hazards is on, and the
+page then leaves it out of the boxes above its body. The headings of the
+text stand one level below the heading under which the embed stands.
+
+A page with at least one embed shows the switch "Embeds" with "Resolved"
+and "Source" beside the button of its panel. The server action
+`setEmbedView` keeps the choice in the cookie `okf-embeds` for a year
+(`src/lib/embed-view.ts`). "Resolved" is the view without a cookie. The
+page of a target lists the pages that embed it under "Linked from".
 
 # The folders in the settings
 
@@ -606,7 +637,9 @@ interface, run it again.
   others: a guest and a user who do not reach `/settings/extensions`, and
   the admin who switches Skills and plugins off, finds `/plugins` gone and
   switches it on again, then the same for Maps, and who sees the hazards of
-  the garden guide as boxes, switches Hazards off and sees plain pages.
+  the garden guide as boxes, switches Hazards off and sees plain pages,
+  and who reads a page with two embeds, chooses "Source", finds the choice
+  kept, and switches Embeds off and on.
   `e2e/sources.spec.ts` and `e2e/folders.spec.ts` run in the project
   "settings" after all others, because a new source or folder is seen by
   every request that follows. The sources: a guest

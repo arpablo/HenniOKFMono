@@ -75,6 +75,18 @@ what follows from it and how to avoid it. \`bundle_hazards\` gives every
 hazard of a bundle with the pages it belongs to. A hazard of a part is not
 by itself a hazard of the whole.
 
+## Embeds
+
+A link with the title \`embed\` that stands alone in its paragraph takes in
+the text of the page it leads to. \`read_page\` lists under \`embeds\` the
+pages a page takes in, each with its route, the section if only one is
+meant, and the line of the link. \`text\` stays the file as written. With
+\`resolved: true\` the answer holds under \`resolved\` the body with those
+texts set in, each between the comments \`<!-- embed: <file> -->\` and
+\`<!-- /embed: <file> -->\`. What stands between them belongs to that file:
+cite it with the route of its own page, resolve its links from there, and
+write a comment on it at that page.
+
 ## Report
 
 - Cite every statement with its bundle and route.
