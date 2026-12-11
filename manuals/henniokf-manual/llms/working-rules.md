@@ -3,7 +3,7 @@ type: Guide
 title: Working rules
 description: How an agent reads well, cites, reports trust and comments.
 tags: [manual, llms, rules]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T13:00:00Z" }
 ---
 
 # Reading well
@@ -23,6 +23,9 @@ generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
   "approved" or "attested".
 - A deprecated page is outdated: say so, and read its replacement.
 - A page due for review may be outdated; a draft is not final.
+- Name the hazards of a page. `read_page` lists them under `hazards`,
+  the gravest first. Give the level and the message of each before the
+  steps it concerns, and never leave one out to keep an answer short.
 - When the bundles do not answer the question, say so instead of filling
   the gap.
 

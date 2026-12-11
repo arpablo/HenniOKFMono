@@ -1,5 +1,8 @@
 # Changes to this bundle
 
+## 2026-12-11
+* **Update**: [Using it every day](using-it.md) explains safety messages and reading paths, and the [Glossary](glossary.md) gains Extension, Hazard and Map. Every picture is taken anew.
+
 ## 2026-12-09
 * **Update**: [Using it every day](using-it.md): the **i** in the header leads to the welcome page; "About this viewer" stands at the foot of every page.
 * **Update**: the application is named OKF Viewer, the bundle OKF Viewer Quickstart; [Installing it](installing.md) starts the source code with `npm run viewer` and a path.

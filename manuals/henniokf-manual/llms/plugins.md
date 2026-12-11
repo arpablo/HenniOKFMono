@@ -3,7 +3,7 @@ type: Guide
 title: Skills as plugins
 description: How the viewer turns the skills of a bundle into plugins for Claude Code and Codex, where it offers them and how an agent loads one.
 tags: [manual, llms, plugins, skills]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T13:00:00Z" }
 ---
 
 # What a skill and a plugin are here
@@ -28,6 +28,8 @@ The bundle "Review skills for OKF bundles" in the folder SCP Samples is
 an example. It gives two plugins.
 
 # Where to find them
+
+![The page Plugins with the commands for Claude Code and Codex](../images/plugins.png)
 
 The page **Plugins** under "Explore" lists every plugin of the viewer
 with its skills, and shows the commands with the address of your viewer
