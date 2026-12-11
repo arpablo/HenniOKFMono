@@ -3,7 +3,7 @@ type: Article
 title: "Same page, new place, same name"
 description: "Why I wrote the OKF Structured Concept Profile, a small and optional extension of the Open Knowledge Format. What it adds, what it is good for in the OKF Viewer and for AI agents, and why it does not make OKF complicated."
 tags: [okf, profile, identity, agents, knowledge]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T09:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:30:00Z" }
 ---
 
 ![Two espresso machines of brushed steel side by side, the same walnut tag with the number 4827 hanging on both](images/photo-two-machines.jpg)
@@ -68,7 +68,7 @@ key `x-okf-scp`.
 | `id` | the [concept id](glossary.md#concept-id), a lasting name for the concept, written as a URN |
 | `revision` | the [revision](glossary.md#revision), a number that goes up when the meaning changes |
 | `lang` | the language of the page, where it differs from the bundle |
-| `relations` | [relations](glossary.md#relation) to other concepts, such as contains, supersedes, variant-of, requires and see-also |
+| `relations` | [relations](glossary.md#relation) to other concepts, such as contains, supersedes, variant-of, requires, see-also and has-hazard |
 
 The root `index.md` of the bundle says that the profile is used, and in
 which language the bundle is written.
@@ -107,10 +107,8 @@ file, no new syntax in the text and no new meaning for a key of OKF.
 
 # Still plain OKF
 
-In my first article I wrote that I had extensions of the format removed
-again on the first day, and that the OKF Viewer reads OKF as the
-standard defines it. I still think that was right. So how does a profile
-fit?
+In the first part I wrote that the OKF Viewer reads OKF as the standard
+defines it. So how does a profile fit?
 
 OKF itself has a door for this. A producer may add extension keys that
 begin with `x-`, at any level, and a reader must never reject them. The
@@ -123,7 +121,7 @@ more entry in the front matter. A reader that knows the profile gets
 more out of the same files. Nobody has to convert anything, and no
 bundle stops working anywhere.
 
-# Five ideas, each small
+# Four ideas, each small
 
 ## A name that lasts
 
@@ -188,19 +186,6 @@ revision tells whether a translation is up to date. A German page at
 revision 2 beside an English one at revision 3 is outdated, and a reader
 can say so.
 
-## Maps beside the folders
-
-The folders of a bundle and their `index.md` files are one way to read
-it. Often you want another, such as a reading path for beginners, the
-pages of one audience or a quick guide. A [map](glossary.md#map) is an
-ordinary concept of the type `OKF-Map` whose text is a nested list of
-links. Any reader shows it as a page with working links. The OKF Viewer
-offers it as a navigation of its own, beside the folders. A map is no
-part of the profile and works in every bundle. Draft 0.1 marked it with
-a key `role`, and draft 0.2 leaves that to the type. With the profile a
-map has an id and a revision like every other concept, so it can be
-translated, commented on and changed with care.
-
 ## Relations with a name
 
 A link in the text says only that two pages are connected. A relation
@@ -214,6 +199,9 @@ says how. The vocabulary is short on purpose.
   edition or case, like the twenty pages of the Fina S2.
 - **requires** and **required-by**. Read or do that first.
 - **see-also**. Worth reading beside it.
+- **has-hazard** and **hazard-of**. A safety message of the type
+  `OKF-Hazard` belongs to this concept, as the
+  [second part](extensions.md) shows.
 
 The author writes a relation once, on the concept it belongs to best,
 and the reader works out the other direction. A target is a path in the
@@ -221,17 +209,18 @@ bundle or a concept id, which can reach into another bundle.
 
 # The profile in the OKF Viewer
 
-The specification is written as an OKF bundle of its own, draft 0.2, and
-the two espresso machines exist as example bundles that use it. The
-viewer learns the profile in steps, and the first ones are built. It
-reads and checks the profile, shows the concept of a page in the panel
-*About the page*, and has an address for every concept id. The rest of
-this section is what the profile is meant to do and is still being
-built.
+The specification is written as an OKF bundle of its own, and the
+espresso machines exist as example bundles that use it, in English and
+in German. In the OKF Viewer the profile is one of the four
+[extensions](glossary.md#extension), and the admin can switch it off.
 
 **The concept in the panel.** Beside the details of a page, the panel
-shows its concept id, its revision and its language. Below them stand the relations in both directions, with their
-names, such as contains, part of, variant of and has the variant.
+shows its concept id, its revision and its language. Below them stand
+the relations in both directions, with their names, such as contains,
+part of, variant of and has the variant, and the copies and
+translations of the concept.
+
+![The panel About the page of the procedure Descaling. The section Concept shows the concept id, revision 2, the language, two hazards, a variant in the Fina S2 manual, a copy and a German translation](images/ext-concept-panel.png)
 
 **An address that survives moves.** A concept with an id has an address
 built from it. It leads to the page with the highest revision, in the
@@ -239,27 +228,18 @@ language of the reader where one fits. A link to it in a mail or a
 ticket keeps working after a reorganisation of the bundle. Where several
 pages carry the id, the address lists them all.
 
-**A page that keeps its comments.** This is the next step. Comments,
-ratings and favorites are to hang on the bundle and the id, so that they
-stay when the page moves. A concept without an id stays named by its
-path, as before.
+**A page that keeps its comments.** Comments, ratings and favorites hang
+on the bundle and the id, so they stay when the page moves. A concept
+without an id is named by its path, as in plain OKF.
 
 **Copies that know about each other.** On "Daily cleaning" of the Fina
-S2 the viewer is to say how many comments the same concept has in the
-Fina S1, such as "2 comments in Fina S1". The comments stay in the
-bundle they were written in. The other copy only points to them. A
-comment is to note the revision it was written on, so the viewer can
-say "written on revision 2, the page is now at revision 4".
+S2 the viewer says that the same concept stands in the Fina S1, and how
+many open comments it has there. The comments stay in the bundle they
+were written in. The other copy only points to them.
 
-**Translations a click away.** A page is to offer its other languages,
-and say when a translation lags behind.
-
-**Maps as navigation.** The maps of a bundle are to stand beside its
-table of contents, each as a way through the bundle of its own.
-
-**Relations in the graph.** The graph is to draw relations as edges of
-their kind, so the Fina S2 shows at a glance which of its pages are
-variants and which are shared.
+**Translations a click away.** A page offers its other languages. When
+its concept has a higher revision elsewhere, a notice above the text
+says so and links the newer page.
 
 **Findings, never refusals.** As for OKF itself, the viewer never
 rejects a bundle because of the profile. An id that is no URN, two
@@ -297,10 +277,11 @@ text.
 by their id, an agent can read the English page and point a German
 reader to the German one, and say when that one is behind.
 
-The OKF Viewer already gives agents a door, the MCP endpoint, through
-which they search, read pages with their trust tier and comment. The
-profile is meant to come through the same door, with lookups by id and
-the relations of a page among the things an agent reads.
+The OKF Viewer gives agents a door, the MCP endpoint, through which they
+search, read pages with their trust tier and comment. The profile comes
+through the same door. The tool `find_concept` looks a concept up by its
+id, and `read_page` names the id, revision, language and relations of a
+page.
 
 # Does it get too complex?
 
@@ -319,7 +300,7 @@ place across moves. Most authors will never need more.
 **It is valid OKF, always.** There is no moment at which a bundle is
 "half converted". Every step is an ordinary OKF bundle.
 
-**The vocabulary is closed.** Four keys and five relations. No
+**The vocabulary is closed.** Four keys and six relations. No
 ontology to learn, no schema to design. What is not needed to tell
 identity, change and language apart is left out.
 
@@ -333,9 +314,9 @@ The profile is a draft. Several of its rules are my best guess and are
 waiting for confirmation, such as the exact list of finding codes. Some
 questions are still open. Should a concept name its original
 language? May a link in the text point to a concept id? Which further
-relations are needed? In the viewer,
-comments on the concept id, maps as navigation and relations in the
-graph are still to come.
+relations are needed? In the viewer, the graph does not draw relations
+as edges of their kind yet, and a comment does not note the revision it
+was written on.
 
 # Try it
 

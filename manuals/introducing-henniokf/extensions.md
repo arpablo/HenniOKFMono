@@ -3,7 +3,7 @@ type: Article
 title: "Four switches and a plain core"
 description: "The second part of the series on the OKF Viewer. Why I split it into a core for plain OKF and four extensions an admin switches on and off, and what maps, skills, plugins and the new hazards look like."
 tags: [okf, extensions, hazards, maps, skills, architecture]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T09:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:30:00Z" }
 ---
 
 ![A panel of brushed steel with four walnut toggle switches in a row, three up and one down](images/photo-switches.jpg)
@@ -13,7 +13,7 @@ This is the second part of a series on the OKF Viewer. The
 page. The [third part](structured-concept-profile.md) explains the OKF
 Structured Concept Profile, a small extension that gives every page a
 lasting name. This part sits between the two. It explains how the viewer
-is built now, after a rebuild that took one day.
+is built, as a plain core with extensions on top.
 
 The short version is three layers. A core reads every bundle in the
 [Open Knowledge Format](glossary.md#okf) and nothing more. Four
@@ -21,29 +21,27 @@ The short version is three layers. A core reads every bundle in the
 a certain type, and the admin switches each of them on or off. The
 profile is one of those extensions and lives in a package of its own.
 
-# How it got tangled
+# What each feature needs
 
-In the first article I wrote that the viewer reads OKF as the standard
-defines it and adds nothing of its own. Two days later that was no
-longer quite true.
+A viewer for plain OKF is a good start, but some bundles want more. A
+manual may want a reading order beside its folders, a
+[map](glossary.md#map). A team may want to keep the instructions for its
+AI agents next to the pages people read. A product with safety messages
+wants them easy to find, to link and to list. And a page may need a name
+that survives a move, which is what the profile gives.
 
-The profile had started with three things, an id, a revision and a
-language per page. Then it grew. It learned to mark a page as a
-[map](glossary.md#map), a reading order beside the folders. Then as a
-skill, a page of instructions for an AI agent. Then as a plugin, a bundle
-of skills. Each step made sense on its own. Together they meant that a
-plain OKF bundle could not have a map or a skill at all. It first had to
-adopt the whole profile, ids and revisions included, to get a table of
-contents in another order.
+The tempting answer is one big profile that does all of it. Then a plain
+OKF bundle could not have a map without adopting the whole profile, ids
+and revisions included, just to get a table of contents in another
+order.
 
-At the same time a new need came up. The espresso manuals in the
-examples have safety messages, such as the risk of scalding from steam.
-They were written as small blocks inside the text. Nobody could link one,
-an agent could not ask which pages carry a danger, and the same message
-stood again in each of the four espresso manuals.
+Safety messages show a second problem. Written as small blocks inside
+the text, they cannot be linked. An agent cannot ask which pages carry a
+danger, and the same message stands again in every manual of a product
+line.
 
-So I stopped and asked a simpler question. What does each feature
-actually need?
+So I asked a simpler question for each feature. What does it actually
+need?
 
 # Three layers
 
@@ -61,9 +59,9 @@ tool.
 
 # A type is enough
 
-The trick that untangled it all is small. OKF gives every page a field
+The answer is small. OKF gives every page a field
 `type`, free text that every reader must accept even when it does not
-know the value. So the viewer now recognises an extension by the type of
+know the value. So the viewer recognises an extension by the type of
 a page and by nothing else.
 
 | Type | What the page is |
@@ -73,7 +71,7 @@ a page and by nothing else.
 | `OKF-Plugin` | a set of skills that belong together |
 | `OKF-Hazard` | a safety message |
 
-A map now needs this and nothing more.
+A map needs this and nothing more.
 
 ```yaml
 ---
@@ -102,9 +100,6 @@ ordinary types to any other reader.
 # Four switches
 
 The admin finds the extensions behind the gear, under **Extensions**.
-
-![The settings of the admin with the cards for user management, layout, status and more](images/ext-settings.png)
-
 Each extension has a card that says what it does and which type or key
 it reads, and a button to switch it off or on. Every extension is on
 until the admin switches it off.
@@ -116,7 +111,11 @@ ordinary pages with an unknown type, and its findings are not reported.
 The viewer reads the bundles again after a change, so the next page
 shows the new state.
 
-![The same page with Hazards marked Off and the button Switch on](images/ext-switch-hazards-off.png)
+Each extension checks its own rules. A map without a list of links or a
+hazard without a level becomes a [finding](glossary.md#finding),
+like a broken link in the core. The bundle stays readable.
+
+![The findings of the bundle Faulty SCP, a sample that breaks the rules on purpose. Counts of errors, warnings and infos and the codes as filters, among them hazard-level and map-cycle](images/ext-findings.png)
 
 Why switches at all? Because not every instance needs every extension.
 A team that keeps plain documentation has no use for a panel of concept
@@ -141,15 +140,31 @@ it.
 
 ![The page First use read along the map. The bar on the left shows Contents by with the map chosen, and the table of contents follows the reading path](images/ext-contents-by-map.png)
 
-A map that lists no page, links leading out of the bundle or two maps
-that lead into each other become [findings](glossary.md#finding). The
-page stays readable.
+A map entry that leads nowhere, or maps that lead into each other in a
+circle, become findings as well. The page stays readable.
 
 # Skills and plugins for agents
 
-A skill is a page that tells an AI agent how to do something, such as
-checking a bundle against OKF. Its description says when the skill
-applies, and its text is the instruction.
+Coding agents such as Claude Code and Codex learn new tasks from
+**skills**. A skill is a short text in Markdown with a name and a
+description. The description tells the agent when the skill applies, and
+the text tells it how to do the work. A **plugin** puts several skills
+that belong together into one package, so that a team installs them in
+one step.
+
+Skills usually live in a folder of a code repository, or in a plugin
+someone downloads. Nobody reviews them the way a manual gets reviewed,
+and the people who follow the same procedure by hand never see them.
+Written as pages of an OKF bundle, they get what every page has.
+
+- People find them in the viewer and its search, next to the manual they belong to.
+- A reviewer comments on them, and the trust badge shows who checked them and when.
+- Git keeps their history, and a change goes through the same review as any page.
+- A skill links the pages it needs, so the agent works from the same knowledge as people do.
+
+In a bundle a skill is a page of the type `OKF-Skill`, such as one that
+checks a bundle against OKF. A plugin is a page of the type `OKF-Plugin`
+that links its skills.
 
 ![The skill Check a bundle against OKF with the type OKF-Skill and the note that it is offered in a plugin for Claude Code and Codex](images/ext-skill-page.png)
 
@@ -160,13 +175,12 @@ and lists every plugin with its skills.
 
 ![The page Plugins with the commands for Claude Code and Codex and two plugins of the bundle Review skills for OKF bundles with their skills](images/ext-plugins.png)
 
-So the knowledge that people read and the instructions an agent follows
-live in the same bundle, under the same review, with the same trust
-badge.
+A team that improves a skill changes a page, gets it reviewed, and every
+agent that installs the plugin again works by the new version.
 
-# Hazards, the new one
+# Hazards
 
-The fourth extension is new. A **hazard** is a safety message as a page
+The third extension turns safety messages into pages. A **hazard** is a safety message as a page
 of its own, of the type `OKF-Hazard`. Its block `x-okf-hazard` names the
 level, and may name a safety sign and a symbol.
 
@@ -202,7 +216,7 @@ them.
 
 ![The German page Entkalken with the boxes VORSICHT and HINWEIS above its text, the interface in German](images/ext-hazards-german.png)
 
-The bar of a bundle has a new tool **Hazards**. It lists every safety
+The bar of a bundle has a tool **Hazards**. It lists every safety
 message of the bundle, the gravest first, each with the pages it
 belongs to. Where another manual shares the hazard, those pages appear
 too.
@@ -245,30 +259,24 @@ first step, not somewhere in the middle of the text.
 # The profile as a package
 
 The OKF Structured Concept Profile keeps four things, identity,
-revision, language and relations. Maps, skills and plugins left it, and
-with them its key `role`. That was a hard cut. A page that still writes
-`role` gets the finding `scp-role-retired`, and its type decides what it
-is.
-
-![The findings of the bundle Faulty SCP, a sample that breaks the rules on purpose. Counts of errors, warnings and infos and the codes as filters, among them hazard-level, map-cycle and scp-role-retired](images/ext-findings.png)
-
-The profile gained one relation, `has-hazard`, with its inverse
-`hazard-of`. In the panel **About the page** a concept now lists its
-hazards beside its variant, its copies and its translation.
+revision, language and relations. Maps, skills and plugins are not part
+of it, because their type is enough. The profile adds one relation for
+the hazards, `has-hazard`, with its inverse `hazard-of`. In the panel
+**About the page** a concept lists its hazards beside its variant, its
+copies and its translation.
 
 ![The panel About the page of the procedure Descaling. The section Concept shows the concept id, revision 2, the language, two hazards, a variant in the Fina S2 manual, a copy and a German translation](images/ext-concept-panel.png)
 
-In the code the reader of the profile moved out of the reading core
-into a package of its own. The core knows nothing of the profile any
-more. It takes readers of extensions as an option and keeps what each
-of them found. For a reader of the viewer nothing changed. For the code
-it means the core is plain OKF again, as the first article promised.
+In the code the profile is a package of its own. The reading core knows
+nothing of it. It takes readers of extensions as an option and keeps
+what each of them found. So the core stays plain OKF, as the first
+article promised.
 
 # What I learned
 
 **Ask what a feature needs.** A map needs a type and a list of links. It
-never needed an id. Asking that question for each feature undid most of
-the knot.
+never needs an id. Asking that question for each feature kept the
+extensions apart.
 
 **Use what the standard already has.** OKF has a free field `type` and
 asks every reader to accept an unknown value. That one rule carries all

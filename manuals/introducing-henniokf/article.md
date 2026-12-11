@@ -3,7 +3,7 @@ type: Article
 title: "Who checked this page? Knowledge that people and AI agents can trust"
 description: "Why I wanted a viewer for the Open Knowledge Format, what the OKF Viewer does for readers, admins and AI agents, and what three days of building it with an AI coding agent taught me."
 tags: [okf, ai, knowledge, agents, trust]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T09:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T10:30:00Z" }
 ---
 
 ![A stack of white pages in a steel tray, a walnut stamp beside a single sheet](images/photo-cover.jpg)
@@ -370,8 +370,8 @@ library for sign-in. New code is new risk, even when an AI writes it.
 **Stay with the standard.** On the first day I had extensions of the
 format removed again. The OKF Viewer reads OKF as the standard defines it and
 adds nothing of its own. A bundle that works in the OKF Viewer works in any
-other OKF tool, and the other way round. The extensions that came later
-sit on top of that core, and the [second part](extensions.md) shows how
+other OKF tool, and the other way round. Its extensions sit on top of
+that core, and the [second part](extensions.md) shows how
 each of them falls back to plain OKF.
 
 **Never change the source.** The OKF Viewer reads and never writes a bundle.
@@ -394,11 +394,12 @@ The MCP server is tested with the clients of the protocol's own software
 kit, not with a real coding agent. The search does not reduce words to
 their stem. A dark variant of the look is missing.
 
-One bigger question is open too. A comment hangs on the bundle and the
-route of a page, so a page that moves within its bundle loses its
-comments. Telling the identity of a page apart from its place is the
-next thing I want to solve; the
-[third part](structured-concept-profile.md) of this series explains how.
+One bigger question goes beyond the viewer. In a plain bundle a comment
+hangs on the bundle and the route of a page, so a page that moves within
+its bundle loses its comments. The
+[third part](structured-concept-profile.md) of this series shows how the
+OKF Structured Concept Profile tells the identity of a page apart from
+its place.
 
 # Try it
 
