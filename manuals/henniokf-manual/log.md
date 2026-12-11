@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-11
+* **Create**: [Embedded texts](guests/embeds.md) for readers, with the frame, the box of an embedded hazard and the switch between Resolved and Source. [Extensions](admins/extensions.md) names the extension Embeds, and [The tools](llms/tools.md) names `embeds` and `resolved` of `read_page`.
 * **Create**: [Hazards](guests/hazards.md) and [Maps](guests/maps.md) for readers. The section on maps moved out of [Concepts with an id](guests/concepts.md), which gains a picture of the panel Concept.
 * **Update**: [What the viewer does](overview/what-it-does.md) lists maps, hazards, concepts with an id, plugins and the extensions. [Working rules](llms/working-rules.md) tells an agent to name the hazards of a page. [Extensions](admins/extensions.md) and [Skills as plugins](llms/plugins.md) gain a picture. Every picture is taken anew.
 * **Update**: [Extensions](admins/extensions.md) names the extension Hazards, and [The tools](llms/tools.md) names `bundle_hazards` and the field `hazards` of `read_page`.

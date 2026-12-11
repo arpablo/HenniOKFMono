@@ -6,7 +6,7 @@ tags: [gasket, shower screen, wear parts]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:14ea506f-4694-4482-9a63-67f62403260e
-  revision: 2
+  revision: 3
   relations:
     has-hazard:
       - urn:uuid:11035897-6882-4c49-a096-326e7b254159
@@ -24,7 +24,7 @@ available together as a maintenance kit from
 
 # Replacing the gasket and shower screen
 
-1. Mind the hazard [Risk of burns at the group head](../safety/hazards/risk-of-burns-at-the-group-head.md) before you start.
+1. [Risk of burns at the group head](../safety/hazards/risk-of-burns-at-the-group-head.md "embed")
 
    Switch the machine off, pull out the mains plug and let the machine cool down for 60 minutes.
 

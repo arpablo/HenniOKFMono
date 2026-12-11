@@ -33,6 +33,7 @@ import {
   NewerRevisionNotice,
 } from "@okfmono/okf-react/concept-panel";
 import { ContractCard } from "@okfmono/okf-react/contract-card";
+import { type EmbedView, EmbedViewSwitch } from "@okfmono/okf-react/embed-frame";
 import { AllFrontMatter } from "@okfmono/okf-react/front-matter";
 import { HazardBox } from "@okfmono/okf-react/hazard-box";
 import { HeadLine } from "@okfmono/okf-react/head-line";
@@ -65,6 +66,7 @@ import {
   StaleNotice,
 } from "@okfmono/okf-react/trust";
 import type { Texts } from "../i18n/en";
+import { embeddedPages, embedder } from "./embeds";
 import { PageHazards } from "./hazards";
 import {
   conceptAddress,
@@ -100,6 +102,7 @@ export function ReadingPage({
   comments,
   copyComments = [],
   map = null,
+  embeds = null,
   locale,
   t,
 }: {
@@ -113,6 +116,16 @@ export function ReadingPage({
   copyComments?: CopyCommentCount[];
   /** The route of the map chosen as the contents (`?map=…`), or null for the folders. */
   map?: string | null;
+  /**
+   * How the reader sees the embeds of the page, what keeps their choice, and
+   * the open comments on the concepts it takes in, by file. Without it the
+   * embeds are set in and there is no choice.
+   */
+  embeds?: {
+    view: EmbedView;
+    action?: (form: FormData) => void | Promise<void>;
+    comments?: ReadonlyMap<string, number>;
+  } | null;
   locale: Locale;
   t: Texts;
 }) {
@@ -195,6 +208,9 @@ export function ReadingPage({
     source && contract?.computation.source === "inline" && contract.computation.block.line
       ? contract.computation.block.line - source.bodyLine + 1
       : null;
+  // The concepts the page takes in, while the extension is on.
+  const embedded = extensionOn("embeds") ? embeddedPages(bundle, view, page) : [];
+  const resolved = embedded.length > 0 && embeds?.view !== "source";
   const context: RenderContext = {
     file: page.file,
     files: view.files,
@@ -207,10 +223,22 @@ export function ReadingPage({
     sanctionedLine: sanctioned,
     // A block `warning` is a safety message while the extension is on.
     warningBlocks: extensionOn("hazards"),
+    embed:
+      resolved && source
+        ? embedder(
+            { bundle, view, now, comments: embeds?.comments ?? new Map(), t },
+            source.body,
+            [page.file],
+          )
+        : undefined,
     labels: t.reading,
   };
-  // The hazards the page has, and for a hazard the pages it belongs to.
-  const hazards = pageHazards(slug, page.pageId);
+  // The hazards the page has, and for a hazard the pages it belongs to. One
+  // that the text takes in stands there as its box and not again above it.
+  const inText = new Set(resolved ? embedded.map((p) => p.pageId) : []);
+  const hazards = pageHazards(slug, page.pageId).filter(
+    (h) => h.bundle !== slug || !inText.has(h.pageId),
+  );
   const isHazard = page.extension === "hazard";
   const hazardOf = isHazard ? hazardConcepts(slug, page.pageId) : [];
   const label = concept ? page.type : t.reading.kind[page.kind as "index" | "log" | "other"];
@@ -369,6 +397,9 @@ export function ReadingPage({
             label={r.panel.open}
             className="okf-page-panel-button max-lg:hidden"
           />
+          {embedded.length > 0 && embeds?.action && (
+            <EmbedViewSwitch view={embeds.view} action={embeds.action} labels={r.embeds} />
+          )}
         </div>
         {trust && <StaleNotice staleness={trust.staleness} locale={locale} t={t} />}
         {page.scp && copies && (

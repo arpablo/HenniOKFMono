@@ -282,6 +282,53 @@ describe("the renderer: alerts", () => {
   });
 });
 
+describe("the renderer: embeds", () => {
+  const text = [
+    "## Steps",
+    "",
+    "1. Begin.",
+    "",
+    '   [Other](../other.md#part "embed")',
+    "",
+    'In a sentence [other](../other.md "embed") is a link.',
+    "",
+    '[Gone](../gone.md "embed")',
+  ].join("\n");
+
+  it("hand a link that stands alone in its paragraph to the context, with its place", () => {
+    const seen: unknown[] = [];
+    const out = html(text, {
+      embed: (place) => {
+        seen.push(place);
+        return <aside data-set-in={place.file}>Set in.</aside>;
+      },
+    });
+    expect(seen).toEqual([
+      { file: "other.md", fragment: "part", offset: text.indexOf("[Other]") },
+    ]);
+    expect(out).toContain('<li id="okf-');
+    expect(out).toContain('<aside data-set-in="other.md">Set in.</aside>');
+    expect(out).not.toContain(">Other</a>");
+    // In running text and with a target that is no page it stays what it is.
+    expect(out).toContain('href="/read/demo/other">other</a>');
+    expect(out).toContain("okf-link--broken");
+  });
+
+  it("leave the link where the context sets nothing in, or does not set in at all", () => {
+    expect(html(text, { embed: () => null })).toContain(">Other</a>");
+    const out = html(text);
+    expect(out).toContain('href="/read/demo/other#part">Other</a>');
+    expect(out).not.toContain("<aside");
+  });
+
+  it("move the headings of a text that is set in below its place", () => {
+    expect(html("## One\n\n### Two", { headingShift: 2, elementIds: false })).toBe(
+      "<h5>One</h5>\n<h6>Two</h6>",
+    );
+    expect(html("## One", { headingShift: -4, elementIds: false })).toBe("<h2>One</h2>");
+  });
+});
+
 describe("the renderer: safety messages", () => {
   const block =
     "```warning\nlevel: caution\nsignal: ANYTHING\ntitle: Hot surface\nsymbol: ../images/a.png\n\nKeep away.\n\n- Wait.\n```";

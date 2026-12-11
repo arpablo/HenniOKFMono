@@ -6,7 +6,7 @@ tags: [Milchschaum, Dampflanze, Cappuccino]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:11ba1c3f-51b5-497c-b8c6-867a0f68ab63
-  revision: 2
+  revision: 3
   lang: de
   relations:
     has-hazard:
@@ -22,6 +22,8 @@ Luft in die Milch, dann verwirbelt sie Milch und Luft zu feinem Schaum.
 - Kalte Milch aus dem Kühlschrank, 4 bis 6 °C. Sie gibt Ihnen mehr Zeit bis zur Zieltemperatur.
 - Vollmilch mit 3,5 % Fett ergibt den cremigsten Schaum. Barista-Haferdrinks eignen sich ebenfalls.
 - Füllen Sie das Milchkännchen höchstens bis zum Ansatz der Schnaupe, für einen Cappuccino etwa 150 ml.
+
+[Verbrühungsgefahr durch Dampf](../safety/hazards/risk-of-scalding-from-steam.md "embed")
 
 # Milch aufschäumen
 

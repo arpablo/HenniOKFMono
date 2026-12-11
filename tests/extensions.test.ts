@@ -77,9 +77,15 @@ const tools = async () =>
 
 describe("the register", () => {
   it("names maps, skills, hazards and the profile, each type in one extension", () => {
-    expect([...EXTENSION_IDS]).toEqual(["maps", "skills", "hazards", "scp"]);
+    expect([...EXTENSION_IDS]).toEqual(["maps", "skills", "hazards", "embeds", "scp"]);
     expect(EXTENSIONS.map((e) => e.id)).toEqual([...EXTENSION_IDS]);
-    expect(extensionList(ALL_EXTENSIONS)).toEqual(["maps", "skills", "hazards", "scp"]);
+    expect(extensionList(ALL_EXTENSIONS)).toEqual([
+      "maps",
+      "skills",
+      "hazards",
+      "embeds",
+      "scp",
+    ]);
     expect(extensionList(extensionSet(["scp", "nothing", 7, "maps"]))).toEqual(["maps", "scp"]);
   });
 
@@ -101,11 +107,15 @@ describe("the reader", () => {
     new Set(read(name, on).findings.map((f) => f.code.split("-")[0]));
 
   it("reads no profile and reports none of its findings while it is off", () => {
-    expect(profileOf(read("fina-s1-scp", ["maps", "skills", "hazards", "scp"]))).not.toBeNull();
+    expect(
+      profileOf(read("fina-s1-scp", ["maps", "skills", "hazards", "embeds", "scp"])),
+    ).not.toBeNull();
     const off = read("fina-s1-scp", ["maps", "skills"]);
     expect(profileOf(off)).toBeNull();
     expect(off.maps.length).toBeGreaterThan(0);
-    expect(prefixes("faulty-scp", ["maps", "skills", "hazards", "scp"]).has("scp")).toBe(true);
+    expect(
+      prefixes("faulty-scp", ["maps", "skills", "hazards", "embeds", "scp"]).has("scp"),
+    ).toBe(true);
     expect(prefixes("faulty-scp", ["maps", "skills"]).has("scp")).toBe(false);
   });
 
@@ -120,7 +130,13 @@ describe("the reader", () => {
 describe("the index", () => {
   it("has every extension on unless told otherwise", async () => {
     build();
-    expect(extensionList(indexExtensions())).toEqual(["maps", "skills", "hazards", "scp"]);
+    expect(extensionList(indexExtensions())).toEqual([
+      "maps",
+      "skills",
+      "hazards",
+      "embeds",
+      "scp",
+    ]);
     expect(pageByRoute("fina-s1-scp", "first-espresso")?.extension).toBe("map");
     expect(bundleMaps("fina-s1-scp").length).toBe(1);
     expect(getBundle("fina-s1-scp")?.scpVersion).toBe("0.2");

@@ -6,7 +6,7 @@ tags: [setup, location, connecting]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:c199a38a-14a0-45fe-8516-eb8ae07807c7
-  revision: 2
+  revision: 3
   relations:
     has-hazard:
       - urn:uuid:a414bc08-a72b-4410-93e4-cd53f5310011
@@ -23,6 +23,8 @@ When you choose the place, pay attention to the following:
 - Keep a clearance of at least 5 cm to walls and furniture at the sides and at the back.
 - Do not place the machine under wall cupboards whose underside cannot withstand steam.
 - The socket must be easy to reach so that you can pull out the plug in an emergency.
+
+[Frost damage](../safety/hazards/frost-damage.md "embed")
 
 # Connecting the machine
 

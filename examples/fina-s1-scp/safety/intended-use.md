@@ -6,7 +6,7 @@ tags: [safety, intended use]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:c7c09c4a-8dbc-4b38-90c9-0b07ec9b75ce
-  revision: 2
+  revision: 3
   relations:
     has-hazard:
       - urn:uuid:340dc1bc-7c03-4b44-ab77-ec69cdec8688
@@ -29,3 +29,5 @@ The following in particular count as not intended:
 - brewing instant coffee, cocoa or coffee pads in the portafilter
 - continuous commercial operation, for example in restaurants
 - modifications to the machine and the use of spare parts that do not come from Fina
+
+[Damage from incorrect use](hazards/damage-from-incorrect-use.md "embed")

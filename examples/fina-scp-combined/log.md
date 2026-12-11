@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-11
+* **Update**: each safety message stands again where it stood in the text, as an embed of its hazard, a link with the title `embed` alone in its paragraph. A reader that knows embeds shows the hazard there as its box, every other reader shows the link. The pages that changed carry revision 3. A page of the Fina S2 keeps the text of its former bundle, so its embed of a hazard that stands only with the Fina S1 is a broken link here, as its other links to shared pages are.
 * **Update**: the safety messages are pages of their own of the type `OKF-Hazard`, as in the former bundles. They stand once per language, under [Hazards](fina-s1/safety/hazards/index.md) and [Gefahrenhinweise](fina-s1-de/safety/hazards/index.md), and the pages of both machines name them with the relation `has-hazard`.
 
 ## 2026-12-10

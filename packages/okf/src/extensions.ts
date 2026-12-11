@@ -10,6 +10,8 @@ import { type ExtensionType, extensionType } from "./extension-types";
  * - `hazards`: concepts of the type `OKF-Hazard` with the block
  *   `x-okf-hazard`, safety messages shown as boxes, and the blocks `warning`
  *   in the text of a page.
+ * - `embeds`: a link with the title `embed` that stands alone in its
+ *   paragraph takes in the text of the concept it leads to (`embeds.ts`).
  * - `scp`: the OKF Structured Concept Profile, the block `x-okf-scp` with
  *   concept ids, revisions, languages and relations.
  *
@@ -17,7 +19,7 @@ import { type ExtensionType, extensionType } from "./extension-types";
  * with a type the reader does not know, its keys ordinary extension keys,
  * and none of its findings is reported. Without a set every extension is on.
  */
-export const EXTENSION_IDS = ["maps", "skills", "hazards", "scp"] as const;
+export const EXTENSION_IDS = ["maps", "skills", "hazards", "embeds", "scp"] as const;
 
 export type ExtensionId = (typeof EXTENSION_IDS)[number];
 
@@ -35,6 +37,7 @@ export const EXTENSIONS: readonly Extension[] = [
   { id: "maps", types: ["map"], key: null, findings: "map-" },
   { id: "skills", types: ["skill", "plugin"], key: null, findings: null },
   { id: "hazards", types: ["hazard"], key: "x-okf-hazard", findings: "hazard-" },
+  { id: "embeds", types: [], key: null, findings: "embed-" },
   { id: "scp", types: [], key: "x-okf-scp", findings: "scp-" },
 ];
 

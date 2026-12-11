@@ -292,6 +292,66 @@
   color: inherit;
 }
 
+/* A text set in from another concept (`embed-frame`): a quiet frame with
+   the line that names where it comes from. */
+.okf-content .okf-embed {
+  margin: 1.5rem 0;
+  border: 1px solid var(--color-okf-line);
+  border-left: 3px solid var(--color-okf-accent);
+  border-radius: 0 var(--radius-okf) var(--radius-okf) 0;
+  background: var(--color-okf-canvas);
+}
+.okf-content .okf-embed .okf-embed__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  margin: 0;
+  padding: 0.4rem 1rem;
+  border-bottom: 1px solid var(--color-okf-line);
+  color: var(--color-okf-muted);
+  font-size: 0.8rem;
+}
+.okf-content .okf-embed__head .okf-badges {
+  margin-top: 0;
+}
+.okf-content .okf-embed__from {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.okf-content .okf-embed__body {
+  padding: 0.75rem 1rem;
+}
+.okf-content .okf-embed__body > :first-child {
+  margin-top: 0;
+}
+.okf-content .okf-embed__body > :last-child {
+  margin-bottom: 0;
+}
+/* The choice between the embeds set in and the links as written. */
+.okf-embed-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-okf-muted);
+  font-size: 0.8rem;
+}
+.okf-embed-view__modes {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--color-okf-line);
+  border-radius: var(--radius-okf);
+}
+.okf-embed-view__mode {
+  padding: 0.15rem 0.6rem;
+  color: var(--color-okf-muted);
+}
+.okf-embed-view__mode[aria-pressed="true"] {
+  background: var(--color-okf-accent);
+  color: var(--color-okf-canvas);
+}
+
 /* An alert of GitHub (`> [!TIP]`): the colour of its kind on the left, its
      soft ground, and its title. */
 .okf-content .okf-alert {

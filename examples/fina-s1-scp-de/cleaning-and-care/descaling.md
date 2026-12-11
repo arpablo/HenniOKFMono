@@ -6,7 +6,7 @@ tags: [Entkalken, Kalk, Entkalker]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:7218ef75-aa53-4d95-a094-faf9e2fbfd15
-  revision: 2
+  revision: 3
   relations:
     has-hazard:
       - urn:uuid:8f7db21b-4473-47c6-b5c2-c49961b42b2c
@@ -17,6 +17,10 @@ Wenn der Kalkkristall im Display leuchtet, muss die Maschine entkalkt
 werden. Sie können noch etwa 20 Bezüge machen, dann sperrt die Maschine den
 Espresso, bis sie entkalkt ist. Das Programm dauert etwa 40 Minuten und
 läuft von selbst. Sie müssen nur zweimal den Tank wechseln.
+
+[Reizung durch Entkalker](../safety/hazards/irritation-from-descaler.md "embed")
+
+[Schäden durch falschen Entkalker](../safety/hazards/damage-from-the-wrong-descaler.md "embed")
 
 ![Die Fina S1 mit gefülltem Wassertank, einer Glaskanne unter Brühgruppe und Dampflanze und einer Flasche Entkalker](../images/descaling.jpg)
 

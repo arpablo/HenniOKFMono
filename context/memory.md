@@ -237,6 +237,23 @@ when an unexpected error occurs. New entries with date.
   until the checks asked for `route !== null` instead. The browser tests
   had commented only on pages below the start page.
 
+## Embeds (2026-12-11)
+
+- **A paragraph of react-markdown that becomes a block** (an embed) is
+  returned from the component of `p` in place of the `<p>`. The check
+  reads the node of the HTML tree: one child `a` whose `title` is
+  `embed`, whitespace aside. `next/link` drops the title of a page link.
+- **`getByRole` does not see the closed panel of a page**: a browser
+  test reads "Linked from" with a CSS locator.
+- **The translations of the Fina manuals are parallel by paragraph, not
+  by line**: a change that is carried over from the English copy goes by
+  the number of the paragraph. The files of `fina-scp-combined` are
+  copies of the four bundles and must keep their text, since a copy of
+  the same revision that reads differently is `scp-revision-diverged`.
+- **A page added to `e2e/library`** changes counts elsewhere: a second
+  page of the type `Task` in the garden guide broke two tests of the
+  types, so the page with embeds has a type of its own.
+
 ## Trying components in a browser
 
 - **Turbopack does not compile outside its root** (2026-12-06): a

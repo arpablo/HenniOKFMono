@@ -3,7 +3,7 @@ type: Reference
 title: The tools
 description: Every tool of the MCP server, the resource of a page and the skill okf-reading.
 tags: [manual, llms, mcp, tools]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T11:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T14:00:00Z" }
 ---
 
 # Reading
@@ -13,7 +13,7 @@ generated: { by: claude-code/2.1.345, at: "2026-12-11T11:00:00Z" }
 | `list_bundles` | the bundles: slug, title, description, OKF version, number of pages, conformance, licence, and the OKF Structured Concept Profile where a bundle declares it |
 | `search` | the full-text search over title, description, tags and text; by `bundle`, `type`, `current` (no deprecated pages), at most 50 hits |
 | `bundle_outline` | the folders and pages of a bundle in reading order, with their routes |
-| `read_page` | the whole file of a page with its facts: kind, type, status, trust tier, due for review, replacement, tags, links in and out, and for a concept with an id its `concept` (see below), and `hazards`, the hazards that belong to the page, each with level, title, description and route |
+| `read_page` | the whole file of a page with its facts: kind, type, status, trust tier, due for review, replacement, tags, links in and out, and for a concept with an id its `concept` (see below), `hazards`, the hazards that belong to the page, each with level, title, description and route, and `embeds`, the pages whose text the page takes in. With `resolved: true` also `resolved`, the body with those texts set in |
 | `page_links` | the pages a page links to and those that link to it |
 | `list_tags` | the tags with their counts, of every bundle or one |
 | `list_findings` | what a bundle does not follow of OKF or of the profile: per finding the code, severity, rule, file, route, line and text, narrowed by `severity`, `code` or `route` |
@@ -52,6 +52,19 @@ A page of the type `OKF-Hazard` is a safety message with a level, `danger`,
 the relation `has-hazard` or links it in its text. `read_page` lists these
 hazards under `hazards`, the gravest first. An agent that answers from
 such a page names them. `bundle_hazards` gives every hazard of a bundle.
+
+# Embeds
+
+A page can take in the text of another page with a link of the title
+`embed` that stands alone in its paragraph. `read_page` lists these pages
+under `embeds`, each with route, title, the section if only one is meant
+and the line of the link. `text` is always the file as written.
+
+With `resolved: true` the answer also holds `resolved`, the body with the
+embedded texts set in. Each text stands between the comments
+`<!-- embed: <file> -->` and `<!-- /embed: <file> -->`. What stands
+between them belongs to that file. An agent cites it with the route of
+that page and writes a comment on it there.
 
 # Comments
 

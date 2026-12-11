@@ -382,6 +382,36 @@ describe("the current protocol", () => {
       uri: expect.stringContaining("okf://page/fina-s1-scp/"),
     });
     expect(shared.hazards).toEqual([]);
+
+    // The embeds of a page: what it takes in, and its body with those texts set in.
+    expect(safety.embeds.map((e: { route: string }) => e.route)).toEqual([
+      "safety/hazards/danger-to-life-from-electric-shock",
+      "safety/hazards/risk-of-scalding-from-steam-and-hot-water",
+      "safety/hazards/risk-of-burns-from-hot-surfaces",
+    ]);
+    expect(safety.embeds[0]).toEqual({
+      route: "safety/hazards/danger-to-life-from-electric-shock",
+      title: "Danger to life from electric shock",
+      section: null,
+      line: 21,
+      uri: expect.stringContaining("okf://page/fina-s1-scp/"),
+    });
+    expect(safety.resolved).toBeUndefined();
+    expect(safety.text).toContain('(hazards/danger-to-life-from-electric-shock.md "embed")');
+    const resolved = await call("read_page", {
+      bundle: "fina-s1-scp",
+      route: "safety/basic-safety-instructions",
+      resolved: true,
+    });
+    expect(resolved.text).toBe(safety.text);
+    expect(resolved.resolved).toContain(
+      "<!-- embed: safety/hazards/danger-to-life-from-electric-shock.md -->",
+    );
+    expect(resolved.resolved).toContain(
+      "<!-- /embed: safety/hazards/risk-of-burns-from-hot-surfaces.md -->",
+    );
+    expect(resolved.resolved).not.toContain('"embed")');
+    expect(shared.embeds).toEqual([]);
     const hazards = (await call("bundle_hazards", { bundle: "fina-s1-scp" })).hazards;
     expect(hazards.length).toBe(15);
     expect(hazards[0]).toMatchObject({

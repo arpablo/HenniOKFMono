@@ -6,7 +6,7 @@ tags: [milk foam, steam wand, cappuccino]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:11ba1c3f-51b5-497c-b8c6-867a0f68ab63
-  revision: 2
+  revision: 3
   relations:
     has-hazard:
       - urn:uuid:ed30a9a7-faec-4eaa-95d8-99124210dc46
@@ -21,6 +21,8 @@ the milk, then it swirls milk and air into a fine foam.
 - Cold milk from the fridge, 4 to 6 °C. It gives you more time until the target temperature.
 - Whole milk with 3.5 % fat gives the creamiest foam. Barista oat drinks are suitable as well.
 - Fill the milk jug at most up to the base of the spout, for a cappuccino about 150 ml.
+
+[Risk of scalding from steam](../safety/hazards/risk-of-scalding-from-steam.md "embed")
 
 # Frothing milk
 

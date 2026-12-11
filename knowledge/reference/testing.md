@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T12:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T14:00:00Z" }
 ---
 
 # Running tests
@@ -34,6 +34,8 @@ resolves from the bundle root") refers to
 | `packages/okf/test/findings.test.ts` | codes, severities, conformance |
 | `packages/okf-index/test/graph.test.ts` | colour slots, the request of a graph, the graph of a bundle with its options, the local graph in one and two steps, unknown bundle and page, no index |
 | `packages/okf-scp/test/hazard-relation.test.ts` | the relation `has-hazard` with its inverse, and a target that is no hazard |
+| `packages/okf/test/okf-embeds.test.ts` | embeds: a link with the title `embed` alone in its paragraph, inline and by reference, in a list item and with a fragment, the findings for what cannot be embedded, a circle and a chain that is too deep, the extension off, the text of an embed and the body with its embeds set in |
+| `packages/okf-scp/test/embed-language.test.ts` | an embed that leads to a copy in another language than its page, reported only while both extensions are on |
 | `packages/okf/test/okf-hazards.test.ts` | hazards: the type and the block `x-okf-hazard`, the levels and their order, a hazard without a level, with an unknown one, with a sign that names no file, a block with an unknown key, the reader without the extension, and the fields and message of a block `warning` |
 | `packages/okf-index/test/hazards.test.ts` | hazards in the index: the hazards of a bundle by level, the hazards of a page by relation, by link and across bundles by an id, the concepts of a hazard, nothing inherited over `contains`, nothing while the extension is off |
 | `packages/okf-index/test/profile.test.ts` | the Structured Concept Profile in the index. Two bundles with the fields of bundle and page, the places of an id by its key, the best place, the relations of a page across bundles and the entries of a map (a concept of the type `OKF-Map`). Copies that differ, translations behind, the copies and translations of a page, the identity by id, a revision that went down from index to index, the copies of the espresso machine in `examples/` without a finding, the maps of a bundle and the structure of one with a linked map taken in once |

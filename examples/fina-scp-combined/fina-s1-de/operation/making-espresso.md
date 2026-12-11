@@ -6,7 +6,7 @@ tags: [Espresso, Dosieren, Tampen]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
 x-okf-scp:
   id: urn:uuid:a075004f-b6b0-49b3-9f59-810ab10bbb5d
-  revision: 2
+  revision: 3
   lang: de
   relations:
     has-hazard:
@@ -55,6 +55,8 @@ einen einfachen Espresso nehmen Sie das Einersieb und 9 g. Die Maschine muss
 
 **Ergebnis:** In der Tasse ist ein doppelter Espresso mit haselnussbrauner
 Crema. Das Display zeigt die Bezugszeit.
+
+[Verbrühungsgefahr am Siebträger](../safety/hazards/risk-of-scalding-at-the-portafilter.md "embed")
 
 # Nach dem Brühen
 

@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-11
+* **Update**: each safety message stands again where it stood in the text, as an embed of its hazard, a link with the title `embed` alone in its paragraph. A reader that knows embeds shows the hazard there as its box, every other reader shows the link. The pages that changed carry revision 3.
 * **Update**: the safety messages are pages of their own of the type `OKF-Hazard` under [Hazards](safety/hazards/index.md), each with its level in `x-okf-hazard`. The pages that held them name them with the relation `has-hazard` and carry a higher revision. The three notes on the environment stay in the text as blocks.
 
 ## 2026-12-10

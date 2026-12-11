@@ -3,10 +3,10 @@ type: Specification
 title: Overview
 description: "How the OKF Viewer recognises a map, a skill, a plugin and a hazard by the type of a page, what such a page needs, and how the types go together with the OKF Structured Concept Profile."
 tags: [extensions, types, overview]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T14:00:00Z" }
 x-okf-scp:
   id: urn:uuid:6e0f3b1a-7c52-4d19-a8e4-2b5d9c7f1a36
-  revision: 2
+  revision: 3
 ---
 
 # How a type is recognised
@@ -69,6 +69,9 @@ it gets the finding `scp-role-retired`, and its `type` decides.
 | `hazard-level` | warning | a hazard states no level, or one that is none of the four |
 | `hazard-image` | warning | an image of a hazard leads to no file of the bundle |
 | `hazard-block` | info | the block of a hazard is no mapping, or holds a key no hazard has |
+
+[Embeds](embeds.md) are no type. They are a kind of link, and their page
+lists their findings.
 
 No finding of an extension type decides whether a bundle is conformant
 with OKF. Skills and plugins have no finding of their own.

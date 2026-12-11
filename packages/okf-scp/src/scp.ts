@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import type { BundleReader, ReadBundle, ReaderPage } from "@okfmono/okf/bundle";
 import { cycles } from "@okfmono/okf/cycles";
+import { bodyEmbeds } from "@okfmono/okf/embeds";
 import { EXTENSION_TYPES, extensionType } from "@okfmono/okf/extension-types";
 import type { FindingCode, LocalFinding } from "@okfmono/okf/findings";
 import { INDEX_FILE, resolve, type BundleFiles } from "@okfmono/okf/resolve";
@@ -525,11 +526,57 @@ function checkRelationCycles(
  */
 export const scpReader: BundleReader = {
   extension: "scp",
-  read(pages, files) {
+  read(pages, files, extensions) {
     const { profile, findings } = readProfile(pages, files);
+    if (profile && extensions.has("embeds")) {
+      findings.push(...embedLanguages(pages, files, profile));
+    }
     return { data: profile, findings };
   },
 };
+
+/**
+ * An embed is taken as written: the reader sets in the file the link leads
+ * to and never another one. So an embed that leads to a copy in another
+ * language than its page, while the bundle holds the copy in the language of
+ * the page, becomes the finding `scp-embed-language`.
+ */
+export function embedLanguages(
+  pages: readonly ScpPageInput[],
+  files: BundleFiles,
+  profile: ScpProfile,
+): LocalFinding[] {
+  const byFile = new Map(profile.concepts.map((c) => [c.file, c]));
+  const kinds = new Map(pages.map((p) => [p.file, p.kind]));
+  const findings: LocalFinding[] = [];
+  for (const page of pages) {
+    const own = byFile.get(page.file);
+    if (!own?.lang) continue;
+    const { embeds } = bodyEmbeds(
+      page.body,
+      page.file,
+      files,
+      (f) => kinds.get(f) === "concept",
+      page.bodyLine,
+    );
+    for (const e of embeds) {
+      const target = byFile.get(e.file);
+      if (!target?.id || !target.lang || target.lang === own.lang) continue;
+      const key = urnKey(target.id);
+      const copy = profile.concepts.find(
+        (c) => c.id !== null && urnKey(c.id) === key && c.lang === own.lang,
+      );
+      if (!copy) continue;
+      findings.push({
+        code: "scp-embed-language",
+        file: page.file,
+        line: e.line,
+        text: `The embed ${e.raw} leads to the copy in ${target.lang}; the page is in ${own.lang}, and ${copy.file} is the copy in that language.`,
+      });
+    }
+  }
+  return findings;
+}
 
 /** The profile of a bundle that was read with `scpReader`, or null. */
 export function profileOf(bundle: Pick<ReadBundle, "parts">): ScpProfile | null {
