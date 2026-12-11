@@ -3,7 +3,7 @@ type: Reference
 title: Repository layout
 description: Every directory and every file of the root of the repository with its task, and the layout inside a package.
 tags: [structure, files, layout]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T09:30:00Z" }
 ---
 
 # The root
@@ -41,8 +41,8 @@ context/               status, decisions, learnings, inventory of the code
 knowledge/             this bundle
 manuals/               five more bundles for the folder Knowledge: the
                        quickstart for beginners (henniokf-quickstart), the
-                       handbook for every role (henniokf-manual), an
-                       article that presents the viewer (introducing-henniokf),
+                       handbook for every role (henniokf-manual), three
+                       articles on the viewer (introducing-henniokf),
                        the draft of the OKF Structured Concept Profile
                        (okf-structured-concept-profile) and the types of
                        the viewer's extensions (okf-viewer-extensions)

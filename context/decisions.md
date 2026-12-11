@@ -379,6 +379,12 @@ On 2026-12-06:
     in place of `role`, the register with the switches, hazards, moving
     the profile out of the core. Step 1 is done (determination FY).
 
+74. **A series of articles, the documentation after the rebuild**
+    (2026-12-11): a further article on the rebuild of decision 73 is the
+    second part of the series in `introducing-henniokf`, the article on
+    the profile the third, with many more screenshots than before. The
+    documentation follows the rebuild. Determination GC.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -1643,4 +1649,15 @@ On 2026-12-08, confirmed with decision 47:
   `profile-check`), since the page rows carry its fields. Maps and
   hazards stay modules of the core. No behaviour changes.
 
-The next determination gets the letters GC.
+- **GC. The second part and the documentation** (decision 74): the
+  article `extensions.md` is titled "Four switches and a plain core",
+  with a generated photo and 17 screenshots `ext-*.png`, taken from the
+  viewer on `main` with the library of the examples by a script outside
+  the repository, and the detail page "Extensions and hazards". The
+  first and third articles point to the parts of the series. The manual
+  gains the page "Safety messages" for guests and screenshots of the
+  extensions, the map, the panel Concept and the plugins. The
+  quickstart explains safety messages in "Using it every day". The
+  screenshots are not part of `manual-screenshots.mjs`.
+
+The next determination gets the letters GD.

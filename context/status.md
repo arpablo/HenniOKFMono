@@ -653,6 +653,17 @@ bundles of an agent today, so this shows nowhere.
   reader to the core.
 - **Tests:** `packages/okf-scp/test/`.
 
+## 2026-12-11: the second article and the documentation
+
+- **`manuals/introducing-henniokf`:** the article "Four switches and a
+  plain core" is the second part of the series, the article on the
+  profile the third, with the detail page "Extensions and hazards" and
+  17 screenshots. Decision 74, determination GC.
+- **`manuals/henniokf-manual`:** the page "Safety messages" for guests,
+  screenshots of the extensions, a map, the panel Concept and the
+  plugins. **`manuals/henniokf-quickstart`:** safety messages in "Using
+  it every day" and the glossary.
+
 ## Open
 
 - The tables and the questions of the profile lie in

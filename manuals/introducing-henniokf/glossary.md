@@ -3,7 +3,7 @@ type: Glossary
 title: Glossary
 description: The terms of the article and its detail pages, each in a few words.
 tags: [glossary, okf, okf-viewer]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T09:30:00Z" }
 ---
 
 # Admin
@@ -65,6 +65,13 @@ library, the accounts with comments and ratings, the style variants, the
 cover images of folders, the search index and fetched sources. It is
 what the backup saves.
 
+# Extension
+
+Something the OKF Viewer does beyond plain OKF for pages of a certain
+type or with a certain key. There are four, maps, skills and plugins,
+hazards and the OKF Structured Concept Profile. The admin switches each
+on or off at the page Extensions.
+
 # Favorites
 
 The list of the pages a user or the admin rated, across every bundle,
@@ -92,6 +99,13 @@ it.
 
 Everyone who is not signed in. A guest reads every bundle, searches and
 looks at the tags, the types and the graph.
+
+# Hazard
+
+A safety message as a page of its own, of the type `OKF-Hazard`. Its
+block `x-okf-hazard` names the level, danger, warning, caution or
+notice. The viewer shows it as a box with its signal word, on its own
+page and on every page it belongs to.
 
 # Library
 
@@ -171,6 +185,12 @@ a new link.
 
 What an account may do. Every account has exactly one: user, admin or
 agent. Without an account, everybody is a guest.
+
+# Skill
+
+A page of the type `OKF-Skill` with instructions for an AI agent. A page
+of the type `OKF-Plugin` gathers skills. The viewer offers them as
+plugins for Claude Code and Codex.
 
 # Source
 

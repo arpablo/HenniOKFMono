@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Using it every day
-description: Finding and reading pages, searching, switching the language, commenting, rating and finding your favorites.
+description: Finding and reading pages, safety messages, searching, switching the language, commenting, rating and finding your favorites.
 tags: [quickstart, reading, search, comments, ratings, beginners]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T07:40:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T09:30:00Z" }
 ---
 
 # Find a bundle
@@ -27,6 +27,17 @@ small cards. Click a folder to open it, click a bundle to start reading.
 ![A page with its table of contents](images/reading-page.png)
 
 ![The same page on a phone](images/phone-page.png)
+
+# Safety messages
+
+Some manuals hold **safety messages**, such as the risk of scalding from
+steam. The viewer shows each one as a coloured box above the page it
+belongs to, with a signal word. Red DANGER is the gravest, then orange
+WARNING, amber CAUTION and blue NOTICE for damage to things. Read the
+boxes before the steps. The button **Hazards** of a bundle lists all of
+them.
+
+![A procedure with two safety messages above its text](images/hazards-on-page.png)
 
 # Search
 

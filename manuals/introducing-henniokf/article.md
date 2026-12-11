@@ -3,7 +3,7 @@ type: Article
 title: "Who checked this page? Knowledge that people and AI agents can trust"
 description: "Why I wanted a viewer for the Open Knowledge Format, what the OKF Viewer does for readers, admins and AI agents, and what three days of building it with an AI coding agent taught me."
 tags: [okf, ai, knowledge, agents, trust]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T17:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T09:30:00Z" }
 ---
 
 ![A stack of white pages in a steel tray, a walnut stamp beside a single sheet](images/photo-cover.jpg)
@@ -25,6 +25,12 @@ see the same signs of trust.
 This article explains why I built it, what it does, and what I learned
 about building software with AI along the way. Every feature has a
 detail page of its own if you want to go deeper.
+
+It is the first part of a series. The [second part](extensions.md)
+explains how the viewer is split into a core for plain OKF and four
+extensions an admin switches on and off. The
+[third part](structured-concept-profile.md) explains the profile that
+gives every page a lasting name.
 
 # Knowledge deserves a standard
 
@@ -364,7 +370,9 @@ library for sign-in. New code is new risk, even when an AI writes it.
 **Stay with the standard.** On the first day I had extensions of the
 format removed again. The OKF Viewer reads OKF as the standard defines it and
 adds nothing of its own. A bundle that works in the OKF Viewer works in any
-other OKF tool, and the other way round.
+other OKF tool, and the other way round. The extensions that came later
+sit on top of that core, and the [second part](extensions.md) shows how
+each of them falls back to plain OKF.
 
 **Never change the source.** The OKF Viewer reads and never writes a bundle.
 Comments and ratings live beside the bundles, in the application. This
@@ -390,7 +398,7 @@ One bigger question is open too. A comment hangs on the bundle and the
 route of a page, so a page that moves within its bundle loses its
 comments. Telling the identity of a page apart from its place is the
 next thing I want to solve; the
-[second article](structured-concept-profile.md) explains how.
+[third part](structured-concept-profile.md) of this series explains how.
 
 # Try it
 

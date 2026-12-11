@@ -1,6 +1,6 @@
 # Details
 
-One page per feature of the [article](../article.md), in its order, with what each part of the OKF Viewer does and how you use it.
+One page per feature of the [article](../article.md), in its order, and one for the [second part](../extensions.md), with what each part of the OKF Viewer does and how you use it.
 
 * [Reading a page](reading.md) - How the OKF Viewer shows a bundle - the start page, the table of contents, the page with its badge, the page panel with Details and the local graph, the phone, and the two languages of the interface.
 * [Searching](search.md) - How the search of the OKF Viewer finds pages - the field with its suggestions, the choice of folders and bundles under "Search in", the filters, "Current only" and what happens when nothing is found.
@@ -13,3 +13,4 @@ One page per feature of the [article](../article.md), in its order, with what ea
 * [MCP for agents](mcp.md) - How an AI agent connects to the OKF Viewer over the Model Context Protocol with an API key, which tools it gets for reading and for comments, the skill and the resources, and the open descriptions at /agents.md and /llms.txt.
 * [Installing it](installation.md) - How to start the OKF Viewer from the source code with npm, as a developer or to look at your own bundles, how it comes as a Docker image, how to run it on your own computer with one command, how to run it on a server behind Traefik with Compose, and how the daily backup works.
 * [Configuring it](configuration.md) - What can be configured in the OKF Viewer - the start configuration with its title, sources and folders, one path in its place, the variables of the environment, and what the admin changes later in the browser.
+* [Extensions and hazards](extensions.md) - What the four extensions of the OKF Viewer do, how the admin switches them, how a reader meets maps, plugins and hazards, and what an agent gets over MCP.

@@ -3,13 +3,15 @@ type: Article
 title: "Same page, new place, same name"
 description: "Why I wrote the OKF Structured Concept Profile, a small and optional extension of the Open Knowledge Format. What it adds, what it is good for in the OKF Viewer and for AI agents, and why it does not make OKF complicated."
 tags: [okf, profile, identity, agents, knowledge]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T09:30:00Z" }
 ---
 
 ![Two espresso machines of brushed steel side by side, the same walnut tag with the number 4827 hanging on both](images/photo-two-machines.jpg)
 
-My [first article](article.md) on the OKF Viewer ended with an open
-question. A comment hangs on the bundle and the path of a page. Move the
+This is the third part of a series on the OKF Viewer. The
+[second part](extensions.md) split the viewer into a core for plain OKF
+and four extensions, and the profile is one of them. The
+[first part](article.md) ended with an open question. A comment hangs on the bundle and the path of a page. Move the
 page into another folder, rename its file, and the comment has lost its
 place. The page is the same. Only its address changed.
 

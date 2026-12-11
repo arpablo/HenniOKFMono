@@ -1,6 +1,8 @@
 # Update Log
 
 ## 2026-12-11
+* **Create**: [Four switches and a plain core](extensions.md), the second part of the series. It explains the core for plain OKF, the four extensions with their switches, maps, skills and plugins, hazards and the profile as a package, with a photo (`photo-switches.jpg`) and 17 screenshots (`ext-*.png`). The new detail page [Extensions and hazards](details/extensions.md) sums up how you use them. The [glossary](glossary.md) gains Extension, Hazard and Skill.
+* **Update**: the articles form a series. [Who checked this page?](article.md) is the first part and points to the second and third, [Same page, new place, same name](structured-concept-profile.md) is the third. The `index.md` says so.
 * **Update**: [Same page, new place, same name](structured-concept-profile.md) follows draft 0.2 of the profile. A map is a concept of the type `OKF-Map` and no part of the profile, and the key `role` is gone. The [glossary](glossary.md) says the same under Map.
 
 ## 2026-12-09

@@ -1,7 +1,7 @@
 ---
 okf_version: "0.3"
 title: "Introducing the OKF Viewer"
-description: "Two articles on the OKF Viewer: the first a viewer for the Open Knowledge Format in which people and AI agents read the same knowledge and see who checked it, and on what building it with an AI coding agent taught me; the second on the OKF Structured Concept Profile, a small extension that gives every concept a lasting name. With a glossary and one detail page per feature."
+description: "A series of three articles on the OKF Viewer. The first presents the viewer, in which people and AI agents read the same knowledge and see who checked it. The second explains its core and four extensions, the third the OKF Structured Concept Profile. With a glossary and one detail page per feature."
 license: CC-BY-4.0
 ---
 
@@ -18,8 +18,11 @@ the configuration. It ends with
 what I learned about building software with AI in 2026, and with what is
 still open. Eleven detail pages go deeper.
 
-A second article presents the OKF Structured Concept Profile. It explains
-why a page needs a name that does not depend on its place, what the profile adds to
+The articles form a series. The second part explains how the viewer is
+split into a core for plain OKF and four extensions an admin switches on
+and off, maps, skills and plugins, hazards and the profile, with many
+screenshots. The third part presents the OKF Structured Concept Profile.
+It explains why a page needs a name that does not depend on its place, what the profile adds to
 OKF, what it is meant to do in the OKF Viewer and for AI agents, and why
 it stays simple.
 
@@ -31,6 +34,7 @@ itself, with the example bundles and invented accounts.
 # Pages
 
 * [Who checked this page? Knowledge that people and AI agents can trust](article.md) - The article: why I wanted a viewer for the Open Knowledge Format, what the OKF Viewer does for readers, admins and AI agents, and what three days of building it with an AI coding agent taught me.
+* [Four switches and a plain core](extensions.md) - The second part of the series on the OKF Viewer. Why I split it into a core for plain OKF and four extensions an admin switches on and off, and what maps, skills, plugins and the new hazards look like.
 * [Same page, new place, same name](structured-concept-profile.md) - Why I wrote the OKF Structured Concept Profile, a small and optional extension of the Open Knowledge Format. What it adds, what it is good for in the OKF Viewer and for AI agents, and why it does not make OKF complicated.
 * [Glossary](glossary.md) - The terms of the article and its detail pages, each in a few words.
 * [Details](details/index.md) - One page per feature of the article, with what each part of the OKF Viewer does and how you use it.

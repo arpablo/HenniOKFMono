@@ -3,7 +3,7 @@ type: Glossary
 title: Glossary
 description: Every special word of this book, explained in one or two sentences.
 tags: [quickstart, glossary, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T09:30:00Z" }
 ---
 
 # Words, from A to Z
@@ -26,6 +26,7 @@ generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
 | **Front matter** | the label at the top of a page, between two lines of `---` |
 | **Git repository** | an online folder that remembers every change, such as on GitHub |
 | **Guest** | anybody who reads without signing in |
+| **Hazard** | a safety message, shown as a coloured box with a signal word such as WARNING above the pages it belongs to |
 | **Human-reviewed** | a person checked the page after its last change |
 | **Image** | a ready-made package of software for Docker |
 | **`index.md`** | the cover or table of contents of a folder |

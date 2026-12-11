@@ -3,7 +3,7 @@ type: Guide
 title: Extensions
 description: Switching on and off what the viewer does beyond plain OKF, such as maps, skills as plugins, hazards and the OKF Structured Concept Profile.
 tags: [manual, admins, extensions]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T09:30:00Z" }
 ---
 
 # What an extension is
@@ -23,6 +23,8 @@ beyond that for pages of a certain type or with a certain key.
 see of them.
 
 # Switching an extension
+
+![The page Extensions with the four cards Maps, Skills and plugins, Hazards and Structured Concept Profile, each marked On](../images/extensions.png)
 
 The gear, then **Extensions**, lists the four with their state. The
 button of an extension switches it off or on. Every extension is on until

@@ -3,7 +3,7 @@ type: Guide
 title: Skills as plugins
 description: How the viewer turns the skills of a bundle into plugins for Claude Code and Codex, where it offers them and how an agent loads one.
 tags: [manual, llms, plugins, skills]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T09:30:00Z" }
 ---
 
 # What a skill and a plugin are here
@@ -44,6 +44,9 @@ Everything is open. No account and no key is needed.
 | `/plugins/marketplace.json` | the marketplace for Claude Code |
 | `/plugins/marketplace.zip` | the marketplace as a folder, for Codex |
 | `/plugins/<plugin>.zip` | one plugin |
+
+
+![The page Plugins with the commands for Claude Code and Codex and the two plugins of the bundle Review skills for OKF bundles](../images/plugins.png)
 
 # Loading a plugin
 
