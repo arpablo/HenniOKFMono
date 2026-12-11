@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T11:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T12:00:00Z" }
 ---
 
 # Running tests
@@ -28,12 +28,13 @@ resolves from the bundle root") refers to
 | `packages/okf/test/okf-resolve.test.ts` | the resolver (rules 9, 48 to 54, 57 to 59) |
 | `packages/okf/test/okf-metadata.test.ts` | the metadata model |
 | `packages/okf/test/okf-bundle.test.ts` | reading a bundle, kinds, titles, addresses, edges, the outline |
-| `packages/okf/test/okf-scp.test.ts` | the Structured Concept Profile: URNs and languages, the declaration, the keys of a concept, the retired key `role`, duplicate ids, relations |
+| `packages/okf-scp/test/scp.test.ts` | the Structured Concept Profile: URNs and languages, the declaration, the keys of a concept, the retired key `role`, duplicate ids, relations |
 | `packages/okf/test/okf-maps.test.ts` | the extension types by their name, and maps: the first list of the body as nested entries, a map without the profile, a map without list, an entry without link, a cycle of maps |
 | `packages/okf/test/okf-examples.test.ts` | the fixtures; the upstream example bundles when `OKF_TEST_BUNDLES` names their directory |
 | `packages/okf/test/findings.test.ts` | codes, severities, conformance |
 | `packages/okf-index/test/graph.test.ts` | colour slots, the request of a graph, the graph of a bundle with its options, the local graph in one and two steps, unknown bundle and page, no index |
-| `packages/okf/test/okf-hazards.test.ts` | hazards: the type and the block `x-okf-hazard`, the levels and their order, a hazard without a level, with an unknown one, with a sign that names no file, a block with an unknown key, the relation `has-hazard` with its inverse and a target that is no hazard, the reader without the extension, and the fields and message of a block `warning` |
+| `packages/okf-scp/test/hazard-relation.test.ts` | the relation `has-hazard` with its inverse, and a target that is no hazard |
+| `packages/okf/test/okf-hazards.test.ts` | hazards: the type and the block `x-okf-hazard`, the levels and their order, a hazard without a level, with an unknown one, with a sign that names no file, a block with an unknown key, the reader without the extension, and the fields and message of a block `warning` |
 | `packages/okf-index/test/hazards.test.ts` | hazards in the index: the hazards of a bundle by level, the hazards of a page by relation, by link and across bundles by an id, the concepts of a hazard, nothing inherited over `contains`, nothing while the extension is off |
 | `packages/okf-index/test/profile.test.ts` | the Structured Concept Profile in the index. Two bundles with the fields of bundle and page, the places of an id by its key, the best place, the relations of a page across bundles and the entries of a map (a concept of the type `OKF-Map`). Copies that differ, translations behind, the copies and translations of a page, the identity by id, a revision that went down from index to index, the copies of the espresso machine in `examples/` without a finding, the maps of a bundle and the structure of one with a linked map taken in once |
 | `packages/okf-index/test/tags.test.ts` | the normal form of a tag, the steps of the cloud, the cloud of a bundle and across bundles, a set of bundles, the pages of a tag with address and markers, no index |

@@ -8,7 +8,7 @@ rest of the knowledge is. What is not needed for every task lies under
 ## Status
 
 Status 2026-12-11: **one application with accounts, the comment mode, MCP, style variants, plugins from the skills of bundles and hazards.** The packages
-`@okfmono/okf`, `@okfmono/okf-sources`, `@okfmono/okf-index` and
+`@okfmono/okf`, `@okfmono/okf-scp`, `@okfmono/okf-sources`, `@okfmono/okf-index` and
 `@okfmono/okf-react` (with the shared components and a style sheet for
 Tailwind CSS 4), `@okfmono/okf-styles` (the style variants and fonts), `@okfmono/okf-plugins` (plugins for Claude Code and Codex from the skills of a bundle), and `@okfmono/okf-accounts`, `@okfmono/okf-comments`,
 `@okfmono/okf-mcp` and `@okfmono/okf-next` (the roles user, admin and
@@ -44,7 +44,8 @@ compiles them along with its own code.
 
 | Path | Content |
 | --- | --- |
-| `packages/okf/` | the reading core: front matter, timestamps, actors, the resolver, the metadata model, trust, the outline, the bundle reader, the extension types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`, the register of the extensions, maps, hazards, the Structured Concept Profile, findings; the fixtures in `test/fixtures/bundles/` |
+| `packages/okf/` | the reading core: front matter, timestamps, actors, the resolver, the metadata model, trust, the outline, the bundle reader, the extension types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`, the register of the extensions, the readers of extensions, maps, hazards, findings; the fixtures in `test/fixtures/bundles/` |
+| `packages/okf-scp/` | the OKF Structured Concept Profile as an extension of the reading core: the reader of concept ids, revisions, languages and relations of a bundle |
 | `packages/okf-sources/` | the sources of bundles: directory, zip file, Git repository, each with one bundle or several; the list of sources, fetching, unpacking |
 | `packages/okf-index/` | the SQLite index: configuration, schema, build, read, search, the views of a reading page |
 | `packages/okf-react/` | the React components, their labels in English and German, and the shared style sheet `src/styles.css` for Tailwind CSS 4 |

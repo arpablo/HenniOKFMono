@@ -643,7 +643,21 @@ bundles of an agent today, so this shows nowhere.
 - **Tests:** `packages/okf/test/okf-hazards.test.ts`,
   `packages/okf-index/test/hazards.test.ts`.
 
+## 2026-12-11: the profile as a package
+
+- **Decision 73:** step 4 of four. The reader of the profile is the
+  package `@okfmono/okf-scp` (determination GB).
+- **`@okfmono/okf`:** no module `scp`; `ReadOptions.readers`,
+  `BundleReader`, `ReadBundle.parts`.
+- **`@okfmono/okf-index`:** stands on `@okfmono/okf-scp` and hands its
+  reader to the core.
+- **Tests:** `packages/okf-scp/test/`.
+
 ## Open
+
+- The tables and the questions of the profile lie in
+  `@okfmono/okf-index`, its finding codes and its entry of the register
+  in `@okfmono/okf`.
 
 - Pages with hazards carry no mark in the navigation, the search and the
   graph yet.
@@ -666,8 +680,7 @@ bundles of an agent today, so this shows nowhere.
 - The page of findings is tested in the browser with `faulty-okf` only;
   the four other faulty bundles in Vitest. The pictures `about.png` and
   `status.png` of the manual show the earlier list of findings.
-- Extensions: the profile still lies in the core packages (decision 73,
-  step 4). On a VPS the
+- Extensions: on a VPS the
   admin sorts the bundle `okf-viewer-extensions` into its folder at
   `/settings/folders`.
 - Plugins: the files follow the documentation of Claude Code and Codex

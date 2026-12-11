@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-index"
 description: The SQLite index of read bundles; its configuration, its tables, reading it, the full-text search with facets, the graph of a bundle or a page, the tags of the pages, and the views a reading page needs.
 tags: [package, index, sqlite, search, fts5, tags]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T11:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T12:00:00Z" }
 ---
 
 # What it is for
@@ -88,7 +88,8 @@ and the view; `packages/okf-react/test/components.test.tsx` uses
 # Extensions
 
 `buildIndex()` takes the set of the extensions that are on
-(`@okfmono/okf/extensions`) and passes it to the reader. The index keeps
+(`@okfmono/okf/extensions`) and passes it to the reader, with the reader
+of the profile of [@okfmono/okf-scp](okf-scp.md). The index keeps
 the list under `extensions` in its table `meta`, and `indexExtensions()`
 reads it once per open file. An index that does not say has every
 extension on.

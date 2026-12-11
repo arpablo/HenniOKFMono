@@ -3,7 +3,7 @@ type: Concept
 title: The Structured Concept Profile
 description: How the packages read the OKF Structured Concept Profile, from the reading core through the index to the viewer, the comments and MCP.
 tags: [profile, scp, concept-id, relations]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T11:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T12:00:00Z" }
 ---
 
 # What it is
@@ -13,7 +13,10 @@ concept a lasting id, a revision and a language and names relations
 between concepts. Its draft 0.2 is the bundle
 `manuals/okf-structured-concept-profile`. Every key of the profile stands
 in the block `x-okf-scp` of the front matter. The packages read OKF v0.3
-and, in a bundle whose root declares it, this profile (decision 63). They
+and, in a bundle whose root declares it, this profile (decision 63). The
+reading core itself knows nothing of it: the reader of the profile is the
+package [@okfmono/okf-scp](../packages/okf-scp.md), which the index hands
+to the core (decision 73). They
 never change a bundle.
 
 Maps, skills and plugins are no part of the profile since draft 0.2
@@ -34,7 +37,7 @@ belong to the extension Hazards (`hazards` of
 
 | Part | Package | What it does |
 | --- | --- | --- |
-| Reading one bundle | [@okfmono/okf](../packages/okf.md), `scp` | the declaration, the keys of each concept, ids as URNs, languages, relations in both directions, the fingerprint of the text, and the findings `scp-...` of one bundle |
+| Reading one bundle | [@okfmono/okf-scp](../packages/okf-scp.md), `scp` | the declaration, the keys of each concept, ids as URNs, languages, relations in both directions, the fingerprint of the text, and the findings `scp-...` of one bundle |
 | Across bundles | [@okfmono/okf-index](../packages/okf-index.md), `profile-check` | copies that differ, translations behind the newest revision, a revision that went down since the last index |
 | The index | `schema`, `build` | the fields of each concept on its page row, the tables `scp_relation` and `scp_seen` |
 | Questions to the index | `profile` | the places of an id, the best place, the relations of a page, its copies and translations |

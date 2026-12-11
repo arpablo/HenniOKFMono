@@ -85,7 +85,6 @@ describe("maps", () => {
       },
     ]);
     expect(found(b)).toEqual([]);
-    expect(b.profile).toBeNull();
   });
 
   it("takes only a concept of the type OKF-Map for a map, whatever its title or its profile says", () => {

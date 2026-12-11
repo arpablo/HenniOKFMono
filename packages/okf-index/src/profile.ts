@@ -1,10 +1,10 @@
-import { type RelationType, RELATION_TYPES, isUrn, urnKey } from "@okfmono/okf/scp";
+import { type RelationType, RELATION_TYPES, isUrn, urnKey } from "@okfmono/okf-scp/scp";
 import { openIndex } from "./read";
 
 /**
  * The OKF Structured Concept Profile in the index: where a concept id lives
  * across all bundles, and the relations of a page. The profile itself is read
- * by `@okfmono/okf/scp`; this module only reads what the build stored.
+ * by `@okfmono/okf-scp/scp`; this module only reads what the build stored.
  */
 
 /** A page that carries a concept id. */

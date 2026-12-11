@@ -1,0 +1,14 @@
+{
+  "name": "@okfmono/okf-scp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The OKF Structured Concept Profile as an extension of the reading core: concept ids, revisions, languages and relations of a bundle",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "@okfmono/okf": "*"
+  }
+}

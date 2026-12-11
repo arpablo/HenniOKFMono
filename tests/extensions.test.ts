@@ -10,6 +10,7 @@ import {
   extensionList,
   extensionSet,
 } from "@okfmono/okf/extensions";
+import { profileOf, scpReader } from "@okfmono/okf-scp/scp";
 import { buildIndex } from "@okfmono/okf-index/build";
 import { bundleMaps } from "@okfmono/okf-index/maps";
 import { conceptPlaces } from "@okfmono/okf-index/profile";
@@ -92,14 +93,17 @@ describe("the register", () => {
 
 describe("the reader", () => {
   const read = (name: string, on: readonly string[]) =>
-    readBundle(path.join(EXAMPLES, name), name, { extensions: extensionSet(on) });
+    readBundle(path.join(EXAMPLES, name), name, {
+      extensions: extensionSet(on),
+      readers: [scpReader],
+    });
   const prefixes = (name: string, on: readonly string[]) =>
     new Set(read(name, on).findings.map((f) => f.code.split("-")[0]));
 
   it("reads no profile and reports none of its findings while it is off", () => {
-    expect(read("fina-s1-scp", ["maps", "skills", "hazards", "scp"]).profile).not.toBeNull();
+    expect(profileOf(read("fina-s1-scp", ["maps", "skills", "hazards", "scp"]))).not.toBeNull();
     const off = read("fina-s1-scp", ["maps", "skills"]);
-    expect(off.profile).toBeNull();
+    expect(profileOf(off)).toBeNull();
     expect(off.maps.length).toBeGreaterThan(0);
     expect(prefixes("faulty-scp", ["maps", "skills", "hazards", "scp"]).has("scp")).toBe(true);
     expect(prefixes("faulty-scp", ["maps", "skills"]).has("scp")).toBe(false);

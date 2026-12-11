@@ -3,7 +3,7 @@ type: Reference
 title: Finding codes
 description: Every finding code of the reading core with its severity, the rule of OKF it concerns, whether it decides conformance, and its English label.
 tags: [okf, findings, conformance]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T11:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T12:00:00Z" }
 ---
 
 # What a finding is
@@ -23,7 +23,7 @@ it has no finding whose code is marked "decides conformance"
 application could read, not the format.
 
 "SCP 0.2" in the column "Rule" means the code belongs to the OKF
-Structured Concept Profile, draft 0.2 (`@okfmono/okf/scp`, the bundle
+Structured Concept Profile, draft 0.2 (`@okfmono/okf-scp/scp`, the bundle
 `manuals/okf-structured-concept-profile`); it is reported only in a
 bundle whose root declares the profile and never decides conformance.
 `scp-revision-diverged`, `scp-revision-decreased` and

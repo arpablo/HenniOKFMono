@@ -3,7 +3,7 @@ type: Guide
 title: Start here
 description: The repository in one page, the four packages in one line each, the rules that matter most, and how to read this bundle as a person or a language model.
 tags: [overview, onboarding, agents]
-generated: { by: claude-code/2.1.341, at: "2026-12-10T13:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T12:00:00Z" }
 ---
 
 # What this repository is
@@ -25,6 +25,7 @@ compiles them along with its own code.
 | --- | --- |
 | [`@okfmono/okf`](../packages/okf.md) | reads a bundle: front matter, timestamps, actors, the resolver, the metadata model, trust, the outline, findings |
 | [`@okfmono/okf-sources`](../packages/okf-sources.md) | brings bundles from a directory, a zip file or a Git repository, one or several per source |
+| [`@okfmono/okf-scp`](../packages/okf-scp.md) | reads the OKF Structured Concept Profile of a bundle, as an extension of the reading core |
 | [`@okfmono/okf-index`](../packages/okf-index.md) | builds a SQLite index from read bundles, reads it, searches it with facets of trust and lifecycle, gives the graph of a bundle or a page |
 | [`@okfmono/okf-react`](../packages/okf-react.md) | renders pages in React: Markdown, trust display, contract card, head line, findings, sources, navigation, "Linked from", search results, the graph of a bundle or a page, the image viewer, the forms of accounts and comments, the choice and the editor of the style variants, with a shared style sheet for Tailwind CSS 4 and labels in English and German |
 | [`@okfmono/okf-styles`](../packages/okf-styles.md) | the style variants OKF, Standard and Elegant, three bundled fonts, custom variants an admin makes, and the choice for everyone |

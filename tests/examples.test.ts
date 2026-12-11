@@ -8,6 +8,7 @@ import { extensionType } from "@okfmono/okf/extension-types";
 import { HAZARD_KEY } from "@okfmono/okf/hazards";
 import { conformance, FINDING_CODES, severityOf } from "@okfmono/okf/findings";
 import { parseFrontMatter } from "@okfmono/okf/front-matter";
+import { profileOf, scpReader } from "@okfmono/okf-scp/scp";
 import { buildIndex } from "@okfmono/okf-index/build";
 import { bundleFindings, listFindings, staleFindings } from "@okfmono/okf-index/read";
 import { setIndex } from "../test-support/helpers";
@@ -88,7 +89,7 @@ describe("the example bundles", () => {
   });
 
   it.each(BUNDLES)("%s declares OKF 0.3 and is conformant", (name) => {
-    const bundle = readBundle(path.join(EXAMPLES, name), name);
+    const bundle = readBundle(path.join(EXAMPLES, name), name, { readers: [scpReader] });
     const errors = bundle.findings
       .filter((f) => severityOf(f.code) === "error")
       .map((f) => `${f.code} ${f.file}: ${f.text}`);
@@ -117,7 +118,9 @@ describe("the example bundles", () => {
 
 describe("the bundle of review skills", () => {
   it("raises no finding and holds three skills and a plugin that names two of them", () => {
-    const bundle = readBundle(path.join(EXAMPLES, "okf-review-skills"), "okf-review-skills");
+    const bundle = readBundle(path.join(EXAMPLES, "okf-review-skills"), "okf-review-skills", {
+      readers: [scpReader],
+    });
     expect(bundle.findings.map((f) => `${f.code} ${f.file}: ${f.text}`)).toEqual([]);
     const typed = (kind: string) =>
       [...frontMatters("okf-review-skills")]
@@ -202,14 +205,14 @@ describe("the copies with the Structured Concept Profile", () => {
         );
       }
       expect(moved).toBe(12);
-      const bundle = readBundle(path.join(EXAMPLES, copy), copy);
+      const bundle = readBundle(path.join(EXAMPLES, copy), copy, { readers: [scpReader] });
       expect(bundle.hazards.length).toBe(15);
       expect(bundle.hazards.every((h) => h.level !== null && h.standard === "iso_7010")).toBe(
         true,
       );
       // Each hazard belongs to the page that held it.
       const named = new Set(
-        (bundle.profile?.relations ?? [])
+        (profileOf(bundle)?.relations ?? [])
           .filter((r) => r.type === "has-hazard")
           .map((r) => ("file" in r.to ? r.to.file : r.to.id)),
       );
@@ -395,7 +398,9 @@ describe("the four bundles with the profile in one bundle", () => {
   });
 
   it("raises no finding of the profile, only the links of the Fina S2 to shared pages", () => {
-    const bundle = readBundle(path.join(EXAMPLES, "fina-scp-combined"), "fina-scp-combined");
+    const bundle = readBundle(path.join(EXAMPLES, "fina-scp-combined"), "fina-scp-combined", {
+      readers: [scpReader],
+    });
     expect(bundle.maps.length).toBe(6);
     const other = bundle.findings.filter(
       (f) => !(f.code === "link-broken" && /^fina-s2(-de)?\//.test(f.file ?? "")),
@@ -407,7 +412,7 @@ describe("the four bundles with the profile in one bundle", () => {
 
 /** The codes of the findings of a bundle read alone, each once and sorted. */
 function codesOf(name: string): string[] {
-  const bundle = readBundle(path.join(EXAMPLES, name), name);
+  const bundle = readBundle(path.join(EXAMPLES, name), name, { readers: [scpReader] });
   return [...new Set(bundle.findings.map((f) => f.code))].sort();
 }
 

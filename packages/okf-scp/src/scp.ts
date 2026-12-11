@@ -1,8 +1,9 @@
 import { createHash } from "node:crypto";
-import { cycles } from "./cycles";
-import { EXTENSION_TYPES, extensionType } from "./extension-types";
-import type { FindingCode, LocalFinding } from "./findings";
-import { INDEX_FILE, resolve, type BundleFiles } from "./resolve";
+import type { BundleReader, ReadBundle, ReaderPage } from "@okfmono/okf/bundle";
+import { cycles } from "@okfmono/okf/cycles";
+import { EXTENSION_TYPES, extensionType } from "@okfmono/okf/extension-types";
+import type { FindingCode, LocalFinding } from "@okfmono/okf/findings";
+import { INDEX_FILE, resolve, type BundleFiles } from "@okfmono/okf/resolve";
 
 /**
  * The OKF Structured Concept Profile (SCP), draft 0.2, as the reading core
@@ -81,16 +82,7 @@ export type ScpProfile = {
 };
 
 /** What the reader needs of a page. */
-export type ScpPageInput = {
-  file: string;
-  kind: "concept" | "index" | "log" | "other";
-  frontMatter: Record<string, unknown> | null;
-  body: string;
-  /** The line of the file on which the body starts. */
-  bodyLine: number;
-  /** The page that the OKF key `superseded_by` resolves to, if any. */
-  supersededBy: string | null;
-};
+export type ScpPageInput = ReaderPage;
 
 const NID = "[a-z0-9][a-z0-9-]{0,30}[a-z0-9]";
 const PCHAR = "(?:[a-z0-9\\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})";
@@ -524,4 +516,22 @@ function checkRelationCycles(
       );
     }
   }
+}
+
+/**
+ * The reader of the profile for `readBundle()` of `@okfmono/okf/bundle`. An
+ * application hands it over in `ReadOptions.readers`; it runs while the
+ * extension `scp` is on.
+ */
+export const scpReader: BundleReader = {
+  extension: "scp",
+  read(pages, files) {
+    const { profile, findings } = readProfile(pages, files);
+    return { data: profile, findings };
+  },
+};
+
+/** The profile of a bundle that was read with `scpReader`, or null. */
+export function profileOf(bundle: Pick<ReadBundle, "parts">): ScpProfile | null {
+  return (bundle.parts.scp as ScpProfile | null | undefined) ?? null;
 }

@@ -7,6 +7,7 @@ it behaves, and its tests. The order goes from the bottom of the
 # Pages
 
 * [@okfmono/okf](okf.md) - The reading core: front matter, timestamps, actors, the one resolver, the metadata model, trust and lifecycle, the outline, the bundle reader, findings.
+* [@okfmono/okf-scp](okf-scp.md) - The OKF Structured Concept Profile as an extension of the reading core: the reader of concept ids, revisions, languages and relations of a bundle.
 * [@okfmono/okf-sources](okf-sources.md) - Where bundles come from: a directory, a zip file or a Git repository, each with one bundle or several; the list of sources, fetching, unpacking.
 * [@okfmono/okf-index](okf-index.md) - The SQLite index of read bundles, its configuration, reading it, the full-text search with facets, the graph of a bundle or a page, the views a reading page needs.
 * [@okfmono/okf-accounts](okf-accounts.md) - Accounts with the roles user, admin and agent on Better Auth: passwords, passkeys, sessions and the API keys of agents, in one SQLite file.

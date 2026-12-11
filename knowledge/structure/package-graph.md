@@ -1,9 +1,9 @@
 ---
 type: Reference
 title: Package graph
-description: The nine packages in layers, which package may import which, the outside dependencies of each, and what stays outside the packages.
+description: The packages in layers, which package may import which, the outside dependencies of each, and what stays outside the packages.
 tags: [structure, packages, dependencies, architecture, accounts, mcp]
-generated: { by: claude-code/2.1.339, at: "2026-12-10T13:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T12:00:00Z" }
 ---
 
 # The layers
@@ -32,6 +32,8 @@ generated: { by: claude-code/2.1.339, at: "2026-12-10T13:00:00Z" }
         (the reading core, pure Node)
 ```
 
+`@okfmono/okf-scp` is not in the drawing: it stands on `@okfmono/okf`,
+and `@okfmono/okf-index` stands on it.
 `@okfmono/okf-plugins` is not in the drawing: it stands on
 `@okfmono/okf-index` beside `@okfmono/okf-mcp`, and `@okfmono/okf-next`
 imports it.
@@ -42,7 +44,8 @@ A package imports only packages below it:
 | --- | --- | --- |
 | `@okfmono/okf` | nothing of the workspace | `js-yaml`, `mdast-util-from-markdown`, `mdast-util-gfm`, `mdast-util-to-string`, `micromark-extension-gfm`; Node's `fs`, `path`, `crypto` |
 | `@okfmono/okf-sources` | `@okfmono/okf` | `yauzl`; the program `git` on the computer; Node's `child_process`, `fs`, `crypto` |
-| `@okfmono/okf-index` | `@okfmono/okf` | `better-sqlite3` |
+| `@okfmono/okf-scp` | `@okfmono/okf` | Node's `crypto` |
+| `@okfmono/okf-index` | `@okfmono/okf`, `@okfmono/okf-scp` | `better-sqlite3` |
 | `@okfmono/okf-accounts` | nothing of the workspace | `better-auth` 1.7.26 with `@better-auth/api-key` and `@better-auth/passkey`, `better-sqlite3`; Node's `crypto`, `fs`, `path` |
 | `@okfmono/okf-comments` | `@okfmono/okf-accounts` | `better-sqlite3` (the database of the accounts) |
 | `@okfmono/okf-styles` | `@okfmono/okf` | `zod` 4; Node's `fs`, `path`; the font files of Inter, Space Grotesk and JetBrains Mono (SIL OFL 1.1) |

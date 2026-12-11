@@ -1630,4 +1630,17 @@ On 2026-12-08, confirmed with decision 47:
   mark for pages with hazards in the navigation, the search and the
   graph.
 
-The next determination gets the letters GB.
+- **GB. The profile as a package** (decision 73, step 4): the reader of
+  the profile is `@okfmono/okf-scp`, between `@okfmono/okf` and
+  `@okfmono/okf-index`. `readBundle()` takes readers of extensions in
+  `ReadOptions.readers` and keeps what each gave in `ReadBundle.parts`.
+  `ReadBundle.profile` is gone, `profileOf()` reads it. Without a reader
+  the core reads no profile, so a caller of `readBundle()` hands
+  `scpReader` over, as `buildIndex()` does. The codes `scp-...` stay in
+  `FINDING_CODES` and the extension `scp` in the register of the core,
+  since the labels and the switches read both. The tables and the
+  questions of the profile stay in `@okfmono/okf-index` (`profile`,
+  `profile-check`), since the page rows carry its fields. Maps and
+  hazards stay modules of the core. No behaviour changes.
+
+The next determination gets the letters GC.

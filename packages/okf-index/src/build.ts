@@ -11,7 +11,7 @@ import {
 import { type ReadBundle, pageIdOf, readBundle } from "@okfmono/okf/bundle";
 import { type ExtensionSet, ALL_EXTENSIONS, extensionList } from "@okfmono/okf/extensions";
 import type { MapEntry } from "@okfmono/okf/maps";
-import { type ScpRef, urnKey } from "@okfmono/okf/scp";
+import { type ScpRef, profileOf, scpReader, urnKey } from "@okfmono/okf-scp/scp";
 import { slugify } from "@okfmono/okf/slug";
 import { type ScpEntry, checkAcrossBundles, nextSeen, readSeen } from "./profile-check";
 import { SCHEMA, SCHEMA_VERSION, SEARCH_SEPARATOR } from "./schema";
@@ -125,11 +125,14 @@ export function buildIndex(
   const read: Array<{ loc: BundleLocation; bundle: ReadBundle }> = [];
   const slugs = assignSlugs(locations, findings);
   for (const loc of locations) {
-    read.push({ loc, bundle: readBundle(loc.root, loc.directory, { extensions }) });
+    read.push({
+      loc,
+      bundle: readBundle(loc.root, loc.directory, { extensions, readers: [scpReader] }),
+    });
   }
   // The rules of the profile across bundles, before the counts of each bundle.
   const entries: ScpEntry[] = read.flatMap(({ loc, bundle: b }) =>
-    (b.profile?.concepts ?? []).flatMap((c) =>
+    (profileOf(b)?.concepts ?? []).flatMap((c) =>
       c.id
         ? [
             {
@@ -254,10 +257,10 @@ export function buildIndex(
           severities.info,
           conformance(all).errors,
           b.pages.length > 0 ? "ok" : "empty",
-          b.profile?.version ?? null,
-          b.profile?.lang ?? null,
+          profileOf(b)?.version ?? null,
+          profileOf(b)?.lang ?? null,
         );
-        const conceptByFile = new Map((b.profile?.concepts ?? []).map((c) => [c.file, c]));
+        const conceptByFile = new Map((profileOf(b)?.concepts ?? []).map((c) => [c.file, c]));
         const hazardByFile = new Map(b.hazards.map((h) => [h.file, h]));
         for (const p of b.pages) {
           const m = p.meta;
@@ -324,7 +327,7 @@ export function buildIndex(
           const id = conceptByFile.get(ref.file)?.id ?? null;
           return [pageIdByFile.get(ref.file) ?? null, null, id ? urnKey(id) : null];
         };
-        for (const r of b.profile?.relations ?? []) {
+        for (const r of profileOf(b)?.relations ?? []) {
           insertRelation.run(
             slug,
             r.type,

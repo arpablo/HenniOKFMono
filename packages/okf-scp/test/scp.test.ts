@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { readBundle } from "@okfmono/okf/bundle";
 import { conformance } from "@okfmono/okf/findings";
-import { canonicalLang, isUrn, urnKey } from "@okfmono/okf/scp";
+import { canonicalLang, isUrn, profileOf, scpReader, urnKey } from "@okfmono/okf-scp/scp";
 import { cleanUp, makeBundle } from "../../../test-support/helpers";
 
 /**
@@ -17,11 +17,12 @@ const concept = (block: string, body = "", rest = "") =>
   `---\ntype: Thing\n${rest}x-okf-scp:\n${block}---\n\n${body}`;
 const U = (n: number) => `urn:uuid:00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 
-const read = (files: Record<string, string>) => readBundle(makeBundle(files), "bundle");
+const read = (files: Record<string, string>) =>
+  readBundle(makeBundle(files), "bundle", { readers: [scpReader] });
 const scp = (b: ReturnType<typeof read>) =>
   b.findings.filter((f) => f.code.startsWith("scp-")).map((f) => `${f.code} ${f.file}`);
 const conceptOf = (b: ReturnType<typeof read>, file: string) =>
-  b.profile!.concepts.find((c) => c.file === file)!;
+  profileOf(b)!.concepts.find((c) => c.file === file)!;
 
 describe("URNs and languages", () => {
   it("takes a URN of RFC 8141 without r-, q- and f-component", () => {
@@ -55,13 +56,13 @@ describe("declaring the profile", () => {
       "index.md": '---\nokf_version: "0.3"\ntitle: T\n---\n',
       "a.md": concept("  id: nope\n"),
     });
-    expect(b.profile).toBeNull();
+    expect(profileOf(b)).toBeNull();
     expect(scp(b)).toEqual([]);
   });
 
   it("reads the version and the language of the bundle", () => {
     const b = read({ "index.md": ROOT(), "a.md": concept(`  id: ${U(1)}\n  revision: 2\n`) });
-    expect(b.profile).toMatchObject({ version: "0.2", lang: "en" });
+    expect(profileOf(b)).toMatchObject({ version: "0.2", lang: "en" });
     expect(conceptOf(b, "a.md")).toEqual({
       file: "a.md",
       id: U(1),
@@ -74,7 +75,7 @@ describe("declaring the profile", () => {
 
   it("says of a version without quotes that it is no string, not that it is unknown", () => {
     const b = read({ "index.md": ROOT("  profile: 0.1\n  lang: en\n") });
-    expect(b.profile).toMatchObject({ lang: "en" });
+    expect(profileOf(b)).toMatchObject({ lang: "en" });
     const found = b.findings.filter((f) => f.code === "scp-version-unknown");
     expect(found.map((f) => f.text)).toEqual([
       "x-okf-scp.profile is 0.1, which is no string; write the version in quotes. Version 0.2 is applied.",
@@ -88,7 +89,7 @@ describe("declaring the profile", () => {
     const b = read({
       "index.md": ROOT('  profile: "9"\n  lang: "xx-??"\n  colour: red\n  id: x\n'),
     });
-    expect(b.profile?.lang).toBeNull();
+    expect(profileOf(b)?.lang).toBeNull();
     expect(scp(b).sort()).toEqual([
       "scp-id-outside index.md",
       "scp-key-unknown index.md",
@@ -163,7 +164,7 @@ describe("the keys of a concept", () => {
       "map.md": concept("  role: map\n", "* [Skill](skill.md)\n"),
       "skill.md": concept(`  id: ${U(2)}\n  role: skill\n`, "Do this.\n"),
     });
-    expect(b.profile).toMatchObject({ version: "0.1" });
+    expect(profileOf(b)).toMatchObject({ version: "0.1" });
     expect(b.maps).toEqual([]);
     expect(scp(b).sort()).toEqual(["scp-role-retired map.md", "scp-role-retired skill.md"]);
   });
@@ -203,7 +204,7 @@ describe("relations", () => {
         `  id: ${U(2)}\n  relations:\n    part-of: [machine.md]\n    see-also: [machine.md]\n`,
       ),
     });
-    expect(b.profile!.relations).toEqual([
+    expect(profileOf(b)!.relations).toEqual([
       {
         type: "contains",
         from: { file: "machine.md" },
@@ -234,7 +235,7 @@ describe("relations", () => {
         "  relations:\n    likes: [a.md]\n    requires: [3]\n    variant-of: [nowhere.md, ../out.md]\n",
       ),
     });
-    expect(b.profile!.relations).toEqual([]);
+    expect(profileOf(b)!.relations).toEqual([]);
     expect(scp(b).sort()).toEqual([
       "scp-relation-shape a.md",
       "scp-relation-shape b.md",
@@ -251,7 +252,7 @@ describe("relations", () => {
       "new.md": concept("  relations:\n    supersedes: [old.md]\n"),
       "other.md": concept("  relations:\n    supersedes: old.md\n"),
     });
-    const supersedes = b.profile!.relations.filter((r) => r.type === "supersedes");
+    const supersedes = profileOf(b)!.relations.filter((r) => r.type === "supersedes");
     expect(
       supersedes.map((r) => `${JSON.stringify(r.from)}>${JSON.stringify(r.to)}`).sort(),
     ).toEqual(['{"file":"new.md"}>{"file":"old.md"}', '{"file":"other.md"}>{"file":"old.md"}']);
