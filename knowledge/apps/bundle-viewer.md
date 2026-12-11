@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T11:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T13:00:00Z" }
 ---
 
 # What it is for
@@ -534,7 +534,10 @@ the library of `examples/` in a fresh data directory and a setup token of
 its own, creates the first admin, a user and an agent with a key, leaves
 a comment and a rating, and photographs the pages at 1280 pixels in
 English (one at the width of a phone) into `images/` of the handbooks
-in `manuals/` that use them. Before a picture it puts placeholders in
+in `manuals/` that use them. Among them are the pictures of the
+extensions: a page with its hazards, the page of a hazard, the hazards of
+a bundle, a block `warning`, a page read along a map, the panel Concept,
+the page of the plugins and the switches. Before a picture it puts placeholders in
 place of the paths of the computer, and covers a new API key. It needs a
 free port 3393 and Playwright with its Chromium. After a change of the
 interface, run it again.

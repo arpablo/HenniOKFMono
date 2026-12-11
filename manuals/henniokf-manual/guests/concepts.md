@@ -1,9 +1,9 @@
 ---
 type: Concept
 title: Concepts with an id
-description: What the viewer shows for a bundle that follows the OKF Structured Concept Profile, from the panel Concept to the maps.
-tags: [manual, guests, concepts, profile, maps]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+description: What the viewer shows for a bundle that follows the OKF Structured Concept Profile, from the panel Concept to copies, translations and relations.
+tags: [manual, guests, concepts, profile]
+generated: { by: claude-code/2.1.345, at: "2026-12-11T13:00:00Z" }
 ---
 
 # What a concept id is
@@ -32,6 +32,11 @@ first. It shows:
 | Also in | the same concept in another bundle, with the number of open comments there |
 | Translations | the same concept in other languages |
 
+![The panel Concept of a page](../images/concept-panel.png)
+
+The relation **Has the hazard** names the [hazards](hazards.md) of a
+page, and **Hazard of** on a hazard the pages it belongs to.
+
 A page whose concept has a higher revision elsewhere shows a notice above
 its text, with a link to the newer page.
 
@@ -42,15 +47,11 @@ within its bundle. They stay in the bundle where they were written. The
 same concept in another bundle only shows how many there are, under
 **Also in**.
 
-# Maps
+# When the panel is missing
 
-A **map** is a page of the type `OKF-Map` that puts other pages of the
-bundle in an order of its own, such as a reading path for the first cup
-of espresso. A map needs no concept id and no profile. When a
-bundle has maps, the bar on the left shows **Contents by** with
-**Folders** and each map. Choose a map, and the table of contents, the
-breadcrumb and **Previous** and **Next** follow it. Choose **Folders** to
-go back. A link in the text of a page also leads back to the folders.
+The admin can switch the profile off
+([Extensions](../admins/extensions.md)). Then no page shows the panel
+Concept.
 
 # The address of a concept
 

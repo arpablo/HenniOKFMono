@@ -1,6 +1,8 @@
 # Changes to this bundle
 
 ## 2026-12-11
+* **Create**: [Hazards](guests/hazards.md) and [Maps](guests/maps.md) for readers. The section on maps moved out of [Concepts with an id](guests/concepts.md), which gains a picture of the panel Concept.
+* **Update**: [What the viewer does](overview/what-it-does.md) lists maps, hazards, concepts with an id, plugins and the extensions. [Working rules](llms/working-rules.md) tells an agent to name the hazards of a page. [Extensions](admins/extensions.md) and [Skills as plugins](llms/plugins.md) gain a picture. Every picture is taken anew.
 * **Update**: [Extensions](admins/extensions.md) names the extension Hazards, and [The tools](llms/tools.md) names `bundle_hazards` and the field `hazards` of `read_page`.
 * **Create**: [Extensions](admins/extensions.md) says how the admin switches maps, skills as plugins and the OKF Structured Concept Profile on and off, and what changes while one is off.
 * **Update**: [Skills as plugins](llms/plugins.md), [Concepts with an id](guests/concepts.md) and [The tools](llms/tools.md) follow the types `OKF-Skill`, `OKF-Plugin` and `OKF-Map`. The type of a page marks a skill, a plugin and a map, and no longer the key `role` of the OKF Structured Concept Profile.

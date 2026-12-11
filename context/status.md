@@ -660,6 +660,16 @@ bundles of an agent today, so this shows nowhere.
   profile the third, with the detail page "Extensions and hazards" and
   17 screenshots. Decision 74, determination GC.
 
+## 2026-12-11: the handbooks after decision 73
+
+- **`manuals/henniokf-manual`:** the pages "Hazards" and "Maps" for
+  readers, the extensions in "What the viewer does", the hazards in the
+  working rules for agents, eight new pictures.
+- **`manuals/henniokf-quickstart`:** safety messages and reading paths in
+  "Using it every day", three words in the glossary.
+- **Screenshots:** every picture of the two handbooks is taken anew. The
+  pictures of the article `introducing-henniokf` are left as they were.
+
 ## Open
 
 - The tables and the questions of the profile lie in

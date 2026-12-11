@@ -3,7 +3,7 @@ type: Guide
 title: Extensions
 description: Switching on and off what the viewer does beyond plain OKF, such as maps, skills as plugins, hazards and the OKF Structured Concept Profile.
 tags: [manual, admins, extensions]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-11T13:00:00Z" }
 ---
 
 # What an extension is
@@ -18,6 +18,7 @@ beyond that for pages of a certain type or with a certain key.
 | Hazards | pages of the type `OKF-Hazard` and blocks `warning` in a text | shows a safety message as a box, on its page and on every page it belongs to |
 | Structured Concept Profile | the key `x-okf-scp` | shows the panel "Concept" with copies, translations and newer revisions |
 
+[Maps](../guests/maps.md), [Hazards](../guests/hazards.md),
 [Concepts with an id](../guests/concepts.md) and
 [Skills as plugins](../llms/plugins.md) describe what readers and agents
 see of them.
@@ -27,6 +28,8 @@ see of them.
 The gear, then **Extensions**, lists the four with their state. The
 button of an extension switches it off or on. Every extension is on until
 you switch it off.
+
+![The extensions with their switches](../images/extensions.png)
 
 The viewer reads the bundles again with the next page anyone opens. With
 many bundles that page takes a moment.

@@ -180,6 +180,30 @@ async function main() {
     await open(page, "/about");
     await shot(page, "about", [MANUAL]);
 
+    // The extensions: hazards, a map, a concept with an id, the plugins.
+    const SCP = "/bundles/fina-s1-scp/read";
+    await open(page, `${SCP}/cleaning-and-care/descaling`);
+    await shot(page, "hazards-on-page", both);
+    await page.getByRole("button", { name: "About the page" }).click();
+    await page.getByRole("dialog", { name: "About the page" }).waitFor();
+    await page.waitForTimeout(500);
+    await shot(page, "concept-panel", [MANUAL]);
+    await page.keyboard.press("Escape");
+    await open(page, `${SCP}/safety/hazards/irritation-from-descaler`);
+    await shot(page, "hazard-page", [MANUAL]);
+    await open(page, "/bundles/fina-s1-scp/hazards");
+    await shot(page, "hazards-of-bundle", [MANUAL]);
+    await open(page, `${READ}/operation/frothing-milk`);
+    await page
+      .locator("[data-okf-hazard]")
+      .first()
+      .evaluate((n) => n.scrollIntoView({ block: "center" }));
+    await shot(page, "warning-block", [MANUAL]);
+    await open(page, `${SCP}/operation/making-espresso?map=first-espresso`);
+    await shot(page, "map-contents", [MANUAL]);
+    await open(page, "/plugins");
+    await shot(page, "plugins", [MANUAL]);
+
     // The phone.
     const phone = await browser.newContext({
       viewport: { width: 390, height: 844 },
@@ -239,6 +263,8 @@ async function main() {
     await shot(page, "sources", [MANUAL], { fullPage: true });
     await open(page, "/settings/folders");
     await shot(page, "folders", [MANUAL], { fullPage: true });
+    await open(page, "/settings/extensions");
+    await shot(page, "extensions", [MANUAL]);
     await open(page, "/settings/styles");
     await shot(page, "layout", both);
     await open(page, "/status");
