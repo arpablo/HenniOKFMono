@@ -4,12 +4,15 @@ import { format } from "./i18n";
 import type { MediaView } from "./media-view";
 
 /**
- * A safety message as a box: the signal word of its level on the colour of
- * that level, the safety alert sign beside it, then the kind of the hazard
- * as its title, the symbol of the hazard, and the message. The colours are
- * those of ANSI Z535 and ISO 3864 and stay the same in every style variant.
- * The signal word comes from the level, in the language of the reader. A
- * hazard without a known level shows the word its author wrote, or "Hazard".
+ * A safety message as a box: the signal word panel with the safety alert
+ * sign, the symbol of the hazard, then the kind of the hazard as its title
+ * and the message. One sign, not two: the symbol of a hazard stands for
+ * itself, and the general safety alert sign stands only where no symbol is
+ * given. The style sheet draws the box in the form the style variant chose
+ * (`data-hazard-form` on `html`). The safety colours stay the same in every
+ * style variant. The signal word comes from the level, in the language of
+ * the reader. A hazard without a known level shows the word its author
+ * wrote, or "Hazard".
  */
 
 export type HazardLabels = {
@@ -23,6 +26,7 @@ export type HazardLabels = {
 
 export function HazardBox({
   level,
+  environment = false,
   signal = null,
   title,
   sign = null,
@@ -31,6 +35,8 @@ export function HazardBox({
   children,
 }: {
   level: HazardLevel | null;
+  /** A message on harm to nature, which has no level of its own. */
+  environment?: boolean;
   /** The signal word as an author wrote it, used only without a level. */
   signal?: string | null;
   /** The kind of the hazard; text or a link to its page. */
@@ -41,23 +47,26 @@ export function HazardBox({
   children?: ReactNode;
 }) {
   const word = level ? labels.signals[level] : signal || labels.unknown;
+  const kind = level ?? (environment ? "environment" : "unknown");
   return (
     <aside
-      className={`okf-hazard okf-hazard--${level ?? "unknown"}`}
+      className={`okf-hazard okf-hazard--${kind}`}
       data-okf-hazard={level ?? "unknown"}
       aria-label={format(labels.message, { signal: word })}
     >
-      <p className="okf-hazard__head">
+      <div className="okf-hazard__head">
         {/* Decoration: the signal word says the same. */}
-        {sign && <img src={sign.href} alt="" className="okf-hazard__sign" />}
+        {sign && !symbol && <img src={sign.href} alt="" className="okf-hazard__sign" />}
         <span className="okf-hazard__signal">{word}</span>
-      </p>
-      <div className="okf-hazard__body">
-        {symbol && <img src={symbol.href} alt="" className="okf-hazard__symbol" />}
-        <div className="okf-hazard__text">
-          {title && <p className="okf-hazard__title">{title}</p>}
-          {children}
+      </div>
+      {symbol && (
+        <div className="okf-hazard__signs">
+          <img src={symbol.href} alt="" className="okf-hazard__symbol" />
         </div>
+      )}
+      <div className="okf-hazard__text">
+        {title && <p className="okf-hazard__title">{title}</p>}
+        {children}
       </div>
     </aside>
   );

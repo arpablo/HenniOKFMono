@@ -29,6 +29,10 @@ type Presets = {
   header?: readonly HeaderPart[];
   /** The form of the safety messages; without it `subtle`. */
   hazardForm?: "subtle" | "iso" | "ansi";
+  /** Whether a reader folds a safety message; without it `no`. */
+  hazardsCollapsible?: "no" | "open" | "closed";
+  /** The sign of a notice; without it `show`. */
+  noticeSign?: "show" | "hide";
 };
 
 export const STYLES = [
@@ -50,7 +54,10 @@ export const STYLES = [
     id: "elegant",
     name: "Elegant",
     base: { headingWeight: 400, radius: 0 },
-    presets: { header: ["ground", "text", "muted", "accent"] } as Presets,
+    presets: {
+      header: ["ground", "text", "muted", "accent"],
+      hazardsCollapsible: "closed",
+    } as Presets,
   },
 ] as const;
 
@@ -161,6 +168,22 @@ export const READING_WIDTHS = [
 export const HAZARD_FORMS = ["subtle", "iso", "ansi"] as const;
 export type HazardForm = (typeof HAZARD_FORMS)[number];
 
+/**
+ * Whether a reader folds a safety message: `no`, or the signal word panel
+ * is a switch and the message is `open` or `closed` when the page loads.
+ * It stands as `data-hazards-collapsible` on `html`; `no` sets no attribute.
+ */
+export const HAZARD_COLLAPSIBLE = ["no", "open", "closed"] as const;
+export type HazardCollapsible = (typeof HAZARD_COLLAPSIBLE)[number];
+
+/**
+ * The safety alert sign of a notice, which warns of damage to things:
+ * `show`, or `hide` as ANSI Z535.6 provides. `hide` stands as
+ * `data-notice-sign` on `html`.
+ */
+export const NOTICE_SIGNS = ["show", "hide"] as const;
+export type NoticeSign = (typeof NOTICE_SIGNS)[number];
+
 export const LIMITS = {
   /** In percent of the font size of the browser. */
   fontSize: { min: 90, max: 125, step: 5, base: 100 },
@@ -213,6 +236,8 @@ export const StyleValues = z
     radius: z.number().int().min(LIMITS.radius.min).max(LIMITS.radius.max),
     readingWidth: z.enum(["narrow", "normal", "wide"]),
     hazardForm: z.enum(HAZARD_FORMS),
+    hazardsCollapsible: z.enum(HAZARD_COLLAPSIBLE),
+    noticeSign: z.enum(NOTICE_SIGNS),
   })
   .partial()
   .strict();
@@ -313,7 +338,13 @@ export function styleCss(values: StyleValues): Record<string, string> {
 }
 
 /** Every attribute a variant can set on the element `html`. The rules stand in `variants.css`. */
-export const ATTRIBUTES = ["data-header", "data-heading-weight", "data-hazard-form"] as const;
+export const ATTRIBUTES = [
+  "data-header",
+  "data-heading-weight",
+  "data-hazard-form",
+  "data-hazards-collapsible",
+  "data-notice-sign",
+] as const;
 
 /**
  * The settings that act as attributes: the presets of the base, extended by
@@ -335,6 +366,13 @@ export function styleAttributes(
   if (values.headingWeight) attributes["data-heading-weight"] = "";
   const form = values.hazardForm ?? presets.hazardForm;
   if (form && form !== "subtle") attributes["data-hazard-form"] = form;
+  const collapsible = values.hazardsCollapsible ?? presets.hazardsCollapsible;
+  if (collapsible && collapsible !== "no") {
+    attributes["data-hazards-collapsible"] = collapsible;
+  }
+  if ((values.noticeSign ?? presets.noticeSign) === "hide") {
+    attributes["data-notice-sign"] = "hide";
+  }
   return attributes;
 }
 

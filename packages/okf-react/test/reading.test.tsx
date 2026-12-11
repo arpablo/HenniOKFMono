@@ -348,7 +348,9 @@ describe("the renderer: safety messages", () => {
     const out = html("```warning\nlevel: environment\nsignal: ENVIRONMENT\n\nRecycle.\n```", {
       warningBlocks: true,
     });
-    expect(out).toContain('data-okf-hazard="unknown"');
+    expect(out).toContain(
+      'class="okf-hazard okf-hazard--environment" data-okf-hazard="unknown"',
+    );
     expect(out).toContain('<span class="okf-hazard__signal">ENVIRONMENT</span>');
   });
   it("leave the block a code block where the context does not ask for boxes", () => {

@@ -154,6 +154,18 @@ describe("from values to CSS", () => {
     expect(StyleValues.safeParse({ hazardForm: "loud" }).success).toBe(false);
   });
 
+  it("sets folding and the sign of a notice, with folding preset in Elegant", () => {
+    expect(styleAttributes("okf", { hazardsCollapsible: "open", noticeSign: "hide" })).toEqual({
+      "data-hazards-collapsible": "open",
+      "data-notice-sign": "hide",
+    });
+    expect(styleAttributes("elegant")["data-hazards-collapsible"]).toBe("closed");
+    expect(
+      styleAttributes("elegant", { hazardsCollapsible: "no" })["data-hazards-collapsible"],
+    ).toBeUndefined();
+    expect(styleAttributes("okf", { noticeSign: "show" })).toEqual({});
+  });
+
   it("keeps the texts of the shell out of the script", () => {
     const custom: CustomStyle = {
       id: "mine",

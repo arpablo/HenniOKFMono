@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-11
+* **Update**: [Layout](admins/layout.md) names the tab Safety messages of the editor, with folding and the sign of a notice.
 * **Update**: the screenshots show the subtle form of the safety messages and the embeds, and the picture of [Extensions](admins/extensions.md) shows all five cards.
 * **Update**: [Layout](admins/layout.md) names the form of the safety messages, which the editor of a variant sets.
 * **Create**: [Embedded texts](guests/embeds.md) for readers, with the frame, the box of an embedded hazard and the switch between Resolved and Source. [Extensions](admins/extensions.md) names the extension Embeds, and [The tools](llms/tools.md) names `embeds` and `resolved` of `read_page`.

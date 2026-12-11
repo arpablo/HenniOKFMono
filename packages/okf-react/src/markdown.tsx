@@ -383,6 +383,7 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
         return (
           <HazardBox
             level={w.level}
+            environment={w.environment}
             signal={w.signal}
             title={w.title}
             sign={image(w.sign)}

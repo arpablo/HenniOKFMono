@@ -126,6 +126,8 @@ export const WARNING_BLOCK = "warning";
 /** A safety message written into the text of a page. */
 export type WarningBlock = {
   level: HazardLevel | null;
+  /** Whether the block states the level `environment`: harm to nature, not to people. */
+  environment: boolean;
   /** The signal word as the author wrote it, or null. */
   signal: string | null;
   title: string | null;
@@ -162,6 +164,7 @@ export function readWarningBlock(value: string): WarningBlock {
   const text = (key: string) => fields.get(key) || null;
   return {
     level: hazardLevel(fields.get("level")),
+    environment: fields.get("level")?.trim().toLowerCase() === "environment",
     signal: text("signal"),
     title: text("title"),
     sign: text("sign"),

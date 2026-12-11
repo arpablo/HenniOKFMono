@@ -29,6 +29,9 @@ sizes, the corners, the reading width and the form of the safety
 messages, with a preview. A safety message is subtle, with its level as
 the left edge, or it follows ISO 3864 or ANSI Z535.6, with the signal
 word in a panel on the safety colour of its level. The safety colours
-themselves are fixed. Save it under
+themselves are fixed. The tab **Safety messages** also lets readers
+fold a safety message, open or collapsed when the page loads, and hides
+the safety alert sign in a notice, which warns of damage to things. The
+variant Elegant folds safety messages from the start. Save it under
 a name, choose it, change or delete it later. Custom variants lie in
 `styles/` of the data directory and are part of the backup.

@@ -67,6 +67,8 @@ base and only the values that differ from it:
 | `fontSize`, `lineHeight` | 90 to 125 per cent; 1.30 to 2.20 |
 | `radius`, `readingWidth` | 0 to 24 pixels; narrow, normal or wide (40, 48, 56 rem) |
 | `hazardForm` | the form of a safety message, `subtle`, `iso` or `ansi` (`HAZARD_FORMS`); `iso` and `ansi` stand as `data-hazard-form` on `html` |
+| `hazardsCollapsible` | whether a reader folds a safety message, `no`, `open` or `closed` (`HAZARD_COLLAPSIBLE`); `open` and `closed` stand as `data-hazards-collapsible`; Elegant presets `closed` |
+| `noticeSign` | the safety alert sign of a notice, `show` or `hide` (`NOTICE_SIGNS`); `hide` stands as `data-notice-sign` |
 
 # Behaviour
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { CollapsibleHazards } from "@okfmono/okf-react/collapsible-hazards";
 import { ImageViewer } from "@okfmono/okf-react/image-viewer";
 import { HeaderMenu } from "@okfmono/okf-react/header-menu";
 import { GraphIcon, PluginIcon, TagIcon, TypeIcon } from "@okfmono/okf-react/icons";
@@ -183,6 +184,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
           </div>
         </footer>
         <ImageViewer t={{ reading: t.reading }} />
+        <CollapsibleHazards />
       </body>
     </html>
   );

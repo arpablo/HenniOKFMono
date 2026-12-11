@@ -407,6 +407,13 @@ On 2026-12-06:
     panel on the safety colour of its level. The form is a value of the
     style variant. The safety colours are fixed. Determination GE.
 
+77. **The safety messages follow the earlier viewer fully** (2026-12-11):
+    the user found the display of decision 76 not right yet and missed
+    the preview in the settings. The box takes the structure and every
+    rule of the earlier viewer, with folding, the sign of a notice and
+    the messages on harm to nature, and the editor of a variant shows
+    safety messages in its preview. Determination GF.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -1731,4 +1738,19 @@ On 2026-12-08, confirmed with decision 47:
   panel. The signal word comes from the labels as before. Folding a
   safety message and hiding the sign of a notice are not built.
 
-The next determination gets the letters GF.
+- **GF. The safety messages as in the earlier viewer** (decision 77):
+  the box holds the signal word panel, then the symbol of the hazard,
+  then the message, and the general safety alert sign stands only where
+  no symbol is given. `iso` sets the symbol beside the message. A style
+  variant also sets `hazardsCollapsible`, `no`, `open` or `closed`, as
+  `data-hazards-collapsible` on `html`, and `noticeSign`, `show` or
+  `hide`, as `data-notice-sign`. Elegant presets `closed`.
+  `collapsible-hazards` of `@okfmono/okf-react` makes the panel a switch,
+  and without JavaScript every box stays open. A block `warning` with
+  the level `environment` is drawn subtle with a green edge in every
+  form. `environment` is no level of a hazard page. The editor of a
+  variant has a tab "Safety messages" and its preview shows three
+  safety messages. The signal word still comes from the labels, in the
+  language of the reader, and not from the bundle.
+
+The next determination gets the letters GG.

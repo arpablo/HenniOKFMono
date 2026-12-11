@@ -15,7 +15,9 @@ import {
   HEADER_COLOURS,
   type HeaderColourKey,
   LIMITS,
+  HAZARD_COLLAPSIBLE,
   HAZARD_FORMS,
+  NOTICE_SIGNS,
   READING_WIDTHS,
   SHELL_TEXTS,
   type ShellTexts,
@@ -96,7 +98,7 @@ function baseValues(base: StyleId): { colours: Colours; lineHeight: number } {
   return { colours, lineHeight };
 }
 
-const TABS = ["colours", "shell", "font"] as const;
+const TABS = ["colours", "shell", "font", "hazards"] as const;
 type Tab = (typeof TABS)[number];
 
 /** The tab list: arrow keys change, the tabulator reaches only the chosen tab. */
@@ -105,6 +107,7 @@ function Tabs({ chosen, choose, t }: { chosen: Tab; choose: (tab: Tab) => void }
     colours: t.styles.tabColours,
     shell: t.styles.tabShell,
     font: t.styles.tabFont,
+    hazards: t.styles.tabHazards,
   };
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   function key(e: React.KeyboardEvent, i: number) {
@@ -384,6 +387,57 @@ function Slider({
   );
 }
 
+/**
+ * The general safety alert sign for the preview, in the safety colours. Only
+ * here: a safety message of a bundle shows the sign of its bundle.
+ */
+function AlertSign() {
+  return (
+    <svg viewBox="0 0 24 22" width="24" height="22" aria-hidden className="okf-hazard__sign">
+      <path
+        d="M12 1.5 23 20.5H1Z"
+        fill="var(--okf-safety-yellow)"
+        stroke="var(--okf-safety-dark)"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M12 8v6"
+        stroke="var(--okf-safety-dark)"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      <circle cx="12" cy="17.3" r="1.3" fill="var(--okf-safety-dark)" />
+    </svg>
+  );
+}
+
+/** A safety message with the classes of `hazard-box`, so that the rules of the form apply. */
+function SampleHazard({
+  level,
+  signal,
+  title,
+  text,
+}: {
+  level: "warning" | "caution" | "notice";
+  signal: string;
+  title: string;
+  text: string;
+}) {
+  return (
+    <div className={`okf-hazard okf-hazard--${level}`}>
+      <div className="okf-hazard__head">
+        <AlertSign />
+        <span className="okf-hazard__signal">{signal}</span>
+      </div>
+      <div className="okf-hazard__text">
+        <p className="okf-hazard__title">{title}</p>
+        <p>{text}</p>
+      </div>
+    </div>
+  );
+}
+
 /** Typical elements on which the change shows, with the classes of the components. */
 function Preview({ t }: T) {
   return (
@@ -395,6 +449,26 @@ function Preview({ t }: T) {
       </p>
       <div className="okf-badges">
         <span className="okf-badge okf-badge--human-reviewed">{t.styles.previewBadge}</span>
+      </div>
+      <div className="okf-style-preview__hazards">
+        <SampleHazard
+          level="warning"
+          signal={t.styles.previewWarning}
+          title={t.styles.previewWarningTitle}
+          text={t.styles.previewWarningText}
+        />
+        <SampleHazard
+          level="caution"
+          signal={t.styles.previewCaution}
+          title={t.styles.previewCautionTitle}
+          text={t.styles.previewCautionText}
+        />
+        <SampleHazard
+          level="notice"
+          signal={t.styles.previewNotice}
+          title={t.styles.previewNoticeTitle}
+          text={t.styles.previewNoticeText}
+        />
       </div>
       <p className="okf-muted">{t.styles.previewSecondary}</p>
       <div className="okf-style-buttons" aria-hidden>
@@ -586,6 +660,9 @@ export function StyleEditor({
     });
 
   const colour = (key: ColourKey | HeaderColourKey) => values[key] ?? from.colours[key];
+  const formBase = shipped.presets.hazardForm ?? "subtle";
+  const collapsibleBase = shipped.presets.hazardsCollapsible ?? "no";
+  const signBase = shipped.presets.noticeSign ?? "show";
   const changed = Object.keys(values).length > 0;
 
   async function save(name: string, id: string): Promise<string | null> {
@@ -755,17 +832,43 @@ export function StyleEditor({
                     }))}
                     set={(w) => put("readingWidth", w === "normal" ? undefined : w)}
                   />
-                  <Choice
-                    name={t.styles.hazardForm}
-                    value={values.hazardForm ?? "subtle"}
-                    options={HAZARD_FORMS.map((f) => ({
-                      value: f,
-                      name: t.styles.hazardForms[f],
-                    }))}
-                    set={(f) => put("hazardForm", f === "subtle" ? undefined : f)}
-                  />
                 </Group>
               </>
+            )}
+
+            {tab === "hazards" && (
+              <Group title={t.styles.hazards}>
+                <Choice
+                  name={t.styles.hazardForm}
+                  value={values.hazardForm ?? formBase}
+                  options={HAZARD_FORMS.map((f) => ({
+                    value: f,
+                    name: t.styles.hazardForms[f],
+                  }))}
+                  set={(f) => put("hazardForm", f === formBase ? undefined : f)}
+                />
+                <p className="okf-field__hint">{t.styles.hazardFormHint}</p>
+                <Choice
+                  name={t.styles.hazardsCollapsible}
+                  value={values.hazardsCollapsible ?? collapsibleBase}
+                  options={HAZARD_COLLAPSIBLE.map((c) => ({
+                    value: c,
+                    name: t.styles.hazardCollapsibles[c],
+                  }))}
+                  set={(c) => put("hazardsCollapsible", c === collapsibleBase ? undefined : c)}
+                />
+                <p className="okf-field__hint">{t.styles.hazardsCollapsibleHint}</p>
+                <Choice
+                  name={t.styles.noticeSign}
+                  value={values.noticeSign ?? signBase}
+                  options={NOTICE_SIGNS.map((s) => ({
+                    value: s,
+                    name: t.styles.noticeSigns[s],
+                  }))}
+                  set={(s) => put("noticeSign", s === signBase ? undefined : s)}
+                />
+                <p className="okf-field__hint">{t.styles.noticeSignHint}</p>
+              </Group>
             )}
           </div>
         </div>

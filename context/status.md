@@ -707,6 +707,17 @@ bundles of an agent today, so this shows nowhere.
   `--okf-safety-*` in the style sheet, the choice in the editor of a
   variant.
 
+## 2026-12-11: the safety messages as in the earlier viewer
+
+- **Decision 77:** structure, folding, the sign of a notice and the
+  preview (determination GF).
+- **`@okfmono/okf`:** `WarningBlock.environment`.
+- **`@okfmono/okf-styles`:** `hazardsCollapsible` and `noticeSign` with
+  their attributes, folding preset in Elegant.
+- **`@okfmono/okf-react`:** `collapsible-hazards`, the new structure of
+  `hazard-box`, the tab "Safety messages" and the preview of the editor.
+- **OKF Viewer:** `CollapsibleHazards` in the layout.
+
 ## Open
 
 - Embeds: no embed across bundles and none of an address in the web. A
@@ -759,7 +770,7 @@ bundles of an agent today, so this shows nowhere.
   phone in the browser tests; a comment on a place of a page over MCP
   (only the whole page now).
 - Style variants: the editor is tested in the browser only on a desktop;
-  a dark variant is not there. Folding a safety message is not there.
+  a dark variant is not there.
 - Sources: fetching from GitHub and Gitea over the network and with a
   token is not tested; downloading a zip file from an address is not part
   of the package.

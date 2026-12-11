@@ -101,6 +101,7 @@ describe("a safety message in the text", () => {
       ),
     ).toEqual({
       level: "caution",
+      environment: false,
       signal: "CAUTION",
       title: "Hot surface",
       sign: "../a.svg",
