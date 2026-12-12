@@ -1,110 +1,98 @@
 ---
 type: Article
-title: "How I Build Apps with AI. I Write the Spec First."
-description: "Why I go back to the same short document every time I want to add a feature, and how I decide what the AI should build next."
+title: "How I Build Apps with AI, One Version at a Time"
+description: "I start with a short spec and a handful of features. My colleagues bring their own requirements, and our automated tests grow with every version."
 status: draft
-tags: [okf, ai, software, development]
-generated: { by: codex/gpt-6, at: "2026-12-12T07:14:23Z" }
+tags: [okf, ai, software, development, testing]
+generated: { by: codex/gpt-6, at: "2026-12-12T07:21:53Z" }
 ---
 
 ![A small wooden card cabinet with a steel brain on top](images/photo-card-cabinet.jpg)
 
-Imagine you’ve built an app with AI. It works. You show it to a colleague, who tries it for five minutes and asks a perfectly reasonable question.
+When I build an app with AI, I want to get to the first version I can use and show my colleagues as quickly as possible.
 
-“Could I use this to correct a mistake in the manual?”
+By then I’ve solved one problem for myself. My colleagues see the app through the work they do every day. They bring their own requirements. Some fit together beautifully. Others pull the app in opposite directions.
 
-I could type that sentence into my coding assistant and let it get to work. But I already have a question for my colleague.
+That’s when I go back to the document I wrote before the first line of code.
 
-**When you spot a mistake, should you be able to change the manual everyone reads?**
+# I start with the smallest version I can use
 
-If the answer is yes, we’re building an editor. If the answer is “I just want to tell the author”, we’re building a way to give feedback.
+The best approach I’ve found is to write a specification first. I call it a spec. For the first version, I write down the few things the app has to do for me to start using it.
 
-I’d like to make that decision before the AI writes a single line of code.
+I built the [OKF Viewer](medium-trust.md), a web app for reading documents stored in the [Open Knowledge Format](https://okf.md). Here’s how I’d explain my approach using a stripped-down version of that app.
 
-# The first thing I ask AI to help me write
+> I have a manual in a folder of text files. I want to open it in a browser, browse the contents and search for a word. When I select a result, I want to read the page it came from.
 
-The best way I’ve found to build an app with AI is to write a specification first. I call it a spec. It’s a plain description of who will use the app, what they need to do and how I’ll know it works.
+That’s enough for a first version. I can put an actual manual in the folder, look up a part and see whether I can find the instructions I need.
 
-I ask the AI to help me find the decisions I’ve overlooked. Here’s a prompt you can use.
+I save the spec with the project. Then I ask the AI to build that version and write automated tests for the behaviour I’ve described.
 
-> Help me write a short spec for the first version of this app. Ask me one question at a time. Start with the person who will use it and the job they need to finish. Leave the code until we agree on the spec.
+One of those tests could open a sample manual, search for “water tank” and check that the result leads to the right page. I want that test from the start. In a few weeks I’ll be thinking about something else entirely.
 
-I like to start with one task I can try myself. That keeps the first version small enough to build and gives me a reason to open it as soon as it runs.
+# My colleagues bring the next set of requirements
 
-# What the first spec might look like
+Once the first version works, I show it to my colleagues. Having something they can use gives us a common starting point. Each person can take a task they already do and see how the app would fit into it.
 
-I built the [OKF Viewer](medium-trust.md), a web app for reading documents. The documents live in ordinary text files organised according to the [Open Knowledge Format](https://okf.md).
+Take [search](details/search.md). Imagine two colleagues who work with the same collection of espresso machine manuals.
 
-Here’s how I’d describe a first version of that app today.
+A colleague in customer support needs to search **all the manuals at once**. A customer has described a fault over the phone and can’t remember which model they own.
 
-> A café owner needs to find out how to clean an espresso machine. They have the manual and know the name of the part.
->
-> They should be able to search the manual in a browser, open the relevant instructions and see who last checked them, if that information is available.
->
-> The original manual must stay untouched.
->
-> I’ll try it by searching for “water tank” and finding the cleaning instructions without having to know which chapter they’re in.
+A colleague in the workshop needs to search **only the manual for the machine on the bench**. A procedure for a similar model could be wrong for this one.
 
-That fits on the screen. I can read it back to someone who runs a café. They might tell me that the first thing they’d search for is “the light is flashing”.
+Both requirements make sense. If I pass them to the coding agent one at a time, the last conversation could easily decide how search works for everyone.
 
-I’d much rather hear that now.
+# I update the spec and we talk it through
 
-Once the task makes sense, I save the spec with the project. Then I ask the coding agent to build that version, run its tests and tell me how to try it myself.
+I put both requirements into the same document. Then I write down how I think the next version should work and take that draft back to my colleagues.
 
-# The second version starts in the same document
+> A search from the library home page covers all manuals. A search from inside a manual starts in that manual. Readers can see where they’re searching and change it.
 
-Now my colleague reads the instructions and spots a mistake. We talk it through. They want to alert the author. The author still decides what goes into the manual.
+Now we can walk through both jobs together. The support team can start at the library. The workshop team can open the manual for the machine in front of them.
 
-This is where I go back to the spec. I keep the sentence about leaving the original manual untouched and add a new requirement.
+There’s still a decision to make. What should happen when a search inside one manual finds nothing, but another manual has six matches?
 
-> A reader who spots a mistake can leave a comment beside the passage. The person responsible for the manual can read the comment in context and reply. The published instructions stay the same.
+Showing those six results straight away would save a click. It would also break the promise we just made to the workshop.
 
-I ask the agent to read the revised spec and tell me which decisions are still open before it starts work.
+Here’s the sentence I’d add after that discussion.
 
-One question changes the whole experience. Who can see a comment?
+> If the current manual has no matches, say so and offer to search all manuals for the same words. Let the reader decide whether to broaden the search.
 
-Imagine a customer writes “We tried this on machine 4827 at our Berlin shop and the leak came back.” Would they expect every other customer to see that?
+![The OKF Viewer shows the search field and the manual selected for the search](images/search-field.png)
 
-Here’s the sentence I’d add to describe how the viewer handles that question.
+Once we agree on the revised spec, I ask the AI to implement it. I can give the same document to the people who will use the app and to the agent that will build it.
 
-> Readers can see their own conversations. Administrators can see all of them.
+# The tests grow with the app
 
-Now I can give the agent an instruction I can reuse for every extension.
+I’m keen to try the new search as soon as it works. I’m much less likely to open the original sample manual and repeat every check I made several versions ago.
 
-> Read the updated spec. Tell me what will change and which existing behaviour might be affected. Wait for my go-ahead. Then implement the change and test both the new feature and the earlier requirements.
+That’s why I make automated tests part of every round of development.
 
-![A comment beside the passage it refers to in the espresso machine manual](images/comment-bubble.png)
+The first version already has a test for finding a page and opening it. The next version adds tests for searching across manuals and staying inside one manual. The decision we made about an empty result adds another.
 
-# I try the new feature and the old promise
+There’s a [browser test in the viewer](https://github.com/arpablo/HenniOKFMono/blob/work/apps/bundle-viewer/e2e/library.spec.ts) that does exactly that last check. It looks for the word “revenue” in a lamp manual.
 
-I open the manual as a reader, leave a comment and look for the reply. Then I open the same page as a different reader. Can I see the first reader’s message?
+I like that example because you can predict the result without knowing anything about the code. The word belongs in the financial documents elsewhere in the test library.
 
-I also check the original file. Has a single word changed?
+The test checks that the app reports no matches in the lamp manual. It then follows the link to search the whole library and checks that results appear for the original word.
 
-That last check comes from the first version of the spec. It would be easy to forget if all the agent had to work with was my latest request to add [comments](details/comments.md).
+Now imagine the next change accidentally makes every search cover the whole library. The support team might be delighted with the new version. The workshop would have a problem. That earlier test should catch it before I show them the update.
 
-There are two ways this trial can send me back to work.
+You can see the tests accumulate in the [project history](https://github.com/arpablo/HenniOKFMono/blob/work/context/status.md). An early run recorded 136 passing tests. A later one recorded 271. In a recent run, 539 tests passed and six were skipped. The browser tests run separately.
 
-If the second reader can see the message, the app breaks a rule we agreed on. I ask the agent to fix it and add a test.
+Every time I ask the AI to extend the app, I ask it to add tests for the new requirements and run the existing tests too. If an old test fails, I want to know which earlier decision is at stake.
 
-If the app works exactly as described but my colleague can’t tell whether anyone has read the message, we’ve learnt something new. Would a simple acknowledgement help? I ask, decide and revise the spec before we build again.
+# What happens when we change our minds?
 
-# Why the decisions keep coming
+Sometimes the new code breaks something we still need. Then we fix the code. Sometimes we’ve deliberately changed how the app should work. Then I check that the spec explains the change and that the test now checks the new agreement.
 
-In the first three days of building the viewer, my [decision log](https://github.com/arpablo/HenniOKFMono/blob/work/context/decisions.md) reached entry 47. Some entries confirmed several suggestions from the agent. Others changed a choice I’d made earlier that day.
+I keep a [decision log](https://github.com/arpablo/HenniOKFMono/blob/work/context/decisions.md) alongside the spec. In the first three days of building the viewer, it reached entry 47. Some entries confirmed several proposals at once. Others revised a decision I’d made that same day.
 
-I find it useful to keep two questions separate.
-
-**What should the app do today?** That belongs in the spec. I rewrite the relevant passage when I change my mind, so the agent has one current answer.
-
-**Why did I choose that?** That belongs in the decision log. If I reconsider who can read comments six months from now, I want to remember the customer who might mention a shop or a machine number.
-
-The more useful the app becomes, the more people can tell me what they need next. I expect the spec to change every time I learn something that changes what we should build.
+The spec tells me what we want today. The log helps me remember why. The tests keep checking whether the app still does it.
 
 # What is open
 
-A spec can tell me whether the app does what I asked. I still have to find out whether I asked for the right thing.
+The tests can tell me that the workshop search stays inside one manual. They can’t tell me whether a technician in a hurry will notice which manual is open.
 
-I’d give the café owner the app and ask them to find out why the light is flashing. Then I’d keep quiet and watch what they type.
+For that I need to put the working version back in my colleagues’ hands. They try it on their own work, bring the next set of requirements and help me decide what belongs in the next version.
 
-Whatever they try first might be the opening sentence of my next revision.
+I open the same spec again.

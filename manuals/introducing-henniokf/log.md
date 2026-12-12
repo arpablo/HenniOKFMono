@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-12
+* **Update**: [How I Build Apps with AI, One Version at a Time](medium-decisions.md) (was "How I Build Apps with AI. I Write the Spec First.") shows how colleagues shape each revision of the spec and how automated tests grow with the app.
 * **Update**: [How I Build Apps with AI. I Write the Spec First.](medium-decisions.md) (was "I Let AI Write the Code. I Made 47 Decisions.") follows one app through writing a spec, building, trying it and revising the spec for each extension.
 * **Update**: [Your AI Assistant Has Read Both Versions. Which One Should It Trust?](medium-trust.md) explains how OKF records reviews, how the viewer displays them and how its MCP server gives agents access.
 * **Update**: [Your AI Assistant Has Read Both Versions. Which One Should It Trust?](medium-trust.md) links to the feature guides and suggests a reading exercise with the espresso machine manual.

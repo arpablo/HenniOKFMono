@@ -32,8 +32,8 @@ are generated images, made with Magnific. The screenshots show the OKF Viewer
 itself, with the example bundles and invented accounts.
 
 Four alternative drafts for Medium follow the original articles. The first
-asks which refund policy an AI assistant should trust. The second shows how I write a spec, let an AI agent build the app and
-revise the spec as I try each version.
+asks which refund policy an AI assistant should trust. The second follows the app from a small first version through new
+requirements, discussions with colleagues and a growing set of automated tests.
 
 The third follows one warning through a coffee machine manual. The fourth
 traces the life of a maintenance instruction from its first approval to
@@ -45,7 +45,7 @@ the day a repair changes which advice an owner needs.
 * [Five switches and a plain core](extensions.md) - The second part of the series on the OKF Viewer. What an extension is, how an admin switches it on and off, and which problem each of the five extensions solves, from maps and skills to hazards, embeds and the concept profile.
 * [Same page, new place, same name](structured-concept-profile.md) - Why I wrote the OKF Structured Concept Profile, a small and optional extension of the Open Knowledge Format. What it adds, what it is good for in the OKF Viewer and for AI agents, and why it does not make OKF complicated.
 * [Your AI Assistant Has Read Both Versions. Which One Should It Trust?](medium-trust.md) - How the Open Knowledge Format records who checked a document and how the web app I built makes that information available to people and AI agents.
-* [How I Build Apps with AI. I Write the Spec First.](medium-decisions.md) - Why I go back to the same short document every time I want to add a feature, and how I decide what the AI should build next.
+* [How I Build Apps with AI, One Version at a Time](medium-decisions.md) - I start with a short spec and a handful of features. My colleagues bring their own requirements, and our automated tests grow with every version.
 * [Why Are We Still Copying and Pasting Knowledge?](medium-reuse.md) - One steam warning in an espresso machine manual taught me where to share text and where to keep it separate.
 * [We Changed One Word in the Manual. Do We Need a New Revision?](medium-lifecycle.md) - How a repair can leave two owners of the same espresso machine with different care instructions, both current.
 * [Glossary](glossary.md) - The terms of the article and its detail pages, each in a few words.
