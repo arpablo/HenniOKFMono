@@ -913,6 +913,7 @@ export const okfEn = {
       schema: "The input is not complete.",
       empty: "The comment is empty.",
       tooLarge: "The text is too long.",
+      tooMany: "Too many comments in a short time. Please wait a minute.",
     },
   },
 };

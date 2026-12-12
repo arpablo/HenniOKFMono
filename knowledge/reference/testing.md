@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T14:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-12T08:00:00Z" }
 ---
 
 # Running tests
@@ -49,11 +49,14 @@ resolves from the bundle root") refers to
 | `packages/okf-react/test/graph.test.tsx` | the sizes of the drawing, legend and list from the graph of a bundle, the notices, the closed panel of the local graph, the empty image viewer |
 | `packages/okf-react/test/tags.test.tsx` | the tag cloud with links, steps and counts in both languages, no tag, the pages of a tag |
 | `packages/okf-react/test/accounts.test.tsx` | signing in, the first admin, the menu by role, the user management with API keys only for an agent |
-| `packages/okf-accounts/test/accounts.test.ts` | roles and permissions (also `styles`), the first admin once, the checks of an account, passwords only as a hash, the last admin, API keys only for agents, who sends a request, no self-registration, the secret, the host of passkeys |
+| `packages/okf-accounts/test/accounts.test.ts` | roles and permissions (also `styles`), the first admin once, the checks of an account, passwords only as a hash, the last admin, API keys only for agents, who sends a request, no self-registration, the secret, the host of passkeys, the trusted origins, the sign-in limit per user name |
+| `packages/okf-accounts/test/limits.test.ts` | the request limits: the sliding window and the seconds to wait, each key apart, the defaults, the MCP requests running at the same time, the answer 429 |
 | `packages/okf-comments/test/comments.test.ts` | the checks of the inputs, who sees, writes, answers, archives and reopens comments; a removed author; the earlier table taken over |
 | `packages/okf-react/test/comment-list.test.tsx` | the address of the place of a comment from the list |
 | `packages/okf-react/test/comment-place.test.ts` | finding the place of a comment again by its excerpt: the stored place while it is there, a corrected text, nothing when no text is like enough or two are alike, the kind, an image by its file name |
-| `packages/okf-next/test/comments-route.test.ts` | the routes of the comments with real sessions: by role, 401, 403, 404, 409, 413, a strict body |
+| `packages/okf-next/test/comments-route.test.ts` | the routes of the comments with real sessions: by role, 401, 403, 404, 409, 413, a strict body, 429 over the limit |
+| `packages/okf-next/test/mcp-route.test.ts` | the limit of `/mcp` per agent account, 429 before the server |
+| `packages/okf-next/test/instance-env.test.ts` | `OKF_TRUSTED_ORIGINS` and the five request limits from the environment |
 | `packages/okf-mcp/test/mcp.test.ts` | 401 without a key or with a session, 403, 413, 405 for GET and DELETE; tools, search, reading and a resource in the protocol 2026-07-28; the skills; clients of the 2025 era (SDK 2 and SDK 1); the comment tools over a store in memory. The concept of a page, the places of an id and the maps of a bundle on the two Fina manuals with the profile |
 | `packages/okf-plugins/test/plugins.test.ts` | the zip file read with another library, the same bytes for the same files, a refused path; the links of a body; the plugins of bundles and of plugin concepts, a skill of another bundle, versions, a bundle without the profile whose plugin holds the skills it links, the manifests of Claude Code and Codex, references and links of a skill, both marketplaces, the instructions for an agent; the plugins of `examples/okf-review-skills` |
 | `packages/okf-next/test/mcp-comments.test.ts` | the comments of the MCP tools with real accounts: the agent lists, reads, writes and answers; a user sees only the own |
@@ -61,7 +64,7 @@ resolves from the bundle root") refers to
 | `packages/okf-next/test/paths.test.ts` | the addresses of accounts: where to return, the sign-in page, notices |
 | `packages/okf-next/test/contract.test.ts` | the own address of a request, `llms.txt`, the OpenAPI document from a list of routes, the instructions for agents |
 | `packages/okf-next/test/version.test.ts` | the commit and the time of the build from `OKF_COMMIT` and `OKF_BUILT_AT` |
-| `packages/okf-next/test/sync-route.test.ts` | `POST /sync`: the instance token, the session of the admin from the own address, a token in the address, a failed reading, the state of each source (`read`, `cached`, `failed`) |
+| `packages/okf-next/test/sync-route.test.ts` | `POST /sync`: the instance token, the session of the admin from the own address, a token in the address, a failed reading, the state of each source (`read`, `cached`, `failed`), the trusted origins in place of the forwarded host, 429 over the limit |
 | `apps/*/test/contract.test.ts` | the list of routes of each application against its route files (`test-support/routes.ts`), `/llms.txt`, `/agents.md` and `/openapi.json` with the address of the request |
 | `packages/okf-react/test/labels.test.ts` | the labels in both languages: keys, placeholders, every finding code |
 | `apps/bundle-viewer/test/app.test.ts` | the [OKF Viewer](../apps/bundle-viewer.md): configuration, the library file, folders and their tree, addresses, the type of an image, reading several sources, a new index only when a source changed, a missing library file, the copy in the data directory with its seed, the path of `OKF_BUNDLE` as a bundle that the start page opens, a directory of bundles or a zip file, a new seed when the path changes, folders written as an outline, the sources and the folders the admin changes, a cover image uploaded and deleted, the library file of `examples/`; the route of the plugins over the examples: the marketplace, the digest and the tag of an archive, 304, the instructions, 404, and the name of the marketplace |

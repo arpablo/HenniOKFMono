@@ -7,7 +7,7 @@ rest of the knowledge is. What is not needed for every task lies under
 
 ## Status
 
-Status 2026-12-11: **one application with accounts, the comment mode, MCP, style variants, plugins from the skills of bundles, hazards and embeds.** The packages
+Status 2026-12-12: **one application with accounts, the comment mode, MCP, style variants, plugins from the skills of bundles, hazards and embeds.** The packages
 `@okfmono/okf`, `@okfmono/okf-scp`, `@okfmono/okf-sources`, `@okfmono/okf-index` and
 `@okfmono/okf-react` (with the shared components and a style sheet for
 Tailwind CSS 4), `@okfmono/okf-styles` (the style variants and fonts), `@okfmono/okf-plugins` (plugins for Claude Code and Codex from the skills of a bundle), and `@okfmono/okf-accounts`, `@okfmono/okf-comments`,

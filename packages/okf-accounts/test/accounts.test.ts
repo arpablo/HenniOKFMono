@@ -12,9 +12,12 @@ import {
   deleteApiKey,
   identify,
   listAccounts,
+  configureAccounts,
   passkeyHost,
   protectLastAdmin,
+  trustedOrigins,
 } from "@okfmono/okf-accounts/users";
+import { configureLimits } from "@okfmono/okf-accounts/limits";
 import {
   PASSWORD,
   cleanUp,
@@ -264,5 +267,51 @@ describe("secret and address", () => {
 
   it("passkeys apply to the host of the main address", () => {
     expect(passkeyHost()).toBe("localhost");
+  });
+});
+
+describe("trusted origins and sign-in limits", () => {
+  it("trust the main origin and the named ones, never one from the headers", async () => {
+    expect(trustedOrigins()).toEqual(["http://localhost"]);
+    configureAccounts({
+      directory: () => dir,
+      url: () => new URL("https://docs.example.org/library"),
+      trustedOrigins: () => [
+        "http://192.168.1.20:3382/",
+        "https://docs.example.org",
+        "not an address",
+        "ftp://files.example.org",
+      ],
+      secret: () => null,
+      appName: "OKF test",
+    });
+    expect(trustedOrigins()).toEqual(["https://docs.example.org", "http://192.168.1.20:3382"]);
+    expect((await auth()).options.trustedOrigins).toEqual(trustedOrigins());
+  });
+
+  it("limit the attempts per user name, from any address", async () => {
+    configureLimits({ accountSignIn: 2 });
+    await createAccount({ ...GOOD, role: "user" });
+    await createAccount({ ...GOOD, name: "Bob", username: "bob", role: "user" });
+    const a = await auth();
+    const attempt = (username: string, password: string, address: string) =>
+      a.handler(
+        new Request("http://localhost/api/auth/sign-in/username", {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            host: "localhost",
+            origin: "http://localhost",
+            "x-forwarded-for": address,
+          },
+          body: JSON.stringify({ username, password }),
+        }),
+      );
+    expect((await attempt("ada", "wrong-password", "10.0.0.1")).status).toBe(401);
+    expect((await attempt("Ada", "wrong-password", "10.0.0.2")).status).toBe(401);
+    const third = await attempt("ada", GOOD.password, "10.0.0.3");
+    expect(third.status).toBe(429);
+    expect(Number(third.headers.get("retry-after"))).toBeGreaterThan(0);
+    expect((await attempt("bob", GOOD.password, "10.0.0.1")).status).toBe(200);
   });
 });

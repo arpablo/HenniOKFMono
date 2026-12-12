@@ -1,5 +1,8 @@
 # Changes to this bundle
 
+## 2026-12-12
+* **Update**: trusted origins and request limits after the security audit (decision 78). [@okfmono/okf-accounts](packages/okf-accounts.md) gains `limits` and `trustedOrigins()`, trusts only the main origin and the named ones, and limits sign-in attempts per user name. [@okfmono/okf-next](packages/okf-next.md) reads `OKF_TRUSTED_ORIGINS` and the five limits, and its routes of MCP, comments and sync answer 429 over the limit. The [OKF Viewer](apps/bundle-viewer.md) limits the upload of a cover image. [Accounts, comments and MCP](concepts/accounts-and-mcp.md) and [Tests](reference/testing.md) follow.
+
 ## 2026-12-11
 * **Update**: the safety messages (decision 77). [@okfmono/okf-react](packages/okf-react.md) gains `collapsible-hazards`, the box of `hazard-box` holds the panel, the symbol and the message in that order, and the editor of a variant gains the tab "Safety messages" and three safety messages in its preview. [@okfmono/okf-styles](packages/okf-styles.md) gains `hazardsCollapsible` and `noticeSign`. `WarningBlock` of [@okfmono/okf](packages/okf.md) gains `environment`.
 * **Update**: the forms of a safety message (decision 76). [@okfmono/okf-styles](packages/okf-styles.md) gains `HAZARD_FORMS` and the value `hazardForm` of a custom variant, which stands as `data-hazard-form` on `html`. The style sheet of [@okfmono/okf-react](packages/okf-react.md) draws the box of a hazard in the forms subtle, `iso` and `ansi` with the safety colours `--okf-safety-*`, and the editor of a variant offers the three.

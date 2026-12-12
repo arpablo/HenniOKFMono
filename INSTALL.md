@@ -243,11 +243,15 @@ nano docker/.env
 | `OKF_LIBRARY` | leave it out for an empty library; `/app/examples/library.json` starts with the five example bundles and the bundle of the repository; `/app/examples/library-github.json` with the same, fetched from GitHub, which needs `OKF_SOURCE_OKFMONO` |
 | `OKF_BUNDLE` | optional: one bundle in place of a library, see [Showing one bundle](#showing-one-bundle) |
 | `OKF_STYLE` | optional: `okf`, `standard` or `elegant` while the admin has chosen none |
+| `OKF_TRUSTED_ORIGINS` | optional: further addresses from which a browser may sign in, separated by commas. Empty means only `https://<subdomain>.<domain>` |
 | `TRAEFIK_NETWORK`, `TRAEFIK_ENTRYPOINT`, `TRAEFIK_CERTRESOLVER` | the three names of step 3 |
 | `ACME_EMAIL` | only with Traefik of step 3 b |
 
 From `OKF_HOST` the Compose file sets `OKF_URL` to `https://<subdomain>.<domain>`,
-the main address to which passkeys are bound. `OKF_LIBRARY` is read only on
+the main address to which passkeys are bound. A browser signs in only at this
+address and at those of `OKF_TRUSTED_ORIGINS`. The headers of a request never
+add one. The request limits of MCP, comments, `POST /sync` and uploads have
+defaults that the manual names under Settings. `OKF_LIBRARY` is read only on
 the very first start: the library then lies in the data directory as
 `library.json`, and the admin changes it in the browser.
 

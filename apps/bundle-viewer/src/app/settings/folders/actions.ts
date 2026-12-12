@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { hit } from "@okfmono/okf-accounts/limits";
 import { can } from "@okfmono/okf-accounts/roles";
 import { currentVisitor } from "@okfmono/okf-next/session";
 import { format } from "@okfmono/okf-react/i18n";
@@ -78,6 +79,16 @@ export async function moveFolderAction(before: FolderState, data: FormData) {
 }
 
 export async function setImageAction(before: FolderState, data: FormData) {
+  // Uploads are limited per account before the file is read.
+  await ensureInstance();
+  const who = await currentVisitor();
+  if (who && !hit("uploads", who.id).ok) {
+    const { t } = await getTexts();
+    return {
+      error: t.folderSettings.refused,
+      detail: "Too many uploads; please wait a minute.",
+    };
+  }
   const file = data.get("image");
   const bytes =
     file instanceof File ? new Uint8Array(await file.arrayBuffer()) : new Uint8Array();
