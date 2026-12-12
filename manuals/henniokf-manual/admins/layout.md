@@ -3,7 +3,7 @@ type: Guide
 title: Layout
 description: Choosing the style variant for everyone, and making one of your own.
 tags: [manual, admins, layout, styles]
-generated: { by: claude-code/2.1.337, at: "2026-12-11T11:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-12T10:30:00Z" }
 ---
 
 # Choosing a variant
@@ -32,6 +32,11 @@ word in a panel on the safety colour of its level. The safety colours
 themselves are fixed. The tab **Safety messages** also lets readers
 fold a safety message, open or collapsed when the page loads, and hides
 the safety alert sign in a notice, which warns of damage to things. The
-variant Elegant folds safety messages from the start. Save it under
-a name, choose it, change or delete it later. Custom variants lie in
+variant Elegant folds safety messages from the start.
+
+The editor has two ways to keep the result. **Save** writes over the
+variant of your own that you are changing. **Save as new layout** keeps
+it and asks for a name for a new one. A shipped variant has only **Save
+as new layout**. Choose a variant of your own, change or delete it
+later. Custom variants lie in
 `styles/` of the data directory and are part of the backup.
