@@ -114,7 +114,8 @@ of a request) and a captcha (`turnstile` or `hcaptcha` with its keys). Configura
   address of the library. The counts live in one process and start anew
   with it.
 - **Rejections** are `AccountRejected` with a code of `REJECTION_CODES`
-  and its values, which the labels of [@okfmono/okf-react](okf-react.md)
+  (`passwordMismatch` for a password whose repetition differs) and its
+  values, which the labels of [@okfmono/okf-react](okf-react.md)
   name.
 
 # Tests

@@ -420,7 +420,14 @@ On 2026-12-06:
     and from origins named explicitly, and MCP, comments, `/sync`,
     uploads and sign-in per account get request limits with HTTP 429.
     Determination GG.
-79. **Signing up with a confirmed address, e-mail and a forgotten
+79. **A new password is entered twice** (2026-12-12): the user asked
+    that creating an account and changing a password need the password
+    twice. Every form that sets a password (the first admin, a new
+    account, the password the admin sets, the own password) has a field
+    `passwordRepeat`. The server actions compare it and reject with the
+    code `passwordMismatch`. The own password goes to Better Auth from the
+    browser, so that form compares before it sends.
+80. **Signing up with a confirmed address, e-mail and a forgotten
     password** (2026-12-12): the user asked what self-registration would
     need and then asked to build it. It is switched by configuration and
     off by default, every account that signs itself up confirms a real
@@ -1797,7 +1804,7 @@ On 2026-12-08, confirmed with decision 47:
   authentication, CSP, scopes of keys, a log of security events) is not
   built.
 
-- **GH. Signing up and e-mail** (decision 79): `OKF_SIGN_UP` has three
+- **GH. Signing up and e-mail** (decision 80): `OKF_SIGN_UP` has three
   values, `off` (the default), `approval` and `open`, and stays `off`
   without a mail server, with a warning at the start. An account waiting
   for approval is banned with the reason `okf:awaiting-approval`, so the

@@ -7,6 +7,7 @@ import {
   AS_ADMIN,
   AS_AGENT,
   AS_USER,
+  PASSWORD,
   READ,
   accessible,
   agentKey,
@@ -216,6 +217,23 @@ test.describe("as a user", () => {
       await expect(page).toHaveURL(/\/$/);
     }
   });
+
+  test("changes the own password only when the new one is entered twice alike", async ({
+    page,
+  }) => {
+    await page.goto("/account");
+    const form = page.getByRole("form", { name: "Change password" });
+    await form.getByLabel("Current password").fill(PASSWORD);
+    await form.getByLabel("New password").fill(`${PASSWORD}-new`);
+    await form.getByLabel("Repeat the password").fill(`${PASSWORD}-typo`);
+    await form.getByRole("button", { name: "Change password" }).click();
+    await expect(form.getByRole("alert")).toHaveText("The two passwords differ.");
+    // Nothing was changed: the old password still signs in.
+    await form.getByLabel("Repeat the password").fill(`${PASSWORD}-new`);
+    await form.getByLabel("Current password").fill("not-the-password");
+    await form.getByRole("button", { name: "Change password" }).click();
+    await expect(form.getByRole("alert")).toHaveText("The current password is wrong.");
+  });
 });
 
 test.describe("as an admin", () => {
@@ -365,6 +383,22 @@ test.describe("as an admin", () => {
     await expect(self.getByRole("alert")).toHaveText(
       "The last admin account cannot be deleted, banned or demoted.",
     );
+  });
+
+  test("sets the password of an account only when it is entered twice alike", async ({
+    page,
+  }) => {
+    await page.goto("/users");
+    const card = page.locator(`[data-user="${ACCOUNTS.user.username}"]`);
+    await card.getByLabel(`New password: ${ACCOUNTS.user.name}`).fill(PASSWORD);
+    await card.getByLabel(`Repeat the password: ${ACCOUNTS.user.name}`).fill(`${PASSWORD}-x`);
+    await card.getByRole("button", { name: `Set password: ${ACCOUNTS.user.name}` }).click();
+    await expect(card.getByRole("alert")).toHaveText("The two passwords differ.");
+    // React empties the form after its action: both fields anew.
+    await card.getByLabel(`New password: ${ACCOUNTS.user.name}`).fill(PASSWORD);
+    await card.getByLabel(`Repeat the password: ${ACCOUNTS.user.name}`).fill(PASSWORD);
+    await card.getByRole("button", { name: `Set password: ${ACCOUNTS.user.name}` }).click();
+    await expect(card.getByRole("status")).toHaveText("The password is set.");
   });
 });
 

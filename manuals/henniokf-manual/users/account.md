@@ -42,7 +42,7 @@ Your name at the top right leads to **Account**:
 ![The page of the account: password, passkeys, signing out](../images/account.png)
 
 - **Change password**: the current one and a new one of at least 10
-  characters. Your other sessions are signed out.
+  characters, which you enter twice. Your other sessions are signed out.
 - **E-mail address**: the address for a forgotten password. Enter a new
   one and **Send confirmation**. The address changes once you open the
   link sent to the new address. The section appears only on a viewer

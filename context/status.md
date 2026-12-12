@@ -734,9 +734,18 @@ bundles of an agent today, so this shows nowhere.
   Security Policy, scopes of agent keys, a log of security events, the
   checks in CI.
 
+## 2026-12-12: a new password twice
+
+- **Decision 79:** every form that sets a password asks for it twice.
+- **`@okfmono/okf-accounts`:** the rejection code `passwordMismatch`.
+- **`@okfmono/okf-react`:** the field "Repeat the password" in the four
+  forms, labels in English and German.
+- **`@okfmono/okf-next`:** the actions compare `passwordRepeat`.
+- **OKF Viewer:** browser tests for a differing repetition.
+
 ## 2026-12-12: signing up, e-mail and a forgotten password
 
-- **Decision 79:** self-registration by configuration, off by default
+- **Decision 80:** self-registration by configuration, off by default
   (determination GH).
 - **`@okfmono/okf-accounts`:** signing up with a confirmed address, the
   approval by an admin, a forgotten password, a new address, an address

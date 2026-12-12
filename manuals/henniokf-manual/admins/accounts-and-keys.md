@@ -16,10 +16,10 @@ address.
 
 | Action | How |
 | --- | --- |
-| create an account | **New account**: name, username, optionally an e-mail address, initial password, role; **Create**. The address counts as confirmed and serves a forgotten password |
+| create an account | **New account**: name, username, optionally an e-mail address, initial password twice, role; **Create**. The address counts as confirmed and serves a forgotten password |
 | approve an account | **Approve** on a card marked "waiting for approval"; the person hears of it by e-mail. **Delete** turns the account down |
 | change the role | **Set role** on the card |
-| set a new password | **New password**, **Set password**; the person changes it under **Account** afterwards |
+| set a new password | **New password** and its repetition, **Set password**; the person changes it under **Account** afterwards |
 | ban | **Ban**: the account counts as nobody at once, with its keys; **Unban** reverses it |
 | delete | **Delete**; its comments and ratings stay, with the name at the time of writing |
 

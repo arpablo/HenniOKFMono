@@ -534,6 +534,7 @@ export const okfDe: OkfLabels = {
       currentPassword: "Bisheriges Passwort",
       newPassword: "Neues Passwort",
       passwordHint: "Mindestens {n} Zeichen.",
+      repeatPassword: "Passwort wiederholen",
       passwordChanged: "Das Passwort ist geändert. Andere Sitzungen sind abgemeldet.",
       passkeys: "Passkeys",
       passkeysText:
@@ -563,6 +564,7 @@ export const okfDe: OkfLabels = {
       name: "Name",
       username: "Benutzername",
       initialPassword: "Anfangspasswort",
+      repeatPassword: "Passwort wiederholen",
       role: "Rolle",
       create: "Anlegen",
       created: "{name} ist angelegt.",
@@ -608,6 +610,7 @@ export const okfDe: OkfLabels = {
       usernameInvalid:
         "Der Benutzername hat 3 bis 30 Zeichen: Kleinbuchstaben, Ziffern, Punkt, Unterstrich.",
       passwordTooShort: "Das Passwort braucht mindestens {n} Zeichen.",
+      passwordMismatch: "Die beiden Passwörter stimmen nicht überein.",
       usernameTaken: "Diesen Benutzernamen gibt es schon.",
       alreadyAccount: "Es gibt schon ein Konto. Weitere legt der Admin an.",
       tokenWrong: "Der Token stimmt nicht.",
@@ -617,7 +620,6 @@ export const okfDe: OkfLabels = {
       currentPasswordWrong: "Das bisherige Passwort stimmt nicht.",
       emailInvalid: "Diese E-Mail-Adresse ist nicht gültig.",
       emailTaken: "Ein Konto mit dieser E-Mail-Adresse gibt es schon.",
-      passwordMismatch: "Die beiden Passwörter stimmen nicht überein.",
       captcha: "Bitte zuerst die Prüfung gegen Bots lösen.",
     },
     mail: {

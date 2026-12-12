@@ -536,6 +536,7 @@ export const okfEn = {
       currentPassword: "Current password",
       newPassword: "New password",
       passwordHint: "At least {n} characters.",
+      repeatPassword: "Repeat the password",
       passwordChanged: "The password is changed. Other sessions are signed out.",
       passkeys: "Passkeys",
       passkeysText:
@@ -564,6 +565,7 @@ export const okfEn = {
       name: "Name",
       username: "Username",
       initialPassword: "Initial password",
+      repeatPassword: "Repeat the password",
       role: "Role",
       create: "Create",
       created: "{name} is created.",
@@ -611,6 +613,7 @@ export const okfEn = {
       usernameInvalid:
         "The username has 3 to 30 characters: lowercase letters, digits, dot, underscore.",
       passwordTooShort: "The password needs at least {n} characters.",
+      passwordMismatch: "The two passwords differ.",
       usernameTaken: "This username already exists.",
       alreadyAccount: "There is already an account. The admin creates further ones.",
       tokenWrong: "The token is wrong.",
@@ -620,7 +623,6 @@ export const okfEn = {
       currentPasswordWrong: "The current password is wrong.",
       emailInvalid: "This e-mail address is not valid.",
       emailTaken: "An account with this e-mail address already exists.",
-      passwordMismatch: "The two passwords differ.",
       captcha: "Please complete the check against bots first.",
     },
     mail: {
