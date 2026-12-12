@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-12
+* **Update**: [I Found an Open Format for Knowledge. So I Built a Viewer for People and AI.](medium-trust.md) (was "Your AI Assistant Has Read Both Versions. Which One Should It Trust?") follows a change in Acme’s definition of gross margin from an OKF bundle to the browser and the MCP server.
 * **Update**: [I Let AI Write the Code. My Job Became Making Decisions.](medium-decisions.md) (was "How I Build Apps with AI, One Version at a Time") includes four prompts, a project template and the growth of the test suite.
 * **Update**: [How I Build Apps with AI, One Version at a Time](medium-decisions.md) (was "How I Build Apps with AI. I Write the Spec First.") shows how colleagues shape each revision of the spec and how automated tests grow with the app.
 * **Update**: [How I Build Apps with AI. I Write the Spec First.](medium-decisions.md) (was "I Let AI Write the Code. I Made 47 Decisions.") follows one app through writing a spec, building, trying it and revising the spec for each extension.

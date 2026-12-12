@@ -1,116 +1,146 @@
 ---
 type: Article
-title: "Your AI Assistant Has Read Both Versions. Which One Should It Trust?"
-description: "How the Open Knowledge Format records who checked a document and how the web app I built makes that information available to people and AI agents."
+title: "I Found an Open Format for Knowledge. So I Built a Viewer for People and AI."
+description: "What I loved about the Open Knowledge Format, why I built a web app for OKF bundles and how I gave AI agents access to the same knowledge through MCP."
 status: draft
-tags: [okf, ai, trust, documentation]
-generated: { by: codex/gpt-6, at: "2026-12-12T06:59:49Z" }
+tags: [okf, knowledge, ai, open-source, mcp]
+generated: { by: codex/gpt-6, at: "2026-12-12T09:56:50Z" }
 ---
 
 ![A stamp beside a stack of papers in a steel tray](images/photo-cover.jpg)
 
-A customer wants to return a coffee machine. It arrived 21 days ago.
+If you asked me to send you last year’s sales figures, I’d probably send you a spreadsheet.
 
-One page on your company wiki gives customers 14 days. Another gives them 30. Your AI assistant has found both and drafted a polite refusal.
+If you asked me to send you everything you’d need to understand those figures, what would I attach to the email?
 
-Would you send it?
+I’d have to find the definitions finance used, the decisions that changed them and the reasons some numbers in last year’s report look different when we run it today. I’d probably give you the name of someone to call.
 
-I’d hesitate. Even a perfect citation would only tell me where the assistant found the rule. I’d want to know who checked it and whether anyone changed it afterwards.
+That second question is what excited me about the [Open Knowledge Format](https://okf.md), or OKF. Here was a proposal for a standard way to organise knowledge so that someone else could take it away, open it and follow the reasoning.
 
-**Did anyone check the version I’m reading now?**
+I liked the idea enough to build an app for it.
 
-That’s exactly the question the [Open Knowledge Format](https://okf.md), or OKF, helps answer. It gives authors a standard way to record who wrote a page, when its content changed and who checked it afterwards.
+I called it **the OKF Viewer**. It’s an open source web app for reading collections of knowledge called bundles. I also built an MCP server into the viewer so AI agents could explore the same collections.
 
-# The review travels with the policy
+Let me show you what a bundle can do with a puzzle from a retailer’s accounts.
 
-Imagine opening the returns policy in a text editor. In [OKF](glossary.md#okf), each page is a plain text file written in Markdown. Just above the policy itself, you might find a few lines recording two dates.
+# Where did the five euros go?
 
-Someone in customer service checked the policy on Monday. An editor changed it on Tuesday.
+Acme is a fictional retailer in one of the [OKF project’s example bundles](https://github.com/arpablo/HenniOKFMono/tree/work/examples/okf-acme-retail). In February 2026, Acme changed how it calculated gross margin.
 
-Even if you’ve never seen the software my team uses, you can spot the problem. Monday’s review tells you nothing about Tuesday’s change. Both dates travel with the policy whenever you move the file to another app.
+Let’s put some round numbers on a single sale.
 
-# Why I built the OKF Viewer
+| On the same €100 sale | Old calculation | New calculation |
+| --- | ---: | ---: |
+| Revenue | €100 | €100 |
+| Cost of the product | €60 | €60 |
+| Other costs included in this calculation | €0 | €5 |
+| **Gross margin** | **€40** | **€35** |
 
-When I’m answering a customer, I don’t want to open files and compare dates. I want to see the review status as soon as I find the policy.
+The customer paid the same price. Acme paid the same bills. The five euros for handling, shipping and payment fees had been there all along. Finance had started counting them in a different place.
 
-So I built **the OKF Viewer**, an open source web app that reads OKF files. You can [search your team’s documents](details/search.md) in a browser. When you [open a page](details/reading.md), the app shows the review status just below the title.
+Imagine joining Acme in March. You see the drop in a chart. You could spend the morning looking for a supplier who raised prices.
 
-I wanted AI assistants to have access to that information too. So I added a server to the viewer that speaks the [Model Context Protocol](details/mcp.md), or MCP.
+Or you could open the page called [Gross Margin](https://github.com/arpablo/HenniOKFMono/blob/work/examples/okf-acme-retail/metrics/gross-margin.md).
 
-# The word that went missing
+It tells you what changed, when it changed and why. It links to the finance policy behind the decision and the calculation used to produce the figure. It even takes you to the old definition in case you need to reproduce an earlier report.
 
-Let’s look at what happened between Monday and Tuesday.
+**I’d send you the spreadsheet and the bundle that explains it.**
 
-On Monday, someone in customer service checks the policy against the terms of sale. The page says 30 days. Everything matches.
+# What’s in a bundle?
 
-On Tuesday, an editor adds the 14-day limit for refurbished machines. While tidying up the heading, they leave out the word “refurbished”.
+Open Acme’s [bundle](glossary.md#bundle) on your computer and you’ll find a folder. Inside are more folders with names like `metrics` and `policies`. Here’s a small part of it.
 
-On Wednesday, the assistant finds the page. The name of Monday’s reviewer is still on the page.
+```text
+okf-acme-retail/
+    index.md
+    metrics/
+        index.md
+        gross-margin.md
+        gross-margin-legacy.md
+    policies/
+        index.md
+        margin-standard.md
+```
 
-Would you want your name under that sentence?
+Each page is a text file written in Markdown. You can open it in a text editor. Each folder has an index that tells you what’s inside.
 
-# What the app shows on Wednesday
+So far, you could do all of that yourself. What made me want to build software for OKF was the agreement about what goes at the top of a page.
 
-The viewer compares the date of the last edit with the dates of the recorded checks. Tuesday’s edit came after Monday’s review, so the badge on the returns policy now reads **Unverified**.
+Acme’s old definition, for example, contains these two lines.
 
-The viewer uses three [review labels](details/trust.md). If a named person checked the current text, the badge reads **Human-reviewed**. A recorded check by a team or an automated process can give it **Machine-confirmed**. With no qualifying check on record, the page reads **Unverified**.
+```yaml
+status: deprecated
+superseded_by: /metrics/gross-margin.md
+```
 
-That last word covers several possibilities. Someone might have changed a refund period. A colleague might have checked the new text and forgotten to record it.
+They tell any app that understands OKF that Acme has retired this definition and where to find its replacement. Nobody at Acme had to explain their filing system to me before I could build a viewer that followed that link.
 
-I want to know which happened before I send the email.
+And if someone builds a better viewer tomorrow, Acme can take the same folder along.
 
-Here’s what a current review looks like in the app. In this example, a person checked a definition of gross margin after an AI agent wrote it.
+# What I wanted to see in a browser
 
-![A green Human-reviewed badge below the title of a sample business metric](images/trust-reviewed.png)
+I wanted to be able to [search for “margin”](details/search.md), open last year’s definition and see immediately that something had changed.
 
-![The history beside the page shows its sources, author and recorded checks](images/trust-provenance.png)
+![The retired gross margin definition with a link to its replacement](images/deprecated-page.png)
 
-Clicking the badge opens the history. I can see the dates and follow the sources.
+That banner is the viewer’s way of displaying those two lines. I can follow the link to the current definition or stay on the old page if I’m checking last year’s report.
 
-A badge has limits. The viewer relies on the information the author supplies. It cannot tell whether the reviewer read the terms carefully or whether someone forgot to update a date.
+The new page gives me another reason to pause. An AI agent wrote it.
 
-# What I would want the assistant to say
+![A Human-reviewed badge on Acme’s current definition of gross margin](images/trust-reviewed.png)
 
-Through the viewer’s MCP server, an [AI agent](glossary.md#agent) can search for “returns” and read both policies. Where I see a badge in my browser, the agent receives the review status alongside the text.
+Who checked the agent’s work? I can click the badge to find out.
 
-Back at the returns desk, here’s the answer I’d like to get.
+![The page history shows the sources, the agent that wrote the page and the person who checked it](images/trust-provenance.png)
 
-> I found two return periods. The 14-day page changed after its last recorded review. Can you check whether the order was for a new or refurbished machine?
+In Acme’s example, the agent wrote the page on 30 June. A person checked it on 1 July. OKF provides a way to record both events in the file. The viewer compares the dates and displays the [review status](details/trust.md).
 
-I’d have to ask the assistant to flag conflicting policies and check their review status. MCP gives it access to the evidence. The decision about which policy applies still depends on the order.
+If someone changes the definition again, I want to know whether anyone has checked the new wording. A review from July can’t answer that question for a change made in August.
 
-Suppose the order was for a new machine. The support worker finds the terms that applied on the purchase date. They allow 30 days for new machines and 14 for refurbished ones. The customer is within the return period.
+# I wanted my AI assistant to follow the same trail
 
-There is still a problem waiting for the next person on the shift.
+I could paste the current definition into a chat. But I’ve already done the interesting part by then. I’ve chosen which page to give the assistant.
 
-# Leave the question where it went wrong
+What if I’m the new colleague who doesn’t even know there are two definitions?
 
-A support worker could post a message in a team chat. By Friday, finding it might mean remembering who was on shift on Wednesday.
+That’s why I added support for the [Model Context Protocol](details/mcp.md), usually shortened to MCP. It gives an AI assistant a standard way to use tools provided by another application.
 
-I wanted the question beside the sentence itself.
+The viewer’s MCP server gives an authorised [agent](glossary.md#agent) tools to search the library, read a page and follow its links. When the agent reads a page, it also gets information such as its review status and which page replaces it.
 
-![A comment bubble beside a paragraph in the espresso machine manual](images/comment-bubble.png)
+Here’s a question I’d give an assistant connected to Acme’s bundle.
 
-In [comment mode](details/comments.md), I can select the heading and ask “Should this say refurbished machines only?” An agent can also leave a comment under its own [account](details/accounts.md). The source document stays untouched.
+> Our gross margin dropped in February 2026. Did the products get more expensive? Find out what changed in how we measure margin. Show me the old rule, the new rule and the source for the change.
 
-An editor can fix the heading in the original file. A reviewer can check the corrected page against the terms and record that check. The next reader sees what happened after Tuesday.
+I’d expect a careful answer to distinguish two things. The bundle explains how a change in the calculation could lower the reported margin. To tell me whether suppliers also raised prices, the assistant would need evidence about actual purchases.
+
+What I like about this arrangement is that I can open the same pages in my browser and check the answer myself.
+
+# The viewer can read about itself
+
+One of the bundles I keep in my own library is [the knowledge behind the viewer](https://github.com/arpablo/HenniOKFMono/tree/work/knowledge).
+
+It explains how the project fits together, why the pieces are separate and what someone needs to know before changing the code. I can give a new developer and a coding agent the same starting point.
+
+For instance, who can see a reader’s comment? A developer can [open the viewer](details/reading.md) and read about [accounts, comments and MCP](https://github.com/arpablo/HenniOKFMono/blob/work/knowledge/concepts/accounts-and-mcp.md). An agent can look up the same rule before suggesting a change.
+
+And the article you’re reading lives in [another OKF bundle](index.md). Its glossary, screenshots and links to the feature guides are all in the folder.
+
+I built the viewer because I liked the idea of a standard format for knowledge. Now I use that format to explain how I built the viewer.
 
 # What is open
 
-I still need a human decision when two reviewed pages disagree. Both could be accurate for different customers. Neither review date tells me what the company promised on a particular day.
+Someone still has to write down why finance changed the calculation. Someone has to connect the two definitions and check the new one. An empty field can’t tell me whether a review never happened or someone forgot to record it.
 
-For a small experiment, try this with a policy your team quotes often. Open the page, find the last edit and look for the person who checked that version. Then ask a colleague to do the same.
+I’d start with one question that people in your organisation keep asking the same colleague. Next time they answer it, ask them where they looked and which older answer they’d warn you about.
 
-If you get two different answers, which one would you put in an email to a customer?
+Those three things would make a useful first bundle.
 
-# Try it with an espresso machine manual
+# Try it with Acme
 
-The [OKF Viewer repository](https://github.com/arpablo/HenniOKFMono) includes an espresso machine manual you can explore without using customer data.
+The [installation guide](details/installation.md) explains how to run the [OKF Viewer](https://github.com/arpablo/HenniOKFMono) with the examples. Search for “gross margin” in Acme, open the older definition and follow the link to its replacement. Then try the question above with a connected agent.
 
-I’d start with the [installation guide](details/installation.md). Open the sample manual and search for “descaling”. Check the review badge, then use the [graph](details/tags-and-graph.md) to see which other pages link to the procedure.
+The [feature guides](details/index.md) offer a few other ways to explore.
 
-The [feature guides](details/index.md) cover three more things you can try.
-
-* **Build your own library.** [Configure the viewer](details/configuration.md), [add sources and organise folders](details/sources-and-folders.md), then [choose a reading style](details/styles.md).
-* **Follow a new owner through the manual.** Use a [reading map](details/maps.md) to get from unpacking to the first espresso. See how [safety warnings](details/hazards.md) appear beside the steps that need them through [embeds](details/embeds.md).
-* **Compare two machines.** The [concept profile](details/concept-profile.md) links the descaling instructions for one model to the instructions for the other. You can also explore [skills and plugins](details/skills-and-plugins.md) for AI assistants and choose which [extensions](details/extensions.md) to enable.
+* **Trace a decision.** Follow the [graph of linked pages](details/tags-and-graph.md) back to a source. With a [reader account](details/accounts.md), you can [leave a question](details/comments.md) beside the passage.
+* **Bring your own knowledge.** [Configure the viewer](details/configuration.md), [connect your sources](details/sources-and-folders.md) and [choose a reading style](details/styles.md).
+* **Explore the optional extensions.** The [overview](details/extensions.md) links to [reading paths](details/maps.md), [reusable passages](details/embeds.md), [safety messages](details/hazards.md), [skills for agents](details/skills-and-plugins.md) and [lasting identities for pages](details/concept-profile.md).
