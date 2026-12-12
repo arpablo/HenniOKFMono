@@ -1,7 +1,7 @@
 import { bearerToken, secretEquals } from "@okfmono/okf-accounts/http";
 import { can } from "@okfmono/okf-accounts/roles";
 import { hit, tooManyRequests } from "@okfmono/okf-accounts/limits";
-import { identify, trustedOrigins } from "@okfmono/okf-accounts/users";
+import { identify, isTrustedOrigin } from "@okfmono/okf-accounts/users";
 import { ENV, syncToken } from "./instance";
 
 /**
@@ -77,7 +77,7 @@ function tokenInAddress(request: Request): boolean {
 function sameOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
   if (origin === null) return true;
-  return trustedOrigins().includes(origin);
+  return isTrustedOrigin(origin);
 }
 
 async function refusal(request: Request): Promise<Response | null> {

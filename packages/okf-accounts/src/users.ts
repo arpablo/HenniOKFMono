@@ -96,15 +96,36 @@ function config(): AccountsConfig {
   return slot.config;
 }
 
+/** The host names of the own computer. */
+const LOOPBACK = ["localhost", "127.0.0.1", "[::1]"];
+
+/** Whether an address names the own computer. */
+function isLoopback(url: URL): boolean {
+  return LOOPBACK.includes(url.hostname);
+}
+
 /**
  * The origins from which a browser may send requests with the cookie: the
  * main origin and those the application names. The headers of a request
  * (`Host`, `X-Forwarded-Host`) never add one, so that the protection does
  * not depend on how a proxy treats them.
+ *
+ * While the main address names the own computer (a clone tried out
+ * locally), every port of `localhost`, `127.0.0.1` and `[::1]` with its
+ * protocol is trusted too, as patterns of Better Auth (`http://localhost:*`).
+ * Such an origin cannot be served from another computer.
  */
 export function trustedOrigins(): string[] {
   const c = config();
-  const origins = [c.url().origin];
+  const main = c.url();
+  const origins = [main.origin];
+  if (isLoopback(main)) {
+    for (const host of LOOPBACK) {
+      for (const o of [`${main.protocol}//${host}`, `${main.protocol}//${host}:*`]) {
+        if (!origins.includes(o)) origins.push(o);
+      }
+    }
+  }
   for (const raw of c.trustedOrigins?.() ?? []) {
     try {
       const u = new URL(raw);
@@ -116,6 +137,20 @@ export function trustedOrigins(): string[] {
     }
   }
   return origins;
+}
+
+/** Whether a browser may send requests with the cookie from this origin (`trustedOrigins()`). */
+export function isTrustedOrigin(origin: string): boolean {
+  let url: URL;
+  try {
+    url = new URL(origin);
+  } catch {
+    return false;
+  }
+  if (url.origin !== origin) return false;
+  const main = config().url();
+  if (isLoopback(main) && isLoopback(url) && url.protocol === main.protocol) return true;
+  return trustedOrigins().includes(origin);
 }
 
 /** The path of Better Auth for signing in with user name and password. */

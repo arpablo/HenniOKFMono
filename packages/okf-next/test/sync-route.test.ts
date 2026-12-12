@@ -2,7 +2,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@okfmono/okf-accounts/users", () => ({
   identify: vi.fn(async () => null),
-  trustedOrigins: () => ["http://localhost", "https://docs.example.org"],
+  isTrustedOrigin: (origin: string) =>
+    ["http://localhost", "https://docs.example.org"].includes(origin),
 }));
 
 const { identify } = await import("@okfmono/okf-accounts/users");

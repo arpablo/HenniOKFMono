@@ -50,6 +50,7 @@ resolves from the bundle root") refers to
 | `packages/okf-react/test/tags.test.tsx` | the tag cloud with links, steps and counts in both languages, no tag, the pages of a tag |
 | `packages/okf-react/test/accounts.test.tsx` | signing in, the first admin, the menu by role, the user management with API keys only for an agent |
 | `packages/okf-accounts/test/accounts.test.ts` | roles and permissions (also `styles`), the first admin once, the checks of an account, passwords only as a hash, the last admin, API keys only for agents, who sends a request, no self-registration, the secret, the host of passkeys, the trusted origins, the sign-in limit per user name |
+| `packages/okf-accounts/test/origins.test.ts` | the check of the origin of Better Auth outside its test mode: a local clone from any port of the own computer, a public address with only its own and the named origins |
 | `packages/okf-accounts/test/limits.test.ts` | the request limits: the sliding window and the seconds to wait, each key apart, the defaults, the MCP requests running at the same time, the answer 429 |
 | `packages/okf-comments/test/comments.test.ts` | the checks of the inputs, who sees, writes, answers, archives and reopens comments; a removed author; the earlier table taken over |
 | `packages/okf-react/test/comment-list.test.tsx` | the address of the place of a comment from the list |

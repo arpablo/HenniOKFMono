@@ -25,7 +25,7 @@ whole. It imports no other package of the workspace.
 | `roles` | the three roles, the eleven permissions and which role has which; who is signed in; the limits of an account. Pure, also for the browser | `ROLES`, `Role`, `DEFAULT_ROLE`, `isRole()`, `Permission`, `can()`, `SignedIn`, `API_KEY_PREFIX`, `API_KEY_ROLE`, `USERNAME`, `LIMITS`, `emailFor()` |
 | `http` | a secret compared in constant time, the token of `Authorization: Bearer` | `secretEquals()`, `bearerToken()` |
 | `limits` | the request limits per minute in a sliding window, kept in the memory of the process on `globalThis`, the MCP requests an account runs at the same time, and the answer 429 with `Retry-After` | `LimitName`, `LIMIT_DEFAULTS`, `LIMIT_WINDOW_MS`, `MCP_CONCURRENT_DEFAULT`, `LimitsConfig`, `configureLimits()`, `limitOf()`, `clearLimits()`, `hit()`, `LimitResult`, `enterMcp()`, `tooManyRequests()` |
-| `users` | the configuration, Better Auth with its tables, the first admin, accounts, the last admin, API keys, who sends a request | `configureAccounts()`, `AccountsConfig`, `clearAccountsConfig()`, `auth()`, `accountsDb()`, `setUpUsers()`, `closeUsers()`, `identify()`, `countAccounts()`, `createAccount()`, `createFirstAdmin()`, `listAccounts()`, `Account`, `protectLastAdmin()`, `createApiKey()`, `deleteApiKey()`, `AccountRejected`, `REJECTION_CODES`, `passkeyHost()`, `mainOrigin()`, `trustedOrigins()` |
+| `users` | the configuration, Better Auth with its tables, the first admin, accounts, the last admin, API keys, who sends a request | `configureAccounts()`, `AccountsConfig`, `clearAccountsConfig()`, `auth()`, `accountsDb()`, `setUpUsers()`, `closeUsers()`, `identify()`, `countAccounts()`, `createAccount()`, `createFirstAdmin()`, `listAccounts()`, `Account`, `protectLastAdmin()`, `createApiKey()`, `deleteApiKey()`, `AccountRejected`, `REJECTION_CODES`, `passkeyHost()`, `mainOrigin()`, `trustedOrigins()`, `isTrustedOrigin()` |
 
 # Configuration
 
@@ -76,7 +76,11 @@ the name of the application. Configuration and open database live on
 - **Origins.** Requests to the library with a cookie must come from the
   origin of the main address or from an origin the application names
   (`trustedOrigins()`). The headers `Host` and `X-Forwarded-Host` add
-  none, so the check does not depend on the proxy.
+  none, so the check does not depend on the proxy. While the main
+  address names the own computer (`localhost`, `127.0.0.1` or `[::1]`),
+  every port of these three hosts with its protocol is trusted too, so a
+  clone runs locally without any setting. `isTrustedOrigin()` answers for
+  one origin.
 - **Request limits.** `hit()` counts the requests of one key per minute
   and refuses one over the limit with the seconds to wait. The defaults
   are 5 sign-in attempts per user name, 120 MCP requests per agent

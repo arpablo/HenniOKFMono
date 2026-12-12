@@ -40,7 +40,7 @@ routes and actions; both [apps](../apps/index.md) do so.
 | --- | --- |
 | `OKF_URL` | the main address; passkeys are bound to its host, and with https the session cookie is set only for encrypted connections. Without it the address of the development server applies |
 | `OKF_AUTH_SECRET` | the session secret, at least 32 characters; without it one is generated in `users/secret` |
-| `OKF_TRUSTED_ORIGINS` | further origins from which a browser may sign in, separated by commas, such as `http://192.168.1.20:3382`. Without it only the origin of `OKF_URL` is trusted |
+| `OKF_TRUSTED_ORIGINS` | further origins from which a browser may sign in, separated by commas, such as `http://192.168.1.20:3382`. Without it only the origin of `OKF_URL` is trusted, and while that names the own computer every port of `localhost`, `127.0.0.1` and `[::1]` too |
 | `OKF_SIGN_IN_LIMIT` | sign-in attempts per minute and address; 30 by default |
 | `OKF_ACCOUNT_SIGN_IN_LIMIT` | sign-in attempts per minute and user name, 5 by default |
 | `OKF_MCP_LIMIT` | MCP requests per minute and agent account, 120 by default |

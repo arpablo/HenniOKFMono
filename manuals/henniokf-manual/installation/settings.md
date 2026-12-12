@@ -17,7 +17,7 @@ generated: { by: claude-code/2.1.345, at: "2026-12-12T08:00:00Z" }
 | `OKF_SETUP_TOKEN` | the token that creates the first admin while there is no account; remove it afterwards |
 | `OKF_SYNC_TOKEN` | the token with which a script reads the sources anew at `POST /sync` |
 | `OKF_AUTH_SECRET` | the session secret, at least 32 characters; without it one is generated in the data directory |
-| `OKF_TRUSTED_ORIGINS` | further addresses from which a browser may sign in, separated by commas, such as `http://192.168.1.20:3382`. Without it signing in works only at `OKF_URL` |
+| `OKF_TRUSTED_ORIGINS` | further addresses from which a browser may sign in, separated by commas, such as `http://192.168.1.20:3382`. Without it signing in works only at `OKF_URL`. While `OKF_URL` is a `localhost` address, or missing, every local address of the computer works too |
 | `OKF_SIGN_IN_LIMIT` | sign-in attempts per minute and address; 30 by default |
 | `OKF_ACCOUNT_SIGN_IN_LIMIT` | sign-in attempts per minute and user name, 5 by default |
 | `OKF_MCP_LIMIT` | MCP requests per minute and agent, 120 by default |

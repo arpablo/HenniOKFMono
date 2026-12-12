@@ -131,7 +131,7 @@ The variables of the environment, read by `src/lib/config.ts` and `@okfmono/okf-
 | `OKF_SETUP_TOKEN` | the token that creates the first admin on the page to sign in while there is no account; afterwards it may be removed |
 | `OKF_URL` | the main address, such as `https://<subdomain>.<domain>`; passkeys are bound to its host. Without it the address of the development server applies |
 | `OKF_AUTH_SECRET` | the session secret, at least 32 characters; without it one is generated in `users/secret` |
-| `OKF_TRUSTED_ORIGINS` | further origins from which a browser may sign in, separated by commas. Without it only the origin of `OKF_URL` is trusted |
+| `OKF_TRUSTED_ORIGINS` | further origins from which a browser may sign in, separated by commas. Without it only the origin of `OKF_URL` is trusted. Without `OKF_URL` that is `http://localhost:3382`, and every port of `localhost`, `127.0.0.1` and `[::1]` is trusted then, so a local clone needs no setting |
 | `OKF_SIGN_IN_LIMIT` | sign-in attempts per minute and address; 30 by default |
 | `OKF_ACCOUNT_SIGN_IN_LIMIT`, `OKF_MCP_LIMIT`, `OKF_COMMENT_LIMIT`, `OKF_SYNC_LIMIT`, `OKF_UPLOAD_LIMIT` | the request limits per minute, 5 per user name, 120 per agent account, 20 per account, 5 per instance and 10 per account by default. The cover image of a folder counts as an upload |
 | `OKF_SYNC_TOKEN` | the instance token with which a script reads the sources anew at `POST /sync`, as bearer token; without it only a signed-in admin can |

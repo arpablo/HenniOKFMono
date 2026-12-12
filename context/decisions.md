@@ -1765,7 +1765,11 @@ On 2026-12-08, confirmed with decision 47:
   `OKF_TRUSTED_ORIGINS` (separated by commas), and no longer the origins
   of `Host` and `X-Forwarded-Host`. `POST /sync` checks `Origin` against
   the same list. An instance that was reached under a second address
-  needs that address in `OKF_TRUSTED_ORIGINS`. The limits live in
+  needs that address in `OKF_TRUSTED_ORIGINS`. While the main address
+  names the own computer (`localhost`, `127.0.0.1`, `[::1]`, also the
+  fallback without `OKF_URL`), every port of these hosts with its
+  protocol is trusted, so a clone tried out locally needs no setting
+  and no flag (the user asked about this case). The limits live in
   `@okfmono/okf-accounts/limits`, a sliding window of one minute in the
   memory of the process, which fits the one container of the image and
   forgets the counts at a restart. The defaults are those of the audit:

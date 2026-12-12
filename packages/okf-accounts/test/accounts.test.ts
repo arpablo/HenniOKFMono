@@ -15,6 +15,7 @@ import {
   configureAccounts,
   passkeyHost,
   protectLastAdmin,
+  isTrustedOrigin,
   trustedOrigins,
 } from "@okfmono/okf-accounts/users";
 import { configureLimits } from "@okfmono/okf-accounts/limits";
@@ -272,7 +273,6 @@ describe("secret and address", () => {
 
 describe("trusted origins and sign-in limits", () => {
   it("trust the main origin and the named ones, never one from the headers", async () => {
-    expect(trustedOrigins()).toEqual(["http://localhost"]);
     configureAccounts({
       directory: () => dir,
       url: () => new URL("https://docs.example.org/library"),
@@ -287,6 +287,33 @@ describe("trusted origins and sign-in limits", () => {
     });
     expect(trustedOrigins()).toEqual(["https://docs.example.org", "http://192.168.1.20:3382"]);
     expect((await auth()).options.trustedOrigins).toEqual(trustedOrigins());
+    expect(isTrustedOrigin("http://192.168.1.20:3382")).toBe(true);
+    expect(isTrustedOrigin("https://evil.example")).toBe(false);
+    expect(isTrustedOrigin("http://localhost:3382")).toBe(false);
+  });
+
+  it("trust every port of the own computer while the main address names it", async () => {
+    configureAccounts({
+      directory: () => dir,
+      url: () => new URL("http://localhost:3382"),
+      secret: () => null,
+      appName: "OKF test",
+    });
+    expect(trustedOrigins()).toEqual([
+      "http://localhost:3382",
+      "http://localhost",
+      "http://localhost:*",
+      "http://127.0.0.1",
+      "http://127.0.0.1:*",
+      "http://[::1]",
+      "http://[::1]:*",
+    ]);
+    for (const o of ["http://localhost:4000", "http://127.0.0.1:3382", "http://[::1]:3382"]) {
+      expect(isTrustedOrigin(o)).toBe(true);
+    }
+    for (const o of ["https://localhost:3382", "http://localhost.evil.example", "null", "x"]) {
+      expect(isTrustedOrigin(o)).toBe(false);
+    }
   });
 
   it("limit the attempts per user name, from any address", async () => {
