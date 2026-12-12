@@ -280,7 +280,13 @@ export async function AccountPage({
           {A.account.emailChanged}
         </p>
       )}
-      <AccountManager origin={mainOrigin().origin} email={email} locale={locale} t={t} />
+      <AccountManager
+        origin={mainOrigin().origin}
+        signInAgainHref={signInPath(ACCOUNT_PATHS.account)}
+        email={email}
+        locale={locale}
+        t={t}
+      />
     </main>
   );
 }

@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.345, at: "2026-12-12T10:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-12T10:30:00Z" }
 ---
 
 # Running tests
@@ -95,7 +95,9 @@ remembers the sessions in `.data-e2e/state`. `e2e/accounts.spec.ts` then
 checks signing in, the gates, comments, the last admin, the page `/status`
 with "Read now", `/sync` with and without the instance token, and the key read
 over MCP with clients of the protocol 2026-07-28 and of the SDK 1,
-with a comment written and listed over MCP.
+with a comment written and listed over MCP, and a passkey added with a
+virtual authenticator of Chromium, which asks to sign in again once the
+sign-in is older than a day.
 `e2e/ratings.spec.ts` checks the stars of a page for a guest, a user and
 the admin, and `/favorites` with its slider.
 The project "styles" (`e2e/styles.spec.ts`) runs after all others,

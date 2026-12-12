@@ -1,7 +1,9 @@
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { Client as LegacyClient } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport as LegacyTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+import path from "node:path";
 import { expect, test } from "@playwright/test";
+import Database from "better-sqlite3";
 import {
   ACCOUNTS,
   AS_ADMIN,
@@ -52,6 +54,46 @@ test.describe("as a guest", () => {
     );
     await expect(page).toHaveURL(new RegExp(`${READ}/guide/care$`));
   });
+});
+
+test("adds a passkey, and asks to sign in anew when the sign-in is older than a day", async ({
+  browser,
+}) => {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  const cdp = await context.newCDPSession(page);
+  await cdp.send("WebAuthn.enable");
+  await cdp.send("WebAuthn.addVirtualAuthenticator", {
+    options: {
+      protocol: "ctap2",
+      transport: "internal",
+      hasResidentKey: true,
+      hasUserVerification: true,
+      isUserVerified: true,
+    },
+  });
+  await signIn(page, ACCOUNTS.agent.username);
+  await expect(page).toHaveURL(/\/$/);
+  await page.goto("/account");
+  const label = page.getByLabel("Label, such as “MacBook”");
+  await label.fill("Test device");
+  await page.getByRole("button", { name: "Add passkey" }).click();
+  await expect(page.getByRole("button", { name: "Remove: Test device" })).toBeVisible();
+
+  // Better Auth adds a passkey only within a day of signing in.
+  const db = new Database(path.join(".data-e2e", "users", "users.sqlite"));
+  db.prepare(
+    "UPDATE session SET createdAt = ? WHERE userId = (SELECT id FROM user WHERE username = ?)",
+  ).run(new Date(Date.now() - 2 * 86_400_000).toISOString(), ACCOUNTS.agent.username);
+  db.close();
+  await label.fill("Second device");
+  await page.getByRole("button", { name: "Add passkey" }).click();
+  await expect(page.locator("main").getByRole("alert")).toHaveText(
+    "To add a passkey, sign in anew: your sign-in on this device is older than a day.",
+  );
+  await page.getByRole("button", { name: "Sign in again" }).click();
+  await expect(page).toHaveURL(/\/sign-in\?next=%2Faccount$/);
+  await context.close();
 });
 
 test.describe("as a user", () => {

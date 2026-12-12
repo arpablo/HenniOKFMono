@@ -1853,7 +1853,15 @@ On 2026-12-08, confirmed with decision 47:
   number of maps and hazards in `bundle_overview` is null while their
   extension is off.
 
-- **GJ. Saving a layout and the title of the library** (the user asked
+- **GJ. The reason of a passkey that was not added** (2026-12-12, after
+  a report of the user from an iPad): Better Auth keeps `freshAge` at
+  its default of one day, so adding a passkey needs a sign-in of the
+  last day. The account page names that and offers "Sign in again",
+  which signs out and returns to `/account` after signing in. Every
+  other failure shows the reason of the device or the server, such as
+  `NotAllowedError` from Safari, in place of "That did not work."
+
+- **GK. Saving a layout and the title of the library** (the user asked
   for both on 2026-12-12; the details are Claude's): "Save" sends the
   name and the identifier of the custom variant that applies and goes
   back to the choice like before. "Save as new layout" refuses a name
@@ -1864,4 +1872,4 @@ On 2026-12-08, confirmed with decision 47:
   field, and the name of the application applies. The title of the
   stored copy is not changed by a migration: an admin changes it.
 
-The next determination gets the letters GK.
+The next determination gets the letters GL.
