@@ -627,15 +627,16 @@ export function FirstAdminForm({
 export function SignOutButton({
   to = "/",
   className = "okf-button",
+  label,
   t,
-}: { to?: string; className?: string } & T) {
+}: { to?: string; className?: string; label?: string } & T) {
   async function signOut() {
     await authClient.signOut();
     window.location.assign(to);
   }
   return (
     <button type="button" onClick={() => void signOut()} className={className}>
-      {t.accounts.account.signOut}
+      {label ?? t.accounts.account.signOut}
     </button>
   );
 }
@@ -807,12 +808,41 @@ function Password({ t }: T) {
   );
 }
 
-function Passkeys({ origin, locale, t }: { origin: string; locale: Locale } & T) {
+/**
+ * The message for a passkey that was not added. The device or the browser
+ * names its reason (such as `NotAllowedError` in Safari), which is shown, so
+ * that a failure on one device can be told apart from one of the server.
+ * Better Auth adds a passkey only within a day of signing in
+ * (`SESSION_NOT_FRESH`); that one asks to sign in anew.
+ */
+function passkeyError(
+  error: { code?: string; message?: string; status?: number; statusText?: string },
+  A: OkfLabels["accounts"]["account"],
+): string {
+  const code = error.code ?? "";
+  if (code === "SESSION_NOT_FRESH") return A.passkeyNotFresh;
+  if (code === "ERROR_CEREMONY_ABORTED" || code === "ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY") {
+    return error.message ? `${A.passkeyCancelled} (${error.message})` : A.passkeyCancelled;
+  }
+  if (code === "ERROR_AUTHENTICATOR_PREVIOUSLY_REGISTERED") return A.passkeyExists;
+  const reason = [error.status, code || error.statusText, error.message]
+    .filter((x) => x !== undefined && x !== "")
+    .join(" ");
+  return format(A.passkeyFailed, { reason: reason || "unknown" });
+}
+
+function Passkeys({
+  origin,
+  signInAgainHref,
+  locale,
+  t,
+}: { origin: string; signInAgainHref?: string; locale: Locale } & T) {
   const A = t.accounts.account;
   const possible = usePasskey(origin);
   const [list, setList] = useState<Passkey[] | null>(null);
   const [name, setName] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [stale, setStale] = useState(false);
 
   const load = useCallback(async () => {
     const { data } = await authClient.passkey.listUserPasskeys();
@@ -827,8 +857,10 @@ function Passkeys({ origin, locale, t }: { origin: string; locale: Locale } & T)
     e.preventDefault();
     setError(null);
     const result = await authClient.passkey.addPasskey({ name: name.trim() || undefined });
-    if (result?.error) setError(t.accounts.errors.failed);
-    else setName("");
+    if (result?.error) {
+      setError(passkeyError(result.error, A));
+      setStale("code" in result.error && result.error.code === "SESSION_NOT_FRESH");
+    } else setName("");
     await load();
   }
 
@@ -883,6 +915,16 @@ function Passkeys({ origin, locale, t }: { origin: string; locale: Locale } & T)
         </p>
       )}
       <Alert text={error} />
+      {stale && signInAgainHref && (
+        <div>
+          <SignOutButton
+            to={signInAgainHref}
+            label={A.signInAgain}
+            className="okf-button okf-button--primary"
+            t={t}
+          />
+        </div>
+      )}
     </div>
   );
 }
@@ -943,12 +985,15 @@ function EmailAddress({
 export function AccountManager({
   origin,
   signOutTo = "/",
+  signInAgainHref,
   email,
   locale,
   t,
 }: {
   origin: string;
   signOutTo?: string;
+  /** Where to sign in anew and come back, when adding a passkey needs a recent sign-in. */
+  signInAgainHref?: string;
   /**
    * The own e-mail address and the page its link returns to; omitted
    * without e-mail delivery, and the section is missing.
@@ -977,7 +1022,7 @@ export function AccountManager({
         <h2 id="okf-account-passkeys" className="okf-subtitle">
           {A.passkeys}
         </h2>
-        <Passkeys origin={origin} locale={locale} t={t} />
+        <Passkeys origin={origin} signInAgainHref={signInAgainHref} locale={locale} t={t} />
       </section>
       <div>
         <SignOutButton to={signOutTo} t={t} />

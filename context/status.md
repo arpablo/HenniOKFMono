@@ -777,6 +777,17 @@ bundles of an agent today, so this shows nowhere.
 - Open: `recent_changes` does not read `log.md`; the tools are not tried
   with a small model.
 
+## 2026-12-12: the reason of a passkey that was not added
+
+- On the VPS adding a passkey on an iPad failed with "That did not
+  work." Better Auth adds a passkey only within a day of signing in
+  (`freshAge`, `SESSION_NOT_FRESH`), reproduced locally. Determination
+  GJ.
+- **`@okfmono/okf-react`:** the reason of the device or the server, and
+  "Sign in again" for a sign-in older than a day.
+- **OKF Viewer:** a browser test adds a passkey with a virtual
+  authenticator.
+
 ## Open
 
 - Embeds: no embed across bundles and none of an address in the web. A
@@ -820,7 +831,8 @@ bundles of an agent today, so this shows nowhere.
 - A dark variant of the tokens.
 - Publishing the packages to a registry.
 - Search: stemming.
-- Accounts: passkeys are built but not tested in a browser; no sign-in
+- Accounts: passkeys are tested only with a virtual authenticator of
+  Chromium; no sign-in
   through another provider; the
   transport HTTP+SSE of MCP is not served; MCP is tested with the clients of the SDK, not with Claude
   Code or another agent; agents see every bundle of the index.

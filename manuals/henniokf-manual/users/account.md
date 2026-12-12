@@ -3,7 +3,7 @@ type: Guide
 title: Signing in and the account
 description: Getting an account, signing in with a password or a passkey, a forgotten password, the e-mail address, passkeys and signing out.
 tags: [manual, users, account, passkeys]
-generated: { by: claude-code/2.1.345, at: "2026-12-12T09:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-12T10:30:00Z" }
 ---
 
 # Getting an account
@@ -50,5 +50,7 @@ Your name at the top right leads to **Account**:
 - **Passkeys**: a passkey replaces the password with a fingerprint, face
   or device PIN. **Add passkey**, give it a label such as "MacBook", and
   confirm on your device. It works only at the main address of the
-  viewer. Remove one you no longer use.
+  viewer. Adding one needs a sign-in of the last day: after a longer
+  time the page asks you to sign in again first. Remove one you no
+  longer use.
 - **Sign out**.

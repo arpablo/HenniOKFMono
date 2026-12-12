@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-12
+* **Update**: [Signing in and the account](users/account.md) says that adding a passkey needs a sign-in of the last day.
 * **Update**: [Signing in and the account](users/account.md) names signing up, a forgotten password and the e-mail address. [Accounts and API keys](admins/accounts-and-keys.md) names the approval of an account and the e-mail address. [Settings](installation/settings.md) names the variables of e-mail, signing up and the captcha. [What the viewer does](overview/what-it-does.md) no longer says that nobody can sign up.
 * **Update**: [The first admin](admins/first-admin.md), [Accounts and API keys](admins/accounts-and-keys.md) and [Signing in and the account](users/account.md) say that a new password is entered twice.
 * **Update**: [Settings](installation/settings.md) names `OKF_TRUSTED_ORIGINS` and the five request limits.

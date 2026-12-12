@@ -547,6 +547,13 @@ export const okfEn = {
       removePasskey: "Remove",
       passkeyFallback: "Passkey",
       passkeysNotHere: "This browser or this address cannot use passkeys.",
+      passkeyCancelled:
+        "The device did not create the passkey: it was cancelled, or the browser did not allow it. Please try again.",
+      passkeyNotFresh:
+        "To add a passkey, sign in anew: your sign-in on this device is older than a day.",
+      signInAgain: "Sign in again",
+      passkeyExists: "This device already holds a passkey for this account.",
+      passkeyFailed: "The passkey could not be added. Reason: {reason}",
       email: "E-mail address",
       emailText:
         "The address is used for a forgotten password. A new address applies only once you open the link sent to it.",

@@ -215,7 +215,8 @@ The full list is in `context/memory.md`.
 - The packages are private and unpublished; whether and how to publish
   them to a registry is open.
 - Search: stemming is open.
-- Accounts: passkeys are not tested in a browser; no sign-in through
+- Accounts: passkeys are tested only with a virtual authenticator of
+  Chromium; no sign-in through
   another provider; e-mail is tested against a local mail server only;
   the old MCP
   transport HTTP+SSE (2024-11-05) is not served; MCP is tested with the

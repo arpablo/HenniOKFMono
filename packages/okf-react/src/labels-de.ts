@@ -545,6 +545,13 @@ export const okfDe: OkfLabels = {
       removePasskey: "Entfernen",
       passkeyFallback: "Passkey",
       passkeysNotHere: "Dieser Browser oder diese Adresse kann keine Passkeys.",
+      passkeyCancelled:
+        "Das Gerät hat den Passkey nicht angelegt: Es wurde abgebrochen, oder der Browser hat es nicht erlaubt. Bitte noch einmal versuchen.",
+      passkeyNotFresh:
+        "Für einen neuen Passkey bitte neu anmelden: Die Anmeldung auf diesem Gerät ist älter als ein Tag.",
+      signInAgain: "Neu anmelden",
+      passkeyExists: "Dieses Gerät hat schon einen Passkey für dieses Konto.",
+      passkeyFailed: "Der Passkey ließ sich nicht hinzufügen. Grund: {reason}",
       email: "E-Mail-Adresse",
       emailText:
         "Die Adresse dient für ein vergessenes Passwort. Eine neue Adresse gilt erst, wenn du den Link öffnest, der an sie geht.",
