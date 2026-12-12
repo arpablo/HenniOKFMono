@@ -46,6 +46,9 @@ services:
       OKF_STYLE: ${OKF_STYLE:-}
       OKF_REFRESH_SECONDS: ${OKF_REFRESH_SECONDS:-60}
       OKF_SIGN_IN_LIMIT: ${OKF_SIGN_IN_LIMIT:-30}
+      # Further origins from which a browser may sign in, separated by
+      # commas; empty: only the main address (INSTALL.md).
+      OKF_TRUSTED_ORIGINS: ${OKF_TRUSTED_ORIGINS:-}
     # The tokens of Git sources, one line OKF_SOURCE_<NAME>=<token> each,
     # and OKF_SYNC_TOKEN, the token of POST /sync: from sources.env, or from
     # the environment of the project, which the Docker Manager of Hostinger

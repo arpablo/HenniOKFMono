@@ -220,7 +220,10 @@ when an unexpected error occurs. New entries with date.
   Accounts are created with `ctx.internalAdapter.createUser` and
   `linkAccount`, because sign-up is off. The username plugin refuses
   hyphens. The apiKey plugin limits a key to ten requests a day unless
-  `rateLimit: { enabled: false }`.
+  `rateLimit: { enabled: false }`. It also skips the check when `TEST`
+  is set, which Vitest does; `packages/okf-accounts/test/origins.test.ts`
+  sets `NODE_ENV` to development and removes `TEST` in `vi.hoisted()`
+  before it imports the library (2026-12-12).
 - **Signing in happens in the browser** (2026-12-06): after
   `authClient.signIn.username()` the page reloads completely
   (`window.location.assign`), or the server pages do not see the cookie.

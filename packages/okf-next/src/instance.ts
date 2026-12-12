@@ -5,6 +5,7 @@ import {
   countAccounts,
   setUpUsers,
 } from "@okfmono/okf-accounts/users";
+import { type LimitsConfig, configureLimits } from "@okfmono/okf-accounts/limits";
 import { adoptPlaces } from "@okfmono/okf-comments/adopt";
 import { configurePlaces } from "@okfmono/okf-comments/places";
 import {
@@ -24,7 +25,14 @@ import { configureStyles } from "@okfmono/okf-styles/store";
  *   the address of the development server applies.
  * - `OKF_AUTH_SECRET`: the session secret, at least 32 characters; without
  *   it one is generated in `users/secret`.
+ * - `OKF_TRUSTED_ORIGINS`: further origins from which a browser may sign
+ *   in, separated by commas; without it only the origin of `OKF_URL` is
+ *   trusted.
  * - `OKF_SIGN_IN_LIMIT`: sign-in attempts per minute and address.
+ * - `OKF_ACCOUNT_SIGN_IN_LIMIT`, `OKF_MCP_LIMIT`, `OKF_COMMENT_LIMIT`,
+ *   `OKF_SYNC_LIMIT`, `OKF_UPLOAD_LIMIT`: the request limits per minute of
+ *   `@okfmono/okf-accounts/limits` (per user name, per agent account, per
+ *   account, per instance, per account); without them its defaults apply.
  * - `OKF_SETUP_TOKEN`: the token that creates the first admin in the form of
  *   the page to sign in, while there is no account.
  * - `OKF_STYLE`: the style variant that applies while the admin has chosen
@@ -50,6 +58,12 @@ export const ENV = {
   url: "OKF_URL",
   authSecret: "OKF_AUTH_SECRET",
   signInLimit: "OKF_SIGN_IN_LIMIT",
+  trustedOrigins: "OKF_TRUSTED_ORIGINS",
+  accountSignInLimit: "OKF_ACCOUNT_SIGN_IN_LIMIT",
+  mcpLimit: "OKF_MCP_LIMIT",
+  commentLimit: "OKF_COMMENT_LIMIT",
+  syncLimit: "OKF_SYNC_LIMIT",
+  uploadLimit: "OKF_UPLOAD_LIMIT",
   setupToken: "OKF_SETUP_TOKEN",
   style: "OKF_STYLE",
   syncToken: "OKF_SYNC_TOKEN",
@@ -92,6 +106,29 @@ export function mainUrl(fallbackUrl: string, env: Env = process.env): URL {
   return new URL(fallbackUrl);
 }
 
+/** The further trusted origins of `OKF_TRUSTED_ORIGINS`, as written. */
+export function extraOrigins(env: Env = process.env): string[] {
+  return (value(env, ENV.trustedOrigins) ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+/** The request limits of the environment; an absent or invalid value keeps the default. */
+export function limitsFromEnv(env: Env = process.env): LimitsConfig {
+  const n = (name: string) => {
+    const v = Number(value(env, name));
+    return Number.isInteger(v) && v >= 1 ? v : undefined;
+  };
+  return {
+    accountSignIn: n(ENV.accountSignInLimit),
+    mcp: n(ENV.mcpLimit),
+    comments: n(ENV.commentLimit),
+    sync: n(ENV.syncLimit),
+    uploads: n(ENV.uploadLimit),
+  };
+}
+
 /** The setup token, or null while it is not set. */
 export function setupToken(env: Env = process.env): string | null {
   return value(env, ENV.setupToken);
@@ -107,6 +144,7 @@ export function configureInstance(options: InstanceOptions): void {
   configureAccounts({
     directory: () => path.join(options.dataDirectory, USERS_DIRECTORY),
     url: () => mainUrl(options.fallbackUrl, env),
+    trustedOrigins: () => extraOrigins(env),
     secret: () => {
       const s = value(env, ENV.authSecret);
       return s && s.length >= SECRET_MIN_LENGTH ? s : null;
@@ -117,6 +155,7 @@ export function configureInstance(options: InstanceOptions): void {
     },
     appName: options.appName,
   });
+  configureLimits(limitsFromEnv(env));
   configurePlaces(identityPlaces);
   configureStyles({
     directory: path.join(options.dataDirectory, STYLES_DIRECTORY),

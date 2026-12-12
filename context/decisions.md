@@ -413,14 +413,20 @@ On 2026-12-06:
     rule of the earlier viewer, with folding, the sign of a notice and
     the messages on harm to nature, and the editor of a variant shows
     safety messages in its preview. Determination GF.
+78. **Trusted origins and request limits after the security audit**
+    (2026-12-12): the user read the summary of `Securityaudit.md` on the
+    branch `work` and asked for its two urgent points of small effort.
+    Requests with a cookie are trusted only from the origin of `OKF_URL`
+    and from origins named explicitly, and MCP, comments, `/sync`,
+    uploads and sign-in per account get request limits with HTTP 429.
+    Determination GG.
 79. **A new password is entered twice** (2026-12-12): the user asked
     that creating an account and changing a password need the password
     twice. Every form that sets a password (the first admin, a new
     account, the password the admin sets, the own password) has a field
     `passwordRepeat`. The server actions compare it and reject with the
     code `passwordMismatch`. The own password goes to Better Auth from the
-    browser, so that form compares before it sends. (Decision 78 is the
-    security audit, on its own branch.)
+    browser, so that form compares before it sends.
 
 ## Determined by Claude, confirmed
 
@@ -1761,4 +1767,32 @@ On 2026-12-08, confirmed with decision 47:
   safety messages. The signal word still comes from the labels, in the
   language of the reader, and not from the bundle.
 
-The next determination gets the letters GG.
+- **GG. Trusted origins and request limits** (decision 78): Better Auth
+  gets `trustedOrigins` as a list, the origin of `OKF_URL` and those of
+  `OKF_TRUSTED_ORIGINS` (separated by commas), and no longer the origins
+  of `Host` and `X-Forwarded-Host`. `POST /sync` checks `Origin` against
+  the same list. An instance that was reached under a second address
+  needs that address in `OKF_TRUSTED_ORIGINS`. While the main address
+  names the own computer (`localhost`, `127.0.0.1`, `[::1]`, also the
+  fallback without `OKF_URL`), every port of these hosts with its
+  protocol is trusted, so a clone tried out locally needs no setting
+  and no flag (the user asked about this case). The limits live in
+  `@okfmono/okf-accounts/limits`, a sliding window of one minute in the
+  memory of the process, which fits the one container of the image and
+  forgets the counts at a restart. The defaults are those of the audit:
+  5 sign-in attempts per user name (a hook before `/sign-in/username`,
+  besides the limit per address of the library), 120 MCP requests per
+  agent account (per account, not per key), 20 comments written or
+  changed per account (REST, not reading), 5 readings at `/sync` per
+  instance, 10 uploads per account (the cover image of a folder, the
+  only upload). An agent account runs at most 4 MCP requests at the same
+  time. Each limit has its variable (`OKF_ACCOUNT_SIGN_IN_LIMIT`,
+  `OKF_MCP_LIMIT`, `OKF_COMMENT_LIMIT`, `OKF_SYNC_LIMIT`,
+  `OKF_UPLOAD_LIMIT`), and a value below 1 keeps the default. The comment
+  routes answer with the reason `tooMany`, which both label sets name.
+  The upload refusal uses the existing message of the folders with an
+  English detail. The rest of the audit (private access, admin
+  authentication, CSP, scopes of keys, a log of security events) is not
+  built.
+
+The next determination gets the letters GH.

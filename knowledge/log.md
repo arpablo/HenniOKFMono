@@ -2,6 +2,7 @@
 
 ## 2026-12-12
 * **Update**: a new password is entered twice. The forms of [@okfmono/okf-react](packages/okf-react.md) for the first admin, a new account, a password the admin sets and the own password gain a repetition, the actions of [@okfmono/okf-next](packages/okf-next.md) compare it, and [@okfmono/okf-accounts](packages/okf-accounts.md) gains the code `passwordMismatch`.
+* **Update**: trusted origins and request limits after the security audit (decision 78). [@okfmono/okf-accounts](packages/okf-accounts.md) gains `limits` and `trustedOrigins()`, trusts only the main origin and the named ones, and limits sign-in attempts per user name. [@okfmono/okf-next](packages/okf-next.md) reads `OKF_TRUSTED_ORIGINS` and the five limits, and its routes of MCP, comments and sync answer 429 over the limit. The [OKF Viewer](apps/bundle-viewer.md) limits the upload of a cover image. [Accounts, comments and MCP](concepts/accounts-and-mcp.md) and [Tests](reference/testing.md) follow.
 
 ## 2026-12-11
 * **Update**: the safety messages (decision 77). [@okfmono/okf-react](packages/okf-react.md) gains `collapsible-hazards`, the box of `hazard-box` holds the panel, the symbol and the message in that order, and the editor of a variant gains the tab "Safety messages" and three safety messages in its preview. [@okfmono/okf-styles](packages/okf-styles.md) gains `hazardsCollapsible` and `noticeSign`. `WarningBlock` of [@okfmono/okf](packages/okf.md) gains `environment`.
