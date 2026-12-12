@@ -36,15 +36,24 @@ setup("first admin, accounts and key", async ({ page, browser }) => {
   await form.getByLabel("Setup token").fill("wrong");
   await form.getByLabel("Name", { exact: true }).fill(ACCOUNTS.admin.name);
   await form.getByLabel("Username").fill(ACCOUNTS.admin.username);
-  await form.getByLabel("Password").fill(PASSWORD);
+  await form.locator(`input[name="password"]`).fill(PASSWORD);
+  await form.getByLabel("Repeat the password").fill(PASSWORD);
   await form.getByRole("button", { name: "Create" }).click();
   // Next keeps an element with the role alert itself; meant is the message of the page.
   await expect(page.locator("main").getByRole("alert")).toHaveText("The token is wrong.");
   // Name and username stay after the error.
   await expect(form.getByLabel("Username")).toHaveValue(ACCOUNTS.admin.username);
 
+  // The password must be entered twice alike.
   await form.getByLabel("Setup token").fill(TOKEN);
-  await form.getByLabel("Password").fill(PASSWORD);
+  await form.locator(`input[name="password"]`).fill(PASSWORD);
+  await form.getByLabel("Repeat the password").fill(`${PASSWORD}-other`);
+  await form.getByRole("button", { name: "Create" }).click();
+  await expect(page.locator("main").getByRole("alert")).toHaveText("The two passwords differ.");
+
+  await form.getByLabel("Setup token").fill(TOKEN);
+  await form.locator(`input[name="password"]`).fill(PASSWORD);
+  await form.getByLabel("Repeat the password").fill(PASSWORD);
   await form.getByRole("button", { name: "Create" }).click();
   await expect(page.locator("main").getByRole("status")).toContainText("Created.");
 
@@ -65,6 +74,7 @@ setup("first admin, accounts and key", async ({ page, browser }) => {
     await create.getByLabel("Name", { exact: true }).fill(account.name);
     await create.getByLabel("Username").fill(account.username);
     await create.getByLabel("Initial password").fill(PASSWORD);
+    await create.getByLabel("Repeat the password").fill(PASSWORD);
     await create.getByLabel("Role").selectOption(account.role);
     await create.getByRole("button", { name: "Create" }).click();
     await expect(create.getByRole("status")).toHaveText(`${account.name} is created.`);

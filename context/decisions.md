@@ -413,6 +413,14 @@ On 2026-12-06:
     rule of the earlier viewer, with folding, the sign of a notice and
     the messages on harm to nature, and the editor of a variant shows
     safety messages in its preview. Determination GF.
+79. **A new password is entered twice** (2026-12-12): the user asked
+    that creating an account and changing a password need the password
+    twice. Every form that sets a password (the first admin, a new
+    account, the password the admin sets, the own password) has a field
+    `passwordRepeat`. The server actions compare it and reject with the
+    code `passwordMismatch`. The own password goes to Better Auth from the
+    browser, so that form compares before it sends. (Decision 78 is the
+    security audit, on its own branch.)
 
 ## Determined by Claude, confirmed
 

@@ -37,6 +37,15 @@ function rejected(error: AccountRejected, t: T): string {
   return format(t.accounts.errors[error.code], error.values);
 }
 
+/** The password of a form, after its repetition in `passwordRepeat` matched it. */
+function repeatedPassword(data: FormData): string {
+  const password = String(data.get("password") ?? "");
+  if (password !== String(data.get("passwordRepeat") ?? "")) {
+    throw new AccountRejected("passwordMismatch");
+  }
+  return password;
+}
+
 /**
  * Creates the first admin. Works only as long as there is no account, and
  * only with the setup token: with public access, whoever finds the page
@@ -55,7 +64,7 @@ export async function firstAdminAction(data: FormData, t: T): Promise<FirstAdmin
     return { ...inputs, error: t.accounts.errors.tokenWrong };
   }
   try {
-    await createFirstAdmin({ ...inputs, password: String(data.get("password") ?? "") });
+    await createFirstAdmin({ ...inputs, password: repeatedPassword(data) });
     return { ok: true };
   } catch (error) {
     if (error instanceof AccountRejected) return { ...inputs, error: rejected(error, t) };
@@ -91,7 +100,7 @@ export async function createAccountAction(data: FormData, t: T): Promise<Account
     await createAccount({
       name: field(data, "name"),
       username: field(data, "username"),
-      password: String(data.get("password") ?? ""),
+      password: repeatedPassword(data),
       role,
     });
     return { ok: format(t.accounts.users.created, { name: field(data, "name") }) };
@@ -111,7 +120,7 @@ export async function setRoleAction(data: FormData, t: T): Promise<AccountState>
 
 export async function setPasswordAction(data: FormData, t: T): Promise<AccountState> {
   return asAdmin(t, async (h) => {
-    const password = String(data.get("password") ?? "");
+    const password = repeatedPassword(data);
     if (password.length < LIMITS.password) {
       throw new AccountRejected("passwordTooShort", { n: LIMITS.password });
     }

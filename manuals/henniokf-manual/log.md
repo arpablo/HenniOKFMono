@@ -1,5 +1,8 @@
 # Changes to this bundle
 
+## 2026-12-12
+* **Update**: [The first admin](admins/first-admin.md), [Accounts and API keys](admins/accounts-and-keys.md) and [Signing in and the account](users/account.md) say that a new password is entered twice.
+
 ## 2026-12-11
 * **Update**: `warning-block.png` shows the safety message in its current form.
 * **Update**: [Layout](admins/layout.md) names the tab Safety messages of the editor, with folding and the sign of a notice.

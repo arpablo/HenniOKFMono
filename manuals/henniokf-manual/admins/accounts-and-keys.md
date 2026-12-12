@@ -3,7 +3,7 @@ type: Guide
 title: Accounts and API keys
 description: Creating accounts, roles, passwords, banning and deleting, and the API keys of agents.
 tags: [manual, admins, accounts, api-keys]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-12T08:30:00Z" }
 ---
 
 # The user management
@@ -15,9 +15,9 @@ card with its name, username and role.
 
 | Action | How |
 | --- | --- |
-| create an account | **New account**: name, username, initial password, role; **Create** |
+| create an account | **New account**: name, username, initial password twice, role; **Create** |
 | change the role | **Set role** on the card |
-| set a new password | **New password**, **Set password**; the person changes it under **Account** afterwards |
+| set a new password | **New password** and its repetition, **Set password**; the person changes it under **Account** afterwards |
 | ban | **Ban**: the account counts as nobody at once, with its keys; **Unban** reverses it |
 | delete | **Delete**; its comments and ratings stay, with the name at the time of writing |
 

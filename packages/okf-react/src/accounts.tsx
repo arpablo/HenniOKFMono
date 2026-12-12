@@ -244,6 +244,17 @@ export function FirstAdminForm({
           {format(t.accounts.account.passwordHint, { n: LIMITS.password })}
         </span>
       </label>
+      <label className="okf-field">
+        <span className="okf-field__label">{t.accounts.account.repeatPassword}</span>
+        <input
+          type="password"
+          name="passwordRepeat"
+          autoComplete="new-password"
+          required
+          minLength={LIMITS.password}
+          className="okf-input"
+        />
+      </label>
       <Alert text={state?.error} />
       <div>
         <button type="submit" disabled={busy} className="okf-button okf-button--primary">
@@ -354,11 +365,16 @@ function Password({ t }: T) {
   const A = t.accounts.account;
   const [current, setCurrent] = useState("");
   const [fresh, setFresh] = useState("");
+  const [repeat, setRepeat] = useState("");
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
 
   async function change(e: React.FormEvent) {
     e.preventDefault();
+    if (fresh !== repeat) {
+      setMessage({ ok: false, text: t.accounts.errors.passwordMismatch });
+      return;
+    }
     setBusy(true);
     setMessage(null);
     const { error } = await authClient.changePassword({
@@ -379,6 +395,7 @@ function Password({ t }: T) {
     }
     setCurrent("");
     setFresh("");
+    setRepeat("");
     setMessage({ ok: true, text: A.passwordChanged });
   }
 
@@ -409,6 +426,18 @@ function Password({ t }: T) {
         <span className="okf-field__hint">
           {format(A.passwordHint, { n: LIMITS.password })}
         </span>
+      </label>
+      <label className="okf-field">
+        <span className="okf-field__label">{A.repeatPassword}</span>
+        <input
+          type="password"
+          autoComplete="new-password"
+          required
+          minLength={LIMITS.password}
+          value={repeat}
+          onChange={(e) => setRepeat(e.target.value)}
+          className="okf-input"
+        />
       </label>
       {message && (message.ok ? <Done text={message.text} /> : <Alert text={message.text} />)}
       <div>
@@ -583,6 +612,17 @@ function NewAccount({ action, t }: { action: AccountAction } & T) {
         />
       </label>
       <label className="okf-field">
+        <span className="okf-field__label">{U.repeatPassword}</span>
+        <input
+          type="password"
+          name="passwordRepeat"
+          required
+          minLength={LIMITS.password}
+          autoComplete="new-password"
+          className="okf-input"
+        />
+      </label>
+      <label className="okf-field">
         <span className="okf-field__label">{U.role}</span>
         <select name="role" defaultValue={DEFAULT_ROLE} className="okf-input">
           {ROLES.map((r) => (
@@ -666,6 +706,16 @@ function AccountCard({
             autoComplete="new-password"
             aria-label={`${U.newPassword}: ${account.name}`}
             placeholder={U.newPassword}
+            className="okf-input"
+          />
+          <input
+            type="password"
+            name="passwordRepeat"
+            required
+            minLength={LIMITS.password}
+            autoComplete="new-password"
+            aria-label={`${U.repeatPassword}: ${account.name}`}
+            placeholder={U.repeatPassword}
             className="okf-input"
           />
           <button

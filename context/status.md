@@ -718,6 +718,15 @@ bundles of an agent today, so this shows nowhere.
   `hazard-box`, the tab "Safety messages" and the preview of the editor.
 - **OKF Viewer:** `CollapsibleHazards` in the layout.
 
+## 2026-12-12: a new password twice
+
+- **Decision 79:** every form that sets a password asks for it twice.
+- **`@okfmono/okf-accounts`:** the rejection code `passwordMismatch`.
+- **`@okfmono/okf-react`:** the field "Repeat the password" in the four
+  forms, labels in English and German.
+- **`@okfmono/okf-next`:** the actions compare `passwordRepeat`.
+- **OKF Viewer:** browser tests for a differing repetition.
+
 ## Open
 
 - Embeds: no embed across bundles and none of an address in the web. A
