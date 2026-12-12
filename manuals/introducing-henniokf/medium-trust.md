@@ -4,7 +4,7 @@ title: "Your AI Assistant Has Read Both Versions. Which One Should It Trust?"
 description: "Why I built the OKF Viewer, an open source web app that shows people and AI assistants who checked a document and whether it changed afterwards."
 status: draft
 tags: [okf, ai, trust, documentation]
-generated: { by: codex/gpt-6, at: "2026-12-12T06:54:01Z" }
+generated: { by: codex/gpt-6, at: "2026-12-12T06:55:13Z" }
 ---
 
 ![A stamp beside a stack of papers in a steel tray](images/photo-cover.jpg)
@@ -17,7 +17,7 @@ Would you send it?
 
 I’d hesitate. Even a perfect citation would only tell me where the assistant found the rule. I’d want to know who checked it and whether anyone changed it afterwards.
 
-That question is why I built **the OKF Viewer**, an open source web app. You can search your team’s documents in a browser, open a policy and see its review status right below the title. Your AI assistant can read the same pages and see the same status.
+That question is why I built **the OKF Viewer**, an open source web app. You can [search your team’s documents](details/search.md) in a browser. When you [open a page](details/reading.md), its review status appears right below the title. Your AI assistant can read the same pages and see the same status.
 
 # How a review travels with a document
 
@@ -83,7 +83,7 @@ I wanted the question beside the sentence itself.
 
 ![A comment bubble beside a paragraph in the espresso machine manual](images/comment-bubble.png)
 
-In [comment mode](details/comments.md), I can select the heading and ask “Should this say refurbished machines only?” An agent can also leave a comment under its own name. The source document stays untouched.
+In [comment mode](details/comments.md), I can select the heading and ask “Should this say refurbished machines only?” An agent can also leave a comment under its own [account](details/accounts.md). The source document stays untouched.
 
 An editor can fix the heading in the original file. A reviewer can check the corrected page against the terms and record that check. The next reader sees what happened after Tuesday.
 
@@ -95,4 +95,14 @@ For a small experiment, try this with a policy your team quotes often. Open the 
 
 If you get two different answers, which one would you put in an email to a customer?
 
+# Try it with an espresso machine manual
+
 The [OKF Viewer repository](https://github.com/arpablo/HenniOKFMono) includes an espresso machine manual you can explore without using customer data.
+
+I’d start with the [installation guide](details/installation.md). Open the sample manual and search for “descaling”. Check the review badge, then use the [graph](details/tags-and-graph.md) to see which other pages link to the procedure.
+
+The [feature guides](details/index.md) cover three more things you can try.
+
+* **Build your own library.** [Configure the viewer](details/configuration.md), [add sources and organise folders](details/sources-and-folders.md), then [choose a reading style](details/styles.md).
+* **Follow a new owner through the manual.** Use a [reading map](details/maps.md) to get from unpacking to the first espresso. See how [safety warnings](details/hazards.md) appear beside the steps that need them through [embeds](details/embeds.md).
+* **Compare two machines.** The [concept profile](details/concept-profile.md) links the descaling instructions for one model to the instructions for the other. You can also explore [skills and plugins](details/skills-and-plugins.md) for AI assistants and choose which [extensions](details/extensions.md) to enable.
