@@ -1853,4 +1853,12 @@ On 2026-12-08, confirmed with decision 47:
   number of maps and hazards in `bundle_overview` is null while their
   extension is off.
 
-The next determination gets the letters GJ.
+- **GJ. The reason of a passkey that was not added** (2026-12-12, after
+  a report of the user from an iPad): Better Auth keeps `freshAge` at
+  its default of one day, so adding a passkey needs a sign-in of the
+  last day. The account page names that and offers "Sign in again",
+  which signs out and returns to `/account` after signing in. Every
+  other failure shows the reason of the device or the server, such as
+  `NotAllowedError` from Safari, in place of "That did not work."
+
+The next determination gets the letters GK.

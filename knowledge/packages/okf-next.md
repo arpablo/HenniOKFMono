@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-next"
 description: The accounts, comments, style variants and MCP endpoint of an OKF application in Next.js - the configuration from the environment, the first admin with a setup token, the server actions, the routes of the accounts library and of MCP, and the pages of accounts as server components.
 tags: [package, nextjs, accounts, comments, mcp]
-generated: { by: claude-code/2.1.345, at: "2026-12-12T09:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-12T10:30:00Z" }
 ---
 
 # What it is for
