@@ -21,11 +21,14 @@ the slug of its bundle and its route.
 
 1. \`list_bundles\` names the bundles with title, description and page count.
 2. \`search\` finds pages by words in title, description, tags and text;
-   narrow it with \`bundle\`, \`type\` or \`current: true\` (no deprecated
-   pages, replacements in their place).
-3. \`bundle_outline\` shows the folders and pages of one bundle in order.
-4. \`list_tags\` and \`pages_with_tag\` find pages by the tags of their front
-   matter.
+   narrow it with \`bundle\`, \`type\`, \`tags\` or \`current: true\` (no
+   deprecated pages, replacements in their place). Without \`query\` it
+   lists the pages under the filters. Its description names the bundles,
+   types and tags there are: take the values of the filters from there.
+3. \`bundle_overview\` gives the map of one bundle: its counts, the types
+   and tags with their counts, its findings per severity, and its folders
+   and pages in order.
+4. \`recent_changes\` names the pages changed last.
 
 ## Check
 
@@ -39,9 +42,11 @@ bundle, never on this server.
 
 \`read_page\` returns the whole file, front matter and body, and the facts
 the server computed: type, status, trust tier, whether the page is due for
-review, its replacement, and the pages it links to and that link to it.
-\`page_links\` returns only the links. Follow links with \`read_page\` on the
-route they name, never by guessing a route.
+review, its replacement, the pages it links to and that link to it, its
+siblings in the same folder, and the sections of its body. With
+\`section\`, the id or the words of a heading, it gives that section alone,
+which keeps the read of a long page small. Follow links and siblings with
+\`read_page\` on the route they name, never by guessing a route.
 
 ## Concepts with an id
 

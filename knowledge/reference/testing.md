@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.345, at: "2026-12-12T09:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-12T10:00:00Z" }
 ---
 
 # Running tests
@@ -39,6 +39,7 @@ resolves from the bundle root") refers to
 | `packages/okf/test/okf-hazards.test.ts` | hazards: the type and the block `x-okf-hazard`, the levels and their order, a hazard without a level, with an unknown one, with a sign that names no file, a block with an unknown key, the reader without the extension, and the fields and message of a block `warning` |
 | `packages/okf-index/test/hazards.test.ts` | hazards in the index: the hazards of a bundle by level, the hazards of a page by relation, by link and across bundles by an id, the concepts of a hazard, nothing inherited over `contains`, nothing while the extension is off |
 | `packages/okf-index/test/profile.test.ts` | the Structured Concept Profile in the index. Two bundles with the fields of bundle and page, the places of an id by its key, the best place, the relations of a page across bundles and the entries of a map (a concept of the type `OKF-Map`). Copies that differ, translations behind, the copies and translations of a page, the identity by id, a revision that went down from index to index, the copies of the espresso machine in `examples/` without a finding, the maps of a bundle and the structure of one with a linked map taken in once |
+| `packages/okf-index/test/recent.test.ts` | the pages by their last change, the latest first, a filter of bundles, the limit, `since`, no index |
 | `packages/okf-index/test/tags.test.ts` | the normal form of a tag, the steps of the cloud, the cloud of a bundle and across bundles, a set of bundles, the pages of a tag with address and markers, no index |
 | `packages/okf-index/test/okf-trust.test.ts` | tiers, staleness, replacements, the worked example of the standard with a fixed clock |
 | `packages/okf-index/test/search.test.ts` | query, weights, diacritics, facets, staleness at query time, "Current only", paging, suggestions, no index |
@@ -59,7 +60,7 @@ resolves from the bundle root") refers to
 | `packages/okf-next/test/comments-route.test.ts` | the routes of the comments with real sessions: by role, 401, 403, 404, 409, 413, a strict body, 429 over the limit |
 | `packages/okf-next/test/mcp-route.test.ts` | the limit of `/mcp` per agent account, 429 before the server |
 | `packages/okf-next/test/instance-env.test.ts` | `OKF_TRUSTED_ORIGINS`, the five request limits, `OKF_SIGN_UP`, the mail server and the captcha from the environment, the texts of a message in both languages |
-| `packages/okf-mcp/test/mcp.test.ts` | 401 without a key or with a session, 403, 413, 405 for GET and DELETE; tools, search, reading and a resource in the protocol 2026-07-28; the skills; clients of the 2025 era (SDK 2 and SDK 1); the comment tools over a store in memory. The concept of a page, the places of an id and the maps of a bundle on the two Fina manuals with the profile |
+| `packages/okf-mcp/test/mcp.test.ts` | 401 without a key or with a session, 403, 413, 405 for GET and DELETE; tools, search, reading and a resource in the protocol 2026-07-28; the vocabulary in the description of `search`, search by tags and without words, one section of a page with its siblings, the pages changed last; the skills; clients of the 2025 era (SDK 2 and SDK 1); the comment tools over a store in memory. The concept of a page, the places of an id and the maps of a bundle on the two Fina manuals with the profile |
 | `packages/okf-plugins/test/plugins.test.ts` | the zip file read with another library, the same bytes for the same files, a refused path; the links of a body; the plugins of bundles and of plugin concepts, a skill of another bundle, versions, a bundle without the profile whose plugin holds the skills it links, the manifests of Claude Code and Codex, references and links of a skill, both marketplaces, the instructions for an agent; the plugins of `examples/okf-review-skills` |
 | `packages/okf-next/test/mcp-comments.test.ts` | the comments of the MCP tools with real accounts: the agent lists, reads, writes and answers; a user sees only the own |
 | `packages/okf-styles/test/styles.test.ts` | the shipped variants and their token blocks, the font catalogue, the schema of a custom variant and what it refuses, CSS properties, attributes, the script, the contrast, the storage with choice, fall back and refusals |

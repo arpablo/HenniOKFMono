@@ -201,14 +201,12 @@ describe("the current protocol", () => {
     expect(tools.map((t) => t.name).sort()).toEqual([
       "bundle_hazards",
       "bundle_maps",
-      "bundle_outline",
+      "bundle_overview",
       "find_concept",
       "list_bundles",
       "list_findings",
-      "list_tags",
-      "page_links",
-      "pages_with_tag",
       "read_page",
+      "recent_changes",
       "search",
     ]);
     for (const t of tools) expect(t.annotations?.readOnlyHint).toBe(true);
@@ -249,10 +247,21 @@ describe("the current protocol", () => {
       arguments: { bundle: "nowhere", route: "x" },
     });
     expect(missing.isError).toBe(true);
-    const tags = json(
-      await client.callTool({ name: "list_tags", arguments: { bundle: "okf-acme-retail" } }),
+    const overview = json(
+      await client.callTool({
+        name: "bundle_overview",
+        arguments: { bundle: "okf-acme-retail" },
+      }),
     );
-    expect(tags.tags.find((t: { tag: string }) => t.tag === "finance")?.count).toBe(7);
+    expect(overview.tags.find((t: { tag: string }) => t.tag === "finance")?.count).toBe(7);
+    expect(overview.tags[0].tag).toBe("finance");
+    expect(overview.types.find((t: { type: string }) => t.type === "Metric")?.count).toBe(3);
+    expect(overview.pages).toBeGreaterThan(overview.concepts - 1);
+    expect(typeof overview.conformant).toBe("boolean");
+    expect(Object.keys(overview.findings).sort()).toEqual(["error", "info", "warning"]);
+    expect(
+      overview.outline.some((n: { route: string | null }) => n.route === "metrics/revenue"),
+    ).toBe(true);
     const resource = await client.readResource({ uri: pageUri(hit.bundle, hit.route) });
     expect((resource.contents[0] as { text: string }).text).toBe(page.text);
     await client.close();
@@ -431,6 +440,95 @@ describe("the current protocol", () => {
       ],
     });
     expect((await call("bundle_hazards", { bundle: "okf-acme-retail" })).hazards).toEqual([]);
+    await client.close();
+  });
+
+  it("names the bundles, types and tags in the description of search", async () => {
+    const client = await modern();
+    const { tools } = await client.listTools();
+    const description = tools.find((t) => t.name === "search")!.description!;
+    expect(description).toContain("Bundles: ");
+    expect(description).toContain("okf-acme-retail");
+    expect(description).toContain("Procedure (32)");
+    expect(description).toContain("finance (10)");
+    expect(description).toContain("more (bundle_overview)");
+    await client.close();
+  });
+
+  it("searches by tags, and without words under a filter", async () => {
+    const client = await modern();
+    const call = async (args: Record<string, unknown>) =>
+      client.callTool({ name: "search", arguments: args });
+    const tagged = json(await call({ tags: ["Finance", "margin"] }));
+    expect(tagged.hits.map((h: { route: string }) => h.route).sort()).toEqual([
+      "computations/gross-margin-period",
+      "metrics/gross-margin",
+      "metrics/gross-margin-legacy",
+      "policies/margin-standard",
+    ]);
+    const current = json(await call({ tags: ["margin"], current: true }));
+    expect(current.hits.map((h: { route: string }) => h.route)).not.toContain(
+      "metrics/gross-margin-legacy",
+    );
+    expect(current.total).toBe(3);
+    const metrics = json(await call({ type: "Metric", bundle: "okf-acme-retail" }));
+    expect(metrics.total).toBe(3);
+    expect(metrics.hits[0].excerpt).toBeTruthy();
+    const words = json(await call({ query: "margin", tags: ["headline-metric"] }));
+    expect(words.hits.map((h: { route: string }) => h.route)).toEqual(["metrics/gross-margin"]);
+    expect((await call({})).isError).toBe(true);
+    await client.close();
+  });
+
+  it("reads one section of a page and names its sections and siblings", async () => {
+    const client = await modern();
+    const read = async (args: Record<string, unknown>) =>
+      client.callTool({
+        name: "read_page",
+        arguments: { bundle: "okf-acme-retail", route: "skills/run-on-bq", ...args },
+      });
+    const whole = json(await read({}));
+    const ids = whole.sections.map((s: { id: string }) => s.id);
+    expect(ids).toContain("when-to-use");
+    expect(whole.sections.find((s: { id: string }) => s.id === "steps").title).toBe("Steps");
+    for (const section of ["when-to-use", "When to use"]) {
+      const part = json(await read({ section }));
+      expect(part.section).toBe("when-to-use");
+      expect(part.text.startsWith("## When to use")).toBe(true);
+      expect(part.text).not.toContain("## Steps");
+    }
+    expect((await read({ section: "Nowhere" })).isError).toBe(true);
+    const revenue = json(
+      await client.callTool({
+        name: "read_page",
+        arguments: { bundle: "okf-acme-retail", route: "metrics/revenue" },
+      }),
+    );
+    const siblings = revenue.siblings.map((s: { route: string }) => s.route);
+    expect(siblings).toContain("metrics/gross-margin");
+    expect(siblings).not.toContain("metrics/revenue");
+    await client.close();
+  });
+
+  it("names the pages changed last", async () => {
+    const client = await modern();
+    const call = async (args: Record<string, unknown>) =>
+      json(await client.callTool({ name: "recent_changes", arguments: args }));
+    const all = await call({ bundle: "okf-acme-retail" });
+    const instants = all.pages.map((p: { lastChanged: string }) => p.lastChanged);
+    expect(instants.length).toBeGreaterThan(3);
+    expect([...instants].sort().reverse()).toEqual(instants);
+    expect(all.pages.at(-1).route).toBe("metrics/gross-margin-legacy");
+    const since = await call({ bundle: "okf-acme-retail", since: "2026-02-01" });
+    expect(since.pages.map((p: { route: string }) => p.route)).not.toContain(
+      "policies/revenue-recognition",
+    );
+    expect(since.pages.map((p: { route: string }) => p.route)).toContain(
+      "policies/margin-standard",
+    );
+    expect((await call({ limit: 2 })).pages).toHaveLength(2);
+    const wrong = await client.callTool({ name: "recent_changes", arguments: { since: "x" } });
+    expect(wrong.isError).toBe(true);
     await client.close();
   });
 
