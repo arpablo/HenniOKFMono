@@ -1,5 +1,11 @@
 # Update Log
 
+## 2026-12-12
+* **Create**: [Your AI Assistant Has Read Both Versions. Which One Should It Trust?](medium-trust.md) as a draft for Medium.
+* **Create**: [I Let AI Write the Code. I Made 47 Decisions.](medium-decisions.md) as a draft for Medium.
+* **Create**: [Why Are We Still Copying and Pasting Knowledge?](medium-reuse.md) as a draft for Medium.
+* **Create**: [We Changed One Word in the Manual. Do We Need a New Revision?](medium-lifecycle.md) as a draft for Medium.
+
 ## 2026-12-11
 * **Update**: [Five switches and a plain core](extensions.md) is restructured. It explains first what an extension is and how the admin switches it, then each extension with the problem it solves and a link to its detail page. Every screenshot is taken anew with the current safety messages, `ext-types.png` and `ext-hazards-off-page.png` are gone, and `ext-style-hazards.png` is new. [Extensions](details/extensions.md) (was Extensions and hazards) is the overview, and the new detail pages [Maps](details/maps.md), [Skills and plugins](details/skills-and-plugins.md), [Hazards](details/hazards.md), [Embeds](details/embeds.md) and [The concept profile](details/concept-profile.md) describe one extension each.
 * **Update**: the second part is titled [Five switches and a plain core](extensions.md) (was "Four switches and a plain core") and gains the section on embeds with two screenshots (`ext-embed-resolved.png`, `ext-embed-source.png`). Its screenshots of the hazards show the subtle form of the safety messages. The [first](article.md) and [third part](structured-concept-profile.md), the [index](index.md) and [Extensions and hazards](details/extensions.md) name five extensions, and the [glossary](glossary.md) gains Embed.
