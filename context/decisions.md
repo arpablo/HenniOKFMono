@@ -436,6 +436,17 @@ On 2026-12-06:
     domain over port 465, with a Gmail address and an app password as
     the documented alternative. Sign-in through GitHub or Google is not
     built. Determination GH.
+81. **Fewer and stronger MCP tools** (2026-12-12): the user showed the
+    tools of another MCP server for OKF bundles (eight tools for small
+    models, the vocabulary of the bundle in the description of its
+    search) and said yes to six recommendations. `search` names the
+    bundles, types and most frequent tags in its description, filters by
+    `tags` and works without words. `read_page` gives one `section` and
+    names its `sections` and `siblings`. `bundle_overview` replaces
+    `bundle_outline` and `list_tags`. `recent_changes` is new.
+    `page_links` and `pages_with_tag` are gone. A reload and a health
+    tool are not built: the application builds the index, and
+    `list_bundles` shows the state. Determination GI.
 
 ## Determined by Claude, confirmed
 
@@ -1826,4 +1837,20 @@ On 2026-12-08, confirmed with decision 47:
   `OKF_MAIL_NOTIFY` names one address for the admins, since the accounts
   of admins usually have no address.
 
-The next determination gets the letters GI.
+- **GI. The MCP tools after decision 81**: the description of `search`
+  names at most 30 bundles, 30 types and 40 tags, the most frequent first
+  with their counts, and points to `list_bundles` or `bundle_overview`
+  for the rest. It is written for each request from the bundles the
+  caller may see. `tags` matches every tag given, in the normal form of
+  the tag cloud. With words, `current` puts a replacement in place of a
+  deprecated hit as before; without words it only leaves deprecated pages
+  out, and the excerpt of a hit is its description. `section` takes the
+  id or the words of a heading and returns that section with its heading
+  and without front matter; an unknown section is an error that names the
+  ids. Siblings are the other pages under the same node of the outline,
+  at most 50. `recent_changes` sorts by the last change of the index
+  (`generated.at`, or `timestamp`) and does not read `log.md`. The
+  number of maps and hazards in `bundle_overview` is null while their
+  extension is off.
+
+The next determination gets the letters GJ.

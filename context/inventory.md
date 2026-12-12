@@ -62,6 +62,7 @@ State: 2026-12-06.
 | `identity.ts` | the lasting identity of a page apart from its address | `PageIdentity`, `PageAddress`, `bundleIdentity`, `pageIdentity`, `pageAt`, `bundleSlugOf`, `pageAddressOf` |
 | `search.ts` | the full-text search with facets | `Segment`, `MIN_LENGTH`, `MAX_LENGTH`, `PAGE_SIZE`, `API_LIMIT`, `SUGGESTIONS`, `OPEN`, `CLOSE`, `STATUS_VALUES`, `STALE_VALUES`, `StaleValue`, `ftsQuery`, `segments`, `Markers`, `NO_MARKERS`, `PageFacts`, `pageFacts`, `markersOf`, `replacementOf`, `SearchFilter`, `hasFacet`, `Hit`, `FacetCount`, `SearchResult`, `search`, `locationOf`, `Suggestion`, `suggestions`, `readFilter` |
 | `tag-model.ts` | the shape of tags, the normal form, the step in a cloud; imports only a type | `TagFilter`, `TagCount`, `TaggedPage`, `normalizeTag`, `cloudStep` |
+| `recent.ts` | the pages by their last change, the latest first | `recentPages` |
 | `tags.ts` | the tag cloud and the pages of a tag from the index | `tagCloud`, `pagesWithTag`, everything of `tag-model` |
 | `type-pages.ts` | the concepts of a type and the counts of the types from the index | `conceptsOfType`, `TypeCount`, `typeCounts` |
 | `graph-model.ts` | the shape of a graph, colour slots; no import | `GRAPH_LIMIT`, `TYPE_COLOURS`, `ColourSlot`, `GraphNode`, `GraphEdge`, `GraphType`, `GraphData`, `typeSlots`, `degreesOf` |
@@ -101,7 +102,7 @@ State: 2026-12-06.
 
 | Module | What | Exports |
 | --- | --- | --- |
-| `server.ts` | the MCP server with tools, resource and skills | `OkfMcpOptions`, `MCP_LIMIT`, `FINDINGS_LIMIT`, `PAGE_URI_PREFIX`, `NO_INDEX`, `pageUri`, `skillCatalog`, `createOkfMcpServer` |
+| `server.ts` | the MCP server with tools, resource and skills; the vocabulary in the description of `search` | `OkfMcpOptions`, `MCP_LIMIT`, `VOCABULARY_LIMITS`, `SIBLINGS_LIMIT`, `FINDINGS_LIMIT`, `PAGE_URI_PREFIX`, `NO_INDEX`, `pageUri`, `skillCatalog`, `createOkfMcpServer` |
 | `handler.ts` | the fetch handler: gate, modern and 2025 transport, a server per request for its caller | `McpCaller`, `OkfMcpHandlerOptions`, `OkfMcpHandler`, `MCP_MAX_BYTES`, `createOkfMcpHandler` |
 | `comments.ts` | the comment tools over a store of the application | `McpCaller`, `MCP_COMMENT_STATES`, `McpComment`, `McpCommentResult`, `McpCommentStore`, `McpComments`, `MCP_COMMENT_LIMIT`, `MCP_COMMENT_TEXT`, `registerCommentTools` |
 | `skills.ts` | the skill `okf-reading` | `OKF_SKILLS` |
@@ -261,6 +262,7 @@ State: 2026-12-06.
 | File | What |
 | --- | --- |
 | `packages/okf-index/test/graph.test.ts` | the graph of a bundle and of a page |
+| `packages/okf-index/test/recent.test.ts` | the pages by their last change |
 | `packages/okf-index/test/profile.test.ts` | the Structured Concept Profile in the index |
 | `packages/okf-index/test/tags.test.ts` | the tag cloud and the pages of a tag |
 | `packages/okf-index/test/type-pages.test.ts` | the concepts of a type |

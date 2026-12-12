@@ -764,6 +764,19 @@ bundles of an agent today, so this shows nowhere.
   provider or a captcha service, mails of an approval in the language of
   the admin.
 
+## 2026-12-12: fewer and stronger MCP tools
+
+- **Decision 81:** after the tools of another MCP server for OKF bundles
+  (determination GI).
+- **`@okfmono/okf-mcp`:** the description of `search` names the bundles,
+  types and tags; `search` with `tags` and without words;
+  `bundle_overview`; `recent_changes`; `read_page` with `section`,
+  `sections` and `siblings`. `page_links`, `bundle_outline`, `list_tags`
+  and `pages_with_tag` are gone, nine tools of reading remain.
+- **`@okfmono/okf-index`:** `recent` with `recentPages()`.
+- Open: `recent_changes` does not read `log.md`; the tools are not tried
+  with a small model.
+
 ## Open
 
 - Embeds: no embed across bundles and none of an address in the web. A

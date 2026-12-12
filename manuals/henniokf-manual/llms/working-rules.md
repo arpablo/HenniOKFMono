@@ -3,17 +3,18 @@ type: Guide
 title: Working rules
 description: How an agent reads well, cites, reports trust and comments.
 tags: [manual, llms, rules]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T13:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-12T10:00:00Z" }
 ---
 
 # Reading well
 
-1. **Orient:** `list_bundles`, then `bundle_outline` of the bundle the
-   question concerns, or `search` with the terms of the question.
+1. **Orient:** `list_bundles`, then `bundle_overview` of the bundle the
+   question concerns, or `search` with the terms of the question. Take
+   the values of `type` and `tags` from the description of `search`.
 2. **Read the page, not only the excerpt:** take the answer from
-   `read_page`.
-3. **Follow links** with `read_page` on the route a link names; never
-   guess a route.
+   `read_page`. For a long page, ask for one section with `section`.
+3. **Follow links and siblings** with `read_page` on the route they name;
+   never guess a route.
 
 # Reporting
 
