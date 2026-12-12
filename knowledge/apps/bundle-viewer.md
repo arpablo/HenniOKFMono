@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.345, at: "2026-12-12T08:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-12T09:00:00Z" }
 ---
 
 # What it is for
@@ -133,6 +133,7 @@ The variables of the environment, read by `src/lib/config.ts` and `@okfmono/okf-
 | `OKF_AUTH_SECRET` | the session secret, at least 32 characters; without it one is generated in `users/secret` |
 | `OKF_TRUSTED_ORIGINS` | further origins from which a browser may sign in, separated by commas. Without it only the origin of `OKF_URL` is trusted. Without `OKF_URL` that is `http://localhost:3382`, and every port of `localhost`, `127.0.0.1` and `[::1]` is trusted then, so a local clone needs no setting |
 | `OKF_SIGN_IN_LIMIT` | sign-in attempts per minute and address; 30 by default |
+| `OKF_SIGN_UP`, `OKF_SMTP_HOST`, `OKF_SMTP_PORT`, `OKF_SMTP_USER`, `OKF_SMTP_PASSWORD`, `OKF_MAIL_FROM`, `OKF_MAIL_NOTIFY`, `OKF_CAPTCHA`, `OKF_CAPTCHA_SITE_KEY`, `OKF_CAPTCHA_SECRET` | signing up, the mail server and the captcha of [@okfmono/okf-next](../packages/okf-next.md). Without a mail server nobody signs up and there is no forgotten password. The e-mails take the language of the cookie of the viewer, else of the browser |
 | `OKF_ACCOUNT_SIGN_IN_LIMIT`, `OKF_MCP_LIMIT`, `OKF_COMMENT_LIMIT`, `OKF_SYNC_LIMIT`, `OKF_UPLOAD_LIMIT` | the request limits per minute, 5 per user name, 120 per agent account, 20 per account, 5 per instance and 10 per account by default. The cover image of a folder counts as an upload |
 | `OKF_SYNC_TOKEN` | the instance token with which a script reads the sources anew at `POST /sync`, as bearer token; without it only a signed-in admin can |
 | `OKF_COMMIT`, `OKF_BUILT_AT` | the commit and the time of the build, shown on `/status`; set by whoever builds the application |
@@ -423,7 +424,10 @@ failed and its last state was read, or `failed` when there is none.
 | `/api/search?q=…&folder=…&bundle=…` | the search over every bundle as JSON, or over the folders and bundles named, any number of each, with the facets; with `suggest=1` at most eight titles of the same bundles, for the search of the header, the title of the bundle as context; 400 for a query over 200 characters, 404 for an unknown folder, 503 without an index |
 | `/api/graph?bundle=<slug>&page=<pageId>&depth=1\|2` | the local graph of a page as JSON; 400 for a malformed request, 404 for an unknown bundle |
 | `/sign-in?next=…` | signing in with username and password or a passkey; `next` is a path of the application to return to. While there is no account, the form for the first admin with the setup token |
-| `/account` | the own account: password, passkeys, signing out; for every signed-in role |
+| `/sign-up` | signing up while `OKF_SIGN_UP` and a mail server allow it, else a sentence that the admin creates the accounts |
+| `/forgot-password` | the e-mail address of an account, for a link to a new password; only with a mail server |
+| `/reset-password?token=…` | the new password, twice; the link of the message leads here through the library |
+| `/account` | the own account: password, e-mail address (with a mail server), passkeys, signing out; for every signed-in role |
 | `/users` | the user management: create accounts, set role and password, ban, delete, and the API keys of agents (shown once); for an admin, the start page for others |
 | `/comments?state=open\|archived\|all&bundle=<slug>&author=<id>&page=<n>` | every comment an account may see, the latest change first: a user his own, the admin every one, who archives and reopens here; open ones by default; filtered by bundle and, for the admin, by author, chosen among the bundles and authors of the comments the account sees; 20 to a page, with "Previous" and "Next" that keep the filters; each with its page, bundle and place, and "Open at its place", which opens the page in the comment mode with the dialog of the place; a guest is sent to sign in |
 | `/favorites` | the own favorites across the bundles, each with its bundle: the pages a user or the admin rated, from the stars of a slider on (four by default, `min` in the address); a page no longer there is named without a link; a guest is sent to sign in |

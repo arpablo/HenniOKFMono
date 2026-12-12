@@ -4,12 +4,16 @@ import { useActionState, useCallback, useEffect, useState, useSyncExternalStore 
 import type { Account } from "@okfmono/okf-accounts/users";
 import {
   API_KEY_ROLE,
+  CAPTCHA_HEADER,
+  type CaptchaWidget,
   DEFAULT_ROLE,
   LIMITS,
+  PENDING_MESSAGE,
   ROLES,
   type SignedIn,
 } from "@okfmono/okf-accounts/roles";
 import { authClient } from "./auth-client";
+import { CaptchaField } from "./captcha";
 import { INTL_LOCALE, type Locale, format } from "./i18n";
 import type { OkfLabels } from "./labels-en";
 
@@ -83,11 +87,61 @@ function Done({ text }: { text: string | null | undefined }) {
   );
 }
 
+/** The header of the captcha's answer for a request of the library, or nothing. */
+const captchaHeaders = (token: string | null) =>
+  token ? { headers: { [CAPTCHA_HEADER]: token } } : undefined;
+
+/** The codes of the library and of the captcha that a form turns into a text. */
+function errorText(
+  error: { status?: number; code?: string; message?: string },
+  t: Pick<OkfLabels, "accounts">,
+): string {
+  const E = t.accounts.errors;
+  if (error.status === 429) return t.accounts.signIn.tooMany;
+  switch (error.code) {
+    case "USERNAME_IS_ALREADY_TAKEN":
+      return E.usernameTaken;
+    case "USERNAME_INVALID":
+    case "USERNAME_TOO_SHORT":
+    case "USERNAME_TOO_LONG":
+    case "INVALID_USERNAME":
+      return E.usernameInvalid;
+    case "NAME_INVALID":
+      return E.nameMissing;
+    case "EMAIL_INVALID":
+    case "INVALID_EMAIL":
+      return E.emailInvalid;
+    case "PASSWORD_TOO_SHORT":
+      return format(E.passwordTooShort, { n: LIMITS.password });
+    case "MISSING_RESPONSE":
+    case "VERIFICATION_FAILED":
+      return E.captcha;
+    default:
+      return E.failed;
+  }
+}
+
+/** Links under a form, such as to sign up or to a forgotten password. */
+function FormLinks({ links }: { links: ReadonlyArray<{ href: string; label: string }> }) {
+  if (links.length === 0) return null;
+  return (
+    <p className="okf-form-links">
+      {links.map((l) => (
+        <a key={l.href} href={l.href} className="okf-link">
+          {l.label}
+        </a>
+      ))}
+    </p>
+  );
+}
+
 /** Signing in with username and password, or with a passkey at the main address. */
 export function SignInForm({
   next,
   origin,
   secure,
+  signUpHref,
+  forgotHref,
   t,
 }: {
   /** Where to go after signing in: an address of this application. */
@@ -95,6 +149,10 @@ export function SignInForm({
   /** The main origin of the application; only there do passkeys work. */
   origin: string;
   secure: boolean;
+  /** The page to sign up; omitted while nobody may. */
+  signUpHref?: string;
+  /** The page for a forgotten password; omitted without e-mail delivery. */
+  forgotHref?: string;
 } & T) {
   const S = t.accounts.signIn;
   const [username, setUsername] = useState("");
@@ -118,7 +176,15 @@ export function SignInForm({
     setBusy(false);
     if (error) {
       setError(
-        error.status === 429 ? S.tooMany : error.code === "BANNED_USER" ? S.banned : S.wrong,
+        error.status === 429
+          ? S.tooMany
+          : error.code === "BANNED_USER"
+            ? error.message === PENDING_MESSAGE
+              ? S.pending
+              : S.banned
+            : error.code === "EMAIL_NOT_VERIFIED"
+              ? S.unverified
+              : S.wrong,
       );
     } else done();
   }
@@ -179,6 +245,298 @@ export function SignInForm({
       {!passkey && (
         <p className="okf-field__hint">{format(S.passkeyOnly, { address: origin })}</p>
       )}
+      <FormLinks
+        links={[
+          ...(forgotHref ? [{ href: forgotHref, label: S.forgot }] : []),
+          ...(signUpHref ? [{ href: signUpHref, label: `${S.noAccount} ${S.signUp}` }] : []),
+        ]}
+      />
+    </form>
+  );
+}
+
+/** A password and its repetition; the form compares them before it sends. */
+function NewPasswordFields({
+  label,
+  repeatLabel,
+  password,
+  repeat,
+  onPassword,
+  onRepeat,
+  t,
+}: {
+  label: string;
+  repeatLabel: string;
+  password: string;
+  repeat: string;
+  onPassword: (v: string) => void;
+  onRepeat: (v: string) => void;
+} & T) {
+  return (
+    <>
+      <label className="okf-field">
+        <span className="okf-field__label">{label}</span>
+        <input
+          type="password"
+          name="password"
+          autoComplete="new-password"
+          required
+          minLength={LIMITS.password}
+          value={password}
+          onChange={(e) => onPassword(e.target.value)}
+          className="okf-input"
+        />
+        <span className="okf-field__hint">
+          {format(t.accounts.account.passwordHint, { n: LIMITS.password })}
+        </span>
+      </label>
+      <label className="okf-field">
+        <span className="okf-field__label">{repeatLabel}</span>
+        <input
+          type="password"
+          name="repeat"
+          autoComplete="new-password"
+          required
+          minLength={LIMITS.password}
+          value={repeat}
+          onChange={(e) => onRepeat(e.target.value)}
+          className="okf-input"
+        />
+      </label>
+    </>
+  );
+}
+
+/**
+ * Signing up: name, username, e-mail address and password. The library
+ * sends a link to confirm the address; with approval the account then waits
+ * for an admin. The answer does not tell whether the address is known.
+ */
+export function SignUpForm({
+  captcha,
+  signInHref,
+  t,
+}: {
+  /** The captcha in front of the form; null for none. */
+  captcha: CaptchaWidget | null;
+  signInHref: string;
+} & T) {
+  const S = t.accounts.signUp;
+  const [name, setName] = useState("");
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [repeat, setRepeat] = useState("");
+  const [token, setToken] = useState<string | null>(null);
+  const [round, setRound] = useState(0);
+  const [error, setError] = useState<string | null>(null);
+  const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    if (password !== repeat) return setError(t.accounts.errors.passwordMismatch);
+    if (captcha && !token) return setError(t.accounts.errors.captcha);
+    setBusy(true);
+    const { error } = await authClient.signUp.email(
+      {
+        name: name.trim(),
+        username: username.trim().toLowerCase(),
+        email: email.trim(),
+        password,
+        callbackURL: `${signInHref}?notice=verified`,
+      },
+      captchaHeaders(token),
+    );
+    setBusy(false);
+    if (error) {
+      setError(errorText(error, t));
+      // A captcha answer counts once; a new attempt needs a new one.
+      setRound((n) => n + 1);
+      return;
+    }
+    setSent(true);
+  }
+
+  if (sent) return <Done text={S.done} />;
+  return (
+    <form onSubmit={submit} className="okf-form" aria-label={S.title}>
+      <label className="okf-field">
+        <span className="okf-field__label">{S.name}</span>
+        <input
+          type="text"
+          name="name"
+          autoComplete="name"
+          required
+          maxLength={LIMITS.name}
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          className="okf-input"
+        />
+      </label>
+      <label className="okf-field">
+        <span className="okf-field__label">{t.accounts.signIn.username}</span>
+        <input
+          type="text"
+          name="username"
+          autoComplete="username"
+          autoCapitalize="none"
+          required
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          className="okf-input"
+        />
+        <span className="okf-field__hint">{t.accounts.errors.usernameInvalid}</span>
+      </label>
+      <label className="okf-field">
+        <span className="okf-field__label">{S.email}</span>
+        <input
+          type="email"
+          name="email"
+          autoComplete="email"
+          required
+          maxLength={LIMITS.email}
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="okf-input"
+        />
+      </label>
+      <NewPasswordFields
+        label={t.accounts.signIn.password}
+        repeatLabel={S.repeatPassword}
+        password={password}
+        repeat={repeat}
+        onPassword={setPassword}
+        onRepeat={setRepeat}
+        t={t}
+      />
+      {captcha && <CaptchaField widget={captcha} onToken={setToken} resetKey={round} />}
+      <Alert text={error} />
+      <div>
+        <button type="submit" disabled={busy} className="okf-button okf-button--primary">
+          {S.submit}
+        </button>
+      </div>
+      <FormLinks
+        links={[{ href: signInHref, label: `${S.haveAccount} ${t.accounts.signIn.submit}` }]}
+      />
+    </form>
+  );
+}
+
+/**
+ * A forgotten password: the e-mail address of the account. The answer is
+ * the same whether an account has the address or not.
+ */
+export function ForgotPasswordForm({
+  captcha,
+  resetPath,
+  signInHref,
+  t,
+}: {
+  captcha: CaptchaWidget | null;
+  /** The page that sets the new password; the link in the message leads there. */
+  resetPath: string;
+  signInHref: string;
+} & T) {
+  const R = t.accounts.reset;
+  const [email, setEmail] = useState("");
+  const [token, setToken] = useState<string | null>(null);
+  const [round, setRound] = useState(0);
+  const [error, setError] = useState<string | null>(null);
+  const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    if (captcha && !token) return setError(t.accounts.errors.captcha);
+    setBusy(true);
+    const { error } = await authClient.requestPasswordReset(
+      { email: email.trim(), redirectTo: resetPath },
+      captchaHeaders(token),
+    );
+    setBusy(false);
+    if (error) {
+      setError(errorText(error, t));
+      setRound((n) => n + 1);
+      return;
+    }
+    setSent(true);
+  }
+
+  if (sent) return <Done text={R.sent} />;
+  return (
+    <form onSubmit={submit} className="okf-form" aria-label={R.title}>
+      <label className="okf-field">
+        <span className="okf-field__label">{R.email}</span>
+        <input
+          type="email"
+          name="email"
+          autoComplete="email"
+          required
+          maxLength={LIMITS.email}
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="okf-input"
+        />
+      </label>
+      {captcha && <CaptchaField widget={captcha} onToken={setToken} resetKey={round} />}
+      <Alert text={error} />
+      <div>
+        <button type="submit" disabled={busy} className="okf-button okf-button--primary">
+          {R.submit}
+        </button>
+      </div>
+      <FormLinks links={[{ href: signInHref, label: t.accounts.signIn.submit }]} />
+    </form>
+  );
+}
+
+/** The new password from the link of the message; afterwards to signing in. */
+export function ResetPasswordForm({
+  token,
+  signInHref,
+  t,
+}: { token: string; signInHref: string } & T) {
+  const R = t.accounts.reset;
+  const [password, setPassword] = useState("");
+  const [repeat, setRepeat] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    if (password !== repeat) return setError(t.accounts.errors.passwordMismatch);
+    setBusy(true);
+    const { error } = await authClient.resetPassword({ newPassword: password, token });
+    setBusy(false);
+    if (error) {
+      setError(error.code === "INVALID_TOKEN" ? R.invalid : errorText(error, t));
+      return;
+    }
+    window.location.assign(`${signInHref}?notice=reset`);
+  }
+
+  return (
+    <form onSubmit={submit} className="okf-form" aria-label={R.newTitle}>
+      <NewPasswordFields
+        label={R.newPassword}
+        repeatLabel={R.repeatPassword}
+        password={password}
+        repeat={repeat}
+        onPassword={setPassword}
+        onRepeat={setRepeat}
+        t={t}
+      />
+      <Alert text={error} />
+      <div>
+        <button type="submit" disabled={busy} className="okf-button okf-button--primary">
+          {R.save}
+        </button>
+      </div>
     </form>
   );
 }
@@ -529,13 +887,75 @@ function Passkeys({ origin, locale, t }: { origin: string; locale: Locale } & T)
   );
 }
 
-/** The own account: change the password, manage passkeys, sign out. */
+/** The own e-mail address: a new one applies once its link is opened. */
+function EmailAddress({
+  current,
+  callbackPath,
+  t,
+}: { current: string | null; callbackPath: string } & T) {
+  const A = t.accounts.account;
+  const [fresh, setFresh] = useState("");
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function change(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setMessage(null);
+    const newEmail = fresh.trim();
+    const { error } = await authClient.changeEmail({ newEmail, callbackURL: callbackPath });
+    setBusy(false);
+    if (error) {
+      setMessage({ ok: false, text: errorText(error, t) });
+      return;
+    }
+    setFresh("");
+    setMessage({ ok: true, text: format(A.emailSent, { email: newEmail }) });
+  }
+
+  return (
+    <form onSubmit={change} className="okf-form" aria-label={A.email}>
+      <p className="okf-muted">{A.emailText}</p>
+      <p>{current ? <strong>{current}</strong> : A.emailNone}</p>
+      <label className="okf-field">
+        <span className="okf-field__label">{A.emailNew}</span>
+        <input
+          type="email"
+          autoComplete="email"
+          required
+          maxLength={LIMITS.email}
+          value={fresh}
+          onChange={(e) => setFresh(e.target.value)}
+          className="okf-input"
+        />
+      </label>
+      {message && (message.ok ? <Done text={message.text} /> : <Alert text={message.text} />)}
+      <div>
+        <button type="submit" disabled={busy} className="okf-button">
+          {A.emailSave}
+        </button>
+      </div>
+    </form>
+  );
+}
+
+/** The own account: change the password and the e-mail address, manage passkeys, sign out. */
 export function AccountManager({
   origin,
   signOutTo = "/",
+  email,
   locale,
   t,
-}: { origin: string; signOutTo?: string; locale: Locale } & T) {
+}: {
+  origin: string;
+  signOutTo?: string;
+  /**
+   * The own e-mail address and the page its link returns to; omitted
+   * without e-mail delivery, and the section is missing.
+   */
+  email?: { current: string | null; callbackPath: string };
+  locale: Locale;
+} & T) {
   const A = t.accounts.account;
   return (
     <div className="okf-stack">
@@ -545,6 +965,14 @@ export function AccountManager({
         </h2>
         <Password t={t} />
       </section>
+      {email && (
+        <section aria-labelledby="okf-account-email">
+          <h2 id="okf-account-email" className="okf-subtitle">
+            {A.email}
+          </h2>
+          <EmailAddress current={email.current} callbackPath={email.callbackPath} t={t} />
+        </section>
+      )}
       <section aria-labelledby="okf-account-passkeys">
         <h2 id="okf-account-passkeys" className="okf-subtitle">
           {A.passkeys}
@@ -567,6 +995,8 @@ export type UserActions = {
   remove: AccountAction;
   createApiKey: AccountAction;
   revokeApiKey: AccountAction;
+  /** Approves an account that signed itself up and waits. */
+  approve: AccountAction;
 };
 
 function Message({ state }: { state: AccountState }) {
@@ -596,6 +1026,16 @@ function NewAccount({ action, t }: { action: AccountAction } & T) {
           name="username"
           required
           autoCapitalize="none"
+          autoComplete="off"
+          className="okf-input"
+        />
+      </label>
+      <label className="okf-field">
+        <span className="okf-field__label">{U.email}</span>
+        <input
+          type="email"
+          name="email"
+          maxLength={LIMITS.email}
           autoComplete="off"
           className="okf-input"
         />
@@ -657,6 +1097,10 @@ function AccountCard({
     null,
   );
   const [ban, submitBan] = useActionState<AccountState, FormData>(actions.ban, null);
+  const [approval, submitApproval] = useActionState<AccountState, FormData>(
+    actions.approve,
+    null,
+  );
   const [removal, submitRemoval] = useActionState<AccountState, FormData>(actions.remove, null);
   const [key, submitKey] = useActionState<AccountState, FormData>(actions.createApiKey, null);
   const [revocation, submitRevocation] = useActionState<AccountState, FormData>(
@@ -670,7 +1114,17 @@ function AccountCard({
         <span className="okf-account-card__name">{account.name}</span>
         <span className="okf-muted">{account.username}</span>
         <strong>{account.role ? t.accounts.roles[account.role].name : "–"}</strong>
-        {account.banned && <strong className="okf-state">{U.isBanned}</strong>}
+        {account.email && (
+          <span className="okf-muted">
+            {account.email}
+            {!account.emailVerified && ` (${U.emailUnverified})`}
+          </span>
+        )}
+        {account.pending ? (
+          <strong className="okf-state">{U.isPending}</strong>
+        ) : (
+          account.banned && <strong className="okf-state">{U.isBanned}</strong>
+        )}
         {self && <span className="okf-muted">({U.you})</span>}
       </p>
       <div className="okf-row-actions">
@@ -726,19 +1180,33 @@ function AccountCard({
             {U.setPassword}
           </button>
         </form>
+        {account.pending && (
+          <form action={submitApproval}>
+            {id}
+            <button
+              type="submit"
+              aria-label={`${U.approve}: ${account.name}`}
+              className="okf-button okf-button--primary"
+            >
+              {U.approve}
+            </button>
+          </form>
+        )}
         {!self && (
           <>
-            <form action={submitBan}>
-              {id}
-              <input type="hidden" name="banned" value={account.banned ? "1" : "0"} />
-              <button
-                type="submit"
-                aria-label={`${account.banned ? U.unban : U.ban}: ${account.name}`}
-                className="okf-button"
-              >
-                {account.banned ? U.unban : U.ban}
-              </button>
-            </form>
+            {!account.pending && (
+              <form action={submitBan}>
+                {id}
+                <input type="hidden" name="banned" value={account.banned ? "1" : "0"} />
+                <button
+                  type="submit"
+                  aria-label={`${account.banned ? U.unban : U.ban}: ${account.name}`}
+                  className="okf-button"
+                >
+                  {account.banned ? U.unban : U.ban}
+                </button>
+              </form>
+            )}
             <form action={submitRemoval}>
               {id}
               <button
@@ -755,6 +1223,7 @@ function AccountCard({
       <Message state={role} />
       <Message state={password} />
       <Message state={ban} />
+      <Message state={approval} />
       <Message state={removal} />
 
       {account.role === API_KEY_ROLE && (

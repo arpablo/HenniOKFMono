@@ -72,10 +72,10 @@ State: 2026-12-06.
 
 | Module | What | Exports |
 | --- | --- | --- |
-| `roles.ts` | roles, permissions, who is signed in, limits; pure | `ROLES`, `Role`, `DEFAULT_ROLE`, `isRole`, `Permission`, `can`, `SignedIn`, `API_KEY_PREFIX`, `API_KEY_ROLE`, `emailFor`, `USERNAME`, `LIMITS` |
+| `roles.ts` | roles, permissions, who is signed in, limits; pure | `ROLES`, `Role`, `DEFAULT_ROLE`, `isRole`, `Permission`, `can`, `SignedIn`, `API_KEY_PREFIX`, `API_KEY_ROLE`, `emailFor`, `USERNAME`, `LIMITS`, `isPlaceholderEmail`, `SIGN_UP_MODES`, `SignUpMode`, `isSignUpMode`, `PENDING_REASON`, `PENDING_MESSAGE`, `CAPTCHA_PROVIDERS`, `CaptchaProvider`, `CaptchaWidget`, `CAPTCHA_HEADER`, `EMAIL` |
 | `http.ts` | constant-time compare, the bearer token | `secretEquals`, `bearerToken` |
 | `limits.ts` | request limits per minute, running MCP requests, the answer 429 | `LIMIT_WINDOW_MS`, `LimitName`, `LIMIT_DEFAULTS`, `MCP_CONCURRENT_DEFAULT`, `LimitsConfig`, `configureLimits`, `limitOf`, `clearLimits`, `LimitResult`, `hit`, `enterMcp`, `tooManyRequests` |
-| `users.ts` | Better Auth and the rules of accounts | `SECRET_MIN_LENGTH`, `SIGN_IN_LIMIT_DEFAULT`, `SECRET_FILE`, `USERS_FILE`, `AccountsConfig`, `AccountsNotConfigured`, `configureAccounts`, `clearAccountsConfig`, `trustedOrigins`, `isTrustedOrigin`, `passkeyHost`, `mainOrigin`, `auth`, `accountsDb`, `setUpUsers`, `closeUsers`, `identify`, `countAccounts`, `REJECTION_CODES`, `RejectionCode`, `AccountRejected`, `createAccount`, `createFirstAdmin`, `Account`, `listAccounts`, `countAdmins`, `AccountChange`, `protectLastAdmin`, `createApiKey`, `deleteApiKey` |
+| `users.ts` | Better Auth and the rules of accounts, signing up, e-mail | `SECRET_MIN_LENGTH`, `SIGN_IN_LIMIT_DEFAULT`, `SECRET_FILE`, `USERS_FILE`, `AccountsConfig`, `MailKind`, `MailMessage`, `MailValues`, `AccountMail`, `CaptchaConfig`, `signUpMode`, `selfService`, `accountEmail`, `approveAccount`, `AccountsNotConfigured`, `configureAccounts`, `clearAccountsConfig`, `trustedOrigins`, `isTrustedOrigin`, `passkeyHost`, `mainOrigin`, `auth`, `accountsDb`, `setUpUsers`, `closeUsers`, `identify`, `countAccounts`, `REJECTION_CODES`, `RejectionCode`, `AccountRejected`, `createAccount`, `createFirstAdmin`, `Account`, `listAccounts`, `countAdmins`, `AccountChange`, `protectLastAdmin`, `createApiKey`, `deleteApiKey` |
 
 ## `@okfmono/okf-comments`
 
@@ -120,9 +120,10 @@ State: 2026-12-06.
 | Module | What | Exports |
 | --- | --- | --- |
 | `paths.ts` | addresses of accounts, of the style variants, of the status, of the favorites and of the comments | `ACCOUNT_PATHS`, `STYLE_PATHS`, `STATUS_PATH`, `FAVORITES_PATH`, `COMMENTS_PATH`, `signInPath`, `safeReturn`, `withNotice`, `PLUGINS_PATH`, `PLUGIN_FILES`, `pluginArchivePath` |
-| `instance.ts` | setup from the environment, once per process, with the places of comments and ratings | `identityPlaces`, `ENV`, `USERS_DIRECTORY`, `STYLES_DIRECTORY`, `InstanceOptions`, `InstanceSetup`, `mainUrl`, `extraOrigins`, `limitsFromEnv`, `setupToken`, `syncToken`, `configureInstance`, `setUpInstance`, `resetInstanceSetup` |
+| `instance.ts` | setup from the environment, once per process, with the places of comments and ratings | `identityPlaces`, `ENV`, `USERS_DIRECTORY`, `STYLES_DIRECTORY`, `InstanceOptions`, `InstanceSetup`, `mainUrl`, `extraOrigins`, `limitsFromEnv`, `setupToken`, `syncToken`, `signUpFromEnv`, `captchaFromEnv`, `configureInstance`, `setUpInstance`, `resetInstanceSetup` |
+| `mail.ts` | e-mail over SMTP from the environment, the texts from the labels | `MAIL_ENV`, `SMTP_PORT_DEFAULT`, `SmtpSettings`, `smtpFromEnv`, `MailLabels`, `composeMail`, `smtpMail` |
 | `session.ts` | who calls, and the gate of a page | `currentVisitor`, `pageRequires` |
-| `actions.ts` | the work of the forms | `firstAdminAction`, `createAccountAction`, `setRoleAction`, `setPasswordAction`, `banAction`, `removeAccountAction`, `createApiKeyAction`, `revokeApiKeyAction`, `readNowAction`, `rateAction` |
+| `actions.ts` | the work of the forms | `firstAdminAction`, `createAccountAction`, `setRoleAction`, `setPasswordAction`, `banAction`, `approveAction`, `removeAccountAction`, `createApiKeyAction`, `revokeApiKeyAction`, `readNowAction`, `rateAction` |
 | `auth-route.ts` | the routes of Better Auth | `authRoute` |
 | `mcp-route.ts` | the route of MCP, and the comments for its tools | `McpRouteOptions`, `mcpComments`, `mcpRoute` |
 | `contract.ts` | descriptions for agents, pure | `baseAddress`, `LlmsTxtLink`, `LlmsTxtSection`, `renderLlmsTxt`, `RouteParameter`, `RouteResponse`, `RouteDefinition`, `toOpenApi`, `SECURITY_DESCRIPTION`, `pathParameter`, `ANSWERS`, `searchParameters`, `graphParameters`, `sharedRoutes` |
@@ -133,13 +134,14 @@ State: 2026-12-06.
 | `plugins-route.ts` | `GET /plugins/<file>`: marketplace, archives and instructions | `PluginsRouteOptions`, `pluginAddresses`, `pluginsRoute` |
 | `version.ts` | the commit and the time of the build | `BUILD_ENV`, `DIRTY`, `BuildInfo`, `buildInfo` |
 | `status.tsx` | the rows of `/status` (server) | `instanceRows`, `buildRows` |
-| `pages.tsx` | pages as server components | `param`, `accountsMetadata`, `SignInPage`, `AccountPage`, `UsersPage`, `StylesPage`, `CustomizeStylePage`, `HeaderAccountMenu`, `PageRating`, `PageCommentMode`, `FavoritesPage`, `COMMENTS_PER_PAGE`, `CommentsPage` |
+| `pages.tsx` | pages as server components | `param`, `accountsMetadata`, `SignInPage`, `SignUpPage`, `ForgotPasswordPage`, `ResetPasswordPage`, `AccountPage`, `UsersPage`, `StylesPage`, `CustomizeStylePage`, `HeaderAccountMenu`, `PageRating`, `PageCommentMode`, `FavoritesPage`, `COMMENTS_PER_PAGE`, `CommentsPage` |
 
 ## `@okfmono/okf-react`
 
 | Module | What | Exports |
 | --- | --- | --- |
-| `accounts.tsx` | signing in, first admin, menu, own account, user management (client) | `AccountState`, `AccountAction`, `FirstAdminState`, `FirstAdminAction`, `SignInForm`, `FirstAdminForm`, `SignOutButton`, `AccountMenu`, `AccountManager`, `UserActions`, `UserManager` |
+| `accounts.tsx` | signing in, signing up, a new password, first admin, menu, own account with its address, user management with the approval (client) | `AccountState`, `AccountAction`, `FirstAdminState`, `FirstAdminAction`, `SignInForm`, `SignUpForm`, `ForgotPasswordForm`, `ResetPasswordForm`, `FirstAdminForm`, `SignOutButton`, `AccountMenu`, `AccountManager`, `UserActions`, `UserManager` |
+| `captcha.tsx` | the widget of Turnstile or hCaptcha (client) | `CaptchaField` |
 | `auth-client.ts` | the client of Better Auth (client) | `authClient` |
 | `comment-place.ts` | finding the place of a comment again by its excerpt | `PlaceCandidate`, `PLACE_LIKENESS`, `PLACE_MARGIN`, `likeness`, `relocate` |
 | `comment-mode.tsx` | the comments of a reading page: speech bubbles, the thread in the panel, and the comment mode with places, bar and dialog (client) | `COMMENTS_API`, `COMMENT_PARAM`, `CommentMode` |
@@ -272,6 +274,7 @@ State: 2026-12-06.
 | `packages/okf-accounts/test/accounts.test.ts` | roles, the first admin, accounts, the last admin, API keys, who sends a request, trusted origins, the sign-in limit per user name |
 | `packages/okf-accounts/test/limits.test.ts` | the request limits and running MCP requests |
 | `packages/okf-accounts/test/origins.test.ts` | the check of the origin outside the test mode of Better Auth |
+| `packages/okf-accounts/test/self-service.test.ts` | signing up, the approval, a forgotten password, a new address, the captcha |
 | `packages/okf-comments/test/comments.test.ts` | the checks, the roles, replies, states and the earlier table of the comments |
 | `packages/okf-mcp/test/mcp.test.ts` | the MCP server with modern and older clients, and its comment tools |
 | `packages/okf-plugins/test/plugins.test.ts` | the zip file, the links of a body, the plugins, their files, the marketplaces, the instructions |
@@ -282,7 +285,7 @@ State: 2026-12-06.
 | `packages/okf-next/test/version.test.ts` | the commit and the time of the build |
 | `packages/okf-next/test/sync-route.test.ts` | `POST /sync`, its trusted origins and its limit |
 | `packages/okf-next/test/mcp-route.test.ts` | the limit of MCP per agent account |
-| `packages/okf-next/test/instance-env.test.ts` | trusted origins and limits from the environment |
+| `packages/okf-next/test/instance-env.test.ts` | trusted origins, limits, signing up, the mail server and the captcha from the environment, the texts of a message |
 | `packages/okf-react/test/comment-list.test.tsx` | the address of the place of a comment |
 | `packages/okf-react/test/comment-place.test.ts` | finding a place again by its excerpt |
 | `packages/okf-next/test/comments-route.test.ts` | the routes of the comments, their limit |

@@ -6,7 +6,7 @@ import { passkey } from "@better-auth/passkey";
 import { betterAuth } from "better-auth";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { getMigrations } from "better-auth/db/migration";
-import { admin, username } from "better-auth/plugins";
+import { admin, captcha, username } from "better-auth/plugins";
 import { createAccessControl } from "better-auth/plugins/access";
 import { adminAc, defaultStatements, userAc } from "better-auth/plugins/admin/access";
 import Database from "better-sqlite3";
@@ -15,12 +15,18 @@ import { hit } from "./limits";
 import {
   API_KEY_PREFIX,
   API_KEY_ROLE,
+  type CaptchaWidget,
   DEFAULT_ROLE,
+  EMAIL,
   LIMITS,
+  PENDING_MESSAGE,
+  PENDING_REASON,
   type Role,
+  type SignUpMode,
   type SignedIn,
   USERNAME,
   emailFor,
+  isPlaceholderEmail,
   isRole,
 } from "./roles";
 
@@ -32,7 +38,8 @@ import {
  * The application configures the accounts once with `configureAccounts()`:
  * the directory of the database `users.sqlite` (it is not derived and
  * belongs in the backup), the main address, further trusted origins, the
- * secret and the limit of sign-ins. The configuration and the open database live on `globalThis`,
+ * secret, the limit of sign-ins and, for signing up and for a forgotten
+ * password, the delivery of e-mail, the mode of signing up and a captcha. The configuration and the open database live on `globalThis`,
  * so that every bundle of a framework such as Next.js sees the same.
  */
 
@@ -65,7 +72,53 @@ export type AccountsConfig = {
   signInLimit?: () => number;
   /** The name of the application; it names the passkeys. */
   appName: string;
+  /**
+   * Who may create an account (`SignUpMode`); without it, or without
+   * `mail`, only the admin does.
+   */
+  signUp?: () => SignUpMode;
+  /**
+   * The delivery of e-mail: confirming an address, a forgotten password, an
+   * approved account. Without it no message is sent, nobody signs up and
+   * nobody resets a password.
+   */
+  mail?: () => AccountMail | null;
+  /** A captcha in front of signing up and of a forgotten password; null for none. */
+  captcha?: () => CaptchaConfig | null;
 };
+
+/** The messages the accounts send. */
+export type MailKind =
+  /** Confirm the address after signing up or changing it. */
+  | "verify"
+  /** A link to set a new password. */
+  | "reset"
+  /** The admin approved the account. */
+  | "approved"
+  /** To the admin: an account with a confirmed address waits for approval. */
+  | "pending";
+
+/** A message as it goes out. */
+export type MailMessage = { to: string; subject: string; text: string };
+
+/** What the text of a message may name. */
+export type MailValues = { name: string; username: string; url: string };
+
+export type AccountMail = {
+  /** Sends one message. An error is logged, never shown to the visitor. */
+  send: (message: MailMessage) => Promise<void>;
+  /** Subject and text of a message, in the language of the request when there is one. */
+  compose: (
+    kind: MailKind,
+    values: MailValues,
+    headers: Headers | null,
+  ) => { subject: string; text: string };
+  /** The address that hears of an account waiting for approval; null for none. */
+  notify?: string | null;
+};
+
+/** A captcha: the service, its public site key and its secret key. */
+export type CaptchaConfig = CaptchaWidget & { secretKey: string };
 
 /** The accounts are not configured: nobody is signed in. */
 export class AccountsNotConfigured extends Error {
@@ -156,6 +209,77 @@ export function isTrustedOrigin(origin: string): boolean {
 /** The path of Better Auth for signing in with user name and password. */
 const SIGN_IN_USERNAME = "/sign-in/username";
 
+/** The path of Better Auth for signing up. */
+const SIGN_UP = "/sign-up/email";
+
+/** The path of Better Auth for asking for a link to a new password. */
+const RESET_REQUEST = "/request-password-reset";
+
+/** The page an approved account is pointed to in its message. */
+const SIGN_IN_PAGE = "/sign-in";
+
+/** The delivery of e-mail, or null. */
+function mail(): AccountMail | null {
+  return config().mail?.() ?? null;
+}
+
+/**
+ * Who may create an account now. Signing up needs the delivery of e-mail,
+ * since every account that signs itself up confirms its address.
+ */
+export function signUpMode(): SignUpMode {
+  const mode = config().signUp?.() ?? "off";
+  return mode !== "off" && mail() ? mode : "off";
+}
+
+/** What the pages need to know about signing up, a forgotten password and the captcha. */
+export function selfService(): {
+  signUp: SignUpMode;
+  /** Whether a forgotten password can be reset by e-mail, and an address be changed. */
+  mail: boolean;
+  /** The widget of the captcha, without its secret; null for none. */
+  captcha: CaptchaWidget | null;
+} {
+  const c = config().captcha?.() ?? null;
+  return {
+    signUp: signUpMode(),
+    mail: mail() !== null,
+    captcha: c ? { provider: c.provider, siteKey: c.siteKey } : null,
+  };
+}
+
+/**
+ * Sends a message in the background, so that the answer neither waits for
+ * the mail server nor tells by its time whether an address exists. A
+ * placeholder address is never written to.
+ */
+function deliver(
+  kind: MailKind,
+  to: string | null | undefined,
+  values: MailValues,
+  headers: Headers | null,
+): void {
+  const m = mail();
+  if (!m || !to || isPlaceholderEmail(to)) return;
+  const { subject, text } = m.compose(kind, values, headers);
+  void m.send({ to, subject, text }).catch((error: unknown) => {
+    console.error(`Mail (${kind}):`, error instanceof Error ? error.message : error);
+  });
+}
+
+type MailUser = { name: string; email: string; username?: string | null };
+
+const valuesOf = (user: MailUser, url: string): MailValues => ({
+  name: user.name,
+  username: user.username ?? "",
+  url,
+});
+
+/** The address for the URL of a link in a message: the main address of the instance. */
+function linkTo(pathname: string): string {
+  return new URL(pathname, config().url().origin).href;
+}
+
 /** The hostname passkeys are bound to. */
 export function passkeyHost(): string {
   return config().url().hostname;
@@ -200,6 +324,9 @@ const access = createAccessControl(defaultStatements);
 function create(db: Database.Database, dir: string) {
   const c = config();
   const url = c.url();
+  const signUp = signUpMode();
+  const delivery = mail() !== null;
+  const check = c.captcha?.() ?? null;
   return betterAuth({
     appName: c.appName,
     database: db,
@@ -210,11 +337,67 @@ function create(db: Database.Database, dir: string) {
     // A request with a cookie must come from the main origin or from one the
     // application names; never from an origin taken from the headers.
     trustedOrigins: trustedOrigins(),
-    // Only the admin creates accounts; there is no e-mail delivery.
+    // Without a mode of signing up and the delivery of e-mail only the admin
+    // creates accounts. An account that signs itself up confirms its address
+    // before it can sign in; the accounts of the admin count as confirmed.
     emailAndPassword: {
       enabled: true,
-      disableSignUp: true,
+      disableSignUp: signUp === "off",
+      requireEmailVerification: signUp !== "off",
       minPasswordLength: LIMITS.password,
+      revokeSessionsOnPasswordReset: true,
+      ...(delivery
+        ? {
+            sendResetPassword: async ({ user, url: link }, request) => {
+              deliver("reset", user.email, valuesOf(user, link), request?.headers ?? null);
+            },
+          }
+        : {}),
+    },
+    emailVerification: {
+      ...(delivery
+        ? {
+            sendVerificationEmail: async ({ user, url: link }, request) => {
+              deliver("verify", user.email, valuesOf(user, link), request?.headers ?? null);
+            },
+          }
+        : {}),
+      autoSignInAfterVerification: false,
+      // Once the address is confirmed, an account that waits hears nothing
+      // more; the admin may hear of it.
+      afterEmailVerification: async (user, request) => {
+        const u = user as typeof user & { banReason?: string | null; username?: string | null };
+        if (u.banReason !== PENDING_REASON) return;
+        const notify = mail()?.notify;
+        if (!notify) return;
+        deliver(
+          "pending",
+          notify,
+          valuesOf({ ...u, email: notify }, linkTo("/users")),
+          request?.headers ?? null,
+        );
+      },
+    },
+    // An address can be set or changed only by confirming the new one.
+    user: { changeEmail: { enabled: delivery } },
+    databaseHooks: {
+      user: {
+        create: {
+          // An account that signs itself up becomes a user; with approval it
+          // waits, banned with its own reason, until an admin approves it.
+          before: async (user, ctx) => {
+            if (ctx?.path !== SIGN_UP) return;
+            return {
+              data: {
+                ...user,
+                role: DEFAULT_ROLE,
+                banned: signUp === "approval",
+                banReason: signUp === "approval" ? PENDING_REASON : null,
+              },
+            };
+          },
+        },
+      },
     },
     // In production the library limits requests per address. Signing in has
     // its own, configurable limit: behind a proxy all readers share one
@@ -223,6 +406,11 @@ function create(db: Database.Database, dir: string) {
     rateLimit: {
       customRules: {
         "/sign-in/*": { window: 60, max: c.signInLimit?.() ?? SIGN_IN_LIMIT_DEFAULT },
+        // Everything that sends a message: few per address, against floods of mail.
+        [SIGN_UP]: { window: 60, max: 5 },
+        [RESET_REQUEST]: { window: 60, max: 5 },
+        "/send-verification-email": { window: 60, max: 5 },
+        "/change-email": { window: 60, max: 5 },
         // Every page asks for the session; that only reads and is not counted.
         "/get-session": false,
       },
@@ -231,6 +419,10 @@ function create(db: Database.Database, dir: string) {
     // addresses together cannot try many passwords for one account.
     hooks: {
       before: createAuthMiddleware(async (ctx) => {
+        if (ctx.path === SIGN_UP) {
+          checkSignUp(ctx.body);
+          return;
+        }
         if (ctx.path !== SIGN_IN_USERNAME) return;
         const name = (ctx.body as { username?: unknown } | undefined)?.username;
         if (typeof name !== "string" || !name) return;
@@ -246,7 +438,8 @@ function create(db: Database.Database, dir: string) {
     },
     logger: { level: "error" },
     plugins: [
-      username(),
+      // The library checks a user name before it lowers its case.
+      username({ usernameValidator: (name) => USERNAME.test(name.toLowerCase()) }),
       admin({
         ac: access,
         roles: {
@@ -256,12 +449,52 @@ function create(db: Database.Database, dir: string) {
         },
         defaultRole: DEFAULT_ROLE,
         adminRoles: ["admin"],
+        // The form recognizes an account that waits for approval by this text.
+        bannedUserMessage: (user) =>
+          user.banReason === PENDING_REASON ? PENDING_MESSAGE : "This account is banned.",
       }),
       passkey({ rpName: c.appName, rpID: url.hostname, origin: url.origin }),
       // Without rate limit: the library's default is ten requests a day.
       apiKey({ defaultPrefix: API_KEY_PREFIX, rateLimit: { enabled: false } }),
+      // The captcha covers signing up and asking for a new password only.
+      ...(check
+        ? [
+            captcha(
+              check.provider === "turnstile"
+                ? {
+                    provider: "cloudflare-turnstile",
+                    secretKey: check.secretKey,
+                    endpoints: [SIGN_UP, RESET_REQUEST],
+                  }
+                : {
+                    provider: "hcaptcha",
+                    secretKey: check.secretKey,
+                    siteKey: check.siteKey,
+                    endpoints: [SIGN_UP, RESET_REQUEST],
+                  },
+            ),
+          ]
+        : []),
     ],
   });
+}
+
+/**
+ * The rules of the application for signing up, beyond those of the library:
+ * a name, a user name by `USERNAME` and a plain e-mail address.
+ */
+function checkSignUp(body: unknown): void {
+  const b = (body ?? {}) as Record<string, unknown>;
+  const bad = (message: string) => new APIError("BAD_REQUEST", { message, code: message });
+  const name = typeof b.name === "string" ? b.name.trim() : "";
+  if (!name || name.length > LIMITS.name) throw bad("NAME_INVALID");
+  if (typeof b.username !== "string" || !USERNAME.test(b.username.trim().toLowerCase())) {
+    throw bad("USERNAME_INVALID");
+  }
+  const email = typeof b.email === "string" ? b.email.trim() : "";
+  if (email.length > LIMITS.email || !EMAIL.test(email) || isPlaceholderEmail(email)) {
+    throw bad("EMAIL_INVALID");
+  }
 }
 
 type Auth = ReturnType<typeof create>;
@@ -372,6 +605,8 @@ export const REJECTION_CODES = [
   "passwordTooShort",
   "passwordMismatch",
   "usernameTaken",
+  "emailInvalid",
+  "emailTaken",
   "alreadyAccount",
   "lastAdmin",
   "apiKeyOnlyAgent",
@@ -403,6 +638,8 @@ export async function createAccount(input: {
   username: string;
   password: string;
   role: Role;
+  /** A real address for a forgotten password; omitted or empty, a placeholder. */
+  email?: string;
 }): Promise<{ id: string }> {
   const a = await auth();
   const name = input.name.trim().slice(0, LIMITS.name);
@@ -414,10 +651,21 @@ export async function createAccount(input: {
   }
   const exists = instance().db.prepare("SELECT 1 FROM user WHERE username = ?").get(login);
   if (exists) throw new AccountRejected("usernameTaken");
+  const given = input.email?.trim().toLowerCase() ?? "";
+  if (
+    given &&
+    (given.length > LIMITS.email || !EMAIL.test(given) || isPlaceholderEmail(given))
+  ) {
+    throw new AccountRejected("emailInvalid");
+  }
+  if (given && instance().db.prepare("SELECT 1 FROM user WHERE email = ?").get(given)) {
+    throw new AccountRejected("emailTaken");
+  }
   const ctx = await a.$context;
   const user = await ctx.internalAdapter.createUser(
     {
-      email: emailFor(login),
+      // The admin vouches for an address given here.
+      email: given || emailFor(login),
       name,
       emailVerified: true,
       role: input.role,
@@ -452,6 +700,12 @@ export type Account = {
   username: string;
   role: Role | null;
   banned: boolean;
+  /** Signed up and waiting for an admin to approve it. */
+  pending: boolean;
+  /** The real e-mail address, or null for a placeholder. */
+  email: string | null;
+  /** Whether the address is confirmed. */
+  emailVerified: boolean;
   createdAt: string;
   apiKeys: { id: string; name: string; start: string; createdAt: string }[];
 };
@@ -461,8 +715,15 @@ export async function listAccounts(): Promise<Account[]> {
   await auth();
   const db = instance().db;
   const users = db
-    .prepare("SELECT id, name, username, role, banned, createdAt FROM user")
-    .all() as (Row & { createdAt: string })[];
+    .prepare(
+      "SELECT id, name, username, role, banned, banReason, email, emailVerified, createdAt FROM user",
+    )
+    .all() as (Row & {
+    banReason: string | null;
+    email: string;
+    emailVerified: number | boolean;
+    createdAt: string;
+  })[];
   const keys = db
     .prepare("SELECT id, name, start, referenceId, createdAt FROM apikey ORDER BY createdAt")
     .all() as {
@@ -479,6 +740,9 @@ export async function listAccounts(): Promise<Account[]> {
       username: u.username ?? "",
       role: isRole(u.role) ? u.role : null,
       banned: Boolean(u.banned),
+      pending: Boolean(u.banned) && u.banReason === PENDING_REASON,
+      email: isPlaceholderEmail(u.email) ? null : u.email,
+      emailVerified: Boolean(u.emailVerified),
       createdAt: String(u.createdAt),
       apiKeys: keys
         .filter((k) => k.referenceId === u.id)
@@ -489,7 +753,46 @@ export async function listAccounts(): Promise<Account[]> {
           createdAt: String(k.createdAt),
         })),
     }))
-    .sort((a, b) => a.name.localeCompare(b.name, "en"));
+    .sort(
+      (a, b) => Number(b.pending) - Number(a.pending) || a.name.localeCompare(b.name, "en"),
+    );
+}
+
+/** The real e-mail address of an account, or null for a placeholder or no account. */
+export async function accountEmail(id: string): Promise<string | null> {
+  await auth();
+  const row = instance().db.prepare("SELECT email FROM user WHERE id = ?").get(id) as
+    { email: string } | undefined;
+  return row && !isPlaceholderEmail(row.email) ? row.email : null;
+}
+
+/**
+ * Approves an account that signed itself up and waits: it may sign in from
+ * now on and hears of it by e-mail. Answers false if the account does not
+ * wait. The caller has checked the permission.
+ */
+export async function approveAccount(id: string, headers: Headers | null): Promise<boolean> {
+  const a = await auth();
+  const row = instance()
+    .db.prepare("SELECT name, username, email, banned, banReason FROM user WHERE id = ?")
+    .get(id) as
+    | {
+        name: string;
+        username: string | null;
+        email: string;
+        banned: number;
+        banReason: string;
+      }
+    | undefined;
+  if (!row?.banned || row.banReason !== PENDING_REASON) return false;
+  const ctx = await a.$context;
+  await ctx.internalAdapter.updateUser(id, {
+    banned: false,
+    banReason: null,
+    banExpires: null,
+  });
+  deliver("approved", row.email, valuesOf(row, linkTo(SIGN_IN_PAGE)), headers);
+  return true;
 }
 
 /** How many admins are not banned; the last one stays. */

@@ -743,6 +743,27 @@ bundles of an agent today, so this shows nowhere.
 - **`@okfmono/okf-next`:** the actions compare `passwordRepeat`.
 - **OKF Viewer:** browser tests for a differing repetition.
 
+## 2026-12-12: signing up, e-mail and a forgotten password
+
+- **Decision 80:** self-registration by configuration, off by default
+  (determination GH).
+- **`@okfmono/okf-accounts`:** signing up with a confirmed address, the
+  approval by an admin, a forgotten password, a new address, an address
+  given by the admin, an optional captcha, the delivery of e-mail as a
+  function of the application.
+- **`@okfmono/okf-next`:** `mail` with SMTP over Nodemailer, the
+  variables `OKF_SIGN_UP`, `OKF_SMTP_*`, `OKF_MAIL_*`, `OKF_CAPTCHA*`,
+  the pages to sign up, for a forgotten password and a new one,
+  `approveAction()`.
+- **`@okfmono/okf-react`:** the forms to sign up and for a new
+  password, the own address, the approval in the user management,
+  `captcha`.
+- **OKF Viewer:** the routes `/sign-up`, `/forgot-password`,
+  `/reset-password`; tried in Chromium against a local mail server.
+- Open: no browser test of these pages, no test against a real mail
+  provider or a captcha service, mails of an approval in the language of
+  the admin.
+
 ## Open
 
 - Embeds: no embed across bundles and none of an address in the web. A
@@ -787,7 +808,7 @@ bundles of an agent today, so this shows nowhere.
 - Publishing the packages to a registry.
 - Search: stemming.
 - Accounts: passkeys are built but not tested in a browser; no sign-in
-  through another provider, no reset of a forgotten password; the
+  through another provider; the
   transport HTTP+SSE of MCP is not served; MCP is tested with the clients of the SDK, not with Claude
   Code or another agent; agents see every bundle of the index.
 - A view of the ratings of all accounts;

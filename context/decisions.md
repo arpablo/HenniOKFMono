@@ -427,6 +427,15 @@ On 2026-12-06:
     `passwordRepeat`. The server actions compare it and reject with the
     code `passwordMismatch`. The own password goes to Better Auth from the
     browser, so that form compares before it sends.
+80. **Signing up with a confirmed address, e-mail and a forgotten
+    password** (2026-12-12): the user asked what self-registration would
+    need and then asked to build it. It is switched by configuration and
+    off by default, every account that signs itself up confirms a real
+    e-mail address, mail goes out over SMTP, and "forgot password" comes
+    with it. The sender on the VPS is a mailbox at the provider of the
+    domain over port 465, with a Gmail address and an app password as
+    the documented alternative. Sign-in through GitHub or Google is not
+    built. Determination GH.
 
 ## Determined by Claude, confirmed
 
@@ -1795,4 +1804,26 @@ On 2026-12-08, confirmed with decision 47:
   authentication, CSP, scopes of keys, a log of security events) is not
   built.
 
-The next determination gets the letters GH.
+- **GH. Signing up and e-mail** (decision 80): `OKF_SIGN_UP` has three
+  values, `off` (the default), `approval` and `open`, and stays `off`
+  without a mail server, with a warning at the start. An account waiting
+  for approval is banned with the reason `okf:awaiting-approval`, so the
+  session check of the admin plugin keeps it out without a new column,
+  and approving lifts that ban only. Signing in by user name stays the
+  only way, the address serves confirmation and a forgotten password.
+  The admin may give an address when creating an account, which counts
+  as confirmed. An account with a placeholder address sets one under
+  "Account" by confirming it. The mail server is configured by host,
+  port, user and password (`OKF_SMTP_*`), not by one URL, so that a
+  password needs no escaping. 465 is SSL, every other port must use
+  STARTTLS except on the own computer. Messages go out in the background
+  in the language of the request (the cookie of the viewer, then the
+  browser), with Nodemailer 10 in `@okfmono/okf-next`. The captcha is
+  optional, Cloudflare Turnstile or hCaptcha through the captcha plugin
+  of Better Auth, on signing up and asking for a new password only.
+  Signing up, asking for a new password, sending a confirmation and
+  changing the address are limited to 5 per minute and address.
+  `OKF_MAIL_NOTIFY` names one address for the admins, since the accounts
+  of admins usually have no address.
+
+The next determination gets the letters GI.

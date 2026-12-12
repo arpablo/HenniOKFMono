@@ -3,7 +3,7 @@ type: Concept
 title: Accounts, comments and MCP
 description: The three roles of an application - users comment, admins manage accounts, agents read over MCP with an API key and comment there - and how the packages okf-accounts, okf-comments, okf-mcp, okf-next and the components share the work.
 tags: [concept, accounts, roles, comments, mcp, agents, security]
-generated: { by: claude-code/2.1.345, at: "2026-12-12T08:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-12T09:00:00Z" }
 ---
 
 # The roles
@@ -79,8 +79,12 @@ and a copy of the concept in another bundle shows how many there are.
 
 - Passwords, sessions, passkeys and API keys are kept by Better Auth;
   keys only as a hash. No secret goes into a log or an address.
-- No self-registration; the first admin only with the setup token; the
-  last admin stays.
+- No self-registration unless `OKF_SIGN_UP` and a mail server allow it.
+  Then every account that signs itself up confirms its e-mail address
+  first, and with `approval` waits, banned, until an admin approves it.
+  The answer of signing up and of a forgotten password does not tell
+  whether an address is known, and both can sit behind a captcha. The
+  first admin only with the setup token; the last admin stays.
 - Signing in is limited per minute and address (`OKF_SIGN_IN_LIMIT`)
   and per minute and user name (`OKF_ACCOUNT_SIGN_IN_LIMIT`).
 - MCP, writing comments, `POST /sync` and uploads are limited per
@@ -102,8 +106,9 @@ and a copy of the concept in another bundle shows how many there are.
 
 # Open
 
-- Sign-in through another provider and the reset of a forgotten password
-  are not built.
+- Sign-in through another provider, such as GitHub or Google, is not
+  built. The delivery of e-mail is tested against a local mail server
+  only, not against a provider.
 - Passkeys are not tested in a browser.
 - The transport HTTP+SSE of 2024-11-05 is not served.
 - Agents see every bundle of the index; an application can narrow it

@@ -4,6 +4,12 @@
  */
 export const ACCOUNT_PATHS = {
   signIn: "/sign-in",
+  /** Signing up, while the instance allows it. */
+  signUp: "/sign-up",
+  /** Asking for a link to a new password. */
+  forgotPassword: "/forgot-password",
+  /** Setting the new password from that link. */
+  resetPassword: "/reset-password",
   account: "/account",
   users: "/users",
   /** The routes of the library of the accounts, `app/api/auth/[...all]/route.ts`. */

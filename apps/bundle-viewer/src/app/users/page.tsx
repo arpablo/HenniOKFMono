@@ -5,6 +5,7 @@ import { UsersPage, accountsMetadata } from "@okfmono/okf-next/pages";
 import { getTexts } from "../../i18n/server";
 import { ensureInstance } from "../../lib/instance";
 import {
+  approveAccount,
   banAccount,
   createAccount,
   createApiKey,
@@ -34,6 +35,7 @@ export default async function Page() {
         remove: deleteAccount,
         createApiKey,
         revokeApiKey,
+        approve: approveAccount,
       }}
       endpoint={new URL(ACCOUNT_PATHS.mcp, mainOrigin().origin).href}
       t={t}
