@@ -477,6 +477,16 @@ export const okfDe: OkfLabels = {
       wrong: "Benutzername oder Passwort stimmen nicht.",
       banned: "Dieses Konto ist gesperrt.",
       tooMany: "Zu viele Anmeldeversuche. Bitte eine Minute warten.",
+      noAccount: "Noch kein Konto?",
+      signUp: "Registrieren",
+      forgot: "Passwort vergessen?",
+      unverified:
+        "Bitte bestätige zuerst deine E-Mail-Adresse. Der Link wurde dir noch einmal geschickt.",
+      pending: "Dieses Konto wartet auf die Freigabe durch einen Admin.",
+      verified: "Deine E-Mail-Adresse ist bestätigt. Du kannst dich jetzt anmelden.",
+      verifiedPending:
+        "Deine E-Mail-Adresse ist bestätigt. Ein Admin muss das Konto noch freigeben, du erfährst es per E-Mail.",
+      reset: "Das Passwort ist gesetzt. Melde dich jetzt damit an.",
     },
     firstAdmin: {
       title: "Ersten Admin anlegen",
@@ -487,6 +497,34 @@ export const okfDe: OkfLabels = {
       name: "Name",
       create: "Anlegen",
       created: "Angelegt. Jetzt anmelden.",
+    },
+    signUp: {
+      title: "Registrieren",
+      text: "Lege dein eigenes Konto an. Bestätige deine E-Mail-Adresse mit dem Link, den du bekommst, und melde dich dann an.",
+      textApproval:
+        "Lege dein eigenes Konto an. Bestätige deine E-Mail-Adresse mit dem Link, den du bekommst. Danach gibt ein Admin das Konto frei.",
+      off: "Registrieren ist hier nicht möglich. Die Konten legt der Admin an.",
+      name: "Name",
+      email: "E-Mail-Adresse",
+      repeatPassword: "Passwort wiederholen",
+      submit: "Registrieren",
+      done: "Fast geschafft. Öffne den Link in der E-Mail, die wir dir geschickt haben, um deine Adresse zu bestätigen.",
+      haveAccount: "Schon ein Konto?",
+    },
+    reset: {
+      title: "Passwort vergessen",
+      text: "Gib die E-Mail-Adresse deines Kontos ein. Du bekommst einen Link, mit dem du ein neues Passwort setzt.",
+      off: "Ohne E-Mail-Versand lässt sich das Passwort hier nicht zurücksetzen. Bitte frag den Admin.",
+      email: "E-Mail-Adresse",
+      submit: "Link schicken",
+      sent: "Wenn ein Konto diese Adresse hat, ist ein Link unterwegs. Er gilt eine Stunde.",
+      newTitle: "Neues Passwort setzen",
+      newText: "Wähle ein neues Passwort. Danach sind alle Sitzungen des Kontos abgemeldet.",
+      newPassword: "Neues Passwort",
+      repeatPassword: "Passwort wiederholen",
+      save: "Passwort setzen",
+      invalid: "Dieser Link ist ungültig oder abgelaufen. Fordere einen neuen an.",
+      again: "Neuen Link anfordern",
     },
     account: {
       title: "Konto",
@@ -506,6 +544,15 @@ export const okfDe: OkfLabels = {
       removePasskey: "Entfernen",
       passkeyFallback: "Passkey",
       passkeysNotHere: "Dieser Browser oder diese Adresse kann keine Passkeys.",
+      email: "E-Mail-Adresse",
+      emailText:
+        "Die Adresse dient für ein vergessenes Passwort. Eine neue Adresse gilt erst, wenn du den Link öffnest, der an sie geht.",
+      emailNone: "Noch keine E-Mail-Adresse.",
+      emailNew: "Neue E-Mail-Adresse",
+      emailSave: "Bestätigung schicken",
+      emailSent:
+        "Ein Link ist unterwegs an {email}. Die Adresse ändert sich, sobald du ihn öffnest.",
+      emailChanged: "Die E-Mail-Adresse ist geändert.",
       signOut: "Abmelden",
     },
     users: {
@@ -541,6 +588,11 @@ export const okfDe: OkfLabels = {
       apiKeyRevoked: "Der Schlüssel ist widerrufen.",
       noApiKeys: "Kein Schlüssel.",
       defaultKeyName: "Schlüssel",
+      email: "E-Mail (optional)",
+      emailUnverified: "nicht bestätigt",
+      isPending: "wartet auf Freigabe",
+      approve: "Freigeben",
+      approved: "Das Konto ist freigegeben und erfährt es per E-Mail.",
     },
     roles: {
       user: { name: "Benutzer", text: "liest, kommentiert und sieht die eigenen Kommentare" },
@@ -563,6 +615,28 @@ export const okfDe: OkfLabels = {
       apiKeyOnlyAgent: "Einen API-Schlüssel bekommt nur ein Konto mit der Rolle Agent.",
       unknownRole: "Diese Rolle gibt es nicht.",
       currentPasswordWrong: "Das bisherige Passwort stimmt nicht.",
+      emailInvalid: "Diese E-Mail-Adresse ist nicht gültig.",
+      emailTaken: "Ein Konto mit dieser E-Mail-Adresse gibt es schon.",
+      passwordMismatch: "Die beiden Passwörter stimmen nicht überein.",
+      captcha: "Bitte zuerst die Prüfung gegen Bots lösen.",
+    },
+    mail: {
+      verify: {
+        subject: "{app}: E-Mail-Adresse bestätigen",
+        text: "Hallo {name},\n\nbitte bestätige deine E-Mail-Adresse für {app} mit diesem Link:\n\n{url}\n\nDer Link gilt eine Stunde. Wenn du ihn nicht angefordert hast, ignoriere diese Nachricht.",
+      },
+      reset: {
+        subject: "{app}: neues Passwort setzen",
+        text: "Hallo {name},\n\nmit diesem Link setzt du ein neues Passwort für {app}:\n\n{url}\n\nDer Link gilt eine Stunde. Wenn du ihn nicht angefordert hast, ignoriere diese Nachricht. Dein Passwort bleibt dann, wie es ist.",
+      },
+      approved: {
+        subject: "{app}: dein Konto ist freigegeben",
+        text: "Hallo {name},\n\nein Admin hat dein Konto {username} freigegeben. Du kannst dich jetzt anmelden:\n\n{url}",
+      },
+      pending: {
+        subject: "{app}: ein neues Konto wartet auf Freigabe",
+        text: "{name} ({username}) hat sich registriert und die E-Mail-Adresse bestätigt. Gib das Konto in der Benutzerverwaltung frei oder lösche es:\n\n{url}",
+      },
     },
   },
   styles: {

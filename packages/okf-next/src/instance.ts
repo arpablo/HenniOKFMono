@@ -15,6 +15,14 @@ import {
   pageIdentity,
 } from "@okfmono/okf-index/identity";
 import { configureStyles } from "@okfmono/okf-styles/store";
+import {
+  type CaptchaProvider,
+  type SignUpMode,
+  isSignUpMode,
+} from "@okfmono/okf-accounts/roles";
+import { type CaptchaConfig } from "@okfmono/okf-accounts/users";
+import { okfEn } from "@okfmono/okf-react/labels-en";
+import { type MailLabels, smtpFromEnv, smtpMail } from "./mail";
 
 /**
  * The configuration of accounts and comments from the environment, done
@@ -40,6 +48,14 @@ import { configureStyles } from "@okfmono/okf-styles/store";
  *   directory.
  * - `OKF_SYNC_TOKEN`: the instance token with which a script reads the
  *   sources anew at `POST /sync`, as bearer token.
+ * - `OKF_SIGN_UP`: who may create an account: `off` (only the admin, the
+ *   default), `approval` (anyone with a confirmed e-mail address, after the
+ *   approval of an admin) or `open` (anyone with a confirmed address). It
+ *   needs the delivery of e-mail of `./mail` (`OKF_SMTP_HOST` and more);
+ *   without it signing up stays off.
+ * - `OKF_CAPTCHA`, `OKF_CAPTCHA_SITE_KEY`, `OKF_CAPTCHA_SECRET`: a captcha
+ *   in front of signing up and a forgotten password: `turnstile`
+ *   (Cloudflare) or `hcaptcha`, with the two keys of the service.
  *
  * Comments and ratings hang on the lasting identity of a page, which the
  * index gives (`identityPlaces`); the application calls `adoptPlaces()` of
@@ -67,6 +83,10 @@ export const ENV = {
   setupToken: "OKF_SETUP_TOKEN",
   style: "OKF_STYLE",
   syncToken: "OKF_SYNC_TOKEN",
+  signUp: "OKF_SIGN_UP",
+  captcha: "OKF_CAPTCHA",
+  captchaSiteKey: "OKF_CAPTCHA_SITE_KEY",
+  captchaSecret: "OKF_CAPTCHA_SECRET",
 } as const;
 
 /** The directory of the accounts in the data directory. */
@@ -84,6 +104,11 @@ export type InstanceOptions = {
   appName: string;
   /** The address while `OKF_URL` is missing, such as that of the development server. */
   fallbackUrl: string;
+  /**
+   * The labels of the language of a request, for the texts of e-mails;
+   * omitted, English. Without a request (`null`) the default language.
+   */
+  mailLabels?: (headers: Headers | null) => MailLabels;
   env?: Env;
 };
 
@@ -139,8 +164,34 @@ export function syncToken(env: Env = process.env): string | null {
   return value(env, ENV.syncToken);
 }
 
+/** The mode of signing up as written in `OKF_SIGN_UP`; anything else is `off`. */
+export function signUpFromEnv(env: Env = process.env): SignUpMode {
+  const v = value(env, ENV.signUp)?.toLowerCase();
+  return isSignUpMode(v) ? v : "off";
+}
+
+/** The captcha of the environment, or null while the service or a key is missing. */
+export function captchaFromEnv(env: Env = process.env): CaptchaConfig | null {
+  const raw = value(env, ENV.captcha)?.toLowerCase();
+  const provider: CaptchaProvider | null =
+    raw === "turnstile" || raw === "hcaptcha" ? raw : null;
+  const siteKey = value(env, ENV.captchaSiteKey);
+  const secretKey = value(env, ENV.captchaSecret);
+  return provider && siteKey && secretKey ? { provider, siteKey, secretKey } : null;
+}
+
 export function configureInstance(options: InstanceOptions): void {
   const env = options.env ?? process.env;
+  const smtp = smtpFromEnv(env);
+  const mail = smtp
+    ? smtpMail(smtp, { appName: options.appName, labels: options.mailLabels ?? (() => okfEn) })
+    : null;
+  const signUp = signUpFromEnv(env);
+  if (signUp !== "off" && !mail) {
+    console.warn(
+      `${ENV.signUp}=${signUp} needs the delivery of e-mail (OKF_SMTP_HOST and a sender); signing up stays off.`,
+    );
+  }
   configureAccounts({
     directory: () => path.join(options.dataDirectory, USERS_DIRECTORY),
     url: () => mainUrl(options.fallbackUrl, env),
@@ -154,6 +205,9 @@ export function configureInstance(options: InstanceOptions): void {
       return Number.isInteger(n) && n >= 1 ? n : 30;
     },
     appName: options.appName,
+    signUp: () => signUp,
+    mail: () => mail,
+    captcha: () => captchaFromEnv(env),
   });
   configureLimits(limitsFromEnv(env));
   configurePlaces(identityPlaces);

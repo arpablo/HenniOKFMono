@@ -4,6 +4,7 @@ import { secretEquals } from "@okfmono/okf-accounts/http";
 import { LIMITS, can, isRole } from "@okfmono/okf-accounts/roles";
 import {
   AccountRejected,
+  approveAccount,
   auth,
   createAccount,
   createApiKey,
@@ -93,6 +94,7 @@ export async function createAccountAction(data: FormData, t: T): Promise<Account
       username: field(data, "username"),
       password: String(data.get("password") ?? ""),
       role,
+      email: field(data, "email"),
     });
     return { ok: format(t.accounts.users.created, { name: field(data, "name") }) };
   });
@@ -136,6 +138,15 @@ export async function banAction(data: FormData, t: T): Promise<AccountState> {
     await protectLastAdmin(id, { kind: "ban" });
     await a.api.banUser({ headers: h, body: { userId: id } });
     return { ok: t.accounts.users.banned };
+  });
+}
+
+/** Approves an account that signed itself up; it hears of it by e-mail. */
+export async function approveAction(data: FormData, t: T): Promise<AccountState> {
+  return asAdmin(t, async (h) => {
+    if (!(await approveAccount(field(data, "id"), h)))
+      return { error: t.accounts.errors.failed };
+    return { ok: t.accounts.users.approved };
   });
 }
 

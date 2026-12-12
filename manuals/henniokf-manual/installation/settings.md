@@ -3,7 +3,7 @@ type: Reference
 title: Settings
 description: Every variable of the environment, the library file, and the data directory.
 tags: [manual, installation, configuration, environment]
-generated: { by: claude-code/2.1.345, at: "2026-12-12T08:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-12T09:00:00Z" }
 ---
 
 # The variables of the viewer
@@ -24,6 +24,13 @@ generated: { by: claude-code/2.1.345, at: "2026-12-12T08:00:00Z" }
 | `OKF_COMMENT_LIMIT` | comments written or answered per minute and account, 20 by default |
 | `OKF_SYNC_LIMIT` | readings at `POST /sync` per minute, 5 by default |
 | `OKF_UPLOAD_LIMIT` | uploaded cover images per minute and account, 10 by default |
+| `OKF_SMTP_HOST` | the mail server for e-mail. Without it the viewer sends none, and there is neither signing up nor a forgotten password |
+| `OKF_SMTP_PORT` | 465 for SSL from the start, 587 for STARTTLS; 587 by default |
+| `OKF_SMTP_USER`, `OKF_SMTP_PASSWORD` | the sign-in at the mail server. For Gmail the address and an app password |
+| `OKF_MAIL_FROM` | the sender, such as `OKF Viewer <viewer@<domain>>`; the user of the mail server by default |
+| `OKF_MAIL_NOTIFY` | an address that hears of every account waiting for approval |
+| `OKF_SIGN_UP` | who may create an account: `off` (only the admin, the default), `approval` (anyone with a confirmed address, after an admin approves it) or `open` (anyone with a confirmed address) |
+| `OKF_CAPTCHA` | `turnstile` or `hcaptcha`, a check against bots in front of signing up and a forgotten password, with `OKF_CAPTCHA_SITE_KEY` and `OKF_CAPTCHA_SECRET` from the service |
 | `OKF_REFRESH_SECONDS` | how often the viewer looks for changed sources; 60 by default, at least 5 |
 | `OKF_STYLE` | the style variant while the admin has chosen none: `okf`, `standard` or `elegant` |
 | `OKF_SOURCE_...` | the token of a private Git source, named in the source; never written into the library |

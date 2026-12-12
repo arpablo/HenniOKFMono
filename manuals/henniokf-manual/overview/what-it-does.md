@@ -3,7 +3,7 @@ type: Concept
 title: What the viewer does
 description: The functions of the viewer at a glance, what it never does, and where its data lies.
 tags: [manual, overview]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T13:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-12T09:00:00Z" }
 ---
 
 # In one sentence
@@ -43,7 +43,10 @@ Extensions add maps, hazards, plugins from skills and concepts with an id.
   minute.
 - **It never refuses a bundle.** Whatever does not follow OKF is still
   shown and noted as a **finding** on the page of findings of its bundle.
-- **It has no self-registration.** Only the admin creates accounts.
+- **It lets nobody sign up unless the admin allows it.** By default only
+  the admin creates accounts. With a mail server, visitors may sign up
+  with a confirmed e-mail address, if needed only after an admin approved
+  the account.
 
 # Where its data lies
 

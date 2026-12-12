@@ -101,4 +101,44 @@ export const emailFor = (username: string) => `${username}@okf-accounts.invalid`
  */
 export const USERNAME = /^[a-z0-9][a-z0-9._]{2,29}$/;
 
-export const LIMITS = { password: 10, name: 80 } as const;
+export const LIMITS = { password: 10, name: 80, email: 254 } as const;
+
+/** Whether an e-mail address is the placeholder of `emailFor`: nobody can receive it. */
+export const isPlaceholderEmail = (email: string | null | undefined) =>
+  !email || email.toLowerCase().endsWith("@okf-accounts.invalid");
+
+/**
+ * Who may create an account. `off`: only the admin. `approval`: anyone, with
+ * a confirmed e-mail address, and the account waits until an admin approves
+ * it. `open`: anyone, with a confirmed e-mail address.
+ */
+export const SIGN_UP_MODES = ["off", "approval", "open"] as const;
+
+export type SignUpMode = (typeof SIGN_UP_MODES)[number];
+
+export function isSignUpMode(value: unknown): value is SignUpMode {
+  return SIGN_UP_MODES.includes(value as SignUpMode);
+}
+
+/**
+ * The ban reason of an account that registered itself and waits for an
+ * admin. Such an account cannot sign in; approving it lifts the ban.
+ */
+export const PENDING_REASON = "okf:awaiting-approval";
+
+/** The message of the library when an account that waits for approval signs in. */
+export const PENDING_MESSAGE = "This account is waiting for approval.";
+
+/** The captcha services whose widget the sign-up form shows. */
+export const CAPTCHA_PROVIDERS = ["turnstile", "hcaptcha"] as const;
+
+export type CaptchaProvider = (typeof CAPTCHA_PROVIDERS)[number];
+
+/** A captcha as the browser needs it: the service and its public site key. */
+export type CaptchaWidget = { provider: CaptchaProvider; siteKey: string };
+
+/** The header in which the browser sends the answer of the captcha. */
+export const CAPTCHA_HEADER = "x-captcha-response";
+
+/** The plain form of an e-mail address the forms accept. */
+export const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

@@ -216,7 +216,8 @@ The full list is in `context/memory.md`.
   them to a registry is open.
 - Search: stemming is open.
 - Accounts: passkeys are not tested in a browser; no sign-in through
-  another provider, no reset of a forgotten password; the old MCP
+  another provider; e-mail is tested against a local mail server only;
+  the old MCP
   transport HTTP+SSE (2024-11-05) is not served; MCP is tested with the
   clients of the SDK only.
 - Sources: fetching from GitHub or Gitea over the network and with a token

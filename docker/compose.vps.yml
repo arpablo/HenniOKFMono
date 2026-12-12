@@ -50,6 +50,8 @@ services:
       # commas; empty: only the main address (INSTALL.md).
       OKF_TRUSTED_ORIGINS: ${OKF_TRUSTED_ORIGINS:-}
     # The tokens of Git sources, one line OKF_SOURCE_<NAME>=<token> each,
+    # the mail server, signing up and the captcha (OKF_SMTP_..., OKF_MAIL_...,
+    # OKF_SIGN_UP, OKF_CAPTCHA...; INSTALL.md, "Signing up and e-mail"),
     # and OKF_SYNC_TOKEN, the token of POST /sync: from sources.env, or from
     # the environment of the project, which the Docker Manager of Hostinger
     # keeps in .env beside this file.

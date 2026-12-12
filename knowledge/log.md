@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-12
+* **Update**: signing up, e-mail and a forgotten password (decision 79). [@okfmono/okf-accounts](packages/okf-accounts.md) gains signing up with a confirmed address, the approval, the delivery of e-mail as configuration and a captcha. [@okfmono/okf-next](packages/okf-next.md) gains `mail`, the variables of e-mail, signing up and the captcha, and three pages. The [OKF Viewer](apps/bundle-viewer.md), [Accounts, comments and MCP](concepts/accounts-and-mcp.md) and [Tests](reference/testing.md) follow.
 * **Update**: trusted origins and request limits after the security audit (decision 78). [@okfmono/okf-accounts](packages/okf-accounts.md) gains `limits` and `trustedOrigins()`, trusts only the main origin and the named ones, and limits sign-in attempts per user name. [@okfmono/okf-next](packages/okf-next.md) reads `OKF_TRUSTED_ORIGINS` and the five limits, and its routes of MCP, comments and sync answer 429 over the limit. The [OKF Viewer](apps/bundle-viewer.md) limits the upload of a cover image. [Accounts, comments and MCP](concepts/accounts-and-mcp.md) and [Tests](reference/testing.md) follow.
 
 ## 2026-12-11
