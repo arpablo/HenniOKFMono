@@ -777,6 +777,18 @@ bundles of an agent today, so this shows nowhere.
 - Open: `recent_changes` does not read `log.md`; the tools are not tried
   with a small model.
 
+## 2026-12-12: saving a layout, and the title of the library
+
+- The editor of a style variant has "Save", which writes over the custom
+  variant that applies, and "Save as new layout", which asks for a name
+  no variant has. A shipped variant has only the second (the user,
+  2026-12-12, determination GJ).
+- The admin sets or removes the title of the library at the top of
+  `/settings/folders` (`setLibraryTitle()`, `LibraryTitleForm`). Without
+  a title the viewer is called OKF Viewer. A copy of `library.json`
+  seeded before the example libraries were renamed keeps the title "OKF
+  examples" until the admin removes or changes it there.
+
 ## Open
 
 - Embeds: no embed across bundles and none of an address in the web. A

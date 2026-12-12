@@ -20,6 +20,7 @@ import {
   renameFolder,
   setFolderBundles,
   setFolderImage,
+  setLibraryTitle,
 } from "../../../lib/folder-store";
 import { ensureInstance } from "../../../lib/instance";
 import { currentLibrary, readSoon } from "../../../lib/library";
@@ -62,6 +63,14 @@ export async function createFolderAction(before: FolderState, data: FormData) {
     const f = createFolder(config, value(data, "name"), value(data, "parent"));
     return format(t.folderSettings.created, { name: f.name });
   });
+}
+
+export async function setTitleAction(before: FolderState, data: FormData) {
+  return asAdmin(before, (config, t) =>
+    setLibraryTitle(config, value(data, "title")) === null
+      ? t.folderSettings.titleCleared
+      : t.folderSettings.titleSaved,
+  );
 }
 
 export async function renameFolderAction(before: FolderState, data: FormData) {

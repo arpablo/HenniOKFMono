@@ -1853,4 +1853,15 @@ On 2026-12-08, confirmed with decision 47:
   number of maps and hazards in `bundle_overview` is null while their
   extension is off.
 
-The next determination gets the letters GJ.
+- **GJ. Saving a layout and the title of the library** (the user asked
+  for both on 2026-12-12; the details are Claude's): "Save" sends the
+  name and the identifier of the custom variant that applies and goes
+  back to the choice like before. "Save as new layout" refuses a name
+  whose identifier belongs to a shipped or an existing custom variant,
+  so it never writes over one; it starts with an empty name. The title
+  of the library is set on `/settings/folders`, because only that page
+  writes `library.json` besides the sources. An empty title removes the
+  field, and the name of the application applies. The title of the
+  stored copy is not changed by a migration: an admin changes it.
+
+The next determination gets the letters GK.

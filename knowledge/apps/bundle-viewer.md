@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.345, at: "2026-12-12T09:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-12T10:30:00Z" }
 ---
 
 # What it is for
@@ -348,7 +348,10 @@ page of a target lists the pages that embed it under "Linked from".
 
 # The folders in the settings
 
-`/settings/folders`, for the admin (permission `folders`), shows every
+`/settings/folders`, for the admin (permission `folders`), sets the
+title of the library at its top (`setLibraryTitle()` of
+`src/lib/folder-store.ts` writes or removes only the field `title`, and
+without it the viewer is called OKF Viewer), shows every
 folder of `library.json` as an indented tree with its extent and the
 number of its bundles that are not in the library, names the faulty
 entries, and creates a folder from a name and a place; its id comes from
@@ -434,7 +437,7 @@ failed and its last state was read, or `failed` when there is none.
 | `/status` | the state of the instance for an admin: the last read with its duration and result, the button "Read now", the sources, the table of the bundles that have findings as on `/about` and the findings of the sources, the configuration (`library.json`, the library file of `OKF_LIBRARY` it was seeded from, the data directory, the accounts, whether the setup token and the instance token are set, the main address, where the secret comes from, the sign-in limit, the style variant) and the version with `OKF_COMMIT` and `OKF_BUILT_AT` |
 | `/settings` | the settings of the instance as tiles with a photo from `public/settings/`: users, layout, status, sources, folders, extensions; for an admin, the page to sign in for others |
 | `/settings/sources` | the sources of the library: Git sources to create, change and delete, a directory or zip file to delete, and "Read now" below the introduction; for an admin, the start page for others |
-| `/settings/folders`, `/settings/folders/<id>` | the folders of the library and one folder to edit: name, place, cover image, bundles, deleting; for an admin, the start page for others |
+| `/settings/folders`, `/settings/folders/<id>` | the title of the library, the folders and one folder to edit: name, place, cover image, bundles, deleting; for an admin, the start page for others |
 | `/bundles/<slug>/hazards` | the hazards of a bundle, the gravest first, each with its level, title, description and the concepts it applies to; 404 while the extension Hazards is off |
 | `/settings/extensions` | the extensions of the viewer, each with a switch; for an admin, the start page for others |
 | `/sync` | POST: reads the sources anew and builds the index anew; with `OKF_SYNC_TOKEN` as bearer token or the session of an admin from the own address; 400 for a token in the address, 401 without either, 403 for another address or role, 500 when reading fails; else `readAt`, `durationMs`, `built` and `sources`, each with `id` and `state` (`read`, `cached`, `failed`) |
@@ -479,7 +482,10 @@ the menu of the account links `/favorites` for a user and the admin, and the hea
 The admin chooses the look of every page for everyone under "Layout" in
 the menu of the account: OKF, Standard, Elegant, or a variant of their
 own made in the editor, with colours, the name in the header, the text of
-the footer, fonts, sizes, corners and the reading width
+the footer, fonts, sizes, corners and the reading width. The editor saves
+over the variant of one's own that applies ("Save") or as a new one under
+a name that no variant has ("Save as new layout"), and a shipped variant
+only as a new one
 ([@okfmono/okf-styles](../packages/okf-styles.md)). The variants lie in
 `styles/` of `OKF_DATA`; `OKF_STYLE` names the one that applies until the
 admin chooses. The layout loads `/style.js` in its head and renders the
@@ -637,8 +643,11 @@ interface, run it again.
   because a choice changes every page: the script for a guest, 401 and
   403 for a guest and a user, the admin who chooses Standard and Elegant
   through the menu with axe on the choice and on a reading page, and who
-  saves a variant with a name in the header in the editor, sees it on a
-  reading page and deletes it again.
+  saves a variant with a name in the header in the editor with "Save as
+  new layout" (a shipped variant offers no "Save"), sees it on a reading
+  page, writes over it with "Save", is refused the same name for a new
+  one, and deletes it again. `e2e/folders.spec.ts` also removes the title
+  of the library, finds "OKF Viewer" on the start page and sets it again.
   `e2e/extensions.spec.ts` runs in the project "extensions" after all
   others: a guest and a user who do not reach `/settings/extensions`, and
   the admin who switches Skills and plugins off, finds `/plugins` gone and
