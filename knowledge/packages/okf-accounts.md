@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-accounts"
 description: Accounts with the roles user, admin and agent on Better Auth - username and password, passkeys, sessions, the API keys of agents - the first admin, the rule for the last admin and who sends a request, in one SQLite file in a directory the application names.
 tags: [package, accounts, roles, security, sqlite, better-auth]
-generated: { by: claude-code/2.1.345, at: "2026-12-12T08:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-12T08:30:00Z" }
 ---
 
 # What it is for
@@ -91,7 +91,8 @@ the name of the application. Configuration and open database live on
   address of the library. The counts live in one process and start anew
   with it.
 - **Rejections** are `AccountRejected` with a code of `REJECTION_CODES`
-  and its values, which the labels of [@okfmono/okf-react](okf-react.md)
+  (`passwordMismatch` for a password whose repetition differs) and its
+  values, which the labels of [@okfmono/okf-react](okf-react.md)
   name.
 
 # Tests

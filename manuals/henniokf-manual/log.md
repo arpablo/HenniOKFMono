@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-12
+* **Update**: [The first admin](admins/first-admin.md), [Accounts and API keys](admins/accounts-and-keys.md) and [Signing in and the account](users/account.md) say that a new password is entered twice.
 * **Update**: [Settings](installation/settings.md) names `OKF_TRUSTED_ORIGINS` and the five request limits.
 
 ## 2026-12-11

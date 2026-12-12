@@ -420,6 +420,13 @@ On 2026-12-06:
     and from origins named explicitly, and MCP, comments, `/sync`,
     uploads and sign-in per account get request limits with HTTP 429.
     Determination GG.
+79. **A new password is entered twice** (2026-12-12): the user asked
+    that creating an account and changing a password need the password
+    twice. Every form that sets a password (the first admin, a new
+    account, the password the admin sets, the own password) has a field
+    `passwordRepeat`. The server actions compare it and reject with the
+    code `passwordMismatch`. The own password goes to Better Auth from the
+    browser, so that form compares before it sends.
 
 ## Determined by Claude, confirmed
 

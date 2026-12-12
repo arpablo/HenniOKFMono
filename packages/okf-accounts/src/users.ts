@@ -370,6 +370,7 @@ export const REJECTION_CODES = [
   "nameMissing",
   "usernameInvalid",
   "passwordTooShort",
+  "passwordMismatch",
   "usernameTaken",
   "alreadyAccount",
   "lastAdmin",
