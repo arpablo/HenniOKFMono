@@ -1,10 +1,10 @@
 ---
 type: Article
 title: "Your AI Assistant Has Read Both Versions. Which One Should It Trust?"
-description: "A refund request on day 21 shows why I want to know who checked a policy and what changed afterwards."
+description: "Why I built the OKF Viewer, an open source web app that shows people and AI assistants who checked a document and whether it changed afterwards."
 status: draft
 tags: [okf, ai, trust, documentation]
-generated: { by: codex/gpt-6, at: "2026-12-12T06:27:35Z" }
+generated: { by: codex/gpt-6, at: "2026-12-12T06:54:01Z" }
 ---
 
 ![A stamp beside a stack of papers in a steel tray](images/photo-cover.jpg)
@@ -15,9 +15,19 @@ One page on your company wiki gives customers 14 days. Another gives them 30. Yo
 
 Would you send it?
 
-I would have a hard time answering even if the draft came with a perfect citation. I could follow the link, read the 14-day rule word for word and still have no idea whether it applied to this order.
+I’d hesitate. Even a perfect citation would only tell me where the assistant found the rule. I’d want to know who checked it and whether anyone changed it afterwards.
 
-I built the OKF Viewer because I wanted to see what happened to a page between the day someone wrote it and the day I needed it.
+That question is why I built **the OKF Viewer**, an open source web app. You can search your team’s documents in a browser, open a policy and see its review status right below the title. Your AI assistant can read the same pages and see the same status.
+
+# How a review travels with a document
+
+The letters OKF stand for [Open Knowledge Format](https://okf.md). It’s a simple way to organise knowledge in folders of text files. Each page is written in Markdown, a plain text format you can read in any text editor.
+
+Imagine opening the returns policy in one of those files. Above the first paragraph, a few lines can tell you who wrote the policy, when it last changed and who checked it.
+
+That’s what drew me to [OKF](glossary.md#okf). If my team switches to another app, those details travel with the policy. We can still read them even if we never open the viewer again.
+
+My app takes those dates and answers a question that’s easy to miss when you’re in a hurry. **Did someone check the version I’m reading now?**
 
 # The green tick that lasted a day
 
@@ -27,19 +37,13 @@ On Monday, someone in customer service checks the policy against the terms of sa
 
 On Tuesday, an editor adds the 14-day limit for refurbished machines. While tidying up the heading, they leave out the word “refurbished”.
 
-On Wednesday, the assistant finds the page. It still carries Monday's reviewer's name.
+On Wednesday, the assistant finds the page. The name of Monday’s reviewer is still on the page.
 
 Would you want your name under that sentence?
 
-A review from Monday tells me what someone thought of Monday's text. The more useful question is **who checked the page after its last edit?**
+# What the app shows on Wednesday
 
-# What a reader can see
-
-The [Open Knowledge Format](glossary.md#okf) lets an author record who wrote a page, when it changed and who checked it. The files are ordinary text. You can open them in an editor and read those details yourself.
-
-I wanted someone answering a support ticket to see that information without ever opening the file. So the viewer puts a small badge below the page title.
-
-![A green Human-reviewed badge below the title of a sample business metric](images/trust-reviewed.png)
+The viewer compares the date of the last edit with the dates of the recorded checks. Tuesday’s edit came after Monday’s review, so the badge on the returns policy now reads **Unverified**.
 
 I use three [review labels](details/trust.md). A named person who checked the current text earns it **Human-reviewed**. A recorded check by a team or an automated process can give it **Machine-confirmed**. With no qualifying check on record, the page reads **Unverified**.
 
@@ -47,9 +51,13 @@ That last word covers several possibilities. An editor might have fixed a comma 
 
 I want to know which happened before I send the email.
 
+Here’s what a current review looks like in the app. In this example, a person checked a definition of gross margin after an AI agent wrote it.
+
+![A green Human-reviewed badge below the title of a sample business metric](images/trust-reviewed.png)
+
 ![The history beside the page shows its sources, author and recorded checks](images/trust-provenance.png)
 
-Clicking the badge opens the history. In this example from the viewer, an AI agent wrote a definition of gross margin and a person checked it afterwards. I can see the dates and follow the sources.
+Clicking the badge opens the history. I can see the dates and follow the sources.
 
 A badge has limits. The viewer relies on the information the author supplies. It cannot tell whether the reviewer read the terms carefully or whether someone forgot to update a date.
 

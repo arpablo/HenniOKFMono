@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-12
+* **Update**: [Your AI Assistant Has Read Both Versions. Which One Should It Trust?](medium-trust.md) introduces OKF and the web app through the review history of a returns policy.
 * **Create**: [Your AI Assistant Has Read Both Versions. Which One Should It Trust?](medium-trust.md) as a draft for Medium.
 * **Create**: [I Let AI Write the Code. I Made 47 Decisions.](medium-decisions.md) as a draft for Medium.
 * **Create**: [Why Are We Still Copying and Pasting Knowledge?](medium-reuse.md) as a draft for Medium.
