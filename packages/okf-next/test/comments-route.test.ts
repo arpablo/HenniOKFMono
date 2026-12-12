@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { configureLimits } from "@okfmono/okf-accounts/limits";
 import type { CommentList } from "@okfmono/okf-comments/model";
 import { commentRoute, commentsRoute } from "../src/comments-route";
 import { cleanUp, setAccounts, signInAs, tempDir } from "../../../test-support/helpers";
@@ -97,5 +98,28 @@ describe("the routes of the comments", () => {
     expect((await one.PATCH(send(ada, { text: "x" }, "PATCH"), params("abc"))).status).toBe(
       404,
     );
+  });
+
+  it("refuse more writes per minute than the limit with 429 and the reason tooMany", async () => {
+    configureLimits({ comments: 2 });
+    const ada = await signInAs("user", "ada");
+    const bob = await signInAs("user", "bob");
+    const write = (who: Record<string, string>) =>
+      list.POST(send(who, { bundle: "shop", route: "metrics", text: "Hm" }));
+    const first = await write(ada);
+    expect(first.status).toBe(201);
+    const { id } = (await first.json()) as { id: number };
+    const reply = await one.PATCH(
+      send(ada, { text: "More" }, "PATCH", `${at}/${id}`),
+      params(String(id)),
+    );
+    expect(reply.status).toBe(200);
+    const third = await write(ada);
+    expect(third.status).toBe(429);
+    expect(third.headers.get("retry-after")).toMatch(/^[1-9][0-9]*$/);
+    expect((await third.json()).reason).toBe("tooMany");
+    expect((await write(bob)).status).toBe(201);
+    // Reading is not limited.
+    expect((await list.GET(new Request(at, { headers: ada }))).status).toBe(200);
   });
 });

@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-next"
 description: The accounts, comments, style variants and MCP endpoint of an OKF application in Next.js - the configuration from the environment, the first admin with a setup token, the server actions, the routes of the accounts library and of MCP, and the pages of accounts as server components.
 tags: [package, nextjs, accounts, comments, mcp]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T09:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-12T08:00:00Z" }
 ---
 
 # What it is for
@@ -40,7 +40,13 @@ routes and actions; both [apps](../apps/index.md) do so.
 | --- | --- |
 | `OKF_URL` | the main address; passkeys are bound to its host, and with https the session cookie is set only for encrypted connections. Without it the address of the development server applies |
 | `OKF_AUTH_SECRET` | the session secret, at least 32 characters; without it one is generated in `users/secret` |
+| `OKF_TRUSTED_ORIGINS` | further origins from which a browser may sign in, separated by commas, such as `http://192.168.1.20:3382`. Without it only the origin of `OKF_URL` is trusted, and while that names the own computer every port of `localhost`, `127.0.0.1` and `[::1]` too |
 | `OKF_SIGN_IN_LIMIT` | sign-in attempts per minute and address; 30 by default |
+| `OKF_ACCOUNT_SIGN_IN_LIMIT` | sign-in attempts per minute and user name, 5 by default |
+| `OKF_MCP_LIMIT` | MCP requests per minute and agent account, 120 by default |
+| `OKF_COMMENT_LIMIT` | comments written or changed per minute and account, 20 by default |
+| `OKF_SYNC_LIMIT` | readings at `POST /sync` per minute and instance, 5 by default |
+| `OKF_UPLOAD_LIMIT` | uploaded files per minute and account, 10 by default |
 | `OKF_SETUP_TOKEN` | the token that creates the first admin on the page to sign in, while there is no account |
 | `OKF_STYLE` | the style variant that applies while the admin has chosen none; OKF without it |
 | `OKF_SYNC_TOKEN` | the instance token of `POST /sync`, as bearer token; without it only a signed-in admin reads anew there |

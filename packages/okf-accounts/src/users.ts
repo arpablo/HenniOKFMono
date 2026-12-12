@@ -4,12 +4,14 @@ import path from "node:path";
 import { apiKey } from "@better-auth/api-key";
 import { passkey } from "@better-auth/passkey";
 import { betterAuth } from "better-auth";
+import { APIError, createAuthMiddleware } from "better-auth/api";
 import { getMigrations } from "better-auth/db/migration";
 import { admin, username } from "better-auth/plugins";
 import { createAccessControl } from "better-auth/plugins/access";
 import { adminAc, defaultStatements, userAc } from "better-auth/plugins/admin/access";
 import Database from "better-sqlite3";
 import { bearerToken } from "./http";
+import { hit } from "./limits";
 import {
   API_KEY_PREFIX,
   API_KEY_ROLE,
@@ -29,8 +31,8 @@ import {
  *
  * The application configures the accounts once with `configureAccounts()`:
  * the directory of the database `users.sqlite` (it is not derived and
- * belongs in the backup), the main address, the secret and the limit of
- * sign-ins. The configuration and the open database live on `globalThis`,
+ * belongs in the backup), the main address, further trusted origins, the
+ * secret and the limit of sign-ins. The configuration and the open database live on `globalThis`,
  * so that every bundle of a framework such as Next.js sees the same.
  */
 
@@ -51,6 +53,12 @@ export type AccountsConfig = {
   directory: () => string;
   /** The main address of the instance; passkeys are bound to its host. */
   url: () => URL;
+  /**
+   * Further origins from which a browser may sign in and send requests with
+   * the cookie, such as `http://192.168.1.20:3382`; the main origin is always
+   * trusted. Without them only the main origin is.
+   */
+  trustedOrigins?: () => readonly string[];
   /** The session secret, at least 32 characters; null to generate one in the directory. */
   secret?: () => string | null;
   /** Sign-in attempts per minute and address. */
@@ -87,6 +95,66 @@ function config(): AccountsConfig {
   if (!slot.config) throw new AccountsNotConfigured();
   return slot.config;
 }
+
+/** The host names of the own computer. */
+const LOOPBACK = ["localhost", "127.0.0.1", "[::1]"];
+
+/** Whether an address names the own computer. */
+function isLoopback(url: URL): boolean {
+  return LOOPBACK.includes(url.hostname);
+}
+
+/**
+ * The origins from which a browser may send requests with the cookie: the
+ * main origin and those the application names. The headers of a request
+ * (`Host`, `X-Forwarded-Host`) never add one, so that the protection does
+ * not depend on how a proxy treats them.
+ *
+ * While the main address names the own computer (a clone tried out
+ * locally), every port of `localhost`, `127.0.0.1` and `[::1]` with its
+ * protocol is trusted too, as patterns of Better Auth (`http://localhost:*`).
+ * Such an origin cannot be served from another computer.
+ */
+export function trustedOrigins(): string[] {
+  const c = config();
+  const main = c.url();
+  const origins = [main.origin];
+  if (isLoopback(main)) {
+    for (const host of LOOPBACK) {
+      for (const o of [`${main.protocol}//${host}`, `${main.protocol}//${host}:*`]) {
+        if (!origins.includes(o)) origins.push(o);
+      }
+    }
+  }
+  for (const raw of c.trustedOrigins?.() ?? []) {
+    try {
+      const u = new URL(raw);
+      if ((u.protocol === "http:" || u.protocol === "https:") && !origins.includes(u.origin)) {
+        origins.push(u.origin);
+      }
+    } catch {
+      // An invalid address is left out.
+    }
+  }
+  return origins;
+}
+
+/** Whether a browser may send requests with the cookie from this origin (`trustedOrigins()`). */
+export function isTrustedOrigin(origin: string): boolean {
+  let url: URL;
+  try {
+    url = new URL(origin);
+  } catch {
+    return false;
+  }
+  if (url.origin !== origin) return false;
+  const main = config().url();
+  if (isLoopback(main) && isLoopback(url) && url.protocol === main.protocol) return true;
+  return trustedOrigins().includes(origin);
+}
+
+/** The path of Better Auth for signing in with user name and password. */
+const SIGN_IN_USERNAME = "/sign-in/username";
 
 /** The hostname passkeys are bound to. */
 export function passkeyHost(): string {
@@ -139,13 +207,9 @@ function create(db: Database.Database, dir: string) {
     // The main origin. A wildcard for "any address" (`allowedHosts: ["*"]`)
     // would be convenient, but makes every origin trusted in the library.
     baseURL: url.origin,
-    // The instance can be reachable under several addresses. A request with a
-    // cookie must come from the address it goes to. Behind a TLS proxy the
-    // application sees http; hence both forms.
-    trustedOrigins: (request) => {
-      const hosts = [request?.headers.get("host"), request?.headers.get("x-forwarded-host")];
-      return hosts.flatMap((h) => (h ? [`http://${h}`, `https://${h}`] : []));
-    },
+    // A request with a cookie must come from the main origin or from one the
+    // application names; never from an origin taken from the headers.
+    trustedOrigins: trustedOrigins(),
     // Only the admin creates accounts; there is no e-mail delivery.
     emailAndPassword: {
       enabled: true,
@@ -162,6 +226,23 @@ function create(db: Database.Database, dir: string) {
         // Every page asks for the session; that only reads and is not counted.
         "/get-session": false,
       },
+    },
+    // Besides the limit per address: attempts per user name, so that many
+    // addresses together cannot try many passwords for one account.
+    hooks: {
+      before: createAuthMiddleware(async (ctx) => {
+        if (ctx.path !== SIGN_IN_USERNAME) return;
+        const name = (ctx.body as { username?: unknown } | undefined)?.username;
+        if (typeof name !== "string" || !name) return;
+        const result = hit("accountSignIn", name.trim().toLowerCase());
+        if (!result.ok) {
+          throw new APIError(
+            "TOO_MANY_REQUESTS",
+            { message: "Too many sign-in attempts for this account." },
+            { "retry-after": String(result.retryAfter) },
+          );
+        }
+      }),
     },
     logger: { level: "error" },
     plugins: [

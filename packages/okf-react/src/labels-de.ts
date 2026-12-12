@@ -911,6 +911,7 @@ export const okfDe: OkfLabels = {
       schema: "Die Eingabe ist nicht vollständig.",
       empty: "Der Kommentar ist leer.",
       tooLarge: "Der Text ist zu lang.",
+      tooMany: "Zu viele Kommentare in kurzer Zeit. Bitte eine Minute warten.",
     },
   },
 };

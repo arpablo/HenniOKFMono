@@ -74,7 +74,8 @@ State: 2026-12-06.
 | --- | --- | --- |
 | `roles.ts` | roles, permissions, who is signed in, limits; pure | `ROLES`, `Role`, `DEFAULT_ROLE`, `isRole`, `Permission`, `can`, `SignedIn`, `API_KEY_PREFIX`, `API_KEY_ROLE`, `emailFor`, `USERNAME`, `LIMITS` |
 | `http.ts` | constant-time compare, the bearer token | `secretEquals`, `bearerToken` |
-| `users.ts` | Better Auth and the rules of accounts | `SECRET_MIN_LENGTH`, `SIGN_IN_LIMIT_DEFAULT`, `SECRET_FILE`, `USERS_FILE`, `AccountsConfig`, `AccountsNotConfigured`, `configureAccounts`, `clearAccountsConfig`, `passkeyHost`, `mainOrigin`, `auth`, `accountsDb`, `setUpUsers`, `closeUsers`, `identify`, `countAccounts`, `REJECTION_CODES`, `RejectionCode`, `AccountRejected`, `createAccount`, `createFirstAdmin`, `Account`, `listAccounts`, `countAdmins`, `AccountChange`, `protectLastAdmin`, `createApiKey`, `deleteApiKey` |
+| `limits.ts` | request limits per minute, running MCP requests, the answer 429 | `LIMIT_WINDOW_MS`, `LimitName`, `LIMIT_DEFAULTS`, `MCP_CONCURRENT_DEFAULT`, `LimitsConfig`, `configureLimits`, `limitOf`, `clearLimits`, `LimitResult`, `hit`, `enterMcp`, `tooManyRequests` |
+| `users.ts` | Better Auth and the rules of accounts | `SECRET_MIN_LENGTH`, `SIGN_IN_LIMIT_DEFAULT`, `SECRET_FILE`, `USERS_FILE`, `AccountsConfig`, `AccountsNotConfigured`, `configureAccounts`, `clearAccountsConfig`, `trustedOrigins`, `isTrustedOrigin`, `passkeyHost`, `mainOrigin`, `auth`, `accountsDb`, `setUpUsers`, `closeUsers`, `identify`, `countAccounts`, `REJECTION_CODES`, `RejectionCode`, `AccountRejected`, `createAccount`, `createFirstAdmin`, `Account`, `listAccounts`, `countAdmins`, `AccountChange`, `protectLastAdmin`, `createApiKey`, `deleteApiKey` |
 
 ## `@okfmono/okf-comments`
 
@@ -119,7 +120,7 @@ State: 2026-12-06.
 | Module | What | Exports |
 | --- | --- | --- |
 | `paths.ts` | addresses of accounts, of the style variants, of the status, of the favorites and of the comments | `ACCOUNT_PATHS`, `STYLE_PATHS`, `STATUS_PATH`, `FAVORITES_PATH`, `COMMENTS_PATH`, `signInPath`, `safeReturn`, `withNotice`, `PLUGINS_PATH`, `PLUGIN_FILES`, `pluginArchivePath` |
-| `instance.ts` | setup from the environment, once per process, with the places of comments and ratings | `identityPlaces`, `ENV`, `USERS_DIRECTORY`, `STYLES_DIRECTORY`, `InstanceOptions`, `InstanceSetup`, `mainUrl`, `setupToken`, `syncToken`, `configureInstance`, `setUpInstance`, `resetInstanceSetup` |
+| `instance.ts` | setup from the environment, once per process, with the places of comments and ratings | `identityPlaces`, `ENV`, `USERS_DIRECTORY`, `STYLES_DIRECTORY`, `InstanceOptions`, `InstanceSetup`, `mainUrl`, `extraOrigins`, `limitsFromEnv`, `setupToken`, `syncToken`, `configureInstance`, `setUpInstance`, `resetInstanceSetup` |
 | `session.ts` | who calls, and the gate of a page | `currentVisitor`, `pageRequires` |
 | `actions.ts` | the work of the forms | `firstAdminAction`, `createAccountAction`, `setRoleAction`, `setPasswordAction`, `banAction`, `removeAccountAction`, `createApiKeyAction`, `revokeApiKeyAction`, `readNowAction`, `rateAction` |
 | `auth-route.ts` | the routes of Better Auth | `authRoute` |
@@ -268,7 +269,9 @@ State: 2026-12-06.
 | `packages/okf-react/test/labels.test.ts` | the labels |
 | `packages/okf-react/test/search-field.test.tsx` | the search before any click: the closed magnifier |
 | `packages/okf-react/test/accounts.test.tsx` | the components of accounts and tokens |
-| `packages/okf-accounts/test/accounts.test.ts` | roles, the first admin, accounts, the last admin, API keys, who sends a request |
+| `packages/okf-accounts/test/accounts.test.ts` | roles, the first admin, accounts, the last admin, API keys, who sends a request, trusted origins, the sign-in limit per user name |
+| `packages/okf-accounts/test/limits.test.ts` | the request limits and running MCP requests |
+| `packages/okf-accounts/test/origins.test.ts` | the check of the origin outside the test mode of Better Auth |
 | `packages/okf-comments/test/comments.test.ts` | the checks, the roles, replies, states and the earlier table of the comments |
 | `packages/okf-mcp/test/mcp.test.ts` | the MCP server with modern and older clients, and its comment tools |
 | `packages/okf-plugins/test/plugins.test.ts` | the zip file, the links of a body, the plugins, their files, the marketplaces, the instructions |
@@ -277,10 +280,12 @@ State: 2026-12-06.
 | `packages/okf-next/test/contract.test.ts` | the own address, llms.txt, OpenAPI, the instructions for agents |
 | `packages/okf-next/test/mcp-comments.test.ts` | the comments of the MCP tools with real accounts |
 | `packages/okf-next/test/version.test.ts` | the commit and the time of the build |
-| `packages/okf-next/test/sync-route.test.ts` | `POST /sync` |
+| `packages/okf-next/test/sync-route.test.ts` | `POST /sync`, its trusted origins and its limit |
+| `packages/okf-next/test/mcp-route.test.ts` | the limit of MCP per agent account |
+| `packages/okf-next/test/instance-env.test.ts` | trusted origins and limits from the environment |
 | `packages/okf-react/test/comment-list.test.tsx` | the address of the place of a comment |
 | `packages/okf-react/test/comment-place.test.ts` | finding a place again by its excerpt |
-| `packages/okf-next/test/comments-route.test.ts` | the routes of the comments |
+| `packages/okf-next/test/comments-route.test.ts` | the routes of the comments, their limit |
 | `apps/bundle-viewer/test/contract.test.ts` | the list of routes against the route files, the three descriptions |
 | `packages/okf-react/test/tags.test.tsx` | the tag cloud and the pages of a tag |
 | `packages/okf-react/test/reading.test.tsx` | the components |

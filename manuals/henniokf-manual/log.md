@@ -1,5 +1,8 @@
 # Changes to this bundle
 
+## 2026-12-12
+* **Update**: [Settings](installation/settings.md) names `OKF_TRUSTED_ORIGINS` and the five request limits.
+
 ## 2026-12-11
 * **Update**: `warning-block.png` shows the safety message in its current form.
 * **Update**: [Layout](admins/layout.md) names the tab Safety messages of the editor, with folding and the sign of a notice.

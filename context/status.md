@@ -718,6 +718,22 @@ bundles of an agent today, so this shows nowhere.
   `hazard-box`, the tab "Safety messages" and the preview of the editor.
 - **OKF Viewer:** `CollapsibleHazards` in the layout.
 
+## 2026-12-12: trusted origins and request limits
+
+- **Decision 78:** the two urgent points of small effort of the security
+  audit (determination GG).
+- **`@okfmono/okf-accounts`:** `limits` with the sliding window, the MCP
+  requests at the same time and the answer 429, `trustedOrigins()`, the
+  sign-in limit per user name.
+- **`@okfmono/okf-next`:** `OKF_TRUSTED_ORIGINS` and the five limits in
+  the environment, 429 in the routes of MCP, comments and `/sync`, which
+  checks `Origin` against the trusted origins.
+- **OKF Viewer:** the upload of a cover image is limited, Compose passes
+  `OKF_TRUSTED_ORIGINS`, the browser tests set high limits.
+- Open from the audit: private access, admin authentication, a Content
+  Security Policy, scopes of agent keys, a log of security events, the
+  checks in CI.
+
 ## Open
 
 - Embeds: no embed across bundles and none of an address in the web. A

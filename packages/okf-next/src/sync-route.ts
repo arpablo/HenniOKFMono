@@ -1,6 +1,7 @@
 import { bearerToken, secretEquals } from "@okfmono/okf-accounts/http";
 import { can } from "@okfmono/okf-accounts/roles";
-import { identify } from "@okfmono/okf-accounts/users";
+import { hit, tooManyRequests } from "@okfmono/okf-accounts/limits";
+import { identify, isTrustedOrigin } from "@okfmono/okf-accounts/users";
 import { ENV, syncToken } from "./instance";
 
 /**
@@ -15,7 +16,9 @@ import { ENV, syncToken } from "./instance";
  * The answer names each source with its state (`read`, `cached` or
  * `failed`, `syncSourceState()`), so that a script sees a source that was
  * not fetched although the reading as a whole succeeded. The reason of a
- * failure stands on the status page, not in the answer.
+ * failure stands on the status page, not in the answer. Readings are limited
+ * per instance (`sync` of `@okfmono/okf-accounts/limits`); one more is
+ * refused with 429.
  *
  * - `app/sync/route.ts`: `export const { POST } = syncRoute({ prepare, read })`
  */
@@ -70,16 +73,11 @@ function tokenInAddress(request: Request): boolean {
   return [...query.keys()].some((k) => TOKEN_NAMES.has(k.toLowerCase()));
 }
 
-/** Whether the origin of a browser request is the address it was sent to. */
+/** Whether the origin of a browser request is one the accounts trust. */
 function sameOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
   if (origin === null) return true;
-  const hosts = [request.headers.get("host"), request.headers.get("x-forwarded-host")];
-  try {
-    return hosts.includes(new URL(origin).host);
-  } catch {
-    return false;
-  }
+  return isTrustedOrigin(origin);
 }
 
 async function refusal(request: Request): Promise<Response | null> {
@@ -115,6 +113,12 @@ export function syncRoute(options: SyncRouteOptions) {
       await options.prepare?.();
       const refused = await refusal(request);
       if (refused) return refused;
+      const limited = hit("sync", "instance");
+      if (!limited.ok) {
+        return tooManyRequests(limited.retryAfter, {
+          error: "Too many readings; please wait a moment.",
+        });
+      }
       try {
         const { run, results = [] } = await options.read();
         if (!run || run.failure) {
