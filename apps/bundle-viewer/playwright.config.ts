@@ -74,6 +74,10 @@ export default defineConfig({
       OKF_URL: `http://localhost:${PORT}`,
       // The tests sign in more often within seconds than a human ever would.
       OKF_SIGN_IN_LIMIT: "100000",
+      OKF_ACCOUNT_SIGN_IN_LIMIT: "100000",
+      OKF_COMMENT_LIMIT: "100000",
+      OKF_UPLOAD_LIMIT: "100000",
+      OKF_SYNC_LIMIT: "100000",
     },
   },
 });

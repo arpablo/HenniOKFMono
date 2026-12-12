@@ -189,7 +189,7 @@ export function registerCommentTools(
         bundle: z.string().describe("The slug of the bundle."),
         route: z
           .string()
-          .describe("The route of the page, as search or bundle_outline give it."),
+          .describe("The route of the page, as search or bundle_overview give it."),
         text,
       }),
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },

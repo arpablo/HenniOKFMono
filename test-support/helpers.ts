@@ -98,13 +98,19 @@ export async function setAccounts(
 ): Promise<() => void> {
   const { clearAccountsConfig, configureAccounts } =
     await import("@okfmono/okf-accounts/users");
+  const { configureLimits } = await import("@okfmono/okf-accounts/limits");
   configureAccounts({
     directory: () => dir,
     url: () => new URL("http://localhost"),
     secret: () => secret,
     appName: "OKF test",
   });
-  return clearAccountsConfig;
+  // Every test starts with the default limits and no counts.
+  configureLimits();
+  return () => {
+    clearAccountsConfig();
+    configureLimits();
+  };
 }
 
 /**

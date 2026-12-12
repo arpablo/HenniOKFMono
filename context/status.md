@@ -718,6 +718,88 @@ bundles of an agent today, so this shows nowhere.
   `hazard-box`, the tab "Safety messages" and the preview of the editor.
 - **OKF Viewer:** `CollapsibleHazards` in the layout.
 
+## 2026-12-12: trusted origins and request limits
+
+- **Decision 78:** the two urgent points of small effort of the security
+  audit (determination GG).
+- **`@okfmono/okf-accounts`:** `limits` with the sliding window, the MCP
+  requests at the same time and the answer 429, `trustedOrigins()`, the
+  sign-in limit per user name.
+- **`@okfmono/okf-next`:** `OKF_TRUSTED_ORIGINS` and the five limits in
+  the environment, 429 in the routes of MCP, comments and `/sync`, which
+  checks `Origin` against the trusted origins.
+- **OKF Viewer:** the upload of a cover image is limited, Compose passes
+  `OKF_TRUSTED_ORIGINS`, the browser tests set high limits.
+- Open from the audit: private access, admin authentication, a Content
+  Security Policy, scopes of agent keys, a log of security events, the
+  checks in CI.
+
+## 2026-12-12: a new password twice
+
+- **Decision 79:** every form that sets a password asks for it twice.
+- **`@okfmono/okf-accounts`:** the rejection code `passwordMismatch`.
+- **`@okfmono/okf-react`:** the field "Repeat the password" in the four
+  forms, labels in English and German.
+- **`@okfmono/okf-next`:** the actions compare `passwordRepeat`.
+- **OKF Viewer:** browser tests for a differing repetition.
+
+## 2026-12-12: signing up, e-mail and a forgotten password
+
+- **Decision 80:** self-registration by configuration, off by default
+  (determination GH).
+- **`@okfmono/okf-accounts`:** signing up with a confirmed address, the
+  approval by an admin, a forgotten password, a new address, an address
+  given by the admin, an optional captcha, the delivery of e-mail as a
+  function of the application.
+- **`@okfmono/okf-next`:** `mail` with SMTP over Nodemailer, the
+  variables `OKF_SIGN_UP`, `OKF_SMTP_*`, `OKF_MAIL_*`, `OKF_CAPTCHA*`,
+  the pages to sign up, for a forgotten password and a new one,
+  `approveAction()`.
+- **`@okfmono/okf-react`:** the forms to sign up and for a new
+  password, the own address, the approval in the user management,
+  `captcha`.
+- **OKF Viewer:** the routes `/sign-up`, `/forgot-password`,
+  `/reset-password`; tried in Chromium against a local mail server.
+- Open: no browser test of these pages, no test against a real mail
+  provider or a captcha service, mails of an approval in the language of
+  the admin.
+
+## 2026-12-12: fewer and stronger MCP tools
+
+- **Decision 81:** after the tools of another MCP server for OKF bundles
+  (determination GI).
+- **`@okfmono/okf-mcp`:** the description of `search` names the bundles,
+  types and tags; `search` with `tags` and without words;
+  `bundle_overview`; `recent_changes`; `read_page` with `section`,
+  `sections` and `siblings`. `page_links`, `bundle_outline`, `list_tags`
+  and `pages_with_tag` are gone, nine tools of reading remain.
+- **`@okfmono/okf-index`:** `recent` with `recentPages()`.
+- Open: `recent_changes` does not read `log.md`; the tools are not tried
+  with a small model.
+
+## 2026-12-12: the reason of a passkey that was not added
+
+- On the VPS adding a passkey on an iPad failed with "That did not
+  work." Better Auth adds a passkey only within a day of signing in
+  (`freshAge`, `SESSION_NOT_FRESH`), reproduced locally. Determination
+  GJ.
+- **`@okfmono/okf-react`:** the reason of the device or the server, and
+  "Sign in again" for a sign-in older than a day.
+- **OKF Viewer:** a browser test adds a passkey with a virtual
+  authenticator.
+
+## 2026-12-12: saving a layout, and the title of the library
+
+- The editor of a style variant has "Save", which writes over the custom
+  variant that applies, and "Save as new layout", which asks for a name
+  no variant has. A shipped variant has only the second (the user,
+  2026-12-12, determination GK).
+- The admin sets or removes the title of the library at the top of
+  `/settings/folders` (`setLibraryTitle()`, `LibraryTitleForm`). Without
+  a title the viewer is called OKF Viewer. A copy of `library.json`
+  seeded before the example libraries were renamed keeps the title "OKF
+  examples" until the admin removes or changes it there.
+
 ## Open
 
 - Embeds: no embed across bundles and none of an address in the web. A
@@ -761,8 +843,9 @@ bundles of an agent today, so this shows nowhere.
 - A dark variant of the tokens.
 - Publishing the packages to a registry.
 - Search: stemming.
-- Accounts: passkeys are built but not tested in a browser; no sign-in
-  through another provider, no reset of a forgotten password; the
+- Accounts: passkeys are tested only with a virtual authenticator of
+  Chromium; no sign-in
+  through another provider; the
   transport HTTP+SSE of MCP is not served; MCP is tested with the clients of the SDK, not with Claude
   Code or another agent; agents see every bundle of the index.
 - A view of the ratings of all accounts;

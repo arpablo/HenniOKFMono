@@ -126,11 +126,10 @@ tools write, and only comments.
 | Tool | When |
 | --- | --- |
 | \`list_bundles\` | at the start: which bundles are there, with title, description, page count and conformance |
-| \`search\` | the full-text search over every bundle or one, with \`type\` and \`current\` |
-| \`bundle_outline\` | the folders and pages of a bundle in reading order, to find where a subject stands |
-| \`read_page\` | read a page: the whole file with its facts (kind, type, status, trust tier, due for review, replacement, tags, links) |
-| \`page_links\` | the pages a page links to and those that link to it |
-| \`list_tags\`, \`pages_with_tag\` | find pages by the tags of their front matter |
+| \`search\` | find pages: by words, and by \`bundle\`, \`type\`, \`tags\` and \`current\`; its description names the bundles, types and tags there are |
+| \`bundle_overview\` | the map of a bundle: its counts, types, tags, findings, and its folders and pages in reading order |
+| \`read_page\` | read a page: the whole file with its facts (kind, type, status, trust tier, due for review, replacement, tags, links, siblings, sections); \`section\` gives one section only |
+| \`recent_changes\` | the pages changed last, of every bundle or one, with \`since\` |
 | \`list_findings\` | what a bundle does not follow of OKF or of the profile, per finding the code, severity, rule, file, route, line and text; narrow it with \`severity\`, \`code\` or \`route\` |${row(
     extensions.has("scp"),
     "| `find_concept` | in a bundle with the OKF Structured Concept Profile: every page of a concept id |",
@@ -160,7 +159,7 @@ makes plugins for Claude Code and Codex from them, without a key.
     : ""
 }# Reading well
 
-1. **Orient.** \`list_bundles\`, then \`bundle_outline\` of the bundle the
+1. **Orient.** \`list_bundles\`, then \`bundle_overview\` of the bundle the
    question concerns, or \`search\` with the terms of the question.
 2. **Read the page, not only the excerpt.** Take your answer from
    \`read_page\`.

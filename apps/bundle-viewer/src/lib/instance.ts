@@ -1,5 +1,17 @@
 import { setUpInstance } from "@okfmono/okf-next/instance";
+import { LOCALE_COOKIE, localeOf, texts } from "../i18n/server";
 import { dataDirectory } from "./config";
+
+/** The language of a request for an e-mail: the chosen one, else the browser's. */
+function mailLabels(headers: Headers | null) {
+  const cookie = headers?.get("cookie") ?? "";
+  const chosen = cookie.match(new RegExp(`(?:^|;\\s*)${LOCALE_COOKIE}=(en|de)(?:;|$)`))?.[1];
+  return texts(
+    chosen === "de" || chosen === "en"
+      ? chosen
+      : localeOf(headers?.get("accept-language") ?? null),
+  );
+}
 
 /**
  * Accounts and comments in `users/` of the data directory. `OKF_URL` is the
@@ -13,4 +25,5 @@ export const ensureInstance = () =>
     dataDirectory: dataDirectory(),
     appName: "OKF Viewer",
     fallbackUrl: FALLBACK_URL,
+    mailLabels,
   });

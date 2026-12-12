@@ -5,6 +5,7 @@ import {
   countAccounts,
   setUpUsers,
 } from "@okfmono/okf-accounts/users";
+import { type LimitsConfig, configureLimits } from "@okfmono/okf-accounts/limits";
 import { adoptPlaces } from "@okfmono/okf-comments/adopt";
 import { configurePlaces } from "@okfmono/okf-comments/places";
 import {
@@ -14,6 +15,14 @@ import {
   pageIdentity,
 } from "@okfmono/okf-index/identity";
 import { configureStyles } from "@okfmono/okf-styles/store";
+import {
+  type CaptchaProvider,
+  type SignUpMode,
+  isSignUpMode,
+} from "@okfmono/okf-accounts/roles";
+import { type CaptchaConfig } from "@okfmono/okf-accounts/users";
+import { okfEn } from "@okfmono/okf-react/labels-en";
+import { type MailLabels, smtpFromEnv, smtpMail } from "./mail";
 
 /**
  * The configuration of accounts and comments from the environment, done
@@ -24,7 +33,14 @@ import { configureStyles } from "@okfmono/okf-styles/store";
  *   the address of the development server applies.
  * - `OKF_AUTH_SECRET`: the session secret, at least 32 characters; without
  *   it one is generated in `users/secret`.
+ * - `OKF_TRUSTED_ORIGINS`: further origins from which a browser may sign
+ *   in, separated by commas; without it only the origin of `OKF_URL` is
+ *   trusted.
  * - `OKF_SIGN_IN_LIMIT`: sign-in attempts per minute and address.
+ * - `OKF_ACCOUNT_SIGN_IN_LIMIT`, `OKF_MCP_LIMIT`, `OKF_COMMENT_LIMIT`,
+ *   `OKF_SYNC_LIMIT`, `OKF_UPLOAD_LIMIT`: the request limits per minute of
+ *   `@okfmono/okf-accounts/limits` (per user name, per agent account, per
+ *   account, per instance, per account); without them its defaults apply.
  * - `OKF_SETUP_TOKEN`: the token that creates the first admin in the form of
  *   the page to sign in, while there is no account.
  * - `OKF_STYLE`: the style variant that applies while the admin has chosen
@@ -32,6 +48,14 @@ import { configureStyles } from "@okfmono/okf-styles/store";
  *   directory.
  * - `OKF_SYNC_TOKEN`: the instance token with which a script reads the
  *   sources anew at `POST /sync`, as bearer token.
+ * - `OKF_SIGN_UP`: who may create an account: `off` (only the admin, the
+ *   default), `approval` (anyone with a confirmed e-mail address, after the
+ *   approval of an admin) or `open` (anyone with a confirmed address). It
+ *   needs the delivery of e-mail of `./mail` (`OKF_SMTP_HOST` and more);
+ *   without it signing up stays off.
+ * - `OKF_CAPTCHA`, `OKF_CAPTCHA_SITE_KEY`, `OKF_CAPTCHA_SECRET`: a captcha
+ *   in front of signing up and a forgotten password: `turnstile`
+ *   (Cloudflare) or `hcaptcha`, with the two keys of the service.
  *
  * Comments and ratings hang on the lasting identity of a page, which the
  * index gives (`identityPlaces`); the application calls `adoptPlaces()` of
@@ -50,9 +74,19 @@ export const ENV = {
   url: "OKF_URL",
   authSecret: "OKF_AUTH_SECRET",
   signInLimit: "OKF_SIGN_IN_LIMIT",
+  trustedOrigins: "OKF_TRUSTED_ORIGINS",
+  accountSignInLimit: "OKF_ACCOUNT_SIGN_IN_LIMIT",
+  mcpLimit: "OKF_MCP_LIMIT",
+  commentLimit: "OKF_COMMENT_LIMIT",
+  syncLimit: "OKF_SYNC_LIMIT",
+  uploadLimit: "OKF_UPLOAD_LIMIT",
   setupToken: "OKF_SETUP_TOKEN",
   style: "OKF_STYLE",
   syncToken: "OKF_SYNC_TOKEN",
+  signUp: "OKF_SIGN_UP",
+  captcha: "OKF_CAPTCHA",
+  captchaSiteKey: "OKF_CAPTCHA_SITE_KEY",
+  captchaSecret: "OKF_CAPTCHA_SECRET",
 } as const;
 
 /** The directory of the accounts in the data directory. */
@@ -70,6 +104,11 @@ export type InstanceOptions = {
   appName: string;
   /** The address while `OKF_URL` is missing, such as that of the development server. */
   fallbackUrl: string;
+  /**
+   * The labels of the language of a request, for the texts of e-mails;
+   * omitted, English. Without a request (`null`) the default language.
+   */
+  mailLabels?: (headers: Headers | null) => MailLabels;
   env?: Env;
 };
 
@@ -92,6 +131,29 @@ export function mainUrl(fallbackUrl: string, env: Env = process.env): URL {
   return new URL(fallbackUrl);
 }
 
+/** The further trusted origins of `OKF_TRUSTED_ORIGINS`, as written. */
+export function extraOrigins(env: Env = process.env): string[] {
+  return (value(env, ENV.trustedOrigins) ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+/** The request limits of the environment; an absent or invalid value keeps the default. */
+export function limitsFromEnv(env: Env = process.env): LimitsConfig {
+  const n = (name: string) => {
+    const v = Number(value(env, name));
+    return Number.isInteger(v) && v >= 1 ? v : undefined;
+  };
+  return {
+    accountSignIn: n(ENV.accountSignInLimit),
+    mcp: n(ENV.mcpLimit),
+    comments: n(ENV.commentLimit),
+    sync: n(ENV.syncLimit),
+    uploads: n(ENV.uploadLimit),
+  };
+}
+
 /** The setup token, or null while it is not set. */
 export function setupToken(env: Env = process.env): string | null {
   return value(env, ENV.setupToken);
@@ -102,11 +164,38 @@ export function syncToken(env: Env = process.env): string | null {
   return value(env, ENV.syncToken);
 }
 
+/** The mode of signing up as written in `OKF_SIGN_UP`; anything else is `off`. */
+export function signUpFromEnv(env: Env = process.env): SignUpMode {
+  const v = value(env, ENV.signUp)?.toLowerCase();
+  return isSignUpMode(v) ? v : "off";
+}
+
+/** The captcha of the environment, or null while the service or a key is missing. */
+export function captchaFromEnv(env: Env = process.env): CaptchaConfig | null {
+  const raw = value(env, ENV.captcha)?.toLowerCase();
+  const provider: CaptchaProvider | null =
+    raw === "turnstile" || raw === "hcaptcha" ? raw : null;
+  const siteKey = value(env, ENV.captchaSiteKey);
+  const secretKey = value(env, ENV.captchaSecret);
+  return provider && siteKey && secretKey ? { provider, siteKey, secretKey } : null;
+}
+
 export function configureInstance(options: InstanceOptions): void {
   const env = options.env ?? process.env;
+  const smtp = smtpFromEnv(env);
+  const mail = smtp
+    ? smtpMail(smtp, { appName: options.appName, labels: options.mailLabels ?? (() => okfEn) })
+    : null;
+  const signUp = signUpFromEnv(env);
+  if (signUp !== "off" && !mail) {
+    console.warn(
+      `${ENV.signUp}=${signUp} needs the delivery of e-mail (OKF_SMTP_HOST and a sender); signing up stays off.`,
+    );
+  }
   configureAccounts({
     directory: () => path.join(options.dataDirectory, USERS_DIRECTORY),
     url: () => mainUrl(options.fallbackUrl, env),
+    trustedOrigins: () => extraOrigins(env),
     secret: () => {
       const s = value(env, ENV.authSecret);
       return s && s.length >= SECRET_MIN_LENGTH ? s : null;
@@ -116,7 +205,11 @@ export function configureInstance(options: InstanceOptions): void {
       return Number.isInteger(n) && n >= 1 ? n : 30;
     },
     appName: options.appName,
+    signUp: () => signUp,
+    mail: () => mail,
+    captcha: () => captchaFromEnv(env),
   });
+  configureLimits(limitsFromEnv(env));
   configurePlaces(identityPlaces);
   configureStyles({
     directory: path.join(options.dataDirectory, STYLES_DIRECTORY),

@@ -1,4 +1,5 @@
 import type { SignedIn } from "@okfmono/okf-accounts/roles";
+import { hit, tooManyRequests } from "@okfmono/okf-accounts/limits";
 import { identify } from "@okfmono/okf-accounts/users";
 import {
   changeComment,
@@ -16,7 +17,9 @@ import { type CommentList, CommentRejected, isState } from "@okfmono/okf-comment
  * separated by commas): a user gets his own, the admin every one. POST
  * creates a comment, PATCH replies to one or archives and reopens it. All
  * need the permission `comment` and come through a session, not an API
- * key. `prepare` runs before each request; `pageTitle` gives the title of a
+ * key. Writing (POST and PATCH) is limited per account (`comments` of
+ * `@okfmono/okf-accounts/limits`), one more is refused with 429 and the
+ * reason `tooMany`. `prepare` runs before each request; `pageTitle` gives the title of a
  * page from the index, null when there is none. The messages stay English;
  * `reason` names the label of the dialog.
  *
@@ -36,6 +39,16 @@ const json = (body: unknown, status = 200) =>
 
 const refused = (status: number, reason: string, error: string) =>
   json({ error, reason }, status);
+
+/** Null, or the answer 429 when the account wrote too much in the last minute. */
+function overLimit(who: SignedIn): Response | null {
+  const result = hit("comments", who.id);
+  if (result.ok) return null;
+  return tooManyRequests(result.retryAfter, {
+    error: "Too many comments; please wait a moment.",
+    reason: "tooMany",
+  });
+}
 
 /** The account, or the answer for a guest (401) or one without `comment` (403). */
 async function commenter(request: Request): Promise<SignedIn | Response> {
@@ -97,6 +110,8 @@ export function commentsRoute(pageTitle: PageTitle, prepare?: Prepare) {
       await prepare?.();
       const who = await commenter(request);
       if (who instanceof Response) return who;
+      const limited = overLimit(who);
+      if (limited) return limited;
       try {
         const input = await body(request);
         const { bundle, route } = (input ?? {}) as { bundle?: unknown; route?: unknown };
@@ -125,6 +140,8 @@ export function commentRoute(prepare?: Prepare) {
       if (!/^[1-9][0-9]{0,9}$/.test(raw)) {
         return refused(404, "notFound", "This comment does not exist.");
       }
+      const limited = overLimit(who);
+      if (limited) return limited;
       try {
         return json(await changeComment(who, Number(raw), await body(request)));
       } catch (error) {

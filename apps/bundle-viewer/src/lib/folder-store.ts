@@ -10,7 +10,8 @@ import { readStoredText, writeWhole } from "./store";
  * The folders of `library.json` as the admin changes them on
  * `/settings/folders`: create, rename, move, choose the bundles, remove a
  * bundle that left the library, set or remove a cover image, delete with
- * the subfolders. Only the list `folders` is written; every other field
+ * the subfolders; and the title of the library. Only the list `folders`
+ * (or the field `title`) is written; every other field
  * stays as it stands. A faulty entry stays as it stands too, and a change
  * is refused when it would add a fault the list did not have; the reason
  * stays English. An uploaded cover image lies in `folder-images/` of the
@@ -112,6 +113,29 @@ function change(config: Config, run: (folders: Folder[]) => Folder[]): Folder[] 
   if (added) throw new FolderRejected(409, added);
   writeWhole(config.file, `${JSON.stringify({ ...stored.raw, folders: entries }, null, 2)}\n`);
   return next;
+}
+
+/** The longest title of the library, as `parseLibraryFile` takes it. */
+export const TITLE_LENGTH = 120;
+
+/**
+ * Sets the title of the library, or removes it when the text is empty: then
+ * the application shows its own name. Only the field `title` is written.
+ */
+export function setLibraryTitle(config: Config, raw: string): string | null {
+  const title = raw.trim();
+  if (title.length > TITLE_LENGTH || /[\r\n]/.test(title)) {
+    throw new FolderRejected(
+      400,
+      `The title has at most ${TITLE_LENGTH} characters on one line.`,
+    );
+  }
+  const stored = storedFolders(config);
+  const next: Record<string, unknown> = { ...stored.raw };
+  if (title) next.title = title;
+  else delete next.title;
+  writeWhole(config.file, `${JSON.stringify(next, null, 2)}\n`);
+  return title || null;
 }
 
 function find(folders: Folder[], id: string): Folder {

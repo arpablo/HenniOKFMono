@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { hit } from "@okfmono/okf-accounts/limits";
 import { can } from "@okfmono/okf-accounts/roles";
 import { currentVisitor } from "@okfmono/okf-next/session";
 import { format } from "@okfmono/okf-react/i18n";
@@ -19,6 +20,7 @@ import {
   renameFolder,
   setFolderBundles,
   setFolderImage,
+  setLibraryTitle,
 } from "../../../lib/folder-store";
 import { ensureInstance } from "../../../lib/instance";
 import { currentLibrary, readSoon } from "../../../lib/library";
@@ -63,6 +65,14 @@ export async function createFolderAction(before: FolderState, data: FormData) {
   });
 }
 
+export async function setTitleAction(before: FolderState, data: FormData) {
+  return asAdmin(before, (config, t) =>
+    setLibraryTitle(config, value(data, "title")) === null
+      ? t.folderSettings.titleCleared
+      : t.folderSettings.titleSaved,
+  );
+}
+
 export async function renameFolderAction(before: FolderState, data: FormData) {
   return asAdmin(before, (config, t) => {
     renameFolder(config, value(data, "id"), value(data, "name"));
@@ -78,6 +88,16 @@ export async function moveFolderAction(before: FolderState, data: FormData) {
 }
 
 export async function setImageAction(before: FolderState, data: FormData) {
+  // Uploads are limited per account before the file is read.
+  await ensureInstance();
+  const who = await currentVisitor();
+  if (who && !hit("uploads", who.id).ok) {
+    const { t } = await getTexts();
+    return {
+      error: t.folderSettings.refused,
+      detail: "Too many uploads; please wait a minute.",
+    };
+  }
   const file = data.get("image");
   const bytes =
     file instanceof File ? new Uint8Array(await file.arrayBuffer()) : new Uint8Array();

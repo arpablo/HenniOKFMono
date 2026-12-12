@@ -104,6 +104,42 @@ export function NewFolder({
   );
 }
 
+/**
+ * The title of the library: the name in the header, on the start page and in
+ * the tab of the browser. Empty, the application shows its own name.
+ */
+export function LibraryTitleForm({
+  title,
+  fallback,
+  maxLength,
+  action,
+  t,
+}: { title: string; fallback: string; maxLength: number; action: FolderAction } & T) {
+  const F = t.folderSettings;
+  const [state, submit, busy] = useActionState<FolderState, FormData>(action, null);
+  return (
+    <form action={submit} aria-label={F.libraryTitle} className="okf-form">
+      <label className="okf-field">
+        <span className="okf-field__label">{F.libraryTitle}</span>
+        <input
+          name="title"
+          maxLength={maxLength}
+          defaultValue={title}
+          placeholder={fallback}
+          className="okf-input"
+        />
+        <span className="okf-field__hint">{F.libraryTitleHint}</span>
+      </label>
+      <div className="okf-row-actions">
+        <button type="submit" disabled={busy} className="okf-button">
+          {F.saveTitle}
+        </button>
+      </div>
+      <Message state={state} />
+    </form>
+  );
+}
+
 export function NameForm({
   id,
   name,

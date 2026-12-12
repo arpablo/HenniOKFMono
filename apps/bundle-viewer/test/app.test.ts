@@ -38,6 +38,7 @@ import {
   renameFolder,
   setFolderBundles,
   setFolderImage,
+  setLibraryTitle,
   storedFolders,
 } from "../src/lib/folder-store";
 import { parseLibraryFile } from "../src/lib/library-file";
@@ -675,6 +676,22 @@ describe("the folders in the data directory", () => {
     });
     expect(folders.find((f) => f.id === "work")?.bundles).toEqual(["notes"]);
     expect(status(() => renameFolder(config, "nothing", "X"))).toBe(404);
+  });
+
+  it("set the title of the library, and remove it so that the name of the viewer applies", async () => {
+    const { dir, config } = await ready();
+    const file = path.join(dir, "data", "library.json");
+    const read = () => JSON.parse(fs.readFileSync(file, "utf8"));
+    const folders = read().folders;
+    expect(setLibraryTitle(config, "  House handbook ")).toBe("House handbook");
+    expect(read()).toMatchObject({ title: "House handbook", folders });
+    expect(parseLibraryFile(fs.readFileSync(file, "utf8")).title).toBe("House handbook");
+    expect(status(() => setLibraryTitle(config, "x".repeat(121)))).toBe(400);
+    expect(status(() => setLibraryTitle(config, "two\nlines"))).toBe(400);
+    expect(setLibraryTitle(config, "   ")).toBeNull();
+    expect("title" in read()).toBe(false);
+    expect(read().folders).toEqual(folders);
+    expect(parseLibraryFile(fs.readFileSync(file, "utf8")).title).toBeNull();
   });
 
   it("keep a bundle that left the library until it is removed, and faulty entries", async () => {

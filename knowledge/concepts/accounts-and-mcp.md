@@ -3,7 +3,7 @@ type: Concept
 title: Accounts, comments and MCP
 description: The three roles of an application - users comment, admins manage accounts, agents read over MCP with an API key and comment there - and how the packages okf-accounts, okf-comments, okf-mcp, okf-next and the components share the work.
 tags: [concept, accounts, roles, comments, mcp, agents, security]
-generated: { by: claude-code/2.1.337, at: "2026-12-10T11:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-12T09:00:00Z" }
 ---
 
 # The roles
@@ -79,11 +79,20 @@ and a copy of the concept in another bundle shows how many there are.
 
 - Passwords, sessions, passkeys and API keys are kept by Better Auth;
   keys only as a hash. No secret goes into a log or an address.
-- No self-registration; the first admin only with the setup token; the
-  last admin stays.
-- Signing in is limited per minute and address (`OKF_SIGN_IN_LIMIT`).
-- Requests with a cookie must come from the address they go to; server
-  actions of Next.js check the origin themselves.
+- No self-registration unless `OKF_SIGN_UP` and a mail server allow it.
+  Then every account that signs itself up confirms its e-mail address
+  first, and with `approval` waits, banned, until an admin approves it.
+  The answer of signing up and of a forgotten password does not tell
+  whether an address is known, and both can sit behind a captcha. The
+  first admin only with the setup token; the last admin stays.
+- Signing in is limited per minute and address (`OKF_SIGN_IN_LIMIT`)
+  and per minute and user name (`OKF_ACCOUNT_SIGN_IN_LIMIT`).
+- MCP, writing comments, `POST /sync` and uploads are limited per
+  minute, and an agent account runs at most 4 MCP requests at the same
+  time. One request more gets 429 with `Retry-After`.
+- Requests with a cookie must come from the origin of `OKF_URL` or from
+  one of `OKF_TRUSTED_ORIGINS`, never from an origin taken from the
+  headers. Server actions of Next.js check the origin themselves.
 - MCP takes only an API key, never a session cookie, and only POST; 401,
   403, 413 and 503 come before the server sees the request.
 - A return address after signing in is only a path of the application.
@@ -97,8 +106,9 @@ and a copy of the concept in another bundle shows how many there are.
 
 # Open
 
-- Sign-in through another provider and the reset of a forgotten password
-  are not built.
+- Sign-in through another provider, such as GitHub or Google, is not
+  built. The delivery of e-mail is tested against a local mail server
+  only, not against a provider.
 - Passkeys are not tested in a browser.
 - The transport HTTP+SSE of 2024-11-05 is not served.
 - Agents see every bundle of the index; an application can narrow it

@@ -479,6 +479,16 @@ export const okfEn = {
       wrong: "Username or password is wrong.",
       banned: "This account is banned.",
       tooMany: "Too many sign-in attempts. Please wait a minute.",
+      noAccount: "No account yet?",
+      signUp: "Sign up",
+      forgot: "Forgot your password?",
+      unverified:
+        "Please confirm your e-mail address first. The link has been sent to you again.",
+      pending: "This account is waiting for an admin to approve it.",
+      verified: "Your e-mail address is confirmed. You can sign in now.",
+      verifiedPending:
+        "Your e-mail address is confirmed. An admin still has to approve the account, and you will hear of it by e-mail.",
+      reset: "The password is set. Sign in with it now.",
     },
     firstAdmin: {
       title: "Create the first admin",
@@ -490,6 +500,34 @@ export const okfEn = {
       create: "Create",
       created: "Created. Now sign in.",
     },
+    signUp: {
+      title: "Sign up",
+      text: "Create your own account. Confirm your e-mail address with the link you receive, then sign in.",
+      textApproval:
+        "Create your own account. Confirm your e-mail address with the link you receive. An admin then approves the account.",
+      off: "Signing up is not possible here. The admin creates the accounts.",
+      name: "Name",
+      email: "E-mail address",
+      repeatPassword: "Repeat password",
+      submit: "Sign up",
+      done: "Almost done. Open the link in the e-mail we sent you to confirm your address.",
+      haveAccount: "Already have an account?",
+    },
+    reset: {
+      title: "Forgot password",
+      text: "Enter the e-mail address of your account. You receive a link to set a new password.",
+      off: "Without e-mail delivery the password cannot be reset here. Please ask the admin.",
+      email: "E-mail address",
+      submit: "Send link",
+      sent: "If an account has this address, a link is on its way. It is valid for one hour.",
+      newTitle: "Set a new password",
+      newText: "Choose a new password. Afterwards every session of the account is signed out.",
+      newPassword: "New password",
+      repeatPassword: "Repeat password",
+      save: "Set password",
+      invalid: "This link is invalid or expired. Ask for a new one.",
+      again: "Ask for a new link",
+    },
     account: {
       title: "Account",
       signedInAs: "Signed in as",
@@ -498,6 +536,7 @@ export const okfEn = {
       currentPassword: "Current password",
       newPassword: "New password",
       passwordHint: "At least {n} characters.",
+      repeatPassword: "Repeat the password",
       passwordChanged: "The password is changed. Other sessions are signed out.",
       passkeys: "Passkeys",
       passkeysText:
@@ -508,6 +547,21 @@ export const okfEn = {
       removePasskey: "Remove",
       passkeyFallback: "Passkey",
       passkeysNotHere: "This browser or this address cannot use passkeys.",
+      passkeyCancelled:
+        "The device did not create the passkey: it was cancelled, or the browser did not allow it. Please try again.",
+      passkeyNotFresh:
+        "To add a passkey, sign in anew: your sign-in on this device is older than a day.",
+      signInAgain: "Sign in again",
+      passkeyExists: "This device already holds a passkey for this account.",
+      passkeyFailed: "The passkey could not be added. Reason: {reason}",
+      email: "E-mail address",
+      emailText:
+        "The address is used for a forgotten password. A new address applies only once you open the link sent to it.",
+      emailNone: "No e-mail address yet.",
+      emailNew: "New e-mail address",
+      emailSave: "Send confirmation",
+      emailSent: "A link is on its way to {email}. The address changes once you open it.",
+      emailChanged: "The e-mail address is changed.",
       signOut: "Sign out",
     },
     users: {
@@ -518,6 +572,7 @@ export const okfEn = {
       name: "Name",
       username: "Username",
       initialPassword: "Initial password",
+      repeatPassword: "Repeat the password",
       role: "Role",
       create: "Create",
       created: "{name} is created.",
@@ -542,6 +597,11 @@ export const okfEn = {
       apiKeyRevoked: "The key is revoked.",
       noApiKeys: "No key.",
       defaultKeyName: "Key",
+      email: "E-mail (optional)",
+      emailUnverified: "not confirmed",
+      isPending: "waiting for approval",
+      approve: "Approve",
+      approved: "The account is approved and hears of it by e-mail.",
     },
     roles: {
       user: { name: "User", text: "reads, comments and sees the own comments" },
@@ -560,6 +620,7 @@ export const okfEn = {
       usernameInvalid:
         "The username has 3 to 30 characters: lowercase letters, digits, dot, underscore.",
       passwordTooShort: "The password needs at least {n} characters.",
+      passwordMismatch: "The two passwords differ.",
       usernameTaken: "This username already exists.",
       alreadyAccount: "There is already an account. The admin creates further ones.",
       tokenWrong: "The token is wrong.",
@@ -567,6 +628,27 @@ export const okfEn = {
       apiKeyOnlyAgent: "Only an account with the role agent gets an API key.",
       unknownRole: "This role does not exist.",
       currentPasswordWrong: "The current password is wrong.",
+      emailInvalid: "This e-mail address is not valid.",
+      emailTaken: "An account with this e-mail address already exists.",
+      captcha: "Please complete the check against bots first.",
+    },
+    mail: {
+      verify: {
+        subject: "{app}: confirm your e-mail address",
+        text: "Hello {name},\n\nplease confirm your e-mail address for {app} with this link:\n\n{url}\n\nThe link is valid for one hour. If you did not ask for it, ignore this message.",
+      },
+      reset: {
+        subject: "{app}: set a new password",
+        text: "Hello {name},\n\nwith this link you set a new password for {app}:\n\n{url}\n\nThe link is valid for one hour. If you did not ask for it, ignore this message. Your password stays as it is.",
+      },
+      approved: {
+        subject: "{app}: your account is approved",
+        text: "Hello {name},\n\nan admin approved your account {username}. You can sign in now:\n\n{url}",
+      },
+      pending: {
+        subject: "{app}: a new account waits for approval",
+        text: "{name} ({username}) signed up and confirmed the e-mail address. Approve or delete the account in the user management:\n\n{url}",
+      },
     },
   },
   styles: {
@@ -601,7 +683,7 @@ export const okfEn = {
       "Adjust colours, header and footer, fonts and form of the variant that applies and save them as a custom variant.",
     customize: "Customize the layout",
     editorText:
-      "You change the variant that applies and save the result under a name. Every change acts at once on this page and on the preview; only you see it until you save. Discard and leaving the page restore the chosen variant.",
+      "You change the variant that applies. Save writes over a layout of your own. Save as new layout keeps it and asks for a name. A shipped layout can only be saved as a new one. Every change acts at once on this page and on the preview; only you see it until you save. Discard and leaving the page restore the chosen variant.",
     editorLoading: "The editor is loading …",
     tabs: "Areas of the editor",
     tabColours: "Colours",
@@ -688,7 +770,8 @@ export const okfEn = {
     previewBadge: "Human-reviewed",
     previewPrimary: "Primary",
     previewSecondaryButton: "Secondary",
-    saveAs: "Save as …",
+    saveAs: "Save as new layout …",
+    saveAsTitle: "Save as new layout",
     save: "Save",
     discard: "Discard",
     close: "Close",
@@ -696,7 +779,7 @@ export const okfEn = {
     identifier: "Identifier",
     nameMissing: "The name needs at least one letter or digit.",
     nameTaken: "This name belongs to a shipped variant.",
-    replaces: "A custom variant with this identifier exists; saving replaces it.",
+    nameExists: "A layout of your own with this name exists already. Choose another name.",
   },
   status: {
     title: "Status",
@@ -796,6 +879,12 @@ export const okfEn = {
     orphanedCount: "{n} not in the library",
     create: "New folder",
     createButton: "Create",
+    libraryTitle: "Title of the library",
+    libraryTitleHint:
+      "It stands in the header, on the start page and in the tab of the browser. Left empty, the viewer is called OKF Viewer.",
+    saveTitle: "Save the title",
+    titleSaved: "The title is saved.",
+    titleCleared: "The title is removed. The viewer is called OKF Viewer.",
     name: "Name",
     parent: "Place",
     topLevel: "Top level",
@@ -913,6 +1002,7 @@ export const okfEn = {
       schema: "The input is not complete.",
       empty: "The comment is empty.",
       tooLarge: "The text is too long.",
+      tooMany: "Too many comments in a short time. Please wait a minute.",
     },
   },
 };

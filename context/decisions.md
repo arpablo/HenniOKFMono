@@ -413,6 +413,40 @@ On 2026-12-06:
     rule of the earlier viewer, with folding, the sign of a notice and
     the messages on harm to nature, and the editor of a variant shows
     safety messages in its preview. Determination GF.
+78. **Trusted origins and request limits after the security audit**
+    (2026-12-12): the user read the summary of `Securityaudit.md` on the
+    branch `work` and asked for its two urgent points of small effort.
+    Requests with a cookie are trusted only from the origin of `OKF_URL`
+    and from origins named explicitly, and MCP, comments, `/sync`,
+    uploads and sign-in per account get request limits with HTTP 429.
+    Determination GG.
+79. **A new password is entered twice** (2026-12-12): the user asked
+    that creating an account and changing a password need the password
+    twice. Every form that sets a password (the first admin, a new
+    account, the password the admin sets, the own password) has a field
+    `passwordRepeat`. The server actions compare it and reject with the
+    code `passwordMismatch`. The own password goes to Better Auth from the
+    browser, so that form compares before it sends.
+80. **Signing up with a confirmed address, e-mail and a forgotten
+    password** (2026-12-12): the user asked what self-registration would
+    need and then asked to build it. It is switched by configuration and
+    off by default, every account that signs itself up confirms a real
+    e-mail address, mail goes out over SMTP, and "forgot password" comes
+    with it. The sender on the VPS is a mailbox at the provider of the
+    domain over port 465, with a Gmail address and an app password as
+    the documented alternative. Sign-in through GitHub or Google is not
+    built. Determination GH.
+81. **Fewer and stronger MCP tools** (2026-12-12): the user showed the
+    tools of another MCP server for OKF bundles (eight tools for small
+    models, the vocabulary of the bundle in the description of its
+    search) and said yes to six recommendations. `search` names the
+    bundles, types and most frequent tags in its description, filters by
+    `tags` and works without words. `read_page` gives one `section` and
+    names its `sections` and `siblings`. `bundle_overview` replaces
+    `bundle_outline` and `list_tags`. `recent_changes` is new.
+    `page_links` and `pages_with_tag` are gone. A reload and a health
+    tool are not built: the application builds the index, and
+    `list_bundles` shows the state. Determination GI.
 
 ## Determined by Claude, confirmed
 
@@ -1753,4 +1787,89 @@ On 2026-12-08, confirmed with decision 47:
   safety messages. The signal word still comes from the labels, in the
   language of the reader, and not from the bundle.
 
-The next determination gets the letters GG.
+- **GG. Trusted origins and request limits** (decision 78): Better Auth
+  gets `trustedOrigins` as a list, the origin of `OKF_URL` and those of
+  `OKF_TRUSTED_ORIGINS` (separated by commas), and no longer the origins
+  of `Host` and `X-Forwarded-Host`. `POST /sync` checks `Origin` against
+  the same list. An instance that was reached under a second address
+  needs that address in `OKF_TRUSTED_ORIGINS`. While the main address
+  names the own computer (`localhost`, `127.0.0.1`, `[::1]`, also the
+  fallback without `OKF_URL`), every port of these hosts with its
+  protocol is trusted, so a clone tried out locally needs no setting
+  and no flag (the user asked about this case). The limits live in
+  `@okfmono/okf-accounts/limits`, a sliding window of one minute in the
+  memory of the process, which fits the one container of the image and
+  forgets the counts at a restart. The defaults are those of the audit:
+  5 sign-in attempts per user name (a hook before `/sign-in/username`,
+  besides the limit per address of the library), 120 MCP requests per
+  agent account (per account, not per key), 20 comments written or
+  changed per account (REST, not reading), 5 readings at `/sync` per
+  instance, 10 uploads per account (the cover image of a folder, the
+  only upload). An agent account runs at most 4 MCP requests at the same
+  time. Each limit has its variable (`OKF_ACCOUNT_SIGN_IN_LIMIT`,
+  `OKF_MCP_LIMIT`, `OKF_COMMENT_LIMIT`, `OKF_SYNC_LIMIT`,
+  `OKF_UPLOAD_LIMIT`), and a value below 1 keeps the default. The comment
+  routes answer with the reason `tooMany`, which both label sets name.
+  The upload refusal uses the existing message of the folders with an
+  English detail. The rest of the audit (private access, admin
+  authentication, CSP, scopes of keys, a log of security events) is not
+  built.
+
+- **GH. Signing up and e-mail** (decision 80): `OKF_SIGN_UP` has three
+  values, `off` (the default), `approval` and `open`, and stays `off`
+  without a mail server, with a warning at the start. An account waiting
+  for approval is banned with the reason `okf:awaiting-approval`, so the
+  session check of the admin plugin keeps it out without a new column,
+  and approving lifts that ban only. Signing in by user name stays the
+  only way, the address serves confirmation and a forgotten password.
+  The admin may give an address when creating an account, which counts
+  as confirmed. An account with a placeholder address sets one under
+  "Account" by confirming it. The mail server is configured by host,
+  port, user and password (`OKF_SMTP_*`), not by one URL, so that a
+  password needs no escaping. 465 is SSL, every other port must use
+  STARTTLS except on the own computer. Messages go out in the background
+  in the language of the request (the cookie of the viewer, then the
+  browser), with Nodemailer 10 in `@okfmono/okf-next`. The captcha is
+  optional, Cloudflare Turnstile or hCaptcha through the captcha plugin
+  of Better Auth, on signing up and asking for a new password only.
+  Signing up, asking for a new password, sending a confirmation and
+  changing the address are limited to 5 per minute and address.
+  `OKF_MAIL_NOTIFY` names one address for the admins, since the accounts
+  of admins usually have no address.
+
+- **GI. The MCP tools after decision 81**: the description of `search`
+  names at most 30 bundles, 30 types and 40 tags, the most frequent first
+  with their counts, and points to `list_bundles` or `bundle_overview`
+  for the rest. It is written for each request from the bundles the
+  caller may see. `tags` matches every tag given, in the normal form of
+  the tag cloud. With words, `current` puts a replacement in place of a
+  deprecated hit as before; without words it only leaves deprecated pages
+  out, and the excerpt of a hit is its description. `section` takes the
+  id or the words of a heading and returns that section with its heading
+  and without front matter; an unknown section is an error that names the
+  ids. Siblings are the other pages under the same node of the outline,
+  at most 50. `recent_changes` sorts by the last change of the index
+  (`generated.at`, or `timestamp`) and does not read `log.md`. The
+  number of maps and hazards in `bundle_overview` is null while their
+  extension is off.
+
+- **GJ. The reason of a passkey that was not added** (2026-12-12, after
+  a report of the user from an iPad): Better Auth keeps `freshAge` at
+  its default of one day, so adding a passkey needs a sign-in of the
+  last day. The account page names that and offers "Sign in again",
+  which signs out and returns to `/account` after signing in. Every
+  other failure shows the reason of the device or the server, such as
+  `NotAllowedError` from Safari, in place of "That did not work."
+
+- **GK. Saving a layout and the title of the library** (the user asked
+  for both on 2026-12-12; the details are Claude's): "Save" sends the
+  name and the identifier of the custom variant that applies and goes
+  back to the choice like before. "Save as new layout" refuses a name
+  whose identifier belongs to a shipped or an existing custom variant,
+  so it never writes over one; it starts with an empty name. The title
+  of the library is set on `/settings/folders`, because only that page
+  writes `library.json` besides the sources. An empty title removes the
+  field, and the name of the application applies. The title of the
+  stored copy is not changed by a migration: an admin changes it.
+
+The next determination gets the letters GL.

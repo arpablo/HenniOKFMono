@@ -108,7 +108,9 @@ test.describe("as an admin", () => {
     await page.getByRole("tab", { name: "Header and footer" }).click();
     await page.getByLabel("Name in the header").fill("House handbook");
     await expect(page.locator('[data-shell="title"]')).toHaveText("House handbook");
-    await page.getByRole("button", { name: "Save as" }).click();
+    // A shipped variant can only be saved as a new layout.
+    await expect(page.getByRole("button", { name: "Save", exact: true })).toHaveCount(0);
+    await page.getByRole("button", { name: "Save as new layout" }).click();
     const dialog = page.getByRole("dialog");
     await dialog.getByLabel("Name").fill("House");
     await dialog.getByRole("button", { name: "Save" }).click();
@@ -120,6 +122,24 @@ test.describe("as an admin", () => {
     await expect(page.locator('[data-shell="title"]')).toHaveText("House handbook");
     const listed = await (await page.request.get("/api/styles")).json();
     expect(listed.styles.map((s: { id: string }) => s.id)).toEqual(["house"]);
+
+    // A layout of its own: Save writes over it, Save as new layout asks for another name.
+    await page.goto(CHOICE);
+    await page.getByRole("link", { name: "Customize the layout" }).click();
+    await page.getByRole("tab", { name: "Header and footer" }).click();
+    await page.getByRole("textbox", { name: /^Name in the header/ }).fill("House book");
+    await page.getByRole("button", { name: "Save as new layout" }).click();
+    const again = page.getByRole("dialog");
+    await again.getByLabel("Name").fill("House");
+    await expect(again.getByText("exists already")).toBeVisible();
+    await expect(again.getByRole("button", { name: "Save" })).toBeDisabled();
+    await again.getByRole("button", { name: "Cancel" }).click();
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await expect(page).toHaveURL(CHOICE);
+    await page.goto(`${READ}/guide/setup`);
+    await expect(page.locator('[data-shell="title"]')).toHaveText("House book");
+    const kept = await (await page.request.get("/api/styles")).json();
+    expect(kept.styles.map((s: { id: string }) => s.id)).toEqual(["house"]);
 
     await page.goto(CHOICE);
     await page.getByRole("button", { name: "Delete: House" }).click();

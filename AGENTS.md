@@ -7,7 +7,7 @@ rest of the knowledge is. What is not needed for every task lies under
 
 ## Status
 
-Status 2026-12-11: **one application with accounts, the comment mode, MCP, style variants, plugins from the skills of bundles, hazards and embeds.** The packages
+Status 2026-12-12: **one application with accounts, the comment mode, MCP, style variants, plugins from the skills of bundles, hazards and embeds.** The packages
 `@okfmono/okf`, `@okfmono/okf-scp`, `@okfmono/okf-sources`, `@okfmono/okf-index` and
 `@okfmono/okf-react` (with the shared components and a style sheet for
 Tailwind CSS 4), `@okfmono/okf-styles` (the style variants and fonts), `@okfmono/okf-plugins` (plugins for Claude Code and Codex from the skills of a bundle), and `@okfmono/okf-accounts`, `@okfmono/okf-comments`,
@@ -215,8 +215,10 @@ The full list is in `context/memory.md`.
 - The packages are private and unpublished; whether and how to publish
   them to a registry is open.
 - Search: stemming is open.
-- Accounts: passkeys are not tested in a browser; no sign-in through
-  another provider, no reset of a forgotten password; the old MCP
+- Accounts: passkeys are tested only with a virtual authenticator of
+  Chromium; no sign-in through
+  another provider; e-mail is tested against a local mail server only;
+  the old MCP
   transport HTTP+SSE (2024-11-05) is not served; MCP is tested with the
   clients of the SDK only.
 - Sources: fetching from GitHub or Gitea over the network and with a token

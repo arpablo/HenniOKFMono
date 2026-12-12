@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { countAccounts, listAccounts, mainOrigin } from "@okfmono/okf-accounts/users";
+import {
+  accountEmail,
+  countAccounts,
+  listAccounts,
+  mainOrigin,
+  selfService,
+} from "@okfmono/okf-accounts/users";
 import {
   type Comment,
   commentChoices,
@@ -22,7 +28,10 @@ import {
   AccountMenu,
   type FirstAdminAction,
   FirstAdminForm,
+  ForgotPasswordForm,
+  ResetPasswordForm,
   SignInForm,
+  SignUpForm,
   type UserActions,
   UserManager,
 } from "@okfmono/okf-react/accounts";
@@ -83,9 +92,11 @@ export async function SignInPage({
   firstAdmin: FirstAdminAction;
   t: Labels;
 }) {
-  const next = safeReturn(param(await searchParams, "next")) ?? "/";
+  const query = await searchParams;
+  const next = safeReturn(param(query, "next")) ?? "/";
   if (await currentVisitor()) redirect(next);
   const A = t.accounts;
+  const service = selfService();
   if ((await countAccounts()) === 0) {
     const token = setupToken();
     return (
@@ -104,15 +115,159 @@ export async function SignInPage({
     <main className={frame}>
       <h1 className="okf-title">{A.signIn.title}</h1>
       <p className="okf-muted">{A.signIn.text}</p>
-      <SignInForm next={next} {...mainOrigin()} t={t} />
+      <SignInNotice query={query} approval={service.signUp === "approval"} t={t} />
+      <SignInForm
+        next={next}
+        {...mainOrigin()}
+        signUpHref={service.signUp !== "off" ? ACCOUNT_PATHS.signUp : undefined}
+        forgotHref={service.mail ? ACCOUNT_PATHS.forgotPassword : undefined}
+        t={t}
+      />
+    </main>
+  );
+}
+
+/**
+ * The notice above the form to sign in: after confirming an address (the
+ * link of the library returns with `notice=verified`, or with `error` when
+ * the link is invalid) and after setting a new password (`notice=reset`).
+ */
+function SignInNotice({
+  query,
+  approval,
+  t,
+}: {
+  query: Record<string, string | string[] | undefined>;
+  approval: boolean;
+  t: Labels;
+}) {
+  const S = t.accounts.signIn;
+  if (param(query, "error")) {
+    return (
+      <p className="okf-notice" data-kind="error" role="alert">
+        {t.accounts.reset.invalid}
+      </p>
+    );
+  }
+  const notice = param(query, "notice");
+  const text =
+    notice === "verified"
+      ? approval
+        ? S.verifiedPending
+        : S.verified
+      : notice === "reset"
+        ? S.reset
+        : null;
+  if (!text) return null;
+  return (
+    <p className="okf-notice" data-kind="done" role="status">
+      {text}
+    </p>
+  );
+}
+
+/** Signing up, while the instance allows it; a signed-in visitor goes to the start page. */
+export async function SignUpPage({ t }: { t: Labels }) {
+  if (await currentVisitor()) redirect("/");
+  const A = t.accounts;
+  const service = selfService();
+  return (
+    <main className={frame}>
+      <h1 className="okf-title">{A.signUp.title}</h1>
+      {service.signUp === "off" ? (
+        <p className="okf-muted">{A.signUp.off}</p>
+      ) : (
+        <>
+          <p className="okf-muted">
+            {service.signUp === "approval" ? A.signUp.textApproval : A.signUp.text}
+          </p>
+          <SignUpForm captcha={service.captcha} signInHref={ACCOUNT_PATHS.signIn} t={t} />
+        </>
+      )}
+    </main>
+  );
+}
+
+/** A forgotten password: the link goes to the e-mail address of the account. */
+export async function ForgotPasswordPage({ t }: { t: Labels }) {
+  const R = t.accounts.reset;
+  const service = selfService();
+  return (
+    <main className={frame}>
+      <h1 className="okf-title">{R.title}</h1>
+      {service.mail ? (
+        <>
+          <p className="okf-muted">{R.text}</p>
+          <ForgotPasswordForm
+            captcha={service.captcha}
+            resetPath={ACCOUNT_PATHS.resetPassword}
+            signInHref={ACCOUNT_PATHS.signIn}
+            t={t}
+          />
+        </>
+      ) : (
+        <p className="okf-muted">{R.off}</p>
+      )}
+    </main>
+  );
+}
+
+/**
+ * The new password. The link of the message passes through the library,
+ * which returns here with `token`, or with `error` when the link is invalid.
+ */
+export async function ResetPasswordPage({
+  searchParams,
+  t,
+}: {
+  searchParams: Query;
+  t: Labels;
+}) {
+  const R = t.accounts.reset;
+  const query = await searchParams;
+  const token = param(query, "token");
+  return (
+    <main className={frame}>
+      <h1 className="okf-title">{R.newTitle}</h1>
+      {token && !param(query, "error") ? (
+        <>
+          <p className="okf-muted">{R.newText}</p>
+          <ResetPasswordForm token={token} signInHref={ACCOUNT_PATHS.signIn} t={t} />
+        </>
+      ) : (
+        <p className="okf-notice" data-kind="error" role="alert">
+          {R.invalid}{" "}
+          <a href={ACCOUNT_PATHS.forgotPassword} className="okf-link">
+            {R.again}
+          </a>
+        </p>
+      )}
     </main>
   );
 }
 
 /** The own account: every signed-in role. */
-export async function AccountPage({ locale, t }: { locale: Locale; t: Labels }) {
+export async function AccountPage({
+  searchParams,
+  locale,
+  t,
+}: {
+  /** `notice=emailChanged` after the link of a new address was opened. */
+  searchParams?: Query;
+  locale: Locale;
+  t: Labels;
+}) {
   const who = await pageRequires("account", ACCOUNT_PATHS.account);
   const A = t.accounts;
+  const changed = searchParams && param(await searchParams, "notice") === "emailChanged";
+  // An agent signs in with its key and has no use for an address.
+  const email =
+    selfService().mail && who.role !== "agent"
+      ? {
+          current: await accountEmail(who.id),
+          callbackPath: `${ACCOUNT_PATHS.account}?notice=emailChanged`,
+        }
+      : undefined;
   return (
     <main className={frame}>
       <p className="okf-muted">{A.roles[who.role].name}</p>
@@ -120,7 +275,18 @@ export async function AccountPage({ locale, t }: { locale: Locale; t: Labels }) 
       <p>
         {A.account.signedInAs} <strong>{who.name}</strong> ({who.username}). {A.account.text}
       </p>
-      <AccountManager origin={mainOrigin().origin} locale={locale} t={t} />
+      {changed && (
+        <p className="okf-notice" data-kind="done" role="status">
+          {A.account.emailChanged}
+        </p>
+      )}
+      <AccountManager
+        origin={mainOrigin().origin}
+        signInAgainHref={signInPath(ACCOUNT_PATHS.account)}
+        email={email}
+        locale={locale}
+        t={t}
+      />
     </main>
   );
 }
