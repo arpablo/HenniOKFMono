@@ -3,6 +3,7 @@ import {
   ACCOUNTS,
   AS_ADMIN,
   AS_AGENT,
+  AS_READER,
   AS_USER,
   PASSWORD,
   TOKEN,
@@ -13,8 +14,8 @@ import {
 
 /**
  * Runs before all other browser tests: the first admin through the page to
- * sign in, first with a wrong, then with the right token; then a user and an
- * agent with an API key, created in the user management. The sessions are
+ * sign in, first with a wrong, then with the right token; then two users and
+ * an agent with an API key, created in the user management. The sessions are
  * remembered.
  */
 
@@ -69,7 +70,7 @@ setup("first admin, accounts and key", async ({ page, browser }) => {
   // The admin creates the further accounts.
   await page.goto("/users");
   await expect(page.locator("h1")).toHaveText("User management");
-  for (const account of [ACCOUNTS.user, ACCOUNTS.agent]) {
+  for (const account of [ACCOUNTS.user, ACCOUNTS.reader, ACCOUNTS.agent]) {
     const create = page.getByRole("form", { name: "New account" });
     await create.getByLabel("Name", { exact: true }).fill(account.name);
     await create.getByLabel("Username").fill(account.username);
@@ -96,5 +97,6 @@ setup("first admin, accounts and key", async ({ page, browser }) => {
   await expect(agent).toContainText("Browser tests");
 
   await rememberSession(browser, ACCOUNTS.user.username, AS_USER);
+  await rememberSession(browser, ACCOUNTS.reader.username, AS_READER);
   await rememberSession(browser, ACCOUNTS.agent.username, AS_AGENT);
 });

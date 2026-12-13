@@ -5,8 +5,9 @@ import { type Page, expect } from "@playwright/test";
 
 /**
  * What the browser tests of accounts share. The setup (`accounts.setup.ts`)
- * creates the first admin, a user and an agent with an API key before all
- * other tests and remembers the sessions and the key in `.data-e2e/state`.
+ * creates the first admin, a user, a second user for the reading tools and
+ * an agent with an API key before all other tests and remembers the
+ * sessions and the key in `.data-e2e/state`.
  */
 
 const PLACE = path.join(process.cwd(), ".data-e2e", "state");
@@ -19,12 +20,16 @@ export const PASSWORD = "only-for-tests-0815";
 export const ACCOUNTS = {
   admin: { name: "Ada Admin", username: "ada", role: "admin", roleName: "Admin" },
   user: { name: "Lena Reader", username: "lena", role: "user", roleName: "User" },
+  // Only `reading-tools.spec.ts` signs in as this user: other tests that open a page as
+  // Lena in parallel would land in her reading history and replace its entries.
+  reader: { name: "Rita Bookmark", username: "rita", role: "user", roleName: "User" },
   agent: { name: "Agent Seven", username: "agent7", role: "agent", roleName: "Agent" },
 } as const;
 
 /** The remembered sessions, for `test.use({ storageState })`. */
 export const AS_ADMIN = path.join(PLACE, "admin.json");
 export const AS_USER = path.join(PLACE, "user.json");
+export const AS_READER = path.join(PLACE, "reader.json");
 export const AS_AGENT = path.join(PLACE, "agent.json");
 const KEY = path.join(PLACE, "key.txt");
 
