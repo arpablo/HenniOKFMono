@@ -320,3 +320,9 @@ Use localhost as the browser origin for the virtual passkey test. The
 loopback IP works for ordinary navigation but WebAuthn rejects the IP
 as a relying party domain. For layout publication tests, check the
 server response or a separate guest session as well as the admin tab.
+
+## Private reading tools (2026-12-13)
+
+Keep history writes out of server rendering. A prefetch can render a page
+the reader never opens. Check consent again inside the write transaction
+because another tab may have paused recording.

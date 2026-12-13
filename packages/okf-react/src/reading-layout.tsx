@@ -6,6 +6,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import type { TocEntryView, TocGroupView, TocSectionView } from "@okfmono/okf-index/view";
 import {
+  ReadingMode,
   PagePanel,
   PagePanelButton,
   type PagePanelLabels,
@@ -231,7 +232,25 @@ export function ReadingLayout({
 }) {
   const pathname = usePathname();
   // Pinned on a wide screen, the panel takes a column and the view widens by it.
-  const docked = usePagePanelDocked() && panel !== undefined;
+  const [mode, setMode] = useState(false);
+  const docked = usePagePanelDocked() && panel !== undefined && !mode;
+  useEffect(() => {
+    if (!mode) return;
+    function exit(event: KeyboardEvent) {
+      if (
+        event.key === "Escape" &&
+        !event.defaultPrevented &&
+        !document.querySelector('dialog[open], [aria-modal="true"], .okf-search-field__drop') &&
+        !(
+          event.target instanceof Element &&
+          event.target.closest("input,textarea,select,[contenteditable]")
+        )
+      )
+        setMode(false);
+    }
+    window.addEventListener("keydown", exit);
+    return () => window.removeEventListener("keydown", exit);
+  }, [mode]);
   // Narrow: the drawer is closed at first, so that it does not cover the text.
   // It is open for the address it was opened at: navigating to a page closes it.
   const [drawerAt, setDrawerAt] = useState<string | null>(null);
@@ -321,173 +340,180 @@ export function ReadingLayout({
   }, [drawerOpen]);
 
   return (
-    <div
-      className={`mx-auto px-6 py-6 lg:flex lg:gap-10 lg:py-10 ${
-        docked ? "max-w-[97.5rem]" : "max-w-okf-page"
-      }`}
-    >
-      {/* The column: the contents stand fixed beside the page and scroll in
-          their own area. Folded, only a narrow strip stays, short enough to
-          need no scrolling. */}
-      <aside
-        ref={asideRef}
-        className={`hidden transition-[width] duration-300 ease-out motion-reduce:transition-none lg:block lg:shrink-0 ${
-          collapsed ? "lg:w-10" : "lg:w-72"
+    <ReadingMode.Provider value={{ active: mode, toggle: () => setMode((v) => !v) }}>
+      <div
+        className={`mx-auto px-6 py-6 lg:flex lg:gap-10 lg:py-10 ${
+          docked ? "max-w-[97.5rem]" : "max-w-okf-page"
         }`}
       >
-        {/* One container for both states, so that the width can glide. */}
-        <div
-          className={`fixed transition-[width] duration-300 ease-out motion-reduce:transition-none ${
-            collapsed
-              ? "w-10"
-              : "w-72 overflow-x-hidden overflow-y-auto overscroll-contain pr-3"
+        {/* The column: the contents stand fixed beside the page and scroll in
+          their own area. Folded, only a narrow strip stays, short enough to
+          need no scrolling. */}
+        <aside
+          ref={asideRef}
+          style={mode ? { display: "none" } : undefined}
+          className={`hidden transition-[width] duration-300 ease-out motion-reduce:transition-none lg:block lg:shrink-0 ${
+            collapsed ? "lg:w-10" : "lg:w-72"
           }`}
-          style={collapsed ? { top: tocTop } : { top: tocTop, bottom: tocBottom }}
         >
-          {collapsed ? (
-            /* The whole strip is the button: the turned word alone would be a
+          {/* One container for both states, so that the width can glide. */}
+          <div
+            className={`fixed transition-[width] duration-300 ease-out motion-reduce:transition-none ${
+              collapsed
+                ? "w-10"
+                : "w-72 overflow-x-hidden overflow-y-auto overscroll-contain pr-3"
+            }`}
+            style={collapsed ? { top: tocTop } : { top: tocTop, bottom: tocBottom }}
+          >
+            {collapsed ? (
+              /* The whole strip is the button: the turned word alone would be a
                target only a few pixels wide. */
-            <button
-              key="collapsed"
-              type="button"
-              onClick={() => setCollapsed(false)}
-              aria-expanded={false}
-              aria-label={labels.showToc}
-              className="okf-toc-appear group flex w-10 items-center gap-4 py-2 [writing-mode:vertical-rl]"
+              <button
+                key="collapsed"
+                type="button"
+                onClick={() => setCollapsed(false)}
+                aria-expanded={false}
+                aria-label={labels.showToc}
+                className="okf-toc-appear group flex w-10 items-center gap-4 py-2 [writing-mode:vertical-rl]"
+              >
+                <span className="text-xs font-semibold tracking-widest text-okf-muted uppercase transition-colors group-hover:text-okf-accent">
+                  {labels.toc}
+                </span>
+                <span className="text-xs text-okf-muted transition-colors group-hover:text-okf-accent">
+                  {labels.show}
+                </span>
+              </button>
+            ) : (
+              /* A fixed width, so that the text does not wrap while the column opens. */
+              <div key="open" className="okf-toc-appear w-[17rem]">
+                {aside}
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold tracking-widest text-okf-muted uppercase">
+                    {labels.toc}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setCollapsed(true)}
+                    aria-expanded={true}
+                    className="shrink-0 text-xs text-okf-muted transition-colors hover:text-okf-accent"
+                  >
+                    {labels.collapse}
+                  </button>
+                </div>
+                <TocList sections={sections} foldable={foldable} labels={labels} />
+              </div>
+            )}
+          </div>
+        </aside>
+
+        {/* Narrow: the reading bar that stays below the header, with its button. */}
+        <div
+          style={{ top: barTop }}
+          className={
+            mode
+              ? "hidden"
+              : "sticky z-30 -mx-6 mb-6 border-b border-okf-line bg-okf-canvas/95 px-4 py-1 backdrop-blur lg:hidden"
+          }
+        >
+          <div className="flex flex-wrap items-center gap-x-2 text-sm text-okf-muted">
+            <Link
+              href={bundleHref}
+              title={bundleTitle}
+              className="min-w-0 flex-1 wrap-anywhere text-okf-ink hover:text-okf-accent max-sm:basis-full"
             >
-              <span className="text-xs font-semibold tracking-widest text-okf-muted uppercase transition-colors group-hover:text-okf-accent">
-                {labels.toc}
+              {shortTitle ?? bundleTitle}
+            </Link>
+            {/* On a phone the bar has room for the bundle and the two buttons only. */}
+            {current && (
+              <span className="contents max-sm:hidden">
+                <span aria-hidden className="text-okf-faint">
+                  |
+                </span>
+                <span className="shrink-0">
+                  {labels.pageOf
+                    .replace("{number}", String(current.number))
+                    .replace("{count}", String(current.count))}
+                </span>
               </span>
-              <span className="text-xs text-okf-muted transition-colors group-hover:text-okf-accent">
-                {labels.show}
-              </span>
+            )}
+            <span aria-hidden className="hidden text-okf-faint sm:inline">
+              |
+            </span>
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(!drawerOpen)}
+              aria-expanded={drawerOpen}
+              aria-controls="reading-toc"
+              aria-label={labels.toc}
+              className="min-h-11 min-w-11 shrink-0 font-medium text-okf-accent"
+            >
+              {labels.tocButton}
             </button>
-          ) : (
-            /* A fixed width, so that the text does not wrap while the column opens. */
-            <div key="open" className="okf-toc-appear w-[17rem]">
-              {aside}
-              <div className="mb-3 flex items-center justify-between gap-2">
+            {panel && (
+              <>
+                <span aria-hidden className="text-okf-faint">
+                  |
+                </span>
+                <PagePanelButton
+                  label={panel.labels.open}
+                  className="min-h-11 min-w-11 shrink-0 font-medium text-okf-accent"
+                />
+              </>
+            )}
+          </div>
+        </div>
+
+        {/* Narrow: the drawer with the contents. */}
+        {drawerOpen && (
+          <div className="fixed inset-0 z-50 lg:hidden">
+            <div
+              className="absolute inset-0 bg-black/30"
+              onClick={() => setDrawerOpen(false)}
+              aria-hidden
+            />
+            <div
+              id="reading-toc"
+              ref={drawerRef}
+              tabIndex={-1}
+              role="dialog"
+              aria-modal="true"
+              aria-label={labels.toc}
+              className="absolute top-0 left-0 h-full w-4/5 max-w-sm overflow-y-auto bg-okf-canvas p-6 shadow-xl outline-none"
+            >
+              <div className="mb-3 flex items-center justify-between">
                 <span className="text-xs font-semibold tracking-widest text-okf-muted uppercase">
                   {labels.toc}
                 </span>
                 <button
                   type="button"
-                  onClick={() => setCollapsed(true)}
-                  aria-expanded={true}
-                  className="shrink-0 text-xs text-okf-muted transition-colors hover:text-okf-accent"
+                  onClick={() => setDrawerOpen(false)}
+                  aria-label={labels.closeToc}
+                  className="text-sm text-okf-muted transition-colors hover:text-okf-accent"
                 >
-                  {labels.collapse}
+                  {labels.close}
                 </button>
               </div>
-              <TocList sections={sections} foldable={foldable} labels={labels} />
-            </div>
-          )}
-        </div>
-      </aside>
-
-      {/* Narrow: the reading bar that stays below the header, with its button. */}
-      <div
-        style={{ top: barTop }}
-        className="sticky z-30 -mx-6 mb-6 border-b border-okf-line bg-okf-canvas/95 px-4 py-1 backdrop-blur lg:hidden"
-      >
-        <div className="flex flex-wrap items-center gap-x-2 text-sm text-okf-muted">
-          <Link
-            href={bundleHref}
-            title={bundleTitle}
-            className="min-w-0 flex-1 wrap-anywhere text-okf-ink hover:text-okf-accent max-sm:basis-full"
-          >
-            {shortTitle ?? bundleTitle}
-          </Link>
-          {/* On a phone the bar has room for the bundle and the two buttons only. */}
-          {current && (
-            <span className="contents max-sm:hidden">
-              <span aria-hidden className="text-okf-faint">
-                |
-              </span>
-              <span className="shrink-0">
-                {labels.pageOf
-                  .replace("{number}", String(current.number))
-                  .replace("{count}", String(current.count))}
-              </span>
-            </span>
-          )}
-          <span aria-hidden className="hidden text-okf-faint sm:inline">
-            |
-          </span>
-          <button
-            type="button"
-            onClick={() => setDrawerOpen(!drawerOpen)}
-            aria-expanded={drawerOpen}
-            aria-controls="reading-toc"
-            aria-label={labels.toc}
-            className="min-h-11 min-w-11 shrink-0 font-medium text-okf-accent"
-          >
-            {labels.tocButton}
-          </button>
-          {panel && (
-            <>
-              <span aria-hidden className="text-okf-faint">
-                |
-              </span>
-              <PagePanelButton
-                label={panel.labels.open}
-                className="min-h-11 min-w-11 shrink-0 font-medium text-okf-accent"
+              <TocList
+                sections={sections}
+                foldable={foldable}
+                labels={labels}
+                onNavigate={() => setDrawerOpen(false)}
               />
-            </>
-          )}
-        </div>
-      </div>
-
-      {/* Narrow: the drawer with the contents. */}
-      {drawerOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <div
-            className="absolute inset-0 bg-black/30"
-            onClick={() => setDrawerOpen(false)}
-            aria-hidden
-          />
-          <div
-            id="reading-toc"
-            ref={drawerRef}
-            tabIndex={-1}
-            role="dialog"
-            aria-modal="true"
-            aria-label={labels.toc}
-            className="absolute top-0 left-0 h-full w-4/5 max-w-sm overflow-y-auto bg-okf-canvas p-6 shadow-xl outline-none"
-          >
-            <div className="mb-3 flex items-center justify-between">
-              <span className="text-xs font-semibold tracking-widest text-okf-muted uppercase">
-                {labels.toc}
-              </span>
-              <button
-                type="button"
-                onClick={() => setDrawerOpen(false)}
-                aria-label={labels.closeToc}
-                className="text-sm text-okf-muted transition-colors hover:text-okf-accent"
-              >
-                {labels.close}
-              </button>
+              <div className="mt-6 border-t border-okf-line pt-4">{aside}</div>
             </div>
-            <TocList
-              sections={sections}
-              foldable={foldable}
-              labels={labels}
-              onNavigate={() => setDrawerOpen(false)}
-            />
-            <div className="mt-6 border-t border-okf-line pt-4">{aside}</div>
           </div>
-        </div>
-      )}
+        )}
 
-      <div className="min-w-0 flex-1">{children}</div>
-      {panel && (
-        <PagePanel
-          details={panel.details}
-          graph={panel.graph}
-          labels={panel.labels}
-          top={barTop}
-        />
-      )}
-    </div>
+        <div className="min-w-0 flex-1">{children}</div>
+        {panel && (
+          <PagePanel
+            details={panel.details}
+            graph={panel.graph}
+            labels={panel.labels}
+            top={barTop}
+          />
+        )}
+      </div>
+    </ReadingMode.Provider>
   );
 }

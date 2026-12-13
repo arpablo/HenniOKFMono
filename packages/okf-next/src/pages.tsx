@@ -384,12 +384,14 @@ export async function PageRating({
  * application with several bundles, which bundle it belongs to.
  */
 export async function FavoritesPage({
+  children,
   searchParams,
   place,
   locale,
   t,
 }: {
   searchParams: Query;
+  children?: React.ReactNode;
   place: (r: Rating) => { href: string | null; context?: string };
   locale: Locale;
   t: OkfLabels;
@@ -406,6 +408,7 @@ export async function FavoritesPage({
   return (
     <main className={frame}>
       <h1 className="okf-title">{t.ratings.favorites}</h1>
+      {children}
       <p className="okf-muted">{t.ratings.intro}</p>
       <FavoriteList favorites={favorites} min={min} locale={locale} t={t} />
     </main>

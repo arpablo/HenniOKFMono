@@ -347,3 +347,7 @@ State: 2026-12-06.
 
 The second role-based review is in `OptimizeUI2.md`. The captures in
 `docs/ui-audit-2/after/` show the revised comment, layout and ratings flows.
+
+The viewer keeps personal lists in `apps/bundle-viewer/src/lib/reading-list.ts`.
+The actions are in `src/app/reading-actions.ts` and the browser tests in
+`apps/bundle-viewer/e2e/reading-tools.spec.ts`.

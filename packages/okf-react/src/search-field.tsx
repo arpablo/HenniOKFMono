@@ -79,6 +79,31 @@ export function SearchField({
   const extra = query ? `&${query}` : "";
   const button = useRef<HTMLButtonElement>(null);
   const field = useRef<HTMLInputElement>(null);
+  const previous = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    function shortcut(event: KeyboardEvent) {
+      if (
+        event.defaultPrevented ||
+        event.isComposing ||
+        event.altKey ||
+        event.shiftKey ||
+        !(event.ctrlKey || event.metaKey) ||
+        event.key.toLowerCase() !== "k" ||
+        document.querySelector('dialog[open], [aria-modal="true"]') ||
+        !button.current?.getClientRects().length
+      )
+        return;
+      event.preventDefault();
+      if (!open) {
+        const active = document.activeElement;
+        previous.current =
+          active instanceof HTMLElement && active !== document.body ? active : null;
+        setOpen(true);
+      } else field.current?.focus();
+    }
+    document.addEventListener("keydown", shortcut);
+    return () => document.removeEventListener("keydown", shortcut);
+  }, [open]);
   const frame = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -121,7 +146,7 @@ export function SearchField({
 
   const close = () => {
     setOpen(false);
-    button.current?.focus();
+    (previous.current?.isConnected ? previous.current : button.current)?.focus();
   };
   const visible = q.trim() ? list : [];
 
@@ -152,10 +177,14 @@ export function SearchField({
       <button
         ref={button}
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          previous.current = null;
+          setOpen((o) => !o);
+        }}
         aria-label={title}
         aria-expanded={open}
-        title={title}
+        aria-keyshortcuts="Control+k Meta+k"
+        title={title + " (Ctrl+K / ⌘K)"}
         className="okf-search-field__button"
       >
         <Magnifier />

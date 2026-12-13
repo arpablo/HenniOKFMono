@@ -139,4 +139,16 @@ The findings above describe the original build. The following captures show the 
 | [Find a hidden rating](docs/ui-audit-2/after/favs.png) and [show all rated pages](docs/ui-audit-2/after/all.png) | One action sets the threshold to one star and returns focus to the slider. Ratings and averages stay unchanged. |
 | [Browse settings](docs/ui-audit-2/after/settings.png) and [extensions](docs/ui-audit-2/after/extensions.png) | The phone view uses compact settings cards and puts each extension switch below its explanation. |
 
-Private bookmarks independent of ratings, reading history, changes to search ranking and account management remain separate proposals.
+## Returning to a page
+
+Use Bookmark below a page title to save it privately without changing its rating.
+Favorites lists bookmarks and rated pages separately. Enable history there to
+keep the last 50 distinct pages across visits. Pause history to stop recording.
+Clear history asks for confirmation and leaves bookmarks intact.
+
+Reading mode hides the contents and the pinned column for the current page.
+Details remain available as an overlay. Escape exits reading mode. Ctrl+K or
+⌘K opens search. Escape in the search field returns focus to the previous control.
+
+History currently opens the page at the top. Section anchors, revision comparison,
+changes to search ranking and account management remain proposals.

@@ -4,6 +4,23 @@ import type { Texts } from "./en";
 /** The texts of the application in German. */
 export const de: Texts = {
   ...okfDe,
+  personal: {
+    save: "Lesezeichen setzen",
+    remove: "Lesezeichen entfernen",
+    mode: "Lesemodus",
+    exit: "Lesemodus beenden",
+    saved: "Private Lesezeichen",
+    empty: "Speichere Seiten hier, ohne sie zu bewerten.",
+    history: "Leseverlauf",
+    hint: "Standardmäßig aus. Wenn du den Verlauf aktivierst, speichert dein Konto die letzten 50 unterschiedlichen Seiten, die du öffnest. Beim Pausieren bleiben die Einträge erhalten.",
+    enable: "Verlauf aktivieren",
+    pause: "Verlauf pausieren",
+    clear: "Verlauf löschen",
+    confirm: "Verlauf endgültig löschen",
+    none: "Noch keine Seiten erfasst.",
+    rated: "Bewertete Seiten",
+    error: "Änderung fehlgeschlagen. Bitte versuche es erneut.",
+  },
   app: {
     title: "OKF Viewer",
     skip: "Zum Inhalt springen",

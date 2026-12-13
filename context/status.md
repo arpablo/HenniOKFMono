@@ -872,3 +872,9 @@ Comment drafts survive closing the dialog or panel on the same page.
 Layout cards preview locally before publication. Admin settings fit
 narrow screens and Favorites can reveal all rated pages in one action.
 See determination GM and the follow-up in `OptimizeUI2.md`.
+
+## 2026-12-13: private reading tools
+
+The viewer offers bookmarks and optional history under Favorites.
+Readers can hide both columns and focus search with Ctrl+K or ⌘K.
+See determination GN and the follow-up in `OptimizeUI2.md`.

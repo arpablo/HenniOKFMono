@@ -3,6 +3,23 @@ import { okfEn } from "@okfmono/okf-react/labels-en";
 /** The texts of the application in English, the source; the sections of `okfEn` included. */
 export const en = {
   ...okfEn,
+  personal: {
+    save: "Bookmark",
+    remove: "Remove bookmark",
+    mode: "Reading mode",
+    exit: "Exit reading mode",
+    saved: "Private bookmarks",
+    empty: "Save pages here without rating them.",
+    history: "Reading history",
+    hint: "Off by default. When enabled, your account keeps the last 50 distinct pages you open. Pausing keeps existing entries.",
+    enable: "Enable history",
+    pause: "Pause history",
+    clear: "Clear history",
+    confirm: "Permanently clear history",
+    none: "No pages recorded.",
+    rated: "Rated pages",
+    error: "Could not save your change. Please try again.",
+  },
   app: {
     title: "OKF Viewer",
     skip: "Skip to the content",

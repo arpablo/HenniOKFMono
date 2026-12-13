@@ -1889,4 +1889,12 @@ On 2026-12-08, confirmed with decision 47:
   the choice in the admin tab. Only an explicit apply action publishes it.
   The editor labels its existing save-and-apply behavior accordingly.
 
-The next determination gets the letters GN.
+- **GN. Private reading tools** (2026-12-13, unconfirmed).
+  The viewer stores bookmarks separately from ratings in the accounts
+  database. History requires an explicit choice on Favorites. The newest
+  50 distinct pages stay until cleared or displaced. Pausing keeps them.
+  The viewer records a visible page after hydration and checks the account
+  and consent again when writing. Reading mode applies to the current page
+  and leaves the saved panel preferences intact.
+
+The next determination gets the letters GO.

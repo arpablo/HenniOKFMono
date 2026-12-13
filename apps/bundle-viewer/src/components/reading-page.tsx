@@ -1,3 +1,4 @@
+import { ReadingTools } from "./reading-tools";
 import { shortTitle } from "../lib/short-title";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -381,6 +382,12 @@ export function ReadingPage({
         <h1 className="mt-2 text-3xl font-medium leading-tight break-words hyphens-auto sm:text-4xl">
           {page.title}
         </h1>
+        <ReadingTools
+          key={pageAddress(slug, page.route)}
+          bundle={slug}
+          route={page.route}
+          labels={t.personal}
+        />
         {concept && <PageTags tags={page.tags} href={(tag) => tagAddress(tag, slug)} t={t} />}
         <div className="accent-rule mt-3" aria-hidden />
         {/* The box of a hazard begins with the same sentence. */}
