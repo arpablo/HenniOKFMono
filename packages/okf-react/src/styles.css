@@ -2493,6 +2493,14 @@
     gap: 1.25rem;
     font-size: 0.875rem;
   }
+  .okf-comment-dialog .okf-comment-actions {
+    flex-shrink: 0;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--color-okf-line);
+  }
+  .okf-comment-dialog .okf-comment-dialog__body {
+    min-height: 0;
+  }
   .okf-comment-dialog__excerpt {
     margin-top: 0.25rem;
     display: -webkit-box;
@@ -2770,7 +2778,23 @@
   .okf-style-panel {
     margin-top: 1.5rem;
   }
+  @media (max-width: 30rem) {
+    .okf-style-row:has(.okf-style-hex) {
+      flex-wrap: wrap;
+    }
+    .okf-style-row:has(.okf-style-hex) .okf-style-row__main {
+      flex-basis: calc(100% - 3rem);
+      overflow-wrap: anywhere;
+    }
+    .okf-style-row .okf-style-hex {
+      margin-inline-start: 2.75rem;
+    }
+    .okf-style-editor__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
   .okf-style-group {
+    min-inline-size: 0;
     border: 1px solid var(--color-okf-line);
     border-radius: var(--radius-okf-lg);
     padding: 1.25rem;

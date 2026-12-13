@@ -48,6 +48,8 @@ describe("ratings", () => {
     expect(html).toContain("Beta");
     expect(html).toContain(en.ratings.gone);
     expect(html).not.toContain("Gamma");
+    expect(html).toContain(en.ratings.hiddenOne);
+    expect(html).toContain(en.ratings.showAllRated);
   });
 
   it("the menu offers the favorites to a user and the admin", () => {

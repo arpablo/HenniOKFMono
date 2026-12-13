@@ -1,5 +1,28 @@
 import { expect, test } from "@playwright/test";
 
+import { AS_ADMIN } from "./accounts";
+
+test.describe("admin settings on a phone", () => {
+  test.use({ storageState: AS_ADMIN, locale: "de-DE" });
+  test("long source paths and layout controls fit narrow screens", async ({ page }) => {
+    for (const path of ["/settings/sources", "/settings/styles/customize"]) {
+      await page.goto(path);
+      if (path.endsWith("sources"))
+        await page
+          .locator("#content code")
+          .first()
+          .evaluate((el) => {
+            el.textContent = "a".repeat(150);
+          });
+      for (const width of [320, 390, 768]) {
+        await page.setViewportSize({ width, height: 844 });
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth),
+        ).toBeLessThanOrEqual(width);
+      }
+    }
+  });
+});
 test.describe("on a phone", () => {
   test("the reading bar keeps the source visible and returns focus", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });

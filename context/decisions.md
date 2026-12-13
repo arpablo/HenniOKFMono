@@ -1882,4 +1882,11 @@ On 2026-12-08, confirmed with decision 47:
   for each page. Pages with no such value stay available under
   `language=unknown`. The interface language never filters documents.
 
-The next determination gets the letters GM.
+- **GM. Reader drafts and layout publication** (2026-12-13, unconfirmed).
+  Drafts belong to the mounted account and page. A string identifies a
+  paragraph or the whole page and a numeric comment ID identifies a reply.
+  Drafts do not enter persistent browser storage. A layout card previews
+  the choice in the admin tab. Only an explicit apply action publishes it.
+  The editor labels its existing save-and-apply behavior accordingly.
+
+The next determination gets the letters GN.

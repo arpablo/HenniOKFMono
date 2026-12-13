@@ -62,6 +62,11 @@ test.describe("as an admin", () => {
       const id = name.toLowerCase();
       await page.getByRole("radio", { name: new RegExp(`^${name}`) }).check({ force: true });
       await expect(page.locator("html")).toHaveAttribute("data-style", id);
+      expect(await (await page.request.get("/style.js")).text()).not.toContain(`"s":"${id}"`);
+      await page.getByRole("button", { name: "Cancel preview" }).click();
+      await expect(page.locator("html")).not.toHaveAttribute("data-style", id);
+      await page.getByRole("radio", { name: new RegExp(`^${name}`) }).check({ force: true });
+      await page.getByRole("button", { name: /Apply for everyone/ }).click();
       await expect(page.locator(`[data-style-card="${id}"]`)).toContainText("Chosen");
       await page.goto(`${READ}/guide/setup`);
       await expect(page.locator("html")).toHaveAttribute("data-style", id);
@@ -80,6 +85,8 @@ test.describe("as an admin", () => {
   }) => {
     await page.goto(CHOICE);
     await page.getByRole("radio", { name: /^OKF/ }).check({ force: true });
+    const apply = page.getByRole("button", { name: /Apply for everyone/ });
+    if (await apply.count()) await apply.click();
     await expect(page.locator("html")).toHaveAttribute("data-style", "okf");
 
     await page.getByRole("link", { name: "Customize the layout" }).click();
@@ -109,11 +116,13 @@ test.describe("as an admin", () => {
     await page.getByLabel("Name in the header").fill("House handbook");
     await expect(page.locator('[data-shell="title"]')).toHaveText("House handbook");
     // A shipped variant can only be saved as a new layout.
-    await expect(page.getByRole("button", { name: "Save", exact: true })).toHaveCount(0);
+    await expect(
+      page.getByRole("button", { name: "Save and apply for everyone", exact: true }),
+    ).toHaveCount(0);
     await page.getByRole("button", { name: "Save as new layout" }).click();
     const dialog = page.getByRole("dialog");
     await dialog.getByLabel("Name").fill("House");
-    await dialog.getByRole("button", { name: "Save" }).click();
+    await dialog.getByRole("button", { name: "Save and apply for everyone" }).click();
 
     await expect(page).toHaveURL(CHOICE);
     await expect(page.locator(`[data-style-card="house"]`)).toContainText("Chosen");
@@ -132,9 +141,13 @@ test.describe("as an admin", () => {
     const again = page.getByRole("dialog");
     await again.getByLabel("Name").fill("House");
     await expect(again.getByText("exists already")).toBeVisible();
-    await expect(again.getByRole("button", { name: "Save" })).toBeDisabled();
+    await expect(
+      again.getByRole("button", { name: "Save and apply for everyone" }),
+    ).toBeDisabled();
     await again.getByRole("button", { name: "Cancel" }).click();
-    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Save and apply for everyone", exact: true })
+      .click();
     await expect(page).toHaveURL(CHOICE);
     await page.goto(`${READ}/guide/setup`);
     await expect(page.locator('[data-shell="title"]')).toHaveText("House book");

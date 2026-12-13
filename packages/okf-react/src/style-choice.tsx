@@ -20,7 +20,6 @@ import {
   rememberCustom,
   setShellDefaults,
   showStyle,
-  useStyle,
 } from "./style-state";
 
 /**
@@ -155,11 +154,13 @@ function DeleteDialog({
 }
 
 export function StyleChoice({
+  start,
   custom,
   shell,
   customizeHref,
   t,
 }: {
+  start: string;
   custom: CustomStyle[];
   /** The texts of the shell without a custom variant, in the language of the page. */
   shell: ShellTexts;
@@ -168,11 +169,31 @@ export function StyleChoice({
 } & T) {
   rememberCustom(custom);
   const router = useRouter();
-  const style = useStyle();
+  const [live, setLive] = useState(start);
+  const [style, setStyle] = useState(start);
+  const [saving, setSaving] = useState(false);
+  const preview = style !== live;
   const [toDelete, setToDelete] = useState<Card | null>(null);
   const [chooseFailed, setChooseFailed] = useState(false);
   useEffect(() => setShellDefaults(shell), [shell]);
-  const choose = async (id: string) => setChooseFailed(!(await chooseStyle(id)));
+  // Preview only in this tab. Restore the published selection on leave.
+  useEffect(() => {
+    showStyle(style);
+    if (style !== live) return () => showStyle(live);
+  }, [style, live]);
+  function select(id: string) {
+    setChooseFailed(false);
+    setStyle(id);
+  }
+  async function publish() {
+    if (!preview || saving) return;
+    setSaving(true);
+    const ok = await chooseStyle(style);
+    if (ok) setLive(style);
+    else setStyle(live);
+    setChooseFailed(!ok);
+    setSaving(false);
+  }
 
   const cards: Card[] = [
     ...STYLES.map((s) => ({
@@ -193,7 +214,7 @@ export function StyleChoice({
 
   return (
     <>
-      <fieldset className="okf-style-choice">
+      <fieldset className="okf-style-choice" disabled={saving}>
         <legend className="okf-field__label">{t.styles.variants}</legend>
         <div className="okf-style-cards">
           {cards.map((c) => {
@@ -210,22 +231,22 @@ export function StyleChoice({
                     name="style"
                     value={c.id}
                     checked={chosen}
-                    onChange={() => void choose(c.id)}
+                    onChange={() => select(c.id)}
                     className="sr-only"
                   />
                   <StyleSample card={c} t={t} />
                   <span className="okf-style-card__head">
                     <span className="okf-style-card__name">{c.name}</span>
-                    {chosen && (
+                    {(chosen || live === c.id) && (
                       <span className="okf-style-card__chosen">
                         <Check />
-                        {t.styles.chosen}
+                        {live === c.id ? t.styles.chosen : t.styles.previewOnly}
                       </span>
                     )}
                   </span>
                   <span className="okf-style-card__sentence">{c.sentence}</span>
                 </label>
-                {c.custom && (
+                {c.custom && !preview && (
                   <div className="okf-style-card__actions">
                     <button
                       type="button"
@@ -241,6 +262,25 @@ export function StyleChoice({
             );
           })}
         </div>
+        <div className="okf-style-buttons">
+          <span role="status">
+            {t.styles.live} · {cards.find((c) => c.id === live)?.name}
+          </span>
+          {preview && (
+            <>
+              <button type="button" className="okf-button" onClick={() => select(live)}>
+                {t.styles.cancelPreview}
+              </button>
+              <button
+                type="button"
+                className="okf-button okf-button--primary"
+                onClick={publish}
+              >
+                {t.styles.applyAll} · {cards.find((c) => c.id === style)?.name}
+              </button>
+            </>
+          )}
+        </div>
         {chooseFailed && (
           <p role="alert" className="okf-state">
             {t.styles.chooseFailed}
@@ -248,17 +288,19 @@ export function StyleChoice({
         )}
       </fieldset>
 
-      <section aria-labelledby="okf-style-customize">
-        <h2 id="okf-style-customize" className="okf-subtitle">
-          {t.styles.editor}
-        </h2>
-        <p className="okf-muted">{t.styles.customizeText}</p>
-        <p className="okf-style-buttons">
-          <a href={customizeHref} className="okf-button okf-button--primary">
-            {t.styles.customize}
-          </a>
-        </p>
-      </section>
+      {!preview && (
+        <section aria-labelledby="okf-style-customize">
+          <h2 id="okf-style-customize" className="okf-subtitle">
+            {t.styles.editor}
+          </h2>
+          <p className="okf-muted">{t.styles.customizeText}</p>
+          <p className="okf-style-buttons">
+            <a href={customizeHref} className="okf-button okf-button--primary">
+              {t.styles.customize}
+            </a>
+          </p>
+        </section>
+      )}
 
       <DeleteDialog
         key={toDelete?.id ?? "none"}
@@ -268,7 +310,10 @@ export function StyleChoice({
           forgetCustom(c.id);
           // If the deleted variant applied, its base applies now; the server
           // switched the choice already, here it is only shown.
-          if (style === c.id) showStyle(c.base);
+          if (live === c.id) {
+            setLive(c.base);
+            select(c.base);
+          }
           setToDelete(null);
           router.refresh();
         }}

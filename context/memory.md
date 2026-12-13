@@ -313,3 +313,10 @@ when an unexpected error occurs. New entries with date.
   in the accessible name of each result.
 - The welcome cookie fixture is scoped to localhost. A test server on a
   different host needs a matching cookie domain in its test copy.
+
+## Browser checks for settings (2026-12-13)
+
+Use localhost as the browser origin for the virtual passkey test. The
+loopback IP works for ordinary navigation but WebAuthn rejects the IP
+as a relying party domain. For layout publication tests, check the
+server response or a separate guest session as well as the admin tab.

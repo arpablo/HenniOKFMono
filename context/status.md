@@ -865,3 +865,10 @@ source names before titles and supports a content language facet. The
 mobile reading bar wraps the source name and restores focus after the
 contents drawer closes. Page details put translations before technical
 identifiers. The graph and list share a title query. See determination GL.
+
+## 2026-12-13: reader drafts and layout preview
+
+Comment drafts survive closing the dialog or panel on the same page.
+Layout cards preview locally before publication. Admin settings fit
+narrow screens and Favorites can reveal all rated pages in one action.
+See determination GM and the follow-up in `OptimizeUI2.md`.

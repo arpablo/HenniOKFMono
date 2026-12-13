@@ -344,3 +344,6 @@ State: 2026-12-06.
 - `apps/bundle-viewer/src/lib/short-title.ts` reads an optional publisher title.
 - `packages/okf-react/src/copy-id.tsx` copies a concept identifier and reports the result.
 - `OptimizeUI.md` and `docs/ui-audit/` document the interface before these changes.
+
+The second role-based review is in `OptimizeUI2.md`. The captures in
+`docs/ui-audit-2/after/` show the revised comment, layout and ratings flows.

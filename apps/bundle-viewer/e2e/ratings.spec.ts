@@ -60,6 +60,10 @@ test.describe("ratings", () => {
       await expect(page.getByText("No page has that many stars.")).toBeVisible();
       await page.reload();
       await expect(page.getByText("No page has that many stars.")).toBeVisible();
+      await page.getByRole("button", { name: "Show all rated pages" }).click();
+      await expect(page).toHaveURL(/min=1/);
+      await expect(favorite).toBeVisible();
+      await expect(page.getByLabel("From")).toBeFocused();
       await context.close();
     });
 

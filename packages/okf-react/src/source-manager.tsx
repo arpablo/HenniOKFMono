@@ -189,7 +189,8 @@ function SourceCard({
       ) : (
         <>
           <p className="okf-muted">
-            {s.kind === "zip" ? t.sources.file : t.sources.directory}: <code>{s.where}</code>
+            {s.kind === "zip" ? t.sources.file : t.sources.directory}:{" "}
+            <code className="wrap-anywhere">{s.where}</code>
           </p>
           <p className="okf-muted">{S.fixed}</p>
         </>

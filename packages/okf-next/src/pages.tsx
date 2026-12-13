@@ -430,9 +430,15 @@ export async function PageCommentMode({
   t: Pick<OkfLabels, "comments">;
 }) {
   const current = await currentVisitor();
-  if (!mayComment(current)) return null;
+  if (!current || !mayComment(current)) return null;
   return (
-    <CommentMode bundle={bundle} route={route} locale={locale} t={{ comments: t.comments }} />
+    <CommentMode
+      key={JSON.stringify([current.id, bundle, route])}
+      bundle={bundle}
+      route={route}
+      locale={locale}
+      t={{ comments: t.comments }}
+    />
   );
 }
 
@@ -578,12 +584,14 @@ export async function StylesPage({
   t: Pick<OkfLabels, "styles">;
 }) {
   await pageRequires("styles", STYLE_PATHS.choice);
+  const custom = customStyles();
   return (
     <main className={wide}>
       <h1 className="okf-title">{t.styles.title}</h1>
       <p className="okf-muted">{t.styles.text}</p>
       <StyleChoice
-        custom={customStyles()}
+        start={appliedStyle(custom).id}
+        custom={custom}
         shell={shell}
         customizeHref={STYLE_PATHS.customize}
         t={t}

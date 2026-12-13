@@ -603,7 +603,7 @@ function SaveDialog({
             disabled={running || !id || hint !== null}
             className="okf-button okf-button--primary"
           >
-            {t.styles.save}
+            {t.styles.publish}
           </button>
         </div>
       </form>
@@ -895,7 +895,7 @@ export function StyleEditor({
                 onClick={overwrite}
                 className="okf-button okf-button--primary"
               >
-                {t.styles.save}
+                {t.styles.publish}
               </button>
             )}
             <button

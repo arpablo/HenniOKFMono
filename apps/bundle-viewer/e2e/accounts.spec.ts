@@ -114,6 +114,17 @@ test.describe("as a user", () => {
     const dialog = page.getByRole("dialog", { name: "Comments" });
     await expect(dialog).toContainText("No comment here yet.");
     await dialog.getByLabel("New comment").fill("The shade is <b>loose</b>.\nSecond line.");
+    await page.keyboard.press("Escape");
+    await bar.getByRole("button", { name: "Comments on this page" }).click();
+    await expect(dialog.getByLabel("New comment")).toHaveValue("");
+    await dialog.getByLabel("New comment").fill("Separate page draft");
+    await dialog.getByRole("button", { name: "Discard draft" }).click();
+    await expect(dialog.getByLabel("New comment")).toHaveValue("");
+    await page.keyboard.press("Escape");
+    await place.click();
+    await expect(dialog.getByLabel("New comment")).toHaveValue(
+      "The shade is <b>loose</b>.\nSecond line.",
+    );
     await dialog.getByRole("button", { name: "Save comment" }).click();
     await expect(dialog.getByRole("status")).toHaveText("The comment is saved.");
     const comment = dialog.locator(".okf-comment").filter({ hasText: "loose" });
@@ -125,6 +136,11 @@ test.describe("as a user", () => {
     // A reply stands in the history; archiving is for the admin.
     await comment.getByRole("button", { name: "Reply" }).click();
     await comment.getByLabel("Your reply").fill("And the cable.");
+    await page.keyboard.press("Escape");
+    await place.click();
+    await expect(dialog.getByLabel("New comment")).toHaveValue("");
+    await comment.getByRole("button", { name: "Resume reply" }).click();
+    await expect(comment.getByLabel("Your reply")).toHaveValue("And the cable.");
     await comment.getByRole("button", { name: "Send reply" }).click();
     await expect(comment.locator(".okf-comment__reply")).toContainText("And the cable.");
     await expect(comment.getByRole("button", { name: "Archive" })).toHaveCount(0);

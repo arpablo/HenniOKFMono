@@ -126,3 +126,17 @@ Use the same sequence in both places. Mark the live layout, preview a selection 
 ## Limits
 
 This review used a local development build and fictional test accounts. No production data was changed. No account was deleted, no source was removed and no extension was disabled. The screenshots show the tested interface. Recommendations and acceptance checks describe proposed changes. Mobile widths were simulated. Physical devices, assistive technology, other browser engines, full zoom testing and a study with real readers remain open.
+
+## Implementation follow-up · 13 December 2026
+
+The findings above describe the original build. The following captures show the revisions with the same test library.
+
+| Task | Result |
+| --- | --- |
+| [Resume a draft](docs/ui-audit-2/after/draft.png) and [save it](docs/ui-audit-2/after/posted.png) | Escape preserves the text for that paragraph. Page comments and replies have separate drafts. The dialog scrolls above its action row. Drafts are held in memory while this page remains open. Reloading or leaving the page clears them. |
+| [Review a long path](docs/ui-audit-2/after/wrapped.png) and [edit colors](docs/ui-audit-2/after/check-customize.png) | Both documents fit at 320, 390 and 768 CSS pixels. The removal prompt explains that the underlying files remain intact. |
+| [Preview a layout](docs/ui-audit-2/after/preview.png) | A separate guest session kept OKF during the Standard preview. It changed only after explicit publication and reload. Selecting OKF and applying it again restored the original layout. |
+| [Find a hidden rating](docs/ui-audit-2/after/favs.png) and [show all rated pages](docs/ui-audit-2/after/all.png) | One action sets the threshold to one star and returns focus to the slider. Ratings and averages stay unchanged. |
+| [Browse settings](docs/ui-audit-2/after/settings.png) and [extensions](docs/ui-audit-2/after/extensions.png) | The phone view uses compact settings cards and puts each extension switch below its explanation. |
+
+Private bookmarks independent of ratings, reading history, changes to search ranking and account management remain separate proposals.

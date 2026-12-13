@@ -46,8 +46,8 @@ export default async function ExtensionsPage() {
               data-on={active ? "1" : "0"}
               className="rounded-okf border border-okf-line bg-okf-canvas px-5 py-4"
             >
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div className="min-w-0 flex-1">
+              <div className="flex flex-col items-start justify-between gap-4 sm:flex-row">
+                <div className="min-w-0 wrap-anywhere sm:flex-1">
                   <h2 className="text-lg font-medium text-okf-ink">
                     {name}{" "}
                     <span className="ml-2 text-xs font-semibold tracking-wider text-okf-muted uppercase">

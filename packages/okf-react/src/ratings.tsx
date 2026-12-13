@@ -197,6 +197,7 @@ export function RatingLine({
           </p>
         )
       )}
+      {action && <p className="okf-muted">{R.favoriteHint}</p>}
       {error && (
         <p role="alert" className="okf-notice" data-kind="error">
           {error}
@@ -246,6 +247,7 @@ export function FavoriteList({
   }
 
   const visible = favorites.filter((f) => f.stars >= min);
+  const hidden = favorites.length - visible.length;
   const from = format(R.fromStars, { stars: starWord(min, t) });
   return (
     <div className="okf-favorites">
@@ -271,6 +273,23 @@ export function FavoriteList({
           {visible.length === 1 ? R.onePage : format(R.pages, { n: visible.length })}
         </span>
       </div>
+      {hidden > 0 && (
+        <p className="okf-row-actions">
+          <span className="okf-muted">
+            {hidden === 1 ? R.hiddenOne : format(R.hiddenMany, { n: hidden })}
+          </span>
+          <button
+            type="button"
+            className="okf-link"
+            onClick={() => {
+              slide(1);
+              document.getElementById("okf-favorites-min")?.focus();
+            }}
+          >
+            {R.showAllRated}
+          </button>
+        </p>
+      )}
       {favorites.length === 0 ? (
         <p className="okf-muted">{R.empty}</p>
       ) : visible.length === 0 ? (
