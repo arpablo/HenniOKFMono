@@ -33,8 +33,16 @@ test("private bookmarks and opt-in reading history", async ({ browser }) => {
     page.waitForResponse((r) => r.request().method() === "POST" && r.url().endsWith(care)),
     saved.locator("a").click(),
   ]);
+  await page.setViewportSize({ width: 390, height: 450 });
+  const section = page.getByRole("heading", { name: "Once a month" });
+  const anchor = await section.getAttribute("id");
+  expect(anchor).toBeTruthy();
+  await Promise.all([
+    page.waitForResponse((r) => r.request().method() === "POST" && r.url().endsWith(care)),
+    section.evaluate((h) => h.scrollIntoView({ block: "start" })),
+  ]);
   await page.goto("/favorites");
-  await expect(history.locator("a")).toHaveAttribute("href", care);
+  await expect(history.locator("a")).toHaveAttribute("href", care + "#" + anchor);
   await history.getByText("Pause history").click();
   await expect(history.getByText("Enable history")).toBeVisible();
   await page.goto(READ + "/guide/setup");

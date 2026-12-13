@@ -8,6 +8,7 @@
 @import "@okfmono/okf-react/styles.css";
 @import "@okfmono/okf-styles/fonts.css";
 @import "@okfmono/okf-styles/variants.css";
+@import "./tide.css";
 
 @source "./";
 @source "../components";

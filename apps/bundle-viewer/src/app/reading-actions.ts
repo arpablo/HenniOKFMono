@@ -7,11 +7,29 @@ export async function bookmark(bundle: string, route: string, save: boolean) {
   if (typeof save !== "boolean") return false;
   const done = await recordPage(bundle, route, save ? "saved" : "remove");
   if (done) revalidatePath("/favorites");
-  return done;
+  return !!done;
 }
 
 export async function visited(bundle: string, route: string) {
-  await recordPage(bundle, route, "recent");
+  return await recordPage(bundle, route, "recent");
+}
+
+// Never recreate a cleared entry or overwrite a later visit from another tab.
+export async function rememberSection(id: number, section: string | null) {
+  if (
+    !Number.isSafeInteger(id) ||
+    (section !== null &&
+      (typeof section !== "string" || !/^[\p{L}\p{M}\p{N}_.-]{1,256}$/u.test(section)))
+  )
+    return;
+  const owner = await reader();
+  if (!owner) return;
+  owner.db
+    .prepare(
+      `UPDATE reading_entry SET section=? WHERE id=? AND account=? AND kind='recent'
+  AND EXISTS (SELECT 1 FROM reading_opt_in WHERE account=?)`,
+    )
+    .run(section, id, owner.account, owner.account);
 }
 
 export async function manageReading(

@@ -12,7 +12,7 @@ export const de: Texts = {
     saved: "Private Lesezeichen",
     empty: "Speichere Seiten hier, ohne sie zu bewerten.",
     history: "Leseverlauf",
-    hint: "Standardmäßig aus. Wenn du den Verlauf aktivierst, speichert dein Konto die letzten 50 unterschiedlichen Seiten, die du öffnest. Beim Pausieren bleiben die Einträge erhalten.",
+    hint: "Standardmäßig aus. Wenn du den Verlauf aktivierst, speichert dein Konto die letzten 50 unterschiedlichen Seiten mit dem jeweils zuletzt gelesenen Abschnitt. Beim Pausieren bleiben die Einträge erhalten.",
     enable: "Verlauf aktivieren",
     pause: "Verlauf pausieren",
     clear: "Verlauf löschen",
@@ -90,6 +90,17 @@ export const de: Texts = {
     emptyTitle: "Noch keine Bundles",
     emptyText:
       "Die Bibliotheksdatei nennt keine Quelle mit einem lesbaren Bundle. Die Seite „Über diesen Viewer“ nennt den Grund.",
+  },
+  tide: {
+    overview: "Übersicht",
+    library: "Bibliothek",
+    pages: "Seiten",
+    resume: "Weiterlesen",
+    browse: "Bibliothek öffnen",
+    next: "Deine nächste Lektüre",
+    extent: "Seiten je Bundle",
+    popular: "Häufige Schlagwörter",
+    hello: "Willkommen",
   },
   home: {
     all: "Alle Bundles",

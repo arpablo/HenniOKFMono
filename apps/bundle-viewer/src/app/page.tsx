@@ -1,3 +1,5 @@
+import { appliedStyle } from "@okfmono/okf-styles/store";
+import { TideHome } from "../components/tide-home";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { format } from "@okfmono/okf-react/i18n";
@@ -25,7 +27,8 @@ export default async function StartPage({
   const loaded = await loadLibrary(locale);
   if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
   const only = onlyBundle(loaded);
-  if (only) redirect(bundleAddress(only));
+  const tide = appliedStyle().base === "tide";
+  if (only && !tide) redirect(bundleAddress(only));
   const { library, tree } = loaded;
   const roots = tree.roots();
   const all = roots.length > 0 && (await searchParams).view === "all";
@@ -37,6 +40,54 @@ export default async function StartPage({
     .sort((a, b) => a.title.localeCompare(b.title, locale));
   const n = library.bundles.length;
   const titles = new Map(library.bundles.map((b) => [b.slug, b.title]));
+  const catalog = (
+    <>
+      {roots.length > 0 && (
+        <nav aria-label={t.home.all} className="mt-6 mb-4 flex flex-wrap gap-2">
+          {[
+            { active: false, label: t.home.folders },
+            { active: true, label: t.home.all },
+          ].map(({ active, label }) => (
+            <Link
+              key={label}
+              href={active ? "/?view=all" : "/"}
+              aria-current={active === all ? "page" : undefined}
+              className="rounded-okf border border-okf-line px-4 py-3 aria-[current=page]:bg-okf-accent aria-[current=page]:text-okf-canvas"
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+      )}
+      {roots.length > 0 && !all && (
+        <>
+          <h2 className="sr-only">{t.home.folders}</h2>
+          <FolderCards
+            folders={roots}
+            tree={tree}
+            images={library.images}
+            titles={titles}
+            label={t.home.folders}
+            t={t}
+          />
+        </>
+      )}
+      {bundles.length > 0 && (
+        <>
+          <h2 className={all ? "sr-only" : "mt-10 mb-4 text-xl font-medium"}>
+            {all ? t.home.all : t.home.bundles}
+          </h2>
+          <BundleCards bundles={bundles} label={t.home.bundles} t={t} />
+        </>
+      )}
+    </>
+  );
+  if (tide && n > 0)
+    return (
+      <TideHome t={t} locale={locale} loaded={loaded}>
+        {catalog}
+      </TideHome>
+    );
   return (
     <section className="mx-auto max-w-6xl px-4 py-10">
       <h1 className="text-3xl font-medium">{library.title ?? t.app.title}</h1>
@@ -84,44 +135,7 @@ export default async function StartPage({
           </Link>
         </p>
       )}
-      {roots.length > 0 && (
-        <nav aria-label={t.home.all} className="mt-6 mb-4 flex flex-wrap gap-2">
-          {[
-            { active: false, label: t.home.folders },
-            { active: true, label: t.home.all },
-          ].map(({ active, label }) => (
-            <Link
-              key={label}
-              href={active ? "/?view=all" : "/"}
-              aria-current={active === all ? "page" : undefined}
-              className="rounded-okf border border-okf-line px-4 py-3 aria-[current=page]:bg-okf-accent aria-[current=page]:text-okf-canvas"
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
-      )}
-      {roots.length > 0 && !all && (
-        <>
-          <h2 className="sr-only">{t.home.folders}</h2>
-          <FolderCards
-            folders={roots}
-            tree={tree}
-            images={library.images}
-            titles={titles}
-            label={t.home.folders}
-            t={t}
-          />
-        </>
-      )}
-      {bundles.length > 0 && (
-        <>
-          <h2 className={all ? "sr-only" : "mt-10 mb-4 text-xl font-medium"}>
-            {all ? t.home.all : t.home.bundles}
-          </h2>
-          <BundleCards bundles={bundles} label={t.home.bundles} t={t} />
-        </>
-      )}
+      {catalog}
     </section>
   );
 }

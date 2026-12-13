@@ -878,3 +878,9 @@ See determination GM and the follow-up in `OptimizeUI2.md`.
 The viewer offers bookmarks and optional history under Favorites.
 Readers can hide both columns and focus search with Ctrl+K or ⌘K.
 See determination GN and the follow-up in `OptimizeUI2.md`.
+
+## 2026-12-13: Tide and section links
+
+The optional Tide layout adds an illustrated library overview. Readers
+who enable history can return to the last section in any layout.
+See determination GO and the screenshot in `OptimizeUI2.md`.

@@ -50,7 +50,7 @@ test.describe("as an admin", () => {
     await context.close();
   });
 
-  test("chooses Standard and Elegant for everyone; both are accessible", async ({ page }) => {
+  test("previews and applies the shipped alternatives for everyone", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("link", { name: "Settings" }).click();
     await page.getByRole("link", { name: /^Layout/ }).click();
@@ -58,7 +58,7 @@ test.describe("as an admin", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Layout");
     await accessible(page);
 
-    for (const name of ["Standard", "Elegant"]) {
+    for (const name of ["Standard", "Tide", "Elegant"]) {
       const id = name.toLowerCase();
       await page.getByRole("radio", { name: new RegExp(`^${name}`) }).check({ force: true });
       await expect(page.locator("html")).toHaveAttribute("data-style", id);
@@ -68,6 +68,17 @@ test.describe("as an admin", () => {
       await page.getByRole("radio", { name: new RegExp(`^${name}`) }).check({ force: true });
       await page.getByRole("button", { name: /Apply for everyone/ }).click();
       await expect(page.locator(`[data-style-card="${id}"]`)).toContainText("Chosen");
+      if (id === "tide") {
+        await page.goto("/");
+        await expect(page.locator(".tide-stats a")).toHaveCount(4);
+        await accessible(page);
+        await page.setViewportSize({ width: 320, height: 844 });
+        await expect(page.locator(".tide-rail")).toBeHidden();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+        await page.locator(".tide-hero a").click();
+        await expect(page).toHaveURL(/#library$/);
+        await page.setViewportSize({ width: 1280, height: 800 });
+      }
       await page.goto(`${READ}/guide/setup`);
       await expect(page.locator("html")).toHaveAttribute("data-style", id);
       await accessible(page);

@@ -30,6 +30,15 @@ export async function reader() {
       );
       CREATE INDEX IF NOT EXISTS reading_order ON reading_entry(account,kind,id);
     `);
+    db.transaction(() => {
+      if (
+        !db
+          .prepare("SELECT 1 FROM pragma_table_info('reading_entry') WHERE name='section'")
+          .get()
+      ) {
+        db.exec("ALTER TABLE reading_entry ADD COLUMN section TEXT");
+      }
+    }).immediate();
     ready.add(db);
   }
   const account = who.id;
@@ -71,18 +80,21 @@ export async function recordPage(
       return true;
     }
     if (kind === "recent" && !enabled()) return false;
-    db.prepare(
-      "INSERT OR REPLACE INTO reading_entry(account,kind,bundle_ref,page_ref,bundle,route,title) VALUES(?,?,?,?,?,?,?)",
-    ).run(account, kind, ref.bundle, ref.page, bundle, route, page.title);
+    const result = db
+      .prepare(
+        "INSERT OR REPLACE INTO reading_entry(account,kind,bundle_ref,page_ref,bundle,route,title) VALUES(?,?,?,?,?,?,?)",
+      )
+      .run(account, kind, ref.bundle, ref.page, bundle, route, page.title);
     if (kind === "recent")
       db.prepare(
         "DELETE FROM reading_entry WHERE id IN (SELECT id FROM reading_entry WHERE account=? AND kind='recent' ORDER BY id DESC LIMIT -1 OFFSET 50)",
       ).run(account);
-    return true;
+    return Number(result.lastInsertRowid);
   })();
 }
 
 type Row = {
+  section: string | null;
   id: number;
   bundle: string;
   route: string;
@@ -105,7 +117,7 @@ export async function readingLists(loaded: Loaded) {
       id: row.id,
       title: page.title,
       context: source.title,
-      href: pageAddress(bundle, route),
+      href: pageAddress(bundle, route, row.section),
     };
   }
   const list = (kind: string) =>

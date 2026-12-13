@@ -1897,4 +1897,11 @@ On 2026-12-08, confirmed with decision 47:
   and consent again when writing. Reading mode applies to the current page
   and leaves the saved panel preferences intact.
 
-The next determination gets the letters GO.
+- **GO. Tide and section links** (2026-12-13, unconfirmed).
+  Tide is an optional fourth layout. The library overview uses the
+  existing index and the signed-in reader's own lists. A single bundle
+  also gets the overview in Tide. OKF stays the default.
+  With history enabled, a pause in scrolling saves a heading ID on the
+  current visit. A delayed update cannot recreate a deleted visit.
+
+The next determination gets the letters GP.

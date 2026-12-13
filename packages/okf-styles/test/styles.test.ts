@@ -35,9 +35,9 @@ const HERE = fileURLToPath(new URL(".", import.meta.url));
 const DEFAULTS = { title: "Handbook", footer: "Read with care." };
 
 describe("the shipped variants", () => {
-  it("are OKF, Standard and Elegant, with OKF as the default", () => {
-    expect(STYLES.map((s) => s.id)).toEqual(["okf", "standard", "elegant"]);
-    expect(STYLES.map((s) => s.name)).toEqual(["OKF", "Standard", "Elegant"]);
+  it("are OKF, Standard, Elegant and Tide, with OKF as the default", () => {
+    expect(STYLES.map((s) => s.id)).toEqual(["okf", "standard", "elegant", "tide"]);
+    expect(STYLES.map((s) => s.name)).toEqual(["OKF", "Standard", "Elegant", "Tide"]);
     expect(DEFAULT_STYLE).toBe("okf");
   });
 

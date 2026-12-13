@@ -150,5 +150,16 @@ Reading mode hides the contents and the pinned column for the current page.
 Details remain available as an overlay. Escape exits reading mode. Ctrl+K or
 ⌘K opens search. Escape in the search field returns focus to the previous control.
 
-History currently opens the page at the top. Section anchors, revision comparison,
-changes to search ranking and account management remain proposals.
+When history is on, a pause in scrolling saves the last heading near the
+top of the screen. A history link opens that section when the heading still exists.
+Pages without headings open at the top.
+
+## Tide
+
+An administrator can preview Tide under Settings → Layout and choose
+Apply for everyone. The [Tide overview](docs/ui-audit-2/after/tide.png)
+shows library counts, the five largest bundles and the five most frequent tags.
+With history on, Continue reading opens the last available page. On narrow
+screens the header menu replaces the sidebar. OKF remains the default.
+
+Revision comparison, changes to search ranking and account management remain proposals.

@@ -59,6 +59,12 @@ export const STYLES = [
       hazardsCollapsible: "closed",
     } as Presets,
   },
+  {
+    id: "tide",
+    name: "Tide",
+    base: { headingWeight: 600, radius: 24 },
+    presets: {} as Presets,
+  },
 ] as const;
 
 export type StyleId = (typeof STYLES)[number]["id"];

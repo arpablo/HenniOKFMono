@@ -11,7 +11,7 @@ export const en = {
     saved: "Private bookmarks",
     empty: "Save pages here without rating them.",
     history: "Reading history",
-    hint: "Off by default. When enabled, your account keeps the last 50 distinct pages you open. Pausing keeps existing entries.",
+    hint: "Off by default. When enabled, your account keeps the last 50 distinct pages you open and the last section you read on each. Pausing keeps existing entries.",
     enable: "Enable history",
     pause: "Pause history",
     clear: "Clear history",
@@ -89,6 +89,17 @@ export const en = {
     emptyTitle: "No bundles yet",
     emptyText:
       "The library file names no source with a bundle that could be read. The page “About this viewer” names the reason.",
+  },
+  tide: {
+    overview: "Overview",
+    library: "Library",
+    pages: "Pages",
+    resume: "Continue reading",
+    browse: "Browse library",
+    next: "Your next read",
+    extent: "Pages per bundle",
+    popular: "Top tags",
+    hello: "Welcome",
   },
   home: {
     all: "All bundles",

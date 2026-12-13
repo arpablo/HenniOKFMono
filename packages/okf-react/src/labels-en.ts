@@ -670,6 +670,7 @@ export const okfEn = {
       okf: "Light and technical with one blue accent, in the manner of okf.md. The default.",
       standard:
         "System font without serif, nearly black text, light grey areas, blue links, round corners.",
+      tide: "Blue-grey cards with soft shadows, a dark sidebar and an illustrated home page.",
       elegant:
         "Black header, titles in a fine serif, text without serif, a blue accent, square corners.",
     },
