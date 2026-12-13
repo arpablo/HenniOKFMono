@@ -3,7 +3,19 @@ import { okfEn } from "@okfmono/okf-react/labels-en";
 /** The texts of the application in English, the source; the sections of `okfEn` included. */
 export const en = {
   ...okfEn,
+  feature: {
+    label: "In focus",
+    open: "Open bundle",
+    settings: "Featured bundle",
+    hint: "Everyone sees this bundle on the home page. A new selection replaces the current bundle.",
+    current: "Currently featured",
+    none: "No featured bundle",
+    selection: "Select bundle",
+    apply: "Apply for everyone",
+    error: "Could not save the selection. Check the current bundle and try again.",
+  },
   personal: {
+    feature: "Feature bundle on home page",
     save: "Bookmark",
     remove: "Remove bookmark",
     mode: "Reading mode",

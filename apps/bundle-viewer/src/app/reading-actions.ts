@@ -6,7 +6,10 @@ import { reader, recordPage } from "../lib/reading-list";
 export async function bookmark(bundle: string, route: string, save: boolean) {
   if (typeof save !== "boolean") return false;
   const done = await recordPage(bundle, route, save ? "saved" : "remove");
-  if (done) revalidatePath("/favorites");
+  if (done) {
+    revalidatePath("/favorites");
+    revalidatePath("/");
+  }
   return !!done;
 }
 

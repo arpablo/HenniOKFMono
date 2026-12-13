@@ -4,7 +4,20 @@ import type { Texts } from "./en";
 /** The texts of the application in German. */
 export const de: Texts = {
   ...okfDe,
+  feature: {
+    label: "Im Fokus",
+    open: "Bundle öffnen",
+    settings: "Hero-Bundle",
+    hint: "Das ausgewählte Bundle erscheint für alle auf der Startseite. Eine neue Auswahl ersetzt das bisherige Bundle.",
+    current: "Aktuell hervorgehoben",
+    none: "Kein Hero-Bundle",
+    selection: "Bundle auswählen",
+    apply: "Für alle übernehmen",
+    error:
+      "Die Auswahl konnte nicht gespeichert werden. Prüfe das aktuelle Bundle und versuche es erneut.",
+  },
   personal: {
+    feature: "Bundle auf der Startseite hervorheben",
     save: "Lesezeichen setzen",
     remove: "Lesezeichen entfernen",
     mode: "Lesemodus",

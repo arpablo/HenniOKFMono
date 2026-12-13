@@ -1904,4 +1904,12 @@ On 2026-12-08, confirmed with decision 47:
   With history enabled, a pause in scrolling saves a heading ID on the
   current visit. A delayed update cannot recreate a deleted visit.
 
-The next determination gets the letters GP.
+- **GP. One featured bundle** (2026-12-13, unconfirmed).
+  An admin chooses one bundle for all layouts in Settings. A link from
+  a reading page preselects the bundle. Applying the choice shows the
+  home page. The viewer stores a hash of the source-qualified directory
+  in featured.json. If the bundle disappears or is empty the standard
+  home page returns. A generated greenhouse panorama stands in for a
+  missing cover. The bookmark saves the bundle's opening page.
+
+The next determination gets the letters GQ.

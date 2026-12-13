@@ -19,6 +19,7 @@ import { FOLDER_LIMITS, FolderTree, checkFolders, outlineFolders } from "../src/
 import { shortTitle } from "../src/lib/short-title";
 import { imageType } from "../src/lib/images";
 import { currentLibrary, readNow, resetLibrary } from "../src/lib/library";
+import { featureKey, featuredBundle, setFeatured } from "../src/lib/featured";
 import { loadLibrary, onlyBundle } from "../src/lib/load";
 import { loadPlugins, marketplaceOf } from "../src/lib/plugins";
 import { contract } from "../src/lib/contract";
@@ -350,6 +351,22 @@ async function library(): Promise<string> {
 }
 
 describe("the library", () => {
+  it("keeps the featured bundle by source and directory even when slugs change", async () => {
+    await library();
+    const state = await currentLibrary();
+    const lamp = state.bundles.find((b) => b.slug === "lamp")!;
+    expect(featuredBundle(state)).toBeNull();
+    expect(setFeatured(state, featureKey(lamp))).toBe(true);
+    expect(setFeatured(state, "unknown")).toBe(false);
+    expect(featuredBundle(state)).toEqual(lamp);
+    const moved = { ...lamp, slug: "lamp-2" };
+    const reused = { ...lamp, directory: "another/lamp" };
+    expect(featuredBundle({ ...state, bundles: [reused, moved] })).toEqual(moved);
+    expect(featuredBundle({ ...state, bundles: [reused] })).toBeNull();
+    expect(setFeatured(state, "")).toBe(true);
+    expect(featuredBundle(state)).toBeNull();
+  });
+
   it("reads every source, relative to the library file", async () => {
     await library();
     const state = await currentLibrary();

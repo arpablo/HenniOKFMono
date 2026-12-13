@@ -174,4 +174,45 @@ test.describe("as an admin", () => {
     await expect(page.locator("html")).not.toHaveAttribute("data-style-custom", /.+/);
     await expect(page.locator('[data-shell="title"]')).not.toHaveText("House handbook");
   });
+
+  test("an admin features, replaces and clears a bundle across layouts", async ({
+    page,
+    browser,
+  }) => {
+    const guest = await browser.newPage({ storageState: "e2e/welcome-seen.json" });
+    const banner = page.locator(".panorama");
+    const apply = page.locator("#featured button");
+    await page.goto("/bundles/garden-guide");
+    await page.getByRole("link", { name: "Feature bundle on home page" }).click();
+    await expect(page.locator("#featured option:checked")).toContainText("Garden Guide");
+    await apply.click();
+    await expect(banner.getByRole("heading")).toHaveText("Garden Guide");
+    await banner.getByRole("button", { name: "Bookmark", exact: true }).click();
+    await expect(banner.getByRole("button")).toHaveAttribute("aria-pressed", "true");
+    await page.reload();
+    await banner.getByRole("button", { name: "Remove bookmark" }).click();
+    await expect(banner.getByRole("button")).toHaveAttribute("aria-pressed", "false");
+    await guest.goto("/");
+    await expect(guest.locator(".panorama button")).toHaveCount(0);
+    await guest.locator(".panorama a").first().click();
+    await expect(guest).toHaveURL(/bundles\/garden-guide$/);
+    await expect(guest.getByRole("link", { name: "Feature bundle on home page" })).toHaveCount(
+      0,
+    );
+    await guest.close();
+    await page.request.put("/api/style", { data: { id: "tide" } });
+    await page.goto("/settings?feature=lamp-manual");
+    await expect(page.locator("#featured strong")).toHaveText("Garden Guide");
+    await apply.click();
+    await expect(banner.getByRole("heading")).toHaveText("Lamp Manual");
+    await expect(page.locator(".tide-hero")).toHaveCount(0);
+    await accessible(page);
+    await page.setViewportSize({ width: 320, height: 844 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    await page.goto("/settings");
+    await page.locator("#featured select").selectOption("");
+    await apply.click();
+    await expect(page.locator(".tide-hero")).toBeVisible();
+    await expect(banner).toHaveCount(0);
+  });
 });

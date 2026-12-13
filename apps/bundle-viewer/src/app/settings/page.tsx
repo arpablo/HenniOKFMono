@@ -1,3 +1,4 @@
+import { FeatureSettings } from "../../components/feature-settings";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ACCOUNT_PATHS, STATUS_PATH, STYLE_PATHS } from "@okfmono/okf-next/paths";
@@ -22,10 +23,14 @@ export async function generateMetadata(): Promise<Metadata> {
  * a photo, a title and a sentence. Only for the admin; others are sent to
  * sign in.
  */
-export default async function SettingsPage() {
+export default async function SettingsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ feature?: string; featureError?: string }>;
+}) {
   await ensureInstance();
   await pageRequires("users", SETTINGS_PATH);
-  const { t } = await getTexts();
+  const { t, locale } = await getTexts();
   const S = t.settingsPage;
   const areas = [
     {
@@ -91,6 +96,7 @@ export default async function SettingsPage() {
           </li>
         ))}
       </ul>
+      <FeatureSettings t={t} locale={locale} query={await searchParams} />
     </main>
   );
 }

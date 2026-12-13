@@ -44,7 +44,7 @@ export async function reader() {
   const account = who.id;
   const enabled = () =>
     !!db.prepare("SELECT 1 FROM reading_opt_in WHERE account = ?").get(account);
-  return { db, account, enabled };
+  return { db, account, enabled, admin: who.role === "admin" };
 }
 
 export async function readingState(bundle: string, route: string) {
@@ -56,7 +56,7 @@ export async function readingState(bundle: string, route: string) {
       "SELECT 1 FROM reading_entry WHERE account=? AND kind='saved' AND bundle_ref=? AND page_ref=?",
     )
     .get(owner.account, ref.bundle, ref.page);
-  return { saved, enabled: owner.enabled() };
+  return { saved, enabled: owner.enabled(), admin: owner.admin };
 }
 
 export async function recordPage(

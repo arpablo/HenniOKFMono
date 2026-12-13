@@ -332,3 +332,9 @@ because another tab may have paused recording.
 Use `OKF_STYLE=tide` on a test instance without a saved choice. A saved
 layout takes precedence. Check section links in a short viewport so the
 first heading can scroll into the upper third of the screen.
+
+## Featured bundle tests (2026-12-13)
+
+Changing the featured bundle affects every session. Keep the browser
+test with the serial layout tests. Check that the selected title fits
+on a phone as well as checking the width of the document.

@@ -21,7 +21,7 @@ page, an image viewer, and a page about the library.
 It never changes a bundle, needs no account and writes only into its own
 data directory.
 
-With `OKF_BUNDLE` it shows one path: a bundle, which the start page opens
+With `OKF_BUNDLE` it shows one path: a bundle, which the start page normally opens
 at once, a directory of bundles or a zip file; the library is seeded with
 that one source. `npm run viewer -- <path>` in the root of the repository
 (`scripts/viewer.mjs`) sets `OKF_BUNDLE` or `OKF_LIBRARY` from one path and
@@ -125,7 +125,7 @@ The variables of the environment, read by `src/lib/config.ts` and `@okfmono/okf-
 | Variable | Meaning |
 | --- | --- |
 | `OKF_LIBRARY` | the path of the library file that seeds `library.json` in the data directory on the first start; relative paths count from the working directory of the server. Required while that copy does not exist; afterwards a change of the file has no effect. |
-| `OKF_BUNDLE` | the short way to one path: it seeds `library.json` with this one source (id `bundle`), in place of `OKF_LIBRARY`. A zip file is one bundle; a directory is one bundle when it has an `index.md` at its top or no subdirectory holds a Markdown file at its top, else a collection (`oneBundleLibrary()` of `src/lib/store.ts`). A library of one bundle without folders opens that bundle on `/`. |
+| `OKF_BUNDLE` | the short way to one path: it seeds `library.json` with this one source (id `bundle`), in place of `OKF_LIBRARY`. A zip file is one bundle; a directory is one bundle when it has an `index.md` at its top or no subdirectory holds a Markdown file at its top, else a collection (`oneBundleLibrary()` of `src/lib/store.ts`). A library of one bundle without folders opens that bundle on `/` unless Tide or a featured bundle calls for the overview. |
 | `OKF_DATA` | the directory of the library (`library.json`), of the index (`index.sqlite`) and of fetched and unpacked sources (`storage/`) and of the accounts (`users/`) and the style variants (`styles/`); `.data` by default. It belongs to the application alone. |
 | `OKF_REFRESH_SECONDS` | how often a request looks whether the library or a source changed; 60 by default, at least 5 |
 | `OKF_SETUP_TOKEN` | the token that creates the first admin on the page to sign in while there is no account; afterwards it may be removed |
@@ -243,6 +243,18 @@ the way back to the start, a search field for the folder, its subfolders
 and its bundles. On a page of a bundle the bar above the table of contents
 names the folders the bundle stands in, each with its way, such as
 "Machines › Lamps".
+
+An admin selects one bundle under Settings → Featured bundle. The link
+"Feature bundle on home page" on a reading page preselects its bundle.
+"Apply for everyone" shows the banner on the home page in every layout.
+"No featured bundle" restores the usual start page. The viewer stores
+the choice in `featured.json` in the data directory. When the bundle
+is missing or empty, the banner stays hidden.
+
+The banner uses the cover, title and description of the bundle. A
+greenhouse panorama stands in for a missing cover. The bookmark saves
+the opening page privately. With history enabled, Continue reading
+links to the reader's last available page below the banner.
 
 A card of the start page (`FolderCards`, `BundleCards` in
 `src/components/tiles.tsx`) is a small square, the name, a line of
@@ -420,7 +432,7 @@ failed and its last state was read, or `failed` when there is none.
 
 | Address | What |
 | --- | --- |
-| `/` | folders of the top level and the bundles in no folder; with exactly one bundle and no folder, a redirect to that bundle |
+| `/` | folders of the top level and the bundles in no folder; with exactly one bundle and no folder, a redirect to that bundle unless Tide or a featured bundle calls for the overview |
 | `/folders/<id>` | a folder; an unknown id is 404 |
 | `/bundles/<slug>` | the root `index.md` of a bundle, or its first page |
 | `/bundles/<slug>/read/<route>` | a page by its route; an unknown route is 404 |

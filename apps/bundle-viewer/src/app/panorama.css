@@ -1,0 +1,130 @@
+.panorama {
+  --hero-ink: #fff;
+  --hero-button: #a5f4ce;
+  --hero-teal: #043f46;
+  --hero-shade: #051b15;
+  container-type: inline-size;
+  min-width: 0;
+}
+.panorama-banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1rem, 3cqw, 2rem);
+  min-height: 29cqw;
+  padding: clamp(1.25rem, 4cqw, 3rem);
+  border-radius: var(--radius-okf-lg);
+  overflow: hidden;
+  color: var(--hero-ink);
+  background: var(--hero-shade) url("/illustrations/panorama.webp") center / cover no-repeat;
+  box-shadow: var(--tide-lift, 0 6px 16px #0f233324);
+  overflow-wrap: anywhere;
+}
+.panorama-cover,
+.panorama-banner::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.panorama-banner::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(95deg, #03160ce8 0%, #041b11bc 62%, #041b1105 88%);
+}
+.panorama-text {
+  max-width: 64%;
+  text-shadow: 0 1px 5px #061915;
+  font-size: clamp(1rem, 2.1cqw, 1.35rem);
+}
+.panorama-text p:first-child,
+.panorama-actions,
+.panorama-actions a,
+.panorama-resume {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  font-weight: 650;
+}
+.panorama .panorama-text h2 {
+  color: inherit;
+  font-size: clamp(1.8rem, 5.25cqw, 3.8rem);
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin: 0.55rem 0;
+}
+.panorama svg {
+  width: 1.3em;
+  height: 1.3em;
+  flex: none;
+}
+.panorama-actions {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.panorama-actions a,
+.panorama-actions button,
+.panorama-resume {
+  box-shadow: var(--tide-small, 0 3px 7px #03142644);
+  min-height: 44px;
+}
+.panorama-actions a {
+  background: var(--hero-button);
+  color: var(--hero-teal);
+  border-radius: 3rem;
+  padding: 0.7rem 1.4rem;
+  font-size: clamp(1rem, 2.2cqw, 1.25rem);
+}
+.panorama-actions button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  border-radius: 0.85rem;
+  border: 1px solid #ffffffc9;
+  background: #071e18bf;
+}
+.panorama-actions button[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+.panorama-actions :is(a, button):hover {
+  background: var(--hero-ink);
+  color: var(--hero-teal);
+}
+.panorama-actions :focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+.panorama-actions [role="alert"] {
+  background: var(--hero-shade);
+  padding: 0.5rem;
+}
+.panorama-resume {
+  margin-top: 1rem;
+  background: var(--color-okf-surface);
+  border-radius: var(--radius-okf-lg);
+  padding: 0.6rem 1.2rem;
+  overflow-wrap: anywhere;
+}
+.panorama-resume:hover {
+  text-decoration: underline;
+}
+@container (max-width:34rem) {
+  .panorama-text {
+    max-width: 100%;
+  }
+  .panorama-banner {
+    padding-top: 6rem;
+    background-position: 90% center;
+  }
+  .panorama-banner::before {
+    background: linear-gradient(0deg, #021910fa 0%, #041b11c9 65%, transparent);
+  }
+  .panorama-actions a {
+    padding: 0.65rem 0.95rem;
+  }
+}

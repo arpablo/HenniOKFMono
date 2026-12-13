@@ -1,3 +1,6 @@
+import { featuredBundle } from "../lib/featured";
+import { Panorama } from "../components/panorama";
+import { readingLists } from "../lib/reading-list";
 import { appliedStyle } from "@okfmono/okf-styles/store";
 import { TideHome } from "../components/tide-home";
 import Link from "next/link";
@@ -28,7 +31,8 @@ export default async function StartPage({
   if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
   const only = onlyBundle(loaded);
   const tide = appliedStyle().base === "tide";
-  if (only && !tide) redirect(bundleAddress(only));
+  const feature = featuredBundle(loaded.library);
+  if (only && !tide && !feature) redirect(bundleAddress(only));
   const { library, tree } = loaded;
   const roots = tree.roots();
   const all = roots.length > 0 && (await searchParams).view === "all";
@@ -82,9 +86,12 @@ export default async function StartPage({
       )}
     </>
   );
+  const lists = tide || feature ? await readingLists(loaded) : null;
+  const last = lists?.enabled ? lists.recent.find((row) => row.href) : null;
+  const hero = feature ? <Panorama bundle={feature} t={t} last={last} /> : null;
   if (tide && n > 0)
     return (
-      <TideHome t={t} locale={locale} loaded={loaded}>
+      <TideHome lists={lists} hero={hero} t={t} locale={locale} loaded={loaded}>
         {catalog}
       </TideHome>
     );
@@ -96,6 +103,7 @@ export default async function StartPage({
           {n === 1 ? t.home.introOne : format(t.home.intro, { n })}
         </p>
       )}
+      {hero && <div className="mt-6">{hero}</div>}
       {n === 0 && <EmptyNotice t={t} />}
       {n > 0 && (
         <form action="/search" method="get" role="search" className="mt-6 max-w-2xl">

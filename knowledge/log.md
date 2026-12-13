@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-13
+* The [OKF Viewer](apps/bundle-viewer.md) lets an admin feature one bundle on the home page in all layouts.
 * **Update**: reading and finding manuals (determination GL). [@okfmono/okf-index](packages/okf-index.md) gains the facet of content language, `SearchFilter.language` and `Hit.language`, with `unknown` for a page without one ([The index and the search](concepts/index-and-search.md)). [@okfmono/okf-react](packages/okf-react.md) gains `copy-id`. `search-results` leads each hit with its language and bundle and takes `shortTitles` and `applyAction`. `concept-panel` puts the translations first and takes `locale`. `reading-layout` takes `shortTitle` and gives the focus back after the drawer. The list of `graph-parts` follows the search of `graph-canvas`. The [OKF Viewer](apps/bundle-viewer.md) reads `x-okf-viewer-short-title` from a root index and a `description` of a folder, and the start page switches between folders and all bundles.
 
 ## 2026-12-12

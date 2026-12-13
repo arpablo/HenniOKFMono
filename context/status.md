@@ -884,3 +884,9 @@ See determination GN and the follow-up in `OptimizeUI2.md`.
 The optional Tide layout adds an illustrated library overview. Readers
 who enable history can return to the last section in any layout.
 See determination GO and the screenshot in `OptimizeUI2.md`.
+
+## 2026-12-13: Panorama
+
+Admins can select, replace or clear the featured bundle from Settings.
+Tide replaces its greeting with the banner while a bundle is featured.
+The other layouts show the banner above search. See determination GP.

@@ -13,7 +13,7 @@ export function Tools({
   bundle: string;
   route: string;
   labels: Texts["personal"];
-  state: { saved: boolean; enabled: boolean } | null;
+  state: { admin: boolean; saved: boolean; enabled: boolean } | null;
 }) {
   const mode = useContext(ReadingMode);
   const [pending, start] = useTransition();
@@ -95,6 +95,14 @@ export function Tools({
             {saved ? l.remove : l.save}
           </button>
         </>
+      )}
+      {state?.admin && (
+        <a
+          href={"/settings?feature=" + encodeURIComponent(bundle) + "#featured"}
+          className="okf-link"
+        >
+          {l.feature}
+        </a>
       )}
       {error && <span role="alert">{l.error}</span>}
     </div>

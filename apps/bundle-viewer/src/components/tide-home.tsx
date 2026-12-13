@@ -17,22 +17,26 @@ import { Magnifier } from "@okfmono/okf-react/search-field";
 import type { Texts } from "../i18n/en";
 import { bundleAddress, tagAddress, SETTINGS_PATH } from "../lib/addresses";
 import type { Loaded } from "../lib/load";
-import { readingLists } from "../lib/reading-list";
+import type { readingLists } from "../lib/reading-list";
 
 export async function TideHome({
   loaded,
   locale,
   t,
   children,
+  hero,
+  lists,
 }: {
   loaded: Extract<Loaded, { state: "ready" }>;
   locale: string;
   t: Texts;
   children: ReactNode;
+  hero: ReactNode;
+  lists: Awaited<ReturnType<typeof readingLists>>;
 }) {
   const { library } = loaded;
   const who = await currentVisitor();
-  const lists = who ? await readingLists(loaded) : null;
+
   const last = lists?.enabled ? lists.recent.find((row) => row.href) : null;
   const tags = tagCloud({}, locale) ?? [];
   const types = typeCounts({}, locale) ?? [];
@@ -114,18 +118,20 @@ export async function TideHome({
             <PersonIcon />
           </a>
         </div>
-        <div className="tide-hero">
-          <div>
-            <h2>
-              {l.hello}
-              {who ? ", " + who.name : ""}!
-            </h2>
-            <p>{last?.title ?? l.next}</p>
-            <a href={last?.href ?? (sizes.length === 1 ? sizes[0].href : "#library")}>
-              {last ? l.resume : l.browse}
-            </a>
+        {hero ?? (
+          <div className="tide-hero">
+            <div>
+              <h2>
+                {l.hello}
+                {who ? ", " + who.name : ""}!
+              </h2>
+              <p>{last?.title ?? l.next}</p>
+              <a href={last?.href ?? (sizes.length === 1 ? sizes[0].href : "#library")}>
+                {last ? l.resume : l.browse}
+              </a>
+            </div>
           </div>
-        </div>
+        )}
         <div className="tide-stats">
           {stats.map(({ title, n, icon: Icon, href }) => (
             <a href={href} key={href}>
