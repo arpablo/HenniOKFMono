@@ -25,6 +25,29 @@ test("a guest and a user do not reach the folders", async ({ page, browser }) =>
 test.describe("as an admin", () => {
   test.use({ storageState: AS_ADMIN });
 
+  test("sets the title of the library and removes it for the name of the viewer", async ({
+    page,
+  }) => {
+    await page.goto(FOLDERS);
+    const form = page.getByRole("form", { name: "Title of the library" });
+    const field = form.getByLabel("Title of the library");
+    await expect(field).toHaveValue("Workshop Library");
+    await expect(field).toHaveAttribute("placeholder", "OKF Viewer");
+    await field.fill("");
+    await form.getByRole("button", { name: "Save the title" }).click();
+    await expect(form.getByRole("status")).toContainText("The title is removed");
+    await page.goto("/");
+    await expect(page.locator("h1")).toHaveText("OKF Viewer");
+    await expect(page).toHaveTitle(/OKF Viewer/);
+
+    await page.goto(FOLDERS);
+    await form.getByLabel("Title of the library").fill("Workshop Library");
+    await form.getByRole("button", { name: "Save the title" }).click();
+    await expect(form.getByRole("status")).toHaveText("The title is saved.");
+    await page.goto("/");
+    await expect(page.locator("h1")).toHaveText("Workshop Library");
+  });
+
   test("creates a folder, edits it with a cover image and deletes it", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("link", { name: "Settings" }).click();

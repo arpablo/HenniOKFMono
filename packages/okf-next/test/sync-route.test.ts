@@ -1,8 +1,13 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@okfmono/okf-accounts/users", () => ({ identify: vi.fn(async () => null) }));
+vi.mock("@okfmono/okf-accounts/users", () => ({
+  identify: vi.fn(async () => null),
+  isTrustedOrigin: (origin: string) =>
+    ["http://localhost", "https://docs.example.org"].includes(origin),
+}));
 
 const { identify } = await import("@okfmono/okf-accounts/users");
+const { configureLimits } = await import("@okfmono/okf-accounts/limits");
 const { syncRoute } = await import("../src/sync-route");
 
 /**
@@ -12,6 +17,7 @@ const { syncRoute } = await import("../src/sync-route");
 
 const env = { ...process.env };
 afterEach(() => {
+  configureLimits();
   process.env = { ...env };
   vi.mocked(identify).mockReset();
   vi.mocked(identify).mockResolvedValue(null);
@@ -92,6 +98,37 @@ describe("POST /sync", () => {
     expect((await route.POST(post({ origin: "https://elsewhere.example" }))).status).toBe(403);
     expect((await route.POST(post({ origin: "http://localhost" }))).status).toBe(200);
     expect(read).toHaveBeenCalledOnce();
+  });
+
+  it("trusts the origins of the accounts, not the forwarded host", async () => {
+    const read = vi.fn(async () => ({ run }));
+    const route = syncRoute({ read });
+    vi.mocked(identify).mockResolvedValue({
+      id: "1",
+      name: "A",
+      username: "a",
+      role: "admin",
+      via: "session",
+    });
+    const forged = post({ origin: "https://evil.example", "x-forwarded-host": "evil.example" });
+    expect((await route.POST(forged)).status).toBe(403);
+    expect((await route.POST(post({ origin: "https://docs.example.org" }))).status).toBe(200);
+  });
+
+  it("refuses more readings per minute than the limit with 429", async () => {
+    process.env.OKF_SYNC_TOKEN = "a-long-instance-token";
+    configureLimits({ sync: 2 });
+    const read = vi.fn(async () => ({ run }));
+    const route = syncRoute({ read });
+    const auth = { authorization: "Bearer a-long-instance-token" };
+    expect((await route.POST(post(auth))).status).toBe(200);
+    expect((await route.POST(post(auth))).status).toBe(200);
+    const third = await route.POST(post(auth));
+    expect(third.status).toBe(429);
+    expect(third.headers.get("retry-after")).toMatch(/^[1-9][0-9]*$/);
+    expect(read).toHaveBeenCalledTimes(2);
+    // A refused request does not count: a wrong token is not limited by this.
+    expect((await route.POST(post({ authorization: "Bearer wrong" }))).status).toBe(401);
   });
 
   it("answers 500 when reading failed", async () => {

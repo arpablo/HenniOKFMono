@@ -9,9 +9,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return accountsMetadata((await getTexts()).t.accounts.account.title);
 }
 
-/** The own account: password, passkeys, signing out. */
-export default async function Page() {
+type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
+
+/** The own account: password, e-mail address, passkeys, signing out. */
+export default async function Page({ searchParams }: Props) {
   await ensureInstance();
   const { locale, t } = await getTexts();
-  return <AccountPage locale={locale} t={t} />;
+  return <AccountPage searchParams={searchParams} locale={locale} t={t} />;
 }

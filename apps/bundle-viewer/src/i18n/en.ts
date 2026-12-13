@@ -34,7 +34,8 @@ export const en = {
     stylesArea: "Choose the look for everyone and customize it: colours, fonts, the header.",
     statusArea: "State of the configuration and the running version.",
     sourcesArea: "Where the bundles come from: directories, zip files and Git repositories.",
-    foldersArea: "Sort the bundles into folders and subfolders, with cover images.",
+    foldersArea:
+      "Set the title of the library and sort the bundles into folders and subfolders, with cover images.",
     extensionsArea: "Switch on and off what the viewer does beyond plain OKF.",
   },
   extensionSettings: {

@@ -19,6 +19,7 @@
     "@okfmono/okf-plugins": "*",
     "@okfmono/okf-react": "*",
     "@okfmono/okf-styles": "*",
+    "nodemailer": "^10.6.6",
     "zod": "^4.6.7"
   },
   "peerDependencies": {

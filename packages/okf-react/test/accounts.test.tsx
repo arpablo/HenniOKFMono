@@ -30,6 +30,9 @@ const account = (id: string, role: Account["role"], name: string): Account => ({
   name,
   role,
   banned: false,
+  pending: false,
+  email: null,
+  emailVerified: true,
   createdAt: "2026-12-01T10:00:00.000Z",
   apiKeys: [],
 });
@@ -74,6 +77,7 @@ describe("the user management", () => {
     remove: none,
     createApiKey: none,
     revokeApiKey: none,
+    approve: none,
   };
 
   it("offers the three roles, API keys only for an agent, and nothing to remove oneself", () => {
@@ -96,5 +100,23 @@ describe("the user management", () => {
     expect(html.match(new RegExp(`${en.accounts.users.newApiKey}: `, "g"))).toHaveLength(1);
     expect(html).toContain("Claude Code");
     expect(html).toContain("okfa_ab…");
+  });
+
+  it("marks an account that waits, offers to approve it and shows its address", () => {
+    const waiting = {
+      ...account("eve", "user", "Eve"),
+      banned: true,
+      pending: true,
+      email: "eve@example.org",
+      emailVerified: true,
+    };
+    const html = renderToStaticMarkup(
+      <UserManager accounts={[waiting]} self="ada" actions={actions} t={de} />,
+    );
+    expect(html).toContain(de.accounts.users.isPending);
+    expect(html).toContain(`${de.accounts.users.approve}: Eve`);
+    expect(html).not.toContain(`${de.accounts.users.unban}: Eve`);
+    expect(html).not.toContain(de.accounts.users.isBanned);
+    expect(html).toContain("eve@example.org");
   });
 });

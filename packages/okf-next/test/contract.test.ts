@@ -155,11 +155,9 @@ describe("the instructions for agents", () => {
     for (const tool of [
       "list_bundles",
       "search",
-      "bundle_outline",
+      "bundle_overview",
       "read_page",
-      "page_links",
-      "list_tags",
-      "pages_with_tag",
+      "recent_changes",
       "list_comments",
       "get_comment",
       "reply_to_comment",

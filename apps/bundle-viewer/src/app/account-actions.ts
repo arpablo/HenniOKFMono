@@ -32,6 +32,9 @@ export async function setPassword(_: AccountState, data: FormData) {
 export async function banAccount(_: AccountState, data: FormData) {
   return work.banAction(data, await labels());
 }
+export async function approveAccount(_: AccountState, data: FormData) {
+  return work.approveAction(data, await labels());
+}
 export async function deleteAccount(_: AccountState, data: FormData) {
   return work.removeAccountAction(data, await labels());
 }

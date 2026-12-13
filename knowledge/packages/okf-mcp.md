@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-mcp"
 description: An MCP server that reads the index of OKF bundles and, where the application hands over its comments, reads and writes comments, for agents with the API key of an account with the role agent, in the protocol 2026-07-28 with the skills extension and, for older clients, in Streamable HTTP of the 2025 era without a session.
 tags: [package, mcp, agents, skills, search]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T14:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-12T10:00:00Z" }
 ---
 
 # What it is for
@@ -19,7 +19,7 @@ accounts is in [Accounts, comments and MCP](../concepts/accounts-and-mcp.md).
 
 | Module | What | Main exports |
 | --- | --- | --- |
-| `server` | the MCP server: ten read-only tools, the comment tools where `comments` is given, the resource of a page, the skills | `OkfMcpOptions`, `createOkfMcpServer()`, `skillCatalog()`, `pageUri()`, `PAGE_URI_PREFIX`, `MCP_LIMIT`, `NO_INDEX` |
+| `server` | the MCP server: nine read-only tools, the comment tools where `comments` is given, the resource of a page, the skills | `OkfMcpOptions`, `createOkfMcpServer()`, `skillCatalog()`, `pageUri()`, `PAGE_URI_PREFIX`, `MCP_LIMIT`, `VOCABULARY_LIMITS`, `SIBLINGS_LIMIT`, `FINDINGS_LIMIT`, `NO_INDEX` |
 | `handler` | a handler in the shape of `fetch`, free of a framework: the gate, then a server for each request, built for the caller | `createOkfMcpHandler()`, `OkfMcpHandler`, `OkfMcpHandlerOptions`, `McpCaller`, `MCP_MAX_BYTES` |
 | `comments` | the comment tools over a store the application hands over, acting as the account of the request | `McpCaller`, `McpComment`, `McpCommentStore`, `McpComments`, `McpCommentResult`, `registerCommentTools()`, `MCP_COMMENT_LIMIT`, `MCP_COMMENT_TEXT`, `MCP_COMMENT_STATES` |
 | `agents` | the instructions for agents that an application delivers at `/agents.md`: what it shows, setting up Claude Code, Codex or another harness with the key in a variable, the tools, reading well, fixed rules, the messages; with the base address, the name of the application and of the server, and, where `plugins` names the address of the instructions for plugins, a section that points there | `agentInstructions()`, `keyVariable()`, `AgentInstructionsInput` |
@@ -27,16 +27,17 @@ accounts is in [Accounts, comments and MCP](../concepts/accounts-and-mcp.md).
 
 # Tools and resources
 
+The set of tools is small on purpose (decision 81): a small model chooses
+better among few tools that each do a whole step.
+
 | Tool | What |
 | --- | --- |
 | `list_bundles` | the bundles with title, OKF version, page count, conformance and the profile a bundle declares |
-| `search` | the full-text search, by bundle and type, at most `MCP_LIMIT` (50) hits |
-| `read_page` | a page by bundle and route: front matter, trust tier, lifecycle, staleness and body. For a concept with an id also `concept`, with id, revision, language, relations, copies, translations and a page of a higher revision, as far as the agent may see their bundles. `hazards` lists the hazards that belong to the page, the gravest first, each with level, title, description, bundle, route and `uri`. While the extension `embeds` is on, `embeds` lists the pages whose text the page takes in, each with route, title, section, line and `uri`, and with `resolved: true` the answer holds `resolved`, the body with those texts set in (`resolvedBody()` of `@okfmono/okf/embeds`) |
-| `page_links` | the links out of a page and into it |
-| `bundle_outline` | the outline of a bundle |
-| `list_tags` | the tags of a bundle with their counts |
+| `search` | a shortlist of pages, never their text: with `query` the full-text search, without it the pages under the filters by bundle and title; filters `bundle`, `type`, `tags` (every one, in the normal form of `normalizeTag()`) and `current`; at most `MCP_LIMIT` (50) hits. Its description is written for each request and names the bundles, the types and the most frequent tags the agent may see, each with its count, at most `VOCABULARY_LIMITS` of each, so that a small model takes the values of the filters from the tool |
+| `bundle_overview` | the map of a bundle: title, description, OKF version, profile, pages and concepts, the types (`typeCounts()`) and tags with their counts, the most frequent first, the findings per severity and `conformant`, the number of maps and hazards while their extensions are on, and the outline with depth and route |
+| `read_page` | a page by bundle and route: front matter, trust tier, lifecycle, staleness and body. For a concept with an id also `concept`, with id, revision, language, relations, copies, translations and a page of a higher revision, as far as the agent may see their bundles. `siblings` names the other pages under the same node of the outline (at most `SIBLINGS_LIMIT`), `sections` the sections of the body (`sections()` of `@okfmono/okf/markdown`) with id, the words of the heading and depth; with `section`, an id or the words of a heading, `text` is that section alone and `section` its id, and a section that is not there is an error that names the ids. `hazards` lists the hazards that belong to the page, the gravest first, each with level, title, description, bundle, route and `uri`. While the extension `embeds` is on, `embeds` lists the pages whose text the page takes in, each with route, title, section, line and `uri`, and with `resolved: true` the answer holds `resolved`, the body with those texts set in (`resolvedBody()` of `@okfmono/okf/embeds`) |
+| `recent_changes` | the pages changed last (`recentPages()` of `@okfmono/okf-index/recent`), the latest first, of every bundle the agent may see or of one, with `since` (ISO 8601) and `limit` (at most 50) |
 | `list_findings` | the findings of a bundle with `stale` of now: per finding the code, severity, rule, file, route, line and text, with the counts per severity and `conformant`; narrowed by `severity`, `code` or `route`; at most `FINDINGS_LIMIT` findings, `total` counts all. `findingText` of the options changes each text, so that an application takes the paths of its server out |
-| `pages_with_tag` | the pages with a tag |
 | `find_concept` | every page that carries a concept id of the OKF Structured Concept Profile, in every bundle the agent may see, the highest revision first, each with the `type` of its page |
 | `bundle_maps` | the maps of a bundle, its concepts of the type `OKF-Map`, each with its entries nested and in order |
 | `bundle_hazards` | the hazards of a bundle, its concepts of the type `OKF-Hazard`, the gravest first, each with its level and the pages it applies to |
@@ -45,7 +46,7 @@ accounts is in [Accounts, comments and MCP](../concepts/accounts-and-mcp.md).
 | `comment_on_page` | a new comment on a whole page, as the account |
 | `reply_to_comment` | a reply to a comment, as the account |
 
-The ten tools of reading carry `readOnlyHint`; `comment_on_page` and
+The nine tools of reading carry `readOnlyHint`; `comment_on_page` and
 `reply_to_comment` do not. Each page is also a resource
 `okf://page/<bundle>/<route>`. An application can restrict the bundles
 (`bundles`), add skill files (`skills`) of its own, and hand over its
@@ -113,7 +114,7 @@ longer has it.
 `packages/okf-mcp/test/mcp.test.ts`: 401 without a key and with a
 session only, 403 for a caller that may not use MCP, 413, 405 for GET and
 DELETE; a client pinned
-to 2026-07-28 lists the tools, searches, reads and reads a resource; the
+to 2026-07-28 lists the tools, searches, reads and reads a resource, finds the vocabulary in the description of `search`, searches by tags and without words, reads one section with the siblings, and names the pages changed last; the
 skills; a client of the SDK 2 in 2025 mode and a client of the SDK 1;
 the comment tools over a store in memory: absent without one, listed,
 read, written and answered, a bundle the agent may not see hidden, a

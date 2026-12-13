@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-index"
 description: The SQLite index of read bundles; its configuration, its tables, reading it, the full-text search with facets, the graph of a bundle or a page, the tags of the pages, and the views a reading page needs.
 tags: [package, index, sqlite, search, fts5, tags]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T12:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-12T10:00:00Z" }
 ---
 
 # What it is for
@@ -31,6 +31,7 @@ new file.
 | `graph` | the graph of a bundle and the local graph of a page, the request of a graph from an address | `bundleGraph()`, `localGraph()`, `readGraphRequest()`, `graphFor()`, `GraphOptions`, `GraphRequest`, and everything of `graph-model` |
 | `tags` | the tag cloud and the pages of a tag, from the tags in the front matter, over every bundle, one bundle or a set of bundles; null without an index | `tagCloud()`, `pagesWithTag()`, and everything of `tag-model` |
 | `type-pages` | the concepts of one type, over every bundle, one bundle or a set of bundles, by title and then bundle, in the shape of a tagged page; the type is compared as written; and the types of the concepts with their counts under the same filter, by name; null without an index | `conceptsOfType()`, `typeCounts()`, `TypeCount` |
+| `recent` | the pages by their last change (`generated.at`, or `timestamp` in its place), the latest first, under the filter of the tags, with a limit and `since`; pages without a last change are left out; null without an index | `recentPages()` |
 | `tag-model` | the shape of a tag count and of a tagged page, a tag in its normal form (trimmed, lowercase, single spaces), and the step of a tag in a cloud (1 to 5, logarithmic, 3 when every count is equal); imports no module that needs SQLite | `TagCount`, `TaggedPage`, `TagFilter`, `normalizeTag()`, `cloudStep()` |
 | `graph-model` | the shape of a graph and the colour slots of its types; imports nothing, so a component in the browser can use it | `GraphData`, `GraphNode`, `GraphEdge`, `GraphType`, `ColourSlot`, `GRAPH_LIMIT`, `TYPE_COLOURS`, `typeSlots()`, `degreesOf()` |
 | `view` | what a reading page needs: the files a bundle knows for the resolver, addresses of pages and media, the start page, the table of contents, a page as title and address, the navigation of a page (bundle, trail, previous and next, position), also from a map in place of the outline with a query that every address keeps | `bundleView()`, `pageHref()`, `mediaView()`, `startHref()`, `tableOfContents()`, `pageLink()`, `pageNavigation()`, `treeSequence()`, `treeTrail()`, `BundleView`, `TocSectionView`, `PageLink`, `PageNavigation` |
@@ -78,7 +79,7 @@ More in [The index and the search](../concepts/index-and-search.md).
 
 # Tests
 
-`packages/okf-index/test/`: `profile` (the profile of two bundles with the fields of bundle and page, the places of an id by its key, the best place, the relations of a page across bundles and the entries of a map, then copies that differ, translations behind, copies and translations of a page, the identity by id, a revision that went down from index to index, and the copies of the espresso machine in `examples/` without a finding), `tags` (the normal form, the steps, the cloud and the pages of a tag per bundle and across bundles, no index), `type-pages` (the concepts of a type per bundle and across bundles, a type in other letters or unknown, the counts of the types, no index), `graph` (colour slots, the request, the graph of a bundle and the local graph on the index of the fixtures, no index), `okf-trust` (tiers, staleness, replacements,
+`packages/okf-index/test/`: `profile` (the profile of two bundles with the fields of bundle and page, the places of an id by its key, the best place, the relations of a page across bundles and the entries of a map, then copies that differ, translations behind, copies and translations of a page, the identity by id, a revision that went down from index to index, and the copies of the espresso machine in `examples/` without a finding), `tags` (the normal form, the steps, the cloud and the pages of a tag per bundle and across bundles, no index), `recent` (the latest first, the filter, the limit and `since`, no index), `type-pages` (the concepts of a type per bundle and across bundles, a type in other letters or unknown, the counts of the types, no index), `graph` (colour slots, the request, the graph of a bundle and the local graph on the index of the fixtures, no index), `okf-trust` (tiers, staleness, replacements,
 the worked example with a fixed clock, on the index of the fixtures) and
 `search` (query, weights, diacritics, facets, "Current only", paging,
 suggestions, no index). `tests/pipeline.test.tsx` uses the configuration

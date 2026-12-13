@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T14:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-12T10:30:00Z" }
 ---
 
 # What it is for
@@ -131,7 +131,10 @@ The variables of the environment, read by `src/lib/config.ts` and `@okfmono/okf-
 | `OKF_SETUP_TOKEN` | the token that creates the first admin on the page to sign in while there is no account; afterwards it may be removed |
 | `OKF_URL` | the main address, such as `https://<subdomain>.<domain>`; passkeys are bound to its host. Without it the address of the development server applies |
 | `OKF_AUTH_SECRET` | the session secret, at least 32 characters; without it one is generated in `users/secret` |
+| `OKF_TRUSTED_ORIGINS` | further origins from which a browser may sign in, separated by commas. Without it only the origin of `OKF_URL` is trusted. Without `OKF_URL` that is `http://localhost:3382`, and every port of `localhost`, `127.0.0.1` and `[::1]` is trusted then, so a local clone needs no setting |
 | `OKF_SIGN_IN_LIMIT` | sign-in attempts per minute and address; 30 by default |
+| `OKF_SIGN_UP`, `OKF_SMTP_HOST`, `OKF_SMTP_PORT`, `OKF_SMTP_USER`, `OKF_SMTP_PASSWORD`, `OKF_MAIL_FROM`, `OKF_MAIL_NOTIFY`, `OKF_CAPTCHA`, `OKF_CAPTCHA_SITE_KEY`, `OKF_CAPTCHA_SECRET` | signing up, the mail server and the captcha of [@okfmono/okf-next](../packages/okf-next.md). Without a mail server nobody signs up and there is no forgotten password. The e-mails take the language of the cookie of the viewer, else of the browser |
+| `OKF_ACCOUNT_SIGN_IN_LIMIT`, `OKF_MCP_LIMIT`, `OKF_COMMENT_LIMIT`, `OKF_SYNC_LIMIT`, `OKF_UPLOAD_LIMIT` | the request limits per minute, 5 per user name, 120 per agent account, 20 per account, 5 per instance and 10 per account by default. The cover image of a folder counts as an upload |
 | `OKF_SYNC_TOKEN` | the instance token with which a script reads the sources anew at `POST /sync`, as bearer token; without it only a signed-in admin can |
 | `OKF_COMMIT`, `OKF_BUILT_AT` | the commit and the time of the build, shown on `/status`; set by whoever builds the application |
 | `OKF_STYLE` | the style variant that applies while the admin has chosen none: `okf`, `standard`, `elegant` or the identifier of a custom one; `okf` by default |
@@ -345,7 +348,10 @@ page of a target lists the pages that embed it under "Linked from".
 
 # The folders in the settings
 
-`/settings/folders`, for the admin (permission `folders`), shows every
+`/settings/folders`, for the admin (permission `folders`), sets the
+title of the library at its top (`setLibraryTitle()` of
+`src/lib/folder-store.ts` writes or removes only the field `title`, and
+without it the viewer is called OKF Viewer), shows every
 folder of `library.json` as an indented tree with its extent and the
 number of its bundles that are not in the library, names the faulty
 entries, and creates a folder from a name and a place; its id comes from
@@ -421,14 +427,17 @@ failed and its last state was read, or `failed` when there is none.
 | `/api/search?q=…&folder=…&bundle=…` | the search over every bundle as JSON, or over the folders and bundles named, any number of each, with the facets; with `suggest=1` at most eight titles of the same bundles, for the search of the header, the title of the bundle as context; 400 for a query over 200 characters, 404 for an unknown folder, 503 without an index |
 | `/api/graph?bundle=<slug>&page=<pageId>&depth=1\|2` | the local graph of a page as JSON; 400 for a malformed request, 404 for an unknown bundle |
 | `/sign-in?next=…` | signing in with username and password or a passkey; `next` is a path of the application to return to. While there is no account, the form for the first admin with the setup token |
-| `/account` | the own account: password, passkeys, signing out; for every signed-in role |
+| `/sign-up` | signing up while `OKF_SIGN_UP` and a mail server allow it, else a sentence that the admin creates the accounts |
+| `/forgot-password` | the e-mail address of an account, for a link to a new password; only with a mail server |
+| `/reset-password?token=…` | the new password, twice; the link of the message leads here through the library |
+| `/account` | the own account: password, e-mail address (with a mail server), passkeys, signing out; for every signed-in role |
 | `/users` | the user management: create accounts, set role and password, ban, delete, and the API keys of agents (shown once); for an admin, the start page for others |
 | `/comments?state=open\|archived\|all&bundle=<slug>&author=<id>&page=<n>` | every comment an account may see, the latest change first: a user his own, the admin every one, who archives and reopens here; open ones by default; filtered by bundle and, for the admin, by author, chosen among the bundles and authors of the comments the account sees; 20 to a page, with "Previous" and "Next" that keep the filters; each with its page, bundle and place, and "Open at its place", which opens the page in the comment mode with the dialog of the place; a guest is sent to sign in |
 | `/favorites` | the own favorites across the bundles, each with its bundle: the pages a user or the admin rated, from the stars of a slider on (four by default, `min` in the address); a page no longer there is named without a link; a guest is sent to sign in |
 | `/status` | the state of the instance for an admin: the last read with its duration and result, the button "Read now", the sources, the table of the bundles that have findings as on `/about` and the findings of the sources, the configuration (`library.json`, the library file of `OKF_LIBRARY` it was seeded from, the data directory, the accounts, whether the setup token and the instance token are set, the main address, where the secret comes from, the sign-in limit, the style variant) and the version with `OKF_COMMIT` and `OKF_BUILT_AT` |
 | `/settings` | the settings of the instance as tiles with a photo from `public/settings/`: users, layout, status, sources, folders, extensions; for an admin, the page to sign in for others |
 | `/settings/sources` | the sources of the library: Git sources to create, change and delete, a directory or zip file to delete, and "Read now" below the introduction; for an admin, the start page for others |
-| `/settings/folders`, `/settings/folders/<id>` | the folders of the library and one folder to edit: name, place, cover image, bundles, deleting; for an admin, the start page for others |
+| `/settings/folders`, `/settings/folders/<id>` | the title of the library, the folders and one folder to edit: name, place, cover image, bundles, deleting; for an admin, the start page for others |
 | `/bundles/<slug>/hazards` | the hazards of a bundle, the gravest first, each with its level, title, description and the concepts it applies to; 404 while the extension Hazards is off |
 | `/settings/extensions` | the extensions of the viewer, each with a switch; for an admin, the start page for others |
 | `/sync` | POST: reads the sources anew and builds the index anew; with `OKF_SYNC_TOKEN` as bearer token or the session of an admin from the own address; 400 for a token in the address, 401 without either, 403 for another address or role, 500 when reading fails; else `readAt`, `durationMs`, `built` and `sources`, each with `id` and `state` (`read`, `cached`, `failed`) |
@@ -473,7 +482,10 @@ the menu of the account links `/favorites` for a user and the admin, and the hea
 The admin chooses the look of every page for everyone under "Layout" in
 the menu of the account: OKF, Standard, Elegant, or a variant of their
 own made in the editor, with colours, the name in the header, the text of
-the footer, fonts, sizes, corners and the reading width
+the footer, fonts, sizes, corners and the reading width. The editor saves
+over the variant of one's own that applies ("Save") or as a new one under
+a name that no variant has ("Save as new layout"), and a shipped variant
+only as a new one
 ([@okfmono/okf-styles](../packages/okf-styles.md)). The variants lie in
 `styles/` of `OKF_DATA`; `OKF_STYLE` names the one that applies until the
 admin chooses. The layout loads `/style.js` in its head and renders the
@@ -631,8 +643,11 @@ interface, run it again.
   because a choice changes every page: the script for a guest, 401 and
   403 for a guest and a user, the admin who chooses Standard and Elegant
   through the menu with axe on the choice and on a reading page, and who
-  saves a variant with a name in the header in the editor, sees it on a
-  reading page and deletes it again.
+  saves a variant with a name in the header in the editor with "Save as
+  new layout" (a shipped variant offers no "Save"), sees it on a reading
+  page, writes over it with "Save", is refused the same name for a new
+  one, and deletes it again. `e2e/folders.spec.ts` also removes the title
+  of the library, finds "OKF Viewer" on the start page and sets it again.
   `e2e/extensions.spec.ts` runs in the project "extensions" after all
   others: a guest and a user who do not reach `/settings/extensions`, and
   the admin who switches Skills and plugins off, finds `/plugins` gone and

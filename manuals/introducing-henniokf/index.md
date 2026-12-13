@@ -31,10 +31,23 @@ Commons Attribution 4.0 International License (CC BY 4.0). The photos
 are generated images, made with Magnific. The screenshots show the OKF Viewer
 itself, with the example bundles and invented accounts.
 
+Four alternative drafts for Medium follow the original articles. The first
+explains why an open format for knowledge inspired me to build a viewer for people and AI agents. The second shows how I use a spec,
+a decision log and automated tests to build an app with AI. It includes
+four prompts to try on a project of your own.
+
+The third follows one warning through a coffee machine manual. The fourth
+traces the life of a maintenance instruction from its first approval to
+the day a repair changes which advice an owner needs.
+
 # Pages
 
 * [Who checked this page? Knowledge that people and AI agents can trust](article.md) - The article: why I wanted a viewer for the Open Knowledge Format, what the OKF Viewer does for readers, admins and AI agents, and what three days of building it with an AI coding agent taught me.
 * [Five switches and a plain core](extensions.md) - The second part of the series on the OKF Viewer. What an extension is, how an admin switches it on and off, and which problem each of the five extensions solves, from maps and skills to hazards, embeds and the concept profile.
 * [Same page, new place, same name](structured-concept-profile.md) - Why I wrote the OKF Structured Concept Profile, a small and optional extension of the Open Knowledge Format. What it adds, what it is good for in the OKF Viewer and for AI agents, and why it does not make OKF complicated.
+* [I Found an Open Format for Knowledge. So I Built a Viewer for People and AI.](medium-trust.md) - What I loved about the Open Knowledge Format, why I built a web app for OKF bundles and how I gave AI agents access to the same knowledge through MCP.
+* [I Let AI Write the Code. My Job Became Making Decisions.](medium-decisions.md) - In three days my decision log reached entry 47. Here’s how I use a short spec, a fresh chat and a growing set of automated tests to build an app with AI.
+* [Why Are We Still Copying and Pasting Knowledge?](medium-reuse.md) - One steam warning in an espresso machine manual taught me where to share text and where to keep it separate.
+* [We Changed One Word in the Manual. Do We Need a New Revision?](medium-lifecycle.md) - How a repair can leave two owners of the same espresso machine with different care instructions, both current.
 * [Glossary](glossary.md) - The terms of the article and its detail pages, each in a few words.
 * [Details](details/index.md) - One page per feature of the article, with what each part of the OKF Viewer does and how you use it.

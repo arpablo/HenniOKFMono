@@ -13,6 +13,7 @@ import {
   isFindingCode,
 } from "@okfmono/okf/findings";
 import { bodyEmbeds, embedText, resolvedBody } from "@okfmono/okf/embeds";
+import { headingId, sections } from "@okfmono/okf/markdown";
 import { bundleView } from "@okfmono/okf-index/view";
 import {
   bundleFindings,
@@ -22,6 +23,7 @@ import {
   extensionOn,
   getPage,
   listBundles,
+  listPages,
   outline,
   pageByFile,
   pageByRoute,
@@ -35,8 +37,17 @@ import {
   pageHazards,
 } from "@okfmono/okf-index/hazards";
 import { bundleMaps, mapTree } from "@okfmono/okf-index/maps";
-import { type Hit, pageFacts, replacementOf, search } from "@okfmono/okf-index/search";
-import { pagesWithTag, tagCloud } from "@okfmono/okf-index/tags";
+import {
+  type Hit,
+  locationOf,
+  markersOf,
+  pageFacts,
+  replacementOf,
+  search,
+} from "@okfmono/okf-index/search";
+import { normalizeTag, tagCloud } from "@okfmono/okf-index/tags";
+import { recentPages } from "@okfmono/okf-index/recent";
+import { typeCounts } from "@okfmono/okf-index/type-pages";
 import { type McpCaller, type McpComments, registerCommentTools } from "./comments";
 import { OKF_SKILLS } from "./skills";
 
@@ -70,15 +81,20 @@ export type OkfMcpOptions = {
   comments?: McpComments;
 };
 
-/** The most hits `search` and `pages_with_tag` return. */
+/** The most hits `search` and `recent_changes` return. */
 export const MCP_LIMIT = 50;
+/** The most bundles, types and tags the description of `search` names. */
+export const VOCABULARY_LIMITS = { bundles: 30, types: 30, tags: 40 } as const;
+/** The most siblings `read_page` names. */
+export const SIBLINGS_LIMIT = 50;
 /** The most findings `list_findings` returns; `total` says how many there are. */
 export const FINDINGS_LIMIT = 500;
 /** The scheme of the resource of a page: `okf://page/<bundle>/<route, encoded>`. */
 export const PAGE_URI_PREFIX = "okf://page/";
 
 const INSTRUCTIONS = `This server reads knowledge bundles in the Open Knowledge Format (OKF). \
-Start with list_bundles or search, read with read_page, and cite bundle and route. \
+Start with list_bundles, bundle_overview or search, read with read_page, and cite bundle and route. \
+search names the bundles, types and tags it knows; with section, read_page gives one section of a long page. \
 Report the trust tier and the lifecycle in the words the tools give; a deprecated page is outdated. \
 Where read_page lists hazards, name them before any step of the page. \
 Where read_page lists embeds, the page takes in the text of other pages; resolved: true gives it with those texts set in, and a text set in belongs to the page it comes from. \
@@ -116,6 +132,27 @@ function failure(text: string) {
 }
 
 export const NO_INDEX = "The index is not available yet; try again shortly.";
+
+/** The words of the heading a section starts with, without its marks. */
+function headingText(section: string): string {
+  const first = section.split("\n", 1)[0] ?? "";
+  return first
+    .replace(/^\s{0,3}#{1,6}\s*/, "")
+    .replace(/\s+#+\s*$/, "")
+    .trim();
+}
+
+/** Types or tags with their counts, the most frequent first; equal counts keep their order. */
+function byCount<T extends { count: number }>(list: T[]): T[] {
+  return [...list].sort((a, b) => b.count - a.count);
+}
+
+/** Whether a page carries every tag of `wanted`, which is written as `normalizeTag()` writes it. */
+function hasTags(tags: readonly string[] | undefined, wanted: readonly string[]): boolean {
+  if (wanted.length === 0) return true;
+  const own = new Set((tags ?? []).map(normalizeTag));
+  return wanted.every((t) => own.has(t));
+}
 
 /**
  * Builds the server: tools, the resource of a page, and the skills; the
@@ -186,47 +223,140 @@ export async function createOkfMcpServer(
     };
   };
 
+  // The words the filters of search know, for the bundles the agent may see: the
+  // description of the tool names them, so that a small model need not guess them.
+  const vocabulary = () => {
+    const some = allowed();
+    const filter = some === null ? {} : { bundles: some };
+    const names = (list: string[], limit: number, more: string) =>
+      list.length > limit
+        ? `${list.slice(0, limit).join(", ")} and ${list.length - limit} more (${more})`
+        : list.join(", ");
+    const bundles = listBundles()
+      .filter((b) => visible(b.slug))
+      .map((b) => b.slug);
+    const types = byCount(typeCounts(filter) ?? []).map((t) => `${t.type} (${t.count})`);
+    const tags = (tagCloud(filter) ?? [])
+      .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag))
+      .map((t) => `${t.tag} (${t.count})`);
+    return [
+      bundles.length
+        ? `Bundles: ${names(bundles, VOCABULARY_LIMITS.bundles, "list_bundles")}.`
+        : "",
+      types.length ? `Types: ${names(types, VOCABULARY_LIMITS.types, "bundle_overview")}.` : "",
+      tags.length
+        ? `Tags, the most frequent first: ${names(tags, VOCABULARY_LIMITS.tags, "bundle_overview")}.`
+        : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+  };
+
+  // The pages under the filters, without words to find: by bundle, then by title.
+  const browse = (filter: {
+    bundle?: string;
+    type?: string;
+    tags: string[];
+    current: boolean;
+  }): Hit[] => {
+    const hits: Hit[] = [];
+    const bundles = listBundles()
+      .filter((b) => visible(b.slug) && (!filter.bundle || b.slug === filter.bundle))
+      .sort((a, b) => a.title.localeCompare(b.title));
+    for (const b of bundles) {
+      const pages = listPages(b.slug)
+        .filter((p) => !filter.type || (p.kind === "concept" && p.type === filter.type))
+        .filter((p) => hasTags(p.tags, filter.tags))
+        .filter(
+          (p) =>
+            !filter.current ||
+            (p.statusEffective !== "deprecated" && p.statusEffective !== "unknown"),
+        )
+        .sort((x, y) => x.title.localeCompare(y.title));
+      for (const p of pages) {
+        hits.push({
+          bundle: b.slug,
+          bundleTitle: b.title,
+          pageId: p.pageId,
+          title: p.title,
+          href: "",
+          kind: p.kind,
+          type: p.kind === "concept" ? p.type : null,
+          location: locationOf(p),
+          excerpt: [{ text: p.description ?? "" }],
+          markers: markersOf(p, b.usesTrust, now()),
+          replacementFor: null,
+        });
+      }
+    }
+    return hits;
+  };
+
   server.registerTool(
     "search",
     {
       title: "Search",
-      description:
-        "Full-text search over title, description, tags and text of the pages. Words are matched by prefix; quote a phrase.",
+      description: [
+        "Finds pages: a ranked shortlist with route, title, type, an excerpt and the trust tier, never the whole text; read a hit with read_page. With query, full-text search over title, description, tags and text; words are matched by prefix, quote a phrase. Without query, the pages under the filters by title; give at least one of bundle, type and tags then.",
+        vocabulary(),
+      ]
+        .filter(Boolean)
+        .join(" "),
       inputSchema: z.object({
-        query: z.string().min(2).max(200).describe("The words to find."),
+        query: z.string().min(2).max(200).optional().describe("The words to find."),
         bundle: z.string().optional().describe("Only this bundle, by its slug."),
         type: z.string().optional().describe("Only concepts of this type."),
+        tags: z
+          .array(z.string().min(1).max(100))
+          .max(10)
+          .optional()
+          .describe("Only pages that carry every one of these tags."),
         current: z
           .boolean()
           .optional()
-          .describe("Leave out deprecated pages; a replacement stands in their place."),
+          .describe(
+            "Leave out deprecated pages; with query a replacement stands in their place.",
+          ),
         limit: z.number().int().min(1).max(MCP_LIMIT).optional(),
       }),
       annotations: readOnly,
     },
-    async ({ query, bundle, type, current, limit }) => {
+    async ({ query, bundle, type, tags, current, limit }) => {
       if (bundle && !bundleOf(bundle)) return failure(`There is no bundle "${bundle}".`);
-      const allowed = options.bundles?.() ?? null;
+      const wanted = (tags ?? []).map(normalizeTag).filter(Boolean);
+      const most = limit ?? 20;
+      if (query === undefined) {
+        if (!bundle && !type && wanted.length === 0) {
+          return failure("Give a query, or at least one of bundle, type and tags.");
+        }
+        const hits = browse({ bundle, type, tags: wanted, current: current ?? false });
+        return result({ total: hits.length, hits: hits.slice(0, most).map(hitOf) });
+      }
       const found = search(
         query,
         {
           bundle: bundle ?? null,
-          bundles: allowed,
+          bundles: allowed(),
           type: type ?? null,
           current: current ?? false,
         },
-        limit ?? 20,
+        // With tags every hit is needed before they narrow it.
+        wanted.length ? Number.MAX_SAFE_INTEGER : most,
         0,
         now(),
       );
       if (!found) return failure(NO_INDEX);
-      return result({ total: found.total, hits: found.hits.map(hitOf) });
+      if (wanted.length === 0) {
+        return result({ total: found.total, hits: found.hits.map(hitOf) });
+      }
+      const hits = found.hits.filter((h) => hasTags(getPage(h.bundle, h.pageId)?.tags, wanted));
+      return result({ total: hits.length, hits: hits.slice(0, most).map(hitOf) });
     },
   );
 
   const pageArgs = z.object({
     bundle: z.string().describe("The slug of the bundle."),
-    route: z.string().describe("The route of the page, as search or bundle_outline give it."),
+    route: z.string().describe("The route of the page, as search or bundle_overview give it."),
   });
 
   const linksOf = (bundle: string, pageId: string) => {
@@ -244,6 +374,20 @@ export async function createOkfMcpServer(
         return p ? [{ ...p, kind: e.kind }] : [];
       }),
     };
+  };
+
+  // The other pages under the same node of the outline: the way on from a page without links.
+  const siblingsOf = (bundle: string, pageId: string) => {
+    const nodes = outline(bundle);
+    const own = nodes.find((n) => n.pageId === pageId);
+    if (!own) return [];
+    return nodes
+      .filter((n) => n.parent === own.parent && n.id !== own.id && n.pageId)
+      .slice(0, SIBLINGS_LIMIT)
+      .flatMap((n) => {
+        const p = getPage(bundle, n.pageId!);
+        return p ? [{ route: p.route, title: p.title }] : [];
+      });
   };
 
   // The concept of a page under the OKF Structured Concept Profile, as far as
@@ -305,8 +449,16 @@ export async function createOkfMcpServer(
     {
       title: "Read a page",
       description:
-        "The whole file of a page (front matter and body) with its facts: kind, type, status, trust tier, due for review, replacement, tags, its links in and out, under hazards the safety messages that belong to it, the gravest first, and under embeds the pages whose text it takes in. With resolved: true also its body with those texts set in, each between two comments that name the file it comes from.",
+        "The whole file of a page (front matter and body) with its facts: kind, type, status, trust tier, due for review, replacement, tags, its links in and out, its siblings in the same folder, the sections of its body, under hazards the safety messages that belong to it, the gravest first, and under embeds the pages whose text it takes in. With section only that section of the body as text, to keep the read small. With resolved: true also its body with those texts set in, each between two comments that name the file it comes from.",
       inputSchema: pageArgs.extend({
+        section: z
+          .string()
+          .min(1)
+          .max(200)
+          .optional()
+          .describe(
+            "Only this section of the body, its heading included: the id or the words of a heading, as sections names them.",
+          ),
         resolved: z
           .boolean()
           .optional()
@@ -316,7 +468,7 @@ export async function createOkfMcpServer(
       }),
       annotations: readOnly,
     },
-    async ({ bundle, route, resolved }) => {
+    async ({ bundle, route, section, resolved }) => {
       const b = bundleOf(bundle);
       if (!b) return failure(`There is no bundle "${bundle}".`);
       const page = pageByRoute(bundle, route);
@@ -362,6 +514,28 @@ export async function createOkfMcpServer(
         };
       };
       const replacement = facts?.status === "deprecated" ? replacementOf(page) : null;
+      // The sections of the body, with the words of each heading, and the one asked for.
+      const parts = source
+        ? sections(source.body, page.title).map((s) => ({
+            id: s.id,
+            title: headingText(source.body.slice(s.start, s.end)),
+            depth: s.depth,
+            text: source.body.slice(s.start, s.end).trimEnd() + "\n",
+          }))
+        : [];
+      const chosen =
+        section === undefined
+          ? null
+          : (parts.find((s) => s.id === section) ??
+            parts.find((s) => s.title.toLowerCase() === section.trim().toLowerCase()) ??
+            parts.find((s) => s.id === headingId(section)));
+      if (section !== undefined && !chosen) {
+        return failure(
+          `There is no section "${section}" in "${route}". Its sections: ${
+            parts.map((s) => s.id).join(", ") || "none"
+          }.`,
+        );
+      }
       const data = {
         bundle,
         route: page.route,
@@ -379,51 +553,58 @@ export async function createOkfMcpServer(
           ? { route: replacement.route, title: replacement.title }
           : null,
         ...linksOf(bundle, page.pageId),
+        siblings: siblingsOf(bundle, page.pageId),
+        sections: parts.map(({ id, title, depth }) => ({ id, title, depth })),
         concept: conceptOf(bundle, page.pageId),
         hazards: pageHazards(bundle, page.pageId)
           .filter((h) => visible(h.bundle))
           .map(hazardOf),
         ...(extensionOn("embeds") ? embeds() : {}),
-        text: source?.raw ?? null,
+        ...(chosen ? { section: chosen.id } : {}),
+        text: chosen ? chosen.text : (source?.raw ?? null),
       };
       return result(data);
     },
   );
 
   server.registerTool(
-    "page_links",
+    "bundle_overview",
     {
-      title: "Links of a page",
+      title: "Overview of a bundle",
       description:
-        "The pages a page links to and the pages that link to it, with the kind of each link.",
-      inputSchema: pageArgs,
-      annotations: readOnly,
-    },
-    async ({ bundle, route }) => {
-      if (!bundleOf(bundle)) return failure(`There is no bundle "${bundle}".`);
-      const page = pageByRoute(bundle, route);
-      if (!page) return failure(`There is no page "${route}" in "${bundle}".`);
-      return result({ bundle, route: page.route, ...linksOf(bundle, page.pageId) });
-    },
-  );
-
-  server.registerTool(
-    "bundle_outline",
-    {
-      title: "Outline of a bundle",
-      description:
-        "The folders and pages of a bundle in reading order, with their depth and route.",
+        "A map of one bundle: title, description, OKF version, profile, the number of pages and concepts, the types of its concepts and its tags with their counts, the number of findings per severity and whether it conforms with OKF, the number of maps and hazards, and its folders and pages in reading order with depth and route.",
       inputSchema: z.object({ bundle: z.string().describe("The slug of the bundle.") }),
       annotations: readOnly,
     },
     async ({ bundle }) => {
-      if (!bundleOf(bundle)) return failure(`There is no bundle "${bundle}".`);
+      const b = bundleOf(bundle);
+      if (!b) return failure(`There is no bundle "${bundle}".`);
+      const findings = bundleFindings(bundle, now());
       const nodes = outline(bundle).map((n) => ({
         title: n.title,
         depth: n.depth,
         route: n.pageId ? (getPage(bundle, n.pageId)?.route ?? null) : null,
       }));
-      return result({ bundle, nodes });
+      return result({
+        bundle,
+        title: b.title,
+        description: b.description,
+        okfVersion: b.okfVersion,
+        profile: b.scpVersion
+          ? { name: "OKF Structured Concept Profile", version: b.scpVersion, lang: b.scpLang }
+          : null,
+        pages: b.concepts + b.otherPages,
+        concepts: b.concepts,
+        types: byCount(typeCounts({ bundle }) ?? []),
+        tags: (tagCloud({ bundle }) ?? []).sort(
+          (x, y) => y.count - x.count || x.tag.localeCompare(y.tag),
+        ),
+        conformant: conformance(findings).conformant,
+        findings: countBySeverity(findings),
+        maps: extensionOn("maps") ? bundleMaps(bundle).length : null,
+        hazards: extensionOn("hazards") ? bundleHazards(bundle).length : null,
+        outline: nodes,
+      });
     },
   );
 
@@ -513,60 +694,43 @@ export async function createOkfMcpServer(
     );
 
   server.registerTool(
-    "list_tags",
+    "recent_changes",
     {
-      title: "List tags",
+      title: "Recent changes",
       description:
-        "The tags of the pages, with the number of pages that carry each, of every bundle or of one.",
+        "The pages changed last, by the instant of their last change (generated.at, or timestamp in its place), the latest first, of every bundle or of one; with since only those changed at or after that instant.",
       inputSchema: z.object({
         bundle: z.string().optional().describe("Only this bundle, by its slug."),
+        since: z
+          .string()
+          .optional()
+          .describe("An ISO 8601 date or instant, such as 2026-12-01."),
+        limit: z.number().int().min(1).max(MCP_LIMIT).optional(),
       }),
       annotations: readOnly,
     },
-    async ({ bundle }) => {
+    async ({ bundle, since, limit }) => {
       if (bundle && !bundleOf(bundle)) return failure(`There is no bundle "${bundle}".`);
-      const allowed = options.bundles?.() ?? undefined;
-      const tags = tagCloud(bundle ? { bundle } : { bundles: allowed ?? undefined });
-      if (!tags) return failure(NO_INDEX);
-      return result({ tags });
-    },
-  );
-
-  server.registerTool(
-    "pages_with_tag",
-    {
-      title: "Pages with a tag",
-      description: "The pages that carry a tag, by title, of every bundle or of one.",
-      inputSchema: z.object({
-        tag: z.string().min(1).max(100),
-        bundle: z.string().optional().describe("Only this bundle, by its slug."),
-      }),
-      annotations: readOnly,
-    },
-    async ({ tag, bundle }) => {
-      if (bundle && !bundleOf(bundle)) return failure(`There is no bundle "${bundle}".`);
-      const allowed = options.bundles?.() ?? undefined;
-      const pages = pagesWithTag(
-        tag,
-        bundle ? { bundle } : { bundles: allowed ?? undefined },
-        "en",
-        now(),
+      if (since !== undefined && Number.isNaN(Date.parse(since))) {
+        return failure(`"${since}" is no ISO 8601 date.`);
+      }
+      const some = allowed();
+      const pages = recentPages(
+        bundle ? { bundle } : some === null ? {} : { bundles: some },
+        limit ?? 20,
+        since ?? null,
       );
       if (!pages) return failure(NO_INDEX);
       return result({
-        tag,
-        pages: pages.slice(0, MCP_LIMIT).map((p) => {
-          const page = getPage(p.bundle, p.pageId);
-          return {
-            bundle: p.bundle,
-            route: page?.route ?? null,
-            title: p.title,
-            type: p.type,
-            description: p.description,
-            tier: p.markers.tier,
-            deprecated: p.markers.deprecated,
-          };
-        }),
+        pages: pages.map((p) => ({
+          bundle: p.bundle,
+          route: p.route,
+          title: p.title,
+          type: p.type,
+          lastChanged: p.lastChanged,
+          revision: p.scp?.revision ?? null,
+          uri: pageUri(p.bundle, p.route),
+        })),
       });
     },
   );

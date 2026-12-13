@@ -3,7 +3,7 @@ type: Guide
 title: Folders
 description: Sorting bundles into folders with cover images.
 tags: [manual, admins, folders]
-generated: { by: claude-code/2.1.337, at: "2026-12-09T06:15:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-12T10:30:00Z" }
 ---
 
 # What folders do
@@ -11,6 +11,13 @@ generated: { by: claude-code/2.1.337, at: "2026-12-09T06:15:00Z" }
 Folders only order. A bundle may stand in any number of folders or in
 none, and stays the same bundle. The start page shows the folders of the
 top level and the bundles in no folder.
+
+# The title of the library
+
+The title of the library stands in the header, on the start page and in
+the tab of the browser. It is set at the top of **Folders**. Left empty,
+the viewer is called OKF Viewer. A library file may bring a title of its
+own, and a copy seeded earlier keeps the title it had then.
 
 # Keeping folders
 

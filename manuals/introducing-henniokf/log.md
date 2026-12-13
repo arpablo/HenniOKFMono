@@ -1,6 +1,20 @@
 # Update Log
 
+## 2026-12-12
+* **Update**: [I Found an Open Format for Knowledge. So I Built a Viewer for People and AI.](medium-trust.md) (was "Your AI Assistant Has Read Both Versions. Which One Should It Trust?") follows a change in Acme’s definition of gross margin from an OKF bundle to the browser and the MCP server.
+* **Update**: [I Let AI Write the Code. My Job Became Making Decisions.](medium-decisions.md) (was "How I Build Apps with AI, One Version at a Time") includes four prompts, a project template and the growth of the test suite.
+* **Update**: [How I Build Apps with AI, One Version at a Time](medium-decisions.md) (was "How I Build Apps with AI. I Write the Spec First.") shows how colleagues shape each revision of the spec and how automated tests grow with the app.
+* **Update**: [How I Build Apps with AI. I Write the Spec First.](medium-decisions.md) (was "I Let AI Write the Code. I Made 47 Decisions.") follows one app through writing a spec, building, trying it and revising the spec for each extension.
+* **Update**: [Your AI Assistant Has Read Both Versions. Which One Should It Trust?](medium-trust.md) explains how OKF records reviews, how the viewer displays them and how its MCP server gives agents access.
+* **Update**: [Your AI Assistant Has Read Both Versions. Which One Should It Trust?](medium-trust.md) links to the feature guides and suggests a reading exercise with the espresso machine manual.
+* **Update**: [Your AI Assistant Has Read Both Versions. Which One Should It Trust?](medium-trust.md) introduces OKF and the web app through the review history of a returns policy.
+* **Create**: [Your AI Assistant Has Read Both Versions. Which One Should It Trust?](medium-trust.md) as a draft for Medium.
+* **Create**: [I Let AI Write the Code. I Made 47 Decisions.](medium-decisions.md) as a draft for Medium.
+* **Create**: [Why Are We Still Copying and Pasting Knowledge?](medium-reuse.md) as a draft for Medium.
+* **Create**: [We Changed One Word in the Manual. Do We Need a New Revision?](medium-lifecycle.md) as a draft for Medium.
+
 ## 2026-12-11
+* **Update**: the screenshots of the page Descaling in the first part and its detail pages (`reading-page.png`, `page-panel.png`, `phone-page.png`, `search-field.png` and the comment pictures) show its safety message as a box, as the viewer shows it now, in place of a code block.
 * **Update**: [Five switches and a plain core](extensions.md) is restructured. It explains first what an extension is and how the admin switches it, then each extension with the problem it solves and a link to its detail page. Every screenshot is taken anew with the current safety messages, `ext-types.png` and `ext-hazards-off-page.png` are gone, and `ext-style-hazards.png` is new. [Extensions](details/extensions.md) (was Extensions and hazards) is the overview, and the new detail pages [Maps](details/maps.md), [Skills and plugins](details/skills-and-plugins.md), [Hazards](details/hazards.md), [Embeds](details/embeds.md) and [The concept profile](details/concept-profile.md) describe one extension each.
 * **Update**: the second part is titled [Five switches and a plain core](extensions.md) (was "Four switches and a plain core") and gains the section on embeds with two screenshots (`ext-embed-resolved.png`, `ext-embed-source.png`). Its screenshots of the hazards show the subtle form of the safety messages. The [first](article.md) and [third part](structured-concept-profile.md), the [index](index.md) and [Extensions and hazards](details/extensions.md) name five extensions, and the [glossary](glossary.md) gains Embed.
 * **Update**: the three articles describe the viewer as it is and no longer refer to earlier states that were never published. [Four switches and a plain core](extensions.md) opens with what each feature needs, explains skills and plugins and the advantage of writing them as a bundle, and drops two screenshots (`ext-settings.png`, `ext-switch-hazards-off.png`). [Same page, new place, same name](structured-concept-profile.md) describes what the viewer shows of the profile in the present tense.

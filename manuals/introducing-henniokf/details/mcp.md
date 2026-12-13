@@ -3,7 +3,7 @@ type: Guide
 title: MCP for agents
 description: How an AI agent connects to the OKF Viewer over the Model Context Protocol with an API key, which tools it gets for reading and for comments, the skill and the resources, and the open descriptions at /agents.md and /llms.txt.
 tags: [mcp, agents, api-key, llms]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T06:15:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-12T10:00:00Z" }
 ---
 
 # The door for agents
@@ -38,17 +38,21 @@ role ends the access at once.
 
 # The tools
 
-Seven tools only read:
+Six tools only read. Fewer tools help small models, so each one does a
+whole step.
 
 | Tool | What it gives |
 | --- | --- |
 | `list_bundles` | the bundles with title, OKF version, number of pages and conformance |
-| `search` | the full-text search, by bundle and type, optionally without deprecated pages |
-| `bundle_outline` | the folders and pages of a bundle in reading order |
-| `read_page` | a page with its facts: type, status, trust tier, review date, replacement, tags, links |
-| `page_links` | the pages a page links to and those that link to it |
-| `list_tags` | the tags with their counts |
-| `pages_with_tag` | the pages that carry a tag |
+| `search` | a short list of pages by words, bundle, type and tags, optionally without deprecated pages, never their whole text |
+| `bundle_overview` | the map of a bundle with its types, tags, findings and folders |
+| `read_page` | a page with its facts, such as type, status, trust tier, review date, replacement, tags, links, siblings and sections, or one section alone |
+| `recent_changes` | the pages changed last |
+| `list_findings` | what a bundle does not follow of OKF |
+
+The description of `search` names the bundles, the types and the most
+frequent tags the agent may see. A model then takes the values of a
+filter from the tool itself and does not guess them.
 
 Four tools work with the comments, as the agent's own account:
 `list_comments`, `get_comment`, `reply_to_comment` and

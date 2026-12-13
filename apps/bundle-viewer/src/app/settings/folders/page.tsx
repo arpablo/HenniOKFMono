@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
 import { pageRequires } from "@okfmono/okf-next/session";
-import { NewFolder, type ParentChoice } from "@okfmono/okf-react/folder-manager";
+import {
+  LibraryTitleForm,
+  NewFolder,
+  type ParentChoice,
+} from "@okfmono/okf-react/folder-manager";
 import { format } from "@okfmono/okf-react/i18n";
 import { NotConfiguredNotice } from "../../../components/notices";
 import { folderExtent } from "../../../components/tiles";
 import { getTexts } from "../../../i18n/server";
 import { FOLDERS_PATH, folderSettingsAddress } from "../../../lib/addresses";
 import { FOLDER_LIMITS, FolderTree, flat, wayText } from "../../../lib/folders";
-import { storedFolders } from "../../../lib/folder-store";
+import { TITLE_LENGTH, storedFolders } from "../../../lib/folder-store";
 import { ensureInstance } from "../../../lib/instance";
 import { loadLibrary } from "../../../lib/load";
-import { createFolderAction } from "./actions";
+import { createFolderAction, setTitleAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +23,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Every folder as an indented tree, and a new folder. Only the admin. The
+ * The title of the library, every folder as an indented tree, and a new
+ * folder. Only the admin. The
  * folders come from `library.json` as it stands, also before the next
  * reading; faulty entries are named and stay as they are.
  */
@@ -44,6 +49,15 @@ export default async function FoldersPage() {
   return (
     <section className="mx-auto max-w-3xl px-4 py-10">
       <h1 className="okf-title">{F.title}</h1>
+      <div className="mb-10">
+        <LibraryTitleForm
+          title={typeof stored.raw.title === "string" ? stored.raw.title : ""}
+          fallback={t.app.title}
+          maxLength={TITLE_LENGTH}
+          action={setTitleAction}
+          t={t}
+        />
+      </div>
       <p className="okf-muted mb-8">{F.text}</p>
       {stored.errors.length > 0 && (
         <div className="okf-notice mb-8" data-kind="error">

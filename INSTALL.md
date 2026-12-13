@@ -22,12 +22,13 @@ angle brackets, such as `<subdomain>.<domain>`, stands for your own value.
 10. [Step 8: start and check](#step-8-start-and-check)
 11. [Step 9: the first admin](#step-9-the-first-admin)
 12. [Step 10: bundles, sources and folders](#step-10-bundles-sources-and-folders)
-13. [Updating and going back](#updating-and-going-back)
-14. [Backup and restore](#backup-and-restore)
-15. [Reading the sources from outside](#reading-the-sources-from-outside)
-16. [Troubleshooting](#troubleshooting)
-17. [Showing one bundle](#showing-one-bundle)
-18. [Without a terminal: the Docker Manager of Hostinger](#without-a-terminal-the-docker-manager-of-hostinger)
+13. [Signing up and e-mail](#signing-up-and-e-mail)
+14. [Updating and going back](#updating-and-going-back)
+15. [Backup and restore](#backup-and-restore)
+16. [Reading the sources from outside](#reading-the-sources-from-outside)
+17. [Troubleshooting](#troubleshooting)
+18. [Showing one bundle](#showing-one-bundle)
+19. [Without a terminal: the Docker Manager of Hostinger](#without-a-terminal-the-docker-manager-of-hostinger)
 
 ## What you get
 
@@ -243,11 +244,16 @@ nano docker/.env
 | `OKF_LIBRARY` | leave it out for an empty library; `/app/examples/library.json` starts with the five example bundles and the bundle of the repository; `/app/examples/library-github.json` with the same, fetched from GitHub, which needs `OKF_SOURCE_OKFMONO` |
 | `OKF_BUNDLE` | optional: one bundle in place of a library, see [Showing one bundle](#showing-one-bundle) |
 | `OKF_STYLE` | optional: `okf`, `standard` or `elegant` while the admin has chosen none |
+| `OKF_TRUSTED_ORIGINS` | optional: further addresses from which a browser may sign in, separated by commas. Empty means only `https://<subdomain>.<domain>` |
+| `OKF_SMTP_...`, `OKF_MAIL_...`, `OKF_SIGN_UP`, `OKF_CAPTCHA...` | optional: e-mail, signing up and a captcha, see [Signing up and e-mail](#signing-up-and-e-mail) |
 | `TRAEFIK_NETWORK`, `TRAEFIK_ENTRYPOINT`, `TRAEFIK_CERTRESOLVER` | the three names of step 3 |
 | `ACME_EMAIL` | only with Traefik of step 3 b |
 
 From `OKF_HOST` the Compose file sets `OKF_URL` to `https://<subdomain>.<domain>`,
-the main address to which passkeys are bound. `OKF_LIBRARY` is read only on
+the main address to which passkeys are bound. A browser signs in only at this
+address and at those of `OKF_TRUSTED_ORIGINS`. The headers of a request never
+add one. The request limits of MCP, comments, `POST /sync` and uploads have
+defaults that the manual names under Settings. `OKF_LIBRARY` is read only on
 the very first start: the library then lies in the data directory as
 `library.json`, and the admin changes it in the browser.
 
@@ -337,6 +343,61 @@ Under "Status" "Read now" reads every source at once; otherwise the library
 looks every 60 seconds (`OKF_REFRESH_SECONDS`). Under "Folders"
 (`/settings/folders`) sort the bundles into folders with a cover image of
 up to 10 MB.
+
+## Signing up and e-mail
+
+Without further settings only the admin creates accounts, and the viewer
+sends no e-mail. With a mail server it can do three more things:
+
+- send a link for a forgotten password to the address of an account,
+- let a signed-in person set or change the own address, which applies only
+  once the link sent to it is opened,
+- let visitors sign up themselves at `/sign-up`, if `OKF_SIGN_UP` allows it.
+
+Every account that signs itself up confirms its address with a link before
+it can sign in. With `OKF_SIGN_UP=approval` it then waits until an admin
+approves it under "Users". The person hears of the approval by e-mail.
+Accounts that an admin creates may get an address in the form, or none.
+Without one the person cannot reset a forgotten password but can add an
+address under "Account".
+
+Add the variables to `docker/.env` and apply them with `docker compose -f
+/opt/okf-bundle-viewer/docker/compose.vps.yml up -d`.
+
+| Variable | Value |
+| --- | --- |
+| `OKF_SMTP_HOST` | the mail server. Without it no e-mail is sent |
+| `OKF_SMTP_PORT` | `465` for a connection encrypted from the start (SSL), `587` for one that switches to TLS (STARTTLS). 587 by default |
+| `OKF_SMTP_USER` | the user at the mail server, usually the full address of the mailbox |
+| `OKF_SMTP_PASSWORD` | the password of the mailbox. It stays in `docker/.env` and is never committed |
+| `OKF_MAIL_FROM` | the sender, such as `OKF Viewer <viewer@<domain>>`. Without it the user of the mail server |
+| `OKF_MAIL_NOTIFY` | optional: an address that hears of every account waiting for approval |
+| `OKF_SIGN_UP` | `off` (the default), `approval` or `open`. Without a mail server it stays `off` |
+| `OKF_CAPTCHA` | optional: `turnstile` (Cloudflare) or `hcaptcha`, a check against bots in front of signing up and a forgotten password |
+| `OKF_CAPTCHA_SITE_KEY`, `OKF_CAPTCHA_SECRET` | the two keys the captcha service gives for `<subdomain>.<domain>` |
+
+A mailbox at the provider of the domain is the best sender. Its provider
+names the server and the port, such as `smtp.<provider>` on 465. Set up SPF,
+DKIM and DMARC for the domain at the provider, so that the messages do not
+land in spam. The sender must be the address of the mailbox, or an alias the
+provider allows for it.
+
+A Gmail address also works for a small instance. Google then needs an app
+password, which exists only with 2-Step Verification on the Google account.
+
+1. Turn on 2-Step Verification under Security in the Google account.
+2. Create an app password at https://myaccount.google.com/apppasswords.
+   Google shows 16 letters in groups of four. Blanks do not matter.
+3. Set `OKF_SMTP_HOST=smtp.gmail.com`, `OKF_SMTP_PORT=587`, the Gmail
+   address as `OKF_SMTP_USER` and the app password as `OKF_SMTP_PASSWORD`.
+
+Gmail sends at most a few hundred messages a day and writes the Gmail
+address as the sender, whatever `OKF_MAIL_FROM` says, unless it is an alias
+set up in Gmail.
+
+The links in the messages lead to `OKF_URL`. A captcha loads a script from
+the captcha service in the browser of the visitor. The log names a failed
+delivery with "Mail (" and the kind of message, never the visitor.
 
 ## Updating and going back
 
@@ -455,6 +516,8 @@ and variables → Actions); without them it does nothing.
 | `EACCES` or `permission denied` under `/data` in the log | a file in the data directory does not belong to UID 1000, such as after a restore by hand: `chown -R 1000:1000 /srv/okf-bundle-viewer` (the service `data-owner` changes only the directory itself) |
 | the page says no library is configured | `library.json` was removed from the data directory, and `OKF_LIBRARY` names no file; set it or put the file back |
 | "Create the first admin" says the token is missing | `OKF_SETUP_TOKEN` is empty; set it and run `up -d` |
+| no e-mail arrives | read `docker logs okf-bundle-viewer` for lines with "Mail (". A wrong password or port shows there. Look in the spam folder, and check SPF and DKIM of the domain |
+| `/sign-up` says signing up is not possible | `OKF_SIGN_UP` is `off`, or no mail server is set, which the log names at the start |
 | signing in with a passkey fails | `OKF_HOST` differs from the address in the browser; passkeys are bound to that host |
 | a Git source shows an error | read it under "Sources" and on `/status`; a private repository needs its token in `docker/sources.env`, and the VPS must reach the Git host |
 | the build on the VPS stops without a reason | too little memory; use way A, or add swap |

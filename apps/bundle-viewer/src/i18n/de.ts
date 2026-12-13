@@ -35,7 +35,8 @@ export const de: Texts = {
     stylesArea: "Das Aussehen für alle wählen und anpassen: Farben, Schriften, die Kopfzeile.",
     statusArea: "Zustand der Einrichtung und die laufende Fassung.",
     sourcesArea: "Woher die Bundles kommen: Verzeichnisse, Zip-Dateien und Git-Repositories.",
-    foldersArea: "Die Bundles in Ordner und Unterordner sortieren, mit Titelbildern.",
+    foldersArea:
+      "Den Titel der Bibliothek setzen und die Bundles in Ordner und Unterordner sortieren, mit Titelbildern.",
     extensionsArea: "Ein- und ausschalten, was der Viewer über reines OKF hinaus kann.",
   },
   extensionSettings: {

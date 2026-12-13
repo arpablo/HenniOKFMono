@@ -535,7 +535,6 @@ function SaveDialog({
   open,
   suggestion,
   custom,
-  start,
   save,
   close,
   t,
@@ -543,7 +542,6 @@ function SaveDialog({
   open: boolean;
   suggestion: string;
   custom: CustomStyle[];
-  start: string;
   save: (name: string, id: string) => Promise<string | null>;
   close: () => void;
 } & T) {
@@ -557,8 +555,9 @@ function SaveDialog({
       : null
     : isStyle(id)
       ? t.styles.nameTaken
-      : null;
-  const replaces = id !== start && custom.some((c) => c.id === id);
+      : custom.some((c) => c.id === id)
+        ? t.styles.nameExists
+        : null;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -571,7 +570,7 @@ function SaveDialog({
   }
 
   return (
-    <StyleDialog open={open} title={t.styles.saveAs} close={close} t={t}>
+    <StyleDialog open={open} title={t.styles.saveAsTitle} close={close} t={t}>
       <form onSubmit={submit} className="okf-stack">
         <label className="okf-field">
           <span className="okf-field__label">{t.styles.name}</span>
@@ -590,7 +589,6 @@ function SaveDialog({
           )}
         </label>
         {hint && <p>{hint}</p>}
-        {replaces && !hint && <p>{t.styles.replaces}</p>}
         {error && (
           <p role="alert" className="okf-state">
             {error}
@@ -641,6 +639,8 @@ export function StyleEditor({
   const [fontRole, setFontRole] = useState<{ key: FontRole; name: string } | null>(null);
   const [tab, setTab] = useState<Tab>("colours");
   const [saveOpen, setSaveOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [failure, setFailure] = useState<string | null>(null);
   // What applies again on leaving: the choice from before or the one just saved.
   const after = useRef(start);
 
@@ -683,6 +683,17 @@ export function StyleEditor({
     } catch {
       return t.styles.failed;
     }
+  }
+
+  // Save: the custom variant that applies is written over, under its name.
+  // A shipped variant has only "Save as new layout".
+  async function overwrite() {
+    if (!existing) return;
+    setSaving(true);
+    setFailure(null);
+    const answer = await save(existing.name, existing.id);
+    setSaving(false);
+    if (answer) setFailure(answer);
   }
 
   return (
@@ -877,10 +888,20 @@ export function StyleEditor({
           <p className="okf-style-group__title">{t.styles.preview}</p>
           <Preview t={t} />
           <div className="okf-style-buttons">
+            {existing && (
+              <button
+                type="button"
+                disabled={saving}
+                onClick={overwrite}
+                className="okf-button okf-button--primary"
+              >
+                {t.styles.save}
+              </button>
+            )}
             <button
               type="button"
               onClick={() => setSaveOpen(true)}
-              className="okf-button okf-button--primary"
+              className={existing ? "okf-button" : "okf-button okf-button--primary"}
             >
               {t.styles.saveAs}
             </button>
@@ -896,6 +917,11 @@ export function StyleEditor({
               {t.styles.close}
             </button>
           </div>
+          {failure && (
+            <p role="alert" className="okf-state">
+              {failure}
+            </p>
+          )}
         </div>
       </div>
 
@@ -912,9 +938,8 @@ export function StyleEditor({
       <SaveDialog
         key={saveOpen ? "open" : "closed"}
         open={saveOpen}
-        suggestion={existing?.name ?? ""}
+        suggestion=""
         custom={custom}
-        start={start}
         save={save}
         close={() => setSaveOpen(false)}
         t={t}

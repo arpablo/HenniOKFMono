@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-next"
 description: The accounts, comments, style variants and MCP endpoint of an OKF application in Next.js - the configuration from the environment, the first admin with a setup token, the server actions, the routes of the accounts library and of MCP, and the pages of accounts as server components.
 tags: [package, nextjs, accounts, comments, mcp]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T09:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-12T10:30:00Z" }
 ---
 
 # What it is for
@@ -19,9 +19,10 @@ routes and actions; both [apps](../apps/index.md) do so.
 | Module | What | Main exports |
 | --- | --- | --- |
 | `paths` | the addresses of accounts, of the style variants, of the status and of the favorites, and the check of an address to return to | `ACCOUNT_PATHS`, `STYLE_PATHS`, `STATUS_PATH`, `FAVORITES_PATH`, `COMMENTS_PATH`, `signInPath()`, `safeReturn()`, `withNotice()`, `PLUGINS_PATH`, `PLUGIN_FILES`, `pluginArchivePath()` |
-| `instance` | the accounts in `users/` and the style variants in `styles/` of the data directory, configured from the environment, once per process; the places of comments and ratings through the lasting identities of the index, and the adoption of earlier records at the setup | `identityPlaces`, `setUpInstance()`, `configureInstance()`, `InstanceOptions`, `ENV`, `mainUrl()`, `setupToken()`, `syncToken()`, `resetInstanceSetup()`, `USERS_DIRECTORY`, `STYLES_DIRECTORY` |
+| `instance` | the accounts in `users/` and the style variants in `styles/` of the data directory, configured from the environment, once per process; the places of comments and ratings through the lasting identities of the index, and the adoption of earlier records at the setup | `identityPlaces`, `setUpInstance()`, `configureInstance()`, `InstanceOptions`, `ENV`, `mainUrl()`, `setupToken()`, `syncToken()`, `signUpFromEnv()`, `captchaFromEnv()`, `resetInstanceSetup()`, `USERS_DIRECTORY`, `STYLES_DIRECTORY` |
+| `mail` | the delivery of e-mail over SMTP with Nodemailer from the environment, and the texts of the messages from the labels of a language | `smtpFromEnv()`, `SmtpSettings`, `smtpMail()`, `composeMail()`, `MailLabels`, `MAIL_ENV`, `SMTP_PORT_DEFAULT` |
 | `session` | who calls a page, and the gate of a page | `currentVisitor()`, `pageRequires()` |
-| `actions` | the work behind the forms: the first admin and the user management answer in the shape of `useActionState` with a message in the language of the page; the stars answer the new state of the page or null | `firstAdminAction`, `createAccountAction`, `setRoleAction`, `setPasswordAction`, `banAction`, `removeAccountAction`, `createApiKeyAction`, `revokeApiKeyAction`, `readNowAction`, `rateAction` |
+| `actions` | the work behind the forms: the first admin and the user management answer in the shape of `useActionState` with a message in the language of the page, and a new password counts only when `passwordRepeat` repeats it (`passwordMismatch`); the stars answer the new state of the page or null | `firstAdminAction`, `createAccountAction`, `setRoleAction`, `setPasswordAction`, `banAction`, `approveAction`, `removeAccountAction`, `createApiKeyAction`, `revokeApiKeyAction`, `readNowAction`, `rateAction` |
 | `auth-route` | `GET` and `POST` of `app/api/auth/[...all]/route.ts`: signing in and out, session, password, passkeys, served by the library | `authRoute()` |
 | `mcp-route` | `GET`, `POST` and `DELETE` of `app/mcp/route.ts`, which accept the API keys of agents; the comments of `@okfmono/okf-comments` for the comment tools, acting as the account of the key | `mcpRoute()`, `McpRouteOptions`, `mcpComments` |
 | `sync-route` | `POST /sync`: reads anew through a function of the application, for a script with the instance token or the session of an account with the permission `status` | `syncRoute()`, `SyncRouteOptions`, `SyncRun`, `SyncSourceResult`, `SyncSourceState`, `syncSourceState()` |
@@ -32,7 +33,7 @@ routes and actions; both [apps](../apps/index.md) do so.
 | `contract-route` | `GET` of `/llms.txt`, `/agents.md` and `/openapi.json` from the name, summary, intro, pages and routes of the application. `ContractOptions.extensions` names the extensions that are on, for the instructions for agents | `contractRoutes()`, `llmsTxt()`, `ContractOptions` |
 | `version` | the commit and the time of the build from `OKF_COMMIT` and `OKF_BUILT_AT` | `buildInfo()`, `BUILD_ENV`, `BuildInfo` |
 | `status` | the rows of the page `/status` as server components: the configuration of the instance without any value of a secret (whether the setup token and the instance token are set), and the version | `instanceRows()`, `buildRows()` |
-| `pages` | the pages as server components, and the menu, the stars and the comment mode of a page, and the favorites | `SignInPage`, `AccountPage`, `UsersPage`, `StylesPage`, `CustomizeStylePage`, `HeaderAccountMenu` (with further links of the admin as `adminLinks`, and the favorites for a user and the admin), `PageRating`, `PageCommentMode`, `FavoritesPage`, `CommentsPage`, `accountsMetadata()`, `param()` |
+| `pages` | the pages as server components, and the menu, the stars and the comment mode of a page, and the favorites | `SignInPage`, `SignUpPage`, `ForgotPasswordPage`, `ResetPasswordPage`, `AccountPage`, `UsersPage`, `StylesPage`, `CustomizeStylePage`, `HeaderAccountMenu` (with further links of the admin as `adminLinks`, and the favorites for a user and the admin), `PageRating`, `PageCommentMode`, `FavoritesPage`, `CommentsPage`, `accountsMetadata()`, `param()` |
 
 # The environment
 
@@ -40,10 +41,22 @@ routes and actions; both [apps](../apps/index.md) do so.
 | --- | --- |
 | `OKF_URL` | the main address; passkeys are bound to its host, and with https the session cookie is set only for encrypted connections. Without it the address of the development server applies |
 | `OKF_AUTH_SECRET` | the session secret, at least 32 characters; without it one is generated in `users/secret` |
+| `OKF_TRUSTED_ORIGINS` | further origins from which a browser may sign in, separated by commas, such as `http://192.168.1.20:3382`. Without it only the origin of `OKF_URL` is trusted, and while that names the own computer every port of `localhost`, `127.0.0.1` and `[::1]` too |
 | `OKF_SIGN_IN_LIMIT` | sign-in attempts per minute and address; 30 by default |
+| `OKF_ACCOUNT_SIGN_IN_LIMIT` | sign-in attempts per minute and user name, 5 by default |
+| `OKF_MCP_LIMIT` | MCP requests per minute and agent account, 120 by default |
+| `OKF_COMMENT_LIMIT` | comments written or changed per minute and account, 20 by default |
+| `OKF_SYNC_LIMIT` | readings at `POST /sync` per minute and instance, 5 by default |
+| `OKF_UPLOAD_LIMIT` | uploaded files per minute and account, 10 by default |
 | `OKF_SETUP_TOKEN` | the token that creates the first admin on the page to sign in, while there is no account |
 | `OKF_STYLE` | the style variant that applies while the admin has chosen none; OKF without it |
 | `OKF_SYNC_TOKEN` | the instance token of `POST /sync`, as bearer token; without it only a signed-in admin reads anew there |
+| `OKF_SIGN_UP` | who may create an account: `off` (the default), `approval` or `open`. Without the delivery of e-mail it stays `off`, and the start logs why |
+| `OKF_SMTP_HOST`, `OKF_SMTP_PORT` | the mail server; port 587 by default with STARTTLS, 465 encrypted from the start. Without the host no e-mail is sent |
+| `OKF_SMTP_USER`, `OKF_SMTP_PASSWORD` | the sign-in at the mail server; blanks in the password are dropped, as Google shows an app password in groups |
+| `OKF_MAIL_FROM` | the sender; without it the user of the mail server |
+| `OKF_MAIL_NOTIFY` | the address that hears of an account waiting for approval |
+| `OKF_CAPTCHA`, `OKF_CAPTCHA_SITE_KEY`, `OKF_CAPTCHA_SECRET` | `turnstile` or `hcaptcha` with its two keys, in front of signing up and a forgotten password |
 | `OKF_COMMIT`, `OKF_BUILT_AT` | the commit and the time of the build, set by whoever builds the image; `/status` shows them, or "not known" |
 
 # Using it
@@ -51,12 +64,15 @@ routes and actions; both [apps](../apps/index.md) do so.
 An application adds the packages to `transpilePackages` and:
 
 1. a function that calls `setUpInstance({ dataDirectory, appName,
-   fallbackUrl })`, also from `instrumentation.ts`;
+   fallbackUrl, mailLabels })`, also from `instrumentation.ts`;
+   `mailLabels` gives the labels of the language of a request for the
+   e-mails, English without it;
 2. one file with `"use server"` whose actions call that function and
    then the actions of `actions` with the labels of the request (a
    server action must be declared in the application);
-3. the routes `/sign-in`, `/account` and `/users` with the components
-   of `pages`, `/api/auth/[...all]` with `authRoute()`, and `/mcp`
+3. the routes `/sign-in`, `/sign-up`, `/forgot-password`,
+   `/reset-password`, `/account` and `/users` with the components of
+   `pages`, `/api/auth/[...all]` with `authRoute()`, and `/mcp`
    with `mcpRoute()`;
 4. the routes `/settings/styles` and `/settings/styles/customize` with
    `StylesPage` and `CustomizeStylePage`, and `/style.js`, `/api/style`,
@@ -84,6 +100,17 @@ An application adds the packages to `transpilePackages` and:
   page says so and offers no form. After an error, name and username stay.
 - **Signing in** happens in the browser through the library; afterwards
   the page reloads completely, so that the server pages see the cookie.
+  The page links to `/sign-up` while signing up is allowed and to
+  `/forgot-password` while e-mail is delivered, and shows a notice after
+  a confirmed address (`notice=verified`), a new password
+  (`notice=reset`) or an invalid link (`error`).
+- **Signing up and a new password.** `/sign-up`, `/forgot-password` and
+  `/reset-password` send their forms to the library from the browser,
+  with the answer of the captcha as a header. The link of a message
+  passes through the library, which returns to `/reset-password` with a
+  token. `/account` shows the own address with a form to change it while
+  e-mail is delivered, for every role but agent. `/users` marks an
+  account that waits for approval and offers `approveAction()`.
 - **Returning.** `safeReturn()` accepts only a path of the application:
   one leading `/`, no host, no backslash, no white space or control
   character.

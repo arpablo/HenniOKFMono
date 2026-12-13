@@ -3,7 +3,7 @@ type: Guide
 title: The first admin
 description: Creating the first account with the setup token, and removing the token afterwards.
 tags: [manual, admins, setup, accounts]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-12T08:30:00Z" }
 ---
 
 # Creating it
@@ -17,7 +17,7 @@ installation; without it the page says that the token is not set.
 1. Open `/sign-in`.
 2. Enter the **setup token**, your **name**, a **username** (3 to 30
    characters: lowercase letters, digits, dot, underscore) and a
-   **password** of at least 10 characters.
+   **password** of at least 10 characters, which you enter twice.
 3. **Create**, then sign in.
 
 The gear now stands in the header and leads to the settings: users,
