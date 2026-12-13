@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.345, at: "2026-12-12T10:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-13T07:00:00Z" }
 ---
 
 # What it is for
@@ -188,8 +188,9 @@ A JSON object, read by `src/lib/library-file.ts`:
   file. The slug of a bundle comes from the name of its directory.
 - `folders` is optional. A folder has an `id` (a slug, its address), a
   `name` (1 to 60 characters), optionally a `parent` (the id of another
-  folder), an `image` (a JPEG, PNG or WebP file, relative to the library
-  file) and `bundles` (slugs). At most three levels and 200 folders; names
+  folder), a `description` (one line of up to 240 characters), an `image`
+  (a JPEG, PNG or WebP file, relative to the library file) and `bundles`
+  (slugs). At most three levels and 200 folders; names
   are unique among siblings, regardless of case.
 - The folders may also be written as an outline: a folder holds its
   subfolders in `folders`, which gives them their `parent`, and may leave
@@ -233,7 +234,11 @@ Folders only order: a bundle may stand in any number of folders or in
 none, and stays the same bundle. The start page has two ways in: a search
 field over every bundle (a form sent by GET to `/search`), then the
 folders of the top level as compact cards and below them the bundles that
-stand in no folder; without folders it shows every bundle. A folder page `/folders/<id>` shows
+stand in no folder; without folders it shows every bundle. Below the
+search field a sample search links to the title of a bundle in the
+language of the interface. With folders, two links switch between
+"Folders" (`/`) and "All bundles" (`/?view=all`), which lists every
+bundle by title. A folder page `/folders/<id>` shows
 the way back to the start, a search field for the folder, its subfolders
 and its bundles. On a page of a bundle the bar above the table of contents
 names the folders the bundle stands in, each with its way, such as
@@ -245,7 +250,16 @@ content and the extent ("1 folder · 2 bundles", "17 pages"). The square
 shows the cover image of a folder or the cover of a bundle where there is
 one, else a symbol of a folder or of a page; the line of content of a
 folder names its subfolders and then the titles of its bundles, up to
-three and then "and 2 more", that of a bundle its description.
+three and then "and 2 more", that of a bundle its description. A folder
+with a `description` shows it in place of that line, on its card and on
+its tile.
+
+The front matter of the root `index.md` of a bundle may give a short name
+in `x-okf-viewer-short-title`, one line of up to 80 characters
+(`src/lib/short-title.ts`). The search shows it before the full name of
+the bundle, and the reading bar on a phone shows it in place of that name.
+Without it the full name stands and wraps. The viewer never guesses a
+short name from a slug (determination GL).
 
 A tile of a folder page is an image 3:2, the kind, the name and the
 extent. The images of cards and tiles are decoration with an empty
@@ -416,7 +430,7 @@ failed and its last state was read, or `failed` when there is none.
 | `/tags/<tag>?bundle=…` or `?folder=…` | the pages with a tag in the same scope, by title and then bundle; a tag of the head line of a page links here for its bundle; a tag no page of the scope carries is 404 |
 | `/types?bundle=…` or `?folder=…` | the types of the concepts of every bundle, of one bundle, or of the bundles of a folder and its subfolders, as a cloud with their counts; linked in the header, from each bundle and from each folder |
 | `/types/<type>?bundle=…` or `?folder=…` | the concepts of a type in the same scope, by title and then bundle; the type in the head line of a concept and the label above its title link here for its bundle, and a link leads to the same type in every bundle; a type no concept of the scope carries is 404; "All types" leads back to the cloud of the same scope |
-| `/search?q=…&folder=…&bundle=…` | the search over every bundle, or over the folders (each with its subfolders) and bundles named, any number of each (`readScope()` of `src/lib/search-scope.ts`), with "Search in" as chips that send the form again on a change, the hits per bundle in its list, below it the count with where the search looked, the filters set as chips that remove them, and the facets of trust and lifecycle behind "Filter"; with no hit the same words in every bundle and without the filters, each counted, where they find something |
+| `/search?q=…&folder=…&bundle=…` | the search over every bundle, or over the folders (each with its subfolders) and bundles named, any number of each (`readScope()` of `src/lib/search-scope.ts`), with "Search in" as chips that send the form again on a change, the hits per bundle in its list, below it the count with where the search looked, the filters set as chips that remove them, and the facets of content language, trust and lifecycle behind "Filter". Each hit names its content language and its bundle, with the short name of the bundle before it where the bundle has one; with no hit the same words in every bundle and without the filters, each counted, where they find something |
 | `/concept/<id>?bundle=…&all=1` | a concept by its id under the OKF Structured Concept Profile (`src/lib/concept.ts`): leads to the page that carries it at the highest revision, in the language of the reader if a page has it, in the bundle named if it is among them. With several such pages, or with `all=1`, it lists every page with the id. An id no page of the library carries is 404. The concept id in the panel "Concept" of a page links here with `all=1` |
 | `/welcome` | the welcome page, the landing page of the application; the first visit to `/` leads here once |
 | `/about` | the library file, the bundles with their conformance, the errors of the file, folders that name missing bundles, the sources, a table of the bundles that have findings with a link to the findings of each, and the findings of the sources, which belong to no bundle; for the admin "Read now" below the first rows |
