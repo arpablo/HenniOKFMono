@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-comments"
 description: The comments and the star ratings of signed-in accounts on a page of a bundle, on the lasting identity of the page, in the database of the accounts; comments on a place of the page with replies and the states open and archived, ratings from one to five stars with an average open to everyone.
 tags: [package, comments, ratings, accounts, sqlite]
-generated: { by: claude-code/2.1.339, at: "2026-12-10T09:40:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-13T10:00:00Z" }
 ---
 
 # What it is for
@@ -31,7 +31,7 @@ the inputs.
 | `COMMENT_LIMITS` | text 4000, name 80, excerpt 300, element 200, bundle 121 and route 1024 characters |
 | `ELEMENT` | the pattern of an element ID: letters, digits, `_` and `-`, or empty for the page |
 | `Comment`, `HistoryEntry` | number, bundle, route, the title of the page when written, element, kind, excerpt, text, account and its name when written, state, `created`, `changed`, and the replies |
-| `CommentList` | what the route of the list answers: `canWrite`, `canArchive`, `seesAll`, `comments` |
+| `CommentList` | what the route of the list answers: `canWrite`, `canAnswerAll`, `canArchive`, `account` (the id of the visitor, null for a guest) and `comments` |
 | `CommentRejected`, `CommentReason` | a refusal with its HTTP status and the reason `notFound`, `pageGone`, `forbidden`, `already`, `schema`, `empty` or `tooLarge` |
 | `checkInput()`, `checkChange()`, `cleanText()` | a new comment and a change, checked strictly: no other field, text cleaned and within its limits; a place without an element is the page |
 
@@ -78,25 +78,29 @@ The storage; it exports `model` again.
 
 | Export | What |
 | --- | --- |
-| `mayComment()`, `seesAll()`, `moderates()`, `maySee()` | whether an account writes comments (`comment`), sees and answers every one (`review`), archives and reopens them (`moderate`), and may see a given one |
-| `listComments()` | the comments an account may see, the latest change first, by page, state, bundles and author (`CommentFilter`) |
+| `mayRead()` | whether a visitor sees the comments (`readComments`): every signed-in account, a guest when the admin allows it |
+| `mayComment()`, `answersAll()`, `moderates()`, `mayAnswer()` | whether an account writes comments and answers its own (`comment`), answers every one (`review`), archives and reopens them (`moderate`), and may answer a given one |
+| `listComments()` | the comments, the latest change first, by page, state, bundles and author (`CommentFilter`), and none for a visitor without `readComments` |
 | `pageOfComments()` | one page of them, `limit` and `offset`, with the number that match (`CommentPage`): the database filters, counts and pages, and reads the replies of that page only |
-| `commentChoices()` | the bundles and the authors, each with the name of his latest change, of every comment an account may see (`CommentChoices`) |
+| `commentChoices()` | the bundles and the authors, each with the name of his latest change, of every comment (`CommentChoices`) |
 | `getComment()` | one comment by its number, whoever may see it |
-| `commentsOnCopies()` | the open comments an account may see on the other copies of the concept of a page, the same id and language in other bundles, with their address now and their number (`CopyComments`). A comment stays with its bundle, and a copy only says how many there are |
+| `commentsOnCopies()` | the open comments on the other copies of the concept of a page, the same id and language in other bundles, with their address now and their number (`CopyComments`). A comment stays with its bundle, and a copy only says how many there are |
 | `createComment()` | writes a comment; a function of the application gives the title of the page from the index, null when there is none |
 | `changeComment()` | a reply, or archiving and reopening |
 
 Every function is asynchronous and takes the `SignedIn` of
-`identify()` as the acting account.
+`identify()` as the acting account, or null for a guest.
 
 # Behaviour
 
-- **Who.** The permission `comment` (users and admins) writes comments
-  and replies. A user sees only his own comments; a comment of another
-  does not exist for him (404). The permission `moderate` (the admin)
-  sees every comment, replies to every one, and archives and reopens.
-  A reader without an account and an agent have none.
+- **Who.** The permission `readComments` sees every comment with its
+  replies. Every signed-in account has it, a guest only when the admin
+  allows it (`configureGuests()` of
+  [@okfmono/okf-accounts](okf-accounts.md)). The permission `comment`
+  (users, admins and agents) writes comments and replies to the own ones.
+  A reply to the comment of another is refused with 403, unless the
+  account has `review` (the admin and agents). The permission `moderate`
+  (the admin) archives and reopens. A guest never writes.
 - **Nothing is removed.** A comment is archived; the replies stand in its
   history with the name of their author and the time.
 - **Text.** A comment is plain text: line ends are made `\n`, control
@@ -153,9 +157,9 @@ Every function is asynchronous and takes the `SignedIn` of
 # Tests
 
 `packages/okf-comments/test/comments.test.ts`: the strict check of the
-inputs; a comment on a place with the title of its page; a user sees his
-own, the admin every one, agents and guests none; the author and the
-admin reply, another user gets 404; only the admin archives and reopens,
+inputs; a comment on a place with the title of its page; every account
+sees every comment, a guest only when the admin allows it, and never
+writes; the author, the admin and an agent reply, another user gets 403; only the admin archives and reopens,
 twice the same state is refused; a comment stays when its author is
 removed; the earlier table `comment` is taken over; a page of comments
 from the database, its filters and choices.

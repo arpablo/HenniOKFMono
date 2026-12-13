@@ -31,6 +31,8 @@ export const AS_ADMIN = path.join(PLACE, "admin.json");
 export const AS_USER = path.join(PLACE, "user.json");
 export const AS_READER = path.join(PLACE, "reader.json");
 export const AS_AGENT = path.join(PLACE, "agent.json");
+/** A guest who has been here before, without a session: for `browser.newContext()`. */
+export const GUEST = "e2e/welcome-seen.json";
 const KEY = path.join(PLACE, "key.txt");
 
 /** Where the pages of the bundle of the tests are read. */

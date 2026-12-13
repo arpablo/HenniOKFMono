@@ -1,7 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { API_KEY_PREFIX, type Permission, ROLES, can } from "@okfmono/okf-accounts/roles";
+import {
+  API_KEY_PREFIX,
+  type Permission,
+  ROLES,
+  can,
+  configureGuests,
+} from "@okfmono/okf-accounts/roles";
 import {
   AccountRejected,
   auth,
@@ -52,11 +58,13 @@ describe("permissions", () => {
       read: [null, "user", "admin", "agent"],
       account: ["user", "admin", "agent"],
       users: ["admin"],
+      readComments: ["user", "admin", "agent"],
       comment: ["user", "admin", "agent"],
       rate: ["user", "admin"],
       review: ["admin", "agent"],
       moderate: ["admin"],
       mcp: ["agent"],
+      chooseStyle: ["user", "admin"],
       styles: ["admin"],
       status: ["admin"],
       sources: ["admin"],
@@ -70,6 +78,28 @@ describe("permissions", () => {
         );
       }
     }
+  });
+});
+
+describe("guests", () => {
+  afterEach(() => configureGuests(null));
+
+  it("only read until the admin allows more, and then only what he allows", () => {
+    expect(can(null, "readComments")).toBe(false);
+    expect(can(null, "chooseStyle")).toBe(false);
+    configureGuests(() => ["readComments"]);
+    expect(can(null, "readComments")).toBe(true);
+    expect(can(null, "chooseStyle")).toBe(false);
+    configureGuests(() => ["readComments", "chooseStyle"]);
+    expect(can(null, "chooseStyle")).toBe(true);
+    // Nothing beyond the options, whatever the configuration names.
+    configureGuests(() => ["comment"] as never);
+    expect(can(null, "comment")).toBe(false);
+    configureGuests(() => {
+      throw new Error("unreadable");
+    });
+    expect(can(null, "readComments")).toBe(false);
+    expect(can(null, "read")).toBe(true);
   });
 });
 

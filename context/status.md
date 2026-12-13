@@ -884,3 +884,12 @@ See determination GN and the follow-up in `OptimizeUI2.md`.
 The optional Tide layout adds an illustrated library overview. Readers
 who enable history can return to the last section in any layout.
 See determination GO and the screenshot in `OptimizeUI2.md`.
+
+## 2026-12-13: comments for every account, a layout for oneself
+
+Every signed-in account sees every comment. A user replies to the own
+ones, the admin and agents to every one. Users and the admin choose one
+of the layouts for themselves on `/layout`, kept in a cookie. On
+`/settings/access` the admin allows guests to read the comments and to
+choose a layout, both off by default. Decision 82, determination GP.
+`npm run check` 591 tests, browser tests 96.

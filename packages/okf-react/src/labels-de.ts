@@ -660,7 +660,7 @@ export const okfDe: OkfLabels = {
   },
   styles: {
     title: "Layout",
-    text: "Die Stilvariante gilt für alle: Kopfzeile, Seiten, Suche und Einstellungen. Wähle eine mitgelieferte Variante oder eine eigene.",
+    text: "Die Stilvariante gilt für alle, die keine eigene gewählt haben: Kopfzeile, Seiten, Suche und Einstellungen. Wähle eine mitgelieferte Variante oder eine eigene.",
     variants: "Stilvarianten",
     chosen: "Gewählt",
     sentences: {
@@ -678,6 +678,13 @@ export const okfDe: OkfLabels = {
     publish: "Speichern und für alle übernehmen",
     live: "Aktives Layout",
     cancelPreview: "Vorschau beenden",
+    personalText:
+      "Wähle die Stilvariante, die du in diesem Browser siehst. Ohne eigene Wahl gilt die Variante, die der Admin für alle gewählt hat. Die Varianten selbst ändert nur der Admin.",
+    ownMark: "Deine Wahl",
+    everyoneMark: "Für alle",
+    applyMine: "Für mich übernehmen",
+    useEveryone: "Wie für alle",
+    adminOwn: "Du siehst sonst eine eigene Wahl:",
     chooseFailed: "Die Variante ließ sich nicht wählen. Es gilt weiter die bisherige.",
     sampleLabel: "Bundle",
     sampleTitle: "Das Mahlwerk reinigen",
@@ -965,8 +972,7 @@ export const okfDe: OkfLabels = {
   },
   commentList: {
     title: "Kommentare",
-    introOwn: "Deine Kommentare zu den Seiten aller Bundles, die zuletzt geänderten zuerst.",
-    introAll:
+    intro:
       "Die Kommentare aller Konten zu den Seiten aller Bundles, die zuletzt geänderten zuerst.",
     filter: "Kommentare nach Zustand",
     all: "Alle",
@@ -1017,6 +1023,7 @@ export const okfDe: OkfLabels = {
     marks: "{n} offene Kommentare",
     bubbleOne: "1 offener Kommentar hier, anzeigen",
     bubble: "{n} offene Kommentare hier, anzeigen",
+    readOnly: "Melde dich an, um einen Kommentar zu schreiben.",
     reasons: {
       notFound: "Diesen Kommentar gibt es nicht.",
       pageGone: "Diese Seite gibt es nicht mehr.",

@@ -3,7 +3,7 @@ type: Guide
 title: Layout
 description: Choosing the style variant for everyone, and making one of your own.
 tags: [manual, admins, layout, styles]
-generated: { by: claude-code/2.1.337, at: "2026-12-12T10:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-13T10:00:00Z" }
 ---
 
 # Choosing a variant
@@ -20,6 +20,11 @@ page, for everyone.
 | Elegant | black header, titles in a fine serif, text without serif, a blue accent, square corners |
 
 Until a variant is chosen, `OKF_STYLE` of the installation applies.
+
+Every user may choose another of these variants for themselves
+([Your own layout](../users/layout.md)). It then applies only in their
+browser. Only you change the variants. Whether guests may choose too,
+you decide on the settings page [Guests](guests.md).
 
 # A variant of your own
 

@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { configureLimits } from "@okfmono/okf-accounts/limits";
+import { configureGuests } from "@okfmono/okf-accounts/roles";
 import type { CommentList } from "@okfmono/okf-comments/model";
 import { commentRoute, commentsRoute } from "../src/comments-route";
 import { cleanUp, setAccounts, signInAs, tempDir } from "../../../test-support/helpers";
@@ -16,6 +17,7 @@ beforeEach(async () => {
   forget = await setAccounts(tempDir("comments-route"));
 });
 afterEach(() => {
+  configureGuests(null);
   forget();
   cleanUp();
 });
@@ -45,8 +47,8 @@ describe("the routes of the comments", () => {
       ).json()) as CommentList;
     expect(await read(ada)).toMatchObject({
       canWrite: true,
+      canAnswerAll: false,
       canArchive: false,
-      seesAll: false,
     });
     expect((await read(root)).comments.map((c) => c.pageTitle)).toEqual(["Metrics"]);
 
@@ -69,8 +71,8 @@ describe("the routes of the comments", () => {
     const bot = await signInAs("agent", "bot");
     expect(await (await list.GET(new Request(at, { headers: bot }))).json()).toMatchObject({
       canWrite: true,
+      canAnswerAll: true,
       canArchive: false,
-      seesAll: true,
     });
 
     const ada = await signInAs("user", "ada");
@@ -94,10 +96,35 @@ describe("the routes of the comments", () => {
       send(bob, { text: "Me too" }, "PATCH", `${at}/${id}`),
       params(String(id)),
     );
-    expect(foreign.status).toBe(404);
+    expect(foreign.status).toBe(403);
+    // Bob reads Ada's comment, but does not answer it.
+    const seen = (await (
+      await list.GET(new Request(`${at}?bundle=shop&route=metrics`, { headers: bob }))
+    ).json()) as CommentList;
+    expect(seen.comments.map((c) => c.text)).toEqual(["Mine"]);
+    expect(seen.account).not.toBe(seen.comments[0].account);
     expect((await one.PATCH(send(ada, { text: "x" }, "PATCH"), params("abc"))).status).toBe(
       404,
     );
+  });
+
+  it("let guests read when the admin allows it, and never write", async () => {
+    const ada = await signInAs("user", "ada");
+    await list.POST(send(ada, { bundle: "shop", route: "metrics", text: "Hm" }));
+    const page = `${at}?bundle=shop&route=metrics`;
+    expect((await list.GET(new Request(page))).status).toBe(401);
+    configureGuests(() => ["readComments"]);
+    const answer = await list.GET(new Request(page));
+    expect(answer.status).toBe(200);
+    expect(await answer.json()).toMatchObject({
+      canWrite: false,
+      canAnswerAll: false,
+      canArchive: false,
+      account: null,
+      comments: [{ text: "Hm" }],
+    });
+    const write = await list.POST(send({}, { bundle: "shop", route: "metrics", text: "Me" }));
+    expect(write.status).toBe(401);
   });
 
   it("refuse more writes per minute than the limit with 429 and the reason tooMany", async () => {

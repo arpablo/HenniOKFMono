@@ -615,6 +615,7 @@ const WEIGHT_NAMES = { 400: "normal", 600: "semibold", 700: "bold" } as const;
 
 export function StyleEditor({
   start,
+  own = null,
   custom,
   shell,
   close,
@@ -624,6 +625,8 @@ export function StyleEditor({
 }: {
   /** The identifier of the variant that applied when the editor opened. */
   start: string;
+  /** The variant the admin chose for himself, shown again on leaving; null for none. */
+  own?: string | null;
   custom: CustomStyle[];
   /** The texts of the shell without a custom variant, in the language of the page. */
   shell: ShellTexts;
@@ -649,7 +652,8 @@ export function StyleEditor({
   useEffect(() => {
     showDraft(base, existing ? start : "", values);
   }, [base, existing, start, values]);
-  useEffect(() => () => showStyle(after.current), []);
+  const ownRef = useRef(own);
+  useEffect(() => () => showStyle(ownRef.current ?? after.current), []);
 
   const put = <K extends keyof StyleValues>(key: K, value: StyleValues[K] | undefined) =>
     setValues((old) => {

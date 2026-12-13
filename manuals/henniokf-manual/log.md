@@ -1,5 +1,9 @@
 # Changes to this bundle
 
+## 2026-12-13
+* **Create**: [Your own layout](users/layout.md) and [Guests](admins/guests.md).
+* **Update**: [Roles and rights](overview/roles-and-rights.md), [Commenting](users/comments.md) and [Comments of everyone](admins/comments.md) say that every account sees every comment and that a user answers only their own. [Layout](admins/layout.md) names the own choice of a user.
+
 ## 2026-12-12
 * **Update**: [Signing in and the account](users/account.md) says that adding a passkey needs a sign-in of the last day.
 * **Update**: [Layout](admins/layout.md) names Save and Save as new layout in the editor. [Folders](admins/folders.md) names the title of the library.

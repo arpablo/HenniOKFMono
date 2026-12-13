@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-next"
 description: The accounts, comments, style variants and MCP endpoint of an OKF application in Next.js - the configuration from the environment, the first admin with a setup token, the server actions, the routes of the accounts library and of MCP, and the pages of accounts as server components.
 tags: [package, nextjs, accounts, comments, mcp]
-generated: { by: claude-code/2.1.345, at: "2026-12-12T10:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-13T10:00:00Z" }
 ---
 
 # What it is for
@@ -19,21 +19,23 @@ routes and actions; both [apps](../apps/index.md) do so.
 | Module | What | Main exports |
 | --- | --- | --- |
 | `paths` | the addresses of accounts, of the style variants, of the status and of the favorites, and the check of an address to return to | `ACCOUNT_PATHS`, `STYLE_PATHS`, `STATUS_PATH`, `FAVORITES_PATH`, `COMMENTS_PATH`, `signInPath()`, `safeReturn()`, `withNotice()`, `PLUGINS_PATH`, `PLUGIN_FILES`, `pluginArchivePath()` |
-| `instance` | the accounts in `users/` and the style variants in `styles/` of the data directory, configured from the environment, once per process; the places of comments and ratings through the lasting identities of the index, and the adoption of earlier records at the setup | `identityPlaces`, `setUpInstance()`, `configureInstance()`, `InstanceOptions`, `ENV`, `mainUrl()`, `setupToken()`, `syncToken()`, `signUpFromEnv()`, `captchaFromEnv()`, `resetInstanceSetup()`, `USERS_DIRECTORY`, `STYLES_DIRECTORY` |
+| `instance` | the accounts in `users/` and the style variants in `styles/` of the data directory, configured from the environment, once per process; the places of comments and ratings through the lasting identities of the index, and the adoption of earlier records at the setup; what guests may, from `access.json` | `identityPlaces`, `setUpInstance()`, `configureInstance()`, `InstanceOptions`, `ENV`, `mainUrl()`, `setupToken()`, `syncToken()`, `signUpFromEnv()`, `captchaFromEnv()`, `resetInstanceSetup()`, `USERS_DIRECTORY`, `STYLES_DIRECTORY` |
+| `guest-access` | what the admin allows guests beyond reading, `GUEST_OPTIONS` of [@okfmono/okf-accounts](okf-accounts.md), as the list `guests` of `access.json` in the data directory; without the file only signed-in accounts may | `GUEST_ACCESS_FILE`, `configureGuestAccess()`, `readGuestAccess()`, `setGuestAccess()`, `GuestAccessRejected` |
+| `personal-style` | the style variant a visitor chose for himself, from the cookie `PERSONAL_STYLE_COOKIE`, where he has `chooseStyle` and it names a known variant | `personalCookie()`, `mayChooseStyle()`, `personalStyleFor()`, `personalStyleOf()`, `currentPersonalStyle()` |
 | `mail` | the delivery of e-mail over SMTP with Nodemailer from the environment, and the texts of the messages from the labels of a language | `smtpFromEnv()`, `SmtpSettings`, `smtpMail()`, `composeMail()`, `MailLabels`, `MAIL_ENV`, `SMTP_PORT_DEFAULT` |
 | `session` | who calls a page, and the gate of a page | `currentVisitor()`, `pageRequires()` |
 | `actions` | the work behind the forms: the first admin and the user management answer in the shape of `useActionState` with a message in the language of the page, and a new password counts only when `passwordRepeat` repeats it (`passwordMismatch`); the stars answer the new state of the page or null | `firstAdminAction`, `createAccountAction`, `setRoleAction`, `setPasswordAction`, `banAction`, `approveAction`, `removeAccountAction`, `createApiKeyAction`, `revokeApiKeyAction`, `readNowAction`, `rateAction` |
 | `auth-route` | `GET` and `POST` of `app/api/auth/[...all]/route.ts`: signing in and out, session, password, passkeys, served by the library | `authRoute()` |
 | `mcp-route` | `GET`, `POST` and `DELETE` of `app/mcp/route.ts`, which accept the API keys of agents; the comments of `@okfmono/okf-comments` for the comment tools, acting as the account of the key | `mcpRoute()`, `McpRouteOptions`, `mcpComments` |
 | `sync-route` | `POST /sync`: reads anew through a function of the application, for a script with the instance token or the session of an account with the permission `status` | `syncRoute()`, `SyncRouteOptions`, `SyncRun`, `SyncSourceResult`, `SyncSourceState`, `syncSourceState()` |
-| `comments-route` | the routes of the comments: `GET` and `POST` of `/api/comments` (the list of a page with what the account may do, and a new comment), `PATCH` of `/api/comments/<id>` (a reply, archiving and reopening), each with a session and the permission `comment`; the reason of a refusal names the label of the dialog | `commentsRoute()`, `commentRoute()`, `COMMENT_BODY_LIMIT` |
-| `styles-route` | the routes of the style variants: `/style.js`, `GET` and `PUT` of `/api/style` (the choice), `GET` of `/api/styles`, `PUT` and `DELETE` of `/api/styles/<id>` | `styleScriptRoute()`, `styleChoiceRoute()`, `customStylesRoute()`, `customStyleRoute()`, `STYLE_BODY_LIMITS` |
+| `comments-route` | the routes of the comments: `GET` and `POST` of `/api/comments` (the list of a page with what the account may do, and a new comment), `PATCH` of `/api/comments/<id>` (a reply, archiving and reopening). Reading needs `readComments`, writing a session and the permission `comment`; the reason of a refusal names the label of the dialog | `commentsRoute()`, `commentRoute()`, `COMMENT_BODY_LIMIT` |
+| `styles-route` | the routes of the style variants: `/style.js`, `GET` and `PUT` of `/api/style` (the choice for everyone), `PUT` and `DELETE` of `/api/style/personal` (the own choice), `GET` of `/api/styles`, `PUT` and `DELETE` of `/api/styles/<id>` | `styleScriptRoute()`, `styleChoiceRoute()`, `personalStyleRoute()`, `PERSONAL_STYLE_MAX_AGE`, `customStylesRoute()`, `customStyleRoute()`, `STYLE_BODY_LIMITS` |
 | `plugins-route` | `GET /plugins/<file>`: the plugins of [@okfmono/okf-plugins](okf-plugins.md) made at the request, with the base address of the request. `marketplace.json` is the marketplace of Claude Code, `marketplace.zip` the marketplace as a directory for Codex, `<plugin>.zip` one plugin, `install.md` the instructions for an agent. A zip file carries its digest as `ETag` and answers 304 to `If-None-Match`. Open | `pluginsRoute()`, `PluginsRouteOptions`, `pluginAddresses()` |
 | `contract` | the descriptions for agents, pure: the own address of a request (forwarded host and protocol only when they can be one), `/llms.txt` after llmstxt.org, an OpenAPI 3.1 document from a list of routes with Zod schemas, the parameters of search and graph, and the routes every application shares (descriptions, MCP, the accounts library, the style variants) | `baseAddress()`, `renderLlmsTxt()`, `toOpenApi()`, `RouteDefinition`, `RouteParameter`, `sharedRoutes()`, `searchParameters()`, `graphParameters()`, `pathParameter()`, `ANSWERS`, `SECURITY_DESCRIPTION` |
 | `contract-route` | `GET` of `/llms.txt`, `/agents.md` and `/openapi.json` from the name, summary, intro, pages and routes of the application. `ContractOptions.extensions` names the extensions that are on, for the instructions for agents | `contractRoutes()`, `llmsTxt()`, `ContractOptions` |
 | `version` | the commit and the time of the build from `OKF_COMMIT` and `OKF_BUILT_AT` | `buildInfo()`, `BUILD_ENV`, `BuildInfo` |
 | `status` | the rows of the page `/status` as server components: the configuration of the instance without any value of a secret (whether the setup token and the instance token are set), and the version | `instanceRows()`, `buildRows()` |
-| `pages` | the pages as server components, and the menu, the stars and the comment mode of a page, and the favorites | `SignInPage`, `SignUpPage`, `ForgotPasswordPage`, `ResetPasswordPage`, `AccountPage`, `UsersPage`, `StylesPage`, `CustomizeStylePage`, `HeaderAccountMenu` (with further links of the admin as `adminLinks`, and the favorites for a user and the admin), `PageRating`, `PageCommentMode`, `FavoritesPage`, `CommentsPage`, `accountsMetadata()`, `param()` |
+| `pages` | the pages as server components, and the menu, the stars and the comment mode of a page, and the favorites | `SignInPage`, `SignUpPage`, `ForgotPasswordPage`, `ResetPasswordPage`, `AccountPage`, `UsersPage`, `StylesPage`, `CustomizeStylePage`, `PersonalStylePage`, `HeaderAccountMenu` (with further links of the admin as `adminLinks`, and the favorites for a user and the admin), `PageRating`, `PageCommentMode`, `FavoritesPage`, `CommentsPage`, `accountsMetadata()`, `param()` |
 
 # The environment
 
@@ -75,8 +77,10 @@ An application adds the packages to `transpilePackages` and:
    `pages`, `/api/auth/[...all]` with `authRoute()`, and `/mcp`
    with `mcpRoute()`;
 4. the routes `/settings/styles` and `/settings/styles/customize` with
-   `StylesPage` and `CustomizeStylePage`, and `/style.js`, `/api/style`,
-   `/api/styles` and `/api/styles/[id]` with the routes of `styles-route`;
+   `StylesPage` and `CustomizeStylePage`, `/layout` with
+   `PersonalStylePage`, and `/style.js`, `/api/style`,
+   `/api/style/personal`, `/api/styles` and `/api/styles/[id]` with the
+   routes of `styles-route`;
 5. `/llms.txt`, `/agents.md` and `/openapi.json` with `contractRoutes()`,
    and a list of its routes that adds its own to `sharedRoutes()`;
 6. `HeaderAccountMenu` in its layout, and `PageRating` with a server
@@ -84,9 +88,9 @@ An application adds the packages to `transpilePackages` and:
    page, `/api/comments` and `/api/comments/[id]` with the routes of
    `comments-route`, `data-comment-body` on the element around the
    rendered body, and the words `comments` for the speech bubble of
-   `HeaderMenu` for whoever may comment; `/favorites` with `FavoritesPage`; `/comments` with `CommentsPage`, every comment an account may see with the filters `state` (`open` by default, `archived`, `all`), `bundle` and, for the admin, `author`, and `page`, `COMMENTS_PER_PAGE` (20) to a page with `Paging`, filtered, counted and paged by the database (`pageOfComments()`, the choices from `commentChoices()`, the titles of the bundles from `bundleTitle`), and a link to it in the menu for whoever may comment; in the head of the layout the script `/style.js`, and the texts
-   of `appliedShellTexts()` of [@okfmono/okf-styles](okf-styles.md) in
-   the places marked `data-shell`;
+   `HeaderMenu` for whoever may read comments; `/favorites` with `FavoritesPage`; `/comments` with `CommentsPage`, every comment for whoever may read them, with the filters `state` (`open` by default, `archived`, `all`), `bundle`, `author` and `page`, `COMMENTS_PER_PAGE` (20) to a page with `Paging`, filtered, counted and paged by the database (`pageOfComments()`, the choices from `commentChoices()`, the titles of the bundles from `bundleTitle`), and a link to it in the menu for whoever may read comments; in the head of the layout the script `/style.js`, and the texts
+   of `appliedShellTexts()` of [@okfmono/okf-styles](okf-styles.md), with
+   `currentPersonalStyle()`, in the places marked `data-shell`;
 7. `/status` with the rows of `status`, `ReadNowButton` of
    [@okfmono/okf-react](okf-react.md) and an action that calls
    `readNowAction()` with its own function that reads again, and
@@ -141,16 +145,32 @@ An application adds the packages to `transpilePackages` and:
   index; a failed reading answers 500 without its reason, which the
   status page shows.
 - **The style variants.** Reading the choice, the custom variants and
-  `/style.js` is open to everyone. Choosing, saving and deleting need a
-  session with the permission `styles` (401 for a guest, 403 otherwise),
-  take JSON of at most 1 KiB or 8 KiB (413 beyond), and answer the
-  refusals of the store with 400, 404, 409 or 503.
+  `/style.js` is open to everyone. Choosing for everyone, saving and
+  deleting need a session with the permission `styles` (401 for a guest,
+  403 otherwise), take JSON of at most 1 KiB or 8 KiB (413 beyond), and
+  answer the refusals of the store with 400, 404, 409 or 503.
+- **The own variant.** `PUT /api/style/personal` takes the identifier of
+  a known variant and sets the cookie `okf-style` for a year (HttpOnly,
+  SameSite Lax, Secure behind https). It needs `chooseStyle`: every user
+  and the admin with a session, a guest when the admin allows it.
+  `DELETE` removes the cookie for anyone. `/style.js` and the texts of
+  the shell apply the cookie only while the visitor has `chooseStyle` and
+  the variant exists. The script then answers `private, no-cache` with
+  `Vary: cookie`. `/layout` shows the cards of the variants for oneself
+  and sends a guest who may not to sign in.
+- **What guests may.** `configureInstance()` hands `readGuestAccess()` to
+  `configureGuests()`, so that every check of `readComments` and
+  `chooseStyle` for a guest reads `access.json` and a change applies with
+  the next request. The comments route answers a guest who may read with
+  `canWrite` false and `account` null, and 401 otherwise.
 
 # Tests
 
 `packages/okf-next/test/paths.test.ts` checks the addresses,
 `contract.test.ts` the own address, `llms.txt`, the OpenAPI document and
-the instructions for agents, `mcp-comments.test.ts` the comments of the MCP tools with real accounts, `version.test.ts` the commit and the time of the build, `sync-route.test.ts` the token, the session and every refusal of `/sync`. The rest
+the instructions for agents, `comments-route.test.ts` the routes of the
+comments by role and for guests, `guest-access.test.ts` the file of the
+access of guests, the cookie of the own variant and the script with it, `mcp-comments.test.ts` the comments of the MCP tools with real accounts, `version.test.ts` the commit and the time of the build, `sync-route.test.ts` the token, the session and every refusal of `/sync`. The rest
 needs Next.js; the browser tests of both apps create the first admin with
 the setup token, a user and an agent with a key, and check signing in,
 the gates, comments, the last admin and MCP.

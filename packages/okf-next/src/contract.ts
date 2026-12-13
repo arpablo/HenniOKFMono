@@ -399,7 +399,7 @@ export function sharedRoutes(styleInput: z.ZodType): RouteDefinition[] {
       operationId: "commentsGet",
       summary: "The comments of a page",
       description:
-        "With a session and the permission to comment: a user gets his own comments, the admin every one, the latest change first.",
+        "Every comment, the latest change first: for every signed-in account with a session, and for guests when the admin allows it.",
       parameters: [
         {
           name: "bundle",
@@ -423,7 +423,7 @@ export function sharedRoutes(styleInput: z.ZodType): RouteDefinition[] {
       responses: {
         "200": {
           description:
-            "canWrite, canArchive, seesAll and comments, each with its place, state and replies.",
+            "canWrite, canAnswerAll, canArchive, account and comments, each with its place, state and replies.",
         },
         "400": R.invalid,
         "401": R.unauthorized,
@@ -472,7 +472,10 @@ export function sharedRoutes(styleInput: z.ZodType): RouteDefinition[] {
       summary: "The style variant that applies",
       secured: false,
       responses: {
-        "200": { description: "id, base and origin (chosen, environment, default)." },
+        "200": {
+          description:
+            "id, base and origin (chosen, environment, default) of the variant for everyone.",
+        },
       },
     },
     {
@@ -490,6 +493,33 @@ export function sharedRoutes(styleInput: z.ZodType): RouteDefinition[] {
         "404": R.notFound,
         "413": { description: "The body is larger than 1 KiB." },
       },
+    },
+    {
+      method: "put",
+      path: "/api/style/personal",
+      operationId: "personalStylePut",
+      summary: "Choose a style variant for oneself",
+      description:
+        "Sets a cookie with the variant. For every signed-in account with a session, and for guests when the admin allows it.",
+      secured: false,
+      requestBody: { schema: StyleChoice },
+      responses: {
+        "200": { description: "id; the answer sets the cookie." },
+        "400": R.invalid,
+        "401": R.unauthorized,
+        "403": R.forbidden,
+        "404": R.notFound,
+        "413": { description: "The body is larger than 1 KiB." },
+      },
+    },
+    {
+      method: "delete",
+      path: "/api/style/personal",
+      operationId: "personalStyleDelete",
+      summary: "Go back to the style variant for everyone",
+      description: "Removes the cookie of the own choice.",
+      secured: false,
+      responses: { "200": { description: "id null; the answer removes the cookie." } },
     },
     {
       method: "get",

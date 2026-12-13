@@ -17,11 +17,17 @@ import {
  * Which style variant applies, in the browser. It stands on the element
  * `html` (`data-style`, for a custom variant also `data-style-custom` and its
  * values); on loading `/style.js` sets it before the first paint. The admin
- * chooses it for everyone through `PUT /api/style`.
+ * chooses it for everyone through `PUT /api/style`; a visitor who may
+ * chooses one for himself through `PUT /api/style/personal`.
  */
 
 /** The routes of an application with style variants. */
-export const STYLE_API = { choice: "/api/style", custom: "/api/styles" } as const;
+export const STYLE_API = {
+  choice: "/api/style",
+  custom: "/api/styles",
+  /** The variant a visitor chooses for himself. */
+  personal: "/api/style/personal",
+} as const;
 
 const EVENT = "okf-style";
 
@@ -94,6 +100,31 @@ export async function chooseStyle(id: string): Promise<boolean> {
       method: "PUT",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ id }),
+    });
+    if (answer.ok) return true;
+  } catch {
+    // No network: as refused.
+  }
+  showStyle(before);
+  return false;
+}
+
+/**
+ * Chooses a variant for oneself, or with null goes back to the one for
+ * everyone (`fallback`), and shows it at once. Returns whether the server
+ * took the choice; otherwise the previous one stays.
+ */
+export async function choosePersonalStyle(
+  id: string | null,
+  fallback: string,
+): Promise<boolean> {
+  const before = read();
+  showStyle(id ?? fallback);
+  try {
+    const answer = await fetch(STYLE_API.personal, {
+      method: id === null ? "DELETE" : "PUT",
+      headers: { "content-type": "application/json" },
+      body: id === null ? undefined : JSON.stringify({ id }),
     });
     if (answer.ok) return true;
   } catch {

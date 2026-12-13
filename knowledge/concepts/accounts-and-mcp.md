@@ -3,18 +3,20 @@ type: Concept
 title: Accounts, comments and MCP
 description: The three roles of an application - users comment, admins manage accounts, agents read over MCP with an API key and comment there - and how the packages okf-accounts, okf-comments, okf-mcp, okf-next and the components share the work.
 tags: [concept, accounts, roles, comments, mcp, agents, security]
-generated: { by: claude-code/2.1.345, at: "2026-12-12T09:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-13T10:00:00Z" }
 ---
 
 # The roles
 
 | Role | Signs in | May |
 | --- | --- | --- |
-| user | on the web, with username and password or a passkey | comment on a place of a page or on the page as a whole, see and answer the own comments; rate a page with one to five stars and see the own favorites; the own account |
-| admin | on the web, like a user | what a user may; see and answer every comment, archive and reopen it; create accounts, set their role and password, ban and delete them; create and revoke the API keys of agents |
+| user | on the web, with username and password or a passkey | see every comment, comment on a place of a page or on the page as a whole, answer the own comments; rate a page with one to five stars and see the own favorites; choose a style variant for oneself; the own account |
+| admin | on the web, like a user | what a user may; answer every comment, archive and reopen it; create accounts, set their role and password, ban and delete them; create and revoke the API keys of agents; decide what guests may beyond reading; choose and edit the style variants for everyone |
 | agent | with an API key at the MCP endpoint; on the web only for the own account | read the bundles over MCP; see and answer every comment there and comment on a whole page, without archiving |
 
-Reading the bundles needs no account. The first admin is created on the
+Reading the bundles needs no account. Reading the comments and choosing
+a style variant for oneself need one, unless the admin allows them to
+guests too (`GUEST_OPTIONS` of `@okfmono/okf-accounts/roles`). The first admin is created on the
 page to sign in with the setup token (`OKF_SETUP_TOKEN`) while there is
 no account; every further account is made by an admin.
 

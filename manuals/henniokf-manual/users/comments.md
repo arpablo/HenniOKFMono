@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Commenting
-description: The comment mode, comments on a place or the whole page, replies, and the list of all own comments.
+description: The comment mode, comments on a place or the whole page, replies, and the list of all comments.
 tags: [manual, users, comments]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T23:45:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-13T10:00:00Z" }
 ---
 
 # The comment mode
@@ -51,8 +51,10 @@ The text stays text: markup is shown as written. Up to 4000 characters.
 # Replying
 
 **Reply** under a comment, write, **Send reply**. Replies stand below the
-comment with name and time. You see your own comments and answer them;
-the admin sees and answers every one.
+comment with name and time. You see the comments of every account, with
+their replies. You answer your own comments. The admin answers every one.
+To add to the comment of someone else, write a new comment at the same
+place.
 
 # Open and archived
 
@@ -62,10 +64,10 @@ deleted.
 
 # The list of comments
 
-**Comments** in the header lists every comment you may see, the latest
-change first: its page, bundle, place, state, author, text and replies.
-Links filter by state (open, archived, all), a form by bundle; 20 stand on
-a page. **Open at its place** opens the page in the comment mode with the
+**Comments** in the header lists every comment, the latest change
+first: its page, bundle, place, state, author, text and replies. Links
+filter by state (open, archived, all), a form by bundle and author. 20
+stand on a page. **Open at its place** opens the page in the comment mode with the
 dialog of the place.
 
 ![The list of comments](../images/comments.png)

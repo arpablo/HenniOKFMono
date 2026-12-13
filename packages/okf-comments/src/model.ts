@@ -86,14 +86,16 @@ export type Comment = {
   history: HistoryEntry[];
 };
 
-/** What `GET /api/comments` answers: the comments and what the account may do with them. */
+/** What `GET /api/comments` answers: the comments and what the visitor may do with them. */
 export type CommentList = {
-  /** Whether the account may comment and reply. */
+  /** Whether the account may comment and reply to its own comments. */
   canWrite: boolean;
+  /** Whether the account replies to every comment, not only its own. */
+  canAnswerAll: boolean;
   /** Whether the account may archive and reopen. */
   canArchive: boolean;
-  /** Whether the account sees every comment, not only its own. */
-  seesAll: boolean;
+  /** The id of the account, to know its own comments; null for a guest. */
+  account: string | null;
   comments: Comment[];
 };
 

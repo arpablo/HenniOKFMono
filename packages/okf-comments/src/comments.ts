@@ -33,11 +33,13 @@ export * from "./model";
  * place as excerpt, or on the page as a whole. Its text is plain:
  * an application shows it as text, never as HTML or Markdown.
  *
- * Whoever has the permission `comment` writes comments and replies to his
- * own; he sees only his own. Whoever also has `moderate` (the admin) sees
- * every comment, replies to every one, and archives and reopens. A comment
- * the account may not see does not exist for it. Agents and readers who are
- * not signed in see none. Nothing is removed: a comment is archived.
+ * Whoever has the permission `readComments` sees every comment with its
+ * replies: every signed-in account, and guests when the admin allows it
+ * (`configureGuests()` of `@okfmono/okf-accounts/roles`). Whoever has
+ * `comment` writes comments and replies to his own; whoever also has
+ * `review` replies to every one, and whoever has `moderate` (the admin)
+ * archives and reopens. For a visitor without `readComments` there are no
+ * comments. Nothing is removed: a comment is archived.
  *
  * The author is kept as the id of the account and its name at writing,
  * without a foreign key: the accounts' tables belong to the library of the
@@ -171,24 +173,29 @@ function withHistory(d: Database.Database, rows: Row[]): Comment[] {
   }));
 }
 
-/** Whether an account may write comments and reply to the ones it sees. */
+/** Whether a visitor sees the comments: every signed-in account, a guest when the admin allows it. */
+export function mayRead(actor: SignedIn | null): boolean {
+  return can(actor?.role ?? null, "readComments");
+}
+
+/** Whether an account may write comments and reply to its own. */
 export function mayComment(actor: SignedIn | null): boolean {
   return !!actor && can(actor.role, "comment");
 }
 
-/** Whether an account sees and answers every comment, not only its own. */
-export function seesAll(actor: SignedIn | null): boolean {
+/** Whether an account answers every comment, not only its own. */
+export function answersAll(actor: SignedIn | null): boolean {
   return mayComment(actor) && can(actor!.role, "review");
 }
 
-/** Whether an account sees every comment and archives and reopens them. */
+/** Whether an account archives and reopens comments. */
 export function moderates(actor: SignedIn | null): boolean {
-  return seesAll(actor) && can(actor!.role, "moderate");
+  return answersAll(actor) && can(actor!.role, "moderate");
 }
 
-/** Whether an account may see a comment: its own, or every one when it reviews. */
-export function maySee(actor: SignedIn | null, c: Pick<Comment, "account">): boolean {
-  return seesAll(actor) || (mayComment(actor) && c.account === actor!.id);
+/** Whether an account may reply to a comment: its own, or every one when it reviews. */
+export function mayAnswer(actor: SignedIn | null, c: Pick<Comment, "account">): boolean {
+  return answersAll(actor) || (mayComment(actor) && c.account === actor!.id);
 }
 
 export type CommentFilter = {
@@ -201,14 +208,10 @@ export type CommentFilter = {
   account?: string | null;
 };
 
-/** The condition of the comments an account may see that match a filter. */
-function whereOf(actor: SignedIn, filter: CommentFilter): { sql: string; values: string[] } {
+/** The condition of the comments that match a filter. */
+function whereOf(filter: CommentFilter): { sql: string; values: string[] } {
   const where: string[] = [];
   const values: string[] = [];
-  if (!seesAll(actor)) {
-    where.push("account = ?");
-    values.push(actor.id);
-  }
   if (filter.page) {
     const place = placeCondition(identitiesOf(filter.page.bundle, filter.page.route));
     where.push(place.sql);
@@ -233,16 +236,16 @@ function whereOf(actor: SignedIn, filter: CommentFilter): { sql: string; values:
 const LATEST_FIRST = "ORDER BY changed DESC, id DESC";
 
 /**
- * The comments an account may see, the latest change first: its own, or
- * every one when it reviews; nobody else any.
+ * The comments that match a filter, the latest change first; none for a
+ * visitor who may not read comments.
  */
 export async function listComments(
   actor: SignedIn | null,
   filter: CommentFilter = {},
 ): Promise<Comment[]> {
-  if (!mayComment(actor)) return [];
+  if (!mayRead(actor)) return [];
   const d = await db();
-  const where = whereOf(actor!, filter);
+  const where = whereOf(filter);
   const rows = d
     .prepare(`${SELECT} ${where.sql} ${LATEST_FIRST}`)
     .all(...where.values) as Row[];
@@ -253,7 +256,7 @@ export async function listComments(
 export type CommentPage = { total: number; comments: Comment[] };
 
 /**
- * One page of the comments an account may see, the latest change first, as
+ * One page of the comments a visitor may see, the latest change first, as
  * `listComments` orders them: the database counts, skips `offset` and takes
  * `limit`, and reads the replies of these comments only.
  */
@@ -262,9 +265,9 @@ export async function pageOfComments(
   filter: CommentFilter,
   { limit, offset }: { limit: number; offset: number },
 ): Promise<CommentPage> {
-  if (!mayComment(actor)) return { total: 0, comments: [] };
+  if (!mayRead(actor)) return { total: 0, comments: [] };
   const d = await db();
-  const where = whereOf(actor!, filter);
+  const where = whereOf(filter);
   const { total } = d
     .prepare(`SELECT COUNT(*) AS total FROM page_comment ${where.sql}`)
     .get(...where.values) as { total: number };
@@ -278,7 +281,7 @@ export async function pageOfComments(
   return { total, comments: withHistory(d, rows) };
 }
 
-/** What the comments an account may see can be filtered by. */
+/** What the comments a visitor may see can be filtered by. */
 export type CommentChoices = {
   /** The slugs of the bundles that hold any of them. */
   bundles: string[];
@@ -286,11 +289,11 @@ export type CommentChoices = {
   authors: { account: string; name: string }[];
 };
 
-/** The bundles and authors of every comment an account may see, of every state. */
+/** The bundles and authors of every comment a visitor may see, of every state. */
 export async function commentChoices(actor: SignedIn | null): Promise<CommentChoices> {
-  if (!mayComment(actor)) return { bundles: [], authors: [] };
+  if (!mayRead(actor)) return { bundles: [], authors: [] };
   const d = await db();
-  const where = whereOf(actor!, {});
+  const where = whereOf({});
   const refs = d
     .prepare(
       `SELECT bundle_ref, MAX(bundle) AS bundle FROM page_comment ${where.sql} GROUP BY bundle_ref`,
@@ -370,8 +373,8 @@ export async function createComment(
 
 /**
  * A change by a person: a reply, or archiving and reopening by hand. A
- * comment the account may not see does not exist for it; archiving needs
- * `moderate`.
+ * reply goes to the own comments, or to every one with `review`; another
+ * comment does not exist for the account. Archiving needs `moderate`.
  */
 export async function changeComment(
   actor: SignedIn | null,
@@ -382,7 +385,10 @@ export async function changeComment(
   if (!mayComment(actor)) throw FORBIDDEN();
   const e = checkChange(input);
   const before = await getComment(id);
-  if (!before || !maySee(actor, before)) throw NONE();
+  if (!before || !mayRead(actor)) throw NONE();
+  if (e.text && !mayAnswer(actor, before)) {
+    throw new CommentRejected(403, "forbidden", "Only the author or a reviewer replies.");
+  }
   if (e.state !== undefined) {
     if (!moderates(actor)) {
       throw new CommentRejected(403, "forbidden", "Only an admin archives and reopens.");
@@ -416,27 +422,23 @@ export async function changeComment(
 export type CopyComments = { bundle: string; route: string; count: number };
 
 /**
- * The open comments an account may see on the other copies of the concept
+ * The open comments a visitor may see on the other copies of the concept
  * of a page: the same id and language in other bundles (OKF Structured
  * Concept Profile, decision 62). A comment stays with the bundle it was
  * written in; a copy only says how many there are. Empty for a page that
- * has no id, and for an account that may not comment.
+ * has no id, and for a visitor who may not read comments.
  */
 export async function commentsOnCopies(
   actor: SignedIn | null,
   bundle: string,
   route: string,
 ): Promise<CopyComments[]> {
-  if (!mayComment(actor)) return [];
+  if (!mayRead(actor)) return [];
   const own = identityOf(bundle, route);
   if (!own.page.startsWith("id:")) return [];
   const d = await db();
   const where = ["page_ref = ?", "bundle_ref <> ?", "state = 'open'"];
   const values: string[] = [own.page, own.bundle];
-  if (!seesAll(actor)) {
-    where.push("account = ?");
-    values.push(actor!.id);
-  }
   const rows = d
     .prepare(
       `SELECT bundle_ref, MIN(bundle) AS bundle, MIN(route) AS route, COUNT(*) AS count
