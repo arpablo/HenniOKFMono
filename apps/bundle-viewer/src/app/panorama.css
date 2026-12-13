@@ -128,3 +128,31 @@
     padding: 0.65rem 0.95rem;
   }
 }
+
+/* Keep the entire graph visible to the right of the title. */
+.panorama-banner:not(:has(.panorama-cover)) {
+  background-color: #000c1d;
+  background-size: 96% auto;
+  background-position: right center;
+}
+.panorama-banner:not(:has(.panorama-cover))::before {
+  background: linear-gradient(90deg, #000c1d 4%, #000c1de0 44%, transparent 72%);
+}
+@container (max-width:34rem) {
+  .panorama-banner:not(:has(.panorama-cover)) {
+    background-position: right top;
+    background-size: 180% auto;
+    padding-top: 57cqw;
+  }
+  .panorama-banner:not(:has(.panorama-cover))::before {
+    background: linear-gradient(180deg, transparent 46cqw, #000c1d 61cqw);
+  }
+}
+@container (width > 34rem) {
+  .panorama-banner:not(:has(.panorama-cover)) .panorama-actions {
+    justify-content: flex-start;
+  }
+  .panorama-banner:not(:has(.panorama-cover)) .panorama-text {
+    max-width: 53%;
+  }
+}

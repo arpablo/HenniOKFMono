@@ -252,7 +252,7 @@ the choice in `featured.json` in the data directory. When the bundle
 is missing or empty, the banner stays hidden.
 
 The banner uses the cover, title and description of the bundle. A
-greenhouse panorama stands in for a missing cover. The bookmark saves
+knowledge graph illustration stands in for a missing cover. The bookmark saves
 the opening page privately. With history enabled, Continue reading
 links to the reader's last available page below the banner.
 

@@ -1931,7 +1931,7 @@ On 2026-12-08, confirmed with decision 47:
   a reading page preselects the bundle. Applying the choice shows the
   home page. The viewer stores a hash of the source-qualified directory
   in featured.json. If the bundle disappears or is empty the standard
-  home page returns. A generated greenhouse panorama stands in for a
+  home page returns. A knowledge graph illustration stands in for a
   missing cover. The bookmark saves the bundle's opening page.
 
 The next determination gets the letters GR.
