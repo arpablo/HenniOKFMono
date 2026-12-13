@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { AS_USER, AS_ADMIN, READ } from "./accounts";
+import { AS_READER, AS_ADMIN, READ } from "./accounts";
 const care = READ + "/guide/care";
 test("reading mode and keyboard search preserve focus for guests", async ({ page }) => {
   await page.goto(care);
@@ -18,7 +18,7 @@ test("reading mode and keyboard search preserve focus for guests", async ({ page
   await expect(mode).toBeVisible();
 });
 test("private bookmarks and opt-in reading history", async ({ browser }) => {
-  const page = await browser.newPage({ storageState: AS_USER });
+  const page = await browser.newPage({ storageState: AS_READER });
   await page.goto(care);
   await page.getByRole("button", { name: "Bookmark", exact: true }).click();
   await expect(page.getByRole("button", { name: "Remove bookmark" })).toBeVisible();
