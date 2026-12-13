@@ -10,10 +10,9 @@ import {
 import {
   type Comment,
   commentChoices,
-  mayComment,
+  mayRead,
   moderates,
   pageOfComments,
-  seesAll,
 } from "@okfmono/okf-comments/comments";
 import { type CommentState, isState } from "@okfmono/okf-comments/model";
 import {
@@ -38,10 +37,11 @@ import {
 import { type CommentEntry, CommentList } from "@okfmono/okf-react/comment-list";
 import { CommentMode } from "@okfmono/okf-react/comment-mode";
 import { Paging } from "@okfmono/okf-react/search-results";
+import { can } from "@okfmono/okf-accounts/roles";
 import { type Locale, format } from "@okfmono/okf-react/i18n";
 import { FavoriteList, type RateAction, RatingLine } from "@okfmono/okf-react/ratings";
 import type { OkfLabels } from "@okfmono/okf-react/labels-en";
-import { StyleChoice } from "@okfmono/okf-react/style-choice";
+import { PersonalStyleChoice, StyleChoice } from "@okfmono/okf-react/style-choice";
 import { StyleCustomize } from "@okfmono/okf-react/style-customize";
 import { appliedStyle, customStyles } from "@okfmono/okf-styles/store";
 import type { ShellTexts } from "@okfmono/okf-styles/style";
@@ -55,6 +55,7 @@ import {
   safeReturn,
   signInPath,
 } from "./paths";
+import { currentPersonalStyle, mayChooseStyle } from "./personal-style";
 import { currentVisitor, pageRequires } from "./session";
 
 /**
@@ -416,8 +417,9 @@ export async function FavoritesPage({
 }
 
 /**
- * The comment mode of a reading page, only for an account that may
- * comment: the bar, the marks and the dialog. The application serves the
+ * The comments of a reading page for whoever may read them: the speech
+ * bubbles, the thread of a place, and the comment mode with its bar, marks
+ * and dialog; the fields to write only for an account that may comment. The application serves the
  * routes of `comments-route.ts` and marks the rendered body with
  * `data-comment-body`.
  */
@@ -433,10 +435,10 @@ export async function PageCommentMode({
   t: Pick<OkfLabels, "comments">;
 }) {
   const current = await currentVisitor();
-  if (!current || !mayComment(current)) return null;
+  if (!mayRead(current)) return null;
   return (
     <CommentMode
-      key={JSON.stringify([current.id, bundle, route])}
+      key={JSON.stringify([current?.id ?? null, bundle, route])}
       bundle={bundle}
       route={route}
       locale={locale}
@@ -449,12 +451,11 @@ export async function PageCommentMode({
 export const COMMENTS_PER_PAGE = 20;
 
 /**
- * Every comment an account may see, the latest change first: a user his
- * own, the admin every one, who also archives and reopens them here. The
- * filters in the address: `state` (`open`, the default, `archived` or
- * `all`), `bundle` (a slug) and, for the admin, `author` (the id of an
- * account); the choices are the bundles and authors of the comments the
- * account sees, and a value that is none of them counts as no filter;
+ * Every comment, the latest change first, for whoever may read comments;
+ * the admin also archives and reopens them here. A guest who may not goes
+ * to sign in. The filters in the address: `state` (`open`, the default,
+ * `archived` or `all`), `bundle` (a slug) and `author` (the id of an
+ * account); the choices are the bundles and authors of the comments, and a value that is none of them counts as no filter;
  * `page`, the page of the list, `COMMENTS_PER_PAGE` comments each. The
  * database filters, counts and reads only the comments of the page.
  * `place` tells for a comment where its page lies now, null when it left
@@ -474,9 +475,12 @@ export async function CommentsPage({
   locale: Locale;
   t: Pick<OkfLabels, "comments" | "commentList" | "search">;
 }) {
-  const current = await pageRequires("comment", COMMENTS_PATH);
+  const current = await currentVisitor();
+  if (!mayRead(current)) {
+    if (!current) redirect(signInPath(COMMENTS_PATH));
+    redirect("/");
+  }
   const query = await searchParams;
-  const all = seesAll(current);
   const asked = param(query, "state");
   const state: CommentState | "all" = asked === "all" || isState(asked) ? asked : "open";
   // The bundles and authors of every comment the account may see give the choices.
@@ -488,8 +492,7 @@ export async function CommentsPage({
       .map(([value, label]) => ({ value, label }))
       .sort((a, b) => a.label.localeCompare(b.label, locale));
   const bundle = bundles.has(param(query, "bundle") ?? "") ? param(query, "bundle")! : "";
-  const author =
-    all && authors.has(param(query, "author") ?? "") ? param(query, "author")! : "";
+  const author = authors.has(param(query, "author") ?? "") ? param(query, "author")! : "";
   const filter = {
     states: state === "all" ? null : [state],
     bundles: bundle ? [bundle] : null,
@@ -542,7 +545,7 @@ export async function CommentsPage({
   return (
     <main className={frame}>
       <h1 className="okf-title">{t.commentList.title}</h1>
-      <p className="okf-muted">{all ? t.commentList.introAll : t.commentList.introOwn}</p>
+      <p className="okf-muted">{t.commentList.intro}</p>
       <CommentList
         comments={entries}
         filter={[
@@ -555,7 +558,7 @@ export async function CommentsPage({
           state: state === "open" ? "" : state,
           bundles: sorted(bundles),
           bundle,
-          authors: all ? sorted(authors) : null,
+          authors: sorted(authors),
           author,
           reset: bundle || author ? address({ state, bundle: "", author: "" }) : null,
         }}
@@ -594,6 +597,7 @@ export async function StylesPage({
       <p className="okf-muted">{t.styles.text}</p>
       <StyleChoice
         start={appliedStyle(custom).id}
+        own={await currentPersonalStyle()}
         custom={custom}
         shell={shell}
         customizeHref={STYLE_PATHS.customize}
@@ -625,12 +629,54 @@ export async function CustomizeStylePage({
       <h1 className="okf-title">{t.styles.editor}</h1>
       <StyleCustomize
         start={appliedStyle(custom).id}
+        own={await currentPersonalStyle()}
         custom={custom}
         shell={shell}
         backHref={STYLE_PATHS.choice}
         locale={locale}
         t={t}
       />
+    </main>
+  );
+}
+
+/**
+ * The choice of a style variant for oneself, for whoever has `chooseStyle`:
+ * every signed-in user and the admin, a guest when the admin allows it. A
+ * guest who may not goes to sign in. The admin finds the way to the
+ * choice for everyone and the editor here too.
+ */
+export async function PersonalStylePage({
+  shell,
+  t,
+}: {
+  shell: ShellTexts;
+  t: Pick<OkfLabels, "styles">;
+}) {
+  const who = await currentVisitor();
+  if (!mayChooseStyle(who)) {
+    if (!who) redirect(signInPath(STYLE_PATHS.personal));
+    redirect("/");
+  }
+  const custom = customStyles();
+  return (
+    <main className={wide}>
+      <h1 className="okf-title">{t.styles.title}</h1>
+      <p className="okf-muted">{t.styles.personalText}</p>
+      <PersonalStyleChoice
+        everyone={appliedStyle(custom).id}
+        own={await currentPersonalStyle()}
+        custom={custom}
+        shell={shell}
+        t={t}
+      />
+      {who && can(who.role, "styles") && (
+        <p className="okf-style-buttons">
+          <a href={STYLE_PATHS.choice} className="okf-link">
+            {t.styles.applyAll}
+          </a>
+        </p>
+      )}
     </main>
   );
 }

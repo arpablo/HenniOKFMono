@@ -29,7 +29,7 @@ export default defineConfig({
     {
       name: "desktop",
       use: { ...devices["Desktop Chrome"] },
-      testIgnore: /(phone|styles|sources|folders|extensions)\.spec\.ts/,
+      testIgnore: /(phone|styles|sources|folders|extensions|guests)\.spec\.ts/,
       dependencies: ["setup"],
     },
     // Choosing a style variant changes the layout for everyone: after all others.
@@ -46,11 +46,12 @@ export default defineConfig({
       testMatch: /(sources|folders)\.spec\.ts/,
       dependencies: ["desktop", "phone"],
     },
-    // An extension that is off changes what every page shows: after all others.
+    // An extension that is off, or what guests may, changes what every page
+    // shows: after all others, also after the layout for everyone.
     {
       name: "extensions",
       use: { ...devices["Desktop Chrome"] },
-      testMatch: /extensions\.spec\.ts/,
+      testMatch: /(extensions|guests)\.spec\.ts/,
       dependencies: ["styles", "settings"],
     },
     {

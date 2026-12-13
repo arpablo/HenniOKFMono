@@ -1,4 +1,5 @@
-import { appliedStyle } from "@okfmono/okf-styles/store";
+import { currentPersonalStyle } from "@okfmono/okf-next/personal-style";
+import { appliedStyle, customStyles } from "@okfmono/okf-styles/store";
 import { TideHome } from "../components/tide-home";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -27,7 +28,8 @@ export default async function StartPage({
   const loaded = await loadLibrary(locale);
   if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
   const only = onlyBundle(loaded);
-  const tide = appliedStyle().base === "tide";
+  // The own choice of a visitor counts, as on every other page.
+  const tide = appliedStyle(customStyles(), await currentPersonalStyle()).base === "tide";
   if (only && !tide) redirect(bundleAddress(only));
   const { library, tree } = loaded;
   const roots = tree.roots();

@@ -1,7 +1,7 @@
 import Database from "better-sqlite3";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import type { SignedIn } from "@okfmono/okf-accounts/roles";
+import { type SignedIn, configureGuests } from "@okfmono/okf-accounts/roles";
 import { accountsDb, auth, identify } from "@okfmono/okf-accounts/users";
 import {
   COMMENT_LIMITS,
@@ -11,7 +11,8 @@ import {
   createComment,
   getComment,
   listComments,
-  maySee,
+  mayAnswer,
+  mayRead,
   pageOfComments,
 } from "@okfmono/okf-comments/comments";
 import { checkChange, checkInput } from "@okfmono/okf-comments/model";
@@ -41,6 +42,7 @@ beforeEach(async () => {
   bot = await as("agent", "bot");
 });
 afterEach(() => {
+  configureGuests(null);
   forget();
   cleanUp();
 });
@@ -116,24 +118,33 @@ describe("comments", () => {
     expect(await fails(() => write(ada, { route: "gone" }))).toBe("404 pageGone");
   });
 
-  it("a user sees their own, the admin and an agent every one; guests none", async () => {
+  it("every account sees every one; guests only when the admin allows it", async () => {
     await write(ada, { text: "From Ada" });
     await write(bob, { text: "From Bob" });
     const texts = async (who: SignedIn | null) =>
       (await listComments(who, { page: PAGE })).map((c) => c.text).sort();
-    expect(await texts(ada)).toEqual(["From Ada"]);
-    expect(await texts(bob)).toEqual(["From Bob"]);
-    expect(await texts(admin)).toEqual(["From Ada", "From Bob"]);
-    expect(await texts(bot)).toEqual(["From Ada", "From Bob"]);
+    for (const who of [ada, bob, admin, bot]) {
+      expect(await texts(who)).toEqual(["From Ada", "From Bob"]);
+    }
     expect(await texts(null)).toEqual([]);
+    configureGuests(() => ["readComments"]);
+    expect(await texts(null)).toEqual(["From Ada", "From Bob"]);
+    // Reading does not make a guest write.
+    expect(await fails(() => write(null))).toBe("403 forbidden");
+    configureGuests(null);
     expect(await listComments(admin, { page: { ...PAGE, route: "other" } })).toEqual([]);
     expect((await write(bot, { text: "From the agent" })).name).toBe("Test bot");
     expect(await fails(() => write(null))).toBe("403 forbidden");
   });
 
-  it("are answered by their author and the admin; another's does not exist", async () => {
+  it("are answered by their author and the admin; another user only reads them", async () => {
     const c = await write(ada);
-    expect(await fails(() => changeComment(bob, c.id, { text: "Mine?" }))).toBe("404 notFound");
+    expect(await fails(() => changeComment(bob, c.id, { text: "Mine?" }))).toBe(
+      "403 forbidden",
+    );
+    expect(mayAnswer(bob, c)).toBe(false);
+    expect(mayAnswer(ada, c)).toBe(true);
+    expect(mayAnswer(bot, c)).toBe(true);
     await changeComment(ada, c.id, { text: "Q3 too." });
     const after = await changeComment(admin, c.id, { text: "Checked." });
     expect(after.history.map((h) => [h.name, h.text])).toEqual([
@@ -172,8 +183,9 @@ describe("comments", () => {
     const kept = (await getComment(c.id))!;
     expect(kept.text).toBe("Still here");
     expect(kept.name).toBe("Test ada");
-    expect(maySee(admin, kept)).toBe(true);
-    expect(maySee(bob, kept)).toBe(false);
+    expect(mayRead(admin)).toBe(true);
+    expect(mayRead(bob)).toBe(true);
+    expect(mayRead(null)).toBe(false);
   });
 
   it("the earlier comments become open comments on the page as a whole", async () => {
@@ -243,16 +255,19 @@ describe("a page of comments", () => {
     await many();
     const count = async (who: SignedIn | null, filter = {}) =>
       (await pageOfComments(who, filter, { limit: 5, offset: 0 })).total;
-    expect(await count(ada)).toBe(25);
-    expect(await count(bob)).toBe(5);
+    expect(await count(ada)).toBe(30);
+    expect(await count(bob)).toBe(30);
     expect(await count(bot)).toBe(30);
     expect(await count(null)).toBe(0);
+    configureGuests(() => ["readComments"]);
+    expect(await count(null)).toBe(30);
+    configureGuests(null);
     expect(await count(admin, { bundles: ["shop"] })).toBe(15);
     expect(await count(admin, { bundles: ["shop", "lab"] })).toBe(30);
     expect(await count(admin, { bundles: [] })).toBe(0);
     expect(await count(admin, { account: bob.id })).toBe(5);
-    // A user's filter for another author finds nothing of the other's.
-    expect(await count(ada, { account: bob.id })).toBe(0);
+    // A user filters by another author too.
+    expect(await count(ada, { account: bob.id })).toBe(5);
     const [latest] = (await pageOfComments(admin, {}, { limit: 1, offset: 0 })).comments;
     await changeComment(admin, latest.id, { state: "archived" });
     expect(await count(admin, { states: ["archived"] })).toBe(1);
@@ -261,18 +276,19 @@ describe("a page of comments", () => {
     const [next] = (await pageOfComments(admin, { states: ["open"] }, { limit: 1, offset: 0 }))
       .comments;
     await changeComment(ada, next.id, { text: "Still open." });
-    const [replied] = (await pageOfComments(ada, {}, { limit: 1, offset: 0 })).comments;
+    // Only the open ones: the archived one may have changed in the same millisecond.
+    const [replied] = (await pageOfComments(ada, { states: ["open"] }, { limit: 1, offset: 0 }))
+      .comments;
     expect(replied.id).toBe(next.id);
     expect(replied.history.map((h) => h.text)).toEqual(["Still open."]);
   });
 
-  it("offers the bundles and authors of what the account sees", async () => {
+  it("offers the bundles and authors of every comment to whoever reads them", async () => {
     await many();
     const all = await commentChoices(admin);
     expect(all.bundles).toEqual(["lab", "shop"]);
     expect(all.authors.map((a) => a.name).sort()).toEqual(["Test ada", "Test bob"]);
-    const own = await commentChoices(bob);
-    expect(own.authors).toEqual([{ account: bob.id, name: "Test bob" }]);
+    expect(await commentChoices(bob)).toEqual(all);
     expect(await commentChoices(null)).toEqual({ bundles: [], authors: [] });
   });
 });

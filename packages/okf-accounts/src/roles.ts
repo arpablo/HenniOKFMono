@@ -2,9 +2,11 @@
  * Roles and permissions. Who may do what is decided only here. This file
  * also runs in the browser; signing in itself lives in `users.ts`.
  *
- * A visitor who is not signed in is a guest: `role` is then null. A new
- * permission gets its name and its roles here, plus a case in the test of
- * the package.
+ * A visitor who is not signed in is a guest: `role` is then null. A guest
+ * reads; the admin may also let guests read the comments and choose a
+ * style variant for themselves (`GUEST_OPTIONS`), and the application tells
+ * this file through `configureGuests()`. A new permission gets its name and
+ * its roles here, plus a case in the test of the package.
  */
 
 /** The roles of signed-in accounts, in the order the UI lists them. */
@@ -26,16 +28,20 @@ export type Permission =
   | "account"
   /** Manage accounts and API keys. */
   | "users"
-  /** Write comments on pages; see and answer the own ones. */
+  /** See every comment on the pages and every reply, without writing. */
+  | "readComments"
+  /** Write comments on pages and answer the own ones. */
   | "comment"
   /** Rate pages with stars and see the own favorites. */
   | "rate"
-  /** See and answer every comment, without archiving them. */
+  /** Answer every comment, not only the own ones, without archiving them. */
   | "review"
   /** Archive and reopen comments. */
   | "moderate"
   /** Use the MCP server, only with an API key. */
   | "mcp"
+  /** Choose a style variant for oneself, in place of the one for everyone. */
+  | "chooseStyle"
   /** Choose the style variant for everyone and keep custom variants. */
   | "styles"
   /** See the state of the instance and read the bundles again now. */
@@ -47,19 +53,60 @@ export type Permission =
   /** Switch the extensions of the application on and off. */
   | "extensions";
 
-/** What a guest may do, without signing in. */
+/** What a guest may always do, without signing in. */
 const GUEST: readonly Permission[] = ["read"];
 
+/**
+ * What the admin may also allow a guest. Without that, only signed-in
+ * accounts have these permissions; this is the default.
+ */
+export const GUEST_OPTIONS = ["readComments", "chooseStyle"] as const;
+
+export type GuestOption = (typeof GUEST_OPTIONS)[number];
+
+export function isGuestOption(value: unknown): value is GuestOption {
+  return GUEST_OPTIONS.includes(value as GuestOption);
+}
+
+/**
+ * Which of `GUEST_OPTIONS` a guest has now. It lives on `globalThis`, so
+ * that every bundle of a framework sees the same, and it is asked at every
+ * check, so that a change of the admin applies at once. Without it, and in
+ * the browser, a guest has none of them.
+ */
+const GUESTS = Symbol.for("okfmono.accounts.guests");
+const guestSlot = globalThis as unknown as Record<
+  symbol,
+  (() => readonly GuestOption[]) | undefined
+>;
+
+export function configureGuests(options: (() => readonly GuestOption[]) | null): void {
+  guestSlot[GUESTS] = options ?? undefined;
+}
+
+/** The permissions of a guest: reading, and what the admin allowed of `GUEST_OPTIONS`. */
+export function guestPermissions(): readonly Permission[] {
+  let allowed: readonly GuestOption[] = [];
+  try {
+    allowed = guestSlot[GUESTS]?.() ?? [];
+  } catch {
+    // What cannot be read allows nothing more.
+  }
+  return [...GUEST, ...GUEST_OPTIONS.filter((o) => allowed.includes(o))];
+}
+
 const PERMISSIONS: Record<Role, readonly Permission[]> = {
-  user: [...GUEST, "account", "comment", "rate"],
+  user: [...GUEST, "account", "readComments", "comment", "rate", "chooseStyle"],
   admin: [
     ...GUEST,
     "account",
+    "readComments",
     "comment",
     "rate",
     "review",
     "moderate",
     "users",
+    "chooseStyle",
     "styles",
     "status",
     "sources",
@@ -67,12 +114,12 @@ const PERMISSIONS: Record<Role, readonly Permission[]> = {
     "extensions",
   ],
   /** The agent reads over MCP, and comments and answers comments there. */
-  agent: [...GUEST, "account", "comment", "review", "mcp"],
+  agent: [...GUEST, "account", "readComments", "comment", "review", "mcp"],
 };
 
 /** Whether a role has a permission. `null` is a guest. */
 export function can(role: Role | null | undefined, permission: Permission): boolean {
-  return (role ? PERMISSIONS[role] : GUEST).includes(permission);
+  return (role ? PERMISSIONS[role] : guestPermissions()).includes(permission);
 }
 
 /** Who is signed in, in the shape pages and routes need. */

@@ -73,7 +73,7 @@ State: 2026-12-06.
 
 | Module | What | Exports |
 | --- | --- | --- |
-| `roles.ts` | roles, permissions, who is signed in, limits; pure | `ROLES`, `Role`, `DEFAULT_ROLE`, `isRole`, `Permission`, `can`, `SignedIn`, `API_KEY_PREFIX`, `API_KEY_ROLE`, `emailFor`, `USERNAME`, `LIMITS`, `isPlaceholderEmail`, `SIGN_UP_MODES`, `SignUpMode`, `isSignUpMode`, `PENDING_REASON`, `PENDING_MESSAGE`, `CAPTCHA_PROVIDERS`, `CaptchaProvider`, `CaptchaWidget`, `CAPTCHA_HEADER`, `EMAIL` |
+| `roles.ts` | roles, permissions, who is signed in, limits; pure | `ROLES`, `Role`, `DEFAULT_ROLE`, `isRole`, `Permission`, `GUEST_OPTIONS`, `GuestOption`, `isGuestOption`, `configureGuests`, `guestPermissions`, `can`, `SignedIn`, `API_KEY_PREFIX`, `API_KEY_ROLE`, `emailFor`, `USERNAME`, `LIMITS`, `isPlaceholderEmail`, `SIGN_UP_MODES`, `SignUpMode`, `isSignUpMode`, `PENDING_REASON`, `PENDING_MESSAGE`, `CAPTCHA_PROVIDERS`, `CaptchaProvider`, `CaptchaWidget`, `CAPTCHA_HEADER`, `EMAIL` |
 | `http.ts` | constant-time compare, the bearer token | `secretEquals`, `bearerToken` |
 | `limits.ts` | request limits per minute, running MCP requests, the answer 429 | `LIMIT_WINDOW_MS`, `LimitName`, `LIMIT_DEFAULTS`, `MCP_CONCURRENT_DEFAULT`, `LimitsConfig`, `configureLimits`, `limitOf`, `clearLimits`, `LimitResult`, `hit`, `enterMcp`, `tooManyRequests` |
 | `users.ts` | Better Auth and the rules of accounts, signing up, e-mail | `SECRET_MIN_LENGTH`, `SIGN_IN_LIMIT_DEFAULT`, `SECRET_FILE`, `USERS_FILE`, `AccountsConfig`, `MailKind`, `MailMessage`, `MailValues`, `AccountMail`, `CaptchaConfig`, `signUpMode`, `selfService`, `accountEmail`, `approveAccount`, `AccountsNotConfigured`, `configureAccounts`, `clearAccountsConfig`, `trustedOrigins`, `isTrustedOrigin`, `passkeyHost`, `mainOrigin`, `auth`, `accountsDb`, `setUpUsers`, `closeUsers`, `identify`, `countAccounts`, `REJECTION_CODES`, `RejectionCode`, `AccountRejected`, `createAccount`, `createFirstAdmin`, `Account`, `listAccounts`, `countAdmins`, `AccountChange`, `protectLastAdmin`, `createApiKey`, `deleteApiKey` |
@@ -85,16 +85,16 @@ State: 2026-12-06.
 | `model.ts` | the shape and the checks of a comment, also in the browser | `STATES`, `CommentState`, `isState`, `UNDONE`, `KINDS`, `CommentKind`, `isKind`, `COMMENT_LIMITS`, `ELEMENT`, `CommentReason`, `CommentRejected`, `HistoryEntry`, `Comment`, `CommentList`, `CommentInput`, `CommentChange`, `cleanText`, `checkInput`, `checkChange` |
 | `places.ts` | the lasting identity of the place of a comment or rating, through the resolver of the application | `PlaceIdentity`, `PlaceAddress`, `PlaceResolver`, `configurePlaces`, `addressIdentity`, `isAddressIdentity`, `identityOf`, `identitiesOf`, `bundleIdentitiesOf`, `addressOf`, `placeCondition`, `addPlaceColumns`, `adoptable` |
 | `adopt.ts` | gives earlier comments and ratings their lasting identity | `adoptPlaces` |
-| `comments.ts` | the storage of the comments; exports `model` again | `mayComment`, `seesAll`, `moderates`, `maySee`, `CommentFilter`, `listComments`, `CommentPage`, `pageOfComments`, `CopyComments`, `commentsOnCopies`, `CommentChoices`, `commentChoices`, `getComment`, `createComment`, `changeComment`, `adoptCommentPlaces` |
+| `comments.ts` | the storage of the comments; exports `model` again | `mayRead`, `mayComment`, `answersAll`, `moderates`, `mayAnswer`, `CommentFilter`, `listComments`, `CommentPage`, `pageOfComments`, `CopyComments`, `commentsOnCopies`, `CommentChoices`, `commentChoices`, `getComment`, `createComment`, `changeComment`, `adoptCommentPlaces` |
 | `ratings.ts` | the stars of a page and the own ratings | `STARS`, `Stars`, `FAVORITE_FROM`, `Rating`, `RatingSummary`, `PageRating`, `RatingError`, `mayRate`, `minFromAddress`, `summaryOf`, `ratingSummary`, `pageRating`, `rate`, `ownRatings`, `adoptRatingPlaces` |
 
 ## `@okfmono/okf-styles`
 
 | Module | What | Exports |
 | --- | --- | --- |
-| `style.ts` | the variants, the values of a custom one, CSS, attributes, script, contrast; pure | `HEADER_PARTS`, `HeaderPart`, `STYLES`, `StyleId`, `DEFAULT_STYLE`, `isStyle`, `shippedStyle`, `COLOUR_GROUPS`, `COLOURS`, `ColourKey`, `HEADER_COLOURS`, `HeaderColourKey`, `SHELL_TEXTS`, `ShellTextKey`, `ShellTexts`, `SHELL_ATTRIBUTE`, `FONT_ROLES`, `FontRole`, `WEIGHTS`, `READING_WIDTHS`, `LIMITS`, `COLOUR`, `StyleValues`, `StyleInput`, `CustomStyle`, `isCustomId`, `PROPERTIES`, `styleCss`, `ATTRIBUTES`, `styleAttributes`, `shellTexts`, `applyShellTexts`, `applyStyle`, `styleScript`, `contrast` |
+| `style.ts` | the variants, the values of a custom one, CSS, attributes, script, contrast; pure | `HEADER_PARTS`, `HeaderPart`, `STYLES`, `StyleId`, `DEFAULT_STYLE`, `isStyle`, `shippedStyle`, `COLOUR_GROUPS`, `COLOURS`, `ColourKey`, `HEADER_COLOURS`, `HeaderColourKey`, `SHELL_TEXTS`, `ShellTextKey`, `ShellTexts`, `SHELL_ATTRIBUTE`, `FONT_ROLES`, `FontRole`, `WEIGHTS`, `READING_WIDTHS`, `LIMITS`, `COLOUR`, `StyleValues`, `StyleInput`, `CustomStyle`, `isCustomId`, `PROPERTIES`, `styleCss`, `ATTRIBUTES`, `styleAttributes`, `shellTexts`, `applyShellTexts`, `applyStyle`, `PERSONAL_STYLE_COOKIE`, `styleScript`, `contrast` |
 | `fonts.ts` | the font catalogue | `FONT_KINDS`, `FontKind`, `Font`, `DIDOT_STACK`, `SYSTEM_STACK`, `FONTS`, `FontKey`, `FONT_KEYS`, `font` |
-| `store.ts` | the custom variants and the choice in a directory | `StyleRejected`, `StylesConfig`, `configureStyles`, `clearStylesConfig`, `customStyles`, `saveStyle`, `deleteStyle`, `chosenStyle`, `defaultStyle`, `StyleOrigin`, `AppliedStyle`, `appliedStyle`, `appliedShellTexts`, `setChosenStyle` |
+| `store.ts` | the custom variants and the choice in a directory | `StyleRejected`, `StylesConfig`, `configureStyles`, `clearStylesConfig`, `customStyles`, `saveStyle`, `deleteStyle`, `chosenStyle`, `defaultStyle`, `StyleOrigin`, `AppliedStyle`, `appliedStyle`, `appliedShellTexts`, `knownStyle`, `setChosenStyle` |
 | `fonts.css`, `variants.css` | `@font-face` of the three fonts; the token blocks of the variants and the rules of header and headings | |
 | `fonts/` | the woff2 files of Inter, Space Grotesk, JetBrains Mono, each with `OFL.txt`; `README.md` | |
 
@@ -122,6 +122,8 @@ State: 2026-12-06.
 | --- | --- | --- |
 | `paths.ts` | addresses of accounts, of the style variants, of the status, of the favorites and of the comments | `ACCOUNT_PATHS`, `STYLE_PATHS`, `STATUS_PATH`, `FAVORITES_PATH`, `COMMENTS_PATH`, `signInPath`, `safeReturn`, `withNotice`, `PLUGINS_PATH`, `PLUGIN_FILES`, `pluginArchivePath` |
 | `instance.ts` | setup from the environment, once per process, with the places of comments and ratings | `identityPlaces`, `ENV`, `USERS_DIRECTORY`, `STYLES_DIRECTORY`, `InstanceOptions`, `InstanceSetup`, `mainUrl`, `extraOrigins`, `limitsFromEnv`, `setupToken`, `syncToken`, `signUpFromEnv`, `captchaFromEnv`, `configureInstance`, `setUpInstance`, `resetInstanceSetup` |
+| `guest-access.ts` | what guests may beyond reading, in `access.json` of the data directory | `GUEST_ACCESS_FILE`, `configureGuestAccess`, `readGuestAccess`, `GuestAccessRejected`, `setGuestAccess` |
+| `personal-style.ts` | the own style variant of a visitor, from its cookie | `personalCookie`, `mayChooseStyle`, `personalStyleFor`, `personalStyleOf`, `currentPersonalStyle` |
 | `mail.ts` | e-mail over SMTP from the environment, the texts from the labels | `MAIL_ENV`, `SMTP_PORT_DEFAULT`, `SmtpSettings`, `smtpFromEnv`, `MailLabels`, `composeMail`, `smtpMail` |
 | `session.ts` | who calls, and the gate of a page | `currentVisitor`, `pageRequires` |
 | `actions.ts` | the work of the forms | `firstAdminAction`, `createAccountAction`, `setRoleAction`, `setPasswordAction`, `banAction`, `approveAction`, `removeAccountAction`, `createApiKeyAction`, `revokeApiKeyAction`, `readNowAction`, `rateAction` |
@@ -131,11 +133,11 @@ State: 2026-12-06.
 | `sync-route.ts` | `POST /sync`, with the state of each source | `SyncRun`, `SyncSourceResult`, `SyncSourceState`, `SyncRouteOptions`, `syncSourceState`, `syncRoute` |
 | `contract-route.ts` | `/llms.txt`, `/agents.md`, `/openapi.json` | `ContractOptions`, `llmsTxt`, `contractRoutes` |
 | `comments-route.ts` | the routes of the comments | `COMMENT_BODY_LIMIT`, `commentsRoute`, `commentRoute` |
-| `styles-route.ts` | the routes of the style variants | `STYLE_BODY_LIMITS`, `styleScriptRoute`, `styleChoiceRoute`, `customStylesRoute`, `customStyleRoute` |
+| `styles-route.ts` | the routes of the style variants | `STYLE_BODY_LIMITS`, `styleScriptRoute`, `styleChoiceRoute`, `customStylesRoute`, `customStyleRoute`, `PERSONAL_STYLE_MAX_AGE`, `personalStyleRoute` |
 | `plugins-route.ts` | `GET /plugins/<file>`: marketplace, archives and instructions | `PluginsRouteOptions`, `pluginAddresses`, `pluginsRoute` |
 | `version.ts` | the commit and the time of the build | `BUILD_ENV`, `DIRTY`, `BuildInfo`, `buildInfo` |
 | `status.tsx` | the rows of `/status` (server) | `instanceRows`, `buildRows` |
-| `pages.tsx` | pages as server components | `param`, `accountsMetadata`, `SignInPage`, `SignUpPage`, `ForgotPasswordPage`, `ResetPasswordPage`, `AccountPage`, `UsersPage`, `StylesPage`, `CustomizeStylePage`, `HeaderAccountMenu`, `PageRating`, `PageCommentMode`, `FavoritesPage`, `COMMENTS_PER_PAGE`, `CommentsPage` |
+| `pages.tsx` | pages as server components | `param`, `accountsMetadata`, `SignInPage`, `SignUpPage`, `ForgotPasswordPage`, `ResetPasswordPage`, `AccountPage`, `UsersPage`, `StylesPage`, `CustomizeStylePage`, `HeaderAccountMenu`, `PageRating`, `PageCommentMode`, `FavoritesPage`, `COMMENTS_PER_PAGE`, `CommentsPage`, `PersonalStylePage` |
 
 ## `@okfmono/okf-react`
 
@@ -158,7 +160,7 @@ State: 2026-12-06.
 | `graph-view.tsx` | the graph of a bundle with notices | `GraphView` |
 | `head-line.tsx` | the head line of a page | `HeadLinePage`, `HeadLine` |
 | `i18n.ts` | languages, Intl tags, format() | `LOCALES`, `Locale`, `DEFAULT_LOCALE`, `INTL_LOCALE`, `isLocale`, `toLocale`, `format` |
-| `icons.tsx` | line icons | `PersonIcon`, `GroupIcon`, `GearIcon`, `ToolIcon`, `ReviewedIcon`, `ConfirmedIcon`, `UnverifiedIcon`, `ClockIcon`, `ArchiveIcon`, `DraftIcon`, `SpeechIcon`, `CloseIcon`, `GraphIcon`, `TagIcon`, `TypeIcon`, `FindingIcon` |
+| `icons.tsx` | line icons | `PersonIcon`, `GroupIcon`, `GearIcon`, `ToolIcon`, `ReviewedIcon`, `ConfirmedIcon`, `UnverifiedIcon`, `ClockIcon`, `ArchiveIcon`, `DraftIcon`, `SpeechIcon`, `CloseIcon`, `GraphIcon`, `TagIcon`, `TypeIcon`, `FindingIcon`, `PaletteIcon` |
 | `image-viewer.tsx` | the dialog for images of a page body (client) | `VIEWER_IMAGES`, `ImageViewer` |
 | `labels-de.ts` | the German labels | `okfDe` |
 | `labels-en.ts` | the English labels and their type | `okfEn`, `OkfLabels` |
@@ -185,9 +187,9 @@ State: 2026-12-06.
 | `status.tsx` | the rows of `/status` and "Read now" (client) | `StatusRow`, `StatusRows`, `ReadState`, `ReadAction`, `ReadNowButton` |
 | `folder-manager.tsx` | the forms of the folders for the admin (client) | `FolderState`, `FolderAction`, `ParentChoice`, `BundleChoice`, `LibraryTitleForm`, `NewFolder`, `NameForm`, `MoveForm`, `ImageForm`, `BundlesForm`, `Orphaned`, `DeleteForm` |
 | `source-manager.tsx` | the sources of a library for the admin (client) | `SourceState`, `SourceAction`, `SourceView`, `SourceManager` |
-| `style-state.ts` | the variant on the page (client) | `STYLE_API`, `rememberCustom`, `forgetCustom`, `setShellDefaults`, `useStyle`, `showStyle`, `showDraft`, `chooseStyle` |
+| `style-state.ts` | the variant on the page (client) | `STYLE_API`, `rememberCustom`, `forgetCustom`, `setShellDefaults`, `useStyle`, `showStyle`, `showDraft`, `chooseStyle`, `choosePersonalStyle` |
 | `style-dialog.tsx` | the dialog of choice and editor (client) | `StyleDialog` |
-| `style-choice.tsx` | the choice of the variant (client) | `StyleSample`, `StyleChoice` |
+| `style-choice.tsx` | the choice of the variant, for everyone and for oneself (client) | `StyleSample`, `StyleChoice`, `PersonalStyleChoice` |
 | `style-editor.tsx` | the editor of a custom variant (client) | `StyleEditor` |
 | `style-customize.tsx` | the editor on its page, only in the browser (client) | `StyleCustomize` |
 | `styles.css` | the shared style sheet for Tailwind CSS 4 | tokens `--*-okf-*`, classes `okf-*` |
@@ -234,12 +236,12 @@ State: 2026-12-06.
 | `src/components/header-search.tsx` | `HeaderSearch`, the search of the header, the open bundle or folder chosen at first (client) |
 | `src/app/settings/page.tsx` | the settings of the instance as tiles, for the admin |
 | `src/components/language-switch.tsx`, `notices.tsx` | `LanguageSwitch`; `NotConfiguredNotice`, `EmptyNotice` |
-| `src/app/` | `layout`, `page` (start), `folders/[id]`, `bundles/[slug]` with `read/[...route]`, `graph`, `tags` with `[tag]`, `types` with `[type]`, `search`, `about`, `welcome` with `welcome.css`, `not-found`, `actions`, `media/[slug]/[...path]/route`, `folder-image/[id]/route`, `api/graph/route`, `api/search/route`, `api/comments/route`, `api/comments/[id]/route`, `globals.css`; `account-actions`, `sign-in`, `account`, `users`, `favorites`, `comments`, `api/auth/[...all]/route`, `mcp/route`; `settings/styles` with `customize`, `style.js/route`, `api/style/route`, `api/styles/route`, `api/styles/[id]/route`; `llms.txt/route`, `agents.md/route`, `openapi.json/route`; `status`; `sync/route`; `settings/sources` with `actions`; `settings/folders` with `[id]` and `actions` |
+| `src/app/` | `layout`, `page` (start), `folders/[id]`, `bundles/[slug]` with `read/[...route]`, `graph`, `tags` with `[tag]`, `types` with `[type]`, `search`, `about`, `welcome` with `welcome.css`, `not-found`, `actions`, `media/[slug]/[...path]/route`, `folder-image/[id]/route`, `api/graph/route`, `api/search/route`, `api/comments/route`, `api/comments/[id]/route`, `globals.css`; `account-actions`, `sign-in`, `account`, `users`, `favorites`, `comments`, `api/auth/[...all]/route`, `mcp/route`; `settings/styles` with `customize`, `style.js/route`, `api/style/route`, `api/styles/route`, `api/styles/[id]/route`; `llms.txt/route`, `agents.md/route`, `openapi.json/route`; `status`; `sync/route`; `settings/sources` with `actions`; `settings/folders` with `[id]` and `actions`; `settings/access` with `actions`; `layout` (the own style variant), `api/style/personal/route` |
 | `public/illustrations/` | `folder.webp`, `bundle.webp`; `welcome/` with `home.webp`, `trust.webp`, `agents.webp` for the welcome page |
 | `scripts/manual-screenshots.mjs` | the screenshots of the handbooks in `manuals/` and, where it holds one of the same name, of the article (`npm run screenshots`) |
 | `scripts/viewer.mjs` | the quick start on one path, a bundle, a directory of bundles, a zip file or a library file (`npm run viewer -- <path>` in the root) |
 | `test/app.test.ts`, `test/welcome.test.ts` | Vitest; the examples of the trust demonstration give their tiers |
-| `e2e/library.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/ratings.spec.ts`, `e2e/styles.spec.ts`, `e2e/sources.spec.ts`, `e2e/folders.spec.ts`, `e2e/extensions.spec.ts`, `e2e/welcome.spec.ts`, `e2e/library/`, `e2e/welcome-seen.json` (the cookie of the first visit, for every test) | Playwright with axe, and the library they read |
+| `e2e/library.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/ratings.spec.ts`, `e2e/styles.spec.ts`, `e2e/sources.spec.ts`, `e2e/folders.spec.ts`, `e2e/extensions.spec.ts`, `e2e/guests.spec.ts`, `e2e/welcome.spec.ts`, `e2e/library/`, `e2e/welcome-seen.json` (the cookie of the first visit, for every test) | Playwright with axe, and the library they read |
 
 ## `examples/`
 
@@ -290,7 +292,8 @@ State: 2026-12-06.
 | `packages/okf-next/test/instance-env.test.ts` | trusted origins, limits, signing up, the mail server and the captcha from the environment, the texts of a message |
 | `packages/okf-react/test/comment-list.test.tsx` | the address of the place of a comment |
 | `packages/okf-react/test/comment-place.test.ts` | finding a place again by its excerpt |
-| `packages/okf-next/test/comments-route.test.ts` | the routes of the comments, their limit |
+| `packages/okf-next/test/comments-route.test.ts` | the routes of the comments, guests, their limit |
+| `packages/okf-next/test/guest-access.test.ts` | the access of guests, the own style variant and its route |
 | `apps/bundle-viewer/test/contract.test.ts` | the list of routes against the route files, the three descriptions |
 | `packages/okf-react/test/tags.test.tsx` | the tag cloud and the pages of a tag |
 | `packages/okf-react/test/reading.test.tsx` | the components |

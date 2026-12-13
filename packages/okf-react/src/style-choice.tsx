@@ -15,6 +15,7 @@ import type { OkfLabels } from "./labels-en";
 import { StyleDialog } from "./style-dialog";
 import {
   STYLE_API,
+  choosePersonalStyle,
   chooseStyle,
   forgetCustom,
   rememberCustom,
@@ -28,6 +29,8 @@ import {
  * buttons; the arrow keys change. The chosen one is marked with word and
  * check, not only by colour. Below it the way to the editor. Only the admin
  * gets this component; choosing and deleting go to `STYLE_API`.
+ * `PersonalStyleChoice` shows the same cards to a visitor who chooses a
+ * variant for himself.
  */
 
 type T = { t: Pick<OkfLabels, "styles"> };
@@ -153,49 +156,9 @@ function DeleteDialog({
   );
 }
 
-export function StyleChoice({
-  start,
-  custom,
-  shell,
-  customizeHref,
-  t,
-}: {
-  start: string;
-  custom: CustomStyle[];
-  /** The texts of the shell without a custom variant, in the language of the page. */
-  shell: ShellTexts;
-  /** The page of the editor. */
-  customizeHref: string;
-} & T) {
-  rememberCustom(custom);
-  const router = useRouter();
-  const [live, setLive] = useState(start);
-  const [style, setStyle] = useState(start);
-  const [saving, setSaving] = useState(false);
-  const preview = style !== live;
-  const [toDelete, setToDelete] = useState<Card | null>(null);
-  const [chooseFailed, setChooseFailed] = useState(false);
-  useEffect(() => setShellDefaults(shell), [shell]);
-  // Preview only in this tab. Restore the published selection on leave.
-  useEffect(() => {
-    showStyle(style);
-    if (style !== live) return () => showStyle(live);
-  }, [style, live]);
-  function select(id: string) {
-    setChooseFailed(false);
-    setStyle(id);
-  }
-  async function publish() {
-    if (!preview || saving) return;
-    setSaving(true);
-    const ok = await chooseStyle(style);
-    if (ok) setLive(style);
-    else setStyle(live);
-    setChooseFailed(!ok);
-    setSaving(false);
-  }
-
-  const cards: Card[] = [
+/** The cards of the shipped variants, then of the custom ones. */
+function cardsOf(custom: readonly CustomStyle[], t: T["t"]): Card[] {
+  return [
     ...STYLES.map((s) => ({
       id: s.id,
       name: s.name,
@@ -211,9 +174,66 @@ export function StyleChoice({
       custom: c,
     })),
   ];
+}
+
+export function StyleChoice({
+  start,
+  own = null,
+  custom,
+  shell,
+  customizeHref,
+  t,
+}: {
+  start: string;
+  /** The variant the admin chose for himself, shown again on leaving the page; null for none. */
+  own?: string | null;
+  custom: CustomStyle[];
+  /** The texts of the shell without a custom variant, in the language of the page. */
+  shell: ShellTexts;
+  /** The page of the editor. */
+  customizeHref: string;
+} & T) {
+  rememberCustom(custom);
+  const router = useRouter();
+  const [live, setLive] = useState(start);
+  const [style, setStyle] = useState(start);
+  const [saving, setSaving] = useState(false);
+  const preview = style !== live;
+  const [toDelete, setToDelete] = useState<Card | null>(null);
+  const [chooseFailed, setChooseFailed] = useState(false);
+  useEffect(() => setShellDefaults(shell), [shell]);
+  // Preview only in this tab. Restore the published selection on leave,
+  // or the own choice of the admin where he has one.
+  useEffect(() => {
+    showStyle(style);
+    if (style !== live) return () => showStyle(live);
+  }, [style, live]);
+  useEffect(() => {
+    if (own) return () => showStyle(own);
+  }, [own]);
+  function select(id: string) {
+    setChooseFailed(false);
+    setStyle(id);
+  }
+  async function publish() {
+    if (!preview || saving) return;
+    setSaving(true);
+    const ok = await chooseStyle(style);
+    if (ok) setLive(style);
+    else setStyle(live);
+    setChooseFailed(!ok);
+    setSaving(false);
+  }
+
+  const cards = cardsOf(custom, t);
 
   return (
     <>
+      {own && own !== live && (
+        <p className="okf-notice" data-own-style>
+          {t.styles.adminOwn} {cards.find((c) => c.id === own)?.name}
+        </p>
+      )}
       <fieldset className="okf-style-choice" disabled={saving}>
         <legend className="okf-field__label">{t.styles.variants}</legend>
         <div className="okf-style-cards">
@@ -320,5 +340,132 @@ export function StyleChoice({
         t={t}
       />
     </>
+  );
+}
+
+/**
+ * The choice of a variant for oneself: the same cards, with the variant
+ * for everyone and the own choice marked. A click previews in this tab;
+ * "Use for me" keeps it in a cookie, "As for everyone" forgets it. Only a
+ * visitor with the permission `chooseStyle` gets this component; the
+ * variants themselves stay the admin's.
+ */
+export function PersonalStyleChoice({
+  everyone,
+  own,
+  custom,
+  shell,
+  t,
+}: {
+  /** The variant for everyone. */
+  everyone: string;
+  /** The own choice that applies now, or null. */
+  own: string | null;
+  custom: CustomStyle[];
+  /** The texts of the shell without a custom variant, in the language of the page. */
+  shell: ShellTexts;
+} & T) {
+  rememberCustom(custom);
+  const [mine, setMine] = useState(own);
+  const live = mine ?? everyone;
+  const [style, setStyle] = useState(live);
+  const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => setShellDefaults(shell), [shell]);
+  useEffect(() => {
+    showStyle(style);
+    if (style !== live) return () => showStyle(live);
+  }, [style, live]);
+
+  async function keep(id: string | null) {
+    if (saving) return;
+    setSaving(true);
+    setFailed(false);
+    const ok = await choosePersonalStyle(id, everyone);
+    if (ok) {
+      setMine(id);
+      setStyle(id ?? everyone);
+    } else setStyle(live);
+    setFailed(!ok);
+    setSaving(false);
+  }
+
+  const cards = cardsOf(custom, t);
+  const name = (id: string) => cards.find((c) => c.id === id)?.name;
+  const preview = style !== live;
+  return (
+    <fieldset className="okf-style-choice" disabled={saving}>
+      <legend className="okf-field__label">{t.styles.variants}</legend>
+      <div className="okf-style-cards">
+        {cards.map((c) => {
+          const chosen = c.id === style;
+          return (
+            <div
+              key={c.id}
+              data-style-card={c.id}
+              className={`okf-style-card${chosen ? " okf-style-card--chosen" : ""}`}
+            >
+              <label className="okf-style-card__label">
+                <input
+                  type="radio"
+                  name="style"
+                  value={c.id}
+                  checked={chosen}
+                  onChange={() => {
+                    setFailed(false);
+                    setStyle(c.id);
+                  }}
+                  className="sr-only"
+                />
+                <StyleSample card={c} t={t} />
+                <span className="okf-style-card__head">
+                  <span className="okf-style-card__name">{c.name}</span>
+                  {(chosen || live === c.id) && (
+                    <span className="okf-style-card__chosen">
+                      <Check />
+                      {live === c.id
+                        ? mine
+                          ? t.styles.ownMark
+                          : t.styles.everyoneMark
+                        : t.styles.previewOnly}
+                    </span>
+                  )}
+                </span>
+                <span className="okf-style-card__sentence">{c.sentence}</span>
+              </label>
+            </div>
+          );
+        })}
+      </div>
+      <div className="okf-style-buttons">
+        <span role="status">
+          {mine ? t.styles.ownMark : t.styles.everyoneMark} · {name(live)}
+        </span>
+        {preview && (
+          <>
+            <button type="button" className="okf-button" onClick={() => setStyle(live)}>
+              {t.styles.cancelPreview}
+            </button>
+            <button
+              type="button"
+              className="okf-button okf-button--primary"
+              onClick={() => void keep(style === everyone ? null : style)}
+            >
+              {t.styles.applyMine} · {name(style)}
+            </button>
+          </>
+        )}
+        {mine && !preview && (
+          <button type="button" className="okf-button" onClick={() => void keep(null)}>
+            {t.styles.useEveryone} · {name(everyone)}
+          </button>
+        )}
+      </div>
+      {failed && (
+        <p role="alert" className="okf-state">
+          {t.styles.chooseFailed}
+        </p>
+      )}
+    </fieldset>
   );
 }

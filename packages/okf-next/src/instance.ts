@@ -18,10 +18,12 @@ import { configureStyles } from "@okfmono/okf-styles/store";
 import {
   type CaptchaProvider,
   type SignUpMode,
+  configureGuests,
   isSignUpMode,
 } from "@okfmono/okf-accounts/roles";
 import { type CaptchaConfig } from "@okfmono/okf-accounts/users";
 import { okfEn } from "@okfmono/okf-react/labels-en";
+import { configureGuestAccess, readGuestAccess } from "./guest-access";
 import { type MailLabels, smtpFromEnv, smtpMail } from "./mail";
 
 /**
@@ -56,6 +58,10 @@ import { type MailLabels, smtpFromEnv, smtpMail } from "./mail";
  * - `OKF_CAPTCHA`, `OKF_CAPTCHA_SITE_KEY`, `OKF_CAPTCHA_SECRET`: a captcha
  *   in front of signing up and a forgotten password: `turnstile`
  *   (Cloudflare) or `hcaptcha`, with the two keys of the service.
+ *
+ * What a guest may beyond reading, reading the comments and choosing a
+ * style variant, the admin decides in `access.json` of the data directory
+ * (`./guest-access`); without it only signed-in accounts may.
  *
  * Comments and ratings hang on the lasting identity of a page, which the
  * index gives (`identityPlaces`); the application calls `adoptPlaces()` of
@@ -215,6 +221,8 @@ export function configureInstance(options: InstanceOptions): void {
     directory: path.join(options.dataDirectory, STYLES_DIRECTORY),
     fallback: value(env, ENV.style),
   });
+  configureGuestAccess(options.dataDirectory);
+  configureGuests(readGuestAccess);
 }
 
 /**

@@ -1,16 +1,18 @@
 ---
 type: Guide
 title: Comments of everyone
-description: Seeing, answering, archiving and reopening the comments of every account.
+description: Answering, archiving and reopening the comments of every account.
 tags: [manual, admins, comments]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-13T10:00:00Z" }
 ---
 
 # What the admin sees
 
-Where a user sees their own comments, the admin sees **every** comment,
-in the comment mode on each page and in the list **Comments** in the
-header. Agents see every comment as well, through MCP.
+Every signed-in account sees every comment, in the comment mode on each
+page and in the list **Comments** in the header. A user answers only
+their own comments. The admin answers **every** comment, and so do
+agents, through MCP. Whether guests see the comments too, you decide on
+the settings page [Guests](guests.md).
 
 # Archiving
 

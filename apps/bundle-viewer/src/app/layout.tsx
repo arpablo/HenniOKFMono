@@ -4,7 +4,13 @@ import type { ReactNode } from "react";
 import { CollapsibleHazards } from "@okfmono/okf-react/collapsible-hazards";
 import { ImageViewer } from "@okfmono/okf-react/image-viewer";
 import { HeaderMenu } from "@okfmono/okf-react/header-menu";
-import { GraphIcon, PluginIcon, TagIcon, TypeIcon } from "@okfmono/okf-react/icons";
+import {
+  GraphIcon,
+  PaletteIcon,
+  PluginIcon,
+  TagIcon,
+  TypeIcon,
+} from "@okfmono/okf-react/icons";
 import { can } from "@okfmono/okf-accounts/roles";
 import {
   ACCOUNT_PATHS,
@@ -14,6 +20,7 @@ import {
   STYLE_PATHS,
   signInPath,
 } from "@okfmono/okf-next/paths";
+import { currentPersonalStyle } from "@okfmono/okf-next/personal-style";
 import { currentVisitor } from "@okfmono/okf-next/session";
 import { appliedShellTexts } from "@okfmono/okf-styles/store";
 import { HeaderSearch } from "../components/header-search";
@@ -56,10 +63,13 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Layout({ children }: { children: ReactNode }) {
   await ensureInstance();
   const { locale, t } = await getTexts();
-  const shell = appliedShellTexts(await shellDefaults(locale));
+  const shell = appliedShellTexts(await shellDefaults(locale), await currentPersonalStyle());
   // Who is signed in decides the items of the menu; the browser marks the current one.
+  // A guest reads the comments and chooses a layout only when the admin allows it.
   const who = await currentVisitor();
   const admin = who?.role === "admin";
+  const readsComments = can(who?.role ?? null, "readComments");
+  const choosesStyle = can(who?.role ?? null, "chooseStyle");
   const loaded = await loadLibrary(locale);
   return (
     // The script sets the style variant on `html` before the first paint; React
@@ -113,12 +123,22 @@ export default async function Layout({ children }: { children: ReactNode }) {
                       ...(extensionActive("skills")
                         ? [{ title: t.app.plugins, href: "/plugins", icon: <PluginIcon /> }]
                         : []),
+                      // The own layout stands in the group, so that the bar keeps its width.
+                      ...(choosesStyle
+                        ? [
+                            {
+                              title: t.styles.title,
+                              href: STYLE_PATHS.personal,
+                              icon: <PaletteIcon />,
+                            },
+                          ]
+                        : []),
                     ],
                   },
                   ...(who && can(who.role, "rate")
                     ? [{ title: t.ratings.favorites, href: FAVORITES_PATH }]
                     : []),
-                  ...(who && can(who.role, "comment")
+                  ...(readsComments
                     ? [{ title: t.commentList.title, href: COMMENTS_PATH }]
                     : []),
                 ]}
@@ -142,7 +162,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
                       }
                 }
                 comments={
-                  who && can(who.role, "comment")
+                  readsComments
                     ? {
                         mode: t.comments.mode,
                         modeOn: t.comments.modeOn,

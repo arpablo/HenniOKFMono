@@ -4,6 +4,7 @@ import { ACCOUNT_PATHS, STATUS_PATH, STYLE_PATHS } from "@okfmono/okf-next/paths
 import { pageRequires } from "@okfmono/okf-next/session";
 import { getTexts } from "../../i18n/server";
 import {
+  ACCESS_PATH,
   EXTENSIONS_PATH,
   FOLDERS_PATH,
   SETTINGS_PATH,
@@ -35,6 +36,13 @@ export default async function SettingsPage() {
       image: "users",
     },
     { title: t.accounts.layout, text: S.stylesArea, href: STYLE_PATHS.choice, image: "styles" },
+    {
+      title: t.accessSettings.title,
+      text: S.accessArea,
+      href: ACCESS_PATH,
+      // No photo of its own yet: the one of the accounts stands in.
+      image: "users",
+    },
     { title: t.accounts.status, text: S.statusArea, href: STATUS_PATH, image: "status" },
     {
       title: t.sourceSettings.title,

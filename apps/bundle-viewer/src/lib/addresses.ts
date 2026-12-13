@@ -117,6 +117,9 @@ export const FOLDERS_PATH = "/settings/folders";
 /** The extensions of the viewer, for the admin to switch. */
 export const EXTENSIONS_PATH = "/settings/extensions";
 
+/** What the admin allows guests: reading the comments, choosing a layout. */
+export const ACCESS_PATH = "/settings/access";
+
 /** The settings of one folder. */
 export function folderSettingsAddress(id: string): string {
   return `${FOLDERS_PATH}/${encodeURIComponent(id)}`;

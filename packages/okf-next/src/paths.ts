@@ -48,6 +48,8 @@ export function pluginArchivePath(name: string): string {
 export const STYLE_PATHS = {
   choice: "/settings/styles",
   customize: "/settings/styles/customize",
+  /** The choice of a variant for oneself. */
+  personal: "/layout",
   /** `app/style.js/route.ts`, the script in the head of every page. */
   script: "/style.js",
 } as const;
