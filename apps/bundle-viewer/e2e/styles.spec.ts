@@ -53,7 +53,10 @@ test.describe("as an admin", () => {
   test("previews and applies the shipped alternatives for everyone", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("link", { name: "Settings" }).click();
-    await page.getByRole("link", { name: /^Layout/ }).click();
+    await page
+      .getByRole("main")
+      .getByRole("link", { name: /^Layout/ })
+      .click();
     await expect(page).toHaveURL(CHOICE);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Layout");
     await accessible(page);

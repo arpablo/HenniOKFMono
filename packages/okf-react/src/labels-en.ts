@@ -663,7 +663,7 @@ export const okfEn = {
   },
   styles: {
     title: "Layout",
-    text: "The style variant applies to everyone: header, pages, search and settings. Choose a shipped variant or one of your own.",
+    text: "The style variant applies to everyone who has not chosen one for themselves: header, pages, search and settings. Choose a shipped variant or one of your own.",
     variants: "Style variants",
     chosen: "Chosen",
     sentences: {
@@ -681,6 +681,13 @@ export const okfEn = {
     publish: "Save and apply for everyone",
     live: "Live layout",
     cancelPreview: "Cancel preview",
+    personalText:
+      "Choose the style variant you see in this browser. Without a choice of your own, the variant the admin chose for everyone applies. Only the admin changes the variants themselves.",
+    ownMark: "Your choice",
+    everyoneMark: "For everyone",
+    applyMine: "Use for me",
+    useEveryone: "As for everyone",
+    adminOwn: "You see a choice of your own elsewhere:",
     chooseFailed: "The variant could not be chosen. The previous one still applies.",
     sampleLabel: "Bundle",
     sampleTitle: "Cleaning the grinder",
@@ -966,8 +973,7 @@ export const okfEn = {
   },
   commentList: {
     title: "Comments",
-    introOwn: "Your comments on the pages of every bundle, the latest change first.",
-    introAll:
+    intro:
       "The comments of every account on the pages of every bundle, the latest change first.",
     filter: "Comments by state",
     all: "All",
@@ -1018,6 +1024,7 @@ export const okfEn = {
     marks: "{n} open comments",
     bubbleOne: "1 open comment here, show it",
     bubble: "{n} open comments here, show them",
+    readOnly: "Sign in to write a comment.",
     reasons: {
       notFound: "This comment does not exist.",
       pageGone: "This page no longer exists.",

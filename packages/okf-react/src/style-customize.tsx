@@ -23,6 +23,7 @@ const StyleEditor = dynamic(() => import("./style-editor").then((m) => m.StyleEd
  */
 export function StyleCustomize({
   start,
+  own = null,
   custom,
   shell,
   backHref,
@@ -30,6 +31,8 @@ export function StyleCustomize({
   t,
 }: {
   start: string;
+  /** The variant the admin chose for himself; null for none. */
+  own?: string | null;
   custom: CustomStyle[];
   shell: ShellTexts;
   /** The page of the choice. */
@@ -47,6 +50,7 @@ export function StyleCustomize({
   return (
     <StyleEditor
       start={start}
+      own={own}
       custom={custom}
       shell={shell}
       close={back}

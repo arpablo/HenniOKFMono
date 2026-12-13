@@ -68,6 +68,23 @@ export const de: Texts = {
     foldersArea:
       "Den Titel der Bibliothek setzen und die Bundles in Ordner und Unterordner sortieren, mit Titelbildern.",
     extensionsArea: "Ein- und ausschalten, was der Viewer über reines OKF hinaus kann.",
+    accessArea: "Ob Gäste ohne Anmeldung die Kommentare sehen und ein Layout wählen.",
+  },
+  accessSettings: {
+    title: "Gäste",
+    text: "Jedes angemeldete Konto sieht alle Kommentare und darf für sich ein Layout wählen. Hier legst du fest, ob das auch Gäste dürfen, die nicht angemeldet sind. Kommentare schreiben und die Layouts ändern bleibt, wie es ist.",
+    allowed: "Auch Gäste",
+    signedIn: "Nur angemeldete Konten",
+    allow: "Gäste erlauben",
+    forbid: "Nur angemeldete Konten",
+    allowLabel: "Gäste erlauben: {name}",
+    forbidLabel: "Nur angemeldete Konten: {name}",
+    names: { readComments: "Kommentare lesen", chooseStyle: "Layout wählen" },
+    texts: {
+      readComments:
+        "Die Sprechblasen, die Fäden einer Seite und die Liste aller Kommentare sehen, ohne zu schreiben.",
+      chooseStyle: "Eines der Layouts für diesen Browser wählen, statt des Layouts für alle.",
+    },
   },
   extensionSettings: {
     title: "Erweiterungen",

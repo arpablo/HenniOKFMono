@@ -424,9 +424,16 @@ export function applyStyle(
 /* --- The script ------------------------------------------------------------ */
 
 /**
- * The script behind `/style.js`: sets the variant that applies for everyone
- * on the element `html`, before the page is painted. It holds only the
- * identifier, attributes and checked values, never a value from the request,
+ * The cookie with the style variant a visitor chose for himself. It holds
+ * the identifier only; whether it applies decides the server.
+ */
+export const PERSONAL_STYLE_COOKIE = "okf-style";
+
+/**
+ * The script behind `/style.js`: sets the variant that applies, for
+ * everyone or as the visitor chose it, on the element `html`, before the
+ * page is painted. It holds only the identifier of a known variant,
+ * attributes and checked values, never a value from the request as sent,
  * never a name or a text of a variant. The texts of the shell come from the
  * server with the page.
  */

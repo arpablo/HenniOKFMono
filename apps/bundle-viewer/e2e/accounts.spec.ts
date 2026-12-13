@@ -9,6 +9,7 @@ import {
   AS_ADMIN,
   AS_AGENT,
   AS_USER,
+  GUEST,
   PASSWORD,
   READ,
   accessible,
@@ -35,6 +36,23 @@ test.describe("as a guest", () => {
     await form.getByLabel("Password").fill("not-the-password");
     await form.getByRole("button", { name: "Sign in", exact: true }).click();
     await expect(form.getByRole("alert")).toHaveText("Username or password is wrong.");
+  });
+
+  test("sees no comments and chooses no layout while the admin allows it to accounts only", async ({
+    page,
+  }) => {
+    expect((await page.request.get("/api/comments")).status()).toBe(401);
+    expect(
+      (await page.request.put("/api/style/personal", { data: { id: "elegant" } })).status(),
+    ).toBe(401);
+    await page.goto("/");
+    const menu = page.getByRole("navigation", { name: "Main menu" });
+    await expect(menu.getByRole("link", { name: "Comments" })).toHaveCount(0);
+    await expect(menu.getByRole("link", { name: "Layout" })).toHaveCount(0);
+    for (const address of ["/comments", "/layout"]) {
+      await page.goto(address);
+      await expect(page).toHaveURL(/\/sign-in\?next=/);
+    }
   });
 
   test("the pages of accounts send a guest to sign in", async ({ page }) => {
@@ -247,9 +265,9 @@ test.describe("as a user", () => {
     await expect(item).toContainText("Listed for the user.");
     await expect(item).toContainText("The page as a whole");
     await expect(item.getByRole("button", { name: "Archive" })).toHaveCount(0);
-    // A user sees only his own comments: there is no choice of the author.
+    // A user sees every comment and filters by author too.
     const choice = page.getByRole("form", { name: "Filter by bundle and author" });
-    await expect(choice.getByLabel("Author")).toHaveCount(0);
+    await expect(choice.getByLabel("Author")).toHaveCount(1);
     await choice.getByLabel("Bundle").selectOption("lamp-manual");
     await choice.getByRole("button", { name: "Filter" }).click();
     await expect(page).toHaveURL(/bundle=lamp-manual/);
@@ -263,6 +281,70 @@ test.describe("as a user", () => {
     await expect(page).not.toHaveURL(/comment=/);
     await dialog.getByRole("button", { name: "Close" }).first().click();
     await page.locator(".okf-comment-bar").getByRole("button", { name: "End" }).click();
+  });
+
+  test("reads the comment of another without answering it", async ({ page, browser }) => {
+    // Written by the agent, so that the list of the admin's comments elsewhere stays as it is.
+    const agent = await browser.newContext({ storageState: AS_AGENT });
+    const written = await agent.request.post("/api/comments", {
+      data: {
+        bundle: "lamp-manual",
+        route: "guide/care",
+        element: "",
+        text: "Written by the agent for every reader.",
+      },
+    });
+    expect(written.status()).toBe(201);
+    const { id } = (await written.json()) as { id: number };
+    await agent.close();
+    await page.goto(`/comments?state=open`);
+    const item = page.locator(`[data-comment="${id}"]`);
+    await expect(item).toContainText("Written by the agent for every reader.");
+    await expect(item).toContainText(ACCOUNTS.agent.name);
+    await item.getByRole("link", { name: "Open at its place" }).click();
+    const dialog = page.getByRole("dialog", { name: "Comments" });
+    const seen = dialog.locator(`[data-comment="${id}"]`);
+    await expect(seen).toContainText("Written by the agent for every reader.");
+    // Only the author and a reviewer answer; the user writes a comment of his own.
+    await expect(seen.getByRole("button", { name: "Reply" })).toHaveCount(0);
+    await expect(dialog.getByLabel("New comment")).toBeVisible();
+    const reply = await page.request.patch(`/api/comments/${id}`, { data: { text: "Me?" } });
+    expect(reply.status()).toBe(403);
+    await dialog.getByRole("button", { name: "Close" }).first().click();
+    await page.locator(".okf-comment-bar").getByRole("button", { name: "End" }).click();
+  });
+
+  test("chooses a layout for itself, which others do not see", async ({ page, browser }) => {
+    await page.goto("/");
+    await page
+      .getByRole("navigation", { name: "Main menu" })
+      .getByRole("button", { name: "Explore" })
+      .click();
+    await page
+      .getByRole("navigation", { name: "Main menu" })
+      .getByRole("link", { name: "Layout" })
+      .click();
+    await expect(page).toHaveURL(/\/layout$/);
+    await expect(page.locator("h1")).toHaveText("Layout");
+    await expect(page.locator("[data-style-card]")).not.toHaveCount(0);
+    await page.locator('[data-style-card="elegant"] label').click();
+    await page.getByRole("button", { name: /^Use for me/ }).click();
+    await expect(page.getByRole("status").first()).toContainText("Your choice");
+    await accessible(page);
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("data-style", "elegant");
+    // A guest still sees the layout for everyone.
+    const guest = await browser.newContext({ storageState: GUEST });
+    const other = await guest.newPage();
+    await other.goto("/about");
+    await expect(other.locator("html")).not.toHaveAttribute("data-style", "elegant");
+    await guest.close();
+    // Back to the layout for everyone.
+    await page.goto("/layout");
+    await page.getByRole("button", { name: /^As for everyone/ }).click();
+    await expect(page.getByRole("status").first()).toContainText("For everyone");
+    await page.goto("/");
+    await expect(page.locator("html")).not.toHaveAttribute("data-style", "elegant");
   });
 
   test("has an own account but no user management", async ({ page }) => {

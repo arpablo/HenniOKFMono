@@ -3,7 +3,7 @@ type: Reference
 title: Roles and rights
 description: Guest, user, admin and agent, with every right each role has.
 tags: [manual, roles, rights, accounts]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T20:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-13T10:00:00Z" }
 ---
 
 # The four audiences
@@ -25,18 +25,25 @@ accounts and sets their role.
 | --- | --- | --- | --- | --- |
 | read every bundle, search, tags, types, graph | yes | yes | yes | yes |
 | the own account: password, passkeys, sign out | | yes | yes | yes |
-| write comments, see and answer the own | | yes | yes | yes |
-| see and answer every comment | | | yes | yes |
+| see every comment | if allowed | yes | yes | yes |
+| write comments, answer the own | | yes | yes | yes |
+| answer every comment | | | yes | yes |
 | archive and reopen comments | | | yes | |
 | rate pages, see the own favorites | | yes | yes | |
 | manage accounts and API keys | | | yes | |
-| choose the layout for everyone | | | yes | |
+| choose a layout for oneself | if allowed | yes | yes | |
+| choose and edit the layout for everyone | | | yes | |
+| decide what guests may | | | yes | |
 | see the status, read the sources anew | | | yes | |
 | change sources and folders | | | yes | |
 | use the MCP server | | | | yes |
 
 An agent signed in in a browser may comment there as well; its usual
 place is MCP ([LLMs](../llms/index.md)).
+
+"If allowed" means that the admin has allowed it to guests on the
+settings page [Guests](../admins/guests.md). Without that, only signed-in
+accounts see the comments and choose a layout for themselves.
 
 # Protections
 

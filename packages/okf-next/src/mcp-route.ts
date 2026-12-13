@@ -7,7 +7,7 @@ import {
   getComment,
   pageOfComments,
   mayComment,
-  maySee,
+  mayRead,
 } from "@okfmono/okf-comments/comments";
 import { type Comment, CommentRejected } from "@okfmono/okf-comments/model";
 import type { McpComments, McpCommentResult } from "@okfmono/okf-mcp/comments";
@@ -49,7 +49,7 @@ export const mcpComments: McpComments = (caller) => {
       ),
     get: async (id) => {
       const c = await getComment(id);
-      return c && maySee(actor, c) ? c : null;
+      return c && mayRead(actor) ? c : null;
     },
     create: ({ bundle, route, pageTitle, text }) =>
       write(() =>

@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-accounts"
 description: Accounts with the roles user, admin and agent on Better Auth - username and password, passkeys, sessions, the API keys of agents - the first admin, the rule for the last admin and who sends a request, in one SQLite file in a directory the application names.
 tags: [package, accounts, roles, security, sqlite, better-auth]
-generated: { by: claude-code/2.1.345, at: "2026-12-12T09:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-13T10:00:00Z" }
 ---
 
 # What it is for
@@ -22,7 +22,7 @@ whole. It imports no other package of the workspace.
 
 | Module | What | Main exports |
 | --- | --- | --- |
-| `roles` | the three roles, the eleven permissions and which role has which; who is signed in; the limits of an account. Pure, also for the browser | `ROLES`, `Role`, `DEFAULT_ROLE`, `isRole()`, `Permission`, `can()`, `SignedIn`, `API_KEY_PREFIX`, `API_KEY_ROLE`, `USERNAME`, `LIMITS`, `emailFor()`, `isPlaceholderEmail()`, `EMAIL`, `SIGN_UP_MODES`, `SignUpMode`, `isSignUpMode()`, `PENDING_REASON`, `PENDING_MESSAGE`, `CAPTCHA_PROVIDERS`, `CaptchaWidget`, `CAPTCHA_HEADER` |
+| `roles` | the three roles, the thirteen permissions and which role has which; what the admin may also allow a guest; who is signed in; the limits of an account. Pure, also for the browser | `ROLES`, `Role`, `DEFAULT_ROLE`, `isRole()`, `Permission`, `can()`, `GUEST_OPTIONS`, `GuestOption`, `isGuestOption()`, `configureGuests()`, `guestPermissions()`, `SignedIn`, `API_KEY_PREFIX`, `API_KEY_ROLE`, `USERNAME`, `LIMITS`, `emailFor()`, `isPlaceholderEmail()`, `EMAIL`, `SIGN_UP_MODES`, `SignUpMode`, `isSignUpMode()`, `PENDING_REASON`, `PENDING_MESSAGE`, `CAPTCHA_PROVIDERS`, `CaptchaWidget`, `CAPTCHA_HEADER` |
 | `http` | a secret compared in constant time, the token of `Authorization: Bearer` | `secretEquals()`, `bearerToken()` |
 | `limits` | the request limits per minute in a sliding window, kept in the memory of the process on `globalThis`, the MCP requests an account runs at the same time, and the answer 429 with `Retry-After` | `LimitName`, `LIMIT_DEFAULTS`, `LIMIT_WINDOW_MS`, `MCP_CONCURRENT_DEFAULT`, `LimitsConfig`, `configureLimits()`, `limitOf()`, `clearLimits()`, `hit()`, `LimitResult`, `enterMcp()`, `tooManyRequests()` |
 | `users` | the configuration, Better Auth with its tables, the first admin, accounts, the last admin, API keys, who sends a request, signing up, the approval, e-mail | `configureAccounts()`, `AccountsConfig`, `clearAccountsConfig()`, `auth()`, `accountsDb()`, `setUpUsers()`, `closeUsers()`, `identify()`, `countAccounts()`, `createAccount()`, `createFirstAdmin()`, `listAccounts()`, `Account`, `protectLastAdmin()`, `createApiKey()`, `deleteApiKey()`, `AccountRejected`, `REJECTION_CODES`, `passkeyHost()`, `mainOrigin()`, `trustedOrigins()`, `isTrustedOrigin()`, `signUpMode()`, `selfService()`, `approveAccount()`, `accountEmail()`, `AccountMail`, `MailKind`, `MailMessage`, `MailValues`, `CaptchaConfig` |
@@ -47,17 +47,26 @@ of a request) and a captcha (`turnstile` or `hcaptcha` with its keys). Configura
   | --- | --- | --- | --- | --- |
   | `read` | yes | yes | yes | yes |
   | `account` (own account) | | yes | yes | yes |
+  | `readComments` (see every comment and its replies) | if allowed | yes | yes | yes |
   | `comment` (write comments, answer the own) | | yes | yes | yes |
   | `rate` (stars on a page, the own favorites) | | yes | yes | |
-  | `review` (see and answer every comment) | | | yes | yes |
+  | `review` (answer every comment) | | | yes | yes |
   | `moderate` (archive and reopen comments) | | | yes | |
   | `users` (user management) | | | yes | |
-  | `styles` (choose and edit the style variants) | | | yes | |
+  | `chooseStyle` (a style variant for oneself) | if allowed | yes | yes | |
+  | `styles` (choose and edit the style variants for everyone) | | | yes | |
   | `status` (the state of the instance, read again now) | | | yes | |
   | `sources` (change the sources of a library) | | | yes | |
   | `folders` (keep the folders of a library) | | | yes | |
   | `extensions` (switch the extensions on and off) | | | yes | |
   | `mcp` | | | | yes |
+
+  A guest always reads. `readComments` and `chooseStyle` are the
+  `GUEST_OPTIONS`: the admin may allow them to guests too. The
+  application hands a function to `configureGuests()` that names the
+  allowed ones, and `can(null, …)` asks it at every check. Without it,
+  and in the browser, a guest has neither. A function that throws allows
+  nothing.
 
 - **Signing up** is off unless the application gives a mode and the
   delivery of e-mail. Then `/sign-up/email` of the library takes name,
@@ -121,7 +130,7 @@ of a request) and a captcha (`turnstile` or `hcaptcha` with its keys). Configura
 # Tests
 
 `packages/okf-accounts/test/accounts.test.ts`: the permissions of the
-roles; the first admin only once; name, username and password checked,
+roles; a guest gets only the allowed `GUEST_OPTIONS`; the first admin only once; name, username and password checked,
 upper and lower case the same; every role assignable; passwords only as a
 hash; the last admin; API keys only for agents, with their prefix, as a
 hash, with the fallback name; who sends a request by session or key,

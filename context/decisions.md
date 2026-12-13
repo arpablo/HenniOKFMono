@@ -447,6 +447,11 @@ On 2026-12-06:
     `page_links` and `pages_with_tag` are gone. A reload and a health
     tool are not built: the application builds the index, and
     `list_bundles` shows the state. Determination GI.
+82. **Every account sees every comment, and a layout for oneself**
+    (2026-12-13): the user asked that every user sees all comments, and
+    that users choose a layout while only the admin changes the layouts.
+    For both the admin decides whether guests may too, and the default is
+    signed-in accounts only. Determination GP.
 
 ## Determined by Claude, confirmed
 
@@ -1904,7 +1909,24 @@ On 2026-12-08, confirmed with decision 47:
   With history enabled, a pause in scrolling saves a heading ID on the
   current visit. A delayed update cannot recreate a deleted visit.
 
-- **GP. One featured bundle** (2026-12-13, unconfirmed).
+- **GP. Comments for every account and the own layout** (decision 82,
+  2026-12-13, unconfirmed). Two new permissions, `readComments` and
+  `chooseStyle`, belong to every signed-in role (`chooseStyle` not to
+  agents). The admin may allow both to guests on `/settings/access`, kept
+  as the list `guests` of `access.json` in the data directory, read at
+  every check. Writing stays as it was: a user replies only to the own
+  comments, a reply to another's is refused with 403 (before, the comment
+  did not exist for him, 404). The admin and agents reply to every one. A
+  guest who reads gets the comment mode and the list, without a field to
+  write. The own layout is a cookie `okf-style` of the browser for a year,
+  for accounts and guests alike, not a column of the account. It applies
+  only while the visitor has `chooseStyle` and the variant exists. The
+  page is `/layout`, linked as "Layout" in the group "Explore", so that the
+  bar of the header keeps its width at 768 pixels. Choosing the variant
+  for everyone counts as no own choice. The page of the guests uses the
+  permission `users` and the photo of the accounts.
+
+- **GQ. One featured bundle** (2026-12-13, unconfirmed).
   An admin chooses one bundle for all layouts in Settings. A link from
   a reading page preselects the bundle. Applying the choice shows the
   home page. The viewer stores a hash of the source-qualified directory
@@ -1912,4 +1934,4 @@ On 2026-12-08, confirmed with decision 47:
   home page returns. A generated greenhouse panorama stands in for a
   missing cover. The bookmark saves the bundle's opening page.
 
-The next determination gets the letters GQ.
+The next determination gets the letters GR.

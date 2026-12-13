@@ -10,6 +10,7 @@ header.
 * [Folders](folders.md) - Sorting bundles into folders with cover images.
 * [Extensions](extensions.md) - Switching on and off what the viewer does beyond plain OKF.
 * [Layout](layout.md) - Choosing the style variant for everyone, and making one of your own.
-* [Comments of everyone](comments.md) - Seeing, answering, archiving and reopening the comments of every account.
+* [Guests](guests.md) - Whether guests, who are not signed in, see the comments and choose a layout.
+* [Comments of everyone](comments.md) - Answering, archiving and reopening the comments of every account.
 * [Status and reading anew](status.md) - The status page, "Read now", and reading the sources from a script.
 * [Troubleshooting](troubleshooting.md) - What a message means and what to do.

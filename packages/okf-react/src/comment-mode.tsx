@@ -39,7 +39,8 @@ import { formatInstant } from "./time";
  * The renderer stays unchanged: it gives every place its element ID. The
  * body is the element with `data-comment-body` the application puts around
  * the rendered Markdown. The component talks to `/api/comments` and is
- * rendered only for an account that may comment.
+ * rendered for whoever may read comments; the fields to write and to reply
+ * appear only where the answer of the route allows them.
  */
 
 const BODY = "[data-comment-body]";
@@ -136,7 +137,9 @@ export function CommentMode({
   const active = useCommentMode();
   const [ready, setReady] = useState(false);
   const [list, setList] = useState<Comment[]>([]);
-  const [rights, setRights] = useState({ canWrite: false, canArchive: false });
+  const [rights, setRights] = useState<
+    Pick<CommentList, "canWrite" | "canAnswerAll" | "canArchive" | "account">
+  >({ canWrite: false, canAnswerAll: false, canArchive: false, account: null });
   const [place, setPlace] = useState<Place | null>(null);
   // The caller keys this component by account and page. Strings identify
   // paragraphs (including the page itself), numbers identify replies.
@@ -183,7 +186,12 @@ export function CommentMode({
       const answer = await fetch(`${COMMENTS_API}?${q}`, { cache: "no-store" });
       if (!answer.ok) return;
       const data = (await answer.json()) as CommentList;
-      setRights({ canWrite: data.canWrite, canArchive: data.canArchive });
+      setRights({
+        canWrite: data.canWrite,
+        canAnswerAll: data.canAnswerAll,
+        canArchive: data.canArchive,
+        account: data.account,
+      });
       setList(data.comments);
     } catch {
       // Without a connection there are no marks.
@@ -602,18 +610,19 @@ export function CommentMode({
                       </form>
                     ) : (
                       <div className="okf-row-actions">
-                        {rights.canWrite && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setMessage(null);
-                              setReplyTo(c.id);
-                            }}
-                            className="okf-button"
-                          >
-                            {drafts.has(c.id) ? C.resumeReply : C.reply}
-                          </button>
-                        )}
+                        {rights.canWrite &&
+                          (rights.canAnswerAll || c.account === rights.account) && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setMessage(null);
+                                setReplyTo(c.id);
+                              }}
+                              className="okf-button"
+                            >
+                              {drafts.has(c.id) ? C.resumeReply : C.reply}
+                            </button>
+                          )}
                         {rights.canArchive && (
                           <button
                             type="button"
@@ -634,6 +643,12 @@ export function CommentMode({
                 ))}
               </ul>
             </section>
+          )}
+
+          {!rights.canWrite && !rights.account && (
+            <p className="okf-muted" data-comments-read-only>
+              {C.readOnly}
+            </p>
           )}
 
           {rights.canWrite && (

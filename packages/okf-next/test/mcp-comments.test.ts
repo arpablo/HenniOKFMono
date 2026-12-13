@@ -53,10 +53,13 @@ describe("the comments over MCP", () => {
 
     const own = await bot.create({ ...PAGE, text: "A source is missing." });
     expect("comment" in own && own.comment.name).toBe("Test bot");
+    // Every account sees every comment.
     const adas = await ada.list({ ...every, page: null, state: "all" });
-    expect(adas.comments.map((c) => c.text)).toEqual(["Which year?"]);
-    expect(adas.total).toBe(1);
-    expect(await ada.get("comment" in own ? own.comment.id : 0)).toBeNull();
+    expect(adas.comments.map((c) => c.text)).toEqual(["A source is missing.", "Which year?"]);
+    expect(adas.total).toBe(2);
+    expect((await ada.get("comment" in own ? own.comment.id : 0))?.text).toBe(
+      "A source is missing.",
+    );
   });
 
   it("are no store for a caller without an account", () => {

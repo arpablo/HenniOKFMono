@@ -10,6 +10,7 @@ import {
   chosenStyle,
   clearStylesConfig,
   configureStyles,
+  knownStyle,
   customStyles,
   deleteStyle,
   saveStyle,
@@ -238,6 +239,32 @@ describe("the storage", () => {
     expect(customStyles()).toEqual([]);
     expect(chosenStyle()).toBe("standard");
     expect(appliedStyle()).toMatchObject({ id: "standard", origin: "chosen" });
+  });
+
+  it("applies the own choice of a visitor before the one for everyone, while it is known", () => {
+    setChosenStyle("standard");
+    expect(appliedStyle(customStyles(), "elegant")).toMatchObject({
+      id: "elegant",
+      origin: "personal",
+      custom: null,
+      base: "elegant",
+    });
+    saveStyle("house", { name: "House", base: "standard", values: { title: "House" } });
+    expect(appliedStyle(customStyles(), "house")).toMatchObject({
+      id: "house",
+      origin: "personal",
+      base: "standard",
+    });
+    expect(appliedShellTexts(DEFAULTS, "house")).toEqual({ ...DEFAULTS, title: "House" });
+    expect(knownStyle("house")).toBe(true);
+    // A choice that is gone or unknown leaves the one for everyone.
+    expect(appliedStyle(customStyles(), "gone")).toMatchObject({
+      id: "standard",
+      origin: "chosen",
+    });
+    deleteStyle("house");
+    expect(knownStyle("house")).toBe(false);
+    expect(appliedStyle(customStyles(), "house").id).toBe("standard");
   });
 
   it("refuses what does not fit, with its status", () => {

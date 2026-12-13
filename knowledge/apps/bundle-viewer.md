@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.345, at: "2026-12-13T07:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-13T10:00:00Z" }
 ---
 
 # What it is for
@@ -458,21 +458,24 @@ failed and its last state was read, or `failed` when there is none.
 | `/reset-password?token=…` | the new password, twice; the link of the message leads here through the library |
 | `/account` | the own account: password, e-mail address (with a mail server), passkeys, signing out; for every signed-in role |
 | `/users` | the user management: create accounts, set role and password, ban, delete, and the API keys of agents (shown once); for an admin, the start page for others |
-| `/comments?state=open\|archived\|all&bundle=<slug>&author=<id>&page=<n>` | every comment an account may see, the latest change first: a user his own, the admin every one, who archives and reopens here; open ones by default; filtered by bundle and, for the admin, by author, chosen among the bundles and authors of the comments the account sees; 20 to a page, with "Previous" and "Next" that keep the filters; each with its page, bundle and place, and "Open at its place", which opens the page in the comment mode with the dialog of the place; a guest is sent to sign in |
+| `/comments?state=open\|archived\|all&bundle=<slug>&author=<id>&page=<n>` | every comment, the latest change first, for every signed-in account and for guests when the admin allows it; the admin archives and reopens here; open ones by default; filtered by bundle and author, chosen among the bundles and authors of the comments; 20 to a page, with "Previous" and "Next" that keep the filters; each with its page, bundle and place, and "Open at its place", which opens the page in the comment mode with the dialog of the place; a guest who may not read them is sent to sign in |
+| `/layout` | the choice of a style variant for oneself, kept in the cookie `okf-style`: "Use for me" and "As for everyone"; for every signed-in user and the admin, for guests when the admin allows it, else to sign in |
 | `/favorites` | the own favorites across the bundles, each with its bundle: the pages a user or the admin rated, from the stars of a slider on (four by default, `min` in the address); a page no longer there is named without a link; a guest is sent to sign in |
 | `/status` | the state of the instance for an admin: the last read with its duration and result, the button "Read now", the sources, the table of the bundles that have findings as on `/about` and the findings of the sources, the configuration (`library.json`, the library file of `OKF_LIBRARY` it was seeded from, the data directory, the accounts, whether the setup token and the instance token are set, the main address, where the secret comes from, the sign-in limit, the style variant) and the version with `OKF_COMMIT` and `OKF_BUILT_AT` |
-| `/settings` | the settings of the instance as tiles with a photo from `public/settings/`: users, layout, status, sources, folders, extensions; for an admin, the page to sign in for others |
+| `/settings` | the settings of the instance as tiles with a photo from `public/settings/`: users, layout, guests, status, sources, folders, extensions; for an admin, the page to sign in for others |
 | `/settings/sources` | the sources of the library: Git sources to create, change and delete, a directory or zip file to delete, and "Read now" below the introduction; for an admin, the start page for others |
 | `/settings/folders`, `/settings/folders/<id>` | the title of the library, the folders and one folder to edit: name, place, cover image, bundles, deleting; for an admin, the start page for others |
 | `/bundles/<slug>/hazards` | the hazards of a bundle, the gravest first, each with its level, title, description and the concepts it applies to; 404 while the extension Hazards is off |
 | `/settings/extensions` | the extensions of the viewer, each with a switch; for an admin, the start page for others |
+| `/settings/access` | what guests may beyond reading: "Read comments" and "Choose a layout", each with a switch, only signed-in accounts by default; the choice stands in `access.json` of `OKF_DATA`; for an admin, the start page for others |
 | `/sync` | POST: reads the sources anew and builds the index anew; with `OKF_SYNC_TOKEN` as bearer token or the session of an admin from the own address; 400 for a token in the address, 401 without either, 403 for another address or role, 500 when reading fails; else `readAt`, `durationMs`, `built` and `sources`, each with `id` and `state` (`read`, `cached`, `failed`) |
 | `/settings/styles` | the choice of the style variant for everyone, with the way to the editor; for an admin, the start page for others |
 | `/settings/styles/customize` | the editor of a custom style variant; for an admin |
-| `/style.js` | the script that sets the style variant that applies on the page before it is painted |
-| `/api/comments?bundle=<slug>&route=<route>&state=…` | GET: the comments of a page an account may see, with what it may do; POST: a new comment on a place; for a session with the permission to comment; 401 without one, 403 for an agent, 404 for an unknown page |
-| `/api/comments/<id>` | PATCH `{ "text": … }` a reply, `{ "state": "archived" \| "open" }` archiving and reopening by the admin; 404 for a comment the account may not see, 409 for the same state |
+| `/style.js` | the script that sets the style variant that applies on the page before it is painted, the own choice where it applies |
+| `/api/comments?bundle=<slug>&route=<route>&state=…` | GET: the comments of a page with what the visitor may do, for every session and for guests when the admin allows it, else 401; POST: a new comment on a place, for a session with the permission to comment; 401 without one, 404 for an unknown page |
+| `/api/comments/<id>` | PATCH `{ "text": … }` a reply to the own comment, or to any for the admin and agents, `{ "state": "archived" \| "open" }` archiving and reopening by the admin; 403 for a reply to the comment of another, 404 for a comment that does not exist, 409 for the same state |
 | `/api/style` | GET: the variant that applies, its base and where it comes from; PUT `{ "id": … }`: the choice of the admin |
+| `/api/style/personal` | PUT `{ "id": … }`: the own choice, as a cookie, for whoever may choose (401 for a guest who may not); DELETE: back to the variant for everyone |
 | `/api/styles`, `/api/styles/<id>` | GET: the custom variants; PUT and DELETE: save and delete one, for the admin; 401 without a session, 403 for another role |
 | `/api/auth/…` | the routes of the accounts library: signing in and out, the session, the password, passkeys |
 | `/mcp` | the MCP endpoint for agents over every bundle of the library, POST only, with the API key of an agent in `Authorization: Bearer okfa_…`: the protocol 2026-07-28 with skills, and the revisions of 2025 without a session; with the comment tools, as the agent's account; 401 without a key or with a session only, 403 for another role, 405 for GET and DELETE |
@@ -486,13 +489,19 @@ The application has the accounts, comments and MCP endpoint of
 [@okfmono/okf-next](../packages/okf-next.md), as
 [Accounts, comments and MCP](../concepts/accounts-and-mcp.md) describes.
 The accounts lie in `users/` of `OKF_DATA`. The header shows "Sign in" or the
-menu of the account. For a signed-in user or admin a speech bubble in the
+menu of the account. Every signed-in account sees every comment. A guest
+sees them only when the admin allows it on `/settings/access`
+(`access.json` of `OKF_DATA`, read by `readGuestAccess()` of
+`@okfmono/okf-next`). For whoever reads comments a speech bubble in the
 header switches the comment mode: every paragraph, list item, table,
 heading and image of the body of a reading page (`data-comment-body` in
 `src/components/reading-page.tsx`) is then a place to comment on, with a
 bar at the bottom and a dialog. In the mode and outside it a place with
 open comments carries a speech bubble with their number, which shows its
 thread in the panel of the page;
+A user writes comments and replies to his own. The admin and agents reply
+to every one, and a guest only reads, with the line "Sign in to write a
+comment" in the dialog.
 `src/app/api/comments/` serves the routes of the package and takes the
 title of a page from the index. `src/lib/instance.ts`
 sets up the accounts with the data directory; `src/app/account-actions.ts`
@@ -501,7 +510,7 @@ Below every reading page stand the stars of the page: everyone sees the
 average and the count, a user or the admin sets one to five stars, a
 guest gets the way to sign in. `ratePage()` in `account-actions.ts`
 takes the title from the index and calls `rateAction()` of the package;
-the menu of the account links `/favorites` for a user and the admin, and the header links `/comments` for whoever may comment.
+the menu of the account links `/favorites` for a user and the admin, and the header links `/comments` for whoever may read comments.
 
 # Style variants
 
@@ -516,6 +525,16 @@ only as a new one
 `styles/` of `OKF_DATA`; `OKF_STYLE` names the one that applies until the
 admin chooses. The layout loads `/style.js` in its head and renders the
 title and the footer of the variant that applies.
+
+Every signed-in user and the admin may also choose one of these variants
+for themselves on `/layout`, which "Layout" in the group "Explore" of the
+header links. The choice stands in the cookie `okf-style` of the browser
+and applies in `/style.js` and in the texts of the shell
+(`currentPersonalStyle()` of `@okfmono/okf-next`). A guest may choose
+only when the admin allows it on `/settings/access`. Only the admin
+changes the variants themselves. `src/app/settings/access/` holds the page
+and the server action of the access of guests, which checks the
+permission `users` itself.
 
 # Safety
 
@@ -653,8 +672,12 @@ interface, run it again.
   the mode, its thread in the panel over the page and in place of a
   pinned graph, which comes back with "Back", the admin who sees the comment of the
   user, replies, archives, shows archived and reopens, `/comments` for a
-  user with his own comment, the filter by bundle without a choice of the
-  author, and the comment opened at its place from the list, and for the
+  user with his own comment, the filter by bundle and the choice of the
+  author, and the comment opened at its place from the list, a user who
+  reads the comment of the agent without "Reply" and is refused a reply,
+  a user who chooses Elegant for himself on `/layout` which a guest does
+  not see, and goes back to the layout for everyone, a guest without
+  comments and without `/layout`, and for the
   admin with the filter by author and bundle, resetting it, paging through 21 comments with the filter kept, archiving, the filter "Archived" and reopening,
   the last admin who cannot be demoted, the key of the agent read with
   clients of the protocol 2026-07-28 and of the SDK 1, and 401 without a
@@ -680,7 +703,12 @@ interface, run it again.
   switches it on again, then the same for Maps, and who sees the hazards of
   the garden guide as boxes, switches Hazards off and sees plain pages,
   and who reads a page with two embeds, chooses "Source", finds the choice
-  kept, and switches Embeds off and on.
+  kept, and switches Embeds off and on. `e2e/guests.spec.ts` runs there
+  too: a guest and a user who do not reach `/settings/access`, the admin
+  who lets guests read the comments, a guest who reads them in the list
+  and in the comment mode without a field to write, and the admin who
+  takes it back, then the same for choosing a layout, where a guest's
+  cookie no longer applies once taken back.
   `e2e/sources.spec.ts` and `e2e/folders.spec.ts` run in the project
   "settings" after all others, because a new source or folder is seen by
   every request that follows. The sources: a guest

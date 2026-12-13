@@ -4,20 +4,22 @@ import { identify } from "@okfmono/okf-accounts/users";
 import {
   changeComment,
   createComment,
+  answersAll,
   listComments,
   mayComment,
+  mayRead,
   moderates,
-  seesAll,
 } from "@okfmono/okf-comments/comments";
 import { type CommentList, CommentRejected, isState } from "@okfmono/okf-comments/model";
 
 /**
  * The routes of the comments for the App Router. GET lists the comments of
  * a page as JSON (`bundle` and `route`), filtered by `state` (several, or
- * separated by commas): a user gets his own, the admin every one. POST
- * creates a comment, PATCH replies to one or archives and reopens it. All
- * need the permission `comment` and come through a session, not an API
- * key. Writing (POST and PATCH) is limited per account (`comments` of
+ * separated by commas): every comment, for whoever has `readComments`
+ * (every signed-in account, and guests when the admin allows it). POST
+ * creates a comment, PATCH replies to one or archives and reopens it; both
+ * need the permission `comment`. A signed-in account comes through a
+ * session, not an API key. Writing (POST and PATCH) is limited per account (`comments` of
  * `@okfmono/okf-accounts/limits`), one more is refused with 429 and the
  * reason `tooMany`. `prepare` runs before each request; `pageTitle` gives the title of a
  * page from the index, null when there is none. The messages stay English;
@@ -48,6 +50,19 @@ function overLimit(who: SignedIn): Response | null {
     error: "Too many comments; please wait a moment.",
     reason: "tooMany",
   });
+}
+
+/** The visitor who reads: an account, null for a guest who may, else the answer 401 or 403. */
+async function reader(request: Request): Promise<SignedIn | null | Response> {
+  const who = await identify(request);
+  if (who && who.via !== "session")
+    return refused(401, "forbidden", "Sign in to read comments.");
+  if (!mayRead(who)) {
+    return who
+      ? refused(403, "forbidden", "This account does not read comments.")
+      : refused(401, "forbidden", "Sign in to read comments.");
+  }
+  return who;
 }
 
 /** The account, or the answer for a guest (401) or one without `comment` (403). */
@@ -83,7 +98,7 @@ export function commentsRoute(pageTitle: PageTitle, prepare?: Prepare) {
   return {
     async GET(request: Request): Promise<Response> {
       await prepare?.();
-      const who = await commenter(request);
+      const who = await reader(request);
       if (who instanceof Response) return who;
       const p = new URL(request.url).searchParams;
       const states = p.getAll("state").flatMap((s) => s.split(",").filter(Boolean));
@@ -97,8 +112,9 @@ export function commentsRoute(pageTitle: PageTitle, prepare?: Prepare) {
       const page = bundle && route !== null ? { bundle, route } : null;
       const list: CommentList = {
         canWrite: mayComment(who),
+        canAnswerAll: answersAll(who),
         canArchive: moderates(who),
-        seesAll: seesAll(who),
+        account: who?.id ?? null,
         comments:
           (bundle !== null || route !== null) && !page
             ? []

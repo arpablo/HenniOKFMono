@@ -66,6 +66,24 @@ export const en = {
     foldersArea:
       "Set the title of the library and sort the bundles into folders and subfolders, with cover images.",
     extensionsArea: "Switch on and off what the viewer does beyond plain OKF.",
+    accessArea: "Whether guests who are not signed in see the comments and choose a layout.",
+  },
+  accessSettings: {
+    title: "Guests",
+    text: "Every signed-in account sees every comment and may choose a layout for itself. Here you decide whether guests, who are not signed in, may do so too. Writing comments and changing the layouts stay as they are.",
+    allowed: "Guests too",
+    signedIn: "Only signed-in accounts",
+    allow: "Allow guests",
+    forbid: "Only signed-in accounts",
+    allowLabel: "Allow guests: {name}",
+    forbidLabel: "Only signed-in accounts: {name}",
+    names: { readComments: "Read comments", chooseStyle: "Choose a layout" },
+    texts: {
+      readComments:
+        "See the speech bubbles, the threads of a page and the list of all comments, without writing.",
+      chooseStyle:
+        "Choose one of the layouts for this browser in place of the one for everyone.",
+    },
   },
   extensionSettings: {
     title: "Extensions",
