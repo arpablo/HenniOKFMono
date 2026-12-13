@@ -3,7 +3,7 @@ type: Concept
 title: The index and the search
 description: The tables of the SQLite index, how it is built and swapped, the full-text search with its weights and facets, and "Current only".
 tags: [index, sqlite, search, fts5, facets]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-13T07:00:00Z" }
 ---
 
 # The index
@@ -40,11 +40,13 @@ excerpt comes as segments with the match marked, never as HTML.
 | Facet | Values |
 | --- | --- |
 | bundle, bundles | one slug, or a set (for example the bundles of a folder) |
+| language | the content language of a page under the profile (`scp.lang`), or `unknown` where a page records none |
 | type | the `type` of a concept |
 | status | `stable`, `draft`, `deprecated`, `unknown` |
 | tier | `unverified`, `machine-confirmed`, `human-reviewed` |
 | stale | `yes`, `no`, `malformed` |
 
+The facet of language counts every page, and a hit carries its language (`Hit.language`). The language of the interface never filters the hits.
 A facet of type, status, tier or staleness keeps only concepts. Tier and
 staleness are computed at query time with `now`. **"Current only"** drops
 deprecated pages and those with an unknown status, and puts the

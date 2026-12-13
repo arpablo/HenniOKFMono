@@ -1,5 +1,8 @@
 # Changes to this bundle
 
+## 2026-12-13
+* **Update**: reading and finding manuals (determination GL). [@okfmono/okf-index](packages/okf-index.md) gains the facet of content language, `SearchFilter.language` and `Hit.language`, with `unknown` for a page without one ([The index and the search](concepts/index-and-search.md)). [@okfmono/okf-react](packages/okf-react.md) gains `copy-id`. `search-results` leads each hit with its language and bundle and takes `shortTitles` and `applyAction`. `concept-panel` puts the translations first and takes `locale`. `reading-layout` takes `shortTitle` and gives the focus back after the drawer. The list of `graph-parts` follows the search of `graph-canvas`. The [OKF Viewer](apps/bundle-viewer.md) reads `x-okf-viewer-short-title` from a root index and a `description` of a folder, and the start page switches between folders and all bundles.
+
 ## 2026-12-12
 * **Update**: a passkey that was not added names its reason. [@okfmono/okf-react](packages/okf-react.md) shows the reason of the device or the server, and asks to sign in again when Better Auth wants a sign-in of the last day. `SignOutButton` takes a `label`, and `AccountManager` takes `signInAgainHref`, which [@okfmono/okf-next](packages/okf-next.md) sets. [Tests](reference/testing.md) follows.
 * **Update**: the editor of a style variant saves over a custom variant with "Save" and makes a new one with "Save as new layout", the only way for a shipped variant. The admin sets or removes the title of the library on `/settings/folders`, and without one the viewer is called OKF Viewer. [@okfmono/okf-react](packages/okf-react.md) gains `LibraryTitleForm`, and the [OKF Viewer](apps/bundle-viewer.md) gains `setLibraryTitle()`.
