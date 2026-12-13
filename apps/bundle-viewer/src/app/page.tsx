@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { format } from "@okfmono/okf-react/i18n";
 import { EmptyNotice, NotConfiguredNotice } from "../components/notices";
@@ -15,7 +16,11 @@ export const dynamic = "force-dynamic";
  * in no folder; without folders every bundle. A library of one bundle
  * without folders opens that bundle at once.
  */
-export default async function StartPage() {
+export default async function StartPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ view?: string }>;
+}) {
   const { locale, t } = await getTexts();
   const loaded = await loadLibrary(locale);
   if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
@@ -23,9 +28,12 @@ export default async function StartPage() {
   if (only) redirect(bundleAddress(only));
   const { library, tree } = loaded;
   const roots = tree.roots();
+  const all = roots.length > 0 && (await searchParams).view === "all";
+  const sample =
+    library.bundles.find((b) => b.scpLang === locale)?.title ?? library.bundles[0]?.title;
   const loose = new Set(tree.loose(library.bundles.map((b) => b.slug)));
   const bundles = library.bundles
-    .filter((b) => loose.has(b.slug))
+    .filter((b) => all || loose.has(b.slug))
     .sort((a, b) => a.title.localeCompare(b.title, locale));
   const n = library.bundles.length;
   const titles = new Map(library.bundles.map((b) => [b.slug, b.title]));
@@ -65,9 +73,37 @@ export default async function StartPage() {
           </div>
         </form>
       )}
+      {sample && (
+        <p className="mt-2 text-sm text-okf-muted">
+          {t.home.sample} ·{" "}
+          <Link
+            className="text-okf-accent underline"
+            href={{ pathname: "/search", query: { q: sample } }}
+          >
+            {sample}
+          </Link>
+        </p>
+      )}
       {roots.length > 0 && (
+        <nav aria-label={t.home.all} className="mt-6 mb-4 flex flex-wrap gap-2">
+          {[
+            { active: false, label: t.home.folders },
+            { active: true, label: t.home.all },
+          ].map(({ active, label }) => (
+            <Link
+              key={label}
+              href={active ? "/?view=all" : "/"}
+              aria-current={active === all ? "page" : undefined}
+              className="rounded-okf border border-okf-line px-4 py-3 aria-[current=page]:bg-okf-accent aria-[current=page]:text-okf-canvas"
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+      )}
+      {roots.length > 0 && !all && (
         <>
-          <h2 className="mt-10 mb-4 text-xl font-medium">{t.home.folders}</h2>
+          <h2 className="sr-only">{t.home.folders}</h2>
           <FolderCards
             folders={roots}
             tree={tree}
@@ -80,7 +116,9 @@ export default async function StartPage() {
       )}
       {bundles.length > 0 && (
         <>
-          <h2 className="mt-10 mb-4 text-xl font-medium">{t.home.bundles}</h2>
+          <h2 className={all ? "sr-only" : "mt-10 mb-4 text-xl font-medium"}>
+            {all ? t.home.all : t.home.bundles}
+          </h2>
           <BundleCards bundles={bundles} label={t.home.bundles} t={t} />
         </>
       )}

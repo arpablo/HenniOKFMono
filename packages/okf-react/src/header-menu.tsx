@@ -201,7 +201,7 @@ export function HeaderMenu({
         aria-label={open ? labels.closeMenu : labels.openMenu}
         aria-expanded={open}
         aria-controls="menu-narrow"
-        className={`${NORMAL} md:hidden`}
+        className={`${NORMAL} grid size-11 place-items-center md:hidden`}
       >
         <svg
           width="26"

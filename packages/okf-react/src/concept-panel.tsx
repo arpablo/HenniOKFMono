@@ -1,3 +1,4 @@
+import { CopyId } from "./copy-id";
 import Link from "next/link";
 import type { ConceptCopies, ConceptPlace, PageRelation } from "@okfmono/okf-index/profile";
 import type { PageScp } from "@okfmono/okf-index/read";
@@ -19,6 +20,7 @@ export type CopyCommentCount = { bundle: string; route: string; count: number };
  * that is not the page's own.
  */
 export function ConceptPanel({
+  locale = "en",
   scp,
   relations,
   copies = { copies: [], translations: [], newer: null },
@@ -29,6 +31,7 @@ export function ConceptPanel({
   bundleTitle,
   t,
 }: {
+  locale?: string;
   scp: PageScp;
   relations: PageRelation[];
   copies?: ConceptCopies;
@@ -42,6 +45,14 @@ export function ConceptPanel({
   t: OkfLabels;
 }) {
   const c = t.concept;
+  const languages = new Intl.DisplayNames([locale], { type: "language" });
+  function languageName(tag: string) {
+    try {
+      return languages.of(tag) ?? tag;
+    } catch {
+      return tag;
+    }
+  }
   const groups: Array<{ name: string; items: PageRelation[] }> = [];
   for (const r of relations) {
     const g = groups.find((x) => x.name === r.name);
@@ -54,28 +65,63 @@ export function ConceptPanel({
         {c.title}
       </h2>
       <dl className="okf-concept__fields">
-        <div>
-          <dt>{c.id}</dt>
-          <dd className="okf-concept__id">
-            {scp.id ? (
-              <Link href={conceptHref(scp.id)} title={c.places}>
-                <code>{scp.id}</code>
-              </Link>
-            ) : (
-              <span className="okf-missing">{c.none}</span>
-            )}
-          </dd>
-        </div>
-        <div>
-          <dt>{c.revision}</dt>
-          <dd>{scp.revision}</dd>
-        </div>
-        <div>
-          <dt>{c.language}</dt>
-          <dd>
-            {scp.lang ? <code>{scp.lang}</code> : <span className="okf-missing">{c.none}</span>}
-          </dd>
-        </div>
+        {copies.translations.length > 0 && (
+          <div data-concept="translations">
+            <dt>{c.translations}</dt>
+            <dd>
+              <ul className="okf-concept__langs">
+                {copies.translations.map((p) => (
+                  <li key={`${p.bundle}/${p.pageId}`}>
+                    <Link href={href(p)} hrefLang={p.lang ?? undefined} title={p.title}>
+                      {p.lang ? languageName(p.lang) : c.none}
+                    </Link>
+                    {p.bundle !== bundle && (
+                      <span className="okf-concept__bundle">
+                        {" "}
+                        {format(c.inBundle, { bundle: bundleTitle(p.bundle) ?? p.bundleTitle })}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        )}
+        {copies.copies.length > 0 && (
+          <div data-concept="copies">
+            <dt>{c.alsoIn}</dt>
+            <dd>
+              <ul>
+                {copies.copies.map((p) => {
+                  const n = comments
+                    .filter((x) => x.bundle === p.bundle)
+                    .reduce((sum, x) => sum + x.count, 0);
+                  return (
+                    <li key={`${p.bundle}/${p.pageId}`}>
+                      <Link href={href(p)}>
+                        {p.bundle === bundle
+                          ? p.title
+                          : (bundleTitle(p.bundle) ?? p.bundleTitle)}
+                      </Link>
+                      {p.revision !== scp.revision && (
+                        <span className="okf-concept__bundle">
+                          {" "}
+                          · {format(c.revisionN, { n: p.revision })}
+                        </span>
+                      )}
+                      {n > 0 && (
+                        <span className="okf-concept__bundle">
+                          {" "}
+                          · {n === 1 ? c.commentsOne : format(c.commentsMany, { n })}
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </dd>
+          </div>
+        )}
         {groups.map((g) => (
           <div key={g.name} data-relation={g.name}>
             <dt>{c.names[g.name as keyof typeof c.names] ?? g.name}</dt>
@@ -113,64 +159,45 @@ export function ConceptPanel({
             </dd>
           </div>
         ))}
-        {copies.copies.length > 0 && (
-          <div data-concept="copies">
-            <dt>{c.alsoIn}</dt>
-            <dd>
-              <ul>
-                {copies.copies.map((p) => {
-                  const n = comments
-                    .filter((x) => x.bundle === p.bundle)
-                    .reduce((sum, x) => sum + x.count, 0);
-                  return (
-                    <li key={`${p.bundle}/${p.pageId}`}>
-                      <Link href={href(p)}>
-                        {p.bundle === bundle
-                          ? p.title
-                          : (bundleTitle(p.bundle) ?? p.bundleTitle)}
-                      </Link>
-                      {p.revision !== scp.revision && (
-                        <span className="okf-concept__bundle">
-                          {" "}
-                          · {format(c.revisionN, { n: p.revision })}
-                        </span>
-                      )}
-                      {n > 0 && (
-                        <span className="okf-concept__bundle">
-                          {" "}
-                          · {n === 1 ? c.commentsOne : format(c.commentsMany, { n })}
-                        </span>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </dd>
-          </div>
-        )}
-        {copies.translations.length > 0 && (
-          <div data-concept="translations">
-            <dt>{c.translations}</dt>
-            <dd>
-              <ul className="okf-concept__langs">
-                {copies.translations.map((p) => (
-                  <li key={`${p.bundle}/${p.pageId}`}>
-                    <Link href={href(p)} hrefLang={p.lang ?? undefined} title={p.title}>
-                      <code>{p.lang ?? c.none}</code>
-                    </Link>
-                    {p.bundle !== bundle && (
-                      <span className="okf-concept__bundle">
-                        {" "}
-                        {format(c.inBundle, { bundle: bundleTitle(p.bundle) ?? p.bundleTitle })}
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </dd>
-          </div>
-        )}
       </dl>
+      <details className="mt-3">
+        <summary className="cursor-pointer text-sm font-medium">{c.technical}</summary>
+        <dl className="okf-concept__fields">
+          {" "}
+          <div>
+            <dt>{c.id}</dt>
+            <dd className="okf-concept__id">
+              {scp.id ? (
+                <>
+                  <Link href={conceptHref(scp.id)} title={c.places}>
+                    <code>{scp.id}</code>
+                  </Link>
+                  <CopyId
+                    value={scp.id}
+                    labels={{ copy: c.copy, copied: c.copied, failed: c.copyFailed }}
+                  />
+                </>
+              ) : (
+                <span className="okf-missing">{c.none}</span>
+              )}
+            </dd>
+          </div>
+          <div>
+            <dt>{c.revision}</dt>
+            <dd>{scp.revision}</dd>
+          </div>
+          <div>
+            <dt>{c.language}</dt>
+            <dd>
+              {scp.lang ? (
+                <code>{scp.lang}</code>
+              ) : (
+                <span className="okf-missing">{c.none}</span>
+              )}
+            </dd>
+          </div>
+        </dl>
+      </details>
     </section>
   );
 }

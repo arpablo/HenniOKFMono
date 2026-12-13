@@ -133,8 +133,8 @@ async function main() {
     await shot(page, "badges", both, {
       clip: { x: title.x - 24, y: title.y - 64, width: 800, height: 300 },
     });
-    await page.getByRole("button", { name: "About the page" }).click();
-    await page.getByRole("dialog", { name: "About the page" }).waitFor();
+    await page.getByRole("button", { name: "Page details" }).click();
+    await page.getByRole("dialog", { name: "Page details" }).waitFor();
     await shot(page, "page-panel", [MANUAL]);
     await page.keyboard.press("Escape");
     await open(page, "/bundles/okf-acme-retail/read/metrics/gross-margin-legacy");
@@ -146,7 +146,7 @@ async function main() {
       clip: { x: metric.x - 24, y: metric.y - 64, width: 800, height: 300 },
     });
     await page.getByRole("button", { name: /Human-reviewed, show the provenance/ }).click();
-    await page.getByRole("dialog", { name: "About the page" }).waitFor();
+    await page.getByRole("dialog", { name: "Page details" }).waitFor();
     await page.waitForTimeout(500);
     await shot(page, "trust-provenance", [ARTICLE]);
     await page.keyboard.press("Escape");
@@ -161,7 +161,7 @@ async function main() {
     await open(page, "/search?q=margin");
     await shot(page, "search-results", [MANUAL]);
     const scope = page.getByRole("group", { name: "Search in" });
-    await scope.getByRole("button", { name: "Choose" }).click();
+    await scope.getByRole("button", { name: "Choose bundles" }).click();
     await element(page.locator("form[role=search]"), "search-scope", both);
     await scope.getByRole("checkbox", { name: /Knowledge/ }).check();
     await scope.getByRole("button", { name: "Done" }).click();
@@ -184,8 +184,8 @@ async function main() {
     const SCP = "/bundles/fina-s1-scp/read";
     await open(page, `${SCP}/cleaning-and-care/descaling`);
     await shot(page, "hazards-on-page", both);
-    await page.getByRole("button", { name: "About the page" }).click();
-    await page.getByRole("dialog", { name: "About the page" }).waitFor();
+    await page.getByRole("button", { name: "Page details" }).click();
+    await page.getByRole("dialog", { name: "Page details" }).waitFor();
     await page.waitForTimeout(500);
     await shot(page, "concept-panel", [MANUAL]);
     await page.keyboard.press("Escape");
@@ -215,8 +215,8 @@ async function main() {
     const small = await phone.newPage();
     await open(small, `${READ}/cleaning-and-care/descaling`);
     await shot(small, "phone-page", both);
-    await small.getByRole("button", { name: "About the page" }).click();
-    await small.getByRole("dialog", { name: "About the page" }).waitFor();
+    await small.getByRole("button", { name: "Page details" }).click();
+    await small.getByRole("dialog", { name: "Page details" }).waitFor();
     await shot(small, "phone-panel", [MANUAL]);
     await phone.close();
 

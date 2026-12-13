@@ -96,8 +96,8 @@ test.describe("reading a bundle", () => {
     await expect(page.getByRole("dialog")).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(image).toBeFocused();
-    await page.getByRole("button", { name: "About the page" }).click();
-    const panel = page.getByRole("dialog", { name: "About the page" });
+    await page.getByRole("button", { name: "Page details" }).click();
+    const panel = page.getByRole("dialog", { name: "Page details" });
     await panel.getByRole("tab", { name: "Graph" }).click();
     await expect(panel.locator(".okf-graph__canvas canvas").first()).toBeVisible();
     await accessible(page);
@@ -194,8 +194,8 @@ test.describe("reading a bundle in detail", () => {
     await expect(page).toHaveURL(/\/read\/guide\/care$/);
     // The details, among them the pages that link here, stand in the panel of the page.
     await expect(page.locator(".okf-linked-from")).toBeHidden();
-    await page.getByRole("button", { name: "About the page" }).click();
-    const panel = page.getByRole("dialog", { name: "About the page" });
+    await page.getByRole("button", { name: "Page details" }).click();
+    const panel = page.getByRole("dialog", { name: "Page details" });
     await expect(panel.getByRole("tab", { name: "Details" })).toHaveAttribute(
       "aria-selected",
       "true",
@@ -205,13 +205,13 @@ test.describe("reading a bundle in detail", () => {
     await accessible(page);
     await page.keyboard.press("Escape");
     await expect(panel).toBeHidden();
-    await expect(page.getByRole("button", { name: "About the page" })).toBeFocused();
+    await expect(page.getByRole("button", { name: "Page details" })).toBeFocused();
   });
 
   test("a footnote to a source opens the panel at the source", async ({ page }) => {
     await page.goto("/bundles/okf-acme-retail/read/metrics/revenue");
     await page.locator('a[href="#source-revenue-policy"]').click();
-    const panel = page.getByRole("dialog", { name: "About the page" });
+    const panel = page.getByRole("dialog", { name: "Page details" });
     await expect(panel.locator("#source-revenue-policy")).toBeInViewport();
     await page.keyboard.press("Escape");
     await page.locator("article .okf-badge--tier").click();
@@ -221,11 +221,11 @@ test.describe("reading a bundle in detail", () => {
   test("the panel of the page is pinned as a column on a wide screen", async ({ page }) => {
     await page.setViewportSize({ width: 1600, height: 1000 });
     await page.goto(`${R}/guide/setup`);
-    await page.getByRole("button", { name: "About the page" }).click();
+    await page.getByRole("button", { name: "Page details" }).click();
     await page.getByRole("button", { name: "Pin" }).click();
     const column = page.locator('[data-page-panel-mode="pinned"] aside');
     await expect(column).toBeVisible();
-    await expect(page.getByRole("dialog", { name: "About the page" })).toHaveCount(0);
+    await expect(page.getByRole("dialog", { name: "Page details" })).toHaveCount(0);
     // The text keeps its room beside the column.
     const article = await page.locator("article").boundingBox();
     expect(article!.width).toBeGreaterThanOrEqual(640);
@@ -253,8 +253,8 @@ test.describe("reading a bundle in detail", () => {
 
   test("the local graph widens and goes full screen", async ({ page }) => {
     await page.goto(`${R}/guide/setup`);
-    await page.getByRole("button", { name: "About the page" }).click();
-    const panel = page.getByRole("dialog", { name: "About the page" });
+    await page.getByRole("button", { name: "Page details" }).click();
+    const panel = page.getByRole("dialog", { name: "Page details" });
     await panel.getByRole("tab", { name: "Graph" }).click();
     await expect(
       panel.getByRole("link", { name: "Open the graph of the bundle" }),
@@ -421,7 +421,7 @@ test.describe("the search field", () => {
       page.getByRole("listbox", { name: "Suggestions" }).getByRole("option", { name: /lamp/i }),
     ).not.toHaveCount(0);
     // A folder, with its subfolders, is chosen in the list.
-    await scope.getByRole("button", { name: "Choose" }).click();
+    await scope.getByRole("button", { name: "Choose bundles" }).click();
     await accessible(page);
     await scope.getByRole("checkbox", { name: "Garden", exact: true }).check();
     await scope.getByRole("button", { name: "Done" }).click();
@@ -460,7 +460,7 @@ test.describe("search", () => {
     await accessible(page);
     const scope = page.getByRole("group", { name: "Search in" });
     await expect(scope).toContainText("All bundles");
-    await scope.getByRole("button", { name: "Choose" }).click();
+    await scope.getByRole("button", { name: "Choose bundles" }).click();
     await scope.getByRole("checkbox", { name: /Garden Guide/ }).check();
     await scope.getByRole("button", { name: "Done" }).click();
     await expect(page).toHaveURL(/bundle=garden-guide/);

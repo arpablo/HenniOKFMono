@@ -80,7 +80,12 @@ export function ResultCount({
           ? format(S.countRangeIn, { n: total, from, to, where })
           : format(total === 1 ? S.countOneIn : S.countIn, { n: total, where });
   return (
-    <p className="okf-result-count" aria-live="polite">
+    <p
+      id="search-results"
+      tabIndex={-1}
+      className="okf-result-count scroll-mt-24"
+      aria-live="polite"
+    >
       {text}
     </p>
   );
@@ -93,7 +98,14 @@ export function scopeWords(names: string[], locale: string, t: Pick<OkfLabels, "
 }
 
 /** The names of the filter fields, as `readFilter()` of `@okfmono/okf-index/search` reads them. */
-export const FILTER_FIELDS = ["type", "status", "tier", "stale", "current"] as const;
+export const FILTER_FIELDS = [
+  "language",
+  "type",
+  "status",
+  "tier",
+  "stale",
+  "current",
+] as const;
 export type FilterField = (typeof FILTER_FIELDS)[number];
 
 /** The filters that are set, each with its name and value in words. */
@@ -103,6 +115,11 @@ export function activeFilters(
 ): Array<{ field: FilterField; text: string }> {
   const S = t.search;
   const out: Array<{ field: FilterField; text: string }> = [];
+  if (filter.language)
+    out.push({
+      field: "language",
+      text: `${S.language}: ${filter.language === "unknown" ? S.unknownLanguage : filter.language}`,
+    });
   if (filter.type) out.push({ field: "type", text: `${S.type}: ${filter.type}` });
   if (filter.status) {
     out.push({ field: "status", text: `${S.status}: ${S.statusValues[filter.status]}` });
@@ -263,12 +280,14 @@ export function SearchFacets({
   result,
   filter,
   open = false,
+  applyAction,
   t,
 }: {
   result: Pick<SearchResult, "facets"> | null;
   filter: SearchFilter;
   /** Whether the fields stand open at first. */
   open?: boolean;
+  applyAction?: string;
   t: OkfLabels;
 }) {
   const S = t.search;
@@ -277,6 +296,17 @@ export function SearchFacets({
     types.push({ value: filter.type, title: filter.type, count: 0 });
   }
   types.sort((a, b) => a.title.localeCompare(b.title));
+  const languages = (result?.facets.language ?? []).map(({ value, count }) => ({
+    value,
+    count,
+    title: value === "unknown" ? S.unknownLanguage : value,
+  }));
+  if (filter.language && !languages.some((l) => l.value === filter.language))
+    languages.push({
+      value: filter.language,
+      title: filter.language === "unknown" ? S.unknownLanguage : filter.language,
+      count: 0,
+    });
   const set = activeFilters(filter, t).length;
   return (
     <details className="okf-facets" open={open}>
@@ -285,7 +315,17 @@ export function SearchFacets({
       </summary>
       <fieldset className="okf-facets__body">
         <legend className="sr-only">{S.filters}</legend>
+        <p className="okf-facets__hint">{S.filterHint}</p>
         <div className="okf-facets__fields">
+          {(filter.language || languages.some((l) => l.value !== "unknown")) && (
+            <FacetSelect
+              name="language"
+              label={S.language}
+              any={S.any}
+              value={filter.language ?? null}
+              options={languages}
+            />
+          )}
           <FacetSelect
             name="type"
             label={S.type}
@@ -332,7 +372,7 @@ export function SearchFacets({
           {S.current}
         </label>
         <p className="okf-facets__hint">{S.currentHint}</p>
-        <button type="submit" className="okf-facets__apply">
+        <button type="submit" formAction={applyAction} className="okf-facets__apply">
           {S.apply}
         </button>
       </fieldset>
@@ -348,7 +388,15 @@ function kindText(hit: Hit, t: OkfLabels): string {
 }
 
 /** The hits: title as link, bundle and place in the outline, type, markers, excerpt. */
-export function SearchHits({ hits, t }: { hits: Hit[]; t: OkfLabels }) {
+export function SearchHits({
+  hits,
+  t,
+  shortTitles,
+}: {
+  hits: Hit[];
+  t: OkfLabels;
+  shortTitles?: ReadonlyMap<string, string | undefined>;
+}) {
   if (hits.length === 0) return null;
   return (
     <ul className="okf-hits" aria-label={t.search.results}>
@@ -359,18 +407,33 @@ export function SearchHits({ hits, t }: { hits: Hit[]; t: OkfLabels }) {
               {format(t.search.replacementFor, { title: h.replacementFor })}
             </p>
           )}
+          <p className="mb-1 flex flex-wrap items-center gap-2 text-sm font-medium wrap-anywhere">
+            {h.language && (
+              <span className="rounded-okf border border-okf-line px-2 text-xs uppercase">
+                {h.language}
+              </span>
+            )}
+            {shortTitles?.get(h.bundle) && <strong>{shortTitles.get(h.bundle)} · </strong>}
+            {h.bundleTitle}
+          </p>
           <h2 className="okf-hit__title">
-            <Link href={h.href}>{h.title}</Link>
+            <Link href={h.href}>
+              {h.title}
+              <span className="sr-only">
+                {" "}
+                · {h.bundleTitle}
+                {h.language ? ` (${h.language})` : ""}
+              </span>
+            </Link>
           </h2>
           <p className="okf-hit__place">
-            {h.bundleTitle}
             {h.location.map((name, i) => (
               <Fragment key={i}>
-                <span aria-hidden> › </span>
+                {i > 0 && <span aria-hidden> › </span>}
                 {name}
               </Fragment>
             ))}
-            {" · "}
+            {h.location.length > 0 && " · "}
             {kindText(h, t)}
           </p>
           <CompactMarkers markers={h.markers} t={t} />

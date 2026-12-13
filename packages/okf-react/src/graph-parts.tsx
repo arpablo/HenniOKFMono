@@ -71,22 +71,37 @@ export function GraphLegend({ types, t }: { types: GraphType[]; t: Pick<OkfLabel
 export function GraphList({
   data,
   open = false,
+  query = "",
+  onOpenChange,
   t,
 }: {
   data: GraphData;
   /** Open from the start, such as where no drawing is possible. */
   open?: boolean;
+  query?: string;
+  onOpenChange?: (open: boolean) => void;
   t: Pick<OkfLabels, "graph">;
 }) {
   const G = t.graph;
   const { out, into } = degreesOf(data);
-  const rows = [...data.nodes].sort((a, b) => a.title.localeCompare(b.title, "en"));
+  const term = query.trim().toLowerCase();
+  const rows = data.nodes
+    .filter((n) => n.title.toLowerCase().includes(term))
+    .sort((a, b) => a.title.localeCompare(b.title, "en"));
   return (
-    <details className="okf-graph-list" open={open}>
+    <details
+      className="okf-graph-list"
+      open={open}
+      onToggle={onOpenChange ? (e) => onOpenChange(e.currentTarget.open) : undefined}
+    >
       <summary className="okf-graph-list__summary">
-        {G.list}{" "}
+        {open && onOpenChange ? G.drawing : G.list}{" "}
         <span className="okf-graph-list__count">
-          ({format(G.count, { pages: data.nodes.length, links: data.edges.length })})
+          {term ? (
+            <span aria-live="polite">({rows.length})</span>
+          ) : (
+            <>({format(G.count, { pages: data.nodes.length, links: data.edges.length })})</>
+          )}
         </span>
       </summary>
       <div className="okf-graph-list__frame">
@@ -104,6 +119,13 @@ export function GraphList({
             </tr>
           </thead>
           <tbody>
+            {rows.length === 0 && (
+              <tr>
+                <td colSpan={4} role="status">
+                  {G.noMatch}
+                </td>
+              </tr>
+            )}
             {rows.map((n) => (
               <tr key={n.id} data-node={n.id}>
                 <td>

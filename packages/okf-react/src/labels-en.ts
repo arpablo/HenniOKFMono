@@ -19,7 +19,7 @@ export const okfEn = {
     tocClose: "close",
     tocButton: "Contents",
     panel: {
-      open: "About the page",
+      open: "Page details",
       views: "Views of the panel",
       details: "Details",
       graph: "Graph",
@@ -177,6 +177,10 @@ export const okfEn = {
     malformed: "Review date malformed",
   },
   concept: {
+    technical: "Technical details",
+    copy: "Copy ID",
+    copied: "Copied",
+    copyFailed: "Copy failed",
     title: "Concept",
     id: "Concept id",
     revision: "Revision",
@@ -348,6 +352,8 @@ export const okfEn = {
     noError: "none",
   },
   search: {
+    language: "Content language",
+    unknownLanguage: "Unknown",
     suggestions: "Suggestions",
     fieldHint:
       "Arrow keys choose a suggestion, Enter opens it or the search page, Escape closes.",
@@ -361,6 +367,8 @@ export const okfEn = {
     countRangeIn: "{n} results in {where}, {from} to {to} shown",
     noneIn: "No results for “{q}” in {where}.",
     everywhere: "all bundles",
+    filterHint:
+      "Trust indicates who checked a page. Review indicates whether another check is due.",
     filterButton: "Filter",
     filterButtonCount: "Filter ({n})",
     apply: "Apply",
@@ -401,7 +409,7 @@ export const okfEn = {
     scope: {
       label: "Search in",
       all: "All bundles",
-      choose: "Choose",
+      choose: "Choose bundles",
       folders: "Folders, with their subfolders",
       bundles: "Bundles",
       folder: "Folder",
@@ -412,6 +420,8 @@ export const okfEn = {
     },
   },
   graph: {
+    drawing: "Graph",
+    noMatch: "No matching pages",
     count: "{pages} pages, {links} links",
     tooMany: "This bundle holds more than {n} pages; the graph shows at most {n}.",
     empty: "No page to show.",

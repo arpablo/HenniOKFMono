@@ -302,3 +302,11 @@ when an unexpected error occurs. New entries with date.
   application, which the image leaves out. `.next/static` and `public/`
   are not copied by Next.js.
 
+
+## Mobile navigation and search (2026-12-13)
+
+- Two manuals can have identical page titles and differ only at the end of
+  their bundle names. Test long names at 320 pixels and keep the source
+  in the accessible name of each result.
+- The welcome cookie fixture is scoped to localhost. A test server on a
+  different host needs a matching cookie domain in its test copy.

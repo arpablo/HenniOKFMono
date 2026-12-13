@@ -16,6 +16,7 @@ import {
 } from "../src/lib/addresses";
 import { NotConfigured, readConfig } from "../src/lib/config";
 import { FOLDER_LIMITS, FolderTree, checkFolders, outlineFolders } from "../src/lib/folders";
+import { shortTitle } from "../src/lib/short-title";
 import { imageType } from "../src/lib/images";
 import { currentLibrary, readNow, resetLibrary } from "../src/lib/library";
 import { loadLibrary, onlyBundle } from "../src/lib/load";
@@ -151,7 +152,22 @@ describe("the library file", () => {
   });
 });
 
+describe("compact manual titles", () => {
+  it("uses only an explicit single-line publisher title", () => {
+    expect(shortTitle({ "x-okf-viewer-short-title": " Fina S1 " })).toBe("Fina S1");
+    expect(shortTitle({ "x-okf-viewer-short-title": "a\nb" })).toBeUndefined();
+    expect(shortTitle({ title: "Manual S2" })).toBeUndefined();
+  });
+});
 describe("the folders", () => {
+  it("accepts a short folder description and rejects multiline input", () => {
+    const { folders, errors } = checkFolders([
+      { id: "a", name: "One", description: "  Manuals  " },
+      { id: "b", name: "Two", description: "line\nbreak" },
+    ]);
+    expect(folders.map((f) => f.description)).toEqual(["Manuals"]);
+    expect(errors).toHaveLength(1);
+  });
   it("keep three levels, unique ids and unique names among siblings", () => {
     const { folders, errors } = checkFolders([
       { id: "a", name: "A" },

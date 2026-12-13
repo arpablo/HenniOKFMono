@@ -1753,4 +1753,14 @@ On 2026-12-08, confirmed with decision 47:
   safety messages. The signal word still comes from the labels, in the
   language of the reader, and not from the bundle.
 
-The next determination gets the letters GG.
+- **GG. Source names and the reading bar** (2026-12-13, unconfirmed).
+  The viewer accepts an optional `x-okf-viewer-short-title` in the front
+  matter of the root index. It takes one line of up to 80 characters.
+  Search shows it beside the full source name. The mobile bar uses it
+  when available and otherwise wraps the original title. Folder entries
+  in the library file accept a one-line `description` of up to 240
+  characters. The language filter uses the effective language recorded
+  for each page. Pages with no such value stay available under
+  `language=unknown`. The interface language never filters documents.
+
+The next determination gets the letters HH.

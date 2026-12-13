@@ -1,3 +1,4 @@
+import { shortTitle } from "../lib/short-title";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -261,6 +262,7 @@ export function ReadingPage({
       />
       {page.scp && (
         <ConceptPanel
+          locale={locale}
           scp={page.scp}
           relations={pageRelations(slug, page.pageId)}
           copies={copies ?? undefined}
@@ -330,6 +332,7 @@ export function ReadingPage({
     <ReadingLayout
       sections={toc}
       bundleTitle={bundle.title}
+      shortTitle={shortTitle(bundle.frontMatter)}
       bundleHref={nav.bundle.href}
       current={nav.position}
       storageKey="okf-bundle-viewer:toc-collapsed"

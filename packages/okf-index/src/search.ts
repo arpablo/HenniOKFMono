@@ -149,6 +149,7 @@ export function replacementOf(page: PageRow): PageRow | null {
 }
 
 export type SearchFilter = {
+  language?: string | null;
   /** One bundle by its slug. */
   bundle?: string | null;
   /** A set of slugs, such as those of a folder and its subfolders. */
@@ -168,6 +169,7 @@ export function hasFacet(f: SearchFilter): boolean {
 
 /** Where a hit stands. */
 export type Hit = {
+  language?: string | null;
   bundle: string;
   bundleTitle: string;
   pageId: string;
@@ -194,6 +196,7 @@ export type SearchResult = {
   bundles: FacetCount[];
   /** The values of the facets among the hits after bundle, folder and "Current only". */
   facets: {
+    language: FacetCount[];
     type: FacetCount[];
     status: FacetCount[];
     tier: FacetCount[];
@@ -222,7 +225,7 @@ const EMPTY: SearchResult = {
   hits: [],
   total: 0,
   bundles: [],
-  facets: { type: [], status: [], tier: [], stale: [] },
+  facets: { language: [], type: [], status: [], tier: [], stale: [] },
 };
 
 function count(list: Candidate[], value: (c: Candidate) => string | null): FacetCount[] {
@@ -305,13 +308,16 @@ export function search(
 
   if (filter.current) list = currentOnly(list, now);
 
+  const language = (c: Candidate) => c.page.scp?.lang ?? "unknown";
   const facets = {
+    language: count(list, language),
     type: count(list, (c) => (c.facts ? c.page.type : null)),
     status: count(list, (c) => c.facts?.status ?? null),
     tier: count(list, (c) => c.facts?.tier ?? null),
     stale: count(list, (c) => c.facts?.stale ?? null),
   };
 
+  if (filter.language) list = list.filter((c) => language(c) === filter.language);
   if (hasFacet(filter)) {
     list = list.filter(
       (c) =>
@@ -326,6 +332,7 @@ export function search(
   const hits = list.slice(offset, offset + limit).map((c): Hit => ({
     bundle: c.page.bundle,
     bundleTitle: c.bundleTitle,
+    language: c.page.scp?.lang ?? null,
     pageId: c.page.pageId,
     title: c.page.title,
     href: pageHrefOf(c.page.bundle, c.page.route),
@@ -453,6 +460,7 @@ export function readFilter(params: {
   };
   return {
     bundle: one("bundle"),
+    language: one("language"),
     type: one("type"),
     status: one("status", STATUS_VALUES),
     tier: one("tier", TRUST_TIERS),

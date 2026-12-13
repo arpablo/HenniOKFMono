@@ -20,7 +20,7 @@ export const en = {
     about: "About this viewer",
     welcome: "Introduction",
     footerMenu: "Footer",
-    language: "Language",
+    language: "Interface language",
     languages: { en: "English", de: "Deutsch" },
     footer: "Shows bundles in the Open Knowledge Format",
     notFound: "This page does not exist in this viewer.",
@@ -73,6 +73,8 @@ export const en = {
       "The library file names no source with a bundle that could be read. The page “About this viewer” names the reason.",
   },
   home: {
+    all: "All bundles",
+    sample: "Try",
     folders: "Folders",
     bundles: "Bundles",
     intro: "{n} bundles in the Open Knowledge Format.",
@@ -137,7 +139,7 @@ export const en = {
   searchPage: {
     title: "Search",
     field: "Search all bundles",
-    placeholder: "Search the bundles",
+    placeholder: "Search…",
     submit: "Search",
     apply: "Apply filters",
     intro: "Every page of every bundle, with its title, description, tags and text.",
@@ -165,7 +167,7 @@ export const en = {
     newsTag: "OKF v0.3",
     news: "Every rule for readers of the Open Knowledge Format",
     forAgents: "For AI agents",
-    meta: "Free to read, no account needed|English and German|Docker image or npm",
+    meta: "Free to read, no account needed|English and German",
     facts: {
       roles: "roles",
       styles: "style variants",
@@ -197,7 +199,7 @@ export const en = {
         },
       },
     },
-    toApp: "To the app",
+    toApp: "Open library",
     tour: "Take the tour",
     band: "OKF bundles|Trust tiers|Provenance|Full-text search|Folders|Git sources|Tag cloud|Graph|Comments|MCP|Passkeys|Style variants",
     rolesTitle: "Where do you start?",
@@ -231,7 +233,7 @@ export const en = {
       read: {
         roof: "Reading",
         title: "Markdown in, website out",
-        text: "Point the viewer at a folder of Markdown pages in the Open Knowledge Format and you get a website: the contents on the left, the page in the middle, the way to the previous and the next page at the end. The panel About the page shows its details and its neighbours in a graph.",
+        text: "Point the viewer at a folder of Markdown pages in the Open Knowledge Format and you get a website: the contents on the left, the page in the middle, the way to the previous and the next page at the end. The panel Page details shows its details and its neighbours in a graph.",
         where: "Start page|Bundles|Every page",
         alt: "A reading desk with an open bundle of pages",
       },
@@ -239,7 +241,7 @@ export const en = {
         roof: "Trust",
         title: "Who checked this page?",
         text: "A page in OKF can say who wrote it and who checked it. The viewer turns that into a badge below the title: human-reviewed, machine-confirmed or unverified. Only a check after the last change counts. The viewer never hides a page because of it; it only makes sure you can see it.",
-        where: "Below every title|About the page|Search filters",
+        where: "Below every title|Page details|Search filters",
         alt: "A stack of white pages in a steel tray, a walnut stamp beside a single sheet",
       },
       find: {

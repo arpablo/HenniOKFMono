@@ -76,19 +76,22 @@ export default async function Layout({ children }: { children: ReactNode }) {
           {t.app.skip}
         </a>
         <header className="okf-shell-header sticky top-0 z-40 border-b">
-          <div className="mx-auto flex max-w-okf-page items-center justify-between gap-4 px-6 py-5">
-            <Link href="/" className="site-brand text-okf-ink">
+          <div className="mx-auto flex max-w-okf-page items-center justify-between gap-1 px-2 py-2 md:gap-4 md:px-6 md:py-5">
+            <Link
+              href="/"
+              className="site-brand text-okf-ink max-md:inline-flex max-md:items-center max-md:text-base"
+            >
               {/* The mark is decoration: the word names the link. */}
               <img
                 src="/icons/icon.svg"
                 alt=""
                 width={28}
                 height={28}
-                className="site-brand__mark"
+                className="site-brand__mark max-md:mr-1 max-md:size-6 max-md:shrink-0"
               />
               <span data-shell="title">{shell.title}</span>
             </Link>
-            <div className="flex items-center gap-5 md:gap-6">
+            <div className="flex items-center gap-0 md:gap-6">
               <HeaderSearch
                 texts={{
                   title: t.app.search,

@@ -15,7 +15,7 @@ export const okfDe: OkfLabels = {
     tocClose: "schließen",
     tocButton: "Inhalt",
     panel: {
-      open: "Zur Seite",
+      open: "Seitendetails",
       views: "Ansichten des Panels",
       details: "Details",
       graph: "Graph",
@@ -175,6 +175,10 @@ export const okfDe: OkfLabels = {
     malformed: "Prüfdatum nicht lesbar",
   },
   concept: {
+    technical: "Technische Details",
+    copy: "ID kopieren",
+    copied: "Kopiert",
+    copyFailed: "Kopieren fehlgeschlagen",
     title: "Konzept",
     id: "Konzept-ID",
     revision: "Revision",
@@ -346,6 +350,8 @@ export const okfDe: OkfLabels = {
     noError: "keiner",
   },
   search: {
+    language: "Inhaltssprache",
+    unknownLanguage: "Unbekannt",
     suggestions: "Vorschläge",
     fieldHint:
       "Pfeiltasten wählen einen Vorschlag, Enter öffnet ihn oder die Suchseite, Escape schließt.",
@@ -359,6 +365,8 @@ export const okfDe: OkfLabels = {
     countRangeIn: "{n} Treffer in {where}, {from} bis {to} gezeigt",
     noneIn: "Keine Treffer für „{q}“ in {where}.",
     everywhere: "allen Bundles",
+    filterHint:
+      "Vertrauen zeigt, wer eine Seite geprüft hat. Prüfung zeigt, ob die nächste Kontrolle fällig ist.",
     filterButton: "Filter",
     filterButtonCount: "Filter ({n})",
     apply: "Anwenden",
@@ -399,7 +407,7 @@ export const okfDe: OkfLabels = {
     scope: {
       label: "Suchen in",
       all: "Alle Bundles",
-      choose: "Auswählen",
+      choose: "Bundles wählen",
       folders: "Ordner, mit ihren Unterordnern",
       bundles: "Bundles",
       folder: "Ordner",
@@ -410,6 +418,8 @@ export const okfDe: OkfLabels = {
     },
   },
   graph: {
+    drawing: "Graph",
+    noMatch: "Keine passenden Seiten",
     count: "{pages} Seiten, {links} Verweise",
     tooMany: "Dieses Bundle umfasst mehr als {n} Seiten; der Graph zeigt höchstens {n}.",
     empty: "Keine Seite zu zeigen.",

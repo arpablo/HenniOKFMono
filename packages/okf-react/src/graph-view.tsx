@@ -1,6 +1,6 @@
 import { GRAPH_LIMIT, type GraphData } from "@okfmono/okf-index/graph-model";
 import { GraphCanvas } from "./graph-canvas";
-import { GraphLegend, GraphList } from "./graph-parts";
+import { GraphLegend } from "./graph-parts";
 import { format } from "./i18n";
 import type { OkfLabels } from "./labels-en";
 
@@ -41,7 +41,6 @@ export function GraphView({
       {/* Only the labels of the graph go to the browser. */}
       <GraphCanvas data={data} height={height} t={{ graph: G }} />
       <GraphLegend types={data.types} t={t} />
-      <GraphList data={data} t={t} />
     </div>
   );
 }

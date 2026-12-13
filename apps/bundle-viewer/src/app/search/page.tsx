@@ -1,3 +1,4 @@
+import { shortTitle } from "../../lib/short-title";
 import type { Metadata } from "next";
 import { readFilter, search } from "@okfmono/okf-index/search";
 import {
@@ -68,6 +69,9 @@ export default async function SearchPage({ searchParams }: Props) {
   // Removing something starts again on the first page.
   const without = (names: readonly string[]) =>
     href(Object.fromEntries([...names, "page"].map((n) => [n, null])));
+  const shortTitles = new Map(
+    loaded.library.bundles.map((b) => [b.slug, shortTitle(b.frontMatter)]),
+  );
   const options = scopeOptions(loaded.library);
   const folderName = new Map(options.folders.map((f) => [f.id, f.name]));
   const bundleTitle = new Map(options.bundles.map((b) => [b.slug, b.title]));
@@ -142,6 +146,7 @@ export default async function SearchPage({ searchParams }: Props) {
             t={t}
           />
         </div>
+        <ActiveFilters filter={filter} href={without} t={t} />
         {result && (
           <ResultCount
             q={q}
@@ -152,8 +157,8 @@ export default async function SearchPage({ searchParams }: Props) {
             t={t}
           />
         )}
-        <ActiveFilters filter={filter} href={without} t={t} />
         <SearchFacets
+          applyAction="/search#search-results"
           // A new address starts from its own filters, not from the fields as they were.
           key={FILTER_FIELDS.map((f) => String(filter[f] ?? "")).join("/")}
           result={result}
@@ -164,7 +169,7 @@ export default async function SearchPage({ searchParams }: Props) {
       {result && (
         <>
           <WiderSearch ways={wider} t={t} />
-          <SearchHits hits={result.hits} t={t} />
+          <SearchHits shortTitles={shortTitles} hits={result.hits} t={t} />
           <Paging page={page} pages={pages} href={(n) => href({ page: String(n) })} t={t} />
         </>
       )}

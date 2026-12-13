@@ -75,6 +75,7 @@ function entryOf(f: Folder) {
   return {
     id: f.id,
     name: f.name,
+    ...(f.description ? { description: f.description } : {}),
     ...(f.parent ? { parent: f.parent } : {}),
     ...(f.image ? { image: f.image } : {}),
     bundles: f.bundles,

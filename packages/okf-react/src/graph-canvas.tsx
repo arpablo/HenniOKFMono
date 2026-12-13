@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { GraphData } from "@okfmono/okf-index/graph-model";
+import { GraphList } from "./graph-parts";
 import { format } from "./i18n";
 import type { OkfLabels } from "./labels-en";
 
@@ -73,6 +74,9 @@ export function GraphCanvas({ data, focus, height = 640, local = false, t }: Gra
   const container = useRef<HTMLDivElement>(null);
   const controls = useRef<Controls | null>(null);
   const [failed, setFailed] = useState(false);
+  const [list, setList] = useState(false);
+  const nodeInfo = useRef<HTMLSpanElement>(null);
+  const search = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [full, setFull] = useState(false);
 
@@ -141,6 +145,7 @@ export function GraphCanvas({ data, focus, height = 640, local = false, t }: Gra
           size: local && n.id === focus ? nodeSize(n.degree) * 1.5 : nodeSize(n.degree),
           color: colours[n.slot] ?? colours.none,
           label: n.title,
+          pageType: n.type ?? t.graph.noType,
           href: n.href,
           // The styles below get the attributes only; they need the key.
           key: n.id,
@@ -172,6 +177,7 @@ export function GraphCanvas({ data, focus, height = 640, local = false, t }: Gra
       // A local graph dims nothing at rest: all its pages belong to the page.
       const resting = !local && focus && graph.hasNode(focus) ? around(focus) : null;
       const allLabels = local && graph.order <= LABELS_ALL;
+      let selected = resting;
       let active: Set<string> | null = resting;
 
       let renderer: InstanceType<typeof Sigma>;
@@ -181,7 +187,7 @@ export function GraphCanvas({ data, focus, height = 640, local = false, t }: Gra
             // Sizes in pixels of the screen, whatever the spread of the layout.
             itemSizesReference: "screen",
             labelRenderedSizeThreshold: 7,
-            labelDensity: 0.4,
+            labelDensity: 0.18,
             zoomDuration: duration,
             doubleClickZoomingDuration: duration,
             inertiaDuration: calm ? 0 : 200,
@@ -200,7 +206,7 @@ export function GraphCanvas({ data, focus, height = 640, local = false, t }: Gra
               labelFont: font,
               labelVisibility: (a, s) =>
                 s.isHovered ||
-                (active !== null && active.has(a.key as string) && active.size < 40)
+                (active !== null && active.has(a.key as string) && active.size <= 3)
                   ? "visible"
                   : active !== null && !active.has(a.key as string)
                     ? "hidden"
@@ -229,11 +235,17 @@ export function GraphCanvas({ data, focus, height = 640, local = false, t }: Gra
       const camera = renderer.getCamera();
       const refresh = () => renderer.refresh();
       renderer.on("enterNode", ({ node }) => {
+        if (nodeInfo.current)
+          nodeInfo.current.textContent =
+            graph.getNodeAttribute(node, "label") +
+            " · " +
+            graph.getNodeAttribute(node, "pageType");
         active = around(node);
         refresh();
       });
       renderer.on("leaveNode", () => {
-        active = resting;
+        if (nodeInfo.current) nodeInfo.current.textContent = "";
+        active = selected;
         refresh();
       });
       renderer.on("clickNode", ({ node }) => {
@@ -252,19 +264,22 @@ export function GraphCanvas({ data, focus, height = 640, local = false, t }: Gra
         find: (text: string) => {
           const wanted = text.trim().toLowerCase();
           if (!wanted) {
-            active = resting;
+            selected = resting;
+            active = selected;
             refresh();
             return;
           }
           const matches = graph.filterNodes((_k, a) =>
             String(a.label).toLowerCase().includes(wanted),
           );
-          active = new Set(matches);
+          selected = new Set(matches);
+          active = selected;
           refresh();
           const first = matches[0] ? renderer.getNodeDisplayData(matches[0]) : undefined;
           if (first) void camera.animate({ x: first.x, y: first.y, ratio: 0.5 }, { duration });
         },
       };
+      if (search.current?.value) controls.current.find(search.current.value);
       cleanup = () => {
         controls.current = null;
         renderer.kill();
@@ -276,7 +291,7 @@ export function GraphCanvas({ data, focus, height = 640, local = false, t }: Gra
       killed = true;
       cleanup?.();
     };
-  }, [data, focus, local, router]);
+  }, [data, focus, local, router, list, t.graph.noType]);
 
   const pages = data.nodes.length;
   const links = data.edges.length;
@@ -289,6 +304,7 @@ export function GraphCanvas({ data, focus, height = 640, local = false, t }: Gra
           <span className="sr-only">{G.search}</span>
           <input
             type="search"
+            ref={search}
             value={query}
             placeholder={G.search}
             onChange={(e) => {
@@ -298,15 +314,19 @@ export function GraphCanvas({ data, focus, height = 640, local = false, t }: Gra
           />
         </label>
         <div className="okf-graph__zoom" role="group" aria-label={G.view}>
-          <button type="button" onClick={() => controls.current?.zoomIn()}>
-            {G.zoomIn}
-          </button>
-          <button type="button" onClick={() => controls.current?.zoomOut()}>
-            {G.zoomOut}
-          </button>
-          <button type="button" onClick={() => controls.current?.fit()}>
-            {G.fit}
-          </button>
+          {!list && (
+            <>
+              <button type="button" onClick={() => controls.current?.zoomIn()}>
+                {G.zoomIn}
+              </button>
+              <button type="button" onClick={() => controls.current?.zoomOut()}>
+                {G.zoomOut}
+              </button>
+              <button type="button" onClick={() => controls.current?.fit()}>
+                {G.fit}
+              </button>
+            </>
+          )}
           {local && (
             <button type="button" aria-pressed={full} onClick={() => setFull(!full)}>
               {full ? G.smaller : G.larger}
@@ -314,7 +334,16 @@ export function GraphCanvas({ data, focus, height = 640, local = false, t }: Gra
           )}
         </div>
       </div>
-      {failed ? (
+      {!local && (
+        <GraphList data={data} t={t} open={list} query={query} onOpenChange={setList} />
+      )}
+      {!list && (
+        <span
+          ref={nodeInfo}
+          className="pointer-events-none absolute z-10 rounded-okf bg-okf-canvas px-2 text-sm empty:hidden"
+        />
+      )}
+      {list ? null : failed ? (
         <p className="okf-graph__failed" role="status">
           {G.noWebgl}
         </p>

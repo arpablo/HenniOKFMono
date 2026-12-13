@@ -108,6 +108,16 @@ describe("legend and list from the graph of a bundle", () => {
     for (const n of g.nodes) expect(out).toContain(`href="${n.href}"`);
   });
 
+  it("filters the graph list by title and shows an empty state", () => {
+    const g = bundleGraph("okf-acme-retail")!;
+    const out = html(<GraphList data={g} query="  ReVeNuE " open t={en} />);
+    expect(out).toContain("Revenue");
+    expect(out).not.toContain("Gross Margin");
+    expect(html(<GraphList data={g} query="nonexistent title" open t={en} />)).toContain(
+      en.graph.noMatch,
+    );
+  });
+
   it("other types share the last colour and are named", () => {
     const types = Array.from({ length: 12 }, (_, i) => ({
       type: `T${i}`,

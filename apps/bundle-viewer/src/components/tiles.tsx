@@ -109,6 +109,7 @@ export function FolderGrid({
             image={image ? folderImageAddress(f.id, image.version) : FOLDER_PHOTO}
             kind={t.tiles.folder}
             title={f.name}
+            description={f.description}
             extent={folderExtent(tree.under(f.id).length, tree.bundles(f.id).length, t)}
             data={{ "data-folder": f.id }}
           />
@@ -273,7 +274,7 @@ export function FolderCards({
             image={image ? folderImageAddress(f.id, image.version) : null}
             symbol={<FolderSymbol />}
             title={f.name}
-            description={names.length ? contentsText(names, t) : null}
+            description={f.description ?? (names.length ? contentsText(names, t) : null)}
             extent={folderExtent(under.length, bundles.length, t)}
             data={{ "data-folder": f.id }}
           />

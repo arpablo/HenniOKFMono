@@ -328,3 +328,9 @@ State: 2026-12-06.
 ## Frame
 
 `package.json` (workspaces, scripts), `package-lock.json`, `tsconfig.json`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.editorconfig`, `.nvmrc`, `.gitignore`, `.github/workflows/check.yml`, `.github/workflows/image.yml`, `.github/workflows/sync.yml`, `INSTALL.md`, `LICENSE`, `NOTICE`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `apps/README.md`, `knowledge/` (34 files), `manuals/` (two bundles: `henniokf-quickstart`, 12 pages and `images/`; `henniokf-manual`, 33 pages and `images/`, the screenshots of `scripts/manual-screenshots.mjs`).
+
+## Reader interface additions (2026-12-13)
+
+- `apps/bundle-viewer/src/lib/short-title.ts` reads an optional publisher title.
+- `packages/okf-react/src/copy-id.tsx` copies a concept identifier and reports the result.
+- `OptimizeUI.md` and `docs/ui-audit/` document the interface before these changes.

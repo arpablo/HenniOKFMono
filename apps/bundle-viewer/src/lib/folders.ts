@@ -14,6 +14,7 @@ export const FOLDER_LIMITS = { count: 200, name: 60, depth: 3, id: 40, image: 10
 export type Folder = {
   id: string;
   name: string;
+  description?: string;
   parent: string | null;
   /** The cover image, a path relative to the library file, or null. */
   image: string | null;
@@ -24,7 +25,7 @@ export type Folder = {
 /** A folder on a circle of parents. */
 const CIRCLE = "circle";
 
-const FIELDS = ["id", "name", "parent", "image", "bundles"];
+const FIELDS = ["id", "name", "description", "parent", "image", "bundles"];
 
 type Checked = { ok: true; folder: Folder } | { ok: false; reason: string };
 
@@ -47,6 +48,9 @@ function checkOne(input: unknown): Checked {
   if (!name || name.length > FOLDER_LIMITS.name || /[\r\n]/.test(name)) {
     return fail(`name: 1 to ${FOLDER_LIMITS.name} characters on one line.`);
   }
+  const description = raw.description ?? "";
+  if (typeof description !== "string" || description.length > 240 || /[\r\n]/.test(description))
+    return fail("description: up to 240 characters on one line.");
   const parent = raw.parent === undefined || raw.parent === null ? "" : raw.parent;
   if (typeof parent !== "string") return fail("parent: the id of another folder.");
   const image = raw.image === undefined || raw.image === null ? "" : raw.image;
@@ -67,6 +71,7 @@ function checkOne(input: unknown): Checked {
     folder: {
       id,
       name,
+      ...(description.trim() ? { description: description.trim() } : {}),
       parent: parent.trim() || null,
       image: image.trim() || null,
       bundles: [...new Set((bundles as string[]).map((b) => b.trim()).filter(Boolean))],

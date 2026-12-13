@@ -202,6 +202,7 @@ function TocList({
 export function ReadingLayout({
   sections,
   bundleTitle,
+  shortTitle,
   bundleHref,
   current,
   storageKey,
@@ -213,6 +214,7 @@ export function ReadingLayout({
 }: {
   sections: TocSectionView[];
   bundleTitle: string;
+  shortTitle?: string;
   bundleHref: string;
   /** Where the current page stands in the order of the bundle, for the reading bar. */
   current: { number: number; count: number } | null;
@@ -305,12 +307,17 @@ export function ReadingLayout({
   // Opening moves the focus into the drawer; Escape closes it.
   useEffect(() => {
     if (!drawerOpen) return;
-    drawerRef.current?.focus();
+    const trigger = document.activeElement;
+    drawerRef.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setDrawerAt(null);
     };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      if (trigger instanceof HTMLElement && trigger.isConnected)
+        trigger.focus({ preventScroll: true });
+    };
   }, [drawerOpen]);
 
   return (
@@ -381,14 +388,15 @@ export function ReadingLayout({
       {/* Narrow: the reading bar that stays below the header, with its button. */}
       <div
         style={{ top: barTop }}
-        className="sticky z-30 -mx-6 mb-6 border-b border-okf-line bg-okf-canvas/95 px-6 py-2 backdrop-blur lg:hidden"
+        className="sticky z-30 -mx-6 mb-6 border-b border-okf-line bg-okf-canvas/95 px-4 py-1 backdrop-blur lg:hidden"
       >
-        <div className="flex items-center gap-2 text-sm text-okf-muted">
+        <div className="flex flex-wrap items-center gap-x-2 text-sm text-okf-muted">
           <Link
             href={bundleHref}
-            className="min-w-0 truncate text-okf-ink hover:text-okf-accent"
+            title={bundleTitle}
+            className="min-w-0 flex-1 wrap-anywhere text-okf-ink hover:text-okf-accent max-sm:basis-full"
           >
-            {bundleTitle}
+            {shortTitle ?? bundleTitle}
           </Link>
           {/* On a phone the bar has room for the bundle and the two buttons only. */}
           {current && (
@@ -403,7 +411,7 @@ export function ReadingLayout({
               </span>
             </span>
           )}
-          <span aria-hidden className="ml-auto text-okf-faint sm:ml-0">
+          <span aria-hidden className="hidden text-okf-faint sm:inline">
             |
           </span>
           <button
@@ -412,7 +420,7 @@ export function ReadingLayout({
             aria-expanded={drawerOpen}
             aria-controls="reading-toc"
             aria-label={labels.toc}
-            className="shrink-0 font-medium text-okf-accent"
+            className="min-h-11 min-w-11 shrink-0 font-medium text-okf-accent"
           >
             {labels.tocButton}
           </button>
@@ -423,7 +431,7 @@ export function ReadingLayout({
               </span>
               <PagePanelButton
                 label={panel.labels.open}
-                className="shrink-0 font-medium text-okf-accent"
+                className="min-h-11 min-w-11 shrink-0 font-medium text-okf-accent"
               />
             </>
           )}
@@ -460,13 +468,13 @@ export function ReadingLayout({
                 {labels.close}
               </button>
             </div>
-            {aside}
             <TocList
               sections={sections}
               foldable={foldable}
               labels={labels}
               onNavigate={() => setDrawerOpen(false)}
             />
+            <div className="mt-6 border-t border-okf-line pt-4">{aside}</div>
           </div>
         </div>
       )}

@@ -100,6 +100,18 @@ describe("with the fixtures in the index", () => {
     expect(r.total).toBeGreaterThan(1);
   });
 
+  it("keeps pages without language metadata available through a separate filter", () => {
+    const filter = readFilter(new URLSearchParams("language=unknown"));
+    const all = search("shade", {}, 50, 0, NOW)!;
+    expect(all.total).toBeGreaterThan(0);
+    expect(search("shade", filter, 50, 0, NOW)!.total).toBe(all.total);
+    const german = search("shade", { language: "de" }, 50, 0, NOW)!;
+    expect(german.total).toBe(0);
+    expect(german.facets.language).toEqual([
+      { value: "unknown", title: "unknown", count: all.total },
+    ]);
+  });
+
   it("all terms must occur", () => {
     expect(search("revenue polish", {}, 50, 0, NOW)!.total).toBe(0);
   });

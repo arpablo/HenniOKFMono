@@ -136,7 +136,7 @@ test.describe("as a user", () => {
 
     // A pinned graph gives way to the thread for a while and comes back.
     await page.setViewportSize({ width: 1600, height: 1000 });
-    await page.getByRole("button", { name: "About the page" }).click();
+    await page.getByRole("button", { name: "Page details" }).click();
     await page.getByRole("button", { name: "Pin" }).click();
     const column = page.locator('[data-page-panel-mode="pinned"] aside');
     await column.getByRole("tab", { name: "Graph" }).click();

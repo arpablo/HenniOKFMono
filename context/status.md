@@ -774,3 +774,11 @@ bundles of an agent today, so this shows nowhere.
 - Sources: fetching from GitHub and Gitea over the network and with a
   token is not tested; downloading a zip file from an address is not part
   of the package.
+
+## 2026-12-13: reading and finding manuals
+
+The home page switches between folders and all bundles. Search shows
+source names before titles and supports a content language facet. The
+mobile reading bar wraps the source name and restores focus after the
+contents drawer closes. Page details put translations before technical
+identifiers. The graph and list share a title query. See determination GG.

@@ -20,8 +20,8 @@ test.describe("the first visit", () => {
     const cookie = (await context.cookies()).find((c) => c.name === "okf-welcome");
     expect(cookie?.value).toBe("seen");
     expect(cookie?.httpOnly).toBe(true);
-    // "To the app" leads to the start page, which now stays.
-    await page.getByRole("link", { name: "To the app" }).first().click();
+    // "Open library" leads to the start page, which now stays.
+    await page.getByRole("link", { name: "Open library" }).first().click();
     await expect(page).toHaveURL(/\/$/);
     await expect(page.locator("h1")).not.toContainText("Trust it.");
   });
@@ -104,7 +104,7 @@ test.describe("the page", () => {
     await context.addCookies([{ name: "okf-locale", value: "de", url: baseURL! }]);
     await page.goto("/welcome");
     await expect(page.locator("h1")).toContainText("Vertrauen.");
-    await expect(page.getByRole("link", { name: "Zur App" }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: "Bibliothek öffnen" }).first()).toBeVisible();
   });
 });
 

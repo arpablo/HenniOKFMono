@@ -1,6 +1,27 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("on a phone", () => {
+  test("the reading bar keeps the source visible and returns focus", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto("/bundles/lamp-manual/read/guide/care");
+    const trigger = page.getByRole("button", { name: "Contents", exact: true });
+    const title = page.locator('a[title="Lamp Manual"]:visible').first();
+    for (const suffix of ["S1", "S2"]) {
+      await title.evaluate((el, text) => {
+        el.textContent = text;
+      }, "A long product name shared by both manuals " + suffix);
+      expect(
+        await title.evaluate(
+          (el) => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight,
+        ),
+      ).toBe(true);
+    }
+    expect((await trigger.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await trigger.click();
+    await page.keyboard.press("Escape");
+    await expect(trigger).toBeFocused();
+  });
+
   test("the contents open as a drawer from the reading bar", async ({ page }) => {
     await page.goto("/bundles/lamp-manual/read/guide/care");
     await page.getByRole("button", { name: "Contents", exact: true }).click();
@@ -21,8 +42,8 @@ test.describe("on a phone", () => {
     await page.evaluate(() => window.scrollTo(0, 400));
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
     const before = await page.evaluate(() => window.scrollY);
-    await page.getByRole("button", { name: "About the page" }).click();
-    const panel = page.getByRole("dialog", { name: "About the page" });
+    await page.getByRole("button", { name: "Page details" }).click();
+    const panel = page.getByRole("dialog", { name: "Page details" });
     await expect(panel).toBeVisible();
     const box = await panel.boundingBox();
     const width = page.viewportSize()!.width;

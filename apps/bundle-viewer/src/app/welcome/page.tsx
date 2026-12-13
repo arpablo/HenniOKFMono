@@ -74,7 +74,7 @@ export default async function Welcome() {
               <BookIcon />
               {w.toApp}
             </Link>
-            <a href="#welcome-chapters" className="welcome-button">
+            <a href="#welcome-chapters" className="welcome-button welcome-button--quiet">
               <ArrowDownIcon />
               {w.tour}
             </a>
