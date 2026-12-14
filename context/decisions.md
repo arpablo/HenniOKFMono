@@ -457,7 +457,7 @@ On 2026-12-06:
     paragraphs and images. Of three proposals (the fields of the panel
     "Concept" as places, comments for every copy of a concept, a single
     button in the panel) the user chose the first. Comments stay with
-    their bundle as in decision 62. Determination GR.
+    their bundle as in decision 62. Determination GS.
 
 ## Determined by Claude, confirmed
 
@@ -1940,7 +1940,14 @@ On 2026-12-08, confirmed with decision 47:
   home page returns. A knowledge graph illustration stands in for a
   missing cover. The bookmark saves the bundle's opening page.
 
-- **GR. The places of the panel "Concept"** (decision 83, 2026-12-14,
+- **GR. Featuring from the reading page is a toggle** (2026-12-14,
+  unconfirmed). The link to Settings became an `okf-button` with
+  `aria-pressed` next to the bookmark, labelled "Feature on home page" or
+  "Remove from home page". It saves at once without leaving the page.
+  Taking off a bundle that is no longer featured leaves the current one
+  alone. Settings keeps the selection list for choosing and clearing.
+
+- **GS. The places of the panel "Concept"** (decision 83, 2026-12-14,
   unconfirmed). The places are the title (the concept as a whole), the
   translations, the copies, each relation and the technical details
   (id, revision, language). They are of the new kind `concept`. Their
@@ -1952,4 +1959,4 @@ On 2026-12-08, confirmed with decision 47:
   of the mode names the panel only on a page that has one. The comments
   are stored like the others, on the page in its bundle.
 
-The next determination gets the letters GS.
+The next determination gets the letters GT.

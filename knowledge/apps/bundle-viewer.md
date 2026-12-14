@@ -244,9 +244,12 @@ and its bundles. On a page of a bundle the bar above the table of contents
 names the folders the bundle stands in, each with its way, such as
 "Machines › Lamps".
 
-An admin selects one bundle under Settings → Featured bundle. The link
-"Feature bundle on home page" on a reading page preselects its bundle.
+An admin selects one bundle under Settings → Featured bundle.
 "Apply for everyone" shows the banner on the home page in every layout.
+On a reading page the admin finds the button "Feature on home page" next
+to the bookmark. It features that bundle at once and then reads "Remove
+from home page", which clears the choice again (`toggleFeatured()` of
+`src/app/settings/featured-action.ts`).
 "No featured bundle" restores the usual start page. The viewer stores
 the choice in `featured.json` in the data directory. When the bundle
 is missing or empty, the banner stays hidden.

@@ -15,7 +15,8 @@ export const en = {
     error: "Could not save the selection. Check the current bundle and try again.",
   },
   personal: {
-    feature: "Feature bundle on home page",
+    feature: "Feature on home page",
+    unfeature: "Remove from home page",
     save: "Bookmark",
     remove: "Remove bookmark",
     mode: "Reading mode",

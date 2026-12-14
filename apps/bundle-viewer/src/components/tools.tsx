@@ -2,6 +2,7 @@
 import { useContext, useEffect, useState, useTransition } from "react";
 import { ReadingMode } from "@okfmono/okf-react/page-panel";
 import { bookmark, visited, rememberSection } from "../app/reading-actions";
+import { toggleFeatured } from "../app/settings/featured-action";
 import type { Texts } from "../i18n/en";
 
 export function Tools({
@@ -13,12 +14,13 @@ export function Tools({
   bundle: string;
   route: string;
   labels: Texts["personal"];
-  state: { admin: boolean; saved: boolean; enabled: boolean } | null;
+  state: { admin: boolean; saved: boolean; enabled: boolean; featured?: boolean } | null;
 }) {
   const mode = useContext(ReadingMode);
   const [pending, start] = useTransition();
   const [error, setError] = useState(false);
   const [saved, setSaved] = useState(state?.saved);
+  const [featured, setFeatured] = useState(!!state?.featured);
   useEffect(() => {
     if (!state?.enabled) return;
     let closed = false;
@@ -97,12 +99,25 @@ export function Tools({
         </>
       )}
       {state?.admin && (
-        <a
-          href={"/settings?feature=" + encodeURIComponent(bundle) + "#featured"}
-          className="okf-link"
+        <button
+          className="okf-button"
+          type="button"
+          disabled={pending}
+          aria-pressed={featured}
+          onClick={() =>
+            start(async () => {
+              setError(false);
+              try {
+                if (await toggleFeatured(bundle, !featured)) setFeatured(!featured);
+                else setError(true);
+              } catch {
+                setError(true);
+              }
+            })
+          }
         >
-          {l.feature}
-        </a>
+          {featured ? l.unfeature : l.feature}
+        </button>
       )}
       {error && <span role="alert">{l.error}</span>}
     </div>

@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-14
+* **Update**: on a reading page the [OKF Viewer](apps/bundle-viewer.md) gives the admin a button that features the bundle on the home page and takes it off again, in place of the link to Settings (determination GR).
 * **Update**: comments on the fields of a concept (decision 83). [@okfmono/okf-comments](packages/okf-comments.md) gains the kind of place `concept`. In [@okfmono/okf-react](packages/okf-react.md) the panel of `concept-panel` is an area of places with `conceptPlaceId()`, and `comment-mode` marks them, draws their bubbles in a layer of the panel and names the panel in its bar. The [OKF Viewer](apps/bundle-viewer.md) follows.
 
 ## 2026-12-13
