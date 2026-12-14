@@ -14,6 +14,9 @@ import {
   threadAt,
   usePagePanel,
 } from "./page-panel-state";
+import { useConceptCommentCount } from "./comment-mode-state";
+import { format } from "./i18n";
+import { SpeechIcon } from "./icons";
 
 /**
  * The panel of a page on the right: what stands around the text of a page
@@ -49,6 +52,9 @@ export interface PagePanelLabels {
   thread: string;
   /** Back from the thread to the views. */
   back: string;
+  /** For the button: the open comments on the panel "Concept", one and `{n}`. */
+  conceptCommentsOne?: string;
+  conceptComments?: string;
 }
 
 /** The element a thread of comments is drawn into while the panel shows it. */
@@ -81,15 +87,20 @@ export function PagePanelButton({
   label,
   className,
   children,
+  counts,
 }: {
   label: string;
   className?: string;
   children?: ReactNode;
+  /** The words for the open comments on the panel "Concept"; without them no number. */
+  counts?: Pick<PagePanelLabels, "conceptCommentsOne" | "conceptComments">;
 }) {
   const docked = usePagePanelDocked();
   const { openAt } = usePagePanel();
   const pathname = usePathname();
+  const n = useConceptCommentCount();
   if (docked) return null;
+  const words = n === 1 ? counts?.conceptCommentsOne : counts?.conceptComments;
   return (
     <button
       type="button"
@@ -99,6 +110,14 @@ export function PagePanelButton({
       className={className}
     >
       {children ?? label}
+      {n > 0 && words && " "}
+      {n > 0 && words && (
+        <span className="okf-panel-count" data-concept-comments={n}>
+          <SpeechIcon />
+          <span aria-hidden>{n}</span>
+          <span className="sr-only">{format(words, { n })}</span>
+        </span>
+      )}
     </button>
   );
 }

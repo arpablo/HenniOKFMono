@@ -56,6 +56,7 @@ import { type RenderContext, OkfMarkdown } from "@okfmono/okf-react/markdown";
 import { outlineSuffix } from "@okfmono/okf-react/markers";
 import { Breadcrumbs, PageNeighbours } from "@okfmono/okf-react/navigation";
 import { PagePanelButton } from "@okfmono/okf-react/page-panel";
+import { PageCommentButton } from "@okfmono/okf-react/comment-mode";
 import { PageTags } from "@okfmono/okf-react/tags";
 import { ReadingLayout } from "@okfmono/okf-react/reading-layout";
 import type { Lookup } from "@okfmono/okf-react/path-field";
@@ -405,7 +406,13 @@ export function ReadingPage({
           )}
           <PagePanelButton
             label={r.panel.open}
+            counts={r.panel}
             className="okf-page-panel-button max-lg:hidden"
+          />
+          <PageCommentButton
+            concept={concept}
+            className="okf-page-panel-button okf-page-comments"
+            t={{ comments: t.comments }}
           />
           {embedded.length > 0 && embeds?.action && (
             <EmbedViewSwitch view={embeds.view} action={embeds.action} labels={r.embeds} />

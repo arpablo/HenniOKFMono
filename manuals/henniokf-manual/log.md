@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-14
+* **Update**: [Commenting](users/comments.md) names the button for a comment on the whole concept and the number on Page details.
 * **Update**: [Commenting](users/comments.md) says that the fields of the panel Concept are places to comment on.
 
 ## 2026-12-13

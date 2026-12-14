@@ -912,3 +912,10 @@ In the comment mode the fields of the panel "Concept" are places too:
 the concept as a whole, its translations, its copies, each relation and
 the technical details. They open the same dialog and carry the same
 speech bubbles. Decision 83, determination GS.
+
+## 2026-12-14: a comment on the whole concept
+
+The head of a reading page has the button "Comment on the whole concept"
+with the number of the open comments on it, without the comment mode.
+"Page details" shows the number of the open comments on the panel
+"Concept". Determination GT.

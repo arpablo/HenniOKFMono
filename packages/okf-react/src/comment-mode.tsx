@@ -16,7 +16,16 @@ import { CloseIcon, SpeechIcon } from "./icons";
 import { PAGE_PANEL_THREAD_ID } from "./page-panel";
 import { closeThread, openThread, threadAt, usePagePanel } from "./page-panel-state";
 import type { OkfLabels } from "./labels-en";
-import { rememberedCommentMode, setCommentMode, useCommentMode } from "./comment-mode-state";
+import {
+  OPEN_PAGE_COMMENTS,
+  openPageComments,
+  rememberedCommentMode,
+  setCommentMode,
+  setConceptCommentCount,
+  setPageComments,
+  useCommentMode,
+  usePageComments,
+} from "./comment-mode-state";
 import { formatInstant } from "./time";
 
 /**
@@ -290,6 +299,14 @@ export function CommentMode({
     return n;
   }, [list, placeOfComment]);
 
+  // The open comments on the panel "Concept", for the button that opens the panel.
+  useEffect(() => {
+    let n = 0;
+    for (const [place, k] of counts) if (find(place)?.closest(CONCEPT)) n += k;
+    setConceptCommentCount(n);
+  }, [counts]);
+  useEffect(() => () => setConceptCommentCount(0), [bundle, route]);
+
   // Each area has a layer of bubbles of its own, so that they move with it.
   const [layers, setLayers] = useState<HTMLElement[]>([]);
   useEffect(() => {
@@ -389,6 +406,17 @@ export function CommentMode({
     setShowDone(false);
     setPlace(p);
   }, []);
+
+  // The button for the page as a whole opens its dialog, in the mode or outside it.
+  const [wholeConcept, setWholeConcept] = useState(false);
+  useEffect(() => {
+    const listen = (e: Event) => {
+      setWholeConcept(!!(e as CustomEvent<{ concept?: boolean }>).detail?.concept);
+      open(WHOLE_PAGE, document.activeElement);
+    };
+    window.addEventListener(OPEN_PAGE_COMMENTS, listen);
+    return () => window.removeEventListener(OPEN_PAGE_COMMENTS, listen);
+  }, [open]);
 
   /** The thread of a place, from its bubble: in the panel of the page, or in the dialog. */
   const showThread = (place: string, from: HTMLElement) => {
@@ -527,6 +555,10 @@ export function CommentMode({
   const commentsAt = (p: Place) =>
     list.filter((c) => (p.element === "" ? atPage(c) : placeOfComment(c) === p.element));
   const pageCount = list.filter((c) => UNDONE.includes(c.state) && atPage(c)).length;
+  useEffect(() => {
+    setPageComments({ available: ready, count: pageCount });
+  }, [ready, pageCount]);
+  useEffect(() => () => setPageComments({ available: false, count: 0 }), []);
   const when = (iso: string) => formatInstant(iso, locale);
 
   /** The comments of a place with replies, archiving and the field for a new one. */
@@ -542,7 +574,7 @@ export function CommentMode({
             <p className="okf-comment-dialog__excerpt">
               {p.kind === "image" && `${C.image}: `}
               {p.kind === "concept" && `${C.concept}: `}
-              {p.excerpt || C.wholePage}
+              {p.excerpt || (wholeConcept ? C.wholeConcept : C.wholePage)}
             </p>
           </div>
 
@@ -824,5 +856,36 @@ export function CommentMode({
         )}
       </dialog>
     </>
+  );
+}
+
+/**
+ * The button in the head of a reading page that opens the comments on the
+ * page as a whole, with the number of the open ones: "Comment on the whole
+ * concept" for a concept, else "Comment on the whole page". It shows only
+ * where `CommentMode` runs for the reader, and needs no comment mode.
+ */
+export function PageCommentButton({
+  concept,
+  className = "okf-button",
+  t,
+}: {
+  concept: boolean;
+  className?: string;
+} & T) {
+  const C = t.comments;
+  const { available, count } = usePageComments();
+  if (!available) return null;
+  return (
+    <button
+      type="button"
+      className={className}
+      onClick={() => openPageComments(concept)}
+      data-page-comments={count}
+    >
+      <SpeechIcon />
+      {concept ? C.wholeConceptButton : C.wholePageButton}
+      {count > 0 && ` (${count})`}
+    </button>
   );
 }

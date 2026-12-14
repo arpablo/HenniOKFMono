@@ -3,7 +3,7 @@ type: Guide
 title: Commenting
 description: The comment mode, comments on a place or the whole page, replies, and the list of all comments.
 tags: [manual, users, comments]
-generated: { by: claude-code/2.1.345, at: "2026-12-14T06:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-14T07:00:00Z" }
 ---
 
 # The comment mode
@@ -19,10 +19,21 @@ off; the browser remembers it. While it is on:
   table, heading or image", with **Comments on this page** and **End**.
 
 On a page with a concept id, each field of the panel **Concept** in the
-page details is a place too. These are the concept as a whole, its
-translations, its copies in other bundles, each relation and the
-technical details. Open the details with **Page details** to reach them.
-The bar then names the panel as well.
+page details is a place too. These are its translations, its copies in
+other bundles, each relation and the technical details. Open the details
+with **Page details** to reach them. The bar then names the panel as
+well. The button **Page details** shows how many open comments stand on
+these fields.
+
+# Commenting on the whole concept
+
+A remark such as "rewrite this completely, the customer will not
+understand it" belongs to the whole concept. Click **Comment on the whole
+concept** in the head of the page, beside **Page details**. On a page
+that is no concept the button says **Comment on the whole page**. It
+opens the dialog without the comment mode and shows the number of open
+comments in brackets. **Comments on this page** in the bar of the comment
+mode leads to the same comments.
 
 # Finding comments at their place
 
