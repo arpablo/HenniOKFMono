@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-mcp"
 description: An MCP server that reads the index of OKF bundles and, where the application hands over its comments, reads and writes comments, for agents with the API key of an account with the role agent, in the protocol 2026-07-28 with the skills extension and, for older clients, in Streamable HTTP of the 2025 era without a session.
 tags: [package, mcp, agents, skills, search]
-generated: { by: claude-code/2.1.345, at: "2026-12-12T10:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-14T09:00:00Z" }
 ---
 
 # What it is for
@@ -33,7 +33,7 @@ better among few tools that each do a whole step.
 | Tool | What |
 | --- | --- |
 | `list_bundles` | the bundles with title, OKF version, page count, conformance and the profile a bundle declares |
-| `search` | a shortlist of pages, never their text: with `query` the full-text search, without it the pages under the filters by bundle and title; filters `bundle`, `type`, `tags` (every one, in the normal form of `normalizeTag()`) and `current`; at most `MCP_LIMIT` (50) hits. Its description is written for each request and names the bundles, the types and the most frequent tags the agent may see, each with its count, at most `VOCABULARY_LIMITS` of each, so that a small model takes the values of the filters from the tool |
+| `search` | a shortlist of pages, never their text: with `query` the full-text search, which lets the pages with any of the words follow when too few hold every word and names that in `mode` (`all-words` or `any-word`), without it the pages under the filters by bundle and title; filters `bundle`, `type`, `tags` (every one, in the normal form of `normalizeTag()`) and `current`; at most `MCP_LIMIT` (50) hits. Its description is written for each request and names the bundles, the types and the most frequent tags the agent may see, each with its count, at most `VOCABULARY_LIMITS` of each, so that a small model takes the values of the filters from the tool |
 | `bundle_overview` | the map of a bundle: title, description, OKF version, profile, pages and concepts, the types (`typeCounts()`) and tags with their counts, the most frequent first, the findings per severity and `conformant`, the number of maps and hazards while their extensions are on, and the outline with depth and route |
 | `read_page` | a page by bundle and route: front matter, trust tier, lifecycle, staleness and body. For a concept with an id also `concept`, with id, revision, language, relations, copies, translations and a page of a higher revision, as far as the agent may see their bundles. `siblings` names the other pages under the same node of the outline (at most `SIBLINGS_LIMIT`), `sections` the sections of the body (`sections()` of `@okfmono/okf/markdown`) with id, the words of the heading and depth; with `section`, an id or the words of a heading, `text` is that section alone and `section` its id, and a section that is not there is an error that names the ids. `hazards` lists the hazards that belong to the page, the gravest first, each with level, title, description, bundle, route and `uri`. While the extension `embeds` is on, `embeds` lists the pages whose text the page takes in, each with route, title, section, line and `uri`, and with `resolved: true` the answer holds `resolved`, the body with those texts set in (`resolvedBody()` of `@okfmono/okf/embeds`) |
 | `recent_changes` | the pages changed last (`recentPages()` of `@okfmono/okf-index/recent`), the latest first, of every bundle the agent may see or of one, with `since` (ISO 8601) and `limit` (at most 50) |
@@ -114,7 +114,7 @@ longer has it.
 `packages/okf-mcp/test/mcp.test.ts`: 401 without a key and with a
 session only, 403 for a caller that may not use MCP, 413, 405 for GET and
 DELETE; a client pinned
-to 2026-07-28 lists the tools, searches, reads and reads a resource, finds the vocabulary in the description of `search`, searches by tags and without words, reads one section with the siblings, and names the pages changed last; the
+to 2026-07-28 lists the tools, searches, reads and reads a resource, finds the vocabulary in the description of `search`, searches by tags and without words, answers a whole question with the mode `any-word`, reads one section with the siblings, and names the pages changed last; the
 skills; a client of the SDK 2 in 2025 mode and a client of the SDK 1;
 the comment tools over a store in memory: absent without one, listed,
 read, written and answered, a bundle the agent may not see hidden, a

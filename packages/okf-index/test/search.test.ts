@@ -4,6 +4,7 @@ import { indexConfig } from "@okfmono/okf-index/config";
 import { buildIndex } from "@okfmono/okf-index/build";
 import { closeIndex, getPage, pageByRoute } from "@okfmono/okf-index/read";
 import {
+  ftsAnyQuery,
   ftsQuery,
   markersOf,
   readFilter,
@@ -37,6 +38,24 @@ describe("the query", () => {
     expect(ftsQuery("  ")).toBeNull();
     expect(ftsQuery("y".repeat(201))).toBeNull();
     expect(ftsQuery("lamp", "title")).toBe('{title} : ("lamp"*)');
+  });
+
+  it("words quoted together are a phrase, without a prefix", () => {
+    expect(ftsQuery('"wipe  the" shade')).toBe('"wipe the" "shade"*');
+    expect(ftsQuery('wipe "the shade')).toBe('"wipe"* "the"* "shade"*');
+  });
+
+  it("the query for any word leaves out the stop words and joins with OR", () => {
+    expect(ftsAnyQuery("How do I wipe the shade?")).toBe('"wipe"* OR "shade?"*');
+    expect(ftsAnyQuery("Wie entkalke ich die Maschine?")).toBe('"entkalke"* OR "Maschine?"*');
+    expect(ftsAnyQuery('clean the "water tank" ?')).toBe('"clean"* OR "water tank"');
+    // One word left after the stop words still finds more than every word together.
+    expect(ftsAnyQuery("the shade")).toBe('"shade"*');
+    // Only stop words: they are all there is to look for.
+    expect(ftsAnyQuery("what is the")).toBe('"what"* OR "is"* OR "the"*');
+    // One term finds the same either way.
+    expect(ftsAnyQuery("shade")).toBeNull();
+    expect(ftsAnyQuery("x")).toBeNull();
   });
 
   it("splits the excerpt into segments with the match marked", () => {
@@ -114,6 +133,47 @@ describe("with the fixtures in the index", () => {
 
   it("all terms must occur", () => {
     expect(search("revenue polish", {}, 50, 0, NOW)!.total).toBe(0);
+  });
+
+  it("a phrase is found as a whole", () => {
+    const r = search('"wipe the shade"', {}, 50, 0, NOW)!;
+    expect(r.hits.map((h) => h.title)).toEqual(["Care"]);
+    expect(search('"shade the wipe"', {}, 50, 0, NOW)!.total).toBe(0);
+  });
+
+  it("with anyWord the pages with any of the words follow, and the mode says so", () => {
+    const asked = { anyWord: true };
+    expect(search("revenue polish", {}, 50, 0, NOW)!.mode).toBe("all-words");
+    const mixed = search("revenue polish", {}, 50, 0, NOW, asked)!;
+    expect(mixed.mode).toBe("any-word");
+    expect(mixed.hits.map((h) => h.title)).toEqual(
+      expect.arrayContaining(["Revenue", "Polishing"]),
+    );
+
+    const question = search("How do I wipe the shade?", { bundle: "lamp" }, 50, 0, NOW, asked)!;
+    expect(question.mode).toBe("any-word");
+    expect(question.hits[0].title).toBe("Care");
+    expect(question.total).toBe(3);
+
+    // The page with every word stays in front.
+    const odd = search("odd shade", { bundle: "lamp" }, 50, 0, NOW, asked)!;
+    expect(odd.mode).toBe("any-word");
+    expect(odd.hits[0].title).toBe("Odd shade");
+    expect(odd.total).toBe(3);
+    expect(new Set(odd.hits.map((h) => h.pageId)).size).toBe(3);
+  });
+
+  it("anyWord adds nothing when enough pages hold every word, or none holds any", () => {
+    const asked = { anyWord: true };
+    const enough = search("odd shade", { bundle: "lamp" }, 1, 0, NOW, asked)!;
+    expect(enough.mode).toBe("all-words");
+    expect(enough.total).toBe(1);
+    const none = search("zzzabsent qqqabsent", {}, 50, 0, NOW, asked)!;
+    expect(none.mode).toBe("all-words");
+    expect(none.total).toBe(0);
+    // The filters hold for the pages that follow too.
+    const other = search("odd shade", { bundle: "okf-appendix-a" }, 50, 0, NOW, asked)!;
+    expect(other.hits.every((h) => h.bundle === "okf-appendix-a")).toBe(true);
   });
 
   it("case and diacritics do not matter; the transliteration does", () => {

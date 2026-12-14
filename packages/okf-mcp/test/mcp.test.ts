@@ -455,6 +455,26 @@ describe("the current protocol", () => {
     await client.close();
   });
 
+  it("answers a whole question with the pages that hold any of its words", async () => {
+    const client = await modern();
+    const call = async (query: string) =>
+      json(
+        await client.callTool({
+          name: "search",
+          arguments: { query, bundle: "okf-acme-retail" },
+        }),
+      );
+    const word = await call("revenue");
+    expect(word.mode).toBe("all-words");
+    const question = await call("How is the revenue of a zzzabsent computed?");
+    expect(question.mode).toBe("any-word");
+    expect(question.total).toBeGreaterThan(0);
+    expect(question.hits.map((h: { route: string }) => h.route)).toContain("metrics/revenue");
+    const { tools } = await client.listTools();
+    expect(tools.find((t) => t.name === "search")!.description).toContain("any-word");
+    await client.close();
+  });
+
   it("searches by tags, and without words under a filter", async () => {
     const client = await modern();
     const call = async (args: Record<string, unknown>) =>
