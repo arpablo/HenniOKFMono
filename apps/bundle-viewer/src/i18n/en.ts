@@ -203,6 +203,7 @@ export const en = {
     submit: "Search",
     apply: "Apply filters",
     intro: "Every page of every bundle, with its title, description, tags and text.",
+    anyWord: "Few pages hold every word. Pages that hold some of the words follow them.",
   },
   graphPage: {
     title: "Graph",

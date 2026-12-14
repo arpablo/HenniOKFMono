@@ -42,7 +42,14 @@ export async function GET(request: Request): Promise<Response> {
     const list = suggestions(q, undefined, slugs ? [...slugs] : null);
     return list === null ? missing() : Response.json({ suggestions: list }, NO_STORE);
   }
-  const result = search(q, { ...readFilter(params), bundle: null, bundles: slugs });
+  const result = search(
+    q,
+    { ...readFilter(params), bundle: null, bundles: slugs },
+    undefined,
+    0,
+    new Date(),
+    { anyWord: true },
+  );
   return result === null ? missing() : Response.json(result, NO_STORE);
 }
 

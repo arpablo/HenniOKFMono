@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.345, at: "2026-12-14T07:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-14T10:00:00Z" }
 ---
 
 # What it is for
@@ -232,7 +232,9 @@ the library lists it.
 
 Folders only order: a bundle may stand in any number of folders or in
 none, and stays the same bundle. The start page has two ways in: a search
-field over every bundle (a form sent by GET to `/search`), then the
+field over every bundle (a form sent by GET to `/search`, which also
+answers a whole question: when few pages hold every word, pages with
+some of the words follow and a line says so), then the
 folders of the top level as compact cards and below them the bundles that
 stand in no folder; without folders it shows every bundle. Below the
 search field a sample search links to the title of a bundle in the

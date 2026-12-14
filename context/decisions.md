@@ -459,6 +459,19 @@ On 2026-12-06:
     button in the panel) the user chose the first. Comments stay with
     their bundle as in decision 62. Determination GS.
 
+84. **Semantic retrieval, built in the slim form** (2026-12-14): the
+    user asked for an own proposal in place of the first one for
+    retrieval over MCP, with other embedding models usable later through
+    the configuration and without a switch in the interface, and then
+    answered its four open questions one by one. The files of the model
+    are fetched at the first start and not baked into the image. The
+    search of a reader answers whole questions too, as the MCP tool does
+    since determination GU. The settings show one line with the state of
+    the semantic search, read only. The semantic search is built without
+    a threshold: the comparison with the lexical search is run for
+    information and does not decide the build. The proposal is
+    `context/rag-slim-proposal.md` on the branch `docs/rag-proposal`.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -1992,4 +2005,12 @@ On 2026-12-08, confirmed with decision 47:
   are one literal concept id and five questions in another language than
   the bundle.
 
-The next determination gets the letters GV.
+- **GV. One mode for every page of a result** (decision 84, 2026-12-14,
+  unconfirmed). Whether the pages with some of the words follow is
+  decided by the limit alone and not by the offset, so that the second
+  page of a search does not count other hits than the first. The search
+  page says in a line above the hits when such pages follow. The
+  suggestions while typing keep to every word, since they complete a
+  title.
+
+The next determination gets the letters GW.

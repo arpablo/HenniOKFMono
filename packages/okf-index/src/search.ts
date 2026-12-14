@@ -233,7 +233,7 @@ export type SearchFilter = {
 export type SearchOptions = {
   /**
    * For a caller that takes whole questions: when the pages that hold every
-   * word are fewer than asked for, the pages that hold any of the words
+   * word are fewer than `limit`, the pages that hold any of the words
    * follow them, without the stop words. The result names it in `mode`.
    */
   anyWord?: boolean;
@@ -359,7 +359,8 @@ export function search(
   const strict = match(query);
   const first = collect(strict, "all-words", filter, limit, offset, now);
   const any = options.anyWord ? ftsAnyQuery(q) : null;
-  if (!any || first.total >= offset + limit) return first;
+  // By the limit alone, not the offset: every page of a result is of one mode.
+  if (!any || first.total >= limit) return first;
   // The pages with every word stay in front, in their order.
   const key = (r: Row) => `${String(r.bundle)}\u0001${String(r.page_id)}`;
   const seen = new Set(strict.map(key));

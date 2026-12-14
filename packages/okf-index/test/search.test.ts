@@ -171,6 +171,12 @@ describe("with the fixtures in the index", () => {
     const none = search("zzzabsent qqqabsent", {}, 50, 0, NOW, asked)!;
     expect(none.mode).toBe("all-words");
     expect(none.total).toBe(0);
+    // Every page of a result is of one mode: the limit decides, not the offset.
+    expect(search("odd shade", { bundle: "lamp" }, 1, 1, NOW, asked)!.mode).toBe("all-words");
+    const second = search("odd shade", { bundle: "lamp" }, 2, 2, NOW, asked)!;
+    expect(second.mode).toBe("any-word");
+    expect(second.total).toBe(3);
+    expect(second.hits).toHaveLength(1);
     // The filters hold for the pages that follow too.
     const other = search("odd shade", { bundle: "okf-appendix-a" }, 50, 0, NOW, asked)!;
     expect(other.hits.every((h) => h.bundle === "okf-appendix-a")).toBe(true);

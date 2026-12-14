@@ -272,6 +272,19 @@ test.describe("reading a bundle in detail", () => {
     await expect(page.locator(".okf-graph--full")).toHaveCount(0);
   });
 
+  test("the search answers a whole question and says so", async ({ page }) => {
+    await page.goto("/search?q=" + encodeURIComponent("How do I set up the zzzabsent shade?"));
+    const hits = page.getByRole("list", { name: "Results" });
+    await expect(hits.getByRole("link", { name: "Set up the lamp" })).toBeVisible();
+    await expect(
+      page.getByText("Pages that hold some of the words follow them."),
+    ).toBeVisible();
+    await page.goto("/search?q=shade");
+    await expect(page.getByText("Pages that hold some of the words follow them.")).toHaveCount(
+      0,
+    );
+  });
+
   test("the search filters by type", async ({ page }) => {
     await page.goto("/search?q=shade");
     const hits = page.getByRole("list", { name: "Results" });

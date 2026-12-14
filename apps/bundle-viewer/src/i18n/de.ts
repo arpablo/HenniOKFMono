@@ -204,6 +204,8 @@ export const de: Texts = {
     submit: "Suchen",
     apply: "Filter anwenden",
     intro: "Jede Seite jedes Bundles, mit Titel, Beschreibung, Tags und Text.",
+    anyWord:
+      "Wenige Seiten enthalten jedes Wort. Danach folgen Seiten, die einige der Wörter enthalten.",
   },
   graphPage: {
     title: "Graph",

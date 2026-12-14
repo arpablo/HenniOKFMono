@@ -927,3 +927,10 @@ words follow when too few hold every word, without the stop words of
 English and German, and names the mode in its result. Words quoted
 together are searched as a phrase, for readers too. The search of a
 reader is otherwise unchanged. Determination GU.
+
+## 2026-12-14: the search of a reader answers whole questions
+
+The search page and `/api/search` let the pages that hold some of the
+words follow when fewer than one page of hits holds every word, and the
+search page says so in a line above the hits. The suggestions are
+unchanged. Decision 84.
