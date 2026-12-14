@@ -189,7 +189,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `local-graph.tsx` | the panel of the local graph, or embedded without it (client) | `LocalGraph` |
 | `page-panel.tsx` | the panel of a page with "Details" and "Graph", over the page or pinned (client) | `PagePanel`, `PagePanelButton`, `PagePanelLabels`, `PAGE_PANEL_WIDE`, `PAGE_PANEL_THREAD_ID`, `useWide`, `usePagePanelDocked` |
 | `page-panel-state.ts` | the state of the panel of a page and `revealElement` (client) | `usePagePanel`, `openPagePanel`, `closePagePanel`, `showPagePanelView`, `pinPagePanel`, `revealElement`, `setPagePanelPlace`, `openThread`, `closeThread`, `threadAt`, `pagePanelPlace` |
-| `tags.tsx` | the tag cloud, the cloud of the types and the pages of a tag or a type, the tags of a page as chips | `TagCloud`, `TypeCloud`, `TaggedPages`, `PageTags` |
+| `tags.tsx` | the tag cloud, the cloud of the types and the pages of a tag or a type, the type and the tags of a page as chips | `TagCloud`, `TypeCloud`, `TaggedPages`, `PageTags` |
 | `embed-frame.tsx` | the frame of a text set in from another concept, and the choice between the embeds set in and the links | `EmbedFrame`, `EmbedLabels`, `EmbedViewSwitch`, `EmbedView`, `isEmbedView` |
 | `collapsible-hazards.tsx` | (client) makes the signal word panel of every safety message a switch while the style variant asks for it | `CollapsibleHazards` |
 | `hazard-box.tsx` | the box of a safety message, drawn by the style sheet in the forms subtle, `iso` and `ansi` | `HazardLabels`, `HazardBox` |
@@ -245,7 +245,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `src/lib/search-scope.ts` | the folders and bundles of a search from an address, and the choices for `ScopePicker`: `Scope`, `readScope`, `scopeOptions` |
 | `src/i18n/en.ts`, `de.ts`, `server.ts` | the texts and the language: `en`, `Texts`, `de`, `LOCALE_COOKIE`, `localeOf`, `getLocale`, `getTexts`, `texts` |
 | `src/components/tiles.tsx` | `folderExtent`, `FolderGrid`, `BundleGrid` (the tiles of a folder page), `contentsText`, `FolderCards`, `BundleCards` (the cards of the start page) |
-| `src/components/reading-page.tsx` | `ReadingPage` in `ReadingLayout`, with the bar of the bundle (icon buttons to graph, tags, types, findings, and the counts of its findings) and its folders above the contents, the tags of a concept under its title, and a place for the comments |
+| `src/components/reading-page.tsx` | `ReadingPage` in `ReadingLayout`, with the bar of the bundle (icon buttons to graph, tags, types, findings, and the counts of its findings) and its folders above the contents, the type and the tags of a page under its title, one row with every action of the page, and a place for the comments |
 | `src/components/embeds.tsx` | `embedder`, which sets the embeds of a page in for the renderer, and `embeddedPages`, the concepts a page takes in |
 | `src/lib/embed-view.ts` | the view of the embeds a reader chose, from the cookie `okf-embeds` |
 | `src/components/hazards.tsx` | `PageHazards`, the hazards of a concept as boxes above its body |

@@ -862,8 +862,10 @@ export function CommentMode({
 /**
  * The button in the head of a reading page that opens the comments on the
  * page as a whole, with the number of the open ones: "Comment on the whole
- * concept" for a concept, else "Comment on the whole page". It shows only
- * where `CommentMode` runs for the reader, and needs no comment mode.
+ * concept" for a concept, else "Comment on the whole page". That is its
+ * name; the word it shows is the short "Comment", and on a phone the icon
+ * alone. It shows only where `CommentMode` runs for the reader, and needs no
+ * comment mode.
  */
 export function PageCommentButton({
   concept,
@@ -876,15 +878,20 @@ export function PageCommentButton({
   const C = t.comments;
   const { available, count } = usePageComments();
   if (!available) return null;
+  // The row of actions has room for one word: the full name is what a screen
+  // reader says and what the pointer shows.
+  const name = concept ? C.wholeConceptButton : C.wholePageButton;
   return (
     <button
       type="button"
       className={className}
+      title={name}
+      aria-label={count > 0 ? `${name} (${count})` : name}
       onClick={() => openPageComments(concept)}
       data-page-comments={count}
     >
       <SpeechIcon />
-      {concept ? C.wholeConceptButton : C.wholePageButton}
+      <span className="okf-page-action__label">{C.wholeShort}</span>
       {count > 0 && ` (${count})`}
     </button>
   );

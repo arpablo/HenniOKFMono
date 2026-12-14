@@ -34,6 +34,7 @@ import {
   scopeWords,
 } from "@okfmono/okf-react/search-results";
 import { SourceList } from "@okfmono/okf-react/sources";
+import { PageTags } from "@okfmono/okf-react/tags";
 import { FIXTURES, cleanUp, setIndex, tempDir } from "../../../test-support/helpers";
 
 /**
@@ -339,6 +340,30 @@ describe("from the index of the fixtures", () => {
   afterAll(() => {
     restore();
     cleanUp();
+  });
+
+  it("the type of a page is the first chip of the row of its tags", () => {
+    const href = (tag: string) => `/tags/${tag}`;
+    const row = html(
+      <PageTags
+        tags={["lamp"]}
+        href={href}
+        type={{ name: "Task", href: "/types/Task" }}
+        t={en}
+      />,
+    );
+    expect(row).toContain('aria-label="Type and keywords"');
+    expect(row).toMatch(/aria-label="Concepts of type Task" href="\/types\/Task"/);
+    expect(row.indexOf("okf-page-tags__type")).toBeLessThan(row.indexOf("okf-page-tags__tag"));
+    // A page that is no concept names its kind without a link, and has no tags.
+    const kind = html(<PageTags tags={[]} href={href} type={{ name: "Index" }} t={de} />);
+    expect(kind).toContain('<span class="okf-page-tags__type">Index</span>');
+    expect(kind).not.toContain("<a ");
+    // Without a type the row is the tags alone, and nothing without either.
+    expect(html(<PageTags tags={["lamp"]} href={href} t={en} />)).toContain(
+      'aria-label="Keywords"',
+    );
+    expect(html(<PageTags tags={[]} href={href} t={en} />)).toBe("");
   });
 
   it("the navigation of a page: bundle, trail, neighbours, position", () => {

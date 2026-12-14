@@ -3,7 +3,7 @@ type: Guide
 title: Finding and reading
 description: The start page, folders, the reading page, the table of contents, images and the language.
 tags: [manual, guests, reading]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T07:40:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-14T19:30:00Z" }
 ---
 
 # The start page
@@ -41,13 +41,14 @@ On a phone the menu stands behind a button.
   section of the current page is open. Above it, the bar of the bundle
   leads to its graph, its tags and the folders it stands in. The column
   folds to a narrow strip; the browser remembers that.
-- **On a phone** a reading bar below the header names the bundle; its
-  buttons **Contents** and **About the page** open the contents from the
+- **On a phone** a reading bar below the header names the bundle and the
+  chapter; its buttons **Contents** and **About the page** open the contents from the
   left and the panel of the page from the right. Closing them leaves you
   where you were in the text.
-- **The page** shows the breadcrumb, the type, the title, the
-  description, the badges of [Trust and lifecycle](trust-and-lifecycle.md)
-  with the button **About the page**, the notices of a page due for
+- **The page** shows the breadcrumb, the title, the type and the tags in
+  one row, the description, and one row with the badges of
+  [Trust and lifecycle](trust-and-lifecycle.md) and the buttons of the
+  page. Then come the notices of a page due for
   review or deprecated (with a link to its successor), the text, and at
   the end **Previous** and **Next** in the order of the contents.
 - **Images** open large with a click; Escape closes them.

@@ -337,6 +337,7 @@ export function ReadingPage({
       shortTitle={shortTitle(bundle.frontMatter)}
       bundleHref={nav.bundle.href}
       current={nav.position}
+      chapter={nav.trail.at(-1) ?? null}
       storageKey="okf-bundle-viewer:toc-collapsed"
       foldable
       aside={
@@ -358,6 +359,7 @@ export function ReadingPage({
         closeToc: r.closeToc,
         close: r.tocClose,
         pageOf: r.pageOf,
+        location: r.breadcrumbs,
       }}
     >
       <article
@@ -365,36 +367,31 @@ export function ReadingPage({
         data-page={page.pageId}
       >
         {!root && <Breadcrumbs navigation={nav} t={t} />}
-        {label && (
-          <p className="okf-page__label mt-6 text-xs font-semibold tracking-wider text-okf-muted uppercase">
-            {concept && page.type ? (
-              <Link
-                href={typeAddress(page.type, slug)}
-                aria-label={format(t.tags.typeLink, { type: page.type })}
-                className="hover:text-okf-accent"
-              >
-                {label}
-              </Link>
-            ) : (
-              label
-            )}
-          </p>
-        )}
-        <h1 className="mt-2 text-3xl font-medium leading-tight break-words hyphens-auto sm:text-4xl">
+        <h1 className="mt-5 text-3xl font-medium leading-tight break-words hyphens-auto sm:text-4xl">
           {page.title}
         </h1>
-        <ReadingTools
-          key={pageAddress(slug, page.route)}
-          bundle={slug}
-          route={page.route}
-          labels={t.personal}
+        {/* What the page is and its tags, in one row under the title. */}
+        <PageTags
+          tags={concept ? page.tags : []}
+          href={(tag) => tagAddress(tag, slug)}
+          type={
+            label
+              ? {
+                  name: label,
+                  href: concept && page.type ? typeAddress(page.type, slug) : undefined,
+                }
+              : null
+          }
+          t={t}
         />
-        {concept && <PageTags tags={page.tags} href={(tag) => tagAddress(tag, slug)} t={t} />}
         <div className="accent-rule mt-3" aria-hidden />
         {/* The box of a hazard begins with the same sentence. */}
         {page.description && !isHazard && (
-          <p className="mt-6 text-xl leading-relaxed text-okf-text">{page.description}</p>
+          <p className="mt-4 text-xl leading-relaxed text-okf-text">{page.description}</p>
         )}
+        {/* Every action of the page in one row: trust, the bookmark, the
+          comment on the whole page, the details, for an admin the featured
+          bundle, and the view of the embeds. */}
         <div className="okf-page-head__actions">
           {trust && (
             <Badges
@@ -404,16 +401,23 @@ export function ReadingPage({
               t={t}
             />
           )}
-          <PagePanelButton
-            label={r.panel.open}
-            counts={r.panel}
-            className="okf-page-panel-button max-lg:hidden"
-          />
-          <PageCommentButton
-            concept={concept}
-            className="okf-page-panel-button okf-page-comments"
-            t={{ comments: t.comments }}
-          />
+          <ReadingTools
+            key={pageAddress(slug, page.route)}
+            bundle={slug}
+            route={page.route}
+            labels={t.personal}
+          >
+            <PageCommentButton
+              concept={concept}
+              className="okf-page-panel-button okf-page-comments"
+              t={{ comments: t.comments }}
+            />
+            <PagePanelButton
+              label={r.panel.open}
+              counts={r.panel}
+              className="okf-page-panel-button max-lg:hidden"
+            />
+          </ReadingTools>
           {embedded.length > 0 && embeds?.action && (
             <EmbedViewSwitch view={embeds.view} action={embeds.action} labels={r.embeds} />
           )}
@@ -444,7 +448,7 @@ export function ReadingPage({
         )}
         {deprecated && <DeprecatedBanner superseded={page.superseded} lookup={lookup} t={t} />}
         <PageHazards hazards={hazards} t={t} />
-        <div className="okf-body mt-10">
+        <div className="okf-body mt-8">
           {source ? (
             <div className="okf-content prose max-w-none" data-comment-body>
               {isHazard ? (

@@ -3,7 +3,7 @@ type: Guide
 title: Reading a page
 description: How the OKF Viewer shows a bundle - the start page, the table of contents, the page with its badge, the page panel with Details and the local graph, the phone, and the two languages of the interface.
 tags: [reading, outline, page panel, local graph]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T06:15:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-14T19:30:00Z" }
 ---
 
 # Reading needs no account
@@ -33,8 +33,9 @@ you want more room; the browser remembers that. Above the contents, the
 bar of the bundle leads to its graph, its tags, its types and the
 folders it stands in.
 
-The page itself shows the breadcrumb, the type, the title and the
-description, then the trust badge with the button **About the page**.
+The page itself shows the breadcrumb, the title, the type with the tags
+and the description, then one row with the trust badge and the buttons
+of the page.
 A page due for review or deprecated carries its notice here. Then comes
 the text, and at the end **Previous** and **Next** in the order of the
 contents. Images open large with a click; Escape closes them.

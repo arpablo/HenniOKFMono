@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-14
+* **Update**: [Reading](details/reading.md) and [Tags and graph](details/tags-and-graph.md) follow the new head of a page, with the type before the tags and one row of buttons.
+
 ## 2026-12-12
 * **Update**: [I Found an Open Format for Knowledge. So I Built a Viewer for People and AI.](medium-trust.md) (was "Your AI Assistant Has Read Both Versions. Which One Should It Trust?") follows a change in Acme’s definition of gross margin from an OKF bundle to the browser and the MCP server.
 * **Update**: [I Let AI Write the Code. My Job Became Making Decisions.](medium-decisions.md) (was "How I Build Apps with AI, One Version at a Time") includes four prompts, a project template and the growth of the test suite.

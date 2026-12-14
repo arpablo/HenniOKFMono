@@ -53,6 +53,8 @@ export interface ReadingLayoutLabels {
   closeToc: string;
   close: string;
   pageOf: string;
+  /** The name of the place in the bundle that the reading bar shows. */
+  location?: string;
 }
 
 /** The arrow before a foldable line; it turns when the line is open. */
@@ -206,6 +208,7 @@ export function ReadingLayout({
   shortTitle,
   bundleHref,
   current,
+  chapter = null,
   storageKey,
   foldable = false,
   aside,
@@ -219,6 +222,8 @@ export function ReadingLayout({
   bundleHref: string;
   /** Where the current page stands in the order of the bundle, for the reading bar. */
   current: { number: number; count: number } | null;
+  /** The chapter the page stands in, shown after the bundle in the reading bar. */
+  chapter?: { title: string; href: string | null } | null;
   /** Where the folded state is kept in the browser, per application. */
   storageKey: string;
   /** Sections and groups fold; open at first is only what holds the current page. */
@@ -406,23 +411,41 @@ export function ReadingLayout({
           </div>
         </aside>
 
-        {/* Narrow: the reading bar that stays below the header, with its button. */}
+        {/* Narrow: the reading bar that stays below the header, with its button.
+          It stays in reading mode too: it is the only way to the contents and
+          to the panel there. */}
         <div
           style={{ top: barTop }}
-          className={
-            mode
-              ? "hidden"
-              : "sticky z-30 -mx-6 mb-6 border-b border-okf-line bg-okf-canvas/95 px-4 py-1 backdrop-blur lg:hidden"
-          }
+          className="sticky z-30 -mx-6 mb-6 border-b border-okf-line bg-okf-canvas/95 px-4 py-1 backdrop-blur lg:hidden"
         >
           <div className="flex flex-wrap items-center gap-x-2 text-sm text-okf-muted">
-            <Link
-              href={bundleHref}
-              title={bundleTitle}
-              className="min-w-0 flex-1 wrap-anywhere text-okf-ink hover:text-okf-accent max-sm:basis-full"
+            {/* The bundle and the chapter of the page: the breadcrumb of a narrow screen. */}
+            <nav
+              aria-label={labels.location}
+              className="min-w-0 flex-1 wrap-anywhere max-sm:basis-full"
             >
-              {shortTitle ?? bundleTitle}
-            </Link>
+              <Link
+                href={bundleHref}
+                title={bundleTitle}
+                className="text-okf-ink hover:text-okf-accent"
+              >
+                {shortTitle ?? bundleTitle}
+              </Link>
+              {chapter && (
+                <>
+                  <span aria-hidden className="mx-1.5 text-okf-faint">
+                    ›
+                  </span>
+                  {chapter.href ? (
+                    <Link href={chapter.href} className="hover:text-okf-accent">
+                      {chapter.title}
+                    </Link>
+                  ) : (
+                    <span>{chapter.title}</span>
+                  )}
+                </>
+              )}
+            </nav>
             {/* On a phone the bar has room for the bundle and the two buttons only. */}
             {current && (
               <span className="contents max-sm:hidden">

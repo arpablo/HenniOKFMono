@@ -194,7 +194,8 @@ test.describe("as a user", () => {
     await dialog.getByRole("button", { name: "Save comment" }).click();
     await expect(dialog.getByRole("status")).toHaveText("The comment is saved.");
     await dialog.getByRole("button", { name: "Close" }).first().click();
-    await expect(button).toHaveText("Comment on the whole page (1)");
+    await expect(button).toHaveAccessibleName("Comment on the whole page (1)");
+    await expect(button).toHaveText("Comment (1)");
     // The comment mode stays off.
     await expect(page.locator(".okf-comment-bar")).toHaveCount(0);
   });

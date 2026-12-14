@@ -3,7 +3,7 @@ type: Guide
 title: Your first ten minutes
 description: Becoming the first admin with the setup token, creating accounts for others, and what each role may do.
 tags: [quickstart, admin, accounts, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-14T19:00:00Z" }
 ---
 
 # Minute 1 to 3: become the admin
@@ -74,7 +74,3 @@ Reading needs no account at all: anybody with the link is a **guest**.
 ![The settings of the admin as tiles](images/settings.png)
 
 ![The three ready-made styles](images/layout.png)
-
-# Next
-
-[Using it every day](using-it.md).

@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.345, at: "2026-12-14T12:05:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-14T19:30:00Z" }
 ---
 
 # What it is for
@@ -85,15 +85,26 @@ a row of three buttons, each an icon with a short word, to its graph, its
 tags and its types, and its folders; the column folds to a strip, and the
 browser keeps that under `okf-bundle-viewer:toc-collapsed`. A section of
 the contents is open only where the current page stands. On narrow
-screens a reading bar below the header names the bundle, "Page n of m"
-from 640px on, and the buttons "Contents" and "About the page", which open
+screens a reading bar below the header names the bundle and the chapter of
+the page, "Page n of m" from 640px on, and the buttons "Contents" and "About the page", which open
 the contents as a drawer from the left and the panel of the page from the
-right. The page itself is 46rem wide: the breadcrumb (on narrow screens
-without the bundle, which the bar names), the type, the title, the tags of a
-concept as chips that lead to their pages (`PageTags`), a short rule in
-the accent, the description, the badges with the button
-"About the page", the notice of staleness, the banner of a deprecated page
-with its replacement, the body, and previous and next.
+right. The page itself is 46rem wide: the breadcrumb (only from 1024px on,
+below that the bar names the place), the title, one row of chips with the
+type of the page first and then the tags of a concept, each leading to its
+pages (`PageTags`), a short rule in the accent, the description, one row
+with every action of the page, the notice of staleness, the banner of a
+deprecated page with its replacement, the body, and previous and next.
+The row of actions (`okf-page-head__actions`) holds the badges of trust,
+the bookmark of an account, the comment on the whole page, "Page
+details" from 1024px on, for an admin the toggle that features the
+bundle, reading mode from 1024px on, and on a page with embeds the choice
+between resolved and source. Bookmark, feature and reading mode show an
+icon and carry their words as name and title (`Tools` of
+`src/components/tools.tsx`, which takes the other buttons as children).
+The comment shows the word "Comment" and below 640px its icon alone. "Page
+n of m" under previous and next is hidden from 640px to 1024px, where the
+bar shows it. The reading bar stays in reading mode. Decision 85,
+determination HA.
 
 **Maps.** A bundle with maps, concepts of the type `OKF-Map`, shows
 "Contents by" in the bar of the bundle, with "Folders" and each map
@@ -507,9 +518,9 @@ is each field of the panel "Concept" in the details of a page under the
 profile (its identity, translations, copies and each relation), with a
 bar at the bottom and a dialog. In the mode and outside it a place with
 open comments carries a speech bubble with their number, which shows its
-thread in the panel of the page. The head of a reading page has the
-button "Comment on the whole concept" (on a page that is no concept "Comment
-on the whole page") with the number of the open comments on the page as a
+thread in the panel of the page. The row of actions of a reading page has the
+button named "Comment on the whole concept" (on a page that is no concept "Comment
+on the whole page"), which shows the word "Comment", with the number of the open comments on the page as a
 whole, which needs no comment mode, and the button "Page details" shows
 the number of the open comments on the panel "Concept";
 A user writes comments and replies to his own. The admin and agents reply

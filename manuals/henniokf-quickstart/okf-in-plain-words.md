@@ -3,7 +3,7 @@ type: Guide
 title: OKF in plain words
 description: The Open Knowledge Format without jargon - bundles, pages, the label at the top of a page, folders and links.
 tags: [quickstart, okf, beginners, format]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-14T19:00:00Z" }
 ---
 
 # A bundle is a folder
@@ -90,7 +90,3 @@ The viewer never refuses a bundle. If a page breaks a rule of OKF, the
 viewer still shows it and writes a **finding**: a short note of what is
 off. The admin sees all findings on the page "About this viewer", the
 **i** in the header.
-
-# Next
-
-[Can I trust this page?](trust-marks.md).

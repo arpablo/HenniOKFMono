@@ -363,7 +363,7 @@ test.describe("tags", () => {
 
   test("the type of a concept leads to the concepts of that type", async ({ page }) => {
     await page.goto("/bundles/lamp-manual/read/guide/setup");
-    // The type above the title; the second link stands in the closed panel.
+    // The type is the first chip under the title; the second link stands in the closed panel.
     const links = page.getByRole("link", { name: "Concepts of type Task" });
     await expect(links).toHaveCount(1);
     await links.click();

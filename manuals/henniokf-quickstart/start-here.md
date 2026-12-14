@@ -3,7 +3,7 @@ type: Guide
 title: Start here
 description: How this book works, who it is for, and what the boxes Tip, Important, Warning and Note mean.
 tags: [quickstart, introduction, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-09T06:15:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-14T19:00:00Z" }
 ---
 
 # Who this book is for
@@ -58,7 +58,3 @@ the page you need.
 > [!TIP]
 > The box on the left of the screen lists all pages of this book.
 > On a phone it hides behind a button at the top.
-
-# Next
-
-[What the viewer is for](what-it-is-for.md).
