@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.345, at: "2026-12-13T10:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-14T10:30:00Z" }
 ---
 
 # Running tests
@@ -54,6 +54,8 @@ resolves from the bundle root") refers to
 | `packages/okf-accounts/test/self-service.test.ts` | signing up off without a mode or e-mail, open and with approval, the confirmed address, the message to the admin, the approval, the rules of a new account, no answer that tells a known address, the captcha asked for, a forgotten password, none for a placeholder, a new address only after its link, an address given by the admin |
 | `packages/okf-accounts/test/origins.test.ts` | the check of the origin of Better Auth outside its test mode: a local clone from any port of the own computer, a public address with only its own and the named origins |
 | `packages/okf-accounts/test/limits.test.ts` | the request limits: the sliding window and the seconds to wait, each key apart, the defaults, the MCP requests running at the same time, the answer 429 |
+| `packages/okf-embeddings/test/embeddings.test.ts` | the profile and its fingerprint, the check of a vector, the passages of a short and a long page, the store, the reconciliation (no change encodes nothing, a stop goes on, fingerprints stay apart), the ranking against an exhaustive comparison, the fusion, the files of a model with a wrong digest, and the service |
+| `packages/okf-embeddings/test/model.test.ts` | the encoder with the real model: unit vectors, a passage in another language ranked first, the limit of tokens. Only with `OKF_TEST_MODELS=<directory>`, skipped otherwise |
 | `packages/okf-comments/test/comments.test.ts` | the checks of the inputs, who sees (every account, guests when allowed), writes, answers, archives and reopens comments; a removed author; the earlier table taken over |
 | `packages/okf-react/test/comment-list.test.tsx` | the address of the place of a comment from the list |
 | `packages/okf-react/test/comment-place.test.ts` | finding the place of a comment again by its excerpt: the stored place while it is there, a corrected text, nothing when no text is like enough or two are alike, the kind, an image by its file name |

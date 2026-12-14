@@ -10,6 +10,7 @@ const config: NextConfig = {
     "@okfmono/okf",
     "@okfmono/okf-accounts",
     "@okfmono/okf-comments",
+    "@okfmono/okf-embeddings",
     "@okfmono/okf-index",
     "@okfmono/okf-mcp",
     "@okfmono/okf-next",
@@ -19,7 +20,13 @@ const config: NextConfig = {
     "@okfmono/okf-sources",
     "@okfmono/okf-styles",
   ],
-  serverExternalPackages: ["better-sqlite3"],
+  // The runtime of the embedding model is native too, and loaded only when
+  // OKF_EMBEDDING_MODEL names a model.
+  serverExternalPackages: ["better-sqlite3", "@huggingface/transformers", "onnxruntime-node"],
+  // Its binding is required by a computed path, which the tracing cannot follow.
+  outputFileTracingIncludes: {
+    "/mcp": ["../../node_modules/onnxruntime-node/bin/napi-v3/linux/**"],
+  },
   // The image of docker/Dockerfile runs the server of the standalone output.
   // The root of the workspace is its root, so that the packages and the
   // modules they need are traced along.

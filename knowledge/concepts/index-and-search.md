@@ -3,7 +3,7 @@ type: Concept
 title: The index and the search
 description: The tables of the SQLite index, how it is built and swapped, the full-text search with its weights and facets, and "Current only".
 tags: [index, sqlite, search, fts5, facets]
-generated: { by: claude-code/2.1.345, at: "2026-12-14T10:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-14T10:30:00Z" }
 ---
 
 # The index
@@ -44,6 +44,13 @@ columns weigh title 10, location 5, tags 5, text 1 (bm25). The text of a
 page is its visible text: neither markup nor the content of code blocks
 is searched. The
 excerpt comes as segments with the match marked, never as HTML.
+
+Beside the full-text search an application may rank by meaning with
+[@okfmono/okf-embeddings](../packages/okf-embeddings.md). `searchDocuments()`
+gives it the text of every page, `indexStamp()` names the index its vectors
+match, and `pageHit()` turns a page it found into a hit. The MCP tool
+`search` joins the two rankings by reciprocal rank fusion. The search page
+of a reader uses the full-text search alone.
 
 | Facet | Values |
 | --- | --- |

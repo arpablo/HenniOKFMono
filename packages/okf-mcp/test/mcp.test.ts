@@ -8,6 +8,7 @@ import { StreamableHTTPClientTransport as LegacyTransport } from "@modelcontextp
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { buildIndex } from "@okfmono/okf-index/build";
 import { createOkfMcpHandler } from "@okfmono/okf-mcp/handler";
+import { pageByRoute } from "@okfmono/okf-index/read";
 import type { McpComment, McpComments } from "@okfmono/okf-mcp/comments";
 import { pageUri } from "@okfmono/okf-mcp/server";
 import { FIXTURES, cleanUp, setIndex, tempDir } from "../../../test-support/helpers";
@@ -473,6 +474,132 @@ describe("the current protocol", () => {
     const { tools } = await client.listTools();
     expect(tools.find((t) => t.name === "search")!.description).toContain("any-word");
     await client.close();
+  });
+
+  it("reports the semantic ranking as off where the application hands none in", async () => {
+    const client = await modern();
+    const found = json(
+      await client.callTool({ name: "search", arguments: { query: "revenue" } }),
+    );
+    expect(found.semantic).toBe("off");
+    await client.close();
+  });
+
+  describe("with a semantic ranking", () => {
+    // What the ranking of the application answers, set by each test.
+    let state: "indexing" | "unavailable" | "ready" = "ready";
+    let close: Array<{ bundle: string; route: string; start: number }> | null = [];
+    const asked: Array<{ query: string; limit: number }> = [];
+    const ranking = createOkfMcpHandler({
+      name: "okf-test",
+      version: "1.0.0",
+      identify: async () => ({
+        id: "agent-1",
+        username: "agent",
+        via: "apiKey",
+        mayUseMcp: true,
+      }),
+      bundles: () => new Set(["okf-acme-retail", "fina-s1-scp"]),
+      semantic: {
+        state: () => state,
+        rank: async (query, allowed, limit) => {
+          asked.push({ query, limit });
+          if (!close) return null;
+          return close.flatMap((c) => {
+            const page = pageByRoute(c.bundle, c.route);
+            return page && allowed(c.bundle, page.pageId)
+              ? [{ bundle: c.bundle, pageId: page.pageId, start: c.start }]
+              : [];
+          });
+        },
+      },
+    });
+    afterAll(() => ranking.close());
+    const via: typeof fetch = (input, init) => ranking.fetch(new Request(input, init));
+    const call = async (args: Record<string, unknown>) => {
+      const client = await modern(via);
+      const found = json(await client.callTool({ name: "search", arguments: args }));
+      await client.close();
+      return found;
+    };
+    const routes = (found: ReturnType<typeof json>) =>
+      found.hits.map((h: { route: string }) => h.route) as string[];
+
+    it("mixes in the pages close in meaning and says hybrid", async () => {
+      state = "ready";
+      const lexical = await (async () => {
+        close = null;
+        return call({ query: "revenue", bundle: "okf-acme-retail", limit: 3 });
+      })();
+      expect(lexical.mode).toBe("all-words");
+      expect(lexical.semantic).toBe("unavailable");
+      // A page the words do not find, and the second lexical hit as the closest in meaning.
+      close = [
+        { bundle: "okf-acme-retail", route: routes(lexical)[1], start: 0 },
+        { bundle: "okf-acme-retail", route: "policies/margin-standard", start: 5 },
+      ];
+      const found = await call({ query: "revenue", bundle: "okf-acme-retail", limit: 3 });
+      expect(found.mode).toBe("hybrid");
+      expect(found.semantic).toBe("ready");
+      // In both lists, second and first, it beats the page that is only first in one.
+      expect(routes(found)[0]).toBe(routes(lexical)[1]);
+      expect(routes(found)[1]).toBe(routes(lexical)[0]);
+      expect(asked.at(-1)).toEqual({ query: "revenue", limit: 50 });
+      const wide = await call({ query: "revenue", bundle: "okf-acme-retail", limit: 50 });
+      expect(routes(wide)).toContain("policies/margin-standard");
+      const only = wide.hits.find(
+        (h: { route: string }) => h.route === "policies/margin-standard",
+      );
+      expect(only.excerpt.startsWith("… ")).toBe(true);
+      expect(only.uri).toContain("okf-acme-retail");
+      expect(wide.total).toBe(wide.hits.length);
+    });
+
+    it("answers a question no word of which stands on the page", async () => {
+      state = "ready";
+      close = [{ bundle: "fina-s1-scp", route: "cleaning-and-care/descaling", start: 0 }];
+      const found = await call({ query: "zzzabsent qqqabsent" });
+      expect(found.mode).toBe("hybrid");
+      expect(routes(found)).toEqual(["cleaning-and-care/descaling"]);
+    });
+
+    it("keeps the filters and the bundles of the agent for the semantic hits too", async () => {
+      state = "ready";
+      close = [
+        { bundle: "fina-s1-scp", route: "cleaning-and-care/descaling", start: 0 },
+        // Not among the bundles of this agent.
+        { bundle: "fina-s2-scp", route: "cleaning-and-care/descaling", start: 0 },
+        { bundle: "okf-acme-retail", route: "metrics/gross-margin-legacy", start: 0 },
+      ];
+      const one = await call({ query: "zzzabsent qqqabsent", bundle: "okf-acme-retail" });
+      expect(routes(one)).toEqual(["metrics/gross-margin-legacy"]);
+      const all = await call({ query: "zzzabsent qqqabsent" });
+      expect(all.hits.map((h: { bundle: string }) => h.bundle).sort()).toEqual([
+        "fina-s1-scp",
+        "okf-acme-retail",
+      ]);
+      const typed = await call({ query: "zzzabsent qqqabsent", type: "Metric" });
+      expect(routes(typed)).toEqual(["metrics/gross-margin-legacy"]);
+      const tagged = await call({ query: "zzzabsent qqqabsent", tags: ["margin"] });
+      expect(routes(tagged)).toEqual(["metrics/gross-margin-legacy"]);
+      // The legacy metric is deprecated.
+      const current = await call({ query: "zzzabsent qqqabsent", current: true });
+      expect(routes(current)).toEqual(["cleaning-and-care/descaling"]);
+    });
+
+    it("stays lexical and says why while the ranking is not ready", async () => {
+      close = [{ bundle: "fina-s1-scp", route: "cleaning-and-care/descaling", start: 0 }];
+      const before = asked.length;
+      for (const s of ["indexing", "unavailable"] as const) {
+        state = s;
+        const found = await call({ query: "revenue" });
+        expect(found.mode).toBe("all-words");
+        expect(found.semantic).toBe(s);
+        expect(found.total).toBeGreaterThan(0);
+      }
+      expect(asked).toHaveLength(before);
+      state = "ready";
+    });
   });
 
   it("searches by tags, and without words under a filter", async () => {

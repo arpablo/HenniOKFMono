@@ -3,7 +3,7 @@ type: Reference
 title: Package graph
 description: The packages in layers, which package may import which, the outside dependencies of each, and what stays outside the packages.
 tags: [structure, packages, dependencies, architecture, accounts, mcp]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T12:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-14T10:30:00Z" }
 ---
 
 # The layers
@@ -48,6 +48,7 @@ A package imports only packages below it:
 | `@okfmono/okf-index` | `@okfmono/okf`, `@okfmono/okf-scp` | `better-sqlite3` |
 | `@okfmono/okf-accounts` | nothing of the workspace | `better-auth` 1.7.26 with `@better-auth/api-key` and `@better-auth/passkey`, `better-sqlite3`; Node's `crypto`, `fs`, `path` |
 | `@okfmono/okf-comments` | `@okfmono/okf-accounts` | `better-sqlite3` (the database of the accounts) |
+| `@okfmono/okf-embeddings` | nothing of the workspace | `@huggingface/transformers` 3.8.1 with `onnxruntime-node` 1.21 (imported only when an encoder is made), `better-sqlite3`; Node's `crypto`, `fs`, `path` |
 | `@okfmono/okf-styles` | `@okfmono/okf` | `zod` 4; Node's `fs`, `path`; the font files of Inter, Space Grotesk and JetBrains Mono (SIL OFL 1.1) |
 | `@okfmono/okf-mcp` | `@okfmono/okf-index` | `@modelcontextprotocol/server` 2.4, `zod` 4 |
 | `@okfmono/okf-plugins` | `@okfmono/okf`, `@okfmono/okf-index` | Node's `crypto`, `path`, `zlib` |

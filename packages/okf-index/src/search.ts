@@ -514,6 +514,63 @@ function startOfText(page: Pick<PageRow, "bundle" | "pageId">): Segment[] {
   return [{ text: words.slice(0, 24).join(" ") + (words.length > 24 ? " …" : "") }];
 }
 
+/** A page as the search holds it: its title and its visible text. */
+export type SearchDocument = { bundle: string; pageId: string; title: string; text: string };
+
+/** Every page of the index with the text the search looks through; empty without an index. */
+export function searchDocuments(): SearchDocument[] {
+  const rows = openIndex()
+    ?.prepare("SELECT bundle, page_id, title, text FROM search ORDER BY bundle, page_id")
+    .all() as { bundle: string; page_id: string; title: string; text: string }[] | undefined;
+  return (rows ?? []).map((r) => ({
+    bundle: r.bundle,
+    pageId: r.page_id,
+    title: r.title,
+    text: r.text,
+  }));
+}
+
+/** The words of an excerpt that is not cut around a match. */
+const EXCERPT_WORDS = 40;
+
+/**
+ * A page as a hit, for a ranking that is not the full-text search: the
+ * excerpt is its text from `start` on, without a mark. Null for a page the
+ * index does not hold.
+ */
+export function pageHit(
+  bundle: string,
+  pageId: string,
+  start = 0,
+  now: Date = new Date(),
+): Hit | null {
+  const page = getPage(bundle, pageId);
+  const row = openIndex()
+    ?.prepare("SELECT location, text FROM search WHERE bundle = ? AND page_id = ?")
+    .get(bundle, pageId) as { location: string; text: string } | undefined;
+  if (!page || !row) return null;
+  const from = start > 0 && start < row.text.length ? start : 0;
+  const words = row.text.slice(from).trim().split(/\s+/);
+  const text =
+    (from > 0 ? "… " : "") +
+    words.slice(0, EXCERPT_WORDS).join(" ") +
+    (words.length > EXCERPT_WORDS ? " …" : "");
+  return {
+    bundle,
+    bundleTitle: bundleTitle(bundle),
+    language: page.scp?.lang ?? null,
+    pageId,
+    title: page.title,
+    href: pageHrefOf(bundle, page.route),
+    kind: page.kind,
+    type: page.kind === "concept" ? page.type : null,
+    location: row.location.split(SEARCH_SEPARATOR).slice(0, -1),
+    excerpt: text ? [{ text }] : [],
+    markers: markersOf(page, bundleUsesTrust(bundle), now),
+    replacementFor: null,
+  };
+}
+
 export type Suggestion = { title: string; href: string; context: string };
 
 /**

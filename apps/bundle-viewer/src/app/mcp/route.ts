@@ -3,6 +3,7 @@ import { readConfig } from "../../lib/config";
 import { pathHider } from "../../lib/findings";
 import { currentLibrary } from "../../lib/library";
 import { ensureInstance } from "../../lib/instance";
+import { mcpSemantic } from "../../lib/semantic";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +23,8 @@ export const { GET, POST, DELETE } = mcpRoute({
       return text;
     }
   },
+  // Off without OKF_EMBEDDING_MODEL; then `search` is the full-text search alone.
+  semantic: mcpSemantic,
   prepare: async () => {
     await ensureInstance();
     await currentLibrary();

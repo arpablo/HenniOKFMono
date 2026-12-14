@@ -12,6 +12,8 @@ import {
   SOURCES_PATH,
 } from "../../lib/addresses";
 import { ensureInstance } from "../../lib/instance";
+import { semanticStatus } from "../../lib/semantic";
+import { format } from "@okfmono/okf-react/i18n";
 
 export const dynamic = "force-dynamic";
 
@@ -33,6 +35,8 @@ export default async function SettingsPage({
   await pageRequires("users", SETTINGS_PATH);
   const { t, locale } = await getTexts();
   const S = t.settingsPage;
+  // Only a state to read: the model is named in the environment, not here.
+  const semantic = await semanticStatus();
   const areas = [
     {
       title: t.accounts.users.title,
@@ -104,6 +108,16 @@ export default async function SettingsPage({
           </li>
         ))}
       </ul>
+      {semantic && (
+        <p className="mt-6 text-sm text-okf-muted" data-semantic-state={semantic.state}>
+          {format(S.semantic[semantic.state], {
+            model: semantic.model,
+            pages: semantic.pages,
+            total: semantic.total ?? "?",
+          })}
+          {semantic.error ? ` ${semantic.error}` : ""}
+        </p>
+      )}
       <FeatureSettings t={t} locale={locale} query={await searchParams} />
     </main>
   );

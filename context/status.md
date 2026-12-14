@@ -934,3 +934,19 @@ The search page and `/api/search` let the pages that hold some of the
 words follow when fewer than one page of hits holds every word, and the
 search page says so in a line above the hits. The suggestions are
 unchanged. Decision 84.
+
+## 2026-12-14: semantic search over MCP
+
+`@okfmono/okf-embeddings` ranks pages by meaning with a local embedding
+model, multilingual E5 Small. The MCP tool `search` mixes that ranking
+into the full-text search by reciprocal rank fusion and reports the mode
+`hybrid`. The viewer switches it on with `OKF_EMBEDDING_MODEL`, fetches
+the model at the first start, computes the vectors in the background and
+shows the state on `/settings`. Off by default. Decision 84,
+determinations GW to GZ.
+
+Measured with the real model on the 34 questions of the retrieval
+proposal, each within its one bundle, top five: the fusion finds 18 of 19
+development questions (16 by words alone) and 10 of 10 held-out ones (7
+by words alone). The one miss is a literal concept id. Not measured: the
+memory and the time on the VPS, and a library much larger than 800 pages.

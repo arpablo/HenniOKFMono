@@ -2013,4 +2013,36 @@ On 2026-12-08, confirmed with decision 47:
   suggestions while typing keep to every word, since they complete a
   title.
 
-The next determination gets the letters GW.
+- **GW. Embeddings in the server process, without a worker**
+  (decision 84, 2026-12-14, unconfirmed). The proposal named a worker
+  thread. ONNX Runtime for Node computes outside the thread of
+  JavaScript, so the encoder runs in the server process, one batch at a
+  time with two threads. A reading page was served while 867 passages
+  were encoded. The encoder stays behind the interface `Encoder`, so a
+  child process can take its place if a server shows that it is needed.
+
+- **GX. Transformers.js 3.8.1, pinned** (decision 84, 2026-12-14,
+  unconfirmed). The version the comparison of the retrieval proposal ran
+  with, with `onnxruntime-node` 1.21. The profile of multilingual E5 Small
+  takes revision, sizes and digests from the files of that comparison,
+  the export `Xenova/multilingual-e5-small`. Its repository carries no
+  licence file of its own. The model it was exported from is under the
+  MIT licence. The viewer ships no weights and fetches them from the hub.
+
+- **GY. No cutoff for the semantic ranking** (decision 84, 2026-12-14,
+  unconfirmed). The scores of E5 Small lie too close together: questions
+  without an answer scored 0.79 to 0.82, questions with one from 0.76. So
+  the ranking always returns its closest pages, the description of the
+  tool says that an excerpt is text of a source, and the agent judges.
+
+- **GZ. The package imports no other package** (decision 84, 2026-12-14,
+  unconfirmed). The proposal let `@okfmono/okf-embeddings` read the index.
+  It takes the pages from the application instead, which reads them with
+  `searchDocuments()` and names the index with `indexStamp()`. The MCP
+  server takes the ranking as the option `semantic` and knows no model.
+  A change of the model is a change of `OKF_EMBEDDING_MODEL` and a
+  restart: the search is lexical until the vectors of the new fingerprint
+  are complete, then the old ones are deleted. Phase 2 of the proposal,
+  more profiles, a profile file and an embedding service, is not built.
+
+The next determination gets the letters HA.

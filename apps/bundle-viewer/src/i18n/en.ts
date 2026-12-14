@@ -68,6 +68,11 @@ export const en = {
       "Set the title of the library and sort the bundles into folders and subfolders, with cover images.",
     extensionsArea: "Switch on and off what the viewer does beyond plain OKF.",
     accessArea: "Whether guests who are not signed in see the comments and choose a layout.",
+    semantic: {
+      ready: "Semantic search: {model}, ready, {pages} of {total} pages.",
+      indexing: "Semantic search: {model}, computing, {pages} of {total} pages.",
+      unavailable: "Semantic search: {model}, unavailable.",
+    },
   },
   accessSettings: {
     title: "Guests",
