@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-embeddings"
 description: Local text embeddings for a semantic search over the pages of bundles; a model profile, the encoder on Transformers.js, the passages of a page, the vector store in SQLite, the reconciliation with an index, the ranking and the service that ties them together.
 tags: [package, embeddings, semantic-search, sqlite, onnx]
-generated: { by: claude-code/2.1.345, at: "2026-12-14T10:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-14T12:50:00Z" }
 ---
 
 # What it is for
@@ -75,13 +75,16 @@ offset `start` of its text in the page and the SHA-256 of its input.
 vectors. The table `passage` holds fingerprint, bundle, page, ordinal,
 start, the hash of the input and the vector as little-endian Float32. The
 table `state` says for a fingerprint which index the vectors match
-(`index_stamp`) and whether they are complete. The file is derived data:
+(`index_stamp`) and whether they are complete. The table `page` holds for
+a page the hash of the title and text its passages were cut from. A page
+stored before that table existed has no row. The file is derived data:
 deleting it costs a rebuild.
 
 | Method | What |
 | --- | --- |
 | `vectorOf(hash)` | the vector an input already has, on whatever page |
-| `hashesOf()`, `replacePage()` | the passages stored for a page, and putting new ones in their place in one transaction |
+| `hashesOf()`, `replacePage()` | the passages stored for a page, and putting new ones in their place in one transaction, with the hash of the text |
+| `textHashOf()`, `setTextHash()` | the hash of the text the stored passages of a page were cut from, and noting it for a page whose passages stay |
 | `prune()`, `dropOthers()` | removes pages that are gone, and the vectors of every other fingerprint |
 | `setState()`, `state()`, `pages()` | the state and the number of pages with vectors |
 | `matrix()` | every vector of the fingerprint in one array, for the scan of a query |
@@ -89,7 +92,10 @@ deleting it costs a rebuild.
 # Module `reconcile`
 
 `reconcile()` brings the vectors in line with the pages of an index. A
-passage whose input already has a vector takes it, so a refresh without
+page whose title and text are those its passages were cut from is skipped
+without cutting it again, since counting tokens costs most of the time of
+a run that encodes nothing. A page without a noted hash is cut once and
+its hash is noted. A passage whose input already has a vector takes it, so a refresh without
 changes encodes nothing and a renamed bundle encodes nothing either.
 Missing passages go to the encoder four at a time, with a pause between
 batches. Each page is written in one transaction. `cancelled` stops the

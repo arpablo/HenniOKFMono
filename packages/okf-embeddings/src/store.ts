@@ -21,6 +21,15 @@ const SCHEMA = `
     PRIMARY KEY (fingerprint, bundle, page_id, ordinal)
   );
   CREATE INDEX IF NOT EXISTS passage_input ON passage (fingerprint, input_hash);
+  -- The text a page had when its passages were stored: the same text needs
+  -- no second cut. A page stored before this table has no row and is cut once more.
+  CREATE TABLE IF NOT EXISTS page (
+    fingerprint TEXT NOT NULL,
+    bundle      TEXT NOT NULL,
+    page_id     TEXT NOT NULL,
+    text_hash   TEXT NOT NULL,
+    PRIMARY KEY (fingerprint, bundle, page_id)
+  );
   -- Which index the vectors of a fingerprint match, and whether all are there.
   CREATE TABLE IF NOT EXISTS state (
     fingerprint TEXT PRIMARY KEY,
@@ -75,24 +84,38 @@ export function openStore(file: string, fingerprint: string, dimensions: number)
   const deletePage = db.prepare(
     "DELETE FROM passage WHERE fingerprint = ? AND bundle = ? AND page_id = ?",
   );
+  const textHashOfPage = db.prepare(
+    "SELECT text_hash FROM page WHERE fingerprint = ? AND bundle = ? AND page_id = ?",
+  );
+  const deleteText = db.prepare(
+    "DELETE FROM page WHERE fingerprint = ? AND bundle = ? AND page_id = ?",
+  );
+  const insertText = db.prepare(
+    `INSERT INTO page (fingerprint, bundle, page_id, text_hash) VALUES (?, ?, ?, ?)
+     ON CONFLICT (fingerprint, bundle, page_id) DO UPDATE SET text_hash = excluded.text_hash`,
+  );
   const insert = db.prepare(
     `INSERT INTO passage (fingerprint, bundle, page_id, ordinal, start, input_hash, vector)
      VALUES (?, ?, ?, ?, ?, ?, ?)`,
   );
-  const replace = db.transaction((bundle: string, pageId: string, list: StoredPassage[]) => {
-    deletePage.run(fingerprint, bundle, pageId);
-    for (const p of list) {
-      insert.run(
-        fingerprint,
-        bundle,
-        pageId,
-        p.ordinal,
-        p.start,
-        p.hash,
-        toBlob(checkVector(p.vector, dimensions)),
-      );
-    }
-  });
+  const replace = db.transaction(
+    (bundle: string, pageId: string, list: StoredPassage[], textHash: string | undefined) => {
+      deletePage.run(fingerprint, bundle, pageId);
+      if (textHash === undefined) deleteText.run(fingerprint, bundle, pageId);
+      else insertText.run(fingerprint, bundle, pageId, textHash);
+      for (const p of list) {
+        insert.run(
+          fingerprint,
+          bundle,
+          pageId,
+          p.ordinal,
+          p.start,
+          p.hash,
+          toBlob(checkVector(p.vector, dimensions)),
+        );
+      }
+    },
+  );
   return {
     fingerprint,
     dimensions,
@@ -107,9 +130,27 @@ export function openStore(file: string, fingerprint: string, dimensions: number)
         (r) => r.input_hash,
       );
     },
-    /** Puts the passages of a page in place of what was stored for it, in one transaction. */
-    replacePage(bundle: string, pageId: string, list: StoredPassage[]): void {
-      replace(bundle, pageId, list);
+    /**
+     * Puts the passages of a page in place of what was stored for it, in one
+     * transaction, with the hash of the text they were cut from.
+     */
+    replacePage(
+      bundle: string,
+      pageId: string,
+      list: StoredPassage[],
+      textHash?: string,
+    ): void {
+      replace(bundle, pageId, list, textHash);
+    },
+    /** The hash of the text the stored passages of a page were cut from, if known. */
+    textHashOf(bundle: string, pageId: string): string | null {
+      const row = textHashOfPage.get(fingerprint, bundle, pageId) as
+        { text_hash: string } | undefined;
+      return row?.text_hash ?? null;
+    },
+    /** Notes the hash of the text for a page whose passages stay as they are. */
+    setTextHash(bundle: string, pageId: string, textHash: string): void {
+      insertText.run(fingerprint, bundle, pageId, textHash);
     },
     /** Removes the pages that are not among `keep` (`bundle`, a char 1, `pageId`). */
     prune(keep: ReadonlySet<string>): number {
@@ -121,6 +162,7 @@ export function openStore(file: string, fingerprint: string, dimensions: number)
         for (const p of pages) {
           if (keep.has(`${p.bundle}\u0001${p.page_id}`)) continue;
           deletePage.run(fingerprint, p.bundle, p.page_id);
+          deleteText.run(fingerprint, p.bundle, p.page_id);
           removed++;
         }
       })();
@@ -129,6 +171,7 @@ export function openStore(file: string, fingerprint: string, dimensions: number)
     /** Removes the vectors and states of every other fingerprint. */
     dropOthers(): void {
       db.prepare("DELETE FROM passage WHERE fingerprint <> ?").run(fingerprint);
+      db.prepare("DELETE FROM page WHERE fingerprint <> ?").run(fingerprint);
       db.prepare("DELETE FROM state WHERE fingerprint <> ?").run(fingerprint);
     },
     /** Says which index the vectors match and whether all of them are there. */

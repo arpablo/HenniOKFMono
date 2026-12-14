@@ -364,3 +364,10 @@ does for the five bundles with the profile.
 - **Memory.** The server process peaked at about 1.3 GB while it encoded
   with batches of eight passages of up to 512 tokens. The batch is four
   since then, not measured again.
+- **A restart reconciled for 138 seconds without encoding anything** on a
+  server with the example library. The index is rebuilt at a start, its
+  stamp is new, and every page was cut again, which counts its tokens.
+  Counting the tokens of the example bundles alone takes about 20 seconds
+  on a cloud machine. The store notes the hash of title and text of a page
+  since then and `reconcile()` skips an unchanged page. Whether this
+  explains the whole time on that server is not measured.

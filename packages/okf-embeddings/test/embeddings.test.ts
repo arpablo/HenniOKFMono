@@ -154,6 +154,47 @@ describe("the store and the reconciliation", () => {
     store.close();
   });
 
+  it("does not cut a page again whose title and text are unchanged", async () => {
+    const e = fakeEncoder();
+    let counted = 0;
+    const counting = {
+      ...e,
+      countTokens: (texts: string[]) => {
+        counted += texts.length;
+        return e.countTokens(texts);
+      },
+    };
+    const store = openStore(":memory:", "print-a", e.dimensions);
+    await reconcile({ pages: PAGES, stamp: "one", store, encoder: counting });
+    expect(counted).toBeGreaterThan(0);
+
+    counted = 0;
+    const second = await reconcile({ pages: PAGES, stamp: "two", store, encoder: counting });
+    expect(second).toMatchObject({ pages: 3, passages: 3, encoded: 0, complete: true });
+    expect(counted).toBe(0);
+
+    // A changed title is a changed input: that page alone is cut and encoded.
+    const renamed = [{ ...PAGES[0], title: "Another title" }, PAGES[1], PAGES[2]];
+    const third = await reconcile({ pages: renamed, stamp: "three", store, encoder: counting });
+    expect(third).toMatchObject({ pages: 3, encoded: 1 });
+    expect(counted).toBe(2);
+    store.close();
+  });
+
+  it("cuts the pages of a store without text hashes once and notes them", async () => {
+    const e = fakeEncoder();
+    const store = openStore(":memory:", "print-a", e.dimensions);
+    const [vector] = await e.encodePassages(["anything"]);
+    const [passage] = await passagesOf(PAGES[0], e);
+    // As a store wrote it before it knew the hash of the text.
+    store.replacePage(PAGES[0].bundle, PAGES[0].pageId, [{ ...passage, vector }]);
+    expect(store.textHashOf(PAGES[0].bundle, PAGES[0].pageId)).toBeNull();
+    const first = await reconcile({ pages: [PAGES[0]], stamp: "one", store, encoder: e });
+    expect(first).toMatchObject({ encoded: 0, complete: true });
+    expect(store.textHashOf(PAGES[0].bundle, PAGES[0].pageId)).not.toBeNull();
+    store.close();
+  });
+
   it("takes the vector of the same text from another page: a renamed bundle embeds nothing", async () => {
     const e = fakeEncoder();
     const store = openStore(":memory:", "print-a", e.dimensions);
