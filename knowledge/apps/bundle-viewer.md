@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.345, at: "2026-12-14T06:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-14T07:00:00Z" }
 ---
 
 # What it is for
@@ -503,7 +503,11 @@ is each field of the panel "Concept" in the details of a page under the
 profile (its identity, translations, copies and each relation), with a
 bar at the bottom and a dialog. In the mode and outside it a place with
 open comments carries a speech bubble with their number, which shows its
-thread in the panel of the page;
+thread in the panel of the page. The head of a reading page has the
+button "Comment on the whole concept" (on a page that is no concept "Comment
+on the whole page") with the number of the open comments on the page as a
+whole, which needs no comment mode, and the button "Page details" shows
+the number of the open comments on the panel "Concept";
 A user writes comments and replies to his own. The admin and agents reply
 to every one, and a guest only reads, with the line "Sign in to write a
 comment" in the dialog.

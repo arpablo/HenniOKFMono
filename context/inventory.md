@@ -147,9 +147,9 @@ State: 2026-12-06.
 | `captcha.tsx` | the widget of Turnstile or hCaptcha (client) | `CaptchaField` |
 | `auth-client.ts` | the client of Better Auth (client) | `authClient` |
 | `comment-place.ts` | finding the place of a comment again by its excerpt | `PlaceCandidate`, `PLACE_LIKENESS`, `PLACE_MARGIN`, `likeness`, `relocate` |
-| `comment-mode.tsx` | the comments of a reading page: speech bubbles, the thread in the panel, and the comment mode with places, bar and dialog (client) | `COMMENTS_API`, `COMMENT_PARAM`, `CommentMode` |
+| `comment-mode.tsx` | the comments of a reading page: speech bubbles, the thread in the panel, and the comment mode with places, bar and dialog (client) | `COMMENTS_API`, `COMMENT_PARAM`, `CommentMode`, `PageCommentButton` |
 | `comment-list.tsx` | the list of all comments (client) | `CommentEntry`, `placeHref`, `StateLink`, `FilterOption`, `CommentChoice`, `CommentList` |
-| `comment-mode-state.ts` | whether the comment mode is on (client) | `useCommentMode`, `setCommentMode`, `rememberedCommentMode` |
+| `comment-mode-state.ts` | whether the comment mode is on, the counts of the comments on the panel "Concept" and on the page as a whole (client) | `useCommentMode`, `setCommentMode`, `rememberedCommentMode`, `useConceptCommentCount`, `setConceptCommentCount`, `usePageComments`, `setPageComments`, `openPageComments`, `OPEN_PAGE_COMMENTS` |
 | `ratings.tsx` | the stars of a page and the favorites (client) | `starWord`, `averageText`, `summaryText`, `Star`, `StarRow`, `RateAction`, `RatingLine`, `FavoriteView`, `FavoriteList` |
 | `contract-card.tsx` | the card of an Attested Computation | `ContractCard` |
 | `fill.tsx` | placeholders filled with React nodes | `fill` |

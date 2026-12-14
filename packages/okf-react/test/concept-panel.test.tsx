@@ -32,7 +32,8 @@ describe("the places of the panel Concept", () => {
   it("marks the panel and its fields with element IDs and excerpts", () => {
     const html = render([relation("variant-of", "Thermoblock", "thermoblock")]);
     expect(html).toContain("data-comment-concept");
-    expect(html).toContain('data-comment-excerpt="urn:fina:boiler"');
+    // The concept as a whole is the page as a whole, not a field of the panel.
+    expect(html).not.toContain('data-comment-excerpt="urn:fina:boiler"');
     expect(html).toContain('data-comment-excerpt="variant-of: Thermoblock"');
     expect(html).toContain(
       'data-comment-excerpt="id: urn:fina:boiler · revision: 2 · lang: en"',

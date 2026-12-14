@@ -1918,6 +1918,31 @@
       color 150ms,
       border-color 150ms;
   }
+  /* The button for the comments on the page as a whole. */
+  .okf-page-comments svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  /* The open comments on the panel "Concept", in the button that opens it. */
+  .okf-panel-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    margin-inline-start: 0.4rem;
+    border: 1px solid var(--color-okf-accent);
+    border-radius: 999px;
+    padding: 0 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-okf-accent);
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+  }
+  .okf-panel-count svg {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
   .okf-page-panel-button:hover {
     border-color: var(--color-okf-accent);
     color: var(--color-okf-accent);

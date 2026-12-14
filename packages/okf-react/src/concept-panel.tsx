@@ -41,8 +41,7 @@ export type CopyCommentCount = { bundle: string; route: string; count: number };
  * that is not the page's own.
  *
  * In the comment mode (`comment-mode`) the panel is an area of places
- * (`data-comment-concept`): the concept as a whole at the title, the
- * translations, the copies, each relation and the technical details. Their
+ * (`data-comment-concept`): the translations, the copies, each relation and the technical details. Their
  * element IDs come from what they name (`conceptPlaceId`), not from their
  * position, so that a comment stays with its relation when others come.
  */
@@ -92,12 +91,7 @@ export function ConceptPanel({
       className="okf-panel okf-concept"
       data-comment-concept
     >
-      <h2
-        id="okf-concept-title"
-        className="okf-panel__title"
-        data-comment-place
-        data-comment-excerpt={scp.id ?? "concept"}
-      >
+      <h2 id="okf-concept-title" className="okf-panel__title">
         {c.title}
       </h2>
       <dl className="okf-concept__fields">

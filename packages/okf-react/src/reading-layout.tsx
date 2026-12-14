@@ -456,6 +456,7 @@ export function ReadingLayout({
                 </span>
                 <PagePanelButton
                   label={panel.labels.open}
+                  counts={panel.labels}
                   className="min-h-11 min-w-11 shrink-0 font-medium text-okf-accent"
                 />
               </>

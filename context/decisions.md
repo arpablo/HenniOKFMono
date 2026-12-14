@@ -1950,7 +1950,8 @@ On 2026-12-08, confirmed with decision 47:
 - **GS. The places of the panel "Concept"** (decision 83, 2026-12-14,
   unconfirmed). The places are the title (the concept as a whole), the
   translations, the copies, each relation and the technical details
-  (id, revision, language). They are of the new kind `concept`. Their
+  (id, revision, language). The title was a place too at first and is
+  none since determination GT. They are of the new kind `concept`. Their
   element ID comes from what they name, `okf-concept-<name>-<hash>`
   through `conceptPlaceId()`, so that a relation keeps its comments when
   another relation is added. The excerpt is written without labels of
@@ -1959,4 +1960,18 @@ On 2026-12-08, confirmed with decision 47:
   of the mode names the panel only on a page that has one. The comments
   are stored like the others, on the page in its bundle.
 
-The next determination gets the letters GT.
+- **GT. A comment on the whole concept** (2026-12-14, unconfirmed). The
+  user asked for comments on the whole concept, such as "rewrite it
+  completely, the customer does not understand it", and agreed to a
+  number on the button "Page details". The whole concept is the page as
+  a whole (empty element), as the comments of the bar "Comments on this
+  page" were already. The head of a reading page gets the button
+  "Comment on the whole concept" ("Comment on the whole page" for a page
+  that is no concept) with the number of the open ones, beside "Page
+  details", only for whoever reads comments, and it opens the dialog
+  without the comment mode. The title of the panel "Concept" is no place
+  any more, so that there is one place for the whole concept. "Page
+  details" shows the number of the open comments on the fields of the
+  panel with a speech bubble.
+
+The next determination gets the letters GU.

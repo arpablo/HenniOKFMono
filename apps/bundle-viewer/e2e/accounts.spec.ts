@@ -182,6 +182,23 @@ test.describe("as a user", () => {
     await expect(place).not.toHaveAttribute("data-comments", /./);
   });
 
+  test("the button in the head comments on the page as a whole without the mode", async ({
+    page,
+  }) => {
+    await page.goto(`${READ}/guide`);
+    const button = page.getByRole("button", { name: "Comment on the whole page" });
+    await button.click();
+    const dialog = page.getByRole("dialog", { name: "Comments" });
+    await expect(dialog).toContainText("The page as a whole");
+    await dialog.getByLabel("New comment").fill("Rewrite this, a customer will not follow it.");
+    await dialog.getByRole("button", { name: "Save comment" }).click();
+    await expect(dialog.getByRole("status")).toHaveText("The comment is saved.");
+    await dialog.getByRole("button", { name: "Close" }).first().click();
+    await expect(button).toHaveText("Comment on the whole page (1)");
+    // The comment mode stays off.
+    await expect(page.locator(".okf-comment-bar")).toHaveCount(0);
+  });
+
   test("a speech bubble at the place opens its thread in the panel of the page", async ({
     page,
   }) => {
