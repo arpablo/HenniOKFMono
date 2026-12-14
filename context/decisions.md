@@ -472,6 +472,21 @@ On 2026-12-06:
     information and does not decide the build. The proposal is
     `context/rag-slim-proposal.md` on the branch `docs/rag-proposal`.
 
+85. **The head of a reading page, reading mode and the quickstart**
+    (2026-12-14): the user asked for a second look at the reading page
+    and accepted the five recommendations D1 to D5 of `OptimizeUI3.md`
+    ("I accept the 5 proposals"). The tags stay directly under the title
+    as in decision 54, and the type becomes the first chip of their row
+    in place of a row of its own, still linked as in decision 25. The
+    button to feature a bundle stays visible beside the bookmark as in
+    determination GR. The two rows of actions of the head become one.
+    Whether Tide goes is decided apart from the plan and stays open, so
+    Tide remains as in determination GO. Reading mode of determination
+    GN is removed, and below 1024 pixels the site header and the bar of
+    the bundle leave on scrolling down and return on scrolling up. The
+    sections "Next" leave the eight pages of `henniokf-quickstart` that
+    end with them. Nothing of this is built yet.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)

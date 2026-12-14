@@ -962,4 +962,6 @@ measurements of the reading page for a guest and an admin at three
 widths, one action row in place of two in the head of a page, and five
 open decisions D1 to D5 with a recommendation each: type and tags
 (decisions 25 and 54), the feature toggle (GR), Tide (GO), reading mode
-(GN) and the sections "Next" of the quickstart. None is decided.
+(GN) and the sections "Next" of the quickstart. The user accepted the
+five recommendations the same day, decision 85. Whether Tide goes stays
+open. Nothing is built yet.

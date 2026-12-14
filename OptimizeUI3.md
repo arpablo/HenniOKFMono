@@ -4,9 +4,9 @@
 
 **Start with one reading page.** A reader opening a search result should immediately recognize the source, see whether there is a warning and begin reading. Make the ordinary view good enough that entering reading mode is optional.
 
-This is a delivery plan. All implementation tasks are open. Apply one interaction model to OKF, Standard and Elegant. Preserve their typography and color choices. Tide stays as determination GO left it, an optional fourth layout. Retiring it needs a decision of its own (open decision D3). Exclude its redesign and deletion from this work. Do not introduce a replacement theme, a new account preference or a second search engine.
+This is a delivery plan. All implementation tasks are open. Apply one interaction model to OKF, Standard and Elegant. Preserve their typography and color choices. Tide stays as determination GO left it, an optional fourth layout. Retiring it needs a decision of its own, which is still open (D3). Exclude its redesign and deletion from this work. Do not introduce a replacement theme, a new account preference or a second search engine.
 
-Five points need the owner's word before U1 starts. They stand under [Open decisions](#open-decisions), each with a recommendation. The plan below is written for the recommended answers.
+Five points needed the owner's word before U1. The owner accepted all five recommendations on 14 December 2026 (decision 85). They stand under [Decisions D1 to D5](#decisions-d1-to-d5), and the plan below is written for them.
 
 ## Evidence and limits
 
@@ -39,18 +39,18 @@ What the page shows today, from top to bottom, for an admin at 890 pixels: the s
 | Finding | Evidence | Where it is handled |
 | --- | --- | --- |
 | Two rows of actions frame the description. The first holds what the reader does with the page, the second holds trust, "Page details" and "Comment on the whole concept". Nothing tells a reader why a button stands in one row and not the other. | The rows start at y=296 and y=457 at 890 pixels. | U1, one action row |
-| For a guest the first row holds one button, "Reading mode". | A row of 47 pixels for a button that moves nothing on a desktop. | U1 and open decision D4 |
+| For a guest the first row holds one button, "Reading mode". | A row of 47 pixels for a button that moves nothing on a desktop. | U1 and decision D4 |
 | At 390 pixels the buttons of an admin wrap into three lines and the second row into two. | The image starts at y=644 of 844. | U1, icons at narrow widths |
-| Reading mode changes little. On a desktop it removes the column of the contents, which "collapse" already folds. Title and image do not move by a pixel. Below 1024 pixels it removes the bar of the bundle and wins 77 pixels at 890 and 97 at 390. | Table above. | U2 and open decision D4 |
+| Reading mode changes little. On a desktop it removes the column of the contents, which "collapse" already folds. Title and image do not move by a pixel. Below 1024 pixels it removes the bar of the bundle and wins 77 pixels at 890 and 97 at 390. | Table above. | U2 and decision D4 |
 | Below 1024 pixels reading mode removes the only ways to the contents and to "Page details". The bar is hidden, and the button "Page details" of the head is hidden below 1024 pixels in every mode. | The list of controls at 890 and 390 pixels in reading mode holds neither. | U2, a fault whatever D4 decides |
-| "Next" stands twice at the end of eight pages of the bundle `henniokf-quickstart`. The page ends with a section "Next" and one link, and the viewer adds "Previous" and "Next" right below it. Both lead to the same page. The fault is in the bundle, not in the viewer. No other bundle of `manuals/`, `knowledge/` or `examples/` has such a section. | `/bundles/henniokf-quickstart/read/using-it` | U1 and open decision D5 |
+| "Next" stands twice at the end of eight pages of the bundle `henniokf-quickstart`. The page ends with a section "Next" and one link, and the viewer adds "Previous" and "Next" right below it. Both lead to the same page. The fault is in the bundle, not in the viewer. No other bundle of `manuals/`, `knowledge/` or `examples/` has such a section. | `/bundles/henniokf-quickstart/read/using-it` | U1 and decision D5 |
 | The position "Page 36 of 58" stands twice below 1024 pixels, in the sticky bar and under "Previous" and "Next". | Both are visible at the end of the page at 890 and 390 pixels. | U1 |
 | On a desktop the title of the bundle stands twice, over the contents and in the breadcrumb. The five shortcuts stand above the contents, and the labels "Findings" and "Hazards" touch. "No findings." takes a line to say that nothing is there. | 1440 × 940 | U2 |
 | The site header shows "Comments" as a word and the comment mode as an icon beside each other. | 1440 and 890 pixels, signed in | U4 |
 
 ## What should remain visible
 
-Reading, exploring and administration are groups of tasks. They do not require a mode selector. Whether the existing reading mode stays is open decision D4. The column "Reading mode" below applies only if it stays.
+Reading, exploring and administration are groups of tasks. They do not require a mode selector. Reading mode goes with decision D4, so the column "Reading mode" below no longer applies and is kept for the record.
 
 | Element | Ordinary reading | Reading mode | Where to find more |
 | --- | --- | --- | --- |
@@ -58,28 +58,28 @@ Reading, exploring and administration are groups of tasks. They do not require a
 | Bundle and chapter | Short linked context line with contents control | Contents control and compact source | Full path in contents |
 | Title and useful summary | One heading and the authored description | Same | Never truncate the document title |
 | Trust and urgent notices | Text status at the start of the action row, warnings before affected material | Same | Evidence and dates in page details |
-| Page type and tags | One row of chips under the title, the type first and linked to the concepts of its type (decisions 25 and 54, open decision D1) | Same | Tags and types of the bundle under Explore |
+| Page type and tags | One row of chips under the title, the type first and linked to the concepts of its type (decisions 25 and 54, decision D1) | Same | Tags and types of the bundle under Explore |
 | Revision, identifiers, provenance | Page details action | Reachable from the same details action at every width | Reuse the existing details panel |
 | Private bookmark | Direct toggle for eligible accounts | Keep available | Saved pages in favorites |
 | Comment on the whole concept | Button with the number of the open comments in the action row, for whoever reads comments (determination GT) | Same | The comment mode for a paragraph, a figure or a field of the panel |
 | Resolved or source | Switch in the action row, only on a page with embeds while the extension is on (decision 75) | Same | Unchanged |
 | Public rating | End of article | Same | Existing controls |
-| Feature on home page | Admin-only toggle beside the bookmark (determination GR, open decision D2), an icon with a name at narrow widths | Same | Keep the settings selector as a second route |
+| Feature on home page | Admin-only toggle beside the bookmark (determination GR, decision D2), an icon with a name at narrow widths | Same | Keep the settings selector as a second route |
 | Graph, findings, types and tags | Explore with bundle scope preserved | Reachable after exit | Keep deep links and permissions |
 | Previous and next pages | End of article with titles, once | Same | Keyboard and contents remain usable |
 | Position in the bundle | Once, in the context line below 1024 pixels and under previous and next on a desktop | Same | Contents |
 
 Never move safety notices, replacement guidance, access errors or unsaved work behind a menu. An unavailable translation must not silently change the displayed language. Status text must remain understandable without color.
 
-## Open decisions
+## Decisions D1 to D5
 
-Each point contradicts an earlier decision or removes something the owner asked for. None is settled by this plan. The recommendation is what the plan assumes until the owner says otherwise.
+Each point contradicted an earlier decision or removed something the owner had asked for. The owner accepted the five recommendations on 14 December 2026 ("I accept the 5 proposals"), recorded as decision 85. The last column is what was decided. 
 
-| | Question | Earlier word | Recommendation |
+| | Question | Earlier word | Decided |
 | --- | --- | --- | --- |
 | D1 | Where do type and tags of a page stand? | Decision 54: the tags of a concept always stand directly under its title. Decision 25: the type leads to the concepts of that type. The first version of this plan moved both into the details panel. | Tags stay under the title. The type joins them as the first chip and gives up its own row. Nothing moves into the panel. |
 | D2 | Where does the admin feature a bundle? | Determination GR: a visible toggle beside the bookmark. The first version of this plan moved it into a More menu. | It stays visible in the one action row, as an icon with a name at narrow widths. Only admins see it, so it costs readers nothing. |
-| D3 | Does Tide go? | Determination GO: Tide is an optional fourth layout. The first version of this plan called its retirement planned. | Decide apart from this plan. Until then Tide stays and is checked, not redesigned. |
+| D3 | Does Tide go? | Determination GO: Tide is an optional fourth layout. The first version of this plan called its retirement planned. | Tide is decided apart from this plan and is still open. Until then Tide stays and is checked, not redesigned. |
 | D4 | Is reading mode worth keeping? | Determination GN added it on 13 December. | Remove it and let the bars slide away below 1024 pixels. See U2 for the three ways and their cost. |
 | D5 | May the sections "Next" leave the quickstart? | The eight pages were written with them. | Yes. The viewer offers the same link at the same place, and outside the viewer the `index.md` of the bundle gives the order. |
 
@@ -91,14 +91,14 @@ Each item is a proposed independently reviewable change. Estimates cover develop
 | --- | --- | --- | ---: |
 | U0 | Lock the baseline and role matrix | Current main | 1 |
 | U1 | Ordinary reading page | U0 | 2–3 |
-| U2 | Reading mode decided, chapter navigation | U1, open decision D4 | 1–3 |
+| U2 | Reading mode removed, chapter navigation | U1 | 1–2 |
 | U3 | Search results and filters | U0 | 2–3 |
 | U4 | Global navigation and personal pages | U1, U3 | 2–3 |
 | U5 | Library, featured bundle and welcome | U4 | 2–3 |
 | U6 | Administration and role checks | U4 | 1–2 |
 | U7 | Cross-device review and release | U2, U3, U5, U6 | 2–3 |
 
-**First review after U1, 3–4 days.** Compare the same article before and after. U0–U2 form the first usable increment in 4–7 days. The complete proposal is 13–21 engineering days. Re-estimate after the first comparison.
+**First review after U1, 3–4 days.** Compare the same article before and after. U0–U2 form the first usable increment in 4–6 days. The complete proposal is 13–20 engineering days. Re-estimate after the first comparison.
 
 ### U0. Fix the comparison conditions
 
@@ -121,7 +121,7 @@ The order below is the target of U1 for every width. A band that has nothing to 
 | Actions, first row | Reading mode, bookmark, feature | Gone, merged into the one action row |
 | Tags | A row under the first actions | A row directly under the title, after the chip of the type |
 | Description | Under the tags and a rule | Unchanged |
-| Actions | Trust, page details, comment on the whole concept, the switch of embeds | One row: trust, bookmark, comment on the whole concept with its number, page details with its number, the switch of embeds, feature for the admin, and reading mode if D4 keeps it |
+| Actions | Trust, page details, comment on the whole concept, the switch of embeds | One row: trust, bookmark, comment on the whole concept with its number, page details with its number, the switch of embeds, feature for the admin |
 | Notices | Stale, newer revision, findings, plugin, deprecated, hazards | Unchanged, in the same order |
 
 The owner suggested moving "Comment on the whole concept" up into the row of "Reading mode". The proposal goes one step further and makes one row of the two, placed under the description, so that title, chips and description read as one block and every action of the page has one place. If the owner prefers the row directly under the title, only the position changes, not the work.
@@ -132,20 +132,20 @@ At 890 pixels the three bands that go (breadcrumb row, type row, first action ro
 
 - [ ] Start with `apps/bundle-viewer/src/components/reading-page.tsx`, `reading-tools.tsx` and `tools.tsx`. Keep server-derived permissions and current page identity. Keep existing handlers for saves, section history and the featured bundle.
 - [ ] At tablet width use a context line with contents, bundle and position. Place the chapter in that line when space permits. Move the complete ancestry to contents. Avoid repeating the same source name in consecutive rows.
-- [ ] Show the title, the chips of type and tags, the description and one action row as in the table above. The row replaces the two of today, the `ReadingTools` of `tools.tsx` and `okf-page-head__actions` of `reading-page.tsx`. Keep `PagePanelButton`, `PageCommentButton` and `EmbedViewSwitch` with their numbers, their permissions and their classes for the tests. No More menu on the reading page: after the merge the row of an admin holds at most seven controls, of a guest three.
-- [ ] Below 640 pixels show bookmark, feature and reading mode as icons with an accessible name and a tooltip, and the comment button as its icon with the number. Keep the trust status as text. The row must fit one line at 390 pixels for an admin on a page without embeds.
+- [ ] Show the title, the chips of type and tags, the description and one action row as in the table above. The row replaces the two of today, the `ReadingTools` of `tools.tsx` and `okf-page-head__actions` of `reading-page.tsx`. Keep `PagePanelButton`, `PageCommentButton` and `EmbedViewSwitch` with their numbers, their permissions and their classes for the tests. No More menu on the reading page: after the merge the row of an admin holds at most six controls, of a guest two.
+- [ ] Below 640 pixels show bookmark and feature as icons with an accessible name and a tooltip, and the comment button as its icon with the number. Keep the trust status as text. The row must fit one line at 390 pixels for an admin on a page without embeds.
 - [ ] Make the type the first chip of the row of tags, in a style of its own, linked as today. Keep the tags and their links where decision 54 put them. Preserve public ratings, comment anchors, embeds, concept relations and access to source metadata.
 - [ ] Show the position once. Below 1024 pixels it stands in the context line, so `PageNeighbours` leaves it out there.
-- [ ] Remove the section "Next" from the eight pages of `manuals/henniokf-quickstart` that end with it, after checking that each names the page the viewer offers as next. Update `generated.at` of each page and the log of the bundle (open decision D5).
+- [ ] Remove the section "Next" from the eight pages of `manuals/henniokf-quickstart` that end with it, after checking that each names the page the viewer offers as next. Update `generated.at` of each page and the log of the bundle (decision D5).
 - [ ] Retain stale, newer revision, deprecated and hazard notices in document order. With multiple warnings allow the article to start lower. Avoid a fixed-height header or clipped text.
 
 **Accept** on `/bundles/fina-s1-scp-de/read/operation/reading-the-pressure-gauge` at 890 × 1120 when the image starts at or above y=400 for an admin at default zoom (530 today), at 390 × 844 at or above y=500 (644 today), and at 1440 × 940 at or above y=400 (469 today). Title, type, tags and trust remain visible. Contents, bookmark for eligible users, the comment on the whole concept and details each take one activation at every width. A guest sees no row that holds a single button. "Next" and the position each appear once at the end of `/bundles/henniokf-quickstart/read/using-it`. Check a second text-only page, a page with embeds and a page of a bundle without the profile, which says "Comment on the whole page". Do not reduce body type, hide the summary or shrink the figure to pass.
 
-### U2. Decide reading mode, then finish the chapter navigation
+### U2. Remove reading mode, then finish the chapter navigation
 
 Reading mode was added with determination GN on 13 December. The second review measured what it does. On a desktop it hides the column of the contents and nothing else. The link "collapse" over the contents does the same and keeps a strip to bring them back. Below 1024 pixels it hides the bar of the bundle, wins 77 to 97 pixels and takes away the contents and the page details. After U1 the ordinary page has one context line and one action row, so the mode has even less left to remove.
 
-Three ways, for open decision D4:
+Three ways stood to choose from. The owner chose the first with decision D4:
 
 | Way | What happens | Cost |
 | --- | --- | ---: |
@@ -153,7 +153,7 @@ Three ways, for open decision D4:
 | Sharpen | The mode hides the site header, the action row, the chips and the column, and keeps a slim bar with contents, source, page details and exit. It stays active from page to page until the reader leaves it. | 2–3 days |
 | Keep as it is | Only the fault below 1024 pixels is repaired. | half a day |
 
-**Recommendation: remove.** A mode pays when it changes the page clearly and the reader stays in it. Today it does neither, and a reader of a manual jumps between pages more than he sinks into one. Sharpening is the right choice only if the viewer is to serve long reading on a tablet. The bars that slide away give that reader most of the room without a button to learn. The tasks below are written for "remove". With "sharpen" the first task is replaced by the slim bar and by keeping the mode across pages.
+**Decided: remove.** A mode pays when it changes the page clearly and the reader stays in it. Today it does neither, and a reader of a manual jumps between pages more than he sinks into one. Sharpening is the right choice only if the viewer is to serve long reading on a tablet. The bars that slide away give that reader most of the room without a button to learn. The tasks below are written for "remove".
 
 
 - [ ] In `packages/okf-react/src/reading-layout.tsx` and `page-panel.tsx` remove the context `ReadingMode`, its button in `tools.tsx`, the labels in both label sets and the cases in `e2e/reading-tools.spec.ts`. Keep the drawer and the collapsed state. No page of `manuals/` or `knowledge/` names the mode today. Check again before the change.
