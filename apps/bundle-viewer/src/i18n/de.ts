@@ -70,6 +70,11 @@ export const de: Texts = {
       "Den Titel der Bibliothek setzen und die Bundles in Ordner und Unterordner sortieren, mit Titelbildern.",
     extensionsArea: "Ein- und ausschalten, was der Viewer über reines OKF hinaus kann.",
     accessArea: "Ob Gäste ohne Anmeldung die Kommentare sehen und ein Layout wählen.",
+    semantic: {
+      ready: "Semantische Suche: {model}, bereit, {pages} von {total} Seiten.",
+      indexing: "Semantische Suche: {model}, rechnet, {pages} von {total} Seiten.",
+      unavailable: "Semantische Suche: {model}, nicht verfügbar.",
+    },
   },
   accessSettings: {
     title: "Gäste",
@@ -204,6 +209,8 @@ export const de: Texts = {
     submit: "Suchen",
     apply: "Filter anwenden",
     intro: "Jede Seite jedes Bundles, mit Titel, Beschreibung, Tags und Text.",
+    anyWord:
+      "Wenige Seiten enthalten jedes Wort. Danach folgen Seiten, die einige der Wörter enthalten.",
   },
   graphPage: {
     title: "Graph",

@@ -3,7 +3,7 @@ type: Guide
 title: Searching
 description: The search field with its suggestions, where a search looks - folders and bundles -, the search page, its filters and "Current only".
 tags: [manual, guests, search]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T23:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-14T10:00:00Z" }
 ---
 
 # The search field
@@ -35,6 +35,11 @@ and the search page keep to the choice.
 The search finds words in the title, the description, the tags and the
 text of every page. Words are found by their beginning, so `clean`
 finds "cleaning"; quote a phrase to find it as a whole.
+
+You can type a whole question, such as "How do I clean the shade?". The
+pages that hold every word come first. When they are few, the pages that
+hold some of the words follow, and a line above the hits says so. Small
+words such as "how" and "the" do not count there.
 
 ![The search page with the field, "Search in", the filters and the first hits](../images/search-results.png)
 

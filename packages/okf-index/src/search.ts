@@ -233,7 +233,7 @@ export type SearchFilter = {
 export type SearchOptions = {
   /**
    * For a caller that takes whole questions: when the pages that hold every
-   * word are fewer than asked for, the pages that hold any of the words
+   * word are fewer than `limit`, the pages that hold any of the words
    * follow them, without the stop words. The result names it in `mode`.
    */
   anyWord?: boolean;
@@ -359,7 +359,8 @@ export function search(
   const strict = match(query);
   const first = collect(strict, "all-words", filter, limit, offset, now);
   const any = options.anyWord ? ftsAnyQuery(q) : null;
-  if (!any || first.total >= offset + limit) return first;
+  // By the limit alone, not the offset: every page of a result is of one mode.
+  if (!any || first.total >= limit) return first;
   // The pages with every word stay in front, in their order.
   const key = (r: Row) => `${String(r.bundle)}\u0001${String(r.page_id)}`;
   const seen = new Set(strict.map(key));
@@ -511,6 +512,63 @@ function startOfText(page: Pick<PageRow, "bundle" | "pageId">): Segment[] {
   if (!row?.text) return [];
   const words = row.text.split(/\s+/);
   return [{ text: words.slice(0, 24).join(" ") + (words.length > 24 ? " …" : "") }];
+}
+
+/** A page as the search holds it: its title and its visible text. */
+export type SearchDocument = { bundle: string; pageId: string; title: string; text: string };
+
+/** Every page of the index with the text the search looks through; empty without an index. */
+export function searchDocuments(): SearchDocument[] {
+  const rows = openIndex()
+    ?.prepare("SELECT bundle, page_id, title, text FROM search ORDER BY bundle, page_id")
+    .all() as { bundle: string; page_id: string; title: string; text: string }[] | undefined;
+  return (rows ?? []).map((r) => ({
+    bundle: r.bundle,
+    pageId: r.page_id,
+    title: r.title,
+    text: r.text,
+  }));
+}
+
+/** The words of an excerpt that is not cut around a match. */
+const EXCERPT_WORDS = 40;
+
+/**
+ * A page as a hit, for a ranking that is not the full-text search: the
+ * excerpt is its text from `start` on, without a mark. Null for a page the
+ * index does not hold.
+ */
+export function pageHit(
+  bundle: string,
+  pageId: string,
+  start = 0,
+  now: Date = new Date(),
+): Hit | null {
+  const page = getPage(bundle, pageId);
+  const row = openIndex()
+    ?.prepare("SELECT location, text FROM search WHERE bundle = ? AND page_id = ?")
+    .get(bundle, pageId) as { location: string; text: string } | undefined;
+  if (!page || !row) return null;
+  const from = start > 0 && start < row.text.length ? start : 0;
+  const words = row.text.slice(from).trim().split(/\s+/);
+  const text =
+    (from > 0 ? "… " : "") +
+    words.slice(0, EXCERPT_WORDS).join(" ") +
+    (words.length > EXCERPT_WORDS ? " …" : "");
+  return {
+    bundle,
+    bundleTitle: bundleTitle(bundle),
+    language: page.scp?.lang ?? null,
+    pageId,
+    title: page.title,
+    href: pageHrefOf(bundle, page.route),
+    kind: page.kind,
+    type: page.kind === "concept" ? page.type : null,
+    location: row.location.split(SEARCH_SEPARATOR).slice(0, -1),
+    excerpt: text ? [{ text }] : [],
+    markers: markersOf(page, bundleUsesTrust(bundle), now),
+    replacementFor: null,
+  };
 }
 
 export type Suggestion = { title: string; href: string; context: string };

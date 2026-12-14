@@ -88,6 +88,26 @@ State: 2026-12-06.
 | `comments.ts` | the storage of the comments; exports `model` again | `mayRead`, `mayComment`, `answersAll`, `moderates`, `mayAnswer`, `CommentFilter`, `listComments`, `CommentPage`, `pageOfComments`, `CopyComments`, `commentsOnCopies`, `CommentChoices`, `commentChoices`, `getComment`, `createComment`, `changeComment`, `adoptCommentPlaces` |
 | `ratings.ts` | the stars of a page and the own ratings | `STARS`, `Stars`, `FAVORITE_FROM`, `Rating`, `RatingSummary`, `PageRating`, `RatingError`, `mayRate`, `minFromAddress`, `summaryOf`, `ratingSummary`, `pageRating`, `rate`, `ownRatings`, `adoptRatingPlaces` |
 
+## `@okfmono/okf-embeddings`
+
+| Module | Content | Exports |
+| --- | --- | --- |
+| `profile.ts` | the model profile and its fingerprint | `EmbeddingProfile`, `E5_SMALL`, `PROFILES`, `profileByName`, `SPLITTER_VERSION`, `fingerprint` |
+| `encoder.ts` | the interface of an encoder, the check of a vector, an encoder for tests | `Encoder`, `BadVector`, `checkVector`, `normalize`, `fakeEncoder` |
+| `transformers-encoder.ts` | the encoder on Transformers.js and ONNX Runtime | `TransformersEncoderOptions`, `transformersEncoder` |
+| `models.ts` | the files of a model: there, or fetched and checked | `MODEL_HUB`, `ModelUnavailable`, `ModelFileOptions`, `ensureModelFiles` |
+| `passages.ts` | a page cut into pieces that fit the model | `PageText`, `Passage`, `passagesOf` |
+| `store.ts` | the vectors in SQLite | `StoredPassage`, `Matrix`, `VectorStore`, `openStore` |
+| `reconcile.ts` | vectors in line with the pages of an index | `ReconcileOptions`, `ReconcileResult`, `reconcile` |
+| `rank.ts` | the exact scan and reciprocal rank fusion | `Ranked`, `rankSemantic`, `RRF_K`, `fuse` |
+| `service.ts` | model, vectors and ranking as one object | `SemanticState`, `SemanticStatus`, `SemanticOptions`, `Semantic`, `createSemantic` |
+
+In the viewer `src/lib/semantic.ts` reads `OKF_EMBEDDING_MODEL` and holds
+the service (`SemanticConfig`, `readSemanticConfig`, `scheduleSemantic`,
+`semanticStatus`, `mcpSemantic`). Tests in
+`packages/okf-embeddings/test/embeddings.test.ts` and `model.test.ts`,
+and `apps/bundle-viewer/test/semantic.test.ts`.
+
 ## `@okfmono/okf-styles`
 
 | Module | What | Exports |

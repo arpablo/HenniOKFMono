@@ -18,6 +18,7 @@
     "@okfmono/okf": "*",
     "@okfmono/okf-accounts": "*",
     "@okfmono/okf-comments": "*",
+    "@okfmono/okf-embeddings": "*",
     "@okfmono/okf-index": "*",
     "@okfmono/okf-mcp": "*",
     "@okfmono/okf-next": "*",

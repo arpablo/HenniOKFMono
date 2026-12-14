@@ -1,0 +1,15 @@
+{
+  "name": "@okfmono/okf-embeddings",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local text embeddings for the pages of OKF bundles: a model profile, an encoder, a vector store and a semantic ranking",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "3.8.1",
+    "better-sqlite3": "^13.0.3"
+  }
+}

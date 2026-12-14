@@ -23,12 +23,13 @@ angle brackets, such as `<subdomain>.<domain>`, stands for your own value.
 11. [Step 9: the first admin](#step-9-the-first-admin)
 12. [Step 10: bundles, sources and folders](#step-10-bundles-sources-and-folders)
 13. [Signing up and e-mail](#signing-up-and-e-mail)
-14. [Updating and going back](#updating-and-going-back)
-15. [Backup and restore](#backup-and-restore)
-16. [Reading the sources from outside](#reading-the-sources-from-outside)
-17. [Troubleshooting](#troubleshooting)
-18. [Showing one bundle](#showing-one-bundle)
-19. [Without a terminal: the Docker Manager of Hostinger](#without-a-terminal-the-docker-manager-of-hostinger)
+14. [Semantic search for agents](#semantic-search-for-agents)
+15. [Updating and going back](#updating-and-going-back)
+16. [Backup and restore](#backup-and-restore)
+17. [Reading the sources from outside](#reading-the-sources-from-outside)
+18. [Troubleshooting](#troubleshooting)
+19. [Showing one bundle](#showing-one-bundle)
+20. [Without a terminal: the Docker Manager of Hostinger](#without-a-terminal-the-docker-manager-of-hostinger)
 
 ## What you get
 
@@ -246,6 +247,7 @@ nano docker/.env
 | `OKF_STYLE` | optional: `okf`, `standard` or `elegant` while the admin has chosen none |
 | `OKF_TRUSTED_ORIGINS` | optional: further addresses from which a browser may sign in, separated by commas. Empty means only `https://<subdomain>.<domain>` |
 | `OKF_SMTP_...`, `OKF_MAIL_...`, `OKF_SIGN_UP`, `OKF_CAPTCHA...` | optional: e-mail, signing up and a captcha, see [Signing up and e-mail](#signing-up-and-e-mail) |
+| `OKF_EMBEDDING_MODEL`, `OKF_EMBEDDING_DOWNLOAD` | optional: the semantic search, see [Semantic search for agents](#semantic-search-for-agents) |
 | `TRAEFIK_NETWORK`, `TRAEFIK_ENTRYPOINT`, `TRAEFIK_CERTRESOLVER` | the three names of step 3 |
 | `ACME_EMAIL` | only with Traefik of step 3 b |
 
@@ -398,6 +400,50 @@ set up in Gmail.
 The links in the messages lead to `OKF_URL`. A captcha loads a script from
 the captcha service in the browser of the visitor. The log names a failed
 delivery with "Mail (" and the kind of message, never the visitor.
+
+## Semantic search for agents
+
+An agent that reads over MCP finds pages by their words. With an embedding
+model the viewer also finds pages that mean what the agent asks, in other
+words and in another language. The model runs inside the container.
+Nothing is sent to a service, and the viewer writes no answers itself.
+The search of a reader stays as it is.
+
+It is off until you name a model. Add this line to the settings of step 7
+and start the container again.
+
+```
+OKF_EMBEDDING_MODEL=multilingual-e5-small
+```
+
+What happens then:
+
+1. At the first start the viewer fetches the five files of the model from
+   `huggingface.co`, about 135 MB, into `models/` of the data directory.
+   It checks every file against a fixed SHA-256 and uses none that
+   differs.
+2. It computes the vectors of every page in the background and keeps them
+   in `semantic/vectors.sqlite` of the data directory. For about 800
+   pages that took under three minutes on four cores. Reading and the
+   search work meanwhile.
+3. After a change of the library it computes only the pages that changed.
+
+The page Settings shows one line with the model, the state and the number
+of pages. The log names the same with the prefix `semantic:`. While the
+state is not "ready" the agents get the search by words.
+
+| Setting | Meaning |
+| --- | --- |
+| `OKF_EMBEDDING_MODEL` | the name of the model. `multilingual-e5-small` is the one that ships. Leave it out to switch the semantic search off |
+| `OKF_EMBEDDING_DOWNLOAD` | `false` when the container must not reach the internet. Copy the files of the model into `models/multilingual-e5-small/` of the data directory yourself then, with the folder `onnx` as in the repository of the model |
+
+Plan for about 1.3 GB of memory for the container while it computes the
+vectors and about 1 GB afterwards. That was measured on a cloud machine,
+so look at the container on your own server once. The backup leaves out
+`models/` and `semantic/`. Both come back by themselves after a restore.
+
+To switch it off, remove the line and start again. The two folders may be
+deleted.
 
 ## Updating and going back
 

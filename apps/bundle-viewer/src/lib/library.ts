@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Finding } from "@okfmono/okf/findings";
 import { buildIndex } from "@okfmono/okf-index/build";
+import { scheduleSemantic } from "./semantic";
 import { adoptPlaces } from "@okfmono/okf-comments/adopt";
 import { configureIndex } from "@okfmono/okf-index/config";
 import { type BundleRow, closeIndex, listBundles } from "@okfmono/okf-index/read";
@@ -205,6 +206,8 @@ async function refresh(memory: Memory): Promise<LibraryState> {
     memory.key = key;
     memory.force = false;
   }
+  // The vectors follow the index, in the background; at the first load they catch up.
+  if (fresh || memory.state === null) scheduleSemantic();
   memory.checkedAt = Date.now();
   memory.state = {
     config,

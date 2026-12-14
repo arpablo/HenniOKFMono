@@ -68,6 +68,11 @@ export const en = {
       "Set the title of the library and sort the bundles into folders and subfolders, with cover images.",
     extensionsArea: "Switch on and off what the viewer does beyond plain OKF.",
     accessArea: "Whether guests who are not signed in see the comments and choose a layout.",
+    semantic: {
+      ready: "Semantic search: {model}, ready, {pages} of {total} pages.",
+      indexing: "Semantic search: {model}, computing, {pages} of {total} pages.",
+      unavailable: "Semantic search: {model}, unavailable.",
+    },
   },
   accessSettings: {
     title: "Guests",
@@ -203,6 +208,7 @@ export const en = {
     submit: "Search",
     apply: "Apply filters",
     intro: "Every page of every bundle, with its title, description, tags and text.",
+    anyWord: "Few pages hold every word. Pages that hold some of the words follow them.",
   },
   graphPage: {
     title: "Graph",

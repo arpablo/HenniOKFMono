@@ -345,3 +345,22 @@ A test that builds the index of several bundles can pass 5 seconds on a
 CI runner (the default timeout of Vitest), although it takes 2 locally.
 Give such a test its own timeout (`30_000`), as `tests/examples.test.ts`
 does for the five bundles with the profile.
+
+## Semantic search (2026-12-14)
+
+- **The model hub is not reachable from a cloud container.** The files of
+  multilingual E5 Small came from the npm package
+  `dsh-plugin-discover-model` 0.1.0 of a third party, unpacked without
+  running it. All five files have the digests of the profile. Lay them out
+  as `<dir>/multilingual-e5-small/{config.json,…,onnx/model_quantized.onnx}`
+  and run `OKF_TEST_MODELS=<dir> npx vitest run packages/okf-embeddings`.
+- **`onnxruntime-node` requires its binding by a computed path.** The
+  tracing of Next.js misses it. `outputFileTracingIncludes` in
+  `next.config.ts` names `bin/napi-v3/linux/**`, and both packages stand in
+  `serverExternalPackages`. Check the standalone output after an update.
+- **Install with `ONNXRUNTIME_NODE_INSTALL_CUDA=skip`**, otherwise the
+  install script of the runtime tries to fetch the CUDA libraries.
+- **`sharp` comes along with Transformers.js** although no image is read.
+- **Memory.** The server process peaked at about 1.3 GB while it encoded
+  with batches of eight passages of up to 512 tokens. The batch is four
+  since then, not measured again.

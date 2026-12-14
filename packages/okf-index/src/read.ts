@@ -102,6 +102,21 @@ export function extensionOn(id: ExtensionId): boolean {
 }
 
 /** The commit of the application that built the index, or null. */
+/**
+ * What names the index in use: it changes when a new one is moved into
+ * place. Null without an index. Derived data, such as the vectors of a
+ * semantic search, keeps it to know which index it matches.
+ */
+export function indexStamp(): string | null {
+  if (!openIndex()) return null;
+  try {
+    const stat = fs.statSync(indexConfig().indexFile());
+    return `${stat.ino}:${stat.mtimeMs}:${stat.size}`;
+  } catch {
+    return null;
+  }
+}
+
 export function indexCommit(): string | null {
   const row = openIndex()?.prepare("SELECT value FROM meta WHERE key = 'commit'").get() as
     { value: string } | undefined;

@@ -3,7 +3,7 @@ type: Guide
 title: Start here
 description: The repository in one page, the four packages in one line each, the rules that matter most, and how to read this bundle as a person or a language model.
 tags: [overview, onboarding, agents]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T12:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-14T10:30:00Z" }
 ---
 
 # What this repository is
@@ -31,6 +31,7 @@ compiles them along with its own code.
 | [`@okfmono/okf-styles`](../packages/okf-styles.md) | the style variants OKF, Standard and Elegant, three bundled fonts, custom variants an admin makes, and the choice for everyone |
 | [`@okfmono/okf-accounts`](../packages/okf-accounts.md) | keeps accounts with the roles user, admin and agent on Better Auth: passwords, passkeys, sessions and the API keys of agents |
 | [`@okfmono/okf-comments`](../packages/okf-comments.md) | keeps the comments of users on the pages of a bundle |
+| [`@okfmono/okf-embeddings`](../packages/okf-embeddings.md) | ranks pages by meaning with a local embedding model, where an application names one |
 | [`@okfmono/okf-mcp`](../packages/okf-mcp.md) | serves the index to agents over MCP, in the protocol 2026-07-28 with skills and in the stateless transport of 2025 |
 | [`@okfmono/okf-plugins`](../packages/okf-plugins.md) | makes plugins for Claude Code and Codex from the skills of the bundles, with a marketplace |
 | [`@okfmono/okf-next`](../packages/okf-next.md) | joins accounts, comments, style variants and MCP to Next.js: cookie, server actions, pages, the routes of MCP and of the style variants |

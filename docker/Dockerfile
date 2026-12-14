@@ -30,6 +30,7 @@ COPY packages/okf-scp/package.json packages/okf-scp/
 COPY packages/okf-styles/package.json packages/okf-styles/
 COPY packages/okf-accounts/package.json packages/okf-accounts/
 COPY packages/okf-comments/package.json packages/okf-comments/
+COPY packages/okf-embeddings/package.json packages/okf-embeddings/
 COPY packages/okf-mcp/package.json packages/okf-mcp/
 COPY packages/okf-next/package.json packages/okf-next/
 COPY apps/bundle-viewer/package.json apps/bundle-viewer/

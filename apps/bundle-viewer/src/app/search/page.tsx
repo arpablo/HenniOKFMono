@@ -56,7 +56,10 @@ export default async function SearchPage({ searchParams }: Props) {
   );
   const filter = { ...readFilter(params), bundle: null, bundles: scope.slugs };
   const page = Math.max(1, Number.parseInt(params.get("page") ?? "1", 10) || 1);
-  const result = q ? search(q, filter, PER_PAGE, (page - 1) * PER_PAGE) : null;
+  // A reader may type a question: pages with some of the words follow when few hold all.
+  const result = q
+    ? search(q, filter, PER_PAGE, (page - 1) * PER_PAGE, new Date(), { anyWord: true })
+    : null;
   const pages = result ? Math.max(1, Math.ceil(result.total / PER_PAGE)) : 1;
   const href = (changes: Record<string, string | null>) => {
     const next = new URLSearchParams(params);
@@ -169,6 +172,9 @@ export default async function SearchPage({ searchParams }: Props) {
       {result && (
         <>
           <WiderSearch ways={wider} t={t} />
+          {result.mode === "any-word" && (
+            <p className="mt-4 text-sm text-okf-muted">{t.searchPage.anyWord}</p>
+          )}
           <SearchHits shortTitles={shortTitles} hits={result.hits} t={t} />
           <Paging page={page} pages={pages} href={(n) => href({ page: String(n) })} t={t} />
         </>

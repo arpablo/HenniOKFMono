@@ -3,7 +3,7 @@ type: Concept
 title: The index and the search
 description: The tables of the SQLite index, how it is built and swapped, the full-text search with its weights and facets, and "Current only".
 tags: [index, sqlite, search, fts5, facets]
-generated: { by: claude-code/2.1.345, at: "2026-12-14T09:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-14T10:30:00Z" }
 ---
 
 # The index
@@ -32,16 +32,25 @@ another version counts as absent until it is built anew.
 
 FTS5 with `unicode61 remove_diacritics 2`: "Ubersicht" finds "Übersicht".
 Every word is a prefix, words quoted together are a phrase, and a page
-must hold every term (`ftsQuery()`). A caller that takes whole questions,
-the MCP tool `search`, passes `anyWord`. When fewer pages hold every term
-than it asked for, the pages that hold any of the terms follow them
-(`ftsAnyQuery()`, without the stop words of English and German), and the
-result says so with the mode `any-word` in place of `all-words`. The
-search of a reader never does this. The
+must hold every term (`ftsQuery()`). A caller that takes whole questions
+passes `anyWord`: the MCP tool `search`, the search page and `/api/search`
+of the viewer. When fewer pages hold every term than its limit, the pages
+that hold any of the terms follow them (`ftsAnyQuery()`, without the stop
+words of English and German), and the result says so with the mode
+`any-word` in place of `all-words`. The limit decides and not the offset,
+so every page of a result is of one mode. The suggestions keep to every
+term. The
 columns weigh title 10, location 5, tags 5, text 1 (bm25). The text of a
 page is its visible text: neither markup nor the content of code blocks
 is searched. The
 excerpt comes as segments with the match marked, never as HTML.
+
+Beside the full-text search an application may rank by meaning with
+[@okfmono/okf-embeddings](../packages/okf-embeddings.md). `searchDocuments()`
+gives it the text of every page, `indexStamp()` names the index its vectors
+match, and `pageHit()` turns a page it found into a hit. The MCP tool
+`search` joins the two rankings by reciprocal rank fusion. The search page
+of a reader uses the full-text search alone.
 
 | Facet | Values |
 | --- | --- |

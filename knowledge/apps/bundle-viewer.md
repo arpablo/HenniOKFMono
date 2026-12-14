@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.345, at: "2026-12-14T07:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-14T10:30:00Z" }
 ---
 
 # What it is for
@@ -135,6 +135,8 @@ The variables of the environment, read by `src/lib/config.ts` and `@okfmono/okf-
 | `OKF_SIGN_IN_LIMIT` | sign-in attempts per minute and address; 30 by default |
 | `OKF_SIGN_UP`, `OKF_SMTP_HOST`, `OKF_SMTP_PORT`, `OKF_SMTP_USER`, `OKF_SMTP_PASSWORD`, `OKF_MAIL_FROM`, `OKF_MAIL_NOTIFY`, `OKF_CAPTCHA`, `OKF_CAPTCHA_SITE_KEY`, `OKF_CAPTCHA_SECRET` | signing up, the mail server and the captcha of [@okfmono/okf-next](../packages/okf-next.md). Without a mail server nobody signs up and there is no forgotten password. The e-mails take the language of the cookie of the viewer, else of the browser |
 | `OKF_ACCOUNT_SIGN_IN_LIMIT`, `OKF_MCP_LIMIT`, `OKF_COMMENT_LIMIT`, `OKF_SYNC_LIMIT`, `OKF_UPLOAD_LIMIT` | the request limits per minute, 5 per user name, 120 per agent account, 20 per account, 5 per instance and 10 per account by default. The cover image of a folder counts as an upload |
+| `OKF_EMBEDDING_MODEL` | the model profile of the semantic search, such as `multilingual-e5-small`; unset, the semantic search is off and nothing of it is loaded. There is no switch in the interface |
+| `OKF_EMBEDDING_DOWNLOAD` | `false` forbids fetching the files of the model; they then lie in `models/<profile>/` of the data directory. Fetched at the first start by default |
 | `OKF_SYNC_TOKEN` | the instance token with which a script reads the sources anew at `POST /sync`, as bearer token; without it only a signed-in admin can |
 | `OKF_COMMIT`, `OKF_BUILT_AT` | the commit and the time of the build, shown on `/status`; set by whoever builds the application |
 | `OKF_STYLE` | the style variant that applies while the admin has chosen none: `okf`, `standard`, `elegant` or the identifier of a custom one; `okf` by default |
@@ -232,7 +234,9 @@ the library lists it.
 
 Folders only order: a bundle may stand in any number of folders or in
 none, and stays the same bundle. The start page has two ways in: a search
-field over every bundle (a form sent by GET to `/search`), then the
+field over every bundle (a form sent by GET to `/search`, which also
+answers a whole question: when few pages hold every word, pages with
+some of the words follow and a line says so), then the
 folders of the top level as compact cards and below them the bundles that
 stand in no folder; without folders it shows every bundle. Below the
 search field a sample search links to the title of a bundle in the
@@ -733,3 +737,21 @@ interface, run it again.
   cover image that the card on the start page shows, chooses a bundle with
   the filter, deletes the folder, and removes a bundle that left the
   library from a folder, with axe.
+
+# The semantic search
+
+`src/lib/semantic.ts` reads `OKF_EMBEDDING_MODEL` and holds the service of
+[@okfmono/okf-embeddings](../packages/okf-embeddings.md) on `globalThis`.
+The files of the model lie in `models/` and the vectors in
+`semantic/vectors.sqlite` of the data directory. The library calls
+`scheduleSemantic()` after it published an index and at its first load,
+so the vectors follow in the background and no request waits for them.
+The MCP route hands `mcpSemantic` to the server, whose tool `search` then
+answers in the mode `hybrid` once the vectors match the index. The page
+`/settings` shows one line for the admin with the model, the state and the
+number of pages, to read only. A name that is no profile, a missing file
+or a wrong digest makes the search unavailable and says so there and in
+the log. The viewer starts all the same and never takes another model.
+`next.config.ts` keeps `@huggingface/transformers` and `onnxruntime-node`
+outside the bundle and traces the native binding into the standalone
+output.
