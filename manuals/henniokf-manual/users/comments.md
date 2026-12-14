@@ -3,7 +3,7 @@ type: Guide
 title: Commenting
 description: The comment mode, comments on a place or the whole page, replies, and the list of all comments.
 tags: [manual, users, comments]
-generated: { by: claude-code/2.1.337, at: "2026-12-13T10:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-14T06:30:00Z" }
 ---
 
 # The comment mode
@@ -17,6 +17,12 @@ off; the browser remembers it. While it is on:
   **place** to comment on;
 - a bar at the bottom says "Comment mode: choose a paragraph, list item,
   table, heading or image", with **Comments on this page** and **End**.
+
+On a page with a concept id, each field of the panel **Concept** in the
+page details is a place too. These are the concept as a whole, its
+translations, its copies in other bundles, each relation and the
+technical details. Open the details with **Page details** to reach them.
+The bar then names the panel as well.
 
 # Finding comments at their place
 

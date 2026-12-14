@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.345, at: "2026-12-13T10:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-14T06:30:00Z" }
 ---
 
 # What it is for
@@ -495,7 +495,9 @@ sees them only when the admin allows it on `/settings/access`
 `@okfmono/okf-next`). For whoever reads comments a speech bubble in the
 header switches the comment mode: every paragraph, list item, table,
 heading and image of the body of a reading page (`data-comment-body` in
-`src/components/reading-page.tsx`) is then a place to comment on, with a
+`src/components/reading-page.tsx`) is then a place to comment on, and so
+is each field of the panel "Concept" in the details of a page under the
+profile (its identity, translations, copies and each relation), with a
 bar at the bottom and a dialog. In the mode and outside it a place with
 open comments carries a speech bubble with their number, which shows its
 thread in the panel of the page;

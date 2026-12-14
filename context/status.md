@@ -899,3 +899,10 @@ choose a layout, both off by default. Decision 82, determination GP.
 Admins can select, replace or clear the featured bundle from Settings.
 Tide replaces its greeting with the banner while a bundle is featured.
 The other layouts show the banner above search. See determination GQ.
+
+## 2026-12-14: comments on the fields of a concept
+
+In the comment mode the fields of the panel "Concept" are places too:
+the concept as a whole, its translations, its copies, each relation and
+the technical details. They open the same dialog and carry the same
+speech bubbles. Decision 83, determination GR.

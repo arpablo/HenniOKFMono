@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-comments"
 description: The comments and the star ratings of signed-in accounts on a page of a bundle, on the lasting identity of the page, in the database of the accounts; comments on a place of the page with replies and the states open and archived, ratings from one to five stars with an average open to everyone.
 tags: [package, comments, ratings, accounts, sqlite]
-generated: { by: claude-code/2.1.339, at: "2026-12-13T10:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-14T06:30:00Z" }
 ---
 
 # What it is for
@@ -14,7 +14,9 @@ stars they give it. A comment belongs to a page by its lasting identity
 the start page of a bundle) it was written at beside it, never to a file,
 and to a place of the page: a paragraph,
 list item, table, heading or image by the element ID the renderer of
-[@okfmono/okf-react](okf-react.md) gives it, or the page as a whole. The
+[@okfmono/okf-react](okf-react.md) gives it, a field of the panel
+"Concept" of a page under the OKF Structured Concept Profile, or the page
+as a whole. The
 bundle itself is not changed. It imports
 [@okfmono/okf-accounts](okf-accounts.md) and writes into its database.
 
@@ -27,7 +29,7 @@ the inputs.
 | --- | --- |
 | `STATES`, `CommentState`, `isState()` | `open` and `archived` |
 | `UNDONE` | the states that count at a mark and show by default: `open` |
-| `KINDS`, `CommentKind`, `isKind()` | `paragraph` (a list item too), `image`, `table`, `heading`, `page` |
+| `KINDS`, `CommentKind`, `isKind()` | `paragraph` (a list item too), `image`, `table`, `heading`, `concept` (a field of the panel "Concept"), `page` |
 | `COMMENT_LIMITS` | text 4000, name 80, excerpt 300, element 200, bundle 121 and route 1024 characters |
 | `ELEMENT` | the pattern of an element ID: letters, digits, `_` and `-`, or empty for the page |
 | `Comment`, `HistoryEntry` | number, bundle, route, the title of the page when written, element, kind, excerpt, text, account and its name when written, state, `created`, `changed`, and the replies |

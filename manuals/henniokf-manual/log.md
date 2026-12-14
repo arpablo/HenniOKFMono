@@ -1,5 +1,8 @@
 # Changes to this bundle
 
+## 2026-12-14
+* **Update**: [Commenting](users/comments.md) says that the fields of the panel Concept are places to comment on.
+
 ## 2026-12-13
 * **Create**: [Your own layout](users/layout.md) and [Guests](admins/guests.md).
 * **Update**: [Roles and rights](overview/roles-and-rights.md), [Commenting](users/comments.md) and [Comments of everyone](admins/comments.md) say that every account sees every comment and that a user answers only their own. [Layout](admins/layout.md) names the own choice of a user.

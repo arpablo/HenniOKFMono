@@ -164,7 +164,7 @@ State: 2026-12-06.
 | `image-viewer.tsx` | the dialog for images of a page body (client) | `VIEWER_IMAGES`, `ImageViewer` |
 | `labels-de.ts` | the German labels | `okfDe` |
 | `labels-en.ts` | the English labels and their type | `okfEn`, `OkfLabels` |
-| `concept-panel.tsx` | the panel "Concept" of a page under the Structured Concept Profile, the notice of a newer revision | `ConceptPanel`, `NewerRevisionNotice`, `CopyCommentCount` |
+| `concept-panel.tsx` | the panel "Concept" of a page under the Structured Concept Profile, the notice of a newer revision | `ConceptPanel`, `NewerRevisionNotice`, `CopyCommentCount`, `conceptPlaceId` |
 | `linked-from.tsx` | the panel "Linked from" | `LinkedFrom` |
 | `local-graph.tsx` | the panel of the local graph, or embedded without it (client) | `LocalGraph` |
 | `page-panel.tsx` | the panel of a page with "Details" and "Graph", over the page or pinned (client) | `PagePanel`, `PagePanelButton`, `PagePanelLabels`, `PAGE_PANEL_WIDE`, `PAGE_PANEL_THREAD_ID`, `useWide`, `usePagePanelDocked` |
@@ -270,6 +270,7 @@ State: 2026-12-06.
 | `packages/okf-index/test/type-pages.test.ts` | the concepts of a type |
 | `packages/okf-index/test/okf-trust.test.ts` | tiers, staleness, replacements on the index of the fixtures |
 | `packages/okf-index/test/search.test.ts` | the search |
+| `packages/okf-react/test/concept-panel.test.tsx` | the places of the panel "Concept" for the comment mode |
 | `packages/okf-react/test/components.test.tsx` | findings, sources, navigation, "Linked from", search parts |
 | `packages/okf-react/test/graph.test.tsx` | legend, list, notices, local graph and viewer before opening |
 | `packages/okf-react/test/labels.test.ts` | the labels |

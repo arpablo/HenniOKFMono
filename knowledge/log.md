@@ -1,5 +1,8 @@
 # Changes to this bundle
 
+## 2026-12-14
+* **Update**: comments on the fields of a concept (decision 83). [@okfmono/okf-comments](packages/okf-comments.md) gains the kind of place `concept`. In [@okfmono/okf-react](packages/okf-react.md) the panel of `concept-panel` is an area of places with `conceptPlaceId()`, and `comment-mode` marks them, draws their bubbles in a layer of the panel and names the panel in its bar. The [OKF Viewer](apps/bundle-viewer.md) follows.
+
 ## 2026-12-13
 * The [OKF Viewer](apps/bundle-viewer.md) lets an admin feature one bundle on the home page in all layouts.
 * **Update**: every account sees every comment, and a layout for oneself (decision 82). [@okfmono/okf-accounts](packages/okf-accounts.md) gains the permissions `readComments` and `chooseStyle` and `GUEST_OPTIONS` with `configureGuests()`. [@okfmono/okf-comments](packages/okf-comments.md) shows every comment to whoever has `readComments` (`mayRead()`, `answersAll()`, `mayAnswer()`) and refuses a reply to the comment of another with 403. [@okfmono/okf-styles](packages/okf-styles.md) applies the own choice of a visitor first. [@okfmono/okf-next](packages/okf-next.md) gains `guest-access`, `personal-style`, `personalStyleRoute()` and `PersonalStylePage`. [@okfmono/okf-react](packages/okf-react.md) gains `PersonalStyleChoice`, `choosePersonalStyle()` and `PaletteIcon`. The [OKF Viewer](apps/bundle-viewer.md) gains `/layout` and `/settings/access`. [Accounts, comments and MCP](concepts/accounts-and-mcp.md) and [Tests](reference/testing.md) follow.

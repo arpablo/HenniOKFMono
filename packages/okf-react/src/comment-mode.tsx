@@ -38,14 +38,26 @@ import { formatInstant } from "./time";
  *
  * The renderer stays unchanged: it gives every place its element ID. The
  * body is the element with `data-comment-body` the application puts around
- * the rendered Markdown. The component talks to `/api/comments` and is
+ * the rendered Markdown. The panel "Concept" of a page under the OKF
+ * Structured Concept Profile is a second area (`data-comment-concept`):
+ * there only the elements with `data-comment-place` are places, of the kind
+ * `concept`, with the element ID and the excerpt (`data-comment-excerpt`)
+ * the panel gives them; they carry bubbles and open the same dialog. The component talks to `/api/comments` and is
  * rendered for whoever may read comments; the fields to write and to reply
  * appear only where the answer of the route allows them.
  */
 
 const BODY = "[data-comment-body]";
-/** What counts as a place; the innermost one wins. */
+/** The panel "Concept", where only the fields it marks are places. */
+const CONCEPT = "[data-comment-concept]";
+/** Every area that holds places. */
+const AREAS = `${BODY}, ${CONCEPT}`;
+/** What counts as a place in the body; the innermost one wins. */
 const PLACES = "p, li, table, h2, h3, h4, h5, h6, img.okf-image";
+/** What counts as a place in the panel "Concept". */
+const CONCEPT_PLACES = "[data-comment-place]";
+/** Every place of every area, to mark them in the mode. */
+const ALL_PLACES = `${BODY} :is(${PLACES}), ${CONCEPT} ${CONCEPT_PLACES}`;
 const MARK = "data-commentable";
 /** Set where this component gave the place its tab stop, so that it takes back only those. */
 const OWN_TAB = "data-comment-tab";
@@ -61,19 +73,30 @@ export const COMMENTS_API = "/api/comments";
 export const COMMENT_PARAM = "comment";
 
 type Place = { element: string; kind: CommentKind; excerpt: string };
+/** A bubble: its place, the number of open comments, its area and its position there. */
+type Spot = { place: string; n: number; layer: number; x: number; y: number };
 type T = { t: Pick<OkfLabels, "comments"> };
 
 /** The place for a target of a click or a key, or null. */
 function placeOf(target: EventTarget | null): Element | null {
   if (!(target instanceof Element)) return null;
-  const body = target.closest(BODY);
-  if (!body) return null;
-  const element = target.closest(PLACES);
-  if (!element || !body.contains(element) || element.closest(".sr-only")) return null;
+  const area = target.closest(AREAS);
+  if (!area) return null;
+  const element = target.closest(area.matches(CONCEPT) ? CONCEPT_PLACES : PLACES);
+  if (!element || !area.contains(element) || element.closest(".sr-only")) return null;
   return element;
 }
 
 function describe(element: Element): Place {
+  if (element.matches(CONCEPT_PLACES) && element.id) {
+    const text = element.getAttribute("data-comment-excerpt") ?? element.textContent ?? "";
+    const excerpt = text.replace(/\s+/g, " ").trim();
+    return {
+      element: element.id,
+      kind: "concept",
+      excerpt: [...excerpt].slice(0, COMMENT_LIMITS.excerpt).join(""),
+    };
+  }
   const body = element.closest(BODY);
   // The ID of the place, else that of the nearest enclosing one in the body.
   let carrier: Element | null = element;
@@ -105,18 +128,15 @@ function describe(element: Element): Place {
 /** The element of a stored place on this page, or null when it is no longer found. */
 function find(element: string): Element | null {
   if (!element) return null;
-  const body = document.querySelector(BODY);
   const found = document.getElementById(element);
-  return found && body?.contains(found) ? found : null;
+  return found?.closest(AREAS) ? found : null;
 }
 
 const WHOLE_PAGE: Place = { element: "", kind: "page", excerpt: "" };
 
-/** Every place of the body that has an element ID of its own, described as a comment keeps it. */
+/** Every place of the areas that has an element ID of its own, described as a comment keeps it. */
 function placesOfPage(): PlaceCandidate[] {
-  const body = document.querySelector(BODY);
-  if (!body) return [];
-  return [...body.querySelectorAll(PLACES)]
+  return [...document.querySelectorAll(ALL_PLACES)]
     .filter((e) => e.id && placeOf(e) === e)
     .map((e) => describe(e));
 }
@@ -208,7 +228,7 @@ export function CommentMode({
   // a change of page, so that the place with the focus keeps it.
   useEffect(() => {
     if (!active || !ready) return;
-    for (const e of document.querySelectorAll(`${BODY} :is(${PLACES})`)) {
+    for (const e of document.querySelectorAll(ALL_PLACES)) {
       if (placeOf(e) !== e) continue;
       e.setAttribute(MARK, "");
       if (!e.hasAttribute("tabindex")) {
@@ -270,45 +290,49 @@ export function CommentMode({
     return n;
   }, [list, placeOfComment]);
 
-  // The layer of the bubbles stands in the body, so that they move with it.
-  const [layer, setLayer] = useState<HTMLElement | null>(null);
+  // Each area has a layer of bubbles of its own, so that they move with it.
+  const [layers, setLayers] = useState<HTMLElement[]>([]);
   useEffect(() => {
     if (!ready) return;
-    const body = document.querySelector<HTMLElement>(BODY);
-    if (!body) return;
-    const element = document.createElement("div");
-    element.className = "okf-comment-bubbles";
-    body.appendChild(element);
-    const frame = requestAnimationFrame(() => setLayer(element));
+    const elements = [...document.querySelectorAll<HTMLElement>(AREAS)].map((area) => {
+      const element = document.createElement("div");
+      element.className = "okf-comment-bubbles";
+      area.appendChild(element);
+      return element;
+    });
+    const frame = requestAnimationFrame(() => setLayers(elements));
     return () => {
       cancelAnimationFrame(frame);
-      element.remove();
-      setLayer(null);
+      for (const element of elements) element.remove();
+      setLayers([]);
     };
   }, [ready, bundle, route]);
+  const hasConcept = layers.some((l) => l.parentElement?.matches(CONCEPT));
 
   /**
    * Where each bubble stands: beside the first line of its place, right of
    * the text where there is room, else at the upper right corner of the
-   * place. Measured anew whenever the body changes its size.
+   * place. Measured in the area of the place, anew whenever an area changes
+   * its size (the panel "Concept" has none while the panel is closed).
    */
-  const [spots, setSpots] = useState<Array<{ place: string; n: number; x: number; y: number }>>(
-    [],
-  );
+  const [spots, setSpots] = useState<Array<Spot>>([]);
   useEffect(() => {
-    const body = layer?.parentElement;
-    if (!body) return;
+    const areas = layers.map((l) => l.parentElement).filter((a) => a !== null);
+    if (areas.length === 0) return;
     const measure = () => {
-      const b = body.getBoundingClientRect();
-      const room = window.innerWidth - b.right >= 44;
-      const out: Array<{ place: string; n: number; x: number; y: number }> = [];
+      const out: Array<Spot> = [];
       for (const [place, n] of counts) {
         const element = find(place);
-        if (!element) continue;
+        const layer = layers.findIndex((l) => l.parentElement?.contains(element));
+        if (!element || layer < 0) continue;
+        const b = layers[layer].parentElement!.getBoundingClientRect();
+        if (b.width === 0) continue;
+        const room = window.innerWidth - b.right >= 44;
         const r = element.getBoundingClientRect();
         out.push({
           place,
           n,
+          layer,
           x: room ? r.right - b.left + 6 : r.right - b.left - 30,
           y: r.top - b.top + (room ? 0 : -12),
         });
@@ -317,13 +341,13 @@ export function CommentMode({
     };
     measure();
     const observer = new ResizeObserver(measure);
-    observer.observe(body);
+    for (const area of areas) observer.observe(area);
     window.addEventListener("resize", measure);
     return () => {
       observer.disconnect();
       window.removeEventListener("resize", measure);
     };
-  }, [layer, counts]);
+  }, [layers, counts]);
 
   // The thread shown in the panel of the page, and the element it is drawn into.
   const pathname = usePathname();
@@ -517,6 +541,7 @@ export function CommentMode({
             <p className="okf-field__label">{C.place}</p>
             <p className="okf-comment-dialog__excerpt">
               {p.kind === "image" && `${C.image}: `}
+              {p.kind === "concept" && `${C.concept}: `}
               {p.excerpt || C.wholePage}
             </p>
           </div>
@@ -718,30 +743,34 @@ export function CommentMode({
 
   return (
     <>
-      {layer &&
+      {layers.map((layer, index) =>
         createPortal(
-          spots.map((spot) => (
-            <button
-              key={spot.place}
-              type="button"
-              className="okf-comment-bubble"
-              style={{ left: spot.x, top: spot.y }}
-              aria-label={format(spot.n === 1 ? C.bubbleOne : C.bubble, { n: spot.n })}
-              aria-expanded={threadPlace === spot.place}
-              data-place={spot.place}
-              onClick={(e) => showThread(spot.place, e.currentTarget)}
-            >
-              <SpeechIcon />
-              <span>{spot.n}</span>
-            </button>
-          )),
+          spots
+            .filter((spot) => spot.layer === index)
+            .map((spot) => (
+              <button
+                key={spot.place}
+                type="button"
+                className="okf-comment-bubble"
+                style={{ left: spot.x, top: spot.y }}
+                aria-label={format(spot.n === 1 ? C.bubbleOne : C.bubble, { n: spot.n })}
+                aria-expanded={threadPlace === spot.place}
+                data-place={spot.place}
+                onClick={(e) => showThread(spot.place, e.currentTarget)}
+              >
+                <SpeechIcon />
+                <span>{spot.n}</span>
+              </button>
+            )),
           layer,
-        )}
+          `layer-${index}`,
+        ),
+      )}
       {slot && thread && createPortal(threadBody(thread, closeThread, formId + "-panel"), slot)}
       {active && ready && (
         <div className="okf-comment-bar">
           <div className="okf-comment-bar__inner">
-            <p>{C.bar}</p>
+            <p>{hasConcept ? C.barConcept : C.bar}</p>
             <div className="okf-row-actions">
               <button
                 type="button"
