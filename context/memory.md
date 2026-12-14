@@ -338,3 +338,10 @@ first heading can scroll into the upper third of the screen.
 Changing the featured bundle affects every session. Keep the browser
 test with the serial layout tests. Check that the selected title fits
 on a phone as well as checking the width of the document.
+
+## Slow index builds in Vitest (2026-12-14)
+
+A test that builds the index of several bundles can pass 5 seconds on a
+CI runner (the default timeout of Vitest), although it takes 2 locally.
+Give such a test its own timeout (`30_000`), as `tests/examples.test.ts`
+does for the five bundles with the profile.

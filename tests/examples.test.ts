@@ -339,7 +339,8 @@ describe("the German translations of the copies", () => {
       done();
       fs.rmSync(dir, { recursive: true, force: true });
     }
-  });
+    // Building the index of five bundles takes about five seconds on a CI runner.
+  }, 30_000);
 });
 
 /** The four bundles in `fina-scp-combined`: each folder, with the bundle it holds and its language. */
