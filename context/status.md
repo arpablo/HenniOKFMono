@@ -950,3 +950,9 @@ proposal, each within its one bundle, top five: the fusion finds 18 of 19
 development questions (16 by words alone) and 10 of 10 held-out ones (7
 by words alone). The one miss is a literal concept id. Not measured: the
 memory and the time on the VPS, and a library much larger than 800 pages.
+
+## 2026-12-14: Reader interface proposal
+
+[OptimizeUI3.md](../OptimizeUI3.md) proposes a staged simplification of the
+viewer, starting with the article header. The scope covers OKF, Standard
+and Elegant. Tide retirement is separate. No runtime changes in this plan.
