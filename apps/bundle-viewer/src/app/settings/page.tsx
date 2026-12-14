@@ -86,9 +86,10 @@ export default async function SettingsPage({
           <li key={a.href} className="h-full">
             <Link
               href={a.href}
-              className="group flex h-full flex-col overflow-hidden rounded-okf border border-okf-line bg-okf-canvas transition hover:border-okf-accent"
+              className="group flex h-full flex-row overflow-hidden rounded-okf border border-okf-line bg-okf-canvas transition hover:border-okf-accent md:flex-col"
             >
-              <div className="hidden md:block aspect-[3/2] overflow-hidden border-b border-okf-line bg-okf-surface">
+              {/* A small photo at the left on a narrow screen, the wide one on top from md. */}
+              <div className="w-24 shrink-0 self-stretch overflow-hidden border-r border-okf-line bg-okf-surface md:aspect-[3/2] md:w-auto md:self-auto md:border-r-0 md:border-b">
                 {/* Decoration: the title names the target. */}
                 <img
                   src={`/settings/${a.image}.webp`}
@@ -98,7 +99,7 @@ export default async function SettingsPage({
                   className="h-full w-full object-cover"
                 />
               </div>
-              <div className="p-3 md:px-5 md:pt-4 md:pb-5">
+              <div className="min-w-0 p-3 md:px-5 md:pt-4 md:pb-5">
                 <h2 className="text-lg font-medium leading-snug text-okf-ink group-hover:text-okf-accent">
                   {a.title}
                 </h2>
