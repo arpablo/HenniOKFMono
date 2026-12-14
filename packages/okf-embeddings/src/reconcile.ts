@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import type { Encoder } from "./encoder";
 import { type PageText, passagesOf } from "./passages";
 import type { VectorStore } from "./store";
@@ -29,8 +30,14 @@ export type ReconcileResult = {
   complete: boolean;
 };
 
+/** What the passages of a page are cut from: its title and its text. */
+const textHashOf = (page: PageText) =>
+  createHash("sha256").update(`${page.title}\u0000${page.text}`).digest("hex");
+
 /**
- * Brings the vectors in line with the pages of an index. A passage whose
+ * Brings the vectors in line with the pages of an index. A page whose title
+ * and text are those its passages were cut from is skipped without cutting
+ * it again, which costs the tokenizer the most time. A passage whose
  * input already has a vector takes it, whatever page it stood on, so a
  * refresh without changes encodes nothing. Each page is written in one
  * transaction, so a stop loses one batch at most and the next run goes on.
@@ -52,10 +59,17 @@ export async function reconcile(options: ReconcileOptions): Promise<ReconcileRes
   for (const page of options.pages) {
     if (options.cancelled?.()) return result;
     keep.add(`${page.bundle}\u0001${page.pageId}`);
+    const textHash = textHashOf(page);
+    const stored = store.hashesOf(page.bundle, page.pageId);
+    if (stored.length > 0 && store.textHashOf(page.bundle, page.pageId) === textHash) {
+      result.pages++;
+      result.passages += stored.length;
+      options.progress?.(result.pages);
+      continue;
+    }
     const passages = await passagesOf(page, encoder);
     result.pages++;
     result.passages += passages.length;
-    const stored = store.hashesOf(page.bundle, page.pageId);
     const same =
       stored.length === passages.length && passages.every((p, i) => p.hash === stored[i]);
     if (!same) {
@@ -78,8 +92,9 @@ export async function reconcile(options: ReconcileOptions): Promise<ReconcileRes
           hash: p.hash,
           vector: vectors[i]!,
         })),
+        textHash,
       );
-    }
+    } else store.setTextHash(page.bundle, page.pageId, textHash);
     options.progress?.(result.pages);
   }
   result.removed = store.prune(keep);

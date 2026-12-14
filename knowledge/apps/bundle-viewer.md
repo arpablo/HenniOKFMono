@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.345, at: "2026-12-14T10:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-14T12:05:00Z" }
 ---
 
 # What it is for
@@ -469,7 +469,7 @@ failed and its last state was read, or `failed` when there is none.
 | `/layout` | the choice of a style variant for oneself, kept in the cookie `okf-style`: "Use for me" and "As for everyone"; for every signed-in user and the admin, for guests when the admin allows it, else to sign in |
 | `/favorites` | the own favorites across the bundles, each with its bundle: the pages a user or the admin rated, from the stars of a slider on (four by default, `min` in the address); a page no longer there is named without a link; a guest is sent to sign in |
 | `/status` | the state of the instance for an admin: the last read with its duration and result, the button "Read now", the sources, the table of the bundles that have findings as on `/about` and the findings of the sources, the configuration (`library.json`, the library file of `OKF_LIBRARY` it was seeded from, the data directory, the accounts, whether the setup token and the instance token are set, the main address, where the secret comes from, the sign-in limit, the style variant) and the version with `OKF_COMMIT` and `OKF_BUILT_AT` |
-| `/settings` | the settings of the instance as tiles with a photo from `public/settings/`: users, layout, guests, status, sources, folders, extensions; for an admin, the page to sign in for others |
+| `/settings` | the settings of the instance as tiles with a photo from `public/settings/` (below 768 pixels a small photo at the left of each entry, from there the wide photo on top): users, layout, guests, status, sources, folders, extensions; for an admin, the page to sign in for others |
 | `/settings/sources` | the sources of the library: Git sources to create, change and delete, a directory or zip file to delete, and "Read now" below the introduction; for an admin, the start page for others |
 | `/settings/folders`, `/settings/folders/<id>` | the title of the library, the folders and one folder to edit: name, place, cover image, bundles, deleting; for an admin, the start page for others |
 | `/bundles/<slug>/hazards` | the hazards of a bundle, the gravest first, each with its level, title, description and the concepts it applies to; 404 while the extension Hazards is off |
