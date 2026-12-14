@@ -220,16 +220,6 @@ export function HomeIcon(p: Props) {
   );
 }
 
-/** An open book: the reading mode. */
-export function BookIcon(p: Props) {
-  return (
-    <Svg {...p}>
-      <path d="M12 6c-2-1.5-5-2-9-2v15c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2z" />
-      <path d="M12 6v15" />
-    </Svg>
-  );
-}
-
 export function PaletteIcon(p: Props) {
   return (
     <Svg {...p}>

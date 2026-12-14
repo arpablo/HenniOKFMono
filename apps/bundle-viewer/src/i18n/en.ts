@@ -19,8 +19,6 @@ export const en = {
     unfeature: "Remove from home page",
     save: "Bookmark",
     remove: "Remove bookmark",
-    mode: "Reading mode",
-    exit: "Exit reading mode",
     saved: "Private bookmarks",
     empty: "Save pages here without rating them.",
     history: "Reading history",

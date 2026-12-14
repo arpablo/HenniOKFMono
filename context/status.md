@@ -975,6 +975,14 @@ breadcrumb, and the position stands once. The eight pages of
 `henniokf-quickstart` lost their section "Next". Measured before and
 after in OKF, Standard, Elegant and Tide as an admin and in OKF as a
 guest, at 1440, 890 and 390 pixels. Decision 85, determination HA.
-Reading mode is still there on a desktop and goes with U2. The
-screenshots in the manuals still show the old head.
+The screenshots in the manuals still show the old head.
 `npm run check` 631 tests, browser tests 103.
+
+## 2026-12-14: no reading mode, bars that leave (U2 of the plan)
+
+Reading mode is removed. Below 1024 pixels the header and the reading
+bar leave while the reader scrolls down and return on the way up. A
+section link lands below the header and the bar, where it landed under
+them before. The line "No findings." above the contents is gone.
+Decision 85, determination HB. `npm run check` 631 tests, browser tests
+104.

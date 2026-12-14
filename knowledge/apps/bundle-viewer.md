@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.345, at: "2026-12-14T19:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-14T21:00:00Z" }
 ---
 
 # What it is for
@@ -97,14 +97,21 @@ deprecated page with its replacement, the body, and previous and next.
 The row of actions (`okf-page-head__actions`) holds the badges of trust,
 the bookmark of an account, the comment on the whole page, "Page
 details" from 1024px on, for an admin the toggle that features the
-bundle, reading mode from 1024px on, and on a page with embeds the choice
-between resolved and source. Bookmark, feature and reading mode show an
+bundle, and on a page with embeds the choice
+between resolved and source. Bookmark and feature show an
 icon and carry their words as name and title (`Tools` of
 `src/components/tools.tsx`, which takes the other buttons as children).
 The comment shows the word "Comment" and below 640px its icon alone. "Page
 n of m" under previous and next is hidden from 640px to 1024px, where the
-bar shows it. The reading bar stays in reading mode. Decision 85,
-determination HA.
+bar shows it. Decision 85, determination HA. There is no reading mode:
+folding the contents is what a desktop has, and below 1024px the header
+and the reading bar leave upwards while the reader scrolls down and
+return when he scrolls up, when the keyboard reaches one of them, and
+while a menu of the header or the drawer is open (`ReadingLayout` sets
+`data-okf-bars-away` on the root element, and `globals.css` moves the
+header by it). A section link lands below the header and the bar. The
+line with the counts of the findings above the contents shows only when
+there are findings. Determination HB.
 
 **Maps.** A bundle with maps, concepts of the type `OKF-Map`, shows
 "Contents by" in the bar of the bundle, with "Folders" and each map

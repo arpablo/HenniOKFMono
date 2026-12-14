@@ -6,7 +6,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import type { TocEntryView, TocGroupView, TocSectionView } from "@okfmono/okf-index/view";
 import {
-  ReadingMode,
   PagePanel,
   PagePanelButton,
   type PagePanelLabels,
@@ -56,6 +55,12 @@ export interface ReadingLayoutLabels {
   /** The name of the place in the bundle that the reading bar shows. */
   location?: string;
 }
+
+/** Below this width the header and the reading bar leave while the reader scrolls down. */
+const BARS_LEAVE = "(max-width: 63.99rem)";
+/** They leave only this far down the page, in pixels, and after a movement of this size. */
+const BARS_FROM = 200;
+const BARS_STEP = 8;
 
 /** The arrow before a foldable line; it turns when the line is open. */
 function Arrow({ level }: { level: "section" | "group" }) {
@@ -237,25 +242,7 @@ export function ReadingLayout({
 }) {
   const pathname = usePathname();
   // Pinned on a wide screen, the panel takes a column and the view widens by it.
-  const [mode, setMode] = useState(false);
-  const docked = usePagePanelDocked() && panel !== undefined && !mode;
-  useEffect(() => {
-    if (!mode) return;
-    function exit(event: KeyboardEvent) {
-      if (
-        event.key === "Escape" &&
-        !event.defaultPrevented &&
-        !document.querySelector('dialog[open], [aria-modal="true"], .okf-search-field__drop') &&
-        !(
-          event.target instanceof Element &&
-          event.target.closest("input,textarea,select,[contenteditable]")
-        )
-      )
-        setMode(false);
-    }
-    window.addEventListener("keydown", exit);
-    return () => window.removeEventListener("keydown", exit);
-  }, [mode]);
+  const docked = usePagePanelDocked() && panel !== undefined;
   // Narrow: the drawer is closed at first, so that it does not cover the text.
   // It is open for the address it was opened at: navigating to a page closes it.
   const [drawerAt, setDrawerAt] = useState<string | null>(null);
@@ -268,6 +255,10 @@ export function ReadingLayout({
   const [tocBottom, setTocBottom] = useState(32);
   // Narrow: the reading bar stays right below the header, whatever its height.
   const [barTop, setBarTop] = useState(0);
+  const barRef = useRef<HTMLDivElement>(null);
+  // Narrow: the header and the reading bar leave while the reader scrolls
+  // down and return when he scrolls up, so that the text has the screen.
+  const [away, setAway] = useState(false);
   // Wide: folded, the column gives its width to the page.
   const [collapsed, setCollapsedState] = useState(tocCollapsed);
 
@@ -314,8 +305,19 @@ export function ReadingLayout({
       setTocTop(Math.max(headerBottom + 32, aside.getBoundingClientRect().top));
       setTocBottom(Math.max(32, window.innerHeight - footerTop));
       setBarTop(header ? header.offsetHeight : 0);
+      // A section link lands below what stays at the top of the window: the
+      // header, and on a narrow screen the reading bar under it.
+      const bar = barRef.current;
+      const covered = (header ? header.offsetHeight : 0) + (bar ? bar.offsetHeight : 0);
+      document.documentElement.style.setProperty("--spacing-okf-anchor", `${covered + 16}px`);
     };
     update();
+    // The browser went to the section of the address before this was known.
+    const target = window.location.hash
+      ? document.getElementById(decodeURIComponent(window.location.hash.slice(1)))
+      : null;
+    if (target && target.getBoundingClientRect().top < (barRef.current?.offsetHeight ?? 0) + 80)
+      target.scrollIntoView();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     // A change of the height of the page without scroll or resize moves the footer too.
@@ -325,8 +327,53 @@ export function ReadingLayout({
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
       ro.disconnect();
+      document.documentElement.style.removeProperty("--spacing-okf-anchor");
     };
   }, [pathname]);
+
+  /**
+   * Below the width of the column the header and the reading bar take a
+   * fifth of a phone. They leave on scrolling down and return on scrolling
+   * up, at the top of the page, when the keyboard reaches one of them, and
+   * while a menu of the header or the drawer is open. The header belongs to
+   * the application: it reads `data-okf-bars-away` on the root element.
+   */
+  useEffect(() => {
+    const narrow = window.matchMedia(BARS_LEAVE);
+    const header = document.querySelector("header");
+    const inBars = (node: Element | null) =>
+      !!node && (!!header?.contains(node) || !!barRef.current?.contains(node));
+    const held = () =>
+      (inBars(document.activeElement) && !!document.activeElement?.matches(":focus-visible")) ||
+      !!header?.querySelector('[aria-expanded="true"], details[open], .okf-search-field__drop');
+    let last = Math.max(0, window.scrollY);
+    const onScroll = () => {
+      const y = Math.max(0, window.scrollY);
+      // A few pixels are a finger resting, not a direction.
+      if (Math.abs(y - last) < BARS_STEP) return;
+      const down = y > last;
+      last = y;
+      setAway(narrow.matches && down && y > BARS_FROM && !held());
+    };
+    const show = () => setAway(false);
+    const onFocus = (event: FocusEvent) => {
+      if (event.target instanceof Element && inBars(event.target) && held()) show();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    narrow.addEventListener("change", show);
+    document.addEventListener("focusin", onFocus);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      narrow.removeEventListener("change", show);
+      document.removeEventListener("focusin", onFocus);
+      setAway(false);
+    };
+  }, [pathname]);
+  const barsAway = away && !drawerOpen;
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-okf-bars-away", barsAway);
+    return () => document.documentElement.removeAttribute("data-okf-bars-away");
+  }, [barsAway]);
 
   // Opening moves the focus into the drawer; Escape closes it.
   useEffect(() => {
@@ -345,7 +392,7 @@ export function ReadingLayout({
   }, [drawerOpen]);
 
   return (
-    <ReadingMode.Provider value={{ active: mode, toggle: () => setMode((v) => !v) }}>
+    <>
       <div
         className={`mx-auto px-6 py-6 lg:flex lg:gap-10 lg:py-10 ${
           docked ? "max-w-[97.5rem]" : "max-w-okf-page"
@@ -356,7 +403,6 @@ export function ReadingLayout({
           need no scrolling. */}
         <aside
           ref={asideRef}
-          style={mode ? { display: "none" } : undefined}
           className={`hidden transition-[width] duration-300 ease-out motion-reduce:transition-none lg:block lg:shrink-0 ${
             collapsed ? "lg:w-10" : "lg:w-72"
           }`}
@@ -412,11 +458,14 @@ export function ReadingLayout({
         </aside>
 
         {/* Narrow: the reading bar that stays below the header, with its button.
-          It stays in reading mode too: it is the only way to the contents and
-          to the panel there. */}
+          Scrolling down it leaves upwards with the header. */}
         <div
-          style={{ top: barTop }}
-          className="sticky z-30 -mx-6 mb-6 border-b border-okf-line bg-okf-canvas/95 px-4 py-1 backdrop-blur lg:hidden"
+          ref={barRef}
+          style={{
+            top: barTop,
+            transform: barsAway ? `translateY(calc(-100% - ${barTop}px))` : undefined,
+          }}
+          className="transition-transform duration-200 ease-out motion-reduce:transition-none sticky z-30 -mx-6 mb-6 border-b border-okf-line bg-okf-canvas/95 px-4 py-1 backdrop-blur lg:hidden"
         >
           <div className="flex flex-wrap items-center gap-x-2 text-sm text-okf-muted">
             {/* The bundle and the chapter of the page: the breadcrumb of a narrow screen. */}
@@ -538,6 +587,6 @@ export function ReadingLayout({
           />
         )}
       </div>
-    </ReadingMode.Provider>
+    </>
   );
 }

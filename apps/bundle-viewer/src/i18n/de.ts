@@ -21,8 +21,6 @@ export const de: Texts = {
     unfeature: "Von der Startseite nehmen",
     save: "Lesezeichen setzen",
     remove: "Lesezeichen entfernen",
-    mode: "Lesemodus",
-    exit: "Lesemodus beenden",
     saved: "Private Lesezeichen",
     empty: "Speichere Seiten hier, ohne sie zu bewerten.",
     history: "Leseverlauf",

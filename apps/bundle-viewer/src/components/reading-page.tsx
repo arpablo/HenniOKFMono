@@ -572,11 +572,14 @@ function BundleBar({
           </li>
         ))}
       </ul>
-      <p className="mt-2 text-xs" data-bundle-findings>
-        <Link href={findingsAddress(bundle.slug)} className="hover:underline">
-          <FindingCounts counts={findings} t={t} />
-        </Link>
-      </p>
+      {/* Only when there are findings: the button above leads to the empty list too. */}
+      {Object.values(findings).some((n) => n > 0) && (
+        <p className="mt-2 text-xs" data-bundle-findings>
+          <Link href={findingsAddress(bundle.slug)} className="hover:underline">
+            <FindingCounts counts={findings} t={t} />
+          </Link>
+        </p>
+      )}
       {structures.length > 0 && (
         <div className="mt-3" data-structures>
           <p className="text-xs font-semibold uppercase tracking-wider text-okf-muted">
