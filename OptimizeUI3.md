@@ -102,7 +102,7 @@ Each item is a proposed independently reviewable change. Estimates cover develop
 
 ### U0. Fix the comparison conditions
 
-- [ ] Fetch current main before coding. Reconcile this plan with any intervening changes. Read the viewer's installed Next.js guidance and package boundaries.
+- [x] Fetch current main before coding. Reconcile this plan with any intervening changes. Read the viewer's installed Next.js guidance and package boundaries.
 - [ ] Use an isolated example library. Photograph first visit, returning guest, reader with and without history, and admin. Compare with a sparse one-bundle installation and a featured bundle with and without a cover.
 - [ ] Record current paths, visible actions, page scroll, focus order and query state. Include a short article, long title, missing description, warning, translated page, embedded material, active comment draft and a broken link.
 - [ ] Record a baseline on actual Safari if available. Preserve screenshots separately from shipping assets. Use synthetic profiles and no production data.
@@ -130,16 +130,45 @@ At 890 pixels the three bands that go (breadcrumb row, type row, first action ro
 
 ### U1. Rebuild the article header first
 
-- [ ] Start with `apps/bundle-viewer/src/components/reading-page.tsx`, `reading-tools.tsx` and `tools.tsx`. Keep server-derived permissions and current page identity. Keep existing handlers for saves, section history and the featured bundle.
-- [ ] At tablet width use a context line with contents, bundle and position. Place the chapter in that line when space permits. Move the complete ancestry to contents. Avoid repeating the same source name in consecutive rows.
-- [ ] Show the title, the chips of type and tags, the description and one action row as in the table above. The row replaces the two of today, the `ReadingTools` of `tools.tsx` and `okf-page-head__actions` of `reading-page.tsx`. Keep `PagePanelButton`, `PageCommentButton` and `EmbedViewSwitch` with their numbers, their permissions and their classes for the tests. No More menu on the reading page: after the merge the row of an admin holds at most six controls, of a guest two.
-- [ ] Below 640 pixels show bookmark and feature as icons with an accessible name and a tooltip, and the comment button as its icon with the number. Keep the trust status as text. The row must fit one line at 390 pixels for an admin on a page without embeds.
-- [ ] Make the type the first chip of the row of tags, in a style of its own, linked as today. Keep the tags and their links where decision 54 put them. Preserve public ratings, comment anchors, embeds, concept relations and access to source metadata.
-- [ ] Show the position once. Below 1024 pixels it stands in the context line, so `PageNeighbours` leaves it out there.
-- [ ] Remove the section "Next" from the eight pages of `manuals/henniokf-quickstart` that end with it, after checking that each names the page the viewer offers as next. Update `generated.at` of each page and the log of the bundle (decision D5).
+- [x] Start with `apps/bundle-viewer/src/components/reading-page.tsx`, `reading-tools.tsx` and `tools.tsx`. Keep server-derived permissions and current page identity. Keep existing handlers for saves, section history and the featured bundle.
+- [x] At tablet width use a context line with contents, bundle and position. Place the chapter in that line when space permits. Move the complete ancestry to contents. Avoid repeating the same source name in consecutive rows.
+- [x] Show the title, the chips of type and tags, the description and one action row as in the table above. The row replaces the two of today, the `ReadingTools` of `tools.tsx` and `okf-page-head__actions` of `reading-page.tsx`. Keep `PagePanelButton`, `PageCommentButton` and `EmbedViewSwitch` with their numbers, their permissions and their classes for the tests. No More menu on the reading page: after the merge the row of an admin holds at most six controls, of a guest two.
+- [x] Below 640 pixels show bookmark and feature as icons with an accessible name and a tooltip, and the comment button as its icon with the number. Keep the trust status as text. The row must fit one line at 390 pixels for an admin on a page without embeds.
+- [x] Make the type the first chip of the row of tags, in a style of its own, linked as today. Keep the tags and their links where decision 54 put them. Preserve public ratings, comment anchors, embeds, concept relations and access to source metadata.
+- [x] Show the position once. Below 1024 pixels it stands in the context line, so `PageNeighbours` leaves it out there.
+- [x] Remove the section "Next" from the eight pages of `manuals/henniokf-quickstart` that end with it, after checking that each names the page the viewer offers as next. Update `generated.at` of each page and the log of the bundle (decision D5).
 - [ ] Retain stale, newer revision, deprecated and hazard notices in document order. With multiple warnings allow the article to start lower. Avoid a fixed-height header or clipped text.
 
 **Accept** on `/bundles/fina-s1-scp-de/read/operation/reading-the-pressure-gauge` at 890 × 1120 when the image starts at or above y=400 for an admin at default zoom (530 today), at 390 × 844 at or above y=500 (644 today), and at 1440 × 940 at or above y=400 (469 today). Title, type, tags and trust remain visible. Contents, bookmark for eligible users, the comment on the whole concept and details each take one activation at every width. A guest sees no row that holds a single button. "Next" and the position each appear once at the end of `/bundles/henniokf-quickstart/read/using-it`. Check a second text-only page, a page with embeds and a page of a bundle without the profile, which says "Comment on the whole page". Do not reduce body type, hide the summary or shrink the figure to pass.
+
+### Result of U0 and U1, 14 December 2026
+
+U1 is built (determination HA). U0 is done for the reading page only.
+
+| Viewport | Role | Layout | Image at, before | Image at, after | Target |
+| --- | --- | --- | ---: | ---: | ---: |
+| 1440 × 940 | admin | OKF, Standard, Elegant | 469 | 376 | 400 |
+| 890 × 1120 | admin | OKF, Standard, Elegant | 530 | 396 | 400 |
+| 390 × 844 | admin | OKF, Standard, Elegant | 644 | 481 | 500 |
+| 1440 × 940 | guest | OKF | 469 | 376 | |
+| 890 × 1120 | guest | OKF | 524 | 390 | |
+| 390 × 844 | guest | OKF | 561 | 477 | |
+| 1440 × 940 | admin | Tide | 509 | 416 | |
+| 890 × 1120 | admin | Tide | 557 | 443 | |
+| 390 × 844 | admin | Tide | 658 | 516 | |
+
+Five pages were measured in OKF (the gauge page, a page with embeds and a hazard, a deprecated page, a text page of the quickstart, the gauge page of the bundle without the profile) and two in the other layouts. "Next" and the position each stand once on every one of them, and no page scrolls sideways.
+
+What was built differently from the tasks above, and why:
+
+- Bookmark, feature and reading mode show an icon at every width, not only below 640 pixels. The row of an admin did not fit the width of the page with every word, in German least of all.
+- The comment button shows "Comment" and keeps "Comment on the whole concept" as its name and its tooltip.
+- Reading mode is offered from 1024 pixels on only, and the reading bar stays in the mode. That repairs the fault of the second review ahead of U2.
+- The breadcrumb of a desktop keeps the bundle. With the contents folded nothing else names the source.
+- On a page with embeds the switch between resolved and source wraps into a second line of the row.
+- With a long trust badge and a number on the comment button the row can still wrap on a phone.
+
+Not done from U0: the first visit, a reader with history, a sparse installation, the featured bundle, focus order, Safari. They belong to the items that change those pages. The screenshots in the manuals still show the old head.
 
 ### U2. Remove reading mode, then finish the chapter navigation
 

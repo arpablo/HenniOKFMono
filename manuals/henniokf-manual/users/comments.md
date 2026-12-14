@@ -3,7 +3,7 @@ type: Guide
 title: Commenting
 description: The comment mode, comments on a place or the whole page, replies, and the list of all comments.
 tags: [manual, users, comments]
-generated: { by: claude-code/2.1.345, at: "2026-12-14T07:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-14T19:30:00Z" }
 ---
 
 # The comment mode
@@ -28,11 +28,11 @@ these fields.
 # Commenting on the whole concept
 
 A remark such as "rewrite this completely, the customer will not
-understand it" belongs to the whole concept. Click **Comment on the whole
-concept** in the head of the page, beside **Page details**. On a page
-that is no concept the button says **Comment on the whole page**. It
-opens the dialog without the comment mode and shows the number of open
-comments in brackets. **Comments on this page** in the bar of the comment
+understand it" belongs to the whole concept. Click **Comment** with the
+speech bubble in the row of buttons under the description of the page. On
+a phone the button shows the speech bubble alone. It opens the dialog
+without the comment mode and shows the number of open comments in
+brackets. **Comments on this page** in the bar of the comment
 mode leads to the same comments.
 
 # Finding comments at their place

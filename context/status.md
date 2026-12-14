@@ -964,4 +964,17 @@ open decisions D1 to D5 with a recommendation each: type and tags
 (decisions 25 and 54), the feature toggle (GR), Tide (GO), reading mode
 (GN) and the sections "Next" of the quickstart. The user accepted the
 five recommendations the same day, decision 85. Whether Tide goes stays
-open. Nothing is built yet.
+open.
+
+## 2026-12-14: the head of a reading page (U0 and U1 of the plan)
+
+A reading page shows its title, one row with the type and the tags, the
+description and one row with every action of the page. Below 1024 pixels
+the reading bar names the bundle and the chapter in place of the
+breadcrumb, and the position stands once. The eight pages of
+`henniokf-quickstart` lost their section "Next". Measured before and
+after in OKF, Standard, Elegant and Tide as an admin and in OKF as a
+guest, at 1440, 890 and 390 pixels. Decision 85, determination HA.
+Reading mode is still there on a desktop and goes with U2. The
+screenshots in the manuals still show the old head.
+`npm run check` 631 tests, browser tests 103.

@@ -3,7 +3,7 @@ type: Guide
 title: Can I trust this page?
 description: The badges of trust and the marks of a page's life - draft, deprecated, due for review - in plain words.
 tags: [quickstart, trust, lifecycle, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-08T06:20:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-14T19:00:00Z" }
 ---
 
 # Two questions about every page
@@ -73,7 +73,3 @@ reads that and shows **Human-reviewed**.
 > says "a person called Ben". A checker written as `process:spellcheck`
 > or `team:support` is not a single person, so the page counts as
 > **Machine-confirmed**.
-
-# Next
-
-[Installing it](installing.md).

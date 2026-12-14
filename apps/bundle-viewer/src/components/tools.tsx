@@ -1,5 +1,6 @@
 "use client";
-import { useContext, useEffect, useState, useTransition } from "react";
+import { type ReactNode, useContext, useEffect, useState, useTransition } from "react";
+import { BookIcon, BookmarkIcon, HomeIcon } from "@okfmono/okf-react/icons";
 import { ReadingMode } from "@okfmono/okf-react/page-panel";
 import { bookmark, visited, rememberSection } from "../app/reading-actions";
 import { toggleFeatured } from "../app/settings/featured-action";
@@ -10,10 +11,13 @@ export function Tools({
   route,
   labels: l,
   state,
+  children,
 }: {
   bundle: string;
   route: string;
   labels: Texts["personal"];
+  /** The other actions of the page, which stand between the bookmark and the rest. */
+  children?: ReactNode;
   state: { admin: boolean; saved: boolean; enabled: boolean; featured?: boolean } | null;
 }) {
   const mode = useContext(ReadingMode);
@@ -66,22 +70,15 @@ export function Tools({
     };
   }, [state?.enabled, bundle, route]);
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-      <button
-        type="button"
-        className="okf-button"
-        aria-pressed={mode.active}
-        onClick={mode.toggle}
-      >
-        {mode.active ? l.exit : l.mode}
-      </button>
+    <>
       {state && (
         <>
           <button
-            className="okf-button"
+            className="okf-button okf-page-action"
             type="button"
             disabled={pending}
             aria-pressed={!!saved}
+            title={saved ? l.remove : l.save}
             onClick={() =>
               start(async () => {
                 setError(false);
@@ -94,16 +91,19 @@ export function Tools({
               })
             }
           >
-            {saved ? l.remove : l.save}
+            <BookmarkIcon />
+            <span className="okf-page-action__label">{saved ? l.remove : l.save}</span>
           </button>
         </>
       )}
+      {children}
       {state?.admin && (
         <button
-          className="okf-button"
+          className="okf-button okf-page-action"
           type="button"
           disabled={pending}
           aria-pressed={featured}
+          title={featured ? l.unfeature : l.feature}
           onClick={() =>
             start(async () => {
               setError(false);
@@ -116,10 +116,26 @@ export function Tools({
             })
           }
         >
-          {featured ? l.unfeature : l.feature}
+          <HomeIcon />
+          <span className="okf-page-action__label">{featured ? l.unfeature : l.feature}</span>
         </button>
       )}
-      {error && <span role="alert">{l.error}</span>}
-    </div>
+      {/* Only where the contents stand in a column: reading mode folds it away. */}
+      <button
+        type="button"
+        className="okf-button okf-page-action max-lg:hidden"
+        aria-pressed={mode.active}
+        title={mode.active ? l.exit : l.mode}
+        onClick={mode.toggle}
+      >
+        <BookIcon />
+        <span className="okf-page-action__label">{mode.active ? l.exit : l.mode}</span>
+      </button>
+      {error && (
+        <span role="alert" className="text-sm">
+          {l.error}
+        </span>
+      )}
+    </>
   );
 }

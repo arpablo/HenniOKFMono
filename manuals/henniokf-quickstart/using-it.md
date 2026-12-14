@@ -3,7 +3,7 @@ type: Guide
 title: Using it every day
 description: Finding and reading pages, searching, switching the language, commenting, rating and finding your favorites.
 tags: [quickstart, reading, search, comments, ratings, beginners]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T13:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-14T19:00:00Z" }
 ---
 
 # Find a bundle
@@ -119,7 +119,3 @@ Click your name at the top right: change your **password**, add a
 password), or **Sign out**.
 
 ![The page of your account](images/account.png)
-
-# Next
-
-[Making your own bundle](your-own-bundle.md).

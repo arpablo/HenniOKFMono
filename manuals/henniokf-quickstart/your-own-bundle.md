@@ -3,7 +3,7 @@ type: Guide
 title: Making your own bundle
 description: The smallest possible bundle, step by step, and how to get it into the viewer.
 tags: [quickstart, okf, bundle, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-09T06:15:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-14T19:00:00Z" }
 ---
 
 # The smallest bundle in the world
@@ -87,7 +87,3 @@ An AI assistant can write and check OKF pages for you. Give it the link
 `https://okf.md`, describe what you need, and check what comes back.
 Mark such pages honestly: `generated: { by: "process:assistant", ... }`
 until a person has read them.
-
-# Next
-
-[Ten things to remember](ten-things.md).

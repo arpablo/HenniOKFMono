@@ -485,7 +485,7 @@ On 2026-12-06:
     GN is removed, and below 1024 pixels the site header and the bar of
     the bundle leave on scrolling down and return on scrolling up. The
     sections "Next" leave the eight pages of `henniokf-quickstart` that
-    end with them. Nothing of this is built yet.
+    end with them. Determination HA.
 
 ## Determined by Claude, confirmed
 
@@ -2061,3 +2061,23 @@ On 2026-12-08, confirmed with decision 47:
   more profiles, a profile file and an embedding service, is not built.
 
 The next determination gets the letters HA.
+
+- **HA. The one row of actions of a reading page** (decision 85,
+  2026-12-14, unconfirmed). The plan asked for one row and for icons at
+  narrow widths. The row did not fit the 46rem of the page with every
+  word, least of all in German, so three things were settled while
+  building. Bookmark, feature and reading mode show an icon at every
+  width and carry their words as accessible name and as title. The
+  button for the comment on the whole page shows the word "Comment"
+  ("Kommentieren") and keeps "Comment on the whole concept" or "Comment
+  on the whole page" as its name, and below 640 pixels it shows the icon
+  and the number alone. Reading mode is offered from 1024 pixels on
+  only, and the reading bar stays in the mode, because below that width
+  the mode took away the only ways to the contents and to the details.
+  The breadcrumb of a desktop keeps the bundle, against the plan: with
+  the contents folded nothing else names it. The order of the row is
+  trust, bookmark, comment, details, feature, reading mode, embeds, so
+  that the wide switch of the embeds wraps alone. The row of chips is
+  named "Type and keywords". The image of the measured page starts at
+  y=376, 396 and 481 at 1440, 890 and 390 pixels for an admin, from 469,
+  530 and 644.

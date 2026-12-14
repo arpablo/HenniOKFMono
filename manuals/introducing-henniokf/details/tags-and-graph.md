@@ -3,7 +3,7 @@ type: Guide
 title: Tags, types and the graph
 description: How the tag cloud, the cloud of types and the graph view show what a collection of bundles is about and how its pages hang together.
 tags: [tags, types, graph]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T06:00:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-14T19:30:00Z" }
 ---
 
 # The tag cloud
@@ -23,8 +23,8 @@ head line of a page lead to the pages with that tag in the same bundle.
 **Types** shows the types of the [concepts](../glossary.md#concept),
 such as Guide, Procedure or Definition, as a cloud with their counts. A
 type leads to its pages, first in the same bundle, with a link to the
-same type in every bundle. The type above the title of a page links
-there too.
+same type in every bundle. The type of a page stands under its title
+before the tags and links there too.
 
 ![The cloud of the types of the concepts, with their counts](../images/types.png)
 

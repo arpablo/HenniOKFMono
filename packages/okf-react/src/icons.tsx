@@ -201,6 +201,35 @@ export function PluginIcon(p: Props) {
   );
 }
 
+/** A bookmark: the private mark of a reader on a page. */
+export function BookmarkIcon(p: Props) {
+  return (
+    <Svg {...p}>
+      <path d="M6 3h12v18l-6-4.5L6 21z" />
+    </Svg>
+  );
+}
+
+/** A house: the bundle featured on the home page. */
+export function HomeIcon(p: Props) {
+  return (
+    <Svg {...p}>
+      <path d="M3 11l9-8 9 8" />
+      <path d="M5 10v10h14V10" />
+    </Svg>
+  );
+}
+
+/** An open book: the reading mode. */
+export function BookIcon(p: Props) {
+  return (
+    <Svg {...p}>
+      <path d="M12 6c-2-1.5-5-2-9-2v15c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2z" />
+      <path d="M12 6v15" />
+    </Svg>
+  );
+}
+
 export function PaletteIcon(p: Props) {
   return (
     <Svg {...p}>

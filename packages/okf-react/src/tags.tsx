@@ -3,7 +3,7 @@ import { type TagCount, type TaggedPage, cloudStep } from "@okfmono/okf-index/ta
 import type { TypeCount } from "@okfmono/okf-index/type-pages";
 import { format } from "./i18n";
 import type { OkfLabels } from "./labels-en";
-import { TagIcon } from "./icons";
+import { TagIcon, TypeIcon } from "./icons";
 import { CompactMarkers } from "./markers";
 
 /**
@@ -134,22 +134,46 @@ export function TaggedPages({
 }
 
 /**
- * The tags of one page as a row of chips, shown under its title; each leads
- * to the pages of its tag. Nothing when the page carries no tag.
+ * The type and the tags of one page as a row of chips, shown under its
+ * title: first what the page is, then its tags, each leading to the pages of
+ * its tag. Nothing when the page carries neither.
  */
 export function PageTags({
   tags,
   href,
+  type,
   t,
 }: {
   tags: string[];
   /** The address of the pages of a tag. */
   href: (tag: string) => string;
+  /**
+   * What the page is, as the first chip of the row: the type of a concept
+   * with the address of the concepts of that type, or the kind of another
+   * page without an address.
+   */
+  type?: { name: string; href?: string } | null;
   t: OkfLabels;
 }) {
-  if (tags.length === 0) return null;
+  if (tags.length === 0 && !type) return null;
   return (
-    <ul className="okf-page-tags" aria-label={t.reading.tags}>
+    <ul className="okf-page-tags" aria-label={type ? t.reading.typeAndTags : t.reading.tags}>
+      {type && (
+        <li>
+          {type.href ? (
+            <Link
+              href={type.href}
+              className="okf-page-tags__type"
+              aria-label={format(t.tags.typeLink, { type: type.name })}
+            >
+              <TypeIcon />
+              {type.name}
+            </Link>
+          ) : (
+            <span className="okf-page-tags__type">{type.name}</span>
+          )}
+        </li>
+      )}
       {tags.map((tag) => (
         <li key={tag}>
           <Link
