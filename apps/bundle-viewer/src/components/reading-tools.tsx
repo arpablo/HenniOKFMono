@@ -1,4 +1,6 @@
 import { readingState } from "../lib/reading-list";
+import { featuredBundle } from "../lib/featured";
+import { loadLibrary } from "../lib/load";
 import { Tools } from "./tools";
 import type { Texts } from "../i18n/en";
 
@@ -7,5 +9,12 @@ export async function ReadingTools(props: {
   route: string;
   labels: Texts["personal"];
 }) {
-  return <Tools {...props} state={await readingState(props.bundle, props.route)} />;
+  const state = await readingState(props.bundle, props.route);
+  let featured = false;
+  if (state?.admin) {
+    const loaded = await loadLibrary();
+    featured =
+      loaded.state === "ready" && featuredBundle(loaded.library)?.slug === props.bundle;
+  }
+  return <Tools {...props} state={state && { ...state, featured }} />;
 }

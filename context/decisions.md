@@ -1934,4 +1934,11 @@ On 2026-12-08, confirmed with decision 47:
   home page returns. A knowledge graph illustration stands in for a
   missing cover. The bookmark saves the bundle's opening page.
 
-The next determination gets the letters GR.
+- **GR. Featuring from the reading page is a toggle** (2026-12-14,
+  unconfirmed). The link to Settings became an `okf-button` with
+  `aria-pressed` next to the bookmark, labelled "Feature on home page" or
+  "Remove from home page". It saves at once without leaving the page.
+  Taking off a bundle that is no longer featured leaves the current one
+  alone. Settings keeps the selection list for choosing and clearing.
+
+The next determination gets the letters GS.
