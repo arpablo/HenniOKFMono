@@ -8,8 +8,10 @@ import { isSlug } from "@okfmono/okf/slug";
 /**
  * The full-text search over the bundles with the facets of
  * trust and lifecycle. FTS5
- * with `unicode61 remove_diacritics 2`, every term as a prefix, ranked by
+ * with `unicode61 remove_diacritics 2`, every word as a prefix, ranked by
  * bm25; the excerpt as text segments with the match marked instead of HTML.
+ * A page must hold every word; a caller that takes questions lets the pages
+ * with any of the words follow (`SearchOptions.anyWord`).
  *
  * Tier and staleness are computed at query time from the stored instants and
  * `now`; they are never stored.
@@ -42,19 +44,85 @@ const WEIGHTS = "0, 0, 10, 5, 5, 1";
 const TEXT_COLUMN = 5;
 
 /**
- * Every term as a prefix in quotation marks; the syntax of FTS5 in the query
- * has no effect. Null when the query is too short or too long.
+ * The terms of a query: a word, or the words between two quotation marks
+ * as one phrase. A quotation mark without its partner is dropped.
+ */
+function termsOf(q: string): Array<{ text: string; phrase: boolean }> {
+  const terms: Array<{ text: string; phrase: boolean }> = [];
+  for (const m of q.matchAll(/"([^"]*)"|(\S+)/g)) {
+    const quoted = m[1]?.trim().replace(/\s+/g, " ");
+    if (quoted !== undefined && quoted.includes(" ")) {
+      terms.push({ text: quoted, phrase: true });
+      continue;
+    }
+    const word = (quoted ?? m[2]).replace(/"/g, "");
+    if (word) terms.push({ text: word, phrase: false });
+  }
+  return terms;
+}
+
+/** A word as a prefix, a phrase as it stands. */
+const ftsTerm = (t: { text: string; phrase: boolean }) =>
+  t.phrase ? `"${t.text}"` : `"${t.text}"*`;
+
+function trimmed(q: string): string | null {
+  const t = q.trim();
+  return t.length < MIN_LENGTH || t.length > MAX_LENGTH ? null : t;
+}
+
+/**
+ * Every word as a prefix in quotation marks, and words quoted together as a
+ * phrase; the rest of the syntax of FTS5 in the query has no effect. A page
+ * must hold every term. Null when the query is too short or too long.
  */
 export function ftsQuery(q: string, columns?: string): string | null {
-  const trimmed = q.trim();
-  if (trimmed.length < MIN_LENGTH || trimmed.length > MAX_LENGTH) return null;
-  const terms = trimmed
-    .split(/\s+/)
-    .map((t) => t.replace(/"/g, ""))
-    .filter(Boolean);
+  const text = trimmed(q);
+  if (!text) return null;
+  const terms = termsOf(text);
   if (terms.length === 0) return null;
-  const part = terms.map((t) => `"${t}"*`).join(" ");
+  const part = terms.map(ftsTerm).join(" ");
   return columns ? `{${columns}} : (${part})` : part;
+}
+
+/**
+ * Words that carry no meaning in a question, English and German. Only the
+ * query for any word leaves them out.
+ */
+const STOP_WORDS = new Set(
+  (
+    "a about after all also am an and any are as at be been before but by can could did do " +
+    "does each for from get had has have how i if in into is it its may me more most must " +
+    "my no not of on one or our out shall should so some than that the their them then " +
+    "there these they this those to up was we were what when where which while who why " +
+    "will with without would you your " +
+    "ab aber als am an auch auf aus bei beim bin bis da damit dann das dass dem den der " +
+    "des die dies diese dieser dieses doch dort du durch ein eine einem einen einer eines " +
+    "er es für hat habe haben hier ich ihr ihre im in ist ja kann kein keine können man " +
+    "mein mit muss nach nicht noch nur ob oder ohne sein sich sie sind so soll sollen " +
+    "über um und uns unter vom von vor wann warum was wenn wer werden wie wieso wir wird " +
+    "wo zu zum zur"
+  ).split(" "),
+);
+
+/** A word as the stop words hold it: lower case, without signs at its ends. */
+const bare = (word: string) =>
+  word.toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+
+/**
+ * The query for a question: a page needs only one of the terms, and the
+ * stop words are left out, so that bm25 ranks by the words that carry the
+ * meaning. Null when the query is too short or too long, or when it would
+ * find nothing the query for every word does not find: one term is left.
+ */
+export function ftsAnyQuery(q: string): string | null {
+  const text = trimmed(q);
+  if (!text) return null;
+  const all = termsOf(text).filter((t) => t.phrase || bare(t.text) !== "");
+  const kept = all.filter((t) => t.phrase || !STOP_WORDS.has(bare(t.text)));
+  const terms = kept.length > 0 ? kept : all;
+  if (terms.length < 2 && terms.length === termsOf(text).length) return null;
+  if (terms.length === 0) return null;
+  return terms.map(ftsTerm).join(" OR ");
 }
 
 /** Splits the bracketed string of `snippet()` into text segments. */
@@ -162,6 +230,18 @@ export type SearchFilter = {
   current?: boolean;
 };
 
+export type SearchOptions = {
+  /**
+   * For a caller that takes whole questions: when the pages that hold every
+   * word are fewer than asked for, the pages that hold any of the words
+   * follow them, without the stop words. The result names it in `mode`.
+   */
+  anyWord?: boolean;
+};
+
+/** Whether every hit holds every word, or pages with any of the words follow. */
+export type SearchMode = "all-words" | "any-word";
+
 /** Whether a facet of type, status, tier or staleness is set; then other kinds drop out. */
 export function hasFacet(f: SearchFilter): boolean {
   return Boolean(f.type || f.status || f.tier || f.stale);
@@ -189,6 +269,8 @@ export type Hit = {
 export type FacetCount = { value: string; title: string; count: number };
 
 export type SearchResult = {
+  /** `any-word` only when `SearchOptions.anyWord` added pages. */
+  mode: SearchMode;
   hits: Hit[];
   /** Every hit after all filters, before paging. */
   total: number;
@@ -222,6 +304,7 @@ type Candidate = {
 };
 
 const EMPTY: SearchResult = {
+  mode: "all-words",
   hits: [],
   total: 0,
   bundles: [],
@@ -250,27 +333,51 @@ export function search(
   limit = API_LIMIT,
   offset = 0,
   now: Date = new Date(),
+  options: SearchOptions = {},
 ): SearchResult | null {
   const db = openIndex();
   if (!db) return null;
   const query = ftsQuery(q);
   if (!query) return EMPTY;
-  let rows: Row[];
-  try {
-    rows = db
-      .prepare(
-        `SELECT p.*, b.title AS bundle_title, b.uses_trust, s.location AS location_names,
-                snippet(search, ${TEXT_COLUMN}, '${OPEN}', '${CLOSE}', '…', 24) AS excerpt
-         FROM search s
-         JOIN page p ON p.bundle = s.bundle AND p.page_id = s.page_id
-         JOIN bundle b ON b.slug = s.bundle
-         WHERE search MATCH ?
-         ORDER BY bm25(search, ${WEIGHTS}), b.title COLLATE NOCASE, p.title COLLATE NOCASE`,
-      )
-      .all(query) as Row[];
-  } catch {
-    return EMPTY;
-  }
+  const match = (fts: string): Row[] => {
+    try {
+      return db
+        .prepare(
+          `SELECT p.*, b.title AS bundle_title, b.uses_trust, s.location AS location_names,
+                  snippet(search, ${TEXT_COLUMN}, '${OPEN}', '${CLOSE}', '…', 24) AS excerpt
+           FROM search s
+           JOIN page p ON p.bundle = s.bundle AND p.page_id = s.page_id
+           JOIN bundle b ON b.slug = s.bundle
+           WHERE search MATCH ?
+           ORDER BY bm25(search, ${WEIGHTS}), b.title COLLATE NOCASE, p.title COLLATE NOCASE`,
+        )
+        .all(fts) as Row[];
+    } catch {
+      return [];
+    }
+  };
+  const strict = match(query);
+  const first = collect(strict, "all-words", filter, limit, offset, now);
+  const any = options.anyWord ? ftsAnyQuery(q) : null;
+  if (!any || first.total >= offset + limit) return first;
+  // The pages with every word stay in front, in their order.
+  const key = (r: Row) => `${String(r.bundle)}\u0001${String(r.page_id)}`;
+  const seen = new Set(strict.map(key));
+  const more = match(any).filter((r) => !seen.has(key(r)));
+  if (more.length === 0) return first;
+  const both = collect([...strict, ...more], "any-word", filter, limit, offset, now);
+  return both.total > first.total ? both : first;
+}
+
+/** The result from the rows of a query, in their order, under the filter. */
+function collect(
+  rows: Row[],
+  mode: SearchMode,
+  filter: SearchFilter,
+  limit: number,
+  offset: number,
+  now: Date,
+): SearchResult {
   let list: Candidate[] = rows.map((r) => {
     const page = pageRow(r)!;
     const usesTrust = r.uses_trust === 1;
@@ -303,7 +410,7 @@ export function search(
   if (filter.bundles) list = list.filter((c) => filter.bundles!.has(c.page.bundle));
 
   const chosen = filter.bundle ?? null;
-  if (chosen && !isSlug(chosen)) return { ...EMPTY, bundles };
+  if (chosen && !isSlug(chosen)) return { ...EMPTY, mode, bundles };
   if (chosen) list = list.filter((c) => c.page.bundle === chosen);
 
   if (filter.current) list = currentOnly(list, now);
@@ -343,7 +450,7 @@ export function search(
     markers: c.facts?.markers ?? NO_MARKERS,
     replacementFor: c.replacementFor,
   }));
-  return { hits, total: list.length, bundles, facets };
+  return { mode, hits, total: list.length, bundles, facets };
 }
 
 /**

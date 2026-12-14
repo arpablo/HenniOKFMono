@@ -1974,4 +1974,22 @@ On 2026-12-08, confirmed with decision 47:
   details" shows the number of the open comments on the fields of the
   panel with a speech bubble.
 
-The next determination gets the letters GU.
+- **GU. The search answers whole questions over MCP** (2026-12-14,
+  unconfirmed). The user said yes to the first step of the slim proposal
+  for retrieval: a lexical search that answers questions, before any
+  embedding model. `search()` joins every word with AND, which suits a
+  reader and fails an agent that sends a sentence. With the option
+  `anyWord` the pages that hold any of the words follow the pages that
+  hold every word, when those are fewer than asked for. The stop words of
+  English and German are left out of that second query, in one list in
+  `search.ts`. Only the MCP tool `search` sets the option, and its result
+  names the mode `all-words` or `any-word`. The search of a reader keeps
+  AND. Words quoted together are a phrase in every search, as the manual
+  and the description of the tool already said and the code did not do.
+  On the questions of the retrieval proposal, each within its one bundle,
+  the top five hold the page for 16 of 19 development questions in place
+  of 3 and for 7 of 10 held-out questions in place of 1. The six misses
+  are one literal concept id and five questions in another language than
+  the bundle.
+
+The next determination gets the letters GV.

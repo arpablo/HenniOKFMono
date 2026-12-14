@@ -919,3 +919,11 @@ The head of a reading page has the button "Comment on the whole concept"
 with the number of the open comments on it, without the comment mode.
 "Page details" shows the number of the open comments on the panel
 "Concept". Determination GT.
+
+## 2026-12-14: the search answers whole questions over MCP
+
+The tool `search` of the MCP server lets the pages that hold any of the
+words follow when too few hold every word, without the stop words of
+English and German, and names the mode in its result. Words quoted
+together are searched as a phrase, for readers too. The search of a
+reader is otherwise unchanged. Determination GU.

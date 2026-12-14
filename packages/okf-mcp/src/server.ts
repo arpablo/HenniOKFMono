@@ -297,7 +297,7 @@ export async function createOkfMcpServer(
     {
       title: "Search",
       description: [
-        "Finds pages: a ranked shortlist with route, title, type, an excerpt and the trust tier, never the whole text; read a hit with read_page. With query, full-text search over title, description, tags and text; words are matched by prefix, quote a phrase. Without query, the pages under the filters by title; give at least one of bundle, type and tags then.",
+        "Finds pages: a ranked shortlist with route, title, type, an excerpt and the trust tier, never the whole text; read a hit with read_page. With query, full-text search over title, description, tags and text; words are matched by prefix, quote a phrase. A few keywords in the language of the bundle work best, and a whole question works too: when too few pages hold every word, pages that hold any of them follow, and mode says any-word in place of all-words. Without query, the pages under the filters by title; give at least one of bundle, type and tags then.",
         vocabulary(),
       ]
         .filter(Boolean)
@@ -344,13 +344,19 @@ export async function createOkfMcpServer(
         wanted.length ? Number.MAX_SAFE_INTEGER : most,
         0,
         now(),
+        // An agent sends whole questions, which rarely stand on one page word for word.
+        { anyWord: true },
       );
       if (!found) return failure(NO_INDEX);
       if (wanted.length === 0) {
-        return result({ total: found.total, hits: found.hits.map(hitOf) });
+        return result({ mode: found.mode, total: found.total, hits: found.hits.map(hitOf) });
       }
       const hits = found.hits.filter((h) => hasTags(getPage(h.bundle, h.pageId)?.tags, wanted));
-      return result({ total: hits.length, hits: hits.slice(0, most).map(hitOf) });
+      return result({
+        mode: found.mode,
+        total: hits.length,
+        hits: hits.slice(0, most).map(hitOf),
+      });
     },
   );
 
