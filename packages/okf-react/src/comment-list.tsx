@@ -197,6 +197,7 @@ export function CommentList({
               {!c.href && <p className="okf-muted">{L.gone}</p>}
               <p className="okf-comment-list__place">
                 {c.kind === "image" && `${C.image}: `}
+                {c.kind === "concept" && `${C.concept}: `}
                 {c.element === "" ? C.wholePage : c.excerpt || "–"}
               </p>
               <p className="okf-comment__meta">

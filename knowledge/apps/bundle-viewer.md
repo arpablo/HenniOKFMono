@@ -498,7 +498,9 @@ sees them only when the admin allows it on `/settings/access`
 `@okfmono/okf-next`). For whoever reads comments a speech bubble in the
 header switches the comment mode: every paragraph, list item, table,
 heading and image of the body of a reading page (`data-comment-body` in
-`src/components/reading-page.tsx`) is then a place to comment on, with a
+`src/components/reading-page.tsx`) is then a place to comment on, and so
+is each field of the panel "Concept" in the details of a page under the
+profile (its identity, translations, copies and each relation), with a
 bar at the bottom and a dialog. In the mode and outside it a place with
 open comments carries a speech bubble with their number, which shows its
 thread in the panel of the page;

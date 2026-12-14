@@ -6,6 +6,27 @@ import { fill } from "./fill";
 import { format } from "./i18n";
 import type { OkfLabels } from "./labels-en";
 
+/** The element ID of a place of the panel for the comment mode; `parts` say what it is. */
+export function conceptPlaceId(...parts: string[]): string {
+  const raw = parts.join(" ");
+  // FNV-1a keeps two targets apart that read alike once cleaned.
+  let hash = 0x811c9dc5;
+  for (const ch of raw) {
+    hash ^= ch.codePointAt(0)!;
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  const clean = raw
+    .replace(/[^A-Za-z0-9_-]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 120);
+  return `okf-concept-${clean}-${hash.toString(36)}`;
+}
+
+/** The attributes that make an element a place of the comment mode, with its excerpt. */
+function place(id: string, excerpt: string) {
+  return { id, "data-comment-place": "", "data-comment-excerpt": excerpt };
+}
+
 /** The open comments on another copy of the concept: its bundle, its route, how many. */
 export type CopyCommentCount = { bundle: string; route: string; count: number };
 
@@ -18,6 +39,12 @@ export type CopyCommentCount = { bundle: string; route: string; count: number };
  * and `copies` from `conceptCopies()` of `@okfmono/okf-index/profile`;
  * `href` gives the address of a page, `bundleTitle` the title of a bundle
  * that is not the page's own.
+ *
+ * In the comment mode (`comment-mode`) the panel is an area of places
+ * (`data-comment-concept`): the concept as a whole at the title, the
+ * translations, the copies, each relation and the technical details. Their
+ * element IDs come from what they name (`conceptPlaceId`), not from their
+ * position, so that a comment stays with its relation when others come.
  */
 export function ConceptPanel({
   locale = "en",
@@ -60,13 +87,28 @@ export function ConceptPanel({
     else groups.push({ name: r.name, items: [r] });
   }
   return (
-    <section aria-labelledby="okf-concept-title" className="okf-panel okf-concept">
-      <h2 id="okf-concept-title" className="okf-panel__title">
+    <section
+      aria-labelledby="okf-concept-title"
+      className="okf-panel okf-concept"
+      data-comment-concept
+    >
+      <h2
+        id="okf-concept-title"
+        className="okf-panel__title"
+        data-comment-place
+        data-comment-excerpt={scp.id ?? "concept"}
+      >
         {c.title}
       </h2>
       <dl className="okf-concept__fields">
         {copies.translations.length > 0 && (
-          <div data-concept="translations">
+          <div
+            data-concept="translations"
+            {...place(
+              conceptPlaceId("translations"),
+              `translations: ${copies.translations.map((p) => p.lang ?? "-").join(", ")}`,
+            )}
+          >
             <dt>{c.translations}</dt>
             <dd>
               <ul className="okf-concept__langs">
@@ -88,7 +130,13 @@ export function ConceptPanel({
           </div>
         )}
         {copies.copies.length > 0 && (
-          <div data-concept="copies">
+          <div
+            data-concept="copies"
+            {...place(
+              conceptPlaceId("copies"),
+              `also-in: ${copies.copies.map((p) => bundleTitle(p.bundle) ?? p.bundleTitle).join(", ")}`,
+            )}
+          >
             <dt>{c.alsoIn}</dt>
             <dd>
               <ul>
@@ -134,6 +182,16 @@ export function ConceptPanel({
                         ? `${r.target.bundle}/${r.target.pageId}`
                         : r.target.id
                     }
+                    {...place(
+                      conceptPlaceId(
+                        "relation",
+                        r.name,
+                        r.target.kind === "page"
+                          ? `${r.target.bundle}/${r.target.pageId}`
+                          : r.target.id,
+                      ),
+                      `${r.name}: ${r.target.kind === "page" ? r.target.title : r.target.id}`,
+                    )}
                   >
                     {r.target.kind === "page" ? (
                       <>
@@ -162,7 +220,13 @@ export function ConceptPanel({
       </dl>
       <details className="mt-3">
         <summary className="cursor-pointer text-sm font-medium">{c.technical}</summary>
-        <dl className="okf-concept__fields">
+        <dl
+          className="okf-concept__fields"
+          {...place(
+            conceptPlaceId("identity"),
+            `id: ${scp.id ?? "-"} · revision: ${scp.revision} · lang: ${scp.lang ?? "-"}`,
+          )}
+        >
           {" "}
           <div>
             <dt>{c.id}</dt>

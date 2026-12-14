@@ -68,6 +68,11 @@ describe("the inputs", () => {
     expect(input.text).toBe("The number <b>looks</b> high.\nCheck Q3.");
     expect(input.kind).toBe("table");
     expect(input.excerpt).toHaveLength(COMMENT_LIMITS.excerpt);
+    // A field of the panel "Concept" is a place of its own kind.
+    expect(
+      checkInput({ ...PAGE, text: "x", element: "okf-concept-identity-1x", kind: "concept" })
+        .kind,
+    ).toBe("concept");
     // A place without an element is the page; the page has an element never.
     expect(checkInput({ ...PAGE, text: "x", kind: "image" }).kind).toBe("page");
     expect(checkInput({ ...PAGE, text: "x", element: "h", kind: "page" }).kind).toBe(

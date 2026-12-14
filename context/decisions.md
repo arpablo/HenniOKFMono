@@ -452,6 +452,12 @@ On 2026-12-06:
     that users choose a layout while only the admin changes the layouts.
     For both the admin decides whether guests may too, and the default is
     signed-in accounts only. Determination GP.
+83. **Comments on the fields of a concept** (2026-12-14): the user asked
+    for a way to comment on a concept that works like the comments on
+    paragraphs and images. Of three proposals (the fields of the panel
+    "Concept" as places, comments for every copy of a concept, a single
+    button in the panel) the user chose the first. Comments stay with
+    their bundle as in decision 62. Determination GS.
 
 ## Determined by Claude, confirmed
 
@@ -1941,4 +1947,16 @@ On 2026-12-08, confirmed with decision 47:
   Taking off a bundle that is no longer featured leaves the current one
   alone. Settings keeps the selection list for choosing and clearing.
 
-The next determination gets the letters GS.
+- **GS. The places of the panel "Concept"** (decision 83, 2026-12-14,
+  unconfirmed). The places are the title (the concept as a whole), the
+  translations, the copies, each relation and the technical details
+  (id, revision, language). They are of the new kind `concept`. Their
+  element ID comes from what they name, `okf-concept-<name>-<hash>`
+  through `conceptPlaceId()`, so that a relation keeps its comments when
+  another relation is added. The excerpt is written without labels of
+  the interface (`variant-of: Thermoblock`), so that it finds its place
+  again in any language. Bubbles stand in a layer of the panel. The bar
+  of the mode names the panel only on a page that has one. The comments
+  are stored like the others, on the page in its bundle.
+
+The next determination gets the letters GT.

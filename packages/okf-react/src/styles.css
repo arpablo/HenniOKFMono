@@ -2422,8 +2422,10 @@
   :root[data-comment-mode] [data-commentable]:has([data-commentable]:hover) {
     outline-color: transparent;
   }
-  /* The speech bubbles of places with open comments, in a layer of the body. */
-  [data-comment-body] {
+  /* The speech bubbles of places with open comments, in a layer of each
+     area: the body and the panel "Concept". */
+  [data-comment-body],
+  [data-comment-concept] {
     position: relative;
   }
   .okf-comment-bubbles {

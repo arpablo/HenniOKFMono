@@ -2,7 +2,9 @@
  * The shape of a comment on a page of a bundle: its states, the kinds of
  * places, the limits and the checks of the inputs. A comment hangs on a
  * place of the page (a paragraph, list item, table, heading or image, by
- * the element ID the renderer gives it) or on the page as a whole, and
+ * the element ID the renderer gives it), on a field of the panel "Concept"
+ * of a page under the OKF Structured Concept Profile (its identity, its
+ * translations, its copies, one of its relations), or on the page as a whole, and
  * carries the replies to it as its history. This file also runs in the
  * browser; the storage is in `comments.ts`.
  */
@@ -18,8 +20,11 @@ export function isState(value: unknown): value is CommentState {
 /** What is not done yet: it counts at the mark and is what the dialog shows by default. */
 export const UNDONE: readonly CommentState[] = ["open"];
 
-/** The kinds of places. A list item counts as a paragraph; `page` is the page as a whole. */
-export const KINDS = ["paragraph", "image", "table", "heading", "page"] as const;
+/**
+ * The kinds of places. A list item counts as a paragraph; `concept` is a
+ * field of the panel "Concept"; `page` is the page as a whole.
+ */
+export const KINDS = ["paragraph", "image", "table", "heading", "concept", "page"] as const;
 export type CommentKind = (typeof KINDS)[number];
 
 export function isKind(value: unknown): value is CommentKind {
