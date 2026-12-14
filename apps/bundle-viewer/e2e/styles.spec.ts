@@ -186,9 +186,20 @@ test.describe("as an admin", () => {
     const banner = page.locator(".panorama");
     const apply = page.locator("#featured button");
     await page.goto("/bundles/garden-guide");
-    await page.getByRole("link", { name: "Feature bundle on home page" }).click();
-    await expect(page.locator("#featured option:checked")).toContainText("Garden Guide");
-    await apply.click();
+    const feature = page.getByRole("button", { name: "Feature on home page" });
+    await feature.click();
+    const unfeature = page.getByRole("button", { name: "Remove from home page" });
+    await expect(unfeature).toHaveAttribute("aria-pressed", "true");
+    await unfeature.click();
+    await expect(feature).toHaveAttribute("aria-pressed", "false");
+    await page.goto("/");
+    await expect(banner).toHaveCount(0);
+    await page.goto("/bundles/garden-guide");
+    await feature.click();
+    await expect(unfeature).toBeVisible();
+    await page.reload();
+    await expect(unfeature).toHaveAttribute("aria-pressed", "true");
+    await page.goto("/");
     await expect(banner.getByRole("heading")).toHaveText("Garden Guide");
     await banner.getByRole("button", { name: "Bookmark", exact: true }).click();
     await expect(banner.getByRole("button")).toHaveAttribute("aria-pressed", "true");
@@ -199,9 +210,7 @@ test.describe("as an admin", () => {
     await expect(guest.locator(".panorama button")).toHaveCount(0);
     await guest.locator(".panorama a").first().click();
     await expect(guest).toHaveURL(/bundles\/garden-guide$/);
-    await expect(guest.getByRole("link", { name: "Feature bundle on home page" })).toHaveCount(
-      0,
-    );
+    await expect(guest.getByRole("button", { name: "Feature on home page" })).toHaveCount(0);
     await guest.close();
     await page.request.put("/api/style", { data: { id: "tide" } });
     await page.goto("/settings?feature=lamp-manual");

@@ -17,7 +17,8 @@ export const de: Texts = {
       "Die Auswahl konnte nicht gespeichert werden. Prüfe das aktuelle Bundle und versuche es erneut.",
   },
   personal: {
-    feature: "Bundle auf der Startseite hervorheben",
+    feature: "Auf der Startseite hervorheben",
+    unfeature: "Von der Startseite nehmen",
     save: "Lesezeichen setzen",
     remove: "Lesezeichen entfernen",
     mode: "Lesemodus",

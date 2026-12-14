@@ -899,3 +899,9 @@ choose a layout, both off by default. Decision 82, determination GP.
 Admins can select, replace or clear the featured bundle from Settings.
 Tide replaces its greeting with the banner while a bundle is featured.
 The other layouts show the banner above search. See determination GQ.
+
+## 2026-12-14: Featuring as a toggle
+
+On a reading page the admin features the bundle with a button and takes
+it off with the same button. It replaces the link to Settings. See
+determination GR.

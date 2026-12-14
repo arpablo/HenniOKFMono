@@ -359,7 +359,7 @@ The Tide overview uses `apps/bundle-viewer/src/components/tide-home.tsx`,
 `src/app/tide.css` and the generated illustration `public/tide-reader.webp`.
 The shared tokens live in `packages/okf-styles/src/variants.css`.
 
-The viewer stores the featured selection through `src/lib/featured.ts`.
+The viewer stores the featured selection through `src/lib/featured.ts`. `src/app/settings/featured-action.ts` holds `chooseFeatured()` for Settings and `toggleFeatured()` for the button on a reading page.
 The settings form and home banner use `src/components/feature-settings.tsx`
 and `src/components/panorama.tsx`. The generated fallback lives in
 `apps/bundle-viewer/public/illustrations/panorama.webp`.
