@@ -2003,7 +2003,7 @@ On 2026-12-08, confirmed with decision 47:
   panel with a speech bubble.
 
 - **GU. The search answers whole questions over MCP** (2026-12-14,
-  unconfirmed). The user said yes to the first step of the slim proposal
+  confirmed by the user on 2026-12-15). The user said yes to the first step of the slim proposal
   for retrieval: a lexical search that answers questions, before any
   embedding model. `search()` joins every word with AND, which suits a
   reader and fails an agent that sends a sentence. With the option
@@ -2021,7 +2021,7 @@ On 2026-12-08, confirmed with decision 47:
   the bundle.
 
 - **GV. One mode for every page of a result** (decision 84, 2026-12-14,
-  unconfirmed). Whether the pages with some of the words follow is
+  confirmed by the user on 2026-12-15). Whether the pages with some of the words follow is
   decided by the limit alone and not by the offset, so that the second
   page of a search does not count other hits than the first. The search
   page says in a line above the hits when such pages follow. The
@@ -2029,7 +2029,8 @@ On 2026-12-08, confirmed with decision 47:
   title.
 
 - **GW. Embeddings in the server process, without a worker**
-  (decision 84, 2026-12-14, unconfirmed). The proposal named a worker
+  (decision 84, 2026-12-14, confirmed by the user on 2026-12-15). The
+  proposal named a worker
   thread. ONNX Runtime for Node computes outside the thread of
   JavaScript, so the encoder runs in the server process, one batch at a
   time with two threads. A reading page was served while 867 passages
@@ -2037,7 +2038,7 @@ On 2026-12-08, confirmed with decision 47:
   child process can take its place if a server shows that it is needed.
 
 - **GX. Transformers.js 3.8.1, pinned** (decision 84, 2026-12-14,
-  unconfirmed). The version the comparison of the retrieval proposal ran
+  confirmed by the user on 2026-12-15). The version the comparison of the retrieval proposal ran
   with, with `onnxruntime-node` 1.21. The profile of multilingual E5 Small
   takes revision, sizes and digests from the files of that comparison,
   the export `Xenova/multilingual-e5-small`. Its repository carries no
@@ -2045,13 +2046,13 @@ On 2026-12-08, confirmed with decision 47:
   MIT licence. The viewer ships no weights and fetches them from the hub.
 
 - **GY. No cutoff for the semantic ranking** (decision 84, 2026-12-14,
-  unconfirmed). The scores of E5 Small lie too close together: questions
+  confirmed by the user on 2026-12-15). The scores of E5 Small lie too close together: questions
   without an answer scored 0.79 to 0.82, questions with one from 0.76. So
   the ranking always returns its closest pages, the description of the
   tool says that an excerpt is text of a source, and the agent judges.
 
 - **GZ. The package imports no other package** (decision 84, 2026-12-14,
-  unconfirmed). The proposal let `@okfmono/okf-embeddings` read the index.
+  confirmed by the user on 2026-12-15). The proposal let `@okfmono/okf-embeddings` read the index.
   It takes the pages from the application instead, which reads them with
   `searchDocuments()` and names the index with `indexStamp()`. The MCP
   server takes the ranking as the option `semantic` and knows no model.
