@@ -2119,7 +2119,7 @@ The next determination gets the letters HA.
   whole hits for "espresso" fit, from three, and the first starts at
   y=344, from 388. On a phone two fit, from one.
 
-- **HD. A guide for publishers as a bundle of its own** (2026-12-15,
+- **HK. A guide for publishers as a bundle of its own** (2026-12-15,
   unconfirmed). The user asked for a document that describes the viewer
   and all its features for people who want to make their OKF bundles
   available to others, with the advantages over Obsidian as a viewer.

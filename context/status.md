@@ -1006,4 +1006,4 @@ people and access, agents and plugins, a comparison with Obsidian and
 Obsidian Publish, and a checklist. It stands in the folder Knowledge of
 `examples/library.json` and `examples/library-github.json`. On a viewer
 that was seeded earlier, an admin adds it to its folder at
-`/settings/folders`. Determination HD.
+`/settings/folders`. Determination HK.
