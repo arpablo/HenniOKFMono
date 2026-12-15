@@ -3,6 +3,12 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-15. Desktop Viewer proposal
+
+The [specification](../desktop-viewer.md) and [implementation plan](../desktop-viewer-plan.md)
+describe an independent Electron reader. The local user administers the
+library. The Editor remains separate. No desktop code has shipped.
+
 ## 2026-12-15. PL07
 
 The Viewer shows optional and required MCP access before download.

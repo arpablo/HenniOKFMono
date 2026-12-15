@@ -494,6 +494,10 @@ On 2026-12-06:
     versions. Defer a Git marketplace for Codex. See section 9 of
     [the specification](../plugin-distribution.md).
 
+87. **Desktop Viewer** (2026-12-15). Plan an Electron Viewer where the
+    local user has the applicable administrative rights of the current
+    Viewer. Keep the Editor a separate application as in decision 86.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -2213,3 +2217,9 @@ The next determination gets the letters HA.
   pruning, and its number stays taken, so the next approval counts on
   from the newest number. The pinned addresses of the version answer 404.
   The event `block` names the version that left.
+
+- **HN. Desktop architecture and scope** (2026-12-15, unconfirmed).
+  Use a sandboxed React and Vite interface, one worker per active library
+  and a separate personal store. Start with offline reading and qualify
+  one platform first. Keep agent connections, model downloads and native
+  plugin installation optional. See the [proposal](../desktop-viewer.md).
