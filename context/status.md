@@ -995,3 +995,15 @@ and type". The button "Filter" and the filters set share a line, and
 the introduction stands only without a query. Determination HC. The
 screenshots of the search page in the manuals still show the old hit.
 `npm run check` 631 tests, browser tests 109.
+
+## 2026-12-15: a guide for publishers
+
+The bundle `manuals/henniokf-publishing`, "Publishing Bundles with the
+OKF Viewer", describes the viewer and its features for people who make
+their bundles available to others: what readers get, preparing a
+bundle, the extensions, running the viewer, sources, the library,
+people and access, agents and plugins, a comparison with Obsidian and
+Obsidian Publish, and a checklist. It stands in the folder Knowledge of
+`examples/library.json` and `examples/library-github.json`. On a viewer
+that was seeded earlier, an admin adds it to its folder at
+`/settings/folders`. Determination HD.

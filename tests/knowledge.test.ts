@@ -30,6 +30,12 @@ const BUNDLES = [
     license: "Apache-2.0",
   },
   {
+    dir: "manuals/henniokf-publishing",
+    title: "Publishing Bundles with the OKF Viewer",
+    pages: 10,
+    license: "Apache-2.0",
+  },
+  {
     dir: "manuals/introducing-henniokf",
     title: "Introducing the OKF Viewer",
     pages: 13,
