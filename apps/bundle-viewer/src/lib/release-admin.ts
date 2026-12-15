@@ -134,6 +134,7 @@ export async function applyReview(who: SignedIn | null, origin: string | null, d
       change = { kind, id };
       break;
     case "rollback":
+    case "block":
       change = { kind, id, version: field("version") };
       break;
     case "rename":

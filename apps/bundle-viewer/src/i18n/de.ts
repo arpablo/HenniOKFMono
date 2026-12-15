@@ -423,6 +423,9 @@ export const de: Texts = {
     withdrawn: "Zurückgezogen",
     renamed: "Ersetzt durch",
     rollback: "Version aktivieren",
+    block: "Eine Version sperren",
+    blockWarning:
+      "Die Dateien dieser Version werden gelöscht, und ihre Adresse antwortet mit 404. Das lässt sich nicht rückgängig machen. Das Plugin und seine anderen Versionen bleiben.",
     successor: "Nachfolger",
     deprecate: "Als veraltet markieren",
     rename: "ID stilllegen und Clients zum Nachfolger leiten",

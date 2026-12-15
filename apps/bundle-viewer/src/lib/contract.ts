@@ -119,7 +119,7 @@ export const ROUTES: readonly RouteDefinition[] = [
     operationId: "pluginRelease",
     summary: "An approved plugin version",
     description:
-      "Available only with release management enabled. Withdrawal blocks all versions.",
+      "Available only with release management enabled. A blocked version answers 404. Withdrawal blocks all versions.",
     secured: false,
     parameters: [
       pathParameter("file", "Plugin id without the .zip suffix."),

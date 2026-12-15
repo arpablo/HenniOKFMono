@@ -146,6 +146,23 @@ export default async function ReleasePage({
                     </button>
                   </form>
                 )}
+                {older.length > 0 && (
+                  <details>
+                    <summary>{T.block}</summary>
+                    <form action={editRelease} className="flex flex-wrap gap-3">
+                      {fields(row.id)}
+                      <p className="basis-full">{T.blockWarning}</p>
+                      <select name="version" aria-label={T.block}>
+                        {older.map((v) => (
+                          <option key={v.version}>{v.version}</option>
+                        ))}
+                      </select>
+                      <button className="okf-button" name="kind" value="block">
+                        {T.block}
+                      </button>
+                    </form>
+                  </details>
+                )}
                 {others.length > 0 && (
                   <form action={editRelease} className="flex flex-wrap gap-3">
                     {fields(row.id)}

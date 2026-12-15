@@ -414,6 +414,9 @@ export const en = {
     withdrawn: "Withdrawn",
     renamed: "Replaced by",
     rollback: "Activate version",
+    block: "Block one version",
+    blockWarning:
+      "The files of this version are deleted and its address answers 404. This cannot be undone. The plugin and its other versions stay.",
     successor: "Successor",
     deprecate: "Mark as deprecated",
     rename: "Retire ID and redirect clients to successor",

@@ -2071,7 +2071,7 @@ On 2026-12-08, confirmed with decision 47:
 The next determination gets the letters HA.
 
 - **HA. The one row of actions of a reading page** (decision 85,
-  2026-12-14, unconfirmed). The plan asked for one row and for icons at
+  2026-12-14, confirmed by the user on 2026-12-15). The plan asked for one row and for icons at
   narrow widths. The row did not fit the 46rem of the page with every
   word, least of all in German, so three things were settled while
   building. Bookmark, feature and reading mode show an icon at every
@@ -2091,7 +2091,7 @@ The next determination gets the letters HA.
   530 and 644.
 
 - **HB. Without reading mode, with bars that leave** (decision 85,
-  2026-12-14, unconfirmed). Reading mode of determination GN is removed
+  2026-12-14, confirmed by the user on 2026-12-15). Reading mode of determination GN is removed
   with its button, its state, Escape and its labels. Below 1024 pixels
   the header and the reading bar leave upwards once the reader is 200
   pixels down the page and scrolls down by 8 pixels or more, and return
@@ -2152,25 +2152,30 @@ The next determination gets the letters HA.
   Keep public downloads on the live exporter until the release store
   and migration can preserve existing installations.
 
-- **HG. Store plugin archives in SQLite** (unconfirmed). Commit both
+- **HG. Store plugin archives in SQLite** (confirmed by the user on
+  2026-12-15, with the lock after the store exists). Commit both
   archives, the catalog, selection and audit record in one transaction.
   Limit each archive to 16 MiB and the catalog to 64 MiB. Enable the
   trial explicitly with `OKF_PLUGIN_RELEASES=1` on a separate HTTPS origin.
   Keep retired ids reserved. Run browser settings tests after style tests
   because both change the layout seen by other sessions.
 
-- **HH. Preserve plugin file addresses through a rewrite** (unconfirmed).
+- **HH. Preserve plugin file addresses through a rewrite** (confirmed by
+  the user on 2026-12-15).
   Use `/api/plugin-files/<file>` internally and advertise only public paths.
   Use an uncached 307 for the latest plugin ZIP. Both installation documents
   are uncached and downloads still revalidate against the active selection.
 
-- **HI. Share the current approval and install a pinned copy** (unconfirmed).
+- **HI. Share the current approval and install a pinned copy** (confirmed
+  by the user on 2026-12-15, with the wish that one version can be
+  blocked, see HM).
   Use the single-plugin marketplace ZIP for both tested CLI paths. Keep
   public HTTPS registration for Claude Code marked as unverified. Limit
   the preview text to 8192 UTF-16 code units per file and 65536 per page.
   List every file even if its preview would exceed the limit.
 
-- **HJ. Rehearse initial publication in memory** (unconfirmed). Show a
+- **HJ. Rehearse initial publication in memory** (confirmed by the user
+  on 2026-12-15). Show a
   read-only report in live mode, then require a managed instance, a fresh
   report, an admin session and confirmation of backup for the batch.
   Block incomplete sources and exclude mismatched legacy addresses.
@@ -2192,8 +2197,19 @@ The next determination gets the letters HA.
   of the page, and names where Obsidian is the better choice: writing,
   no server, a site closed by passwords, and reading comfort.
 
-- **HL. Declare live access per skill** (unconfirmed). Accept only
+- **HL. Declare live access per skill** (confirmed by the user on
+  2026-12-15). Accept only
   `optional` or `required` in `x-okf-mcp`. Keep the offline default and
   extend version 1 descriptors only for declared skills. Use the same
   HTTPS origin and the existing agent identity for each query. Do not
   register a connection or grant access during installation.
+
+- **HM. Blocking one version of a plugin** (2026-12-15, unconfirmed). The
+  user chose with HI that a bad version can be blocked without giving up
+  the id of the plugin. How: an admin blocks an older version at
+  `/settings/plugins`. The selected version cannot be blocked, another
+  one is activated first. The bytes of the blocked version are deleted
+  and cannot be restored, its identity and digest stay like after
+  pruning, and its number stays taken, so the next approval counts on
+  from the newest number. The pinned addresses of the version answer 404.
+  The event `block` names the version that left.

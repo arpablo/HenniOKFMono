@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-15
+* **Update**: an admin of the [Viewer](apps/bundle-viewer.md) can block one older version of a plugin at `/settings/plugins` (determination HM).
 * **Update**: the Codex block of [plugin exports](packages/okf-plugins.md) falls back to `shasum -a 256` where `sha256sum` is missing, as on macOS.
 * The [Viewer](apps/bundle-viewer.md) shows MCP requirements per skill. [Page retrieval](packages/okf-mcp.md) reports changes since indexing.
 * The [Viewer](apps/bundle-viewer.md) previews public plugin migrations in memory and commits the initial approvals in one transaction.

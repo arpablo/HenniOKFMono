@@ -226,5 +226,24 @@ it("keeps five versions and never reassigns a version after rollback", () => {
     changeRelease(db, "a", base, 6, { kind: "rollback", id, version: "1.0.1" });
     expect(sha256(storedArchive(db, id, null, "plugin")!)).toBe(previous);
     expect(releaseView(db).versions.get(id)).toBe("1.0.6");
+    // One bad version can leave: not the selected one, and its number stays taken.
+    expect(() =>
+      changeRelease(db, "a", base, 7, { kind: "block", id, version: "1.0.1" }),
+    ).toThrow("Activate another version first");
+    expect(storedArchive(db, id, "1.0.5", "plugin")).not.toBeNull();
+    changeRelease(db, "a", base, 7, { kind: "block", id, version: "1.0.5" });
+    expect(storedArchive(db, id, "1.0.5", "plugin")).toBeNull();
+    expect(storedArchive(db, id, "1.0.5", "marketplace")).toBeNull();
+    expect(storedArchive(db, id, "1.0.4", "plugin")).not.toBeNull();
+    expect(sha256(storedArchive(db, id, null, "plugin")!)).toBe(previous);
+    expect(releaseView(db).history.map((r) => r.version)).not.toContain("1.0.5");
+    expect(releaseView(db).versions.get(id)).toBe("1.0.6");
+    expect(() =>
+      changeRelease(db, "a", base, 8, { kind: "block", id, version: "1.0.5" }),
+    ).toThrow("Version unavailable");
+    expect(db.prepare("SELECT action,version FROM events WHERE revision=8").get()).toEqual({
+      action: "block",
+      version: "1.0.5",
+    });
   });
 });

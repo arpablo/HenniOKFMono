@@ -301,7 +301,9 @@ ORDER BY revision DESC;
 
 For bad content, select the last good version under Plugin releases.
 Rollback changes the current selection. Retained version URLs stay
-available. To block all downloads for a plugin, withdraw its id.
+available. Then block the bad version there. Its files are deleted for
+good and its addresses return 404, while the plugin and its other
+versions stay. To block all downloads for a plugin, withdraw its id.
 If storage fails, set `OKF_PLUGIN_RELEASES=0`, restart and confirm that
 both the catalog and pinned ZIPs return 404. Stop the Viewer for restore.
 Check free space, restore the latest good backup, and reconcile later

@@ -1051,3 +1051,7 @@ PL06 has a local migration and recovery rehearsal, including measured
 standalone delivery and legacy URL checks. See
 [the report](../test-support/plugins/migration.md). Actual client owners,
 VPS measurements and the production rollout remain unverified.
+
+An admin can block one older version of a plugin at `/settings/plugins`
+(determination HM). The Codex block falls back to `shasum` on macOS. The
+user confirmed the determinations HE to HJ and HL on 2026-12-15.

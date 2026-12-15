@@ -12,7 +12,7 @@ type Approved = Extract<ReleaseReview, { ok: true }>;
 export type Change =
   | { kind: "approve"; review: Approved; market: MarketplaceInfo }
   | { kind: "withdraw"; id: string }
-  | { kind: "rollback"; id: string; version: string }
+  | { kind: "rollback" | "block"; id: string; version: string }
   | { kind: "deprecate" | "rename"; id: string; successor: string }
   | { kind: "removal-policy"; force: boolean };
 export class ReleaseConflict extends Error {}
@@ -110,8 +110,13 @@ export function releaseView(db: DB) {
       "SELECT id,version,pluginHash FROM releases WHERE plugin IS NOT NULL ORDER BY seq DESC",
     )
     .all() as { id: string; version: string; pluginHash: string }[];
+  // A blocked or expired version keeps its number: the next one counts on from the newest.
+  const numbered = db.prepare("SELECT id,version FROM releases ORDER BY seq DESC").all() as {
+    id: string;
+    version: string;
+  }[];
   const versions = new Map<string, string>();
-  for (const { id, version } of history)
+  for (const { id, version } of numbered)
     if (!versions.has(id)) {
       const [major, minor, patch] = version.split(".");
       versions.set(id, `${major}.${minor}.${Number(patch) + 1}`);
@@ -283,15 +288,27 @@ function writeChange(
     db.prepare("UPDATE settings SET force=?").run(Number(change.force));
   } else {
     if (!current || !active(change.id)) return reject("Not published");
-    if (change.kind === "rollback") {
-      if (
-        !storedArchive(db, change.id, change.version, "plugin") ||
-        !storedArchive(db, change.id, change.version, "marketplace")
-      )
-        reject("Version unavailable");
-      db.prepare(
-        "UPDATE selection SET version=?,state='published',successor=NULL WHERE id=?",
-      ).run(change.version, id);
+    if ("version" in change) {
+      if (change.kind === "block") {
+        // One bad version leaves, the id and the other versions stay. The
+        // bytes go for good, identity and digest remain like after pruning.
+        if (change.version === current.version) reject("Activate another version first");
+        const gone = db
+          .prepare(
+            "UPDATE releases SET files=NULL,plugin=NULL,marketplace=NULL WHERE id=? AND version=? AND plugin IS NOT NULL",
+          )
+          .run(id, change.version);
+        if (!gone.changes) reject("Version unavailable");
+      } else {
+        if (
+          !storedArchive(db, change.id, change.version, "plugin") ||
+          !storedArchive(db, change.id, change.version, "marketplace")
+        )
+          reject("Version unavailable");
+        db.prepare(
+          "UPDATE selection SET version=?,state='published',successor=NULL WHERE id=?",
+        ).run(change.version, id);
+      }
     } else {
       const target = change.kind === "withdraw" ? null : change.successor;
       if (target !== null && (target === id || !active(target))) reject("Invalid successor");
@@ -317,14 +334,21 @@ function writeChange(
   }
   if (refreshCatalog) rebuild(db, market, base);
   const after = releaseView(db).rows.find((r) => r.id === id);
+  // A block names the version that left, every other change the one selected.
+  const blocked =
+    change.kind === "block"
+      ? (db
+          .prepare("SELECT version,pluginHash FROM releases WHERE id=? AND version=?")
+          .get(id, change.version) as { version: string; pluginHash: string })
+      : null;
   db.prepare("INSERT INTO events VALUES(?,?,?,?,?,?,?,?)").run(
     expected + 1,
     actor,
     new Date().toISOString(),
     change.kind,
     id,
-    after?.version ?? null,
-    after?.pluginHash ?? null,
+    (blocked ?? after)?.version ?? null,
+    (blocked ?? after)?.pluginHash ?? null,
     change.kind === "removal-policy" ? String(change.force) : (after?.successor ?? null),
   );
   db.prepare("UPDATE settings SET revision=revision+1").run();
