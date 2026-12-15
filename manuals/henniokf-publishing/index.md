@@ -16,13 +16,15 @@ folders, trust marks, comments and an interface for agents.
 
 This guide follows the path of a publisher. It starts with what your
 readers will see, goes on to what your bundle should contain, and ends
-with running the viewer and letting people in. Each page says where the
-**OKF Viewer Manual** has the details.
+with running the viewer and letting people in. The folder
+[Features](features/index.md) describes every feature of the viewer in
+full, one area per page.
 
 | You want to | Read |
 | --- | --- |
 | see the whole path at once | [The path in seven steps](the-path.md) |
 | know what your readers get | [What readers get](what-readers-get.md) |
+| read every feature in full | [Features](features/index.md) |
 | make a bundle that shows well | [Preparing a bundle](preparing-a-bundle.md) |
 | use maps, hazards, embeds, skills or concept ids | [Beyond plain OKF](beyond-plain-okf.md) |
 | choose where and how the viewer runs | [Running the viewer](running-the-viewer.md) |
@@ -33,10 +35,14 @@ with running the viewer and letting people in. Each page says where the
 | weigh the viewer against Obsidian and Obsidian Publish | [Compared with Obsidian](compared-with-obsidian.md) |
 | check everything before you announce it | [Before you share](before-you-share.md) |
 
+# Folders
+
+* [Features](features/index.md) - Every feature of the viewer in full: start page, reading page, search, tags, types and graph, trust, findings, comments, ratings and reading lists, maps, hazards, embeds, concept ids, plugins, MCP, layouts, accounts and the settings.
+
 # Pages
 
 * [The path in seven steps](the-path.md) - From a bundle on your disk to readers on the web, with the one decision each step asks of you.
-* [What readers get](what-readers-get.md) - The start page, the reading page, search, tags, types, the graph, trust marks, languages, comments, ratings and bookmarks, as a reader meets them.
+* [What readers get](what-readers-get.md) - Every feature of the viewer at a glance, for readers, signed-in users, agents and the admin, with the page that describes it in full.
 * [Preparing a bundle](preparing-a-bundle.md) - What the viewer reads from your files, from the label of the cover page to images and links, and how findings tell you what to fix.
 * [Beyond plain OKF](beyond-plain-okf.md) - Maps, hazards, embeds, skills, plugins and the OKF Structured Concept Profile, with the few lines each needs in a bundle.
 * [Running the viewer](running-the-viewer.md) - Trying it on your own computer, running it on a server, the settings that matter for publishing, and the data directory with its backup.

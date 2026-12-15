@@ -81,3 +81,6 @@ claude plugin marketplace add https://<subdomain>.<domain>/plugins/marketplace.j
 
 A change to a skill in your bundle reaches the next download. Claude Code
 fetches plugins over `https` only.
+
+[The MCP server](features/mcp.md) and [Plugins from skills](features/plugins.md)
+describe both in full.

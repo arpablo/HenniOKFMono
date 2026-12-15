@@ -26,7 +26,10 @@ is. The admin switches each extension on or off under the gear, then
 
 The bundle **Extension types of the OKF Viewer** specifies the types and
 the embed. The bundle **OKF Structured Concept Profile** specifies the
-profile.
+profile. The folder Features describes each extension in full:
+[Maps](features/maps.md), [Hazards](features/hazards.md),
+[Embeds](features/embeds.md), [Plugins from skills](features/plugins.md)
+and [Concepts with an id](features/concepts.md).
 
 # A map
 
