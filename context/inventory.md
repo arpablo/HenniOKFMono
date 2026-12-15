@@ -202,7 +202,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `search-field.tsx` | the search of a header: magnifier, panel, suggestions, "Search in" (client) | `SearchSuggestion`, `SearchScope`, `Magnifier`, `SearchField` |
 | `search-scope.tsx` | "Search in": the choice of folders and bundles as chips and a list (client) | `ScopeFolder`, `ScopeBundle`, `ScopeOptions`, `ScopeChoice`, `NO_SCOPE`, `scopeQuery`, `ScopePicker` |
 | `header-menu.tsx` | the menu of a header with groups that open as a small list, behind a button on a phone (client) | `MenuLink`, `MenuGroup`, `MenuItem`, `HeaderMenuLabels`, `HeaderMenu` |
-| `search-results.tsx` | the parts of a search page | `Excerpt`, `ResultCount`, `countText`, `scopeWords`, `BundleFilter`, `SearchFacets`, `ActiveFilters`, `activeFilters`, `FILTER_FIELDS`, `WiderSearch`, `SearchHits`, `Paging` |
+| `search-results.tsx` | the parts of a search page; a hit leads with its title | `Excerpt`, `ResultCount`, `countText`, `scopeWords`, `BundleFilter`, `SearchFacets`, `ActiveFilters`, `activeFilters`, `FILTER_FIELDS`, `WiderSearch`, `SearchHits`, `Paging` |
 | `sources.tsx` | the list of sources and their state | `SourceList` |
 | `status.tsx` | the rows of `/status` and "Read now" (client) | `StatusRow`, `StatusRows`, `ReadState`, `ReadAction`, `ReadNowButton` |
 | `folder-manager.tsx` | the forms of the folders for the admin (client) | `FolderState`, `FolderAction`, `ParentChoice`, `BundleChoice`, `LibraryTitleForm`, `NewFolder`, `NameForm`, `MoveForm`, `ImageForm`, `BundlesForm`, `Orphaned`, `DeleteForm` |
@@ -261,7 +261,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `scripts/manual-screenshots.mjs` | the screenshots of the handbooks in `manuals/` and, where it holds one of the same name, of the article (`npm run screenshots`) |
 | `scripts/viewer.mjs` | the quick start on one path, a bundle, a directory of bundles, a zip file or a library file (`npm run viewer -- <path>` in the root) |
 | `test/app.test.ts`, `test/welcome.test.ts` | Vitest; the examples of the trust demonstration give their tiers |
-| `e2e/library.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/ratings.spec.ts`, `e2e/styles.spec.ts`, `e2e/sources.spec.ts`, `e2e/folders.spec.ts`, `e2e/extensions.spec.ts`, `e2e/guests.spec.ts`, `e2e/welcome.spec.ts`, `e2e/library/`, `e2e/welcome-seen.json` (the cookie of the first visit, for every test) | Playwright with axe, and the library they read |
+| `e2e/library.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/ratings.spec.ts`, `e2e/styles.spec.ts`, `e2e/sources.spec.ts`, `e2e/folders.spec.ts`, `e2e/extensions.spec.ts`, `e2e/guests.spec.ts`, `e2e/welcome.spec.ts`, `e2e/search-results.spec.ts` (the order of a hit, the line of the filters, the way back from a hit), `e2e/library/`, `e2e/welcome-seen.json` (the cookie of the first visit, for every test) | Playwright with axe, and the library they read |
 
 ## `examples/`
 

@@ -2100,3 +2100,20 @@ The next determination gets the letters HA.
   line "No findings." above the contents is gone, and the shortcuts of
   the bundle are set a little smaller, so that five labels do not touch.
   The shortcuts stay where decision 54 put them.
+
+- **HC. A hit leads with its title** (plan U3, 2026-12-15, confirmed by
+  the user on 2026-12-15).
+  A hit of the search page shows its title first, then one line with the
+  content language, the bundle and the markers, then the excerpt of at
+  most three lines. The place in the outline, the type and the path of
+  the page stand behind the summary "Place and type". The plan asked for
+  that. It stands open where two hits of the list share title, bundle
+  and language, since only the path tells such hits apart, as in a
+  bundle that holds two manuals. The button "Filter" and the chips of
+  the filters set share one line above the count. The button keeps its
+  number. The introduction of the page stands only without a query.
+  After no hit under a filter the count adds that the filters set narrow
+  the search. Ranking, paging, the suggestions, the parameters and the
+  line of determination GV are unchanged. At 820 by 1180 pixels four
+  whole hits for "espresso" fit, from three, and the first starts at
+  y=344, from 388. On a phone two fit, from one.

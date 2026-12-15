@@ -3,7 +3,7 @@ type: Guide
 title: Searching
 description: How the search of the OKF Viewer finds pages - the field with its suggestions, the choice of folders and bundles under "Search in", the filters, "Current only" and what happens when nothing is found.
 tags: [search, filters, scope]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T06:15:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-15T06:30:00Z" }
 ---
 
 # The search field
@@ -44,8 +44,8 @@ The filters stand behind the button **Filter**:
 | Trust | Human-reviewed, Machine-confirmed, Unverified |
 | Review | Due for review, Not due |
 
-Every filter that is set stands as a chip below the count of hits, and
-its cross removes it. **Current only** leaves out deprecated pages and
+Every filter that is set stands as a chip beside the button **Filter**,
+and its cross removes it. **Current only** leaves out deprecated pages and
 pages with an unknown status, and shows the replacement of a deprecated
 page instead. Drafts stay.
 
