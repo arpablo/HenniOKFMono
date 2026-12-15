@@ -1,3 +1,4 @@
+import { cpSync } from "node:fs";
 import { unzip } from "../../../test-support/plugins/unzip";
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
@@ -42,6 +43,15 @@ it.runIf(process.env.OKF_TEST_PLUGIN_BUILD === "1")(
     await once(socket, "close");
     if (!address || typeof address === "string") throw Error("No port");
     const origin = "http://127.0.0.1:" + address.port;
+    if (process.env.OKF_TEST_PLUGIN_BROWSER === "1") {
+      // Supply browser assets just as the Docker image does.
+      const build = path.resolve(__dirname, "../.next");
+      cpSync(
+        path.join(build, "static"),
+        path.join(build, "standalone/apps/bundle-viewer/.next/static"),
+        { recursive: true },
+      );
+    }
     const server = spawn(process.execPath, [".next/standalone/apps/bundle-viewer/server.js"], {
       cwd: path.resolve(__dirname, ".."),
       env: {
@@ -62,6 +72,8 @@ it.runIf(process.env.OKF_TEST_PLUGIN_BUILD === "1")(
       const get = (url: string, etag = "") =>
         fetch(origin + url, { redirect: "manual", headers: { "if-none-match": etag } });
       const root = "/plugins/" + id;
+      if (process.env.OKF_TEST_PLUGIN_BROWSER === "1")
+        await checkLanding(origin + root, base + root);
       const doc = parseDescriptor(await (await get(root + "/install.json")).json(), base, id);
       for (const url of [root, root + "/install.md"]) {
         const res = await get(url);
@@ -135,3 +147,65 @@ it.runIf(process.env.OKF_TEST_PLUGIN_BUILD === "1")(
   },
   60000,
 );
+
+async function checkLanding(url: string, canonical: string) {
+  const { chromium } = await import("@playwright/test");
+  const browser = await chromium.launch();
+  try {
+    for (const locale of ["en", "de"]) {
+      const narrow = locale === "de";
+      const page = await browser.newPage({
+        locale,
+        viewport: { width: narrow ? 320 : 1280, height: 850 },
+        permissions: ["clipboard-read", "clipboard-write"],
+      });
+      if (narrow)
+        await page.addInitScript(() =>
+          Object.defineProperty(navigator, "clipboard", { value: undefined }),
+        );
+      await page.goto(url, { waitUntil: "networkidle" });
+      const article = page.locator("article").filter({ has: page.getByRole("tablist") });
+      const copy = article.getByRole("button", {
+        name: narrow ? "Link kopieren" : "Copy link",
+      });
+      await copy.press("Enter");
+      const status = article.locator('header [role="status"]');
+      await status.getByText(narrow ? /von Hand/ : /Link copied/).waitFor({ timeout: 3000 });
+      if (narrow) {
+        expect(
+          await page
+            .locator("#plugin-address")
+            .evaluate((el: HTMLInputElement) =>
+              el.value.slice(el.selectionStart!, el.selectionEnd!),
+            ),
+        ).toBe(canonical);
+      } else {
+        expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(canonical);
+      }
+      const first = article.getByRole("tab", { name: "Claude Code" });
+      const panel = article.getByRole("tabpanel");
+      expect(await panel.innerText()).toContain('claude plugin marketplace add "$PWD"');
+      await first.press("ArrowRight");
+      expect(await panel.innerText()).toContain('codex plugin marketplace add "$PWD"');
+      await page.keyboard.press("End");
+      expect(await panel.getByRole("status").innerText()).toContain(
+        narrow ? "manuell" : "manually",
+      );
+      await page.keyboard.press("Home");
+      expect(await first.getAttribute("aria-selected")).toBe("true");
+      await article
+        .getByText(narrow ? /Dateien im Plugin-ZIP/ : /Files in the plugin ZIP/)
+        .press("Enter");
+      await article.locator("summary").filter({ hasText: "SKILL.md" }).first().press("Enter");
+      expect(await article.locator("details[open] pre:visible").first().innerText()).toContain(
+        "name:",
+      );
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      ).toBe(true);
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+}

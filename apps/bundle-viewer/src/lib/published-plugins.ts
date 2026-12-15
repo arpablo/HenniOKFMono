@@ -10,6 +10,7 @@ import { claudeMarketplace, installInstructions } from "@okfmono/okf-plugins/exp
 import { extensionActive } from "./extensions";
 import {
   releaseFile,
+  releaseFiles,
   releaseMode,
   releaseView,
   storedArchive,
@@ -61,6 +62,14 @@ export function publishedList() {
 }
 export function publishedPlugin(id: string) {
   return resolvePublished((_, view, base) => selected(view, base, id));
+}
+export function pluginLanding(id: string) {
+  return resolvePublished((db, view, base) => {
+    const current = selected(view, base, id);
+    if (!current) return null;
+    const d = current.descriptor;
+    return { ...current, files: releaseFiles(db, id, d.version, d.artifacts.plugin.sha256) };
+  });
 }
 export function pluginDocument(id: string, format: "json" | "md") {
   const result = publishedPlugin(id);

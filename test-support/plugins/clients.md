@@ -49,6 +49,32 @@ version warning disappeared. Author warnings and separate directory
 submission findings remain. Both clients removed the test installations.
 The tests did not invoke a model or publish a library.
 
+## PL05 shared page, 2026-12-15
+
+The starting point was the local landing page of `okf-review-skills`.
+The test followed its link to `install.json` and used the linked
+single-plugin marketplace ZIP. The test mapped the configured HTTPS
+origin to the loopback server. A separate local script verified length,
+digest, safe paths and identities before extracting into a new directory.
+It rejected a flipped byte and refused an existing destination. These
+checks happened before invoking the clients. The browser installs nothing.
+
+In Bash, start in the extracted root. For this fixture the entry was
+`okf-review-skills@okf-viewer-okf-review-skills`. The update changed a
+reference only in the temporary example copy. Each switch removed that
+entry and its registration, then used the retained target directory.
+
+| Client | Registration and installation | Update, rollback and removal |
+| --- | --- | --- |
+| Claude Code 2.1.347 | A bare dot was rejected. `claude plugin marketplace add "$PWD"` followed by `claude plugin install <entry>` enabled 1.0.0. | `claude plugin list` showed 1.0.1 and then 1.0.0. `claude plugin uninstall <entry>` and `claude plugin marketplace remove <name>` removed the test installation. |
+| Codex CLI 0.172.0-alpha.2 | Both a dot and `codex plugin marketplace add "$PWD"` worked. `codex plugin add <entry>` enabled 1.0.0. | `codex plugin list` showed 1.0.1 and then 1.0.0. A fresh app server reported all three skills after each install and none after `codex plugin remove <entry>` and `codex plugin marketplace remove <name>`. |
+
+The ZIP contained one marketplace entry. No other user plugin was
+installed. Claude Code read the three skills from the registered folder.
+The three cached Codex SKILL.md files matched the extracted 1.0.0 files
+byte for byte. No model was invoked. Both profiles were isolated. The
+Chromium tests used English at 1280 pixels and German at 320 pixels.
+
 ## Still open
 
 - Codex desktop and interactive plugin browser, invocation in a fresh session and rollback after a failed update. A CLI listing alone does not demonstrate invocation.

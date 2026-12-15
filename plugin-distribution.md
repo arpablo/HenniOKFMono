@@ -61,10 +61,11 @@ See the [client matrix](test-support/plugins/clients.md) for tested behavior and
 - The marketplace file is `.agents/plugins/marketplace.json` with `name`, `interface.displayName` and per plugin `name`, `source`, `policy.installation`, `policy.authentication` and `category`. The manifest is `plugin.json` at the root of the plugin. The export writes all of this already.
 - Codex CLI 0.172.0-alpha.2 cached the manifest version in the local test. Changing the registration alone kept the installed version. Running `codex plugin add <id>@<marketplace>` again installed the new version.
 
-The planned Viewer provides a **single-plugin marketplace ZIP** with `.agents/plugins/marketplace.json` and `plugins/<id>/`. Its marketplace name is `<marketplace>-<id>`, apart from the name of the whole catalog, so that both can be registered side by side.
+The Viewer in approval mode provides a **single-plugin marketplace ZIP** with `.agents/plugins/marketplace.json` and `plugins/<id>/`. Its marketplace name is `<marketplace>-<id>`, apart from the name of the whole catalog, so that both can be registered side by side.
 
 ```sh
-codex plugin marketplace add "$verified_marketplace_root"
+# In Bash, from the verified single-plugin marketplace root
+codex plugin marketplace add "$PWD"
 ```
 
 Never imply that registration installs the plugin. Advertise a native install button only after a documented integration and a test on a clean client establish the exact behavior. No custom URI schemes and no shell execution triggered from the browser.

@@ -1021,3 +1021,9 @@ PL04 adds the first landing page, installation documents, a temporary
 redirect and a proxy rewrite for old file paths. PL05 covers the client
 instructions on the page, copying the link, the file inventory and the
 remaining client checks. The trial still requires explicit activation.
+
+PL05 provides the bilingual plugin page with copy fallback, a verified
+file list and keyboard-accessible instructions. Both CLIs installed,
+updated, reverted and removed a local example. Public HTTPS registration,
+desktop use and model invocation are still open. PL06 starts with a
+migration inventory and dry run.

@@ -377,3 +377,10 @@ does for the five bundles with the profile.
 Build the Viewer before running `OKF_TEST_PLUGIN_BUILD=1 npx vitest run apps/bundle-viewer/test/plugin-server.test.ts`.
 The test starts the standalone server on loopback. Its configured HTTPS
 origin is for checking generated URLs only. It never contacts that origin.
+
+## Plugin installation (2026-12-15)
+
+Claude Code 2.1.347 refused a bare dot as a marketplace source.
+In Bash both clients accepted `"$PWD"` from the extracted marketplace
+root. Set both `OKF_TEST_PLUGIN_BUILD=1` and `OKF_TEST_PLUGIN_BROWSER=1`
+to exercise the page with Chromium after building the Viewer.

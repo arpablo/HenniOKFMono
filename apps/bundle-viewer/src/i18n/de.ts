@@ -348,6 +348,41 @@ export const de: Texts = {
     endAlt:
       "Ein Stapel weißer Seiten, kreuzweise mit Bändern aus Stahl verschnürt, auf Walnuss",
   },
+  pluginPage: {
+    share: "Plugin-Seite teilen",
+    copy: "Link kopieren",
+    copied: "Link kopiert.",
+    manual: "Kopiere den markierten Link von Hand.",
+    source: "Quelle",
+    contents: "Skills und Dateien",
+    files: "Dateien im Plugin-ZIP",
+    partial: "Vorschau gekürzt. Im ZIP steht der vollständige Text.",
+    installation: "Installation",
+    client: "Client auswählen",
+    other: "Anderer Client",
+    unsupported:
+      "Prüfe, ob dein Client dieses Format unterstützt. Du kannst die Dateien manuell herunterladen und prüfen. Das Öffnen dieser Seite installiert nichts.",
+    download: "Herunterladen und prüfen",
+    single: "Marketplace nur mit diesem Plugin",
+    verify:
+      "Prüfe vor dem Entpacken die Bytezahl und SHA-256 unten. Brich bei unerwarteten Pfaden oder Verknüpfungen ab. Verwende pro Version einen neuen Ordner und behalte den vorherigen.",
+    register: "Ordner registrieren",
+    directory:
+      "Öffne in Bash den entpackten Ordner mit .agents und .claude-plugin. Die Registrierung allein installiert das Plugin noch nicht.",
+    install: "Installieren und prüfen",
+    check:
+      "Vergleiche die Version in der Liste. Starte eine neue Sitzung und prüfe die oben genannten Skills. Du brauchst keine MCP-Verbindung.",
+    updates: "Aktualisieren oder Version wiederherstellen",
+    restore:
+      "Prüfe zuerst den neuen Ordner. Entferne für den Wechsel nur diese Installation und ihre Registrierung. Wiederhole die Schritte oben im neuen Ordner. Für die Rückkehr verwende den aufbewahrten Ordner.",
+    online: "Alternative für den gesamten Marketplace über HTTPS",
+    trial:
+      "Dieser Weg wurde auf einem öffentlichen Server noch nicht geprüft. Er folgt der aktuellen Freigabe. Verwende für genau diese Version das ZIP.",
+    archives: "Downloads und Prüfsummen",
+    plugin: "Nur Plugin-Dateien",
+    whole: "Gesamter Marketplace mit allen Plugins, auch außerhalb dieser Ansicht",
+    agents: "Für Agenten",
+  },
   releases: {
     title: "Plugin-Freigaben",
     notice:

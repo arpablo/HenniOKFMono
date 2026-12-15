@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-15
+* [Skills as plugins](llms/plugins.md) covers the link, file preview and installation from the single-plugin marketplace.
 * [Skills as plugins](llms/plugins.md) explains how to share an approved version and find the ZIP for a single plugin.
 * **Update**: [Skills as plugins](llms/plugins.md) explains how to keep earlier marketplace folders when updating Codex.
 * **Update**: [Searching](guests/searching.md) describes the new hit, with the title first, one line for language, bundle and trust, and "Place and type".

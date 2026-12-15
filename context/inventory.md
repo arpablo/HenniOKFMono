@@ -241,11 +241,12 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `src/components/welcome-motion.tsx` | `WelcomeMotion`, the motion of the welcome page (client) |
 | `src/lib/contract.ts` | the list of routes and the descriptions for agents: `ROUTES`, `contract` |
 | `src/lib/concept.ts` | where `/concept/<id>` leads: `conceptChoice` |
-| `src/lib/release-store.ts` | SQLite release snapshots, selection, retention, audit and catalog |
+| `src/components/plugin-install.tsx` | `SharePlugin` and `PluginInstall` for sharing the current link and choosing an installation guide |
+| `src/lib/release-store.ts` | `releaseFiles` for the verified inventory and previews, SQLite release snapshots, selection, retention, audit and catalog |
 | `src/lib/release-admin.ts`, `src/app/settings/plugins/{page.tsx,actions.ts}` | review, approval and lifecycle changes with session and origin checks |
-| `src/lib/published-plugins.ts`, `src/app/plugins/[file]/[version]/[artifact]/route.ts` | approved listings, catalogs and ZIP downloads |
+| `src/lib/published-plugins.ts`, `src/app/plugins/[file]/[version]/[artifact]/route.ts` | approved listings, `pluginLanding`, catalogs and ZIP downloads |
 | `src/app/plugins/[file]/page.tsx`, `install.json/route.ts`, `install.md/route.ts` | approved plugin page and installation documents |
-| `test/plugin-server.test.ts` | opt-in HTTP checks on the standalone build |
+| `test/plugin-server.test.ts` | opt-in HTTP and browser checks on the standalone build |
 | `test/releases.test.ts` | approval, interrupted writes, withdrawal, retention and rollback |
 | `src/lib/plugins.ts` | the marketplace of the instance and what the route of the plugins loads: `MARKETPLACE_NAME`, `MARKETPLACE_TITLE`, `marketplaceOf`, `loadPlugins` |
 | `src/app/plugins/page.tsx`, `src/app/api/plugin-files/[file]/route.ts` | the page of the plugins with the commands for Claude Code and Codex, and their files |

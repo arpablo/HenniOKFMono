@@ -302,3 +302,26 @@ export function changeRelease(
     db.prepare("UPDATE settings SET revision=revision+1").run();
   }).immediate();
 }
+
+/** Only render text from the approved snapshot. Bound the total HTML preview size. */
+export function releaseFiles(db: DB, id: string, version: string, digest: string) {
+  const row = db
+    .prepare("SELECT files FROM releases WHERE id=? AND version=?")
+    .get(id, version) as { files: string };
+  const files = JSON.parse(row.files) as Record<string, string>;
+  checked(zipFiles(files), digest);
+  let remaining = 65536;
+  return Object.keys(files)
+    .sort()
+    .map((path) => {
+      const body = files[path];
+      const preview = body.slice(0, Math.min(8192, remaining));
+      remaining -= preview.length;
+      return {
+        path,
+        bytes: Buffer.byteLength(body),
+        preview,
+        partial: preview.length < body.length,
+      };
+    });
+}

@@ -105,7 +105,7 @@ export default async function PluginsPage({ searchParams }: Props) {
           <p className="mt-2 text-sm text-okf-muted">
             {format(P.marketplace, { name: market.name })}{" "}
             <a href={addresses.archive} className="text-okf-accent underline">
-              {P.downloadAll}
+              {published ? t.pluginPage.whole : P.downloadAll}
             </a>
           </p>
           <ul className="mt-4 space-y-6">

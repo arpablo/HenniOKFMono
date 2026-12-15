@@ -2159,3 +2159,9 @@ The next determination gets the letters HA.
   Use `/api/plugin-files/<file>` internally and advertise only public paths.
   Use an uncached 307 for the latest plugin ZIP. Both installation documents
   are uncached and downloads still revalidate against the active selection.
+
+- **HI. Share the current approval and install a pinned copy** (unconfirmed).
+  Use the single-plugin marketplace ZIP for both tested CLI paths. Keep
+  public HTTPS registration for Claude Code marked as unverified. Limit
+  the preview text to 8192 UTF-16 code units per file and 65536 per page.
+  List every file even if its preview would exceed the limit.

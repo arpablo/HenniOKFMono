@@ -1,6 +1,6 @@
 # Implementation plan for Viewer plugin distribution
 
-[Specification](plugin-distribution.md) · Proposed work on top of `97d7eea`. PL00 implemented. PL01 in progress. PL02 provides an internal review API. PL03 and PL04 are available for opt-in trials. Existing deployments keep live downloads until migration. Decisions 1–5 approved on 2026-12-15.
+[Specification](plugin-distribution.md) · Proposed work on top of `97d7eea`. PL00 implemented. PL01 in progress. PL02 provides an internal review API. PL03 through PL05 are available for opt-in trials. Existing deployments keep live downloads until migration. Decisions 1–5 approved on 2026-12-15.
 
 Revised on 2026-12-15 together with the specification. What changed: a small step PL00 that can ship at once, PL01 reduced to what only a real client can answer, restricted releases moved out until the Viewer can restrict a bundle, and each step names the decision it applies.
 
@@ -74,9 +74,9 @@ The [review API](packages/okf-plugins/src/releases.ts) prepares both archives in
 
 ## PL05. Deliver the shared link
 
-- [ ] Add the landing page in both languages with the copy of the link, the inventory of the files, the instructions per client, the label for the whole marketplace and failure states that a screen reader announces. Keep registration and installation apart. Keep authoring out of the Viewer.
-- [ ] Test the keyboard, narrow screens, a clipboard that is not available and a client without support. Render the descriptions of skills as untrusted text.
-- [ ] Start with only the landing address on two disposable client profiles. Follow the published instructions, inspect the installed skill, update it, go back to the earlier version and remove it. Check that no other plugin was installed. Repeat with a corrupt download and with an existing destination.
+- [x] Add the landing page in both languages with the copy of the link, the inventory of the files, the instructions per client, the label for the whole marketplace and failure states that a screen reader announces. Keep registration and installation apart. Keep authoring out of the Viewer.
+- [x] Test the keyboard, narrow screens, a clipboard that is not available and a client without support. Render the descriptions of skills as untrusted text.
+- [x] Start with only the landing address on two disposable client profiles. Follow the published instructions, inspect the installed skill, update it, go back to the earlier version and remove it. Check that no other plugin was installed. Repeat with a corrupt download and with an existing destination.
 
 **Accept** when the matrix records success or an explicit manual fallback for each path. Claim the milestone of two clients only after both installations succeed. Publish the results without private details, with the versions of the clients and the failures seen.
 
@@ -128,3 +128,21 @@ The store tests cover an update between discovery and download, an
 unreadable store and disabled skills. The 109 browser tests run in live
 mode. The HTTPS origin in the test is a configured value. Hosted client
 installs and the rest of the landing page remain open.
+
+### PL05 verification, 2026-12-15
+
+The [client matrix](test-support/plugins/clients.md) records the manual
+ZIP path, including update and rollback on two isolated CLI profiles.
+The test used loopback for transport. The public HTTPS path remains
+unverified. No hosted marketplace or production migration was started.
+
+After building, run `OKF_TEST_PLUGIN_BUILD=1 OKF_TEST_PLUGIN_BROWSER=1 npm run check`
+with Playwright Chromium installed. The browser check covers keyboard
+navigation, both languages, narrow screens, copying with and without
+clipboard support, file previews and the unsupported client message.
+
+The production build passed. The full check with both flags passed
+642 tests with eight skips. All 109 live-mode browser tests passed.
+PL06 should measure the cost of checking preview text against the ZIP
+digest. The landing page currently reconstructs the plugin ZIP in memory
+for that comparison. Download requests continue to serve stored bytes.

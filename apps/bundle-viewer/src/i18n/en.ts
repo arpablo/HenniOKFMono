@@ -343,6 +343,41 @@ export const en = {
     about: "About this viewer",
     endAlt: "A stack of white pages tied crosswise with steel bands, on walnut",
   },
+  pluginPage: {
+    share: "Share this release page",
+    copy: "Copy link",
+    copied: "Link copied.",
+    manual: "Copy the selected link manually.",
+    source: "Source",
+    contents: "Skills and files",
+    files: "Files in the plugin ZIP",
+    partial: "Preview shortened. The ZIP contains the full text.",
+    installation: "Installation",
+    client: "Choose a client",
+    other: "Other client",
+    unsupported:
+      "Check whether your client supports this format. You can download and review the files manually. Opening this page installs nothing.",
+    download: "Download and verify",
+    single: "Marketplace with this plugin only",
+    verify:
+      "Check the byte count and SHA-256 below before extracting. Reject unexpected paths or links. Use a new folder for each version and keep the previous one.",
+    register: "Register the folder",
+    directory:
+      "In Bash, open the extracted folder containing .agents and .claude-plugin. Registration alone leaves the plugin uninstalled.",
+    install: "Install and check",
+    check:
+      "Check the version in the list. Start a new session and check the skills above. No MCP connection is required.",
+    updates: "Update or restore a version",
+    restore:
+      "Verify the new folder first. To change versions, remove only this installation and its registration. Repeat the steps above from the new folder. To go back, repeat with the saved folder.",
+    online: "Alternative for the whole marketplace via HTTPS",
+    trial:
+      "This path is unverified on a public server. It follows the current approval. If you need this exact version, use the ZIP instead.",
+    archives: "Downloads and checksums",
+    plugin: "Plugin files only",
+    whole: "Entire marketplace, including plugins outside this view",
+    agents: "For agents",
+  },
   releases: {
     title: "Plugin releases",
     notice:

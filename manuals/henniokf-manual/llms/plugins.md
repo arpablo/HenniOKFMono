@@ -3,7 +3,7 @@ type: Guide
 title: Skills as plugins
 description: How the viewer turns the skills of a bundle into plugins for Claude Code and Codex, where it offers them and how an agent loads one.
 tags: [manual, llms, plugins, skills]
-generated: { by: openai:codex, at: "2026-12-15T09:12:00Z" }
+generated: { by: openai:codex, at: "2026-12-15T09:32:00Z" }
 ---
 
 # What a skill and a plugin are here
@@ -53,6 +53,25 @@ Everything is open. No account and no key is needed.
 When the plugin title is a link, open it and share the address
 `/plugins/<id>`. The page shows the publisher, version, skills and two
 downloads. Opening it does not install anything.
+
+Choose **Copy link** to share the page. If the browser blocks copying,
+copy the selected address by hand. The page follows the current approval.
+Use **Files in the plugin ZIP** to inspect the approved text. A note marks
+a shortened preview.
+
+Choose **Claude Code** or **Codex** under Installation. Download the
+marketplace ZIP for this plugin. Verify its length and SHA-256, check
+the paths and extract it into a new folder. Keep the previous folder.
+In Bash, open the folder that contains `.agents` and `.claude-plugin`.
+Run the registration command shown on the page. The shell expands
+`"$PWD"` to the full path of that folder. Then run the separate install
+command and check the version. For another client, check the supported
+formats before using the files.
+
+To switch versions, check the replacement first. Follow **Update or
+restore a version** to remove only this plugin and its own marketplace
+registration. Repeat registration and installation from the new folder.
+Use the previous folder to go back.
 
 Use `install.json` on that page to check the identity, size in bytes and
 SHA-256 of each download. The link to `install.md` gives instructions for

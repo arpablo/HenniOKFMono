@@ -19,6 +19,7 @@ import {
 import { parseDescriptor } from "@okfmono/okf-next/plugin-release";
 import {
   pluginDocument,
+  pluginLanding,
   publishedDownload,
   publishedPlugin,
 } from "../src/lib/published-plugins";
@@ -64,6 +65,14 @@ it("publishes reviewed bytes atomically and enforces withdrawal on every downloa
   expect(await applyReview(admin, base, form)).toBe(false);
   form.set("token", approvalToken(first));
   expect(await applyReview(admin, base, form)).toBe(true);
+  const landing = pluginLanding(id)!;
+  expect(landing.files.map((f) => f.path)).toEqual(Object.keys(first.files).sort());
+  for (const file of landing.files) {
+    const original = first.files[file.path];
+    expect(file.bytes).toBe(Buffer.byteLength(original));
+    expect(original.startsWith(file.preview)).toBe(true);
+    expect(file.partial).toBe(file.preview !== original);
+  }
   const descriptor = parseDescriptor(await pluginDocument(id, "json").json(), base, id);
   expect(descriptor.skills).toEqual(first.definition.skills.map((s) => s.name));
   expect(descriptor.artifacts.codexMarketplace.name).toBe(market.name + "-" + id);
@@ -95,6 +104,7 @@ it("publishes reviewed bytes atomically and enforces withdrawal on every downloa
     sha256(Buffer.from(await download(id, version, "marketplace.zip").arrayBuffer())),
   ).toBe(first.marketplace.sha256);
   switchExtension(readConfig(), "skills", false);
+  expect(pluginLanding(id)).toBeNull();
   expect(pluginDocument(id, "json").status).toBe(404);
   expect(download(id, "latest").status).toBe(404);
   expect(download(id, version, "plugin.zip", etag).status).toBe(404);
@@ -140,6 +150,7 @@ it("publishes reviewed bytes atomically and enforces withdrawal on every downloa
     expect(download(name, version, "marketplace.zip").status).toBe(404);
   }
   fs.writeFileSync(releaseFile(), "unreadable store");
+  expect(pluginLanding(id)).toBeNull();
   expect(pluginDocument(id, "json").status).toBe(404);
   expect(download("marketplace.json").status).toBe(404);
   vi.stubEnv("OKF_PLUGIN_RELEASES", "");
