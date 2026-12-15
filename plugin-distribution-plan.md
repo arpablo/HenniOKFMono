@@ -83,9 +83,9 @@ The [review API](packages/okf-plugins/src/releases.ts) prepares both archives in
 ## PL06. Migrate and operate
 
 - [ ] List the public exports of today, their dependencies, collisions of addresses and who uses them. Back up the data directory. Import as decision 1 of the specification says, as a dry run first, and review the report before the routes switch.
-- [ ] Check that a filtered page cannot pass for a filtered download. Check every old address after the switch, with and without a conditional request.
-- [ ] Measure the time of a cold export, the 95th percentile of a warm download and of a reading page, the peak memory and the growth on disk, with one download and with several. Confirm that a warm request rebuilds no archive. Try a full disk, a removed source, a restore from the backup and a cleared cache.
-- [ ] Document retention, logs, recovery for the operator and the way back on a client. For bad content set the pointer to the last good release. For a failure of the store stop publication on old and new addresses before the state is restored. Never fall back to the automatic export without approval.
+- [x] Check that a filtered page cannot pass for a filtered download. Check every old address after the switch, with and without a conditional request.
+- [x] Measure the time of a cold export, the 95th percentile of a warm download and of a reading page, the peak memory and the growth on disk, with one download and with several. Confirm that a warm request rebuilds no archive. Try a full disk, a removed source, a restore from the backup and a cleared cache.
+- [x] Document retention, logs, recovery for the operator and the way back on a client. For bad content set the pointer to the last good release. For a failure of the store stop publication on old and new addresses before the state is restored. Never fall back to the automatic export without approval.
 
 **Accept** with a successful restore and measured headroom. Check that distribution switched off leaves reading as it was.
 
@@ -146,3 +146,11 @@ The production build passed. The full check with both flags passed
 PL06 should measure the cost of checking preview text against the ZIP
 digest. The landing page currently reconstructs the plugin ZIP in memory
 for that comparison. Download requests continue to serve stored bytes.
+
+### PL06 verification, 2026-12-15
+
+The [rehearsal](test-support/plugins/migration.md) covers the example
+inventory, backup, restore, failures and Linux measurements. The first
+item stays open for a real deployment. Identify consumers, check capacity,
+verify the backup and review the live report before scheduling a switch.
+No production downloads changed.

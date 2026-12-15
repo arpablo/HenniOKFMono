@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-15
+* The [Viewer](apps/bundle-viewer.md) previews public plugin migrations in memory and commits the initial approvals in one transaction.
 * The [Viewer](apps/bundle-viewer.md) shows the approved files and separate client instructions on the plugin page.
 * The [Viewer](apps/bundle-viewer.md) serves one approved plugin with a [descriptor and instructions](packages/okf-next.md). The [exporter](packages/okf-plugins.md) shares its version check with the routes.
 * The [Viewer](apps/bundle-viewer.md) can publish reviewed [plugin exports](packages/okf-plugins.md) from SQLite and serve them through the shared [ZIP response](packages/okf-next.md).

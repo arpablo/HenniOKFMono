@@ -34,7 +34,7 @@ export function releaseMode() {
 // The two ZIPs, combined catalog and pointers share one durable SQLite commit.
 // SQLite recovers interrupted staging through its own rollback journal.
 export function withReleases<T>(file: string, write: boolean, run: (db: DB) => T): T {
-  if (write) fs.mkdirSync(path.dirname(file), { recursive: true });
+  if (write && file !== ":memory:") fs.mkdirSync(path.dirname(file), { recursive: true });
   // A reader may be the first connection after a crash. Allow SQLite to recover
   // a hot journal, but forbid SQL writes on the read path.
   const db = new Database(file, { fileMustExist: !write });
@@ -53,6 +53,9 @@ export function withReleases<T>(file: string, write: boolean, run: (db: DB) => T
         fingerprint TEXT NOT NULL, sources TEXT NOT NULL, definition TEXT NOT NULL,
         files TEXT, plugin BLOB, marketplace BLOB, pluginHash TEXT NOT NULL, marketHash TEXT NOT NULL,
         pluginSize INTEGER NOT NULL, marketSize INTEGER NOT NULL, UNIQUE(id,version)
+      );
+      CREATE TABLE IF NOT EXISTS previews (
+        pluginHash TEXT PRIMARY KEY, textHash TEXT NOT NULL
       );
       CREATE TABLE IF NOT EXISTS selection (
         id TEXT PRIMARY KEY, version TEXT NOT NULL, state TEXT NOT NULL, successor TEXT,
@@ -145,16 +148,13 @@ export function storedArchive(
 ) {
   const row = db
     .prepare(
-      `SELECT r.plugin,r.marketplace,r.pluginHash,r.marketHash
+      `SELECT ${kind === "plugin" ? "r.plugin AS bytes,r.pluginHash AS digest" : "r.marketplace AS bytes,r.marketHash AS digest"}
     FROM releases r JOIN selection s ON r.id=s.id WHERE r.id=? AND r.version=coalesce(?,s.version)
     AND s.state IN ('published','deprecated') AND r.plugin IS NOT NULL`,
     )
-    .get(id, version) as
-    { plugin: Buffer; marketplace: Buffer; pluginHash: string; marketHash: string } | undefined;
+    .get(id, version) as { bytes: Buffer; digest: string } | undefined;
   if (!row) return null;
-  return kind === "plugin"
-    ? checked(row.plugin, row.pluginHash)
-    : checked(row.marketplace, row.marketHash);
+  return checked(row.bytes, row.digest);
 }
 export function storedCatalog(db: DB) {
   const row = db.prepare("SELECT catalog,digest FROM settings").get() as {
@@ -185,6 +185,23 @@ function rebuild(db: DB, market: MarketplaceInfo, base: string) {
   db.prepare("UPDATE settings SET catalog=?,digest=?").run(bytes, sha256(bytes));
 }
 
+/** A migration is all or nothing, including the audit entries and catalog. */
+export function importReleases(
+  db: DB,
+  actor: string,
+  base: string,
+  market: MarketplaceInfo,
+  reviews: Approved[],
+) {
+  db.transaction(() => {
+    if (!reviews.length || settings(db).revision !== 0) reject("Initial import unavailable");
+    reviews.forEach((review, i) =>
+      writeChange(db, actor, base, i, { kind: "approve", market, review }, false),
+    );
+    rebuild(db, market, base);
+  }).immediate();
+}
+
 export function changeRelease(
   db: DB,
   actor: string,
@@ -192,116 +209,129 @@ export function changeRelease(
   expected: number,
   change: Change,
 ) {
-  db.transaction(() => {
-    const view = releaseView(db);
-    if (!actor || view.revision !== expected || (view.origin && view.origin !== base))
-      reject("Stale review");
-    const market =
-      view.market ??
-      (change.kind === "approve" ? change.market : reject("Approve a release first"));
-    const id =
-      change.kind === "approve"
-        ? change.review.id
-        : change.kind === "removal-policy"
-          ? null
-          : change.id;
-    const current = view.rows.find((r) => r.id === id);
-    const active = (name: string) => view.plugins.some((p) => p.name === name);
-    if (change.kind === "approve") {
-      const r = change.review;
-      if (
-        current?.state === "renamed" ||
-        current?.state === "withdrawn" ||
-        current?.fingerprint === r.fingerprint ||
-        r.version !== (view.versions.get(r.id) ?? "1.0.0") ||
-        market.name !== change.market.name
-      )
-        reject("Stale candidate");
-      if (r.plugin.bytes.length > maxArchive || r.marketplace.bytes.length > maxArchive)
-        reject("Release too large");
-      checked(r.plugin.bytes, r.plugin.sha256);
-      checked(r.marketplace.bytes, r.marketplace.sha256);
-      db.prepare(
-        `INSERT INTO releases(id,version,fingerprint,sources,definition,files,plugin,marketplace,pluginHash,marketHash,pluginSize,marketSize)
+  db.transaction(() => writeChange(db, actor, base, expected, change, true)).immediate();
+}
+
+function writeChange(
+  db: DB,
+  actor: string,
+  base: string,
+  expected: number,
+  change: Change,
+  refreshCatalog: boolean,
+) {
+  const view = releaseView(db);
+  if (!actor || view.revision !== expected || (view.origin && view.origin !== base))
+    reject("Stale review");
+  const market =
+    view.market ??
+    (change.kind === "approve" ? change.market : reject("Approve a release first"));
+  const id =
+    change.kind === "approve"
+      ? change.review.id
+      : change.kind === "removal-policy"
+        ? null
+        : change.id;
+  const current = view.rows.find((r) => r.id === id);
+  const active = (name: string) => view.plugins.some((p) => p.name === name);
+  if (change.kind === "approve") {
+    const r = change.review;
+    if (
+      current?.state === "renamed" ||
+      current?.state === "withdrawn" ||
+      current?.fingerprint === r.fingerprint ||
+      r.version !== (view.versions.get(r.id) ?? "1.0.0") ||
+      market.name !== change.market.name
+    )
+      reject("Stale candidate");
+    if (r.plugin.bytes.length > maxArchive || r.marketplace.bytes.length > maxArchive)
+      reject("Release too large");
+    checked(r.plugin.bytes, r.plugin.sha256);
+    checked(r.marketplace.bytes, r.marketplace.sha256);
+    const texts = JSON.stringify(r.files);
+    db.prepare("INSERT OR IGNORE INTO previews VALUES(?,?)").run(
+      r.plugin.sha256,
+      sha256(Buffer.from(texts)),
+    );
+    db.prepare(
+      `INSERT INTO releases(id,version,fingerprint,sources,definition,files,plugin,marketplace,pluginHash,marketHash,pluginSize,marketSize)
         VALUES(?,?,?,?,?,?,?,?,?,?,?,?)`,
-      ).run(
-        r.id,
-        r.version,
-        r.fingerprint,
-        JSON.stringify(r.sourceHashes),
-        JSON.stringify(r.definition),
-        JSON.stringify(r.files),
-        r.plugin.bytes,
-        r.marketplace.bytes,
-        r.plugin.sha256,
-        r.marketplace.sha256,
-        r.plugin.bytes.length,
-        r.marketplace.bytes.length,
-      );
-      db.prepare(
-        `INSERT INTO selection VALUES(?,?,'published',NULL) ON CONFLICT(id) DO UPDATE SET version=excluded.version,state='published',successor=NULL`,
-      ).run(id, r.version);
-      db.prepare("UPDATE settings SET origin=?,market=?").run(base, JSON.stringify(market));
-      // Retain historical identities and digests even when the bytes expire.
-      db.prepare(
-        `UPDATE releases SET files=NULL,plugin=NULL,marketplace=NULL WHERE id=? AND seq NOT IN
+    ).run(
+      r.id,
+      r.version,
+      r.fingerprint,
+      JSON.stringify(r.sourceHashes),
+      JSON.stringify(r.definition),
+      texts,
+      r.plugin.bytes,
+      r.marketplace.bytes,
+      r.plugin.sha256,
+      r.marketplace.sha256,
+      r.plugin.bytes.length,
+      r.marketplace.bytes.length,
+    );
+    db.prepare(
+      `INSERT INTO selection VALUES(?,?,'published',NULL) ON CONFLICT(id) DO UPDATE SET version=excluded.version,state='published',successor=NULL`,
+    ).run(id, r.version);
+    db.prepare("UPDATE settings SET origin=?,market=?").run(base, JSON.stringify(market));
+    // Retain historical identities and digests even when the bytes expire.
+    db.prepare(
+      `UPDATE releases SET files=NULL,plugin=NULL,marketplace=NULL WHERE id=? AND seq NOT IN
          (SELECT seq FROM releases WHERE id=? ORDER BY seq DESC LIMIT 5)`,
-      ).run(id, id);
-    } else if (change.kind === "removal-policy") {
-      db.prepare("UPDATE settings SET force=?").run(Number(change.force));
+    ).run(id, id);
+  } else if (change.kind === "removal-policy") {
+    db.prepare("UPDATE settings SET force=?").run(Number(change.force));
+  } else {
+    if (!current || !active(change.id)) return reject("Not published");
+    if (change.kind === "rollback") {
+      if (
+        !storedArchive(db, change.id, change.version, "plugin") ||
+        !storedArchive(db, change.id, change.version, "marketplace")
+      )
+        reject("Version unavailable");
+      db.prepare(
+        "UPDATE selection SET version=?,state='published',successor=NULL WHERE id=?",
+      ).run(change.version, id);
     } else {
-      if (!current || !active(change.id)) return reject("Not published");
-      if (change.kind === "rollback") {
-        if (
-          !storedArchive(db, change.id, change.version, "plugin") ||
-          !storedArchive(db, change.id, change.version, "marketplace")
-        )
-          reject("Version unavailable");
+      const target = change.kind === "withdraw" ? null : change.successor;
+      if (target !== null && (target === id || !active(target))) reject("Invalid successor");
+      if (target !== null && view.rows.find((r) => r.id === target)?.state !== "published")
+        reject("Successor deprecated");
+      const state =
+        change.kind === "withdraw"
+          ? "withdrawn"
+          : change.kind === "rename"
+            ? "renamed"
+            : "deprecated";
+      db.prepare("UPDATE selection SET state=?,successor=? WHERE id=?").run(state, target, id);
+      // Never leave dangling aliases on withdrawal or rename.
+      if (state !== "deprecated") {
         db.prepare(
-          "UPDATE selection SET version=?,state='published',successor=NULL WHERE id=?",
-        ).run(change.version, id);
-      } else {
-        const target = change.kind === "withdraw" ? null : change.successor;
-        if (target !== null && (target === id || !active(target))) reject("Invalid successor");
-        if (target !== null && view.rows.find((r) => r.id === target)?.state !== "published")
-          reject("Successor deprecated");
-        const state =
-          change.kind === "withdraw"
-            ? "withdrawn"
-            : change.kind === "rename"
-              ? "renamed"
-              : "deprecated";
-        db.prepare("UPDATE selection SET state=?,successor=? WHERE id=?").run(
-          state,
-          target,
-          id,
-        );
-        // Never leave dangling aliases on withdrawal or rename.
-        if (state !== "deprecated") {
-          db.prepare(
-            "UPDATE selection SET successor=?,state=CASE WHEN ? IS NULL THEN 'withdrawn' ELSE state END WHERE successor=? AND state='renamed'",
-          ).run(target, target, id);
-          db.prepare(
-            "UPDATE selection SET successor=?,state=CASE WHEN ? IS NULL THEN 'published' ELSE state END WHERE successor=? AND state='deprecated'",
-          ).run(target, target, id);
-        }
+          "UPDATE selection SET successor=?,state=CASE WHEN ? IS NULL THEN 'withdrawn' ELSE state END WHERE successor=? AND state='renamed'",
+        ).run(target, target, id);
+        db.prepare(
+          "UPDATE selection SET successor=?,state=CASE WHEN ? IS NULL THEN 'published' ELSE state END WHERE successor=? AND state='deprecated'",
+        ).run(target, target, id);
       }
     }
-    rebuild(db, market, base);
-    const after = releaseView(db).rows.find((r) => r.id === id);
-    db.prepare("INSERT INTO events VALUES(?,?,?,?,?,?,?,?)").run(
-      expected + 1,
-      actor,
-      new Date().toISOString(),
-      change.kind,
-      id,
-      after?.version ?? null,
-      after?.pluginHash ?? null,
-      change.kind === "removal-policy" ? String(change.force) : (after?.successor ?? null),
-    );
-    db.prepare("UPDATE settings SET revision=revision+1").run();
-  }).immediate();
+  }
+  if (refreshCatalog) rebuild(db, market, base);
+  const after = releaseView(db).rows.find((r) => r.id === id);
+  db.prepare("INSERT INTO events VALUES(?,?,?,?,?,?,?,?)").run(
+    expected + 1,
+    actor,
+    new Date().toISOString(),
+    change.kind,
+    id,
+    after?.version ?? null,
+    after?.pluginHash ?? null,
+    change.kind === "removal-policy" ? String(change.force) : (after?.successor ?? null),
+  );
+  db.prepare("UPDATE settings SET revision=revision+1").run();
 }
+
+// Only for releases created before preview digests were stored. Cache no source text.
+const legacyHashes = new Map<string, string>();
 
 /** Only render text from the approved snapshot. Bound the total HTML preview size. */
 export function releaseFiles(db: DB, id: string, version: string, digest: string) {
@@ -309,7 +339,19 @@ export function releaseFiles(db: DB, id: string, version: string, digest: string
     .prepare("SELECT files FROM releases WHERE id=? AND version=?")
     .get(id, version) as { files: string };
   const files = JSON.parse(row.files) as Record<string, string>;
-  checked(zipFiles(files), digest);
+  // Older stores have no preview hashes. Their first read still needs the ZIP check.
+  const hash = db
+    .prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='previews'")
+    .get()
+    ? db.prepare("SELECT textHash FROM previews WHERE pluginHash=?").pluck().get(digest)
+    : null;
+  const expected = hash ?? legacyHashes.get(digest);
+  if (expected) checked(Buffer.from(row.files), String(expected));
+  else {
+    checked(zipFiles(files), digest);
+    if (legacyHashes.size >= 256) legacyHashes.delete(legacyHashes.keys().next().value!);
+    legacyHashes.set(digest, sha256(Buffer.from(row.files)));
+  }
   let remaining = 65536;
   return Object.keys(files)
     .sort()

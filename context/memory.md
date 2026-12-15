@@ -384,3 +384,11 @@ Claude Code 2.1.347 refused a bare dot as a marketplace source.
 In Bash both clients accepted `"$PWD"` from the extracted marketplace
 root. Set both `OKF_TEST_PLUGIN_BUILD=1` and `OKF_TEST_PLUGIN_BROWSER=1`
 to exercise the page with Chromium after building the Viewer.
+
+## Release migration (2026-12-15)
+
+Opening a writable release store creates its parent directory. That
+directory disables the legacy exporter even if the flag is later unset.
+Use SQLite in memory for previews and read existing stores without schema
+writes. To measure standalone delivery use the command in
+[test-support/plugins/migration.md](../test-support/plugins/migration.md).

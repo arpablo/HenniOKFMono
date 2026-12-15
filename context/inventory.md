@@ -246,6 +246,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `src/lib/release-admin.ts`, `src/app/settings/plugins/{page.tsx,actions.ts}` | review, approval and lifecycle changes with session and origin checks |
 | `src/lib/published-plugins.ts`, `src/app/plugins/[file]/[version]/[artifact]/route.ts` | approved listings, `pluginLanding`, catalogs and ZIP downloads |
 | `src/app/plugins/[file]/page.tsx`, `install.json/route.ts`, `install.md/route.ts` | approved plugin page and installation documents |
+| `test/plugin-migration.test.ts` | dry run, collisions, source changes, backup, restore and full database |
 | `test/plugin-server.test.ts` | opt-in HTTP and browser checks on the standalone build |
 | `test/releases.test.ts` | approval, interrupted writes, withdrawal, retention and rollback |
 | `src/lib/plugins.ts` | the marketplace of the instance and what the route of the plugins loads: `MARKETPLACE_NAME`, `MARKETPLACE_TITLE`, `marketplaceOf`, `loadPlugins` |
@@ -353,6 +354,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `tests/knowledge.test.ts` | the bundles `knowledge/`, `manuals/henniokf-quickstart/` and `manuals/henniokf-manual/` |
 | `tests/pipeline.test.tsx` | from a directory of bundles to a rendered page |
 
+`test-support/plugins/measure.ts` measures standalone delivery under concurrent load.
 `test-support/plugins/unzip.ts` reads ZIP entries for exporter and HTTP tests.
 `test-support/routes.ts`: `routeFiles`. `test-support/helpers.ts`: `tempDir`, `cleanUp`, `CASE_SENSITIVE`, `writeFiles`, `makeBundle`, `FIXTURES`, `upstreamBundles`, `setIndex`, `PASSWORD`, `setAccounts`, `signInAs`, `idOf`.
 

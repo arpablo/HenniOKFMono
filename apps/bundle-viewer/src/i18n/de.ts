@@ -384,6 +384,20 @@ export const de: Texts = {
     agents: "Für Agenten",
   },
   releases: {
+    dryRun:
+      "Probelauf ohne Veröffentlichung. Die bisherigen Downloads bleiben verfügbar. Sichere die Daten und prüfe die Einträge vor der Umstellung auf OKF_PLUGIN_RELEASES=1. Danach bleiben Downloads bis zur Freigabe gesperrt.",
+    inventory: "Bisherige Plugin-Downloads",
+    consumers:
+      "Prüfe installierte Clients und Zugriffsprotokolle separat. Der Viewer kennt die Installationen nicht. Ausgeschlossene Einträge müssen vor der Freigabe korrigiert werden.",
+    excluded: "Ausgeschlossen",
+    incomplete:
+      "Eine Quelle oder die Bibliothek konnte nicht gelesen werden. Aktualisiere die Bibliothek vor dem Import.",
+    capacity:
+      "Der Probeimport ist fehlgeschlagen. Prüfe Archivgrößen und Freigabeeinstellungen.",
+    backup:
+      "Ich habe die Sicherung, die Einträge und die Ausschlüsse geprüft. Spätere Änderungen benötigen eine eigene Freigabe.",
+    migrate: "Geeignete Plugins einmalig veröffentlichen",
+
     title: "Plugin-Freigaben",
     notice:
       "Die Freigabe veröffentlicht die hier angezeigten Dateien. Prüfe zuvor jeden Skill und seine Referenzen.",

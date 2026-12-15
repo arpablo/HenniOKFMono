@@ -3,7 +3,7 @@ type: Guide
 title: Skills as plugins
 description: How the viewer turns the skills of a bundle into plugins for Claude Code and Codex, where it offers them and how an agent loads one.
 tags: [manual, llms, plugins, skills]
-generated: { by: openai:codex, at: "2026-12-15T09:32:00Z" }
+generated: { by: openai:codex, at: "2026-12-15T09:41:00Z" }
 ---
 
 # What a skill and a plugin are here
@@ -112,6 +112,14 @@ directory. Keep that folder while Codex uses the marketplace.
 
 Then enter `/plugins` in Codex, choose the marketplace and install the
 plugin.
+
+# When an existing marketplace switches to approvals
+
+Check the plugin name and version after the switch. The first approved
+version can be lower than the previous live version. Keep your earlier
+copy until you have checked the new files and installed skills. If the
+old address no longer works, ask the administrator about excluded entries
+before choosing another plugin.
 
 # Updates
 

@@ -265,6 +265,54 @@ even behind a proxy. Without a valid origin in production, `/plugins`
 explains the setting and plugin downloads return 404. For a local preview
 you can set `OKF_URL` to `http://localhost:3382`.
 
+### Migrating existing plugin downloads
+
+1. While the existing live exports are active, keep `OKF_PLUGIN_RELEASES`
+   unset. Set the canonical HTTPS origin in `OKF_URL` and enable Skills.
+   Open `/settings/plugins` as an admin. This dry run uses an in-memory
+   release store and leaves the public downloads in place.
+2. Record the marketplace name, report digest, ZIP addresses, old versions
+   and dependencies. Inspect the files and exclusions. Resolve collisions
+   and unavailable sources. Check the names registered by client owners
+   and the paths in access logs. The Viewer cannot enumerate installations.
+   Agree on a maintenance window. The first approval uses 1.0.0 even if
+   the live export had a higher version number.
+3. Back up the data directory as described under [Backup and restore](#backup-and-restore).
+   Verify the archive by restoring to a separate directory. Keep local
+   source folders, environment settings and secrets backed up separately.
+4. Set `OKF_PLUGIN_RELEASES=1` and restart. Downloads pause until publication.
+   Reopen the report and compare its SHA-256 with the recorded value.
+   Review any differences. Confirm the backup and exclusions, then choose
+   **Publish eligible plugins once** before approving individual entries.
+   This action commits all eligible plugins together. It is available
+   only before the first approval. An individual approval also ends the
+   initial import window.
+5. Check the old URLs, the marketplace and the two ZIP digests in each
+   `install.json`. Check the installed versions in both clients. Back up
+   the new store. Later source changes require approval.
+
+The Viewer logs failed actions as `Plugin release` with the error class.
+For the history, inspect a restored copy of the database with SQLite.
+
+```sql
+SELECT revision, at, actor, action, id, version, digest FROM events
+ORDER BY revision DESC;
+```
+
+For bad content, select the last good version under Plugin releases.
+Rollback changes the current selection. Retained version URLs stay
+available. To block all downloads for a plugin, withdraw its id.
+If storage fails, set `OKF_PLUGIN_RELEASES=0`, restart and confirm that
+both the catalog and pinned ZIPs return 404. Stop the Viewer for restore.
+Check free space, restore the latest good backup, and reconcile later
+withdrawals before making the restored copy public. Verify the origin,
+catalog and digests on an isolated instance. Resume with `1`. Never delete
+the store to restore automatic publication.
+
+See the [migration rehearsal](test-support/plugins/migration.md) for
+measurements and the [client instructions](manuals/henniokf-manual/llms/plugins.md)
+for changing versions.
+
 ### Trial of plugin approval
 
 Use a separate data directory and HTTPS origin for this trial. Leave

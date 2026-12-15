@@ -1027,3 +1027,8 @@ file list and keyboard-accessible instructions. Both CLIs installed,
 updated, reverted and removed a local example. Public HTTPS registration,
 desktop use and model invocation are still open. PL06 starts with a
 migration inventory and dry run.
+
+PL06 has a local migration and recovery rehearsal, including measured
+standalone delivery and legacy URL checks. See
+[the report](../test-support/plugins/migration.md). Actual client owners,
+VPS measurements and the production rollout remain unverified.

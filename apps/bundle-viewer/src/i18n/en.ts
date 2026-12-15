@@ -379,6 +379,18 @@ export const en = {
     agents: "For agents",
   },
   releases: {
+    dryRun:
+      "Dry run only. Existing downloads stay live. Back up the data and review these entries before setting OKF_PLUGIN_RELEASES=1. During the switch, downloads remain unavailable until approval.",
+    inventory: "Existing plugin downloads",
+    consumers:
+      "Check installed clients and access logs separately. The Viewer has no list of installations. Excluded entries need repair before publication.",
+    excluded: "Excluded",
+    incomplete: "A source or library could not be read. Refresh the library before importing.",
+    capacity: "The trial import failed. Check the archive sizes and release settings.",
+    backup:
+      "I verified the backup and checked the entries and exclusions. Later changes require separate approval.",
+    migrate: "Publish eligible plugins once",
+
     title: "Plugin releases",
     notice:
       "Approval publishes the exact files shown here. Review each skill and its references before publishing.",

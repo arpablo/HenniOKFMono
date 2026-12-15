@@ -34,9 +34,18 @@ export function marketplaceOf(library: Pick<LibraryState, "title">): Marketplace
 export async function loadPlugins(): Promise<{
   bundles: readonly BundleRow[];
   marketplace: MarketplaceInfo;
+  incomplete: boolean;
 } | null> {
   if (!extensionActive("skills")) return null;
   const loaded = await loadLibrary();
   if (loaded.state !== "ready") return null;
-  return { bundles: loaded.library.bundles, marketplace: marketplaceOf(loaded.library) };
+  const { library } = loaded;
+  return {
+    bundles: library.bundles,
+    marketplace: marketplaceOf(library),
+    incomplete:
+      library.errors.length > 0 ||
+      !!library.run?.failure ||
+      library.results.some((r) => r.error !== null || r.version === null),
+  };
 }

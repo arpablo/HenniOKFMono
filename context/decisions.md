@@ -2165,3 +2165,10 @@ The next determination gets the letters HA.
   public HTTPS registration for Claude Code marked as unverified. Limit
   the preview text to 8192 UTF-16 code units per file and 65536 per page.
   List every file even if its preview would exceed the limit.
+
+- **HJ. Rehearse initial publication in memory** (unconfirmed). Show a
+  read-only report in live mode, then require a managed instance, a fresh
+  report, an admin session and confirmation of backup for the batch.
+  Block incomplete sources and exclude mismatched legacy addresses.
+  Store a text digest for preview verification. For older releases keep
+  up to 256 verified digest pairs in process memory.

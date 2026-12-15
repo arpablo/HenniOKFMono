@@ -1,4 +1,8 @@
-import { cpSync } from "node:fs";
+import { loadPlugins } from "../src/lib/plugins";
+import { switchExtension } from "../src/lib/extensions";
+import { readConfig } from "../src/lib/config";
+import { measureDelivery } from "../../../test-support/plugins/measure";
+import { cpSync, statSync, writeSync } from "node:fs";
 import { unzip } from "../../../test-support/plugins/unzip";
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
@@ -11,7 +15,12 @@ import { parseDescriptor } from "@okfmono/okf-next/plugin-release";
 import { sha256 } from "@okfmono/okf-plugins/export";
 import { resetLibrary } from "../src/lib/library";
 import { reviewPage } from "../src/lib/release-admin";
-import { releaseFile, withReleases, changeRelease } from "../src/lib/release-store";
+import {
+  releaseFile,
+  withReleases,
+  changeRelease,
+  importReleases,
+} from "../src/lib/release-store";
 
 afterAll(() => {
   resetLibrary();
@@ -28,13 +37,21 @@ it.runIf(process.env.OKF_TEST_PLUGIN_BUILD === "1")(
     vi.stubEnv("OKF_LIBRARY", path.resolve(__dirname, "../../../examples/library.json"));
     vi.stubEnv("OKF_PLUGIN_RELEASES", "1");
     vi.stubEnv("OKF_URL", base);
-    const { market, reviews } = await reviewPage(base);
+    const start = performance.now();
+    await loadPlugins();
+    const indexed = performance.now();
+    const { market, reviews, migration } = await reviewPage(base);
+    const coldMs = performance.now() - indexed;
     const review = reviews.find((r) => r.ok);
-    if (!market || !review) throw Error("No example plugin");
+    if (!market || !review || !migration?.token) throw Error("No example plugin");
     const { id } = review;
+    const started = performance.now();
     withReleases(releaseFile(), true, (db) =>
-      changeRelease(db, "admin", base, 0, { kind: "approve", review, market }),
+      importReleases(db, "admin", base, market, migration.approved),
     );
+    const commitMs = performance.now() - started;
+    const storeBytes = statSync(releaseFile()).size;
+    const benchmark = process.env.OKF_MEASURE_PLUGINS === "1";
     const socket = createServer();
     socket.listen(0, "127.0.0.1");
     await once(socket, "listening");
@@ -62,7 +79,7 @@ it.runIf(process.env.OKF_TEST_PLUGIN_BUILD === "1")(
         OKF_SETUP_TOKEN: "plugin-test-only",
       },
       stdio: ["ignore", "pipe", "inherit"],
-      timeout: 50000,
+      timeout: benchmark ? 160000 : 80000,
     });
     try {
       for await (const line of createInterface({ input: server.stdout })) {
@@ -110,9 +127,20 @@ it.runIf(process.env.OKF_TEST_PLUGIN_BUILD === "1")(
       const latest = await get(root + "/latest/plugin.zip");
       expect(latest.status).toBe(307);
       expect(latest.headers.get("location")).toBe(doc.artifacts.plugin.url);
-      for (const file of ["marketplace.json", "marketplace.zip", "install.md", id + ".zip"]) {
+      const filtered = await get("/plugins?bundle=okf-review-skills");
+      expect(await filtered.text()).toContain("Entire marketplace");
+      for (const file of [
+        "marketplace.json",
+        "marketplace.zip",
+        "install.md",
+        ...migration.approved.map((r) => r.id + ".zip"),
+      ]) {
         const res = await get("/plugins/" + file);
         expect(res.status, file).toBe(200);
+        const tag = res.headers.get("etag");
+        const conditional = await get("/plugins/" + file, tag ?? '"irrelevant"');
+        expect(conditional.status, file).toBe(file.endsWith(".zip") ? 304 : 200);
+        await conditional.arrayBuffer();
         const internal = await get("/api/plugin-files/" + file);
         expect(sha256(Buffer.from(await res.arrayBuffer()))).toBe(
           sha256(Buffer.from(await internal.arrayBuffer())),
@@ -126,8 +154,22 @@ it.runIf(process.env.OKF_TEST_PLUGIN_BUILD === "1")(
       ]) {
         expect((await get(url)).status, url).toBe(404);
       }
+      if (benchmark) {
+        const rows = await measureDelivery(origin, server.pid!, releaseFile(), id);
+        writeSync(
+          1,
+          JSON.stringify({
+            indexMs: indexed - start,
+            coldMs,
+            commitMs,
+            storeBytes,
+            inventory: migration.inventory,
+            rows,
+          }) + "\n",
+        );
+      }
       withReleases(releaseFile(), true, (db) =>
-        changeRelease(db, "admin", base, 1, { kind: "withdraw", id }),
+        changeRelease(db, "admin", base, migration.approved.length, { kind: "withdraw", id }),
       );
       for (const url of [
         root,
@@ -141,11 +183,16 @@ it.runIf(process.env.OKF_TEST_PLUGIN_BUILD === "1")(
       ]) {
         expect((await get(url, '"' + doc.artifacts.plugin.sha256 + '"')).status, url).toBe(404);
       }
+      switchExtension(readConfig(), "skills", false);
+      expect((await get("/plugins/marketplace.zip")).status).toBe(404);
+      const reading = await get("/bundles/okf-review-skills");
+      expect(reading.status).toBe(200);
+      expect(await reading.text()).toContain("OKF");
     } finally {
       if (server.kill()) await once(server, "exit");
     }
   },
-  60000,
+  process.env.OKF_MEASURE_PLUGINS === "1" ? 180000 : 100000,
 );
 
 async function checkLanding(url: string, canonical: string) {

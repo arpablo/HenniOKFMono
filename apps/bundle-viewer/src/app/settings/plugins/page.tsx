@@ -13,11 +13,11 @@ export default async function ReleasePage({
 }) {
   await ensureInstance();
   await pageRequires("extensions", "/settings/plugins");
-  const base = releaseOrigin();
+  const base = releaseOrigin(true);
   if (!base) notFound();
   const { t } = await getTexts();
   const T = t.releases;
-  const { view, reviews, market } = await reviewPage(base);
+  const { view, reviews, market, managed, migration } = await reviewPage(base);
   const result = (await searchParams).result;
   const fields = (id: string) => (
     <>
@@ -28,9 +28,48 @@ export default async function ReleasePage({
   return (
     <section className="mx-auto max-w-4xl space-y-6 px-4 py-10">
       <h1 className="okf-title">{T.title}</h1>
-      <p>{T.notice}</p>
+      <p>{managed ? T.notice : T.dryRun}</p>
       <code>{market?.name}</code>
       {result && <p role="status">{result === "saved" ? T.saved : T.failed}</p>}
+      {migration && (
+        <section className="space-y-3 rounded-okf border border-okf-line p-4 wrap-anywhere">
+          <h2 className="text-xl font-medium">{T.inventory}</h2>
+          <p>{T.consumers}</p>
+          {migration.token && (
+            <p className="text-sm">
+              SHA-256 <code>{migration.token}</code>
+            </p>
+          )}
+          {migration.inventory.map((row) => (
+            <details key={row.id}>
+              <summary className="cursor-pointer">
+                /plugins/{row.id}.zip · {row.version} → {row.eligible ? "1.0.0" : T.excluded}
+              </summary>
+              <p>{row.source}</p>
+              <ul>
+                {row.dependencies.map((file) => (
+                  <li key={file}>
+                    <code>{file}</code>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+          {migration.problem && <p role="alert">{T[migration.problem]}</p>}
+          {managed && migration.token && (
+            <form action={editRelease} className="space-y-3">
+              {fields("")}
+              <input type="hidden" name="token" value={migration.token} />
+              <label className="block">
+                <input type="checkbox" name="backup" value="confirmed" required /> {T.backup}
+              </label>
+              <button className="okf-button okf-button--primary" name="kind" value="migrate">
+                {T.migrate} ({migration.approved.length})
+              </button>
+            </form>
+          )}
+        </section>
+      )}
       <h2 className="text-xl font-medium">{T.pending}</h2>
       {reviews.map((r, i) => {
         const current = view.rows.find((row) => row.id === r.id);
@@ -63,13 +102,15 @@ export default async function ReleasePage({
                     </details>
                   ))}
                 </details>
-                <form action={editRelease}>
-                  {fields(r.id)}
-                  <input type="hidden" name="token" value={approvalToken(r)} />
-                  <button className="okf-button" name="kind" value="approve">
-                    {T.approve}
-                  </button>
-                </form>
+                {managed && (
+                  <form action={editRelease}>
+                    {fields(r.id)}
+                    <input type="hidden" name="token" value={approvalToken(r)} />
+                    <button className="okf-button" name="kind" value="approve">
+                      {T.approve}
+                    </button>
+                  </form>
+                )}
               </>
             ) : (
               r.findings.map((f, j) => (
