@@ -117,8 +117,8 @@ export default async function SearchPage({ searchParams }: Props) {
   return (
     <section className="mx-auto max-w-3xl px-4 py-10">
       <h1 className="text-3xl font-medium">{t.searchPage.title}</h1>
-      <p className="mt-2 text-okf-muted">{t.searchPage.intro}</p>
-      <form action="/search" method="get" role="search" className="mt-6">
+      {!q && <p className="mt-2 text-okf-muted">{t.searchPage.intro}</p>}
+      <form action="/search" method="get" role="search" className={q ? "mt-4" : "mt-6"}>
         <div className="flex gap-2">
           <label htmlFor="q" className="sr-only">
             {t.searchPage.field}
@@ -149,7 +149,17 @@ export default async function SearchPage({ searchParams }: Props) {
             t={t}
           />
         </div>
-        <ActiveFilters filter={filter} href={without} t={t} />
+        <div className="okf-search-filters">
+          <SearchFacets
+            applyAction="/search#search-results"
+            // A new address starts from its own filters, not from the fields as they were.
+            key={FILTER_FIELDS.map((f) => String(filter[f] ?? "")).join("/")}
+            result={result}
+            filter={filter}
+            t={t}
+          />
+          <ActiveFilters filter={filter} href={without} t={t} />
+        </div>
         {result && (
           <ResultCount
             q={q}
@@ -157,17 +167,10 @@ export default async function SearchPage({ searchParams }: Props) {
             from={result.total === 0 ? 0 : (page - 1) * PER_PAGE + 1}
             to={Math.min(result.total, page * PER_PAGE)}
             where={where}
+            filtered={filtered}
             t={t}
           />
         )}
-        <SearchFacets
-          applyAction="/search#search-results"
-          // A new address starts from its own filters, not from the fields as they were.
-          key={FILTER_FIELDS.map((f) => String(filter[f] ?? "")).join("/")}
-          result={result}
-          filter={filter}
-          t={t}
-        />
       </form>
       {result && (
         <>

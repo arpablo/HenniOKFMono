@@ -53,6 +53,7 @@ export function ResultCount({
   from,
   to,
   where,
+  filtered = false,
   t,
 }: {
   q: string;
@@ -63,6 +64,8 @@ export function ResultCount({
   to: number;
   /** Where the search looked, as words; without it the count stands alone. */
   where?: string;
+  /** Whether filters are set: no hit then says so. */
+  filtered?: boolean;
   t: OkfLabels;
 }) {
   const S = t.search;
@@ -87,6 +90,7 @@ export function ResultCount({
       aria-live="polite"
     >
       {text}
+      {total === 0 && filtered && ` ${S.noneFiltered}`}
     </p>
   );
 }
@@ -387,7 +391,16 @@ function kindText(hit: Hit, t: OkfLabels): string {
     : hit.kind;
 }
 
-/** The hits: title as link, bundle and place in the outline, type, markers, excerpt. */
+/** What tells one hit from another with the same title: bundle and language. */
+const hitKey = (h: Hit) => `${h.bundle}\n${h.language ?? ""}\n${h.title}`;
+
+/**
+ * The hits: the title as link, then one line with the language, the bundle
+ * and the markers, the excerpt, and behind "Place and type" the place in
+ * the outline, the type and the path of the page. Where two hits of a page
+ * of results share title, bundle and language, that part stands open, since
+ * only the path tells them apart.
+ */
 export function SearchHits({
   hits,
   t,
@@ -398,6 +411,8 @@ export function SearchHits({
   shortTitles?: ReadonlyMap<string, string | undefined>;
 }) {
   if (hits.length === 0) return null;
+  const seen = new Map<string, number>();
+  for (const h of hits) seen.set(hitKey(h), (seen.get(hitKey(h)) ?? 0) + 1);
   return (
     <ul className="okf-hits" aria-label={t.search.results}>
       {hits.map((h) => (
@@ -407,15 +422,6 @@ export function SearchHits({
               {format(t.search.replacementFor, { title: h.replacementFor })}
             </p>
           )}
-          <p className="mb-1 flex flex-wrap items-center gap-2 text-sm font-medium wrap-anywhere">
-            {h.language && (
-              <span className="rounded-okf border border-okf-line px-2 text-xs uppercase">
-                {h.language}
-              </span>
-            )}
-            {shortTitles?.get(h.bundle) && <strong>{shortTitles.get(h.bundle)} · </strong>}
-            {h.bundleTitle}
-          </p>
           <h2 className="okf-hit__title">
             <Link href={h.href}>
               {h.title}
@@ -426,18 +432,30 @@ export function SearchHits({
               </span>
             </Link>
           </h2>
-          <p className="okf-hit__place">
-            {h.location.map((name, i) => (
-              <Fragment key={i}>
-                {i > 0 && <span aria-hidden> › </span>}
-                {name}
-              </Fragment>
-            ))}
-            {h.location.length > 0 && " · "}
-            {kindText(h, t)}
+          <p className="okf-hit__source">
+            {h.language && <span className="okf-hit__language">{h.language}</span>}
+            <span className="okf-hit__bundle">
+              {shortTitles?.get(h.bundle) && <strong>{shortTitles.get(h.bundle)} · </strong>}
+              {h.bundleTitle}
+            </span>
+            <CompactMarkers markers={h.markers} t={t} />
           </p>
-          <CompactMarkers markers={h.markers} t={t} />
           <Excerpt segments={h.excerpt} />
+          <details className="okf-hit__more" open={(seen.get(hitKey(h)) ?? 0) > 1}>
+            <summary>{t.search.hitDetails}</summary>
+            <p className="okf-hit__place">
+              {h.location.map((name, i) => (
+                <Fragment key={i}>
+                  {i > 0 && <span aria-hidden> › </span>}
+                  {name}
+                </Fragment>
+              ))}
+              {h.location.length > 0 && " · "}
+              {kindText(h, t)}
+              {" · "}
+              <span className="okf-hit__path">{h.pageId}</span>
+            </p>
+          </details>
         </li>
       ))}
     </ul>

@@ -1,5 +1,8 @@
 # Changes to this bundle
 
+## 2026-12-15
+* **Update**: the search page of the [OKF Viewer](apps/bundle-viewer.md) (determination HC). `SearchHits` of `search-results` in [@okfmono/okf-react](packages/okf-react.md) leads a hit with its title, names language, bundle and markers in one line and keeps place, type and path behind "Place and type". `ResultCount` gains `filtered`. The button "Filter" and the filters set share a line, and the introduction of the page stands only without a query.
+
 ## 2026-12-14
 * **Update**: reading mode is gone (decision 85, determination HB). In [@okfmono/okf-react](packages/okf-react.md) `page-panel` loses the context `ReadingMode` and `icons` loses `BookIcon`, and `ReadingLayout` lets the reading bar leave while the reader scrolls down below 1024px and sets the anchor token so that a section link lands below header and bar. The [OKF Viewer](apps/bundle-viewer.md) moves its header along and shows the counts of the findings above the contents only when there are findings.
 * **Update**: the head of a reading page of the [OKF Viewer](apps/bundle-viewer.md) has one row of actions in place of two, the type of the page as the first chip before its tags, and below 1024px the chapter in the reading bar in place of the breadcrumb (decision 85, determination HA). In [@okfmono/okf-react](packages/okf-react.md) `PageTags` takes the type, `ReadingLayout` the chapter, `PageCommentButton` shows a short word, and `icons` gains `BookmarkIcon`, `HomeIcon` and `BookIcon`.

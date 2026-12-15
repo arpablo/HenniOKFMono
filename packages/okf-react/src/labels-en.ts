@@ -369,6 +369,8 @@ export const okfEn = {
     countOneIn: "1 result in {where}",
     countRangeIn: "{n} results in {where}, {from} to {to} shown",
     noneIn: "No results for “{q}” in {where}.",
+    noneFiltered: "The filters that are set narrow the search.",
+    hitDetails: "Place and type",
     everywhere: "all bundles",
     filterHint:
       "Trust indicates who checked a page. Review indicates whether another check is due.",

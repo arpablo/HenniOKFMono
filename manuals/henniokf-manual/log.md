@@ -1,5 +1,8 @@
 # Changes to this bundle
 
+## 2026-12-15
+* **Update**: [Searching](guests/searching.md) describes the new hit, with the title first, one line for language, bundle and trust, and "Place and type".
+
 ## 2026-12-14
 * **Update**: [Reading](guests/reading.md) and [Commenting](users/comments.md) follow the new head of a page, with one row for the type and the tags and one row for the buttons.
 * **Update**: [Commenting](users/comments.md) names the button for a comment on the whole concept and the number on Page details.

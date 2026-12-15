@@ -3,7 +3,7 @@ type: Guide
 title: Searching
 description: The search field with its suggestions, where a search looks - folders and bundles -, the search page, its filters and "Current only".
 tags: [manual, guests, search]
-generated: { by: claude-code/2.1.337, at: "2026-12-14T10:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-15T06:30:00Z" }
 ---
 
 # The search field
@@ -45,9 +45,17 @@ words such as "how" and "the" do not count there.
 
 The search page shows the same **Search in** as the field. Each bundle
 in its list carries the number of its hits, so you see where a word
-stands before you choose; a change searches again at once. Right below
-it a line says how many hits there are and where they were found, such
+stands before you choose, and a change searches again at once. Below
+it stand the button **Filter** and the filters that are set, and then a
+line that says how many hits there are and where they were found, such
 as "12 results in Knowledge".
+
+A hit starts with the title of its page. The line below names the
+language of the page, its bundle and its trust tier, so you can tell
+apart pages with the same title from several manuals. Then come up to
+three lines of the text around the words you searched. **Place and
+type** opens the chapter, the type and the path of the page. It stands
+open where two hits differ in nothing else.
 
 ![A search in the folder Knowledge](../images/search-in-folder.png)
 

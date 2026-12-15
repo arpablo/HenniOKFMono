@@ -367,6 +367,8 @@ export const okfDe: OkfLabels = {
     countOneIn: "1 Treffer in {where}",
     countRangeIn: "{n} Treffer in {where}, {from} bis {to} gezeigt",
     noneIn: "Keine Treffer für „{q}“ in {where}.",
+    noneFiltered: "Die gesetzten Filter engen die Suche ein.",
+    hitDetails: "Ort und Typ",
     everywhere: "allen Bundles",
     filterHint:
       "Vertrauen zeigt, wer eine Seite geprüft hat. Prüfung zeigt, ob die nächste Kontrolle fällig ist.",

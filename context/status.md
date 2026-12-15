@@ -987,6 +987,15 @@ them before. The line "No findings." above the contents is gone.
 Decision 85, determination HB. `npm run check` 631 tests, browser tests
 104.
 
+## 2026-12-15: search results that can be told apart (U3 of the plan)
+
+A hit of the search page leads with its title and names language,
+bundle and trust in one line. Place, type and path stand behind "Place
+and type". The button "Filter" and the filters set share a line, and
+the introduction stands only without a query. Determination HC. The
+screenshots of the search page in the manuals still show the old hit.
+`npm run check` 631 tests, browser tests 109.
+
 ## Plugin distribution proposal
 
 [The specification](../plugin-distribution.md) and

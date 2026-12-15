@@ -412,6 +412,15 @@ describe("from the index of the fixtures", () => {
     const hits = html(<SearchHits hits={result.hits} t={en} />);
     expect(hits).toContain('class="okf-hits"');
     expect(hits).toContain(`href="${result.hits[0].href}"`);
+    // The title leads, the source follows in one line, place and type wait behind a summary.
+    expect(hits.indexOf("okf-hit__title")).toBeLessThan(hits.indexOf("okf-hit__source"));
+    expect(hits).toContain(en.search.hitDetails);
+    expect(hits).not.toContain('<details class="okf-hit__more" open');
+    // Two hits that only the path tells apart show it.
+    const twin = { ...result.hits[0], pageId: "copy/of-it" };
+    expect(html(<SearchHits hits={[result.hits[0], twin]} t={en} />)).toContain(
+      '<details class="okf-hit__more" open',
+    );
     const facets = html(<SearchFacets result={result} filter={{ current: true }} t={de} />);
     for (const name of ["type", "status", "tier", "stale"]) {
       expect(facets).toContain(`name="${name}"`);
