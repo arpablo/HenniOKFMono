@@ -353,7 +353,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `tests/sources.test.ts` | from a list of sources to the index |
 | `tests/backup.test.ts` | the backup service once, its restore, the archives kept while backups fail |
 | `tests/styles.test.ts` | the style sheet compiled with the Tailwind CLI, also with fonts and variants |
-| `tests/knowledge.test.ts` | the bundles `knowledge/`, `manuals/henniokf-quickstart/` and `manuals/henniokf-manual/` |
+| `tests/knowledge.test.ts` | the bundles `knowledge/` and every bundle of `manuals/`, `henniokf-publishing` among them |
 | `tests/pipeline.test.tsx` | from a directory of bundles to a rendered page |
 
 `test-support/plugins/measure.ts` measures standalone delivery under concurrent load.

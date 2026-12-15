@@ -20,7 +20,7 @@ test("a hit leads with its title, then names language, bundle and trust", async 
   // Place, type and path wait behind one line.
   await expect(hit.locator(".okf-hit__path")).toBeHidden();
   await hit.getByText("Place and type").click();
-  await expect(hit.locator(".okf-hit__path")).toBeVisible();
+  await expect(hit.locator(".okf-hit__path")).toHaveText(/^\/bundles\/[^/]+\/read\//);
 });
 
 test("the button Filter and the filters set share a line", async ({ page }) => {

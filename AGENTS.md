@@ -24,7 +24,7 @@ variants an admin chooses at `/settings/styles` and the extensions the admin
 switches at `/settings/extensions`; `examples/`
 holds twelve example bundles and five that break the rules on purpose.
 The bundle `knowledge/` explains the repository; `manuals/` holds a
-quickstart, a manual and an article for the people who use the viewer. Details in
+quickstart, a manual, a guide for publishers and an article for the people who use the viewer. Details in
 `context/status.md`, open points below.
 
 ## What this repository is
@@ -61,7 +61,7 @@ compiles them along with its own code.
 | `tests/` | tests across packages, the test of `examples/` and of `knowledge/` |
 | `test-support/` | helpers shared by the tests |
 | `knowledge/` | the OKF bundle that explains the repository, entry `knowledge/index.md` |
-| `manuals/` | five more OKF bundles: `henniokf-quickstart` (beginners), `henniokf-manual` (every role, the installation), `introducing-henniokf` (a series of three articles on the viewer, its extensions and the profile), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile) and `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`) |
+| `manuals/` | six more OKF bundles: `henniokf-quickstart` (beginners), `henniokf-manual` (every role, the installation), `henniokf-publishing` (a guide for people who publish their bundles with the viewer, with a comparison with Obsidian), `introducing-henniokf` (a series of three articles on the viewer, its extensions and the profile), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile) and `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`) |
 | `context/` | status, decisions, learnings, inventory |
 | `docker/` | the image of the bundle viewer, Compose for a VPS and for Traefik, the backup; `INSTALL.md` at the root describes the installation |
 | `.github/workflows/` | the check on every push and pull request, and the image after a green check of `main` |

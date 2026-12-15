@@ -417,10 +417,12 @@ describe("from the index of the fixtures", () => {
     expect(hits).toContain(en.search.hitDetails);
     expect(hits).not.toContain('<details class="okf-hit__more" open');
     // Two hits that only the path tells apart show it.
-    const twin = { ...result.hits[0], pageId: "copy/of-it" };
-    expect(html(<SearchHits hits={[result.hits[0], twin]} t={en} />)).toContain(
-      '<details class="okf-hit__more" open',
-    );
+    const twin = { ...result.hits[0], pageId: "x", href: "/bundles/b/read/copy/of-it?x=1" };
+    const twins = html(<SearchHits hits={[result.hits[0], twin]} t={en} />);
+    expect(twins).toContain('<details class="okf-hit__more" open');
+    // The address a reader can read, never the id of the page in the index.
+    expect(twins).toContain(">/bundles/b/read/copy/of-it</span>");
+    expect(twins).not.toContain(">x</span>");
     const facets = html(<SearchFacets result={result} filter={{ current: true }} t={de} />);
     for (const name of ["type", "status", "tier", "stale"]) {
       expect(facets).toContain(`name="${name}"`);

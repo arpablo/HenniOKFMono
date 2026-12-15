@@ -6,7 +6,7 @@ Update after every step.
 ## 2026-12-15. PL07
 
 The Viewer shows optional and required MCP access before download.
-The release checks, archives and live read tests cover decision HK.
+The release checks, archives and live read tests cover determination HL.
 The [client tests](../test-support/plugins/clients.md) distinguish
 installation and tool access from model invocation.
 
@@ -1002,6 +1002,18 @@ and type". The button "Filter" and the filters set share a line, and
 the introduction stands only without a query. Determination HC. The
 screenshots of the search page in the manuals still show the old hit.
 `npm run check` 631 tests, browser tests 109.
+
+## 2026-12-15: a guide for publishers
+
+The bundle `manuals/henniokf-publishing`, "Publishing Bundles with the
+OKF Viewer", describes the viewer and its features for people who make
+their bundles available to others: what readers get, preparing a
+bundle, the extensions, running the viewer, sources, the library,
+people and access, agents and plugins, a comparison with Obsidian and
+Obsidian Publish, and a checklist. It stands in the folder Knowledge of
+`examples/library.json` and `examples/library-github.json`. On a viewer
+that was seeded earlier, an admin adds it to its folder at
+`/settings/folders`. Determination HK.
 
 ## Plugin distribution
 

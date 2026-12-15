@@ -792,6 +792,7 @@ describe("the examples", { timeout: 30_000 }, () => {
       "fina-s2-scp-de",
       "fina-scp-combined",
       "henniokf-manual",
+      "henniokf-publishing",
       "henniokf-quickstart",
       "introducing-henniokf",
       "knowledge",

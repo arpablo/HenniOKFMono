@@ -2010,7 +2010,7 @@ On 2026-12-08, confirmed with decision 47:
   panel with a speech bubble.
 
 - **GU. The search answers whole questions over MCP** (2026-12-14,
-  unconfirmed). The user said yes to the first step of the slim proposal
+  confirmed by the user on 2026-12-15). The user said yes to the first step of the slim proposal
   for retrieval: a lexical search that answers questions, before any
   embedding model. `search()` joins every word with AND, which suits a
   reader and fails an agent that sends a sentence. With the option
@@ -2028,7 +2028,7 @@ On 2026-12-08, confirmed with decision 47:
   the bundle.
 
 - **GV. One mode for every page of a result** (decision 84, 2026-12-14,
-  unconfirmed). Whether the pages with some of the words follow is
+  confirmed by the user on 2026-12-15). Whether the pages with some of the words follow is
   decided by the limit alone and not by the offset, so that the second
   page of a search does not count other hits than the first. The search
   page says in a line above the hits when such pages follow. The
@@ -2036,7 +2036,8 @@ On 2026-12-08, confirmed with decision 47:
   title.
 
 - **GW. Embeddings in the server process, without a worker**
-  (decision 84, 2026-12-14, unconfirmed). The proposal named a worker
+  (decision 84, 2026-12-14, confirmed by the user on 2026-12-15). The
+  proposal named a worker
   thread. ONNX Runtime for Node computes outside the thread of
   JavaScript, so the encoder runs in the server process, one batch at a
   time with two threads. A reading page was served while 867 passages
@@ -2044,7 +2045,7 @@ On 2026-12-08, confirmed with decision 47:
   child process can take its place if a server shows that it is needed.
 
 - **GX. Transformers.js 3.8.1, pinned** (decision 84, 2026-12-14,
-  unconfirmed). The version the comparison of the retrieval proposal ran
+  confirmed by the user on 2026-12-15). The version the comparison of the retrieval proposal ran
   with, with `onnxruntime-node` 1.21. The profile of multilingual E5 Small
   takes revision, sizes and digests from the files of that comparison,
   the export `Xenova/multilingual-e5-small`. Its repository carries no
@@ -2052,13 +2053,13 @@ On 2026-12-08, confirmed with decision 47:
   MIT licence. The viewer ships no weights and fetches them from the hub.
 
 - **GY. No cutoff for the semantic ranking** (decision 84, 2026-12-14,
-  unconfirmed). The scores of E5 Small lie too close together: questions
+  confirmed by the user on 2026-12-15). The scores of E5 Small lie too close together: questions
   without an answer scored 0.79 to 0.82, questions with one from 0.76. So
   the ranking always returns its closest pages, the description of the
   tool says that an excerpt is text of a source, and the agent judges.
 
 - **GZ. The package imports no other package** (decision 84, 2026-12-14,
-  unconfirmed). The proposal let `@okfmono/okf-embeddings` read the index.
+  confirmed by the user on 2026-12-15). The proposal let `@okfmono/okf-embeddings` read the index.
   It takes the pages from the application instead, which reads them with
   `searchDocuments()` and names the index with `indexStamp()`. The MCP
   server takes the ranking as the option `semantic` and knows no model.
@@ -2173,7 +2174,22 @@ The next determination gets the letters HA.
   Store a text digest for preview verification. For older releases keep
   up to 256 verified digest pairs in process memory.
 
-- **HK. Declare live access per skill** (unconfirmed). Accept only
+- **HK. A guide for publishers as a bundle of its own** (2026-12-15,
+  unconfirmed). The user asked for a document that describes the viewer
+  and all its features for people who want to make their OKF bundles
+  available to others, with the advantages over Obsidian as a viewer.
+  It is the bundle `manuals/henniokf-publishing`, "Publishing Bundles
+  with the OKF Viewer", in English like every file of the repository,
+  in the folder Knowledge of both library files. It follows the path of
+  a publisher in eleven pages and points to the OKF Viewer Manual for
+  the details, so that the manual stays the one place of every step. Its
+  images are copies of screenshots of the manual, since a bundle links
+  no file outside itself. The page "Compared with Obsidian" states only
+  what the pages of obsidian.md said on 2026-12-15, cites them as sources
+  of the page, and names where Obsidian is the better choice: writing,
+  no server, a site closed by passwords, and reading comfort.
+
+- **HL. Declare live access per skill** (unconfirmed). Accept only
   `optional` or `required` in `x-okf-mcp`. Keep the offline default and
   extend version 1 descriptors only for declared skills. Use the same
   HTTPS origin and the existing agent identity for each query. Do not

@@ -391,15 +391,25 @@ function kindText(hit: Hit, t: OkfLabels): string {
     : hit.kind;
 }
 
+/** The address of a hit as a reader sees it in the address bar, without a query. */
+function addressText(href: string): string {
+  const path = href.split(/[?#]/)[0];
+  try {
+    return decodeURI(path);
+  } catch {
+    return path;
+  }
+}
+
 /** What tells one hit from another with the same title: bundle and language. */
 const hitKey = (h: Hit) => `${h.bundle}\n${h.language ?? ""}\n${h.title}`;
 
 /**
  * The hits: the title as link, then one line with the language, the bundle
  * and the markers, the excerpt, and behind "Place and type" the place in
- * the outline, the type and the path of the page. Where two hits of a page
+ * the outline, the type and the address of the page. Where two hits of a page
  * of results share title, bundle and language, that part stands open, since
- * only the path tells them apart.
+ * only the address tells them apart.
  */
 export function SearchHits({
   hits,
@@ -453,7 +463,7 @@ export function SearchHits({
               {h.location.length > 0 && " · "}
               {kindText(h, t)}
               {" · "}
-              <span className="okf-hit__path">{h.pageId}</span>
+              <span className="okf-hit__path">{addressText(h.href)}</span>
             </p>
           </details>
         </li>
