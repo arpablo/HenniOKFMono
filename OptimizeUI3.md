@@ -197,12 +197,14 @@ Three ways stood to choose from. The owner chose the first with decision D4:
 
 ### U3. Let readers distinguish similar results
 
-- [ ] In `apps/bundle-viewer/src/app/search/page.tsx` combine query, current scope and filter entry. Show the count and selected filters once. Keep active restrictions removable without reopening the panel. Keep advanced facets closed initially.
-- [ ] In `packages/okf-react/src/search-results.tsx` lead with the title. Give source and language one prominent line, retaining distinguishing edition identifiers. Keep the full bundle name accessible. Do not infer editions by parsing arbitrary names.
-- [ ] Show two or three lines of matching context with highlighted terms and compact trust text. Give warnings room. Move routine document type and full path into expandable details. Do not collapse different sources into one result.
-- [ ] Preserve ranking, pagination, suggestions, search parameters and back navigation. Keep the line above the hits that says when pages with some of the words follow (determination GV), and keep it apart from the count of the hits with every word. For zero results, identify the applied restrictions and offer to clear them. For long questions, preserve the full input.
+- [x] In `apps/bundle-viewer/src/app/search/page.tsx` combine query, current scope and filter entry. Show the count and selected filters once. Keep active restrictions removable without reopening the panel. Keep advanced facets closed initially.
+- [x] In `packages/okf-react/src/search-results.tsx` lead with the title. Give source and language one prominent line, retaining distinguishing edition identifiers. Keep the full bundle name accessible. Do not infer editions by parsing arbitrary names.
+- [x] Show two or three lines of matching context with highlighted terms and compact trust text. Give warnings room. Move routine document type and full path into expandable details. Do not collapse different sources into one result.
+- [x] Preserve ranking, pagination, suggestions, search parameters and back navigation. Keep the line above the hits that says when pages with some of the words follow (determination GV), and keep it apart from the count of the hits with every word. For zero results, identify the applied restrictions and offer to clear them. For long questions, preserve the full input.
 
 **Accept** when the first three Espresso results are distinguishable without opening them. At least four ordinary short results should fit at tablet height on the fixed fixture. Verify a long bilingual title, narrow scope, no matches and restoring the same scroll position after returning from a hit.
+
+**Result, 15 December 2026.** Built as determination HC. Much of the head existed already: the removable chips, the closed facets, the count with the place and the offers after no hit. New are the order of a hit, the line of the button Filter with the chips, and the sentence about filters after no hit. At 820 by 1180 pixels four whole hits for "espresso" fit, from three. Two hits of one bundle with the same title and language, as in a bundle that holds two manuals, show their path, since nothing else tells them apart. Not checked: a long bilingual title on a phone beyond the fixture, and the return from a hit in Safari.
 
 ### U4. Separate destinations from page actions
 

@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-15
+* **Update**: [Searching](details/search.md) says that the chips of the filters stand beside the button Filter.
+
 ## 2026-12-14
 * **Update**: [Reading](details/reading.md) and [Tags and graph](details/tags-and-graph.md) follow the new head of a page, with the type before the tags and one row of buttons.
 
