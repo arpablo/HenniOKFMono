@@ -460,7 +460,8 @@ export function codexCommands(info: MarketplaceInfo, addresses: PluginAddresses)
     "  set -eu",
     `  work=$(mktemp -d "$HOME/${info.name}-plugins.XXXXXXXX")`,
     `  curl -fsS --etag-save "$work/tag" -o "$work/archive.zip" ${addresses.archive}`,
-    '  hash=$(sha256sum "$work/archive.zip")',
+    // macOS ships shasum, most Linux systems sha256sum.
+    '  hash=$(sha256sum "$work/archive.zip" 2>/dev/null || shasum -a 256 "$work/archive.zip")',
     "  hash=${hash%% *}",
     '  echo "\\"$hash\\"" | cmp - "$work/tag"',
     '  root="$work/$hash"',
@@ -543,7 +544,7 @@ export function installInstructions(
     "# Codex",
     "",
     "Codex takes a marketplace from a directory or a Git repository, not from an address. " +
-      "Use Bash with curl 7.68+, sha256sum, cmp and unzip. Each run creates a fresh directory.",
+      "Use Bash with curl 7.68+, sha256sum or shasum, cmp and unzip. Each run creates a fresh directory.",
     "",
     ...fence(codexCommands(info, addresses)),
     "",

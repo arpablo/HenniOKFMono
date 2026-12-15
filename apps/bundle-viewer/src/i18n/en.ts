@@ -440,7 +440,7 @@ export const en = {
     originMissing:
       "Plugin downloads require the administrator to set OKF_URL to the HTTPS origin of the viewer.",
     codexText:
-      "Run this block in Bash with curl 7.68+, sha256sum, cmp and unzip. It keeps earlier copies. If Codex already lists this marketplace, check its registered path before switching.",
+      "Run this block in Bash with curl 7.68+, sha256sum or shasum, cmp and unzip. It keeps earlier copies. If Codex already lists this marketplace, check its registered path before switching.",
     codexAfter: "Then enter /plugins in Codex, choose the marketplace and install a plugin.",
     list: "The plugins",
     marketplace: "Marketplace {name}.",

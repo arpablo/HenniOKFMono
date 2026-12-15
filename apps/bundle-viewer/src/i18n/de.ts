@@ -451,7 +451,7 @@ export const de: Texts = {
     originMissing:
       "Für Plugin-Downloads muss die Administration die HTTPS-Adresse des Viewers in OKF_URL eintragen.",
     codexText:
-      "Führe diesen Block in Bash mit curl ab 7.68, sha256sum, cmp und unzip aus. Ältere Kopien bleiben erhalten. Prüfe bei einem vorhandenen Marketplace vor dem Wechsel den registrierten Pfad.",
+      "Führe diesen Block in Bash mit curl ab 7.68, sha256sum oder shasum, cmp und unzip aus. Ältere Kopien bleiben erhalten. Prüfe bei einem vorhandenen Marketplace vor dem Wechsel den registrierten Pfad.",
     codexAfter:
       "Gib danach in Codex /plugins ein, wähle den Marketplace und installiere ein Plugin.",
     list: "Die Plugins",

@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-15
+* [Skills as plugins](llms/plugins.md) names `shasum` beside `sha256sum` for the Codex block.
 * [Skills as plugins](llms/plugins.md) names the key `x-okf-mcp` behind the labels optional and required MCP.
 * [Skills as plugins](llms/plugins.md) explains offline use and how to cite live and bundled pages separately.
 * [Skills as plugins](llms/plugins.md) explains the version change during migration.

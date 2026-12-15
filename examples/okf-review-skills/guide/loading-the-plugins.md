@@ -3,7 +3,7 @@ type: Guide
 title: Loading the plugins into an agent
 description: The plugins a viewer makes from this bundle, where it offers them, and how Claude Code, Codex or another agent loads them.
 tags: [guide, plugins, agents, claude-code, codex]
-generated: { by: openai:codex, at: "2026-12-15T07:04:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-15T10:30:00Z" }
 x-okf-scp:
   id: urn:uuid:258f9a3c-16fe-43a2-bae8-fc379749a23f
   revision: 3
@@ -77,7 +77,7 @@ Codex takes a marketplace from a folder or a Git repository, not from an
 address. Fetch the zip file, unpack it and name the folder.
 
 Open `/plugins` on your viewer and copy the Codex block into Bash.
-It needs curl 7.68 or later, sha256sum, cmp and unzip. It checks the
+It needs curl 7.68 or later, sha256sum or shasum, cmp and unzip. It checks the
 download against the ETag and prints the new folder under your home
 directory. Keep that folder while Codex uses the marketplace.
 

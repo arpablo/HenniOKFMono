@@ -2139,12 +2139,15 @@ The next determination gets the letters HA.
   only. The name of the marketplace is frozen, since it changes today
   with the title of the library. Decision 86 settles the five choices.
 
-- **HE. Local plugin preview** (unconfirmed). Permit HTTP only for
+- **HE. Local plugin preview** (confirmed by the user on 2026-12-15,
+  with the wish that the block also runs on macOS, where it now falls
+  back to `shasum -a 256`). Permit HTTP only for
   loopback origins. Production requires an explicit origin even for
   a local preview. The Bash instructions use curl to save the ETag and
   check the digest before unpacking into a fresh directory.
 
-- **HF. Prepare releases separately** (unconfirmed). Review in memory
+- **HF. Prepare releases separately** (confirmed by the user on
+  2026-12-15). Review in memory
   using the whole library and an optional map of assigned versions.
   Keep public downloads on the live exporter until the release store
   and migration can preserve existing installations.

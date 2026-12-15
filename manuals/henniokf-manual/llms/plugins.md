@@ -106,7 +106,7 @@ zip file and add the unpacked folder instead.
 **Codex** takes a marketplace from a folder, not from an address.
 
 Open `/plugins` on your viewer and copy the Codex block into Bash.
-It needs curl 7.68 or later, sha256sum, cmp and unzip. It checks the
+It needs curl 7.68 or later, sha256sum or shasum, cmp and unzip. It checks the
 download against the ETag and prints the new folder under your home
 directory. Keep that folder while Codex uses the marketplace.
 

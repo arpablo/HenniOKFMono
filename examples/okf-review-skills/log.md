@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-15
+* **Update**: [Loading the plugins](guide/loading-the-plugins.md) names `shasum` beside `sha256sum`, so that the Codex block runs on macOS.
 * **Update**: [Loading the plugins](guide/loading-the-plugins.md) explains how to switch Codex folders without deleting a copy.
 
 ## 2026-12-11

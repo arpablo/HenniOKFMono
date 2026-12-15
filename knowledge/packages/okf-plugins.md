@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-plugins"
 description: Makes plugins for Claude Code and Codex from the concepts of the types OKF-Skill and OKF-Plugin in the index, with a marketplace, a zip file without a clock and the instructions for an agent.
 tags: [package, plugins, skills, agents, types]
-generated: { by: openai:codex, at: "2026-12-15T09:52:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-15T10:30:00Z" }
 ---
 
 # What it is for
@@ -129,7 +129,8 @@ addresses, the commands of both agents, what to do in another harness,
 and the plugins with their skills.
 
 The Bash block from `codexCommands()` makes a new directory under
-the home directory for each run. It compares the SHA-256 of the download
+the home directory for each run. It computes the SHA-256 with `sha256sum`, or with `shasum -a 256`
+where that is missing, as on macOS. It compares the SHA-256 of the download
 with the strong ETag before unpacking into a folder named by the digest.
 It keeps the previous copy even if registration fails.
 
