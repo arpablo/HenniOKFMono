@@ -185,13 +185,15 @@ Three ways stood to choose from. The owner chose the first with decision D4:
 **Decided: remove.** A mode pays when it changes the page clearly and the reader stays in it. Today it does neither, and a reader of a manual jumps between pages more than he sinks into one. Sharpening is the right choice only if the viewer is to serve long reading on a tablet. The bars that slide away give that reader most of the room without a button to learn. The tasks below are written for "remove".
 
 
-- [ ] In `packages/okf-react/src/reading-layout.tsx` and `page-panel.tsx` remove the context `ReadingMode`, its button in `tools.tsx`, the labels in both label sets and the cases in `e2e/reading-tools.spec.ts`. Keep the drawer and the collapsed state. No page of `manuals/` or `knowledge/` names the mode today. Check again before the change.
-- [ ] Below 1024 pixels let the site header and the context line leave on scrolling down and return on scrolling up or on focus inside them. Respect reduced motion. Preserve skip links. Preserve the current heading when sticky elements change height, and the offset of a section link.
-- [ ] Keep status and warnings. Let a reader reach contents and details at every width without losing the paragraph.
-- [ ] On desktop put the active branch of the outline first. Decision 54 keeps the shortcuts of the bundle as a compact bar under its title, so they stay, with room for five labels. Drop the line "No findings." when there are none, and name the bundle once, over the contents and not again in the breadcrumb. On a tablet use one drawer at a time. Avoid stacking the outline, details and comments over each other.
+- [x] In `packages/okf-react/src/reading-layout.tsx` and `page-panel.tsx` remove the context `ReadingMode`, its button in `tools.tsx`, the labels in both label sets and the cases in `e2e/reading-tools.spec.ts`. Keep the drawer and the collapsed state. No page of `manuals/` or `knowledge/` names the mode today. Check again before the change.
+- [x] Below 1024 pixels let the site header and the context line leave on scrolling down and return on scrolling up or on focus inside them. Respect reduced motion. Preserve skip links. Preserve the current heading when sticky elements change height, and the offset of a section link.
+- [x] Keep status and warnings. Let a reader reach contents and details at every width without losing the paragraph.
+- [x] On desktop put the active branch of the outline first. Decision 54 keeps the shortcuts of the bundle as a compact bar under its title, so they stay, with room for five labels. Drop the line "No findings." when there are none, and name the bundle once, over the contents and not again in the breadcrumb. On a tablet use one drawer at a time. Avoid stacking the outline, details and comments over each other.
 - [ ] Escape closes the innermost open surface first. Preserve unsent comments through mode changes and navigation guards. Respect reduced motion, browser back, direct section URLs and previous/next navigation.
 
 **Accept** when no control of the reading page changes what another one already changes, contents and details open with one activation at 390, 890 and 1440 pixels, the bars return on scrolling up and on keyboard focus, and a section link lands with its heading visible. Check focus after rotation and after closing a panel on touch devices.
+
+**Result, 14 December 2026.** Built as determination HB. A section link landed under the header and the bar before this change, at every width, and lands below them now. The breadcrumb of a desktop keeps the bundle, as determination HA says. Not checked and left open: the order in which Escape closes open surfaces, unsent comments across navigation, one drawer at a time on a tablet, and focus after rotation on a device.
 
 ### U3. Let readers distinguish similar results
 

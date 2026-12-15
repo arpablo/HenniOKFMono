@@ -39,13 +39,12 @@ test.describe("the head of a reading page for an admin", () => {
       "Comment on the whole concept",
       "Page details",
       "Feature on home page",
-      "Reading mode",
     ])
       await expect(row.getByRole("button", { name, exact: true })).toBeVisible();
     expect(await oneRow(page)).toBe(true);
     // No second row of tools stands between the title and the tags.
-    await expect(page.locator("article.okf-page .okf-button")).toHaveCount(3);
-    await expect(row.locator(".okf-button")).toHaveCount(3);
+    await expect(page.locator("article.okf-page .okf-button")).toHaveCount(2);
+    await expect(row.locator(".okf-button")).toHaveCount(2);
 
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(row.getByRole("button", { name: "Bookmark", exact: true })).toBeVisible();
@@ -87,7 +86,7 @@ test("below 1024 pixels the bar names bundle and chapter, and the position stand
 test("a guest sees the row without the tools of an account", async ({ page }) => {
   await page.goto(setup);
   const row = page.locator(".okf-page-head__actions");
-  await expect(row.getByRole("button", { name: "Reading mode" })).toBeVisible();
+  await expect(row.getByRole("button", { name: "Reading mode" })).toHaveCount(0);
   await expect(row.getByRole("button", { name: "Page details" })).toBeVisible();
   await expect(row.getByRole("button", { name: "Bookmark" })).toHaveCount(0);
   await expect(row.getByRole("button", { name: "Feature on home page" })).toHaveCount(0);

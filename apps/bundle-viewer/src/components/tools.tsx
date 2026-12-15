@@ -1,7 +1,6 @@
 "use client";
-import { type ReactNode, useContext, useEffect, useState, useTransition } from "react";
-import { BookIcon, BookmarkIcon, HomeIcon } from "@okfmono/okf-react/icons";
-import { ReadingMode } from "@okfmono/okf-react/page-panel";
+import { type ReactNode, useEffect, useState, useTransition } from "react";
+import { BookmarkIcon, HomeIcon } from "@okfmono/okf-react/icons";
 import { bookmark, visited, rememberSection } from "../app/reading-actions";
 import { toggleFeatured } from "../app/settings/featured-action";
 import type { Texts } from "../i18n/en";
@@ -20,7 +19,6 @@ export function Tools({
   children?: ReactNode;
   state: { admin: boolean; saved: boolean; enabled: boolean; featured?: boolean } | null;
 }) {
-  const mode = useContext(ReadingMode);
   const [pending, start] = useTransition();
   const [error, setError] = useState(false);
   const [saved, setSaved] = useState(state?.saved);
@@ -120,17 +118,6 @@ export function Tools({
           <span className="okf-page-action__label">{featured ? l.unfeature : l.feature}</span>
         </button>
       )}
-      {/* Only where the contents stand in a column: reading mode folds it away. */}
-      <button
-        type="button"
-        className="okf-button okf-page-action max-lg:hidden"
-        aria-pressed={mode.active}
-        title={mode.active ? l.exit : l.mode}
-        onClick={mode.toggle}
-      >
-        <BookIcon />
-        <span className="okf-page-action__label">{mode.active ? l.exit : l.mode}</span>
-      </button>
       {error && (
         <span role="alert" className="text-sm">
           {l.error}

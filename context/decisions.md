@@ -2081,3 +2081,22 @@ The next determination gets the letters HA.
   named "Type and keywords". The image of the measured page starts at
   y=376, 396 and 481 at 1440, 890 and 390 pixels for an admin, from 469,
   530 and 644.
+
+- **HB. Without reading mode, with bars that leave** (decision 85,
+  2026-12-14, unconfirmed). Reading mode of determination GN is removed
+  with its button, its state, Escape and its labels. Below 1024 pixels
+  the header and the reading bar leave upwards once the reader is 200
+  pixels down the page and scrolls down by 8 pixels or more, and return
+  on the first such movement up. They stay while the keyboard focus is
+  in one of them, while a menu or the search of the header is open and
+  while the drawer of the contents is open. The motion takes 200
+  milliseconds and none with reduced motion. `ReadingLayout` sets
+  `data-okf-bars-away` on the root element, and the application moves
+  its header by it, since the header belongs to the application. Found
+  on the way and repaired: a section link landed 16 pixels below the top
+  of the window, under the header and the bar, at every width. The
+  layout now sets the token `--spacing-okf-anchor` to their height and
+  goes to the section of the address again after the first render. The
+  line "No findings." above the contents is gone, and the shortcuts of
+  the bundle are set a little smaller, so that five labels do not touch.
+  The shortcuts stay where decision 54 put them.

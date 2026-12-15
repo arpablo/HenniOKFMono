@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { createContext, useContext, useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import {
   closePagePanel,
@@ -35,7 +35,6 @@ import { SpeechIcon } from "./icons";
  */
 
 /** From this width on the panel can be pinned as a column; the text keeps its width beside it. */
-export const ReadingMode = createContext({ active: false, toggle: () => {} });
 export const PAGE_PANEL_WIDE = "(min-width: 90rem)";
 
 /** The words of the panel. Strings, because they go from the server to the browser. */
@@ -78,8 +77,7 @@ export function useWide(): boolean {
 /** Whether the panel stands as a column: pinned, on a wide screen. */
 export function usePagePanelDocked(): boolean {
   const { pinned } = usePagePanel();
-  const mode = useContext(ReadingMode);
-  return useWide() && pinned && !mode.active;
+  return useWide() && pinned;
 }
 
 /** The button that opens the panel; it is not shown while the panel stands as a column. */
@@ -141,8 +139,7 @@ export function PagePanel({
 }) {
   const pathname = usePathname();
   const state = usePagePanel();
-  const mode = useContext(ReadingMode);
-  const wide = useWide() && !mode.active;
+  const wide = useWide();
   const docked = wide && state.pinned;
   const open = state.openAt === pathname;
   const overlay = open && !docked;
