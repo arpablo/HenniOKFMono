@@ -2101,7 +2101,8 @@ The next determination gets the letters HA.
   the bundle are set a little smaller, so that five labels do not touch.
   The shortcuts stay where decision 54 put them.
 
-- **HC. A hit leads with its title** (plan U3, 2026-12-15, unconfirmed).
+- **HC. A hit leads with its title** (plan U3, 2026-12-15, confirmed by
+  the user on 2026-12-15).
   A hit of the search page shows its title first, then one line with the
   content language, the bundle and the markers, then the excerpt of at
   most three lines. The place in the outline, the type and the path of

@@ -204,7 +204,7 @@ Three ways stood to choose from. The owner chose the first with decision D4:
 
 **Accept** when the first three Espresso results are distinguishable without opening them. At least four ordinary short results should fit at tablet height on the fixed fixture. Verify a long bilingual title, narrow scope, no matches and restoring the same scroll position after returning from a hit.
 
-**Result, 15 December 2026.** Built as determination HC. Much of the head existed already: the removable chips, the closed facets, the count with the place and the offers after no hit. New are the order of a hit, the line of the button Filter with the chips, and the sentence about filters after no hit. At 820 by 1180 pixels four whole hits for "espresso" fit, from three. Two hits of one bundle with the same title and language, as in a bundle that holds two manuals, show their path, since nothing else tells them apart. Not checked: a long bilingual title on a phone beyond the fixture, and the return from a hit in Safari.
+**Result, 15 December 2026.** Built as determination HC, which the user confirmed. Much of the head existed already: the removable chips, the closed facets, the count with the place and the offers after no hit. New are the order of a hit, the line of the button Filter with the chips, and the sentence about filters after no hit. At 820 by 1180 pixels four whole hits for "espresso" fit, from three. Two hits of one bundle with the same title and language, as in a bundle that holds two manuals, show their path, since nothing else tells them apart. Not checked: a long bilingual title on a phone beyond the fixture, and the return from a hit in Safari.
 
 ### U4. Separate destinations from page actions
 
