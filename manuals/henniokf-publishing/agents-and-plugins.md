@@ -3,7 +3,7 @@ type: Guide
 title: Agents and plugins
 description: The MCP server for language models, API keys, the open descriptions for agents, the semantic search, and the skills of a bundle as plugins.
 tags: [publishing, agents, mcp, plugins, search]
-generated: { by: claude-code/2.1.347, at: "2026-12-15T10:00:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-15T11:30:00Z" }
 ---
 
 # Why agents
@@ -61,10 +61,12 @@ Without the variable, the search finds by words only.
 
 # Skills as plugins
 
-When your bundle holds pages of the type `OKF-Skill`, the viewer offers
-them as plugins for Claude Code and Codex ([Beyond plain OKF](beyond-plain-okf.md)).
-The page **Plugins** lists them with the commands for your address.
-Plugins need no account.
+When your bundle holds pages of the type `OKF-Skill`, the viewer makes
+plugins for Claude Code and Codex from them ([Beyond plain OKF](beyond-plain-okf.md)).
+Nothing is offered by itself. As an admin you open **Settings**,
+**Extensions**, **Plugin releases**, read the files of a candidate and
+approve it. The page **Plugins** then lists it with the commands for
+your address. An approved plugin needs no account.
 
 ![The page Plugins](images/plugins.png)
 
@@ -79,5 +81,9 @@ Plugins need no account.
 claude plugin marketplace add https://<subdomain>.<domain>/plugins/marketplace.json
 ```
 
-A change to a skill in your bundle reaches the next download. Claude Code
-fetches plugins over `https` only.
+A change to a skill in your bundle makes a new candidate, which you
+approve as the next version. Claude Code fetches plugins over `https`
+only.
+
+[The MCP server](features/mcp.md) and [Plugins from skills](features/plugins.md)
+describe both in full.

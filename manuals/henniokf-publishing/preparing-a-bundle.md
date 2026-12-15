@@ -94,6 +94,11 @@ conformant with OKF 0.3, and the page of findings says so. Readers see
 the findings too, so a clean bundle also looks cared for. The bundle
 **HenniOKFMono**, page "Finding codes", lists every code.
 
+What readers make of each key is described in full in
+[The reading page](features/reading-page.md),
+[Trust and lifecycle](features/trust-and-lifecycle.md) and
+[Findings](features/findings.md).
+
 > [!TIP]
 > Try a bundle on your own computer before you publish it.
 > `npm run viewer -- <path-to-your-bundle>` opens it at once

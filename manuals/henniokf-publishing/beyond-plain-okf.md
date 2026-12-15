@@ -3,7 +3,7 @@ type: Guide
 title: Beyond plain OKF
 description: Maps, hazards, embeds, skills, plugins and the OKF Structured Concept Profile, with the few lines each needs in a bundle.
 tags: [publishing, extensions, maps, hazards, embeds, skills, profile]
-generated: { by: claude-code/2.1.347, at: "2026-12-15T10:00:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-15T12:20:00Z" }
 ---
 
 # Extensions in short
@@ -26,7 +26,10 @@ is. The admin switches each extension on or off under the gear, then
 
 The bundle **Extension types of the OKF Viewer** specifies the types and
 the embed. The bundle **OKF Structured Concept Profile** specifies the
-profile.
+profile. The folder Features describes each extension in full:
+[Maps](features/maps.md), [Hazards](features/hazards.md),
+[Embeds](features/embeds.md), [Plugins from skills](features/plugins.md)
+and [Concepts with an id](features/concepts.md).
 
 # A map
 
@@ -88,8 +91,9 @@ deep. Readers switch between **Resolved**, the text set in, and
 A skill is a page of instructions for an agent, of the type `OKF-Skill`.
 A bundle with skills gives a plugin named after the bundle. A page of the
 type `OKF-Plugin` that links skills gives a plugin of its own. The
-viewer builds the plugins at each download from the bundle as it is,
-with no build step on your side ([Agents and plugins](agents-and-plugins.md)).
+viewer builds the plugins from the bundle, with no build step on your
+side, and offers them once an admin approved them
+([Agents and plugins](agents-and-plugins.md)).
 
 # Concepts with an id
 

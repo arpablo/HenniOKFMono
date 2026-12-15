@@ -1,93 +1,76 @@
 ---
 type: Guide
 title: What readers get
-description: The start page, the reading page, search, tags, types, the graph, trust marks, languages, comments, ratings and bookmarks, as a reader meets them.
-tags: [publishing, readers, features]
-generated: { by: claude-code/2.1.347, at: "2026-12-15T10:00:00Z" }
+description: Every feature of the viewer at a glance, as readers, signed-in users, agents and you as the admin meet it, with the page of the folder Features that describes it in full.
+tags: [publishing, readers, features, overview]
+generated: { by: claude-code/2.1.347, at: "2026-12-15T11:00:00Z" }
 ---
 
-# The start page
+# A website from your files
 
-A reader who opens the address of the viewer sees the title of your
-library, a large search field and your folders and bundles as cards. A
-card names what is inside and its extent, such as "17 pages". When you
-put one bundle **in focus**, it stands above them for everyone
-([The library](the-library.md)). A viewer with exactly one bundle and no
-folder opens that bundle at once.
+The viewer turns each bundle into a website. Every page of the bundle
+gets its own address, the folders become a table of contents, and the
+front matter becomes the head of the page with its marks of trust and
+lifecycle. Nothing has to be converted, uploaded or built, and the
+bundle stays as you wrote it.
 
-![The start page with the folders of the library](images/start-page.png)
+![The start page with a bundle in focus](images/featured.png)
 
-# The reading page
+# For every reader, without an account
 
-Every page of your bundle becomes a web page with an address of its own,
-`/bundles/<bundle>/read/<path>`, which readers can link to and share.
+| Feature | In short | In full |
+| --- | --- | --- |
+| Start page | the title of your library, a bundle in focus, a search field, folders and bundles as cards | [Start page and folders](features/start-page-and-folders.md) |
+| Folder pages | one address per folder, with its own search and tag cloud | [Start page and folders](features/start-page-and-folders.md) |
+| Welcome page | an introduction to the viewer for a first visit | [Start page and folders](features/start-page-and-folders.md) |
+| Reading page | contents, head with type, tags and actions, text with images, alerts and footnotes, a panel of details, Previous and Next | [The reading page](features/reading-page.md) |
+| Phone | contents and details slide in, header and bar leave while reading | [The reading page](features/reading-page.md) |
+| Search | across all bundles or chosen folders, with suggestions, filters and "Current only" | [Search](features/search.md) |
+| Tags, types, graph | clouds of your keywords and types, a graph of every bundle and of every page | [Tags, types and the graph](features/tags-types-graph.md) |
+| Trust and lifecycle | Human-reviewed, Machine-confirmed, Unverified, Draft, Deprecated, Due for review, with the provenance | [Trust and lifecycle](features/trust-and-lifecycle.md) |
+| Findings | what in a bundle does not follow OKF, per bundle and per page | [Findings](features/findings.md) |
+| Maps | a second order of the pages, such as a reading path | [Maps](features/maps.md) |
+| Hazards | safety messages as boxes on every page they belong to | [Hazards](features/hazards.md) |
+| Embeds | a text written once, shown in several places | [Embeds](features/embeds.md) |
+| Concepts with an id | copies, translations, relations and newer revisions across bundles | [Concepts with an id](features/concepts.md) |
+| Plugins | the skills of your bundles as plugins for Claude Code and Codex | [Plugins from skills](features/plugins.md) |
+| Languages | the interface in English and German, the bundle in its own language | below |
 
-- On the left stands the table of contents of the bundle, built from
-  the `index.md` of its folders. A map of the bundle can offer a second
-  order ([Beyond plain OKF](beyond-plain-okf.md)).
-- The page shows its breadcrumb, title, type, tags and description,
-  then the badges of trust and lifecycle, the text, and **Previous** and
-  **Next** in the order of the contents.
-- **About the page** opens a panel with the details of the front
-  matter, the sources, who generated and verified the page, the pages
-  that link to it, and a small graph of its neighbours.
-- Images open large with a click. Tables, code, footnotes and the boxes
-  of GitHub alerts such as `> [!WARNING]` are shown as such.
-- On a phone the contents and the panel slide in from the sides.
+# For signed-in readers
 
-![A page of a bundle](images/reading-page.png)
+| Feature | In short | In full |
+| --- | --- | --- |
+| Comments | on a paragraph, a table, an image or the whole page, with replies | [Comments](features/comments.md) |
+| Ratings and favorites | one to five stars, and a list of the best-rated pages | [Ratings, favorites, bookmarks and history](features/ratings-and-reading-lists.md) |
+| Bookmarks and history | private bookmarks, and a reading history the reader switches on | [Ratings, favorites, bookmarks and history](features/ratings-and-reading-lists.md) |
+| Own layout | one of the layouts for their own browser | [Layouts](features/layouts.md) |
+| Account | password, passkeys, e-mail address | [Accounts and sign-up](features/accounts.md) |
 
-# Trust and lifecycle
+# For agents
 
-Your front matter turns into marks a reader understands at a glance.
+| Feature | In short | In full |
+| --- | --- | --- |
+| MCP server | tools to search, read, cite and comment, with trust and findings | [The MCP server](features/mcp.md) |
+| Open descriptions | `/agents.md`, `/llms.txt`, `/openapi.json` | [The MCP server](features/mcp.md) |
+| Semantic search | pages close in meaning, also across languages | [Search](features/search.md) |
 
-![The badge below the title](images/badges.png)
+# For you as the admin
 
-| Mark | Comes from |
-| --- | --- |
-| Human-reviewed | a person (`human:...`) in `verified` after the last change |
-| Machine-confirmed | a process or team in `verified` after the last change |
-| Unverified | no verification after the last change |
-| Draft | `status: draft` |
-| Deprecated, with a link to the successor | `status: deprecated` and `superseded_by` |
-| Due for review | the date in `stale_after` has passed |
-
-A bundle in which no page has `generated` or `verified` shows no trust
-badges at all. The marks are advice and never hide a page.
-
-# Finding things
-
-- **Search** finds words in the title, description, tags and text of
-  every page, by their beginning. It can look in every bundle, in one
-  bundle or in chosen folders. Filters narrow it by type, status, trust
-  and review, and **Current only** leaves out deprecated pages.
-- **Tags** and **Types** show clouds of your keywords and types, for
-  every bundle, one bundle or a folder.
-- **Graph** draws every page of a bundle as a dot and every link as a
-  line, coloured by type.
-- Each bundle has a page of **findings** that lists what in it does not
-  follow OKF. Readers see it too.
+| Feature | In short | In full |
+| --- | --- | --- |
+| Sources and status | Git repositories, directories and zip files, read every minute or at once | [Settings for the admin](features/settings.md), [Sources and updates](sources-and-updates.md) |
+| Folders and focus | the title of the library, folders with cover images, one bundle in focus | [Settings for the admin](features/settings.md), [The library](the-library.md) |
+| Layouts | four layouts and an editor for your own, with your name and colours | [Layouts](features/layouts.md) |
+| Extensions | each switched on or off for the whole viewer | [Settings for the admin](features/settings.md) |
+| Accounts | roles, sign-up with e-mail and approval, API keys | [Accounts and sign-up](features/accounts.md) |
+| Guests | whether guests see comments and choose a layout | [Settings for the admin](features/settings.md) |
+| Comments of everyone | answer, archive, reopen | [Comments](features/comments.md) |
 
 # Languages
 
-The interface speaks English and German and follows the browser until
-the reader chooses. The text of your bundle stays in the language you
-wrote it in. A bundle that follows the OKF Structured Concept Profile
-can lead from a page to its translations ([Beyond plain OKF](beyond-plain-okf.md)).
-
-# What signed-in readers add
-
-| Feature | What it does |
-| --- | --- |
-| Comments | a comment on a paragraph, list item, table, heading or image, or on the whole page, with replies. Your feedback channel |
-| Ratings | one to five stars at the end of a page. Everybody sees the average |
-| Favorites | the pages a reader rated highly, across every bundle |
-| Bookmarks | private bookmarks of pages, without a rating |
-| Reading history | off until the reader switches it on, then the last 50 pages and where they stopped reading |
-| Own layout | one of the layouts of the viewer for their own browser |
-
-Who may do which of these is yours to decide
-([People and access](people-and-access.md)).
-
-The **OKF Viewer Manual**, folders Guests and Users, describes each of
-these features in full.
+The interface speaks English and German. It follows the language of the
+browser until the reader chooses with **EN | DE** in the header, and
+keeps that choice for a year. The text of your bundle stays in the
+language you wrote it in. A bundle with the OKF Structured Concept
+Profile leads from a page to its translations in other bundles, and the
+search names the language of every hit.

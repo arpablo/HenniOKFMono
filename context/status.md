@@ -3,6 +3,13 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-15. PL07
+
+The Viewer shows optional and required MCP access before download.
+The release checks, archives and live read tests cover determination HL.
+The [client tests](../test-support/plugins/clients.md) distinguish
+installation and tool access from model invocation.
+
 ## 2026-12-06: the baseline
 
 - **Workspace:** npm workspaces `packages/*` and `apps/*`; one
@@ -1008,6 +1015,78 @@ Obsidian Publish, and a checklist. It stands in the folder Knowledge of
 that was seeded earlier, an admin adds it to its folder at
 `/settings/folders`. Determination HK.
 
+## 2026-12-15: the guide for publishers in full, pictures anew
+
+On the user's request the guide `manuals/henniokf-publishing` gains the
+folder `features/` with seventeen pages, one per area of the viewer,
+from the start page to the settings. "What readers get" became an
+overview of every feature with links there. `scripts/manual-screenshots.mjs`
+was broken by the repeated password of the forms and showed the welcome
+page in place of the start page. It is repaired, takes eleven pictures
+for the guide alone, and its run renewed the pictures of the manual and
+the quickstart. The pictures of the article `introducing-henniokf` were
+left as they are, since the article is published elsewhere.
+
+## Plugin distribution
+
+[The specification](../plugin-distribution.md) and
+[implementation plan](../plugin-distribution-plan.md) describe sharing
+one Viewer URL with Claude Code and Codex users. The Editor remains
+separate. Decision 86 records the five approved choices.
+
+PL00 uses the configured origin and preserves previous Codex downloads.
+The [PL01 matrix](../test-support/plugins/clients.md) records local CLI
+installations and open checks.
+
+PL02 now prepares versioned archives for review without changing public
+downloads. Both CLIs installed the two local examples. A new Codex app
+server reported three and two enabled skills respectively. Hosted
+Claude checks, interactive sessions and the Editor contract remain open.
+
+PL03 adds an opt-in release store, admin review and versioned ZIPs.
+Both Docker backup paths include the store. PL04 still needs the shared
+resolver, legacy rewrites, descriptors and latest redirect. Keep live
+deployments on the existing configuration until PL06 migration.
+
+PL04 adds the first landing page, installation documents, a temporary
+redirect and a proxy rewrite for old file paths. PL05 covers the client
+instructions on the page, copying the link, the file inventory and the
+remaining client checks. The trial still requires explicit activation.
+
+PL05 provides the bilingual plugin page with copy fallback, a verified
+file list and keyboard-accessible instructions. Both CLIs installed,
+updated, reverted and removed a local example. Public HTTPS registration,
+desktop use and model invocation are still open. PL06 starts with a
+migration inventory and dry run.
+
+PL06 has a local migration and recovery rehearsal, including measured
+standalone delivery and legacy URL checks. See
+[the report](../test-support/plugins/recovery.md). Actual client owners,
+VPS measurements and the production rollout remain unverified.
+
+An admin can block one older version of a plugin at `/settings/plugins`
+(determination HM). The Codex block falls back to `shasum` on macOS. The
+user confirmed the determinations HE to HJ and HL on 2026-12-15.
+
+## 2026-12-15: plugins only after approval
+
+Decision 87 removes what served a state before the releases. The viewer
+offers approved plugins only. The export without approval, the switch
+`OKF_PLUGIN_RELEASES`, the report and batch import of earlier plugins and
+`pluginsRoute()` are gone. An approval works over HTTP on the loopback
+host (determination HN). To suspend downloads an admin switches the
+extension off. On a deployed viewer the plugins disappear with this
+version until an admin approves them. The measurements in
+[the report](../test-support/plugins/recovery.md) were taken with the
+batch import and were not repeated. Still untested: Claude Code against a
+public HTTPS marketplace with `archive` and `sha256`.
+
+The functions of `@okfmono/okf-plugins` that built plugins without a
+review (`pluginsOf()`, `pluginsOfBundle()`, `pluginArchive()`,
+`marketplaceFiles()`, `marketplaceArchive()`) are removed as well, at the
+user's word on 2026-12-15. Their tests use `pluginCandidates()`,
+`pluginFiles()`, `assembleMarketplace()` and `zipFiles()`.
+
 ## 2026-12-15: which bundles guests and users see
 
 The admin gives each bundle a level on `/settings/visibility`:
@@ -1019,5 +1098,5 @@ temporary views per connection (`scope` of `@okfmono/okf-index`), and the
 viewer runs every page, route and action with the scope of its account
 (`bundle-visibility` of `@okfmono/okf-next`). Comments, ratings and saved
 pages on a hidden bundle stay stored and unseen. The levels stand in
-`visibility.json` of the data directory. Decision 86, determination HO.
+`visibility.json` of the data directory. Decision 88, determination HO.
 `npm run check` 647 tests, browser tests 114.

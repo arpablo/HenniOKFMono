@@ -259,6 +259,59 @@ defaults that the manual names under Settings. `OKF_LIBRARY` is read only on
 the very first start: the library then lies in the data directory as
 `library.json`, and the admin changes it in the browser.
 
+Plugins take every address from `OKF_URL`: the HTTPS origin without a
+path, credentials or query. The Viewer uses that origin for plugin links
+even behind a proxy. Without a valid origin in production, `/plugins`
+explains the setting and plugin downloads return 404. On your own
+computer `OKF_URL` may be `http://localhost:3382`, and a development
+server uses that address without the setting.
+
+### Approving plugins
+
+The Viewer offers a plugin only after an admin approved it. Enable
+Skills and plugins at `/settings/extensions` and open
+`/settings/plugins` as an admin. The page lists every candidate with its
+files and its findings. Review the files before approving. An approval
+makes them public under `/plugins`. The first approval fixes the
+marketplace name and the origin. A later change of a source makes a new
+candidate, which waits for its own approval. The first version of a
+plugin is 1.0.0, and every approval raises the last number by one.
+
+Allow 16 MiB per ZIP and 64 MiB for the combined marketplace, plus room
+for five versions per plugin, their source texts, SQLite journals and
+backups. Both Docker backup methods include `plugin-releases/store.sqlite`
+under `OKF_DATA`. Restore the whole data directory with the Viewer stopped.
+
+The Viewer logs failed actions as `Plugin release` with the error class.
+For the history, inspect a restored copy of the database with SQLite.
+
+```sql
+SELECT revision, at, actor, action, id, version, digest FROM events
+ORDER BY revision DESC;
+```
+
+For bad content, activate the last good version under Plugin releases.
+That changes the current selection. Retained version URLs stay
+available. Then block the bad version there. Its files are deleted for
+good and its addresses return 404, while the plugin and its other
+versions stay. A rename or withdrawal permanently retires the old id and
+blocks its downloads, including pinned versions. Previously downloaded
+copies remain with their owners.
+
+To suspend every download, switch Skills and plugins off at
+`/settings/extensions`. The catalog and the pinned ZIPs then return 404,
+and the store stays as it is. If storage fails, do that first. Stop the
+Viewer for a restore. Check free space, restore the latest good backup,
+and repeat later withdrawals before switching the extension on again.
+
+See the [rehearsal of backup and recovery](test-support/plugins/recovery.md)
+for measurements and the [client instructions](manuals/henniokf-manual/llms/plugins.md)
+for changing versions.
+After a store exists, unsetting the flag also blocks downloads. Restore
+`1` and the original origin to resume. Keep the store and the flag together
+when moving the instance. Older Viewer builds ignore the flag and can
+expose live content again. Disable Skills and plugins before downgrading.
+
 Whoever can read `docker/.env` knows the tokens, hence `chmod 600`. The
 file stays on the VPS and is never committed (`.gitignore` lists it).
 
@@ -481,8 +534,8 @@ of `docker/backup.sh` below.
 
 Where there is a terminal, `docker/backup.sh` does the same through cron.
 It writes an archive of everything that is not derived to
-`/srv/okf-bundle-viewer-backup`, copies the database of the accounts with the
-backup function of SQLite inside the running container, checks the copy,
+`/srv/okf-bundle-viewer-backup`, copies the account and plugin databases with the
+backup function of SQLite inside the running container, checks each copy,
 and removes archives older than 14 days:
 
 ```bash

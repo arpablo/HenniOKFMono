@@ -487,7 +487,26 @@ On 2026-12-06:
     sections "Next" leave the eight pages of `henniokf-quickstart` that
     end with them. Determination HA.
 
-86. **The admin decides which bundles guests and users see** (2026-12-15):
+86. **Plugin distribution** (2026-12-15). Keep authoring in a separate
+    Editor. At migration approve the existing public plugins once and
+    freeze the marketplace name. Start unversioned plugins at 1.0.0
+    and increment the patch for approved changes. Keep five approved
+    versions. Defer a Git marketplace for Codex. See section 9 of
+    [the specification](../plugin-distribution.md).
+
+87. **No relics, plugins only after approval** (2026-12-15). The user:
+    the application is not in productive use yet, and whatever exists
+    only as a relic can go. Asked how far, the user chose to remove the
+    export without approval as well. So the viewer offers a plugin only
+    after an admin approved it, also on one's own computer and on the
+    VPS. Gone are the switch `OKF_PLUGIN_RELEASES` with its three modes,
+    the report and the batch import of the plugins of before, the
+    matching of old names, and the cache for stores of an older format.
+    This replaces "at migration" in points 1 and 3 of decision 86: there
+    is no migration, the first approval freezes the name of the
+    marketplace. It also replaces the second half of HF and all of HJ.
+
+88. **The admin decides which bundles guests and users see** (2026-12-15):
     the user asked that the admin can set which bundles guests and users
     may see, with agents treated like users. Determination HO.
 
@@ -2068,7 +2087,7 @@ On 2026-12-08, confirmed with decision 47:
 The next determination gets the letters HA.
 
 - **HA. The one row of actions of a reading page** (decision 85,
-  2026-12-14, unconfirmed). The plan asked for one row and for icons at
+  2026-12-14, confirmed by the user on 2026-12-15). The plan asked for one row and for icons at
   narrow widths. The row did not fit the 46rem of the page with every
   word, least of all in German, so three things were settled while
   building. Bookmark, feature and reading mode show an icon at every
@@ -2088,7 +2107,7 @@ The next determination gets the letters HA.
   530 and 644.
 
 - **HB. Without reading mode, with bars that leave** (decision 85,
-  2026-12-14, unconfirmed). Reading mode of determination GN is removed
+  2026-12-14, confirmed by the user on 2026-12-15). Reading mode of determination GN is removed
   with its button, its state, Escape and its labels. Below 1024 pixels
   the header and the reading bar leave upwards once the reader is 200
   pixels down the page and scrolls down by 8 pixels or more, and return
@@ -2123,6 +2142,62 @@ The next determination gets the letters HA.
   whole hits for "espresso" fit, from three, and the first starts at
   y=344, from 388. On a phone two fit, from one.
 
+- **HD. Plugin distribution from a shared URL** (proposed). Keep
+  authoring in the separate Editor application as requested. The
+  Viewer would serve a landing page, an install descriptor and
+  approved versioned archives. The single-plugin Codex marketplace,
+  release store and publication workflow await review. See
+  [the specification](../plugin-distribution.md).
+  Revised on 2026-12-15 after a check against the code and the
+  documentation of both clients. Restricted releases are out of scope
+  until the Viewer can restrict a bundle, since every page is open
+  today. The version of a release stands in the manifest of the archive
+  only. The name of the marketplace is frozen, since it changes today
+  with the title of the library. Decision 86 settles the five choices.
+
+- **HE. Local plugin preview** (confirmed by the user on 2026-12-15,
+  with the wish that the block also runs on macOS, where it now falls
+  back to `shasum -a 256`). Permit HTTP only for
+  loopback origins. Production requires an explicit origin even for
+  a local preview. The Bash instructions use curl to save the ETag and
+  check the digest before unpacking into a fresh directory.
+
+- **HF. Prepare releases separately** (confirmed by the user on
+  2026-12-15). Review in memory
+  using the whole library and an optional map of assigned versions.
+  Keep public downloads on the live exporter until the release store
+  and migration can preserve existing installations.
+
+- **HG. Store plugin archives in SQLite** (confirmed by the user on
+  2026-12-15, with the lock after the store exists). Commit both
+  archives, the catalog, selection and audit record in one transaction.
+  Limit each archive to 16 MiB and the catalog to 64 MiB. Enable the
+  trial explicitly with `OKF_PLUGIN_RELEASES=1` on a separate HTTPS origin.
+  Keep retired ids reserved. Run browser settings tests after style tests
+  because both change the layout seen by other sessions.
+
+- **HH. Preserve plugin file addresses through a rewrite** (confirmed by
+  the user on 2026-12-15).
+  Use `/api/plugin-files/<file>` internally and advertise only public paths.
+  Use an uncached 307 for the latest plugin ZIP. Both installation documents
+  are uncached and downloads still revalidate against the active selection.
+
+- **HI. Share the current approval and install a pinned copy** (confirmed
+  by the user on 2026-12-15, with the wish that one version can be
+  blocked, see HM).
+  Use the single-plugin marketplace ZIP for both tested CLI paths. Keep
+  public HTTPS registration for Claude Code marked as unverified. Limit
+  the preview text to 8192 UTF-16 code units per file and 65536 per page.
+  List every file even if its preview would exceed the limit.
+
+- **HJ. Rehearse initial publication in memory** (confirmed by the user
+  on 2026-12-15). Show a
+  read-only report in live mode, then require a managed instance, a fresh
+  report, an admin session and confirmation of backup for the batch.
+  Block incomplete sources and exclude mismatched legacy addresses.
+  Store a text digest for preview verification. For older releases keep
+  up to 256 verified digest pairs in process memory.
+
 - **HK. A guide for publishers as a bundle of its own** (2026-12-15,
   unconfirmed). The user asked for a document that describes the viewer
   and all its features for people who want to make their OKF bundles
@@ -2138,7 +2213,43 @@ The next determination gets the letters HA.
   of the page, and names where Obsidian is the better choice: writing,
   no server, a site closed by passwords, and reading comfort.
 
-- **HO. Three levels of visibility per bundle** (decision 86, 2026-12-15,
+- **HL. Declare live access per skill** (confirmed by the user on
+  2026-12-15). Accept only
+  `optional` or `required` in `x-okf-mcp`. Keep the offline default and
+  extend version 1 descriptors only for declared skills. Use the same
+  HTTPS origin and the existing agent identity for each query. Do not
+  register a connection or grant access during installation.
+
+- **HM. Blocking one version of a plugin** (confirmed by the user on
+  2026-12-15). The
+  user chose with HI that a bad version can be blocked without giving up
+  the id of the plugin. How: an admin blocks an older version at
+  `/settings/plugins`. The selected version cannot be blocked, another
+  one is activated first. The bytes of the blocked version are deleted
+  and cannot be restored, its identity and digest stay like after
+  pruning, and its number stays taken, so the next approval counts on
+  from the newest number. The pinned addresses of the version answer 404.
+  The event `block` names the version that left.
+
+- **HN. Releases without the old export** (decision 87, confirmed by the
+  user on 2026-12-15). What followed from removing the export without approval.
+  The origin of a release may be HTTP on the loopback host, so that the
+  approval works on one's own computer and in the tests, and a
+  development server without `OKF_URL` uses its own address
+  (`releaseBase()`). Before the first approval `/plugins` says that no
+  plugin is released yet and the file addresses answer 404. The reading
+  page shows the tool "Plugins" and the line on a skill only for approved
+  plugins. Downloads are suspended by switching the extension off, since
+  the switch is gone. `pluginsRoute()` of `@okfmono/okf-next` is removed.
+  `pluginsOf()`, `pluginArchive()` and `marketplaceArchive()` of
+  `@okfmono/okf-plugins` are removed too, at the user's word on
+  2026-12-15, and with them `pluginsOfBundle()` and `marketplaceFiles()`,
+  which only they and the tests used. `claudeMarketplace()` takes the
+  digest of a plugin from its caller. A candidate still
+  carries the version counted from the revisions (`versionOf()`), which
+  the review replaces by the assigned one: whether it goes is open.
+
+- **HO. Three levels of visibility per bundle** (decision 88, 2026-12-15,
   unconfirmed). Each bundle has one level: "Everyone" (guests too, the
   default for every bundle, also a new one), "Signed-in accounts" (users,
   agents and admins) or "Admins only". An admin sees every bundle, whatever
@@ -2161,4 +2272,6 @@ The next determination gets the letters HA.
   come back when the bundle is visible again. A page of a visible bundle
   that embeds a page of a hidden one shows the embed as unresolved.
   Folders are not levelled themselves: a folder shows the bundles the
-  reader sees.
+  reader sees. An approved plugin follows the bundle it was made from: it is
+  missing for a reader who may not see that bundle, and the archive of the
+  whole marketplace is offered only to a reader who sees every plugin.

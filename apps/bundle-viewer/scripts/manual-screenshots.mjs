@@ -30,6 +30,8 @@ const QUICK = path.join(ROOT, "manuals/henniokf-quickstart/images");
 const MANUAL = path.join(ROOT, "manuals/henniokf-manual/images");
 /** The article takes a picture of the handbooks when it already holds one of that name. */
 const ARTICLE = path.join(ROOT, "manuals/introducing-henniokf/images");
+/** The guide for publishers takes a picture of the handbooks in the same way, and has its own. */
+const PUBLISH = path.join(ROOT, "manuals/henniokf-publishing/images");
 const TOKEN = crypto.randomBytes(24).toString("hex");
 const PASSWORD = crypto.randomBytes(12).toString("hex");
 const DATA = fs.mkdtempSync(path.join(os.tmpdir(), "okf-screenshots-"));
@@ -64,8 +66,10 @@ async function start() {
 
 /** Saves a picture into the folders of the handbooks that name it. */
 function save(name, buffer, ...folders) {
-  if (!folders.includes(ARTICLE) && fs.existsSync(path.join(ARTICLE, `${name}.png`))) {
-    folders.push(ARTICLE);
+  for (const extra of [ARTICLE, PUBLISH]) {
+    if (!folders.includes(extra) && fs.existsSync(path.join(extra, `${name}.png`))) {
+      folders.push(extra);
+    }
   }
   for (const folder of folders) {
     fs.mkdirSync(folder, { recursive: true });
@@ -100,6 +104,15 @@ const shot = async (page, name, folders, options = {}) =>
 const element = async (locator, name, folders) =>
   save(name, await locator.screenshot({ animations: "disabled" }), ...folders);
 
+/** A picture that only the guide for publishers needs: a failure is reported, not fatal. */
+async function optional(name, work) {
+  try {
+    await work();
+  } catch (error) {
+    console.log(`${name}: skipped (${String(error).split("\n")[0]})`);
+  }
+}
+
 async function signIn(page, username) {
   await open(page, "/sign-in");
   const form = page.getByRole("form", { name: "Sign in" });
@@ -119,6 +132,8 @@ async function main() {
       reducedMotion: "reduce",
       locale: "en-US",
     });
+    // A first visit is led to the welcome page once: the pictures show the start page.
+    await context.addCookies([{ name: "okf-welcome", value: "seen", url: BASE }]);
     const page = await context.newPage();
     const both = [QUICK, MANUAL];
 
@@ -203,6 +218,25 @@ async function main() {
     await shot(page, "map-contents", [MANUAL]);
     await open(page, "/plugins");
     await shot(page, "plugins", [MANUAL]);
+    await optional("welcome", async () => {
+      await open(page, "/welcome");
+      await shot(page, "welcome", [PUBLISH]);
+    });
+    await optional("findings", async () => {
+      await open(page, "/bundles/faulty-okf/findings");
+      await shot(page, "findings", [PUBLISH]);
+    });
+    await optional("embed", async () => {
+      await open(page, "/bundles/faulty-scp/read/embeds/deep-1");
+      await page.locator(".okf-embed").first().waitFor();
+      await shot(page, "embed-resolved", [PUBLISH]);
+      await open(page, `${SCP}/operation/preheating-cups`);
+      await page
+        .locator("[data-okf-hazard]")
+        .last()
+        .evaluate((n) => n.scrollIntoView({ block: "center" }));
+      await shot(page, "embed-hazard", [PUBLISH]);
+    });
 
     // The phone.
     const phone = await browser.newContext({
@@ -227,7 +261,8 @@ async function main() {
     await first.getByLabel("Username").fill("anna.berg");
     await shot(page, "first-admin", both);
     await first.getByLabel("Setup token").fill(TOKEN);
-    await first.getByLabel("Password").fill(PASSWORD);
+    await first.locator('input[name="password"]').fill(PASSWORD);
+    await first.locator('input[name="passwordRepeat"]').fill(PASSWORD);
     await first.getByRole("button", { name: "Create" }).click();
     await page.locator("main").getByRole("status").waitFor();
     await signIn(page, "anna.berg");
@@ -244,6 +279,7 @@ async function main() {
       await create.getByLabel("Name", { exact: true }).fill(name);
       await create.getByLabel("Username").fill(username);
       await create.getByLabel("Initial password").fill(PASSWORD);
+      await create.getByLabel("Repeat the password").fill(PASSWORD);
       await create.getByLabel("Role").selectOption(role);
       await create.getByRole("button", { name: "Create" }).click();
       await create.getByRole("status").waitFor();
@@ -269,6 +305,21 @@ async function main() {
     await shot(page, "layout", both);
     await open(page, "/status");
     await shot(page, "status", [MANUAL]);
+    await optional("guests", async () => {
+      await open(page, "/settings/access");
+      await shot(page, "guests", [PUBLISH]);
+    });
+    await optional("style-editor", async () => {
+      await open(page, "/settings/styles/customize");
+      await shot(page, "style-editor", [PUBLISH]);
+    });
+    await optional("featured", async () => {
+      await open(page, `${READ}/cleaning-and-care/descaling`);
+      await page.getByRole("button", { name: "Feature on home page" }).click();
+      await page.getByRole("button", { name: "Remove from home page" }).waitFor();
+      await open(page, "/");
+      await shot(page, "featured", [PUBLISH]);
+    });
 
     // Commenting and rating, as a user.
     const reader = await browser.newContext({
@@ -277,6 +328,7 @@ async function main() {
       reducedMotion: "reduce",
       locale: "en-US",
     });
+    await reader.addCookies([{ name: "okf-welcome", value: "seen", url: BASE }]);
     const user = await reader.newPage();
     await signIn(user, "ben");
     await open(user, `${READ}/cleaning-and-care/descaling`);
@@ -306,6 +358,28 @@ async function main() {
     await shot(user, "favorites", [MANUAL]);
     await open(user, "/account");
     await shot(user, "account", both, { fullPage: true });
+    await optional("reading-lists", async () => {
+      await open(user, "/favorites");
+      await user.getByRole("button", { name: "Enable history" }).click();
+      await user.getByRole("button", { name: "Pause history" }).waitFor();
+      await open(user, `${READ}/operation/frothing-milk`);
+      await user.getByRole("button", { name: "Bookmark" }).click();
+      await user.getByRole("button", { name: "Remove bookmark" }).waitFor();
+      await user.waitForTimeout(1500);
+      await open(user, `${READ}/cleaning-and-care/descaling`);
+      await user.waitForTimeout(1500);
+      await open(user, "/favorites");
+      await shot(user, "reading-lists", [PUBLISH], { fullPage: true });
+    });
+    await optional("own-layout", async () => {
+      await open(user, "/layout");
+      await user.locator('[data-style-card="tide"] label').click();
+      await user.getByRole("button", { name: /^Use for me/ }).click();
+      await user.getByRole("status").filter({ hasText: "Your choice" }).first().waitFor();
+      await shot(user, "own-layout", [PUBLISH]);
+      await open(user, "/");
+      await shot(user, "tide-home", [PUBLISH]);
+    });
     await reader.close();
 
     // The admin sees every comment.

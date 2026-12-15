@@ -360,11 +360,81 @@ export const en = {
     about: "About this viewer",
     endAlt: "A stack of white pages tied crosswise with steel bands, on walnut",
   },
+  pluginPage: {
+    live: "Live knowledge access",
+    required: "MCP required",
+    optional: "MCP optional",
+    invalid: "Live access unavailable. Check the declaration and HTTPS settings.",
+    transfer:
+      "Installation grants no access. Configure an agent key separately in your client. With your consent, search sends query terms and read_page sends a bundle and route to this Viewer.",
+    missing:
+      "Offline or after revocation, current pages and later changes are unavailable. Stop required live checks. Optional skills can use the bundled snapshot. Cite its version and path separately from live page URIs and dates.",
+
+    share: "Share this release page",
+    copy: "Copy link",
+    copied: "Link copied.",
+    manual: "Copy the selected link manually.",
+    source: "Source",
+    contents: "Skills and files",
+    files: "Files in the plugin ZIP",
+    partial: "Preview shortened. The ZIP contains the full text.",
+    installation: "Installation",
+    client: "Choose a client",
+    other: "Other client",
+    unsupported:
+      "Check whether your client supports this format. You can download and review the files manually. Opening this page installs nothing.",
+    download: "Download and verify",
+    single: "Marketplace with this plugin only",
+    verify:
+      "Check the byte count and SHA-256 below before extracting. Reject unexpected paths or links. Use a new folder for each version and keep the previous one.",
+    register: "Register the folder",
+    directory:
+      "In Bash, open the extracted folder containing .agents and .claude-plugin. Registration alone leaves the plugin uninstalled.",
+    install: "Install and check",
+    check: "Check the version in the list. Start a new session and check the skills above.",
+    updates: "Update or restore a version",
+    restore:
+      "Verify the new folder first. To change versions, remove only this installation and its registration. Repeat the steps above from the new folder. To go back, repeat with the saved folder.",
+    online: "Alternative for the whole marketplace via HTTPS",
+    trial:
+      "This path is unverified on a public server. It follows the current approval. If you need this exact version, use the ZIP instead.",
+    archives: "Downloads and checksums",
+    plugin: "Plugin files only",
+    whole: "Entire marketplace, including plugins outside this view",
+    agents: "For agents",
+  },
+  releases: {
+    title: "Plugin releases",
+    notice:
+      "Approval publishes the exact files shown here. Review each skill and its references before publishing.",
+    pending: "Candidates for review",
+    current: "Release status",
+    saved: "Change saved.",
+    failed:
+      "Could not save. Check the current version, origin and archive size before retrying.",
+    inspect: "Review files and checksums",
+    approve: "Approve and publish",
+    published: "Published",
+    deprecated: "Deprecated. Use",
+    withdrawn: "Withdrawn",
+    renamed: "Replaced by",
+    rollback: "Activate version",
+    block: "Block one version",
+    blockWarning:
+      "The files of this version are deleted and its address answers 404. This cannot be undone. The plugin and its other versions stay.",
+    successor: "Successor",
+    deprecate: "Mark as deprecated",
+    rename: "Retire ID and redirect clients to successor",
+    withdraw: "Withdraw all versions",
+    warning: "All download links stop working. This ID cannot be reused.",
+    force: "Request removal of withdrawn plugins from Claude Code installations on refresh",
+    save: "Save removal policy",
+    publicIntro: "Download the approved skills and references of this marketplace.",
+    empty:
+      "No plugin is released yet. An admin approves plugins under Settings, Extensions, Plugin releases.",
+  },
   plugins: {
     title: "Plugins",
-    intro:
-      "This viewer makes plugins for Claude Code and Codex from the skills of its bundles. A skill is a page with instructions for an agent. Every download is made from the bundles as they are now.",
-    empty: "No bundle here holds a skill, so there is no plugin.",
     agent: "For your agent",
     agentText:
       "Give your agent this address. It says how to load a plugin and lists the plugins.",
@@ -373,12 +443,13 @@ export const en = {
     claudeAfter:
       "Run /reload-plugins or start a new session. Claude Code needs https for this. On a local address take the zip file below and add the unpacked directory.",
     codex: "Codex",
+    originMissing:
+      "Plugin downloads require the administrator to set OKF_URL to the HTTPS origin of the viewer.",
     codexText:
-      "Codex takes a marketplace from a directory. Fetch the zip file, unpack it and name the directory.",
+      "Run this block in Bash with curl 7.68+, sha256sum or shasum, cmp and unzip. It keeps earlier copies. If Codex already lists this marketplace, check its registered path before switching.",
     codexAfter: "Then enter /plugins in Codex, choose the marketplace and install a plugin.",
     list: "The plugins",
     marketplace: "Marketplace {name}.",
-    downloadAll: "Download all as a zip file",
     version: "Version {version}",
     fromBundle: "every skill of {bundle}",
     fromPlugin: "a plugin of {bundle}",

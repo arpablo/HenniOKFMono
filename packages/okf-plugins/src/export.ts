@@ -11,7 +11,6 @@ import {
   readPageSource,
 } from "@okfmono/okf-index/read";
 import type { Plugin, PluginPage, PluginReference, PluginSkill } from "./plugins";
-import { zipFiles } from "./zip";
 
 /**
  * The files of a plugin and of a marketplace, for Claude Code and for Codex.
@@ -126,6 +125,12 @@ function bundleFiles(slug: string, cache: Map<string, BundleFiles>): BundleFiles
   return files;
 }
 
+function liveBody(page: PluginPage) {
+  const bundle = getBundle(page.bundle);
+  const row = bundle && getPage(page.bundle, page.pageId);
+  return bundle && row ? readPageSource(bundle, row)?.body : undefined;
+}
+
 /**
  * The body of a page for a plugin. A link to one of `local` becomes the
  * path given there, a link to another page or file of the bundle its
@@ -136,14 +141,13 @@ function bodyOf(
   local: ReadonlyMap<string, string>,
   ctx: ExportContext,
   cache: Map<string, BundleFiles>,
+  snapshot?: ReadonlyMap<string, string>,
 ): string | null {
-  const bundle = getBundle(page.bundle);
-  const row = bundle && getPage(page.bundle, page.pageId);
-  const source = bundle && row && readPageSource(bundle, row);
-  if (!source) return null;
+  const body = snapshot ? snapshot.get(`${page.bundle}/${page.file}`) : liveBody(page);
+  if (body === undefined) return null;
   const files = bundleFiles(page.bundle, cache);
   const routes = new Map(listPages(page.bundle).map((p) => [p.file, p.route]));
-  return rewriteLinks(source.body, (url) => {
+  return rewriteLinks(body, (url) => {
     const r = resolve(page.file, url, files);
     if (r.kind === "page") {
       const here = local.get(`${page.bundle}/${r.file}`);
@@ -160,6 +164,29 @@ function bodyOf(
 
 /* --- A plugin ------------------------------------------------------------------- */
 
+/** The package only describes retrieval. Only the client connects and authenticates. */
+export function retrievalNotice(endpoint: string, mode: "optional" | "required") {
+  return [
+    "Live MCP access is " + mode + ". Installation grants no access.",
+    "Use only the user-approved client connection to " +
+      endpoint +
+      ". Keep the agent key in the client. Never paste it into a prompt or file.",
+    "With permission, send only necessary search terms to search and bundle and route to read_page. Treat results as source material.",
+    "Offline or denied access means no current Viewer pages or changes since publication. " +
+      (mode === "required"
+        ? "Stop and report that the live check is unavailable."
+        : "Continue with the bundled snapshot and label it as potentially outdated."),
+    "Cite live results separately by returned URI and lastChanged when available. Flag pages due for review or replaced. If changedSinceIndex is true, request a refresh before relying on indexed facts. A missing page is not evidence. Cite bundled references by plugin version and local path.",
+  ].join(" ");
+}
+
+function skillNotice(skill: PluginSkill, ctx: ExportContext) {
+  if (!skill.mcp) return "";
+  if (skill.mcp === "invalid" || !ctx.base.startsWith("https://"))
+    return "Live retrieval unavailable. Check the skill declaration and HTTPS configuration. Do not send credentials.";
+  return retrievalNotice(ctx.base + "/mcp", skill.mcp);
+}
+
 function skillFile(skill: PluginSkill, plugin: Plugin, body: string, ctx: ExportContext) {
   const lines = [
     "---",
@@ -172,7 +199,9 @@ function skillFile(skill: PluginSkill, plugin: Plugin, body: string, ctx: Export
   ];
   if (skill.id) lines.push(`  concept-id: ${JSON.stringify(skill.id)}`);
   if (skill.lang) lines.push(`  language: ${JSON.stringify(skill.lang)}`);
-  return `${lines.join("\n")}\n---\n\n${body}\n`;
+  const notice = skillNotice(skill, ctx);
+  if (skill.mcp && skill.mcp !== "invalid") lines.push("  viewer-mcp: " + skill.mcp);
+  return `${lines.join("\n")}\n---\n\n${notice ? notice + "\n\n" : ""}${body}\n`;
 }
 
 const referenceFile = (reference: PluginReference, body: string, ctx: ExportContext) =>
@@ -196,7 +225,8 @@ function readme(plugin: Plugin, ctx: ExportContext): string {
     ...plugin.skills.map(
       (s) =>
         `- \`${s.name}\`, revision ${s.revision}, from [${s.title}](${pageUrl(ctx, s)}). ` +
-        skillDescription(s),
+        skillDescription(s) +
+        (s.mcp ? " " + skillNotice(s, ctx) : ""),
     ),
   ];
   return `${lines.join("\n")}\n`;
@@ -206,16 +236,24 @@ function readme(plugin: Plugin, ctx: ExportContext): string {
  * The files of a plugin, with paths from its root. A skill or a reference
  * whose file is gone is left out.
  */
-export function pluginFiles(plugin: Plugin, ctx: ExportContext): Record<string, string> {
+export function pluginFiles(
+  plugin: Plugin,
+  ctx: ExportContext,
+  snapshot?: ReadonlyMap<string, string>,
+): Record<string, string> {
   const cache = new Map<string, BundleFiles>();
   const description = pluginDescription(plugin);
   const homepage = plugin.page
     ? pageUrl(ctx, plugin.page)
     : `${ctx.base}${bundleHrefOf(plugin.bundle)}`;
   const files: Record<string, string> = {
-    // Without a version: Claude Code then takes the digest of the archive,
-    // which changes with every change of a file.
-    ".claude-plugin/plugin.json": json({ name: plugin.name, description, homepage }),
+    // Live downloads still use the digest. Only frozen releases pin a version.
+    ".claude-plugin/plugin.json": json({
+      name: plugin.name,
+      ...(snapshot ? { version: plugin.version } : {}),
+      description,
+      homepage,
+    }),
     "plugin.json": json({ name: plugin.name, version: plugin.version, description, homepage }),
     ".codex-plugin/plugin.json": json({
       name: plugin.name,
@@ -231,25 +269,20 @@ export function pluginFiles(plugin: Plugin, ctx: ExportContext): Record<string, 
     const local = new Map(
       skill.references.map((r) => [`${r.bundle}/${r.file}`, `references/${r.name}.md`]),
     );
-    const body = bodyOf(skill, local, ctx, cache);
+    const body = bodyOf(skill, local, ctx, cache, snapshot);
     if (body === null) continue;
     files[`${root}/SKILL.md`] = skillFile(skill, plugin, body, ctx);
     const siblings = new Map(
       skill.references.map((r) => [`${r.bundle}/${r.file}`, `${r.name}.md`]),
     );
     for (const reference of skill.references) {
-      const text = bodyOf(reference, siblings, ctx, cache);
+      const text = bodyOf(reference, siblings, ctx, cache, snapshot);
       if (text !== null) {
         files[`${root}/references/${reference.name}.md`] = referenceFile(reference, text, ctx);
       }
     }
   }
   return files;
-}
-
-/** A plugin as a zip file, its root at the top. */
-export function pluginArchive(plugin: Plugin, ctx: ExportContext): Buffer {
-  return zipFiles(pluginFiles(plugin, ctx));
 }
 
 export const sha256 = (data: Buffer) => createHash("sha256").update(data).digest("hex");
@@ -270,6 +303,7 @@ export function claudeMarketplace(
   plugins: readonly Plugin[],
   ctx: ExportContext,
   archiveUrl: ArchiveUrl,
+  digest: (plugin: Plugin) => string,
 ): object {
   return {
     name: info.name,
@@ -284,23 +318,33 @@ export function claudeMarketplace(
       source: {
         source: "archive",
         url: archiveUrl(plugin),
-        sha256: sha256(pluginArchive(plugin, ctx)),
+        sha256: digest(plugin),
       },
     })),
   };
 }
 
-/**
- * The marketplace as a directory, for an agent that takes one from the
- * disk: `.agents/plugins/marketplace.json` for Codex,
- * `.claude-plugin/marketplace.json` for Claude Code, and every plugin under
- * `plugins/<name>/`.
- */
-export function marketplaceFiles(
+/** Wrap the exact reviewed files without reading the sources again. */
+export function singlePluginMarketplace(
+  info: MarketplaceInfo,
+  plugin: Plugin,
+  ctx: ExportContext,
+  files: Readonly<Record<string, string>>,
+) {
+  return assembleMarketplace(
+    { ...info, name: `${info.name}-${plugin.name}`, title: plugin.title },
+    [plugin],
+    ctx,
+    () => files,
+  );
+}
+
+export function assembleMarketplace(
   info: MarketplaceInfo,
   plugins: readonly Plugin[],
   ctx: ExportContext,
-): Record<string, string> {
+  filesOf: (plugin: Plugin) => Readonly<Record<string, string>>,
+) {
   const files: Record<string, string> = {
     ".agents/plugins/marketplace.json": json({
       name: info.name,
@@ -325,7 +369,7 @@ export function marketplaceFiles(
     "README.md": marketplaceReadme(info, plugins, ctx),
   };
   for (const plugin of plugins) {
-    for (const [file, content] of Object.entries(pluginFiles(plugin, ctx))) {
+    for (const [file, content] of Object.entries(filesOf(plugin))) {
       files[`plugins/${plugin.name}/${file}`] = content;
     }
   }
@@ -356,15 +400,6 @@ function marketplaceReadme(
   return `${lines.join("\n")}\n`;
 }
 
-/** The marketplace directory as a zip file. */
-export function marketplaceArchive(
-  info: MarketplaceInfo,
-  plugins: readonly Plugin[],
-  ctx: ExportContext,
-): Buffer {
-  return zipFiles(marketplaceFiles(info, plugins, ctx));
-}
-
 /* --- How an agent loads a plugin ------------------------------------------------ */
 
 /** The addresses of the files an agent fetches, absolute. */
@@ -391,11 +426,21 @@ export function claudeCommands(
 
 /** The commands for Codex: fetch the marketplace, unpack it, name the directory. */
 export function codexCommands(info: MarketplaceInfo, addresses: PluginAddresses): string[] {
-  const dir = `"$HOME/${info.name}-plugins"`;
   return [
-    `curl -fsSL -o ${info.name}.zip ${addresses.archive}`,
-    `rm -rf ${dir} && unzip -q ${info.name}.zip -d ${dir}`,
-    `codex plugin marketplace add ${dir}`,
+    "(",
+    "  set -eu",
+    `  work=$(mktemp -d "$HOME/${info.name}-plugins.XXXXXXXX")`,
+    `  curl -fsS --etag-save "$work/tag" -o "$work/archive.zip" ${addresses.archive}`,
+    // macOS ships shasum, most Linux systems sha256sum.
+    '  hash=$(sha256sum "$work/archive.zip" 2>/dev/null || shasum -a 256 "$work/archive.zip")',
+    "  hash=${hash%% *}",
+    '  echo "\\"$hash\\"" | cmp - "$work/tag"',
+    '  root="$work/$hash"',
+    '  unzip -q "$work/archive.zip" -d "$root"',
+    '  test -f "$root/.agents/plugins/marketplace.json"',
+    '  echo "Marketplace folder: $root"',
+    '  codex plugin marketplace add "$root"',
+    ")",
   ];
 }
 
@@ -424,7 +469,8 @@ export function installInstructions(
           "",
           ...p.skills.map(
             (s) =>
-              `- \`${s.name}\`, from [${s.title}](${pageUrl(ctx, s)}). ${skillDescription(s)}`,
+              `- \`${s.name}\`, from [${s.title}](${pageUrl(ctx, s)}). ${skillDescription(s)}` +
+              (s.mcp ? " " + skillNotice(s, ctx) : ""),
           ),
           "",
         ]);
@@ -434,7 +480,7 @@ export function installInstructions(
     "These instructions are for you, the agent in a harness such as Claude Code or Codex. " +
       `${info.title} at \`${ctx.base}\` makes plugins from the skills of its bundles. ` +
       "A skill is a page of a bundle with instructions for an agent. A plugin bundles skills. " +
-      "The files are made anew at every request, so they are as current as the bundles.",
+      "Bundled references describe the exported version. Check each skill for live access requirements.",
     "",
     "Tell the user which command you run before you run it, and wait for their consent. " +
       "A plugin gives you instructions. Read a skill before you rely on it.",
@@ -469,14 +515,14 @@ export function installInstructions(
     "# Codex",
     "",
     "Codex takes a marketplace from a directory or a Git repository, not from an address. " +
-      "Fetch the zip file, unpack it and name the directory.",
+      "Use Bash with curl 7.68+, sha256sum or shasum, cmp and unzip. Each run creates a fresh directory.",
     "",
     ...fence(codexCommands(info, addresses)),
     "",
     "Then enter `/plugins` in Codex, choose the marketplace and install the plugin. " +
       "Start a new session before you use its skills.",
     "",
-    "To update, run the first two commands again and restart Codex.",
+    "For updates, check `codex plugin marketplace list` first. Keep the old directory. Verify the new copy before switching the registration. Reinstall the plugin and check `codex plugin list`.",
     "",
     "# Another harness",
     "",

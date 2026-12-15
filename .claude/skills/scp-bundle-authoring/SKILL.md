@@ -130,6 +130,10 @@ profile. Never write the key `role` of draft 0.1: it is reported as
 - **`type: OKF-Skill`**: the body holds instructions for an agent, the
   `description` says when to use it. A concept the body links travels
   with the skill as a reference, and so does a target of `requires`.
+- A skill that reads current pages of the viewer over MCP says so with
+  `x-okf-mcp: optional` or `x-okf-mcp: required` in its front matter.
+  Without the key it is offline. Any other value blocks the approval of
+  a release.
 - **`type: OKF-Plugin`**: its skills are the skills its body links and
   the targets of `relations.contains`, by path or URN. Do not link a
   skill the plugin should not hold. A skill may stand in several

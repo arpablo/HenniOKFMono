@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-plugins"
 description: Makes plugins for Claude Code and Codex from the concepts of the types OKF-Skill and OKF-Plugin in the index, with a marketplace, a zip file without a clock and the instructions for an agent.
 tags: [package, plugins, skills, agents, types]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-15T12:10:00Z" }
 ---
 
 # What it is for
@@ -23,9 +23,40 @@ serves what it makes.
 
 | Module | What | Main exports |
 | --- | --- | --- |
-| `plugins` | which plugins the bundles give, from the index | `Plugin`, `PluginSkill`, `PluginReference`, `PluginPage`, `PluginKind`, `pluginsOfBundle()`, `pluginsOf()`, `nameOfFile()`, `NAME_LENGTH` |
-| `export` | the files of a plugin and of a marketplace, the commands and the instructions | `ExportContext`, `MarketplaceInfo`, `PluginAddresses`, `pluginFiles()`, `pluginArchive()`, `claudeMarketplace()`, `marketplaceFiles()`, `marketplaceArchive()`, `installInstructions()`, `claudeCommands()`, `codexCommands()`, `pluginDescription()`, `skillDescription()`, `rewriteLinks()`, `sha256()`, `DESCRIPTION_LENGTH` |
+| `plugins` | which plugins the bundles give, from the index | `Plugin`, `PluginSkill`, `PluginReference`, `PluginPage`, `PluginKind`, `pluginCandidates()`, `nameOfFile()`, `NAME_LENGTH` |
+| `export` | the files of a plugin and of a marketplace, the commands and the instructions | `ExportContext`, `MarketplaceInfo`, `PluginAddresses`, `pluginFiles()`, `claudeMarketplace()`, `singlePluginMarketplace()`, `assembleMarketplace()`, `installInstructions()`, `claudeCommands()`, `codexCommands()`, `pluginDescription()`, `skillDescription()`, `rewriteLinks()`, `sha256()`, `DESCRIPTION_LENGTH` |
+| `releases` | review candidates and prepare two archives in memory | `reviewReleases()`, `releaseOriginValid()`, `validVersion()`, `ReleaseFinding`, `ReleaseReview` |
 | `zip` | a zip file from texts, stored and without a clock | `zipFiles()`, `isZipPath()`, `ZipFiles`, `ZipRejected` |
+
+# Review before publication
+
+`validVersion()` checks semantic versions for the review and the public routes.
+`reviewReleases()` takes the whole indexed library, the marketplace,
+the origin and an optional map of assigned versions. `releaseOriginValid()`
+accepts a bare HTTPS origin, and HTTP on the loopback host for a preview
+and for tests. The review uses the candidate names of `pluginCandidates()`.
+Two candidates with the same name both receive a finding.
+The review also reports empty plugin concepts and reserved names.
+
+The reviewer reads the source files, including references from other
+bundles, and checks their fingerprints against the index. It checks
+the files again after packaging. A missing or changed source, an
+unresolved required id or a broken relative link blocks the candidate.
+Each finding names the bundle and source file.
+
+A successful result contains the plugin ZIP and a marketplace ZIP with
+one entry. Both contain the same plugin files. The manifest of each
+client carries the assigned version, initially 1.0.0. The result gives
+a digest for each archive and a separate fingerprint of the inputs
+and rendered skills that excludes the assigned version.
+
+The review writes nothing. A successful result includes the plugin
+definition, source hashes and exported texts. The Viewer can pass those
+texts to `assembleMarketplace()` and stored digests to `claudeMarketplace()`
+without rereading the bundles. The OKF Viewer serves approved releases
+only, and the package has no function that builds an archive without a
+review. An application that wants that passes `pluginFiles()` to
+`zipFiles()`.
 
 # Which plugins there are
 
@@ -45,9 +76,9 @@ serves what it makes.
 
 The name of a skill or a reference is the name of its file without
 `.md`, as a slug, or the name of its folder for an `index.md`. Where two
-names meet, the second gets `-2`. `pluginsOf()` gives the plugins of
-several bundles in their order and keeps their names apart in the same
-way.
+names meet, the second gets `-2`. The names of two plugins are not kept
+apart: `pluginCandidates()` gives the plugins of one bundle, and the
+review reports two plugins of the same name.
 
 The version of a plugin has three numbers: the revision of the plugin
 concept (1 for the plugin of a bundle), the number of its skills and the
@@ -79,7 +110,7 @@ leads to its address in the application (`pageHrefOf()`, `mediaHrefOf()`
 after `ExportContext.base`), so nothing in a plugin points into the
 void. Addresses with a scheme stay.
 
-The manifest of Claude Code carries no version on purpose. Claude Code
+The live manifest of Claude Code carries no version on purpose. Claude Code
 then takes the digest of the archive as the version, which changes with
 every change of a file.
 
@@ -90,16 +121,23 @@ every change of a file.
 way has no files of its own, so every plugin is a source `archive` with
 the address of its zip file and its `sha256`.
 
-`marketplaceFiles()` gives the marketplace as a directory:
+`assembleMarketplace()` gives the marketplace as a directory, from the
+files of every plugin that the caller hands it:
 `.agents/plugins/marketplace.json` for Codex with a source `local` per
 plugin, `.claude-plugin/marketplace.json` for Claude Code with relative
 paths, and every plugin under `plugins/<name>/`. Codex takes a
 marketplace from a directory or a Git repository only, so an agent
-fetches this directory as a zip file (`marketplaceArchive()`).
+fetches this directory as a zip file, made with `zipFiles()`.
 
 `installInstructions()` writes the Markdown an agent reads: the
 addresses, the commands of both agents, what to do in another harness,
 and the plugins with their skills.
+
+The Bash block from `codexCommands()` makes a new directory under
+the home directory for each run. It computes the SHA-256 with `sha256sum`, or with `shasum -a 256`
+where that is missing, as on macOS. It compares the SHA-256 of the download
+with the strong ETag before unpacking into a folder named by the digest.
+It keeps the previous copy even if registration fails.
 
 # The zip file
 
@@ -114,3 +152,10 @@ path that is absolute or has a segment `.` or `..` (`ZipRejected`).
 links of a body. It checks the plugins of three bundles with a skill of
 another bundle, their files and manifests, both marketplaces and the
 instructions. It also makes the plugins of `examples/okf-review-skills`.
+
+# Live data in exported skills
+
+The exporter reads `x-okf-mcp` from each skill. Only `optional` and
+`required` pass release review when the field is present. The shared
+`retrievalNotice` describes consent, offline use and separate citations
+in the exported instructions. The Viewer supplies the endpoint.

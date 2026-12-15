@@ -61,6 +61,7 @@ resolves from the bundle root") refers to
 | `packages/okf-react/test/comment-list.test.tsx` | the address of the place of a comment from the list |
 | `packages/okf-react/test/comment-place.test.ts` | finding the place of a comment again by its excerpt: the stored place while it is there, a corrected text, nothing when no text is like enough or two are alike, the kind, an image by its file name |
 | `packages/okf-next/test/comments-route.test.ts` | the routes of the comments with real sessions: by role, a guest who reads when the admin allows it and never writes, 401, 403, 404, 409, 413, a strict body, 429 over the limit |
+| `apps/bundle-viewer/test/plugin-visibility.test.ts` | an approved plugin of a bundle hidden from guests: missing from the list, `marketplace.json`, its archive, the archive of the marketplace and its descriptor for a guest, there for a user |
 | `packages/okf-next/test/bundle-visibility.test.ts` | the levels of the bundles: users and agents alike, the admin sees all, the file by the hash of the directory, a key or level that does not fit, and the bundles each role sees in the index, a guest outside of a request |
 | `packages/okf-next/test/guest-access.test.ts` | the access of guests in `access.json`, a file that does not fit, the cookie of the own style variant, its route for a user and for a guest, and `/style.js` with it |
 | `packages/okf-next/test/mcp-route.test.ts` | the limit of `/mcp` per agent account, 429 before the server |
