@@ -2249,8 +2249,8 @@ The next determination gets the letters HA.
   carries the version counted from the revisions (`versionOf()`), which
   the review replaces by the assigned one: whether it goes is open.
 
-- **HO. Three levels of visibility per bundle** (decision 88, 2026-12-15,
-  unconfirmed). Each bundle has one level: "Everyone" (guests too, the
+- **HO. Three levels of visibility per bundle** (decision 88, confirmed
+  by the user on 2026-12-15). Each bundle has one level: "Everyone" (guests too, the
   default for every bundle, also a new one), "Signed-in accounts" (users,
   agents and admins) or "Admins only". An admin sees every bundle, whatever
   its level. Users and agents always see the same. A level that shows a
