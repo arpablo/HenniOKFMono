@@ -1,79 +1,102 @@
 # Implementation plan for Viewer plugin distribution
 
-[Specification](plugin-distribution.md) · Proposed work on top of `d29c1ed`. All items are open. This branch documents the design only.
+[Specification](plugin-distribution.md) · Proposed work on top of `97d7eea`. All items are open. This branch documents the design only.
+
+Revised on 2026-12-15 together with the specification. What changed: a small step PL00 that can ship at once, PL01 reduced to what only a real client can answer, restricted releases moved out until the Viewer can restrict a bundle, and each step names the decision of the user it waits for.
 
 ## Delivery sequence
 
-The first usable milestone is one approved public plugin installed from a shared Viewer link in each supported client. Keep the Editor in a separate application. Use the existing review-skills example and disposable libraries for development. Do not publish production bundles during tests.
+The first usable milestone is one approved public plugin installed from a shared Viewer link in each supported client. Keep the Editor in a separate application. Use the example `okf-review-skills` and disposable libraries for development. Do not publish production bundles during tests.
 
-| PR | Deliverable | Depends on | Engineering days |
-| --- | --- | --- | ---: |
-| PL01 | Client evidence and safe installation guidance | — | 1–2 |
-| PL02 | Stable identities and complete exports | PL01 | 2–3 |
-| PL03 | Release storage and publication policy | PL02 | 3–5 |
-| PL04 | Single-plugin endpoints and legacy routing | PL03 | 2–4 |
-| PL05 | Viewer page and client acceptance | PL04 | 2–4 |
-| PL06 | Restricted distribution and operational rollout | PL05 | 3–5 |
-| PL07 | Optional MCP integration | PL06 and retrieval authorization | 2–4 |
+| PR | Deliverable | Depends on | Waits for decision | Engineering days |
+| --- | --- | --- | --- | ---: |
+| PL00 | Safe instructions and a fixed origin | nothing | none | 0.5–1 |
+| PL01 | Client evidence | PL00 | none | 1–2 |
+| PL02 | Stable identities and complete exports | PL01 | 2 | 2–3 |
+| PL03 | Release storage and publication | PL02 | 1, 3, 4 | 3–5 |
+| PL04 | Single-plugin endpoints and legacy routing | PL03 | none | 2–4 |
+| PL05 | Landing page and client acceptance | PL04 | 5 | 2–4 |
+| PL06 | Migration and operation | PL05 | none | 2–3 |
+| PL07 | Optional MCP integration | PL06 | none | 2–4 |
 
-Allow 10–18 engineering days through PL05 for one developer, excluding access to client environments, review delays and Editor development. Re-estimate after PL01. Ship the new flow behind a separate rollout switch subordinate to the existing skills switch.
+The numbers of the decisions are those of section 9 of the specification. Allow 10–19 engineering days through PL05 for one developer, without the time to get client environments, reviews and the Editor. Estimate again after PL01. Ship the new flow behind a switch of its own below the existing switch of the extension `skills`.
+
+## PL00. Remove what can hurt today
+
+Independent of everything else, and worth doing even if the rest waits.
+
+- [ ] Replace `rm -rf` in `codexCommands()` of `packages/okf-plugins/src/export.ts` by unpacking into a new directory named by the digest or the version. Check the same instructions in `install.md`, the page `/plugins`, the examples and the manuals.
+- [ ] Start every address of `marketplace.json`, `install.md` and the page with the configured `OKF_URL` in place of the headers of the request. Keep the address of the request only where `OKF_URL` is missing, as in development.
+- [ ] Add a test that no generated instruction contains a recursive delete.
+
+**Accept** when a second run of the instructions leaves the files of the first in place, and a request with a forged `x-forwarded-host` gets the configured address in every answer.
 
 ## PL01. Confirm what each client accepts
 
-- [ ] Record CLI and desktop versions, OS, distribution policy, official source links and actual commands in a compatibility matrix. Distinguish marketplace registration, installation, activation, refresh and removal.
-- [ ] Test a public HTTPS Claude marketplace with a pinned archive and a Codex local marketplace with exactly one entry. Test a Git source separately if available. Investigate direct hosted URL support without making it a dependency.
-- [ ] Remove the destructive directory replacement in `packages/okf-plugins/src/export.ts`. Check instructions in the UI, Markdown, examples and manuals. Provide manual steps until a safe automated path is verified.
+The documentation is read and recorded in section 8 of the specification. This step answers only what a real client can.
 
-**Accept** when existing files survive download, verification and extraction failures. Demonstrate discovery of the expected skill in a new session or record the unsupported client and suppress its automatic action.
+- [ ] Record the versions of the CLI and the desktop app, the operating system and the commands actually run in a compatibility matrix. Keep registration, installation, activation, update and removal apart.
+- [ ] Claude Code: add a public HTTPS `marketplace.json` with one `archive` entry and its `sha256`. Install, then change the bytes with and without a change of the version, and record when the client takes the new copy. Record what a wrong digest, a `renames` entry and a removed entry do.
+- [ ] Codex: register a local marketplace with exactly one entry, install from the plugin browser and confirm the skill in a new session. Register a second directory under the same marketplace name and record the result. Record how an update reaches the client.
+- [ ] Run `claude plugin validate` on the files the export writes today and record its findings.
+
+**Accept** when the matrix answers each open point of section 8, or records the client as unsupported and suppresses its automatic action.
 
 ## PL02. Validate a frozen candidate
 
-- [ ] Extend `packages/okf-plugins` with a typed validation report and a single-plugin marketplace builder. Preserve read-only bundle access. Agree on the optional source ID and version contract with the future Editor. Keep legacy inputs valid.
-- [ ] Resolve cross-bundle dependencies once per snapshot. Fail incomplete exports with actionable findings. Recheck source fingerprints before committing output.
-- [ ] Add fixtures for missing sources, moved pages, dangling references, duplicate slugs, reserved names, language variants and reordered libraries. Validate manifests with client tooling where available.
+- [ ] Extend `packages/okf-plugins` with a typed validation report and a builder of a single-plugin marketplace. Keep the bundles read-only. Agree on the optional id and version with the future Editor. Keep the inputs of today valid.
+- [ ] Give each plugin an id that does not depend on the order of the library. Report a collision as a finding in place of the suffix. Reserve the file names of the routes and the reserved names of Claude Code.
+- [ ] Resolve the dependencies across bundles once per snapshot. Fail an incomplete export with a finding that names the page. Check the fingerprints of the sources again before the output is committed.
+- [ ] Write the version into `.claude-plugin/plugin.json` and into no entry of the marketplace.
+- [ ] Add fixtures for a missing source, a moved page, a dangling reference, duplicate slugs, reserved names, language variants and a reordered library. Validate the manifests with `claude plugin validate` where the tool is installed, outside the deterministic tests.
 
-**Accept** when the same snapshot produces identical bytes, a reference-only edit changes the fingerprint, IDs survive reordering and incomplete candidates never reach a catalog. Unzip the Codex fixture with an independent reader and verify exactly one plugin and all required files.
+**Accept** when the same snapshot gives the same bytes, a change of a reference alone changes the fingerprint, ids survive a new order and an incomplete candidate never reaches a catalog. Unpack the Codex fixture with an independent reader and find exactly one plugin with all its files.
 
 ## PL03. Approve and store immutable releases
 
-- [ ] Add Viewer-owned persistence for stable identity, version, source fingerprints, dependency IDs, archive hashes and lengths, audience, state, current pointer and audit history. Enforce unique ID/version pairs and compare-and-swap updates. Keep the pure exporter free of account and database writes.
-- [ ] Stage on the destination filesystem, verify both files and commit the pointer only after durable writes. Clean orphaned staging files after interruption. Never overwrite an existing version.
-- [ ] Add admin-only review, approval, deprecation, withdrawal and rollback. Validate the session and request origin for mutations. Deny missing permissions and recheck all source grants. Until PL06, serve only explicitly public releases.
+- [ ] Add persistence owned by the Viewer for the id, the version, the fingerprints of the sources, the ids of the dependencies, the hashes and lengths of the archives, the state, the pointer to the current version, the frozen name of the marketplace, the map of renames and the audit history. Enforce one record per id and version and updates by compare-and-swap. Keep the exporter free of accounts and database writes.
+- [ ] Stage on the file system of the destination, verify both files and set the pointer only after the writes are durable. Remove orphaned staging files after an interruption. Never overwrite a version.
+- [ ] Add review, approval, deprecation, withdrawal and rollback for admins only. Check the session and the origin of the request on every change. Reject a release beyond the size limit of the store.
+- [ ] Write `renames` into `marketplace.json`, with `null` for a withdrawn plugin, and `forceRemoveDeletedPlugins` when the admin has set it.
 
-**Accept** when concurrent approvals cannot change an approved version, interrupted writes preserve the previous download and withdrawing a dependency denies the affected release. A non-admin cannot mutate publication state.
+**Accept** when two approvals at once cannot change an approved version, an interrupted write keeps the earlier download, and a withdrawn plugin is gone from the marketplace and answers 404 at every address. A user who is no admin cannot change a state.
 
 ## PL04. Serve one release consistently
 
-- [ ] Implement the route table in `packages/okf-next` and the Viewer App Router. Share one authorized resolver across HTML, JSON, Markdown, aliases and downloads. Redirect only to a currently authorized release on the canonical origin.
-- [ ] Preserve old file addresses through internal rewrites. Cover `marketplace.zip` name collisions, malformed IDs and direct internal handler requests. Keep the catalog digest and versioned download consistent across refreshes.
-- [ ] Reuse stored bytes and ETags. Reject unauthorized requests before processing conditional headers. Test the disabled extension and unavailable policy storage.
+- [ ] Implement the table of routes in `packages/okf-next` and the App Router of the Viewer. Use one resolver for HTML, JSON, Markdown, the redirect and the downloads. Redirect only to a published release under `OKF_URL`.
+- [ ] Keep the old file addresses through a rewrite in `apps/bundle-viewer/src/proxy.ts`, whose matcher has to take in `plugins/`. Cover the collision of `marketplace.zip`, malformed ids and direct requests to the internal handler.
+- [ ] Serve stored bytes and their ETags. Answer no conditional request for a release that is not published. Test the extension switched off and a store that cannot be read.
 
-**Accept** when a production Next.js build serves every old and new URL without a route conflict. Compare descriptor fields with actual ZIP lengths, hashes and identities. Simulate an update between discovery and download. The old authorized pinned URL still yields the original bytes.
+**Accept** when a production build of Next.js serves every old and new address without a conflict of routes. Compare the fields of the descriptor with the real lengths, hashes and identities of the ZIPs. Simulate an update between discovery and download. The pinned address still gives the original bytes.
 
 ## PL05. Deliver the shared link
 
-- [ ] Add the bilingual detail page, copy link, artifact inventory, client-specific instructions, explicit whole-marketplace label and accessible failure states. Distinguish registration from successful installation. Keep authoring outside the Viewer.
-- [ ] Test keyboard navigation, narrow layouts, clipboard fallback and unresolved client support. Render skill descriptions as untrusted text.
-- [ ] Start with only the landing URL on two disposable client profiles. Follow the published instructions, inspect the installed skill, update it, restore the previous version and remove it. Verify no unrelated plugin was installed. Repeat with a corrupt download and an existing destination.
+- [ ] Add the landing page in both languages with the copy of the link, the inventory of the files, the instructions per client, the label for the whole marketplace and failure states that a screen reader announces. Keep registration and installation apart. Keep authoring out of the Viewer.
+- [ ] Test the keyboard, narrow screens, a clipboard that is not available and a client without support. Render the descriptions of skills as untrusted text.
+- [ ] Start with only the landing address on two disposable client profiles. Follow the published instructions, inspect the installed skill, update it, go back to the earlier version and remove it. Check that no other plugin was installed. Repeat with a corrupt download and with an existing destination.
 
-**Accept** when the tested client matrix records success or an explicit manual fallback for each path. Claim the two-client installation milestone only after both installations succeed. Publish sanitized results with client versions and observed failures.
+**Accept** when the matrix records success or an explicit manual fallback for each path. Claim the milestone of two clients only after both installations succeed. Publish the results without private details, with the versions of the clients and the failures seen.
 
-## PL06. Migrate and operate on the KVM 4
+## PL06. Migrate and operate
 
-- [ ] Inventory current public exports, dependencies, URL collisions and affected users. Back up the data directory. Dry-run import as pending candidates and review each audience before switching routes. Keep new discovery disabled until the administrator accepts the migration report.
-- [ ] Test anonymous, authenticated, denied and revoked callers on every surface, including old archives and 304 responses. Verify that a filtered bundle page cannot imply a filtered full download. Test native authenticated flows separately from browser downloads.
-- [ ] Measure cold export time, warm download p95, reader p95, peak RSS and disk growth with one and multiple downloads. Confirm warm requests perform no archive rebuild. Exercise disk exhaustion, source removal, backup restore and cache invalidation.
-- [ ] Document retention, logs, operator recovery and client-side rollback. Restore the last authorized pointer for bad content. For a policy failure disable publication across old and new paths before restoring state. Never fall back to unrestricted automatic export.
+- [ ] List the public exports of today, their dependencies, collisions of addresses and who uses them. Back up the data directory. Import as decision 1 of the specification says, as a dry run first, and review the report before the routes switch.
+- [ ] Check that a filtered page cannot pass for a filtered download. Check every old address after the switch, with and without a conditional request.
+- [ ] Measure the time of a cold export, the 95th percentile of a warm download and of a reading page, the peak memory and the growth on disk, with one download and with several. Confirm that a warm request rebuilds no archive. Try a full disk, a removed source, a restore from the backup and a cleared cache.
+- [ ] Document retention, logs, recovery for the operator and the way back on a client. For bad content set the pointer to the last good release. For a failure of the store stop publication on old and new addresses before the state is restored. Never fall back to the automatic export without approval.
 
-**Accept** with zero unauthorized metadata or bytes in the access matrix, a successful restore and measured resource headroom. Verify that disabling distribution leaves ordinary reading available.
+**Accept** with a successful restore and measured headroom. Check that distribution switched off leaves reading as it was.
 
 ## PL07. Optional hybrid retrieval
 
-- [ ] Declare which skills need a live MCP connection. Show endpoint, data transfer and offline limitations before installation. Keep authentication in the client.
-- [ ] Exercise the same skill with an allowed agent, a revoked agent and no connection. Keep current source citations distinct from bundled references.
+- [ ] Declare which skills need a live MCP connection. Show the endpoint, what is transferred and what is missing offline before installation. Keep authentication in the client.
+- [ ] Run the same skill with an allowed agent, a revoked agent and no connection. Keep citations of current sources apart from the bundled references.
 
-**Accept** when installation alone grants no retrieval access, a revoked agent receives no protected passage and offline instructions disclose unavailable live data.
+**Accept** when installation alone grants no retrieval, a revoked agent gets no protected passage and the offline instructions name the live data they lack.
+
+## Later: restricted releases
+
+Not planned. The Viewer has no read restriction per bundle, so a restricted plugin would protect nothing (section 5 of the specification). When bundles can be restricted, this becomes a step of its own with a matrix of anonymous, signed-in, denied and revoked callers on every address.
 
 ## Checks for implementation PRs
 
-Run `npm ci` on a fresh checkout, focused Vitest tests for changed packages, `npm run check` and `npm run build --workspace=apps/bundle-viewer`. Run `npm run test:e2e` for UI and routing changes. Keep real client installs separate from deterministic CI. Attach test evidence, migration impact, rollback and unresolved risks. Update the knowledge bundle, manuals and context alongside the implementation.
+Run `npm ci` on a fresh checkout, the Vitest tests of the changed packages, `npm run check` and `npm run build --workspace=apps/bundle-viewer`. Run `npm run test:e2e` for changes of pages and routes. Keep installs on real clients apart from the deterministic tests. Attach the evidence of the tests, the effect on migration, the way back and the risks left open. Update the knowledge bundle, the manuals and `context/` along with the implementation.

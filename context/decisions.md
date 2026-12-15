@@ -2124,3 +2124,10 @@ The next determination gets the letters HA.
   approved versioned archives. The single-plugin Codex marketplace,
   release store and publication workflow await review. See
   [the specification](../plugin-distribution.md).
+  Revised on 2026-12-15 after a check against the code and the
+  documentation of both clients. Restricted releases are out of scope
+  until the Viewer can restrict a bundle, since every page is open
+  today. The version of a release stands in the manifest of the archive
+  only. The name of the marketplace is frozen, since it changes today
+  with the title of the library. Five decisions of the user are open
+  and listed in section 9 of the specification.
