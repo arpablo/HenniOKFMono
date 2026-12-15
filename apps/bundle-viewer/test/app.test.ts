@@ -832,7 +832,7 @@ describe("the examples", { timeout: 30_000 }, () => {
     process.env.OKF_URL = "https://docs.example.org/";
     process.env.OKF_LIBRARY = path.join(__dirname, "../../../examples/library.json");
     process.env.OKF_DATA = tempDir("bundle-viewer-plugins");
-    const { GET } = await import("../src/app/plugins/[file]/route");
+    const { GET } = await import("../src/app/api/plugin-files/[file]/route");
     const get = (file: string, headers: Record<string, string> = {}) =>
       GET(
         new Request(`http://localhost:3382/plugins/${file}`, {

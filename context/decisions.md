@@ -2154,3 +2154,8 @@ The next determination gets the letters HA.
   trial explicitly with `OKF_PLUGIN_RELEASES=1` on a separate HTTPS origin.
   Keep retired ids reserved. Run browser settings tests after style tests
   because both change the layout seen by other sessions.
+
+- **HH. Preserve plugin file addresses through a rewrite** (unconfirmed).
+  Use `/api/plugin-files/<file>` internally and advertise only public paths.
+  Use an uncached 307 for the latest plugin ZIP. Both installation documents
+  are uncached and downloads still revalidate against the active selection.

@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import { readConfig } from "../src/lib/config";
 import { switchExtension } from "../src/lib/extensions";
 import { buildIndex } from "@okfmono/okf-index/build";
@@ -15,7 +16,12 @@ import {
   storedArchive,
   withReleases,
 } from "../src/lib/release-store";
-import { publishedDownload } from "../src/lib/published-plugins";
+import { parseDescriptor } from "@okfmono/okf-next/plugin-release";
+import {
+  pluginDocument,
+  publishedDownload,
+  publishedPlugin,
+} from "../src/lib/published-plugins";
 import { sha256 } from "@okfmono/okf-plugins/export";
 
 afterAll(() => {
@@ -58,6 +64,29 @@ it("publishes reviewed bytes atomically and enforces withdrawal on every downloa
   expect(await applyReview(admin, base, form)).toBe(false);
   form.set("token", approvalToken(first));
   expect(await applyReview(admin, base, form)).toBe(true);
+  const descriptor = parseDescriptor(await pluginDocument(id, "json").json(), base, id);
+  expect(descriptor.skills).toEqual(first.definition.skills.map((s) => s.name));
+  expect(descriptor.artifacts.codexMarketplace.name).toBe(market.name + "-" + id);
+  for (const change of [
+    { schemaVersion: 2 },
+    { id: "another" },
+    { version: "01.0.0" },
+    { state: "deprecated" },
+    { requiresMcp: true },
+  ]) {
+    expect(() => parseDescriptor({ ...descriptor, ...change }, base, id)).toThrow();
+  }
+  for (const change of [
+    { bytes: -1 },
+    { sha256: "invalid" },
+    { url: "https://other.example/plugin.zip" },
+  ]) {
+    const artifacts = {
+      ...descriptor.artifacts,
+      plugin: { ...descriptor.artifacts.plugin, ...change },
+    };
+    expect(() => parseDescriptor({ ...descriptor, artifacts }, base, id)).toThrow();
+  }
   const old = download(id + ".zip");
   const etag = old.headers.get("etag")!;
   expect(sha256(Buffer.from(await old.arrayBuffer()))).toBe(first.plugin.sha256);
@@ -66,6 +95,8 @@ it("publishes reviewed bytes atomically and enforces withdrawal on every downloa
     sha256(Buffer.from(await download(id, version, "marketplace.zip").arrayBuffer())),
   ).toBe(first.marketplace.sha256);
   switchExtension(readConfig(), "skills", false);
+  expect(pluginDocument(id, "json").status).toBe(404);
+  expect(download(id, "latest").status).toBe(404);
   expect(download(id, version, "plugin.zip", etag).status).toBe(404);
   expect(download("marketplace.json").status).toBe(404);
   switchExtension(readConfig(), "skills", true);
@@ -91,6 +122,7 @@ it("publishes reviewed bytes atomically and enforces withdrawal on every downloa
     changeRelease(db, "b", base, 1, { kind: "approve", market, review: second });
     changeRelease(db, "a", base, 2, { kind: "deprecate", id, successor: second.id });
     expect(releaseView(db).plugins).toHaveLength(2);
+    expect(publishedPlugin(id)?.descriptor.successor).toBe(second.id);
     changeRelease(db, "a", base, 3, { kind: "rename", id, successor: second.id });
     expect(releaseView(db).renames[id]).toBe(second.id);
     changeRelease(db, "a", base, 4, { kind: "removal-policy", force: true });
@@ -107,6 +139,9 @@ it("publishes reviewed bytes atomically and enforces withdrawal on every downloa
     expect(download(name, version, "plugin.zip", etag).status).toBe(404);
     expect(download(name, version, "marketplace.zip").status).toBe(404);
   }
+  fs.writeFileSync(releaseFile(), "unreadable store");
+  expect(pluginDocument(id, "json").status).toBe(404);
+  expect(download("marketplace.json").status).toBe(404);
   vi.stubEnv("OKF_PLUGIN_RELEASES", "");
   expect(download("marketplace.json").status).toBe(404);
 }, 30000);
@@ -118,9 +153,13 @@ it("keeps five versions and never reassigns a version after rollback", () => {
     owner: "Owner",
     description: "Plugins of Docs.",
   };
-  withReleases(path.join(tempDir("retention"), "store.sqlite"), true, (db) => {
+  vi.stubEnv("OKF_DATA", tempDir("retention"));
+  vi.stubEnv("OKF_PLUGIN_RELEASES", "1");
+  vi.stubEnv("OKF_URL", base);
+  withReleases(releaseFile(), true, (db) => {
     let id = "";
     let previous = "";
+    let pinned = "";
     for (let i = 0; i < 6; i++) {
       const root = makeBundle({
         "index.md":
@@ -155,7 +194,16 @@ it("keeps five versions and never reassigns a version after rollback", () => {
         id = review.id;
         expect(review.version).toBe("1.0." + i);
         changeRelease(db, "a", base, i, { kind: "approve", review, market });
-        if (i === 1) previous = review.plugin.sha256;
+        if (i === 1) {
+          previous = review.plugin.sha256;
+          pinned = publishedPlugin(id)!.descriptor.artifacts.plugin.url;
+        }
+        if (i === 2) {
+          expect(download(id, "latest").headers.get("location")).not.toBe(pinned);
+          expect(download(id, pinned.split("/").at(-2)).headers.get("etag")).toBe(
+            '"' + previous + '"',
+          );
+        }
       } finally {
         restore();
       }

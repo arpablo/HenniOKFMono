@@ -54,7 +54,7 @@ export default async function PluginsPage({ searchParams }: Props) {
   const query = (await searchParams).bundle;
   const scope = bundleOf(loaded, (Array.isArray(query) ? query[0] : query) ?? "");
   const mode = releaseMode();
-  const published = mode === "managed" ? publishedList(base) : null;
+  const published = mode === "managed" ? publishedList() : null;
   if (mode !== "legacy" && !published) notFound();
   const market = published?.market ?? marketplaceOf(loaded.library);
   // The names come from all bundles, so that a plugin is called the same in every view.
@@ -116,7 +116,17 @@ export default async function PluginsPage({ searchParams }: Props) {
                 data-plugin={plugin.name}
               >
                 <h3 className="font-medium text-okf-ink">
-                  {plugin.title} <code className="text-sm text-okf-muted">{plugin.name}</code>
+                  {published ? (
+                    <Link
+                      className="text-okf-accent underline"
+                      href={`/plugins/${plugin.name}`}
+                    >
+                      {plugin.title}
+                    </Link>
+                  ) : (
+                    plugin.title
+                  )}{" "}
+                  <code className="text-sm text-okf-muted">{plugin.name}</code>
                 </h3>
                 {published?.states.map((row) =>
                   row.id === plugin.name && row.state === "deprecated" ? (

@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import yauzl from "yauzl";
+import { unzip } from "../../../test-support/plugins/unzip";
 import { buildIndex } from "@okfmono/okf-index/build";
 import { listBundles } from "@okfmono/okf-index/read";
 import {
@@ -49,29 +49,6 @@ const ADDRESSES = {
   archive: `${CTX.base}/plugins/marketplace.zip`,
   page: `${CTX.base}/plugins`,
 };
-
-/** The entries of a zip file with their content, read with another library. */
-function unzip(data: Buffer): Promise<Record<string, string>> {
-  return new Promise((resolve, reject) => {
-    yauzl.fromBuffer(data, { lazyEntries: true }, (error, zip) => {
-      if (error) return reject(error);
-      const out: Record<string, string> = {};
-      zip.on("entry", (entry: yauzl.Entry) => {
-        zip.openReadStream(entry, (failed, stream) => {
-          if (failed) return reject(failed);
-          const chunks: Buffer[] = [];
-          stream.on("data", (c: Buffer) => chunks.push(c));
-          stream.on("end", () => {
-            out[entry.fileName] = Buffer.concat(chunks).toString("utf8");
-            zip.readEntry();
-          });
-        });
-      });
-      zip.on("end", () => resolve(out));
-      zip.readEntry();
-    });
-  });
-}
 
 describe("the zip file", () => {
   it("is read by another library and holds every file as it was", async () => {

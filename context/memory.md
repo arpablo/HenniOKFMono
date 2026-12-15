@@ -371,3 +371,9 @@ does for the five bundles with the profile.
   on a cloud machine. The store notes the hash of title and text of a page
   since then and `reconcile()` skips an unchanged page. Whether this
   explains the whole time on that server is not measured.
+
+## Plugin HTTP tests (2026-12-15)
+
+Build the Viewer before running `OKF_TEST_PLUGIN_BUILD=1 npx vitest run apps/bundle-viewer/test/plugin-server.test.ts`.
+The test starts the standalone server on loopback. Its configured HTTPS
+origin is for checking generated URLs only. It never contacts that origin.

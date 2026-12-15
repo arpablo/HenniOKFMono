@@ -1,8 +1,8 @@
 import { pluginsRoute } from "@okfmono/okf-next/plugins-route";
-import { loadPlugins } from "../../../lib/plugins";
+import { loadPlugins } from "../../../../lib/plugins";
 
-import { releaseMode } from "../../../lib/release-store";
-import { publishedDownload } from "../../../lib/published-plugins";
+import { releaseMode } from "../../../../lib/release-store";
+import { publishedDownload } from "../../../../lib/published-plugins";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 

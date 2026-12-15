@@ -123,15 +123,33 @@ export const ROUTES: readonly RouteDefinition[] = [
     secured: false,
     parameters: [
       pathParameter("file", "Plugin id without the .zip suffix."),
-      pathParameter("version", "Approved semantic version."),
+      pathParameter("version", "Approved semantic version, or latest for plugin.zip."),
       pathParameter("artifact", "plugin.zip or marketplace.zip."),
     ],
     responses: {
       "200": { description: "The stored ZIP with its SHA-256 as ETag." },
+      "307": { description: "The current pinned plugin ZIP." },
       "304": { description: "The digest matches If-None-Match." },
       "404": ANSWERS.notFound,
     },
   },
+  ...(["json", "md"] as const).map((format): RouteDefinition => ({
+    method: "get",
+    path: "/plugins/{file}/install." + format,
+    operationId: format === "json" ? "pluginDescriptor" : "pluginInstructions",
+    summary:
+      format === "json"
+        ? "The approved plugin descriptor"
+        : "Instructions for one approved plugin",
+    description:
+      "Uses the current approval and pinned ZIP addresses. Available with release management enabled.",
+    secured: false,
+    parameters: [pathParameter("file", "Plugin id without the .zip suffix.")],
+    responses: {
+      "200": { description: format === "json" ? "Schema version 1." : "Markdown." },
+      "404": ANSWERS.notFound,
+    },
+  })),
   ...sharedRoutes(StyleInput),
 ];
 

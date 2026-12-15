@@ -1016,3 +1016,8 @@ PL03 adds an opt-in release store, admin review and versioned ZIPs.
 Both Docker backup paths include the store. PL04 still needs the shared
 resolver, legacy rewrites, descriptors and latest redirect. Keep live
 deployments on the existing configuration until PL06 migration.
+
+PL04 adds the first landing page, installation documents, a temporary
+redirect and a proxy rewrite for old file paths. PL05 covers the client
+instructions on the page, copying the link, the file inventory and the
+remaining client checks. The trial still requires explicit activation.

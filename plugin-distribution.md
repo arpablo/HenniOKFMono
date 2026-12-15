@@ -82,7 +82,7 @@ Never imply that registration installs the plugin. Advertise a native install bu
 
 `/plugins/marketplace.json` names for each published plugin the versioned address and its digest, never `latest`. Keep `/plugins/marketplace.zip`, `/plugins/install.md` and `/plugins/<id>.zip` at their addresses. Mark whole-library downloads as such, even on a filtered page. Reserve `marketplace` and every file name of the routes as ids. Reject ambiguous names and invalid versions before a path is built.
 
-Next.js already owns `/plugins/[file]` as a route handler, and a page and a route handler cannot share a segment. Use one dynamic segment for the landing page and the nested resources. Send the legacy file requests, which all end in `.json`, `.zip` or `.md`, to a handler under another prefix by an internal rewrite in `apps/bundle-viewer/src/proxy.ts`. Its matcher excludes `plugins/` today and has to take it in. Apply the same checks to a direct request to that prefix.
+Next.js cannot put a page and a route handler at the same segment. The Viewer uses `/plugins/[file]` for the landing page and nested resources. Its proxy rewrites legacy file requests to `/api/plugin-files/[file]`. The handler checks the same policy on direct requests. The shortcut returns 307 with `Cache-Control: no-store`.
 
 ### Example descriptor
 

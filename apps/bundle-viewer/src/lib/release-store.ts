@@ -83,6 +83,9 @@ type Row = {
   definition: string;
   fingerprint: string;
   pluginHash: string;
+  pluginSize: number;
+  marketHash: string;
+  marketSize: number;
 };
 function settings(db: DB) {
   const row = db
@@ -96,7 +99,7 @@ export function releaseView(db: DB) {
   const config = settings(db);
   const rows = db
     .prepare(
-      `SELECT id,version,state,successor,definition,fingerprint,pluginHash ${selected} ORDER BY id`,
+      `SELECT id,version,state,successor,definition,fingerprint,pluginHash,pluginSize,marketHash,marketSize ${selected} ORDER BY id`,
     )
     .all() as Row[];
   const history = db

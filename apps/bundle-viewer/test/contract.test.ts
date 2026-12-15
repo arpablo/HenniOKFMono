@@ -18,7 +18,13 @@ describe("the list of routes", () => {
     for (const r of ROUTES) {
       described.set(r.path, new Set([...(described.get(r.path) ?? []), r.method]));
     }
-    expect(described).toEqual(routeFiles(APP));
+    const routes = routeFiles(APP);
+    // The proxy exposes this handler at the existing public file addresses.
+    const handler = "/api/plugin-files/{file}";
+    expect(routes.has(handler)).toBe(true);
+    routes.set("/plugins/{file}", routes.get(handler)!);
+    routes.delete(handler);
+    expect(described).toEqual(routes);
   });
 
   it("names every operation once", () => {

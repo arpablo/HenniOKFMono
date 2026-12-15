@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-15
+* The [Viewer](apps/bundle-viewer.md) serves one approved plugin with a [descriptor and instructions](packages/okf-next.md). The [exporter](packages/okf-plugins.md) shares its version check with the routes.
 * The [Viewer](apps/bundle-viewer.md) can publish reviewed [plugin exports](packages/okf-plugins.md) from SQLite and serve them through the shared [ZIP response](packages/okf-next.md).
 * **Update**: [Plugin exports](packages/okf-plugins.md) covers the checks and the two ZIPs made for release review.
 * **Update**: The [Viewer](apps/bundle-viewer.md) and [plugin route](packages/okf-next.md) use the configured origin. The [Codex instructions](packages/okf-plugins.md) keep previous copies.

@@ -86,7 +86,7 @@ const reservedName = (name: string) =>
   reserved.has(name) || /^(official-claude-plugins|claude-plugins-v[0-9]+)$/.test(name);
 // SemVer core and optional prerelease/build identifiers. Numeric prerelease
 // identifiers follow the same leading-zero rule as the three core numbers.
-function validVersion(version: string) {
+export function validVersion(version: string) {
   const match =
     /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/.exec(
       version,

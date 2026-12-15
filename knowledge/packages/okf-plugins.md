@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-plugins"
 description: Makes plugins for Claude Code and Codex from the concepts of the types OKF-Skill and OKF-Plugin in the index, with a marketplace, a zip file without a clock and the instructions for an agent.
 tags: [package, plugins, skills, agents, types]
-generated: { by: openai:codex, at: "2026-12-15T09:02:00Z" }
+generated: { by: openai:codex, at: "2026-12-15T09:12:00Z" }
 ---
 
 # What it is for
@@ -30,6 +30,7 @@ serves what it makes.
 
 # Review before publication
 
+`validVersion()` checks semantic versions for the review and the public routes.
 `reviewReleases()` takes the whole indexed library, the marketplace,
 the canonical HTTPS origin and an optional map of assigned versions.
 It uses the original candidate names before the live exporter adds

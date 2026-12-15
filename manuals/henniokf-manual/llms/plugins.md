@@ -3,7 +3,7 @@ type: Guide
 title: Skills as plugins
 description: How the viewer turns the skills of a bundle into plugins for Claude Code and Codex, where it offers them and how an agent loads one.
 tags: [manual, llms, plugins, skills]
-generated: { by: openai:codex, at: "2026-12-15T07:04:00Z" }
+generated: { by: openai:codex, at: "2026-12-15T09:12:00Z" }
 ---
 
 # What a skill and a plugin are here
@@ -15,8 +15,9 @@ decides, and the bundle needs no profile. The bundle "Extension types of
 the OKF Viewer" in the folder Knowledge describes both types.
 
 The viewer makes plugins for Claude Code and Codex from these pages. No
-one has to build or upload anything. Every download is made from the
-bundles as they are at that moment.
+one has to build or upload anything. By default the viewer prepares each
+download from the current bundles. With plugin approvals enabled, only
+versions an admin has approved appear on the Plugins page.
 
 * A bundle with at least one skill gives one plugin with all its
   skills. It is named after the bundle.
@@ -46,6 +47,23 @@ Everything is open. No account and no key is needed.
 | `/plugins/marketplace.json` | the marketplace for Claude Code |
 | `/plugins/marketplace.zip` | the marketplace as a folder, for Codex |
 | `/plugins/<plugin>.zip` | one plugin |
+
+# Sharing one approved plugin
+
+When the plugin title is a link, open it and share the address
+`/plugins/<id>`. The page shows the publisher, version, skills and two
+downloads. Opening it does not install anything.
+
+Use `install.json` on that page to check the identity, size in bytes and
+SHA-256 of each download. The link to `install.md` gives instructions for
+this plugin. For Codex, the marketplace ZIP on this page holds one plugin.
+The ZIP on the main Plugins page holds the whole marketplace, even when
+the list shows one bundle.
+
+Use the versioned address for a repeat download. The shortcut
+`/plugins/<id>/latest/plugin.zip` follows the current approval. A withdrawn
+plugin is unavailable at all its addresses. Copies already on your device
+remain there.
 
 # Loading a plugin
 
@@ -78,7 +96,7 @@ plugin.
 
 # Updates
 
-A plugin changes when its pages change. In Claude Code, update the
+With approvals enabled, changes become public when an admin approves them. In Claude Code, update the
 marketplace and then the plugin. For Codex, check
 `codex plugin marketplace list` and keep the old folder. If the name
 is already registered, check the new copy before switching folders.
@@ -87,7 +105,8 @@ then run `codex plugin marketplace add "<new folder>"`. Install the plugin
 again, check `codex plugin list` and start a new session. To go back,
 repeat the steps with the old folder.
 
-The version of a plugin has three numbers: the revision of the plugin
+Approved releases start at 1.0.0. Each new approval increases the third
+number by one. In live mode the three numbers are the revision of the plugin
 page, the number of its skills and the sum of their revisions.
 
 # What a plugin does not do

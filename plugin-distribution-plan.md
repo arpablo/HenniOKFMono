@@ -1,6 +1,6 @@
 # Implementation plan for Viewer plugin distribution
 
-[Specification](plugin-distribution.md) · Proposed work on top of `97d7eea`. PL00 implemented. PL01 in progress. PL02 provides an internal review API. PL03 is available for opt-in trials. Existing deployments keep live downloads until migration. Decisions 1–5 approved on 2026-12-15.
+[Specification](plugin-distribution.md) · Proposed work on top of `97d7eea`. PL00 implemented. PL01 in progress. PL02 provides an internal review API. PL03 and PL04 are available for opt-in trials. Existing deployments keep live downloads until migration. Decisions 1–5 approved on 2026-12-15.
 
 Revised on 2026-12-15 together with the specification. What changed: a small step PL00 that can ship at once, PL01 reduced to what only a real client can answer, restricted releases moved out until the Viewer can restrict a bundle, and each step names the decision it applies.
 
@@ -66,9 +66,9 @@ The [review API](packages/okf-plugins/src/releases.ts) prepares both archives in
 
 ## PL04. Serve one release consistently
 
-- [ ] Implement the table of routes in `packages/okf-next` and the App Router of the Viewer. Use one resolver for HTML, JSON, Markdown, the redirect and the downloads. Redirect only to a published release under `OKF_URL`.
-- [ ] Keep the old file addresses through a rewrite in `apps/bundle-viewer/src/proxy.ts`, whose matcher has to take in `plugins/`. Cover the collision of `marketplace.zip`, malformed ids and direct requests to the internal handler.
-- [ ] Serve stored bytes and their ETags. Answer no conditional request for a release that is not published. Test the extension switched off and a store that cannot be read.
+- [x] Implement the table of routes in `packages/okf-next` and the App Router of the Viewer. Use one resolver for HTML, JSON, Markdown, the redirect and the downloads. Redirect only to a published release under `OKF_URL`.
+- [x] Keep the old file addresses through a rewrite in `apps/bundle-viewer/src/proxy.ts`, whose matcher has to take in `plugins/`. Cover the collision of `marketplace.zip`, malformed ids and direct requests to the internal handler.
+- [x] Serve stored bytes and their ETags. Answer no conditional request for a release that is not published. Test the extension switched off and a store that cannot be read.
 
 **Accept** when a production build of Next.js serves every old and new address without a conflict of routes. Compare the fields of the descriptor with the real lengths, hashes and identities of the ZIPs. Simulate an update between discovery and download. The pinned address still gives the original bytes.
 
@@ -116,3 +116,15 @@ revision, aborts the catalog update inside SQLite, verifies the previous
 download, and rolls back after six approvals. The interruption is a
 database error simulation. Power loss and hosted client installs remain
 untested. No production library was migrated.
+
+### PL04 verification, 2026-12-15
+
+Run `npm run build --workspace=apps/bundle-viewer` and then
+`OKF_TEST_PLUGIN_BUILD=1 npm run check`. The extra test starts the
+standalone server on loopback with a temporary store. It checks the
+legacy paths and the internal handler, the landing page, both installation
+documents, the 307 destination, the downloaded ZIPs and withdrawal.
+The store tests cover an update between discovery and download, an
+unreadable store and disabled skills. The 109 browser tests run in live
+mode. The HTTPS origin in the test is a configured value. Hosted client
+installs and the rest of the landing page remain open.
