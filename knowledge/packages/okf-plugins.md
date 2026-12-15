@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-plugins"
 description: Makes plugins for Claude Code and Codex from the concepts of the types OKF-Skill and OKF-Plugin in the index, with a marketplace, a zip file without a clock and the instructions for an agent.
 tags: [package, plugins, skills, agents, types]
-generated: { by: claude-code/2.1.347, at: "2026-12-15T11:30:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-15T12:10:00Z" }
 ---
 
 # What it is for
@@ -23,8 +23,8 @@ serves what it makes.
 
 | Module | What | Main exports |
 | --- | --- | --- |
-| `plugins` | which plugins the bundles give, from the index | `Plugin`, `PluginSkill`, `PluginReference`, `PluginPage`, `PluginKind`, `pluginCandidates()`, `pluginsOfBundle()`, `pluginsOf()`, `nameOfFile()`, `NAME_LENGTH` |
-| `export` | the files of a plugin and of a marketplace, the commands and the instructions | `ExportContext`, `MarketplaceInfo`, `PluginAddresses`, `pluginFiles()`, `pluginArchive()`, `claudeMarketplace()`, `singlePluginMarketplace()`, `marketplaceFiles()`, `marketplaceArchive()`, `installInstructions()`, `claudeCommands()`, `codexCommands()`, `pluginDescription()`, `skillDescription()`, `rewriteLinks()`, `sha256()`, `DESCRIPTION_LENGTH` |
+| `plugins` | which plugins the bundles give, from the index | `Plugin`, `PluginSkill`, `PluginReference`, `PluginPage`, `PluginKind`, `pluginCandidates()`, `nameOfFile()`, `NAME_LENGTH` |
+| `export` | the files of a plugin and of a marketplace, the commands and the instructions | `ExportContext`, `MarketplaceInfo`, `PluginAddresses`, `pluginFiles()`, `claudeMarketplace()`, `singlePluginMarketplace()`, `assembleMarketplace()`, `installInstructions()`, `claudeCommands()`, `codexCommands()`, `pluginDescription()`, `skillDescription()`, `rewriteLinks()`, `sha256()`, `DESCRIPTION_LENGTH` |
 | `releases` | review candidates and prepare two archives in memory | `reviewReleases()`, `releaseOriginValid()`, `validVersion()`, `ReleaseFinding`, `ReleaseReview` |
 | `zip` | a zip file from texts, stored and without a clock | `zipFiles()`, `isZipPath()`, `ZipFiles`, `ZipRejected` |
 
@@ -34,9 +34,8 @@ serves what it makes.
 `reviewReleases()` takes the whole indexed library, the marketplace,
 the origin and an optional map of assigned versions. `releaseOriginValid()`
 accepts a bare HTTPS origin, and HTTP on the loopback host for a preview
-and for tests. The review uses the candidate names of `pluginCandidates()`,
-without the suffix that `pluginsOf()` adds to a second plugin of the same
-name. Two candidates with the same name both receive a finding.
+and for tests. The review uses the candidate names of `pluginCandidates()`.
+Two candidates with the same name both receive a finding.
 The review also reports empty plugin concepts and reserved names.
 
 The reviewer reads the source files, including references from other
@@ -55,8 +54,9 @@ The review writes nothing. A successful result includes the plugin
 definition, source hashes and exported texts. The Viewer can pass those
 texts to `assembleMarketplace()` and stored digests to `claudeMarketplace()`
 without rereading the bundles. The OKF Viewer serves approved releases
-only. `pluginsOf()`, `pluginArchive()` and `marketplaceArchive()` build
-the same files without a review, for an application that wants that.
+only, and the package has no function that builds an archive without a
+review. An application that wants that passes `pluginFiles()` to
+`zipFiles()`.
 
 # Which plugins there are
 
@@ -76,9 +76,9 @@ the same files without a review, for an application that wants that.
 
 The name of a skill or a reference is the name of its file without
 `.md`, as a slug, or the name of its folder for an `index.md`. Where two
-names meet, the second gets `-2`. `pluginsOf()` gives the plugins of
-several bundles in their order and keeps their names apart in the same
-way.
+names meet, the second gets `-2`. The names of two plugins are not kept
+apart: `pluginCandidates()` gives the plugins of one bundle, and the
+review reports two plugins of the same name.
 
 The version of a plugin has three numbers: the revision of the plugin
 concept (1 for the plugin of a bundle), the number of its skills and the
@@ -121,12 +121,13 @@ every change of a file.
 way has no files of its own, so every plugin is a source `archive` with
 the address of its zip file and its `sha256`.
 
-`marketplaceFiles()` gives the marketplace as a directory:
+`assembleMarketplace()` gives the marketplace as a directory, from the
+files of every plugin that the caller hands it:
 `.agents/plugins/marketplace.json` for Codex with a source `local` per
 plugin, `.claude-plugin/marketplace.json` for Claude Code with relative
 paths, and every plugin under `plugins/<name>/`. Codex takes a
 marketplace from a directory or a Git repository only, so an agent
-fetches this directory as a zip file (`marketplaceArchive()`).
+fetches this directory as a zip file, made with `zipFiles()`.
 
 `installInstructions()` writes the Markdown an agent reads: the
 addresses, the commands of both agents, what to do in another harness,

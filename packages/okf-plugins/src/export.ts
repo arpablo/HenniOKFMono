@@ -11,7 +11,6 @@ import {
   readPageSource,
 } from "@okfmono/okf-index/read";
 import type { Plugin, PluginPage, PluginReference, PluginSkill } from "./plugins";
-import { zipFiles } from "./zip";
 
 /**
  * The files of a plugin and of a marketplace, for Claude Code and for Codex.
@@ -286,11 +285,6 @@ export function pluginFiles(
   return files;
 }
 
-/** A plugin as a zip file, its root at the top. */
-export function pluginArchive(plugin: Plugin, ctx: ExportContext): Buffer {
-  return zipFiles(pluginFiles(plugin, ctx));
-}
-
 export const sha256 = (data: Buffer) => createHash("sha256").update(data).digest("hex");
 
 /* --- The marketplace ------------------------------------------------------------ */
@@ -309,7 +303,7 @@ export function claudeMarketplace(
   plugins: readonly Plugin[],
   ctx: ExportContext,
   archiveUrl: ArchiveUrl,
-  digest: (plugin: Plugin) => string = (plugin) => sha256(pluginArchive(plugin, ctx)),
+  digest: (plugin: Plugin) => string,
 ): object {
   return {
     name: info.name,
@@ -328,20 +322,6 @@ export function claudeMarketplace(
       },
     })),
   };
-}
-
-/**
- * The marketplace as a directory, for an agent that takes one from the
- * disk: `.agents/plugins/marketplace.json` for Codex,
- * `.claude-plugin/marketplace.json` for Claude Code, and every plugin under
- * `plugins/<name>/`.
- */
-export function marketplaceFiles(
-  info: MarketplaceInfo,
-  plugins: readonly Plugin[],
-  ctx: ExportContext,
-): Record<string, string> {
-  return assembleMarketplace(info, plugins, ctx, (plugin) => pluginFiles(plugin, ctx));
 }
 
 /** Wrap the exact reviewed files without reading the sources again. */
@@ -418,15 +398,6 @@ function marketplaceReadme(
     ...plugins.map((p) => `- \`${p.name}\`, version ${p.version}. ${pluginDescription(p)}`),
   ];
   return `${lines.join("\n")}\n`;
-}
-
-/** The marketplace directory as a zip file. */
-export function marketplaceArchive(
-  info: MarketplaceInfo,
-  plugins: readonly Plugin[],
-  ctx: ExportContext,
-): Buffer {
-  return zipFiles(marketplaceFiles(info, plugins, ctx));
 }
 
 /* --- How an agent loads a plugin ------------------------------------------------ */

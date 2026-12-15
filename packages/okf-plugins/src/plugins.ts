@@ -157,12 +157,11 @@ function skillsOf(pages: readonly PageRow[], relations: typeof pageRelations): P
 const versionOf = (revision: number, skills: readonly PluginSkill[]) =>
   `${revision}.${skills.length}.${skills.reduce((sum, s) => sum + s.revision, 0)}`;
 
-/** The plugins of one bundle: that of the bundle first, then one per plugin concept by file. */
-export function pluginsOfBundle(bundle: BundleRow): Plugin[] {
-  return pluginCandidates(bundle).filter((p) => p.skills.length > 0);
-}
-
-/** Retain empty concepts so release review can explain unresolved dependencies. */
+/**
+ * The plugins of one bundle: that of the bundle first, then one per plugin
+ * concept by file. A concept without a skill stays, so that a release review
+ * can explain what it lacks.
+ */
 export function pluginCandidates(
   bundle: BundleRow,
   relations: typeof pageRelations = pageRelations,
@@ -205,9 +204,4 @@ export function pluginCandidates(
     });
   }
   return out;
-}
-
-/** The plugins of several bundles, in their order, each with a name of its own. */
-export function pluginsOf(bundles: readonly BundleRow[]): Plugin[] {
-  return unique(bundles.flatMap(pluginsOfBundle), (p) => p.name);
 }

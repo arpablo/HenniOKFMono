@@ -10,14 +10,12 @@ import {
   claudeMarketplace,
   codexCommands,
   installInstructions,
-  marketplaceArchive,
-  marketplaceFiles,
-  pluginArchive,
+  assembleMarketplace,
   pluginFiles,
   rewriteLinks,
   sha256,
 } from "@okfmono/okf-plugins/export";
-import { nameOfFile, pluginsOf, pluginsOfBundle } from "@okfmono/okf-plugins/plugins";
+import { type Plugin, nameOfFile, pluginCandidates } from "@okfmono/okf-plugins/plugins";
 import { ZipRejected, isZipPath, zipFiles } from "@okfmono/okf-plugins/zip";
 import { cleanUp, makeBundle, setIndex, tempDir } from "../../../test-support/helpers";
 
@@ -49,6 +47,15 @@ const ADDRESSES = {
   archive: `${CTX.base}/plugins/marketplace.zip`,
   page: `${CTX.base}/plugins`,
 };
+
+/** The plugins of the index that have a skill, in the order of the bundles. */
+const plugins = (): Plugin[] =>
+  listBundles()
+    .flatMap((b) => pluginCandidates(b))
+    .filter((p) => p.skills.length > 0);
+const archive = (plugin: Plugin, ctx = CTX) => zipFiles(pluginFiles(plugin, ctx));
+const marketplace = (list: readonly Plugin[]) =>
+  assembleMarketplace(INFO, list, CTX, (p) => pluginFiles(p, CTX));
 
 describe("the zip file", () => {
   it("is read by another library and holds every file as it was", async () => {
@@ -167,7 +174,7 @@ describe("the plugins of a library", () => {
     cleanUp();
   });
 
-  const all = () => pluginsOf(listBundles());
+  const all = plugins;
   const byName = (name: string) => all().find((p) => p.name === name)!;
 
   it("are one per bundle with skills and one per plugin concept with skills", () => {
@@ -176,7 +183,7 @@ describe("the plugins of a library", () => {
       ["tools", "bundle", ["check", "clean", "check-2"]],
       ["tools-kit", "concept", ["check", "far"]],
     ]);
-    expect(pluginsOfBundle(listBundles().find((b) => b.slug === "none")!)).toEqual([]);
+    expect(pluginCandidates(listBundles().find((b) => b.slug === "none")!)).toEqual([]);
   });
 
   it("carry a version from the revisions", () => {
@@ -259,9 +266,9 @@ describe("the plugins of a library", () => {
 
   it("are the same bytes at every request, and others under another address", () => {
     const plugin = byName("tools");
-    expect(sha256(pluginArchive(plugin, CTX))).toBe(sha256(pluginArchive(plugin, CTX)));
-    expect(sha256(pluginArchive(plugin, { base: "https://other.example.org" }))).not.toBe(
-      sha256(pluginArchive(plugin, CTX)),
+    expect(sha256(archive(plugin))).toBe(sha256(archive(plugin)));
+    expect(sha256(archive(plugin, { base: "https://other.example.org" }))).not.toBe(
+      sha256(archive(plugin)),
     );
   });
 
@@ -271,6 +278,7 @@ describe("the plugins of a library", () => {
       all(),
       CTX,
       (p) => `${CTX.base}/plugins/${p.name}.zip`,
+      (p) => sha256(archive(p)),
     ) as {
       name: string;
       owner: { name: string };
@@ -282,12 +290,12 @@ describe("the plugins of a library", () => {
     expect(market.plugins[2].source).toEqual({
       source: "archive",
       url: "https://docs.example.org/plugins/tools-kit.zip",
-      sha256: sha256(pluginArchive(byName("tools-kit"), CTX)),
+      sha256: sha256(archive(byName("tools-kit"))),
     });
   });
 
   it("stand in the marketplace directory for Codex and for Claude Code", async () => {
-    const files = marketplaceFiles(INFO, all(), CTX);
+    const files = marketplace(all());
     const codex = JSON.parse(files[".agents/plugins/marketplace.json"]) as {
       name: string;
       plugins: { name: string; source: unknown }[];
@@ -309,7 +317,7 @@ describe("the plugins of a library", () => {
       expect(files[`${p.source.slice(2)}/plugin.json`]).toBeDefined();
       expect(files[`${p.source.slice(2)}/.claude-plugin/plugin.json`]).toBeDefined();
     }
-    expect(await unzip(marketplaceArchive(INFO, all(), CTX))).toEqual(files);
+    expect(await unzip(zipFiles(files))).toEqual(files);
   });
 
   it("are named in the instructions for an agent, with the commands of both agents", () => {
@@ -358,15 +366,15 @@ describe("the example bundle okf-review-skills", () => {
   });
 
   it("gives the plugin of the bundle with three skills and the plugin of its concept with two", () => {
-    const plugins = pluginsOf(listBundles());
-    expect(plugins.map((p) => [p.name, p.skills.map((s) => s.name)])).toEqual([
+    const found = plugins();
+    expect(found.map((p) => [p.name, p.skills.map((s) => s.name)])).toEqual([
       ["okf-review-skills", ["check-okf-bundle", "check-scp-bundle", "check-writing-rules"]],
       ["okf-review-skills-conformance", ["check-okf-bundle", "check-scp-bundle"]],
     ]);
   });
 
   it("carries every page a skill links as a reference, so that no link of a skill leaves the plugin but to the application or the web", () => {
-    const files = pluginFiles(pluginsOf(listBundles())[0], CTX);
+    const files = pluginFiles(plugins()[0], CTX);
     expect(
       Object.keys(files)
         .filter((f) => f.includes("/references/"))
@@ -406,9 +414,7 @@ describe("the example bundle okf-review-skills", () => {
   });
   it("is written into a directory an agent can add as a marketplace", () => {
     const out = tempDir("marketplace");
-    for (const [file, text] of Object.entries(
-      marketplaceFiles(INFO, pluginsOf(listBundles()), CTX),
-    )) {
+    for (const [file, text] of Object.entries(marketplace(plugins()))) {
       fs.mkdirSync(path.dirname(path.join(out, file)), { recursive: true });
       fs.writeFileSync(path.join(out, file), text);
     }
@@ -463,17 +469,17 @@ describe("the plugins of a bundle without the profile", () => {
   });
 
   it("are found by the type alone: a plugin holds the skills its body links", () => {
-    const plugins = pluginsOf(listBundles());
-    expect(plugins.map((p) => [p.name, p.skills.map((s) => s.name)])).toEqual([
+    const found = plugins();
+    expect(found.map((p) => [p.name, p.skills.map((s) => s.name)])).toEqual([
       ["bare", ["do", "skip", "undo"]],
       ["bare-pair", ["do", "undo"]],
     ]);
     // Without the profile every page counts as revision 1.
-    expect(plugins.map((p) => p.version)).toEqual(["1.3.3", "1.2.2"]);
+    expect(found.map((p) => p.version)).toEqual(["1.3.3", "1.2.2"]);
   });
 
   it("take along the concepts a skill links, but no skill", () => {
-    const [, pair] = pluginsOf(listBundles());
+    const [, pair] = plugins();
     expect(pair.skills.map((s) => s.references.map((r) => r.name))).toEqual([["table"], []]);
     const files = pluginFiles(pair, CTX);
     expect(files["skills/do/SKILL.md"]).toContain("[the table](references/table.md)");

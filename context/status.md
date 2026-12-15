@@ -1068,3 +1068,9 @@ version until an admin approves them. The measurements in
 [the report](../test-support/plugins/recovery.md) were taken with the
 batch import and were not repeated. Still untested: Claude Code against a
 public HTTPS marketplace with `archive` and `sha256`.
+
+The functions of `@okfmono/okf-plugins` that built plugins without a
+review (`pluginsOf()`, `pluginsOfBundle()`, `pluginArchive()`,
+`marketplaceFiles()`, `marketplaceArchive()`) are removed as well, at the
+user's word on 2026-12-15. Their tests use `pluginCandidates()`,
+`pluginFiles()`, `assembleMarketplace()` and `zipFiles()`.

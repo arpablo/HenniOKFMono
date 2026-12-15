@@ -2235,7 +2235,11 @@ The next determination gets the letters HA.
   plugin is released yet and the file addresses answer 404. The reading
   page shows the tool "Plugins" and the line on a skill only for approved
   plugins. Downloads are suspended by switching the extension off, since
-  the switch is gone. `pluginsOf()`, `pluginArchive()` and
-  `marketplaceArchive()` stay in `@okfmono/okf-plugins` with their tests,
-  as the building blocks without a review, although the viewer no longer
-  calls them. `pluginsRoute()` of `@okfmono/okf-next` is removed.
+  the switch is gone. `pluginsRoute()` of `@okfmono/okf-next` is removed.
+  `pluginsOf()`, `pluginArchive()` and `marketplaceArchive()` of
+  `@okfmono/okf-plugins` are removed too, at the user's word on
+  2026-12-15, and with them `pluginsOfBundle()` and `marketplaceFiles()`,
+  which only they and the tests used. `claudeMarketplace()` takes the
+  digest of a plugin from its caller. A candidate still
+  carries the version counted from the revisions (`versionOf()`), which
+  the review replaces by the assigned one: whether it goes is open.
