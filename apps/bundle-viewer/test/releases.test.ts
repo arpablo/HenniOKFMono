@@ -42,7 +42,6 @@ function download(file: string, version?: string, artifact = "plugin.zip", etag 
 it("publishes reviewed bytes atomically and enforces withdrawal on every download", async () => {
   vi.stubEnv("OKF_DATA", tempDir("release-admin"));
   vi.stubEnv("OKF_LIBRARY", path.join(__dirname, "../../../examples/library.json"));
-  vi.stubEnv("OKF_PLUGIN_RELEASES", "1");
   vi.stubEnv("OKF_URL", base);
   expect(download("marketplace.json").status).toBe(404);
   const { market, reviews } = await reviewPage(base);
@@ -153,8 +152,6 @@ it("publishes reviewed bytes atomically and enforces withdrawal on every downloa
   expect(pluginLanding(id)).toBeNull();
   expect(pluginDocument(id, "json").status).toBe(404);
   expect(download("marketplace.json").status).toBe(404);
-  vi.stubEnv("OKF_PLUGIN_RELEASES", "");
-  expect(download("marketplace.json").status).toBe(404);
 }, 30000);
 
 it("keeps five versions and never reassigns a version after rollback", () => {
@@ -165,7 +162,6 @@ it("keeps five versions and never reassigns a version after rollback", () => {
     description: "Plugins of Docs.",
   };
   vi.stubEnv("OKF_DATA", tempDir("retention"));
-  vi.stubEnv("OKF_PLUGIN_RELEASES", "1");
   vi.stubEnv("OKF_URL", base);
   withReleases(releaseFile(), true, (db) => {
     let id = "";

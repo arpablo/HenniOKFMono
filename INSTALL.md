@@ -259,37 +259,28 @@ defaults that the manual names under Settings. `OKF_LIBRARY` is read only on
 the very first start: the library then lies in the data directory as
 `library.json`, and the admin changes it in the browser.
 
-For public plugin downloads set `OKF_URL` to the HTTPS origin without a
+Plugins take every address from `OKF_URL`: the HTTPS origin without a
 path, credentials or query. The Viewer uses that origin for plugin links
 even behind a proxy. Without a valid origin in production, `/plugins`
-explains the setting and plugin downloads return 404. For a local preview
-you can set `OKF_URL` to `http://localhost:3382`.
+explains the setting and plugin downloads return 404. On your own
+computer `OKF_URL` may be `http://localhost:3382`, and a development
+server uses that address without the setting.
 
-### Migrating existing plugin downloads
+### Approving plugins
 
-1. While the existing live exports are active, keep `OKF_PLUGIN_RELEASES`
-   unset. Set the canonical HTTPS origin in `OKF_URL` and enable Skills.
-   Open `/settings/plugins` as an admin. This dry run uses an in-memory
-   release store and leaves the public downloads in place.
-2. Record the marketplace name, report digest, ZIP addresses, old versions
-   and dependencies. Inspect the files and exclusions. Resolve collisions
-   and unavailable sources. Check the names registered by client owners
-   and the paths in access logs. The Viewer cannot enumerate installations.
-   Agree on a maintenance window. The first approval uses 1.0.0 even if
-   the live export had a higher version number.
-3. Back up the data directory as described under [Backup and restore](#backup-and-restore).
-   Verify the archive by restoring to a separate directory. Keep local
-   source folders, environment settings and secrets backed up separately.
-4. Set `OKF_PLUGIN_RELEASES=1` and restart. Downloads pause until publication.
-   Reopen the report and compare its SHA-256 with the recorded value.
-   Review any differences. Confirm the backup and exclusions, then choose
-   **Publish eligible plugins once** before approving individual entries.
-   This action commits all eligible plugins together. It is available
-   only before the first approval. An individual approval also ends the
-   initial import window.
-5. Check the old URLs, the marketplace and the two ZIP digests in each
-   `install.json`. Check the installed versions in both clients. Back up
-   the new store. Later source changes require approval.
+The Viewer offers a plugin only after an admin approved it. Enable
+Skills and plugins at `/settings/extensions` and open
+`/settings/plugins` as an admin. The page lists every candidate with its
+files and its findings. Review the files before approving. An approval
+makes them public under `/plugins`. The first approval fixes the
+marketplace name and the origin. A later change of a source makes a new
+candidate, which waits for its own approval. The first version of a
+plugin is 1.0.0, and every approval raises the last number by one.
+
+Allow 16 MiB per ZIP and 64 MiB for the combined marketplace, plus room
+for five versions per plugin, their source texts, SQLite journals and
+backups. Both Docker backup methods include `plugin-releases/store.sqlite`
+under `OKF_DATA`. Restore the whole data directory with the Viewer stopped.
 
 The Viewer logs failed actions as `Plugin release` with the error class.
 For the history, inspect a restored copy of the database with SQLite.
@@ -299,41 +290,23 @@ SELECT revision, at, actor, action, id, version, digest FROM events
 ORDER BY revision DESC;
 ```
 
-For bad content, select the last good version under Plugin releases.
-Rollback changes the current selection. Retained version URLs stay
+For bad content, activate the last good version under Plugin releases.
+That changes the current selection. Retained version URLs stay
 available. Then block the bad version there. Its files are deleted for
 good and its addresses return 404, while the plugin and its other
-versions stay. To block all downloads for a plugin, withdraw its id.
-If storage fails, set `OKF_PLUGIN_RELEASES=0`, restart and confirm that
-both the catalog and pinned ZIPs return 404. Stop the Viewer for restore.
-Check free space, restore the latest good backup, and reconcile later
-withdrawals before making the restored copy public. Verify the origin,
-catalog and digests on an isolated instance. Resume with `1`. Never delete
-the store to restore automatic publication.
+versions stay. A rename or withdrawal permanently retires the old id and
+blocks its downloads, including pinned versions. Previously downloaded
+copies remain with their owners.
 
-See the [migration rehearsal](test-support/plugins/migration.md) for
-measurements and the [client instructions](manuals/henniokf-manual/llms/plugins.md)
+To suspend every download, switch Skills and plugins off at
+`/settings/extensions`. The catalog and the pinned ZIPs then return 404,
+and the store stays as it is. If storage fails, do that first. Stop the
+Viewer for a restore. Check free space, restore the latest good backup,
+and repeat later withdrawals before switching the extension on again.
+
+See the [rehearsal of backup and recovery](test-support/plugins/recovery.md)
+for measurements and the [client instructions](manuals/henniokf-manual/llms/plugins.md)
 for changing versions.
-
-### Trial of plugin approval
-
-Use a separate data directory and HTTPS origin for this trial. Leave
-`OKF_PLUGIN_RELEASES` unset on existing deployments until migration.
-Setting it to `1` in the Viewer environment or VPS Compose settings
-immediately hides all live plugin downloads. Restart the Viewer, enable
-Skills and plugins and open `/settings/plugins` as an admin. Review the
-files before approving. An approval makes them public. The first approval
-fixes the marketplace name and origin. Source edits need fresh approval.
-
-Allow 16 MiB per ZIP and 64 MiB for the combined marketplace, plus room
-for five versions per plugin, their source texts, SQLite journals and
-backups. Both Docker backup methods include `plugin-releases/store.sqlite`
-under `OKF_DATA`. Restore the whole data directory with the Viewer stopped.
-
-Use the version selector to roll back an active plugin. A rename or
-withdrawal permanently retires the old id and blocks its downloads,
-including pinned versions. Previously downloaded copies remain with
-their owners. To suspend downloads set `OKF_PLUGIN_RELEASES=0` and restart.
 After a store exists, unsetting the flag also blocks downloads. Restore
 `1` and the original origin to resume. Keep the store and the flag together
 when moving the instance. Older Viewer builds ignore the flag and can

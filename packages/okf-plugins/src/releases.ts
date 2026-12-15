@@ -95,6 +95,21 @@ export function validVersion(version: string) {
   return !!match && !match[4]?.split(".").some((part) => /^0\d+$/.test(part));
 }
 
+/**
+ * A release names its own addresses, so its origin is a bare origin over
+ * HTTPS. This computer may use HTTP, for a preview and for tests.
+ */
+export function releaseOriginValid(base: string): boolean {
+  try {
+    const url = new URL(base);
+    if (url.origin !== base) return false;
+    const local = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+    return url.protocol === "https:" || (local && url.protocol === "http:");
+  } catch {
+    return false;
+  }
+}
+
 const artifact = (files: Record<string, string>): Artifact => {
   const bytes = zipFiles(files);
   return { bytes, sha256: sha256(bytes) };
@@ -130,13 +145,8 @@ export function reviewReleases(
   ctx: ExportContext,
   versions: ReadonlyMap<string, string> = new Map(),
 ): ReleaseReview[] {
-  let validOrigin = false;
-  try {
-    const origin = new URL(ctx.base);
-    validOrigin = origin.protocol === "https:" && origin.origin === ctx.base;
-  } catch {
-    // Report configuration errors with the other findings for each candidate.
-  }
+  // Report configuration errors with the other findings for each candidate.
+  const validOrigin = releaseOriginValid(ctx.base);
   const relations = new Map<string, ReturnType<typeof pageRelations>>();
   function relationsFor(bundle: string, pageId: string) {
     const key = `${bundle}/${pageId}`;
@@ -162,7 +172,8 @@ export function reviewReleases(
       findings.push({ code, bundle: page.bundle, file: page.file, detail });
     }
     const failed = (): ReleaseReview => ({ ok: false, id, version, findings });
-    if (!validOrigin) report("invalid-origin", "Set a canonical HTTPS origin for the release.");
+    if (!validOrigin)
+      report("invalid-origin", "Set OKF_URL to the HTTPS origin of the viewer.");
     if (counts.get(id)! > 1) report("collision", `Choose a unique id for ${id}.`);
     for (const name of [id, info.name]) {
       if (!isSlug(name, NAME_LENGTH) || reservedName(name))

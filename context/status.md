@@ -1049,9 +1049,22 @@ migration inventory and dry run.
 
 PL06 has a local migration and recovery rehearsal, including measured
 standalone delivery and legacy URL checks. See
-[the report](../test-support/plugins/migration.md). Actual client owners,
+[the report](../test-support/plugins/recovery.md). Actual client owners,
 VPS measurements and the production rollout remain unverified.
 
 An admin can block one older version of a plugin at `/settings/plugins`
 (determination HM). The Codex block falls back to `shasum` on macOS. The
 user confirmed the determinations HE to HJ and HL on 2026-12-15.
+
+## 2026-12-15: plugins only after approval
+
+Decision 87 removes what served a state before the releases. The viewer
+offers approved plugins only. The export without approval, the switch
+`OKF_PLUGIN_RELEASES`, the report and batch import of earlier plugins and
+`pluginsRoute()` are gone. An approval works over HTTP on the loopback
+host (determination HN). To suspend downloads an admin switches the
+extension off. On a deployed viewer the plugins disappear with this
+version until an admin approves them. The measurements in
+[the report](../test-support/plugins/recovery.md) were taken with the
+batch import and were not repeated. Still untested: Claude Code against a
+public HTTPS marketplace with `archive` and `sha256`.

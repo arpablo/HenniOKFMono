@@ -156,7 +156,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `comments-route.ts` | the routes of the comments | `COMMENT_BODY_LIMIT`, `commentsRoute`, `commentRoute` |
 | `styles-route.ts` | the routes of the style variants | `STYLE_BODY_LIMITS`, `styleScriptRoute`, `styleChoiceRoute`, `customStylesRoute`, `customStyleRoute`, `PERSONAL_STYLE_MAX_AGE`, `personalStyleRoute` |
 | `plugin-release.ts` | single-plugin descriptor and Markdown | `PluginDescriptor`, `pluginId`, `parseDescriptor`, `describeRelease`, `releaseInstructions` |
-| `plugins-route.ts` | `GET /plugins/<file>`: marketplace, archives and instructions | `PluginsRouteOptions`, `pluginOrigin`, `pluginAddresses`, `pluginDownload`, `pluginsRoute` |
+| `plugins-route.ts` | the origin, the addresses and the zip answer of the plugin routes | `pluginOrigin`, `pluginAddresses`, `pluginDownload` |
 | `version.ts` | the commit and the time of the build | `BUILD_ENV`, `DIRTY`, `BuildInfo`, `buildInfo` |
 | `status.tsx` | the rows of `/status` (server) | `instanceRows`, `buildRows` |
 | `pages.tsx` | pages as server components | `param`, `accountsMetadata`, `SignInPage`, `SignUpPage`, `ForgotPasswordPage`, `ResetPasswordPage`, `AccountPage`, `UsersPage`, `StylesPage`, `CustomizeStylePage`, `HeaderAccountMenu`, `PageRating`, `PageCommentMode`, `FavoritesPage`, `COMMENTS_PER_PAGE`, `CommentsPage`, `PersonalStylePage` |
@@ -246,7 +246,8 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `src/lib/release-admin.ts`, `src/app/settings/plugins/{page.tsx,actions.ts}` | review, approval and lifecycle changes with session and origin checks |
 | `src/lib/published-plugins.ts`, `src/app/plugins/[file]/[version]/[artifact]/route.ts` | approved listings, `pluginLanding`, catalogs and ZIP downloads |
 | `src/app/plugins/[file]/page.tsx`, `install.json/route.ts`, `install.md/route.ts` | approved plugin page and installation documents |
-| `test/plugin-migration.test.ts` | dry run, collisions, source changes, backup, restore and full database |
+| `test/plugin-recovery.test.ts` | approval as an admin, collisions, source changes, backup, restore, a full database and the loopback origin |
+| `test/plugin-approve.ts` | helper: approves every candidate that passed its review |
 | `src/components/plugin-access.tsx` | `PluginAccess` shows MCP requirements for a download |
 | `test/plugin-mcp.test.ts` | offline references, live reads, stale index and revocation |
 | `test/plugin-server.test.ts` | opt-in HTTP and browser checks on the standalone build |

@@ -1,6 +1,6 @@
 # Installing OKF plugins from a Viewer URL
 
-Proposed specification, based on main at `97d7eea`. PL00 and the in-memory PL02 review API are implemented. Release storage and publication remain proposed. [Implementation plan](plugin-distribution-plan.md)
+Specification, based on main at `97d7eea`. Built through PL07. Since decision 87 the Viewer offers a plugin only after approval. There is no export without approval, no switch and no migration, and section 2 describes the state before this work. [Implementation plan](plugin-distribution-plan.md)
 
 Revised on 2026-12-15 after a check against the code and against the documentation of Claude Code and Codex. Section 8 lists what was checked and how. Section 9 lists the approved decisions.
 
@@ -165,8 +165,8 @@ The client needs user approval to send search terms or a bundle and route. The s
 
 Decision 86 on 2026-12-15 settles the five choices for implementation.
 
-1. At migration publish each valid existing public plugin once after a dry run. Report invalid exports for repair. Require approval for subsequent changes.
+1. Require approval for every plugin and every change. Decision 87 dropped the single publication of the plugins of before, since the Viewer was not in productive use.
 2. Start bundles without a version at `1.0.0` and increment the patch on each approved change.
-3. Freeze the current marketplace name at migration. Warn an administrator before an explicit rename that installed references will break.
+3. Freeze the marketplace name at the first approval. Warn an administrator before an explicit rename that installed references will break.
 4. Keep the last five approved versions per plugin. Preserve identity and digest history even after pruning files.
 5. Defer a Git marketplace for Codex. Explain the local registration and update path on the landing page.

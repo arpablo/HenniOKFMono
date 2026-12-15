@@ -1,6 +1,6 @@
 # Implementation plan for Viewer plugin distribution
 
-[Specification](plugin-distribution.md) · Proposed work on top of `97d7eea`. PL00 implemented. PL01 in progress. PL02 provides an internal review API. PL03 through PL05 are available for opt-in trials. Existing deployments keep live downloads until migration. Decisions 1–5 approved on 2026-12-15.
+[Specification](plugin-distribution.md) · Proposed work on top of `97d7eea`. PL00 implemented. PL01 in progress. PL02 provides an internal review API. PL03 through PL07 are built. Decisions 1–5 approved on 2026-12-15. Decision 87 of the same day removed the export without approval, the switch `OKF_PLUGIN_RELEASES` and the migration, so the notes below on trials, live mode and migration describe steps that no longer exist.
 
 Revised on 2026-12-15 together with the specification. What changed: a small step PL00 that can ship at once, PL01 reduced to what only a real client can answer, restricted releases moved out until the Viewer can restrict a bundle, and each step names the decision it applies.
 
@@ -82,7 +82,7 @@ The [review API](packages/okf-plugins/src/releases.ts) prepares both archives in
 
 ## PL06. Migrate and operate
 
-- [ ] List the public exports of today, their dependencies, collisions of addresses and who uses them. Back up the data directory. Import as decision 1 of the specification says, as a dry run first, and review the report before the routes switch.
+- Dropped with decision 87: listing and importing the public exports of before. Every plugin is approved one by one.
 - [x] Check that a filtered page cannot pass for a filtered download. Check every old address after the switch, with and without a conditional request.
 - [x] Measure the time of a cold export, the 95th percentile of a warm download and of a reading page, the peak memory and the growth on disk, with one download and with several. Confirm that a warm request rebuilds no archive. Try a full disk, a removed source, a restore from the backup and a cleared cache.
 - [x] Document retention, logs, recovery for the operator and the way back on a client. For bad content set the pointer to the last good release. For a failure of the store stop publication on old and new addresses before the state is restored. Never fall back to the automatic export without approval.
@@ -149,7 +149,7 @@ for that comparison. Download requests continue to serve stored bytes.
 
 ### PL06 verification, 2026-12-15
 
-The [rehearsal](test-support/plugins/migration.md) covers the example
+The [rehearsal](test-support/plugins/recovery.md) covers the example
 inventory, backup, restore, failures and Linux measurements. The first
 item stays open for a real deployment. Identify consumers, check capacity,
 verify the backup and review the live report before scheduling a switch.

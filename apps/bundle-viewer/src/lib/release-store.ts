@@ -23,14 +23,6 @@ const maxArchive = 16 * 1024 * 1024;
 const maxCatalog = 64 * 1024 * 1024;
 
 export const releaseFile = () => path.join(dataDirectory(), "plugin-releases", "store.sqlite");
-export function releaseMode() {
-  if (process.env.OKF_PLUGIN_RELEASES === "1") return "managed";
-  // Unsetting the switch after rollout must not re-expose withdrawn sources.
-  if (process.env.OKF_PLUGIN_RELEASES || fs.existsSync(path.dirname(releaseFile())))
-    return "closed";
-  return "legacy";
-}
-
 // The two ZIPs, combined catalog and pointers share one durable SQLite commit.
 // SQLite recovers interrupted staging through its own rollback journal.
 export function withReleases<T>(file: string, write: boolean, run: (db: DB) => T): T {
@@ -190,23 +182,6 @@ function rebuild(db: DB, market: MarketplaceInfo, base: string) {
   db.prepare("UPDATE settings SET catalog=?,digest=?").run(bytes, sha256(bytes));
 }
 
-/** A migration is all or nothing, including the audit entries and catalog. */
-export function importReleases(
-  db: DB,
-  actor: string,
-  base: string,
-  market: MarketplaceInfo,
-  reviews: Approved[],
-) {
-  db.transaction(() => {
-    if (!reviews.length || settings(db).revision !== 0) reject("Initial import unavailable");
-    reviews.forEach((review, i) =>
-      writeChange(db, actor, base, i, { kind: "approve", market, review }, false),
-    );
-    rebuild(db, market, base);
-  }).immediate();
-}
-
 export function changeRelease(
   db: DB,
   actor: string,
@@ -214,17 +189,10 @@ export function changeRelease(
   expected: number,
   change: Change,
 ) {
-  db.transaction(() => writeChange(db, actor, base, expected, change, true)).immediate();
+  db.transaction(() => writeChange(db, actor, base, expected, change)).immediate();
 }
 
-function writeChange(
-  db: DB,
-  actor: string,
-  base: string,
-  expected: number,
-  change: Change,
-  refreshCatalog: boolean,
-) {
+function writeChange(db: DB, actor: string, base: string, expected: number, change: Change) {
   const view = releaseView(db);
   if (!actor || view.revision !== expected || (view.origin && view.origin !== base))
     reject("Stale review");
@@ -332,7 +300,7 @@ function writeChange(
       }
     }
   }
-  if (refreshCatalog) rebuild(db, market, base);
+  rebuild(db, market, base);
   const after = releaseView(db).rows.find((r) => r.id === id);
   // A block names the version that left, every other change the one selected.
   const blocked =
@@ -354,28 +322,18 @@ function writeChange(
   db.prepare("UPDATE settings SET revision=revision+1").run();
 }
 
-// Only for releases created before preview digests were stored. Cache no source text.
-const legacyHashes = new Map<string, string>();
-
 /** Only render text from the approved snapshot. Bound the total HTML preview size. */
 export function releaseFiles(db: DB, id: string, version: string, digest: string) {
   const row = db
     .prepare("SELECT files FROM releases WHERE id=? AND version=?")
     .get(id, version) as { files: string };
   const files = JSON.parse(row.files) as Record<string, string>;
-  // Older stores have no preview hashes. Their first read still needs the ZIP check.
-  const hash = db
-    .prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='previews'")
-    .get()
-    ? db.prepare("SELECT textHash FROM previews WHERE pluginHash=?").pluck().get(digest)
-    : null;
-  const expected = hash ?? legacyHashes.get(digest);
-  if (expected) checked(Buffer.from(row.files), String(expected));
-  else {
-    checked(zipFiles(files), digest);
-    if (legacyHashes.size >= 256) legacyHashes.delete(legacyHashes.keys().next().value!);
-    legacyHashes.set(digest, sha256(Buffer.from(row.files)));
-  }
+  // The digest of the texts was stored with the approval of this archive.
+  const expected = db
+    .prepare("SELECT textHash FROM previews WHERE pluginHash=?")
+    .pluck()
+    .get(digest);
+  checked(Buffer.from(row.files), String(expected));
   let remaining = 65536;
   return Object.keys(files)
     .sort()

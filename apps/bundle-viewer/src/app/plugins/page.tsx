@@ -1,17 +1,15 @@
 import { PluginAccess } from "../../components/plugin-access";
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PLUGIN_FILES, PLUGINS_PATH, pluginArchivePath } from "@okfmono/okf-next/paths";
-import { pluginAddresses, pluginOrigin } from "@okfmono/okf-next/plugins-route";
+import { pluginAddresses } from "@okfmono/okf-next/plugins-route";
 import {
   claudeCommands,
   codexCommands,
   pluginDescription,
   skillDescription,
 } from "@okfmono/okf-plugins/export";
-import { pluginsOf } from "@okfmono/okf-plugins/plugins";
 import { format } from "@okfmono/okf-react/i18n";
 import { NotConfiguredNotice } from "../../components/notices";
 import { getTexts } from "../../i18n/server";
@@ -19,8 +17,7 @@ import { bundleAddress, pageAddress, pluginsAddress } from "../../lib/addresses"
 import { extensionActive } from "../../lib/extensions";
 import { bundleOf, loadLibrary } from "../../lib/load";
 import { publishedList } from "../../lib/published-plugins";
-import { releaseMode } from "../../lib/release-store";
-import { marketplaceOf } from "../../lib/plugins";
+import { releaseBase } from "../../lib/release-admin";
 
 export const dynamic = "force-dynamic";
 
@@ -38,35 +35,32 @@ const Commands = ({ lines }: { lines: string[] }) => (
 );
 
 /**
- * The plugins this instance makes from the skills of its bundles, of every
- * bundle or of one (`bundle`): how Claude Code and Codex load them, with
- * the addresses of this instance, and every plugin with its skills. The
- * same for an agent stands under `/plugins/install.md`.
+ * The plugins an admin approved, of every bundle or of one (`bundle`): how
+ * Claude Code and Codex load them, with the addresses of this instance,
+ * and every plugin with its skills. The same for an agent stands under
+ * `/plugins/install.md`. Before the first approval the page says that
+ * nothing is released yet.
  */
 export default async function PluginsPage({ searchParams }: Props) {
   // Without the extension the viewer offers no plugins.
   if (!extensionActive("skills")) notFound();
   const { locale, t } = await getTexts();
-  const base = pluginOrigin((await headers()).get("host"));
+  const base = releaseBase();
   if (!base) return <p className="mx-auto max-w-4xl px-4 py-10">{t.plugins.originMissing}</p>;
   const loaded = await loadLibrary(locale);
   if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
   const P = t.plugins;
   const query = (await searchParams).bundle;
   const scope = bundleOf(loaded, (Array.isArray(query) ? query[0] : query) ?? "");
-  const mode = releaseMode();
-  const published = mode === "managed" ? publishedList() : null;
-  if (mode !== "legacy" && !published) notFound();
-  const market = published?.market ?? marketplaceOf(loaded.library);
-  // The names come from all bundles, so that a plugin is called the same in every view.
-  const all = published?.plugins ?? pluginsOf(loaded.library.bundles);
+  const published = publishedList();
+  const all = published?.plugins ?? [];
   const plugins = scope ? all.filter((p) => p.bundle === scope.slug) : all;
   const addresses = pluginAddresses(base);
   const example = plugins[0]?.name;
   return (
     <section className="mx-auto max-w-4xl px-4 py-10" data-plugins={plugins.length}>
       <h1 className="text-3xl font-medium">{P.title}</h1>
-      <p className="mt-2 text-okf-muted">{published ? t.releases.publicIntro : P.intro}</p>
+      <p className="mt-2 text-okf-muted">{t.releases.publicIntro}</p>
       {scope && (
         <p className="mt-2 text-sm">
           <Link href={bundleAddress(scope.slug)} className="text-okf-accent hover:underline">
@@ -78,8 +72,8 @@ export default async function PluginsPage({ searchParams }: Props) {
         </p>
       )}
       <PluginAccess plugins={all} base={base} t={t.pluginPage} />
-      {plugins.length === 0 ? (
-        <p className="mt-8 text-okf-muted">{published ? t.releases.empty : P.empty}</p>
+      {!published || plugins.length === 0 ? (
+        <p className="mt-8 text-okf-muted">{t.releases.empty}</p>
       ) : (
         <>
           <h2 className="mt-10 text-xl font-medium">{P.agent}</h2>
@@ -95,19 +89,19 @@ export default async function PluginsPage({ searchParams }: Props) {
 
           <h2 className="mt-10 text-xl font-medium">{P.claude}</h2>
           <p className="mt-2">{P.claudeText}</p>
-          <Commands lines={claudeCommands(market, addresses, example)} />
+          <Commands lines={claudeCommands(published.market, addresses, example)} />
           <p className="mt-3 text-sm text-okf-muted">{P.claudeAfter}</p>
 
           <h2 className="mt-10 text-xl font-medium">{P.codex}</h2>
           <p className="mt-2">{P.codexText}</p>
-          <Commands lines={codexCommands(market, addresses)} />
+          <Commands lines={codexCommands(published.market, addresses)} />
           <p className="mt-3 text-sm text-okf-muted">{P.codexAfter}</p>
 
           <h2 className="mt-10 text-xl font-medium">{P.list}</h2>
           <p className="mt-2 text-sm text-okf-muted">
-            {format(P.marketplace, { name: market.name })}{" "}
+            {format(P.marketplace, { name: published.market.name })}{" "}
             <a href={addresses.archive} className="text-okf-accent underline">
-              {published ? t.pluginPage.whole : P.downloadAll}
+              {t.pluginPage.whole}
             </a>
           </p>
           <ul className="mt-4 space-y-6">
@@ -118,19 +112,12 @@ export default async function PluginsPage({ searchParams }: Props) {
                 data-plugin={plugin.name}
               >
                 <h3 className="font-medium text-okf-ink">
-                  {published ? (
-                    <Link
-                      className="text-okf-accent underline"
-                      href={`/plugins/${plugin.name}`}
-                    >
-                      {plugin.title}
-                    </Link>
-                  ) : (
-                    plugin.title
-                  )}{" "}
+                  <Link className="text-okf-accent underline" href={`/plugins/${plugin.name}`}>
+                    {plugin.title}
+                  </Link>{" "}
                   <code className="text-sm text-okf-muted">{plugin.name}</code>
                 </h3>
-                {published?.states.map((row) =>
+                {published.states.map((row) =>
                   row.id === plugin.name && row.state === "deprecated" ? (
                     <p key={row.id} className="text-sm">
                       {t.releases.deprecated} {row.successor}

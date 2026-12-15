@@ -15,12 +15,8 @@ import { parseDescriptor } from "@okfmono/okf-next/plugin-release";
 import { sha256 } from "@okfmono/okf-plugins/export";
 import { resetLibrary } from "../src/lib/library";
 import { reviewPage } from "../src/lib/release-admin";
-import {
-  releaseFile,
-  withReleases,
-  changeRelease,
-  importReleases,
-} from "../src/lib/release-store";
+import { releaseFile, withReleases, changeRelease } from "../src/lib/release-store";
+import { approveAll } from "./plugin-approve";
 
 afterAll(() => {
   resetLibrary();
@@ -52,19 +48,18 @@ it.runIf(process.env.OKF_TEST_PLUGIN_BUILD === "1")(
       );
       vi.stubEnv("OKF_BUNDLE", copy);
     }
-    vi.stubEnv("OKF_PLUGIN_RELEASES", "1");
     vi.stubEnv("OKF_URL", base);
     const start = performance.now();
     await loadPlugins();
     const indexed = performance.now();
-    const { market, reviews, migration } = await reviewPage(base);
+    const { market, reviews } = await reviewPage(base);
     const coldMs = performance.now() - indexed;
     const review = reviews.find((r) => r.ok);
-    if (!market || !review || !migration?.token) throw Error("No example plugin");
+    if (!market || !review) throw Error("No example plugin");
     const { id } = review;
     const started = performance.now();
-    withReleases(releaseFile(), true, (db) =>
-      importReleases(db, "admin", base, market, migration.approved),
+    const approved = withReleases(releaseFile(), true, (db) =>
+      approveAll(db, "admin", base, market, reviews),
     );
     const commitMs = performance.now() - started;
     const storeBytes = statSync(releaseFile()).size;
@@ -150,7 +145,7 @@ it.runIf(process.env.OKF_TEST_PLUGIN_BUILD === "1")(
         "marketplace.json",
         "marketplace.zip",
         "install.md",
-        ...migration.approved.map((r) => r.id + ".zip"),
+        ...approved.map((r) => r.id + ".zip"),
       ]) {
         const res = await get("/plugins/" + file);
         expect(res.status, file).toBe(200);
@@ -180,13 +175,13 @@ it.runIf(process.env.OKF_TEST_PLUGIN_BUILD === "1")(
             coldMs,
             commitMs,
             storeBytes,
-            inventory: migration.inventory,
+            plugins: approved.map((r) => r.id),
             rows,
           }) + "\n",
         );
       }
       withReleases(releaseFile(), true, (db) =>
-        changeRelease(db, "admin", base, migration.approved.length, { kind: "withdraw", id }),
+        changeRelease(db, "admin", base, approved.length, { kind: "withdraw", id }),
       );
       for (const url of [
         root,

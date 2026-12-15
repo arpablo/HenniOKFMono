@@ -97,9 +97,9 @@ export const ROUTES: readonly RouteDefinition[] = [
     method: "get",
     path: "/plugins/{file}",
     operationId: "plugins",
-    summary: "The plugins made from the skills of the bundles",
+    summary: "The approved plugins made from the skills of the bundles",
     description:
-      "The concepts of the types OKF-Skill and OKF-Plugin as plugins for Claude Code and Codex, served from approved releases when release management is enabled. marketplace.json is the marketplace of Claude Code, added by its address. marketplace.zip is the marketplace as a directory, for Codex. <plugin>.zip is one plugin. install.md says how an agent loads a plugin. Open.",
+      "The concepts of the types OKF-Skill and OKF-Plugin as plugins for Claude Code and Codex, each served as the release an admin approved. 404 before the first approval. marketplace.json is the marketplace of Claude Code, added by its address. marketplace.zip is the marketplace as a directory, for Codex. <plugin>.zip is one plugin. install.md says how an agent loads a plugin. Open.",
     secured: false,
     parameters: [
       pathParameter(
@@ -118,8 +118,7 @@ export const ROUTES: readonly RouteDefinition[] = [
     path: "/plugins/{file}/{version}/{artifact}",
     operationId: "pluginRelease",
     summary: "An approved plugin version",
-    description:
-      "Available only with release management enabled. A blocked version answers 404. Withdrawal blocks all versions.",
+    description: "A blocked version answers 404. Withdrawal blocks all versions.",
     secured: false,
     parameters: [
       pathParameter("file", "Plugin id without the .zip suffix."),
@@ -141,8 +140,7 @@ export const ROUTES: readonly RouteDefinition[] = [
       format === "json"
         ? "The approved plugin descriptor"
         : "Instructions for one approved plugin",
-    description:
-      "Uses the current approval and pinned ZIP addresses. Available with release management enabled.",
+    description: "Uses the current approval and pinned ZIP addresses.",
     secured: false,
     parameters: [pathParameter("file", "Plugin id without the .zip suffix.")],
     responses: {

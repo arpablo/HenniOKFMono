@@ -41,7 +41,6 @@ services:
       OKF_BUNDLE: ${OKF_BUNDLE:-}
       # The main address; its host is the relying party of passkeys.
       OKF_URL: https://${OKF_HOST:?OKF_HOST must be set}
-      OKF_PLUGIN_RELEASES: ${OKF_PLUGIN_RELEASES:-}
       OKF_SETUP_TOKEN: ${OKF_SETUP_TOKEN:-}
       OKF_AUTH_SECRET: ${OKF_AUTH_SECRET:-}
       OKF_STYLE: ${OKF_STYLE:-}

@@ -51,6 +51,20 @@ test.describe("as an admin", () => {
     expect((await page.request.get("/plugins")).status()).toBe(200);
   });
 
+  test("offers no plugin before an approval", async ({ page }) => {
+    await page.goto("/plugins");
+    await expect(page.locator("[data-plugin]")).toHaveCount(0);
+    await expect(page.getByText("No plugin is released yet.")).toBeVisible();
+    expect((await page.request.get("/plugins/marketplace.json")).status()).toBe(404);
+    expect((await page.request.get("/plugins/install.md")).status()).toBe(404);
+    // The library of these tests holds no skill, so there is no candidate.
+    await page.goto(EXTENSIONS);
+    await page.getByRole("link", { name: "Plugin releases" }).click();
+    await expect(page).toHaveURL(/\/settings\/plugins$/);
+    await expect(page.getByRole("button", { name: "Approve and publish" })).toHaveCount(0);
+    await accessible(page);
+  });
+
   test("shows hazards as boxes and plain pages while the extension is off", async ({
     page,
   }) => {

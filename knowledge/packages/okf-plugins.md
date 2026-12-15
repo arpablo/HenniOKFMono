@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-plugins"
 description: Makes plugins for Claude Code and Codex from the concepts of the types OKF-Skill and OKF-Plugin in the index, with a marketplace, a zip file without a clock and the instructions for an agent.
 tags: [package, plugins, skills, agents, types]
-generated: { by: claude-code/2.1.347, at: "2026-12-15T10:30:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-15T11:30:00Z" }
 ---
 
 # What it is for
@@ -25,16 +25,18 @@ serves what it makes.
 | --- | --- | --- |
 | `plugins` | which plugins the bundles give, from the index | `Plugin`, `PluginSkill`, `PluginReference`, `PluginPage`, `PluginKind`, `pluginCandidates()`, `pluginsOfBundle()`, `pluginsOf()`, `nameOfFile()`, `NAME_LENGTH` |
 | `export` | the files of a plugin and of a marketplace, the commands and the instructions | `ExportContext`, `MarketplaceInfo`, `PluginAddresses`, `pluginFiles()`, `pluginArchive()`, `claudeMarketplace()`, `singlePluginMarketplace()`, `marketplaceFiles()`, `marketplaceArchive()`, `installInstructions()`, `claudeCommands()`, `codexCommands()`, `pluginDescription()`, `skillDescription()`, `rewriteLinks()`, `sha256()`, `DESCRIPTION_LENGTH` |
-| `releases` | review candidates and prepare two archives in memory | `reviewReleases()`, `ReleaseFinding`, `ReleaseReview` |
+| `releases` | review candidates and prepare two archives in memory | `reviewReleases()`, `releaseOriginValid()`, `validVersion()`, `ReleaseFinding`, `ReleaseReview` |
 | `zip` | a zip file from texts, stored and without a clock | `zipFiles()`, `isZipPath()`, `ZipFiles`, `ZipRejected` |
 
 # Review before publication
 
 `validVersion()` checks semantic versions for the review and the public routes.
 `reviewReleases()` takes the whole indexed library, the marketplace,
-the canonical HTTPS origin and an optional map of assigned versions.
-It uses the original candidate names before the live exporter adds
-suffixes. Two candidates with the same name both receive a finding.
+the origin and an optional map of assigned versions. `releaseOriginValid()`
+accepts a bare HTTPS origin, and HTTP on the loopback host for a preview
+and for tests. The review uses the candidate names of `pluginCandidates()`,
+without the suffix that `pluginsOf()` adds to a second plugin of the same
+name. Two candidates with the same name both receive a finding.
 The review also reports empty plugin concepts and reserved names.
 
 The reviewer reads the source files, including references from other
@@ -52,7 +54,9 @@ and rendered skills that excludes the assigned version.
 The review writes nothing. A successful result includes the plugin
 definition, source hashes and exported texts. The Viewer can pass those
 texts to `assembleMarketplace()` and stored digests to `claudeMarketplace()`
-without rereading the bundles. Live export remains the default.
+without rereading the bundles. The OKF Viewer serves approved releases
+only. `pluginsOf()`, `pluginArchive()` and `marketplaceArchive()` build
+the same files without a review, for an application that wants that.
 
 # Which plugins there are
 

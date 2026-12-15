@@ -4,14 +4,13 @@ import {
   releaseInstructions,
 } from "@okfmono/okf-next/plugin-release";
 import { validVersion } from "@okfmono/okf-plugins/releases";
-import { pluginAddresses, pluginDownload, pluginOrigin } from "@okfmono/okf-next/plugins-route";
+import { pluginAddresses, pluginDownload } from "@okfmono/okf-next/plugins-route";
 import { PLUGIN_FILES } from "@okfmono/okf-next/paths";
 import { claudeMarketplace, installInstructions } from "@okfmono/okf-plugins/export";
-import { extensionActive } from "./extensions";
+import { releaseOrigin } from "./release-admin";
 import {
   releaseFile,
   releaseFiles,
-  releaseMode,
   releaseView,
   storedArchive,
   storedCatalog,
@@ -27,13 +26,8 @@ function resolvePublished<T>(
     base: string,
   ) => T,
 ) {
-  const base = pluginOrigin(null);
-  if (
-    !base?.startsWith("https://") ||
-    releaseMode() !== "managed" ||
-    !extensionActive("skills")
-  )
-    return null;
+  const base = releaseOrigin();
+  if (!base) return null;
   try {
     return withReleases(releaseFile(), false, (db) =>
       db.transaction(() => {

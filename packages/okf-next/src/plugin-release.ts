@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { isSlug } from "@okfmono/okf/slug";
 import { NAME_LENGTH, type Plugin } from "@okfmono/okf-plugins/plugins";
-import { validVersion } from "@okfmono/okf-plugins/releases";
+import { releaseOriginValid, validVersion } from "@okfmono/okf-plugins/releases";
 import { retrievalNotice, type MarketplaceInfo } from "@okfmono/okf-plugins/export";
 
 export const pluginId = (id: string) => id !== "marketplace" && isSlug(id, NAME_LENGTH);
@@ -56,8 +56,7 @@ export function parseDescriptor(input: unknown, base: string, id: string) {
   const root = base + "/plugins/" + id + "/" + d.version;
   const codex = d.artifacts.codexMarketplace;
   if (
-    new URL(base).origin !== base ||
-    !base.startsWith("https://") ||
+    !releaseOriginValid(base) ||
     id !== d.id ||
     (d.state === "deprecated") !== !!d.successor ||
     d.successor === id ||

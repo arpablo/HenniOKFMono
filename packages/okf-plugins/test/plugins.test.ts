@@ -1,4 +1,4 @@
-import { reviewReleases } from "@okfmono/okf-plugins/releases";
+import { releaseOriginValid, reviewReleases } from "@okfmono/okf-plugins/releases";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -184,6 +184,16 @@ describe("the plugins of a library", () => {
     expect(byName("tools").version).toBe("1.3.5");
     // The revision of the plugin concept, two skills, revisions 3 + 1.
     expect(byName("tools-kit").version).toBe("2.2.4");
+  });
+
+  it("accepts HTTP only on this computer", () => {
+    for (const result of reviewReleases(listBundles(), INFO, { base: "http://localhost:3382" }))
+      if (!result.ok)
+        expect(result.findings.map((f) => f.code)).not.toContain("invalid-origin");
+    expect(releaseOriginValid("https://docs.example.org")).toBe(true);
+    expect(releaseOriginValid("https://docs.example.org/")).toBe(false);
+    expect(releaseOriginValid("http://127.0.0.1:3382")).toBe(true);
+    expect(releaseOriginValid("http://docs.example.org")).toBe(false);
   });
 
   it("rejects non-HTTPS release origins", () => {

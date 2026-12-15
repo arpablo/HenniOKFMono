@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-15
+* [Skills as plugins](llms/plugins.md) describes plugins as approved releases only, with the steps of an approval for an admin. The export without approval is gone.
 * [Skills as plugins](llms/plugins.md) names `shasum` beside `sha256sum` for the Codex block.
 * [Skills as plugins](llms/plugins.md) names the key `x-okf-mcp` behind the labels optional and required MCP.
 * [Skills as plugins](llms/plugins.md) explains offline use and how to cite live and bundled pages separately.

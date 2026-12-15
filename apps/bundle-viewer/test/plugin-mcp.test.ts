@@ -20,7 +20,8 @@ import {
 import { unzip } from "../../../test-support/plugins/unzip";
 import { readNow, resetLibrary } from "../src/lib/library";
 import { reviewPage } from "../src/lib/release-admin";
-import { releaseFile, withReleases, importReleases } from "../src/lib/release-store";
+import { releaseFile, withReleases } from "../src/lib/release-store";
+import { approveAll } from "./plugin-approve";
 import { publishedDownload, pluginDocument } from "../src/lib/published-plugins";
 
 const base = "https://docs.example.org";
@@ -54,7 +55,6 @@ function setup(mode: string) {
   vi.stubEnv("OKF_LIBRARY", "");
   vi.stubEnv("OKF_BUNDLE", root);
   vi.stubEnv("OKF_DATA", tempDir("hybrid-data"));
-  vi.stubEnv("OKF_PLUGIN_RELEASES", "1");
   vi.stubEnv("OKF_URL", base);
   return root;
 }
@@ -74,11 +74,12 @@ it("keeps live results separate from the identical offline skill after revocatio
     password: PASSWORD,
   });
   const key = await createApiKey(await idOf("reader"), "Trial", "Key");
-  const { migration, market } = await reviewPage(base);
-  if (!migration?.token || !market) throw Error("No suitable release");
-  withReleases(releaseFile(), true, (db) =>
-    importReleases(db, "test", base, market, migration.approved),
+  const { reviews, market } = await reviewPage(base);
+  if (!market) throw Error("No suitable release");
+  const approved = withReleases(releaseFile(), true, (db) =>
+    approveAll(db, "test", base, market, reviews),
   );
+  if (!approved.length) throw Error("No suitable release");
   const d = parseDescriptor(await pluginDocument("docs", "json").json(), base, "docs");
   expect(d.requiresMcp).toBe(true);
   expect(d.mcp?.skills).toEqual([
@@ -101,7 +102,7 @@ it("keeps live results separate from the identical offline skill after revocatio
   expect(await get("install.md").text()).toContain("Live MCP access is required");
   const bytes = Buffer.from(await get("docs.zip").arrayBuffer());
   expect(bytes.includes(key)).toBe(false);
-  expect(migration.approved[0].marketplace.bytes.includes(key)).toBe(false);
+  expect(approved[0].marketplace.bytes.includes(key)).toBe(false);
   expect(JSON.stringify(d).includes(key)).toBe(false);
   const files = await unzip(bytes);
   const check = files["skills/check/SKILL.md"];
@@ -160,11 +161,9 @@ it("does not accept an endpoint or credentials from the skill", async () => {
 
 it("allows only optional retrieval without marking the plugin as dependent on MCP", async () => {
   setup("x-okf-mcp: optional");
-  const { market, migration } = await reviewPage(base);
-  if (!migration?.token || !market) throw Error("No suitable release");
-  withReleases(releaseFile(), true, (db) =>
-    importReleases(db, "test", base, market, migration.approved),
-  );
+  const { market, reviews } = await reviewPage(base);
+  if (!market) throw Error("No suitable release");
+  withReleases(releaseFile(), true, (db) => approveAll(db, "test", base, market, reviews));
   const d = parseDescriptor(await pluginDocument("docs", "json").json(), base, "docs");
   expect(d.requiresMcp).toBe(false);
   expect(d.mcp?.skills).toEqual([{ name: "check", mode: "optional" }]);

@@ -387,18 +387,6 @@ export const en = {
     agents: "For agents",
   },
   releases: {
-    dryRun:
-      "Dry run only. Existing downloads stay live. Back up the data and review these entries before setting OKF_PLUGIN_RELEASES=1. During the switch, downloads remain unavailable until approval.",
-    inventory: "Existing plugin downloads",
-    consumers:
-      "Check installed clients and access logs separately. The Viewer has no list of installations. Excluded entries need repair before publication.",
-    excluded: "Excluded",
-    incomplete: "A source or library could not be read. Refresh the library before importing.",
-    capacity: "The trial import failed. Check the archive sizes and release settings.",
-    backup:
-      "I verified the backup and checked the entries and exclusions. Later changes require separate approval.",
-    migrate: "Publish eligible plugins once",
-
     title: "Plugin releases",
     notice:
       "Approval publishes the exact files shown here. Review each skill and its references before publishing.",
@@ -425,13 +413,11 @@ export const en = {
     force: "Request removal of withdrawn plugins from Claude Code installations on refresh",
     save: "Save removal policy",
     publicIntro: "Download the approved skills and references of this marketplace.",
-    empty: "No releases available.",
+    empty:
+      "No plugin is released yet. An admin approves plugins under Settings, Extensions, Plugin releases.",
   },
   plugins: {
     title: "Plugins",
-    intro:
-      "This viewer makes plugins for Claude Code and Codex from the skills of its bundles. A skill is a page with instructions for an agent. Every download is made from the bundles as they are now.",
-    empty: "No bundle here holds a skill, so there is no plugin.",
     agent: "For your agent",
     agentText:
       "Give your agent this address. It says how to load a plugin and lists the plugins.",
@@ -447,7 +433,6 @@ export const en = {
     codexAfter: "Then enter /plugins in Codex, choose the marketplace and install a plugin.",
     list: "The plugins",
     marketplace: "Marketplace {name}.",
-    downloadAll: "Download all as a zip file",
     version: "Version {version}",
     fromBundle: "every skill of {bundle}",
     fromPlugin: "a plugin of {bundle}",

@@ -494,6 +494,18 @@ On 2026-12-06:
     versions. Defer a Git marketplace for Codex. See section 9 of
     [the specification](../plugin-distribution.md).
 
+87. **No relics, plugins only after approval** (2026-12-15). The user:
+    the application is not in productive use yet, and whatever exists
+    only as a relic can go. Asked how far, the user chose to remove the
+    export without approval as well. So the viewer offers a plugin only
+    after an admin approved it, also on one's own computer and on the
+    VPS. Gone are the switch `OKF_PLUGIN_RELEASES` with its three modes,
+    the report and the batch import of the plugins of before, the
+    matching of old names, and the cache for stores of an older format.
+    This replaces "at migration" in points 1 and 3 of decision 86: there
+    is no migration, the first approval freezes the name of the
+    marketplace. It also replaces the second half of HF and all of HJ.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -2213,3 +2225,17 @@ The next determination gets the letters HA.
   pruning, and its number stays taken, so the next approval counts on
   from the newest number. The pinned addresses of the version answer 404.
   The event `block` names the version that left.
+
+- **HN. Releases without the old export** (decision 87, 2026-12-15,
+  unconfirmed). What followed from removing the export without approval.
+  The origin of a release may be HTTP on the loopback host, so that the
+  approval works on one's own computer and in the tests, and a
+  development server without `OKF_URL` uses its own address
+  (`releaseBase()`). Before the first approval `/plugins` says that no
+  plugin is released yet and the file addresses answer 404. The reading
+  page shows the tool "Plugins" and the line on a skill only for approved
+  plugins. Downloads are suspended by switching the extension off, since
+  the switch is gone. `pluginsOf()`, `pluginArchive()` and
+  `marketplaceArchive()` stay in `@okfmono/okf-plugins` with their tests,
+  as the building blocks without a review, although the viewer no longer
+  calls them. `pluginsRoute()` of `@okfmono/okf-next` is removed.

@@ -3,10 +3,10 @@ type: Specification
 title: Skills and plugins
 description: "A skill is a concept of the type OKF-Skill with instructions for an agent. A plugin is a concept of the type OKF-Plugin that links the skills that belong together."
 tags: [extensions, skills, plugins, agents]
-generated: { by: claude-code/2.1.347, at: "2026-12-15T10:20:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-15T11:30:00Z" }
 x-okf-scp:
   id: urn:uuid:63cd4f5d-27a6-4c64-ad46-d8c326ef4f60
-  revision: 3
+  revision: 4
 ---
 
 # What a skill and a plugin are
@@ -122,12 +122,13 @@ x-okf-scp:
   skill of the bundle, named after the bundle.
 * From every plugin concept with at least one skill it makes a plugin of
   its own.
-* It offers the plugins for Claude Code and for Codex on the page
-  `/plugins`, as a marketplace and as zip files.
-* The version of a plugin has three numbers: the revision of the plugin,
-  the number of its skills and the sum of their revisions. A page without
-  the profile counts as revision 1. A viewer that approves releases
-  assigns the version itself, from 1.0.0 on.
+* It checks each plugin and shows it to an admin as a candidate. Two
+  plugins with the same name, a skill it cannot read and a link that
+  leads out of the plugin block the approval.
+* It offers the plugins an admin approved for Claude Code and for Codex
+  on the page `/plugins`, as a marketplace and as zip files.
+* It assigns the version of a plugin itself. The first approval is
+  1.0.0, and every later approval raises the last number by one.
 * For a skill with `x-okf-mcp` it writes a notice in front of the
   instructions. The notice names the MCP address of the viewer, what a
   query sends and what the agent does without a connection. The exported
@@ -141,6 +142,6 @@ Skills and plugins have no finding of their own. A `contains` whose
 target cannot be resolved is `scp-relation-target` of the profile, as
 everywhere.
 
-A viewer that approves releases checks a plugin before an admin can
-approve it. A value of `x-okf-mcp` other than `optional` or `required`
-blocks the approval until the skill is corrected.
+The viewer checks a plugin before an admin can approve it. A value of
+`x-okf-mcp` other than `optional` or `required` blocks the approval
+until the skill is corrected.

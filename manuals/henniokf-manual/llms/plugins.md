@@ -3,7 +3,7 @@ type: Guide
 title: Skills as plugins
 description: How the viewer turns the skills of a bundle into plugins for Claude Code and Codex, where it offers them and how an agent loads one.
 tags: [manual, llms, plugins, skills]
-generated: { by: claude-code/2.1.347, at: "2026-12-15T10:20:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-15T11:30:00Z" }
 ---
 
 # What a skill and a plugin are here
@@ -15,9 +15,9 @@ decides, and the bundle needs no profile. The bundle "Extension types of
 the OKF Viewer" in the folder Knowledge describes both types.
 
 The viewer makes plugins for Claude Code and Codex from these pages. No
-one has to build or upload anything. By default the viewer prepares each
-download from the current bundles. With plugin approvals enabled, only
-versions an admin has approved appear on the Plugins page.
+one has to build or upload anything. The viewer prepares a candidate from
+the current bundles, and an admin approves it. Only approved versions
+appear on the Plugins page.
 
 * A bundle with at least one skill gives one plugin with all its
   skills. It is named after the bundle.
@@ -32,13 +32,15 @@ an example. It gives two plugins.
 
 ![The page Plugins with the commands for Claude Code and Codex](../images/plugins.png)
 
-The page **Plugins** under "Explore" lists every plugin of the viewer
-with its skills, and shows the commands with the address of your viewer
-filled in. A bundle that has a plugin shows the tool "Plugins" beside
-Graph, Tags, Types and Findings. The page of a skill or a plugin says
-that it is offered as a plugin.
+The page **Plugins** under "Explore" lists every approved plugin of the
+viewer with its skills, and shows the commands with the address of your
+viewer filled in. A bundle with an approved plugin shows the tool
+"Plugins" beside Graph, Tags, Types and Findings. The page of a skill or
+a plugin says that it is offered as a plugin. Before the first approval
+the page says that no plugin is released yet, and the file addresses
+below answer 404.
 
-Everything is open. No account and no key is needed.
+Every approved plugin is open. No account and no key is needed.
 
 | Address | What it is |
 | --- | --- |
@@ -48,9 +50,28 @@ Everything is open. No account and no key is needed.
 | `/plugins/marketplace.zip` | the marketplace as a folder, for Codex |
 | `/plugins/<plugin>.zip` | one plugin |
 
+# Approving a plugin
+
+Only an admin approves. Open **Settings**, **Extensions** and there
+**Plugin releases**. The page lists every candidate with the pages it is
+made from. A candidate with a finding names what to repair in the bundle
+and cannot be approved.
+
+1. Open **Review files and checksums** and read the files of the candidate. They are exactly
+   what a reader will download.
+2. Choose **Approve and publish**. The plugin appears on the page Plugins
+   with the version 1.0.0.
+3. After a change of a skill or a reference the candidate appears again.
+   Approve it to publish the next version.
+
+Under **Release status** an admin activates an older version, blocks one
+version, names a successor or withdraws a plugin. A blocked version and
+a withdrawn plugin cannot be brought back. The viewer keeps the last
+five versions of a plugin.
+
 # Sharing one approved plugin
 
-When the plugin title is a link, open it and share the address
+Open the title of a plugin and share the address
 `/plugins/<id>`. The page shows the publisher, version, skills and two
 downloads. Opening it does not install anything.
 
@@ -99,8 +120,9 @@ claude plugin marketplace add https://<subdomain>.<domain>/plugins/marketplace.j
 claude plugin install <plugin>@<marketplace>
 ```
 
-Then run `/reload-plugins` or start a new session. Claude Code fetches a
-plugin over `https` only. For a viewer on your own computer, take the
+Then run `/reload-plugins` or start a new session. This way is not yet
+tested against a public viewer. Claude Code fetches a plugin over
+`https` only. For a viewer on your own computer, take the
 zip file and add the unpacked folder instead.
 
 **Codex** takes a marketplace from a folder, not from an address.
@@ -113,18 +135,10 @@ directory. Keep that folder while Codex uses the marketplace.
 Then enter `/plugins` in Codex, choose the marketplace and install the
 plugin.
 
-# When an existing marketplace switches to approvals
-
-Check the plugin name and version after the switch. The first approved
-version can be lower than the previous live version. Keep your earlier
-copy until you have checked the new files and installed skills. If the
-old address no longer works, ask the administrator about excluded entries
-before choosing another plugin.
-
 # Updates
 
-With approvals enabled, changes become public when an admin approves them. In Claude Code, update the
-marketplace and then the plugin. For Codex, check
+A change becomes public when an admin approves it. In Claude Code,
+update the marketplace and then the plugin. For Codex, check
 `codex plugin marketplace list` and keep the old folder. If the name
 is already registered, check the new copy before switching folders.
 Remove the old registration with `codex plugin marketplace remove <name>`,
@@ -133,8 +147,7 @@ again, check `codex plugin list` and start a new session. To go back,
 repeat the steps with the old folder.
 
 Approved releases start at 1.0.0. Each new approval increases the third
-number by one. In live mode the three numbers are the revision of the plugin
-page, the number of its skills and the sum of their revisions.
+number by one.
 
 # What a plugin does not do
 

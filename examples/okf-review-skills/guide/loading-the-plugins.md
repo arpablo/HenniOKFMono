@@ -3,16 +3,17 @@ type: Guide
 title: Loading the plugins into an agent
 description: The plugins a viewer makes from this bundle, where it offers them, and how Claude Code, Codex or another agent loads them.
 tags: [guide, plugins, agents, claude-code, codex]
-generated: { by: claude-code/2.1.347, at: "2026-12-15T10:30:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-15T11:30:00Z" }
 x-okf-scp:
   id: urn:uuid:258f9a3c-16fe-43a2-bae8-fc379749a23f
-  revision: 3
+  revision: 4
 ---
 
 # The plugins a viewer makes
 
 The OKF Viewer reads the types `OKF-Skill` and `OKF-Plugin`. From this bundle it makes
-two plugins, anew at every request, so they are as current as the pages.
+two plugins. An admin of the viewer approves each of them before the
+viewer offers it, and approves it again after a change of its pages.
 
 | Plugin | Made from | Skills |
 | --- | --- | --- |
@@ -92,8 +93,8 @@ the place where the agent reads its skills.
 
 # Updates
 
-A plugin changes when a page of this bundle changes. Claude Code gets
-the change with `claude plugin marketplace update <marketplace>` and
+A plugin changes when an admin of the viewer approves a change of a page
+of this bundle. Claude Code gets the change with `claude plugin marketplace update <marketplace>` and
 `claude plugin update okf-review-skills@<marketplace>`. For Codex, check
 `codex plugin marketplace list` and keep the old folder. If the name
 is already registered, check the new copy before switching folders.
@@ -102,7 +103,5 @@ then run `codex plugin marketplace add "<new folder>"`. Install the plugin
 again, check `codex plugin list` and start a new session. To go back,
 repeat the steps with the old folder.
 
-The version of a plugin comes from the revisions of the profile, and a
-page without the profile counts as revision 1. It has
-three numbers: the revision of the plugin, the number of its skills and
-the sum of their revisions.
+The first approved version of a plugin is 1.0.0. Every approval raises
+the last number by one.

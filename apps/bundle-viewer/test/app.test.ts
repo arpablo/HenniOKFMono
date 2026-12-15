@@ -23,6 +23,9 @@ import { currentLibrary, readNow, resetLibrary } from "../src/lib/library";
 import { featureKey, featuredBundle, setFeatured } from "../src/lib/featured";
 import { loadLibrary, onlyBundle } from "../src/lib/load";
 import { loadPlugins, marketplaceOf } from "../src/lib/plugins";
+import { reviewPage } from "../src/lib/release-admin";
+import { releaseFile, withReleases } from "../src/lib/release-store";
+import { approveAll } from "./plugin-approve";
 import { contract } from "../src/lib/contract";
 import {
   ExtensionRejected,
@@ -829,7 +832,7 @@ describe("the examples", { timeout: 30_000 }, () => {
       vi.unstubAllEnvs();
     }
   });
-  it("offer the skills of their bundles as plugins at the configured origin", async () => {
+  it("offer the approved plugins at the configured origin", async () => {
     process.env.OKF_URL = "https://docs.example.org/";
     process.env.OKF_LIBRARY = path.join(__dirname, "../../../examples/library.json");
     process.env.OKF_DATA = tempDir("bundle-viewer-plugins");
@@ -845,6 +848,14 @@ describe("the examples", { timeout: 30_000 }, () => {
         }),
         { params: Promise.resolve({ file }) },
       );
+    // Nothing is offered before an admin approved it.
+    expect((await get("marketplace.json")).status).toBe(404);
+    expect((await get("okf-review-skills.zip")).status).toBe(404);
+    const base = "https://docs.example.org";
+    const review = await reviewPage(base);
+    withReleases(releaseFile(), true, (db) =>
+      approveAll(db, "admin", base, review.market!, review.reviews),
+    );
     const market = (await (await get("marketplace.json")).json()) as {
       name: string;
       plugins: { name: string; source: { source: string; url: string; sha256: string } }[];
@@ -855,7 +866,9 @@ describe("the examples", { timeout: 30_000 }, () => {
       "okf-review-skills-conformance",
     ]);
     const { source } = market.plugins[0];
-    expect(source.url).toBe("https://docs.example.org/plugins/okf-review-skills.zip");
+    expect(source.url).toBe(
+      "https://docs.example.org/plugins/okf-review-skills/1.0.0/plugin.zip",
+    );
 
     // The archive has the digest the marketplace names, and says so as its tag.
     const zip = await get("okf-review-skills.zip");

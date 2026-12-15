@@ -385,13 +385,14 @@ In Bash both clients accepted `"$PWD"` from the extracted marketplace
 root. Set both `OKF_TEST_PLUGIN_BUILD=1` and `OKF_TEST_PLUGIN_BROWSER=1`
 to exercise the page with Chromium after building the Viewer.
 
-## Release migration (2026-12-15)
+## Release store (2026-12-15)
 
-Opening a writable release store creates its parent directory. That
-directory disables the legacy exporter even if the flag is later unset.
-Use SQLite in memory for previews and read existing stores without schema
-writes. To measure standalone delivery use the command in
-[test-support/plugins/migration.md](../test-support/plugins/migration.md).
+Opening a writable release store creates its parent directory. Use
+SQLite in memory for previews and read existing stores without schema
+writes. A union member whose `kind` is itself a union (`"rollback" |
+"block"`) is not narrowed away by two checks of `kind`: narrow by a
+field of that member (`"version" in change`). To measure standalone delivery use the command in
+[test-support/plugins/recovery.md](../test-support/plugins/recovery.md).
 
 ## 2026-12-15. Testing hybrid plugins
 
