@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.345, at: "2026-12-14T10:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-15T11:00:00Z" }
 ---
 
 # Running tests
@@ -37,6 +37,7 @@ resolves from the bundle root") refers to
 | `packages/okf/test/okf-embeds.test.ts` | embeds: a link with the title `embed` alone in its paragraph, inline and by reference, in a list item and with a fragment, the findings for what cannot be embedded, a circle and a chain that is too deep, the extension off, the text of an embed and the body with its embeds set in |
 | `packages/okf-scp/test/embed-language.test.ts` | an embed that leads to a copy in another language than its page, reported only while both extensions are on |
 | `packages/okf/test/okf-hazards.test.ts` | hazards: the type and the block `x-okf-hazard`, the levels and their order, a hazard without a level, with an unknown one, with a sign that names no file, a block with an unknown key, the reader without the extension, and the fields and message of a block `warning` |
+| `packages/okf-index/test/scope.test.ts` | the scope of a reader: every bundle without a provider, a hidden bundle left out of the list, its slug, pages, outline, files, findings, the search, the suggestions, the tags and the types; the provider asked at every read; a scope that fails hides |
 | `packages/okf-index/test/hazards.test.ts` | hazards in the index: the hazards of a bundle by level, the hazards of a page by relation, by link and across bundles by an id, the concepts of a hazard, nothing inherited over `contains`, nothing while the extension is off |
 | `packages/okf-index/test/profile.test.ts` | the Structured Concept Profile in the index. Two bundles with the fields of bundle and page, the places of an id by its key, the best place, the relations of a page across bundles and the entries of a map (a concept of the type `OKF-Map`). Copies that differ, translations behind, the copies and translations of a page, the identity by id, a revision that went down from index to index, the copies of the espresso machine in `examples/` without a finding, the maps of a bundle and the structure of one with a linked map taken in once |
 | `packages/okf-index/test/recent.test.ts` | the pages by their last change, the latest first, a filter of bundles, the limit, `since`, no index |
@@ -56,10 +57,12 @@ resolves from the bundle root") refers to
 | `packages/okf-accounts/test/limits.test.ts` | the request limits: the sliding window and the seconds to wait, each key apart, the defaults, the MCP requests running at the same time, the answer 429 |
 | `packages/okf-embeddings/test/embeddings.test.ts` | the profile and its fingerprint, the check of a vector, the passages of a short and a long page, the store, the reconciliation (no change encodes nothing, a stop goes on, fingerprints stay apart), the ranking against an exhaustive comparison, the fusion, the files of a model with a wrong digest, and the service |
 | `packages/okf-embeddings/test/model.test.ts` | the encoder with the real model: unit vectors, a passage in another language ranked first, the limit of tokens. Only with `OKF_TEST_MODELS=<directory>`, skipped otherwise |
-| `packages/okf-comments/test/comments.test.ts` | the checks of the inputs, who sees (every account, guests when allowed), writes, answers, archives and reopens comments; a removed author; the earlier table taken over |
+| `packages/okf-comments/test/comments.test.ts` | the checks of the inputs, who sees (every account, guests when allowed), writes, answers, archives and reopens comments; the comments of a hidden bundle left out of every list and lookup; a removed author; the earlier table taken over |
 | `packages/okf-react/test/comment-list.test.tsx` | the address of the place of a comment from the list |
 | `packages/okf-react/test/comment-place.test.ts` | finding the place of a comment again by its excerpt: the stored place while it is there, a corrected text, nothing when no text is like enough or two are alike, the kind, an image by its file name |
 | `packages/okf-next/test/comments-route.test.ts` | the routes of the comments with real sessions: by role, a guest who reads when the admin allows it and never writes, 401, 403, 404, 409, 413, a strict body, 429 over the limit |
+| `apps/bundle-viewer/test/plugin-visibility.test.ts` | an approved plugin of a bundle hidden from guests: missing from the list, `marketplace.json`, its archive, the archive of the marketplace and its descriptor for a guest, there for a user |
+| `packages/okf-next/test/bundle-visibility.test.ts` | the levels of the bundles: users and agents alike, the admin sees all, the file by the hash of the directory, a key or level that does not fit, and the bundles each role sees in the index, a guest outside of a request |
 | `packages/okf-next/test/guest-access.test.ts` | the access of guests in `access.json`, a file that does not fit, the cookie of the own style variant, its route for a user and for a guest, and `/style.js` with it |
 | `packages/okf-next/test/mcp-route.test.ts` | the limit of `/mcp` per agent account, 429 before the server |
 | `packages/okf-next/test/instance-env.test.ts` | `OKF_TRUSTED_ORIGINS`, the five request limits, `OKF_SIGN_UP`, the mail server and the captcha from the environment, the texts of a message in both languages |

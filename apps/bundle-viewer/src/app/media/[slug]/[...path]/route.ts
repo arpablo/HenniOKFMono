@@ -1,3 +1,4 @@
+import { scopedRoute } from "@okfmono/okf-next/bundle-visibility";
 import fs from "node:fs";
 import { Readable } from "node:stream";
 import { decodeSegments } from "@okfmono/okf/addresses";
@@ -28,7 +29,7 @@ const notFound = () =>
  * `nosniff` and a strict policy. Everything else is 404: an unknown bundle,
  * a page, a dot path, a path that leaves the bundle, a file of another type.
  */
-export async function GET(request: Request, { params }: Params): Promise<Response> {
+async function get(request: Request, { params }: Params): Promise<Response> {
   const { slug, path } = await params;
   const bundle = bundleOf(await loadLibrary(), decodeURIComponent(slug));
   if (!bundle) return notFound();
@@ -52,3 +53,6 @@ export async function GET(request: Request, { params }: Params): Promise<Respons
     },
   });
 }
+
+/** Run with the bundles the account of the request may see. */
+export const { GET } = scopedRoute({ GET: get });

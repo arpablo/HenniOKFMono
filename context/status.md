@@ -1086,3 +1086,17 @@ review (`pluginsOf()`, `pluginsOfBundle()`, `pluginArchive()`,
 `marketplaceFiles()`, `marketplaceArchive()`) are removed as well, at the
 user's word on 2026-12-15. Their tests use `pluginCandidates()`,
 `pluginFiles()`, `assembleMarketplace()` and `zipFiles()`.
+
+## 2026-12-15: which bundles guests and users see
+
+The admin gives each bundle a level on `/settings/visibility`:
+"Everyone" (the default), "Signed-in accounts" (users and agents alike)
+or "Admins only". An admin sees every bundle. A hidden bundle is missing
+for that reader everywhere, MCP and the plugins included, and its
+addresses answer 404. The index leaves it out of every query through
+temporary views per connection (`scope` of `@okfmono/okf-index`), and the
+viewer runs every page, route and action with the scope of its account
+(`bundle-visibility` of `@okfmono/okf-next`). Comments, ratings and saved
+pages on a hidden bundle stay stored and unseen. The levels stand in
+`visibility.json` of the data directory. Decision 88, determination HO.
+`npm run check` 647 tests, browser tests 114.

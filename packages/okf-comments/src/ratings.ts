@@ -1,7 +1,14 @@
 import type Database from "better-sqlite3";
 import { type SignedIn, can } from "@okfmono/okf-accounts/roles";
 import { accountsDb } from "@okfmono/okf-accounts/users";
-import { addressOf, adoptable, identitiesOf, identityOf, placeCondition } from "./places";
+import {
+  addressOf,
+  adoptable,
+  identitiesOf,
+  identityOf,
+  placeCondition,
+  visibleRef,
+} from "./places";
 
 /**
  * Ratings with one to five stars on the pages of bundles, kept in the
@@ -187,15 +194,17 @@ export async function ownRatings(actor: SignedIn | null): Promise<Rating[]> {
        WHERE account = ? ORDER BY stars DESC, at DESC, title`,
     )
     .all(actor!.id) as (Rating & { bundle_ref: string; page_ref: string })[];
-  return rows.map((r) => ({
-    ...addressOf(
-      { bundle: r.bundle_ref, page: r.page_ref },
-      { bundle: r.bundle, route: r.route },
-    ),
-    title: r.title,
-    stars: r.stars,
-    at: r.at,
-  }));
+  return rows
+    .filter((r) => visibleRef(r.bundle_ref))
+    .map((r) => ({
+      ...addressOf(
+        { bundle: r.bundle_ref, page: r.page_ref },
+        { bundle: r.bundle, route: r.route },
+      ),
+      title: r.title,
+      stars: r.stars,
+      at: r.at,
+    }));
 }
 
 /**

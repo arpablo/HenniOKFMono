@@ -1,5 +1,6 @@
 "use server";
 
+import { asRequest } from "@okfmono/okf-next/bundle-visibility";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { currentVisitor } from "@okfmono/okf-next/session";
@@ -10,7 +11,7 @@ import { featuredBundle, featureKey, setFeatured } from "../../lib/featured";
 export async function chooseFeatured(data: FormData) {
   await ensureInstance();
   if ((await currentVisitor())?.role !== "admin") return;
-  const loaded = await loadLibrary();
+  const loaded = await asRequest(() => loadLibrary());
   const key = data.get("bundle");
   let saved = false;
   if (loaded.state === "ready" && typeof key === "string") {
@@ -34,7 +35,7 @@ export async function toggleFeatured(slug: string, on: boolean) {
   if (typeof slug !== "string" || typeof on !== "boolean") return false;
   await ensureInstance();
   if ((await currentVisitor())?.role !== "admin") return false;
-  const loaded = await loadLibrary();
+  const loaded = await asRequest(() => loadLibrary());
   if (loaded.state !== "ready") return false;
   const bundle = loaded.library.bundles.find((b) => b.state === "ok" && b.slug === slug);
   if (!bundle) return false;

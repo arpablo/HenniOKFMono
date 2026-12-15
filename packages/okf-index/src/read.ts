@@ -26,6 +26,7 @@ import type { PathField } from "@okfmono/okf/resolve";
 import { computeStaleness } from "@okfmono/okf/trust";
 import { indexConfig } from "./config";
 import { SCHEMA_VERSION } from "./schema";
+import { currentScope, hiddenIn, installScope } from "./scope";
 
 /**
  * Reading access to the index. The sync swaps the file by renaming; an open
@@ -76,6 +77,13 @@ export function openIndex(): Database.Database | null {
     db.close();
     return null;
   }
+  try {
+    installScope(db);
+  } catch {
+    // Without the views no reader is told what it may not see.
+    db.close();
+    return null;
+  }
   slot[SLOT] = { db, ino, file };
   return db;
 }
@@ -99,6 +107,22 @@ export function indexExtensions(): ExtensionSet {
 /** Whether an extension was on when the index was built. */
 export function extensionOn(id: ExtensionId): boolean {
   return indexExtensions().has(id);
+}
+
+/**
+ * Whether the reader at hand sees a bundle (`scope.ts`): true without an
+ * index, which holds nothing to hide.
+ */
+export function bundleVisible(slug: string): boolean {
+  const db = openIndex();
+  if (!db) return true;
+  return !hiddenIn(db, currentScope()).some((b) => b.slug === slug);
+}
+
+/** The bundles the reader at hand does not see, by slug and directory; none without an index. */
+export function hiddenBundles(): { slug: string; directory: string }[] {
+  const db = openIndex();
+  return db ? hiddenIn(db, currentScope()) : [];
 }
 
 /** The commit of the application that built the index, or null. */

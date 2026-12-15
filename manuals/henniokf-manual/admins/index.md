@@ -11,6 +11,7 @@ header.
 * [Extensions](extensions.md) - Switching on and off what the viewer does beyond plain OKF.
 * [Layout](layout.md) - Choosing the style variant for everyone, and making one of your own.
 * [Guests](guests.md) - Whether guests, who are not signed in, see the comments and choose a layout.
+* [Visibility of bundles](visibility.md) - Which bundles guests, users and agents see.
 * [Comments of everyone](comments.md) - Answering, archiving and reopening the comments of every account.
 * [Status and reading anew](status.md) - The status page, "Read now", and reading the sources from a script.
 * [Troubleshooting](troubleshooting.md) - What a message means and what to do.

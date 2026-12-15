@@ -506,6 +506,10 @@ On 2026-12-06:
     is no migration, the first approval freezes the name of the
     marketplace. It also replaces the second half of HF and all of HJ.
 
+88. **The admin decides which bundles guests and users see** (2026-12-15):
+    the user asked that the admin can set which bundles guests and users
+    may see, with agents treated like users. Determination HO.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -2244,3 +2248,30 @@ The next determination gets the letters HA.
   digest of a plugin from its caller. A candidate still
   carries the version counted from the revisions (`versionOf()`), which
   the review replaces by the assigned one: whether it goes is open.
+
+- **HO. Three levels of visibility per bundle** (decision 88, 2026-12-15,
+  unconfirmed). Each bundle has one level: "Everyone" (guests too, the
+  default for every bundle, also a new one), "Signed-in accounts" (users,
+  agents and admins) or "Admins only". An admin sees every bundle, whatever
+  its level. Users and agents always see the same. A level that shows a
+  bundle to guests but not to users does not exist, since every signed-in
+  account may read what a guest reads. The levels stand in
+  `visibility.json` of the data directory, keyed by the hash of the
+  source-qualified directory as `featured.json` keys it, so that a level
+  survives a new slug and no path stands in a form; the admin sets them on
+  their own page, `/settings/visibility`, beside "Guests", with one select
+  per bundle and one button to save. A hidden bundle is missing for that
+  reader everywhere, as if it were not in the library: start page,
+  folders, search, suggestions, tags, types, graph, concept pages, findings,
+  media, MCP and plugins; its addresses answer 404, not a request to sign
+  in, so that its existence is not told. The filter sits in the index
+  itself: every connection gets temporary views by the names of the tables
+  with a column `bundle`, so that no query of a package can forget it. What
+  reads the index without a known reader sees what a guest sees. Comments,
+  ratings and saved pages on a hidden bundle stay stored and unseen, and
+  come back when the bundle is visible again. A page of a visible bundle
+  that embeds a page of a hidden one shows the embed as unresolved.
+  Folders are not levelled themselves: a folder shows the bundles the
+  reader sees. An approved plugin follows the bundle it was made from: it is
+  missing for a reader who may not see that bundle, and the archive of the
+  whole marketplace is offered only to a reader who sees every plugin.

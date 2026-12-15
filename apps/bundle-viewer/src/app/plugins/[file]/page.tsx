@@ -1,3 +1,4 @@
+import { establishAudience } from "@okfmono/okf-next/bundle-visibility";
 import { PluginAccess } from "../../../components/plugin-access";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -10,6 +11,8 @@ import { PluginInstall, SharePlugin } from "../../../components/plugin-install";
 export const dynamic = "force-dynamic";
 const link = "text-okf-accent underline underline-offset-4";
 export default async function PluginPage({ params }: { params: Promise<{ file: string }> }) {
+  // A plugin of a bundle the reader may not see is not there for him.
+  await establishAudience();
   const result = pluginLanding((await params).file);
   if (!result) notFound();
   const { plugin, descriptor: d, base, files } = result;

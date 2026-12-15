@@ -53,7 +53,8 @@ State: 2026-12-06.
 | --- | --- | --- |
 | `build.ts` | building the index | `BundleLocation`, `Counts`, `assignSlugs`, `buildIndex` |
 | `config.ts` | the configuration of the index and the addresses | `IndexConfig`, `configureIndex`, `indexConfig`, `pageHrefOf`, `mediaHrefOf`, `bundleHrefOf`, `clearIndexConfig` |
-| `read.ts` | the connection and every query | `closeIndex`, `openIndex`, `indexCommit`, `BundleRow`, `PageScp`, `listBundles`, `getBundle`, `bundleRoot`, `PageRow`, `pageRow`, `conceptFields`, `listPages`, `getPage`, `pageByRoute`, `pageByFile`, `PageSource`, `readPageSource`, `NodeRow`, `outline`, `TreeNode`, `outlineTree`, `sequence`, `trail`, `EdgeRow`, `edgesFrom`, `edgesTo`, `MediaRow`, `getMedia`, `listMedia`, `listFindings`, `staleFindings`, `bundleFindings` |
+| `read.ts` | the connection and every query | `closeIndex`, `openIndex`, `bundleVisible`, `hiddenBundles`, `indexCommit`, `BundleRow`, `PageScp`, `listBundles`, `getBundle`, `bundleRoot`, `PageRow`, `pageRow`, `conceptFields`, `listPages`, `getPage`, `pageByRoute`, `pageByFile`, `PageSource`, `readPageSource`, `NodeRow`, `outline`, `TreeNode`, `outlineTree`, `sequence`, `trail`, `EdgeRow`, `edgesFrom`, `edgesTo`, `MediaRow`, `getMedia`, `listMedia`, `listFindings`, `staleFindings`, `bundleFindings` |
+| `scope.ts` | which bundles the reader at hand sees: the provider and the views of every connection | `BundleScope`, `ScopedBundle`, `configureScope`, `currentScope`, `hiddenIn`, `installScope` |
 | `schema.ts` | the tables and the FTS5 table | `SCHEMA_VERSION`, `SCHEMA`, `SEARCH_SEPARATOR` |
 | `profile.ts` | the Structured Concept Profile in the index: the places of a concept id, the best place, the relations of a page | `ConceptPlace`, `conceptPlaces`, `bestPlace`, `RelationTarget`, `PageRelation`, `pageRelations`, `ConceptCopies`, `conceptCopies` |
 | `maps.ts` | the maps in the index: the maps of a bundle and the structure of one | `MapRow`, `bundleMaps`, `mapByRoute`, `mapTree` |
@@ -83,7 +84,7 @@ State: 2026-12-06.
 | Module | What | Exports |
 | --- | --- | --- |
 | `model.ts` | the shape and the checks of a comment, also in the browser | `STATES`, `CommentState`, `isState`, `UNDONE`, `KINDS`, `CommentKind`, `isKind`, `COMMENT_LIMITS`, `ELEMENT`, `CommentReason`, `CommentRejected`, `HistoryEntry`, `Comment`, `CommentList`, `CommentInput`, `CommentChange`, `cleanText`, `checkInput`, `checkChange` |
-| `places.ts` | the lasting identity of the place of a comment or rating, through the resolver of the application | `PlaceIdentity`, `PlaceAddress`, `PlaceResolver`, `configurePlaces`, `addressIdentity`, `isAddressIdentity`, `identityOf`, `identitiesOf`, `bundleIdentitiesOf`, `addressOf`, `placeCondition`, `addPlaceColumns`, `adoptable` |
+| `places.ts` | the lasting identity of the place of a comment or rating, through the resolver of the application | `PlaceIdentity`, `PlaceAddress`, `PlaceResolver`, `configurePlaces`, `addressIdentity`, `isAddressIdentity`, `identityOf`, `identitiesOf`, `bundleIdentitiesOf`, `addressOf`, `placeCondition`, `visibleCondition`, `visibleRef`, `addPlaceColumns`, `adoptable` |
 | `adopt.ts` | gives earlier comments and ratings their lasting identity | `adoptPlaces` |
 | `comments.ts` | the storage of the comments; exports `model` again | `mayRead`, `mayComment`, `answersAll`, `moderates`, `mayAnswer`, `CommentFilter`, `listComments`, `CommentPage`, `pageOfComments`, `CopyComments`, `commentsOnCopies`, `CommentChoices`, `commentChoices`, `getComment`, `createComment`, `changeComment`, `adoptCommentPlaces` |
 | `ratings.ts` | the stars of a page and the own ratings | `STARS`, `Stars`, `FAVORITE_FROM`, `Rating`, `RatingSummary`, `PageRating`, `RatingError`, `mayRate`, `minFromAddress`, `summaryOf`, `ratingSummary`, `pageRating`, `rate`, `ownRatings`, `adoptRatingPlaces` |
@@ -143,6 +144,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | --- | --- | --- |
 | `paths.ts` | addresses of accounts, of the style variants, of the status, of the favorites and of the comments | `ACCOUNT_PATHS`, `STYLE_PATHS`, `STATUS_PATH`, `FAVORITES_PATH`, `COMMENTS_PATH`, `signInPath`, `safeReturn`, `withNotice`, `PLUGINS_PATH`, `PLUGIN_FILES`, `pluginArchivePath` |
 | `instance.ts` | setup from the environment, once per process, with the places of comments and ratings | `identityPlaces`, `ENV`, `USERS_DIRECTORY`, `STYLES_DIRECTORY`, `InstanceOptions`, `InstanceSetup`, `mainUrl`, `extraOrigins`, `limitsFromEnv`, `setupToken`, `syncToken`, `signUpFromEnv`, `captchaFromEnv`, `configureInstance`, `setUpInstance`, `resetInstanceSetup` |
+| `bundle-visibility.ts` | which bundles guests and signed-in accounts see, in `visibility.json`, and the scope of a request | `VISIBILITY_FILE`, `VISIBILITY_LEVELS`, `VisibilityLevel`, `isVisibilityLevel`, `visibilityKey`, `configureVisibility`, `readVisibility`, `setVisibility`, `VisibilityRejected`, `roleSees`, `scopeOf`, `installAudience`, `establishAudience`, `asVisitor`, `asRequest`, `asLibrary`, `scopedRoute` |
 | `guest-access.ts` | what guests may beyond reading, in `access.json` of the data directory | `GUEST_ACCESS_FILE`, `configureGuestAccess`, `readGuestAccess`, `GuestAccessRejected`, `setGuestAccess` |
 | `personal-style.ts` | the own style variant of a visitor, from its cookie | `personalCookie`, `mayChooseStyle`, `personalStyleFor`, `personalStyleOf`, `currentPersonalStyle` |
 | `mail.ts` | e-mail over SMTP from the environment, the texts from the labels | `MAIL_ENV`, `SMTP_PORT_DEFAULT`, `SmtpSettings`, `smtpFromEnv`, `MailLabels`, `composeMail`, `smtpMail` |
@@ -250,6 +252,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `test/plugin-approve.ts` | helper: approves every candidate that passed its review |
 | `src/components/plugin-access.tsx` | `PluginAccess` shows MCP requirements for a download |
 | `test/plugin-mcp.test.ts` | offline references, live reads, stale index and revocation |
+| `test/plugin-visibility.test.ts` | an approved plugin of a hidden bundle missing from the list, the marketplace and the files for a guest, there for a user |
 | `test/plugin-server.test.ts` | opt-in HTTP and browser checks on the standalone build |
 | `test/releases.test.ts` | approval, interrupted writes, withdrawal, retention and rollback |
 | `src/lib/plugins.ts` | the marketplace of the instance and what the route of the plugins loads: `MARKETPLACE_NAME`, `MARKETPLACE_TITLE`, `marketplaceOf`, `loadPlugins` |
@@ -269,12 +272,12 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `src/components/header-search.tsx` | `HeaderSearch`, the search of the header, the open bundle or folder chosen at first (client) |
 | `src/app/settings/page.tsx` | the settings of the instance as tiles, for the admin |
 | `src/components/language-switch.tsx`, `notices.tsx` | `LanguageSwitch`; `NotConfiguredNotice`, `EmptyNotice` |
-| `src/app/` | `layout`, `page` (start), `folders/[id]`, `bundles/[slug]` with `read/[...route]`, `graph`, `tags` with `[tag]`, `types` with `[type]`, `search`, `about`, `welcome` with `welcome.css`, `not-found`, `actions`, `media/[slug]/[...path]/route`, `folder-image/[id]/route`, `api/graph/route`, `api/search/route`, `api/comments/route`, `api/comments/[id]/route`, `globals.css`; `account-actions`, `sign-in`, `account`, `users`, `favorites`, `comments`, `api/auth/[...all]/route`, `mcp/route`; `settings/styles` with `customize`, `style.js/route`, `api/style/route`, `api/styles/route`, `api/styles/[id]/route`; `llms.txt/route`, `agents.md/route`, `openapi.json/route`; `status`; `sync/route`; `settings/sources` with `actions`; `settings/folders` with `[id]` and `actions`; `settings/access` with `actions`; `layout` (the own style variant), `api/style/personal/route` |
+| `src/app/` | `layout`, `page` (start), `folders/[id]`, `bundles/[slug]` with `read/[...route]`, `graph`, `tags` with `[tag]`, `types` with `[type]`, `search`, `about`, `welcome` with `welcome.css`, `not-found`, `actions`, `media/[slug]/[...path]/route`, `folder-image/[id]/route`, `api/graph/route`, `api/search/route`, `api/comments/route`, `api/comments/[id]/route`, `globals.css`; `account-actions`, `sign-in`, `account`, `users`, `favorites`, `comments`, `api/auth/[...all]/route`, `mcp/route`; `settings/styles` with `customize`, `style.js/route`, `api/style/route`, `api/styles/route`, `api/styles/[id]/route`; `llms.txt/route`, `agents.md/route`, `openapi.json/route`; `status`; `sync/route`; `settings/sources` with `actions`; `settings/folders` with `[id]` and `actions`; `settings/access` with `actions`; `settings/visibility` with `actions`; `layout` (the own style variant), `api/style/personal/route` |
 | `public/illustrations/` | `folder.webp`, `bundle.webp`; `welcome/` with `home.webp`, `trust.webp`, `agents.webp` for the welcome page |
 | `scripts/manual-screenshots.mjs` | the screenshots of the handbooks in `manuals/` and, where it holds one of the same name, of the article and of the guide for publishers, plus the guide's own pictures (`npm run screenshots`) |
 | `scripts/viewer.mjs` | the quick start on one path, a bundle, a directory of bundles, a zip file or a library file (`npm run viewer -- <path>` in the root) |
 | `test/app.test.ts`, `test/welcome.test.ts` | Vitest; the examples of the trust demonstration give their tiers |
-| `e2e/library.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/ratings.spec.ts`, `e2e/styles.spec.ts`, `e2e/sources.spec.ts`, `e2e/folders.spec.ts`, `e2e/extensions.spec.ts`, `e2e/guests.spec.ts`, `e2e/welcome.spec.ts`, `e2e/search-results.spec.ts` (the order of a hit, the line of the filters, the way back from a hit), `e2e/library/`, `e2e/welcome-seen.json` (the cookie of the first visit, for every test) | Playwright with axe, and the library they read |
+| `e2e/library.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/ratings.spec.ts`, `e2e/styles.spec.ts`, `e2e/sources.spec.ts`, `e2e/folders.spec.ts`, `e2e/extensions.spec.ts`, `e2e/guests.spec.ts`, `e2e/visibility.spec.ts` (the levels of a bundle for a guest, a user, an agent over MCP and the admin), `e2e/welcome.spec.ts`, `e2e/search-results.spec.ts` (the order of a hit, the line of the filters, the way back from a hit), `e2e/library/`, `e2e/welcome-seen.json` (the cookie of the first visit, for every test) | Playwright with axe, and the library they read |
 
 ## `examples/`
 
@@ -300,6 +303,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `packages/okf-index/test/recent.test.ts` | the pages by their last change |
 | `packages/okf-index/test/profile.test.ts` | the Structured Concept Profile in the index |
 | `packages/okf-index/test/tags.test.ts` | the tag cloud and the pages of a tag |
+| `packages/okf-index/test/scope.test.ts` | the scope of a reader: a hidden bundle left out of every read |
 | `packages/okf-index/test/type-pages.test.ts` | the concepts of a type |
 | `packages/okf-index/test/okf-trust.test.ts` | tiers, staleness, replacements on the index of the fixtures |
 | `packages/okf-index/test/search.test.ts` | the search |
@@ -313,7 +317,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `packages/okf-accounts/test/limits.test.ts` | the request limits and running MCP requests |
 | `packages/okf-accounts/test/origins.test.ts` | the check of the origin outside the test mode of Better Auth |
 | `packages/okf-accounts/test/self-service.test.ts` | signing up, the approval, a forgotten password, a new address, the captcha |
-| `packages/okf-comments/test/comments.test.ts` | the checks, the roles, replies, states and the earlier table of the comments |
+| `packages/okf-comments/test/comments.test.ts` | the checks, the roles, replies, states and the earlier table of the comments, and the comments of a hidden bundle |
 | `packages/okf-mcp/test/mcp.test.ts` | the MCP server with modern and older clients, and its comment tools |
 | `packages/okf-plugins/test/plugins.test.ts` | the zip file, the links of a body, the plugins, their files, the marketplaces, the instructions |
 | `packages/okf-styles/test/styles.test.ts` | the variants, fonts, schema, CSS, script and storage |
@@ -327,6 +331,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `packages/okf-react/test/comment-list.test.tsx` | the address of the place of a comment |
 | `packages/okf-react/test/comment-place.test.ts` | finding a place again by its excerpt |
 | `packages/okf-next/test/comments-route.test.ts` | the routes of the comments, guests, their limit |
+| `packages/okf-next/test/bundle-visibility.test.ts` | the levels of the bundles and what each role sees |
 | `packages/okf-next/test/guest-access.test.ts` | the access of guests, the own style variant and its route |
 | `apps/bundle-viewer/test/contract.test.ts` | the list of routes against the route files, the three descriptions |
 | `packages/okf-react/test/tags.test.tsx` | the tag cloud and the pages of a tag |

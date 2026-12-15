@@ -14,6 +14,7 @@ import {
   pageAt,
   pageIdentity,
 } from "@okfmono/okf-index/identity";
+import { hiddenBundles } from "@okfmono/okf-index/read";
 import { configureStyles } from "@okfmono/okf-styles/store";
 import {
   type CaptchaProvider,
@@ -23,6 +24,7 @@ import {
 } from "@okfmono/okf-accounts/roles";
 import { type CaptchaConfig } from "@okfmono/okf-accounts/users";
 import { okfEn } from "@okfmono/okf-react/labels-en";
+import { configureVisibility, installAudience } from "./bundle-visibility";
 import { configureGuestAccess, readGuestAccess } from "./guest-access";
 import { type MailLabels, smtpFromEnv, smtpMail } from "./mail";
 
@@ -61,7 +63,9 @@ import { type MailLabels, smtpFromEnv, smtpMail } from "./mail";
  *
  * What a guest may beyond reading, reading the comments and choosing a
  * style variant, the admin decides in `access.json` of the data directory
- * (`./guest-access`); without it only signed-in accounts may.
+ * (`./guest-access`); without it only signed-in accounts may. Which bundles
+ * guests and signed-in accounts see, the admin decides in `visibility.json`
+ * (`./bundle-visibility`); without it everyone sees every bundle.
  *
  * Comments and ratings hang on the lasting identity of a page, which the
  * index gives (`identityPlaces`); the application calls `adoptPlaces()` of
@@ -74,6 +78,7 @@ export const identityPlaces = {
   identifyBundle: bundleIdentity,
   locate: pageAddressOf,
   exists: pageAt,
+  hidden: hiddenBundles,
 };
 
 export const ENV = {
@@ -222,6 +227,8 @@ export function configureInstance(options: InstanceOptions): void {
     fallback: value(env, ENV.style),
   });
   configureGuestAccess(options.dataDirectory);
+  configureVisibility(options.dataDirectory);
+  installAudience();
   configureGuests(readGuestAccess);
 }
 

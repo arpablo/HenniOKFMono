@@ -165,7 +165,9 @@ under \`${base}/bundles/<bundle>\`, a page under
 \`${base}/media/<bundle>/<path>\`; \`<bundle>\` is the slug of the bundle,
 \`<route>\` the path of the page in the bundle without \`.md\`.
 
-Reading is public: bundles, pages, files and the search need no account.
+Reading is public: bundles, pages, files and the search need no account,
+except for a bundle the admin shows only to signed-in accounts or to admins.
+A bundle someone may not see is missing for them everywhere, MCP included.
 The MCP server requires the API key of an account with the role agent as
 bearer token, even for reading; this file, \`/agents.md\` and
 \`/openapi.json\` are open and contain no data.`,

@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-15
+* **Update**: which bundles guests and signed-in accounts see (decision 88, determination HO). [@okfmono/okf-index](packages/okf-index.md) gains the module `scope`, `bundleVisible()` and `hiddenBundles()`, [@okfmono/okf-next](packages/okf-next.md) the module `bundle-visibility`, and the resolver of [@okfmono/okf-comments](packages/okf-comments.md) names the hidden bundles. The [OKF Viewer](apps/bundle-viewer.md) gains `/settings/visibility` and runs every page, route and action with the scope of its account.
 * **Update**: [Plugin exports](packages/okf-plugins.md) has no function left that builds a plugin or a marketplace without a review. `pluginsOf()`, `pluginsOfBundle()`, `pluginArchive()`, `marketplaceFiles()` and `marketplaceArchive()` are removed.
 * **Update**: the [Viewer](apps/bundle-viewer.md) offers approved plugins only. The export without approval, the switch `OKF_PLUGIN_RELEASES`, the batch import and `pluginsRoute()` of [@okfmono/okf-next](packages/okf-next.md) are gone. [Releases](packages/okf-plugins.md) accept HTTP on the loopback host.
 * **Update**: an admin of the [Viewer](apps/bundle-viewer.md) can block one older version of a plugin at `/settings/plugins` (determination HM).

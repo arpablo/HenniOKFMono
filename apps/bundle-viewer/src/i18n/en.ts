@@ -65,6 +65,7 @@ export const en = {
     foldersArea:
       "Set the title of the library and sort the bundles into folders and subfolders, with cover images.",
     extensionsArea: "Switch on and off what the viewer does beyond plain OKF.",
+    visibilityArea: "Which bundles guests and signed-in accounts see.",
     accessArea: "Whether guests who are not signed in see the comments and choose a layout.",
     semantic: {
       ready: "Semantic search: {model}, ready, {pages} of {total} pages.",
@@ -88,6 +89,22 @@ export const en = {
       chooseStyle:
         "Choose one of the layouts for this browser in place of the one for everyone.",
     },
+  },
+  visibilitySettings: {
+    title: "Visibility of bundles",
+    text: "Here you decide which bundles guests and signed-in accounts see. Users and agents see the same. As an admin you always see every bundle. A bundle that someone may not see is missing for them everywhere: on the start page, in the folders, the search, the tags, the graph, the comments, MCP and the plugins.",
+    levels: { everyone: "Everyone", "signed-in": "Signed-in accounts", admin: "Admins only" },
+    levelTexts: {
+      everyone: "guests, users, agents and admins.",
+      "signed-in": "users, agents and admins, not guests.",
+      admin: "only admins.",
+    },
+    levelLabel: "Who sees {name}",
+    count: "{limited} of {total} bundles are not visible to everyone.",
+    save: "Save",
+    saved: "Saved. The bundles are visible as set below.",
+    error: "That could not be saved. Nothing was changed.",
+    none: "The library holds no bundle yet.",
   },
   extensionSettings: {
     title: "Extensions",

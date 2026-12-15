@@ -10,6 +10,8 @@ import {
   identitiesOf,
   identityOf,
   placeCondition,
+  visibleCondition,
+  visibleRef,
 } from "./places";
 import {
   type Comment,
@@ -230,6 +232,11 @@ function whereOf(filter: CommentFilter): { sql: string; values: string[] } {
     where.push("account = ?");
     values.push(filter.account);
   }
+  const visible = visibleCondition();
+  if (visible) {
+    where.push(visible.sql);
+    values.push(...visible.values);
+  }
   return { sql: where.length ? `WHERE ${where.join(" AND ")}` : "", values };
 }
 
@@ -324,7 +331,8 @@ export async function commentChoices(actor: SignedIn | null): Promise<CommentCho
 export async function getComment(id: number): Promise<Comment | null> {
   const d = await db();
   const row = d.prepare(`${SELECT} WHERE id = ?`).get(id) as Row | undefined;
-  return row ? withHistory(d, [row])[0] : null;
+  // A comment on a bundle the reader may not see does not exist for him.
+  return row && visibleRef(String(row.bundle_ref)) ? withHistory(d, [row])[0] : null;
 }
 
 const FORBIDDEN = () => new CommentRejected(403, "forbidden", "This account does not comment.");
@@ -439,6 +447,11 @@ export async function commentsOnCopies(
   const d = await db();
   const where = ["page_ref = ?", "bundle_ref <> ?", "state = 'open'"];
   const values: string[] = [own.page, own.bundle];
+  const visible = visibleCondition();
+  if (visible) {
+    where.push(visible.sql);
+    values.push(...visible.values);
+  }
   const rows = d
     .prepare(
       `SELECT bundle_ref, MIN(bundle) AS bundle, MIN(route) AS route, COUNT(*) AS count

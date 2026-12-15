@@ -8,8 +8,9 @@ generated: { by: claude-code/2.1.337, at: "2026-12-13T10:00:00Z" }
 
 # What guests may
 
-A guest reads every bundle without signing in. Two things are left to
-you. The gear, then **Guests**, shows them, each with a switch.
+A guest reads every bundle without signing in, unless you hide a bundle
+from guests ([Visibility of bundles](visibility.md)). Two more things are
+left to you. The gear, then **Guests**, shows them, each with a switch.
 
 | Switch | What a guest may then |
 | --- | --- |

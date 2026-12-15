@@ -36,9 +36,17 @@ export type PlaceResolver = {
    * identity is no longer found stays as it is.
    */
   exists?: (bundle: string, route: string) => boolean;
+  /**
+   * The bundles the reader at hand may not see, by slug and source-qualified
+   * directory. Their records stay stored and are left out of every list and
+   * lookup. Without it every record is seen.
+   */
+  hidden?: () => readonly { slug: string; directory: string }[];
 };
 
 const SLUG = "slug:";
+/** The lasting identity of a bundle, as `@okfmono/okf-index/identity` gives it. */
+const DIR = "dir:";
 const ROUTE = "route:";
 const ID = "id:";
 
@@ -91,6 +99,30 @@ export function bundleIdentitiesOf(bundle: string): string[] {
 export function addressOf(identity: PlaceIdentity, stored: PlaceAddress): PlaceAddress {
   if (isAddressIdentity(identity)) return stored;
   return resolver()?.locate(identity) ?? stored;
+}
+
+/**
+ * A condition on the column `bundle_ref` that leaves out the records of the
+ * bundles the reader may not see (`PlaceResolver.hidden`), under their
+ * lasting identity and their address; null when nothing is hidden.
+ */
+export function visibleCondition(): { sql: string; values: string[] } | null {
+  const hidden = resolver()?.hidden?.() ?? [];
+  if (hidden.length === 0) return null;
+  const refs = hidden.flatMap((b) => [`${DIR}${b.directory}`, `${SLUG}${b.slug}`]);
+  // A JSON array keeps the number of parameters at one, however many bundles.
+  return {
+    sql: "bundle_ref NOT IN (SELECT value FROM json_each(?))",
+    values: [JSON.stringify(refs)],
+  };
+}
+
+/** Whether the reader may see a record by the identity of its bundle. */
+export function visibleRef(bundleRef: string): boolean {
+  const hidden = resolver()?.hidden?.() ?? [];
+  return !hidden.some(
+    (b) => bundleRef === `${DIR}${b.directory}` || bundleRef === `${SLUG}${b.slug}`,
+  );
 }
 
 /** A condition on the columns `bundle_ref` and `page_ref` for any of the identities. */
