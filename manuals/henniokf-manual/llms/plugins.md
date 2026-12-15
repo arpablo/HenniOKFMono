@@ -3,7 +3,7 @@ type: Guide
 title: Skills as plugins
 description: How the viewer turns the skills of a bundle into plugins for Claude Code and Codex, where it offers them and how an agent loads one.
 tags: [manual, llms, plugins, skills]
-generated: { by: openai:codex, at: "2026-12-15T09:41:00Z" }
+generated: { by: openai:codex, at: "2026-12-15T09:52:00Z" }
 ---
 
 # What a skill and a plugin are here
@@ -141,3 +141,17 @@ page, the number of its skills and the sum of their revisions.
 A plugin gives an agent instructions. It holds no key and connects to
 nothing. To let the agent read the bundles of the viewer as well,
 connect it over MCP ([Connecting an agent](connecting.md)).
+
+# When a skill needs current pages
+
+Check the plugin page before downloading. A skill with optional MCP can
+use the bundled references offline. Ask the agent to mark them as
+possibly outdated. A skill with required MCP must stop if it cannot
+check the current pages. Skills without either label need no connection.
+
+Only approve the displayed Viewer address if you trust it. Keep the
+agent key in your client. A search sends search terms. Reading a page
+sends the bundle and page path. Ask for the page address and date of
+the last change when available. For bundled material ask for the plugin
+version and file path. Revoking the key stops future queries. Copies
+already downloaded remain available.

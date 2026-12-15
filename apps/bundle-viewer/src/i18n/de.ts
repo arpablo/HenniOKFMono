@@ -349,6 +349,16 @@ export const de: Texts = {
       "Ein Stapel weißer Seiten, kreuzweise mit Bändern aus Stahl verschnürt, auf Walnuss",
   },
   pluginPage: {
+    live: "Zugriff auf aktuelle Inhalte",
+    required: "MCP erforderlich",
+    optional: "MCP optional",
+    invalid:
+      "Live-Zugriff nicht verfügbar. Prüfe die Angabe im Skill und die HTTPS-Einstellungen.",
+    transfer:
+      "Die Installation gewährt keinen Zugriff. Hinterlege einen Agentenschlüssel separat im Client. Mit deiner Zustimmung sendet search Suchbegriffe und read_page den Bundle-Namen und die Seitenroute an diesen Viewer.",
+    missing:
+      "Offline oder nach Widerruf fehlen aktuelle Seiten und spätere Änderungen. Brich erforderliche Live-Prüfungen ab. Bei optionalem Zugriff kannst du die mitgelieferte Version nutzen. Zitiere Version und Dateipfad getrennt von URI und Datum der aktuellen Seite.",
+
     share: "Plugin-Seite teilen",
     copy: "Link kopieren",
     copied: "Link kopiert.",
@@ -371,7 +381,7 @@ export const de: Texts = {
       "Öffne in Bash den entpackten Ordner mit .agents und .claude-plugin. Die Registrierung allein installiert das Plugin noch nicht.",
     install: "Installieren und prüfen",
     check:
-      "Vergleiche die Version in der Liste. Starte eine neue Sitzung und prüfe die oben genannten Skills. Du brauchst keine MCP-Verbindung.",
+      "Vergleiche die Version in der Liste. Starte eine neue Sitzung und prüfe die oben genannten Skills.",
     updates: "Aktualisieren oder Version wiederherstellen",
     restore:
       "Prüfe zuerst den neuen Ordner. Entferne für den Wechsel nur diese Installation und ihre Registrierung. Wiederhole die Schritte oben im neuen Ordner. Für die Rückkehr verwende den aufbewahrten Ordner.",

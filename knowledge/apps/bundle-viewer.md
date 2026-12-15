@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: openai:codex, at: "2026-12-15T09:41:00Z" }
+generated: { by: openai:codex, at: "2026-12-15T09:52:00Z" }
 ---
 
 # What it is for
@@ -777,3 +777,10 @@ the log. The viewer starts all the same and never takes another model.
 `next.config.ts` keeps `@huggingface/transformers` and `onnxruntime-node`
 outside the bundle and traces the native binding into the standalone
 output.
+
+# Live access before installation
+
+The plugin page and marketplace list which skills can use MCP and which
+need it. Filtering the list leaves the notice for the whole download
+visible. The Viewer displays the configured HTTPS endpoint and the data
+sent by a query. The user connects an agent separately.

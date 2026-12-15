@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-mcp"
 description: An MCP server that reads the index of OKF bundles and, where the application hands over its comments, reads and writes comments, for agents with the API key of an account with the role agent, in the protocol 2026-07-28 with the skills extension and, for older clients, in Streamable HTTP of the 2025 era without a session.
 tags: [package, mcp, agents, skills, search]
-generated: { by: claude-code/2.1.345, at: "2026-12-14T10:30:00Z" }
+generated: { by: openai:codex, at: "2026-12-15T09:52:00Z" }
 ---
 
 # What it is for
@@ -129,3 +129,10 @@ and `resolved` only while `embeds` was
 (`extensionOn()` of `@okfmono/okf-index/read`). `agentInstructions()` takes
 `extensions` and leaves the rows of these tools out of its table
 accordingly. The skill `okf-reading` keeps its sections on all of them.
+
+# Freshness of a page
+
+The `read_page` result includes `changedSinceIndex`. A true value warns
+that indexed details may be stale even when the file can be read.
+A missing file gives null. Refresh the index before relying on changed
+metadata. Publication of a plugin grants no access to this tool.

@@ -145,7 +145,11 @@ Download to a new temporary location. Check HTTPS, the origin, the size and the 
 
 ## 7. Optional knowledge access
 
-Offline packages carry instructions and the selected references. A later hybrid mode may use authenticated MCP retrieval for current documentation while keeping the reviewed local instructions. Mark online dependencies and stale data. Use the existing grants of agents and check them at query time. No account keys, private indexes or model weights travel in an archive. Publication and retrieval stay independent.
+Omit `x-okf-mcp` in skill front matter for offline use. Set it to `optional` to allow a potentially stale bundled snapshot when disconnected or denied access. Set it to `required` to instruct the agent to stop and report the missing live check. Other values block approval.
+
+For declared skills the version 1 descriptor includes `mcp` with the configured HTTPS origin plus `/mcp` as `endpoint`, `authentication` set to `client`, `tools` set to `["search", "read_page"]` and a list of unique `skills` with `name` and `mode`. Only a required skill sets `requiresMcp` to true. Older strict readers need an update to accept this extension. Offline descriptors omit it.
+
+The client needs user approval to send search terms or a bundle and route. The server checks the existing agent key on each request. The tool list describes intended use and does not change the rights of the key. Cite live pages by URI and last change where known, bundled references by version and path. Flag replaced or overdue pages and refresh stale indexed facts. Keep account keys, private indexes and model weights out of the archive.
 
 ## 8. What was checked
 

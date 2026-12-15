@@ -47,6 +47,8 @@ export type PluginReference = PluginPage & { name: string };
 export type PluginSkill = PluginPage & {
   /** The name of the skill in the plugin: its directory, and `name` of its `SKILL.md`. */
   name: string;
+  /** Missing for offline skills, including releases made before this field existed. */
+  mcp?: "optional" | "required" | "invalid";
   references: PluginReference[];
 };
 
@@ -132,10 +134,17 @@ function namedBy(
   return out;
 }
 
+function retrieval(page: PageRow): PluginSkill["mcp"] {
+  const value = page.frontMatter?.["x-okf-mcp"];
+  if (value === undefined || value === "required" || value === "optional") return value;
+  return "invalid";
+}
+
 function skillsOf(pages: readonly PageRow[], relations: typeof pageRelations): PluginSkill[] {
   const named = unique(pages.map(pluginPage), (p) => nameOfFile(p.file));
   return named.map((skill, i) => ({
     ...skill,
+    mcp: retrieval(pages[i]),
     references: unique(
       namedBy(pages[i], "requires", relations)
         .filter((p) => p.kind === "concept" && p.extension === null)

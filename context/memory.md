@@ -392,3 +392,10 @@ directory disables the legacy exporter even if the flag is later unset.
 Use SQLite in memory for previews and read existing stores without schema
 writes. To measure standalone delivery use the command in
 [test-support/plugins/migration.md](../test-support/plugins/migration.md).
+
+## 2026-12-15. Testing hybrid plugins
+
+Set OKF_BUNDLE for a temporary single bundle. It takes precedence over
+OKF_LIBRARY. After approval change one source and keep the original ZIP.
+Compare the live result before and after refreshing the index. Revoke
+the same key and repeat the request to check authorization on every call.

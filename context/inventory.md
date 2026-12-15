@@ -134,7 +134,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | --- | --- | --- |
 | `releases.ts` | validation of candidates and preparation of both archives | `validVersion`, `reviewReleases`, `ReleaseFinding`, `ReleaseReview` |
 | `plugins.ts` | the plugins of the bundles from the index: one per bundle with skills, one per plugin concept | `PluginPage`, `PluginReference`, `PluginSkill`, `PluginKind`, `Plugin`, `NAME_LENGTH`, `nameOfFile`, `pluginCandidates`, `pluginsOfBundle`, `pluginsOf` |
-| `export.ts` | the files of a plugin for Claude Code and Codex, both marketplaces, the commands and the instructions for an agent | `ExportContext`, `MarketplaceInfo`, `DESCRIPTION_LENGTH`, `pluginDescription`, `skillDescription`, `rewriteLinks`, `pluginFiles`, `pluginArchive`, `sha256`, `ArchiveUrl`, `claudeMarketplace`, `singlePluginMarketplace`, `assembleMarketplace`, `marketplaceFiles`, `marketplaceArchive`, `PluginAddresses`, `claudeCommands`, `codexCommands`, `installInstructions` |
+| `export.ts` | the files of a plugin for Claude Code and Codex, both marketplaces, the commands and the instructions for an agent | `ExportContext`, `MarketplaceInfo`, `DESCRIPTION_LENGTH`, `pluginDescription`, `skillDescription`, `rewriteLinks`, `retrievalNotice`, `pluginFiles`, `pluginArchive`, `sha256`, `ArchiveUrl`, `claudeMarketplace`, `singlePluginMarketplace`, `assembleMarketplace`, `marketplaceFiles`, `marketplaceArchive`, `PluginAddresses`, `claudeCommands`, `codexCommands`, `installInstructions` |
 | `zip.ts` | a zip file from texts, stored, sorted, without a clock | `ZipFiles`, `ZipRejected`, `isZipPath`, `zipFiles` |
 
 ## `@okfmono/okf-next`
@@ -247,6 +247,8 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `src/lib/published-plugins.ts`, `src/app/plugins/[file]/[version]/[artifact]/route.ts` | approved listings, `pluginLanding`, catalogs and ZIP downloads |
 | `src/app/plugins/[file]/page.tsx`, `install.json/route.ts`, `install.md/route.ts` | approved plugin page and installation documents |
 | `test/plugin-migration.test.ts` | dry run, collisions, source changes, backup, restore and full database |
+| `src/components/plugin-access.tsx` | `PluginAccess` shows MCP requirements for a download |
+| `test/plugin-mcp.test.ts` | offline references, live reads, stale index and revocation |
 | `test/plugin-server.test.ts` | opt-in HTTP and browser checks on the standalone build |
 | `test/releases.test.ts` | approval, interrupted writes, withdrawal, retention and rollback |
 | `src/lib/plugins.ts` | the marketplace of the instance and what the route of the plugins loads: `MARKETPLACE_NAME`, `MARKETPLACE_TITLE`, `marketplaceOf`, `loadPlugins` |

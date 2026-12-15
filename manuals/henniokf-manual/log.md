@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-15
+* [Skills as plugins](llms/plugins.md) explains offline use and how to cite live and bundled pages separately.
 * [Skills as plugins](llms/plugins.md) explains the version change during migration.
 * [Skills as plugins](llms/plugins.md) covers the link, file preview and installation from the single-plugin marketplace.
 * [Skills as plugins](llms/plugins.md) explains how to share an approved version and find the ZIP for a single plugin.

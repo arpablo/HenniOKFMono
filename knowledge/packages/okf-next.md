@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-next"
 description: The accounts, comments, style variants and MCP endpoint of an OKF application in Next.js - the configuration from the environment, the first admin with a setup token, the server actions, the routes of the accounts library and of MCP, and the pages of accounts as server components.
 tags: [package, nextjs, accounts, comments, mcp]
-generated: { by: openai:codex, at: "2026-12-15T09:12:00Z" }
+generated: { by: openai:codex, at: "2026-12-15T09:52:00Z" }
 ---
 
 # What it is for
@@ -175,3 +175,10 @@ access of guests, the cookie of the own variant and the script with it, `mcp-com
 needs Next.js; the browser tests of both apps create the first admin with
 the setup token, a user and an agent with a key, and check signing in,
 the gates, comments, the last admin and MCP.
+
+# MCP in a release descriptor
+
+A version 1 descriptor can include an `mcp` object for the skills that
+declare live access. The parser checks the configured origin plus
+`/mcp`, client authentication, tool names and unique skill names against
+the release. At least one required skill sets `requiresMcp` to true.

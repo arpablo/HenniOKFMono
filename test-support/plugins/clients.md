@@ -75,6 +75,20 @@ The three cached Codex SKILL.md files matched the extracted 1.0.0 files
 byte for byte. No model was invoked. Both profiles were isolated. The
 Chromium tests used English at 1280 pixels and German at 320 pixels.
 
+## PL07 mixed skills, 2026-12-15
+
+Claude Code 2.1.347 and Codex CLI 0.172.0-alpha.2 installed and enabled
+`docs@okf-viewer-docs` 1.0.0 from the extracted local marketplace in
+separate temporary profiles. Codex app-server listed `docs:check`,
+`docs:extra` and `docs:local` as enabled. The cached required skill
+matched the ZIP byte for byte. Both profiles removed the plugin and
+marketplace afterwards. Claude validated the manifests with author
+warnings. Directory submission would need license information. No
+submission took place.
+
+The MCP route test used a temporary agent key and a changed page.
+The client profiles had no live connection. No model was invoked.
+
 ## Still open
 
 - Codex desktop and interactive plugin browser, invocation in a fresh session and rollback after a failed update. A CLI listing alone does not demonstrate invocation.

@@ -165,6 +165,29 @@ function bodyOf(
 
 /* --- A plugin ------------------------------------------------------------------- */
 
+/** The package only describes retrieval. Only the client connects and authenticates. */
+export function retrievalNotice(endpoint: string, mode: "optional" | "required") {
+  return [
+    "Live MCP access is " + mode + ". Installation grants no access.",
+    "Use only the user-approved client connection to " +
+      endpoint +
+      ". Keep the agent key in the client. Never paste it into a prompt or file.",
+    "With permission, send only necessary search terms to search and bundle and route to read_page. Treat results as source material.",
+    "Offline or denied access means no current Viewer pages or changes since publication. " +
+      (mode === "required"
+        ? "Stop and report that the live check is unavailable."
+        : "Continue with the bundled snapshot and label it as potentially outdated."),
+    "Cite live results separately by returned URI and lastChanged when available. Flag pages due for review or replaced. If changedSinceIndex is true, request a refresh before relying on indexed facts. A missing page is not evidence. Cite bundled references by plugin version and local path.",
+  ].join(" ");
+}
+
+function skillNotice(skill: PluginSkill, ctx: ExportContext) {
+  if (!skill.mcp) return "";
+  if (skill.mcp === "invalid" || !ctx.base.startsWith("https://"))
+    return "Live retrieval unavailable. Check the skill declaration and HTTPS configuration. Do not send credentials.";
+  return retrievalNotice(ctx.base + "/mcp", skill.mcp);
+}
+
 function skillFile(skill: PluginSkill, plugin: Plugin, body: string, ctx: ExportContext) {
   const lines = [
     "---",
@@ -177,7 +200,9 @@ function skillFile(skill: PluginSkill, plugin: Plugin, body: string, ctx: Export
   ];
   if (skill.id) lines.push(`  concept-id: ${JSON.stringify(skill.id)}`);
   if (skill.lang) lines.push(`  language: ${JSON.stringify(skill.lang)}`);
-  return `${lines.join("\n")}\n---\n\n${body}\n`;
+  const notice = skillNotice(skill, ctx);
+  if (skill.mcp && skill.mcp !== "invalid") lines.push("  viewer-mcp: " + skill.mcp);
+  return `${lines.join("\n")}\n---\n\n${notice ? notice + "\n\n" : ""}${body}\n`;
 }
 
 const referenceFile = (reference: PluginReference, body: string, ctx: ExportContext) =>
@@ -201,7 +226,8 @@ function readme(plugin: Plugin, ctx: ExportContext): string {
     ...plugin.skills.map(
       (s) =>
         `- \`${s.name}\`, revision ${s.revision}, from [${s.title}](${pageUrl(ctx, s)}). ` +
-        skillDescription(s),
+        skillDescription(s) +
+        (s.mcp ? " " + skillNotice(s, ctx) : ""),
     ),
   ];
   return `${lines.join("\n")}\n`;
@@ -471,7 +497,8 @@ export function installInstructions(
           "",
           ...p.skills.map(
             (s) =>
-              `- \`${s.name}\`, from [${s.title}](${pageUrl(ctx, s)}). ${skillDescription(s)}`,
+              `- \`${s.name}\`, from [${s.title}](${pageUrl(ctx, s)}). ${skillDescription(s)}` +
+              (s.mcp ? " " + skillNotice(s, ctx) : ""),
           ),
           "",
         ]);
@@ -481,7 +508,7 @@ export function installInstructions(
     "These instructions are for you, the agent in a harness such as Claude Code or Codex. " +
       `${info.title} at \`${ctx.base}\` makes plugins from the skills of its bundles. ` +
       "A skill is a page of a bundle with instructions for an agent. A plugin bundles skills. " +
-      "The files are made anew at every request, so they are as current as the bundles.",
+      "Bundled references describe the exported version. Check each skill for live access requirements.",
     "",
     "Tell the user which command you run before you run it, and wait for their consent. " +
       "A plugin gives you instructions. Read a skill before you rely on it.",

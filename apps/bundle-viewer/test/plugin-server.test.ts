@@ -2,7 +2,7 @@ import { loadPlugins } from "../src/lib/plugins";
 import { switchExtension } from "../src/lib/extensions";
 import { readConfig } from "../src/lib/config";
 import { measureDelivery } from "../../../test-support/plugins/measure";
-import { cpSync, statSync, writeSync } from "node:fs";
+import { cpSync, statSync, writeSync, readFileSync, writeFileSync } from "node:fs";
 import { unzip } from "../../../test-support/plugins/unzip";
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
@@ -35,6 +35,23 @@ it.runIf(process.env.OKF_TEST_PLUGIN_BUILD === "1")(
     const base = "https://docs.example.org";
     vi.stubEnv("OKF_DATA", tempDir("plugin-server"));
     vi.stubEnv("OKF_LIBRARY", path.resolve(__dirname, "../../../examples/library.json"));
+    const hybrid =
+      process.env.OKF_TEST_PLUGIN_BROWSER === "1" && process.env.OKF_MEASURE_PLUGINS !== "1";
+    if (hybrid) {
+      const copy = path.join(tempDir("hybrid-browser"), "okf-review-skills");
+      cpSync(path.resolve(__dirname, "../../../examples/okf-review-skills"), copy, {
+        recursive: true,
+      });
+      const skill = path.join(copy, "skills/check-okf-bundle.md");
+      writeFileSync(
+        skill,
+        readFileSync(skill, "utf8").replace(
+          "type: OKF-Skill",
+          "type: OKF-Skill\nx-okf-mcp: required",
+        ),
+      );
+      vi.stubEnv("OKF_BUNDLE", copy);
+    }
     vi.stubEnv("OKF_PLUGIN_RELEASES", "1");
     vi.stubEnv("OKF_URL", base);
     const start = performance.now();
@@ -90,7 +107,7 @@ it.runIf(process.env.OKF_TEST_PLUGIN_BUILD === "1")(
         fetch(origin + url, { redirect: "manual", headers: { "if-none-match": etag } });
       const root = "/plugins/" + id;
       if (process.env.OKF_TEST_PLUGIN_BROWSER === "1")
-        await checkLanding(origin + root, base + root);
+        await checkLanding(origin + root, base + root, hybrid);
       const doc = parseDescriptor(await (await get(root + "/install.json")).json(), base, id);
       for (const url of [root, root + "/install.md"]) {
         const res = await get(url);
@@ -195,7 +212,7 @@ it.runIf(process.env.OKF_TEST_PLUGIN_BUILD === "1")(
   process.env.OKF_MEASURE_PLUGINS === "1" ? 180000 : 100000,
 );
 
-async function checkLanding(url: string, canonical: string) {
+async function checkLanding(url: string, canonical: string, hybrid: boolean) {
   const { chromium } = await import("@playwright/test");
   const browser = await chromium.launch();
   try {
@@ -212,6 +229,15 @@ async function checkLanding(url: string, canonical: string) {
         );
       await page.goto(url, { waitUntil: "networkidle" });
       const article = page.locator("article").filter({ has: page.getByRole("tablist") });
+      if (hybrid) {
+        expect(await article.innerText()).toContain(
+          narrow ? "MCP erforderlich" : "MCP required",
+        );
+        expect(await article.innerText()).toContain(new URL(canonical).origin + "/mcp");
+        expect(await article.innerText()).toContain(
+          narrow ? "Die Installation gewährt keinen Zugriff" : "Installation grants no access",
+        );
+      }
       const copy = article.getByRole("button", {
         name: narrow ? "Link kopieren" : "Copy link",
       });

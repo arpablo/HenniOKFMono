@@ -3,6 +3,13 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-15. PL07
+
+The Viewer shows optional and required MCP access before download.
+The release checks, archives and live read tests cover decision HK.
+The [client tests](../test-support/plugins/clients.md) distinguish
+installation and tool access from model invocation.
+
 ## 2026-12-06: the baseline
 
 - **Workspace:** npm workspaces `packages/*` and `apps/*`; one

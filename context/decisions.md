@@ -2172,3 +2172,9 @@ The next determination gets the letters HA.
   Block incomplete sources and exclude mismatched legacy addresses.
   Store a text digest for preview verification. For older releases keep
   up to 256 verified digest pairs in process memory.
+
+- **HK. Declare live access per skill** (unconfirmed). Accept only
+  `optional` or `required` in `x-okf-mcp`. Keep the offline default and
+  extend version 1 descriptors only for declared skills. Use the same
+  HTTPS origin and the existing agent identity for each query. Do not
+  register a connection or grant access during installation.

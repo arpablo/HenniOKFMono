@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-plugins"
 description: Makes plugins for Claude Code and Codex from the concepts of the types OKF-Skill and OKF-Plugin in the index, with a marketplace, a zip file without a clock and the instructions for an agent.
 tags: [package, plugins, skills, agents, types]
-generated: { by: openai:codex, at: "2026-12-15T09:12:00Z" }
+generated: { by: openai:codex, at: "2026-12-15T09:52:00Z" }
 ---
 
 # What it is for
@@ -146,3 +146,10 @@ path that is absolute or has a segment `.` or `..` (`ZipRejected`).
 links of a body. It checks the plugins of three bundles with a skill of
 another bundle, their files and manifests, both marketplaces and the
 instructions. It also makes the plugins of `examples/okf-review-skills`.
+
+# Live data in exported skills
+
+The exporter reads `x-okf-mcp` from each skill. Only `optional` and
+`required` pass release review when the field is present. The shared
+`retrievalNotice` describes consent, offline use and separate citations
+in the exported instructions. The Viewer supplies the endpoint.

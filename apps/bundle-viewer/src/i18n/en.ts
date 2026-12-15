@@ -344,6 +344,15 @@ export const en = {
     endAlt: "A stack of white pages tied crosswise with steel bands, on walnut",
   },
   pluginPage: {
+    live: "Live knowledge access",
+    required: "MCP required",
+    optional: "MCP optional",
+    invalid: "Live access unavailable. Check the declaration and HTTPS settings.",
+    transfer:
+      "Installation grants no access. Configure an agent key separately in your client. With your consent, search sends query terms and read_page sends a bundle and route to this Viewer.",
+    missing:
+      "Offline or after revocation, current pages and later changes are unavailable. Stop required live checks. Optional skills can use the bundled snapshot. Cite its version and path separately from live page URIs and dates.",
+
     share: "Share this release page",
     copy: "Copy link",
     copied: "Link copied.",
@@ -365,8 +374,7 @@ export const en = {
     directory:
       "In Bash, open the extracted folder containing .agents and .claude-plugin. Registration alone leaves the plugin uninstalled.",
     install: "Install and check",
-    check:
-      "Check the version in the list. Start a new session and check the skills above. No MCP connection is required.",
+    check: "Check the version in the list. Start a new session and check the skills above.",
     updates: "Update or restore a version",
     restore:
       "Verify the new folder first. To change versions, remove only this installation and its registration. Repeat the steps above from the new folder. To go back, repeat with the saved folder.",

@@ -1,3 +1,4 @@
+import { PluginAccess } from "../../components/plugin-access";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
@@ -76,6 +77,7 @@ export default async function PluginsPage({ searchParams }: Props) {
           </Link>
         </p>
       )}
+      <PluginAccess plugins={all} base={base} t={t.pluginPage} />
       {plugins.length === 0 ? (
         <p className="mt-8 text-okf-muted">{published ? t.releases.empty : P.empty}</p>
       ) : (

@@ -1,3 +1,4 @@
+import { PluginAccess } from "../../../components/plugin-access";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { pluginLanding } from "../../../lib/published-plugins";
@@ -48,6 +49,7 @@ export default async function PluginPage({ params }: { params: Promise<{ file: s
         </p>
         <SharePlugin url={root} t={l} />
       </header>
+      <PluginAccess plugins={[plugin]} base={base} t={l} />
       <div className="grid items-start gap-8 lg:grid-cols-2">
         <section className="min-w-0">
           <h2 className="text-xl font-semibold">{l.contents}</h2>

@@ -24,6 +24,7 @@ export type ReleaseFinding = {
   code:
     | "collision"
     | "reserved-name"
+    | "invalid-mcp"
     | "invalid-version"
     | "empty-plugin"
     | "missing-source"
@@ -179,6 +180,12 @@ export function reviewReleases(
     }
     if (plugin.page) add(plugin.page);
     for (const skill of plugin.skills) {
+      if (skill.mcp === "invalid")
+        report(
+          "invalid-mcp",
+          "Set x-okf-mcp to optional or required, or omit it for offline use.",
+          skill,
+        );
       add(skill);
       for (const reference of skill.references) add(reference);
     }

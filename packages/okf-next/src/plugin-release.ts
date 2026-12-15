@@ -2,7 +2,7 @@ import { z } from "zod";
 import { isSlug } from "@okfmono/okf/slug";
 import { NAME_LENGTH, type Plugin } from "@okfmono/okf-plugins/plugins";
 import { validVersion } from "@okfmono/okf-plugins/releases";
-import type { MarketplaceInfo } from "@okfmono/okf-plugins/export";
+import { retrievalNotice, type MarketplaceInfo } from "@okfmono/okf-plugins/export";
 
 export const pluginId = (id: string) => id !== "marketplace" && isSlug(id, NAME_LENGTH);
 const name = z.string().refine(pluginId);
@@ -24,7 +24,17 @@ const schema = z.strictObject({
   publisher: z.string().trim().min(1),
   marketplace: name,
   skills: z.array(z.string().refine((s) => isSlug(s, NAME_LENGTH))).min(1),
-  requiresMcp: z.literal(false),
+  requiresMcp: z.boolean(),
+  mcp: z
+    .strictObject({
+      endpoint: z.string(),
+      authentication: z.literal("client"),
+      tools: z.tuple([z.literal("search"), z.literal("read_page")]),
+      skills: z
+        .array(z.strictObject({ name: z.string(), mode: z.enum(["optional", "required"]) }))
+        .min(1),
+    })
+    .optional(),
   claude: z.strictObject({ marketplace: z.string(), entry: z.string() }),
   artifacts: z.strictObject({
     plugin: archive,
@@ -35,6 +45,14 @@ export type PluginDescriptor = z.infer<typeof schema>;
 
 export function parseDescriptor(input: unknown, base: string, id: string) {
   const d = schema.parse(input);
+  const live = d.mcp?.skills ?? [];
+  if (
+    (d.mcp && d.mcp.endpoint !== base + "/mcp") ||
+    d.requiresMcp !== live.some((s) => s.mode === "required") ||
+    live.some((s) => !d.skills.includes(s.name)) ||
+    new Set(live.map((s) => s.name)).size !== live.length
+  )
+    throw new Error("Invalid live skill declaration");
   const root = base + "/plugins/" + id + "/" + d.version;
   const codex = d.artifacts.codexMarketplace;
   if (
@@ -73,6 +91,7 @@ export function describeRelease(
   if (p.version !== row.version || p.name !== row.id)
     throw new Error("Inconsistent plugin selection");
   const root = base + "/plugins/" + p.name + "/" + p.version;
+  const live = p.skills.filter((s) => s.mcp).map((s) => ({ name: s.name, mode: s.mcp }));
   return parseDescriptor(
     {
       schemaVersion: 1,
@@ -83,7 +102,17 @@ export function describeRelease(
       publisher: market.owner,
       marketplace: market.name,
       skills: p.skills.map((s) => s.name),
-      requiresMcp: false,
+      requiresMcp: live.some((s) => s.mode === "required"),
+      ...(live.length
+        ? {
+            mcp: {
+              endpoint: base + "/mcp",
+              authentication: "client",
+              tools: ["search", "read_page"],
+              skills: live,
+            },
+          }
+        : {}),
       claude: {
         marketplace: base + "/plugins/marketplace.json",
         entry: p.name + "@" + market.name,
@@ -107,7 +136,10 @@ export function releaseInstructions(d: PluginDescriptor) {
   const { plugin, codexMarketplace } = d.artifacts;
   return [
     "# " + d.id + " " + d.version,
-    "Skills: " + d.skills.join(", ") + ". No MCP connection is required.",
+    "Skills: " + d.skills.join(", ") + ".",
+    ...(d.mcp
+      ? d.mcp.skills.map((s) => s.name + " · " + retrievalNotice(d.mcp!.endpoint, s.mode))
+      : ["No MCP connection is required."]),
     ...(d.successor
       ? ["Deprecated. Review the successor " + d.successor + " before installing."]
       : []),

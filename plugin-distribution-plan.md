@@ -91,7 +91,7 @@ The [review API](packages/okf-plugins/src/releases.ts) prepares both archives in
 
 ## PL07. Optional hybrid retrieval
 
-- [ ] Declare which skills need a live MCP connection. Show the endpoint, what is transferred and what is missing offline before installation. Keep authentication in the client.
+- [x] Declare which skills need a live MCP connection. Show the endpoint, what is transferred and what is missing offline before installation. Keep authentication in the client.
 - [ ] Run the same skill with an allowed agent, a revoked agent and no connection. Keep citations of current sources apart from the bundled references.
 
 **Accept** when installation alone grants no retrieval, a revoked agent gets no protected passage and the offline instructions name the live data they lack.
@@ -154,3 +154,13 @@ inventory, backup, restore, failures and Linux measurements. The first
 item stays open for a real deployment. Identify consumers, check capacity,
 verify the backup and review the live report before scheduling a switch.
 No production downloads changed.
+
+### PL07 verification, 2026-12-15
+
+The [client matrix](test-support/plugins/clients.md) covers installation.
+The integration test in `apps/bundle-viewer/test/plugin-mcp.test.ts`
+checks the exported instructions and snapshot without a connection and
+calls the MCP route separately with a valid, missing and revoked key.
+It checks that live content changes independently of the approved ZIP.
+The second item stays open for a model session that demonstrates the
+offline response and actual citations in all three cases.
