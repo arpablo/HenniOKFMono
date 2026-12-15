@@ -3,7 +3,7 @@ type: Guide
 title: Skills as plugins
 description: How the viewer turns the skills of a bundle into plugins for Claude Code and Codex, where it offers them and how an agent loads one.
 tags: [manual, llms, plugins, skills]
-generated: { by: openai:codex, at: "2026-12-15T09:52:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-15T10:20:00Z" }
 ---
 
 # What a skill and a plugin are here
@@ -148,6 +148,10 @@ Check the plugin page before downloading. A skill with optional MCP can
 use the bundled references offline. Ask the agent to mark them as
 possibly outdated. A skill with required MCP must stop if it cannot
 check the current pages. Skills without either label need no connection.
+
+The author of a skill sets the label with the key `x-okf-mcp` in its
+front matter, with the value `optional` or `required`. The page
+"Skills and plugins" of the bundle OKF Viewer Extensions describes it.
 
 Only approve the displayed Viewer address if you trust it. Keep the
 agent key in your client. A search sends search terms. Reading a page

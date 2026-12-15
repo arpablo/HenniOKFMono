@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-15
+* **Update**: [Skills and plugins](skills-and-plugins.md) describes the key `x-okf-mcp`, with which a skill declares that it reads current pages of the viewer over MCP.
+
 ## 2026-12-11
 * **Update**: [Hazards](hazards.md) names the three forms of a box, the subtle one and those after ISO 3864 and ANSI Z535.6.
 * **Create**: [Embeds](embeds.md), a link with the title `embed` that stands alone in its paragraph and takes in the text of the concept it leads to, with the two states of the reading view, the limits, what stays with the target and the findings. The start page and the [Overview](overview.md) name it.
