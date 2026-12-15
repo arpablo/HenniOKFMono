@@ -2138,7 +2138,7 @@ The next determination gets the letters HA.
   of the page, and names where Obsidian is the better choice: writing,
   no server, a site closed by passwords, and reading comfort.
 
-- **HL. Three levels of visibility per bundle** (decision 86, 2026-12-15,
+- **HO. Three levels of visibility per bundle** (decision 86, 2026-12-15,
   unconfirmed). Each bundle has one level: "Everyone" (guests too, the
   default for every bundle, also a new one), "Signed-in accounts" (users,
   agents and admins) or "Admins only". An admin sees every bundle, whatever

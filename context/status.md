@@ -1019,5 +1019,5 @@ temporary views per connection (`scope` of `@okfmono/okf-index`), and the
 viewer runs every page, route and action with the scope of its account
 (`bundle-visibility` of `@okfmono/okf-next`). Comments, ratings and saved
 pages on a hidden bundle stay stored and unseen. The levels stand in
-`visibility.json` of the data directory. Decision 86, determination HL.
+`visibility.json` of the data directory. Decision 86, determination HO.
 `npm run check` 647 tests, browser tests 114.
