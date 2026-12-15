@@ -2,4 +2,8 @@
 
 ## 2026-12-15
 * **Update**: [Agents and plugins](agents-and-plugins.md) says that an admin approves a plugin before the viewer offers it.
+* **Update**: [Plugins from skills](features/plugins.md) describes the approval of a plugin, its versions and the page of one plugin.
+* **Update**: [Before you share](before-you-share.md) and [Beyond plain OKF](beyond-plain-okf.md) name the approval of a plugin.
+* **Create**: the folder [Features](features/index.md) with a page for every area of the viewer, from the start page to the settings, each with what readers see, what a bundle needs and what the admin sets.
+* **Update**: [What readers get](what-readers-get.md) is an overview of every feature with links into the folder Features. The other pages link there, and the pictures are taken anew from the current viewer.
 * **Create**: the bundle with [The path in seven steps](the-path.md), [What readers get](what-readers-get.md), [Preparing a bundle](preparing-a-bundle.md), [Beyond plain OKF](beyond-plain-okf.md), [Running the viewer](running-the-viewer.md), [Sources and updates](sources-and-updates.md), [The library](the-library.md), [People and access](people-and-access.md), [Agents and plugins](agents-and-plugins.md), [Compared with Obsidian](compared-with-obsidian.md) and [Before you share](before-you-share.md), a guide for people who publish their bundles with the OKF Viewer.

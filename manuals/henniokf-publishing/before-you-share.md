@@ -3,7 +3,7 @@ type: Guide
 title: Before you share
 description: A checklist for the bundle, the viewer and the people, before you send the address to anyone.
 tags: [publishing, checklist]
-generated: { by: claude-code/2.1.347, at: "2026-12-15T10:00:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-15T12:20:00Z" }
 ---
 
 # The bundle
@@ -43,8 +43,8 @@ generated: { by: claude-code/2.1.347, at: "2026-12-15T10:00:00Z" }
 - [ ] Someone reads and archives new comments regularly.
 - [ ] Agents that should read the bundles have an account with the role
       agent and a key, and you know who holds each key.
-- [ ] If your bundle has skills, the page **Plugins** lists them and
-      the command for your address works.
+- [ ] If your bundle has skills, you approved its plugins, the page
+      **Plugins** lists them and the command for your address works.
 
 Then send the address. A link to a single page,
 `/bundles/<bundle>/read/<path>`, is often the best way in for a reader.

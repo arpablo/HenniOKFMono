@@ -1015,6 +1015,18 @@ Obsidian Publish, and a checklist. It stands in the folder Knowledge of
 that was seeded earlier, an admin adds it to its folder at
 `/settings/folders`. Determination HK.
 
+## 2026-12-15: the guide for publishers in full, pictures anew
+
+On the user's request the guide `manuals/henniokf-publishing` gains the
+folder `features/` with seventeen pages, one per area of the viewer,
+from the start page to the settings. "What readers get" became an
+overview of every feature with links there. `scripts/manual-screenshots.mjs`
+was broken by the repeated password of the forms and showed the welcome
+page in place of the start page. It is repaired, takes eleven pictures
+for the guide alone, and its run renewed the pictures of the manual and
+the quickstart. The pictures of the article `introducing-henniokf` were
+left as they are, since the article is published elsewhere.
+
 ## Plugin distribution
 
 [The specification](../plugin-distribution.md) and
