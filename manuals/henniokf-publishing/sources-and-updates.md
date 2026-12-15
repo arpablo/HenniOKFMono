@@ -67,6 +67,9 @@ version of the viewer.
 
 ![The status page](images/status.png)
 
+The page [Settings for the admin](features/settings.md) describes every
+page behind the gear.
+
 # Findings after a change
 
 A push that breaks a link or a front matter shows up as a finding within

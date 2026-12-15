@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.345, at: "2026-12-15T06:30:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-15T11:00:00Z" }
 ---
 
 # What it is for
@@ -656,7 +656,16 @@ English (one at the width of a phone) into `images/` of the handbooks
 in `manuals/` that use them. Among them are the pictures of the
 extensions: a page with its hazards, the page of a hazard, the hazards of
 a bundle, a block `warning`, a page read along a map, the panel Concept,
-the page of the plugins and the switches. Before a picture it puts placeholders in
+the page of the plugins and the switches. A picture also goes into
+`images/` of the article `introducing-henniokf` or of the guide
+`henniokf-publishing` when it already holds one of that name. The guide
+has pictures of its own, taken with `optional()`, which reports a
+failure and goes on: the welcome page, the findings of a bundle, an
+embed and an embedded hazard, the switches for guests, the editor of a
+layout, a bundle in focus, the favorites with bookmarks and history, the
+choice of a layout for oneself and the start page of Tide. The browser
+carries the cookie of the welcome page, so that `/` shows the start page
+and not the welcome of a first visit. Before a picture it puts placeholders in
 place of the paths of the computer, and covers a new API key. It needs a
 free port 3393 and Playwright with its Chromium. After a change of the
 interface, run it again.

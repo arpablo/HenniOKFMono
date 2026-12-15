@@ -79,4 +79,7 @@ and then settle the comment.
   them or propose changes to your pages.
 
 Rate limits keep a single account from flooding the comments. The
-defaults are in the manual, page "Settings".
+defaults are in the manual, page "Settings". The pages
+[Accounts and sign-up](features/accounts.md), [Comments](features/comments.md)
+and [Settings for the admin](features/settings.md) describe all of this
+in full.

@@ -31,6 +31,8 @@ outline. From then on you change them in the browser.
 
 # The bundle in focus
 
+![The start page with a bundle in focus](images/featured.png)
+
 One bundle can stand **in focus** on the start page for everyone, such
 as the newest edition or the guide for newcomers. An admin chooses it
 under the gear with **Featured bundle**, or with the button **Feature
@@ -41,17 +43,22 @@ takes it away again.
 
 The gear, then **Layout**, chooses the look of every page for everyone.
 
-![The three style variants](images/layout.png)
+![The layouts for everyone](images/layout.png)
 
 | Variant | Look |
 | --- | --- |
 | OKF | light and technical, one blue accent, the default |
 | Standard | system font, light grey areas, round corners |
 | Elegant | black header, titles in a serif, square corners |
+| Tide | blue-grey cards, a dark sidebar, a home page like a dashboard |
 
-The editor makes a layout of your own from one of them: colours, the
-name in the header, the text of the footer, fonts, sizes, corners, the
-reading width and the form of the safety boxes, with a preview. That is
+The editor makes a layout of your own from one of them, with a preview.
+It sets colours, the name in the header, the text of the footer, fonts,
+sizes, corners, the reading width and the form of the safety boxes. That is
 where a publisher puts the name and colours of a project or a company.
 Readers may pick another layout for their own browser, guests only when
-you allow it ([People and access](people-and-access.md)).
+you allow it ([People and access](people-and-access.md)). A fourth
+layout, Tide, turns the start page into a dashboard. The page
+[Layouts](features/layouts.md) shows all four, the editor and the forms
+of the safety boxes in full, and [Start page and folders](features/start-page-and-folders.md)
+the start page.
