@@ -2216,7 +2216,8 @@ The next determination gets the letters HA.
   HTTPS origin and the existing agent identity for each query. Do not
   register a connection or grant access during installation.
 
-- **HM. Blocking one version of a plugin** (2026-12-15, unconfirmed). The
+- **HM. Blocking one version of a plugin** (confirmed by the user on
+  2026-12-15). The
   user chose with HI that a bad version can be blocked without giving up
   the id of the plugin. How: an admin blocks an older version at
   `/settings/plugins`. The selected version cannot be blocked, another
@@ -2226,8 +2227,8 @@ The next determination gets the letters HA.
   from the newest number. The pinned addresses of the version answer 404.
   The event `block` names the version that left.
 
-- **HN. Releases without the old export** (decision 87, 2026-12-15,
-  unconfirmed). What followed from removing the export without approval.
+- **HN. Releases without the old export** (decision 87, confirmed by the
+  user on 2026-12-15). What followed from removing the export without approval.
   The origin of a release may be HTTP on the loopback host, so that the
   approval works on one's own computer and in the tests, and a
   development server without `OKF_URL` uses its own address
