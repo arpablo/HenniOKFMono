@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-15
+* **Update**: behind "Place and type" a hit of `SearchHits` in [@okfmono/okf-react](packages/okf-react.md) shows the address of its page, as in the address bar. It showed the id of the page in the index, which a reader cannot read.
 * **Update**: the search page of the [OKF Viewer](apps/bundle-viewer.md) (determination HC). `SearchHits` of `search-results` in [@okfmono/okf-react](packages/okf-react.md) leads a hit with its title, names language, bundle and markers in one line and keeps place, type and path behind "Place and type". `ResultCount` gains `filtered`. The button "Filter" and the filters set share a line, and the introduction of the page stands only without a query.
 
 ## 2026-12-14
