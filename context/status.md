@@ -986,3 +986,10 @@ section link lands below the header and the bar, where it landed under
 them before. The line "No findings." above the contents is gone.
 Decision 85, determination HB. `npm run check` 631 tests, browser tests
 104.
+
+## Plugin distribution proposal
+
+[The specification](../plugin-distribution.md) and
+[implementation plan](../plugin-distribution-plan.md) describe sharing
+one Viewer URL with Claude Code and Codex users. The Editor will be a
+separate application. No runtime or publication change in this proposal.

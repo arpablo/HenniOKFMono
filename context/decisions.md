@@ -2100,3 +2100,10 @@ The next determination gets the letters HA.
   line "No findings." above the contents is gone, and the shortcuts of
   the bundle are set a little smaller, so that five labels do not touch.
   The shortcuts stay where decision 54 put them.
+
+- **HC. Plugin distribution from a shared URL** (proposed). Keep
+  authoring in the separate Editor application as requested. The
+  Viewer would serve a landing page, an install descriptor and
+  approved versioned archives. The single-plugin Codex marketplace,
+  release store and publication workflow await review. See
+  [the specification](../plugin-distribution.md).
