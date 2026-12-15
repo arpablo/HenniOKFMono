@@ -1,4 +1,5 @@
-import { getBundle } from "@okfmono/okf-index/read";
+import { bundleVisible, getBundle } from "@okfmono/okf-index/read";
+import { establishAudience } from "@okfmono/okf-next/bundle-visibility";
 import type { BundleRow } from "@okfmono/okf-index/read";
 import { NotConfigured } from "./config";
 import { FolderTree } from "./folders";
@@ -8,9 +9,16 @@ import { type LibraryState, currentLibrary } from "./library";
 export type Loaded =
   { state: "ready"; library: LibraryState; tree: FolderTree } | { state: "not-configured" };
 
+/**
+ * The library as the visitor of the request sees it: a page finds its
+ * account here, and the bundles the admin hid from it are left out of the
+ * library, its folders and the index (`@okfmono/okf-next/bundle-visibility`).
+ */
 export async function loadLibrary(locale = "en"): Promise<Loaded> {
   try {
-    const library = await currentLibrary();
+    await establishAudience();
+    const whole = await currentLibrary();
+    const library = { ...whole, bundles: whole.bundles.filter((b) => bundleVisible(b.slug)) };
     const tree = new FolderTree(
       library.folders,
       new Set(library.bundles.map((b) => b.slug)),

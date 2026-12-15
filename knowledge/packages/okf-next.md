@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-next"
 description: The accounts, comments, style variants and MCP endpoint of an OKF application in Next.js - the configuration from the environment, the first admin with a setup token, the server actions, the routes of the accounts library and of MCP, and the pages of accounts as server components.
 tags: [package, nextjs, accounts, comments, mcp]
-generated: { by: claude-code/2.1.345, at: "2026-12-13T10:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-15T11:00:00Z" }
 ---
 
 # What it is for
@@ -21,6 +21,7 @@ routes and actions; both [apps](../apps/index.md) do so.
 | `paths` | the addresses of accounts, of the style variants, of the status and of the favorites, and the check of an address to return to | `ACCOUNT_PATHS`, `STYLE_PATHS`, `STATUS_PATH`, `FAVORITES_PATH`, `COMMENTS_PATH`, `signInPath()`, `safeReturn()`, `withNotice()`, `PLUGINS_PATH`, `PLUGIN_FILES`, `pluginArchivePath()` |
 | `instance` | the accounts in `users/` and the style variants in `styles/` of the data directory, configured from the environment, once per process; the places of comments and ratings through the lasting identities of the index, and the adoption of earlier records at the setup; what guests may, from `access.json` | `identityPlaces`, `setUpInstance()`, `configureInstance()`, `InstanceOptions`, `ENV`, `mainUrl()`, `setupToken()`, `syncToken()`, `signUpFromEnv()`, `captchaFromEnv()`, `resetInstanceSetup()`, `USERS_DIRECTORY`, `STYLES_DIRECTORY` |
 | `guest-access` | what the admin allows guests beyond reading, `GUEST_OPTIONS` of [@okfmono/okf-accounts](okf-accounts.md), as the list `guests` of `access.json` in the data directory; without the file only signed-in accounts may | `GUEST_ACCESS_FILE`, `configureGuestAccess()`, `readGuestAccess()`, `setGuestAccess()`, `GuestAccessRejected` |
+| `bundle-visibility` | which bundles guests and signed-in accounts see: the levels `everyone`, `signed-in` (users and agents alike) and `admin` per bundle in `visibility.json` of the data directory, keyed by the hash of the directory of a bundle; the scope of a request for `scope` of [@okfmono/okf-index](okf-index.md), kept for a page in a `cache` of React, run for a route or an action with `AsyncLocalStorage`, and the whole library for the work of reading | `VISIBILITY_FILE`, `VISIBILITY_LEVELS`, `configureVisibility()`, `readVisibility()`, `setVisibility()`, `visibilityKey()`, `roleSees()`, `scopeOf()`, `installAudience()`, `establishAudience()`, `asVisitor()`, `asRequest()`, `asLibrary()`, `scopedRoute()`, `VisibilityRejected` |
 | `personal-style` | the style variant a visitor chose for himself, from the cookie `PERSONAL_STYLE_COOKIE`, where he has `chooseStyle` and it names a known variant | `personalCookie()`, `mayChooseStyle()`, `personalStyleFor()`, `personalStyleOf()`, `currentPersonalStyle()` |
 | `mail` | the delivery of e-mail over SMTP with Nodemailer from the environment, and the texts of the messages from the labels of a language | `smtpFromEnv()`, `SmtpSettings`, `smtpMail()`, `composeMail()`, `MailLabels`, `MAIL_ENV`, `SMTP_PORT_DEFAULT` |
 | `session` | who calls a page, and the gate of a page | `currentVisitor()`, `pageRequires()` |
@@ -163,6 +164,14 @@ An application adds the packages to `transpilePackages` and:
   `chooseStyle` for a guest reads `access.json` and a change applies with
   the next request. The comments route answers a guest who may read with
   `canWrite` false and `account` null, and 401 otherwise.
+- **Which bundles a reader sees.** `setUpInstance()` names `visibility.json`
+  and installs the provider of the scope of the index. A page calls
+  `establishAudience()` before it reads, a route runs in `scopedRoute()`
+  and an action in `asRequest()`; `mcpRoute()` runs the tools with the
+  account of the key. Whatever reads outside of these sees what a guest
+  sees, so that a forgotten case hides rather than shows. The admin sees
+  every bundle. The resolver of the places names the hidden bundles, so
+  that comments and ratings on them stay stored and unseen.
 
 # Tests
 
@@ -170,7 +179,7 @@ An application adds the packages to `transpilePackages` and:
 `contract.test.ts` the own address, `llms.txt`, the OpenAPI document and
 the instructions for agents, `comments-route.test.ts` the routes of the
 comments by role and for guests, `guest-access.test.ts` the file of the
-access of guests, the cookie of the own variant and the script with it, `mcp-comments.test.ts` the comments of the MCP tools with real accounts, `version.test.ts` the commit and the time of the build, `sync-route.test.ts` the token, the session and every refusal of `/sync`. The rest
+access of guests, the cookie of the own variant and the script with it, `bundle-visibility.test.ts` the file of the levels and the bundles each role sees, `mcp-comments.test.ts` the comments of the MCP tools with real accounts, `version.test.ts` the commit and the time of the build, `sync-route.test.ts` the token, the session and every refusal of `/sync`. The rest
 needs Next.js; the browser tests of both apps create the first admin with
 the setup token, a user and an agent with a key, and check signing in,
 the gates, comments, the last admin and MCP.

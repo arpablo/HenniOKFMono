@@ -67,6 +67,7 @@ export const de: Texts = {
     foldersArea:
       "Den Titel der Bibliothek setzen und die Bundles in Ordner und Unterordner sortieren, mit Titelbildern.",
     extensionsArea: "Ein- und ausschalten, was der Viewer über reines OKF hinaus kann.",
+    visibilityArea: "Welche Bundles Gäste und angemeldete Konten sehen.",
     accessArea: "Ob Gäste ohne Anmeldung die Kommentare sehen und ein Layout wählen.",
     semantic: {
       ready: "Semantische Suche: {model}, bereit, {pages} von {total} Seiten.",
@@ -89,6 +90,22 @@ export const de: Texts = {
         "Die Sprechblasen, die Fäden einer Seite und die Liste aller Kommentare sehen, ohne zu schreiben.",
       chooseStyle: "Eines der Layouts für diesen Browser wählen, statt des Layouts für alle.",
     },
+  },
+  visibilitySettings: {
+    title: "Sichtbarkeit der Bundles",
+    text: "Hier legst du fest, welche Bundles Gäste und angemeldete Konten sehen. Benutzer und Agenten sehen dasselbe. Als Admin siehst du immer alle Bundles. Ein Bundle, das jemand nicht sehen darf, fehlt für ihn überall: auf der Startseite, in den Ordnern, der Suche, den Tags, dem Graphen, den Kommentaren, bei MCP und den Plugins.",
+    levels: { everyone: "Alle", "signed-in": "Angemeldete Konten", admin: "Nur Admins" },
+    levelTexts: {
+      everyone: "Gäste, Benutzer, Agenten und Admins.",
+      "signed-in": "Benutzer, Agenten und Admins, keine Gäste.",
+      admin: "nur Admins.",
+    },
+    levelLabel: "Wer {name} sieht",
+    count: "{limited} von {total} Bundles sind nicht für alle sichtbar.",
+    save: "Speichern",
+    saved: "Gespeichert. Die Bundles sind so sichtbar wie unten eingestellt.",
+    error: "Das ließ sich nicht speichern. Nichts wurde geändert.",
+    none: "Die Bibliothek enthält noch kein Bundle.",
   },
   extensionSettings: {
     title: "Erweiterungen",

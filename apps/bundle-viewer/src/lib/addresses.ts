@@ -120,6 +120,9 @@ export const EXTENSIONS_PATH = "/settings/extensions";
 /** What the admin allows guests: reading the comments, choosing a layout. */
 export const ACCESS_PATH = "/settings/access";
 
+/** Which bundles guests and signed-in accounts see, for the admin. */
+export const VISIBILITY_PATH = "/settings/visibility";
+
 /** The settings of one folder. */
 export function folderSettingsAddress(id: string): string {
   return `${FOLDERS_PATH}/${encodeURIComponent(id)}`;

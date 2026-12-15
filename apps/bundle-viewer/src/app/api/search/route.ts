@@ -1,3 +1,4 @@
+import { scopedRoute } from "@okfmono/okf-next/bundle-visibility";
 import { MAX_LENGTH, readFilter, search, suggestions } from "@okfmono/okf-index/search";
 import { loadLibrary } from "../../../lib/load";
 import { readScope } from "../../../lib/search-scope";
@@ -14,7 +15,7 @@ export const dynamic = "force-dynamic";
  * over 200 characters answers 400, an unknown folder 404, no library or no
  * index 503. Open to everyone; the messages stay English.
  */
-export async function GET(request: Request): Promise<Response> {
+async function get(request: Request): Promise<Response> {
   const params = new URL(request.url).searchParams;
   const q = params.get("q") ?? "";
   if (q.length > MAX_LENGTH) {
@@ -58,3 +59,6 @@ const NO_STORE = { headers: { "cache-control": "no-store" } };
 function missing(): Response {
   return Response.json({ error: "The search index is missing." }, { status: 503 });
 }
+
+/** Run with the bundles the account of the request may see. */
+export const { GET } = scopedRoute({ GET: get });

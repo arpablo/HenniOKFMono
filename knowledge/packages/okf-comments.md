@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-comments"
 description: The comments and the star ratings of signed-in accounts on a page of a bundle, on the lasting identity of the page, in the database of the accounts; comments on a place of the page with replies and the states open and archived, ratings from one to five stars with an average open to everyone.
 tags: [package, comments, ratings, accounts, sqlite]
-generated: { by: claude-code/2.1.345, at: "2026-12-14T06:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-15T11:00:00Z" }
 ---
 
 # What it is for
@@ -50,12 +50,13 @@ the index; the application hands over a resolver.
 
 | Export | What |
 | --- | --- |
-| `PlaceResolver` | `identify(bundle, route)`, `identifyBundle(bundle)`, `locate(identity)` and, optional, `exists(bundle, route)`; `@okfmono/okf-next` builds it from `identity` of [@okfmono/okf-index](okf-index.md) (`identityPlaces`) |
+| `PlaceResolver` | `identify(bundle, route)`, `identifyBundle(bundle)`, `locate(identity)` and, optional, `exists(bundle, route)` and `hidden()`, the bundles the reader at hand may not see, whose records every list and lookup leaves out; `@okfmono/okf-next` builds it from `identity` of [@okfmono/okf-index](okf-index.md) (`identityPlaces`) |
 | `configurePlaces()` | sets the resolver of the process, on `globalThis`; null forgets it |
 | `PlaceIdentity`, `PlaceAddress` | `{ bundle, page }` as stored; `{ bundle, route }` as read |
 | `identityOf()`, `identitiesOf()`, `bundleIdentitiesOf()` | the identity to store for a page; the identities its records may stand under (the lasting one and the address itself); the same for a bundle |
 | `addressOf()` | the address of a record now, else the address it was written at |
 | `addressIdentity()`, `isAddressIdentity()` | the identity that is the address itself (`slug:<slug>`), as records before a resolver have it |
+| `visibleCondition()`, `visibleRef()` | the condition on `bundle_ref` that leaves out the records of hidden bundles, and the same for one record |
 | `addPlaceColumns()`, `placeCondition()`, `adoptable()` | for the storage: the columns `bundle_ref` and `page_ref`, a condition on them, the records that can be given their lasting identity |
 
 Without a resolver, and for records written before there was one, the

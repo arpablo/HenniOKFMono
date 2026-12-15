@@ -1,6 +1,7 @@
 import { type SignedIn, can } from "@okfmono/okf-accounts/roles";
 import { enterMcp, hit, tooManyRequests } from "@okfmono/okf-accounts/limits";
 import { identify } from "@okfmono/okf-accounts/users";
+import { asVisitor } from "./bundle-visibility";
 import {
   changeComment,
   createComment,
@@ -98,13 +99,15 @@ export function mcpRoute(options: McpRouteOptions) {
   const serve = async (request: Request) => {
     await prepare?.();
     const account = await identifyOnce(request);
-    if (!account || account.via !== "apiKey") return handler().fetch(request);
+    // The tools see the bundles the account may see, as the pages do.
+    const fetch = () => asVisitor(account, () => handler().fetch(request));
+    if (!account || account.via !== "apiKey") return fetch();
     const limited = hit("mcp", account.id);
     if (!limited.ok) return tooManyRequests(limited.retryAfter);
     const leave = enterMcp(account.id);
     if (!leave) return tooManyRequests(1, { error: "Too many requests at the same time." });
     try {
-      return await handler().fetch(request);
+      return await fetch();
     } finally {
       leave();
     }

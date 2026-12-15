@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.345, at: "2026-12-15T06:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-15T11:00:00Z" }
 ---
 
 # What it is for
@@ -487,11 +487,12 @@ failed and its last state was read, or `failed` when there is none.
 | `/layout` | the choice of a style variant for oneself, kept in the cookie `okf-style`: "Use for me" and "As for everyone"; for every signed-in user and the admin, for guests when the admin allows it, else to sign in |
 | `/favorites` | the own favorites across the bundles, each with its bundle: the pages a user or the admin rated, from the stars of a slider on (four by default, `min` in the address); a page no longer there is named without a link; a guest is sent to sign in |
 | `/status` | the state of the instance for an admin: the last read with its duration and result, the button "Read now", the sources, the table of the bundles that have findings as on `/about` and the findings of the sources, the configuration (`library.json`, the library file of `OKF_LIBRARY` it was seeded from, the data directory, the accounts, whether the setup token and the instance token are set, the main address, where the secret comes from, the sign-in limit, the style variant) and the version with `OKF_COMMIT` and `OKF_BUILT_AT` |
-| `/settings` | the settings of the instance as tiles with a photo from `public/settings/` (below 768 pixels a small photo at the left of each entry, from there the wide photo on top): users, layout, guests, status, sources, folders, extensions; for an admin, the page to sign in for others |
+| `/settings` | the settings of the instance as tiles with a photo from `public/settings/` (below 768 pixels a small photo at the left of each entry, from there the wide photo on top): users, layout, guests, visibility of bundles, status, sources, folders, extensions; for an admin, the page to sign in for others |
 | `/settings/sources` | the sources of the library: Git sources to create, change and delete, a directory or zip file to delete, and "Read now" below the introduction; for an admin, the start page for others |
 | `/settings/folders`, `/settings/folders/<id>` | the title of the library, the folders and one folder to edit: name, place, cover image, bundles, deleting; for an admin, the start page for others |
 | `/bundles/<slug>/hazards` | the hazards of a bundle, the gravest first, each with its level, title, description and the concepts it applies to; 404 while the extension Hazards is off |
 | `/settings/extensions` | the extensions of the viewer, each with a switch; for an admin, the start page for others |
+| `/settings/visibility` | which bundles guests and signed-in accounts see: every bundle of the library with its level, "Everyone" (the default), "Signed-in accounts" (users and agents alike) or "Admins only", saved with one button; the levels stand in `visibility.json` of `OKF_DATA`; for an admin, the start page for others |
 | `/settings/access` | what guests may beyond reading: "Read comments" and "Choose a layout", each with a switch, only signed-in accounts by default; the choice stands in `access.json` of `OKF_DATA`; for an admin, the start page for others |
 | `/sync` | POST: reads the sources anew and builds the index anew; with `OKF_SYNC_TOKEN` as bearer token or the session of an admin from the own address; 400 for a token in the address, 401 without either, 403 for another address or role, 500 when reading fails; else `readAt`, `durationMs`, `built` and `sources`, each with `id` and `state` (`read`, `cached`, `failed`) |
 | `/settings/styles` | the choice of the style variant for everyone, with the way to the editor; for an admin, the start page for others |
@@ -566,6 +567,21 @@ only when the admin allows it on `/settings/access`. Only the admin
 changes the variants themselves. `src/app/settings/access/` holds the page
 and the server action of the access of guests, which checks the
 permission `users` itself.
+
+# Who sees which bundle
+
+The admin gives each bundle a level on `/settings/visibility`
+(`bundle-visibility` of `@okfmono/okf-next`). A bundle someone may not
+see is missing for them everywhere, as if it were not in the library: the
+index leaves it out of every query (`scope` of `@okfmono/okf-index`).
+`loadLibrary()` of `src/lib/load.ts` finds the account of a page and
+leaves the hidden bundles out of the library and its folders. The routes
+of the search, the graph, the comments, the media and the plugins run in
+`scopedRoute()`, the actions that rate, save a page or feature a bundle
+in `asRequest()`, and MCP with the account of its key. Reading the
+sources and building the index run in `asLibrary()` and see every bundle.
+Comments, ratings and saved pages on a hidden bundle stay stored and
+unseen.
 
 # Safety
 
@@ -739,7 +755,13 @@ interface, run it again.
   who lets guests read the comments, a guest who reads them in the list
   and in the comment mode without a field to write, and the admin who
   takes it back, then the same for choosing a layout, where a guest's
-  cookie no longer applies once taken back.
+  cookie no longer applies once taken back. `e2e/visibility.spec.ts`
+  runs there too: a guest and a user who do not reach
+  `/settings/visibility`, the admin who shows the garden guide only to
+  signed-in accounts, a guest who no longer finds it on the start page,
+  in the search or at its address while a user does and an agent finds it
+  over MCP, then "Admins only", where the user and the agent no longer
+  find it, and "Everyone" again.
   `e2e/sources.spec.ts` and `e2e/folders.spec.ts` run in the project
   "settings" after all others, because a new source or folder is seen by
   every request that follows. The sources: a guest

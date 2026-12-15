@@ -1,5 +1,6 @@
 "use server";
 
+import { asRequest } from "@okfmono/okf-next/bundle-visibility";
 import { pageByRoute } from "@okfmono/okf-index/read";
 import type { PageRating } from "@okfmono/okf-comments/ratings";
 import type { AccountState, FirstAdminState } from "@okfmono/okf-react/accounts";
@@ -51,10 +52,13 @@ export async function ratePage(
   stars: number | null,
 ): Promise<PageRating | null> {
   await ensureInstance();
-  const loaded = await loadLibrary();
-  return work.rateAction({ bundle, route }, stars, (b, r) =>
-    bundleOf(loaded, b) ? (pageByRoute(b, r)?.title ?? null) : null,
-  );
+  // Only a page of a bundle the account sees can be rated.
+  return asRequest(async () => {
+    const loaded = await loadLibrary();
+    return work.rateAction({ bundle, route }, stars, (b, r) =>
+      bundleOf(loaded, b) ? (pageByRoute(b, r)?.title ?? null) : null,
+    );
+  });
 }
 
 /** "Read now" on the status page. */

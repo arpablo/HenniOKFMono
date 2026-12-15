@@ -10,6 +10,7 @@ import {
   FOLDERS_PATH,
   SETTINGS_PATH,
   SOURCES_PATH,
+  VISIBILITY_PATH,
 } from "../../lib/addresses";
 import { ensureInstance } from "../../lib/instance";
 import { semanticStatus } from "../../lib/semantic";
@@ -51,6 +52,13 @@ export default async function SettingsPage({
       href: ACCESS_PATH,
       // No photo of its own yet: the one of the accounts stands in.
       image: "users",
+    },
+    {
+      title: t.visibilitySettings.title,
+      text: S.visibilityArea,
+      href: VISIBILITY_PATH,
+      // No photo of its own yet: the one of the folders stands in.
+      image: "folders",
     },
     { title: t.accounts.status, text: S.statusArea, href: STATUS_PATH, image: "status" },
     {

@@ -16,6 +16,7 @@ import {
   pageOfComments,
 } from "@okfmono/okf-comments/comments";
 import { checkChange, checkInput } from "@okfmono/okf-comments/model";
+import { configurePlaces } from "@okfmono/okf-comments/places";
 import { cleanUp, idOf, setAccounts, signInAs, tempDir } from "../../../test-support/helpers";
 
 /** Comments on the places of pages, by role, on a fresh database per test. */
@@ -295,5 +296,30 @@ describe("a page of comments", () => {
     expect(all.authors.map((a) => a.name).sort()).toEqual(["Test ada", "Test bob"]);
     expect(await commentChoices(bob)).toEqual(all);
     expect(await commentChoices(null)).toEqual({ bundles: [], authors: [] });
+  });
+});
+
+describe("a bundle the reader may not see", () => {
+  afterEach(() => configurePlaces(null));
+
+  it("keeps its comments, and leaves them out of every list and lookup", async () => {
+    const own = await write(ada);
+    const OTHER = (b: string) => (b === "other" ? "Other" : TITLE(b, PAGE.route));
+    await createComment(ada, { bundle: "other", route: PAGE.route, text: "Seen." }, OTHER);
+    // Without a resolver the identity is the address: `slug:<slug>`.
+    configurePlaces({
+      identify: () => null,
+      identifyBundle: () => null,
+      locate: () => null,
+      hidden: () => [{ slug: PAGE.bundle, directory: "local/shop" }],
+    });
+    const seen = await listComments(bob);
+    expect(seen.map((c) => c.bundle)).toEqual(["other"]);
+    expect((await pageOfComments(bob, {}, { limit: 10, offset: 0 })).total).toBe(1);
+    expect((await commentChoices(bob)).bundles).toEqual(["other"]);
+    expect(await getComment(own.id)).toBeNull();
+    configurePlaces(null);
+    expect(await getComment(own.id)).not.toBeNull();
+    expect(await listComments(bob)).toHaveLength(2);
   });
 });

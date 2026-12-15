@@ -1,11 +1,13 @@
 "use server";
 
+import { asRequest } from "@okfmono/okf-next/bundle-visibility";
 import { revalidatePath } from "next/cache";
 import { reader, recordPage } from "../lib/reading-list";
 
 export async function bookmark(bundle: string, route: string, save: boolean) {
   if (typeof save !== "boolean") return false;
-  const done = await recordPage(bundle, route, save ? "saved" : "remove");
+  // Only a page of a bundle the account sees is recorded.
+  const done = await asRequest(() => recordPage(bundle, route, save ? "saved" : "remove"));
   if (done) {
     revalidatePath("/favorites");
     revalidatePath("/");
@@ -14,7 +16,7 @@ export async function bookmark(bundle: string, route: string, save: boolean) {
 }
 
 export async function visited(bundle: string, route: string) {
-  return await recordPage(bundle, route, "recent");
+  return await asRequest(() => recordPage(bundle, route, "recent"));
 }
 
 // Never recreate a cleared entry or overwrite a later visit from another tab.

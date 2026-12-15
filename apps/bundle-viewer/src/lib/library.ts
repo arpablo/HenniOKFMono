@@ -7,6 +7,7 @@ import { scheduleSemantic } from "./semantic";
 import { adoptPlaces } from "@okfmono/okf-comments/adopt";
 import { configureIndex } from "@okfmono/okf-index/config";
 import { type BundleRow, closeIndex, listBundles } from "@okfmono/okf-index/read";
+import { asLibrary } from "@okfmono/okf-next/bundle-visibility";
 import {
   type SourceResult,
   bundleRootOf,
@@ -250,7 +251,8 @@ export async function currentLibrary(): Promise<LibraryState> {
   const m = memory;
   if (m.state && Date.now() - m.checkedAt < m.config.refreshMs) return m.state;
   if (!m.running) {
-    m.running = refresh(m)
+    // The library reads and builds for every visitor: it sees every bundle.
+    m.running = asLibrary(() => refresh(m))
       .catch((error: unknown) => {
         // With a last state the application keeps showing it.
         if (!m.state) throw error;

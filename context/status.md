@@ -1007,3 +1007,17 @@ Obsidian Publish, and a checklist. It stands in the folder Knowledge of
 `examples/library.json` and `examples/library-github.json`. On a viewer
 that was seeded earlier, an admin adds it to its folder at
 `/settings/folders`. Determination HK.
+
+## 2026-12-15: which bundles guests and users see
+
+The admin gives each bundle a level on `/settings/visibility`:
+"Everyone" (the default), "Signed-in accounts" (users and agents alike)
+or "Admins only". An admin sees every bundle. A hidden bundle is missing
+for that reader everywhere, MCP and the plugins included, and its
+addresses answer 404. The index leaves it out of every query through
+temporary views per connection (`scope` of `@okfmono/okf-index`), and the
+viewer runs every page, route and action with the scope of its account
+(`bundle-visibility` of `@okfmono/okf-next`). Comments, ratings and saved
+pages on a hidden bundle stay stored and unseen. The levels stand in
+`visibility.json` of the data directory. Decision 86, determination HL.
+`npm run check` 647 tests, browser tests 114.

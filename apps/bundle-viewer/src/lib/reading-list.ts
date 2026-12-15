@@ -1,5 +1,5 @@
 import { accountsDb } from "@okfmono/okf-accounts/users";
-import { addressOf, identityOf } from "@okfmono/okf-comments/places";
+import { addressOf, identityOf, visibleRef } from "@okfmono/okf-comments/places";
 import { mayRate } from "@okfmono/okf-comments/ratings";
 import { pageByRoute } from "@okfmono/okf-index/read";
 import { currentVisitor } from "@okfmono/okf-next/session";
@@ -125,6 +125,9 @@ export async function readingLists(loaded: Loaded) {
       owner.db
         .prepare("SELECT * FROM reading_entry WHERE account=? AND kind=? ORDER BY id DESC")
         .all(owner.account, kind) as Row[]
-    ).map(resolve);
+    )
+      // An entry of a bundle the admin hid from the account stays stored, unseen.
+      .filter((row) => visibleRef(row.bundle_ref))
+      .map(resolve);
   return { saved: list("saved"), recent: list("recent"), enabled: owner.enabled() };
 }
