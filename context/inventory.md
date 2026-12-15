@@ -154,7 +154,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `contract-route.ts` | `/llms.txt`, `/agents.md`, `/openapi.json` | `ContractOptions`, `llmsTxt`, `contractRoutes` |
 | `comments-route.ts` | the routes of the comments | `COMMENT_BODY_LIMIT`, `commentsRoute`, `commentRoute` |
 | `styles-route.ts` | the routes of the style variants | `STYLE_BODY_LIMITS`, `styleScriptRoute`, `styleChoiceRoute`, `customStylesRoute`, `customStyleRoute`, `PERSONAL_STYLE_MAX_AGE`, `personalStyleRoute` |
-| `plugins-route.ts` | `GET /plugins/<file>`: marketplace, archives and instructions | `PluginsRouteOptions`, `pluginAddresses`, `pluginsRoute` |
+| `plugins-route.ts` | `GET /plugins/<file>`: marketplace, archives and instructions | `PluginsRouteOptions`, `pluginOrigin`, `pluginAddresses`, `pluginsRoute` |
 | `version.ts` | the commit and the time of the build | `BUILD_ENV`, `DIRTY`, `BuildInfo`, `buildInfo` |
 | `status.tsx` | the rows of `/status` (server) | `instanceRows`, `buildRows` |
 | `pages.tsx` | pages as server components | `param`, `accountsMetadata`, `SignInPage`, `SignUpPage`, `ForgotPasswordPage`, `ResetPasswordPage`, `AccountPage`, `UsersPage`, `StylesPage`, `CustomizeStylePage`, `HeaderAccountMenu`, `PageRating`, `PageCommentMode`, `FavoritesPage`, `COMMENTS_PER_PAGE`, `CommentsPage`, `PersonalStylePage` |

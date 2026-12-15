@@ -3,10 +3,10 @@ type: Guide
 title: Loading the plugins into an agent
 description: The plugins a viewer makes from this bundle, where it offers them, and how Claude Code, Codex or another agent loads them.
 tags: [guide, plugins, agents, claude-code, codex]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+generated: { by: openai:codex, at: "2026-12-15T07:04:00Z" }
 x-okf-scp:
   id: urn:uuid:258f9a3c-16fe-43a2-bae8-fc379749a23f
-  revision: 2
+  revision: 3
 ---
 
 # The plugins a viewer makes
@@ -76,11 +76,10 @@ folder with `claude plugin marketplace add <folder>`.
 Codex takes a marketplace from a folder or a Git repository, not from an
 address. Fetch the zip file, unpack it and name the folder.
 
-```bash
-curl -fsSL -o okf-plugins.zip <viewer>/plugins/marketplace.zip
-unzip -q okf-plugins.zip -d "$HOME/okf-plugins"
-codex plugin marketplace add "$HOME/okf-plugins"
-```
+Open `/plugins` on your viewer and copy the Codex block into Bash.
+It needs curl 7.68 or later, sha256sum, cmp and unzip. It checks the
+download against the ETag and prints the new folder under your home
+directory. Keep that folder while Codex uses the marketplace.
 
 Then enter `/plugins` in Codex, choose the marketplace and install the
 plugin. Start a new session before you use the skills.
@@ -95,8 +94,13 @@ the place where the agent reads its skills.
 
 A plugin changes when a page of this bundle changes. Claude Code gets
 the change with `claude plugin marketplace update <marketplace>` and
-`claude plugin update okf-review-skills@<marketplace>`. For Codex,
-fetch and unpack the zip file again and restart Codex.
+`claude plugin update okf-review-skills@<marketplace>`. For Codex, check
+`codex plugin marketplace list` and keep the old folder. If the name
+is already registered, check the new copy before switching folders.
+Remove the old registration with `codex plugin marketplace remove <name>`,
+then run `codex plugin marketplace add "<new folder>"`. Install the plugin
+again, check `codex plugin list` and start a new session. To go back,
+repeat the steps with the old folder.
 
 The version of a plugin comes from the revisions of the profile, and a
 page without the profile counts as revision 1. It has

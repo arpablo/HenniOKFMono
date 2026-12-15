@@ -9,8 +9,24 @@ import {
   sha256,
 } from "@okfmono/okf-plugins/export";
 import { pluginsOf } from "@okfmono/okf-plugins/plugins";
-import { baseAddress } from "./contract";
 import { PLUGIN_FILES, PLUGINS_PATH, pluginArchivePath } from "./paths";
+
+/** Only a local preview may use HTTP or omit the configured origin. */
+export function pluginOrigin(host: string | null): string | null {
+  const configured = process.env.OKF_URL?.trim();
+  if (!configured && (process.env.NODE_ENV === "production" || !host)) return null;
+  try {
+    const url = new URL(configured || `http://${host}`);
+    if (!/^[a-z0-9.:[\]-]+$/i.test(url.host)) return null;
+    const local = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+    if (url.username || url.password || url.pathname !== "/" || url.search || url.hash)
+      return null;
+    if (configured && url.protocol === "https:") return url.origin;
+    return local && url.protocol === "http:" ? url.origin : null;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * The plugins of the bundles for the App Router: the skills and plugins of
@@ -25,7 +41,7 @@ import { PLUGIN_FILES, PLUGINS_PATH, pluginArchivePath } from "./paths";
  * - `install.md`: how an agent loads a plugin, with the plugins of now.
  *
  * Everything is made at the request from the index, so it is as current as
- * the bundles, and every address in it is the base address of the request.
+ * the bundles, and every address in it is the configured origin.
  * Open like the pages: a plugin holds only what the pages of its bundle
  * show.
  *
@@ -79,9 +95,11 @@ export function pluginsRoute(options: PluginsRouteOptions) {
   return {
     async GET(request: Request, { params }: Params): Promise<Response> {
       const file = decodeURIComponent((await params).file);
+      const base = pluginOrigin(request.headers.get("host") ?? new URL(request.url).host);
+      if (!base) return notFound();
       const loaded = await options.load();
       if (!loaded) return notFound();
-      const ctx = { base: baseAddress(request) };
+      const ctx = { base };
       const plugins = pluginsOf(loaded.bundles);
       if (file === PLUGIN_FILES.marketplace) {
         return Response.json(

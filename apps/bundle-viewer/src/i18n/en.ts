@@ -356,8 +356,10 @@ export const en = {
     claudeAfter:
       "Run /reload-plugins or start a new session. Claude Code needs https for this. On a local address take the zip file below and add the unpacked directory.",
     codex: "Codex",
+    originMissing:
+      "Plugin downloads require the administrator to set OKF_URL to the HTTPS origin of the viewer.",
     codexText:
-      "Codex takes a marketplace from a directory. Fetch the zip file, unpack it and name the directory.",
+      "Run this block in Bash with curl 7.68+, sha256sum, cmp and unzip. It keeps earlier copies. If Codex already lists this marketplace, check its registered path before switching.",
     codexAfter: "Then enter /plugins in Codex, choose the marketplace and install a plugin.",
     list: "The plugins",
     marketplace: "Marketplace {name}.",

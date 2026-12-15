@@ -1,14 +1,14 @@
 # Implementation plan for Viewer plugin distribution
 
-[Specification](plugin-distribution.md) · Proposed work on top of `97d7eea`. All items are open. This branch documents the design only.
+[Specification](plugin-distribution.md) · Proposed work on top of `97d7eea`. PL00 implemented. PL01 in progress. Decisions 1–5 approved on 2026-12-15.
 
-Revised on 2026-12-15 together with the specification. What changed: a small step PL00 that can ship at once, PL01 reduced to what only a real client can answer, restricted releases moved out until the Viewer can restrict a bundle, and each step names the decision of the user it waits for.
+Revised on 2026-12-15 together with the specification. What changed: a small step PL00 that can ship at once, PL01 reduced to what only a real client can answer, restricted releases moved out until the Viewer can restrict a bundle, and each step names the decision it applies.
 
 ## Delivery sequence
 
 The first usable milestone is one approved public plugin installed from a shared Viewer link in each supported client. Keep the Editor in a separate application. Use the example `okf-review-skills` and disposable libraries for development. Do not publish production bundles during tests.
 
-| PR | Deliverable | Depends on | Waits for decision | Engineering days |
+| PR | Deliverable | Depends on | Decision applied | Engineering days |
 | --- | --- | --- | --- | ---: |
 | PL00 | Safe instructions and a fixed origin | nothing | none | 0.5–1 |
 | PL01 | Client evidence | PL00 | none | 1–2 |
@@ -25,20 +25,20 @@ The numbers of the decisions are those of section 9 of the specification. Allow 
 
 Independent of everything else, and worth doing even if the rest waits.
 
-- [ ] Replace `rm -rf` in `codexCommands()` of `packages/okf-plugins/src/export.ts` by unpacking into a new directory named by the digest or the version. Check the same instructions in `install.md`, the page `/plugins`, the examples and the manuals.
-- [ ] Start every address of `marketplace.json`, `install.md` and the page with the configured `OKF_URL` in place of the headers of the request. Keep the address of the request only where `OKF_URL` is missing, as in development.
-- [ ] Add a test that no generated instruction contains a recursive delete.
+- [x] Replace `rm -rf` in `codexCommands()` of `packages/okf-plugins/src/export.ts` by unpacking into a new directory named by the digest or the version. Check the same instructions in `install.md`, the page `/plugins`, the examples and the manuals.
+- [x] Start every address of `marketplace.json`, `install.md` and the page with the configured `OKF_URL` in place of the headers of the request. Allow a missing origin only for local development and tests. An explicit loopback origin supports local previews.
+- [x] Add a test that no generated instruction contains a recursive delete.
 
 **Accept** when a second run of the instructions leaves the files of the first in place, and a request with a forged `x-forwarded-host` gets the configured address in every answer.
 
 ## PL01. Confirm what each client accepts
 
-The documentation is read and recorded in section 8 of the specification. This step answers only what a real client can.
+The documentation is read and recorded in section 8 of the specification. This step answers only what a real client can. See the [client matrix](test-support/plugins/clients.md).
 
 - [ ] Record the versions of the CLI and the desktop app, the operating system and the commands actually run in a compatibility matrix. Keep registration, installation, activation, update and removal apart.
 - [ ] Claude Code: add a public HTTPS `marketplace.json` with one `archive` entry and its `sha256`. Install, then change the bytes with and without a change of the version, and record when the client takes the new copy. Record what a wrong digest, a `renames` entry and a removed entry do.
 - [ ] Codex: register a local marketplace with exactly one entry, install from the plugin browser and confirm the skill in a new session. Register a second directory under the same marketplace name and record the result. Record how an update reaches the client.
-- [ ] Run `claude plugin validate` on the files the export writes today and record its findings.
+- [x] Run `claude plugin validate` on the files the export writes today and record its findings.
 
 **Accept** when the matrix answers each open point of section 8, or records the client as unsupported and suppresses its automatic action.
 

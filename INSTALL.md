@@ -259,6 +259,12 @@ defaults that the manual names under Settings. `OKF_LIBRARY` is read only on
 the very first start: the library then lies in the data directory as
 `library.json`, and the admin changes it in the browser.
 
+For public plugin downloads set `OKF_URL` to the HTTPS origin without a
+path, credentials or query. The Viewer uses that origin for plugin links
+even behind a proxy. Without a valid origin in production, `/plugins`
+explains the setting and plugin downloads return 404. For a local preview
+you can set `OKF_URL` to `http://localhost:3382`.
+
 Whoever can read `docker/.env` knows the tokens, hence `chmod 600`. The
 file stays on the VPS and is never committed (`.gitignore` lists it).
 

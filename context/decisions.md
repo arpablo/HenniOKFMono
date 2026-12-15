@@ -487,6 +487,13 @@ On 2026-12-06:
     sections "Next" leave the eight pages of `henniokf-quickstart` that
     end with them. Determination HA.
 
+86. **Plugin distribution** (2026-12-15). Keep authoring in a separate
+    Editor. At migration approve the existing public plugins once and
+    freeze the marketplace name. Start unversioned plugins at 1.0.0
+    and increment the patch for approved changes. Keep five approved
+    versions. Defer a Git marketplace for Codex. See section 9 of
+    [the specification](../plugin-distribution.md).
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -2129,5 +2136,9 @@ The next determination gets the letters HA.
   until the Viewer can restrict a bundle, since every page is open
   today. The version of a release stands in the manifest of the archive
   only. The name of the marketplace is frozen, since it changes today
-  with the title of the library. Five decisions of the user are open
-  and listed in section 9 of the specification.
+  with the title of the library. Decision 86 settles the five choices.
+
+- **HE. Local plugin preview** (unconfirmed). Permit HTTP only for
+  loopback origins. Production requires an explicit origin even for
+  a local preview. The Bash instructions use curl to save the ETag and
+  check the digest before unpacking into a fresh directory.

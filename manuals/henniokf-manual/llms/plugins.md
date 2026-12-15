@@ -3,7 +3,7 @@ type: Guide
 title: Skills as plugins
 description: How the viewer turns the skills of a bundle into plugins for Claude Code and Codex, where it offers them and how an agent loads one.
 tags: [manual, llms, plugins, skills]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T13:00:00Z" }
+generated: { by: openai:codex, at: "2026-12-15T07:04:00Z" }
 ---
 
 # What a skill and a plugin are here
@@ -68,11 +68,10 @@ zip file and add the unpacked folder instead.
 
 **Codex** takes a marketplace from a folder, not from an address.
 
-```bash
-curl -fsSL -o plugins.zip https://<subdomain>.<domain>/plugins/marketplace.zip
-unzip -q plugins.zip -d "$HOME/okf-plugins"
-codex plugin marketplace add "$HOME/okf-plugins"
-```
+Open `/plugins` on your viewer and copy the Codex block into Bash.
+It needs curl 7.68 or later, sha256sum, cmp and unzip. It checks the
+download against the ETag and prints the new folder under your home
+directory. Keep that folder while Codex uses the marketplace.
 
 Then enter `/plugins` in Codex, choose the marketplace and install the
 plugin.
@@ -80,8 +79,13 @@ plugin.
 # Updates
 
 A plugin changes when its pages change. In Claude Code, update the
-marketplace and then the plugin. For Codex, fetch and unpack the zip
-file again and restart Codex.
+marketplace and then the plugin. For Codex, check
+`codex plugin marketplace list` and keep the old folder. If the name
+is already registered, check the new copy before switching folders.
+Remove the old registration with `codex plugin marketplace remove <name>`,
+then run `codex plugin marketplace add "<new folder>"`. Install the plugin
+again, check `codex plugin list` and start a new session. To go back,
+repeat the steps with the old folder.
 
 The version of a plugin has three numbers: the revision of the plugin
 page, the number of its skills and the sum of their revisions.

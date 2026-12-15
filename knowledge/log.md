@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-15
+* **Update**: The [Viewer](apps/bundle-viewer.md) and [plugin route](packages/okf-next.md) use the configured origin. The [Codex instructions](packages/okf-plugins.md) keep previous copies.
 * **Update**: the search page of the [OKF Viewer](apps/bundle-viewer.md) (determination HC). `SearchHits` of `search-results` in [@okfmono/okf-react](packages/okf-react.md) leads a hit with its title, names language, bundle and markers in one line and keeps place, type and path behind "Place and type". `ResultCount` gains `filtered`. The button "Filter" and the filters set share a line, and the introduction of the page stands only without a query.
 
 ## 2026-12-14

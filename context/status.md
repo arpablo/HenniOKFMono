@@ -996,13 +996,13 @@ the introduction stands only without a query. Determination HC. The
 screenshots of the search page in the manuals still show the old hit.
 `npm run check` 631 tests, browser tests 109.
 
-## Plugin distribution proposal
+## Plugin distribution
 
 [The specification](../plugin-distribution.md) and
 [implementation plan](../plugin-distribution-plan.md) describe sharing
-one Viewer URL with Claude Code and Codex users. The Editor will be a
-separate application. No runtime or publication change in this proposal.
-Both were revised on 2026-12-15 against the code at `97d7eea` and the
-documentation of Claude Code and Codex. The plan gained the step PL00,
-which removes `rm -rf` from the instructions for Codex and fixes the
-origin of every address, and can ship alone. Nothing is built.
+one Viewer URL with Claude Code and Codex users. The Editor remains
+separate. Decision 86 records the five approved choices.
+
+PL00 uses the configured origin and preserves previous Codex downloads.
+The [PL01 matrix](../test-support/plugins/clients.md) records local CLI
+installations and open checks. Release storage and approval are pending.

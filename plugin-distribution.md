@@ -1,8 +1,8 @@
 # Installing OKF plugins from a Viewer URL
 
-Proposed specification, based on main at `97d7eea`. Nothing of it is built. [Implementation plan](plugin-distribution-plan.md)
+Proposed specification, based on main at `97d7eea`. PL00 is implemented. Release management remains proposed. [Implementation plan](plugin-distribution-plan.md)
 
-Revised on 2026-12-15 after a check against the code and against the documentation of Claude Code and Codex. Section 8 lists what was checked and how. Section 9 lists the decisions that are still open.
+Revised on 2026-12-15 after a check against the code and against the documentation of Claude Code and Codex. Section 8 lists what was checked and how. Section 9 lists the approved decisions.
 
 ## 1. User outcome and ownership
 
@@ -10,9 +10,9 @@ A person shares one HTTPS link, for example `https://docs.example.org/plugins/fi
 
 The separate Editor application owns authoring, skill selection, descriptions, version declarations and writing bundles. The Viewer reads bundles from existing sources, validates candidates, manages publication and serves approved releases. Neither app requires the other to run. The interchange format is an OKF bundle. No Viewer editor, write-back to Git, generated repository per plugin or new bundle extension is required.
 
-## 2. What works today
+## 2. Baseline before PL00
 
-Read from the code at `97d7eea`.
+Read from the code at `97d7eea`. PL00 has since replaced the recursive delete and request-based public origin.
 
 - [Discovery](packages/okf-plugins/src/plugins.ts) creates one plugin for all skills of a bundle and another for each OKF-Plugin concept that names a skill. Links and the SCP relations `contains` and `requires` can bring in skills and references from other bundles.
 - The name of a plugin is the slug of its bundle, or `<slug>-<file name>` for a concept. Where two names collide, the later one in the order of the library gets a suffix such as `-2`. A reordered library can therefore change a name.
@@ -36,7 +36,7 @@ Read from the code at `97d7eea`.
 
 ### Claude Code
 
-Confirmed by its documentation, not yet by a test on a client.
+See the [client matrix](test-support/plugins/clients.md) for tested behavior and gaps.
 
 - `claude plugin marketplace add <https address of marketplace.json>` registers a marketplace of the source type `url`. Claude Code then downloads only that file, so every entry needs a source it can fetch alone. The `archive` source with `url` and `sha256` is such a source, and Claude Code refuses a download whose digest differs.
 - Limits of the download. `marketplace.json` at most 5 MiB and answered within 10 seconds. An archive at most 256 MiB, answered within 120 seconds, with at most five redirects, all over HTTPS. Unpacked at most 100,000 entries, 1 GiB in total and 50 times the size of the ZIP. The release store rejects a release beyond a much lower limit of its own.
@@ -54,14 +54,14 @@ claude plugin install fina-service@example-manuals
 
 ### Codex
 
-Confirmed by its documentation, not yet by a test on a client.
+See the [client matrix](test-support/plugins/clients.md) for tested behavior and gaps.
 
 - A marketplace comes from a Git repository or from a local directory. A hosted JSON or ZIP address is not documented and is no part of this contract.
 - The commands are `codex plugin marketplace add <directory>`, `list`, `upgrade [name]` and `remove <name>`. Registration installs nothing. The user installs from the plugin browser.
 - The marketplace file is `.agents/plugins/marketplace.json` with `name`, `interface.displayName` and per plugin `name`, `source`, `policy.installation`, `policy.authentication` and `category`. The manifest is `plugin.json` at the root of the plugin. The export writes all of this already.
-- A plugin from a local marketplace is cached under the version `local`. An update means new files in the directory and a restart.
+- Codex CLI 0.172.0-alpha.2 cached the manifest version in the local test. Changing the registration alone kept the installed version. Running `codex plugin add <id>@<marketplace>` again installed the new version.
 
-The Viewer provides a **single-plugin marketplace ZIP** with `.agents/plugins/marketplace.json` and `plugins/<id>/`. Its marketplace name is `<marketplace>-<id>`, apart from the name of the whole catalog, so that both can be registered side by side.
+The planned Viewer provides a **single-plugin marketplace ZIP** with `.agents/plugins/marketplace.json` and `plugins/<id>/`. Its marketplace name is `<marketplace>-<id>`, apart from the name of the whole catalog, so that both can be registered side by side.
 
 ```sh
 codex plugin marketplace add "$verified_marketplace_root"
@@ -118,7 +118,7 @@ Illustrative values only. A real response carries the byte lengths and SHA-256 v
 }
 ```
 
-Require the fields above. Reject unknown schema versions, mismatched identities, unsafe addresses and invalid sizes or hashes. Optional fields are the file inventory, the language, the successor of a deprecated release and compatibility notes. Every address in a descriptor, a marketplace and an instruction starts with the configured `OKF_URL`, never with a header of the request. Without `OKF_URL` over HTTPS the Viewer publishes nothing and says why.
+Require the fields above. Reject unknown schema versions, mismatched identities, unsafe addresses and invalid sizes or hashes. Optional fields are the file inventory, the language, the successor of a deprecated release and compatibility notes. Every address in a descriptor, a marketplace and an instruction starts with the configured `OKF_URL`, never with a header of the request. Public distribution requires HTTPS. PL00 allows an explicit HTTP loopback origin for local previews. Only development and tests can omit OKF_URL and use a loopback request host. Invalid configuration disables downloads and the page explains why.
 
 Agents treat the descriptor as data. Resolve the requested id, show publisher, version, skills and destination, respect the consent rules of the client and verify the installed version. If the catalog advances during installation, stop and resolve again. A client that cannot pin a release must say so before it proceeds. Never execute commands found in downloaded Markdown.
 
@@ -154,14 +154,14 @@ Offline packages carry instructions and the selected references. A later hybrid 
 | Claude Code: `url` marketplace, `archive` source, limits, versions, `renames`, `forceRemoveDeletedPlugins`, `headers`, reserved names | [Marketplace reference](https://code.claude.com/docs/en/plugins/marketplace-reference), [Host and maintain a marketplace](https://code.claude.com/docs/en/plugins/host-marketplace) | 2026-12-15 |
 | Codex: sources of a marketplace, commands, marketplace file, manifest, cache | [Build plugins](https://developers.openai.com/plugins/build/plugins), [Plugins](https://developers.openai.com/codex/plugins) | 2026-12-15 |
 
-Not checked on a real client: every command above, the behavior of Claude Code when a version moves, a second registration of a Codex marketplace of the same name, and the updates of both. PL01 of the plan does that and records the versions of the clients.
+[PL01 results](test-support/plugins/clients.md) distinguish local checks from hosted and desktop checks.
 
-## 9. Open decisions
+## 9. Approved decisions
 
-Each needs a decision of the user before the step that depends on it.
+Decision 86 on 2026-12-15 settles the five choices for implementation.
 
-1. **Approval changes what is public.** Today every skill of every bundle is a plugin the moment the bundle is read. With approval nothing is published until an admin says so. Recommended: at the migration every plugin of today becomes a published release once, and only later changes wait for approval. Needed for PL03.
-2. **The version for bundles without one.** Recommended: the Viewer starts at `1.0.0` and raises the patch number per approved change. Needed for PL02.
-3. **The name of the marketplace.** Recommended: freeze the name of today at the migration and let the admin change it only on purpose, with a warning that installs break. Needed for PL03.
-4. **Retention.** Recommended: keep the last five approved versions per plugin. Needed for PL03.
-5. **Codex from Git.** A Git marketplace would give Codex users `upgrade`. It needs a repository the Viewer does not have. Recommended: leave it out and say so on the landing page.
+1. At migration publish each valid existing public plugin once after a dry run. Report invalid exports for repair. Require approval for subsequent changes.
+2. Start bundles without a version at `1.0.0` and increment the patch on each approved change.
+3. Freeze the current marketplace name at migration. Warn an administrator before an explicit rename that installed references will break.
+4. Keep the last five approved versions per plugin. Preserve identity and digest history even after pruning files.
+5. Defer a Git marketplace for Codex. Explain the local registration and update path on the landing page.

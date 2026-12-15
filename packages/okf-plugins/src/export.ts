@@ -391,11 +391,20 @@ export function claudeCommands(
 
 /** The commands for Codex: fetch the marketplace, unpack it, name the directory. */
 export function codexCommands(info: MarketplaceInfo, addresses: PluginAddresses): string[] {
-  const dir = `"$HOME/${info.name}-plugins"`;
   return [
-    `curl -fsSL -o ${info.name}.zip ${addresses.archive}`,
-    `rm -rf ${dir} && unzip -q ${info.name}.zip -d ${dir}`,
-    `codex plugin marketplace add ${dir}`,
+    "(",
+    "  set -eu",
+    `  work=$(mktemp -d "$HOME/${info.name}-plugins.XXXXXXXX")`,
+    `  curl -fsS --etag-save "$work/tag" -o "$work/archive.zip" ${addresses.archive}`,
+    '  hash=$(sha256sum "$work/archive.zip")',
+    "  hash=${hash%% *}",
+    '  echo "\\"$hash\\"" | cmp - "$work/tag"',
+    '  root="$work/$hash"',
+    '  unzip -q "$work/archive.zip" -d "$root"',
+    '  test -f "$root/.agents/plugins/marketplace.json"',
+    '  echo "Marketplace folder: $root"',
+    '  codex plugin marketplace add "$root"',
+    ")",
   ];
 }
 
@@ -469,14 +478,14 @@ export function installInstructions(
     "# Codex",
     "",
     "Codex takes a marketplace from a directory or a Git repository, not from an address. " +
-      "Fetch the zip file, unpack it and name the directory.",
+      "Use Bash with curl 7.68+, sha256sum, cmp and unzip. Each run creates a fresh directory.",
     "",
     ...fence(codexCommands(info, addresses)),
     "",
     "Then enter `/plugins` in Codex, choose the marketplace and install the plugin. " +
       "Start a new session before you use its skills.",
     "",
-    "To update, run the first two commands again and restart Codex.",
+    "For updates, check `codex plugin marketplace list` first. Keep the old directory. Verify the new copy before switching the registration. Reinstall the plugin and check `codex plugin list`.",
     "",
     "# Another harness",
     "",

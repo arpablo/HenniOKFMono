@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { baseAddress } from "@okfmono/okf-next/contract";
 import { PLUGIN_FILES, PLUGINS_PATH, pluginArchivePath } from "@okfmono/okf-next/paths";
-import { pluginAddresses } from "@okfmono/okf-next/plugins-route";
+import { pluginAddresses, pluginOrigin } from "@okfmono/okf-next/plugins-route";
 import {
   claudeCommands,
   codexCommands,
@@ -29,12 +28,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.plugins.title };
 }
 
-/** The address under which the visitor reached this instance. */
-async function ownBase(): Promise<string> {
-  const h = await headers();
-  return baseAddress(new Request(`http://${h.get("host") ?? "localhost"}/`, { headers: h }));
-}
-
 const Commands = ({ lines }: { lines: string[] }) => (
   <pre className="mt-3 overflow-x-auto rounded-md bg-okf-code p-4 text-sm text-okf-code-ink">
     <code>{lines.join("\n")}</code>
@@ -51,6 +44,8 @@ export default async function PluginsPage({ searchParams }: Props) {
   // Without the extension the viewer offers no plugins.
   if (!extensionActive("skills")) notFound();
   const { locale, t } = await getTexts();
+  const base = pluginOrigin((await headers()).get("host"));
+  if (!base) return <p className="mx-auto max-w-4xl px-4 py-10">{t.plugins.originMissing}</p>;
   const loaded = await loadLibrary(locale);
   if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
   const P = t.plugins;
@@ -60,7 +55,7 @@ export default async function PluginsPage({ searchParams }: Props) {
   // The names come from all bundles, so that a plugin is called the same in every view.
   const all = pluginsOf(loaded.library.bundles);
   const plugins = scope ? all.filter((p) => p.bundle === scope.slug) : all;
-  const addresses = pluginAddresses(await ownBase());
+  const addresses = pluginAddresses(base);
   const example = plugins[0]?.name;
   return (
     <section className="mx-auto max-w-4xl px-4 py-10" data-plugins={plugins.length}>
@@ -84,7 +79,7 @@ export default async function PluginsPage({ searchParams }: Props) {
           <p className="mt-2">
             {P.agentText}{" "}
             <a
-              href={`${PLUGINS_PATH}/${PLUGIN_FILES.install}`}
+              href={`${base}${PLUGINS_PATH}/${PLUGIN_FILES.install}`}
               className="text-okf-accent underline"
             >
               {`${addresses.page}/${PLUGIN_FILES.install}`}
@@ -104,10 +99,7 @@ export default async function PluginsPage({ searchParams }: Props) {
           <h2 className="mt-10 text-xl font-medium">{P.list}</h2>
           <p className="mt-2 text-sm text-okf-muted">
             {format(P.marketplace, { name: market.name })}{" "}
-            <a
-              href={`${PLUGINS_PATH}/${PLUGIN_FILES.archive}`}
-              className="text-okf-accent underline"
-            >
+            <a href={addresses.archive} className="text-okf-accent underline">
               {P.downloadAll}
             </a>
           </p>
@@ -142,7 +134,7 @@ export default async function PluginsPage({ searchParams }: Props) {
                   )}
                   {" · "}
                   <a
-                    href={pluginArchivePath(plugin.name)}
+                    href={base + pluginArchivePath(plugin.name)}
                     className="text-okf-accent hover:underline"
                   >
                     {P.download}

@@ -320,6 +320,9 @@ describe("the plugins of a library", () => {
       "claude plugin marketplace add https://docs.example.org/plugins/marketplace.json",
     );
     expect(text).toContain("claude plugin install <plugin>@docs");
+    expect(text).not.toMatch(/\brm\s+-[^\n]*r/i);
+    expect(text).toContain("mktemp -d");
+    expect(text).toContain('cmp - "$work/tag"');
     for (const line of codexCommands(INFO, ADDRESSES)) expect(text).toContain(line);
     expect(text).toContain("## `tools-kit`");
     expect(text).toContain("- `far`, from [Far skill](https://docs.example.org/read/far/far).");

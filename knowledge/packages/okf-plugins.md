@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-plugins"
 description: Makes plugins for Claude Code and Codex from the concepts of the types OKF-Skill and OKF-Plugin in the index, with a marketplace, a zip file without a clock and the instructions for an agent.
 tags: [package, plugins, skills, agents, types]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+generated: { by: openai:codex, at: "2026-12-15T07:04:00Z" }
 ---
 
 # What it is for
@@ -100,6 +100,11 @@ fetches this directory as a zip file (`marketplaceArchive()`).
 `installInstructions()` writes the Markdown an agent reads: the
 addresses, the commands of both agents, what to do in another harness,
 and the plugins with their skills.
+
+The Bash block from `codexCommands()` makes a new directory under
+the home directory for each run. It compares the SHA-256 of the download
+with the strong ETag before unpacking into a folder named by the digest.
+It keeps the previous copy even if registration fails.
 
 # The zip file
 
