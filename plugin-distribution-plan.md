@@ -1,6 +1,6 @@
 # Implementation plan for Viewer plugin distribution
 
-[Specification](plugin-distribution.md) · Proposed work on top of `97d7eea`. PL00 implemented. PL01 in progress. Decisions 1–5 approved on 2026-12-15.
+[Specification](plugin-distribution.md) · Proposed work on top of `97d7eea`. PL00 implemented. PL01 in progress. PL02 provides an internal review API. Public downloads remain unchanged. Decisions 1–5 approved on 2026-12-15.
 
 Revised on 2026-12-15 together with the specification. What changed: a small step PL00 that can ship at once, PL01 reduced to what only a real client can answer, restricted releases moved out until the Viewer can restrict a bundle, and each step names the decision it applies.
 
@@ -44,11 +44,14 @@ The documentation is read and recorded in section 8 of the specification. This s
 
 ## PL02. Validate a frozen candidate
 
-- [ ] Extend `packages/okf-plugins` with a typed validation report and a builder of a single-plugin marketplace. Keep the bundles read-only. Agree on the optional id and version with the future Editor. Keep the inputs of today valid.
-- [ ] Give each plugin an id that does not depend on the order of the library. Report a collision as a finding in place of the suffix. Reserve the file names of the routes and the reserved names of Claude Code.
-- [ ] Resolve the dependencies across bundles once per snapshot. Fail an incomplete export with a finding that names the page. Check the fingerprints of the sources again before the output is committed.
-- [ ] Write the version into `.claude-plugin/plugin.json` and into no entry of the marketplace.
-- [ ] Add fixtures for a missing source, a moved page, a dangling reference, duplicate slugs, reserved names, language variants and a reordered library. Validate the manifests with `claude plugin validate` where the tool is installed, outside the deterministic tests.
+The [review API](packages/okf-plugins/src/releases.ts) prepares both archives in memory. The [client checks](test-support/plugins/clients.md) cover unpacked local releases. Keep the existing endpoints on the live exporter until the remaining PL01 checks, approval store and migration are ready.
+
+- [x] Extend `packages/okf-plugins` with a typed validation report and a builder of a single-plugin marketplace. Keep the bundles read-only and existing inputs valid.
+- [ ] Agree on optional id and version fields with the future Editor. Reconcile previously suffixed names with the migration inventory before publication.
+- [x] Give each plugin an id that does not depend on the order of the library. Report a collision as a finding in place of the suffix. Reserve the file names of the routes and the reserved names of Claude Code.
+- [x] Resolve the dependencies across bundles once per snapshot. Fail an incomplete export with a finding that names the page. Check the fingerprints of the sources again before the output is committed.
+- [x] Write the version into `.claude-plugin/plugin.json` and into no entry of the marketplace.
+- [x] Add fixtures for a missing source, a moved page, a dangling reference, duplicate slugs, reserved names, language variants and a reordered library. Validate the manifests with `claude plugin validate` where the tool is installed, outside the deterministic tests.
 
 **Accept** when the same snapshot gives the same bytes, a change of a reference alone changes the fingerprint, ids survive a new order and an incomplete candidate never reaches a catalog. Unpack the Codex fixture with an independent reader and find exactly one plugin with all its files.
 

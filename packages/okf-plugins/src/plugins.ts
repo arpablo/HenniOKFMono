@@ -111,7 +111,11 @@ function unique<T>(items: readonly T[], nameOf: (item: T) => string): (T & { nam
  * in the order of the index, then the targets of a relation of the profile
  * in the direction of the vocabulary. Each page once.
  */
-function namedBy(page: PageRow, relation: "contains" | "requires"): PageRow[] {
+function namedBy(
+  page: PageRow,
+  relation: "contains" | "requires",
+  relations: typeof pageRelations,
+): PageRow[] {
   const out: PageRow[] = [];
   const add = (target: PageRow | null) => {
     if (!target || (target.bundle === page.bundle && target.pageId === page.pageId)) return;
@@ -121,19 +125,19 @@ function namedBy(page: PageRow, relation: "contains" | "requires"): PageRow[] {
   for (const e of edgesFrom(page.bundle, page.pageId)) {
     if (e.kind === "link") add(getPage(page.bundle, e.to));
   }
-  for (const r of pageRelations(page.bundle, page.pageId)) {
+  for (const r of relations(page.bundle, page.pageId)) {
     if (r.type !== relation || r.inverse || r.target.kind !== "page") continue;
     add(getPage(r.target.bundle, r.target.pageId));
   }
   return out;
 }
 
-function skillsOf(pages: readonly PageRow[]): PluginSkill[] {
+function skillsOf(pages: readonly PageRow[], relations: typeof pageRelations): PluginSkill[] {
   const named = unique(pages.map(pluginPage), (p) => nameOfFile(p.file));
   return named.map((skill, i) => ({
     ...skill,
     references: unique(
-      namedBy(pages[i], "requires")
+      namedBy(pages[i], "requires", relations)
         .filter((p) => p.kind === "concept" && p.extension === null)
         .map(pluginPage),
       (p) => nameOfFile(p.file),
@@ -146,9 +150,20 @@ const versionOf = (revision: number, skills: readonly PluginSkill[]) =>
 
 /** The plugins of one bundle: that of the bundle first, then one per plugin concept by file. */
 export function pluginsOfBundle(bundle: BundleRow): Plugin[] {
+  return pluginCandidates(bundle).filter((p) => p.skills.length > 0);
+}
+
+/** Retain empty concepts so release review can explain unresolved dependencies. */
+export function pluginCandidates(
+  bundle: BundleRow,
+  relations: typeof pageRelations = pageRelations,
+): Plugin[] {
   const pages = listPages(bundle.slug);
   const out: Plugin[] = [];
-  const own = skillsOf(pages.filter((p) => p.extension === "skill"));
+  const own = skillsOf(
+    pages.filter((p) => p.extension === "skill"),
+    relations,
+  );
   if (own.length > 0) {
     out.push({
       name: bundle.slug.slice(0, NAME_LENGTH),
@@ -163,8 +178,10 @@ export function pluginsOfBundle(bundle: BundleRow): Plugin[] {
     });
   }
   for (const page of pages.filter((p) => p.extension === "plugin")) {
-    const skills = skillsOf(namedBy(page, "contains").filter((p) => p.extension === "skill"));
-    if (skills.length === 0) continue;
+    const skills = skillsOf(
+      namedBy(page, "contains", relations).filter((p) => p.extension === "skill"),
+      relations,
+    );
     const concept = pluginPage(page);
     out.push({
       name: `${bundle.slug}-${nameOfFile(page.file)}`.slice(0, NAME_LENGTH).replace(/-+$/, ""),

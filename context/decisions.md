@@ -2142,3 +2142,8 @@ The next determination gets the letters HA.
   loopback origins. Production requires an explicit origin even for
   a local preview. The Bash instructions use curl to save the ETag and
   check the digest before unpacking into a fresh directory.
+
+- **HF. Prepare releases separately** (unconfirmed). Review in memory
+  using the whole library and an optional map of assigned versions.
+  Keep public downloads on the live exporter until the release store
+  and migration can preserve existing installations.

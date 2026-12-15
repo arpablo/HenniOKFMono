@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-plugins"
 description: Makes plugins for Claude Code and Codex from the concepts of the types OKF-Skill and OKF-Plugin in the index, with a marketplace, a zip file without a clock and the instructions for an agent.
 tags: [package, plugins, skills, agents, types]
-generated: { by: openai:codex, at: "2026-12-15T07:04:00Z" }
+generated: { by: openai:codex, at: "2026-12-15T08:25:00Z" }
 ---
 
 # What it is for
@@ -23,9 +23,33 @@ serves what it makes.
 
 | Module | What | Main exports |
 | --- | --- | --- |
-| `plugins` | which plugins the bundles give, from the index | `Plugin`, `PluginSkill`, `PluginReference`, `PluginPage`, `PluginKind`, `pluginsOfBundle()`, `pluginsOf()`, `nameOfFile()`, `NAME_LENGTH` |
-| `export` | the files of a plugin and of a marketplace, the commands and the instructions | `ExportContext`, `MarketplaceInfo`, `PluginAddresses`, `pluginFiles()`, `pluginArchive()`, `claudeMarketplace()`, `marketplaceFiles()`, `marketplaceArchive()`, `installInstructions()`, `claudeCommands()`, `codexCommands()`, `pluginDescription()`, `skillDescription()`, `rewriteLinks()`, `sha256()`, `DESCRIPTION_LENGTH` |
+| `plugins` | which plugins the bundles give, from the index | `Plugin`, `PluginSkill`, `PluginReference`, `PluginPage`, `PluginKind`, `pluginCandidates()`, `pluginsOfBundle()`, `pluginsOf()`, `nameOfFile()`, `NAME_LENGTH` |
+| `export` | the files of a plugin and of a marketplace, the commands and the instructions | `ExportContext`, `MarketplaceInfo`, `PluginAddresses`, `pluginFiles()`, `pluginArchive()`, `claudeMarketplace()`, `singlePluginMarketplace()`, `marketplaceFiles()`, `marketplaceArchive()`, `installInstructions()`, `claudeCommands()`, `codexCommands()`, `pluginDescription()`, `skillDescription()`, `rewriteLinks()`, `sha256()`, `DESCRIPTION_LENGTH` |
+| `releases` | review candidates and prepare two archives in memory | `reviewReleases()`, `ReleaseFinding`, `ReleaseReview` |
 | `zip` | a zip file from texts, stored and without a clock | `zipFiles()`, `isZipPath()`, `ZipFiles`, `ZipRejected` |
+
+# Review before publication
+
+`reviewReleases()` takes the whole indexed library, the marketplace,
+the canonical HTTPS origin and an optional map of assigned versions.
+It uses the original candidate names before the live exporter adds
+suffixes. Two candidates with the same name both receive a finding.
+The review also reports empty plugin concepts and reserved names.
+
+The reviewer reads the source files, including references from other
+bundles, and checks their fingerprints against the index. It checks
+the files again after packaging. A missing or changed source, an
+unresolved required id or a broken relative link blocks the candidate.
+Each finding names the bundle and source file.
+
+A successful result contains the plugin ZIP and a marketplace ZIP with
+one entry. Both contain the same plugin files. The manifest of each
+client carries the assigned version, initially 1.0.0. The result gives
+a digest for each archive and a separate fingerprint of the inputs
+and rendered skills that excludes the assigned version.
+
+The review writes nothing. The public routes still use the live
+export described below.
 
 # Which plugins there are
 
@@ -79,7 +103,7 @@ leads to its address in the application (`pageHrefOf()`, `mediaHrefOf()`
 after `ExportContext.base`), so nothing in a plugin points into the
 void. Addresses with a scheme stay.
 
-The manifest of Claude Code carries no version on purpose. Claude Code
+The live manifest of Claude Code carries no version on purpose. Claude Code
 then takes the digest of the archive as the version, which changes with
 every change of a file.
 

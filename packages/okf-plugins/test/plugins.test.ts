@@ -1,3 +1,4 @@
+import { reviewReleases } from "@okfmono/okf-plugins/releases";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -208,6 +209,16 @@ describe("the plugins of a library", () => {
     expect(byName("tools-kit").version).toBe("2.2.4");
   });
 
+  it("rejects non-HTTPS release origins", () => {
+    for (const result of reviewReleases(listBundles(), INFO, {
+      base: "http://docs.example.org",
+    })) {
+      expect(result).toMatchObject({
+        ok: false,
+        findings: expect.arrayContaining([expect.objectContaining({ code: "invalid-origin" })]),
+      });
+    }
+  });
   it("take a skill of another bundle by its concept id", () => {
     const far = byName("tools-kit").skills[1];
     expect(far).toMatchObject({ bundle: "far", route: "far", id: "urn:example:far" });
@@ -393,6 +404,18 @@ describe("the example bundle okf-review-skills", () => {
     }
   });
 
+  it("builds the review skills as single-plugin marketplaces", async () => {
+    const results = reviewReleases(listBundles(), INFO, CTX);
+    expect(results).toHaveLength(2);
+    for (const result of results) {
+      if (!result.ok) throw Error(JSON.stringify(result.findings));
+      const market = await unzip(result.marketplace.bytes);
+      expect(JSON.parse(market[".agents/plugins/marketplace.json"]).plugins).toHaveLength(1);
+      expect(market[`plugins/${result.id}/.claude-plugin/plugin.json`]).toContain(
+        '"version": "1.0.0"',
+      );
+    }
+  });
   it("is written into a directory an agent can add as a marketplace", () => {
     const out = tempDir("marketplace");
     for (const [file, text] of Object.entries(
@@ -469,5 +492,172 @@ describe("the plugins of a bundle without the profile", () => {
     expect(files["skills/undo/SKILL.md"]).toContain(
       "[Do](https://docs.example.org/read/bare/do)",
     );
+  });
+});
+
+describe("publication review", () => {
+  function review(
+    roots: Record<string, string>,
+    versions = new Map<string, string>(),
+    beforeReview?: () => void,
+    info = INFO,
+  ) {
+    const dir = tempDir("release-review");
+    const restore = setIndex(dir, roots);
+    try {
+      buildIndex(
+        Object.entries(roots).map(([name, root], rank) => ({
+          name,
+          directory: name,
+          root,
+          source: "",
+          location: name,
+          commit: null,
+          rank,
+        })),
+        path.join(dir, "index.sqlite"),
+      );
+      beforeReview?.();
+      return reviewReleases(listBundles(), info, CTX, versions);
+    } finally {
+      restore();
+    }
+  }
+  afterAll(() => cleanUp());
+  const bundle = (ref = "Original", extra = "") =>
+    makeBundle({
+      "index.md": ROOT("Docs"),
+      "task.md": skill(
+        "Task",
+        "When to run.",
+        "  id: urn:example:task\n  relations:\n    requires: [ref.md]\n",
+        "# Task\n\n[Reference](ref.md)" + extra,
+      ),
+      "ref.md": concept("Ref", "Reference.", "", "# " + ref),
+    });
+  it("freezes one versioned plugin and the identical files in a single-entry marketplace", async () => {
+    const roots = { docs: bundle() };
+    const [result] = review(roots);
+    if (!result.ok) throw Error(JSON.stringify(result.findings));
+    expect(result.version).toBe("1.0.0");
+    expect(review(roots)[0]).toEqual(result);
+    expect(result.plugin.sha256).toBe(sha256(result.plugin.bytes));
+    expect(result.marketplace.sha256).toBe(sha256(result.marketplace.bytes));
+    const files = await unzip(result.plugin.bytes);
+    const market = await unzip(result.marketplace.bytes);
+    for (const file of [
+      "plugin.json",
+      ".claude-plugin/plugin.json",
+      ".codex-plugin/plugin.json",
+    ])
+      expect(JSON.parse(files[file])).toMatchObject({ version: "1.0.0", name: "docs" });
+    for (const manifest of [
+      ".agents/plugins/marketplace.json",
+      ".claude-plugin/marketplace.json",
+    ]) {
+      const metadata = JSON.parse(market[manifest]);
+      expect(metadata.name).toBe("docs-docs");
+      expect(metadata.plugins).toHaveLength(1);
+      expect(metadata.plugins[0]).not.toHaveProperty("version");
+    }
+    for (const [file, content] of Object.entries(files))
+      expect(market["plugins/docs/" + file]).toBe(content);
+    expect(files["skills/task/references/ref.md"]).toContain("Original");
+    const [next] = review(roots, new Map([["docs", "1.0.1"]]));
+    expect(next).toMatchObject({ ok: true, version: "1.0.1", fingerprint: result.fingerprint });
+    const [changed] = review({ docs: bundle("Edited") });
+    expect(changed.ok).toBe(true);
+    expect(changed).not.toMatchObject({ fingerprint: result.fingerprint });
+  });
+
+  it("rejects missing and stale sources without yielding partial archives", () => {
+    const docs = bundle();
+    expect(
+      review({ docs }, undefined, () =>
+        fs.appendFileSync(path.join(docs, "ref.md"), "changed"),
+      )[0],
+    ).toMatchObject({ ok: false, findings: [{ code: "stale-source", file: "ref.md" }] });
+    expect(
+      review({ docs }, undefined, () =>
+        fs.renameSync(path.join(docs, "task.md"), path.join(docs, "moved.md")),
+      )[0],
+    ).toMatchObject({ ok: false, findings: [{ code: "missing-source", file: "task.md" }] });
+  });
+  it("keeps the language of a referenced skill and its id across library order changes", async () => {
+    const owner = makeBundle({
+      "index.md": ROOT("Owner"),
+      "kit.md": plugin(
+        "Kit",
+        "Review.",
+        "  id: urn:example:kit\n  lang: de\n  relations:\n    contains: [urn:example:far]\n",
+        "# Kit",
+      ),
+    });
+    const localized = (lang: string) =>
+      makeBundle({
+        "index.md": ROOT(lang),
+        "task.md": skill(
+          "Review",
+          "Check documents.",
+          `  id: urn:example:far\n  lang: ${lang}\n`,
+          `# ${lang}`,
+        ),
+      });
+    const de = localized("de"),
+      en = localized("en");
+    const kit = (roots: Record<string, string>) =>
+      review(roots, new Map([["owner-kit", "2.1.0-rc.1"]])).find((r) => r.id === "owner-kit")!;
+    const result = kit({ owner, de, en });
+    if (!result.ok) throw Error(JSON.stringify(result.findings));
+    expect(result.sources).toContain("de/task.md");
+    expect(result.sources).not.toContain("en/task.md");
+    expect((await unzip(result.plugin.bytes))["skills/task/SKILL.md"]).toContain("# de");
+    expect(kit({ en, de, owner })).toEqual(result);
+  });
+
+  it("reports ambiguous ids for both candidates regardless of library order", () => {
+    const a = "a".repeat(64);
+    const left = bundle(),
+      right = bundle();
+    for (const roots of [
+      { [a + "-one"]: left, [a + "-two"]: right },
+      { [a + "-two"]: right, [a + "-one"]: left },
+    ]) {
+      const results = review(roots);
+      expect(results).toHaveLength(2);
+      for (const result of results)
+        expect(result).toMatchObject({ id: a, ok: false, findings: [{ code: "collision" }] });
+    }
+  });
+  it("rejects reserved names, invalid versions, broken links and dangling relations", () => {
+    const docs = bundle();
+    expect(review({ marketplace: docs })[0]).toMatchObject({
+      ok: false,
+      findings: [{ code: "reserved-name" }],
+    });
+    expect(
+      review({ docs }, undefined, undefined, { ...INFO, name: "claude-plugins-official" })[0],
+    ).toMatchObject({ ok: false, findings: [{ code: "reserved-name" }] });
+    expect(review({ docs }, new Map([["docs", "1.02.0"]]))[0]).toMatchObject({
+      ok: false,
+      findings: [{ code: "invalid-version" }],
+    });
+    expect(review({ docs: bundle("Original", " [missing](gone.md)") })[0]).toMatchObject({
+      ok: false,
+      findings: [{ code: "broken-link" }],
+    });
+    const bad = makeBundle({
+      "index.md": ROOT("Bad"),
+      "kit.md": plugin(
+        "Kit",
+        "A kit.",
+        "  id: urn:example:kit\n  relations:\n    contains: [urn:example:gone]\n",
+        "# Kit",
+      ),
+    });
+    expect(review({ bad })[0]).toMatchObject({
+      ok: false,
+      findings: [{ code: "empty-plugin" }, { code: "unresolved-relation" }],
+    });
   });
 });

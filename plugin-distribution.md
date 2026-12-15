@@ -1,6 +1,6 @@
 # Installing OKF plugins from a Viewer URL
 
-Proposed specification, based on main at `97d7eea`. PL00 is implemented. Release management remains proposed. [Implementation plan](plugin-distribution-plan.md)
+Proposed specification, based on main at `97d7eea`. PL00 and the in-memory PL02 review API are implemented. Release storage and publication remain proposed. [Implementation plan](plugin-distribution-plan.md)
 
 Revised on 2026-12-15 after a check against the code and against the documentation of Claude Code and Codex. Section 8 lists what was checked and how. Section 9 lists the approved decisions.
 

@@ -126,6 +126,12 @@ function bundleFiles(slug: string, cache: Map<string, BundleFiles>): BundleFiles
   return files;
 }
 
+function liveBody(page: PluginPage) {
+  const bundle = getBundle(page.bundle);
+  const row = bundle && getPage(page.bundle, page.pageId);
+  return bundle && row ? readPageSource(bundle, row)?.body : undefined;
+}
+
 /**
  * The body of a page for a plugin. A link to one of `local` becomes the
  * path given there, a link to another page or file of the bundle its
@@ -136,14 +142,13 @@ function bodyOf(
   local: ReadonlyMap<string, string>,
   ctx: ExportContext,
   cache: Map<string, BundleFiles>,
+  snapshot?: ReadonlyMap<string, string>,
 ): string | null {
-  const bundle = getBundle(page.bundle);
-  const row = bundle && getPage(page.bundle, page.pageId);
-  const source = bundle && row && readPageSource(bundle, row);
-  if (!source) return null;
+  const body = snapshot ? snapshot.get(`${page.bundle}/${page.file}`) : liveBody(page);
+  if (body === undefined) return null;
   const files = bundleFiles(page.bundle, cache);
   const routes = new Map(listPages(page.bundle).map((p) => [p.file, p.route]));
-  return rewriteLinks(source.body, (url) => {
+  return rewriteLinks(body, (url) => {
     const r = resolve(page.file, url, files);
     if (r.kind === "page") {
       const here = local.get(`${page.bundle}/${r.file}`);
@@ -206,16 +211,24 @@ function readme(plugin: Plugin, ctx: ExportContext): string {
  * The files of a plugin, with paths from its root. A skill or a reference
  * whose file is gone is left out.
  */
-export function pluginFiles(plugin: Plugin, ctx: ExportContext): Record<string, string> {
+export function pluginFiles(
+  plugin: Plugin,
+  ctx: ExportContext,
+  snapshot?: ReadonlyMap<string, string>,
+): Record<string, string> {
   const cache = new Map<string, BundleFiles>();
   const description = pluginDescription(plugin);
   const homepage = plugin.page
     ? pageUrl(ctx, plugin.page)
     : `${ctx.base}${bundleHrefOf(plugin.bundle)}`;
   const files: Record<string, string> = {
-    // Without a version: Claude Code then takes the digest of the archive,
-    // which changes with every change of a file.
-    ".claude-plugin/plugin.json": json({ name: plugin.name, description, homepage }),
+    // Live downloads still use the digest. Only frozen releases pin a version.
+    ".claude-plugin/plugin.json": json({
+      name: plugin.name,
+      ...(snapshot ? { version: plugin.version } : {}),
+      description,
+      homepage,
+    }),
     "plugin.json": json({ name: plugin.name, version: plugin.version, description, homepage }),
     ".codex-plugin/plugin.json": json({
       name: plugin.name,
@@ -231,14 +244,14 @@ export function pluginFiles(plugin: Plugin, ctx: ExportContext): Record<string, 
     const local = new Map(
       skill.references.map((r) => [`${r.bundle}/${r.file}`, `references/${r.name}.md`]),
     );
-    const body = bodyOf(skill, local, ctx, cache);
+    const body = bodyOf(skill, local, ctx, cache, snapshot);
     if (body === null) continue;
     files[`${root}/SKILL.md`] = skillFile(skill, plugin, body, ctx);
     const siblings = new Map(
       skill.references.map((r) => [`${r.bundle}/${r.file}`, `${r.name}.md`]),
     );
     for (const reference of skill.references) {
-      const text = bodyOf(reference, siblings, ctx, cache);
+      const text = bodyOf(reference, siblings, ctx, cache, snapshot);
       if (text !== null) {
         files[`${root}/references/${reference.name}.md`] = referenceFile(reference, text, ctx);
       }
@@ -301,6 +314,30 @@ export function marketplaceFiles(
   plugins: readonly Plugin[],
   ctx: ExportContext,
 ): Record<string, string> {
+  return assembleMarketplace(info, plugins, ctx, (plugin) => pluginFiles(plugin, ctx));
+}
+
+/** Wrap the exact reviewed files without reading the sources again. */
+export function singlePluginMarketplace(
+  info: MarketplaceInfo,
+  plugin: Plugin,
+  ctx: ExportContext,
+  files: Readonly<Record<string, string>>,
+) {
+  return assembleMarketplace(
+    { ...info, name: `${info.name}-${plugin.name}`, title: plugin.title },
+    [plugin],
+    ctx,
+    () => files,
+  );
+}
+
+function assembleMarketplace(
+  info: MarketplaceInfo,
+  plugins: readonly Plugin[],
+  ctx: ExportContext,
+  filesOf: (plugin: Plugin) => Readonly<Record<string, string>>,
+) {
   const files: Record<string, string> = {
     ".agents/plugins/marketplace.json": json({
       name: info.name,
@@ -325,7 +362,7 @@ export function marketplaceFiles(
     "README.md": marketplaceReadme(info, plugins, ctx),
   };
   for (const plugin of plugins) {
-    for (const [file, content] of Object.entries(pluginFiles(plugin, ctx))) {
+    for (const [file, content] of Object.entries(filesOf(plugin))) {
       files[`plugins/${plugin.name}/${file}`] = content;
     }
   }

@@ -26,6 +26,29 @@ left two complete folders with identical digests. Both registrations
 succeeded. A simulated download with a mismatched ETag exited before
 extraction or registration.
 
+## Follow-up with the PL02 archives
+
+The same client versions ran locally with isolated profiles. For the original
+fixture, a fresh `codex app-server` process received `initialize`, `initialized`
+and `skills/list` with `forceReload`. It reported all three plugin skills
+enabled, including after a failed duplicate marketplace registration.
+After removal a new process returned none of those skills.
+
+Using the example library and marketplace name `docs`, unpack each ZIP
+from `reviewReleases()` into a separate empty folder. Run the marketplace
+and plugin validators above, then register the folder in each client,
+install the entry, check the list and remove the plugin and registration.
+
+| Entry | Claude Code | Codex CLI and fresh app server |
+| --- | --- | --- |
+| `okf-review-skills@docs-okf-review-skills` | Enabled at 1.0.0 | 1.0.0, three enabled skills |
+| `okf-review-skills-conformance@docs-okf-review-skills-conformance` | Enabled at 1.0.0 | 1.0.0, only the OKF and SCP checks |
+
+Claude Code validated both marketplace and plugin manifests. The missing
+version warning disappeared. Author warnings and separate directory
+submission findings remain. Both clients removed the test installations.
+The tests did not invoke a model or publish a library.
+
 ## Still open
 
 - Codex desktop and interactive plugin browser, invocation in a fresh session and rollback after a failed update. A CLI listing alone does not demonstrate invocation.
