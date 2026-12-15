@@ -2118,3 +2118,18 @@ The next determination gets the letters HA.
   line of determination GV are unchanged. At 820 by 1180 pixels four
   whole hits for "espresso" fit, from three, and the first starts at
   y=344, from 388. On a phone two fit, from one.
+
+- **HK. A guide for publishers as a bundle of its own** (2026-12-15,
+  unconfirmed). The user asked for a document that describes the viewer
+  and all its features for people who want to make their OKF bundles
+  available to others, with the advantages over Obsidian as a viewer.
+  It is the bundle `manuals/henniokf-publishing`, "Publishing Bundles
+  with the OKF Viewer", in English like every file of the repository,
+  in the folder Knowledge of both library files. It follows the path of
+  a publisher in eleven pages and points to the OKF Viewer Manual for
+  the details, so that the manual stays the one place of every step. Its
+  images are copies of screenshots of the manual, since a bundle links
+  no file outside itself. The page "Compared with Obsidian" states only
+  what the pages of obsidian.md said on 2026-12-15, cites them as sources
+  of the page, and names where Obsidian is the better choice: writing,
+  no server, a site closed by passwords, and reading comfort.
