@@ -97,9 +97,9 @@ export const ROUTES: readonly RouteDefinition[] = [
     method: "get",
     path: "/plugins/{file}",
     operationId: "plugins",
-    summary: "The plugins made from the skills of the bundles",
+    summary: "The approved plugins made from the skills of the bundles",
     description:
-      "The concepts of the types OKF-Skill and OKF-Plugin as plugins for Claude Code and Codex, made at the request from the bundles. marketplace.json is the marketplace of Claude Code, added by its address. marketplace.zip is the marketplace as a directory, for Codex. <plugin>.zip is one plugin. install.md says how an agent loads a plugin. Open.",
+      "The concepts of the types OKF-Skill and OKF-Plugin as plugins for Claude Code and Codex, each served as the release an admin approved. 404 before the first approval. marketplace.json is the marketplace of Claude Code, added by its address. marketplace.zip is the marketplace as a directory, for Codex. <plugin>.zip is one plugin. install.md says how an agent loads a plugin. Open.",
     secured: false,
     parameters: [
       pathParameter(
@@ -113,6 +113,41 @@ export const ROUTES: readonly RouteDefinition[] = [
       "404": ANSWERS.notFound,
     },
   },
+  {
+    method: "get",
+    path: "/plugins/{file}/{version}/{artifact}",
+    operationId: "pluginRelease",
+    summary: "An approved plugin version",
+    description: "A blocked version answers 404. Withdrawal blocks all versions.",
+    secured: false,
+    parameters: [
+      pathParameter("file", "Plugin id without the .zip suffix."),
+      pathParameter("version", "Approved semantic version, or latest for plugin.zip."),
+      pathParameter("artifact", "plugin.zip or marketplace.zip."),
+    ],
+    responses: {
+      "200": { description: "The stored ZIP with its SHA-256 as ETag." },
+      "307": { description: "The current pinned plugin ZIP." },
+      "304": { description: "The digest matches If-None-Match." },
+      "404": ANSWERS.notFound,
+    },
+  },
+  ...(["json", "md"] as const).map((format): RouteDefinition => ({
+    method: "get",
+    path: "/plugins/{file}/install." + format,
+    operationId: format === "json" ? "pluginDescriptor" : "pluginInstructions",
+    summary:
+      format === "json"
+        ? "The approved plugin descriptor"
+        : "Instructions for one approved plugin",
+    description: "Uses the current approval and pinned ZIP addresses.",
+    secured: false,
+    parameters: [pathParameter("file", "Plugin id without the .zip suffix.")],
+    responses: {
+      "200": { description: format === "json" ? "Schema version 1." : "Markdown." },
+      "404": ANSWERS.notFound,
+    },
+  })),
   ...sharedRoutes(StyleInput),
 ];
 
@@ -151,7 +186,7 @@ bearer token, even for reading; this file, \`/agents.md\` and
     serverName: "okf-bundle-viewer",
     pluginsPath: plugins ? `${PLUGINS_PATH}/${PLUGIN_FILES.install}` : undefined,
     extensions: on,
-    routes: plugins ? ROUTES : ROUTES.filter((r) => r.operationId !== "plugins"),
+    routes: plugins ? ROUTES : ROUTES.filter((r) => !r.path.startsWith("/plugins/")),
   });
 }
 

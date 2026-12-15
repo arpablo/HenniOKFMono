@@ -1,4 +1,5 @@
 import { ReadingTools } from "./reading-tools";
+import { publishedList } from "../lib/published-plugins";
 import { shortTitle } from "../lib/short-title";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -48,7 +49,6 @@ import {
   TagIcon,
   TypeIcon,
 } from "@okfmono/okf-react/icons";
-import { pluginsOfBundle } from "@okfmono/okf-plugins/plugins";
 import { type Locale, format } from "@okfmono/okf-react/i18n";
 import { LinkedFrom } from "@okfmono/okf-react/linked-from";
 import { LocalGraph } from "@okfmono/okf-react/local-graph";
@@ -139,10 +139,11 @@ export function ReadingPage({
   // Only the numbers: the findings themselves stand on the page of the bundle.
   const findings = bundleFindings(slug, now);
   const onPage = findings.filter((f) => f.file === page.file).length;
-  // A skill or a plugin that the plugins of the bundle carry.
+  // A skill or a plugin that the approved plugins of the bundle carry.
+  const approvedPlugins = (publishedList()?.plugins ?? []).filter((p) => p.bundle === slug);
   const asPlugin =
     (page.extension === "skill" || page.extension === "plugin") &&
-    pluginsOfBundle(bundle).some(
+    approvedPlugins.some(
       (p) =>
         p.page?.pageId === page.pageId ||
         p.skills.some((s) => s.bundle === slug && s.pageId === page.pageId),
@@ -552,7 +553,7 @@ function BundleBar({
                   ],
                 ] as const)
               : []),
-            ...(pluginsOfBundle(bundle).length > 0
+            ...((publishedList()?.plugins ?? []).some((p) => p.bundle === bundle.slug)
               ? ([
                   [
                     pluginsAddress(bundle.slug),

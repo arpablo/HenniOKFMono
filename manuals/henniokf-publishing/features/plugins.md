@@ -3,7 +3,7 @@ type: Guide
 title: Plugins from skills
 description: How pages of the types OKF-Skill and OKF-Plugin become plugins for Claude Code and Codex, and where readers and agents get them.
 tags: [publishing, features, plugins, skills, agents]
-generated: { by: claude-code/2.1.347, at: "2026-12-15T11:00:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-15T12:20:00Z" }
 ---
 
 # What a skill is for
@@ -11,7 +11,8 @@ generated: { by: claude-code/2.1.347, at: "2026-12-15T11:00:00Z" }
 A **skill** is a page of instructions for an agent, such as "how to
 review an OKF bundle" or "how to descale the machine with a customer on
 the phone". Agents such as Claude Code and Codex load skills from
-**plugins**. The viewer makes these plugins from your bundle, so a
+**plugins**. The viewer makes these plugins from your bundle, and offers
+them once an admin approved them, so a
 publisher can hand out instructions for agents the same way as pages for
 people, with the same sources and the same history in Git.
 
@@ -41,13 +42,26 @@ The bundle **Extension types of the OKF Viewer**, page "Skills and
 plugins", is the full specification. The bundle "Review skills for OKF
 bundles" in the folder SCP Samples is an example with two plugins.
 
+# Approving a plugin
+
+The viewer offers no plugin by itself. As an admin you open the gear,
+then **Extensions**, then **Plugin releases**. Every plugin of your
+bundles stands there as a candidate with its files and what the review
+found. **Approve and publish** makes version 1.0.0 of it. A change to a
+skill makes a new candidate, which you approve as the next version.
+
+On the same page you go back to an earlier version, block one older
+version, mark a plugin as deprecated, rename it or withdraw it. The
+viewer keeps the five newest versions of a plugin.
+
 # Where readers get them
 
-The page **Plugins**, under **Explore** in the header, lists every plugin
-of the viewer with its skills and shows the commands with the address of
-your viewer filled in. A bundle that has plugins shows the tool
-**Plugins** in its bar, and the page of a skill says that it is offered
-as a plugin.
+The page **Plugins**, under **Explore** in the header, lists every
+approved plugin with its skills and shows the commands with the address
+of your viewer filled in. Each plugin has a page of its own at
+`/plugins/<plugin>`, whose link you can hand on. A bundle with an
+approved plugin shows the tool **Plugins** in its bar, and the page of a
+skill says that it is offered as a plugin.
 
 ![The page Plugins](../images/plugins.png)
 
@@ -57,9 +71,15 @@ as a plugin.
 | `/plugins/install.md` | the instructions for an agent |
 | `/plugins/marketplace.json` | the marketplace for Claude Code |
 | `/plugins/marketplace.zip` | the marketplace as a folder, for Codex |
-| `/plugins/<plugin>.zip` | one plugin |
+| `/plugins/<plugin>.zip` | one plugin in its current version |
+| `/plugins/<plugin>/<version>/plugin.zip` | one plugin in a fixed version |
 
-Everything is open, without an account or key.
+What is approved is open, without an account or key. Before the first
+approval the file addresses answer "not found".
+
+The addresses are built from `OKF_URL`, which names the address of your
+viewer with `https`. Without it the viewer approves nothing, except on
+your own computer.
 
 # Installing
 
@@ -79,10 +99,10 @@ viewer on your own computer offers the zip file instead.
 
 # Updates
 
-Every download is made from the bundles as they are at that moment. A
-change to a skill in your repository reaches the next download, with no
-build step. An agent that installed a plugin gets the new version when
-it updates its plugins.
+A download holds the files as they were approved, and stays the same
+when the bundle changes. A change to a skill in your repository reaches
+readers when you approve the new candidate. An agent that installed a
+plugin gets the new version when it updates its plugins.
 
 # Switching off
 

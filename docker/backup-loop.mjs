@@ -32,8 +32,15 @@ const HOURS = Number(process.env.BACKUP_EVERY_HOURS || 24);
 
 // What is not derived in the data directory, and the databases in it.
 // Whatever is missing is skipped.
-const PARTS = ["library.json", "users", "styles", "folder-images"];
-const DATABASES = ["users/users.sqlite"];
+const PARTS = [
+  "library.json",
+  "extensions.json",
+  "users",
+  "styles",
+  "folder-images",
+  "plugin-releases",
+];
+const DATABASES = ["users/users.sqlite", "plugin-releases/store.sqlite"];
 const NAME = /^okf-bundle-viewer-.*\.tar\.gz$/;
 
 const report = (text) => console.log(`${new Date().toISOString()} backup: ${text}`);

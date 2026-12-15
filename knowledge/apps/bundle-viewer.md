@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.347, at: "2026-12-15T11:00:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-15T12:20:00Z" }
 ---
 
 # What it is for
@@ -76,7 +76,9 @@ the first page request of a browser, whatever the page, sets the cookie
 behind a proxy that says so, 400 days); a link to another page is not
 interrupted. Requests that are no pages (an API call, a file of
 `public/`, MCP, a request with an `Authorization` header) pass untouched.
-The proxy guards nothing: access stays with the pages and routes.
+The proxy rewrites the file addresses `/plugins/<file>` to
+`/api/plugin-files/<file>`, since `/plugins/<id>` is a page.
+The handler checks access even on a direct request.
 
 A page of a bundle stands in `ReadingLayout` of
 [@okfmono/okf-react](../packages/okf-react.md): on wide screens the
@@ -472,8 +474,11 @@ failed and its last state was read, or `failed` when there is none.
 | `/welcome` | the welcome page, the landing page of the application; the first visit to `/` leads here once |
 | `/about` | the library file, the bundles with their conformance, the errors of the file, folders that name missing bundles, the sources, a table of the bundles that have findings with a link to the findings of each, and the findings of the sources, which belong to no bundle; for the admin "Read now" below the first rows |
 | `/media/<slug>/<file>?v=…` | a file of a bundle that the index lists as media; everything else is 404 |
-| `/plugins`, `/plugins?bundle=<slug>` | the plugins made from the skills of every bundle or of one (`src/app/plugins/page.tsx`): the address of the instructions for an agent, the commands for Claude Code and Codex with the address of the visitor, and every plugin with its version, its origin, its zip file and its skills. "Plugins" under "Explore" leads there, the tool "Plugins" of a bundle that has a plugin, and a line on the page of a skill or a plugin |
-| `/plugins/<file>` | `marketplace.json`, `marketplace.zip`, `<plugin>.zip` and `install.md` (`pluginsRoute()` of [@okfmono/okf-next](../packages/okf-next.md)). The marketplace is named after the title of the library as a slug, `okf-viewer` without one (`marketplaceOf()` in `src/lib/plugins.ts`); open |
+| `/plugins`, `/plugins?bundle=<slug>` | the plugins an admin approved, of every bundle or of one (`src/app/plugins/page.tsx`): the address of the instructions for an agent, the commands for Claude Code and Codex with the configured origin of the viewer, and every plugin with its version, its origin, its zip file and its skills. Before the first approval it says that no plugin is released yet. "Plugins" under "Explore" leads there, the tool "Plugins" of a bundle with an approved plugin, and a line on the page of a skill or a plugin that an approved plugin carries |
+| `/settings/plugins` | With Skills enabled and an origin, admins see every candidate with its files and findings and approve it. They deprecate, rename, withdraw or roll back a plugin. They can block one older version, whose files are deleted and whose addresses answer 404 from then on. The Viewer regenerates candidates and checks the session, origin, digest and revision before committing. The origin is `OKF_URL`, HTTPS or the loopback host, and without it the address of the development server outside production (`releaseBase()` in `src/lib/release-admin.ts`) |
+| `/plugins/<id>/<version>/<artifact>` | The approved `plugin.zip` or `marketplace.zip` from `plugin-releases/store.sqlite`. The same store supplies the file addresses. The first approval freezes the marketplace name. Withdrawal blocks all versions before evaluating the ETag. |
+| `/plugins/<id>` | The approved plugin, publisher, source, state, skills, files and checksums. `pluginLanding()` checks the stored texts against a digest recorded at approval. It limits previews to 8192 UTF-16 code units per file and 65536 in total. `SharePlugin` and `PluginInstall` in `src/components/plugin-install.tsx` handle clipboard fallback and keyboard navigation. The client tabs separate local registration from installation. The subpaths `install.json` and `install.md` describe the same selection. The shortcut `latest/plugin.zip` sends a temporary redirect to the pinned address under `OKF_URL`. |
+| `/plugins/<file>` | `marketplace.json`, `marketplace.zip`, `<plugin>.zip` and `install.md` of the approved plugins (`publishedDownload()` in `src/lib/published-plugins.ts`), 404 before the first approval. The marketplace is named after the title of the library as a slug, `okf-viewer` without one (`marketplaceOf()` in `src/lib/plugins.ts`); open |
 | `/folder-image/<id>?v=…` | the cover image of a folder |
 | `/api/search?q=…&folder=…&bundle=…` | the search over every bundle as JSON, or over the folders and bundles named, any number of each, with the facets; with `suggest=1` at most eight titles of the same bundles, for the search of the header, the title of the bundle as context; 400 for a query over 200 characters, 404 for an unknown folder, 503 without an index |
 | `/api/graph?bundle=<slug>&page=<pageId>&depth=1\|2` | the local graph of a page as JSON; 400 for a malformed request, 404 for an unknown bundle |
@@ -782,3 +787,10 @@ the log. The viewer starts all the same and never takes another model.
 `next.config.ts` keeps `@huggingface/transformers` and `onnxruntime-node`
 outside the bundle and traces the native binding into the standalone
 output.
+
+# Live access before installation
+
+The plugin page and marketplace list which skills can use MCP and which
+need it. Filtering the list leaves the notice for the whole download
+visible. The Viewer displays the configured HTTPS endpoint and the data
+sent by a query. The user connects an agent separately.

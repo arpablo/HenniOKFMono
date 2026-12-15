@@ -1,3 +1,4 @@
+import { withReleases, releaseView } from "../apps/bundle-viewer/src/lib/release-store";
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -49,6 +50,10 @@ function oldArchive(target: string, name: string, days: number): string {
 describe("the backup service", () => {
   it("makes an archive that restores the accounts, the comments and the library", async () => {
     const data = tempDir("backup-data");
+    fs.writeFileSync(path.join(data, "extensions.json"), JSON.stringify({ off: ["skills"] }));
+    withReleases(path.join(data, "plugin-releases/store.sqlite"), true, (db) =>
+      db.exec("UPDATE settings SET revision=3"),
+    );
     const library = {
       title: "Our knowledge",
       sources: [
@@ -75,6 +80,8 @@ describe("the backup service", () => {
       encoding: "utf8",
     });
     expect(listed).toContain("users/users.sqlite");
+    expect(listed).toContain("extensions.json");
+    expect(listed).toContain("plugin-releases/store.sqlite");
     expect(listed).not.toContain("index.sqlite");
 
     forget();
@@ -83,6 +90,10 @@ describe("the backup service", () => {
     expect(JSON.parse(fs.readFileSync(path.join(restored, "library.json"), "utf8"))).toEqual(
       library,
     );
+    expect(
+      withReleases(path.join(restored, "plugin-releases/store.sqlite"), false, releaseView)
+        .revision,
+    ).toBe(3);
     forget = await setAccounts(path.join(restored, "users"));
     // The password of the account still signs in.
     const again = (await identify(new Headers(await signInAs("user", "ada"))))!;

@@ -23,7 +23,7 @@ import {
 } from "@okfmono/okf-index/read";
 import { agentInstructions } from "@okfmono/okf-mcp/agents";
 import { createOkfMcpServer } from "@okfmono/okf-mcp/server";
-import { pluginsOf } from "@okfmono/okf-plugins/plugins";
+import { pluginCandidates } from "@okfmono/okf-plugins/plugins";
 import { cleanUp, setIndex, tempDir } from "../test-support/helpers";
 
 /**
@@ -140,7 +140,7 @@ describe("the index", () => {
     expect(pageByRoute("fina-s1-scp", "first-espresso")?.extension).toBe("map");
     expect(bundleMaps("fina-s1-scp").length).toBe(1);
     expect(getBundle("fina-s1-scp")?.scpVersion).toBe("0.2");
-    expect(pluginsOf(listBundles()).length).toBeGreaterThan(0);
+    expect(listBundles().flatMap((b) => pluginCandidates(b)).length).toBeGreaterThan(0);
     expect(await tools()).toEqual(expect.arrayContaining(["find_concept", "bundle_maps"]));
   });
 
@@ -155,7 +155,7 @@ describe("the index", () => {
     expect(page?.scp).toBeNull();
     expect(bundleMaps("fina-s1-scp")).toEqual([]);
     expect(getBundle("fina-s1-scp")?.scpVersion).toBeNull();
-    expect(pluginsOf(listBundles())).toEqual([]);
+    expect(listBundles().flatMap((b) => pluginCandidates(b))).toEqual([]);
     const some = (await tools()).sort();
     expect(some).toContain("read_page");
     expect(some).not.toContain("find_concept");
@@ -164,7 +164,7 @@ describe("the index", () => {
 
   it("switches each extension by itself", async () => {
     build(["skills"]);
-    expect(pluginsOf(listBundles()).length).toBeGreaterThan(0);
+    expect(listBundles().flatMap((b) => pluginCandidates(b)).length).toBeGreaterThan(0);
     expect(bundleMaps("fina-s1-scp")).toEqual([]);
     expect(conceptPlaces("urn:example:nothing")).toEqual([]);
     expect(await tools()).not.toContain("find_concept");

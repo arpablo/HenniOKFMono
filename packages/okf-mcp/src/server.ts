@@ -533,7 +533,7 @@ export async function createOkfMcpServer(
     {
       title: "Read a page",
       description:
-        "The whole file of a page (front matter and body) with its facts: kind, type, status, trust tier, due for review, replacement, tags, its links in and out, its siblings in the same folder, the sections of its body, under hazards the safety messages that belong to it, the gravest first, and under embeds the pages whose text it takes in. With section only that section of the body as text, to keep the read small. With resolved: true also its body with those texts set in, each between two comments that name the file it comes from.",
+        "The whole file of a page (front matter and body). If changedSinceIndex is true, the indexed facts may be outdated. A null value means the file is unavailable. The facts include kind, type, status, trust tier, due for review, replacement, tags, its links in and out, its siblings in the same folder, the sections of its body, under hazards the safety messages that belong to it, the gravest first, and under embeds the pages whose text it takes in. With section only that section of the body as text, to keep the read small. With resolved: true also its body with those texts set in, each between two comments that name the file it comes from.",
       inputSchema: pageArgs.extend({
         section: z
           .string()
@@ -644,6 +644,7 @@ export async function createOkfMcpServer(
           .filter((h) => visible(h.bundle))
           .map(hazardOf),
         ...(extensionOn("embeds") ? embeds() : {}),
+        changedSinceIndex: source?.changed ?? null,
         ...(chosen ? { section: chosen.id } : {}),
         text: chosen ? chosen.text : (source?.raw ?? null),
       };

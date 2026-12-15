@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { releaseOrigin } from "../../../lib/release-admin";
 import type { Metadata } from "next";
 import { EXTENSION_TYPES } from "@okfmono/okf/extension-types";
 import { EXTENSIONS } from "@okfmono/okf/extensions";
@@ -34,6 +36,11 @@ export default async function ExtensionsPage() {
     <section className="mx-auto max-w-3xl px-4 py-10">
       <h1 className="okf-title">{E.title}</h1>
       <p className="okf-muted">{E.text}</p>
+      {releaseOrigin() && (
+        <Link href="/settings/plugins" className="okf-button">
+          {t.releases.title}
+        </Link>
+      )}
       <ul className="mt-8 space-y-4">
         {EXTENSIONS.map((e) => {
           const active = on.has(e.id);

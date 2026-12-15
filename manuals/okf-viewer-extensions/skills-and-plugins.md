@@ -3,10 +3,10 @@ type: Specification
 title: Skills and plugins
 description: "A skill is a concept of the type OKF-Skill with instructions for an agent. A plugin is a concept of the type OKF-Plugin that links the skills that belong together."
 tags: [extensions, skills, plugins, agents]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-15T11:30:00Z" }
 x-okf-scp:
   id: urn:uuid:63cd4f5d-27a6-4c64-ad46-d8c326ef4f60
-  revision: 2
+  revision: 4
 ---
 
 # What a skill and a plugin are
@@ -40,6 +40,32 @@ description: Use when the display asks for descaling or the espresso runs slower
 * A concept the skill **links** in its body, such as a reference table,
   goes along with the skill as a reference. A map, a skill or a plugin
   it links does not.
+
+# Declaring live access
+
+A skill MAY say that its instructions rely on the current pages of the
+viewer, read over MCP. It says so with the key `x-okf-mcp` in its front
+matter.
+
+```yaml
+---
+type: OKF-Skill
+title: Check the service interval
+description: Use when a reader asks whether a machine is due for service.
+x-okf-mcp: optional
+---
+```
+
+| Value | Meaning |
+| --- | --- |
+| no key | The skill works offline with the references that go along with it. |
+| `optional` | The skill MAY read current pages. Without a connection it goes on with its references and says that they may be outdated. |
+| `required` | The skill needs current pages. Without a connection it stops and says so. |
+
+* The key stands on the skill, not on the plugin. A plugin can hold
+  skills of all three kinds.
+* Every other value is an error of the author. The key grants nothing.
+  The person who installs the plugin connects the agent and holds its key.
 
 # Marking a plugin
 
@@ -96,14 +122,26 @@ x-okf-scp:
   skill of the bundle, named after the bundle.
 * From every plugin concept with at least one skill it makes a plugin of
   its own.
-* It offers the plugins for Claude Code and for Codex on the page
-  `/plugins`, as a marketplace and as zip files.
-* The version of a plugin has three numbers: the revision of the plugin,
-  the number of its skills and the sum of their revisions. A page without
-  the profile counts as revision 1.
+* It checks each plugin and shows it to an admin as a candidate. Two
+  plugins with the same name, a skill it cannot read and a link that
+  leads out of the plugin block the approval.
+* It offers the plugins an admin approved for Claude Code and for Codex
+  on the page `/plugins`, as a marketplace and as zip files.
+* It assigns the version of a plugin itself. The first approval is
+  1.0.0, and every later approval raises the last number by one.
+* For a skill with `x-okf-mcp` it writes a notice in front of the
+  instructions. The notice names the MCP address of the viewer, what a
+  query sends and what the agent does without a connection. The exported
+  skill carries the value as `viewer-mcp` in its metadata.
+* With another value of `x-okf-mcp` the notice says that live access is
+  unavailable.
 
 # Findings
 
 Skills and plugins have no finding of their own. A `contains` whose
 target cannot be resolved is `scp-relation-target` of the profile, as
 everywhere.
+
+The viewer checks a plugin before an admin can approve it. A value of
+`x-okf-mcp` other than `optional` or `required` blocks the approval
+until the skill is corrected.

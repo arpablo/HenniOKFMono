@@ -39,12 +39,12 @@ export default defineConfig({
       testMatch: /styles\.spec\.ts/,
       dependencies: ["desktop", "phone"],
     },
-    // A new source or folder is seen by every request that follows: after all others.
+    // Wait for the default layout to return before navigating the settings links.
     {
       name: "settings",
       use: { ...devices["Desktop Chrome"] },
       testMatch: /(sources|folders)\.spec\.ts/,
-      dependencies: ["desktop", "phone"],
+      dependencies: ["styles"],
     },
     // An extension that is off, or what guests may, changes what every page
     // shows: after all others, also after the layout for everyone.

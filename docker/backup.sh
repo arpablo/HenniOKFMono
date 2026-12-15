@@ -32,8 +32,8 @@ COPY_TO="${BACKUP_COPY_TO:-}"
 
 # What is not derived in the data directory, and the databases in it.
 # Whatever is missing is skipped.
-PARTS=(library.json users styles folder-images)
-DATABASES=(users/users.sqlite)
+PARTS=(library.json extensions.json users styles folder-images plugin-releases)
+DATABASES=(users/users.sqlite plugin-releases/store.sqlite)
 
 report() { printf '%s backup: %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*"; }
 fail() { report "ERROR: $*"; exit 1; }

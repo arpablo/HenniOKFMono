@@ -348,11 +348,84 @@ export const de: Texts = {
     endAlt:
       "Ein Stapel weißer Seiten, kreuzweise mit Bändern aus Stahl verschnürt, auf Walnuss",
   },
+  pluginPage: {
+    live: "Zugriff auf aktuelle Inhalte",
+    required: "MCP erforderlich",
+    optional: "MCP optional",
+    invalid:
+      "Live-Zugriff nicht verfügbar. Prüfe die Angabe im Skill und die HTTPS-Einstellungen.",
+    transfer:
+      "Die Installation gewährt keinen Zugriff. Hinterlege einen Agentenschlüssel separat im Client. Mit deiner Zustimmung sendet search Suchbegriffe und read_page den Bundle-Namen und die Seitenroute an diesen Viewer.",
+    missing:
+      "Offline oder nach Widerruf fehlen aktuelle Seiten und spätere Änderungen. Brich erforderliche Live-Prüfungen ab. Bei optionalem Zugriff kannst du die mitgelieferte Version nutzen. Zitiere Version und Dateipfad getrennt von URI und Datum der aktuellen Seite.",
+
+    share: "Plugin-Seite teilen",
+    copy: "Link kopieren",
+    copied: "Link kopiert.",
+    manual: "Kopiere den markierten Link von Hand.",
+    source: "Quelle",
+    contents: "Skills und Dateien",
+    files: "Dateien im Plugin-ZIP",
+    partial: "Vorschau gekürzt. Im ZIP steht der vollständige Text.",
+    installation: "Installation",
+    client: "Client auswählen",
+    other: "Anderer Client",
+    unsupported:
+      "Prüfe, ob dein Client dieses Format unterstützt. Du kannst die Dateien manuell herunterladen und prüfen. Das Öffnen dieser Seite installiert nichts.",
+    download: "Herunterladen und prüfen",
+    single: "Marketplace nur mit diesem Plugin",
+    verify:
+      "Prüfe vor dem Entpacken die Bytezahl und SHA-256 unten. Brich bei unerwarteten Pfaden oder Verknüpfungen ab. Verwende pro Version einen neuen Ordner und behalte den vorherigen.",
+    register: "Ordner registrieren",
+    directory:
+      "Öffne in Bash den entpackten Ordner mit .agents und .claude-plugin. Die Registrierung allein installiert das Plugin noch nicht.",
+    install: "Installieren und prüfen",
+    check:
+      "Vergleiche die Version in der Liste. Starte eine neue Sitzung und prüfe die oben genannten Skills.",
+    updates: "Aktualisieren oder Version wiederherstellen",
+    restore:
+      "Prüfe zuerst den neuen Ordner. Entferne für den Wechsel nur diese Installation und ihre Registrierung. Wiederhole die Schritte oben im neuen Ordner. Für die Rückkehr verwende den aufbewahrten Ordner.",
+    online: "Alternative für den gesamten Marketplace über HTTPS",
+    trial:
+      "Dieser Weg wurde auf einem öffentlichen Server noch nicht geprüft. Er folgt der aktuellen Freigabe. Verwende für genau diese Version das ZIP.",
+    archives: "Downloads und Prüfsummen",
+    plugin: "Nur Plugin-Dateien",
+    whole: "Gesamter Marketplace mit allen Plugins, auch außerhalb dieser Ansicht",
+    agents: "Für Agenten",
+  },
+  releases: {
+    title: "Plugin-Freigaben",
+    notice:
+      "Die Freigabe veröffentlicht die hier angezeigten Dateien. Prüfe zuvor jeden Skill und seine Referenzen.",
+    pending: "Zur Prüfung",
+    current: "Freigabestatus",
+    saved: "Änderung gespeichert.",
+    failed:
+      "Speichern fehlgeschlagen. Prüfe die aktuelle Version, die Adresse und die Archivgröße.",
+    inspect: "Dateien und Prüfsummen prüfen",
+    approve: "Freigeben und veröffentlichen",
+    published: "Veröffentlicht",
+    deprecated: "Veraltet. Nachfolger",
+    withdrawn: "Zurückgezogen",
+    renamed: "Ersetzt durch",
+    rollback: "Version aktivieren",
+    block: "Eine Version sperren",
+    blockWarning:
+      "Die Dateien dieser Version werden gelöscht, und ihre Adresse antwortet mit 404. Das lässt sich nicht rückgängig machen. Das Plugin und seine anderen Versionen bleiben.",
+    successor: "Nachfolger",
+    deprecate: "Als veraltet markieren",
+    rename: "ID stilllegen und Clients zum Nachfolger leiten",
+    withdraw: "Alle Versionen zurückziehen",
+    warning:
+      "Alle Downloadlinks verlieren ihre Gültigkeit. Diese ID kann nicht erneut verwendet werden.",
+    force: "Claude Code beim Aktualisieren zur Entfernung zurückgezogener Plugins auffordern",
+    save: "Regel zur Entfernung speichern",
+    publicIntro: "Hier findest du die freigegebenen Skills und Referenzen dieses Marketplace.",
+    empty:
+      "Noch ist kein Plugin freigegeben. Die Administration gibt Plugins unter Einstellungen, Erweiterungen, Plugin-Freigaben frei.",
+  },
   plugins: {
     title: "Plugins",
-    intro:
-      "Dieser Viewer erzeugt aus den Skills seiner Bundles Plugins für Claude Code und Codex. Ein Skill ist eine Seite mit Anweisungen für einen Agenten. Jeder Download entsteht aus den Bundles, wie sie jetzt sind.",
-    empty: "Kein Bundle hier enthält einen Skill, also gibt es kein Plugin.",
     agent: "Für deinen Agenten",
     agentText:
       "Gib deinem Agenten diese Adresse. Dort steht, wie er ein Plugin lädt, und welche Plugins es gibt.",
@@ -362,13 +435,14 @@ export const de: Texts = {
     claudeAfter:
       "Führe /reload-plugins aus oder starte eine neue Sitzung. Claude Code braucht dafür https. Bei einer lokalen Adresse nimm die Zip-Datei unten und füge das entpackte Verzeichnis hinzu.",
     codex: "Codex",
+    originMissing:
+      "Für Plugin-Downloads muss die Administration die HTTPS-Adresse des Viewers in OKF_URL eintragen.",
     codexText:
-      "Codex nimmt einen Marketplace aus einem Verzeichnis. Lade die Zip-Datei, entpacke sie und nenne das Verzeichnis.",
+      "Führe diesen Block in Bash mit curl ab 7.68, sha256sum oder shasum, cmp und unzip aus. Ältere Kopien bleiben erhalten. Prüfe bei einem vorhandenen Marketplace vor dem Wechsel den registrierten Pfad.",
     codexAfter:
       "Gib danach in Codex /plugins ein, wähle den Marketplace und installiere ein Plugin.",
     list: "Die Plugins",
     marketplace: "Marketplace {name}.",
-    downloadAll: "Alle als Zip-Datei laden",
     version: "Version {version}",
     fromBundle: "alle Skills von {bundle}",
     fromPlugin: "ein Plugin von {bundle}",

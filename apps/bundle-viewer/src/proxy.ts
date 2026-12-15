@@ -16,6 +16,13 @@ import {
  * routes themselves: this proxy guards nothing.
  */
 export function proxy(request: NextRequest): NextResponse {
+  const path = request.nextUrl.pathname;
+  if (/^\/plugins\/[a-z0-9-]+\.(zip|json|md)$/.test(path)) {
+    const destination = request.nextUrl.clone();
+    destination.pathname = path.replace("/plugins/", "/api/plugin-files/");
+    return NextResponse.rewrite(destination);
+  }
+  if (path.startsWith("/plugins/") && path.split("/").length > 3) return NextResponse.next();
   if (!isPageRequest(request) || request.cookies.has(WELCOME_COOKIE)) {
     return NextResponse.next();
   }
@@ -48,6 +55,6 @@ export const config = {
   // The built files, the files of `public/`, the API, MCP, the files of the
   // plugins and the texts for agents are never pages.
   matcher: [
-    "/((?!_next/|api/|mcp|favicon\\.ico|icons/|illustrations/|settings/.+\\.webp|fonts/|plugins/|style\\.js|agents\\.md|llms\\.txt|openapi\\.json).*)",
+    "/((?!_next/|api/|mcp|favicon\\.ico|icons/|illustrations/|settings/.+\\.webp|fonts/|style\\.js|agents\\.md|llms\\.txt|openapi\\.json).*)",
   ],
 };
