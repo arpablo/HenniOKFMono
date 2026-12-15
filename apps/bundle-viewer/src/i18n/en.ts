@@ -343,6 +343,32 @@ export const en = {
     about: "About this viewer",
     endAlt: "A stack of white pages tied crosswise with steel bands, on walnut",
   },
+  releases: {
+    title: "Plugin releases",
+    notice:
+      "Approval publishes the exact files shown here. Review each skill and its references before publishing.",
+    pending: "Candidates for review",
+    current: "Release status",
+    saved: "Change saved.",
+    failed:
+      "Could not save. Check the current version, origin and archive size before retrying.",
+    inspect: "Review files and checksums",
+    approve: "Approve and publish",
+    published: "Published",
+    deprecated: "Deprecated. Use",
+    withdrawn: "Withdrawn",
+    renamed: "Replaced by",
+    rollback: "Activate version",
+    successor: "Successor",
+    deprecate: "Mark as deprecated",
+    rename: "Retire ID and redirect clients to successor",
+    withdraw: "Withdraw all versions",
+    warning: "All download links stop working. This ID cannot be reused.",
+    force: "Request removal of withdrawn plugins from Claude Code installations on refresh",
+    save: "Save removal policy",
+    publicIntro: "Download the approved skills and references of this marketplace.",
+    empty: "No releases available.",
+  },
   plugins: {
     title: "Plugins",
     intro:

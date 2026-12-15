@@ -348,6 +348,33 @@ export const de: Texts = {
     endAlt:
       "Ein Stapel weißer Seiten, kreuzweise mit Bändern aus Stahl verschnürt, auf Walnuss",
   },
+  releases: {
+    title: "Plugin-Freigaben",
+    notice:
+      "Die Freigabe veröffentlicht die hier angezeigten Dateien. Prüfe zuvor jeden Skill und seine Referenzen.",
+    pending: "Zur Prüfung",
+    current: "Freigabestatus",
+    saved: "Änderung gespeichert.",
+    failed:
+      "Speichern fehlgeschlagen. Prüfe die aktuelle Version, die Adresse und die Archivgröße.",
+    inspect: "Dateien und Prüfsummen prüfen",
+    approve: "Freigeben und veröffentlichen",
+    published: "Veröffentlicht",
+    deprecated: "Veraltet. Nachfolger",
+    withdrawn: "Zurückgezogen",
+    renamed: "Ersetzt durch",
+    rollback: "Version aktivieren",
+    successor: "Nachfolger",
+    deprecate: "Als veraltet markieren",
+    rename: "ID stilllegen und Clients zum Nachfolger leiten",
+    withdraw: "Alle Versionen zurückziehen",
+    warning:
+      "Alle Downloadlinks verlieren ihre Gültigkeit. Diese ID kann nicht erneut verwendet werden.",
+    force: "Claude Code beim Aktualisieren zur Entfernung zurückgezogener Plugins auffordern",
+    save: "Regel zur Entfernung speichern",
+    publicIntro: "Hier findest du die freigegebenen Skills und Referenzen dieses Marketplace.",
+    empty: "Keine Freigaben verfügbar.",
+  },
   plugins: {
     title: "Plugins",
     intro:

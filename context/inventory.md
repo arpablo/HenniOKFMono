@@ -134,7 +134,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | --- | --- | --- |
 | `releases.ts` | validation of candidates and preparation of both archives | `reviewReleases`, `ReleaseFinding`, `ReleaseReview` |
 | `plugins.ts` | the plugins of the bundles from the index: one per bundle with skills, one per plugin concept | `PluginPage`, `PluginReference`, `PluginSkill`, `PluginKind`, `Plugin`, `NAME_LENGTH`, `nameOfFile`, `pluginCandidates`, `pluginsOfBundle`, `pluginsOf` |
-| `export.ts` | the files of a plugin for Claude Code and Codex, both marketplaces, the commands and the instructions for an agent | `ExportContext`, `MarketplaceInfo`, `DESCRIPTION_LENGTH`, `pluginDescription`, `skillDescription`, `rewriteLinks`, `pluginFiles`, `pluginArchive`, `sha256`, `ArchiveUrl`, `claudeMarketplace`, `singlePluginMarketplace`, `marketplaceFiles`, `marketplaceArchive`, `PluginAddresses`, `claudeCommands`, `codexCommands`, `installInstructions` |
+| `export.ts` | the files of a plugin for Claude Code and Codex, both marketplaces, the commands and the instructions for an agent | `ExportContext`, `MarketplaceInfo`, `DESCRIPTION_LENGTH`, `pluginDescription`, `skillDescription`, `rewriteLinks`, `pluginFiles`, `pluginArchive`, `sha256`, `ArchiveUrl`, `claudeMarketplace`, `singlePluginMarketplace`, `assembleMarketplace`, `marketplaceFiles`, `marketplaceArchive`, `PluginAddresses`, `claudeCommands`, `codexCommands`, `installInstructions` |
 | `zip.ts` | a zip file from texts, stored, sorted, without a clock | `ZipFiles`, `ZipRejected`, `isZipPath`, `zipFiles` |
 
 ## `@okfmono/okf-next`
@@ -155,7 +155,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `contract-route.ts` | `/llms.txt`, `/agents.md`, `/openapi.json` | `ContractOptions`, `llmsTxt`, `contractRoutes` |
 | `comments-route.ts` | the routes of the comments | `COMMENT_BODY_LIMIT`, `commentsRoute`, `commentRoute` |
 | `styles-route.ts` | the routes of the style variants | `STYLE_BODY_LIMITS`, `styleScriptRoute`, `styleChoiceRoute`, `customStylesRoute`, `customStyleRoute`, `PERSONAL_STYLE_MAX_AGE`, `personalStyleRoute` |
-| `plugins-route.ts` | `GET /plugins/<file>`: marketplace, archives and instructions | `PluginsRouteOptions`, `pluginOrigin`, `pluginAddresses`, `pluginsRoute` |
+| `plugins-route.ts` | `GET /plugins/<file>`: marketplace, archives and instructions | `PluginsRouteOptions`, `pluginOrigin`, `pluginAddresses`, `pluginDownload`, `pluginsRoute` |
 | `version.ts` | the commit and the time of the build | `BUILD_ENV`, `DIRTY`, `BuildInfo`, `buildInfo` |
 | `status.tsx` | the rows of `/status` (server) | `instanceRows`, `buildRows` |
 | `pages.tsx` | pages as server components | `param`, `accountsMetadata`, `SignInPage`, `SignUpPage`, `ForgotPasswordPage`, `ResetPasswordPage`, `AccountPage`, `UsersPage`, `StylesPage`, `CustomizeStylePage`, `HeaderAccountMenu`, `PageRating`, `PageCommentMode`, `FavoritesPage`, `COMMENTS_PER_PAGE`, `CommentsPage`, `PersonalStylePage` |
@@ -240,6 +240,10 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `src/components/welcome-motion.tsx` | `WelcomeMotion`, the motion of the welcome page (client) |
 | `src/lib/contract.ts` | the list of routes and the descriptions for agents: `ROUTES`, `contract` |
 | `src/lib/concept.ts` | where `/concept/<id>` leads: `conceptChoice` |
+| `src/lib/release-store.ts` | SQLite release snapshots, selection, retention, audit and catalog |
+| `src/lib/release-admin.ts`, `src/app/settings/plugins/{page.tsx,actions.ts}` | review, approval and lifecycle changes with session and origin checks |
+| `src/lib/published-plugins.ts`, `src/app/plugins/[file]/[version]/[artifact]/route.ts` | approved listings, catalogs and ZIP downloads |
+| `test/releases.test.ts` | approval, interrupted writes, withdrawal, retention and rollback |
 | `src/lib/plugins.ts` | the marketplace of the instance and what the route of the plugins loads: `MARKETPLACE_NAME`, `MARKETPLACE_TITLE`, `marketplaceOf`, `loadPlugins` |
 | `src/app/plugins/page.tsx`, `src/app/plugins/[file]/route.ts` | the page of the plugins with the commands for Claude Code and Codex, and their files |
 | `src/lib/tag-scope.ts` | the scope of a tag page (bundle, folder or all): `TagScope`, `tagScope` |

@@ -1,6 +1,6 @@
 # Implementation plan for Viewer plugin distribution
 
-[Specification](plugin-distribution.md) · Proposed work on top of `97d7eea`. PL00 implemented. PL01 in progress. PL02 provides an internal review API. Public downloads remain unchanged. Decisions 1–5 approved on 2026-12-15.
+[Specification](plugin-distribution.md) · Proposed work on top of `97d7eea`. PL00 implemented. PL01 in progress. PL02 provides an internal review API. PL03 is available for opt-in trials. Existing deployments keep live downloads until migration. Decisions 1–5 approved on 2026-12-15.
 
 Revised on 2026-12-15 together with the specification. What changed: a small step PL00 that can ship at once, PL01 reduced to what only a real client can answer, restricted releases moved out until the Viewer can restrict a bundle, and each step names the decision it applies.
 
@@ -57,10 +57,10 @@ The [review API](packages/okf-plugins/src/releases.ts) prepares both archives in
 
 ## PL03. Approve and store immutable releases
 
-- [ ] Add persistence owned by the Viewer for the id, the version, the fingerprints of the sources, the ids of the dependencies, the hashes and lengths of the archives, the state, the pointer to the current version, the frozen name of the marketplace, the map of renames and the audit history. Enforce one record per id and version and updates by compare-and-swap. Keep the exporter free of accounts and database writes.
-- [ ] Stage on the file system of the destination, verify both files and set the pointer only after the writes are durable. Remove orphaned staging files after an interruption. Never overwrite a version.
-- [ ] Add review, approval, deprecation, withdrawal and rollback for admins only. Check the session and the origin of the request on every change. Reject a release beyond the size limit of the store.
-- [ ] Write `renames` into `marketplace.json`, with `null` for a withdrawn plugin, and `forceRemoveDeletedPlugins` when the admin has set it.
+- [x] Add persistence owned by the Viewer for the id, the version, the fingerprints of the sources, the ids of the dependencies, the hashes and lengths of the archives, the state, the pointer to the current version, the frozen name of the marketplace, the map of renames and the audit history. Enforce one record per id and version and updates by compare-and-swap. Keep the exporter free of accounts and database writes.
+- [x] Verify both archives and commit them with the pointer in the destination SQLite database. Let SQLite recover interrupted writes through its rollback journal. Never overwrite a version.
+- [x] Add review, approval, deprecation, withdrawal and rollback for admins only. Check the session and the origin of the request on every change. Reject a release beyond the size limit of the store.
+- [x] Write `renames` into `marketplace.json`, with `null` for a withdrawn plugin, and `forceRemoveDeletedPlugins` when the admin has set it.
 
 **Accept** when two approvals at once cannot change an approved version, an interrupted write keeps the earlier download, and a withdrawn plugin is gone from the marketplace and answers 404 at every address. A user who is no admin cannot change a state.
 
@@ -103,3 +103,16 @@ Not planned. The Viewer has no read restriction per bundle, so a restricted plug
 ## Checks for implementation PRs
 
 Run `npm ci` on a fresh checkout, the Vitest tests of the changed packages, `npm run check` and `npm run build --workspace=apps/bundle-viewer`. Run `npm run test:e2e` for changes of pages and routes. Keep installs on real clients apart from the deterministic tests. Attach the evidence of the tests, the effect on migration, the way back and the risks left open. Update the knowledge bundle, the manuals and `context/` along with the implementation.
+
+### PL03 verification, 2026-12-15
+
+The opt-in trial uses `OKF_PLUGIN_RELEASES=1` on a separate HTTPS origin.
+See [installation and rollback](INSTALL.md#trial-of-plugin-approval).
+The existing browser suite ran in the default mode (109 passed).
+`npm run check` passed with 641 tests and eight skips. The focused release,
+contract and backup suite passed all 11 tests. It exercises the managed
+handlers with the example library and temporary data, rejects a stale
+revision, aborts the catalog update inside SQLite, verifies the previous
+download, and rolls back after six approvals. The interruption is a
+database error simulation. Power loss and hosted client installs remain
+untested. No production library was migrated.

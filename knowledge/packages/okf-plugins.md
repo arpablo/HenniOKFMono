@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-plugins"
 description: Makes plugins for Claude Code and Codex from the concepts of the types OKF-Skill and OKF-Plugin in the index, with a marketplace, a zip file without a clock and the instructions for an agent.
 tags: [package, plugins, skills, agents, types]
-generated: { by: openai:codex, at: "2026-12-15T08:25:00Z" }
+generated: { by: openai:codex, at: "2026-12-15T09:02:00Z" }
 ---
 
 # What it is for
@@ -48,8 +48,10 @@ client carries the assigned version, initially 1.0.0. The result gives
 a digest for each archive and a separate fingerprint of the inputs
 and rendered skills that excludes the assigned version.
 
-The review writes nothing. The public routes still use the live
-export described below.
+The review writes nothing. A successful result includes the plugin
+definition, source hashes and exported texts. The Viewer can pass those
+texts to `assembleMarketplace()` and stored digests to `claudeMarketplace()`
+without rereading the bundles. Live export remains the default.
 
 # Which plugins there are
 

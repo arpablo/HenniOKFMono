@@ -1005,9 +1005,14 @@ separate. Decision 86 records the five approved choices.
 
 PL00 uses the configured origin and preserves previous Codex downloads.
 The [PL01 matrix](../test-support/plugins/clients.md) records local CLI
-installations and open checks. Release storage and approval are pending.
+installations and open checks.
 
 PL02 now prepares versioned archives for review without changing public
 downloads. Both CLIs installed the two local examples. A new Codex app
 server reported three and two enabled skills respectively. Hosted
 Claude checks, interactive sessions and the Editor contract remain open.
+
+PL03 adds an opt-in release store, admin review and versioned ZIPs.
+Both Docker backup paths include the store. PL04 still needs the shared
+resolver, legacy rewrites, descriptors and latest redirect. Keep live
+deployments on the existing configuration until PL06 migration.

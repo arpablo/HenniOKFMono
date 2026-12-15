@@ -265,6 +265,30 @@ even behind a proxy. Without a valid origin in production, `/plugins`
 explains the setting and plugin downloads return 404. For a local preview
 you can set `OKF_URL` to `http://localhost:3382`.
 
+### Trial of plugin approval
+
+Use a separate data directory and HTTPS origin for this trial. Leave
+`OKF_PLUGIN_RELEASES` unset on existing deployments until migration.
+Setting it to `1` in the Viewer environment or VPS Compose settings
+immediately hides all live plugin downloads. Restart the Viewer, enable
+Skills and plugins and open `/settings/plugins` as an admin. Review the
+files before approving. An approval makes them public. The first approval
+fixes the marketplace name and origin. Source edits need fresh approval.
+
+Allow 16 MiB per ZIP and 64 MiB for the combined marketplace, plus room
+for five versions per plugin, their source texts, SQLite journals and
+backups. Both Docker backup methods include `plugin-releases/store.sqlite`
+under `OKF_DATA`. Restore the whole data directory with the Viewer stopped.
+
+Use the version selector to roll back an active plugin. A rename or
+withdrawal permanently retires the old id and blocks its downloads,
+including pinned versions. Previously downloaded copies remain with
+their owners. To suspend downloads set `OKF_PLUGIN_RELEASES=0` and restart.
+After a store exists, unsetting the flag also blocks downloads. Restore
+`1` and the original origin to resume. Keep the store and the flag together
+when moving the instance. Older Viewer builds ignore the flag and can
+expose live content again. Disable Skills and plugins before downgrading.
+
 Whoever can read `docker/.env` knows the tokens, hence `chmod 600`. The
 file stays on the VPS and is never committed (`.gitignore` lists it).
 
@@ -487,8 +511,8 @@ of `docker/backup.sh` below.
 
 Where there is a terminal, `docker/backup.sh` does the same through cron.
 It writes an archive of everything that is not derived to
-`/srv/okf-bundle-viewer-backup`, copies the database of the accounts with the
-backup function of SQLite inside the running container, checks the copy,
+`/srv/okf-bundle-viewer-backup`, copies the account and plugin databases with the
+backup function of SQLite inside the running container, checks each copy,
 and removes archives older than 14 days:
 
 ```bash

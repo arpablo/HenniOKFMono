@@ -17,6 +17,8 @@ import { getTexts } from "../../i18n/server";
 import { bundleAddress, pageAddress, pluginsAddress } from "../../lib/addresses";
 import { extensionActive } from "../../lib/extensions";
 import { bundleOf, loadLibrary } from "../../lib/load";
+import { publishedList } from "../../lib/published-plugins";
+import { releaseMode } from "../../lib/release-store";
 import { marketplaceOf } from "../../lib/plugins";
 
 export const dynamic = "force-dynamic";
@@ -51,16 +53,19 @@ export default async function PluginsPage({ searchParams }: Props) {
   const P = t.plugins;
   const query = (await searchParams).bundle;
   const scope = bundleOf(loaded, (Array.isArray(query) ? query[0] : query) ?? "");
-  const market = marketplaceOf(loaded.library);
+  const mode = releaseMode();
+  const published = mode === "managed" ? publishedList(base) : null;
+  if (mode !== "legacy" && !published) notFound();
+  const market = published?.market ?? marketplaceOf(loaded.library);
   // The names come from all bundles, so that a plugin is called the same in every view.
-  const all = pluginsOf(loaded.library.bundles);
+  const all = published?.plugins ?? pluginsOf(loaded.library.bundles);
   const plugins = scope ? all.filter((p) => p.bundle === scope.slug) : all;
   const addresses = pluginAddresses(base);
   const example = plugins[0]?.name;
   return (
     <section className="mx-auto max-w-4xl px-4 py-10" data-plugins={plugins.length}>
       <h1 className="text-3xl font-medium">{P.title}</h1>
-      <p className="mt-2 text-okf-muted">{P.intro}</p>
+      <p className="mt-2 text-okf-muted">{published ? t.releases.publicIntro : P.intro}</p>
       {scope && (
         <p className="mt-2 text-sm">
           <Link href={bundleAddress(scope.slug)} className="text-okf-accent hover:underline">
@@ -72,7 +77,7 @@ export default async function PluginsPage({ searchParams }: Props) {
         </p>
       )}
       {plugins.length === 0 ? (
-        <p className="mt-8 text-okf-muted">{P.empty}</p>
+        <p className="mt-8 text-okf-muted">{published ? t.releases.empty : P.empty}</p>
       ) : (
         <>
           <h2 className="mt-10 text-xl font-medium">{P.agent}</h2>
@@ -113,6 +118,13 @@ export default async function PluginsPage({ searchParams }: Props) {
                 <h3 className="font-medium text-okf-ink">
                   {plugin.title} <code className="text-sm text-okf-muted">{plugin.name}</code>
                 </h3>
+                {published?.states.map((row) =>
+                  row.id === plugin.name && row.state === "deprecated" ? (
+                    <p key={row.id} className="text-sm">
+                      {t.releases.deprecated} {row.successor}
+                    </p>
+                  ) : null,
+                )}
                 <p className="mt-1 text-sm">{pluginDescription(plugin)}</p>
                 <p className="mt-1 text-sm text-okf-muted">
                   {format(P.version, { version: plugin.version })}

@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: openai:codex, at: "2026-12-15T07:04:00Z" }
+generated: { by: openai:codex, at: "2026-12-15T09:02:00Z" }
 ---
 
 # What it is for
@@ -473,6 +473,8 @@ failed and its last state was read, or `failed` when there is none.
 | `/about` | the library file, the bundles with their conformance, the errors of the file, folders that name missing bundles, the sources, a table of the bundles that have findings with a link to the findings of each, and the findings of the sources, which belong to no bundle; for the admin "Read now" below the first rows |
 | `/media/<slug>/<file>?v=…` | a file of a bundle that the index lists as media; everything else is 404 |
 | `/plugins`, `/plugins?bundle=<slug>` | the plugins made from the skills of every bundle or of one (`src/app/plugins/page.tsx`): the address of the instructions for an agent, the commands for Claude Code and Codex with the configured origin of the viewer, and every plugin with its version, its origin, its zip file and its skills. "Plugins" under "Explore" leads there, the tool "Plugins" of a bundle that has a plugin, and a line on the page of a skill or a plugin |
+| `/settings/plugins` | With `OKF_PLUGIN_RELEASES=1`, Skills enabled and HTTPS, admins inspect the files and approve, deprecate, rename, withdraw or roll back a plugin. The Viewer regenerates candidates and checks the session, origin, digest and revision before committing. |
+| `/plugins/<id>/<version>/<artifact>` | The approved `plugin.zip` or `marketplace.zip` from `plugin-releases/store.sqlite`. The same store supplies the old addresses in this mode. The first approval freezes the marketplace name. Withdrawal blocks all versions before evaluating the ETag. |
 | `/plugins/<file>` | `marketplace.json`, `marketplace.zip`, `<plugin>.zip` and `install.md` (`pluginsRoute()` of [@okfmono/okf-next](../packages/okf-next.md)). The marketplace is named after the title of the library as a slug, `okf-viewer` without one (`marketplaceOf()` in `src/lib/plugins.ts`); open |
 | `/folder-image/<id>?v=…` | the cover image of a folder |
 | `/api/search?q=…&folder=…&bundle=…` | the search over every bundle as JSON, or over the folders and bundles named, any number of each, with the facets; with `suggest=1` at most eight titles of the same bundles, for the search of the header, the title of the bundle as context; 400 for a query over 200 characters, 404 for an unknown folder, 503 without an index |

@@ -2147,3 +2147,10 @@ The next determination gets the letters HA.
   using the whole library and an optional map of assigned versions.
   Keep public downloads on the live exporter until the release store
   and migration can preserve existing installations.
+
+- **HG. Store plugin archives in SQLite** (unconfirmed). Commit both
+  archives, the catalog, selection and audit record in one transaction.
+  Limit each archive to 16 MiB and the catalog to 64 MiB. Enable the
+  trial explicitly with `OKF_PLUGIN_RELEASES=1` on a separate HTTPS origin.
+  Keep retired ids reserved. Run browser settings tests after style tests
+  because both change the layout seen by other sessions.

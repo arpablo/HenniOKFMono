@@ -1,0 +1,171 @@
+import { readConfig } from "../src/lib/config";
+import { switchExtension } from "../src/lib/extensions";
+import { buildIndex } from "@okfmono/okf-index/build";
+import { listBundles } from "@okfmono/okf-index/read";
+import { reviewReleases } from "@okfmono/okf-plugins/releases";
+import path from "node:path";
+import { afterAll, expect, it, vi } from "vitest";
+import { cleanUp, tempDir, makeBundle, setIndex } from "../../../test-support/helpers";
+import { resetLibrary } from "../src/lib/library";
+import { applyReview, approvalToken, reviewPage } from "../src/lib/release-admin";
+import {
+  changeRelease,
+  releaseFile,
+  releaseView,
+  storedArchive,
+  withReleases,
+} from "../src/lib/release-store";
+import { publishedDownload } from "../src/lib/published-plugins";
+import { sha256 } from "@okfmono/okf-plugins/export";
+
+afterAll(() => {
+  resetLibrary();
+  vi.unstubAllEnvs();
+  cleanUp();
+});
+const base = "https://docs.example.org";
+const admin = { id: "a", role: "admin", username: "a", name: "A", via: "session" } as const;
+function download(file: string, version?: string, artifact = "plugin.zip", etag = "") {
+  return publishedDownload(new Request(base, { headers: { "if-none-match": etag } }), {
+    file,
+    version,
+    artifact,
+  });
+}
+it("publishes reviewed bytes atomically and enforces withdrawal on every download", async () => {
+  vi.stubEnv("OKF_DATA", tempDir("release-admin"));
+  vi.stubEnv("OKF_LIBRARY", path.join(__dirname, "../../../examples/library.json"));
+  vi.stubEnv("OKF_PLUGIN_RELEASES", "1");
+  vi.stubEnv("OKF_URL", base);
+  expect(download("marketplace.json").status).toBe(404);
+  const { market, reviews } = await reviewPage(base);
+  const [first, second] = reviews.filter((r) => r.ok);
+  if (!first || !second || !market) throw Error(JSON.stringify(reviews.filter((r) => !r.ok)));
+  const { id, version } = first;
+  const form = new FormData();
+  for (const [k, v] of Object.entries({
+    kind: "approve",
+    id,
+    revision: "0",
+    token: approvalToken(first),
+  }))
+    form.set(k, v);
+  expect(await applyReview(null, base, form)).toBe(false);
+  expect(await applyReview({ ...admin, role: "user" }, base, form)).toBe(false);
+  expect(await applyReview({ ...admin, via: "apiKey" }, base, form)).toBe(false);
+  expect(await applyReview(admin, "https://other.example", form)).toBe(false);
+  form.set("token", "invalid");
+  expect(await applyReview(admin, base, form)).toBe(false);
+  form.set("token", approvalToken(first));
+  expect(await applyReview(admin, base, form)).toBe(true);
+  const old = download(id + ".zip");
+  const etag = old.headers.get("etag")!;
+  expect(sha256(Buffer.from(await old.arrayBuffer()))).toBe(first.plugin.sha256);
+  expect(download(id, version, "plugin.zip", etag).status).toBe(304);
+  expect(
+    sha256(Buffer.from(await download(id, version, "marketplace.zip").arrayBuffer())),
+  ).toBe(first.marketplace.sha256);
+  switchExtension(readConfig(), "skills", false);
+  expect(download(id, version, "plugin.zip", etag).status).toBe(404);
+  expect(download("marketplace.json").status).toBe(404);
+  switchExtension(readConfig(), "skills", true);
+  const catalog = await download("marketplace.json").text();
+  expect(catalog).toContain(base + "/plugins/" + id + "/" + version + "/plugin.zip");
+  expect(catalog).toContain(first.plugin.sha256);
+  withReleases(releaseFile(), true, (db) => {
+    const approve = { kind: "approve", market, review: second } as const;
+    expect(() => changeRelease(db, "b", base, 0, approve)).toThrow("Stale review");
+    expect(() => changeRelease(db, "a", base, 1, { ...approve, review: first })).toThrow(
+      "Stale candidate",
+    );
+    db.exec(
+      "CREATE TEMP TRIGGER fail BEFORE UPDATE OF catalog ON settings BEGIN SELECT RAISE(ABORT,'interrupted'); END",
+    );
+    expect(() => changeRelease(db, "b", base, 1, approve)).toThrow("interrupted");
+    expect(releaseView(db).revision).toBe(1);
+    expect(storedArchive(db, second.id, null, "plugin")).toBeNull();
+    expect(storedArchive(db, id, null, "plugin")).toEqual(first.plugin.bytes);
+  });
+  expect(await download("marketplace.json").text()).toBe(catalog);
+  withReleases(releaseFile(), true, (db) => {
+    changeRelease(db, "b", base, 1, { kind: "approve", market, review: second });
+    changeRelease(db, "a", base, 2, { kind: "deprecate", id, successor: second.id });
+    expect(releaseView(db).plugins).toHaveLength(2);
+    changeRelease(db, "a", base, 3, { kind: "rename", id, successor: second.id });
+    expect(releaseView(db).renames[id]).toBe(second.id);
+    changeRelease(db, "a", base, 4, { kind: "removal-policy", force: true });
+    changeRelease(db, "a", base, 5, { kind: "withdraw", id: second.id });
+    expect(db.prepare("SELECT count(*) FROM events").pluck().get()).toBe(6);
+  });
+  expect(await download("marketplace.json").json()).toMatchObject({
+    plugins: [],
+    renames: { [id]: null, [second.id]: null },
+    forceRemoveDeletedPlugins: true,
+  });
+  for (const name of [id, second.id]) {
+    expect(download(name + ".zip").status).toBe(404);
+    expect(download(name, version, "plugin.zip", etag).status).toBe(404);
+    expect(download(name, version, "marketplace.zip").status).toBe(404);
+  }
+  vi.stubEnv("OKF_PLUGIN_RELEASES", "");
+  expect(download("marketplace.json").status).toBe(404);
+}, 30000);
+
+it("keeps five versions and never reassigns a version after rollback", () => {
+  const market = {
+    name: "docs",
+    title: "Docs",
+    owner: "Owner",
+    description: "Plugins of Docs.",
+  };
+  withReleases(path.join(tempDir("retention"), "store.sqlite"), true, (db) => {
+    let id = "";
+    let previous = "";
+    for (let i = 0; i < 6; i++) {
+      const root = makeBundle({
+        "index.md":
+          '---\nokf_version: "0.3"\ntitle: Docs\ndescription: A library.\n---\n# Docs',
+        "task.md":
+          "---\ntype: OKF-Skill\ntitle: Task\ndescription: When to run.\n---\n# Task " + i,
+      });
+      const dir = tempDir("retention-index");
+      const restore = setIndex(dir, { docs: root });
+      try {
+        buildIndex(
+          [
+            {
+              name: "docs",
+              directory: "docs",
+              root,
+              source: "",
+              location: "docs",
+              commit: null,
+              rank: 0,
+            },
+          ],
+          path.join(dir, "index.sqlite"),
+        );
+        const [review] = reviewReleases(
+          listBundles(),
+          market,
+          { base },
+          releaseView(db).versions,
+        );
+        if (!review?.ok) throw Error(JSON.stringify(review));
+        id = review.id;
+        expect(review.version).toBe("1.0." + i);
+        changeRelease(db, "a", base, i, { kind: "approve", review, market });
+        if (i === 1) previous = review.plugin.sha256;
+      } finally {
+        restore();
+      }
+    }
+    expect(releaseView(db).history).toHaveLength(5);
+    expect(() =>
+      changeRelease(db, "a", base, 6, { kind: "rollback", id, version: "1.0.0" }),
+    ).toThrow("Version unavailable");
+    changeRelease(db, "a", base, 6, { kind: "rollback", id, version: "1.0.1" });
+    expect(sha256(storedArchive(db, id, null, "plugin")!)).toBe(previous);
+    expect(releaseView(db).versions.get(id)).toBe("1.0.6");
+  });
+});

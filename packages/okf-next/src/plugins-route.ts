@@ -65,7 +65,7 @@ const notFound = () =>
   });
 
 /** A zip file to download. The tag is its digest: an agent can ask whether it changed. */
-function archive(request: Request, data: Buffer, name: string): Response {
+export function pluginDownload(request: Request, data: Buffer, name: string): Response {
   const tag = `"${sha256(data)}"`;
   const headers = { etag: tag, "cache-control": "no-cache" };
   if (request.headers.get("if-none-match") === tag) {
@@ -124,7 +124,7 @@ export function pluginsRoute(options: PluginsRouteOptions) {
         );
       }
       if (file === PLUGIN_FILES.archive) {
-        return archive(
+        return pluginDownload(
           request,
           marketplaceArchive(loaded.marketplace, plugins, ctx),
           `${loaded.marketplace.name}.zip`,
@@ -133,7 +133,7 @@ export function pluginsRoute(options: PluginsRouteOptions) {
       const plugin = file.endsWith(".zip")
         ? plugins.find((p) => `${p.name}.zip` === file)
         : undefined;
-      return plugin ? archive(request, pluginArchive(plugin, ctx), file) : notFound();
+      return plugin ? pluginDownload(request, pluginArchive(plugin, ctx), file) : notFound();
     },
   };
 }

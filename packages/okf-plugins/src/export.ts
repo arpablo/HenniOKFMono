@@ -283,6 +283,7 @@ export function claudeMarketplace(
   plugins: readonly Plugin[],
   ctx: ExportContext,
   archiveUrl: ArchiveUrl,
+  digest: (plugin: Plugin) => string = (plugin) => sha256(pluginArchive(plugin, ctx)),
 ): object {
   return {
     name: info.name,
@@ -297,7 +298,7 @@ export function claudeMarketplace(
       source: {
         source: "archive",
         url: archiveUrl(plugin),
-        sha256: sha256(pluginArchive(plugin, ctx)),
+        sha256: digest(plugin),
       },
     })),
   };
@@ -332,7 +333,7 @@ export function singlePluginMarketplace(
   );
 }
 
-function assembleMarketplace(
+export function assembleMarketplace(
   info: MarketplaceInfo,
   plugins: readonly Plugin[],
   ctx: ExportContext,

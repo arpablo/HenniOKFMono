@@ -44,8 +44,11 @@ export type ReleaseReview = {
   | { ok: false; findings: ReleaseFinding[] }
   | {
       ok: true;
+      definition: Plugin;
+      files: Record<string, string>;
       fingerprint: string;
       sources: string[];
+      sourceHashes: Record<string, string>;
       plugin: Artifact;
       marketplace: Artifact;
     }
@@ -261,8 +264,11 @@ export function reviewReleases(
         ok: true,
         id,
         version,
+        definition: plugin,
+        files,
         fingerprint,
         sources: [...pages.keys()],
+        sourceHashes: Object.fromEntries(hashes),
         plugin: archive,
         marketplace,
       };
