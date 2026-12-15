@@ -489,7 +489,7 @@ On 2026-12-06:
 
 86. **The admin decides which bundles guests and users see** (2026-12-15):
     the user asked that the admin can set which bundles guests and users
-    may see, with agents treated like users. Determination HL.
+    may see, with agents treated like users. Determination HO.
 
 ## Determined by Claude, confirmed
 
