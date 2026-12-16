@@ -398,9 +398,7 @@ The viewer keeps personal lists in `apps/bundle-viewer/src/lib/reading-list.ts`.
 The actions are in `src/app/reading-actions.ts` and the browser tests in
 `apps/bundle-viewer/e2e/reading-tools.spec.ts`.
 
-The Tide overview uses `apps/bundle-viewer/src/components/tide-home.tsx`,
-`src/app/tide.css` and the generated illustration `public/tide-reader.webp`.
-The shared tokens live in `packages/okf-styles/src/variants.css`.
+The shared tokens of the layouts live in `packages/okf-styles/src/variants.css`.
 
 The viewer stores the featured selection through `src/lib/featured.ts`. `src/app/settings/featured-action.ts` holds `chooseFeatured()` for Settings and `toggleFeatured()` for the button on the start page of a bundle.
 The settings form and home banner use `src/components/feature-settings.tsx`

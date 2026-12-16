@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Layouts
-description: The four layouts, the editor for a layout of your own, the forms of safety boxes, and the layout a reader chooses for themselves.
+description: The layouts, the editor for a layout of your own, the forms of safety boxes, and the layout a reader chooses for themselves.
 tags: [publishing, features, layout, styles]
-generated: { by: claude-code/2.1.347, at: "2026-12-15T11:00:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-16T11:00:00Z" }
 ---
 
 # The layout for everyone
@@ -19,21 +19,9 @@ then the variable `OKF_STYLE` of the installation applies, or OKF.
 | OKF | light and technical with one blue accent, in the manner of okf.md, the default |
 | Standard | system font without serif, nearly black text, light grey areas, blue links, round corners |
 | Elegant | black header, titles in a fine serif, text without serif, a blue accent, square corners. Safety boxes start folded |
-| Tide | blue-grey cards with soft shadows, a dark sidebar and an illustrated home page |
 
 A card shows a sample of each layout. A click previews it at once, only
 for you, and **Apply for everyone** makes it the layout of the viewer.
-
-# The home page of Tide
-
-Tide gives the start page the form of a dashboard. A dark sidebar
-greets a signed-in reader by name and leads to the library, the
-favorites, the reading history, the graph, the tags, the types and the
-settings. The main area shows the bundle in focus with **Continue
-reading** and tiles with the numbers of bundles, pages, tags and types.
-The top tags, the pages per bundle and the folders and bundles follow.
-
-![The start page in the layout Tide, for a signed-in reader](../images/tide-home.png)
 
 # A layout of your own
 

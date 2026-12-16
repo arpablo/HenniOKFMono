@@ -19,6 +19,6 @@ meets the viewer, from the start page to the settings.
 * [Concepts with an id](concepts.md) - The OKF Structured Concept Profile in the viewer: the panel Concept, copies, translations, relations, revisions and the address of a concept.
 * [Plugins from skills](plugins.md) - How pages of the types OKF-Skill and OKF-Plugin become plugins for Claude Code and Codex, and where readers and agents get them.
 * [The MCP server](mcp.md) - Every tool an agent has, the resource of a page, the skill okf-reading, the open descriptions and the limits.
-* [Layouts](layouts.md) - The four layouts, the editor for a layout of your own, the forms of safety boxes, and the layout a reader chooses for themselves.
+* [Layouts](layouts.md) - The layouts, the editor for a layout of your own, the forms of safety boxes, and the layout a reader chooses for themselves.
 * [Accounts and sign-up](accounts.md) - Signing in with a password or a passkey, the page of the account, a forgotten password, signing up with e-mail and approval, and the management of accounts and API keys.
 * [Settings for the admin](settings.md) - Every page behind the gear: users, layout, status, sources, folders, extensions, guests and the bundle in focus.

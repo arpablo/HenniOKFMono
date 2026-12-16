@@ -4,7 +4,6 @@ import { readingLists } from "../lib/reading-list";
 import { currentPersonalStyle } from "@okfmono/okf-next/personal-style";
 import { appliedStyle, customStyles } from "@okfmono/okf-styles/store";
 import { LibraryHome } from "../components/library-home";
-import { TideHome } from "../components/tide-home";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { format } from "@okfmono/okf-react/i18n";
@@ -34,10 +33,9 @@ export default async function StartPage({
   const only = onlyBundle(loaded);
   // The own choice of a visitor counts, as on every other page.
   const { base } = appliedStyle(customStyles(), await currentPersonalStyle());
-  const tide = base === "tide";
   const collection = base === "prism" || base === "carbon" || base === "salvia";
   const feature = featuredBundle(loaded.library);
-  if (only && !collection && !tide && !feature) redirect(bundleAddress(only));
+  if (only && !collection && !feature) redirect(bundleAddress(only));
   const { library, tree } = loaded;
   const roots = tree.roots();
   const all = roots.length > 0 && (await searchParams).view === "all";
@@ -91,7 +89,7 @@ export default async function StartPage({
       )}
     </>
   );
-  const lists = tide || feature ? await readingLists(loaded) : null;
+  const lists = feature ? await readingLists(loaded) : null;
   const last = lists?.enabled ? lists.recent.find((row) => row.href) : null;
   const hero = feature ? <Panorama bundle={feature} t={t} last={last} /> : null;
   if (collection && n > 0)
@@ -99,12 +97,6 @@ export default async function StartPage({
       <LibraryHome layout={base} library={library} t={t} hero={hero}>
         {catalog}
       </LibraryHome>
-    );
-  if (tide && n > 0)
-    return (
-      <TideHome lists={lists} hero={hero} t={t} locale={locale} loaded={loaded}>
-        {catalog}
-      </TideHome>
     );
   return (
     <section className="mx-auto max-w-6xl px-4 py-10">

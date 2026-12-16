@@ -327,9 +327,9 @@ Keep history writes out of server rendering. A prefetch can render a page
 the reader never opens. Check consent again inside the write transaction
 because another tab may have paused recording.
 
-## Checking Tide (2026-12-13)
+## Checking a layout (2026-12-13)
 
-Use `OKF_STYLE=tide` on a test instance without a saved choice. A saved
+Use `OKF_STYLE=<id>` on a test instance without a saved choice. A saved
 layout takes precedence. Check section links in a short viewport so the
 first heading can scroll into the upper third of the screen.
 

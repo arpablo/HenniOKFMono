@@ -529,6 +529,13 @@ On 2026-12-06:
     designs that suit different bundles. Retire the warm cream palette
     and avoid tying the layouts to the espresso machine manuals.
 
+91. **Tide is removed** (2026-12-16). The user asked to delete the layout
+    Tide. Its token block, its start page, its illustration and its texts
+    go. The labels the other start pages shared with it stay under
+    `libraryHome`. A saved choice of Tide falls back to the default, and
+    a custom variant on the base Tide no longer passes the schema and is
+    skipped. Determination GO is void.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)

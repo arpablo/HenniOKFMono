@@ -141,16 +141,10 @@ export const en = {
     emptyText:
       "The library file names no source with a bundle that could be read. The page “About this viewer” names the reason.",
   },
-  tide: {
-    overview: "Overview",
+  libraryHome: {
     library: "Library",
     pages: "Pages",
     resume: "Continue reading",
-    browse: "Browse library",
-    next: "Your next read",
-    extent: "Pages per bundle",
-    popular: "Top tags",
-    hello: "Welcome",
   },
   home: {
     all: "All bundles",

@@ -142,16 +142,10 @@ export const de: Texts = {
     emptyText:
       "Die Bibliotheksdatei nennt keine Quelle mit einem lesbaren Bundle. Die Seite „Über diesen Viewer“ nennt den Grund.",
   },
-  tide: {
-    overview: "Übersicht",
+  libraryHome: {
     library: "Bibliothek",
     pages: "Seiten",
     resume: "Weiterlesen",
-    browse: "Bibliothek öffnen",
-    next: "Deine nächste Lektüre",
-    extent: "Seiten je Bundle",
-    popular: "Häufige Schlagwörter",
-    hello: "Willkommen",
   },
   home: {
     all: "Alle Bundles",
