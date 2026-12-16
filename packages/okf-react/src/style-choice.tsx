@@ -201,6 +201,8 @@ export function StyleChoice({
   const preview = style !== live;
   const [toDelete, setToDelete] = useState<Card | null>(null);
   const [chooseFailed, setChooseFailed] = useState(false);
+  // Choosing for everyone takes away the own choice (the server drops its cookie).
+  const [mine, setMine] = useState(own);
   useEffect(() => setShellDefaults(shell), [shell]);
   // Preview only in this tab. Restore the published selection on leave,
   // or the own choice of the admin where he has one.
@@ -209,8 +211,8 @@ export function StyleChoice({
     if (style !== live) return () => showStyle(live);
   }, [style, live]);
   useEffect(() => {
-    if (own) return () => showStyle(own);
-  }, [own]);
+    if (mine) return () => showStyle(mine);
+  }, [mine]);
   function select(id: string) {
     setChooseFailed(false);
     setStyle(id);
@@ -219,8 +221,11 @@ export function StyleChoice({
     if (!preview || saving) return;
     setSaving(true);
     const ok = await chooseStyle(style);
-    if (ok) setLive(style);
-    else setStyle(live);
+    if (ok) {
+      setLive(style);
+      setMine(null);
+      router.refresh();
+    } else setStyle(live);
     setChooseFailed(!ok);
     setSaving(false);
   }
@@ -229,9 +234,9 @@ export function StyleChoice({
 
   return (
     <>
-      {own && own !== live && (
+      {mine && mine !== live && (
         <p className="okf-notice" data-own-style>
-          {t.styles.adminOwn} {cards.find((c) => c.id === own)?.name}
+          {t.styles.adminOwn} {cards.find((c) => c.id === mine)?.name}
         </p>
       )}
       <fieldset className="okf-style-choice" disabled={saving}>

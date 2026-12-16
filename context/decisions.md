@@ -2362,3 +2362,20 @@ The next determination gets the letters HA.
   accounts database are no longer written or read, and nothing deletes
   them. The table keeps its check on the kind, so that an existing
   database needs no migration. A later cleanup can delete them.
+
+- **HU. The start page of a bundle follows the layout** (2026-12-16,
+  unconfirmed). The user saw no change on the start page after choosing
+  another layout. The start page of the library changed, the start page
+  of a bundle only took up the colours. In Prism, Carbon and Salvia the
+  start page of a bundle now takes up the head, the cards and the shapes
+  of the start page of the library: Prism a violet gradient, white cards
+  and the icons of the tools on glass tiles in the gradient of its
+  artwork, Carbon the dark panel with the photo fading into it and the
+  tools as a numbered dark strip with icons glowing in cyan on a dotted
+  grid, Salvia the green leaves, round buttons and fields and the icons
+  on patterned covers like its folder cards. The user found the first
+  icons did not fit the layouts. The user also saw no layout at all
+  after choosing Salvia for everyone: his own choice in the cookie
+  `okf-style` won in his browser. `PUT /api/style` now removes the own
+  choice of the admin who chooses for everyone. OKF, Standard and Elegant keep
+  the plain page. The photo of the bundle stays in every layout.

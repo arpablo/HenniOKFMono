@@ -103,6 +103,14 @@ test.describe("as an admin", () => {
         await home.getByRole("searchbox").press("Enter");
         await expect(page).toHaveURL(/search\?q=setup/);
         await page.setViewportSize({ width: 1280, height: 800 });
+        // The start page of a bundle takes up the layout too.
+        await page.goto("/bundles/lamp-manual");
+        await expect(page.locator(`[data-bundle-home].bundle-${id}`)).toBeVisible();
+        await accessible(page);
+      }
+      if (!["prism", "carbon", "salvia"].includes(id)) {
+        await page.goto("/bundles/lamp-manual");
+        await expect(page.locator("[data-bundle-home]")).not.toHaveAttribute("data-layout");
       }
       await page.goto(`${READ}/guide/setup`);
       await expect(page.locator("html")).toHaveAttribute("data-style", id);
@@ -114,6 +122,22 @@ test.describe("as an admin", () => {
       "data-header",
       "ground text muted accent",
     );
+  });
+
+  test("choosing for everyone takes away the own choice of the admin", async ({ page }) => {
+    const before = ((await (await page.request.get("/api/style")).json()) as { id: string }).id;
+    await page.request.put("/api/style/personal", { data: { id: "prism" } });
+    await page.goto(CHOICE);
+    await expect(page.locator("[data-own-style]")).toContainText("Prism");
+    await page.getByRole("radio", { name: /^Salvia/ }).check({ force: true });
+    await page.getByRole("button", { name: /Apply for everyone/ }).click();
+    await expect(page.locator('[data-style-card="salvia"]')).toContainText("Chosen");
+    await expect(page.locator("[data-own-style]")).toHaveCount(0);
+    expect((await page.context().cookies()).some((c) => c.name === "okf-style")).toBe(false);
+    await page.goto("/bundles/lamp-manual");
+    await expect(page.locator("html")).toHaveAttribute("data-style", "salvia");
+    await expect(page.locator("[data-bundle-home].bundle-salvia")).toBeVisible();
+    await page.request.put("/api/style", { data: { id: before } });
   });
 
   test("saves a variant of its own with a name in the header, then deletes it", async ({

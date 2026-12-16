@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ArrowUpRightIcon, BookOpenIcon } from "@heroicons/react/24/outline";
 import { Magnifier } from "@okfmono/okf-react/search-field";
+import type { CollectionLayout } from "../lib/layout";
 import type { LibraryState } from "../lib/library";
 import type { Texts } from "../i18n/en";
 
@@ -11,7 +12,7 @@ export function LibraryHome({
   hero,
   children,
 }: {
-  layout: "prism" | "carbon" | "salvia";
+  layout: CollectionLayout;
   library: LibraryState;
   t: Texts;
   hero: ReactNode;

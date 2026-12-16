@@ -486,7 +486,7 @@ export function sharedRoutes(styleInput: z.ZodType): RouteDefinition[] {
       description: "For the admin, with a session.",
       requestBody: { schema: StyleChoice },
       responses: {
-        "200": { description: "id." },
+        "200": { description: "id; the answer removes the cookie of the own choice." },
         "400": R.invalid,
         "401": R.unauthorized,
         "403": R.forbidden,

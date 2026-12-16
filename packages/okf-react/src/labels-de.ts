@@ -691,7 +691,7 @@ export const okfDe: OkfLabels = {
     everyoneMark: "Für alle",
     applyMine: "Für mich übernehmen",
     useEveryone: "Wie für alle",
-    adminOwn: "Du siehst sonst eine eigene Wahl:",
+    adminOwn: "„Für alle übernehmen“ entfernt deine eigene Wahl. Bis dahin siehst du:",
     chooseFailed: "Die Variante ließ sich nicht wählen. Es gilt weiter die bisherige.",
     sampleLabel: "Bundle",
     sampleTitle: "Das Mahlwerk reinigen",

@@ -52,6 +52,7 @@ import {
 } from "../lib/addresses";
 import { featuredBundle } from "../lib/featured";
 import type { Folder } from "../lib/folders";
+import type { CollectionLayout } from "../lib/layout";
 import type { Loaded } from "../lib/load";
 import { publishedList } from "../lib/published-plugins";
 import { readingLists } from "../lib/reading-list";
@@ -79,6 +80,7 @@ export async function BundleHome({
   loaded,
   folders,
   visibility,
+  layout = null,
   t,
 }: {
   bundle: BundleRow;
@@ -87,6 +89,8 @@ export async function BundleHome({
   folders: Folder[][];
   /** The outcome of saving the visibility here (`?visibility=`), or null. */
   visibility: "saved" | "error" | null;
+  /** The layout with a start page of its own that applies, which dresses this page alike. */
+  layout?: CollectionLayout | null;
   t: Texts;
 }) {
   const H = t.bundleHome;
@@ -205,13 +209,17 @@ export async function BundleHome({
     "flex items-center gap-2 text-xs font-semibold tracking-wider text-okf-muted uppercase";
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pt-6 pb-16 sm:pt-10" data-bundle-home={slug}>
+    <div
+      className={`mx-auto max-w-6xl px-4 pt-6 pb-16 sm:pt-10${layout ? " bundle-" + layout : ""}`}
+      data-bundle-home={slug}
+      data-layout={layout ?? undefined}
+    >
       {/* The head: what the bundle is, and the way into it. */}
       <header
         className={`${card} grid overflow-hidden lg:grid-cols-[minmax(0,1fr)_24rem]`}
         data-bundle-head
       >
-        <div className="min-w-0 p-6 wrap-anywhere sm:p-10">
+        <div className="bundle-intro min-w-0 p-6 wrap-anywhere sm:p-10">
           <p className="font-okf-mono text-xs tracking-wider text-okf-accent uppercase">
             {t.tiles.bundle}
           </p>
@@ -309,7 +317,7 @@ export async function BundleHome({
         <img
           src={bundle.cover ? mediaHrefOf(slug, bundle.cover) : BUNDLE_PHOTO}
           alt=""
-          className="order-first h-48 w-full bg-okf-surface object-cover sm:h-64 lg:order-none lg:h-full"
+          className="bundle-cover order-first h-48 w-full bg-okf-surface object-cover sm:h-64 lg:order-none lg:h-full"
         />
       </header>
 
@@ -329,7 +337,7 @@ export async function BundleHome({
                 title={`${tool.name}: ${tool.text}`}
                 className={`${card} group flex h-full items-center gap-3 p-3 sm:flex-col sm:items-start sm:p-4 transition-colors hover:border-okf-accent hover:bg-okf-accent-soft`}
               >
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-okf bg-okf-accent-soft text-okf-accent group-hover:bg-okf-canvas [&_.okf-icon]:size-5">
+                <span className="bundle-tool-icon flex size-10 shrink-0 items-center justify-center rounded-okf bg-okf-accent-soft text-okf-accent group-hover:bg-okf-canvas [&_.okf-icon]:size-5">
                   {tool.icon}
                 </span>
                 <span className="min-w-0 flex-1 sm:w-full">

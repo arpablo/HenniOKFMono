@@ -89,7 +89,11 @@ export function styleScriptRoute(prepare?: Prepare) {
   };
 }
 
-/** GET and PUT /api/style: the variant that applies for everyone. */
+/**
+ * GET and PUT /api/style: the variant that applies for everyone. A PUT also
+ * takes away the own choice of the admin who makes it, so that he sees what
+ * he chose.
+ */
 export function styleChoiceRoute(prepare?: Prepare) {
   return {
     async GET(): Promise<Response> {
@@ -103,7 +107,10 @@ export function styleChoiceRoute(prepare?: Prepare) {
       if (refused) return refused;
       try {
         const input = await body(request, STYLE_BODY_LIMITS.choice);
-        return json({ id: setChosenStyle((input as { id?: unknown } | null)?.id) });
+        const response = json({ id: setChosenStyle((input as { id?: unknown } | null)?.id) });
+        // Whoever chooses for everyone sees that choice: his own one goes.
+        response.headers.append("set-cookie", personalCookieHeader(request, null));
+        return response;
       } catch (error) {
         return answer(error);
       }

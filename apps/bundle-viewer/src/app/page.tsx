@@ -1,8 +1,6 @@
 import { featuredBundle } from "../lib/featured";
 import { Panorama } from "../components/panorama";
 import { readingLists } from "../lib/reading-list";
-import { currentPersonalStyle } from "@okfmono/okf-next/personal-style";
-import { appliedStyle, customStyles } from "@okfmono/okf-styles/store";
 import { LibraryHome } from "../components/library-home";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -12,6 +10,7 @@ import { Magnifier } from "@okfmono/okf-react/search-field";
 import { BundleCards, FolderCards } from "../components/tiles";
 import { getTexts } from "../i18n/server";
 import { bundleAddress } from "../lib/addresses";
+import { collectionLayout } from "../lib/layout";
 import { loadLibrary, onlyBundle } from "../lib/load";
 
 export const dynamic = "force-dynamic";
@@ -32,8 +31,8 @@ export default async function StartPage({
   if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
   const only = onlyBundle(loaded);
   // The own choice of a visitor counts, as on every other page.
-  const { base } = appliedStyle(customStyles(), await currentPersonalStyle());
-  const collection = base === "prism" || base === "carbon" || base === "salvia";
+  const layout = await collectionLayout();
+  const collection = layout !== null;
   const feature = featuredBundle(loaded.library);
   if (only && !collection && !feature) redirect(bundleAddress(only));
   const { library, tree } = loaded;
@@ -92,9 +91,9 @@ export default async function StartPage({
   const lists = feature ? await readingLists(loaded) : null;
   const last = lists?.enabled ? lists.recent.find((row) => row.href) : null;
   const hero = feature ? <Panorama bundle={feature} t={t} last={last} /> : null;
-  if (collection && n > 0)
+  if (layout && n > 0)
     return (
-      <LibraryHome layout={base} library={library} t={t} hero={hero}>
+      <LibraryHome layout={layout} library={library} t={t} hero={hero}>
         {catalog}
       </LibraryHome>
     );
