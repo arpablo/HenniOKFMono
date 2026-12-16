@@ -148,8 +148,8 @@ export function BundleGrid({
 
 /**
  * The cards of the start page: smaller than the tiles, without a photo of
- * their own kind. A card shows an image only where its folder has a cover
- * image or its bundle a cover, else a small symbol; then the name, a line
+ * their own kind. A folder card shows its cover image, else the photo of a
+ * folder; a bundle card its cover, else a small symbol; then the name, a line
  * that says what is inside, and the extent.
  */
 
@@ -284,7 +284,7 @@ export function FolderCards({
           <Card
             key={f.id}
             href={folderAddress(f.id)}
-            image={image ? folderImageAddress(f.id, image.version) : null}
+            image={image ? folderImageAddress(f.id, image.version) : FOLDER_PHOTO}
             symbol={<FolderSymbol />}
             title={f.name}
             description={f.description ?? (names.length ? contentsText(names, t) : null)}

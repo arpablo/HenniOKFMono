@@ -3,6 +3,12 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-16: folder photo on the start page
+
+A folder card of the start page shows the cover image of the folder, else
+the photo of a folder, in every layout, as the tiles do (decision 95).
+Bundle cards without a cover keep their symbol.
+
 ## 2026-12-16: no banner in the heads
 
 The heads of the library start page and of a bundle start page show no

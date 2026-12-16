@@ -567,6 +567,12 @@ On 2026-12-06:
     dark strip without a picture. The artwork stays only in the previews
     of the layouts under Settings.
 
+95. **Folder photo on the cards of the start page** (2026-12-16): the
+    user: folders on the start page get the folder picture, as in the
+    administration, in place of the icon. A folder card shows the cover
+    image of the folder, else the photo `/illustrations/folder.webp`, in
+    every layout. Bundles without a cover keep their symbol.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)

@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.347, at: "2026-12-16T16:10:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-16T18:00:00Z" }
 ---
 
 # What it is for
@@ -324,8 +324,9 @@ links to the reader's last available page below the banner.
 A card of the start page (`FolderCards`, `BundleCards` in
 `src/components/tiles.tsx`) is a small square, the name, a line of
 content and the extent ("1 folder · 2 bundles", "17 pages"). The square
-shows the cover image of a folder or the cover of a bundle where there is
-one, else a symbol of a folder or of a page; the line of content of a
+shows the cover image of a folder, else the photo of a folder as on the
+tiles (decision 95), and the cover of a bundle where there is one, else
+the symbol of a bundle; the line of content of a
 folder names its subfolders and then the titles of its bundles, up to
 three and then "and 2 more", that of a bundle its description. A folder
 with a `description` shows it in place of that line, on its card and on
