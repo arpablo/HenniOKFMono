@@ -70,8 +70,9 @@ test.describe("folders", () => {
     await page.getByRole("link", { name: /Lamp Manual/ }).click();
     await expect(page).toHaveURL(/\/bundles\/lamp-manual$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Lamp Manual");
-    const bar = page.getByRole("navigation", { name: "This bundle" });
-    await expect(bar.getByRole("link", { name: "Machines › Lamps" })).toBeVisible();
+    // The start page of the bundle names the folders it stands in.
+    const folders = page.getByRole("list", { name: "In folders" });
+    await expect(folders.getByRole("link", { name: "Machines › Lamps" })).toBeVisible();
   });
 
   test("an unknown folder or bundle is 404", async ({ page }) => {
@@ -170,8 +171,43 @@ test.describe("reading a bundle", () => {
 test.describe("reading a bundle in detail", () => {
   const R = "/bundles/lamp-manual/read";
 
-  test("the page of a bundle is its root index with the contents", async ({ page }) => {
+  test("the start page of a bundle leads to its contents and holds its tools", async ({
+    page,
+  }) => {
     await page.goto("/bundles/lamp-manual");
+    const home = page.locator("[data-bundle-home]");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Lamp Manual");
+    for (const name of ["Graph", "Tags", "Types", "Findings"])
+      await expect(
+        home.getByRole("link", { name: `${name} of the bundle`, exact: true }),
+      ).toBeVisible();
+    await expect(home.locator("[data-bundle-findings]")).toContainText("Conformant");
+    // A guest manages nothing and has no bookmarks.
+    await expect(home.locator("[data-bundle-manage]")).toHaveCount(0);
+    await expect(home.locator("[data-bundle-bookmarks]")).toHaveCount(0);
+    await accessible(page);
+    await home
+      .locator("[data-bundle-contents]")
+      .getByRole("link", { name: "Start reading" })
+      .click();
+    await expect(page).toHaveURL(/\/bundles\/lamp-manual\/read$/);
+    // Every page leads back to the start page, the root page too.
+    await expect(
+      page
+        .getByRole("navigation", { name: "Location in the bundle" })
+        .getByRole("link")
+        .first(),
+    ).toHaveAttribute("href", "/bundles/lamp-manual");
+    await expect(page.locator("[data-bundle-home-link]").first()).toHaveAttribute(
+      "href",
+      "/bundles/lamp-manual",
+    );
+    // The tools of the bundle no longer stand beside the contents.
+    await expect(page.locator(".okf-bundle-tools")).toHaveCount(0);
+  });
+
+  test("the root page of a bundle is its root index with the contents", async ({ page }) => {
+    await page.goto(R);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Lamp Manual");
     const toc = page.getByRole("navigation", { name: "Contents" });
     // Only the section of the current page stands open; the others fold.
@@ -395,7 +431,8 @@ test.describe("types", () => {
     const list = page.getByRole("list", { name: "Concepts of type Task" });
     await expect(list.locator(".okf-hit")).toHaveCount(5);
 
-    await page.goto("/bundles/lamp-manual/read/guide/setup");
+    // The types of one bundle stand on its start page.
+    await page.goto("/bundles/lamp-manual");
     await page.getByRole("link", { name: "Types of the bundle" }).click();
     await expect(page).toHaveURL(/\/types\?bundle=lamp-manual$/);
     await cloud.getByRole("link", { name: /^Task/ }).click();
@@ -516,12 +553,13 @@ test.describe("the findings of a bundle", () => {
 
   test("stand on a page of the bundle, by file, with a filter", async ({ page }) => {
     await page.goto("/bundles/faulty-okf");
-    // The bar of the bundle counts them, and the page names its own.
+    // The start page of the bundle counts them, and a page names its own.
     await expect(page.locator("[data-bundle-findings]")).toContainText("Errors 4");
     await expect(page.getByRole("link", { name: "Findings of the bundle" })).toHaveAttribute(
       "href",
       F,
     );
+    await page.goto("/bundles/faulty-okf/read");
     await page.getByRole("link", { name: /^Findings on this page: \d+$/ }).click();
     await expect(page).toHaveURL(new RegExp(`${F}#index\\.md$`));
     await expect(page.locator("h1")).toHaveText("Findings of Faulty OKF bundle");
@@ -557,7 +595,7 @@ test.describe("the findings of a bundle", () => {
     await expect(page.locator(".okf-findings-by-file")).toHaveCount(0);
     await expect(page.locator("#content")).toContainText("No findings.");
     await accessible(page);
-    await page.goto("/bundles/lamp-manual");
+    await page.goto("/bundles/lamp-manual/read");
     await expect(page.getByRole("link", { name: /^Findings on this page/ })).toHaveCount(0);
     expect((await page.goto("/bundles/nowhere/findings"))?.status()).toBe(404);
   });

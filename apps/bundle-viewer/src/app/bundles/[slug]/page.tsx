@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getPage, pageByRoute } from "@okfmono/okf-index/read";
-import { Comments } from "../../../components/comments";
+import { BundleHome } from "../../../components/bundle-home";
 import { NotConfiguredNotice } from "../../../components/notices";
-import { ReadingPage } from "../../../components/reading-page";
 import { getTexts } from "../../../i18n/server";
 import { bundleOf, loadLibrary } from "../../../lib/load";
-import { mapParam } from "../../../lib/addresses";
 
 export const dynamic = "force-dynamic";
 
@@ -17,31 +14,29 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const bundle = bundleOf(await loadLibrary(), decodeURIComponent((await params).slug));
-  return bundle ? { title: bundle.title } : {};
+  return bundle ? { title: bundle.title, description: bundle.description ?? undefined } : {};
 }
 
-/** The start of a bundle: its root `index.md`, or the start page of its outline. */
+/**
+ * The start page of a bundle: the ways into its pages, its tools and, for
+ * the admin, what concerns the bundle as a whole. Its root `index.md` is
+ * read under `/bundles/<slug>/read`.
+ */
 export default async function BundlePage({ params, searchParams }: Props) {
   const { locale, t } = await getTexts();
   const loaded = await loadLibrary(locale);
   if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
   const bundle = bundleOf(loaded, decodeURIComponent((await params).slug));
   if (!bundle) notFound();
-  const page =
-    pageByRoute(bundle.slug, "") ??
-    (bundle.startPage ? getPage(bundle.slug, bundle.startPage) : null);
   const folders = loaded.tree.of(bundle.slug).map((f) => loaded.tree.path(f.id));
-  const comments = page && (
-    <Comments bundle={bundle.slug} route={page.route} locale={locale} t={t} />
-  );
+  const asked = (await searchParams).visibility;
+  const visibility = asked === "saved" || asked === "error" ? asked : null;
   return (
-    <ReadingPage
+    <BundleHome
       bundle={bundle}
-      page={page}
+      loaded={loaded}
       folders={folders}
-      comments={comments}
-      map={mapParam(await searchParams)}
-      locale={locale}
+      visibility={visibility}
       t={t}
     />
   );

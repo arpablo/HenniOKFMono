@@ -3,7 +3,7 @@ type: Guide
 title: Start page and folders
 description: The start page with the bundle in focus, the cards of folders and bundles, the pages of folders, the welcome page and the page about the viewer.
 tags: [publishing, features, start-page, folders]
-generated: { by: claude-code/2.1.347, at: "2026-12-15T11:00:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-16T10:00:00Z" }
 ---
 
 # The start page
@@ -53,9 +53,10 @@ An admin chooses the bundle in focus in two ways.
 
 - On the page **Settings**, under **Featured bundle**, choose a bundle
   and **Apply for everyone**. A new choice replaces the old one.
-- On any page of a bundle, the button **Feature on home page** in the row
-  of actions puts that bundle in focus. **Remove from home page** takes
-  it away.
+- On the start page of a bundle, under **Manage**, the button **Feature
+  on home page** puts that bundle in focus. **Remove from home page**
+  takes it away. The same section sets who sees the bundle and leads to
+  its folders, sources and plugins.
 
 ![The start page with a bundle in focus](../images/featured.png)
 

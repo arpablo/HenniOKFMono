@@ -7,6 +7,7 @@ import { currentVisitor } from "@okfmono/okf-next/session";
 import { ensureInstance } from "../../lib/instance";
 import { loadLibrary } from "../../lib/load";
 import { featuredBundle, featureKey, setFeatured } from "../../lib/featured";
+import { bundleAddress } from "../../lib/addresses";
 
 export async function chooseFeatured(data: FormData) {
   await ensureInstance();
@@ -30,7 +31,7 @@ export async function chooseFeatured(data: FormData) {
   redirect("/");
 }
 
-/** Features the bundle of the page on the home page, or takes it off if it is featured. */
+/** Features a bundle on the home page from its start page, or takes it off if it is featured. */
 export async function toggleFeatured(slug: string, on: boolean) {
   if (typeof slug !== "string" || typeof on !== "boolean") return false;
   await ensureInstance();
@@ -51,6 +52,7 @@ export async function toggleFeatured(slug: string, on: boolean) {
   if (saved) {
     revalidatePath("/");
     revalidatePath("/settings");
+    revalidatePath(bundleAddress(slug));
   }
   return saved;
 }

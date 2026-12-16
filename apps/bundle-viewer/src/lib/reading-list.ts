@@ -112,9 +112,10 @@ export async function readingLists(loaded: Loaded) {
     const page = source && pageByRoute(bundle, route);
     const ref = identityOf(bundle, route);
     if (!page || ref.bundle !== row.bundle_ref || ref.page !== row.page_ref)
-      return { id: row.id, title: row.title, context: row.bundle, href: null };
+      return { id: row.id, bundle, title: row.title, context: row.bundle, href: null };
     return {
       id: row.id,
+      bundle,
       title: page.title,
       context: source.title,
       href: pageAddress(bundle, route, row.section),

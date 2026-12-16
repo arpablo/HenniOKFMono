@@ -261,7 +261,9 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `src/lib/search-scope.ts` | the folders and bundles of a search from an address, and the choices for `ScopePicker`: `Scope`, `readScope`, `scopeOptions` |
 | `src/i18n/en.ts`, `de.ts`, `server.ts` | the texts and the language: `en`, `Texts`, `de`, `LOCALE_COOKIE`, `localeOf`, `getLocale`, `getTexts`, `texts` |
 | `src/components/tiles.tsx` | `folderExtent`, `FolderGrid`, `BundleGrid` (the tiles of a folder page), `contentsText`, `FolderCards`, `BundleCards` (the cards of the start page) |
-| `src/components/reading-page.tsx` | `ReadingPage` in `ReadingLayout`, with the bar of the bundle (icon buttons to graph, tags, types, findings, and the counts of its findings) and its folders above the contents, the type and the tags of a page under its title, one row with every action of the page, and a place for the comments |
+| `src/components/bundle-home.tsx` | `BundleHome`, the start page of a bundle: contents, maps, tools, findings, plugins, the own bookmarks and comments, and "Manage" for the admin |
+| `src/components/feature-toggle.tsx` | `FeatureToggle`, the button of the admin on the start page of a bundle that features it on the home page (client) |
+| `src/components/reading-page.tsx` | `ReadingPage` in `ReadingLayout`, with the bar of the bundle (its title leading to its start page, the choice of maps) and its folders above the contents, the type and the tags of a page under its title, one row with every action of the page, and a place for the comments |
 | `src/components/embeds.tsx` | `embedder`, which sets the embeds of a page in for the renderer, and `embeddedPages`, the concepts a page takes in |
 | `src/lib/embed-view.ts` | the view of the embeds a reader chose, from the cookie `okf-embeds` |
 | `src/components/hazards.tsx` | `PageHazards`, the hazards of a concept as boxes above its body |
@@ -272,7 +274,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `src/components/header-search.tsx` | `HeaderSearch`, the search of the header, the open bundle or folder chosen at first (client) |
 | `src/app/settings/page.tsx` | the settings of the instance as tiles, for the admin |
 | `src/components/language-switch.tsx`, `notices.tsx` | `LanguageSwitch`; `NotConfiguredNotice`, `EmptyNotice` |
-| `src/app/` | `layout`, `page` (start), `folders/[id]`, `bundles/[slug]` with `read/[...route]`, `graph`, `tags` with `[tag]`, `types` with `[type]`, `search`, `about`, `welcome` with `welcome.css`, `not-found`, `actions`, `media/[slug]/[...path]/route`, `folder-image/[id]/route`, `api/graph/route`, `api/search/route`, `api/comments/route`, `api/comments/[id]/route`, `globals.css`; `account-actions`, `sign-in`, `account`, `users`, `favorites`, `comments`, `api/auth/[...all]/route`, `mcp/route`; `settings/styles` with `customize`, `style.js/route`, `api/style/route`, `api/styles/route`, `api/styles/[id]/route`; `llms.txt/route`, `agents.md/route`, `openapi.json/route`; `status`; `sync/route`; `settings/sources` with `actions`; `settings/folders` with `[id]` and `actions`; `settings/access` with `actions`; `settings/visibility` with `actions`; `layout` (the own style variant), `api/style/personal/route` |
+| `src/app/` | `layout`, `page` (start), `folders/[id]`, `bundles/[slug]` (the start page of a bundle) with `read/[[...route]]`, `graph`, `tags` with `[tag]`, `types` with `[type]`, `search`, `about`, `welcome` with `welcome.css`, `not-found`, `actions`, `media/[slug]/[...path]/route`, `folder-image/[id]/route`, `api/graph/route`, `api/search/route`, `api/comments/route`, `api/comments/[id]/route`, `globals.css`; `account-actions`, `sign-in`, `account`, `users`, `favorites`, `comments`, `api/auth/[...all]/route`, `mcp/route`; `settings/styles` with `customize`, `style.js/route`, `api/style/route`, `api/styles/route`, `api/styles/[id]/route`; `llms.txt/route`, `agents.md/route`, `openapi.json/route`; `status`; `sync/route`; `settings/sources` with `actions`; `settings/folders` with `[id]` and `actions`; `settings/access` with `actions`; `settings/visibility` with `actions`; `layout` (the own style variant), `api/style/personal/route` |
 | `public/illustrations/` | `folder.webp`, `bundle.webp`; `welcome/` with `home.webp`, `trust.webp`, `agents.webp` for the welcome page |
 | `scripts/manual-screenshots.mjs` | the screenshots of the handbooks in `manuals/` and, where it holds one of the same name, of the article and of the guide for publishers, plus the guide's own pictures (`npm run screenshots`) |
 | `scripts/viewer.mjs` | the quick start on one path, a bundle, a directory of bundles, a zip file or a library file (`npm run viewer -- <path>` in the root) |
@@ -400,7 +402,7 @@ The Tide overview uses `apps/bundle-viewer/src/components/tide-home.tsx`,
 `src/app/tide.css` and the generated illustration `public/tide-reader.webp`.
 The shared tokens live in `packages/okf-styles/src/variants.css`.
 
-The viewer stores the featured selection through `src/lib/featured.ts`. `src/app/settings/featured-action.ts` holds `chooseFeatured()` for Settings and `toggleFeatured()` for the button on a reading page.
+The viewer stores the featured selection through `src/lib/featured.ts`. `src/app/settings/featured-action.ts` holds `chooseFeatured()` for Settings and `toggleFeatured()` for the button on the start page of a bundle.
 The settings form and home banner use `src/components/feature-settings.tsx`
 and `src/components/panorama.tsx`. The generated fallback lives in
 `apps/bundle-viewer/public/illustrations/panorama.webp`.

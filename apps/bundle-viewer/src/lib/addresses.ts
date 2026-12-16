@@ -1,6 +1,7 @@
 /**
  * The addresses of this application. A bundle lives under
- * `/bundles/<slug>`: its root page there, every other page under
+ * `/bundles/<slug>`: its start page there, its root page under
+ * `/bundles/<slug>/read`, every other page under
  * `/bundles/<slug>/read/<route>`, its findings under
  * `/bundles/<slug>/findings`, its graph under `/graph?bundle=<slug>`;
  * its files under `/media/<slug>/<path>`. A folder is `/folders/<id>`.
@@ -13,7 +14,8 @@ export function bundleAddress(slug: string): string {
 }
 
 export function pageAddress(slug: string, route: string, fragment?: string | null): string {
-  const base = route ? `${bundleAddress(slug)}/read/${encodePath(route)}` : bundleAddress(slug);
+  const read = `${bundleAddress(slug)}/read`;
+  const base = route ? `${read}/${encodePath(route)}` : read;
   return fragment ? `${base}#${encodeURIComponent(fragment)}` : base;
 }
 

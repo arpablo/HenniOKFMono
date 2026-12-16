@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { decodeSegments } from "@okfmono/okf/addresses";
 import { commentsOnCopies, listComments } from "@okfmono/okf-comments/comments";
-import { extensionOn, pageByRoute } from "@okfmono/okf-index/read";
+import { extensionOn, getPage, pageByRoute } from "@okfmono/okf-index/read";
 import { bundleView } from "@okfmono/okf-index/view";
 import { currentVisitor } from "@okfmono/okf-next/session";
 import { Comments } from "../../../../../components/comments";
@@ -18,16 +18,24 @@ import { bundleOf, loadLibrary } from "../../../../../lib/load";
 export const dynamic = "force-dynamic";
 
 type Props = {
-  params: Promise<{ slug: string; route: string[] }>;
+  params: Promise<{ slug: string; route?: string[] }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-/** The address is looked up in the index; it never becomes a file path. */
+/**
+ * The address is looked up in the index; it never becomes a file path.
+ * Without a route it is the root `index.md`, or the start page of the
+ * outline of a bundle without one.
+ */
 async function find(params: Props["params"], locale?: string) {
   const loaded = await loadLibrary(locale);
-  const { slug, route } = await params;
+  const { slug, route = [] } = await params;
   const bundle = bundleOf(loaded, decodeURIComponent(slug));
-  const page = bundle ? pageByRoute(bundle.slug, decodeSegments(route)) : null;
+  const at = decodeSegments(route);
+  const page = !bundle
+    ? null
+    : (pageByRoute(bundle.slug, at) ??
+      (at === "" && bundle.startPage ? getPage(bundle.slug, bundle.startPage) : null));
   return { loaded, bundle, page };
 }
 

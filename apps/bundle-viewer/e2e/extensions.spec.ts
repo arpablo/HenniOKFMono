@@ -90,7 +90,8 @@ test.describe("as an admin", () => {
       "Prune the roses",
     ]);
     await accessible(page);
-    // The hazards of the bundle, from its bar.
+    // The hazards of the bundle, from its start page.
+    await page.goto("/bundles/garden-guide");
     await page.getByRole("link", { name: "Hazards of the bundle" }).click();
     await expect(page).toHaveURL(/\/bundles\/garden-guide\/hazards$/);
     await expect(page.locator("[data-hazard]")).toHaveCount(1);

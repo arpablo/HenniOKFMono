@@ -34,17 +34,14 @@ test.describe("the head of a reading page for an admin", () => {
     const chips = page.getByRole("list", { name: "Type and keywords" });
     await expect(chips.getByRole("listitem").first()).toHaveText("Task");
     await expect(chips.getByRole("link", { name: "Pages with the tag lamp" })).toBeVisible();
-    for (const name of [
-      "Bookmark",
-      "Comment on the whole concept",
-      "Page details",
-      "Feature on home page",
-    ])
+    for (const name of ["Bookmark", "Comment on the whole concept", "Page details"])
       await expect(row.getByRole("button", { name, exact: true })).toBeVisible();
     expect(await oneRow(page)).toBe(true);
     // No second row of tools stands between the title and the tags.
-    await expect(page.locator("article.okf-page .okf-button")).toHaveCount(2);
-    await expect(row.locator(".okf-button")).toHaveCount(2);
+    await expect(page.locator("article.okf-page .okf-button")).toHaveCount(1);
+    await expect(row.locator(".okf-button")).toHaveCount(1);
+    // The bundle is featured on its start page, not on each of its pages.
+    await expect(row.getByRole("button", { name: "Feature on home page" })).toHaveCount(0);
 
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(row.getByRole("button", { name: "Bookmark", exact: true })).toBeVisible();

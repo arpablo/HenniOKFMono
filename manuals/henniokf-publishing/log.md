@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-16
+* **Update**: [The reading page](features/reading-page.md), [Findings](features/findings.md) and [Tags, types and the graph](features/tags-types-graph.md) name the start page of a bundle as the place of its tools. [Start page and folders](features/start-page-and-folders.md) features a bundle from its start page.
+
 ## 2026-12-15
 * **Update**: [Agents and plugins](agents-and-plugins.md) says that an admin approves a plugin before the viewer offers it.
 * **Update**: [Plugins from skills](features/plugins.md) describes the approval of a plugin, its versions and the page of one plugin.
