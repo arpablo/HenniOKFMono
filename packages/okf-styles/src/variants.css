@@ -279,32 +279,32 @@
   padding: clamp(0.9rem, 3vw, 2.5rem);
 }
 
-[data-style="crema"] {
-  --color-okf-canvas: #fcf7ed;
-  --color-okf-surface: #f5ebda;
-  --color-okf-line: #d9c6ae;
-  --color-okf-ink: #382015;
-  --color-okf-text: #50382b;
-  --color-okf-muted: #725443;
-  --color-okf-faint: #967963;
-  --color-okf-accent: #973e1b;
-  --color-okf-accent-hover: #772908;
-  --color-okf-accent-soft: #f6e0cb;
-  --color-okf-code: #302018;
-  --color-okf-code-ink: #fcf7ed;
-  --color-okf-human: #206149;
-  --color-okf-machine: #863c1a;
-  --color-okf-unverified: #714f40;
-  --color-okf-lifecycle: #784611;
-  --color-okf-error: #9c2121;
-  --color-okf-warning: #784611;
-  --color-okf-info: #725443;
-  --font-okf-display: Georgia, "Times New Roman", serif;
+[data-style="prism"] {
+  --color-okf-canvas: #f5f7ff;
+  --color-okf-surface: #ffffff;
+  --color-okf-line: #d6dcf0;
+  --color-okf-ink: #101d42;
+  --color-okf-text: #293653;
+  --color-okf-muted: #4e5e7b;
+  --color-okf-faint: #6c7a99;
+  --color-okf-accent: #3844ca;
+  --color-okf-accent-hover: #2531a3;
+  --color-okf-accent-soft: #e7ebff;
+  --color-okf-code: #111e3b;
+  --color-okf-code-ink: #e7ebff;
+  --color-okf-human: #126249;
+  --color-okf-machine: #334ab9;
+  --color-okf-unverified: #44557a;
+  --color-okf-lifecycle: #884710;
+  --color-okf-error: #b22041;
+  --color-okf-warning: #81470e;
+  --color-okf-info: #475875;
+  --font-okf-display: "Space Grotesk Variable", system-ui, sans-serif;
   --font-okf-body: "Inter Variable", system-ui, sans-serif;
   --font-okf-mono: "JetBrains Mono Variable", monospace;
-  --radius-okf-sm: 0.125rem;
-  --radius-okf: 0.25rem;
-  --radius-okf-lg: 0.375rem;
+  --radius-okf-sm: 0.5rem;
+  --radius-okf: 0.875rem;
+  --radius-okf-lg: 1.125rem;
   --leading-okf-body: 1.7;
 }
 
@@ -316,11 +316,11 @@
   --color-okf-text: #30393c;
   --color-okf-muted: #515d63;
   --color-okf-faint: #757e83;
-  --color-okf-accent: #9b390b;
-  --color-okf-accent-hover: #782604;
-  --color-okf-accent-soft: #f8e5d9;
+  --color-okf-accent: #006184;
+  --color-okf-accent-hover: #004961;
+  --color-okf-accent-soft: #d6f1fc;
   --color-okf-code: #15191c;
-  --color-okf-code-ink: #fff3e8;
+  --color-okf-code-ink: #e5f7ff;
   --color-okf-human: #136046;
   --color-okf-machine: #284e74;
   --color-okf-unverified: #515d63;
@@ -366,16 +366,12 @@
   --leading-okf-body: 1.7;
 }
 
-:root[data-style="crema"]:not([data-heading-weight]) :is(h1, h2, h3),
-[data-style="crema"].okf-style-sample .okf-style-sample__title {
-  font-weight: 400;
+:root[data-style="prism"] .okf-page h1 {
+  letter-spacing: -0.04em;
+  text-wrap: balance;
 }
-:root[data-style="crema"] .okf-page {
-  border-top: 4px double var(--color-okf-accent);
-  padding-top: 1.5rem;
-}
-:root[data-style="crema"] .site-brand {
-  font-style: italic;
+:root[data-style="prism"] .okf-page :is(pre, img) {
+  border-radius: var(--radius-okf);
 }
 :root[data-style="carbon"] .okf-page h1 {
   border-inline-start: 0.2em solid var(--color-okf-accent);

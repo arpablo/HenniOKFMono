@@ -3,7 +3,7 @@ type: Guide
 title: Layout
 description: Choosing the style variant for everyone, and making one of your own.
 tags: [manual, admins, layout, styles]
-generated: { by: openai:codex, at: "2026-12-16T09:28:00Z" }
+generated: { by: openai:codex, at: "2026-12-16T09:36:00Z" }
 ---
 
 # Choosing a variant
@@ -19,9 +19,9 @@ page, for everyone.
 | Standard | system font without serif, nearly black text, light grey areas, blue links, round corners |
 | Elegant | black header, titles in a fine serif, text without serif, a blue accent, square corners |
 | Tide | blue cards, an illustrated overview and a sidebar |
-| Crema | an espresso pour, ivory paper, terracotta links and a directory in two columns |
-| Carbon | a pressure gauge, a graphite search panel, copper accents and a numbered list |
-| Salvia | three cups, a sage green search area and a gallery of covers |
+| Prism | blue and violet layers, a sans serif title and a directory in two columns |
+| Carbon | a graphite search panel, cyan waves and a numbered list |
+| Salvia | a mint green search area and a gallery of covers |
 
 Until a variant is chosen, `OKF_STYLE` of the installation applies.
 

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" fill="none">
+  <defs>
+    <linearGradient id="glass" x2="1" y2=".6">
+      <stop stop-color="#7df4ff"/><stop offset=".45" stop-color="#509fff"/><stop offset="1" stop-color="#7342f9"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#2650ee"/><stop offset=".48" stop-color="#78ceff"/><stop offset=".51" stop-color="#4145ef"/><stop offset="1" stop-color="#5221c6"/>
+    </linearGradient>
+    <linearGradient id="shine" x2=".95" y2=".4">
+      <stop stop-color="white" stop-opacity=".85"/><stop offset=".48" stop-color="white" stop-opacity=".05"/><stop offset="1" stop-color="#efceff" stop-opacity=".6"/>
+    </linearGradient>
+    <radialGradient id="shade"><stop stop-color="#521cd6" stop-opacity=".35"/><stop offset="1" stop-color="#6f45ff" stop-opacity="0"/></radialGradient>
+    <path id="face" d="M111 93Q87 105 111 117L254 190Q277 202 301 190L447 117Q471 105 447 93L301 20Q277 8 254 20Z"/>
+    <g id="layer">
+      <use href="#face" fill="url(#edge)" y="8"/>
+      <use href="#face" fill="url(#glass)" stroke="#d4f7ff" stroke-width="2"/>
+      <use href="#face" fill="url(#shine)"/>
+    </g>
+    <pattern id="grid" width="72" height="36" patternUnits="userSpaceOnUse">
+      <path d="M0 0L72 36M0 36L72 0" stroke="#6677d5" stroke-opacity=".18"/>
+    </pattern>
+    <radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+    <mask id="soft"><ellipse cx="280" cy="197" rx="280" ry="176" fill="url(#fade)"/></mask>
+  </defs>
+  <rect width="560" height="360" fill="url(#grid)" mask="url(#soft)"/>
+  <ellipse cx="280" cy="292" rx="227" ry="64" fill="url(#shade)"/>
+  <use href="#layer" y="126"/>
+  <use href="#layer" y="71" opacity=".85"/>
+  <use href="#layer" y="16" opacity=".76"/>
+  <g stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(280 118) scale(1 .52) rotate(45)">
+    <rect x="-45" y="-56" width="90" height="112" rx="12"/><path d="M-21 -23H21M-21 0H21M-21 23H6"/>
+  </g>
+  <g fill="#4a54ee"><circle cx="87" cy="212" r="5"/><circle cx="449" cy="73" r="4"/></g>
+  <path d="M87 212V150M449 73v-36" stroke="#4a54ee" stroke-dasharray="3 5"/>
+</svg>

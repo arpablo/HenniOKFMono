@@ -42,7 +42,7 @@ describe("the shipped variants", () => {
       "standard",
       "elegant",
       "tide",
-      "crema",
+      "prism",
       "carbon",
       "salvia",
     ]);
@@ -51,7 +51,7 @@ describe("the shipped variants", () => {
       "Standard",
       "Elegant",
       "Tide",
-      "Crema",
+      "Prism",
       "Carbon",
       "Salvia",
     ]);

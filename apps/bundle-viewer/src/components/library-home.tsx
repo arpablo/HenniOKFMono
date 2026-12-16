@@ -4,16 +4,14 @@ import { Magnifier } from "@okfmono/okf-react/search-field";
 import type { LibraryState } from "../lib/library";
 import type { Texts } from "../i18n/en";
 
-const photos = { crema: "shot", carbon: "pressure-gauge", salvia: "comparison" };
-
-export function CoffeeHome({
+export function LibraryHome({
   layout,
   library,
   t,
   hero,
   children,
 }: {
-  layout: keyof typeof photos;
+  layout: "prism" | "carbon" | "salvia";
   library: LibraryState;
   t: Texts;
   hero: ReactNode;
@@ -21,18 +19,18 @@ export function CoffeeHome({
 }) {
   const pages = library.bundles.reduce((sum, b) => sum + b.concepts + b.otherPages, 0);
   return (
-    <main className={"coffee coffee-" + layout}>
-      <div className="coffee-head">
-        <div className="coffee-art">
+    <main className={"collection library-" + layout}>
+      <div className="library-head">
+        <div className="library-art">
           <img
-            className="coffee-photo"
-            src={"/coffee/" + photos[layout] + ".jpg"}
+            className="library-artwork"
+            src={"/layouts/" + layout + ".svg"}
             alt=""
             fetchPriority="high"
           />
         </div>
-        <div className="coffee-intro">
-          <p className="coffee-label">
+        <div className="library-intro">
+          <p className="library-label">
             <BookOpenIcon aria-hidden="true" />
             {t.tide.library}
           </p>
@@ -47,7 +45,7 @@ export function CoffeeHome({
           </form>
         </div>
       </div>
-      <div className="coffee-index">
+      <div className="library-index">
         <p>
           <strong>{library.bundles.length}</strong> {t.home.bundles}
         </p>
@@ -68,7 +66,7 @@ export function CoffeeHome({
         </a>
       </div>
       {hero}
-      <div className="coffee-shelf">{children}</div>
+      <div className="library-shelf">{children}</div>
     </main>
   );
 }

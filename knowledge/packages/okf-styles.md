@@ -1,9 +1,9 @@
 ---
 type: Package
 title: "@okfmono/okf-styles"
-description: The style variants of an application - the shipped variants OKF, Standard, Elegant, Tide, Crema, Carbon and Salvia with their token blocks, three font files, the values of a custom variant and their checks, the CSS and the script that set a variant on the page, and the storage of the custom variants and of the choice of the admin, and what applies with the own choice of a visitor.
+description: The style variants of an application - the shipped variants OKF, Standard, Elegant, Tide, Prism, Carbon and Salvia with their token blocks, three font files, the values of a custom variant and their checks, the CSS and the script that set a variant on the page, and the storage of the custom variants and of the choice of the admin, and what applies with the own choice of a visitor.
 tags: [package, styles, design, fonts, tailwind]
-generated: { by: openai:codex, at: "2026-12-16T09:28:00Z" }
+generated: { by: openai:codex, at: "2026-12-16T09:36:00Z" }
 ---
 
 # What it is for
@@ -56,9 +56,9 @@ configures the storage.
 | `standard` | Standard | warm grey ground, larger corners, round buttons |
 | `elegant` | Elegant | a serif for headings at normal weight, no corners, a dark header |
 | `tide` | Tide | blue cards, an illustrated overview and a sidebar |
-| `crema` | Crema | an espresso pour, ivory paper, terracotta links and a directory in two columns |
-| `carbon` | Carbon | a pressure gauge, a graphite search panel, copper accents and a numbered list |
-| `salvia` | Salvia | three cups, a sage green search area and a gallery of covers |
+| `prism` | Prism | blue and violet layers, a sans serif title and a directory in two columns |
+| `carbon` | Carbon | a graphite search panel, cyan waves and a numbered list |
+| `salvia` | Salvia | a mint green search area and a gallery of covers |
 
 A custom variant has an identifier (lowercase letters, digits and single
 hyphens, at most 40 characters, not a shipped one), a name, a shipped

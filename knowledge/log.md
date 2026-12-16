@@ -1,7 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-16
-* The [Viewer](apps/bundle-viewer.md) adds Crema, Carbon and Salvia to the [shipped layouts](packages/okf-styles.md).
+* The [Viewer](apps/bundle-viewer.md) adds Prism, Carbon and Salvia to the [shipped layouts](packages/okf-styles.md).
 
 ## 2026-12-15
 * **Update**: which bundles guests and signed-in accounts see (decision 88, determination HO). [@okfmono/okf-index](packages/okf-index.md) gains the module `scope`, `bundleVisible()` and `hiddenBundles()`, [@okfmono/okf-next](packages/okf-next.md) the module `bundle-visibility`, and the resolver of [@okfmono/okf-comments](packages/okf-comments.md) names the hidden bundles. The [OKF Viewer](apps/bundle-viewer.md) gains `/settings/visibility` and runs every page, route and action with the scope of its account.

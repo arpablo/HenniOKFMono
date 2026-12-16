@@ -1,7 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-16
-* [Layout](admins/layout.md) describes the three new layouts with photographs from the Fina S1 manual.
+* [Layout](admins/layout.md) describes the three new layouts for mixed libraries.
 
 ## 2026-12-15
 * [Skills as plugins](llms/plugins.md) describes plugins as approved releases only, with the steps of an approval for an admin. The export without approval is gone.

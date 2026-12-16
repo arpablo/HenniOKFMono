@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 320" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="mint" x1="0" x2=".9" y2="1">
+      <stop stop-color="#a7e8d0"/><stop offset=".47" stop-color="#e6f9ee"/><stop offset="1" stop-color="#b5ecdd"/>
+    </linearGradient>
+    <linearGradient id="leaf" x2="1" y2=".3">
+      <stop stop-color="#36bb95"/><stop offset="1" stop-color="#ecffab" stop-opacity=".45"/>
+    </linearGradient>
+    <g id="fold">
+      <path d="M-50 -40C335 50 38 205 330 370H-50Z" fill="url(#leaf)" opacity=".55"/>
+      <path d="M-50 30C221 94 13 287 289 370H-50Z" fill="url(#leaf)" opacity=".8"/>
+      <path d="M-50 126C116 107 56 319 211 370H-50Z" fill="url(#leaf)"/>
+      <path d="M-40 65C258 30 55 320 346 342M-100 -59C372 70 86 274 291 374" stroke="#fff" opacity=".7"/>
+    </g>
+  </defs>
+  <rect width="1152" height="320" fill="url(#mint)"/>
+  <use href="#fold"/><use href="#fold" transform="rotate(180 576 160)"/>
+</svg>

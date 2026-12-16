@@ -1,32 +1,31 @@
-/* The photographs ship with the layout. They require no access to a library. */
-.coffee {
+.collection {
   max-width: 75rem;
   margin: 0 auto;
   padding: clamp(1rem, 3vw, 2.25rem) clamp(1rem, 3vw, 1.5rem);
   overflow-wrap: anywhere;
 }
-.coffee-head {
+.library-head {
   display: grid;
   grid-template-columns: 55% 45%;
   align-items: center;
   position: relative;
   isolation: isolate;
 }
-.coffee-art {
+.library-art {
   position: absolute;
   inset: 0 0 0 55%;
   overflow: hidden;
   z-index: -1;
 }
-.coffee-photo {
+.library-artwork {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.coffee-intro {
+.library-intro {
   padding: 3.25rem 3.5rem 3.25rem 0;
 }
-.coffee-label {
+.library-label {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -35,10 +34,10 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-.coffee-label svg {
+.library-label svg {
   width: 1.4rem;
 }
-.coffee h1 {
+.collection h1 {
   font-size: clamp(2.6rem, 6vw, 5rem);
   font-weight: 600;
   line-height: 1.04;
@@ -46,7 +45,7 @@
   margin: 1rem 0 2rem;
   text-wrap: balance;
 }
-.coffee form {
+.collection form {
   display: flex;
   align-items: center;
   padding: 0.32rem;
@@ -55,20 +54,20 @@
   border: 1px solid var(--color-okf-line);
   border-radius: var(--radius-okf);
 }
-.coffee form svg {
+.collection form svg {
   flex: none;
   margin-inline: 0.75rem;
   width: 1.2rem;
 }
-.coffee input {
+.collection input {
   min-width: 0;
   width: 100%;
   padding: 0.6rem 0;
 }
-.coffee input::placeholder {
+.collection input::placeholder {
   color: var(--color-okf-muted);
 }
-.coffee form button {
+.collection form button {
   white-space: nowrap;
   background: var(--color-okf-accent);
   color: var(--color-okf-canvas);
@@ -76,10 +75,10 @@
   padding: 0.75rem 1.3rem;
   font-weight: 600;
 }
-.coffee form button:hover {
+.collection form button:hover {
   background: var(--color-okf-accent-hover);
 }
-.coffee-index {
+.library-index {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -89,34 +88,34 @@
   border-block: 1px solid var(--color-okf-line);
   font-size: 0.9rem;
 }
-.coffee-index p {
+.library-index p {
   color: var(--color-okf-muted);
 }
-.coffee-index strong {
+.library-index strong {
   color: var(--color-okf-ink);
   margin-right: 0.25rem;
 }
-.coffee-index a {
+.library-index a {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
   font-weight: 500;
   color: var(--color-okf-accent);
 }
-.coffee-index a:first-of-type {
+.library-index a:first-of-type {
   margin-left: auto;
 }
-.coffee-index a:hover {
+.library-index a:hover {
   text-decoration: underline;
 }
-.coffee-index svg {
+.library-index svg {
   width: 1rem;
 }
-.coffee-shelf nav {
+.library-shelf nav {
   gap: 1.55rem;
   margin-bottom: 1.6rem;
 }
-.coffee-shelf nav a {
+.library-shelf nav a {
   padding: 0.55rem 0;
   border: 0;
   background: none;
@@ -125,22 +124,22 @@
   border-radius: 0;
   border-bottom: 3px solid transparent;
 }
-.coffee-shelf nav :is(a:hover, a[aria-current="page"]) {
+.library-shelf nav :is(a:hover, a[aria-current="page"]) {
   border-color: var(--color-okf-accent);
   color: var(--color-okf-accent);
 }
-.coffee .catalog-card {
+.collection .catalog-card {
   position: relative;
 }
-.coffee .catalog-cover {
+.collection .catalog-cover {
   color: var(--color-okf-accent);
   background: var(--color-okf-accent-soft);
 }
-.coffee .catalog-card h3 {
+.collection .catalog-card h3 {
   font-size: 1.18rem;
   padding-right: 1rem;
 }
-.coffee .catalog-card::after {
+.collection .catalog-card::after {
   content: "";
   position: absolute;
   right: 1rem;
@@ -160,101 +159,78 @@
     20% 21%
   );
 }
-.coffee .catalog-card:hover {
+.collection .catalog-card:hover {
   background: var(--color-okf-surface);
 }
 
-/* Crema pairs a photographic arch with an editorial two-column index. */
-.coffee-crema .coffee-art {
-  border-radius: 48% 48% 0 0 / 68% 68% 0 0;
-  background: #f1dbc4;
+/* Prism */
+.library-prism .library-head {
+  background:
+    radial-gradient(ellipse at 87% 35%, #d1ebff, transparent 54%),
+    linear-gradient(115deg, #eef2ff, #dcdfff);
+  border-radius: var(--radius-okf-lg);
+  overflow: hidden;
 }
-.coffee-crema .coffee-photo {
-  mix-blend-mode: multiply;
-  filter: contrast(1.06) brightness(1.05);
+.library-prism .library-intro {
+  padding: clamp(1.25rem, 3.8vw, 3.5rem);
 }
-.coffee-crema .coffee-art::after {
-  content: "";
-  position: absolute;
-  inset: 0.65rem;
-  border-radius: inherit;
-  border: 1px solid #fff9ebad;
+.library-prism .library-artwork {
+  object-fit: contain;
 }
-.coffee-crema h1 {
-  font-style: italic;
-  font-size: clamp(3rem, 7vw, 6rem);
-  letter-spacing: -0.05em;
+.library-prism form {
+  box-shadow: 0 10px 24px #3844ca12;
 }
-.coffee-crema form {
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid currentColor;
-  padding: 0.25rem 0 0.65rem;
+.library-prism .catalog-card {
+  background: var(--color-okf-surface);
+  padding: 1.35rem;
+  box-shadow: 0 4px 12px #24359006;
 }
-.coffee-crema form svg {
-  margin-left: 0;
+.library-prism .catalog-cover {
+  width: 4.5rem;
+  height: 4.5rem;
 }
-.coffee-crema .coffee-index {
-  border-top: 4px double var(--color-okf-line);
+.library-prism li:nth-child(3n + 2) .catalog-cover:not(:has(img)) {
+  background: #d7f6fe;
+  color: #006184;
 }
-.coffee-crema .catalog-grid {
-  column-gap: 3rem;
-  row-gap: 0;
+.library-prism li:nth-child(3n) .catalog-cover:not(:has(img)) {
+  background: #eee5ff;
+  color: #6536c4;
 }
-.coffee-crema .catalog-card {
-  border: 0;
-  border-top: 1px solid var(--color-okf-line);
-  border-radius: 0;
-  padding: 1.5rem 0;
+.library-prism .catalog-card h3 {
+  padding-right: 1.25rem;
 }
-.coffee-crema .catalog-cover {
-  width: 4.75rem;
-  height: 5.5rem;
-}
-.coffee-crema .catalog-card h3 {
-  font-size: 1.55rem;
-  line-height: 1.1;
-  padding-right: 2rem;
-}
-.coffee-crema .catalog-card::after {
-  top: 1.3rem;
-  right: 0.45rem;
-}
-
 /* Carbon uses a dark instrument panel and a numbered directory. */
-.coffee-carbon {
-  --panel: #191e21;
-  --copper: #ffac73;
-  --light: #fff8ee;
+.library-carbon {
+  --panel: #0b1626;
+  --cyan: #60e9ff;
+  --light: #f5fbff;
 }
-.coffee-carbon .coffee-head {
+.library-carbon .library-head {
   background: var(--panel);
   border-radius: var(--radius-okf-lg) var(--radius-okf-lg) 0 0;
   overflow: hidden;
 }
-.coffee-carbon .coffee-art {
+.library-carbon .library-art {
   inset: 0 0 0 47%;
 }
-.coffee-carbon .coffee-art::after {
+.library-carbon .library-art::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(90deg, var(--panel), transparent 42%);
 }
-.coffee-carbon .coffee-photo {
-  filter: contrast(1.25) brightness(0.77) sepia(0.24);
-}
-.coffee-carbon .coffee-intro {
+.library-carbon .library-intro {
   padding: clamp(1.3rem, 4vw, 3.5rem);
 }
-.coffee-carbon h1 {
+.library-carbon h1 {
   color: var(--light);
   font-weight: 700;
 }
-.coffee-carbon .coffee-label {
-  color: var(--copper);
+.library-carbon .library-label {
+  color: var(--cyan);
 }
-.coffee-carbon .coffee-index {
+.library-carbon .library-index {
   margin-top: 0;
   padding: 1.2rem clamp(1.3rem, 4vw, 3.5rem);
   background: var(--panel);
@@ -262,99 +238,94 @@
   border-bottom: 0;
   border-radius: 0 0 var(--radius-okf-lg) var(--radius-okf-lg);
 }
-.coffee-carbon .coffee-index :is(p, strong) {
+.library-carbon .library-index :is(p, strong) {
   color: var(--light);
 }
-.coffee-carbon .coffee-index a {
-  color: var(--copper);
+.library-carbon .library-index a {
+  color: var(--cyan);
 }
-.coffee-carbon .coffee-index a:focus-visible {
-  outline-color: var(--copper);
+.library-carbon .library-index a:focus-visible {
+  outline-color: var(--cyan);
 }
-.coffee-carbon .catalog-grid {
+.library-carbon .catalog-grid {
   grid-template-columns: 1fr;
   gap: 0;
   counter-reset: entry;
 }
-.coffee-carbon .catalog-card {
+.library-carbon .catalog-card {
   align-items: center;
   padding: 1rem 2.8rem 1rem 0.7rem;
   border: 0;
   border-bottom: 1px solid var(--color-okf-line);
   border-radius: 0;
 }
-.coffee-carbon .catalog-card::before {
+.library-carbon .catalog-card::before {
   counter-increment: entry;
   content: counter(entry, decimal-leading-zero);
   font: 500 0.85rem var(--font-okf-mono);
   color: var(--color-okf-accent);
 }
-.coffee-carbon .catalog-card::after {
+.library-carbon .catalog-card::after {
   top: calc(50% - 0.5625rem);
 }
-.coffee-carbon .catalog-cover {
+.library-carbon .catalog-cover {
   width: 4rem;
   height: 4rem;
 }
 
-/* Salvia sets a centered search below a still life and a gallery of covers. */
-.coffee-salvia .coffee-head {
+/* Salvia */
+.library-salvia .library-head {
   display: flex;
-  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
   background: var(--color-okf-accent-soft);
   border-radius: var(--radius-okf-lg);
-  padding: 1.25rem 1rem 2.2rem;
+  padding: 3.75rem 1rem;
 }
-.coffee-salvia .coffee-art {
-  position: static;
-  width: min(22rem, 95%);
-  mix-blend-mode: multiply;
-  margin: -0.5rem 0;
-  mask-image: radial-gradient(ellipse 52% 46%, black 70%, transparent);
+.library-salvia .library-art {
+  inset: 0;
+  position: absolute;
+  height: 100%;
 }
-.coffee-salvia .coffee-photo {
-  filter: brightness(1.19) contrast(1.12);
-  height: auto;
-}
-.coffee-salvia .coffee-intro {
+.library-salvia .library-intro {
   padding: 0;
   width: min(100%, 42rem);
   text-align: center;
 }
-.coffee-salvia .coffee-label {
+.library-salvia .library-label {
   justify-content: center;
 }
-.coffee-salvia .coffee-label svg {
+.library-salvia .library-label svg {
   display: none;
 }
-.coffee-salvia h1 {
+.library-salvia h1 {
   margin: 0.65rem 0 1.45rem;
   font-size: clamp(2.45rem, 5vw, 4.2rem);
 }
-.coffee-salvia :is(form, form button) {
+.library-salvia :is(form, form button) {
   border-radius: 3rem;
 }
-.coffee-salvia form {
+.library-salvia form {
   box-shadow: 0 6px 16px #11342614;
 }
-.coffee-salvia .coffee-index {
+.library-salvia .library-index {
   justify-content: center;
   margin: 0.45rem 0 1.5rem;
   border-top: none;
 }
-.coffee-salvia .coffee-index a:first-of-type {
+.library-salvia .library-index a:first-of-type {
   margin-left: 0;
 }
-.coffee-salvia .catalog-card {
+.library-salvia .catalog-card {
   flex-direction: column;
   background: var(--color-okf-surface);
   box-shadow: 0 4px 14px #143f3109;
 }
-.coffee-salvia .catalog-card::after {
+.library-salvia .catalog-card::after {
   right: 2.0375rem;
   top: 2.0375rem;
 }
-.coffee-salvia .catalog-card::before {
+.library-salvia .catalog-card::before {
   content: "";
   position: absolute;
   background: var(--color-okf-surface);
@@ -364,12 +335,12 @@
   right: 1.6rem;
   top: 1.6rem;
 }
-.coffee-salvia .catalog-cover {
+.library-salvia .catalog-cover {
   width: 100%;
   height: 8.5rem;
   border-radius: var(--radius-okf-sm);
 }
-.coffee-salvia .catalog-cover:not(:has(img)) {
+.library-salvia .catalog-cover:not(:has(img)) {
   background:
     repeating-radial-gradient(
       ellipse 90% 145% at 105% 160%,
@@ -378,121 +349,144 @@
     ),
     var(--color-okf-accent-soft);
 }
-.coffee-salvia .catalog-cover svg {
+
+:is(.library-salvia, .library-prism) [data-initials] svg {
+  display: none;
+}
+:is(.library-salvia, .library-prism) [data-initials]::before {
+  content: attr(data-initials);
+  font: 650 1.3rem/1 var(--font-okf-display);
+  letter-spacing: -0.05em;
+}
+.library-salvia [data-initials]::before {
+  font-size: 2.55rem;
+}
+.library-salvia li:nth-child(3n + 2) .catalog-cover:not(:has(img)) {
+  background-image: repeating-radial-gradient(
+    ellipse 75% 140% at 0% 5%,
+    transparent 0 11px,
+    #5f40a224 12px 13px
+  );
+}
+.library-salvia li:nth-child(3n) .catalog-cover:not(:has(img)) {
+  background-image: repeating-linear-gradient(130deg, transparent 0 11px, #2270ac26 12px 13px);
+}
+.library-salvia .catalog-cover svg {
   width: 3rem;
   height: 3rem;
   stroke-width: 1.15;
 }
-.coffee-salvia li:nth-child(3n + 2) .catalog-cover {
-  background-color: #f5e5c9;
-  color: #744015;
+.library-salvia li:nth-child(3n + 2) .catalog-cover {
+  background-color: #e3e3ff;
+  color: #463593;
 }
-.coffee-salvia li:nth-child(3n) .catalog-cover {
-  background-color: #dbe8ed;
+.library-salvia li:nth-child(3n) .catalog-cover {
+  background-color: #d5edff;
   color: #31506b;
 }
 
 @media (min-width: 48rem) {
-  .coffee-crema .catalog-grid {
+  .library-prism .catalog-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .coffee-carbon .catalog-card > div:last-child {
+  .library-carbon .catalog-card > div:last-child {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto;
     gap: 1.4rem;
     align-items: center;
   }
-  .coffee-carbon .catalog-card p {
+  .library-carbon .catalog-card p {
     margin: 0;
     padding: 0;
   }
 }
 @media (max-width: 47.99rem) {
-  .coffee-head {
+  .library-head {
     display: flex;
     flex-direction: column;
     align-items: stretch;
   }
-  .coffee-art {
+  .library-art {
     position: relative;
     inset: auto;
     height: clamp(10rem, 48vw, 16rem);
   }
-  .coffee-intro {
+  .library-intro {
     padding: 1.55rem 0 0;
   }
-  .coffee-carbon .coffee-art {
+  .library-carbon .library-art {
     inset: auto;
   }
-  .coffee-carbon .coffee-art::after {
+  .library-carbon .library-art::after {
     background: linear-gradient(0deg, var(--panel), transparent 35%);
   }
-  .coffee-carbon .coffee-intro {
+  .library-carbon .library-intro {
     padding-top: 0;
   }
-  .coffee-carbon h1 {
+  .library-carbon h1 {
     font-size: clamp(2rem, 10vw, 3rem);
   }
-  .coffee-index {
+  .library-index {
     gap: 0.9rem 1rem;
     justify-content: center;
   }
-  .coffee-index a:first-of-type {
+  .library-index a:first-of-type {
     margin-left: 0;
   }
-  .coffee form button {
+  .collection form button {
     padding: 0.7rem;
   }
-  .coffee form svg {
+  .collection form svg {
     margin-inline: 0.35rem;
   }
-  .coffee-crema .catalog-grid {
+  .library-prism .catalog-grid {
     grid-template-columns: 1fr;
   }
-  .coffee-crema .catalog-cover {
+  .library-prism .catalog-cover {
     width: 3.5rem;
     height: 4rem;
   }
-  .coffee-carbon .catalog-card {
+  .library-carbon .catalog-card {
     padding-left: 0;
     gap: 0.65rem;
   }
-  .coffee-carbon .catalog-card::before {
+  .library-carbon .catalog-card::before {
     display: none;
   }
-  .coffee-salvia .coffee-art {
-    height: auto;
+  .library-prism .library-intro {
+    padding-top: 0;
   }
-}
-
-:root[data-style="crema"] .site-brand__mark {
-  filter: grayscale(1) sepia(1) saturate(4) hue-rotate(335deg) brightness(0.88);
-}
-:root[data-style="carbon"] .site-brand__mark {
-  filter: grayscale(1);
+  .library-prism h1 {
+    font-size: clamp(2rem, 10vw, 3rem);
+  }
+  .library-salvia .library-head {
+    padding-block: 2.5rem;
+  }
+  .library-salvia .library-artwork {
+    object-fit: fill;
+  }
 }
 :root[data-style="salvia"] .site-brand__mark {
   filter: hue-rotate(-65deg) saturate(0.64) brightness(0.78);
 }
-
-.okf-style-sample[data-style="crema"] {
-  --photo: url("/coffee/shot.jpg");
+.okf-style-sample[data-style="prism"] {
+  --art: url("/layouts/prism.svg") center / contain no-repeat #e5ecff;
 }
 .okf-style-sample[data-style="carbon"] {
-  --photo: url("/coffee/pressure-gauge.jpg");
+  --art: url("/layouts/carbon.svg") center / cover no-repeat #0b1626;
 }
 .okf-style-sample[data-style="salvia"] {
-  --photo: url("/coffee/comparison.jpg");
+  --art: url("/layouts/salvia.svg") center / cover no-repeat #e5ecff;
 }
 .okf-style-sample:is(
-    [data-style="crema"],
+    [data-style="prism"],
     [data-style="carbon"],
     [data-style="salvia"]
   )::before {
   content: "";
   display: block;
   height: 5rem;
-  background: var(--photo) center 55% / cover;
+  background: var(--art);
   margin-bottom: 0.8rem;
   border-radius: var(--radius-okf-sm);
 }
