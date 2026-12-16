@@ -76,10 +76,8 @@ test.describe("as an admin", () => {
         await page.goto("/");
         const home = page.locator(".library-" + id);
         await expect(home).toBeVisible();
-        await expect(home.locator(".library-artwork")).toHaveAttribute(
-          "src",
-          "/layouts/" + id + ".svg",
-        );
+        // The head is no banner: no artwork in any layout.
+        await expect(home.locator(".library-artwork")).toHaveCount(0);
         await expect(home.locator('[data-folder="garden"] img')).toHaveAttribute(
           "src",
           /^\/folder-image\/garden/,
@@ -90,12 +88,6 @@ test.describe("as an admin", () => {
           await expect(cover).toHaveAttribute("data-initials", "AR");
           await expect(cover.locator("svg")).toBeHidden();
         }
-        await expect(home.locator(".library-artwork")).toHaveJSProperty("complete", true);
-        expect(
-          await home
-            .locator(".library-artwork")
-            .evaluate((el: HTMLImageElement) => el.naturalWidth),
-        ).toBeGreaterThan(0);
         await accessible(page);
         await page.setViewportSize({ width: 320, height: 844 });
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);

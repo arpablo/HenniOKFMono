@@ -408,6 +408,6 @@ and `src/components/panorama.tsx`, a banner without a picture
 
 The three library layouts share `apps/bundle-viewer/src/components/library-home.tsx`,
 `src/app/library-home.css` and the vector graphics in `public/layouts/`.
-The start page of a bundle takes up these layouts in `src/app/bundle-home.css`.
+The start page of a bundle takes up these layouts in `src/app/bundle-home.css`. `src/app/icons.css` gives the symbols of folders and bundles and the icons of the views a tile for each layout.
 The tests in `e2e/styles.spec.ts` exercise layout selection, narrow screens,
 search and accessibility.

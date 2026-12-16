@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.347, at: "2026-12-16T15:30:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-16T16:10:00Z" }
 ---
 
 # What it is for
@@ -138,12 +138,21 @@ row, the open comments for whoever may read them with a link to
 folders, the sources and the approval of plugins stay in the settings.
 The page uses the classes `collection` and `library-<layout>` of the
 start page of the library, so that its search and summary look alike in
-every layout. In the layouts Prism, Carbon and Salvia it takes up the
-head of the start page of the library (`src/app/bundle-home.css`,
-chosen by `collectionLayout()` of `src/lib/layout.ts`): Prism a violet
-gradient, Carbon the dark panel with the summary as its lower strip,
-Salvia the green leaves with round buttons. Decisions 89 and 93,
-determinations HP, HS, HU and HV.
+every layout. Neither start page has a banner: the head of the library
+and the head of a bundle stand on the page without artwork or a coloured
+panel, in every layout. In the layouts Prism, Carbon and Salvia the
+start page of a bundle takes up the cards and shapes of the start page
+of the library (`src/app/bundle-home.css`, chosen by
+`collectionLayout()` of `src/lib/layout.ts`): Prism white cards with a
+shadow, Carbon the contents as a numbered directory, Salvia round
+buttons and patterned cards. The symbols of folders and bundles on the
+cards are two toned, and the summary lines show the icon of each view
+(graph, tags, types, findings, hazards, plugins). `src/app/icons.css`
+gives both a tile of the layout that applies, read from `data-style`:
+OKF a soft blue tile with a fine edge, Standard a round light tile,
+Elegant a black square, Prism a violet and blue glass tile, Carbon a
+dark tile glowing in cyan, Salvia a round mint tile. Decisions 89, 93
+and 94, determinations HP, HS, HU, HV and HW.
 
 **Maps.** A bundle with maps, concepts of the type `OKF-Map`, shows
 "Contents by" in the bar of the bundle, with "Folders" and each map

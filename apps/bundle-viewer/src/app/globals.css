@@ -11,6 +11,7 @@
 @import "./panorama.css";
 @import "./library-home.css";
 @import "./bundle-home.css";
+@import "./icons.css";
 
 @source "./";
 @source "../components";
