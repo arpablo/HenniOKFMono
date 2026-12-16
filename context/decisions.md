@@ -2368,8 +2368,11 @@ The next determination gets the letters HA.
   another layout. The start page of the library changed, the start page
   of a bundle only took up the colours. In Prism, Carbon and Salvia the
   start page of a bundle now takes up the head, the cards and the shapes
-  of the start page of the library: Prism a violet gradient and white
-  cards with coloured icons, Carbon the dark panel with the photo fading
-  into it and the tools as a dark strip, Salvia the green leaves, round
-  buttons and fields and patterned icons. OKF, Standard and Elegant keep
+  of the start page of the library: Prism a violet gradient, white cards
+  and the icons of the tools on glass tiles in the gradient of its
+  artwork, Carbon the dark panel with the photo fading into it and the
+  tools as a numbered dark strip with icons glowing in cyan on a dotted
+  grid, Salvia the green leaves, round buttons and fields and the icons
+  on patterned covers like its folder cards. The user found the first
+  icons did not fit the layouts. OKF, Standard and Elegant keep
   the plain page. The photo of the bundle stays in every layout.

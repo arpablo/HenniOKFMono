@@ -139,9 +139,11 @@ for that column the ways in take the whole width. In the layouts Prism,
 Carbon and Salvia the start page of a bundle takes up the start page of
 the library (`src/app/bundle-home.css`, chosen by `collectionLayout()`
 of `src/lib/layout.ts`, which the start page of the library uses too).
-Prism sets the head on a violet gradient with white cards, Carbon on the
-dark panel with its tools as a dark strip, Salvia on the green leaves
-with round buttons and fields. Decision 89, determinations HP, HS and HU.
+Prism sets the head on a violet gradient with white cards and the icons
+of the tools on glass tiles in the colours of its artwork, Carbon on the
+dark panel with its tools as a numbered dark strip whose icons glow in
+cyan on a dotted grid, Salvia on the green leaves with round buttons and
+fields and the icons on patterned covers like its folder cards. Decision 89, determinations HP, HS and HU.
 
 **Maps.** A bundle with maps, concepts of the type `OKF-Map`, shows
 "Contents by" in the bar of the bundle, with "Folders" and each map
