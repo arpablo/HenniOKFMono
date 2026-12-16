@@ -1138,6 +1138,11 @@
   .okf-breadcrumbs a:hover {
     color: var(--color-okf-accent);
   }
+  .okf-breadcrumbs__folder {
+    display: inline;
+    margin-right: 0.3rem;
+    vertical-align: -0.15em;
+  }
   .okf-neighbours {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

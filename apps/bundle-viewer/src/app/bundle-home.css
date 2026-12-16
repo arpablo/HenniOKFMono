@@ -17,56 +17,12 @@
   font-weight: 600;
   letter-spacing: -0.045em;
 }
-.bundle-prism .bundle-cover {
-  padding: 1rem;
-  background: transparent;
-  border-radius: calc(var(--radius-okf-lg) + 1rem);
-}
-.bundle-prism :is([data-bundle-tools] a, [data-bundle-contents], [data-bundle-map]) {
+.bundle-prism :is([data-bundle-contents], [data-bundle-map]) {
   background: var(--color-okf-surface);
   box-shadow: 0 4px 12px #24359006;
 }
-.bundle-prism [data-bundle-head] input {
-  background: var(--color-okf-surface);
-  box-shadow: 0 10px 24px #3844ca12;
-}
-/* The icons are small glass tiles in the colours of the prism artwork. */
-.bundle-prism [data-bundle-tools] a {
-  position: relative;
-}
-.bundle-prism .bundle-tool-icon {
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 0.9rem;
-  color: #fff;
-  background:
-    linear-gradient(160deg, #ffffffb0, #ffffff00 55%),
-    linear-gradient(135deg, #7df4ff, #509fff 45%, #7342f9);
-  box-shadow:
-    inset 0 0 0 1px #d4f7ff,
-    0 8px 18px #3844ca33;
-}
-.bundle-prism [data-bundle-tools] li:nth-child(3n + 2) .bundle-tool-icon {
-  background:
-    linear-gradient(160deg, #ffffffb0, #ffffff00 55%),
-    linear-gradient(135deg, #a5f3fc, #38bdf8 55%, #2650ee);
-}
-.bundle-prism [data-bundle-tools] li:nth-child(3n) .bundle-tool-icon {
-  background:
-    linear-gradient(160deg, #ffffffb0, #ffffff00 55%),
-    linear-gradient(135deg, #e9d5ff, #a78bfa 50%, #5221c6);
-}
-.bundle-prism [data-bundle-tools] a:hover .bundle-tool-icon {
-  color: #fff;
-}
-.bundle-prism .bundle-tool-icon .okf-icon {
-  width: 1.6rem;
-  height: 1.6rem;
-  stroke-width: 1.6;
-  filter: drop-shadow(0 1px 1px #2650ee66);
-}
 
-/* Carbon: the dark instrument panel of the library, its tools a strip below it. */
+/* Carbon: the dark instrument panel of the library. */
 .bundle-carbon {
   --panel: #0b1626;
   --cyan: #60e9ff;
@@ -102,63 +58,6 @@
   font-weight: 700;
   letter-spacing: -0.04em;
 }
-.bundle-carbon .bundle-cover {
-  mask-image: linear-gradient(90deg, transparent, #000 40%);
-}
-.bundle-carbon [data-bundle-tools] {
-  gap: 0;
-  margin-top: 0.75rem;
-  overflow: hidden;
-  background: var(--panel);
-  border-radius: var(--radius-okf-lg);
-}
-.bundle-carbon [data-bundle-tools] a {
-  --color-okf-ink: var(--light);
-  --color-okf-muted: #9fb2c6;
-  --color-okf-accent: var(--cyan);
-  --color-okf-accent-soft: #60e9ff1f;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: inset 1px 0 #ffffff26;
-}
-.bundle-carbon [data-bundle-tools] a:hover {
-  background: #ffffff12;
-}
-/* The icons glow in cyan on a dotted grid, numbered like the directory. */
-.bundle-carbon [data-bundle-tools] {
-  counter-reset: tool;
-}
-.bundle-carbon [data-bundle-tools] a {
-  position: relative;
-}
-.bundle-carbon [data-bundle-tools] a::before {
-  counter-increment: tool;
-  content: counter(tool, decimal-leading-zero);
-  position: absolute;
-  top: 0.9rem;
-  right: 1rem;
-  font: 500 0.75rem var(--font-okf-mono);
-  color: #60e9ffb3;
-}
-.bundle-carbon .bundle-tool-icon {
-  width: 3rem;
-  height: 3rem;
-  border: 1px solid #60e9ff59;
-  background:
-    radial-gradient(#60e9ff40 1px, transparent 1.5px) 0 0 / 6px 6px,
-    #60e9ff0d;
-  color: var(--cyan);
-}
-.bundle-carbon [data-bundle-tools] a:hover .bundle-tool-icon {
-  background-color: #60e9ff1f;
-}
-.bundle-carbon .bundle-tool-icon .okf-icon {
-  width: 1.5rem;
-  height: 1.5rem;
-  stroke-width: 1.4;
-  filter: drop-shadow(0 0 4px #60e9ffaa);
-}
 .bundle-carbon :is([data-bundle-contents], [data-bundle-map]) {
   border-width: 0 0 1px;
   border-radius: 0;
@@ -173,6 +72,7 @@
 .bundle-salvia [data-bundle-head] {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
   border: 0;
   background: var(--color-okf-accent-soft);
 }
@@ -187,60 +87,12 @@
   font-weight: 600;
   letter-spacing: -0.04em;
 }
-.bundle-salvia .bundle-cover {
-  padding: 1rem;
-  background: transparent;
-  border-radius: calc(var(--radius-okf-lg) + 1rem);
-}
-.bundle-salvia [data-bundle-head] :is(.okf-button, input) {
+.bundle-salvia [data-bundle-head] .okf-button {
   border-radius: 3rem;
 }
-.bundle-salvia [data-bundle-head] input {
-  background: var(--color-okf-canvas);
-  box-shadow: 0 6px 16px #11342614;
-}
-.bundle-salvia :is([data-bundle-tools] a, [data-bundle-contents], [data-bundle-map]) {
+.bundle-salvia :is([data-bundle-contents], [data-bundle-map]) {
   background: var(--color-okf-surface);
   box-shadow: 0 4px 14px #143f3109;
-}
-/* The icons sit on patterned covers like the folders of the library. */
-.bundle-salvia .bundle-tool-icon {
-  width: 100%;
-  height: 4.5rem;
-  border-radius: var(--radius-okf-sm);
-  background:
-    repeating-radial-gradient(
-      ellipse 90% 145% at 105% 160%,
-      transparent 0 9px,
-      #22644724 10px 11px
-    ),
-    var(--color-okf-accent-soft);
-}
-.bundle-salvia [data-bundle-tools] li:nth-child(3n + 2) .bundle-tool-icon {
-  background-color: #e3e3ff;
-  background-image: repeating-radial-gradient(
-    ellipse 75% 140% at 0% 5%,
-    transparent 0 11px,
-    #5f40a224 12px 13px
-  );
-  color: #463593;
-}
-.bundle-salvia [data-bundle-tools] li:nth-child(3n) .bundle-tool-icon {
-  background-color: #d5edff;
-  background-image: repeating-linear-gradient(130deg, transparent 0 11px, #2270ac26 12px 13px);
-  color: #31506b;
-}
-.bundle-salvia [data-bundle-tools] a:hover .bundle-tool-icon {
-  background-color: var(--color-okf-canvas);
-}
-.bundle-salvia .bundle-tool-icon .okf-icon {
-  width: 2rem;
-  height: 2rem;
-  stroke-width: 1.15;
-}
-.bundle-salvia [data-bundle-tools] a {
-  flex-direction: column;
-  align-items: stretch;
 }
 .bundle-salvia [data-bundle-map] {
   background:
@@ -252,17 +104,37 @@
     var(--color-okf-surface);
 }
 
-@media (max-width: 63.99rem) {
-  .bundle-carbon .bundle-cover {
-    mask-image: linear-gradient(0deg, transparent, #000 45%);
-  }
-  .bundle-prism .bundle-cover,
-  .bundle-salvia .bundle-cover {
-    padding-bottom: 0;
-  }
+/* The start page of a bundle in every layout: no picture in the head, the
+   search and the summary of the library start page. */
+.bundle-home .bundle-title {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-okf-display);
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--color-okf-ink);
+  text-wrap: balance;
 }
-@media (max-width: 39.99rem) {
-  .bundle-carbon [data-bundle-tools] a::before {
-    display: none;
+.bundle-home [data-bundle-summary] {
+  margin: 0.5rem 0 2.5rem;
+  border-top: 0;
+}
+.bundle-carbon [data-bundle-head] {
+  border-radius: var(--radius-okf-lg) var(--radius-okf-lg) 0 0;
+}
+.bundle-carbon [data-bundle-summary] {
+  --color-okf-human: #6ee7b7;
+  margin-top: 0;
+}
+.bundle-home [data-bundle-summary] a {
+  margin-left: 0;
+}
+.bundle-home [data-bundle-tools] a:first-child {
+  margin-left: auto;
+}
+@media (max-width: 47.99rem) {
+  .bundle-home [data-bundle-tools] a:first-child {
+    margin-left: 0;
   }
 }

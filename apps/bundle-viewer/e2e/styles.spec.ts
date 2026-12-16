@@ -247,6 +247,8 @@ test.describe("as an admin", () => {
     await expect(unfeature).toHaveAttribute("aria-pressed", "true");
     await page.goto("/");
     await expect(banner.getByRole("heading")).toHaveText("Garden Guide");
+    // The banner shows no picture, in no layout.
+    await expect(banner.locator("img")).toHaveCount(0);
     // The banner has no bookmark: a reader uses the bookmarks of the browser.
     await expect(banner.getByRole("button")).toHaveCount(0);
     await guest.goto("/");

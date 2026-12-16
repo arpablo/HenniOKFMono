@@ -3,7 +3,7 @@ type: Guide
 title: Start page and folders
 description: The start page with the bundle in focus, the cards of folders and bundles, the pages of folders, the welcome page and the page about the viewer.
 tags: [publishing, features, start-page, folders]
-generated: { by: claude-code/2.1.347, at: "2026-12-16T11:00:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-16T15:30:00Z" }
 ---
 
 # The start page
@@ -44,8 +44,8 @@ recognise among many.
 # The bundle in focus
 
 One bundle can stand **in focus** for everyone. It appears as a banner
-above the search field, with its cover image, the label "In focus", its
-title and description and the button **Open bundle**. A reader who keeps
+above the search field, with the label "In focus", its title and
+description and the button **Open bundle**. A reader who keeps
 a reading history also gets a line **Continue reading** with the page
 they read last.
 
@@ -53,10 +53,10 @@ An admin chooses the bundle in focus in two ways.
 
 - On the page **Settings**, under **Featured bundle**, choose a bundle
   and **Apply for everyone**. A new choice replaces the old one.
-- On the start page of a bundle, under **Manage**, the button **Feature
-  on home page** puts that bundle in focus. **Remove from home page**
-  takes it away. The same section sets who sees the bundle and leads to
-  its folders, sources and plugins.
+- On the start page of a bundle, beside the path at the top, the button
+  **Feature on home page** puts that bundle in focus. **Remove from home
+  page** takes it away. Who sees the bundle, its folders, its sources and
+  its plugins are set in the settings.
 
 ![The start page with a bundle in focus](../images/featured.png)
 

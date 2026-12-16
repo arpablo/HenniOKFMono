@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-16
+* **Update**: a slimmer start page of a bundle (decision 93, determination HV). The [OKF Viewer](apps/bundle-viewer.md) shows the path through the folders above it, for the admin only the button that features the bundle, a head without a picture with the search and the summary line of the library start page, and no section "Manage". A reading page leads its breadcrumb with the library and the folders. The banner of the bundle in focus loses its picture. [@okfmono/okf-react](packages/okf-react.md) adds `FolderIcon` and the `place` of `Breadcrumbs`.
 * **Update**: choosing a layout for everyone removes the own choice of the admin who chooses ([@okfmono/okf-next](packages/okf-next.md), `PUT /api/style`, determination HU).
 * **Update**: the start page of a bundle follows the layout (determination HU). In Prism, Carbon and Salvia the [OKF Viewer](apps/bundle-viewer.md) dresses it like the start page of the library, so that a change of layout shows there too.
 * **Update**: the [OKF Viewer](apps/bundle-viewer.md) keeps no bookmarks (decision 92, determination HT). The row of actions of a page, the bundle in focus, the start page of a bundle and `/favorites` lose them, and [@okfmono/okf-react](packages/okf-react.md) drops `BookmarkIcon`.

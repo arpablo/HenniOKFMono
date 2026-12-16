@@ -1,3 +1,5 @@
+/* The featured bundle on the home page: a dark banner with text and a
+   button, without a picture, so that it takes little room in every layout. */
 .panorama {
   --hero-ink: #fff;
   --hero-button: #a5f4ce;
@@ -7,77 +9,51 @@
   min-width: 0;
 }
 .panorama-banner {
-  position: relative;
-  isolation: isolate;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: clamp(1rem, 3cqw, 2rem);
-  min-height: 29cqw;
-  padding: clamp(1.25rem, 4cqw, 3rem);
+  gap: 1rem;
+  padding: clamp(1.25rem, 3.5cqw, 2.25rem);
   border-radius: var(--radius-okf-lg);
-  overflow: hidden;
   color: var(--hero-ink);
-  background: var(--hero-shade) url("/illustrations/panorama.webp") center / cover no-repeat;
+  background: linear-gradient(100deg, var(--hero-shade), #0a2f26);
   box-shadow: 0 6px 16px #0f233324;
   overflow-wrap: anywhere;
 }
-.panorama-cover,
-.panorama-banner::before {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -2;
-}
-.panorama-banner::before {
-  content: "";
-  z-index: -1;
-  background: linear-gradient(95deg, #03160ce8 0%, #041b11bc 62%, #041b1105 88%);
-}
 .panorama-text {
-  max-width: 64%;
-  text-shadow: 0 1px 5px #061915;
-  font-size: clamp(1rem, 2.1cqw, 1.35rem);
+  font-size: clamp(0.95rem, 1.8cqw, 1.1rem);
 }
 .panorama-text p:first-child,
 .panorama-actions,
 .panorama-actions a,
 .panorama-resume {
   display: flex;
-  gap: 0.7rem;
+  gap: 0.6rem;
   align-items: center;
   font-weight: 650;
 }
 .panorama .panorama-text h2 {
   color: inherit;
-  font-size: clamp(1.8rem, 5.25cqw, 3.8rem);
+  font-size: clamp(1.5rem, 3.6cqw, 2.4rem);
   font-weight: 750;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  margin: 0.55rem 0;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin: 0.4rem 0;
 }
 .panorama svg {
-  width: 1.3em;
-  height: 1.3em;
+  width: 1.2em;
+  height: 1.2em;
   flex: none;
-}
-.panorama-actions {
-  justify-content: space-between;
-  flex-wrap: wrap;
 }
 .panorama-actions a,
 .panorama-resume {
-  box-shadow: 0 3px 7px #03142644;
   min-height: 44px;
 }
 .panorama-actions a {
   background: var(--hero-button);
   color: var(--hero-teal);
   border-radius: 3rem;
-  padding: 0.7rem 1.4rem;
-  font-size: clamp(1rem, 2.2cqw, 1.25rem);
+  padding: 0.6rem 1.25rem;
+  white-space: nowrap;
 }
 .panorama-actions a:hover {
   background: var(--hero-ink);
@@ -97,46 +73,11 @@
 .panorama-resume:hover {
   text-decoration: underline;
 }
-@container (max-width:34rem) {
-  .panorama-text {
-    max-width: 100%;
-  }
+@container (width > 40rem) {
   .panorama-banner {
-    padding-top: 6rem;
-    background-position: 90% center;
-  }
-  .panorama-banner::before {
-    background: linear-gradient(0deg, #021910fa 0%, #041b11c9 65%, transparent);
-  }
-  .panorama-actions a {
-    padding: 0.65rem 0.95rem;
-  }
-}
-
-/* Keep the entire graph visible to the right of the title. */
-.panorama-banner:not(:has(.panorama-cover)) {
-  background-color: #000c1d;
-  background-size: 96% auto;
-  background-position: right center;
-}
-.panorama-banner:not(:has(.panorama-cover))::before {
-  background: linear-gradient(90deg, #000c1d 4%, #000c1de0 44%, transparent 72%);
-}
-@container (max-width:34rem) {
-  .panorama-banner:not(:has(.panorama-cover)) {
-    background-position: right top;
-    background-size: 180% auto;
-    padding-top: 57cqw;
-  }
-  .panorama-banner:not(:has(.panorama-cover))::before {
-    background: linear-gradient(180deg, transparent 46cqw, #000c1d 61cqw);
-  }
-}
-@container (width > 34rem) {
-  .panorama-banner:not(:has(.panorama-cover)) .panorama-actions {
-    justify-content: flex-start;
-  }
-  .panorama-banner:not(:has(.panorama-cover)) .panorama-text {
-    max-width: 53%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
   }
 }

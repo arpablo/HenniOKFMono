@@ -3,7 +3,7 @@ type: Guide
 title: Finding and reading
 description: The start page, folders, the reading page, the table of contents, images and the language.
 tags: [manual, guests, reading]
-generated: { by: claude-code/2.1.347, at: "2026-12-16T11:00:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-16T15:30:00Z" }
 ---
 
 # The start page
@@ -37,26 +37,28 @@ On a phone the menu stands behind a button.
 
 # The start page of a bundle
 
-A tile of a bundle leads to its start page. It shows the title, the
-description and the folders the bundle stands in. **Contents** leads to
-its first page and names its top sections. A bundle with maps has a card
-for each map, which opens the pages in the order of that map. Below stand
-the tools of the bundle: its graph, its tags, its types, its findings, and
-where they exist its hazards and plugins. A field searches this bundle
-only. A signed-in reader also finds the last page read in the bundle and
-its open comments.
+A tile of a bundle leads to its start page. Above it a path shows where
+the bundle lies, from the library through its folders, and each part of
+the path leads there. The page shows the title and the description, the
+button **Start reading** and a field that searches this bundle only. A
+line below names the number of pages and concepts, whether the bundle
+conforms with OKF, and leads to its graph, its tags, its types, its
+findings, and where they exist its hazards and plugins. **Contents**
+names the top sections. A bundle with maps has a card for each map,
+which opens the pages in the order of that map. A signed-in reader also
+finds the last page read in the bundle and its open comments.
 
 # A page of a bundle
 
 - **On the left** stands the table of contents of the bundle. Only the
   section of the current page is open. Above it, the name of the bundle
-  leads back to its start page, followed by the folders it stands in. The
+  leads back to its start page. The
   column folds to a narrow strip, and the browser remembers that.
 - **On a phone** a reading bar below the header names the bundle, which
   leads to its start page, and the chapter. Its buttons **Contents** and **About the page** open the contents from the
   left and the panel of the page from the right. Closing them leaves you
   where you were in the text.
-- **The page** shows the breadcrumb, the title, the type and the tags in
+- **The page** shows the breadcrumb, which starts with the library and the folders of the bundle, the title, the type and the tags in
   one row, the description, and one row with the badges of
   [Trust and lifecycle](trust-and-lifecycle.md) and the buttons of the
   page. Then come the notices of a page due for

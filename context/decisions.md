@@ -544,6 +544,20 @@ On 2026-12-06:
     under Favorites are gone. The reading history stays. This replaces
     the bookmark of determination GN. Determination HT.
 
+93. **A slimmer start page of a bundle** (2026-12-16): the user found the
+    section "Manage" too complex, only featuring the bundle matters, and
+    a folder chip did not say that the bundle lies in that folder. The
+    user asked for a thought through concept, then agreed: the path from
+    the library through the folders replaces the chips on the start page
+    of a bundle and on its reading pages. The picture of a banner always
+    goes, in every layout, since it only takes room: the photo or cover
+    in the head of the start page of a bundle and the picture of the
+    bundle in focus on the home page. The search and the summary line
+    of the library start page are good and serve as the model. The
+    visibility, the folders, the sources and the approval of plugins stay
+    in the settings. This replaces the photo of determination HU.
+    Determination HV.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -2379,3 +2393,18 @@ The next determination gets the letters HA.
   `okf-style` won in his browser. `PUT /api/style` now removes the own
   choice of the admin who chooses for everyone. OKF, Standard and Elegant keep
   the plain page. The photo of the bundle stays in every layout.
+
+- **HV. The parts of the slimmer start page of a bundle** (2026-12-16,
+  unconfirmed). Following decision 93, the start page of a bundle holds
+  the path ("Library › folder › bundle", with "Also in" for further
+  folders), for the admin only the button that features the bundle, a
+  head with title, description, "Start reading" and the search field of
+  the library start page, and below it the summary line of the library
+  start page with the numbers of pages, concepts and maps, the
+  conformance and the links to graph, tags, types, findings, hazards and
+  plugins. These links replace the row of tool cards. The contents and
+  the maps follow, then the comments and the plugins in a row, without a
+  column beside them. A reading page leads its breadcrumb with the
+  library and the first folder way of the bundle. The banner of the
+  bundle in focus is a compact dark strip without a picture. The
+  visibility action no longer returns to a start page.

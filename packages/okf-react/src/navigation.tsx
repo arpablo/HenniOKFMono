@@ -6,6 +6,7 @@ import type {
   TocSectionView,
 } from "@okfmono/okf-index/view";
 import { format } from "./i18n";
+import { FolderIcon } from "./icons";
 import type { OkfLabels } from "./labels-en";
 
 /**
@@ -16,14 +17,25 @@ import type { OkfLabels } from "./labels-en";
 
 export function Breadcrumbs({
   navigation,
+  place = [],
   t,
 }: {
   navigation: Pick<PageNavigation, "bundle" | "trail">;
+  /** Where the bundle stands before its own title: the library, then its folders. */
+  place?: { title: string; href: string; folder?: boolean }[];
   t: OkfLabels;
 }) {
   return (
     <nav aria-label={t.reading.breadcrumbs} className="okf-breadcrumbs">
       <ol>
+        {place.map((p) => (
+          <li key={p.href}>
+            <Link href={p.href}>
+              {p.folder && <FolderIcon className="okf-breadcrumbs__folder" />}
+              {p.title}
+            </Link>
+          </li>
+        ))}
         <li>
           <Link href={navigation.bundle.href}>{navigation.bundle.title}</Link>
         </li>

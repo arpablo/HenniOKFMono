@@ -3,6 +3,18 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-16: a slimmer start page of a bundle
+
+The start page of a bundle shows the path through its folders, for the
+admin only the button that features it, a head without a picture with
+the search and the summary line of the library start page, then the
+contents and maps, then comments and plugins (decision 93,
+determination HV, unconfirmed). The section "Manage" is gone, the
+visibility and the rest stay in the settings. A reading page leads its
+breadcrumb with the library and the folders. The banner of the bundle
+in focus has no picture, and `public/illustrations/panorama.webp` is
+removed. Open: the pictures of the manuals show the old start page.
+
 ## 2026-12-16: the start page of a bundle follows the layout
 
 In Prism, Carbon and Salvia the start page of a bundle takes up the

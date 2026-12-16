@@ -70,9 +70,17 @@ test.describe("folders", () => {
     await page.getByRole("link", { name: /Lamp Manual/ }).click();
     await expect(page).toHaveURL(/\/bundles\/lamp-manual$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Lamp Manual");
-    // The start page of the bundle names the folders it stands in.
-    const folders = page.getByRole("list", { name: "In folders" });
-    await expect(folders.getByRole("link", { name: "Machines › Lamps" })).toBeVisible();
+    // The start page of the bundle shows the way to it through its folders.
+    const place = page.getByRole("navigation", { name: "Where the bundle stands" });
+    await expect(place.getByRole("link")).toHaveText(["Library", "Machines", "Lamps"]);
+    // A reading page leads its breadcrumb with the same way.
+    await page.goto("/bundles/lamp-manual/read/guide/setup");
+    const crumbs = page.getByRole("navigation", { name: "Location in the bundle" });
+    await expect(crumbs.getByRole("link").first()).toHaveText("Library");
+    await expect(crumbs.getByRole("link", { name: "Lamps" })).toHaveAttribute(
+      "href",
+      "/folders/lamps",
+    );
   });
 
   test("an unknown folder or bundle is 404", async ({ page }) => {
@@ -182,8 +190,9 @@ test.describe("reading a bundle in detail", () => {
         home.getByRole("link", { name: `${name} of the bundle`, exact: true }),
       ).toBeVisible();
     await expect(home.locator("[data-bundle-findings]")).toContainText("Conformant");
-    // A guest manages nothing.
-    await expect(home.locator("[data-bundle-manage]")).toHaveCount(0);
+    // The head has no picture, and a guest has no switch.
+    await expect(home.locator("[data-bundle-head] img")).toHaveCount(0);
+    await expect(home.locator("[data-feature-toggle]")).toHaveCount(0);
     await accessible(page);
     // The head leads into the pages, the contents name the chapters.
     await expect(home.locator("[data-bundle-contents]")).toContainText("Guide");
@@ -193,8 +202,7 @@ test.describe("reading a bundle in detail", () => {
     await expect(
       page
         .getByRole("navigation", { name: "Location in the bundle" })
-        .getByRole("link")
-        .first(),
+        .getByRole("link", { name: "Lamp Manual" }),
     ).toHaveAttribute("href", "/bundles/lamp-manual");
     await expect(page.locator("[data-bundle-home-link]").first()).toHaveAttribute(
       "href",

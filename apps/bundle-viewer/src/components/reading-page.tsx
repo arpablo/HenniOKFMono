@@ -86,7 +86,7 @@ import type { Folder } from "../lib/folders";
  * next. The panel of the page on the right holds the details (head line,
  * the concept of the Structured Concept Profile, sources, provenance, contract, "Linked from", front matter) and the local
  * graph. Above the table of contents the bundle with a link to its start
- * page, the choice of maps and the folders it stands in. Trust and staleness are computed now, never stored.
+ * page, the choice of maps, and the folders it stands in at the head of the breadcrumb. Trust and staleness are computed now, never stored.
  */
 export function ReadingPage({
   bundle,
@@ -330,7 +330,7 @@ export function ReadingPage({
       chapter={nav.trail.at(-1) ?? null}
       storageKey="okf-bundle-viewer:toc-collapsed"
       foldable
-      aside={<BundleBar bundle={bundle} folders={folders} structures={structures} t={t} />}
+      aside={<BundleBar bundle={bundle} structures={structures} t={t} />}
       panel={{ details, graph, labels: r.panel }}
       labels={{
         toc: r.toc,
@@ -348,7 +348,18 @@ export function ReadingPage({
         className={`okf-page okf-page--${page.kind} mx-auto max-w-okf-prose`}
         data-page={page.pageId}
       >
-        <Breadcrumbs navigation={nav} t={t} />
+        <Breadcrumbs
+          navigation={nav}
+          place={[
+            { title: t.libraryHome.library, href: "/" },
+            ...(folders[0] ?? []).map((f) => ({
+              title: f.name,
+              href: folderAddress(f.id),
+              folder: true,
+            })),
+          ]}
+          t={t}
+        />
         <h1 className="mt-5 text-3xl font-medium leading-tight break-words hyphens-auto sm:text-4xl">
           {page.title}
         </h1>
@@ -491,18 +502,17 @@ function mapQuery(route: string): string {
 type Structure = { key: string; title: string; href: string; active: boolean };
 
 /**
- * Above the contents: the bundle with a link to its start page, the choice
- * between the folders and the maps, and the folders it stands in. Graph,
+ * Above the contents: the bundle with a link to its start page and the
+ * choice between the folders and the maps. The folders it stands in lead
+ * the breadcrumb. Graph,
  * tags, types, findings, hazards and plugins stand on the start page.
  */
 function BundleBar({
   bundle,
-  folders,
   structures,
   t,
 }: {
   bundle: BundleRow;
-  folders: Folder[][];
   /** The folders and the maps to choose the contents from; empty without maps. */
   structures: Structure[];
   t: Texts;
@@ -539,28 +549,6 @@ function BundleBar({
                 </Link>
               </li>
             ))}
-          </ul>
-        </div>
-      )}
-      {folders.length > 0 && (
-        <div className="mt-3">
-          <p className="text-xs font-semibold uppercase tracking-wider text-okf-muted">
-            {t.bundleNav.inFolders}
-          </p>
-          <ul className="mt-1 space-y-1">
-            {folders.map((way) => {
-              const last = way[way.length - 1];
-              return (
-                <li key={last.id}>
-                  <Link
-                    href={folderAddress(last.id)}
-                    className="text-okf-ink hover:text-okf-accent"
-                  >
-                    {way.map((f) => f.name).join(" › ")}
-                  </Link>
-                </li>
-              );
-            })}
           </ul>
         </div>
       )}
