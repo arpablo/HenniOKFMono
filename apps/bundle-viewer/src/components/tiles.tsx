@@ -153,37 +153,34 @@ export function BundleGrid({
  * that says what is inside, and the extent.
  */
 
+/*
+ * The symbols of a folder and a bundle in two tones: a back part and a
+ * front part. `src/app/icons.css` colours them for each layout.
+ */
 function FolderSymbol() {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      width="22"
-      height="22"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinejoin="round"
-      aria-hidden
-    >
-      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+    <svg viewBox="0 0 24 24" width="24" height="24" className="okf-sym" aria-hidden>
+      <path
+        className="okf-sym__back"
+        d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.4l2.1 2.1h8.5A1.5 1.5 0 0 1 21 8.6V11H3Z"
+      />
+      <path
+        className="okf-sym__front"
+        d="M2.4 10.6h19.2l-1.3 8.1a1.6 1.6 0 0 1-1.6 1.3H5.3a1.6 1.6 0 0 1-1.6-1.3Z"
+      />
     </svg>
   );
 }
 
 function BundleSymbol() {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      width="22"
-      height="22"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinejoin="round"
-      aria-hidden
-    >
-      <path d="M7 3h7l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
-      <path d="M14 3v4h4M8.5 12h7M8.5 15.5h7" />
+    <svg viewBox="0 0 24 24" width="24" height="24" className="okf-sym" aria-hidden>
+      <path className="okf-sym__back" d="M9 2.5h8.6A1.9 1.9 0 0 1 19.5 4.4V17H17V5H9Z" />
+      <path
+        className="okf-sym__front"
+        d="M4.5 6.9A1.9 1.9 0 0 1 6.4 5h8.2a1.9 1.9 0 0 1 1.9 1.9v12.7a1.9 1.9 0 0 1-1.9 1.9H6.4a1.9 1.9 0 0 1-1.9-1.9Z"
+      />
+      <path className="okf-sym__line" d="M7.6 10h5.8M7.6 13.2h5.8M7.6 16.4h3.6" />
     </svg>
   );
 }

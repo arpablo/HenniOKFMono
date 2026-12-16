@@ -558,6 +558,15 @@ On 2026-12-06:
     in the settings. This replaces the photo of determination HU.
     Determination HV.
 
+94. **No banner in the heads** (2026-12-16): the user meant the banner of
+    the head with decision 93, not only the picture of the bundle in
+    focus. The head of the library start page loses its artwork in every
+    layout, and the head of a bundle start page its coloured panel and
+    artwork. Both heads stand on the page with a label, the title and the
+    search, followed by the summary line. The bundle in focus stays a
+    dark strip without a picture. The artwork stays only in the previews
+    of the layouts under Settings.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -2408,3 +2417,15 @@ The next determination gets the letters HA.
   library and the first folder way of the bundle. The banner of the
   bundle in focus is a compact dark strip without a picture. The
   visibility action no longer returns to a start page.
+
+- **HW. Icons in the look of each layout** (2026-12-16, unconfirmed). The
+  user found the icons of the library still the old, generic ones. The
+  symbols of folder and bundle on the cards become two toned (a back and
+  a front part), and the summary lines of the library and of a bundle
+  show the icon of each view in place of an arrow. `src/app/icons.css`
+  sets for each layout, by `data-style`, the tile of both: OKF a soft
+  blue tile with a fine edge, Standard round and light, Elegant a black
+  square with a light outline, Prism a glass tile in violet and blue
+  that changes its hue from card to card, Carbon a dark tile with a cyan
+  glow on a dotted grid, Salvia a round mint tile and its patterned
+  covers.

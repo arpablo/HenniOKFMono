@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { ArrowUpRightIcon, BookOpenIcon } from "@heroicons/react/24/outline";
+import { BookOpenIcon } from "@heroicons/react/24/outline";
+import { GraphIcon, TagIcon, TypeIcon } from "@okfmono/okf-react/icons";
 import { Magnifier } from "@okfmono/okf-react/search-field";
 import type { CollectionLayout } from "../lib/layout";
 import type { LibraryState } from "../lib/library";
@@ -22,14 +23,6 @@ export function LibraryHome({
   return (
     <main className={"collection library-" + layout}>
       <div className="library-head">
-        <div className="library-art">
-          <img
-            className="library-artwork"
-            src={"/layouts/" + layout + ".svg"}
-            alt=""
-            fetchPriority="high"
-          />
-        </div>
         <div className="library-intro">
           <p className="library-label">
             <BookOpenIcon aria-hidden="true" />
@@ -54,16 +47,22 @@ export function LibraryHome({
           <strong>{pages}</strong> {t.libraryHome.pages}
         </p>
         <a href="/graph">
+          <span className="okf-tool-icon">
+            <GraphIcon />
+          </span>
           {t.app.graph}
-          <ArrowUpRightIcon aria-hidden="true" />
         </a>
         <a href="/tags">
+          <span className="okf-tool-icon">
+            <TagIcon />
+          </span>
           {t.app.tags}
-          <ArrowUpRightIcon aria-hidden="true" />
         </a>
         <a href="/types">
+          <span className="okf-tool-icon">
+            <TypeIcon />
+          </span>
           {t.app.types}
-          <ArrowUpRightIcon aria-hidden="true" />
         </a>
       </div>
       {hero}

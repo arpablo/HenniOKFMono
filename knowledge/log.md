@@ -1,6 +1,8 @@
 # Changes to this bundle
 
 ## 2026-12-16
+* **Update**: the symbols of folders and bundles and the icons of the views in the summary lines take the look of each layout (determination HW), in `src/app/icons.css` of the [OKF Viewer](apps/bundle-viewer.md).
+* **Update**: the start pages of the library and of a bundle have no banner (decision 94). The [OKF Viewer](apps/bundle-viewer.md) shows their heads without artwork or a coloured panel in every layout.
 * **Update**: a slimmer start page of a bundle (decision 93, determination HV). The [OKF Viewer](apps/bundle-viewer.md) shows the path through the folders above it, for the admin only the button that features the bundle, a head without a picture with the search and the summary line of the library start page, and no section "Manage". A reading page leads its breadcrumb with the library and the folders. The banner of the bundle in focus loses its picture. [@okfmono/okf-react](packages/okf-react.md) adds `FolderIcon` and the `place` of `Breadcrumbs`.
 * **Update**: choosing a layout for everyone removes the own choice of the admin who chooses ([@okfmono/okf-next](packages/okf-next.md), `PUT /api/style`, determination HU).
 * **Update**: the start page of a bundle follows the layout (determination HU). In Prism, Carbon and Salvia the [OKF Viewer](apps/bundle-viewer.md) dresses it like the start page of the library, so that a change of layout shows there too.

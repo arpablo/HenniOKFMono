@@ -3,6 +3,14 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-16: no banner in the heads
+
+The heads of the library start page and of a bundle start page show no
+artwork and no coloured panel in any layout (decision 94). The files
+`public/layouts/*.svg` remain for the previews of the layouts. The
+symbols of folders and bundles and the icons of the views take the look
+of each layout (`src/app/icons.css`, determination HW, unconfirmed).
+
 ## 2026-12-16: a slimmer start page of a bundle
 
 The start page of a bundle shows the path through its folders, for the

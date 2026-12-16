@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowUpRightIcon } from "@heroicons/react/24/outline";
 import { Magnifier } from "@okfmono/okf-react/search-field";
 import { mayRead, pageOfComments } from "@okfmono/okf-comments/comments";
 import { conformance, countBySeverity } from "@okfmono/okf/findings";
@@ -245,8 +244,8 @@ export async function BundleHome({
         )}
       </div>
 
-      {/* The head: what the bundle is, the way into it and a search, without a picture. */}
-      <header className={`${card} bundle-intro p-6 wrap-anywhere sm:p-10`} data-bundle-head>
+      {/* The head: what the bundle is, the way into it and a search, without a banner. */}
+      <header className="bundle-intro max-w-4xl pt-3 wrap-anywhere" data-bundle-head>
         <p className="font-okf-mono text-xs tracking-wider text-okf-accent uppercase">
           {t.tiles.bundle}
         </p>
@@ -317,9 +316,9 @@ export async function BundleHome({
         <nav aria-label={H.explore} className="contents" data-bundle-tools>
           {tools.map((tool) => (
             <Link key={tool.href} href={tool.href} title={`${tool.name}: ${tool.text}`}>
+              <span className="okf-tool-icon">{tool.icon}</span>
               <span aria-hidden>{tool.label}</span>
               <span className="sr-only">{tool.name}</span>
-              <ArrowUpRightIcon aria-hidden="true" />
             </Link>
           ))}
         </nav>

@@ -2,17 +2,12 @@
  * The start page of a bundle in the layouts with a start page of their own.
  * Prism, Carbon and Salvia dress the start page of the library
  * (`library-home.css`); the start page of each bundle takes up the same
- * head, cards and shapes, so that a change of layout shows on both.
+ * cards and shapes, so that a change of layout shows on both. No head
+ * is a banner with artwork, in any layout.
  * Other variants keep the plain page, coloured by their tokens alone.
  */
 
-/* Prism: a soft violet head, white cards with a shadow, coloured icons. */
-.bundle-prism [data-bundle-head] {
-  border: 0;
-  background:
-    radial-gradient(ellipse at 87% 35%, #d1ebff, transparent 54%),
-    linear-gradient(115deg, #eef2ff, #dcdfff);
-}
+/* Prism: white cards with a shadow. */
 .bundle-prism h1 {
   font-weight: 600;
   letter-spacing: -0.045em;
@@ -22,38 +17,7 @@
   box-shadow: 0 4px 12px #24359006;
 }
 
-/* Carbon: the dark instrument panel of the library. */
-.bundle-carbon {
-  --panel: #0b1626;
-  --cyan: #60e9ff;
-  --light: #f5fbff;
-}
-.bundle-carbon [data-bundle-head] {
-  --color-okf-canvas: var(--panel);
-  --color-okf-surface: #13233a;
-  --color-okf-ink: var(--light);
-  --color-okf-text: #d3e0ec;
-  --color-okf-muted: #9fb2c6;
-  --color-okf-line: #ffffff3b;
-  --color-okf-faint: #ffffff5c;
-  --color-okf-accent: var(--cyan);
-  --color-okf-accent-hover: #a5f3ff;
-  --color-okf-accent-soft: #60e9ff26;
-  --color-okf-human: #6ee7b7;
-  position: relative;
-  isolation: isolate;
-  border: 0;
-  background: var(--panel);
-  color: var(--color-okf-text);
-}
-.bundle-carbon [data-bundle-head]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: url("/layouts/carbon.svg") right center / cover no-repeat;
-  opacity: 0.35;
-}
+/* Carbon: the contents as a numbered directory. */
 .bundle-carbon h1 {
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -68,21 +32,7 @@
   font-weight: 500;
 }
 
-/* Salvia: a green head with its leaves, rounded pills, patterned cards. */
-.bundle-salvia [data-bundle-head] {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border: 0;
-  background: var(--color-okf-accent-soft);
-}
-.bundle-salvia .bundle-intro::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: url("/layouts/salvia.svg") center / 100% 100% no-repeat;
-}
+/* Salvia: rounded pills and patterned cards. */
 .bundle-salvia h1 {
   font-weight: 600;
   letter-spacing: -0.04em;
@@ -117,15 +67,7 @@
   text-wrap: balance;
 }
 .bundle-home [data-bundle-summary] {
-  margin: 0.5rem 0 2.5rem;
-  border-top: 0;
-}
-.bundle-carbon [data-bundle-head] {
-  border-radius: var(--radius-okf-lg) var(--radius-okf-lg) 0 0;
-}
-.bundle-carbon [data-bundle-summary] {
-  --color-okf-human: #6ee7b7;
-  margin-top: 0;
+  margin: 1.75rem 0 2.5rem;
 }
 .bundle-home [data-bundle-summary] a {
   margin-left: 0;
