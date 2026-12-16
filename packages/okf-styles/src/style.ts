@@ -60,12 +60,6 @@ export const STYLES = [
     } as Presets,
   },
   {
-    id: "tide",
-    name: "Tide",
-    base: { headingWeight: 600, radius: 24 },
-    presets: {} as Presets,
-  },
-  {
     id: "prism",
     name: "Prism",
     base: { headingWeight: 600, radius: 18 },

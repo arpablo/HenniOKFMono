@@ -32,7 +32,7 @@ export function LibraryHome({
         <div className="library-intro">
           <p className="library-label">
             <BookOpenIcon aria-hidden="true" />
-            {t.tide.library}
+            {t.libraryHome.library}
           </p>
           <h1>{library.title ?? t.app.title}</h1>
           <form action="/search" role="search">
@@ -50,7 +50,7 @@ export function LibraryHome({
           <strong>{library.bundles.length}</strong> {t.home.bundles}
         </p>
         <p>
-          <strong>{pages}</strong> {t.tide.pages}
+          <strong>{pages}</strong> {t.libraryHome.pages}
         </p>
         <a href="/graph">
           {t.app.graph}

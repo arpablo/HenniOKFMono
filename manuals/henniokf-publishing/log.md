@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-16
+* **Update**: [Layouts](features/layouts.md), [The library](the-library.md) and [What readers get](what-readers-get.md) no longer name the layout Tide, which is removed.
 * **Update**: [The reading page](features/reading-page.md), [Findings](features/findings.md) and [Tags, types and the graph](features/tags-types-graph.md) name the start page of a bundle as the place of its tools. [Start page and folders](features/start-page-and-folders.md) features a bundle from its start page.
 
 ## 2026-12-15

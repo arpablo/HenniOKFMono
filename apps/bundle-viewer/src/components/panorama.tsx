@@ -59,7 +59,7 @@ export async function Panorama({
         <a href={last.href} className="panorama-resume">
           <ClockIcon aria-hidden="true" />
           <span>
-            {t.tide.resume}: {last.title}
+            {t.libraryHome.resume}: {last.title}
           </span>
           <ArrowRightIcon aria-hidden="true" />
         </a>

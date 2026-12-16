@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-16
+* **Update**: the layout Tide is removed (decision 91). [@okfmono/okf-styles](packages/okf-styles.md) ships six variants, and the [OKF Viewer](apps/bundle-viewer.md) has no Tide start page any more. A saved choice of Tide falls back to the default, and a custom variant on the base Tide is skipped.
 * **Update**: the design of the start page of a bundle (determination HS). The [OKF Viewer](apps/bundle-viewer.md) shows a card with cover, facts and the way into the pages at the top, the tools as cards with what they hold, numbered chapters and map cards, and a column for plugins, the own bookmarks and comments and "Manage".
 * **Update**: the start page of a bundle (decision 89, determination HP). The [OKF Viewer](apps/bundle-viewer.md) shows at `/bundles/<slug>` a start page with the contents, the maps, the tools, the findings, the plugins, the own bookmarks and comments, and for the admin the section "Manage" with the featured bundle and the visibility. The root page moves to `/bundles/<slug>/read`. The bar of the bundle keeps its title, the maps and the folders, and the head of a page no longer features the bundle. `ReadingLayout` of [@okfmono/okf-react](packages/okf-react.md) marks the bundle in the reading bar with a house.
 * The [Viewer](apps/bundle-viewer.md) adds Prism, Carbon and Salvia to the [shipped layouts](packages/okf-styles.md).

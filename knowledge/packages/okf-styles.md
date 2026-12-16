@@ -1,15 +1,15 @@
 ---
 type: Package
 title: "@okfmono/okf-styles"
-description: The style variants of an application - the shipped variants OKF, Standard, Elegant, Tide, Prism, Carbon and Salvia with their token blocks, three font files, the values of a custom variant and their checks, the CSS and the script that set a variant on the page, and the storage of the custom variants and of the choice of the admin, and what applies with the own choice of a visitor.
+description: The style variants of an application - the shipped variants OKF, Standard, Elegant, Prism, Carbon and Salvia with their token blocks, three font files, the values of a custom variant and their checks, the CSS and the script that set a variant on the page, and the storage of the custom variants and of the choice of the admin, and what applies with the own choice of a visitor.
 tags: [package, styles, design, fonts, tailwind]
-generated: { by: openai:codex, at: "2026-12-16T09:36:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-16T11:00:00Z" }
 ---
 
 # What it is for
 
 `@okfmono/okf-styles` lets the admin of an application choose the look of
-every page for everyone: one of seven shipped variants, or a variant of
+every page for everyone: one of six shipped variants, or a variant of
 their own that changes colours, the texts of the header and the footer,
 fonts, sizes, corners and the reading width. It works on the tokens of
 the shared style sheet of [@okfmono/okf-react](okf-react.md) and imports
@@ -55,7 +55,6 @@ configures the storage.
 | `okf` | OKF | the tokens of the components; the default |
 | `standard` | Standard | warm grey ground, larger corners, round buttons |
 | `elegant` | Elegant | a serif for headings at normal weight, no corners, a dark header |
-| `tide` | Tide | blue cards, an illustrated overview and a sidebar |
 | `prism` | Prism | blue and violet layers, a sans serif title and a directory in two columns |
 | `carbon` | Carbon | a graphite search panel, cyan waves and a numbered list |
 | `salvia` | Salvia | a mint green search area and a gallery of covers |

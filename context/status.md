@@ -3,6 +3,13 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-16: Tide removed
+
+The layout Tide is gone (decision 91). Six variants ship: OKF,
+Standard, Elegant, Prism, Carbon and Salvia. The picture
+`tide-home.png` of the guide for publishers is removed, and
+`own-layout.png` shows Tide until the pictures are taken again.
+
 ## 2026-12-16: the start page of a bundle
 
 `/bundles/<slug>` is the start page of a bundle with the contents, the

@@ -373,12 +373,10 @@ async function main() {
     });
     await optional("own-layout", async () => {
       await open(user, "/layout");
-      await user.locator('[data-style-card="tide"] label').click();
+      await user.locator('[data-style-card="prism"] label').click();
       await user.getByRole("button", { name: /^Use for me/ }).click();
       await user.getByRole("status").filter({ hasText: "Your choice" }).first().waitFor();
       await shot(user, "own-layout", [PUBLISH]);
-      await open(user, "/");
-      await shot(user, "tide-home", [PUBLISH]);
     });
     await reader.close();
 

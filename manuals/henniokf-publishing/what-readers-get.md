@@ -60,7 +60,7 @@ bundle stays as you wrote it.
 | --- | --- | --- |
 | Sources and status | Git repositories, directories and zip files, read every minute or at once | [Settings for the admin](features/settings.md), [Sources and updates](sources-and-updates.md) |
 | Folders and focus | the title of the library, folders with cover images, one bundle in focus | [Settings for the admin](features/settings.md), [The library](the-library.md) |
-| Layouts | four layouts and an editor for your own, with your name and colours | [Layouts](features/layouts.md) |
+| Layouts | several layouts and an editor for your own, with your name and colours | [Layouts](features/layouts.md) |
 | Extensions | each switched on or off for the whole viewer | [Settings for the admin](features/settings.md) |
 | Accounts | roles, sign-up with e-mail and approval, API keys | [Accounts and sign-up](features/accounts.md) |
 | Guests | whether guests see comments and choose a layout | [Settings for the admin](features/settings.md) |

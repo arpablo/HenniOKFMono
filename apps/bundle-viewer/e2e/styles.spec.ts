@@ -62,7 +62,7 @@ test.describe("as an admin", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Layout");
     await accessible(page);
 
-    for (const name of ["Standard", "Tide", "Prism", "Carbon", "Salvia", "Elegant"]) {
+    for (const name of ["Standard", "Prism", "Carbon", "Salvia", "Elegant"]) {
       const id = name.toLowerCase();
       await page.getByRole("radio", { name: new RegExp(`^${name}`) }).check({ force: true });
       await expect(page.locator("html")).toHaveAttribute("data-style", id);
@@ -102,17 +102,6 @@ test.describe("as an admin", () => {
         await home.getByRole("searchbox").fill("setup");
         await home.getByRole("searchbox").press("Enter");
         await expect(page).toHaveURL(/search\?q=setup/);
-        await page.setViewportSize({ width: 1280, height: 800 });
-      }
-      if (id === "tide") {
-        await page.goto("/");
-        await expect(page.locator(".tide-stats a")).toHaveCount(4);
-        await accessible(page);
-        await page.setViewportSize({ width: 320, height: 844 });
-        await expect(page.locator(".tide-rail")).toBeHidden();
-        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
-        await page.locator(".tide-hero a").click();
-        await expect(page).toHaveURL(/#library$/);
         await page.setViewportSize({ width: 1280, height: 800 });
       }
       await page.goto(`${READ}/guide/setup`);
@@ -245,19 +234,18 @@ test.describe("as an admin", () => {
     await expect(guest).toHaveURL(/bundles\/garden-guide$/);
     await expect(guest.getByRole("button", { name: "Feature on home page" })).toHaveCount(0);
     await guest.close();
-    await page.request.put("/api/style", { data: { id: "tide" } });
+    await page.request.put("/api/style", { data: { id: "prism" } });
     await page.goto("/settings?feature=lamp-manual");
     await expect(page.locator("#featured strong")).toHaveText("Garden Guide");
     await apply.click();
     await expect(banner.getByRole("heading")).toHaveText("Lamp Manual");
-    await expect(page.locator(".tide-hero")).toHaveCount(0);
     await accessible(page);
     await page.setViewportSize({ width: 320, height: 844 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     await page.goto("/settings");
     await page.locator("#featured select").selectOption("");
     await apply.click();
-    await expect(page.locator(".tide-hero")).toBeVisible();
+    await expect(page.locator(".library-prism")).toBeVisible();
     await expect(banner).toHaveCount(0);
   });
 });

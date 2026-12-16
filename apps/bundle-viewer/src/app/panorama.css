@@ -19,7 +19,7 @@
   overflow: hidden;
   color: var(--hero-ink);
   background: var(--hero-shade) url("/illustrations/panorama.webp") center / cover no-repeat;
-  box-shadow: var(--tide-lift, 0 6px 16px #0f233324);
+  box-shadow: 0 6px 16px #0f233324;
   overflow-wrap: anywhere;
 }
 .panorama-cover,
@@ -70,7 +70,7 @@
 .panorama-actions a,
 .panorama-actions button,
 .panorama-resume {
-  box-shadow: var(--tide-small, 0 3px 7px #03142644);
+  box-shadow: 0 3px 7px #03142644;
   min-height: 44px;
 }
 .panorama-actions a {

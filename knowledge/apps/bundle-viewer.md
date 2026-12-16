@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: openai:codex, at: "2026-12-16T09:54:41Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-16T11:00:00Z" }
 ---
 
 # What it is for
@@ -169,7 +169,7 @@ The variables of the environment, read by `src/lib/config.ts` and `@okfmono/okf-
 | Variable | Meaning |
 | --- | --- |
 | `OKF_LIBRARY` | the path of the library file that seeds `library.json` in the data directory on the first start; relative paths count from the working directory of the server. Required while that copy does not exist; afterwards a change of the file has no effect. |
-| `OKF_BUNDLE` | the short way to one path: it seeds `library.json` with this one source (id `bundle`), in place of `OKF_LIBRARY`. A zip file is one bundle; a directory is one bundle when it has an `index.md` at its top or no subdirectory holds a Markdown file at its top, else a collection (`oneBundleLibrary()` of `src/lib/store.ts`). A library of one bundle without folders opens that bundle on `/` unless Tide, Prism, Carbon, Salvia or a featured bundle calls for the overview. |
+| `OKF_BUNDLE` | the short way to one path: it seeds `library.json` with this one source (id `bundle`), in place of `OKF_LIBRARY`. A zip file is one bundle; a directory is one bundle when it has an `index.md` at its top or no subdirectory holds a Markdown file at its top, else a collection (`oneBundleLibrary()` of `src/lib/store.ts`). A library of one bundle without folders opens that bundle on `/` unless Prism, Carbon, Salvia or a featured bundle calls for the overview. |
 | `OKF_DATA` | the directory of the library (`library.json`), of the index (`index.sqlite`) and of fetched and unpacked sources (`storage/`) and of the accounts (`users/`) and the style variants (`styles/`); `.data` by default. It belongs to the application alone. |
 | `OKF_REFRESH_SECONDS` | how often a request looks whether the library or a source changed; 60 by default, at least 5 |
 | `OKF_SETUP_TOKEN` | the token that creates the first admin on the page to sign in while there is no account; afterwards it may be removed |
@@ -712,7 +712,7 @@ has pictures of its own, taken with `optional()`, which reports a
 failure and goes on: the welcome page, the findings of a bundle, an
 embed and an embedded hazard, the switches for guests, the editor of a
 layout, a bundle in focus, the favorites with bookmarks and history, the
-choice of a layout for oneself and the start page of Tide. The browser
+choice of a layout for oneself. The browser
 carries the cookie of the welcome page, so that `/` shows the start page
 and not the welcome of a first visit. Before a picture it puts placeholders in
 place of the paths of the computer, and covers a new API key. It needs a

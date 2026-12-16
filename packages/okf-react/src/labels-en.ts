@@ -678,7 +678,6 @@ export const okfEn = {
       prism: "Cool blue and violet, layered graphics and a two-column directory.",
       carbon: "Graphite, cyan waveforms and a numbered list of bundles.",
       salvia: "Mint green, centered search and a gallery of covers.",
-      tide: "Blue-grey cards with soft shadows, a dark sidebar and an illustrated home page.",
       elegant:
         "Black header, titles in a fine serif, text without serif, a blue accent, square corners.",
     },

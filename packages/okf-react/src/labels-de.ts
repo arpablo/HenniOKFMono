@@ -675,7 +675,6 @@ export const okfDe: OkfLabels = {
       prism: "Blau und Violett mit transparenten Ebenen und einem zweispaltigen Verzeichnis.",
       carbon: "Graphit mit türkisen Wellenlinien und einer nummerierten Bundle-Liste.",
       salvia: "Mintgrün mit zentrierter Suche und einer Galerie der Titelbilder.",
-      tide: "Blaugraue Karten mit weichen Schatten, dunkler Seitenleiste und illustrierter Startseite.",
       elegant:
         "Schwarze Kopfleiste, Titel in feiner Serife, Text ohne Serifen, ein blauer Akzent, eckige Ecken.",
     },
