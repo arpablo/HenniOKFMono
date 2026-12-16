@@ -525,6 +525,10 @@ On 2026-12-06:
     determination GR that keeps the button to feature a bundle in the head
     of a reading page. Determination HP.
 
+90. **Layouts for mixed libraries** (2026-12-16). The user wants modern
+    designs that suit different bundles. Retire the warm cream palette
+    and avoid tying the layouts to the espresso machine manuals.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -2313,3 +2317,12 @@ The next determination gets the letters HA.
   carries the same house before the name of the bundle, so no separate
   button is needed. A bundle without a root `index.md` shows its first
   page at `/bundles/<slug>/read`.
+
+- **HQ. Three Fina layouts** (2026-12-16, unconfirmed). The user requested
+  three additional layouts to suit the espresso machine manuals. Use
+  existing Fina S1 photos and a different catalog for each. Show the
+  overview even with one bundle for these layouts. Keep OKF as default.
+
+- **HR. Library illustrations** (2026-12-16, unconfirmed). Replace HQ.
+  Prism replaces Crema. Use abstract graphics for Prism, Carbon and Salvia
+  and reserve subject imagery for the actual covers and featured bundle.

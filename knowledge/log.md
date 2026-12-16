@@ -2,6 +2,7 @@
 
 ## 2026-12-16
 * **Update**: the start page of a bundle (decision 89, determination HP). The [OKF Viewer](apps/bundle-viewer.md) shows at `/bundles/<slug>` a start page with the contents, the maps, the tools, the findings, the plugins, the own bookmarks and comments, and for the admin the section "Manage" with the featured bundle and the visibility. The root page moves to `/bundles/<slug>/read`. The bar of the bundle keeps its title, the maps and the folders, and the head of a page no longer features the bundle. `ReadingLayout` of [@okfmono/okf-react](packages/okf-react.md) marks the bundle in the reading bar with a house.
+* The [Viewer](apps/bundle-viewer.md) adds Prism, Carbon and Salvia to the [shipped layouts](packages/okf-styles.md).
 
 ## 2026-12-15
 * **Update**: which bundles guests and signed-in accounts see (decision 88, determination HO). [@okfmono/okf-index](packages/okf-index.md) gains the module `scope`, `bundleVisible()` and `hiddenBundles()`, [@okfmono/okf-next](packages/okf-next.md) the module `bundle-visibility`, and the resolver of [@okfmono/okf-comments](packages/okf-comments.md) names the hidden bundles. The [OKF Viewer](apps/bundle-viewer.md) gains `/settings/visibility` and runs every page, route and action with the scope of its account.

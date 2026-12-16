@@ -51,6 +51,7 @@ test.describe("as an admin", () => {
   });
 
   test("previews and applies the shipped alternatives for everyone", async ({ page }) => {
+    test.setTimeout(60_000); // Six previews and axe checks on the home and reading pages.
     await page.goto("/");
     await page.getByRole("link", { name: "Settings" }).click();
     await page
@@ -61,7 +62,7 @@ test.describe("as an admin", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Layout");
     await accessible(page);
 
-    for (const name of ["Standard", "Tide", "Elegant"]) {
+    for (const name of ["Standard", "Tide", "Prism", "Carbon", "Salvia", "Elegant"]) {
       const id = name.toLowerCase();
       await page.getByRole("radio", { name: new RegExp(`^${name}`) }).check({ force: true });
       await expect(page.locator("html")).toHaveAttribute("data-style", id);
@@ -71,6 +72,38 @@ test.describe("as an admin", () => {
       await page.getByRole("radio", { name: new RegExp(`^${name}`) }).check({ force: true });
       await page.getByRole("button", { name: /Apply for everyone/ }).click();
       await expect(page.locator(`[data-style-card="${id}"]`)).toContainText("Chosen");
+      if (["prism", "carbon", "salvia"].includes(id)) {
+        await page.goto("/");
+        const home = page.locator(".library-" + id);
+        await expect(home).toBeVisible();
+        await expect(home.locator(".library-artwork")).toHaveAttribute(
+          "src",
+          "/layouts/" + id + ".svg",
+        );
+        await expect(home.locator('[data-folder="garden"] img')).toHaveAttribute(
+          "src",
+          /^\/folder-image\/garden/,
+        );
+        const cover = home.locator('[data-bundle="okf-acme-retail"] .catalog-cover');
+        if (id === "carbon") await expect(cover.locator("svg")).toBeVisible();
+        else {
+          await expect(cover).toHaveAttribute("data-initials", "AR");
+          await expect(cover.locator("svg")).toBeHidden();
+        }
+        await expect(home.locator(".library-artwork")).toHaveJSProperty("complete", true);
+        expect(
+          await home
+            .locator(".library-artwork")
+            .evaluate((el: HTMLImageElement) => el.naturalWidth),
+        ).toBeGreaterThan(0);
+        await accessible(page);
+        await page.setViewportSize({ width: 320, height: 844 });
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+        await home.getByRole("searchbox").fill("setup");
+        await home.getByRole("searchbox").press("Enter");
+        await expect(page).toHaveURL(/search\?q=setup/);
+        await page.setViewportSize({ width: 1280, height: 800 });
+      }
       if (id === "tide") {
         await page.goto("/");
         await expect(page.locator(".tide-stats a")).toHaveCount(4);

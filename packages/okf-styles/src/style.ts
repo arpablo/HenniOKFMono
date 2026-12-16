@@ -65,6 +65,24 @@ export const STYLES = [
     base: { headingWeight: 600, radius: 24 },
     presets: {} as Presets,
   },
+  {
+    id: "prism",
+    name: "Prism",
+    base: { headingWeight: 600, radius: 18 },
+    presets: {} as Presets,
+  },
+  {
+    id: "carbon",
+    name: "Carbon",
+    base: { headingWeight: 700, radius: 8 },
+    presets: {} as Presets,
+  },
+  {
+    id: "salvia",
+    name: "Salvia",
+    base: { headingWeight: 600, radius: 24 },
+    presets: {} as Presets,
+  },
 ] as const;
 
 export type StyleId = (typeof STYLES)[number]["id"];

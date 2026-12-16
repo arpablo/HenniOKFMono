@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.347, at: "2026-12-16T10:00:00Z" }
+generated: { by: openai:codex, at: "2026-12-16T09:54:41Z" }
 ---
 
 # What it is for
@@ -165,7 +165,7 @@ The variables of the environment, read by `src/lib/config.ts` and `@okfmono/okf-
 | Variable | Meaning |
 | --- | --- |
 | `OKF_LIBRARY` | the path of the library file that seeds `library.json` in the data directory on the first start; relative paths count from the working directory of the server. Required while that copy does not exist; afterwards a change of the file has no effect. |
-| `OKF_BUNDLE` | the short way to one path: it seeds `library.json` with this one source (id `bundle`), in place of `OKF_LIBRARY`. A zip file is one bundle; a directory is one bundle when it has an `index.md` at its top or no subdirectory holds a Markdown file at its top, else a collection (`oneBundleLibrary()` of `src/lib/store.ts`). A library of one bundle without folders opens that bundle on `/` unless Tide or a featured bundle calls for the overview. |
+| `OKF_BUNDLE` | the short way to one path: it seeds `library.json` with this one source (id `bundle`), in place of `OKF_LIBRARY`. A zip file is one bundle; a directory is one bundle when it has an `index.md` at its top or no subdirectory holds a Markdown file at its top, else a collection (`oneBundleLibrary()` of `src/lib/store.ts`). A library of one bundle without folders opens that bundle on `/` unless Tide, Prism, Carbon, Salvia or a featured bundle calls for the overview. |
 | `OKF_DATA` | the directory of the library (`library.json`), of the index (`index.sqlite`) and of fetched and unpacked sources (`storage/`) and of the accounts (`users/`) and the style variants (`styles/`); `.data` by default. It belongs to the application alone. |
 | `OKF_REFRESH_SECONDS` | how often a request looks whether the library or a source changed; 60 by default, at least 5 |
 | `OKF_SETUP_TOKEN` | the token that creates the first admin on the page to sign in while there is no account; afterwards it may be removed |
@@ -479,7 +479,7 @@ failed and its last state was read, or `failed` when there is none.
 
 | Address | What |
 | --- | --- |
-| `/` | folders of the top level and the bundles in no folder; with exactly one bundle and no folder, a redirect to that bundle unless Tide or a featured bundle calls for the overview |
+| `/` | folders of the top level and the bundles in no folder; with exactly one bundle and no folder, a redirect to that bundle unless Tide, Prism, Carbon, Salvia or a featured bundle calls for the overview |
 | `/folders/<id>` | a folder; an unknown id is 404 |
 | `/bundles/<slug>` | the start page of a bundle: contents, maps, tools, findings, plugins, the own bookmarks and comments, and for the admin "Manage" |
 | `/bundles/<slug>/read` | the root `index.md` of a bundle, or its first page |
@@ -840,3 +840,14 @@ The plugin page and marketplace list which skills can use MCP and which
 need it. Filtering the list leaves the notice for the whole download
 visible. The Viewer displays the configured HTTPS endpoint and the data
 sent by a query. The user connects an agent separately.
+
+# Layouts for mixed libraries
+
+The [style variants](../packages/okf-styles.md) Prism, Carbon and Salvia
+share `LibraryHome`. It counts only the bundles returned by `loadLibrary`
+and their pages. The catalog retains the folder switch, covers and links.
+A featured bundle follows the search area. Personal choices and custom
+variants use the home page of the active base. The decorative graphics
+ship in `public/layouts`. Pictures in the catalog come from the covers
+of the visible bundles and folders.
+Prism and Salvia use initials from the title when a bundle has no cover.
