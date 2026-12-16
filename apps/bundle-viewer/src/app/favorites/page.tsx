@@ -50,8 +50,8 @@ async function Personal({
   const lists = await readingLists(loaded);
   if (!lists) return null;
   const l = t.personal;
-  function entries(rows: NonNullable<typeof lists>["saved"], saved: boolean) {
-    if (!rows.length) return <p className="okf-muted">{saved ? l.empty : l.none}</p>;
+  function entries(rows: NonNullable<typeof lists>["recent"]) {
+    if (!rows.length) return <p className="okf-muted">{l.none}</p>;
     return (
       <ul className="okf-favorites__list">
         {rows.map((row) => (
@@ -67,13 +67,6 @@ async function Personal({
               <span className="okf-muted"> · {row.context}</span>
               {!row.href && <p className="okf-muted">{t.ratings.gone}</p>}
             </div>
-            {saved && (
-              <form action={manageReading.bind(null, "remove", row.id)}>
-                <button className="okf-link" aria-label={l.remove + " · " + row.title}>
-                  {l.remove}
-                </button>
-              </form>
-            )}
           </li>
         ))}
       </ul>
@@ -81,31 +74,25 @@ async function Personal({
   }
   return (
     <>
-      <section aria-labelledby="bookmarks">
-        <h2 className="my-2 text-xl font-medium" id="bookmarks">
-          {l.saved}
-        </h2>
-        {entries(lists.saved, true)}
-      </section>
       <section aria-labelledby="history">
         <h2 className="my-2 text-xl font-medium" id="history">
           {l.history}
         </h2>
         <p className="okf-muted">{l.hint}</p>
         <div className="my-3 flex flex-wrap items-center gap-3">
-          <form action={manageReading.bind(null, lists.enabled ? "pause" : "enable", null)}>
+          <form action={manageReading.bind(null, lists.enabled ? "pause" : "enable")}>
             <button className="okf-button">{lists.enabled ? l.pause : l.enable}</button>
           </form>
           {lists.recent.length > 0 && (
             <details>
               <summary className="okf-link cursor-pointer">{l.clear}</summary>
-              <form action={manageReading.bind(null, "clear", null)}>
+              <form action={manageReading.bind(null, "clear")}>
                 <button className="okf-button okf-button--danger">{l.confirm}</button>
               </form>
             </details>
           )}
         </div>
-        {(lists.enabled || lists.recent.length > 0) && entries(lists.recent, false)}
+        {(lists.enabled || lists.recent.length > 0) && entries(lists.recent)}
       </section>
       <h2 className="text-xl font-medium">{l.rated}</h2>
     </>

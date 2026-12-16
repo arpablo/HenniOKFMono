@@ -363,8 +363,6 @@ async function main() {
       await user.getByRole("button", { name: "Enable history" }).click();
       await user.getByRole("button", { name: "Pause history" }).waitFor();
       await open(user, `${READ}/operation/frothing-milk`);
-      await user.getByRole("button", { name: "Bookmark" }).click();
-      await user.getByRole("button", { name: "Remove bookmark" }).waitFor();
       await user.waitForTimeout(1500);
       await open(user, `${READ}/cleaning-and-care/descaling`);
       await user.waitForTimeout(1500);

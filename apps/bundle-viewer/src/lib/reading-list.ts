@@ -16,6 +16,8 @@ export async function reader() {
   if (!who || !mayRate(who)) return null;
   const db = await accountsDb();
   if (!ready.has(db)) {
+    // Only the kind 'recent' is written; 'saved' held the bookmarks of an
+    // earlier version, which stay stored and are no longer read.
     db.exec(`
       CREATE TABLE IF NOT EXISTS reading_opt_in (
         account TEXT PRIMARY KEY REFERENCES user(id) ON DELETE CASCADE
@@ -47,23 +49,14 @@ export async function reader() {
   return { db, account, enabled, admin: who.role === "admin" };
 }
 
-export async function readingState(bundle: string, route: string) {
+export async function readingState() {
   const owner = await reader();
   if (!owner) return null;
-  const ref = identityOf(bundle, route);
-  const saved = !!owner.db
-    .prepare(
-      "SELECT 1 FROM reading_entry WHERE account=? AND kind='saved' AND bundle_ref=? AND page_ref=?",
-    )
-    .get(owner.account, ref.bundle, ref.page);
-  return { saved, enabled: owner.enabled(), admin: owner.admin };
+  return { enabled: owner.enabled(), admin: owner.admin };
 }
 
-export async function recordPage(
-  bundle: string,
-  route: string,
-  kind: "saved" | "recent" | "remove",
-) {
+/** Records a visit in the reading history, when the account enabled it. */
+export async function recordPage(bundle: string, route: string) {
   if (typeof bundle !== "string" || typeof route !== "string") return false;
   const owner = await reader();
   if (!owner) return false;
@@ -73,22 +66,15 @@ export async function recordPage(
   if (!page) return false;
   const ref = identityOf(bundle, route);
   return db.transaction(() => {
-    if (kind === "remove") {
-      db.prepare(
-        "DELETE FROM reading_entry WHERE account=? AND kind='saved' AND bundle_ref=? AND page_ref=?",
-      ).run(account, ref.bundle, ref.page);
-      return true;
-    }
-    if (kind === "recent" && !enabled()) return false;
+    if (!enabled()) return false;
     const result = db
       .prepare(
-        "INSERT OR REPLACE INTO reading_entry(account,kind,bundle_ref,page_ref,bundle,route,title) VALUES(?,?,?,?,?,?,?)",
+        "INSERT OR REPLACE INTO reading_entry(account,kind,bundle_ref,page_ref,bundle,route,title) VALUES(?,'recent',?,?,?,?,?)",
       )
-      .run(account, kind, ref.bundle, ref.page, bundle, route, page.title);
-    if (kind === "recent")
-      db.prepare(
-        "DELETE FROM reading_entry WHERE id IN (SELECT id FROM reading_entry WHERE account=? AND kind='recent' ORDER BY id DESC LIMIT -1 OFFSET 50)",
-      ).run(account);
+      .run(account, ref.bundle, ref.page, bundle, route, page.title);
+    db.prepare(
+      "DELETE FROM reading_entry WHERE id IN (SELECT id FROM reading_entry WHERE account=? AND kind='recent' ORDER BY id DESC LIMIT -1 OFFSET 50)",
+    ).run(account);
     return Number(result.lastInsertRowid);
   })();
 }
@@ -121,14 +107,13 @@ export async function readingLists(loaded: Loaded) {
       href: pageAddress(bundle, route, row.section),
     };
   }
-  const list = (kind: string) =>
-    (
-      owner.db
-        .prepare("SELECT * FROM reading_entry WHERE account=? AND kind=? ORDER BY id DESC")
-        .all(owner.account, kind) as Row[]
-    )
-      // An entry of a bundle the admin hid from the account stays stored, unseen.
-      .filter((row) => visibleRef(row.bundle_ref))
-      .map(resolve);
-  return { saved: list("saved"), recent: list("recent"), enabled: owner.enabled() };
+  const recent = (
+    owner.db
+      .prepare("SELECT * FROM reading_entry WHERE account=? AND kind='recent' ORDER BY id DESC")
+      .all(owner.account) as Row[]
+  )
+    // An entry of a bundle the admin hid from the account stays stored, unseen.
+    .filter((row) => visibleRef(row.bundle_ref))
+    .map(resolve);
+  return { recent, enabled: owner.enabled() };
 }

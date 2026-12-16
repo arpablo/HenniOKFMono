@@ -371,7 +371,7 @@ export function ReadingPage({
         {page.description && !isHazard && (
           <p className="mt-4 text-xl leading-relaxed text-okf-text">{page.description}</p>
         )}
-        {/* Every action of the page in one row: trust, the bookmark, the
+        {/* Every action of the page in one row: trust, the
           comment on the whole page, the details, for an admin the featured
           bundle, and the view of the embeds. */}
         <div className="okf-page-head__actions">

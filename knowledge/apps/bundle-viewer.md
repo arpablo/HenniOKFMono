@@ -99,11 +99,11 @@ pages (`PageTags`), a short rule in the accent, the description, one row
 with every action of the page, the notice of staleness, the banner of a
 deprecated page with its replacement, the body, and previous and next.
 The row of actions (`okf-page-head__actions`) holds the badges of trust,
-the bookmark of an account, the comment on the whole page, "Page
+the comment on the whole page, "Page
 details" from 1024px on, and on a page with embeds the choice
-between resolved and source. The bookmark shows an
-icon and carries its words as name and title (`Tools` of
-`src/components/tools.tsx`, which takes the other buttons as children).
+between resolved and source. `Tools` of `src/components/tools.tsx` records
+the reading history of an account and takes the buttons as children. The
+viewer keeps no bookmarks (decision 92).
 The comment shows the word "Comment" and below 640px its icon alone. "Page
 n of m" under previous and next is hidden from 640px to 1024px, where the
 bar shows it. Decision 85, determination HA. There is no reading mode:
@@ -129,8 +129,7 @@ graph, tags, types, findings, and hazards and plugins where they exist.
 Then "Ways in": a card "Contents" with up to ten numbered chapters of the
 outline, and a card for each map with its description and number of
 pages, which opens the first page of the map with `?map=`. A column
-beside them holds the approved plugins, the bookmarks of a signed-in
-account in the bundle, the open comments for whoever may read them with
+beside them holds the approved plugins, the open comments for whoever may read them with
 a link to `/comments?bundle=<slug>`, and for the admin "Manage". There
 the admin features the bundle on the home page (`FeatureToggle`), sets
 who sees it with the action of `/settings/visibility`, which returns to
@@ -303,8 +302,7 @@ the choice in `featured.json` in the data directory. When the bundle
 is missing or empty, the banner stays hidden.
 
 The banner uses the cover, title and description of the bundle. A
-knowledge graph illustration stands in for a missing cover. The bookmark saves
-the opening page privately. With history enabled, Continue reading
+knowledge graph illustration stands in for a missing cover. With history enabled, Continue reading
 links to the reader's last available page below the banner.
 
 A card of the start page (`FolderCards`, `BundleCards` in
@@ -485,7 +483,7 @@ failed and its last state was read, or `failed` when there is none.
 | --- | --- |
 | `/` | folders of the top level and the bundles in no folder; with exactly one bundle and no folder, a redirect to that bundle unless Tide, Prism, Carbon, Salvia or a featured bundle calls for the overview |
 | `/folders/<id>` | a folder; an unknown id is 404 |
-| `/bundles/<slug>` | the start page of a bundle: contents, maps, tools, findings, plugins, the own bookmarks and comments, and for the admin "Manage" |
+| `/bundles/<slug>` | the start page of a bundle: contents, maps, tools, findings, plugins, the own comments, and for the admin "Manage" |
 | `/bundles/<slug>/read` | the root `index.md` of a bundle, or its first page |
 | `/bundles/<slug>/read/<route>` | a page by its route; an unknown route is 404 |
 | `/bundles/<slug>/findings?severity=…&code=…` | the findings of one bundle (`src/lib/findings.ts`): whether it conforms with OKF, the counts per severity, a filter by severity and code, and the findings by file, each file with a link to its page. The findings across bundles of the profile and the pages due for review now (`stale`) are among them, and no text names a path of the server. Everyone who reads the bundle sees the page. The start page of a bundle links here with the counts, and a page with findings links to its own section |
@@ -515,7 +513,7 @@ failed and its last state was read, or `failed` when there is none.
 | `/users` | the user management: create accounts, set role and password, ban, delete, and the API keys of agents (shown once); for an admin, the start page for others |
 | `/comments?state=open\|archived\|all&bundle=<slug>&author=<id>&page=<n>` | every comment, the latest change first, for every signed-in account and for guests when the admin allows it; the admin archives and reopens here; open ones by default; filtered by bundle and author, chosen among the bundles and authors of the comments; 20 to a page, with "Previous" and "Next" that keep the filters; each with its page, bundle and place, and "Open at its place", which opens the page in the comment mode with the dialog of the place; a guest who may not read them is sent to sign in |
 | `/layout` | the choice of a style variant for oneself, kept in the cookie `okf-style`: "Use for me" and "As for everyone"; for every signed-in user and the admin, for guests when the admin allows it, else to sign in |
-| `/favorites` | the own favorites across the bundles, each with its bundle: the pages a user or the admin rated, from the stars of a slider on (four by default, `min` in the address); a page no longer there is named without a link; a guest is sent to sign in |
+| `/favorites` | the own favorites across the bundles, each with its bundle, and the reading history of the account: the pages a user or the admin rated, from the stars of a slider on (four by default, `min` in the address); a page no longer there is named without a link; a guest is sent to sign in |
 | `/status` | the state of the instance for an admin: the last read with its duration and result, the button "Read now", the sources, the table of the bundles that have findings as on `/about` and the findings of the sources, the configuration (`library.json`, the library file of `OKF_LIBRARY` it was seeded from, the data directory, the accounts, whether the setup token and the instance token are set, the main address, where the secret comes from, the sign-in limit, the style variant) and the version with `OKF_COMMIT` and `OKF_BUILT_AT` |
 | `/settings` | the settings of the instance as tiles with a photo from `public/settings/` (below 768 pixels a small photo at the left of each entry, from there the wide photo on top): users, layout, guests, visibility of bundles, status, sources, folders, extensions; for an admin, the page to sign in for others |
 | `/settings/sources` | the sources of the library: Git sources to create, change and delete, a directory or zip file to delete, and "Read now" below the introduction; for an admin, the start page for others |
@@ -711,7 +709,7 @@ the page of the plugins and the switches. A picture also goes into
 has pictures of its own, taken with `optional()`, which reports a
 failure and goes on: the welcome page, the findings of a bundle, an
 embed and an embedded hazard, the switches for guests, the editor of a
-layout, a bundle in focus, the favorites with bookmarks and history, the
+layout, a bundle in focus, the favorites with the history, the
 choice of a layout for oneself. The browser
 carries the cookie of the welcome page, so that `/` shows the start page
 and not the welcome of a first visit. Before a picture it puts placeholders in
