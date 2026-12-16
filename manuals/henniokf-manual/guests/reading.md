@@ -3,7 +3,7 @@ type: Guide
 title: Finding and reading
 description: The start page, folders, the reading page, the table of contents, images and the language.
 tags: [manual, guests, reading]
-generated: { by: claude-code/2.1.339, at: "2026-12-14T19:30:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-16T10:00:00Z" }
 ---
 
 # The start page
@@ -35,14 +35,25 @@ the start page opens that bundle at once.
 
 On a phone the menu stands behind a button.
 
+# The start page of a bundle
+
+A tile of a bundle leads to its start page. It shows the title, the
+description and the folders the bundle stands in. **Contents** leads to
+its first page and names its top sections. A bundle with maps has a card
+for each map, which opens the pages in the order of that map. Below stand
+the tools of the bundle: its graph, its tags, its types, its findings, and
+where they exist its hazards and plugins. A field searches this bundle
+only. A signed-in reader also finds the last page read in the bundle, the
+own bookmarks in it and its open comments.
+
 # A page of a bundle
 
-- **On the left** stands the table of contents of the bundle; only the
-  section of the current page is open. Above it, the bar of the bundle
-  leads to its graph, its tags and the folders it stands in. The column
-  folds to a narrow strip; the browser remembers that.
-- **On a phone** a reading bar below the header names the bundle and the
-  chapter; its buttons **Contents** and **About the page** open the contents from the
+- **On the left** stands the table of contents of the bundle. Only the
+  section of the current page is open. Above it, the name of the bundle
+  leads back to its start page, followed by the folders it stands in. The
+  column folds to a narrow strip, and the browser remembers that.
+- **On a phone** a reading bar below the header names the bundle, which
+  leads to its start page, and the chapter. Its buttons **Contents** and **About the page** open the contents from the
   left and the panel of the page from the right. Closing them leaves you
   where you were in the text.
 - **The page** shows the breadcrumb, the title, the type and the tags in

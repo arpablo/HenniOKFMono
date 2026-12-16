@@ -1,8 +1,7 @@
 "use client";
 import { type ReactNode, useEffect, useState, useTransition } from "react";
-import { BookmarkIcon, HomeIcon } from "@okfmono/okf-react/icons";
+import { BookmarkIcon } from "@okfmono/okf-react/icons";
 import { bookmark, visited, rememberSection } from "../app/reading-actions";
-import { toggleFeatured } from "../app/settings/featured-action";
 import type { Texts } from "../i18n/en";
 
 export function Tools({
@@ -17,12 +16,11 @@ export function Tools({
   labels: Texts["personal"];
   /** The other actions of the page, which stand between the bookmark and the rest. */
   children?: ReactNode;
-  state: { admin: boolean; saved: boolean; enabled: boolean; featured?: boolean } | null;
+  state: { admin: boolean; saved: boolean; enabled: boolean } | null;
 }) {
   const [pending, start] = useTransition();
   const [error, setError] = useState(false);
   const [saved, setSaved] = useState(state?.saved);
-  const [featured, setFeatured] = useState(!!state?.featured);
   useEffect(() => {
     if (!state?.enabled) return;
     let closed = false;
@@ -95,29 +93,6 @@ export function Tools({
         </>
       )}
       {children}
-      {state?.admin && (
-        <button
-          className="okf-button okf-page-action"
-          type="button"
-          disabled={pending}
-          aria-pressed={featured}
-          title={featured ? l.unfeature : l.feature}
-          onClick={() =>
-            start(async () => {
-              setError(false);
-              try {
-                if (await toggleFeatured(bundle, !featured)) setFeatured(!featured);
-                else setError(true);
-              } catch {
-                setError(true);
-              }
-            })
-          }
-        >
-          <HomeIcon />
-          <span className="okf-page-action__label">{featured ? l.unfeature : l.feature}</span>
-        </button>
-      )}
       {error && (
         <span role="alert" className="text-sm">
           {l.error}

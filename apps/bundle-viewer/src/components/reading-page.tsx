@@ -4,7 +4,6 @@ import { shortTitle } from "../lib/short-title";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { type Severity, countBySeverity } from "@okfmono/okf/findings";
 import { pageTrust } from "@okfmono/okf/trust";
 import {
   type BundleRow,
@@ -26,7 +25,7 @@ import {
   pageNavigation,
   tableOfContents,
 } from "@okfmono/okf-index/view";
-import { bundleHazards, hazardConcepts, pageHazards } from "@okfmono/okf-index/hazards";
+import { hazardConcepts, pageHazards } from "@okfmono/okf-index/hazards";
 import { bundleMaps, mapTree } from "@okfmono/okf-index/maps";
 import { conceptCopies, pageRelations } from "@okfmono/okf-index/profile";
 import { treeSequence } from "@okfmono/okf-index/view";
@@ -40,15 +39,8 @@ import { type EmbedView, EmbedViewSwitch } from "@okfmono/okf-react/embed-frame"
 import { AllFrontMatter } from "@okfmono/okf-react/front-matter";
 import { HazardBox } from "@okfmono/okf-react/hazard-box";
 import { HeadLine } from "@okfmono/okf-react/head-line";
-import { FindingCounts, findingSectionId } from "@okfmono/okf-react/findings";
-import {
-  FindingIcon,
-  GraphIcon,
-  HazardIcon,
-  PluginIcon,
-  TagIcon,
-  TypeIcon,
-} from "@okfmono/okf-react/icons";
+import { findingSectionId } from "@okfmono/okf-react/findings";
+import { HomeIcon } from "@okfmono/okf-react/icons";
 import { type Locale, format } from "@okfmono/okf-react/i18n";
 import { LinkedFrom } from "@okfmono/okf-react/linked-from";
 import { LocalGraph } from "@okfmono/okf-react/local-graph";
@@ -72,17 +64,15 @@ import type { Texts } from "../i18n/en";
 import { embeddedPages, embedder } from "./embeds";
 import { PageHazards } from "./hazards";
 import {
+  bundleAddress,
   conceptAddress,
   findingsAddress,
-  hazardsAddress,
   pluginsAddress,
   folderAddress,
   graphAddress,
   localGraphAddress,
   tagAddress,
-  tagsAddress,
   typeAddress,
-  typesAddress,
   pageAddress,
 } from "../lib/addresses";
 import type { Folder } from "../lib/folders";
@@ -95,8 +85,8 @@ import type { Folder } from "../lib/folders";
  * panel, the notices of staleness and lifecycle, the number of its findings with a link to them, the body, and previous and
  * next. The panel of the page on the right holds the details (head line,
  * the concept of the Structured Concept Profile, sources, provenance, contract, "Linked from", front matter) and the local
- * graph. Above the table of contents the bundle with its graph and the
- * folders it stands in. Trust and staleness are computed now, never stored.
+ * graph. Above the table of contents the bundle with a link to its start
+ * page, the choice of maps and the folders it stands in. Trust and staleness are computed now, never stored.
  */
 export function ReadingPage({
   bundle,
@@ -247,7 +237,6 @@ export function ReadingPage({
   const hazardOf = isHazard ? hazardConcepts(slug, page.pageId) : [];
   const label = concept ? page.type : t.reading.kind[page.kind as "index" | "log" | "other"];
   const deprecated = trust?.lifecycle.display === "deprecated";
-  const root = page.file === "index.md";
 
   const r = t.reading;
   const copies = page.scp ? conceptCopies(slug, page.pageId) : null;
@@ -341,15 +330,7 @@ export function ReadingPage({
       chapter={nav.trail.at(-1) ?? null}
       storageKey="okf-bundle-viewer:toc-collapsed"
       foldable
-      aside={
-        <BundleBar
-          bundle={bundle}
-          folders={folders}
-          structures={structures}
-          findings={countBySeverity(findings)}
-          t={t}
-        />
-      }
+      aside={<BundleBar bundle={bundle} folders={folders} structures={structures} t={t} />}
       panel={{ details, graph, labels: r.panel }}
       labels={{
         toc: r.toc,
@@ -367,7 +348,7 @@ export function ReadingPage({
         className={`okf-page okf-page--${page.kind} mx-auto max-w-okf-prose`}
         data-page={page.pageId}
       >
-        {!root && <Breadcrumbs navigation={nav} t={t} />}
+        <Breadcrumbs navigation={nav} t={t} />
         <h1 className="mt-5 text-3xl font-medium leading-tight break-words hyphens-auto sm:text-4xl">
           {page.title}
         </h1>
@@ -502,10 +483,6 @@ export function ReadingPage({
   );
 }
 
-/**
- * The bundle with a bar of its tools (graph, tags, types, findings), each an
- * icon with a short word, the counts of its findings, and the folders it stands in.
- */
 /** The query of an address that chooses a map as the contents. */
 function mapQuery(route: string): string {
   return `?map=${encodeURIComponent(route)}`;
@@ -513,74 +490,34 @@ function mapQuery(route: string): string {
 
 type Structure = { key: string; title: string; href: string; active: boolean };
 
+/**
+ * Above the contents: the bundle with a link to its start page, the choice
+ * between the folders and the maps, and the folders it stands in. Graph,
+ * tags, types, findings, hazards and plugins stand on the start page.
+ */
 function BundleBar({
   bundle,
   folders,
   structures,
-  findings,
   t,
 }: {
   bundle: BundleRow;
   folders: Folder[][];
-  /** The findings of the bundle per severity. */
-  findings: Record<Severity, number>;
   /** The folders and the maps to choose the contents from; empty without maps. */
   structures: Structure[];
   t: Texts;
 }) {
   return (
     <nav aria-label={t.bundleNav.label} className="mb-6 text-sm">
-      <p className="font-medium text-okf-ink">{bundle.title}</p>
-      <ul className="okf-bundle-tools mt-3">
-        {(
-          [
-            [graphAddress(bundle.slug), t.bundleNav.graph, t.bundleNav.graphShort, GraphIcon],
-            [tagsAddress(bundle.slug), t.bundleNav.tags, t.bundleNav.tagsShort, TagIcon],
-            [typesAddress(bundle.slug), t.bundleNav.types, t.bundleNav.typesShort, TypeIcon],
-            [
-              findingsAddress(bundle.slug),
-              t.bundleNav.findings,
-              t.bundleNav.findingsShort,
-              FindingIcon,
-            ],
-            ...(bundleHazards(bundle.slug).length > 0
-              ? ([
-                  [
-                    hazardsAddress(bundle.slug),
-                    t.bundleNav.hazards,
-                    t.bundleNav.hazardsShort,
-                    HazardIcon,
-                  ],
-                ] as const)
-              : []),
-            ...((publishedList()?.plugins ?? []).some((p) => p.bundle === bundle.slug)
-              ? ([
-                  [
-                    pluginsAddress(bundle.slug),
-                    t.bundleNav.plugins,
-                    t.bundleNav.pluginsShort,
-                    PluginIcon,
-                  ],
-                ] as const)
-              : []),
-          ] as const
-        ).map(([href, name, short, Icon]) => (
-          <li key={href}>
-            <Link href={href} aria-label={name} title={name} className="okf-bundle-tools__link">
-              <Icon />
-              <span>{short}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-      {/* Only when there are findings: the button above leads to the empty list too. */}
-      {Object.values(findings).some((n) => n > 0) && (
-        <p className="mt-2 text-xs" data-bundle-findings>
-          <Link href={findingsAddress(bundle.slug)} className="hover:underline">
-            <FindingCounts counts={findings} t={t} />
-          </Link>
-        </p>
-      )}
+      {/* The bundle leads to its start page, which holds its tools. */}
+      <Link
+        href={bundleAddress(bundle.slug)}
+        className="flex items-center gap-1.5 font-medium text-okf-ink hover:text-okf-accent"
+        data-bundle-home-link
+      >
+        <HomeIcon />
+        <span>{bundle.title}</span>
+      </Link>
       {structures.length > 0 && (
         <div className="mt-3" data-structures>
           <p className="text-xs font-semibold uppercase tracking-wider text-okf-muted">

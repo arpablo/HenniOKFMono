@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.347, at: "2026-12-15T12:20:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-16T10:00:00Z" }
 ---
 
 # What it is for
@@ -82,26 +82,27 @@ The handler checks access even on a direct request.
 
 A page of a bundle stands in `ReadingLayout` of
 [@okfmono/okf-react](../packages/okf-react.md): on wide screens the
-contents in a column on the left, below the bar of the bundle: its title,
-a row of three buttons, each an icon with a short word, to its graph, its
-tags and its types, and its folders; the column folds to a strip, and the
+contents in a column on the left, below the bar of the bundle: its title
+with a house, which leads to the start page of the bundle, the choice of
+maps and the folders it stands in. The column folds to a strip, and the
 browser keeps that under `okf-bundle-viewer:toc-collapsed`. A section of
 the contents is open only where the current page stands. On narrow
 screens a reading bar below the header names the bundle and the chapter of
 the page, "Page n of m" from 640px on, and the buttons "Contents" and "About the page", which open
 the contents as a drawer from the left and the panel of the page from the
 right. The page itself is 46rem wide: the breadcrumb (only from 1024px on,
-below that the bar names the place), the title, one row of chips with the
+below that the bar names the place), whose first link and the name of
+the bundle in the reading bar lead to the start page of the bundle, on
+the root page too, the title, one row of chips with the
 type of the page first and then the tags of a concept, each leading to its
 pages (`PageTags`), a short rule in the accent, the description, one row
 with every action of the page, the notice of staleness, the banner of a
 deprecated page with its replacement, the body, and previous and next.
 The row of actions (`okf-page-head__actions`) holds the badges of trust,
 the bookmark of an account, the comment on the whole page, "Page
-details" from 1024px on, for an admin the toggle that features the
-bundle, and on a page with embeds the choice
-between resolved and source. Bookmark and feature show an
-icon and carry their words as name and title (`Tools` of
+details" from 1024px on, and on a page with embeds the choice
+between resolved and source. The bookmark shows an
+icon and carries its words as name and title (`Tools` of
 `src/components/tools.tsx`, which takes the other buttons as children).
 The comment shows the word "Comment" and below 640px its icon alone. "Page
 n of m" under previous and next is hidden from 640px to 1024px, where the
@@ -111,9 +112,28 @@ and the reading bar leave upwards while the reader scrolls down and
 return when he scrolls up, when the keyboard reaches one of them, and
 while a menu of the header or the drawer is open (`ReadingLayout` sets
 `data-okf-bars-away` on the root element, and `globals.css` moves the
-header by it). A section link lands below the header and the bar. The
-line with the counts of the findings above the contents shows only when
-there are findings. Determination HB.
+header by it). A section link lands below the header and the bar.
+Determination HB.
+
+**The start page of a bundle.** `/bundles/<slug>` is the start page of
+the bundle (`src/components/bundle-home.tsx`), and its root `index.md`
+is read under `/bundles/<slug>/read`, or the first page of the outline
+when there is none. The start page shows the title, the description, the
+number of pages, the folders as chips and the cover. A card "Contents"
+leads to the root page and names the top sections of the outline. A card
+for each map opens the first page of the map with `?map=`. "Continue
+reading" names the last page the account read in the bundle. The tools
+follow, as in the bar of the bundle before: graph, tags, types, findings,
+and hazards and plugins where they exist, then a search in this bundle
+(`/search?bundle=<slug>`). "Quality" counts the findings and says whether
+the bundle conforms. Approved plugins stand under "Plugins". A signed-in
+account sees its bookmarks in the bundle, and whoever may read comments
+sees the open comments on it with a link to `/comments?bundle=<slug>`.
+Under "Manage" the admin features the bundle on the home page
+(`FeatureToggle`), sets who sees it with the action of
+`/settings/visibility`, which returns to the start page with the field
+`from`, and finds links to the folders, the sources, the status and the
+approval of plugins. Decision 89, determination HP.
 
 **Maps.** A bundle with maps, concepts of the type `OKF-Map`, shows
 "Contents by" in the bar of the bundle, with "Folders" and each map
@@ -264,14 +284,14 @@ language of the interface. With folders, two links switch between
 "Folders" (`/`) and "All bundles" (`/?view=all`), which lists every
 bundle by title. A folder page `/folders/<id>` shows
 the way back to the start, a search field for the folder, its subfolders
-and its bundles. On a page of a bundle the bar above the table of contents
-names the folders the bundle stands in, each with its way, such as
-"Machines › Lamps".
+and its bundles. The start page of a bundle and the bar above the table
+of contents name the folders the bundle stands in, each with its way,
+such as "Machines › Lamps".
 
 An admin selects one bundle under Settings → Featured bundle.
 "Apply for everyone" shows the banner on the home page in every layout.
-On a reading page the admin finds the button "Feature on home page" next
-to the bookmark. It features that bundle at once and then reads "Remove
+On the start page of a bundle the admin finds the button "Feature on
+home page" under "Manage". It features that bundle at once and then reads "Remove
 from home page", which clears the choice again (`toggleFeatured()` of
 `src/app/settings/featured-action.ts`).
 "No featured bundle" restores the usual start page. The viewer stores
@@ -366,8 +386,8 @@ A concept with hazards shows each of them in full above its body, the
 gravest first, the title leading to the page of the hazard
 (`src/components/hazards.tsx`, `pageHazards()` and `hazardConcepts()` of
 [@okfmono/okf-index](../packages/okf-index.md)). A fenced block of the
-language `warning` in any body shows as a box too. The bar of a bundle
-with hazards has the tool "Hazards", which leads to
+language `warning` in any body shows as a box too. The start page of a
+bundle with hazards has the tool "Hazards", which leads to
 `/bundles/<slug>/hazards`.
 
 # Embeds
@@ -461,9 +481,10 @@ failed and its last state was read, or `failed` when there is none.
 | --- | --- |
 | `/` | folders of the top level and the bundles in no folder; with exactly one bundle and no folder, a redirect to that bundle unless Tide or a featured bundle calls for the overview |
 | `/folders/<id>` | a folder; an unknown id is 404 |
-| `/bundles/<slug>` | the root `index.md` of a bundle, or its first page |
+| `/bundles/<slug>` | the start page of a bundle: contents, maps, tools, findings, plugins, the own bookmarks and comments, and for the admin "Manage" |
+| `/bundles/<slug>/read` | the root `index.md` of a bundle, or its first page |
 | `/bundles/<slug>/read/<route>` | a page by its route; an unknown route is 404 |
-| `/bundles/<slug>/findings?severity=…&code=…` | the findings of one bundle (`src/lib/findings.ts`): whether it conforms with OKF, the counts per severity, a filter by severity and code, and the findings by file, each file with a link to its page. The findings across bundles of the profile and the pages due for review now (`stale`) are among them, and no text names a path of the server. Everyone who reads the bundle sees the page. The bar of a bundle links here with the counts, and a page with findings links to its own section |
+| `/bundles/<slug>/findings?severity=…&code=…` | the findings of one bundle (`src/lib/findings.ts`): whether it conforms with OKF, the counts per severity, a filter by severity and code, and the findings by file, each file with a link to its page. The findings across bundles of the profile and the pages due for review now (`stale`) are among them, and no text names a path of the server. Everyone who reads the bundle sees the page. The start page of a bundle links here with the counts, and a page with findings links to its own section |
 | `/graph?bundle=<slug>&index=…&log=…&orphans=…` | the graph of one bundle, chosen in a list; without a choice the first bundle by title; three boxes for index files, the log and pages without links take effect at once (`GraphOptions` in `src/components/graph-options.tsx`, a button only without JavaScript); linked in the header and from each bundle |
 | `/tags?bundle=…` or `?folder=…` | the tag cloud of every bundle, of one bundle, or of the bundles of a folder and its subfolders; linked in the header, from each bundle and from each folder |
 | `/tags/<tag>?bundle=…` or `?folder=…` | the pages with a tag in the same scope, by title and then bundle; a tag of the head line of a page links here for its bundle; a tag no page of the scope carries is 404 |

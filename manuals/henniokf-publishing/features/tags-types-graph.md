@@ -3,14 +3,14 @@ type: Guide
 title: Tags, types and the graph
 description: The tag cloud, the type cloud, the graph of a bundle and the local graph of a page, and what your front matter decides in them.
 tags: [publishing, features, tags, types, graph]
-generated: { by: claude-code/2.1.347, at: "2026-12-15T11:00:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-16T10:00:00Z" }
 ---
 
 # The tag cloud
 
 **Tags** in the header shows every keyword of the pages, larger the more
 pages carry it. A tag leads to its pages. The cloud exists for every
-bundle together, for one bundle from the bar of the bundle, and for a
+bundle together, for one bundle from the start page of the bundle, and for a
 folder from the folder page. The tags in the head of a page lead to the
 pages with that tag in the same bundle.
 

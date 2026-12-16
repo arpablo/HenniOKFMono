@@ -510,6 +510,21 @@ On 2026-12-06:
     the user asked that the admin can set which bundles guests and users
     may see, with agents treated like users. Determination HO.
 
+89. **A start page for each bundle** (2026-12-16): the user asked for a
+    start page of a bundle that leads into the content through the
+    contents and the maps and groups every action that concerns the bundle
+    as a whole, the featured bundle included. Graph, tags, types and
+    findings belong there and leave the column beside the contents ("Yes,
+    away from there"). Every page links to the start page, in the
+    breadcrumb or with a small button. The user accepted the four
+    recommendations of the concept: the root `index.md` is read under
+    `/bundles/<slug>/read` as the first page of the contents, a library of
+    one bundle opens on its start page too, the bundle is featured only on
+    its start page, and the comments of a bundle are reached through
+    `/comments?bundle=<slug>`. This replaces the part of decision 85 and
+    determination GR that keeps the button to feature a bundle in the head
+    of a reading page. Determination HP.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -2275,3 +2290,26 @@ The next determination gets the letters HA.
   reader sees. An approved plugin follows the bundle it was made from: it is
   missing for a reader who may not see that bundle, and the archive of the
   whole marketplace is offered only to a reader who sees every plugin.
+
+- **HP. The start page of a bundle** (decision 89, 2026-12-16). The start
+  page, `src/components/bundle-home.tsx`, has these parts in this order:
+  the head with title, description, number of pages, OKF version, folders
+  as chips and the cover; a card "Contents" with the button to the root
+  page and up to eight top sections of the outline, and a card for each
+  map that opens the first page of the map with `?map=`; "Continue reading"
+  from the reading history; "Explore" with the tools of the former bar
+  (graph, tags, types, findings, hazards and plugins where they exist) and
+  a search field for this bundle; "Quality" with the counts of the
+  findings; "Plugins" with the approved plugins; "Mine" with the own
+  bookmarks in the bundle; the three latest open comments with a link to
+  `/comments?bundle=<slug>`; and for the admin "Manage". "Manage" holds
+  the featured toggle and a select for the visibility, saved with the
+  action of `/settings/visibility`, which returns to the start page when
+  the form names the bundle in the field `from`. Folders, sources, the
+  status and the approval of plugins stay on their pages and are linked,
+  since they concern more than one bundle. The bar beside the contents
+  keeps the title of the bundle with a house as a link to the start page,
+  the choice of maps and the folders. The reading bar below 1024 pixels
+  carries the same house before the name of the bundle, so no separate
+  button is needed. A bundle without a root `index.md` shows its first
+  page at `/bundles/<slug>/read`.

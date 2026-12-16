@@ -3,6 +3,16 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-16: the start page of a bundle
+
+`/bundles/<slug>` is the start page of a bundle with the contents, the
+maps, the tools, the findings, the plugins, the own bookmarks and
+comments, and "Manage" for the admin (decision 89, determination HP,
+unconfirmed). The root page moved to `/bundles/<slug>/read`. The column
+beside the contents keeps the title, the maps and the folders, and the
+head of a reading page no longer features the bundle. Open: the pictures
+of the manuals still show the old bar and head.
+
 ## 2026-12-15. PL07
 
 The Viewer shows optional and required MCP access before download.

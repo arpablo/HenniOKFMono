@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { HomeIcon } from "./icons";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
@@ -473,11 +474,14 @@ export function ReadingLayout({
               aria-label={labels.location}
               className="min-w-0 flex-1 wrap-anywhere max-sm:basis-full"
             >
+              {/* The start page of the bundle, with its tools. */}
               <Link
                 href={bundleHref}
                 title={bundleTitle}
                 className="text-okf-ink hover:text-okf-accent"
+                data-bundle-home-link
               >
+                <HomeIcon className="mr-1 inline-block align-[-0.125em]" />
                 {shortTitle ?? bundleTitle}
               </Link>
               {chapter && (

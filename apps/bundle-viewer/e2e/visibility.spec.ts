@@ -130,6 +130,20 @@ test.describe("as an admin", () => {
     await expect(page.getByText("1 of")).toBeVisible();
   });
 
+  test("sets the level on the start page of the bundle too", async ({ browser, page }) => {
+    await page.goto(`/bundles/${BUNDLE}`);
+    const manage = page.locator("[data-bundle-manage]");
+    await expect(manage.getByRole("button", { name: "Feature on home page" })).toBeVisible();
+    await manage
+      .getByLabel("Who sees this bundle")
+      .selectOption({ label: "Signed-in accounts" });
+    await manage.getByRole("button", { name: "Save" }).click();
+    await expect(page).toHaveURL(new RegExp(`/bundles/${BUNDLE}\\?visibility=saved#manage$`));
+    await expect(manage.getByRole("status")).toHaveText("Saved.");
+    expect((await finds(browser, GUEST)).bundle).toBe(404);
+    await accessible(page);
+  });
+
   test("shows it to everyone again", async ({ browser }) => {
     await setLevel(browser, "Everyone");
     expect((await finds(browser, GUEST)).read).toBe(200);

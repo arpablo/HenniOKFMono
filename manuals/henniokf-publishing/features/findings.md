@@ -3,7 +3,7 @@ type: Guide
 title: Findings
 description: The page of findings of a bundle, the conformance with OKF 0.3, the findings on the status page and for agents, and the most frequent findings with their fix.
 tags: [publishing, features, findings, conformance]
-generated: { by: claude-code/2.1.347, at: "2026-12-15T11:00:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-16T10:00:00Z" }
 ---
 
 # What a finding is
@@ -24,8 +24,8 @@ A bundle without any finding of the codes that decide conformance is
 
 # Where findings show
 
-- **The page Findings of a bundle.** The bar of the bundle leads there,
-  and a line above the contents counts errors, warnings and infos. The
+- **The page Findings of a bundle.** The start page of the bundle leads
+  there and counts errors, warnings and infos under **Quality**. The
   page says whether the bundle conforms, lists the findings by file, and
   offers chips that keep one severity or one code. The name of a file
   leads to its page.

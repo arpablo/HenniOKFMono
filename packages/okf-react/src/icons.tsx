@@ -210,7 +210,7 @@ export function BookmarkIcon(p: Props) {
   );
 }
 
-/** A house: the bundle featured on the home page. */
+/** A house: the start page of a bundle, or the bundle featured on the home page. */
 export function HomeIcon(p: Props) {
   return (
     <Svg {...p}>

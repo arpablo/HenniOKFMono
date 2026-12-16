@@ -10,6 +10,7 @@ import { search } from "@okfmono/okf-index/search";
 import { pluginOrigin } from "@okfmono/okf-next/plugins-route";
 import { syncSourceState } from "@okfmono/okf-next/sync-route";
 import {
+  bundleAddress,
   folderAddress,
   localGraphAddress,
   mediaAddress,
@@ -287,7 +288,9 @@ describe("the folders", () => {
 
 describe("the addresses", () => {
   it("name the bundle", () => {
-    expect(pageAddress("lamp", "")).toBe("/bundles/lamp");
+    // The start page of the bundle; its root page is read under /read.
+    expect(bundleAddress("lamp")).toBe("/bundles/lamp");
+    expect(pageAddress("lamp", "")).toBe("/bundles/lamp/read");
     expect(pageAddress("lamp", "guide/set up", "a b")).toBe(
       "/bundles/lamp/read/guide/set%20up#a%20b",
     );

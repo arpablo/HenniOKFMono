@@ -246,8 +246,8 @@ test.describe("as a user", () => {
     await column.getByRole("button", { name: "Unpin" }).click();
   });
 
-  test("comments on the start page of a bundle, whose route is empty", async ({ page }) => {
-    await page.goto(READ.replace(/\/read$/, ""));
+  test("comments on the root page of a bundle, whose route is empty", async ({ page }) => {
+    await page.goto(READ);
     await page.getByRole("button", { name: "Comment mode" }).click();
     const bar = page.locator(".okf-comment-bar");
     await bar.getByRole("button", { name: "Comments on this page" }).click();
