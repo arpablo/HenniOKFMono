@@ -23,7 +23,7 @@ export function FeatureToggle({
   return (
     <>
       <button
-        className="okf-button"
+        className="okf-button inline-flex items-center gap-2"
         type="button"
         disabled={pending}
         aria-pressed={featured}
