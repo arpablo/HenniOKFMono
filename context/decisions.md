@@ -2313,3 +2313,18 @@ The next determination gets the letters HA.
   carries the same house before the name of the bundle, so no separate
   button is needed. A bundle without a root `index.md` shows its first
   page at `/bundles/<slug>/read`.
+
+- **HQ. The design of the start page of a bundle** (2026-12-16). The user
+  found the first start page functional but plain and asked for a much
+  more appealing design. The page now opens with one card that sets the
+  cover, or the photo of a bundle, beside the title in the display font,
+  the description, the facts in the mono font, the conformance, the
+  primary button "Start reading", "Continue", the search and the folders.
+  The tools follow as a row of cards with an icon in the accent, the
+  word, and what they hold (number of tags, types, findings, hazards,
+  plugins). "Ways in" sets the chapters of the contents as a numbered
+  list and each map as a card that links as a whole. The column on the
+  right holds only what a reader has there (plugins, bookmarks,
+  comments, "Manage" in a dashed box), and is left out when empty. The
+  quality moved from a card of its own into the head. Each tool card
+  shows its short word and is read by its full name.

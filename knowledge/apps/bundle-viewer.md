@@ -118,22 +118,26 @@ Determination HB.
 **The start page of a bundle.** `/bundles/<slug>` is the start page of
 the bundle (`src/components/bundle-home.tsx`), and its root `index.md`
 is read under `/bundles/<slug>/read`, or the first page of the outline
-when there is none. The start page shows the title, the description, the
-number of pages, the folders as chips and the cover. A card "Contents"
-leads to the root page and names the top sections of the outline. A card
-for each map opens the first page of the map with `?map=`. "Continue
-reading" names the last page the account read in the bundle. The tools
-follow, as in the bar of the bundle before: graph, tags, types, findings,
-and hazards and plugins where they exist, then a search in this bundle
-(`/search?bundle=<slug>`). "Quality" counts the findings and says whether
-the bundle conforms. Approved plugins stand under "Plugins". A signed-in
-account sees its bookmarks in the bundle, and whoever may read comments
-sees the open comments on it with a link to `/comments?bundle=<slug>`.
-Under "Manage" the admin features the bundle on the home page
-(`FeatureToggle`), sets who sees it with the action of
-`/settings/visibility`, which returns to the start page with the field
-`from`, and finds links to the folders, the sources, the status and the
-approval of plugins. Decision 89, determination HP.
+when there is none. A card at the top holds the cover, or the photo of a
+bundle, beside the title, the description, the numbers of pages,
+concepts and maps, the OKF version, the conformance with a link to the
+findings, the button "Start reading", "Continue" with the last page the
+account read in the bundle, a search in this bundle
+(`/search?bundle=<slug>`) and the folders as chips. Below it the tools
+stand as a row of cards, each with an icon, its word and what it holds:
+graph, tags, types, findings, and hazards and plugins where they exist.
+Then "Ways in": a card "Contents" with up to ten numbered chapters of the
+outline, and a card for each map with its description and number of
+pages, which opens the first page of the map with `?map=`. A column
+beside them holds the approved plugins, the bookmarks of a signed-in
+account in the bundle, the open comments for whoever may read them with
+a link to `/comments?bundle=<slug>`, and for the admin "Manage". There
+the admin features the bundle on the home page (`FeatureToggle`), sets
+who sees it with the action of `/settings/visibility`, which returns to
+the start page with the field `from`, and finds links to the folders,
+the sources, the status and the approval of plugins. Without anything
+for that column the ways in take the whole width. Decision 89,
+determinations HP and HQ.
 
 **Maps.** A bundle with maps, concepts of the type `OKF-Map`, shows
 "Contents by" in the bar of the bundle, with "Folders" and each map
