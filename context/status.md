@@ -11,8 +11,13 @@ comments, and "Manage" for the admin (decision 89, determination HP,
 unconfirmed). The root page moved to `/bundles/<slug>/read`. The column
 beside the contents keeps the title, the maps and the folders, and the
 head of a reading page no longer features the bundle. The page got a
-new design the same day (determination HQ, unconfirmed). Open: the pictures
+new design the same day (determination HS, unconfirmed). Open: the pictures
 of the manuals still show the old bar and head.
+
+## 2026-12-16. Three layouts for the Viewer
+
+Prism, Carbon and Salvia are available for the whole library, for a
+single reader and as bases for custom layouts. OKF remains the default.
 
 ## 2026-12-15. PL07
 

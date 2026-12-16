@@ -195,6 +195,18 @@ export function contentsText(names: string[], t: Texts): string {
   return rest > 0 ? format(t.tiles.more, { names: shown, n: rest }) : shown;
 }
 
+/** Use the first two words, including mixed-case names such as ProjectAtlas. */
+function initials(title: string) {
+  const words = title.replace(/([a-z])([A-Z])/g, "$1 $2").match(/[\p{L}\p{N}]+/gu) ?? [];
+  return (
+    words
+      .slice(0, 2)
+      .map((word) => Array.from(word)[0])
+      .join("")
+      .toUpperCase() || undefined
+  );
+}
+
 function Card({
   href,
   image,
@@ -216,9 +228,13 @@ function Card({
     <li className="h-full" {...data}>
       <Link
         href={href}
-        className="group flex h-full gap-4 rounded-okf border border-okf-line bg-okf-canvas p-4 transition hover:border-okf-accent"
+        className="catalog-card group flex h-full gap-4 rounded-okf border border-okf-line bg-okf-canvas p-4 transition hover:border-okf-accent"
       >
-        <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-okf bg-okf-surface text-okf-muted">
+        <div
+          aria-hidden="true"
+          data-initials={image || !data["data-bundle"] ? undefined : initials(title)}
+          className="catalog-cover flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-okf bg-okf-surface text-okf-muted"
+        >
           {/* Decoration, unchanged, without an optimizer: the title names the card. */}
           {image ? (
             <img src={image} alt="" loading="lazy" className="size-full object-cover" />
@@ -242,7 +258,7 @@ function Card({
   );
 }
 
-const CARDS = "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3";
+const CARDS = "catalog-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3";
 
 export function FolderCards({
   folders,

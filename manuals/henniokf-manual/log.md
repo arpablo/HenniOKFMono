@@ -2,6 +2,7 @@
 
 ## 2026-12-16
 * [Finding and reading](guests/reading.md) describes the start page of a bundle with its contents, maps, tools and the search in the bundle. The name of the bundle above the contents leads there. [Tags, types and the graph](guests/exploring.md) finds the findings of a bundle on its start page.
+* [Layout](admins/layout.md) describes the three new layouts for mixed libraries.
 
 ## 2026-12-15
 * [Skills as plugins](llms/plugins.md) describes plugins as approved releases only, with the steps of an approval for an admin. The export without approval is gone.

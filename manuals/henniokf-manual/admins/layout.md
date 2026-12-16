@@ -3,7 +3,7 @@ type: Guide
 title: Layout
 description: Choosing the style variant for everyone, and making one of your own.
 tags: [manual, admins, layout, styles]
-generated: { by: claude-code/2.1.337, at: "2026-12-13T10:00:00Z" }
+generated: { by: openai:codex, at: "2026-12-16T09:36:00Z" }
 ---
 
 # Choosing a variant
@@ -11,13 +11,17 @@ generated: { by: claude-code/2.1.337, at: "2026-12-13T10:00:00Z" }
 The gear, then **Layout**: the variant chosen here applies to every
 page, for everyone.
 
-![The three style variants](../images/layout.png)
+![The layout selector](../images/layout.png)
 
 | Variant | Look |
 | --- | --- |
 | OKF | light and technical with one blue accent, in the manner of okf.md; the default |
 | Standard | system font without serif, nearly black text, light grey areas, blue links, round corners |
 | Elegant | black header, titles in a fine serif, text without serif, a blue accent, square corners |
+| Tide | blue cards, an illustrated overview and a sidebar |
+| Prism | blue and violet layers, a sans serif title and a directory in two columns |
+| Carbon | a graphite search panel, cyan waves and a numbered list |
+| Salvia | a mint green search area and a gallery of covers |
 
 Until a variant is chosen, `OKF_STYLE` of the installation applies.
 
@@ -28,7 +32,7 @@ you decide on the settings page [Guests](guests.md).
 
 # A variant of your own
 
-The editor makes a variant of your own from one of the three: the
+The editor makes a variant of your own from any shipped layout: the
 colours, the name in the header, the text of the footer, the fonts, the
 sizes, the corners, the reading width and the form of the safety
 messages, with a preview. A safety message is subtle, with its level as
