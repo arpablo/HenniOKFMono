@@ -201,7 +201,7 @@ export async function BundleHome({
     });
 
   // The column beside the ways in, only when it has something to hold.
-  const aside = plugins.length > 0 || !!comments || admin;
+  const aside = plugins.length > 0 || !!comments;
 
   const card = "rounded-okf-lg border border-okf-line bg-okf-canvas";
   const heading = "font-okf-display text-xl font-medium text-okf-ink";
@@ -214,6 +214,49 @@ export async function BundleHome({
       data-bundle-home={slug}
       data-layout={layout ?? undefined}
     >
+      {/* Where the bundle stands, and for the admin the one switch of the bundle. */}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <nav aria-label={H.place} className="okf-breadcrumbs" data-bundle-place>
+          <ol>
+            <li>
+              <Link href="/">{t.libraryHome.library}</Link>
+            </li>
+            {(folders[0] ?? []).map((f) => (
+              <li key={f.id}>
+                <Link href={folderAddress(f.id)} >
+                  <FolderGlyph />
+                  {f.name}
+                </Link>
+              </li>
+            ))}
+            <li aria-current="page">{bundle.title}</li>
+          </ol>
+          {folders.length > 1 && (
+            <p className="mt-1 text-sm text-okf-muted">
+              {H.alsoIn}{" "}
+              {folders.slice(1).map((way, i) => {
+                const last = way[way.length - 1];
+                return (
+                  <span key={last.id}>
+                    {i > 0 && ", "}
+                    <Link href={folderAddress(last.id)} className="okf-link">
+                      {way.map((f) => f.name).join(" › ")}
+                    </Link>
+                  </span>
+                );
+              })}
+            </p>
+          )}
+        </nav>
+        {admin && (
+          <FeatureToggle
+            bundle={slug}
+            featured={featuredBundle(loaded.library)?.slug === slug}
+            labels={t.personal}
+          />
+        )}
+      </div>
+
       {/* The head: what the bundle is, and the way into it. */}
       <header
         className={`${card} grid overflow-hidden lg:grid-cols-[minmax(0,1fr)_24rem]`}
@@ -299,20 +342,6 @@ export async function BundleHome({
               {H.searchButton}
             </button>
           </form>
-          {folders.length > 0 && (
-            <ul className="mt-6 flex flex-wrap gap-2" aria-label={t.bundleNav.inFolders}>
-              {folders.map((way) => {
-                const last = way[way.length - 1];
-                return (
-                  <li key={last.id}>
-                    <Link href={folderAddress(last.id)} className="okf-chip">
-                      {way.map((f) => f.name).join(" › ")}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
         </div>
         <img
           src={bundle.cover ? mediaHrefOf(slug, bundle.cover) : BUNDLE_PHOTO}
@@ -321,48 +350,12 @@ export async function BundleHome({
         />
       </header>
 
-      {/* The tools of the bundle, each a card with what it holds. */}
-      <section aria-labelledby="bundle-explore" className="mt-10">
-        <h2 id="bundle-explore" className={heading}>
-          {H.explore}
-        </h2>
-        <ul
-          className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))]"
-          data-bundle-tools
-        >
-          {tools.map((tool) => (
-            <li key={tool.href}>
-              <Link
-                href={tool.href}
-                title={`${tool.name}: ${tool.text}`}
-                className={`${card} group flex h-full items-center gap-3 p-3 sm:flex-col sm:items-start sm:p-4 transition-colors hover:border-okf-accent hover:bg-okf-accent-soft`}
-              >
-                <span className="bundle-tool-icon flex size-10 shrink-0 items-center justify-center rounded-okf bg-okf-accent-soft text-okf-accent group-hover:bg-okf-canvas [&_.okf-icon]:size-5">
-                  {tool.icon}
-                </span>
-                <span className="min-w-0 flex-1 sm:w-full">
-                  {/* The short word shows, the full name is read. */}
-                  <span aria-hidden className="block font-medium text-okf-ink">
-                    {tool.label}
-                  </span>
-                  <span className="sr-only">{tool.name}</span>
-                  {/* What the tool holds; the name of the link stays its own. */}
-                  <span aria-hidden className="block truncate text-sm text-okf-muted">
-                    {tool.text}
-                  </span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <div className={`mt-10 grid gap-10 ${aside ? "lg:grid-cols-[minmax(0,1fr)_20rem]" : ""}`}>
+      <div className="mt-10">
         <div className="min-w-0 space-y-10">
           {/* The ways into the pages: the contents by its chapters and each map. */}
           <section aria-labelledby="bundle-ways">
             <h2 id="bundle-ways" className={heading}>
-              {H.ways}
+              {H.contentsTitle}
             </h2>
             {first ? (
               <div className="mt-4 grid items-start gap-4 md:grid-cols-2">
@@ -373,7 +366,7 @@ export async function BundleHome({
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <h3 className="font-okf-display text-lg font-medium text-okf-ink">
-                        {H.contents}
+                        {H.chapters}
                       </h3>
                       <p className="mt-1 text-sm text-okf-muted">{H.contentsText}</p>
                     </div>
@@ -447,10 +440,49 @@ export async function BundleHome({
             )}
           </section>
         </div>
+      </div>
 
+      {/* The tools of the bundle, each a card with what it holds. */}
+      <section aria-labelledby="bundle-explore" className="mt-10">
+        <h2 id="bundle-explore" className={heading}>
+          {H.explore}
+        </h2>
+        <ul
+          className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))]"
+          data-bundle-tools
+        >
+          {tools.map((tool) => (
+            <li key={tool.href}>
+              <Link
+                href={tool.href}
+                title={`${tool.name}: ${tool.text}`}
+                className={`${card} group flex h-full items-center gap-3 p-3 sm:flex-col sm:items-start sm:p-4 transition-colors hover:border-okf-accent hover:bg-okf-accent-soft`}
+              >
+                <span className="bundle-tool-icon flex size-10 shrink-0 items-center justify-center rounded-okf bg-okf-accent-soft text-okf-accent group-hover:bg-okf-canvas [&_.okf-icon]:size-5">
+                  {tool.icon}
+                </span>
+                <span className="min-w-0 flex-1 sm:w-full">
+                  {/* The short word shows, the full name is read. */}
+                  <span aria-hidden className="block font-medium text-okf-ink">
+                    {tool.label}
+                  </span>
+                  <span className="sr-only">{tool.name}</span>
+                  {/* What the tool holds; the name of the link stays its own. */}
+                  <span aria-hidden className="block truncate text-sm text-okf-muted">
+                    {tool.text}
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+
+      <div>
         {/* Beside the ways in: plugins, what is one's own, and managing. */}
         {aside && (
-          <aside className="space-y-4 lg:pt-12" aria-label={H.aside}>
+          <aside className="mt-10 grid items-start gap-4 md:grid-cols-2" aria-label={H.aside}>
             {plugins.length > 0 && (
               <section className={`${card} p-5`} data-bundle-plugins>
                 <h2 className={label}>
@@ -514,92 +546,17 @@ export async function BundleHome({
               </section>
             )}
 
-            {/* For the admin: everything that concerns this bundle as a whole. */}
-            {admin && visitor && (
-              <section
-                id="manage"
-                className="rounded-okf-lg border border-dashed border-okf-faint bg-okf-surface p-5"
-                data-bundle-manage
-              >
-                <h2 className={label}>{H.manage}</h2>
-                <div className="mt-3 flex flex-wrap items-center gap-3">
-                  <FeatureToggle
-                    bundle={slug}
-                    featured={featuredBundle(loaded.library)?.slug === slug}
-                    labels={t.personal}
-                  />
-                </div>
-                <form action={setVisibilityAction} className="mt-4">
-                  <input type="hidden" name="from" value={slug} />
-                  <label
-                    htmlFor="bundle-visibility"
-                    className="text-sm font-medium text-okf-ink"
-                  >
-                    {H.visibility}
-                  </label>
-                  <div className="mt-1 flex gap-2">
-                    <select
-                      id="bundle-visibility"
-                      name={`level:${visibilityKey(bundle.directory)}`}
-                      defaultValue={
-                        readVisibility().get(visibilityKey(bundle.directory)) ?? "everyone"
-                      }
-                      className="min-w-0 flex-1 rounded-okf border border-okf-faint bg-okf-canvas p-2.5 text-sm"
-                    >
-                      {VISIBILITY_LEVELS.map((l) => (
-                        <option key={l} value={l}>
-                          {t.visibilitySettings.levels[l]}
-                        </option>
-                      ))}
-                    </select>
-                    <button type="submit" className="okf-button">
-                      {H.visibilitySave}
-                    </button>
-                  </div>
-                  {visibility === "saved" && (
-                    <p role="status" className="mt-2 text-sm" data-visibility-saved>
-                      {H.visibilitySaved}
-                    </p>
-                  )}
-                  {visibility === "error" && (
-                    <p role="alert" className="mt-2 text-sm text-okf-error">
-                      {H.visibilityError}
-                    </p>
-                  )}
-                </form>
-                <ul className="mt-4 divide-y divide-okf-line border-t border-okf-line text-sm">
-                  {(
-                    [
-                      [can(visitor.role, "folders"), FOLDERS_PATH, H.folders],
-                      [can(visitor.role, "sources"), SOURCES_PATH, H.sources],
-                      [can(visitor.role, "status"), STATUS_PATH, H.status],
-                      [
-                        can(visitor.role, "extensions") && !!releaseOrigin(),
-                        "/settings/plugins",
-                        H.approve,
-                      ],
-                    ] as const
-                  )
-                    .filter(([allowed]) => allowed)
-                    .map(([, href, text]) => (
-                      <li key={href}>
-                        <Link
-                          href={href}
-                          className="flex items-center justify-between py-2 text-okf-ink hover:text-okf-accent"
-                        >
-                          {text}
-                          <span aria-hidden className="text-okf-muted">
-                            ›
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                </ul>
-              </section>
-            )}
           </aside>
         )}
       </div>
     </div>
+  );
+}
+
+function FolderGlyph() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className="okf-icon mr-1 inline size-4 align-[-0.15em]" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+    </svg>
   );
 }

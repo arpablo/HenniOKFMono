@@ -191,6 +191,10 @@ export const de: Texts = {
     folders: "Ordner",
   },
   bundleHome: {
+    place: "Wo das Bundle liegt",
+    chapters: "Alle Kapitel",
+    alsoIn: "Auch in",
+    contentsTitle: "Inhalt",
     facts: "Über das Bundle",
     oneConcept: "1 Konzept",
     concepts: "{n} Konzepte",

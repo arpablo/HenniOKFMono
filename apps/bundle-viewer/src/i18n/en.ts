@@ -190,6 +190,10 @@ export const en = {
     folders: "Folders",
   },
   bundleHome: {
+    place: "Where the bundle stands",
+    chapters: "All chapters",
+    alsoIn: "Also in",
+    contentsTitle: "Contents",
     facts: "About the bundle",
     oneConcept: "1 concept",
     concepts: "{n} concepts",
