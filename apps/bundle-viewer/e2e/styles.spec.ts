@@ -103,6 +103,14 @@ test.describe("as an admin", () => {
         await home.getByRole("searchbox").press("Enter");
         await expect(page).toHaveURL(/search\?q=setup/);
         await page.setViewportSize({ width: 1280, height: 800 });
+        // The start page of a bundle takes up the layout too.
+        await page.goto("/bundles/lamp-manual");
+        await expect(page.locator(`[data-bundle-home].bundle-${id}`)).toBeVisible();
+        await accessible(page);
+      }
+      if (!["prism", "carbon", "salvia"].includes(id)) {
+        await page.goto("/bundles/lamp-manual");
+        await expect(page.locator("[data-bundle-home]")).not.toHaveAttribute("data-layout");
       }
       await page.goto(`${READ}/guide/setup`);
       await expect(page.locator("html")).toHaveAttribute("data-style", id);

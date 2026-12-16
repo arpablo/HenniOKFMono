@@ -228,6 +228,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `src/lib/config.ts` | `OKF_LIBRARY`, `OKF_BUNDLE`, `OKF_DATA`, `OKF_REFRESH_SECONDS`: `LIBRARY_FILE`, `Config`, `REFRESH_SECONDS`, `NotConfigured`, `readConfig`, `dataDirectory` |
 | `src/lib/instance.ts` | the accounts in the data directory: `ensureInstance`, `FALLBACK_URL` |
 | `src/lib/library-file.ts` | the library file, with `unusable` when it cannot be taken as a whole: `LibraryFile`, `parseLibraryFile` |
+| `src/lib/layout.ts` | `CollectionLayout`, `collectionLayout()`: the layout with a start page of its own (Prism, Carbon, Salvia) for the visitor of a page, or null |
 | `src/lib/folders.ts` | folders: `FOLDER_LIMITS`, `Folder`, `outlineFolders`, `checkFolders`, `FolderTree`, `wayText`, `flat` |
 | `src/lib/folder-store.ts` | the folders of `library.json` as the admin changes them, and the uploaded cover images: `FolderRejected`, `FOLDER_IMAGES`, `FOLDER_IMAGE_BYTES`, `storedFolders`, `createFolder`, `renameFolder`, `moveFolder`, `setFolderBundles`, `removeFolderBundle`, `setFolderImage`, `removeFolderImage`, `deleteFolder`, `TITLE_LENGTH`, `setLibraryTitle` |
 | `src/lib/library.ts` | the library and its index: `FolderImage`, `ReadRun`, `LibraryState`, `currentLibrary`, `readNow`, `readSoon`, `resetLibrary` |
@@ -407,5 +408,6 @@ and `src/components/panorama.tsx`. The generated fallback lives in
 
 The three library layouts share `apps/bundle-viewer/src/components/library-home.tsx`,
 `src/app/library-home.css` and the vector graphics in `public/layouts/`.
+The start page of a bundle takes up these layouts in `src/app/bundle-home.css`.
 The tests in `e2e/styles.spec.ts` exercise layout selection, narrow screens,
 search and accessibility.

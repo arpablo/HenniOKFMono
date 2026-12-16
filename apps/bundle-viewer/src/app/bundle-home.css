@@ -1,0 +1,185 @@
+/*
+ * The start page of a bundle in the layouts with a start page of their own.
+ * Prism, Carbon and Salvia dress the start page of the library
+ * (`library-home.css`); the start page of each bundle takes up the same
+ * head, cards and shapes, so that a change of layout shows on both.
+ * Other variants keep the plain page, coloured by their tokens alone.
+ */
+
+/* Prism: a soft violet head, white cards with a shadow, coloured icons. */
+.bundle-prism [data-bundle-head] {
+  border: 0;
+  background:
+    radial-gradient(ellipse at 87% 35%, #d1ebff, transparent 54%),
+    linear-gradient(115deg, #eef2ff, #dcdfff);
+}
+.bundle-prism h1 {
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+.bundle-prism .bundle-cover {
+  padding: 1rem;
+  background: transparent;
+  border-radius: calc(var(--radius-okf-lg) + 1rem);
+}
+.bundle-prism :is([data-bundle-tools] a, [data-bundle-contents], [data-bundle-map]) {
+  background: var(--color-okf-surface);
+  box-shadow: 0 4px 12px #24359006;
+}
+.bundle-prism [data-bundle-head] input {
+  background: var(--color-okf-surface);
+  box-shadow: 0 10px 24px #3844ca12;
+}
+.bundle-prism [data-bundle-tools] li:nth-child(3n + 2) .bundle-tool-icon {
+  background: #d7f6fe;
+  color: #006184;
+}
+.bundle-prism [data-bundle-tools] li:nth-child(3n) .bundle-tool-icon {
+  background: #eee5ff;
+  color: #6536c4;
+}
+
+/* Carbon: the dark instrument panel of the library, its tools a strip below it. */
+.bundle-carbon {
+  --panel: #0b1626;
+  --cyan: #60e9ff;
+  --light: #f5fbff;
+}
+.bundle-carbon [data-bundle-head] {
+  --color-okf-canvas: var(--panel);
+  --color-okf-surface: #13233a;
+  --color-okf-ink: var(--light);
+  --color-okf-text: #d3e0ec;
+  --color-okf-muted: #9fb2c6;
+  --color-okf-line: #ffffff3b;
+  --color-okf-faint: #ffffff5c;
+  --color-okf-accent: var(--cyan);
+  --color-okf-accent-hover: #a5f3ff;
+  --color-okf-accent-soft: #60e9ff26;
+  --color-okf-human: #6ee7b7;
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: var(--panel);
+  color: var(--color-okf-text);
+}
+.bundle-carbon [data-bundle-head]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/layouts/carbon.svg") right center / cover no-repeat;
+  opacity: 0.35;
+}
+.bundle-carbon h1 {
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.bundle-carbon .bundle-cover {
+  mask-image: linear-gradient(90deg, transparent, #000 40%);
+}
+.bundle-carbon [data-bundle-tools] {
+  gap: 0;
+  margin-top: 0.75rem;
+  overflow: hidden;
+  background: var(--panel);
+  border-radius: var(--radius-okf-lg);
+}
+.bundle-carbon [data-bundle-tools] a {
+  --color-okf-ink: var(--light);
+  --color-okf-muted: #9fb2c6;
+  --color-okf-accent: var(--cyan);
+  --color-okf-accent-soft: #60e9ff1f;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: inset 1px 0 #ffffff26;
+}
+.bundle-carbon [data-bundle-tools] a:hover {
+  background: #ffffff12;
+}
+.bundle-carbon [data-bundle-tools] .bundle-tool-icon {
+  background: transparent;
+  border: 1px solid #60e9ff66;
+}
+.bundle-carbon :is([data-bundle-contents], [data-bundle-map]) {
+  border-width: 0 0 1px;
+  border-radius: 0;
+  padding-inline: 0.25rem;
+}
+.bundle-carbon [data-bundle-contents] li span:first-child {
+  color: var(--color-okf-accent);
+  font-weight: 500;
+}
+
+/* Salvia: a green head with its leaves, rounded pills, patterned cards. */
+.bundle-salvia [data-bundle-head] {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: var(--color-okf-accent-soft);
+}
+.bundle-salvia .bundle-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/layouts/salvia.svg") center / 100% 100% no-repeat;
+}
+.bundle-salvia h1 {
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.bundle-salvia .bundle-cover {
+  padding: 1rem;
+  background: transparent;
+  border-radius: calc(var(--radius-okf-lg) + 1rem);
+}
+.bundle-salvia [data-bundle-head] :is(.okf-button, input) {
+  border-radius: 3rem;
+}
+.bundle-salvia [data-bundle-head] input {
+  background: var(--color-okf-canvas);
+  box-shadow: 0 6px 16px #11342614;
+}
+.bundle-salvia :is([data-bundle-tools] a, [data-bundle-contents], [data-bundle-map]) {
+  background: var(--color-okf-surface);
+  box-shadow: 0 4px 14px #143f3109;
+}
+.bundle-salvia .bundle-tool-icon {
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(
+      ellipse 90% 145% at 105% 160%,
+      transparent 0 5px,
+      #22644724 6px 7px
+    ),
+    var(--color-okf-accent-soft);
+}
+.bundle-salvia [data-bundle-tools] li:nth-child(3n + 2) .bundle-tool-icon {
+  background-color: #e3e3ff;
+  color: #463593;
+}
+.bundle-salvia [data-bundle-tools] li:nth-child(3n) .bundle-tool-icon {
+  background-color: #d5edff;
+  color: #31506b;
+}
+.bundle-salvia [data-bundle-map] {
+  background:
+    repeating-radial-gradient(
+      ellipse 75% 140% at 100% 0%,
+      transparent 0 11px,
+      #22644714 12px 13px
+    ),
+    var(--color-okf-surface);
+}
+
+@media (max-width: 63.99rem) {
+  .bundle-carbon .bundle-cover {
+    mask-image: linear-gradient(0deg, transparent, #000 45%);
+  }
+  .bundle-prism .bundle-cover,
+  .bundle-salvia .bundle-cover {
+    padding-bottom: 0;
+  }
+}

@@ -3,6 +3,13 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-16: the start page of a bundle follows the layout
+
+In Prism, Carbon and Salvia the start page of a bundle takes up the
+start page of the library (determination HU, unconfirmed), in
+`apps/bundle-viewer/src/app/bundle-home.css`. Both start pages ask
+`collectionLayout()` of `src/lib/layout.ts` for the layout.
+
 ## 2026-12-16: no bookmarks in the viewer
 
 The viewer keeps no bookmarks of its own (decision 92, determination HT,
