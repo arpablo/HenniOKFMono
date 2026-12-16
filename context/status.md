@@ -8,7 +8,8 @@ Update after every step.
 In Prism, Carbon and Salvia the start page of a bundle takes up the
 start page of the library (determination HU, unconfirmed), in
 `apps/bundle-viewer/src/app/bundle-home.css`. Both start pages ask
-`collectionLayout()` of `src/lib/layout.ts` for the layout.
+`collectionLayout()` of `src/lib/layout.ts` for the layout. Choosing a
+layout for everyone removes the own choice of the admin who chooses.
 
 ## 2026-12-16: no bookmarks in the viewer
 

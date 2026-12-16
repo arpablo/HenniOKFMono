@@ -3,7 +3,7 @@ type: Package
 title: "@okfmono/okf-next"
 description: The accounts, comments, style variants and MCP endpoint of an OKF application in Next.js - the configuration from the environment, the first admin with a setup token, the server actions, the routes of the accounts library and of MCP, and the pages of accounts as server components.
 tags: [package, nextjs, accounts, comments, mcp]
-generated: { by: claude-code/2.1.347, at: "2026-12-15T11:30:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-16T15:05:00Z" }
 ---
 
 # What it is for
@@ -159,7 +159,9 @@ An application adds the packages to `transpilePackages` and:
   the shell apply the cookie only while the visitor has `chooseStyle` and
   the variant exists. The script then answers `private, no-cache` with
   `Vary: cookie`. `/layout` shows the cards of the variants for oneself
-  and sends a guest who may not to sign in.
+  and sends a guest who may not to sign in. `PUT /api/style` removes the
+  cookie of the admin who chooses for everyone, so that he sees his
+  choice (determination HU).
 - **What guests may.** `configureInstance()` hands `readGuestAccess()` to
   `configureGuests()`, so that every check of `readComments` and
   `chooseStyle` for a guest reads `access.json` and a change applies with

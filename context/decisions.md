@@ -2374,5 +2374,8 @@ The next determination gets the letters HA.
   tools as a numbered dark strip with icons glowing in cyan on a dotted
   grid, Salvia the green leaves, round buttons and fields and the icons
   on patterned covers like its folder cards. The user found the first
-  icons did not fit the layouts. OKF, Standard and Elegant keep
+  icons did not fit the layouts. The user also saw no layout at all
+  after choosing Salvia for everyone: his own choice in the cookie
+  `okf-style` won in his browser. `PUT /api/style` now removes the own
+  choice of the admin who chooses for everyone. OKF, Standard and Elegant keep
   the plain page. The photo of the bundle stays in every layout.

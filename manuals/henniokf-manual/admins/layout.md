@@ -3,7 +3,7 @@ type: Guide
 title: Layout
 description: Choosing the style variant for everyone, and making one of your own.
 tags: [manual, admins, layout, styles]
-generated: { by: openai:codex, at: "2026-12-16T09:36:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-16T15:05:00Z" }
 ---
 
 # Choosing a variant
@@ -28,6 +28,10 @@ Every user may choose another of these variants for themselves
 ([Your own layout](../users/layout.md)). It then applies only in their
 browser. Only you change the variants. Whether guests may choose too,
 you decide on the settings page [Guests](guests.md).
+
+You may have a choice of your own too. It wins in your browser over the
+variant for everyone, and the page Layout names it. **Apply for
+everyone** removes it, so that you see the variant you chose.
 
 # A variant of your own
 

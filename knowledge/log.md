@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-16
+* **Update**: choosing a layout for everyone removes the own choice of the admin who chooses ([@okfmono/okf-next](packages/okf-next.md), `PUT /api/style`, determination HU).
 * **Update**: the start page of a bundle follows the layout (determination HU). In Prism, Carbon and Salvia the [OKF Viewer](apps/bundle-viewer.md) dresses it like the start page of the library, so that a change of layout shows there too.
 * **Update**: the [OKF Viewer](apps/bundle-viewer.md) keeps no bookmarks (decision 92, determination HT). The row of actions of a page, the bundle in focus, the start page of a bundle and `/favorites` lose them, and [@okfmono/okf-react](packages/okf-react.md) drops `BookmarkIcon`.
 * **Update**: the layout Tide is removed (decision 91). [@okfmono/okf-styles](packages/okf-styles.md) ships six variants, and the [OKF Viewer](apps/bundle-viewer.md) has no Tide start page any more. A saved choice of Tide falls back to the default, and a custom variant on the base Tide is skipped.

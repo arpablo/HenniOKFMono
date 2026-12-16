@@ -694,7 +694,7 @@ export const okfEn = {
     everyoneMark: "For everyone",
     applyMine: "Use for me",
     useEveryone: "As for everyone",
-    adminOwn: "You see a choice of your own elsewhere:",
+    adminOwn: "“Apply for everyone” removes your own choice. Until then you see:",
     chooseFailed: "The variant could not be chosen. The previous one still applies.",
     sampleLabel: "Bundle",
     sampleTitle: "Cleaning the grinder",
