@@ -672,6 +672,9 @@ export const okfDe: OkfLabels = {
       okf: "Hell und technisch mit einem blauen Akzent, in der Art von okf.md. Die Vorgabe.",
       standard:
         "Systemschrift ohne Serifen, fast schwarze Schrift, hellgraue Flächen, blaue Verweise, runde Ecken.",
+      crema: "Elfenbein, Terrakotta und ein Serifentitel neben einer Espressoaufnahme.",
+      carbon: "Graphit und Kupfer mit Manometer und nummeriertem Verzeichnis.",
+      salvia: "Salbeigrün, drei Espressotassen und eine Galerie mit abgerundeten Titelbildern.",
       tide: "Blaugraue Karten mit weichen Schatten, dunkler Seitenleiste und illustrierter Startseite.",
       elegant:
         "Schwarze Kopfleiste, Titel in feiner Serife, Text ohne Serifen, ein blauer Akzent, eckige Ecken.",

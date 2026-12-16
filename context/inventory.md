@@ -404,3 +404,8 @@ The viewer stores the featured selection through `src/lib/featured.ts`. `src/app
 The settings form and home banner use `src/components/feature-settings.tsx`
 and `src/components/panorama.tsx`. The generated fallback lives in
 `apps/bundle-viewer/public/illustrations/panorama.webp`.
+
+The three Fina layouts share `apps/bundle-viewer/src/components/coffee-home.tsx`,
+`src/app/coffee.css` and the images and credits in `public/coffee/`.
+The tests in `e2e/styles.spec.ts` exercise layout selection, narrow screens,
+search and accessibility.

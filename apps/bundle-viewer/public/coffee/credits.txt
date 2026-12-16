@@ -1,0 +1,6 @@
+Fina S1 photographs by Armin Pfarr
+shot.jpg, pressure-gauge.jpg and comparison.jpg
+https://github.com/arpablo/HenniOKFMono/tree/main/examples/fina-s1/images
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+The files are unchanged. The layouts crop and tint them on screen.

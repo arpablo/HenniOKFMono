@@ -3,6 +3,7 @@ import { Panorama } from "../components/panorama";
 import { readingLists } from "../lib/reading-list";
 import { currentPersonalStyle } from "@okfmono/okf-next/personal-style";
 import { appliedStyle, customStyles } from "@okfmono/okf-styles/store";
+import { CoffeeHome } from "../components/coffee-home";
 import { TideHome } from "../components/tide-home";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -20,7 +21,7 @@ export const dynamic = "force-dynamic";
  * The start page, with two ways in: a search field over every bundle, then
  * the folders of the top level as compact cards and the bundles that stand
  * in no folder; without folders every bundle. A library of one bundle
- * without folders opens that bundle at once.
+ * without folders opens it unless the layout or a feature calls for an overview.
  */
 export default async function StartPage({
   searchParams,
@@ -32,9 +33,11 @@ export default async function StartPage({
   if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
   const only = onlyBundle(loaded);
   // The own choice of a visitor counts, as on every other page.
-  const tide = appliedStyle(customStyles(), await currentPersonalStyle()).base === "tide";
+  const { base } = appliedStyle(customStyles(), await currentPersonalStyle());
+  const tide = base === "tide";
+  const coffee = base === "crema" || base === "carbon" || base === "salvia";
   const feature = featuredBundle(loaded.library);
-  if (only && !tide && !feature) redirect(bundleAddress(only));
+  if (only && !coffee && !tide && !feature) redirect(bundleAddress(only));
   const { library, tree } = loaded;
   const roots = tree.roots();
   const all = roots.length > 0 && (await searchParams).view === "all";
@@ -91,6 +94,12 @@ export default async function StartPage({
   const lists = tide || feature ? await readingLists(loaded) : null;
   const last = lists?.enabled ? lists.recent.find((row) => row.href) : null;
   const hero = feature ? <Panorama bundle={feature} t={t} last={last} /> : null;
+  if (coffee && n > 0)
+    return (
+      <CoffeeHome layout={base} library={library} t={t} hero={hero}>
+        {catalog}
+      </CoffeeHome>
+    );
   if (tide && n > 0)
     return (
       <TideHome lists={lists} hero={hero} t={t} locale={locale} loaded={loaded}>

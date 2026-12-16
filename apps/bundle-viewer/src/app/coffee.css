@@ -1,0 +1,498 @@
+/* The photographs ship with the layout. They require no access to a library. */
+.coffee {
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2.25rem) clamp(1rem, 3vw, 1.5rem);
+  overflow-wrap: anywhere;
+}
+.coffee-head {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+}
+.coffee-art {
+  position: absolute;
+  inset: 0 0 0 55%;
+  overflow: hidden;
+  z-index: -1;
+}
+.coffee-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.coffee-intro {
+  padding: 3.25rem 3.5rem 3.25rem 0;
+}
+.coffee-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-okf-accent);
+  font: 600 0.78rem var(--font-okf-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.coffee-label svg {
+  width: 1.4rem;
+}
+.coffee h1 {
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  margin: 1rem 0 2rem;
+  text-wrap: balance;
+}
+.coffee form {
+  display: flex;
+  align-items: center;
+  padding: 0.32rem;
+  background: var(--color-okf-surface);
+  color: var(--color-okf-text);
+  border: 1px solid var(--color-okf-line);
+  border-radius: var(--radius-okf);
+}
+.coffee form svg {
+  flex: none;
+  margin-inline: 0.75rem;
+  width: 1.2rem;
+}
+.coffee input {
+  min-width: 0;
+  width: 100%;
+  padding: 0.6rem 0;
+}
+.coffee input::placeholder {
+  color: var(--color-okf-muted);
+}
+.coffee form button {
+  white-space: nowrap;
+  background: var(--color-okf-accent);
+  color: var(--color-okf-canvas);
+  border-radius: var(--radius-okf-sm);
+  padding: 0.75rem 1.3rem;
+  font-weight: 600;
+}
+.coffee form button:hover {
+  background: var(--color-okf-accent-hover);
+}
+.coffee-index {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.6rem;
+  padding-block: 1rem;
+  margin: 1.6rem 0 2rem;
+  border-block: 1px solid var(--color-okf-line);
+  font-size: 0.9rem;
+}
+.coffee-index p {
+  color: var(--color-okf-muted);
+}
+.coffee-index strong {
+  color: var(--color-okf-ink);
+  margin-right: 0.25rem;
+}
+.coffee-index a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 500;
+  color: var(--color-okf-accent);
+}
+.coffee-index a:first-of-type {
+  margin-left: auto;
+}
+.coffee-index a:hover {
+  text-decoration: underline;
+}
+.coffee-index svg {
+  width: 1rem;
+}
+.coffee-shelf nav {
+  gap: 1.55rem;
+  margin-bottom: 1.6rem;
+}
+.coffee-shelf nav a {
+  padding: 0.55rem 0;
+  border: 0;
+  background: none;
+  color: var(--color-okf-muted);
+  font-weight: 600;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+}
+.coffee-shelf nav :is(a:hover, a[aria-current="page"]) {
+  border-color: var(--color-okf-accent);
+  color: var(--color-okf-accent);
+}
+.coffee .catalog-card {
+  position: relative;
+}
+.coffee .catalog-cover {
+  color: var(--color-okf-accent);
+  background: var(--color-okf-accent-soft);
+}
+.coffee .catalog-card h3 {
+  font-size: 1.18rem;
+  padding-right: 1rem;
+}
+.coffee .catalog-card::after {
+  content: "";
+  position: absolute;
+  right: 1rem;
+  top: 1.3rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  background: var(--color-okf-accent);
+  clip-path: polygon(
+    20% 12%,
+    88% 12%,
+    88% 80%,
+    79% 80%,
+    79% 27%,
+    15% 91%,
+    9% 85%,
+    73% 21%,
+    20% 21%
+  );
+}
+.coffee .catalog-card:hover {
+  background: var(--color-okf-surface);
+}
+
+/* Crema pairs a photographic arch with an editorial two-column index. */
+.coffee-crema .coffee-art {
+  border-radius: 48% 48% 0 0 / 68% 68% 0 0;
+  background: #f1dbc4;
+}
+.coffee-crema .coffee-photo {
+  mix-blend-mode: multiply;
+  filter: contrast(1.06) brightness(1.05);
+}
+.coffee-crema .coffee-art::after {
+  content: "";
+  position: absolute;
+  inset: 0.65rem;
+  border-radius: inherit;
+  border: 1px solid #fff9ebad;
+}
+.coffee-crema h1 {
+  font-style: italic;
+  font-size: clamp(3rem, 7vw, 6rem);
+  letter-spacing: -0.05em;
+}
+.coffee-crema form {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  padding: 0.25rem 0 0.65rem;
+}
+.coffee-crema form svg {
+  margin-left: 0;
+}
+.coffee-crema .coffee-index {
+  border-top: 4px double var(--color-okf-line);
+}
+.coffee-crema .catalog-grid {
+  column-gap: 3rem;
+  row-gap: 0;
+}
+.coffee-crema .catalog-card {
+  border: 0;
+  border-top: 1px solid var(--color-okf-line);
+  border-radius: 0;
+  padding: 1.5rem 0;
+}
+.coffee-crema .catalog-cover {
+  width: 4.75rem;
+  height: 5.5rem;
+}
+.coffee-crema .catalog-card h3 {
+  font-size: 1.55rem;
+  line-height: 1.1;
+  padding-right: 2rem;
+}
+.coffee-crema .catalog-card::after {
+  top: 1.3rem;
+  right: 0.45rem;
+}
+
+/* Carbon uses a dark instrument panel and a numbered directory. */
+.coffee-carbon {
+  --panel: #191e21;
+  --copper: #ffac73;
+  --light: #fff8ee;
+}
+.coffee-carbon .coffee-head {
+  background: var(--panel);
+  border-radius: var(--radius-okf-lg) var(--radius-okf-lg) 0 0;
+  overflow: hidden;
+}
+.coffee-carbon .coffee-art {
+  inset: 0 0 0 47%;
+}
+.coffee-carbon .coffee-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--panel), transparent 42%);
+}
+.coffee-carbon .coffee-photo {
+  filter: contrast(1.25) brightness(0.77) sepia(0.24);
+}
+.coffee-carbon .coffee-intro {
+  padding: clamp(1.3rem, 4vw, 3.5rem);
+}
+.coffee-carbon h1 {
+  color: var(--light);
+  font-weight: 700;
+}
+.coffee-carbon .coffee-label {
+  color: var(--copper);
+}
+.coffee-carbon .coffee-index {
+  margin-top: 0;
+  padding: 1.2rem clamp(1.3rem, 4vw, 3.5rem);
+  background: var(--panel);
+  border-top: 1px solid #ffffff3b;
+  border-bottom: 0;
+  border-radius: 0 0 var(--radius-okf-lg) var(--radius-okf-lg);
+}
+.coffee-carbon .coffee-index :is(p, strong) {
+  color: var(--light);
+}
+.coffee-carbon .coffee-index a {
+  color: var(--copper);
+}
+.coffee-carbon .coffee-index a:focus-visible {
+  outline-color: var(--copper);
+}
+.coffee-carbon .catalog-grid {
+  grid-template-columns: 1fr;
+  gap: 0;
+  counter-reset: entry;
+}
+.coffee-carbon .catalog-card {
+  align-items: center;
+  padding: 1rem 2.8rem 1rem 0.7rem;
+  border: 0;
+  border-bottom: 1px solid var(--color-okf-line);
+  border-radius: 0;
+}
+.coffee-carbon .catalog-card::before {
+  counter-increment: entry;
+  content: counter(entry, decimal-leading-zero);
+  font: 500 0.85rem var(--font-okf-mono);
+  color: var(--color-okf-accent);
+}
+.coffee-carbon .catalog-card::after {
+  top: calc(50% - 0.5625rem);
+}
+.coffee-carbon .catalog-cover {
+  width: 4rem;
+  height: 4rem;
+}
+
+/* Salvia sets a centered search below a still life and a gallery of covers. */
+.coffee-salvia .coffee-head {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-okf-accent-soft);
+  border-radius: var(--radius-okf-lg);
+  padding: 1.25rem 1rem 2.2rem;
+}
+.coffee-salvia .coffee-art {
+  position: static;
+  width: min(22rem, 95%);
+  mix-blend-mode: multiply;
+  margin: -0.5rem 0;
+  mask-image: radial-gradient(ellipse 52% 46%, black 70%, transparent);
+}
+.coffee-salvia .coffee-photo {
+  filter: brightness(1.19) contrast(1.12);
+  height: auto;
+}
+.coffee-salvia .coffee-intro {
+  padding: 0;
+  width: min(100%, 42rem);
+  text-align: center;
+}
+.coffee-salvia .coffee-label {
+  justify-content: center;
+}
+.coffee-salvia .coffee-label svg {
+  display: none;
+}
+.coffee-salvia h1 {
+  margin: 0.65rem 0 1.45rem;
+  font-size: clamp(2.45rem, 5vw, 4.2rem);
+}
+.coffee-salvia :is(form, form button) {
+  border-radius: 3rem;
+}
+.coffee-salvia form {
+  box-shadow: 0 6px 16px #11342614;
+}
+.coffee-salvia .coffee-index {
+  justify-content: center;
+  margin: 0.45rem 0 1.5rem;
+  border-top: none;
+}
+.coffee-salvia .coffee-index a:first-of-type {
+  margin-left: 0;
+}
+.coffee-salvia .catalog-card {
+  flex-direction: column;
+  background: var(--color-okf-surface);
+  box-shadow: 0 4px 14px #143f3109;
+}
+.coffee-salvia .catalog-card::after {
+  right: 2.0375rem;
+  top: 2.0375rem;
+}
+.coffee-salvia .catalog-card::before {
+  content: "";
+  position: absolute;
+  background: var(--color-okf-surface);
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  right: 1.6rem;
+  top: 1.6rem;
+}
+.coffee-salvia .catalog-cover {
+  width: 100%;
+  height: 8.5rem;
+  border-radius: var(--radius-okf-sm);
+}
+.coffee-salvia .catalog-cover:not(:has(img)) {
+  background:
+    repeating-radial-gradient(
+      ellipse 90% 145% at 105% 160%,
+      transparent 0 9px,
+      #22644724 10px 11px
+    ),
+    var(--color-okf-accent-soft);
+}
+.coffee-salvia .catalog-cover svg {
+  width: 3rem;
+  height: 3rem;
+  stroke-width: 1.15;
+}
+.coffee-salvia li:nth-child(3n + 2) .catalog-cover {
+  background-color: #f5e5c9;
+  color: #744015;
+}
+.coffee-salvia li:nth-child(3n) .catalog-cover {
+  background-color: #dbe8ed;
+  color: #31506b;
+}
+
+@media (min-width: 48rem) {
+  .coffee-crema .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .coffee-carbon .catalog-card > div:last-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto;
+    gap: 1.4rem;
+    align-items: center;
+  }
+  .coffee-carbon .catalog-card p {
+    margin: 0;
+    padding: 0;
+  }
+}
+@media (max-width: 47.99rem) {
+  .coffee-head {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .coffee-art {
+    position: relative;
+    inset: auto;
+    height: clamp(10rem, 48vw, 16rem);
+  }
+  .coffee-intro {
+    padding: 1.55rem 0 0;
+  }
+  .coffee-carbon .coffee-art {
+    inset: auto;
+  }
+  .coffee-carbon .coffee-art::after {
+    background: linear-gradient(0deg, var(--panel), transparent 35%);
+  }
+  .coffee-carbon .coffee-intro {
+    padding-top: 0;
+  }
+  .coffee-carbon h1 {
+    font-size: clamp(2rem, 10vw, 3rem);
+  }
+  .coffee-index {
+    gap: 0.9rem 1rem;
+    justify-content: center;
+  }
+  .coffee-index a:first-of-type {
+    margin-left: 0;
+  }
+  .coffee form button {
+    padding: 0.7rem;
+  }
+  .coffee form svg {
+    margin-inline: 0.35rem;
+  }
+  .coffee-crema .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+  .coffee-crema .catalog-cover {
+    width: 3.5rem;
+    height: 4rem;
+  }
+  .coffee-carbon .catalog-card {
+    padding-left: 0;
+    gap: 0.65rem;
+  }
+  .coffee-carbon .catalog-card::before {
+    display: none;
+  }
+  .coffee-salvia .coffee-art {
+    height: auto;
+  }
+}
+
+:root[data-style="crema"] .site-brand__mark {
+  filter: grayscale(1) sepia(1) saturate(4) hue-rotate(335deg) brightness(0.88);
+}
+:root[data-style="carbon"] .site-brand__mark {
+  filter: grayscale(1);
+}
+:root[data-style="salvia"] .site-brand__mark {
+  filter: hue-rotate(-65deg) saturate(0.64) brightness(0.78);
+}
+
+.okf-style-sample[data-style="crema"] {
+  --photo: url("/coffee/shot.jpg");
+}
+.okf-style-sample[data-style="carbon"] {
+  --photo: url("/coffee/pressure-gauge.jpg");
+}
+.okf-style-sample[data-style="salvia"] {
+  --photo: url("/coffee/comparison.jpg");
+}
+.okf-style-sample:is(
+    [data-style="crema"],
+    [data-style="carbon"],
+    [data-style="salvia"]
+  )::before {
+  content: "";
+  display: block;
+  height: 5rem;
+  background: var(--photo) center 55% / cover;
+  margin-bottom: 0.8rem;
+  border-radius: var(--radius-okf-sm);
+}

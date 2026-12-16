@@ -675,6 +675,9 @@ export const okfEn = {
       okf: "Light and technical with one blue accent, in the manner of okf.md. The default.",
       standard:
         "System font without serif, nearly black text, light grey areas, blue links, round corners.",
+      crema: "Ivory paper, terracotta links and a serif title beside an espresso photograph.",
+      carbon: "Graphite and copper, a pressure gauge and a numbered list of manuals.",
+      salvia: "Sage green, a row of espresso cups and a gallery of rounded covers.",
       tide: "Blue-grey cards with soft shadows, a dark sidebar and an illustrated home page.",
       elegant:
         "Black header, titles in a fine serif, text without serif, a blue accent, square corners.",

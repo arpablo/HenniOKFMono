@@ -2275,3 +2275,8 @@ The next determination gets the letters HA.
   reader sees. An approved plugin follows the bundle it was made from: it is
   missing for a reader who may not see that bundle, and the archive of the
   whole marketplace is offered only to a reader who sees every plugin.
+
+- **HP. Three Fina layouts** (2026-12-16, unconfirmed). The user requested
+  three additional layouts to suit the espresso machine manuals. Use
+  existing Fina S1 photos and a different catalog for each. Show the
+  overview even with one bundle for these layouts. Keep OKF as default.

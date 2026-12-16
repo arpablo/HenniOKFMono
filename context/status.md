@@ -3,6 +3,11 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-16. Three layouts for the Viewer
+
+Crema, Carbon and Salvia are available for the whole library, for a
+single reader and as bases for custom layouts. OKF remains the default.
+
 ## 2026-12-15. PL07
 
 The Viewer shows optional and required MCP access before download.
