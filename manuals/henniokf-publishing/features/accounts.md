@@ -3,7 +3,7 @@ type: Guide
 title: Accounts and sign-up
 description: Signing in with a password or a passkey, the page of the account, a forgotten password, signing up with e-mail and approval, and the management of accounts and API keys.
 tags: [publishing, features, accounts, sign-up, passkeys]
-generated: { by: claude-code/2.1.347, at: "2026-12-15T11:00:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-16T11:00:00Z" }
 ---
 
 # Roles
@@ -13,7 +13,7 @@ Reading needs no account. Accounts decide who takes part.
 | Role | Signs in | May |
 | --- | --- | --- |
 | Guest | not at all | read, search, explore. See comments and choose a layout when you allow it |
-| User | password or passkey | also comment, answer own comments, rate, bookmark, keep a history, choose a layout |
+| User | password or passkey | also comment, answer own comments, rate, keep a history, choose a layout |
 | Admin | like a user | also answer and archive every comment, manage accounts, sources, folders, layouts, extensions and guests |
 | Agent | API key at `/mcp` | read and comment through MCP |
 

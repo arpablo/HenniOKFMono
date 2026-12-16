@@ -12,7 +12,7 @@ meets the viewer, from the start page to the settings.
 * [Trust and lifecycle](trust-and-lifecycle.md) - The trust badges, the provenance behind them, the marks Draft, Deprecated and Due for review, and how to write front matter that earns them.
 * [Findings](findings.md) - The page of findings of a bundle, the conformance with OKF 0.3, the findings on the status page and for agents, and the most frequent findings with their fix.
 * [Comments](comments.md) - The comment mode, comments on a place or on the whole page, threads and replies, archiving, the list of all comments, and who may see and write what.
-* [Ratings, favorites, bookmarks and history](ratings-and-reading-lists.md) - Stars on every page, the favorites, private bookmarks and the reading history that a reader switches on.
+* [Ratings, favorites and history](ratings-and-reading-lists.md) - Stars on every page, the favorites and the reading history that a reader switches on.
 * [Maps](maps.md) - A second order of the pages of a bundle as a page of the type OKF-Map, and how readers follow it.
 * [Hazards](hazards.md) - Safety messages as pages of the type OKF-Hazard or as blocks in a text, their levels, where they appear and how they look.
 * [Embeds](embeds.md) - A text written once and set into other pages, the switch between Resolved and Source, and the limits of an embed.

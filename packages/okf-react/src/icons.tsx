@@ -201,15 +201,6 @@ export function PluginIcon(p: Props) {
   );
 }
 
-/** A bookmark: the private mark of a reader on a page. */
-export function BookmarkIcon(p: Props) {
-  return (
-    <Svg {...p}>
-      <path d="M6 3h12v18l-6-4.5L6 21z" />
-    </Svg>
-  );
-}
-
 /** A house: the start page of a bundle, or the bundle featured on the home page. */
 export function HomeIcon(p: Props) {
   return (

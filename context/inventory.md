@@ -261,7 +261,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `src/lib/search-scope.ts` | the folders and bundles of a search from an address, and the choices for `ScopePicker`: `Scope`, `readScope`, `scopeOptions` |
 | `src/i18n/en.ts`, `de.ts`, `server.ts` | the texts and the language: `en`, `Texts`, `de`, `LOCALE_COOKIE`, `localeOf`, `getLocale`, `getTexts`, `texts` |
 | `src/components/tiles.tsx` | `folderExtent`, `FolderGrid`, `BundleGrid` (the tiles of a folder page), `contentsText`, `FolderCards`, `BundleCards` (the cards of the start page) |
-| `src/components/bundle-home.tsx` | `BundleHome`, the start page of a bundle: contents, maps, tools, findings, plugins, the own bookmarks and comments, and "Manage" for the admin |
+| `src/components/bundle-home.tsx` | `BundleHome`, the start page of a bundle: contents, maps, tools, findings, plugins, the own comments, and "Manage" for the admin |
 | `src/components/feature-toggle.tsx` | `FeatureToggle`, the button of the admin on the start page of a bundle that features it on the home page (client) |
 | `src/components/reading-page.tsx` | `ReadingPage` in `ReadingLayout`, with the bar of the bundle (its title leading to its start page, the choice of maps) and its folders above the contents, the type and the tags of a page under its title, one row with every action of the page, and a place for the comments |
 | `src/components/embeds.tsx` | `embedder`, which sets the embeds of a page in for the renderer, and `embeddedPages`, the concepts a page takes in |
@@ -394,7 +394,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 The second role-based review is in `OptimizeUI2.md`. The captures in
 `docs/ui-audit-2/after/` show the revised comment, layout and ratings flows.
 
-The viewer keeps personal lists in `apps/bundle-viewer/src/lib/reading-list.ts`.
+The viewer keeps the reading history in `apps/bundle-viewer/src/lib/reading-list.ts`.
 The actions are in `src/app/reading-actions.ts` and the browser tests in
 `apps/bundle-viewer/e2e/reading-tools.spec.ts`.
 

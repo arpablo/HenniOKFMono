@@ -3,7 +3,7 @@ type: Guide
 title: What readers get
 description: Every feature of the viewer at a glance, as readers, signed-in users, agents and you as the admin meet it, with the page of the folder Features that describes it in full.
 tags: [publishing, readers, features, overview]
-generated: { by: claude-code/2.1.347, at: "2026-12-15T11:00:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-16T11:00:00Z" }
 ---
 
 # A website from your files
@@ -41,8 +41,8 @@ bundle stays as you wrote it.
 | Feature | In short | In full |
 | --- | --- | --- |
 | Comments | on a paragraph, a table, an image or the whole page, with replies | [Comments](features/comments.md) |
-| Ratings and favorites | one to five stars, and a list of the best-rated pages | [Ratings, favorites, bookmarks and history](features/ratings-and-reading-lists.md) |
-| Bookmarks and history | private bookmarks, and a reading history the reader switches on | [Ratings, favorites, bookmarks and history](features/ratings-and-reading-lists.md) |
+| Ratings and favorites | one to five stars, and a list of the best-rated pages | [Ratings, favorites and history](features/ratings-and-reading-lists.md) |
+| History | a reading history the reader switches on | [Ratings, favorites and history](features/ratings-and-reading-lists.md) |
 | Own layout | one of the layouts for their own browser | [Layouts](features/layouts.md) |
 | Account | password, passkeys, e-mail address | [Accounts and sign-up](features/accounts.md) |
 

@@ -536,6 +536,14 @@ On 2026-12-06:
     a custom variant on the base Tide no longer passes the schema and is
     skipped. Determination GO is void.
 
+92. **No bookmarks in the viewer** (2026-12-16): the user: remove the
+    bookmarks, they are not needed, a reader uses the bookmarks of the
+    browser. The button in the row of actions of a page, the button in the
+    banner of the bundle in focus, the bookmarks on the start page of a
+    bundle and and the list "Private bookmarks"
+    under Favorites are gone. The reading history stays. This replaces
+    the bookmark of determination GN. Determination HT.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -2344,7 +2352,13 @@ The next determination gets the letters HA.
   word, and what they hold (number of tags, types, findings, hazards,
   plugins). "Ways in" sets the chapters of the contents as a numbered
   list and each map as a card that links as a whole. The column on the
-  right holds only what a reader has there (plugins, bookmarks,
+  right holds only what a reader has there (plugins,
   comments, "Manage" in a dashed box), and is left out when empty. The
   quality moved from a card of its own into the head. Each tool card
   shows its short word and is read by its full name.
+
+- **HT. Stored bookmarks stay** (decision 92, 2026-12-16, unconfirmed).
+  The rows of the kind `saved` in the table `reading_entry` of the
+  accounts database are no longer written or read, and nothing deletes
+  them. The table keeps its check on the kind, so that an existing
+  database needs no migration. A later cleanup can delete them.

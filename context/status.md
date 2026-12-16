@@ -3,6 +3,15 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-16: no bookmarks in the viewer
+
+The viewer keeps no bookmarks of its own (decision 92, determination HT,
+unconfirmed). The button in the row of actions of a page, the button in
+the banner of the bundle in focus, the bookmarks on the start page of a
+bundle and the list under Favorites are gone, and with them
+`PanoramaBookmark`, the action `bookmark` and `BookmarkIcon`. The
+reading history stays.
+
 ## 2026-12-16: Tide removed
 
 The layout Tide is gone (decision 91). Six variants ship: OKF,
@@ -13,8 +22,8 @@ Standard, Elegant, Prism, Carbon and Salvia. The picture
 ## 2026-12-16: the start page of a bundle
 
 `/bundles/<slug>` is the start page of a bundle with the contents, the
-maps, the tools, the findings, the plugins, the own bookmarks and
-comments, and "Manage" for the admin (decision 89, determination HP,
+maps, the tools, the findings, the plugins, the own comments,
+and "Manage" for the admin (decision 89, determination HP,
 unconfirmed). The root page moved to `/bundles/<slug>/read`. The column
 beside the contents keeps the title, the maps and the folders, and the
 head of a reading page no longer features the bundle. The page got a
@@ -905,7 +914,8 @@ See determination GM and the follow-up in `OptimizeUI2.md`.
 
 ## 2026-12-13: private reading tools
 
-The viewer offers bookmarks and optional history under Favorites.
+The viewer offers bookmarks and optional history under Favorites
+(the bookmarks are gone since decision 92).
 Readers can hide both columns and focus search with Ctrl+K or ⌘K.
 See determination GN and the follow-up in `OptimizeUI2.md`.
 

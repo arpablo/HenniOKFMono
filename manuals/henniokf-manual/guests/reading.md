@@ -3,7 +3,7 @@ type: Guide
 title: Finding and reading
 description: The start page, folders, the reading page, the table of contents, images and the language.
 tags: [manual, guests, reading]
-generated: { by: claude-code/2.1.347, at: "2026-12-16T10:00:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-16T11:00:00Z" }
 ---
 
 # The start page
@@ -43,8 +43,8 @@ its first page and names its top sections. A bundle with maps has a card
 for each map, which opens the pages in the order of that map. Below stand
 the tools of the bundle: its graph, its tags, its types, its findings, and
 where they exist its hazards and plugins. A field searches this bundle
-only. A signed-in reader also finds the last page read in the bundle, the
-own bookmarks in it and its open comments.
+only. A signed-in reader also finds the last page read in the bundle and
+its open comments.
 
 # A page of a bundle
 

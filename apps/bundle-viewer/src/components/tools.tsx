@@ -1,7 +1,6 @@
 "use client";
-import { type ReactNode, useEffect, useState, useTransition } from "react";
-import { BookmarkIcon } from "@okfmono/okf-react/icons";
-import { bookmark, visited, rememberSection } from "../app/reading-actions";
+import { type ReactNode, useEffect, useState } from "react";
+import { visited, rememberSection } from "../app/reading-actions";
 import type { Texts } from "../i18n/en";
 
 export function Tools({
@@ -14,13 +13,11 @@ export function Tools({
   bundle: string;
   route: string;
   labels: Texts["personal"];
-  /** The other actions of the page, which stand between the bookmark and the rest. */
+  /** The actions of the page. */
   children?: ReactNode;
-  state: { admin: boolean; saved: boolean; enabled: boolean } | null;
+  state: { admin: boolean; enabled: boolean } | null;
 }) {
-  const [pending, start] = useTransition();
   const [error, setError] = useState(false);
-  const [saved, setSaved] = useState(state?.saved);
   useEffect(() => {
     if (!state?.enabled) return;
     let closed = false;
@@ -67,31 +64,6 @@ export function Tools({
   }, [state?.enabled, bundle, route]);
   return (
     <>
-      {state && (
-        <>
-          <button
-            className="okf-button okf-page-action"
-            type="button"
-            disabled={pending}
-            aria-pressed={!!saved}
-            title={saved ? l.remove : l.save}
-            onClick={() =>
-              start(async () => {
-                setError(false);
-                try {
-                  if (await bookmark(bundle, route, !saved)) setSaved(!saved);
-                  else setError(true);
-                } catch {
-                  setError(true);
-                }
-              })
-            }
-          >
-            <BookmarkIcon />
-            <span className="okf-page-action__label">{saved ? l.remove : l.save}</span>
-          </button>
-        </>
-      )}
       {children}
       {error && (
         <span role="alert" className="text-sm">

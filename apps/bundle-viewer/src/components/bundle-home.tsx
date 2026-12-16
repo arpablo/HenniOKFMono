@@ -25,7 +25,6 @@ import { STATUS_PATH } from "@okfmono/okf-next/paths";
 import { currentVisitor } from "@okfmono/okf-next/session";
 import { FindingCounts } from "@okfmono/okf-react/findings";
 import {
-  BookmarkIcon,
   ConfirmedIcon,
   FindingIcon,
   GraphIcon,
@@ -132,7 +131,6 @@ export async function BundleHome({
 
   const lists = visitor ? await readingLists(loaded) : null;
   const resume = lists?.recent.find((r) => r.bundle === slug && r.href) ?? null;
-  const bookmarks = lists?.saved.filter((r) => r.bundle === slug && r.href) ?? [];
   const comments = mayRead(visitor)
     ? await pageOfComments(
         visitor,
@@ -199,7 +197,7 @@ export async function BundleHome({
     });
 
   // The column beside the ways in, only when it has something to hold.
-  const aside = plugins.length > 0 || !!lists || !!comments || admin;
+  const aside = plugins.length > 0 || !!comments || admin;
 
   const card = "rounded-okf-lg border border-okf-line bg-okf-canvas";
   const heading = "font-okf-display text-xl font-medium text-okf-ink";
@@ -460,28 +458,6 @@ export async function BundleHome({
                 <Link href={pluginsAddress(slug)} className="okf-button mt-4">
                   {H.allPlugins}
                 </Link>
-              </section>
-            )}
-
-            {lists && (
-              <section className={`${card} p-5`} data-bundle-bookmarks>
-                <h2 className={label}>
-                  <BookmarkIcon />
-                  {H.bookmarks}
-                </h2>
-                {bookmarks.length === 0 ? (
-                  <p className="mt-2 text-sm text-okf-muted">{H.noBookmarks}</p>
-                ) : (
-                  <ul className="mt-2 space-y-1.5 text-sm">
-                    {bookmarks.map((b) => (
-                      <li key={b.id}>
-                        <Link href={b.href!} className="okf-link">
-                          {b.title}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
               </section>
             )}
 

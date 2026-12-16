@@ -3,7 +3,7 @@ type: Guide
 title: Start page and folders
 description: The start page with the bundle in focus, the cards of folders and bundles, the pages of folders, the welcome page and the page about the viewer.
 tags: [publishing, features, start-page, folders]
-generated: { by: claude-code/2.1.347, at: "2026-12-16T10:00:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-16T11:00:00Z" }
 ---
 
 # The start page
@@ -45,9 +45,9 @@ recognise among many.
 
 One bundle can stand **in focus** for everyone. It appears as a banner
 above the search field, with its cover image, the label "In focus", its
-title and description and the button **Open bundle**. A signed-in reader
-also gets a bookmark of its cover page. A reader who keeps a reading history
-also gets a line **Continue reading** with the page they read last.
+title and description and the button **Open bundle**. A reader who keeps
+a reading history also gets a line **Continue reading** with the page
+they read last.
 
 An admin chooses the bundle in focus in two ways.
 

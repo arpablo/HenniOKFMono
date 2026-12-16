@@ -223,11 +223,8 @@ test.describe("as an admin", () => {
     await expect(unfeature).toHaveAttribute("aria-pressed", "true");
     await page.goto("/");
     await expect(banner.getByRole("heading")).toHaveText("Garden Guide");
-    await banner.getByRole("button", { name: "Bookmark", exact: true }).click();
-    await expect(banner.getByRole("button")).toHaveAttribute("aria-pressed", "true");
-    await page.reload();
-    await banner.getByRole("button", { name: "Remove bookmark" }).click();
-    await expect(banner.getByRole("button")).toHaveAttribute("aria-pressed", "false");
+    // The banner has no bookmark: a reader uses the bookmarks of the browser.
+    await expect(banner.getByRole("button")).toHaveCount(0);
     await guest.goto("/");
     await expect(guest.locator(".panorama button")).toHaveCount(0);
     await guest.locator(".panorama a").first().click();

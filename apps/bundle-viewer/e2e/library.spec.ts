@@ -182,9 +182,8 @@ test.describe("reading a bundle in detail", () => {
         home.getByRole("link", { name: `${name} of the bundle`, exact: true }),
       ).toBeVisible();
     await expect(home.locator("[data-bundle-findings]")).toContainText("Conformant");
-    // A guest manages nothing and has no bookmarks.
+    // A guest manages nothing.
     await expect(home.locator("[data-bundle-manage]")).toHaveCount(0);
-    await expect(home.locator("[data-bundle-bookmarks]")).toHaveCount(0);
     await accessible(page);
     // The head leads into the pages, the contents name the chapters.
     await expect(home.locator("[data-bundle-contents]")).toContainText("Guide");

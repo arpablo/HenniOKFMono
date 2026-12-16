@@ -1,13 +1,11 @@
 import { ArrowRightIcon, ClockIcon } from "@heroicons/react/24/outline";
 import { StarIcon } from "@heroicons/react/24/solid";
 import { mediaHrefOf } from "@okfmono/okf-index/config";
-import { type BundleRow, getPage, pageByRoute } from "@okfmono/okf-index/read";
+import type { BundleRow } from "@okfmono/okf-index/read";
 import type { Texts } from "../i18n/en";
 import { bundleAddress } from "../lib/addresses";
-import { readingState } from "../lib/reading-list";
-import { PanoramaBookmark } from "./panorama-bookmark";
 
-export async function Panorama({
+export function Panorama({
   bundle,
   t,
   last,
@@ -16,10 +14,6 @@ export async function Panorama({
   t: Texts;
   last?: { href: string | null; title: string } | null;
 }) {
-  const page =
-    pageByRoute(bundle.slug, "") ??
-    (bundle.startPage ? getPage(bundle.slug, bundle.startPage) : null);
-  const state = page ? await readingState(bundle.slug, page.route) : null;
   return (
     <div className="panorama">
       <section aria-labelledby="featured-title" className="panorama-banner">
@@ -44,15 +38,6 @@ export async function Panorama({
             {t.feature.open}
             <ArrowRightIcon aria-hidden="true" />
           </a>
-          {page && state && (
-            <PanoramaBookmark
-              key={bundle.slug}
-              slug={bundle.slug}
-              route={page.route}
-              saved={state.saved}
-              labels={t.personal}
-            />
-          )}
         </div>
       </section>
       {last?.href && (

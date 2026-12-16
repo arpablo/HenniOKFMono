@@ -3,7 +3,7 @@ type: Guide
 title: The reading page
 description: The table of contents, the head of a page with its row of actions, the text with images, alerts and footnotes, the panel of details and the reading on a phone.
 tags: [publishing, features, reading]
-generated: { by: claude-code/2.1.347, at: "2026-12-16T10:00:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-16T11:00:00Z" }
 ---
 
 # Every page has an address
@@ -56,7 +56,6 @@ The head shows, in this order,
 | Action | Who sees it | What it does |
 | --- | --- | --- |
 | badge of trust | everyone, when the bundle carries trust | opens the provenance ([Trust and lifecycle](trust-and-lifecycle.md)) |
-| Bookmark | signed-in users and admins | keeps the page in the private bookmarks |
 | Comment | everyone who may see comments | comments on the whole page, with the number of open comments |
 | Page details | everyone | opens the panel of the page |
 | Embeds | on pages with embeds | switches between Resolved and Source ([Embeds](embeds.md)) |

@@ -70,21 +70,20 @@ test("on a narrow screen the header and the reading bar leave on the way down", 
   await expect(header).toBeInViewport();
   await expect(page.locator("html")).not.toHaveAttribute("data-okf-bars-away", "");
 });
-test("private bookmarks and opt-in reading history", async ({ browser }) => {
+test("opt-in reading history, and no bookmarks of the viewer", async ({ browser }) => {
   const page = await browser.newPage({ storageState: AS_READER });
   await page.goto(care);
-  await page.getByRole("button", { name: "Bookmark", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Remove bookmark" })).toBeVisible();
+  // A reader keeps bookmarks in the browser; the viewer offers none.
+  await expect(page.getByRole("button", { name: "Bookmark" })).toHaveCount(0);
   await page.goto("/favorites");
-  const saved = page.getByRole("region", { name: "Private bookmarks" });
+  await expect(page.getByRole("region", { name: "Private bookmarks" })).toHaveCount(0);
   const history = page.getByRole("region", { name: "Reading history" });
-  await expect(saved.locator("a")).toHaveAttribute("href", care);
   await expect(history.locator("a")).toHaveCount(0);
   await history.getByText("Enable history").click();
   await expect(history.getByText("Pause history")).toBeVisible();
   await Promise.all([
     page.waitForResponse((r) => r.request().method() === "POST" && r.url().endsWith(care)),
-    saved.locator("a").click(),
+    page.goto(care),
   ]);
   await page.setViewportSize({ width: 390, height: 450 });
   const section = page.getByRole("heading", { name: "Once a month" });
@@ -103,14 +102,10 @@ test("private bookmarks and opt-in reading history", async ({ browser }) => {
   await expect(history.locator("a")).toHaveCount(1);
   const admin = await browser.newPage({ storageState: AS_ADMIN });
   await admin.goto("/favorites");
-  await expect(
-    admin.locator("section[aria-labelledby=bookmarks] a, section[aria-labelledby=history] a"),
-  ).toHaveCount(0);
+  await expect(admin.locator("section[aria-labelledby=history] a")).toHaveCount(0);
   await admin.close();
   await history.getByText("Clear history", { exact: true }).click();
   await history.getByText("Permanently clear history").click();
   await expect(history.locator("a")).toHaveCount(0);
-  await saved.getByText("Remove bookmark").click();
-  await expect(saved.locator("a")).toHaveCount(0);
   await page.close();
 });
