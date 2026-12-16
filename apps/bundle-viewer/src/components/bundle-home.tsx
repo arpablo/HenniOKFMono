@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { can } from "@okfmono/okf-accounts/roles";
+import { ArrowUpRightIcon } from "@heroicons/react/24/outline";
+import { Magnifier } from "@okfmono/okf-react/search-field";
 import { mayRead, pageOfComments } from "@okfmono/okf-comments/comments";
 import { conformance, countBySeverity } from "@okfmono/okf/findings";
-import { mediaHrefOf } from "@okfmono/okf-index/config";
 import { bundleHazards } from "@okfmono/okf-index/hazards";
 import { bundleMaps, mapTree } from "@okfmono/okf-index/maps";
 import {
@@ -16,17 +16,12 @@ import {
 import { tagCloud } from "@okfmono/okf-index/tags";
 import { typeCounts } from "@okfmono/okf-index/type-pages";
 import { bundleView, treeSequence } from "@okfmono/okf-index/view";
-import {
-  VISIBILITY_LEVELS,
-  readVisibility,
-  visibilityKey,
-} from "@okfmono/okf-next/bundle-visibility";
-import { STATUS_PATH } from "@okfmono/okf-next/paths";
 import { currentVisitor } from "@okfmono/okf-next/session";
 import { FindingCounts } from "@okfmono/okf-react/findings";
 import {
   ConfirmedIcon,
   FindingIcon,
+  FolderIcon,
   GraphIcon,
   HazardIcon,
   PluginIcon,
@@ -35,12 +30,8 @@ import {
   TypeIcon,
 } from "@okfmono/okf-react/icons";
 import { format } from "@okfmono/okf-react/i18n";
-import { setVisibilityAction } from "../app/settings/visibility/actions";
 import type { Texts } from "../i18n/en";
 import {
-  BUNDLE_PHOTO,
-  FOLDERS_PATH,
-  SOURCES_PATH,
   findingsAddress,
   folderAddress,
   graphAddress,
@@ -56,7 +47,6 @@ import type { CollectionLayout } from "../lib/layout";
 import type { Loaded } from "../lib/load";
 import { publishedList } from "../lib/published-plugins";
 import { readingLists } from "../lib/reading-list";
-import { releaseOrigin } from "../lib/release-admin";
 import { FeatureToggle } from "./feature-toggle";
 
 /** How many top sections of the outline the card of the contents names. */
@@ -66,20 +56,21 @@ const SECTIONS = 10;
 const count = (n: number, one: string, many: string) => (n === 1 ? one : format(many, { n }));
 
 /**
- * The start page of a bundle, `/bundles/<slug>`. A head with the cover,
- * the title, the description, a few facts, the folders and the way to
- * start or go on reading, with the search in the bundle. Below it, the
- * tools of the bundle as a row of cards (graph, tags, types, findings,
- * hazards, plugins), then the ways into the pages: the contents by its
- * chapters and each map. A column beside them, below them on narrow
- * screens, holds the plugins, what a signed-in account has in the bundle,
- * and for the admin what concerns the bundle as a whole.
+ * The start page of a bundle, `/bundles/<slug>`. Above it the path from
+ * the library through the folders the bundle stands in, and for the admin
+ * the one switch that features it on the home page. A head without a
+ * picture: the title, the description, the way to start or go on reading
+ * and the search in the bundle. Below it a summary line like the one of
+ * the library start page: the numbers, the quality and the views of the
+ * bundle (graph, tags, types, findings, hazards, plugins). Then the
+ * contents by its chapters and each map, and last the comments and the
+ * plugins, when there are any. Everything else about a bundle stays in
+ * the settings.
  */
 export async function BundleHome({
   bundle,
   loaded,
   folders,
-  visibility,
   layout = null,
   t,
 }: {
@@ -87,8 +78,6 @@ export async function BundleHome({
   loaded: Extract<Loaded, { state: "ready" }>;
   /** The folders the bundle stands in, each as its way from the top. */
   folders: Folder[][];
-  /** The outcome of saving the visibility here (`?visibility=`), or null. */
-  visibility: "saved" | "error" | null;
   /** The layout with a start page of its own that applies, which dresses this page alike. */
   layout?: CollectionLayout | null;
   t: Texts;
@@ -144,12 +133,11 @@ export async function BundleHome({
     : null;
 
   const pages = bundle.concepts + bundle.otherPages;
-  const facts = [
-    count(pages, t.tiles.onePage, t.tiles.pages),
-    bundle.concepts > 0 ? count(bundle.concepts, H.oneConcept, H.concepts) : null,
-    maps.length > 0 ? count(maps.length, H.oneMap, H.maps) : null,
-    bundle.okfVersion ? `OKF ${bundle.okfVersion}` : null,
-  ].filter((f) => f !== null);
+  const words = H.words;
+  const numbers: [number, string][] = [[pages, pages === 1 ? words.page : words.pages]];
+  if (bundle.concepts > 0)
+    numbers.push([bundle.concepts, bundle.concepts === 1 ? words.concept : words.concepts]);
+  if (maps.length > 0) numbers.push([maps.length, maps.length === 1 ? words.map : words.maps]);
 
   type Tool = { href: string; name: string; label: string; text: string; icon: ReactNode };
   const tools: Tool[] = [
@@ -201,7 +189,7 @@ export async function BundleHome({
     });
 
   // The column beside the ways in, only when it has something to hold.
-  const aside = plugins.length > 0 || !!comments || admin;
+  const aside = plugins.length > 0 || !!comments;
 
   const card = "rounded-okf-lg border border-okf-line bg-okf-canvas";
   const heading = "font-okf-display text-xl font-medium text-okf-ink";
@@ -210,159 +198,139 @@ export async function BundleHome({
 
   return (
     <div
-      className={`mx-auto max-w-6xl px-4 pt-6 pb-16 sm:pt-10${layout ? " bundle-" + layout : ""}`}
+      className={`collection bundle-home pb-16${layout ? ` library-${layout} bundle-${layout}` : ""}`}
       data-bundle-home={slug}
       data-layout={layout ?? undefined}
     >
-      {/* The head: what the bundle is, and the way into it. */}
-      <header
-        className={`${card} grid overflow-hidden lg:grid-cols-[minmax(0,1fr)_24rem]`}
-        data-bundle-head
-      >
-        <div className="bundle-intro min-w-0 p-6 wrap-anywhere sm:p-10">
-          <p className="font-okf-mono text-xs tracking-wider text-okf-accent uppercase">
-            {t.tiles.bundle}
-          </p>
-          <h1 className="mt-3 font-okf-display text-3xl leading-tight font-medium text-okf-ink sm:text-4xl lg:text-5xl">
-            {bundle.title}
-          </h1>
-          {bundle.description && (
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-okf-text">
-              {bundle.description}
-            </p>
-          )}
-          <ul
-            className="mt-5 flex flex-wrap gap-x-4 gap-y-1 font-okf-mono text-xs text-okf-muted"
-            aria-label={H.facts}
-          >
-            {facts.map((f) => (
-              <li key={f}>{f}</li>
-            ))}
-          </ul>
-          {/* The quality of the bundle as OKF, with a link to its findings. */}
-          <p
-            className="mt-3 flex flex-wrap items-center gap-2 text-sm"
-            data-bundle-findings
-            data-conformant={conforms}
-          >
-            {conforms && (
-              <span className="inline-flex items-center gap-1.5 font-medium text-okf-human">
-                <ConfirmedIcon />
-                {H.conformant}
-              </span>
-            )}
-            {findings.length > 0 && (
-              <Link href={findingsAddress(slug)} className="hover:underline">
-                <FindingCounts counts={countBySeverity(findings)} t={t} />
-              </Link>
-            )}
-          </p>
-          {first && (
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link
-                href={pageAddress(slug, first.route)}
-                className="okf-button okf-button--primary gap-2"
-                data-bundle-read
-              >
-                {H.read} <span aria-hidden>→</span>
-              </Link>
-              {resume && (
-                <Link
-                  href={resume.href!}
-                  className="okf-button max-w-full"
-                  data-bundle-resume
-                  title={resume.title}
-                >
-                  <span className="truncate">
-                    {H.continue}: {resume.title}
-                  </span>
+      {/* Where the bundle stands, and for the admin the one switch of the bundle. */}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <nav aria-label={H.place} className="okf-breadcrumbs" data-bundle-place>
+          <ol>
+            <li>
+              <Link href="/">{t.libraryHome.library}</Link>
+            </li>
+            {(folders[0] ?? []).map((f) => (
+              <li key={f.id}>
+                <Link href={folderAddress(f.id)}>
+                  <FolderIcon className="okf-breadcrumbs__folder" />
+                  {f.name}
                 </Link>
-              )}
-            </div>
-          )}
-          <form
-            action="/search"
-            method="get"
-            role="search"
-            className="mt-6 flex max-w-xl gap-2"
-          >
-            <input type="hidden" name="bundle" value={slug} />
-            <input
-              type="search"
-              name="q"
-              required
-              aria-label={H.search}
-              placeholder={H.search}
-              className="okf-input min-w-0 flex-1"
-            />
-            <button type="submit" className="okf-button">
-              {H.searchButton}
-            </button>
-          </form>
-          {folders.length > 0 && (
-            <ul className="mt-6 flex flex-wrap gap-2" aria-label={t.bundleNav.inFolders}>
-              {folders.map((way) => {
+              </li>
+            ))}
+            <li aria-current="page">{bundle.title}</li>
+          </ol>
+          {folders.length > 1 && (
+            <p className="mt-1 text-sm text-okf-muted">
+              {H.alsoIn}{" "}
+              {folders.slice(1).map((way, i) => {
                 const last = way[way.length - 1];
                 return (
-                  <li key={last.id}>
-                    <Link href={folderAddress(last.id)} className="okf-chip">
+                  <span key={last.id}>
+                    {i > 0 && ", "}
+                    <Link href={folderAddress(last.id)} className="okf-link">
                       {way.map((f) => f.name).join(" › ")}
                     </Link>
-                  </li>
+                  </span>
                 );
               })}
-            </ul>
+            </p>
           )}
-        </div>
-        <img
-          src={bundle.cover ? mediaHrefOf(slug, bundle.cover) : BUNDLE_PHOTO}
-          alt=""
-          className="bundle-cover order-first h-48 w-full bg-okf-surface object-cover sm:h-64 lg:order-none lg:h-full"
-        />
-      </header>
+        </nav>
+        {admin && (
+          <FeatureToggle
+            bundle={slug}
+            featured={featuredBundle(loaded.library)?.slug === slug}
+            labels={t.personal}
+          />
+        )}
+      </div>
 
-      {/* The tools of the bundle, each a card with what it holds. */}
-      <section aria-labelledby="bundle-explore" className="mt-10">
-        <h2 id="bundle-explore" className={heading}>
-          {H.explore}
-        </h2>
-        <ul
-          className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))]"
-          data-bundle-tools
-        >
-          {tools.map((tool) => (
-            <li key={tool.href}>
+      {/* The head: what the bundle is, the way into it and a search, without a picture. */}
+      <header className={`${card} bundle-intro p-6 wrap-anywhere sm:p-10`} data-bundle-head>
+        <p className="font-okf-mono text-xs tracking-wider text-okf-accent uppercase">
+          {t.tiles.bundle}
+        </p>
+        <h1 className="bundle-title">{bundle.title}</h1>
+        {bundle.description && (
+          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-okf-text">
+            {bundle.description}
+          </p>
+        )}
+        {first && (
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Link
+              href={pageAddress(slug, first.route)}
+              className="okf-button okf-button--primary gap-2"
+              data-bundle-read
+            >
+              {H.read} <span aria-hidden>→</span>
+            </Link>
+            {resume && (
               <Link
-                href={tool.href}
-                title={`${tool.name}: ${tool.text}`}
-                className={`${card} group flex h-full items-center gap-3 p-3 sm:flex-col sm:items-start sm:p-4 transition-colors hover:border-okf-accent hover:bg-okf-accent-soft`}
+                href={resume.href!}
+                className="okf-button max-w-full"
+                data-bundle-resume
+                title={resume.title}
               >
-                <span className="bundle-tool-icon flex size-10 shrink-0 items-center justify-center rounded-okf bg-okf-accent-soft text-okf-accent group-hover:bg-okf-canvas [&_.okf-icon]:size-5">
-                  {tool.icon}
-                </span>
-                <span className="min-w-0 flex-1 sm:w-full">
-                  {/* The short word shows, the full name is read. */}
-                  <span aria-hidden className="block font-medium text-okf-ink">
-                    {tool.label}
-                  </span>
-                  <span className="sr-only">{tool.name}</span>
-                  {/* What the tool holds; the name of the link stays its own. */}
-                  <span aria-hidden className="block truncate text-sm text-okf-muted">
-                    {tool.text}
-                  </span>
+                <span className="truncate">
+                  {H.continue}: {resume.title}
                 </span>
               </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+            )}
+          </div>
+        )}
+        <form action="/search" method="get" role="search" className="mt-7 max-w-2xl">
+          <input type="hidden" name="bundle" value={slug} />
+          <label htmlFor="bundle-q" className="sr-only">
+            {H.search}
+          </label>
+          <Magnifier />
+          <input id="bundle-q" type="search" name="q" required placeholder={H.search} />
+          <button type="submit">{H.searchButton}</button>
+        </form>
+      </header>
 
-      <div className={`mt-10 grid gap-10 ${aside ? "lg:grid-cols-[minmax(0,1fr)_20rem]" : ""}`}>
+      {/* The summary: what the bundle holds, its quality, and the views of it. */}
+      <div className="library-index" data-bundle-summary>
+        {numbers.map(([n, word]) => (
+          <p key={word}>
+            <strong>{n}</strong> {word}
+          </p>
+        ))}
+        <p
+          className="flex flex-wrap items-center gap-2"
+          data-bundle-findings
+          data-conformant={conforms}
+        >
+          {conforms && (
+            <span className="inline-flex items-center gap-1.5 font-medium text-okf-human">
+              <ConfirmedIcon />
+              {H.conformant}
+            </span>
+          )}
+          {findings.length > 0 && (
+            <Link href={findingsAddress(slug)} className="hover:underline">
+              <FindingCounts counts={countBySeverity(findings)} t={t} />
+            </Link>
+          )}
+        </p>
+        <nav aria-label={H.explore} className="contents" data-bundle-tools>
+          {tools.map((tool) => (
+            <Link key={tool.href} href={tool.href} title={`${tool.name}: ${tool.text}`}>
+              <span aria-hidden>{tool.label}</span>
+              <span className="sr-only">{tool.name}</span>
+              <ArrowUpRightIcon aria-hidden="true" />
+            </Link>
+          ))}
+        </nav>
+      </div>
+
+      <div className="mt-10">
         <div className="min-w-0 space-y-10">
           {/* The ways into the pages: the contents by its chapters and each map. */}
           <section aria-labelledby="bundle-ways">
             <h2 id="bundle-ways" className={heading}>
-              {H.ways}
+              {H.contentsTitle}
             </h2>
             {first ? (
               <div className="mt-4 grid items-start gap-4 md:grid-cols-2">
@@ -373,7 +341,7 @@ export async function BundleHome({
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <h3 className="font-okf-display text-lg font-medium text-okf-ink">
-                        {H.contents}
+                        {H.chapters}
                       </h3>
                       <p className="mt-1 text-sm text-okf-muted">{H.contentsText}</p>
                     </div>
@@ -447,10 +415,12 @@ export async function BundleHome({
             )}
           </section>
         </div>
+      </div>
 
+      <div>
         {/* Beside the ways in: plugins, what is one's own, and managing. */}
         {aside && (
-          <aside className="space-y-4 lg:pt-12" aria-label={H.aside}>
+          <aside className="mt-10 grid items-start gap-4 md:grid-cols-2" aria-label={H.aside}>
             {plugins.length > 0 && (
               <section className={`${card} p-5`} data-bundle-plugins>
                 <h2 className={label}>
@@ -511,90 +481,6 @@ export async function BundleHome({
                 >
                   {H.allComments}
                 </Link>
-              </section>
-            )}
-
-            {/* For the admin: everything that concerns this bundle as a whole. */}
-            {admin && visitor && (
-              <section
-                id="manage"
-                className="rounded-okf-lg border border-dashed border-okf-faint bg-okf-surface p-5"
-                data-bundle-manage
-              >
-                <h2 className={label}>{H.manage}</h2>
-                <div className="mt-3 flex flex-wrap items-center gap-3">
-                  <FeatureToggle
-                    bundle={slug}
-                    featured={featuredBundle(loaded.library)?.slug === slug}
-                    labels={t.personal}
-                  />
-                </div>
-                <form action={setVisibilityAction} className="mt-4">
-                  <input type="hidden" name="from" value={slug} />
-                  <label
-                    htmlFor="bundle-visibility"
-                    className="text-sm font-medium text-okf-ink"
-                  >
-                    {H.visibility}
-                  </label>
-                  <div className="mt-1 flex gap-2">
-                    <select
-                      id="bundle-visibility"
-                      name={`level:${visibilityKey(bundle.directory)}`}
-                      defaultValue={
-                        readVisibility().get(visibilityKey(bundle.directory)) ?? "everyone"
-                      }
-                      className="min-w-0 flex-1 rounded-okf border border-okf-faint bg-okf-canvas p-2.5 text-sm"
-                    >
-                      {VISIBILITY_LEVELS.map((l) => (
-                        <option key={l} value={l}>
-                          {t.visibilitySettings.levels[l]}
-                        </option>
-                      ))}
-                    </select>
-                    <button type="submit" className="okf-button">
-                      {H.visibilitySave}
-                    </button>
-                  </div>
-                  {visibility === "saved" && (
-                    <p role="status" className="mt-2 text-sm" data-visibility-saved>
-                      {H.visibilitySaved}
-                    </p>
-                  )}
-                  {visibility === "error" && (
-                    <p role="alert" className="mt-2 text-sm text-okf-error">
-                      {H.visibilityError}
-                    </p>
-                  )}
-                </form>
-                <ul className="mt-4 divide-y divide-okf-line border-t border-okf-line text-sm">
-                  {(
-                    [
-                      [can(visitor.role, "folders"), FOLDERS_PATH, H.folders],
-                      [can(visitor.role, "sources"), SOURCES_PATH, H.sources],
-                      [can(visitor.role, "status"), STATUS_PATH, H.status],
-                      [
-                        can(visitor.role, "extensions") && !!releaseOrigin(),
-                        "/settings/plugins",
-                        H.approve,
-                      ],
-                    ] as const
-                  )
-                    .filter(([allowed]) => allowed)
-                    .map(([, href, text]) => (
-                      <li key={href}>
-                        <Link
-                          href={href}
-                          className="flex items-center justify-between py-2 text-okf-ink hover:text-okf-accent"
-                        >
-                          {text}
-                          <span aria-hidden className="text-okf-muted">
-                            ›
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                </ul>
               </section>
             )}
           </aside>

@@ -10,7 +10,6 @@ export const dynamic = "force-dynamic";
 
 type Props = {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -19,25 +18,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * The start page of a bundle: the ways into its pages, its tools and, for
- * the admin, what concerns the bundle as a whole. Its root `index.md` is
+ * The start page of a bundle: where it stands, the ways into its pages and
+ * its views, and for the admin the switch that features it. Its root `index.md` is
  * read under `/bundles/<slug>/read`.
  */
-export default async function BundlePage({ params, searchParams }: Props) {
+export default async function BundlePage({ params }: Props) {
   const { locale, t } = await getTexts();
   const loaded = await loadLibrary(locale);
   if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
   const bundle = bundleOf(loaded, decodeURIComponent((await params).slug));
   if (!bundle) notFound();
   const folders = loaded.tree.of(bundle.slug).map((f) => loaded.tree.path(f.id));
-  const asked = (await searchParams).visibility;
-  const visibility = asked === "saved" || asked === "error" ? asked : null;
   return (
     <BundleHome
       bundle={bundle}
       loaded={loaded}
       folders={folders}
-      visibility={visibility}
       layout={await collectionLayout()}
       t={t}
     />

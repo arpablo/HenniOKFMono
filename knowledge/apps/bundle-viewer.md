@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.347, at: "2026-12-16T14:40:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-16T15:30:00Z" }
 ---
 
 # What it is for
@@ -83,8 +83,9 @@ The handler checks access even on a direct request.
 A page of a bundle stands in `ReadingLayout` of
 [@okfmono/okf-react](../packages/okf-react.md): on wide screens the
 contents in a column on the left, below the bar of the bundle: its title
-with a house, which leads to the start page of the bundle, the choice of
-maps and the folders it stands in. The column folds to a strip, and the
+with a house, which leads to the start page of the bundle, and the
+choice of maps. The breadcrumb of a page starts with the library and the
+folders the bundle stands in. The column folds to a strip, and the
 browser keeps that under `okf-bundle-viewer:toc-collapsed`. A section of
 the contents is open only where the current page stands. On narrow
 screens a reading bar below the header names the bundle and the chapter of
@@ -118,32 +119,31 @@ Determination HB.
 **The start page of a bundle.** `/bundles/<slug>` is the start page of
 the bundle (`src/components/bundle-home.tsx`), and its root `index.md`
 is read under `/bundles/<slug>/read`, or the first page of the outline
-when there is none. A card at the top holds the cover, or the photo of a
-bundle, beside the title, the description, the numbers of pages,
-concepts and maps, the OKF version, the conformance with a link to the
-findings, the button "Start reading", "Continue" with the last page the
-account read in the bundle, a search in this bundle
-(`/search?bundle=<slug>`) and the folders as chips. Below it the tools
-stand as a row of cards, each with an icon, its word and what it holds:
-graph, tags, types, findings, and hazards and plugins where they exist.
-Then "Ways in": a card "Contents" with up to ten numbered chapters of the
-outline, and a card for each map with its description and number of
-pages, which opens the first page of the map with `?map=`. A column
-beside them holds the approved plugins, the open comments for whoever may read them with
-a link to `/comments?bundle=<slug>`, and for the admin "Manage". There
-the admin features the bundle on the home page (`FeatureToggle`), sets
-who sees it with the action of `/settings/visibility`, which returns to
-the start page with the field `from`, and finds links to the folders,
-the sources, the status and the approval of plugins. Without anything
-for that column the ways in take the whole width. In the layouts Prism,
-Carbon and Salvia the start page of a bundle takes up the start page of
-the library (`src/app/bundle-home.css`, chosen by `collectionLayout()`
-of `src/lib/layout.ts`, which the start page of the library uses too).
-Prism sets the head on a violet gradient with white cards and the icons
-of the tools on glass tiles in the colours of its artwork, Carbon on the
-dark panel with its tools as a numbered dark strip whose icons glow in
-cyan on a dotted grid, Salvia on the green leaves with round buttons and
-fields and the icons on patterned covers like its folder cards. Decision 89, determinations HP, HS and HU.
+when there is none. Above it stands the path from the library through
+the first folder way of the bundle ("Library › Machines › Lamps › Lamp
+Manual", each folder with `FolderIcon`), with "Also in" for further
+folders, and for the admin only the button that features the bundle
+(`FeatureToggle`). The head shows no picture. It holds the title, the
+description, the button "Start reading", "Continue" with the last page
+the account read in the bundle, and the search field of the library
+start page (`/search?bundle=<slug>`). Below it stands the summary line
+of the library start page (`library-index`): the numbers of pages,
+concepts and maps, the conformance with a link to the findings, and the
+links to graph, tags, types, findings, and hazards and plugins where
+they exist. Then "Contents": a card with up to ten numbered chapters of
+the outline, and a card for each map with its description and number of
+pages, which opens the first page of the map with `?map=`. Last, in a
+row, the open comments for whoever may read them with a link to
+`/comments?bundle=<slug>`, and the approved plugins. The visibility, the
+folders, the sources and the approval of plugins stay in the settings.
+The page uses the classes `collection` and `library-<layout>` of the
+start page of the library, so that its search and summary look alike in
+every layout. In the layouts Prism, Carbon and Salvia it takes up the
+head of the start page of the library (`src/app/bundle-home.css`,
+chosen by `collectionLayout()` of `src/lib/layout.ts`): Prism a violet
+gradient, Carbon the dark panel with the summary as its lower strip,
+Salvia the green leaves with round buttons. Decisions 89 and 93,
+determinations HP, HS, HU and HV.
 
 **Maps.** A bundle with maps, concepts of the type `OKF-Map`, shows
 "Contents by" in the bar of the bundle, with "Folders" and each map
@@ -294,22 +294,22 @@ language of the interface. With folders, two links switch between
 "Folders" (`/`) and "All bundles" (`/?view=all`), which lists every
 bundle by title. A folder page `/folders/<id>` shows
 the way back to the start, a search field for the folder, its subfolders
-and its bundles. The start page of a bundle and the bar above the table
-of contents name the folders the bundle stands in, each with its way,
-such as "Machines › Lamps".
+and its bundles. The start page of a bundle and the breadcrumb of a page
+show the way to the bundle through its folders, such as "Library ›
+Machines › Lamps".
 
 An admin selects one bundle under Settings → Featured bundle.
 "Apply for everyone" shows the banner on the home page in every layout.
 On the start page of a bundle the admin finds the button "Feature on
-home page" under "Manage". It features that bundle at once and then reads "Remove
+home page" beside the path. It features that bundle at once and then reads "Remove
 from home page", which clears the choice again (`toggleFeatured()` of
 `src/app/settings/featured-action.ts`).
 "No featured bundle" restores the usual start page. The viewer stores
 the choice in `featured.json` in the data directory. When the bundle
 is missing or empty, the banner stays hidden.
 
-The banner uses the cover, title and description of the bundle. A
-knowledge graph illustration stands in for a missing cover. With history enabled, Continue reading
+The banner is a compact dark strip with the title and description of
+the bundle, without a picture in any layout (decision 93). With history enabled, Continue reading
 links to the reader's last available page below the banner.
 
 A card of the start page (`FolderCards`, `BundleCards` in
@@ -490,7 +490,7 @@ failed and its last state was read, or `failed` when there is none.
 | --- | --- |
 | `/` | folders of the top level and the bundles in no folder; with exactly one bundle and no folder, a redirect to that bundle unless Tide, Prism, Carbon, Salvia or a featured bundle calls for the overview |
 | `/folders/<id>` | a folder; an unknown id is 404 |
-| `/bundles/<slug>` | the start page of a bundle: contents, maps, tools, findings, plugins, the own comments, and for the admin "Manage" |
+| `/bundles/<slug>` | the start page of a bundle: the path through its folders, the summary with its views, contents, maps, comments, plugins, and for the admin the button that features it |
 | `/bundles/<slug>/read` | the root `index.md` of a bundle, or its first page |
 | `/bundles/<slug>/read/<route>` | a page by its route; an unknown route is 404 |
 | `/bundles/<slug>/findings?severity=…&code=…` | the findings of one bundle (`src/lib/findings.ts`): whether it conforms with OKF, the counts per severity, a filter by severity and code, and the findings by file, each file with a link to its page. The findings across bundles of the profile and the pages due for review now (`stale`) are among them, and no text names a path of the server. Everyone who reads the bundle sees the page. The start page of a bundle links here with the counts, and a page with findings links to its own section |

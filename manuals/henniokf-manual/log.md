@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-16
+* **Update**: [Finding and reading](guests/reading.md) describes the path through the folders above the start page of a bundle and at the head of the breadcrumb, and the summary line of the start page.
 * **Update**: [Layout](admins/layout.md) says that **Apply for everyone** removes the own choice of the admin.
 * [Finding and reading](guests/reading.md) no longer names bookmarks on the start page of a bundle. The viewer keeps none, a reader uses the bookmarks of the browser.
 * [Layout](admins/layout.md) no longer names the layout Tide, which is removed.
