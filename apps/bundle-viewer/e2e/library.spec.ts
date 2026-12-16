@@ -186,10 +186,9 @@ test.describe("reading a bundle in detail", () => {
     await expect(home.locator("[data-bundle-manage]")).toHaveCount(0);
     await expect(home.locator("[data-bundle-bookmarks]")).toHaveCount(0);
     await accessible(page);
-    await home
-      .locator("[data-bundle-contents]")
-      .getByRole("link", { name: "Start reading" })
-      .click();
+    // The head leads into the pages, the contents name the chapters.
+    await expect(home.locator("[data-bundle-contents]")).toContainText("Guide");
+    await home.locator("[data-bundle-read]").click();
     await expect(page).toHaveURL(/\/bundles\/lamp-manual\/read$/);
     // Every page leads back to the start page, the root page too.
     await expect(
