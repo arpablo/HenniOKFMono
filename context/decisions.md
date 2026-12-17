@@ -2435,3 +2435,11 @@ The next determination gets the letters HA.
   that changes its hue from card to card, Carbon a dark tile with a cyan
   glow on a dotted grid, Salvia a round mint tile and its patterned
   covers.
+
+- **HX. Overrides for `tar` and `sharp`** (2026-12-17, unconfirmed). The
+  Dependabot alerts on `tar` below 8.0.2 and `sharp` below 0.35.5 come
+  only through Transformers.js 3.8.1, which the user pinned (GX). Its
+  update to 4.x would close them as well, but changes the encoder of the
+  semantic search. So the root `overrides` set `tar` 8.1.9 and `sharp`
+  0.35.6, and the pin stays. Both overrides go once Transformers.js is
+  updated.
