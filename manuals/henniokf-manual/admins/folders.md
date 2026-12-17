@@ -33,7 +33,7 @@ The gear, then **Folders**, shows every folder as a tree with its extent.
   those of the library with a filter, and **deletes** it with its
   subfolders. A bundle that left the library can be removed from it.
 
-A folder without a cover image shows the covers of its bundles. A bundle
+A folder without a cover image shows the photo of a folder. A bundle
 shows the first image of its cover page, or a drawn cover with its
 initials.
 

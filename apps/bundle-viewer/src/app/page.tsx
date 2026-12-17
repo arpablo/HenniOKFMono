@@ -15,8 +15,8 @@ export const dynamic = "force-dynamic";
 
 /**
  * The start page: a dark head with the title of the library and a search
- * over every bundle, the featured bundle when the admin chose one, then
- * the folders of the top level as tiles and the bundles that stand in no
+ * over every bundle, beside them the featured bundle as a compact card
+ * when the admin chose one, then the folders of the top level as tiles and the bundles that stand in no
  * folder; without folders every bundle. A library of one bundle without
  * folders opens it unless a bundle is featured.
  */
@@ -63,41 +63,47 @@ export default async function StartPage({
   return (
     <>
       <div className="okf-masthead">
-        <div className="mx-auto max-w-okf-page px-4 py-14 md:px-6 md:py-20">
-          <h1>{library.title ?? t.app.title}</h1>
-          {n > 0 && (
-            <p className="mt-4 text-lg">
-              {n === 1 ? t.home.introOne : format(t.home.intro, { n })}
-            </p>
-          )}
-          {n > 0 && (
-            <form action="/search" method="get" role="search" className="mt-8 max-w-2xl">
-              <label htmlFor="home-q" className="sr-only">
-                {t.searchPage.field}
-              </label>
-              <div className="okf-seek">
-                <Magnifier />
-                <input
-                  id="home-q"
-                  type="search"
-                  name="q"
-                  placeholder={t.searchPage.placeholder}
-                />
-                <button type="submit">{t.searchPage.submit}</button>
-              </div>
-            </form>
-          )}
-          {sample && (
-            <p className="mt-3 text-sm">
-              {t.home.sample} ·{" "}
-              <Link href={{ pathname: "/search", query: { q: sample } }}>{sample}</Link>
-            </p>
-          )}
+        <div
+          className={`mx-auto grid max-w-okf-page items-center gap-x-16 gap-y-10 px-4 py-14 md:px-6 md:py-20 ${
+            feature ? "lg:grid-cols-[minmax(0,1fr)_26rem]" : ""
+          }`}
+        >
+          <div className="min-w-0">
+            <h1>{library.title ?? t.app.title}</h1>
+            {n > 0 && (
+              <p className="mt-4 text-lg">
+                {n === 1 ? t.home.introOne : format(t.home.intro, { n })}
+              </p>
+            )}
+            {n > 0 && (
+              <form action="/search" method="get" role="search" className="mt-8 max-w-2xl">
+                <label htmlFor="home-q" className="sr-only">
+                  {t.searchPage.field}
+                </label>
+                <div className="okf-seek">
+                  <Magnifier />
+                  <input
+                    id="home-q"
+                    type="search"
+                    name="q"
+                    placeholder={t.searchPage.placeholder}
+                  />
+                  <button type="submit">{t.searchPage.submit}</button>
+                </div>
+              </form>
+            )}
+            {sample && (
+              <p className="mt-3 text-sm">
+                {t.home.sample} ·{" "}
+                <Link href={{ pathname: "/search", query: { q: sample } }}>{sample}</Link>
+              </p>
+            )}
+          </div>
+          {feature && <Panorama bundle={feature} t={t} last={last} />}
         </div>
       </div>
       <section className="mx-auto max-w-okf-page px-4 pb-10 md:px-6">
         {n === 0 && <EmptyNotice t={t} />}
-        {feature && <Panorama bundle={feature} t={t} last={last} />}
         {roots.length > 0 && !all && (
           <>
             <div className="okf-part">

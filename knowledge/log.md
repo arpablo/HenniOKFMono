@@ -1,7 +1,8 @@
 # Changes to this bundle
 
 ## 2026-12-17
-* **Update**: a new look for the start pages (decision 96, determination HX). The [OKF Viewer](apps/bundle-viewer.md) shows the library under a dark head with the search, folders and bundles as tiles without a frame, and a bundle with its cover beside the head, numbered chapters and a column with its numbers, a search and its views. A bundle without a cover gets a drawn cover with its initials, a folder without an image the covers of its bundles. `src/app/home.css` replaces `library-home.css`, `bundle-home.css`, `panorama.css` and `icons.css`.
+* **Update**: a folder tile of the [OKF Viewer](apps/bundle-viewer.md) shows the image set for the folder, else the photo of a folder, and nothing else. The bundle in focus is a compact card in the head of the start page (decision 97).
+* **Update**: a new look for the start pages (decision 96, determination HX). The [OKF Viewer](apps/bundle-viewer.md) shows the library under a dark head with the search, folders and bundles as tiles without a frame, and a bundle with its cover beside the head, numbered chapters and a column with its numbers, a search and its views. A bundle without a cover gets a drawn cover with its initials. `src/app/home.css` replaces `library-home.css`, `bundle-home.css`, `panorama.css` and `icons.css`.
 * **Delete**: the variants Standard, Elegant, Prism, Carbon and Salvia. [@okfmono/okf-styles](packages/okf-styles.md) ships OKF alone and keeps the custom variants. [Start here](guide/start-here.md), [Packages](packages/index.md) and [Tests](reference/testing.md) follow.
 
 ## 2026-12-16

@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-17
+* **Update**: [Folders](admins/folders.md) and [Finding and reading](guests/reading.md) say that a folder without a cover image shows the photo of a folder.
 * **Update**: [Finding and reading](guests/reading.md) describes the new start pages: the dark head with the search, folders and bundles as tiles with a picture, and the start page of a bundle with its cover, numbered chapters and the column with its numbers, search and views.
 * **Update**: [Layout](admins/layout.md) names OKF as the one shipped variant. Standard, Elegant, Prism, Carbon and Salvia are removed. [Folders](admins/folders.md) describes the pictures of tiles without an image of their own.
 

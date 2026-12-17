@@ -103,6 +103,9 @@ export function folderImageAddress(id: string, version: string): string {
   return `/folder-image/${encodeURIComponent(id)}?v=${version}`;
 }
 
+/** The photo of a folder without an image of its own. */
+export const FOLDER_PHOTO = "/illustrations/folder.webp";
+
 /** The settings of the instance: the pages of the admin as tiles. */
 export const SETTINGS_PATH = "/settings";
 

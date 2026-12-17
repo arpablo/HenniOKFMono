@@ -582,6 +582,15 @@ On 2026-12-06:
     beside the contents. Every other layout is thrown away. This
     replaces decision 95 and the pages of decisions 90, 93 and 94.
 
+97. **Folder tiles show the folder picture, for good** (2026-12-17). The
+    user, after seeing collages of covers on the folder tiles: "once and
+    for all", a folder on the start page shows the image set for the
+    folder, else the folder picture `/illustrations/folder.webp`. No
+    collage, no drawn cover, no symbol and no other placeholder, on any
+    page and in any later redesign. In the same message: a bundle in
+    focus must not take half the screen. It is a compact card in the
+    head of the start page, beside the search.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -2453,13 +2462,14 @@ The next determination gets the letters HA.
   start page and a folder page share one tile, and the compact cards
   are gone. (3) A bundle without a cover shows a drawn cover in one of
   four tones of the viewer colours with the initials of its title. A
-  folder without an image shows the covers of up to four bundles in it,
-  not the photo of a folder. The two photos stay only for the welcome
-  page. (4) The library has a dark head in ink and accent with the
+  folder without an image showed the covers of up to four bundles in
+  it. The user rejected that the same day (decision 97): a folder shows
+  its image or the photo of a folder. (4) The library has a dark head in ink and accent with the
   search. (5) The start page of a bundle shows the cover beside the head
   on a tinted band, the contents as up to ten numbered chapters with
   their descriptions, the maps as cards, and a narrow column with the
   numbers, the conformance, the search in the bundle and the views.
-  (6) The banner of the bundle in focus shows the cover again. (7) The
+  (6) The bundle in focus shows its cover again, since decision 97 as a
+  compact card in the head. (7) The
   welcome page counts two languages of the interface in place of three
   style variants.

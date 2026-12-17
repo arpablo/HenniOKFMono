@@ -1,7 +1,7 @@
 # Update Log
 
 ## 2026-12-17
-* **Update**: [Start page and folders](features/start-page-and-folders.md) describes the dark head, the tiles with their pictures and the banner of the bundle in focus with its cover. [The reading page](features/reading-page.md) and [Preparing a bundle](preparing-a-bundle.md) follow.
+* **Update**: [Start page and folders](features/start-page-and-folders.md) describes the dark head, the tiles with their pictures and the card of the bundle in focus in the head. [The reading page](features/reading-page.md) and [Preparing a bundle](preparing-a-bundle.md) follow.
 * **Update**: [Layouts](features/layouts.md) and [The library](the-library.md) name OKF as the one shipped layout.
 
 ## 2026-12-16

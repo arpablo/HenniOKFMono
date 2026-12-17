@@ -10,8 +10,10 @@ bundle have a new look in the colours of the variant OKF (decision 96,
 determination HX, unconfirmed). The library has a dark head with the
 search, then folders and bundles as tiles without a frame: an image
 3:2, the kind, the name, an accent rule, the description, the extent. A
-bundle without a cover gets a drawn cover with its initials, a folder
-without an image the covers of its bundles. The start page of a bundle
+bundle without a cover gets a drawn cover with its initials. A folder
+shows the image set for it, else the photo of a folder, and nothing
+else, and the bundle in focus is a compact card in the head of the
+library (decision 97). The start page of a bundle
 shows its cover beside the head, the contents as numbered chapters, the
 maps as cards, and a column with its numbers, a search and its views.
 `src/app/home.css` holds the rules and replaces `library-home.css`,

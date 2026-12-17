@@ -16,8 +16,8 @@ shows
    as "6 bundles in the Open Knowledge Format",
 2. in the same head a large **search field** that searches every bundle,
    with a line "Try" that names one bundle as an example,
-3. the **bundle in focus**, if you chose one, as a wide banner with its
-   cover,
+3. the **bundle in focus**, if you chose one, as a small card with its
+   cover in the same head, beside the search,
 4. the **folders** of the top level as tiles, with the two links
    **Folders** and **All bundles** beside the heading, which switch
    between the folders and one flat list of every bundle,
@@ -35,7 +35,7 @@ A tile shows a picture, a name, what is inside and the extent.
 
 | Tile | Shows | Picture |
 | --- | --- | --- |
-| folder | the first names of its subfolders and bundles, and the extent, such as "1 folder · 2 bundles" | the cover image you uploaded for the folder, else the covers of up to four bundles in it |
+| folder | the first names of its subfolders and bundles, and the extent, such as "1 folder · 2 bundles" | the cover image you uploaded for the folder, else the photo of a folder |
 | bundle | the `description` of the cover page, and the number of pages | the first image that the cover `index.md` links, else a drawn cover with the initials of the title |
 
 A short `description` and a cover image make a bundle easy to recognise
@@ -43,11 +43,11 @@ among many.
 
 # The bundle in focus
 
-One bundle can stand **in focus** for everyone. It appears as a banner
-below the head, with its cover, the label "In focus", its title and
-description and the button **Open bundle**. A reader who keeps
-a reading history also gets a button **Continue reading** with the page
-they read last.
+One bundle can stand **in focus** for everyone. It appears as a small
+card in the head of the start page, with its cover, the label "In
+focus", its title and the link **Open bundle**. A reader who keeps a
+reading history also gets a line **Continue reading** with the page they
+read last.
 
 An admin chooses the bundle in focus in two ways.
 

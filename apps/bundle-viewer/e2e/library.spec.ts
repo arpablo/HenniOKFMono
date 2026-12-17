@@ -28,15 +28,17 @@ test.describe("the start page", () => {
     await accessible(page);
   });
 
-  test("names what a folder holds and shows its image or the covers inside it", async ({
+  test("names what a folder holds and shows its image or the folder photo", async ({
     page,
     request,
   }) => {
     await page.goto("/");
     await expect(page.locator('[data-folder="machines"]')).toContainText("Lamps");
-    await expect(
-      page.locator('[data-folder="machines"] .okf-cover__art').first(),
-    ).toBeVisible();
+    // A folder shows its own image or the photo of a folder, nothing else.
+    await expect(page.locator('[data-folder="machines"] img')).toHaveAttribute(
+      "src",
+      "/illustrations/folder.webp",
+    );
     const garden = page.locator('[data-folder="garden"] img');
     await expect(garden).toHaveAttribute("src", /^\/folder-image\/garden\?v=/);
     await expect(garden).toHaveAttribute("alt", "");

@@ -15,7 +15,7 @@ folder. A tile shows a picture, the name, what is inside (the first names
 of the folders and bundles in a folder, or the description of a bundle)
 and the extent, such as "1 folder · 2 bundles" or "17 pages". A bundle
 without a picture of its own shows a drawn cover with its initials. A
-folder without one shows the covers of its bundles. Open a folder to see its subfolders and bundles; a search field there searches
+folder without one shows the photo of a folder. Open a folder to see its subfolders and bundles; a search field there searches
 only that folder. If the viewer holds exactly one bundle and no folder,
 the start page opens that bundle at once.
 

@@ -3,16 +3,21 @@ import type { BundleRow } from "@okfmono/okf-index/read";
 import { mediaHrefOf } from "@okfmono/okf-index/config";
 import { format } from "@okfmono/okf-react/i18n";
 import type { Texts } from "../i18n/en";
-import { bundleAddress, folderAddress, folderImageAddress } from "../lib/addresses";
+import {
+  FOLDER_PHOTO,
+  bundleAddress,
+  folderAddress,
+  folderImageAddress,
+} from "../lib/addresses";
 import type { Folder, FolderTree } from "../lib/folders";
 import type { FolderImage } from "../lib/library";
 
 /**
  * The tiles of the start page and of a folder page, without a frame: an
  * image 3:2, the kind, the name, a short accent rule, the description and
- * the extent. A bundle shows its cover image, a folder its own image. A
- * bundle without a cover shows a drawn cover with its initials, a folder
- * without an image the covers of up to four bundles inside it. The image
+ * the extent. A folder shows the image the admin set for it, else the
+ * photo of a folder, and never anything else (decision 97). A bundle
+ * shows its cover image, else a drawn cover with its initials. The image
  * is decoration, the name names the tile.
  */
 
@@ -73,21 +78,9 @@ export function Cover({ piece }: { piece: CoverPiece }) {
   );
 }
 
-/** The covers of a folder: one, two side by side, or four as a square. */
-function Mosaic({ pieces }: { pieces: CoverPiece[] }) {
-  const shown = pieces.length >= 4 ? pieces.slice(0, 4) : pieces.slice(0, 2);
-  return (
-    <span className="okf-cover__mosaic" data-pieces={shown.length}>
-      {shown.map((p) => (
-        <Cover key={p.key} piece={p} />
-      ))}
-    </span>
-  );
-}
-
 function Tile({
   href,
-  pieces,
+  piece,
   kind,
   title,
   description,
@@ -95,7 +88,7 @@ function Tile({
   data,
 }: {
   href: string;
-  pieces: CoverPiece[];
+  piece: CoverPiece;
   kind: string;
   title: string;
   description?: string | null;
@@ -106,7 +99,7 @@ function Tile({
     <li {...data}>
       <Link href={href} className="okf-tile group">
         <span className="okf-cover">
-          {pieces.length === 1 ? <Cover piece={pieces[0]} /> : <Mosaic pieces={pieces} />}
+          <Cover piece={piece} />
         </span>
         <span className="okf-eyebrow mt-4 block">{kind}</span>
         <h3 className="okf-tile__title">{title}</h3>
@@ -120,13 +113,6 @@ function Tile({
 
 const GRID = "grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3";
 
-/** The slugs of the bundles in a folder and below it, each once, in order. */
-function slugsBelow(tree: FolderTree, id: string, seen = new Set<string>()): Set<string> {
-  for (const slug of tree.bundles(id)) seen.add(slug);
-  for (const f of tree.under(id)) slugsBelow(tree, f.id, seen);
-  return seen;
-}
-
 export function FolderGrid({
   folders,
   tree,
@@ -138,7 +124,7 @@ export function FolderGrid({
   folders: Folder[];
   tree: FolderTree;
   images: Map<string, FolderImage>;
-  /** The bundles the visitor sees, for the covers and the names inside a folder. */
+  /** The bundles the visitor sees, for the names inside a folder. */
   bundles: BundleRow[];
   label: string;
   t: Texts;
@@ -154,22 +140,15 @@ export function FolderGrid({
           ...under.map((u) => u.name),
           ...inside.map((s) => bySlug.get(s)?.title ?? s),
         ];
-        const below = [...slugsBelow(tree, f.id)]
-          .map((s) => bySlug.get(s))
-          .filter((b) => b !== undefined)
-          .map(pieceOf)
-          // Covers with an image first: a folder looks like what it holds.
-          .sort((a, b) => Number(!a.image) - Number(!b.image));
-        const pieces = image
-          ? [{ key: f.id, title: f.name, image: folderImageAddress(f.id, image.version) }]
-          : below.length > 0
-            ? below
-            : [{ key: f.id, title: f.name, image: null }];
         return (
           <Tile
             key={f.id}
             href={folderAddress(f.id)}
-            pieces={pieces}
+            piece={{
+              key: f.id,
+              title: f.name,
+              image: image ? folderImageAddress(f.id, image.version) : FOLDER_PHOTO,
+            }}
             kind={t.tiles.folder}
             title={f.name}
             description={f.description ?? (names.length ? contentsText(names, t) : null)}
@@ -197,7 +176,7 @@ export function BundleGrid({
         <Tile
           key={b.slug}
           href={bundleAddress(b.slug)}
-          pieces={[pieceOf(b)]}
+          piece={pieceOf(b)}
           kind={t.tiles.bundle}
           title={b.title}
           description={b.description}

@@ -67,7 +67,7 @@ folder.
 
 ![The folder Knowledge with its search field, the links to its tags and types, and three bundle tiles](../images/folder.png)
 
-A folder without a cover image shows the covers of its bundles. A
+A folder without a cover image shows the photo of a folder. A
 bundle shows the first image of its root page, or a drawn cover with
 its initials.
 

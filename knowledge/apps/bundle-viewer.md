@@ -310,10 +310,13 @@ from home page", which clears the choice again (`toggleFeatured()` of
 the choice in `featured.json` in the data directory. When the bundle
 is missing or empty, the banner stays hidden.
 
-The banner (`Panorama` in `src/components/panorama.tsx`) shows the cover
-of the bundle beside its title, its description and the button that
-opens it. With history enabled, "Continue reading" links to the reader's
-last available page beside that button.
+The banner (`Panorama` in `src/components/panorama.tsx`) is a compact
+card in the dark head of the start page, beside the search. It shows the
+cover of the bundle small, the label "In focus", the title and the link
+that opens it, and takes no room of its own on the page (decision 97).
+With history enabled, "Continue reading" links to the reader's last
+available page below them. On a narrow screen the card stands under the
+search.
 
 A tile (`FolderGrid`, `BundleGrid` in `src/components/tiles.tsx`) has no
 frame. It is an image 3:2, the kind as a small label, the name, a short
@@ -335,7 +338,7 @@ The images of the tiles are decoration with an empty alternative text:
 | Tile | Image |
 | --- | --- |
 | a folder with `image` | the image, served by `/folder-image/<id>` only when its first bytes are those of a JPEG, PNG or WebP file and it has at most 10 MB |
-| a folder without one, or whose image is missing | the covers of the bundles in it and below it that the visitor sees, those with an image first: one cover, two side by side, or four as a square. An empty folder shows a drawn cover with its own initials |
+| a folder without one, or whose image is missing | `public/illustrations/folder.webp`, a photo of an empty steel folder with a walnut tab. A folder tile never shows anything else, no collage and no drawn cover (decision 97) |
 | a bundle with a cover, the first image of its root `index.md` | the cover, through `/media/` |
 | a bundle without one | a drawn cover (`Cover`): a ground in the colours of the viewer in one of four tones, fine rings from one corner and the initials of the first two words of the title. The slug decides the tone, so a bundle keeps it on every page |
 

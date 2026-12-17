@@ -20,7 +20,7 @@ Folders order the start page. They change nothing in a bundle.
   no folder stand on the start page below the folders.
 - Folders nest up to three levels.
 - A folder takes a cover image, JPEG, PNG or WebP up to 10 MB. Without
-  one it shows the covers of its bundles.
+  one it shows the photo of a folder.
 - Each folder has its own page with its own search field, tag cloud and
   address, which you can hand to a group of readers.
 
