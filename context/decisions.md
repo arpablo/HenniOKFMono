@@ -593,6 +593,21 @@ On 2026-12-06:
     the description, and the example of a search is left out while a
     bundle is in focus.
 
+98. **No search field on the start page, the bundle in focus as the
+    head** (2026-12-17). The user, after three proposals for the head:
+    the search field of the start page goes away entirely, the magnifier
+    in the bar is the search, and it stands before the gear. A bundle in
+    focus is shown at the top in place of the head, otherwise the normal
+    head with the title of the library stands there, with a picture in
+    the style of the cover of `introducing-henniokf` (generated on
+    request, `public/illustrations/library.webp`), and the icon of the
+    application follows that style: a steel folder with a walnut tab on
+    a dark ground (`public/icons/`, `public/favicon.ico`). This replaces the
+    card of decision 97. Determined by Claude and unconfirmed: the cover
+    fills the head under a dark veil, and a folder page and the start
+    page of a bundle keep their own search fields, which search only
+    that folder or bundle.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)

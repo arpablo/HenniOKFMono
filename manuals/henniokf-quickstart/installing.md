@@ -114,6 +114,6 @@ under "Quick install".
 
 # Did it work?
 
-You see a start page with a search field and tiles. Click one and read. If you see "no
+You see a start page with tiles. Click one and read. If you see "no
 library is configured", the line with `OKF_LIBRARY` is missing; start
 again with it, or add bundles later as admin.

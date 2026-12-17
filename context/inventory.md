@@ -235,7 +235,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `src/lib/store.ts` | `library.json` in the data directory, its seed and its sources: `SourceRejected`, `oneBundleLibrary`, `SEED_NOTE`, `PREVIOUS_LIBRARY`, `seeded`, `writeWhole`, `readStoredText`, `storedSources`, `GitInput`, `saveGitSource`, `deleteSource` |
 | `src/lib/load.ts` | the state for a page: `Loaded`, `loadLibrary`, `bundleOf`, `onlyBundle` |
 | `src/lib/findings.ts` | the findings as the application shows them: `pathHider`, `findingsOfBundle`, `findingRows`, `findingFilter` |
-| `src/lib/addresses.ts` | `bundleAddress`, `pageAddress`, `findingsAddress`, `conceptAddress`, `mapParam`, `graphAddress`, `tagsAddress`, `tagAddress`, `typesAddress`, `typeAddress`, `mediaAddress`, `localGraphAddress`, `folderAddress`, `folderImageAddress`, `FOLDER_PHOTO`, `SOURCES_PATH`, `FOLDERS_PATH`, `folderSettingsAddress` |
+| `src/lib/addresses.ts` | `bundleAddress`, `pageAddress`, `findingsAddress`, `conceptAddress`, `mapParam`, `graphAddress`, `tagsAddress`, `tagAddress`, `typesAddress`, `typeAddress`, `mediaAddress`, `localGraphAddress`, `folderAddress`, `folderImageAddress`, `FOLDER_PHOTO`, `LIBRARY_PHOTO`, `SOURCES_PATH`, `FOLDERS_PATH`, `folderSettingsAddress` |
 | `src/lib/images.ts` | `imageType` by the first bytes |
 | `src/lib/shell.ts` | the texts of the shell without a custom variant: `shellDefaults` |
 | `src/lib/welcome.ts` | the fixed parts of the welcome page: `WELCOME_PATH`, `WELCOME_COOKIE`, `WELCOME_COOKIE_VALUE`, `WELCOME_COOKIE_MAX_AGE`, `END_IMAGE`, `TIERS`, `CHAPTERS`, `ROLES`, `FIGURES`, `parts` |
@@ -402,7 +402,7 @@ The token block of the variant OKF and the rules for the attributes of a custom 
 
 The viewer stores the featured selection through `src/lib/featured.ts`. `src/app/settings/featured-action.ts` holds `chooseFeatured()` for Settings and `toggleFeatured()` for the button on the start page of a bundle.
 The settings form and home banner use `src/components/feature-settings.tsx`
-and `src/components/panorama.tsx`, a compact card with the cover of the bundle in the head of the start page.
+and `src/components/panorama.tsx`, the bundle in focus as the head of the start page, on its cover.
 
 `src/app/home.css` holds the rules of the start page of the library, of a
 folder page and of the start page of a bundle: the tiles, the covers, the

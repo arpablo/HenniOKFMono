@@ -12,8 +12,10 @@ search, then folders and bundles as tiles without a frame: an image
 3:2, the kind, the name, an accent rule, the description, the extent. A
 bundle without a cover gets a drawn cover with its initials. A folder
 shows the image set for it, else the photo of a folder, and nothing
-else, and the bundle in focus is a compact card in the head of the
-library (decision 97). The start page of a bundle
+else (decision 97). The start page has no search field of its own, the
+bundle in focus takes the place of its head with its cover, and the
+magnifier of the bar stands before the gear (decision 98). The head of
+the library shows the photo `public/illustrations/library.webp`. The start page of a bundle
 shows its cover beside the head, the contents as numbered chapters, the
 maps as cards, and a column with its numbers, a search and its views.
 `src/app/home.css` holds the rules and replaces `library-home.css`,

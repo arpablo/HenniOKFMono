@@ -144,7 +144,6 @@ export const en = {
   },
   home: {
     all: "All bundles",
-    sample: "Try",
     folders: "Folders",
     bundles: "Bundles",
     intro: "{n} bundles in the Open Knowledge Format.",

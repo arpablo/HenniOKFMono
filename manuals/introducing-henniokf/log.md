@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-17
+* **Update**: the [article](article.md) and [Reading](details/reading.md) say that the start page has no search field of its own.
 * **Update**: the [article](article.md), [Style variants](details/styles.md) and the [glossary](glossary.md) name OKF as the one shipped variant. [Sources and folders](details/sources-and-folders.md) describes the pictures of the tiles.
 
 ## 2026-12-15

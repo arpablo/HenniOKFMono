@@ -13,8 +13,8 @@ that shows the OKF bundles of its sources, one or many. Which bundles it shows i
 in its library, `library.json` in the data directory, seeded from a
 library file on the first start: a list of sources (directories, zip files, Git
 repositories, each with one bundle or several) and, optionally, folders
-that sort the bundles. Readers see a start page with a search field and folders and bundles as
-cards, every page of every bundle with trust and lifecycle, a search over
+that sort the bundles. Readers see a start page with folders and bundles as
+tiles, every page of every bundle with trust and lifecycle, a search over
 all bundles or the bundles of a folder, a tag cloud over all bundles, one
 bundle or a folder, the graph of each bundle and the local graph of each
 page, an image viewer, and a page about the library.
@@ -31,8 +31,10 @@ starts the development server. It uses every package of the repository.
 
 The frame is 75rem wide with a margin of 1.5rem. The header stands at the
 top while the page scrolls, translucent over it: on the left the mark and
-the name, on the right the magnifier, the menu and the languages as
-"EN | DE". The magnifier opens the search below the header, with "Search
+the name, on the right the menu, the magnifier and the languages as
+"EN | DE". On a wide screen the magnifier stands after the info sign and
+before the gear and the account, on a narrow one before the button of
+the menu (decision 98). The magnifier opens the search below the header, with "Search
 in", the choice of folders and bundles (`ScopePicker`): on a page of a
 bundle that bundle is chosen at first, on the page of a folder that
 folder, elsewhere none, which searches every bundle. The layout hands the
@@ -289,10 +291,12 @@ answers a whole question: when few pages hold every word, pages with
 some of the words follow and a line says so), then the
 folders of the top level as tiles and below them the bundles that
 stand in no folder. Without folders it shows every bundle. The title of
-the library, the number of bundles and the search field stand in a dark
-head in the colours of the viewer. Below the
-search field a sample search links to the title of a bundle in the
-language of the interface. With folders, two links switch between
+the library and the number of bundles stand in a dark
+head in the colours of the viewer, on the photo
+`public/illustrations/library.webp` (`LIBRARY_PHOTO`), a row of steel
+folders beside a tray of pages, under a dark veil. The start page has no search field of
+its own, the magnifier of the header carries the search (decision 98).
+With folders, two links switch between
 "Folders" (`/`) and "All bundles" (`/?view=all`), which lists every
 bundle by title. A folder page `/folders/<id>` shows
 the way back to the start, a search field for the folder, its subfolders
@@ -310,15 +314,14 @@ from home page", which clears the choice again (`toggleFeatured()` of
 the choice in `featured.json` in the data directory. When the bundle
 is missing or empty, the banner stays hidden.
 
-The banner (`Panorama` in `src/components/panorama.tsx`) is a compact
-card in the dark head of the start page, beside the search. It shows the
-cover of the bundle small, the label "In focus", the title, two lines of
-the description and the link that opens it. The example of a search
-under the search field is left out while a bundle is in focus. The card
-takes no room of its own on the page (decision 97).
-With history enabled, "Continue reading" links to the reader's last
-available page below them. On a narrow screen the card stands under the
-search.
+The banner (`Panorama` in `src/components/panorama.tsx`) takes the place
+of the head of the library while a bundle is in focus (decision 98). The
+cover of the bundle fills the head under a dark veil, and on it stand
+the label "In focus", the title as the first heading of the page, two
+lines of the description and the link that opens the bundle. A bundle
+without a cover keeps the dark ground of the head. With history enabled,
+"Continue reading" links to the reader's last available page beside
+that link.
 
 A tile (`FolderGrid`, `BundleGrid` in `src/components/tiles.tsx`) has no
 frame. It is an image 3:2, the kind as a small label, the name, a short
@@ -741,7 +744,7 @@ interface, run it again.
 - **Playwright** (`npm run test:e2e`): built and started on port 3383 with
   `e2e/library/library.json` (two bundles of its own in a directory of
   several, and the fixture `okf-acme-retail` of `@okfmono/okf`) and a
-  fresh `.data-e2e`. The start page with its search field, the cards of
+  fresh `.data-e2e`. The start page, the tiles of
   folders and a cover image,
   the way through folders to a bundle, 404, a reading page with the image
   viewer and the local graph in the panel of the page, the root index of a

@@ -86,9 +86,6 @@ test.describe("as an admin", () => {
     await accessible(page);
     await page.setViewportSize({ width: 320, height: 844 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
-    await page.locator("#home-q").fill("setup");
-    await page.locator("#home-q").press("Enter");
-    await expect(page).toHaveURL(/search\?q=setup/);
     await page.goto("/bundles/lamp-manual");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -222,11 +219,11 @@ test.describe("as an admin", () => {
     await expect(unfeature).toHaveAttribute("aria-pressed", "true");
     await page.goto("/");
     await expect(banner.getByRole("heading")).toHaveText("Garden Guide");
-    // The card stands in the head of the library and shows the cover of the bundle.
-    await expect(page.locator(".okf-masthead .okf-feature")).toHaveCount(1);
-    // The example of a search gives way to the bundle in focus.
-    await expect(page.locator(".okf-masthead form + p")).toHaveCount(0);
-    await expect(banner.locator(".okf-cover > *")).toHaveCount(1);
+    // The bundle in focus is the one head of the page, at its first level.
+    await expect(page.locator(".okf-masthead")).toHaveCount(1);
+    await expect(banner.getByRole("heading", { level: 1 })).toHaveCount(1);
+    // The start page has no search field of its own: the bar carries the search.
+    await expect(page.locator("main form[role=search]")).toHaveCount(0);
     // The banner has no bookmark: a reader uses the bookmarks of the browser.
     await expect(banner.getByRole("button")).toHaveCount(0);
     await guest.goto("/");

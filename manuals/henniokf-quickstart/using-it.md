@@ -8,9 +8,8 @@ generated: { by: claude-code/2.1.345, at: "2026-12-17T16:00:00Z" }
 
 # Find a bundle
 
-The **start page** has a large search field at the top: type a word and
-press Enter to search every bundle. Below it, folders and bundles stand as
-tiles with a picture. Click a folder to open it, click a bundle to start reading.
+On the **start page** folders and bundles stand as tiles with a
+picture. The magnifier in the header opens the search over every bundle. Click a folder to open it, click a bundle to start reading.
 
 ![The start page](images/start-page.png)
 

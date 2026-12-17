@@ -55,13 +55,11 @@ test.describe("the start page", () => {
     );
   });
 
-  test("searches every bundle from its own field", async ({ page }) => {
+  test("has no search field of its own: the bar carries the search", async ({ page }) => {
     await page.goto("/");
-    const form = page.getByRole("search").filter({ has: page.locator("#home-q") });
-    await form.getByLabel("Search all bundles").fill("lamp");
-    await form.getByRole("button", { name: "Search" }).click();
-    await expect(page).toHaveURL(/\/search\?q=lamp$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Search");
+    await expect(page.locator(".okf-masthead")).toBeVisible();
+    await expect(page.locator(".okf-masthead form")).toHaveCount(0);
+    await expect(page.locator("#home-q")).toHaveCount(0);
   });
 });
 

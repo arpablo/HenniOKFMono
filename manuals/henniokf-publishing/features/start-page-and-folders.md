@@ -14,14 +14,15 @@ shows
 1. a dark head with the **title of the library**, which you set under
    the gear, then **Folders**, and a line that counts the bundles, such
    as "6 bundles in the Open Knowledge Format",
-2. in the same head a large **search field** that searches every bundle,
-   with a line "Try" that names one bundle as an example,
-3. the **bundle in focus**, if you chose one, as a small card with its
-   cover in the same head, beside the search,
-4. the **folders** of the top level as tiles, with the two links
+2. in place of that head the **bundle in focus**, if you chose one, with
+   its cover across the whole head,
+3. the **folders** of the top level as tiles, with the two links
    **Folders** and **All bundles** beside the heading, which switch
    between the folders and one flat list of every bundle,
-5. the **bundles** that stand in no folder, as tiles.
+4. the **bundles** that stand in no folder, as tiles.
+
+The start page has no search field of its own. The magnifier in the
+header opens the search over every bundle.
 
 ![The start page with the folders of the library](../images/start-page.png)
 
@@ -43,12 +44,11 @@ among many.
 
 # The bundle in focus
 
-One bundle can stand **in focus** for everyone. It appears as a small
-card in the head of the start page, with its cover, the label "In
-focus", its title, the start of its description and the link **Open
-bundle**. The line "Try" under the search field gives way to it. A reader who keeps a
-reading history also gets a line **Continue reading** with the page they
-read last.
+One bundle can stand **in focus** for everyone. It takes the place of
+the head of the start page. Its cover fills the head, and on it stand
+the label "In focus", its title, the start of its description and the
+button **Open bundle**. A reader who keeps a reading history also gets a
+link **Continue reading** with the page they read last.
 
 An admin chooses the bundle in focus in two ways.
 

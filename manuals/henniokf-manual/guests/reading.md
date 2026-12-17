@@ -8,8 +8,9 @@ generated: { by: claude-code/2.1.347, at: "2026-12-17T16:00:00Z" }
 
 # The start page
 
-The start page offers two ways in. In the dark head a large **search
-field** searches every bundle at once. Below it the **folders** of the
+The start page opens with a dark head that names the library, or with
+the bundle in focus and its cover. The magnifier in the header searches
+every bundle at once. Below the head the **folders** of the
 top level stand as tiles, and below them the bundles that stand in no
 folder. A tile shows a picture, the name, what is inside (the first names
 of the folders and bundles in a folder, or the description of a bundle)

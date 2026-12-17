@@ -123,8 +123,8 @@ The example I use most is the manual of an espresso machine, the Fina
 S1. It is an invented product, but a real bundle of about forty pages:
 safety, setting up, operation, cleaning and faults.
 
-The start page has two ways in: a large search field over every bundle,
-and the folders and bundles as tiles with a picture. Open a bundle,
+The start page shows the folders and bundles as tiles with a picture,
+and the magnifier in the header searches every bundle. Open a bundle,
 and every page has the same frame. On the left stands the table of
 contents of the bundle, with only the section of the current page open.
 In the middle stands the page: the type, the title, the description, the

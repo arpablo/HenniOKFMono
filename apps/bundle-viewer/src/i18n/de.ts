@@ -145,7 +145,6 @@ export const de: Texts = {
   },
   home: {
     all: "Alle Bundles",
-    sample: "Beispiel",
     folders: "Ordner",
     bundles: "Bundles",
     intro: "{n} Bundles im Open Knowledge Format.",
