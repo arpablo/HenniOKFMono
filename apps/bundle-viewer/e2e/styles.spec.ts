@@ -19,7 +19,7 @@ test.describe("as a guest", () => {
     const script = await request.get("/style.js");
     expect(script.headers()["content-type"]).toContain("text/javascript");
     expect(await script.text()).toContain('"s":"okf"');
-    expect((await request.put("/api/style", { data: { id: "standard" } })).status()).toBe(401);
+    expect((await request.put("/api/style", { data: { id: "okf" } })).status()).toBe(401);
     expect(
       (
         await request.put("/api/styles/mine", { data: { name: "x", base: "okf", values: {} } })
@@ -34,7 +34,7 @@ test.describe("as a user", () => {
   test.use({ storageState: AS_USER });
 
   test("choosing is refused, the page sends back home", async ({ page }) => {
-    const answer = await page.request.put("/api/style", { data: { id: "standard" } });
+    const answer = await page.request.put("/api/style", { data: { id: "okf" } });
     expect(answer.status()).toBe(403);
     await page.goto(CHOICE);
     await expect(page).toHaveURL(/\/$/);
@@ -50,8 +50,11 @@ test.describe("as an admin", () => {
     await context.close();
   });
 
-  test("previews and applies the shipped alternatives for everyone", async ({ page }) => {
-    test.setTimeout(60_000); // Six previews and axe checks on the home and reading pages.
+  const NIGHT = { name: "Night", base: "okf", values: { footer: "Read at night." } };
+
+  test("previews and applies a variant of its own for everyone", async ({ page }) => {
+    test.setTimeout(60_000); // Axe checks on the start pages and a reading page.
+    expect((await page.request.put("/api/styles/night", { data: NIGHT })).status()).toBe(200);
     await page.goto("/");
     await page.getByRole("link", { name: "Settings" }).click();
     await page
@@ -60,76 +63,59 @@ test.describe("as an admin", () => {
       .click();
     await expect(page).toHaveURL(CHOICE);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Layout");
+    // One variant is shipped, beside it stands the one of the admin.
+    await expect(page.locator("[data-style-card]")).toHaveCount(2);
     await accessible(page);
 
-    for (const name of ["Standard", "Prism", "Carbon", "Salvia", "Elegant"]) {
-      const id = name.toLowerCase();
-      await page.getByRole("radio", { name: new RegExp(`^${name}`) }).check({ force: true });
-      await expect(page.locator("html")).toHaveAttribute("data-style", id);
-      expect(await (await page.request.get("/style.js")).text()).not.toContain(`"s":"${id}"`);
-      await page.getByRole("button", { name: "Cancel preview" }).click();
-      await expect(page.locator("html")).not.toHaveAttribute("data-style", id);
-      await page.getByRole("radio", { name: new RegExp(`^${name}`) }).check({ force: true });
-      await page.getByRole("button", { name: /Apply for everyone/ }).click();
-      await expect(page.locator(`[data-style-card="${id}"]`)).toContainText("Chosen");
-      if (["prism", "carbon", "salvia"].includes(id)) {
-        await page.goto("/");
-        const home = page.locator(".library-" + id);
-        await expect(home).toBeVisible();
-        // The head is no banner: no artwork in any layout.
-        await expect(home.locator(".library-artwork")).toHaveCount(0);
-        await expect(home.locator('[data-folder="garden"] img')).toHaveAttribute(
-          "src",
-          /^\/folder-image\/garden/,
-        );
-        const cover = home.locator('[data-bundle="okf-acme-retail"] .catalog-cover');
-        if (id === "carbon") await expect(cover.locator("svg")).toBeVisible();
-        else {
-          await expect(cover).toHaveAttribute("data-initials", "AR");
-          await expect(cover.locator("svg")).toBeHidden();
-        }
-        await accessible(page);
-        await page.setViewportSize({ width: 320, height: 844 });
-        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
-        await home.getByRole("searchbox").fill("setup");
-        await home.getByRole("searchbox").press("Enter");
-        await expect(page).toHaveURL(/search\?q=setup/);
-        await page.setViewportSize({ width: 1280, height: 800 });
-        // The start page of a bundle takes up the layout too.
-        await page.goto("/bundles/lamp-manual");
-        await expect(page.locator(`[data-bundle-home].bundle-${id}`)).toBeVisible();
-        await accessible(page);
-      }
-      if (!["prism", "carbon", "salvia"].includes(id)) {
-        await page.goto("/bundles/lamp-manual");
-        await expect(page.locator("[data-bundle-home]")).not.toHaveAttribute("data-layout");
-      }
-      await page.goto(`${READ}/guide/setup`);
-      await expect(page.locator("html")).toHaveAttribute("data-style", id);
-      await accessible(page);
-      expect(await (await page.request.get("/style.js")).text()).toContain(`"s":"${id}"`);
-      await page.goto(CHOICE);
-    }
-    await expect(page.locator("html")).toHaveAttribute(
-      "data-header",
-      "ground text muted accent",
+    const html = page.locator("html");
+    await page.getByRole("radio", { name: /^Night/ }).check({ force: true });
+    await expect(html).toHaveAttribute("data-style-custom", "night");
+    expect(await (await page.request.get("/style.js")).text()).not.toContain('"k":"night"');
+    await page.getByRole("button", { name: "Cancel preview" }).click();
+    await expect(html).not.toHaveAttribute("data-style-custom", "night");
+    await page.getByRole("radio", { name: /^Night/ }).check({ force: true });
+    await page.getByRole("button", { name: /Apply for everyone/ }).click();
+    await expect(page.locator('[data-style-card="night"]')).toContainText("Chosen");
+
+    // The start pages take the colours of the variant and stay accessible.
+    await page.goto("/");
+    await expect(html).toHaveAttribute("data-style-custom", "night");
+    await expect(page.locator('[data-bundle="okf-acme-retail"] .okf-cover__art')).toHaveText(
+      "AR",
     );
+    await accessible(page);
+    await page.setViewportSize({ width: 320, height: 844 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    await page.locator("#home-q").fill("setup");
+    await page.locator("#home-q").press("Enter");
+    await expect(page).toHaveURL(/search\?q=setup/);
+    await page.goto("/bundles/lamp-manual");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(page.locator("[data-bundle-home]")).toBeVisible();
+    await accessible(page);
+    await page.goto(`${READ}/guide/setup`);
+    await expect(html).toHaveAttribute("data-style-custom", "night");
+    await accessible(page);
+    expect(await (await page.request.get("/style.js")).text()).toContain('"k":"night"');
   });
 
   test("choosing for everyone takes away the own choice of the admin", async ({ page }) => {
-    const before = ((await (await page.request.get("/api/style")).json()) as { id: string }).id;
-    await page.request.put("/api/style/personal", { data: { id: "prism" } });
+    await page.request.put("/api/style", { data: { id: "okf" } });
+    await page.request.put("/api/style/personal", { data: { id: "night" } });
     await page.goto(CHOICE);
-    await expect(page.locator("[data-own-style]")).toContainText("Prism");
-    await page.getByRole("radio", { name: /^Salvia/ }).check({ force: true });
+    await expect(page.locator("[data-own-style]")).toContainText("Night");
+    await page.getByRole("radio", { name: /^Night/ }).check({ force: true });
     await page.getByRole("button", { name: /Apply for everyone/ }).click();
-    await expect(page.locator('[data-style-card="salvia"]')).toContainText("Chosen");
+    await expect(page.locator('[data-style-card="night"]')).toContainText("Chosen");
     await expect(page.locator("[data-own-style]")).toHaveCount(0);
     expect((await page.context().cookies()).some((c) => c.name === "okf-style")).toBe(false);
     await page.goto("/bundles/lamp-manual");
-    await expect(page.locator("html")).toHaveAttribute("data-style", "salvia");
-    await expect(page.locator("[data-bundle-home].bundle-salvia")).toBeVisible();
-    await page.request.put("/api/style", { data: { id: before } });
+    await expect(page.locator("html")).toHaveAttribute("data-style-custom", "night");
+    // Deleted, the variant leaves its base chosen.
+    expect((await page.request.delete("/api/styles/night")).status()).toBe(200);
+    await page.reload();
+    await expect(page.locator("html")).not.toHaveAttribute("data-style-custom", /.+/);
   });
 
   test("saves a variant of its own with a name in the header, then deletes it", async ({
@@ -216,12 +202,9 @@ test.describe("as an admin", () => {
     await expect(page.locator('[data-shell="title"]')).not.toHaveText("House handbook");
   });
 
-  test("an admin features, replaces and clears a bundle across layouts", async ({
-    page,
-    browser,
-  }) => {
+  test("an admin features, replaces and clears a bundle", async ({ page, browser }) => {
     const guest = await browser.newPage({ storageState: "e2e/welcome-seen.json" });
-    const banner = page.locator(".panorama");
+    const banner = page.locator(".okf-feature");
     const apply = page.locator("#featured button");
     await page.goto("/bundles/garden-guide");
     const feature = page.getByRole("button", { name: "Feature on home page" });
@@ -239,17 +222,16 @@ test.describe("as an admin", () => {
     await expect(unfeature).toHaveAttribute("aria-pressed", "true");
     await page.goto("/");
     await expect(banner.getByRole("heading")).toHaveText("Garden Guide");
-    // The banner shows no picture, in no layout.
-    await expect(banner.locator("img")).toHaveCount(0);
+    // The banner shows the cover of the bundle.
+    await expect(banner.locator(".okf-cover > *")).toHaveCount(1);
     // The banner has no bookmark: a reader uses the bookmarks of the browser.
     await expect(banner.getByRole("button")).toHaveCount(0);
     await guest.goto("/");
-    await expect(guest.locator(".panorama button")).toHaveCount(0);
-    await guest.locator(".panorama a").first().click();
+    await expect(guest.locator(".okf-feature button")).toHaveCount(0);
+    await guest.locator(".okf-feature a").first().click();
     await expect(guest).toHaveURL(/bundles\/garden-guide$/);
     await expect(guest.getByRole("button", { name: "Feature on home page" })).toHaveCount(0);
     await guest.close();
-    await page.request.put("/api/style", { data: { id: "prism" } });
     await page.goto("/settings?feature=lamp-manual");
     await expect(page.locator("#featured strong")).toHaveText("Garden Guide");
     await apply.click();
@@ -260,7 +242,7 @@ test.describe("as an admin", () => {
     await page.goto("/settings");
     await page.locator("#featured select").selectOption("");
     await apply.click();
-    await expect(page.locator(".library-prism")).toBeVisible();
+    await expect(page.locator(".okf-masthead")).toBeVisible();
     await expect(banner).toHaveCount(0);
   });
 });

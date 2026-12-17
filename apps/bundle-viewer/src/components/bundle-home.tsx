@@ -42,11 +42,11 @@ import {
 } from "../lib/addresses";
 import { featuredBundle } from "../lib/featured";
 import type { Folder } from "../lib/folders";
-import type { CollectionLayout } from "../lib/layout";
 import type { Loaded } from "../lib/load";
 import { publishedList } from "../lib/published-plugins";
 import { readingLists } from "../lib/reading-list";
 import { FeatureToggle } from "./feature-toggle";
+import { Cover, pieceOf } from "./tiles";
 
 /** How many top sections of the outline the card of the contents names. */
 const SECTIONS = 10;
@@ -55,30 +55,27 @@ const SECTIONS = 10;
 const count = (n: number, one: string, many: string) => (n === 1 ? one : format(many, { n }));
 
 /**
- * The start page of a bundle, `/bundles/<slug>`. Above it the path from
- * the library through the folders the bundle stands in, and for the admin
- * the one switch that features it on the home page. A head without a
- * picture: the title, the description, the way to start or go on reading
- * and the search in the bundle. Below it a summary line like the one of
- * the library start page: the numbers, the quality and the views of the
- * bundle (graph, tags, types, findings, hazards, plugins). Then the
- * contents by its chapters and each map, and last the comments and the
- * plugins, when there are any. Everything else about a bundle stays in
- * the settings.
+ * The start page of a bundle, `/bundles/<slug>`. A head on a tinted band:
+ * the path from the library through the folders the bundle stands in, for
+ * the admin the one switch that features it on the start page, then the
+ * title, the description and the way to start or go on reading, beside
+ * the cover of the bundle. Below it two columns. The wide one holds the
+ * contents as numbered chapters, each map as a card, and the comments and
+ * plugins when there are any. The narrow one holds the bundle in numbers
+ * with its quality, a search in the bundle and its views (graph, tags,
+ * types, findings, hazards, plugins). Everything else about a bundle
+ * stays in the settings.
  */
 export async function BundleHome({
   bundle,
   loaded,
   folders,
-  layout = null,
   t,
 }: {
   bundle: BundleRow;
   loaded: Extract<Loaded, { state: "ready" }>;
   /** The folders the bundle stands in, each as its way from the top. */
   folders: Folder[][];
-  /** The layout with a start page of its own that applies, which dresses this page alike. */
-  layout?: CollectionLayout | null;
   t: Texts;
 }) {
   const H = t.bundleHome;
@@ -96,7 +93,7 @@ export async function BundleHome({
     .map((n) => {
       const p = n.pageId ? view.byId.get(n.pageId) : null;
       return p && p.pageId !== first?.pageId
-        ? { title: n.title, href: pageAddress(slug, p.route) }
+        ? { title: n.title, description: p.description, href: pageAddress(slug, p.route) }
         : null;
     })
     .filter((s) => s !== null);
@@ -187,218 +184,171 @@ export async function BundleHome({
       icon: <PluginIcon />,
     });
 
-  // The column beside the ways in, only when it has something to hold.
-  const aside = plugins.length > 0 || !!comments;
-
-  const card = "rounded-okf-lg border border-okf-line bg-okf-canvas";
-  const heading = "font-okf-display text-xl font-medium text-okf-ink";
   const label =
     "flex items-center gap-2 text-xs font-semibold tracking-wider text-okf-muted uppercase";
+  const part = "font-okf-display text-2xl font-semibold tracking-tight text-okf-ink";
+  const wide = "mx-auto max-w-okf-page px-4 md:px-6";
 
   return (
-    <div
-      className={`collection bundle-home pb-16${layout ? ` library-${layout} bundle-${layout}` : ""}`}
-      data-bundle-home={slug}
-      data-layout={layout ?? undefined}
-    >
-      {/* Where the bundle stands, and for the admin the one switch of the bundle. */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <nav aria-label={H.place} className="okf-breadcrumbs" data-bundle-place>
-          <ol>
-            <li>
-              <Link href="/">{t.libraryHome.library}</Link>
-            </li>
-            {(folders[0] ?? []).map((f) => (
-              <li key={f.id}>
-                <Link href={folderAddress(f.id)}>
-                  <FolderIcon className="okf-breadcrumbs__folder" />
-                  {f.name}
-                </Link>
-              </li>
-            ))}
-            <li aria-current="page">{bundle.title}</li>
-          </ol>
-          {folders.length > 1 && (
-            <p className="mt-1 text-sm text-okf-muted">
-              {H.alsoIn}{" "}
-              {folders.slice(1).map((way, i) => {
-                const last = way[way.length - 1];
-                return (
-                  <span key={last.id}>
-                    {i > 0 && ", "}
-                    <Link href={folderAddress(last.id)} className="okf-link">
-                      {way.map((f) => f.name).join(" › ")}
+    <div className="pb-16" data-bundle-home={slug}>
+      {/* The head: where the bundle stands, what it is, the way into it, and its cover. */}
+      <div className="okf-bundle-head">
+        <div className={`${wide} pt-8 pb-12 md:pb-16`}>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <nav aria-label={H.place} className="okf-breadcrumbs" data-bundle-place>
+              <ol>
+                <li>
+                  <Link href="/">{t.libraryHome.library}</Link>
+                </li>
+                {(folders[0] ?? []).map((f) => (
+                  <li key={f.id}>
+                    <Link href={folderAddress(f.id)}>
+                      <FolderIcon className="okf-breadcrumbs__folder" />
+                      {f.name}
                     </Link>
-                  </span>
-                );
-              })}
-            </p>
-          )}
-        </nav>
-        {admin && (
-          <FeatureToggle
-            bundle={slug}
-            featured={featuredBundle(loaded.library)?.slug === slug}
-            labels={t.personal}
-          />
-        )}
-      </div>
-
-      {/* The head: what the bundle is, the way into it and a search, without a banner. */}
-      <header className="bundle-intro max-w-4xl pt-3 wrap-anywhere" data-bundle-head>
-        <p className="font-okf-mono text-xs tracking-wider text-okf-accent uppercase">
-          {t.tiles.bundle}
-        </p>
-        <h1 className="bundle-title">{bundle.title}</h1>
-        {bundle.description && (
-          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-okf-text">
-            {bundle.description}
-          </p>
-        )}
-        {first && (
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <Link
-              href={pageAddress(slug, first.route)}
-              className="okf-button okf-button--primary gap-2"
-              data-bundle-read
-            >
-              {H.read} <span aria-hidden>→</span>
-            </Link>
-            {resume && (
-              <Link
-                href={resume.href!}
-                className="okf-button max-w-full"
-                data-bundle-resume
-                title={resume.title}
-              >
-                <span className="truncate">
-                  {H.continue}: {resume.title}
-                </span>
-              </Link>
+                  </li>
+                ))}
+                <li aria-current="page">{bundle.title}</li>
+              </ol>
+              {folders.length > 1 && (
+                <p className="mt-1 text-sm text-okf-muted">
+                  {H.alsoIn}{" "}
+                  {folders.slice(1).map((way, i) => {
+                    const last = way[way.length - 1];
+                    return (
+                      <span key={last.id}>
+                        {i > 0 && ", "}
+                        <Link href={folderAddress(last.id)} className="okf-link">
+                          {way.map((f) => f.name).join(" › ")}
+                        </Link>
+                      </span>
+                    );
+                  })}
+                </p>
+              )}
+            </nav>
+            {admin && (
+              <FeatureToggle
+                bundle={slug}
+                featured={featuredBundle(loaded.library)?.slug === slug}
+                labels={t.personal}
+              />
             )}
           </div>
-        )}
-        <form action="/search" method="get" role="search" className="mt-7 max-w-2xl">
-          <input type="hidden" name="bundle" value={slug} />
-          <label htmlFor="bundle-q" className="sr-only">
-            {H.search}
-          </label>
-          <Magnifier />
-          <input id="bundle-q" type="search" name="q" required placeholder={H.search} />
-          <button type="submit">{H.searchButton}</button>
-        </form>
-      </header>
-
-      {/* The summary: what the bundle holds, its quality, and the views of it. */}
-      <div className="library-index" data-bundle-summary>
-        {numbers.map(([n, word]) => (
-          <p key={word}>
-            <strong>{n}</strong> {word}
-          </p>
-        ))}
-        <p
-          className="flex flex-wrap items-center gap-2"
-          data-bundle-findings
-          data-conformant={conforms}
-        >
-          {conforms && (
-            <span className="inline-flex items-center gap-1.5 font-medium text-okf-human">
-              <ConfirmedIcon />
-              {H.conformant}
+          <div className="mt-8 grid items-center gap-10 md:mt-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
+            <header className="wrap-anywhere" data-bundle-head>
+              <p className="okf-eyebrow">{t.tiles.bundle}</p>
+              <h1>{bundle.title}</h1>
+              {bundle.description && (
+                <p className="mt-5 max-w-2xl text-lg leading-relaxed text-okf-text">
+                  {bundle.description}
+                </p>
+              )}
+              <span className="accent-rule mt-6 block" />
+              {first && (
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  <Link
+                    href={pageAddress(slug, first.route)}
+                    className="okf-button okf-button--primary gap-2 px-5 py-2.5 text-base"
+                    data-bundle-read
+                  >
+                    {H.read} <span aria-hidden>→</span>
+                  </Link>
+                  {resume && (
+                    <Link
+                      href={resume.href!}
+                      className="okf-button max-w-full px-5 py-2.5 text-base"
+                      data-bundle-resume
+                      title={resume.title}
+                    >
+                      <span className="truncate">
+                        {H.continue}: {resume.title}
+                      </span>
+                    </Link>
+                  )}
+                </div>
+              )}
+            </header>
+            <span className="okf-cover max-lg:max-w-xl" data-bundle-cover>
+              <Cover piece={pieceOf(bundle)} />
             </span>
-          )}
-          {findings.length > 0 && (
-            <Link href={findingsAddress(slug)} className="hover:underline">
-              <FindingCounts counts={countBySeverity(findings)} t={t} />
-            </Link>
-          )}
-        </p>
-        <nav aria-label={H.explore} className="contents" data-bundle-tools>
-          {tools.map((tool) => (
-            <Link key={tool.href} href={tool.href} title={`${tool.name}: ${tool.text}`}>
-              <span className="okf-tool-icon">{tool.icon}</span>
-              <span aria-hidden>{tool.label}</span>
-              <span className="sr-only">{tool.name}</span>
-            </Link>
-          ))}
-        </nav>
+          </div>
+        </div>
       </div>
 
-      <div className="mt-10">
-        <div className="min-w-0 space-y-10">
-          {/* The ways into the pages: the contents by its chapters and each map. */}
-          <section aria-labelledby="bundle-ways">
-            <h2 id="bundle-ways" className={heading}>
-              {H.contentsTitle}
-            </h2>
+      <div
+        className={`${wide} mt-12 grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_19rem]`}
+      >
+        <div className="min-w-0 space-y-14">
+          {/* The ways into the pages: the contents by its chapters, then each map. */}
+          <section aria-labelledby="bundle-ways" data-bundle-contents>
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h2 id="bundle-ways" className={part}>
+                  {H.contentsTitle}
+                </h2>
+                <p className="mt-1 text-sm text-okf-muted">{H.contentsText}</p>
+              </div>
+              {first && (
+                <Link href={pageAddress(slug, first.route)} className="okf-link text-sm">
+                  {H.chapters} <span aria-hidden>→</span>
+                </Link>
+              )}
+            </div>
             {first ? (
-              <div className="mt-4 grid items-start gap-4 md:grid-cols-2">
-                <article
-                  className={`${card} p-6 ${maps.length === 0 ? "md:col-span-2" : ""}`}
-                  data-bundle-contents
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <h3 className="font-okf-display text-lg font-medium text-okf-ink">
-                        {H.chapters}
-                      </h3>
-                      <p className="mt-1 text-sm text-okf-muted">{H.contentsText}</p>
-                    </div>
-                    <Link
-                      href={pageAddress(slug, first.route)}
-                      className="okf-link shrink-0 text-sm"
-                    >
-                      {H.open} <span aria-hidden>→</span>
-                    </Link>
-                  </div>
-                  {sections.length > 0 && (
-                    <ol
-                      className={`mt-4 grid gap-x-6 border-t border-okf-line pt-3 ${
-                        maps.length === 0
-                          ? aside
-                            ? "sm:grid-cols-2"
-                            : "sm:grid-cols-2 lg:grid-cols-3"
-                          : ""
-                      }`}
-                    >
-                      {sections.slice(0, SECTIONS).map((s, i) => (
-                        <li key={s.href}>
-                          <Link
-                            href={s.href}
-                            className="group flex items-baseline gap-3 py-1.5 text-okf-ink hover:text-okf-accent"
-                          >
-                            <span className="w-5 shrink-0 text-right font-okf-mono text-xs text-okf-muted group-hover:text-okf-accent">
-                              {i + 1}
-                            </span>
-                            <span className="min-w-0 flex-1">{s.title}</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ol>
-                  )}
-                  {sections.length > SECTIONS && (
-                    <p className="mt-2 pl-8 text-sm text-okf-muted">
-                      {format(H.moreSections, { n: sections.length - SECTIONS })}
-                    </p>
-                  )}
-                </article>
+              sections.length > 0 && (
+                <ol className="okf-chapters mt-5 border-t border-okf-line">
+                  {sections.slice(0, SECTIONS).map((s, i) => (
+                    <li key={s.href}>
+                      <Link href={s.href}>
+                        <span className="okf-chapters__number">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span className="okf-chapters__title">{s.title}</span>
+                        <span className="okf-chapters__arrow" aria-hidden>
+                          →
+                        </span>
+                        {s.description && (
+                          <span className="okf-chapters__text line-clamp-2">
+                            {s.description}
+                          </span>
+                        )}
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              )
+            ) : (
+              <p className="mt-4 okf-muted">{H.empty}</p>
+            )}
+            {sections.length > SECTIONS && (
+              <p className="mt-3 text-sm text-okf-muted">
+                {format(H.moreSections, { n: sections.length - SECTIONS })}
+              </p>
+            )}
+          </section>
+
+          {first && maps.length > 0 && (
+            <section aria-labelledby="bundle-maps">
+              <h2 id="bundle-maps" className={part}>
+                {H.mapsTitle}
+              </h2>
+              <div className="mt-5 grid gap-5 sm:grid-cols-2">
                 {maps.map((m) => (
                   <Link
                     key={m.key}
                     href={m.href}
-                    className={`${card} group flex flex-col p-6 transition-colors hover:border-okf-accent hover:bg-okf-accent-soft`}
+                    className="okf-map-card"
                     data-bundle-map={m.title}
                   >
-                    <span className="font-okf-mono text-xs tracking-wider text-okf-accent uppercase">
-                      {H.map}
-                    </span>
-                    <span className="mt-2 font-okf-display text-lg font-medium text-okf-ink">
+                    <span className="okf-eyebrow">{H.map}</span>
+                    <span className="mt-2 font-okf-display text-xl font-medium text-okf-ink">
                       {m.title}
                     </span>
-                    <span className="mt-1 flex-1 text-sm text-okf-muted">
+                    <span className="mt-2 flex-1 text-sm leading-relaxed text-okf-text">
                       {m.description ?? H.mapText}
                     </span>
-                    <span className="mt-4 flex items-center justify-between text-sm">
+                    <span className="mt-5 flex items-center justify-between text-sm">
                       <span className="font-okf-mono text-xs text-okf-muted">
                         {count(m.pages, t.tiles.onePage, t.tiles.pages)}
                       </span>
@@ -409,81 +359,135 @@ export async function BundleHome({
                   </Link>
                 ))}
               </div>
-            ) : (
-              <p className="mt-4 okf-muted">{H.empty}</p>
-            )}
-          </section>
-        </div>
-      </div>
+            </section>
+          )}
 
-      <div>
-        {/* Beside the ways in: plugins, what is one's own, and managing. */}
-        {aside && (
-          <aside className="mt-10 grid items-start gap-4 md:grid-cols-2" aria-label={H.aside}>
-            {plugins.length > 0 && (
-              <section className={`${card} p-5`} data-bundle-plugins>
-                <h2 className={label}>
-                  <PluginIcon />
-                  {H.pluginsTitle}
-                </h2>
-                <p className="mt-2 text-sm text-okf-muted">{H.pluginsText}</p>
-                <ul className="mt-2 space-y-1 font-okf-mono text-sm text-okf-ink">
-                  {plugins.map((p) => (
-                    <li key={p.name}>{p.name}</li>
-                  ))}
-                </ul>
-                <Link href={pluginsAddress(slug)} className="okf-button mt-4">
-                  {H.allPlugins}
-                </Link>
-              </section>
-            )}
+          {/* What people and agents add to the bundle: comments and plugins. */}
+          {(plugins.length > 0 || comments) && (
+            <div className="grid items-start gap-10 md:grid-cols-2">
+              {plugins.length > 0 && (
+                <section className="border-t border-okf-line pt-5" data-bundle-plugins>
+                  <h2 className={label}>
+                    <PluginIcon />
+                    {H.pluginsTitle}
+                  </h2>
+                  <p className="mt-2 text-sm text-okf-muted">{H.pluginsText}</p>
+                  <ul className="mt-2 space-y-1 font-okf-mono text-sm text-okf-ink">
+                    {plugins.map((p) => (
+                      <li key={p.name}>{p.name}</li>
+                    ))}
+                  </ul>
+                  <Link href={pluginsAddress(slug)} className="okf-button mt-4">
+                    {H.allPlugins}
+                  </Link>
+                </section>
+              )}
 
-            {comments && (
-              <section className={`${card} p-5`} data-bundle-comments={comments.total}>
-                <h2 className={label}>
-                  <SpeechIcon />
-                  {H.comments}
-                </h2>
-                {comments.total === 0 ? (
-                  <p className="mt-2 text-sm text-okf-muted">{H.noComments}</p>
-                ) : (
-                  <>
-                    <p className="mt-2 text-sm text-okf-muted">
-                      {format(H.openComments, { n: comments.total })}
-                    </p>
-                    <ul className="mt-3 space-y-3 text-sm">
-                      {comments.comments.map((c) => {
-                        const p = pageByRoute(slug, c.route);
-                        return (
-                          <li key={c.id} className="wrap-anywhere">
-                            <p className="text-okf-muted">
-                              <span className="text-okf-ink">{c.name}</span>
-                              {" · "}
-                              {p ? (
-                                <Link href={pageAddress(slug, p.route)} className="okf-link">
-                                  {p.title}
-                                </Link>
-                              ) : (
-                                c.pageTitle
-                              )}
-                            </p>
-                            <p className="mt-0.5 line-clamp-2 text-okf-text">{c.text}</p>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </>
-                )}
-                <Link
-                  href={`/comments?bundle=${encodeURIComponent(slug)}`}
-                  className="okf-link mt-3 inline-block text-sm"
+              {comments && (
+                <section
+                  className="border-t border-okf-line pt-5"
+                  data-bundle-comments={comments.total}
                 >
-                  {H.allComments}
+                  <h2 className={label}>
+                    <SpeechIcon />
+                    {H.comments}
+                  </h2>
+                  {comments.total === 0 ? (
+                    <p className="mt-2 text-sm text-okf-muted">{H.noComments}</p>
+                  ) : (
+                    <>
+                      <p className="mt-2 text-sm text-okf-muted">
+                        {format(H.openComments, { n: comments.total })}
+                      </p>
+                      <ul className="mt-3 space-y-3 text-sm">
+                        {comments.comments.map((c) => {
+                          const p = pageByRoute(slug, c.route);
+                          return (
+                            <li key={c.id} className="wrap-anywhere">
+                              <p className="text-okf-muted">
+                                <span className="text-okf-ink">{c.name}</span>
+                                {" · "}
+                                {p ? (
+                                  <Link href={pageAddress(slug, p.route)} className="okf-link">
+                                    {p.title}
+                                  </Link>
+                                ) : (
+                                  c.pageTitle
+                                )}
+                              </p>
+                              <p className="mt-0.5 line-clamp-2 text-okf-text">{c.text}</p>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </>
+                  )}
+                  <Link
+                    href={`/comments?bundle=${encodeURIComponent(slug)}`}
+                    className="okf-link mt-3 inline-block text-sm"
+                  >
+                    {H.allComments}
+                  </Link>
+                </section>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Beside the contents: the bundle in numbers, a search in it, and its views. */}
+        <aside aria-label={H.aside} className="space-y-8 lg:sticky lg:top-28 lg:self-start">
+          <div className="okf-facts" data-bundle-summary>
+            <dl>
+              {numbers.map(([n, word]) => (
+                <div key={word}>
+                  <dt>{word}</dt>
+                  <dd>{n}</dd>
+                </div>
+              ))}
+            </dl>
+            <p
+              className="mt-5 flex flex-wrap items-center gap-2 border-t border-okf-line pt-4 text-sm"
+              data-bundle-findings
+              data-conformant={conforms}
+            >
+              {conforms && (
+                <span className="inline-flex items-center gap-1.5 font-medium text-okf-human">
+                  <ConfirmedIcon />
+                  {H.conformant}
+                </span>
+              )}
+              {findings.length > 0 && (
+                <Link href={findingsAddress(slug)} className="hover:underline">
+                  <FindingCounts counts={countBySeverity(findings)} t={t} />
                 </Link>
-              </section>
-            )}
-          </aside>
-        )}
+              )}
+            </p>
+          </div>
+          <form action="/search" method="get" role="search">
+            <input type="hidden" name="bundle" value={slug} />
+            <label htmlFor="bundle-q" className="sr-only">
+              {H.search}
+            </label>
+            <div className="okf-seek text-sm">
+              <Magnifier />
+              <input id="bundle-q" type="search" name="q" required placeholder={H.search} />
+              <button type="submit" aria-label={H.searchButton}>
+                <span aria-hidden>→</span>
+              </button>
+            </div>
+          </form>
+          <nav aria-label={H.explore} className="okf-views-list" data-bundle-tools>
+            <p className="okf-side-label border-b border-okf-line pb-2">{H.explore}</p>
+            {tools.map((tool) => (
+              <Link key={tool.href} href={tool.href} title={`${tool.name}: ${tool.text}`}>
+                <span className="okf-tool-icon">{tool.icon}</span>
+                <span aria-hidden>{tool.label}</span>
+                <span className="sr-only">{tool.name}</span>
+                <small aria-hidden>{tool.text}</small>
+              </Link>
+            ))}
+          </nav>
+        </aside>
       </div>
     </div>
   );

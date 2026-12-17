@@ -3,7 +3,7 @@ type: Article
 title: "Who checked this page? Knowledge that people and AI agents can trust"
 description: "Why I wanted a viewer for the Open Knowledge Format, what the OKF Viewer does for readers, admins and AI agents, and what three days of building it with an AI coding agent taught me."
 tags: [okf, ai, knowledge, agents, trust]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T12:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-17T16:00:00Z" }
 ---
 
 ![A stack of white pages in a steel tray, a walnut stamp beside a single sheet](images/photo-cover.jpg)
@@ -124,7 +124,7 @@ S1. It is an invented product, but a real bundle of about forty pages:
 safety, setting up, operation, cleaning and faults.
 
 The start page has two ways in: a large search field over every bundle,
-and the folders and bundles as small cards. Open a bundle,
+and the folders and bundles as tiles with a picture. Open a bundle,
 and every page has the same frame. On the left stands the table of
 contents of the bundle, with only the section of the current page open.
 In the middle stands the page: the type, the title, the description, the
@@ -280,12 +280,11 @@ More: [Comments, ratings and favorites](details/comments.md).
 ## A look for everyone
 
 The admin chooses one [style variant](glossary.md#style-variant) for
-everyone: OKF, light and technical; Standard, plain with round corners;
-or Elegant, with a black header and titles in a fine serif. An editor
-makes a variant of your own, with its colours, fonts, corners, reading
+everyone. The viewer ships one, OKF, light and technical with one blue
+accent. An editor makes a variant of your own, with its colours, fonts, corners, reading
 width and the name in the header.
 
-![The page Layout with the three variants OKF, Standard and Elegant, each with a small preview of a page](images/layout.png)
+![The page Layout with the variant OKF and a small preview of a page](images/layout.png)
 
 More: [Style variants](details/styles.md).
 

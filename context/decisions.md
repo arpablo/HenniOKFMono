@@ -573,6 +573,15 @@ On 2026-12-06:
     image of the folder, else the photo `/illustrations/folder.webp`, in
     every layout. Bundles without a cover keep their symbol.
 
+96. **A new look, one layout** (2026-12-17): the user found the viewer
+    ugly and the start page of a bundle dull, and asked for a really
+    good interface. The colours of the viewer stay. The tiles of the
+    start page are tidy tiles without a frame, with a large image, a
+    small label, the name, a short accent rule and the description. The
+    start page of a bundle gets a head with a picture and a column
+    beside the contents. Every other layout is thrown away. This
+    replaces decision 95 and the pages of decisions 90, 93 and 94.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -2435,3 +2444,22 @@ The next determination gets the letters HA.
   that changes its hue from card to card, Carbon a dark tile with a cyan
   glow on a dotted grid, Salvia a round mint tile and its patterned
   covers.
+
+- **HX. What the new look consists of** (2026-12-17, unconfirmed).
+  Following decision 96. (1) Of the layouts only OKF stays shipped.
+  Custom variants, the editor, `/layout` and `/settings/styles` stay,
+  because an admin may have made a variant of their own. A custom
+  variant stored on a removed base is read with the base `okf`. (2) The
+  start page and a folder page share one tile, and the compact cards
+  are gone. (3) A bundle without a cover shows a drawn cover in one of
+  four tones of the viewer colours with the initials of its title. A
+  folder without an image shows the covers of up to four bundles in it,
+  not the photo of a folder. The two photos stay only for the welcome
+  page. (4) The library has a dark head in ink and accent with the
+  search. (5) The start page of a bundle shows the cover beside the head
+  on a tinted band, the contents as up to ten numbered chapters with
+  their descriptions, the maps as cards, and a narrow column with the
+  numbers, the conformance, the search in the bundle and the views.
+  (6) The banner of the bundle in focus shows the cover again. (7) The
+  welcome page counts two languages of the interface in place of three
+  style variants.

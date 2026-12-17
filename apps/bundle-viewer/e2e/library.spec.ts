@@ -28,16 +28,15 @@ test.describe("the start page", () => {
     await accessible(page);
   });
 
-  test("names what a folder holds and shows its image or the folder photo", async ({
+  test("names what a folder holds and shows its image or the covers inside it", async ({
     page,
     request,
   }) => {
     await page.goto("/");
     await expect(page.locator('[data-folder="machines"]')).toContainText("Lamps");
-    await expect(page.locator('[data-folder="machines"] img')).toHaveAttribute(
-      "src",
-      "/illustrations/folder.webp",
-    );
+    await expect(
+      page.locator('[data-folder="machines"] .okf-cover__art').first(),
+    ).toBeVisible();
     const garden = page.locator('[data-folder="garden"] img');
     await expect(garden).toHaveAttribute("src", /^\/folder-image\/garden\?v=/);
     await expect(garden).toHaveAttribute("alt", "");
@@ -47,7 +46,11 @@ test.describe("the start page", () => {
     expect(image.headers()["content-type"]).toBe("image/png");
     expect(image.headers()["cache-control"]).toContain("immutable");
     expect((await request.get("/folder-image/machines")).status()).toBe(404);
+    // A bundle without a cover image shows a drawn cover with its initials.
     await expect(page.locator('[data-bundle="okf-acme-retail"] img')).toHaveCount(0);
+    await expect(page.locator('[data-bundle="okf-acme-retail"] .okf-cover__art')).toHaveText(
+      "AR",
+    );
   });
 
   test("searches every bundle from its own field", async ({ page }) => {
@@ -193,8 +196,8 @@ test.describe("reading a bundle in detail", () => {
         home.getByRole("link", { name: `${name} of the bundle`, exact: true }),
       ).toBeVisible();
     await expect(home.locator("[data-bundle-findings]")).toContainText("Conformant");
-    // The head has no picture, and a guest has no switch.
-    await expect(home.locator("[data-bundle-head] img")).toHaveCount(0);
+    // The cover stands beside the head, and a guest has no switch.
+    await expect(home.locator("[data-bundle-cover] > *")).toHaveCount(1);
     await expect(home.locator("[data-feature-toggle]")).toHaveCount(0);
     await accessible(page);
     // The head leads into the pages, the contents name the chapters.

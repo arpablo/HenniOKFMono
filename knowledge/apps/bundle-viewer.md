@@ -3,7 +3,7 @@ type: Application
 title: OKF Viewer
 description: The OKF Viewer, the web application @okfmono/bundle-viewer, which shows several OKF bundles from the sources of its library in the data directory, seeded from a library file and changed by the admin, sorted into folders - the library file, the sources and folders in the settings, routes, folders and their images, how it keeps the index current, and its tests.
 tags: [app, nextjs, library, folders, sources, configuration, welcome, playwright]
-generated: { by: claude-code/2.1.347, at: "2026-12-16T18:00:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-17T16:00:00Z" }
 ---
 
 # What it is for
@@ -123,36 +123,27 @@ when there is none. Above it stands the path from the library through
 the first folder way of the bundle ("Library › Machines › Lamps › Lamp
 Manual", each folder with `FolderIcon`), with "Also in" for further
 folders, and for the admin only the button that features the bundle
-(`FeatureToggle`). The head shows no picture. It holds the title, the
-description, the button "Start reading", "Continue" with the last page
-the account read in the bundle, and the search field of the library
-start page (`/search?bundle=<slug>`). Below it stands the summary line
-of the library start page (`library-index`): the numbers of pages,
-concepts and maps, the conformance with a link to the findings, and the
-links to graph, tags, types, findings, and hazards and plugins where
-they exist. Then "Contents": a card with up to ten numbered chapters of
-the outline, and a card for each map with its description and number of
-pages, which opens the first page of the map with `?map=`. Last, in a
-row, the open comments for whoever may read them with a link to
-`/comments?bundle=<slug>`, and the approved plugins. The visibility, the
-folders, the sources and the approval of plugins stay in the settings.
-The page uses the classes `collection` and `library-<layout>` of the
-start page of the library, so that its search and summary look alike in
-every layout. Neither start page has a banner: the head of the library
-and the head of a bundle stand on the page without artwork or a coloured
-panel, in every layout. In the layouts Prism, Carbon and Salvia the
-start page of a bundle takes up the cards and shapes of the start page
-of the library (`src/app/bundle-home.css`, chosen by
-`collectionLayout()` of `src/lib/layout.ts`): Prism white cards with a
-shadow, Carbon the contents as a numbered directory, Salvia round
-buttons and patterned cards. The symbols of folders and bundles on the
-cards are two toned, and the summary lines show the icon of each view
-(graph, tags, types, findings, hazards, plugins). `src/app/icons.css`
-gives both a tile of the layout that applies, read from `data-style`:
-OKF a soft blue tile with a fine edge, Standard a round light tile,
-Elegant a black square, Prism a violet and blue glass tile, Carbon a
-dark tile glowing in cyan, Salvia a round mint tile. Decisions 89, 93
-and 94, determinations HP, HS, HU, HV and HW.
+(`FeatureToggle`). The path and the head stand on a tinted band. The
+head holds the label "Bundle", the title, the description, a short
+accent rule, the button "Start reading" and "Continue" with the last
+page the account read in the bundle. Beside the head stands the cover
+of the bundle, or its drawn cover when it has no image. Below the band
+the page has two columns. The wide column holds "Contents" with up to
+ten numbered chapters of the outline between fine lines, each with the
+description of its page, then "Maps" with a card for each map, its
+description and number of pages, which opens the first page of the map
+with `?map=`. Last come the open comments for whoever may read them,
+with a link to `/comments?bundle=<slug>`, and the approved plugins. The
+narrow column stays in view while the reader scrolls. It holds a box
+with the numbers of pages, concepts and maps and the conformance with a
+link to the findings, a search field for the bundle
+(`/search?bundle=<slug>`), and under "Explore" the links to graph,
+tags, types, findings, and hazards and plugins where they exist, each
+with its icon and its count. The visibility, the folders, the sources
+and the approval of plugins stay in the settings. The rules of these
+pages stand in `src/app/home.css`, which reads only the tokens of the
+components, so that a custom variant colours them too. Decisions 89, 93
+and 96, determinations HP, HS and HX.
 
 **Maps.** A bundle with maps, concepts of the type `OKF-Map`, shows
 "Contents by" in the bar of the bundle, with "Folders" and each map
@@ -296,8 +287,10 @@ none, and stays the same bundle. The start page has two ways in: a search
 field over every bundle (a form sent by GET to `/search`, which also
 answers a whole question: when few pages hold every word, pages with
 some of the words follow and a line says so), then the
-folders of the top level as compact cards and below them the bundles that
-stand in no folder; without folders it shows every bundle. Below the
+folders of the top level as tiles and below them the bundles that
+stand in no folder. Without folders it shows every bundle. The title of
+the library, the number of bundles and the search field stand in a dark
+head in the colours of the viewer. Below the
 search field a sample search links to the title of a bundle in the
 language of the interface. With folders, two links switch between
 "Folders" (`/`) and "All bundles" (`/?view=all`), which lists every
@@ -308,7 +301,7 @@ show the way to the bundle through its folders, such as "Library ›
 Machines › Lamps".
 
 An admin selects one bundle under Settings → Featured bundle.
-"Apply for everyone" shows the banner on the home page in every layout.
+"Apply for everyone" shows the banner on the home page.
 On the start page of a bundle the admin finds the button "Feature on
 home page" beside the path. It features that bundle at once and then reads "Remove
 from home page", which clears the choice again (`toggleFeatured()` of
@@ -317,20 +310,18 @@ from home page", which clears the choice again (`toggleFeatured()` of
 the choice in `featured.json` in the data directory. When the bundle
 is missing or empty, the banner stays hidden.
 
-The banner is a compact dark strip with the title and description of
-the bundle, without a picture in any layout (decision 93). With history enabled, Continue reading
-links to the reader's last available page below the banner.
+The banner (`Panorama` in `src/components/panorama.tsx`) shows the cover
+of the bundle beside its title, its description and the button that
+opens it. With history enabled, "Continue reading" links to the reader's
+last available page beside that button.
 
-A card of the start page (`FolderCards`, `BundleCards` in
-`src/components/tiles.tsx`) is a small square, the name, a line of
-content and the extent ("1 folder · 2 bundles", "17 pages"). The square
-shows the cover image of a folder, else the photo of a folder as on the
-tiles (decision 95), and the cover of a bundle where there is one, else
-the symbol of a bundle; the line of content of a
-folder names its subfolders and then the titles of its bundles, up to
-three and then "and 2 more", that of a bundle its description. A folder
-with a `description` shows it in place of that line, on its card and on
-its tile.
+A tile (`FolderGrid`, `BundleGrid` in `src/components/tiles.tsx`) has no
+frame. It is an image 3:2, the kind as a small label, the name, a short
+accent rule, a description of up to three lines and the extent ("1
+folder · 2 bundles", "17 pages"). The start page and a folder page use
+the same tiles. The description of a folder names its subfolders and
+then the titles of its bundles, up to three and then "and 2 more". A
+folder with a `description` shows that text in place of the names.
 
 The front matter of the root `index.md` of a bundle may give a short name
 in `x-okf-viewer-short-title`, one line of up to 80 characters
@@ -339,16 +330,14 @@ the bundle, and the reading bar on a phone shows it in place of that name.
 Without it the full name stands and wraps. The viewer never guesses a
 short name from a slug (determination GL).
 
-A tile of a folder page is an image 3:2, the kind, the name and the
-extent. The images of cards and tiles are decoration with an empty
-alternative text:
+The images of the tiles are decoration with an empty alternative text:
 
 | Tile | Image |
 | --- | --- |
 | a folder with `image` | the image, served by `/folder-image/<id>` only when its first bytes are those of a JPEG, PNG or WebP file and it has at most 10 MB |
-| a folder without one, or whose image is missing | `public/illustrations/folder.webp`, a photo of an empty steel folder with a walnut tab |
+| a folder without one, or whose image is missing | the covers of the bundles in it and below it that the visitor sees, those with an image first: one cover, two side by side, or four as a square. An empty folder shows a drawn cover with its own initials |
 | a bundle with a cover, the first image of its root `index.md` | the cover, through `/media/` |
-| a bundle without one | `public/illustrations/bundle.webp`, a photo of a stack of white pages tied with steel bands, on walnut |
+| a bundle without one | a drawn cover (`Cover`): a ground in the colours of the viewer in one of four tones, fine rings from one corner and the initials of the first two words of the title. The slug decides the tone, so a bundle keeps it on every page |
 
 # The sources in the settings
 
@@ -498,7 +487,7 @@ failed and its last state was read, or `failed` when there is none.
 
 | Address | What |
 | --- | --- |
-| `/` | folders of the top level and the bundles in no folder; with exactly one bundle and no folder, a redirect to that bundle unless Tide, Prism, Carbon, Salvia or a featured bundle calls for the overview |
+| `/` | folders of the top level and the bundles in no folder; with exactly one bundle and no folder, a redirect to that bundle unless a featured bundle calls for the overview |
 | `/folders/<id>` | a folder; an unknown id is 404 |
 | `/bundles/<slug>` | the start page of a bundle: the path through its folders, the summary with its views, contents, maps, comments, plugins, and for the admin the button that features it |
 | `/bundles/<slug>/read` | the root `index.md` of a bundle, or its first page |
@@ -592,8 +581,8 @@ the menu of the account links `/favorites` for a user and the admin, and the hea
 # Style variants
 
 The admin chooses the look of every page for everyone under "Layout" in
-the menu of the account: OKF, Standard, Elegant, or a variant of their
-own made in the editor, with colours, the name in the header, the text of
+the menu of the account: OKF, the one variant the viewer ships, or a
+variant of their own made in the editor, with colours, the name in the header, the text of
 the footer, fonts, sizes, corners and the reading width. The editor saves
 over the variant of one's own that applies ("Save") or as a new one under
 a name that no variant has ("Save as new layout"), and a shipped variant
@@ -759,7 +748,7 @@ interface, run it again.
   filtered by type, the language of the browser, the graph of a bundle and the choice of
   another, the graph from the header, the tag cloud over all, one bundle
   and a folder, the tags of a page, the media route, the search over all, by bundle and in a folder, the page about the library,
-  German, and the cards, the drawer of the contents and the panel of the
+  German, and the tiles, the drawer of the contents and the panel of the
   page from the right, which keeps the reading position, on a phone; axe
   with WCAG 2.1 AA on every page, with reduced motion, so that the
   contents that fade in are measured in their final colours.
@@ -779,8 +768,8 @@ interface, run it again.
   user with his own comment, the filter by bundle and the choice of the
   author, and the comment opened at its place from the list, a user who
   reads the comment of the agent without "Reply" and is refused a reply,
-  a user who chooses Elegant for himself on `/layout` which a guest does
-  not see, and goes back to the layout for everyone, a guest without
+  a user who chooses a layout for himself on `/layout` and goes back to
+  the layout for everyone, a guest without
   comments and without `/layout`, and for the
   admin with the filter by author and bundle, resetting it, paging through 21 comments with the filter kept, archiving, the filter "Archived" and reopening,
   the last admin who cannot be demoted, the key of the agent read with
@@ -794,8 +783,8 @@ interface, run it again.
   removes them again.
   `e2e/styles.spec.ts` runs in the project "styles" after all others,
   because a choice changes every page: the script for a guest, 401 and
-  403 for a guest and a user, the admin who chooses Standard and Elegant
-  through the menu with axe on the choice and on a reading page, and who
+  403 for a guest and a user, the admin who previews and applies a variant of his own
+  through the menu with axe on the choice, the start pages and a reading page, and who
   saves a variant with a name in the header in the editor with "Save as
   new layout" (a shipped variant offers no "Save"), sees it on a reading
   page, writes over it with "Save", is refused the same name for a new
@@ -859,14 +848,3 @@ The plugin page and marketplace list which skills can use MCP and which
 need it. Filtering the list leaves the notice for the whole download
 visible. The Viewer displays the configured HTTPS endpoint and the data
 sent by a query. The user connects an agent separately.
-
-# Layouts for mixed libraries
-
-The [style variants](../packages/okf-styles.md) Prism, Carbon and Salvia
-share `LibraryHome`. It counts only the bundles returned by `loadLibrary`
-and their pages. The catalog retains the folder switch, covers and links.
-A featured bundle follows the search area. Personal choices and custom
-variants use the home page of the active base. The decorative graphics
-ship in `public/layouts`. Pictures in the catalog come from the covers
-of the visible bundles and folders.
-Prism and Salvia use initials from the title when a bundle has no cover.

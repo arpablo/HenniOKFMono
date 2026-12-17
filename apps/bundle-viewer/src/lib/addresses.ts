@@ -103,10 +103,6 @@ export function folderImageAddress(id: string, version: string): string {
   return `/folder-image/${encodeURIComponent(id)}?v=${version}`;
 }
 
-/** The photos of a folder and a bundle without a cover image of their own. */
-export const FOLDER_PHOTO = "/illustrations/folder.webp";
-export const BUNDLE_PHOTO = "/illustrations/bundle.webp";
-
 /** The settings of the instance: the pages of the admin as tiles. */
 export const SETTINGS_PATH = "/settings";
 

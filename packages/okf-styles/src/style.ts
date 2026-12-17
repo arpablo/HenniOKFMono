@@ -6,11 +6,10 @@ import { FONT_KEYS, font } from "./fonts";
  * The style variants of an application. Exactly one applies at a time, for
  * the whole application.
  *
- * A shipped variant sets the tokens of the components (`--color-okf-*`,
- * `--font-okf-*`, `--radius-okf*`) under `[data-style="<id>"]` in
- * `variants.css`; the variant OKF is the state of the tokens without
- * anything set. A custom variant is a base (a shipped one) and the values
- * that differ from it; it acts as variables and attributes on the element
+ * One variant is shipped, OKF: the state of the tokens of the components
+ * (`--color-okf-*`, `--font-okf-*`, `--radius-okf*`) without anything
+ * set. A custom variant is a base (the shipped one) and the values that
+ * differ from it; it acts as variables and attributes on the element
  * `html`.
  *
  * This file also runs in the browser and therefore reads nothing from the
@@ -42,39 +41,6 @@ export const STYLES = [
     // What the rules of the variant fix and a custom variant can change; the
     // editor shows these values while nothing is set.
     base: { headingWeight: 600, radius: 12 },
-    presets: {} as Presets,
-  },
-  {
-    id: "standard",
-    name: "Standard",
-    base: { headingWeight: 600, radius: 18 },
-    presets: {} as Presets,
-  },
-  {
-    id: "elegant",
-    name: "Elegant",
-    base: { headingWeight: 400, radius: 0 },
-    presets: {
-      header: ["ground", "text", "muted", "accent"],
-      hazardsCollapsible: "closed",
-    } as Presets,
-  },
-  {
-    id: "prism",
-    name: "Prism",
-    base: { headingWeight: 600, radius: 18 },
-    presets: {} as Presets,
-  },
-  {
-    id: "carbon",
-    name: "Carbon",
-    base: { headingWeight: 700, radius: 8 },
-    presets: {} as Presets,
-  },
-  {
-    id: "salvia",
-    name: "Salvia",
-    base: { headingWeight: 600, radius: 24 },
     presets: {} as Presets,
   },
 ] as const;
@@ -278,7 +244,8 @@ export const CustomStyle = z
   .object({
     id: z.string().regex(SLUG).max(LIMITS.id),
     name: Name,
-    base: z.enum(STYLE_IDS),
+    // A variant stored on a base that is no longer shipped stands on the default.
+    base: z.enum(STYLE_IDS).catch(DEFAULT_STYLE),
     values: StyleValues,
   })
   .strict();

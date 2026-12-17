@@ -1,5 +1,9 @@
 # Update Log
 
+## 2026-12-17
+* **Update**: [Start page and folders](features/start-page-and-folders.md) describes the dark head, the tiles with their pictures and the banner of the bundle in focus with its cover. [The reading page](features/reading-page.md) and [Preparing a bundle](preparing-a-bundle.md) follow.
+* **Update**: [Layouts](features/layouts.md) and [The library](the-library.md) name OKF as the one shipped layout.
+
 ## 2026-12-16
 * **Update**: [Start page and folders](features/start-page-and-folders.md) says that the bundle in focus shows no picture and that the start page of a bundle offers only the button that features it.
 * **Update**: the viewer keeps no bookmarks of its own. [Ratings, favorites and history](features/ratings-and-reading-lists.md), [The reading page](features/reading-page.md), [Start page and folders](features/start-page-and-folders.md), [What readers get](what-readers-get.md), [People and access](people-and-access.md) and [Accounts and sign-up](features/accounts.md) say so.

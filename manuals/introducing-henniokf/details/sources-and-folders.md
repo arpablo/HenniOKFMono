@@ -3,7 +3,7 @@ type: Guide
 title: Sources and folders
 description: Where the OKF Viewer gets its bundles - directories, zip files and Git repositories, each with one bundle or several - how it keeps them current, how a private repository gets its token, and how the admin sorts bundles into folders.
 tags: [sources, git, folders, library]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T06:15:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-17T16:00:00Z" }
 ---
 
 # The library
@@ -67,8 +67,8 @@ folder.
 
 ![The folder Knowledge with its search field, the links to its tags and types, and three bundle tiles](../images/folder.png)
 
-A folder without a cover image shows a photo of an empty folder. A
-bundle shows the first image of its root page, or a photo of a stack of
-pages.
+A folder without a cover image shows the covers of its bundles. A
+bundle shows the first image of its root page, or a drawn cover with
+its initials.
 
 Back to the [article](../article.md).

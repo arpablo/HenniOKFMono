@@ -1,5 +1,9 @@
 # Changes to this bundle
 
+## 2026-12-17
+* **Update**: [Finding and reading](guests/reading.md) describes the new start pages: the dark head with the search, folders and bundles as tiles with a picture, and the start page of a bundle with its cover, numbered chapters and the column with its numbers, search and views.
+* **Update**: [Layout](admins/layout.md) names OKF as the one shipped variant. Standard, Elegant, Prism, Carbon and Salvia are removed. [Folders](admins/folders.md) describes the pictures of tiles without an image of their own.
+
 ## 2026-12-16
 * **Update**: [Layout](admins/layout.md) describes Prism, Carbon and Salvia without the banner of their heads.
 * **Update**: [Finding and reading](guests/reading.md) describes the path through the folders above the start page of a bundle and at the head of the breadcrumb, and the summary line of the start page.

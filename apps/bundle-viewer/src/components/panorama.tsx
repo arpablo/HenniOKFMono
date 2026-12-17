@@ -1,9 +1,13 @@
-import { ArrowRightIcon, ClockIcon } from "@heroicons/react/24/outline";
-import { StarIcon } from "@heroicons/react/24/solid";
+import Link from "next/link";
 import type { BundleRow } from "@okfmono/okf-index/read";
 import type { Texts } from "../i18n/en";
 import { bundleAddress } from "../lib/addresses";
+import { Cover, pieceOf } from "./tiles";
 
+/**
+ * The featured bundle on the start page: its cover beside its title, its
+ * description and the way into it, and the page the visitor read last.
+ */
 export function Panorama({
   bundle,
   t,
@@ -14,32 +18,35 @@ export function Panorama({
   last?: { href: string | null; title: string } | null;
 }) {
   return (
-    <div className="panorama">
-      <section aria-labelledby="featured-title" className="panorama-banner">
-        <div className="panorama-text">
-          <p>
-            <StarIcon aria-hidden="true" />
-            {t.feature.label}
+    <section aria-labelledby="featured-title" className="okf-feature mt-12">
+      <span className="okf-cover">
+        <Cover piece={pieceOf(bundle)} />
+      </span>
+      <div className="okf-feature__text">
+        <p className="okf-eyebrow">{t.feature.label}</p>
+        <h2 id="featured-title">{bundle.title}</h2>
+        <span className="accent-rule mt-4 block" />
+        {bundle.description && (
+          <p className="mt-4 line-clamp-3 leading-relaxed text-okf-text">
+            {bundle.description}
           </p>
-          <h2 id="featured-title">{bundle.title}</h2>
-          {bundle.description && <p className="line-clamp-2">{bundle.description}</p>}
+        )}
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <Link
+            href={bundleAddress(bundle.slug)}
+            className="okf-button okf-button--primary gap-2"
+          >
+            {t.feature.open} <span aria-hidden>→</span>
+          </Link>
+          {last?.href && (
+            <Link href={last.href} className="okf-button max-w-full" title={last.title}>
+              <span className="truncate">
+                {t.libraryHome.resume}: {last.title}
+              </span>
+            </Link>
+          )}
         </div>
-        <div className="panorama-actions">
-          <a href={bundleAddress(bundle.slug)}>
-            {t.feature.open}
-            <ArrowRightIcon aria-hidden="true" />
-          </a>
-        </div>
-      </section>
-      {last?.href && (
-        <a href={last.href} className="panorama-resume">
-          <ClockIcon aria-hidden="true" />
-          <span>
-            {t.libraryHome.resume}: {last.title}
-          </span>
-          <ArrowRightIcon aria-hidden="true" />
-        </a>
-      )}
-    </div>
+      </div>
+    </section>
   );
 }

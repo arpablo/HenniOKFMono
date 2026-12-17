@@ -1,5 +1,8 @@
 # Changes to this bundle
 
+## 2026-12-17
+* **Update**: the pages name the tiles of the start page, which replace the small cards.
+
 ## 2026-12-14
 * **Update**: eight pages lose their section "Next". The viewer shows the next page at the end of every page, so the link stood there twice.
 

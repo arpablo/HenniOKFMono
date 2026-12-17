@@ -3,7 +3,7 @@ type: Guide
 title: Installing it
 description: Three ways to get the viewer running, from the easiest to the most flexible, and which one to pick.
 tags: [quickstart, installation, docker, beginners]
-generated: { by: claude-code/2.1.337, at: "2026-12-14T19:00:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-17T16:00:00Z" }
 ---
 
 # First: do you need to install anything?
@@ -114,6 +114,6 @@ under "Quick install".
 
 # Did it work?
 
-You see a start page with a search field and cards. Click one and read. If you see "no
+You see a start page with a search field and tiles. Click one and read. If you see "no
 library is configured", the line with `OKF_LIBRARY` is missing; start
 again with it, or add bundles later as admin.

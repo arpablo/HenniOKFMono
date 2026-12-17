@@ -370,8 +370,12 @@ async function main() {
       await shot(user, "reading-lists", [PUBLISH], { fullPage: true });
     });
     await optional("own-layout", async () => {
+      // One variant is shipped; the admin adds one for the user to choose.
+      await page.request.put(`${BASE}/api/styles/evening`, {
+        data: { name: "Evening", base: "okf", values: { accent: "#7a3e9d" } },
+      });
       await open(user, "/layout");
-      await user.locator('[data-style-card="prism"] label').click();
+      await user.locator('[data-style-card="evening"] label').click();
       await user.getByRole("button", { name: /^Use for me/ }).click();
       await user.getByRole("status").filter({ hasText: "Your choice" }).first().waitFor();
       await shot(user, "own-layout", [PUBLISH]);

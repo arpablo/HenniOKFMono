@@ -36,23 +36,9 @@ const HERE = fileURLToPath(new URL(".", import.meta.url));
 const DEFAULTS = { title: "Handbook", footer: "Read with care." };
 
 describe("the shipped variants", () => {
-  it("keep OKF as the default and expose each layout once", () => {
-    expect(STYLES.map((s) => s.id)).toEqual([
-      "okf",
-      "standard",
-      "elegant",
-      "prism",
-      "carbon",
-      "salvia",
-    ]);
-    expect(STYLES.map((s) => s.name)).toEqual([
-      "OKF",
-      "Standard",
-      "Elegant",
-      "Prism",
-      "Carbon",
-      "Salvia",
-    ]);
+  it("are OKF alone, the default", () => {
+    expect(STYLES.map((s) => s.id)).toEqual(["okf"]);
+    expect(STYLES.map((s) => s.name)).toEqual(["OKF"]);
     expect(DEFAULT_STYLE).toBe("okf");
   });
 
@@ -153,7 +139,6 @@ describe("from values to CSS", () => {
 
   it("names the parts of the header that have a colour", () => {
     expect(styleAttributes("okf")).toEqual({});
-    expect(styleAttributes("elegant")["data-header"]).toBe("ground text muted accent");
     expect(styleAttributes("okf", { headerGround: "#000000", headingWeight: 400 })).toEqual({
       "data-header": "ground",
       "data-heading-weight": "",
@@ -169,14 +154,13 @@ describe("from values to CSS", () => {
     expect(StyleValues.safeParse({ hazardForm: "loud" }).success).toBe(false);
   });
 
-  it("sets folding and the sign of a notice, with folding preset in Elegant", () => {
+  it("sets folding and the sign of a notice, each only with a value", () => {
     expect(styleAttributes("okf", { hazardsCollapsible: "open", noticeSign: "hide" })).toEqual({
       "data-hazards-collapsible": "open",
       "data-notice-sign": "hide",
     });
-    expect(styleAttributes("elegant")["data-hazards-collapsible"]).toBe("closed");
     expect(
-      styleAttributes("elegant", { hazardsCollapsible: "no" })["data-hazards-collapsible"],
+      styleAttributes("okf", { hazardsCollapsible: "no" })["data-hazards-collapsible"],
     ).toBeUndefined();
     expect(styleAttributes("okf", { noticeSign: "show" })).toEqual({});
   });
@@ -185,15 +169,15 @@ describe("from values to CSS", () => {
     const custom: CustomStyle = {
       id: "mine",
       name: "</script><b>",
-      base: "standard",
+      base: "okf",
       values: { title: "Secret title", accent: "#0055aa" },
     };
     const script = styleScript(custom);
-    expect(script).toContain('"s":"standard"');
+    expect(script).toContain('"s":"okf"');
     expect(script).toContain('"k":"mine"');
     expect(script).not.toContain("Secret title");
     expect(script).not.toContain("</script>");
-    expect(styleScript("elegant")).toContain('"s":"elegant","k":null');
+    expect(styleScript("okf")).toContain('"s":"okf","k":null');
   });
 
   it("puts the texts of the shell over the defaults", () => {
@@ -224,8 +208,12 @@ describe("the storage", () => {
 
   it("applies OKF without a choice, or what the environment names", () => {
     expect(appliedStyle()).toMatchObject({ id: "okf", origin: "default", custom: null });
+    saveStyle("night", { name: "Night", base: "okf", values: {} });
+    configureStyles({ directory: dir, fallback: "night" });
+    expect(appliedStyle()).toMatchObject({ id: "night", origin: "environment" });
+    // A variant that was shipped once is no longer known.
     configureStyles({ directory: dir, fallback: "elegant" });
-    expect(appliedStyle()).toMatchObject({ id: "elegant", origin: "environment" });
+    expect(appliedStyle()).toMatchObject({ id: "okf", origin: "default" });
     configureStyles({ directory: dir, fallback: "nonsense" });
     expect(appliedStyle()).toMatchObject({ id: "okf", origin: "default" });
   });
@@ -234,51 +222,58 @@ describe("the storage", () => {
     clearStylesConfig();
     expect(customStyles()).toEqual([]);
     expect(appliedStyle().id).toBe("okf");
-    expect(() => setChosenStyle("standard")).toThrow(StyleRejected);
+    expect(() => setChosenStyle("okf")).toThrow(StyleRejected);
   });
 
   it("saves, lists, chooses and deletes a custom variant", () => {
     const saved = saveStyle("house", {
       name: "House",
-      base: "standard",
+      base: "okf",
       values: { title: "House handbook", accent: "#0055aa" },
     });
     expect(saved.id).toBe("house");
     expect(customStyles().map((s) => s.id)).toEqual(["house"]);
     expect(setChosenStyle("house")).toBe("house");
-    expect(appliedStyle()).toMatchObject({ id: "house", origin: "chosen", base: "standard" });
+    expect(appliedStyle()).toMatchObject({ id: "house", origin: "chosen", base: "okf" });
     expect(appliedShellTexts(DEFAULTS)).toEqual({ ...DEFAULTS, title: "House handbook" });
 
     deleteStyle("house");
     expect(customStyles()).toEqual([]);
-    expect(chosenStyle()).toBe("standard");
-    expect(appliedStyle()).toMatchObject({ id: "standard", origin: "chosen" });
+    expect(chosenStyle()).toBe("okf");
+    expect(appliedStyle()).toMatchObject({ id: "okf", origin: "chosen" });
   });
 
   it("applies the own choice of a visitor before the one for everyone, while it is known", () => {
-    setChosenStyle("standard");
-    expect(appliedStyle(customStyles(), "elegant")).toMatchObject({
-      id: "elegant",
+    saveStyle("night", { name: "Night", base: "okf", values: {} });
+    setChosenStyle("night");
+    expect(appliedStyle(customStyles(), "okf")).toMatchObject({
+      id: "okf",
       origin: "personal",
       custom: null,
-      base: "elegant",
+      base: "okf",
     });
-    saveStyle("house", { name: "House", base: "standard", values: { title: "House" } });
+    saveStyle("house", { name: "House", base: "okf", values: { title: "House" } });
     expect(appliedStyle(customStyles(), "house")).toMatchObject({
       id: "house",
       origin: "personal",
-      base: "standard",
+      base: "okf",
     });
     expect(appliedShellTexts(DEFAULTS, "house")).toEqual({ ...DEFAULTS, title: "House" });
     expect(knownStyle("house")).toBe(true);
     // A choice that is gone or unknown leaves the one for everyone.
     expect(appliedStyle(customStyles(), "gone")).toMatchObject({
-      id: "standard",
+      id: "night",
       origin: "chosen",
     });
+    // A variant stored on a base that is no longer shipped stands on OKF.
+    fs.writeFileSync(
+      path.join(dir, "old.json"),
+      JSON.stringify({ id: "old", name: "Old", base: "elegant", values: {} }),
+    );
+    expect(customStyles().find((c) => c.id === "old")?.base).toBe("okf");
     deleteStyle("house");
     expect(knownStyle("house")).toBe(false);
-    expect(appliedStyle(customStyles(), "house").id).toBe("standard");
+    expect(appliedStyle(customStyles(), "house").id).toBe("night");
   });
 
   it("refuses what does not fit, with its status", () => {

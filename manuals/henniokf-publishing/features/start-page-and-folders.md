@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Start page and folders
-description: The start page with the bundle in focus, the cards of folders and bundles, the pages of folders, the welcome page and the page about the viewer.
+description: The start page with the bundle in focus, the tiles of folders and bundles, the pages of folders, the welcome page and the page about the viewer.
 tags: [publishing, features, start-page, folders]
-generated: { by: claude-code/2.1.347, at: "2026-12-16T15:30:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-17T16:00:00Z" }
 ---
 
 # The start page
@@ -11,16 +11,17 @@ generated: { by: claude-code/2.1.347, at: "2026-12-16T15:30:00Z" }
 The start page is the front door of your library. From top to bottom it
 shows
 
-1. the **title of the library**, which you set under the gear, then
-   **Folders**, and a line that counts the bundles, such as "6 bundles in
-   the Open Knowledge Format",
-2. the **bundle in focus**, if you chose one, as a wide banner,
-3. a large **search field** that searches every bundle, with a line
-   "Try" that names one bundle as an example,
-4. two buttons, **Folders** and **All bundles**, which switch between the
-   folders and one flat list of every bundle,
-5. the **folders** of the top level as cards,
-6. the **bundles** that stand in no folder, as cards.
+1. a dark head with the **title of the library**, which you set under
+   the gear, then **Folders**, and a line that counts the bundles, such
+   as "6 bundles in the Open Knowledge Format",
+2. in the same head a large **search field** that searches every bundle,
+   with a line "Try" that names one bundle as an example,
+3. the **bundle in focus**, if you chose one, as a wide banner with its
+   cover,
+4. the **folders** of the top level as tiles, with the two links
+   **Folders** and **All bundles** beside the heading, which switch
+   between the folders and one flat list of every bundle,
+5. the **bundles** that stand in no folder, as tiles.
 
 ![The start page with the folders of the library](../images/start-page.png)
 
@@ -28,25 +29,24 @@ A viewer with exactly one bundle, no folder and no bundle in focus skips
 the start page and opens that bundle at once. A viewer without any bundle
 says that no bundle has been added yet.
 
-# Cards of folders and bundles
+# Tiles of folders and bundles
 
-A card shows a name, what is inside and the extent.
+A tile shows a picture, a name, what is inside and the extent.
 
-| Card | Shows | Picture |
+| Tile | Shows | Picture |
 | --- | --- | --- |
-| folder | the first names of its subfolders and bundles, and the extent, such as "1 folder · 2 bundles" | the cover image you uploaded for the folder |
-| bundle | the `description` of the cover page, and the number of pages | the first image that the cover `index.md` links |
+| folder | the first names of its subfolders and bundles, and the extent, such as "1 folder · 2 bundles" | the cover image you uploaded for the folder, else the covers of up to four bundles in it |
+| bundle | the `description` of the cover page, and the number of pages | the first image that the cover `index.md` links, else a drawn cover with the initials of the title |
 
-A card shows a picture only where the folder or bundle has one of its
-own. A short `description` and a cover image make a bundle easy to
-recognise among many.
+A short `description` and a cover image make a bundle easy to recognise
+among many.
 
 # The bundle in focus
 
 One bundle can stand **in focus** for everyone. It appears as a banner
-above the search field, with the label "In focus", its title and
+below the head, with its cover, the label "In focus", its title and
 description and the button **Open bundle**. A reader who keeps
-a reading history also gets a line **Continue reading** with the page
+a reading history also gets a button **Continue reading** with the page
 they read last.
 
 An admin chooses the bundle in focus in two ways.
