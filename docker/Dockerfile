@@ -35,7 +35,8 @@ COPY packages/okf-mcp/package.json packages/okf-mcp/
 COPY packages/okf-next/package.json packages/okf-next/
 COPY apps/bundle-viewer/package.json apps/bundle-viewer/
 # The browsers of Playwright are only for the tests.
-ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 NEXT_TELEMETRY_DISABLED=1
+# The server has no GPU, so the CUDA libraries of onnxruntime-node stay out.
+ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 NEXT_TELEMETRY_DISABLED=1 ONNXRUNTIME_NODE_INSTALL_CUDA=skip
 RUN npm ci
 
 COPY . .

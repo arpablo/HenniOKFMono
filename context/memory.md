@@ -50,7 +50,11 @@ when an unexpected error occurs. New entries with date.
   leave the lock file too, then `rm -rf node_modules` and
   `ONNXRUNTIME_NODE_INSTALL_CUDA=skip npx npm@11 install`. Remove both
   overrides once Transformers.js is updated (4.x needs `sharp` 0.35.4 and
-  `onnxruntime-node` 1.30, which has no `tar`).
+  `onnxruntime-node` 1.30, which has no `tar`). The install script of
+  `onnxruntime-node` 1.21 fails with `tar` 8 when it fetches the CUDA
+  libraries on Linux x64 (`dest.on is not a function`), so the check of
+  GitHub and the `Dockerfile` set `ONNXRUNTIME_NODE_INSTALL_CUDA=skip`.
+  An `npm ci` on Linux x64 needs it too.
 - **A workspace dependency is written `"*"`**; npm links the package from
   `packages/` into `node_modules/@okfmono/`.
 
