@@ -66,8 +66,8 @@ unpacks the machine wants another order, from the box to the first cup,
 and that path crosses every folder.
 
 **The extension.** A map is a page of the type `OKF-Map` with a nested
-list of links in the order to read them. When a bundle has maps, the bar
-on the left offers **Contents by**. Choose a map, and the table of
+list of links in the order to read them. When a bundle has maps, its start
+page shows a card for each. Open a map, and the table of
 contents, the breadcrumb and the way to the next page follow it. A
 bundle may have several maps.
 

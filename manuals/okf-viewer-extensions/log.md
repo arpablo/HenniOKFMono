@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-17
+* **Update**: [Maps](maps.md) says that the viewer offers a map as a card on the start page of the bundle.
+
 ## 2026-12-15
 * **Update**: [Skills and plugins](skills-and-plugins.md) says that the viewer offers a plugin only after an admin approved it, and that it assigns the version.
 * **Update**: [Skills and plugins](skills-and-plugins.md) describes the key `x-okf-mcp`, with which a skill declares that it reads current pages of the viewer over MCP.

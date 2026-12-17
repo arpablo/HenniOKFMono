@@ -608,6 +608,11 @@ On 2026-12-06:
     page of a bundle keep their own search fields, which search only
     that folder or bundle.
 
+99. **No block above the contents of a reading page** (2026-12-17). The
+    user: the section before "Contents" can go. The title of the bundle
+    with its link and "Contents by" are removed. The breadcrumb leads to
+    the bundle, and the cards of the maps on its start page open a map.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)

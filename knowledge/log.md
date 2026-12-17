@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-17
+* **Delete**: the block above the contents of a reading page of the [OKF Viewer](apps/bundle-viewer.md), with the title of the bundle and "Contents by". The breadcrumb leads to the bundle, and the cards of its start page open a map (decision 99).
 * **Update**: the start page of the [OKF Viewer](apps/bundle-viewer.md) has no search field of its own, and the bundle in focus takes the place of the head of the library with its cover. The head of the library shows the photo `library.webp`, and the icon of the application is a steel folder with a walnut tab on a dark ground. The magnifier of the header stands before the gear, for which `HeaderMenu` of [@okfmono/okf-react](packages/okf-react.md) puts its entries into the row of the header (decision 98).
 * **Update**: a folder tile of the [OKF Viewer](apps/bundle-viewer.md) shows the image set for the folder, else the photo of a folder, and nothing else. The bundle in focus is a compact card in the head of the start page (decision 97).
 * **Update**: a new look for the start pages (decision 96, determination HX). The [OKF Viewer](apps/bundle-viewer.md) shows the library under a dark head with the search, folders and bundles as tiles without a frame, and a bundle with its cover beside the head, numbered chapters and a column with its numbers, a search and its views. A bundle without a cover gets a drawn cover with its initials. `src/app/home.css` replaces `library-home.css`, `bundle-home.css`, `panorama.css` and `icons.css`.

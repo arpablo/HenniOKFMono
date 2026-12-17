@@ -171,7 +171,6 @@ export const en = {
     types: "Types in this folder",
   },
   bundleNav: {
-    label: "This bundle",
     graph: "Graph of the bundle",
     tags: "Tags of the bundle",
     types: "Types of the bundle",
@@ -184,8 +183,6 @@ export const en = {
     pluginsShort: "Plugins",
     hazards: "Hazards of the bundle",
     hazardsShort: "Hazards",
-    structure: "Contents by",
-    folders: "Folders",
   },
   bundleHome: {
     place: "Where the bundle stands",

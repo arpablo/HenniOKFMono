@@ -70,8 +70,8 @@ special way.
   the text of every page it belongs to, with a signal word such as
   WARNING or CAUTION. The tool **Hazards** in the bar on the left lists
   all hazards of a bundle.
-- A **map** is a reading path. When a bundle has maps, the bar on the
-  left shows **Contents by**. Choose a map there, and the contents and
+- A **map** is a reading path. When a bundle has maps, its start page
+  shows a card for each. Open a map there, and the contents and
   **Next** follow its order.
 
 ![A page with two safety messages above its text](images/hazards-on-page.png)

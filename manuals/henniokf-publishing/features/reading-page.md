@@ -37,8 +37,8 @@ and the types of the bundle, its findings, and where they exist its
 hazards and plugins. The start page also has the contents as numbered
 chapters, a card for each map, and the search in this bundle.
 
-A bundle with maps also offers **Contents by** with **Folders** and each
-map ([Maps](maps.md)).
+A map opens from its card on the start page of the bundle
+([Maps](maps.md)).
 
 # The head of a page
 

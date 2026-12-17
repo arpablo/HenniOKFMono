@@ -85,7 +85,8 @@ alone.
 # What the OKF Viewer does
 
 * It finds the maps of a bundle by their type and offers each of them as
-  a navigation of the bundle beside the folders, under "Contents by".
+  a navigation of the bundle beside the folders, as a card on the start
+  page of the bundle.
 * It reads the structure from the first list of the body and resolves
   each link.
 * It follows an entry that links a map into that map, once. An entry

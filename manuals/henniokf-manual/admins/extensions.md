@@ -13,7 +13,7 @@ beyond that for pages of a certain type or with a certain key.
 
 | Extension | Reads | What the viewer does with it |
 | --- | --- | --- |
-| Maps | pages of the type `OKF-Map` | offers the map as a table of contents under "Contents by" |
+| Maps | pages of the type `OKF-Map` | offers the map as a table of contents, opened from its card on the start page of the bundle |
 | Skills and plugins | pages of the types `OKF-Skill` and `OKF-Plugin` | offers them as plugins for Claude Code and Codex |
 | Hazards | pages of the type `OKF-Hazard` and blocks `warning` in a text | shows a safety message as a box, on its page and on every page it belongs to |
 | Embeds | links with the title `embed` that stand alone in their paragraph | sets the text of the linked page in the place of the link |

@@ -210,10 +210,8 @@ test.describe("reading a bundle in detail", () => {
         .getByRole("navigation", { name: "Location in the bundle" })
         .getByRole("link", { name: "Lamp Manual" }),
     ).toHaveAttribute("href", "/bundles/lamp-manual");
-    await expect(page.locator("[data-bundle-home-link]").first()).toHaveAttribute(
-      "href",
-      "/bundles/lamp-manual",
-    );
+    // No block stands above the contents: the breadcrumb leads to the bundle.
+    await expect(page.getByRole("navigation", { name: "This bundle" })).toHaveCount(0);
     // The tools of the bundle no longer stand beside the contents.
     await expect(page.locator(".okf-bundle-tools")).toHaveCount(0);
   });

@@ -172,7 +172,6 @@ export const de: Texts = {
     types: "Typen in diesem Ordner",
   },
   bundleNav: {
-    label: "Dieses Bundle",
     graph: "Graph des Bundles",
     tags: "Tags des Bundles",
     types: "Typen des Bundles",
@@ -185,8 +184,6 @@ export const de: Texts = {
     pluginsShort: "Plugins",
     hazards: "Gefahrenhinweise des Bundles",
     hazardsShort: "Gefahren",
-    structure: "Gliederung",
-    folders: "Ordner",
   },
   bundleHome: {
     place: "Wo das Bundle liegt",

@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-17
+* **Update**: [Maps](features/maps.md), [The reading page](features/reading-page.md) and [Beyond plain OKF](beyond-plain-okf.md) say that a map opens from its card on the start page of the bundle.
 * **Update**: [Start page and folders](features/start-page-and-folders.md), [Search](features/search.md) and [What readers get](what-readers-get.md) say that the start page has no search field of its own and that the bundle in focus takes its head.
 * **Update**: [Start page and folders](features/start-page-and-folders.md) describes the dark head, the tiles with their pictures and the card of the bundle in focus in the head. [The reading page](features/reading-page.md) and [Preparing a bundle](preparing-a-bundle.md) follow.
 * **Update**: [Layouts](features/layouts.md) and [The library](the-library.md) name OKF as the one shipped layout.

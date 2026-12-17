@@ -148,8 +148,11 @@ components, so that a custom variant colours them too. Decisions 89, 93
 and 96, determinations HP, HS and HX.
 
 **Maps.** A bundle with maps, concepts of the type `OKF-Map`, shows
-"Contents by" in the bar of the bundle, with "Folders" and each map
-(`bundleMaps()` of `@okfmono/okf-index/maps`). It needs no profile. A map chosen stands in the address as `?map=<route of
+a card for each map on its start page
+(`bundleMaps()` of `@okfmono/okf-index/maps`), which opens the first
+page of the map along it. A reading page has no block above its
+contents: the breadcrumb leads to the bundle, and a link without
+`?map` leads back to the folders (decision 99). It needs no profile. A map chosen stands in the address as `?map=<route of
 the map>`. The contents, the breadcrumb, previous and next and "Page n of
 m" then follow the map (`mapTree()`), and their links keep the choice. A
 link in the body leads back to the folders. A map leads to the page shown
@@ -381,7 +384,7 @@ not name. The set belongs to what the index is built from
 While Skills and plugins is off, the menu has no entry "Plugins", the page
 `/plugins` and the route `/plugins/<file>` answer 404, and `/llms.txt`,
 `/agents.md` and `/openapi.json` name no plugins. While Maps is off, a
-bundle offers no "Contents by" and MCP has no tool `bundle_maps`. While
+bundle shows no cards of maps and MCP has no tool `bundle_maps`. While
 Hazards is off, a page of the type `OKF-Hazard` shows as any page, a
 block `warning` shows as code, `/bundles/<slug>/hazards` answers 404 and
 MCP has no tool `bundle_hazards`. While Embeds is off, an embed shows as
