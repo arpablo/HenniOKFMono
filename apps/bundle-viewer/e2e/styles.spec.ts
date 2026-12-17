@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { type Page, expect, test } from "@playwright/test";
 import { AS_ADMIN, AS_USER, READ, accessible } from "./accounts";
 
 /**
@@ -10,6 +10,27 @@ import { AS_ADMIN, AS_USER, READ, accessible } from "./accounts";
 test.describe.configure({ mode: "serial" });
 
 const CHOICE = "/settings/styles";
+
+/**
+ * The page is no wider than its window. A failure names the elements that
+ * reach past the right edge, widest first.
+ */
+async function fits(page: Page, width: number) {
+  const [scroll, wide] = await page.evaluate(() => {
+    const edge = document.documentElement.clientWidth;
+    const past = [...document.querySelectorAll("body *")]
+      .map((e) => ({ e, right: e.getBoundingClientRect().right }))
+      .filter(({ right }) => right > edge + 0.5)
+      .sort((a, b) => b.right - a.right)
+      .slice(0, 12)
+      .map(
+        ({ e, right }) =>
+          `${Math.round(right)} ${e.tagName.toLowerCase()}.${String(e.getAttribute("class") ?? "").slice(0, 60)}`,
+      );
+    return [document.documentElement.scrollWidth, past] as const;
+  });
+  expect(scroll, wide.join("\n")).toBe(width);
+}
 
 test.describe("as a guest", () => {
   test("the script names OKF; choosing and the page need an admin", async ({
@@ -85,9 +106,9 @@ test.describe("as an admin", () => {
     );
     await accessible(page);
     await page.setViewportSize({ width: 320, height: 844 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    await fits(page, 320);
     await page.goto("/bundles/lamp-manual");
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    await fits(page, 320);
     await page.setViewportSize({ width: 1280, height: 800 });
     await expect(page.locator("[data-bundle-home]")).toBeVisible();
     await accessible(page);
@@ -238,7 +259,7 @@ test.describe("as an admin", () => {
     await expect(banner.getByRole("heading")).toHaveText("Lamp Manual");
     await accessible(page);
     await page.setViewportSize({ width: 320, height: 844 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    await fits(page, 320);
     await page.goto("/settings");
     await page.locator("#featured select").selectOption("");
     await apply.click();
