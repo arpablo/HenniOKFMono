@@ -277,7 +277,7 @@ export async function BundleHome({
       </div>
 
       <div
-        className={`${wide} mt-12 grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_19rem]`}
+        className={`${wide} mt-12 grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-12 [overflow-wrap:anywhere] lg:grid-cols-[minmax(0,1fr)_19rem]`}
       >
         <div className="min-w-0 space-y-14">
           {/* The ways into the pages: the contents by its chapters, then each map. */}
