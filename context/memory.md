@@ -39,6 +39,22 @@ when an unexpected error occurs. New entries with date.
   root `overrides` sets 6.1.6. A plain `npm install` kept the old entry of
   the lock file; `npx npm@11 update postcss-selector-parser` applied the
   override. Remove it once the plugin needs 6.1.5 or later itself.
+- **Transformers.js 3.8.1 pulls `tar` 7 and `sharp` 0.34** (2026-12-17),
+  through `onnxruntime-node` 1.21 and directly, with 24 Dependabot alerts
+  between them. The root `overrides` set `tar` 8.1.9 and `sharp` 0.35.6,
+  because Transformers.js stays pinned (determination GX). `tar` serves
+  only the install script of the runtime, which fetches the CUDA
+  libraries; `sharp` reads no image here. Neither a plain install nor
+  removing the entries of `tar` and `sharp` alone applied the overrides:
+  the entries of `onnxruntime-node` and `@huggingface/transformers` had to
+  leave the lock file too, then `rm -rf node_modules` and
+  `ONNXRUNTIME_NODE_INSTALL_CUDA=skip npx npm@11 install`. Remove both
+  overrides once Transformers.js is updated (4.x needs `sharp` 0.35.4 and
+  `onnxruntime-node` 1.30, which has no `tar`). The install script of
+  `onnxruntime-node` 1.21 fails with `tar` 8 when it fetches the CUDA
+  libraries on Linux x64 (`dest.on is not a function`), so the check of
+  GitHub and the `Dockerfile` set `ONNXRUNTIME_NODE_INSTALL_CUDA=skip`.
+  An `npm ci` on Linux x64 needs it too.
 - **A workspace dependency is written `"*"`**; npm links the package from
   `packages/` into `node_modules/@okfmono/`.
 

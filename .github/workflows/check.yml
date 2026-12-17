@@ -26,7 +26,10 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      # The runner has no GPU; the CUDA libraries of onnxruntime-node are not needed.
       - run: npm ci
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
       - run: npm run check
       - run: npx playwright install --with-deps chromium
         working-directory: apps/bundle-viewer

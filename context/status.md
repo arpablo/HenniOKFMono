@@ -3,6 +3,13 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-17: Dependabot alerts on tar and sharp
+
+The root `overrides` set `tar` 8.1.9 and `sharp` 0.35.6, which close the
+25 open Dependabot alerts (24 high, 1 moderate) on the lock file.
+Transformers.js stays at 3.8.1 (determination GX). `npm audit` finds
+nothing. Determination HY.
+
 ## 2026-12-17: a new look for the start pages, one shipped variant
 
 The start page of the library, a folder page and the start page of a
@@ -36,6 +43,7 @@ and keeps the place", fails in most runs, also without this change.
 The pictures of the manuals show the old look. `npm run screenshots
 --workspace=apps/bundle-viewer` takes them again and needs that no other
 `next dev` runs in the application.
+
 
 ## 2026-12-16: folder photo on the start page
 
