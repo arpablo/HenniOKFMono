@@ -15,7 +15,9 @@ shows the image set for it, else the photo of a folder, and nothing
 else (decision 97). The start page has no search field of its own, the
 bundle in focus takes the place of its head with its cover, and the
 magnifier of the bar stands before the gear (decision 98). The head of
-the library shows the photo `public/illustrations/library.webp`. The start page of a bundle
+the library shows the photo `public/illustrations/library.webp`. A
+reading page has no block above its contents (decision 99), and the
+pages of a tag and of a type have the paging of the search. The start page of a bundle
 shows its cover beside the head, the contents as numbered chapters, the
 maps as cards, and a column with its numbers, a search and its views.
 `src/app/home.css` holds the rules and replaces `library-home.css`,

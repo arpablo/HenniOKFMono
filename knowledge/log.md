@@ -1,6 +1,7 @@
 # Changes to this bundle
 
 ## 2026-12-17
+* **Update**: the pages of a tag and of a type of the [OKF Viewer](apps/bundle-viewer.md) show twenty entries on a page, with the paging of the search (`src/lib/paging.ts`).
 * **Delete**: the block above the contents of a reading page of the [OKF Viewer](apps/bundle-viewer.md), with the title of the bundle and "Contents by". The breadcrumb leads to the bundle, and the cards of its start page open a map (decision 99).
 * **Update**: the start page of the [OKF Viewer](apps/bundle-viewer.md) has no search field of its own, and the bundle in focus takes the place of the head of the library with its cover. The head of the library shows the photo `library.webp`, and the icon of the application is a steel folder with a walnut tab on a dark ground. The magnifier of the header stands before the gear, for which `HeaderMenu` of [@okfmono/okf-react](packages/okf-react.md) puts its entries into the row of the header (decision 98).
 * **Update**: a folder tile of the [OKF Viewer](apps/bundle-viewer.md) shows the image set for the folder, else the photo of a folder, and nothing else. The bundle in focus is a compact card in the head of the start page (decision 97).

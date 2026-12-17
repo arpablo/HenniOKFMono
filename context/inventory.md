@@ -257,6 +257,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `test/releases.test.ts` | approval, interrupted writes, withdrawal, retention and rollback |
 | `src/lib/plugins.ts` | the marketplace of the instance and what the route of the plugins loads: `MARKETPLACE_NAME`, `MARKETPLACE_TITLE`, `marketplaceOf`, `loadPlugins` |
 | `src/app/plugins/page.tsx`, `src/app/api/plugin-files/[file]/route.ts` | the page of the plugins with the commands for Claude Code and Codex, and their files |
+| `src/lib/paging.ts` | one page of a list of twenty, for the pages of a tag and of a type: `PER_PAGE`, `pageOfList`; tested in `test/paging.test.ts` |
 | `src/lib/tag-scope.ts` | the scope of a tag page (bundle, folder or all): `TagScope`, `tagScope` |
 | `src/lib/search-scope.ts` | the folders and bundles of a search from an address, and the choices for `ScopePicker`: `Scope`, `readScope`, `scopeOptions` |
 | `src/i18n/en.ts`, `de.ts`, `server.ts` | the texts and the language: `en`, `Texts`, `de`, `LOCALE_COOKIE`, `localeOf`, `getLocale`, `getTexts`, `texts` |
