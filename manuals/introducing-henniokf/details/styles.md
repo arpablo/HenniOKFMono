@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Style variants
-description: How the admin chooses one look for every page and everyone - OKF, Standard or Elegant - and makes a variant of their own in the editor.
+description: How the admin chooses one look for every page and everyone, the shipped variant OKF or a variant of their own made in the editor.
 tags: [styles, layout, fonts]
-generated: { by: claude-code/2.1.339, at: "2026-12-09T06:15:00Z" }
+generated: { by: claude-code/2.1.339, at: "2026-12-17T16:00:00Z" }
 ---
 
 # One look for everyone
@@ -15,10 +15,11 @@ for everyone: the header, the pages, the search and the settings.
 | Variant | Look |
 | --- | --- |
 | OKF | light and technical with one blue accent, in the manner of okf.md; the default |
-| Standard | system font without serif, nearly black text, light grey areas, blue links, round corners |
-| Elegant | black header, titles in a fine serif, text without serif, a blue accent, square corners |
 
-![The page Layout with the three variants OKF, Standard and Elegant, each with a small preview of a page, and the button Customize the layout](../images/layout.png)
+The viewer ships this one variant. Every other variant is made in the
+editor.
+
+![The page Layout with the variant OKF, a small preview of a page, and the button Customize the layout](../images/layout.png)
 
 Until the admin chooses, the variant named in the settings of the
 installation applies.

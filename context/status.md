@@ -3,6 +3,40 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-17: a new look for the start pages, one shipped variant
+
+The start page of the library, a folder page and the start page of a
+bundle have a new look in the colours of the variant OKF (decision 96,
+determination HX, unconfirmed). The library has a dark head with the
+search, then folders and bundles as tiles without a frame: an image
+3:2, the kind, the name, an accent rule, the description, the extent. A
+bundle without a cover gets a drawn cover with its initials. A folder
+shows the image set for it, else the photo of a folder, and nothing
+else (decision 97). The start page has no search field of its own, the
+bundle in focus takes the place of its head with its cover, and the
+magnifier of the bar stands before the gear (decision 98). The head of
+the library shows the photo `public/illustrations/library.webp`. A
+reading page has no block above its contents (decision 99), and the
+pages of a tag and of a type have the paging of the search. The start page of a bundle
+shows its cover beside the head, the contents as numbered chapters, the
+maps as cards, and a column with its numbers, a search and its views.
+`src/app/home.css` holds the rules and replaces `library-home.css`,
+`bundle-home.css`, `panorama.css` and `icons.css`. The compact cards,
+`LibraryHome` and `collectionLayout()` are gone.
+
+The variants Standard, Elegant, Prism, Carbon and Salvia are removed.
+`@okfmono/okf-styles` ships OKF alone. Custom variants, the editor and
+the own choice of a visitor stay. A custom variant stored on a removed
+base is read with the base `okf`. The welcome page counts the languages
+of the interface in place of the style variants.
+
+Open: `e2e/phone.spec.ts`, "the panel of the page comes from the right
+and keeps the place", fails in most runs, also without this change.
+`OptimizeUI3.md` still names the removed variants, as the plan it was.
+The pictures of the manuals show the old look. `npm run screenshots
+--workspace=apps/bundle-viewer` takes them again and needs that no other
+`next dev` runs in the application.
+
 ## 2026-12-16: folder photo on the start page
 
 A folder card of the start page shows the cover image of the folder, else

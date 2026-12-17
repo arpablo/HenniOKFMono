@@ -28,7 +28,6 @@ import {
 import { hazardConcepts, pageHazards } from "@okfmono/okf-index/hazards";
 import { bundleMaps, mapTree } from "@okfmono/okf-index/maps";
 import { conceptCopies, pageRelations } from "@okfmono/okf-index/profile";
-import { treeSequence } from "@okfmono/okf-index/view";
 import {
   ConceptPanel,
   type CopyCommentCount,
@@ -40,7 +39,6 @@ import { AllFrontMatter } from "@okfmono/okf-react/front-matter";
 import { HazardBox } from "@okfmono/okf-react/hazard-box";
 import { HeadLine } from "@okfmono/okf-react/head-line";
 import { findingSectionId } from "@okfmono/okf-react/findings";
-import { HomeIcon } from "@okfmono/okf-react/icons";
 import { type Locale, format } from "@okfmono/okf-react/i18n";
 import { LinkedFrom } from "@okfmono/okf-react/linked-from";
 import { LocalGraph } from "@okfmono/okf-react/local-graph";
@@ -64,7 +62,6 @@ import type { Texts } from "../i18n/en";
 import { embeddedPages, embedder } from "./embeds";
 import { PageHazards } from "./hazards";
 import {
-  bundleAddress,
   conceptAddress,
   findingsAddress,
   pluginsAddress,
@@ -151,30 +148,6 @@ export function ReadingPage({
     (p) => outlineSuffix(markersOf(p, bundle.usesTrust, now), t),
     query,
   );
-  // Each map leads to this page where it shows it, else to its own page.
-  const structures =
-    maps.length === 0
-      ? []
-      : [
-          {
-            key: "",
-            title: t.bundleNav.folders,
-            href: pageAddress(slug, page.route),
-            active: !chosen,
-          },
-          ...maps.map((m) => ({
-            key: m.pageId,
-            title: m.title,
-            href:
-              pageAddress(
-                slug,
-                treeSequence(mapTree(slug, m.pageId)).includes(page.pageId)
-                  ? page.route
-                  : m.route,
-              ) + mapQuery(m.route),
-            active: chosen?.pageId === m.pageId,
-          })),
-        ];
   const source = readPageSource(bundle, page);
   const lookup: Lookup = {
     page: (file) => {
@@ -330,7 +303,6 @@ export function ReadingPage({
       chapter={nav.trail.at(-1) ?? null}
       storageKey="okf-bundle-viewer:toc-collapsed"
       foldable
-      aside={<BundleBar bundle={bundle} structures={structures} t={t} />}
       panel={{ details, graph, labels: r.panel }}
       labels={{
         toc: r.toc,
@@ -497,61 +469,4 @@ export function ReadingPage({
 /** The query of an address that chooses a map as the contents. */
 function mapQuery(route: string): string {
   return `?map=${encodeURIComponent(route)}`;
-}
-
-type Structure = { key: string; title: string; href: string; active: boolean };
-
-/**
- * Above the contents: the bundle with a link to its start page and the
- * choice between the folders and the maps. The folders it stands in lead
- * the breadcrumb. Graph,
- * tags, types, findings, hazards and plugins stand on the start page.
- */
-function BundleBar({
-  bundle,
-  structures,
-  t,
-}: {
-  bundle: BundleRow;
-  /** The folders and the maps to choose the contents from; empty without maps. */
-  structures: Structure[];
-  t: Texts;
-}) {
-  return (
-    <nav aria-label={t.bundleNav.label} className="mb-6 text-sm">
-      {/* The bundle leads to its start page, which holds its tools. */}
-      <Link
-        href={bundleAddress(bundle.slug)}
-        className="flex items-center gap-1.5 font-medium text-okf-ink hover:text-okf-accent"
-        data-bundle-home-link
-      >
-        <HomeIcon />
-        <span>{bundle.title}</span>
-      </Link>
-      {structures.length > 0 && (
-        <div className="mt-3" data-structures>
-          <p className="text-xs font-semibold uppercase tracking-wider text-okf-muted">
-            {t.bundleNav.structure}
-          </p>
-          <ul className="mt-1 space-y-1">
-            {structures.map((s) => (
-              <li key={s.key}>
-                <Link
-                  href={s.href}
-                  aria-current={s.active ? "true" : undefined}
-                  className={
-                    s.active
-                      ? "font-medium text-okf-accent"
-                      : "text-okf-ink hover:text-okf-accent"
-                  }
-                >
-                  {s.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </nav>
-  );
 }

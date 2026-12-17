@@ -3,7 +3,7 @@ type: Reference
 title: Tests
 description: Every test file of the repository with what it covers, the fixtures and shared helpers, and how to run all tests or a part of them.
 tags: [tests, vitest, fixtures]
-generated: { by: claude-code/2.1.345, at: "2026-12-15T11:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-17T16:00:00Z" }
 ---
 
 # Running tests
@@ -108,8 +108,8 @@ sign-in is older than a day.
 the admin, and `/favorites` with its slider.
 The project "styles" (`e2e/styles.spec.ts`) runs after all others,
 one test after another, because choosing a style variant changes every
-page: the refusals for a guest and a user, Standard and Elegant chosen by
-the admin with axe, and a custom variant saved in the editor and deleted.
+page: the refusals for a guest and a user, a custom variant previewed and
+applied by the admin with axe, and a custom variant saved in the editor and deleted.
 They cover what Vitest cannot: the drawing of the graph, the local graph,
 the panel of a page over the text and pinned, on a phone and on a wide
 screen, full screen, the image viewer, folders and tiles, the language switch. The

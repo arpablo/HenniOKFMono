@@ -670,13 +670,6 @@ export const okfDe: OkfLabels = {
     chosen: "Gewählt",
     sentences: {
       okf: "Hell und technisch mit einem blauen Akzent, in der Art von okf.md. Die Vorgabe.",
-      standard:
-        "Systemschrift ohne Serifen, fast schwarze Schrift, hellgraue Flächen, blaue Verweise, runde Ecken.",
-      prism: "Blau und Violett mit transparenten Ebenen und einem zweispaltigen Verzeichnis.",
-      carbon: "Graphit mit türkisen Wellenlinien und einer nummerierten Bundle-Liste.",
-      salvia: "Mintgrün mit zentrierter Suche und einer Galerie der Titelbilder.",
-      elegant:
-        "Schwarze Kopfleiste, Titel in feiner Serife, Text ohne Serifen, ein blauer Akzent, eckige Ecken.",
     },
     custom: "Eigene Variante",
     base: "Vorlage",

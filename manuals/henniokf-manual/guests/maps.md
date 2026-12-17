@@ -16,8 +16,8 @@ for them.
 
 # Reading along a map
 
-When a bundle has maps, the bar on the left shows **Contents by** with
-**Folders** and each map. Choose a map, and the table of contents, the
+When a bundle has maps, its start page shows a card for each map.
+Open a map there, and the table of contents, the
 breadcrumb and **Previous** and **Next** follow it.
 
 ![A page read along the map "Your first espresso"](../images/map-contents.png)

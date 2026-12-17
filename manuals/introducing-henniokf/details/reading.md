@@ -9,9 +9,8 @@ generated: { by: claude-code/2.1.339, at: "2026-12-14T19:30:00Z" }
 # Reading needs no account
 
 The OKF Viewer shows every [bundle](../glossary.md#bundle) of its library to
-everyone, without signing in. The start page offers a search field over
-every bundle, and below it the [folders](../glossary.md#folder) of the
-top level as small cards, then the bundles that stand in no folder. A
+everyone, without signing in. The start page shows the [folders](../glossary.md#folder) of the
+top level as tiles, then the bundles that stand in no folder. A
 card shows the name, what is inside and the extent, such as "4 bundles"
 or "17 pages", and a picture only where the folder or bundle has one of
 its own. If the instance

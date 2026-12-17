@@ -144,7 +144,6 @@ export const en = {
   },
   home: {
     all: "All bundles",
-    sample: "Try",
     folders: "Folders",
     bundles: "Bundles",
     intro: "{n} bundles in the Open Knowledge Format.",
@@ -172,7 +171,6 @@ export const en = {
     types: "Types in this folder",
   },
   bundleNav: {
-    label: "This bundle",
     graph: "Graph of the bundle",
     tags: "Tags of the bundle",
     types: "Types of the bundle",
@@ -185,8 +183,6 @@ export const en = {
     pluginsShort: "Plugins",
     hazards: "Hazards of the bundle",
     hazardsShort: "Hazards",
-    structure: "Contents by",
-    folders: "Folders",
   },
   bundleHome: {
     place: "Where the bundle stands",
@@ -208,6 +204,7 @@ export const en = {
     contentsText: "Every page in the order of its folders.",
     open: "Open",
     moreSections: "and {n} more chapters",
+    mapsTitle: "Maps",
     map: "Map",
     mapText: "The pages in the order of this map.",
     openMap: "Follow the map",
@@ -288,7 +285,7 @@ export const en = {
     meta: "Free to read, no account needed|English and German",
     facts: {
       roles: "roles",
-      styles: "style variants",
+      languages: "interface languages",
       changes: "changes to your bundles",
     },
     demo: {
@@ -386,7 +383,7 @@ export const en = {
       layout: {
         roof: "Layout",
         title: "Make it yours",
-        text: "Three style variants come with the viewer: OKF, Standard and Elegant. Not enough? The editor makes your own from colours, fonts, corners, the reading width and the name in the header.",
+        text: "The viewer comes with one look, in the colours of okf.md. Want another? The editor makes your own from colours, fonts, corners, the reading width and the name in the header.",
         where: "Settings|Layout",
         alt: "A fan of colour samples on a walnut stand",
       },

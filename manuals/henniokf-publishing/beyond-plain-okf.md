@@ -18,7 +18,7 @@ is. The admin switches each extension on or off under the gear, then
 
 | Extension | You write | Readers get |
 | --- | --- | --- |
-| Maps | a page of the type `OKF-Map` | another table of contents under "Contents by" |
+| Maps | a page of the type `OKF-Map` | another table of contents, opened from its card on the start page of the bundle |
 | Hazards | a page of the type `OKF-Hazard`, or a block `warning` in a text | a safety box on every page the hazard belongs to, and a list of the bundle's hazards |
 | Embeds | a link with the title `embed`, alone in its paragraph | the text of the linked page in its place |
 | Skills and plugins | pages of the types `OKF-Skill` and `OKF-Plugin` | plugins for Claude Code and Codex, ready to install |

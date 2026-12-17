@@ -3,7 +3,7 @@ type: Glossary
 title: Glossary
 description: The terms of the article and its detail pages, each in a few words.
 tags: [glossary, okf, okf-viewer]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T09:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-17T16:00:00Z" }
 ---
 
 # Admin
@@ -205,8 +205,8 @@ Git repository. Each holds one bundle or a collection of several.
 
 # Style variant
 
-The look of every page for everyone: OKF, Standard, Elegant, or a variant
-of your own made in the editor.
+The look of every page for everyone. The viewer ships the variant OKF,
+and the editor makes a variant of your own.
 
 # Tag cloud
 

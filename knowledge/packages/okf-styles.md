@@ -1,15 +1,15 @@
 ---
 type: Package
 title: "@okfmono/okf-styles"
-description: The style variants of an application - the shipped variants OKF, Standard, Elegant, Prism, Carbon and Salvia with their token blocks, three font files, the values of a custom variant and their checks, the CSS and the script that set a variant on the page, and the storage of the custom variants and of the choice of the admin, and what applies with the own choice of a visitor.
+description: The style variants of an application - the one shipped variant OKF with its token block, three font files, the values of a custom variant and their checks, the CSS and the script that set a variant on the page, and the storage of the custom variants and of the choice of the admin, and what applies with the own choice of a visitor.
 tags: [package, styles, design, fonts, tailwind]
-generated: { by: claude-code/2.1.347, at: "2026-12-16T11:00:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-17T16:00:00Z" }
 ---
 
 # What it is for
 
 `@okfmono/okf-styles` lets the admin of an application choose the look of
-every page for everyone: one of six shipped variants, or a variant of
+every page for everyone: the one shipped variant, or a variant of
 their own that changes colours, the texts of the header and the footer,
 fonts, sizes, corners and the reading width. It works on the tokens of
 the shared style sheet of [@okfmono/okf-react](okf-react.md) and imports
@@ -53,11 +53,11 @@ configures the storage.
 | Id | Name | Look |
 | --- | --- | --- |
 | `okf` | OKF | the tokens of the components; the default |
-| `standard` | Standard | warm grey ground, larger corners, round buttons |
-| `elegant` | Elegant | a serif for headings at normal weight, no corners, a dark header |
-| `prism` | Prism | blue and violet layers, a sans serif title and a directory in two columns |
-| `carbon` | Carbon | a graphite search panel, cyan waves and a numbered list |
-| `salvia` | Salvia | a mint green search area and a gallery of covers |
+
+OKF is the only shipped variant since decision 96. The variants
+Standard, Elegant, Prism, Carbon and Salvia are removed. A custom
+variant that was stored on one of them is read with the base `okf`, and
+a choice that names one of them counts as unknown, so OKF applies.
 
 A custom variant has an identifier (lowercase letters, digits and single
 hyphens, at most 40 characters, not a shipped one), a name, a shipped
@@ -72,7 +72,7 @@ base and only the values that differ from it:
 | `fontSize`, `lineHeight` | 90 to 125 per cent; 1.30 to 2.20 |
 | `radius`, `readingWidth` | 0 to 24 pixels; narrow, normal or wide (40, 48, 56 rem) |
 | `hazardForm` | the form of a safety message, `subtle`, `iso` or `ansi` (`HAZARD_FORMS`); `iso` and `ansi` stand as `data-hazard-form` on `html` |
-| `hazardsCollapsible` | whether a reader folds a safety message, `no`, `open` or `closed` (`HAZARD_COLLAPSIBLE`); `open` and `closed` stand as `data-hazards-collapsible`; Elegant presets `closed` |
+| `hazardsCollapsible` | whether a reader folds a safety message, `no`, `open` or `closed` (`HAZARD_COLLAPSIBLE`); `open` and `closed` stand as `data-hazards-collapsible` |
 | `noticeSign` | the safety alert sign of a notice, `show` or `hide` (`NOTICE_SIGNS`); `hide` stands as `data-notice-sign` |
 
 # Behaviour
@@ -103,9 +103,9 @@ catalogue, the schema with the values it refuses, the CSS properties and
 attributes, the script without the texts of the shell, the contrast, and
 the storage in a temporary directory: the default and the environment,
 saving, choosing, deleting with the fall back to the base, the own
-choice before the one for everyone while it is known, refusals with
-their status, files that do not fit. `tests/styles.test.ts` compiles both
+choice before the one for everyone while it is known, a variant stored
+on a base that is gone, refusals with their status, files that do not fit. `tests/styles.test.ts` compiles both
 style sheets with Tailwind. The browser tests of both
-[apps](../apps/index.md) choose Standard and Elegant with axe, save a
+[apps](../apps/index.md) preview and apply a custom variant with axe, save a
 variant with a title of its own, delete it, and check the refusals for a
 guest and a user.

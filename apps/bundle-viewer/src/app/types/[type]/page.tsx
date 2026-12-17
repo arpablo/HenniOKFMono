@@ -3,11 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { conceptsOfType } from "@okfmono/okf-index/type-pages";
 import { format } from "@okfmono/okf-react/i18n";
+import { Paging } from "@okfmono/okf-react/search-results";
 import { TaggedPages } from "@okfmono/okf-react/tags";
 import { NotConfiguredNotice } from "../../../components/notices";
 import { getTexts } from "../../../i18n/server";
 import { typeAddress } from "../../../lib/addresses";
 import { loadLibrary } from "../../../lib/load";
+import { pageOfList } from "../../../lib/paging";
 import { tagScope } from "../../../lib/tag-scope";
 
 export const dynamic = "force-dynamic";
@@ -28,15 +30,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * The concepts of one type, in one bundle (`?bundle=`), in a folder or in
  * every bundle, by title and then by bundle; a type no concept of the scope
  * carries is 404. Scoped, a link leads to the same type in every bundle.
+ * Twenty stand on a page, with the paging of the search below them.
  */
 export default async function TypePage({ params, searchParams }: Props) {
   const { locale, t } = await getTexts();
   const loaded = await loadLibrary(locale);
   if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
-  const scope = tagScope(loaded, await searchParams);
+  const query = await searchParams;
+  const scope = tagScope(loaded, query);
   const type = await typeOf(params);
   const pages = conceptsOfType(type, scope.filter, locale) ?? [];
   if (pages.length === 0) notFound();
+  const list = pageOfList(pages, query, scope.query);
   const heading = format(t.tags.typeLink, { type });
   return (
     <section className="mx-auto max-w-3xl px-4 py-10">
@@ -63,7 +68,8 @@ export default async function TypePage({ params, searchParams }: Props) {
           </Link>
         </p>
       )}
-      <TaggedPages pages={pages} tag={type} label={heading} t={t} />
+      <TaggedPages pages={list.entries} tag={type} label={heading} t={t} />
+      <Paging page={list.page} pages={list.pages} href={list.href} t={t} />
     </section>
   );
 }

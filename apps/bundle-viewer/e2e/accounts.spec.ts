@@ -43,7 +43,7 @@ test.describe("as a guest", () => {
   }) => {
     expect((await page.request.get("/api/comments")).status()).toBe(401);
     expect(
-      (await page.request.put("/api/style/personal", { data: { id: "elegant" } })).status(),
+      (await page.request.put("/api/style/personal", { data: { id: "okf" } })).status(),
     ).toBe(401);
     await page.goto("/");
     const menu = page.getByRole("navigation", { name: "Main menu" });
@@ -333,6 +333,10 @@ test.describe("as a user", () => {
   });
 
   test("chooses a layout for itself, which others do not see", async ({ page, browser }) => {
+    // One variant is shipped; the admin adds one to choose.
+    const admin = await browser.newContext({ storageState: AS_ADMIN });
+    const night = { name: "Night", base: "okf", values: { footer: "Read at night." } };
+    expect((await admin.request.put("/api/styles/night", { data: night })).status()).toBe(200);
     await page.goto("/");
     await page
       .getByRole("navigation", { name: "Main menu" })
@@ -344,25 +348,27 @@ test.describe("as a user", () => {
       .click();
     await expect(page).toHaveURL(/\/layout$/);
     await expect(page.locator("h1")).toHaveText("Layout");
-    await expect(page.locator("[data-style-card]")).not.toHaveCount(0);
-    await page.locator('[data-style-card="elegant"] label').click();
+    await expect(page.locator("[data-style-card]")).toHaveCount(2);
+    await page.locator('[data-style-card="night"] label').click();
     await page.getByRole("button", { name: /^Use for me/ }).click();
     await expect(page.getByRole("status").first()).toContainText("Your choice");
     await accessible(page);
     await page.goto("/");
-    await expect(page.locator("html")).toHaveAttribute("data-style", "elegant");
+    await expect(page.locator("html")).toHaveAttribute("data-style-custom", "night");
     // A guest still sees the layout for everyone.
     const guest = await browser.newContext({ storageState: GUEST });
     const other = await guest.newPage();
     await other.goto("/about");
-    await expect(other.locator("html")).not.toHaveAttribute("data-style", "elegant");
+    await expect(other.locator("html")).not.toHaveAttribute("data-style-custom", "night");
     await guest.close();
     // Back to the layout for everyone.
     await page.goto("/layout");
     await page.getByRole("button", { name: /^As for everyone/ }).click();
     await expect(page.getByRole("status").first()).toContainText("For everyone");
     await page.goto("/");
-    await expect(page.locator("html")).not.toHaveAttribute("data-style", "elegant");
+    await expect(page.locator("html")).not.toHaveAttribute("data-style-custom", "night");
+    expect((await admin.request.delete("/api/styles/night")).status()).toBe(200);
+    await admin.close();
   });
 
   test("has an own account but no user management", async ({ page }) => {

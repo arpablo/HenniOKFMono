@@ -32,10 +32,9 @@ Any OKF reader shows a map as a page with a list of working links.
 
 # Following a map
 
-When a bundle has a map, the bar on the left offers **Contents by**,
-with the folders and each map. Choose the map, and the table of
-contents, the breadcrumb and **Previous** and **Next** follow it.
-**Folders** leads back.
+When a bundle has a map, its start page shows a card for it. Open the
+map, and the table of contents, the breadcrumb and **Previous** and
+**Next** follow it.
 
 ![The page First use read along the map. The bar on the left shows Contents by with the map chosen, and the table of contents follows the reading path](../images/ext-contents-by-map.png)
 

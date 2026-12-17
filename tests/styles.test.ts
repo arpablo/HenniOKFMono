@@ -119,7 +119,7 @@ describe("the style sheets of the variants", () => {
   }, 60_000);
   afterAll(() => cleanUp());
 
-  it("bring the three fonts and a token block per variant", () => {
+  it("bring the three fonts and the token block of the variant OKF", () => {
     for (const family of [
       "Inter Variable",
       "Space Grotesk Variable",
@@ -127,8 +127,7 @@ describe("the style sheets of the variants", () => {
     ]) {
       expect(css).toContain(`font-family: "${family}"`);
     }
-    for (const id of ["okf", "standard", "elegant"])
-      expect(css).toContain(`[data-style="${id}"]`);
+    expect(css).toContain(`[data-style="okf"]`);
     expect(css).toMatch(/--color-okf-header:/);
     expect(css).toMatch(/\.max-w-okf-prose|--container-okf-prose/);
   });

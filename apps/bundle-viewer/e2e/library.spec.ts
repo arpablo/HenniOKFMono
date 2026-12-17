@@ -34,6 +34,7 @@ test.describe("the start page", () => {
   }) => {
     await page.goto("/");
     await expect(page.locator('[data-folder="machines"]')).toContainText("Lamps");
+    // A folder shows its own image or the photo of a folder, nothing else.
     await expect(page.locator('[data-folder="machines"] img')).toHaveAttribute(
       "src",
       "/illustrations/folder.webp",
@@ -47,16 +48,18 @@ test.describe("the start page", () => {
     expect(image.headers()["content-type"]).toBe("image/png");
     expect(image.headers()["cache-control"]).toContain("immutable");
     expect((await request.get("/folder-image/machines")).status()).toBe(404);
+    // A bundle without a cover image shows a drawn cover with its initials.
     await expect(page.locator('[data-bundle="okf-acme-retail"] img')).toHaveCount(0);
+    await expect(page.locator('[data-bundle="okf-acme-retail"] .okf-cover__art')).toHaveText(
+      "AR",
+    );
   });
 
-  test("searches every bundle from its own field", async ({ page }) => {
+  test("has no search field of its own: the bar carries the search", async ({ page }) => {
     await page.goto("/");
-    const form = page.getByRole("search").filter({ has: page.locator("#home-q") });
-    await form.getByLabel("Search all bundles").fill("lamp");
-    await form.getByRole("button", { name: "Search" }).click();
-    await expect(page).toHaveURL(/\/search\?q=lamp$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Search");
+    await expect(page.locator(".okf-masthead")).toBeVisible();
+    await expect(page.locator(".okf-masthead form")).toHaveCount(0);
+    await expect(page.locator("#home-q")).toHaveCount(0);
   });
 });
 
@@ -193,8 +196,8 @@ test.describe("reading a bundle in detail", () => {
         home.getByRole("link", { name: `${name} of the bundle`, exact: true }),
       ).toBeVisible();
     await expect(home.locator("[data-bundle-findings]")).toContainText("Conformant");
-    // The head has no picture, and a guest has no switch.
-    await expect(home.locator("[data-bundle-head] img")).toHaveCount(0);
+    // The cover stands beside the head, and a guest has no switch.
+    await expect(home.locator("[data-bundle-cover] > *")).toHaveCount(1);
     await expect(home.locator("[data-feature-toggle]")).toHaveCount(0);
     await accessible(page);
     // The head leads into the pages, the contents name the chapters.
@@ -207,10 +210,8 @@ test.describe("reading a bundle in detail", () => {
         .getByRole("navigation", { name: "Location in the bundle" })
         .getByRole("link", { name: "Lamp Manual" }),
     ).toHaveAttribute("href", "/bundles/lamp-manual");
-    await expect(page.locator("[data-bundle-home-link]").first()).toHaveAttribute(
-      "href",
-      "/bundles/lamp-manual",
-    );
+    // No block stands above the contents: the breadcrumb leads to the bundle.
+    await expect(page.getByRole("navigation", { name: "This bundle" })).toHaveCount(0);
     // The tools of the bundle no longer stand beside the contents.
     await expect(page.locator(".okf-bundle-tools")).toHaveCount(0);
   });

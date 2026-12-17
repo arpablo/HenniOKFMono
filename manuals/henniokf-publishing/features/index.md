@@ -5,7 +5,7 @@ readers see, what your bundle has to contain for it, and what you as the
 person who runs the viewer can set. The pages follow the way a reader
 meets the viewer, from the start page to the settings.
 
-* [Start page and folders](start-page-and-folders.md) - The start page with the bundle in focus, the cards of folders and bundles, the pages of folders, the welcome page and the page about the viewer.
+* [Start page and folders](start-page-and-folders.md) - The start page with the bundle in focus, the tiles of folders and bundles, the pages of folders, the welcome page and the page about the viewer.
 * [The reading page](reading-page.md) - The table of contents, the head of a page with its row of actions, the text with images, alerts and footnotes, the panel of details and the reading on a phone.
 * [Search](search.md) - The search field with its suggestions, where a search looks, the search page with its hits, filters and "Current only", and the semantic search for agents.
 * [Tags, types and the graph](tags-types-graph.md) - The tag cloud, the type cloud, the graph of a bundle and the local graph of a page, and what your front matter decides in them.

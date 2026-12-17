@@ -45,8 +45,8 @@ full specification.
 
 # What readers see
 
-When a bundle has maps, the bar on the left shows **Contents by** with
-**Folders** and each map. A reader who chooses a map sees the table of
+When a bundle has maps, its start page shows a card for each map. A
+reader who opens a map there sees the table of
 contents of the map, and the breadcrumb and **Previous** and **Next**
 follow it. The address keeps the map, so a link to a page along a map
 opens it along the same map.

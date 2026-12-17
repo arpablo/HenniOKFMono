@@ -3,7 +3,7 @@ type: Guide
 title: Folders
 description: Sorting bundles into folders with cover images.
 tags: [manual, admins, folders]
-generated: { by: claude-code/2.1.337, at: "2026-12-12T10:30:00Z" }
+generated: { by: claude-code/2.1.337, at: "2026-12-17T16:00:00Z" }
 ---
 
 # What folders do
@@ -33,8 +33,9 @@ The gear, then **Folders**, shows every folder as a tree with its extent.
   those of the library with a filter, and **deletes** it with its
   subfolders. A bundle that left the library can be removed from it.
 
-A folder without a cover image shows a photo of an empty folder; a bundle
-shows the first image of its cover page, or a photo of a stack of pages.
+A folder without a cover image shows the photo of a folder. A bundle
+shows the first image of its cover page, or a drawn cover with its
+initials.
 
 # Folders in the start configuration
 
