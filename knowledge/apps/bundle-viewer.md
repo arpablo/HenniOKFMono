@@ -312,8 +312,10 @@ is missing or empty, the banner stays hidden.
 
 The banner (`Panorama` in `src/components/panorama.tsx`) is a compact
 card in the dark head of the start page, beside the search. It shows the
-cover of the bundle small, the label "In focus", the title and the link
-that opens it, and takes no room of its own on the page (decision 97).
+cover of the bundle small, the label "In focus", the title, two lines of
+the description and the link that opens it. The example of a search
+under the search field is left out while a bundle is in focus. The card
+takes no room of its own on the page (decision 97).
 With history enabled, "Continue reading" links to the reader's last
 available page below them. On a narrow screen the card stands under the
 search.

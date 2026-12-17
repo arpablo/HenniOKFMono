@@ -45,7 +45,8 @@ among many.
 
 One bundle can stand **in focus** for everyone. It appears as a small
 card in the head of the start page, with its cover, the label "In
-focus", its title and the link **Open bundle**. A reader who keeps a
+focus", its title, the start of its description and the link **Open
+bundle**. The line "Try" under the search field gives way to it. A reader who keeps a
 reading history also gets a line **Continue reading** with the page they
 read last.
 

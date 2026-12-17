@@ -92,7 +92,7 @@ export default async function StartPage({
                 </div>
               </form>
             )}
-            {sample && (
+            {sample && !feature && (
               <p className="mt-3 text-sm">
                 {t.home.sample} ·{" "}
                 <Link href={{ pathname: "/search", query: { q: sample } }}>{sample}</Link>

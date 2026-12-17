@@ -6,8 +6,8 @@ import { Cover, pieceOf } from "./tiles";
 
 /**
  * The featured bundle as a compact card in the head of the start page,
- * beside the search: its cover small, the label, its title and the way
- * into it, and below them the page the visitor read last. It takes no
+ * beside the search: its cover small, the label, its title, its
+ * description and the way into it, and below them the page the visitor read last. It takes no
  * room of its own on the page (decision 97).
  */
 export function Panorama({
@@ -30,6 +30,9 @@ export function Panorama({
           <h2 id="featured-title" className="line-clamp-2">
             {bundle.title}
           </h2>
+          {bundle.description && (
+            <span className="okf-feature__text line-clamp-2">{bundle.description}</span>
+          )}
           <span className="okf-feature__more">
             {t.feature.open} <span aria-hidden>→</span>
           </span>

@@ -589,7 +589,9 @@ On 2026-12-06:
     collage, no drawn cover, no symbol and no other placeholder, on any
     page and in any later redesign. In the same message: a bundle in
     focus must not take half the screen. It is a compact card in the
-    head of the start page, beside the search.
+    head of the start page, beside the search. It shows the title and
+    the description, and the example of a search is left out while a
+    bundle is in focus.
 
 ## Determined by Claude, confirmed
 

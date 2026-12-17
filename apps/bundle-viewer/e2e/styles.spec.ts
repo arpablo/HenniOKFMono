@@ -224,6 +224,8 @@ test.describe("as an admin", () => {
     await expect(banner.getByRole("heading")).toHaveText("Garden Guide");
     // The card stands in the head of the library and shows the cover of the bundle.
     await expect(page.locator(".okf-masthead .okf-feature")).toHaveCount(1);
+    // The example of a search gives way to the bundle in focus.
+    await expect(page.locator(".okf-masthead form + p")).toHaveCount(0);
     await expect(banner.locator(".okf-cover > *")).toHaveCount(1);
     // The banner has no bookmark: a reader uses the bookmarks of the browser.
     await expect(banner.getByRole("button")).toHaveCount(0);
