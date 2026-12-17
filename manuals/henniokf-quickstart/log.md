@@ -1,5 +1,10 @@
 # Changes to this bundle
 
+## 2026-12-17
+* **Update**: [Using it every day](using-it.md) says that a map opens from its card on the start page of a bundle.
+* **Update**: [Using it every day](using-it.md) and [Installing](installing.md) say that the start page has no search field of its own.
+* **Update**: the pages name the tiles of the start page, which replace the small cards.
+
 ## 2026-12-14
 * **Update**: eight pages lose their section "Next". The viewer shows the next page at the end of every page, so the link stood there twice.
 

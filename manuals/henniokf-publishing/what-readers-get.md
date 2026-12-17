@@ -20,7 +20,7 @@ bundle stays as you wrote it.
 
 | Feature | In short | In full |
 | --- | --- | --- |
-| Start page | the title of your library, a bundle in focus, a search field, folders and bundles as cards | [Start page and folders](features/start-page-and-folders.md) |
+| Start page | the title of your library or a bundle in focus, folders and bundles as tiles | [Start page and folders](features/start-page-and-folders.md) |
 | Folder pages | one address per folder, with its own search and tag cloud | [Start page and folders](features/start-page-and-folders.md) |
 | Welcome page | an introduction to the viewer for a first visit | [Start page and folders](features/start-page-and-folders.md) |
 | Reading page | contents, head with type, tags and actions, text with images, alerts and footnotes, a panel of details, Previous and Next | [The reading page](features/reading-page.md) |

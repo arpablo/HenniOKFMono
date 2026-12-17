@@ -3,14 +3,13 @@ type: Guide
 title: Using it every day
 description: Finding and reading pages, searching, switching the language, commenting, rating and finding your favorites.
 tags: [quickstart, reading, search, comments, ratings, beginners]
-generated: { by: claude-code/2.1.345, at: "2026-12-14T19:00:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-17T16:00:00Z" }
 ---
 
 # Find a bundle
 
-The **start page** has a large search field at the top: type a word and
-press Enter to search every bundle. Below it, folders and bundles stand as
-small cards. Click a folder to open it, click a bundle to start reading.
+On the **start page** folders and bundles stand as tiles with a
+picture. The magnifier in the header opens the search over every bundle. Click a folder to open it, click a bundle to start reading.
 
 ![The start page](images/start-page.png)
 
@@ -71,8 +70,8 @@ special way.
   the text of every page it belongs to, with a signal word such as
   WARNING or CAUTION. The tool **Hazards** in the bar on the left lists
   all hazards of a bundle.
-- A **map** is a reading path. When a bundle has maps, the bar on the
-  left shows **Contents by**. Choose a map there, and the contents and
+- A **map** is a reading path. When a bundle has maps, its start page
+  shows a card for each. Open a map there, and the contents and
   **Next** follow its order.
 
 ![A page with two safety messages above its text](images/hazards-on-page.png)

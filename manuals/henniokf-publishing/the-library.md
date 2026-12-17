@@ -3,7 +3,7 @@ type: Guide
 title: The library
 description: The title, folders with cover images, the bundle in focus on the start page, and the layout for everyone.
 tags: [publishing, library, folders, layout]
-generated: { by: claude-code/2.1.347, at: "2026-12-15T10:00:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-17T16:00:00Z" }
 ---
 
 # The title
@@ -20,7 +20,7 @@ Folders order the start page. They change nothing in a bundle.
   no folder stand on the start page below the folders.
 - Folders nest up to three levels.
 - A folder takes a cover image, JPEG, PNG or WebP up to 10 MB. Without
-  one it shows a photo of an empty folder.
+  one it shows the photo of a folder.
 - Each folder has its own page with its own search field, tag cloud and
   address, which you can hand to a group of readers.
 
@@ -48,10 +48,9 @@ The gear, then **Layout**, chooses the look of every page for everyone.
 | Variant | Look |
 | --- | --- |
 | OKF | light and technical, one blue accent, the default |
-| Standard | system font, light grey areas, round corners |
-| Elegant | black header, titles in a serif, square corners |
 
-The editor makes a layout of your own from one of them, with a preview.
+The viewer ships this one layout. The editor makes a layout of your own
+from it, with a preview.
 It sets colours, the name in the header, the text of the footer, fonts,
 sizes, corners, the reading width and the form of the safety boxes. That is
 where a publisher puts the name and colours of a project or a company.

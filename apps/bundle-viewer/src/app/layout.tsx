@@ -101,17 +101,20 @@ export default async function Layout({ children }: { children: ReactNode }) {
               />
               <span data-shell="title">{shell.title}</span>
             </Link>
-            <div className="flex items-center gap-0 md:gap-6">
-              <HeaderSearch
-                texts={{
-                  title: t.app.search,
-                  field: t.searchPage.field,
-                  placeholder: t.searchPage.placeholder,
-                }}
-                options={loaded.state === "ready" ? scopeOptions(loaded.library) : null}
-                locale={locale}
-                t={t}
-              />
+            <div className="flex items-center gap-0 text-[15px] md:gap-6">
+              {/* Wide, the magnifier stands before the gear (decision 98). */}
+              <div className="md:order-1">
+                <HeaderSearch
+                  texts={{
+                    title: t.app.search,
+                    field: t.searchPage.field,
+                    placeholder: t.searchPage.placeholder,
+                  }}
+                  options={loaded.state === "ready" ? scopeOptions(loaded.library) : null}
+                  locale={locale}
+                  t={t}
+                />
+              </div>
               <HeaderMenu
                 items={[
                   {
@@ -176,7 +179,9 @@ export default async function Layout({ children }: { children: ReactNode }) {
                   closeMenu: t.app.closeMenu,
                 }}
               />
-              <LanguageSwitch locale={locale} t={t} />
+              <div className="md:order-3">
+                <LanguageSwitch locale={locale} t={t} />
+              </div>
             </div>
           </div>
         </header>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Magnifier } from "@okfmono/okf-react/search-field";
 import { NotConfiguredNotice } from "../../../components/notices";
 import { BundleGrid, FolderGrid } from "../../../components/tiles";
 import { getTexts } from "../../../i18n/server";
@@ -34,80 +35,84 @@ export default async function FolderPage({ params }: Props) {
     .sort((a, b) => a.title.localeCompare(b.title, locale));
   const F = t.folderPage;
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10">
-      <nav aria-label={F.way} className="text-sm text-okf-muted">
-        <ol className="flex flex-wrap gap-1">
-          <li>
-            <Link href="/" className="hover:text-okf-accent">
-              {t.app.home}
+    <>
+      <div className="okf-bundle-head">
+        <div className="mx-auto max-w-okf-page px-4 pt-8 pb-12 md:px-6">
+          <nav aria-label={F.way} className="okf-breadcrumbs">
+            <ol>
+              <li>
+                <Link href="/">{t.app.home}</Link>
+              </li>
+              {way.slice(0, -1).map((f) => (
+                <li key={f.id}>
+                  <Link href={folderAddress(f.id)}>{f.name}</Link>
+                </li>
+              ))}
+              <li aria-current="page">{folder.name}</li>
+            </ol>
+          </nav>
+          <p className="okf-eyebrow mt-8">{t.tiles.folder}</p>
+          <h1>{folder.name}</h1>
+          {folder.description && (
+            <p className="mt-4 max-w-3xl text-lg leading-relaxed text-okf-text">
+              {folder.description}
+            </p>
+          )}
+          <span className="accent-rule mt-6 block" />
+          <form action="/search" method="get" role="search" className="mt-8 max-w-xl">
+            <input type="hidden" name="folder" value={folder.id} />
+            <label htmlFor="folder-q" className="sr-only">
+              {F.search}
+            </label>
+            <div className="okf-seek">
+              <Magnifier />
+              <input id="folder-q" type="search" name="q" placeholder={F.search} />
+              <button type="submit">{t.searchPage.submit}</button>
+            </div>
+          </form>
+          <p className="mt-4 text-sm">
+            <Link
+              href={`/tags?folder=${encodeURIComponent(folder.id)}`}
+              className="text-okf-accent hover:underline"
+            >
+              {F.tags}
             </Link>
-          </li>
-          {way.slice(0, -1).map((f) => (
-            <li key={f.id} className="before:mr-1 before:content-['›']">
-              <Link href={folderAddress(f.id)} className="hover:text-okf-accent">
-                {f.name}
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </nav>
-      <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-okf-muted">
-        {t.tiles.folder}
-      </p>
-      <h1 className="mt-1 text-3xl font-medium">{folder.name}</h1>
-      <form action="/search" method="get" role="search" className="mt-6 flex max-w-xl gap-2">
-        <input type="hidden" name="folder" value={folder.id} />
-        <label htmlFor="folder-q" className="sr-only">
-          {F.search}
-        </label>
-        <input
-          id="folder-q"
-          type="search"
-          name="q"
-          placeholder={F.search}
-          className="min-w-0 flex-1 rounded-okf border border-okf-faint bg-okf-canvas px-3 py-2 text-okf-ink"
-        />
-        <button
-          type="submit"
-          className="rounded-okf bg-okf-accent px-4 py-2 font-medium text-okf-canvas hover:bg-okf-accent-hover"
-        >
-          {t.searchPage.submit}
-        </button>
-      </form>
-      <p className="mt-3 text-sm">
-        <Link
-          href={`/tags?folder=${encodeURIComponent(folder.id)}`}
-          className="text-okf-accent hover:underline"
-        >
-          {F.tags}
-        </Link>
-        {" · "}
-        <Link
-          href={`/types?folder=${encodeURIComponent(folder.id)}`}
-          className="text-okf-accent hover:underline"
-        >
-          {F.types}
-        </Link>
-      </p>
-      {subfolders.length > 0 && (
-        <>
-          <h2 className="mt-10 mb-4 text-xl font-medium">{F.subfolders}</h2>
-          <FolderGrid
-            folders={subfolders}
-            tree={tree}
-            images={library.images}
-            label={F.subfolders}
-            t={t}
-          />
-        </>
-      )}
-      {bundles.length > 0 && (
-        <>
-          <h2 className="mt-10 mb-4 text-xl font-medium">{F.bundles}</h2>
-          <BundleGrid bundles={bundles} label={F.bundles} t={t} />
-        </>
-      )}
-      {subfolders.length === 0 && bundles.length === 0 && <p className="mt-10">{F.empty}</p>}
-    </section>
+            {" · "}
+            <Link
+              href={`/types?folder=${encodeURIComponent(folder.id)}`}
+              className="text-okf-accent hover:underline"
+            >
+              {F.types}
+            </Link>
+          </p>
+        </div>
+      </div>
+      <section className="mx-auto max-w-okf-page px-4 pb-10 md:px-6">
+        {subfolders.length > 0 && (
+          <>
+            <div className="okf-part">
+              <h2>{F.subfolders}</h2>
+            </div>
+            <FolderGrid
+              folders={subfolders}
+              tree={tree}
+              images={library.images}
+              bundles={library.bundles}
+              label={F.subfolders}
+              t={t}
+            />
+          </>
+        )}
+        {bundles.length > 0 && (
+          <>
+            <div className="okf-part">
+              <h2>{F.bundles}</h2>
+            </div>
+            <BundleGrid bundles={bundles} label={F.bundles} t={t} />
+          </>
+        )}
+        {subfolders.length === 0 && bundles.length === 0 && <p className="mt-10">{F.empty}</p>}
+      </section>
+    </>
   );
 }

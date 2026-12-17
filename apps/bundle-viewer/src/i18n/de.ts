@@ -145,7 +145,6 @@ export const de: Texts = {
   },
   home: {
     all: "Alle Bundles",
-    sample: "Beispiel",
     folders: "Ordner",
     bundles: "Bundles",
     intro: "{n} Bundles im Open Knowledge Format.",
@@ -173,7 +172,6 @@ export const de: Texts = {
     types: "Typen in diesem Ordner",
   },
   bundleNav: {
-    label: "Dieses Bundle",
     graph: "Graph des Bundles",
     tags: "Tags des Bundles",
     types: "Typen des Bundles",
@@ -186,8 +184,6 @@ export const de: Texts = {
     pluginsShort: "Plugins",
     hazards: "Gefahrenhinweise des Bundles",
     hazardsShort: "Gefahren",
-    structure: "Gliederung",
-    folders: "Ordner",
   },
   bundleHome: {
     place: "Wo das Bundle liegt",
@@ -209,6 +205,7 @@ export const de: Texts = {
     contentsText: "Alle Seiten in der Reihenfolge ihrer Ordner.",
     open: "Öffnen",
     moreSections: "und {n} weitere Kapitel",
+    mapsTitle: "Maps",
     map: "Map",
     mapText: "Die Seiten in der Reihenfolge dieser Map.",
     openMap: "Der Map folgen",
@@ -290,7 +287,7 @@ export const de: Texts = {
     meta: "Lesen ohne Konto|Englisch und Deutsch",
     facts: {
       roles: "Rollen",
-      styles: "Stilvarianten",
+      languages: "Sprachen der Oberfläche",
       changes: "Änderungen an deinen Bundles",
     },
     demo: {
@@ -390,7 +387,7 @@ export const de: Texts = {
       layout: {
         roof: "Layout",
         title: "Mach es zu deinem",
-        text: "Drei Stilvarianten bringt der Viewer mit: OKF, Standard und Elegant. Reicht nicht? Der Editor baut deine eigene aus Farben, Schriften, Ecken, der Lesebreite und dem Namen im Kopf.",
+        text: "Der Viewer bringt ein Aussehen mit, in den Farben von okf.md. Soll es anders sein? Der Editor baut dein eigenes aus Farben, Schriften, Ecken, der Lesebreite und dem Namen im Kopf.",
         where: "Einstellungen|Layout",
         alt: "Ein Fächer aus Farbmustern auf einem Ständer aus Walnuss",
       },

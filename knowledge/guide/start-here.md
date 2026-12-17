@@ -3,7 +3,7 @@ type: Guide
 title: Start here
 description: The repository in one page, the four packages in one line each, the rules that matter most, and how to read this bundle as a person or a language model.
 tags: [overview, onboarding, agents]
-generated: { by: claude-code/2.1.345, at: "2026-12-14T10:30:00Z" }
+generated: { by: claude-code/2.1.345, at: "2026-12-17T16:00:00Z" }
 ---
 
 # What this repository is
@@ -28,7 +28,7 @@ compiles them along with its own code.
 | [`@okfmono/okf-scp`](../packages/okf-scp.md) | reads the OKF Structured Concept Profile of a bundle, as an extension of the reading core |
 | [`@okfmono/okf-index`](../packages/okf-index.md) | builds a SQLite index from read bundles, reads it, searches it with facets of trust and lifecycle, gives the graph of a bundle or a page |
 | [`@okfmono/okf-react`](../packages/okf-react.md) | renders pages in React: Markdown, trust display, contract card, head line, findings, sources, navigation, "Linked from", search results, the graph of a bundle or a page, the image viewer, the forms of accounts and comments, the choice and the editor of the style variants, with a shared style sheet for Tailwind CSS 4 and labels in English and German |
-| [`@okfmono/okf-styles`](../packages/okf-styles.md) | the style variants OKF, Standard and Elegant, three bundled fonts, custom variants an admin makes, and the choice for everyone |
+| [`@okfmono/okf-styles`](../packages/okf-styles.md) | the style variant OKF, three bundled fonts, custom variants an admin makes, and the choice for everyone |
 | [`@okfmono/okf-accounts`](../packages/okf-accounts.md) | keeps accounts with the roles user, admin and agent on Better Auth: passwords, passkeys, sessions and the API keys of agents |
 | [`@okfmono/okf-comments`](../packages/okf-comments.md) | keeps the comments of users on the pages of a bundle |
 | [`@okfmono/okf-embeddings`](../packages/okf-embeddings.md) | ranks pages by meaning with a local embedding model, where an application names one |

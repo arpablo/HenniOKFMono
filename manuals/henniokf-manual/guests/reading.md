@@ -3,18 +3,20 @@ type: Guide
 title: Finding and reading
 description: The start page, folders, the reading page, the table of contents, images and the language.
 tags: [manual, guests, reading]
-generated: { by: claude-code/2.1.347, at: "2026-12-16T15:30:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-17T16:00:00Z" }
 ---
 
 # The start page
 
-The start page offers two ways in. At the top a large **search field**
-searches every bundle at once. Below it the **folders** of the top level
-stand as small cards, and below them the bundles that stand in no folder.
-A card shows the name, what is inside (the first names of the folders and
-bundles in a folder, or the description of a bundle) and the extent, such
-as "1 folder · 2 bundles" or "17 pages". It shows a picture only where the
-folder or bundle has one of its own. Open a folder to see its subfolders and bundles; a search field there searches
+The start page opens with a dark head that names the library, or with
+the bundle in focus and its cover. The magnifier in the header searches
+every bundle at once. Below the head the **folders** of the
+top level stand as tiles, and below them the bundles that stand in no
+folder. A tile shows a picture, the name, what is inside (the first names
+of the folders and bundles in a folder, or the description of a bundle)
+and the extent, such as "1 folder · 2 bundles" or "17 pages". A bundle
+without a picture of its own shows a drawn cover with its initials. A
+folder without one shows the photo of a folder. Open a folder to see its subfolders and bundles; a search field there searches
 only that folder. If the viewer holds exactly one bundle and no folder,
 the start page opens that bundle at once.
 
@@ -39,13 +41,15 @@ On a phone the menu stands behind a button.
 
 A tile of a bundle leads to its start page. Above it a path shows where
 the bundle lies, from the library through its folders, and each part of
-the path leads there. The page shows the title and the description, the
-button **Start reading** and a field that searches this bundle only. A
-line below names the number of pages and concepts, whether the bundle
-conforms with OKF, and leads to its graph, its tags, its types, its
-findings, and where they exist its hazards and plugins. **Contents**
-names the top sections. A bundle with maps has a card for each map,
-which opens the pages in the order of that map. A signed-in reader also
+the path leads there. The head shows the title, the description and the
+button **Start reading**, beside the cover of the bundle. **Contents**
+names the top sections as numbered chapters. A bundle with maps has a
+card for each map, which opens the pages in the order of that map. The
+column on the right names the number of pages and concepts and whether
+the bundle conforms with OKF. Below that stand a field that searches
+this bundle only and, under **Explore**, the links to its graph, its
+tags, its types, its findings, and where they exist its hazards and
+plugins. A signed-in reader also
 finds the last page read in the bundle and its open comments.
 
 # A page of a bundle

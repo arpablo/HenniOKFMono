@@ -19,7 +19,7 @@ Extensions add maps, hazards, plugins from skills and concepts with an id.
 
 | Function | For | Described in |
 | --- | --- | --- |
-| a search field and folders and bundles as cards on the start page | everyone | [Finding and reading](../guests/reading.md) |
+| folders and bundles as tiles on the start page | everyone | [Finding and reading](../guests/reading.md) |
 | every page with its trust badge and lifecycle | everyone | [Trust and lifecycle](../guests/trust-and-lifecycle.md) |
 | the search over every bundle, one bundle or a folder | everyone | [Searching](../guests/searching.md) |
 | tag cloud, type cloud, graph of a bundle, local graph of a page | everyone | [Tags, types and the graph](../guests/exploring.md) |

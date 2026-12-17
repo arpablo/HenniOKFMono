@@ -51,12 +51,12 @@ export const ROLES = [
 
 /**
  * The figures. They follow from the application itself: the roles of the
- * accounts (user, admin, agent), the shipped style variants (OKF, Standard,
- * Elegant) and the rule that the application never changes a bundle.
+ * accounts (user, admin, agent), the languages of the interface (English,
+ * German) and the rule that the application never changes a bundle.
  */
 export const FIGURES = [
   { id: "roles", value: 3 },
-  { id: "styles", value: 3 },
+  { id: "languages", value: 2 },
   { id: "changes", value: 0 },
 ] as const;
 

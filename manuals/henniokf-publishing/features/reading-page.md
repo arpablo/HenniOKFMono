@@ -3,7 +3,7 @@ type: Guide
 title: The reading page
 description: The table of contents, the head of a page with its row of actions, the text with images, alerts and footnotes, the panel of details and the reading on a phone.
 tags: [publishing, features, reading]
-generated: { by: claude-code/2.1.347, at: "2026-12-16T11:00:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-17T16:00:00Z" }
 ---
 
 # Every page has an address
@@ -34,11 +34,11 @@ remembers that.
 Above the contents stands the name of the bundle. It leads to the start
 page of the bundle, which holds its tools. These are the graph, the tags
 and the types of the bundle, its findings, and where they exist its
-hazards and plugins. The start page also has a card for the contents and
-one for each map, and the search in this bundle.
+hazards and plugins. The start page also has the contents as numbered
+chapters, a card for each map, and the search in this bundle.
 
-A bundle with maps also offers **Contents by** with **Folders** and each
-map ([Maps](maps.md)).
+A map opens from its card on the start page of the bundle
+([Maps](maps.md)).
 
 # The head of a page
 

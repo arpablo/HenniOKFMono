@@ -573,6 +573,46 @@ On 2026-12-06:
     image of the folder, else the photo `/illustrations/folder.webp`, in
     every layout. Bundles without a cover keep their symbol.
 
+96. **A new look, one layout** (2026-12-17): the user found the viewer
+    ugly and the start page of a bundle dull, and asked for a really
+    good interface. The colours of the viewer stay. The tiles of the
+    start page are tidy tiles without a frame, with a large image, a
+    small label, the name, a short accent rule and the description. The
+    start page of a bundle gets a head with a picture and a column
+    beside the contents. Every other layout is thrown away. This
+    replaces decision 95 and the pages of decisions 90, 93 and 94.
+
+97. **Folder tiles show the folder picture, for good** (2026-12-17). The
+    user, after seeing collages of covers on the folder tiles: "once and
+    for all", a folder on the start page shows the image set for the
+    folder, else the folder picture `/illustrations/folder.webp`. No
+    collage, no drawn cover, no symbol and no other placeholder, on any
+    page and in any later redesign. In the same message: a bundle in
+    focus must not take half the screen. It is a compact card in the
+    head of the start page, beside the search. It shows the title and
+    the description, and the example of a search is left out while a
+    bundle is in focus.
+
+98. **No search field on the start page, the bundle in focus as the
+    head** (2026-12-17). The user, after three proposals for the head:
+    the search field of the start page goes away entirely, the magnifier
+    in the bar is the search, and it stands before the gear. A bundle in
+    focus is shown at the top in place of the head, otherwise the normal
+    head with the title of the library stands there, with a picture in
+    the style of the cover of `introducing-henniokf` (generated on
+    request, `public/illustrations/library.webp`), and the icon of the
+    application follows that style: a steel folder with a walnut tab on
+    a dark ground (`public/icons/`, `public/favicon.ico`). This replaces the
+    card of decision 97. Determined by Claude and unconfirmed: the cover
+    fills the head under a dark veil, and a folder page and the start
+    page of a bundle keep their own search fields, which search only
+    that folder or bundle.
+
+99. **No block above the contents of a reading page** (2026-12-17). The
+    user: the section before "Contents" can go. The title of the bundle
+    with its link and "Contents by" are removed. The breadcrumb leads to
+    the bundle, and the cards of the maps on its start page open a map.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -2436,7 +2476,27 @@ The next determination gets the letters HA.
   glow on a dotted grid, Salvia a round mint tile and its patterned
   covers.
 
-- **HX. Overrides for `tar` and `sharp`** (2026-12-17, unconfirmed). The
+- **HX. What the new look consists of** (2026-12-17, unconfirmed).
+  Following decision 96. (1) Of the layouts only OKF stays shipped.
+  Custom variants, the editor, `/layout` and `/settings/styles` stay,
+  because an admin may have made a variant of their own. A custom
+  variant stored on a removed base is read with the base `okf`. (2) The
+  start page and a folder page share one tile, and the compact cards
+  are gone. (3) A bundle without a cover shows a drawn cover in one of
+  four tones of the viewer colours with the initials of its title. A
+  folder without an image showed the covers of up to four bundles in
+  it. The user rejected that the same day (decision 97): a folder shows
+  its image or the photo of a folder. (4) The library has a dark head in ink and accent with the
+  search. (5) The start page of a bundle shows the cover beside the head
+  on a tinted band, the contents as up to ten numbered chapters with
+  their descriptions, the maps as cards, and a narrow column with the
+  numbers, the conformance, the search in the bundle and the views.
+  (6) The bundle in focus shows its cover again, since decision 97 as a
+  compact card in the head. (7) The
+  welcome page counts two languages of the interface in place of three
+  style variants.
+
+- **HY. Overrides for `tar` and `sharp`** (2026-12-17, unconfirmed). The
   Dependabot alerts on `tar` below 8.0.2 and `sharp` below 0.35.5 come
   only through Transformers.js 3.8.1, which the user pinned (GX). Its
   update to 4.x would close them as well, but changes the encoder of the

@@ -3,7 +3,7 @@ type: Guide
 title: Preparing a bundle
 description: What the viewer reads from your files, from the label of the cover page to images and links, and how findings tell you what to fix.
 tags: [publishing, bundle, front-matter, findings]
-generated: { by: claude-code/2.1.347, at: "2026-12-15T10:00:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-17T16:00:00Z" }
 ---
 
 # The cover page
@@ -28,8 +28,8 @@ license: CC-BY-4.0
 
 | What you write | Where the viewer shows it |
 | --- | --- |
-| `title` | the card on the start page, the head of every page, the search |
-| `description` | the card on the start page, the agents' list of bundles |
+| `title` | the tile on the start page, the head of every page, the search |
+| `description` | the tile on the start page, the agents' list of bundles |
 | `okf_version` | the page of findings, which says whether the bundle conforms |
 | `license` | the agents' list of bundles, so that they know what they may do with the text |
 | the first image the cover links | the picture of the bundle's card. Without one the card has none |

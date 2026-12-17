@@ -28,7 +28,7 @@ and Escape closes the field.
 
 ![The search field with suggestions](../images/search-field.png)
 
-The start page and every folder page carry a search field of their own.
+Every folder page carries a search field of its own.
 
 # Where a search looks
 

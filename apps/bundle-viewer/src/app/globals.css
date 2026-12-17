@@ -8,10 +8,7 @@
 @import "@okfmono/okf-react/styles.css";
 @import "@okfmono/okf-styles/fonts.css";
 @import "@okfmono/okf-styles/variants.css";
-@import "./panorama.css";
-@import "./library-home.css";
-@import "./bundle-home.css";
-@import "./icons.css";
+@import "./home.css";
 
 @source "./";
 @source "../components";
@@ -83,9 +80,8 @@ header.okf-shell-header {
 
   /* The accent rule below the title of a page. */
   .accent-rule {
-    width: 2rem;
-    height: 2px;
-    border-radius: 2px;
+    width: 2.5rem;
+    height: 3px;
     background: var(--color-okf-accent);
   }
 }

@@ -102,6 +102,9 @@ test.describe("as an admin", () => {
     await styles.getByRole("button", { name: "Allow guests: Choose a layout" }).click();
     await expect(styles).toHaveAttribute("data-on", "1");
 
+    // One variant is shipped; the admin adds one to choose.
+    const night = { name: "Night", base: "okf", values: { footer: "Read at night." } };
+    expect((await page.request.put("/api/styles/night", { data: night })).status()).toBe(200);
     const guest = await browser.newContext({ storageState: GUEST });
     const reader = await guest.newPage();
     await reader.goto("/");
@@ -109,11 +112,11 @@ test.describe("as an admin", () => {
     await menu.getByRole("button", { name: "Explore" }).click();
     await menu.getByRole("link", { name: "Layout" }).click();
     await expect(reader).toHaveURL(/\/layout$/);
-    await reader.locator('[data-style-card="standard"] label').click();
+    await reader.locator('[data-style-card="night"] label').click();
     await reader.getByRole("button", { name: /^Use for me/ }).click();
     await expect(reader.getByRole("status").first()).toContainText("Your choice");
     await reader.goto("/about");
-    await expect(reader.locator("html")).toHaveAttribute("data-style", "standard");
+    await expect(reader.locator("html")).toHaveAttribute("data-style-custom", "night");
 
     // Taken back, the cookie the guest keeps no longer applies.
     await styles
@@ -121,7 +124,8 @@ test.describe("as an admin", () => {
       .click();
     await expect(styles).toHaveAttribute("data-on", "0");
     await reader.goto("/about");
-    await expect(reader.locator("html")).not.toHaveAttribute("data-style", "standard");
+    await expect(reader.locator("html")).not.toHaveAttribute("data-style-custom", "night");
     await guest.close();
+    expect((await page.request.delete("/api/styles/night")).status()).toBe(200);
   });
 });

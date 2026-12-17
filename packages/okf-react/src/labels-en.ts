@@ -673,13 +673,6 @@ export const okfEn = {
     chosen: "Chosen",
     sentences: {
       okf: "Light and technical with one blue accent, in the manner of okf.md. The default.",
-      standard:
-        "System font without serif, nearly black text, light grey areas, blue links, round corners.",
-      prism: "Cool blue and violet, layered graphics and a two-column directory.",
-      carbon: "Graphite, cyan waveforms and a numbered list of bundles.",
-      salvia: "Mint green, centered search and a gallery of covers.",
-      elegant:
-        "Black header, titles in a fine serif, text without serif, a blue accent, square corners.",
     },
     custom: "Custom variant",
     base: "Base",

@@ -6,7 +6,9 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { setCommentMode, useCommentMode } from "./comment-mode-state";
 
 /**
- * The menu of a header. Wide, it stands as a bar: the items, the info sign,
+ * The menu of a header. Wide, its entries stand in the row of the header
+ * itself (the bar has no box of its own), so that the header can place a
+ * sibling with the order 1 between the info sign and the gear: the items, the info sign,
  * the gear of the settings and the account; narrow, behind a button that
  * opens the same as a list below the header. Links may be gathered in a
  * group: wide, a button opens them as a small list below it; narrow, they
@@ -138,7 +140,7 @@ export function HeaderMenu({
     <>
       <nav
         aria-label={labels.mainMenu}
-        className="hidden items-center gap-x-6 text-[15px] md:flex"
+        className="hidden items-center gap-x-6 text-[15px] md:contents"
       >
         {items.map((p) =>
           isGroup(p) ? (
@@ -181,7 +183,7 @@ export function HeaderMenu({
             aria-label={settings.title}
             title={settings.title}
             aria-current={settingsActive ? "page" : undefined}
-            className={settingsActive ? "text-okf-ink" : NORMAL}
+            className={`md:order-2 ${settingsActive ? "text-okf-ink" : NORMAL}`}
           >
             <Gear />
           </Link>
@@ -189,7 +191,7 @@ export function HeaderMenu({
         <Link
           href={account.href}
           aria-current={accountActive ? "page" : undefined}
-          className={accountActive ? ACTIVE : NORMAL}
+          className={`md:order-2 ${accountActive ? ACTIVE : NORMAL}`}
         >
           {account.title}
         </Link>

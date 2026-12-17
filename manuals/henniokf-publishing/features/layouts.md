@@ -3,7 +3,7 @@ type: Guide
 title: Layouts
 description: The layouts, the editor for a layout of your own, the forms of safety boxes, and the layout a reader chooses for themselves.
 tags: [publishing, features, layout, styles]
-generated: { by: claude-code/2.1.347, at: "2026-12-16T11:00:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-17T16:00:00Z" }
 ---
 
 # The layout for everyone
@@ -17,10 +17,9 @@ then the variable `OKF_STYLE` of the installation applies, or OKF.
 | Layout | Look |
 | --- | --- |
 | OKF | light and technical with one blue accent, in the manner of okf.md, the default |
-| Standard | system font without serif, nearly black text, light grey areas, blue links, round corners |
-| Elegant | black header, titles in a fine serif, text without serif, a blue accent, square corners. Safety boxes start folded |
 
-A card shows a sample of each layout. A click previews it at once, only
+The viewer ships this one layout. Further layouts are your own, made in
+the editor. A card shows a sample of each layout. A click previews it at once, only
 for you, and **Apply for everyone** makes it the layout of the viewer.
 
 # A layout of your own
