@@ -11,7 +11,7 @@
     {
       "id": "faulty",
       "kind": "directory",
-      "directory": "../../../../examples/faulty-okf",
+      "directory": "../../../../faulty-examples/faulty-okf",
       "layout": "bundle"
     }
   ],

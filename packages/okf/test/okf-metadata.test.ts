@@ -5,7 +5,7 @@ import { type NormalizeContext, isSpdx, normalizeConcept } from "@okfmono/okf/me
 import type { BundleFiles } from "@okfmono/okf/resolve";
 
 /**
- * The metadata model (§4.1, §5, §10, §11.2). The rule numbers are those of the page "Consumer rules" of the knowledge bundle (`knowledge/reference/consumer-rules.md`).
+ * The metadata model (§4.1, §5, §10, §11.2). The rule numbers are those of the list of consumer rules (`context/consumer-rules.md`).
  */
 
 const files: BundleFiles = {

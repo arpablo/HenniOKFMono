@@ -24,7 +24,7 @@ import { indexConfig } from "@okfmono/okf-index/config";
 /**
  * Provenance, trust and lifecycle, computed when shown,
  * with a fixed clock. The rule numbers are those of
- * the page "Consumer rules" of the knowledge bundle (`knowledge/reference/consumer-rules.md`).
+ * the list of consumer rules (`context/consumer-rules.md`).
  */
 
 const files = {

@@ -1,10 +1,10 @@
 /**
- * Takes the screenshots of the handbooks in `manuals/`: starts the bundle
+ * Takes the screenshots of the documentation in `manuals/`: starts the bundle
  * viewer on the library of the examples with a fresh data directory, creates
  * the first admin, a user and an agent, leaves a comment and a rating, and
  * photographs the pages, in English, at a width of 1280 pixels. Each picture
- * goes into `images/` of every handbook that names it, and into those of
- * the article `introducing-henniokf` when it holds a picture of that name.
+ * goes into `images/` of `okf-viewer-documentation`, and into those of the
+ * articles `introducing-okf-viewer` when they hold a picture of that name.
  *
  *   npm run screenshots --workspace=apps/bundle-viewer
  *
@@ -26,12 +26,9 @@ const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = path.resolve(APP, "../..");
 const PORT = 3393;
 const BASE = `http://localhost:${PORT}`;
-const QUICK = path.join(ROOT, "manuals/henniokf-quickstart/images");
-const MANUAL = path.join(ROOT, "manuals/henniokf-manual/images");
-/** The article takes a picture of the handbooks when it already holds one of that name. */
-const ARTICLE = path.join(ROOT, "manuals/introducing-henniokf/images");
-/** The guide for publishers takes a picture of the handbooks in the same way, and has its own. */
-const PUBLISH = path.join(ROOT, "manuals/henniokf-publishing/images");
+const DOCS = path.join(ROOT, "manuals/okf-viewer-documentation/images");
+/** The articles take a picture of the documentation when they already hold one of that name. */
+const ARTICLE = path.join(ROOT, "manuals/introducing-okf-viewer/images");
 const TOKEN = crypto.randomBytes(24).toString("hex");
 const PASSWORD = crypto.randomBytes(12).toString("hex");
 const DATA = fs.mkdtempSync(path.join(os.tmpdir(), "okf-screenshots-"));
@@ -66,12 +63,12 @@ async function start() {
 
 /** Saves a picture into the folders of the handbooks that name it. */
 function save(name, buffer, ...folders) {
-  for (const extra of [ARTICLE, PUBLISH]) {
+  for (const extra of [ARTICLE]) {
     if (!folders.includes(extra) && fs.existsSync(path.join(extra, `${name}.png`))) {
       folders.push(extra);
     }
   }
-  for (const folder of folders) {
+  for (const folder of new Set(folders)) {
     fs.mkdirSync(folder, { recursive: true });
     fs.writeFileSync(path.join(folder, `${name}.png`), buffer);
   }
@@ -135,12 +132,12 @@ async function main() {
     // A first visit is led to the welcome page once: the pictures show the start page.
     await context.addCookies([{ name: "okf-welcome", value: "seen", url: BASE }]);
     const page = await context.newPage();
-    const both = [QUICK, MANUAL];
+    const both = [DOCS];
 
     // Reading, as a guest.
     await open(page, "/");
     await shot(page, "start-page", both);
-    await open(page, "/folders/knowledge");
+    await open(page, "/folders/documentation");
     await shot(page, "folder", both);
     await open(page, `${READ}/cleaning-and-care/descaling`);
     await shot(page, "reading-page", both);
@@ -150,7 +147,7 @@ async function main() {
     });
     await page.getByRole("button", { name: "Page details" }).click();
     await page.getByRole("dialog", { name: "Page details" }).waitFor();
-    await shot(page, "page-panel", [MANUAL]);
+    await shot(page, "page-panel", [DOCS]);
     await page.keyboard.press("Escape");
     await open(page, "/bundles/okf-acme-retail/read/metrics/gross-margin-legacy");
     await shot(page, "deprecated-page", both);
@@ -174,26 +171,26 @@ async function main() {
     await shot(page, "search-field", both);
     await page.keyboard.press("Escape");
     await open(page, "/search?q=margin");
-    await shot(page, "search-results", [MANUAL]);
+    await shot(page, "search-results", [DOCS]);
     const scope = page.getByRole("group", { name: "Search in" });
     await scope.getByRole("button", { name: "Choose bundles" }).click();
     await element(page.locator("form[role=search]"), "search-scope", both);
-    await scope.getByRole("checkbox", { name: /Knowledge/ }).check();
+    await scope.getByRole("checkbox", { name: /Documentation/ }).check();
     await scope.getByRole("button", { name: "Done" }).click();
-    await page.waitForURL(/folder=knowledge/);
-    await open(page, "/search?q=install&folder=knowledge");
-    await shot(page, "search-in-folder", [MANUAL]);
+    await page.waitForURL(/folder=documentation/);
+    await open(page, "/search?q=install&folder=documentation");
+    await shot(page, "search-in-folder", [DOCS]);
 
     // Looking around.
     await open(page, "/graph?bundle=fina-s1");
     await page.waitForTimeout(2500);
     await shot(page, "graph", both);
     await open(page, "/tags");
-    await shot(page, "tags", [MANUAL]);
+    await shot(page, "tags", [DOCS]);
     await open(page, "/types");
-    await shot(page, "types", [MANUAL]);
+    await shot(page, "types", [DOCS]);
     await open(page, "/about");
-    await shot(page, "about", [MANUAL]);
+    await shot(page, "about", [DOCS]);
 
     // The extensions: hazards, a map, a concept with an id, the plugins.
     const SCP = "/bundles/fina-s1-scp/read";
@@ -202,40 +199,40 @@ async function main() {
     await page.getByRole("button", { name: "Page details" }).click();
     await page.getByRole("dialog", { name: "Page details" }).waitFor();
     await page.waitForTimeout(500);
-    await shot(page, "concept-panel", [MANUAL]);
+    await shot(page, "concept-panel", [DOCS]);
     await page.keyboard.press("Escape");
     await open(page, `${SCP}/safety/hazards/irritation-from-descaler`);
-    await shot(page, "hazard-page", [MANUAL]);
+    await shot(page, "hazard-page", [DOCS]);
     await open(page, "/bundles/fina-s1-scp/hazards");
-    await shot(page, "hazards-of-bundle", [MANUAL]);
+    await shot(page, "hazards-of-bundle", [DOCS]);
     await open(page, `${READ}/operation/frothing-milk`);
     await page
       .locator("[data-okf-hazard]")
       .first()
       .evaluate((n) => n.scrollIntoView({ block: "center" }));
-    await shot(page, "warning-block", [MANUAL]);
+    await shot(page, "warning-block", [DOCS]);
     await open(page, `${SCP}/operation/making-espresso?map=first-espresso`);
-    await shot(page, "map-contents", [MANUAL]);
+    await shot(page, "map-contents", [DOCS]);
     await open(page, "/plugins");
-    await shot(page, "plugins", [MANUAL]);
+    await shot(page, "plugins", [DOCS]);
     await optional("welcome", async () => {
       await open(page, "/welcome");
-      await shot(page, "welcome", [PUBLISH]);
+      await shot(page, "welcome", [DOCS]);
     });
     await optional("findings", async () => {
       await open(page, "/bundles/faulty-okf/findings");
-      await shot(page, "findings", [PUBLISH]);
+      await shot(page, "findings", [DOCS]);
     });
     await optional("embed", async () => {
       await open(page, "/bundles/faulty-scp/read/embeds/deep-1");
       await page.locator(".okf-embed").first().waitFor();
-      await shot(page, "embed-resolved", [PUBLISH]);
+      await shot(page, "embed-resolved", [DOCS]);
       await open(page, `${SCP}/operation/preheating-cups`);
       await page
         .locator("[data-okf-hazard]")
         .last()
         .evaluate((n) => n.scrollIntoView({ block: "center" }));
-      await shot(page, "embed-hazard", [PUBLISH]);
+      await shot(page, "embed-hazard", [DOCS]);
     });
 
     // The phone.
@@ -251,7 +248,7 @@ async function main() {
     await shot(small, "phone-page", both);
     await small.getByRole("button", { name: "Page details" }).click();
     await small.getByRole("dialog", { name: "Page details" }).waitFor();
-    await shot(small, "phone-panel", [MANUAL]);
+    await shot(small, "phone-panel", [DOCS]);
     await phone.close();
 
     // The first admin.
@@ -294,31 +291,31 @@ async function main() {
     await agent
       .locator("code.okf-token")
       .evaluate((n) => (n.textContent = "okfa_••••••••••••••••••••••••••••••••"));
-    await element(agent, "api-key", [MANUAL]);
+    await element(agent, "api-key", [DOCS]);
     await open(page, "/settings/sources");
-    await shot(page, "sources", [MANUAL], { fullPage: true });
+    await shot(page, "sources", [DOCS], { fullPage: true });
     await open(page, "/settings/folders");
-    await shot(page, "folders", [MANUAL], { fullPage: true });
+    await shot(page, "folders", [DOCS], { fullPage: true });
     await open(page, "/settings/extensions");
-    await shot(page, "extensions", [MANUAL], { fullPage: true });
+    await shot(page, "extensions", [DOCS], { fullPage: true });
     await open(page, "/settings/styles");
     await shot(page, "layout", both);
     await open(page, "/status");
-    await shot(page, "status", [MANUAL]);
+    await shot(page, "status", [DOCS]);
     await optional("guests", async () => {
       await open(page, "/settings/access");
-      await shot(page, "guests", [PUBLISH]);
+      await shot(page, "guests", [DOCS]);
     });
     await optional("style-editor", async () => {
       await open(page, "/settings/styles/customize");
-      await shot(page, "style-editor", [PUBLISH]);
+      await shot(page, "style-editor", [DOCS]);
     });
     await optional("featured", async () => {
       await open(page, `${READ}/cleaning-and-care/descaling`);
       await page.getByRole("button", { name: "Feature on home page" }).click();
       await page.getByRole("button", { name: "Remove from home page" }).waitFor();
       await open(page, "/");
-      await shot(page, "featured", [PUBLISH]);
+      await shot(page, "featured", [DOCS]);
     });
 
     // Commenting and rating, as a user.
@@ -345,17 +342,17 @@ async function main() {
     await shot(user, "comment-mode", both);
     await user.getByRole("button", { name: "End" }).click();
     await user.evaluate("window.scrollTo(0, 0)");
-    await shot(user, "comment-bubble", [MANUAL]);
+    await shot(user, "comment-bubble", [DOCS]);
     await user.getByRole("button", { name: "1 open comment here, show it" }).click();
     await user.getByRole("dialog", { name: "Comments" }).waitFor();
-    await shot(user, "comment-thread", [MANUAL]);
+    await shot(user, "comment-thread", [DOCS]);
     await user.keyboard.press("Escape");
     const rating = user.getByRole("region", { name: "Rate this page" });
     await rating.getByRole("radio", { name: "5 stars" }).click();
     await rating.scrollIntoViewIfNeeded();
     await element(rating, "rating", both);
     await open(user, "/favorites");
-    await shot(user, "favorites", [MANUAL]);
+    await shot(user, "favorites", [DOCS]);
     await open(user, "/account");
     await shot(user, "account", both, { fullPage: true });
     await optional("reading-lists", async () => {
@@ -367,7 +364,7 @@ async function main() {
       await open(user, `${READ}/cleaning-and-care/descaling`);
       await user.waitForTimeout(1500);
       await open(user, "/favorites");
-      await shot(user, "reading-lists", [PUBLISH], { fullPage: true });
+      await shot(user, "reading-lists", [DOCS], { fullPage: true });
     });
     await optional("own-layout", async () => {
       // One variant is shipped; the admin adds one for the user to choose.
@@ -378,13 +375,13 @@ async function main() {
       await user.locator('[data-style-card="evening"] label').click();
       await user.getByRole("button", { name: /^Use for me/ }).click();
       await user.getByRole("status").filter({ hasText: "Your choice" }).first().waitFor();
-      await shot(user, "own-layout", [PUBLISH]);
+      await shot(user, "own-layout", [DOCS]);
     });
     await reader.close();
 
     // The admin sees every comment.
     await open(page, "/comments");
-    await shot(page, "comments", [MANUAL]);
+    await shot(page, "comments", [DOCS]);
   } finally {
     await browser.close();
     try {

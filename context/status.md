@@ -3,6 +3,22 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-19: the documentation as two bundles
+
+`knowledge/` is deleted. Its consumer rules, finding codes and package
+graph live on in `context/` (determination HZ). `manuals/` holds four
+bundles: `okf-viewer-documentation` (Getting started with the
+installation, Guests, Users, Agents, Admins, Publishing, a glossary),
+`introducing-okf-viewer` (two articles in the style of Medium, ten detail
+pages, a glossary) and the two specifications. The quickstart, the
+manual, the guide for publishers and `introducing-henniokf` are gone
+(decision 100). The example library names the folder Documentation, the
+image copies `manuals/` only, and `tests/manuals.test.ts` reads the four
+bundles. The screenshots were taken again in the new look.
+The five bundles `faulty-…` moved from `examples/` to `faulty-examples/`
+(decision 101), a source of its own in both library files, in the folder
+Faulty bundles.
+
 ## 2026-12-17: Dependabot alerts on tar and sharp
 
 The root `overrides` set `tar` 8.1.9 and `sharp` 0.35.6, which close the

@@ -1,0 +1,17 @@
+# Details
+
+Every feature the two articles name, one page each, with screenshots of
+the OKF Viewer.
+
+# Pages
+
+* [Reading a bundle](reading.md) - How the OKF Viewer turns a bundle into a website you can read, from the start page to the panel with the details of a page.
+* [Navigating in context](navigation.md) - Why the tag cloud, the types and the search of the OKF Viewer always follow what you chose, the whole library, a folder or a single bundle.
+* [The tag cloud and the type cloud](tags-and-types.md) - How two clouds show at a glance what a library, a folder or a bundle is about, and what kind of pages it holds.
+* [Searching](search.md) - How the search of the OKF Viewer finds pages, from the suggestions while you type to the choice of folders and bundles, the filters and the search with whole questions.
+* [The graph](graph.md) - How the graph of the OKF Viewer draws the pages of a bundle as dots and their links as lines, and what the local graph of a page shows.
+* [Provenance and trust](provenance.md) - How the OKF Viewer reads who wrote a page, who checked it and what it is based on, and turns that into a badge you can see at a glance.
+* [Sources and folders](sources-and-folders.md) - Where the OKF Viewer gets its bundles, directories and Git repositories on GitHub or Gitea, how it keeps them current, and how folders give a library its order.
+* [MCP for agents](mcp.md) - How an AI agent connects to the OKF Viewer over the Model Context Protocol with an API key of its own, and which tools it gets.
+* [The semantic search](semantic-search.md) - How the OKF Viewer lets agents search by meaning with a small embedding model on its own server, and how an admin switches it on.
+* [Trying it yourself](installation.md) - Two ways to run the OKF Viewer with the example bundles, from the source code with npm or as a Docker image, and where the full guide is.

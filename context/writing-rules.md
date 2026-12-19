@@ -8,7 +8,7 @@ through your sentences with them before a commit.
 
 The rules apply to text that is written new or rewritten:
 
-- the pages of the bundles in `manuals/` and `knowledge/`, and the pages of
+- the pages of the bundles in `manuals/`, and the pages of
   the bundles in `examples/` when they are written anew,
 - `README.md` and `INSTALL.md`.
 
@@ -43,7 +43,7 @@ and do not switch between British and American forms on a page.
   sentence or use a comma or a full stop instead.
 - Use no semicolons.
 - **In an article** (a page of `type: Article` and the other pages of its
-  bundle, such as `manuals/introducing-henniokf`) use no colons in prose,
+  bundle, such as `manuals/introducing-okf-viewer`) use no colons in prose,
   in `title` and `description` included. Rephrase the sentence, use a full
   stop, or "such as" before a list. A colon inside code, YAML, a URN or an
   address stays.

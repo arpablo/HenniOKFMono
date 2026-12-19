@@ -2,7 +2,7 @@
 
 Every module and test file and what it holds. Read to find a function or
 before building something that may exist already. Update after every
-change of a module. The explanation is in `knowledge/packages/`.
+change of a module.
 
 State: 2026-12-06.
 
@@ -277,7 +277,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `src/components/language-switch.tsx`, `notices.tsx` | `LanguageSwitch`; `NotConfiguredNotice`, `EmptyNotice` |
 | `src/app/` | `layout`, `page` (start), `folders/[id]`, `bundles/[slug]` (the start page of a bundle) with `read/[[...route]]`, `graph`, `tags` with `[tag]`, `types` with `[type]`, `search`, `about`, `welcome` with `welcome.css`, `not-found`, `actions`, `media/[slug]/[...path]/route`, `folder-image/[id]/route`, `api/graph/route`, `api/search/route`, `api/comments/route`, `api/comments/[id]/route`, `globals.css`; `account-actions`, `sign-in`, `account`, `users`, `favorites`, `comments`, `api/auth/[...all]/route`, `mcp/route`; `settings/styles` with `customize`, `style.js/route`, `api/style/route`, `api/styles/route`, `api/styles/[id]/route`; `llms.txt/route`, `agents.md/route`, `openapi.json/route`; `status`; `sync/route`; `settings/sources` with `actions`; `settings/folders` with `[id]` and `actions`; `settings/access` with `actions`; `settings/visibility` with `actions`; `layout` (the own style variant), `api/style/personal/route` |
 | `public/illustrations/` | `folder.webp`, `bundle.webp`; `welcome/` with `home.webp`, `trust.webp`, `agents.webp` for the welcome page |
-| `scripts/manual-screenshots.mjs` | the screenshots of the handbooks in `manuals/` and, where it holds one of the same name, of the article and of the guide for publishers, plus the guide's own pictures (`npm run screenshots`) |
+| `scripts/manual-screenshots.mjs` | the screenshots of `manuals/okf-viewer-documentation` and, where they hold one of the same name, of the articles `manuals/introducing-okf-viewer` (`npm run screenshots`) |
 | `scripts/viewer.mjs` | the quick start on one path, a bundle, a directory of bundles, a zip file or a library file (`npm run viewer -- <path>` in the root) |
 | `test/app.test.ts`, `test/welcome.test.ts` | Vitest; the examples of the trust demonstration give their tiers |
 | `e2e/library.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/ratings.spec.ts`, `e2e/styles.spec.ts`, `e2e/sources.spec.ts`, `e2e/folders.spec.ts`, `e2e/extensions.spec.ts`, `e2e/guests.spec.ts`, `e2e/visibility.spec.ts` (the levels of a bundle for a guest, a user, an agent over MCP and the admin), `e2e/welcome.spec.ts`, `e2e/search-results.spec.ts` (the order of a hit, the line of the filters, the way back from a hit), `e2e/library/`, `e2e/welcome-seen.json` (the cookie of the first visit, for every test) | Playwright with axe, and the library they read |
@@ -293,10 +293,16 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `fina-s1-scp/`, `fina-s2-scp/` | copies of `fina-s1/` and `fina-s2/` with the map `x-okf-scp` of the Structured Concept Profile; shared pages share their concept id |
 | `fina-s1-scp-de/`, `fina-s2-scp-de/` | German translations of `fina-s1-scp/` and `fina-s2-scp/` as parallel bundles, with the same paths, images, concept ids, revisions and relations and the root language `de` |
 | `fina-scp-combined/` | the four bundles above in one bundle, a folder for each, a shared page only once in the folder of the Fina S1, with a map for each former bundle in `maps/` |
-| `faulty-okf/`, `faulty-okf-no-index/`, `faulty-scp/`, `faulty-scp-copy/`, `faulty-scp-root/` | bundles that break OKF or the profile on purpose; each page names the findings it should raise |
 | `LICENSE-APACHE-2.0`, `THIRD-PARTY.md`, `README.md` | licence, origins and changes, how to show them |
-| `library.json` | a library file for `apps/bundle-viewer` with four folders, `../knowledge` and `../manuals` (collection) as further sources |
+| `library.json` | a library file for `apps/bundle-viewer` with five folders, `../faulty-examples` and `../manuals` (collections) as further sources |
 | `library-github.json` | the same library from GitHub, with the token in `OKF_SOURCE_OKFMONO` |
+
+## `faulty-examples/`
+
+| File | What |
+| --- | --- |
+| `faulty-okf/`, `faulty-okf-no-index/`, `faulty-scp/`, `faulty-scp-copy/`, `faulty-scp-root/` | bundles that break OKF or the profile on purpose; each page names the findings it should raise, CC BY 4.0 |
+| `README.md` | what each breaks, how to show them, the licence |
 
 ## Tests
 
@@ -362,7 +368,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `tests/sources.test.ts` | from a list of sources to the index |
 | `tests/backup.test.ts` | the backup service once, its restore, the archives kept while backups fail |
 | `tests/styles.test.ts` | the style sheet compiled with the Tailwind CLI, also with fonts and variants |
-| `tests/knowledge.test.ts` | the bundles `knowledge/` and every bundle of `manuals/`, `henniokf-publishing` among them |
+| `tests/manuals.test.ts` | every bundle of `manuals/`: OKF 0.3, no finding, complete front matter, every page in its `index.md` |
 | `tests/pipeline.test.tsx` | from a directory of bundles to a rendered page |
 
 `test-support/plugins/measure.ts` measures standalone delivery under concurrent load.

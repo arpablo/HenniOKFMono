@@ -1,6 +1,5 @@
 /*
- * The welcome page, the landing page of the OKF Viewer
- * (`knowledge/apps/bundle-viewer.md`). Every colour, font and corner comes
+ * The welcome page, the landing page of the OKF Viewer. Every colour, font and corner comes
  * from the tokens of the style variant that applies; there is no colour value
  * here. Every class begins with `welcome`. What moves stands under
  * `.welcome-js` or in an animation that `prefers-reduced-motion` stops.

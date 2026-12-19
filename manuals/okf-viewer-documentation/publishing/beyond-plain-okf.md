@@ -1,0 +1,119 @@
+---
+type: Guide
+title: Beyond plain OKF
+description: Maps, hazards, embeds, skills, plugins and the OKF Structured Concept Profile, with the few lines each needs in a bundle.
+tags: [publishing, extensions, maps, hazards, embeds, skills, profile]
+generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+---
+
+# A few lines more
+
+Plain OKF already gives you a lot. A few extra lines in your files unlock
+reading paths, safety messages, shared text, plugins and lasting ids.
+
+# Extensions in short
+
+The viewer shows every OKF bundle. **Extensions** do more for pages of a
+certain type or with a certain key. Your bundle stays plain OKF. Another
+reader shows such a page as any other page and an embed as the link it
+is. The admin switches each extension on or off under the gear, then
+**Extensions**. All are on until switched off.
+
+![The extensions with their switches](../images/extensions.png)
+
+| Extension | You write | Readers get |
+| --- | --- | --- |
+| Maps | a page of the type `OKF-Map` | another table of contents, opened from its card on the start page of the bundle |
+| Hazards | a page of the type `OKF-Hazard`, or a block `warning` in a text | a safety box on every page the hazard belongs to, and a list of the bundle's hazards |
+| Embeds | a link with the title `embed`, alone in its paragraph | the text of the linked page in its place |
+| Skills and plugins | pages of the types `OKF-Skill` and `OKF-Plugin` | plugins for Claude Code and Codex, ready to install |
+| Structured Concept Profile | the key `x-okf-scp` | the panel Concept with copies, translations, relations and newer revisions |
+
+The bundle **Extension types of the OKF Viewer** specifies the types and
+the embed. The bundle **OKF Structured Concept Profile** specifies the
+profile. These pages describe each extension for readers:
+[Maps](../guests/maps.md), [Hazards](../guests/hazards.md),
+[Embeds](../guests/embeds.md), [Plugins from skills](../agents/plugins.md)
+and [Concepts with an id](../guests/concepts.md).
+
+# A map
+
+A map is a second order of your pages, such as a reading path for
+beginners beside the folder structure. Its body is a nested list of
+links.
+
+```markdown
+---
+type: OKF-Map
+title: Your first espresso
+description: The pages a new owner needs, in the order they need them.
+---
+
+# Your first espresso
+
+* [Unpacking](setup/unpacking.md)
+* [Filling the tank](operation/filling.md)
+  * [Water hardness](operation/water-hardness.md)
+```
+
+# A hazard
+
+A hazard is a safety message with a level: `danger`, `warning`,
+`caution` or `notice`. As a page of its own it can belong to many pages.
+
+```yaml
+---
+type: OKF-Hazard
+title: Risk of scalding from steam
+description: Hot milk sprays out if the wand leaves the milk while steam runs.
+x-okf-hazard:
+  level: warning
+---
+```
+
+A page names its hazard with a link in its text, or with the relation
+`has-hazard` of the profile. For a message used only once, a fenced block
+with the info string `warning` in the text is enough. The admin chooses
+how the boxes look: subtle, or after ISO 3864 or ANSI Z535.6
+([The library](the-library.md)).
+
+# An embed
+
+An embed writes a text once and shows it in many places, such as a
+safety note in every step that needs it.
+
+```markdown
+[Hot surface](../safety/hazards/hot-surface.md "embed")
+```
+
+The link stands alone in its paragraph. It may name a section with an
+anchor. Embeds reach pages of the same bundle, at most three levels
+deep. Readers switch between **Resolved**, the text set in, and
+**Source**, the link as written.
+
+# Skills and plugins
+
+A skill is a page of instructions for an agent, of the type `OKF-Skill`.
+A bundle with skills gives a plugin named after the bundle. A page of the
+type `OKF-Plugin` that links skills gives a plugin of its own. The
+viewer builds the plugins from the bundle, with no build step on your
+side, and offers them once an admin approved them
+([Agents and plugins](agents-and-plugins.md)).
+
+# Concepts with an id
+
+The **OKF Structured Concept Profile** gives a page a lasting identity:
+a concept id (a URN), a revision and a language. Declare it in the
+root `index.md` and give pages their ids.
+
+```yaml
+x-okf-scp:
+  profile: "0.2"
+  lang: en
+```
+
+The panel Concept then shows where the same concept stands in other
+bundles, its translations, its relations such as `variant-of` or
+`part-of`, and a notice when a higher revision exists elsewhere. Comments
+stay with a page when it moves within its bundle. This pays off when you
+publish variants of one manual, or the same bundle in several languages.

@@ -779,7 +779,7 @@ describe("the folders in the data directory", () => {
 
 // Reading every example bundle takes seconds on a slow machine.
 describe("the examples", { timeout: 30_000 }, () => {
-  it("are one library of twenty-one bundles in four folders, the bundles of the repository among them", async () => {
+  it("are one library of twenty-one bundles in five folders, the bundles of the repository among them", async () => {
     process.env.OKF_LIBRARY = path.join(__dirname, "../../../examples/library.json");
     process.env.OKF_DATA = tempDir("bundle-viewer-examples");
     const state = await currentLibrary();
@@ -797,17 +797,14 @@ describe("the examples", { timeout: 30_000 }, () => {
       "fina-s2-scp",
       "fina-s2-scp-de",
       "fina-scp-combined",
-      "henniokf-manual",
-      "henniokf-publishing",
-      "henniokf-quickstart",
-      "introducing-henniokf",
-      "knowledge",
+      "introducing-okf-viewer",
       "okf-acme-retail",
       "okf-crypto-bitcoin",
       "okf-ga4",
       "okf-review-skills",
       "okf-stackoverflow",
       "okf-structured-concept-profile",
+      "okf-viewer-documentation",
       "okf-viewer-extensions",
     ]);
     const tree = new FolderTree(state.folders, new Set(state.bundles.map((b) => b.slug)));
@@ -925,7 +922,7 @@ describe("the examples", { timeout: 30_000 }, () => {
     expect(file.errors).toEqual([]);
     expect(file.sources.map((s) => [s.id, s.kind])).toEqual([
       ["examples", "git"],
-      ["knowledge", "git"],
+      ["faulty", "git"],
       ["manuals", "git"],
     ]);
     const local = parseLibraryFile(

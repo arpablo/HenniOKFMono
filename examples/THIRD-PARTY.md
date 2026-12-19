@@ -55,12 +55,3 @@ folder of the Fina S1. The texts and images of the pages are unchanged.
 The German pages carry the language `de` in the map `x-okf-scp`. The
 `index.md` files, the four maps in `maps/` and the log were written for
 this repository.
-
-## The faulty bundles
-
-The folders `faulty-okf/`, `faulty-okf-no-index/`, `faulty-scp/`,
-`faulty-scp-copy/` and `faulty-scp-root/` were written for this
-repository and are licensed under the Creative Commons Attribution 4.0
-International License (CC BY 4.0),
-https://creativecommons.org/licenses/by/4.0/. They break the rules on
-purpose.

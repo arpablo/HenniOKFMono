@@ -32,7 +32,13 @@ import { cleanUp, setIndex, tempDir } from "../test-support/helpers";
  */
 
 const EXAMPLES = fileURLToPath(new URL("../examples", import.meta.url));
+const FAULTY_EXAMPLES = fileURLToPath(new URL("../faulty-examples", import.meta.url));
 const NAMES = ["fina-s1-scp", "okf-review-skills", "faulty-scp"];
+
+/** The directory of a bundle of NAMES. */
+function dirOf(name: string): string {
+  return path.join(name.startsWith("faulty-") ? FAULTY_EXAMPLES : EXAMPLES, name);
+}
 
 let restore: (() => void) | null = null;
 afterEach(() => {
@@ -43,14 +49,11 @@ afterEach(() => {
 
 function build(on?: readonly string[]) {
   const dir = tempDir("extensions");
-  restore = setIndex(
-    dir,
-    Object.fromEntries(NAMES.map((name) => [name, path.join(EXAMPLES, name)])),
-  );
+  restore = setIndex(dir, Object.fromEntries(NAMES.map((name) => [name, dirOf(name)])));
   const locations = NAMES.map((name) => ({
     name,
     directory: name,
-    root: path.join(EXAMPLES, name),
+    root: dirOf(name),
     source: "",
     location: name,
     commit: null,
@@ -99,7 +102,7 @@ describe("the register", () => {
 
 describe("the reader", () => {
   const read = (name: string, on: readonly string[]) =>
-    readBundle(path.join(EXAMPLES, name), name, {
+    readBundle(dirOf(name), name, {
       extensions: extensionSet(on),
       readers: [scpReader],
     });

@@ -37,28 +37,20 @@ npm run test:e2e   # the browser tests
 ```
 
 The library file names the sources and the folders with their bundles,
-flat or as an outline; the handbook describes it with examples in
-[`manuals/henniokf-manual/installation/start-configuration.md`](manuals/henniokf-manual/installation/start-configuration.md),
-the code in [`knowledge/apps/bundle-viewer.md`](knowledge/apps/bundle-viewer.md).
+flat or as an outline. The documentation describes it with examples in
+[`manuals/okf-viewer-documentation/getting-started/configuration.md`](manuals/okf-viewer-documentation/getting-started/configuration.md).
 
 [`INSTALL.md`](INSTALL.md) puts the OKF Viewer on a VPS with Docker and
 Traefik, step by step.
 
-The folder [`knowledge/`](knowledge/index.md) is an OKF bundle that
-explains the structure and the packages of this repository, for people and
-for language models. Start with
-[`knowledge/guide/start-here.md`](knowledge/guide/start-here.md).
-
-The folder [`manuals/`](manuals/) holds more bundles for the people
-who use the viewer: the OKF Viewer Quickstart
-([`henniokf-quickstart`](manuals/henniokf-quickstart/index.md)), the viewer
-and OKF in plain words for beginners, the OKF Viewer Manual
-([`henniokf-manual`](manuals/henniokf-manual/index.md)), the handbook for
-guests, users, admins and language models, with the quick installation
-and the installation with Docker, the article Introducing the OKF Viewer,
-the draft of the OKF Structured Concept Profile and the types of the
-extensions of the viewer, `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and
-`OKF-Hazard`.
+The folder [`manuals/`](manuals/) holds four OKF bundles. The OKF Viewer
+Documentation ([`okf-viewer-documentation`](manuals/okf-viewer-documentation/index.md))
+starts with the installation and then serves guests, signed-in users,
+agents, admins and publishers. Introducing the OKF Viewer
+([`introducing-okf-viewer`](manuals/introducing-okf-viewer/index.md)) holds
+two articles on how the viewer came about. The other two are the draft of
+the OKF Structured Concept Profile and the types of the extensions of the
+viewer, `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`.
 
 Licensed under the Apache License 2.0; see [LICENSE](LICENSE) and
 [NOTICE](NOTICE).

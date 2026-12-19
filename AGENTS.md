@@ -3,11 +3,11 @@
 Rules and state of knowledge for working in this repository, for people and
 agents alike. This file records how work is done here and shows where the
 rest of the knowledge is. What is not needed for every task lies under
-`context/` and `knowledge/` and is read only when the task requires it.
+`context/` and is read only when the task requires it.
 
 ## Status
 
-Status 2026-12-17: **one application with accounts, the comment mode, MCP, style variants, plugins from the skills of bundles, hazards and embeds.** The packages
+Status 2026-12-19: **one application with accounts, the comment mode, MCP, style variants, plugins from the skills of bundles, hazards and embeds.** The packages
 `@okfmono/okf`, `@okfmono/okf-scp`, `@okfmono/okf-sources`, `@okfmono/okf-index` and
 `@okfmono/okf-react` (with the shared components and a style sheet for
 Tailwind CSS 4), `@okfmono/okf-styles` (the style variants and fonts), `@okfmono/okf-plugins` (plugins for Claude Code and Codex from the skills of a bundle), `@okfmono/okf-embeddings` (a semantic search with a local embedding model, off without `OKF_EMBEDDING_MODEL`), and `@okfmono/okf-accounts`, `@okfmono/okf-comments`,
@@ -22,9 +22,10 @@ changed by the admin, sorted into folders. It has a tag
 cloud, the graph view, sign-in, comments, `/users`, `/mcp`, `/plugins`, embeds of one page in another, the style
 variants an admin chooses at `/settings/styles` and the extensions the admin
 switches at `/settings/extensions`; `examples/`
-holds twelve example bundles and five that break the rules on purpose.
-The bundle `knowledge/` explains the repository; `manuals/` holds a
-quickstart, a manual, a guide for publishers and an article for the people who use the viewer. Details in
+holds twelve example bundles, `faulty-examples/` five that break the
+rules on purpose.
+`manuals/` holds the documentation of the viewer, two articles that
+introduce it, and two specifications. Details in
 `context/status.md`, open points below.
 
 ## What this repository is
@@ -57,15 +58,15 @@ compiles them along with its own code.
 | `packages/okf-mcp/` | the MCP server over the index, with skills, for agents with an API key |
 | `packages/okf-next/` | accounts, comments, style variants, MCP and plugins in Next.js: the environment, server actions, the pages as server components, the routes of the accounts, of the style variants, of MCP and of the plugins |
 | `apps/bundle-viewer/` | the web application that shows the bundles from the sources and folders of its library in the data directory, seeded from a library file (`OKF_LIBRARY`) or one bundle (`OKF_BUNDLE`), with the photos of the welcome page in `public/illustrations/`, Vitest in `test/` and Playwright in `e2e/` |
-| `examples/` | twelve example bundles (four of the OKF project, `fina-s1` and its variant `fina-s2` without keys `x-`, their copies `fina-s1-scp` and `fina-s2-scp` with the Structured Concept Profile, and the German translations of these, `fina-s1-scp-de` and `fina-s2-scp-de`, the four in one bundle, `fina-scp-combined`, and `okf-review-skills` with three skills for reviewing a bundle), five bundles `faulty-…` that raise the findings on purpose, their licences and origins, `library.json` for the library with `knowledge/` and the bundles of `manuals/` in its folder Knowledge, and `library-github.json`, the same from GitHub |
-| `tests/` | tests across packages, the test of `examples/` and of `knowledge/` |
+| `examples/` | twelve example bundles (four of the OKF project, `fina-s1` and its variant `fina-s2` without keys `x-`, their copies `fina-s1-scp` and `fina-s2-scp` with the Structured Concept Profile, and the German translations of these, `fina-s1-scp-de` and `fina-s2-scp-de`, the four in one bundle, `fina-scp-combined`, and `okf-review-skills` with three skills for reviewing a bundle), their licences and origins, `library.json` for the library with the bundles of `faulty-examples/` in its folder Faulty bundles and those of `manuals/` in its folder Documentation, and `library-github.json`, the same from GitHub |
+| `faulty-examples/` | five bundles `faulty-…` that raise the findings on purpose, with their licence |
+| `tests/` | tests across packages, the test of `examples/` and of the bundles of `manuals/` |
 | `test-support/` | helpers shared by the tests |
-| `knowledge/` | the OKF bundle that explains the repository, entry `knowledge/index.md` |
-| `manuals/` | six more OKF bundles: `henniokf-quickstart` (beginners), `henniokf-manual` (every role, the installation), `henniokf-publishing` (a guide for people who publish their bundles with the viewer, with a comparison with Obsidian), `introducing-henniokf` (a series of three articles on the viewer, its extensions and the profile), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile) and `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`) |
-| `context/` | status, decisions, learnings, inventory |
+| `manuals/` | four OKF bundles: `okf-viewer-documentation` (getting started with the installation, then guests, signed-in users, agents, admins and publishers), `introducing-okf-viewer` (two articles in the style of Medium on how the viewer came about, with detail pages), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile) and `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`) |
+| `context/` | status, decisions, learnings, inventory, writing rules, the consumer rules of OKF, the finding codes, the package graph |
 | `docker/` | the image of the bundle viewer, Compose for a VPS and for Traefik, the backup; `INSTALL.md` at the root describes the installation |
 | `.github/workflows/` | the check on every push and pull request, and the image after a green check of `main` |
-| `.claude/skills/` | skills for agents: `vps-deploy` (updating the VPS), `article-writing` (the articles of `introducing-henniokf`) and `scp-bundle-authoring` (bundles with the OKF Structured Concept Profile) |
+| `.claude/skills/` | skills for agents: `vps-deploy` (updating the VPS), `article-writing` (the articles of `introducing-okf-viewer`) and `scp-bundle-authoring` (bundles with the OKF Structured Concept Profile) |
 
 Working files of agents belong in a scratch directory outside the
 repository.
@@ -82,49 +83,31 @@ requires it:
 | `context/decisions.md` | the decisions of the user (numbered, with date) and the unconfirmed determinations of Claude | you change a determination, want to ask a question that may be decided already, or enter a new decision |
 | `context/inventory.md` | every module and test file and what it holds | you look for a function or build something that may exist already |
 | `context/writing-rules.md` | the binding rules for prose: no dashes, no semicolons, no colons in articles, sentence length, phrases to avoid, tone | you write or rewrite a page of a bundle, `README.md` or `INSTALL.md` |
+| `context/consumer-rules.md` | every consumer rule of OKF v0.3, numbered as the tests name them, with how the packages handle it | you change the reading core or a test names a rule number |
+| `context/findings.md` | every finding code with severity, rule and label | you add or change a finding code |
+| `context/package-graph.md` | the packages in layers, which may import which, their outside dependencies | you add a package or an import between packages |
 
 New learnings go into `context/memory.md`, new decisions into
 `context/decisions.md`, a new status into `context/status.md`, not here.
 Here only the date in the section "Status" changes.
 
-## The bundle `knowledge/`
+## The bundles of `manuals/`
 
-`knowledge/` is an OKF 0.3 bundle that explains the structure and the
-packages of this repository, for people and for other language models.
-**It is not loaded with this file.** Read it when needed, first the
-`index.md` of a folder, then the page:
-
-| Task | Read first |
-| --- | --- |
-| overview of everything | `knowledge/index.md`, then `knowledge/guide/start-here.md` |
-| where a file lies, which package may use which | `knowledge/structure/index.md` |
-| change or use a package | its page in `knowledge/packages/` |
-| change or run an application | its page in `knowledge/apps/` |
-| the behaviour behind a package (OKF, trust, sources, search) | `knowledge/concepts/index.md` |
-| a rule of OKF, a finding code, a test | `knowledge/reference/index.md` |
-| commands, checks, rules of the work | `knowledge/guide/working-in-the-repository.md` |
-
-Rules:
-
-- The bundle describes how the repository **is**. When a module, an
-  export, a behaviour, a command or the structure changes, the affected
-  page changes along, its `generated.at` is updated and `knowledge/log.md`
-  gets an entry.
-- Every page except `index.md` and `log.md` has front matter with `type`,
-  `title`, `description`, `tags` and `generated`, and its line in the
-  `index.md` of its folder. An `index.md` below the root has no front
-  matter. `tests/knowledge.test.ts` reads the bundle with `@okfmono/okf`
-  and fails on any finding, a page missing from its `index.md`, or
-  incomplete front matter.
-- A finding code that is added gets its row in
-  `knowledge/reference/findings.md`.
-- Names of a network, domains and paths of a single computer stand only as
-  placeholders (`<subdomain>.<domain>`).
+`manuals/` describes the viewer as it **is**, for the people who use it.
+When a behaviour, a page, a setting or a command of the viewer changes,
+the affected page of `okf-viewer-documentation` changes along, its
+`generated.at` is updated and its `log.md` gets an entry. Every page
+except `index.md` and `log.md` has front matter with `type`, `title`,
+`description`, `tags` and `generated`, and its line in the `index.md` of
+its folder. `tests/manuals.test.ts` reads every bundle there and fails on
+any finding. A finding code that is added gets its row in
+`context/findings.md`. Names of a network, domains and paths of a single
+computer stand only as placeholders (`<subdomain>.<domain>`).
 
 ## Way of working
 
 - **Language:** with the user German. Every file of the repository is
-  English: code, comments, identifiers, `knowledge/`, `context/`, commit
+  English: code, comments, identifiers, `manuals/`, `context/`, commit
   messages. German stands only in `packages/okf-react/src/labels-de.ts`
   and in `apps/*/src/i18n/de.ts`.
   File names lowercase, with hyphens.
@@ -136,7 +119,7 @@ Rules:
   documentation or code, statements about a package against its code,
   statements about OKF against https://okf.md.
 - **Layers.** A package depends only on packages below it
-  (`knowledge/structure/package-graph.md`). What belongs to an application
+  (`context/package-graph.md`). What belongs to an application
   (environment, routes, its own records, style) stays out of the
   packages; a package receives it as arguments or through a configuration.
   Accounts, comments and MCP are packages since decision 16.

@@ -1,0 +1,92 @@
+---
+type: Guide
+title: The tools
+description: Every tool of the MCP server, for reading, concepts with an id, hazards, embeds and comments, with the resource and the skill.
+tags: [agents, mcp, tools, reference]
+generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+---
+
+# What the server offers
+
+The MCP server of the OKF Viewer keeps its list of tools short on
+purpose. Small models choose better among a few strong tools, so each
+tool does a whole step. Here is every one of them.
+
+# Reading
+
+| Tool | What it gives |
+| --- | --- |
+| `list_bundles` | the bundles: slug, title, description, OKF version, number of pages, conformance, licence, and the OKF Structured Concept Profile where a bundle declares it |
+| `search` | a shortlist of pages with route, title, type, an excerpt and the trust tier, never the whole text. With `query` the full-text search over title, description, tags and text. Without `query` the pages under the filters, by title. Filters are `bundle`, `type`, `tags` (every one of them) and `current` (no deprecated pages). At most 50 hits. Its description names the bundles, the types and the most frequent tags the agent may see, so that a model takes the values of the filters from there |
+| `bundle_overview` | the map of a bundle: title, description, OKF version, profile, the number of pages and concepts, the types and tags with their counts, the findings per severity and the conformance, the number of maps and hazards, and the folders and pages in reading order with their routes |
+| `read_page` | the whole file of a page with its facts: kind, type, status, trust tier, due for review, replacement, tags, links in and out, `siblings` (the other pages of its folder), `sections` (the headings of its body with id, words and depth), and for a concept with an id its `concept` (see below), `hazards`, the hazards that belong to the page, each with level, title, description and route, and `embeds`, the pages whose text the page takes in. With `section`, the id or the words of a heading, `text` holds only that section. With `resolved: true` also `resolved`, the body with those texts set in |
+| `recent_changes` | the pages changed last, by `generated.at` or the `timestamp` in its place, the latest first, of every bundle or one, with `since` and at most 50 pages |
+| `list_findings` | what a bundle does not follow of OKF or of the profile: per finding the code, severity, rule, file, route, line and text, narrowed by `severity`, `code` or `route` |
+| `find_concept` | every page that carries a concept id, in every bundle, the highest revision first |
+| `bundle_maps` | the maps of a bundle with their entries in order and nested |
+| `bundle_hazards` | the hazards of a bundle, the gravest first, each with its level and the pages it applies to |
+
+These nine tools only read. A page is addressed by the slug of its bundle and
+its **route**, as `search` and `bundle_overview` give it; the start page
+of a bundle has the empty route.
+
+# Concepts with an id
+
+A bundle can follow the OKF Structured Concept Profile. Its pages then
+carry a concept id, a URN such as `urn:uuid:...`, with a revision and a
+language. For such a page `read_page` gives `concept` with these fields:
+
+| Field | What it holds |
+| --- | --- |
+| `id`, `revision`, `lang` | the id, the revision and the language |
+| `relations` | the relations to other pages by name, such as `variant-of`, `has-variant`, `contains` or `part-of`, each with bundle, route and title |
+| `copies` | the same id in the same language in other bundles |
+| `translations` | the same id in other languages |
+| `newerRevision` | a page of a higher revision, or null |
+
+A copy with the same id, language and revision says the same as the page.
+A variant describes another product or case. `find_concept` finds every
+page of an id, and `bundle_maps` gives the maps of a bundle, such as a
+reading path.
+
+# Hazards
+
+A page of the type `OKF-Hazard` is a safety message with a level, `danger`,
+`warning`, `caution` or `notice`. It belongs to a page that names it with
+the relation `has-hazard` or links it in its text. `read_page` lists these
+hazards under `hazards`, the gravest first. An agent that answers from
+such a page names them. `bundle_hazards` gives every hazard of a bundle.
+
+# Embeds
+
+A page can take in the text of another page with a link of the title
+`embed` that stands alone in its paragraph. `read_page` lists these pages
+under `embeds`, each with route, title, the section if only one is meant
+and the line of the link. `text` is always the file as written.
+
+With `resolved: true` the answer also holds `resolved`, the body with the
+embedded texts set in. Each text stands between the comments
+`<!-- embed: <file> -->` and `<!-- /embed: <file> -->`. What stands
+between them belongs to that file. An agent cites it with the route of
+that page and writes a comment on it there.
+
+# Comments
+
+| Tool | What it does |
+| --- | --- |
+| `list_comments` | the comments on the pages, the latest change first, by `bundle`, `route` and `state` (`open` by default, `archived`, `all`), with `limit` (at most 50) and `offset`; each with page, place, state, author, text and replies |
+| `get_comment` | one comment by its number |
+| `reply_to_comment` | a reply to a comment |
+| `comment_on_page` | a new comment on a whole page |
+
+So an API key does not only read: with `comment_on_page` and
+`reply_to_comment` the agent writes comments and replies, as its own
+account, and its name stands at them. It never changes a page.
+Archiving and reopening are left to an admin; no tool does them.
+
+# The resource and the skill
+
+Each page is also a resource `okf://page/<bundle>/<route>` with the
+Markdown file. The server brings the skill **okf-reading**, which says how
+to find, read and cite pages, report trust, and take part in the
+comments.

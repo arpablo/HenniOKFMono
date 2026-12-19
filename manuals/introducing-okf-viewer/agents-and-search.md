@@ -1,0 +1,176 @@
+---
+type: Article
+title: "My AI Agent Asked Whole Questions. My Search Expected Keywords."
+description: "How the OKF Viewer opened its library to AI agents over the Model Context Protocol, and why that pushed its search from keywords toward meaning."
+tags: [okf, mcp, agents, search, embeddings, rag]
+generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+---
+
+![A steel tray with a stack of index cards, one card lifted, a magnifying glass with a walnut handle beside it](images/photo-tray.jpg)
+
+The pitch of the Open Knowledge Format is knowledge for people and
+machines. After the [first article](from-obsidian-to-a-viewer.md), my
+viewer served people well. Machines still had to read the raw files.
+
+A raw file loses a lot on the way to an AI assistant. The bundle knows
+which page is current, who checked it and what replaced it. Paste one page
+into a chat, and all of that context stays behind.
+
+So the next step was obvious. Give AI agents their own door into the same
+library. This article tells how that door works, and why agents showed
+me that my search was built for the wrong kind of question.
+
+# A door made for agents
+
+The door is the [Model Context Protocol](glossary.md#mcp), MCP for short.
+It is an open standard that lets an AI assistant use tools that another
+application offers. Claude Code, Codex and many other clients speak it.
+
+The OKF Viewer serves MCP at the address `/mcp`. An agent that connects
+there gets a set of tools for reading the library. It does not get files.
+It gets answers that already carry the meaning of OKF.
+
+Here is what that means in practice. When an agent reads a page with the
+tool `read_page`, it gets the text and the facts around it. The type, the
+status, the [trust tier](glossary.md#trust-tier), the review date, the
+page that replaces it, its tags and its links. A deprecated definition
+arrives marked as deprecated, together with the page that replaces it.
+
+The core tools only read.
+
+| Tool | What the agent gets |
+| --- | --- |
+| `list_bundles` | the bundles of the library, with title, version and size |
+| `search` | a short ranked list of pages, never their whole text |
+| `bundle_overview` | the map of one bundle, with its types, tags and folders |
+| `read_page` | one page with its facts, or a single section of a long page |
+| `recent_changes` | the pages that changed last |
+| `list_findings` | what a bundle does not follow of OKF |
+
+I kept the list short on purpose. Small models choose better among a few
+strong tools than among many weak ones. A few more tools appear when the
+admin switches on an extension, for example `bundle_hazards` for the
+safety messages of a manual.
+
+The [details on MCP](details/mcp.md) list them all, with the four tools for
+comments.
+
+# Every agent has an account
+
+I did not want an anonymous door. An agent connects with an
+[API key](glossary.md#api-key), and every key belongs to an account with
+the role agent. The admin creates that account in the viewer, like an
+account for a person.
+
+That turned out to be a nice side effect. The agent shows up in the user
+management like everybody else. When it answers a comment, its name
+stands next to its words. When I revoke its key, the door closes at once.
+
+The server also hands the agent a short skill on how to read well. Cite
+every statement with its bundle and page. Report the trust tier in the
+words of the standard. Never call a page true or approved. When the
+bundles do not answer a question, say so and stop.
+
+# Agents ask whole questions
+
+Picture an agent connected to a library with the manual of an espresso
+machine. You ask it something the manual can answer.
+
+> How often do I need to descale the espresso machine?
+
+Agents often pass a question like that to the tool `search` as it
+stands, whole sentence and all.
+
+My search had been built for people. People type two or three keywords.
+The search found pages that contain every word you typed, and that works
+well for "descaling interval". It works badly for a sentence. No page
+contains "how", "often", "do", "I", "need", "to" and "descale" together.
+So the search found nothing, and an agent may well conclude that the
+library knows nothing about descaling.
+
+The knowledge was there. The search just expected a different kind of
+question.
+
+# Step one, let the search be forgiving
+
+The first fix was small. When too few pages contain every word, the
+search now lets pages follow that contain any of the words. Filler words
+like "how" or "the" are left out, in English and in German, so the
+words that carry the meaning decide the ranking. A phrase in quotes is
+still searched as a whole.
+
+The tool also tells the agent which mode it used, all words or any word.
+That way the agent knows how strict the hits are.
+
+People benefit too. The search page of the viewer uses the same fallback
+and says so in a line above the hits.
+
+![The search page of the OKF Viewer with its hits and the filters](images/search-results.png)
+
+# Step two, search by meaning
+
+The forgiving search fixed the empty results. It did not fix a deeper
+problem. Words are not meaning.
+
+An agent might ask about "removing limescale" while the manual says
+"descaling". It might ask in German about an English bundle. A keyword
+search cannot bridge that, however forgiving it is.
+
+This is where the idea behind RAG comes in. RAG stands for retrieval
+augmented generation. A system first retrieves the passages that are
+closest to a question, then a language model writes an answer from them.
+The viewer does the first half. The agent, which is already a language
+model, does the second.
+
+For the retrieval I added a [semantic search](details/semantic-search.md).
+A small embedding model turns every passage of every page into a list of
+numbers that describes its meaning. Passages with a similar meaning get
+similar numbers, also across languages. A question goes through the same
+model, and the closest passages win.
+
+I chose a model that runs on the server itself, a small multilingual
+model called multilingual E5 Small. No text leaves the server, and no
+external service is needed.
+
+The search of the agent now asks both. The keyword search gives one
+ranking, the meaning gives another, and a simple method called reciprocal
+rank fusion merges the two. A page that ranks high in both lands on top.
+The tool then reports the mode hybrid.
+
+# Did it help?
+
+We measured it with 34 test questions, each asked within its own bundle,
+and counted a hit when the right page was among the first five.
+
+| Questions | Keywords alone | Keywords and meaning |
+| --- | ---: | ---: |
+| 19 questions used while building it | 16 found | 18 found |
+| 10 questions kept back for the test | 7 found | 10 found |
+
+The one question that still fails asks for a literal concept id, a
+string of letters that has no meaning to find. For that, the keyword
+search remains the right tool.
+
+# Off until you want it
+
+The semantic search is off by default. An admin switches it on with one
+setting, `OKF_EMBEDDING_MODEL`. The viewer then fetches the model at the
+first start, computes the vectors in the background and shows the state
+on its settings page. Until the vectors are ready, the agent simply gets
+the keyword search.
+
+I made it optional because it costs memory and time on the server, and a
+small library of well tagged pages does fine without it.
+
+# What is open
+
+I have not measured the memory and the time it takes on a small server,
+or how it behaves in a library much larger than 800 pages. The semantic
+search serves agents only. The search page for people still searches by
+words.
+
+And the agent is only as good as the bundles behind it. If nobody wrote
+down how often to descale, no search will find it.
+
+If you want to try it with your own agent, the [installation](details/installation.md)
+and the [details on MCP](details/mcp.md) are the place to start.

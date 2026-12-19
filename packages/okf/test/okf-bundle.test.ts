@@ -14,7 +14,7 @@ import {
 /**
  * Reading a bundle: recognition, kinds of files, outline, links, the graph,
  * log and index files. The rule numbers are
- * those of the page "Consumer rules" of the knowledge bundle (`knowledge/reference/consumer-rules.md`).
+ * those of the list of consumer rules (`context/consumer-rules.md`).
  */
 
 afterEach(() => cleanUp());

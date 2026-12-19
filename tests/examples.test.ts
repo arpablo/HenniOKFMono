@@ -22,11 +22,12 @@ import { setIndex } from "../test-support/helpers";
  * Each is read with the reading core as an
  * application would; none carries an extension key `x-…` but the map
  * `x-okf-scp` of the profile in the copies and translations. The bundles
- * `faulty-…` break the rules on purpose, so that the findings can be seen
+ * `faulty-…` under faulty-examples/ break the rules on purpose, so that the findings can be seen
  * in the viewer; each raises the findings its pages name.
  */
 
 const EXAMPLES = fileURLToPath(new URL("../examples", import.meta.url));
+const FAULTY_EXAMPLES = fileURLToPath(new URL("../faulty-examples", import.meta.url));
 const BUNDLES = [
   "okf-acme-retail",
   "okf-ga4",
@@ -61,6 +62,20 @@ const TRANSLATED = [
 ] as const;
 const PROFILE_KEY = "x-okf-scp";
 
+/** The directory of an example bundle, faulty or not. */
+function dirOf(name: string): string {
+  return path.join(FAULTY.includes(name) ? FAULTY_EXAMPLES : EXAMPLES, name);
+}
+
+/** The folders of a directory. */
+function foldersOf(dir: string): string[] {
+  return fs
+    .readdirSync(dir, { withFileTypes: true })
+    .filter((e) => e.isDirectory())
+    .map((e) => e.name)
+    .sort();
+}
+
 /** Every file of a bundle, by its path in the bundle. */
 function filesOf(name: string): string[] {
   const dir = path.join(EXAMPLES, name);
@@ -79,13 +94,9 @@ function markdownFiles(dir: string): string[] {
 }
 
 describe("the example bundles", () => {
-  it("are the folders of examples/", () => {
-    const folders = fs
-      .readdirSync(EXAMPLES, { withFileTypes: true })
-      .filter((e) => e.isDirectory())
-      .map((e) => e.name)
-      .sort();
-    expect(folders).toEqual([...BUNDLES, ...FAULTY].sort());
+  it("are the folders of examples/ and faulty-examples/", () => {
+    expect(foldersOf(EXAMPLES)).toEqual([...BUNDLES].sort());
+    expect(foldersOf(FAULTY_EXAMPLES)).toEqual([...FAULTY].sort());
   });
 
   it.each(BUNDLES)("%s declares OKF 0.3 and is conformant", (name) => {
@@ -102,7 +113,7 @@ describe("the example bundles", () => {
   it.each([...BUNDLES, ...FAULTY])(
     "%s carries no key x- but those of the extensions",
     (name) => {
-      for (const file of markdownFiles(path.join(EXAMPLES, name))) {
+      for (const file of markdownFiles(dirOf(name))) {
         const fm = parseFrontMatter(fs.readFileSync(file, "utf8"));
         if (fm.state !== "ok") continue;
         const keys = Object.keys(fm.data).filter(
@@ -110,7 +121,7 @@ describe("the example bundles", () => {
         );
         // The block of a hazard stands only on a page of the type OKF-Hazard.
         const own = extensionType(fm.data.type) === "hazard" ? [HAZARD_KEY] : [];
-        expect(keys, path.relative(EXAMPLES, file)).toEqual(own);
+        expect(keys, path.relative(path.dirname(dirOf(name)), file)).toEqual(own);
       }
     },
   );
@@ -416,7 +427,7 @@ describe("the four bundles with the profile in one bundle", () => {
 
 /** The codes of the findings of a bundle read alone, each once and sorted. */
 function codesOf(name: string): string[] {
-  const bundle = readBundle(path.join(EXAMPLES, name), name, { readers: [scpReader] });
+  const bundle = readBundle(dirOf(name), name, { readers: [scpReader] });
   return [...new Set(bundle.findings.map((f) => f.code))].sort();
 }
 
@@ -514,16 +525,13 @@ describe("the faulty bundles", () => {
 
   it("raise the findings across bundles and the time in the index, and every other code", () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "okfmono-faulty-"));
-    const done = setIndex(
-      dir,
-      Object.fromEntries(FAULTY.map((n) => [n, path.join(EXAMPLES, n)])),
-    );
+    const done = setIndex(dir, Object.fromEntries(FAULTY.map((n) => [n, dirOf(n)])));
     try {
       buildIndex(
         FAULTY.map((name) => ({
           name,
           directory: name,
-          root: path.join(EXAMPLES, name),
+          root: dirOf(name),
           source: "",
           location: name,
           commit: null,

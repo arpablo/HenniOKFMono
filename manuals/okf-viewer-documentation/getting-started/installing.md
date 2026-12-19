@@ -1,0 +1,75 @@
+---
+type: Guide
+title: Installing it in five minutes
+description: The quick way from the source code with npm, to try the viewer or to look at your own bundles.
+tags: [installation, npm, quick-start]
+generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+---
+
+# What you get
+
+The viewer runs on your own computer at `http://localhost:3382`, with
+the example bundles and this documentation. It is the right way to try
+it, to develop a bundle, or to work on the code. To serve other people,
+take [Docker](docker.md) instead.
+
+# What you need
+
+- **Node.js 22 or newer**. `node --version` shows what you have.
+- **Git**, to fetch the code.
+- About 1 GB of free disk space.
+
+# Four commands
+
+```bash
+git clone https://github.com/<github-user>/<repository>.git okf-viewer
+cd okf-viewer
+npm ci
+npm run viewer
+```
+
+Then open `http://localhost:3382`.
+
+| Command | What it does |
+| --- | --- |
+| `git clone` | fetches the code into the folder `okf-viewer` |
+| `npm ci` | installs the dependencies exactly as the lock file names them |
+| `npm run viewer` | starts the viewer with the library of the examples |
+
+`npm run viewer` prints a **setup token** when it starts. That is the
+secret word with which you create the first admin, as
+[Your first ten minutes](first-admin.md) shows. To choose the word
+yourself, set `OKF_SETUP_TOKEN` before you start.
+
+# Your own bundles
+
+Give one path after `npm run viewer --`, counted from the folder you are
+in. The viewer works out what it is.
+
+| Path | What the viewer shows |
+| --- | --- |
+| a folder with an `index.md` | this one bundle, which the start page opens at once |
+| a folder with one bundle per subfolder | every bundle of it, as tiles |
+| a zip file | the bundle in it |
+| a library file ending in `.json` | sources and folders, as [The start configuration](configuration.md) describes |
+
+```bash
+npm run viewer -- examples/fina-s1          # one bundle
+npm run viewer -- ../my-handbooks           # a folder of bundles
+npm run viewer -- ../downloads/lamp.zip     # a zip file
+npm run viewer -- ../my-library.json        # a full configuration
+```
+
+> [!IMPORTANT]
+> The path only fills the library on the first start. After that the
+> admin changes sources and folders in the browser. Start with another
+> path, and the library is filled anew, while the old one is kept as
+> `library.previous.json`.
+
+# Good to know
+
+- Everything the viewer keeps lies in `apps/bundle-viewer/.data`.
+  Delete that folder to start from scratch.
+- Ctrl+C stops the viewer.
+- `npm run check` runs formatting, linting, the types and the unit
+  tests, and `npm run test:e2e` the browser tests.

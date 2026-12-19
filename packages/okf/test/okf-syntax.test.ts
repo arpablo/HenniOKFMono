@@ -10,7 +10,7 @@ import { parseTimestamp } from "@okfmono/okf/timestamp";
 /**
  * The syntax of OKF v0.3 that every file meets: the split and the parse of
  * the front matter (§4), the timestamps (§5) and the actors (§7). The rule
- * numbers are those of the page "Consumer rules" of the knowledge bundle (`knowledge/reference/consumer-rules.md`).
+ * numbers are those of the list of consumer rules (`context/consumer-rules.md`).
  */
 
 describe("front matter split (§4)", () => {

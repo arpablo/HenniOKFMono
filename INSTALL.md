@@ -305,7 +305,7 @@ Viewer for a restore. Check free space, restore the latest good backup,
 and repeat later withdrawals before switching the extension on again.
 
 See the [rehearsal of backup and recovery](test-support/plugins/recovery.md)
-for measurements and the [client instructions](manuals/henniokf-manual/llms/plugins.md)
+for measurements and the [client instructions](manuals/okf-viewer-documentation/agents/plugins.md)
 for changing versions.
 After a store exists, unsetting the flag also blocks downloads. Restore
 `1` and the original origin to resume. Keep the store and the flag together
@@ -600,7 +600,7 @@ T=$(openssl rand -hex 32) && touch /docker/okf-bundle-viewer/sources.env && sed 
 ```
 
 The workflow "Sync" of the repository calls `/sync` after every push to
-`main` that changes `examples/`, `knowledge/` or `manuals/`. It needs the repository
+`main` that changes `examples/` or `manuals/`. It needs the repository
 variable `OKF_SYNC_URL` (`https://<subdomain>.<domain>`) and the
 secret `OKF_SYNC_TOKEN` with the same word (GitHub: Settings → Secrets
 and variables → Actions); without them it does nothing.

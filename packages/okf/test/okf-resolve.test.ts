@@ -3,8 +3,8 @@ import { type BundleFiles, decideLink, resolve, toPathField } from "@okfmono/okf
 
 /**
  * The one resolver for links and path fields (§6, §6.2, §11.2). The rule
- * numbers are those of the page "Consumer rules" of the knowledge bundle
- * (`knowledge/reference/consumer-rules.md`).
+ * numbers are those of the list of consumer rules
+ * (`context/consumer-rules.md`).
  */
 
 const files = (legacy = false): BundleFiles => ({

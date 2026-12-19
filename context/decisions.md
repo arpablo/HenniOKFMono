@@ -613,6 +613,27 @@ On 2026-12-06:
     with its link and "Contents by" are removed. The breadcrumb leads to
     the bundle, and the cards of the maps on its start page open a map.
 
+100. **The documentation as two bundles** (2026-12-19). The user: the
+    bundle `knowledge/` goes, and AGENTS.md no longer points to it. The
+    rest of the documentation becomes two bundles in the style of Medium.
+    `manuals/introducing-okf-viewer`, "Introducing the OKF Viewer", holds
+    two articles, how the viewer came from Obsidian vaults and OKF 0.2,
+    and MCP with the search by meaning, with detail pages only for the
+    features they name. `manuals/okf-viewer-documentation`, "OKF Viewer
+    Documentation", starts with Getting started and the installation,
+    then has a folder each for guests, signed-in users, agents and
+    admins, and the guide for publishers. The quickstart, the manual,
+    the guide for publishers, the former articles and the four drafts for
+    Medium are removed. The two specifications stay bundles of their own.
+    The new bundle ids may break old links. The photos are generated anew
+    with Magnific. The library on the VPS follows.
+
+101. **The faulty bundles in `faulty-examples/`** (2026-12-19). The user
+    asked for a directory of their own. `examples/faulty/` would be read
+    as one broken bundle, because a collection makes a bundle of every
+    subfolder with Markdown. The user chose `faulty-examples/` beside
+    `examples/`, a source of its own with the folder Faulty bundles.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -2503,3 +2524,22 @@ The next determination gets the letters HA.
   semantic search. So the root `overrides` set `tar` 8.1.9 and `sharp`
   0.35.6, and the pin stays. Both overrides go once Transformers.js is
   updated.
+
+- **HZ. What of `knowledge/` survives** (2026-12-19, unconfirmed). The
+  tests of the reading core name the rule numbers of the page "Consumer
+  rules" and AGENTS.md the finding codes and the package graph. These
+  three pages move to `context/consumer-rules.md`, `context/findings.md`
+  and `context/package-graph.md`, without front matter. The rest of the
+  bundle is deleted. `tests/knowledge.test.ts` becomes
+  `tests/manuals.test.ts`, the folder Knowledge of the example library
+  becomes Documentation (id `documentation`), and the image no longer
+  copies `knowledge/`.
+- **IA. The documentation keeps the facts of the manual** (2026-12-19,
+  unconfirmed). The pages of `okf-viewer-documentation` take their facts
+  from the former manual and guide, checked against the labels of the
+  interface, such as "Page details" in place of "About the page", and
+  against the code where the new look changed them. Reference pages,
+  such as the tools of MCP, the settings and the start configuration,
+  keep their tables and get a short opening in the new tone. The folder
+  Features of the guide is dropped, its links lead to the pages by role.
+

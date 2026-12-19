@@ -11,12 +11,12 @@
       "tokenVariable": "OKF_SOURCE_OKFMONO"
     },
     {
-      "id": "knowledge",
+      "id": "faulty",
       "kind": "git",
       "url": "https://github.com/arpablo/HenniOKFMono",
       "ref": "main",
-      "path": "knowledge",
-      "layout": "bundle",
+      "path": "faulty-examples",
+      "layout": "collection",
       "tokenVariable": "OKF_SOURCE_OKFMONO"
     },
     {
@@ -38,7 +38,7 @@
     {
       "id": "okf-samples",
       "name": "OKF Samples",
-      "bundles": ["fina-s1", "fina-s2", "faulty-okf", "faulty-okf-no-index"]
+      "bundles": ["fina-s1", "fina-s2"]
     },
     {
       "id": "scp-samples",
@@ -49,21 +49,26 @@
         "fina-s1-scp-de",
         "fina-s2-scp-de",
         "fina-scp-combined",
-        "okf-review-skills",
+        "okf-review-skills"
+      ]
+    },
+    {
+      "id": "faulty-bundles",
+      "name": "Faulty bundles",
+      "bundles": [
+        "faulty-okf",
+        "faulty-okf-no-index",
         "faulty-scp",
         "faulty-scp-copy",
         "faulty-scp-root"
       ]
     },
     {
-      "id": "knowledge",
-      "name": "Knowledge",
+      "id": "documentation",
+      "name": "Documentation",
       "bundles": [
-        "knowledge",
-        "henniokf-quickstart",
-        "henniokf-manual",
-        "henniokf-publishing",
-        "introducing-henniokf",
+        "introducing-okf-viewer",
+        "okf-viewer-documentation",
         "okf-structured-concept-profile",
         "okf-viewer-extensions"
       ]
