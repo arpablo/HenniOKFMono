@@ -7,8 +7,9 @@
  *   @import "@okfmono/okf-styles/fonts.css";
  *   @import "@okfmono/okf-styles/variants.css";
  *
- * The one shipped variant, OKF, is the state of the tokens of the
- * components without any attribute; it applies without JavaScript. A
+ * The shipped variant OKF is the state of the tokens of the components
+ * without any attribute; it applies without JavaScript. Playground sets
+ * its tokens under `[data-style="playful"]`. A
  * custom variant sets its values as variables and attributes on `html`,
  * which `/style.js` writes before the first paint; the rules for those
  * attributes stand here.
@@ -54,6 +55,45 @@
   --radius-okf: 0.5rem;
   --radius-okf-lg: 0.75rem;
   --leading-okf-body: 1.625;
+}
+
+/*
+ * Playground: the blue of OKF on a ground with a breath of lavender, softer
+ * lines, heavier headings and large radii. Its accents beyond the blue
+ * (`--color-okf-play-*`) serve only the rules an application keeps for
+ * this variant; the components never read them.
+ */
+[data-style="playful"] {
+  --color-okf-canvas: oklch(98.6% 0.008 272);
+  --color-okf-surface: oklch(94.8% 0.026 268);
+  --color-okf-line: oklch(89% 0.026 268);
+  --color-okf-ink: oklch(25% 0.05 268);
+  --color-okf-text: oklch(35% 0.04 266);
+  --color-okf-muted: oklch(51% 0.03 266);
+  --color-okf-faint: oklch(66% 0.02 266);
+  --color-okf-accent: oklch(52% 0.21 264);
+  --color-okf-accent-hover: oklch(45% 0.2 264);
+  --color-okf-accent-soft: oklch(94% 0.045 264);
+  --color-okf-code: oklch(24% 0.04 268);
+  --color-okf-code-ink: oklch(94% 0.01 268);
+  --color-okf-human: #047857;
+  --color-okf-machine: oklch(52% 0.21 264);
+  --color-okf-unverified: oklch(51% 0.03 266);
+  --color-okf-lifecycle: oklch(50% 0.11 65);
+  --color-okf-error: oklch(50% 0.18 25);
+  --color-okf-warning: oklch(50% 0.11 65);
+  --color-okf-info: oklch(51% 0.03 266);
+  --color-okf-play-coral: oklch(71% 0.16 32);
+  --color-okf-play-sun: oklch(87% 0.15 92);
+  --color-okf-play-mint: oklch(83% 0.11 166);
+  --color-okf-play-lilac: oklch(77% 0.1 300);
+  --font-okf-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-okf-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-okf-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --radius-okf-sm: 0.625rem;
+  --radius-okf: 1rem;
+  --radius-okf-lg: 1.5rem;
+  --leading-okf-body: 1.65;
 }
 
 /*

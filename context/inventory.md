@@ -405,7 +405,12 @@ The viewer keeps the reading history in `apps/bundle-viewer/src/lib/reading-list
 The actions are in `src/app/reading-actions.ts` and the browser tests in
 `apps/bundle-viewer/e2e/reading-tools.spec.ts`.
 
-The token block of the variant OKF and the rules for the attributes of a custom variant live in `packages/okf-styles/src/variants.css`.
+The token blocks of the variants OKF and Playground and the rules for the attributes of a custom variant live in `packages/okf-styles/src/variants.css`.
+
+`src/app/playful.css` holds the rules of the variant Playground, all under
+`[data-style="playful"]`, and `src/components/play-art.tsx` the component
+`PlayArt` for its illustrations in `public/play/`, hidden in every other
+variant.
 
 The viewer stores the featured selection through `src/lib/featured.ts`. `src/app/settings/featured-action.ts` holds `chooseFeatured()` for Settings and `toggleFeatured()` for the button on the start page of a bundle.
 The settings form and home banner use `src/components/feature-settings.tsx`

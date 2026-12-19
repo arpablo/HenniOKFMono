@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { format } from "@okfmono/okf-react/i18n";
 import { EmptyNotice, NotConfiguredNotice } from "../components/notices";
 import { Panorama } from "../components/panorama";
+import { PlayArt } from "../components/play-art";
 import { BundleGrid, FolderGrid } from "../components/tiles";
 import { getTexts } from "../i18n/server";
 import { bundleAddress, LIBRARY_PHOTO } from "../lib/addresses";
@@ -63,10 +64,11 @@ export default async function StartPage({
       {feature ? (
         <Panorama bundle={feature} t={t} last={last} />
       ) : (
-        <div className="okf-masthead">
+        <div className="okf-masthead okf-masthead--library">
           {/* Decoration, unchanged, without an optimizer. */}
           <img src={LIBRARY_PHOTO} alt="" className="okf-masthead__image" />
           <span className="okf-masthead__veil" />
+          <PlayArt name="hero" />
           <div className="okf-masthead__body mx-auto max-w-okf-page px-4 py-16 md:px-6 md:py-28">
             <h1>{library.title ?? t.app.title}</h1>
             {n > 0 && (

@@ -670,6 +670,8 @@ export const okfDe: OkfLabels = {
     chosen: "Gewählt",
     sentences: {
       okf: "Hell und technisch mit einem blauen Akzent, in der Art von okf.md. Die Vorgabe.",
+      playful:
+        "Modern und verspielt: runde Karten, die sich heben, warme Akzente neben dem Blau und eigene Illustrationen.",
     },
     custom: "Eigene Variante",
     base: "Vorlage",

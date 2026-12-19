@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { BundleRow } from "@okfmono/okf-index/read";
 import type { Texts } from "../i18n/en";
 import { bundleAddress } from "../lib/addresses";
+import { PlayArt } from "./play-art";
 import { pieceOf } from "./tiles";
 
 /**
@@ -30,6 +31,7 @@ export function Panorama({
           <span className="okf-masthead__veil" />
         </>
       )}
+      {!image && <PlayArt name="hero" />}
       <div className="okf-masthead__body mx-auto max-w-okf-page px-4 py-14 md:px-6 md:py-20">
         <span className="okf-eyebrow block">{t.feature.label}</span>
         <h1 id="featured-title" className="mt-3 max-w-3xl">

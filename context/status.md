@@ -3,6 +3,21 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-19: the second layout, Playground
+
+A second shipped style variant, Playground (`playful`), stands beside OKF
+in `STYLES` of `@okfmono/okf-styles` with its token block in
+`variants.css` (decision 104, determination IC). The viewer keeps its
+pages and adds the rules of `apps/bundle-viewer/src/app/playful.css`, all
+under `[data-style="playful"]`: round heads as cards, lifting tiles,
+coloured chapter numbers, a floating header and the accents coral, sun,
+mint and lilac. Seven illustrations of its own lie in
+`apps/bundle-viewer/public/play/` and appear through `PlayArt` only under
+the variant. It is chosen like any variant, on `/settings/styles`, by a
+user for themselves, or with `OKF_STYLE=playful`. Folder tiles keep the
+image of the folder or the folder photo (decision 97). Open: tested in
+Chromium only, no dark variant.
+
 ## 2026-12-19: a series of five articles
 
 `introducing-okf-viewer` is a series of five articles for Medium

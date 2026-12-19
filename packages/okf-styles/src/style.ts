@@ -6,9 +6,11 @@ import { FONT_KEYS, font } from "./fonts";
  * The style variants of an application. Exactly one applies at a time, for
  * the whole application.
  *
- * One variant is shipped, OKF: the state of the tokens of the components
- * (`--color-okf-*`, `--font-okf-*`, `--radius-okf*`) without anything
- * set. A custom variant is a base (the shipped one) and the values that
+ * Two variants are shipped. OKF is the state of the tokens of the
+ * components (`--color-okf-*`, `--font-okf-*`, `--radius-okf*`) without
+ * anything set. Playground keeps the blue of OKF and adds round forms,
+ * warm accents and the illustrations an application shows only under it
+ * (`[data-style="playful"]`). A custom variant is a base (the shipped one) and the values that
  * differ from it; it acts as variables and attributes on the element
  * `html`.
  *
@@ -41,6 +43,12 @@ export const STYLES = [
     // What the rules of the variant fix and a custom variant can change; the
     // editor shows these values while nothing is set.
     base: { headingWeight: 600, radius: 12 },
+    presets: {} as Presets,
+  },
+  {
+    id: "playful",
+    name: "Playground",
+    base: { headingWeight: 700, radius: 24 },
     presets: {} as Presets,
   },
 ] as const;

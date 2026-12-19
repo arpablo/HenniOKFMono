@@ -9,6 +9,7 @@
 @import "@okfmono/okf-styles/fonts.css";
 @import "@okfmono/okf-styles/variants.css";
 @import "./home.css";
+@import "./playful.css";
 
 @source "./";
 @source "../components";

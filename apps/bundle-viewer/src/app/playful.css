@@ -1,0 +1,652 @@
+/*
+ * The style variant Playground (`data-style="playful"` on `html`): the
+ * same pages in round, lifted cards with warm accents beside the blue, and
+ * the illustrations of `public/play/`. Every rule here stands under that
+ * attribute, except the one that hides the illustrations in every other
+ * variant, so OKF stays as it is. The rules stand outside the layers on
+ * purpose: they win over the utilities on the elements.
+ *
+ * The tokens of the variant (colours, radii, `--color-okf-play-*`) stand
+ * in `@okfmono/okf-styles/variants.css`.
+ */
+
+/* The illustrations of the variant: hidden elsewhere, and therefore not fetched. */
+.okf-play-art {
+  display: none;
+}
+/* The frame of the sign in is no box of its own outside Playground. */
+.okf-play-auth {
+  display: contents;
+}
+
+:root[data-style="playful"] {
+  --play-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --play-shadow:
+    0 1px 2px color-mix(in oklab, var(--color-okf-ink) 6%, transparent),
+    0 12px 32px -12px color-mix(in oklab, var(--color-okf-accent) 28%, transparent);
+  --play-shadow-high:
+    0 2px 4px color-mix(in oklab, var(--color-okf-ink) 6%, transparent),
+    0 24px 48px -16px color-mix(in oklab, var(--color-okf-accent) 38%, transparent);
+  /* The ground of the illustrations, so that a card around one has no edge. */
+  --play-paper: #e2e9fd;
+  /* A head of a page as a card within the width of the page. */
+  --play-card-width: min(100% - 1.5rem, var(--container-okf-page) + 1.5rem);
+}
+
+:root[data-style="playful"] .okf-play-art {
+  display: block;
+}
+
+/* --- The ground and the frame ----------------------------------------------- */
+
+/* Soft spots of colour behind the page. */
+:root[data-style="playful"] body {
+  background:
+    radial-gradient(
+      40rem 28rem at 105% -5%,
+      color-mix(in oklab, var(--color-okf-play-lilac) 22%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      36rem 26rem at -10% 35%,
+      color-mix(in oklab, var(--color-okf-play-mint) 18%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      30rem 24rem at 90% 85%,
+      color-mix(in oklab, var(--color-okf-play-sun) 16%, transparent),
+      transparent 70%
+    ),
+    var(--color-okf-canvas);
+}
+
+/* The header: a floating bar with round ends over the page. */
+:root[data-style="playful"] header.okf-shell-header {
+  border: 0;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  padding: 0.5rem 0.5rem 0;
+}
+:root[data-style="playful"] header.okf-shell-header > div {
+  border: 1px solid color-mix(in oklab, var(--color-okf-line) 80%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-okf-canvas) 82%, transparent);
+  -webkit-backdrop-filter: saturate(1.5) blur(14px);
+  backdrop-filter: saturate(1.5) blur(14px);
+  box-shadow: var(--play-shadow);
+}
+@media (min-width: 48rem) {
+  :root[data-style="playful"] header.okf-shell-header {
+    padding: 0.85rem 1rem 0;
+  }
+  :root[data-style="playful"] header.okf-shell-header > div {
+    padding-block: 0.7rem;
+  }
+}
+:root[data-style="playful"] .site-brand {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+:root[data-style="playful"] .site-brand__mark {
+  border-radius: 0.5rem;
+  transition: transform 400ms var(--play-spring);
+}
+:root[data-style="playful"] .site-brand:hover .site-brand__mark {
+  transform: rotate(-12deg) scale(1.12);
+}
+
+/* The footer: a band of the four accents above it. */
+:root[data-style="playful"] body > footer {
+  position: relative;
+  border-top: 0;
+}
+:root[data-style="playful"] body > footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(100% - 3rem, var(--container-okf-page) - 3rem);
+  height: 5px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--color-okf-accent) 0 25%,
+    var(--color-okf-play-coral) 25% 50%,
+    var(--color-okf-play-sun) 50% 75%,
+    var(--color-okf-play-mint) 75%
+  );
+}
+
+/* --- Controls ----------------------------------------------------------------- */
+
+:root[data-style="playful"] :is(.okf-button, .okf-seek, .okf-seek button, .okf-views) {
+  border-radius: 999px;
+}
+:root[data-style="playful"] .okf-button {
+  transition:
+    transform 300ms var(--play-spring),
+    box-shadow 200ms,
+    background-color 150ms;
+}
+:root[data-style="playful"] .okf-button:hover {
+  transform: translateY(-2px);
+}
+:root[data-style="playful"] .okf-button--primary {
+  box-shadow: 0 8px 20px -8px color-mix(in oklab, var(--color-okf-accent) 70%, transparent);
+}
+:root[data-style="playful"] .okf-seek {
+  border-color: transparent;
+  background: var(--color-okf-canvas);
+  box-shadow: var(--play-shadow);
+}
+:root[data-style="playful"] .okf-seek:focus-within {
+  border-color: var(--color-okf-accent);
+}
+:root[data-style="playful"] .okf-views {
+  border: 0;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: var(--color-okf-surface);
+}
+:root[data-style="playful"] .okf-views a {
+  border-radius: 999px;
+}
+:root[data-style="playful"] .okf-views a + a {
+  border-left: 0;
+}
+:root[data-style="playful"] .okf-views a[aria-current="page"] {
+  background: var(--color-okf-accent);
+  color: #fff;
+  box-shadow: 0 4px 12px -4px color-mix(in oklab, var(--color-okf-accent) 70%, transparent);
+}
+
+/* The small label: a pill. */
+:root[data-style="playful"] .okf-eyebrow {
+  display: inline-block;
+  border-radius: 999px;
+  background: var(--color-okf-accent-soft);
+  padding: 0.2rem 0.7rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+}
+/* The accent rule: a round stroke. */
+:root[data-style="playful"] .accent-rule {
+  width: 3rem;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-okf-accent), var(--color-okf-play-lilac));
+}
+
+/* The heading of a part: a dot of colour before it, no line below. */
+:root[data-style="playful"] .okf-part {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin: 3.5rem 0 1.75rem;
+}
+:root[data-style="playful"] .okf-part h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 2rem;
+  font-weight: 700;
+}
+:root[data-style="playful"] .okf-part h2::before {
+  content: "";
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+  border-radius: 0.35rem;
+  background: var(--color-okf-play-sun);
+  transform: rotate(12deg);
+  box-shadow: 0.45rem 0.35rem 0 -0.15rem var(--color-okf-play-coral);
+}
+
+/* --- Tiles -------------------------------------------------------------------- */
+
+:root[data-style="playful"] ul:has(> li > .okf-tile) {
+  gap: 1.75rem;
+}
+:root[data-style="playful"] .okf-tile {
+  height: 100%;
+  border-radius: 1.75rem;
+  background: var(--color-okf-canvas);
+  padding: 0.75rem 0.75rem 1.4rem;
+  box-shadow: var(--play-shadow);
+  transition:
+    transform 450ms var(--play-spring),
+    box-shadow 300ms;
+}
+:root[data-style="playful"] .okf-tile:hover {
+  transform: translateY(-6px) rotate(-0.8deg);
+  box-shadow: var(--play-shadow-high);
+}
+:root[data-style="playful"] li:nth-child(even) > .okf-tile:hover {
+  transform: translateY(-6px) rotate(0.8deg);
+}
+:root[data-style="playful"] .okf-tile > :not(.okf-cover) {
+  margin-inline: 0.6rem;
+}
+:root[data-style="playful"] .okf-tile .okf-eyebrow {
+  margin-top: 1rem;
+}
+:root[data-style="playful"] .okf-tile__title {
+  font-weight: 700;
+}
+:root[data-style="playful"] .okf-cover {
+  border-radius: 1.25rem;
+}
+/* Each tile of a row gets the next accent for its stroke. */
+:root[data-style="playful"] li:nth-child(4n + 2) > .okf-tile .accent-rule {
+  background: linear-gradient(90deg, var(--color-okf-play-coral), var(--color-okf-play-sun));
+}
+:root[data-style="playful"] li:nth-child(4n + 3) > .okf-tile .accent-rule {
+  background: linear-gradient(90deg, var(--color-okf-play-mint), var(--color-okf-accent));
+}
+:root[data-style="playful"] li:nth-child(4n + 4) > .okf-tile .accent-rule {
+  background: linear-gradient(90deg, var(--color-okf-play-lilac), var(--color-okf-play-coral));
+}
+
+/* The drawn covers of bundles without an image, in the four accents. */
+:root[data-style="playful"] .okf-cover__art {
+  --art-ground: var(--color-okf-accent);
+  --art-glow: var(--color-okf-play-lilac);
+  --art-ring: #ffffff26;
+  --art-text: #fff;
+}
+:root[data-style="playful"] .okf-cover__art[data-tone="1"] {
+  --art-ground: var(--color-okf-play-coral);
+  --art-glow: var(--color-okf-play-sun);
+}
+:root[data-style="playful"] .okf-cover__art[data-tone="2"] {
+  --art-ground: var(--color-okf-play-mint);
+  --art-glow: #fff;
+  --art-ring: color-mix(in oklab, var(--color-okf-ink) 10%, transparent);
+  --art-text: var(--color-okf-ink);
+}
+:root[data-style="playful"] .okf-cover__art[data-tone="3"] {
+  --art-ground: var(--color-okf-play-lilac);
+  --art-glow: var(--color-okf-accent);
+}
+:root[data-style="playful"] .okf-cover__art > span {
+  font-weight: 700;
+}
+
+/* --- The heads: cards on the ground of the illustrations ----------------------- */
+
+:root[data-style="playful"] :is(.okf-masthead, .okf-bundle-head) {
+  position: relative;
+  isolation: isolate;
+  width: var(--play-card-width);
+  margin: 1rem auto 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 2rem;
+  background:
+    radial-gradient(
+      22rem 16rem at 0% 100%,
+      color-mix(in oklab, var(--color-okf-play-mint) 30%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      18rem 14rem at 55% -10%,
+      color-mix(in oklab, var(--color-okf-play-lilac) 26%, transparent),
+      transparent 70%
+    ),
+    var(--play-paper);
+  color: var(--color-okf-ink);
+}
+@media (min-width: 48rem) {
+  :root[data-style="playful"] :is(.okf-masthead, .okf-bundle-head) {
+    margin-top: 1.5rem;
+    border-radius: 2.5rem;
+  }
+}
+:root[data-style="playful"] :is(.okf-masthead, .okf-bundle-head) h1 {
+  color: var(--color-okf-ink);
+  font-weight: 700;
+}
+
+/* The head of the library: the hero illustration in place of the photo. */
+:root[data-style="playful"]
+  .okf-masthead--library
+  :is(.okf-masthead__image, .okf-masthead__veil) {
+  display: none;
+}
+:root[data-style="playful"] .okf-masthead p {
+  color: var(--color-okf-text);
+}
+:root[data-style="playful"] .okf-masthead a {
+  color: var(--color-okf-accent);
+}
+:root[data-style="playful"] .okf-masthead :focus-visible {
+  outline-color: var(--color-okf-accent);
+}
+:root[data-style="playful"] .okf-masthead h1 {
+  font-size: clamp(2.4rem, 6cqw, 4.25rem);
+}
+/* A stroke of the sun under the last words of the title. */
+:root[data-style="playful"] .okf-masthead--library h1 {
+  background: linear-gradient(
+      transparent 68%,
+      color-mix(in oklab, var(--color-okf-play-sun) 75%, transparent) 68% 92%,
+      transparent 92%
+    )
+    no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  display: inline;
+}
+:root[data-style="playful"] .okf-masthead {
+  display: flex;
+  flex-direction: column;
+}
+:root[data-style="playful"] .okf-masthead .okf-play-art--hero {
+  order: 2;
+  width: 100%;
+  height: auto;
+  margin-top: -1.5rem;
+  pointer-events: none;
+}
+:root[data-style="playful"] .okf-masthead__body {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+@media (min-width: 56rem) {
+  :root[data-style="playful"] .okf-masthead .okf-play-art--hero {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 0;
+    width: auto;
+    height: 100%;
+    margin: 0;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    object-position: right center;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%);
+    mask-image: linear-gradient(90deg, transparent, #000 22%);
+  }
+  :root[data-style="playful"] .okf-masthead__body > * {
+    max-width: min(34rem, 52%);
+  }
+  :root[data-style="playful"] .okf-masthead--library .okf-masthead__body {
+    padding-block: 6.5rem;
+  }
+}
+
+/* The bundle in focus: its cover as a tilted card on the right, or the hero. */
+:root[data-style="playful"] .okf-feature .okf-masthead__veil {
+  display: none;
+}
+:root[data-style="playful"] .okf-feature .okf-eyebrow {
+  color: var(--color-okf-accent);
+}
+:root[data-style="playful"] .okf-masthead a.okf-feature__open {
+  border-radius: 999px;
+  background: var(--color-okf-accent);
+  color: #fff;
+  box-shadow: 0 10px 24px -10px color-mix(in oklab, var(--color-okf-accent) 80%, transparent);
+  transition: transform 300ms var(--play-spring);
+}
+:root[data-style="playful"] .okf-masthead a.okf-feature__open:hover {
+  background: var(--color-okf-accent-hover);
+  transform: translateY(-2px);
+}
+:root[data-style="playful"] .okf-feature .okf-masthead__image {
+  display: none;
+}
+@media (min-width: 56rem) {
+  :root[data-style="playful"] .okf-feature .okf-masthead__image {
+    display: block;
+    inset: 50% 4% auto auto;
+    z-index: 0;
+    width: 36%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    transform: translateY(-50%) rotate(3deg);
+    border: 6px solid #fff;
+    border-radius: 1.75rem;
+    box-shadow: var(--play-shadow-high);
+  }
+}
+
+/* The head of a folder and of a bundle. */
+:root[data-style="playful"] .okf-bundle-head h1 {
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+}
+:root[data-style="playful"] .okf-bundle-head .okf-cover {
+  border: 6px solid #fff;
+  border-radius: 1.75rem;
+  box-shadow: var(--play-shadow-high);
+  transform: rotate(2deg);
+  transition: transform 500ms var(--play-spring);
+}
+:root[data-style="playful"] .okf-bundle-head .okf-cover:hover {
+  transform: rotate(-1deg) scale(1.02);
+}
+:root[data-style="playful"] .okf-folder-head .okf-play-art--folder {
+  display: none;
+}
+@media (min-width: 64rem) {
+  :root[data-style="playful"] .okf-folder-head .okf-play-art--folder {
+    display: block;
+    position: absolute;
+    right: 2%;
+    bottom: 0;
+    z-index: 0;
+    width: min(36%, 30rem);
+    height: auto;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(closest-side, #000 75%, transparent);
+    mask-image: radial-gradient(closest-side, #000 75%, transparent);
+  }
+  :root[data-style="playful"] .okf-folder-head > div {
+    position: relative;
+    z-index: 1;
+  }
+  :root[data-style="playful"] .okf-folder-head > div > :not(nav) {
+    max-width: 58%;
+  }
+}
+
+/* --- The start page of a bundle --------------------------------------------- */
+
+:root[data-style="playful"] .okf-chapters {
+  row-gap: 0.5rem;
+}
+:root[data-style="playful"] .okf-chapters.border-t {
+  border-top: 0;
+}
+:root[data-style="playful"] .okf-chapters a {
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--color-okf-canvas);
+  padding: 0.9rem 1rem;
+  box-shadow: var(--play-shadow);
+  transition:
+    transform 350ms var(--play-spring),
+    background-color 150ms;
+}
+:root[data-style="playful"] .okf-chapters a:hover {
+  transform: translateY(-3px);
+  background: var(--color-okf-accent-soft);
+}
+:root[data-style="playful"] .okf-chapters__number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--color-okf-accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.75rem;
+  align-self: start;
+}
+:root[data-style="playful"] li:nth-child(4n + 2) .okf-chapters__number {
+  background: var(--color-okf-play-coral);
+}
+:root[data-style="playful"] li:nth-child(4n + 3) .okf-chapters__number {
+  background: var(--color-okf-play-mint);
+  color: var(--color-okf-ink);
+}
+:root[data-style="playful"] li:nth-child(4n + 4) .okf-chapters__number {
+  background: var(--color-okf-play-sun);
+  color: var(--color-okf-ink);
+}
+:root[data-style="playful"] .okf-chapters__title {
+  font-weight: 600;
+}
+:root[data-style="playful"] .okf-chapters a {
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+}
+
+:root[data-style="playful"] .okf-map-card {
+  border: 0;
+  border-radius: 1.5rem;
+  box-shadow: var(--play-shadow);
+  transition:
+    transform 350ms var(--play-spring),
+    background-color 150ms;
+}
+:root[data-style="playful"] .okf-map-card:hover {
+  transform: translateY(-4px) rotate(-0.5deg);
+}
+:root[data-style="playful"] .okf-facts {
+  position: relative;
+  overflow: hidden;
+  border-top: 0;
+  border-radius: 1.75rem;
+  background:
+    radial-gradient(
+      10rem 8rem at 100% 0%,
+      color-mix(in oklab, var(--color-okf-play-sun) 40%, transparent),
+      transparent 70%
+    ),
+    var(--play-paper);
+}
+:root[data-style="playful"] .okf-facts dd {
+  font-weight: 700;
+}
+:root[data-style="playful"] .okf-views-list a {
+  border-bottom: 0;
+  border-radius: 1rem;
+  padding-inline: 0.5rem;
+  transition: background-color 150ms;
+}
+:root[data-style="playful"] .okf-views-list a:hover {
+  background: var(--color-okf-accent-soft);
+}
+:root[data-style="playful"] .okf-tool-icon {
+  border-radius: 0.7rem;
+}
+
+/* --- Reading ------------------------------------------------------------------ */
+
+:root[data-style="playful"] .okf-content :is(h2, h3) {
+  font-weight: 700;
+}
+:root[data-style="playful"] .okf-content h2::after {
+  content: "";
+  display: block;
+  width: 2.25rem;
+  height: 5px;
+  margin-top: 0.4rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-okf-play-coral), var(--color-okf-play-sun));
+}
+:root[data-style="playful"] .okf-content :is(pre, img, table) {
+  border-radius: var(--radius-okf);
+}
+:root[data-style="playful"] .okf-content blockquote {
+  border-left-color: var(--color-okf-play-lilac);
+  border-radius: 0 var(--radius-okf) var(--radius-okf) 0;
+  background: color-mix(in oklab, var(--color-okf-play-lilac) 12%, transparent);
+}
+
+/* --- Empty places, not found, no hits, sign in ----------------------------------- */
+
+:root[data-style="playful"] .okf-play-empty {
+  border: 0;
+  text-align: center;
+}
+:root[data-style="playful"] .okf-play-empty .okf-play-art {
+  width: min(15rem, 70%);
+  height: auto;
+  margin: 0 auto 1.25rem;
+  border-radius: 2rem;
+  animation: okf-play-bob 5s ease-in-out infinite;
+}
+:root[data-style="playful"] div.okf-play-empty {
+  border-radius: 2rem;
+  background: var(--play-paper);
+  padding: 2rem 1.5rem;
+}
+:root[data-style="playful"] .okf-play-empty h1 {
+  font-weight: 700;
+}
+
+:root[data-style="playful"] .okf-play-auth {
+  display: grid;
+  width: var(--play-card-width);
+  margin: 1.5rem auto 0;
+  align-items: center;
+}
+:root[data-style="playful"] .okf-play-auth .okf-play-art--sign-in {
+  display: none;
+}
+@media (min-width: 56rem) {
+  :root[data-style="playful"] .okf-play-auth {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 2rem;
+    border-radius: 2.5rem;
+    background: var(--play-paper);
+    padding: 1rem;
+  }
+  :root[data-style="playful"] .okf-play-auth .okf-play-art--sign-in {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 34rem;
+    object-fit: contain;
+    border-radius: 2rem;
+    -webkit-mask-image: radial-gradient(closest-side, #000 80%, transparent);
+    mask-image: radial-gradient(closest-side, #000 80%, transparent);
+  }
+  :root[data-style="playful"] .okf-play-auth > main {
+    width: 100%;
+    border-radius: 2rem;
+    background: var(--color-okf-canvas);
+    padding: 2.5rem;
+    box-shadow: var(--play-shadow);
+  }
+}
+
+@keyframes okf-play-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-1.5deg);
+  }
+}
+
+/* --- Less motion when the reader asks for it --------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-style="playful"] *,
+  :root[data-style="playful"] *::before,
+  :root[data-style="playful"] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  :root[data-style="playful"] :is(.okf-tile, .okf-button, .okf-chapters a, .okf-map-card):hover,
+  :root[data-style="playful"] li:nth-child(even) > .okf-tile:hover,
+  :root[data-style="playful"] .okf-masthead a.okf-feature__open:hover {
+    transform: none;
+  }
+}

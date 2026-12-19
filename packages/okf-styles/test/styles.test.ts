@@ -36,9 +36,9 @@ const HERE = fileURLToPath(new URL(".", import.meta.url));
 const DEFAULTS = { title: "Handbook", footer: "Read with care." };
 
 describe("the shipped variants", () => {
-  it("are OKF alone, the default", () => {
-    expect(STYLES.map((s) => s.id)).toEqual(["okf"]);
-    expect(STYLES.map((s) => s.name)).toEqual(["OKF"]);
+  it("are OKF, the default, and Playground", () => {
+    expect(STYLES.map((s) => s.id)).toEqual(["okf", "playful"]);
+    expect(STYLES.map((s) => s.name)).toEqual(["OKF", "Playground"]);
     expect(DEFAULT_STYLE).toBe("okf");
   });
 

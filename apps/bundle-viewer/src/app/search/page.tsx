@@ -15,6 +15,7 @@ import {
 import { NotConfiguredNotice } from "../../components/notices";
 import { getTexts } from "../../i18n/server";
 import { ScopePicker } from "@okfmono/okf-react/search-scope";
+import { PlayArt } from "../../components/play-art";
 import { loadLibrary } from "../../lib/load";
 import { readScope, scopeOptions } from "../../lib/search-scope";
 
@@ -177,6 +178,11 @@ export default async function SearchPage({ searchParams }: Props) {
           <WiderSearch ways={wider} t={t} />
           {result.mode === "any-word" && (
             <p className="mt-4 text-sm text-okf-muted">{t.searchPage.anyWord}</p>
+          )}
+          {result.total === 0 && (
+            <div className="okf-play-empty mt-8">
+              <PlayArt name="search-none" />
+            </div>
           )}
           <SearchHits shortTitles={shortTitles} hits={result.hits} t={t} />
           <Paging page={page} pages={pages} href={(n) => href({ page: String(n) })} t={t} />
