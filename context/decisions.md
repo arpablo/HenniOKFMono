@@ -654,7 +654,10 @@ On 2026-12-06:
     not Everyone; an admin releases a bundle explicitly. The reading
     history goes completely: it only adds complexity and has no use. This
     replaces "Everyone (the default)" of decision 88 and the reading
-    history that determination HT kept.
+    history that determination HT kept. Asked how the bundles on the VPS
+    fare, the user chose that the existing bundles stay visible: they keep
+    their level, only bundles that come later start at Admins only
+    (determination IC).
 
 ## Determined by Claude, confirmed
 
