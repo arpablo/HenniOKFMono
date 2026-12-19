@@ -396,10 +396,9 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 
 - `apps/bundle-viewer/src/lib/short-title.ts` reads an optional publisher title.
 - `packages/okf-react/src/copy-id.tsx` copies a concept identifier and reports the result.
-- `OptimizeUI.md` and `docs/ui-audit/` document the interface before these changes.
+- `docs/ui-audit/` documents the interface before these changes.
 
-The second role-based review is in `OptimizeUI2.md`. The captures in
-`docs/ui-audit-2/after/` show the revised comment, layout and ratings flows.
+The captures in `docs/ui-audit-2/after/` show the revised comment, layout and ratings flows.
 
 The viewer keeps no reading history (decision 104). `src/lib/instance.ts`
 drops the tables of the former history; `apps/bundle-viewer/e2e/reading-tools.spec.ts`

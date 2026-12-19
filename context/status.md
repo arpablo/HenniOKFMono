@@ -3,6 +3,12 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-19: the reviews at the root are deleted
+
+`OptimizeUI.md`, `OptimizeUI2.md`, `OptimizeUI3.md` and `Securityaudit.md`
+are deleted at the user's word. Older entries here and in
+`decisions.md` still name them as they were.
+
 ## 2026-12-19: bundles stay with the admins until released, no reading history
 
 A new bundle is seen by the admins only until an admin releases it on
