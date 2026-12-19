@@ -3,14 +3,15 @@ type: Guide
 title: Who sees what
 description: Which bundles guests, users and agents see, and whether guests read comments and choose a layout.
 tags: [admins, visibility, guests, access]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T13:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T15:45:00Z" }
 ---
 
-# Open by default, closed where you need it
+# Closed by default, open where you release it
 
-A new library is open to everyone for reading. That is often exactly
-right. When a bundle is internal, or comments should stay among
-signed-in people, two settings pages change that.
+A new bundle is seen by the admins only. Nothing a source brings into
+the library reaches a reader before you have looked at it. You release
+each bundle to everyone or to signed-in accounts, and decide on a second
+page whether guests read comments and choose a layout.
 
 # Who sees a bundle
 
@@ -25,9 +26,11 @@ Every bundle of the library has one of three levels. The gear, then
 | Signed-in accounts | users, agents and admins, not guests |
 | Admins only | only admins |
 
-A new bundle starts at **Everyone**. Choose a level for each bundle you
-want to restrict and press **Save**. The change applies with the next page
-anyone opens. Users and agents always see the same bundles. As an admin
+A new bundle starts at **Admins only**. Choose **Everyone** or
+**Signed-in accounts** for each bundle you want to release and press
+**Save**. The change applies with the next page anyone opens. A bundle
+that comes later, from a new source or a new folder in a repository,
+waits at Admins only until you release it too. Users and agents always see the same bundles. As an admin
 you see every bundle, whatever its level.
 
 # What a hidden bundle means
@@ -39,7 +42,7 @@ someone types their address. An agent finds nothing of it over MCP, and
 its skills are missing from the plugins. A page of another bundle that
 embeds one of its pages shows the embed as unresolved.
 
-Comments, ratings and saved pages on a hidden bundle stay stored. Nobody
+Comments and ratings on a hidden bundle stay stored. Nobody
 who may not see the bundle sees them, and they come back when you make
 the bundle visible again.
 
@@ -50,10 +53,15 @@ the viewer, next to `access.json`. It belongs in the backup with the rest
 of it. A bundle keeps its level when its slug changes, since the file
 names a bundle by its source and directory.
 
+A viewer that ran before Admins only became the start keeps its bundles
+as readers knew them. At its first start with the new rule it writes the
+level of each bundle it holds into the file, Everyone where you had set
+nothing. Only the bundles that come after that start at Admins only.
+
 # What guests may
 
-A guest reads every bundle without signing in, unless you hide a bundle
-from guests ([Who sees what](who-sees-what.md)). Two more things are
+A guest reads every bundle you released to everyone, without signing in
+([Who sees a bundle](#who-sees-a-bundle)). Two more things are
 left to you. The gear, then **Guests**, shows them, each with a switch.
 
 | Switch | What a guest may then |

@@ -10,13 +10,19 @@ import { currentVisitor } from "./session";
 
 /**
  * Who sees which bundle. The admin gives each bundle one of three levels:
- * `everyone` (guests too, the default), `signed-in` (every signed-in
- * account: users and agents alike) or `admin` (the admins only). An admin
- * sees every bundle. The levels stand in `visibility.json` of the data
- * directory, keyed by the hash of the source-qualified directory of a
- * bundle, as `featured.json` keys it, so that a level survives a new slug
- * and no path of the server stands in a form. A bundle the file does not
- * name is seen by everyone; a file that cannot be read counts as absent.
+ * `everyone` (guests too), `signed-in` (every signed-in account: users and
+ * agents alike) or `admin` (the admins only, the default). A bundle stays
+ * with the admins until an admin releases it. An admin sees every bundle.
+ * The levels stand in `visibility.json` of the data directory, keyed by the
+ * hash of the source-qualified directory of a bundle, as `featured.json`
+ * keys it, so that a level survives a new slug and no path of the server
+ * stands in a form. A bundle the file does not name is seen by the admins
+ * only, and so is every bundle when the file cannot be read.
+ *
+ * The file of version 1 named only the levels other than `everyone`, which
+ * was then the default. `settleVisibility()` turns it, once, into one of
+ * version 2 that names the level of every bundle of the library, so that
+ * no bundle a reader saw before disappears.
  *
  * The level becomes a scope of `@okfmono/okf-index/scope` per request: the
  * index then leaves a hidden bundle out of every list, search, page, file,
@@ -32,15 +38,23 @@ import { currentVisitor } from "./session";
  *   index, runs in `asLibrary()`, which sees every bundle.
  *
  * Whatever reads the index outside of these sees what a guest sees, so that
- * a forgotten case hides rather than shows.
+ * a forgotten case hides rather than shows. Without a data directory
+ * (`configureVisibility` not called, as in the tests of other packages)
+ * every bundle is seen.
  */
 
 export const VISIBILITY_FILE = "visibility.json";
+
+/** The version of the file this module writes. */
+const VERSION = 2;
 
 /** The levels, from the widest to the narrowest. */
 export const VISIBILITY_LEVELS = ["everyone", "signed-in", "admin"] as const;
 
 export type VisibilityLevel = (typeof VISIBILITY_LEVELS)[number];
+
+/** The level of a bundle the admin has not released. */
+export const DEFAULT_LEVEL: VisibilityLevel = "admin";
 
 export function isVisibilityLevel(value: unknown): value is VisibilityLevel {
   return VISIBILITY_LEVELS.includes(value as VisibilityLevel);
@@ -59,51 +73,95 @@ export function configureVisibility(dataDirectory: string | null): void {
   fileSlot[FILE] = dataDirectory ? path.join(dataDirectory, VISIBILITY_FILE) : undefined;
 }
 
-/** The levels other than `everyone`, by key; empty without a file. */
-export function readVisibility(): Map<string, VisibilityLevel> {
+type Stored = { version: number; levels: Map<string, VisibilityLevel> } | null;
+
+/** The file as it stands: its version and its levels, or null when it is missing or broken. */
+function readFile(): Stored {
   const file = fileSlot[FILE];
-  const levels = new Map<string, VisibilityLevel>();
-  if (!file) return levels;
+  if (!file) return null;
   try {
     const data = JSON.parse(fs.readFileSync(/*turbopackIgnore: true*/ file, "utf8")) as unknown;
-    const bundles =
-      data && typeof data === "object" ? (data as { bundles?: unknown }).bundles : null;
+    if (!data || typeof data !== "object") return null;
+    const { version, bundles } = data as { version?: unknown; bundles?: unknown };
+    const levels = new Map<string, VisibilityLevel>();
     if (bundles && typeof bundles === "object") {
       for (const [key, level] of Object.entries(bundles)) {
-        if (isVisibilityLevel(level) && level !== "everyone") levels.set(key, level);
+        if (isVisibilityLevel(level)) levels.set(key, level);
       }
     }
+    return { version: typeof version === "number" ? version : 1, levels };
   } catch {
-    // A missing or broken file hides nothing.
+    return null;
   }
-  return levels;
+}
+
+/**
+ * The levels the file names, by key; empty without a file. A file of
+ * version 1 that has not been settled yet keeps its meaning: what it does
+ * not name is seen by everyone, until `settleVisibility()` writes it anew.
+ */
+export function readVisibility(): Map<string, VisibilityLevel> {
+  return readFile()?.levels ?? new Map();
+}
+
+/** The level of a bundle by its directory, from levels as `readVisibility` gives them. */
+export function levelIn(levels: ReadonlyMap<string, VisibilityLevel>, directory: string) {
+  return levels.get(visibilityKey(directory)) ?? DEFAULT_LEVEL;
 }
 
 export class VisibilityRejected extends Error {}
 
-/**
- * Sets the levels of bundles by key and writes the file whole; `everyone`
- * takes a bundle out of the file. Keys of bundles that left the library
- * stay, so that a bundle that comes back keeps its level.
- */
-export function setVisibility(changes: ReadonlyMap<string, VisibilityLevel>): void {
+function writeLevels(levels: ReadonlyMap<string, VisibilityLevel>): void {
   const file = fileSlot[FILE];
   if (!file) throw new VisibilityRejected("The visibility of bundles is not configured.");
-  const levels = readVisibility();
-  for (const [key, level] of changes) {
-    if (!/^[0-9a-f]{64}$/.test(key)) throw new VisibilityRejected(`"${key}" is no key.`);
-    if (!isVisibilityLevel(level)) throw new VisibilityRejected(`"${level}" is no level.`);
-    if (level === "everyone") levels.delete(key);
-    else levels.set(key, level);
-  }
   const bundles = Object.fromEntries([...levels].sort(([a], [b]) => a.localeCompare(b)));
   fs.mkdirSync(/*turbopackIgnore: true*/ path.dirname(file), { recursive: true });
   const draft = `${file}.${process.pid}.new`;
   fs.writeFileSync(
     /*turbopackIgnore: true*/ draft,
-    `${JSON.stringify({ bundles }, null, 2)}\n`,
+    `${JSON.stringify({ version: VERSION, bundles }, null, 2)}\n`,
   );
   fs.renameSync(/*turbopackIgnore: true*/ draft, file);
+}
+
+/**
+ * Sets the levels of bundles by key and writes the file whole, every level
+ * named, `admin` too. Keys of bundles that left the library stay, so that a
+ * bundle that comes back keeps its level.
+ */
+export function setVisibility(changes: ReadonlyMap<string, VisibilityLevel>): void {
+  if (!fileSlot[FILE])
+    throw new VisibilityRejected("The visibility of bundles is not configured.");
+  const levels = readVisibility();
+  for (const [key, level] of changes) {
+    if (!/^[0-9a-f]{64}$/.test(key)) throw new VisibilityRejected(`"${key}" is no key.`);
+    if (!isVisibilityLevel(level)) throw new VisibilityRejected(`"${level}" is no level.`);
+    levels.set(key, level);
+  }
+  writeLevels(levels);
+}
+
+/**
+ * Brings the file to version 2, once, after the library read its bundles
+ * (their source-qualified directories). A file of version 1 comes from the
+ * time when `everyone` was the default: each bundle it does not name gets
+ * `everyone` now, so that it stays visible. Without a file, `earlier` tells
+ * whether the library was there before this start (an installation from
+ * that time, whose bundles stay visible to everyone too) or is new (its
+ * bundles stay with the admins). A file of version 2 stays as it is.
+ */
+export function settleVisibility(directories: readonly string[], earlier: boolean): void {
+  if (!fileSlot[FILE]) return;
+  const stored = readFile();
+  if (stored && stored.version >= VERSION) return;
+  const levels = new Map(stored?.levels ?? []);
+  if (stored || earlier) {
+    for (const directory of directories) {
+      const key = visibilityKey(directory);
+      if (!levels.has(key)) levels.set(key, "everyone");
+    }
+  }
+  writeLevels(levels);
 }
 
 /** Whether a role sees a bundle of a level. Null is a guest; users and agents are alike. */
@@ -112,12 +170,18 @@ export function roleSees(role: Role | null, level: VisibilityLevel): boolean {
   return level === "signed-in" && role !== null;
 }
 
-/** The scope of a role, from the file as it is now; null (every bundle) for an admin. */
+/**
+ * The scope of a role, from the file as it is now; null (every bundle) for
+ * an admin and without a data directory. Until the file is settled, a file
+ * of version 1 keeps `everyone` as the default.
+ */
 export function scopeOf(role: Role | null): BundleScope | null {
-  if (role === "admin") return null;
-  const levels = readVisibility();
-  if (levels.size === 0) return null;
-  return (b) => roleSees(role, levels.get(visibilityKey(b.directory)) ?? "everyone");
+  if (role === "admin" || !fileSlot[FILE]) return null;
+  const stored = readFile();
+  const levels = stored?.levels ?? new Map<string, VisibilityLevel>();
+  const fallback: VisibilityLevel =
+    stored && stored.version < VERSION ? "everyone" : DEFAULT_LEVEL;
+  return (b) => roleSees(role, levels.get(visibilityKey(b.directory)) ?? fallback);
 }
 
 type Audience = { scope: BundleScope | null };

@@ -649,12 +649,22 @@ On 2026-12-06:
     an agent that writes new revisions of bundles and concepts from the
     comments. Screenshots, images and infographics go with them.
 
-104. **A second layout, modern and playful** (2026-12-19). The user:
+104. **A bundle is the admins' until it is released; no reading history**
+    (2026-12-19). The user: the default level of a bundle is Admins only,
+    not Everyone; an admin releases a bundle explicitly. The reading
+    history goes completely: it only adds complexity and has no use. This
+    replaces "Everyone (the default)" of decision 88 and the reading
+    history that determination HT kept. Asked how the bundles on the VPS
+    fare, the user chose that the existing bundles stay visible: they keep
+    their level, only bundles that come later start at Admins only
+    (determination IC).
+
+105. **A second layout, modern and playful** (2026-12-19). The user:
     "mach ein zweites Layout mit eigenen Images. Es soll modern und etwas
     spielerischer sein". A second layout with images of its own stands
     beside the current one, which stays the default and unchanged. This
     relaxes the "one layout" of decision 96 for exactly this variant.
-    Determination IC.
+    Determination ID.
 
 ## Determined by Claude, confirmed
 
@@ -2576,9 +2586,25 @@ The next determination gets the letters HA.
   OKF and photographed, the two new covers come from Magnific, and the
   new screenshots are taken by hand at twice the pixel density, outside
   the screenshot script.
+- **IC. Releasing the bundles of an earlier installation** (2026-12-19,
+  unconfirmed). Decision 104. `visibility.json` gets `version: 2` and
+  names every level, `everyone` too; a bundle it does not name is
+  `admin`, and so is every bundle when the file is broken. A file of
+  version 1 (without `version`) keeps `everyone` as its default until the
+  library has read its bundles; then `settleVisibility()` writes version
+  2 with each bundle it does not name at `everyone`. Without a file, a
+  library found from an earlier start (`seededAtStart()` false) is
+  settled the same way, a library seeded at this start gets an empty
+  file of version 2. Without a data directory every bundle is seen, as
+  the tests of other packages expect. The tables `reading_entry` and
+  `reading_opt_in` are dropped once per start, and with the history go
+  "Continue reading" in the banner of the bundle in focus and "Continue"
+  on the start page of a bundle. The browser tests release every bundle
+  in their setup.
 
-- **IC. Playground as a shipped style variant** (2026-12-19,
-  unconfirmed). Decision 104 is built on the style variants that exist,
+
+- **ID. Playground as a shipped style variant** (2026-12-19,
+  unconfirmed). Decision 105 is built on the style variants that exist,
   not as a switch of its own: `playful`, named Playground, is a second
   entry of `STYLES`, so the admin chooses it for everyone, a user for
   themselves and the installation with `OKF_STYLE`, and the preview on

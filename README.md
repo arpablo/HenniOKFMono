@@ -11,20 +11,31 @@ the [Open Knowledge Format](https://okf.md) (OKF).
 | `@okfmono/okf-index` | builds a SQLite index from read bundles, searches it with facets of trust and lifecycle, gives the graph of a bundle or a page and the tags of the pages |
 | `@okfmono/okf-react` | renders pages in React: Markdown, trust display, contract card, findings, sources, navigation, "Linked from", search results, the tag cloud, the graph of a bundle or a page, the image viewer, the forms of accounts and comments, the choice and the editor of the style variants, with a shared style sheet for Tailwind CSS 4 and labels in English and German |
 | `@okfmono/okf-styles` | the style variant OKF, three bundled fonts, custom variants an admin makes, and the choice for everyone |
+| `@okfmono/okf-plugins` | turns the skills of a bundle (the types `OKF-Skill` and `OKF-Plugin`) into plugins for Claude Code and Codex, with a marketplace |
 | `@okfmono/okf-accounts` | accounts with the roles user, admin and agent on Better Auth: passwords, passkeys, sessions and the API keys of agents |
 | `@okfmono/okf-comments` | comments of users on the pages of a bundle |
 | `@okfmono/okf-embeddings` | a semantic search with a local embedding model, where an application names one |
-| `@okfmono/okf-mcp` | an MCP server over the index for agents with an API key, with tools to read and answer comments: the protocol 2026-07-28 with skills, and the revisions of 2025 without a session |
-| `@okfmono/okf-next` | accounts, comments, style variants and the MCP endpoint in Next.js: the environment, server actions, pages, the routes of the accounts, of the style variants and of MCP |
+| `@okfmono/okf-mcp` | an MCP server over the index for agents with an API key, with tools to read and answer comments, for the protocol 2026-07-28 with skills and for the revisions of 2025 without a session |
+| `@okfmono/okf-next` | accounts, comments, style variants, the visibility of bundles, MCP and plugins in Next.js, with the environment, server actions, pages and routes |
 
 The application built from them is the **OKF Viewer** in
-`apps/bundle-viewer`: it shows the bundles of its sources, sorted into
-folders, or the bundles of one path. It has a tag cloud and the
-graph view, sign-in with the roles user, admin and agent, a comment mode on
-every page, the user management at `/users`, and the MCP endpoint `/mcp`
-for agents with an API key; the first admin is created on the page
-`/sign-in` with the setup token `OKF_SETUP_TOKEN`. [`examples/`](examples/README.md) holds twelve example bundles,
-five that break the rules on purpose, and a library file for them:
+`apps/bundle-viewer`. It shows the bundles of its sources, sorted into
+folders, or the bundles of one path. It has a search, a tag cloud, the
+graph view, hazards, maps and embeds of one page in another. Sign-in
+knows the roles user, admin and agent. Users comment on every page and
+rate pages with stars. Agents reach the MCP endpoint `/mcp` with an API
+key, and the skills of a bundle become plugins at `/plugins`. The first
+admin is created on the page `/sign-in` with the setup token
+`OKF_SETUP_TOKEN`.
+
+A new bundle is seen by the admins only. An admin releases it to
+everyone or to signed-in accounts at `/settings/visibility`. The viewer
+keeps no reading history.
+
+[`examples/`](examples/README.md) holds twelve example bundles and a
+library file for them. [`faulty-examples/`](faulty-examples/README.md)
+holds five bundles that break the rules on purpose, so that the findings
+of the viewer can be seen.
 
 ```bash
 npm ci
@@ -52,5 +63,5 @@ a series of five articles on how the viewer came about. The other two are the dr
 the OKF Structured Concept Profile and the types of the extensions of the
 viewer, `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`.
 
-Licensed under the Apache License 2.0; see [LICENSE](LICENSE) and
+Licensed under the Apache License 2.0. See [LICENSE](LICENSE) and
 [NOTICE](NOTICE).

@@ -8,19 +8,10 @@ import { pieceOf } from "./tiles";
 /**
  * The featured bundle as the head of the start page, in place of the head
  * of the library: its cover fills the head under a dark veil, and on it
- * stand the label, its title, its description, the way into it and the
- * page the visitor read last. A bundle without a cover keeps the dark
+ * stand the label, its title, its description and the way into it. A bundle without a cover keeps the dark
  * ground of the head (decision 98).
  */
-export function Panorama({
-  bundle,
-  t,
-  last,
-}: {
-  bundle: BundleRow;
-  t: Texts;
-  last?: { href: string | null; title: string } | null;
-}) {
+export function Panorama({ bundle, t }: { bundle: BundleRow; t: Texts }) {
   const { image } = pieceOf(bundle);
   return (
     <section aria-labelledby="featured-title" className="okf-masthead okf-feature">
@@ -44,11 +35,6 @@ export function Panorama({
           <Link href={bundleAddress(bundle.slug)} className="okf-feature__open">
             {t.feature.open} <span aria-hidden>→</span>
           </Link>
-          {last?.href && (
-            <Link href={last.href} className="okf-feature__resume truncate" title={last.title}>
-              {t.libraryHome.resume}: {last.title}
-            </Link>
-          )}
         </div>
       </div>
     </section>

@@ -17,14 +17,6 @@ export const en = {
   personal: {
     feature: "Feature on home page",
     unfeature: "Remove from home page",
-    history: "Reading history",
-    hint: "Off by default. When enabled, your account keeps the last 50 distinct pages you open and the last section you read on each. Pausing keeps existing entries.",
-    enable: "Enable history",
-    pause: "Pause history",
-    clear: "Clear history",
-    confirm: "Permanently clear history",
-    none: "No pages recorded.",
-    rated: "Rated pages",
     error: "Could not save your change. Please try again.",
   },
   app: {
@@ -88,15 +80,15 @@ export const en = {
   },
   visibilitySettings: {
     title: "Visibility of bundles",
-    text: "Here you decide which bundles guests and signed-in accounts see. Users and agents see the same. As an admin you always see every bundle. A bundle that someone may not see is missing for them everywhere: on the start page, in the folders, the search, the tags, the graph, the comments, MCP and the plugins.",
+    text: "Here you decide which bundles guests and signed-in accounts see. A new bundle is seen by the admins only, until you release it here. Users and agents see the same. As an admin you always see every bundle. A bundle that someone may not see is missing for them everywhere: on the start page, in the folders, the search, the tags, the graph, the comments, MCP and the plugins.",
     levels: { everyone: "Everyone", "signed-in": "Signed-in accounts", admin: "Admins only" },
     levelTexts: {
       everyone: "guests, users, agents and admins.",
       "signed-in": "users, agents and admins, not guests.",
-      admin: "only admins.",
+      admin: "only admins. Every bundle stands here until you release it.",
     },
     levelLabel: "Who sees {name}",
-    count: "{limited} of {total} bundles are not visible to everyone.",
+    count: "{released} of {total} bundles are released.",
     save: "Save",
     saved: "Saved. The bundles are visible as set below.",
     error: "That could not be saved. Nothing was changed.",
@@ -140,7 +132,6 @@ export const en = {
   libraryHome: {
     library: "Library",
     pages: "Pages",
-    resume: "Continue reading",
   },
   home: {
     all: "All bundles",
@@ -198,7 +189,6 @@ export const en = {
     alsoIn: "Also in",
     contentsTitle: "Contents",
     read: "Start reading",
-    continue: "Continue",
     search: "Search in this bundle",
     searchButton: "Search",
     contentsText: "Every page in the order of its folders.",

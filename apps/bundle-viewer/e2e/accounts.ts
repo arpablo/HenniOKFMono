@@ -20,8 +20,7 @@ export const PASSWORD = "only-for-tests-0815";
 export const ACCOUNTS = {
   admin: { name: "Ada Admin", username: "ada", role: "admin", roleName: "Admin" },
   user: { name: "Lena Reader", username: "lena", role: "user", roleName: "User" },
-  // Only `reading-tools.spec.ts` signs in as this user: other tests that open a page as
-  // Lena in parallel would land in her reading history and replace its entries.
+  // A second user, for `reading-tools.spec.ts`.
   reader: { name: "Rita Bookmark", username: "rita", role: "user", roleName: "User" },
   agent: { name: "Agent Seven", username: "agent7", role: "agent", roleName: "Agent" },
 } as const;

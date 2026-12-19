@@ -282,10 +282,6 @@
   .okf-masthead a.okf-feature__open:hover {
     background: #ffffffe0;
   }
-  .okf-feature__resume {
-    max-width: 100%;
-    font-size: 0.9375rem;
-  }
 
   /* --- The start page of a bundle ------------------------------------------- */
 

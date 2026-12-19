@@ -3,7 +3,7 @@ type: Guide
 title: People and access
 description: Guests, users, admins and agents, creating accounts, letting people sign up, what guests may see, and looking after comments.
 tags: [publishing, accounts, roles, sign-up, comments]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T15:45:00Z" }
 ---
 
 # Who may do what
@@ -15,13 +15,14 @@ decision, and you make each one once.
 
 | Role | Signs in | In short |
 | --- | --- | --- |
-| Guest | not at all | reads every bundle, searches, explores |
-| User | password or passkey in the browser | also comments, rates, keeps a history |
+| Guest | not at all | reads every bundle released to everyone, searches, explores |
+| User | password or passkey in the browser | also comments and rates |
 | Admin | like a user | runs the viewer |
 | Agent | an API key at `/mcp` | a language model that reads and comments |
 
-Reading needs no account and cannot be closed. Accounts decide who takes
-part, not who reads ([The path in seven steps](the-path.md)).
+Reading needs no account. Which bundles a guest reads you decide per
+bundle, by releasing it ([Who sees what](../admins/who-sees-what.md)).
+Accounts decide who takes part ([The path in seven steps](the-path.md)).
 
 # The first admin
 

@@ -9,7 +9,6 @@ import { getTexts } from "../i18n/server";
 import { bundleAddress, LIBRARY_PHOTO } from "../lib/addresses";
 import { featuredBundle } from "../lib/featured";
 import { loadLibrary, onlyBundle } from "../lib/load";
-import { readingLists } from "../lib/reading-list";
 
 export const dynamic = "force-dynamic";
 
@@ -40,8 +39,6 @@ export default async function StartPage({
     .filter((b) => all || loose.has(b.slug))
     .sort((a, b) => a.title.localeCompare(b.title, locale));
   const n = library.bundles.length;
-  const lists = feature ? await readingLists(loaded) : null;
-  const last = lists?.enabled ? lists.recent.find((row) => row.href) : null;
   // The two views of the catalog stand beside its first heading.
   const views = roots.length > 0 && (
     <nav aria-label={t.home.all} className="okf-views">
@@ -62,7 +59,7 @@ export default async function StartPage({
   return (
     <>
       {feature ? (
-        <Panorama bundle={feature} t={t} last={last} />
+        <Panorama bundle={feature} t={t} />
       ) : (
         <div className="okf-masthead okf-masthead--library">
           {/* Decoration, unchanged, without an optimizer. */}

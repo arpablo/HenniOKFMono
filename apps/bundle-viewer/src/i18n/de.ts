@@ -19,14 +19,6 @@ export const de: Texts = {
   personal: {
     feature: "Auf der Startseite hervorheben",
     unfeature: "Von der Startseite nehmen",
-    history: "Leseverlauf",
-    hint: "Standardmäßig aus. Wenn du den Verlauf aktivierst, speichert dein Konto die letzten 50 unterschiedlichen Seiten mit dem jeweils zuletzt gelesenen Abschnitt. Beim Pausieren bleiben die Einträge erhalten.",
-    enable: "Verlauf aktivieren",
-    pause: "Verlauf pausieren",
-    clear: "Verlauf löschen",
-    confirm: "Verlauf endgültig löschen",
-    none: "Noch keine Seiten erfasst.",
-    rated: "Bewertete Seiten",
     error: "Änderung fehlgeschlagen. Bitte versuche es erneut.",
   },
   app: {
@@ -89,15 +81,15 @@ export const de: Texts = {
   },
   visibilitySettings: {
     title: "Sichtbarkeit der Bundles",
-    text: "Hier legst du fest, welche Bundles Gäste und angemeldete Konten sehen. Benutzer und Agenten sehen dasselbe. Als Admin siehst du immer alle Bundles. Ein Bundle, das jemand nicht sehen darf, fehlt für ihn überall: auf der Startseite, in den Ordnern, der Suche, den Tags, dem Graphen, den Kommentaren, bei MCP und den Plugins.",
+    text: "Hier legst du fest, welche Bundles Gäste und angemeldete Konten sehen. Ein neues Bundle sehen zunächst nur Admins, bis du es hier freigibst. Benutzer und Agenten sehen dasselbe. Als Admin siehst du immer alle Bundles. Ein Bundle, das jemand nicht sehen darf, fehlt für ihn überall: auf der Startseite, in den Ordnern, der Suche, den Tags, dem Graphen, den Kommentaren, bei MCP und den Plugins.",
     levels: { everyone: "Alle", "signed-in": "Angemeldete Konten", admin: "Nur Admins" },
     levelTexts: {
       everyone: "Gäste, Benutzer, Agenten und Admins.",
       "signed-in": "Benutzer, Agenten und Admins, keine Gäste.",
-      admin: "nur Admins.",
+      admin: "nur Admins. So steht jedes Bundle, bis du es freigibst.",
     },
     levelLabel: "Wer {name} sieht",
-    count: "{limited} von {total} Bundles sind nicht für alle sichtbar.",
+    count: "{released} von {total} Bundles sind freigegeben.",
     save: "Speichern",
     saved: "Gespeichert. Die Bundles sind so sichtbar wie unten eingestellt.",
     error: "Das ließ sich nicht speichern. Nichts wurde geändert.",
@@ -141,7 +133,6 @@ export const de: Texts = {
   libraryHome: {
     library: "Bibliothek",
     pages: "Seiten",
-    resume: "Weiterlesen",
   },
   home: {
     all: "Alle Bundles",
@@ -199,7 +190,6 @@ export const de: Texts = {
     alsoIn: "Auch in",
     contentsTitle: "Inhalt",
     read: "Lesen beginnen",
-    continue: "Weiterlesen",
     search: "In diesem Bundle suchen",
     searchButton: "Suchen",
     contentsText: "Alle Seiten in der Reihenfolge ihrer Ordner.",

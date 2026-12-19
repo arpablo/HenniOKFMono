@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { format } from "@okfmono/okf-react/i18n";
 import {
   VISIBILITY_LEVELS,
+  levelIn,
   readVisibility,
   visibilityKey,
 } from "@okfmono/okf-next/bundle-visibility";
@@ -23,8 +24,8 @@ type Props = { searchParams: Promise<{ saved?: string; error?: string }> };
 
 /**
  * Which bundles guests and signed-in accounts see, for the admin: one level
- * per bundle of the library, all saved with one button. The admin sees
- * every bundle. The state is the one of `visibility.json` of the data
+ * per bundle of the library, all saved with one button. A bundle stays with
+ * the admins until the admin releases it here. The admin sees every bundle. The state is the one of `visibility.json` of the data
  * directory.
  */
 export default async function VisibilityPage({ searchParams }: Props) {
@@ -40,8 +41,8 @@ export default async function VisibilityPage({ searchParams }: Props) {
   const bundles = [...loaded.library.bundles].sort(
     (a, b) => collator.compare(a.title, b.title) || a.slug.localeCompare(b.slug),
   );
-  const levelOf = (directory: string) => levels.get(visibilityKey(directory)) ?? "everyone";
-  const limited = bundles.filter((b) => levelOf(b.directory) !== "everyone").length;
+  const levelOf = (directory: string) => levelIn(levels, directory);
+  const released = bundles.filter((b) => levelOf(b.directory) !== "admin").length;
   return (
     <section className="mx-auto max-w-3xl px-4 py-10">
       <h1 className="okf-title">{V.title}</h1>
@@ -69,7 +70,7 @@ export default async function VisibilityPage({ searchParams }: Props) {
       ) : (
         <form action={setVisibilityAction} className="mt-8">
           <p className="okf-muted text-sm">
-            {format(V.count, { limited, total: bundles.length })}
+            {format(V.count, { released, total: bundles.length })}
           </p>
           <ul className="mt-3 space-y-3">
             {bundles.map((b) => {

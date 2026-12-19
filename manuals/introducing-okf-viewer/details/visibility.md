@@ -3,7 +3,7 @@ type: Guide
 title: Visibility of bundles
 description: The three levels of visibility of a bundle, what a hidden bundle means for guests, users and agents, and what guests may do beyond reading.
 tags: [visibility, access, guests, bundles, admin]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T15:45:00Z" }
 ---
 
 # Three levels
@@ -20,9 +20,10 @@ An admin chooses it at `/settings/visibility`, under the gear and
 
 ![The visibility of bundles, one bundle set to Admins only](../images/visibility.png)
 
-A new bundle starts at Everyone. Users and agents always see the same
-bundles, and an admin sees every bundle. A change applies with the next
-page anyone opens.
+A new bundle starts at Admins only. Guests, users and agents see it once
+an admin releases it here, at Everyone or at Signed-in accounts. Users
+and agents always see the same bundles, and an admin sees every bundle.
+A change applies with the next page anyone opens.
 
 # What hidden means
 
@@ -33,7 +34,7 @@ address. An agent finds nothing of it over [MCP](../glossary.md#mcp), and
 its skills are missing from the plugins. An embed of one of its pages in
 another bundle stays unresolved.
 
-Comments, ratings and saved pages on a hidden bundle stay stored. They
+Comments and ratings on a hidden bundle stay stored. They
 come back when the bundle is visible again.
 
 # Where the levels are kept
@@ -41,6 +42,11 @@ come back when the bundle is visible again.
 The levels stand in the file `visibility.json` in the data directory of
 the viewer. It names a bundle by its source and directory, so a bundle
 keeps its level when its slug changes. The file belongs in the backup.
+
+A viewer from the time when Everyone was the start keeps its bundles
+visible as they were: at its first start with the new rule it writes the
+level of each bundle it holds into the file, Everyone where nothing was
+set. Only the bundles that come later start at Admins only.
 
 # What guests may beyond reading
 

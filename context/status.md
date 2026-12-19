@@ -7,7 +7,7 @@ Update after every step.
 
 A second shipped style variant, Playground (`playful`), stands beside OKF
 in `STYLES` of `@okfmono/okf-styles` with its token block in
-`variants.css` (decision 104, determination IC). The viewer keeps its
+`variants.css` (decision 105, determination ID). The viewer keeps its
 pages and adds the rules of `apps/bundle-viewer/src/app/playful.css`, all
 under `[data-style="playful"]`: round heads as cards, lifting tiles,
 coloured chapter numbers, a floating header and the accents coral, sun,
@@ -17,6 +17,23 @@ the variant. It is chosen like any variant, on `/settings/styles`, by a
 user for themselves, or with `OKF_STYLE=playful`. Folder tiles keep the
 image of the folder or the folder photo (decision 97). Open: tested in
 Chromium only, no dark variant.
+
+## 2026-12-19: the reviews at the root are deleted
+
+`OptimizeUI.md`, `OptimizeUI2.md`, `OptimizeUI3.md` and `Securityaudit.md`
+are deleted at the user's word. Older entries here and in
+`decisions.md` still name them as they were.
+
+## 2026-12-19: bundles stay with the admins until released, no reading history
+
+A new bundle is seen by the admins only until an admin releases it on
+`/settings/visibility` (decision 104, determination IC). An existing
+installation keeps its bundles visible: at its first start the viewer
+writes the level of every bundle it holds into `visibility.json`, version
+2. The reading history is gone with its tables, its actions, the section
+under Favorites and the links "Continue reading" and "Continue". The
+documentation and the series say so. `npm run check` 664 tests, browser
+tests 118.
 
 ## 2026-12-19: a series of five articles
 
@@ -136,7 +153,7 @@ unconfirmed). The button in the row of actions of a page, the button in
 the banner of the bundle in focus, the bookmarks on the start page of a
 bundle and the list under Favorites are gone, and with them
 `PanoramaBookmark`, the action `bookmark` and `BookmarkIcon`. The
-reading history stays.
+reading history stayed until decision 104 removed it.
 
 ## 2026-12-16: Tide removed
 
@@ -1249,7 +1266,7 @@ user's word on 2026-12-15. Their tests use `pluginCandidates()`,
 ## 2026-12-15: which bundles guests and users see
 
 The admin gives each bundle a level on `/settings/visibility`:
-"Everyone" (the default), "Signed-in accounts" (users and agents alike)
+"Everyone" (the default until decision 104), "Signed-in accounts" (users and agents alike)
 or "Admins only". An admin sees every bundle. A hidden bundle is missing
 for that reader everywhere, MCP and the plugins included, and its
 addresses answer 404. The index leaves it out of every query through

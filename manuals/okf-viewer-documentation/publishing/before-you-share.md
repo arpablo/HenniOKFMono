@@ -3,7 +3,7 @@ type: Guide
 title: Before you share
 description: A checklist for the bundle, the viewer and the people, before you send the address to anyone.
 tags: [publishing, checklist]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T15:45:00Z" }
 ---
 
 # One last look
@@ -24,8 +24,8 @@ save you an embarrassing first impression.
       address.
 - [ ] The page **Findings** shows no errors, and you know why each
       remaining warning is there.
-- [ ] Every bundle has the right visibility. A new bundle starts at
-      **Everyone** ([Who sees what](../admins/who-sees-what.md)).
+- [ ] Every bundle your readers should see is released. A new bundle
+      starts at **Admins only** ([Who sees what](../admins/who-sees-what.md)).
 
 # The viewer
 
