@@ -175,7 +175,7 @@ async function main() {
     const scope = page.getByRole("group", { name: "Search in" });
     await scope.getByRole("button", { name: "Choose bundles" }).click();
     await element(page.locator("form[role=search]"), "search-scope", both);
-    await scope.getByRole("checkbox", { name: /Documentation/ }).check();
+    await scope.getByRole("checkbox", { name: "Documentation", exact: true }).check();
     await scope.getByRole("button", { name: "Done" }).click();
     await page.waitForURL(/folder=documentation/);
     await open(page, "/search?q=install&folder=documentation");
@@ -305,6 +305,17 @@ async function main() {
     await optional("guests", async () => {
       await open(page, "/settings/access");
       await shot(page, "guests", [DOCS]);
+    });
+    await optional("visibility", async () => {
+      await open(page, "/settings/visibility");
+      await page
+        .getByLabel("Who sees Faulty OKF", { exact: false })
+        .first()
+        .selectOption("admin");
+      await page.getByRole("button", { name: "Save" }).click();
+      await page.waitForLoadState("networkidle");
+      await open(page, "/settings/visibility");
+      await shot(page, "visibility", [DOCS, ARTICLE]);
     });
     await optional("style-editor", async () => {
       await open(page, "/settings/styles/customize");

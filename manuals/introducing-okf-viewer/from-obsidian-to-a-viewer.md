@@ -3,7 +3,7 @@ type: Article
 title: "I Kept My OKF Bundles in Obsidian. Then Version 0.2 Arrived."
 description: "How a new open format for knowledge sent me from four years of Obsidian to a viewer of my own, and what the first versions of the OKF Viewer could do."
 tags: [okf, obsidian, provenance, origin-story, viewer]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T13:00:00Z" }
 ---
 
 ![A steel card cabinet with walnut handles, its lower drawer pulled open, index cards standing in it](images/photo-cabinet.jpg)
@@ -230,3 +230,13 @@ tell you whether a review never happened or nobody wrote it down.
 
 If you want to try it, the [installation](details/installation.md) takes a
 few minutes and comes with the example bundles of the OKF project.
+
+# Thank you for reading
+
+Thank you for coming along this far. If you keep your own notes in
+Obsidian, or in any folder of Markdown files, I hope this showed you what
+a shared format can add to them.
+
+If you try the viewer with your own bundles, I would be glad to hear what
+worked and what did not. The [second article](agents-and-search.md) picks
+up where this one stops.

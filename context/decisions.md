@@ -634,6 +634,12 @@ On 2026-12-06:
     subfolder with Markdown. The user chose `faulty-examples/` beside
     `examples/`, a source of its own with the folder Faulty bundles.
 
+102. **A third article and a word of thanks** (2026-12-19). The user: the
+    articles of `introducing-okf-viewer` end by turning to the reader and
+    thanking them for their time. A third article describes the roles,
+    the user management and the visibility of bundles. It comes with the
+    detail pages `roles-and-accounts.md` and `visibility.md`.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)

@@ -3,7 +3,7 @@ type: Guide
 title: Who sees what
 description: Which bundles guests, users and agents see, and whether guests read comments and choose a layout.
 tags: [admins, visibility, guests, access]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T13:00:00Z" }
 ---
 
 # Open by default, closed where you need it
@@ -16,6 +16,8 @@ signed-in people, two settings pages change that.
 
 Every bundle of the library has one of three levels. The gear, then
 **Visibility of bundles**, lists every bundle with its level.
+
+![The visibility of bundles, one bundle set to Admins only](../images/visibility.png)
 
 | Level | Who sees the bundle |
 | --- | --- |

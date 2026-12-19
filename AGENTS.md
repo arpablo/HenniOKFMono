@@ -24,7 +24,7 @@ variants an admin chooses at `/settings/styles` and the extensions the admin
 switches at `/settings/extensions`; `examples/`
 holds twelve example bundles, `faulty-examples/` five that break the
 rules on purpose.
-`manuals/` holds the documentation of the viewer, two articles that
+`manuals/` holds the documentation of the viewer, three articles that
 introduce it, and two specifications. Details in
 `context/status.md`, open points below.
 
@@ -62,7 +62,7 @@ compiles them along with its own code.
 | `faulty-examples/` | five bundles `faulty-…` that raise the findings on purpose, with their licence |
 | `tests/` | tests across packages, the test of `examples/` and of the bundles of `manuals/` |
 | `test-support/` | helpers shared by the tests |
-| `manuals/` | four OKF bundles: `okf-viewer-documentation` (getting started with the installation, then guests, signed-in users, agents, admins and publishers), `introducing-okf-viewer` (two articles in the style of Medium on how the viewer came about, with detail pages), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile) and `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`) |
+| `manuals/` | four OKF bundles: `okf-viewer-documentation` (getting started with the installation, then guests, signed-in users, agents, admins and publishers), `introducing-okf-viewer` (three articles in the style of Medium on how the viewer came about, with detail pages), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile) and `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`) |
 | `context/` | status, decisions, learnings, inventory, writing rules, the consumer rules of OKF, the finding codes, the package graph |
 | `docker/` | the image of the bundle viewer, Compose for a VPS and for Traefik, the backup; `INSTALL.md` at the root describes the installation |
 | `.github/workflows/` | the check on every push and pull request, and the image after a green check of `main` |

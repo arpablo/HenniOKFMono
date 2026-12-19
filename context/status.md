@@ -3,6 +3,14 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-19: a third article, on roles and visibility
+
+`introducing-okf-viewer` has a third article, on the roles, the user
+management and the visibility of bundles, with the detail pages
+`roles-and-accounts.md` and `visibility.md` and a new cover photo. Every
+article ends with a section that thanks the reader (decision 102). The
+screenshot script takes the settings page of the visibility of bundles.
+
 ## 2026-12-19: the documentation as two bundles
 
 `knowledge/` is deleted. Its consumer rules, finding codes and package

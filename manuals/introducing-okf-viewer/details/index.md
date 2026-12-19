@@ -1,6 +1,6 @@
 # Details
 
-Every feature the two articles name, one page each, with screenshots of
+Every feature the three articles name, one page each, with screenshots of
 the OKF Viewer.
 
 # Pages
@@ -14,4 +14,6 @@ the OKF Viewer.
 * [Sources and folders](sources-and-folders.md) - Where the OKF Viewer gets its bundles, directories and Git repositories on GitHub or Gitea, how it keeps them current, and how folders give a library its order.
 * [MCP for agents](mcp.md) - How an AI agent connects to the OKF Viewer over the Model Context Protocol with an API key of its own, and which tools it gets.
 * [The semantic search](semantic-search.md) - How the OKF Viewer lets agents search by meaning with a small embedding model on its own server, and how an admin switches it on.
+* [Roles and accounts](roles-and-accounts.md) - The four roles of the OKF Viewer, every right of each, the first admin, the user management and the ways to get an account.
+* [Visibility of bundles](visibility.md) - The three levels of visibility of a bundle, what a hidden bundle means for guests, users and agents, and what guests may do beyond reading.
 * [Trying it yourself](installation.md) - Two ways to run the OKF Viewer with the example bundles, from the source code with npm or as a Docker image, and where the full guide is.

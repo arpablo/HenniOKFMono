@@ -3,7 +3,7 @@ type: Glossary
 title: Glossary
 description: The terms of the articles and their detail pages, each in a few words.
 tags: [glossary, okf, terms]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T13:00:00Z" }
 ---
 
 # Agent
@@ -38,6 +38,11 @@ several folders. Folders only order and never change a bundle.
 The block of YAML between two lines of `---` at the top of a page. It
 says what the page is, such as its type, title and tags.
 
+# Guest
+
+A visitor of the OKF Viewer who has not signed in. A guest reads every
+bundle that is visible to everyone, and never writes.
+
 # Library
 
 Everything one OKF Viewer shows, its sources and its folders.
@@ -52,10 +57,20 @@ the tools of another application.
 The Open Knowledge Format, an open standard for knowledge as folders of
 Markdown files with front matter, at https://okf.md.
 
+# Passkey
+
+A way to sign in without a password, with a fingerprint, a face or the
+PIN of the device.
+
 # Provenance
 
 Where a page comes from. In OKF the fields `generated`, `verified` and
 `sources` say who wrote it, who checked it and what it is based on.
+
+# Role
+
+What an account may do in the OKF Viewer. The roles are user, agent and
+admin. A visitor without an account is a guest.
 
 # Semantic search
 
@@ -71,3 +86,8 @@ repository.
 
 The badge of a page, computed from its provenance. Human-reviewed,
 machine-confirmed or unverified.
+
+# Visibility
+
+Who sees a bundle. Every bundle has one of three levels, Everyone,
+Signed-in accounts or Admins only.

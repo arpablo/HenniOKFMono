@@ -32,7 +32,9 @@ bundle.
 - None of the phrases and stems listed in `writing-rules.md` (crucial,
   seamless, delve, "it is worth noting", "when it comes to" and the rest).
 - No artificial conclusion, no outlook. A section ends when its thought
-  has been said.
+  has been said. The one exception is the last section of an article,
+  "Thank you for reading", a few plain sentences that thank the reader
+  for their time and turn to them (decision 102).
 - Plain and concrete. Show why something matters, do not assert it.
 
 ## The shape of an article page

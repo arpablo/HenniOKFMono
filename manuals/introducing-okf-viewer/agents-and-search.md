@@ -3,7 +3,7 @@ type: Article
 title: "My AI Agent Asked Whole Questions. My Search Expected Keywords."
 description: "How the OKF Viewer opened its library to AI agents over the Model Context Protocol, and why that pushed its search from keywords toward meaning."
 tags: [okf, mcp, agents, search, embeddings, rag]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T13:00:00Z" }
 ---
 
 ![A steel tray with a stack of index cards, one card lifted, a magnifying glass with a walnut handle beside it](images/photo-tray.jpg)
@@ -174,3 +174,13 @@ down how often to descale, no search will find it.
 
 If you want to try it with your own agent, the [installation](details/installation.md)
 and the [details on MCP](details/mcp.md) are the place to start.
+
+# Thank you for reading
+
+Thank you for your time. Search by meaning sounds like magic until you see
+how small the pieces are, and I hope this article made them a little less
+mysterious.
+
+Once agents could comment, the viewer had to know who was talking. The
+[third article](roles-and-visibility.md) tells how it learned that, with
+roles, accounts and bundles that not everyone sees.
