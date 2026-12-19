@@ -21,7 +21,7 @@ there, and each one asks you for exactly one decision.
 | 3. Run the viewer | start it on a server with its own address | your own computer for a trial, a server for others | [Running the viewer](running-the-viewer.md) |
 | 4. Become admin | create the first admin with the setup token, then remove the token | who else runs the viewer with you | [People and access](people-and-access.md) |
 | 5. Connect the bundle | add the source in the browser and read it | one bundle or a collection per source | [Sources and updates](sources-and-updates.md) |
-| 6. Arrange | set the title, sort bundles into folders, choose the look | what stands on the start page | [The library](the-library.md) |
+| 6. Arrange | set the title, sort bundles into folders, choose the look, release the bundles | what stands on the start page, and for whom | [The library](the-library.md), [Who sees what](../admins/who-sees-what.md) |
 | 7. Let people in | create accounts or open the sign-up, connect agents | who may comment, and whether guests see comments | [People and access](people-and-access.md), [Agents and plugins](agents-and-plugins.md) |
 
 Then go through [Before you share](before-you-share.md) and send the
@@ -29,11 +29,12 @@ address.
 
 # Three things to know first
 
-**Reading is open by default.** Everybody who reaches the address of the
-viewer reads every bundle in it, without an account. Accounts decide who
-comments, rates and runs the viewer. A bundle that only some people may
-read gets a level of its own, signed-in accounts or admins only, as
-[Who sees what](../admins/who-sees-what.md) explains.
+**A bundle is closed until you release it.** A new bundle is seen by the
+admins only. Released to everyone, it is read by everybody who reaches
+the address of the viewer, without an account; released to signed-in
+accounts, by users and agents. Accounts decide who comments, rates and
+runs the viewer. [Who sees what](../admins/who-sees-what.md) explains
+the levels.
 
 **The viewer never writes to your bundle.** You keep writing pages where
 you wrote them before, in any editor, and the viewer picks up the change.

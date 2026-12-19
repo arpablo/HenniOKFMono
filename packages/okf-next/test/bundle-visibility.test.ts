@@ -12,10 +12,12 @@ import {
   asVisitor,
   configureVisibility,
   installAudience,
+  levelIn,
   readVisibility,
   roleSees,
   scopeOf,
   setVisibility,
+  settleVisibility,
   visibilityKey,
 } from "../src/bundle-visibility";
 import { FIXTURES, cleanUp, setIndex, tempDir } from "../../../test-support/helpers";
@@ -58,22 +60,35 @@ describe("the levels", () => {
 });
 
 describe("the file", () => {
-  it("hides nothing while it is missing or broken", () => {
+  it("leaves every bundle with the admins while it is missing or broken", () => {
+    const open = { directory: dirOf(OPEN) } as never;
     expect(readVisibility().size).toBe(0);
-    expect(scopeOf(null)).toBeNull();
+    expect(scopeOf(null)?.(open)).toBe(false);
+    expect(scopeOf("user")?.(open)).toBe(false);
+    expect(scopeOf("admin")).toBeNull();
     fs.writeFileSync(path.join(data, VISIBILITY_FILE), "{ no json");
     expect(readVisibility().size).toBe(0);
+    expect(scopeOf(null)?.(open)).toBe(false);
   });
 
-  it("keeps the levels by the hash of the directory, without `everyone`", () => {
+  it("shows every bundle without a data directory", () => {
+    configureVisibility(null);
+    expect(scopeOf(null)).toBeNull();
+  });
+
+  it("keeps every level by the hash of the directory, `everyone` too", () => {
     const key = visibilityKey(dirOf(CLOSED));
     expect(key).toMatch(/^[0-9a-f]{64}$/);
+    expect(levelIn(readVisibility(), dirOf(CLOSED))).toBe("admin");
     setVisibility(new Map([[key, "signed-in"]]));
     const text = fs.readFileSync(path.join(data, VISIBILITY_FILE), "utf8");
     expect(text).not.toContain(CLOSED);
+    expect(JSON.parse(text).version).toBe(2);
     expect(readVisibility()).toEqual(new Map([[key, "signed-in"]]));
     setVisibility(new Map([[key, "everyone"]]));
-    expect(readVisibility().size).toBe(0);
+    expect(readVisibility()).toEqual(new Map([[key, "everyone"]]));
+    setVisibility(new Map([[key, "admin"]]));
+    expect(levelIn(readVisibility(), dirOf(CLOSED))).toBe("admin");
   });
 
   it("refuses a key that is no hash and a level that does not exist", () => {
@@ -81,6 +96,41 @@ describe("the file", () => {
     expect(() => setVisibility(new Map([[visibilityKey("x"), "friends" as "admin"]]))).toThrow(
       VisibilityRejected,
     );
+    expect(readVisibility().size).toBe(0);
+  });
+});
+
+describe("settling a file from before `admin` was the default", () => {
+  const file = () => path.join(data, VISIBILITY_FILE);
+  const dirs = [dirOf(OPEN), dirOf(CLOSED)];
+
+  it("keeps the bundles of a file of version 1 visible as they were", () => {
+    const closed = visibilityKey(dirOf(CLOSED));
+    fs.writeFileSync(file(), JSON.stringify({ bundles: { [closed]: "signed-in" } }));
+    // Until it is settled, what it does not name is seen by everyone.
+    expect(scopeOf(null)?.({ directory: dirOf(OPEN) } as never)).toBe(true);
+    settleVisibility(dirs, false);
+    expect(readVisibility()).toEqual(
+      new Map([
+        [visibilityKey(dirOf(OPEN)), "everyone"],
+        [closed, "signed-in"],
+      ]),
+    );
+    // A bundle that comes later stays with the admins.
+    expect(levelIn(readVisibility(), "local/new")).toBe("admin");
+  });
+
+  it("keeps the bundles of an earlier installation without a file visible", () => {
+    settleVisibility(dirs, true);
+    expect([...readVisibility().values()]).toEqual(["everyone", "everyone"]);
+  });
+
+  it("leaves the bundles of a new installation with the admins, once", () => {
+    settleVisibility(dirs, false);
+    expect(readVisibility().size).toBe(0);
+    expect(JSON.parse(fs.readFileSync(file(), "utf8")).version).toBe(2);
+    // Settled: a later start with an earlier library changes nothing.
+    settleVisibility(dirs, true);
     expect(readVisibility().size).toBe(0);
   });
 });
@@ -115,7 +165,16 @@ describe("the scope of a request", () => {
 
   it("shows each role what its level allows, and a guest outside of a request", () => {
     installAudience();
-    setVisibility(new Map([[visibilityKey(dirOf(CLOSED)), "signed-in"]]));
+    // Not yet released, a bundle is the admins' only.
+    expect(asVisitor(null, seen)).toEqual([]);
+    expect(asVisitor(account("user"), seen)).toEqual([]);
+    expect(asVisitor(account("admin"), seen)).toEqual([OPEN, CLOSED].sort());
+    setVisibility(
+      new Map([
+        [visibilityKey(dirOf(OPEN)), "everyone"],
+        [visibilityKey(dirOf(CLOSED)), "signed-in"],
+      ]),
+    );
     expect(asVisitor(null, seen)).toEqual([OPEN]);
     expect(asVisitor(account("user"), seen)).toEqual([OPEN, CLOSED].sort());
     expect(asVisitor(account("agent"), seen)).toEqual([OPEN, CLOSED].sort());

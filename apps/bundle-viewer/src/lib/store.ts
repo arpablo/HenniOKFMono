@@ -144,6 +144,22 @@ function seedChanged(config: Config): boolean {
   return !n || n.kind !== seed.kind || n.path !== seed.path;
 }
 
+const SEEDED = Symbol.for("okfmono.viewer.seeded");
+const seededSlot = globalThis as unknown as Record<symbol, boolean | undefined>;
+
+/**
+ * Whether the library was seeded at this start, rather than found from an
+ * earlier one; false before it was read the first time.
+ */
+export function seededAtStart(): boolean {
+  return seededSlot[SEEDED] ?? false;
+}
+
+/** Forgets whether the library was seeded; for tests. */
+export function forgetSeeded(): void {
+  seededSlot[SEEDED] = undefined;
+}
+
 /** Writes a file whole: into a new file first, then moved into place. */
 export function writeWhole(file: string, text: string): void {
   fs.mkdirSync(/*turbopackIgnore: true*/ path.dirname(file), { recursive: true });
@@ -158,6 +174,8 @@ export function writeWhole(file: string, text: string): void {
  * error of the file system when neither can be read.
  */
 export function readStoredText(config: Config): string {
+  // Whether this start found a library of an earlier one, for `settleVisibility`.
+  seededSlot[SEEDED] ??= !fs.existsSync(/*turbopackIgnore: true*/ config.file);
   try {
     const text = fs.readFileSync(/*turbopackIgnore: true*/ config.file, "utf8");
     if (!seedChanged(config)) return text;

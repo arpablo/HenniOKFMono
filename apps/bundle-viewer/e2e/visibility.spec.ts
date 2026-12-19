@@ -4,8 +4,10 @@ import { AS_ADMIN, AS_USER, GUEST, accessible, agentKey } from "./accounts";
 
 /**
  * Which bundles guests and signed-in accounts see, as the admin sets it per
- * bundle. A level changes what every request sees, so these tests run after
- * the others, one after another, and leave every bundle visible to everyone.
+ * bundle. A new bundle is the admins' only until the admin releases it; the
+ * setup released every bundle of these tests. A level changes what every
+ * request sees, so these tests run after the others, one after another,
+ * and leave every bundle visible to everyone.
  */
 
 test.describe.configure({ mode: "serial" });
@@ -76,7 +78,7 @@ test.describe("as an admin", () => {
     await setLevel(browser, "Everyone");
   });
 
-  test("finds the page in the settings, with every bundle visible to everyone", async ({
+  test("finds the page in the settings, with every bundle released by the setup", async ({
     page,
   }) => {
     await page.goto("/settings");
@@ -127,7 +129,8 @@ test.describe("as an admin", () => {
     expect(await agentFinds(baseURL!)).toBe(false);
     expect((await finds(browser, AS_ADMIN)).read).toBe(200);
     await page.goto(VISIBILITY);
-    await expect(page.getByText("1 of")).toBeVisible();
+    await expect(page.getByText(/^\d+ of \d+ bundles are released\.$/)).toBeVisible();
+    await expect(page.locator('[data-level="admin"]')).toHaveCount(1);
   });
 
   test("leaves the level to the settings, not the start page", async ({ page }) => {

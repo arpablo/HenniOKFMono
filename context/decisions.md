@@ -649,6 +649,13 @@ On 2026-12-06:
     an agent that writes new revisions of bundles and concepts from the
     comments. Screenshots, images and infographics go with them.
 
+104. **A bundle is the admins' until it is released; no reading history**
+    (2026-12-19). The user: the default level of a bundle is Admins only,
+    not Everyone; an admin releases a bundle explicitly. The reading
+    history goes completely: it only adds complexity and has no use. This
+    replaces "Everyone (the default)" of decision 88 and the reading
+    history that determination HT kept.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -2569,4 +2576,18 @@ The next determination gets the letters HA.
   OKF and photographed, the two new covers come from Magnific, and the
   new screenshots are taken by hand at twice the pixel density, outside
   the screenshot script.
-
+- **IC. Releasing the bundles of an earlier installation** (2026-12-19,
+  unconfirmed). Decision 104. `visibility.json` gets `version: 2` and
+  names every level, `everyone` too; a bundle it does not name is
+  `admin`, and so is every bundle when the file is broken. A file of
+  version 1 (without `version`) keeps `everyone` as its default until the
+  library has read its bundles; then `settleVisibility()` writes version
+  2 with each bundle it does not name at `everyone`. Without a file, a
+  library found from an earlier start (`seededAtStart()` false) is
+  settled the same way, a library seeded at this start gets an empty
+  file of version 2. Without a data directory every bundle is seen, as
+  the tests of other packages expect. The tables `reading_entry` and
+  `reading_opt_in` are dropped once per start, and with the history go
+  "Continue reading" in the banner of the bundle in focus and "Continue"
+  on the start page of a bundle. The browser tests release every bundle
+  in their setup.

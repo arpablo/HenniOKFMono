@@ -64,7 +64,7 @@ says what the page is, such as its type, title and tags.
 # Guest
 
 A visitor of the OKF Viewer who has not signed in. A guest reads every
-bundle that is visible to everyone, and never writes.
+bundle an admin released to everyone, and never writes.
 
 # Hazard
 
@@ -134,4 +134,5 @@ machine-confirmed or unverified.
 # Visibility
 
 Who sees a bundle. Every bundle has one of three levels, Everyone,
-Signed-in accounts or Admins only.
+Signed-in accounts or Admins only. A new bundle starts at Admins only
+until an admin releases it.

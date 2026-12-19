@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { AS_READER, AS_ADMIN, READ } from "./accounts";
+import { AS_READER, READ } from "./accounts";
 const care = READ + "/guide/care";
 test("the keyboard search returns the focus, and there is no reading mode", async ({
   page,
@@ -70,42 +70,18 @@ test("on a narrow screen the header and the reading bar leave on the way down", 
   await expect(header).toBeInViewport();
   await expect(page.locator("html")).not.toHaveAttribute("data-okf-bars-away", "");
 });
-test("opt-in reading history, and no bookmarks of the viewer", async ({ browser }) => {
+test("no reading history and no bookmarks of the viewer", async ({ browser }) => {
   const page = await browser.newPage({ storageState: AS_READER });
   await page.goto(care);
   // A reader keeps bookmarks in the browser; the viewer offers none.
   await expect(page.getByRole("button", { name: "Bookmark" })).toHaveCount(0);
   await page.goto("/favorites");
+  await expect(page.locator("h1")).toHaveText("Favorites");
   await expect(page.getByRole("region", { name: "Private bookmarks" })).toHaveCount(0);
-  const history = page.getByRole("region", { name: "Reading history" });
-  await expect(history.locator("a")).toHaveCount(0);
-  await history.getByText("Enable history").click();
-  await expect(history.getByText("Pause history")).toBeVisible();
-  await Promise.all([
-    page.waitForResponse((r) => r.request().method() === "POST" && r.url().endsWith(care)),
-    page.goto(care),
-  ]);
-  await page.setViewportSize({ width: 390, height: 450 });
-  const section = page.getByRole("heading", { name: "Once a month" });
-  const anchor = await section.getAttribute("id");
-  expect(anchor).toBeTruthy();
-  await Promise.all([
-    page.waitForResponse((r) => r.request().method() === "POST" && r.url().endsWith(care)),
-    section.evaluate((h) => h.scrollIntoView({ block: "start" })),
-  ]);
-  await page.goto("/favorites");
-  await expect(history.locator("a")).toHaveAttribute("href", care + "#" + anchor);
-  await history.getByText("Pause history").click();
-  await expect(history.getByText("Enable history")).toBeVisible();
-  await page.goto(READ + "/guide/setup");
-  await page.goto("/favorites");
-  await expect(history.locator("a")).toHaveCount(1);
-  const admin = await browser.newPage({ storageState: AS_ADMIN });
-  await admin.goto("/favorites");
-  await expect(admin.locator("section[aria-labelledby=history] a")).toHaveCount(0);
-  await admin.close();
-  await history.getByText("Clear history", { exact: true }).click();
-  await history.getByText("Permanently clear history").click();
-  await expect(history.locator("a")).toHaveCount(0);
+  // The viewer keeps no record of what an account read.
+  await expect(page.getByText("Reading history")).toHaveCount(0);
+  await expect(page.getByText("Enable history")).toHaveCount(0);
+  await page.goto(READ.replace(/\/read$/, ""));
+  await expect(page.locator("[data-bundle-resume]")).toHaveCount(0);
   await page.close();
 });

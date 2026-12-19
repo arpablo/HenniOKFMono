@@ -8,8 +8,9 @@ generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
 
 # No account needed
 
-Reading is open to everyone. You do not have to sign in to open a
-[bundle](../glossary.md#bundle), follow its links or search it.
+Reading needs no account. You do not have to sign in to open a
+[bundle](../glossary.md#bundle), follow its links or search it, as long
+as an admin released the bundle to everyone ([visibility](visibility.md)).
 
 The start page shows the library. Its folders come first as tiles, each
 with its own picture. A switch above them shows all bundles at once

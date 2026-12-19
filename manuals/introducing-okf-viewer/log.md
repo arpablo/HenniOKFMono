@@ -2,6 +2,7 @@
 
 ## 2026-12-19
 
+* **Update**: a new bundle starts at Admins only. [Part 3](roles-and-visibility.md), [Visibility of bundles](details/visibility.md), [Reading](details/reading.md) and the glossary say so.
 * **Create**: [One Bundle Was Never Going to Be Enough](a-library-of-bundles.md), part 2 of the series, on sources, folders, the search in context and the graph, which part 1 told before.
 * **Create**: [A Warning I Wrote Once Now Shows Up Wherever It Matters](beyond-plain-okf.md), part 5, on hazards, maps, embeds and concept ids, and three ideas for what comes next.
 * **Update**: the three articles become parts 1, 3 and 4 of a series of five. [Part 1](from-obsidian-to-a-viewer.md) ends with the first version and its trust badge, [part 3](roles-and-visibility.md) adds comments and ratings, [part 4](agents-and-search.md) adds the skills as plugins and a real answer of the search. Every part names its place in the series, thanks the reader and points to the next part.

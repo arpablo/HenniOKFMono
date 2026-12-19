@@ -7,7 +7,7 @@ import { scheduleSemantic } from "./semantic";
 import { adoptPlaces } from "@okfmono/okf-comments/adopt";
 import { configureIndex } from "@okfmono/okf-index/config";
 import { type BundleRow, closeIndex, listBundles } from "@okfmono/okf-index/read";
-import { asLibrary } from "@okfmono/okf-next/bundle-visibility";
+import { asLibrary, settleVisibility } from "@okfmono/okf-next/bundle-visibility";
 import {
   type SourceResult,
   bundleRootOf,
@@ -21,7 +21,7 @@ import { type Config, readConfig } from "./config";
 import { extensionsKey, readExtensions } from "./extensions";
 import type { Folder } from "./folders";
 import { type LibraryFile, parseLibraryFile } from "./library-file";
-import { readStoredText } from "./store";
+import { forgetSeeded, readStoredText, seededAtStart } from "./store";
 
 /**
  * The library: the bundles of the configured sources, their index, and the
@@ -209,6 +209,12 @@ async function refresh(memory: Memory): Promise<LibraryState> {
   }
   // The vectors follow the index, in the background; at the first load they catch up.
   if (fresh || memory.state === null) scheduleSemantic();
+  const bundles = listBundles();
+  // A file of visibility from before `admin` was the default keeps its bundles visible.
+  settleVisibility(
+    bundles.map((b) => b.directory),
+    !seededAtStart(),
+  );
   memory.checkedAt = Date.now();
   memory.state = {
     config,
@@ -217,7 +223,7 @@ async function refresh(memory: Memory): Promise<LibraryState> {
     results: loaded.results,
     folders: file.folders,
     errors: file.errors,
-    bundles: listBundles(),
+    bundles,
     builtAt,
     findings,
     images: imagesOf(file.folders, base),
@@ -299,5 +305,6 @@ export function readSoon(): void {
 /** Forgets the state; for tests. */
 export function resetLibrary(): void {
   slot[SLOT] = undefined;
+  forgetSeeded();
   closeIndex();
 }

@@ -38,14 +38,18 @@ is still set.
 
 # What next?
 
-Ten minutes are enough for the three things that matter most.
+Ten minutes are enough for the four things that matter most.
 
 1. **Create accounts** for the people who should comment, and an agent
    account for your AI assistant. [Accounts and API keys](../admins/accounts-and-keys.md)
    shows how.
 2. **Add your bundles.** [Sources](../admins/sources.md) connects a
    directory or a Git repository.
-3. **Give the library some order.** [Folders](../admins/folders.md) groups
+3. **Release the bundles.** A new bundle is seen by the admins only.
+   Under **Visibility of bundles** you release each bundle to everyone
+   or to signed-in accounts. [Who sees what](../admins/who-sees-what.md)
+   explains the levels.
+4. **Give the library some order.** [Folders](../admins/folders.md) groups
    the bundles, each folder with an image of its own.
 
 If you like, add a passkey under **Account** too, so you can sign in

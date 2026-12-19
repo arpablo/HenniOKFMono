@@ -1,4 +1,3 @@
-import { ReadingTools } from "./reading-tools";
 import { publishedList } from "../lib/published-plugins";
 import { shortTitle } from "../lib/short-title";
 import Link from "next/link";
@@ -366,23 +365,16 @@ export function ReadingPage({
               t={t}
             />
           )}
-          <ReadingTools
-            key={pageAddress(slug, page.route)}
-            bundle={slug}
-            route={page.route}
-            labels={t.personal}
-          >
-            <PageCommentButton
-              concept={concept}
-              className="okf-page-panel-button okf-page-comments"
-              t={{ comments: t.comments }}
-            />
-            <PagePanelButton
-              label={r.panel.open}
-              counts={r.panel}
-              className="okf-page-panel-button max-lg:hidden"
-            />
-          </ReadingTools>
+          <PageCommentButton
+            concept={concept}
+            className="okf-page-panel-button okf-page-comments"
+            t={{ comments: t.comments }}
+          />
+          <PagePanelButton
+            label={r.panel.open}
+            counts={r.panel}
+            className="okf-page-panel-button max-lg:hidden"
+          />
           {embedded.length > 0 && embeds?.action && (
             <EmbedViewSwitch view={embeds.view} action={embeds.action} labels={r.embeds} />
           )}

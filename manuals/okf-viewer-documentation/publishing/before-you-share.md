@@ -24,8 +24,8 @@ save you an embarrassing first impression.
       address.
 - [ ] The page **Findings** shows no errors, and you know why each
       remaining warning is there.
-- [ ] Every bundle has the right visibility. A new bundle starts at
-      **Everyone** ([Who sees what](../admins/who-sees-what.md)).
+- [ ] Every bundle your readers should see is released. A new bundle
+      starts at **Admins only** ([Who sees what](../admins/who-sees-what.md)).
 
 # The viewer
 

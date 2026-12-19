@@ -47,8 +47,7 @@ bundle stays as you wrote it.
 | Feature | In short | In full |
 | --- | --- | --- |
 | Comments | on a paragraph, a table, an image or the whole page, with replies | [Comments](../users/comments.md) |
-| Ratings and favorites | one to five stars, and a list of the best-rated pages | [Ratings, favorites and history](../users/ratings-and-favorites.md) |
-| History | a reading history the reader switches on | [Ratings, favorites and history](../users/ratings-and-favorites.md) |
+| Ratings and favorites | one to five stars, and a list of the best-rated pages | [Ratings and favorites](../users/ratings-and-favorites.md) |
 | Own layout | one of the layouts for their own browser | [Layouts](../admins/layout.md) |
 | Account | password, passkeys, e-mail address | [Accounts and sign-up](../admins/accounts-and-keys.md) |
 

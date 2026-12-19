@@ -44,7 +44,6 @@ import { featuredBundle } from "../lib/featured";
 import type { Folder } from "../lib/folders";
 import type { Loaded } from "../lib/load";
 import { publishedList } from "../lib/published-plugins";
-import { readingLists } from "../lib/reading-list";
 import { FeatureToggle } from "./feature-toggle";
 import { Cover, pieceOf } from "./tiles";
 
@@ -118,8 +117,6 @@ export async function BundleHome({
   const tags = tagCloud({ bundle: slug })?.length ?? 0;
   const types = typeCounts({ bundle: slug })?.length ?? 0;
 
-  const lists = visitor ? await readingLists(loaded) : null;
-  const resume = lists?.recent.find((r) => r.bundle === slug && r.href) ?? null;
   const comments = mayRead(visitor)
     ? await pageOfComments(
         visitor,
@@ -254,18 +251,6 @@ export async function BundleHome({
                   >
                     {H.read} <span aria-hidden>→</span>
                   </Link>
-                  {resume && (
-                    <Link
-                      href={resume.href!}
-                      className="okf-button max-w-full px-5 py-2.5 text-base"
-                      data-bundle-resume
-                      title={resume.title}
-                    >
-                      <span className="truncate">
-                        {H.continue}: {resume.title}
-                      </span>
-                    </Link>
-                  )}
                 </div>
               )}
             </header>

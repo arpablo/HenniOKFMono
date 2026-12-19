@@ -401,9 +401,9 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 The second role-based review is in `OptimizeUI2.md`. The captures in
 `docs/ui-audit-2/after/` show the revised comment, layout and ratings flows.
 
-The viewer keeps the reading history in `apps/bundle-viewer/src/lib/reading-list.ts`.
-The actions are in `src/app/reading-actions.ts` and the browser tests in
-`apps/bundle-viewer/e2e/reading-tools.spec.ts`.
+The viewer keeps no reading history (decision 104). `src/lib/instance.ts`
+drops the tables of the former history; `apps/bundle-viewer/e2e/reading-tools.spec.ts`
+checks that none is offered.
 
 The token block of the variant OKF and the rules for the attributes of a custom variant live in `packages/okf-styles/src/variants.css`.
 

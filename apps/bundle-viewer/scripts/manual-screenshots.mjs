@@ -134,6 +134,35 @@ async function main() {
     const page = await context.newPage();
     const both = [DOCS];
 
+    // The first admin, in a context of its own, releases every bundle to
+    // everyone: a new bundle is the admins' only.
+    const setup = await browser.newContext({
+      viewport: { width: 1280, height: 800 },
+      deviceScaleFactor: 1,
+      reducedMotion: "reduce",
+      locale: "en-US",
+    });
+    await setup.addCookies([{ name: "okf-welcome", value: "seen", url: BASE }]);
+    const admin = await setup.newPage();
+    await open(admin, "/sign-in");
+    const first = admin.getByRole("form", { name: "Create the first admin" });
+    await first.getByLabel("Name", { exact: true }).fill("Anna Berg");
+    await first.getByLabel("Username").fill("anna.berg");
+    await shot(admin, "first-admin", both);
+    await first.getByLabel("Setup token").fill(TOKEN);
+    await first.locator('input[name="password"]').fill(PASSWORD);
+    await first.locator('input[name="passwordRepeat"]').fill(PASSWORD);
+    await first.getByRole("button", { name: "Create" }).click();
+    await admin.locator("main").getByRole("status").waitFor();
+    await signIn(admin, "anna.berg");
+    await open(admin, "/settings/visibility");
+    for (const level of await admin.locator('select[name^="level:"]').all()) {
+      await level.selectOption("everyone");
+    }
+    await admin.getByRole("button", { name: "Save" }).click();
+    await admin.locator("[data-visibility-saved]").waitFor();
+    await setup.close();
+
     // Reading, as a guest.
     await open(page, "/");
     await shot(page, "start-page", both);
@@ -251,17 +280,7 @@ async function main() {
     await shot(small, "phone-panel", [DOCS]);
     await phone.close();
 
-    // The first admin.
-    await open(page, "/sign-in");
-    const first = page.getByRole("form", { name: "Create the first admin" });
-    await first.getByLabel("Name", { exact: true }).fill("Anna Berg");
-    await first.getByLabel("Username").fill("anna.berg");
-    await shot(page, "first-admin", both);
-    await first.getByLabel("Setup token").fill(TOKEN);
-    await first.locator('input[name="password"]').fill(PASSWORD);
-    await first.locator('input[name="passwordRepeat"]').fill(PASSWORD);
-    await first.getByRole("button", { name: "Create" }).click();
-    await page.locator("main").getByRole("status").waitFor();
+    // The admin.
     await signIn(page, "anna.berg");
 
     // The settings of the admin.
@@ -366,17 +385,6 @@ async function main() {
     await shot(user, "favorites", [DOCS]);
     await open(user, "/account");
     await shot(user, "account", both, { fullPage: true });
-    await optional("reading-lists", async () => {
-      await open(user, "/favorites");
-      await user.getByRole("button", { name: "Enable history" }).click();
-      await user.getByRole("button", { name: "Pause history" }).waitFor();
-      await open(user, `${READ}/operation/frothing-milk`);
-      await user.waitForTimeout(1500);
-      await open(user, `${READ}/cleaning-and-care/descaling`);
-      await user.waitForTimeout(1500);
-      await open(user, "/favorites");
-      await shot(user, "reading-lists", [DOCS], { fullPage: true });
-    });
     await optional("own-layout", async () => {
       // One variant is shipped; the admin adds one for the user to choose.
       await page.request.put(`${BASE}/api/styles/evening`, {
