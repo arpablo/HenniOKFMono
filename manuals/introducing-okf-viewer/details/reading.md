@@ -3,7 +3,7 @@ type: Guide
 title: Reading a bundle
 description: How the OKF Viewer turns a bundle into a website you can read, from the start page to the panel with the details of a page.
 tags: [reading, contents, page-details, local-graph]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
 ---
 
 # No account needed
@@ -59,4 +59,4 @@ open the contents from the left and the page details from the right.
 **EN | DE** switches the interface between English and German. The texts
 of a bundle stay as their authors wrote them.
 
-Back to the [first article](../from-obsidian-to-a-viewer.md).
+Back to [part 1](../from-obsidian-to-a-viewer.md).

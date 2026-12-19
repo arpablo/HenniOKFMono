@@ -3,7 +3,7 @@ type: Guide
 title: The tag cloud and the type cloud
 description: How two clouds show at a glance what a library, a folder or a bundle is about, and what kind of pages it holds.
 tags: [tags, types, clouds]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
 ---
 
 # The tag cloud
@@ -34,4 +34,4 @@ Both clouds exist for the whole library, for a folder and for a bundle.
 Which one you get depends on where you open it, as
 [Navigating in context](navigation.md) explains.
 
-Back to the [first article](../from-obsidian-to-a-viewer.md).
+Back to [part 1](../from-obsidian-to-a-viewer.md).

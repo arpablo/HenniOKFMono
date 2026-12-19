@@ -48,7 +48,7 @@ Documentation ([`okf-viewer-documentation`](manuals/okf-viewer-documentation/ind
 starts with the installation and then serves guests, signed-in users,
 agents, admins and publishers. Introducing the OKF Viewer
 ([`introducing-okf-viewer`](manuals/introducing-okf-viewer/index.md)) holds
-three articles on how the viewer came about. The other two are the draft of
+a series of five articles on how the viewer came about. The other two are the draft of
 the OKF Structured Concept Profile and the types of the extensions of the
 viewer, `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`.
 

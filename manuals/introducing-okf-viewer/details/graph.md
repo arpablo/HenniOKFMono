@@ -3,7 +3,7 @@ type: Guide
 title: The graph
 description: How the graph of the OKF Viewer draws the pages of a bundle as dots and their links as lines, and what the local graph of a page shows.
 tags: [graph, links, local-graph]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
 ---
 
 # A bundle as a picture
@@ -33,4 +33,4 @@ it opens the graph of the whole bundle.
 
 The idea comes from the graph view of Obsidian.
 
-Back to the [first article](../from-obsidian-to-a-viewer.md).
+Back to [part 2](../a-library-of-bundles.md).

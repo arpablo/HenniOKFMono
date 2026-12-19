@@ -3,7 +3,7 @@ type: Guide
 title: Searching
 description: How the search of the OKF Viewer finds pages, from the suggestions while you type to the choice of folders and bundles, the filters and the search with whole questions.
 tags: [search, filters, scope]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
 ---
 
 # The search field
@@ -23,7 +23,7 @@ You can type a whole question too. When too few pages contain every word,
 pages that contain some of the words follow, and a line above the hits
 says so. Filler words such as "how" or "the" do not count. Why this
 matters most for AI agents is told in the
-[second article](../agents-and-search.md).
+[fourth part of the series](../agents-and-search.md).
 
 # Where it looks
 
@@ -43,4 +43,4 @@ replacement instead.
 When nothing is found, the page offers to search more widely, in all
 bundles or without filters, and shows how many hits that would bring.
 
-Back to the [first article](../from-obsidian-to-a-viewer.md).
+Back to [part 2](../a-library-of-bundles.md).

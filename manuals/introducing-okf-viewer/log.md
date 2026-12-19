@@ -2,6 +2,10 @@
 
 ## 2026-12-19
 
+* **Create**: [One Bundle Was Never Going to Be Enough](a-library-of-bundles.md), part 2 of the series, on sources, folders, the search in context and the graph, which part 1 told before.
+* **Create**: [A Warning I Wrote Once Now Shows Up Wherever It Matters](beyond-plain-okf.md), part 5, on hazards, maps, embeds and concept ids, and three ideas for what comes next.
+* **Update**: the three articles become parts 1, 3 and 4 of a series of five. [Part 1](from-obsidian-to-a-viewer.md) ends with the first version and its trust badge, [part 3](roles-and-visibility.md) adds comments and ratings, [part 4](agents-and-search.md) adds the skills as plugins and a real answer of the search. Every part names its place in the series, thanks the reader and points to the next part.
+* **Create**: the detail pages [Comments](details/comments.md), [Skills as plugins](details/plugins.md), [Hazards](details/hazards.md), [Maps](details/maps.md), [Embeds](details/embeds.md) and [Concepts with a lasting id](details/concepts.md), eight glossary terms, six infographics and two cover photos.
 * **Create**: [My Library Was Open to Everyone. Then It Needed Doors.](roles-and-visibility.md), the third article, on roles, accounts and the visibility of bundles.
 * **Create**: the detail pages [Roles and accounts](details/roles-and-accounts.md) and [Visibility of bundles](details/visibility.md), and the glossary terms guest, passkey, role and visibility.
 * **Update**: [I Kept My OKF Bundles in Obsidian. Then Version 0.2 Arrived.](from-obsidian-to-a-viewer.md) and [My AI Agent Asked Whole Questions. My Search Expected Keywords.](agents-and-search.md) end with a word of thanks to the reader.

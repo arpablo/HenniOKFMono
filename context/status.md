@@ -3,6 +3,17 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-19: a series of five articles
+
+`introducing-okf-viewer` is a series of five articles for Medium
+(decision 103, determination IB). New are part 2,
+`a-library-of-bundles.md`, and part 5, `beyond-plain-okf.md`, the detail
+pages `comments.md`, `plugins.md`, `hazards.md`, `maps.md`, `embeds.md`
+and `concepts.md`, eight glossary terms, six infographics and two cover
+photos. Open: `npm run screenshots` renews only the pictures of the articles
+that share a name with one of the documentation, the other new
+screenshots are taken by hand.
+
 ## 2026-12-19: a third article, on roles and visibility
 
 `introducing-okf-viewer` has a third article, on the roles, the user

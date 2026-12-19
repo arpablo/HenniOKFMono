@@ -3,14 +3,14 @@ type: Guide
 title: Provenance and trust
 description: How the OKF Viewer reads who wrote a page, who checked it and what it is based on, and turns that into a badge you can see at a glance.
 tags: [provenance, trust, lifecycle, okf-0.2]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
 ---
 
 # Three questions about a page
 
 Since version 0.2, a page in OKF can answer three questions in its front
 matter. They are the reason the OKF Viewer exists, as the
-[first article](../from-obsidian-to-a-viewer.md) tells.
+[first part of the series](../from-obsidian-to-a-viewer.md) tells.
 
 | Field | Question | Shape |
 | --- | --- | --- |
@@ -65,4 +65,4 @@ bundle in which no page has these fields shows no badges at all. And
 whatever in a bundle does not follow OKF becomes a
 [finding](../glossary.md#finding), never a reason to refuse the bundle.
 
-Back to the [first article](../from-obsidian-to-a-viewer.md).
+Back to [part 1](../from-obsidian-to-a-viewer.md).

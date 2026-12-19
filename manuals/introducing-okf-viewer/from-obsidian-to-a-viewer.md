@@ -1,9 +1,9 @@
 ---
 type: Article
 title: "I Kept My OKF Bundles in Obsidian. Then Version 0.2 Arrived."
-description: "How a new open format for knowledge sent me from four years of Obsidian to a viewer of my own, and what the first versions of the OKF Viewer could do."
-tags: [okf, obsidian, provenance, origin-story, viewer]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T13:00:00Z" }
+description: "Part 1 of 5. How a new open format sent me from four years of Obsidian to a viewer of my own, and how it answers the question I ask about every page. Can I trust this?"
+tags: [okf, obsidian, provenance, trust, origin-story, viewer, series]
+generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
 ---
 
 ![A steel card cabinet with walnut handles, its lower drawer pulled open, index cards standing in it](images/photo-cabinet.jpg)
@@ -18,6 +18,10 @@ folders and text files that people and machines could both rely on.
 
 This is the story of how that promise sent me away from a tool I had
 loved for four years, and why I ended up writing a viewer of my own.
+
+*This is part 1 of a series of five articles on the OKF Viewer. Each part
+can be read on its own. Together they follow the viewer from one folder
+of Markdown files to a library that people and AI agents share.*
 
 # What got me excited
 
@@ -137,90 +141,85 @@ I decided to find out.
 The first version of the OKF Viewer was small on purpose. It was a web
 application that showed one bundle, and it did five things.
 
-1. It [showed the bundle](details/reading.md). Every page rendered as a readable web page,
-   with its front matter turned into something a person can scan.
+1. It [showed the bundle](details/reading.md). Every page rendered as a
+   readable web page, with pictures, tables and links that work.
 2. It let me navigate the bundle. The `index.md` files already describe
    the structure of a bundle, so the viewer turned them into a table of
    contents.
-3. It had a [tag cloud](details/tags-and-types.md). Every tag of every page, larger the more pages
-   carry it. One look tells you what a bundle is about.
+3. It had a [tag cloud](details/tags-and-types.md). Every tag of every
+   page, larger the more pages carry it. One look tells you what a bundle
+   is about.
 4. It had a type cloud. The same idea for the types of the pages, such
    as Procedure, Definition or Metric. A manual and a data dictionary look
    very different here.
-5. It had a [simple search](details/search.md) over titles, descriptions, tags and text.
+5. It had a [simple search](details/search.md) over titles, descriptions,
+   tags and text.
 
 ![The tag cloud of the OKF Viewer, with larger words for the tags that more pages carry](images/tags.png)
 
-That was enough to read my bundles the way I wanted. It was not enough
-for long.
+None of that was new. Any wiki can do it. The part I had actually built
+the viewer for came next.
 
-# One bundle was never going to be enough
+# A badge for the question I ask most
 
-Knowledge does not come in one bundle. I had bundles for my own projects,
-the example bundles of the OKF project, and manuals I wrote to test the
-format. They lived in different places. Some sat in folders on my
-computer. Others were in Git repositories on GitHub or on a Gitea server.
+Remember the header with `generated`, `verified` and `sources`? The viewer
+reads those fields and turns them into one word below the description of
+the page. OKF calls it the [trust tier](glossary.md#trust-tier).
 
-So the second big step was a library of many bundles. The viewer reads a
-list of [sources](details/sources-and-folders.md). A source can be a
-directory on the computer that runs the viewer, or a repository on GitHub,
-Gitea or any other Git host. A source holds one bundle, or a whole
-collection of them.
+![The head of the page Gross Margin with the badge Human-reviewed below its description](images/trust-reviewed.png)
 
-Once you have twenty bundles, you need some order. So the viewer got
-[folders](glossary.md#folder). The admin of the viewer groups the bundles
-into folders, right in the app. A bundle can sit in several folders at
-once. The espresso machine manual can live in "Machines" and in "Examples"
-without being copied. Folders only order the library. They never change a
-bundle.
+The rule behind the badge is short. Did anyone check the page after its
+last change? If a person did, the page is human-reviewed. If only a team
+or an automated process did, it is machine-confirmed. If nobody did, it
+is unverified.
 
-![The start page of the OKF Viewer with the folders of the library as tiles, each with its own image](images/start-page.png)
+![How the viewer turns the front matter of a page into one of three badges](images/infographic-trust.png)
 
-That change rippled through everything else. A tag cloud of one bundle is
-easy. But what should the tag cloud show when you look at a folder?
+The words "after its last change" carry the whole idea. Rewrite a page
+the day after its review, and the badge drops back to unverified until
+someone reads the new text. That is exactly what I could never see in
+Obsidian.
 
-I settled on a simple rule. The viewer works in the context you chose.
+A click on the badge opens the [provenance](details/provenance.md) of the
+page. Who wrote it and when, every check, and every source with its own
+title and date. The busy block of YAML from above becomes a panel you can
+read in a few seconds.
 
-- On the start page, tags, types and the search cover **every bundle** in
-  the library.
-- In a folder, they cover **every bundle in that folder** and its
-  subfolders.
-- In a bundle, they cover **that bundle**.
+![The panel Page details with the provenance of Gross Margin, its checks and its sources](images/trust-provenance.png)
 
-So when you open the folder "Machines" and click a tag, you see the pages
-with that tag from all the machine manuals, and nothing from the finance
-examples. The [details on navigation](details/navigation.md) show how
-this looks.
+# Pages have a life, too
 
-# A graph, borrowed from Obsidian
+OKF also lets a page say where it stands. A draft is not final yet. A
+deprecated page is kept for links and history, and it can name the page
+that replaces it. A date called `stale_after` says when a page is due for
+another look.
 
-There was one thing from Obsidian I really missed. The graph view.
+The viewer shows each of these as a mark. A deprecated page gets a banner
+that leads straight to its replacement.
 
-In Obsidian you can see your notes as dots and your links as lines, and
-the shape of your knowledge appears in front of you. Busy hubs, lonely
-pages, clusters you did not plan. I wanted that for bundles too.
+![A deprecated page with its banner and the link to the page that replaces it](images/deprecated-page.png)
 
-So the viewer got a [graph](details/graph.md). Every page of a bundle is a
-dot, coloured by its type. Every link is a line. A click on a dot opens
-the page. Each page also has a small local graph that shows only its
-neighbours.
+I was careful with one thing. These marks advise. The viewer never hides a
+page because it is old or unverified. Due for review never means wrong,
+and the reader decides what to do with the information.
 
-![The graph of an espresso machine manual, with pages as coloured dots and links as lines](images/graph.png)
+# Two promises I made early
 
-A manual shows its shape at a glance. The chapters become hubs, the
-procedures sit around them, and a page without any links stands apart.
-That lonely page is often the one worth a second look.
+Two rules run through every version of the viewer, from the first one
+on.
 
-# Where it went from there
+The viewer never changes a bundle. You write pages with any editor you
+like, Obsidian included, and the viewer only reads them.
 
-At this point the viewer did what I had set out to build. People could
-read a library of OKF bundles, see who wrote and checked each page, and
-find their way around by folder, tag, type, search and graph.
+The viewer never refuses a bundle either. A page with a broken link or a
+missing field still shows. What does not follow OKF becomes a
+[finding](glossary.md#finding), listed on a page of its own with a short
+code and an explanation.
 
-But OKF promised knowledge for people and machines. So far I had only
-built the half for people. The [second article](agents-and-search.md)
-tells how AI agents got their own door into the same library, and why
-that forced me to rethink the search.
+![The findings of a deliberately faulty bundle, each with its code and severity](images/findings.png)
+
+Real bundles are rarely perfect, and a viewer that refuses them helps
+nobody. A list of what to fix helps a lot.
 
 # What is open
 
@@ -233,10 +232,12 @@ few minutes and comes with the example bundles of the OKF project.
 
 # Thank you for reading
 
-Thank you for coming along this far. If you keep your own notes in
-Obsidian, or in any folder of Markdown files, I hope this showed you what
-a shared format can add to them.
+Thank you for coming along on the first leg of this journey. You went with
+me from the excitement about a plain text format to a viewer that answers
+the one question I ask about every page.
 
-If you try the viewer with your own bundles, I would be glad to hear what
-worked and what did not. The [second article](agents-and-search.md) picks
-up where this one stops.
+My viewer showed one bundle well. But one bundle was never going to be
+enough. My knowledge lived in folders on my computer, in repositories on
+GitHub and on a Gitea server, and I wanted all of it in one place. In
+[part 2](a-library-of-bundles.md) the viewer grows into a library, and a
+small question about a tag cloud turns out to shape everything else.

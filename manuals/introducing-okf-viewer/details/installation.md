@@ -3,7 +3,7 @@ type: Guide
 title: Trying it yourself
 description: Two ways to run the OKF Viewer with the example bundles, from the source code with npm or as a Docker image, and where the full guide is.
 tags: [installation, npm, docker]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
 ---
 
 # From the source code
@@ -53,5 +53,6 @@ The bundle **OKF Viewer Documentation** in the same library describes the
 installation on a server with a daily backup, every setting, and what each
 role can do.
 
-Back to the [first article](../from-obsidian-to-a-viewer.md) or the
-[second article](../agents-and-search.md).
+Back to the series, [part 1](../from-obsidian-to-a-viewer.md),
+[part 2](../a-library-of-bundles.md), [part 3](../roles-and-visibility.md),
+[part 4](../agents-and-search.md) or [part 5](../beyond-plain-okf.md).

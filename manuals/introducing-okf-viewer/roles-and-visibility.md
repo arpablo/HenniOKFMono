@@ -1,9 +1,9 @@
 ---
 type: Article
 title: "My Library Was Open to Everyone. Then It Needed Doors."
-description: "How the OKF Viewer learned who is reading, with four roles, a user management for the admin and a level of visibility for every bundle."
-tags: [okf, accounts, roles, users, visibility, access]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T13:00:00Z" }
+description: "Part 3 of 5. How the OKF Viewer learned who is reading, with four roles, a user management, comments right at the paragraph they mean, and a level of visibility for every bundle."
+tags: [okf, accounts, roles, users, comments, visibility, access, series]
+generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
 ---
 
 ![A brushed steel key cabinet with its door open, three keys with walnut tags hanging inside and a fourth lying in front of it](images/photo-keys.jpg)
@@ -12,16 +12,24 @@ The first version of my viewer had no idea who was reading. Anyone who
 knew the address saw every bundle, and nobody could write anything. For a
 library of public example bundles, that was fine.
 
-Then the [second article](agents-and-search.md) gave AI agents their own
-door, with tools to comment on pages. People wanted to comment too. And
-as soon as anyone can write, the viewer has to know who wrote what.
+But a library is not only read. Picture someone who spots a mistake in
+step three of a procedure. Someone else has a question about a picture. Where do they say
+so? An e-mail to the author loses the place it is about. A chat message
+gets lost by Friday.
 
 A second question followed close behind. Not every bundle in a library is
 meant for the whole internet. A team keeps internal notes next to public
 manuals, and both belong in the same place.
 
-This article tells how the OKF Viewer answers both questions, with roles,
-a user management and a visibility for every bundle.
+As soon as anyone can write, and not everyone may read, the viewer has
+to know who is there. This article tells how the OKF Viewer answers that,
+with roles, a user management, comments and a visibility for every
+bundle.
+
+*This is part 3 of a series of five articles on the OKF Viewer. You can
+read it on its own. [Part 1](from-obsidian-to-a-viewer.md) tells why the
+viewer exists, and [part 2](a-library-of-bundles.md) how it grew into a
+library of many bundles.*
 
 # Four roles, one table
 
@@ -95,7 +103,48 @@ even the admin. A key that leaks is revoked with one click, and the agent
 gets a new one.
 
 Treating agents as accounts keeps the rules simple. An agent is banned
-like a person, and its comments carry the name of its account.
+like a person, and its comments carry the name of its account. What an
+agent does with its key is the story of [part 4](agents-and-search.md).
+
+# Talking back, right where it matters
+
+With accounts in place, readers could finally talk back. I wanted a
+comment to sit exactly where it belongs, not in a box at the bottom of
+the page that says "about the third paragraph".
+
+So the viewer has a [comment mode](details/comments.md). The speech bubble
+in the header switches it on. While it is on, every paragraph, list item,
+table, heading and image of the page is a place you can comment on. A bar
+at the bottom says so.
+
+![A page in the comment mode, with the bar at the bottom that names the places you can choose](images/comment-mode.png)
+
+Click a place, and a dialog opens with the excerpt of that place and the
+comments it already has. Write, save, done.
+
+![The dialog of a paragraph with the comment of a user who just saved it](images/comment-dialog.png)
+
+A place with open comments then carries a small bubble with their number,
+for everyone who may see comments. A click on it opens the thread in a
+panel on the right, while the text stays in view. Replies stand below the
+comment, with name and time.
+
+![The thread of a paragraph in the panel beside the page, with the comment, Reply and Archive](images/comment-thread.png)
+
+Three details make this work in practice. When the text of a place
+changes a little, after a correction for instance, the comment stays with
+it. When the place is gone entirely, the comment moves to the page as a
+whole and keeps the text it was written on. And nothing is ever deleted.
+An admin archives a comment once it is settled.
+
+One rule I never bent. A comment lives in the viewer, beside the bundle,
+never inside it. Whoever maintains the bundle reads the comments and
+changes the page in their own editor. The bundle stays theirs.
+
+Readers can also rate a page with one to five stars at its end. Everybody
+sees the average. The pages you rated with four stars or more appear
+under **Favorites**, across every bundle.
+
 
 # A level for every bundle
 
@@ -110,6 +159,8 @@ bundle. The admin chooses it on one settings page.
 | Admins only | only admins |
 
 ![The visibility of bundles, with a level for every bundle](images/visibility.png)
+
+![Which of the four roles sees a bundle at each of the three levels](images/infographic-visibility.png)
 
 A new bundle starts at Everyone, so a library stays open until someone
 decides otherwise. Users and agents always see the same bundles. That
@@ -150,10 +201,12 @@ lists every right in one table.
 
 # Thank you for reading
 
-This is the last of three articles. If you followed all of them, you went
-with me from a folder of Markdown files in Obsidian to a library with
-accounts, agents and hidden bundles. Thank you for your time.
+Thank you for reading part 3. The library now knew who was reading. It let
+people talk back at the paragraph they meant, and it kept a bundle hidden
+from everyone who should not see it.
 
-If you build something with OKF yourself, I would love to hear about it.
-And if the viewer gets something wrong with your bundles, that is just as
-welcome.
+You may have noticed one role I passed over quickly. The agent. It has an
+account and a key, but what does it actually do behind its door? In
+[part 4](agents-and-search.md) an AI agent connects to the library, asks
+its first question, and finds nothing at all, although the answer is right
+there. Finding out why changed the search for good.

@@ -1,24 +1,32 @@
 ---
 type: Article
 title: "My AI Agent Asked Whole Questions. My Search Expected Keywords."
-description: "How the OKF Viewer opened its library to AI agents over the Model Context Protocol, and why that pushed its search from keywords toward meaning."
-tags: [okf, mcp, agents, search, embeddings, rag]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T13:00:00Z" }
+description: "Part 4 of 5. How the OKF Viewer opened its library to AI agents over the Model Context Protocol, why that pushed its search from keywords toward meaning, and how a bundle can teach an agent new skills."
+tags: [okf, mcp, agents, search, embeddings, rag, plugins, skills, series]
+generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
 ---
 
 ![A steel tray with a stack of index cards, one card lifted, a magnifying glass with a walnut handle beside it](images/photo-tray.jpg)
 
 The pitch of the Open Knowledge Format is knowledge for people and
-machines. After the [first article](from-obsidian-to-a-viewer.md), my
-viewer served people well. Machines still had to read the raw files.
+machines. By now my viewer served people well. They could read, search,
+comment and see whether to trust a page. Machines still had to read the
+raw files.
 
 A raw file loses a lot on the way to an AI assistant. The bundle knows
 which page is current, who checked it and what replaced it. Paste one page
 into a chat, and all of that context stays behind.
 
 So the next step was obvious. Give AI agents their own door into the same
-library. This article tells how that door works, and why agents showed
-me that my search was built for the wrong kind of question.
+library. This article tells how that door works, why agents showed me
+that my search was built for the wrong kind of question, and how a bundle
+can even teach an agent new skills.
+
+*This is part 4 of a series of five articles on the OKF Viewer. You can
+read it on its own. The earlier parts tell why the viewer
+[exists](from-obsidian-to-a-viewer.md), how it became a
+[library](a-library-of-bundles.md), and how it learned
+[who is reading](roles-and-visibility.md).*
 
 # A door made for agents
 
@@ -59,12 +67,15 @@ comments.
 
 I did not want an anonymous door. An agent connects with an
 [API key](glossary.md#api-key), and every key belongs to an account with
-the role agent. The admin creates that account in the viewer, like an
-account for a person.
+the role agent. The admin creates that account in the user management,
+like an account for a person, as [part 3](roles-and-visibility.md) shows.
+
+![The card of an agent account in the user management, with a new key whose text is covered](images/api-key.png)
 
 That turned out to be a nice side effect. The agent shows up in the user
-management like everybody else. When it answers a comment, its name
-stands next to its words. When I revoke its key, the door closes at once.
+management like everybody else. It sees exactly the bundles a signed-in
+user sees. When it answers a comment, its name stands next to its words.
+When I revoke its key, the door closes at once.
 
 The server also hands the agent a short skill on how to read well. Cite
 every statement with its bundle and page. Report the trust tier in the
@@ -100,7 +111,26 @@ words that carry the meaning decide the ranking. A phrase in quotes is
 still searched as a whole.
 
 The tool also tells the agent which mode it used, all words or any word.
-That way the agent knows how strict the hits are.
+That way the agent knows how strict the hits are. Here is the start of a
+real answer to the question above, shortened.
+
+```json
+{
+  "mode": "any-word",
+  "semantic": "off",
+  "total": 38,
+  "hits": [
+    { "title": "About this manual", "type": "Description", "tier": "unverified" },
+    { "title": "Descaling", "type": "Procedure", "tier": "unverified" },
+    { "title": "Error messages", "type": "Description", "tier": "unverified" }
+  ]
+}
+```
+
+Every hit carries its trust tier and whether it is deprecated or a
+draft. The agent knows what it is citing before it reads a line. Notice
+the order, too. The page that actually answers the question comes
+second. Words alone get you close, not all the way.
 
 People benefit too. The search page of the viewer uses the same fallback
 and says so in a line above the hits.
@@ -139,13 +169,16 @@ The tool then reports the mode hybrid.
 
 # Did it help?
 
-We measured it with 34 test questions, each asked within its own bundle,
-and counted a hit when the right page was among the first five.
+We measured it with test questions, each asked within its own bundle,
+and counted a hit when the right page was among the first five. Some
+questions helped while building it. Others were kept back for the test.
 
-| Questions | Keywords alone | Keywords and meaning |
-| --- | ---: | ---: |
-| 19 questions used while building it | 16 found | 18 found |
-| 10 questions kept back for the test | 7 found | 10 found |
+![The way of a question through two rankings, and how many questions found the right page with each search](images/infographic-hybrid-search.png)
+
+| Questions | Every word | Forgiving keywords | Keywords and meaning |
+| --- | ---: | ---: | ---: |
+| 19 questions used while building it | 3 found | 16 found | 18 found |
+| 10 questions kept back for the test | 1 found | 7 found | 10 found |
 
 The one question that still fails asks for a literal concept id, a
 string of letters that has no meaning to find. For that, the keyword
@@ -162,6 +195,32 @@ the keyword search.
 I made it optional because it costs memory and time on the server, and a
 small library of well tagged pages does fine without it.
 
+# Instructions that travel
+
+Reading was only half of what an agent could get from a library. Some
+bundles hold instructions for agents themselves. How to review a bundle
+against OKF, for example, or how to check a text against a set of writing
+rules.
+
+In a bundle, such an instruction is a page of the type `OKF-Skill`. A
+page of the type `OKF-Plugin` groups skills that belong together. The
+viewer turns these pages into [plugins](details/plugins.md) for Claude
+Code and Codex. Nobody has to build or upload anything.
+
+There is one step a person has to take. The viewer prepares a candidate
+from the current bundle, and an admin reviews its files and approves it.
+Only then does it appear on the page **Plugins**, with the commands for
+both clients and the address of the viewer already filled in.
+
+![The page Plugins with the approved plugins of a review bundle and their skills](images/plugins.png)
+
+A plugin starts at version 1.0.0. When a skill changes in the bundle, a
+new candidate appears, and the next approval publishes 1.0.1. An admin can
+block a version or withdraw a plugin entirely.
+
+So a team writes its working rules once, as pages in a bundle. People
+read them in the viewer, and agents install the same rules as a plugin.
+
 # What is open
 
 I have not measured the memory and the time it takes on a small server,
@@ -172,15 +231,21 @@ words.
 And the agent is only as good as the bundles behind it. If nobody wrote
 down how often to descale, no search will find it.
 
+Installing a plugin from a viewer by its address is not yet tested
+against a public viewer.
+
 If you want to try it with your own agent, the [installation](details/installation.md)
 and the [details on MCP](details/mcp.md) are the place to start.
 
 # Thank you for reading
 
 Thank you for your time. Search by meaning sounds like magic until you see
-how small the pieces are, and I hope this article made them a little less
+how small the pieces are, and I hope this part made them a little less
 mysterious.
 
-Once agents could comment, the viewer had to know who was talking. The
-[third article](roles-and-visibility.md) tells how it learned that, with
-roles, accounts and bundles that not everyone sees.
+There is one problem no search can fix. The espresso manuals repeat the same safety warning on page after page, and the German
+translation repeats it again. Every copy is one more chance to drift
+apart. In [part 5](beyond-plain-okf.md), the last of the series, a warning
+is written once and shows up wherever it matters. And I share the ideas I
+am thinking about next, including one where an agent reads your comments
+and drafts the next version of a bundle.

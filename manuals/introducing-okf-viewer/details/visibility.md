@@ -3,7 +3,7 @@ type: Guide
 title: Visibility of bundles
 description: The three levels of visibility of a bundle, what a hidden bundle means for guests, users and agents, and what guests may do beyond reading.
 tags: [visibility, access, guests, bundles, admin]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T13:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
 ---
 
 # Three levels
@@ -54,3 +54,5 @@ reading. Both are off at first.
 
 A guest never writes or answers a comment. Every signed-in account sees
 every comment and may choose a layout for itself.
+
+Back to [part 3](../roles-and-visibility.md).

@@ -1,7 +1,7 @@
 ---
 okf_version: "0.3"
 title: "Introducing the OKF Viewer"
-description: "Three articles on how the OKF Viewer came about. The first follows the way from Obsidian vaults to a viewer of its own, the second how AI agents got their own door into the library and a search by meaning, the third how roles, accounts and visibility decide who reads what. With a detail page for every feature they name."
+description: "A series of five articles on how the OKF Viewer came about, from Obsidian vaults to a library that people and AI agents share. Each part reads on its own. With a detail page for every feature they name."
 license: CC-BY-4.0
 ---
 
@@ -11,24 +11,31 @@ license: CC-BY-4.0
 
 The OKF Viewer is a web application for knowledge in the
 [Open Knowledge Format](https://okf.md). It shows bundles as a website for
-people and serves the same bundles to AI agents. These three articles
-tell how it came about.
+people and serves the same bundles to AI agents. This series of five
+articles tells how it came about. The parts build on each other, and each
+one can be read on its own.
 
-The first article starts with the excitement about a shared format for
-people and machines. It follows my OKF bundles from Obsidian vaults to a
-viewer of my own, once version 0.2 brought provenance that Obsidian could
-not show as structure. It ends with the library of many bundles, folders
-and the graph.
+Part 1 starts with the excitement about a shared format for people and
+machines. It follows my OKF bundles from Obsidian vaults to a viewer of
+my own, once version 0.2 brought provenance that Obsidian could not show
+as structure. And it shows how the viewer turns provenance into a badge.
 
-The second article opens the library to AI agents over the Model Context
-Protocol. It tells why whole questions broke a search made for keywords,
-and how a small embedding model on the server taught the search to find
-pages by meaning.
+Part 2 grows the viewer from one bundle into a library. Sources on disk
+and in Git, folders that give it order, a search that knows where you
+are, and a graph borrowed from Obsidian.
 
-The third article asks who is reading. It introduces the four roles of
-guest, user, agent and admin, the user management of the admin, and a
-level of visibility for every bundle that hides it from everyone who
-should not see it.
+Part 3 asks who is reading. It introduces four roles, the user
+management, comments right at the paragraph they mean, and a level of
+visibility for every bundle.
+
+Part 4 opens the library to AI agents over the Model Context Protocol.
+It tells why whole questions broke a search made for keywords, how a
+small embedding model taught the search to find pages by meaning, and how
+the skills of a bundle become plugins.
+
+Part 5 goes beyond plain OKF, with safety messages written once, reading
+paths, embedded texts and pages with a lasting name. It ends with three
+ideas for what comes next.
 
 Every feature the articles name has a detail page of its own. The
 glossary explains the terms in a few words.
@@ -36,12 +43,15 @@ glossary explains the terms in a few words.
 The texts and images of this bundle are licensed under the Creative
 Commons Attribution 4.0 International License (CC BY 4.0). The photos are
 generated images, made with Magnific. The screenshots show the OKF Viewer
-itself, with the example bundles and invented accounts.
+itself, with the example bundles and invented accounts. The infographics
+are drawn from the facts of the articles.
 
 # Pages
 
-* [I Kept My OKF Bundles in Obsidian. Then Version 0.2 Arrived.](from-obsidian-to-a-viewer.md) - How a new open format for knowledge sent me from four years of Obsidian to a viewer of my own, and what the first versions of the OKF Viewer could do.
-* [My AI Agent Asked Whole Questions. My Search Expected Keywords.](agents-and-search.md) - How the OKF Viewer opened its library to AI agents over the Model Context Protocol, and why that pushed its search from keywords toward meaning.
-* [My Library Was Open to Everyone. Then It Needed Doors.](roles-and-visibility.md) - How the OKF Viewer learned who is reading, with four roles, a user management for the admin and a level of visibility for every bundle.
-* [Glossary](glossary.md) - The terms of the articles and their detail pages, each in a few words.
+* [I Kept My OKF Bundles in Obsidian. Then Version 0.2 Arrived.](from-obsidian-to-a-viewer.md) - Part 1 of 5. How a new open format sent me from four years of Obsidian to a viewer of my own, and how it answers the question I ask about every page. Can I trust this?
+* [One Bundle Was Never Going to Be Enough](a-library-of-bundles.md) - Part 2 of 5. How the OKF Viewer grew from one bundle into a library, with sources on disk and in Git, folders, a search that knows where you are, and a graph.
+* [My Library Was Open to Everyone. Then It Needed Doors.](roles-and-visibility.md) - Part 3 of 5. How the OKF Viewer learned who is reading, with four roles, a user management, comments right at the paragraph they mean, and a level of visibility for every bundle.
+* [My AI Agent Asked Whole Questions. My Search Expected Keywords.](agents-and-search.md) - Part 4 of 5. How the OKF Viewer opened its library to AI agents over the Model Context Protocol, why that pushed its search from keywords toward meaning, and how a bundle can teach an agent new skills.
+* [A Warning I Wrote Once Now Shows Up Wherever It Matters](beyond-plain-okf.md) - Part 5 of 5. How the OKF Viewer goes beyond plain OKF with safety messages, reading paths, embedded texts and pages with a lasting name, and the three ideas I am thinking about next.
+* [Glossary](glossary.md) - The terms of the five articles and their detail pages, each in a few words.
 * [Details](details/index.md) - One page for every feature the articles name.

@@ -640,6 +640,15 @@ On 2026-12-06:
     the user management and the visibility of bundles. It comes with the
     detail pages `roles-and-accounts.md` and `visibility.md`.
 
+103. **A series of five articles** (2026-12-19). The user: the articles
+    of `introducing-okf-viewer` become a series of five for a large
+    audience on Medium. The parts build on each other and can each be
+    read alone. Each part thanks the reader and teases the next one. The
+    last part looks ahead at ideas the user is thinking about, a desktop
+    version with Electron, a kind of LLM wiki fed with the bundles, and
+    an agent that writes new revisions of bundles and concepts from the
+    comments. Screenshots, images and infographics go with them.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -2548,4 +2557,16 @@ The next determination gets the letters HA.
   such as the tools of MCP, the settings and the start configuration,
   keep their tables and get a short opening in the new tone. The folder
   Features of the guide is dropped, its links lead to the pages by role.
+- **IB. The shape of the series** (2026-12-19, unconfirmed). Decision
+  103 in five parts. Part 1 tells the origin and the trust badge, part 2
+  the library with sources, folders, the search in context and the graph,
+  part 3 roles, comments and visibility, part 4 agents, the search and
+  the plugins, part 5 the extensions and the three ideas. The three
+  existing articles keep their files and titles as parts 1, 3 and 4. The
+  closing section "Thank you for reading" may tease the next part, an
+  exception to "no outlook" that decision 103 asks for. The six
+  infographics are drawn as HTML in the colours and fonts of the variant
+  OKF and photographed, the two new covers come from Magnific, and the
+  new screenshots are taken by hand at twice the pixel density, outside
+  the screenshot script.
 

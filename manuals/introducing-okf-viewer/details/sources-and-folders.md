@@ -3,7 +3,7 @@ type: Guide
 title: Sources and folders
 description: Where the OKF Viewer gets its bundles, directories and Git repositories on GitHub or Gitea, how it keeps them current, and how folders give a library its order.
 tags: [sources, git, github, gitea, folders, library]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
 ---
 
 # The library
@@ -57,4 +57,4 @@ The start page shows the folders of the top level as tiles. Each folder
 page has its own search, tag cloud and type cloud, as
 [Navigating in context](navigation.md) explains.
 
-Back to the [first article](../from-obsidian-to-a-viewer.md).
+Back to [part 2](../a-library-of-bundles.md).

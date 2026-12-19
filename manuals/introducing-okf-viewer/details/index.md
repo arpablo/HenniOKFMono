@@ -1,6 +1,6 @@
 # Details
 
-Every feature the three articles name, one page each, with screenshots of
+Every feature the five articles of the series name, one page each, with screenshots of
 the OKF Viewer.
 
 # Pages
@@ -17,3 +17,9 @@ the OKF Viewer.
 * [Roles and accounts](roles-and-accounts.md) - The four roles of the OKF Viewer, every right of each, the first admin, the user management and the ways to get an account.
 * [Visibility of bundles](visibility.md) - The three levels of visibility of a bundle, what a hidden bundle means for guests, users and agents, and what guests may do beyond reading.
 * [Trying it yourself](installation.md) - Two ways to run the OKF Viewer with the example bundles, from the source code with npm or as a Docker image, and where the full guide is.
+* [Comments](comments.md) - How signed-in readers and agents comment on a paragraph, a list item, a table, a heading or an image, and how comments stay beside a bundle and never inside it.
+* [Skills as plugins](plugins.md) - How the OKF Viewer turns the skills of a bundle into plugins for Claude Code and Codex, and why an admin approves every version first.
+* [Hazards](hazards.md) - How a safety message is written once as a page of the type OKF-Hazard and shown as a box on every page it belongs to.
+* [Maps](maps.md) - How a page of the type OKF-Map offers another order through a bundle, such as a reading path for beginners.
+* [Embeds](embeds.md) - How a page takes in the text of another page of its bundle, so that a text is written once and shown wherever it is needed.
+* [Concepts with a lasting id](concepts.md) - How the OKF Structured Concept Profile gives a page a concept id with revision and language, and what the panel Concept of the OKF Viewer shows of it.

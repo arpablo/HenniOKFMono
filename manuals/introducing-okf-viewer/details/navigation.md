@@ -3,7 +3,7 @@ type: Guide
 title: Navigating in context
 description: Why the tag cloud, the types and the search of the OKF Viewer always follow what you chose, the whole library, a folder or a single bundle.
 tags: [navigation, folders, context, tags, types, search]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
 ---
 
 # One rule for every view
@@ -46,4 +46,4 @@ The search page lets you choose the scope freely under **Search in**. You
 can tick several folders and bundles at once. The details are in
 [Searching](search.md).
 
-Back to the [first article](../from-obsidian-to-a-viewer.md).
+Back to [part 2](../a-library-of-bundles.md).
