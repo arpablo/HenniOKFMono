@@ -3,7 +3,7 @@ type: Glossary
 title: Glossary
 description: The terms of the five articles and their detail pages, each in a few words.
 tags: [glossary, okf, terms]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T15:45:00Z" }
 ---
 
 # Agent

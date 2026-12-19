@@ -3,7 +3,7 @@ type: Guide
 title: What readers get
 description: Every feature of the viewer at a glance, as readers, signed-in users, agents and you as the admin meet it, with the page that describes it in full.
 tags: [publishing, readers, features, overview]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T15:45:00Z" }
 ---
 
 # Your bundle, through the eyes of a reader

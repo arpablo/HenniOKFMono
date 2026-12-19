@@ -3,7 +3,7 @@ type: Guide
 title: Your first ten minutes
 description: Creating the first admin with the setup token, removing the token, and what to do next.
 tags: [first-admin, setup-token, accounts]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T15:45:00Z" }
 ---
 
 # Becoming the admin

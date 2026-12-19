@@ -3,7 +3,7 @@ type: Guide
 title: The path in seven steps
 description: From a bundle on your disk to readers on the web, with the one decision each step asks of you.
 tags: [publishing, overview, steps]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T15:45:00Z" }
 ---
 
 # From your disk to your readers

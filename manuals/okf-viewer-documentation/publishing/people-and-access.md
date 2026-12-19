@@ -3,7 +3,7 @@ type: Guide
 title: People and access
 description: Guests, users, admins and agents, creating accounts, letting people sign up, what guests may see, and looking after comments.
 tags: [publishing, accounts, roles, sign-up, comments]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T15:45:00Z" }
 ---
 
 # Who may do what

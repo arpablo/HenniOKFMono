@@ -3,7 +3,7 @@ type: Guide
 title: Before you share
 description: A checklist for the bundle, the viewer and the people, before you send the address to anyone.
 tags: [publishing, checklist]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T15:45:00Z" }
 ---
 
 # One last look

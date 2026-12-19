@@ -3,7 +3,7 @@ type: Guide
 title: Reading a bundle
 description: How the OKF Viewer turns a bundle into a website you can read, from the start page to the panel with the details of a page.
 tags: [reading, contents, page-details, local-graph]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T15:45:00Z" }
 ---
 
 # No account needed

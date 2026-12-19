@@ -3,7 +3,7 @@ type: Article
 title: "My Library Was Open to Everyone. Then It Needed Doors."
 description: "Part 3 of 5. How the OKF Viewer learned who is reading, with four roles, a user management, comments right at the paragraph they mean, and a level of visibility for every bundle."
 tags: [okf, accounts, roles, users, comments, visibility, access, series]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T15:45:00Z" }
 ---
 
 ![A brushed steel key cabinet with its door open, three keys with walnut tags hanging inside and a fourth lying in front of it](images/photo-keys.jpg)
