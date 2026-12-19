@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Magnifier } from "@okfmono/okf-react/search-field";
 import { NotConfiguredNotice } from "../../../components/notices";
+import { PlayArt } from "../../../components/play-art";
 import { BundleGrid, FolderGrid } from "../../../components/tiles";
 import { getTexts } from "../../../i18n/server";
 import { folderAddress } from "../../../lib/addresses";
@@ -36,7 +37,8 @@ export default async function FolderPage({ params }: Props) {
   const F = t.folderPage;
   return (
     <>
-      <div className="okf-bundle-head">
+      <div className="okf-bundle-head okf-folder-head">
+        <PlayArt name="folder" />
         <div className="mx-auto max-w-okf-page px-4 pt-8 pb-12 md:px-6">
           <nav aria-label={F.way} className="okf-breadcrumbs">
             <ol>
@@ -111,7 +113,12 @@ export default async function FolderPage({ params }: Props) {
             <BundleGrid bundles={bundles} label={F.bundles} t={t} />
           </>
         )}
-        {subfolders.length === 0 && bundles.length === 0 && <p className="mt-10">{F.empty}</p>}
+        {subfolders.length === 0 && bundles.length === 0 && (
+          <div className="okf-play-empty mt-10">
+            <PlayArt name="empty" />
+            <p>{F.empty}</p>
+          </div>
+        )}
       </section>
     </>
   );

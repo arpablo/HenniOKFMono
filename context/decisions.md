@@ -659,6 +659,13 @@ On 2026-12-06:
     their level, only bundles that come later start at Admins only
     (determination IC).
 
+105. **A second layout, modern and playful** (2026-12-19). The user:
+    "mach ein zweites Layout mit eigenen Images. Es soll modern und etwas
+    spielerischer sein". A second layout with images of its own stands
+    beside the current one, which stays the default and unchanged. This
+    relaxes the "one layout" of decision 96 for exactly this variant.
+    Determination ID.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -2594,3 +2601,18 @@ The next determination gets the letters HA.
   "Continue reading" in the banner of the bundle in focus and "Continue"
   on the start page of a bundle. The browser tests release every bundle
   in their setup.
+
+
+- **ID. Playground as a shipped style variant** (2026-12-19,
+  unconfirmed). Decision 105 is built on the style variants that exist,
+  not as a switch of its own: `playful`, named Playground, is a second
+  entry of `STYLES`, so the admin chooses it for everyone, a user for
+  themselves and the installation with `OKF_STYLE`, and the preview on
+  `/settings/styles` shows it at once. Its layout is CSS only, in
+  `apps/bundle-viewer/src/app/playful.css` under `[data-style="playful"]`.
+  Its illustrations (hero, folder, bundle, empty, not found, no hits,
+  sign in, and a bundle without pages) were generated with Magnific in one
+  style, 3D clay in the blue of the viewer with coral, yellow, mint and
+  lilac, and stand in every page hidden, shown only by the variant. Folder
+  tiles keep the image
+  set for the folder or `/illustrations/folder.webp` (decision 97).

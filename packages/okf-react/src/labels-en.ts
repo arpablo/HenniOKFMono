@@ -673,6 +673,8 @@ export const okfEn = {
     chosen: "Chosen",
     sentences: {
       okf: "Light and technical with one blue accent, in the manner of okf.md. The default.",
+      playful:
+        "Modern and playful: round cards that lift, warm accents beside the blue, and illustrations of its own.",
     },
     custom: "Custom variant",
     base: "Base",

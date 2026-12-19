@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Texts } from "../i18n/en";
+import { PlayArt } from "./play-art";
 
 /** The page when neither `OKF_LIBRARY` nor `OKF_BUNDLE` is set. */
 export function NotConfiguredNotice({ t }: { t: Texts }) {
@@ -14,7 +15,11 @@ export function NotConfiguredNotice({ t }: { t: Texts }) {
 /** The start page when no source gave a bundle. */
 export function EmptyNotice({ t }: { t: Texts }) {
   return (
-    <div className="mt-8 rounded-okf border border-okf-line px-5 py-4" role="status">
+    <div
+      className="okf-play-empty mt-8 rounded-okf border border-okf-line px-5 py-4"
+      role="status"
+    >
+      <PlayArt name="empty" />
       <h2 className="text-xl font-medium">{t.setup.emptyTitle}</h2>
       <p className="mt-2">{t.setup.emptyText}</p>
       <p className="mt-2">

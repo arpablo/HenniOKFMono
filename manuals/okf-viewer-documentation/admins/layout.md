@@ -3,14 +3,15 @@ type: Guide
 title: Layout and style
 description: Choosing the style variant for everyone, and making one of your own.
 tags: [admins, layout, style, editor]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-19T18:30:00Z" }
 ---
 
 # The look of your library
 
-The viewer ships one clean look called OKF. If your library should look
-like your organisation, make a variant of your own in the editor, with
-your colours, fonts and name.
+The viewer ships two looks. OKF is calm and technical. Playground is
+modern and playful, with illustrations of its own. If your library should
+look like your organisation, make a variant of your own in the editor,
+with your colours, fonts and name.
 
 # Choosing a variant
 
@@ -22,11 +23,23 @@ page, for everyone.
 | Variant | Look |
 | --- | --- |
 | OKF | light and technical with one blue accent, in the manner of okf.md; the default |
+| Playground | modern and playful, round cards that lift, warm accents beside the blue and illustrations of its own |
 
-The viewer ships this one variant. Every other variant is one of your
+The viewer ships these two variants. Every other variant is one of your
 own, made in the editor below.
 
-Until a variant is chosen, `OKF_STYLE` of the installation applies.
+Playground keeps the pages of OKF and changes how they look. The heads of
+the start page, of a folder and of a bundle become round cards. The start
+page shows an illustration of folders and books in place of the photo, a
+folder page an illustration of a folder. A tile lifts and tilts a little
+under the pointer. An empty folder, a page that does not exist, a search
+without hits and the sign in each show an illustration of their own. A
+folder tile still shows the image set for the folder, else the folder
+photo. A browser that asks for less motion gets the variant without its
+movements.
+
+Until a variant is chosen, `OKF_STYLE` of the installation applies, such as `OKF_STYLE=playful`
+for Playground.
 
 Every user may choose a variant of yours for themselves
 ([Your own layout](../users/layout.md)). It then applies only in their

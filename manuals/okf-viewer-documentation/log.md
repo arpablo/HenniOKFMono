@@ -2,6 +2,7 @@
 
 ## 2026-12-19
 
+* **Update**: [Layout and style](admins/layout.md) describes the second shipped variant, Playground.
 * **Update**: a new bundle is seen by the admins only until an admin releases it. [Who sees what](admins/who-sees-what.md), [Your first ten minutes](getting-started/first-admin.md), [The path in seven steps](publishing/the-path.md), [People and access](publishing/people-and-access.md) and [Before you share](publishing/before-you-share.md) say so; the reading history is gone from [What readers get](publishing/what-readers-get.md).
 * **Update**: [Who sees what](admins/who-sees-what.md) shows the settings page of the visibility of bundles.
 * **Create**: the bundle, from the former OKF Viewer Quickstart, OKF Viewer Manual and Publishing Bundles with the OKF Viewer. [Getting started](getting-started/index.md) holds the installation, then the folders [Guests](guests/index.md), [Users](users/index.md), [Agents](agents/index.md), [Admins](admins/index.md) and [Publishing](publishing/index.md) follow.
