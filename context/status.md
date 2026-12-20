@@ -6,7 +6,7 @@ Update after every step.
 ## 2026-12-20: badges and buttons in the layout editor
 
 The editor of a custom variant has a fifth tab, Badges and buttons
-(determination IG): the form of badges, tags and chips (pill, rounded,
+(determination IH): the form of badges, tags and chips (pill, rounded,
 square), the fill of a badge of trust or status (soft, solid, outline),
 capitals, the four colours of trust and status, and the form of buttons
 (corner radius, pill, square). The tab Colours has the colour of lines

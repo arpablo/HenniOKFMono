@@ -2655,7 +2655,7 @@ The next determination gets the letters HA.
   outside component library. It stands in the folder Documentation of
   both library files and in `tests/manuals.test.ts`. Its cover photo, a
   steel tray of interface blocks on walnut, was generated with Magnific.
-- **IG. Badges and buttons in the layout editor** (2026-12-20,
+- **IH. Badges and buttons in the layout editor** (2026-12-20,
   unconfirmed). The user asked to configure more of the layout, such as
   the form and colour of the badges. Claude added a tab "Badges and
   buttons" to the editor: the form of badges (pill, rounded at 0.375rem,
