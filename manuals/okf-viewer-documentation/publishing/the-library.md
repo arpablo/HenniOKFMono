@@ -3,7 +3,7 @@ type: Guide
 title: The library
 description: The title, folders with cover images, the bundle in focus on the start page, and the layout for everyone.
 tags: [publishing, library, folders, layout]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-20T12:30:00Z" }
 ---
 
 # The first thing your readers see
@@ -41,7 +41,7 @@ outline. From then on you change them in the browser.
 One bundle can stand **in focus** on the start page for everyone, such
 as the newest edition or the guide for newcomers. An admin chooses it
 under the gear with **Featured bundle**, or with the button **Feature
-on home page** on any page of the bundle. **Remove from home page**
+on home page** on the start page of the bundle. **Remove from home page**
 takes it away again.
 
 # The look

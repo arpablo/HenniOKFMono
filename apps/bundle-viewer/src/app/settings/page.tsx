@@ -57,8 +57,7 @@ export default async function SettingsPage({
       title: t.visibilitySettings.title,
       text: S.visibilityArea,
       href: VISIBILITY_PATH,
-      // No photo of its own yet: the one of the folders stands in.
-      image: "folders",
+      image: "visibility",
     },
     { title: t.accounts.status, text: S.statusArea, href: STATUS_PATH, image: "status" },
     {

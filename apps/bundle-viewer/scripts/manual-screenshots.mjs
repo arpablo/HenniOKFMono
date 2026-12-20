@@ -170,6 +170,10 @@ async function main() {
     await shot(page, "folder", both);
     await open(page, `${READ}/cleaning-and-care/descaling`);
     await shot(page, "reading-page", both);
+    // A plain concept page for part 1 of the articles: contents, type, tags, text.
+    await open(page, `${READ}/operation/espresso-basics`);
+    await shot(page, "concept-page", [ARTICLE]);
+    await open(page, `${READ}/cleaning-and-care/descaling`);
     const title = await page.locator("h1").first().boundingBox();
     await shot(page, "badges", both, {
       clip: { x: title.x - 24, y: title.y - 64, width: 800, height: 300 },
@@ -341,7 +345,8 @@ async function main() {
       await shot(page, "style-editor", [DOCS]);
     });
     await optional("featured", async () => {
-      await open(page, `${READ}/cleaning-and-care/descaling`);
+      // The button stands on the start page of a bundle, for an admin.
+      await open(page, "/bundles/fina-s1");
       await page.getByRole("button", { name: "Feature on home page" }).click();
       await page.getByRole("button", { name: "Remove from home page" }).waitFor();
       await open(page, "/");

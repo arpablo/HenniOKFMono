@@ -10,6 +10,8 @@ x-okf-scp:
 
 # Extension types of the OKF Viewer
 
+![A walnut base with steel attachments plugged into it: a map pin, a warning triangle, a gear and a puzzle piece lifted above its socket](images/photo-attachments.jpg)
+
 The [Open Knowledge Format](https://okf.md) leaves the `type` of a concept
 free. The OKF Viewer knows four types by their name and does more with a
 page of such a type than show it.

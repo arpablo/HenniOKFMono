@@ -7,6 +7,8 @@ license: Apache-2.0
 
 # OKF Viewer Documentation
 
+![A steel book stand on a walnut base holding an open manual, three closed manuals with steel spines beside it](images/photo-manuals.jpg)
+
 Welcome! This is the documentation of the **OKF Viewer**, the web
 application that shows bundles in the [Open Knowledge Format](https://okf.md)
 as a website for people and serves them to AI agents.

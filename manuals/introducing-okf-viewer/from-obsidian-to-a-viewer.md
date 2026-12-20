@@ -3,7 +3,7 @@ type: Article
 title: "I Kept My OKF Bundles in Obsidian. Then Version 0.2 Arrived."
 description: "Part 1 of 5. How a new open format sent me from four years of Obsidian to a viewer of my own, and how it answers the question I ask about every page. Can I trust this?"
 tags: [okf, obsidian, provenance, trust, origin-story, viewer, series]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-20T12:30:00Z" }
 ---
 
 ![A steel card cabinet with walnut handles, its lower drawer pulled open, index cards standing in it](images/photo-cabinet.jpg)
@@ -155,7 +155,7 @@ application that showed one bundle, and it did five things.
 5. It had a [simple search](details/search.md) over titles, descriptions,
    tags and text.
 
-![The tag cloud of the OKF Viewer, with larger words for the tags that more pages carry](images/tags.png)
+![A page of an espresso machine manual in the OKF Viewer: the contents of the bundle on the left, the type and tags of the page under its title, then its text](images/concept-page.png)
 
 None of that was new. Any wiki can do it. The part I had actually built
 the viewer for came next.

@@ -240,7 +240,7 @@ nano docker/.env
 | `OKF_AUTH_SECRET` | the session secret, at least 32 characters; empty means it is generated once in the data directory |
 | `OKF_LIBRARY` | leave it out for an empty library; `/app/examples/library.json` starts with the five example bundles and the bundle of the repository; `/app/examples/library-github.json` with the same, fetched from the public repository on GitHub |
 | `OKF_BUNDLE` | optional: one bundle in place of a library, see [Showing one bundle](#showing-one-bundle) |
-| `OKF_STYLE` | optional: `okf`, `standard` or `elegant` while the admin has chosen none |
+| `OKF_STYLE` | optional: `okf` or `playful` (Playground) while the admin has chosen none |
 | `OKF_TRUSTED_ORIGINS` | optional: further addresses from which a browser may sign in, separated by commas. Empty means only `https://<subdomain>.<domain>` |
 | `OKF_SMTP_...`, `OKF_MAIL_...`, `OKF_SIGN_UP`, `OKF_CAPTCHA...` | optional: e-mail, signing up and a captcha, see [Signing up and e-mail](#signing-up-and-e-mail) |
 | `OKF_EMBEDDING_MODEL`, `OKF_EMBEDDING_DOWNLOAD` | optional: the semantic search, see [Semantic search for agents](#semantic-search-for-agents) |
