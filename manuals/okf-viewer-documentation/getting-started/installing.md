@@ -3,7 +3,7 @@ type: Guide
 title: Installing it in five minutes
 description: The quick way from the source code with npm, to try the viewer or to look at your own bundles.
 tags: [installation, npm, quick-start]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-20T11:00:00Z" }
 ---
 
 # What you get
@@ -22,7 +22,7 @@ take [Docker](docker.md) instead.
 # Four commands
 
 ```bash
-git clone https://github.com/<github-user>/<repository>.git okf-viewer
+git clone https://github.com/arpablo/HenniOKFMono.git okf-viewer
 cd okf-viewer
 npm ci
 npm run viewer

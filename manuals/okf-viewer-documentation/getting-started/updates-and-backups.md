@@ -3,7 +3,7 @@ type: Guide
 title: Updates and backups
 description: Updating to a new image, going back, the daily backup and how to restore it.
 tags: [updates, backup, restore, docker]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-20T11:00:00Z" }
 ---
 
 # Keeping it fresh and safe
@@ -26,7 +26,7 @@ the server, first `git pull` and `docker/build.sh -t okf-bundle-viewer`.
 
 **Going back:** name an earlier tag, the short commit or the date, in
 `docker/.env`, such as
-`OKF_IMAGE=ghcr.io/<github-user>/okf-bundle-viewer:<commit>`, and run
+`OKF_IMAGE=ghcr.io/arpablo/okf-bundle-viewer:<commit>`, and run
 `up -d` again. `/status` shows the version that runs.
 
 # The daily backup

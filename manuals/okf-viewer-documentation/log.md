@@ -1,5 +1,9 @@
 # Update Log
 
+## 2026-12-20
+
+* **Update**: [Installing it in five minutes](getting-started/installing.md), [Running it with Docker](getting-started/docker.md), [Docker without a terminal](getting-started/docker-manager.md), [Updates and backups](getting-started/updates-and-backups.md) and [Running the viewer](publishing/running-the-viewer.md) name the real repository `https://github.com/arpablo/HenniOKFMono.git` and the image `ghcr.io/arpablo/okf-bundle-viewer` instead of placeholders.
+
 ## 2026-12-19
 
 * **Update**: [Layout and style](admins/layout.md) describes the second shipped variant, Playground.

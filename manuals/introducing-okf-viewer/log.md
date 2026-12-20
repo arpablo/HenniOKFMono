@@ -1,5 +1,9 @@
 # Update Log
 
+## 2026-12-20
+
+* **Update**: [Trying it yourself](details/installation.md) names the real repository `https://github.com/arpablo/HenniOKFMono.git` and the image `ghcr.io/arpablo/okf-bundle-viewer`.
+
 ## 2026-12-19
 
 * **Update**: a new bundle starts at Admins only. [Part 3](roles-and-visibility.md), [Visibility of bundles](details/visibility.md), [Reading](details/reading.md) and the glossary say so.
