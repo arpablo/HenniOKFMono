@@ -20,10 +20,11 @@ network `traefik-proxy`, the entry point `websecure` and the resolver
 
 # Step by step
 
-1. While the image is private, log in to the registry once in the
+1. The image is public and needs no login. Only for a private image
+   built from a fork of your own, log in to the registry once in the
    **Browser terminal** of the VPS in hPanel, with
    `docker login ghcr.io -u <github-user>` and a classic token that has
-   only `read:packages`. A public image needs no login.
+   only `read:packages`.
 2. In hPanel, open **VPS**, then **Docker Manager**. Create a project
    named `okf-bundle-viewer` from YAML and paste the content of
    `docker/compose.vps.yml` of the repository.

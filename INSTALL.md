@@ -63,7 +63,7 @@ directory on the VPS, mounted into the container at `/data`:
   the image on the VPS itself (way B), take at least 4 GB of memory.
 - **A domain** whose DNS you can change, for a subdomain such as
   `<subdomain>.<domain>`.
-- **A GitHub account**, for way A while the image package is private.
+- **A GitHub account**, only for an image built from a fork of your own.
 - **SSH** on your computer: a terminal on macOS or Linux, PowerShell or
   Windows Terminal on Windows.
 
@@ -180,23 +180,23 @@ The workflow "Image" builds the image after every green run of "Check" on
 commit and the date. To build it the first time without a new commit: on
 GitHub, "Actions", "Image", "Run workflow".
 
-The package is private at first. The VPS logs in once with a personal
-access token (classic) that has only the scope `read:packages`; a
-fine-grained token cannot read the registry:
+The package is public, so the VPS pulls it without a login. In step 7:
+
+```text
+OKF_IMAGE=ghcr.io/arpablo/okf-bundle-viewer:latest
+```
+
+An image built from a fork of your own is private at first. Make it
+public in the settings of the package ("Change visibility"), or let the
+VPS log in once with a personal access token (classic) that has only the
+scope `read:packages`. A fine-grained token cannot read the registry.
 
 ```bash
 docker login ghcr.io -u <github-user>
 ```
 
 Paste the token at "Password". Docker keeps it in
-`/root/.docker/config.json` for every later pull. In step 7:
-
-```text
-OKF_IMAGE=ghcr.io/arpablo/okf-bundle-viewer:latest
-```
-
-If the package is made public on GitHub (package settings, "Change
-visibility"), the login falls away.
+`/root/.docker/config.json` for every later pull.
 
 ### Way B: build on the VPS
 
@@ -238,7 +238,7 @@ nano docker/.env
 | `OKF_SETUP_TOKEN` | a random word for the first admin: `openssl rand -hex 32` |
 | `OKF_SYNC_TOKEN` | a random word for `POST /sync`, made the same way; may stay empty |
 | `OKF_AUTH_SECRET` | the session secret, at least 32 characters; empty means it is generated once in the data directory |
-| `OKF_LIBRARY` | leave it out for an empty library; `/app/examples/library.json` starts with the five example bundles and the bundle of the repository; `/app/examples/library-github.json` with the same, fetched from GitHub, which needs `OKF_SOURCE_OKFMONO` |
+| `OKF_LIBRARY` | leave it out for an empty library; `/app/examples/library.json` starts with the five example bundles and the bundle of the repository; `/app/examples/library-github.json` with the same, fetched from the public repository on GitHub |
 | `OKF_BUNDLE` | optional: one bundle in place of a library, see [Showing one bundle](#showing-one-bundle) |
 | `OKF_STYLE` | optional: `okf`, `standard` or `elegant` while the admin has chosen none |
 | `OKF_TRUSTED_ORIGINS` | optional: further addresses from which a browser may sign in, separated by commas. Empty means only `https://<subdomain>.<domain>` |
