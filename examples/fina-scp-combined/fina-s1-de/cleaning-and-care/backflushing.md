@@ -4,6 +4,7 @@ title: Rückspülen
 description: Wie Sie die Brühgruppe und das Ventil mit dem Blindsieb von Kaffeeöl befreien.
 tags: [Rückspülen, Blindsieb, Reinigungspulver]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:7a101607-7f90-4820-8d60-694ff26d8eb0
   revision: 3

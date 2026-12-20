@@ -4,6 +4,7 @@ title: Grundlegende Sicherheitshinweise
 description: Gefahren durch Strom, Dampf, heißes Wasser und heiße Oberflächen und wie Sie sich schützen.
 tags: [Sicherheit, Strom, Verbrühung, Verbrennung, Kinder]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:daac8f19-6c5d-4594-be00-4b45e18910a9
   revision: 3

@@ -4,6 +4,7 @@ title: Glossary
 description: The terms used in this manual, each in a few words.
 tags: [glossary, terms]
 generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:acfa02de-6241-41c0-b6af-9d4f3ea08bd3
   revision: 1

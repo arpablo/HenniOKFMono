@@ -28,7 +28,8 @@ https://creativecommons.org/licenses/by/4.0/. The product, its maker and
 all addresses in it are invented; the photos and signs were made for it.
 
 Changes: the extension keys `x-dyxml-*` are removed from the front matter
-of every page. Everything else is unchanged.
+of every page, and every page carries the review of its author of
+2026-12-15 as `verified`. Everything else is unchanged.
 
 The folder `fina-s2/` is derived from `fina-s1/`, under the same licence:
 the manual of a variant of the machine with a steam boiler in place of

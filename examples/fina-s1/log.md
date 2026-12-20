@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-15
+* **Update**: Armin Pfarr reviewed every page. Each page with front matter carries `verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }`. The text is unchanged.
+
 ## 2026-12-01
 * **Update**: [Reading the pressure gauge](operation/reading-the-pressure-gauge.md) no longer names a pressure of over 11 bar, which the overpressure valve rules out. Now the needle reaches 9.5 bar at once, and the espresso only drips. Corrected in the German source as well.
 

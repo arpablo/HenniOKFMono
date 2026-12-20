@@ -4,6 +4,7 @@ title: Reading the pressure gauge
 description: What the needle of the pressure gauge tells you during brewing.
 tags: [pressure gauge, brewing pressure]
 generated: { by: henniagent/1.0, at: "2026-12-01T05:33:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:b9195e53-6be5-4f5c-842b-741c7f29de39
   revision: 1

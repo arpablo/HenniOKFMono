@@ -4,6 +4,7 @@ title: Preheating cups
 description: Why preheated cups improve the espresso and how you preheat them.
 tags: [cups, cup tray]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 ---
 
 ![Top view of the Fina S2 with six upturned cups on the cup tray](../images/cup-tray.jpg)

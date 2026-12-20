@@ -4,6 +4,7 @@ title: Making espresso
 description: From dosing the ground coffee to the finished espresso in the cup.
 tags: [espresso, dosing, tamping]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 ---
 
 This procedure describes a double espresso with 18 g of coffee. For a

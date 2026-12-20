@@ -4,6 +4,7 @@ title: Technical data
 description: Dimensions, power and characteristics of the Fina S2.
 tags: [technical data, dimensions]
 generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 ---
 
 | Item | Value |

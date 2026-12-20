@@ -4,6 +4,7 @@ title: Frothing milk
 description: How you make fine-pored milk foam for cappuccino and latte macchiato with the steam wand.
 tags: [milk foam, steam wand, cappuccino]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 ---
 
 Good milk foam is glossy, has no visible bubbles and can be poured like

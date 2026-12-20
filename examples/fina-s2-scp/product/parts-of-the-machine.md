@@ -4,6 +4,7 @@ title: Parts of the machine
 description: The parts of the Fina S2 from the front and from the back with their names.
 tags: [parts, front view, rear view]
 generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:a0424474-f42d-41f5-9483-43f59378f8c2
   revision: 1

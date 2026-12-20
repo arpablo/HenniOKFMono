@@ -4,6 +4,7 @@ title: Technische Daten
 description: Maße, Leistung und Kennwerte der Fina S2.
 tags: [technische Daten, Maße]
 generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:a13b04d2-e0bc-425d-b8f2-8db60a47005e
   revision: 1

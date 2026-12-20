@@ -4,6 +4,7 @@ title: Daily cleaning
 description: Cleaning the portafilter, the steam wand and the drip tray after use.
 tags: [cleaning, steam wand, drip tray]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:cbee3cdc-af03-4f72-9a09-046ea54ed238
   revision: 1

@@ -4,6 +4,7 @@ title: Descaling
 description: The descaling programme step by step, with amounts and duration.
 tags: [descaling, limescale, descaler]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:3cde7667-ea7d-4f81-905d-3cb7b4579c60
   revision: 3

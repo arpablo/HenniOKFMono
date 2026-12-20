@@ -4,6 +4,7 @@ title: Transport and storage
 description: How you prepare the machine for transport or longer breaks.
 tags: [transport, storage, frost]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 ---
 
 Before you transport the machine or leave it unused for more than two

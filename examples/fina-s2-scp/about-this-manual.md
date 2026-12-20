@@ -4,6 +4,7 @@ title: About this manual
 description: Who this manual is written for and how its notes are structured.
 tags: [manual, signal words]
 generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:accc4390-cca1-4cb8-81d5-cf6b72bd5fc8
   revision: 1

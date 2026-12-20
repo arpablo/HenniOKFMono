@@ -4,6 +4,7 @@ title: Manometer ablesen
 description: Was Ihnen die Nadel des Manometers beim Brühen sagt.
 tags: [Manometer, Brühdruck]
 generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:b9195e53-6be5-4f5c-842b-741c7f29de39
   revision: 1

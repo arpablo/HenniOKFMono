@@ -4,6 +4,7 @@ title: Espresso basics
 description: The five variables that determine the taste of an espresso, and a recipe to start with.
 tags: [espresso, extraction, recipes]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:1f6a17b8-be5c-4048-9af9-ea0742de4af5
   revision: 1

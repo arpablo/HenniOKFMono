@@ -4,6 +4,7 @@ title: Basic safety instructions
 description: Hazards from electricity, steam, hot water and hot surfaces and how you protect yourself.
 tags: [safety, electricity, scalding, burns, children]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 ---
 
 The Fina S1 works with mains voltage, with water at a pressure of up to

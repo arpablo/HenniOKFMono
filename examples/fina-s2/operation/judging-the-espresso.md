@@ -4,6 +4,7 @@ title: Judging the espresso
 description: How you tell from crema, colour and taste whether the espresso has turned out well, and what you change.
 tags: [espresso, crema, taste]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 ---
 
 ![Three espresso cups from above: on the left a light, thin crema, in the middle an even, hazelnut-brown crema, on the right a dark, mottled crema](../images/comparison.jpg)

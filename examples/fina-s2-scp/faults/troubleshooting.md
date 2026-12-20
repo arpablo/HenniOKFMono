@@ -4,6 +4,7 @@ title: Troubleshooting
 description: Common faults with the espresso and the milk foam, their causes and what helps.
 tags: [troubleshooting, faults]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:d176f94b-bab9-44fe-96d0-b4eb7360fd1d
   revision: 1

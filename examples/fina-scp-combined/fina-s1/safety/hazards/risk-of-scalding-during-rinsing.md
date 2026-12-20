@@ -4,6 +4,7 @@ title: Risk of scalding during rinsing
 description: The rinsing water is hotter than 90 °C.
 tags: [safety, hazard]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-hazard:
   level: warning
   sign: ../../images/safety-alert.svg

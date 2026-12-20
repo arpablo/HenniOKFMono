@@ -4,6 +4,7 @@ title: Technical data
 description: Dimensions, power and characteristics of the Fina S1.
 tags: [technical data, dimensions]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 ---
 
 | Item | Value |

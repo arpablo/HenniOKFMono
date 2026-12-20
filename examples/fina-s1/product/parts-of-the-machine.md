@@ -4,6 +4,7 @@ title: Parts of the machine
 description: The parts of the Fina S1 from the front and from the back with their names.
 tags: [parts, front view, rear view]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 ---
 
 The Fina S1 is a

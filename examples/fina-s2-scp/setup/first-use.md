@@ -4,6 +4,7 @@ title: First use
 description: How you fill the machine with water and rinse it through before the first espresso.
 tags: [setup, first use, rinsing]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:98d43af5-0faf-4573-8a4f-d74d6aafaed8
   revision: 3

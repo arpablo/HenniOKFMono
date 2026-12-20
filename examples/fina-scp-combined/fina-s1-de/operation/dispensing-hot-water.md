@@ -4,6 +4,7 @@ title: Heißwasser entnehmen
 description: Wie Sie heißes Wasser für Tee, Americano oder zum Vorwärmen entnehmen.
 tags: [Heißwasser, Tee, Americano]
 generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:87d58c83-29ef-4e43-9940-f31cfbef2f68
   revision: 1

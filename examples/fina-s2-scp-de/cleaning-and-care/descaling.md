@@ -4,6 +4,7 @@ title: Entkalken
 description: Das Entkalkungsprogramm Schritt für Schritt, mit Mengen und Dauer.
 tags: [Entkalken, Kalk, Entkalker]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:3cde7667-ea7d-4f81-905d-3cb7b4579c60
   revision: 3

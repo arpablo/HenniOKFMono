@@ -4,6 +4,7 @@ title: Glossar
 description: Die Begriffe dieser Anleitung, jeweils in wenigen Worten.
 tags: [Glossar, Begriffe]
 generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:a2fc611a-1cf6-46c0-8a70-69c6a8c44135
   revision: 1

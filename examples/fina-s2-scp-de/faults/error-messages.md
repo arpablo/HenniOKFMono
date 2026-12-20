@@ -4,6 +4,7 @@ title: Fehlermeldungen
 description: Was die Fehlercodes im Display bedeuten und was Sie tun.
 tags: [Fehlercodes, Störungen]
 generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:3a3c28c8-230e-4bcd-a9e0-42efe8a69438
   revision: 1

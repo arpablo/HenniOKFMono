@@ -4,6 +4,7 @@ title: Display und Drehknopf
 description: Wie Sie die Fina S2 mit einem einzigen Knopf bedienen und was das Display zeigt.
 tags: [Display, Drehknopf, Bedienelemente]
 generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:67a8462f-7cdc-4915-b0ee-ca56c3c02dca
   revision: 1

@@ -4,6 +4,7 @@ title: Troubleshooting
 description: Common faults with the espresso and the milk foam, their causes and what helps.
 tags: [troubleshooting, faults]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 ---
 
 You can remedy many faults yourself. Pull out the mains plug before any

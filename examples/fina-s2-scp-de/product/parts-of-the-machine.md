@@ -4,6 +4,7 @@ title: Teile der Maschine
 description: Die Teile der Fina S2 von vorn und von hinten mit ihren Namen.
 tags: [Teile, Vorderansicht, Rückansicht]
 generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:a0424474-f42d-41f5-9483-43f59378f8c2
   revision: 1

@@ -4,6 +4,7 @@ title: Brushing the group head
 description: Removing coffee residue from the gasket and the shower screen.
 tags: [group head, gasket, shower screen]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 ---
 
 ![A hand brushes the underside of the group head with an angled brush](../images/group-head.jpg)

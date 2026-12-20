@@ -4,6 +4,7 @@ title: Frothing milk
 description: How you make fine-pored milk foam for cappuccino and latte macchiato with the steam wand.
 tags: [milk foam, steam wand, cappuccino]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:22225139-2739-4454-9eee-16d7b7562cb1
   revision: 3

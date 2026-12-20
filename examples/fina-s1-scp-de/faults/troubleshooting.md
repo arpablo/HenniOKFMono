@@ -4,6 +4,7 @@ title: Störungen beheben
 description: Häufige Störungen beim Espresso und beim Milchschaum, ihre Ursachen und was hilft.
 tags: [Störungen beheben, Störungen]
 generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:d176f94b-bab9-44fe-96d0-b4eb7360fd1d
   revision: 1

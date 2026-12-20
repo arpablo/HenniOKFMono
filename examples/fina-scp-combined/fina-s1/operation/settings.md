@@ -4,6 +4,7 @@ title: Settings
 description: All settings of the Fina S1, their factory values and how you change them.
 tags: [settings, factory settings]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:eb73c06a-ed4a-4190-9fa1-4c226b1566e5
   revision: 1

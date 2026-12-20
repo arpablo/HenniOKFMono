@@ -4,6 +4,7 @@ title: Scope of delivery
 description: What is in the box and what each part is for.
 tags: [scope of delivery, accessories]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:fd049053-79f2-43af-91df-1d746e210418
   revision: 1

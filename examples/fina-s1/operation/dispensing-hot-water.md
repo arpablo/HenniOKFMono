@@ -4,6 +4,7 @@ title: Dispensing hot water
 description: How you dispense hot water for tea, americano or preheating.
 tags: [hot water, tea, americano]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 ---
 
 ![The Fina S1 fills a tea glass with hot water from the steam wand](../images/hot-water.jpg)

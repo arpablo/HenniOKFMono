@@ -4,6 +4,7 @@ title: Bestimmungsgemäße Verwendung
 description: Wofür die Fina S1 gebaut ist und wofür nicht.
 tags: [Sicherheit, bestimmungsgemäße Verwendung]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:c7c09c4a-8dbc-4b38-90c9-0b07ec9b75ce
   revision: 3

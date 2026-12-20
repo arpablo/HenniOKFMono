@@ -4,6 +4,7 @@ title: Determining the water hardness
 description: How you measure the water hardness and why the machine must know it.
 tags: [setup, water hardness, limescale]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 ---
 
 Limescale from the tap water builds up in the boiler and in the pipes. From

@@ -4,6 +4,7 @@ title: Tägliche Reinigung
 description: Siebträger, Dampflanze und Abtropfschale nach dem Gebrauch reinigen.
 tags: [Reinigung, Dampflanze, Abtropfschale]
 generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:cbee3cdc-af03-4f72-9a09-046ea54ed238
   revision: 1

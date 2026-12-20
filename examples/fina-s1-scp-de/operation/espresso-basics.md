@@ -4,6 +4,7 @@ title: Grundlagen des Espressos
 description: Die fünf Größen, die den Geschmack eines Espressos bestimmen, und ein Rezept für den Anfang.
 tags: [Espresso, Extraktion, Rezepte]
 generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:1f6a17b8-be5c-4048-9af9-ea0742de4af5
   revision: 1

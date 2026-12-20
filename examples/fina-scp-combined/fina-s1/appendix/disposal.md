@@ -4,6 +4,7 @@ title: Disposal
 description: How you dispose of the machine correctly at the end of its service life.
 tags: [disposal, environment]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:3ce330d6-262c-4648-be27-15346049b5e0
   revision: 1

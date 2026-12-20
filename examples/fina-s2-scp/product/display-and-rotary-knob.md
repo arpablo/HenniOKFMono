@@ -4,6 +4,7 @@ title: Display and rotary knob
 description: How you operate the Fina S2 with a single knob and what the display shows.
 tags: [display, rotary knob, controls]
 generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:67a8462f-7cdc-4915-b0ee-ca56c3c02dca
   revision: 1

@@ -4,6 +4,7 @@ title: Einstellungen
 description: Alle Einstellungen der Fina S2, ihre Werkswerte und wie Sie sie ändern.
 tags: [Einstellungen, Werkseinstellungen]
 generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:60bec48c-33ae-4e5d-b4a3-bfc221faee2c
   revision: 1

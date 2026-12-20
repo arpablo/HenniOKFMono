@@ -4,6 +4,7 @@ title: Customer service and spare parts
 description: How you reach customer service and which parts you can reorder.
 tags: [customer service, spare parts, guarantee]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 ---
 
 Have the serial number ready for customer service. It is on the rating

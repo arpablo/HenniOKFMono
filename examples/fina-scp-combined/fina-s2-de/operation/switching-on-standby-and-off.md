@@ -4,6 +4,7 @@ title: Einschalten, Standby und Ausschalten
 description: Wie Sie die Maschine täglich einschalten, warum sie aufheizen muss und wann sie sich selbst abschaltet.
 tags: [Bedienung, Standby, Aufheizen]
 generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:c1d1c332-b19c-4348-a47c-85c95ef15c88
   revision: 1

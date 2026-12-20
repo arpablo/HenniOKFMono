@@ -666,6 +666,12 @@ On 2026-12-06:
     relaxes the "one layout" of decision 96 for exactly this variant.
     Determination ID.
 
+106. **The espresso machine bundles are reviewed** (2026-12-20). The user:
+    "setze die Kaffeemaschinen Beispiel Concepts auf geprüft durch mich.
+    Nimm als Datum den 15.12." Every page with front matter of the seven
+    bundles `fina-*` carries a `verified` event of the user dated
+    2026-12-15, so the viewer shows them as Human-reviewed. Determination IE.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -2616,3 +2622,13 @@ The next determination gets the letters HA.
   lilac, and stand in every page hidden, shown only by the variant. Folder
   tiles keep the image
   set for the folder or `/illustrations/folder.webp` (decision 97).
+
+- **IE. The actor and time of the review of the espresso bundles**
+  (2026-12-20, unconfirmed). Decision 106 names the user as
+  `human:armin-pfarr`, the name `examples/THIRD-PARTY.md` already gives as
+  the author of `fina-s1`, and the time as 2026-12-15T12:00:00Z, noon UTC,
+  after every `generated.at` of these bundles (the latest is
+  2026-12-11T10:00:00Z). The event is one line after `generated`, the same
+  in every copy, so the tests that compare the copies stay as they are.
+  Each `log.md` has an entry. A page changed later drops back to
+  unverified until someone reviews it again.

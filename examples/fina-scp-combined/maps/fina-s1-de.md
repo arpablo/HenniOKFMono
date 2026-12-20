@@ -4,6 +4,7 @@ title: Bedienungsanleitung der Fina S1
 description: Die Bedienungsanleitung der Fina S1 auf Deutsch, Kapitel für Kapitel, wie das Bundle fina-s1-scp-de sie enthält.
 tags: [Map, Bedienungsanleitung, Fina S1]
 generated: { by: claude-code/2.1.341, at: "2026-12-10T13:00:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:59f60642-acfd-4c03-ae94-66a62217d900
   revision: 1

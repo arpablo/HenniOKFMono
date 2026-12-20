@@ -4,6 +4,7 @@ title: Care schedule
 description: What you clean when, and why regular care protects the taste.
 tags: [cleaning, care schedule]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 ---
 
 Coffee contains oils. They settle in the basket, the group head and the

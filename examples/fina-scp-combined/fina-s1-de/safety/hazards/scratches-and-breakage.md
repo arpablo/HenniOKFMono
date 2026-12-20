@@ -4,6 +4,7 @@ title: Kratzer und Bruch
 description: Die Tassenablage trägt höchstens 1,5 kg.
 tags: [Sicherheit, Gefahrenhinweis]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-hazard:
   level: notice
   standard: iso_7010

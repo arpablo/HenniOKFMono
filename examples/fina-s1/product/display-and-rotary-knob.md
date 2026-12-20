@@ -4,6 +4,7 @@ title: Display and rotary knob
 description: How you operate the Fina S1 with a single knob and what the display shows.
 tags: [display, rotary knob, controls]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 ---
 
 ![Close-up of the round display with a progress ring and of the knurled rotary knob](../images/display-and-knob.jpg)

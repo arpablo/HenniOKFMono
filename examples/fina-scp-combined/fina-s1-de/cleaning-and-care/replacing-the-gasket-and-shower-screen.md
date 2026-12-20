@@ -4,6 +4,7 @@ title: Dichtung und Duschsieb wechseln
 description: Wann und wie Sie die Verschleißteile der Brühgruppe wechseln.
 tags: [Dichtung, Duschsieb, Verschleißteile]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:14ea506f-4694-4482-9a63-67f62403260e
   revision: 3

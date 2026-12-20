@@ -4,6 +4,7 @@ title: Filling the water tank
 description: How you take out the water tank, fill it and put it back.
 tags: [water tank, drinking water]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 ---
 
 The water tank (9) sits at the back of the machine and holds 2.0 litres. It

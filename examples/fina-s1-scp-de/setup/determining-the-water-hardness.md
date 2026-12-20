@@ -4,6 +4,7 @@ title: Wasserhärte bestimmen
 description: Wie Sie die Wasserhärte messen und warum die Maschine sie kennen muss.
 tags: [Aufstellen, Wasserhärte, Kalk]
 generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:70e9f465-d858-43f5-8023-b068e8a02b1c
   revision: 1

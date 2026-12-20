@@ -4,6 +4,7 @@ title: First use
 description: How you fill the machine with water and rinse it through before the first espresso.
 tags: [setup, first use, rinsing]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 ---
 
 On first use, the boiler and the pipes are empty. The machine fills them

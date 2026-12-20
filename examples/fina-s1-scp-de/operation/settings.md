@@ -4,6 +4,7 @@ title: Einstellungen
 description: Alle Einstellungen der Fina S1, ihre Werkswerte und wie Sie sie ändern.
 tags: [Einstellungen, Werkseinstellungen]
 generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:eb73c06a-ed4a-4190-9fa1-4c226b1566e5
   revision: 1

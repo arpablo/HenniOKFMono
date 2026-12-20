@@ -4,6 +4,7 @@ title: Determining the water hardness
 description: How you measure the water hardness and why the machine must know it.
 tags: [setup, water hardness, limescale]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:70e9f465-d858-43f5-8023-b068e8a02b1c
   revision: 1

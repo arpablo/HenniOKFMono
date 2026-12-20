@@ -4,6 +4,7 @@ title: Glossary
 description: The terms used in this manual, each in a few words.
 tags: [glossary, terms]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 ---
 
 # Backflushing

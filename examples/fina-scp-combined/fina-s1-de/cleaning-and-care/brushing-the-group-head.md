@@ -4,6 +4,7 @@ title: Brühgruppe bürsten
 description: Kaffeereste von der Dichtung und dem Duschsieb entfernen.
 tags: [Brühgruppe, Dichtung, Duschsieb]
 generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:a9b63018-672d-4295-8c8c-b7a68eaa848d
   revision: 1

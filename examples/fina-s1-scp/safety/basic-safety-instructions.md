@@ -4,6 +4,7 @@ title: Basic safety instructions
 description: Hazards from electricity, steam, hot water and hot surfaces and how you protect yourself.
 tags: [safety, electricity, scalding, burns, children]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:b6514e46-ab66-462c-805a-541f7e34a254
   revision: 3

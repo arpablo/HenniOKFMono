@@ -4,6 +4,7 @@ title: Lieferumfang
 description: Was im Karton liegt und wofür jedes Teil gedacht ist.
 tags: [Lieferumfang, Zubehör]
 generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:a932d409-6060-45bf-95c2-167c29c3f0b6
   revision: 1

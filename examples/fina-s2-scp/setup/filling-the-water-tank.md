@@ -4,6 +4,7 @@ title: Filling the water tank
 description: How you take out the water tank, fill it and put it back.
 tags: [water tank, drinking water]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:bb1763a6-046d-426b-bbf4-1a6ea7a88359
   revision: 3

@@ -4,6 +4,7 @@ title: Settings
 description: All settings of the Fina S2, their factory values and how you change them.
 tags: [settings, factory settings]
 generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:60bec48c-33ae-4e5d-b4a3-bfc221faee2c
   revision: 1

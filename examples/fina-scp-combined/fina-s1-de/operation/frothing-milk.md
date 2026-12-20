@@ -4,6 +4,7 @@ title: Milch aufschäumen
 description: Wie Sie mit der Dampflanze feinporigen Milchschaum für Cappuccino und Latte macchiato herstellen.
 tags: [Milchschaum, Dampflanze, Cappuccino]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:11ba1c3f-51b5-497c-b8c6-867a0f68ab63
   revision: 3

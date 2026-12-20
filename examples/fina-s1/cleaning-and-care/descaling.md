@@ -4,6 +4,7 @@ title: Descaling
 description: The descaling programme step by step, with amounts and duration.
 tags: [descaling, limescale, descaler]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 ---
 
 When the limescale crystal lights up on the display, the machine must be

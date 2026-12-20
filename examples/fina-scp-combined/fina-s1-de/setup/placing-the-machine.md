@@ -4,6 +4,7 @@ title: Maschine aufstellen
 description: Der richtige Platz für die Fina S1 und die Abstände, die sie braucht.
 tags: [Aufstellen, Standort, Anschließen]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:c199a38a-14a0-45fe-8516-eb8ae07807c7
   revision: 3

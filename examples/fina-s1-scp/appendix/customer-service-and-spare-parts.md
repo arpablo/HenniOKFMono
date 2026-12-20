@@ -4,6 +4,7 @@ title: Customer service and spare parts
 description: How you reach customer service and which parts you can reorder.
 tags: [customer service, spare parts, guarantee]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:e242a7c2-98f3-46d8-bcd9-f0900e2904ec
   revision: 1

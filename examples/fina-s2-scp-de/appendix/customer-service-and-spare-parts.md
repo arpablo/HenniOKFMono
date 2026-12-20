@@ -4,6 +4,7 @@ title: Kundendienst und Ersatzteile
 description: Wie Sie den Kundendienst erreichen und welche Teile Sie nachbestellen können.
 tags: [Kundendienst, Ersatzteile, Garantie]
 generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:e242a7c2-98f3-46d8-bcd9-f0900e2904ec
   revision: 1

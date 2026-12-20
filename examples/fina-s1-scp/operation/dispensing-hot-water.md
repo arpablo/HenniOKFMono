@@ -4,6 +4,7 @@ title: Dispensing hot water
 description: How you dispense hot water for tea, americano or preheating.
 tags: [hot water, tea, americano]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:87d58c83-29ef-4e43-9940-f31cfbef2f68
   revision: 1

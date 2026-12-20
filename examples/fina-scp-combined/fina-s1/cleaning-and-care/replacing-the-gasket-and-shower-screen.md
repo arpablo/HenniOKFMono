@@ -4,6 +4,7 @@ title: Replacing the gasket and shower screen
 description: When and how you replace the wear parts of the group head.
 tags: [gasket, shower screen, wear parts]
 generated: { by: claude-code/2.1.345, at: "2026-12-11T10:00:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:14ea506f-4694-4482-9a63-67f62403260e
   revision: 3

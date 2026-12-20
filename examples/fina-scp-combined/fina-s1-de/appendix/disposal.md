@@ -4,6 +4,7 @@ title: Entsorgung
 description: Wie Sie die Maschine am Ende ihrer Lebensdauer richtig entsorgen.
 tags: [Entsorgung, Umwelt]
 generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:3ce330d6-262c-4648-be27-15346049b5e0
   revision: 1

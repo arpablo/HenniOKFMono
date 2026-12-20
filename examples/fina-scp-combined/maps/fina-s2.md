@@ -4,6 +4,7 @@ title: Operating manual of the Fina S2
 description: The operating manual of the Fina S2 in English, chapter by chapter, as the bundle fina-s2-scp holds it.
 tags: [map, operating manual, Fina S2]
 generated: { by: claude-code/2.1.341, at: "2026-12-10T13:00:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:581b7363-1b12-4fd5-9839-9f3d7f540dc1
   revision: 1

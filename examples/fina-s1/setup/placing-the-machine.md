@@ -4,6 +4,7 @@ title: Placing the machine
 description: The right place for the Fina S1 and the clearances it needs.
 tags: [setup, location, connecting]
 generated: { by: henniagent/1.0, at: "2026-11-30T21:03:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 ---
 
 ![The Fina S1 on a light wooden worktop in front of a white wall, a socket on the right](../images/location.jpg)

@@ -4,6 +4,7 @@ title: Über diese Anleitung
 description: Für wen diese Anleitung geschrieben ist und wie ihre Hinweise aufgebaut sind.
 tags: [Anleitung, Signalwörter]
 generated: { by: claude-code/2.1.341, at: "2026-12-10T12:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 x-okf-scp:
   id: urn:uuid:accc4390-cca1-4cb8-81d5-cf6b72bd5fc8
   revision: 1

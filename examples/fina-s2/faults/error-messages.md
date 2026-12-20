@@ -4,6 +4,7 @@ title: Error messages
 description: What the error codes on the display mean and what you do.
 tags: [error codes, faults]
 generated: { by: claude-code/2.1.339, at: "2026-12-08T17:30:00Z" }
+verified: { by: "human:armin-pfarr", at: "2026-12-15T12:00:00Z" }
 ---
 
 If a fault occurs that you have not caused by operating the machine, the
