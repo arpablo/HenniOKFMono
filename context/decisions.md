@@ -2655,6 +2655,17 @@ The next determination gets the letters HA.
   outside component library. It stands in the folder Documentation of
   both library files and in `tests/manuals.test.ts`. Its cover photo, a
   steel tray of interface blocks on walnut, was generated with Magnific.
+- **IG. Pictures of every component** (2026-12-20, unconfirmed). The user
+  asked for an example of how each component looks. Each reference page
+  of `manuals/okf-ui-components` ends with "How they look", a picture of
+  each component in OKF and in Playground, cut from the running viewer
+  on the example library by its element. Playground is shown by setting
+  `data-style="playful"` on `html` after loading, which is all the
+  variant needs, so no setting of the instance changes. The script
+  `component-screenshots.mjs` takes them and makes them smaller through
+  sharp, which Next.js brings along, as PNG with a palette (about 3 MB for
+  163 pictures). Folded safety messages are shown by setting the
+  attributes the component would set.
 - **IH. Badges and buttons in the layout editor** (2026-12-20,
   unconfirmed). The user asked to configure more of the layout, such as
   the form and colour of the badges. Claude added a tab "Badges and

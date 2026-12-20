@@ -69,6 +69,17 @@ loads lazily the browser does not fetch it.
 Playground also reduces its motion when the reader asks for it with
 `prefers-reduced-motion`.
 
+# Side by side
+
+The start page of a bundle in OKF and in Playground. The markup is the
+same. Only the attribute `data-style` on `html` differs.
+
+![The start page of a bundle in the style variant OKF](images/components/bundle-home.png)
+
+![The start page of a bundle in the style variant Playground](images/components/bundle-home-playground.png)
+
+Every reference page ends with such pictures of its components.
+
 # Custom variants
 
 An admin can make a custom variant in the editor (`StyleEditor`). It is a

@@ -3,7 +3,7 @@ type: Reference
 title: Reading a page
 description: "The components that show a page of a bundle. The reading view with its contents and drawer, the panel of a page, the Markdown renderer, the navigation, the head of a page, embeds, safety messages and the image viewer."
 tags: [components, reading, markdown, navigation, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T15:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-20T17:00:00Z" }
 ---
 
 # The frame of the reading view
@@ -117,3 +117,115 @@ The style sheet draws the box in the form the variant chose, through
 turns the signal word panel of every box into a switch while
 `data-hazards-collapsible` asks for it. Without JavaScript every safety
 message stays open.
+
+# How they look
+
+Each component is shown twice, first in the style variant OKF and then in Playground. The pictures come from the running viewer on the example library. `npm run screenshots:components --workspace=apps/bundle-viewer` takes them anew.
+
+## `ReadingLayout`
+
+![ReadingLayout in the style variant OKF](images/components/reading-layout.png)
+
+![ReadingLayout in the style variant Playground](images/components/reading-layout-playground.png)
+
+## `PagePanel`
+
+![PagePanel in the style variant OKF](images/components/page-panel.png)
+
+![PagePanel in the style variant Playground](images/components/page-panel-playground.png)
+
+## `PagePanelButton`
+
+![PagePanelButton in the style variant OKF](images/components/page-panel-button.png)
+
+![PagePanelButton in the style variant Playground](images/components/page-panel-button-playground.png)
+
+## `OkfMarkdown`
+
+![OkfMarkdown in the style variant OKF](images/components/okf-markdown.png)
+
+![OkfMarkdown in the style variant Playground](images/components/okf-markdown-playground.png)
+
+## `ImageViewer`
+
+![ImageViewer in the style variant OKF](images/components/image-viewer.png)
+
+![ImageViewer in the style variant Playground](images/components/image-viewer-playground.png)
+
+## `Breadcrumbs`
+
+![Breadcrumbs in the style variant OKF](images/components/breadcrumbs.png)
+
+![Breadcrumbs in the style variant Playground](images/components/breadcrumbs-playground.png)
+
+## `PageNeighbours`
+
+![PageNeighbours in the style variant OKF](images/components/page-neighbours.png)
+
+![PageNeighbours in the style variant Playground](images/components/page-neighbours-playground.png)
+
+## `TableOfContents`
+
+![TableOfContents in the style variant OKF](images/components/table-of-contents.png)
+
+![TableOfContents in the style variant Playground](images/components/table-of-contents-playground.png)
+
+## `HeadLine`
+
+![HeadLine in the style variant OKF](images/components/head-line.png)
+
+![HeadLine in the style variant Playground](images/components/head-line-playground.png)
+
+## `PageTags`
+
+![PageTags in the style variant OKF](images/components/page-tags.png)
+
+![PageTags in the style variant Playground](images/components/page-tags-playground.png)
+
+## `CompactMarkers`
+
+![CompactMarkers in the style variant OKF](images/components/compact-markers.png)
+
+![CompactMarkers in the style variant Playground](images/components/compact-markers-playground.png)
+
+## `AllFrontMatter`
+
+![AllFrontMatter in the style variant OKF](images/components/all-front-matter.png)
+
+![AllFrontMatter in the style variant Playground](images/components/all-front-matter-playground.png)
+
+## `PathFieldView`
+
+![PathFieldView in the style variant OKF](images/components/path-field.png)
+
+![PathFieldView in the style variant Playground](images/components/path-field-playground.png)
+
+## `LinkedFrom`
+
+![LinkedFrom in the style variant OKF](images/components/linked-from.png)
+
+![LinkedFrom in the style variant Playground](images/components/linked-from-playground.png)
+
+## `EmbedFrame`
+
+![EmbedFrame in the style variant OKF](images/components/embed-frame.png)
+
+![EmbedFrame in the style variant Playground](images/components/embed-frame-playground.png)
+
+## `EmbedViewSwitch`
+
+![EmbedViewSwitch in the style variant OKF](images/components/embed-view-switch.png)
+
+![EmbedViewSwitch in the style variant Playground](images/components/embed-view-switch-playground.png)
+
+## `HazardBox`
+
+![HazardBox in the style variant OKF](images/components/hazard-box.png)
+
+![HazardBox in the style variant Playground](images/components/hazard-box-playground.png)
+
+## `CollapsibleHazards`
+
+![CollapsibleHazards in the style variant OKF](images/components/collapsible-hazards.png)
+
+![CollapsibleHazards in the style variant Playground](images/components/collapsible-hazards-playground.png)

@@ -20,6 +20,9 @@ another application on the packages. It describes the components as they
 are in the code. The code stays the authority. Where this bundle and a
 component disagree, the component is right and this bundle gets an update.
 
+Each reference page ends with pictures of its components, taken from the
+running viewer, once in the style variant OKF and once in Playground.
+
 # How the interface is built
 
 * [Overview](overview.md) - How the components are organised, how they get their data and their words, which run in the browser, and why there is no component library.

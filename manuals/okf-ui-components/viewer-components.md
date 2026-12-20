@@ -3,7 +3,7 @@ type: Reference
 title: Components of the viewer
 description: "The components that belong to the OKF Viewer alone and live in its own folder. The tiles and heads of the start page, the start page of a bundle, the reading page, the search of the header, the plugins and the illustrations of Playground."
 tags: [components, bundle-viewer, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T15:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-20T17:00:00Z" }
 ---
 
 # Where they live
@@ -102,3 +102,81 @@ its motion. Chapters appear while scrolling, images shift slightly, a bar
 shows how far the page is scrolled and the figures count up. With
 `prefers-reduced-motion` only the appearing stays. Without JavaScript
 everything is visible.
+
+# How they look
+
+Each component is shown twice, first in the style variant OKF and then in Playground. The pictures come from the running viewer on the example library. `npm run screenshots:components --workspace=apps/bundle-viewer` takes them anew.
+
+## `FolderGrid`
+
+![FolderGrid in the style variant OKF](images/components/folder-grid.png)
+
+![FolderGrid in the style variant Playground](images/components/folder-grid-playground.png)
+
+## `BundleGrid`
+
+![BundleGrid in the style variant OKF](images/components/bundle-grid.png)
+
+![BundleGrid in the style variant Playground](images/components/bundle-grid-playground.png)
+
+## `Panorama`
+
+![Panorama in the style variant OKF](images/components/panorama.png)
+
+![Panorama in the style variant Playground](images/components/panorama-playground.png)
+
+## `BundleHome`
+
+![BundleHome in the style variant OKF](images/components/bundle-home.png)
+
+![BundleHome in the style variant Playground](images/components/bundle-home-playground.png)
+
+## `FeatureToggle`
+
+![FeatureToggle in the style variant OKF](images/components/feature-toggle.png)
+
+![FeatureToggle in the style variant Playground](images/components/feature-toggle-playground.png)
+
+## `FeatureSettings`
+
+![FeatureSettings in the style variant OKF](images/components/feature-settings.png)
+
+![FeatureSettings in the style variant Playground](images/components/feature-settings-playground.png)
+
+## `ReadingPage`
+
+![ReadingPage in the style variant OKF](images/components/reading-page.png)
+
+![ReadingPage in the style variant Playground](images/components/reading-page-playground.png)
+
+## `PageHazards`
+
+![PageHazards in the style variant OKF](images/components/page-hazards.png)
+
+![PageHazards in the style variant Playground](images/components/page-hazards-playground.png)
+
+## `BundleChoice`
+
+![BundleChoice in the style variant OKF](images/components/bundle-choice.png)
+
+![BundleChoice in the style variant Playground](images/components/bundle-choice-playground.png)
+
+## `GraphOptions`
+
+![GraphOptions in the style variant OKF](images/components/graph-options.png)
+
+![GraphOptions in the style variant Playground](images/components/graph-options-playground.png)
+
+## `LanguageSwitch`
+
+![LanguageSwitch in the style variant OKF](images/components/language-switch.png)
+
+![LanguageSwitch in the style variant Playground](images/components/language-switch-playground.png)
+
+## `PlayArt`
+
+Only in Playground, here on a search without hits.
+
+![The illustration of a search without hits in the style variant Playground](images/components/play-art-playground.png)
+
+`Cover` stands in every tile. `HeaderSearch` looks like the [search field](search.md). The plugin components need an approved plugin, the notices need a library without bundles, and `WelcomeMotion` is motion only. These have no picture.
