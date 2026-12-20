@@ -2,6 +2,7 @@
 
 ## 2026-12-20
 
+* **Update**: [Part 1](from-obsidian-to-a-viewer.md) shows a plain concept page with its contents, type and tags in place of the tag cloud. The screenshots show the new cover images of the documentation bundles.
 * **Update**: [Trying it yourself](details/installation.md) names the real repository `https://github.com/arpablo/HenniOKFMono.git` and the image `ghcr.io/arpablo/okf-bundle-viewer`.
 
 ## 2026-12-19

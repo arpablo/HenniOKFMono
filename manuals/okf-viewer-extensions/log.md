@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-20
+* **Update**: the bundle has a cover image, a photo on [its start page](index.md).
+
 ## 2026-12-17
 * **Update**: [Maps](maps.md) says that the viewer offers a map as a card on the start page of the bundle.
 

@@ -10,6 +10,8 @@ x-okf-scp:
 
 # OKF Structured Concept Profile
 
+![A steel card holder on a walnut base with index cards under numbered steel tabs, one card pulled up, a number stamp in front](images/photo-index-cards.jpg)
+
 **Status: draft 0.2, not yet confirmed.** This bundle specifies the
 *OKF Structured Concept Profile* (SCP): a small set of front matter keys
 that a bundle in the [Open Knowledge Format](https://okf.md) may use to
