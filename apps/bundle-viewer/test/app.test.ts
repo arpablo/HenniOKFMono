@@ -804,6 +804,7 @@ describe("the examples", { timeout: 30_000 }, () => {
       "okf-review-skills",
       "okf-stackoverflow",
       "okf-structured-concept-profile",
+      "okf-ui-components",
       "okf-viewer-documentation",
       "okf-viewer-extensions",
     ]);

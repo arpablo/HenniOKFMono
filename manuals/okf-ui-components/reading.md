@@ -1,0 +1,119 @@
+---
+type: Reference
+title: Reading a page
+description: "The components that show a page of a bundle. The reading view with its contents and drawer, the panel of a page, the Markdown renderer, the navigation, the head of a page, embeds, safety messages and the image viewer."
+tags: [components, reading, markdown, navigation, reference]
+generated: { by: claude-code/2.1.353, at: "2026-12-20T15:00:00Z" }
+---
+
+# The frame of the reading view
+
+**`ReadingLayout`** (`reading-layout.tsx`, client) is the frame of a
+reading page. On wide screens the table of contents stands in a column on
+the left that folds to a strip. On narrow screens it opens as a drawer
+from the reading bar. The panel of the page stands on the right.
+
+| Prop | What it is |
+| --- | --- |
+| `sections` | the table of contents, `TocSectionView[]` from `tableOfContents()` |
+| `bundleTitle`, `shortTitle`, `bundleHref` | the bundle in the reading bar |
+| `current` | the number of the page and the count of pages, or null |
+| `chapter` | the chapter the page stands in, shown after the bundle |
+| `storageKey` | where the browser keeps what is folded |
+| `foldable` | whether sections fold. Only what holds the current page is open at first. |
+| `aside` | what stands above the contents, in the column and in the drawer |
+| `panel` | the details and the graph of the page, with `PagePanelLabels` |
+| `labels` | `ReadingLayoutLabels`, as strings |
+
+**`PagePanel`** (`page-panel.tsx`, client) is the panel on the right. It
+has two views, "Details" and "Graph". It lays over the page from the right
+and closes when the reader moves to another page. From the width
+`PAGE_PANEL_WIDE` (90rem) on, it can be pinned and then stands as a column.
+It keeps the chosen view from page to page. The graph is drawn only while
+it is chosen. **`PagePanelButton`** opens it and shows the number of open
+comments on the concept when it gets `counts`.
+
+The state of the panel is shared through hooks in `page-panel-state.ts`,
+such as `usePagePanel`, `openPagePanel`, `closePagePanel`,
+`pinPagePanel`, `openThread` and `revealElement`. Other components, such
+as the comment mode, use them to open the panel at a place.
+
+# The body of a page
+
+**`OkfMarkdown`** (`markdown.tsx`) renders the body of a page. It takes
+`text` and a `RenderContext`, which holds everything that depends on the
+bundle and the application.
+
+| Field of `RenderContext` | What it is |
+| --- | --- |
+| `file`, `files` | the file of the page, from which relative links resolve, and the files of the bundle |
+| `page` | the address of a page by its file and fragment, or null |
+| `media` | a file the media route serves, as `MediaView`, or null |
+| `citations`, `sourceLabels` | the footnotes and the labels of the source rows |
+| `sanctionedLine` | where a sanctioned computation block starts |
+| `elementIds` | whether the places of the body get element IDs, on by default |
+| `warningBlocks` | whether a fenced block `warning` is shown as a safety message |
+| `embed` | a function that sets an embed in, or null to keep the link |
+| `headingShift` | how far headings move down, for a text set in |
+| `labels` | `RenderLabels` |
+
+It knows the alerts of GitHub (`ALERT_KINDS`). A link that does not
+resolve gets `okf-link--broken`, an outside link `okf-link--external`. The
+functions `headingId` and `placeId` give the element IDs that comments and
+anchors point to.
+
+**`ImageViewer`** (`image-viewer.tsx`, client) is rendered once in the
+layout. It finds the images that `OkfMarkdown` writes
+(`.okf-content img.okf-image`, or `selector`). A click, Enter or Space
+opens an image large in a modal dialog. Escape, a click or the button
+closes it, and the focus returns to the image.
+
+# Navigation
+
+All three come from `navigation.tsx` and take the data of
+`pageNavigation()` and `tableOfContents()` of `@okfmono/okf-index/view`.
+
+| Component | What it shows | Props |
+| --- | --- | --- |
+| `Breadcrumbs` | where the reader stands, from the library through the folders to the page | `navigation`, `place`, `t` |
+| `PageNeighbours` | previous and next page in the order of the outline, with the number of the page | `navigation`, `t` |
+| `TableOfContents` | the contents of a bundle, the current page marked with `aria-current` | `sections`, `t` |
+
+# The head and the details of a page
+
+| Component | Module | What it shows | Main props |
+| --- | --- | --- | --- |
+| `HeadLine` | `head-line.tsx` | type, resource, keywords and "Last changed" of a concept, or the note of another kind of page | `page`, `lookup`, `locale`, `tagHref`, `typeHref`, `t` |
+| `PageTags` | `tags.tsx` | the type and the tags of a page as chips under its title | `tags`, `href`, `type`, `t` |
+| `CompactMarkers` | `markers.tsx` | tier, draft, deprecated, unknown status and due for review as small pills, used in lists | `markers`, `t` |
+| `AllFrontMatter` | `front-matter.tsx` | the raw front matter as code, in a closed disclosure | `block`, `t`, `note` |
+| `PathFieldView` | `path-field.tsx` | a resolved path field as a link, a file or text with its state | `field`, `lookup`, `t`, `label` |
+| `LinkedFrom` | `linked-from.tsx` | the pages of the same bundle that link to this one, grouped by kind. On a deprecated page it reads "Still linked from". | `edges`, `page`, `deprecated`, `t` |
+
+# Embeds and safety messages
+
+**`EmbedFrame`** (`embed-frame.tsx`) frames a text set in from another
+concept. Its first line names that concept as a link, with what a reader
+should know of it, such as its badges and comments. It takes `file`,
+`title`, `link`, `facts`, `labels` and `children`. **`EmbedViewSwitch`**
+offers "Resolved" and "Source" as the buttons of one form. Its `action`
+keeps the choice in the field `view`.
+
+**`HazardBox`** (`hazard-box.tsx`) is a safety message as a box. It has
+the signal word panel, the symbol of the hazard, the kind as its title and
+the message.
+
+| Prop | What it is |
+| --- | --- |
+| `level` | the level of the hazard, or null |
+| `environment` | a message on harm to nature, which has no level |
+| `signal` | the signal word an author wrote, used only without a level |
+| `title` | the kind of the hazard, as text or a link |
+| `sign`, `symbol` | the images of the sign and of the symbol |
+| `labels` | `HazardLabels` |
+
+The style sheet draws the box in the form the variant chose, through
+`data-hazard-form` on `html`. **`CollapsibleHazards`** (client, no props)
+turns the signal word panel of every box into a switch while
+`data-hazards-collapsible` asks for it. Without JavaScript every safety
+message stays open.

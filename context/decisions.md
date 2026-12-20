@@ -2632,3 +2632,15 @@ The next determination gets the letters HA.
   in every copy, so the tests that compare the copies stay as they are.
   Each `log.md` has an entry. A page changed later drops back to
   unverified until someone reviews it again.
+- **IF. The UI components as a bundle of their own** (2026-12-20,
+  unconfirmed). The user asked for a documentation of the UI components.
+  It is a fifth bundle in `manuals/`, `okf-ui-components` ("UI components
+  of the OKF Viewer"), written for developers, beside the two
+  specifications and outside the two bundles for the people who use the
+  viewer (decision 100). It has three guides (overview, style sheet and
+  tokens, style variants) and one reference page per group of
+  components, with what each shows, its props and the data it takes. It
+  names decision 6 and determination O as the reason the viewer has no
+  outside component library. It stands in the folder Documentation of
+  both library files and in `tests/manuals.test.ts`. Its cover photo, a
+  steel tray of interface blocks on walnut, was generated with Magnific.

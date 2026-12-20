@@ -1,0 +1,104 @@
+---
+type: Reference
+title: Components of the viewer
+description: "The components that belong to the OKF Viewer alone and live in its own folder. The tiles and heads of the start page, the start page of a bundle, the reading page, the search of the header, the plugins and the illustrations of Playground."
+tags: [components, bundle-viewer, reference]
+generated: { by: claude-code/2.1.353, at: "2026-12-20T15:00:00Z" }
+---
+
+# Where they live
+
+These components stand in `apps/bundle-viewer/src/components/`. They know
+the routes, the library and the words of the viewer, so they stay out of
+the packages. They take the words of the viewer as `t: Texts` from
+`src/i18n/en.ts` and `de.ts`. Many of them carry Tailwind utilities beside
+their classes `okf-*` ([Style sheet and tokens](styling.md)).
+
+# The start page and the folders
+
+| Component | Module | What it shows | Main props |
+| --- | --- | --- | --- |
+| `FolderGrid` | `tiles.tsx` | the tiles of the folders. A folder shows the image the admin set for it, else the photo of a folder, and nothing else (decision 97). | `folders`, `tree`, `images`, `bundles`, `label`, `t` |
+| `BundleGrid` | `tiles.tsx` | the tiles of the bundles. A bundle shows its cover image, else a drawn cover with its initials. | `bundles`, `label`, `t` |
+| `Cover` | `tiles.tsx` | one cover, the image or the drawn cover | `piece` |
+| `Panorama` | `panorama.tsx` | the featured bundle as the head of the start page, its cover under a dark veil with its title and the way into it | `bundle`, `t` |
+| `EmptyNotice`, `NotConfiguredNotice` | `notices.tsx` | the start page when no source gave a bundle, and the page when neither `OKF_LIBRARY` nor `OKF_BUNDLE` is set | `t` |
+
+A tile is an image in 3:2, the kind, the name, a short accent rule, the
+description and the extent. The image is decoration, the name names the
+tile. The rules of the tiles, the covers and the heads stand in
+`apps/bundle-viewer/src/app/home.css`.
+
+# A bundle
+
+**`BundleHome`** (`bundle-home.tsx`) is the start page of a bundle,
+`/bundles/<slug>`. A head on a tinted band stands beside the cover. It holds the path
+through the folders, the title, the description and the way to start or
+go on reading. For the admin it also holds the switch that features the
+bundle.
+Below stand two columns. The wide one holds the contents as numbered
+chapters, each map as a card, and the comments and plugins. The narrow one
+holds the bundle in numbers, a search in the bundle and its views. It
+takes `bundle`, `loaded`, `folders` and `t`.
+
+**`FeatureToggle`** (`feature-toggle.tsx`, client) is the switch of the
+admin on that page. It features the bundle on the home page of the
+library, or takes it off, and saves at once. **`FeatureSettings`**
+(`feature-settings.tsx`) is the same choice as a form on `/settings`.
+
+# A page
+
+**`ReadingPage`** (`reading-page.tsx`) is a page of the bundle in the
+reading view. It puts the parts of the package together in
+`ReadingLayout` ([Reading a page](reading.md)). The bar of the bundle and
+its folders stand above the contents. Then come the breadcrumb, the title
+with its tags, the badges of trust, the notices, the findings of the
+page, the body, and previous and next. The panel holds the details and
+the local graph.
+
+| Prop | What it is |
+| --- | --- |
+| `bundle`, `page` | the bundle and the page, or null for a page that is not there |
+| `folders` | the folders the bundle stands in, each as its way from the top |
+| `comments` | the stars and the comment mode below the page, rendered by the caller |
+| `copyComments` | the open comments on the copies of the concept in other bundles |
+| `map` | the route of the map chosen as the contents, or null for the folders |
+| `embeds` | how the reader sees the embeds, what keeps the choice, and the comments on the concepts taken in |
+| `locale`, `t` | language and words |
+
+Around it stand a few helpers.
+
+| Component | Module | What it does |
+| --- | --- | --- |
+| `Comments` | `comments.tsx` | the stars and, for an account that may comment, the comment mode below a page |
+| `PageHazards` | `hazards.tsx` | the hazards of a page as boxes above its body, the gravest first |
+| `embedder`, `embeddedPages` | `embeds.tsx` | the function that sets the embeds of a page in for the renderer, and the concepts a page takes in |
+
+# Search, graph and tags
+
+| Component | Module | What it shows | Main props |
+| --- | --- | --- | --- |
+| `HeaderSearch` | `header-search.tsx`, client | the search of the header. On a page of a bundle that bundle is chosen at first, on a folder that folder. | `texts`, `options`, `locale`, `t` |
+| `BundleChoice` | `bundle-choice.tsx` | a form that picks a bundle for `/graph` and `/tags`, sent with GET | `bundles`, `active`, `action`, `all`, `hidden`, `t` |
+| `GraphOptions` | `graph-options.tsx`, client | the boxes of `/graph` for index files, the log and pages without links. A change takes effect at once. | `bundle`, `options`, `labels` |
+| `LanguageSwitch` | `language-switch.tsx` | EN and DE as the buttons of one form | `locale`, `t` |
+
+# Plugins
+
+| Component | Module | What it shows |
+| --- | --- | --- |
+| `PluginInstall` | `plugin-install.tsx`, client | the choice of an installation guide for a plugin |
+| `SharePlugin` | `plugin-install.tsx`, client | sharing the current link of a plugin |
+| `PluginAccess` | `plugin-access.tsx` | the MCP requirements of a download |
+
+# Playground and the welcome page
+
+**`PlayArt`** (`play-art.tsx`) renders one illustration of Playground by
+its `name`. It is hidden in every other variant
+([Style variants](style-variants.md)).
+
+**`WelcomeMotion`** (`welcome-motion.tsx`, client) gives the welcome page
+its motion. Chapters appear while scrolling, images shift slightly, a bar
+shows how far the page is scrolled and the figures count up. With
+`prefers-reduced-motion` only the appearing stays. Without JavaScript
+everything is visible.

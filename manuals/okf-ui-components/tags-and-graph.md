@@ -1,0 +1,40 @@
+---
+type: Reference
+title: Tags and graph
+description: "The components that show a bundle from above. The tag cloud and the cloud of the types, the pages of a tag, and the graph of a bundle or of one page with its legend and list."
+tags: [components, tags, graph, reference]
+generated: { by: claude-code/2.1.353, at: "2026-12-20T15:00:00Z" }
+---
+
+# Tags and types
+
+All four come from `tags.tsx` and render on the server.
+
+| Component | What it shows | Props |
+| --- | --- | --- |
+| `TagCloud` | the tags of a bundle or of all bundles. The font of a tag grows in five steps with the number of its pages. | `tags` from `tagCloud()`, `href`, `t` |
+| `TypeCloud` | the types of the concepts as a cloud. A type leads to its concepts. | `types` from `typeCounts()`, `href`, `t` |
+| `TaggedPages` | the pages of a tag or of a type, each with its bundle, type and markers | `pages`, `tag`, `label`, `t` |
+| `PageTags` | the type and the tags of one page as chips ([Reading a page](reading.md)) | `tags`, `href`, `type`, `t` |
+
+# The graph
+
+The graph is drawn with Sigma.js and Graphology. ForceAtlas2 computes the
+layout once from a fixed start, so the same graph always gives the same
+picture. The libraries load only in the browser, only when a graph is
+drawn. The colours of the types come from the tokens
+`--color-okf-graph-1` to `--color-okf-graph-10` and
+`--color-okf-graph-none`. A click on a node opens its page.
+
+| Component | Module | What it shows | Main props |
+| --- | --- | --- | --- |
+| `GraphView` | `graph-view.tsx` | the graph of a bundle as a page shows it, with the count, the drawing, the legend and the list. Too many pages or none give a notice instead. | `data` from `bundleGraph()`, `height`, `t` |
+| `GraphCanvas` | `graph-canvas.tsx`, client | the drawing alone | `data`, `focus`, `height`, `local`, `t` |
+| `GraphLegend` | `graph-parts.tsx` | the colours by type, the shared last colour with its types | `types`, `t` |
+| `GraphList` | `graph-parts.tsx` | every page of the graph with its type and its links out and in. It stands open where no drawing is possible. | `data`, `open`, `query`, `onOpenChange`, `t` |
+| `LocalGraph` | `local-graph.tsx`, client | the local graph of a page in a closed panel. Opening it loads the graph from `src`, and a switch widens it from one step to two. | `src`, `embedded`, `pageId`, `t` |
+
+`LocalGraph` adds the parameter `depth` with `1` or `2` to `src`. With
+`embedded` it stands without the panel, loads at once and is smaller.
+That is how the view "Graph" of the panel of a page shows it. Up to
+`LABELS_ALL` (60) nodes, a local graph shows every title at once.

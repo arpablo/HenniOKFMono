@@ -1,0 +1,94 @@
+---
+type: Guide
+title: Style variants
+description: "How the style variants OKF and Playground, and the custom variants of an admin, give the same markup different looks through tokens, attributes on the element html and rules of their own."
+tags: [components, css, style-variants, playground, theming]
+generated: { by: claude-code/2.1.353, at: "2026-12-20T15:00:00Z" }
+---
+
+# One markup, several looks
+
+A style variant changes how the viewer looks, never what it shows.
+Exactly one variant applies at a time. The admin chooses it for everyone
+at `/settings/styles`, a user with the permission `chooseStyle` may choose
+one for themselves, and an installation sets the default with
+`OKF_STYLE`. The model of the variants stands in
+`packages/okf-styles/src/style.ts`, without React. The choice and the
+editor are components of `@okfmono/okf-react` (decision 19 and
+determination BU).
+
+A variant reaches the components in three ways.
+
+| Way | Where it stands | What it changes |
+| --- | --- | --- |
+| Tokens | `--color-okf-*`, `--font-okf-*`, `--radius-okf*`, `--leading-okf-body` under `[data-style="…"]` | colours, fonts, corners and line height of every component |
+| Attributes on `html` | `data-hazard-form`, `data-hazards-collapsible`, `data-notice-sign`, `data-header`, `data-heading-weight` | settings that a token cannot express, such as the form of a safety message |
+| Rules of their own | a style sheet of the application under `[data-style="…"]` | the layout of single pages, as Playground does |
+
+# The shipped variants
+
+| Variant | `data-style` | What it is |
+| --- | --- | --- |
+| OKF | `okf`, or no attribute | the tokens of `styles.css` as they are. It applies without JavaScript. |
+| Playground | `playful` | the blue of OKF on a ground with a breath of lavender, softer lines, heavier headings, large radii, warm accents and its own illustrations |
+
+The variant OKF stands once more in
+`packages/okf-styles/src/variants.css` under `[data-style="okf"]`. That
+copy exists only so that a sample of OKF can show its values inside a
+page in another variant. A test keeps both copies equal.
+
+Playground sets its tokens in the same file under
+`[data-style="playful"]`. It adds four accents beside the blue,
+`--color-okf-play-coral`, `--color-okf-play-sun`,
+`--color-okf-play-mint` and `--color-okf-play-lilac`. The components
+never read them. Only the rules that the viewer keeps for Playground do.
+
+# How Playground restyles the viewer
+
+The layout of Playground is CSS only (determination ID). Its rules stand in
+`apps/bundle-viewer/src/app/playful.css`, every one under
+`:root[data-style="playful"]`. They stand outside the layers on purpose,
+so that they win over the utilities on the elements. The file has
+sections for the ground and the frame, controls, tiles, the heads of the
+pages, the start page of a bundle, reading, and the empty places.
+
+The rules reach the markup through its classes `okf-*`. The ones it uses
+most are `okf-masthead`, `okf-tile`, `okf-chapters`, `okf-cover`,
+`okf-feature`, `okf-views`, `okf-shell-header`, `okf-folder-head`,
+`okf-bundle-head`, `okf-map-card` and `okf-button`. Renaming one of these
+classes changes Playground. Search `playful.css` before you rename a class.
+
+The illustrations of Playground come from the component `PlayArt` in
+`apps/bundle-viewer/src/components/play-art.tsx`. It renders an image
+with the class `okf-play-art` from `public/play/`. The names are `hero`,
+`folder`, `bundle`, `empty`, `not-found`, `search-none` and `sign-in`.
+Every page that may show one renders it always. Outside Playground the
+rule `.okf-play-art { display: none; }` hides it, and since the image
+loads lazily the browser does not fetch it.
+
+Playground also reduces its motion when the reader asks for it with
+`prefers-reduced-motion`.
+
+# Custom variants
+
+An admin can make a custom variant in the editor (`StyleEditor`). It is a
+shipped variant as its base plus the values that differ from it. It acts
+as variables and attributes on `html`. The route `/style.js` writes them
+before the first paint, so the page does not flicker. `data-style` names
+the base and `data-style-custom` names the custom variant.
+
+The editor offers groups of colours, the colours of the header, two fonts,
+the weight of headings, the corners, the width of reading, the form of
+safety messages and the texts of the shell. The texts of the shell, the
+name in the header and the text of the footer, stand on elements with
+the attribute `data-shell`.
+
+# Rules that hold in every variant
+
+- The safety colours of a hazard box stay the same. Only the form
+  changes, `subtle`, `iso` (after ISO 3864) or `ansi` (after
+  ANSI Z535.6).
+- Every colour that carries text should keep a contrast of at least
+  4.5:1. The editor names the contrast of a colour on its ground.
+- A component reads only the tokens `okf`, never a token of one variant.
+- A new page or component should be checked in OKF and in Playground.
