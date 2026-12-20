@@ -13,6 +13,13 @@ and Playground restyle the same markup, and one reference page per group
 of components. It stands in the folder Documentation of both library
 files, and `tests/manuals.test.ts` reads it. When a component changes, its
 page changes along. Its cover photo comes from Magnific.
+Each reference page ends with "How they look": a picture of each
+component in OKF and in Playground, 163 pictures of 81 views, taken by
+`apps/bundle-viewer/scripts/component-screenshots.mjs`
+(`npm run screenshots:components`, determination IG). Components the
+example library cannot show (sign up, e-mail, captcha, plugins, the
+notices of an empty library) and those the viewer does not use
+(`BundleFilter`, `FindingGroups`, `StyleDialog`) are named without one.
 
 ## 2026-12-19: the second layout, Playground
 

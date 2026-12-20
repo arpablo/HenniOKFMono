@@ -3,7 +3,7 @@ type: Guide
 title: Style variants
 description: "How the style variants OKF and Playground, and the custom variants of an admin, give the same markup different looks through tokens, attributes on the element html and rules of their own."
 tags: [components, css, style-variants, playground, theming]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T15:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-20T17:00:00Z" }
 ---
 
 # One markup, several looks
@@ -68,6 +68,17 @@ loads lazily the browser does not fetch it.
 
 Playground also reduces its motion when the reader asks for it with
 `prefers-reduced-motion`.
+
+# Side by side
+
+The start page of a bundle in OKF and in Playground. The markup is the
+same. Only the attribute `data-style` on `html` differs.
+
+![The start page of a bundle in the style variant OKF](images/components/bundle-home.png)
+
+![The start page of a bundle in the style variant Playground](images/components/bundle-home-playground.png)
+
+Every reference page ends with such pictures of its components.
 
 # Custom variants
 
