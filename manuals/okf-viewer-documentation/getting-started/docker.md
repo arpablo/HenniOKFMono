@@ -3,7 +3,7 @@ type: Guide
 title: Running it with Docker
 description: The Docker image, one command on your own computer, and a server on the internet behind Traefik.
 tags: [installation, docker, traefik, server]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-20T11:00:00Z" }
 ---
 
 # The image
@@ -12,11 +12,12 @@ When other people should read your bundles, run the viewer as a Docker
 image. It is Node 22 with Git, runs as the user `node` (UID 1000) on port
 3000 and keeps its data directory at `/data`. A workflow of the
 repository builds it after every green check and publishes it as
-`ghcr.io/<github-user>/okf-bundle-viewer`, with the tags `latest`, the
+`ghcr.io/arpablo/okf-bundle-viewer`, with the tags `latest`, the
 short commit and the date.
 
-While the package is private, log in once with a personal access token
-(classic) that has only the scope `read:packages`.
+The package is public, so pulling it needs no login. An image built
+from a fork of your own is private at first. For it, log in once with a
+personal access token (classic) that has only the scope `read:packages`.
 
 ```bash
 docker login ghcr.io -u <github-user>
@@ -31,7 +32,7 @@ The image brings three seeds for the library, chosen with `OKF_LIBRARY`.
 | --- | --- |
 | `/app/seed/library.json` (the default) | nothing, the admin adds sources |
 | `/app/examples/library.json` | the example bundles and the documentation, from the image |
-| `/app/examples/library-github.json` | the same, fetched from GitHub, with a read token in `OKF_SOURCE_OKFMONO` |
+| `/app/examples/library-github.json` | the same, fetched from the public repository on GitHub |
 
 # On your own computer
 
@@ -43,7 +44,7 @@ docker run -d --name okf-bundle-viewer -p 3000:3000 \
   -e OKF_LIBRARY=/app/examples/library.json \
   -e OKF_SETUP_TOKEN=<a long random word> \
   -v okf-data:/data \
-  ghcr.io/<github-user>/okf-bundle-viewer:latest
+  ghcr.io/arpablo/okf-bundle-viewer:latest
 ```
 
 Open `http://localhost:3000` and create the first admin, as

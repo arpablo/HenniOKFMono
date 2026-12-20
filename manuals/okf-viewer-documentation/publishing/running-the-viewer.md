@@ -3,7 +3,7 @@ type: Guide
 title: Running the viewer
 description: Trying it on your own computer, running it on a server, the settings that matter for publishing, and the data directory with its backup.
 tags: [publishing, installation, docker, settings, backup]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-20T11:00:00Z" }
 ---
 
 # Where the viewer lives
@@ -27,7 +27,7 @@ server.
 # Trying your bundle at home
 
 ```bash
-git clone https://github.com/<github-user>/<repository>.git okf-viewer
+git clone https://github.com/arpablo/HenniOKFMono.git okf-viewer
 cd okf-viewer
 npm ci
 npm run viewer -- ../my-bundle
@@ -40,14 +40,14 @@ It is not meant for serving others.
 
 # On a server
 
-The Docker image `ghcr.io/<github-user>/okf-bundle-viewer` runs the
+The Docker image `ghcr.io/arpablo/okf-bundle-viewer` runs the
 viewer on port 3000 with its data in `/data`. The Compose file
 `docker/compose.vps.yml` puts it behind Traefik, which fetches the HTTPS
 certificate, and adds a service for the daily backup. Before the first
 start you set at least the image, the host name and a setup token.
 
 ```text
-OKF_IMAGE=ghcr.io/<github-user>/okf-bundle-viewer:latest
+OKF_IMAGE=ghcr.io/arpablo/okf-bundle-viewer:latest
 OKF_HOST=<subdomain>.<domain>
 OKF_SETUP_TOKEN=<a long random word>
 ```

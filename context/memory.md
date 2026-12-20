@@ -416,3 +416,11 @@ Set OKF_BUNDLE for a temporary single bundle. It takes precedence over
 OKF_LIBRARY. After approval change one source and keep the original ZIP.
 Compare the live result before and after refreshing the index. Revoke
 the same key and repeat the request to check authorization on every call.
+
+## 2026-12-20. Tests that read the examples
+
+A test that reads `examples/` must not pin what an edit of an example
+moves, such as a line number. Count it from the file instead. The check
+on `main` failed because one line of front matter added to the fina
+bundles moved an embed in `mcp.test.ts` from line 21 to line 22. Run
+`npm run check` before pushing a change of `examples/`.

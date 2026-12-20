@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Client } from "@modelcontextprotocol/client";
@@ -106,6 +107,15 @@ const commenting = createOkfMcpHandler({
 });
 
 const EXAMPLES = fileURLToPath(new URL("../../../examples", import.meta.url));
+
+/** The number, counted from 1, of the first line of a file that contains a text. */
+function lineOf(file: string, text: string): number {
+  const index = readFileSync(file, "utf8")
+    .split("\n")
+    .findIndex((line) => line.includes(text));
+  if (index < 0) throw new Error(`${text} is not in ${file}`);
+  return index + 1;
+}
 /** The two manuals of the espresso machine under the Structured Concept Profile. */
 const PROFILED = ["fina-s1-scp", "fina-s2-scp"];
 
@@ -403,7 +413,11 @@ describe("the current protocol", () => {
       route: "safety/hazards/danger-to-life-from-electric-shock",
       title: "Danger to life from electric shock",
       section: null,
-      line: 21,
+      // Counted from the example itself, so a change of its front matter keeps the test true.
+      line: lineOf(
+        path.join(EXAMPLES, "fina-s1-scp", "safety", "basic-safety-instructions.md"),
+        "hazards/danger-to-life-from-electric-shock.md",
+      ),
       uri: expect.stringContaining("okf://page/fina-s1-scp/"),
     });
     expect(safety.resolved).toBeUndefined();

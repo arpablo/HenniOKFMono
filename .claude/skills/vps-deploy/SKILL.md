@@ -14,7 +14,7 @@ with the Hostinger connector.
 
 - A push to `main` runs the workflow "Check". When it is green, "Image"
   builds the image, starts it once as a test and publishes it as
-  `ghcr.io/<owner>/okf-bundle-viewer` with the tags `latest`, the short
+  `ghcr.io/arpablo/okf-bundle-viewer` with the tags `latest`, the short
   commit and the date.
 - The VPS does **not** pull a new image by itself. It runs as the
   project `okf-bundle-viewer` in the Docker Manager of Hostinger. Find the
@@ -30,8 +30,8 @@ with the Hostinger connector.
    "Image":
 
    ```bash
-   gh api repos/<owner>/<repo>/commits/main --jq .sha
-   gh api 'repos/<owner>/<repo>/actions/workflows/image.yml/runs?branch=main&per_page=3' \
+   gh api repos/arpablo/HenniOKFMono/commits/main --jq .sha
+   gh api 'repos/arpablo/HenniOKFMono/actions/workflows/image.yml/runs?branch=main&per_page=3' \
      --jq '.workflow_runs[] | {head_sha, status, conclusion, created_at}'
    ```
 
@@ -63,7 +63,7 @@ with the Hostinger connector.
 
 ## Going back
 
-Set `OKF_IMAGE=ghcr.io/<owner>/okf-bundle-viewer:<short-commit>` in the
+Set `OKF_IMAGE=ghcr.io/arpablo/okf-bundle-viewer:<short-commit>` in the
 environment of the project and update again (`INSTALL.md`). That
 changes the environment of the project: only with the user's explicit go.
 
