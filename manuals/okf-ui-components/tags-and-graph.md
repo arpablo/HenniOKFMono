@@ -3,7 +3,7 @@ type: Reference
 title: Tags and graph
 description: "The components that show a bundle from above. The tag cloud and the cloud of the types, the pages of a tag, and the graph of a bundle or of one page with its legend and list."
 tags: [components, tags, graph, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T15:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-20T17:00:00Z" }
 ---
 
 # Tags and types
@@ -38,3 +38,51 @@ drawn. The colours of the types come from the tokens
 `embedded` it stands without the panel, loads at once and is smaller.
 That is how the view "Graph" of the panel of a page shows it. Up to
 `LABELS_ALL` (60) nodes, a local graph shows every title at once.
+
+# How they look
+
+Each component is shown twice, first in the style variant OKF and then in Playground. The pictures come from the running viewer on the example library. `npm run screenshots:components --workspace=apps/bundle-viewer` takes them anew.
+
+## `TagCloud`
+
+![TagCloud in the style variant OKF](images/components/tag-cloud.png)
+
+![TagCloud in the style variant Playground](images/components/tag-cloud-playground.png)
+
+## `TypeCloud`
+
+![TypeCloud in the style variant OKF](images/components/type-cloud.png)
+
+![TypeCloud in the style variant Playground](images/components/type-cloud-playground.png)
+
+## `TaggedPages`
+
+![TaggedPages in the style variant OKF](images/components/tagged-pages.png)
+
+![TaggedPages in the style variant Playground](images/components/tagged-pages-playground.png)
+
+## `GraphView`
+
+![GraphView in the style variant OKF](images/components/graph-view.png)
+
+![GraphView in the style variant Playground](images/components/graph-view-playground.png)
+
+## `GraphLegend`
+
+![GraphLegend in the style variant OKF](images/components/graph-legend.png)
+
+![GraphLegend in the style variant Playground](images/components/graph-legend-playground.png)
+
+## `GraphList`
+
+![GraphList in the style variant OKF](images/components/graph-list.png)
+
+![GraphList in the style variant Playground](images/components/graph-list-playground.png)
+
+## `LocalGraph`
+
+![LocalGraph in the style variant OKF](images/components/local-graph.png)
+
+![LocalGraph in the style variant Playground](images/components/local-graph-playground.png)
+
+`GraphCanvas` is the drawing inside the graph view. `PageTags` is shown on [Reading a page](reading.md).

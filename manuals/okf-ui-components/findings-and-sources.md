@@ -3,7 +3,7 @@ type: Reference
 title: Findings, sources and status
 description: "The components that show what the reading core found in a bundle, which sources an application reads and the state of an instance, with the button that reads the bundles anew."
 tags: [components, findings, sources, status, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T15:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-20T17:00:00Z" }
 ---
 
 # Findings
@@ -46,3 +46,57 @@ belongs to the application.
 | --- | --- | --- |
 | `StatusRows` | names and values as a list, with a hint in small type below a value | `rows` |
 | `ReadNowButton` | "Read now", which reads the bundles and builds the index anew, then shows the result | `action`, `t` |
+
+# How they look
+
+Each component is shown twice, first in the style variant OKF and then in Playground. The pictures come from the running viewer on the example library. `npm run screenshots:components --workspace=apps/bundle-viewer` takes them anew.
+
+## `FindingsByFile`
+
+![FindingsByFile in the style variant OKF](images/components/findings-by-file.png)
+
+![FindingsByFile in the style variant Playground](images/components/findings-by-file-playground.png)
+
+## `FindingFilter`
+
+![FindingFilter in the style variant OKF](images/components/finding-filter.png)
+
+![FindingFilter in the style variant Playground](images/components/finding-filter-playground.png)
+
+## `FindingCounts`
+
+![FindingCounts in the style variant OKF](images/components/finding-counts.png)
+
+![FindingCounts in the style variant Playground](images/components/finding-counts-playground.png)
+
+## `FindingItem`
+
+![FindingItem in the style variant OKF](images/components/finding-item.png)
+
+![FindingItem in the style variant Playground](images/components/finding-item-playground.png)
+
+## `FindingSummary`
+
+![FindingSummary in the style variant OKF](images/components/finding-summary.png)
+
+![FindingSummary in the style variant Playground](images/components/finding-summary-playground.png)
+
+## `SourceList`
+
+![SourceList in the style variant OKF](images/components/source-list.png)
+
+![SourceList in the style variant Playground](images/components/source-list-playground.png)
+
+## `StatusRows`
+
+![StatusRows in the style variant OKF](images/components/status-rows.png)
+
+![StatusRows in the style variant Playground](images/components/status-rows-playground.png)
+
+## `ReadNowButton`
+
+![ReadNowButton in the style variant OKF](images/components/read-now-button.png)
+
+![ReadNowButton in the style variant Playground](images/components/read-now-button-playground.png)
+
+`FindingGroups` is not used by the OKF Viewer. `FindingsByBundle` shows only when a source itself has findings, which the example library has not. Neither has a picture.

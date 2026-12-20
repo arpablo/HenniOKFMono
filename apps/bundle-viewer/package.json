@@ -10,6 +10,7 @@
     "build": "next build",
     "start": "next start -p 3382",
     "screenshots": "node scripts/manual-screenshots.mjs",
+    "screenshots:components": "node scripts/component-screenshots.mjs",
     "test:e2e": "playwright test",
     "viewer": "node scripts/viewer.mjs"
   },

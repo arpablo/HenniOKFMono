@@ -3,7 +3,7 @@ type: Reference
 title: Comments and ratings
 description: "The components for comments and stars. The comment mode of a reading page with its places, bubbles and dialog, the list of all comments, the stars of a page and the favorites."
 tags: [components, comments, ratings, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T15:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-20T17:00:00Z" }
 ---
 
 # The comment mode
@@ -75,3 +75,45 @@ action that answers with the new state. Only types come from
 | `StarRow` | a number of stars, only to look at, read out as "4 stars" | `stars`, `small` |
 | `Star` | one star, filled or empty | `filled` |
 | `FavoriteList` | the own favorites with a slider that keeps `min` in the address | `favorites`, `min`, `locale` |
+
+# How they look
+
+Each component is shown twice, first in the style variant OKF and then in Playground. The pictures come from the running viewer on the example library. `npm run screenshots:components --workspace=apps/bundle-viewer` takes them anew.
+
+## CommentMode, with the mode on
+
+![CommentMode, with the mode on in the style variant OKF](images/components/comment-mode.png)
+
+![CommentMode, with the mode on in the style variant Playground](images/components/comment-mode-playground.png)
+
+## CommentMode, the thread of a place
+
+![CommentMode, the thread of a place in the style variant OKF](images/components/comment-dialog.png)
+
+![CommentMode, the thread of a place in the style variant Playground](images/components/comment-dialog-playground.png)
+
+## `PageCommentButton`
+
+![PageCommentButton in the style variant OKF](images/components/page-comment-button.png)
+
+![PageCommentButton in the style variant Playground](images/components/page-comment-button-playground.png)
+
+## `CommentList`
+
+![CommentList in the style variant OKF](images/components/comment-list.png)
+
+![CommentList in the style variant Playground](images/components/comment-list-playground.png)
+
+## `RatingLine`
+
+![RatingLine in the style variant OKF](images/components/rating-line.png)
+
+![RatingLine in the style variant Playground](images/components/rating-line-playground.png)
+
+## `FavoriteList`
+
+![FavoriteList in the style variant OKF](images/components/favorite-list.png)
+
+![FavoriteList in the style variant Playground](images/components/favorite-list-playground.png)
+
+`StarRow` and `Star` stand in the rating line and the favorites.

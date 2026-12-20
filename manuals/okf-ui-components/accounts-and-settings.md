@@ -3,7 +3,7 @@ type: Reference
 title: Accounts and settings
 description: "The components for accounts and for the admin. Signing in and up, the own account, the user management, the header menu, the forms of folders and sources, and the choice and the editor of the style variants."
 tags: [components, accounts, settings, admin, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T15:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-20T17:00:00Z" }
 ---
 
 # Forms with server actions
@@ -99,3 +99,93 @@ These components choose and edit the style variants
 The variant on the page is shared through `style-state.ts`, with
 `useStyle`, `showStyle`, `showDraft`, `chooseStyle` and
 `choosePersonalStyle`.
+
+# How they look
+
+Each component is shown twice, first in the style variant OKF and then in Playground. The pictures come from the running viewer on the example library. `npm run screenshots:components --workspace=apps/bundle-viewer` takes them anew.
+
+## `SignInForm`
+
+![SignInForm in the style variant OKF](images/components/sign-in-form.png)
+
+![SignInForm in the style variant Playground](images/components/sign-in-form-playground.png)
+
+## `FirstAdminForm`
+
+![FirstAdminForm in the style variant OKF](images/components/first-admin-form.png)
+
+![FirstAdminForm in the style variant Playground](images/components/first-admin-form-playground.png)
+
+## `AccountMenu`
+
+![AccountMenu in the style variant OKF](images/components/account-menu.png)
+
+![AccountMenu in the style variant Playground](images/components/account-menu-playground.png)
+
+## `AccountManager`
+
+![AccountManager in the style variant OKF](images/components/account-manager.png)
+
+![AccountManager in the style variant Playground](images/components/account-manager-playground.png)
+
+## `UserManager`
+
+![UserManager in the style variant OKF](images/components/user-manager.png)
+
+![UserManager in the style variant Playground](images/components/user-manager-playground.png)
+
+## `HeaderMenu`
+
+![HeaderMenu in the style variant OKF](images/components/header-menu.png)
+
+![HeaderMenu in the style variant Playground](images/components/header-menu-playground.png)
+
+## `LibraryTitleForm`
+
+![LibraryTitleForm in the style variant OKF](images/components/library-title-form.png)
+
+![LibraryTitleForm in the style variant Playground](images/components/library-title-form-playground.png)
+
+## `NewFolder`
+
+![NewFolder in the style variant OKF](images/components/new-folder.png)
+
+![NewFolder in the style variant Playground](images/components/new-folder-playground.png)
+
+## NameForm, MoveForm, ImageForm, BundlesForm and DeleteForm
+
+![NameForm, MoveForm, ImageForm, BundlesForm and DeleteForm in the style variant OKF](images/components/folder-forms.png)
+
+![NameForm, MoveForm, ImageForm, BundlesForm and DeleteForm in the style variant Playground](images/components/folder-forms-playground.png)
+
+## `SourceManager`
+
+![SourceManager in the style variant OKF](images/components/source-manager.png)
+
+![SourceManager in the style variant Playground](images/components/source-manager-playground.png)
+
+## `StyleChoice`
+
+![StyleChoice in the style variant OKF](images/components/style-choice.png)
+
+![StyleChoice in the style variant Playground](images/components/style-choice-playground.png)
+
+## `PersonalStyleChoice`
+
+![PersonalStyleChoice in the style variant OKF](images/components/personal-style-choice.png)
+
+![PersonalStyleChoice in the style variant Playground](images/components/personal-style-choice-playground.png)
+
+## `StyleSample`
+
+![StyleSample in the style variant OKF](images/components/style-sample.png)
+
+![StyleSample in the style variant Playground](images/components/style-sample-playground.png)
+
+## `StyleEditor`
+
+![StyleEditor in the style variant OKF](images/components/style-editor.png)
+
+![StyleEditor in the style variant Playground](images/components/style-editor-playground.png)
+
+`SignUpForm`, `ForgotPasswordForm` and `ResetPasswordForm` need signing up and e-mail delivery, which the example library leaves off. `CaptchaField` needs a captcha service. `Orphaned` needs a bundle that left the library. `StyleDialog` is not used by the OKF Viewer. `SignOutButton` stands in the account manager. These have no picture of their own.

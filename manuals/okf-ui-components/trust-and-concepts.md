@@ -3,7 +3,7 @@ type: Reference
 title: Trust and concepts
 description: "The components that show how far a page can be trusted and what concept it is. Badges, banners, notices and the provenance panel, the tier badge, the panel of a concept under the Structured Concept Profile and the contract card."
 tags: [components, trust, provenance, concepts, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T15:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-20T17:00:00Z" }
 ---
 
 # Trust
@@ -58,3 +58,63 @@ behind. It takes `scp`, `newer`, `href` and `t`.
 | `ContractCard` | `contract-card.tsx` | the card of an Attested Computation with runtime, parameters, executor, attester and the state line. It never runs anything and never says "attested". | `contract`, `attestability`, `lookup`, `t` |
 | `Instant` | `time.tsx` | an instant in UTC, the raw value as its tooltip | `iso`, `raw`, `locale` |
 | `CopyId` | `copy-id.tsx`, client | a button that copies an id and says whether it worked | `value`, `labels` |
+
+# How they look
+
+Each component is shown twice, first in the style variant OKF and then in Playground. The pictures come from the running viewer on the example library. `npm run screenshots:components --workspace=apps/bundle-viewer` takes them anew.
+
+## `Badges`
+
+![Badges in the style variant OKF](images/components/badges.png)
+
+![Badges in the style variant Playground](images/components/badges-playground.png)
+
+## `TierBadge`
+
+![TierBadge in the style variant OKF](images/components/tier-badge.png)
+
+![TierBadge in the style variant Playground](images/components/tier-badge-playground.png)
+
+## `DeprecatedBanner`
+
+![DeprecatedBanner in the style variant OKF](images/components/deprecated-banner.png)
+
+![DeprecatedBanner in the style variant Playground](images/components/deprecated-banner-playground.png)
+
+## `StaleNotice`
+
+![StaleNotice in the style variant OKF](images/components/stale-notice.png)
+
+![StaleNotice in the style variant Playground](images/components/stale-notice-playground.png)
+
+## `ProvenancePanel`
+
+![ProvenancePanel in the style variant OKF](images/components/provenance-panel.png)
+
+![ProvenancePanel in the style variant Playground](images/components/provenance-panel-playground.png)
+
+## `SourcesPanel`
+
+![SourcesPanel in the style variant OKF](images/components/sources-panel.png)
+
+![SourcesPanel in the style variant Playground](images/components/sources-panel-playground.png)
+
+## `ConceptPanel`
+
+![ConceptPanel in the style variant OKF](images/components/concept-panel.png)
+
+![ConceptPanel in the style variant Playground](images/components/concept-panel-playground.png)
+
+## `NewerRevisionNotice`
+
+![NewerRevisionNotice in the style variant OKF](images/components/newer-revision-notice.png)
+
+![NewerRevisionNotice in the style variant Playground](images/components/newer-revision-notice-playground.png)
+
+## `ContractCard`
+
+![ContractCard in the style variant OKF](images/components/contract-card.png)
+
+![ContractCard in the style variant Playground](images/components/contract-card-playground.png)
+
+`TierIcon` stands in the tier badge, `ActorView` and `Instant` in the provenance panel, and `CopyId` in the panel of a concept. They have no picture of their own.

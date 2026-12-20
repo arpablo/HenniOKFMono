@@ -3,7 +3,7 @@ type: Reference
 title: Search
 description: "The components of the search. The search field of the header with its suggestions, the choice of the folders and bundles to search, and the parts of the search page from the count to the paging."
 tags: [components, search, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T15:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-20T17:00:00Z" }
 ---
 
 # The search field
@@ -65,3 +65,57 @@ address.
 | `Paging` | previous and next page of the results | `page`, `pages`, `href`, `t` |
 
 `SearchFacets` is an element `details`, so it opens without JavaScript.
+
+# How they look
+
+Each component is shown twice, first in the style variant OKF and then in Playground. The pictures come from the running viewer on the example library. `npm run screenshots:components --workspace=apps/bundle-viewer` takes them anew.
+
+## `SearchField`
+
+![SearchField in the style variant OKF](images/components/search-field.png)
+
+![SearchField in the style variant Playground](images/components/search-field-playground.png)
+
+## `ScopePicker`
+
+![ScopePicker in the style variant OKF](images/components/scope-picker.png)
+
+![ScopePicker in the style variant Playground](images/components/scope-picker-playground.png)
+
+## `ResultCount`
+
+![ResultCount in the style variant OKF](images/components/result-count.png)
+
+![ResultCount in the style variant Playground](images/components/result-count-playground.png)
+
+## `ActiveFilters`
+
+![ActiveFilters in the style variant OKF](images/components/active-filters.png)
+
+![ActiveFilters in the style variant Playground](images/components/active-filters-playground.png)
+
+## `SearchFacets`
+
+![SearchFacets in the style variant OKF](images/components/search-facets.png)
+
+![SearchFacets in the style variant Playground](images/components/search-facets-playground.png)
+
+## `SearchHits`
+
+![SearchHits in the style variant OKF](images/components/search-hits.png)
+
+![SearchHits in the style variant Playground](images/components/search-hits-playground.png)
+
+## `WiderSearch`
+
+![WiderSearch in the style variant OKF](images/components/wider-search.png)
+
+![WiderSearch in the style variant Playground](images/components/wider-search-playground.png)
+
+## `Paging`
+
+![Paging in the style variant OKF](images/components/paging.png)
+
+![Paging in the style variant Playground](images/components/paging-playground.png)
+
+`Excerpt` stands in every hit. `BundleFilter` is not used by the OKF Viewer, so it has no picture. The viewer chooses bundles with `ScopePicker` instead.
