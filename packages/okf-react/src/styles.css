@@ -881,17 +881,23 @@
   button.okf-badge:hover {
     border-color: currentColor;
   }
+  /* The colour of a badge stands in `--okf-badge-tone`, so that the fills of a
+     style variant (`data-badge-fill`) can use it as ground or frame. */
   .okf-badge--human-reviewed {
-    color: var(--color-okf-human);
+    --okf-badge-tone: var(--color-okf-human);
+    color: var(--okf-badge-tone);
   }
   .okf-badge--machine-confirmed {
-    color: var(--color-okf-machine);
+    --okf-badge-tone: var(--color-okf-machine);
+    color: var(--okf-badge-tone);
   }
   .okf-badge--unverified {
-    color: var(--color-okf-unverified);
+    --okf-badge-tone: var(--color-okf-unverified);
+    color: var(--okf-badge-tone);
   }
   .okf-badge--status {
-    color: var(--color-okf-lifecycle);
+    --okf-badge-tone: var(--color-okf-lifecycle);
+    color: var(--okf-badge-tone);
   }
   .okf-markers {
     display: inline-flex;

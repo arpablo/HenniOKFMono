@@ -2,6 +2,7 @@
 
 ## 2026-12-20
 
+* **Update**: [Layout and style](admins/layout.md) describes the new tab **Badges and buttons** of the editor and the colour of lines and frames.
 * **Update**: the bundle has a cover image. [Settings](getting-started/settings.md) names `playful` for Playground as a value of `OKF_STYLE`. [The library](publishing/the-library.md) says that the button **Feature on home page** stands on the start page of a bundle. The screenshots are taken anew, with the new cover images and the own picture of the visibility of bundles in the settings.
 * **Update**: [Installing it in five minutes](getting-started/installing.md), [Running it with Docker](getting-started/docker.md), [Docker without a terminal](getting-started/docker-manager.md), [Updates and backups](getting-started/updates-and-backups.md) and [Running the viewer](publishing/running-the-viewer.md) name the real repository `https://github.com/arpablo/HenniOKFMono.git` and the image `ghcr.io/arpablo/okf-bundle-viewer` instead of placeholders. [Running it with Docker](getting-started/docker.md) and [Docker without a terminal](getting-started/docker-manager.md) say that the image is public and needs no login.
 

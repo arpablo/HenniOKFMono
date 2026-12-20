@@ -34,6 +34,8 @@ type Presets = {
   hazardsCollapsible?: "no" | "open" | "closed";
   /** The sign of a notice; without it `show`. */
   noticeSign?: "show" | "hide";
+  /** The form of buttons; without it `radius`, the corner radius of the variant. */
+  buttonShape?: "radius" | "pill" | "square";
 };
 
 export const STYLES = [
@@ -49,7 +51,7 @@ export const STYLES = [
     id: "playful",
     name: "Playground",
     base: { headingWeight: 700, radius: 24 },
-    presets: {} as Presets,
+    presets: { buttonShape: "pill" } as Presets,
   },
 ] as const;
 
@@ -86,6 +88,7 @@ export const COLOUR_GROUPS = [
     colours: [
       { key: "canvas", tokens: ["--color-okf-canvas"], contrast: false },
       { key: "surface", tokens: ["--color-okf-surface"], contrast: false },
+      { key: "line", tokens: ["--color-okf-line"], contrast: false },
     ],
   },
   {
@@ -119,6 +122,49 @@ export const HEADER_COLOURS = [
   { key: "headerAccent", token: "--color-okf-header-accent", part: "accent", contrast: true },
 ] as const;
 export type HeaderColourKey = (typeof HEADER_COLOURS)[number]["key"];
+
+/**
+ * The colours of trust and lifecycle: the badges and markers of the pages
+ * and the trust panel read them. Machine-confirmed follows the
+ * accent until it has a value of its own; `styleCss` sets these after the
+ * colours of `COLOURS`, so its value wins.
+ */
+export const BADGE_COLOURS = [
+  { key: "human", token: "--color-okf-human" },
+  { key: "machine", token: "--color-okf-machine" },
+  { key: "unverified", token: "--color-okf-unverified" },
+  { key: "lifecycle", token: "--color-okf-lifecycle" },
+] as const;
+export type BadgeColourKey = (typeof BADGE_COLOURS)[number]["key"];
+
+/**
+ * The form of badges (`.okf-badge`), tags of a page and chips: `pill`, the
+ * default, `rounded` or `square`. It stands as `data-badge-shape` on `html`;
+ * `pill` sets no attribute.
+ */
+export const BADGE_SHAPES = ["pill", "rounded", "square"] as const;
+export type BadgeShape = (typeof BADGE_SHAPES)[number];
+
+/**
+ * The fill of a badge of trust or lifecycle: `soft`, the default, a light
+ * ground with the text in its colour, `solid`, its colour as ground with the
+ * text in the page ground, or `outline`, only a frame in its colour. It
+ * stands as `data-badge-fill` on `html`; `soft` sets no attribute.
+ */
+export const BADGE_FILLS = ["soft", "solid", "outline"] as const;
+export type BadgeFill = (typeof BADGE_FILLS)[number];
+
+/** The lettering of badges: `normal` or `upper`, as `data-badge-case` on `html`. */
+export const BADGE_CASES = ["normal", "upper"] as const;
+export type BadgeCase = (typeof BADGE_CASES)[number];
+
+/**
+ * The form of buttons (`.okf-button`): `radius`, the corner radius of the
+ * variant, `pill` or `square`. It stands as `data-button-shape` on `html`,
+ * unless it is `radius` on a base that presets nothing else.
+ */
+export const BUTTON_SHAPES = ["radius", "pill", "square"] as const;
+export type ButtonShape = (typeof BUTTON_SHAPES)[number];
 
 /**
  * The texts of the shell a custom variant can replace: the name in the
@@ -205,6 +251,7 @@ export const StyleValues = z
   .object({
     canvas: Colour,
     surface: Colour,
+    line: Colour,
     ink: Colour,
     muted: Colour,
     accent: Colour,
@@ -213,6 +260,10 @@ export const StyleValues = z
     headerText: Colour,
     headerMuted: Colour,
     headerAccent: Colour,
+    human: Colour,
+    machine: Colour,
+    unverified: Colour,
+    lifecycle: Colour,
     title: line(40, false),
     footer: line(160, true),
     bodyFont: Font,
@@ -230,6 +281,10 @@ export const StyleValues = z
     hazardForm: z.enum(HAZARD_FORMS),
     hazardsCollapsible: z.enum(HAZARD_COLLAPSIBLE),
     noticeSign: z.enum(NOTICE_SIGNS),
+    badgeShape: z.enum(BADGE_SHAPES),
+    badgeFill: z.enum(BADGE_FILLS),
+    badgeCase: z.enum(BADGE_CASES),
+    buttonShape: z.enum(BUTTON_SHAPES),
   })
   .partial()
   .strict();
@@ -275,6 +330,7 @@ export const PROPERTIES = [
     ...COLOURS.flatMap((c) => [...c.tokens]),
     "--color-okf-accent-soft",
     ...HEADER_COLOURS.map((c) => c.token),
+    ...BADGE_COLOURS.map((c) => c.token),
     ...FONT_ROLES.map((f) => f.token),
     "--okf-heading-weight",
     "--radius-okf-sm",
@@ -302,7 +358,7 @@ export function styleCss(values: StyleValues): Record<string, string> {
     css["--color-okf-accent-soft"] =
       `color-mix(in oklab, ${values.accent} 12%, var(--color-okf-canvas))`;
   }
-  for (const c of HEADER_COLOURS) {
+  for (const c of [...HEADER_COLOURS, ...BADGE_COLOURS]) {
     const value = values[c.key];
     if (value) css[c.token] = value;
   }
@@ -337,6 +393,10 @@ export const ATTRIBUTES = [
   "data-hazard-form",
   "data-hazards-collapsible",
   "data-notice-sign",
+  "data-badge-shape",
+  "data-badge-fill",
+  "data-badge-case",
+  "data-button-shape",
 ] as const;
 
 /**
@@ -365,6 +425,19 @@ export function styleAttributes(
   }
   if ((values.noticeSign ?? presets.noticeSign) === "hide") {
     attributes["data-notice-sign"] = "hide";
+  }
+  if (values.badgeShape && values.badgeShape !== "pill") {
+    attributes["data-badge-shape"] = values.badgeShape;
+  }
+  if (values.badgeFill && values.badgeFill !== "soft") {
+    attributes["data-badge-fill"] = values.badgeFill;
+  }
+  if (values.badgeCase === "upper") attributes["data-badge-case"] = "upper";
+  // A base with buttons of its own form needs the attribute for `radius` too,
+  // so that the rule of the attribute wins over the rule of the base.
+  const button = values.buttonShape ?? presets.buttonShape;
+  if (button && (button !== "radius" || presets.buttonShape)) {
+    attributes["data-button-shape"] = button;
   }
   return attributes;
 }
