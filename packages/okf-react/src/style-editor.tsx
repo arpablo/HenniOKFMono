@@ -4,6 +4,12 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { slugify } from "@okfmono/okf/slug";
 import { FONTS, FONT_KINDS, type FontKey, font } from "@okfmono/okf-styles/fonts";
 import {
+  BADGE_CASES,
+  BADGE_COLOURS,
+  BADGE_FILLS,
+  BADGE_SHAPES,
+  BUTTON_SHAPES,
+  type BadgeColourKey,
   COLOUR,
   COLOURS,
   COLOUR_GROUPS,
@@ -53,7 +59,8 @@ import {
 
 type T = { t: Pick<OkfLabels, "styles"> };
 
-type Colours = Record<ColourKey | HeaderColourKey, string>;
+type AnyColourKey = ColourKey | HeaderColourKey | BadgeColourKey;
+type Colours = Record<AnyColourKey, string>;
 
 /** A colour as six-digit hex, by drawing it on a canvas: any CSS colour, oklch too. */
 function toHex(colour: string, context: CanvasRenderingContext2D): string {
@@ -88,6 +95,7 @@ function baseValues(base: StyleId): { colours: Colours; lineHeight: number } {
   const colours = Object.fromEntries([
     ...COLOURS.map((c) => [c.key, resolve(c.tokens[0])]),
     ...HEADER_COLOURS.map((c) => [c.key, resolve(c.token)]),
+    ...BADGE_COLOURS.map((c) => [c.key, resolve(c.token)]),
   ]) as Colours;
   const leading = parseFloat(getComputedStyle(probe).getPropertyValue("--leading-okf-body"));
   probe.remove();
@@ -98,7 +106,7 @@ function baseValues(base: StyleId): { colours: Colours; lineHeight: number } {
   return { colours, lineHeight };
 }
 
-const TABS = ["colours", "shell", "font", "hazards"] as const;
+const TABS = ["colours", "shell", "font", "badges", "hazards"] as const;
 type Tab = (typeof TABS)[number];
 
 /** The tab list: arrow keys change, the tabulator reaches only the chosen tab. */
@@ -107,6 +115,7 @@ function Tabs({ chosen, choose, t }: { chosen: Tab; choose: (tab: Tab) => void }
     colours: t.styles.tabColours,
     shell: t.styles.tabShell,
     font: t.styles.tabFont,
+    badges: t.styles.tabBadges,
     hazards: t.styles.tabHazards,
   };
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
@@ -447,8 +456,17 @@ function Preview({ t }: T) {
       <p className="okf-style-preview__text">
         {t.styles.previewText} <span className="okf-link">{t.styles.sampleLink}</span>.
       </p>
+      <div className="okf-page-tags">
+        <span className="okf-page-tags__type">{t.styles.previewType}</span>
+        <span className="okf-page-tags__tag">{t.styles.previewTag}</span>
+      </div>
       <div className="okf-badges">
         <span className="okf-badge okf-badge--human-reviewed">{t.styles.previewBadge}</span>
+        <span className="okf-badge okf-badge--machine-confirmed">
+          {t.styles.previewMachine}
+        </span>
+        <span className="okf-badge okf-badge--unverified">{t.styles.previewUnverified}</span>
+        <span className="okf-badge okf-badge--status">{t.styles.previewStatus}</span>
       </div>
       <div className="okf-style-preview__hazards">
         <SampleHazard
@@ -663,10 +681,11 @@ export function StyleEditor({
       return next;
     });
 
-  const colour = (key: ColourKey | HeaderColourKey) => values[key] ?? from.colours[key];
+  const colour = (key: AnyColourKey) => values[key] ?? from.colours[key];
   const formBase = shipped.presets.hazardForm ?? "subtle";
   const collapsibleBase = shipped.presets.hazardsCollapsible ?? "no";
   const signBase = shipped.presets.noticeSign ?? "show";
+  const buttonBase = shipped.presets.buttonShape ?? "radius";
   const changed = Object.keys(values).length > 0;
 
   async function save(name: string, id: string): Promise<string | null> {
@@ -846,6 +865,69 @@ export function StyleEditor({
                       name: t.styles.widths[w.value],
                     }))}
                     set={(w) => put("readingWidth", w === "normal" ? undefined : w)}
+                  />
+                </Group>
+              </>
+            )}
+
+            {tab === "badges" && (
+              <>
+                <Group title={t.styles.badges}>
+                  <Choice
+                    name={t.styles.badgeShape}
+                    value={values.badgeShape ?? "pill"}
+                    options={BADGE_SHAPES.map((v) => ({
+                      value: v,
+                      name: t.styles.badgeShapes[v],
+                    }))}
+                    set={(v) => put("badgeShape", v === "pill" ? undefined : v)}
+                  />
+                  <p className="okf-field__hint">{t.styles.badgeShapeHint}</p>
+                  <Choice
+                    name={t.styles.badgeFill}
+                    value={values.badgeFill ?? "soft"}
+                    options={BADGE_FILLS.map((v) => ({
+                      value: v,
+                      name: t.styles.badgeFills[v],
+                    }))}
+                    set={(v) => put("badgeFill", v === "soft" ? undefined : v)}
+                  />
+                  <Choice
+                    name={t.styles.badgeCase}
+                    value={values.badgeCase ?? "normal"}
+                    options={BADGE_CASES.map((v) => ({
+                      value: v,
+                      name: t.styles.badgeCases[v],
+                    }))}
+                    set={(v) => put("badgeCase", v === "normal" ? undefined : v)}
+                  />
+                </Group>
+                <Group title={t.styles.badgeColoursGroup}>
+                  <p className="okf-field__hint">{t.styles.badgeColoursHint}</p>
+                  {BADGE_COLOURS.map((c) => (
+                    <ColourRow
+                      key={c.key}
+                      name={t.styles.badgeColours[c.key]}
+                      value={colour(c.key)}
+                      changed={values[c.key] !== undefined}
+                      ground={colour("canvas")}
+                      on={t.styles.contrast}
+                      set={(v) => put(c.key, v)}
+                      reset={() => put(c.key, undefined)}
+                      locale={locale}
+                      t={t}
+                    />
+                  ))}
+                </Group>
+                <Group title={t.styles.buttons}>
+                  <Choice
+                    name={t.styles.buttonShape}
+                    value={values.buttonShape ?? buttonBase}
+                    options={BUTTON_SHAPES.map((v) => ({
+                      value: v,
+                      name: t.styles.buttonShapes[v],
+                    }))}
+                    set={(v) => put("buttonShape", v === buttonBase ? undefined : v)}
                   />
                 </Group>
               </>

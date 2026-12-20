@@ -3,6 +3,18 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-20: badges and buttons in the layout editor
+
+The editor of a custom variant has a fifth tab, Badges and buttons
+(determination IH): the form of badges, tags and chips (pill, rounded,
+square), the fill of a badge of trust or status (soft, solid, outline),
+capitals, the four colours of trust and status, and the form of buttons
+(corner radius, pill, square). The tab Colours has the colour of lines
+and frames. Values `badgeShape`, `badgeFill`, `badgeCase`, `buttonShape`,
+`line`, `human`, `machine`, `unverified`, `lifecycle` in `StyleValues`,
+attributes `data-badge-*` and `data-button-shape` with their rules in
+`variants.css`; a badge carries its colour in `--okf-badge-tone`.
+
 ## 2026-12-20: the reference of the UI components
 
 `manuals/okf-ui-components` documents the React components of

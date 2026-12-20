@@ -22,7 +22,7 @@ A variant reaches the components in three ways.
 | Way | Where it stands | What it changes |
 | --- | --- | --- |
 | Tokens | `--color-okf-*`, `--font-okf-*`, `--radius-okf*`, `--leading-okf-body` under `[data-style="…"]` | colours, fonts, corners and line height of every component |
-| Attributes on `html` | `data-hazard-form`, `data-hazards-collapsible`, `data-notice-sign`, `data-header`, `data-heading-weight` | settings that a token cannot express, such as the form of a safety message |
+| Attributes on `html` | `data-hazard-form`, `data-hazards-collapsible`, `data-notice-sign`, `data-header`, `data-heading-weight`, `data-badge-shape`, `data-badge-fill`, `data-badge-case`, `data-button-shape` | settings that a token cannot express, such as the form of a safety message or of a badge |
 | Rules of their own | a style sheet of the application under `[data-style="…"]` | the layout of single pages, as Playground does |
 
 # The shipped variants
@@ -90,7 +90,22 @@ the base and `data-style-custom` names the custom variant.
 
 The editor offers groups of colours, the colours of the header, two fonts,
 the weight of headings, the corners, the width of reading, the form of
-safety messages and the texts of the shell. The texts of the shell, the
+safety messages and the texts of the shell. Its tab for badges and
+buttons sets the colours of trust and status (`--color-okf-human`,
+`--color-okf-machine`, `--color-okf-unverified`,
+`--color-okf-lifecycle`) and four attributes. `data-badge-shape` is
+`rounded` or `square` and acts on `okf-badge`, `okf-page-tags__tag`,
+`okf-page-tags__type` and `okf-chip`. `data-badge-fill` is `solid` or
+`outline`, and `data-badge-case` is `upper`. Both act on `okf-badge`
+only. `data-button-shape` is `radius`, `pill` or `square` and acts on
+`okf-button`. Playground presets `pill`, so its attribute stands even
+without a custom variant. The rules of the attributes stand in
+`variants.css`.
+
+A badge with a modifier of trust or status carries its colour in the
+variable `--okf-badge-tone`. A solid badge takes it as its ground, with
+the text in `--color-okf-canvas`. A new kind of badge sets this variable
+next to its colour, otherwise a solid badge shows the accent. The texts of the shell, the
 name in the header and the text of the footer, stand on elements with
 the attribute `data-shell`.
 

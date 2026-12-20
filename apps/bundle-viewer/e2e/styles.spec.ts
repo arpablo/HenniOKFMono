@@ -168,6 +168,35 @@ test.describe("as an admin", () => {
     await page.getByRole("button", { name: "Subtle" }).click();
     await expect(page.locator("html")).not.toHaveAttribute("data-hazard-form", /.+/);
 
+    // Badges and buttons: form, fill and lettering act at once, on the preview too.
+    await page.getByRole("tab", { name: "Badges and buttons" }).click();
+    const badges = page.getByRole("group", { name: "Badges", exact: true });
+    await badges.getByRole("button", { name: "Square" }).click();
+    await badges.getByRole("button", { name: "Solid" }).click();
+    await badges.getByRole("button", { name: "Capitals" }).click();
+    const html = page.locator("html");
+    await expect(html).toHaveAttribute("data-badge-shape", "square");
+    await expect(html).toHaveAttribute("data-badge-fill", "solid");
+    await expect(html).toHaveAttribute("data-badge-case", "upper");
+    const badge = page.locator(".okf-style-preview .okf-badge--human-reviewed");
+    await expect(badge).toHaveCSS("border-radius", "0px");
+    await expect(badge).toHaveCSS("text-transform", "uppercase");
+    await page.getByLabel("Human-reviewed as hex value").fill("#7a1f5c");
+    await expect(badge).toHaveCSS("background-color", "rgb(122, 31, 92)");
+    await page
+      .getByRole("group", { name: "Buttons", exact: true })
+      .getByRole("button", { name: "Pill" })
+      .click();
+    await expect(html).toHaveAttribute("data-button-shape", "pill");
+    await expect(page.locator(".okf-style-preview .okf-button").first()).toHaveCSS(
+      "border-radius",
+      "999px",
+    );
+    await accessible(page);
+    await page.getByRole("button", { name: "Discard" }).click();
+    await expect(html).not.toHaveAttribute("data-badge-shape", /.+/);
+    await expect(html).not.toHaveAttribute("data-button-shape", /.+/);
+
     await page.getByRole("tab", { name: "Header and footer" }).click();
     await page.getByLabel("Name in the header").fill("House handbook");
     await expect(page.locator('[data-shell="title"]')).toHaveText("House handbook");

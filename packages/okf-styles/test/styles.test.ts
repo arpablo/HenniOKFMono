@@ -165,6 +165,38 @@ describe("from values to CSS", () => {
     expect(styleAttributes("okf", { noticeSign: "show" })).toEqual({});
   });
 
+  it("sets the form, fill and lettering of badges, each only with a value", () => {
+    expect(
+      styleAttributes("okf", { badgeShape: "square", badgeFill: "solid", badgeCase: "upper" }),
+    ).toEqual({
+      "data-badge-shape": "square",
+      "data-badge-fill": "solid",
+      "data-badge-case": "upper",
+    });
+    expect(
+      styleAttributes("okf", { badgeShape: "pill", badgeFill: "soft", badgeCase: "normal" }),
+    ).toEqual({});
+  });
+
+  it("sets the form of buttons, and keeps the corner radius over a base with its own form", () => {
+    expect(styleAttributes("okf", { buttonShape: "pill" })).toEqual({
+      "data-button-shape": "pill",
+    });
+    expect(styleAttributes("okf", { buttonShape: "radius" })).toEqual({});
+    expect(styleAttributes("playful")).toEqual({ "data-button-shape": "pill" });
+    expect(styleAttributes("playful", { buttonShape: "radius" })).toEqual({
+      "data-button-shape": "radius",
+    });
+  });
+
+  it("sets the colours of trust after the accent, so that machine-confirmed can differ", () => {
+    const css = styleCss({ accent: "#112233", machine: "#445566", line: "#cccccc" });
+    expect(css["--color-okf-accent"]).toBe("#112233");
+    expect(css["--color-okf-machine"]).toBe("#445566");
+    expect(css["--color-okf-line"]).toBe("#cccccc");
+    expect(styleCss({ accent: "#112233" })["--color-okf-machine"]).toBe("#112233");
+  });
+
   it("keeps the texts of the shell out of the script", () => {
     const custom: CustomStyle = {
       id: "mine",

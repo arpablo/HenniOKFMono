@@ -2666,3 +2666,15 @@ The next determination gets the letters HA.
   sharp, which Next.js brings along, as PNG with a palette (about 3 MB for
   163 pictures). Folded safety messages are shown by setting the
   attributes the component would set.
+- **IH. Badges and buttons in the layout editor** (2026-12-20,
+  unconfirmed). The user asked to configure more of the layout, such as
+  the form and colour of the badges. Claude added a tab "Badges and
+  buttons" to the editor: the form of badges (pill, rounded at 0.375rem,
+  square), which also acts on the tags of a page and on chips, the fill of
+  a badge of trust or status (soft, solid, outline), capitals, the colours
+  of human-reviewed, machine-confirmed, unverified and lifecycle with
+  their contrast, and the form of buttons (corner radius, pill, square).
+  Playground presets pill buttons, as `playful.css` already drew them.
+  The tab Colours got the colour of lines and frames. Machine-confirmed
+  follows the accent until it has its own value. Everything is tokens and
+  attributes on `html` (decision 107), no new class.

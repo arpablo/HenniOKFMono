@@ -3,7 +3,7 @@ type: Guide
 title: Layout and style
 description: Choosing the style variant for everyone, and making one of your own.
 tags: [admins, layout, style, editor]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T18:30:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-20T17:00:00Z" }
 ---
 
 # The look of your library
@@ -61,6 +61,18 @@ word in a panel on the safety colour of its level. The safety colours
 themselves are fixed. The tab **Safety messages** also lets readers
 fold a safety message, open or collapsed when the page loads, and hides
 the safety alert sign in a notice, which warns of damage to things.
+
+The tab **Badges and buttons** sets the form of the badges, a pill,
+rounded or square. The tags of a page and the chips of the filters take
+the same form. A badge of trust or status is soft, with a light ground
+and the text in its colour, solid, with its colour as the ground, or only
+a frame. Its text can stand in capitals. The same tab sets the colours of
+human-reviewed, machine-confirmed, unverified and the status of a page,
+each with its contrast on the page ground. Machine-confirmed follows the
+accent until it has a colour of its own. Buttons follow the corner radius,
+or become a pill or square. In Playground they are a pill unless you
+choose otherwise. The colour of lines and frames stands with the areas on
+the tab **Colours**.
 
 The editor has two ways to keep the result. **Save** writes over the
 variant of your own that you are changing. **Save as new layout** keeps
