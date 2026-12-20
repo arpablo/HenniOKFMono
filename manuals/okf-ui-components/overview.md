@@ -88,17 +88,18 @@ without a script.
 
 The decision of 2026-12-06 (decision 6) gave the package its own
 components with one shared style sheet. Determination O added that the
-markup carries semantic class names `okf-*`, not utilities. No outside
-library such as shadcn/ui or Radix was weighed at that time.
+markup carries semantic class names `okf-*`, not utilities. On
+2026-12-20 the user decided against an outside component library such as
+shadcn/ui (decision 107).
 
 The second style variant shows what the choice brings. Playground changes
 the look of the viewer with CSS alone, through the classes `okf-*` and the
 attribute `data-style` on `html`
 ([Style variants](style-variants.md)). A library that writes utilities into
-the markup would take those stable names away. A library of unstyled
-primitives could stand inside a component where the browser offers too
-little, such as a menu or a combobox. It would then carry the classes
-`okf-*` like any other element.
+the markup would take those stable names away. Where the browser offers too
+little, such as for a menu or a combobox, a single unstyled primitive,
+such as one of Radix, may stand inside a component. It then carries the
+classes `okf-*` like any other element.
 
 # Adding a component
 
