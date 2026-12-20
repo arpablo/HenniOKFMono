@@ -25,7 +25,7 @@ switches at `/settings/extensions`; `examples/`
 holds twelve example bundles, `faulty-examples/` five that break the
 rules on purpose.
 `manuals/` holds the documentation of the viewer, a series of five articles that
-introduce it, and two specifications. Details in
+introduce it, two specifications and the reference of the UI components. Details in
 `context/status.md`, open points below.
 
 ## What this repository is
@@ -62,7 +62,7 @@ compiles them along with its own code.
 | `faulty-examples/` | five bundles `faulty-…` that raise the findings on purpose, with their licence |
 | `tests/` | tests across packages, the test of `examples/` and of the bundles of `manuals/` |
 | `test-support/` | helpers shared by the tests |
-| `manuals/` | four OKF bundles: `okf-viewer-documentation` (getting started with the installation, then guests, signed-in users, agents, admins and publishers), `introducing-okf-viewer` (a series of five articles in the style of Medium on how the viewer came about, with detail pages), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile) and `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`) |
+| `manuals/` | five OKF bundles: `okf-viewer-documentation` (getting started with the installation, then guests, signed-in users, agents, admins and publishers), `introducing-okf-viewer` (a series of five articles in the style of Medium on how the viewer came about, with detail pages), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile), `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`) and `okf-ui-components` (the React components and the style sheet, for developers) |
 | `context/` | status, decisions, learnings, inventory, writing rules, the consumer rules of OKF, the finding codes, the package graph |
 | `docker/` | the image of the bundle viewer, Compose for a VPS and for Traefik, the backup; `INSTALL.md` at the root describes the installation |
 | `.github/workflows/` | the check on every push and pull request, and the image after a green check of `main` |
@@ -96,7 +96,9 @@ Here only the date in the section "Status" changes.
 `manuals/` describes the viewer as it **is**, for the people who use it.
 When a behaviour, a page, a setting or a command of the viewer changes,
 the affected page of `okf-viewer-documentation` changes along, its
-`generated.at` is updated and its `log.md` gets an entry. Every page
+`generated.at` is updated and its `log.md` gets an entry. When a
+component or the style sheet changes, the same holds for its page in
+`okf-ui-components`. Every page
 except `index.md` and `log.md` has front matter with `type`, `title`,
 `description`, `tags` and `generated`, and its line in the `index.md` of
 its folder. `tests/manuals.test.ts` reads every bundle there and fails on

@@ -51,7 +51,8 @@
         "introducing-okf-viewer",
         "okf-viewer-documentation",
         "okf-structured-concept-profile",
-        "okf-viewer-extensions"
+        "okf-viewer-extensions",
+        "okf-ui-components"
       ]
     }
   ]

@@ -3,6 +3,17 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-20: the reference of the UI components
+
+`manuals/okf-ui-components` documents the React components of
+`@okfmono/okf-react` and of `apps/bundle-viewer/src/components/` for
+developers (determination IF): how they get data and labels, which run in
+the browser, the style sheet with its tokens and classes `okf-*`, how OKF
+and Playground restyle the same markup, and one reference page per group
+of components. It stands in the folder Documentation of both library
+files, and `tests/manuals.test.ts` reads it. When a component changes, its
+page changes along. Its cover photo comes from Magnific.
+
 ## 2026-12-19: the second layout, Playground
 
 A second shipped style variant, Playground (`playful`), stands beside OKF
