@@ -1055,9 +1055,50 @@ function Message({ state }: { state: AccountState }) {
   );
 }
 
-function NewAccount({ action, t }: { action: AccountAction } & T) {
+function NewAccount({
+  action,
+  agentsOnly = false,
+  t,
+}: { action: AccountAction; agentsOnly?: boolean } & T) {
   const U = t.accounts.users;
   const [state, submit, busy] = useActionState<AccountState, FormData>(action, null);
+  if (agentsOnly) {
+    // An agent of the desktop application needs neither address nor password.
+    return (
+      <form action={submit} className="okf-form okf-form--grid" aria-label={U.newAccount}>
+        <input type="hidden" name="role" value={API_KEY_ROLE} />
+        <label className="okf-field">
+          <span className="okf-field__label">{U.name}</span>
+          <input
+            type="text"
+            name="name"
+            required
+            maxLength={LIMITS.name}
+            className="okf-input"
+          />
+        </label>
+        <label className="okf-field">
+          <span className="okf-field__label">{U.username}</span>
+          <input
+            type="text"
+            name="username"
+            required
+            autoCapitalize="none"
+            autoComplete="off"
+            className="okf-input"
+          />
+        </label>
+        <div className="okf-form__wide">
+          <button type="submit" disabled={busy} className="okf-button okf-button--primary">
+            {U.create}
+          </button>
+        </div>
+        <div className="okf-form__wide">
+          <Message state={state} />
+        </div>
+      </form>
+    );
+  }
   return (
     <form action={submit} className="okf-form okf-form--grid" aria-label={U.newAccount}>
       <label className="okf-field">
@@ -1133,8 +1174,9 @@ function AccountCard({
   account,
   self,
   actions,
+  agentsOnly = false,
   t,
-}: { account: Account; self: boolean; actions: UserActions } & T) {
+}: { account: Account; self: boolean; actions: UserActions; agentsOnly?: boolean } & T) {
   const U = t.accounts.users;
   const [role, submitRole] = useActionState<AccountState, FormData>(actions.setRole, null);
   const [password, submitPassword] = useActionState<AccountState, FormData>(
@@ -1173,58 +1215,62 @@ function AccountCard({
         {self && <span className="okf-muted">({U.you})</span>}
       </p>
       <div className="okf-row-actions">
-        <form action={submitRole} className="okf-inline-form">
-          {id}
-          <select
-            name="role"
-            defaultValue={account.role ?? DEFAULT_ROLE}
-            aria-label={`${U.role}: ${account.name}`}
-            className="okf-input"
-          >
-            {ROLES.map((r) => (
-              <option key={r} value={r}>
-                {t.accounts.roles[r].name}
-              </option>
-            ))}
-          </select>
-          <button
-            type="submit"
-            aria-label={`${U.setRole}: ${account.name}`}
-            className="okf-button"
-          >
-            {U.setRole}
-          </button>
-        </form>
-        <form action={submitPassword} className="okf-inline-form">
-          {id}
-          <input
-            type="password"
-            name="password"
-            required
-            minLength={LIMITS.password}
-            autoComplete="new-password"
-            aria-label={`${U.newPassword}: ${account.name}`}
-            placeholder={U.newPassword}
-            className="okf-input"
-          />
-          <input
-            type="password"
-            name="passwordRepeat"
-            required
-            minLength={LIMITS.password}
-            autoComplete="new-password"
-            aria-label={`${U.repeatPassword}: ${account.name}`}
-            placeholder={U.repeatPassword}
-            className="okf-input"
-          />
-          <button
-            type="submit"
-            aria-label={`${U.setPassword}: ${account.name}`}
-            className="okf-button"
-          >
-            {U.setPassword}
-          </button>
-        </form>
+        {!agentsOnly && (
+          <>
+            <form action={submitRole} className="okf-inline-form">
+              {id}
+              <select
+                name="role"
+                defaultValue={account.role ?? DEFAULT_ROLE}
+                aria-label={`${U.role}: ${account.name}`}
+                className="okf-input"
+              >
+                {ROLES.map((r) => (
+                  <option key={r} value={r}>
+                    {t.accounts.roles[r].name}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="submit"
+                aria-label={`${U.setRole}: ${account.name}`}
+                className="okf-button"
+              >
+                {U.setRole}
+              </button>
+            </form>
+            <form action={submitPassword} className="okf-inline-form">
+              {id}
+              <input
+                type="password"
+                name="password"
+                required
+                minLength={LIMITS.password}
+                autoComplete="new-password"
+                aria-label={`${U.newPassword}: ${account.name}`}
+                placeholder={U.newPassword}
+                className="okf-input"
+              />
+              <input
+                type="password"
+                name="passwordRepeat"
+                required
+                minLength={LIMITS.password}
+                autoComplete="new-password"
+                aria-label={`${U.repeatPassword}: ${account.name}`}
+                placeholder={U.repeatPassword}
+                className="okf-input"
+              />
+              <button
+                type="submit"
+                aria-label={`${U.setPassword}: ${account.name}`}
+                className="okf-button"
+              >
+                {U.setPassword}
+              </button>
+            </form>
+          </>
+        )}
         {account.pending && (
           <form action={submitApproval}>
             {id}
@@ -1330,19 +1376,33 @@ export function UserManager({
   accounts,
   self,
   actions,
+  agentsOnly = false,
   t,
-}: { accounts: Account[]; self: string; actions: UserActions } & T) {
+}: {
+  accounts: Account[];
+  self: string;
+  actions: UserActions;
+  /** Only agents, as in the desktop application: no role, no password, no address. */
+  agentsOnly?: boolean;
+} & T) {
   return (
     <div className="okf-stack">
       <section aria-labelledby="okf-users-new">
         <h2 id="okf-users-new" className="okf-subtitle">
           {t.accounts.users.newAccount}
         </h2>
-        <NewAccount action={actions.create} t={t} />
+        <NewAccount action={actions.create} agentsOnly={agentsOnly} t={t} />
       </section>
       <ul className="okf-account-list">
         {accounts.map((a) => (
-          <AccountCard key={a.id} account={a} self={a.id === self} actions={actions} t={t} />
+          <AccountCard
+            key={a.id}
+            account={a}
+            self={a.id === self}
+            actions={actions}
+            agentsOnly={agentsOnly}
+            t={t}
+          />
         ))}
       </ul>
     </div>

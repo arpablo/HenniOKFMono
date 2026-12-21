@@ -45,7 +45,7 @@ import { PersonalStyleChoice, StyleChoice } from "@okfmono/okf-react/style-choic
 import { StyleCustomize } from "@okfmono/okf-react/style-customize";
 import { appliedStyle, customStyles } from "@okfmono/okf-styles/store";
 import type { ShellTexts } from "@okfmono/okf-styles/style";
-import { ENV, setupToken } from "./instance";
+import { ENV, isDesktop, setupToken, stdioConfig } from "./instance";
 import {
   ACCOUNT_PATHS,
   COMMENTS_PATH,
@@ -314,6 +314,21 @@ export async function UsersPage({
 }) {
   const who = await pageRequires("users", ACCOUNT_PATHS.users);
   const U = t.accounts.users;
+  if (isDesktop()) {
+    // The desktop application: only agents, which start its MCP server over stdio.
+    const agents = (await listAccounts()).filter((a) => a.role === "agent");
+    return (
+      <main className={wide}>
+        <h1 className="okf-title">{U.agentsTitle}</h1>
+        <p className="okf-muted">{U.agentsText}</p>
+        <p>{U.agentsConfig}</p>
+        <pre className="mt-2 overflow-x-auto rounded-md bg-okf-code p-3 text-sm text-okf-code-ink">
+          <code>{stdioConfig()}</code>
+        </pre>
+        <UserManager accounts={agents} self={who.id} actions={actions} agentsOnly t={t} />
+      </main>
+    );
+  }
   return (
     <main className={wide}>
       <h1 className="okf-title">{U.title}</h1>

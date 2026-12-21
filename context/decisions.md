@@ -2734,3 +2734,15 @@ The next determination gets the letters HA.
   The Better Auth client gets a stand-in address on the scheme, where it
   is not used. `better-sqlite3` 13 ships prebuilt binaries that load in
   Electron 45 without a rebuild.
+- **IK. MCP over stdio and the page Agents** (2026-12-21, unconfirmed).
+  Decision 109. `serveMcpOverStdio()` of `@okfmono/okf-next/mcp-stdio`
+  serves one account for the life of the process: the agent of
+  `OKF_API_KEY`, refused unless the key is an agent's, or a guest without
+  a key, who gets no comment tool. The scope of the account is fixed for
+  the process with `configureScope()`, kept a second as for a guest. The
+  stdio process never builds the index; it reads `library.json` of the data
+  directory for the roots of the bundles. In the desktop mode a new account
+  is always an agent with a random password and no address, and `/users`
+  shows only agents, without the forms for role and password, under the
+  title Agents, with the JSON for `mcpServers` that the main process fills
+  through `OKF_DESKTOP_COMMAND` and `OKF_DESKTOP_MCP`.

@@ -13,9 +13,14 @@ The person at the computer is the owner and always the admin
 (`OKF_MODE=desktop`). Built and run with `npm run build` and `npm start`
 in `apps/desktop`. Tried in Electron 45 on Linux under Xvfb: pages,
 server actions, the language, navigation, search and images work; the
-graph needs WebGL, which Xvfb lacks. Open: MCP over stdio, the agents
-page, file dialogs, the start screen, the dmg, tests against Electron, the
-manual page.
+graph needs WebGL, which Xvfb lacks. MCP over stdio
+(`@okfmono/okf-next/mcp-stdio`, `apps/desktop/src/mcp-stdio.ts`, bundled to
+`build/server/mcp-stdio.cjs`): an agent starts the binary with
+`ELECTRON_RUN_AS_NODE=1`, with `OKF_API_KEY` as that agent (comment tools
+included), without a key as a guest that reads. `/users` is the page
+Agents in the desktop mode: agents with a name only, their keys, and the
+configuration for a client to copy. Open: file dialogs, the start screen,
+the dmg, tests against Electron, the manual page.
 
 ## 2026-12-21: bundles visible by default, `VISIBILITY_STRICT`
 

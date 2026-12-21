@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { secretEquals } from "@okfmono/okf-accounts/http";
@@ -18,7 +19,7 @@ import type { AccountState, FirstAdminState } from "@okfmono/okf-react/accounts"
 import type { ReadState } from "@okfmono/okf-react/status";
 import { format } from "@okfmono/okf-react/i18n";
 import type { OkfLabels } from "@okfmono/okf-react/labels-en";
-import { ENV, setupToken } from "./instance";
+import { ENV, isDesktop, setupToken } from "./instance";
 import { ACCOUNT_PATHS } from "./paths";
 import { currentVisitor } from "./session";
 
@@ -96,14 +97,16 @@ async function asAdmin(t: T, run: (headers: Headers) => Promise<AccountState>) {
 
 export async function createAccountAction(data: FormData, t: T): Promise<AccountState> {
   return asAdmin(t, async () => {
-    const role = field(data, "role");
+    // The desktop application has only agents beside its owner; they never sign in.
+    const desktop = isDesktop();
+    const role = desktop ? "agent" : field(data, "role");
     if (!isRole(role)) throw new AccountRejected("unknownRole");
     await createAccount({
       name: field(data, "name"),
       username: field(data, "username"),
-      password: repeatedPassword(data),
+      password: desktop ? crypto.randomBytes(48).toString("base64url") : repeatedPassword(data),
       role,
-      email: field(data, "email"),
+      email: desktop ? "" : field(data, "email"),
     });
     return { ok: format(t.accounts.users.created, { name: field(data, "name") }) };
   });

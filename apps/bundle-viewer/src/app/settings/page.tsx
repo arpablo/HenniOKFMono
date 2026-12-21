@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ACCOUNT_PATHS, STATUS_PATH, STYLE_PATHS } from "@okfmono/okf-next/paths";
 import { pageRequires } from "@okfmono/okf-next/session";
+import { isDesktop } from "@okfmono/okf-next/instance";
 import { getTexts } from "../../i18n/server";
 import {
   ACCESS_PATH,
@@ -40,8 +41,8 @@ export default async function SettingsPage({
   const semantic = await semanticStatus();
   const areas = [
     {
-      title: t.accounts.users.title,
-      text: S.usersArea,
+      title: isDesktop() ? t.accounts.users.agentsTitle : t.accounts.users.title,
+      text: isDesktop() ? t.accounts.users.agentsArea : S.usersArea,
       href: ACCOUNT_PATHS.users,
       image: "users",
     },

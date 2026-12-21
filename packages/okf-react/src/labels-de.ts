@@ -584,6 +584,11 @@ export const okfDe: OkfLabels = {
       title: "Benutzerverwaltung",
       text: "Konten anlegen, Rollen vergeben, sperren. Ein Agent bekommt ein Konto mit der Rolle Agent und dazu einen API-Schlüssel.",
       endpoint: "Ein Agent schickt seinen Schlüssel an den MCP-Endpunkt {endpoint}.",
+      agentsTitle: "Agenten",
+      agentsText:
+        "Agenten lesen die Bibliothek über MCP und kommentieren ihre Seiten. Ein Agent startet den MCP-Server dieser Anwendung selbst, über stdio. Mit dem API-Schlüssel eines Agenten schreibt er Kommentare unter diesem Namen, ohne Schlüssel liest er nur.",
+      agentsConfig: "Die Konfiguration für Claude Code, Codex oder einen anderen MCP-Client:",
+      agentsArea: "Agenten, ihre API-Schlüssel und die MCP-Konfiguration.",
       newAccount: "Neues Konto",
       name: "Name",
       username: "Benutzername",

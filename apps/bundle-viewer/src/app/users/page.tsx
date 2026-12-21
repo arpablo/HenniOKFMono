@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { mainOrigin } from "@okfmono/okf-accounts/users";
+import { isDesktop } from "@okfmono/okf-next/instance";
 import { ACCOUNT_PATHS } from "@okfmono/okf-next/paths";
 import { UsersPage, accountsMetadata } from "@okfmono/okf-next/pages";
 import { getTexts } from "../../i18n/server";
@@ -18,7 +19,8 @@ import {
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return accountsMetadata((await getTexts()).t.accounts.users.title);
+  const U = (await getTexts()).t.accounts.users;
+  return accountsMetadata(isDesktop() ? U.agentsTitle : U.title);
 }
 
 /** The user management; only for the admin. */

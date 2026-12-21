@@ -65,6 +65,9 @@ function startViewer(socket: string): Promise<void> {
     OKF_DATA: dataDirectory(),
     OKF_MODE: "desktop",
     OKF_OWNER_TOKEN: ownerToken,
+    // What the agents page shows as the command of the MCP server over stdio.
+    OKF_DESKTOP_COMMAND: process.execPath,
+    OKF_DESKTOP_MCP: path.join(serverDirectory(), "mcp-stdio.cjs"),
     NODE_ENV: "production",
   };
   for (const name of PASSED_ON) {

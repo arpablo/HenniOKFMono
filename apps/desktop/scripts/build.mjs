@@ -5,7 +5,8 @@
  * 2. its standalone output, with `.next/static` and `public/`, copied to
  *    `build/server`, as `docker/Dockerfile` does for the image; the modules
  *    of the semantic search stay out (decision 2 of the concept);
- * 3. the main process and the host bundled with esbuild into `dist/`.
+ * 3. the main process and the host bundled with esbuild into `dist/`, and
+ *    the MCP server over stdio into `build/server/mcp-stdio.cjs`.
  *
  *   node scripts/build.mjs [--skip-next]
  */
@@ -79,5 +80,21 @@ await build({
   format: "cjs",
   target: "node24",
   external: ["electron"],
+  logLevel: "info",
+});
+
+console.log("Bundling the MCP server over stdio ...");
+// It lies beside the modules of the standalone output, so that it finds the
+// native module of SQLite there.
+await build({
+  entryPoints: { "mcp-stdio": "src/mcp-stdio.ts" },
+  absWorkingDir: DESKTOP,
+  outdir: SERVER,
+  outExtension: { ".js": ".cjs" },
+  bundle: true,
+  platform: "node",
+  format: "cjs",
+  target: "node24",
+  external: ["better-sqlite3"],
   logLevel: "info",
 });

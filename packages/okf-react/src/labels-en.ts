@@ -585,6 +585,11 @@ export const okfEn = {
       title: "User management",
       text: "Create accounts, assign roles, ban. An agent gets an account with the role agent and an API key.",
       endpoint: "An agent sends its key to the MCP endpoint {endpoint}.",
+      agentsTitle: "Agents",
+      agentsText:
+        "Agents read the library over MCP and comment on its pages. An agent starts the MCP server of this application itself, over stdio. With the API key of an agent it writes comments under that name; without a key it only reads.",
+      agentsConfig: "The configuration for Claude Code, Codex or another MCP client:",
+      agentsArea: "Agents, their API keys and the MCP configuration.",
       newAccount: "New account",
       name: "Name",
       username: "Username",

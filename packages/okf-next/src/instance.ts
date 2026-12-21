@@ -130,6 +130,26 @@ export function desktopFromEnv(env: Env = process.env): boolean {
 const DESKTOP = Symbol.for("okfmono.next.desktop");
 const desktopSlot = globalThis as unknown as Record<symbol, boolean | undefined>;
 
+/**
+ * The configuration of the MCP server over stdio for a client such as
+ * Claude Code, as the desktop application starts it: the binary of the
+ * application as plain Node (`OKF_DESKTOP_COMMAND`) with the script
+ * `OKF_DESKTOP_MCP`, on the data directory `OKF_DATA`. The main process of
+ * the desktop application sets the three. `<key>` stands for the API key.
+ */
+export function stdioConfig(env: Env = process.env): string {
+  const server: Record<string, unknown> = {
+    command: value(env, "OKF_DESKTOP_COMMAND") ?? "<OKF Viewer>",
+    args: [value(env, "OKF_DESKTOP_MCP") ?? "<mcp-stdio.cjs>"],
+    env: {
+      ELECTRON_RUN_AS_NODE: "1",
+      ...(value(env, "OKF_DATA") ? { OKF_DATA: value(env, "OKF_DATA") } : {}),
+      OKF_API_KEY: "<key>",
+    },
+  };
+  return JSON.stringify({ mcpServers: { "okf-viewer": server } }, null, 2);
+}
+
 /** Whether the application runs as a desktop application, as `configureInstance()` found. */
 export function isDesktop(): boolean {
   return desktopSlot[DESKTOP] ?? desktopFromEnv();

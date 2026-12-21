@@ -11,6 +11,7 @@
     "./*": "./src/*.ts"
   },
   "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
     "@okfmono/okf": "*",
     "@okfmono/okf-accounts": "*",
     "@okfmono/okf-comments": "*",

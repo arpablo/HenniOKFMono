@@ -47,7 +47,7 @@ A package imports only packages below it:
 | `@okfmono/okf-mcp` | `@okfmono/okf-index` | `@modelcontextprotocol/server` 2.4, `zod` 4 |
 | `@okfmono/okf-plugins` | `@okfmono/okf`, `@okfmono/okf-index` | Node's `crypto`, `path`, `zlib` |
 | `@okfmono/okf-react` | `@okfmono/okf`, `@okfmono/okf-index` (types and the constants of the facets), `@okfmono/okf-sources` (types and `layoutOf()`), `@okfmono/okf-accounts` (types and the constants of `roles`), `@okfmono/okf-comments` (types and `mayChange()`), `@okfmono/okf-styles` (the model of the variants) | `better-auth` and `@better-auth/passkey` (the client in the browser), `react-markdown`, `remark-gfm`, `sigma`, `graphology`, `graphology-layout-forceatlas2` (MIT, loaded in the browser only); `react`, `next` (`next/link`, `next/navigation`, a peer dependency) and Tailwind CSS 4 (`tailwindcss`, a peer dependency, for `styles.css`) from the application |
-| `@okfmono/okf-next` | `@okfmono/okf`, `@okfmono/okf-index` (the values of the facets, for the descriptions), `@okfmono/okf-accounts`, `@okfmono/okf-comments`, `@okfmono/okf-mcp`, `@okfmono/okf-plugins`, `@okfmono/okf-react`, `@okfmono/okf-styles` | `zod` 4; `next` and `react` from the application (peer dependencies) |
+| `@okfmono/okf-next` | `@okfmono/okf`, `@okfmono/okf-index` (the values of the facets, for the descriptions), `@okfmono/okf-accounts`, `@okfmono/okf-comments`, `@okfmono/okf-mcp`, `@okfmono/okf-plugins`, `@okfmono/okf-react`, `@okfmono/okf-styles` | `zod` 4, `@modelcontextprotocol/server` 2.4 (the stdio entry, `mcp-stdio.ts`); `next` and `react` from the application (peer dependencies) |
 
 ## What stays outside the packages
 
