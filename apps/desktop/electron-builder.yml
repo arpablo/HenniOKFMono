@@ -30,8 +30,11 @@ mac:
     - target: dmg
       arch: [arm64, x64]
   category: public.app-category.productivity
-  # Unsigned for now (decision 109); macOS asks once in Privacy and Security.
-  identity: null
+  # No Developer ID yet (decision 109): an ad-hoc signature, without which
+  # macOS on Apple silicon calls the app damaged. macOS asks once in Privacy
+  # and Security.
+  identity: "-"
+  hardenedRuntime: false
 linux:
   executableName: okf-viewer
   target: [dir]

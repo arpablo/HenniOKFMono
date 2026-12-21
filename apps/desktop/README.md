@@ -27,10 +27,11 @@ npm start
 npm run dist         # everything, then the app in release/
 ```
 
-On macOS `npm run dist` makes an unsigned dmg for Apple silicon and one for
+On macOS `npm run dist` makes a dmg for Apple silicon and one for
 Intel. The workflow `Desktop` builds them on a macOS runner and keeps them as
-an artifact of the run. macOS opens an unsigned app only after you allow it
-once under Privacy and Security in the system settings.
+an artifact of the run. Without a Developer ID the app has an ad-hoc
+signature only. macOS opens it only after you allow it once under Privacy
+and Security in the system settings.
 
 ## The first start
 

@@ -43,8 +43,14 @@ jobs:
         working-directory: apps/desktop
         env:
           NEXT_TELEMETRY_DISABLED: "1"
-          # No certificate: the dmg stays unsigned.
+          # No certificate: the app gets an ad-hoc signature only.
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - name: Check the signatures
+        working-directory: apps/desktop
+        run: |
+          for app in release/mac*/*.app; do
+            codesign --verify --deep --strict --verbose=2 "$app"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: okf-viewer-macos
