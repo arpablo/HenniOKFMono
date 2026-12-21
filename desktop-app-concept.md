@@ -1,6 +1,6 @@
 # Concept: the OKF Viewer as a desktop application (Electron)
 
-Status: 2026-12-21. Steps D0 and D1 are built in `apps/desktop` (section 10).
+Status: 2026-12-21. Steps D0 to D5 are built in `apps/desktop`, D6 in part: the manual page stands, the tests against Electron are open. Still open from D4: drop of folders, menus, preferences, the `git` check, tokens in the keychain, the plugin zips in place of `/plugins` (section 10).
 The user answered the questions of the first draft on 2026-12-21 and then
 chose a purely local application without a port, with MCP over stdio
 (section 11). This version follows those answers.

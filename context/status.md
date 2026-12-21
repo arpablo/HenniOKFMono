@@ -26,8 +26,10 @@ and the examples, which ship inside the app (`saveLocalSource`,
 sources has the same buttons. `npm run dist` packs the app with
 electron-builder (`electron-builder.yml`, icon in `resources/`); the
 workflow `Desktop` builds the unsigned dmg for arm64 and x64 on a macOS
-runner. The packed app ran on Linux. Open: a run on macOS, tests against
-Electron, the manual page.
+runner. The packed app ran on Linux. The manual page is
+`getting-started/desktop-app.md` of `okf-viewer-documentation`. Open: a run
+on macOS, tests against Electron, `/plugins` (it needs `OKF_URL`, the app
+has no address), drop of folders, menus, tokens in the keychain.
 
 ## 2026-12-21: bundles visible by default, `VISIBILITY_STRICT`
 

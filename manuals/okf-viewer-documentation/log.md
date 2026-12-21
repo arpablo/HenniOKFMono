@@ -2,6 +2,7 @@
 
 ## 2026-12-21
 
+* **Create**: [The viewer as a desktop app](getting-started/desktop-app.md) describes the app for macOS, its first start, its data and the agents over stdio.
 * **Update**: a new bundle is seen by everyone until an admin hides it. With `VISIBILITY_STRICT=true` it stays with the admins until an admin releases it. [Who sees what](admins/who-sees-what.md), [Your first ten minutes](getting-started/first-admin.md), [Settings](getting-started/settings.md), [The path in seven steps](publishing/the-path.md), [People and access](publishing/people-and-access.md), [Before you share](publishing/before-you-share.md) and [Running the viewer](publishing/running-the-viewer.md) say so.
 
 ## 2026-12-20
