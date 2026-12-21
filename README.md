@@ -30,7 +30,7 @@ admin is created on the page `/sign-in` with the setup token
 
 A new bundle is seen by everyone. An admin hides it from guests or from
 everyone but the admins at `/settings/visibility`. With
-`VISIBILITY_STRICT=true` a new bundle is seen by the admins only until an
+`OKF_VISIBILITY_STRICT=true` a new bundle is seen by the admins only until an
 admin releases it. The viewer
 keeps no reading history.
 

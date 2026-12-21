@@ -27,7 +27,7 @@ type Props = { searchParams: Promise<{ saved?: string; error?: string }> };
  * Which bundles guests and signed-in accounts see, for the admin: one level
  * per bundle of the library, all saved with one button. A new bundle is
  * seen by everyone until the admin hides it here, or, with
- * `VISIBILITY_STRICT=true`, by the admins only until the admin releases it.
+ * `OKF_VISIBILITY_STRICT=true`, by the admins only until the admin releases it.
  * The admin sees every bundle. The state is the one of `visibility.json` of
  * the data directory.
  */

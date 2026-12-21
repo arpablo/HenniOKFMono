@@ -166,7 +166,7 @@ A new bundle starts at Everyone. A library is there to be read, so a
 bundle that comes into it, from a new source or a new folder in a Git
 repository, reaches its readers at once. An admin hides what not
 everyone should see. For a library where nothing may reach a reader
-before someone has looked, one setting, `VISIBILITY_STRICT`, turns this
+before someone has looked, one setting, `OKF_VISIBILITY_STRICT`, turns this
 round. Then a new bundle starts at Admins only and waits until an admin
 releases it. Users and agents always see the same bundles. That way an
 agent never knows more than the people it works for.

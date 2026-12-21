@@ -136,4 +136,4 @@ machine-confirmed or unverified.
 Who sees a bundle. Every bundle has one of three levels, Everyone,
 Signed-in accounts or Admins only. A new bundle starts at Everyone
 until an admin hides it, or at Admins only in a strict viewer
-(`VISIBILITY_STRICT=true`) until an admin releases it.
+(`OKF_VISIBILITY_STRICT=true`) until an admin releases it.
