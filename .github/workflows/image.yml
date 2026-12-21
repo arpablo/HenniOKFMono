@@ -75,10 +75,10 @@ jobs:
           docker logs okf-bundle-viewer
           echo "GET /sign-in: $status"
           [ "$status" = "200" ]
-          # The start page is public. A new bundle is the admins' only until
-          # an admin releases it, so a guest does not reach it.
+          # The start page is public. A new bundle is seen by everyone until an
+          # admin hides it (without VISIBILITY_STRICT), so a guest reaches it.
           [ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/)" = "200" ]
-          [ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/bundles/fina-s1)" = "404" ]
+          [ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/bundles/fina-s1)" = "200" ]
           # The backup copies the database inside the container with better-sqlite3.
           docker exec -w /app okf-bundle-viewer node -e 'new (require("better-sqlite3"))(":memory:")'
           # Git sources are fetched with git.
