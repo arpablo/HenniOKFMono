@@ -55,7 +55,7 @@ import { type MailLabels, smtpFromEnv, smtpMail } from "./mail";
  * - `OKF_STYLE`: the style variant that applies while the admin has chosen
  *   none. The custom variants and the choice live in `styles/` of the data
  *   directory.
- * - `VISIBILITY_STRICT`: `true` makes the installation strict: a new bundle
+ * - `OKF_VISIBILITY_STRICT`: `true` makes the installation strict: a new bundle
  *   is seen by the admins only, until an admin releases it. Without it a
  *   new bundle is seen by everyone, until an admin hides it.
  * - `OKF_SYNC_TOKEN`: the instance token with which a script reads the
@@ -74,7 +74,7 @@ import { type MailLabels, smtpFromEnv, smtpMail } from "./mail";
  * (`./guest-access`); without it only signed-in accounts may. Which bundles
  * guests and signed-in accounts see, the admin decides in `visibility.json`
  * (`./bundle-visibility`); a bundle the admin has not set is seen by
- * everyone, by the admins only with `VISIBILITY_STRICT=true`.
+ * everyone, by the admins only with `OKF_VISIBILITY_STRICT=true`.
  *
  * Comments and ratings hang on the lasting identity of a page, which the
  * index gives (`identityPlaces`); the application calls `adoptPlaces()` of

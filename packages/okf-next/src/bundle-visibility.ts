@@ -13,7 +13,7 @@ import { currentVisitor } from "./session";
  * `everyone` (guests too), `signed-in` (every signed-in account: users and
  * agents alike) or `admin` (the admins only). A bundle the admin has not
  * set has the default level: `everyone`, so that a new bundle is visible
- * until an admin hides it. With `VISIBILITY_STRICT=true` the installation is
+ * until an admin hides it. With `OKF_VISIBILITY_STRICT=true` the installation is
  * strict: the default is `admin`, and a new bundle stays with the admins
  * until an admin releases it. An admin sees every bundle.
  * The levels stand in `visibility.json` of the data directory, keyed by the
@@ -58,9 +58,9 @@ export const VISIBILITY_LEVELS = ["everyone", "signed-in", "admin"] as const;
 export type VisibilityLevel = (typeof VISIBILITY_LEVELS)[number];
 
 /** The name of the setting that makes the installation strict. */
-export const STRICT_ENV = "VISIBILITY_STRICT";
+export const STRICT_ENV = "OKF_VISIBILITY_STRICT";
 
-/** Whether a value of `VISIBILITY_STRICT` makes the installation strict: only `true`. */
+/** Whether a value of `OKF_VISIBILITY_STRICT` makes the installation strict: only `true`. */
 export function isStrict(value: string | undefined | null): boolean {
   return value?.trim().toLowerCase() === "true";
 }
@@ -81,7 +81,7 @@ const strictSlot = globalThis as unknown as Record<symbol, boolean | undefined>;
 
 /**
  * Names the data directory; null forgets it, for tests. `strict` makes
- * `admin` the default level, as `VISIBILITY_STRICT=true` asks.
+ * `admin` the default level, as `OKF_VISIBILITY_STRICT=true` asks.
  */
 export function configureVisibility(
   dataDirectory: string | null,

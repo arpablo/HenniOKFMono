@@ -38,7 +38,7 @@ you see every bundle, whatever its level.
 # A strict viewer
 
 When nothing should reach a reader before you have looked at it, start
-the viewer with the setting `VISIBILITY_STRICT=true`
+the viewer with the setting `OKF_VISIBILITY_STRICT=true`
 ([Settings](../getting-started/settings.md)). A new bundle then starts
 at **Admins only**, and you release it to everyone or to signed-in
 accounts. The page **Visibility of bundles** says when the viewer is

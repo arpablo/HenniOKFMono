@@ -73,7 +73,7 @@ describe("the default level", () => {
     expect(visibilityStrict()).toBe(false);
   });
 
-  it("is strict for `VISIBILITY_STRICT=true` only", () => {
+  it("is strict for `OKF_VISIBILITY_STRICT=true` only", () => {
     for (const value of ["true", "TRUE", " true "]) expect(isStrict(value)).toBe(true);
     for (const value of [undefined, null, "", "false", "1", "yes"])
       expect(isStrict(value)).toBe(false);

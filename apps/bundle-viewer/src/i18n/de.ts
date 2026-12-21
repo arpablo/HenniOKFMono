@@ -90,7 +90,7 @@ export const de: Texts = {
     },
     newOpen: "Ein neues Bundle sehen alle, bis du es hier verbirgst.",
     newStrict:
-      "Diese Installation ist streng eingestellt (VISIBILITY_STRICT): Ein neues Bundle sehen zunächst nur Admins, bis du es hier freigibst.",
+      "Diese Installation ist streng eingestellt (OKF_VISIBILITY_STRICT): Ein neues Bundle sehen zunächst nur Admins, bis du es hier freigibst.",
     levelLabel: "Wer {name} sieht",
     count: "{released} von {total} Bundles sind freigegeben.",
     save: "Speichern",

@@ -33,7 +33,7 @@ address.
 everyone, read by everybody who reaches the address of the viewer,
 without an account. Set to signed-in accounts, it is read by users and
 agents only, set to admins only, by the admins. With
-`VISIBILITY_STRICT=true` a new bundle waits with the admins until you
+`OKF_VISIBILITY_STRICT=true` a new bundle waits with the admins until you
 release it. Accounts decide who comments, rates and
 runs the viewer. [Who sees what](../admins/who-sees-what.md) explains
 the levels.

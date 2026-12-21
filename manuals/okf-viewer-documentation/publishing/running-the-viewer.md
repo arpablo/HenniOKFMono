@@ -69,7 +69,7 @@ page `/sign-in`, then remove the token and start again
 | `OKF_SYNC_TOKEN` | lets a webhook of your Git host read the sources at once |
 | `OKF_REFRESH_SECONDS` | how often the viewer looks for changes, 60 seconds by default |
 | `OKF_STYLE` | the look until an admin chooses one |
-| `VISIBILITY_STRICT` | `true` keeps a new bundle with the admins until one releases it |
+| `OKF_VISIBILITY_STRICT` | `true` keeps a new bundle with the admins until one releases it |
 | `OKF_EMBEDDING_MODEL` | switches on the semantic search for agents |
 | `OKF_SOURCE_...` | the token of a private Git repository |
 

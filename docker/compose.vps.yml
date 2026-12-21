@@ -44,7 +44,7 @@ services:
       OKF_SETUP_TOKEN: ${OKF_SETUP_TOKEN:-}
       OKF_AUTH_SECRET: ${OKF_AUTH_SECRET:-}
       OKF_STYLE: ${OKF_STYLE:-}
-      VISIBILITY_STRICT: ${VISIBILITY_STRICT:-}
+      OKF_VISIBILITY_STRICT: ${OKF_VISIBILITY_STRICT:-}
       OKF_REFRESH_SECONDS: ${OKF_REFRESH_SECONDS:-60}
       OKF_SIGN_IN_LIMIT: ${OKF_SIGN_IN_LIMIT:-30}
       # Further origins from which a browser may sign in, separated by

@@ -2,7 +2,7 @@
 
 ## 2026-12-21
 
-* **Update**: a new bundle starts at Everyone, or at Admins only with `VISIBILITY_STRICT=true`. [Part 3](roles-and-visibility.md), [Visibility of bundles](details/visibility.md), [Reading](details/reading.md) and the glossary say so.
+* **Update**: a new bundle starts at Everyone, or at Admins only with `OKF_VISIBILITY_STRICT=true`. [Part 3](roles-and-visibility.md), [Visibility of bundles](details/visibility.md), [Reading](details/reading.md) and the glossary say so.
 * **Update**: [Part 1](from-obsidian-to-a-viewer.md) has the new title OKF Made Me Build My Own Viewer.
 
 ## 2026-12-20

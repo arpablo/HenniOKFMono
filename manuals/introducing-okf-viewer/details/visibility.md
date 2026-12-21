@@ -25,7 +25,7 @@ accounts or at Admins only. Users and agents always see the same
 bundles, and an admin sees every bundle. A change applies with the next
 page anyone opens.
 
-With the setting `VISIBILITY_STRICT=true` the viewer is strict. A new
+With the setting `OKF_VISIBILITY_STRICT=true` the viewer is strict. A new
 bundle then starts at Admins only, and guests, users and agents see it
 once an admin releases it. A level an admin saved stays as it is when
 the setting changes.

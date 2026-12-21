@@ -687,7 +687,7 @@ On 2026-12-06:
     The user: "Per default, sind alle bundles sichtbar. Der Admin kann sie
     auf unsichtbar stellen. Wenn der Config-Wert VISIBILITY_STRICT=true
     gesetzt ist, soll das Verhalten so wie heute bleiben." A bundle the
-    admin has not set is seen by everyone. `VISIBILITY_STRICT=true` keeps
+    admin has not set is seen by everyone. `OKF_VISIBILITY_STRICT=true` keeps
     the rule of decision 104: a new bundle stays with the admins until an
     admin releases it. This replaces the default of decision 104 and
     keeps its removal of the reading history. Asked about the VPS, the
@@ -2689,10 +2689,12 @@ The next determination gets the letters HA.
   The tab Colours got the colour of lines and frames. Machine-confirmed
   follows the accent until it has its own value. Everything is tokens and
   attributes on `html` (decision 107), no new class.
-- **II. The default level and `VISIBILITY_STRICT`** (2026-12-21,
-  unconfirmed). Decision 108. The setting keeps the name the user gave,
-  without the prefix `OKF_` of the other settings, and only the value
-  `true` (any case) makes the viewer strict. `configureVisibility` takes
+- **II. The default level and `OKF_VISIBILITY_STRICT`** (2026-12-21,
+  unconfirmed). Decision 108. The setting first kept the name the user
+  gave, `VISIBILITY_STRICT`. Asked whether it should carry the prefix of
+  the other settings, the user answered "ja" (2026-12-21), so it is
+  `OKF_VISIBILITY_STRICT`. Only the value `true` (any case) makes the
+  viewer strict. `configureVisibility` takes
   `{ strict }`, `defaultLevel()` gives `everyone` or `admin`. A level the
   admin saved stays when the setting changes; only bundles never saved
   follow it. A `visibility.json` that cannot be read still hides every
