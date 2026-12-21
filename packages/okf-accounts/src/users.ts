@@ -563,9 +563,72 @@ function asSignedIn(row: Row, via: SignedIn["via"]): SignedIn | null {
 }
 
 /**
- * Who sends a request, or null for a guest. An API key in the header
- * `Authorization` comes first; otherwise the session cookie applies. Without
- * configured accounts nobody is signed in.
+ * The owner of a desktop application: the one person at the computer, who
+ * is always its admin and never signs in. The application that shows the
+ * pages in its own window adds the header `x-okf-owner` with a token to
+ * every request of that window, a new token at every start, and hands the
+ * same token to `configureOwner()`. A request with that header and token is
+ * the owner; any other request is identified as usual. Without a token
+ * (the web application) there is no owner.
+ */
+export const OWNER_HEADER = "x-okf-owner";
+
+/** The user name of the owner's account. */
+export const OWNER_USERNAME = "owner";
+
+const OWNER_KEY = Symbol.for("okfmono.accounts.owner");
+const ownerSlot = globalThis as unknown as Record<symbol, string | undefined>;
+
+/** Names the token of the owner; null, or one shorter than a secret, means no owner. */
+export function configureOwner(token: string | null): void {
+  ownerSlot[OWNER_KEY] = token && token.length >= SECRET_MIN_LENGTH ? token : undefined;
+}
+
+/** Whether this process has an owner: a desktop application. */
+export function hasOwner(): boolean {
+  return ownerSlot[OWNER_KEY] !== undefined;
+}
+
+function isOwnerRequest(headers: Headers): boolean {
+  const token = ownerSlot[OWNER_KEY];
+  const given = headers.get(OWNER_HEADER);
+  if (!token || !given) return false;
+  const a = Buffer.from(token);
+  const b = Buffer.from(given);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+/**
+ * Makes sure the owner's account exists, as an admin that is not banned, and
+ * returns its id. Its password is random and known to nobody: the owner
+ * never signs in with it.
+ */
+export async function ensureOwner(name: string): Promise<string> {
+  await auth();
+  const db = instance().db;
+  const row = db
+    .prepare("SELECT id, role, banned FROM user WHERE username = ?")
+    .get(OWNER_USERNAME) as { id: string; role: string | null; banned: unknown } | undefined;
+  if (row) {
+    if (row.role !== "admin" || row.banned) {
+      db.prepare("UPDATE user SET role = 'admin', banned = 0 WHERE id = ?").run(row.id);
+    }
+    return row.id;
+  }
+  const created = await createAccount({
+    name: name.trim() || "Owner",
+    username: OWNER_USERNAME,
+    password: crypto.randomBytes(48).toString("base64url"),
+    role: "admin",
+  });
+  return created.id;
+}
+
+/**
+ * Who sends a request, or null for a guest. The owner of a desktop
+ * application comes first, then an API key in the header `Authorization`;
+ * otherwise the session cookie applies. Without configured accounts nobody
+ * is signed in.
  */
 export async function identify(source: Request | Headers): Promise<SignedIn | null> {
   const headers = source instanceof Headers ? source : source.headers;
@@ -575,6 +638,12 @@ export async function identify(source: Request | Headers): Promise<SignedIn | nu
   } catch (error) {
     if (error instanceof AccountsNotConfigured) return null;
     throw error;
+  }
+  if (isOwnerRequest(headers)) {
+    const row = instance()
+      .db.prepare("SELECT id, name, username, role, banned FROM user WHERE username = ?")
+      .get(OWNER_USERNAME) as Row | undefined;
+    return row ? asSignedIn(row, "owner") : null;
   }
   const bearer = bearerToken(headers);
   if (bearer?.startsWith(API_KEY_PREFIX)) {
@@ -811,6 +880,10 @@ export type AccountChange = { kind: "delete" } | { kind: "ban" } | { kind: "role
 export async function protectLastAdmin(id: string, change: AccountChange): Promise<void> {
   if (change.kind === "role" && change.role === "admin") return;
   const account = (await listAccounts()).find((k) => k.id === id);
+  // The owner of a desktop application stays an admin, whatever else there is.
+  if (hasOwner() && account?.username === OWNER_USERNAME) {
+    throw new AccountRejected("lastAdmin");
+  }
   if (account?.role !== "admin" || account.banned) return;
   if ((await countAdmins()) <= 1) throw new AccountRejected("lastAdmin");
 }

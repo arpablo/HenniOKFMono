@@ -1,0 +1,19 @@
+{
+  "name": "@okfmono/desktop",
+  "productName": "OKF Viewer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The OKF Viewer as a desktop application: Electron runs the bundle viewer without a network port",
+  "license": "Apache-2.0",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:main": "node scripts/build.mjs --skip-next",
+    "start": "electron .",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "esbuild": "^0.28.2"
+  }
+}

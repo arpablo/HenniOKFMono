@@ -544,6 +544,8 @@ export const okfDe: OkfLabels = {
     account: {
       title: "Konto",
       signedInAs: "Angemeldet als",
+      ownerText:
+        "Du bist der Eigentümer dieser Desktop-Anwendung und immer ihr Admin. Du meldest dich nie an, darum gibt es kein Passwort und keinen Passkey.",
       text: "Das eigene Konto: Passwort ändern, Passkeys verwalten, abmelden.",
       changePassword: "Passwort ändern",
       currentPassword: "Bisheriges Passwort",

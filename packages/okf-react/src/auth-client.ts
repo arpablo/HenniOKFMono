@@ -10,5 +10,17 @@ import { createAuthClient } from "better-auth/react";
  * itself; the application serves the library at `/api/auth`.
  */
 export const authClient = createAuthClient({
+  baseURL: webOrigin(),
   plugins: [usernameClient(), adminClient(), passkeyClient()],
 });
+
+/**
+ * The address of the page, which Better Auth takes by default, or a
+ * stand-in where the page is not served over http: the desktop application
+ * shows the pages on a scheme of its own, which the library refuses as an
+ * address. There the owner never signs in, so the client is not used.
+ */
+function webOrigin(): string | undefined {
+  if (typeof window === "undefined") return undefined;
+  return /^https?:$/.test(window.location.protocol) ? undefined : "http://localhost";
+}

@@ -3,6 +3,20 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-21: the desktop application, first steps
+
+`apps/desktop` holds the OKF Viewer as an Electron application for macOS
+(decision 109, determination IJ, concept in `desktop-app-concept.md`). It
+runs the standalone output of the viewer in a utility process on a Unix
+domain socket, without a port, and shows it on the scheme `okf-viewer`.
+The person at the computer is the owner and always the admin
+(`OKF_MODE=desktop`). Built and run with `npm run build` and `npm start`
+in `apps/desktop`. Tried in Electron 45 on Linux under Xvfb: pages,
+server actions, the language, navigation, search and images work; the
+graph needs WebGL, which Xvfb lacks. Open: MCP over stdio, the agents
+page, file dialogs, the start screen, the dmg, tests against Electron, the
+manual page.
+
 ## 2026-12-21: bundles visible by default, `VISIBILITY_STRICT`
 
 A bundle the admin has not set is seen by everyone; the admin hides it on

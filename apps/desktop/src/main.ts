@@ -1,0 +1,167 @@
+/**
+ * The main process of the OKF Viewer as a desktop application. It starts the
+ * bundle viewer in a utility process (`host.ts`), which serves it on a Unix
+ * domain socket in the directory of the application, and shows it in a
+ * window on the scheme `okf-viewer`. No network port is opened.
+ *
+ * Every request of the window goes through `protocol.handle()` to the
+ * socket (`bridge.ts`) and carries the token of the owner, a new one for
+ * every launch: the viewer treats such a request as the person at the
+ * computer, its admin.
+ */
+
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { BrowserWindow, Menu, app, dialog, protocol, shell, utilityProcess } from "electron";
+import { HOST, ORIGIN, SCHEME, forward } from "./bridge";
+import { CookieJar } from "./cookies";
+
+app.setName("OKF Viewer");
+
+protocol.registerSchemesAsPrivileged([
+  {
+    scheme: SCHEME,
+    privileges: {
+      standard: true,
+      secure: true,
+      supportFetchAPI: true,
+      stream: true,
+      corsEnabled: true,
+      codeCache: true,
+    },
+  },
+]);
+
+/** The header and the token by which the viewer knows the owner. */
+const OWNER_HEADER = "x-okf-owner";
+const ownerToken = crypto.randomBytes(32).toString("base64url");
+
+/** The variables of the viewer the desktop application passes on, for development. */
+const PASSED_ON = ["OKF_LIBRARY", "OKF_BUNDLE", "OKF_STYLE", "OKF_REFRESH_SECONDS"];
+
+let viewer: Electron.UtilityProcess | null = null;
+let quitting = false;
+
+/** Where the standalone output of the bundle viewer lies. */
+function serverDirectory(): string {
+  return app.isPackaged
+    ? path.join(process.resourcesPath, "server")
+    : path.join(__dirname, "..", "build", "server");
+}
+
+function dataDirectory(): string {
+  return process.env.OKF_DATA?.trim() || path.join(app.getPath("userData"), "data");
+}
+
+/** Starts the viewer and resolves when it listens on its socket. */
+function startViewer(socket: string): Promise<void> {
+  const appDir = path.join(serverDirectory(), "apps", "bundle-viewer");
+  const env: Record<string, string> = {
+    PATH: process.env.PATH ?? "",
+    HOME: process.env.HOME ?? "",
+    OKF_APP_DIR: appDir,
+    OKF_SOCKET: socket,
+    OKF_DATA: dataDirectory(),
+    OKF_MODE: "desktop",
+    OKF_OWNER_TOKEN: ownerToken,
+    NODE_ENV: "production",
+  };
+  for (const name of PASSED_ON) {
+    const value = process.env[name];
+    if (value) env[name] = value;
+  }
+  for (const [name, value] of Object.entries(process.env)) {
+    if (name.startsWith("OKF_SOURCE_") && value) env[name] = value;
+  }
+  fs.mkdirSync(env.OKF_DATA, { recursive: true });
+
+  const child = utilityProcess.fork(path.join(__dirname, "host.cjs"), [], {
+    env,
+    serviceName: "OKF Viewer",
+    stdio: "inherit",
+  });
+  viewer = child;
+  return new Promise<void>((resolve, reject) => {
+    child.on("message", (message: { ready?: boolean; error?: string }) => {
+      if (message?.ready) resolve();
+      if (message?.error) reject(new Error(message.error));
+    });
+    child.on("exit", (code) => {
+      viewer = null;
+      if (!quitting) {
+        reject(new Error(`The viewer stopped with code ${code}.`));
+        if (BrowserWindow.getAllWindows().length) {
+          dialog.showErrorBox("OKF Viewer", `The viewer stopped with code ${code}.`);
+          app.quit();
+        }
+      }
+    });
+  });
+}
+
+function openWindow(): BrowserWindow {
+  const window = new BrowserWindow({
+    width: 1400,
+    height: 900,
+    minWidth: 720,
+    minHeight: 480,
+    title: "OKF Viewer",
+    show: false,
+    webPreferences: {
+      contextIsolation: true,
+      sandbox: true,
+      nodeIntegration: false,
+    },
+  });
+  window.once("ready-to-show", () => window.show());
+
+  // Within the viewer the window navigates; everything else opens in the browser.
+  window.webContents.on("will-navigate", (event, url) => {
+    if (!url.startsWith(`${ORIGIN}/`) && url !== ORIGIN) {
+      event.preventDefault();
+      openOutside(url);
+    }
+  });
+  window.webContents.setWindowOpenHandler(({ url }) => {
+    openOutside(url);
+    return { action: "deny" };
+  });
+  window.loadURL(`${ORIGIN}/`);
+  return window;
+}
+
+function openOutside(url: string): void {
+  if (/^(https?|mailto):/i.test(url)) void shell.openExternal(url);
+}
+
+app.on("window-all-closed", () => app.quit());
+
+app.on("before-quit", () => {
+  quitting = true;
+  viewer?.kill();
+});
+
+app.whenReady().then(async () => {
+  if (process.platform !== "darwin") Menu.setApplicationMenu(null);
+  const socket = path.join(app.getPath("userData"), "viewer.sock");
+  const jar = new CookieJar(path.join(app.getPath("userData"), "cookies.json"));
+  protocol.handle(SCHEME, (request) => {
+    if (new URL(request.url).host !== HOST) return new Response(null, { status: 404 });
+    return forward(request, { socket, jar, headers: { [OWNER_HEADER]: ownerToken } }).catch(
+      (error: unknown) =>
+        new Response(`The viewer did not answer: ${String(error)}`, {
+          status: 502,
+          headers: { "content-type": "text/plain; charset=utf-8" },
+        }),
+    );
+  });
+  try {
+    await startViewer(socket);
+  } catch (error) {
+    dialog.showErrorBox("OKF Viewer", `The viewer could not start.\n\n${String(error)}`);
+    app.quit();
+    return;
+  }
+  openWindow();
+});

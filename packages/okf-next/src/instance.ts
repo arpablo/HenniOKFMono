@@ -1,8 +1,11 @@
+import os from "node:os";
 import path from "node:path";
 import {
   SECRET_MIN_LENGTH,
   configureAccounts,
+  configureOwner,
   countAccounts,
+  ensureOwner,
   setUpUsers,
 } from "@okfmono/okf-accounts/users";
 import { type LimitsConfig, configureLimits } from "@okfmono/okf-accounts/limits";
@@ -68,6 +71,12 @@ import { type MailLabels, smtpFromEnv, smtpMail } from "./mail";
  * - `OKF_CAPTCHA`, `OKF_CAPTCHA_SITE_KEY`, `OKF_CAPTCHA_SECRET`: a captcha
  *   in front of signing up and a forgotten password: `turnstile`
  *   (Cloudflare) or `hcaptcha`, with the two keys of the service.
+ * - `OKF_MODE`: `desktop` when the application runs inside the desktop
+ *   application (`apps/desktop`). There the person at the computer is the
+ *   owner and always the admin; `OKF_OWNER_TOKEN` is the token the window
+ *   sends with every request (`configureOwner()` of
+ *   `@okfmono/okf-accounts/users`). Signing up is off, and the pages to sign
+ *   in are not served.
  *
  * What a guest may beyond reading, reading the comments and choosing a
  * style variant, the admin decides in `access.json` of the data directory
@@ -108,7 +117,23 @@ export const ENV = {
   captchaSiteKey: "OKF_CAPTCHA_SITE_KEY",
   captchaSecret: "OKF_CAPTCHA_SECRET",
   visibilityStrict: STRICT_ENV,
+  mode: "OKF_MODE",
+  ownerToken: "OKF_OWNER_TOKEN",
 } as const;
+
+/** Whether the environment asks for the desktop mode with a token of the owner. */
+export function desktopFromEnv(env: Env = process.env): boolean {
+  const token = value(env, ENV.ownerToken);
+  return value(env, ENV.mode)?.toLowerCase() === "desktop" && !!token && token.length >= 32;
+}
+
+const DESKTOP = Symbol.for("okfmono.next.desktop");
+const desktopSlot = globalThis as unknown as Record<symbol, boolean | undefined>;
+
+/** Whether the application runs as a desktop application, as `configureInstance()` found. */
+export function isDesktop(): boolean {
+  return desktopSlot[DESKTOP] ?? desktopFromEnv();
+}
 
 /** The directory of the accounts in the data directory. */
 export const USERS_DIRECTORY = "users";
@@ -207,7 +232,10 @@ export function configureInstance(options: InstanceOptions): void {
   const mail = smtp
     ? smtpMail(smtp, { appName: options.appName, labels: options.mailLabels ?? (() => okfEn) })
     : null;
-  const signUp = signUpFromEnv(env);
+  const desktop = desktopFromEnv(env);
+  desktopSlot[DESKTOP] = desktop;
+  configureOwner(desktop ? value(env, ENV.ownerToken) : null);
+  const signUp = desktop ? "off" : signUpFromEnv(env);
   if (signUp !== "off" && !mail) {
     console.warn(
       `${ENV.signUp}=${signUp} needs the delivery of e-mail (OKF_SMTP_HOST and a sender); signing up stays off.`,
@@ -259,6 +287,10 @@ export function setUpInstance(options: InstanceOptions): Promise<InstanceSetup> 
     await setUpUsers();
     // Where the index is there already, earlier records get their lasting identity.
     await adoptPlaces();
+    if (isDesktop()) {
+      await ensureOwner(os.userInfo().username);
+      return { state: "ready" };
+    }
     if ((await countAccounts()) > 0) return { state: "ready" };
     const env = options.env ?? process.env;
     return {

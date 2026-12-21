@@ -1,6 +1,6 @@
 # Concept: the OKF Viewer as a desktop application (Electron)
 
-Status: proposal, 2026-12-21, on top of `3e4dfd3`. Nothing here is built yet.
+Status: 2026-12-21. Steps D0 and D1 are built in `apps/desktop` (section 10).
 The user answered the questions of the first draft on 2026-12-21 and then
 chose a purely local application without a port, with MCP over stdio
 (section 11). This version follows those answers.
@@ -44,7 +44,7 @@ code in a second way, not a fork of it.
 |        |  protocol.handle("okf-viewer")                                 |
 |        v                                                                |
 |  main process  -- menus, dialogs, drag and drop, external links         |
-|        |  request as { method, url, headers, body } over a MessagePort  |
+|        |  HTTP over a Unix domain socket (viewer.sock, mode 0600)       |
 |        v                                                                |
 |  utility process: Next.js request handler of apps/bundle-viewer         |
 |     OKF_MODE=desktop, OKF_DATA=<userData>/data                          |
@@ -77,21 +77,23 @@ code in a second way, not a fork of it.
 
 ### 3.2 Where Next.js runs
 
-Two ways; the spike D0 decides:
+Built in step D0: `utilityProcess.fork()` starts a small host
+(`apps/desktop/src/host.ts`) that loads the standalone output of
+`apps/bundle-viewer` with the request handlers of Next.js and serves them
+on a **Unix domain socket** `viewer.sock` in the directory of the
+application, with the mode 0600. It opens no network port. The protocol
+handler of the main process (`bridge.ts`) sends each request of the window
+to that socket. A socket keeps the HTTP of Node, so Next.js runs unchanged,
+and reading sources or building the index never blocks the main process.
+Messages over a port of Electron were the first idea and were not needed.
 
-1. **In a utility process** (preferred): `utilityProcess.fork()` starts a
-   small host that loads Next.js programmatically (`next({ dir, dev: false })`
-   on the standalone output) and turns the messages of the main process into
-   Node requests and responses. Reading sources and building the index then
-   never block the main process, so the window and its menus stay
-   responsive.
-2. **In the main process**: the published package `next-electron-rsc` does
-   this already, and is the fallback when the bridge of the first way turns
-   out to be too much work. The index build would then block the main
-   process while it runs.
+Next.js sees the host `app`; its absolute addresses (`http://app/...`) are
+turned back to the scheme. Chromium keeps no cookies on a custom scheme, so
+the main process keeps the few cookies of the viewer (language, view of
+embeds, personal style, first visit) in `cookies.json`.
 
-Either way Next.js runs on the Node of Electron, so its native modules are
-built for Electron (section 7).
+`better-sqlite3` 13 ships prebuilt binaries that load in Electron 45
+without a rebuild.
 
 ### 3.3 The window
 

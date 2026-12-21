@@ -55,7 +55,7 @@ function overLimit(who: SignedIn): Response | null {
 /** The visitor who reads: an account, null for a guest who may, else the answer 401 or 403. */
 async function reader(request: Request): Promise<SignedIn | null | Response> {
   const who = await identify(request);
-  if (who && who.via !== "session")
+  if (who && who.via === "apiKey")
     return refused(401, "forbidden", "Sign in to read comments.");
   if (!mayRead(who)) {
     return who
@@ -68,7 +68,7 @@ async function reader(request: Request): Promise<SignedIn | null | Response> {
 /** The account, or the answer for a guest (401) or one without `comment` (403). */
 async function commenter(request: Request): Promise<SignedIn | Response> {
   const who = await identify(request);
-  if (!who || who.via !== "session") return refused(401, "forbidden", "Sign in to comment.");
+  if (!who || who.via === "apiKey") return refused(401, "forbidden", "Sign in to comment.");
   if (!mayComment(who)) return refused(403, "forbidden", "This account does not comment.");
   return who;
 }

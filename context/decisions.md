@@ -693,6 +693,17 @@ On 2026-12-06:
     keeps its removal of the reading history. Asked about the VPS, the
     user: "alle bundles auf dem VPS sollen sichtbar sein. Den VPS auch
     aktualisieren". Determination II.
+109. **The viewer as a desktop application** (2026-12-21). The user: "Ich
+    möchte einen Viewer als eine Electron App bauen. Sie soll weitestgehend
+    die gleiche Funktion haben wie der aktuelle Viewer. Der Benutzer hat
+    hier aber Admin-Rechte und die Benutzerverwaltung wird nur für die
+    Agenten gebraucht." On the questions of the concept
+    (`desktop-app-concept.md`): programs on the computer may read without
+    a key, the semantic search comes later, no background server, an empty
+    first launch with a button to load the examples, macOS first, the name
+    "OKF Viewer". Then: "ich wollte eigentlich eine rein lokale App und MCP
+    ggf über stdio"; the user chose Next.js inside the app without a port
+    and MCP over stdio. Determination IJ.
 
 ## Determined by Claude, confirmed
 
@@ -2699,3 +2710,27 @@ The next determination gets the letters HA.
   bundle from all but the admins, strict or not, so that a broken file
   never opens what an admin hid. The settling of a file of version 1 is
   kept as it was.
+- **IJ. The desktop application without a port** (2026-12-21,
+  unconfirmed). Decision 109. `apps/desktop` is outside the npm workspace
+  (the root names `apps/bundle-viewer` alone) with its own lock file, so
+  that Electron never reaches the image or the check. The main process
+  starts the standalone output of `apps/bundle-viewer` in a utility
+  process, which listens on a Unix domain socket `viewer.sock` in the
+  directory of the application with the mode 0600, never on a port; the
+  window shows `okf-viewer://app` and `protocol.handle()` passes each
+  request to the socket. A socket rather than messages over a port of
+  Electron keeps the HTTP of Node, so Next.js runs unchanged. Next.js
+  sees the host `app` and the port 80, so its addresses are
+  `http://app/...`, which the bridge turns back to the scheme. Chromium
+  keeps no cookies on the scheme, so the main process keeps them in
+  `cookies.json`. `OKF_MODE=desktop` with `OKF_OWNER_TOKEN` (at least 32
+  characters, new at each start) makes the person at the computer the
+  owner: an admin with the user name `owner` and the name of the user of
+  the computer, a random password nobody knows, recognized by the header
+  `x-okf-owner` with `via: "owner"`, and never deleted, banned or demoted.
+  Routes that refused everything but a session now refuse only an API
+  key. Signing up is off and the pages to sign in, sign up and reset a
+  password answer 404. The account page of the owner shows only the name.
+  The Better Auth client gets a stand-in address on the scheme, where it
+  is not used. `better-sqlite3` 13 ships prebuilt binaries that load in
+  Electron 45 without a rebuild.

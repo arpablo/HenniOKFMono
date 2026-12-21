@@ -128,8 +128,12 @@ export type SignedIn = {
   name: string;
   username: string;
   role: Role;
-  /** Whether through a browser session or an API key. */
-  via: "session" | "apiKey";
+  /**
+   * Whether through a browser session, an API key, or as the owner of a
+   * desktop application, whom the application recognizes by a token of its
+   * own (`configureOwner()` of `./users`).
+   */
+  via: "session" | "apiKey" | "owner";
 };
 
 /** The start of every API key; by it the application recognizes one. */

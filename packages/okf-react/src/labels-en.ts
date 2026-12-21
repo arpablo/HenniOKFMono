@@ -547,6 +547,8 @@ export const okfEn = {
       title: "Account",
       signedInAs: "Signed in as",
       text: "Your own account: change the password, manage passkeys, sign out.",
+      ownerText:
+        "You are the owner of this desktop application and always its admin. You never sign in, so there is no password and no passkey.",
       changePassword: "Change password",
       currentPassword: "Current password",
       newPassword: "New password",

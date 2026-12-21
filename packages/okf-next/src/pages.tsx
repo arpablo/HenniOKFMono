@@ -273,21 +273,30 @@ export async function AccountPage({
     <main className={frame}>
       <p className="okf-muted">{A.roles[who.role].name}</p>
       <h1 className="okf-title">{A.account.title}</h1>
-      <p>
-        {A.account.signedInAs} <strong>{who.name}</strong> ({who.username}). {A.account.text}
-      </p>
+      {who.via === "owner" ? (
+        // The owner of the desktop application has no password, passkey or session.
+        <p>
+          <strong>{who.name}</strong>. {A.account.ownerText}
+        </p>
+      ) : (
+        <p>
+          {A.account.signedInAs} <strong>{who.name}</strong> ({who.username}). {A.account.text}
+        </p>
+      )}
       {changed && (
         <p className="okf-notice" data-kind="done" role="status">
           {A.account.emailChanged}
         </p>
       )}
-      <AccountManager
-        origin={mainOrigin().origin}
-        signInAgainHref={signInPath(ACCOUNT_PATHS.account)}
-        email={email}
-        locale={locale}
-        t={t}
-      />
+      {who.via !== "owner" && (
+        <AccountManager
+          origin={mainOrigin().origin}
+          signInAgainHref={signInPath(ACCOUNT_PATHS.account)}
+          email={email}
+          locale={locale}
+          t={t}
+        />
+      )}
     </main>
   );
 }

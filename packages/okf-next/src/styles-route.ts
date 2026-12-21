@@ -41,7 +41,7 @@ const json = (body: unknown, status = 200) =>
 /** 401 for a guest, 403 for an account without the permission, else null. */
 async function refusal(request: Request): Promise<Response | null> {
   const who = await identify(request);
-  if (!who || who.via !== "session") return json({ error: "Sign in as admin." }, 401);
+  if (!who || who.via === "apiKey") return json({ error: "Sign in as admin." }, 401);
   if (!can(who.role, "styles")) return json({ error: "Only the admin may do this." }, 403);
   return null;
 }
@@ -183,7 +183,7 @@ export function personalStyleRoute(prepare?: Prepare) {
     async PUT(request: Request): Promise<Response> {
       await prepare?.();
       const who = await identify(request);
-      if (who && who.via !== "session") return json({ error: "Sign in." }, 401);
+      if (who && who.via === "apiKey") return json({ error: "Sign in." }, 401);
       if (!mayChooseStyle(who)) {
         return json({ error: "Sign in to choose a layout." }, who ? 403 : 401);
       }

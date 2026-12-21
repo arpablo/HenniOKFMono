@@ -9,8 +9,14 @@ import {
   configureGuests,
 } from "@okfmono/okf-accounts/roles";
 import {
+  type AccountChange,
   AccountRejected,
+  OWNER_HEADER,
+  OWNER_USERNAME,
   auth,
+  configureOwner,
+  ensureOwner,
+  hasOwner,
   countAccounts,
   createAccount,
   createApiKey,
@@ -370,5 +376,50 @@ describe("trusted origins and sign-in limits", () => {
     expect(third.status).toBe(429);
     expect(Number(third.headers.get("retry-after"))).toBeGreaterThan(0);
     expect((await attempt("bob", GOOD.password, "10.0.0.1")).status).toBe(200);
+  });
+});
+
+describe("the owner of a desktop application", () => {
+  const TOKEN = "t".repeat(40);
+  afterEach(() => configureOwner(null));
+
+  it("is the admin of every request with the token, and nobody without", async () => {
+    configureOwner(TOKEN);
+    expect(hasOwner()).toBe(true);
+    const id = await ensureOwner("Ada");
+    expect(await ensureOwner("Someone else")).toBe(id);
+    expect(await identify(new Headers({ [OWNER_HEADER]: TOKEN }))).toMatchObject({
+      id,
+      name: "Ada",
+      username: OWNER_USERNAME,
+      role: "admin",
+      via: "owner",
+    });
+    expect(await identify(new Headers({ [OWNER_HEADER]: "x".repeat(40) }))).toBeNull();
+    expect(await identify(new Headers())).toBeNull();
+  });
+
+  it("has no owner without a token, or with a short one", async () => {
+    configureOwner("short");
+    expect(hasOwner()).toBe(false);
+    configureOwner(null);
+    await createFirstAdmin(GOOD);
+    expect(await identify(new Headers({ [OWNER_HEADER]: "short" }))).toBeNull();
+  });
+
+  it("stays an admin, even beside another admin", async () => {
+    configureOwner(TOKEN);
+    const id = await ensureOwner("Ada");
+    await createAccount({ ...GOOD, username: "bob", role: "admin" });
+    for (const change of [
+      { kind: "delete" },
+      { kind: "ban" },
+      { kind: "role", role: "user" },
+    ]) {
+      const error = await protectLastAdmin(id, change as AccountChange).catch(
+        (e: unknown) => e,
+      );
+      expect(code(error), change.kind).toBe("lastAdmin");
+    }
   });
 });

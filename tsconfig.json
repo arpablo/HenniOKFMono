@@ -25,5 +25,5 @@
     "*.ts",
     "*.mts"
   ],
-  "exclude": ["node_modules", "**/fixtures/**"]
+  "exclude": ["node_modules", "**/fixtures/**", "apps/desktop/**"]
 }

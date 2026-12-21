@@ -15,7 +15,7 @@ export type McpCaller = {
   id: string;
   username: string;
   /** How the request was recognized; only an API key is accepted. */
-  via: "session" | "apiKey";
+  via: "session" | "apiKey" | "owner";
   /** Whether the account may use MCP (the role agent). */
   mayUseMcp: boolean;
   /** What the application needs to act as the account; the package does not read it. */
