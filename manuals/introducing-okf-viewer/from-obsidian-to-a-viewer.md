@@ -1,9 +1,9 @@
 ---
 type: Article
-title: "I Kept My OKF Bundles in Obsidian. Then Version 0.2 Arrived."
+title: "OKF Made Me Build My Own Viewer"
 description: "Part 1 of 5. How a new open format sent me from four years of Obsidian to a viewer of my own, and how it answers the question I ask about every page. Can I trust this?"
 tags: [okf, obsidian, provenance, trust, origin-story, viewer, series]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T12:30:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-21T08:40:00Z" }
 ---
 
 ![A steel card cabinet with walnut handles, its lower drawer pulled open, index cards standing in it](images/photo-cabinet.jpg)

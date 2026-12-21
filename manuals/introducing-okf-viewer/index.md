@@ -48,7 +48,7 @@ are drawn from the facts of the articles.
 
 # Pages
 
-* [I Kept My OKF Bundles in Obsidian. Then Version 0.2 Arrived.](from-obsidian-to-a-viewer.md) - Part 1 of 5. How a new open format sent me from four years of Obsidian to a viewer of my own, and how it answers the question I ask about every page. Can I trust this?
+* [OKF Made Me Build My Own Viewer](from-obsidian-to-a-viewer.md) - Part 1 of 5. How a new open format sent me from four years of Obsidian to a viewer of my own, and how it answers the question I ask about every page. Can I trust this?
 * [One Bundle Was Never Going to Be Enough](a-library-of-bundles.md) - Part 2 of 5. How the OKF Viewer grew from one bundle into a library, with sources on disk and in Git, folders, a search that knows where you are, and a graph.
 * [My Library Was Open to Everyone. Then It Needed Doors.](roles-and-visibility.md) - Part 3 of 5. How the OKF Viewer learned who is reading, with four roles, a user management, comments right at the paragraph they mean, and a level of visibility for every bundle.
 * [My AI Agent Asked Whole Questions. My Search Expected Keywords.](agents-and-search.md) - Part 4 of 5. How the OKF Viewer opened its library to AI agents over the Model Context Protocol, why that pushed its search from keywords toward meaning, and how a bundle can teach an agent new skills.
