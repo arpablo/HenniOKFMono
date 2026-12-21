@@ -20,6 +20,8 @@ export type LimitName =
   | "accountSignIn"
   /** Requests to MCP, per account of an API key. */
   | "mcp"
+  /** Requests to MCP without a key (`OKF_MCP_PUBLIC`), per address. */
+  | "mcpGuest"
   /** Comments written or changed, per account. */
   | "comments"
   /** Readings of the sources through `POST /sync`, per instance. */
@@ -31,6 +33,7 @@ export type LimitName =
 export const LIMIT_DEFAULTS: Readonly<Record<LimitName, number>> = {
   accountSignIn: 5,
   mcp: 120,
+  mcpGuest: 30,
   comments: 20,
   sync: 5,
   uploads: 10,

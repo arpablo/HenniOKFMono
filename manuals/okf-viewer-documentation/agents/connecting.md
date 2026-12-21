@@ -3,7 +3,7 @@ type: Guide
 title: Connecting an agent
 description: What an agent needs, the commands for Claude Code and Codex, the shortcut over agents.md, and the answers of the server.
 tags: [agents, mcp, api-key, claude-code, codex]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-21T14:30:00Z" }
 ---
 
 # What is needed
@@ -17,6 +17,19 @@ Connecting an agent takes four details and one command. Here they are.
 | transport | Streamable HTTP without a session; MCP 2026-07-28 and the revisions of 2025 |
 | name of the server | `okf-bundle-viewer` |
 | signing in | the header `Authorization: Bearer <key>` with the API key of an account with the role **agent**; a browser session is not accepted |
+
+# Reading without a key
+
+When the viewer runs with `OKF_MCP_PUBLIC=true`, an agent may also connect
+without the header `Authorization`. It then reads like a guest. It sees
+the bundles whose visibility is Everyone and gets the reading tools only,
+without the tools for comments. Such requests are limited per address, 30
+per minute by default (`OKF_MCP_GUEST_LIMIT`). A key that is sent but
+wrong still answers 401 and never falls back to the guest.
+
+```bash
+claude mcp add --scope user --transport http okf-bundle-viewer https://<subdomain>.<domain>/mcp
+```
 
 # Step by step
 
@@ -55,10 +68,11 @@ model in the viewer, and `/openapi.json` lists every HTTP route.
 
 | Answer | Meaning |
 | --- | --- |
-| 401 | no key, a wrong key, or a browser session instead of one |
+| 401 | a wrong key, or no key while `OKF_MCP_PUBLIC` is off |
 | 403 | the key belongs to an account with another role |
 | 405 | GET or DELETE; the server takes only POST |
 | 413 | more than 16 MB in one message |
+| 429 | too many requests in a minute, or too many at the same time |
 | 503 | the viewer has not read its bundles yet; try again shortly |
 
 Revoking the key, banning the account or changing its role ends the

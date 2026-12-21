@@ -184,7 +184,8 @@ export function toOpenApi(input: {
 
 /** How a client signs in, as the OpenAPI document says it. */
 export const SECURITY_DESCRIPTION =
-  "The API key of an account with the role agent (okfa_…), for /mcp only; the instance token " +
+  "The API key of an account with the role agent (okfa_…), for /mcp only (without it /mcp " +
+  "reads as a guest where OKF_MCP_PUBLIC=true); the instance token " +
   "OKF_SYNC_TOKEN, for /sync only. The other routes that are not open take the session " +
   "cookie of a signed-in account, which the pages set.";
 
@@ -366,7 +367,9 @@ export function sharedRoutes(styleInput: z.ZodType): RouteDefinition[] {
         method === "post"
           ? {
               "200": { description: "The JSON-RPC answer." },
-              "401": { description: "No API key, or a session instead of one." },
+              "401": {
+                description: "A wrong API key, or none while OKF_MCP_PUBLIC is not true.",
+              },
               "403": { description: "The key belongs to an account without the role agent." },
               "413": { description: "The message is larger than 16 MB." },
               "503": R.noIndex,

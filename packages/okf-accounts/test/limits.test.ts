@@ -42,6 +42,7 @@ describe("request limits", () => {
     expect(LIMIT_DEFAULTS).toEqual({
       accountSignIn: 5,
       mcp: 120,
+      mcpGuest: 30,
       comments: 20,
       sync: 5,
       uploads: 10,

@@ -19,6 +19,11 @@ import { NO_INDEX, type OkfMcpOptions, createOkfMcpServer } from "./server";
  * accepted. Without one 401, with an account that may not use MCP 403,
  * both before the server sees the request; without an index 503; with a
  * body over 16 MB 413.
+ *
+ * With `public` a request without an `Authorization` header is served as
+ * well, without a caller: the server then offers the reading tools only.
+ * A header with a key that is not recognized still answers 401, so that a
+ * wrong key never falls back to the guest silently.
  */
 
 export type { McpCaller };
@@ -26,6 +31,8 @@ export type { McpCaller };
 export type OkfMcpHandlerOptions = OkfMcpOptions & {
   /** Who sends the request, or null. */
   identify: (request: Request) => Promise<McpCaller | null>;
+  /** Whether a request without a key is served, without a caller; read per request. */
+  public?: () => boolean;
 };
 
 export type OkfMcpHandler = {
@@ -66,7 +73,7 @@ function notAllowed(): Response {
 }
 
 export function createOkfMcpHandler(options: OkfMcpHandlerOptions): OkfMcpHandler {
-  const { identify, ...server } = options;
+  const { identify, public: open, ...server } = options;
 
   /**
    * The revision 2026-07-28: a server of its own for every request. The
@@ -90,7 +97,7 @@ export function createOkfMcpHandler(options: OkfMcpHandlerOptions): OkfMcpHandle
     ));
 
   /** A client of a revision of 2025: per request a server and a transport without a session. */
-  async function legacyRevision(request: Request, caller: McpCaller): Promise<Response> {
+  async function legacyRevision(request: Request, caller: McpCaller | null): Promise<Response> {
     const mcp = await createOkfMcpServer(server, caller);
     const transport = new WebStandardStreamableHTTPServerTransport({
       sessionIdGenerator: undefined,
@@ -108,8 +115,10 @@ export function createOkfMcpHandler(options: OkfMcpHandlerOptions): OkfMcpHandle
   return {
     async fetch(request: Request) {
       if (request.method !== "POST") return notAllowed();
-      const caller = await identify(request);
-      if (!caller || caller.via !== "apiKey") {
+      const anonymous = !request.headers.has("authorization") && open?.() === true;
+      const found = anonymous ? null : await identify(request);
+      const caller = found && found.via === "apiKey" ? found : null;
+      if (!anonymous && !caller) {
         return Response.json(
           {
             error:
@@ -118,7 +127,7 @@ export function createOkfMcpHandler(options: OkfMcpHandlerOptions): OkfMcpHandle
           { status: 401 },
         );
       }
-      if (!caller.mayUseMcp) {
+      if (caller && !caller.mayUseMcp) {
         return Response.json(
           { error: "The MCP server requires the API key of an account with the role agent." },
           { status: 403 },
@@ -130,7 +139,7 @@ export function createOkfMcpHandler(options: OkfMcpHandlerOptions): OkfMcpHandle
         return rpcError(413, "The message is too large; at most 16 MB.");
       const authInfo: AuthInfo = {
         token: "",
-        clientId: caller.username,
+        clientId: caller?.username ?? "guest",
         scopes: [],
         extra: { caller },
       };

@@ -2,6 +2,7 @@
 
 ## 2026-12-21
 
+* **Update**: with `OKF_MCP_PUBLIC=true` an agent may read through `/mcp` without a key and sees what a guest sees. [Connecting an agent](agents/connecting.md), [Settings](getting-started/settings.md) and [Running the viewer](publishing/running-the-viewer.md) say so.
 * **Update**: a new bundle is seen by everyone until an admin hides it. With `OKF_VISIBILITY_STRICT=true` it stays with the admins until an admin releases it. [Who sees what](admins/who-sees-what.md), [Your first ten minutes](getting-started/first-admin.md), [Settings](getting-started/settings.md), [The path in seven steps](publishing/the-path.md), [People and access](publishing/people-and-access.md), [Before you share](publishing/before-you-share.md) and [Running the viewer](publishing/running-the-viewer.md) say so.
 
 ## 2026-12-20

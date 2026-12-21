@@ -19,6 +19,7 @@ describe("the environment of trusted origins and limits", () => {
       limitsFromEnv({
         OKF_ACCOUNT_SIGN_IN_LIMIT: "8",
         OKF_MCP_LIMIT: "300",
+        OKF_MCP_GUEST_LIMIT: "12",
         OKF_COMMENT_LIMIT: "0",
         OKF_SYNC_LIMIT: "two",
         OKF_UPLOAD_LIMIT: "1.5",
@@ -26,6 +27,7 @@ describe("the environment of trusted origins and limits", () => {
     ).toEqual({
       accountSignIn: 8,
       mcp: 300,
+      mcpGuest: 12,
       comments: undefined,
       sync: undefined,
       uploads: undefined,

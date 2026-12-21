@@ -3,7 +3,7 @@ type: Guide
 title: Settings
 description: Every variable of the viewer and of the Compose files, and what lies in the data directory.
 tags: [settings, environment, data-directory]
-generated: { by: claude-code/2.1.353, at: "2026-12-21T12:30:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-21T14:30:00Z" }
 ---
 
 # One list for everything
@@ -27,6 +27,8 @@ guess.
 | `OKF_SIGN_IN_LIMIT` | sign-in attempts per minute and address; 30 by default |
 | `OKF_ACCOUNT_SIGN_IN_LIMIT` | sign-in attempts per minute and user name, 5 by default |
 | `OKF_MCP_LIMIT` | MCP requests per minute and agent, 120 by default |
+| `OKF_MCP_PUBLIC` | `true` lets a client read through `/mcp` without an API key. It sees the bundles a guest sees and gets no comment tools. Without it every request to `/mcp` needs the key of an agent |
+| `OKF_MCP_GUEST_LIMIT` | MCP requests per minute and address without a key, 30 by default |
 | `OKF_COMMENT_LIMIT` | comments written or answered per minute and account, 20 by default |
 | `OKF_SYNC_LIMIT` | readings at `POST /sync` per minute, 5 by default |
 | `OKF_UPLOAD_LIMIT` | uploaded cover images per minute and account, 10 by default |
