@@ -3,7 +3,7 @@ type: Guide
 title: Running the viewer
 description: Trying it on your own computer, running it on a server, the settings that matter for publishing, and the data directory with its backup.
 tags: [publishing, installation, docker, settings, backup]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T11:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-21T12:30:00Z" }
 ---
 
 # Where the viewer lives
@@ -69,6 +69,7 @@ page `/sign-in`, then remove the token and start again
 | `OKF_SYNC_TOKEN` | lets a webhook of your Git host read the sources at once |
 | `OKF_REFRESH_SECONDS` | how often the viewer looks for changes, 60 seconds by default |
 | `OKF_STYLE` | the look until an admin chooses one |
+| `VISIBILITY_STRICT` | `true` keeps a new bundle with the admins until one releases it |
 | `OKF_EMBEDDING_MODEL` | switches on the semantic search for agents |
 | `OKF_SOURCE_...` | the token of a private Git repository |
 

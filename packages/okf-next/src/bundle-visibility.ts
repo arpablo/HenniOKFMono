@@ -11,18 +11,22 @@ import { currentVisitor } from "./session";
 /**
  * Who sees which bundle. The admin gives each bundle one of three levels:
  * `everyone` (guests too), `signed-in` (every signed-in account: users and
- * agents alike) or `admin` (the admins only, the default). A bundle stays
- * with the admins until an admin releases it. An admin sees every bundle.
+ * agents alike) or `admin` (the admins only). A bundle the admin has not
+ * set has the default level: `everyone`, so that a new bundle is visible
+ * until an admin hides it. With `VISIBILITY_STRICT=true` the installation is
+ * strict: the default is `admin`, and a new bundle stays with the admins
+ * until an admin releases it. An admin sees every bundle.
  * The levels stand in `visibility.json` of the data directory, keyed by the
  * hash of the source-qualified directory of a bundle, as `featured.json`
  * keys it, so that a level survives a new slug and no path of the server
- * stands in a form. A bundle the file does not name is seen by the admins
- * only, and so is every bundle when the file cannot be read.
+ * stands in a form. When the file cannot be read, every bundle is seen by
+ * the admins only, strict or not.
  *
  * The file of version 1 named only the levels other than `everyone`, which
  * was then the default. `settleVisibility()` turns it, once, into one of
  * version 2 that names the level of every bundle of the library, so that
- * no bundle a reader saw before disappears.
+ * no bundle a reader saw before disappears, should the installation be
+ * strict.
  *
  * The level becomes a scope of `@okfmono/okf-index/scope` per request: the
  * index then leaves a hidden bundle out of every list, search, page, file,
@@ -53,8 +57,13 @@ export const VISIBILITY_LEVELS = ["everyone", "signed-in", "admin"] as const;
 
 export type VisibilityLevel = (typeof VISIBILITY_LEVELS)[number];
 
-/** The level of a bundle the admin has not released. */
-export const DEFAULT_LEVEL: VisibilityLevel = "admin";
+/** The name of the setting that makes the installation strict. */
+export const STRICT_ENV = "VISIBILITY_STRICT";
+
+/** Whether a value of `VISIBILITY_STRICT` makes the installation strict: only `true`. */
+export function isStrict(value: string | undefined | null): boolean {
+  return value?.trim().toLowerCase() === "true";
+}
 
 export function isVisibilityLevel(value: unknown): value is VisibilityLevel {
   return VISIBILITY_LEVELS.includes(value as VisibilityLevel);
@@ -66,22 +75,50 @@ export function visibilityKey(directory: string): string {
 }
 
 const FILE = Symbol.for("okfmono.next.visibility");
+const STRICT = Symbol.for("okfmono.next.visibility.strict");
 const fileSlot = globalThis as unknown as Record<symbol, string | undefined>;
+const strictSlot = globalThis as unknown as Record<symbol, boolean | undefined>;
 
-/** Names the data directory; null forgets it, for tests. */
-export function configureVisibility(dataDirectory: string | null): void {
+/**
+ * Names the data directory; null forgets it, for tests. `strict` makes
+ * `admin` the default level, as `VISIBILITY_STRICT=true` asks.
+ */
+export function configureVisibility(
+  dataDirectory: string | null,
+  options: { strict?: boolean } = {},
+): void {
   fileSlot[FILE] = dataDirectory ? path.join(dataDirectory, VISIBILITY_FILE) : undefined;
+  strictSlot[STRICT] = dataDirectory ? options.strict === true : undefined;
 }
 
-type Stored = { version: number; levels: Map<string, VisibilityLevel> } | null;
+/** Whether the installation is strict: a new bundle stays with the admins. */
+export function visibilityStrict(): boolean {
+  return strictSlot[STRICT] === true;
+}
 
-/** The file as it stands: its version and its levels, or null when it is missing or broken. */
+/** The level of a bundle the admin has not set: `everyone`, or `admin` when strict. */
+export function defaultLevel(): VisibilityLevel {
+  return visibilityStrict() ? "admin" : "everyone";
+}
+
+type Stored = { version: number; levels: Map<string, VisibilityLevel>; broken?: true } | null;
+
+/**
+ * The file as it stands: its version and its levels, null when it is
+ * missing, and no levels with `broken` when it cannot be read.
+ */
 function readFile(): Stored {
   const file = fileSlot[FILE];
   if (!file) return null;
+  const broken = {
+    version: VERSION,
+    levels: new Map<string, VisibilityLevel>(),
+    broken: true,
+  } as const;
   try {
+    if (!fs.existsSync(/*turbopackIgnore: true*/ file)) return null;
     const data = JSON.parse(fs.readFileSync(/*turbopackIgnore: true*/ file, "utf8")) as unknown;
-    if (!data || typeof data !== "object") return null;
+    if (!data || typeof data !== "object") return broken;
     const { version, bundles } = data as { version?: unknown; bundles?: unknown };
     const levels = new Map<string, VisibilityLevel>();
     if (bundles && typeof bundles === "object") {
@@ -91,7 +128,7 @@ function readFile(): Stored {
     }
     return { version: typeof version === "number" ? version : 1, levels };
   } catch {
-    return null;
+    return broken;
   }
 }
 
@@ -106,7 +143,7 @@ export function readVisibility(): Map<string, VisibilityLevel> {
 
 /** The level of a bundle by its directory, from levels as `readVisibility` gives them. */
 export function levelIn(levels: ReadonlyMap<string, VisibilityLevel>, directory: string) {
-  return levels.get(visibilityKey(directory)) ?? DEFAULT_LEVEL;
+  return levels.get(visibilityKey(directory)) ?? defaultLevel();
 }
 
 export class VisibilityRejected extends Error {}
@@ -145,10 +182,11 @@ export function setVisibility(changes: ReadonlyMap<string, VisibilityLevel>): vo
  * Brings the file to version 2, once, after the library read its bundles
  * (their source-qualified directories). A file of version 1 comes from the
  * time when `everyone` was the default: each bundle it does not name gets
- * `everyone` now, so that it stays visible. Without a file, `earlier` tells
- * whether the library was there before this start (an installation from
- * that time, whose bundles stay visible to everyone too) or is new (its
- * bundles stay with the admins). A file of version 2 stays as it is.
+ * `everyone` now, so that it stays visible, strict or not. Without a file,
+ * `earlier` tells whether the library was there before this start (an
+ * installation from that time, whose bundles stay visible to everyone too)
+ * or is new (its bundles keep the default level). A file of version 2 stays
+ * as it is.
  */
 export function settleVisibility(directories: readonly string[], earlier: boolean): void {
   if (!fileSlot[FILE]) return;
@@ -173,14 +211,18 @@ export function roleSees(role: Role | null, level: VisibilityLevel): boolean {
 /**
  * The scope of a role, from the file as it is now; null (every bundle) for
  * an admin and without a data directory. Until the file is settled, a file
- * of version 1 keeps `everyone` as the default.
+ * of version 1 keeps `everyone` as the default. A file that cannot be read
+ * hides every bundle from all but the admins.
  */
 export function scopeOf(role: Role | null): BundleScope | null {
   if (role === "admin" || !fileSlot[FILE]) return null;
   const stored = readFile();
   const levels = stored?.levels ?? new Map<string, VisibilityLevel>();
-  const fallback: VisibilityLevel =
-    stored && stored.version < VERSION ? "everyone" : DEFAULT_LEVEL;
+  const fallback: VisibilityLevel = stored?.broken
+    ? "admin"
+    : stored && stored.version < VERSION
+      ? "everyone"
+      : defaultLevel();
   return (b) => roleSees(role, levels.get(visibilityKey(b.directory)) ?? fallback);
 }
 

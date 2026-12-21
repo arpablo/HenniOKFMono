@@ -68,19 +68,13 @@ setup("first admin, accounts and key", async ({ page, browser }) => {
   await expect(page).toHaveURL(/\/$/);
   await page.context().storageState({ path: AS_ADMIN });
 
-  // A new library is the admins' only: a guest sees none of its bundles yet.
+  // A new library is seen by everyone: a guest reads its bundles at once.
   const guest = await browser.newContext({ storageState: GUEST });
   const look = await guest.newPage();
-  expect((await look.request.get("/bundles/garden-guide")).status()).toBe(404);
+  expect((await look.request.get("/bundles/garden-guide")).status()).toBe(200);
   await guest.close();
-  // The admin releases every bundle to everyone; the other tests read as guests too.
   await page.goto("/settings/visibility");
-  const levels = page.locator('select[name^="level:"]');
-  expect(await levels.count()).toBeGreaterThan(0);
-  await expect(page.locator('[data-level]:not([data-level="admin"])')).toHaveCount(0);
-  for (const level of await levels.all()) await level.selectOption("everyone");
-  await page.getByRole("button", { name: "Save" }).click();
-  await expect(page.getByRole("status")).toContainText("Saved.");
+  expect(await page.locator('select[name^="level:"]').count()).toBeGreaterThan(0);
   await expect(page.locator('[data-level]:not([data-level="everyone"])')).toHaveCount(0);
 
   // The admin creates the further accounts.

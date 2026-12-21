@@ -3,7 +3,7 @@ type: Glossary
 title: Glossary
 description: The terms of the five articles and their detail pages, each in a few words.
 tags: [glossary, okf, terms]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T15:45:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-21T12:30:00Z" }
 ---
 
 # Agent
@@ -64,7 +64,7 @@ says what the page is, such as its type, title and tags.
 # Guest
 
 A visitor of the OKF Viewer who has not signed in. A guest reads every
-bundle an admin released to everyone, and never writes.
+bundle at the level Everyone, and never writes.
 
 # Hazard
 
@@ -134,5 +134,6 @@ machine-confirmed or unverified.
 # Visibility
 
 Who sees a bundle. Every bundle has one of three levels, Everyone,
-Signed-in accounts or Admins only. A new bundle starts at Admins only
-until an admin releases it.
+Signed-in accounts or Admins only. A new bundle starts at Everyone
+until an admin hides it, or at Admins only in a strict viewer
+(`VISIBILITY_STRICT=true`) until an admin releases it.

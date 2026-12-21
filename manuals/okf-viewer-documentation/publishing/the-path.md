@@ -3,7 +3,7 @@ type: Guide
 title: The path in seven steps
 description: From a bundle on your disk to readers on the web, with the one decision each step asks of you.
 tags: [publishing, overview, steps]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T15:45:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-21T12:30:00Z" }
 ---
 
 # From your disk to your readers
@@ -29,10 +29,12 @@ address.
 
 # Three things to know first
 
-**A bundle is closed until you release it.** A new bundle is seen by the
-admins only. Released to everyone, it is read by everybody who reaches
-the address of the viewer, without an account; released to signed-in
-accounts, by users and agents. Accounts decide who comments, rates and
+**A bundle is open until you hide it.** A new bundle is seen by
+everyone, read by everybody who reaches the address of the viewer,
+without an account. Set to signed-in accounts, it is read by users and
+agents only, set to admins only, by the admins. With
+`VISIBILITY_STRICT=true` a new bundle waits with the admins until you
+release it. Accounts decide who comments, rates and
 runs the viewer. [Who sees what](../admins/who-sees-what.md) explains
 the levels.
 

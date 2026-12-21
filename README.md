@@ -28,8 +28,10 @@ key, and the skills of a bundle become plugins at `/plugins`. The first
 admin is created on the page `/sign-in` with the setup token
 `OKF_SETUP_TOKEN`.
 
-A new bundle is seen by the admins only. An admin releases it to
-everyone or to signed-in accounts at `/settings/visibility`. The viewer
+A new bundle is seen by everyone. An admin hides it from guests or from
+everyone but the admins at `/settings/visibility`. With
+`VISIBILITY_STRICT=true` a new bundle is seen by the admins only until an
+admin releases it. The viewer
 keeps no reading history.
 
 [`examples/`](examples/README.md) holds twelve example bundles and a
