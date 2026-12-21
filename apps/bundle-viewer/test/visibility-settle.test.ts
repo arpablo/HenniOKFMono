@@ -11,8 +11,9 @@ import { cleanUp, makeBundle, tempDir } from "../../../test-support/helpers";
 import { currentLibrary, resetLibrary } from "../src/lib/library";
 
 /**
- * A new library is the admins' only; a library of an earlier start, from
- * the time when `everyone` was the default, keeps its bundles visible.
+ * A new library keeps its bundles at the default level; a library of an
+ * earlier start, from the time when `everyone` was the default, keeps its
+ * bundles visible, should the installation be strict.
  */
 
 afterEach(() => {
@@ -38,7 +39,7 @@ function setUp() {
 const versionIn = (data: string) =>
   JSON.parse(fs.readFileSync(path.join(data, VISIBILITY_FILE), "utf8")).version;
 
-it("leaves the bundles of a new library with the admins", async () => {
+it("leaves the bundles of a new library at the default level", async () => {
   const data = setUp();
   const library = await currentLibrary();
   expect(library.bundles).toHaveLength(1);

@@ -4,8 +4,8 @@ import { AS_ADMIN, AS_USER, GUEST, accessible, agentKey } from "./accounts";
 
 /**
  * Which bundles guests and signed-in accounts see, as the admin sets it per
- * bundle. A new bundle is the admins' only until the admin releases it; the
- * setup released every bundle of these tests. A level changes what every
+ * bundle. A new bundle is seen by everyone until the admin hides it, as the
+ * setup checks. A level changes what every
  * request sees, so these tests run after the others, one after another,
  * and leave every bundle visible to everyone.
  */
@@ -78,7 +78,7 @@ test.describe("as an admin", () => {
     await setLevel(browser, "Everyone");
   });
 
-  test("finds the page in the settings, with every bundle released by the setup", async ({
+  test("finds the page in the settings, with every bundle seen by everyone", async ({
     page,
   }) => {
     await page.goto("/settings");

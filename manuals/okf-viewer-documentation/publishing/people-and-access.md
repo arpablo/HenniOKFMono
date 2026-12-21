@@ -3,7 +3,7 @@ type: Guide
 title: People and access
 description: Guests, users, admins and agents, creating accounts, letting people sign up, what guests may see, and looking after comments.
 tags: [publishing, accounts, roles, sign-up, comments]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T15:45:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-21T12:30:00Z" }
 ---
 
 # Who may do what
@@ -15,7 +15,7 @@ decision, and you make each one once.
 
 | Role | Signs in | In short |
 | --- | --- | --- |
-| Guest | not at all | reads every bundle released to everyone, searches, explores |
+| Guest | not at all | reads every bundle visible to everyone, searches, explores |
 | User | password or passkey in the browser | also comments and rates |
 | Admin | like a user | runs the viewer |
 | Agent | an API key at `/mcp` | a language model that reads and comments |

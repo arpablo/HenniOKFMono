@@ -5,6 +5,7 @@ import {
   levelIn,
   readVisibility,
   visibilityKey,
+  visibilityStrict,
 } from "@okfmono/okf-next/bundle-visibility";
 import { pageRequires } from "@okfmono/okf-next/session";
 import { NotConfiguredNotice } from "../../../components/notices";
@@ -24,9 +25,11 @@ type Props = { searchParams: Promise<{ saved?: string; error?: string }> };
 
 /**
  * Which bundles guests and signed-in accounts see, for the admin: one level
- * per bundle of the library, all saved with one button. A bundle stays with
- * the admins until the admin releases it here. The admin sees every bundle. The state is the one of `visibility.json` of the data
- * directory.
+ * per bundle of the library, all saved with one button. A new bundle is
+ * seen by everyone until the admin hides it here, or, with
+ * `VISIBILITY_STRICT=true`, by the admins only until the admin releases it.
+ * The admin sees every bundle. The state is the one of `visibility.json` of
+ * the data directory.
  */
 export default async function VisibilityPage({ searchParams }: Props) {
   await ensureInstance();
@@ -46,7 +49,9 @@ export default async function VisibilityPage({ searchParams }: Props) {
   return (
     <section className="mx-auto max-w-3xl px-4 py-10">
       <h1 className="okf-title">{V.title}</h1>
-      <p className="okf-muted">{V.text}</p>
+      <p className="okf-muted">
+        {V.text} {visibilityStrict() ? V.newStrict : V.newOpen}
+      </p>
       <ul className="mt-4 space-y-1 text-[15px] leading-relaxed text-okf-text">
         {VISIBILITY_LEVELS.map((level) => (
           <li key={level}>

@@ -683,6 +683,17 @@ On 2026-12-06:
     The user agreed ("Ja"). Determination IF documents it in
     `manuals/okf-ui-components`.
 
+108. **Bundles are visible by default, strict on request** (2026-12-21).
+    The user: "Per default, sind alle bundles sichtbar. Der Admin kann sie
+    auf unsichtbar stellen. Wenn der Config-Wert VISIBILITY_STRICT=true
+    gesetzt ist, soll das Verhalten so wie heute bleiben." A bundle the
+    admin has not set is seen by everyone. `VISIBILITY_STRICT=true` keeps
+    the rule of decision 104: a new bundle stays with the admins until an
+    admin releases it. This replaces the default of decision 104 and
+    keeps its removal of the reading history. Asked about the VPS, the
+    user: "alle bundles auf dem VPS sollen sichtbar sein. Den VPS auch
+    aktualisieren". Determination II.
+
 ## Determined by Claude, confirmed
 
 Confirmed by the user with decision 10 (A to S), decision 15 (Y to AM)
@@ -2678,3 +2689,13 @@ The next determination gets the letters HA.
   The tab Colours got the colour of lines and frames. Machine-confirmed
   follows the accent until it has its own value. Everything is tokens and
   attributes on `html` (decision 107), no new class.
+- **II. The default level and `VISIBILITY_STRICT`** (2026-12-21,
+  unconfirmed). Decision 108. The setting keeps the name the user gave,
+  without the prefix `OKF_` of the other settings, and only the value
+  `true` (any case) makes the viewer strict. `configureVisibility` takes
+  `{ strict }`, `defaultLevel()` gives `everyone` or `admin`. A level the
+  admin saved stays when the setting changes; only bundles never saved
+  follow it. A `visibility.json` that cannot be read still hides every
+  bundle from all but the admins, strict or not, so that a broken file
+  never opens what an admin hid. The settling of a file of version 1 is
+  kept as it was.

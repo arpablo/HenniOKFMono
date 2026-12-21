@@ -3,7 +3,7 @@ type: Guide
 title: Your first ten minutes
 description: Creating the first admin with the setup token, removing the token, and what to do next.
 tags: [first-admin, setup-token, accounts]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T15:45:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-21T12:30:00Z" }
 ---
 
 # Becoming the admin
@@ -45,9 +45,9 @@ Ten minutes are enough for the four things that matter most.
    shows how.
 2. **Add your bundles.** [Sources](../admins/sources.md) connects a
    directory or a Git repository.
-3. **Release the bundles.** A new bundle is seen by the admins only.
-   Under **Visibility of bundles** you release each bundle to everyone
-   or to signed-in accounts. [Who sees what](../admins/who-sees-what.md)
+3. **Check who sees the bundles.** A new bundle is seen by everyone.
+   Under **Visibility of bundles** you hide a bundle from guests or from
+   everyone but the admins. [Who sees what](../admins/who-sees-what.md)
    explains the levels.
 4. **Give the library some order.** [Folders](../admins/folders.md) groups
    the bundles, each folder with an image of its own.

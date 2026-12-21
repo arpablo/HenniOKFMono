@@ -3,14 +3,14 @@ type: Guide
 title: Reading a bundle
 description: How the OKF Viewer turns a bundle into a website you can read, from the start page to the panel with the details of a page.
 tags: [reading, contents, page-details, local-graph]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T15:45:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-21T12:30:00Z" }
 ---
 
 # No account needed
 
 Reading needs no account. You do not have to sign in to open a
 [bundle](../glossary.md#bundle), follow its links or search it, as long
-as an admin released the bundle to everyone ([visibility](visibility.md)).
+as the bundle is visible to everyone ([visibility](visibility.md)).
 
 The start page shows the library. Its folders come first as tiles, each
 with its own picture. A switch above them shows all bundles at once

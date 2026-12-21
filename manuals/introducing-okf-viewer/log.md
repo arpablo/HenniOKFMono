@@ -1,5 +1,9 @@
 # Update Log
 
+## 2026-12-21
+
+* **Update**: a new bundle starts at Everyone, or at Admins only with `VISIBILITY_STRICT=true`. [Part 3](roles-and-visibility.md), [Visibility of bundles](details/visibility.md), [Reading](details/reading.md) and the glossary say so.
+
 ## 2026-12-20
 
 * **Update**: [Part 1](from-obsidian-to-a-viewer.md) shows a plain concept page with its contents, type and tags in place of the tag cloud. The screenshots show the new cover images of the documentation bundles.

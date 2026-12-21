@@ -24,7 +24,12 @@ import {
 } from "@okfmono/okf-accounts/roles";
 import { type CaptchaConfig } from "@okfmono/okf-accounts/users";
 import { okfEn } from "@okfmono/okf-react/labels-en";
-import { configureVisibility, installAudience } from "./bundle-visibility";
+import {
+  STRICT_ENV,
+  configureVisibility,
+  installAudience,
+  isStrict,
+} from "./bundle-visibility";
 import { configureGuestAccess, readGuestAccess } from "./guest-access";
 import { type MailLabels, smtpFromEnv, smtpMail } from "./mail";
 
@@ -50,6 +55,9 @@ import { type MailLabels, smtpFromEnv, smtpMail } from "./mail";
  * - `OKF_STYLE`: the style variant that applies while the admin has chosen
  *   none. The custom variants and the choice live in `styles/` of the data
  *   directory.
+ * - `VISIBILITY_STRICT`: `true` makes the installation strict: a new bundle
+ *   is seen by the admins only, until an admin releases it. Without it a
+ *   new bundle is seen by everyone, until an admin hides it.
  * - `OKF_SYNC_TOKEN`: the instance token with which a script reads the
  *   sources anew at `POST /sync`, as bearer token.
  * - `OKF_SIGN_UP`: who may create an account: `off` (only the admin, the
@@ -65,7 +73,8 @@ import { type MailLabels, smtpFromEnv, smtpMail } from "./mail";
  * style variant, the admin decides in `access.json` of the data directory
  * (`./guest-access`); without it only signed-in accounts may. Which bundles
  * guests and signed-in accounts see, the admin decides in `visibility.json`
- * (`./bundle-visibility`); without it everyone sees every bundle.
+ * (`./bundle-visibility`); a bundle the admin has not set is seen by
+ * everyone, by the admins only with `VISIBILITY_STRICT=true`.
  *
  * Comments and ratings hang on the lasting identity of a page, which the
  * index gives (`identityPlaces`); the application calls `adoptPlaces()` of
@@ -98,6 +107,7 @@ export const ENV = {
   captcha: "OKF_CAPTCHA",
   captchaSiteKey: "OKF_CAPTCHA_SITE_KEY",
   captchaSecret: "OKF_CAPTCHA_SECRET",
+  visibilityStrict: STRICT_ENV,
 } as const;
 
 /** The directory of the accounts in the data directory. */
@@ -227,7 +237,9 @@ export function configureInstance(options: InstanceOptions): void {
     fallback: value(env, ENV.style),
   });
   configureGuestAccess(options.dataDirectory);
-  configureVisibility(options.dataDirectory);
+  configureVisibility(options.dataDirectory, {
+    strict: isStrict(value(env, ENV.visibilityStrict)),
+  });
   installAudience();
   configureGuests(readGuestAccess);
 }

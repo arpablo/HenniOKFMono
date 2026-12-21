@@ -11,7 +11,9 @@ import {
   asLibrary,
   asVisitor,
   configureVisibility,
+  defaultLevel,
   installAudience,
+  isStrict,
   levelIn,
   readVisibility,
   roleSees,
@@ -19,6 +21,7 @@ import {
   setVisibility,
   settleVisibility,
   visibilityKey,
+  visibilityStrict,
 } from "../src/bundle-visibility";
 import { FIXTURES, cleanUp, setIndex, tempDir } from "../../../test-support/helpers";
 
@@ -59,15 +62,47 @@ describe("the levels", () => {
   });
 });
 
+describe("the default level", () => {
+  it("is `everyone`, and `admin` only when the installation is strict", () => {
+    expect(visibilityStrict()).toBe(false);
+    expect(defaultLevel()).toBe("everyone");
+    configureVisibility(data, { strict: true });
+    expect(visibilityStrict()).toBe(true);
+    expect(defaultLevel()).toBe("admin");
+    configureVisibility(null, { strict: true });
+    expect(visibilityStrict()).toBe(false);
+  });
+
+  it("is strict for `VISIBILITY_STRICT=true` only", () => {
+    for (const value of ["true", "TRUE", " true "]) expect(isStrict(value)).toBe(true);
+    for (const value of [undefined, null, "", "false", "1", "yes"])
+      expect(isStrict(value)).toBe(false);
+  });
+});
+
 describe("the file", () => {
-  it("leaves every bundle with the admins while it is missing or broken", () => {
-    const open = { directory: dirOf(OPEN) } as never;
+  const open = { directory: dirOf(OPEN) } as never;
+
+  it("shows every bundle to everyone while it is missing", () => {
     expect(readVisibility().size).toBe(0);
+    expect(scopeOf(null)?.(open)).toBe(true);
+    expect(scopeOf("user")?.(open)).toBe(true);
+    expect(scopeOf("admin")).toBeNull();
+  });
+
+  it("leaves every bundle with the admins while it is missing, when strict", () => {
+    configureVisibility(data, { strict: true });
     expect(scopeOf(null)?.(open)).toBe(false);
     expect(scopeOf("user")?.(open)).toBe(false);
     expect(scopeOf("admin")).toBeNull();
+  });
+
+  it("leaves every bundle with the admins while it is broken, strict or not", () => {
     fs.writeFileSync(path.join(data, VISIBILITY_FILE), "{ no json");
     expect(readVisibility().size).toBe(0);
+    expect(scopeOf(null)?.(open)).toBe(false);
+    expect(scopeOf("user")?.(open)).toBe(false);
+    configureVisibility(data, { strict: true });
     expect(scopeOf(null)?.(open)).toBe(false);
   });
 
@@ -79,7 +114,7 @@ describe("the file", () => {
   it("keeps every level by the hash of the directory, `everyone` too", () => {
     const key = visibilityKey(dirOf(CLOSED));
     expect(key).toMatch(/^[0-9a-f]{64}$/);
-    expect(levelIn(readVisibility(), dirOf(CLOSED))).toBe("admin");
+    expect(levelIn(readVisibility(), dirOf(CLOSED))).toBe("everyone");
     setVisibility(new Map([[key, "signed-in"]]));
     const text = fs.readFileSync(path.join(data, VISIBILITY_FILE), "utf8");
     expect(text).not.toContain(CLOSED);
@@ -89,6 +124,11 @@ describe("the file", () => {
     expect(readVisibility()).toEqual(new Map([[key, "everyone"]]));
     setVisibility(new Map([[key, "admin"]]));
     expect(levelIn(readVisibility(), dirOf(CLOSED))).toBe("admin");
+    // A bundle the admin has set keeps its level, strict or not.
+    configureVisibility(data, { strict: true });
+    setVisibility(new Map([[key, "everyone"]]));
+    expect(levelIn(readVisibility(), dirOf(CLOSED))).toBe("everyone");
+    expect(levelIn(readVisibility(), dirOf(OPEN))).toBe("admin");
   });
 
   it("refuses a key that is no hash and a level that does not exist", () => {
@@ -116,7 +156,9 @@ describe("settling a file from before `admin` was the default", () => {
         [closed, "signed-in"],
       ]),
     );
-    // A bundle that comes later stays with the admins.
+    // A bundle that comes later has the default level.
+    expect(levelIn(readVisibility(), "local/new")).toBe("everyone");
+    configureVisibility(data, { strict: true });
     expect(levelIn(readVisibility(), "local/new")).toBe("admin");
   });
 
@@ -125,7 +167,7 @@ describe("settling a file from before `admin` was the default", () => {
     expect([...readVisibility().values()]).toEqual(["everyone", "everyone"]);
   });
 
-  it("leaves the bundles of a new installation with the admins, once", () => {
+  it("leaves the bundles of a new installation at the default level, once", () => {
     settleVisibility(dirs, false);
     expect(readVisibility().size).toBe(0);
     expect(JSON.parse(fs.readFileSync(file(), "utf8")).version).toBe(2);
@@ -163,9 +205,20 @@ describe("the scope of a request", () => {
       .map((b) => b.slug)
       .sort();
 
-  it("shows each role what its level allows, and a guest outside of a request", () => {
+  it("shows every bundle to everyone until the admin hides it", () => {
     installAudience();
-    // Not yet released, a bundle is the admins' only.
+    expect(asVisitor(null, seen)).toEqual([OPEN, CLOSED].sort());
+    expect(asVisitor(account("user"), seen)).toEqual([OPEN, CLOSED].sort());
+    setVisibility(new Map([[visibilityKey(dirOf(CLOSED)), "admin"]]));
+    expect(asVisitor(null, seen)).toEqual([OPEN]);
+    expect(asVisitor(account("agent"), seen)).toEqual([OPEN]);
+    expect(asVisitor(account("admin"), seen)).toEqual([OPEN, CLOSED].sort());
+  });
+
+  it("shows each role what its level allows, and a guest outside of a request", () => {
+    configureVisibility(data, { strict: true });
+    installAudience();
+    // Strict, a bundle not yet released is the admins' only.
     expect(asVisitor(null, seen)).toEqual([]);
     expect(asVisitor(account("user"), seen)).toEqual([]);
     expect(asVisitor(account("admin"), seen)).toEqual([OPEN, CLOSED].sort());
