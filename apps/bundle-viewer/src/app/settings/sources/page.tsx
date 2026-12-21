@@ -3,6 +3,8 @@ import { pageRequires } from "@okfmono/okf-next/session";
 import { type SourceView, SourceManager } from "@okfmono/okf-react/source-manager";
 import { tokenFromEnvironment } from "@okfmono/okf-sources/source";
 import { ReadNowButton } from "@okfmono/okf-react/status";
+import { isDesktop } from "@okfmono/okf-next/instance";
+import { DesktopSources } from "../../../components/desktop-start";
 import { NotConfiguredNotice } from "../../../components/notices";
 import { getTexts } from "../../../i18n/server";
 import { SOURCES_PATH } from "../../../lib/addresses";
@@ -48,6 +50,7 @@ export default async function SourcesPage() {
       <p className="okf-muted">{t.sourceSettings.text}</p>
       <div className="mb-8">
         <ReadNowButton action={readSourcesNow} t={t} />
+        {isDesktop() && <DesktopSources t={t.desktop} />}
       </div>
       <SourceManager
         sources={sources}

@@ -55,6 +55,14 @@ fs.cpSync(path.join(STANDALONE, "node_modules"), path.join(SERVER, "node_modules
     );
   },
 });
+// The tracing of Next.js keeps the binary of SQLite for the machine that built
+// it; the app for the other architecture needs its own, so all of them go along.
+const sqlite = path.join(SERVER, "node_modules/better-sqlite3");
+for (const part of ["package.json", "lib", "prebuilds"]) {
+  fs.cpSync(path.join(ROOT, "node_modules/better-sqlite3", part), path.join(sqlite, part), {
+    recursive: true,
+  });
+}
 const app = path.join(SERVER, "apps/bundle-viewer");
 fs.mkdirSync(app, { recursive: true });
 for (const file of ["server.js", "package.json"]) {
@@ -71,7 +79,7 @@ fs.cpSync(path.join(VIEWER, "public"), path.join(app, "public"), { recursive: tr
 
 console.log("Bundling the main process and the host ...");
 await build({
-  entryPoints: { main: "src/main.ts", host: "src/host.ts" },
+  entryPoints: { main: "src/main.ts", host: "src/host.ts", preload: "src/preload.ts" },
   absWorkingDir: DESKTOP,
   outdir: "dist",
   outExtension: { ".js": ".cjs" },

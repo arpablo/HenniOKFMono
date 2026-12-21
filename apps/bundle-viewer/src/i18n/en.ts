@@ -132,6 +132,17 @@ export const en = {
     emptyText:
       "The library file names no source with a bundle that could be read. The page “About this viewer” names the reason.",
   },
+  desktop: {
+    startTitle: "Your library is empty",
+    startText:
+      "Add a folder with OKF bundles or a bundle as a zip file from this computer. The viewer reads them where they lie and never changes them.",
+    addFolder: "Add a folder",
+    addZip: "Add a zip file",
+    loadExamples: "Load the examples",
+    added: "Added. The viewer reads the source now.",
+    failed: "That did not work.",
+    examplesText: "Or start with the example bundles and the documentation of the viewer.",
+  },
   libraryHome: {
     library: "Library",
     pages: "Pages",

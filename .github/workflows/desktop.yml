@@ -1,0 +1,53 @@
+# The desktop application for macOS: an unsigned dmg for Apple silicon and
+# one for Intel, built on a macOS runner and kept as an artifact of the run.
+# The app is built from apps/desktop, which is not part of the npm
+# workspace and has its own lock file.
+name: Desktop
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, desktop-app]
+    paths:
+      - "apps/desktop/**"
+      - "apps/bundle-viewer/**"
+      - "packages/**"
+      - ".github/workflows/desktop.yml"
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+      - run: npm ci
+        working-directory: apps/desktop
+      - run: npm run typecheck
+        working-directory: apps/desktop
+      - run: npm run dist
+        working-directory: apps/desktop
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+          # No certificate: the dmg stays unsigned.
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: okf-viewer-macos
+          path: apps/desktop/release/*.dmg
+          if-no-files-found: error
+          retention-days: 14

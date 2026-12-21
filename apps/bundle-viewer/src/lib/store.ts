@@ -6,6 +6,7 @@ import {
   parseSourceList,
   sourceEntry,
 } from "@okfmono/okf-sources/source";
+import { slugify } from "@okfmono/okf/slug";
 import type { Config } from "./config";
 import { outlineFolders } from "./folders";
 
@@ -291,4 +292,54 @@ export function deleteSource(config: Config, id: string): void {
     stored,
     stored.sources.filter((s) => s.id !== id),
   );
+}
+
+/**
+ * Adds a directory or a zip file of this computer as a source, as the
+ * desktop application does after its file dialog. A zip file is one bundle,
+ * a directory one bundle or a collection (`isBundleDirectory`). A path that
+ * is a source already is not added twice. The id comes from the name of the
+ * file, with a number where it is taken.
+ */
+export function saveLocalSource(config: Config, file: string): Source {
+  const where = path.resolve(/*turbopackIgnore: true*/ file);
+  const stored = forChange(config);
+  const same = stored.sources.find(
+    (s) =>
+      (s.kind === "directory" && path.resolve(config.data, s.directory) === where) ||
+      (s.kind === "zip" && path.resolve(config.data, s.file) === where),
+  );
+  if (same) return same;
+  const zip = /\.zip$/i.test(where);
+  const name = slugify(path.basename(where, zip ? path.extname(where) : ""), 30) || "source";
+  const taken = new Set(stored.sources.map((s) => s.id));
+  let id = name;
+  for (let n = 2; taken.has(id); n++) id = `${name}-${n}`;
+  const entry = zip
+    ? { id, kind: "zip", file: where }
+    : {
+        id,
+        kind: "directory",
+        directory: where,
+        layout: isBundleDirectory(where) ? "bundle" : "collection",
+      };
+  const checked = checkSource(entry);
+  if (!checked.ok) throw new SourceRejected(400, checked.reason);
+  const sources = [...stored.sources, checked.source];
+  const again = parseSourceList(JSON.stringify({ sources: sources.map(sourceEntry) }));
+  if (again.errors.length > 0) throw new SourceRejected(409, again.errors[0]);
+  write(config, stored, sources);
+  return checked.source;
+}
+
+/**
+ * Puts the library of the examples in place of an empty library, with its
+ * paths made absolute against its own directory, as the desktop
+ * application offers on its first start.
+ */
+export function seedExamples(config: Config, libraryFile: string): void {
+  const stored = forChange(config);
+  if (stored.sources.length > 0) throw new SourceRejected(409, "The library is not empty.");
+  const text = fs.readFileSync(/*turbopackIgnore: true*/ libraryFile, "utf8");
+  writeWhole(config.file, seeded(text, path.dirname(libraryFile)));
 }

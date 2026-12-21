@@ -1,0 +1,38 @@
+# Packaging of the OKF Viewer for the desktop. `npm run dist` builds the
+# viewer and the shell first (scripts/build.mjs), then the app.
+appId: md.okf.viewer
+productName: OKF Viewer
+copyright: Apache-2.0
+directories:
+  output: release
+  buildResources: resources
+files:
+  - dist/**
+  - package.json
+extraResources:
+  # The standalone output of the viewer and the MCP server over stdio.
+  - from: build/server
+    to: server
+  # Its node_modules, which electron-builder leaves out of the entry above.
+  - from: build/server/node_modules
+    to: server/node_modules
+    filter: ["**/*"]
+  # The examples and the documentation the start page offers to load.
+  - from: ../../examples
+    to: library/examples
+  - from: ../../faulty-examples
+    to: library/faulty-examples
+  - from: ../../manuals
+    to: library/manuals
+asar: true
+mac:
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+  category: public.app-category.productivity
+  # Unsigned for now (decision 109); macOS asks once in Privacy and Security.
+  identity: null
+linux:
+  executableName: okf-viewer
+  target: [dir]
+publish: null

@@ -13,7 +13,16 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { BrowserWindow, Menu, app, dialog, protocol, shell, utilityProcess } from "electron";
+import {
+  BrowserWindow,
+  Menu,
+  app,
+  dialog,
+  ipcMain,
+  protocol,
+  shell,
+  utilityProcess,
+} from "electron";
 import { HOST, ORIGIN, SCHEME, forward } from "./bridge";
 import { CookieJar } from "./cookies";
 
@@ -54,6 +63,26 @@ function dataDirectory(): string {
   return process.env.OKF_DATA?.trim() || path.join(app.getPath("userData"), "data");
 }
 
+/** Where the examples lie: inside the application, or in the repository during development. */
+function examplesLibrary(): string {
+  return app.isPackaged
+    ? path.join(process.resourcesPath, "library", "examples", "library.json")
+    : path.join(__dirname, "..", "..", "..", "examples", "library.json");
+}
+
+/**
+ * On the first start, without a library and without one named in the
+ * environment, an empty library: the start page then offers to add a
+ * folder, a zip file or the examples.
+ */
+function seedEmptyLibrary(data: string): void {
+  const file = path.join(data, "library.json");
+  if (process.env.OKF_LIBRARY || process.env.OKF_BUNDLE || fs.existsSync(file)) return;
+  fs.writeFileSync(file, `${JSON.stringify({ sources: [], folders: [] }, null, 2)}\n`, {
+    mode: 0o600,
+  });
+}
+
 /** Starts the viewer and resolves when it listens on its socket. */
 function startViewer(socket: string): Promise<void> {
   const appDir = path.join(serverDirectory(), "apps", "bundle-viewer");
@@ -68,6 +97,7 @@ function startViewer(socket: string): Promise<void> {
     // What the agents page shows as the command of the MCP server over stdio.
     OKF_DESKTOP_COMMAND: process.execPath,
     OKF_DESKTOP_MCP: path.join(serverDirectory(), "mcp-stdio.cjs"),
+    OKF_DESKTOP_EXAMPLES: examplesLibrary(),
     NODE_ENV: "production",
   };
   for (const name of PASSED_ON) {
@@ -78,6 +108,9 @@ function startViewer(socket: string): Promise<void> {
     if (name.startsWith("OKF_SOURCE_") && value) env[name] = value;
   }
   fs.mkdirSync(env.OKF_DATA, { recursive: true });
+  seedEmptyLibrary(env.OKF_DATA);
+  // The viewer looks for changes of the library every few seconds, not every minute.
+  env.OKF_REFRESH_SECONDS ??= "5";
 
   const child = utilityProcess.fork(path.join(__dirname, "host.cjs"), [], {
     env,
@@ -115,6 +148,7 @@ function openWindow(): BrowserWindow {
       contextIsolation: true,
       sandbox: true,
       nodeIntegration: false,
+      preload: path.join(__dirname, "preload.cjs"),
     },
   });
   window.once("ready-to-show", () => window.show());
@@ -137,6 +171,20 @@ function openWindow(): BrowserWindow {
 function openOutside(url: string): void {
   if (/^(https?|mailto):/i.test(url)) void shell.openExternal(url);
 }
+
+// The file dialog, for the pages of the viewer only.
+ipcMain.handle("okf:choose", async (event, kind: unknown) => {
+  if (!event.senderFrame?.url.startsWith(`${ORIGIN}/`)) return null;
+  const window = BrowserWindow.fromWebContents(event.sender);
+  const options: Electron.OpenDialogOptions =
+    kind === "zip"
+      ? { properties: ["openFile"], filters: [{ name: "Zip", extensions: ["zip"] }] }
+      : { properties: ["openDirectory"] };
+  const result = window
+    ? await dialog.showOpenDialog(window, options)
+    : await dialog.showOpenDialog(options);
+  return result.canceled ? null : (result.filePaths[0] ?? null);
+});
 
 app.on("window-all-closed", () => app.quit());
 
@@ -162,6 +210,7 @@ app.whenReady().then(async () => {
   try {
     await startViewer(socket);
   } catch (error) {
+    console.error("The viewer could not start:", error);
     dialog.showErrorBox("OKF Viewer", `The viewer could not start.\n\n${String(error)}`);
     app.quit();
     return;

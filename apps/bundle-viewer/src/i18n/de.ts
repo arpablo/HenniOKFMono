@@ -133,6 +133,17 @@ export const de: Texts = {
     emptyText:
       "Die Bibliotheksdatei nennt keine Quelle mit einem lesbaren Bundle. Die Seite „Über diesen Viewer“ nennt den Grund.",
   },
+  desktop: {
+    startTitle: "Deine Bibliothek ist leer",
+    startText:
+      "Füge einen Ordner mit OKF-Bundles oder ein Bundle als Zip-Datei von diesem Computer hinzu. Der Viewer liest sie dort, wo sie liegen, und ändert sie nie.",
+    addFolder: "Ordner hinzufügen",
+    addZip: "Zip-Datei hinzufügen",
+    loadExamples: "Beispiele laden",
+    added: "Hinzugefügt. Der Viewer liest die Quelle jetzt.",
+    failed: "Das hat nicht geklappt.",
+    examplesText: "Oder beginne mit den Beispiel-Bundles und der Dokumentation des Viewers.",
+  },
   libraryHome: {
     library: "Bibliothek",
     pages: "Seiten",

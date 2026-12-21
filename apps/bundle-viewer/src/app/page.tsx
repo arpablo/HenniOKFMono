@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { format } from "@okfmono/okf-react/i18n";
-import { EmptyNotice, NotConfiguredNotice } from "../components/notices";
+import { isDesktop } from "@okfmono/okf-next/instance";
+import { DesktopEmptyNotice, EmptyNotice, NotConfiguredNotice } from "../components/notices";
 import { Panorama } from "../components/panorama";
 import { PlayArt } from "../components/play-art";
 import { BundleGrid, FolderGrid } from "../components/tiles";
@@ -77,7 +78,7 @@ export default async function StartPage({
         </div>
       )}
       <section className="mx-auto max-w-okf-page px-4 pb-10 md:px-6">
-        {n === 0 && <EmptyNotice t={t} />}
+        {n === 0 && (isDesktop() ? <DesktopEmptyNotice t={t} /> : <EmptyNotice t={t} />)}
         {roots.length > 0 && !all && (
           <>
             <div className="okf-part">

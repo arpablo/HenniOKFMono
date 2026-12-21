@@ -19,8 +19,15 @@ graph needs WebGL, which Xvfb lacks. MCP over stdio
 `ELECTRON_RUN_AS_NODE=1`, with `OKF_API_KEY` as that agent (comment tools
 included), without a key as a guest that reads. `/users` is the page
 Agents in the desktop mode: agents with a name only, their keys, and the
-configuration for a client to copy. Open: file dialogs, the start screen,
-the dmg, tests against Electron, the manual page.
+configuration for a client to copy. On the first start the library is
+empty and the start page offers the file dialog for a folder or a zip file
+and the examples, which ship inside the app (`saveLocalSource`,
+`seedExamples`, `desktop-actions.ts`, the preload script). The page of the
+sources has the same buttons. `npm run dist` packs the app with
+electron-builder (`electron-builder.yml`, icon in `resources/`); the
+workflow `Desktop` builds the unsigned dmg for arm64 and x64 on a macOS
+runner. The packed app ran on Linux. Open: a run on macOS, tests against
+Electron, the manual page.
 
 ## 2026-12-21: bundles visible by default, `VISIBILITY_STRICT`
 

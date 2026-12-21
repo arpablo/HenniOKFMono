@@ -24,7 +24,28 @@ npm ci
 npm run build        # next build of the viewer, then the shell
 npm run build:main   # the shell alone, on an existing next build
 npm start
+npm run dist         # everything, then the app in release/
 ```
+
+On macOS `npm run dist` makes an unsigned dmg for Apple silicon and one for
+Intel. The workflow `Desktop` builds them on a macOS runner and keeps them as
+an artifact of the run. macOS opens an unsigned app only after you allow it
+once under Privacy and Security in the system settings.
+
+## The first start
+
+Without a library the start page offers to add a folder of bundles or a zip
+file through the file dialog, or to load the examples and the documentation,
+which ship inside the app.
+
+## Agents
+
+The page Agents creates an agent and its API key and shows the configuration
+for an MCP client. The client starts the MCP server itself, over stdio, with
+the binary of the app as plain Node (`ELECTRON_RUN_AS_NODE=1`) and the script
+`mcp-stdio.cjs` of the app. With `OKF_API_KEY` it acts as that agent and may
+comment, without a key it only reads. It reads the index the app built and
+works while the app is closed.
 
 For development, the shell passes `OKF_LIBRARY`, `OKF_BUNDLE`, `OKF_DATA`
 and `OKF_STYLE` on to the viewer:

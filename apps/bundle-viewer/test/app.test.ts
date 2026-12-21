@@ -54,6 +54,8 @@ import {
   SourceRejected,
   deleteSource,
   saveGitSource,
+  saveLocalSource,
+  seedExamples,
   seeded,
   storedSources,
 } from "../src/lib/store";
@@ -642,6 +644,44 @@ describe("the library in the data directory", () => {
     expect(storedSources(config).sources.map((s) => s.id)).toEqual(["shelf", "lamp", "docs"]);
     deleteSource(config, "lamp");
     expect(storedSources(config).sources.map((s) => s.id)).toEqual(["shelf", "docs"]);
+  });
+
+  it("adds a folder or a zip file of this computer once, as the desktop application does", async () => {
+    const dir = await library();
+    await currentLibrary();
+    const config = readConfig();
+    const notes = saveLocalSource(config, path.join(dir, "bundles", "notes"));
+    expect(notes).toEqual({
+      id: "notes",
+      kind: "directory",
+      directory: path.join(dir, "bundles", "notes"),
+      layout: "bundle",
+    });
+    const shelf = saveLocalSource(config, path.join(dir, "bundles"));
+    expect(shelf.id).toBe("shelf");
+    const lamp = saveLocalSource(config, path.join(dir, "lamp.zip"));
+    expect(lamp.id).toBe("lamp");
+    fs.mkdirSync(path.join(dir, "other"));
+    fs.copyFileSync(path.join(dir, "lamp.zip"), path.join(dir, "other", "lamp.zip"));
+    expect(saveLocalSource(config, path.join(dir, "other", "lamp.zip")).id).toBe("lamp-2");
+    expect(storedSources(config).sources.map((s) => s.id)).toEqual([
+      "shelf",
+      "lamp",
+      "notes",
+      "lamp-2",
+    ]);
+    expect(() => seedExamples(config, path.join(dir, "library.json"))).toThrow(SourceRejected);
+  });
+
+  it("puts the examples in place of an empty library", async () => {
+    const dir = await library();
+    await currentLibrary();
+    const config = readConfig();
+    fs.writeFileSync(config.file, JSON.stringify({ sources: [], folders: [] }));
+    seedExamples(config, path.join(dir, "library.json"));
+    const after = storedSources(config).sources;
+    expect(after.map((s) => s.id)).toEqual(["shelf", "lamp"]);
+    expect(after[0]).toMatchObject({ directory: path.join(dir, "bundles") });
   });
 
   it("refuses what does not hold and leaves the file as it is", async () => {
