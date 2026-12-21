@@ -3,6 +3,15 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-21: bundles visible by default, `VISIBILITY_STRICT`
+
+A bundle the admin has not set is seen by everyone; the admin hides it on
+`/settings/visibility` (decision 108, determination II). With
+`VISIBILITY_STRICT=true` a new bundle stays with the admins until an admin
+releases it, as since 2026-12-19. The settings page says which rule
+applies. The documentation, the series, `README.md`, `INSTALL.md` and the
+Compose file for a VPS say so.
+
 ## 2026-12-20: badges and buttons in the layout editor
 
 The editor of a custom variant has a fifth tab, Badges and buttons

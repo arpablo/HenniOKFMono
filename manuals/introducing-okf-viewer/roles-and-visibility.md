@@ -3,7 +3,7 @@ type: Article
 title: "My Library Was Open to Everyone. Then It Needed Doors."
 description: "Part 3 of 5. How the OKF Viewer learned who is reading, with four roles, a user management, comments right at the paragraph they mean, and a level of visibility for every bundle."
 tags: [okf, accounts, roles, users, comments, visibility, access, series]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T15:45:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-21T12:30:00Z" }
 ---
 
 ![A brushed steel key cabinet with its door open, three keys with walnut tags hanging inside and a fourth lying in front of it](images/photo-keys.jpg)
@@ -162,12 +162,13 @@ bundle. The admin chooses it on one settings page.
 
 ![Which of the four roles sees a bundle at each of the three levels](images/infographic-visibility.png)
 
-A new bundle starts at Admins only. Nothing reaches a reader by
-accident: a bundle that comes into the library, from a new source or a
-new folder in a Git repository, waits until an admin releases it. I
-first had it the other way round, with Everyone as the start, and
-noticed that a library then shows whatever lands in it before anyone
-has looked. Users and agents always see the same bundles. That way an
+A new bundle starts at Everyone. A library is there to be read, so a
+bundle that comes into it, from a new source or a new folder in a Git
+repository, reaches its readers at once. An admin hides what not
+everyone should see. For a library where nothing may reach a reader
+before someone has looked, one setting, `VISIBILITY_STRICT`, turns this
+round. Then a new bundle starts at Admins only and waits until an admin
+releases it. Users and agents always see the same bundles. That way an
 agent never knows more than the people it works for.
 
 # Hidden means gone

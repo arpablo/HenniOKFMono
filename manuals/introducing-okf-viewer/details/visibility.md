@@ -3,7 +3,7 @@ type: Guide
 title: Visibility of bundles
 description: The three levels of visibility of a bundle, what a hidden bundle means for guests, users and agents, and what guests may do beyond reading.
 tags: [visibility, access, guests, bundles, admin]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T15:45:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-21T12:30:00Z" }
 ---
 
 # Three levels
@@ -20,10 +20,15 @@ An admin chooses it at `/settings/visibility`, under the gear and
 
 ![The visibility of bundles, one bundle set to Admins only](../images/visibility.png)
 
-A new bundle starts at Admins only. Guests, users and agents see it once
-an admin releases it here, at Everyone or at Signed-in accounts. Users
-and agents always see the same bundles, and an admin sees every bundle.
-A change applies with the next page anyone opens.
+A new bundle starts at Everyone. An admin hides it here, at Signed-in
+accounts or at Admins only. Users and agents always see the same
+bundles, and an admin sees every bundle. A change applies with the next
+page anyone opens.
+
+With the setting `VISIBILITY_STRICT=true` the viewer is strict. A new
+bundle then starts at Admins only, and guests, users and agents see it
+once an admin releases it. A level an admin saved stays as it is when
+the setting changes.
 
 # What hidden means
 
@@ -43,10 +48,8 @@ The levels stand in the file `visibility.json` in the data directory of
 the viewer. It names a bundle by its source and directory, so a bundle
 keeps its level when its slug changes. The file belongs in the backup.
 
-A viewer from the time when Everyone was the start keeps its bundles
-visible as they were: at its first start with the new rule it writes the
-level of each bundle it holds into the file, Everyone where nothing was
-set. Only the bundles that come later start at Admins only.
+When the file cannot be read, every bundle is seen by the admins only
+until it is in order again.
 
 # What guests may beyond reading
 

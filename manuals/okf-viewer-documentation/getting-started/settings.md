@@ -3,7 +3,7 @@ type: Guide
 title: Settings
 description: Every variable of the viewer and of the Compose files, and what lies in the data directory.
 tags: [settings, environment, data-directory]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T12:30:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-21T12:30:00Z" }
 ---
 
 # One list for everything
@@ -40,6 +40,7 @@ guess.
 | `OKF_SIGN_UP` | who may create an account: `off` (only the admin, the default), `approval` (anyone with a confirmed address, after an admin approves it) or `open` (anyone with a confirmed address) |
 | `OKF_CAPTCHA` | `turnstile` or `hcaptcha`, a check against bots in front of signing up and a forgotten password, with `OKF_CAPTCHA_SITE_KEY` and `OKF_CAPTCHA_SECRET` from the service |
 | `OKF_REFRESH_SECONDS` | how often the viewer looks for changed sources; 60 by default, at least 5 |
+| `VISIBILITY_STRICT` | `true` makes the viewer strict: a new bundle is seen by the admins only until an admin releases it. Otherwise a new bundle is seen by everyone until an admin hides it |
 | `OKF_STYLE` | the style variant while the admin has chosen none: `okf`, `playful` for Playground, or the name of a custom variant |
 | `OKF_SOURCE_...` | the token of a private Git source, named in the source; never written into the library |
 

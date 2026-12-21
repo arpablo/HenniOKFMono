@@ -80,13 +80,16 @@ export const en = {
   },
   visibilitySettings: {
     title: "Visibility of bundles",
-    text: "Here you decide which bundles guests and signed-in accounts see. A new bundle is seen by the admins only, until you release it here. Users and agents see the same. As an admin you always see every bundle. A bundle that someone may not see is missing for them everywhere: on the start page, in the folders, the search, the tags, the graph, the comments, MCP and the plugins.",
+    text: "Here you decide which bundles guests and signed-in accounts see. Users and agents see the same. As an admin you always see every bundle. A bundle that someone may not see is missing for them everywhere: on the start page, in the folders, the search, the tags, the graph, the comments, MCP and the plugins.",
     levels: { everyone: "Everyone", "signed-in": "Signed-in accounts", admin: "Admins only" },
     levelTexts: {
       everyone: "guests, users, agents and admins.",
       "signed-in": "users, agents and admins, not guests.",
-      admin: "only admins. Every bundle stands here until you release it.",
+      admin: "only admins.",
     },
+    newOpen: "A new bundle is seen by everyone, until you hide it here.",
+    newStrict:
+      "This installation is strict (VISIBILITY_STRICT): a new bundle is seen by the admins only, until you release it here.",
     levelLabel: "Who sees {name}",
     count: "{released} of {total} bundles are released.",
     save: "Save",

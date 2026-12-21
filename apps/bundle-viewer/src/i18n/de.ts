@@ -81,13 +81,16 @@ export const de: Texts = {
   },
   visibilitySettings: {
     title: "Sichtbarkeit der Bundles",
-    text: "Hier legst du fest, welche Bundles Gäste und angemeldete Konten sehen. Ein neues Bundle sehen zunächst nur Admins, bis du es hier freigibst. Benutzer und Agenten sehen dasselbe. Als Admin siehst du immer alle Bundles. Ein Bundle, das jemand nicht sehen darf, fehlt für ihn überall: auf der Startseite, in den Ordnern, der Suche, den Tags, dem Graphen, den Kommentaren, bei MCP und den Plugins.",
+    text: "Hier legst du fest, welche Bundles Gäste und angemeldete Konten sehen. Benutzer und Agenten sehen dasselbe. Als Admin siehst du immer alle Bundles. Ein Bundle, das jemand nicht sehen darf, fehlt für ihn überall: auf der Startseite, in den Ordnern, der Suche, den Tags, dem Graphen, den Kommentaren, bei MCP und den Plugins.",
     levels: { everyone: "Alle", "signed-in": "Angemeldete Konten", admin: "Nur Admins" },
     levelTexts: {
       everyone: "Gäste, Benutzer, Agenten und Admins.",
       "signed-in": "Benutzer, Agenten und Admins, keine Gäste.",
-      admin: "nur Admins. So steht jedes Bundle, bis du es freigibst.",
+      admin: "nur Admins.",
     },
+    newOpen: "Ein neues Bundle sehen alle, bis du es hier verbirgst.",
+    newStrict:
+      "Diese Installation ist streng eingestellt (VISIBILITY_STRICT): Ein neues Bundle sehen zunächst nur Admins, bis du es hier freigibst.",
     levelLabel: "Wer {name} sieht",
     count: "{released} von {total} Bundles sind freigegeben.",
     save: "Speichern",
