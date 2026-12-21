@@ -1,11 +1,13 @@
 # Concept: the OKF Viewer as a desktop application (Electron)
 
 Status: proposal, 2026-12-21, on top of `3e4dfd3`. Nothing here is built yet.
-The open questions for the user are in section 11.
+The user answered the questions of section 11 on 2026-12-21; the concept
+follows those answers.
 
 ## 1. Goal
 
-A desktop application for macOS (later Windows and Linux) that does what the
+A desktop application named **OKF Viewer**, for macOS first (Windows and
+Linux later, if at all), that does what the
 OKF Viewer of `apps/bundle-viewer` does, for one person on one computer:
 
 - The person at the computer is always the admin. There is no sign-in, no
@@ -123,9 +125,13 @@ Other programs on the same computer can.
 - **Agents** come with an API key, as today: `identify()` is unchanged for
   them, MCP keeps its limits per agent account.
 - **Requests without key or token** (a browser tab on the same computer,
-  another program) are guests. Proposal for desktop mode: a guest may read
-  nothing, so that the library is not open to every local program
-  (question 11.1). `GUEST` of `roles.ts` would then be empty in desktop mode.
+  another program, a local agent without key) are guests, and a guest may
+  read (decided, 11.1): the pages, the API and the read tools of MCP. So a
+  local agent can start without a key. In desktop mode the MCP route
+  therefore accepts a request without key as a guest with the permission
+  `read` only: it gets the reading tools and none of the comment tools, and
+  it sees only bundles at the level `everyone`. A guest has one shared
+  request limit for MCP. Commenting over MCP still needs an agent key.
 - Requests whose `Host` header is not `127.0.0.1:<port>` or
   `localhost:<port>` are refused, against DNS rebinding from a web page in a
   browser.
@@ -139,7 +145,7 @@ Other programs on the same computer can.
 | `OKF_SETUP_TOKEN`, the first admin from the form | not needed: the owner is created at the first launch |
 | `OKF_SIGN_UP`, e-mail (`OKF_SMTP_*`), captcha | ignored, always off |
 | `OKF_TRUSTED_ORIGINS`, sign-in limits | not needed; the limits of MCP stay |
-| `/settings/access` (what guests may) | hidden; guests have no access (11.1) |
+| `/settings/access` (what guests may) | kept: the admin decides whether keyless local programs may also read comments (11.1) |
 | Welcome cookie of `proxy.ts` | replaced by "first launch" (the welcome page once, then remembered in the data directory) |
 | `/account`: password, passkeys, sign out | only the name and the language remain |
 
@@ -172,15 +178,19 @@ again, `llms.txt`, `agents.md`, `openapi.json`, MCP.
 ### 6.2 Adapted
 
 - **Visibility** (`/settings/visibility`): there is only one person, so the
-  levels mean something else: `signed-in` becomes "visible to agents",
-  `admin` becomes "only me". `everyone` falls together with `signed-in`
-  because guests read nothing (11.1). Labels change in both label sets.
+  levels get new labels in both label sets: `everyone` becomes "every
+  program on this computer", `signed-in` becomes "agents with a key",
+  `admin` becomes "only me". The default stays `everyone`
+  (decision 108), so a keyless local agent sees a new bundle until the
+  owner hides it.
 - **Sources** (`/settings/sources`): a directory or zip source is picked
   with the file dialog of the system instead of typing a path; the path is
   stored absolute. Git sources need the program `git` (section 8).
 - **Folder images**: upload as today; also by dropping an image on the tile.
-- **First launch**: an empty library with a start screen "Add a folder of
-  bundles", "Open a bundle", "Load the examples" (11.4).
+- **First launch** (decided, 11.4): an empty library with a start screen
+  "Add a folder of bundles", "Open a bundle", "Load the examples". The
+  examples and the documentation bundles ship inside the app, and the last
+  button seeds the library from a library file with absolute paths to them.
 
 ### 6.3 Added by the shell
 
@@ -190,8 +200,10 @@ again, `llms.txt`, `agents.md`, `openapi.json`, MCP.
 - Dropping a folder or a zip on the window adds it as a source.
 - Open a `.zip` bundle from the Finder with the app (file association,
   later).
-- Optional later: auto update (electron-updater), a tray icon that keeps
-  the MCP server running while the window is closed (11.3).
+- Optional later: auto update (electron-updater).
+- No tray and no background server (decided, 11.3): closing the last
+  window quits the app on macOS too, and with it the MCP server. An agent
+  reaches MCP only while the viewer is open.
 
 ## 7. Native modules and size
 
@@ -205,8 +217,9 @@ The server uses two native modules:
   only for Linux (`outputFileTracingIncludes` for `/mcp`). The desktop build
   needs the darwin binding in that list.
 
-Proposal: the first version ships without the semantic search; it is added
-in a later step as an option that downloads the model on request (11.2).
+Decided (11.2): the first version ships without the semantic search and
+without `onnxruntime-node`; it is added in a later step as an option that
+downloads the model on request.
 
 Both modules go into `asarUnpack`, so that Node can load them from disk.
 
@@ -233,7 +246,8 @@ Both modules go into `asarUnpack`, so that Node can load them from disk.
 | Path | Content |
 | --- | --- |
 | `apps/desktop/` (new) | the Electron shell: `src/main.ts` (server process, window, header of the owner, menus, dialogs), `src/preferences.ts`, `electron-builder.yml`, the build script that runs `next build` of `apps/bundle-viewer` and copies the standalone output, icons |
-| `packages/okf-accounts` | the owner: `configureOwner({ token })`, the third way in `identify()`, `via: "owner"`, the owner protected like the last admin; the empty `GUEST` in desktop mode |
+| `packages/okf-accounts` | the owner: `configureOwner({ token })`, the third way in `identify()`, `via: "owner"`, the owner protected like the last admin |
+| `packages/okf-mcp`, `okf-next/mcp-route` | in desktop mode a request without key is served as a guest: read tools only, scope `everyone`, one shared limit |
 | `packages/okf-next` | `OKF_MODE` in `configureInstance()`, the owner created at start, the account pages without passwords in desktop mode, `UsersPage` with agents only |
 | `apps/bundle-viewer` | the header without sign-in, the hidden pages (404), the new labels in `i18n/en.ts` and `i18n/de.ts`, the `Host` check, the darwin binding in `next.config.ts` |
 | `manuals/okf-viewer-documentation` | a page on the desktop application, its log entry |
@@ -242,43 +256,39 @@ Both modules go into `asarUnpack`, so that Node can load them from disk.
 `apps/desktop` imports nothing of the packages: it only starts the built
 server. So the layers of `context/package-graph.md` stay as they are.
 
-Packaging with electron-builder (dmg for macOS, arm64 and x64; later nsis
-for Windows and AppImage for Linux). macOS needs signing and notarization
-with a Developer ID, or the app opens only after a confirmation in the
-system settings (11.5).
+Packaging with electron-builder: a dmg for macOS, arm64 and x64 (decided,
+11.5: macOS first). The first versions are unsigned: macOS then opens the
+app only after the person allows it once in the system settings (Privacy
+and Security). Signing and notarization with an Apple Developer ID can be
+added later without changing the app.
 
 ## 10. Steps
 
 | Step | Deliverable | Engineering days |
 | --- | --- | ---: |
 | D0 | Spike: `apps/desktop` starts the standalone server in a utility process and shows it in a window; `better-sqlite3` rebuilt for Electron; runs on macOS with the example library | 1–2 |
-| D1 | Desktop mode and owner: `OKF_MODE`, `OKF_OWNER_TOKEN`, the header from the main process, the owner created at start, sign-in pages off, `Host` check, guests read nothing; tests in `okf-accounts` and `okf-next` | 2–3 |
+| D1 | Desktop mode and owner: `OKF_MODE`, `OKF_OWNER_TOKEN`, the header from the main process, the owner created at start, sign-in pages off, `Host` check, MCP for keyless guests (read only); tests in `okf-accounts`, `okf-mcp` and `okf-next` | 2–3 |
 | D2 | Agent management: `/users` as Agents, agent without e-mail, the MCP address with the fixed port, the visibility labels | 1–2 |
 | D3 | Shell features: file dialogs for sources, drop of folders and zips, menus, external links, downloads, first launch, preferences, `git` check, tokens in the keychain | 2–3 |
-| D4 | Packaging: electron-builder, dmg for arm64 and x64, signing and notarization, CI job that builds the app | 2–3 |
+| D4 | Packaging: electron-builder, unsigned dmg for arm64 and x64, CI job on a macOS runner that builds the app | 1–2 |
 | D5 | Tests and documentation: Playwright against Electron (`_electron.launch`), the manual page, `context/` | 1–2 |
-| D6 (optional) | Semantic search as a download, auto update, tray with MCP in the background, Windows and Linux | 3–5 |
+| D6 (optional) | Semantic search as a download, auto update, signing and notarization, Windows and Linux | 3–5 |
 
-About 9–15 days through D5 for one developer.
+About 8–14 days through D5 for one developer.
 
-## 11. Questions for the user
+## 11. Decisions of the user (2026-12-21)
 
-1. **Guests:** may a program on the same computer read the library without
-   an API key (as a guest in the web application), or does desktop mode
-   allow only the window and agents with a key? Proposal: only the window
-   and agents.
-2. **Semantic search** in the first version, or later as an option?
-   Proposal: later; it makes the app much larger.
-3. **Background:** should the MCP server keep running when the window is
-   closed (tray icon), so that agents can work while the viewer is not
-   open? Proposal: not in the first version; closing the window quits.
-4. **First launch:** empty library with a start screen, or the example
-   library and the documentation bundles loaded at once? Proposal: start
-   screen with a button "Load the examples".
-5. **Platforms and signing:** macOS only at first? Is there an Apple
-   Developer ID for signing and notarization?
-6. **Name:** "OKF Viewer" like the web application, or its own name for the
-   desktop app?
+1. **Guests:** yes, programs on the same computer may read without an API
+   key, over the pages, the API and MCP (section 4.2). Writing comments
+   still needs an agent key.
+2. **Semantic search:** later, not in the first version (section 7).
+3. **Background:** no. Closing the window quits the app and the MCP server
+   (section 6.3).
+4. **First launch:** an empty library with a start screen and a button
+   "Load the examples", as proposed (section 6.2).
+5. **Platforms:** macOS first. Nothing was said about an Apple Developer
+   ID, so the first versions are unsigned (section 9).
+6. **Name:** "OKF Viewer", like the web application.
 
 ## 12. Risks
 
@@ -289,7 +299,7 @@ About 9–15 days through D5 for one developer.
   spike D0 shows whether the standalone server runs there unchanged; the
   fallback is a child process with `ELECTRON_RUN_AS_NODE=1`.
 - **Header of the owner:** a request the main process does not see (none is
-  known today) would arrive as a guest and be refused. The spike checks
+  known today) would arrive as a guest: it could read, but not act as admin. The spike checks
   server actions, image requests, the page data and the downloads.
 - **Size:** Electron plus Next.js standalone is around 150–250 MB before the
   semantic search. Acceptable for a desktop tool, but worth measuring in D0.
