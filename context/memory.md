@@ -424,3 +424,13 @@ moves, such as a line number. Count it from the file instead. The check
 on `main` failed because one line of front matter added to the fina
 bundles moved an embed in `mcp.test.ts` from line 21 to line 22. Run
 `npm run check` before pushing a change of `examples/`.
+
+## 2026-12-21. The desktop app and the links of Turbopack
+
+Turbopack loads external modules such as `better-sqlite3` through links in
+`.next/node_modules` (`better-sqlite3-<hash>`). `fs.cpSync` turns a
+relative link into an absolute one unless `verbatimSymlinks` is set, so
+the packed app pointed to the build machine and failed on every other
+Mac with "Failed to load external module". A test of the packed app on
+the machine that built it does not see this: move `.next/standalone`
+and `apps/desktop/build` aside first.

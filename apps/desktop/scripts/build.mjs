@@ -70,12 +70,38 @@ for (const file of ["server.js", "package.json"]) {
 }
 fs.cpSync(path.join(STANDALONE, "apps/bundle-viewer/.next"), path.join(app, ".next"), {
   recursive: true,
-  dereference: true,
+  verbatimSymlinks: true,
 });
+keepLinksInside(path.join(app, ".next/node_modules"));
 fs.cpSync(path.join(VIEWER, ".next/static"), path.join(app, ".next/static"), {
   recursive: true,
 });
 fs.cpSync(path.join(VIEWER, "public"), path.join(app, "public"), { recursive: true });
+
+/**
+ * Turbopack loads the external modules through links in `.next/node_modules`,
+ * such as `better-sqlite3-<hash>` to `../../../../node_modules/better-sqlite3`.
+ * They stay relative, so that they hold on every computer. A link to a module
+ * that the app leaves out is removed.
+ */
+function keepLinksInside(directory) {
+  if (!fs.existsSync(directory)) return;
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const file = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      keepLinksInside(file);
+      continue;
+    }
+    if (!entry.isSymbolicLink()) continue;
+    const target = fs.readlinkSync(file);
+    const resolved = path.resolve(directory, target);
+    if (path.isAbsolute(target) || !resolved.startsWith(SERVER + path.sep)) {
+      console.error(`The link ${file} points outside the app: ${target}`);
+      process.exit(1);
+    }
+    if (!fs.existsSync(resolved)) fs.rmSync(file);
+  }
+}
 
 console.log("Bundling the main process and the host ...");
 await build({
