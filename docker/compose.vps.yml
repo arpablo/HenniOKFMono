@@ -45,6 +45,9 @@ services:
       OKF_AUTH_SECRET: ${OKF_AUTH_SECRET:-}
       OKF_STYLE: ${OKF_STYLE:-}
       OKF_VISIBILITY_STRICT: ${OKF_VISIBILITY_STRICT:-}
+      # true: /mcp serves reading without an API key, as a guest sees it.
+      OKF_MCP_PUBLIC: ${OKF_MCP_PUBLIC:-}
+      OKF_MCP_GUEST_LIMIT: ${OKF_MCP_GUEST_LIMIT:-}
       OKF_REFRESH_SECONDS: ${OKF_REFRESH_SECONDS:-60}
       OKF_SIGN_IN_LIMIT: ${OKF_SIGN_IN_LIMIT:-30}
       # Further origins from which a browser may sign in, separated by

@@ -693,6 +693,14 @@ On 2026-12-06:
     keeps its removal of the reading history. Asked about the VPS, the
     user: "alle bundles auf dem VPS sollen sichtbar sein. Den VPS auch
     aktualisieren". Determination II.
+109. **MCP reads without a key, on request** (2026-12-21). The user: "Ich
+    möchte, dass lesende MCP Zugriffe auch ohne Token funktionieren. Wie
+    bei OKF_VISIBILITY_STRICT soll das aber einstellbar sein." The name
+    `OKF_MCP_PUBLIC` the user confirmed ("der name passt"). With
+    `OKF_MCP_PUBLIC=true` a request to `/mcp` without an `Authorization`
+    header is served as a guest: the bundles of the level everyone, the
+    reading tools, no comment tools. Without the setting nothing changes.
+    Determination IJ.
 
 ## Determined by Claude, confirmed
 
@@ -2701,3 +2709,14 @@ The next determination gets the letters HA.
   bundle from all but the admins, strict or not, so that a broken file
   never opens what an admin hid. The settling of a file of version 1 is
   kept as it was.
+- **IJ. MCP without a key** (2026-12-21, unconfirmed). Decision 109. Only
+  a request with no `Authorization` header counts as a guest; a header
+  with a wrong key still answers 401, so that a typing error never falls
+  back to the guest silently. A browser session without a key also reads
+  as a guest, never with the rights of its account. Requests without a
+  key are limited per address (`mcpGuest`, `OKF_MCP_GUEST_LIMIT`, 30 per
+  minute by default) and run at most as many at the same time per address
+  as an agent may. The address is the last entry of `X-Forwarded-For`,
+  which the proxy in front adds, then `X-Real-IP`, else one shared count.
+  Whether guests may read comments through MCP (`access.json`) stays open:
+  for now they get no comment tools.

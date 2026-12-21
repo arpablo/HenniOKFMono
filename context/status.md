@@ -3,6 +3,15 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-21: MCP without a key, `OKF_MCP_PUBLIC`
+
+With `OKF_MCP_PUBLIC=true` `/mcp` serves a request without an API key as a
+guest: the bundles of the level everyone, the reading tools, no comment
+tools, limited per address (decision 109, determination IJ). Without the
+setting every request needs the key of an agent, as before. The
+documentation, `INSTALL.md`, the Compose file for a VPS and the OpenAPI
+description say so.
+
 ## 2026-12-21: bundles visible by default, `OKF_VISIBILITY_STRICT`
 
 A bundle the admin has not set is seen by everyone; the admin hides it on

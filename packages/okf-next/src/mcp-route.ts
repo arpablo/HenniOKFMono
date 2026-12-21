@@ -2,6 +2,7 @@ import { type SignedIn, can } from "@okfmono/okf-accounts/roles";
 import { enterMcp, hit, tooManyRequests } from "@okfmono/okf-accounts/limits";
 import { identify } from "@okfmono/okf-accounts/users";
 import { asVisitor } from "./bundle-visibility";
+import { clientAddress, mcpPublic } from "./mcp-public";
 import {
   changeComment,
   createComment,
@@ -25,6 +26,10 @@ import type { OkfMcpOptions } from "@okfmono/okf-mcp/server";
  * Requests are limited per account of a key (`mcp` of
  * `@okfmono/okf-accounts/limits`), and an account runs only so many at the
  * same time; one more is refused with 429 before the server sees it.
+ *
+ * With `OKF_MCP_PUBLIC=true` (`./mcp-public`) a request without an
+ * `Authorization` header is served too: it sees the bundles a guest sees,
+ * gets no comment tools, and is limited per address (`mcpGuest`).
  */
 
 export type McpRouteOptions = OkfMcpOptions & { prepare?: () => Promise<unknown> };
@@ -83,6 +88,7 @@ export function mcpRoute(options: McpRouteOptions) {
     (slot[KEY] ??= createOkfMcpHandler({
       comments: mcpComments,
       ...server,
+      public: mcpPublic,
       identify: async (request) => {
         const who = await identifyOnce(request);
         return who
@@ -96,21 +102,39 @@ export function mcpRoute(options: McpRouteOptions) {
           : null;
       },
     }));
+  const run = async (
+    key: string,
+    retry: () => Response | null,
+    work: () => Promise<Response>,
+  ) => {
+    const refused = retry();
+    if (refused) return refused;
+    const leave = enterMcp(key);
+    if (!leave) return tooManyRequests(1, { error: "Too many requests at the same time." });
+    try {
+      return await work();
+    } finally {
+      leave();
+    }
+  };
+  const limit = (name: "mcp" | "mcpGuest", key: string) => () => {
+    const limited = hit(name, key);
+    return limited.ok ? null : tooManyRequests(limited.retryAfter);
+  };
   const serve = async (request: Request) => {
     await prepare?.();
+    if (request.method === "POST" && !request.headers.has("authorization") && mcpPublic()) {
+      // Without a key: what a guest sees, limited per address.
+      const address = `guest\u0000${clientAddress(request)}`;
+      return run(address, limit("mcpGuest", address), () =>
+        asVisitor(null, () => handler().fetch(request)),
+      );
+    }
     const account = await identifyOnce(request);
     // The tools see the bundles the account may see, as the pages do.
     const fetch = () => asVisitor(account, () => handler().fetch(request));
     if (!account || account.via !== "apiKey") return fetch();
-    const limited = hit("mcp", account.id);
-    if (!limited.ok) return tooManyRequests(limited.retryAfter);
-    const leave = enterMcp(account.id);
-    if (!leave) return tooManyRequests(1, { error: "Too many requests at the same time." });
-    try {
-      return await fetch();
-    } finally {
-      leave();
-    }
+    return run(account.id, limit("mcp", account.id), fetch);
   };
   return { GET: serve, POST: serve, DELETE: serve };
 }

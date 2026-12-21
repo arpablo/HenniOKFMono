@@ -152,6 +152,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `actions.ts` | the work of the forms | `firstAdminAction`, `createAccountAction`, `setRoleAction`, `setPasswordAction`, `banAction`, `approveAction`, `removeAccountAction`, `createApiKeyAction`, `revokeApiKeyAction`, `readNowAction`, `rateAction` |
 | `auth-route.ts` | the routes of Better Auth | `authRoute` |
 | `mcp-route.ts` | the route of MCP, and the comments for its tools | `McpRouteOptions`, `mcpComments`, `mcpRoute` |
+| `mcp-public.ts` | MCP without a key: the setting `OKF_MCP_PUBLIC` and the address of a request | `MCP_PUBLIC_ENV`, `isMcpPublic`, `configureMcpPublic`, `mcpPublic`, `clientAddress` |
 | `contract.ts` | descriptions for agents, pure | `baseAddress`, `LlmsTxtLink`, `LlmsTxtSection`, `renderLlmsTxt`, `RouteParameter`, `RouteResponse`, `RouteDefinition`, `toOpenApi`, `SECURITY_DESCRIPTION`, `pathParameter`, `ANSWERS`, `searchParameters`, `graphParameters`, `sharedRoutes` |
 | `sync-route.ts` | `POST /sync`, with the state of each source | `SyncRun`, `SyncSourceResult`, `SyncSourceState`, `SyncRouteOptions`, `syncSourceState`, `syncRoute` |
 | `contract-route.ts` | `/llms.txt`, `/agents.md`, `/openapi.json` | `ContractOptions`, `llmsTxt`, `contractRoutes` |
@@ -252,6 +253,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `test/plugin-approve.ts` | helper: approves every candidate that passed its review |
 | `src/components/plugin-access.tsx` | `PluginAccess` shows MCP requirements for a download |
 | `test/plugin-mcp.test.ts` | offline references, live reads, stale index and revocation |
+| `test/mcp-public.test.ts` | MCP without a key sees only the bundles a guest sees |
 | `test/plugin-visibility.test.ts` | an approved plugin of a hidden bundle missing from the list, the marketplace and the files for a guest, there for a user |
 | `test/plugin-server.test.ts` | opt-in HTTP and browser checks on the standalone build |
 | `test/releases.test.ts` | approval, interrupted writes, withdrawal, retention and rollback |
@@ -328,7 +330,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `packages/okf-accounts/test/origins.test.ts` | the check of the origin outside the test mode of Better Auth |
 | `packages/okf-accounts/test/self-service.test.ts` | signing up, the approval, a forgotten password, a new address, the captcha |
 | `packages/okf-comments/test/comments.test.ts` | the checks, the roles, replies, states and the earlier table of the comments, and the comments of a hidden bundle |
-| `packages/okf-mcp/test/mcp.test.ts` | the MCP server with modern and older clients, and its comment tools |
+| `packages/okf-mcp/test/mcp.test.ts` | the MCP server with modern and older clients, its comment tools, and reading without a key |
 | `packages/okf-plugins/test/plugins.test.ts` | the zip file, the links of a body, the plugins, their files, the marketplaces, the instructions |
 | `packages/okf-styles/test/styles.test.ts` | the variants, fonts, schema, CSS, script and storage |
 | `packages/okf-next/test/paths.test.ts` | the addresses of accounts |
@@ -336,7 +338,8 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `packages/okf-next/test/mcp-comments.test.ts` | the comments of the MCP tools with real accounts |
 | `packages/okf-next/test/version.test.ts` | the commit and the time of the build |
 | `packages/okf-next/test/sync-route.test.ts` | `POST /sync`, its trusted origins and its limit |
-| `packages/okf-next/test/mcp-route.test.ts` | the limit of MCP per agent account |
+| `packages/okf-next/test/mcp-route.test.ts` | the limit of MCP per agent account, and per address without a key |
+| `packages/okf-next/test/mcp-public.test.ts` | the value of `OKF_MCP_PUBLIC` and the address of a request |
 | `packages/okf-next/test/instance-env.test.ts` | trusted origins, limits, signing up, the mail server and the captcha from the environment, the texts of a message |
 | `packages/okf-react/test/comment-list.test.tsx` | the address of the place of a comment |
 | `packages/okf-react/test/comment-place.test.ts` | finding a place again by its excerpt |

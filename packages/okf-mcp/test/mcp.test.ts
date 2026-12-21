@@ -834,3 +834,73 @@ describe("the comments", () => {
     await client.close();
   });
 });
+
+describe("without a key", () => {
+  let open = true;
+  const reading = createOkfMcpHandler({
+    name: "okf-test",
+    version: "1.0.0",
+    identify: async (request) =>
+      request.headers.get("authorization") === `Bearer ${TOKEN}`
+        ? { id: "agent-1", username: "agent", via: "apiKey", mayUseMcp: true }
+        : null,
+    comments: store,
+    public: () => open,
+  });
+  afterAll(() => reading.close());
+  const via: typeof fetch = (input, init) => reading.fetch(new Request(input, init));
+  const post = (extra: Record<string, string>) =>
+    reading.fetch(
+      new Request(URL_, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          accept: "application/json, text/event-stream",
+          ...extra,
+        },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }),
+      }),
+    );
+
+  it("serves the reading tools without comment tools where the application opens it", async () => {
+    open = true;
+    const client = new Client(
+      { name: "test", version: "1" },
+      { versionNegotiation: { mode: { pin: "2026-07-28" } } },
+    );
+    await client.connect(new StreamableHTTPClientTransport(URL_, { fetch: via }));
+    const { tools } = await client.listTools();
+    expect(tools.length).toBeGreaterThan(0);
+    expect(tools.some((t) => t.name.includes("comment"))).toBe(false);
+    for (const t of tools) expect(t.annotations?.readOnlyHint).toBe(true);
+    const found = await client.callTool({ name: "search", arguments: { query: "margin" } });
+    expect(json(found).total).toBeGreaterThan(0);
+    await client.close();
+  });
+
+  it("serves the client of SDK 1 without a key", async () => {
+    open = true;
+    const client = new LegacyClient({ name: "old", version: "1" });
+    await client.connect(new LegacyTransport(URL_, { fetch: via }));
+    const { tools } = await client.listTools();
+    expect(tools.some((t) => t.name === "read_page")).toBe(true);
+    expect(tools.some((t) => t.name.includes("comment"))).toBe(false);
+    await client.close();
+  });
+
+  it("still gives the comment tools to the key of an agent", async () => {
+    open = true;
+    const client = await modern(via);
+    const { tools } = await client.listTools();
+    expect(tools.some((t) => t.name === "list_comments")).toBe(true);
+    await client.close();
+  });
+
+  it("answers 401 to a wrong key, and to no key while the application keeps it closed", async () => {
+    open = true;
+    expect((await post({ authorization: "Bearer wrong" })).status).toBe(401);
+    expect((await post({})).status).toBe(200);
+    open = false;
+    expect((await post({})).status).toBe(401);
+  });
+});

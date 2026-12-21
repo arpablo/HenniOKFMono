@@ -31,6 +31,7 @@ import {
   isStrict,
 } from "./bundle-visibility";
 import { configureGuestAccess, readGuestAccess } from "./guest-access";
+import { MCP_PUBLIC_ENV, configureMcpPublic, isMcpPublic } from "./mcp-public";
 import { type MailLabels, smtpFromEnv, smtpMail } from "./mail";
 
 /**
@@ -50,6 +51,11 @@ import { type MailLabels, smtpFromEnv, smtpMail } from "./mail";
  *   `OKF_SYNC_LIMIT`, `OKF_UPLOAD_LIMIT`: the request limits per minute of
  *   `@okfmono/okf-accounts/limits` (per user name, per agent account, per
  *   account, per instance, per account); without them its defaults apply.
+ * - `OKF_MCP_PUBLIC`: `true` lets a client read through `/mcp` without an
+ *   API key: it sees what a guest sees and gets no comment tools. Without
+ *   it every request to `/mcp` needs the API key of an agent.
+ * - `OKF_MCP_GUEST_LIMIT`: the requests per minute and address to `/mcp`
+ *   without a key, 30 by default.
  * - `OKF_SETUP_TOKEN`: the token that creates the first admin in the form of
  *   the page to sign in, while there is no account.
  * - `OKF_STYLE`: the style variant that applies while the admin has chosen
@@ -97,6 +103,8 @@ export const ENV = {
   trustedOrigins: "OKF_TRUSTED_ORIGINS",
   accountSignInLimit: "OKF_ACCOUNT_SIGN_IN_LIMIT",
   mcpLimit: "OKF_MCP_LIMIT",
+  mcpGuestLimit: "OKF_MCP_GUEST_LIMIT",
+  mcpPublic: MCP_PUBLIC_ENV,
   commentLimit: "OKF_COMMENT_LIMIT",
   syncLimit: "OKF_SYNC_LIMIT",
   uploadLimit: "OKF_UPLOAD_LIMIT",
@@ -169,6 +177,7 @@ export function limitsFromEnv(env: Env = process.env): LimitsConfig {
   return {
     accountSignIn: n(ENV.accountSignInLimit),
     mcp: n(ENV.mcpLimit),
+    mcpGuest: n(ENV.mcpGuestLimit),
     comments: n(ENV.commentLimit),
     sync: n(ENV.syncLimit),
     uploads: n(ENV.uploadLimit),
@@ -231,6 +240,7 @@ export function configureInstance(options: InstanceOptions): void {
     captcha: () => captchaFromEnv(env),
   });
   configureLimits(limitsFromEnv(env));
+  configureMcpPublic(isMcpPublic(value(env, ENV.mcpPublic)));
   configurePlaces(identityPlaces);
   configureStyles({
     directory: path.join(options.dataDirectory, STYLES_DIRECTORY),
