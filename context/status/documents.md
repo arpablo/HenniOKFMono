@@ -4,6 +4,14 @@ What exists and since when, on the bundles of `manuals/`, articles, screenshots,
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-22: the tutorial, reference and images
+
+`manuals/build-your-own-okf-app/packages/` has one page per package with
+the modules an application calls most, `pitfalls.md` the known stumbling
+blocks. `tests/tutorial.test.ts` compares the pages with the exports of the
+packages (determination JQ). The covers of the tutorial and of the Team
+Handbook come from Magnific.
+
 ## 2026-12-22: the tutorial, the proposals of step 5
 
 An agent proposes a new text for a page of the Team Handbook with the tool

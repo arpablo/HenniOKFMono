@@ -1,0 +1,31 @@
+---
+type: Reference
+title: okf
+description: The reading core. It reads a bundle, resolves its links and names what does not follow OKF.
+tags: [packages, reference, bundle]
+generated: { by: claude-code/2.1.356, at: "2026-12-22T21:48:00Z" }
+---
+
+`@okfmono/okf` turns a folder of Markdown files into data. It needs no
+index, no server and no browser. [Step 1](../step-1-check.md) uses nothing
+else.
+
+# Modules
+
+| Module | What it gives |
+| --- | --- |
+| `bundle` | `readBundle()` reads one bundle. `findBundles()` finds the bundles in a folder, and `realFile()` gives the path of a file only if it lies inside the bundle. |
+| `findings` | `conformance()` says whether a bundle follows OKF 0.3, `countBySeverity()` counts the findings. |
+| `front-matter` | `splitFrontMatter()` and `parseFrontMatter()` read the head of a single file. |
+| `markdown` | `bodyFacts()` gives the links, images and headings of a text, `sections()` its sections, `visibleText()` its plain text. |
+| `trust` | `pageTrust()` computes the trust tier, the staleness and the lifecycle of a page for a given moment. |
+| `yaml-text` | `setKeys()` and `appendVerified()` change single keys of the front matter and leave every other line as it is. [Step 5](../step-5-team-wiki.md) writes with them. |
+| `maps` | `readMaps()` reads the concepts of the type `OKF-Map`. |
+| `hazards` | `readHazards()` reads the concepts of the type `OKF-Hazard`. |
+| `embeds` | `resolvedBody()` gives a text with its embedded pages set in. |
+| `extensions` | `extensionSet()` names which extensions are on. A bundle is then read with or without them. |
+
+# Good to know
+
+No function here changes a file. `setKeys()` and `appendVerified()` take a
+text and return a text. Writing it is the work of your application.

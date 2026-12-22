@@ -7,6 +7,8 @@ license: Apache-2.0
 
 # Build your own OKF app
 
+![Five steel constructions in a row on a walnut base, from a single block to a small house with windows, a door and a walnut roof](images/photo-steps.jpg)
+
 The OKF Viewer stands on packages that other applications can use too. This
 bundle shows how. You build one application and let it grow, and after
 every step you have something that runs.
@@ -20,3 +22,5 @@ to know the Open Knowledge Format.
 * [Step 3, show the pages](step-3-read.md) - A website shows the bundles of the index, with contents, search and images.
 * [Step 4, let an agent read](step-4-agents.md) - An AI agent searches and reads the wiki over MCP.
 * [Step 5, a wiki for the team](step-5-team-wiki.md) - Accounts with roles, comments, and an agent that proposes new versions of pages.
+* [The packages](packages/index.md) - What every package offers, one page each.
+* [When something does not work](pitfalls.md) - Known stumbling blocks, with the cause and the way out.

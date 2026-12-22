@@ -79,7 +79,7 @@
 | `tests/styles.test.ts` | the style sheet compiled with the Tailwind CLI, also with fonts and variants |
 | `tests/load.test.ts` | the statements of an operation in a small and in a large bundle, and the synthetic library |
 | `tests/context.test.ts` | the lists of `context/` against their files, and every reference to a decision or determination |
-| `tests/tutorial.test.ts` | the code the chapters of the tutorial quote against `tutorial/` |
+| `tests/tutorial.test.ts` | the code the chapters of the tutorial quote against `tutorial/`, and the modules and functions its reference names against `packages/` |
 | `tutorial/step-1-check/test/wiki.test.ts` | the commands `list` and `check` of the tutorial, run with plain Node.js |
 | `tutorial/step-2-search/test/library.test.ts` | `sync` and `search` of the tutorial, a source that is gone, a wrong `wiki.json` |
 | `tutorial/step-3-read/test/website.test.tsx` | the pages of the website of the tutorial, rendered on the server: start page, reading page, search, media, addresses without a page |

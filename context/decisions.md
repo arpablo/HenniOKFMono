@@ -429,6 +429,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | JN | A release keeps the directories of its bundles | [agents](decisions/agents.md) |
 | JO | How the tutorial is laid out | [documents](decisions/documents.md) |
 | JP | How the wiki of the tutorial writes | [documents](decisions/documents.md) |
+| JQ | The reference of the packages of the tutorial | [documents](decisions/documents.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

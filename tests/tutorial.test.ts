@@ -27,6 +27,42 @@ function filesBelow(dir: string): string[] {
   });
 }
 
+/** The names a module exports, from its source. */
+function exportsOf(name: string, module: string): Set<string> {
+  const base = path.join(ROOT, "packages", name, "src", module);
+  const file = [`${base}.ts`, `${base}.tsx`].find((candidate) => fs.existsSync(candidate));
+  expect(file, `@okfmono/${name}/${module}`).toBeDefined();
+  const names = read(file!).matchAll(/^export (?:async )?(?:function|const|class) (\w+)/gm);
+  return new Set([...names].map((match) => match[1]!));
+}
+
+describe("the reference of the packages", () => {
+  const PAGES = path.join(CHAPTERS, "packages");
+
+  it("has a page for every package", () => {
+    const pages = fs.readdirSync(PAGES).filter((name) => name !== "index.md");
+    const packages = fs.readdirSync(path.join(ROOT, "packages"));
+    expect(pages.sort()).toEqual(packages.map((name) => `${name}.md`).sort());
+  });
+
+  it.each(fs.readdirSync(path.join(ROOT, "packages")))("%s: names what is there", (name) => {
+    const rows = [
+      ...read(path.join(PAGES, `${name}.md`)).matchAll(/^\| `([\w-]+)` \| (.*) \|$/gm),
+    ];
+    expect(rows.length).toBeGreaterThan(0);
+    for (const [, module, text] of rows) {
+      const exported = exportsOf(name, module!);
+      // A function with its brackets, or a component or constant with a capital.
+      for (const [, called, named] of text!.matchAll(/`(?:(\w+)\(\)|([A-Z]\w+))`/g)) {
+        const word = (called ?? named)!;
+        // `readBundle()` stands on the page of the reader it takes.
+        if (name === "okf-scp" && word === "readBundle") continue;
+        expect(exported.has(word), `${name}/${module} exports ${word}`).toBe(true);
+      }
+    }
+  });
+});
+
 describe("the tutorial", () => {
   it("has a chapter for every step and a step for every chapter", () => {
     const chapters = fs.readdirSync(CHAPTERS).filter((name) => name.startsWith("step-"));
