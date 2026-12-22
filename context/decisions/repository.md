@@ -56,6 +56,10 @@ On 2026-12-06:
     do the optimizations before other work ("Ich will erst die
     Optimierungen machen"). Priority 3 is the first of the remaining ones.
     Determination IP.
+118. **What is worth doing of the rest of the plan** (2026-12-22). After a
+    review of what the plan leaves open, the user chose links to a section
+    in MCP and a command that checks a bundle. Publishing the packages and
+    comparing copies wait until someone needs them. Determination JD.
 
 ## Determined by Claude, confirmed
 

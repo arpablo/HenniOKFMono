@@ -3,7 +3,7 @@ type: Guide
 title: The tools
 description: Every tool of the MCP server, for reading, concepts with an id, hazards, embeds and comments, with the resource and the skill.
 tags: [agents, mcp, tools, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T10:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T18:45:00Z" }
 ---
 
 # What the server offers
@@ -33,6 +33,10 @@ of a bundle has the empty route.
 Wherever a tool names a page, it gives its address for people as `url`,
 a link that opens the page in a browser. An agent copies this link into
 its answer. The `url` of a bundle leads to the page about it.
+
+`read_page` lists the sections of a page under `sections`. Each has a
+`url` of its own that opens the page at its heading. When an agent asks
+for one section, the `url` of the answer leads there too.
 
 # Concepts with an id
 

@@ -212,7 +212,8 @@ makes plugins for Claude Code and Codex from them, without a key.
    is unverified, a draft, deprecated or due for review. For a deprecated
    page with a replacement, read the replacement.
 4. **Name where it stands:** the bundle and the route of the page, and link
-   it with its \`url\` as the tools give it. Never show an address with
+   it with its \`url\` as the tools give it, or with that of the section
+   under \`sections\` of \`read_page\`. Never show an address with
    \`okf://\`: only an MCP client can open it.
 
 # Fixed rules
