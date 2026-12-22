@@ -55,6 +55,8 @@
   closed the database the first had opened ("The database connection is
   not open"). State that must be shared lives on `globalThis` under a
   `Symbol.for` key.
+  A cache in the module next to such a state is empty in every route at
+  first (2026-12-22): the first MCP search saw a ready model as `indexing`.
 - **A redirect to the same address with a new anchor keeps the old
   page** (2026-12-06): after a server action redirected from
   `/read/x` to `/read/x#comments`, the client router showed the page
