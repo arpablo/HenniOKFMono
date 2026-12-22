@@ -93,8 +93,11 @@ test.describe("the page", () => {
     page,
     context,
     baseURL,
+    browserName,
   }) => {
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    // Only Chromium lets a test grant the clipboard and read it.
+    const readable = browserName === "chromium";
+    if (readable) await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/welcome");
     await expect(page.locator(".welcome-group")).toHaveCount(8);
@@ -102,7 +105,10 @@ test.describe("the page", () => {
     await expect(page.locator(".welcome-prompt__text")).toContainText(`${baseURL}/install.md`);
     await page.getByRole("button", { name: "Copy" }).click();
     await expect(page.locator(".welcome-prompt [role=status]")).toHaveText("Copied.");
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("/install.md");
+    if (readable) {
+      const copied = await page.evaluate(() => navigator.clipboard.readText());
+      expect(copied).toContain("/install.md");
+    }
     await expect(page.getByRole("link", { name: "Read the instructions" })).toHaveAttribute(
       "href",
       "/install.md",

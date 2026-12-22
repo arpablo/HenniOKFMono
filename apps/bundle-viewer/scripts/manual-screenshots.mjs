@@ -12,7 +12,7 @@
  * container) and a free port 3393. The data directory is removed afterwards.
  */
 
-/* global console, document, fetch, NodeFilter, process, setTimeout */
+/* global console, document, fetch, NodeFilter, process, setTimeout, window */
 
 import { spawn } from "node:child_process";
 import crypto from "node:crypto";
@@ -267,6 +267,32 @@ async function main() {
         .evaluate((n) => n.scrollIntoView({ block: "center" }));
       await shot(page, "embed-hazard", [DOCS]);
     });
+
+    // The pictures of the articles alone, in a wider window than the others.
+    const wide = await browser.newContext({
+      viewport: { width: 1600, height: 1000 },
+      deviceScaleFactor: 1,
+      reducedMotion: "reduce",
+      locale: "en-US",
+    });
+    await wide.addCookies([{ name: "okf-welcome", value: "seen", url: BASE }]);
+    const article = await wide.newPage();
+    await open(article, "/bundles/fina-s1-scp");
+    await shot(article, "bundle-start-page", [ARTICLE]);
+    await article
+      .getByRole("heading", { name: "Contents" })
+      .evaluate((n) => window.scrollTo(0, n.getBoundingClientRect().top + window.scrollY - 65));
+    await shot(article, "bundle-maps", [ARTICLE]);
+    await open(article, `${SCP}/operation/making-espresso?map=first-espresso`);
+    await shot(article, "map-reading", [ARTICLE]);
+    await open(article, "/graph?bundle=fina-s1-scp");
+    await article.waitForTimeout(2500);
+    await article
+      .locator("canvas")
+      .first()
+      .evaluate((n) => n.scrollIntoView({ block: "center" }));
+    await shot(article, "graph-scp", [ARTICLE]);
+    await wide.close();
 
     // The phone.
     const phone = await browser.newContext({

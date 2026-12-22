@@ -2818,6 +2818,17 @@ The next determination gets the letters HA.
   wider ways of an empty search page use `countHits()`, which neither ranks
   nor reads a hit. The MCP search with tags still reads every hit, because
   the tags narrow the result after the search. The schema stays as it is.
+- **IT. The long tests run at a release** (2026-12-22, unconfirmed).
+  Decision 115, and in the sense of decision 111. Firefox, WebKit and the
+  load test stand in `long.yml`, called by `release.yml` and started by
+  hand; a push still runs Chromium alone. `OKF_BROWSER` chooses one browser
+  for a whole run, because the tests share one server and its state. The
+  load test has no limit of time: a shared runner is too uneven for it, so
+  it fails only on a wrong answer. What must not grow is counted instead, as
+  statements, in every check. The Git host of the tests is
+  `git http-backend` behind a small server of Node, not a Gitea in Docker.
+  `okf-mcp` now declares `okf`, and `okf-react` declares `react` and
+  `react-dom` as peers, as their imports always needed.
 - **IW. The search corrects a word that stands on no page** (2026-12-22,
   unconfirmed). Decision 115. The closest word of the index takes its
   place, one slip away, or two from ten letters on, with the same first
