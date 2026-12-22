@@ -458,3 +458,13 @@ for the pages an answer shows, never for every match of a filter.
   builds in the process of the test, the browser tests run the thread.
 - A test that moves the clock past the interval takes its base time after
   the first reading, which itself takes a while.
+
+## 2026-12-22. `snippet()` costs more than the match
+
+- `snippet()` reads and splits the text of a page. Call it for the hits an
+  answer shows, in a second query.
+- `MATCH ? AND rowid IN (...)` runs the whole query once per row. With
+  `+rowid IN (...)` it runs once and calls `snippet()` only for these rows.
+  For 5,000 rows and two short prefixes that took 0.6 s instead of 20 s.
+- Both queries of a search run in one turn of the event loop. The library
+  replaces the index in the same thread, so the row ids stay valid.

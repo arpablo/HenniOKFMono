@@ -1,9 +1,9 @@
-import { type PageRow, conceptFields, getPage, openIndex, pageRow } from "./read";
+import type { Database } from "better-sqlite3";
+import { type ConceptColumns, type PageRow, conceptFields, getPage, openIndex } from "./read";
 import { pageHrefOf } from "./config";
 import { SEARCH_SEPARATOR } from "./schema";
 import type { EffectiveStatus } from "@okfmono/okf/metadata";
 import { TRUST_TIERS, type TrustTier, followReplacement, pageTrust } from "@okfmono/okf/trust";
-import { isSlug } from "@okfmono/okf/slug";
 
 /**
  * The full-text search over the bundles with the facets of
@@ -15,6 +15,10 @@ import { isSlug } from "@okfmono/okf/slug";
  *
  * Tier and staleness are computed at query time from the stored instants and
  * `now`; they are never stored.
+ *
+ * A search has two steps. The first reads of every match only the columns
+ * that rank, filter and count need. The second reads the location and the
+ * excerpt, for the hits it returns: an excerpt costs far more than the match.
  */
 
 /** Plain text and whether it is the match. */
@@ -168,7 +172,11 @@ export type PageFacts = {
 };
 
 /** Tier, status and staleness of a concept now; null for other kinds. */
-export function pageFacts(page: PageRow, usesTrust: boolean, now: Date): PageFacts | null {
+export function pageFacts(
+  page: ConceptColumns & Pick<PageRow, "kind">,
+  usesTrust: boolean,
+  now: Date,
+): PageFacts | null {
   if (page.kind !== "concept") return null;
   const { trust, staleness, lifecycle } = pageTrust(conceptFields(page), now);
   const stale: StaleValue =
@@ -192,29 +200,34 @@ export function markersOf(page: PageRow, usesTrust: boolean, now: Date): Markers
   return pageFacts(page, usesTrust, now)?.markers ?? NO_MARKERS;
 }
 
+/** What the chain of replacements needs of the page it starts from. */
+type ChainStart = Pick<
+  PageRow,
+  "bundle" | "pageId" | "kind" | "supersededPage" | "statusEffective"
+>;
+
 /**
  * The end of the `superseded_by` chain of a deprecated page: the first page that is not deprecated, at most 10
  * steps. Null for a loop, a
  * chain without an end or a target that is not a concept.
  */
-export function replacementOf(page: PageRow): PageRow | null {
-  const key = (p: PageRow) => `${p.bundle}\u0001${p.pageId}`;
-  const known = new Map<string, PageRow>([[key(page), page]]);
-  const direct = (p: PageRow): PageRow | null => {
-    return p.supersededPage ? getPage(p.bundle, p.supersededPage) : null;
-  };
-  const end = followReplacement(key(page), (k) => {
-    const p = known.get(k);
+export function replacementOf(page: ChainStart): PageRow | null {
+  const known = new Map<string, PageRow>();
+  const end = followReplacement(keyOf(page), (k) => {
+    const p: ChainStart | undefined = known.get(k) ?? (k === keyOf(page) ? page : undefined);
     if (!p || p.kind !== "concept") return null;
-    const r = direct(p);
-    if (r) known.set(key(r), r);
+    const r = p.supersededPage ? getPage(p.bundle, p.supersededPage) : null;
+    if (r) known.set(keyOf(r), r);
     return {
-      replacement: r && r.kind === "concept" ? key(r) : null,
+      replacement: r && r.kind === "concept" ? keyOf(r) : null,
       deprecated: p.statusEffective === "deprecated",
     };
   });
   return end ? (known.get(end) ?? null) : null;
 }
+
+/** A page of the index as one string. */
+const keyOf = (p: { bundle: string; pageId: string }) => `${p.bundle}\u0001${p.pageId}`;
 
 export type SearchFilter = {
   language?: string | null;
@@ -286,20 +299,24 @@ export type SearchResult = {
   };
 };
 
-type Row = Record<string, unknown> & {
-  bundle_title: string;
-  uses_trust: number;
-  location_names: string;
-  excerpt: string;
-};
+/** What ranking, filters and facets need of a page; `pageFacts` reads the rest. */
+type MatchPage = ConceptColumns &
+  Pick<
+    PageRow,
+    "bundle" | "pageId" | "route" | "kind" | "title" | "type" | "supersededPage"
+  > & {
+    language: string | null;
+  };
 
-type Candidate = {
-  page: PageRow;
+/** A page the query finds, or the replacement that stands in its place. */
+type Match = {
+  page: MatchPage;
   bundleTitle: string;
   usesTrust: boolean;
-  location: string[];
-  excerpt: Segment[];
-  facts: PageFacts | null;
+  /** The row of the search document and the query that found it; null for a replacement. */
+  found: { doc: number; fts: string } | null;
+  /** Worked out once the bundles are filtered; null for a page that is no concept. */
+  facts?: PageFacts | null;
   replacementFor: string | null;
 };
 
@@ -311,7 +328,7 @@ const EMPTY: SearchResult = {
   facets: { language: [], type: [], status: [], tier: [], stale: [] },
 };
 
-function count(list: Candidate[], value: (c: Candidate) => string | null): FacetCount[] {
+function count(list: Match[], value: (c: Match) => string | null): FacetCount[] {
   const counts = new Map<string, number>();
   for (const c of list) {
     const v = value(c);
@@ -320,6 +337,64 @@ function count(list: Candidate[], value: (c: Candidate) => string | null): Facet
   return [...counts]
     .map(([v, n]) => ({ value: v, title: v, count: n }))
     .sort((a, b) => b.count - a.count || a.value.localeCompare(b.value));
+}
+
+type MatchRow = Record<string, string | null> & { doc: number; uses_trust: number };
+
+/** The rows the query finds and the reader sees; the views `page` and `bundle` hide the others. */
+const FOUND = `FROM search s
+  JOIN page p ON p.bundle = s.bundle AND p.page_id = s.page_id
+  JOIN bundle b ON b.slug = s.bundle
+  WHERE search MATCH ?`;
+
+/**
+ * Every page the query finds, without its text. A query FTS5 does not
+ * understand finds nothing. `ranked` false leaves out the order, for a count.
+ */
+function matches(db: Database, fts: string, ranked = true): Match[] {
+  let rows: MatchRow[];
+  try {
+    rows = db
+      .prepare(
+        `SELECT s.rowid AS doc, p.bundle, p.page_id, p.route, p.kind, p.title, p.type,
+                p.generated, p.verified, p.status_raw, p.status_effective, p.superseded_page,
+                p.stale_after_raw, p.stale_after,
+                CASE WHEN p.scp_revision IS NULL THEN NULL ELSE p.scp_lang END AS language,
+                b.title AS bundle_title, b.uses_trust
+         ${FOUND}
+         ${ranked ? `ORDER BY bm25(search, ${WEIGHTS}), b.title COLLATE NOCASE, p.title COLLATE NOCASE` : ""}`,
+      )
+      .all(fts) as MatchRow[];
+  } catch {
+    return [];
+  }
+  return rows.map((r) => {
+    // Without an event no page has a tier, whatever `generated` says.
+    const checked = r.verified !== null && r.verified !== "[]";
+    return {
+      page: {
+        bundle: r.bundle!,
+        pageId: r.page_id!,
+        route: r.route!,
+        kind: r.kind as PageRow["kind"],
+        title: r.title!,
+        type: r.type,
+        generated: checked && r.generated !== null ? JSON.parse(r.generated) : null,
+        verified: checked ? JSON.parse(r.verified!) : [],
+        statusRaw: r.status_raw,
+        statusEffective: r.status_effective as PageRow["statusEffective"],
+        staleAfterRaw: r.stale_after_raw,
+        staleAfter: r.stale_after,
+        supersededPage: r.superseded_page,
+        language: r.language,
+        contract: null,
+      },
+      bundleTitle: r.bundle_title!,
+      usesTrust: r.uses_trust === 1,
+      found: { doc: r.doc, fts },
+      replacementFor: null,
+    };
+  });
 }
 
 /**
@@ -339,84 +414,87 @@ export function search(
   if (!db) return null;
   const query = ftsQuery(q);
   if (!query) return EMPTY;
-  const match = (fts: string): Row[] => {
-    try {
-      return db
-        .prepare(
-          `SELECT p.*, b.title AS bundle_title, b.uses_trust, s.location AS location_names,
-                  snippet(search, ${TEXT_COLUMN}, '${OPEN}', '${CLOSE}', '…', 24) AS excerpt
-           FROM search s
-           JOIN page p ON p.bundle = s.bundle AND p.page_id = s.page_id
-           JOIN bundle b ON b.slug = s.bundle
-           WHERE search MATCH ?
-           ORDER BY bm25(search, ${WEIGHTS}), b.title COLLATE NOCASE, p.title COLLATE NOCASE`,
-        )
-        .all(fts) as Row[];
-    } catch {
-      return [];
-    }
-  };
-  const strict = match(query);
-  const first = collect(strict, "all-words", filter, limit, offset, now);
+  const strict = matches(db, query);
+  let mode: SearchMode = "all-words";
+  let kept = narrow(strict, filter, now);
   const any = options.anyWord ? ftsAnyQuery(q) : null;
   // By the limit alone, not the offset: every page of a result is of one mode.
-  if (!any || first.total >= limit) return first;
-  // The pages with every word stay in front, in their order.
-  const key = (r: Row) => `${String(r.bundle)}\u0001${String(r.page_id)}`;
-  const seen = new Set(strict.map(key));
-  const more = match(any).filter((r) => !seen.has(key(r)));
-  if (more.length === 0) return first;
-  const both = collect([...strict, ...more], "any-word", filter, limit, offset, now);
-  return both.total > first.total ? both : first;
+  if (any && kept.list.length < limit) {
+    // The pages with every word stay in front, in their order.
+    const seen = new Set(strict.map((m) => m.found!.doc));
+    const more = matches(db, any).filter((m) => !seen.has(m.found!.doc));
+    if (more.length > 0) {
+      const both = narrow([...strict, ...more], filter, now);
+      if (both.list.length > kept.list.length) {
+        kept = both;
+        mode = "any-word";
+      }
+    }
+  }
+  const { list, bundles, facets } = kept;
+  return {
+    mode,
+    hits: hitsOf(db, list.slice(offset, offset + limit)),
+    total: list.length,
+    bundles,
+    facets,
+  };
 }
 
-/** The result from the rows of a query, in their order, under the filter. */
-function collect(
-  rows: Row[],
-  mode: SearchMode,
-  filter: SearchFilter,
-  limit: number,
-  offset: number,
-  now: Date,
-): SearchResult {
-  let list: Candidate[] = rows.map((r) => {
-    const page = pageRow(r)!;
-    const usesTrust = r.uses_trust === 1;
-    return {
-      page,
-      bundleTitle: r.bundle_title,
-      usesTrust,
-      // The last name is the page itself; the location is the nodes above it.
-      location: r.location_names.split(SEARCH_SEPARATOR).slice(0, -1),
-      excerpt: segments(r.excerpt),
-      facts: pageFacts(page, usesTrust, now),
-      replacementFor: null,
-    };
-  });
+/**
+ * The `total` of `search()` for the pages with every word, without ranking
+ * them or reading a hit. Null without an index.
+ */
+export function countHits(
+  q: string,
+  filter: SearchFilter = {},
+  now: Date = new Date(),
+): number | null {
+  const db = openIndex();
+  if (!db) return null;
+  const query = ftsQuery(q);
+  if (!query) return 0;
+  if (filter.language || filter.current || hasFacet(filter)) {
+    return narrow(matches(db, query, false), filter, now).list.length;
+  }
+  try {
+    const rows = db
+      .prepare(`SELECT s.bundle AS bundle, count(*) AS n ${FOUND} GROUP BY s.bundle`)
+      .all(query) as { bundle: string; n: number }[];
+    return rows.filter((r) => inBundles(r.bundle, filter)).reduce((sum, r) => sum + r.n, 0);
+  } catch {
+    return 0;
+  }
+}
 
+/** Whether a bundle passes the filters of bundles. */
+const inBundles = (slug: string, filter: SearchFilter) =>
+  (!filter.bundles || filter.bundles.has(slug)) && (!filter.bundle || filter.bundle === slug);
+
+/** The matches under the filter, in their order, with the counts per bundle and facet. */
+function narrow(
+  all: Match[],
+  filter: SearchFilter,
+  now: Date,
+): { list: Match[] } & Pick<SearchResult, "bundles" | "facets"> {
   const perBundle = new Map<string, FacetCount>();
-  for (const c of list) {
-    const f = perBundle.get(c.page.bundle) ?? {
-      value: c.page.bundle,
-      title: c.bundleTitle,
-      count: 0,
-    };
-    f.count++;
-    perBundle.set(c.page.bundle, f);
+  for (const { page, bundleTitle } of all) {
+    const f = perBundle.get(page.bundle);
+    if (f) f.count++;
+    else perBundle.set(page.bundle, { value: page.bundle, title: bundleTitle, count: 1 });
   }
   const bundles = [...perBundle.values()].sort(
     (a, b) => b.count - a.count || a.title.localeCompare(b.title),
   );
 
-  if (filter.bundles) list = list.filter((c) => filter.bundles!.has(c.page.bundle));
-
-  const chosen = filter.bundle ?? null;
-  if (chosen && !isSlug(chosen)) return { ...EMPTY, mode, bundles };
-  if (chosen) list = list.filter((c) => c.page.bundle === chosen);
+  let list = all.filter((c) => inBundles(c.page.bundle, filter));
+  for (const c of list) {
+    if (c.facts === undefined) c.facts = pageFacts(c.page, c.usesTrust, now);
+  }
 
   if (filter.current) list = currentOnly(list, now);
 
-  const language = (c: Candidate) => c.page.scp?.lang ?? "unknown";
+  const language = (c: Match) => c.page.language ?? "unknown";
   const facets = {
     language: count(list, language),
     type: count(list, (c) => (c.facts ? c.page.type : null)),
@@ -428,30 +506,56 @@ function collect(
   if (filter.language) list = list.filter((c) => language(c) === filter.language);
   if (hasFacet(filter)) {
     list = list.filter(
-      (c) =>
-        c.facts !== null &&
-        (!filter.type || c.page.type === filter.type) &&
-        (!filter.status || c.facts.status === filter.status) &&
-        (!filter.tier || c.facts.tier === filter.tier) &&
-        (!filter.stale || c.facts.stale === filter.stale),
+      ({ facts, page }) =>
+        facts &&
+        (!filter.type || page.type === filter.type) &&
+        (!filter.status || facts.status === filter.status) &&
+        (!filter.tier || facts.tier === filter.tier) &&
+        (!filter.stale || facts.stale === filter.stale),
     );
   }
+  return { list, bundles, facets };
+}
 
-  const hits = list.slice(offset, offset + limit).map((c): Hit => ({
-    bundle: c.page.bundle,
-    bundleTitle: c.bundleTitle,
-    language: c.page.scp?.lang ?? null,
-    pageId: c.page.pageId,
-    title: c.page.title,
-    href: pageHrefOf(c.page.bundle, c.page.route),
-    kind: c.page.kind,
-    type: c.page.kind === "concept" ? c.page.type : null,
-    location: c.location,
-    excerpt: c.excerpt,
-    markers: c.facts?.markers ?? NO_MARKERS,
-    replacementFor: c.replacementFor,
-  }));
-  return { mode, hits, total: list.length, bundles, facets };
+/** The matches as hits, with the location and the excerpt of each. */
+function hitsOf(db: Database, list: Match[]): Hit[] {
+  const byQuery = new Map<string, number[]>();
+  for (const { found } of list) {
+    if (!found) continue;
+    const docs = byQuery.get(found.fts);
+    if (docs) docs.push(found.doc);
+    else byQuery.set(found.fts, [found.doc]);
+  }
+  const shown = new Map<number, { location: string; excerpt: string }>();
+  for (const [fts, docs] of byQuery) {
+    // The sign + keeps FTS5 from running the whole query once per row.
+    const rows = db
+      .prepare(
+        `SELECT rowid AS doc, location,
+                snippet(search, ${TEXT_COLUMN}, '${OPEN}', '${CLOSE}', '…', 24) AS excerpt
+         FROM search WHERE search MATCH ? AND +rowid IN (SELECT value FROM json_each(?))`,
+      )
+      .all(fts, JSON.stringify(docs)) as { doc: number; location: string; excerpt: string }[];
+    for (const r of rows) shown.set(r.doc, r);
+  }
+  return list.map((c): Hit => {
+    const row = c.found ? shown.get(c.found.doc) : undefined;
+    return {
+      bundle: c.page.bundle,
+      bundleTitle: c.bundleTitle,
+      language: c.page.language,
+      pageId: c.page.pageId,
+      title: c.page.title,
+      href: pageHrefOf(c.page.bundle, c.page.route),
+      kind: c.page.kind,
+      type: c.page.kind === "concept" ? c.page.type : null,
+      // The last name is the page itself; the location is the nodes above it.
+      location: row ? row.location.split(SEARCH_SEPARATOR).slice(0, -1) : locationOf(c.page),
+      excerpt: row ? segments(row.excerpt) : startOfText(c.page),
+      markers: c.facts?.markers ?? NO_MARKERS,
+      replacementFor: c.replacementFor,
+    };
+  });
 }
 
 /**
@@ -459,10 +563,9 @@ function collect(
  * with an unknown status and puts the end of the `superseded_by` chain in
  * place of a deprecated hit, once per result list. `draft` counts as current.
  */
-function currentOnly(list: Candidate[], now: Date): Candidate[] {
-  const key = (p: PageRow) => `${p.bundle}\u0001${p.pageId}`;
-  const present = new Set(list.map((c) => key(c.page)));
-  const out: Candidate[] = [];
+function currentOnly(list: Match[], now: Date): Match[] {
+  const present = new Set(list.map((c) => keyOf(c.page)));
+  const out: Match[] = [];
   for (const c of list) {
     const status = c.facts?.status;
     if (status === "unknown") continue;
@@ -471,16 +574,15 @@ function currentOnly(list: Candidate[], now: Date): Candidate[] {
       continue;
     }
     const r = replacementOf(c.page);
-    if (!r || present.has(key(r))) continue;
-    present.add(key(r));
-    const usesTrust = r.bundle === c.page.bundle ? c.usesTrust : bundleUsesTrust(r.bundle);
+    if (!r || present.has(keyOf(r))) continue;
+    present.add(keyOf(r));
+    // `superseded_by` names a page of the same bundle.
     out.push({
-      page: r,
-      bundleTitle: r.bundle === c.page.bundle ? c.bundleTitle : bundleTitle(r.bundle),
-      usesTrust,
-      location: locationOf(r),
-      excerpt: startOfText(r),
-      facts: pageFacts(r, usesTrust, now),
+      page: { ...r, language: r.scp?.lang ?? null },
+      bundleTitle: c.bundleTitle,
+      usesTrust: c.usesTrust,
+      found: null,
+      facts: pageFacts(r, c.usesTrust, now),
       replacementFor: c.page.title,
     });
   }

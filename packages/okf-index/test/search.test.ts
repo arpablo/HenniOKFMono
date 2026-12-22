@@ -4,6 +4,8 @@ import { indexConfig } from "@okfmono/okf-index/config";
 import { buildIndex } from "@okfmono/okf-index/build";
 import { closeIndex, getPage, pageByRoute } from "@okfmono/okf-index/read";
 import {
+  type SearchFilter,
+  countHits,
   ftsAnyQuery,
   ftsQuery,
   markersOf,
@@ -281,6 +283,47 @@ describe("with the fixtures in the index", () => {
     expect(second.total).toBe(all.total);
   });
 
+  it("a page of hits is the same part of the whole result, excerpts and places included", () => {
+    const asked = { anyWord: true };
+    for (const [q, filter] of [
+      ["revenue", {}],
+      ["revenue shade", {}],
+      ["retired revenue", { current: true }],
+    ] as [string, SearchFilter][]) {
+      const all = search(q, filter, 1000, 0, NOW, asked)!;
+      expect(all.hits).toHaveLength(all.total);
+      expect(all.hits.some((h) => h.excerpt.some((s) => s.mark))).toBe(true);
+      const paged = Array.from(
+        { length: all.total },
+        // The limit decides the mode, so it stays above the pages with every word.
+        (_, i) => search(q, filter, 1000, i, NOW, asked)!.hits[0],
+      );
+      expect(paged).toEqual(all.hits);
+    }
+  });
+
+  it("countHits is the total of the search, with every filter", () => {
+    const filters: SearchFilter[] = [
+      {},
+      { bundle: "lamp" },
+      { bundle: "../x" },
+      { bundles: new Set(["okf-appendix-a"]) },
+      { bundles: new Set() },
+      { current: true },
+      { status: "deprecated" },
+      { tier: "human-reviewed" },
+      { stale: "yes" },
+      { type: "Metric" },
+      { language: "de" },
+      { language: "unknown", bundle: "okf-acme-retail" },
+    ];
+    for (const q of ["revenue", "legacy", "retired", "shade", "zzzabsent", "x"]) {
+      for (const filter of filters) {
+        expect(countHits(q, filter, NOW)).toBe(search(q, filter, 1, 0, NOW)!.total);
+      }
+    }
+  });
+
   it("suggestions come from titles only, at most eight", () => {
     const s = suggestions("gross")!;
     expect(s.length).toBeGreaterThan(0);
@@ -305,6 +348,7 @@ describe("without an index", () => {
     try {
       closeIndex();
       expect(search("revenue")).toBeNull();
+      expect(countHits("revenue")).toBeNull();
       expect(suggestions("revenue")).toBeNull();
     } finally {
       restore();

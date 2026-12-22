@@ -10,7 +10,7 @@ positions and past searches out of the application. Do not add a
 personal activity log or track changes since a reader's last visit.
 
 Status on 2026-12-22: priority 1, the first change of priority 2,
-priority 3 and the first step of priority 4 are done. Since the review, three decisions changed what
+priority 3, the first step of priority 4 and priority 5 are done. Since the review, three decisions changed what
 the plan builds on. Bundles are visible by default (decision 108). MCP can
 serve guests without a key (decision 109). MCP answers carry the web
 address of each page (decision 112).
@@ -25,7 +25,7 @@ the case for further development.
 | [2](#2-speed-up-mcp-browsing) | Speed up MCP browsing | Return short lists quickly, even in large bundles | First change done |
 | [3](#3-reduce-the-work-to-open-a-page) | Reduce the work to open a page | Faster reading and navigation | Done |
 | [4](#4-build-the-index-in-the-background) | Build the index in the background | Keep the viewer responsive during updates | First step done |
-| 5 | Reduce full text search costs | Keep broad searches fast | Medium |
+| [5](#5-reduce-full-text-search-costs) | Reduce full text search costs | Keep broad searches fast | Done |
 | 6 | Improve search for readers | Find relevant pages across terms and languages | Medium |
 | 8 | Group administrative tasks | Find settings and diagnose problems faster | Medium |
 | 9 | Extend browser and load tests | Catch regressions before deployment | Medium |
@@ -385,6 +385,30 @@ revision checks and embedding updates whenever bundles change.
 
 ## 5. Reduce full text search costs
 
+**Done on 2026-12-22.** A search reads of every match only what ranks,
+filters and counts it. It reads the location and the excerpt for the hits
+it returns. The wider ways of an empty search page are counted without
+ranking.
+
+| Median (95th percentile) in ms | 1,001 pages before | after | 5,000 pages before | after |
+| --- | ---: | ---: | ---: | ---: |
+| A word on every page, first 20 hits | 30 (47) | 10 (14) | 168 (213) | 41 (56) |
+| A question answered by any of its words | 59 (87) | 9 (13) | 308 (399) | 46 (53) |
+| A word on every page, "Current only" | 60 (63) | 17 (19) | 220 (265) | 100 (136) |
+| A count for a wider search | 29 (44) | 3 (4) | 174 (233) | 19 (22) |
+
+These are 30 timed calls of the function after two warm-up calls, on one
+machine with Node.js 22.24, with synthetic pages of about 250 words. With
+20,000 pages in four bundles the first row fell from 703 to 168 ms.
+
+The former search and the new one gave the same result for 4,056
+combinations of query, filter, page and mode. They ran on 25 bundles of
+this repository and two synthetic ones, also with a hidden bundle. What
+remains grows with the number of matches: ranking, reading their columns
+and counting the facets. The MCP search with tags still reads every hit,
+because the tags narrow the result after the search. The text below
+describes the state before.
+
 [Full text search](packages/okf-index/src/search.ts) prepares excerpts
 and decodes page data before pagination. Separate matching, ranking and
 facet counts from the work needed to display one page of hits.
@@ -455,7 +479,7 @@ with measurements from those changes.
 | Phase | Scope | Estimated effort |
 | --- | --- | --- |
 | 1 | Backups (done), bounded MCP result preparation (done) and repeated reading queries (done) | 2 to 4 days for the whole phase |
-| 2 | Background indexing (first step done), search costs and load tests | 5 to 10 days |
+| 2 | Background indexing (first step done), search costs (done) and load tests | 5 to 10 days |
 | 3 | Hybrid search in the viewer and relevance tests | 5 to 10 days |
 | 4 | Group administrative settings and show system status | 3 to 7 days |
 | 5 | Revision comparisons, navigation and agent tools | 10 to 20 days |

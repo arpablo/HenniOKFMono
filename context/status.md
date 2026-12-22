@@ -3,6 +3,14 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-22: a broad search with less work
+
+The full-text search reads the location and the excerpt only of the hits it
+returns (`search.ts` in `packages/okf-index/src/`), and `countHits()` counts
+for the wider ways of an empty search page. A search for a word on all
+5,000 pages of a synthetic bundle took 41 instead of 168 ms (one machine).
+Priority 5 of `Optimierungen.md`, decision 115, determination IR.
+
 ## 2026-12-22: the index is built in the background
 
 A worker thread builds the index (`index-builder.ts` and `index-worker.ts`

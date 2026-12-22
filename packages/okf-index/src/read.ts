@@ -409,12 +409,24 @@ export function pageRow(r: RawPage | undefined): PageRow | null {
   };
 }
 
+/** The fields of a page that trust and lifecycle are computed from. */
+export type ConceptColumns = Pick<
+  PageRow,
+  | "generated"
+  | "verified"
+  | "statusRaw"
+  | "statusEffective"
+  | "staleAfter"
+  | "staleAfterRaw"
+  | "contract"
+>;
+
 /**
  * The trust and lifecycle fields of a page in the shape `@okfmono/okf/trust`
  * takes (`pageTrust(conceptFields(page), now)`). Only for a concept.
  */
 export function conceptFields(
-  p: PageRow,
+  p: ConceptColumns,
 ): Pick<ConceptMetadata, "generated" | "verified" | "status" | "staleAfter" | "contract"> {
   return {
     generated: p.generated,
