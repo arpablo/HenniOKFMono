@@ -5,9 +5,11 @@ import type { Finding } from "@okfmono/okf/findings";
 import { scheduleSemantic } from "./semantic";
 import { adoptPlaces } from "@okfmono/okf-comments/adopt";
 import { configureIndex } from "@okfmono/okf-index/config";
+import { storedBuild } from "@okfmono/okf-index/origin";
 import { type BundleRow, closeIndex, listBundles } from "@okfmono/okf-index/read";
 import { asLibrary, settleVisibility } from "@okfmono/okf-next/bundle-visibility";
 import {
+  type Loaded,
   type SourceResult,
   bundleRootOf,
   cleanUpStorage,
@@ -16,6 +18,7 @@ import {
 } from "@okfmono/okf-sources/load";
 import { type Source, tokenFromEnvironment } from "@okfmono/okf-sources/source";
 import { bundleAddress, mediaAddress, pageAddress } from "./addresses";
+import { buildId } from "./build-id";
 import { type Config, readConfig } from "./config";
 import { extensionsKey, readExtensions } from "./extensions";
 import type { Folder } from "./folders";
@@ -32,7 +35,9 @@ import { forgetSeeded, readStoredText, seededAtStart } from "./store";
  * version of one of them changed, or the admin switched an extension
  * (`extensions.ts`), a thread builds the index anew into a new file
  * (`index-builder.ts`), which is then moved into place; a change of the
- * folders or the title needs no new index.
+ * folders or the title needs no new index. After a restart the index of
+ * the run before stays in use while nothing it was built from changed
+ * (`originOf`).
  *
  * Readers do not wait for a long reading: a request waits a moment
  * (`WAIT_MS`) and then gets the last version. The index, the sources it was
@@ -113,7 +118,12 @@ const SLOT = Symbol.for("okfmono.bundle-viewer.state");
 const slot = globalThis as unknown as Record<symbol, Memory | undefined>;
 
 /** How the library reads; tests set their own. */
-type ReadingOptions = { build: IndexBuilder; waitMs: number };
+type ReadingOptions = {
+  build: IndexBuilder;
+  waitMs: number;
+  /** What names the build of the application; `buildId()` by default. */
+  application?: () => string | null;
+};
 const OPTIONS = Symbol.for("okfmono.bundle-viewer.reading");
 const optionSlot = globalThis as unknown as Record<symbol, ReadingOptions | undefined>;
 const readingOptions = () => optionSlot[OPTIONS] ?? { build: buildInWorker, waitMs: WAIT_MS };
@@ -211,6 +221,29 @@ function cleanUp(memory: Memory, storage: string, results: SourceResult[]): void
   cleanUpStorage(storage, keep);
 }
 
+/**
+ * What an index is built from, as one text: the build of the application,
+ * whose code reads the bundles, the extensions, the sources with their
+ * versions, where each bundle lies and what fetching found. An index with
+ * the same origin holds the same. Null when the application has no build,
+ * as in development: every start then builds anew.
+ */
+function originOf(key: string, loaded: Loaded): string | null {
+  const application = (readingOptions().application ?? buildId)();
+  if (!application) return null;
+  const bundles = loaded.bundles.map((b) => [
+    b.name,
+    b.directory,
+    b.source,
+    b.location,
+    b.commit,
+    b.rank,
+  ]);
+  return createHash("sha256")
+    .update(JSON.stringify([application, key, bundles, loaded.findings]))
+    .digest("hex");
+}
+
 async function refresh(memory: Memory, force: boolean): Promise<LibraryState> {
   const started = Date.now();
   const config = memory.config;
@@ -240,9 +273,17 @@ async function refresh(memory: Memory, force: boolean): Promise<LibraryState> {
   ]);
   let findings = memory.state?.findings ?? [];
   let builtAt = memory.state?.builtAt ?? null;
+  const origin = originOf(key, loaded);
+  // The first reading since the start may find the index of the run before.
+  const first = memory.state === null || memory.key === null;
+  const stored = first && !force && origin ? storedBuild(index, origin) : null;
+  if (stored) {
+    ({ findings, builtAt } = stored);
+    memory.key = key;
+  }
   const fresh =
     force ||
-    memory.state === null ||
+    (first && !stored) ||
     key !== memory.key ||
     !fs.existsSync(/*turbopackIgnore: true*/ index);
   if (fresh) {
@@ -257,6 +298,7 @@ async function refresh(memory: Memory, force: boolean): Promise<LibraryState> {
       early: loaded.findings,
       previous: index,
       extensions,
+      origin,
     });
     closeIndex();
     fs.renameSync(next, index);
@@ -300,8 +342,8 @@ async function refresh(memory: Memory, force: boolean): Promise<LibraryState> {
       }
     }
   }
-  if (fresh || memory.retired.length > 0) cleanUp(memory, storage, loaded.results);
-  if (fresh) {
+  if (fresh || first || memory.retired.length > 0) cleanUp(memory, storage, loaded.results);
+  if (fresh || first) {
     // Comments and ratings written before they had a lasting identity get it.
     await adoptPlaces().catch(() => console.error("library: adopting places failed"));
     // The vectors follow the index, in the background; at the first load they catch up.

@@ -65,6 +65,7 @@
 | `apps/bundle-viewer/test/app.test.ts` | the bundle viewer: configuration, library file, folders, addresses, reading and rebuilding, the library file of `examples/`, the scope of a search |
 | `apps/bundle-viewer/test/concept.test.ts` | where `/concept/<id>` leads |
 | `apps/bundle-viewer/test/settings-recovery.test.ts` | the library started on a restored backup: what each role sees, what guests may, the featured bundle; an older archive without `visibility.json` |
+| `apps/bundle-viewer/test/restart.test.ts` | the index of the run before after a restart, and what makes the viewer build anew |
 | `apps/bundle-viewer/test/background-index.test.ts` | the last version during a build, the change to the new one, a failed build, changes of the admin meanwhile |
 | `apps/bundle-viewer/test/places.test.ts` | comments and ratings on the lasting identity of a page |
 | `tests/examples.test.ts` | the bundles of `examples/`, without keys `x-`; the German translations against their English bundles and in one index with them; the faulty bundles with the codes each raises, alone and in the index |

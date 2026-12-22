@@ -2,7 +2,8 @@
  * The load test: starts the production build of the viewer on a synthetic
  * library, asks it for pages, searches and MCP answers over HTTP, and
  * reports the median, the 95th percentile and the longest time of each.
- * It also reads pages while the index is built anew.
+ * It also reads pages while the index is built anew, and starts the viewer a
+ * second time on the same data.
  *
  *   npm run build --workspace=apps/bundle-viewer
  *   npm run load                                  # 1000 and 5000 pages in one bundle
@@ -179,38 +180,43 @@ async function stop(server) {
   await gone;
 }
 
+/** Starts the viewer on the library in `dir`; the first answer comes once an index is in use. */
+async function begin(dir, library, servers) {
+  const log = path.join(dir, `server-${servers.length + 1}.log`);
+  const server = spawn(process.execPath, [NEXT, "start", "-p", String(PORT)], {
+    cwd: APP,
+    stdio: ["ignore", fs.openSync(log, "w"), fs.openSync(log, "a")],
+    env: {
+      ...process.env,
+      OKF_BUNDLE: "",
+      OKF_LIBRARY: library.file,
+      OKF_DATA: path.join(dir, "data"),
+      OKF_URL: BASE,
+      OKF_SYNC_TOKEN: SYNC_TOKEN,
+      OKF_MCP_PUBLIC: "true",
+      OKF_MCP_GUEST_LIMIT: "1000000",
+      // No look at the sources of its own while a request is timed.
+      OKF_REFRESH_SECONDS: "86400",
+    },
+  });
+  servers.push(server);
+  const start = performance.now();
+  for (;;) {
+    check(server.exitCode === null, `The viewer ended:\n${fs.readFileSync(log, "utf8")}`);
+    check(performance.now() - start < 10 * 60_000, "The viewer did not start in 10 minutes.");
+    const answer = await fetch(`${BASE}/api/search?q=${COMMON}`).catch(() => null);
+    if (answer?.ok) break;
+    await wait(100);
+  }
+  return { server, firstAnswer: Math.round(performance.now() - start) };
+}
+
 async function measure(pages) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "okf-load-"));
-  let server;
+  const servers = [];
   try {
     const library = writeSyntheticLibrary(dir, pages);
-    const log = path.join(dir, "server.log");
-    server = spawn(process.execPath, [NEXT, "start", "-p", String(PORT)], {
-      cwd: APP,
-      stdio: ["ignore", fs.openSync(log, "w"), fs.openSync(log, "a")],
-      env: {
-        ...process.env,
-        OKF_BUNDLE: "",
-        OKF_LIBRARY: library.file,
-        OKF_DATA: path.join(dir, "data"),
-        OKF_URL: BASE,
-        OKF_SYNC_TOKEN: SYNC_TOKEN,
-        OKF_MCP_PUBLIC: "true",
-        OKF_MCP_GUEST_LIMIT: "1000000",
-        // No look at the sources of its own while a request is timed.
-        OKF_REFRESH_SECONDS: "86400",
-      },
-    });
-    // The first answer comes once the index is built.
-    const start = performance.now();
-    for (;;) {
-      check(server.exitCode === null, `The viewer ended:\n${fs.readFileSync(log, "utf8")}`);
-      check(performance.now() - start < 10 * 60_000, "The viewer did not start in 10 minutes.");
-      const answer = await fetch(`${BASE}/api/search?q=${COMMON}`).catch(() => null);
-      if (answer?.ok) break;
-      await wait(100);
-    }
-    const firstAnswer = Math.round(performance.now() - start);
+    const { server, firstAnswer } = await begin(dir, library, servers);
 
     const results = [];
     for (const { name, address, init, query, total, read, contains } of operations(library)) {
@@ -253,16 +259,24 @@ async function measure(pages) {
       runs: during.length,
       ...summary(during),
     });
+    const peak = peakMemory(server.pid);
+
+    // Nothing changed since: the viewer goes on with the index it has.
+    await stop(server);
+    const again = await begin(dir, library, servers);
+    const kept = await timed("/api/search?q=kestrel");
+    check(apiTotal(kept.body) === 1, "The index lacks the change after the restart.");
     return {
       pages,
       bundles: library.bundles.length,
       firstAnswerMs: firstAnswer,
       rebuildMs: rebuild,
-      peakMemoryMb: peakMemory(server.pid),
+      restartMs: again.firstAnswer,
+      peakMemoryMb: peak,
       results,
     };
   } finally {
-    if (server) await stop(server);
+    for (const server of servers) await stop(server);
     fs.rmSync(dir, { recursive: true, force: true });
   }
 }
@@ -282,7 +296,7 @@ for (const pages of sizes) {
   report.sizes.push(size);
   console.log(
     `\n## ${size.pages} pages in ${size.bundles} bundle${size.bundles === 1 ? "" : "s"}\n\n` +
-      `First answer after ${size.firstAnswerMs} ms, rebuild ${size.rebuildMs} ms` +
+      `First answer after ${size.firstAnswerMs} ms, rebuild ${size.rebuildMs} ms, first answer after a restart ${size.restartMs} ms` +
       `${size.peakMemoryMb ? `, peak memory ${size.peakMemoryMb} MB` : ""}.\n\n` +
       "| Request | Query | Results | Runs | Median ms | 95th percentile ms | Longest ms |\n" +
       "| --- | --- | ---: | ---: | ---: | ---: | ---: |\n" +
