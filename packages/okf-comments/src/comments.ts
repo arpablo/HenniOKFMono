@@ -288,6 +288,43 @@ export async function pageOfComments(
   return { total, comments: withHistory(d, rows) };
 }
 
+/**
+ * How many open comments a visitor may see on each of these pages, in their
+ * order: as many as `listComments` gives for the page and the state open,
+ * counted in one query and without their replies. Zeros for a visitor who
+ * may not read comments.
+ */
+export async function countOpenComments(
+  actor: SignedIn | null,
+  pages: readonly { bundle: string; route: string }[],
+): Promise<number[]> {
+  const counts = pages.map(() => 0);
+  if (pages.length === 0 || !mayRead(actor)) return counts;
+  const d = await db();
+  // A page may have records under its lasting identity and under its address.
+  // One JSON array keeps the number of parameters at one, however many pages.
+  const targets = pages.flatMap((p, i) =>
+    identitiesOf(p.bundle, p.route).map((id) => [i, id.bundle, id.page]),
+  );
+  const visible = visibleCondition();
+  const rows = d
+    .prepare(
+      `SELECT target.at, COUNT(*) AS count
+       FROM (SELECT value ->> 0 AS at, value ->> 1 AS in_bundle, value ->> 2 AS on_page
+             FROM json_each(?)) AS target
+       CROSS JOIN page_comment
+         ON bundle_ref = target.in_bundle AND page_ref = target.on_page
+       WHERE state = 'open' ${visible ? `AND ${visible.sql}` : ""}
+       GROUP BY target.at`,
+    )
+    .all(JSON.stringify(targets), ...(visible?.values ?? [])) as {
+    at: number;
+    count: number;
+  }[];
+  for (const r of rows) counts[r.at] = r.count;
+  return counts;
+}
+
 /** What the comments a visitor may see can be filtered by. */
 export type CommentChoices = {
   /** The slugs of the bundles that hold any of them. */

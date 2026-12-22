@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { decodeSegments } from "@okfmono/okf/addresses";
-import { commentsOnCopies, listComments } from "@okfmono/okf-comments/comments";
+import { commentsOnCopies, countOpenComments } from "@okfmono/okf-comments/comments";
 import { extensionOn, getPage, pageByRoute } from "@okfmono/okf-index/read";
 import { bundleView } from "@okfmono/okf-index/view";
 import { currentVisitor } from "@okfmono/okf-next/session";
@@ -61,13 +61,10 @@ export default async function Page({ params, searchParams }: Props) {
   // the concept in only says how many there are.
   const embedComments = new Map<string, number>();
   if (page && extensionOn("embeds")) {
-    const visitor = await currentVisitor();
-    for (const p of embeddedPages(bundle, bundleView(bundle), page)) {
-      const open = await listComments(visitor, {
-        page: { bundle: bundle.slug, route: p.route },
-        states: ["open"],
-      }).catch(() => []);
-      embedComments.set(p.file, open.length);
+    const embedded = embeddedPages(bundle, bundleView(bundle), page);
+    if (embedded.length > 0) {
+      const counts = await countOpenComments(await currentVisitor(), embedded).catch(() => []);
+      embedded.forEach((p, i) => embedComments.set(p.file, counts[i] ?? 0));
     }
   }
   return (
