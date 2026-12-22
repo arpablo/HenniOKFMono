@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "id": "handbook",
+      "kind": "directory",
+      "directory": "../handbook",
+      "layout": "bundle"
+    },
+    {
+      "id": "manuals",
+      "kind": "directory",
+      "directory": "../../manuals",
+      "layout": "collection"
+    }
+  ]
+}
