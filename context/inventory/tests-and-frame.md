@@ -44,6 +44,7 @@
 | `packages/okf-next/test/comments-route.test.ts` | the routes of the comments, guests, their limit |
 | `packages/okf-next/test/bundle-visibility.test.ts` | the levels of the bundles and what each role sees |
 | `packages/okf-next/test/guest-access.test.ts` | the access of guests, the own style variant and its route |
+| `apps/bundle-viewer/test/check-bundle.test.ts` | the check of bundles without a viewer, and the exit codes of its command |
 | `apps/bundle-viewer/test/contract.test.ts` | the list of routes against the route files, the three descriptions |
 | `packages/okf-react/test/tags.test.tsx` | the tag cloud and the pages of a tag |
 | `packages/okf-react/test/reading.test.tsx` | the components |

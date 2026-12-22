@@ -21,6 +21,7 @@
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test",
     "test:e2e": "npm run test:e2e --workspace=apps/bundle-viewer",
     "load": "npm run load --workspace=apps/bundle-viewer --",
+    "check-bundle": "node --disable-warning=ExperimentalWarning apps/bundle-viewer/scripts/check-bundle.mjs",
     "viewer": "node apps/bundle-viewer/scripts/viewer.mjs"
   },
   "devDependencies": {

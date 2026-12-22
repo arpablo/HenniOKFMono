@@ -2,6 +2,7 @@
 
 ## 2026-12-22
 
+* **Update**: `npm run check-bundle` lists the findings of a bundle without starting the viewer. [Preparing a bundle](publishing/preparing-a-bundle.md) says how.
 * **Update**: `read_page` gives each section of a page its own web address. [The tools](agents/tools.md) and [Working rules](agents/working-rules.md) say so.
 * **Update**: with the semantic search switched on, a page names related pages below its text. [Finding and reading](guests/reading.md), [The semantic search](agents/semantic-search.md) and [What readers get](publishing/what-readers-get.md) say so.
 * **Update**: a restart keeps the search index when nothing changed. [Sources](admins/sources.md), [Status](admins/status.md), [Sources and updates](publishing/sources-and-updates.md) and [Settings](getting-started/settings.md) say so.
