@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | `actor.ts` | the actor convention | `ActorForm`, `Actor`, `parseActor` |
 | `addresses.ts` | the default addresses of a reading application | `bundleHref`, `readHref`, `mediaHref`, `decodeSegments` |
-| `bundle.ts` | reading a bundle, finding bundles, addresses of pages | `BUNDLE_LIMITS`, `PageKind`, `pageIdOf`, `fingerprintOf`, `routeOf`, `realFile`, `FileList`, `listFiles`, `subBundles`, `Citation`, `BundlePage`, `MediaEntry`, `Edge`, `ReadBundle`, `readBundle`, `findBundles` |
+| `bundle.ts` | reading a bundle, finding bundles, addresses of pages | `BUNDLE_LIMITS`, `PageKind`, `pageIdOf`, `fingerprintOf`, `routeOf`, `realFile`, `FileList`, `listFiles`, `bundleDigest`, `readMedia`, `subBundles`, `Citation`, `BundlePage`, `MediaEntry`, `Edge`, `ReadBundle`, `readBundle`, `findBundles` |
 | `findings.ts` | finding codes with severity and rule; conformance | `SEVERITIES`, `Severity`, `FINDING_CODES`, `FindingCode`, `isFindingCode`, `severityOf`, `CONFORMANCE_CODES`, `Finding`, `LocalFinding`, `countBySeverity`, `conformance`, `compareFindings` |
 | `front-matter.ts` | strict split, YAML 1.2 core schema, limits | `FRONT_MATTER_LIMITS`, `Split`, `splitFrontMatter`, `FrontMatter`, `parseFrontMatter` |
 | `image-size.ts` | width and height from the header of PNG, GIF, JPEG, WebP, SVG | `Size`, `imageSize` |
@@ -45,7 +45,8 @@
 
 | Module | What | Exports |
 | --- | --- | --- |
-| `build.ts` | building the index | `BundleLocation`, `Counts`, `assignSlugs`, `buildIndex` |
+| `build.ts` | building the index | `BundleLocation`, `Counts`, `assignSlugs`, `BuildOptions`, `BuildResult`, `buildIndex` |
+| `reuse.ts` | what a new index takes over from the one in use: the bundles whose files did not change | `StoredBundle`, `StoredIndex`, `openStored`, `copierInto` |
 | `config.ts` | the configuration of the index and the addresses | `IndexConfig`, `configureIndex`, `indexConfig`, `pageHrefOf`, `mediaHrefOf`, `bundleHrefOf`, `clearIndexConfig` |
 | `read.ts` | the connection and every query | `closeIndex`, `openIndex`, `bundleVisible`, `hiddenBundles`, `indexCommit`, `BundleRow`, `PageScp`, `listBundles`, `getBundle`, `bundleRoot`, `PageRow`, `pageRow`, `conceptFields`, `listPages`, `PageBrief`, `listPageBriefs`, `getPage`, `pageByRoute`, `pageByFile`, `PageSource`, `readPageSource`, `NodeRow`, `outline`, `TreeNode`, `outlineTree`, `treeOf`, `sequence`, `trail`, `EdgeRow`, `edgesFrom`, `edgesTo`, `MediaRow`, `getMedia`, `listMedia`, `listFindings`, `countPageFindings`, `staleFindings`, `bundleFindings` |
 | `scope.ts` | which bundles the reader at hand sees: the provider and the views of every connection | `BundleScope`, `ScopedBundle`, `configureScope`, `currentScope`, `hiddenIn`, `installScope` |

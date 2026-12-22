@@ -137,6 +137,86 @@ export function listFiles(bundleRoot: string): FileList {
   return list;
 }
 
+/** The Markdown files of a bundle that are read: all, or the first up to the limit with the root index. */
+function markdownToRead({ markdown }: FileList): string[] {
+  if (markdown.length <= BUNDLE_LIMITS.markdown) return markdown;
+  const root = markdown.includes(INDEX_FILE) ? [INDEX_FILE] : [];
+  const rest = markdown.filter((f) => f !== INDEX_FILE);
+  return [...root, ...rest.slice(0, BUNDLE_LIMITS.markdown - root.length)];
+}
+
+/** The text and the size of a Markdown file; null when it cannot be read. */
+function readMarkdown(
+  bundleRoot: string,
+  file: string,
+): { raw: string; size: number } | "too-large" | null {
+  const real = realFile(bundleRoot, file);
+  if (!real) return null;
+  let size: number;
+  try {
+    size = fs.statSync(/*turbopackIgnore: true*/ real).size;
+  } catch {
+    return null;
+  }
+  if (size > BUNDLE_LIMITS.bytes) return "too-large";
+  return { raw: fs.readFileSync(/*turbopackIgnore: true*/ real, "utf8"), size };
+}
+
+/** Collects the digest of a bundle: the paths first, then each Markdown file in reading order. */
+function digestOf(list: FileList) {
+  const hash = createHash("sha256").update(
+    JSON.stringify([list.dirs, list.assets, list.markdown]),
+  );
+  return {
+    add(file: string, content: ReturnType<typeof readMarkdown>) {
+      const text =
+        content === null || content === "too-large"
+          ? content
+          : [content.size, fingerprintOf(content.raw)];
+      hash.update(JSON.stringify([file, text]));
+    },
+    end: () => hash.digest("hex"),
+  };
+}
+
+/**
+ * What stands for everything `readBundle()` takes from the files of a bundle
+ * apart from the media: every path, and the content of the Markdown files.
+ * With the same digest, name and extensions a reading gives the same, except
+ * for `media`, which `readMedia()` reads quickly. Reads the files but
+ * parses none.
+ */
+export function bundleDigest(bundleRoot: string): { digest: string; assets: string[] } {
+  const list = listFiles(bundleRoot);
+  const digest = digestOf(list);
+  for (const file of markdownToRead(list)) digest.add(file, readMarkdown(bundleRoot, file));
+  return { digest: digest.end(), assets: list.assets };
+}
+
+/** The media of a bundle from the paths of its assets: every asset, served or not. */
+export function readMedia(bundleRoot: string, assets: readonly string[]): MediaEntry[] {
+  const media: MediaEntry[] = [];
+  for (const asset of assets) {
+    const real = realFile(bundleRoot, asset);
+    if (!real) continue;
+    const stat = fs.statSync(/*turbopackIgnore: true*/ real);
+    const type = mediaType(asset);
+    const size = isImage(asset) ? imageSize(real, extension(asset)) : null;
+    media.push({
+      path: asset,
+      type,
+      size: stat.size,
+      width: size?.width ?? null,
+      height: size?.height ?? null,
+      version: createHash("sha256")
+        .update(`${stat.size}\0${Math.round(stat.mtimeMs)}`)
+        .digest("hex")
+        .slice(0, 12),
+    });
+  }
+  return media;
+}
+
 export type Citation = {
   /** The footnote label as written. */
   label: string;
@@ -184,6 +264,8 @@ export type Edge = { from: string; to: string; kind: string };
 export type ReadBundle = {
   /** The name of the bundle in its source, used for findings until the slug is known. */
   directory: string;
+  /** What stands for the files it was read from, as `bundleDigest()` gives it. */
+  digest: string;
   hasRootIndex: boolean;
   meta: BundleMetadata;
   title: string;
@@ -296,18 +378,13 @@ export function readBundle(
     findings.push({ code, file, line: line ?? null, text });
 
   const list = listFiles(bundleRoot);
-  let markdown = list.markdown;
-  if (markdown.length > BUNDLE_LIMITS.markdown) {
+  const markdown = markdownToRead(list);
+  if (markdown.length < list.markdown.length) {
     report(
       "bundle-size",
       null,
-      `The bundle has ${markdown.length} Markdown files; the first ${BUNDLE_LIMITS.markdown} are read.`,
+      `The bundle has ${list.markdown.length} Markdown files; the first ${BUNDLE_LIMITS.markdown} are read.`,
     );
-    const rest = markdown.filter((f) => f !== INDEX_FILE);
-    markdown = [
-      ...(markdown.includes(INDEX_FILE) ? [INDEX_FILE] : []),
-      ...rest.slice(0, BUNDLE_LIMITS.markdown - (markdown.includes(INDEX_FILE) ? 1 : 0)),
-    ];
   }
 
   // Paths that differ only by case collide on file systems that ignore case.
@@ -327,20 +404,16 @@ export function readBundle(
   }
 
   const parsed: Parsed[] = [];
+  const digest = digestOf(list);
   for (const file of markdown) {
-    const real = realFile(bundleRoot, file);
-    if (!real) continue;
-    let size: number;
-    try {
-      size = fs.statSync(/*turbopackIgnore: true*/ real).size;
-    } catch {
-      continue;
-    }
-    if (size > BUNDLE_LIMITS.bytes) {
+    const content = readMarkdown(bundleRoot, file);
+    digest.add(file, content);
+    if (content === null) continue;
+    if (content === "too-large") {
       report("bundle-size", file, `The file is larger than 2 MB and is not read.`);
       continue;
     }
-    const raw = fs.readFileSync(/*turbopackIgnore: true*/ real, "utf8");
+    const { raw, size } = content;
     const fm = parseFrontMatter(raw);
     parsed.push({ file, raw, size, fm, facts: bodyFacts(fm.body, fm.bodyLine) });
   }
@@ -530,26 +603,7 @@ export function readBundle(
   const kindByFile = new Map(pages.map((p) => [p.file, p.kind]));
   const isConcept = (file: string) => kindByFile.get(file) === "concept";
 
-  // Media: every asset, served or not.
-  const media: MediaEntry[] = [];
-  for (const asset of list.assets) {
-    const real = realFile(bundleRoot, asset);
-    if (!real) continue;
-    const stat = fs.statSync(/*turbopackIgnore: true*/ real);
-    const type = mediaType(asset);
-    const size = isImage(asset) ? imageSize(real, extension(asset)) : null;
-    media.push({
-      path: asset,
-      type,
-      size: stat.size,
-      width: size?.width ?? null,
-      height: size?.height ?? null,
-      version: createHash("sha256")
-        .update(`${stat.size}\0${Math.round(stat.mtimeMs)}`)
-        .digest("hex")
-        .slice(0, 12),
-    });
-  }
+  const media = readMedia(bundleRoot, list.assets);
 
   const edges: Edge[] = [];
   const edgeKeys = new Set<string>();
@@ -758,6 +812,7 @@ export function readBundle(
 
   return {
     directory,
+    digest: digest.end(),
     hasRootIndex: root !== null,
     meta: bundleMeta.meta,
     title: bundleMeta.meta.title ?? root?.facts.firstHeading ?? path.posix.basename(directory),

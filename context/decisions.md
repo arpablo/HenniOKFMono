@@ -407,5 +407,6 @@ withdrawn by decision 21, AT to BG by decision 17.
 | IX | Pages close in meaning for readers | [search](decisions/search.md) |
 | JB | Tags are a filter of the search | [search](decisions/search.md) |
 | JC | Related pages below the text | [search](decisions/search.md) |
+| JE | A new index takes over the bundles that did not change | [search](decisions/search.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

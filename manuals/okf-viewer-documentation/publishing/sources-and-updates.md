@@ -3,7 +3,7 @@ type: Guide
 title: Sources and updates
 description: Git repositories, directories and zip files as sources, private repositories, how changes reach the viewer, the status page and the findings.
 tags: [publishing, sources, git, sync, status]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T18:05:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T18:50:00Z" }
 ---
 
 # Write where you always write
@@ -53,6 +53,8 @@ ready.
   the index anew if so. `OKF_REFRESH_SECONDS` changes the interval.
 - The new index is built in the background. Readers keep the last version
   until it is ready, so nobody waits for a large library.
+- Only the bundles you changed are read again. A push to one of many
+  bundles therefore shows sooner than a push to all of them.
 - A restart keeps the index when nothing changed. After an update of the
   viewer the first visitor waits until the new index is built.
 - **Read now** on the status page reads at once.

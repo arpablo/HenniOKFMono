@@ -4,6 +4,15 @@ What exists and since when, on the index and its build, the search page, suggest
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-22: only the changed bundles are read again
+
+A new index takes over the rows of every bundle whose files did not change
+(`reuse.ts` in `packages/okf-index/src/`, schema 6). With one page changed
+in a synthetic library of four bundles with 5,000 pages each, the new index
+was in use after 12.2 s instead of 39.3 s (one machine, one run each).
+"Read now" still reads every bundle, `POST /sync` does not. Priority 4 of
+`Optimierungen.md` is done, determination JE.
+
 ## 2026-12-22: MCP searches with tags without reading every hit
 
 Tags are a filter of the full-text search (`SearchFilter.tags`), the
