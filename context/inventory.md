@@ -124,7 +124,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | Module | What | Exports |
 | --- | --- | --- |
 | `server.ts` | the MCP server with tools, resource and skills; the vocabulary in the description of `search` | `OkfMcpOptions`, `MCP_LIMIT`, `VOCABULARY_LIMITS`, `SIBLINGS_LIMIT`, `FINDINGS_LIMIT`, `PAGE_URI_PREFIX`, `NO_INDEX`, `pageUri`, `skillCatalog`, `createOkfMcpServer` |
-| `handler.ts` | the fetch handler: gate, modern and 2025 transport, a server per request for its caller | `McpCaller`, `OkfMcpHandlerOptions`, `OkfMcpHandler`, `MCP_MAX_BYTES`, `createOkfMcpHandler` |
+| `handler.ts` | the fetch handler: gate, modern and 2025 transport, a server per request for its caller and the address it was reached at | `McpCaller`, `OkfMcpHandlerOptions`, `OkfMcpHandler`, `MCP_MAX_BYTES`, `createOkfMcpHandler` |
 | `comments.ts` | the comment tools over a store of the application | `McpCaller`, `MCP_COMMENT_STATES`, `McpComment`, `McpCommentResult`, `McpCommentStore`, `McpComments`, `MCP_COMMENT_LIMIT`, `MCP_COMMENT_TEXT`, `registerCommentTools` |
 | `skills.ts` | the skill `okf-reading` | `OKF_SKILLS` |
 | `agents.ts` | the text of `/agents.md` | `AgentInstructionsInput`, `keyVariable`, `agentInstructions` |

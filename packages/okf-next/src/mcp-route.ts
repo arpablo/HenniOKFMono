@@ -2,6 +2,7 @@ import { type SignedIn, can } from "@okfmono/okf-accounts/roles";
 import { enterMcp, hit, tooManyRequests } from "@okfmono/okf-accounts/limits";
 import { identify } from "@okfmono/okf-accounts/users";
 import { asVisitor } from "./bundle-visibility";
+import { baseAddress } from "./contract";
 import { clientAddress, mcpPublic } from "./mcp-public";
 import {
   changeComment,
@@ -89,6 +90,8 @@ export function mcpRoute(options: McpRouteOptions) {
       comments: mcpComments,
       ...server,
       public: mcpPublic,
+      // The links of the answers lead back to where the agent reached the application.
+      base: baseAddress,
       identify: async (request) => {
         const who = await identifyOnce(request);
         return who

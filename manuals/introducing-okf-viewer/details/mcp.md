@@ -3,7 +3,7 @@ type: Guide
 title: MCP for agents
 description: How an AI agent connects to the OKF Viewer over the Model Context Protocol with an API key of its own, and which tools it gets.
 tags: [mcp, agents, api-key, tools]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T10:00:00Z" }
 ---
 
 # The door for agents
@@ -56,7 +56,8 @@ Four tools work with comments, as the agent's own account.
 never changes a page.
 
 Every page is also a resource with its Markdown file, under
-`okf://page/<bundle>/<route>`.
+`okf://page/<bundle>/<route>`. For people the tools give the web address
+of every page as `url`, so an answer can link to it.
 
 # How to read well
 

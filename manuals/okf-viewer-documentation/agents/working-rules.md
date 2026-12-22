@@ -3,7 +3,7 @@ type: Guide
 title: Working rules
 description: How an agent reads well, how it reports trust and hazards, the fixed rules, and when it asks the user.
 tags: [agents, rules, citing, trust]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T10:00:00Z" }
 ---
 
 # A good agent is a careful reader
@@ -26,6 +26,9 @@ are the same rules the server hands every agent in its skill
 # Reporting
 
 - Cite every statement with its bundle and route.
+- Link every page with the `url` the tools give, copied as it stands.
+  Never show an address that begins with `okf://`, because a browser
+  cannot open it.
 - Name the trust tier in the words of the server: human-reviewed,
   machine-confirmed or unverified. Never call a page "true", "correct",
   "approved" or "attested".

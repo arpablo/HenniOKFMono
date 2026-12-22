@@ -140,6 +140,8 @@ it("keeps live results separate from the identical offline skill after revocatio
   expect(page.changedSinceIndex).toBe(false);
   expect(page.text).toContain("LiveOnly");
   expect(page.uri).toContain("docs");
+  // The link for people is the address of the page in this application, not the default one.
+  expect(page.url).toBe(`${new URL(d.mcp!.endpoint).origin}/bundles/docs/read/schedule`);
   expect(page.route).toBe("schedule");
   const user = (await listAccounts()).find((a) => a.username === "reader")!;
   await deleteApiKey(user.apiKeys[0].id);

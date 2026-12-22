@@ -712,6 +712,10 @@ On 2026-12-06:
     Tests mit windows. Es soll dort auch per node.js installiert werden
     können. Die Tests sollen aber nicht bei jedem Push auf Main erfolgen".
     Determination IL.
+112. **MCP answers carry web addresses** (2026-12-22). A client had linked
+    pages with `okf://`, which its interface blocked. The user agreed to a
+    field `url` in the tools, the rule in the instructions of the server
+    and in the skill `okf-reading`. Determination IM.
 
 ## Determined by Claude, confirmed
 
@@ -2752,3 +2756,10 @@ The next determination gets the letters HA.
   VPS may pull it; releases get `<version>` and `<major>.<minor>`. The
   images of `main` stay `amd64` only. `.npmrc` turns off the install
   scripts of dependencies for everyone, not only on Windows.
+- **IM. The field `url` of MCP** (2026-12-22, unconfirmed). Decision 112.
+  Every tool that names a page gives `url`, not only `search` and
+  `read_page`, because a model links siblings and entries of the outline
+  too. `uri` stays for reading the resource. The address comes from the
+  request (`baseAddress()`), as in `/llms.txt`, and from the page
+  addresses the application configured (`pageHrefOf()`). `/agents.md` has
+  the same rule.

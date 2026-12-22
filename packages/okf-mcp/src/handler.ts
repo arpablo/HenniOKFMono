@@ -33,6 +33,12 @@ export type OkfMcpHandlerOptions = OkfMcpOptions & {
   identify: (request: Request) => Promise<McpCaller | null>;
   /** Whether a request without a key is served, without a caller; read per request. */
   public?: () => boolean;
+  /**
+   * The address of the application as the sender of a request reaches it,
+   * without a slash at the end: the pages of the answers carry their
+   * address below it as `url`. Null, or absent, where there is none.
+   */
+  base?: (request: Request) => string | null;
 };
 
 export type OkfMcpHandler = {
@@ -73,7 +79,7 @@ function notAllowed(): Response {
 }
 
 export function createOkfMcpHandler(options: OkfMcpHandlerOptions): OkfMcpHandler {
-  const { identify, public: open, ...server } = options;
+  const { identify, public: open, base: baseOf, ...server } = options;
 
   /**
    * The revision 2026-07-28: a server of its own for every request. The
@@ -84,7 +90,12 @@ export function createOkfMcpHandler(options: OkfMcpHandlerOptions): OkfMcpHandle
   let modern: ReturnType<typeof createMcpHandler> | null = null;
   const modernHandler = () =>
     (modern ??= createMcpHandler(
-      (ctx) => createOkfMcpServer(server, (ctx.authInfo?.extra?.caller as McpCaller) ?? null),
+      (ctx) =>
+        createOkfMcpServer(
+          server,
+          (ctx.authInfo?.extra?.caller as McpCaller) ?? null,
+          (ctx.authInfo?.extra?.base as string) ?? null,
+        ),
       {
         legacy: "reject",
         responseMode: "json",
@@ -97,8 +108,12 @@ export function createOkfMcpHandler(options: OkfMcpHandlerOptions): OkfMcpHandle
     ));
 
   /** A client of a revision of 2025: per request a server and a transport without a session. */
-  async function legacyRevision(request: Request, caller: McpCaller | null): Promise<Response> {
-    const mcp = await createOkfMcpServer(server, caller);
+  async function legacyRevision(
+    request: Request,
+    caller: McpCaller | null,
+    base: string | null,
+  ): Promise<Response> {
+    const mcp = await createOkfMcpServer(server, caller, base);
     const transport = new WebStandardStreamableHTTPServerTransport({
       sessionIdGenerator: undefined,
       enableJsonResponse: true,
@@ -137,14 +152,16 @@ export function createOkfMcpHandler(options: OkfMcpHandlerOptions): OkfMcpHandle
       const length = Number(request.headers.get("content-length") ?? "0");
       if (length > MCP_MAX_BYTES)
         return rpcError(413, "The message is too large; at most 16 MB.");
+      const base = baseOf?.(request) ?? null;
       const authInfo: AuthInfo = {
         token: "",
         clientId: caller?.username ?? "guest",
         scopes: [],
-        extra: { caller },
+        extra: { caller, base },
       };
       try {
-        if (await fromLegacyRevision(request)) return await legacyRevision(request, caller);
+        if (await fromLegacyRevision(request))
+          return await legacyRevision(request, caller, base);
         return await modernHandler().fetch(request, { authInfo });
       } catch {
         console.error("mcp: request failed");

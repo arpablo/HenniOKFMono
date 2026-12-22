@@ -95,6 +95,11 @@ write a comment on it at that page.
 ## Report
 
 - Cite every statement with its bundle and route.
+- Link every page you name to a person with its \`url\`, as in
+  \`[Care schedule](<url of the page>)\`. Every tool gives the \`url\`
+  beside the route: copy it as it stands, never build one. The \`uri\`
+  with \`okf://\` is for reading through MCP only; a person cannot open
+  it, so never show it. Where \`url\` is null, name bundle and route.
 - Say the trust tier in the words the server gives: \`human-reviewed\`,
   \`human-authored\`, \`machine-generated\` or \`unverified\`. Do not call a
   page "true", "correct", "approved" or "attested".

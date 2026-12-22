@@ -93,13 +93,15 @@ type Helpers = {
   /** The bundles an agent may see; null for every one. */
   allowed: () => ReadonlySet<string> | null;
   pageUri: (bundle: string, route: string) => string;
+  /** The address of a page for people, or null where the server knows none. */
+  pageUrl: (bundle: string, route: string) => string | null;
 };
 
 /** Registers the comment tools for one account. */
 export function registerCommentTools(
   server: McpServer,
   store: McpCommentStore,
-  { result, failure, visible, allowed, pageUri }: Helpers,
+  { result, failure, visible, allowed, pageUri, pageUrl }: Helpers,
 ): void {
   const shape = (c: McpComment) => {
     const page = visible(c.bundle) ? pageByRoute(c.bundle, c.route) : null;
@@ -108,6 +110,7 @@ export function registerCommentTools(
       bundle: c.bundle,
       route: c.route,
       pageTitle: c.pageTitle,
+      url: page ? pageUrl(c.bundle, c.route) : null,
       uri: page ? pageUri(c.bundle, c.route) : null,
       place: {
         kind: c.kind,
