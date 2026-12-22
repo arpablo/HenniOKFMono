@@ -18,6 +18,8 @@ export type AgentInstructionsInput = {
   install?: string | null;
   /** The address of the instructions for loading plugins, or null when there are none. */
   plugins?: string | null;
+  /** Whether the MCP server also serves reading without a key, as a guest; false by default. */
+  keyless?: boolean;
   /** The extensions that are on (`@okfmono/okf/extensions`); all of them by default. */
   extensions?: ExtensionSet;
 };
@@ -33,6 +35,7 @@ export function agentInstructions({
   serverName,
   install = null,
   plugins = null,
+  keyless = false,
   extensions = ALL_EXTENSIONS,
 }: AgentInstructionsInput): string {
   const row = (on: boolean, line: string) => (on ? `\n${line}` : "");
@@ -78,15 +81,25 @@ maintains a bundle changes it where it lies.
 | Address of the MCP server | \`${base}/mcp\` |
 | Transport | Streamable HTTP without a session; MCP 2026-07-28 and the revisions of 2025 |
 | Name of the server in your configuration | \`${serverName}\` |
-| Signing in | always: the header \`Authorization: Bearer <key>\` with the API key of an account with the role agent; without it the server answers 401, and a browser session is not accepted |
+| Signing in | ${
+    keyless
+      ? "not needed for reading: without the header `Authorization` you read as a guest. For the comment tools and for bundles shown only to accounts, the header `Authorization: Bearer <key>` with the API key of an account with the role agent"
+      : "always: the header `Authorization: Bearer <key>` with the API key of an account with the role agent; without it the server answers 401, and a browser session is not accepted"
+  } |
 
 ## Step by step
 
 1. **Check whether the server is set up already.** If you have tools such
    as \`list_bundles\` or \`read_page\` of \`${serverName}\`, you are
    connected; go on with step 5.
-2. **Clarify the key.** Without an API key nothing works, not even
-   reading. It begins with \`okfa_\`. Ask the user whether they have one.
+2. **Clarify the key.** ${
+    keyless
+      ? `For reading you need none: go on with step 3 and
+   use the command without a key. You need one only to read and write
+   comments, or for a bundle that only signed-in accounts see. It`
+      : `Without an API key nothing works, not even
+   reading. It`
+  } begins with \`okfa_\`. Ask the user whether they have one.
    If not: an admin creates it on \`${base}/users\` for an account with the
    role **agent**; it is shown only once. Ask the user to put it into the
    variable \`${key}\` of the environment your harness runs in, instead of
@@ -95,8 +108,20 @@ maintains a bundle changes it where it lies.
 3. **Add the server**, depending on your harness. Tell the user beforehand
    which command you run, and wait for their consent.
 
-   Claude Code, for all projects of the user:
+${
+  keyless
+    ? `   Without a key, Claude Code, then Codex:
 
+   \`\`\`bash
+   claude mcp add --scope user --transport http ${serverName} ${base}/mcp
+   codex mcp add ${serverName} --url ${base}/mcp
+   \`\`\`
+
+   With a key, Claude Code, for all projects of the user:
+`
+    : `   Claude Code, for all projects of the user:
+`
+}
    \`\`\`bash
    claude mcp add --scope user --transport http ${serverName} ${base}/mcp --header "Authorization: Bearer $${key}"
    \`\`\`
@@ -116,21 +141,31 @@ maintains a bundle changes it where it lies.
    Codex then reads the key from \`${key}\` at every start.
 
    Another harness: add an MCP server of the type Streamable HTTP with the
-   address and the header of the table above. If you do not know how, ask
+   address${keyless ? "" : " and the header"} of the table above${keyless ? ", and the header when you have a key" : ""}. If you do not know how, ask
    the user.
 4. **Connect anew.** A server added just now is often ready only in a new
    session. Tell the user to restart the session and give you this link
    again.
-5. **Check.** Call \`list_bundles\`. If the server answers 401, or your
+5. **Check.** Call \`list_bundles\`. ${
+    keyless
+      ? `If the server answers 401, a key was
+   sent that is wrong. It never falls back to the guest: correct the key or
+   leave the header out.`
+      : `If the server answers 401, or your
    harness offers no tools, the key is missing or does not arrive; go back
-   to step 2. A 403 means the key belongs to an account without the role
+   to step 2.`
+  } A 403 means the key belongs to an account without the role
    agent.
 
 If \`${base}\` does not answer, ask the user for the right address.
 
 # The tools
 
-Every tool requires the key. No tool changes a bundle; only the comment
+${
+  keyless
+    ? "The reading tools work without a key, the comment tools appear only with one."
+    : "Every tool requires the key."
+} No tool changes a bundle; only the comment
 tools write, and only comments.
 
 | Tool | When |
@@ -200,7 +235,7 @@ makes plugins for Claude Code and Codex from them, without a key.
 # When you ask the user
 
 - before you add a server or run a command that changes the configuration,
-- when the key is missing or the address does not answer,
+- when ${keyless ? "you need a key and have none" : "the key is missing"} or the address does not answer,
 - when the bundles do not answer the question; say so instead of filling
   the gap.
 
@@ -208,10 +243,14 @@ makes plugins for Claude Code and Codex from them, without a key.
 
 | Answer | Meaning | What to do |
 | --- | --- | --- |
-| 401 "The MCP server requires an API key as bearer token …" | no key, no valid key, or a browser session instead of one | "Setting up", steps 2 to 5 |
+| 401 "The MCP server requires an API key as bearer token …" | ${keyless ? "the key that was sent is not valid" : "no key, no valid key, or a browser session instead of one"} | "Setting up", steps 2 to 5 |
 | 403 "The MCP server requires the API key of an account with the role agent." | the key belongs to an account with another role | ask the user for the key of an agent account |
 | 405 | GET or DELETE; the server takes only POST | send POST |
-| 413 "The message is too large; at most 16 MB." | more than 16 MB in one message | send less |
+${
+  keyless
+    ? "| 429 | too many requests in a minute; without a key the limit is lower | wait a minute |\n"
+    : ""
+}| 413 "The message is too large; at most 16 MB." | more than 16 MB in one message | send less |
 | 503 "The index is not available yet; try again shortly." | the application has not read its bundles yet | wait, then try again; else tell the user |
 
 # More

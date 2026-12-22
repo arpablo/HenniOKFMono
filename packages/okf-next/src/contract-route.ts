@@ -1,5 +1,6 @@
 import type { ExtensionSet } from "@okfmono/okf/extensions";
 import { agentInstructions } from "@okfmono/okf-mcp/agents";
+import { mcpPublic } from "./mcp-public";
 import {
   type LlmsTxtSection,
   type RouteDefinition,
@@ -65,7 +66,11 @@ export function llmsTxt(options: ContractOptions, base: string): string {
           {
             label: "MCP server",
             href: `${base}/mcp`,
-            note: "POST, Streamable HTTP without a session, MCP 2026-07-28 and the revisions of 2025; every request requires the API key of an account with the role agent as bearer token; every tool reads",
+            note: `POST, Streamable HTTP without a session, MCP 2026-07-28 and the revisions of 2025; ${
+              mcpPublic()
+                ? "reading works without a key, as a guest; the comment tools need the API key of an account with the role agent as bearer token"
+                : "every request requires the API key of an account with the role agent as bearer token"
+            }; no tool changes a bundle`,
           },
           {
             label: "OpenAPI document",
@@ -102,6 +107,7 @@ export function contractRoutes(options: ContractOptions) {
             plugins: options.pluginsPath
               ? `${baseAddress(request)}${options.pluginsPath}`
               : null,
+            keyless: mcpPublic(),
             extensions: options.extensions,
           }),
           "text/markdown",
@@ -115,7 +121,9 @@ export function contractRoutes(options: ContractOptions) {
             version: options.version,
             description:
               `${options.summary} Reading is open; choosing a style variant and the pages of ` +
-              "accounts need a session, the MCP server the API key of an agent. The bodies of " +
+              `accounts need a session, the MCP server ${
+                mcpPublic() ? "takes" : "needs"
+              } the API key of an agent. The bodies of ` +
               "the answers are described in words.",
             serverUrl: baseAddress(request),
             securityDescription: SECURITY_DESCRIPTION,

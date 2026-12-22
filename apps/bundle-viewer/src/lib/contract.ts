@@ -7,6 +7,7 @@ import {
   searchParameters,
   sharedRoutes,
 } from "@okfmono/okf-next/contract";
+import { mcpPublic } from "@okfmono/okf-next/mcp-public";
 import { PLUGIN_FILES, PLUGINS_PATH } from "@okfmono/okf-next/paths";
 import { StyleInput } from "@okfmono/okf-styles/style";
 import type { ExtensionSet } from "@okfmono/okf/extensions";
@@ -179,8 +180,13 @@ under \`${base}/bundles/<bundle>\`, a page under
 Reading is public: bundles, pages, files and the search need no account,
 except for a bundle the admin shows only to signed-in accounts or to admins.
 A bundle someone may not see is missing for them everywhere, MCP included.
-The MCP server requires the API key of an account with the role agent as
-bearer token, even for reading; this file, \`/agents.md\`,
+${
+  mcpPublic()
+    ? `The MCP server serves reading without a key, as a guest. The comment
+tools need the API key of an account with the role agent as bearer token.`
+    : `The MCP server requires the API key of an account with the role agent as
+bearer token, even for reading.`
+} This file, \`/agents.md\`,
 \`/install.md\` and \`/openapi.json\` are open and contain no data.`,
     pages: (base) => [
       {
