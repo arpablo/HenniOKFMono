@@ -3,6 +3,16 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-22: releases, tested on Windows
+
+The workflow "Release" makes a release from a version (decision 111,
+determination IL, `context/releases.md`): the check on Linux, the
+installation, the tests and the browser tests on Windows, the image for
+`amd64` and `arm64`, a zip file with the Compose files, and the notes. The
+viewer installs on Windows with Node.js without a compiler (`.npmrc`).
+`docker/compose.local.yml` runs it on one's own computer. Open: the
+version is not shown at `/status`, and macOS is not tested.
+
 ## 2026-12-21: MCP without a key, `OKF_MCP_PUBLIC`
 
 With `OKF_MCP_PUBLIC=true` `/mcp` serves a request without an API key as a

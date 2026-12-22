@@ -99,10 +99,10 @@ describe("the configuration", () => {
   it("takes a data directory and a time between two looks", () => {
     const c = readConfig({ OKF_LIBRARY: "lib.json", OKF_DATA: "/srv/data" });
     expect(c).toEqual({
-      file: "/srv/data/library.json",
+      file: path.resolve("/srv/data/library.json"),
       seed: path.resolve("lib.json"),
       bundle: null,
-      data: "/srv/data",
+      data: path.resolve("/srv/data"),
       refreshMs: 60_000,
     });
     expect(readConfig({ OKF_LIBRARY: "x", OKF_REFRESH_SECONDS: "1" }).refreshMs).toBe(5000);
@@ -607,7 +607,7 @@ describe("the library in the data directory", () => {
       "/base",
     );
     expect(JSON.parse(text)).toEqual({
-      sources: [{ id: "Bad", kind: "zip", file: "/base/a.zip" }],
+      sources: [{ id: "Bad", kind: "zip", file: path.resolve("/base/a.zip") }],
       folders: [1],
     });
     expect(seeded("{", "/base")).toBe("{");

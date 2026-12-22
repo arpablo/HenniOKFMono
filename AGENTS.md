@@ -7,7 +7,7 @@ rest of the knowledge is. What is not needed for every task lies under
 
 ## Status
 
-Status 2026-12-21: **one application with accounts, the comment mode, MCP, style variants, plugins from the skills of bundles, hazards and embeds.** The packages
+Status 2026-12-22: **one application with accounts, the comment mode, MCP, style variants, plugins from the skills of bundles, hazards and embeds.** The packages
 `@okfmono/okf`, `@okfmono/okf-scp`, `@okfmono/okf-sources`, `@okfmono/okf-index` and
 `@okfmono/okf-react` (with the shared components and a style sheet for
 Tailwind CSS 4), `@okfmono/okf-styles` (the style variants and fonts), `@okfmono/okf-plugins` (plugins for Claude Code and Codex from the skills of a bundle), `@okfmono/okf-embeddings` (a semantic search with a local embedding model, off without `OKF_EMBEDDING_MODEL`), and `@okfmono/okf-accounts`, `@okfmono/okf-comments`,
@@ -65,7 +65,7 @@ compiles them along with its own code.
 | `manuals/` | five OKF bundles: `okf-viewer-documentation` (getting started with the installation, then guests, signed-in users, agents, admins and publishers), `introducing-okf-viewer` (a series of five articles in the style of Medium on how the viewer came about, with detail pages), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile), `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`) and `okf-ui-components` (the React components and the style sheet, for developers) |
 | `context/` | status, decisions, learnings, inventory, writing rules, the consumer rules of OKF, the finding codes, the package graph |
 | `docker/` | the image of the bundle viewer, Compose for a VPS and for Traefik, the backup; `INSTALL.md` at the root describes the installation |
-| `.github/workflows/` | the check on every push and pull request, and the image after a green check of `main` |
+| `.github/workflows/` | the check on every push and pull request, the image after a green check of `main`, and the release with the tests on Windows (`context/releases.md`) |
 | `.claude/skills/` | skills for agents: `vps-deploy` (updating the VPS), `article-writing` (the articles of `introducing-okf-viewer`) and `scp-bundle-authoring` (bundles with the OKF Structured Concept Profile) |
 
 Working files of agents belong in a scratch directory outside the
@@ -85,6 +85,7 @@ requires it:
 | `context/writing-rules.md` | the binding rules for prose: no dashes, no semicolons, no colons in articles, sentence length, phrases to avoid, tone | you write or rewrite a page of a bundle, `README.md` or `INSTALL.md` |
 | `context/consumer-rules.md` | every consumer rule of OKF v0.3, numbered as the tests name them, with how the packages handle it | you change the reading core or a test names a rule number |
 | `context/findings.md` | every finding code with severity, rule and label | you add or change a finding code |
+| `context/releases.md` | how a release is made, what it holds, what runs when | you make a release or change a workflow |
 | `context/package-graph.md` | the packages in layers, which may import which, their outside dependencies | you add a package or an import between packages |
 
 New learnings go into `context/memory.md`, new decisions into

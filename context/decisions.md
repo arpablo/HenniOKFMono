@@ -701,6 +701,12 @@ On 2026-12-06:
     header is served as a guest: the bundles of the level everyone, the
     reading tools, no comment tools. Without the setting nothing changes.
     Determination IJ.
+111. **Releases with tests on Windows** (2026-12-22). Asked whether a
+    release should be automated (tests, images for `amd64` and `arm64`,
+    the release itself), the user: "Ja. Und ich möchte beim Release auch
+    Tests mit windows. Es soll dort auch per node.js installiert werden
+    können. Die Tests sollen aber nicht bei jedem Push auf Main erfolgen".
+    Determination IL.
 
 ## Determined by Claude, confirmed
 
@@ -2720,3 +2726,11 @@ The next determination gets the letters HA.
   which the proxy in front adds, then `X-Real-IP`, else one shared count.
   Whether guests may read comments through MCP (`access.json`) stays open:
   for now they get no comment tools.
+- **IL. How a release is made** (2026-12-22, unconfirmed). Decision 111. A
+  release starts by hand with a version, and the tag is made only after
+  every test is green; a pushed tag works too. "Installed with Node.js"
+  is `npm ci` and `npm run viewer` from the source code, not an installer
+  or a package in a registry. `latest` keeps following `main`, because a
+  VPS may pull it; releases get `<version>` and `<major>.<minor>`. The
+  images of `main` stay `amd64` only. `.npmrc` turns off the install
+  scripts of dependencies for everyone, not only on Windows.

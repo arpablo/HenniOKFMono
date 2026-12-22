@@ -1,5 +1,9 @@
 # Update Log
 
+## 2026-12-22
+
+* **Update**: the releases. [Installing it in five minutes](getting-started/installing.md) names Windows and the source code of a release, [Running it with Docker](getting-started/docker.md) the image with a version, for ARM too, and the zip file with the Compose files, and [Updates and backups](getting-started/updates-and-backups.md) how a server stays on releases.
+
 ## 2026-12-21
 
 * **Update**: with `OKF_MCP_PUBLIC=true` an agent may read through `/mcp` without a key and sees what a guest sees. [Connecting an agent](agents/connecting.md), [Settings](getting-started/settings.md) and [Running the viewer](publishing/running-the-viewer.md) say so.

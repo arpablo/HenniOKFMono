@@ -3,7 +3,7 @@ type: Guide
 title: Updates and backups
 description: Updating to a new image, going back, the daily backup and how to restore it.
 tags: [updates, backup, restore, docker]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T11:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T08:00:00Z" }
 ---
 
 # Keeping it fresh and safe
@@ -24,7 +24,11 @@ pulls a new `latest` and replaces the container; the data stays. In the
 Docker Manager, the button "Update" does the same. With an image built on
 the server, first `git pull` and `docker/build.sh -t okf-bundle-viewer`.
 
-**Going back:** name an earlier tag, the short commit or the date, in
+**Staying on releases:** name a version in `docker/.env`, such as
+`OKF_IMAGE=ghcr.io/arpablo/okf-bundle-viewer:0.1`. Then `up -d` brings the
+newest `0.1.x`, and not every change of the code.
+
+**Going back:** name an earlier tag, a version, the short commit or the date, in
 `docker/.env`, such as
 `OKF_IMAGE=ghcr.io/arpablo/okf-bundle-viewer:<commit>`, and run
 `up -d` again. `/status` shows the version that runs.

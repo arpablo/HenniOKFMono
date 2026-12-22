@@ -1,0 +1,45 @@
+# Releases
+
+How a release of the OKF Viewer is made, what it holds and which check
+runs when.
+
+## Making a release
+
+1. On GitHub: "Actions", "Release", "Run workflow", branch `main`.
+2. Enter the version without `v`, such as `0.1.0`. A version with a
+   suffix, such as `0.2.0-rc.1`, becomes a pre-release.
+3. The workflow tests, builds and then makes the tag `v0.1.0`, the image
+   and the release. If anything fails, none of them is made.
+
+A tag `v0.1.0` that is pushed, or made with a release on the page
+"Releases", starts the same workflow. A release made on that page is
+public at once, before the tests ran, and only gets its files at the end.
+Its text stays.
+
+Without a version the workflow is a rehearsal: everything runs, the image
+is merged with `--dry-run`, and there is no tag and no release. The two
+images without a tag stay in the registry.
+
+The version in the `package.json` files plays no part.
+
+## What it holds
+
+| Part | What |
+| --- | --- |
+| Notes | how to install, then the merged pull requests, which GitHub lists |
+| `okf-viewer-docker-<version>.zip` | the Compose files and the templates of their settings, with the image of this version |
+| Source code | for the installation with Node.js, attached by GitHub |
+| Image | `ghcr.io/<owner>/okf-bundle-viewer:<version>` and `:<major>.<minor>`, for `amd64` and `arm64` |
+
+`latest` follows `main` (`image.yml`), for `amd64` only.
+
+## What runs when
+
+| Workflow | Push to `main`, pull request | Release |
+| --- | --- | --- |
+| `check.yml` on Linux: Prettier, ESLint, types, Vitest, browser tests | yes | yes |
+| `windows.yml`: `npm ci` and `npm run viewer`, types, Vitest, production build with the browser tests | no | yes |
+| Image `amd64`: started, backup, restore | after the push to `main` | yes |
+| Image `arm64`: the same, on an ARM runner | no | yes |
+
+`windows.yml` also runs by hand, for a change that may break Windows.
