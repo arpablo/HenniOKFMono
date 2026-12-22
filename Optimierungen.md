@@ -479,8 +479,9 @@ These are 30 timed requests after 4 for warm-up, during a rebuild as many
 as fit in, on one machine with 4 cores and Node.js 22.24. A bundle of the
 large library has 5,000 pages, as in the middle column. Its start page and
 the MCP search without a word still take longer there. The cause is not profiled.
-The remaining screenshots and the long context files are open. The text
-below describes the plan as it was.
+`npm run screenshots` now takes the last four pictures of the articles as
+well. The long context files are still to be split. The text below
+describes the plan as it was.
 
 Add Firefox and WebKit coverage alongside Chromium. Stabilize the
 [phone panel test](apps/bundle-viewer/e2e/phone.spec.ts) by tracing focus,

@@ -484,3 +484,10 @@ for the pages an answer shows, never for every match of a filter.
   protocol on through `GIT_PROTOCOL`.
 - **The browsers of Playwright cannot be loaded in every cloud container.**
   Firefox and WebKit then run only on GitHub (`long.yml`, by hand).
+- **Firefox without a GPU has no WebGL**, and the graph shows its list
+  instead. It draws in software with the setting `webgl.force-enabled` and a
+  display, also a virtual one, even when it runs headless.
+- **`clientWidth` of an inline element is 0.** In Chromium its `scrollWidth`
+  is 0 as well, so a comparison of the two always holds there and tests
+  nothing. Measure the block around it.
+- **WebKit breaks off `page.goto()` while `router.refresh()` still runs.**

@@ -13,8 +13,8 @@ large bundle (`tests/load.test.ts`) and compares the package graph
 (`tests/package-graph.test.ts`). A Git source with a token is tested in the
 browser (`e2e/git-source.spec.ts`). The phone test "keeps the place" no
 longer depends on when the page is hydrated. Priority 9 of
-`Optimierungen.md`, decision 115, determination IT. Open: the remaining
-screenshots and the long context files.
+`Optimierungen.md`, decision 115, determination IT. `npm run screenshots`
+takes every screenshot of the articles. Open: the long context files.
 
 ## 2026-12-22: a broad search with less work
 

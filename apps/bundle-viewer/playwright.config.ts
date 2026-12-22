@@ -27,7 +27,9 @@ const BROWSERS = {
       viewport: { width: 412, height: 839 },
       hasTouch: true,
     },
-    launchOptions: {},
+    // The graph needs WebGL, which Firefox draws in software only when told
+    // to, and on Linux only with a display (`xvfb-run`).
+    launchOptions: { firefoxUserPrefs: { "webgl.force-enabled": true } },
   },
   webkit: {
     desktop: devices["Desktop Safari"],

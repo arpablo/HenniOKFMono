@@ -53,10 +53,14 @@ test.describe("on a phone", () => {
       await title.evaluate((el, text) => {
         el.textContent = text;
       }, "A long product name shared by both manuals " + suffix);
+      // The link is inline and has no size of its own to overflow: its block has.
       expect(
-        await title.evaluate(
-          (el) => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight,
-        ),
+        await title.evaluate((el) => {
+          const block = el.closest("nav")!;
+          return (
+            block.scrollWidth <= block.clientWidth && block.scrollHeight <= block.clientHeight
+          );
+        }),
       ).toBe(true);
     }
     expect((await trigger.boundingBox())!.height).toBeGreaterThanOrEqual(44);

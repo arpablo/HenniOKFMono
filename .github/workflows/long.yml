@@ -31,9 +31,11 @@ jobs:
       - run: npx playwright install --with-deps ${{ matrix.browser }}
         working-directory: apps/bundle-viewer
         timeout-minutes: 10
-      - run: npm run test:e2e
+      # Firefox draws the graph only with a display.
+      - run: xvfb-run -a npm run test:e2e
         env:
           CI: "true"
+          LIBGL_ALWAYS_SOFTWARE: "1"
           OKF_BROWSER: ${{ matrix.browser }}
 
   # The times of a shared runner say little: the job fails on a wrong answer
