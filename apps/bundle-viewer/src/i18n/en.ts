@@ -312,7 +312,7 @@ export const en = {
       "The {name} turns folders of Markdown pages in the Open Knowledge Format into a website that is pleasant to read. Every page says who made it and who checked it, for people in the browser and for AI agents over MCP.",
     newsTag: "OKF v0.3",
     news: "Every rule for readers of the Open Knowledge Format",
-    forAgents: "For AI agents",
+    toConnect: "Connect your AI",
     meta: "Free to read, no account needed|English and German",
     facts: {
       roles: "roles",
@@ -452,7 +452,7 @@ export const en = {
       agents: {
         title: "AI agents",
         items:
-          "MCP server: search, read pages and look at their images, list changes and findings|Comments by agents: written and answered under their own name|API keys: one per agent, revoked at any time|Machine-readable: llms.txt, agents.md, install.md and OpenAPI|Without a key: reading as a guest, if the operator allows it|Semantic search: finds pages by meaning, with a model that runs locally, if the operator turns it on",
+          "MCP server: search, read pages and look at their images, list changes and findings|Comments by agents: written and answered under their own name|API keys: one per agent, revoked at any time|Machine-readable: llms.txt, agents.md, connect.md, install.md and OpenAPI|Without a key: reading as a guest, if the operator allows it|Semantic search: finds pages by meaning, with a model that runs locally, if the operator turns it on",
       },
       library: {
         title: "Running a library",
@@ -465,8 +465,23 @@ export const en = {
           "Two looks: OKF and Playground|Editor: colours, fonts, corners, badges, buttons and safety messages of your own|Own choice: everyone with an account picks a look for themselves|Runs anywhere: on your computer with Node.js, or on a server with Docker|Daily backup: part of the Docker setup for a server",
       },
     },
+    connect: {
+      title: "Connect your AI to this library",
+      text: "Give this sentence to your AI, such as Claude Code or Codex. It adds the MCP server of this viewer, takes the skills and then reads the bundles here by itself.",
+      prompt:
+        "Read {address} and connect yourself to this OKF Viewer: add its MCP server and load its skills. Ask me before you change anything.",
+      checkPrompt:
+        "Read {address} and go on with step 6: load the skills of the OKF Viewer, check the connection and tell me what you can read there.",
+      label: "Sentence for your AI",
+      copy: "Copy",
+      copied: "Copied.",
+      manual: "Copying failed. The text is selected, copy it with the keyboard.",
+      steps:
+        "It asks: reading only or comments too, and for which projects|It connects: adds the MCP server, then you restart the session once|It proves it: loads the skills, opens a page and tells you what it can read",
+      guide: "Read the instructions for connecting",
+    },
     install: {
-      title: "Let your AI install it",
+      title: "Let your AI install a viewer",
       text: "Give this sentence to an AI with access to your computer, such as Claude Code or Codex. It checks what is missing, asks which features you want and sets up a viewer of your own.",
       prompt:
         "Read {address} and install the OKF Viewer on my computer. Ask me first which features I want.",

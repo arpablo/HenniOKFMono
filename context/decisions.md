@@ -161,6 +161,7 @@ repository is looked up here.
 | 120 | Skills over MCP too | [agents](decisions/agents.md) |
 | 121 | The client chooses its way to the skills | [agents](decisions/agents.md) |
 | 122 | No hidden content in the downloads of the plugins | [agents](decisions/agents.md) |
+| 125 | A page with which an agent connects itself | [agents](decisions/agents.md) |
 
 ## Determined by Claude, confirmed
 
@@ -418,6 +419,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | JH | Which skills MCP serves | [agents](decisions/agents.md) |
 | JI | The tool `read_skill` | [agents](decisions/agents.md) |
 | JJ | A plugin follows every bundle its files come from | [agents](decisions/agents.md) |
+| JM | `/connect.md` | [agents](decisions/agents.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

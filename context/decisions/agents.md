@@ -77,6 +77,10 @@ The rules for entries and the list of all of them are in
     plugin could hold skills or references of a bundle that is hidden from
     the reader. Asked whether to close this gap, the user said yes.
     Determination JJ.
+125. **A page with which an agent connects itself** (2026-12-22). The user
+    wanted a page an agent reads to load the MCP server and the skills, as
+    `/install.md` does for installing, with the prompt for the agent, and
+    built into the intro page. Determination JM.
 
 ## Determined by Claude, confirmed
 
@@ -276,6 +280,18 @@ On 2026-12-08, confirmed with decision 47:
   often reads the whole page and never builds a link itself. With `section`
   the `url` of the answer leads to that section, and the `url` of an embed
   to the section it takes in. `uri` stays the address of the whole page.
+- **JM. `/connect.md`** (2026-12-22, unconfirmed). Decision 125. A page of
+  its own (`src/lib/connect-guide.ts`), open and English, because
+  `/agents.md` is the reference for working with the viewer. It leads
+  through check, questions, key, server, restart, skills and proof. It holds
+  two prompts, since a server added now is often ready only in a new
+  session: one for the start, one that goes on with step 6. The skills come
+  with the server, a plugin only when the user wants one and the reader sees
+  one. The commands stand once, as `claudeAdd` and `codexAdd` in
+  `@okfmono/okf-mcp/agents`. On `/welcome` the section stands above the one
+  about installing, and the button "For AI agents", which opened
+  `/agents.md`, became "Connect your AI" and leads to it. `/agents.md` stays
+  linked in the role of the agent.
 - **JJ. A plugin follows every bundle its files come from** (2026-12-22,
   unconfirmed). Decision 122. A plugin is missing for a reader who may not
   see one of these bundles, from the page, the marketplace, the

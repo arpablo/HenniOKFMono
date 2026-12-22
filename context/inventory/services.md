@@ -29,7 +29,7 @@
 | `comments.ts` | the comment tools over a store of the application | `McpCaller`, `MCP_COMMENT_STATES`, `McpComment`, `McpCommentResult`, `McpCommentStore`, `McpComments`, `MCP_COMMENT_LIMIT`, `MCP_COMMENT_TEXT`, `registerCommentTools` |
 | `skill-tool.ts` | the tool `read_skill`: the skills, the ways to them, and one of them | `SkillToolParts`, `SKILL_VOCABULARY`, `registerSkillTool` |
 | `skills.ts` | the skill `okf-reading` | `OKF_SKILLS` |
-| `agents.ts` | the text of `/agents.md` | `AgentInstructionsInput`, `keyVariable`, `agentInstructions` |
+| `agents.ts` | the text of `/agents.md`, the commands that add the server | `AgentInstructionsInput`, `keyVariable`, `claudeAdd`, `codexAdd`, `agentInstructions` |
 
 ## `@okfmono/okf-plugins`
 

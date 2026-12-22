@@ -12,6 +12,7 @@ import { PLUGIN_FILES, PLUGINS_PATH } from "@okfmono/okf-next/paths";
 import { StyleInput } from "@okfmono/okf-styles/style";
 import type { ExtensionSet } from "@okfmono/okf/extensions";
 import { z } from "zod";
+import { CONNECT_PATH, SERVER_NAME } from "./connect-guide";
 import { readExtensionsNow } from "./extensions";
 import { INSTALL_PATH } from "./install-guide";
 
@@ -152,6 +153,16 @@ export const ROUTES: readonly RouteDefinition[] = [
   })),
   {
     method: "get",
+    path: CONNECT_PATH,
+    operationId: "connectMd",
+    summary: "Instructions for connecting an agent",
+    description:
+      "How a language model adds the MCP server of this viewer to its harness, takes the skills and checks both. Open.",
+    secured: false,
+    responses: { "200": { description: "Markdown.", contentType: "text/markdown" } },
+  },
+  {
+    method: "get",
     path: INSTALL_PATH,
     operationId: "installMd",
     summary: "Instructions for installing a viewer",
@@ -187,8 +198,13 @@ tools need the API key of an account with the role agent as bearer token.`
     : `The MCP server requires the API key of an account with the role agent as
 bearer token, even for reading.`
 } This file, \`/agents.md\`,
-\`/install.md\` and \`/openapi.json\` are open and contain no data.`,
+\`/connect.md\`, \`/install.md\` and \`/openapi.json\` are open and contain no data.`,
     pages: (base) => [
+      {
+        label: "Connect yourself",
+        href: `${base}${CONNECT_PATH}`,
+        note: "read this when your user wants you to use this viewer: add the MCP server, take the skills, check both",
+      },
       {
         label: "Install the OKF Viewer",
         href: `${base}${INSTALL_PATH}`,
@@ -208,7 +224,8 @@ bearer token, even for reading.`
           ]
         : []),
     ],
-    serverName: "okf-bundle-viewer",
+    serverName: SERVER_NAME,
+    connectPath: CONNECT_PATH,
     installPath: INSTALL_PATH,
     pluginsPath: plugins ? `${PLUGINS_PATH}/${PLUGIN_FILES.install}` : undefined,
     extensions: on,

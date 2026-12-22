@@ -5,9 +5,11 @@ import { baseAddress } from "@okfmono/okf-next/contract";
 import { CopyPrompt } from "../../components/copy-prompt";
 import { WelcomeMotion } from "../../components/welcome-motion";
 import { getTexts } from "../../i18n/server";
+import { CONNECT_PATH, connectPrompt } from "../../lib/connect-guide";
 import { INSTALL_PATH, installPrompt } from "../../lib/install-guide";
 import {
   CHAPTERS,
+  CONNECT_SECTION,
   END_IMAGE,
   FIGURES,
   GROUPS,
@@ -32,8 +34,8 @@ const BEFORE_PAINT = `document.documentElement.classList.add("welcome-js")`;
  * in. The start page leads a browser here on its first visit (`src/proxy.ts`),
  * and the info sign in the header leads here. Fixed texts and images: the
  * stage, the choice of a role, the chapters as cards, the figures, the list
- * of every feature, the sentence with which a language model installs a
- * viewer, and the end. Colours, fonts and corners come from the style variant that applies.
+ * of every feature, the sentences with which a language model connects itself
+ * to this viewer and installs one, and the end. Colours, fonts and corners come from the style variant that applies.
  * The motion comes from the styles and `WelcomeMotion` and is gone without
  * JavaScript or with `prefers-reduced-motion`.
  */
@@ -101,9 +103,9 @@ export default async function Welcome() {
               <DownloadIcon />
               {w.toInstall}
             </a>
-            <a href="/agents.md" className="welcome-button welcome-button--quiet">
+            <a href={`#${CONNECT_SECTION}`} className="welcome-button welcome-button--quiet">
               <SparkIcon />
-              {w.forAgents}
+              {w.toConnect}
             </a>
           </div>
           <p
@@ -318,40 +320,19 @@ export default async function Welcome() {
         })}
       </section>
 
-      <section
+      <PromptSection
+        id={CONNECT_SECTION}
+        t={w.connect}
+        prompt={connectPrompt(w.connect.prompt, base)}
+        guide={CONNECT_PATH}
+      />
+
+      <PromptSection
         id={INSTALL_SECTION}
-        className="welcome-install"
-        aria-labelledby="welcome-install-title"
-      >
-        <div className="welcome-install__card" data-welcome-appear>
-          <div>
-            <h2 id="welcome-install-title" className="welcome-h2">
-              {w.install.title}
-            </h2>
-            <p className="welcome-sentence">{w.install.text}</p>
-          </div>
-          <CopyPrompt
-            text={installPrompt(w.install.prompt, base)}
-            t={{
-              label: w.install.label,
-              copy: w.install.copy,
-              copied: w.install.copied,
-              manual: w.install.manual,
-            }}
-          />
-          <ol className="welcome-install__steps">
-            {named(w.install.steps).map((step) => (
-              <li key={step.name}>
-                <strong>{step.name}</strong> {step.text}
-              </li>
-            ))}
-          </ol>
-          <a href={INSTALL_PATH} className="welcome-role-panel__guide">
-            {w.install.guide}
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </section>
+        t={w.install}
+        prompt={installPrompt(w.install.prompt, base)}
+        guide={INSTALL_PATH}
+      />
 
       <section className="welcome-end" aria-labelledby="welcome-end-title">
         <div className="welcome-end__image" data-welcome-appear>
@@ -374,6 +355,57 @@ export default async function Welcome() {
         </div>
       </section>
     </div>
+  );
+}
+
+/** A sentence for a language model: what it is for, the sentence to copy, what happens then. */
+function PromptSection({
+  id,
+  t,
+  prompt,
+  guide,
+}: {
+  id: string;
+  t: {
+    title: string;
+    text: string;
+    label: string;
+    copy: string;
+    copied: string;
+    manual: string;
+    steps: string;
+    guide: string;
+  };
+  prompt: string;
+  /** The address of the instructions the sentence names. */
+  guide: string;
+}) {
+  return (
+    <section id={id} className="welcome-install" aria-labelledby={`${id}-title`}>
+      <div className="welcome-install__card" data-welcome-appear>
+        <div>
+          <h2 id={`${id}-title`} className="welcome-h2">
+            {t.title}
+          </h2>
+          <p className="welcome-sentence">{t.text}</p>
+        </div>
+        <CopyPrompt
+          text={prompt}
+          t={{ label: t.label, copy: t.copy, copied: t.copied, manual: t.manual }}
+        />
+        <ol className="welcome-install__steps">
+          {named(t.steps).map((step) => (
+            <li key={step.name}>
+              <strong>{step.name}</strong> {step.text}
+            </li>
+          ))}
+        </ol>
+        <a href={guide} className="welcome-role-panel__guide">
+          {t.guide}
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
   );
 }
 
@@ -405,7 +437,7 @@ function DownloadIcon() {
   );
 }
 
-/** A spark: the instructions for AI agents. */
+/** A spark: to the section about connecting an agent. */
 function SparkIcon() {
   return (
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" {...LINE}>

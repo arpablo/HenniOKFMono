@@ -4,6 +4,15 @@ What exists and since when, on MCP, descriptions for agents, skills as plugins, 
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-22: an agent connects itself, `/connect.md`
+
+`/connect.md` leads a language model through adding the MCP server, taking
+the skills and proving both, with the prompts for it. `/welcome` shows the
+prompt with a button that copies it (decision 125, determination JM). The
+commands without a key were run with Claude Code 2.1.356 and Codex 0.179.0
+against a local viewer, Claude Code reported "Connected". No agent has
+followed the page in a conversation yet.
+
 ## 2026-12-22: plugins without content of hidden bundles
 
 A plugin with a skill or a reference from a bundle that is hidden from the
