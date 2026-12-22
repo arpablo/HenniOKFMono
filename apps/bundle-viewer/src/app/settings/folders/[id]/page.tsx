@@ -6,6 +6,7 @@ import {
   DeleteForm,
   ImageForm,
   MoveForm,
+  DescriptionForm,
   NameForm,
   Orphaned,
   type ParentChoice,
@@ -25,6 +26,7 @@ import { ensureInstance } from "../../../../lib/instance";
 import { loadLibrary } from "../../../../lib/load";
 import {
   deleteFolderAction,
+  describeFolderAction,
   moveFolderAction,
   removeBundleAction,
   removeImageAction,
@@ -43,7 +45,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 /**
- * Editing a folder: name, place, cover image, bundles, bundles that left
+ * Editing a folder: name, description, place, cover image, bundles, bundles that left
  * the library, deleting. Only the admin.
  */
 export default async function EditFolderPage({ params }: Params) {
@@ -109,6 +111,18 @@ export default async function EditFolderPage({ params }: Params) {
             {F.name}
           </h2>
           <NameForm id={id} name={folder.name} action={renameFolderAction} t={t} />
+        </section>
+        <section aria-labelledby="folder-description" className="okf-stack">
+          <h2 id="folder-description" className="okf-subtitle">
+            {F.description}
+          </h2>
+          <DescriptionForm
+            id={id}
+            description={folder.description ?? ""}
+            maxLength={FOLDER_LIMITS.description}
+            action={describeFolderAction}
+            t={t}
+          />
         </section>
         <section aria-labelledby="folder-place" className="okf-stack">
           <h2 id="folder-place" className="okf-subtitle">

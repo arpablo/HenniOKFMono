@@ -3,6 +3,12 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-22: the description of a folder
+
+The admin sets the `description` of a folder at `/settings/folders/<id>`
+(`describeFolder`, `DescriptionForm`), beside the cover image. The library
+file took both fields before. They are now documented. Decision 113, determination IN.
+
 ## 2026-12-22: the tools of MCP give web addresses
 
 Every page and bundle an answer of `/mcp` names carries its address for

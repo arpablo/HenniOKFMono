@@ -716,6 +716,9 @@ On 2026-12-06:
     pages with `okf://`, which its interface blocked. The user agreed to a
     field `url` in the tools, the rule in the instructions of the server
     and in the skill `okf-reading`. Determination IM.
+113. **A folder has an optional description and image in `library.json`**
+    (2026-12-22), as the user asked. The library file knew both fields
+    already. Determination IN.
 
 ## Determined by Claude, confirmed
 
@@ -2763,3 +2766,8 @@ The next determination gets the letters HA.
   request (`baseAddress()`), as in `/llms.txt`, and from the page
   addresses the application configured (`pageHrefOf()`). `/agents.md` has
   the same rule.
+- **IN. The description of a folder in the settings** (2026-12-22,
+  unconfirmed). Decision 113. Up to 240 characters on one line, set at
+  `/settings/folders/<id>` and removed when it is left empty. Without a
+  description the tile names what is inside, as before (EP said a folder
+  has none, which no longer holds).

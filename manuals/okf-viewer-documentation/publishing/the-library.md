@@ -3,7 +3,7 @@ type: Guide
 title: The library
 description: The title, folders with cover images, the bundle in focus on the start page, and the layout for everyone.
 tags: [publishing, library, folders, layout]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T12:30:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T12:00:00Z" }
 ---
 
 # The first thing your readers see
@@ -24,6 +24,8 @@ Folders order the start page. They change nothing in a bundle.
 - A bundle may stand in any number of folders, or in none. Bundles in
   no folder stand on the start page below the folders.
 - Folders nest up to three levels.
+- A folder takes a description of one line. Without one its tile names
+  what is inside.
 - A folder takes a cover image, JPEG, PNG or WebP up to 10 MB. Without
   one it shows the photo of a folder.
 - Each folder has its own page with its own search field, tag cloud and

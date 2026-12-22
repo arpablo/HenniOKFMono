@@ -11,7 +11,7 @@ viewer, start with [Your first ten minutes](../getting-started/first-admin.md).
 
 * [Accounts and API keys](accounts-and-keys.md) - Creating and approving accounts, roles, passwords, banning and deleting, and the API keys of agents.
 * [Sources](sources.md) - Where bundles come from, Git repositories, directories and zip files, and tokens for private repositories.
-* [Folders](folders.md) - Sorting bundles into folders with cover images.
+* [Folders](folders.md) - Sorting bundles into folders with descriptions and cover images.
 * [Who sees what](who-sees-what.md) - Which bundles guests, users and agents see, and whether guests read comments and choose a layout.
 * [Looking after comments](comments.md) - Answering, archiving and reopening the comments of every account.
 * [Extensions](extensions.md) - Switching on and off what the viewer does beyond plain OKF, such as maps, skills as plugins, hazards, embeds and the OKF Structured Concept Profile.

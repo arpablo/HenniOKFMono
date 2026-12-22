@@ -939,6 +939,12 @@ export const okfEn = {
     titleSaved: "The title is saved.",
     titleCleared: "The title is removed. The viewer is called OKF Viewer.",
     name: "Name",
+    description: "Description",
+    descriptionHint:
+      "One line on the tile and on the page of the folder. Left empty, the tile names what is inside.",
+    saveDescription: "Save the description",
+    descriptionSaved: "The description is saved.",
+    descriptionRemoved: "The description is removed.",
     parent: "Place",
     topLevel: "Top level",
     rename: "Rename",

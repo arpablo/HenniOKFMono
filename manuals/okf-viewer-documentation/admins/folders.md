@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Folders
-description: Sorting bundles into folders with cover images.
+description: Sorting bundles into folders with descriptions and cover images.
 tags: [admins, folders, library]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T12:00:00Z" }
 ---
 
 # Shelves for your bundles
@@ -34,10 +34,13 @@ The gear, then **Folders**, shows every folder as a tree with its extent.
 - **Create** a folder from a name and a place: the top level or below
   another folder. At most three levels and 200 folders; names are unique
   among siblings.
-- A folder's own page **renames** it, **moves** it, takes a **cover
-  image** (JPEG, PNG or WebP, up to 10 MB), chooses its **bundles** from
+- A folder's own page **renames** it, takes a **description** of
+  one line, **moves** it, takes a **cover image** (JPEG, PNG or WebP, up to 10 MB), chooses its **bundles** from
   those of the library with a filter, and **deletes** it with its
   subfolders. A bundle that left the library can be removed from it.
+
+The description stands on the tile and on the page of the folder. Without
+one the tile names what is inside.
 
 A folder without a cover image shows the photo of a folder. A bundle
 shows the first image of its cover page, or a drawn cover with its
@@ -45,7 +48,7 @@ initials.
 
 # Folders in the start configuration
 
-Folders and their bundles can also be written into the library file
+Folders with their descriptions, cover images and bundles can also be written into the library file
 with which the viewer starts, as a list or as an outline of folders and
 subfolders; [The start configuration](../getting-started/configuration.md)
 shows how. On the first start they become the folders kept here, and from

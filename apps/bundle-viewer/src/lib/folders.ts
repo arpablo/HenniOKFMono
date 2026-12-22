@@ -2,18 +2,26 @@ import { SLUG, slugify } from "@okfmono/okf/slug";
 
 /**
  * The folders of the library, as the library file names them. A folder has
- * an id (a slug, its address), a name, optionally a parent and a cover
- * image, and the slugs of the bundles in it. Folders only order: a bundle
+ * an id (a slug, its address), a name, optionally a description, a
+ * parent and a cover image, and the slugs of the bundles in it. Folders only order: a bundle
  * may stand in any number of them or in none, and stays the same bundle.
  * At most three levels and `FOLDER_LIMITS.count` folders. A faulty folder
  * is left out with the reason, and so is everything below it.
  */
 
-export const FOLDER_LIMITS = { count: 200, name: 60, depth: 3, id: 40, image: 1000 } as const;
+export const FOLDER_LIMITS = {
+  count: 200,
+  name: 60,
+  description: 240,
+  depth: 3,
+  id: 40,
+  image: 1000,
+} as const;
 
 export type Folder = {
   id: string;
   name: string;
+  /** One line below the name; without it a tile names what is inside. */
   description?: string;
   parent: string | null;
   /** The cover image, a path relative to the library file, or null. */
@@ -49,8 +57,13 @@ function checkOne(input: unknown): Checked {
     return fail(`name: 1 to ${FOLDER_LIMITS.name} characters on one line.`);
   }
   const description = raw.description ?? "";
-  if (typeof description !== "string" || description.length > 240 || /[\r\n]/.test(description))
-    return fail("description: up to 240 characters on one line.");
+  if (
+    typeof description !== "string" ||
+    description.trim().length > FOLDER_LIMITS.description ||
+    /[\r\n]/.test(description.trim())
+  ) {
+    return fail(`description: up to ${FOLDER_LIMITS.description} characters on one line.`);
+  }
   const parent = raw.parent === undefined || raw.parent === null ? "" : raw.parent;
   if (typeof parent !== "string") return fail("parent: the id of another folder.");
   const image = raw.image === undefined || raw.image === null ? "" : raw.image;
