@@ -1,0 +1,230 @@
+# Decisions: The library
+
+Decisions and determinations on sources, folders, the library file and its seed, reading anew.
+The rules for entries and the list of all of them are in
+[decisions.md](../decisions.md).
+
+## Decided by the user
+
+On 2026-12-06:
+
+5. **Sources of bundles, for several applications.** A package knows five
+   ways to hold bundles: a directory that is one bundle, a zip file that is
+   one bundle, a Git repository (GitHub, Gitea or any other host) that is
+   one bundle, a directory with several bundles and a Git repository with
+   several bundles.
+26. **The bundle `knowledge/` is shown in the library under Knowledge**
+    (2026-12-08). Determination DP.
+27. **The instance loads its bundles from GitHub** (2026-12-08): a seed
+    with Git sources, the token set by the user in the Docker Manager;
+    the instance on the VPS changed to it. Determination DQ.
+35. **Three bundles in the folder Knowledge** (2026-12-08): HenniOKFMono
+    (the bundle `knowledge/`), HenniOKFQuickstart (installing, purpose and
+    use, and the basics of OKF, for people with little IT know-how, in the
+    style of a book "for Dummies") and HenniOKFManual (the use for every
+    role: admin, user, guest, language model; a quick installation and one
+    with Docker). Determination ED.
+36. **Determination ED confirmed** (2026-12-08), as it stands below under
+    "Determined by Claude, confirmed".
+113. **A folder has an optional description and image in `library.json`**
+    (2026-12-22), as the user asked. The library file knew both fields
+    already. Determination IN.
+
+## Determined by Claude, confirmed
+
+On 2026-12-06:
+
+- **H. A package of its own, `@okfmono/okf-sources`,** beside
+  `@okfmono/okf-index` on top of `@okfmono/okf`. It does not import the
+  index: a `SourceBundle` has the shape of a `BundleLocation`, and
+  `bundleRootOf()` serves as `bundleRoot` of the index configuration.
+- **I. The layout is named, not guessed.** A directory or repository says
+  `layout: "bundle"` or `"collection"`; a zip file is always one bundle.
+  In a collection every subdirectory with a Markdown file is a bundle
+  (`subBundles()` of `@okfmono/okf/bundle`).
+- **J. The list of sources** is JSON with the fields of each kind (`id`,
+  `kind`, `layout`, `directory`, `file`, `url`, `ref`, `path`,
+  `tokenVariable`); a field of another kind makes an entry invalid. At most
+  100 sources. Relative paths resolve from `base`, which the application
+  gives. The prefix of token variables is `OKF_SOURCE_` by default and set
+  by the application.
+- **K. Git as before:** the program `git` over HTTP(S), shallow, without
+  the configuration of the computer, the token only as a header; the
+  schemes can be widened by the application (the tests use `file:`). One
+  fetch stops after 5 minutes.
+- **L. Zip files are local files**, read with `yauzl`. A zip that holds
+  everything in one folder has its bundle in that folder; symbolic links
+  and `__MACOSX/` are left out, encrypted entries refused; at most 20 000
+  entries and 512 MB unpacked. Downloading a zip file is the
+  application's.
+- **M. The storage belongs to the package.** One subdirectory per Git or
+  zip source with `state-<hash>/` and `state.json`; a bundle's location
+  starts with its state. `cleanUpStorage()` removes everything else in the
+  storage, so it holds nothing of the application.
+- **N. Findings of sources** carry the source id as scope: `source-fetch`
+  when fetching, unpacking or reading fails (the last state stays),
+  `source-empty` when a source has no bundle.
+- **S. `SourceList` names a token variable and says whether it is set**,
+  which the application tells it with `tokenSet`; the value never reaches
+  the component. The error of a source stays English (`lang="en"`), as does
+  the text of a finding.
+- **AH. One library file** names everything: `OKF_LIBRARY` points to a
+  JSON object with `title`, `sources` (the list of `@okfmono/okf-sources`)
+  and `folders`. Relative paths count from the folder of the file. Tokens
+  stay in variables `OKF_SOURCE_*`. `OKF_DATA` as before;
+  `OKF_REFRESH_SECONDS` (60 by default, at least 5) because Git sources
+  should not be asked every few seconds.
+- **AI. Folders come from the library file**, not from a page of
+  administration, since the application has no accounts: id, name,
+  parent, image, bundle slugs; at most three levels and 200 folders, names
+  unique among siblings; faulty ones are left out and named. A bundle may
+  stand in several folders or none.
+- **AL. Images of tiles:** a folder shows its own image (JPEG, PNG or WebP
+  by its first bytes, at most 10 MB) or `folder.webp`; a bundle its cover
+  or `bundle.webp`. Both photos lie in `public/illustrations/` of the
+  application, not in a package.
+- **AM. A change of folders or title needs no new index;** only a change
+  of the sources or their versions builds one. When the library file
+  cannot be read, the last state stays and the page about the library
+  says why.
+
+Confirmed with decision 36 (2026-12-08):
+
+- **ED. The three bundles of the folder Knowledge** (decision 35): the
+  two new bundles lie in `manuals/henniokf-quickstart/` and
+  `manuals/henniokf-manual/`, read by one source `manuals` with the
+  layout collection in `examples/library.json` (directory) and
+  `examples/library-github.json` (Git, path `manuals`, token
+  `OKF_SOURCE_OKFMONO`); the image copies `manuals/`, and the workflow
+  "Sync" watches it. `knowledge/` keeps its slug and is titled
+  HenniOKFMono. Both are English, as every file of the repository. The
+  style "for Dummies" comes from short boxes Tip, Remember, Warning and
+  Technical stuff, without the brand. The quick installation runs from
+  the source code on port 3382; the one with Docker covers `docker run`
+  on one's own computer, Compose with Traefik on a VPS, and the Docker
+  Manager of Hostinger. The tiles of the folder stand in the order of
+  their titles. The text of the role agent names commenting too.
+  `tests/knowledge.test.ts` checks all three bundles.
+
+On 2026-12-08, confirmed with decision 44:
+
+- **EH. A broken library file and the state of the sources** (from a
+  review, 2026-12-08): a library file that is not JSON, no object, or
+  has no list `sources` cannot be taken; the last state stays with the
+  reason, the index and the fetched sources are not touched, and before
+  any state the library is empty. `"sources": []` is a library without
+  sources; a faulty entry is still left out alone. The answer of
+  `POST /sync` adds `sources`, each with `id` and `state`: `read`,
+  `cached` (fetching failed, the last fetched state was read) or `failed`
+  (nothing to read); the status stays 200, and the reason stands on
+  `/status`, not in the answer.
+
+On 2026-12-08, confirmed with decision 47:
+
+- **CK. The library lies in the data directory** as one file,
+  `library.json`, in the format of the library file, instead of separate
+  files for sources and folders: the library file of `OKF_LIBRARY` seeds
+  it on the first reading, with its relative paths made absolute against
+  its folder, and is not read again while the copy exists. `OKF_LIBRARY`
+  is required only while the copy does not exist.
+- **CL. The admin creates and changes only Git sources** on
+  `/settings/sources`; a directory or a zip file names a path on the
+  server and can only be deleted there. A change writes only the list
+  `sources` and keeps every other field as it stands; while that list has
+  an error, nothing is written. The next request reads the library again
+  (the earlier application waited for the next sync).
+- **CM. A new permission `sources`**, for the admin, guards the page and
+  its actions; the menu of the account shows the page through a new
+  property `adminLinks`.
+- **CN. `POST /sync`** is ported into the bundle viewer, through
+  `syncRoute()` of `@okfmono/okf-next`, with the instance token
+  `OKF_SYNC_TOKEN`; a session needs the permission `status` (the earlier
+  application had a permission `sync` of its own) and the own address. It
+  reads as "Read now" does, waiting for a reading that runs instead of
+  answering 409, and answers 500 without the reason of a failure.
+- **CO. The status page** names the instance token as set or not set, and
+  in the library the seed beside `library.json`.
+- **CP. The id of a new folder comes from its name** through
+  `slugify()`, with `-2`, `-3` … when it is taken, and never changes; the
+  earlier application numbered its folders.
+- **CQ. A change of the folders keeps faulty entries** as they stand and
+  is refused only when it would add a fault the list did not have; the
+  reason stays English beside "That did not work.", as with the sources,
+  instead of a translated reason per case.
+- **CR. An uploaded cover image** lies in `folder-images/` of the data
+  directory as `<id>-<time>.<extension>`, and the folder names it with its
+  absolute path; only such a file is ever deleted. A server action takes
+  up to 11 MB.
+- **CS. A new permission `folders`**, for the admin, guards the pages and
+  actions; the menu of the account links them beside the sources.
+- **DB. A new instance starts with an empty library**
+  (`docker/library.json`, without a title, so the header shows the name
+  of the application); the example bundles lie in
+  the image and are chosen with `OKF_LIBRARY=/app/examples/library.json`.
+- **DG. `OKF_BUNDLE` comes before `OKF_LIBRARY`** (decision 21): the
+  image sets `OKF_LIBRARY` by default, so one bundle named for a container
+  must win. Both seed only a data directory without `library.json`.
+- **DH. The source of `OKF_BUNDLE` has the id `bundle`**: a zip source
+  for a file ending in `.zip`, otherwise a directory source with the
+  layout `bundle`.
+- **DP. How the bundle of the repository comes into the library**
+  (decision 26): `examples/knowledge` is a symbolic link to
+  `../knowledge`; the source `examples` of `examples/library.json` is a
+  collection and follows a link to a directory, so the bundle has the slug
+  `knowledge` without a source of its own. `examples/library.json` gains
+  the folder `knowledge` named "Knowledge". The image copies `knowledge/`
+  to `/app/knowledge`, where the link of `/app/examples/knowledge` points.
+  An instance whose `library.json` was seeded earlier shows the bundle at
+  once, outside every folder; the folder the admin creates at
+  `/settings/folders`, since a seed is read only once.
+- **DQ. The library from GitHub** (decision 27): `examples/library-github.json`
+  with two Git sources of the repository, `main`: `examples` (path
+  `examples`, collection) and `knowledge` (path `knowledge`, bundle), both
+  with the token variable `OKF_SOURCE_OKFMONO`, and the folders of
+  `examples/library.json`. DP changes: the link `examples/knowledge` is
+  gone; `examples/library.json` names `../knowledge` as a second
+  directory source. `docker/compose.vps.yml` reads `.env` beside it as a
+  second `env_file`, since the Docker Manager keeps the environment of a
+  project there and passes nothing else to the container; this passes
+  every variable of the project to the container. On the VPS the
+  directory source of `library.json` was replaced by the two Git sources
+  with a short helper container, the folders kept. hPanel did not save
+  the variable in the environment of the project, so the user wrote the
+  token with the browser terminal into `sources.env` beside the Compose
+  file (`/docker/okf-bundle-viewer/`); a helper container checked read
+  access with `git ls-remote` before the switch.
+
+## Determined by Claude, unconfirmed
+
+- **FB. Folders as an outline** (decision 56): folders were already part
+  of the library file as a flat list with `parent`; it may now also hold
+  subfolders in `folders` and leave out `id`, which comes from the name as
+  on `/settings/folders`. The outline is made flat when the library is
+  seeded, so the admin keeps changing a flat list. No folder takes "every
+  bundle of a source", because the slugs of a Git source are not known
+  before it is fetched.
+- **FC. One path for the quick start** (decision 56): `OKF_BUNDLE` takes a
+  directory of bundles as well (a directory with an `index.md` at its top,
+  or without a subdirectory holding Markdown, is one bundle; else a
+  collection), and `npm run viewer -- <path>` sets it, or `OKF_LIBRARY`
+  for a `*.json` file, from the directory it is called in, and makes and
+  prints a setup token when none is set. The data directory notes its
+  seed in `library-seed.json`; another seed seeds the library anew and
+  keeps the old one as `library.previous.json`, so that switching paths
+  works without deleting `.data`. A copy without the note, such as the
+  one on a running VPS, is never replaced.
+- **GK. Saving a layout and the title of the library** (the user asked
+  for both on 2026-12-12; the details are Claude's): "Save" sends the
+  name and the identifier of the custom variant that applies and goes
+  back to the choice like before. "Save as new layout" refuses a name
+  whose identifier belongs to a shipped or an existing custom variant,
+  so it never writes over one; it starts with an empty name. The title
+  of the library is set on `/settings/folders`, because only that page
+  writes `library.json` besides the sources. An empty title removes the
+  field, and the name of the application applies. The title of the
+  stored copy is not changed by a migration: an admin changes it.
+- **IN. The description of a folder in the settings** (2026-12-22,
+  unconfirmed). Decision 113. Up to 240 characters on one line, set at
+  `/settings/folders/<id>` and removed when it is left empty. Without a
+  description the tile names what is inside, as before (EP said a folder
+  has none, which no longer holds).

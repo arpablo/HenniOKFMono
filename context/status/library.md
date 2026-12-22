@@ -1,0 +1,41 @@
+# Status: The library
+
+What exists and since when, on sources, folders, the library file and its seed, reading anew.
+The newest state stands first. The list of all entries is in
+[status.md](../status.md).
+
+## 2026-12-22: the description of a folder
+
+The admin sets the `description` of a folder at `/settings/folders/<id>`
+(`describeFolder`, `DescriptionForm`), beside the cover image. The library
+file took both fields before. They are now documented. Decision 113, determination IN.
+
+## 2026-12-07: the sources of the library in the data directory
+
+- **The bundle viewer** keeps `library.json` in `OKF_DATA`, seeded once
+  from the library file of `OKF_LIBRARY` (`src/lib/store.ts`), and has
+  `/settings/sources` for the admin (determinations CK to CO).
+- **The bundle viewer:** `POST /sync` with `OKF_SYNC_TOKEN` or the session
+  of the admin; **`@okfmono/okf-next`:** `sync-route`;
+  **`@okfmono/okf-react`:** `source-manager` and `adminLinks` of the menu;
+  **`@okfmono/okf-accounts`:** the permission `sources`.
+
+## 2026-12-07: the folders in the settings
+
+- **The bundle viewer:** `/settings/folders` and `/settings/folders/<id>`
+  for the admin, `src/lib/folder-store.ts`, cover images in
+  `folder-images/` of the data directory (determinations CP to CS).
+- **`@okfmono/okf-react`:** `folder-manager`; **`@okfmono/okf-accounts`:**
+  the permission `folders`.
+
+## 2026-12-06: sources
+
+- **`@okfmono/okf-sources`:** a directory, a zip file or a Git repository
+  as source, with one bundle or several (decision 5, determinations H to
+  N): the list of sources, fetching with Git, unpacking with `yauzl`, the
+  storage, `bundleRootOf()` for the index. `subBundles()` in
+  `@okfmono/okf/bundle`. Pages `packages/okf-sources.md` and
+  `concepts/sources.md` in `knowledge/`.
+- **Tests:** 15 test files, 154 tests pass, 6 skip without
+  `OKF_TEST_BUNDLES`; Git is tested against local repositories over
+  `file:`, not against GitHub or Gitea.

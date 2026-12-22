@@ -162,4 +162,4 @@ bundle that is read is never changed. What does not fit is a finding.
   `npm run check`. A new example bundle joins the list of that test and
   `examples/library.json`.
 - A determination the specification does not cover is named to the user
-  and entered in `context/decisions.md` as unconfirmed.
+  and entered as unconfirmed, as `context/decisions.md` says.

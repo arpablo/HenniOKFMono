@@ -1,0 +1,108 @@
+# Status: The application
+
+What exists and since when, on the one application, its name and start, addresses, start page of the library, landing page, status page.
+The newest state stands first. The list of all entries is in
+[status.md](../status.md).
+
+## 2026-12-22: the settings in five areas, with what needs attention
+
+`/settings` groups the pages of the admin into Library, People and access,
+Appearance, Extensions and System. A box above them
+(`src/components/attention-overview.tsx`, `src/lib/attention.ts`) names
+failed readings and sources, pages due for review and a failed or overdue
+backup. Both backups note each run in `backup-state.json`
+(`src/lib/backup.ts` reads it), and `/status` shows it. Priority 8 of
+`Optimierungen.md`, decision 115, determinations IY and IZ.
+
+## 2026-12-22: the status page shows a build of the index
+
+While a new index is being built, the first row of the reading on
+`/status` says since when, and that everyone reads the last version until
+then (`buildingSince()` in `library.ts`). It does not reload by itself.
+The user agreed to the row. Priority 4 of `Optimierungen.md`,
+decision 116.
+
+## 2026-12-22: every feature on the welcome page, `/install.md`
+
+`/welcome` lists every feature in eight groups and offers a sentence with
+which a language model installs a viewer (decision 110, determination IK).
+`/install.md` holds the instructions: requirements, questions about the
+features, commands, settings, checks. `OKF_EXTENSIONS` names the extensions
+that are on until the admin switches one. `npm run viewer` reads
+`apps/bundle-viewer/.env.local`.
+
+## 2026-12-09: "Explore" in the header menu
+
+- Graph, Tags and Types stand in the header menu under "Explore", a
+  button that opens them as a small list; on a phone under the word in the
+  open menu (decision 55, determination EZ, `MenuGroup`).
+
+## 2026-12-09: the OKF Viewer and its start configuration
+
+- The application is named **OKF Viewer** in the interface, for passkeys
+  and agents, in the handbooks (OKF Viewer Quickstart, OKF Viewer Manual,
+  Introducing the OKF Viewer), `knowledge/`, `README.md`, `INSTALL.md` and
+  the library files of `examples/`; directory, package, image, container
+  and the slugs of the handbooks keep their names (decision 56,
+  determination FA).
+- `npm run viewer -- <path>` starts the development server on a bundle,
+  a directory of bundles, a zip file or a library file; `OKF_BUNDLE`
+  takes a directory of bundles too. The library file may write its
+  folders as an outline; another seed seeds the library anew, the old one
+  kept as `library.previous.json` (determinations FB, FC). The new page
+  "The start configuration" of the manual describes it with examples.
+- The screenshots of the handbooks are taken anew with the new name.
+
+## 2026-12-09: "Read now" on About and Sources
+
+- The admin reads the sources anew from `/about` and `/settings/sources`
+  too, not only from `/status`.
+
+## 2026-12-09: a landing page
+
+- `/welcome` introduces the OKF Viewer to new visitors, after the welcome
+  page of the earlier application of the user: the same structure, motion
+  and way of hooking it in (the first visit to `/` leads there once, the
+  info sign of the header leads there). Texts from the article
+  `introducing-henniokf`; determination FF, unconfirmed.
+
+## 2026-12-07: the status of the instance
+
+- **`@okfmono/okf-next`:** `status`, `version`, `readNowAction()`,
+  `STATUS_PATH`; **`@okfmono/okf-react`:** `status`;
+  **`@okfmono/okf-accounts`:** the permission `status` (determinations CG
+  to CJ).
+- **The bundle viewer:** `/status` for the admin with "Read now", the
+  last read in the state, `OKF_COMMIT` and `OKF_BUILT_AT`.
+
+## 2026-12-07: one application
+
+- **The bundle viewer** is the only application (decision 21): it
+  takes `OKF_BUNDLE` as the short way to one bundle and opens it from the
+  start page when the library holds one bundle and no folder
+  (determinations DG to DJ); 49 browser tests pass.
+- **`docker/`:** `compose.vps.yml` and
+  `vps.env.example` pass `OKF_BUNDLE`, `INSTALL.md` shows one mounted
+  bundle. The workflow "Image" passes the variables of the backup with
+  `sudo env`, since `sudo -E` dropped them on the runner.
+
+## 2026-12-07: the name bundle viewer
+
+- **`apps/bundle-viewer`** is the new name of the application, package
+  `@okfmono/bundle-viewer`, image `okf-bundle-viewer`, MCP server
+  `okf-bundle-viewer` (decision 22, determination DK). The container, the
+  Compose project, the data directory `/srv/okf-bundle-viewer` and the
+  backups carry the name too; the interface is titled "OKF Bundle Viewer".
+
+## 2026-12-06: the bundle viewer
+
+- **`apps/bundle-viewer`:** the application (decision 12,
+  determinations AG to AM): a Next.js web application that shows several
+  bundles from the sources of a library file (`OKF_LIBRARY`), sorted into
+  folders, with tiles that show the photos `folder.webp` and
+  `bundle.webp`, reading pages, search over all bundles, one bundle or a
+  folder, graphs, the image viewer, a page about the library, English and
+  German. Page `apps/bundle-viewer.md` in `knowledge/`.
+- **Tests:** 21 test files, 210 tests pass, 6 skip without
+  `OKF_TEST_BUNDLES`; 12 browser tests of the bundle viewer pass
+  (`npm run test:e2e`).

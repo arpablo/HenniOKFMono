@@ -1,0 +1,83 @@
+# Status: Index and search
+
+What exists and since when, on the index and its build, the search page, suggestions, search by meaning.
+The newest state stands first. The list of all entries is in
+[status.md](../status.md).
+
+## 2026-12-22: the search for readers finds more
+
+`tests/search-questions.ts` holds 60 searches in English and German with the
+pages that answer them, and `tests/search-quality.test.ts` measures how
+often one is among the first five hits. The search page and `/api/search`
+correct a word that stands on no page (`words.ts` in
+`packages/okf-index/src/`) and, with `OKF_EMBEDDING_MODEL`, add pages close
+in meaning (`closePages()` in the viewer).
+
+| Right page among the first five, of 60 | Before | Corrected words | With the model too |
+| --- | ---: | ---: | ---: |
+| Within the bundle | 34 | 42 | 56 |
+| In the whole library | 36 | 44 | 52 |
+
+Priority 6 of `Optimierungen.md`, decision 115, determinations IW and IX.
+Open: related pages on a reading page. Not measured: the model on the VPS.
+
+## 2026-12-22: a broad search with less work
+
+The full-text search reads the location and the excerpt only of the hits it
+returns (`search.ts` in `packages/okf-index/src/`), and `countHits()` counts
+for the wider ways of an empty search page. A search for a word on all
+5,000 pages of a synthetic bundle took 41 instead of 168 ms (one machine).
+Priority 5 of `Optimierungen.md`, decision 115, determination IR.
+
+## 2026-12-22: the index is built in the background
+
+A worker thread builds the index (`index-builder.ts` and `index-worker.ts`
+in `apps/bundle-viewer/src/lib/`). Readers get the last version until the
+new one is in place, and wait at most half a second for a look at the
+sources. The index, the sources and the state change together. An action
+of the admin and "Read now" wait for the new version. During the rebuild
+of a synthetic bundle of 5,000 pages the longest request for a reading page
+took 1.3 s instead of 7.9 s (one machine). First step of priority 4 of
+`Optimierungen.md`, decision 115, determination IQ. Open: a valid
+index reused at a start.
+
+## 2026-12-15: search results that can be told apart (U3 of the plan)
+
+A hit of the search page leads with its title and names language,
+bundle and trust in one line. Place, type and path stand behind "Place
+and type". The button "Filter" and the filters set share a line, and
+the introduction stands only without a query. Determination HC. The
+screenshots of the search page in the manuals still show the old hit.
+`npm run check` 631 tests, browser tests 109.
+
+## 2026-12-14: the search of a reader answers whole questions
+
+The search page and `/api/search` let the pages that hold some of the
+words follow when fewer than one page of hits holds every word, and the
+search page says so in a line above the hits. The suggestions are
+unchanged. Decision 84.
+
+## 2026-12-14: semantic search over MCP
+
+`@okfmono/okf-embeddings` ranks pages by meaning with a local embedding
+model, multilingual E5 Small. The MCP tool `search` mixes that ranking
+into the full-text search by reciprocal rank fusion and reports the mode
+`hybrid`. The viewer switches it on with `OKF_EMBEDDING_MODEL`, fetches
+the model at the first start, computes the vectors in the background and
+shows the state on `/settings`. Off by default. Decision 84,
+determinations GW to GZ.
+
+Measured with the real model on the 34 questions of the retrieval
+proposal, each within its one bundle, top five: the fusion finds 18 of 19
+development questions (16 by words alone) and 10 of 10 held-out ones (7
+by words alone). The one miss is a literal concept id. Not measured: the
+memory and the time on the VPS, and a library much larger than 800 pages.
+
+## 2026-12-07: suggestions in the search field
+
+- **`@okfmono/okf-react`:** `search-field` with `SearchField`, a combobox
+  in the header that suggests up to eight titles while typing; without
+  JavaScript a plain form to the search page.
+- **The bundle viewer:** `/api/search` gives the search as JSON and, with
+  `suggest=1`, the suggestions; the header uses `SearchField`
+  (determinations BS and BT).

@@ -1,0 +1,93 @@
+# Decisions: Operation
+
+Decisions and determinations on the image, a VPS, backup, sync after a push.
+The rules for entries and the list of all of them are in
+[decisions.md](../decisions.md).
+
+## Decided by the user
+
+28. **Backup and sync after a push, and an entry to all types**
+    (2026-12-08): the backup runs on the VPS, a push brings a new state at
+    once, and a page shows all types and leads to their concepts.
+    Determinations DR, DS and DT.
+
+## Determined by Claude, confirmed
+
+On 2026-12-08, confirmed with decision 44:
+
+- **EI. The backup service** (from a review, 2026-12-08): old archives
+  are removed only after a backup that succeeded and was checked; while
+  backups fail, all stay. `--once` runs one backup and exits with 1 when
+  it failed, for the workflow and the tests. The workflow "Image" runs
+  the service so against the data directory of the started image,
+  restores the archive into a fresh directory and starts a second
+  container on it without `OKF_LIBRARY`; the restore of accounts,
+  comments with replies and the library is checked in
+  `tests/backup.test.ts`, since an account in the workflow would need the
+  setup by hand. A second copy on another machine is not built: its
+  target is for the user to choose.
+
+On 2026-12-08, confirmed with decision 47:
+
+- **CY. The image holds the bundle viewer**, built from
+  `docker/Dockerfile`; Compose, backup and workflow are written for it.
+- **CZ. The bundle viewer builds with `output: "standalone"`** and the root
+  of the workspace as `outputFileTracingRoot`; `next start` keeps working
+  with a warning, as in the earlier application.
+- **DA. The container listens on port 3000** and keeps its data in
+  `/data`, as the user `node` (UID 1000); the data directory on the VPS
+  defaults to `/srv/okf-bundle-viewer`, the container and the Compose project
+  are called `okf-bundle-viewer`.
+- **DC. The tokens of Git sources come from `docker/sources.env`,**
+  optional, through `env_file`, so that a new source needs no change of
+  the Compose file.
+- **DD. `docker/compose.traefik.yml` brings a Traefik** for a VPS that has
+  none, with the names the bundle viewer expects by default; the earlier
+  application assumed one was there.
+- **DE. The workflow "Image" publishes to the registry of the owner** of
+  the repository as `okf-bundle-viewer`, named from
+  `github.repository_owner`, and runs the backup against the started
+  image before it publishes.
+- **DF. `INSTALL.md` lies at the root**, beside `README.md`, in English
+  like every file of the repository.
+- **DL. The service `data-owner` in `docker/compose.vps.yml`** runs as
+  root before every start of the bundle viewer and gives the data
+  directory (not its content) to UID 1000; the viewer waits for it with
+  `service_completed_successfully`. So no `chown` by hand is needed, and
+  the Docker Manager of Hostinger, which runs no command on the VPS, can
+  install it. `INSTALL.md` describes that way in its last section.
+- **DR. The backup as a service** (decision 28): `docker/backup-loop.mjs`
+  in the image, run by the service `backup` of `docker/compose.vps.yml`
+  (network none, UID 1000), once at its start and then every
+  `BACKUP_EVERY_HOURS` (24), into `OKF_BACKUP_DIR`
+  (`/srv/okf-bundle-viewer-backup`), kept `BACKUP_DAYS` (14); the same
+  parts and the same check as `docker/backup.sh`, which stays for cron.
+  It opens the database of the accounts read only from a second process
+  and copies it with the backup function of SQLite. `data-owner` gives the
+  directory of the backups to UID 1000 as well. No copy to another
+  machine: the snapshots of Hostinger or a fetch of the archives.
+- **DS. The sync after a push** (decision 28): the workflow "Sync" on a
+  push to `main` that changes `examples/**` or `knowledge/**`, calling
+  `POST /sync` with the repository variable `OKF_SYNC_URL` and the secret
+  `OKF_SYNC_TOKEN`; without them it ends green and does nothing.
+  `docker/compose.vps.yml` no longer sets `OKF_SYNC_TOKEN` in
+  `environment`, where an empty default overrode `sources.env`; it comes
+  from `sources.env` or `.env`. The token is made in the browser terminal
+  and copied by the user into the secret; it never passes through Claude.
+
+## Determined by Claude, unconfirmed
+
+- **IO. Every setting in the backup** (2026-12-22, unconfirmed). Decision
+  114. Both backups keep their own list of parts, because one is a shell
+  script on the server and the other runs in the image; a test compares
+  them. `library.previous.json`, the copy left by a new seed, stays out.
+  The settling of a library without `visibility.json` is unchanged: it
+  still opens every bundle, strict or not. For an archive from before this
+  change the operator adds an empty file of version 2 and starts strict
+  (`INSTALL.md`). The check of the image hides a bundle before the backup
+  in place of the file of version 1 it wrote after the restore;
+  `visibility-settle.test.ts` and `bundle-visibility.test.ts` cover the
+  settling. The second copy of the plan is dropped (decision 42). With
+  `library-seed.json` in the archive, a restore needs the same
+  `OKF_LIBRARY` or `OKF_BUNDLE` as before, else the library is seeded anew;
+  the first run of the image check showed it, and `INSTALL.md` says so.

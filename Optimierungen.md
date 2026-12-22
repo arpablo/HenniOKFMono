@@ -491,7 +491,7 @@ shows the last backup too.
 
 ## 9. Extend browser and load tests
 
-**First part done on 2026-12-22.**
+**Done on 2026-12-22.**
 
 - The phone panel test failed when the page was hydrated before the test
   scrolled. The reading bar then left, and the click on its button scrolled
@@ -525,7 +525,8 @@ as fit in, on one machine with 4 cores and Node.js 22.24. A bundle of the
 large library has 5,000 pages, as in the middle column. Its start page and
 the MCP search without a word still take longer there. The cause is not profiled.
 `npm run screenshots` now takes the last four pictures of the articles as
-well. The long context files are still to be split. The text below
+well. The long context files are split by topic, their numbers unchanged, and
+[a test](tests/context.test.ts) checks the references. The text below
 describes the plan as it was.
 
 Add Firefox and WebKit coverage alongside Chromium. Stabilize the

@@ -1,0 +1,151 @@
+# Status: Agents and plugins
+
+What exists and since when, on MCP, descriptions for agents, skills as plugins, plugin releases.
+The newest state stands first. The list of all entries is in
+[status.md](../status.md).
+
+## 2026-12-22: `search` of MCP without a query is faster
+
+Without `query` the tool `search` builds the location, the markers and the
+excerpt only for the pages it answers, not for every match. The answers
+are the same, `total` included. On a synthetic bundle of 5,000 pages with
+limit 20 a call took 56 ms instead of 2,430 ms (medians on one machine).
+What remains is mostly reading and sorting the pages of the bundle. With
+`query` nothing changed.
+
+## 2026-12-22: the tools of MCP give web addresses
+
+Every page and bundle an answer of `/mcp` names carries its address for
+people as `url`, beside the `uri` of the resource. The instructions of the
+server, the skill `okf-reading` and `/agents.md` tell the agent to link
+with `url` and never to show `okf://` (decision 112, determination IM).
+
+## 2026-12-22: the descriptions for agents know MCP without a key
+
+`/agents.md`, `/llms.txt` and `/openapi.json` say at the request whether
+MCP serves reading without a key (`OKF_MCP_PUBLIC`). Before, they always
+demanded one.
+
+## 2026-12-21: MCP without a key, `OKF_MCP_PUBLIC`
+
+With `OKF_MCP_PUBLIC=true` `/mcp` serves a request without an API key as a
+guest: the bundles of the level everyone, the reading tools, no comment
+tools, limited per address (decision 109, determination IJ). Without the
+setting every request needs the key of an agent, as before. The
+documentation, `INSTALL.md`, the Compose file for a VPS and the OpenAPI
+description say so.
+
+## 2026-12-15. PL07
+
+The Viewer shows optional and required MCP access before download.
+The release checks, archives and live read tests cover determination HL.
+The [client tests](../../test-support/plugins/clients.md) distinguish
+installation and tool access from model invocation.
+
+## Plugin distribution
+
+[The specification](../../plugin-distribution.md) and
+[implementation plan](../../plugin-distribution-plan.md) describe sharing
+one Viewer URL with Claude Code and Codex users. The Editor remains
+separate. Decision 86 records the five approved choices.
+
+PL00 uses the configured origin and preserves previous Codex downloads.
+The [PL01 matrix](../../test-support/plugins/clients.md) records local CLI
+installations and open checks.
+
+PL02 now prepares versioned archives for review without changing public
+downloads. Both CLIs installed the two local examples. A new Codex app
+server reported three and two enabled skills respectively. Hosted
+Claude checks, interactive sessions and the Editor contract remain open.
+
+PL03 adds an opt-in release store, admin review and versioned ZIPs.
+Both Docker backup paths include the store. PL04 still needs the shared
+resolver, legacy rewrites, descriptors and latest redirect. Keep live
+deployments on the existing configuration until PL06 migration.
+
+PL04 adds the first landing page, installation documents, a temporary
+redirect and a proxy rewrite for old file paths. PL05 covers the client
+instructions on the page, copying the link, the file inventory and the
+remaining client checks. The trial still requires explicit activation.
+
+PL05 provides the bilingual plugin page with copy fallback, a verified
+file list and keyboard-accessible instructions. Both CLIs installed,
+updated, reverted and removed a local example. Public HTTPS registration,
+desktop use and model invocation are still open. PL06 starts with a
+migration inventory and dry run.
+
+PL06 has a local migration and recovery rehearsal, including measured
+standalone delivery and legacy URL checks. See
+[the report](../../test-support/plugins/recovery.md). Actual client owners,
+VPS measurements and the production rollout remain unverified.
+
+An admin can block one older version of a plugin at `/settings/plugins`
+(determination HM). The Codex block falls back to `shasum` on macOS. The
+user confirmed the determinations HE to HJ and HL on 2026-12-15.
+
+## 2026-12-15: plugins only after approval
+
+Decision 87 removes what served a state before the releases. The viewer
+offers approved plugins only. The export without approval, the switch
+`OKF_PLUGIN_RELEASES`, the report and batch import of earlier plugins and
+`pluginsRoute()` are gone. An approval works over HTTP on the loopback
+host (determination HN). To suspend downloads an admin switches the
+extension off. On a deployed viewer the plugins disappear with this
+version until an admin approves them. The measurements in
+[the report](../../test-support/plugins/recovery.md) were taken with the
+batch import and were not repeated. Still untested: Claude Code against a
+public HTTPS marketplace with `archive` and `sha256`.
+
+The functions of `@okfmono/okf-plugins` that built plugins without a
+review (`pluginsOf()`, `pluginsOfBundle()`, `pluginArchive()`,
+`marketplaceFiles()`, `marketplaceArchive()`) are removed as well, at the
+user's word on 2026-12-15. Their tests use `pluginCandidates()`,
+`pluginFiles()`, `assembleMarketplace()` and `zipFiles()`.
+
+## 2026-12-14: the search answers whole questions over MCP
+
+The tool `search` of the MCP server lets the pages that hold any of the
+words follow when too few hold every word, without the stop words of
+English and German, and names the mode in its result. Words quoted
+together are searched as a phrase, for readers too. The search of a
+reader is otherwise unchanged. Determination GU.
+
+## 2026-12-12: fewer and stronger MCP tools
+
+- **Decision 81:** after the tools of another MCP server for OKF bundles
+  (determination GI).
+- **`@okfmono/okf-mcp`:** the description of `search` names the bundles,
+  types and tags; `search` with `tags` and without words;
+  `bundle_overview`; `recent_changes`; `read_page` with `section`,
+  `sections` and `siblings`. `page_links`, `bundle_outline`, `list_tags`
+  and `pages_with_tag` are gone, nine tools of reading remain.
+- **`@okfmono/okf-index`:** `recent` with `recentPages()`.
+- Open: `recent_changes` does not read `log.md`; the tools are not tried
+  with a small model.
+
+## 2026-12-10: skills as plugins
+
+- **`@okfmono/okf-plugins`:** new. Makes plugins for Claude Code and
+  Codex from the concepts with `role: skill` and `role: plugin` in the
+  index, a marketplace as one file and as a directory, a zip file
+  without a clock and the instructions for an agent (decision 72,
+  determination FX).
+- **`@okfmono/okf-next`:** `plugins-route` with `GET /plugins/<file>`,
+  the paths of the plugins, and `pluginsPath` for `/agents.md`.
+- **OKF Viewer:** the page `/plugins`, the route `/plugins/[file]`,
+  "Plugins" under "Explore", the tool "Plugins" of a bundle with a
+  plugin, a line on the page of a skill or a plugin. `/llms.txt`,
+  `/agents.md` and `/openapi.json` name the plugins.
+- **`examples/okf-review-skills`:** three skills, a plugin concept, four
+  reference pages and a guide, in the folder SCP Samples. On a VPS the
+  admin sorts it into its folder at `/settings/folders`.
+- **Tests:** `packages/okf-plugins/test/plugins.test.ts`, the route in
+  `apps/bundle-viewer/test/app.test.ts`, the bundle in
+  `tests/examples.test.ts`.
+
+## 2026-12-07: descriptions for agents
+
+- **`@okfmono/okf-next`:** `contract` and `contract-route`;
+  **`@okfmono/okf-mcp`:** `agents` (determinations CD to CF).
+- **The bundle viewer:** `/llms.txt`, `/agents.md`, `/openapi.json` and
+  `src/lib/contract.ts` with the list of its routes.
