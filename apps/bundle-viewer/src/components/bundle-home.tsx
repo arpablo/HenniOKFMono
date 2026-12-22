@@ -9,7 +9,7 @@ import {
   type BundleRow,
   bundleFindings,
   getPage,
-  outlineTree,
+  treeOf,
   pageByRoute,
 } from "@okfmono/okf-index/read";
 import { tagCloud } from "@okfmono/okf-index/tags";
@@ -87,7 +87,7 @@ export async function BundleHome({
   // The contents: the root page, or the start page of a bundle without one.
   const first =
     pageByRoute(slug, "") ?? (bundle.startPage ? getPage(slug, bundle.startPage) : null);
-  const tree = outlineTree(slug);
+  const tree = treeOf(view.outline);
   const top = tree.length === 1 && tree[0].children.length > 0 ? tree[0].children : tree;
   const sections = top
     .map((n) => {

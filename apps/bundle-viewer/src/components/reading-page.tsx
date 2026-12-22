@@ -12,8 +12,8 @@ import {
   edgesTo,
   extensionOn,
   getBundle,
-  outlineTree,
   readPageSource,
+  treeOf,
 } from "@okfmono/okf-index/read";
 import { markersOf } from "@okfmono/okf-index/search";
 import {
@@ -137,9 +137,9 @@ export function ReadingPage({
   // The contents: the folders, or a map (a concept of the type OKF-Map).
   const maps = bundleMaps(slug);
   const chosen = map ? (maps.find((m) => m.route === map) ?? null) : null;
-  const tree = chosen ? mapTree(slug, chosen.pageId) : outlineTree(slug);
+  const tree = chosen ? mapTree(slug, chosen.pageId) : treeOf(view.outline);
   const query = chosen ? mapQuery(chosen.route) : "";
-  const nav = pageNavigation(view, page.pageId, chosen ? tree : null, query);
+  const nav = pageNavigation(view, page.pageId, tree, query);
   const toc = tableOfContents(
     view,
     tree,

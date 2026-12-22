@@ -532,11 +532,16 @@ export function outline(slug: string): NodeRow[] {
 
 export type TreeNode = NodeRow & { children: TreeNode[] };
 
-/** The outline as a tree, for navigation and the table of contents. */
+/** The outline of a bundle as a tree, for navigation and the table of contents. */
 export function outlineTree(slug: string): TreeNode[] {
+  return treeOf(outline(slug));
+}
+
+/** The nodes of an outline, in its order, as a tree; for a caller that has read them already. */
+export function treeOf(nodes: readonly NodeRow[]): TreeNode[] {
   const byId = new Map<string, TreeNode>();
   const roots: TreeNode[] = [];
-  for (const n of outline(slug)) {
+  for (const n of nodes) {
     const t: TreeNode = { ...n, children: [] };
     byId.set(n.id, t);
     const parent = n.parent ? byId.get(n.parent) : undefined;
