@@ -10,9 +10,9 @@ positions and past searches out of the application. Do not add a
 personal activity log or track changes since a reader's last visit.
 
 Status on 2026-12-22: priority 1, the first change of priority 2,
-priority 3, the first step of priority 4, priority 5, priority 6
-without related pages, priority 8 and the first part of priority 9 are
-done. Since the review, three decisions changed what
+priority 3, the first two steps of priority 4, priority 5,
+priority 6 without related pages, priority 8 and the first part of
+priority 9 are done. Since the review, three decisions changed what
 the plan builds on. Bundles are visible by default (decision 108). MCP can
 serve guests without a key (decision 109). MCP answers carry the web
 address of each page (decision 112).
@@ -26,7 +26,7 @@ the case for further development.
 | [1](#1-restore-all-administrative-settings) | Restore all administrative settings from a backup | Preserve access rules and library settings | Done |
 | [2](#2-speed-up-mcp-browsing) | Speed up MCP browsing | Return short lists quickly, even in large bundles | First change done |
 | [3](#3-reduce-the-work-to-open-a-page) | Reduce the work to open a page | Faster reading and navigation | Done |
-| [4](#4-build-the-index-in-the-background) | Build the index in the background | Keep the viewer responsive during updates | First step done |
+| [4](#4-build-the-index-in-the-background) | Build the index in the background | Keep the viewer responsive during updates | Done, incremental builds open |
 | [5](#5-reduce-full-text-search-costs) | Reduce full text search costs | Keep broad searches fast | Done |
 | [6](#6-improve-search-for-readers) | Improve search for readers | Find relevant pages across terms and languages | Done |
 | [8](#8-group-administrative-tasks) | Group administrative tasks | Find settings and diagnose problems faster | Done |
@@ -366,12 +366,25 @@ took 2.2 s instead of 28.4 s. The peak memory of the server grew from 687
 to 956 MB with 5,000 pages, because the thread has a heap of its own.
 
 While a new index is being built, the status page says so and since when.
-It shows a failure too. Open is the reuse of a valid index on restart.
-The fingerprint of
+It shows a failure too. The fingerprint of
 a directory source and the hash of a zip file are still computed in the
 server process. The text of a page of a directory source is read from
 the directory itself, so it can be newer than the index until the build
-ends, as before. The text below describes the state before.
+ends, as before.
+
+**Second step done on 2026-12-22.** The viewer goes on with
+[the index of the run before](packages/okf-index/src/origin.ts) after a
+restart when neither a source, an extension nor the viewer itself changed
+and the file is whole. An update of the viewer builds anew. Incremental
+builds are open. The text below describes the state before.
+
+| First answer after a restart, one run each | Before | After |
+| --- | ---: | ---: |
+| One bundle of 5,000 pages | 12.4 s | 1.3 s |
+| 50,000 pages in ten bundles | 118 s | 2.2 s |
+
+The production build ran on one machine with 4 cores and Node.js 22.24.
+`npm run load` measures it.
 
 The [library refresh](apps/bundle-viewer/src/lib/library.ts) checks sources
 on a due request, by default after 60 seconds. A change to a source version
@@ -569,7 +582,7 @@ with measurements from those changes.
 | Phase | Scope | Estimated effort |
 | --- | --- | --- |
 | 1 | Backups (done), bounded MCP result preparation (done) and repeated reading queries (done) | 2 to 4 days for the whole phase |
-| 2 | Background indexing (first step done), search costs (done) and load tests (done) | 5 to 10 days |
+| 2 | Background indexing (done), search costs (done) and load tests (done) | 5 to 10 days |
 | 3 | Hybrid search in the viewer and relevance tests (done) | 5 to 10 days |
 | 4 | Group administrative settings and show system status (done) | 3 to 7 days |
 | 5 | Revision comparisons, navigation and agent tools | 10 to 20 days |

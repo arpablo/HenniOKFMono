@@ -3,7 +3,7 @@ type: Guide
 title: Settings
 description: Every variable of the viewer and of the Compose files, and what lies in the data directory.
 tags: [settings, environment, data-directory]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T16:20:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T18:05:00Z" }
 ---
 
 # One list for everything
@@ -101,7 +101,7 @@ It belongs to the viewer alone. Among its files:
 | `library.json` | the library: sources and folders, as the admin changes them |
 | `library-seed.json` | which library file or path seeded it |
 | `library.previous.json` | the library before it was seeded anew from another seed |
-| `index.sqlite` | the search index, built anew from the sources when it is missing |
+| `index.sqlite` | the search index, built anew from the sources when it is missing, no longer matches them or comes from another version of the viewer |
 | `backup-state.json` | when the backup last ran, and whether it succeeded |
 | `storage/` | the fetched Git repositories and unpacked zip files |
 | `folder-images/` | the cover images the admin uploaded |

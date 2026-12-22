@@ -20,6 +20,8 @@ export type IndexBuild = {
   /** The index in use, for what it remembers of revisions. */
   previous: string;
   extensions: ExtensionSet;
+  /** What the index is built from; null when it is not to be used after a restart. */
+  origin: string | null;
 };
 
 /** Builds the file `target` and answers with the findings. */
