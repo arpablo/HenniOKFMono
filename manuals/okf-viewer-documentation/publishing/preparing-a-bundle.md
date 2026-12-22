@@ -3,7 +3,7 @@ type: Guide
 title: Preparing a bundle
 description: What the viewer reads from your files, from the label of the cover page to images and links, and how findings tell you what to fix.
 tags: [publishing, bundle, front-matter, findings]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T18:45:00Z" }
 ---
 
 # A bundle that shows well
@@ -98,6 +98,32 @@ A bundle with no finding of the kind that decides conformance counts as
 conformant with OKF 0.3, and the page of findings says so. Readers see
 the findings too, so a clean bundle also looks cared for. The bundle
 **HenniOKFMono**, page "Finding codes", lists every code.
+
+You can also check a bundle before it reaches a viewer. In a copy of the
+source code, this command lists the same findings without starting the
+viewer:
+
+```bash
+npm run check-bundle -- <path-to-your-bundle>
+```
+
+The path leads to a bundle, a folder of bundles or a zip file. A folder
+without an `index.md` whose subfolders hold Markdown files counts as a
+folder of bundles, as it does in the viewer. A
+comparison of concept ids and revisions covers only the bundles at that
+path, while the viewer compares its whole library. The command needs
+Node.js 22.18 or newer. It fits an automatic check, because its exit code
+tells the result:
+
+| Exit code | Meaning |
+| --- | --- |
+| 0 | no finding is as grave as asked for |
+| 1 | at least one error, or a finding of the level given with `--fail-on` |
+| 2 | nothing to check, such as a wrong path or a damaged zip file |
+
+With `--fail-on warning` a warning counts too. `--fail-on info` counts
+every finding and `--fail-on never` none. `--json` gives the findings as
+JSON for another program.
 
 What readers make of each key is described in full in
 [The reading page](../guests/reading.md),

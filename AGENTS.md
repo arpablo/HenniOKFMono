@@ -160,6 +160,8 @@ npm run test:e2e    # the browser tests of the bundle viewer (Playwright);
 npm run load        # the load test on a production build (scripts/load.mjs)
 npm run viewer -- <path>   # the OKF Viewer on a bundle, a directory of
                            # bundles, a zip or a library file; port 3382
+npm run check-bundle -- <path>   # the findings of a bundle, a directory of
+                           # bundles or a zip, without starting the viewer
 OKF_LIBRARY=<file> npm run dev --workspace=apps/bundle-viewer # port 3382
 OKF_BUNDLE=<path> npm run dev --workspace=apps/bundle-viewer  # one path
 ```

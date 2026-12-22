@@ -4,6 +4,13 @@ What exists and since when, on the packages and their cut, language, names, lice
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-22: a check of bundles without the viewer
+
+`npm run check-bundle -- <path>` lists the findings of a bundle, a
+directory of bundles or a zip file and tells the result with its exit code
+(decision 118, determination JE). With it the review of the optimization
+plan ends: publishing the packages and comparing copies wait for a need.
+
 ## 2026-12-22: the long files of `context/` by topic
 
 The decisions, the status, the inventory and the memory stand in one file

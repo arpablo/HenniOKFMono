@@ -66,6 +66,7 @@ topic, and its row at the top of the list below.
 
 | Date | Entry | File |
 | --- | --- | --- |
+| 2026-12-22 | a check of bundles without the viewer | [repository](status/repository.md) |
 | 2026-12-22 | MCP links to a section | [agents](status/agents.md) |
 | 2026-12-22 | a restart keeps a valid index | [search](status/search.md) |
 | 2026-12-22 | the long files of `context/` by topic | [repository](status/repository.md) |

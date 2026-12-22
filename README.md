@@ -46,6 +46,7 @@ npm run viewer                          # the examples, http://localhost:3382
 npm run viewer -- <path-to-bundle>      # one bundle, which the start page opens
 npm run viewer -- <directory-of-bundles> # one bundle per subdirectory
 npm run viewer -- <path-to-library.json> # the full start configuration
+npm run check-bundle -- <path-to-bundle> # its findings, without starting the viewer
 npm run test:e2e   # the browser tests
 ```
 
