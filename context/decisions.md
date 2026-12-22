@@ -727,6 +727,9 @@ On 2026-12-06:
     do the optimizations before other work ("Ich will erst die
     Optimierungen machen"). Priority 3 is the first of the remaining ones.
     Determination IP.
+116. **The status page shows a build of the index** (2026-12-22). The user
+    chose the row "New index" with the time it began over a page without
+    it. It stands there only while a build runs.
 
 ## Determined by Claude, confirmed
 
