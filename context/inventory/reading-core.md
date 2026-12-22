@@ -10,7 +10,7 @@
 | `findings.ts` | finding codes with severity and rule; conformance | `SEVERITIES`, `Severity`, `FINDING_CODES`, `FindingCode`, `isFindingCode`, `severityOf`, `CONFORMANCE_CODES`, `Finding`, `LocalFinding`, `countBySeverity`, `conformance`, `compareFindings` |
 | `front-matter.ts` | strict split, YAML 1.2 core schema, limits | `FRONT_MATTER_LIMITS`, `Split`, `splitFrontMatter`, `FrontMatter`, `parseFrontMatter` |
 | `image-size.ts` | width and height from the header of PNG, GIF, JPEG, WebP, SVG | `Size`, `imageSize` |
-| `markdown.ts` | parsing a body; the facts of a body; the visible text | `parseBody`, `Located`, `FencedBlock`, `BodyFacts`, `bodyFacts`, `bodyWithoutTitle`, `visibleText` |
+| `markdown.ts` | parsing a body; the facts of a body; the visible text | `parseBody`, `Located`, `BodyImage`, `FencedBlock`, `BodyFacts`, `bodyFacts`, `bodyWithoutTitle`, `visibleText` |
 | `media.ts` | the types of served files | `MEDIA_TYPES`, `TEXT_NAMES`, `IMAGE_EXTENSIONS`, `extension`, `mediaType`, `isImage`, `isText` |
 | `metadata.ts` | the metadata model of concepts and bundles | `STANDARD_KEYS`, `LEGACY_KEY`, `ROOT_KEYS`, `STATUS_VALUES`, `EffectiveStatus`, `ATTESTED_COMPUTATION`, `UsageWindow`, `SourceEntry`, `Generated`, `VerifiedEvent`, `Parameter`, `Contract`, `ConceptMetadata`, `NormalizeContext`, `isAbsent`, `readString`, `normalizeTag`, `normalizeConcept`, `KNOWN_VERSIONS`, `LEGACY_VERSIONS`, `License`, `BundleMetadata`, `isSpdx`, `readVersion`, `normalizeBundle` |
 | `outline.ts` | the outline | `OutlineNode`, `buildOutline` |

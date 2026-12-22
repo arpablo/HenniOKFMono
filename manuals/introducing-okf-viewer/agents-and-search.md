@@ -3,7 +3,7 @@ type: Article
 title: "My AI Agent Asked Whole Questions. My Search Expected Keywords."
 description: "Part 4 of 5. How the OKF Viewer opened its library to AI agents over the Model Context Protocol, why that pushed its search from keywords toward meaning, and how a bundle can teach an agent new skills."
 tags: [okf, mcp, agents, search, embeddings, rag, plugins, skills, series]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T15:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T19:15:00Z" }
 ---
 
 ![A steel tray with a stack of index cards, one card lifted, a magnifying glass with a walnut handle beside it](images/photo-tray.jpg)
@@ -52,6 +52,7 @@ The core tools only read.
 | `search` | a short ranked list of pages, never their whole text |
 | `bundle_overview` | the map of one bundle, with its types, tags and folders |
 | `read_page` | one page with its facts, or a single section of a long page |
+| `read_image` | an image of a page, so that the agent sees the screenshot too |
 | `recent_changes` | the pages that changed last |
 | `list_findings` | what a bundle does not follow of OKF |
 

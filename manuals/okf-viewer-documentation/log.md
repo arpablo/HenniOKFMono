@@ -2,6 +2,7 @@
 
 ## 2026-12-22
 
+* **Update**: an agent can look at the images of a page with the new tool `read_image`. [The tools](agents/tools.md), [Working rules](agents/working-rules.md) and [Agents and plugins](publishing/agents-and-plugins.md) say so.
 * **Update**: `npm run check-bundle` lists the findings of a bundle without starting the viewer. [Preparing a bundle](publishing/preparing-a-bundle.md) says how.
 * **Update**: `read_page` gives each section of a page its own web address. [The tools](agents/tools.md) and [Working rules](agents/working-rules.md) say so.
 * **Update**: with the semantic search switched on, a page names related pages below its text. [Finding and reading](guests/reading.md), [The semantic search](agents/semantic-search.md) and [What readers get](publishing/what-readers-get.md) say so.

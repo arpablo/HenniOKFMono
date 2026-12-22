@@ -28,6 +28,7 @@
 | `packages/okf-accounts/test/self-service.test.ts` | signing up, the approval, a forgotten password, a new address, the captcha |
 | `packages/okf-comments/test/comments.test.ts` | the checks, the roles, replies, states and the earlier table of the comments, and the comments of a hidden bundle |
 | `packages/okf-mcp/test/browse.test.ts` | `search` without a query: order, total, limit, hidden bundles, and one location lookup only for the pages it answers; mode and total under tags |
+| `packages/okf-mcp/test/images.test.ts` | what `read_image` gives of a file and what it refuses |
 | `packages/okf-mcp/test/mcp.test.ts` | the MCP server with modern and older clients, its comment tools, and reading without a key |
 | `packages/okf-plugins/test/plugins.test.ts` | the zip file, the links of a body, the plugins, their files, the marketplaces, the instructions |
 | `packages/okf-styles/test/styles.test.ts` | the variants, fonts, schema, CSS, script and storage |

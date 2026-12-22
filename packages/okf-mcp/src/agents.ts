@@ -174,6 +174,7 @@ tools write, and only comments.
 | \`search\` | find pages: by words, and by \`bundle\`, \`type\`, \`tags\` and \`current\`; its description names the bundles, types and tags there are |
 | \`bundle_overview\` | the map of a bundle: its counts, types, tags, findings, and its folders and pages in reading order |
 | \`read_page\` | read a page: the whole file with its facts (kind, type, status, trust tier, due for review, replacement, tags, links, siblings, sections); \`section\` gives one section only |
+| \`read_image\` | look at one image of a page, such as a screenshot or a diagram, by its file as \`read_page\` names it under \`images\`; an SVG comes as its source |
 | \`recent_changes\` | the pages changed last, of every bundle or one, with \`since\` |
 | \`list_findings\` | what a bundle does not follow of OKF or of the profile, per finding the code, severity, rule, file, route, line and text; narrow it with \`severity\`, \`code\` or \`route\` |${row(
     extensions.has("scp"),
@@ -208,6 +209,8 @@ makes plugins for Claude Code and Codex from them, without a key.
    question concerns, or \`search\` with the terms of the question.
 2. **Read the page, not only the excerpt.** Take your answer from
    \`read_page\`.
+   When the answer depends on an image of the page, look at it with
+   \`read_image\`.
 3. **Look at trust and lifecycle.** Say so when you rely on a page that
    is unverified, a draft, deprecated or due for review. For a deprecated
    page with a replacement, read the replacement.

@@ -456,7 +456,7 @@ export const de: Texts = {
       agents: {
         title: "KI-Agenten",
         items:
-          "MCP-Server: suchen, Seiten lesen, Änderungen und Befunde auflisten|Kommentare von Agenten: unter eigenem Namen geschrieben und beantwortet|API-Schlüssel: je Agent, jederzeit widerrufbar|Maschinenlesbar: llms.txt, agents.md, install.md und OpenAPI|Ohne Schlüssel: lesen wie ein Gast, wenn der Betreiber es erlaubt|Semantische Suche: findet Seiten nach Bedeutung, mit einem lokalen Modell, wenn der Betreiber sie einschaltet",
+          "MCP-Server: suchen, Seiten lesen und ihre Bilder ansehen, Änderungen und Befunde auflisten|Kommentare von Agenten: unter eigenem Namen geschrieben und beantwortet|API-Schlüssel: je Agent, jederzeit widerrufbar|Maschinenlesbar: llms.txt, agents.md, install.md und OpenAPI|Ohne Schlüssel: lesen wie ein Gast, wenn der Betreiber es erlaubt|Semantische Suche: findet Seiten nach Bedeutung, mit einem lokalen Modell, wenn der Betreiber sie einschaltet",
       },
       library: {
         title: "Eine Bibliothek betreiben",

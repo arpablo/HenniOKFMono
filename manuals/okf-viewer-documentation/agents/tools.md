@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: The tools
-description: Every tool of the MCP server, for reading, concepts with an id, hazards, embeds and comments, with the resource and the skill.
+description: Every tool of the MCP server, for reading, images, concepts with an id, hazards, embeds and comments, with the resource and the skill.
 tags: [agents, mcp, tools, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T18:45:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T19:15:00Z" }
 ---
 
 # What the server offers
@@ -19,14 +19,15 @@ tool does a whole step. Here is every one of them.
 | `list_bundles` | the bundles: slug, title, description, OKF version, number of pages, conformance, licence, and the OKF Structured Concept Profile where a bundle declares it |
 | `search` | a shortlist of pages with route, title, type, an excerpt and the trust tier, never the whole text. With `query` the full-text search over title, description, tags and text. Without `query` the pages under the filters, by title. Filters are `bundle`, `type`, `tags` (every one of them) and `current` (no deprecated pages). At most 50 hits. Its description names the bundles, the types and the most frequent tags the agent may see, so that a model takes the values of the filters from there |
 | `bundle_overview` | the map of a bundle: title, description, OKF version, profile, the number of pages and concepts, the types and tags with their counts, the findings per severity and the conformance, the number of maps and hazards, and the folders and pages in reading order with their routes |
-| `read_page` | the whole file of a page with its facts: kind, type, status, trust tier, due for review, replacement, tags, links in and out, `siblings` (the other pages of its folder), `sections` (the headings of its body with id, words and depth), and for a concept with an id its `concept` (see below), `hazards`, the hazards that belong to the page, each with level, title, description and route, and `embeds`, the pages whose text the page takes in. With `section`, the id or the words of a heading, `text` holds only that section. With `resolved: true` also `resolved`, the body with those texts set in |
+| `read_page` | the whole file of a page with its facts: kind, type, status, trust tier, due for review, replacement, tags, links in and out, `siblings` (the other pages of its folder), `sections` (the headings of its body with id, words and depth), and for a concept with an id its `concept` (see below), `hazards`, the hazards that belong to the page, each with level, title, description and route, and `embeds`, the pages whose text the page takes in, and `images`, the images its text shows (see below). With `section`, the id or the words of a heading, `text` holds only that section. With `resolved: true` also `resolved`, the body with those texts set in |
+| `read_image` | one image of a page to look at, by its `bundle` and `file` |
 | `recent_changes` | the pages changed last, by `generated.at` or the `timestamp` in its place, the latest first, of every bundle or one, with `since` and at most 50 pages |
 | `list_findings` | what a bundle does not follow of OKF or of the profile: per finding the code, severity, rule, file, route, line and text, narrowed by `severity`, `code` or `route` |
 | `find_concept` | every page that carries a concept id, in every bundle, the highest revision first |
 | `bundle_maps` | the maps of a bundle with their entries in order and nested |
 | `bundle_hazards` | the hazards of a bundle, the gravest first, each with its level and the pages it applies to |
 
-These nine tools only read. A page is addressed by the slug of its bundle and
+These ten tools only read. A page is addressed by the slug of its bundle and
 its **route**, as `search` and `bundle_overview` give it; the start page
 of a bundle has the empty route.
 
@@ -37,6 +38,23 @@ its answer. The `url` of a bundle leads to the page about it.
 `read_page` lists the sections of a page under `sections`. Each has a
 `url` of its own that opens the page at its heading. When an agent asks
 for one section, the `url` of the answer leads there too.
+
+# Images
+
+`read_page` lists under `images` the images of the bundle that the text of
+the page shows. Each has its `file`, its alternative text as `alt`, the
+section it stands in, its line, type, size and a `url` for people. With
+`section` the list holds only the images of that section.
+
+`read_image` then gives one of them, so that the agent sees the screenshot
+or the diagram itself. The model behind the agent must be able to look at
+images. PNG, JPEG, GIF and WebP come as an image. An SVG comes as its
+source text.
+
+An image over 3.75 MB or with a side over 8,000 pixels is not given, and
+neither is an SVG over 200 KB. The answer then names the link for people.
+An image from another website is not listed, because the viewer never
+loads one.
 
 # Concepts with an id
 
