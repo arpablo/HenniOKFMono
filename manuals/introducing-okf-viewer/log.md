@@ -3,6 +3,7 @@
 ## 2026-12-22
 
 * **Update**: [MCP for agents](details/mcp.md) says that the tools give the web address of every page.
+* **Update**: the start page of a bundle, its maps, a page read along a map and the graph have new screenshots.
 
 ## 2026-12-21
 

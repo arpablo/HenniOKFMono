@@ -285,11 +285,12 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `src/components/language-switch.tsx`, `notices.tsx` | `LanguageSwitch`; `NotConfiguredNotice`, `EmptyNotice` |
 | `src/app/` | `layout`, `page` (start), `folders/[id]`, `bundles/[slug]` (the start page of a bundle) with `read/[[...route]]`, `graph`, `tags` with `[tag]`, `types` with `[type]`, `search`, `about`, `welcome` with `welcome.css`, `not-found`, `actions`, `media/[slug]/[...path]/route`, `folder-image/[id]/route`, `api/graph/route`, `api/search/route`, `api/comments/route`, `api/comments/[id]/route`, `globals.css`; `account-actions`, `sign-in`, `account`, `users`, `favorites`, `comments`, `api/auth/[...all]/route`, `mcp/route`; `settings/styles` with `customize`, `style.js/route`, `api/style/route`, `api/styles/route`, `api/styles/[id]/route`; `llms.txt/route`, `agents.md/route`, `openapi.json/route`; `status`; `sync/route`; `settings/sources` with `actions`; `settings/folders` with `[id]` and `actions`; `settings/access` with `actions`; `settings/visibility` with `actions`; `layout` (the own style variant), `api/style/personal/route` |
 | `public/illustrations/` | `folder.webp`, `bundle.webp`; `welcome/` with `home.webp`, `trust.webp`, `agents.webp` for the welcome page |
-| `scripts/manual-screenshots.mjs` | the screenshots of `manuals/okf-viewer-documentation` and, where they hold one of the same name, of the articles `manuals/introducing-okf-viewer` (`npm run screenshots`) |
+| `scripts/manual-screenshots.mjs` | the screenshots of `manuals/okf-viewer-documentation` and every one of the articles `manuals/introducing-okf-viewer` (`npm run screenshots`) |
 | `scripts/component-screenshots.mjs` | the pictures of the components in `manuals/okf-ui-components/images/components/`, each in OKF and in Playground (`npm run screenshots:components`) |
+| `scripts/load.mjs` | the load test: the production build on a synthetic library, times over HTTP, also during a rebuild (`npm run load`) |
 | `scripts/viewer.mjs` | the quick start on one path, a bundle, a directory of bundles, a zip file or a library file (`npm run viewer -- <path>` in the root) |
 | `test/app.test.ts`, `test/welcome.test.ts` | Vitest; the examples of the trust demonstration give their tiers |
-| `e2e/library.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/ratings.spec.ts`, `e2e/styles.spec.ts`, `e2e/sources.spec.ts`, `e2e/folders.spec.ts`, `e2e/extensions.spec.ts`, `e2e/guests.spec.ts`, `e2e/visibility.spec.ts` (the levels of a bundle for a guest, a user, an agent over MCP and the admin), `e2e/welcome.spec.ts`, `e2e/search-results.spec.ts` (the order of a hit, the line of the filters, the way back from a hit), `e2e/library/`, `e2e/welcome-seen.json` (the cookie of the first visit, for every test) | Playwright with axe, and the library they read |
+| `e2e/library.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/ratings.spec.ts`, `e2e/styles.spec.ts`, `e2e/sources.spec.ts`, `e2e/git-source.spec.ts` (a Git source with a token, from its creation to its removal) with `e2e/git-host.ts` (`startGitHost`), `e2e/folders.spec.ts`, `e2e/extensions.spec.ts`, `e2e/guests.spec.ts`, `e2e/visibility.spec.ts` (the levels of a bundle for a guest, a user, an agent over MCP and the admin), `e2e/welcome.spec.ts`, `e2e/search-results.spec.ts` (the order of a hit, the line of the filters, the way back from a hit), `e2e/library/`, `e2e/welcome-seen.json` (the cookie of the first visit, for every test) | Playwright with axe, and the library they read |
 
 ## `examples/`
 
@@ -384,11 +385,14 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `apps/bundle-viewer/test/attention.test.ts` | what the overview of the settings reports, the note of the backup and when it is overdue (`src/lib/attention.ts`, `src/lib/backup.ts`) |
 | `tests/backup.test.ts` | the note of each run for the viewer; the backup service once, its restore, the archives kept while backups fail; the service and `docker/backup.sh` with the same parts and every settings file |
 | `tests/styles.test.ts` | the style sheet compiled with the Tailwind CLI, also with fonts and variants |
+| `tests/load.test.ts` | the statements of an operation in a small and in a large bundle, and the synthetic library |
+| `tests/package-graph.test.ts` | `context/package-graph.md` against the imports and every `package.json` |
 | `tests/manuals.test.ts` | every bundle of `manuals/`: OKF 0.3, no finding, complete front matter, every page in its `index.md` |
 | `tests/pipeline.test.tsx` | from a directory of bundles to a rendered page |
 
 `test-support/plugins/measure.ts` measures standalone delivery under concurrent load.
 `test-support/plugins/unzip.ts` reads ZIP entries for exporter and HTTP tests.
+`test-support/synthetic-library.mjs`: `writeSyntheticBundle`, `writeSyntheticLibrary`, `MOST`, `COMMON`, `RARE`, `TYPE`.
 `test-support/routes.ts`: `routeFiles`. `test-support/build-in-process.ts`: loaded before every test file, builds the index of the viewer without a thread. `test-support/helpers.ts`: `tempDir`, `cleanUp`, `CASE_SENSITIVE`, `writeFiles`, `makeBundle`, `FIXTURES`, `upstreamBundles`, `setIndex`, `PASSWORD`, `setAccounts`, `signInAs`, `idOf`.
 
 ## `docker/`
@@ -409,7 +413,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 
 ## Frame
 
-`package.json` (workspaces, scripts), `package-lock.json`, `tsconfig.json`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.editorconfig`, `.nvmrc`, `.gitignore`, `.github/workflows/check.yml`, `.github/workflows/image.yml`, `.github/workflows/sync.yml`, `.github/workflows/windows.yml`, `.github/workflows/release.yml`, `.npmrc`, `.gitattributes`, `INSTALL.md`, `LICENSE`, `NOTICE`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `apps/README.md`, `knowledge/` (34 files), `manuals/` (two bundles: `henniokf-quickstart`, 12 pages and `images/`; `henniokf-manual`, 33 pages and `images/`, the screenshots of `scripts/manual-screenshots.mjs`).
+`package.json` (workspaces, scripts), `package-lock.json`, `tsconfig.json`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.editorconfig`, `.nvmrc`, `.gitignore`, `.github/workflows/check.yml`, `.github/workflows/image.yml`, `.github/workflows/sync.yml`, `.github/workflows/windows.yml`, `.github/workflows/long.yml`, `.github/workflows/release.yml`, `.npmrc`, `.gitattributes`, `INSTALL.md`, `LICENSE`, `NOTICE`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `apps/README.md`, `knowledge/` (34 files), `manuals/` (two bundles: `henniokf-quickstart`, 12 pages and `images/`; `henniokf-manual`, 33 pages and `images/`, the screenshots of `scripts/manual-screenshots.mjs`).
 
 ## Reader interface additions (2026-12-13)
 

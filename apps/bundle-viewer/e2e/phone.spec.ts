@@ -53,10 +53,14 @@ test.describe("on a phone", () => {
       await title.evaluate((el, text) => {
         el.textContent = text;
       }, "A long product name shared by both manuals " + suffix);
+      // The link is inline and has no size of its own to overflow: its block has.
       expect(
-        await title.evaluate(
-          (el) => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight,
-        ),
+        await title.evaluate((el) => {
+          const block = el.closest("nav")!;
+          return (
+            block.scrollWidth <= block.clientWidth && block.scrollHeight <= block.clientHeight
+          );
+        }),
       ).toBe(true);
     }
     expect((await trigger.boundingBox())!.height).toBeGreaterThanOrEqual(44);
@@ -81,10 +85,28 @@ test.describe("on a phone", () => {
   });
 
   test("the panel of the page comes from the right and keeps the place", async ({ page }) => {
+    // Without its movement the bar stands in its place at once. A click on a
+    // button that is still moving, or away, scrolls the page to its top.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/bundles/lamp-manual/read/guide/setup");
-    await page.evaluate(() => window.scrollTo(0, 400));
-    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+    // As a reader does it: scrolling down takes the reading bar away, scrolling
+    // up brings it back with its button. The bar follows the scrolling only
+    // once the page is hydrated, so the way down is repeated until it left.
+    const root = page.locator("html");
+    await expect(async () => {
+      await page.evaluate(async () => {
+        // Each step in a frame of its own: two in one frame are one scroll event.
+        for (const y of [0, 400]) {
+          window.scrollTo(0, y);
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        }
+      });
+      await expect(root).toHaveAttribute("data-okf-bars-away", { timeout: 500 });
+    }).toPass();
+    await page.evaluate(() => window.scrollTo(0, 300));
+    await expect(root).not.toHaveAttribute("data-okf-bars-away");
     const before = await page.evaluate(() => window.scrollY);
+    expect(before).toBe(300);
     await page.getByRole("button", { name: "Page details" }).click();
     const panel = page.getByRole("dialog", { name: "Page details" });
     await expect(panel).toBeVisible();

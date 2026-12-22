@@ -1,4 +1,4 @@
-# A release: the checks on Linux and on Windows, the image for amd64 and
+# A release: the checks on Linux and on Windows, the long tests, the image for amd64 and
 # arm64, and then, only when all of it is green, the image with the number
 # of the version and the release on GitHub with its files.
 #
@@ -80,6 +80,11 @@ jobs:
     needs: version
     uses: ./.github/workflows/windows.yml
 
+  long:
+    name: Long tests
+    needs: version
+    uses: ./.github/workflows/long.yml
+
   # Each architecture on a runner of its own kind, so that nothing is
   # emulated and the check starts the very image that is published.
   image:
@@ -150,7 +155,7 @@ jobs:
 
   publish:
     name: Publish
-    needs: [version, linux, windows, image]
+    needs: [version, linux, windows, long, image]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

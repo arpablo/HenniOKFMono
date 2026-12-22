@@ -32,7 +32,9 @@ and `@okfmono/okf-index` stands on it.
 `@okfmono/okf-index` beside `@okfmono/okf-mcp`, and `@okfmono/okf-next`
 imports it.
 
-A package imports only packages below it:
+A package imports only packages below it. `tests/package-graph.test.ts`
+compares this table with the imports in `src/` and with the dependencies in
+every `package.json`:
 
 | Package | May import | Outside dependencies |
 | --- | --- | --- |
@@ -44,9 +46,9 @@ A package imports only packages below it:
 | `@okfmono/okf-comments` | `@okfmono/okf-accounts` | `better-sqlite3` (the database of the accounts) |
 | `@okfmono/okf-embeddings` | nothing of the workspace | `@huggingface/transformers` 3.8.1 with `onnxruntime-node` 1.21 (imported only when an encoder is made), `better-sqlite3`; Node's `crypto`, `fs`, `path` |
 | `@okfmono/okf-styles` | `@okfmono/okf` | `zod` 4; Node's `fs`, `path`; the font files of Inter, Space Grotesk and JetBrains Mono (SIL OFL 1.1) |
-| `@okfmono/okf-mcp` | `@okfmono/okf-index` | `@modelcontextprotocol/server` 2.4, `zod` 4 |
+| `@okfmono/okf-mcp` | `@okfmono/okf`, `@okfmono/okf-index` | `@modelcontextprotocol/server` 2.4, `zod` 4 |
 | `@okfmono/okf-plugins` | `@okfmono/okf`, `@okfmono/okf-index` | Node's `crypto`, `path`, `zlib` |
-| `@okfmono/okf-react` | `@okfmono/okf`, `@okfmono/okf-index` (types and the constants of the facets), `@okfmono/okf-sources` (types and `layoutOf()`), `@okfmono/okf-accounts` (types and the constants of `roles`), `@okfmono/okf-comments` (types and `mayChange()`), `@okfmono/okf-styles` (the model of the variants) | `better-auth` and `@better-auth/passkey` (the client in the browser), `react-markdown`, `remark-gfm`, `sigma`, `graphology`, `graphology-layout-forceatlas2` (MIT, loaded in the browser only); `react`, `next` (`next/link`, `next/navigation`, a peer dependency) and Tailwind CSS 4 (`tailwindcss`, a peer dependency, for `styles.css`) from the application |
+| `@okfmono/okf-react` | `@okfmono/okf`, `@okfmono/okf-index` (types and the constants of the facets), `@okfmono/okf-sources` (types and `layoutOf()`), `@okfmono/okf-accounts` (types and the constants of `roles`), `@okfmono/okf-comments` (types and `mayChange()`), `@okfmono/okf-styles` (the model of the variants) | `better-auth` and `@better-auth/passkey` (the client in the browser), `react-markdown`, `remark-gfm`, `sigma`, `graphology`, `graphology-layout-forceatlas2` (MIT, loaded in the browser only); `react`, `react-dom` and `next` (`next/link`, `next/navigation`; peer dependencies) and Tailwind CSS 4 (`tailwindcss`, a peer dependency, for `styles.css`) from the application |
 | `@okfmono/okf-next` | `@okfmono/okf`, `@okfmono/okf-index` (the values of the facets, for the descriptions), `@okfmono/okf-accounts`, `@okfmono/okf-comments`, `@okfmono/okf-mcp`, `@okfmono/okf-plugins`, `@okfmono/okf-react`, `@okfmono/okf-styles` | `zod` 4; `next` and `react` from the application (peer dependencies) |
 
 ## What stays outside the packages

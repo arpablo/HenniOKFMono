@@ -468,3 +468,26 @@ for the pages an answer shows, never for every match of a filter.
   For 5,000 rows and two short prefixes that took 0.6 s instead of 20 s.
 - Both queries of a search run in one turn of the event loop. The library
   replaces the index in the same thread, so the row ids stay valid.
+
+## 2026-12-22. Scrolling in a browser test
+
+- **A click on a button that is away or moving scrolls the page.** On a
+  narrow screen the reading bar leaves while the page scrolls down and
+  glides back. Playwright scrolls such a button into view, and a sticky
+  element is reached only at the top of the page. The test scrolls up first
+  and sets `reducedMotion: "reduce"`, so that the bar stands at once.
+- **Two calls of `scrollTo()` in one frame are one scroll event.** A script
+  that watches the direction sees no movement. Wait for a frame between them.
+- **`git http-backend` speaks CGI:** the variables of the request in its
+  environment, the headers of the answer before the first empty line, with
+  the status as `Status:`. It needs `GIT_HTTP_EXPORT_ALL` and passes the
+  protocol on through `GIT_PROTOCOL`.
+- **The browsers of Playwright cannot be loaded in every cloud container.**
+  Firefox and WebKit then run only on GitHub (`long.yml`, by hand).
+- **Firefox without a GPU has no WebGL**, and the graph shows its list
+  instead. It draws in software with the setting `webgl.force-enabled` and a
+  display, also a virtual one, even when it runs headless.
+- **`clientWidth` of an inline element is 0.** In Chromium its `scrollWidth`
+  is 0 as well, so a comparison of the two always holds there and tests
+  nothing. Measure the block around it.
+- **WebKit breaks off `page.goto()` while `router.refresh()` still runs.**
