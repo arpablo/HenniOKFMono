@@ -191,7 +191,12 @@ tools write, and only comments.
 | \`comment_on_page\` | write a new comment on a whole page |
 
 The server also brings the skill \`okf-reading\`; read it if your harness
-offers skills of an MCP server.
+offers skills of an MCP server.${
+    plugins
+      ? ` It then also gets the skills of the
+approved plugins from this server, and you need no plugin for them.`
+      : ""
+  }
 
 ${
   plugins

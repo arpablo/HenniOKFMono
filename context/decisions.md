@@ -158,6 +158,7 @@ repository is looked up here.
 | 117 | Related pages stand below the text of a page | [search](decisions/search.md) |
 | 118 | What is worth doing of the rest of the plan | [repository](decisions/repository.md) |
 | 119 | MCP gives the images of a page | [agents](decisions/agents.md) |
+| 120 | Skills over MCP too | [agents](decisions/agents.md) |
 
 ## Determined by Claude, confirmed
 
@@ -412,6 +413,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | JF | A new index takes over the bundles that did not change | [search](decisions/search.md) |
 | JD | Links to a section in MCP | [agents](decisions/agents.md) |
 | JG | The tool `read_image` | [agents](decisions/agents.md) |
+| JH | Which skills MCP serves | [agents](decisions/agents.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

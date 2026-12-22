@@ -71,6 +71,8 @@ type Settings = {
   force: number;
 };
 type Row = {
+  /** Counts the approvals: the higher, the later. */
+  seq: number;
   id: string;
   version: string;
   state: "published" | "deprecated" | "withdrawn" | "renamed";
@@ -94,7 +96,7 @@ export function releaseView(db: DB) {
   const config = settings(db);
   const rows = db
     .prepare(
-      `SELECT id,version,state,successor,definition,fingerprint,pluginHash,pluginSize,marketHash,marketSize ${selected} ORDER BY id`,
+      `SELECT r.seq,id,version,state,successor,definition,fingerprint,pluginHash,pluginSize,marketHash,marketSize ${selected} ORDER BY id`,
     )
     .all() as Row[];
   const history = db
@@ -322,18 +324,23 @@ function writeChange(db: DB, actor: string, base: string, expected: number, chan
   db.prepare("UPDATE settings SET revision=revision+1").run();
 }
 
-/** Only render text from the approved snapshot. Bound the total HTML preview size. */
-export function releaseFiles(db: DB, id: string, version: string, digest: string) {
+/** The approved files of a version by their path, checked against the digest of the approval. */
+export function releaseTexts(db: DB, id: string, version: string, digest: string) {
   const row = db
     .prepare("SELECT files FROM releases WHERE id=? AND version=?")
     .get(id, version) as { files: string };
-  const files = JSON.parse(row.files) as Record<string, string>;
   // The digest of the texts was stored with the approval of this archive.
   const expected = db
     .prepare("SELECT textHash FROM previews WHERE pluginHash=?")
     .pluck()
     .get(digest);
   checked(Buffer.from(row.files), String(expected));
+  return JSON.parse(row.files) as Record<string, string>;
+}
+
+/** Only render text from the approved snapshot. Bound the total HTML preview size. */
+export function releaseFiles(db: DB, id: string, version: string, digest: string) {
+  const files = releaseTexts(db, id, version, digest);
   let remaining = 65536;
   return Object.keys(files)
     .sort()

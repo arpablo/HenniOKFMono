@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Skills as plugins
-description: How the skills of a bundle become plugins for Claude Code and Codex, how an admin approves them, and how an agent loads one.
+description: How the skills of a bundle become plugins for Claude Code and Codex, how an admin approves them, and how an agent loads one or takes the skills over MCP.
 tags: [agents, plugins, skills, claude-code, codex]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T19:15:00Z" }
 ---
 
 # Instructions that travel
@@ -140,6 +140,30 @@ directory. Keep that folder while Codex uses the marketplace.
 
 Then enter `/plugins` in Codex, choose the marketplace and install the
 plugin.
+
+# Skills over MCP
+
+An agent that is connected over MCP ([Connecting an agent](connecting.md))
+can do without the plugin, when its program takes skills from an MCP
+server. The viewer then offers the skills of the approved plugins there,
+with their references. Nothing has to be switched on or installed. A
+program that does not know skills over MCP works as before and can load
+the plugin.
+
+Claude Code takes such skills from version 2.1.331 on, according to
+[its documentation](https://code.claude.com/docs/en/skills). This way is
+tested with the client of the MCP SDK and not yet with Claude Code.
+
+* Only approved versions are offered. A new approval replaces the old
+  version, and a withdrawn plugin takes its skills along.
+* A plugin with a successor is left out, because the successor is offered.
+* A skill that stands in several plugins comes once, from the plugin
+  approved last.
+* The agent gets the skills of the bundles its account may see. With
+  `OKF_MCP_PUBLIC=true` an agent without a key gets those a guest may see.
+
+Use one of the two ways. With the plugin and MCP together the agent may
+list a skill twice.
 
 # Updates
 

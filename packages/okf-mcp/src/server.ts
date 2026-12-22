@@ -78,6 +78,13 @@ export type OkfMcpOptions = {
   instructions?: string;
   /** Further skill files, by path (`<skill>/SKILL.md`, `<skill>/<file>`); they join `OKF_SKILLS`. */
   skills?: Record<string, string>;
+  /**
+   * Further skill files that change while the application runs, or that depend
+   * on who asks, by path as in `skills`. Called for every request, so it
+   * returns the same object as long as nothing changed: the catalog is built
+   * once per object.
+   */
+  liveSkills?: () => Readonly<Record<string, string>>;
   /** The bundles an agent may see; all of the index when absent. */
   bundles?: () => ReadonlySet<string> | null;
   /** The clock for staleness; `new Date()` by default. */
@@ -144,18 +151,31 @@ export function pageUri(bundle: string, route: string): string {
   return `${PAGE_URI_PREFIX}${encodeURIComponent(bundle)}/${encodeURIComponent(route)}`;
 }
 
-const catalogs = new Map<string, Promise<SkillCatalog>>();
+type SkillFilesByPath = Readonly<Record<string, string>>;
+const NO_SKILLS: SkillFilesByPath = {};
+const catalogs = new WeakMap<
+  SkillFilesByPath,
+  WeakMap<SkillFilesByPath, Promise<SkillCatalog>>
+>();
 
-/** The catalog of skills for a set of files, built once per set. */
-export function skillCatalog(extra: Record<string, string> = {}): Promise<SkillCatalog> {
-  const files = { ...OKF_SKILLS, ...extra };
-  const key = JSON.stringify(files);
-  let catalog = catalogs.get(key);
-  if (!catalog) {
-    catalog = SkillsExtension.load(memorySkillFiles(files), {});
-    catalogs.set(key, catalog);
-    catalog.catch(() => catalogs.delete(key));
-  }
+/**
+ * The catalog of skills: those of the package, then `fixed` and `live`. Built
+ * once per pair of objects, and forgotten with them.
+ */
+export function skillCatalog(
+  fixed: SkillFilesByPath = NO_SKILLS,
+  live: SkillFilesByPath = NO_SKILLS,
+): Promise<SkillCatalog> {
+  let byLive = catalogs.get(fixed);
+  if (!byLive) catalogs.set(fixed, (byLive = new WeakMap()));
+  const known = byLive.get(live);
+  if (known) return known;
+  const catalog = SkillsExtension.load(
+    memorySkillFiles({ ...live, ...fixed, ...OKF_SKILLS }),
+    {},
+  );
+  byLive.set(live, catalog);
+  catalog.catch(() => byLive.delete(live));
   return catalog;
 }
 
@@ -1041,6 +1061,6 @@ export async function createOkfMcpServer(
       pageUrl,
     });
 
-  (await skillCatalog(options.skills)).attach(server);
+  (await skillCatalog(options.skills, options.liveSkills?.())).attach(server);
   return server;
 }

@@ -67,6 +67,9 @@ statement with bundle and page, to name the trust tier in the words of the
 standard, and never to call a page true or approved. When the bundles do
 not answer a question, the agent says so.
 
+An agent whose program takes skills over MCP also gets the skills of the
+approved plugins from the server ([Skills as plugins](plugins.md)).
+
 # Open descriptions
 
 Three addresses need no sign-in and hold no data. `/agents.md` explains

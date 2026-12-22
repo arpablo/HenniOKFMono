@@ -2,6 +2,7 @@
 
 ## 2026-12-22
 
+* **Update**: an agent that takes skills over MCP gets the skills of the approved plugins without installing one. [Skills as plugins](agents/plugins.md), [The tools](agents/tools.md), [Extensions](admins/extensions.md) and [Agents and plugins](publishing/agents-and-plugins.md) say so.
 * **Update**: an agent can look at the images of a page with the new tool `read_image`. [The tools](agents/tools.md), [Working rules](agents/working-rules.md) and [Agents and plugins](publishing/agents-and-plugins.md) say so.
 * **Update**: after a change the viewer reads again only the bundles that changed. [Sources](admins/sources.md), [Status](admins/status.md) and [Sources and updates](publishing/sources-and-updates.md) say so.
 * **Update**: `npm run check-bundle` lists the findings of a bundle without starting the viewer. [Preparing a bundle](publishing/preparing-a-bundle.md) says how.

@@ -152,7 +152,7 @@ export const de: Texts = {
     texts: {
       maps: "Eine Seite vom Typ OKF-Map gibt den Seiten ihres Bundles eine andere Ordnung als die Ordner. Der Viewer bietet sie als Inhaltsverzeichnis an.",
       skills:
-        "Seiten der Typen OKF-Skill und OKF-Plugin enthalten Anweisungen für einen Agenten. Der Viewer bietet sie als Plugins für Claude Code und Codex an.",
+        "Seiten der Typen OKF-Skill und OKF-Plugin enthalten Anweisungen für einen Agenten. Der Viewer bietet sie als Plugins für Claude Code und Codex an und als Skills über MCP.",
       hazards:
         "Eine Seite vom Typ OKF-Hazard ist ein Sicherheitshinweis. Der Viewer zeigt ihn als Box mit Signalwort, auf seiner eigenen Seite und auf jeder Seite, zu der er gehört. Blöcke der Sprache warning im Text werden ebenfalls zu solchen Boxen.",
       embeds:
@@ -537,7 +537,7 @@ export const de: Texts = {
   releases: {
     title: "Plugin-Freigaben",
     notice:
-      "Die Freigabe veröffentlicht die hier angezeigten Dateien. Prüfe zuvor jeden Skill und seine Referenzen.",
+      "Die Freigabe veröffentlicht die hier angezeigten Dateien, als Plugin und als Skills über MCP. Prüfe zuvor jeden Skill und seine Referenzen.",
     pending: "Zur Prüfung",
     current: "Freigabestatus",
     saved: "Änderung gespeichert.",

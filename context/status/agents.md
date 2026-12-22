@@ -4,6 +4,13 @@ What exists and since when, on MCP, descriptions for agents, skills as plugins, 
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-22: MCP offers the skills of approved plugins
+
+A client that knows the Skills extension of MCP gets the skills of the
+approved plugins from `/mcp`, with their references, beside `okf-reading`
+(decision 120, determination JH). The plugins stay. It was tested with the
+client of the SDK, not with Claude Code or another agent.
+
 ## 2026-12-22: MCP gives the images of a page
 
 `read_page` lists under `images` the images of the bundle its text shows,

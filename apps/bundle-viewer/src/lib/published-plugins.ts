@@ -20,7 +20,7 @@ import {
 
 const missing = () =>
   new Response(null, { status: 404, headers: { "cache-control": "no-store" } });
-function resolvePublished<T>(
+export function resolvePublished<T>(
   read: (
     db: import("better-sqlite3").Database,
     view: ReturnType<typeof visibleView>,
