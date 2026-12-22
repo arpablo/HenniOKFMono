@@ -19,9 +19,9 @@ import { type ExtensionSet, ALL_EXTENSIONS, extensionList } from "@okfmono/okf/e
 import type { MapEntry } from "@okfmono/okf/maps";
 import { type ScpRef, profileOf, scpReader, urnKey } from "@okfmono/okf-scp/scp";
 import { slugify } from "@okfmono/okf/slug";
-import { type ScpEntry, checkAcrossBundles, nextSeen, readSeen } from "./profile-check";
-import { type StoredBundle, type StoredIndex, copierInto, openStored } from "./reuse";
-import { SCHEMA, SCHEMA_VERSION, SEARCH_SEPARATOR } from "./schema";
+import { type ScpEntry, checkAcrossBundles, nextSeen, readSeen } from "./profile-check.ts";
+import { type StoredBundle, type StoredIndex, copierInto, openStored } from "./reuse.ts";
+import { SCHEMA, SCHEMA_VERSION, SEARCH_SEPARATOR } from "./schema.ts";
 
 /**
  * From the bundles of all sources to the index. The index is built in the file `target`; it becomes valid

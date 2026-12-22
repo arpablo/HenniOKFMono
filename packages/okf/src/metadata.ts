@@ -1,8 +1,8 @@
-import type { LocalFinding } from "./findings";
-import { type Actor, parseActor } from "./actor";
-import type { FencedBlock } from "./markdown";
-import { type BundleFiles, type PathField, resolve, toPathField } from "./resolve";
-import { type Timestamp, parseTimestamp, rawText } from "./timestamp";
+import type { LocalFinding } from "./findings.ts";
+import { type Actor, parseActor } from "./actor.ts";
+import type { FencedBlock } from "./markdown.ts";
+import { type BundleFiles, type PathField, resolve, toPathField } from "./resolve.ts";
+import { type Timestamp, parseTimestamp, rawText } from "./timestamp.ts";
 
 /**
  * The metadata model: the front matter

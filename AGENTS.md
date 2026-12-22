@@ -38,8 +38,10 @@ read them and check them against every consumer rule of OKF v0.3, build
 and search a SQLite index, and render pages in React with labels in
 English and German. They never change a bundle they read.
 
-The packages ship TypeScript source, without a build step; an application
-compiles them along with its own code.
+Inside the repository the packages are TypeScript source without a build
+step; an application compiles them along with its own code. For a project
+outside it `npm run pack-packages` builds and packs `okf`, `okf-scp`,
+`okf-sources` and `okf-index` as JavaScript with declarations.
 
 ## What is where
 
@@ -61,7 +63,8 @@ compiles them along with its own code.
 | `examples/` | twelve example bundles (four of the OKF project, `fina-s1` and its variant `fina-s2` without keys `x-`, their copies `fina-s1-scp` and `fina-s2-scp` with the Structured Concept Profile, and the German translations of these, `fina-s1-scp-de` and `fina-s2-scp-de`, the four in one bundle, `fina-scp-combined`, and `okf-review-skills` with three skills for reviewing a bundle), their licences and origins, `library.json` for the library with the bundles of `faulty-examples/` in its folder Faulty bundles and those of `manuals/` in its folder Documentation, and `library-github.json`, the same from GitHub |
 | `faulty-examples/` | five bundles `faulty-…` that raise the findings on purpose, with their licence |
 | `tests/` | tests across packages, the test of `examples/` and of the bundles of `manuals/` |
-| `test-support/` | helpers shared by the tests |
+| `test-support/` | helpers shared by the tests, and the project outside the repository that uses the packed packages (`consumer/`) |
+| `scripts/` | building and packing the packages, and the check of the result |
 | `manuals/` | five OKF bundles: `okf-viewer-documentation` (getting started with the installation, then guests, signed-in users, agents, admins and publishers), `introducing-okf-viewer` (a series of five articles in the style of Medium on how the viewer came about, with detail pages), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile), `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`) and `okf-ui-components` (the React components and the style sheet, for developers) |
 | `context/` | status, decisions, learnings, inventory, writing rules, the consumer rules of OKF, the finding codes, the package graph |
 | `docker/` | the image of the bundle viewer, Compose for a VPS and for Traefik, the backup; `INSTALL.md` at the root describes the installation |
@@ -162,6 +165,8 @@ npm run viewer -- <path>   # the OKF Viewer on a bundle, a directory of
                            # bundles, a zip or a library file; port 3382
 npm run check-bundle -- <path>   # the findings of a bundle, a directory of
                            # bundles or a zip, without starting the viewer
+npm run pack-packages   # packages as tarballs in dist/tarballs/
+npm run check-packages  # the same, installed and used in a new project
 OKF_LIBRARY=<file> npm run dev --workspace=apps/bundle-viewer # port 3382
 OKF_BUNDLE=<path> npm run dev --workspace=apps/bundle-viewer  # one path
 ```
@@ -173,6 +178,9 @@ The full list is under `context/memory/`.
 - **Prettier** excludes Markdown and the fixtures. After writing code run
   `npx prettier --write <files>`, otherwise `npm run check` fails on the
   line width 96.
+- **A relative import in a packed package names its file extension**
+  (`./findings.ts`), because Node.js needs it in the build; the list of the
+  packed packages is `PACKED` in `scripts/pack-packages.mjs`.
 - **Git sources are tested over `file:`** against local repositories; the
   program `git` must be installed.
 - **npm 10 cannot install without the lock file** ("Cannot read properties
@@ -209,8 +217,8 @@ The full list is under `context/memory/`.
   every push. The image of
   `docker/` runs on a VPS with a daily backup as a service; a restore has
   not been tried, and the backups lie on the VPS only (`INSTALL.md`).
-- The packages are private and unpublished; whether and how to publish
-  them to a registry is open.
+- The packages are private and unpublished; four of them can be packed and
+  used outside the repository, the other eight follow (decision 127).
 - Accounts: passkeys are tested only with a virtual authenticator of
   Chromium; no sign-in through
   another provider; e-mail is tested against a local mail server only;

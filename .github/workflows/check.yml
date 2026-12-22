@@ -31,6 +31,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      # The packed packages in a new project outside the repository.
+      - run: npm run check-packages
       - run: npx playwright install --with-deps chromium
         working-directory: apps/bundle-viewer
       - run: npm run test:e2e

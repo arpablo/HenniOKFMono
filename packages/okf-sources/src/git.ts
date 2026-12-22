@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { GIT_SCHEMES, type GitSource } from "./source";
+import { GIT_SCHEMES, type GitSource } from "./source.ts";
 
 /**
  * Fetching a Git repository on GitHub, Gitea or any host that speaks Git over

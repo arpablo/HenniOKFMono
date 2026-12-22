@@ -126,6 +126,14 @@
 | `backup-loop.mjs` | the same as the service `backup` of `compose.vps.yml`, once at its start and then daily, or once with `--once`; old archives go only after a backup that succeeded |
 | `library.json` | the empty seed of a library |
 
+## `scripts/`
+
+| File | Content |
+| --- | --- |
+| `scripts/pack-packages.mjs` | builds the packages of its list `PACKED` on a copy and packs them into `dist/tarballs/` |
+| `scripts/check-packages.mjs` | installs the tarballs in a new project outside the repository, compiles the examples of the READMEs and runs the consumer |
+| `test-support/consumer/consumer.ts` | the program of that project: a bundle, two sources, the index, the findings, a search |
+
 ## Frame
 
 `package.json` (workspaces, scripts), `package-lock.json`, `tsconfig.json`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.editorconfig`, `.nvmrc`, `.gitignore`, `.github/workflows/check.yml`, `.github/workflows/image.yml`, `.github/workflows/sync.yml`, `.github/workflows/windows.yml`, `.github/workflows/long.yml`, `.github/workflows/release.yml`, `.npmrc`, `.gitattributes`, `INSTALL.md`, `LICENSE`, `NOTICE`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `apps/README.md`, `knowledge/` (34 files), `manuals/` (two bundles: `henniokf-quickstart`, 12 pages and `images/`; `henniokf-manual`, 33 pages and `images/`, the screenshots of `scripts/manual-screenshots.mjs`).

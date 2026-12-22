@@ -61,6 +61,16 @@ On 2026-12-06:
     in MCP and a command that checks a bundle. Publishing the packages and
     comparing copies wait until someone needs them. Determinations JD
     and JE.
+127. **Packages for other projects, and a tutorial** (2026-12-22). The
+    packages become usable outside this repository. They are built ready
+    for npm, but used in a project of their own first; the user publishes
+    them later, if at all. A new bundle, "Build your own OKF app", shows in
+    five steps how an application grows on them: a command line that
+    checks a bundle, one that searches, a website, access for agents over
+    MCP, and a small team wiki in which an agent proposes new versions of
+    pages from the comments. It is one growing application, and the code
+    of every step lies runnable in the repository. This is the need that
+    decision 118 waited for. Determination JO.
 
 ## Determined by Claude, confirmed
 
@@ -144,3 +154,17 @@ On 2026-12-06:
   does. Node.js runs the TypeScript itself, so it needs 22.18, while the
   viewer keeps 22. Only an error fails it by default. Library files and
   Git sources are left out: it checks what lies on the disk.
+- **JO. How the packages are built and packed** (2026-12-22, unconfirmed).
+  Decision 127. TypeScript alone compiles them, module by module, so the
+  import paths stay those of the sources. The build happens on a copy in
+  `dist/`, and only the copy gets an `exports` that points at JavaScript:
+  determination C stays true inside the repository, and the viewer has no
+  second version of a package. For this the relative imports of a packed
+  package name their file extension. The packed packages keep
+  `"private": true`, so nobody publishes them by accident, and depend on
+  each other by exact version. Each README names the modules meant for
+  applications; the others stay reachable but may change. The check
+  installs the tarballs in a new project, compiles the example of every
+  README there and runs a small program with plain Node.js. The first four
+  are `okf`, `okf-scp`, `okf-sources` and `okf-index`. `okf-index` depends
+  on `@types/better-sqlite3`, because its declarations name the database.

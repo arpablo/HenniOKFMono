@@ -1,5 +1,5 @@
 import yaml from "js-yaml";
-import { parseFrontMatter } from "./front-matter";
+import { parseFrontMatter } from "./front-matter.ts";
 
 /**
  * The front matter as text, not as values: its top-level keys with the lines

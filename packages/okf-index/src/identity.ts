@@ -1,4 +1,4 @@
-import { openIndex } from "./read";
+import { openIndex } from "./read.ts";
 
 /**
  * The lasting identity of a page, apart from its address. The address of a

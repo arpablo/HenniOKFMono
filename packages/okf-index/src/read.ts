@@ -24,9 +24,9 @@ import type {
 } from "@okfmono/okf/metadata";
 import type { PathField } from "@okfmono/okf/resolve";
 import { computeStaleness } from "@okfmono/okf/trust";
-import { indexConfig } from "./config";
-import { SCHEMA_VERSION } from "./schema";
-import { currentScope, hiddenIn, installScope } from "./scope";
+import { indexConfig } from "./config.ts";
+import { SCHEMA_VERSION } from "./schema.ts";
+import { currentScope, hiddenIn, installScope } from "./scope.ts";
 
 /**
  * Reading access to the index. The sync swaps the file by renaming; an open

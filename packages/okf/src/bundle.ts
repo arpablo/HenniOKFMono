@@ -1,11 +1,11 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import type { FindingCode, LocalFinding } from "./findings";
-import { imageSize } from "./image-size";
-import { extension, isImage, mediaType } from "./media";
-import { parseFrontMatter } from "./front-matter";
-import { type BodyFacts, bodyFacts } from "./markdown";
+import type { FindingCode, LocalFinding } from "./findings.ts";
+import { imageSize } from "./image-size.ts";
+import { extension, isImage, mediaType } from "./media.ts";
+import { parseFrontMatter } from "./front-matter.ts";
+import { type BodyFacts, bodyFacts } from "./markdown.ts";
 import {
   type BundleMetadata,
   type ConceptMetadata,
@@ -13,12 +13,12 @@ import {
   normalizeBundle,
   normalizeConcept,
   readVersion,
-} from "./metadata";
-import { type OutlineNode, buildOutline } from "./outline";
-import { type ExtensionId, type ExtensionSet, ALL_EXTENSIONS } from "./extensions";
-import { type BundleEmbed, readEmbeds } from "./embeds";
-import { type BundleHazard, readHazards } from "./hazards";
-import { type BundleMap, readMaps } from "./maps";
+} from "./metadata.ts";
+import { type OutlineNode, buildOutline } from "./outline.ts";
+import { type ExtensionId, type ExtensionSet, ALL_EXTENSIONS } from "./extensions.ts";
+import { type BundleEmbed, readEmbeds } from "./embeds.ts";
+import { type BundleHazard, readHazards } from "./hazards.ts";
+import { type BundleMap, readMaps } from "./maps.ts";
 import {
   type BundleFiles,
   INDEX_FILE,
@@ -27,7 +27,7 @@ import {
   decideLink,
   dirOf,
   resolve,
-} from "./resolve";
+} from "./resolve.ts";
 
 /**
  * Reading one bundle from the file system: every file gets

@@ -22,7 +22,9 @@
     "test:e2e": "npm run test:e2e --workspace=apps/bundle-viewer",
     "load": "npm run load --workspace=apps/bundle-viewer --",
     "check-bundle": "node --disable-warning=ExperimentalWarning apps/bundle-viewer/scripts/check-bundle.mjs",
-    "viewer": "node apps/bundle-viewer/scripts/viewer.mjs"
+    "viewer": "node apps/bundle-viewer/scripts/viewer.mjs",
+    "pack-packages": "node scripts/pack-packages.mjs",
+    "check-packages": "node scripts/check-packages.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

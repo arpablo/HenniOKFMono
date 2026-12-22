@@ -9,8 +9,8 @@ import {
   outline,
   sequence,
   treeOf,
-} from "./read";
-import { bundleHrefOf, mediaHrefOf, pageHrefOf } from "./config";
+} from "./read.ts";
+import { bundleHrefOf, mediaHrefOf, pageHrefOf } from "./config.ts";
 import { isImage } from "@okfmono/okf/media";
 import { type BundleFiles, dirOf } from "@okfmono/okf/resolve";
 

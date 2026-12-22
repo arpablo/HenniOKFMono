@@ -9,6 +9,17 @@
 | Checking | Vitest 4.1, ESLint 9.39 with `typescript-eslint` 8 and `eslint-plugin-react-hooks` 7, Prettier 3 |
 | Libraries | `yauzl` 3.4 (and `yazl` 3.3 for the tests), `better-sqlite3` 13, `js-yaml` 4, `mdast-util-from-markdown` 2, `react-markdown` 10, `remark-gfm` 4, React 19, Next.js 16 (for `next/link`), `@modelcontextprotocol/server` 2.4 (with `zod` 4) in `@okfmono/okf-mcp`, `better-auth` 1.7.26 with `@better-auth/api-key` and `@better-auth/passkey` 1.7.26 (core 1.7.26 and utils 0.5.1 by `overrides`) in `@okfmono/okf-accounts`, `@modelcontextprotocol/client` 2.4 and `@modelcontextprotocol/sdk` 1.32 for the tests of MCP, Tailwind CSS 4.3 with `@tailwindcss/cli` (for the test of the style sheet) and `@tailwindcss/postcss` and `@tailwindcss/typography` 0.5 (for the bundle viewer), Next.js 16.5 and React 19.3 in the bundle viewer, Playwright 1.63.0 with `@axe-core/playwright` 4.14, Sigma.js 4.0, Graphology 0.26, ForceAtlas2 0.10 |
 
+## Packing the packages
+
+- **Node.js strips no types below `node_modules`** (2026-12-22): an
+  installed package needs JavaScript, and its imports need file extensions.
+  `rewriteRelativeImportExtensions` of TypeScript turns `./x.ts` into
+  `./x.js`; the sources need `allowImportingTsExtensions`.
+- **`tsc` takes a package of the workspace for a source** (2026-12-22),
+  because the link in `node_modules` leads to `packages/`, and then
+  complains about `rootDir`. The build therefore runs on a copy with its
+  own `node_modules/@okfmono`, whose packages are built already.
+
 ## npm
 
 - **npm 10 fails without a lock file** (2026-12-06) with "Cannot read

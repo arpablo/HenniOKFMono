@@ -4,6 +4,15 @@ What exists and since when, on the packages and their cut, language, names, lice
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-22: four packages usable outside the repository
+
+`npm run pack-packages` builds `okf`, `okf-scp`, `okf-sources` and
+`okf-index` as JavaScript with declarations and packs them into
+`dist/tarballs/`; each has a README with an example and its stable modules.
+`npm run check-packages` installs them in a new project outside the
+repository and uses them there, also in the workflow "Check" (decision 127,
+determination JO). The other eight packages and the tutorial are open.
+
 ## 2026-12-22: a check of bundles without the viewer
 
 `npm run check-bundle -- <path>` lists the findings of a bundle, a

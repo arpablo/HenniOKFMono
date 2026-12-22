@@ -1,10 +1,10 @@
 import type { List, ListItem, Nodes, Paragraph } from "mdast";
 import { toString } from "mdast-util-to-string";
-import { cycles } from "./cycles";
-import { extensionType } from "./extension-types";
-import type { FindingCode, LocalFinding } from "./findings";
-import { parseBody } from "./markdown";
-import { resolve, type BundleFiles } from "./resolve";
+import { cycles } from "./cycles.ts";
+import { extensionType } from "./extension-types.ts";
+import type { FindingCode, LocalFinding } from "./findings.ts";
+import { parseBody } from "./markdown.ts";
+import { resolve, type BundleFiles } from "./resolve.ts";
 
 /**
  * The maps of a bundle: a concept with the type `OKF-Map` holds a structure

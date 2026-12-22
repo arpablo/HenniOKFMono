@@ -11,7 +11,7 @@ personal activity log or track changes since a reader's last visit.
 
 Status on 2026-12-22: priorities 1 to 6, 8 and 9 are done. Decision 118 settles
 the rest: section links in MCP and a check command are built, and
-priority 10 waits for a consumer.
+priority 10 has one since the same day, the tutorial of decision 127.
 
 Since the review, three decisions changed what the plan builds on.
 Bundles are visible by default (decision 108). MCP can serve guests
@@ -610,7 +610,9 @@ by topic while retaining stable decision references.
 
 ## 10. Prepare packages for external use
 
-**Waits for a consumer since 2026-12-22** (decision 118). A trial packed
+**In work since 2026-12-22** (decision 127). `npm run pack-packages` builds
+the four packages below the interface for a project outside this
+repository. Before that the priority waited for a consumer (decision 118). A trial packed
 the reading core and the profile and installed them outside the workspace.
 Node.js 22 refused them, because it strips no types below `node_modules`.
 Bundled with esbuild they read all 22 bundles of this repository. A
