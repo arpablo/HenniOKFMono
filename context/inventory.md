@@ -381,7 +381,8 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `tests/examples.test.ts` | the bundles of `examples/`, without keys `x-`; the German translations against their English bundles and in one index with them; the faulty bundles with the codes each raises, alone and in the index |
 | `tests/extensions.test.ts` | the extensions switched on and off, from the reader to the tools of MCP |
 | `tests/sources.test.ts` | from a list of sources to the index |
-| `tests/backup.test.ts` | the backup service once, its restore, the archives kept while backups fail; the service and `docker/backup.sh` with the same parts and every settings file |
+| `apps/bundle-viewer/test/attention.test.ts` | what the overview of the settings reports, the note of the backup and when it is overdue (`src/lib/attention.ts`, `src/lib/backup.ts`) |
+| `tests/backup.test.ts` | the note of each run for the viewer; the backup service once, its restore, the archives kept while backups fail; the service and `docker/backup.sh` with the same parts and every settings file |
 | `tests/styles.test.ts` | the style sheet compiled with the Tailwind CLI, also with fonts and variants |
 | `tests/manuals.test.ts` | every bundle of `manuals/`: OKF 0.3, no finding, complete front matter, every page in its `index.md` |
 | `tests/pipeline.test.tsx` | from a directory of bundles to a rendered page |

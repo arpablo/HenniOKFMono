@@ -26,9 +26,9 @@ export async function FeatureSettings({
   return (
     <section
       id="featured"
-      className="mt-8 scroll-mt-32 rounded-okf border border-okf-line bg-okf-surface p-5"
+      className="flex h-full scroll-mt-32 flex-col rounded-okf border border-okf-line bg-okf-surface p-5"
     >
-      <h2 className="text-xl font-semibold">{l.settings}</h2>
+      <h3 className="text-lg font-medium leading-snug text-okf-ink">{l.settings}</h3>
       <p className="mt-2">{l.hint}</p>
       <p className="mt-2 break-words">
         {l.current} <strong className="block">{current?.title ?? l.none}</strong>
@@ -40,10 +40,10 @@ export async function FeatureSettings({
       )}
       <form
         action={chooseFeatured}
-        className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end"
+        className="mt-4 flex flex-col gap-3 sm:max-lg:flex-row sm:max-lg:items-end lg:mt-auto lg:pt-4"
       >
         <input type="hidden" name="previous" value={previous} />
-        <label className="grid min-w-0 flex-1 gap-1 font-medium">
+        <label className="grid min-w-0 gap-1 font-medium sm:max-lg:flex-1">
           {l.selection}
           <select
             name="bundle"
@@ -59,7 +59,9 @@ export async function FeatureSettings({
             ))}
           </select>
         </label>
-        <button className="okf-button okf-button--primary">{l.apply}</button>
+        <button className="okf-button okf-button--primary self-start sm:max-lg:self-auto">
+          {l.apply}
+        </button>
       </form>
     </section>
   );

@@ -1,8 +1,11 @@
-import { FeatureSettings } from "../../components/feature-settings";
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { ACCOUNT_PATHS, STATUS_PATH, STYLE_PATHS } from "@okfmono/okf-next/paths";
 import { pageRequires } from "@okfmono/okf-next/session";
+import { format } from "@okfmono/okf-react/i18n";
+import { AttentionOverview } from "../../components/attention-overview";
+import { FeatureSettings } from "../../components/feature-settings";
 import { getTexts } from "../../i18n/server";
 import {
   ACCESS_PATH,
@@ -12,9 +15,12 @@ import {
   SOURCES_PATH,
   VISIBILITY_PATH,
 } from "../../lib/addresses";
+import { readBackupState } from "../../lib/backup";
+import { dataDirectory } from "../../lib/config";
 import { ensureInstance } from "../../lib/instance";
+import { loadLibrary } from "../../lib/load";
+import { releaseOrigin } from "../../lib/release-admin";
 import { semanticStatus } from "../../lib/semantic";
-import { format } from "@okfmono/okf-react/i18n";
 
 export const dynamic = "force-dynamic";
 
@@ -22,9 +28,73 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTexts()).t.settingsPage.title };
 }
 
+type Tile = { title: string; text: string; href: string; image: string };
+
+/** A page of the admin: a photo, a title and a sentence. */
+function SettingsTile({ title, text, href, image }: Tile) {
+  return (
+    <Link
+      href={href}
+      data-settings-tile
+      className="group flex h-full flex-row overflow-hidden rounded-okf border border-okf-line bg-okf-canvas transition hover:border-okf-accent md:flex-col"
+    >
+      {/* A small photo at the left on a narrow screen, the wide one on top from md. */}
+      <div className="w-24 shrink-0 self-stretch overflow-hidden border-r border-okf-line bg-okf-surface md:aspect-[3/2] md:w-auto md:self-auto md:border-r-0 md:border-b">
+        {/* Decoration: the title names the target. */}
+        <img
+          src={image}
+          alt=""
+          width={720}
+          height={483}
+          className="h-full w-full object-cover"
+        />
+      </div>
+      <div className="min-w-0 p-3 md:px-5 md:pt-4 md:pb-5">
+        <h3 className="text-lg font-medium leading-snug text-okf-ink group-hover:text-okf-accent">
+          {title}
+        </h3>
+        <p className="mt-2 text-[15px] leading-relaxed text-okf-text">{text}</p>
+      </div>
+    </Link>
+  );
+}
+
+/** An area of the settings: its name and its tiles, addressed by its id. */
+function Area({
+  id,
+  title,
+  narrow = false,
+  children,
+}: {
+  id: string;
+  title: string;
+  /** One tile wide, beside other areas. */
+  narrow?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className={`scroll-mt-32 ${narrow ? "flex min-w-0 flex-col" : "mt-10 md:mt-14"}`}
+    >
+      <h2 id={`${id}-title`} className="text-2xl font-medium text-okf-ink">
+        {title}
+      </h2>
+      {narrow ? (
+        <div className="mt-3 md:mt-5 [&>a]:h-auto">{children}</div>
+      ) : (
+        <div className="mt-3 grid grid-cols-1 gap-3 md:mt-5 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+          {children}
+        </div>
+      )}
+    </section>
+  );
+}
+
 /**
- * The settings of the instance: the pages of the admin as tiles, each with
- * a photo, a title and a sentence. Only for the admin; others are sent to
+ * The settings of the instance: what needs attention, then the pages of the
+ * admin as tiles in five areas. Only for the admin; others are sent to
  * sign in.
  */
 export default async function SettingsPage({
@@ -36,50 +106,9 @@ export default async function SettingsPage({
   await pageRequires("users", SETTINGS_PATH);
   const { t, locale } = await getTexts();
   const S = t.settingsPage;
+  const loaded = await loadLibrary(locale);
   // Only a state to read: the model is named in the environment, not here.
   const semantic = await semanticStatus();
-  const areas = [
-    {
-      title: t.accounts.users.title,
-      text: S.usersArea,
-      href: ACCOUNT_PATHS.users,
-      image: "users",
-    },
-    { title: t.accounts.layout, text: S.stylesArea, href: STYLE_PATHS.choice, image: "styles" },
-    {
-      title: t.accessSettings.title,
-      text: S.accessArea,
-      href: ACCESS_PATH,
-      // No photo of its own yet: the one of the accounts stands in.
-      image: "users",
-    },
-    {
-      title: t.visibilitySettings.title,
-      text: S.visibilityArea,
-      href: VISIBILITY_PATH,
-      image: "visibility",
-    },
-    { title: t.accounts.status, text: S.statusArea, href: STATUS_PATH, image: "status" },
-    {
-      title: t.sourceSettings.title,
-      text: S.sourcesArea,
-      href: SOURCES_PATH,
-      image: "sources",
-    },
-    {
-      title: t.folderSettings.title,
-      text: S.foldersArea,
-      href: FOLDERS_PATH,
-      image: "folders",
-    },
-    {
-      title: t.extensionSettings.title,
-      text: S.extensionsArea,
-      href: EXTENSIONS_PATH,
-      // No photo of its own yet: the one of the sources stands in.
-      image: "sources",
-    },
-  ];
   return (
     <main className="mx-auto max-w-okf-page px-4 py-6 md:px-6 md:py-12">
       <p className="text-xs font-semibold tracking-wider text-okf-muted uppercase">{S.label}</p>
@@ -88,45 +117,96 @@ export default async function SettingsPage({
       <p className="mt-4 max-w-okf-prose md:mt-8 md:text-lg leading-relaxed text-okf-text">
         {S.text}
       </p>
-      <ul className="mt-5 grid grid-cols-1 gap-3 md:mt-10 md:gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {areas.map((a) => (
-          <li key={a.href} className="h-full">
-            <Link
-              href={a.href}
-              className="group flex h-full flex-row overflow-hidden rounded-okf border border-okf-line bg-okf-canvas transition hover:border-okf-accent md:flex-col"
-            >
-              {/* A small photo at the left on a narrow screen, the wide one on top from md. */}
-              <div className="w-24 shrink-0 self-stretch overflow-hidden border-r border-okf-line bg-okf-surface md:aspect-[3/2] md:w-auto md:self-auto md:border-r-0 md:border-b">
-                {/* Decoration: the title names the target. */}
-                <img
-                  src={`/settings/${a.image}.webp`}
-                  alt=""
-                  width={720}
-                  height={483}
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <div className="min-w-0 p-3 md:px-5 md:pt-4 md:pb-5">
-                <h2 className="text-lg font-medium leading-snug text-okf-ink group-hover:text-okf-accent">
-                  {a.title}
-                </h2>
-                <p className="mt-2 text-[15px] leading-relaxed text-okf-text">{a.text}</p>
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ul>
-      {semantic && (
-        <p className="mt-6 text-sm text-okf-muted" data-semantic-state={semantic.state}>
-          {format(S.semantic[semantic.state], {
-            model: semantic.model,
-            pages: semantic.pages,
-            total: semantic.total ?? "?",
-          })}
-          {semantic.error ? ` ${semantic.error}` : ""}
-        </p>
+      {loaded.state === "ready" && (
+        <AttentionOverview
+          library={loaded.library}
+          backup={readBackupState(dataDirectory())}
+          locale={locale}
+          t={t}
+        />
       )}
-      <FeatureSettings t={t} locale={locale} query={await searchParams} />
+      <Area id="library" title={S.groups.library}>
+        <SettingsTile
+          title={t.sourceSettings.title}
+          text={S.sourcesArea}
+          href={SOURCES_PATH}
+          image="/settings/sources.webp"
+        />
+        <SettingsTile
+          title={t.folderSettings.title}
+          text={S.foldersArea}
+          href={FOLDERS_PATH}
+          image="/settings/folders.webp"
+        />
+        <div className="min-w-0 empty:hidden md:max-lg:col-span-2">
+          <FeatureSettings t={t} locale={locale} query={await searchParams} />
+        </div>
+      </Area>
+      <Area id="people" title={S.groups.people}>
+        <SettingsTile
+          title={t.accounts.users.title}
+          text={S.usersArea}
+          href={ACCOUNT_PATHS.users}
+          image="/settings/users.webp"
+        />
+        <SettingsTile
+          title={t.accessSettings.title}
+          text={S.accessArea}
+          href={ACCESS_PATH}
+          // No photo of its own yet: the open folder stands in.
+          image="/illustrations/folder.webp"
+        />
+        <SettingsTile
+          title={t.visibilitySettings.title}
+          text={S.visibilityArea}
+          href={VISIBILITY_PATH}
+          image="/settings/visibility.webp"
+        />
+      </Area>
+      <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 md:mt-14 md:grid-cols-2 lg:grid-cols-3">
+        <Area id="appearance" title={S.groups.appearance} narrow>
+          <SettingsTile
+            title={t.accounts.layout}
+            text={S.stylesArea}
+            href={STYLE_PATHS.choice}
+            image="/settings/styles.webp"
+          />
+        </Area>
+        <Area id="extensions" title={S.groups.extensions} narrow>
+          <SettingsTile
+            title={t.extensionSettings.title}
+            text={S.extensionsArea}
+            href={EXTENSIONS_PATH}
+            // No photo of its own yet: the one of the agents stands in.
+            image="/illustrations/welcome/agents.webp"
+          />
+          {releaseOrigin() && (
+            <p className="mt-3">
+              <Link href="/settings/plugins" className="okf-link">
+                {t.releases.title}
+              </Link>
+            </p>
+          )}
+          {semantic && (
+            <p className="mt-3 text-sm text-okf-muted" data-semantic-state={semantic.state}>
+              {format(S.semantic[semantic.state], {
+                model: semantic.model,
+                pages: semantic.pages,
+                total: semantic.total ?? "?",
+              })}
+              {semantic.error ? ` ${semantic.error}` : ""}
+            </p>
+          )}
+        </Area>
+        <Area id="system" title={S.groups.system} narrow>
+          <SettingsTile
+            title={t.accounts.status}
+            text={S.statusArea}
+            href={STATUS_PATH}
+            image="/settings/status.webp"
+          />
+        </Area>
+      </div>
     </main>
   );
 }

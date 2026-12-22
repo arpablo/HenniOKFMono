@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Status
-description: The status page, Read now, and reading the sources from a script.
+description: What needs attention, the status page, Read now, and reading the sources from a script.
 tags: [admins, status, sync]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T14:15:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T15:30:00Z" }
 ---
 
 # Is everything all right?
@@ -11,6 +11,25 @@ generated: { by: claude-code/2.1.353, at: "2026-12-22T14:15:00Z" }
 The status page answers that question in one look. It shows when the
 sources were read last, how big the library is, and which version of the
 viewer runs.
+
+# What needs attention
+
+The gear leads to the settings, and their first box tells you whether you
+have something to do. It names
+
+- a reading of the library that failed, and errors in the library file,
+- every source that could not be read, with the reason,
+- a backup that failed or is overdue,
+- the bundles with pages past their date of review.
+
+Each line leads to the page that helps. When there is nothing to do, the
+box says so. Below stand the time of the last reading and of the last
+backup.
+
+> [!NOTE]
+> The box knows only about backups by the service `backup` or by
+> `docker/backup.sh`. Without either it says that no backup has reported,
+> which is not counted as a fault.
 
 # The status page
 
@@ -22,6 +41,8 @@ The gear, then **Status**, or the link in the footer:
   built, and the last failure;
 - **Read now**: reads every source at once and builds the index anew,
   while readers keep the last version;
+- the **backup**: when the last one succeeded, and the reason when the
+  last run failed;
 - the **sources** with their state, the bundles that have **findings**,
   each with a link to its page of findings, and the findings of the
   sources themselves;

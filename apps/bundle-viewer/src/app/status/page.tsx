@@ -12,6 +12,7 @@ import { tokenFromEnvironment } from "@okfmono/okf-sources/source";
 import { NotConfiguredNotice } from "../../components/notices";
 import { getTexts } from "../../i18n/server";
 import { SOURCES_PATH } from "../../lib/addresses";
+import { backupProblem, readBackupState } from "../../lib/backup";
 import { dataDirectory } from "../../lib/config";
 import { findingRows } from "../../lib/findings";
 import { FALLBACK_URL, ensureInstance } from "../../lib/instance";
@@ -79,6 +80,30 @@ export default async function StatusPage() {
       hint: "OKF_REFRESH_SECONDS",
     },
   );
+  const B = t.backupStatus;
+  const backup = readBackupState(dataDirectory());
+  const problem = backupProblem(backup, new Date());
+  const backupRows: StatusRow[] = backup
+    ? [
+        {
+          name: B.last,
+          value: backup.lastSuccess ? (
+            <Instant iso={backup.lastSuccess} locale={locale} />
+          ) : (
+            B.never
+          ),
+          hint: problem === "overdue" ? format(B.overdue, { n: backup.everyHours }) : undefined,
+        },
+        {
+          name: B.result,
+          value: backup.ok
+            ? B.succeeded
+            : fill(B.failedAt, { time: <Instant iso={backup.at} locale={locale} /> }),
+          // Written by the backup, in English like the logs.
+          hint: backup.error ? <span lang="en">{backup.error}</span> : undefined,
+        },
+      ]
+    : [{ name: B.last, value: B.none, hint: B.noneHint }];
   const configuration: StatusRow[] = [
     { name: t.aboutPage.file, value: library.config.file },
     library.config.bundle
@@ -100,6 +125,10 @@ export default async function StatusPage() {
         </ul>
       )}
       <ReadNowButton action={readSourcesNow} t={t} />
+      <h2 id="backup" className="mt-10 scroll-mt-32 text-xl font-medium">
+        {B.title}
+      </h2>
+      <StatusRows rows={backupRows} />
       <h2 className="mt-10 text-xl font-medium">{S.sources}</h2>
       <p className="mt-2">
         <a href={SOURCES_PATH} className="okf-link">
