@@ -31,9 +31,14 @@ const DAYS = Number(process.env.BACKUP_DAYS || 14);
 const HOURS = Number(process.env.BACKUP_EVERY_HOURS || 24);
 
 // What is not derived in the data directory, and the databases in it.
-// Whatever is missing is skipped.
+// Whatever is missing is skipped. docker/backup.sh has the same lists;
+// tests/backup.test.ts compares them.
 const PARTS = [
   "library.json",
+  "library-seed.json",
+  "visibility.json",
+  "access.json",
+  "featured.json",
   "extensions.json",
   "users",
   "styles",

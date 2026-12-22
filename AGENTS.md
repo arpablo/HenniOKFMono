@@ -68,6 +68,9 @@ compiles them along with its own code.
 | `.github/workflows/` | the check on every push and pull request, the image after a green check of `main`, and the release with the tests on Windows (`context/releases.md`) |
 | `.claude/skills/` | skills for agents: `vps-deploy` (updating the VPS), `article-writing` (the articles of `introducing-okf-viewer`) and `scp-bundle-authoring` (bundles with the OKF Structured Concept Profile) |
 
+`Optimierungen.md` at the root is the plan for making the viewer faster and
+safer, with what is done and what is open.
+
 Working files of agents belong in a scratch directory outside the
 repository.
 

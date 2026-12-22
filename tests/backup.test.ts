@@ -1,21 +1,27 @@
+import { LIBRARY_FILE } from "../apps/bundle-viewer/src/lib/config";
 import { withReleases, releaseView } from "../apps/bundle-viewer/src/lib/release-store";
+import { SEED_NOTE } from "../apps/bundle-viewer/src/lib/store";
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { identify } from "@okfmono/okf-accounts/users";
 import { changeComment, createComment, listComments } from "@okfmono/okf-comments/comments";
+import { VISIBILITY_FILE } from "@okfmono/okf-next/bundle-visibility";
+import { GUEST_ACCESS_FILE } from "@okfmono/okf-next/guest-access";
 import { cleanUp, setAccounts, signInAs, tempDir } from "../test-support/helpers";
 
 /**
  * The backup service of `docker/compose.vps.yml` (`docker/backup-loop.mjs`)
  * against a data directory as the bundle viewer leaves it: its archive
  * restores into a fresh directory with the accounts, the comments with
- * their replies and the library; and while backups fail, no archive is
- * removed.
+ * their replies, the library and every settings file; and while backups
+ * fail, no archive is removed. `docker/backup.sh` lists the same parts and
+ * archives the same settings.
  */
 
 const SCRIPT = path.resolve(import.meta.dirname, "..", "docker", "backup-loop.mjs");
+const SHELL_SCRIPT = path.resolve(import.meta.dirname, "..", "docker", "backup.sh");
 const DAY = 24 * 3600 * 1000;
 
 let forget: () => void = () => {};
@@ -46,6 +52,100 @@ function oldArchive(target: string, name: string, days: number): string {
   fs.utimesSync(file, then, then);
   return file;
 }
+
+/** Every settings file in the data directory, each with content of its own. */
+const SETTINGS: Record<string, unknown> = {
+  [LIBRARY_FILE]: { title: "Our knowledge", sources: [], folders: [] },
+  [SEED_NOTE]: { kind: "library", path: "/app/examples/library.json" },
+  [VISIBILITY_FILE]: { version: 2, bundles: { ["a".repeat(64)]: "admin" } },
+  [GUEST_ACCESS_FILE]: { guests: ["readComments"] },
+  "featured.json": { key: "b".repeat(64) },
+  "extensions.json": { off: ["skills"] },
+};
+
+/** A data directory with the settings and one database. */
+function dataWithSettings(): string {
+  const data = tempDir("backup-settings");
+  for (const [name, value] of Object.entries(SETTINGS)) {
+    fs.writeFileSync(path.join(data, name), JSON.stringify(value));
+  }
+  withReleases(path.join(data, "plugin-releases/store.sqlite"), true, (db) =>
+    db.exec("UPDATE settings SET revision=3"),
+  );
+  fs.writeFileSync(path.join(data, "index.sqlite"), "derived");
+  return data;
+}
+
+/** Unpacks the only archive into an empty directory and compares every setting. */
+function expectSettings(target: string): void {
+  const [archive] = archives(target);
+  const restored = tempDir("backup-settings-restored");
+  execFileSync("tar", ["-xzf", path.join(target, archive), "-C", restored]);
+  for (const [name, value] of Object.entries(SETTINGS)) {
+    const file = path.join(restored, name);
+    expect(fs.existsSync(file), name).toBe(true);
+    expect(JSON.parse(fs.readFileSync(file, "utf8")), name).toEqual(value);
+  }
+  expect(
+    withReleases(path.join(restored, "plugin-releases/store.sqlite"), false, releaseView)
+      .revision,
+  ).toBe(3);
+  expect(fs.existsSync(path.join(restored, "index.sqlite"))).toBe(false);
+}
+
+describe("both backups", () => {
+  it("list the same parts and databases", () => {
+    const names = (text: string) =>
+      text
+        .split(/[\s,]+/)
+        .map((n) => n.replaceAll('"', ""))
+        .filter(Boolean);
+    const service = fs.readFileSync(SCRIPT, "utf8");
+    const shell = fs.readFileSync(SHELL_SCRIPT, "utf8");
+    for (const list of ["PARTS", "DATABASES"]) {
+      const inService = names(
+        new RegExp(`^const ${list} = \\[([^\\]]*)\\]`, "m").exec(service)![1],
+      );
+      const inShell = names(new RegExp(`^${list}=\\(([^)]*)\\)`, "m").exec(shell)![1]);
+      expect(inService.length, list).toBeGreaterThan(0);
+      expect(inShell, list).toEqual(inService);
+    }
+  });
+
+  it("restore every settings file from the service", () => {
+    const target = tempDir("backup-settings-target");
+    const run = backUpOnce(dataWithSettings(), target);
+    expect(run.status, run.log).toBe(0);
+    expectSettings(target);
+  });
+
+  // The script is for a Linux server; `docker exec` is played by a stand-in
+  // that runs the same Node.js program on the data directory itself.
+  it.skipIf(process.platform === "win32")("restore every settings file from the script", () => {
+    const data = dataWithSettings();
+    const target = tempDir("backup-script-target");
+    const bin = tempDir("backup-script-bin");
+    // Called as: docker exec -w /app <container> node -e <program> /data <snapshot> <file>...
+    fs.writeFileSync(
+      path.join(bin, "docker"),
+      '#!/usr/bin/env bash\nset -eu\nprogram="$7"\nshift 8\nexec node -e "$program" "$OKF_DATA_DIR" "$@"\n',
+      { mode: 0o755 },
+    );
+    const run = spawnSync("bash", [SHELL_SCRIPT], {
+      cwd: path.resolve(import.meta.dirname, ".."),
+      env: {
+        ...process.env,
+        PATH: `${bin}${path.delimiter}${process.env.PATH}`,
+        OKF_DATA_DIR: data,
+        BACKUP_DIR: target,
+        BACKUP_COPY_TO: "",
+      },
+      encoding: "utf8",
+    });
+    expect(run.status, `${run.stdout}${run.stderr}`).toBe(0);
+    expectSettings(target);
+  });
+});
 
 describe("the backup service", () => {
   it("makes an archive that restores the accounts, the comments and the library", async () => {
