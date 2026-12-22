@@ -2830,7 +2830,8 @@ The next determination gets the letters HA.
   `okf-mcp` now declares `okf`, and `okf-react` declares `react` and
   `react-dom` as peers, as their imports always needed.
 - **IW. The search corrects a word that stands on no page** (2026-12-22,
-  unconfirmed). Decision 115. The closest word of the index takes its
+  chosen by the user
+  the same day, the details unconfirmed). Decision 115. The closest word of the index takes its
   place, one slip away, or two from ten letters on, with the same first
   letter, and the search page names both words. A word that is found, also
   as the start of another, is never changed. The words come from the FTS5
@@ -2839,7 +2840,8 @@ The next determination gets the letters HA.
   Stemming was measured and left out: with it one more of 60 questions was
   answered within its bundle, and fewer whole questions in the library. No
   list of synonyms is kept, since the model covers them.
-- **IX. Pages close in meaning for readers** (2026-12-22, unconfirmed).
+- **IX. Pages close in meaning for readers** (2026-12-22, chosen by the user
+  the same day, the details unconfirmed).
   Decision 115. The search page and `/api/search` take the ranking that MCP
   has since decision 84, but in another order: pages with every word stay
   in front, and the ten closest pages (`CLOSE_PAGES`) follow, mixed by
