@@ -137,6 +137,8 @@ describe("the text of an embed", () => {
     expect(embedText(body, "B", "use-2")).toBe("## Use\n\nAgain.\n");
     expect(embedText(body, "B", "b")).toBeNull();
     expect(sections(body, "Other").map((s) => s.id)).toEqual(["b", "use", "often", "use-2"]);
+    const marked = "## The *big*\\_one `x` [link](a.md) ![alt](b.png)\n";
+    expect(sections(marked, "B").map((s) => s.heading)).toEqual(["The big_one x link"]);
   });
 
   it("is set in up to three levels deep and never in a circle", () => {

@@ -130,8 +130,10 @@ this account may take part. \`list_comments\` gives the open comments (or
 \`state: "archived"\` or \`"all"\`), of every bundle, of one, or of one
 page, with the place, the author, the text and the replies; \`get_comment\`
 gives one by its number. \`reply_to_comment\` answers one, and
-\`comment_on_page\` writes a new comment on a whole page. Read the page
-with \`read_page\` before you answer, keep a reply short, and say when the
+\`comment_on_page\` writes a new comment on a page. Give \`section\` when it
+concerns one section, by its id from \`sections\` of \`read_page\`: people
+then find it at that heading. Without \`section\` it stands on the whole
+page. Read the page with \`read_page\` before you write, keep a reply short, and say when the
 bundle does not settle the point. Archiving stays with an admin.
 
 The server changes no bundle: a comment never changes a page.

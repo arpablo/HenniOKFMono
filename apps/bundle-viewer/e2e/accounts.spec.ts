@@ -613,6 +613,7 @@ test.describe("as an admin", () => {
 test.describe("an agent over MCP", () => {
   test("its key reads with the current protocol and with the client of SDK 1", async ({
     baseURL,
+    browser,
   }) => {
     const endpoint = new URL("/mcp", baseURL);
     const key = agentKey();
@@ -638,7 +639,31 @@ test.describe("an agent over MCP", () => {
       arguments: { bundle: hit.bundle, route: hit.route },
     });
     expect(JSON.stringify(listed.structuredContent)).toContain("Written over MCP.");
+    // With a section the comment stands at its heading for the people who read the page.
+    const place = await client.callTool({
+      name: "comment_on_page",
+      arguments: {
+        bundle: "lamp-manual",
+        route: "guide/setup",
+        section: "steps",
+        text: "Which tool does step two need?",
+      },
+    });
+    expect(place.isError).toBeFalsy();
     await client.close();
+    const context = await browser.newContext({ storageState: AS_ADMIN });
+    const page = await context.newPage();
+    const { url } = (place.structuredContent as { comment: { url: string } }).comment;
+    expect(new URL(url).hash).toBe("#steps");
+    await page.goto(`${READ}/guide/setup`);
+    await page.getByRole("button", { name: "Comment mode" }).click();
+    const heading = page.locator("[data-comment-body] #steps");
+    await expect(heading).toHaveAttribute("data-comments", "1");
+    await heading.click();
+    await expect(page.getByRole("dialog", { name: "Comments" })).toContainText(
+      "Which tool does step two need?",
+    );
+    await context.close();
 
     const old = new LegacyClient({ name: "old", version: "1" });
     await old.connect(

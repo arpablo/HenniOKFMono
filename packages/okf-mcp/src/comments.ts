@@ -1,6 +1,7 @@
 import type { McpServer } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
-import { pageByRoute } from "@okfmono/okf-index/read";
+import { getBundle, pageByRoute, readPageSource } from "@okfmono/okf-index/read";
+import { noSection, pageSections, sectionNamed } from "./sections";
 
 /**
  * The comment tools of the server. The package keeps no comments: the
@@ -64,11 +65,13 @@ export type McpCommentStore = {
   }) => Promise<{ total: number; comments: McpComment[] }>;
   /** A comment the account may see, or null. */
   get: (id: number) => Promise<McpComment | null>;
-  /** A new comment on the whole page. */
+  /** A new comment on a section of the page, or on the whole page. */
   create: (input: {
     bundle: string;
     route: string;
     pageTitle: string;
+    /** The heading of the section: its anchor and its words; null for the whole page. */
+    section: { element: string; excerpt: string } | null;
     text: string;
   }) => Promise<McpCommentResult>;
   /** A reply to a comment. */
@@ -93,8 +96,11 @@ type Helpers = {
   /** The bundles an agent may see; null for every one. */
   allowed: () => ReadonlySet<string> | null;
   pageUri: (bundle: string, route: string) => string;
-  /** The address of a page for people, or null where the server knows none. */
-  pageUrl: (bundle: string, route: string) => string | null;
+  /**
+   * The address of a page for people, or null where the server knows none;
+   * with `anchor` it opens the page at that element.
+   */
+  pageUrl: (bundle: string, route: string, anchor?: string | null) => string | null;
 };
 
 /** Registers the comment tools for one account. */
@@ -110,7 +116,7 @@ export function registerCommentTools(
       bundle: c.bundle,
       route: c.route,
       pageTitle: c.pageTitle,
-      url: page ? pageUrl(c.bundle, c.route) : null,
+      url: page ? pageUrl(c.bundle, c.route, c.element || null) : null,
       uri: page ? pageUri(c.bundle, c.route) : null,
       place: {
         kind: c.kind,
@@ -139,7 +145,7 @@ export function registerCommentTools(
     {
       title: "List comments",
       description:
-        "The comments on the pages that this account may see, the latest change first: page, place, state, author, text and replies. By default only the open ones.",
+        "The comments on the pages that this account may see, the latest change first: page, place, state, author, text and replies. The url opens the page at the place. A place of the kind heading is a section, and its element is the id read_page takes as section. By default only the open ones.",
       inputSchema: z.object({
         bundle: z.string().optional().describe("Only this bundle, by its slug."),
         route: z.string().optional().describe("Only this page; needs bundle."),
@@ -187,22 +193,47 @@ export function registerCommentTools(
     {
       title: "Comment on a page",
       description:
-        "Writes a new comment on a whole page, as this account. It does not change the page; people read it in the comment mode and the list of comments.",
+        "Writes a new comment on a page, as this account: with section on that section, at its heading, without it on the whole page. Name the section when the comment concerns one, so that people find it at its place. It does not change the page; people read it in the comment mode and the list of comments.",
       inputSchema: z.object({
         bundle: z.string().describe("The slug of the bundle."),
         route: z
           .string()
           .describe("The route of the page, as search or bundle_overview give it."),
+        section: z
+          .string()
+          .min(1)
+          .max(200)
+          .optional()
+          .describe(
+            "The section the comment is about: the id or the words of its heading, as read_page names them under sections.",
+          ),
         text,
       }),
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
     },
-    async ({ bundle, route, text }) => {
+    async ({ bundle, route, section, text }) => {
       if (!visible(bundle)) return failure(`There is no bundle "${bundle}".`);
       const page = pageByRoute(bundle, route);
       if (!page) return failure(`There is no page "${route}" in "${bundle}".`);
+      let place: { element: string; excerpt: string } | null = null;
+      if (section !== undefined) {
+        const b = getBundle(bundle);
+        const source = b ? readPageSource(b, page) : null;
+        if (!source) return failure(`The file of "${route}" is not available now.`);
+        const parts = pageSections(source.body, page.title);
+        const chosen = sectionNamed(parts, section);
+        // Never the whole page instead: the agent would not notice.
+        if (!chosen) return failure(noSection(section, route, parts));
+        place = { element: chosen.id, excerpt: chosen.shown };
+      }
       return answer(
-        await store.create({ bundle, route: page.route, pageTitle: page.title, text }),
+        await store.create({
+          bundle,
+          route: page.route,
+          pageTitle: page.title,
+          section: place,
+          text,
+        }),
       );
     },
   );

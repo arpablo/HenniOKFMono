@@ -54,8 +54,8 @@ topic, and its row at the top of the list below.
   Code or another agent; agents see every bundle of the index.
 - A view of the ratings of all accounts;
   removing a rating whose page left the index; the comment mode on a
-  phone in the browser tests; a comment on a place of a page over MCP
-  (only the whole page now).
+  phone in the browser tests; a comment on a single paragraph, table or
+  image over MCP (a section or the whole page now).
 - Style variants: the editor is tested in the browser only on a desktop;
   a dark variant is not there.
 - Sources: fetching from GitHub and Gitea over the network and with a
@@ -66,6 +66,7 @@ topic, and its row at the top of the list below.
 
 | Date | Entry | File |
 | --- | --- | --- |
+| 2026-12-22 | MCP comments on a section | [agents](status/agents.md) |
 | 2026-12-22 | MCP offers the skills of approved plugins | [agents](status/agents.md) |
 | 2026-12-22 | MCP gives the images of a page | [agents](status/agents.md) |
 | 2026-12-22 | only the changed bundles are read again | [search](status/search.md) |

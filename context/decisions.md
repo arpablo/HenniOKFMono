@@ -160,6 +160,7 @@ repository is looked up here.
 | 119 | MCP gives the images of a page | [agents](decisions/agents.md) |
 | 120 | Skills over MCP too | [agents](decisions/agents.md) |
 | 121 | The client chooses its way to the skills | [agents](decisions/agents.md) |
+| 123 | Comments on a section over MCP | [agents](decisions/agents.md) |
 
 ## Determined by Claude, confirmed
 
@@ -416,6 +417,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | JG | The tool `read_image` | [agents](decisions/agents.md) |
 | JH | Which skills MCP serves | [agents](decisions/agents.md) |
 | JI | The tool `read_skill` | [agents](decisions/agents.md) |
+| JK | How MCP comments on a section | [agents](decisions/agents.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

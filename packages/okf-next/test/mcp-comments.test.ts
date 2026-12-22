@@ -22,7 +22,7 @@ const caller = async (
   const who = (await identify(new Headers(await signInAs(role, username))))!;
   return { id: who.id, username, via: "apiKey", mayUseMcp: role === "agent", account: who };
 };
-const PAGE = { bundle: "shop", route: "metrics", pageTitle: "Metrics" };
+const PAGE = { bundle: "shop", route: "metrics", pageTitle: "Metrics", section: null };
 
 describe("the comments over MCP", () => {
   it("write, list, read and answer as the agent; archived ones only on asking", async () => {
@@ -60,6 +60,16 @@ describe("the comments over MCP", () => {
     expect((await ada.get("comment" in own ? own.comment.id : 0))?.text).toBe(
       "A source is missing.",
     );
+  });
+
+  it("keep the heading of a section as their place", async () => {
+    const bot = mcpComments(await caller("agent", "bot"))!;
+    const section = { element: "revenue-2", excerpt: "Revenue" };
+    const written = await bot.create({ ...PAGE, section, text: "In euros?" });
+    expect("comment" in written && written.comment).toMatchObject({
+      ...section,
+      kind: "heading",
+    });
   });
 
   it("are no store for a caller without an account", () => {

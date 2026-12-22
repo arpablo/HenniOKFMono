@@ -87,8 +87,15 @@ const store: McpComments = (caller) =>
           return { total: matching.length, comments: matching.slice(offset, offset + limit) };
         },
         get: async (id) => kept.find((c) => c.id === id) ?? null,
-        create: async ({ bundle, route, pageTitle, text }) => ({
-          comment: commentOf({ bundle, route, pageTitle, text, name: "Agent" }),
+        create: async ({ bundle, route, pageTitle, section, text }) => ({
+          comment: commentOf({
+            bundle,
+            route,
+            pageTitle,
+            text,
+            name: "Agent",
+            ...(section ? { ...section, kind: "heading" } : {}),
+          }),
         }),
         reply: async (id, text) => {
           const c = kept.find((k) => k.id === id)!;
@@ -106,6 +113,7 @@ const commenting = createOkfMcpHandler({
       : null,
   bundles: () => new Set(["okf-acme-retail"]),
   comments: store,
+  base: () => "https://viewer.example",
 });
 
 const EXAMPLES = fileURLToPath(new URL("../../../examples", import.meta.url));
@@ -980,6 +988,51 @@ describe("the comments", () => {
     );
     const { tools } = await client.listTools();
     expect(tools.some((t) => t.name === "list_comments")).toBe(true);
+    await client.close();
+  });
+});
+
+describe("a comment on a section", () => {
+  const via: typeof fetch = (input, init) => commenting.fetch(new Request(input, init));
+  const page = { bundle: "okf-acme-retail", route: "skills/run-on-bq" };
+
+  it("hangs on the heading, by its id or its words, and its url leads there", async () => {
+    kept.length = 0;
+    const client = await modern(via);
+    const { sections } = json(await client.callTool({ name: "read_page", arguments: page }));
+    const steps = sections.find((s: { id: string }) => s.id === "steps");
+    expect(steps.url).toMatch(/^https:.*#steps$/);
+    for (const section of ["steps", " STEPS "]) {
+      const { comment } = json(
+        await client.callTool({
+          name: "comment_on_page",
+          arguments: { ...page, section, text: "Step two is missing." },
+        }),
+      );
+      expect(comment.place).toEqual({ kind: "heading", element: "steps", excerpt: "Steps" });
+      expect(comment.url).toBe(steps.url);
+    }
+    const whole = json(
+      await client.callTool({
+        name: "comment_on_page",
+        arguments: { ...page, text: "Fine." },
+      }),
+    );
+    expect(whole.comment.place).toEqual({ kind: "page", element: null, excerpt: null });
+    expect(whole.comment.url).toBe(steps.url.replace("#steps", ""));
+    await client.close();
+  });
+
+  it("is refused where the page has no such section, and nothing is written", async () => {
+    kept.length = 0;
+    const client = await modern(via);
+    const refused = await client.callTool({
+      name: "comment_on_page",
+      arguments: { ...page, section: "nowhere", text: "Lost." },
+    });
+    expect(refused.isError).toBe(true);
+    expect(JSON.stringify(refused.content)).toContain("steps");
+    expect(kept).toHaveLength(0);
     await client.close();
   });
 });

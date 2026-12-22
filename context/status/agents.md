@@ -4,6 +4,13 @@ What exists and since when, on MCP, descriptions for agents, skills as plugins, 
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-22: MCP comments on a section
+
+`comment_on_page` takes `section`, and the comment then stands at the
+heading of that section in the comment mode (decision 123, determination
+JK). The `url` of a comment opens the page at its place. It was tested with
+the client of the SDK and in the browser, not with an agent.
+
 ## 2026-12-22: MCP offers the skills of approved plugins
 
 A client that knows the Skills extension of MCP gets the skills of the
