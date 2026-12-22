@@ -1,5 +1,5 @@
 import { type RelationType, RELATION_TYPES, isUrn, urnKey } from "@okfmono/okf-scp/scp";
-import { openIndex } from "./read";
+import { openIndex } from "./read.ts";
 
 /**
  * The OKF Structured Concept Profile in the index: where a concept id lives

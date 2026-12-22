@@ -81,6 +81,7 @@
 | `tests/context.test.ts` | the lists of `context/` against their files, and every reference to a decision or determination |
 | `tests/tutorial.test.ts` | the code the chapters of the tutorial quote against `tutorial/` |
 | `tutorial/step-1-check/test/wiki.test.ts` | the commands `list` and `check` of the tutorial, run with plain Node.js |
+| `tutorial/step-2-search/test/library.test.ts` | `sync` and `search` of the tutorial, a source that is gone, a wrong `wiki.json` |
 | `tests/package-graph.test.ts` | `context/package-graph.md` against the imports and every `package.json` |
 | `tests/manuals.test.ts` | every bundle of `manuals/`: OKF 0.3, no finding, complete front matter, every page in its `index.md` |
 | `tests/pipeline.test.tsx` | from a directory of bundles to a rendered page |

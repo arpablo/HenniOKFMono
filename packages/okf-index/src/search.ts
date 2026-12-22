@@ -1,9 +1,15 @@
 import type { Database } from "better-sqlite3";
-import { type ConceptColumns, type PageRow, conceptFields, getPage, openIndex } from "./read";
-import { pageHrefOf } from "./config";
-import { SEARCH_SEPARATOR } from "./schema";
-import { normalizeTag } from "./tag-model";
-import { wordsNear } from "./words";
+import {
+  type ConceptColumns,
+  type PageRow,
+  conceptFields,
+  getPage,
+  openIndex,
+} from "./read.ts";
+import { pageHrefOf } from "./config.ts";
+import { SEARCH_SEPARATOR } from "./schema.ts";
+import { normalizeTag } from "./tag-model.ts";
+import { wordsNear } from "./words.ts";
 import type { EffectiveStatus } from "@okfmono/okf/metadata";
 import { TRUST_TIERS, type TrustTier, followReplacement, pageTrust } from "@okfmono/okf/trust";
 

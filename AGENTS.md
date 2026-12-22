@@ -176,7 +176,7 @@ The full list is under `context/memory/`.
 - **Prettier** excludes Markdown and the fixtures. After writing code run
   `npx prettier --write <files>`, otherwise `npm run check` fails on the
   line width 96.
-- **Relative imports in `packages/okf` name their file extension**
+- **Relative imports in `okf`, `okf-scp`, `okf-sources` and `okf-index` name their file extension**
   (`./findings.ts`), so that plain Node.js can run a command line on it, as
   the tutorial does.
 - **Git sources are tested over `file:`** against local repositories; the

@@ -1,9 +1,9 @@
-import { pageHrefOf } from "./config";
-import { type PageRow, openIndex, pageRow } from "./read";
-import { markersOf } from "./search";
-import { type TagCount, type TagFilter, type TaggedPage, normalizeTag } from "./tag-model";
+import { pageHrefOf } from "./config.ts";
+import { type PageRow, openIndex, pageRow } from "./read.ts";
+import { markersOf } from "./search.ts";
+import { type TagCount, type TagFilter, type TaggedPage, normalizeTag } from "./tag-model.ts";
 
-export * from "./tag-model";
+export * from "./tag-model.ts";
 
 /**
  * The tags of the pages in the index: the tag cloud and the pages of one

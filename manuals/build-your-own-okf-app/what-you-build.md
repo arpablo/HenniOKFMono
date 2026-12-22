@@ -16,12 +16,13 @@ build reads that folder. It starts as a command and ends as a wiki.
 | Step | What the application can do | Packages that join |
 | --- | --- | --- |
 | [1. Check](step-1-check.md) | list the pages of a bundle and say what is wrong with it | `okf` |
-| 2. Search | fetch bundles from folders, zip files and Git, and search them | `okf-sources`, `okf-index`, `okf-scp` |
+| [2. Search](step-2-search.md) | fetch bundles from folders, zip files and Git, and search them | `okf-sources`, `okf-index` |
 | 3. Read | show the pages as a website | `okf-react`, `okf-styles` |
 | 4. Agents | let an AI agent search and read over MCP | `okf-mcp` |
 | 5. Team wiki | accounts, comments, and an agent that proposes new versions of pages | `okf-next`, `okf-accounts`, `okf-comments` |
 
-Step 1 is written. The chapters of the other steps follow one by one.
+Steps 1 and 2 are written. The chapters of the other steps follow one by
+one.
 
 # The code
 

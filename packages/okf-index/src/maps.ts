@@ -1,5 +1,5 @@
 import { EXTENSION_TYPES } from "@okfmono/okf/extension-types";
-import { type TreeNode, extensionOn, openIndex } from "./read";
+import { type TreeNode, extensionOn, openIndex } from "./read.ts";
 
 /**
  * The maps of the bundles in the index: the concepts of the type `OKF-Map`

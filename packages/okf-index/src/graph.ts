@@ -1,14 +1,14 @@
-import { pageHrefOf } from "./config";
+import { pageHrefOf } from "./config.ts";
 import {
   type GraphData,
   type GraphEdge,
   type GraphNode,
   GRAPH_LIMIT,
   typeSlots,
-} from "./graph-model";
-import { openIndex } from "./read";
+} from "./graph-model.ts";
+import { openIndex } from "./read.ts";
 
-export * from "./graph-model";
+export * from "./graph-model.ts";
 
 /**
  * The graph of a bundle and the local graph of a page, from the index. A

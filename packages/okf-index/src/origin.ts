@@ -1,6 +1,6 @@
 import Database from "better-sqlite3";
 import type { Finding } from "@okfmono/okf/findings";
-import { SCHEMA_VERSION } from "./schema";
+import { SCHEMA_VERSION } from "./schema.ts";
 
 /**
  * Whether an index file from an earlier run can stay in use. `buildIndex()`

@@ -1,4 +1,4 @@
-import type { Markers } from "./search";
+import type { Markers } from "./search.ts";
 
 /**
  * The shape of tags and the steps of the tag cloud. This module imports
