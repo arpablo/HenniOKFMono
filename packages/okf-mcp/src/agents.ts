@@ -14,6 +14,8 @@ export type AgentInstructionsInput = {
   base: string;
   /** The name of the server in the configuration of the agent, lowercase with hyphens. */
   serverName: string;
+  /** The address of the instructions for installing the application, or null when there are none. */
+  install?: string | null;
   /** The address of the instructions for loading plugins, or null when there are none. */
   plugins?: string | null;
   /** The extensions that are on (`@okfmono/okf/extensions`); all of them by default. */
@@ -29,6 +31,7 @@ export function agentInstructions({
   name,
   base,
   serverName,
+  install = null,
   plugins = null,
   extensions = ALL_EXTENSIONS,
 }: AgentInstructionsInput): string {
@@ -42,7 +45,14 @@ such as Claude Code or Codex. They say how you connect to ${name} at
 \`${base}/agents.md\`; a user often gives you only that link.
 
 If something here does not fit what you find, or a detail is missing: ask
-the user. Do not guess.
+the user. Do not guess.${
+    install
+      ? `
+
+If the user wants to install ${name} on their own computer, read
+\`${install}\` instead.`
+      : ""
+  }
 
 # What ${name} shows
 

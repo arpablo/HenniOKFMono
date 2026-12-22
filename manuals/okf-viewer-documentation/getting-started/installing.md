@@ -3,7 +3,7 @@ type: Guide
 title: Installing it in five minutes
 description: The quick way from the source code with npm, to try the viewer or to look at your own bundles.
 tags: [installation, npm, quick-start]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T11:00:00Z" }
+generated: { by: claude-code/2.1, at: "2026-12-22T08:00:00Z" }
 ---
 
 # What you get
@@ -17,7 +17,24 @@ take [Docker](docker.md) instead.
 
 - **Node.js 22 or newer**. `node --version` shows what you have.
 - **Git**, to fetch the code.
-- About 1 GB of free disk space.
+- About 3 GB of free disk space.
+
+# Let an AI do it
+
+An AI with access to your computer, such as Claude Code or Codex, can
+install the viewer for you. Give it this sentence.
+
+```text
+Read https://<subdomain>.<domain>/install.md and install the OKF Viewer on my computer. Ask me first which features I want.
+```
+
+Every running viewer delivers these instructions at `/install.md`. The
+page behind the **i** in the header shows the sentence with the right
+address and a button that copies it. The AI checks Node.js, Git, the free
+space and the port. Then it asks what the viewer should show, which
+extensions you want, and about semantic search, access for agents and the
+look. It writes your answers into the [settings](settings.md), starts the
+viewer and tests it. You create the first admin yourself.
 
 # Four commands
 

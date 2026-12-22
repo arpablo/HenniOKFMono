@@ -19,7 +19,9 @@
  * started. When the path differs from the one of the last start, the
  * library in the data directory is seeded anew and the old one kept as
  * `library.previous.json`. Without `OKF_SETUP_TOKEN` a token for the first
- * admin is made and printed. The port is 3382, or `PORT`.
+ * admin is made and printed. The port is 3382, or `PORT`. Settings that
+ * last stand in `apps/bundle-viewer/.env.local`, one `NAME=value` per line;
+ * a variable of the environment comes before them.
  */
 
 /* global console, process */
@@ -32,6 +34,8 @@ import { fileURLToPath } from "node:url";
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = path.resolve(APP, "../..");
+const SETTINGS = path.join(APP, ".env.local");
+if (fs.existsSync(SETTINGS)) process.loadEnvFile(SETTINGS);
 const PORT = process.env.PORT || "3382";
 
 const arg = process.argv[2];

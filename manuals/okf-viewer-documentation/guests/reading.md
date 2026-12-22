@@ -3,7 +3,7 @@ type: Guide
 title: Finding and reading
 description: The start page, folders, the start page of a bundle, a page with its panel, the phone and the two languages.
 tags: [guests, reading, start-page, folders, page-details]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1, at: "2026-12-22T08:00:00Z" }
 ---
 
 # The start page
@@ -31,7 +31,7 @@ there, "Search in this folder", searches only that folder.
 | --- | --- |
 | the mark and the name | back to the start page |
 | **Explore** | the [graph, the tags and the types](exploring.md) |
-| the **i** | the welcome page, a short introduction to the viewer |
+| the **i** | the welcome page, an introduction to the viewer with the list of every feature and a sentence with which an AI installs one for you |
 | the magnifier | the [search](searching.md) |
 | **Sign in** | for users and admins |
 | **EN \| DE** | the language of the interface |

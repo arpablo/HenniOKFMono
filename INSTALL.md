@@ -241,6 +241,7 @@ nano docker/.env
 | `OKF_LIBRARY` | leave it out for an empty library; `/app/examples/library.json` starts with the five example bundles and the bundle of the repository; `/app/examples/library-github.json` with the same, fetched from the public repository on GitHub |
 | `OKF_BUNDLE` | optional: one bundle in place of a library, see [Showing one bundle](#showing-one-bundle) |
 | `OKF_STYLE` | optional: `okf` or `playful` (Playground) while the admin has chosen none |
+| `OKF_EXTENSIONS` | optional: the extensions that are on until the admin switches one, such as `maps,hazards`, or `none`. Without it all five are on |
 | `OKF_VISIBILITY_STRICT` | optional: `true` keeps a new bundle with the admins until one releases it at `/settings/visibility`. Without it a new bundle is seen by everyone |
 | `OKF_MCP_PUBLIC` | optional: `true` lets a client read through `/mcp` without an API key. It sees the bundles a guest sees and gets no comment tools. `OKF_MCP_GUEST_LIMIT` sets its requests per minute and address, 30 by default |
 | `OKF_TRUSTED_ORIGINS` | optional: further addresses from which a browser may sign in, separated by commas. Empty means only `https://<subdomain>.<domain>` |
