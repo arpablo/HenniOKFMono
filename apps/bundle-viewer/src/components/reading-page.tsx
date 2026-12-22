@@ -7,8 +7,8 @@ import { pageTrust } from "@okfmono/okf/trust";
 import {
   type BundleRow,
   type PageRow,
-  bundleFindings,
   conceptFields,
+  countPageFindings,
   edgesTo,
   extensionOn,
   getBundle,
@@ -123,8 +123,7 @@ export function ReadingPage({
   const view = bundleView(bundle);
   const now = new Date();
   // Only the numbers: the findings themselves stand on the page of the bundle.
-  const findings = bundleFindings(slug, now);
-  const onPage = findings.filter((f) => f.file === page.file).length;
+  const onPage = countPageFindings(page, now);
   // A skill or a plugin that the approved plugins of the bundle carry.
   const approvedPlugins = (publishedList()?.plugins ?? []).filter((p) => p.bundle === slug);
   const asPlugin =

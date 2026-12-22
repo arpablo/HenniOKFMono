@@ -649,6 +649,21 @@ export function listFindings(slug?: string): Finding[] {
 }
 
 /**
+ * How many findings a page has now: those of the last sync on its file, and
+ * `stale` for a concept that is due for review. The same number as the
+ * entries of its file in `bundleFindings()`, without reading the others.
+ */
+export function countPageFindings(page: PageRow, now: Date): number {
+  const stored = openIndex()
+    ?.prepare("SELECT COUNT(*) AS n FROM finding WHERE bundle = ? AND file = ?")
+    .get(page.bundle, page.file) as { n: number } | undefined;
+  const stale =
+    page.kind === "concept" &&
+    computeStaleness(conceptFields(page).staleAfter, now).state === "stale";
+  return (stored?.n ?? 0) + (stale ? 1 : 0);
+}
+
+/**
  * The info `stale` per concept that is due for review now: staleness depends on the time, so it is no finding of the
  * sync but computed when an application asks for it.
  */
