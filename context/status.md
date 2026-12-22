@@ -3,6 +3,12 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-22: the descriptions for agents know MCP without a key
+
+`/agents.md`, `/llms.txt` and `/openapi.json` say at the request whether
+MCP serves reading without a key (`OKF_MCP_PUBLIC`). Before, they always
+demanded one.
+
 ## 2026-12-22: releases, tested on Windows
 
 The workflow "Release" makes a release from a version (decision 111,

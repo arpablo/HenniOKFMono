@@ -7,6 +7,7 @@ import { GET as install } from "../src/app/install.md/route";
 import { GET as llms } from "../src/app/llms.txt/route";
 import { GET as openapi } from "../src/app/openapi.json/route";
 import { EXTENSION_IDS } from "@okfmono/okf/extensions";
+import { configureMcpPublic } from "@okfmono/okf-next/mcp-public";
 import { ROUTES } from "../src/lib/contract";
 
 const APP = fileURLToPath(new URL("../src/app", import.meta.url));
@@ -65,6 +66,30 @@ describe("the descriptions for agents", () => {
     const text = await agents(request("/agents.md")).text();
     expect(text).toContain("https://docs.example.org/mcp");
     expect(text).toMatch(/okf-bundle-(viewer|library)/);
+  });
+
+  it("say whether MCP needs a key, as the viewer is set", async () => {
+    const texts = async () => [
+      await agents(request("/agents.md")).text(),
+      await llms(request("/llms.txt")).text(),
+    ];
+    for (const text of await texts()) {
+      expect(text).toMatch(/requires? the (API )?key/);
+      expect(text).not.toMatch(/as a guest/);
+    }
+    configureMcpPublic(true);
+    try {
+      const [forAgents, orientation] = await texts();
+      expect(forAgents).toMatch(
+        /claude mcp add \S+ user --transport http \S+ https:\/\/docs\.example\.org\/mcp\n/,
+      );
+      expect(forAgents).not.toContain("Every tool requires the key");
+      expect(forAgents).not.toContain("nothing works");
+      expect(orientation).toContain("without a key");
+      expect(orientation).not.toMatch(/every request requires|even for reading/);
+    } finally {
+      configureMcpPublic(false);
+    }
   });
 
   it("/agents.md leads to the instructions for installing", async () => {
