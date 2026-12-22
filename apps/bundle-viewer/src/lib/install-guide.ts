@@ -74,6 +74,11 @@ Run these checks and show the user the result as a short table.
 - **The folder exists already:** ask whether to update it ("Later") or to
   install into another folder.
 
+**On Windows** use PowerShell, and replace in every command of this page:
+
+- \`curl\` with \`curl.exe\`, and \`/dev/null\` with \`NUL\`,
+- \`npm\` with \`npm.cmd\` when PowerShell refuses to run scripts.
+
 # Step 2: ask the user
 
 Ask all of this together, with the defaults, so that "the defaults" is a
@@ -200,6 +205,8 @@ Tell the user, briefly:
 3. Which features are on, as they answered.
 4. How to stop and start it again, with the exact command and folder. It
    does not start by itself after a restart of the computer.
+5. Other devices in the same network may reach the viewer as well, at the
+   address the start names after "Network". A firewall can prevent that.
 
 Then offer to connect yourself to the new viewer over MCP. The instructions
 stand at \`http://localhost:3382/agents.md\`. With \`OKF_MCP_PUBLIC=true\` you
