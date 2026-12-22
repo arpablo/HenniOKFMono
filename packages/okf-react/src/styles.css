@@ -1149,6 +1149,44 @@
     margin-right: 0.3rem;
     vertical-align: -0.15em;
   }
+  .okf-related {
+    margin-top: 3.5rem;
+    border-top: 1px solid var(--color-okf-line);
+    padding-top: 1.5rem;
+  }
+  .okf-related + .okf-neighbours {
+    margin-top: 2rem;
+  }
+  .okf-related__heading {
+    font-family: var(--font-okf-display);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--color-okf-ink);
+  }
+  .okf-related li {
+    margin-top: 0.9rem;
+  }
+  .okf-related__title {
+    overflow-wrap: break-word;
+    font-weight: 500;
+    color: var(--color-okf-accent);
+  }
+  .okf-related__title:hover {
+    color: var(--color-okf-accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .okf-related__path,
+  .okf-related__description {
+    margin-top: 0.15rem;
+    font-size: 0.875rem;
+    color: var(--color-okf-muted);
+  }
+  .okf-related__path {
+    overflow-wrap: anywhere;
+    font-family: var(--font-okf-mono);
+    font-size: 0.8rem;
+  }
   .okf-neighbours {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

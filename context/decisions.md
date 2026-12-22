@@ -155,6 +155,7 @@ repository is looked up here.
 | 114 | The optimization plan, backup first | [repository](decisions/repository.md) |
 | 115 | The rest of the optimization plan | [repository](decisions/repository.md) |
 | 116 | The status page shows a build of the index | [application](decisions/application.md) |
+| 117 | Related pages stand below the text of a page | [search](decisions/search.md) |
 
 ## Determined by Claude, confirmed
 
@@ -405,5 +406,6 @@ withdrawn by decision 21, AT to BG by decision 17.
 | IW | The search corrects a word that stands on no page | [search](decisions/search.md) |
 | IX | Pages close in meaning for readers | [search](decisions/search.md) |
 | JB | Tags are a filter of the search | [search](decisions/search.md) |
+| JC | Related pages below the text | [search](decisions/search.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

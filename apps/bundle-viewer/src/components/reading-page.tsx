@@ -39,7 +39,12 @@ import { LinkedFrom } from "@okfmono/okf-react/linked-from";
 import { LocalGraph } from "@okfmono/okf-react/local-graph";
 import { type RenderContext, OkfMarkdown } from "@okfmono/okf-react/markdown";
 import { outlineSuffix } from "@okfmono/okf-react/markers";
-import { Breadcrumbs, PageNeighbours } from "@okfmono/okf-react/navigation";
+import {
+  Breadcrumbs,
+  PageNeighbours,
+  type RelatedPage,
+  RelatedPages,
+} from "@okfmono/okf-react/navigation";
 import { PagePanelButton } from "@okfmono/okf-react/page-panel";
 import { PageCommentButton } from "@okfmono/okf-react/comment-mode";
 import { PageTags } from "@okfmono/okf-react/tags";
@@ -75,7 +80,7 @@ import type { Reading } from "../lib/reading";
  * contents in a column on the left that folds to a strip, on narrow ones in a
  * drawer opened from the reading bar; then the breadcrumb, the title with its
  * tags, the accent rule and description, the badges of trust with the button of the
- * panel, the notices of staleness and lifecycle, the number of its findings with a link to them, the body, and previous and
+ * panel, the notices of staleness and lifecycle, the number of its findings with a link to them, the body, the related pages, and previous and
  * next. The panel of the page on the right holds the details (head line,
  * the concept of the Structured Concept Profile, sources, provenance, contract, "Linked from", front matter) and the local
  * graph. Above the table of contents the bundle with a link to its start
@@ -86,6 +91,7 @@ export function ReadingPage({
   folders,
   comments,
   copyComments = [],
+  related = [],
   map = null,
   embeds = null,
   locale,
@@ -99,6 +105,8 @@ export function ReadingPage({
   comments?: ReactNode;
   /** The open comments on the copies of its concept in other bundles. */
   copyComments?: CopyCommentCount[];
+  /** The pages close in meaning, from `relatedPages()`; they stand below the text. */
+  related?: RelatedPage[];
   /** The route of the map chosen as the contents (`?map=…`), or null for the folders. */
   map?: string | null;
   /**
@@ -442,6 +450,7 @@ export function ReadingPage({
             </ul>
           </section>
         )}
+        <RelatedPages pages={related} t={t} />
         <PageNeighbours navigation={nav} t={t} />
         {comments}
       </article>

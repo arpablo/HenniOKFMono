@@ -3,7 +3,7 @@ type: Guide
 title: What readers get
 description: Every feature of the viewer at a glance, as readers, signed-in users, agents and you as the admin meet it, with the page that describes it in full.
 tags: [publishing, readers, features, overview]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T15:45:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T18:00:00Z" }
 ---
 
 # Your bundle, through the eyes of a reader
@@ -58,6 +58,7 @@ bundle stays as you wrote it.
 | MCP server | tools to search, read, cite and comment, with trust and findings | [The MCP server](../agents/tools.md) |
 | Open descriptions | `/agents.md`, `/llms.txt`, `/openapi.json` | [The MCP server](../agents/tools.md) |
 | Semantic search | pages close in meaning, also across languages | [Search](../guests/searching.md) |
+| Related pages | up to three pages close in meaning below the text of a page | [Finding and reading](../guests/reading.md) |
 
 # For you as the admin
 

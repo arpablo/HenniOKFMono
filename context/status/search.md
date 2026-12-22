@@ -14,6 +14,14 @@ took 38 instead of 455 ms, and 73 instead of 1,674 ms with a stand-in for
 the ranking by meaning (one machine). Priority 2 of `Optimierungen.md` is
 done, determination JB. Not measured: the model on the VPS.
 
+## 2026-12-22: related pages below the text of a page
+
+With `OKF_EMBEDDING_MODEL` a concept names up to three related pages of its
+bundle between its text and "Previous" and "Next" (`relatedPages()` in the
+viewer, `rankRelated()` in `@okfmono/okf-embeddings`, `RelatedPages` in
+`@okfmono/okf-react`). Decision 117, determination JC. The browser tests run without a
+model and do not see them.
+
 ## 2026-12-22: a restart keeps a valid index
 
 The index notes what it was built from (`origin.ts` in

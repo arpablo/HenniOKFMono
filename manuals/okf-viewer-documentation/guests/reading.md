@@ -3,7 +3,7 @@ type: Guide
 title: Finding and reading
 description: The start page, folders, the start page of a bundle, a page with its panel, the phone and the two languages.
 tags: [guests, reading, start-page, folders, page-details]
-generated: { by: claude-code/2.1, at: "2026-12-22T08:00:00Z" }
+generated: { by: claude-code/2.1, at: "2026-12-22T18:00:00Z" }
 ---
 
 # The start page
@@ -69,6 +69,11 @@ Here is where you spend most of your time.
   [trust badge](trust-and-lifecycle.md) and **Page details**.
 - A page that is due for review or deprecated says so above its text,
   with a link to its successor.
+- Below the text, **Related pages** names up to three pages of the same
+  bundle that are close in meaning and that the text does not link to. It
+  stands there only where the admin has switched on the
+  [semantic search](../agents/semantic-search.md) and a page is close
+  enough.
 - At the end, **Previous** and **Next** follow the order of the contents.
 - Images open large with a click, and Escape closes them.
 

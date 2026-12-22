@@ -77,11 +77,12 @@
 | `passages.ts` | a page cut into pieces that fit the model | `PageText`, `Passage`, `passagesOf` |
 | `store.ts` | the vectors in SQLite | `StoredPassage`, `Matrix`, `VectorStore`, `openStore` |
 | `reconcile.ts` | vectors in line with the pages of an index | `ReconcileOptions`, `ReconcileResult`, `reconcile` |
-| `rank.ts` | the exact scan and reciprocal rank fusion | `Ranked`, `rankSemantic`, `RRF_K`, `fuse` |
+| `rank.ts` | the exact scan, the pages related to a page, and reciprocal rank fusion | `Ranked`, `rankSemantic`, `rankRelated`, `RRF_K`, `fuse` |
 | `service.ts` | model, vectors and ranking as one object | `SemanticState`, `SemanticStatus`, `SemanticOptions`, `Semantic`, `createSemantic` |
 
 In the viewer `src/lib/semantic.ts` reads `OKF_EMBEDDING_MODEL` and holds
 the service (`SemanticConfig`, `readSemanticConfig`, `scheduleSemantic`,
-`semanticStatus`, `mcpSemantic`, `closePages`, `CLOSE_PAGES`). Tests in
+`semanticStatus`, `mcpSemantic`, `closePages`, `CLOSE_PAGES`,
+`relatedRanking`). Tests in
 `packages/okf-embeddings/test/embeddings.test.ts` and `model.test.ts`,
 and `apps/bundle-viewer/test/semantic.test.ts`.

@@ -93,6 +93,36 @@ export function PageNeighbours({
   );
 }
 
+/** A page as `RelatedPages` lists it. */
+export type RelatedPage = PageLink & {
+  description: string | null;
+  /** Its file in the bundle where the title alone is ambiguous, else null. */
+  path: string | null;
+};
+
+/** The pages close in meaning to the one read, for the end of its text. */
+export function RelatedPages({ pages, t }: { pages: RelatedPage[]; t: OkfLabels }) {
+  if (pages.length === 0) return null;
+  return (
+    <section aria-labelledby="okf-related-title" className="okf-related">
+      <h2 id="okf-related-title" className="okf-related__heading">
+        {t.reading.related}
+      </h2>
+      <ul>
+        {pages.map((p) => (
+          <li key={p.href}>
+            <Link href={p.href} className="okf-related__title">
+              {p.title}
+            </Link>
+            {p.path && <p className="okf-related__path">{p.path}</p>}
+            {p.description && <p className="okf-related__description">{p.description}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 type Item = TocEntryView | { title: string; entries: Item[] };
 
 function Entries({ entries }: { entries: Item[] }) {

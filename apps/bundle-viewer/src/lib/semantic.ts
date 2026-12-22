@@ -142,6 +142,19 @@ export async function closePages(q: string, filter: SearchFilter): Promise<Close
   return (await semantic?.rank(q, rankable(filter), CLOSE_PAGES)) ?? null;
 }
 
+/**
+ * The pages closest in meaning to a page, among those `allowed`, for
+ * `relatedPages()`. Null like `closePages()`.
+ */
+export async function relatedRanking(
+  page: { bundle: string; pageId: string },
+  allowed: (bundle: string, pageId: string) => boolean,
+  limit: number,
+): Promise<ClosePage[] | null> {
+  const semantic = await current()?.made;
+  return semantic?.related(page, allowed, limit) ?? null;
+}
+
 /** The service once its promise has settled; a state is asked for synchronously. */
 const settled = new WeakMap<Slot, Semantic | null>();
 function madeNow(made: Slot): Semantic | null {

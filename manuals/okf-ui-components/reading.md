@@ -3,7 +3,7 @@ type: Reference
 title: Reading a page
 description: "The components that show a page of a bundle. The reading view with its contents and drawer, the panel of a page, the Markdown renderer, the navigation, the head of a page, embeds, safety messages and the image viewer."
 tags: [components, reading, markdown, navigation, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T17:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T18:00:00Z" }
 ---
 
 # The frame of the reading view
@@ -70,13 +70,15 @@ closes it, and the focus returns to the image.
 
 # Navigation
 
-All three come from `navigation.tsx` and take the data of
+All four come from `navigation.tsx`. `RelatedPages` takes a list of
+`RelatedPage`, which the application chooses. The others take the data of
 `pageNavigation()` and `tableOfContents()` of `@okfmono/okf-index/view`.
 
 | Component | What it shows | Props |
 | --- | --- | --- |
 | `Breadcrumbs` | where the reader stands, from the library through the folders to the page | `navigation`, `place`, `t` |
 | `PageNeighbours` | previous and next page in the order of the outline, with the number of the page | `navigation`, `t` |
+| `RelatedPages` | up to a few pages close in meaning, each with its title and description, and its path where two share a title. Nothing without pages. | `pages`, `t` |
 | `TableOfContents` | the contents of a bundle, the current page marked with `aria-current` | `sections`, `t` |
 
 # The head and the details of a page
@@ -163,6 +165,12 @@ Each component is shown twice, first in the style variant OKF and then in Playgr
 ![PageNeighbours in the style variant OKF](images/components/page-neighbours.png)
 
 ![PageNeighbours in the style variant Playground](images/components/page-neighbours-playground.png)
+
+## `RelatedPages`
+
+![RelatedPages in the style variant OKF](images/components/related-pages.png)
+
+![RelatedPages in the style variant Playground](images/components/related-pages-playground.png)
 
 ## `TableOfContents`
 

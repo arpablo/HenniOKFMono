@@ -54,6 +54,7 @@ describe("the style sheet of the components", () => {
       ".okf-neighbour--next",
       ".okf-toc__entry",
       ".okf-linked-from__kind",
+      ".okf-related__title",
       ".okf-chip--active",
       ".okf-facet__select",
       ".okf-hit__title",
