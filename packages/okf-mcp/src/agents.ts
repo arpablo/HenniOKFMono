@@ -218,7 +218,7 @@ tools write, and only comments.
   )}
 | \`list_comments\`, \`get_comment\` | the comments people wrote on the pages, open by default, with place, author, text and replies |
 | \`reply_to_comment\` | answer a comment, as the account of the key |
-| \`comment_on_page\` | write a new comment on a whole page |
+| \`comment_on_page\` | write a new comment on a page, with \`section\` on one section of it |
 
 # The skills
 
@@ -272,7 +272,7 @@ makes plugins for Claude Code and Codex from them, without a key.
   you so expressly for this task.
 - **Comment only when asked to.** Write or answer a comment only when the
   user asks you to; read the page first, and keep the text short and
-  grounded in the bundles. Archiving stays with an admin.
+  grounded in the bundles. Give \`section\` when it concerns one section. Archiving stays with an admin.
 - **Name the hazards.** Where \`read_page\` lists \`hazards\`, say them
   with their level before you pass on a step of that page, and read the
   page of a hazard before you act on it.

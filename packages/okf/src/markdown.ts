@@ -292,6 +292,8 @@ export function headingId(text: string): string {
 export type Section = {
   /** The ID of its heading as the page shows it; a repeated one counts up (`-2`). */
   id: string;
+  /** The words of its heading as the page shows them, without markup. */
+  heading: string;
   /** The level of the heading as written, 1 to 6. */
   depth: number;
   /** The line of the body on which the heading stands, 1-based. */
@@ -329,6 +331,9 @@ export function sections(body: string, title: string): Section[] {
     const next = top.slice(i + 1).find((m) => m.type === "heading" && m.depth <= n.depth);
     found.push({
       id: ids.get(n)!,
+      heading: toString(n, { includeHtml: false, includeImageAlt: false })
+        .replace(/\s+/g, " ")
+        .trim(),
       depth: n.depth,
       line: n.position.start.line,
       start: n.position.start.offset ?? 0,

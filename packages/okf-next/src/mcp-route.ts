@@ -58,11 +58,18 @@ export const mcpComments: McpComments = (caller) => {
       const c = await getComment(id);
       return c && mayRead(actor) ? c : null;
     },
-    create: ({ bundle, route, pageTitle, text }) =>
+    create: ({ bundle, route, pageTitle, section, text }) =>
       write(() =>
         createComment(
           actor,
-          { bundle, route, element: "", kind: "page", excerpt: "", text },
+          {
+            bundle,
+            route,
+            element: section?.element ?? "",
+            kind: section ? "heading" : "page",
+            excerpt: section?.excerpt ?? "",
+            text,
+          },
           () => pageTitle,
         ),
       ),

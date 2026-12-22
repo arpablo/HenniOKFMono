@@ -3,7 +3,7 @@ type: Guide
 title: The tools
 description: Every tool of the MCP server, for reading, images, concepts with an id, hazards, embeds and comments, with the resource and the skills.
 tags: [agents, mcp, tools, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T19:35:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T20:03:00Z" }
 ---
 
 # What the server offers
@@ -115,12 +115,21 @@ that page and writes a comment on it there.
 | `list_comments` | the comments on the pages, the latest change first, by `bundle`, `route` and `state` (`open` by default, `archived`, `all`), with `limit` (at most 50) and `offset`; each with page, place, state, author, text and replies |
 | `get_comment` | one comment by its number |
 | `reply_to_comment` | a reply to a comment |
-| `comment_on_page` | a new comment on a whole page |
+| `comment_on_page` | a new comment on a page, with `section` on one section of it |
 
 So an API key does not only read: with `comment_on_page` and
 `reply_to_comment` the agent writes comments and replies, as its own
 account, and its name stands at them. It never changes a page.
 Archiving and reopening are left to an admin; no tool does them.
+
+With `section` the comment stands at the heading of that section, where
+people see its speech bubble. The agent names the section by the id or the
+words of its heading, as `read_page` lists them under `sections`. Without
+`section` the comment stands on the whole page. When the page has no such
+section, nothing is written and the answer names the sections there are.
+An agent cannot choose a single paragraph, table or image.
+
+The `url` of a comment opens the page at the place of the comment.
 
 # The resource and the skills
 

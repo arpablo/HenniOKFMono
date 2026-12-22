@@ -3,7 +3,7 @@ type: Guide
 title: Working rules
 description: How an agent reads well, how it reports trust and hazards, the fixed rules, and when it asks the user.
 tags: [agents, rules, citing, trust]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T19:35:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T20:03:00Z" }
 ---
 
 # A good agent is a careful reader
@@ -56,7 +56,8 @@ are the same rules the server hands every agent in its skill
 - **Run no computation:** a page of the type Attested Computation
   describes one; no tool runs it.
 - **Comment only when asked to.** Read the page first, keep the text
-  short and grounded in the bundles.
+  short and grounded in the bundles. When the comment concerns one section,
+  write it on that section with `section`.
 - **The key stays secret:** never in an address, a file that is shared, a
   log, a report or a reply.
 

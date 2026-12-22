@@ -27,6 +27,7 @@
 | `handler.ts` | the fetch handler: gate, modern and 2025 transport, a server per request for its caller and the address it was reached at | `McpCaller`, `OkfMcpHandlerOptions`, `OkfMcpHandler`, `MCP_MAX_BYTES`, `createOkfMcpHandler` |
 | `images.ts` | the images the text of a page shows, and one of them as content for a model | `IMAGE_BYTES`, `IMAGE_SIDE`, `SVG_BYTES`, `ShownImage`, `shownImages`, `ImageContent`, `readImage` |
 | `comments.ts` | the comment tools over a store of the application | `McpCaller`, `MCP_COMMENT_STATES`, `McpComment`, `McpCommentResult`, `McpCommentStore`, `McpComments`, `MCP_COMMENT_LIMIT`, `MCP_COMMENT_TEXT`, `registerCommentTools` |
+| `sections.ts` | the sections of a page as `read_page` and `comment_on_page` name them | `PageSection`, `pageSections`, `sectionNamed`, `noSection` |
 | `skill-tool.ts` | the tool `read_skill`: the skills, the ways to them, and one of them | `SkillToolParts`, `SKILL_VOCABULARY`, `registerSkillTool` |
 | `skills.ts` | the skill `okf-reading` | `OKF_SKILLS` |
 | `agents.ts` | the text of `/agents.md`, the commands that add the server | `AgentInstructionsInput`, `keyVariable`, `claudeAdd`, `codexAdd`, `agentInstructions` |

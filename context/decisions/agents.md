@@ -77,6 +77,9 @@ The rules for entries and the list of all of them are in
     plugin could hold skills or references of a bundle that is hidden from
     the reader. Asked whether to close this gap, the user said yes.
     Determination JJ.
+123. **Comments on a section over MCP** (2026-12-22). The user, on the list
+    of what MCP cannot do yet: "Mach dann noch 3. Abschnitte kommentieren
+    und 4 Verwandte Seiten nennen". Determination JK for the comments.
 124. **MCP names the related pages of a page** (2026-12-22). The user chose
     it from the list of what MCP lacks: "Mach dann noch 3. Abschnitte
     kommentieren und 4 Verwandte Seiten nennen". `read_page` gives the
@@ -284,6 +287,15 @@ On 2026-12-08, confirmed with decision 47:
   often reads the whole page and never builds a link itself. With `section`
   the `url` of the answer leads to that section, and the `url` of an embed
   to the section it takes in. `uri` stays the address of the whole page.
+- **JK. How MCP comments on a section** (2026-12-22, unconfirmed). Decision
+  123. `comment_on_page` takes an optional `section`, no new tool (decision
+  81). It names the section as `read_page` does, by the id or the words of
+  its heading, and the comment hangs on the heading (kind `heading`) with
+  its words as excerpt, as if a person had clicked it. An unknown section is
+  refused with the list of the sections and never falls back to the whole
+  page, since the agent would not notice. The `url` of every comment leads
+  to its place. A single paragraph, table or image cannot be chosen: its id
+  is a hash the renderer makes, which `read_page` does not name.
 - **JL. `related` in `read_page`** (2026-12-22, unconfirmed). Decision 124.
   No tool of its own (decision 81): the list is short, and an agent that
   has read a page needs it then. The pages are exactly those of the reading

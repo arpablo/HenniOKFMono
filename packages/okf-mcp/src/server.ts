@@ -14,7 +14,7 @@ import {
 } from "@okfmono/okf/findings";
 import { isImage } from "@okfmono/okf/media";
 import { bodyEmbeds, embedText, resolvedBody } from "@okfmono/okf/embeds";
-import { bodyFacts, headingId, sections } from "@okfmono/okf/markdown";
+import { bodyFacts } from "@okfmono/okf/markdown";
 import { bundleHrefOf, mediaHrefOf, pageHrefOf } from "@okfmono/okf-index/config";
 import { type BundleView, bundleView } from "@okfmono/okf-index/view";
 import {
@@ -59,6 +59,7 @@ import { recentPages } from "@okfmono/okf-index/recent";
 import { typeCounts } from "@okfmono/okf-index/type-pages";
 import { type McpCaller, type McpComments, registerCommentTools } from "./comments";
 import { readImage, shownImages } from "./images";
+import { noSection, pageSections, sectionNamed } from "./sections";
 import { registerSkillTool } from "./skill-tool";
 import { OKF_SKILLS } from "./skills";
 
@@ -159,7 +160,7 @@ Where read_page lists related pages, they are close in meaning and the text does
 Where read_page lists images, read_image gives one to look at; do so when the answer depends on what it shows. \
 The skill okf-reading says more. \
 This server brings skills, which are instructions for one kind of task. Take them in the way that fits your program best: as its own skills where it loads them from an MCP server, else as resources under skill:// or with read_skill, which names the skills and every way. \
-Where the comment tools are listed, people's comments on the pages can be read and answered; they never change a page.`;
+Where the comment tools are listed, people's comments on the pages can be read and answered, and a new one written on a page or on one of its sections; they never change a page.`;
 
 export function pageUri(bundle: string, route: string): string {
   return `${PAGE_URI_PREFIX}${encodeURIComponent(bundle)}/${encodeURIComponent(route)}`;
@@ -208,15 +209,6 @@ function failure(text: string) {
 }
 
 export const NO_INDEX = "The index is not available yet; try again shortly.";
-
-/** The words of the heading a section starts with, without its marks. */
-function headingText(section: string): string {
-  const first = section.split("\n", 1)[0] ?? "";
-  return first
-    .replace(/^\s{0,3}#{1,6}\s*/, "")
-    .replace(/\s+#+\s*$/, "")
-    .trim();
-}
 
 /** Types or tags with their counts, the most frequent first; equal counts keep their order. */
 function byCount<T extends { count: number }>(list: T[]): T[] {
@@ -670,28 +662,10 @@ export async function createOkfMcpServer(
       };
       const replacement = facts?.status === "deprecated" ? replacementOf(page) : null;
       // The sections of the body, with the words of each heading, and the one asked for.
-      const parts = source
-        ? sections(source.body, page.title).map((s) => ({
-            id: s.id,
-            title: headingText(source.body.slice(s.start, s.end)),
-            depth: s.depth,
-            start: s.start,
-            end: s.end,
-            text: source.body.slice(s.start, s.end).trimEnd() + "\n",
-          }))
-        : [];
-      const chosen =
-        section === undefined
-          ? null
-          : (parts.find((s) => s.id === section) ??
-            parts.find((s) => s.title.toLowerCase() === section.trim().toLowerCase()) ??
-            parts.find((s) => s.id === headingId(section)));
+      const parts = source ? pageSections(source.body, page.title) : [];
+      const chosen = section === undefined ? null : sectionNamed(parts, section);
       if (section !== undefined && !chosen) {
-        return failure(
-          `There is no section "${section}" in "${route}". Its sections: ${
-            parts.map((s) => s.id).join(", ") || "none"
-          }.`,
-        );
+        return failure(noSection(section, route, parts));
       }
       // The images the text shows, or the section asked for, each with the innermost section around it.
       const named = source ? bodyFacts(source.body, source.bodyLine).images : [];
