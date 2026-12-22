@@ -30,7 +30,7 @@
 | `src/lib/contract.ts` | the list of routes and the descriptions for agents: `ROUTES`, `contract` |
 | `src/lib/concept.ts` | where `/concept/<id>` leads: `conceptChoice` |
 | `src/components/plugin-install.tsx` | `SharePlugin` and `PluginInstall` for sharing the current link and choosing an installation guide |
-| `src/lib/release-store.ts` | `releaseFiles` for the verified inventory and previews, SQLite release snapshots, selection, retention, audit and catalog |
+| `src/lib/release-store.ts` | `releaseFiles` for the verified inventory and previews, `sourceBundles` and `versionBundles` for the bundles a version was made from, SQLite release snapshots, selection, retention, audit and catalog |
 | `src/lib/release-admin.ts`, `src/app/settings/plugins/{page.tsx,actions.ts}` | review, approval and lifecycle changes with session and origin checks |
 | `src/lib/published-plugins.ts`, `src/app/plugins/[file]/[version]/[artifact]/route.ts` | approved listings, `pluginLanding`, catalogs and ZIP downloads |
 | `src/app/plugins/[file]/page.tsx`, `install.json/route.ts`, `install.md/route.ts` | approved plugin page and installation documents |
@@ -41,7 +41,7 @@
 | `test/published-skills.test.ts` | the skills over MCP with the client of the SDK: approval, digests, visibility, one copy per skill |
 | `test/plugin-mcp.test.ts` | offline references, live reads, stale index and revocation |
 | `test/mcp-public.test.ts` | MCP without a key sees only the bundles a guest sees |
-| `test/plugin-visibility.test.ts` | an approved plugin of a hidden bundle missing from the list, the marketplace and the files for a guest, there for a user |
+| `test/plugin-visibility.test.ts` | an approved plugin of a hidden bundle, or with a skill or reference from one, missing from the list, the marketplace and the files for a guest, there for a user |
 | `test/reading.test.tsx` | a page in the reading view: embeds, hazards, also of another bundle, and how often a request reads bundle, outline and files |
 | `test/related.test.ts` | which pages may stand below a page as related, and how they are listed |
 | `test/plugin-server.test.ts` | opt-in HTTP and browser checks on the standalone build |

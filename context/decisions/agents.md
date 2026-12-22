@@ -73,6 +73,10 @@ The rules for entries and the list of all of them are in
     "Biete dem Client an, die für ihn beste Integration zu nutzen. Zeige
     ihm was du liefern kannst. Er kann das ja dann selbst entscheiden."
     Determination JI.
+122. **No hidden content in the downloads of the plugins** (2026-12-22). A
+    plugin could hold skills or references of a bundle that is hidden from
+    the reader. Asked whether to close this gap, the user said yes.
+    Determination JJ.
 124. **MCP names the related pages of a page** (2026-12-22). The user chose
     it from the list of what MCP lacks: "Mach dann noch 3. Abschnitte
     kommentieren und 4 Verwandte Seiten nennen". `read_page` gives the
@@ -284,6 +288,16 @@ On 2026-12-08, confirmed with decision 47:
   and `url`. They come with `section` as well. The list is empty without
   the model, and a failure of the ranking never fails the read. The skill
   tells the agent that a program chose them, not the author.
+- **JJ. A plugin follows every bundle its files come from** (2026-12-22,
+  unconfirmed). Decision 122. A plugin is missing for a reader who may not
+  see one of these bundles, from the page, the marketplace, the
+  instructions, the descriptor and every download. It is missing whole: the
+  archive is what the admin approved, named by its digest, so a second one
+  without the hidden part would need an approval of its own. The bundles are
+  those of the stored sources of a version, so an earlier version is checked
+  by its own sources. MCP serves each skill alone and keeps leaving out only
+  the hidden ones (JH), and names the way to the plugins only while the
+  reader sees a plugin. Releases approved before need no new approval.
 - **JI. The tool `read_skill`** (2026-12-22, unconfirmed). Decision 121,
   which replaces "no tool imitates it" of JH. The server does not guess the
   client by its name or its capabilities: every client gets the extension,
