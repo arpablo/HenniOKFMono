@@ -7,7 +7,7 @@ import type { IndexBuild } from "./index-builder";
  * bundles, writes the new file and answers with the findings. It never
  * touches the index in use; the library moves the new file into place.
  */
-const { bundles, target, early, previous, extensions } = workerData as IndexBuild;
+const { bundles, target, early, previous, extensions, origin } = workerData as IndexBuild;
 parentPort?.postMessage(
-  buildIndex(bundles, target, early, null, previous, { extensions }).findings,
+  buildIndex(bundles, target, early, null, previous, { extensions, origin }).findings,
 );

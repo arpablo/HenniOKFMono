@@ -191,3 +191,18 @@ On 2026-12-08, confirmed with decision 46:
   alone, and the wider ways stay offered when no word is found. The filters
   are asked before the ranking chooses (`rankable()`). MCP is unchanged:
   it neither corrects words nor changes its order.
+- **JA. The index of the run before stays in use after a restart**
+  (2026-12-22, unconfirmed). Decision 115. The index carries its `origin`,
+  a hash of everything it was built from: the build of the application, the
+  extensions, the sources with their versions, where each bundle lies and
+  the findings of fetching. The first reading after a start compares it
+  (`storedBuild()`), checks the file for damage and builds anew on any
+  difference. The build of the application is the id that `next build`
+  writes, not the commit, because a local build has none. An update of
+  the viewer therefore still builds anew, since its code may read a bundle
+  in another way. The development server never reuses an index. A page
+  changed without a change of its size and its time is not noticed, as
+  while the viewer runs. "Read now" helps there, a restart no longer does.
+  The findings of fetching count, so a start while a Git host is away builds
+  anew once and again when the host is back. Not done: showing the
+  old index after an update until the new one is ready.

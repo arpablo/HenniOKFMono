@@ -14,6 +14,7 @@ slot[Symbol.for("okfmono.bundle-viewer.reading")] = {
     const { buildIndex } = await import("@okfmono/okf-index/build");
     return buildIndex(b.bundles, b.target, b.early, null, b.previous, {
       extensions: b.extensions,
+      origin: b.origin,
     }).findings;
   },
 };

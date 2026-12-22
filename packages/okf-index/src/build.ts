@@ -103,6 +103,8 @@ const json = (v: unknown) => (v === null || v === undefined ? null : JSON.string
 export type BuildOptions = {
   /** The extensions that are on (`@okfmono/okf/extensions`); all of them by default. */
   extensions?: ExtensionSet;
+  /** What stands for everything the index is built from; `storedBuild()` of `origin` compares it. */
+  origin?: string | null;
 };
 
 /**
@@ -216,6 +218,7 @@ export function buildIndex(
       insertMeta.run("extensions", JSON.stringify(extensionList(extensions)));
       // Which state of the application built it; compared at start.
       if (commit) insertMeta.run("commit", commit);
+      if (options.origin) insertMeta.run("origin", options.origin);
       read.forEach(({ loc, bundle: b }, position) => {
         const slug = slugs.get(loc.directory)!;
         const own = b.findings.map((f) => toFinding(f, slug, loc.directory));
@@ -414,6 +417,7 @@ export function buildIndex(
         insertFinding.run(f.bundle, f.scope, f.file, f.line, f.code, f.severity, f.text);
       }
       counts.findings = findings.length;
+      insertMeta.run("built_at", new Date().toISOString());
     })();
     return { counts, findings };
   } finally {
