@@ -53,7 +53,7 @@ State: 2026-12-06.
 | --- | --- | --- |
 | `build.ts` | building the index | `BundleLocation`, `Counts`, `assignSlugs`, `buildIndex` |
 | `config.ts` | the configuration of the index and the addresses | `IndexConfig`, `configureIndex`, `indexConfig`, `pageHrefOf`, `mediaHrefOf`, `bundleHrefOf`, `clearIndexConfig` |
-| `read.ts` | the connection and every query | `closeIndex`, `openIndex`, `bundleVisible`, `hiddenBundles`, `indexCommit`, `BundleRow`, `PageScp`, `listBundles`, `getBundle`, `bundleRoot`, `PageRow`, `pageRow`, `conceptFields`, `listPages`, `getPage`, `pageByRoute`, `pageByFile`, `PageSource`, `readPageSource`, `NodeRow`, `outline`, `TreeNode`, `outlineTree`, `sequence`, `trail`, `EdgeRow`, `edgesFrom`, `edgesTo`, `MediaRow`, `getMedia`, `listMedia`, `listFindings`, `staleFindings`, `bundleFindings` |
+| `read.ts` | the connection and every query | `closeIndex`, `openIndex`, `bundleVisible`, `hiddenBundles`, `indexCommit`, `BundleRow`, `PageScp`, `listBundles`, `getBundle`, `bundleRoot`, `PageRow`, `pageRow`, `conceptFields`, `listPages`, `getPage`, `pageByRoute`, `pageByFile`, `PageSource`, `readPageSource`, `NodeRow`, `outline`, `TreeNode`, `outlineTree`, `treeOf`, `sequence`, `trail`, `EdgeRow`, `edgesFrom`, `edgesTo`, `MediaRow`, `getMedia`, `listMedia`, `listFindings`, `countPageFindings`, `staleFindings`, `bundleFindings` |
 | `scope.ts` | which bundles the reader at hand sees: the provider and the views of every connection | `BundleScope`, `ScopedBundle`, `configureScope`, `currentScope`, `hiddenIn`, `installScope` |
 | `schema.ts` | the tables and the FTS5 table | `SCHEMA_VERSION`, `SCHEMA`, `SEARCH_SEPARATOR` |
 | `profile.ts` | the Structured Concept Profile in the index: the places of a concept id, the best place, the relations of a page | `ConceptPlace`, `conceptPlaces`, `bestPlace`, `RelationTarget`, `PageRelation`, `pageRelations`, `ConceptCopies`, `conceptCopies` |
@@ -86,7 +86,7 @@ State: 2026-12-06.
 | `model.ts` | the shape and the checks of a comment, also in the browser | `STATES`, `CommentState`, `isState`, `UNDONE`, `KINDS`, `CommentKind`, `isKind`, `COMMENT_LIMITS`, `ELEMENT`, `CommentReason`, `CommentRejected`, `HistoryEntry`, `Comment`, `CommentList`, `CommentInput`, `CommentChange`, `cleanText`, `checkInput`, `checkChange` |
 | `places.ts` | the lasting identity of the place of a comment or rating, through the resolver of the application | `PlaceIdentity`, `PlaceAddress`, `PlaceResolver`, `configurePlaces`, `addressIdentity`, `isAddressIdentity`, `identityOf`, `identitiesOf`, `bundleIdentitiesOf`, `addressOf`, `placeCondition`, `visibleCondition`, `visibleRef`, `addPlaceColumns`, `adoptable` |
 | `adopt.ts` | gives earlier comments and ratings their lasting identity | `adoptPlaces` |
-| `comments.ts` | the storage of the comments; exports `model` again | `mayRead`, `mayComment`, `answersAll`, `moderates`, `mayAnswer`, `CommentFilter`, `listComments`, `CommentPage`, `pageOfComments`, `CopyComments`, `commentsOnCopies`, `CommentChoices`, `commentChoices`, `getComment`, `createComment`, `changeComment`, `adoptCommentPlaces` |
+| `comments.ts` | the storage of the comments; exports `model` again | `mayRead`, `mayComment`, `answersAll`, `moderates`, `mayAnswer`, `CommentFilter`, `listComments`, `CommentPage`, `pageOfComments`, `countOpenComments`, `CopyComments`, `commentsOnCopies`, `CommentChoices`, `commentChoices`, `getComment`, `createComment`, `changeComment`, `adoptCommentPlaces` |
 | `ratings.ts` | the stars of a page and the own ratings | `STARS`, `Stars`, `FAVORITE_FROM`, `Rating`, `RatingSummary`, `PageRating`, `RatingError`, `mayRate`, `minFromAddress`, `summaryOf`, `ratingSummary`, `pageRating`, `rate`, `ownRatings`, `adoptRatingPlaces` |
 
 ## `@okfmono/okf-embeddings`
@@ -257,6 +257,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `test/plugin-mcp.test.ts` | offline references, live reads, stale index and revocation |
 | `test/mcp-public.test.ts` | MCP without a key sees only the bundles a guest sees |
 | `test/plugin-visibility.test.ts` | an approved plugin of a hidden bundle missing from the list, the marketplace and the files for a guest, there for a user |
+| `test/reading.test.tsx` | a page in the reading view: embeds, hazards, also of another bundle, and how often a request reads bundle, outline and files |
 | `test/plugin-server.test.ts` | opt-in HTTP and browser checks on the standalone build |
 | `test/releases.test.ts` | approval, interrupted writes, withdrawal, retention and rollback |
 | `src/lib/plugins.ts` | the marketplace of the instance and what the route of the plugins loads: `MARKETPLACE_NAME`, `MARKETPLACE_TITLE`, `marketplaceOf`, `loadPlugins` |
@@ -269,7 +270,8 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `src/components/bundle-home.tsx` | `BundleHome`, the start page of a bundle: the path through its folders, the button that features it for the admin, the head beside the cover, the contents as chapters, maps, comments and plugins, and the column with its numbers, search and views |
 | `src/components/feature-toggle.tsx` | `FeatureToggle`, the button of the admin on the start page of a bundle that features it on the home page (client) |
 | `src/components/reading-page.tsx` | `ReadingPage` in `ReadingLayout`, with the bar of the bundle (its title leading to its start page, the choice of maps) and its folders above the contents, the type and the tags of a page under its title, one row with every action of the page, and a place for the comments |
-| `src/components/embeds.tsx` | `embedder`, which sets the embeds of a page in for the renderer, and `embeddedPages`, the concepts a page takes in |
+| `src/components/embeds.tsx` | `embedder`, which sets the embeds of a page in for the renderer |
+| `src/lib/reading.ts` | what the reading view of a page needs, once per request: the views of its bundles, the sources of its pages, the moment, the concepts it takes in (`Reading`, `prepareReading`, `embeddedText`) |
 | `src/lib/embed-view.ts` | the view of the embeds a reader chose, from the cookie `okf-embeds` |
 | `src/components/hazards.tsx` | `PageHazards`, the hazards of a concept as boxes above its body |
 | `src/app/bundles/[slug]/hazards/page.tsx` | the hazards of a bundle with the concepts each applies to |
@@ -316,6 +318,8 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `packages/okf-index/test/graph.test.ts` | the graph of a bundle and of a page |
 | `packages/okf-index/test/recent.test.ts` | the pages by their last change |
 | `packages/okf-index/test/profile.test.ts` | the Structured Concept Profile in the index |
+| `packages/okf-index/test/view.test.ts` | the view of a bundle: one read of the outline, position, neighbours and breadcrumb, also with a map |
+| `packages/okf-index/test/page-findings.test.ts` | the number of findings of one page against the list of its bundle |
 | `packages/okf-index/test/tags.test.ts` | the tag cloud and the pages of a tag |
 | `packages/okf-index/test/scope.test.ts` | the scope of a reader: a hidden bundle left out of every read |
 | `packages/okf-index/test/type-pages.test.ts` | the concepts of a type |

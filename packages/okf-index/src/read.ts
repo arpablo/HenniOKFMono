@@ -532,11 +532,16 @@ export function outline(slug: string): NodeRow[] {
 
 export type TreeNode = NodeRow & { children: TreeNode[] };
 
-/** The outline as a tree, for navigation and the table of contents. */
+/** The outline of a bundle as a tree, for navigation and the table of contents. */
 export function outlineTree(slug: string): TreeNode[] {
+  return treeOf(outline(slug));
+}
+
+/** The nodes of an outline, in its order, as a tree; for a caller that has read them already. */
+export function treeOf(nodes: readonly NodeRow[]): TreeNode[] {
   const byId = new Map<string, TreeNode>();
   const roots: TreeNode[] = [];
-  for (const n of outline(slug)) {
+  for (const n of nodes) {
     const t: TreeNode = { ...n, children: [] };
     byId.set(n.id, t);
     const parent = n.parent ? byId.get(n.parent) : undefined;
@@ -641,6 +646,21 @@ export function listFindings(slug?: string): Finding[] {
     text: string;
   }>;
   return rows;
+}
+
+/**
+ * How many findings a page has now: those of the last sync on its file, and
+ * `stale` for a concept that is due for review. The same number as the
+ * entries of its file in `bundleFindings()`, without reading the others.
+ */
+export function countPageFindings(page: PageRow, now: Date): number {
+  const stored = openIndex()
+    ?.prepare("SELECT COUNT(*) AS n FROM finding WHERE bundle = ? AND file = ?")
+    .get(page.bundle, page.file) as { n: number } | undefined;
+  const stale =
+    page.kind === "concept" &&
+    computeStaleness(conceptFields(page).staleAfter, now).state === "stale";
+  return (stored?.n ?? 0) + (stale ? 1 : 0);
 }
 
 /**

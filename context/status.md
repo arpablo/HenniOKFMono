@@ -3,6 +3,17 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-22: a page opens with less work
+
+A request reads each bundle, its outline and each file once
+(`prepareReading()` in `apps/bundle-viewer/src/lib/reading.ts`), counts
+the findings of its own file only (`countPageFindings`) and the open
+comments of all embeds in one query (`countOpenComments`). The pages look
+the same. In a synthetic bundle of about 5,000 pages an ordinary page took
+163 ms instead of 306 ms, one with 20 embeds 302 ms instead of 468 ms
+(medians on one machine). Priority 3 of `Optimierungen.md`, decision 115,
+determination IP.
+
 ## 2026-12-22: `search` of MCP without a query is faster
 
 Without `query` the tool `search` builds the location, the markers and the

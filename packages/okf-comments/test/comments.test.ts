@@ -1,6 +1,6 @@
 import Database from "better-sqlite3";
 import path from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { type SignedIn, configureGuests } from "@okfmono/okf-accounts/roles";
 import { accountsDb, auth, identify } from "@okfmono/okf-accounts/users";
 import {
@@ -8,6 +8,7 @@ import {
   CommentRejected,
   changeComment,
   commentChoices,
+  countOpenComments,
   createComment,
   getComment,
   listComments,
@@ -321,5 +322,74 @@ describe("a bundle the reader may not see", () => {
     configurePlaces(null);
     expect(await getComment(own.id)).not.toBeNull();
     expect(await listComments(bob)).toHaveLength(2);
+  });
+});
+
+describe("the number of open comments on several pages", () => {
+  const PLACES = ["one", "two", "three", "none"].map((route) => ({ bundle: "shop", route }));
+  const on = (route: string, who = ada) =>
+    createComment(who, { bundle: "shop", route, text: "Text." }, () => "Title");
+  const listed = (who: SignedIn | null, pages: { bundle: string; route: string }[]) =>
+    Promise.all(
+      pages.map(async (page) => (await listComments(who, { page, states: ["open"] })).length),
+    );
+  afterEach(() => configurePlaces(null));
+
+  it("is what the list gives, for every role, with replies and archived comments", async () => {
+    const first = await on("one");
+    await on("one", bob);
+    const done = await on("two");
+    await on("three");
+    await changeComment(ada, first.id, { text: "A reply." });
+    await changeComment(admin, done.id, { state: "archived" });
+    for (const who of [ada, bob, admin, bot]) {
+      expect(await countOpenComments(who, PLACES)).toEqual([2, 0, 1, 0]);
+      expect(await countOpenComments(who, PLACES)).toEqual(await listed(who, PLACES));
+    }
+    // A page asked for twice is counted at both places.
+    expect(await countOpenComments(ada, [PLACES[0], PLACES[2], PLACES[0]])).toEqual([2, 1, 2]);
+    expect(await countOpenComments(ada, [])).toEqual([]);
+    // A guest gets numbers only when the admin lets guests read comments.
+    expect(await countOpenComments(null, PLACES)).toEqual([0, 0, 0, 0]);
+    configureGuests(() => ["readComments"]);
+    expect(await countOpenComments(null, PLACES)).toEqual([2, 0, 1, 0]);
+  });
+
+  it("joins the records under the lasting identity with those under the address", async () => {
+    await on("one");
+    configurePlaces({
+      identify: (_, route) => ({ bundle: "dir:local/shop", page: `id:${route}` }),
+      identifyBundle: () => "dir:local/shop",
+      locate: () => null,
+    });
+    await on("one", bob);
+    expect(await countOpenComments(ada, PLACES)).toEqual([2, 0, 0, 0]);
+    expect(await countOpenComments(ada, PLACES)).toEqual(await listed(ada, PLACES));
+  });
+
+  it("leaves out a bundle the reader may not see", async () => {
+    await on("one");
+    configurePlaces({
+      identify: () => null,
+      identifyBundle: () => null,
+      locate: () => null,
+      hidden: () => [{ slug: "shop", directory: "local/shop" }],
+    });
+    expect(await countOpenComments(ada, PLACES)).toEqual([0, 0, 0, 0]);
+  });
+
+  it("takes one query for twenty pages and reads no replies", async () => {
+    const pages = Array.from({ length: 20 }, (_, i) => ({ bundle: "shop", route: `p${i}` }));
+    for (const p of pages) await on(p.route);
+    const prepare = vi.spyOn(await accountsDb(), "prepare");
+    expect(await countOpenComments(ada, pages)).toEqual(pages.map(() => 1));
+    const queries = prepare.mock.calls.map(([sql]) => sql);
+    prepare.mockRestore();
+    expect(queries).toHaveLength(1);
+    expect(queries[0]).not.toContain("page_comment_reply");
+    const plan = (await accountsDb()).prepare(`EXPLAIN QUERY PLAN ${queries[0]}`).all("[]") as {
+      detail: string;
+    }[];
+    expect(plan.map((p) => p.detail).join("\n")).toContain("USING INDEX page_comment_place");
   });
 });

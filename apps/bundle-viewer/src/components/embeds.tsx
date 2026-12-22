@@ -1,26 +1,15 @@
 import Link from "next/link";
-import {
-  bodyEmbeds,
-  embedText,
-  headingDepthAt,
-  mayEmbed,
-  topHeadingDepth,
-} from "@okfmono/okf/embeds";
+import { headingDepthAt, topHeadingDepth } from "@okfmono/okf/embeds";
 import { pageTrust } from "@okfmono/okf/trust";
-import {
-  type BundleRow,
-  type PageRow,
-  conceptFields,
-  extensionOn,
-  readPageSource,
-} from "@okfmono/okf-index/read";
-import { type BundleView, mediaView, pageHref } from "@okfmono/okf-index/view";
+import { conceptFields, extensionOn } from "@okfmono/okf-index/read";
+import { mediaView, pageHref } from "@okfmono/okf-index/view";
 import { EmbedFrame } from "@okfmono/okf-react/embed-frame";
 import { HazardBox } from "@okfmono/okf-react/hazard-box";
 import { format } from "@okfmono/okf-react/i18n";
 import { OkfMarkdown, type RenderContext } from "@okfmono/okf-react/markdown";
 import { Badges } from "@okfmono/okf-react/trust";
 import type { Texts } from "../i18n/en";
+import { type Reading, embeddedText } from "../lib/reading";
 
 /**
  * The embeds of a page (`@okfmono/okf/embeds`) in the reading view: the text
@@ -33,48 +22,11 @@ import type { Texts } from "../i18n/en";
  */
 
 export type EmbedSetting = {
-  bundle: BundleRow;
-  view: BundleView;
-  now: Date;
+  reading: Reading;
   /** The open comments the reader may see on a concept, by its file. */
   comments: ReadonlyMap<string, number>;
   t: Texts;
 };
-
-/** The text an embed sets in, or null where the link stays. */
-function textOf(
-  bundle: BundleRow,
-  view: BundleView,
-  chain: readonly string[],
-  file: string,
-  fragment: string | null,
-): { page: PageRow; text: string } | null {
-  const page = view.byFile.get(file);
-  if (!page || page.kind !== "concept" || !mayEmbed(chain, file)) return null;
-  const source = readPageSource(bundle, page);
-  const text = source ? embedText(source.body, page.title, fragment) : null;
-  return text === null ? null : { page, text };
-}
-
-/**
- * The concepts a page takes in, itself not counted, each once, by file:
- * those of its own embeds and of the embeds inside them.
- */
-export function embeddedPages(bundle: BundleRow, view: BundleView, page: PageRow): PageRow[] {
-  const found = new Map<string, PageRow>();
-  const isConcept = (file: string) => view.byFile.get(file)?.kind === "concept";
-  const walk = (text: string, from: string, chain: readonly string[]) => {
-    for (const e of bodyEmbeds(text, from, view.files, isConcept).embeds) {
-      const set = textOf(bundle, view, chain, e.file, e.fragment);
-      if (!set) continue;
-      found.set(e.file, set.page);
-      walk(set.text, e.file, [...chain, e.file]);
-    }
-  };
-  const source = readPageSource(bundle, page);
-  if (source) walk(source.body, page.file, [page.file]);
-  return [...found.values()];
-}
 
 /**
  * What sets the embeds of a text in: `text` is the text being rendered, which
@@ -87,9 +39,10 @@ export function embedder(
   chain: readonly string[],
   shift = 0,
 ): NonNullable<RenderContext["embed"]> {
-  const { view, t } = s;
+  const { reading, t } = s;
+  const { view } = reading;
   return function setIn(place) {
-    const set = textOf(s.bundle, view, chain, place.file, place.fragment);
+    const set = embeddedText(reading, chain, place.file, place.fragment);
     if (!set) return null;
     const { page } = set;
     // The headings of the text stand below the heading it is set in under.
@@ -131,7 +84,7 @@ export function embedder(
         </div>
       );
     }
-    const trust = pageTrust(conceptFields(page), s.now);
+    const trust = pageTrust(conceptFields(page), reading.now);
     const comments = s.comments.get(page.file) ?? 0;
     const E = t.reading.embeds;
     return (
@@ -146,7 +99,7 @@ export function embedder(
             <Badges
               trust={trust.trust}
               lifecycle={trust.lifecycle}
-              showTier={s.bundle.usesTrust}
+              showTier={reading.bundle.usesTrust}
               t={t}
             />
             {page.scp && <span>{format(E.revision, { n: page.scp.revision })}</span>}

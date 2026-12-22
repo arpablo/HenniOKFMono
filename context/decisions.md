@@ -723,6 +723,10 @@ On 2026-12-06:
     ("ja") to build priority 1 of `Optimierungen.md`, every setting in the
     backup, and the first change of priority 2, and to keep the plan with
     its corrected state on `main`. Determination IO.
+115. **The rest of the optimization plan** (2026-12-22). The user wants to
+    do the optimizations before other work ("Ich will erst die
+    Optimierungen machen"). Priority 3 is the first of the remaining ones.
+    Determination IP.
 
 ## Determined by Claude, confirmed
 
@@ -2789,3 +2793,11 @@ The next determination gets the letters HA.
   `library-seed.json` in the archive, a restore needs the same
   `OKF_LIBRARY` or `OKF_BUNDLE` as before, else the library is seeded anew;
   the first run of the image check showed it, and `INSTALL.md` says so.
+- **IP. What a page reads, once per request** (2026-12-22, unconfirmed).
+  Decision 115. The data lives in an object of the request and not in a
+  cache across requests, so that visibility, comments and badges are always
+  those of the visitor and of now. `BundleView` keeps the rows of the
+  outline, not the tree, because MCP and hazards need no tree. The number
+  of comments on embeds is not read while the reader sees the embeds as
+  links, since it is not shown there. The start page of a bundle builds its
+  contents from the same rows.

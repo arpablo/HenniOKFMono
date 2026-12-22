@@ -1,0 +1,210 @@
+import fs from "node:fs";
+import path from "node:path";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { buildIndex } from "@okfmono/okf-index/build";
+import { getBundle, openIndex, pageByRoute } from "@okfmono/okf-index/read";
+import { type BundleScope, configureScope } from "@okfmono/okf-index/scope";
+import type { EmbedView } from "@okfmono/okf-react/embed-frame";
+import { ReadingPage } from "../src/components/reading-page";
+import { en } from "../src/i18n/en";
+import { prepareReading } from "../src/lib/reading";
+import { cleanUp, makeBundle, setIndex, tempDir } from "../../../test-support/helpers";
+
+/**
+ * A page in the reading view, rendered on an index of its own: what it takes
+ * in, its hazards, also those of another bundle, and how often the request
+ * reads the bundle, the outline and the files for it.
+ */
+
+const SCP = (title: string) =>
+  `---\nokf_version: "0.3"\ntitle: ${title}\nx-okf-scp:\n  profile: "0.2"\n  lang: en\n---\n`;
+const concept = (title: string, body: string, more = "", type = "Note") =>
+  `---\ntype: ${type}\ntitle: ${title}\n${more}---\n\n${body}\n`;
+const hazard = (title: string, id: string, body: string) =>
+  concept(
+    title,
+    body,
+    `x-okf-hazard:\n  level: danger\nx-okf-scp:\n  id: urn:example:${id}\n`,
+    "OKF-Hazard",
+  );
+const has = (id: string) => `x-okf-scp:\n  relations:\n    has-hazard: [urn:example:${id}]\n`;
+
+const BUNDLES: Record<string, Record<string, string>> = {
+  shop: {
+    "index.md": `${SCP("Shop")}\n* [Plain](plain.md)\n`,
+    "plain.md": concept("Plain", "Nothing taken in."),
+    "part.md": concept(
+      "Part",
+      "Whole part.\n\n## First\n\nText one.\n\n## Second\n\nText two.",
+    ),
+    "twice.md": concept(
+      "Twice",
+      '[Part](part.md "embed")\n\nBetween.\n\n[Part](part.md "embed")',
+    ),
+    "sections.md": concept(
+      "Sections",
+      '[One](part.md#first "embed")\n\n[Two](part.md#second "embed")',
+    ),
+    "outer.md": concept("Outer", 'Outer text.\n\n[Sections](sections.md "embed")'),
+    "circle.md": concept("Circle", 'Circle text.\n\n[Back](back.md "embed")'),
+    "back.md": concept("Back", 'Back text.\n\n[Circle](circle.md "embed")'),
+    "missing.md": concept("Missing", '[Lost](lost.md "embed")'),
+    "lost.md": concept("Lost", "Will be gone."),
+    "hot.md": hazard("Hot surface", "hot", "Do not touch. See [Part](part.md)."),
+    "shown.md": concept("Shown", '[Hot](hot.md "embed")', has("hot")),
+    "far.md": concept("Far", "Far text.", has("steam")),
+  },
+  other: {
+    "index.md": `${SCP("Other")}\n* [Steam](steam.md)\n`,
+    "steam.md": hazard("Steam", "steam", "Keep away. See [Valve](valve.md)."),
+    "valve.md": concept("Valve", "A valve."),
+  },
+};
+
+describe("a page in the reading view", () => {
+  let restore: () => void;
+  let roots: Record<string, string>;
+  let build: () => void;
+  beforeAll(() => {
+    const dir = tempDir("reading");
+    roots = Object.fromEntries(
+      Object.entries(BUNDLES).map(([name, files]) => [name, makeBundle(files, name)]),
+    );
+    restore = setIndex(dir, roots);
+    build = () =>
+      buildIndex(
+        Object.entries(roots).map(([name, root]) => ({
+          name,
+          directory: `local/${name}`,
+          root,
+          source: "",
+          location: name,
+          commit: null,
+          rank: 0,
+        })),
+        path.join(dir, "index.sqlite"),
+      );
+    build();
+    fs.rmSync(path.join(roots.shop, "lost.md"));
+  });
+  beforeEach(() => {
+    vi.stubEnv("OKF_DATA", tempDir("reading-data"));
+  });
+  afterEach(() => {
+    configureScope(null);
+    vi.unstubAllEnvs();
+    vi.restoreAllMocks();
+  });
+  afterAll(() => {
+    restore();
+    cleanUp();
+  });
+
+  const read = (route: string) =>
+    prepareReading(getBundle("shop")!, pageByRoute("shop", route)!);
+  const render = (
+    route: string,
+    view: EmbedView = "resolved",
+    comments: ReadonlyMap<string, number> = new Map(),
+  ) =>
+    renderToStaticMarkup(
+      <ReadingPage
+        reading={read(route)}
+        folders={[]}
+        embeds={{ view, action: () => {}, comments }}
+        locale="en"
+        t={en}
+      />,
+    );
+  const taken = (route: string) => read(route).embedded.map((p) => p.file);
+  const count = (html: string, part: string) => html.split(part).length - 1;
+
+  it("knows what it takes in: each page once, nested ones, no circle, nothing unreadable", () => {
+    expect(taken("plain")).toEqual([]);
+    expect(taken("twice")).toEqual(["part.md"]);
+    expect(taken("sections")).toEqual(["part.md"]);
+    expect(taken("outer")).toEqual(["sections.md", "part.md"]);
+    expect(taken("circle")).toEqual(["back.md"]);
+    expect(taken("missing")).toEqual([]);
+  });
+
+  it("sets each occurrence in, with its own section and comments", () => {
+    expect(count(render("twice"), "Whole part.")).toBe(2);
+    const sections = render("sections", "resolved", new Map([["part.md", 3]]));
+    expect(count(sections, "Text one.")).toBe(1);
+    expect(count(sections, "Text two.")).toBe(1);
+    expect(sections).not.toContain("Whole part.");
+    expect(count(sections, 'data-embed-comments="3"')).toBe(2);
+    expect(count(render("outer"), "Text two.")).toBe(1);
+  });
+
+  it("leaves a link where a circle closes or the source is gone", () => {
+    const circle = render("circle");
+    expect(count(circle, "Back text.")).toBe(1);
+    expect(count(circle, "Circle text.")).toBe(1);
+    expect(circle).toMatch(/href="[^"]*\/circle"/);
+    expect(render("missing")).toMatch(/href="[^"]*\/lost"/);
+  });
+
+  it("keeps the links and the choice of the view in source mode", () => {
+    const html = render("twice", "source");
+    expect(html).not.toContain("Whole part.");
+    expect(html).toMatch(/href="[^"]*\/part"/);
+    expect(html).toContain(en.reading.embeds.source);
+    expect(render("plain")).not.toContain(en.reading.embeds.source);
+  });
+
+  it("shows a hazard once, in the text or above it", () => {
+    expect(count(render("shown"), "Do not touch.")).toBe(1);
+    expect(render("shown")).not.toContain("data-page-hazards");
+    const source = render("shown", "source");
+    expect(count(source, "Do not touch.")).toBe(1);
+    expect(source).toContain("data-page-hazards");
+  });
+
+  it("resolves a hazard of another bundle there, and only for who sees that bundle", () => {
+    const html = render("far");
+    expect(html).toContain("Keep away.");
+    expect(html).toMatch(/href="[^"]*other[^"]*\/valve"/);
+    const hide: BundleScope = (b) => b.slug !== "other";
+    configureScope(() => hide);
+    expect(render("far")).not.toContain("Keep away.");
+    expect(read("far").viewOf("other")).toBeNull();
+    configureScope(null);
+    expect(render("far")).toContain("Keep away.");
+  });
+
+  it("reads each bundle, its outline and each file once", () => {
+    const prepare = vi.spyOn(openIndex()!, "prepare");
+    const files = vi.spyOn(fs, "readFileSync");
+    const reads = (route: string) => {
+      prepare.mockClear();
+      files.mockClear();
+      render(route);
+      const sql = prepare.mock.calls.map(([q]) => q);
+      return {
+        pages: sql.filter((q) => /FROM page WHERE bundle = \? ORDER BY file/.test(q)).length,
+        concepts: sql.filter((q) => /FROM page WHERE bundle = \? AND kind = \?/.test(q)).length,
+        outlines: sql.filter((q) => /FROM node/.test(q)).length,
+        files: files.mock.calls.filter(([f]) => String(f).endsWith(".md")).length,
+      };
+    };
+    expect(reads("plain")).toEqual({ pages: 1, concepts: 0, outlines: 1, files: 1 });
+    expect(reads("twice")).toEqual({ pages: 1, concepts: 0, outlines: 1, files: 2 });
+    expect(reads("outer")).toEqual({ pages: 1, concepts: 0, outlines: 1, files: 3 });
+    // The hazard stands in another bundle, which is read once as well.
+    expect(reads("far")).toEqual({ pages: 2, concepts: 0, outlines: 2, files: 2 });
+  });
+
+  it("keeps nothing from one request to the next, also when the index is replaced", () => {
+    expect(render("plain")).toContain("Nothing taken in.");
+    const file = path.join(roots.shop, "plain.md");
+    fs.writeFileSync(file, concept("Renamed", '[Part](part.md "embed")'));
+    build();
+    const html = render("plain");
+    expect(html).toContain("Renamed</h1>");
+    expect(html).not.toContain("Nothing taken in.");
+    expect(html).toContain("Whole part.");
+  });
+});

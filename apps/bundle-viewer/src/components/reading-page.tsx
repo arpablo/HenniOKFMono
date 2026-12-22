@@ -5,19 +5,15 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { pageTrust } from "@okfmono/okf/trust";
 import {
-  type BundleRow,
-  type PageRow,
-  bundleFindings,
   conceptFields,
+  countPageFindings,
   edgesTo,
   extensionOn,
   getBundle,
-  outlineTree,
-  readPageSource,
+  treeOf,
 } from "@okfmono/okf-index/read";
 import { markersOf } from "@okfmono/okf-index/search";
 import {
-  bundleView,
   mediaView,
   pageHref,
   pageLink,
@@ -58,7 +54,7 @@ import {
   StaleNotice,
 } from "@okfmono/okf-react/trust";
 import type { Texts } from "../i18n/en";
-import { embeddedPages, embedder } from "./embeds";
+import { embedder } from "./embeds";
 import { PageHazards } from "./hazards";
 import {
   conceptAddress,
@@ -72,6 +68,7 @@ import {
   pageAddress,
 } from "../lib/addresses";
 import type { Folder } from "../lib/folders";
+import type { Reading } from "../lib/reading";
 
 /**
  * A page of the bundle in the reading view: on wide screens the table of
@@ -85,8 +82,7 @@ import type { Folder } from "../lib/folders";
  * page, the choice of maps, and the folders it stands in at the head of the breadcrumb. Trust and staleness are computed now, never stored.
  */
 export function ReadingPage({
-  bundle,
-  page,
+  reading,
   folders,
   comments,
   copyComments = [],
@@ -95,8 +91,8 @@ export function ReadingPage({
   locale,
   t,
 }: {
-  bundle: BundleRow;
-  page: PageRow | null;
+  /** The page with what the request has read for it; null when there is no such page. */
+  reading: Reading | null;
   /** The folders the bundle stands in, each as its way from the top. */
   folders: Folder[][];
   /** The stars and the comment mode of the page, below it; the caller renders them. */
@@ -118,13 +114,11 @@ export function ReadingPage({
   locale: Locale;
   t: Texts;
 }) {
-  if (!page) notFound();
+  if (!reading) notFound();
+  const { bundle, page, view, now, embedded } = reading;
   const slug = bundle.slug;
-  const view = bundleView(bundle);
-  const now = new Date();
   // Only the numbers: the findings themselves stand on the page of the bundle.
-  const findings = bundleFindings(slug, now);
-  const onPage = findings.filter((f) => f.file === page.file).length;
+  const onPage = countPageFindings(page, now);
   // A skill or a plugin that the approved plugins of the bundle carry.
   const approvedPlugins = (publishedList()?.plugins ?? []).filter((p) => p.bundle === slug);
   const asPlugin =
@@ -137,9 +131,9 @@ export function ReadingPage({
   // The contents: the folders, or a map (a concept of the type OKF-Map).
   const maps = bundleMaps(slug);
   const chosen = map ? (maps.find((m) => m.route === map) ?? null) : null;
-  const tree = chosen ? mapTree(slug, chosen.pageId) : outlineTree(slug);
+  const tree = chosen ? mapTree(slug, chosen.pageId) : treeOf(view.outline);
   const query = chosen ? mapQuery(chosen.route) : "";
-  const nav = pageNavigation(view, page.pageId, chosen ? tree : null, query);
+  const nav = pageNavigation(view, page.pageId, tree, query);
   const toc = tableOfContents(
     view,
     tree,
@@ -147,7 +141,7 @@ export function ReadingPage({
     (p) => outlineSuffix(markersOf(p, bundle.usesTrust, now), t),
     query,
   );
-  const source = readPageSource(bundle, page);
+  const source = reading.sourceOf(page);
   const lookup: Lookup = {
     page: (file) => {
       const p = view.byFile.get(file);
@@ -174,8 +168,7 @@ export function ReadingPage({
     source && contract?.computation.source === "inline" && contract.computation.block.line
       ? contract.computation.block.line - source.bodyLine + 1
       : null;
-  // The concepts the page takes in, while the extension is on.
-  const embedded = extensionOn("embeds") ? embeddedPages(bundle, view, page) : [];
+  // The concepts the page takes in stand in its text, unless the reader wants the links.
   const resolved = embedded.length > 0 && embeds?.view !== "source";
   const context: RenderContext = {
     file: page.file,
@@ -191,11 +184,9 @@ export function ReadingPage({
     warningBlocks: extensionOn("hazards"),
     embed:
       resolved && source
-        ? embedder(
-            { bundle, view, now, comments: embeds?.comments ?? new Map(), t },
-            source.body,
-            [page.file],
-          )
+        ? embedder({ reading, comments: embeds?.comments ?? new Map(), t }, source.body, [
+            page.file,
+          ])
         : undefined,
     labels: t.reading,
   };
@@ -404,7 +395,7 @@ export function ReadingPage({
           </p>
         )}
         {deprecated && <DeprecatedBanner superseded={page.superseded} lookup={lookup} t={t} />}
-        <PageHazards hazards={hazards} t={t} />
+        <PageHazards hazards={hazards} reading={reading} t={t} />
         <div className="okf-body mt-8">
           {source ? (
             <div className="okf-content prose max-w-none" data-comment-body>

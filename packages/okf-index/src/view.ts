@@ -1,13 +1,14 @@
 import {
   type BundleRow,
   type MediaRow,
+  type NodeRow,
   type PageRow,
   type TreeNode,
   listMedia,
   listPages,
   outline,
   sequence,
-  trail,
+  treeOf,
 } from "./read";
 import { bundleHrefOf, mediaHrefOf, pageHrefOf } from "./config";
 import { isImage } from "@okfmono/okf/media";
@@ -47,6 +48,8 @@ export type BundleView = {
   byFile: Map<string, PageRow>;
   byId: Map<string, PageRow>;
   media: Map<string, MediaRow>;
+  /** Every node of the outline, in order; `treeOf()` makes the tree of it. */
+  outline: NodeRow[];
   /** What the resolver knows of the bundle, as the sync knew it. */
   files: BundleFiles;
 };
@@ -54,6 +57,7 @@ export type BundleView = {
 export function bundleView(bundle: BundleRow): BundleView {
   const pages = listPages(bundle.slug);
   const media = new Map(listMedia(bundle.slug).map((m) => [m.path, m]));
+  const nodes = outline(bundle.slug);
   const dirs = new Set<string>([""]);
   const addParents = (file: string) => {
     for (let d = dirOf(file); d !== ""; d = dirOf(d)) dirs.add(d);
@@ -61,13 +65,14 @@ export function bundleView(bundle: BundleRow): BundleView {
   for (const p of pages) addParents(p.file);
   for (const m of media.keys()) addParents(m);
   // Directories of the outline (`<dir>/`), also those that hold only folders.
-  for (const n of outline(bundle.slug)) if (n.id.endsWith("/")) dirs.add(n.id.slice(0, -1));
+  for (const n of nodes) if (n.id.endsWith("/")) dirs.add(n.id.slice(0, -1));
   return {
     bundle,
     pages,
     byFile: new Map(pages.map((p) => [p.file, p])),
     byId: new Map(pages.map((p) => [p.pageId, p])),
     media,
+    outline: nodes,
     files: {
       pages: new Set(pages.map((p) => p.file)),
       assets: new Set(media.keys()),
@@ -188,11 +193,11 @@ export type PageNavigation = {
 export function pageNavigation(
   view: BundleView,
   pageId: string,
-  tree: TreeNode[] | null = null,
+  tree: TreeNode[] = treeOf(view.outline),
   query = "",
 ): PageNavigation {
   const slug = view.bundle.slug;
-  const order = tree ? treeSequence(tree) : sequence(slug).map((s) => s.pageId);
+  const order = treeSequence(tree);
   const at = order.indexOf(pageId);
   const link = (id: string) => {
     const l = pageLink(view, id);
@@ -200,10 +205,12 @@ export function pageNavigation(
   };
   return {
     bundle: { title: view.bundle.title, href: bundleHrefOf(slug) },
-    trail: (tree ? treeTrail(tree, pageId) : trail(slug, pageId)).slice(0, -1).map((n) => {
-      const l = n.pageId ? link(n.pageId) : null;
-      return { title: n.title, href: l?.href ?? null };
-    }),
+    trail: treeTrail(tree, pageId)
+      .slice(0, -1)
+      .map((n) => {
+        const l = n.pageId ? link(n.pageId) : null;
+        return { title: n.title, href: l?.href ?? null };
+      }),
     previous: at > 0 ? link(order[at - 1]) : null,
     next: at >= 0 && at + 1 < order.length ? link(order[at + 1]) : null,
     position: at >= 0 ? { number: at + 1, count: order.length } : null,
