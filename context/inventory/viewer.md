@@ -42,7 +42,7 @@
 | `test/published-skills.test.ts` | the skills over MCP with the client of the SDK: approval, digests, visibility, one copy per skill |
 | `test/plugin-mcp.test.ts` | offline references, live reads, stale index and revocation |
 | `test/mcp-public.test.ts` | MCP without a key sees only the bundles a guest sees |
-| `test/plugin-visibility.test.ts` | an approved plugin of a hidden bundle, or with a skill or reference from one, missing from the list, the marketplace and the files for a guest, there for a user |
+| `test/plugin-visibility.test.ts` | an approved plugin of a hidden bundle, or with a skill or reference from one, also after it left the library, missing from the list, the marketplace and the files for a guest, there for a user |
 | `test/reading.test.tsx` | a page in the reading view: embeds, hazards, also of another bundle, and how often a request reads bundle, outline and files |
 | `test/related.test.ts` | which pages may stand below a page as related, and how they are listed |
 | `test/plugin-server.test.ts` | opt-in HTTP and browser checks on the standalone build |

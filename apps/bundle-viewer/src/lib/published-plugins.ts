@@ -4,7 +4,8 @@ import {
   releaseInstructions,
 } from "@okfmono/okf-next/plugin-release";
 import { validVersion } from "@okfmono/okf-plugins/releases";
-import { hiddenBundles } from "@okfmono/okf-index/read";
+import { getBundle } from "@okfmono/okf-index/read";
+import { currentScope } from "@okfmono/okf-index/scope";
 import { pluginAddresses, pluginDownload } from "@okfmono/okf-next/plugins-route";
 import { PLUGIN_FILES } from "@okfmono/okf-next/paths";
 import { claudeMarketplace, installInstructions } from "@okfmono/okf-plugins/export";
@@ -59,23 +60,42 @@ export function resolvePublished<T>(
  * it is offered only to a reader who sees every plugin (`whole`).
  */
 function visibleView(view: ReturnType<typeof releaseView>, seenBy: SeenBy) {
-  const hidden = new Set(hiddenBundles().map((b) => b.slug));
-  const sees = (bundles: ReadonlySet<string>) => ![...bundles].some((b) => hidden.has(b));
-  if (hidden.size === 0) return { ...view, sees, whole: true };
-  const sources = new Map(view.rows.map((r) => [r.id, sourceBundles(r.sources)]));
+  const sees = seesBundles();
+  const sources = new Map(view.rows.map((r) => [r.id, sourceBundles(r)]));
   const out = new Set(
     view.plugins
-      .filter(
-        (p) => hidden.has(p.bundle) || (seenBy === "sources" && !sees(sources.get(p.name)!)),
-      )
+      .filter((p) => {
+        const from = sources.get(p.name)!;
+        return !sees(seenBy === "sources" ? from : [[p.bundle, from.get(p.bundle) ?? null]]);
+      })
       .map((p) => p.name),
   );
   return {
     ...view,
     sees,
+    sources,
     whole: out.size === 0,
     plugins: view.plugins.filter((p) => !out.has(p.name)),
     rows: view.rows.filter((r) => !out.has(r.id)),
+  };
+}
+/**
+ * Whether the reader sees every one of some bundles of a release. The scope
+ * judges the stored directory, so that the level the admin set also holds for
+ * a bundle that left the library or got another slug. Without a stored
+ * directory only a bundle of the library can be judged: any other is hidden.
+ */
+function seesBundles() {
+  const scope = currentScope();
+  return (bundles: Iterable<readonly [slug: string, directory: string | null]>) => {
+    if (!scope) return true;
+    try {
+      return [...bundles].every(([slug, directory]) =>
+        directory === null ? getBundle(slug) !== null : scope({ slug, directory }),
+      );
+    } catch {
+      return false;
+    }
   };
 }
 function selected(view: ReturnType<typeof visibleView>, base: string, id: string) {

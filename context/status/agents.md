@@ -21,6 +21,11 @@ The viewer hands them in as the option `related` of the MCP server. It was
 tested with the client of the SDK and a ranking of the test, not with the
 model and not with an agent.
 
+## 2026-12-22: a removed bundle stays hidden in the plugins
+
+A hidden bundle that leaves the library keeps its level for the plugins and
+the skills over MCP that were made from it (decision 126, determination JN).
+
 ## 2026-12-22: plugins without content of hidden bundles
 
 A plugin with a skill or a reference from a bundle that is hidden from the

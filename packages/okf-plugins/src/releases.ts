@@ -50,6 +50,8 @@ export type ReleaseReview = {
       fingerprint: string;
       sources: string[];
       sourceHashes: Record<string, string>;
+      /** The source-qualified directory of every bundle the files come from, by slug. */
+      sourceBundles: Record<string, string>;
       plugin: Artifact;
       marketplace: Artifact;
     }
@@ -157,6 +159,7 @@ export function reviewReleases(
   const counts = new Map<string, number>();
   for (const { name } of candidates) counts.set(name, (counts.get(name) ?? 0) + 1);
   const issues = new Map<string, ReturnType<typeof listFindings>>();
+  const directories = new Map(bundles.map((b) => [b.slug, b.directory]));
   const roots = new Map<string, Source>();
   for (const b of bundles) {
     const root = listPages(b.slug).find((p) => p.file === "index.md");
@@ -287,6 +290,9 @@ export function reviewReleases(
         fingerprint,
         sources: [...pages.keys()],
         sourceHashes: Object.fromEntries(hashes),
+        sourceBundles: Object.fromEntries(
+          [...pages.values()].map((page) => [page.bundle, directories.get(page.bundle)!]),
+        ),
         plugin: archive,
         marketplace,
       };

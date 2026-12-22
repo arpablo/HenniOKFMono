@@ -163,6 +163,7 @@ repository is looked up here.
 | 122 | No hidden content in the downloads of the plugins | [agents](decisions/agents.md) |
 | 124 | MCP names the related pages of a page | [agents](decisions/agents.md) |
 | 125 | A page with which an agent connects itself | [agents](decisions/agents.md) |
+| 126 | A hidden bundle that left the library stays hidden in the plugins | [agents](decisions/agents.md) |
 
 ## Determined by Claude, confirmed
 
@@ -422,6 +423,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | JJ | A plugin follows every bundle its files come from | [agents](decisions/agents.md) |
 | JL | `related` in `read_page` | [agents](decisions/agents.md) |
 | JM | `/connect.md` | [agents](decisions/agents.md) |
+| JN | A release keeps the directories of its bundles | [agents](decisions/agents.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

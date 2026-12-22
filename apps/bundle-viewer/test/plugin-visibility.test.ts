@@ -188,4 +188,36 @@ it("leaves out a plugin that takes a skill or a reference from a hidden bundle",
     ]);
   expect(later(null)).toEqual([200, 200, 404, 404]);
   expect(later(user)).toEqual([200, 200, 200, 200]);
+
+  // The bundle leaves the library: its level still holds for what was made from it.
+  fs.rmSync(path.join(root, "inner"), { recursive: true });
+  await readNow();
+  expect(asLibrary(() => listBundles()).map((b) => b.slug)).not.toContain("inner");
+  const gone = await as(null);
+  expect(gone.list).toEqual(["docs", "docs-kit"]);
+  expect(gone.market + gone.install).not.toMatch(/guide|secret/i);
+  expect(gone.zips).toEqual([200, 200, 404]);
+  expect(gone.versions).toEqual([200, 404, 404]);
+  expect(gone.archive).toBe(404);
+  expect(gone.skills.join()).not.toMatch(/guide|secret/);
+  expect((await as(user)).zips).toEqual([200, 200, 200]);
+
+  // A plugin of a visible bundle outlives it, as before.
+  fs.rmSync(path.join(root, "docs"), { recursive: true });
+  await readNow();
+  expect((await as(null)).zips).toEqual([200, 200, 404]);
+
+  // In a store from before the directories were kept, only the library can tell.
+  withReleases(releaseFile(), true, (db) =>
+    db.exec("ALTER TABLE releases DROP COLUMN bundles"),
+  );
+  const older = await as(null);
+  expect(older.zips).toEqual([404, 404, 404]);
+  expect(older.skills).toEqual([]);
+  expect((await as(user)).zips).toEqual([404, 404, 404]);
+  const admin: SignedIn = { ...user, role: "admin" };
+  expect((await as(admin)).zips).toEqual([200, 200, 200]);
+  // The next change adds the column.
+  withReleases(releaseFile(), true, () => null);
+  expect((await as(admin)).zips).toEqual([200, 200, 200]);
 });

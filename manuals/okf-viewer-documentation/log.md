@@ -4,6 +4,7 @@
 
 * **Update**: an agent connects itself with the instructions at the new address `/connect.md`, which adds the MCP server and loads the skills. The welcome page shows the sentence for it. [Connecting an agent](agents/connecting.md) and [Finding and reading](guests/reading.md) say so.
 * **Update**: `read_page` names the related pages of a page to an agent, as readers see them below its text. [The tools](agents/tools.md), [Working rules](agents/working-rules.md) and [The semantic search](agents/semantic-search.md) say so.
+* **Update**: a plugin with content of a hidden bundle stays missing after that bundle left the library. [Skills as plugins](agents/plugins.md) says so.
 * **Update**: a plugin that takes a skill or a reference from a hidden bundle is missing for readers who may not see that bundle. [Who sees what](admins/who-sees-what.md) and [Skills as plugins](agents/plugins.md) say so.
 * **Update**: an agent gets the skills of the approved plugins over MCP without installing one, and the new tool `read_skill` names every way to them. [Skills as plugins](agents/plugins.md), [The tools](agents/tools.md), [Extensions](admins/extensions.md) and [Agents and plugins](publishing/agents-and-plugins.md) say so.
 * **Update**: an agent can look at the images of a page with the new tool `read_image`. [The tools](agents/tools.md), [Working rules](agents/working-rules.md) and [Agents and plugins](publishing/agents-and-plugins.md) say so.

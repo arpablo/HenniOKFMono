@@ -1,5 +1,4 @@
 import type { PluginSkill } from "@okfmono/okf-plugins/plugins";
-import { hiddenBundles } from "@okfmono/okf-index/read";
 import { PLUGIN_FILES } from "@okfmono/okf-next/paths";
 import { pluginAddresses } from "@okfmono/okf-next/plugins-route";
 import { publishedList, resolvePublished } from "./published-plugins";
@@ -32,8 +31,13 @@ const pageKey = (s: PluginSkill) => `${s.bundle}/${s.pageId}`;
 /** The files by path; the same object until an approval or the reader's bundles change. */
 export function publishedSkills(): SkillFiles {
   const files = resolvePublished((db, view, base) => {
-    const hidden = new Set(hiddenBundles().map((b) => b.slug));
-    const key = JSON.stringify([releaseFile(), base, view.revision, [...hidden].sort()]);
+    const hidden = new Map(
+      view.rows.map((r) => [
+        r.id,
+        [...view.sources.get(r.id)!].filter((b) => !view.sees([b])).map(([slug]) => slug),
+      ]),
+    );
+    const key = JSON.stringify([releaseFile(), base, view.revision, [...hidden]]);
     const known = kept.get(key);
     if (known) return known;
 
@@ -44,7 +48,8 @@ export function publishedSkills(): SkillFiles {
     for (const row of rows) {
       const skills = (plugins.get(row.id)?.skills ?? []).filter(
         (s) =>
-          !served.has(pageKey(s)) && ![s, ...s.references].some((p) => hidden.has(p.bundle)),
+          !served.has(pageKey(s)) &&
+          ![s, ...s.references].some((p) => hidden.get(row.id)!.includes(p.bundle)),
       );
       if (skills.length === 0) continue;
       const texts = Object.entries(releaseTexts(db, row.id, row.version, row.pluginHash));
