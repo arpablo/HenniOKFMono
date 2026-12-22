@@ -2811,3 +2811,10 @@ The next determination gets the letters HA.
   (`RETAIN_MS`) for requests that began with it. The first reading after a
   start is still waited for. The thread costs memory: its heap comes on top
   of that of the server.
+- **IR. The search reads a match without its text** (2026-12-22,
+  unconfirmed). Decision 115. `search()` first reads the columns that
+  rank, filter and count every match, then the location and the excerpt of
+  the hits it returns. The result stays the same, value for value. The
+  wider ways of an empty search page use `countHits()`, which neither ranks
+  nor reads a hit. The MCP search with tags still reads every hit, because
+  the tags narrow the result after the search. The schema stays as it is.

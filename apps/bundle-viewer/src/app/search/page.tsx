@@ -1,6 +1,6 @@
 import { shortTitle } from "../../lib/short-title";
 import type { Metadata } from "next";
-import { readFilter, search } from "@okfmono/okf-index/search";
+import { countHits, readFilter, search } from "@okfmono/okf-index/search";
 import {
   ActiveFilters,
   FILTER_FIELDS,
@@ -97,7 +97,7 @@ export default async function SearchPage({ searchParams }: Props) {
                 {
                   kind: "scope" as const,
                   href: without(["folder", "bundle"]),
-                  total: search(q, { ...filter, bundles: null }, 1)?.total ?? 0,
+                  total: countHits(q, { ...filter, bundles: null }) ?? 0,
                 },
               ]
             : []),
@@ -106,7 +106,7 @@ export default async function SearchPage({ searchParams }: Props) {
                 {
                   kind: "filters" as const,
                   href: without(FILTER_FIELDS),
-                  total: search(q, { bundle: null, bundles: scope.slugs }, 1)?.total ?? 0,
+                  total: countHits(q, { bundle: null, bundles: scope.slugs }) ?? 0,
                 },
               ]
             : []),
