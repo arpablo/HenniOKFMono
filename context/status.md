@@ -3,6 +3,15 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-22: `search` of MCP without a query is faster
+
+Without `query` the tool `search` builds the location, the markers and the
+excerpt only for the pages it answers, not for every match. The answers
+are the same, `total` included. On a synthetic bundle of 5,000 pages with
+limit 20 a call took 56 ms instead of 2,430 ms (medians on one machine).
+What remains is mostly reading and sorting the pages of the bundle. With
+`query` nothing changed.
+
 ## 2026-12-22: the backup holds every setting
 
 `docker/backup.sh` and `docker/backup-loop.mjs` left out `visibility.json`,

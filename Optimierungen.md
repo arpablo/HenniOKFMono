@@ -9,8 +9,8 @@ Decision 104 rules out reading history. Keep page visits, reading
 positions and past searches out of the application. Do not add a
 personal activity log or track changes since a reader's last visit.
 
-Status on 2026-12-22: priority 1 is done. The first change of priority 2
-is being built separately. Since the review, three decisions changed what
+Status on 2026-12-22: priority 1 and the first change of priority 2 are
+done. Since the review, three decisions changed what
 the plan builds on. Bundles are visible by default (decision 108). MCP can
 serve guests without a key (decision 109). MCP answers carry the web
 address of each page (decision 112).
@@ -22,7 +22,7 @@ the case for further development.
 | Priority | Change | Expected benefit | Effort |
 | --- | --- | --- | --- |
 | [1](#1-restore-all-administrative-settings) | Restore all administrative settings from a backup | Preserve access rules and library settings | Done |
-| [2](#2-speed-up-mcp-browsing) | Speed up MCP browsing | Return short lists quickly, even in large bundles | Small for the first change, in progress |
+| [2](#2-speed-up-mcp-browsing) | Speed up MCP browsing | Return short lists quickly, even in large bundles | First change done |
 | [3](#3-reduce-the-work-to-open-a-page) | Reduce the work to open a page | Faster reading and navigation | Medium |
 | 4 | Build the index in the background | Keep the viewer responsive during updates | Medium |
 | 5 | Reduce full text search costs | Keep broad searches fast | Medium |
@@ -92,6 +92,15 @@ What remains open:
   it out. `BACKUP_COPY_TO` of the shell script stays available.
 
 ## 2. Speed up MCP browsing
+
+**The first change is done on 2026-12-22.** A search without `query` counts
+every match and prepares only the pages it returns. On a synthetic bundle
+of 5,000 pages with limit 20 the whole call took 56 ms instead of 2,430 ms.
+Both are medians of nine calls on one machine, which is slower than the
+one of the measurements above. The location lookups for all 5,000 pages
+took about 2,400 ms of it. [The browse test](packages/okf-mcp/test/browse.test.ts)
+covers the order, the total, the limits, hidden bundles and the number of
+lookups. The text below describes the state before. The further work is open.
 
 ### Where the time goes
 
@@ -169,16 +178,16 @@ Measure this cost separately from the remaining location lookups.
 Extend [the MCP tests](packages/okf-mcp/test/mcp.test.ts) and
 [the scope tests](packages/okf-index/test/scope.test.ts).
 
-- [ ] Compare the complete response before and after with a fixed clock.
+- [x] Compare the complete response before and after with a fixed clock.
   Cover no matches, limits 1, 20 and 50, equal titles, multiple bundles,
   combined tags, status filters and pages outside the outline.
-- [ ] Include a hidden bundle that would sort first. Verify both the
+- [x] Include a hidden bundle that would sort first. Verify both the
   total and the returned routes, locations and URIs.
-- [ ] Count calls to the location lookup. For 5,000 matching pages and
+- [x] Count calls to the location lookup. For 5,000 matching pages and
   limit 20, at most 20 calls are allowed. With no matches there are none.
-- [ ] Run searches with a query as a regression check, including the
+- [x] Run searches with a query as a regression check, including the
   optional semantic ranking and tag filters.
-- [ ] Repeat the local benchmark on the same machine. A proposed target
+- [x] Repeat the local benchmark on the same machine. A proposed target
   is at least a tenfold reduction in median time for the 5,000 page
   browse request. Record the full call time separately from the lookup time.
 
@@ -392,7 +401,7 @@ with measurements from those changes.
 
 | Phase | Scope | Estimated effort |
 | --- | --- | --- |
-| 1 | Backups (done), bounded MCP result preparation (in progress) and repeated reading queries | 2 to 4 days for the whole phase |
+| 1 | Backups (done), bounded MCP result preparation (done) and repeated reading queries | 2 to 4 days for the whole phase |
 | 2 | Background indexing, search costs and load tests | 5 to 10 days |
 | 3 | Hybrid search in the viewer and relevance tests | 5 to 10 days |
 | 4 | Group administrative settings and show system status | 3 to 7 days |
