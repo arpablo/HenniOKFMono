@@ -19,4 +19,4 @@ to know the Open Knowledge Format.
 * [Step 2, search bundles](step-2-search.md) - The command line fetches bundles from their sources, indexes them and searches them.
 * [Step 3, show the pages](step-3-read.md) - A website shows the bundles of the index, with contents, search and images.
 * [Step 4, let an agent read](step-4-agents.md) - An AI agent searches and reads the wiki over MCP.
-* [Step 5, a wiki for the team](step-5-team-wiki.md) - Accounts with roles, comments, and agents over the network.
+* [Step 5, a wiki for the team](step-5-team-wiki.md) - Accounts with roles, comments, and an agent that proposes new versions of pages.

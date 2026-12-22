@@ -4,8 +4,9 @@ import path from "node:path";
 import { text } from "node:stream/consumers";
 import type { ReactNode } from "react";
 import { prerenderToNodeStream } from "react-dom/static";
-import { afterAll, beforeAll, expect, it, vi } from "vitest";
-import { createAccount, createApiKey } from "@okfmono/okf-accounts/users";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { createAccount, createApiKey, identify } from "@okfmono/okf-accounts/users";
+import { listComments } from "@okfmono/okf-comments/comments";
 
 const STEP = path.join(import.meta.dirname, "..");
 const BASE = "http://localhost:3000";
@@ -19,6 +20,7 @@ vi.mock("next/headers", () => ({ headers: async () => visitor }));
 
 const guest = new Headers();
 let ben: Headers;
+let ada: Headers;
 let agentKey: string;
 
 async function signIn(username: string): Promise<Headers> {
@@ -60,7 +62,9 @@ beforeAll(async () => {
   const agent = { name: "Scribe", username: "scribe", password: PASSWORD } as const;
   const { id } = await createAccount({ ...agent, role: "agent" });
   agentKey = await createApiKey(id, "test", "test");
+  await createAccount({ name: "Ada", username: "ada", password: PASSWORD, role: "admin" });
   ben = await signIn("ben");
+  ada = await signIn("ada");
 });
 afterAll(async () => {
   const { closeIndex } = await import("@okfmono/okf-index/read");
@@ -168,4 +172,80 @@ it("an agent answers the comment of a member", async () => {
   const query = "?bundle=handbook&route=releases/rollback";
   const list = await GET(new Request(url + query, { headers: ben }));
   expect(await list.text()).toContain("At most one hour.");
+});
+
+describe("proposals", () => {
+  const FILE = path.join(dir, "handbook/releases/rollback.md");
+  const change = {
+    route: "releases/rollback",
+    text: "# Go back first, search later\n\nThis takes at most one hour.",
+    reason: "The page says how long it takes.",
+  };
+  const key = () => ({ authorization: `Bearer ${agentKey}` });
+
+  async function decide(who: Headers, decision: "accept" | "reject") {
+    visitor = who;
+    const { listProposals } = await import("../src/proposals.ts");
+    const { decide: action } = await import("../app/proposals/actions.ts");
+    const data = new FormData();
+    data.set("id", listProposals()[0].id);
+    data.set("decision", decision);
+    // The action always ends with a redirect.
+    const error = await action(data).catch((thrown: { digest: string }) => thrown);
+    return { to: error?.digest ?? "", left: listProposals().length };
+  }
+
+  it("a proposal leaves the page as it is, and only an admin decides", async () => {
+    const before = fs.readFileSync(FILE, "utf8");
+    const [comment] = await listComments(await identify(ada));
+    const answer = await callTool("propose_page", { ...change, comment: comment.id }, key());
+    expect(await answer.text()).toContain("waits for an admin");
+    expect(fs.readFileSync(FILE, "utf8")).toBe(before);
+    expect((await decide(ben, "accept")).left).toBe(1);
+    expect(fs.readFileSync(FILE, "utf8")).toBe(before);
+  });
+
+  it("the admin sees the difference and accepts it", async () => {
+    visitor = ada;
+    const { default: Proposals } = await import("../app/proposals/page.tsx");
+    const page = await html(await Proposals({ searchParams: Promise.resolve({}) }));
+    expect(page).toContain("This takes at most one hour.");
+    expect(page).toContain("Install the version before");
+
+    expect((await decide(ada, "accept")).left).toBe(0);
+    const file = fs.readFileSync(FILE, "utf8");
+    expect(file).toContain("title: Rolling back\n");
+    expect(file).toContain('generated: { by: "process:scribe"');
+    expect(file).toContain('verified: [{ by: "human:ada"');
+    expect(file).toMatch(
+      /---\n\n# Go back first, search later\n\nThis takes at most one hour\.\n$/,
+    );
+    const log = fs.readFileSync(path.join(dir, "handbook/log.md"), "utf8");
+    expect(log).toContain(
+      "* **Update**: [Rolling back](releases/rollback.md), proposed by scribe.",
+    );
+    expect(await read(ben, "handbook", "releases", "rollback")).toContain("Human-reviewed");
+    const [comment] = await listComments(await identify(ada));
+    expect(comment.state).toBe("archived");
+    expect(comment.history.at(-1)?.text).toContain("Accepted");
+  });
+
+  it("a page that changed since is not overwritten", async () => {
+    const text = "# Go back first, search later\n\nThis takes at most two hours.";
+    expect((await callTool("propose_page", { ...change, text }, key())).status).toBe(200);
+    fs.appendFileSync(FILE, "\nAsk the team lead first.\n");
+    const { to, left } = await decide(ada, "accept");
+    expect(to).toContain("problem=The%20page%20has%20changed%20since");
+    expect(left).toBe(1);
+    expect(fs.readFileSync(FILE, "utf8")).toContain("Ask the team lead first.");
+    expect((await decide(ada, "reject")).left).toBe(0);
+  });
+
+  it("the tool refuses other pages and texts with front matter", async () => {
+    const refused = async (args: object) =>
+      (await callTool("propose_page", { ...change, ...args }, key())).text();
+    expect(await refused({ route: "../wiki" })).toContain("There is no page");
+    expect(await refused({ route: "log" })).toContain("There is no page");
+    expect(await refused({ text: "---\ntype: X\n---\nText" })).toContain("without its front");
+  });
 });
