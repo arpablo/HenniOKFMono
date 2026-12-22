@@ -3,11 +3,13 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { routeFiles } from "../../../test-support/routes";
 import { GET as agents } from "../src/app/agents.md/route";
+import { GET as connect } from "../src/app/connect.md/route";
 import { GET as install } from "../src/app/install.md/route";
 import { GET as llms } from "../src/app/llms.txt/route";
 import { GET as openapi } from "../src/app/openapi.json/route";
 import { EXTENSION_IDS } from "@okfmono/okf/extensions";
 import { configureMcpPublic } from "@okfmono/okf-next/mcp-public";
+import { connectGuide } from "../src/lib/connect-guide";
 import { ROUTES } from "../src/lib/contract";
 
 const APP = fileURLToPath(new URL("../src/app", import.meta.url));
@@ -52,6 +54,7 @@ describe("the descriptions for agents", () => {
     expect(text).toMatch(/^# OKF Viewer/);
     for (const path of [
       "/agents.md",
+      "/connect.md",
       "/install.md",
       "/mcp",
       "/openapi.json",
@@ -95,6 +98,41 @@ describe("the descriptions for agents", () => {
   it("/agents.md leads to the instructions for installing", async () => {
     const text = await agents(request("/agents.md")).text();
     expect(text).toContain("https://docs.example.org/install.md");
+  });
+
+  it("/connect.md adds the server with or without a key, as the viewer is set", async () => {
+    const read = async () => {
+      const answer = await connect(request("/connect.md"));
+      expect(answer.headers.get("content-type")).toContain("text/markdown");
+      return answer.text();
+    };
+    const add = "claude mcp add --scope user --transport http okf-bundle-viewer";
+    const withKey = await read();
+    expect(withKey).toMatch(/^# Connect yourself/);
+    expect(withKey).toContain("Read https://docs.example.org/connect.md and connect yourself");
+    expect(withKey).toContain(`${add} https://docs.example.org/mcp --header`);
+    expect(withKey).not.toContain(`${add} https://docs.example.org/mcp\n`);
+    expect(withKey).not.toMatch(/\{address\}|undefined|okfa_\w/);
+    // Nothing is released in this test, so it leads to no plugins.
+    expect(withKey).not.toContain("/plugins/install.md");
+    configureMcpPublic(true);
+    try {
+      const open = await read();
+      expect(open).toContain(`${add} https://docs.example.org/mcp\n`);
+      expect(open).toContain("Reading needs no key");
+      expect(open).not.toContain("even for reading");
+    } finally {
+      configureMcpPublic(false);
+    }
+    const plugins = "https://docs.example.org/plugins/install.md";
+    const input = { base: "https://docs.example.org", prompt: "", checkPrompt: "" };
+    expect(connectGuide({ ...input, keyless: true, plugins })).toContain(plugins);
+    // The second sentence sends the agent to the step that takes the skills.
+    expect(withKey).toContain("go on with step 6");
+    expect(withKey).toContain("# Step 6: take the skills");
+    expect(await agents(request("/agents.md")).text()).toContain(
+      "https://docs.example.org/connect.md",
+    );
   });
 
   it("/install.md asks for every extension and names only what exists", async () => {

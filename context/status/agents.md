@@ -11,6 +11,29 @@ heading of that section in the comment mode (decision 123, determination
 JK). The `url` of a comment opens the page at its place. It was tested with
 the client of the SDK and in the browser, not with an agent.
 
+## 2026-12-22: an agent connects itself, `/connect.md`
+
+`/connect.md` leads a language model through adding the MCP server, taking
+the skills and proving both, with the prompts for it. `/welcome` shows the
+prompt with a button that copies it (decision 125, determination JM). The
+commands without a key were run with Claude Code 2.1.356 and Codex 0.179.0
+against a local viewer, Claude Code reported "Connected". No agent has
+followed the page in a conversation yet.
+
+## 2026-12-22: MCP names the related pages
+
+`read_page` gives under `related` the pages the reading page shows below
+its text, up to three of the same bundle (decision 124, determination JL).
+The viewer hands them in as the option `related` of the MCP server. It was
+tested with the client of the SDK and a ranking of the test, not with the
+model and not with an agent.
+
+## 2026-12-22: plugins without content of hidden bundles
+
+A plugin with a skill or a reference from a bundle that is hidden from the
+reader is missing for that reader, in every version that holds it (decision
+122, determination JJ). Before, only the bundle of the plugin itself counted.
+
 ## 2026-12-22: MCP offers the skills of approved plugins
 
 A client that knows the Skills extension of MCP gets the skills of the

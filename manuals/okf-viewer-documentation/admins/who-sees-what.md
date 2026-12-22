@@ -3,7 +3,7 @@ type: Guide
 title: Who sees what
 description: Which bundles guests, users and agents see, and whether guests read comments and choose a layout.
 tags: [admins, visibility, guests, access]
-generated: { by: claude-code/2.1.353, at: "2026-12-21T12:30:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T19:30:00Z" }
 ---
 
 # Open by default, hidden where you decide
@@ -51,7 +51,9 @@ For someone who may not see a bundle, it is not there. The start page,
 the folders, the search, the tags, the types, the graph and the concept
 pages leave it out. Its pages and files answer "not found", also when
 someone types their address. An agent finds nothing of it over MCP, and
-its skills are missing from the plugins. A page of another bundle that
+its plugins are missing. So is a plugin of another bundle that takes a
+skill or a reference from it, because a plugin is one download
+([Skills as plugins](../agents/plugins.md)). A page of another bundle that
 embeds one of its pages shows the embed as unresolved.
 
 Comments and ratings on a hidden bundle stay stored. Nobody

@@ -16,6 +16,8 @@ export type AgentInstructionsInput = {
   serverName: string;
   /** The address of the instructions for installing the application, or null when there are none. */
   install?: string | null;
+  /** The address of the instructions for connecting step by step, or null when there are none. */
+  connect?: string | null;
   /** The address of the instructions for loading plugins, or null when there are none. */
   plugins?: string | null;
   /** Whether the MCP server also serves reading without a key, as a guest; false by default. */
@@ -29,11 +31,30 @@ export function keyVariable(serverName: string): string {
   return `${serverName.toUpperCase().replace(/[^A-Z0-9]+/g, "_")}_KEY`;
 }
 
+type AddInput = {
+  serverName: string;
+  base: string;
+  /** The variable that carries the key; without it the server is added for reading as a guest. */
+  key?: string;
+};
+
+/** The command that adds the MCP server to Claude Code, for every project of the user. */
+export function claudeAdd({ serverName, base, key }: AddInput): string {
+  const header = key ? ` --header "Authorization: Bearer $${key}"` : "";
+  return `claude mcp add --scope user --transport http ${serverName} ${base}/mcp${header}`;
+}
+
+/** The command that adds the MCP server to Codex. */
+export function codexAdd({ serverName, base, key }: AddInput): string {
+  return `codex mcp add ${serverName} --url ${base}/mcp${key ? ` --bearer-token-env-var ${key}` : ""}`;
+}
+
 export function agentInstructions({
   name,
   base,
   serverName,
   install = null,
+  connect = null,
   plugins = null,
   keyless = false,
   extensions = ALL_EXTENSIONS,
@@ -73,7 +94,15 @@ through it,** and the application never changes one either: whoever
 maintains a bundle changes it where it lies.
 
 # Setting up
-
+${
+  connect
+    ? `
+If the user wants you to connect, follow \`${connect}\`: it leads you
+through the questions, the server, the skills and the check. This section
+is the short form.
+`
+    : ""
+}
 ## What you need
 
 | Detail | Value |
@@ -113,8 +142,8 @@ ${
     ? `   Without a key, Claude Code, then Codex:
 
    \`\`\`bash
-   claude mcp add --scope user --transport http ${serverName} ${base}/mcp
-   codex mcp add ${serverName} --url ${base}/mcp
+   ${claudeAdd({ serverName, base })}
+   ${codexAdd({ serverName, base })}
    \`\`\`
 
    With a key, Claude Code, for all projects of the user:
@@ -123,7 +152,7 @@ ${
 `
 }
    \`\`\`bash
-   claude mcp add --scope user --transport http ${serverName} ${base}/mcp --header "Authorization: Bearer $${key}"
+   ${claudeAdd({ serverName, base, key })}
    \`\`\`
 
    The shell inserts the key; Claude Code then keeps it in its personal
@@ -135,7 +164,7 @@ ${
    Codex:
 
    \`\`\`bash
-   codex mcp add ${serverName} --url ${base}/mcp --bearer-token-env-var ${key}
+   ${codexAdd({ serverName, base, key })}
    \`\`\`
 
    Codex then reads the key from \`${key}\` at every start.
@@ -173,7 +202,7 @@ tools write, and only comments.
 | \`list_bundles\` | at the start: which bundles are there, with title, description, page count and conformance |
 | \`search\` | find pages: by words, and by \`bundle\`, \`type\`, \`tags\` and \`current\`; its description names the bundles, types and tags there are |
 | \`bundle_overview\` | the map of a bundle: its counts, types, tags, findings, and its folders and pages in reading order |
-| \`read_page\` | read a page: the whole file with its facts (kind, type, status, trust tier, due for review, replacement, tags, links, siblings, sections); \`section\` gives one section only |
+| \`read_page\` | read a page: the whole file with its facts (kind, type, status, trust tier, due for review, replacement, tags, links, siblings, related pages, sections); \`section\` gives one section only |
 | \`read_image\` | look at one image of a page, such as a screenshot or a diagram, by its file as \`read_page\` names it under \`images\`; an SVG comes as its source |
 | \`read_skill\` | the skills of the server, instructions for one kind of task: without arguments all of them and every way to take them, with \`skill\` its instructions |
 | \`recent_changes\` | the pages changed last, of every bundle or one, with \`since\` |

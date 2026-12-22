@@ -3,7 +3,7 @@ type: Guide
 title: Skills as plugins
 description: How the skills of a bundle become plugins for Claude Code and Codex, how an admin approves them, and how an agent loads one or takes the skills over MCP.
 tags: [agents, plugins, skills, claude-code, codex]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T19:15:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T19:30:00Z" }
 ---
 
 # Instructions that travel
@@ -46,7 +46,11 @@ a plugin says that it is offered as a plugin. Before the first approval
 the page says that no plugin is released yet, and the file addresses
 below answer 404.
 
-Every approved plugin is open. No account and no key is needed.
+Every approved plugin is open. No account and no key is needed. The
+exception is a plugin with files from a bundle you hid. It is missing for
+everyone who may not see that bundle, also when only one skill or one
+reference comes from there. Make the bundle visible, or approve a version
+without that part.
 
 | Address | What it is |
 | --- | --- |

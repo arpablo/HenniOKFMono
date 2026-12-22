@@ -73,9 +73,21 @@ The rules for entries and the list of all of them are in
     "Biete dem Client an, die für ihn beste Integration zu nutzen. Zeige
     ihm was du liefern kannst. Er kann das ja dann selbst entscheiden."
     Determination JI.
+122. **No hidden content in the downloads of the plugins** (2026-12-22). A
+    plugin could hold skills or references of a bundle that is hidden from
+    the reader. Asked whether to close this gap, the user said yes.
+    Determination JJ.
 123. **Comments on a section over MCP** (2026-12-22). The user, on the list
     of what MCP cannot do yet: "Mach dann noch 3. Abschnitte kommentieren
     und 4 Verwandte Seiten nennen". Determination JK for the comments.
+124. **MCP names the related pages of a page** (2026-12-22). The user chose
+    it from the list of what MCP lacks: "Mach dann noch 3. Abschnitte
+    kommentieren und 4 Verwandte Seiten nennen". `read_page` gives the
+    pages the viewer shows below the text. Determination JL.
+125. **A page with which an agent connects itself** (2026-12-22). The user
+    wanted a page an agent reads to load the MCP server and the skills, as
+    `/install.md` does for installing, with the prompt for the agent, and
+    built into the intro page. Determination JM.
 
 ## Determined by Claude, confirmed
 
@@ -284,6 +296,36 @@ On 2026-12-08, confirmed with decision 47:
   page, since the agent would not notice. The `url` of every comment leads
   to its place. A single paragraph, table or image cannot be chosen: its id
   is a hash the renderer makes, which `read_page` does not name.
+- **JL. `related` in `read_page`** (2026-12-22, unconfirmed). Decision 124.
+  No tool of its own (decision 81): the list is short, and an agent that
+  has read a page needs it then. The pages are exactly those of the reading
+  page (JC), so the previous and the next page are left out here too; an
+  agent finds them under `siblings`. Each has route, title, description
+  and `url`. They come with `section` as well. The list is empty without
+  the model, and a failure of the ranking never fails the read. The skill
+  tells the agent that a program chose them, not the author.
+- **JM. `/connect.md`** (2026-12-22, unconfirmed). Decision 125. A page of
+  its own (`src/lib/connect-guide.ts`), open and English, because
+  `/agents.md` is the reference for working with the viewer. It leads
+  through check, questions, key, server, restart, skills and proof. It holds
+  two prompts, since a server added now is often ready only in a new
+  session: one for the start, one that goes on with step 6. The skills come
+  with the server, a plugin only when the user wants one and the reader sees
+  one. The commands stand once, as `claudeAdd` and `codexAdd` in
+  `@okfmono/okf-mcp/agents`. On `/welcome` the section stands above the one
+  about installing, and the button "For AI agents", which opened
+  `/agents.md`, became "Connect your AI" and leads to it. `/agents.md` stays
+  linked in the role of the agent.
+- **JJ. A plugin follows every bundle its files come from** (2026-12-22,
+  unconfirmed). Decision 122. A plugin is missing for a reader who may not
+  see one of these bundles, from the page, the marketplace, the
+  instructions, the descriptor and every download. It is missing whole: the
+  archive is what the admin approved, named by its digest, so a second one
+  without the hidden part would need an approval of its own. The bundles are
+  those of the stored sources of a version, so an earlier version is checked
+  by its own sources. MCP serves each skill alone and keeps leaving out only
+  the hidden ones (JH), and names the way to the plugins only while the
+  reader sees a plugin. Releases approved before need no new approval.
 - **JI. The tool `read_skill`** (2026-12-22, unconfirmed). Decision 121,
   which replaces "no tool imitates it" of JH. The server does not guess the
   client by its name or its capabilities: every client gets the extension,

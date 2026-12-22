@@ -32,6 +32,7 @@ import { SETTINGS_PATH } from "../lib/addresses";
 import { loadLibrary } from "../lib/load";
 import { scopeOptions } from "../lib/search-scope";
 import { shellDefaults } from "../lib/shell";
+import { CONNECT_PATH } from "../lib/connect-guide";
 import { INSTALL_PATH } from "../lib/install-guide";
 import { INSTALL_SECTION, WELCOME_PATH } from "../lib/welcome";
 
@@ -53,6 +54,7 @@ export async function generateMetadata(): Promise<Metadata> {
       types: {
         "text/markdown": [
           { url: "/llms.txt", title: "Orientation for language models" },
+          { url: CONNECT_PATH, title: "Connect an AI agent to this viewer" },
           { url: INSTALL_PATH, title: "Install this viewer on your own computer" },
         ],
       },

@@ -24,13 +24,14 @@
 | `src/lib/shell.ts` | the texts of the shell without a custom variant: `shellDefaults` |
 | `src/lib/welcome.ts` | the fixed parts of the welcome page: `WELCOME_PATH`, `WELCOME_COOKIE`, `WELCOME_COOKIE_VALUE`, `WELCOME_COOKIE_MAX_AGE`, `END_IMAGE`, `TIERS`, `CHAPTERS`, `ROLES`, `FIGURES`, `GROUPS`, `INSTALL_SECTION`, `named`, `parts` |
 | `src/proxy.ts` | rewrites legacy plugin files and handles the first visit: `proxy` leads `/` to `/welcome` once and sets `okf-welcome`; `isPageRequest`, `config` |
+| `src/lib/connect-guide.ts`, `src/app/connect.md/route.ts` | the instructions with which a language model connects itself to the viewer: `CONNECT_PATH`, `SERVER_NAME`, `connectPrompt`, `connectGuide` |
 | `src/lib/install-guide.ts`, `src/app/install.md/route.ts` | the instructions with which a language model installs a viewer: `INSTALL_PATH`, `REPOSITORY`, `IMAGE`, `installPrompt`, `installGuide` |
 | `src/components/copy-prompt.tsx` | `CopyPrompt`, a sentence for a language model with a button that copies it (client) |
 | `src/components/welcome-motion.tsx` | `WelcomeMotion`, the motion of the welcome page (client) |
 | `src/lib/contract.ts` | the list of routes and the descriptions for agents: `ROUTES`, `contract` |
 | `src/lib/concept.ts` | where `/concept/<id>` leads: `conceptChoice` |
 | `src/components/plugin-install.tsx` | `SharePlugin` and `PluginInstall` for sharing the current link and choosing an installation guide |
-| `src/lib/release-store.ts` | `releaseFiles` for the verified inventory and previews, SQLite release snapshots, selection, retention, audit and catalog |
+| `src/lib/release-store.ts` | `releaseFiles` for the verified inventory and previews, `sourceBundles` and `versionBundles` for the bundles a version was made from, SQLite release snapshots, selection, retention, audit and catalog |
 | `src/lib/release-admin.ts`, `src/app/settings/plugins/{page.tsx,actions.ts}` | review, approval and lifecycle changes with session and origin checks |
 | `src/lib/published-plugins.ts`, `src/app/plugins/[file]/[version]/[artifact]/route.ts` | approved listings, `pluginLanding`, catalogs and ZIP downloads |
 | `src/app/plugins/[file]/page.tsx`, `install.json/route.ts`, `install.md/route.ts` | approved plugin page and installation documents |
@@ -41,7 +42,7 @@
 | `test/published-skills.test.ts` | the skills over MCP with the client of the SDK: approval, digests, visibility, one copy per skill |
 | `test/plugin-mcp.test.ts` | offline references, live reads, stale index and revocation |
 | `test/mcp-public.test.ts` | MCP without a key sees only the bundles a guest sees |
-| `test/plugin-visibility.test.ts` | an approved plugin of a hidden bundle missing from the list, the marketplace and the files for a guest, there for a user |
+| `test/plugin-visibility.test.ts` | an approved plugin of a hidden bundle, or with a skill or reference from one, missing from the list, the marketplace and the files for a guest, there for a user |
 | `test/reading.test.tsx` | a page in the reading view: embeds, hazards, also of another bundle, and how often a request reads bundle, outline and files |
 | `test/related.test.ts` | which pages may stand below a page as related, and how they are listed |
 | `test/plugin-server.test.ts` | opt-in HTTP and browser checks on the standalone build |
@@ -58,7 +59,7 @@
 | `src/components/reading-page.tsx` | `ReadingPage` in `ReadingLayout`, with the bar of the bundle (its title leading to its start page, the choice of maps) and its folders above the contents, the type and the tags of a page under its title, one row with every action of the page, and a place for the comments |
 | `src/components/embeds.tsx` | `embedder`, which sets the embeds of a page in for the renderer |
 | `src/lib/reading.ts` | what the reading view of a page needs, once per request: the views of its bundles, the sources of its pages, the moment, the concepts it takes in (`Reading`, `prepareReading`, `embeddedText`) |
-| `src/lib/related.ts` | the related pages below the text of a page, up to three of its bundle (`relatedPages`, `RELATED_PAGES`) |
+| `src/lib/related.ts` | the related pages of a page, up to three of its bundle: as rows for MCP, and as the reading page lists them below the text (`relatedRows`, `relatedPages`, `RELATED_PAGES`) |
 | `src/lib/embed-view.ts` | the view of the embeds a reader chose, from the cookie `okf-embeds` |
 | `src/components/hazards.tsx` | `PageHazards`, the hazards of a concept as boxes above its body |
 | `src/app/bundles/[slug]/hazards/page.tsx` | the hazards of a bundle with the concepts each applies to |

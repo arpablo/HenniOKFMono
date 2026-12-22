@@ -78,6 +78,8 @@ type Row = {
   state: "published" | "deprecated" | "withdrawn" | "renamed";
   successor: string | null;
   definition: string;
+  /** The digest of every page the files were made from, by `<bundle>/<file>`, as JSON. */
+  sources: string;
   fingerprint: string;
   pluginHash: string;
   pluginSize: number;
@@ -96,7 +98,7 @@ export function releaseView(db: DB) {
   const config = settings(db);
   const rows = db
     .prepare(
-      `SELECT r.seq,id,version,state,successor,definition,fingerprint,pluginHash,pluginSize,marketHash,marketSize ${selected} ORDER BY id`,
+      `SELECT r.seq,id,version,state,successor,definition,sources,fingerprint,pluginHash,pluginSize,marketHash,marketSize ${selected} ORDER BY id`,
     )
     .all() as Row[];
   const history = db
@@ -132,6 +134,21 @@ export function releaseView(db: DB) {
         .map((r) => [r.id, r.successor]),
     ),
   };
+}
+
+/** The slugs of the bundles a version was made from, by its stored sources. */
+export function sourceBundles(sources: string): Set<string> {
+  const files = Object.keys(JSON.parse(sources) as Record<string, string>);
+  return new Set(files.map((file) => file.slice(0, file.indexOf("/"))));
+}
+
+/** The bundles of one version, which may differ from those of the selected one; null when unknown. */
+export function versionBundles(db: DB, id: string, version: string): Set<string> | null {
+  const sources = db
+    .prepare("SELECT sources FROM releases WHERE id=? AND version=?")
+    .pluck()
+    .get(id, version) as string | undefined;
+  return sources === undefined ? null : sourceBundles(sources);
 }
 
 function checked(bytes: Buffer, digest: string) {
