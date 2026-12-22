@@ -88,6 +88,10 @@ The rules for entries and the list of all of them are in
     wanted a page an agent reads to load the MCP server and the skills, as
     `/install.md` does for installing, with the prompt for the agent, and
     built into the intro page. Determination JM.
+126. **A hidden bundle that left the library stays hidden in the plugins**
+    (2026-12-22). With the bundle gone from the library, plugins with its
+    content were offered to everyone again. Asked whether to fix it, the
+    user said yes. Determination JN.
 
 ## Determined by Claude, confirmed
 
@@ -316,6 +320,15 @@ On 2026-12-08, confirmed with decision 47:
   about installing, and the button "For AI agents", which opened
   `/agents.md`, became "Connect your AI" and leads to it. `/agents.md` stays
   linked in the role of the agent.
+- **JN. A release keeps the directories of its bundles** (2026-12-22,
+  unconfirmed). Decision 126. `visibility.json` names a bundle by its
+  directory and keeps the level of one that left the library, but a release
+  knew only the slug. An approval now stores the directory of every source
+  bundle (column `bundles`), and the scope of the reader judges that. So a
+  plugin of a visible bundle still outlives its bundle, and a new slug
+  changes nothing. A release approved before has no directories: a bundle of
+  it that is not in the library counts as hidden from all but the admins.
+  The column is added with the next change of the store.
 - **JJ. A plugin follows every bundle its files come from** (2026-12-22,
   unconfirmed). Decision 122. A plugin is missing for a reader who may not
   see one of these bundles, from the page, the marketplace, the

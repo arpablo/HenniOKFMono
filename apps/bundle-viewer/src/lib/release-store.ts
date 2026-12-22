@@ -44,7 +44,7 @@ export function withReleases<T>(file: string, write: boolean, run: (db: DB) => T
         seq INTEGER PRIMARY KEY, id TEXT NOT NULL, version TEXT NOT NULL,
         fingerprint TEXT NOT NULL, sources TEXT NOT NULL, definition TEXT NOT NULL,
         files TEXT, plugin BLOB, marketplace BLOB, pluginHash TEXT NOT NULL, marketHash TEXT NOT NULL,
-        pluginSize INTEGER NOT NULL, marketSize INTEGER NOT NULL, UNIQUE(id,version)
+        pluginSize INTEGER NOT NULL, marketSize INTEGER NOT NULL, bundles TEXT, UNIQUE(id,version)
       );
       CREATE TABLE IF NOT EXISTS previews (
         pluginHash TEXT PRIMARY KEY, textHash TEXT NOT NULL
@@ -57,12 +57,18 @@ export function withReleases<T>(file: string, write: boolean, run: (db: DB) => T
         revision INTEGER PRIMARY KEY, actor TEXT NOT NULL, at TEXT NOT NULL,
         action TEXT NOT NULL,id TEXT,version TEXT,digest TEXT,detail TEXT
       );`);
+      if (!storesBundles(db)) db.exec("ALTER TABLE releases ADD COLUMN bundles TEXT");
     }
     return run(db);
   } finally {
     db.close();
   }
 }
+
+/** Whether the store has the column `bundles`: one from before gets it with its next change. */
+const storesBundles = (db: DB) =>
+  (db.pragma("table_info(releases)") as { name: string }[]).some((c) => c.name === "bundles");
+const bundlesColumn = (db: DB) => (storesBundles(db) ? "r.bundles" : "NULL AS bundles");
 
 type Settings = {
   revision: number;
@@ -80,6 +86,8 @@ type Row = {
   definition: string;
   /** The digest of every page the files were made from, by `<bundle>/<file>`, as JSON. */
   sources: string;
+  /** The directory of every bundle of `sources`, by slug, as JSON; null in an older release. */
+  bundles: string | null;
   fingerprint: string;
   pluginHash: string;
   pluginSize: number;
@@ -98,7 +106,7 @@ export function releaseView(db: DB) {
   const config = settings(db);
   const rows = db
     .prepare(
-      `SELECT r.seq,id,version,state,successor,definition,sources,fingerprint,pluginHash,pluginSize,marketHash,marketSize ${selected} ORDER BY id`,
+      `SELECT r.seq,id,version,state,successor,definition,sources,${bundlesColumn(db)},fingerprint,pluginHash,pluginSize,marketHash,marketSize ${selected} ORDER BY id`,
     )
     .all() as Row[];
   const history = db
@@ -136,19 +144,26 @@ export function releaseView(db: DB) {
   };
 }
 
-/** The slugs of the bundles a version was made from, by its stored sources. */
-export function sourceBundles(sources: string): Set<string> {
-  const files = Object.keys(JSON.parse(sources) as Record<string, string>);
-  return new Set(files.map((file) => file.slice(0, file.indexOf("/"))));
+/**
+ * The bundles a version was made from: the slug and the source-qualified
+ * directory, by which the visibility is kept. The directory is null in a
+ * version approved before it was stored.
+ */
+export type SourceBundles = ReadonlyMap<string, string | null>;
+
+export function sourceBundles(row: Pick<Row, "sources" | "bundles">): SourceBundles {
+  const directories = JSON.parse(row.bundles ?? "{}") as Record<string, string>;
+  const files = Object.keys(JSON.parse(row.sources) as Record<string, string>);
+  const slugs = files.map((file) => file.slice(0, file.indexOf("/")));
+  return new Map(slugs.map((slug) => [slug, directories[slug] ?? null]));
 }
 
 /** The bundles of one version, which may differ from those of the selected one; null when unknown. */
-export function versionBundles(db: DB, id: string, version: string): Set<string> | null {
-  const sources = db
-    .prepare("SELECT sources FROM releases WHERE id=? AND version=?")
-    .pluck()
-    .get(id, version) as string | undefined;
-  return sources === undefined ? null : sourceBundles(sources);
+export function versionBundles(db: DB, id: string, version: string): SourceBundles | null {
+  const row = db
+    .prepare(`SELECT sources,${bundlesColumn(db)} FROM releases r WHERE id=? AND version=?`)
+    .get(id, version) as Pick<Row, "sources" | "bundles"> | undefined;
+  return row ? sourceBundles(row) : null;
 }
 
 function checked(bytes: Buffer, digest: string) {
@@ -246,8 +261,8 @@ function writeChange(db: DB, actor: string, base: string, expected: number, chan
       sha256(Buffer.from(texts)),
     );
     db.prepare(
-      `INSERT INTO releases(id,version,fingerprint,sources,definition,files,plugin,marketplace,pluginHash,marketHash,pluginSize,marketSize)
-        VALUES(?,?,?,?,?,?,?,?,?,?,?,?)`,
+      `INSERT INTO releases(id,version,fingerprint,sources,definition,files,plugin,marketplace,pluginHash,marketHash,pluginSize,marketSize,bundles)
+        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)`,
     ).run(
       r.id,
       r.version,
@@ -261,6 +276,7 @@ function writeChange(db: DB, actor: string, base: string, expected: number, chan
       r.marketplace.sha256,
       r.plugin.bytes.length,
       r.marketplace.bytes.length,
+      JSON.stringify(r.sourceBundles),
     );
     db.prepare(
       `INSERT INTO selection VALUES(?,?,'published',NULL) ON CONFLICT(id) DO UPDATE SET version=excluded.version,state='published',successor=NULL`,
