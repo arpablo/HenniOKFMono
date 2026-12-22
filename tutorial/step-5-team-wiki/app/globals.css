@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "@okfmono/okf-react/styles.css";
+@import "@okfmono/okf-styles/fonts.css";
+/* The pages of accounts and comments use classes of Tailwind CSS too. */
+@source "../../../packages/okf-next/src";
+
+/* The look of the wiki: a warm ground and green in place of the blue of the viewer. */
+@theme {
+  --color-okf-canvas: oklch(98.5% 0.006 95);
+  --color-okf-surface: oklch(95.5% 0.012 95);
+  --color-okf-line: oklch(88% 0.014 95);
+  --color-okf-accent: oklch(46% 0.1 155);
+  --color-okf-accent-hover: oklch(38% 0.09 155);
+  --color-okf-accent-soft: oklch(93% 0.04 155);
+}
+
+@layer base {
+  body {
+    background: var(--color-okf-canvas);
+    color: var(--color-okf-text);
+    font-family: var(--font-okf-body);
+  }
+  h1,
+  h2 {
+    font-family: var(--font-okf-display);
+    color: var(--color-okf-ink);
+  }
+}

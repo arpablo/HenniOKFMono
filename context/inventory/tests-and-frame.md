@@ -84,6 +84,7 @@
 | `tutorial/step-2-search/test/library.test.ts` | `sync` and `search` of the tutorial, a source that is gone, a wrong `wiki.json` |
 | `tutorial/step-3-read/test/website.test.tsx` | the pages of the website of the tutorial, rendered on the server: start page, reading page, search, media, addresses without a page |
 | `tutorial/step-4-agents/test/agents.test.ts` | the command `mcp` of the tutorial with a client over stdio: sync, search, a page with its address, a page that changed |
+| `tutorial/step-5-team-wiki/test/website.test.tsx` | the team wiki with real accounts: a guest is sent to sign in, a member reads and comments, only an admin sees the users, an agent answers over `/mcp` |
 | `tests/package-graph.test.ts` | `context/package-graph.md` against the imports and every `package.json` |
 | `tests/manuals.test.ts` | every bundle of `manuals/`: OKF 0.3, no finding, complete front matter, every page in its `index.md` |
 | `tests/pipeline.test.tsx` | from a directory of bundles to a rendered page |
