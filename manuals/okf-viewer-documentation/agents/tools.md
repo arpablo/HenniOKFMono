@@ -28,7 +28,7 @@ tool does a whole step. Here is every one of them.
 | `bundle_maps` | the maps of a bundle with their entries in order and nested |
 | `bundle_hazards` | the hazards of a bundle, the gravest first, each with its level and the pages it applies to |
 
-These ten tools only read. A page is addressed by the slug of its bundle and
+These eleven tools only read. A page is addressed by the slug of its bundle and
 its **route**, as `search` and `bundle_overview` give it; the start page
 of a bundle has the empty route.
 
