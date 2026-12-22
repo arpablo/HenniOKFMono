@@ -1,6 +1,6 @@
 # Check on every push and pull request: Prettier, ESLint, types, Vitest,
 # then the browser tests of the application in Chromium.
-# The tests need no other repository.
+# The tests need no other repository. A release runs it too (release.yml).
 name: Check
 
 on:
@@ -8,9 +8,12 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  workflow_call:
 
 concurrency:
-  group: check-${{ github.ref }}
+  # Called by a release, the name is that of the release, so that a push to
+  # main does not cancel its check.
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:

@@ -1,0 +1,199 @@
+# A release: the checks on Linux and on Windows, the image for amd64 and
+# arm64, and then, only when all of it is green, the image with the number
+# of the version and the release on GitHub with its files.
+#
+# Start it by hand ("Actions", "Release", "Run workflow") with the number of
+# the version, such as 0.1.0: the tag v0.1.0 is made at the end, on the
+# commit that was tested. A pushed tag v0.1.0 starts it as well. Without a
+# number it is a rehearsal: everything runs, but no tag, no named image and
+# no release is made. Only the images without a tag reach the registry.
+#
+# The tag "latest" of the image stays with the workflow "Image": it follows
+# main, not the releases.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+    branches: [release-workflow]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version, such as 0.1.0 (empty: a rehearsal that publishes nothing)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    name: Version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      commit: ${{ steps.version.outputs.commit }}
+      built_at: ${{ steps.version.outputs.built_at }}
+      image: ${{ steps.version.outputs.image }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Determine version and name
+        id: version
+        env:
+          INPUT: ${{ inputs.version }}
+        run: |
+          version="${INPUT#v}"
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then version="${GITHUB_REF_NAME#v}"; fi
+          if [ -n "$version" ]; then
+            if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+              echo "::error::\"$version\" is not a version such as 0.1.0 or 0.2.0-rc.1"
+              exit 1
+            fi
+            if ! git merge-base --is-ancestor HEAD origin/main; then
+              echo "::error::A release is made from a commit of main only"
+              exit 1
+            fi
+            tagged=$(git rev-parse -q --verify "refs/tags/v$version^{commit}" || true)
+            if [ -n "$tagged" ] && [ "$tagged" != "$(git rev-parse HEAD)" ]; then
+              echo "::error::The tag v$version exists already, on another commit"
+              exit 1
+            fi
+          fi
+          {
+            echo "version=$version"
+            echo "commit=$(git rev-parse --short HEAD)"
+            echo "built_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            # The registry takes only lowercase names.
+            echo "image=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/okf-bundle-viewer"
+          } >> "$GITHUB_OUTPUT"
+          echo "${version:-Rehearsal, nothing is published}" >> "$GITHUB_STEP_SUMMARY"
+
+  linux:
+    name: Linux
+    needs: version
+    uses: ./.github/workflows/check.yml
+
+  windows:
+    name: Windows
+    needs: version
+    uses: ./.github/workflows/windows.yml
+
+  # Each architecture on a runner of its own kind, so that nothing is
+  # emulated and the check starts the very image that is published.
+  image:
+    name: Image ${{ matrix.arch }}
+    needs: version
+    strategy:
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-latest
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      amd64: ${{ steps.digest.outputs.amd64 }}
+      arm64: ${{ steps.digest.outputs.arm64 }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/Dockerfile
+          platforms: linux/${{ matrix.arch }}
+          load: true
+          build-args: |
+            COMMIT=${{ needs.version.outputs.commit }}
+            BUILT_AT=${{ needs.version.outputs.built_at }}
+          tags: okf-bundle-viewer:check
+      - run: docker/check-image.sh okf-bundle-viewer:check
+      - name: Start with the Compose file for a computer
+        env:
+          OKF_IMAGE: okf-bundle-viewer:check
+          OKF_SETUP_TOKEN: only-for-this-check
+          OKF_PORT: "3002"
+        run: |
+          docker compose -f docker/compose.local.yml up -d
+          curl -sS --fail -o /dev/null --retry 30 --retry-delay 2 --retry-all-errors \
+            http://localhost:3002/bundles/fina-s1
+      # Without a tag: only the job "publish" gives it a name.
+      - name: Push without a tag
+        id: push
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/Dockerfile
+          platforms: linux/${{ matrix.arch }}
+          build-args: |
+            COMMIT=${{ needs.version.outputs.commit }}
+            BUILT_AT=${{ needs.version.outputs.built_at }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ needs.version.outputs.commit }}
+            org.opencontainers.image.version=${{ needs.version.outputs.version }}
+          outputs: type=image,name=${{ needs.version.outputs.image }},push-by-digest=true,name-canonical=true,push=true
+      - id: digest
+        run: echo "${{ matrix.arch }}=${{ steps.push.outputs.digest }}" >> "$GITHUB_OUTPUT"
+
+  publish:
+    name: Publish
+    needs: [version, linux, windows, image]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      packages: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      IMAGE: ${{ needs.version.outputs.image }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Put the files of the release together
+        run: docker/release-files.sh "${VERSION:-0.0.0-rehearsal}" "$IMAGE" "$RUNNER_TEMP/release"
+      - name: Name the image
+        env:
+          AMD64: ${{ needs.image.outputs.amd64 }}
+          ARM64: ${{ needs.image.outputs.arm64 }}
+        run: |
+          tags=(--tag "$IMAGE:${VERSION:-rehearsal}")
+          # 0.1 follows the newest 0.1.x, but no preview such as 0.2.0-rc.1.
+          if [ -n "$VERSION" ] && [[ "$VERSION" != *-* ]]; then
+            tags+=(--tag "$IMAGE:${VERSION%.*}")
+          fi
+          if [ -z "$VERSION" ]; then tags+=(--dry-run); fi
+          docker buildx imagetools create "${tags[@]}" "$IMAGE@$AMD64" "$IMAGE@$ARM64"
+      - name: Make the release
+        if: needs.version.outputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          files=("$RUNNER_TEMP"/release/*.zip)
+          # Made on the page "Releases" before, its text stays as it is.
+          if gh release view "v$VERSION" > /dev/null 2>&1; then
+            gh release upload "v$VERSION" "${files[@]}" --clobber
+            exit 0
+          fi
+          options=(--title "OKF Viewer $VERSION" --target "$GITHUB_SHA" --generate-notes)
+          options+=(--notes-file "$RUNNER_TEMP/release/notes.md")
+          if [[ "$VERSION" == *-* ]]; then options+=(--prerelease); fi
+          gh release create "v$VERSION" "${files[@]}" "${options[@]}"
