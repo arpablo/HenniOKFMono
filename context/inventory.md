@@ -231,7 +231,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `src/lib/library-file.ts` | the library file, with `unusable` when it cannot be taken as a whole: `LibraryFile`, `parseLibraryFile` |
 | `src/lib/folders.ts` | folders: `FOLDER_LIMITS`, `Folder`, `outlineFolders`, `checkFolders`, `FolderTree`, `wayText`, `flat` |
 | `src/lib/folder-store.ts` | the folders of `library.json` as the admin changes them, and the uploaded cover images: `FolderRejected`, `FOLDER_IMAGES`, `FOLDER_IMAGE_BYTES`, `storedFolders`, `createFolder`, `renameFolder`, `describeFolder`, `moveFolder`, `setFolderBundles`, `removeFolderBundle`, `setFolderImage`, `removeFolderImage`, `deleteFolder`, `TITLE_LENGTH`, `setLibraryTitle` |
-| `src/lib/library.ts` | the library and its index: `FolderImage`, `ReadRun`, `LibraryState`, `WAIT_MS`, `RETAIN_MS`, `configureReading`, `currentLibrary`, `readNow`, `readChange`, `resetLibrary` |
+| `src/lib/library.ts` | the library and its index: `FolderImage`, `ReadRun`, `LibraryState`, `WAIT_MS`, `RETAIN_MS`, `configureReading`, `currentLibrary`, `readNow`, `readChange`, `buildingSince`, `resetLibrary` |
 | `src/lib/index-builder.ts` | the build of the index in a worker thread: `IndexBuild`, `IndexBuilder`, `buildInWorker` |
 | `src/lib/index-worker.ts` | the code of that thread |
 | `src/lib/extensions.ts` | the extensions the admin left on, in `extensions.json` of the data directory: `ExtensionRejected`, `initialExtensions` (`OKF_EXTENSIONS`), `readExtensions`, `switchExtension`, `readExtensionsNow`, `extensionActive`, `extensionsKey` |

@@ -13,6 +13,14 @@ backup. Both backups note each run in `backup-state.json`
 (`src/lib/backup.ts` reads it), and `/status` shows it. Priority 8 of
 `Optimierungen.md`, decision 115, determinations IY and IZ.
 
+## 2026-12-22: the status page shows a build of the index
+
+While a new index is being built, the first row of the reading on
+`/status` says since when, and that everyone reads the last version until
+then (`buildingSince()` in `library.ts`). It does not reload by itself.
+The user agreed to the row. Priority 4 of `Optimierungen.md`,
+decision 116.
+
 ## 2026-12-22: more browsers, a Git source and load tests
 
 The browser tests run in Firefox and WebKit too (`OKF_BROWSER`), and
@@ -43,8 +51,8 @@ sources. The index, the sources and the state change together. An action
 of the admin and "Read now" wait for the new version. During the rebuild
 of a synthetic bundle of 5,000 pages the longest request for a reading page
 took 1.3 s instead of 7.9 s (one machine). First step of priority 4 of
-`Optimierungen.md`, decision 115, determination IQ. Open: the progress on
-the status page, a valid index reused at a start.
+`Optimierungen.md`, decision 115, determination IQ. Open: a valid
+index reused at a start.
 
 ## 2026-12-22: a page opens with less work
 
