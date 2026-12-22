@@ -1,8 +1,22 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
+import { baseAddress } from "@okfmono/okf-next/contract";
+import { CopyPrompt } from "../../components/copy-prompt";
 import { WelcomeMotion } from "../../components/welcome-motion";
 import { getTexts } from "../../i18n/server";
-import { CHAPTERS, END_IMAGE, FIGURES, ROLES, TIERS, parts } from "../../lib/welcome";
+import { INSTALL_PATH, installPrompt } from "../../lib/install-guide";
+import {
+  CHAPTERS,
+  END_IMAGE,
+  FIGURES,
+  GROUPS,
+  INSTALL_SECTION,
+  ROLES,
+  TIERS,
+  named,
+  parts,
+} from "../../lib/welcome";
 import "./welcome.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -17,8 +31,9 @@ const BEFORE_PAINT = `document.documentElement.classList.add("welcome-js")`;
  * The welcome page, the landing page of the OKF Viewer, open without signing
  * in. The start page leads a browser here on its first visit (`src/proxy.ts`),
  * and the info sign in the header leads here. Fixed texts and images: the
- * stage, the choice of a role, the chapters as cards, the figures and the
- * end. Colours, fonts and corners come from the style variant that applies.
+ * stage, the choice of a role, the chapters as cards, the figures, the list
+ * of every feature, the sentence with which a language model installs a
+ * viewer, and the end. Colours, fonts and corners come from the style variant that applies.
  * The motion comes from the styles and `WelcomeMotion` and is gone without
  * JavaScript or with `prefers-reduced-motion`.
  */
@@ -28,6 +43,10 @@ export default async function Welcome() {
   // The page speaks of the application, not of the library it shows.
   const name = t.app.title;
   const band = parts(w.band);
+  const sent = await headers();
+  const base = baseAddress(
+    new Request(`http://${sent.get("host") ?? "localhost"}`, { headers: new Headers(sent) }),
+  );
 
   return (
     <div className="welcome">
@@ -77,6 +96,10 @@ export default async function Welcome() {
             <a href="#welcome-chapters" className="welcome-button welcome-button--quiet">
               <ArrowDownIcon />
               {w.tour}
+            </a>
+            <a href={`#${INSTALL_SECTION}`} className="welcome-button welcome-button--quiet">
+              <DownloadIcon />
+              {w.toInstall}
             </a>
             <a href="/agents.md" className="welcome-button welcome-button--quiet">
               <SparkIcon />
@@ -260,6 +283,76 @@ export default async function Welcome() {
         })}
       </section>
 
+      <section className="welcome-all" aria-labelledby="welcome-all-title">
+        <header className="welcome-head" data-welcome-appear>
+          <h2 id="welcome-all-title" className="welcome-h2">
+            {w.allTitle}
+          </h2>
+          <p className="welcome-sentence">{w.allText}</p>
+        </header>
+        {GROUPS.map((id) => {
+          const group = w.groups[id];
+          return (
+            <section
+              key={id}
+              className="welcome-group"
+              aria-labelledby={`welcome-group-${id}`}
+              data-group={id}
+            >
+              <div>
+                <h3 id={`welcome-group-${id}`} className="welcome-group__title">
+                  {group.title}
+                </h3>
+                {"note" in group && <p className="welcome-group__note">{group.note}</p>}
+              </div>
+              <dl className="welcome-group__items">
+                {named(group.items).map((item) => (
+                  <div key={item.name}>
+                    <dt>{item.name}</dt>
+                    <dd>{item.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          );
+        })}
+      </section>
+
+      <section
+        id={INSTALL_SECTION}
+        className="welcome-install"
+        aria-labelledby="welcome-install-title"
+      >
+        <div className="welcome-install__card" data-welcome-appear>
+          <div>
+            <h2 id="welcome-install-title" className="welcome-h2">
+              {w.install.title}
+            </h2>
+            <p className="welcome-sentence">{w.install.text}</p>
+          </div>
+          <CopyPrompt
+            text={installPrompt(w.install.prompt, base)}
+            t={{
+              label: w.install.label,
+              copy: w.install.copy,
+              copied: w.install.copied,
+              manual: w.install.manual,
+            }}
+          />
+          <ol className="welcome-install__steps">
+            {named(w.install.steps).map((step) => (
+              <li key={step.name}>
+                <strong>{step.name}</strong> {step.text}
+              </li>
+            ))}
+          </ol>
+          <a href={INSTALL_PATH} className="welcome-role-panel__guide">
+            {w.install.guide}
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+
       <section className="welcome-end" aria-labelledby="welcome-end-title">
         <div className="welcome-end__image" data-welcome-appear>
           <img src={END_IMAGE} alt={w.endAlt} width={720} height={480} loading="lazy" />
@@ -299,6 +392,15 @@ function ArrowDownIcon() {
   return (
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" {...LINE}>
       <path d="M12 4v16M6 14l6 6 6-6" />
+    </svg>
+  );
+}
+
+/** An arrow into a tray: to the section about installing. */
+function DownloadIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" {...LINE}>
+      <path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3" />
     </svg>
   );
 }

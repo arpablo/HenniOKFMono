@@ -3,7 +3,7 @@ type: Guide
 title: Extensions
 description: Switching on and off what the viewer does beyond plain OKF, such as maps, skills as plugins, hazards, embeds and the OKF Structured Concept Profile.
 tags: [admins, extensions, maps, hazards, embeds, plugins, scp]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1, at: "2026-12-22T08:00:00Z" }
 ---
 
 # Plain OKF, plus five switches
@@ -35,7 +35,9 @@ see of them.
 
 The gear, then **Extensions**, lists the five with their state. The
 button of an extension switches it off or on. Every extension is on until
-you switch it off.
+you switch it off, unless the setting `OKF_EXTENSIONS` of the installation
+names those that start on. Once you switch one here, your choice counts
+and the setting no longer does.
 
 ![The extensions with their switches](../images/extensions.png)
 

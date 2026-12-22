@@ -30,6 +30,7 @@ import { approveAll } from "./plugin-approve";
 import { contract } from "../src/lib/contract";
 import {
   ExtensionRejected,
+  initialExtensions,
   extensionActive,
   readExtensions,
   switchExtension,
@@ -963,6 +964,14 @@ describe("the extensions", () => {
       "scp",
     ]);
     expect(() => switchExtension(config, "nothing", false)).toThrow(ExtensionRejected);
+    // Until the admin switches one, OKF_EXTENSIONS says which are on.
+    expect(extensionList(initialExtensions({ OKF_EXTENSIONS: "Hazards, maps,later" }))).toEqual(
+      ["maps", "hazards"],
+    );
+    expect(initialExtensions({ OKF_EXTENSIONS: "none" }).size).toBe(0);
+    for (const value of [undefined, "", " , ", "later"]) {
+      expect(initialExtensions({ OKF_EXTENSIONS: value }).size).toBe(5);
+    }
     // A file that says nothing usable leaves every extension on.
     fs.writeFileSync(path.join(dir, "data", "extensions.json"), "{ not json");
     expect(readExtensions(config).size).toBe(5);

@@ -32,6 +32,8 @@ export type ContractOptions = {
   pages: (base: string) => LlmsTxtSection["links"];
   /** The name of the MCP server in the configuration of an agent. */
   serverName: string;
+  /** The path of the instructions for installing the application, when it offers them. */
+  installPath?: string;
   /** The path of the instructions for loading plugins, when the application offers plugins. */
   pluginsPath?: string;
   /** The extensions that are on (`@okfmono/okf/extensions`); all of them by default. */
@@ -94,6 +96,9 @@ export function contractRoutes(options: ContractOptions) {
             name: options.name,
             base: baseAddress(request),
             serverName: options.serverName,
+            install: options.installPath
+              ? `${baseAddress(request)}${options.installPath}`
+              : null,
             plugins: options.pluginsPath
               ? `${baseAddress(request)}${options.pluginsPath}`
               : null,

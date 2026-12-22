@@ -89,6 +89,26 @@ test.describe("the page", () => {
     await expect(shown.locator(".welcome-yaml")).toContainText("2026-12-06");
   });
 
+  test("lists every feature and copies the sentence for a language model", async ({
+    page,
+    context,
+    baseURL,
+  }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/welcome");
+    await expect(page.locator(".welcome-group")).toHaveCount(8);
+    await page.getByRole("link", { name: "Install it" }).click();
+    await expect(page.locator(".welcome-prompt__text")).toContainText(`${baseURL}/install.md`);
+    await page.getByRole("button", { name: "Copy" }).click();
+    await expect(page.locator(".welcome-prompt [role=status]")).toHaveText("Copied.");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("/install.md");
+    await expect(page.getByRole("link", { name: "Read the instructions" })).toHaveAttribute(
+      "href",
+      "/install.md",
+    );
+  });
+
   test("is readable without JavaScript", async ({ browser, baseURL }) => {
     const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
     const page = await context.newPage();

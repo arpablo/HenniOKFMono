@@ -32,7 +32,8 @@ import { SETTINGS_PATH } from "../lib/addresses";
 import { loadLibrary } from "../lib/load";
 import { scopeOptions } from "../lib/search-scope";
 import { shellDefaults } from "../lib/shell";
-import { WELCOME_PATH } from "../lib/welcome";
+import { INSTALL_PATH } from "../lib/install-guide";
+import { INSTALL_SECTION, WELCOME_PATH } from "../lib/welcome";
 
 import "./globals.css";
 
@@ -47,6 +48,15 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { default: title, template: `%s — ${title}` },
     robots: { index: false },
+    // For a language model that gets only the address of the viewer.
+    alternates: {
+      types: {
+        "text/markdown": [
+          { url: "/llms.txt", title: "Orientation for language models" },
+          { url: INSTALL_PATH, title: "Install this viewer on your own computer" },
+        ],
+      },
+    },
     // The mark of the application, from `public/`.
     icons: {
       icon: [
@@ -202,6 +212,12 @@ export default async function Layout({ children }: { children: ReactNode }) {
             <nav aria-label={t.app.footerMenu} className="flex gap-5">
               <Link href="/about" className="hover:text-okf-accent">
                 {t.app.about}
+              </Link>
+              <Link
+                href={`${WELCOME_PATH}#${INSTALL_SECTION}`}
+                className="hover:text-okf-accent"
+              >
+                {t.app.install}
               </Link>
               {admin && (
                 <Link href={STATUS_PATH} className="hover:text-okf-accent">

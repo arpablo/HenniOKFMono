@@ -60,6 +60,32 @@ export const FIGURES = [
   { id: "changes", value: 0 },
 ] as const;
 
+/**
+ * The groups of the list of every feature, in their order. What a group
+ * holds stands in the label sets under `welcome.groups`.
+ */
+export const GROUPS = [
+  "reading",
+  "finding",
+  "trust",
+  "together",
+  "extensions",
+  "agents",
+  "library",
+  "look",
+] as const;
+
+/** The place of the section about installing on the page. */
+export const INSTALL_SECTION = "welcome-install";
+
+/** A list of `name: text` in one text, separated by `|`. */
+export function named(text: string): Array<{ name: string; text: string }> {
+  return parts(text).map((part) => {
+    const at = part.indexOf(": ");
+    return { name: part.slice(0, at), text: part.slice(at + 2) };
+  });
+}
+
 /** A list in one text, separated by `|`, as the label sets keep it. */
 export function parts(text: string): string[] {
   return text

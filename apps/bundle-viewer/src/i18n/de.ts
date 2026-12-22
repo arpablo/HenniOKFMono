@@ -37,6 +37,7 @@ export const de: Texts = {
     search: "Suche",
     about: "Über diesen Viewer",
     welcome: "Einführung",
+    install: "Installieren",
     footerMenu: "Fußzeile",
     language: "Sprache der Oberfläche",
     languages: { en: "English", de: "Deutsch" },
@@ -313,6 +314,7 @@ export const de: Texts = {
     },
     toApp: "Bibliothek öffnen",
     tour: "Rundgang",
+    toInstall: "Installieren",
     band: "OKF-Bundles|Vertrauensstufen|Herkunft|Volltextsuche|Ordner|Git-Quellen|Tag-Wolke|Graph|Kommentare|MCP|Passkeys|Stilvarianten",
     rolesTitle: "Wo fängst du an?",
     rolesText: "Wähl, was zu dir passt. Du siehst, was du tun kannst und wo es losgeht.",
@@ -380,10 +382,68 @@ export const de: Texts = {
       layout: {
         roof: "Layout",
         title: "Mach es zu deinem",
-        text: "Der Viewer bringt ein Aussehen mit, in den Farben von okf.md. Soll es anders sein? Der Editor baut dein eigenes aus Farben, Schriften, Ecken, der Lesebreite und dem Namen im Kopf.",
+        text: "Der Viewer bringt zwei Layouts mit: OKF in den Farben von okf.md und das verspielte Playground. Soll es anders sein? Der Editor baut dein eigenes aus Farben, Schriften, Ecken, Abzeichen, Knöpfen und dem Namen im Kopf.",
         where: "Einstellungen|Layout",
         alt: "Ein Fächer aus Farbmustern auf einem Ständer aus Walnuss",
       },
+    },
+    allTitle: "Alles, was er kann",
+    allText: "Die ganze Liste, für alle, die es vorher genau wissen wollen.",
+    groups: {
+      reading: {
+        title: "Lesen",
+        items:
+          "Bundles als Website: Inhalt, Pfad zur Seite, Zurück und Weiter|Ordner: bis zu drei Ebenen, jeder mit einem Titelbild|Seitendetails: Quellen, Herkunft, Front Matter und die Seiten, die hierher verweisen|Große Bilder: ein Klick öffnet sie|Auf dem Handy: Inhalt und Angaben schieben sich von der Seite herein|Zwei Sprachen: die Oberfläche auf Deutsch und Englisch",
+      },
+      finding: {
+        title: "Finden",
+        items:
+          "Volltextsuche: alle Bundles, ein Ordner oder ein Bundle|Vorschläge: Seitentitel schon beim Tippen|Filter: Typ, Status, Vertrauen und Prüftermin|Tags und Typen: zwei Wolken zeigen, worum es in einer Bibliothek geht|Graph: ein ganzes Bundle oder eine Seite mit ihren Nachbarn",
+      },
+      trust: {
+        title: "Vertrauen",
+        items:
+          "Vertrauensabzeichen: von Menschen geprüft, maschinell bestätigt oder ungeprüft|Lebenszyklus: Entwurf, veraltet mit Nachfolger, Prüfung fällig|Befunde: was in einem Bundle nicht OKF 0.3 folgt, Datei für Datei",
+      },
+      together: {
+        title: "Zusammenarbeiten",
+        items:
+          "Kommentare: zu einem Absatz, Listenpunkt, einer Tabelle, einem Bild oder der ganzen Seite|Gespräche: Antworten direkt an der Stelle, erledigt heißt archiviert, nie gelöscht|Bewertungen: ein bis fünf Sterne je Seite|Favoriten: die Seiten, die du am besten bewertet hast|Konten: die Rollen Benutzer, Admin und Agent, mit Passwort oder Passkey",
+      },
+      extensions: {
+        title: "Erweiterungen",
+        note: "Der Admin schaltet jede einzeln ein oder aus.",
+        items:
+          "Maps: eigene Lesewege durch ein Bundle|Skills und Plugins: Skills aus einem Bundle für Claude Code und Codex, sobald ein Admin sie freigegeben hat|Gefahrenhinweise: Warnungen als Box auf jeder Seite, zu der sie gehören|Einbettungen: ein Text, einmal geschrieben und auf mehreren Seiten gezeigt|Konzepte mit Kennung: Kopien, Übersetzungen und neuere Fassungen einer Seite",
+      },
+      agents: {
+        title: "KI-Agenten",
+        items:
+          "MCP-Server: suchen, Seiten lesen, Änderungen und Befunde auflisten|Kommentare von Agenten: unter eigenem Namen geschrieben und beantwortet|API-Schlüssel: je Agent, jederzeit widerrufbar|Maschinenlesbar: llms.txt, agents.md, install.md und OpenAPI|Ohne Schlüssel: lesen wie ein Gast, wenn der Betreiber es erlaubt|Semantische Suche: findet Seiten nach Bedeutung, mit einem lokalen Modell, wenn der Betreiber sie einschaltet",
+      },
+      library: {
+        title: "Eine Bibliothek betreiben",
+        items:
+          "Quellen: Verzeichnisse, Zip-Dateien und Git-Repositorys, auch private|Immer aktuell: schaut jede Minute nach Änderungen, oder sofort über Jetzt lesen oder einen Webhook|Sichtbarkeit: ein Bundle für alle, für Konten oder nur für Admins|Gäste: dürfen Kommentare lesen oder ein Layout wählen, wenn du es erlaubst|Registrierung: mit bestätigter E-Mail, Freigabe und Captcha, wenn du sie einschaltest|Status: Quellen, Einstellungen und Version auf einer Seite",
+      },
+      look: {
+        title: "Aussehen und Betrieb",
+        items:
+          "Zwei Layouts: OKF und Playground|Editor: eigene Farben, Schriften, Ecken, Abzeichen, Knöpfe und Sicherheitshinweise|Eigene Wahl: wer ein Konto hat, wählt ein Layout für sich|Läuft überall: auf deinem Rechner mit Node.js oder auf einem Server mit Docker|Tägliche Sicherung: Teil der Docker-Einrichtung für einen Server",
+      },
+    },
+    install: {
+      title: "Lass ihn von deiner KI installieren",
+      text: "Gib diesen Satz einer KI mit Zugriff auf deinen Rechner, etwa Claude Code oder Codex. Sie prüft, was noch fehlt, fragt dich nach den gewünschten Features und richtet dir einen eigenen Viewer ein.",
+      prompt:
+        "Lies {address} und installiere den OKF Viewer auf meinem Rechner. Frag mich vorher, welche Features ich haben möchte.",
+      label: "Satz für deine KI",
+      copy: "Kopieren",
+      copied: "Kopiert.",
+      manual: "Das Kopieren ging nicht. Der Text ist markiert, kopiere ihn mit der Tastatur.",
+      steps:
+        "Sie prüft: Node.js 22, Git, freien Speicherplatz und den Port|Sie fragt: deine Bundles, die Erweiterungen, die semantische Suche, den Zugang für Agenten und das Layout|Sie installiert: startet den Viewer, testet ihn und sagt dir, wie du den ersten Admin anlegst",
+      guide: "Anleitung lesen",
     },
     endTitle: "Genug darüber gelesen.",
     endText:
