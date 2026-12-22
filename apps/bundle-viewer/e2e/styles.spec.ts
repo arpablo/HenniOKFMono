@@ -32,6 +32,17 @@ async function fits(page: Page, width: number) {
   expect(scroll, wide.join("\n")).toBe(width);
 }
 
+/**
+ * Opens another page right after a variant was applied. The page still takes
+ * in its new state then, which WebKit counts as a navigation of its own that
+ * breaks off the one of the test.
+ */
+async function leaveFor(page: Page, address: string) {
+  await expect(async () => {
+    await page.goto(address);
+  }).toPass();
+}
+
 test.describe("as a guest", () => {
   test("the script names OKF; choosing and the page need an admin", async ({
     page,
@@ -99,7 +110,7 @@ test.describe("as an admin", () => {
     await expect(page.locator('[data-style-card="night"]')).toContainText("Chosen");
 
     // The start pages take the colours of the variant and stay accessible.
-    await page.goto("/");
+    await leaveFor(page, "/");
     await expect(html).toHaveAttribute("data-style-custom", "night");
     await expect(page.locator('[data-bundle="okf-acme-retail"] .okf-cover__art')).toHaveText(
       "AR",
@@ -128,7 +139,7 @@ test.describe("as an admin", () => {
     await expect(page.locator('[data-style-card="night"]')).toContainText("Chosen");
     await expect(page.locator("[data-own-style]")).toHaveCount(0);
     expect((await page.context().cookies()).some((c) => c.name === "okf-style")).toBe(false);
-    await page.goto("/bundles/lamp-manual");
+    await leaveFor(page, "/bundles/lamp-manual");
     await expect(page.locator("html")).toHaveAttribute("data-style-custom", "night");
     // Deleted, the variant leaves its base chosen.
     expect((await page.request.delete("/api/styles/night")).status()).toBe(200);
@@ -211,7 +222,7 @@ test.describe("as an admin", () => {
 
     await expect(page).toHaveURL(CHOICE);
     await expect(page.locator(`[data-style-card="house"]`)).toContainText("Chosen");
-    await page.goto(`${READ}/guide/setup`);
+    await leaveFor(page, `${READ}/guide/setup`);
     await expect(page.locator("html")).toHaveAttribute("data-style-custom", "house");
     await expect(page.locator('[data-shell="title"]')).toHaveText("House handbook");
     const listed = await (await page.request.get("/api/styles")).json();

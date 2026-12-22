@@ -28,7 +28,7 @@ the case for further development.
 | [5](#5-reduce-full-text-search-costs) | Reduce full text search costs | Keep broad searches fast | Done |
 | 6 | Improve search for readers | Find relevant pages across terms and languages | Medium |
 | 8 | Group administrative tasks | Find settings and diagnose problems faster | Medium |
-| 9 | Extend browser and load tests | Catch regressions before deployment | Medium |
+| [9](#9-extend-browser-and-load-tests) | Extend browser and load tests | Catch regressions before deployment | First part done |
 | 10 | Prepare packages for external use | Let other applications reuse the reader and components | Large |
 
 ## What the measurements show
@@ -446,6 +446,43 @@ Keep direct links, permission checks and the read-only model status.
 
 ## 9. Extend browser and load tests
 
+**First part done on 2026-12-22.**
+
+- The phone panel test failed when the page was hydrated before the test
+  scrolled. The reading bar then left, and the click on its button scrolled
+  the page to the top. The test now scrolls down and up as a reader does.
+- `OKF_BROWSER` runs the browser tests in Firefox or WebKit. Together with
+  the load test they form [the long tests](.github/workflows/long.yml),
+  which run at a release and by hand, not on every push.
+- [A Git host](apps/bundle-viewer/e2e/git-host.ts) of the tests asks for a
+  token. [The test](apps/bundle-viewer/e2e/git-source.spec.ts) creates the
+  source, follows a new commit and keeps the last state after a refusal.
+- [The load test](apps/bundle-viewer/scripts/load.mjs), `npm run load`,
+  measures the production build over HTTP on a synthetic library.
+- [Counts of statements](tests/load.test.ts) run with every check. They
+  must not grow with the bundle.
+- [The package graph](tests/package-graph.test.ts) is compared with the
+  imports and the `package.json` files. Two undeclared dependencies were found and added.
+
+| Median (95th percentile) in ms | 1,000 pages | 5,000 pages | 50,000 pages in 10 bundles |
+| --- | ---: | ---: | ---: |
+| Reading page | 54 (72) | 128 (188) | 118 (147) |
+| Reading page during a rebuild | 55 (82) | 143 (191) | 121 (169) |
+| Start page of a bundle | 48 (52) | 150 (201) | 375 (452) |
+| Search page, word on every page | 29 (48) | 46 (64) | 336 (572) |
+| MCP search with a word | 23 (27) | 73 (94) | 626 (933) |
+| MCP search of a bundle, no word | 22 (25) | 66 (79) | 333 (440) |
+| First answer after the start, once | 3,400 | 13,100 | 101,000 |
+| Peak memory in MB | 468 | 658 | 1,708 |
+
+These are 30 timed requests after 4 for warm-up, during a rebuild as many
+as fit in, on one machine with 4 cores and Node.js 22.24. A bundle of the
+large library has 5,000 pages, as in the middle column. Its start page and
+the MCP search without a word still take longer there. The cause is not profiled.
+`npm run screenshots` now takes the last four pictures of the articles as
+well. The long context files are still to be split. The text below
+describes the plan as it was.
+
 Add Firefox and WebKit coverage alongside Chromium. Stabilize the
 [phone panel test](apps/bundle-viewer/e2e/phone.spec.ts) by tracing focus,
 scroll position and layout changes during opening and closing.
@@ -479,7 +516,7 @@ with measurements from those changes.
 | Phase | Scope | Estimated effort |
 | --- | --- | --- |
 | 1 | Backups (done), bounded MCP result preparation (done) and repeated reading queries (done) | 2 to 4 days for the whole phase |
-| 2 | Background indexing (first step done), search costs (done) and load tests | 5 to 10 days |
+| 2 | Background indexing (first step done), search costs (done) and load tests (done) | 5 to 10 days |
 | 3 | Hybrid search in the viewer and relevance tests | 5 to 10 days |
 | 4 | Group administrative settings and show system status | 3 to 7 days |
 | 5 | Revision comparisons, navigation and agent tools | 10 to 20 days |

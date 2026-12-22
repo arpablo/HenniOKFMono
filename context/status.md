@@ -3,6 +3,19 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-22: more browsers, a Git source and load tests
+
+The browser tests run in Firefox and WebKit too (`OKF_BROWSER`), and
+`npm run load` measures the production build on synthetic libraries of up
+to 50,000 pages. Both form `long.yml`, which runs at a release and by hand.
+Every check now counts the statements of an operation in a small and in a
+large bundle (`tests/load.test.ts`) and compares the package graph
+(`tests/package-graph.test.ts`). A Git source with a token is tested in the
+browser (`e2e/git-source.spec.ts`). The phone test "keeps the place" no
+longer depends on when the page is hydrated. Priority 9 of
+`Optimierungen.md`, decision 115, determination IT. `npm run screenshots`
+takes every screenshot of the articles. Open: the long context files.
+
 ## 2026-12-22: a broad search with less work
 
 The full-text search reads the location and the excerpt only of the hits it

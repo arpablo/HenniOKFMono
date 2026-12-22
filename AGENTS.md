@@ -65,7 +65,7 @@ compiles them along with its own code.
 | `manuals/` | five OKF bundles: `okf-viewer-documentation` (getting started with the installation, then guests, signed-in users, agents, admins and publishers), `introducing-okf-viewer` (a series of five articles in the style of Medium on how the viewer came about, with detail pages), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile), `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`) and `okf-ui-components` (the React components and the style sheet, for developers) |
 | `context/` | status, decisions, learnings, inventory, writing rules, the consumer rules of OKF, the finding codes, the package graph |
 | `docker/` | the image of the bundle viewer, Compose for a VPS and for Traefik, the backup; `INSTALL.md` at the root describes the installation |
-| `.github/workflows/` | the check on every push and pull request, the image after a green check of `main`, and the release with the tests on Windows (`context/releases.md`) |
+| `.github/workflows/` | the check on every push and pull request, the image after a green check of `main`, and the release with the tests on Windows and the long tests (`context/releases.md`) |
 | `.claude/skills/` | skills for agents: `vps-deploy` (updating the VPS), `article-writing` (the articles of `introducing-okf-viewer`) and `scp-bundle-authoring` (bundles with the OKF Structured Concept Profile) |
 
 `Optimierungen.md` at the root is the plan for making the viewer faster and
@@ -152,7 +152,9 @@ npm run test        # Vitest only
 npm run typecheck   # TypeScript only
 npm run format      # Prettier writes all files
 npx vitest run packages/okf   # the tests of one package
-npm run test:e2e    # the browser tests of the bundle viewer (Playwright)
+npm run test:e2e    # the browser tests of the bundle viewer (Playwright);
+                    # OKF_BROWSER=firefox or webkit for another browser
+npm run load        # the load test on a production build (scripts/load.mjs)
 npm run viewer -- <path>   # the OKF Viewer on a bundle, a directory of
                            # bundles, a zip or a library file; port 3382
 OKF_LIBRARY=<file> npm run dev --workspace=apps/bundle-viewer # port 3382
@@ -198,8 +200,8 @@ The full list is in `context/memory.md`.
 
 ## Open points
 
-- The bundle viewer is tested with small bundles only, in Chromium only, and
-  not with a Git source in the browser. The image of
+- Firefox, WebKit and large bundles are tested at a release only, not on
+  every push. The image of
   `docker/` runs on a VPS with a daily backup as a service; a restore has
   not been tried, and the backups lie on the VPS only (`INSTALL.md`).
 - The packages are private and unpublished; whether and how to publish
@@ -211,5 +213,5 @@ The full list is in `context/memory.md`.
   the old MCP
   transport HTTP+SSE (2024-11-05) is not served; MCP is tested with the
   clients of the SDK only.
-- Sources: fetching from GitHub or Gitea over the network and with a token
-  is not tested.
+- Sources: fetching over HTTP with a token is tested against
+  `git http-backend` only, not against GitHub or Gitea.

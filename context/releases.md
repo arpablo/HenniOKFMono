@@ -39,7 +39,11 @@ The version in the `package.json` files plays no part.
 | --- | --- | --- |
 | `check.yml` on Linux: Prettier, ESLint, types, Vitest, browser tests | yes | yes |
 | `windows.yml`: `npm ci` and `npm run viewer`, types, Vitest, production build with the browser tests | no | yes |
+| `long.yml` on Linux: browser tests in Firefox and WebKit, load test with 1,000, 5,000 and 50,000 pages | no | yes |
 | Image `amd64`: started, backup, restore | after the push to `main` | yes |
 | Image `arm64`: the same, on an ARM runner | no | yes |
 
-`windows.yml` also runs by hand, for a change that may break Windows.
+`windows.yml` also runs by hand, for a change that may break Windows, and
+`long.yml` for a change to the layout, to the scripts in the browser or to
+the index. The load test fails on a wrong answer, never on a slow one: its
+times stand in the summary of the run.
