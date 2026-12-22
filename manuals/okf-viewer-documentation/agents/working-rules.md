@@ -3,7 +3,7 @@ type: Guide
 title: Working rules
 description: How an agent reads well, how it reports trust and hazards, the fixed rules, and when it asks the user.
 tags: [agents, rules, citing, trust]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T18:45:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T19:15:00Z" }
 ---
 
 # A good agent is a careful reader
@@ -20,7 +20,9 @@ are the same rules the server hands every agent in its skill
    the values of `type` and `tags` from the description of `search`.
 2. **Read the page, not only the excerpt:** take the answer from
    `read_page`. For a long page, ask for one section with `section`.
-3. **Follow links and siblings** with `read_page` on the route they name;
+3. **Look at an image** with `read_image` when the answer depends on it,
+   such as a screenshot or a diagram.
+4. **Follow links and siblings** with `read_page` on the route they name;
    never guess a route.
 
 # Reporting

@@ -4,6 +4,14 @@ What exists and since when, on MCP, descriptions for agents, skills as plugins, 
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-22: MCP gives the images of a page
+
+`read_page` lists under `images` the images of the bundle its text shows,
+and the new tool `read_image` gives one of them to look at, an SVG as its
+source (decision 119, determination JG). It was tested with the client of
+the SDK, not with an agent. The images of a hazard (`sign`, `symbol`) and
+of the front matter are not listed.
+
 ## 2026-12-22: MCP links to a section
 
 `read_page` gives each section of a page a `url` that opens the page at its

@@ -452,7 +452,7 @@ export const en = {
       agents: {
         title: "AI agents",
         items:
-          "MCP server: search, read pages, list changes and findings|Comments by agents: written and answered under their own name|API keys: one per agent, revoked at any time|Machine-readable: llms.txt, agents.md, install.md and OpenAPI|Without a key: reading as a guest, if the operator allows it|Semantic search: finds pages by meaning, with a model that runs locally, if the operator turns it on",
+          "MCP server: search, read pages and look at their images, list changes and findings|Comments by agents: written and answered under their own name|API keys: one per agent, revoked at any time|Machine-readable: llms.txt, agents.md, install.md and OpenAPI|Without a key: reading as a guest, if the operator allows it|Semantic search: finds pages by meaning, with a model that runs locally, if the operator turns it on",
       },
       library: {
         title: "Running a library",

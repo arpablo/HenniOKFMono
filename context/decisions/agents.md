@@ -61,6 +61,11 @@ The rules for entries and the list of all of them are in
     field `url` in the tools, the rule in the instructions of the server
     and in the skill `okf-reading`. Determination IM.
 
+119. **MCP gives the images of a page** (2026-12-22). The user asked what
+    MCP cannot do yet and said yes to starting with the images: an agent
+    saw only the link to an image in the text, never the screenshot or
+    the diagram. Determination JG.
+
 ## Determined by Claude, confirmed
 
 Confirmed with decision 34 (2026-12-08):
@@ -259,3 +264,15 @@ On 2026-12-08, confirmed with decision 47:
   often reads the whole page and never builds a link itself. With `section`
   the `url` of the answer leads to that section, and the `url` of an embed
   to the section it takes in. `uri` stays the address of the whole page.
+- **JG. The tool `read_image`** (2026-12-22, unconfirmed). Decision 119.
+  `read_page` names the images and does not carry them, since an image
+  costs a model far more than its link and most answers need none.
+  `read_image` takes `bundle` and the `file` that `read_page` names. The
+  type comes from the first bytes, not from the ending. An image over
+  3.75 MB (5 MB in base64), with a side over 8,000 pixels or without a
+  readable header is refused with its link for people, because a model
+  refuses it and the conversation of the agent then breaks. An SVG comes
+  as its source, since models take no SVG. The answer has no
+  `structuredContent`: a client that prefers it would drop the image. An
+  image from outside is not listed and never fetched. The server does not
+  scale an image down.

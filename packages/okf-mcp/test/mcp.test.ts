@@ -218,6 +218,7 @@ describe("the current protocol", () => {
       "find_concept",
       "list_bundles",
       "list_findings",
+      "read_image",
       "read_page",
       "recent_changes",
       "search",
@@ -724,6 +725,57 @@ describe("the current protocol", () => {
     const siblings = revenue.siblings.map((s: { route: string }) => s.route);
     expect(siblings).toContain("metrics/gross-margin");
     expect(siblings).not.toContain("metrics/revenue");
+    await client.close();
+  });
+
+  it("names the images of a page and gives one to look at", async () => {
+    const client = await modern();
+    const bundle = "fina-s1-scp";
+    const read = async (args: Record<string, unknown>) =>
+      json(
+        await client.callTool({
+          name: "read_page",
+          arguments: { bundle, route: "operation/making-espresso", ...args },
+        }),
+      );
+    const page = await read({});
+    const file = "images/dosing.jpg";
+    const dosing = page.images[0];
+    expect(dosing).toMatchObject({
+      file,
+      alt: "Portafilter with freshly ground coffee on a kitchen scale",
+      line: lineOf(path.join(EXAMPLES, bundle, "operation/making-espresso.md"), "dosing.jpg"),
+      type: "image/jpeg",
+    });
+    expect(dosing.url).toContain(`${BASE}/media/${bundle}/${file}`);
+    expect(dosing.width).toBeGreaterThan(0);
+    // A section names only its own images.
+    const part = await read({ section: dosing.section });
+    expect(part.images).toEqual(
+      page.images.filter((i: { section: string }) => i.section === dosing.section),
+    );
+    const other = page.sections.find(
+      (s: { id: string }) => !page.images.some((i: { section: string }) => i.section === s.id),
+    );
+    expect((await read({ section: other.id })).images).toEqual([]);
+
+    const seen = await client.callTool({ name: "read_image", arguments: { bundle, file } });
+    const content = seen.content as { type: string; data?: string; mimeType?: string }[];
+    expect(content.map((c) => c.type)).toEqual(["text", "image"]);
+    expect(content[1].mimeType).toBe("image/jpeg");
+    expect(Buffer.from(content[1].data!, "base64")).toEqual(
+      readFileSync(path.join(EXAMPLES, bundle, file)),
+    );
+    for (const args of [
+      { bundle: "nowhere", file },
+      { bundle, file: "images/none.jpg" },
+      { bundle, file: "../fina-s2-scp/images/dosing.jpg" },
+      { bundle, file: "index.md" },
+    ]) {
+      expect((await client.callTool({ name: "read_image", arguments: args })).isError).toBe(
+        true,
+      );
+    }
     await client.close();
   });
 

@@ -1,4 +1,4 @@
-import type { Definition, Heading, Nodes, Root } from "mdast";
+import type { Definition, Heading, Image, ImageReference, Nodes, Root } from "mdast";
 import { fromMarkdown } from "mdast-util-from-markdown";
 import { gfmFromMarkdown } from "mdast-util-gfm";
 import { toString } from "mdast-util-to-string";
@@ -19,13 +19,21 @@ export function parseBody(body: string): Root {
 
 export type Located = { value: string; line: number | null };
 
+/** An image as a body names it. */
+export type BodyImage = Located & {
+  /** Its alternative text, empty when there is none. */
+  alt: string;
+  /** Its offset into the body. */
+  start: number;
+};
+
 export type FencedBlock = { lang: string | null; code: string; line: number | null };
 
 export type BodyFacts = {
   /** Every link target, inline and reference-style, in the order of the text. */
   links: Located[];
   /** Every image source, inline and reference-style. */
-  images: Located[];
+  images: BodyImage[];
   /** The labels of footnote references, as written (case-sensitive), in order. */
   footnoteRefs: Located[];
   /** The labels of footnote definitions, as written. */
@@ -65,6 +73,12 @@ export function bodyFacts(body: string, firstLine = 1): BodyFacts {
   const tree = parseBody(body);
   const lineOf = (n: Nodes): number | null =>
     n.position ? n.position.start.line + firstLine - 1 : null;
+  const imageOf = (n: Image | ImageReference, value: string): BodyImage => ({
+    value,
+    line: lineOf(n),
+    alt: n.alt ?? "",
+    start: n.position?.start.offset ?? 0,
+  });
 
   const definitions = new Map<string, Definition>();
   const collectDefinitions = (n: Nodes) => {
@@ -102,11 +116,11 @@ export function bodyFacts(body: string, firstLine = 1): BodyFacts {
         break;
       }
       case "image":
-        facts.images.push({ value: n.url, line: lineOf(n) });
+        facts.images.push(imageOf(n, n.url));
         break;
       case "imageReference": {
         const d = definitions.get(n.identifier);
-        if (d) facts.images.push({ value: d.url, line: lineOf(n) });
+        if (d) facts.images.push(imageOf(n, d.url));
         break;
       }
       case "footnoteReference":

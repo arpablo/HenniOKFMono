@@ -3,7 +3,7 @@ type: Guide
 title: Agents and plugins
 description: The MCP server for language models, API keys, the open descriptions for agents, the semantic search, and the skills of a bundle as plugins.
 tags: [publishing, agents, mcp, plugins, search]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T15:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T19:15:00Z" }
 ---
 
 # Readers that are machines
@@ -37,6 +37,7 @@ claude mcp add --scope user --transport http okf-bundle-viewer https://<subdomai
 | --- | --- |
 | `list_bundles`, `bundle_overview` | your bundles, their licences, conformance and structure |
 | `search`, `read_page`, `recent_changes` | pages with their trust tier, status, links, sections, hazards and embeds |
+| `read_image` | an image of a page, such as a screenshot or a diagram |
 | `list_findings` | what to fix in a bundle |
 | `find_concept`, `bundle_maps`, `bundle_hazards` | concept ids, maps and hazards, while their extensions are on |
 | `list_comments`, `get_comment`, `reply_to_comment`, `comment_on_page` | the comments, to read and to answer |
