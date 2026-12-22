@@ -3,7 +3,7 @@ type: Guide
 title: The tools
 description: Every tool of the MCP server, for reading, concepts with an id, hazards, embeds and comments, with the resource and the skill.
 tags: [agents, mcp, tools, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T10:00:00Z" }
 ---
 
 # What the server offers
@@ -29,6 +29,10 @@ tool does a whole step. Here is every one of them.
 These nine tools only read. A page is addressed by the slug of its bundle and
 its **route**, as `search` and `bundle_overview` give it; the start page
 of a bundle has the empty route.
+
+Wherever a tool names a page, it gives its address for people as `url`,
+a link that opens the page in a browser. An agent copies this link into
+its answer. The `url` of a bundle leads to the page about it.
 
 # Concepts with an id
 
@@ -87,6 +91,7 @@ Archiving and reopening are left to an admin; no tool does them.
 # The resource and the skill
 
 Each page is also a resource `okf://page/<bundle>/<route>` with the
-Markdown file. The server brings the skill **okf-reading**, which says how
+Markdown file. The tools give this address as `uri`. Only an MCP client can
+open it, so an answer for a person uses `url` instead. The server brings the skill **okf-reading**, which says how
 to find, read and cite pages, report trust, and take part in the
 comments.

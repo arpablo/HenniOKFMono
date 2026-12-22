@@ -3,6 +3,13 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-22: the tools of MCP give web addresses
+
+Every page and bundle an answer of `/mcp` names carries its address for
+people as `url`, beside the `uri` of the resource. The instructions of the
+server, the skill `okf-reading` and `/agents.md` tell the agent to link
+with `url` and never to show `okf://` (decision 112, determination IM).
+
 ## 2026-12-22: the descriptions for agents know MCP without a key
 
 `/agents.md`, `/llms.txt` and `/openapi.json` say at the request whether

@@ -24,9 +24,11 @@ const URL_ = new URL("http://localhost/api/mcp");
 const TOKEN = "okfa_test-token";
 const USER_TOKEN = "okfa_user-token";
 let restore: () => void;
+const BASE = "https://docs.example.org";
 const handler = createOkfMcpHandler({
   name: "okf-test",
   version: "1.0.0",
+  base: () => BASE,
   identify: async (request) => {
     const header = request.headers.get("authorization");
     if (header === `Bearer ${TOKEN}`) {
@@ -278,6 +280,46 @@ describe("the current protocol", () => {
     await client.close();
   });
 
+  it("gives every page it names its link for people, never only the resource", async () => {
+    const client = await modern();
+    expect(client.getInstructions()).toContain("link it with its url");
+    const call = async (name: string, args: Record<string, unknown>) =>
+      json(await client.callTool({ name, arguments: args }));
+    // Whatever names a page by its route carries the link beside it.
+    const check = (value: unknown): number => {
+      if (Array.isArray(value)) return value.reduce((n: number, v) => n + check(v), 0);
+      if (value === null || typeof value !== "object") return 0;
+      const o = value as Record<string, unknown>;
+      let n = Object.values(o).reduce((sum: number, v) => sum + check(v), 0);
+      if (typeof o.route === "string") {
+        expect(o.url, JSON.stringify(o).slice(0, 200)).toMatch(
+          /^https:\/\/docs\.example\.org\/read\/[^/]+/,
+        );
+        expect(o.url).toContain(o.route);
+        n++;
+      }
+      return n;
+    };
+    const bundle = "fina-s1-scp";
+    const page = await call("read_page", { bundle, route: "faults/troubleshooting" });
+    for (const [name, args] of [
+      ["search", { query: "descaling" }],
+      ["search", { bundle }],
+      ["read_page", { bundle, route: "safety/basic-safety-instructions" }],
+      ["read_page", { bundle: "okf-acme-retail", route: "metrics/gross-margin-legacy" }],
+      ["bundle_overview", { bundle }],
+      ["bundle_maps", { bundle }],
+      ["bundle_hazards", { bundle }],
+      ["find_concept", { id: page.concept.id }],
+      ["recent_changes", {}],
+      ["list_findings", { bundle: "okf-appendix-a" }],
+    ] as [string, Record<string, unknown>][]) {
+      expect(check(await call(name, args)), name).toBeGreaterThan(0);
+    }
+    expect((await call("list_bundles", {})).bundles[0].url).toMatch(/^https:.*\/bundles\//);
+    await client.close();
+  });
+
   it("lists the findings of a bundle, narrowed by severity, code and route", async () => {
     const client = await modern();
     const call = async (args: Record<string, unknown>) =>
@@ -296,6 +338,7 @@ describe("the current protocol", () => {
       "rule",
       "severity",
       "text",
+      "url",
     ]);
     const some = json(await call({ bundle: "okf-appendix-a", severity: first.severity }));
     expect(some.total).toBe(counts[first.severity]);
@@ -344,6 +387,7 @@ describe("the current protocol", () => {
         bundle: "fina-s2-scp",
         route: "faults/troubleshooting",
         title: expect.any(String),
+        url: `${BASE}/read/fina-s2-scp/faults/troubleshooting`,
         revision: 1,
       },
     ]);
@@ -368,6 +412,7 @@ describe("the current protocol", () => {
         bundle: "fina-s1-scp",
         route: "about-this-manual",
         title: "About this manual",
+        url: `${BASE}/read/fina-s1-scp/about-this-manual`,
       },
     ]);
     expect(
@@ -379,6 +424,7 @@ describe("the current protocol", () => {
     expect(maps[0].entries[0]).toEqual({
       title: "Basic safety instructions",
       route: "safety/basic-safety-instructions",
+      url: `${BASE}/read/fina-s1-scp/safety/basic-safety-instructions`,
       entries: [],
     });
     expect((await call("bundle_maps", { bundle: "okf-acme-retail" })).maps).toEqual([]);
@@ -399,6 +445,7 @@ describe("the current protocol", () => {
       description: expect.stringContaining("fatal electric shock"),
       bundle: "fina-s1-scp",
       route: "safety/hazards/danger-to-life-from-electric-shock",
+      url: `${BASE}/read/fina-s1-scp/safety/hazards/danger-to-life-from-electric-shock`,
       uri: expect.stringContaining("okf://page/fina-s1-scp/"),
     });
     expect(shared.hazards).toEqual([]);
@@ -418,6 +465,7 @@ describe("the current protocol", () => {
         path.join(EXAMPLES, "fina-s1-scp", "safety", "basic-safety-instructions.md"),
         "hazards/danger-to-life-from-electric-shock.md",
       ),
+      url: `${BASE}/read/fina-s1-scp/safety/hazards/danger-to-life-from-electric-shock`,
       uri: expect.stringContaining("okf://page/fina-s1-scp/"),
     });
     expect(safety.resolved).toBeUndefined();
@@ -445,12 +493,14 @@ describe("the current protocol", () => {
           bundle: "fina-s1-scp",
           route: "safety/basic-safety-instructions",
           title: "Basic safety instructions",
+          url: `${BASE}/read/fina-s1-scp/safety/basic-safety-instructions`,
         },
         // The copy of the hazard in the other manual belongs to its page there.
         {
           bundle: "fina-s2-scp",
           route: "safety/basic-safety-instructions",
           title: "Basic safety instructions",
+          url: `${BASE}/read/fina-s2-scp/safety/basic-safety-instructions`,
         },
       ],
     });

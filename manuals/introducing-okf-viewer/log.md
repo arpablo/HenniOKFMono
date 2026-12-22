@@ -1,5 +1,9 @@
 # Update Log
 
+## 2026-12-22
+
+* **Update**: [MCP for agents](details/mcp.md) says that the tools give the web address of every page.
+
 ## 2026-12-21
 
 * **Update**: a new bundle starts at Everyone, or at Admins only with `OKF_VISIBILITY_STRICT=true`. [Part 3](roles-and-visibility.md), [Visibility of bundles](details/visibility.md), [Reading](details/reading.md) and the glossary say so.
