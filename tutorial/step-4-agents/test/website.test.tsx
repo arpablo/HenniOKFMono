@@ -58,6 +58,10 @@ it("a page shows its text, and its links lead to pages of the wiki", async () =>
   expect(html).toContain('href="/read/handbook/releases/rollback"');
 });
 
+it("a page shows its title once, also when the text begins with it", async () => {
+  expect((await read("handbook")).match(/>Team Handbook<\/h[12]>/g)).toHaveLength(1);
+});
+
 it("an address without a page is not found", async () => {
   await expect(read("handbook", "nope")).rejects.toThrow("404");
   await expect(read("nope")).rejects.toThrow("404");
