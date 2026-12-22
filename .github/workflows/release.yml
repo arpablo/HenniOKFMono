@@ -15,7 +15,6 @@ name: Release
 on:
   push:
     tags: ["v*"]
-    branches: [release-workflow]
   workflow_dispatch:
     inputs:
       version:
