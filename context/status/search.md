@@ -11,7 +11,7 @@ A new index takes over the rows of every bundle whose files did not change
 in a synthetic library of four bundles with 5,000 pages each, the new index
 was in use after 12.2 s instead of 39.3 s (one machine, one run each).
 "Read now" still reads every bundle, `POST /sync` does not. Priority 4 of
-`Optimierungen.md` is done, determination JE.
+`Optimierungen.md` is done, determination JF.
 
 ## 2026-12-22: MCP searches with tags without reading every hit
 

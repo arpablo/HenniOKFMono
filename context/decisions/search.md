@@ -232,7 +232,7 @@ On 2026-12-08, confirmed with decision 46:
   linked pairs of a bundle and 28 percent of the others. Without a model,
   and while the vectors are computed, nothing stands there. Only stored
   vectors are compared, so no request waits for the model.
-- **JE. A new index takes over the bundles that did not change**
+- **JF. A new index takes over the bundles that did not change**
   (2026-12-22, unconfirmed). Decision 115, the last step of priority 4. The
   unit is the bundle, not the page, because links, the outline and most
   findings of a page depend on the other pages of its bundle. A bundle
