@@ -1,0 +1,27 @@
+{
+  "name": "@okfmono/tutorial-step-3-read",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Step 3 of the tutorial \"Build your own OKF app\": a website shows the bundles of the index",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "wiki": "node wiki.ts",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@okfmono/okf": "*",
+    "@okfmono/okf-index": "*",
+    "@okfmono/okf-react": "*",
+    "@okfmono/okf-sources": "*",
+    "@okfmono/okf-styles": "*",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/typography": "^0.5.20",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  }
+}

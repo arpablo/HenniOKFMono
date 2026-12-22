@@ -4,10 +4,17 @@ What exists and since when, on the bundles of `manuals/`, articles, screenshots,
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-22: the tutorial, step 3
+
+The chapter `step-3-read` and its code: a website in Next.js on the index,
+with its own colors, the search, the images of a bundle and the provenance
+of a page. The bundles without a cover show a larger title. Steps 4 and 5
+are open.
+
 ## 2026-12-22: the tutorial, step 2
 
 The chapter `step-2-search` and its code: the command line gets the
-sources of `wiki.json`, `sync` and `search`. Steps 3 to 5 are open.
+sources of `wiki.json`, `sync` and `search`.
 
 ## 2026-12-22: the tutorial, step 1
 
