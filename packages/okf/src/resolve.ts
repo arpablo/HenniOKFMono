@@ -1,5 +1,5 @@
 import path from "node:path";
-import { mediaType } from "./media";
+import { mediaType } from "./media.ts";
 
 /**
  * The one resolver for links, images and path fields

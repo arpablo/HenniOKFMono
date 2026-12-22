@@ -1,0 +1,14 @@
+{
+  "name": "@okfmono/tutorial-step-1-check",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Step 1 of the tutorial \"Build your own OKF app\": a command line that lists and checks a bundle",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "wiki": "node wiki.ts"
+  },
+  "dependencies": {
+    "@okfmono/okf": "*"
+  }
+}

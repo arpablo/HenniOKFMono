@@ -25,7 +25,7 @@ switches at `/settings/extensions`; `examples/`
 holds twelve example bundles, `faulty-examples/` five that break the
 rules on purpose.
 `manuals/` holds the documentation of the viewer, a series of five articles that
-introduce it, two specifications and the reference of the UI components. Details in
+introduce it, two specifications, the reference of the UI components and a tutorial on the packages. Details in
 `context/status.md`, open points below.
 
 ## What this repository is
@@ -62,7 +62,8 @@ compiles them along with its own code.
 | `faulty-examples/` | five bundles `faulty-…` that raise the findings on purpose, with their licence |
 | `tests/` | tests across packages, the test of `examples/` and of the bundles of `manuals/` |
 | `test-support/` | helpers shared by the tests |
-| `manuals/` | five OKF bundles: `okf-viewer-documentation` (getting started with the installation, then guests, signed-in users, agents, admins and publishers), `introducing-okf-viewer` (a series of five articles in the style of Medium on how the viewer came about, with detail pages), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile), `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`) and `okf-ui-components` (the React components and the style sheet, for developers) |
+| `tutorial/` | the code of the tutorial `manuals/build-your-own-okf-app`: one application in steps, each a workspace of its own, and the bundle `handbook/` they read |
+| `manuals/` | six OKF bundles: `okf-viewer-documentation` (getting started with the installation, then guests, signed-in users, agents, admins and publishers), `introducing-okf-viewer` (a series of five articles in the style of Medium on how the viewer came about, with detail pages), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile), `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`) `okf-ui-components` (the React components and the style sheet, for developers) and `build-your-own-okf-app` (the tutorial on the packages) |
 | `context/` | status, decisions, learnings, inventory, writing rules, the consumer rules of OKF, the finding codes, the package graph |
 | `docker/` | the image of the bundle viewer, Compose for a VPS and for Traefik, the backup; `INSTALL.md` at the root describes the installation |
 | `.github/workflows/` | the check on every push and pull request, the image after a green check of `main`, and the release with the tests on Windows and the long tests (`context/releases.md`) |
@@ -105,7 +106,9 @@ When a behaviour, a page, a setting or a command of the viewer changes,
 the affected page of `okf-viewer-documentation` changes along, its
 `generated.at` is updated and its `log.md` gets an entry. When a
 component or the style sheet changes, the same holds for its page in
-`okf-ui-components`. Every page
+`okf-ui-components`. A chapter of `build-your-own-okf-app` quotes the code
+of its step in `tutorial/` word for word; `tests/tutorial.test.ts` compares
+them. Every page
 except `index.md` and `log.md` has front matter with `type`, `title`,
 `description`, `tags` and `generated`, and its line in the `index.md` of
 its folder. `tests/manuals.test.ts` reads every bundle there and fails on
@@ -173,6 +176,9 @@ The full list is under `context/memory/`.
 - **Prettier** excludes Markdown and the fixtures. After writing code run
   `npx prettier --write <files>`, otherwise `npm run check` fails on the
   line width 96.
+- **Relative imports in `packages/okf` name their file extension**
+  (`./findings.ts`), so that plain Node.js can run a command line on it, as
+  the tutorial does.
 - **Git sources are tested over `file:`** against local repositories; the
   program `git` must be installed.
 - **npm 10 cannot install without the lock file** ("Cannot read properties
@@ -209,8 +215,8 @@ The full list is under `context/memory/`.
   every push. The image of
   `docker/` runs on a VPS with a daily backup as a service; a restore has
   not been tried, and the backups lie on the VPS only (`INSTALL.md`).
-- The packages are private and unpublished; whether and how to publish
-  them to a registry is open.
+- The packages are used in this repository only; whoever builds an own
+  application clones it (decision 127).
 - Accounts: passkeys are tested only with a virtual authenticator of
   Chromium; no sign-in through
   another provider; e-mail is tested against a local mail server only;

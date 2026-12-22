@@ -9,7 +9,8 @@
   },
   "workspaces": [
     "packages/*",
-    "apps/*"
+    "apps/*",
+    "tutorial/step-*"
   ],
   "scripts": {
     "lint": "eslint",

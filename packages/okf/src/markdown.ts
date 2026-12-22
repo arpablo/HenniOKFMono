@@ -3,7 +3,7 @@ import { fromMarkdown } from "mdast-util-from-markdown";
 import { gfmFromMarkdown } from "mdast-util-gfm";
 import { toString } from "mdast-util-to-string";
 import { gfm } from "micromark-extension-gfm";
-import { slugify } from "./slug";
+import { slugify } from "./slug.ts";
 
 /**
  * The body of a page as a Markdown tree, read as the page shows it:

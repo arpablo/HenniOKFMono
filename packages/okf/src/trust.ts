@@ -1,4 +1,4 @@
-import type { ConceptMetadata, Contract, EffectiveStatus, VerifiedEvent } from "./metadata";
+import type { ConceptMetadata, Contract, EffectiveStatus, VerifiedEvent } from "./metadata.ts";
 
 /**
  * Provenance, trust and lifecycle computed when a page is shown or queried: the trust tier from the current verification events

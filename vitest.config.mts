@@ -10,6 +10,7 @@ export default defineConfig({
     include: [
       "packages/*/test/**/*.test.{ts,tsx}",
       "apps/*/test/**/*.test.{ts,tsx}",
+      "tutorial/*/test/**/*.test.{ts,tsx}",
       "tests/**/*.test.{ts,tsx}",
     ],
   },

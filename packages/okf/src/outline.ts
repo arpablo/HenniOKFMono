@@ -1,5 +1,5 @@
 import path from "node:path";
-import { type BundleFiles, INDEX_FILE, LOG_FILE, dirOf, resolve } from "./resolve";
+import { type BundleFiles, INDEX_FILE, LOG_FILE, dirOf, resolve } from "./resolve.ts";
 
 /**
  * The outline of a bundle: first the root

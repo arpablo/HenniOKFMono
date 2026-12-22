@@ -4,6 +4,12 @@ What exists and since when, on the bundles of `manuals/`, articles, screenshots,
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-22: the tutorial, step 1
+
+`manuals/build-your-own-okf-app` with its first chapter and the code in
+`tutorial/step-1-check`, a command line that lists and checks a bundle
+(decision 127, determination JO). Steps 2 to 5 are open.
+
 ## 2026-12-20: the reference of the UI components
 
 `manuals/okf-ui-components` documents the React components of

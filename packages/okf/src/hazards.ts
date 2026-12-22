@@ -1,6 +1,6 @@
-import { extensionType } from "./extension-types";
-import type { FindingCode, LocalFinding } from "./findings";
-import { resolve, type BundleFiles } from "./resolve";
+import { extensionType } from "./extension-types.ts";
+import type { FindingCode, LocalFinding } from "./findings.ts";
+import { resolve, type BundleFiles } from "./resolve.ts";
 
 /**
  * Hazards: a concept with the type `OKF-Hazard` is a safety message, a page
