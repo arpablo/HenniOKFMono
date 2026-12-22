@@ -3,8 +3,8 @@ import Database from "better-sqlite3";
 import { bundleDigest } from "@okfmono/okf/bundle";
 import { type ExtensionSet, extensionList } from "@okfmono/okf/extensions";
 import type { Finding } from "@okfmono/okf/findings";
-import type { ScpEntry } from "./profile-check";
-import { SCHEMA_VERSION } from "./schema";
+import type { ScpEntry } from "./profile-check.ts";
+import { SCHEMA_VERSION } from "./schema.ts";
 
 /**
  * What a new index takes over from the one in use: the rows of every bundle

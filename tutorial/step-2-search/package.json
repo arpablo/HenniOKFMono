@@ -1,0 +1,16 @@
+{
+  "name": "@okfmono/tutorial-step-2-search",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Step 2 of the tutorial \"Build your own OKF app\": the command line fetches bundles from their sources and searches them",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "wiki": "node wiki.ts"
+  },
+  "dependencies": {
+    "@okfmono/okf": "*",
+    "@okfmono/okf-index": "*",
+    "@okfmono/okf-sources": "*"
+  }
+}

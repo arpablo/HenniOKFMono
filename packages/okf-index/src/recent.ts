@@ -1,5 +1,5 @@
-import { type PageRow, openIndex, pageRow } from "./read";
-import type { TagFilter } from "./tag-model";
+import { type PageRow, openIndex, pageRow } from "./read.ts";
+import type { TagFilter } from "./tag-model.ts";
 
 /**
  * The pages of the index by their last change, for an agent that asks what

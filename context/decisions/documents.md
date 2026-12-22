@@ -265,6 +265,6 @@ On 2026-12-08, confirmed with decision 41:
   chapter has the name of its step and quotes only code that stands there;
   a test compares them. The command line runs TypeScript with Node.js 22.18
   directly, without a build. For this the relative imports of
-  `packages/okf` name their file extension; the packages of later steps
-  follow with their step. All steps read one made-up bundle, the Team
+  `okf`, `okf-scp`, `okf-sources` and `okf-index` name their file
+  extension; the packages of later steps follow with their step. All steps read one made-up bundle, the Team
   Handbook in `tutorial/handbook/`.

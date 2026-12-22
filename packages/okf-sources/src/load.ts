@@ -3,9 +3,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { listFiles, subBundles } from "@okfmono/okf/bundle";
 import { type Finding, type FindingCode, severityOf } from "@okfmono/okf/findings";
-import { FETCH_TIMEOUT_MS, FetchError, type StoredState, fetchGit, storedState } from "./git";
-import { type GitSource, type Source, layoutOf } from "./source";
-import { type ZipLimits, bundleDirectoryOf, fetchZip } from "./zip";
+import {
+  FETCH_TIMEOUT_MS,
+  FetchError,
+  type StoredState,
+  fetchGit,
+  storedState,
+} from "./git.ts";
+import { type GitSource, type Source, layoutOf } from "./source.ts";
+import { type ZipLimits, bundleDirectoryOf, fetchZip } from "./zip.ts";
 
 /**
  * From a list of sources to the bundles they hold. A directory is read where

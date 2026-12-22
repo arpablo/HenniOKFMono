@@ -1,7 +1,7 @@
 import { EXTENSION_TYPES } from "@okfmono/okf/extension-types";
 import { type HazardLevel, hazardLevel, hazardRank } from "@okfmono/okf/hazards";
-import { pageRelations } from "./profile";
-import { extensionOn, openIndex } from "./read";
+import { pageRelations } from "./profile.ts";
+import { extensionOn, openIndex } from "./read.ts";
 
 /**
  * The hazards in the index: the concepts of the type `OKF-Hazard` and the

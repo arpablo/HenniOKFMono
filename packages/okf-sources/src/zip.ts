@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pipeline } from "node:stream/promises";
 import yauzl from "yauzl";
-import { FetchError, type StoredState, stateName, storedState, writeState } from "./git";
+import { FetchError, type StoredState, stateName, storedState, writeState } from "./git.ts";
 
 /**
  * Unpacking a zip file that holds one bundle into the storage of its
