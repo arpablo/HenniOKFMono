@@ -9,8 +9,7 @@ Decision 104 rules out reading history. Keep page visits, reading
 positions and past searches out of the application. Do not add a
 personal activity log or track changes since a reader's last visit.
 
-Status on 2026-12-22: priorities 1 to 3, the first two steps of
-priority 4 and priorities 5, 6, 8 and 9 are done. Decision 118 settles
+Status on 2026-12-22: priorities 1 to 6, 8 and 9 are done. Decision 118 settles
 the rest: section links in MCP and a check command are built, and
 priority 10 waits for a consumer.
 
@@ -28,7 +27,7 @@ the case for further development.
 | [1](#1-restore-all-administrative-settings) | Restore all administrative settings from a backup | Preserve access rules and library settings | Done |
 | [2](#2-speed-up-mcp-browsing) | Speed up MCP browsing | Return short lists quickly, even in large bundles | Done |
 | [3](#3-reduce-the-work-to-open-a-page) | Reduce the work to open a page | Faster reading and navigation | Done |
-| [4](#4-build-the-index-in-the-background) | Build the index in the background | Keep the viewer responsive during updates | Done, incremental builds open |
+| [4](#4-build-the-index-in-the-background) | Build the index in the background | Keep the viewer responsive during updates | Done |
 | [5](#5-reduce-full-text-search-costs) | Reduce full text search costs | Keep broad searches fast | Done |
 | [6](#6-improve-search-for-readers) | Improve search for readers | Find relevant pages across terms and languages | Done |
 | [8](#8-group-administrative-tasks) | Group administrative tasks | Find settings and diagnose problems faster | Done |
@@ -404,8 +403,7 @@ ends, as before.
 **Second step done on 2026-12-22.** The viewer goes on with
 [the index of the run before](packages/okf-index/src/origin.ts) after a
 restart when neither a source, an extension nor the viewer itself changed
-and the file is whole. An update of the viewer builds anew. Incremental
-builds are open. The text below describes the state before.
+and the file is whole. An update of the viewer builds anew.
 
 | First answer after a restart, one run each | Before | After |
 | --- | ---: | ---: |
@@ -414,6 +412,22 @@ builds are open. The text below describes the state before.
 
 The production build ran on one machine with 4 cores and Node.js 22.24.
 `npm run load` measures it.
+
+**Third step done on 2026-12-22.** A new index
+[takes over the bundles](packages/okf-index/src/reuse.ts) whose files did
+not change from the one in use, and only the others are read. Slugs, counts,
+the findings across bundles and the media are worked out again each time.
+[A test](packages/okf-index/test/reuse.test.ts) compares the result row for
+row with a full build. "Read now" still reads every bundle.
+
+| One page changed, four bundles of 5,000 pages, one run each | Before | After |
+| --- | ---: | ---: |
+| Until the new index is in use | 39.3 s | 12.2 s |
+| Peak memory of the server | 944 MB | 723 MB |
+
+Both are production builds on one machine with 4 cores and Node.js 22.24.
+A library with a single bundle gains nothing, because the bundle is read as
+a whole. The text below describes the state before.
 
 The [library refresh](apps/bundle-viewer/src/lib/library.ts) checks sources
 on a due request, by default after 60 seconds. A change to a source version

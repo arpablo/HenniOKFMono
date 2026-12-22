@@ -10,7 +10,13 @@ import { search } from "@okfmono/okf-index/search";
 import type { IndexBuild } from "../src/lib/index-builder";
 import { buildId } from "../src/lib/build-id";
 import { switchExtension } from "../src/lib/extensions";
-import { configureReading, currentLibrary, readNow, resetLibrary } from "../src/lib/library";
+import {
+  configureReading,
+  currentLibrary,
+  readNow,
+  readSources,
+  resetLibrary,
+} from "../src/lib/library";
 import { cleanUp, tempDir, writeFiles } from "../../../test-support/helpers";
 
 /**
@@ -170,6 +176,25 @@ it("builds with the next reading what changed after the restart", async () => {
   await currentLibrary();
   expect(builds).toHaveLength(1);
   expect(search("kestrel", {}, 10, 0)?.total).toBe(1);
+});
+
+it("tells the build which code reads the bundles, and only Read now to read them all", async () => {
+  await readSources();
+  await readNow();
+  // Asked for together, both get the reading that does more.
+  await Promise.all([readSources(), readNow()]);
+  expect(builds.map((b) => b.full)).toEqual([false, false, true, true]);
+  expect(builds.map((b) => b.reader)).toEqual(Array(4).fill("build-1"));
+});
+
+it("notices with POST /sync a page that changed without its size and time", async () => {
+  const file = path.join(dir, "bundles/notes/one.md");
+  const { atime, mtime } = fs.statSync(file);
+  writeFiles(dir, { "bundles/notes/one.md": page("nightjar..") });
+  fs.utimesSync(file, atime, mtime);
+  await readSources();
+  expect(search("nightjar", {}, 10, 0)?.total).toBe(1);
+  expect(search("zebrafinch", {}, 10, 0)?.total).toBe(0);
 });
 
 it("names the build of the application only in production", () => {

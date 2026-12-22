@@ -17,11 +17,15 @@ export type IndexBuild = {
   target: string;
   /** The findings of the sources. */
   early: Finding[];
-  /** The index in use, for what it remembers of revisions. */
+  /** The index in use, for what it remembers of revisions and the bundles that did not change. */
   previous: string;
   extensions: ExtensionSet;
   /** What the index is built from; null when it is not to be used after a restart. */
   origin: string | null;
+  /** The build of the application, whose code reads the bundles; null reads every bundle. */
+  reader: string | null;
+  /** Reads every bundle, also an unchanged one. */
+  full: boolean;
 };
 
 /** Builds the file `target` and answers with the findings. */

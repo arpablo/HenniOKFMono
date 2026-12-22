@@ -3,14 +3,15 @@
  * It is never updated in place but built anew at every sync and swapped by
  * renaming. Therefore no WAL: `-wal` and `-shm` would stay behind a rename.
  * For the same reason there are no migrations; when the schema changes, the
- * version rises and the next sync rebuilds the index.
+ * version rises and the next sync rebuilds the index. The rows of a bundle
+ * that did not change are copied from the index before (`reuse.ts`).
  *
  * JSON columns hold the normalized values of `@okfmono/okf/metadata`. The trust
  * tier and the staleness are not stored: they are computed when a page is
  * shown (`@okfmono/okf/trust`).
  */
 
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 
 export const SCHEMA = `
   CREATE TABLE meta (
@@ -21,7 +22,8 @@ export const SCHEMA = `
   -- One row per bundle. The slug is the address; directory is the name in
   -- its source, under which findings name it. source is the id of the
   -- source, location the path of the bundle below it; commit_id the fetched
-  -- commit of a Git source.
+  -- commit of a Git source. digest stands for the files the bundle was read
+  -- from (bundleDigest() of the reading core).
   CREATE TABLE bundle (
     slug TEXT PRIMARY KEY,
     directory TEXT NOT NULL UNIQUE,
@@ -50,7 +52,8 @@ export const SCHEMA = `
     conformance_errors INTEGER NOT NULL,
     state TEXT NOT NULL,
     scp_version TEXT,
-    scp_lang TEXT
+    scp_lang TEXT,
+    digest TEXT NOT NULL
   );
 
   -- Every Markdown file that was read, of every kind. route is the path in
@@ -200,7 +203,8 @@ export const SCHEMA = `
   );
 
   -- bundle is NULL for a finding about a source or the list of sources;
-  -- scope then names it.
+  -- scope then names it. own is 1 when reading the bundle alone gave it,
+  -- 0 for a finding that depends on the other bundles or the sources.
   CREATE TABLE finding (
     bundle TEXT,
     scope TEXT NOT NULL,
@@ -208,7 +212,8 @@ export const SCHEMA = `
     line INTEGER,
     code TEXT NOT NULL,
     severity TEXT NOT NULL,
-    text TEXT NOT NULL
+    text TEXT NOT NULL,
+    own INTEGER NOT NULL
   );
   CREATE INDEX finding_bundle ON finding (bundle);
 

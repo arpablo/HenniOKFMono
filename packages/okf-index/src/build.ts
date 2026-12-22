@@ -8,12 +8,19 @@ import {
   countBySeverity,
   severityOf,
 } from "@okfmono/okf/findings";
-import { type ReadBundle, pageIdOf, readBundle } from "@okfmono/okf/bundle";
+import {
+  type MediaEntry,
+  type ReadBundle,
+  pageIdOf,
+  readBundle,
+  readMedia,
+} from "@okfmono/okf/bundle";
 import { type ExtensionSet, ALL_EXTENSIONS, extensionList } from "@okfmono/okf/extensions";
 import type { MapEntry } from "@okfmono/okf/maps";
 import { type ScpRef, profileOf, scpReader, urnKey } from "@okfmono/okf-scp/scp";
 import { slugify } from "@okfmono/okf/slug";
 import { type ScpEntry, checkAcrossBundles, nextSeen, readSeen } from "./profile-check";
+import { type StoredBundle, type StoredIndex, copierInto, openStored } from "./reuse";
 import { SCHEMA, SCHEMA_VERSION, SEARCH_SEPARATOR } from "./schema";
 
 /**
@@ -105,14 +112,28 @@ export type BuildOptions = {
   extensions?: ExtensionSet;
   /** What stands for everything the index is built from; `storedBuild()` of `origin` compares it. */
   origin?: string | null;
+  /**
+   * What stands for the code that reads the bundles. With the same one as in
+   * `previous`, the bundles whose files did not change are taken over from
+   * there (`reuse.ts`); without one every bundle is read.
+   */
+  reader?: string | null;
+  /** Reads every bundle, also an unchanged one. */
+  full?: boolean;
 };
+
+/** A bundle of the new index: read now, or taken over from the index in use. */
+type Part = { loc: BundleLocation; slug: string } & (
+  { bundle: ReadBundle; stored: null } | { bundle: null; stored: StoredBundle }
+);
 
 /**
  * Builds the index from the bundles at the given locations. `early` are
  * findings that arose before, while fetching the sources. `previous` is the
  * index in use, if any: what it remembers of the revisions of the
- * Structured Concept Profile is carried over. The index keeps which
- * extensions were on (`indexExtensions()` of `read`).
+ * Structured Concept Profile is carried over, and with `options.reader` the
+ * bundles that did not change. The index keeps which extensions were on
+ * (`indexExtensions()` of `read`). `reused` counts the bundles taken over.
  */
 export function buildIndex(
   locations: BundleLocation[],
@@ -121,36 +142,58 @@ export function buildIndex(
   commit: string | null = null,
   previous: string | null = null,
   options: BuildOptions = {},
-): { counts: Counts; findings: Finding[] } {
+): BuildResult {
   const extensions = options.extensions ?? ALL_EXTENSIONS;
-  const findings: Finding[] = [...early];
-  const read: Array<{ loc: BundleLocation; bundle: ReadBundle }> = [];
-  const slugs = assignSlugs(locations, findings);
-  for (const loc of locations) {
-    read.push({
-      loc,
-      bundle: readBundle(loc.root, loc.directory, { extensions, readers: [scpReader] }),
-    });
+  const stored = options.full ? null : openStored(previous, options.reader, extensions);
+  try {
+    return build(locations, target, early, commit, previous, options, extensions, stored);
+  } finally {
+    stored?.close();
   }
+}
+
+export type BuildResult = { counts: Counts; findings: Finding[]; reused: number };
+
+function build(
+  locations: BundleLocation[],
+  target: string,
+  early: Finding[],
+  commit: string | null,
+  previous: string | null,
+  options: BuildOptions,
+  extensions: ExtensionSet,
+  stored: StoredIndex | null,
+): BuildResult {
+  const findings: Finding[] = [...early];
+  const slugs = assignSlugs(locations, findings);
+  const parts = locations.map((loc): Part => {
+    const slug = slugs.get(loc.directory)!;
+    const same = stored?.unchanged(loc.directory, loc.root);
+    if (same) return { loc, slug, bundle: null, stored: same };
+    const options = { extensions, readers: [scpReader] };
+    return { loc, slug, bundle: readBundle(loc.root, loc.directory, options), stored: null };
+  });
   // The rules of the profile across bundles, before the counts of each bundle.
-  const entries: ScpEntry[] = read.flatMap(({ loc, bundle: b }) =>
-    (profileOf(b)?.concepts ?? []).flatMap((c) =>
-      c.id
-        ? [
-            {
-              bundle: slugs.get(loc.directory)!,
-              directory: loc.directory,
-              bundleTitle: b.title,
-              file: c.file,
-              key: urnKey(c.id),
-              id: c.id,
-              lang: c.lang,
-              revision: c.revision ?? 1,
-              text: c.text,
-            },
-          ]
-        : [],
-    ),
+  const entries: ScpEntry[] = parts.flatMap(({ loc, slug, bundle: b, stored: same }) =>
+    same
+      ? stored!.entries(same, slug, loc.directory)
+      : (profileOf(b)?.concepts ?? []).flatMap((c) =>
+          c.id
+            ? [
+                {
+                  bundle: slug,
+                  directory: loc.directory,
+                  bundleTitle: b.title,
+                  file: c.file,
+                  key: urnKey(c.id),
+                  id: c.id,
+                  lang: c.lang,
+                  revision: c.revision ?? 1,
+                  text: c.text,
+                },
+              ]
+            : [],
+        ),
   );
   const seenBefore = readSeen(previous);
   findings.push(...checkAcrossBundles(entries, seenBefore));
@@ -161,14 +204,16 @@ export function buildIndex(
   const db = new Database(target);
   try {
     db.exec(SCHEMA);
+    const copy = parts.some((p) => p.stored) ? copierInto(db, stored!.file) : null;
     const counts: Counts = { bundles: 0, pages: 0, concepts: 0, media: 0, findings: 0 };
     const insertMeta = db.prepare("INSERT INTO meta (key, value) VALUES (?, ?)");
     const insertBundle = db.prepare(
       `INSERT INTO bundle (slug, directory, source, location, commit_id, position, title,
          description, okf_version, okf_version_known, legacy, license_raw, license, cover,
          has_root_index, start_page, concepts, other_pages, uses_trust, fingerprint,
-         front_matter, errors, warnings, infos, conformance_errors, state, scp_version, scp_lang)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+         front_matter, errors, warnings, infos, conformance_errors, state, scp_version, scp_lang,
+         digest)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
          ?)`,
     );
     const insertPage = db.prepare(
@@ -209,9 +254,19 @@ export function buildIndex(
        VALUES (?, ?, ?, ?, ?, ?)`,
     );
     const insertFinding = db.prepare(
-      `INSERT INTO finding (bundle, scope, file, line, code, severity, text)
-       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO finding (bundle, scope, file, line, code, severity, text, own)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
     );
+
+    const bundleColumns = (db.pragma("main.table_info(bundle)") as { name: string }[]).map(
+      (c) => c.name,
+    );
+    const insertStored = db.prepare(
+      `INSERT INTO bundle (${bundleColumns.join(", ")})
+       VALUES (${bundleColumns.map((c) => `@${c}`).join(", ")})`,
+    );
+    /** The findings of a bundle read alone, without those across bundles. */
+    const ownFindings = new Set<Finding>();
 
     db.transaction(() => {
       insertMeta.run("schema", String(SCHEMA_VERSION));
@@ -219,12 +274,41 @@ export function buildIndex(
       // Which state of the application built it; compared at start.
       if (commit) insertMeta.run("commit", commit);
       if (options.origin) insertMeta.run("origin", options.origin);
-      read.forEach(({ loc, bundle: b }, position) => {
-        const slug = slugs.get(loc.directory)!;
-        const own = b.findings.map((f) => toFinding(f, slug, loc.directory));
+      if (options.reader) insertMeta.run("reader", options.reader);
+      const insertAllMedia = (slug: string, media: MediaEntry[]) => {
+        for (const m of media) {
+          insertMedia.run(slug, m.path, m.type, m.size, m.width, m.height, m.version);
+        }
+        counts.media += media.length;
+      };
+      parts.forEach(({ loc, slug, bundle: b, stored: same }, position) => {
+        const own = same
+          ? stored!.findings(same, slug)
+          : b.findings.map((f) => toFinding(f, slug, loc.directory));
         const all = [...own, ...findings.filter((f) => f.bundle === slug)];
         findings.push(...own);
+        for (const f of own) ownFindings.add(f);
         const severities = countBySeverity(all);
+        if (same) {
+          insertStored.run({
+            ...same.row,
+            slug,
+            source: loc.source,
+            location: loc.location,
+            commit_id: loc.commit,
+            position,
+            errors: severities.error,
+            warnings: severities.warning,
+            infos: severities.info,
+            conformance_errors: conformance(all).errors,
+          });
+          copy!(same.slug, slug);
+          insertAllMedia(slug, readMedia(loc.root, same.assets));
+          counts.bundles += 1;
+          counts.pages += same.pages;
+          counts.concepts += same.concepts;
+          return;
+        }
         const concepts = b.pages.filter((p) => p.kind === "concept").length;
         // The start page: the root index.md, else the first page of the outline.
         const firstNode = b.outline.find((n) => n.file !== null);
@@ -262,6 +346,7 @@ export function buildIndex(
           b.pages.length > 0 ? "ok" : "empty",
           profileOf(b)?.version ?? null,
           profileOf(b)?.lang ?? null,
+          b.digest,
         );
         const conceptByFile = new Map((profileOf(b)?.concepts ?? []).map((c) => [c.file, c]));
         const hazardByFile = new Map(b.hazards.map((h) => [h.file, h]));
@@ -373,10 +458,9 @@ export function buildIndex(
             n.file ? (pageIdByFile.get(n.file) ?? null) : null,
           );
         }
-        for (const m of b.media) {
-          insertMedia.run(slug, m.path, m.type, m.size, m.width, m.height, m.version);
-        }
-        // The search documents: the way in the outline is the names from the
+        insertAllMedia(slug, b.media);
+        // The search documents, one per page in the same order, so that both
+        // have the same row id (`reuse.ts` relies on it): the way in the outline is the names from the
         // root to the first node that shows the page; a page no node shows
         // has only its own title there.
         const nodeById = new Map(b.outline.map((n) => [n.id, n]));
@@ -404,7 +488,6 @@ export function buildIndex(
         counts.bundles += 1;
         counts.pages += b.pages.length;
         counts.concepts += concepts;
-        counts.media += b.media.length;
       });
       const insertSeen = db.prepare(
         "INSERT INTO scp_seen (directory, key, lang, revision) VALUES (?, ?, ?, ?)",
@@ -414,12 +497,21 @@ export function buildIndex(
         insertSeen.run(directory, key, lang, revision);
       }
       for (const f of findings) {
-        insertFinding.run(f.bundle, f.scope, f.file, f.line, f.code, f.severity, f.text);
+        insertFinding.run(
+          f.bundle,
+          f.scope,
+          f.file,
+          f.line,
+          f.code,
+          f.severity,
+          f.text,
+          ownFindings.has(f) ? 1 : 0,
+        );
       }
       counts.findings = findings.length;
       insertMeta.run("built_at", new Date().toISOString());
     })();
-    return { counts, findings };
+    return { counts, findings, reused: parts.filter((p) => p.stored).length };
   } finally {
     db.close();
   }

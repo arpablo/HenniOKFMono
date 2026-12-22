@@ -668,10 +668,13 @@ export function listMedia(slug: string): MediaRow[] {
 export function listFindings(slug?: string): Finding[] {
   const db = openIndex();
   if (!db) return [];
+  const columns = "bundle, scope, file, line, code, severity, text";
   const rows = (
     slug === undefined
-      ? db.prepare("SELECT * FROM finding ORDER BY scope, file, line").all()
-      : db.prepare("SELECT * FROM finding WHERE bundle = ? ORDER BY file, line").all(slug)
+      ? db.prepare(`SELECT ${columns} FROM finding ORDER BY scope, file, line`).all()
+      : db
+          .prepare(`SELECT ${columns} FROM finding WHERE bundle = ? ORDER BY file, line`)
+          .all(slug)
   ) as Array<{
     bundle: string | null;
     scope: string;

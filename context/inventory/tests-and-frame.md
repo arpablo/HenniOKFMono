@@ -14,6 +14,7 @@
 | `packages/okf-index/test/type-pages.test.ts` | the concepts of a type |
 | `packages/okf-index/test/okf-trust.test.ts` | tiers, staleness, replacements on the index of the fixtures |
 | `packages/okf-index/test/search.test.ts` | the search |
+| `packages/okf-index/test/reuse.test.ts` | an index that takes over unchanged bundles against one built in full, row for row, and what makes a bundle be read again |
 | `packages/okf-index/test/words.test.ts` | the slips between two words |
 | `tests/search-quality.test.ts`, `tests/search-questions.ts` | 60 searches of readers and how often a right page is among the first five hits |
 | `packages/okf-react/test/concept-panel.test.tsx` | the places of the panel "Concept" for the comment mode |

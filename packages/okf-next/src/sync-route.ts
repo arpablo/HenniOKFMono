@@ -6,8 +6,7 @@ import { ENV, syncToken } from "./instance";
 
 /**
  * `POST /sync` for the App Router: reads the sources anew and builds the
- * index anew, as "Read now" on the status page does. It changes only the
- * derived data, never a bundle. A script identifies itself with the
+ * index anew. It changes only the derived data, never a bundle. A script identifies itself with the
  * instance token `OKF_SYNC_TOKEN` as bearer token; a browser with the
  * session of an account with the permission `status`, from the own address.
  * A token in the address is refused, even if it is right: there it would
