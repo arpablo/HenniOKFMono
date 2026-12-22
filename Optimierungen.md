@@ -27,7 +27,7 @@ the case for further development.
 | [4](#4-build-the-index-in-the-background) | Build the index in the background | Keep the viewer responsive during updates | First step done |
 | [5](#5-reduce-full-text-search-costs) | Reduce full text search costs | Keep broad searches fast | Done |
 | 6 | Improve search for readers | Find relevant pages across terms and languages | Medium |
-| 8 | Group administrative tasks | Find settings and diagnose problems faster | Medium |
+| [8](#8-group-administrative-tasks) | Group administrative tasks | Find settings and diagnose problems faster | Done |
 | [9](#9-extend-browser-and-load-tests) | Extend browser and load tests | Catch regressions before deployment | First part done |
 | 10 | Prepare packages for external use | Let other applications reuse the reader and components | Large |
 
@@ -442,8 +442,16 @@ Explore related pages after evaluating search quality.
 | Extensions | Plugins, OKF extensions and semantic search status |
 | System | Indexing, synchronization, backups and errors |
 
-Show failed sources, overdue reviews and backup failures in an overview.
-Keep direct links, permission checks and the read-only model status.
+**Done on 2026-12-22.** The page `/settings` shows the pages of the admin
+in these five areas. An overview above them names failed readings and
+sources, errors in the library file, pages past their date of review and
+a backup that failed or is overdue. The addresses of the pages, the
+permission checks and the read-only model status stayed.
+
+The viewer learns about backups from `backup-state.json` in the data
+directory. The [backup service](docker/backup-loop.mjs) and the
+[shell script](docker/backup.sh) write it after every run. The status page
+shows the last backup too.
 
 ## 9. Extend browser and load tests
 

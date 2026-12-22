@@ -2814,6 +2814,24 @@ The next determination gets the letters HA.
   (`RETAIN_MS`) for requests that began with it. The first reading after a
   start is still waited for. The thread costs memory: its heap comes on top
   of that of the server.
+- **IY. The settings in five areas** (2026-12-22, the user chose the new
+  page over the old one). Decision 115, priority 8. Library, People and access, Appearance, Extensions and
+  System, as the plan names them. The featured bundle stands as a card
+  among the tiles of the library. The three areas with one page each share
+  a row, so that no row stands half empty. Every address stays, the areas
+  have ids (`/settings#people`). "Guests" and "Extensions" had borrowed the
+  photo of another tile; they show an existing photo of the viewer that no
+  other tile here has. The link to the plugin releases stands here too.
+- **IZ. What needs attention, and the note of the backup** (2026-12-22,
+  unconfirmed). Decision 115, priority 8. The overview reports a failed
+  reading, errors of the library file, failed sources, pages past
+  `stale_after` and the backup, and nothing else, no findings. Both
+  backups write `backup-state.json` into the data directory, because the
+  viewer cannot see the directory of the archives. A backup is overdue
+  after twice `BACKUP_EVERY_HOURS`. Without the file the overview says that
+  no backup has reported and does not count it as a fault, since a local
+  instance has none. The file is not part of the archive. A failed second
+  copy (`BACKUP_COPY_TO`) counts as a failed run.
 - **IR. The search reads a match without its text** (2026-12-22,
   unconfirmed). Decision 115. `search()` first reads the columns that
   rank, filter and count every match, then the location and the excerpt of

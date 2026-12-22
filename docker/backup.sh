@@ -5,7 +5,8 @@
 # backup function of SQLite inside the running container, without stopping
 # it; a plain copy of a running database can be unusable. The index and the
 # fetched sources are derived and left out: the application builds them
-# anew. The script only reads the data directory.
+# anew. In the data directory the script writes only backup-state.json, the
+# note from which the viewer shows the admin a failed or missing backup.
 #
 # Call on the VPS, for instance daily through cron:
 #
@@ -17,6 +18,9 @@
 #   BACKUP_DIR         where the archives go                 /srv/okf-bundle-viewer-backup
 #   BACKUP_DAYS        archives are kept this many days      14
 #   BACKUP_CONTAINER   the name of the running container     okf-bundle-viewer
+#   BACKUP_EVERY_HOURS the time between two calls; the     24
+#                      viewer reports a backup as overdue
+#                      after twice that time
 #   BACKUP_COPY_TO     optional: an rsync target for a second copy
 #
 # Exits with 0 only when the archive is complete and the database passes the
@@ -28,6 +32,7 @@ ROOT="${OKF_DATA_DIR:-/srv/okf-bundle-viewer}"
 TARGET="${BACKUP_DIR:-/srv/okf-bundle-viewer-backup}"
 DAYS="${BACKUP_DAYS:-14}"
 CONTAINER="${BACKUP_CONTAINER:-okf-bundle-viewer}"
+HOURS="${BACKUP_EVERY_HOURS:-24}"
 COPY_TO="${BACKUP_COPY_TO:-}"
 
 # What is not derived in the data directory, and the databases in it.
@@ -48,16 +53,41 @@ PARTS=(
 DATABASES=(users/users.sqlite plugin-releases/store.sqlite)
 
 report() { printf '%s backup: %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*"; }
-fail() { report "ERROR: $*"; exit 1; }
+reason="the script stopped with an error, see its log"
+fail() { reason="$*"; report "ERROR: $*"; exit 1; }
+
+# Notes the result for the viewer, as docker/backup-loop.mjs does. A note
+# that cannot be written never makes a backup fail.
+note() {
+  local file="$ROOT/backup-state.json" at ok=true error=null last
+  at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  last="\"$at\""
+  if [ "$1" -ne 0 ]; then
+    ok=false
+    error="\"$(printf '%s' "$reason" | tr -d '"\\' | tr -d '[:cntrl:]')\""
+    last="$(sed -n 's/.*"lastSuccess": *\("[^"]*"\).*/\1/p' "$file" 2>/dev/null || true)"
+  fi
+  { printf '{"at":"%s","ok":%s,"error":%s,"lastSuccess":%s,"everyHours":%s}\n' \
+      "$at" "$ok" "$error" "${last:-null}" "$HOURS" >"$file.new" \
+      && chmod 644 "$file.new" && mv -f "$file.new" "$file"; } 2>/dev/null \
+    || report "the result could not be noted"
+}
+finish() {
+  local status=$?
+  rm -rf "$@"
+  note "$status"
+}
 
 [ -d "$ROOT" ] || fail "no data directory at $ROOT"
+[[ "$HOURS" =~ ^[1-9][0-9]*$ ]] || fail "BACKUP_EVERY_HOURS is not a number of at least 1"
+trap 'finish' EXIT
 [[ "$DAYS" =~ ^[0-9]+$ ]] || fail "BACKUP_DAYS is not a number"
 
 stamp="$(date -u +%Y-%m-%dT%H%M%SZ)"
 snapshot=".backup-$stamp"
 mkdir -p "$TARGET"
 archive="$TARGET/okf-bundle-viewer-$stamp.tar"
-trap 'rm -rf "${ROOT:?}/$snapshot" "$archive"' EXIT
+trap 'finish "${ROOT:?}/$snapshot" "$archive"' EXIT
 
 # The copies lie briefly in the data directory, because the container and
 # the VPS both see it; they are removed afterwards.
@@ -104,7 +134,7 @@ done
 gzip -9 "$archive"
 archive="$archive.gz"
 tar -tzf "$archive" >/dev/null || fail "the archive is not readable"
-trap 'rm -rf "${ROOT:?}/$snapshot"' EXIT
+trap 'finish "${ROOT:?}/$snapshot"' EXIT
 report "done: $archive ($(du -h "$archive" | cut -f1))"
 
 find "$TARGET" -maxdepth 1 -name 'okf-bundle-viewer-*.tar.gz' -mtime +"$DAYS" -print -delete \

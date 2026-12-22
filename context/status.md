@@ -3,6 +3,16 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-22: the settings in five areas, with what needs attention
+
+`/settings` groups the pages of the admin into Library, People and access,
+Appearance, Extensions and System. A box above them
+(`src/components/attention-overview.tsx`, `src/lib/attention.ts`) names
+failed readings and sources, pages due for review and a failed or overdue
+backup. Both backups note each run in `backup-state.json`
+(`src/lib/backup.ts` reads it), and `/status` shows it. Priority 8 of
+`Optimierungen.md`, decision 115, determinations IY and IZ.
+
 ## 2026-12-22: the status page shows a build of the index
 
 While a new index is being built, the first row of the reading on

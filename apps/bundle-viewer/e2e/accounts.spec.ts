@@ -1,6 +1,7 @@
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { Client as LegacyClient } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport as LegacyTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+import fs from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
 import Database from "better-sqlite3";
@@ -502,6 +503,47 @@ test.describe("as an admin", () => {
       .getByRole("link", { name: "Previous" })
       .click();
     await expect(page.locator("[data-comment]")).toHaveCount(20);
+  });
+
+  test("finds the settings in five areas under what needs attention", async ({ page }) => {
+    // The backup writes its note into the data directory of the instance.
+    const note = path.join(import.meta.dirname, "..", ".data-e2e", "backup-state.json");
+    const now = new Date().toISOString();
+    const error = "nothing to back up";
+    fs.writeFileSync(
+      note,
+      JSON.stringify({ at: now, ok: false, error, lastSuccess: null, everyHours: 24 }),
+    );
+    try {
+      await page.goto("/settings");
+      await expect(page.locator("main h2")).toHaveText([
+        "Needs attention",
+        "Library",
+        "People and access",
+        "Appearance",
+        "Extensions",
+        "System",
+      ]);
+      await expect(page.locator("[data-settings-tile]")).toHaveCount(8);
+      await expect(page.locator("#library #featured")).toBeVisible();
+      // The library of the tests names a folder with a bad identifier.
+      await expect(page.locator('[data-attention-entry="library"]')).toBeVisible();
+      const backup = page.locator('[data-attention-entry="backup"]');
+      await expect(backup).toContainText(error);
+      await accessible(page);
+      await backup.getByRole("link", { name: "The last backup failed" }).click();
+      await expect(page).toHaveURL(/\/status#backup$/);
+      await expect(page.locator("main, section").first()).toContainText(error);
+      fs.writeFileSync(
+        note,
+        JSON.stringify({ at: now, ok: true, error: null, lastSuccess: now, everyHours: 24 }),
+      );
+      await page.goto("/settings");
+      await expect(page.locator("[data-attention]")).toContainText("Last backup:");
+      await expect(backup).toHaveCount(0);
+    } finally {
+      fs.rmSync(note, { force: true });
+    }
   });
 
   test("sees the status of the instance and reads the sources now", async ({ page }) => {

@@ -3,7 +3,7 @@ type: Guide
 title: Updates and backups
 description: Updating to a new image, going back, the daily backup and how to restore it.
 tags: [updates, backup, restore, docker]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T13:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T15:30:00Z" }
 ---
 
 # Keeping it fresh and safe
@@ -46,6 +46,9 @@ and every setting of the admin. These are the sources and folders
 and the extensions. The databases are copied with the backup function of
 SQLite and checked. The
 index and the fetched sources are not backed up: they are built anew.
+
+Every run leaves a note in `backup-state.json` of the data directory. The
+settings show the admin [a backup that failed or is overdue](../admins/status.md).
 
 Where there is a terminal, `docker/backup.sh` does the same through
 cron, and `BACKUP_COPY_TO` names an `rsync` target for a second copy.
