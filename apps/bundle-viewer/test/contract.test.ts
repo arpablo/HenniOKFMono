@@ -1,9 +1,12 @@
+import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { routeFiles } from "../../../test-support/routes";
 import { GET as agents } from "../src/app/agents.md/route";
+import { GET as install } from "../src/app/install.md/route";
 import { GET as llms } from "../src/app/llms.txt/route";
 import { GET as openapi } from "../src/app/openapi.json/route";
+import { EXTENSION_IDS } from "@okfmono/okf/extensions";
 import { ROUTES } from "../src/lib/contract";
 
 const APP = fileURLToPath(new URL("../src/app", import.meta.url));
@@ -46,7 +49,13 @@ describe("the descriptions for agents", () => {
     expect(answer.headers.get("content-type")).toContain("text/markdown");
     const text = await answer.text();
     expect(text).toMatch(/^# OKF Viewer/);
-    for (const path of ["/agents.md", "/mcp", "/openapi.json", "/api/search?q="]) {
+    for (const path of [
+      "/agents.md",
+      "/install.md",
+      "/mcp",
+      "/openapi.json",
+      "/api/search?q=",
+    ]) {
       expect(text).toContain(`https://docs.example.org${path}`);
     }
     expect(text).not.toMatch(/OKF_DATA|\/home\/|\.data/);
@@ -56,6 +65,29 @@ describe("the descriptions for agents", () => {
     const text = await agents(request("/agents.md")).text();
     expect(text).toContain("https://docs.example.org/mcp");
     expect(text).toMatch(/okf-bundle-(viewer|library)/);
+  });
+
+  it("/agents.md leads to the instructions for installing", async () => {
+    const text = await agents(request("/agents.md")).text();
+    expect(text).toContain("https://docs.example.org/install.md");
+  });
+
+  it("/install.md asks for every extension and names only what exists", async () => {
+    const answer = install(request("/install.md"));
+    expect(answer.headers.get("content-type")).toContain("text/markdown");
+    const text = await answer.text();
+    expect(text).toMatch(/^# Install the OKF Viewer/);
+    expect(text).toContain("https://docs.example.org");
+    for (const id of EXTENSION_IDS) expect(text).toContain(`| \`${id}\` |`);
+    const root = fileURLToPath(new URL("../../..", import.meta.url));
+    const node = JSON.parse(fs.readFileSync(`${root}/package.json`, "utf8")).engines.node;
+    expect(text).toContain(`${node.replace(/\D/g, "")} or newer`);
+    // Every setting it names stands in the documentation of the settings.
+    const settings = fs.readFileSync(
+      `${root}/manuals/okf-viewer-documentation/getting-started/settings.md`,
+      "utf8",
+    );
+    for (const name of new Set(text.match(/OKF_[A-Z_]+/g))) expect(settings).toContain(name);
   });
 
   it("/openapi.json describes every route", async () => {

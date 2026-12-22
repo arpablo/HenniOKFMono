@@ -232,15 +232,17 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `src/lib/folders.ts` | folders: `FOLDER_LIMITS`, `Folder`, `outlineFolders`, `checkFolders`, `FolderTree`, `wayText`, `flat` |
 | `src/lib/folder-store.ts` | the folders of `library.json` as the admin changes them, and the uploaded cover images: `FolderRejected`, `FOLDER_IMAGES`, `FOLDER_IMAGE_BYTES`, `storedFolders`, `createFolder`, `renameFolder`, `moveFolder`, `setFolderBundles`, `removeFolderBundle`, `setFolderImage`, `removeFolderImage`, `deleteFolder`, `TITLE_LENGTH`, `setLibraryTitle` |
 | `src/lib/library.ts` | the library and its index: `FolderImage`, `ReadRun`, `LibraryState`, `currentLibrary`, `readNow`, `readSoon`, `resetLibrary` |
-| `src/lib/extensions.ts` | the extensions the admin left on, in `extensions.json` of the data directory: `ExtensionRejected`, `readExtensions`, `switchExtension`, `readExtensionsNow`, `extensionActive`, `extensionsKey` |
+| `src/lib/extensions.ts` | the extensions the admin left on, in `extensions.json` of the data directory: `ExtensionRejected`, `initialExtensions` (`OKF_EXTENSIONS`), `readExtensions`, `switchExtension`, `readExtensionsNow`, `extensionActive`, `extensionsKey` |
 | `src/lib/store.ts` | `library.json` in the data directory, its seed and its sources: `SourceRejected`, `oneBundleLibrary`, `SEED_NOTE`, `PREVIOUS_LIBRARY`, `seeded`, `writeWhole`, `readStoredText`, `storedSources`, `GitInput`, `saveGitSource`, `deleteSource` |
 | `src/lib/load.ts` | the state for a page: `Loaded`, `loadLibrary`, `bundleOf`, `onlyBundle` |
 | `src/lib/findings.ts` | the findings as the application shows them: `pathHider`, `findingsOfBundle`, `findingRows`, `findingFilter` |
 | `src/lib/addresses.ts` | `bundleAddress`, `pageAddress`, `findingsAddress`, `conceptAddress`, `mapParam`, `graphAddress`, `tagsAddress`, `tagAddress`, `typesAddress`, `typeAddress`, `mediaAddress`, `localGraphAddress`, `folderAddress`, `folderImageAddress`, `FOLDER_PHOTO`, `LIBRARY_PHOTO`, `SOURCES_PATH`, `FOLDERS_PATH`, `folderSettingsAddress` |
 | `src/lib/images.ts` | `imageType` by the first bytes |
 | `src/lib/shell.ts` | the texts of the shell without a custom variant: `shellDefaults` |
-| `src/lib/welcome.ts` | the fixed parts of the welcome page: `WELCOME_PATH`, `WELCOME_COOKIE`, `WELCOME_COOKIE_VALUE`, `WELCOME_COOKIE_MAX_AGE`, `END_IMAGE`, `TIERS`, `CHAPTERS`, `ROLES`, `FIGURES`, `parts` |
+| `src/lib/welcome.ts` | the fixed parts of the welcome page: `WELCOME_PATH`, `WELCOME_COOKIE`, `WELCOME_COOKIE_VALUE`, `WELCOME_COOKIE_MAX_AGE`, `END_IMAGE`, `TIERS`, `CHAPTERS`, `ROLES`, `FIGURES`, `GROUPS`, `INSTALL_SECTION`, `named`, `parts` |
 | `src/proxy.ts` | rewrites legacy plugin files and handles the first visit: `proxy` leads `/` to `/welcome` once and sets `okf-welcome`; `isPageRequest`, `config` |
+| `src/lib/install-guide.ts`, `src/app/install.md/route.ts` | the instructions with which a language model installs a viewer: `INSTALL_PATH`, `REPOSITORY`, `IMAGE`, `installPrompt`, `installGuide` |
+| `src/components/copy-prompt.tsx` | `CopyPrompt`, a sentence for a language model with a button that copies it (client) |
 | `src/components/welcome-motion.tsx` | `WelcomeMotion`, the motion of the welcome page (client) |
 | `src/lib/contract.ts` | the list of routes and the descriptions for agents: `ROUTES`, `contract` |
 | `src/lib/concept.ts` | where `/concept/<id>` leads: `conceptChoice` |

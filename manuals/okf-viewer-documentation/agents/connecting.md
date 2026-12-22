@@ -3,7 +3,7 @@ type: Guide
 title: Connecting an agent
 description: What an agent needs, the commands for Claude Code and Codex, the shortcut over agents.md, and the answers of the server.
 tags: [agents, mcp, api-key, claude-code, codex]
-generated: { by: claude-code/2.1.353, at: "2026-12-21T14:30:00Z" }
+generated: { by: claude-code/2.1, at: "2026-12-22T08:00:00Z" }
 ---
 
 # What is needed
@@ -62,7 +62,8 @@ claude mcp add --scope user --transport http okf-bundle-viewer https://<subdomai
 The viewer delivers these instructions for agents itself, with its own
 address filled in, at `https://<subdomain>.<domain>/agents.md`. Often
 it is enough to give an agent that link. `/llms.txt` orients a language
-model in the viewer, and `/openapi.json` lists every HTTP route.
+model in the viewer, `/install.md` tells it how to install a viewer on the
+computer of its user, and `/openapi.json` lists every HTTP route.
 
 # Answers of the server
 

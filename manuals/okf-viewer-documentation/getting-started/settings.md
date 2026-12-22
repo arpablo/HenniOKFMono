@@ -3,7 +3,7 @@ type: Guide
 title: Settings
 description: Every variable of the viewer and of the Compose files, and what lies in the data directory.
 tags: [settings, environment, data-directory]
-generated: { by: claude-code/2.1.353, at: "2026-12-21T14:30:00Z" }
+generated: { by: claude-code/2.1, at: "2026-12-22T08:00:00Z" }
 ---
 
 # One list for everything
@@ -43,8 +43,16 @@ guess.
 | `OKF_CAPTCHA` | `turnstile` or `hcaptcha`, a check against bots in front of signing up and a forgotten password, with `OKF_CAPTCHA_SITE_KEY` and `OKF_CAPTCHA_SECRET` from the service |
 | `OKF_REFRESH_SECONDS` | how often the viewer looks for changed sources; 60 by default, at least 5 |
 | `OKF_VISIBILITY_STRICT` | `true` makes the viewer strict: a new bundle is seen by the admins only until an admin releases it. Otherwise a new bundle is seen by everyone until an admin hides it |
+| `OKF_EXTENSIONS` | the extensions that are on until the admin switches one: names from `maps`, `skills`, `hazards`, `embeds` and `scp`, separated by commas, or `none`. Without it all five are on |
 | `OKF_STYLE` | the style variant while the admin has chosen none: `okf`, `playful` for Playground, or the name of a custom variant |
 | `OKF_SOURCE_...` | the token of a private Git source, named in the source; never written into the library |
+
+# Where the settings stand
+
+`npm run viewer` reads the file `apps/bundle-viewer/.env.local`, one
+`NAME=value` per line. Git ignores that file. A variable set in the
+terminal comes before it. `PORT` changes the port there, 3382 without it.
+With Docker the settings stand in `docker/.env`.
 
 # The variables of the Compose files
 

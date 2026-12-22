@@ -2,6 +2,7 @@
 
 ## 2026-12-22
 
+* **Update**: an AI can install the viewer from the address `/install.md`, which every viewer delivers. [Installing it in five minutes](getting-started/installing.md) and [Connecting an agent](agents/connecting.md) say how, and [Finding and reading](guests/reading.md) names the list of every feature on the welcome page. [Settings](getting-started/settings.md) and [Extensions](admins/extensions.md) describe `OKF_EXTENSIONS`, and [Settings](getting-started/settings.md) names the file `.env.local` for `npm run viewer`.
 * **Update**: the releases. [Installing it in five minutes](getting-started/installing.md) names Windows and the source code of a release, [Running it with Docker](getting-started/docker.md) the image with a version, for ARM too, and the zip file with the Compose files, and [Updates and backups](getting-started/updates-and-backups.md) how a server stays on releases.
 
 ## 2026-12-21

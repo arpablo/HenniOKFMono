@@ -44,6 +44,7 @@ services:
       OKF_SETUP_TOKEN: ${OKF_SETUP_TOKEN:-}
       OKF_AUTH_SECRET: ${OKF_AUTH_SECRET:-}
       OKF_STYLE: ${OKF_STYLE:-}
+      OKF_EXTENSIONS: ${OKF_EXTENSIONS:-}
       OKF_VISIBILITY_STRICT: ${OKF_VISIBILITY_STRICT:-}
       # true: /mcp serves reading without an API key, as a guest sees it.
       OKF_MCP_PUBLIC: ${OKF_MCP_PUBLIC:-}

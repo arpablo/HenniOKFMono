@@ -13,6 +13,15 @@ viewer installs on Windows with Node.js without a compiler (`.npmrc`).
 `docker/compose.local.yml` runs it on one's own computer. Open: the
 version is not shown at `/status`, and macOS is not tested.
 
+## 2026-12-22: every feature on the welcome page, `/install.md`
+
+`/welcome` lists every feature in eight groups and offers a sentence with
+which a language model installs a viewer (decision 110, determination IK).
+`/install.md` holds the instructions: requirements, questions about the
+features, commands, settings, checks. `OKF_EXTENSIONS` names the extensions
+that are on until the admin switches one. `npm run viewer` reads
+`apps/bundle-viewer/.env.local`.
+
 ## 2026-12-21: MCP without a key, `OKF_MCP_PUBLIC`
 
 With `OKF_MCP_PUBLIC=true` `/mcp` serves a request without an API key as a

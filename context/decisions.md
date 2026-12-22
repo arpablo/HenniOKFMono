@@ -701,6 +701,11 @@ On 2026-12-06:
     header is served as a guest: the bundles of the level everyone, the
     reading tools, no comment tools. Without the setting nothing changes.
     Determination IJ.
+110. **The page about the viewer lists every feature, and a language model
+    can install it** (2026-12-22). The user asked to bring the info page of
+    the web application up to date with all features, and that a language
+    model with the link to the application can check the requirements,
+    install it locally and, ideally, ask which features to switch on.
 111. **Releases with tests on Windows** (2026-12-22). Asked whether a
     release should be automated (tests, images for `amd64` and `arm64`,
     the release itself), the user: "Ja. Und ich möchte beim Release auch
@@ -2726,6 +2731,19 @@ The next determination gets the letters HA.
   which the proxy in front adds, then `X-Real-IP`, else one shared count.
   Whether guests may read comments through MCP (`access.json`) stays open:
   for now they get no comment tools.
+- **IK. `/install.md` and `OKF_EXTENSIONS`** (2026-12-22, unconfirmed).
+  Decision 110. The info page is taken to be `/welcome`, where the info
+  sign leads; `/about` keeps the state of the library. `/welcome` lists
+  every feature in eight groups and shows a sentence to copy, with the
+  address of the instance. The instructions stand at `/install.md`
+  (`src/lib/install-guide.ts`), open, English, with the way over Node.js
+  and `npm run viewer` first, because the image exists for x64 only.
+  `/llms.txt`, `/agents.md`, the head of every page and the footer lead
+  there. So that the answers of the user can be written down before the
+  first start, `OKF_EXTENSIONS` names the extensions that are on until the
+  admin switches one, as `OKF_STYLE` does for the look, and
+  `npm run viewer` reads `apps/bundle-viewer/.env.local`. The setup token
+  is written there without passing through the chat.
 - **IL. How a release is made** (2026-12-22, unconfirmed). Decision 111. A
   release starts by hand with a version, and the tag is made only after
   every test is green; a pushed tag works too. "Installed with Node.js"

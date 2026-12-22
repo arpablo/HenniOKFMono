@@ -853,6 +853,173 @@
   color: var(--color-okf-ink);
 }
 
+/* ---------- Every feature ---------- */
+
+.welcome-all {
+  max-width: var(--container-okf-page);
+  margin: 0 auto;
+  padding: 6rem 1.5rem 0;
+}
+
+.welcome-all .welcome-head {
+  margin-bottom: 2.5rem;
+}
+
+.welcome-group {
+  display: grid;
+  gap: 1.25rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--color-okf-line);
+}
+
+.welcome-group__title {
+  margin: 0;
+  font-family: var(--font-okf-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-okf-ink);
+}
+
+.welcome-group__note {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-okf-body);
+  font-size: 0.875rem;
+  color: var(--color-okf-muted);
+}
+
+.welcome-group__items {
+  display: grid;
+  gap: 1.25rem 2rem;
+  margin: 0;
+  font-family: var(--font-okf-body);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.welcome-group__items dt {
+  font-weight: 600;
+  color: var(--color-okf-ink);
+}
+
+.welcome-group__items dd {
+  margin: 0.15rem 0 0;
+  color: var(--color-okf-text);
+}
+
+@media (min-width: 640px) {
+  .welcome-group__items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .welcome-group {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 3rem;
+  }
+  .welcome-group__items {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Installing with a language model ---------- */
+
+.welcome-install {
+  max-width: var(--container-okf-page);
+  margin: 0 auto;
+  padding: 4rem 1.5rem 0;
+  scroll-margin-top: 3rem;
+}
+
+.welcome-install__card {
+  display: grid;
+  gap: 2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--color-okf-line);
+  border-radius: var(--radius-okf-lg);
+  background: var(--color-okf-surface);
+}
+
+.welcome-install__card > * {
+  min-width: 0;
+}
+
+.welcome-install .welcome-role-panel__guide {
+  margin-top: 0;
+  justify-self: start;
+}
+
+@media (min-width: 900px) {
+  .welcome-install__card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem 3.5rem;
+    padding: 2.5rem;
+  }
+  .welcome-install__steps,
+  .welcome-install .welcome-role-panel__guide {
+    grid-column: 1 / -1;
+  }
+}
+
+.welcome-prompt {
+  padding: 1.25rem;
+  border: 1px solid var(--color-okf-line);
+  border-radius: var(--radius-okf-lg);
+  background: var(--color-okf-canvas);
+}
+
+.welcome-prompt__label {
+  margin: 0;
+  font-family: var(--font-okf-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-okf-muted);
+}
+
+.welcome-prompt__text {
+  margin: 0.6rem 0 1.25rem;
+  font-family: var(--font-okf-mono);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  color: var(--color-okf-ink);
+}
+
+.welcome-prompt__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  font-family: var(--font-okf-body);
+  font-size: 0.875rem;
+  color: var(--color-okf-text);
+}
+
+.welcome-install__steps {
+  display: grid;
+  gap: 1.25rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-okf-body);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-okf-text);
+}
+
+.welcome-install__steps strong {
+  display: block;
+  font-weight: 600;
+  color: var(--color-okf-ink);
+}
+
+@media (min-width: 900px) {
+  .welcome-install__steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* ---------- The end ---------- */
 
 .welcome-end {

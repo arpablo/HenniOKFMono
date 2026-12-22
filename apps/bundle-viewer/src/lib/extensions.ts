@@ -6,6 +6,7 @@ import {
   ALL_EXTENSIONS,
   EXTENSION_IDS,
   extensionList,
+  extensionSet,
   isExtensionId,
 } from "@okfmono/okf/extensions";
 import { type Config, readConfig } from "./config";
@@ -15,9 +16,10 @@ import { type Config, readConfig } from "./config";
  * `@okfmono/okf/extensions` are on. The admin switches them at
  * `/settings/extensions`; the choice stands in `extensions.json` of the data
  * directory as the list `off` of the extensions that are switched off.
- * Without that file, and for whatever it does not name, an extension is on,
- * so that one added later is on at once. A file that cannot be read counts
- * as absent.
+ * What that file does not name is on, so that an extension added later is on
+ * at once. Without the file `OKF_EXTENSIONS` says which are on, a list such
+ * as `maps,hazards` or `none`; without that every extension is on. A file
+ * that cannot be read counts as absent.
  *
  * The index is built with the extensions that are on (`library.ts`): a
  * change builds it anew with the next request.
@@ -29,6 +31,24 @@ export class ExtensionRejected extends Error {}
 
 const fileOf = (config: Config) => path.join(config.data, FILE);
 
+/**
+ * The extensions that are on while the admin has switched none, from
+ * `OKF_EXTENSIONS`: names separated by commas, or `none`. Unset, empty or
+ * without any name it knows, every extension is on.
+ */
+export function initialExtensions(
+  env: Record<string, string | undefined> = process.env,
+): ExtensionSet {
+  const names = (env.OKF_EXTENSIONS ?? "")
+    .toLowerCase()
+    .split(",")
+    .map((name) => name.trim())
+    .filter(Boolean);
+  if (names.length === 1 && names[0] === "none") return new Set();
+  const on = extensionSet(names);
+  return on.size > 0 ? on : ALL_EXTENSIONS;
+}
+
 /** The extensions that are on. */
 export function readExtensions(config: Config): ExtensionSet {
   let off: unknown;
@@ -38,9 +58,9 @@ export function readExtensions(config: Config): ExtensionSet {
     ) as unknown;
     off = data && typeof data === "object" ? (data as { off?: unknown }).off : null;
   } catch {
-    return ALL_EXTENSIONS;
+    return initialExtensions();
   }
-  if (!Array.isArray(off)) return ALL_EXTENSIONS;
+  if (!Array.isArray(off)) return initialExtensions();
   return new Set(EXTENSION_IDS.filter((id) => !off.includes(id)));
 }
 

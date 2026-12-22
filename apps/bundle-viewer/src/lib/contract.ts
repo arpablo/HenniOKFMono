@@ -12,6 +12,7 @@ import { StyleInput } from "@okfmono/okf-styles/style";
 import type { ExtensionSet } from "@okfmono/okf/extensions";
 import { z } from "zod";
 import { readExtensionsNow } from "./extensions";
+import { INSTALL_PATH } from "./install-guide";
 
 /**
  * The descriptions of the OKF Viewer for agents: every route with its
@@ -148,6 +149,16 @@ export const ROUTES: readonly RouteDefinition[] = [
       "404": ANSWERS.notFound,
     },
   })),
+  {
+    method: "get",
+    path: INSTALL_PATH,
+    operationId: "installMd",
+    summary: "Instructions for installing a viewer",
+    description:
+      "How a language model checks the requirements, asks its user for the features and installs an OKF Viewer on the computer of the user. Open.",
+    secured: false,
+    responses: { "200": { description: "Markdown.", contentType: "text/markdown" } },
+  },
   ...sharedRoutes(StyleInput),
 ];
 
@@ -169,9 +180,15 @@ Reading is public: bundles, pages, files and the search need no account,
 except for a bundle the admin shows only to signed-in accounts or to admins.
 A bundle someone may not see is missing for them everywhere, MCP included.
 The MCP server requires the API key of an account with the role agent as
-bearer token, even for reading; this file, \`/agents.md\` and
-\`/openapi.json\` are open and contain no data.`,
+bearer token, even for reading; this file, \`/agents.md\`,
+\`/install.md\` and \`/openapi.json\` are open and contain no data.`,
     pages: (base) => [
+      {
+        label: "Install the OKF Viewer",
+        href: `${base}${INSTALL_PATH}`,
+        note: "read this when your user wants a viewer on their own computer: requirements, questions about the features, commands and checks",
+      },
+      { label: "Features", href: `${base}/welcome`, note: "everything the viewer does" },
       { label: "Start page", href: `${base}/`, note: "the folders and bundles" },
       { label: "Search page", href: `${base}/search`, note: "the same search as HTML" },
       { label: "About the library", href: `${base}/about`, note: "sources and findings" },
@@ -186,6 +203,7 @@ bearer token, even for reading; this file, \`/agents.md\` and
         : []),
     ],
     serverName: "okf-bundle-viewer",
+    installPath: INSTALL_PATH,
     pluginsPath: plugins ? `${PLUGINS_PATH}/${PLUGIN_FILES.install}` : undefined,
     extensions: on,
     routes: plugins ? ROUTES : ROUTES.filter((r) => !r.path.startsWith("/plugins/")),

@@ -35,6 +35,7 @@ export const en = {
     search: "Search",
     about: "About this viewer",
     welcome: "Introduction",
+    install: "Install",
     footerMenu: "Footer",
     language: "Interface language",
     languages: { en: "English", de: "Deutsch" },
@@ -309,6 +310,7 @@ export const en = {
     },
     toApp: "Open library",
     tour: "Take the tour",
+    toInstall: "Install it",
     band: "OKF bundles|Trust tiers|Provenance|Full-text search|Folders|Git sources|Tag cloud|Graph|Comments|MCP|Passkeys|Style variants",
     rolesTitle: "Where do you start?",
     rolesText: "Pick what fits you. You see what you can do and where it begins.",
@@ -376,10 +378,68 @@ export const en = {
       layout: {
         roof: "Layout",
         title: "Make it yours",
-        text: "The viewer comes with one look, in the colours of okf.md. Want another? The editor makes your own from colours, fonts, corners, the reading width and the name in the header.",
+        text: "The viewer comes with two looks, OKF in the colours of okf.md and the playful Playground. Want another? The editor makes your own from colours, fonts, corners, badges, buttons and the name in the header.",
         where: "Settings|Layout",
         alt: "A fan of colour samples on a walnut stand",
       },
+    },
+    allTitle: "Everything it does",
+    allText: "The whole list, for people who like to know before they start.",
+    groups: {
+      reading: {
+        title: "Reading",
+        items:
+          "Bundles as a website: contents, breadcrumb, Previous and Next|Folders: up to three levels, each with a cover image|Page details: sources, provenance, front matter and the pages that link here|Large images: a click opens them|On the phone: contents and details slide in from the sides|Two languages: the interface in English and German",
+      },
+      finding: {
+        title: "Finding",
+        items:
+          "Full-text search: every bundle, one folder or one bundle|Suggestions: page titles while you type|Filters: type, status, trust and review date|Tags and types: two clouds that show what a library is about|Graph: a whole bundle, or one page with its neighbours",
+      },
+      trust: {
+        title: "Trust",
+        items:
+          "Trust badge: human-reviewed, machine-confirmed or unverified|Lifecycle: draft, deprecated with its replacement, due for review|Findings: what in a bundle does not follow OKF 0.3, file by file",
+      },
+      together: {
+        title: "Working together",
+        items:
+          "Comments: on a paragraph, a list item, a table, an image or the whole page|Threads: replies at their place, archived once settled, never deleted|Ratings: one to five stars per page|Favorites: the pages you rated highest|Accounts: the roles user, admin and agent, with password or passkey",
+      },
+      extensions: {
+        title: "Extensions",
+        note: "The admin switches each one on or off.",
+        items:
+          "Maps: reading paths of their own through a bundle|Skills and plugins: skills from a bundle for Claude Code and Codex, once an admin approved them|Hazards: safety messages as boxes on every page they belong to|Embeds: a text written once and shown on several pages|Concepts with an id: copies, translations and newer revisions of a page",
+      },
+      agents: {
+        title: "AI agents",
+        items:
+          "MCP server: search, read pages, list changes and findings|Comments by agents: written and answered under their own name|API keys: one per agent, revoked at any time|Machine-readable: llms.txt, agents.md, install.md and OpenAPI|Without a key: reading as a guest, if the operator allows it|Semantic search: finds pages by meaning, with a model that runs locally, if the operator turns it on",
+      },
+      library: {
+        title: "Running a library",
+        items:
+          "Sources: directories, zip files and Git repositories, private ones too|Always current: looks for changes every minute, or at once through Read now or a webhook|Visibility: a bundle for everyone, for accounts or for admins only|Guests: may read comments or choose a look, if you allow it|Signing up: with confirmed e-mail, approval and captcha, if you turn it on|Status: sources, settings and version on one page",
+      },
+      look: {
+        title: "Look and operation",
+        items:
+          "Two looks: OKF and Playground|Editor: colours, fonts, corners, badges, buttons and safety messages of your own|Own choice: everyone with an account picks a look for themselves|Runs anywhere: on your computer with Node.js, or on a server with Docker|Daily backup: part of the Docker setup for a server",
+      },
+    },
+    install: {
+      title: "Let your AI install it",
+      text: "Give this sentence to an AI with access to your computer, such as Claude Code or Codex. It checks what is missing, asks which features you want and sets up a viewer of your own.",
+      prompt:
+        "Read {address} and install the OKF Viewer on my computer. Ask me first which features I want.",
+      label: "Sentence for your AI",
+      copy: "Copy",
+      copied: "Copied.",
+      manual: "Copying failed. The text is selected, copy it with the keyboard.",
+      steps:
+        "It checks: Node.js 22, Git, free space and the port|It asks: your bundles, the extensions, semantic search, access for agents and the look|It installs: starts the viewer, tests it and tells you how to create the first admin",
+      guide: "Read the instructions",
     },
     endTitle: "Enough reading about it.",
     endText:
