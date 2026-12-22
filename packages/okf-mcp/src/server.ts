@@ -127,6 +127,7 @@ export const PAGE_URI_PREFIX = "okf://page/";
 const INSTRUCTIONS = `This server reads knowledge bundles in the Open Knowledge Format (OKF). \
 Start with list_bundles, bundle_overview or search, read with read_page, and cite bundle and route. \
 When you name a page to a person, link it with its url exactly as the tools give it; never show or link an okf:// address, and never build a link yourself. \
+When a statement comes from one section of a page, link the url of that section, which read_page gives under sections. \
 search names the bundles, types and tags it knows; with section, read_page gives one section of a long page. \
 Report the trust tier and the lifecycle in the words the tools give; a deprecated page is outdated. \
 Where read_page lists hazards, name them before any step of the page. \
@@ -212,8 +213,9 @@ export async function createOkfMcpServer(
   const bundleOf = (slug: string) => (visible(slug) ? getBundle(slug) : null);
   const readOnly = { readOnlyHint: true, openWorldHint: false } as const;
   // Beside the address of the resource (`uri`), which only an MCP client can open.
-  const pageUrl = (bundle: string, route: string) =>
-    base === null ? null : `${base}${pageHrefOf(bundle, route)}`;
+  // With `section`, the id of a heading, it opens the page at that heading.
+  const pageUrl = (bundle: string, route: string, section?: string | null) =>
+    base === null ? null : `${base}${pageHrefOf(bundle, route, section)}`;
 
   server.registerTool(
     "list_bundles",
@@ -546,7 +548,7 @@ export async function createOkfMcpServer(
     {
       title: "Read a page",
       description:
-        "The whole file of a page (front matter and body), with url, its link for people. If changedSinceIndex is true, the indexed facts may be outdated. A null value means the file is unavailable. The facts include kind, type, status, trust tier, due for review, replacement, tags, its links in and out, its siblings in the same folder, the sections of its body, under hazards the safety messages that belong to it, the gravest first, and under embeds the pages whose text it takes in. With section only that section of the body as text, to keep the read small. With resolved: true also its body with those texts set in, each between two comments that name the file it comes from.",
+        "The whole file of a page (front matter and body), with url, its link for people. If changedSinceIndex is true, the indexed facts may be outdated. A null value means the file is unavailable. The facts include kind, type, status, trust tier, due for review, replacement, tags, its links in and out, its siblings in the same folder, the sections of its body, each with a url that opens the page there, under hazards the safety messages that belong to it, the gravest first, and under embeds the pages whose text it takes in. With section only that section of the body as text, to keep the read small, and url leads to it. With resolved: true also its body with those texts set in, each between two comments that name the file it comes from.",
       inputSchema: pageArgs.extend({
         section: z
           .string()
@@ -601,7 +603,7 @@ export async function createOkfMcpServer(
               title: target.title,
               section: e.fragment,
               line: e.line,
-              url: pageUrl(bundle, target.route),
+              url: pageUrl(bundle, target.route, e.fragment),
               uri: pageUri(bundle, target.route),
             },
           ];
@@ -637,7 +639,7 @@ export async function createOkfMcpServer(
       const data = {
         bundle,
         route: page.route,
-        url: pageUrl(bundle, page.route),
+        url: pageUrl(bundle, page.route, chosen?.id),
         uri: pageUri(bundle, page.route),
         kind: page.kind,
         title: page.title,
@@ -657,7 +659,12 @@ export async function createOkfMcpServer(
           : null,
         ...linksOf(bundle, page.pageId),
         siblings: siblingsOf(bundle, page.pageId),
-        sections: parts.map(({ id, title, depth }) => ({ id, title, depth })),
+        sections: parts.map(({ id, title, depth }) => ({
+          id,
+          title,
+          depth,
+          url: pageUrl(bundle, page.route, id),
+        })),
         concept: conceptOf(bundle, page.pageId),
         hazards: pageHazards(bundle, page.pageId)
           .filter((h) => visible(h.bundle))
