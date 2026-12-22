@@ -2785,4 +2785,7 @@ The next determination gets the letters HA.
   (`INSTALL.md`). The check of the image hides a bundle before the backup
   in place of the file of version 1 it wrote after the restore;
   `visibility-settle.test.ts` and `bundle-visibility.test.ts` cover the
-  settling. The second copy of the plan is dropped (decision 42).
+  settling. The second copy of the plan is dropped (decision 42). With
+  `library-seed.json` in the archive, a restore needs the same
+  `OKF_LIBRARY` or `OKF_BUNDLE` as before, else the library is seeded anew;
+  the first run of the image check showed it, and `INSTALL.md` says so.

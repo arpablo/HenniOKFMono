@@ -70,8 +70,10 @@ tar -tzf "$archive" | grep -qx visibility.json
 mkdir -p "$work/restored"
 tar -xzf "$archive" -C "$work/restored"
 sudo chown -R 1000:1000 "$work/restored"
-# No OKF_LIBRARY: the restored data directory holds the library.
+# The same OKF_LIBRARY as before: the restored library-seed.json names it,
+# and with another one the viewer would seed the library anew.
 docker run -d --name okf-bundle-viewer-restored -p 3001:3000 \
+  -e OKF_LIBRARY=/app/examples/library.json \
   -v "$work/restored:/data" "$image"
 status=""
 for i in $(seq 1 60); do
