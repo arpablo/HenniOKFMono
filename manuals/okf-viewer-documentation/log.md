@@ -2,6 +2,7 @@
 
 ## 2026-12-22
 
+* **Update**: `read_page` names the related pages of a page to an agent, as readers see them below its text. [The tools](agents/tools.md), [Working rules](agents/working-rules.md) and [The semantic search](agents/semantic-search.md) say so.
 * **Update**: an agent gets the skills of the approved plugins over MCP without installing one, and the new tool `read_skill` names every way to them. [Skills as plugins](agents/plugins.md), [The tools](agents/tools.md), [Extensions](admins/extensions.md) and [Agents and plugins](publishing/agents-and-plugins.md) say so.
 * **Update**: an agent can look at the images of a page with the new tool `read_image`. [The tools](agents/tools.md), [Working rules](agents/working-rules.md) and [Agents and plugins](publishing/agents-and-plugins.md) say so.
 * **Update**: after a change the viewer reads again only the bundles that changed. [Sources](admins/sources.md), [Status](admins/status.md) and [Sources and updates](publishing/sources-and-updates.md) say so.

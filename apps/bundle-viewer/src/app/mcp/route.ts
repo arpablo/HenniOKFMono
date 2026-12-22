@@ -4,6 +4,7 @@ import { pathHider } from "../../lib/findings";
 import { currentLibrary } from "../../lib/library";
 import { ensureInstance } from "../../lib/instance";
 import { publishedSkills, publishedSkillsUrl } from "../../lib/published-skills";
+import { relatedRows } from "../../lib/related";
 import { mcpSemantic } from "../../lib/semantic";
 
 export const dynamic = "force-dynamic";
@@ -26,6 +27,8 @@ export const { GET, POST, DELETE } = mcpRoute({
   },
   // Off without OKF_EMBEDDING_MODEL; then `search` is the full-text search alone.
   semantic: mcpSemantic,
+  // The same pages as below the text of the reading page; none without the model.
+  related: (page, view) => relatedRows({ page, view }),
   // Beside okf-reading: the skills of the approved plugins.
   liveSkills: publishedSkills,
   pluginsUrl: publishedSkillsUrl,

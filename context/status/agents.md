@@ -4,6 +4,14 @@ What exists and since when, on MCP, descriptions for agents, skills as plugins, 
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-22: MCP names the related pages
+
+`read_page` gives under `related` the pages the reading page shows below
+its text, up to three of the same bundle (decision 124, determination JL).
+The viewer hands them in as the option `related` of the MCP server. It was
+tested with the client of the SDK and a ranking of the test, not with the
+model and not with an agent.
+
 ## 2026-12-22: MCP offers the skills of approved plugins
 
 A client that knows the Skills extension of MCP gets the skills of the

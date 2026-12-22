@@ -3,7 +3,7 @@ type: Guide
 title: Working rules
 description: How an agent reads well, how it reports trust and hazards, the fixed rules, and when it asks the user.
 tags: [agents, rules, citing, trust]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T19:15:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T19:35:00Z" }
 ---
 
 # A good agent is a careful reader
@@ -24,6 +24,9 @@ are the same rules the server hands every agent in its skill
    such as a screenshot or a diagram.
 4. **Follow links and siblings** with `read_page` on the route they name;
    never guess a route.
+5. **Look at the related pages** when the page leaves the question open.
+   `read_page` names them under `related`. The viewer chose them by their
+   meaning, so never present them as a reference of the author.
 
 # Reporting
 
