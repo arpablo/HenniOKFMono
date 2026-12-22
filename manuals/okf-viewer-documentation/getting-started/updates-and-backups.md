@@ -69,6 +69,11 @@ docker compose -f /opt/okf-bundle-viewer/docker/compose.vps.yml up -d
 
 Remove `/srv/okf-bundle-viewer.old` once everything works.
 
+Keep `OKF_LIBRARY` or `OKF_BUNDLE` in `docker/.env` as it was at the time
+of the backup, also on a new server. With another value the viewer starts
+with a new library and keeps the restored one only as
+`library.previous.json`.
+
 > [!WARNING]
 > Archives written before 2026-12-22 lack `visibility.json`. Started as it
 > is, such an archive shows every bundle to everyone, also those you had
