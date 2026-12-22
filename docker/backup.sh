@@ -31,8 +31,20 @@ CONTAINER="${BACKUP_CONTAINER:-okf-bundle-viewer}"
 COPY_TO="${BACKUP_COPY_TO:-}"
 
 # What is not derived in the data directory, and the databases in it.
-# Whatever is missing is skipped.
-PARTS=(library.json extensions.json users styles folder-images plugin-releases)
+# Whatever is missing is skipped. docker/backup-loop.mjs has the same lists;
+# tests/backup.test.ts compares them.
+PARTS=(
+  library.json
+  library-seed.json
+  visibility.json
+  access.json
+  featured.json
+  extensions.json
+  users
+  styles
+  folder-images
+  plugin-releases
+)
 DATABASES=(users/users.sqlite plugin-releases/store.sqlite)
 
 report() { printf '%s backup: %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*"; }

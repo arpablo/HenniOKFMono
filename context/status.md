@@ -12,6 +12,15 @@ limit 20 a call took 56 ms instead of 2,430 ms (medians on one machine).
 What remains is mostly reading and sorting the pages of the bundle. With
 `query` nothing changed.
 
+## 2026-12-22: the backup holds every setting
+
+`docker/backup.sh` and `docker/backup-loop.mjs` left out `visibility.json`,
+`access.json`, `featured.json` and `library-seed.json`. A restored library
+without `visibility.json` gave every bundle the level everyone, hidden
+ones too. Both now archive them, the tests start the library on a restored
+backup and compare what each role sees. `Optimierungen.md` holds the plan
+this comes from (decision 114, determination IO).
+
 ## 2026-12-22: the description of a folder
 
 The admin sets the `description` of a folder at `/settings/folders/<id>`

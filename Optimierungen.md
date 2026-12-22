@@ -1,0 +1,559 @@
+# OKF Viewer optimization plan
+
+This plan describes proposals for the viewer. The priorities reflect the
+cost of losing settings, the work measured on large bundles and the value
+of each change to readers and agents. Keep the existing package boundaries.
+
+The original priority numbers stay stable. Priority 7 was withdrawn.
+Decision 104 rules out reading history. Keep page visits, reading
+positions and past searches out of the application. Do not add a
+personal activity log or track changes since a reader's last visit.
+
+Status on 2026-12-22: priority 1 and the first change of priority 2 are
+done. Since the review, three decisions changed what
+the plan builds on. Bundles are visible by default (decision 108). MCP can
+serve guests without a key (decision 109). MCP answers carry the web
+address of each page (decision 112).
+
+For the longer term, see [Strategic potential](#strategic-potential).
+It compares three investments, the work each would save and how to test
+the case for further development.
+
+| Priority | Change | Expected benefit | Effort |
+| --- | --- | --- | --- |
+| [1](#1-restore-all-administrative-settings) | Restore all administrative settings from a backup | Preserve access rules and library settings | Done |
+| [2](#2-speed-up-mcp-browsing) | Speed up MCP browsing | Return short lists quickly, even in large bundles | First change done |
+| [3](#3-reduce-the-work-to-open-a-page) | Reduce the work to open a page | Faster reading and navigation | Medium |
+| 4 | Build the index in the background | Keep the viewer responsive during updates | Medium |
+| 5 | Reduce full text search costs | Keep broad searches fast | Medium |
+| 6 | Improve search for readers | Find relevant pages across terms and languages | Medium |
+| 8 | Group administrative tasks | Find settings and diagnose problems faster | Medium |
+| 9 | Extend browser and load tests | Catch regressions before deployment | Medium |
+| 10 | Prepare packages for external use | Let other applications reuse the reader and components | Large |
+
+## What the measurements show
+
+The local review used Node.js 26.10.0 and SQLite. The example library
+contained 21 bundles, 769 pages and 354 media files. A full index build
+took 1.18 seconds in one run. This excludes fetching remote sources.
+
+The following measurements used synthetic bundles. Each had one root
+index and short concept pages with a common search term, a type and a
+tag. The page counts include the root. The index was already open.
+
+| Operation | 1,001 pages | 5,000 pages |
+| --- | ---: | ---: |
+| Full text search for the common term, first 20 hits | 5.3 ms | 30.1 ms |
+| One call to `bundleView()` | 3.5 ms | 18.0 ms |
+| One call to `bundleFindings()` | 2.9 ms | 14.4 ms |
+| MCP search with a term, limit 20 | 9 ms | 40 ms |
+| MCP search with only a bundle filter, limit 20 | 66 ms | 1,276 ms |
+| Isolated location lookups for all pages in title order | 58.3 ms | 1,251.1 ms |
+| Isolated location lookups for the first 20 pages | 0.24 ms | 0.24 ms |
+
+The MCP figures are medians of three timed calls through the SDK client
+and the local handler after one warm-up. The other rows measure individual
+functions. The isolated lookups used a separate run. The rows overlap
+and cannot be added to estimate a page load. Browser rendering, network
+latency and production traffic remain unmeasured.
+
+## 1. Restore all administrative settings
+
+**Done on 2026-12-22.** Both backups, the
+[backup service](docker/backup-loop.mjs) and the
+[shell script](docker/backup.sh), left out `visibility.json`,
+`access.json`, `featured.json` and `library-seed.json`. They now archive
+all four.
+
+The risk was real. A library restored without `visibility.json` counts as
+an installation from before that file existed. The first start then
+[gives every bundle the level everyone](packages/okf-next/src/bundle-visibility.ts)
+and saves it, even with `OKF_VISIBILITY_STRICT=true`. A test confirmed that
+bundles hidden by an admin were open to guests after such a restore.
+
+What was built:
+
+- [The backup test](tests/backup.test.ts) runs both backups on the same
+  settings, compares every file after the restore and compares the two
+  lists of parts.
+- [The recovery test](apps/bundle-viewer/test/settings-recovery.test.ts)
+  starts the library on the restored data and compares the bundles that
+  a guest, a user, an agent and an admin see.
+- [The image check](docker/check-image.sh) hides a bundle, backs up,
+  restores into a second container and asks for the bundle as a guest.
+- [The installation guide](INSTALL.md#backup-and-restore) says how to
+  bring an older archive back without opening its bundles.
+
+What remains open:
+
+- Show the time and outcome of the last verified backup to the admin.
+- Rehearse a restore on the real server.
+- A second copy off the VPS was part of this proposal. Decision 42 rules
+  it out. `BACKUP_COPY_TO` of the shell script stays available.
+
+## 2. Speed up MCP browsing
+
+**The first change is done on 2026-12-22.** A search without `query` counts
+every match and prepares only the pages it returns. On a synthetic bundle
+of 5,000 pages with limit 20 the whole call took 56 ms instead of 2,430 ms.
+Both are medians of nine calls on one machine, which is slower than the
+one of the measurements above. The location lookups for all 5,000 pages
+took about 2,400 ms of it. [The browse test](packages/okf-mcp/test/browse.test.ts)
+covers the order, the total, the limits, hidden bundles and the number of
+lookups. The text below describes the state before. The further work is open.
+
+### Where the time goes
+
+An agent can call `search` with a bundle, type or tags and omit `query`.
+For example, the following request asks for the first 20 pages of one bundle.
+
+```json
+{ "name": "search", "arguments": { "bundle": "fina-s1", "limit": 20 } }
+```
+
+In [the MCP server](packages/okf-mcp/src/server.ts), `browse()` loads,
+filters and sorts pages. It calls `locationOf()` and `markersOf()` for every
+match. The handler then takes the first 20 hits. Finally, `hitOf()` reads
+each returned page again for its route and URI.
+
+[The location lookup](packages/okf-index/src/search.ts) searches the FTS5
+table by bundle and page ID. Both columns are `UNINDEXED` in the
+[schema](packages/okf-index/src/schema.ts). The local query plan showed a
+scan. Repeating this lookup for all 5,000 pages took almost as long as
+the entire MCP call.
+
+### First change in the MCP server
+
+Keep the first change local to the branch where `query` is absent.
+It needs no schema change. Preserve the response shape, the exact total
+and the ordering used by existing clients.
+
+1. Pass the validated limit into `browse()`. Keep the default of 20 and
+   the maximum of 50. Keep the requirement for at least one of bundle,
+   type or tags and the existing error for an unavailable bundle.
+2. List bundles through the scoped index and apply the bundle set allowed
+   to the agent, or to a guest when `OKF_MCP_PUBLIC=true`. Keep the current title order. Exclude hidden bundles from
+   both the hits and the total.
+3. For each eligible bundle, apply the existing filters to its pages.
+   A type selects concepts of that type. All normalized tags must match.
+   With `current`, exclude deprecated and unknown status as today.
+4. Add the number of matches to `total` before limiting the list.
+   Continue counting later bundles even when the response is full.
+   Skip sorting later bundles once no slots remain.
+5. Where slots remain, use the existing title comparison and take only
+   the remaining number of pages. Preserve the file order for equal titles.
+   Switching to a different SQL collation could change which pages make the cut.
+6. Build locations, markers and excerpts only for the selected rows.
+   Use the route already present on each selected `PageRow` to construct
+   the URI. Let the response formatter accept a known route so callers
+   that only have a search hit can still resolve it as before.
+7. Return `{ total, hits }` directly. Keep lexical search, semantic
+   ranking and the replacement of deprecated hits on their existing paths.
+
+For example, if the first bundle contributes 13 matches and the next
+contributes 40, a limit of 20 returns 13 plus 7. The total is 53, and
+only 20 pages need location lookups. A third matching bundle increases
+the total even though it contributes no displayed rows.
+
+### Further work if profiling still shows a bottleneck
+
+The first change still reads every eligible page to count matches.
+Measure this cost separately from the remaining location lookups.
+
+- If page decoding dominates, add a narrow query to `okf-index` for the
+  fields needed by the filters and ordering. Load full rows only for
+  selected pages. Check parity with the current tag normalization.
+- If location lookups dominate, store the outline path alongside the
+  indexed page or use a table keyed by bundle and page ID. Reuse the
+  names already calculated in [the index builder](packages/okf-index/src/build.ts).
+  Preserve the exclusion of the page's own name and the empty path fallback.
+  Update the schema version and scope any new bundle table in
+  [the index scope](packages/okf-index/src/scope.ts).
+- Profile searches that combine text and tags separately. They currently
+  request every lexical hit and check tags afterwards. Apply tags before
+  limiting candidates, with tests for totals and hybrid ranking.
+
+### How to verify priority 2
+
+Extend [the MCP tests](packages/okf-mcp/test/mcp.test.ts) and
+[the scope tests](packages/okf-index/test/scope.test.ts).
+
+- [x] Compare the complete response before and after with a fixed clock.
+  Cover no matches, limits 1, 20 and 50, equal titles, multiple bundles,
+  combined tags, status filters and pages outside the outline.
+- [x] Include a hidden bundle that would sort first. Verify both the
+  total and the returned routes, locations and URIs.
+- [x] Count calls to the location lookup. For 5,000 matching pages and
+  limit 20, at most 20 calls are allowed. With no matches there are none.
+- [x] Run searches with a query as a regression check, including the
+  optional semantic ranking and tag filters.
+- [x] Repeat the local benchmark on the same machine. A proposed target
+  is at least a tenfold reduction in median time for the 5,000 page
+  browse request. Record the full call time separately from the lookup time.
+
+## 3. Reduce the work to open a page
+
+### What a single request does today
+
+The [reading route](apps/bundle-viewer/src/app/bundles/%5Bslug%5D/read/%5B%5B...route%5D%5D/page.tsx)
+collects comment counts for embedded pages. The
+[reading component](apps/bundle-viewer/src/components/reading-page.tsx)
+then prepares the page, its navigation and notices. Several operations
+repeat within the same request.
+
+| Work | Current behavior | Proposed result |
+| --- | --- | --- |
+| Bundle data | Both the route with embeds enabled and the component call `bundleView()`. Hazard messages can build further views. | One view per distinct visible bundle used by the request |
+| Outline | The view, contents, sequence and breadcrumb each read outline rows on the ordinary reading path. | One outline read per bundle, reused to build the tree and navigation |
+| Findings | The component collects all findings and checks every concept for staleness to display one file's count. | One stored count for the current file plus its time dependent finding |
+| Embeds | The route and the component both discover embedded pages. Rendering reads their sources again. | One discovery pass and shared source reads within the request |
+| Comments | The route awaits a list with replies for every embedded page and uses its length. | One grouped count of visible open comments for the requested pages |
+
+### 3.1. Prepare the reading data once
+
+1. After the route has established the visitor's scope and resolved the
+   bundle and page, construct a request-local object for the reading view.
+   Keep the existing missing page and missing bundle behavior.
+2. Put the `BundleView`, current page source, one timestamp and distinct
+   embedded pages in that object. Pass it to `ReadingPage` as server data.
+   Keep the full page maps out of client component props.
+3. Give [hazard messages](apps/bundle-viewer/src/components/hazards.tsx)
+   access to the same lookup by bundle slug. A hazard in a different
+   bundle needs its own visible bundle and resolver for links and media.
+4. In [the embed helpers](apps/bundle-viewer/src/components/embeds.tsx),
+   reuse the source of each page by bundle and page ID for this request.
+   Still select the fragment and calculate heading depth for each occurrence.
+   Preserve cycle detection, depth limits and the fallback to the original link.
+5. Keep source mode, resolved mode and the embeds switch distinct. With
+   embeds disabled, skip discovery. In source mode, retain the option to
+   switch views and show hazards that would otherwise appear inline.
+
+Start with request-local reuse. If measurements justify reuse across
+requests later, key immutable data by index version and bundle identity.
+Check visibility on every request. Never share a visitor's comments,
+permissions or time dependent badges across requests.
+
+### 3.2. Build navigation from the same outline
+
+In [the index reader](packages/okf-index/src/read.ts), `outlineTree()`,
+`sequence()` and `trail()` each load the outline. In
+[the view helpers](packages/okf-index/src/view.ts), `bundleView()` also
+uses the outline to collect directories for link resolution.
+
+1. Extract a pure tree builder that accepts ordered outline rows.
+   Keep the existing slug-based entry point for other callers.
+2. Read the rows once and pass them to both the directory collector and
+   the tree builder. Retain folders without their own index page.
+3. Pass the selected tree to `pageNavigation()` for an ordinary outline
+   as well as for a map. Its existing `treeSequence()` and `treeTrail()`
+   helpers can derive the order and breadcrumb from the supplied tree.
+4. Use this same tree for the contents, current position, previous and
+   next links. Preserve the map query on navigation links. Check the first
+   occurrence of repeated pages and the behavior of an unlisted page.
+
+### 3.3. Count findings for the current file
+
+The reading page uses only the number of findings whose file equals
+`page.file`. Keep `bundleFindings()` for the full findings page and
+other callers that display the complete list.
+
+1. Add a scoped reader in `okf-index` that counts stored findings with
+   `SELECT COUNT(*) FROM finding WHERE bundle = ? AND file = ?`.
+   Bind the current slug and file. Use the same scoped connection as
+   `listFindings()`.
+2. For a concept, evaluate `computeStaleness(conceptFields(page).staleAfter, now)`
+   using the loaded page and request timestamp. Add one only for the
+   `stale` state. Preserve the handling of missing and malformed dates.
+3. Keep the existing link to the file's findings and hide it at zero.
+   Compare the new count with the old filtered list at a fixed time.
+   Repeat immediately before and after the review deadline.
+
+### 3.4. Count open comments in one query
+
+Add a helper to [the comments package](packages/okf-comments/src/comments.ts)
+that accepts the visitor and a set of bundle and route pairs. Return counts
+by requested page. The caller can then map them to embed files.
+
+1. Check `mayRead()` and return no counts when reading is forbidden.
+   Skip the query if the embed list is empty or no counts will be shown.
+2. Use [the place helpers](packages/okf-comments/src/places.ts) to expand
+   each page through `identitiesOf()`. Preserve both its lasting identity
+   and older records stored under its address.
+3. Pass distinct tuples of target key, bundle reference and page reference
+   as a bound JSON array. Join them to `page_comment` by both references.
+   Apply `visibleCondition()` and `state = 'open'`. Group by target key.
+   Count each comment once per target, even when the embed occurs twice.
+4. Treat an absent group as zero. Avoid loading comment bodies and replies
+   for these counters. Leave the main comment thread and
+   `commentsOnCopies()` independent.
+5. Replace the sequential `listComments()` loop in the route. Keep the
+   current fallback when comment counts are unavailable so reading still works.
+
+### How to verify priority 3
+
+Land the changes separately so a regression can be traced to one step.
+Use [the comments tests](packages/okf-comments/test/comments.test.ts),
+[the identity tests](apps/bundle-viewer/test/places.test.ts),
+[the trust tests](packages/okf-index/test/okf-trust.test.ts) and
+[the browser tests](apps/bundle-viewer/e2e/reading-tools.spec.ts).
+
+- [ ] Instrument a normal reading request. Expect one bundle view and
+  one outline read for the main bundle. Checking the findings count must
+  trigger no additional listing of all concepts.
+- [ ] Compare the contents, breadcrumb, position and adjacent links for
+  the first, middle and last pages, an unlisted page and a selected map.
+- [ ] Test no embeds, a repeated embed, two fragments of one page, nested
+  embeds, a cycle and a missing source. Check source and resolved modes.
+  Verify that a hazard appears once and links to the correct bundle.
+- [ ] For 20 distinct embedded pages, expect one grouped comment query
+  and no reply reads for counters. Compare each count with the previous
+  list length for guests with and without access, users and admins.
+  Include replies, archived comments and records with older identities.
+- [ ] Read the same address as different visitors, change visibility and
+  replace the index between requests. Verify fresh content and permissions.
+- [ ] Compare median and 95th percentile response times before and after
+  on the same production build configuration. Measure ordinary pages and
+  pages with embeds separately. Record query counts and memory use too.
+
+## 4. Build the index in the background
+
+The [library refresh](apps/bundle-viewer/src/lib/library.ts) checks sources
+on a due request, by default after 60 seconds. A change to a source version
+can trigger a synchronous rebuild of the entire index.
+
+Move the build to a worker and keep serving the last consistent version.
+Publish the index and its corresponding sources together. Retain old
+sources while active readers need them. Keep visibility changes effective
+immediately. Expose progress and failures on the status page.
+
+Next, reuse a valid index on restart. Consider incremental builds after
+measuring full builds. Recheck slug collisions, cross-bundle relations,
+revision checks and embedding updates whenever bundles change.
+
+## 5. Reduce full text search costs
+
+[Full text search](packages/okf-index/src/search.ts) prepares excerpts
+and decodes page data before pagination. Separate matching, ranking and
+facet counts from the work needed to display one page of hits.
+
+Generate snippets only for the selected rows. Preserve totals, bundle
+counts, facet semantics, replacement chains and the fallback to any word.
+Use a count-only path for wider search suggestions on the
+[search page](apps/bundle-viewer/src/app/search/page.tsx).
+
+## 6. Improve search for readers
+
+Build a small set of English and German questions with expected results.
+Measure how often a relevant page appears in the first five hits.
+Include misspellings, inflected words, synonyms and queries in a language
+different from the source.
+
+Evaluate stemming, typo tolerance and synonyms against these examples.
+Offer the existing semantic ranking from MCP in the viewer when the
+model is ready. Preserve visibility and filters across both rankings.
+Keep text search available when the model is disabled or unavailable.
+Explore related pages after evaluating search quality.
+
+## 8. Group administrative tasks
+
+| Area | Tasks |
+| --- | --- |
+| Library | Sources, folders, bundles and the featured bundle |
+| People and access | Accounts, agents, guest permissions and visibility |
+| Appearance | Style variants and customization |
+| Extensions | Plugins, OKF extensions and semantic search status |
+| System | Indexing, synchronization, backups and errors |
+
+Show failed sources, overdue reviews and backup failures in an overview.
+Keep direct links, permission checks and the read-only model status.
+
+## 9. Extend browser and load tests
+
+Add Firefox and WebKit coverage alongside Chromium. Stabilize the
+[phone panel test](apps/bundle-viewer/e2e/phone.spec.ts) by tracing focus,
+scroll position and layout changes during opening and closing.
+Add a controlled Git source to the browser suite. Restores with different
+access levels are covered below the browser since priority 1.
+
+For performance comparisons, use approximately 1,000 and 5,000 pages
+in a single bundle and 50,000 across several bundles. Respect the limit
+of 5,000 Markdown files per bundle, including the root index.
+Keep fixtures outside the repository. Record the runtime, revision,
+page count, query, result count and cache state. Use at least 30 timed
+runs after warm-up for new comparisons. Prefer deterministic operation
+counts in CI and track elapsed times on a consistent machine.
+
+Check package dependencies against [the package graph](context/package-graph.md).
+Automate the remaining manual screenshots and split long context files
+by topic while retaining stable decision references.
+
+## 10. Prepare packages for external use
+
+Start with the reading core, validation and React components. Document
+public entry points, supported runtimes, versioning and minimal examples.
+Test a consumer outside the workspace before deciding on registry publication.
+
+## Suggested delivery order
+
+These are rough engineering estimates. The first phase covers the small
+MCP change and the first reading improvements. Reassess the later work
+with measurements from those changes.
+
+| Phase | Scope | Estimated effort |
+| --- | --- | --- |
+| 1 | Backups (done), bounded MCP result preparation (done) and repeated reading queries | 2 to 4 days for the whole phase |
+| 2 | Background indexing, search costs and load tests | 5 to 10 days |
+| 3 | Hybrid search in the viewer and relevance tests | 5 to 10 days |
+| 4 | Group administrative settings and show system status | 3 to 7 days |
+| 5 | Revision comparisons, navigation and agent tools | 10 to 20 days |
+
+## Strategic potential
+
+The viewer can help people compare sources, help agents show the
+evidence behind an answer and let developers check bundles in other
+applications. Each direction has a different first user and a different
+reason to invest.
+
+| Direction | Who benefits first | First result to test | Pilot | Total including pilot |
+| --- | --- | --- | ---: | ---: |
+| [A. Knowledge platform](#a-a-knowledge-platform-for-readers-and-reviewers) | Readers and documentation teams | Compare two accessible copies of a concept | 2 to 3 days | 4 to 7 days |
+| [B. Knowledge source for agents](#b-a-knowledge-source-for-ai-agents) | People who verify answers from an agent | Open the exact passage behind an answer and check its status | 3 to 5 days | 10 to 17 days |
+| [C. Reusable packages](#c-reusable-okf-packages) | Publishers and application developers | Check a bundle in a separate project using the same rules as the viewer | 3 to 5 days | 13 to 24 days |
+
+These are estimates in person-days for one developer familiar with the
+repository. They include implementation, tests, documentation and English
+and German labels where needed. Recruiting users, waiting for feedback,
+hosting and ongoing support fall outside the estimates.
+
+Each total covers the steps in its table below. The estimates overlap
+the delivery phases above. Count the comparison work only once in
+phase 5 when the viewer and an agent share the same implementation.
+
+### A. A knowledge platform for readers and reviewers
+
+**What a reviewer gains.** Two manuals contain the same concept.
+A reviewer wants to know whether the wording differs and which manual
+needs a correction. The [concept panel](packages/okf-react/src/concept-panel.tsx)
+already links copies, translations and newer revisions. Comparing the
+visible texts together saves the reviewer from switching between tabs.
+
+| Step | Work and benefit | Effort |
+| --- | --- | ---: |
+| A1. Compare two sources | Show two accessible copies in the same language, their source bundles, revisions and links. Reviewers can check which text belongs to which manual. | 2 to 3 days |
+| A2. Highlight differences | Mark differing paragraphs and link each passage to its original page. Reviewers can identify the exact wording to discuss. | 2 to 4 days |
+
+**What limits the benefit.** Both texts must already be present in
+visible bundles. Compare them on demand and discard the result after
+the request. Keep translations and model-specific variants distinct,
+since their wording can differ by design.
+
+**How to decide.** Count how many concepts have two accessible copies
+in the same language. If pairs are common, ask reviewers to locate a
+known discrepancy in two sample manuals. Compare task time and accuracy
+in an observed trial. If pairs are rare, prioritize search quality.
+
+### B. A knowledge source for AI agents
+
+**What a reviewer gains.** An agent answers a question about a manual.
+The reviewer opens the cited section, checks the model and revision,
+and sees whether the publisher has replaced the page. When two sources
+differ, the reviewer can inspect both passages before using the answer.
+
+The [MCP server](packages/okf-mcp/src/server.ts) already supports
+`read_page` with a section, `recent_changes` with a date, review status,
+replacements and concept references. Since decision 112 every tool that
+names a page also gives its web address as `url`, and the server tells
+agents to link with it. A link to the section is still missing. The opportunity is to make the
+evidence easy to follow in a client and measure how often retrieval
+leads to the right source.
+
+| Step | Work and benefit | Effort |
+| --- | --- | ---: |
+| B1. Verify a citation | The link to the page exists as `url`. Extend it to the selected section when `read_page` is called with one. Include available source, revision and review information in a documented response example. Test the link in one client. A reviewer can go straight to the evidence. | 3 to 5 days, estimated before the page link existed |
+| B2. Measure answer quality | Build a bilingual set of questions with expected sections and cases where the right answer is unknown. Compare lexical and hybrid retrieval, then inspect citations in sample answers. The team can see which retrieval changes help. | 3 to 5 days |
+| B3. Compare sources | Pair passages for one concept, label copies and variants, and link both sources. A reviewer can locate discrepancies and check the publisher's dates. | 4 to 7 days |
+
+**A concrete test case.** The [MCP fixtures](packages/okf-mcp/test/mcp.test.ts)
+show that the Fina S1 and S2 troubleshooting pages share a concept.
+Their introductory pages have a variant relation. Ask the agent which
+instructions apply to the S2. Check that it cites the requested model
+and distinguishes a shared passage from model-specific text.
+
+**What limits the benefit.** A working link establishes where the text
+came from. A reviewer must still check whether the passage supports the
+answer. Flag a source that changed after indexing. Keep review dates,
+deprecation and differing claims separate. A later date alone cannot
+settle a disagreement.
+
+Use only the source metadata supplied by the bundles. Leave the judgment
+about conflicting claims to the reviewer.
+
+**How to decide.** Start with 20 representative questions split across
+English and German. Include an outdated page, an unavailable source
+and a question whose only matching page is hidden from the test account.
+Record three results separately.
+
+- How often does the expected section appear among the first five results
+  for questions with an accessible answer?
+- How often does the cited passage actually support the answer, and how
+  long does a reviewer take to check it?
+- How often does the agent acknowledge missing evidence? Reject any
+  result that exposes a hidden page through text, links or metadata.
+
+If retrieval finds the right passage but the answer cites another one,
+improve citation handling first. If retrieval misses the passage,
+invest in search quality under priority 6. Reuse the same questions
+there. Repeat the checks when the model, ranking or client changes.
+
+### C. Reusable OKF packages
+
+**What a publisher gains.** A documentation team checks its bundle
+before handing it to the viewer. Its build report names the same file,
+finding code and severity that the viewer will show. An editor can
+correct the source while the change is still under review. A second
+application can reuse the same checks without running a viewer instance.
+
+The [reading core](packages/okf/package.json) already reads bundles
+without another workspace package. It ships TypeScript source and is
+private. The [React package](packages/okf-react/package.json) also relies
+on several workspace packages, Next.js and Tailwind CSS. This makes the
+core the smaller first commitment.
+
+| Step | Work and benefit | Effort |
+| --- | --- | ---: |
+| C1. Test an independent consumer | Pack the reader locally and install it in a clean sample project. Run a small validation script on valid and faulty bundles. Compare findings with repository tests. This exposes missing files and implicit workspace dependencies early. | 3 to 5 days |
+| C2. Stabilize the reader and validator | Define supported imports, runtime and type declarations. Document findings and conformance, package checks and the upgrade policy. Test installation and upgrades in CI. Publishers gain a predictable integration. | 4 to 7 days |
+| C3. Test a small React integration | Render one page, its source links and findings in a separate application. Document CSS, localization, routing and dependency requirements. A second team can evaluate embedding the viewer components in its own interface. | 6 to 12 days |
+
+**What limits the benefit.** Each supported import creates maintenance
+work when the format, runtime or framework changes. Keep the pilot
+private. Choose the supported build format from the consumer's actual
+environment. Preserve the [distinction between findings and conformance](packages/okf/src/findings.ts)
+and leave source files untouched. A publisher can choose which findings
+fail its own build.
+
+C3 assumes one compatible application and a small set of components.
+Supporting multiple frameworks or releasing all workspace packages
+would require a new estimate. Registry publication also needs a release
+owner, a support policy and a decision about which packages to publish.
+
+**How to decide.** Have a developer outside the viewer install the
+package using only its documentation. Record setup time, workarounds
+and differences in findings. Continue to C2 when another project needs
+repeatable checks. Start C3 only when a consumer needs to render pages.
+If validation alone solves the problem, support the smaller interface.
+
+### Which investment to make first
+
+The backup correction is complete. If reviewers regularly compare
+manuals, test A1 for **2 to 3 person-days** with copies from two bundles.
+Add paragraph highlighting only if reviewers struggle to spot differences.
+
+If agent answers are the main use case, start with B1 and B2 for
+**6 to 10 person-days**. If another application already needs a
+validator, C1 gives that team something to try in **3 to 5 person-days**.
+Delay the larger package commitment until someone has tried that integration.
+
+Estimate time saved using observed trials with sample bundles. For
+citations, also count unsupported answers caught during review. For
+packages, include ongoing compatibility work in the comparison.

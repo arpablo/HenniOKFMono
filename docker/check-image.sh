@@ -38,6 +38,18 @@ echo "GET /sign-in: $status"
 docker exec -w /app okf-bundle-viewer node -e 'new (require("better-sqlite3"))(":memory:")'
 # Git sources are fetched with git.
 docker exec okf-bundle-viewer git --version
+# An admin hides one bundle: the level of fina-s1 in visibility.json, as
+# /settings/visibility writes it. A guest no longer reaches it.
+docker exec -w /app okf-bundle-viewer node -e '
+const D = require("better-sqlite3");
+const { createHash } = require("node:crypto");
+const db = new D("/data/index.sqlite", { readonly: true });
+const { directory } = db.prepare("SELECT directory FROM bundle WHERE slug = ?").get("fina-s1");
+const key = createHash("sha256").update(directory).digest("hex");
+const levels = { version: 2, bundles: { [key]: "admin" } };
+require("node:fs").writeFileSync("/data/visibility.json", JSON.stringify(levels));'
+sleep 2
+[ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/bundles/fina-s1)" = "404" ]
 # The backup script runs against the container.
 sudo env OKF_DATA_DIR="$work/data" BACKUP_DIR="$work/backup" docker/backup.sh
 
@@ -54,12 +66,9 @@ docker run --rm --network none -w /app --entrypoint node \
 archive=$(ls "$work"/service/okf-bundle-viewer-*.tar.gz)
 tar -tzf "$archive"
 tar -tzf "$archive" | grep -qx library.json
+tar -tzf "$archive" | grep -qx visibility.json
 mkdir -p "$work/restored"
 tar -xzf "$archive" -C "$work/restored"
-# As from an installation before bundles stayed with the admins: a
-# visibility.json of version 1 that names no bundle. The first start
-# keeps every bundle visible to everyone.
-echo '{ "bundles": {} }' | sudo tee "$work/restored/visibility.json" > /dev/null
 sudo chown -R 1000:1000 "$work/restored"
 # No OKF_LIBRARY: the restored data directory holds the library.
 docker run -d --name okf-bundle-viewer-restored -p 3001:3000 \
@@ -73,4 +82,6 @@ done
 docker logs okf-bundle-viewer-restored
 [ "$status" = "200" ]
 curl -s http://localhost:3001/ | grep -q "OKF Samples"
-[ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3001/bundles/fina-s1)" = "200" ]
+# The hidden bundle stays hidden after the restore, the others are visible.
+[ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3001/bundles/fina-s1)" = "404" ]
+[ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3001/bundles/fina-s2)" = "200" ]
