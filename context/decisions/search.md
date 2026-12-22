@@ -32,6 +32,9 @@ The rules for entries and the list of all of them are in
     a threshold: the comparison with the lexical search is run for
     information and does not decide the build. The proposal is
     `context/rag-slim-proposal.md` on the branch `docs/rag-proposal`.
+117. **Related pages stand below the text of a page** (2026-12-22). The
+    user chose this place over the panel "Page details" and over leaving
+    them out. Details in determination JC.
 
 ## Determined by Claude, confirmed
 
@@ -206,3 +209,17 @@ On 2026-12-08, confirmed with decision 46:
   The findings of fetching count, so a start while a Git host is away builds
   anew once and again when the host is back. Not done: showing the
   old index after an update until the new one is ready.
+- **JC. Related pages below the text** (2026-12-22, the place chosen by the
+  user, the details unconfirmed). Decision 117. Up to
+  three concepts of the same bundle, by the cosine of the mean vectors of
+  their passages. The mean found more of the pages that authors linked
+  than the best passage did (`Optimierungen.md`, 6). Left out are the pages
+  the text links to, the previous and the next page, maps, deprecated
+  pages, copies and translations of the same concept, and pages in another
+  language. Other bundles are left out because in a library with several
+  editions of a manual their closest pages are copies. The bound
+  `relatedFrom` (0.88) stands in the profile of the model but not in its
+  fingerprint, so no vector is computed again. It keeps 73 percent of the
+  linked pairs of a bundle and 28 percent of the others. Without a model,
+  and while the vectors are computed, nothing stands there. Only stored
+  vectors are compared, so no request waits for the model.

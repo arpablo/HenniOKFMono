@@ -3,7 +3,7 @@ type: Guide
 title: The semantic search
 description: How the search finds pages by meaning, for agents and for readers, and how an admin switches it on.
 tags: [agents, search, semantic, embeddings]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T15:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T18:00:00Z" }
 ---
 
 # Words are not meaning
@@ -29,6 +29,12 @@ The search page uses the same model. Pages that hold every word stay in
 front, in their order. When they do not fill the first page of hits, up to
 ten pages close in meaning follow, mixed with those that hold some of the
 words. Visibility and filters hold for them as well.
+
+Below the text of a page, **Related pages** names up to three pages of the
+same bundle that are close in meaning. It leaves out the pages the text
+links to, the previous and the next page, maps, deprecated pages, and
+copies or translations of the same concept. When no page is close enough,
+nothing stands there.
 
 # Switching it on
 

@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-22
+* **Update**: [Reading a page](reading.md) describes `RelatedPages`.
 * **Update**: [Accounts and settings](accounts-and-settings.md) names the `DescriptionForm` of a folder.
 
 ## 2026-12-20

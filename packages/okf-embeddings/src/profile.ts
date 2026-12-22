@@ -27,6 +27,12 @@ export type EmbeddingProfile = {
   /** What stands before a query and before a passage. */
   queryPrefix: string;
   passagePrefix: string;
+  /**
+   * The cosine of two pages from which they count as related. Models spread
+   * their cosines differently, so the value belongs to the model. It changes
+   * no vector and is not part of the fingerprint.
+   */
+  relatedFrom: number;
 };
 
 /**
@@ -66,6 +72,7 @@ export const E5_SMALL: EmbeddingProfile = {
   pooling: "mean",
   queryPrefix: "query: ",
   passagePrefix: "passage: ",
+  relatedFrom: 0.88,
 };
 
 /** The profiles the package ships, by name. */
@@ -98,7 +105,10 @@ function canonical(value: unknown): string {
  * compared with a query encoded under another one.
  */
 export function fingerprint(profile: EmbeddingProfile): string {
+  const vectors = Object.fromEntries(
+    Object.entries(profile).filter(([key]) => key !== "relatedFrom"),
+  );
   return createHash("sha256")
-    .update(canonical({ profile, splitter: SPLITTER_VERSION }))
+    .update(canonical({ profile: vectors, splitter: SPLITTER_VERSION }))
     .digest("hex");
 }

@@ -65,6 +65,7 @@ export const okfDe: OkfLabels = {
     noFrontMatter: "Diese Datei hat keinen Kopf.",
     linkedFrom: "Verweise hierher",
     stillLinkedFrom: "Noch verwiesen von",
+    related: "Verwandte Seiten",
     computationsUsed: "Verwendete Berechnungen",
     edges: {
       link: "Verweisen hierher",

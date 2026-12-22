@@ -37,7 +37,7 @@
 | `markdown.tsx` | the renderer of a body, with the alerts of GitHub | `RenderContext`, `RenderLabels`, `ALERT_KINDS`, `AlertKind`, `headingId`, `placeId`, `OkfMarkdown` |
 | `markers.tsx` | compact markers and their words | `CompactMarkers`, `outlineSuffix` |
 | `media-view.ts` | the shape of a file to embed or link | `MediaView` |
-| `navigation.tsx` | breadcrumb, previous and next, table of contents | `Breadcrumbs`, `PageNeighbours`, `TableOfContents` |
+| `navigation.tsx` | breadcrumb, previous and next, related pages, table of contents | `Breadcrumbs`, `PageNeighbours`, `RelatedPage`, `RelatedPages`, `TableOfContents` |
 | `reading-layout.tsx` | the reading view with the folding contents, the drawer and the panel of the page (client) | `ReadingLayout`, `ReadingLayoutLabels` |
 | `path-field.tsx` | a path field as link or text | `Lookup`, `PathFieldView` |
 | `search-field.tsx` | the search of a header: magnifier, panel, suggestions, "Search in" (client) | `SearchSuggestion`, `SearchScope`, `Magnifier`, `SearchField` |

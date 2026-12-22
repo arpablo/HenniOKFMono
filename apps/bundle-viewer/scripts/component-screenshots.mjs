@@ -15,6 +15,8 @@
  *
  * Needs Playwright with its Chromium (`PLAYWRIGHT_BROWSERS_PATH` in a cloud
  * container) and a free port 3395. The data directory is removed afterwards.
+ * The picture of the related pages needs `OKF_EMBEDDING_MODEL`. Where the
+ * model cannot be fetched, `OKF_SHOTS_MODELS` names a directory that holds it.
  */
 
 /* global console, document, fetch, NodeFilter, process, setTimeout, window */
@@ -51,6 +53,9 @@ const STYLES = [
 
 /** Starts the viewer and waits until it answers. */
 async function start() {
+  if (process.env.OKF_SHOTS_MODELS) {
+    fs.cpSync(process.env.OKF_SHOTS_MODELS, path.join(DATA, "models"), { recursive: true });
+  }
   const server = spawn("npx", ["next", "dev", "-p", String(PORT)], {
     cwd: APP,
     env: {
@@ -146,6 +151,19 @@ const SHOTS = [
   },
   { name: "breadcrumbs", url: PAGE, select: ".okf-breadcrumbs" },
   { name: "page-neighbours", url: PAGE, select: ".okf-neighbours" },
+  {
+    name: "related-pages",
+    url: PAGE,
+    model: true,
+    prepare: async (page, style) => {
+      // They stand there once the vectors of every page are computed.
+      for (let i = 0; i < 60 && !(await page.locator(".okf-related").count()); i++) {
+        await page.waitForTimeout(5000);
+        await open(page, PAGE, style);
+      }
+    },
+    select: ".okf-related",
+  },
   {
     name: "table-of-contents",
     url: PAGE,
@@ -669,6 +687,10 @@ async function main() {
     const pages = { guest, admin, user };
     for (const shot of SHOTS) {
       if (ONLY.size && !ONLY.has(shot.name)) continue;
+      if (shot.model && !process.env.OKF_EMBEDDING_MODEL) {
+        console.log(`${shot.name}: left as it is, OKF_EMBEDDING_MODEL is not set`);
+        continue;
+      }
       try {
         await take(pages, shot);
       } catch (error) {
