@@ -4,12 +4,19 @@ What exists and since when, on the bundles of `manuals/`, articles, screenshots,
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-22: the tutorial, step 5 without proposals
+
+The chapter `step-5-team-wiki` and its code: accounts with roles, comments
+and the route `/mcp` with keys, on the pages and routes of
+`@okfmono/okf-next`. Only signed-in accounts read. Open: the agent proposes
+new versions of pages and an admin accepts them.
+
 ## 2026-12-22: the tutorial, step 4
 
 The chapter `step-4-agents` and its code: the command `mcp` serves an agent
 over stdin and stdout, with the tools of `@okfmono/okf-mcp` and an own tool
 `sync_wiki`. Claude Code connects to it. A conversation with a model was
-not tried. Step 5 is open.
+not tried.
 
 ## 2026-12-22: the tutorial, step 3
 

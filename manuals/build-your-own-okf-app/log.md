@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-22
+* **Update**: [Step 5, a wiki for the team](step-5-team-wiki.md) joins.
 * **Update**: [Step 4, let an agent read](step-4-agents.md) joins.
 * **Update**: [Step 3, show the pages](step-3-read.md) joins.
 * **Update**: [Step 2, search bundles](step-2-search.md) joins.

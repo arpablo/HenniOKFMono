@@ -45,7 +45,7 @@ topic, and its row at the top of the list below.
   again, a Git address of the viewer is not built. Delivering a skill
   over MCP is open.
 - A dark variant of the tokens.
-- The tutorial: step 5 (decision 127).
+- The tutorial: the proposals of the agent in step 5 (decision 127).
 - Search: stemming was measured and brings little (determination IW).
 - Accounts: passkeys are tested only with a virtual authenticator of
   Chromium; no sign-in
@@ -66,6 +66,7 @@ topic, and its row at the top of the list below.
 
 | Date | Entry | File |
 | --- | --- | --- |
+| 2026-12-22 | the tutorial, step 5 without proposals | [documents](status/documents.md) |
 | 2026-12-22 | the tutorial, step 4 | [documents](status/documents.md) |
 | 2026-12-22 | the tutorial, step 3 | [documents](status/documents.md) |
 | 2026-12-22 | the tutorial, step 2 | [documents](status/documents.md) |
