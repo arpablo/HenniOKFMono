@@ -77,7 +77,9 @@ repository.
 ## Knowledge under `context/`
 
 These files are **not loaded with this file.** Read them when the task
-requires it:
+requires it. `status.md`, `memory.md`, `decisions.md` and `inventory.md`
+are lists: they lead to one file per topic in the directory of the same
+name, of which you read only the one you need.
 
 | File | Content | Read when |
 | --- | --- | --- |
@@ -91,8 +93,9 @@ requires it:
 | `context/releases.md` | how a release is made, what it holds, what runs when | you make a release or change a workflow |
 | `context/package-graph.md` | the packages in layers, which may import which, their outside dependencies | you add a package or an import between packages |
 
-New learnings go into `context/memory.md`, new decisions into
-`context/decisions.md`, a new status into `context/status.md`, not here.
+New learnings go into `context/memory/`, new decisions into
+`context/decisions/`, a new status into `context/status/`, not here: the
+text into the file of its topic, its row into the list.
 Here only the date in the section "Status" changes.
 
 ## The bundles of `manuals/`
@@ -163,7 +166,7 @@ OKF_BUNDLE=<path> npm run dev --workspace=apps/bundle-viewer  # one path
 
 ## Pitfalls in nearly every change
 
-The full list is in `context/memory.md`.
+The full list is under `context/memory/`.
 
 - **Prettier** excludes Markdown and the fixtures. After writing code run
   `npx prettier --write <files>`, otherwise `npm run check` fails on the
@@ -182,7 +185,7 @@ The full list is in `context/memory.md`.
   the labels checks it.
 - **Better Auth stays at 1.7.26 exactly,** with `overrides` for
   `@better-auth/core` and `@better-auth/utils`: two cores in the tree
-  break the plugins (`context/memory.md`).
+  break the plugins (`context/memory/application.md`).
 - **Playwright stays at 1.63.0** with the `overrides` entry for
   `playwright-core`; in a cloud container set
   `PLAYWRIGHT_BROWSERS_PATH` to the preinstalled browsers.

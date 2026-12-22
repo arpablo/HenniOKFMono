@@ -1,0 +1,184 @@
+# Status: Look
+
+What exists and since when, on style variants, layouts, the start page of a bundle, tiles, the shared components and their style sheet.
+The newest state stands first. The list of all entries is in
+[status.md](../status.md).
+
+## 2026-12-20: badges and buttons in the layout editor
+
+The editor of a custom variant has a fifth tab, Badges and buttons
+(determination IH): the form of badges, tags and chips (pill, rounded,
+square), the fill of a badge of trust or status (soft, solid, outline),
+capitals, the four colours of trust and status, and the form of buttons
+(corner radius, pill, square). The tab Colours has the colour of lines
+and frames. Values `badgeShape`, `badgeFill`, `badgeCase`, `buttonShape`,
+`line`, `human`, `machine`, `unverified`, `lifecycle` in `StyleValues`,
+attributes `data-badge-*` and `data-button-shape` with their rules in
+`variants.css`; a badge carries its colour in `--okf-badge-tone`.
+
+## 2026-12-19: the second layout, Playground
+
+A second shipped style variant, Playground (`playful`), stands beside OKF
+in `STYLES` of `@okfmono/okf-styles` with its token block in
+`variants.css` (decision 105, determination ID). The viewer keeps its
+pages and adds the rules of `apps/bundle-viewer/src/app/playful.css`, all
+under `[data-style="playful"]`: round heads as cards, lifting tiles,
+coloured chapter numbers, a floating header and the accents coral, sun,
+mint and lilac. Seven illustrations of its own lie in
+`apps/bundle-viewer/public/play/` and appear through `PlayArt` only under
+the variant. It is chosen like any variant, on `/settings/styles`, by a
+user for themselves, or with `OKF_STYLE=playful`. Folder tiles keep the
+image of the folder or the folder photo (decision 97). Open: tested in
+Chromium only, no dark variant.
+
+## 2026-12-17: a new look for the start pages, one shipped variant
+
+The start page of the library, a folder page and the start page of a
+bundle have a new look in the colours of the variant OKF (decision 96,
+determination HX, unconfirmed). The library has a dark head with the
+search, then folders and bundles as tiles without a frame: an image
+3:2, the kind, the name, an accent rule, the description, the extent. A
+bundle without a cover gets a drawn cover with its initials. A folder
+shows the image set for it, else the photo of a folder, and nothing
+else (decision 97). The start page has no search field of its own, the
+bundle in focus takes the place of its head with its cover, and the
+magnifier of the bar stands before the gear (decision 98). The head of
+the library shows the photo `public/illustrations/library.webp`. A
+reading page has no block above its contents (decision 99), and the
+pages of a tag and of a type have the paging of the search. The start page of a bundle
+shows its cover beside the head, the contents as numbered chapters, the
+maps as cards, and a column with its numbers, a search and its views.
+`src/app/home.css` holds the rules and replaces `library-home.css`,
+`bundle-home.css`, `panorama.css` and `icons.css`. The compact cards,
+`LibraryHome` and `collectionLayout()` are gone.
+
+The variants Standard, Elegant, Prism, Carbon and Salvia are removed.
+`@okfmono/okf-styles` ships OKF alone. Custom variants, the editor and
+the own choice of a visitor stay. A custom variant stored on a removed
+base is read with the base `okf`. The welcome page counts the languages
+of the interface in place of the style variants.
+
+Open: `e2e/phone.spec.ts`, "the panel of the page comes from the right
+and keeps the place", fails in most runs, also without this change.
+`OptimizeUI3.md` still names the removed variants, as the plan it was.
+The pictures of the manuals show the old look. `npm run screenshots
+--workspace=apps/bundle-viewer` takes them again and needs that no other
+`next dev` runs in the application.
+
+## 2026-12-16: folder photo on the start page
+
+A folder card of the start page shows the cover image of the folder, else
+the photo of a folder, in every layout, as the tiles do (decision 95).
+Bundle cards without a cover keep their symbol.
+
+## 2026-12-16: no banner in the heads
+
+The heads of the library start page and of a bundle start page show no
+artwork and no coloured panel in any layout (decision 94). The files
+`public/layouts/*.svg` remain for the previews of the layouts. The
+symbols of folders and bundles and the icons of the views take the look
+of each layout (`src/app/icons.css`, determination HW, unconfirmed).
+
+## 2026-12-16: a slimmer start page of a bundle
+
+The start page of a bundle shows the path through its folders, for the
+admin only the button that features it, a head without a picture with
+the search and the summary line of the library start page, then the
+contents and maps, then comments and plugins (decision 93,
+determination HV, unconfirmed). The section "Manage" is gone, the
+visibility and the rest stay in the settings. A reading page leads its
+breadcrumb with the library and the folders. The banner of the bundle
+in focus has no picture, and `public/illustrations/panorama.webp` is
+removed. Open: the pictures of the manuals show the old start page.
+
+## 2026-12-16: the start page of a bundle follows the layout
+
+In Prism, Carbon and Salvia the start page of a bundle takes up the
+start page of the library (determination HU, unconfirmed), in
+`apps/bundle-viewer/src/app/bundle-home.css`. Both start pages ask
+`collectionLayout()` of `src/lib/layout.ts` for the layout. Choosing a
+layout for everyone removes the own choice of the admin who chooses.
+
+## 2026-12-16: Tide removed
+
+The layout Tide is gone (decision 91). Six variants ship: OKF,
+Standard, Elegant, Prism, Carbon and Salvia. The picture
+`tide-home.png` of the guide for publishers is removed, and
+`own-layout.png` shows Tide until the pictures are taken again.
+
+## 2026-12-16: the start page of a bundle
+
+`/bundles/<slug>` is the start page of a bundle with the contents, the
+maps, the tools, the findings, the plugins, the own comments,
+and "Manage" for the admin (decision 89, determination HP,
+unconfirmed). The root page moved to `/bundles/<slug>/read`. The column
+beside the contents keeps the title, the maps and the folders, and the
+head of a reading page no longer features the bundle. The page got a
+new design the same day (determination HS, unconfirmed). Open: the pictures
+of the manuals still show the old bar and head.
+
+## 2026-12-16. Three layouts for the Viewer
+
+Prism, Carbon and Salvia are available for the whole library, for a
+single reader and as bases for custom layouts. OKF remains the default.
+
+## 2026-12-14: Featuring as a toggle
+
+On a reading page the admin features the bundle with a button and takes
+it off with the same button. It replaces the link to Settings. See
+determination GR.
+
+## 2026-12-13: reader drafts and layout preview
+
+Comment drafts survive closing the dialog or panel on the same page.
+Layout cards preview locally before publication. Admin settings fit
+narrow screens and Favorites can reveal all rated pages in one action.
+See determination GM and the follow-up in `OptimizeUI2.md`.
+
+## 2026-12-13: Panorama
+
+Admins can select, replace or clear the featured bundle from Settings.
+Tide replaces its greeting with the banner while a bundle is featured.
+The other layouts show the banner above search. See determination GQ.
+
+## 2026-12-12: saving a layout, and the title of the library
+
+- The editor of a style variant has "Save", which writes over the custom
+  variant that applies, and "Save as new layout", which asks for a name
+  no variant has. A shipped variant has only the second (the user,
+  2026-12-12, determination GK).
+- The admin sets or removes the title of the library at the top of
+  `/settings/folders` (`setLibraryTitle()`, `LibraryTitleForm`). Without
+  a title the viewer is called OKF Viewer. A copy of `library.json`
+  seeded before the example libraries were renamed keeps the title "OKF
+  examples" until the admin removes or changes it there.
+
+## 2026-12-07: style variants
+
+- **`@okfmono/okf-styles`:** the shipped variants OKF, Standard and
+  Elegant with their token blocks (`variants.css`), Inter, Space Grotesk
+  and JetBrains Mono as files (`fonts.css`), the values of a custom
+  variant with their schema, CSS and script, the storage of the custom
+  variants and of the choice (decision 19, determinations BU to CC).
+- **`@okfmono/okf-react`:** the choice (`style-choice`), the editor
+  (`style-editor`, `style-customize`), the dialog and the state on the
+  page; the fonts as first tokens; "Layout" in the menu of the admin.
+- **`@okfmono/okf-accounts`:** the permission `styles`.
+- **`@okfmono/okf-next`:** `styles-route`, `StylesPage`,
+  `CustomizeStylePage`, `STYLE_PATHS`, `OKF_STYLE`.
+- **The bundle viewer:** `/style.js` in the head, the texts of the shell,
+  `/settings/styles`, `/settings/styles/customize`, `/api/style`,
+  `/api/styles`; the browser tests in the project "styles".
+- **Decision 20:** the user confirmed BS to CC.
+
+## 2026-12-06: shared components and style sheet
+
+- **`@okfmono/okf-react`:** the modules `findings`, `sources`,
+  `navigation`, `linked-from` and `search-results`, the labels `sources`
+  and `search`, and `styles.css` for Tailwind CSS 4 (decision 6,
+  determinations O to S). `head-line` uses classes of the style sheet
+  instead of utilities.
+- **`@okfmono/okf-index`:** `pageLink()` and `pageNavigation()` in `view`.
+- **Tests:** 17 test files, 170 tests pass, 6 skip without
+  `OKF_TEST_BUNDLES`; `tests/styles.test.ts` compiles the style sheet with
+  the Tailwind CLI.

@@ -1,0 +1,289 @@
+# Decisions: Reading
+
+Decisions and determinations on the reading page, its panel and bars, tags, types, graph, maps as navigation.
+The rules for entries and the list of all of them are in
+[decisions.md](../decisions.md).
+
+## Decided by the user
+
+On 2026-12-06:
+
+7. **The graph and the image viewer for several applications**
+   (2026-12-06). A graph is limited to one bundle or is the local graph of
+   a page.
+8. **Determination T confirmed** (2026-12-06): the graph splits in two
+   modules of `@okfmono/okf-index`, `graph-model` (types, `GRAPH_LIMIT`
+   5000, `TYPE_COLOURS` 10, `typeSlots()`, `degreesOf()`; no import, safe
+   in the browser) and `graph` (`bundleGraph()`, `localGraph()`,
+   `readGraphRequest()`, `graphFor()`). A node's id is its `pageId`, since
+   a graph never leaves its bundle. Without an index the functions answer
+   null; an unknown bundle or page gives an empty graph.
+9. **Determinations U to X confirmed** (2026-12-06):
+   - U. Every page is a node; edges are the links between any two pages
+     (`page_link`, kind `link`) and the path fields of concepts (`edge`).
+     The graph of a bundle has the options `files` and `orphans`; the local
+     graph has one or two steps.
+   - V. The drawing uses Sigma.js 4, Graphology 0.26 and ForceAtlas2 0.10
+     (MIT), dependencies of `@okfmono/okf-react`, loaded only in the
+     browser, from a fixed start; colours from the tokens
+     `--color-okf-graph-1` to `-10` and `-none`. A click opens the page
+     through `next/navigation`; `next` is a peer dependency.
+   - W. `LocalGraph` loads from a route of the application given as `src`
+     and adds `depth`; client components take plain labels, no functions.
+   - X. `ImageViewer` is rendered once in the layout, finds
+     `.okf-content img.okf-image` (or `selector`) after every change of
+     page and opens a modal dialog; images inside links stay links.
+13. **Examples, tags and graphs in every application** (2026-12-06): the
+    test bundles of the OKF project and the coffee machine bundle lie in
+    `examples/`, with every front-matter key `x-` removed; the tag cloud
+    and the graph view work in every application. Determinations AN to
+    AS.
+14. **Determinations AN to AS confirmed** (2026-12-06), as they stand below
+    under "Determined by Claude, confirmed".
+23. **The layout and the type of the reading page are taken over as they
+    are in the application the packages were ported from** (2026-12-08):
+    the frame, the header, the footer, the reading view with its folding
+    contents and the rendering of the body of a page. Determination DM.
+24. **The menu and the search of the header too** (2026-12-08): the menu
+    behind a button on a phone, and the search as a magnifier with a panel
+    below the header, as in that application. Determination DN.
+25. **The type of a page leads to the concepts of that type**
+    (2026-12-08): at first within the bundle, with the choice of every
+    bundle. Determination DO.
+43. **The reading page with a panel on the right** (2026-12-08), from
+    suggestions for the interface: on a phone "Contents" and "About the
+    page" as actions of the reading bar, the panel from the right, nearly
+    the full width, the reading position kept on closing; on the desktop
+    the panel over the text, "Pin" turns it into a column on wide screens
+    without making the text too narrow; the views "Details" (sources,
+    date, tags, incoming links) and "Graph"; at the title only a compact
+    trust status and the notice of a deprecated page with its successor;
+    the bundle and the type not twice on a phone. The graph is a short
+    orientation: the panel opens on "Details", the graph is a small view
+    with a link to the large one, and another page brings back
+    "Details". First this step; the search, comments at the paragraph,
+    the start page and boxes of warnings follow one by one, each after
+    the user's agreement. Determination EM.
+44. **Determinations EH to EM confirmed, the view of the panel kept**
+    (2026-12-08): EH to EM as they stand below under "Determined by
+    Claude, confirmed". Keeping the view of the panel from page to page
+    is better: whoever follows a link in the graph sees the graph of the
+    next page. This replaces the return to "Details" of decision 43.
+54. **Tools of a bundle and tags of a page** (2026-12-08): the links to
+    the graph, the tags and the types of a bundle stand as a compact bar
+    of icon buttons with a short word under the title of the bundle; the
+    tags of a concept always stand directly under its title.
+    Determination EX.
+85. **The head of a reading page, reading mode and the quickstart**
+    (2026-12-14): the user asked for a second look at the reading page
+    and accepted the five recommendations D1 to D5 of `OptimizeUI3.md`
+    ("I accept the 5 proposals"). The tags stay directly under the title
+    as in decision 54, and the type becomes the first chip of their row
+    in place of a row of its own, still linked as in decision 25. The
+    button to feature a bundle stays visible beside the bookmark as in
+    determination GR. The two rows of actions of the head become one.
+    Whether Tide goes is decided apart from the plan and stays open, so
+    Tide remains as in determination GO. Reading mode of determination
+    GN is removed, and below 1024 pixels the site header and the bar of
+    the bundle leave on scrolling down and return on scrolling up. The
+    sections "Next" leave the eight pages of `henniokf-quickstart` that
+    end with them. Determination HA.
+92. **No bookmarks in the viewer** (2026-12-16): the user: remove the
+    bookmarks, they are not needed, a reader uses the bookmarks of the
+    browser. The button in the row of actions of a page, the button in the
+    banner of the bundle in focus, the bookmarks on the start page of a
+    bundle and and the list "Private bookmarks"
+    under Favorites are gone. The reading history stays. This replaces
+    the bookmark of determination GN. Determination HT.
+99. **No block above the contents of a reading page** (2026-12-17). The
+    user: the section before "Contents" can go. The title of the bundle
+    with its link and "Contents by" are removed. The breadcrumb leads to
+    the bundle, and the cards of the maps on its start page open a map.
+
+## Determined by Claude, confirmed
+
+On 2026-12-06:
+
+- **AP. Tags come from the front matter,** read only: normalized to
+  lowercase with single spaces, counted per page once. `tag-model` in
+  `@okfmono/okf-index` holds the pure part (types, `normalizeTag`,
+  `cloudStep` with five steps on a logarithmic scale) so that
+  `@okfmono/okf-react` can import it without SQLite; `tags` holds
+  `tagCloud()` and `pagesWithTag()`.
+- **AQ. The components** `TagCloud` and `TaggedPages` in the module
+  `tags` of `@okfmono/okf-react`, labels in the section `tags`; `HeadLine`
+  links the tags of a page when it gets `tagHref`.
+- **AR. The addresses of tags:** `/tags` over every bundle, with `?bundle=` for
+  one or `?folder=` for a folder and its subfolders, kept on the way to
+  `/tags/<tag>`; a tag on a reading page of the library leads to its
+  pages in that bundle. A tag no page of the scope carries is 404.
+- **AS. The graph of the bundle viewer** moves from `/bundles/<slug>/graph` to
+  `/graph?bundle=<slug>`, reached from the header with a choice of the
+  bundle (the first by title without one); a graph still never leaves
+  its bundle (decision 8). The header has "Graph" and "Tags".
+
+On 2026-12-08, confirmed with decision 44:
+
+- **EM. The panel of a page** (decision 43): the button is called
+  "About the page" ("Zur Seite"), the views "Details" and "Graph", the
+  pin "Pin" and "Unpin" ("Anheften", "Lösen"); the button of the
+  contents in the reading bar is called "Contents" ("Inhalt"), its
+  accessible name stays the long one. The panel can be pinned from a
+  width of 90rem (1440px) on; pinned, it is 20rem wide and the view
+  widens from 75rem to 97.5rem, so that the text keeps at least about
+  44rem; below that width a pinned panel lays over the page when opened.
+  Over the page it is at most 28rem wide, 92% on a phone, a modal
+  dialog with the focus inside. Open holds for one address; the view is kept
+  from page to page (decision 44), and a footnote or badge that points
+  into the details opens "Details"; pinned is kept in `localStorage`. "Details" holds the head line (type,
+  resource, tags, last changed), the sources, the provenance, the
+  contract card, "Linked from" and all front matter; at the head stay
+  the type, the title, the description, the badges, the notice of
+  staleness and the banner of a deprecated page, which moves from the
+  top of the body to the head. The details stay in the document while
+  the panel is closed, so that a footnote to a source and the tier badge
+  open the panel at their target. On a phone "Page n of m" is left out
+  of the reading bar below 640px, and the breadcrumb leaves out the
+  bundle, which the bar names. The header keeps its width while the
+  panel is pinned.
+
+On 2026-12-08, confirmed with decision 47:
+
+- **DM. What of the layout is taken over** (decision 23): the width of
+  the frame 75rem with a margin of 1.5rem, the translucent sticky header
+  with the name on the left and on the right the search field, the muted
+  links, the account and "EN | DE", the footer in one monospaced line;
+  the reading view as `ReadingLayout` in `@okfmono/okf-react` with the
+  column that folds and the drawer, its state under
+  `okf-bundle-viewer:toc-collapsed`; the title with the accent rule; the
+  reading width 46rem; the rules of `.okf-content` outside every layer.
+  The mark beside the name and as icon of the page (`public/icons/`,
+  `public/favicon.ico`), at the wish of the user. Left out: a subtitle, the status link in the footer (the admin reaches
+  `/status` through the menu of the account), and the menu behind a
+  button on a phone: there the header wraps into several lines. The
+  buttons of the languages are named "EN" and "DE", the full name as
+  tooltip. The browser tests check axe with reduced motion.
+- **DN. How the menu and the search are taken over** (decision 24): the
+  menu holds Graph, Tags, Favorites (for a user and the admin), the info
+  sign to "About this viewer", the gear to a new page `/settings` with the
+  pages of the admin as tiles (users, layout, status, sources, folders,
+  with the photos of that application), and "Sign in" or the name of the
+  account, leading to `/account`; the menu of the account with its
+  dropdown is no longer in the header, `AccountMenu` stays in
+  `@okfmono/okf-react`. The footer links `/status` for the admin. In place
+  of the checkbox "Search the documentation" the search offers "Search
+  only this bundle" on a page of a bundle, checked at first; for it
+  `suggestions()` takes a bundle and `/api/search?suggest=1` the parameter
+  `bundle`. The panel needs JavaScript, as there; the search page itself
+  still works without.
+- **DO. The concepts of a type** (decision 25): the route
+  `/types/<type>` with the scopes of the tag pages (`?bundle=`,
+  `?folder=`, none), reached from the type in the head line and from the
+  label above the title of a concept, both for the bundle of the page;
+  scoped, a link "Show the concepts of this type in all bundles" leads to
+  `/types/<type>`. Only concepts are listed (the kind `concept`), the
+  type compared as written, as the front matter has it; the list has the
+  shape of the pages of a tag (`TaggedPages`); a type without concepts in
+  the scope is 404. The heading and the name of the link are "Concepts of
+  type {type}".
+- **DT. The entry to all types** (decision 28): `/types` with the scopes
+  of the tags, the types of the concepts as a cloud of the same form as
+  the tags (`TypeCloud`, `typeCounts()`), each leading to
+  `/types/<type>` in the same scope; "Types" in the menu after "Tags",
+  "Types of the bundle" beside "Tags of the bundle", "Types in this
+  folder" beside "Tags in this folder", "All types" on the page of a
+  type. A concept without a type is not counted.
+
+## Determined by Claude, unconfirmed
+
+- **EX. The look of the bar and the tags** (decision 54): three equal
+  buttons in a grid, an icon above a short word ("Graph", "Tags",
+  "Types"), the full name as accessible name and title; the tags as
+  chips with a tag icon on the soft accent ground, between the title and
+  the accent rule. The tags stay in the head line of "Details" as well.
+- **EY. Index and log apart in the graph, without "Apply"** (asked by the
+  user on 2026-12-09): `GraphOptions` has `index` and `log` in place of
+  `files`; the address takes `index=hide` and `log=hide`, and the older
+  `files` still stands for both where they are absent, so that old
+  addresses keep working. On `/graph` the three boxes ("Index files",
+  "Log", "Pages without links") change the address in place with
+  `router.replace()` as soon as one is ticked or cleared, and the server
+  draws the graph anew; the box shows the choice at once
+  (`useOptimistic`). The button "Apply" remains only inside `noscript`.
+  A change costs one query of the index and one new layout in the browser,
+  as a click on "Apply" did before.
+- **FO. Maps as navigation** (decision 63, step 4): a bundle with maps
+  shows "Contents by" in the bar of the bundle, with "Folders" and each
+  map by title. The choice stands in the address as `?map=<route of the
+  map>`; the contents, the breadcrumb, previous and next and the page
+  number follow the map, and their links keep the choice. Links in the
+  body do not carry it and lead back to the folders. A map entry that
+  links another map takes in that map's structure below the entry, once
+  on each way. Choosing a map leads to the page shown where the map
+  holds it, else to the map page. The example map "Your first espresso"
+  (type `Reading path`) is the same in both Fina SCP bundles, with one
+  id.
+- **GL. Source names and the reading bar** (2026-12-13, unconfirmed).
+  The viewer accepts an optional `x-okf-viewer-short-title` in the front
+  matter of the root index. It takes one line of up to 80 characters.
+  Search shows it beside the full source name. The mobile bar uses it
+  when available and otherwise wraps the original title. Folder entries
+  in the library file accept a one-line `description` of up to 240
+  characters. The language filter uses the effective language recorded
+  for each page. Pages with no such value stay available under
+  `language=unknown`. The interface language never filters documents.
+- **GN. Private reading tools** (2026-12-13, unconfirmed).
+  The viewer stores bookmarks separately from ratings in the accounts
+  database. History requires an explicit choice on Favorites. The newest
+  50 distinct pages stay until cleared or displaced. Pausing keeps them.
+  The viewer records a visible page after hydration and checks the account
+  and consent again when writing. Reading mode applies to the current page
+  and leaves the saved panel preferences intact.
+- **GO. Tide and section links** (2026-12-13, unconfirmed).
+  Tide is an optional fourth layout. The library overview uses the
+  existing index and the signed-in reader's own lists. A single bundle
+  also gets the overview in Tide. OKF stays the default.
+  With history enabled, a pause in scrolling saves a heading ID on the
+  current visit. A delayed update cannot recreate a deleted visit.
+- **HA. The one row of actions of a reading page** (decision 85,
+  2026-12-14, confirmed by the user on 2026-12-15). The plan asked for one row and for icons at
+  narrow widths. The row did not fit the 46rem of the page with every
+  word, least of all in German, so three things were settled while
+  building. Bookmark, feature and reading mode show an icon at every
+  width and carry their words as accessible name and as title. The
+  button for the comment on the whole page shows the word "Comment"
+  ("Kommentieren") and keeps "Comment on the whole concept" or "Comment
+  on the whole page" as its name, and below 640 pixels it shows the icon
+  and the number alone. Reading mode is offered from 1024 pixels on
+  only, and the reading bar stays in the mode, because below that width
+  the mode took away the only ways to the contents and to the details.
+  The breadcrumb of a desktop keeps the bundle, against the plan: with
+  the contents folded nothing else names it. The order of the row is
+  trust, bookmark, comment, details, feature, reading mode, embeds, so
+  that the wide switch of the embeds wraps alone. The row of chips is
+  named "Type and keywords". The image of the measured page starts at
+  y=376, 396 and 481 at 1440, 890 and 390 pixels for an admin, from 469,
+  530 and 644.
+- **HB. Without reading mode, with bars that leave** (decision 85,
+  2026-12-14, confirmed by the user on 2026-12-15). Reading mode of determination GN is removed
+  with its button, its state, Escape and its labels. Below 1024 pixels
+  the header and the reading bar leave upwards once the reader is 200
+  pixels down the page and scrolls down by 8 pixels or more, and return
+  on the first such movement up. They stay while the keyboard focus is
+  in one of them, while a menu or the search of the header is open and
+  while the drawer of the contents is open. The motion takes 200
+  milliseconds and none with reduced motion. `ReadingLayout` sets
+  `data-okf-bars-away` on the root element, and the application moves
+  its header by it, since the header belongs to the application. Found
+  on the way and repaired: a section link landed 16 pixels below the top
+  of the window, under the header and the bar, at every width. The
+  layout now sets the token `--spacing-okf-anchor` to their height and
+  goes to the section of the address again after the first render. The
+  line "No findings." above the contents is gone, and the shortcuts of
+  the bundle are set a little smaller, so that five labels do not touch.
+  The shortcuts stay where decision 54 put them.
+- **HT. Stored bookmarks stay** (decision 92, 2026-12-16, unconfirmed).
+  The rows of the kind `saved` in the table `reading_entry` of the
+  accounts database are no longer written or read, and nothing deletes
+  them. The table keeps its check on the kind, so that an existing
+  database needs no migration. A later cleanup can delete them.

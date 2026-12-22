@@ -1,0 +1,36 @@
+# Status: Operation
+
+What exists and since when, on the image, a VPS, backup, sync after a push.
+The newest state stands first. The list of all entries is in
+[status.md](../status.md).
+
+## 2026-12-22: the backup holds every setting
+
+`docker/backup.sh` and `docker/backup-loop.mjs` left out `visibility.json`,
+`access.json`, `featured.json` and `library-seed.json`. A restored library
+without `visibility.json` gave every bundle the level everyone, hidden
+ones too. Both now archive them, the tests start the library on a restored
+backup and compare what each role sees. `Optimierungen.md` holds the plan
+this comes from (decision 114, determination IO).
+
+## 2026-12-07: the image for a VPS
+
+- **`docker/`:** `Dockerfile` (the bundle viewer), `build.sh`, `compose.vps.yml` behind Traefik,
+  `compose.traefik.yml`, the templates `vps.env.example` and
+  `sources.env.example`, `backup.sh` and the empty seed `library.json`
+  (determinations CY to DF).
+- **`.github/workflows/image.yml`:** builds after a green "Check" on
+  `main`, starts the image, checks it with the backup, and publishes it.
+- **`INSTALL.md`:** the installation on a VPS, step by step.
+- Built and started locally without `git` in the image (the container of
+  the session reaches no Debian mirror); the full image is checked only by
+  the workflow.
+
+## 2026-12-07: on a VPS
+
+- **The image runs on a real VPS:** a Hostinger VPS with Docker and
+  Traefik, installed through the Docker Manager without a terminal; the
+  first admin signs in over https.
+- **`docker/compose.vps.yml`** has the service `data-owner` (determination
+  DL); `INSTALL.md` has the section "Without a terminal: the Docker
+  Manager of Hostinger".

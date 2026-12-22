@@ -1,0 +1,205 @@
+# Decisions: The application
+
+Decisions and determinations on the one application, its name and start, addresses, start page of the library, landing page, status page.
+The rules for entries and the list of all of them are in
+[decisions.md](../decisions.md).
+
+## Decided by the user
+
+11. Withdrawn by decision 21.
+12. **The application** (2026-12-06): a web application that shows
+    several bundles; its sources are configured. The folders use the
+    photos of an empty steel folder and of a bundle (`folder.webp`,
+    `bundle.webp`), which the user supplied. Determinations AG to AM.
+15. **Determinations Y to AM confirmed** (2026-12-06), as they stand below
+    under "Determined by Claude, confirmed".
+21. **One application** (2026-12-07): the bundle viewer is the only
+    application. With `OKF_BUNDLE` it is seeded with one bundle, and a
+    library of one bundle without folders opens that bundle from the
+    start page.
+22. **The application is called bundle viewer** (2026-12-07):
+    `apps/bundle-viewer`, package `@okfmono/bundle-viewer`. Determination
+    DK.
+47. **Every open determination confirmed; the start page; an article**
+    (2026-12-08): every determination that was still open, CD to EB and
+    EO, as they stand below under "Determined by Claude, confirmed".
+    Then the fourth step of the suggestions of decision 43, the start
+    page. Alongside, a bundle with a Medium
+    article of 10 to 12 minutes that presents the application, its
+    motivation and its features, with concept pages that go into the
+    detail, after the model of the earlier articles on the application;
+    it lies in the folder Knowledge of the library.
+55. **"Explore" in the header menu** (2026-12-09): Graph, Tags and Types
+    stand in the main menu under one entry "Explore" ("Erkunden").
+    Determination EZ.
+56. **The application is named OKF Viewer; folders in the start
+    configuration; a quick start with one path** (2026-12-09): the name
+    in the documentation and the initial configuration; folders and their
+    bundles can be defined in the start configuration and are described
+    with examples; in a clone of the repository a path to a bundle or to
+    a folder of bundles is enough, a full configuration stays possible.
+    Determinations FA, FB and FC.
+57. **"Read now" where the admin looks for it** (2026-12-09): the button
+    that reads the sources anew stands on "About this viewer" and on
+    "Sources" too, not only on the status page.
+110. **The page about the viewer lists every feature, and a language model
+    can install it** (2026-12-22). The user asked to bring the info page of
+    the web application up to date with all features, and that a language
+    model with the link to the application can check the requirements,
+    install it locally and, ideally, ask which features to switch on.
+116. **The status page shows a build of the index** (2026-12-22). The user
+    chose the row "New index" with the time it began over a page without
+    it. It stands there only while a build runs.
+
+## Determined by Claude, confirmed
+
+On 2026-12-06:
+
+- **AC. The language** is the cookie `okf-locale` (a year), else
+  `Accept-Language`, else English. The German of the application stands
+  in `apps/bundle-viewer/src/i18n/de.ts`, which joins `labels-de.ts` as a
+  place for German.
+- **AD. No path of the server is shown:** `/about` names the basename of
+  a directory or zip file and takes the path out of errors and findings.
+  Media are served only when the index lists them, with a sandboxing CSP;
+  the pages ask search engines not to index them.
+- **AE. Browser tests with Playwright 1.63.0 and axe** (WCAG 2.1 AA),
+  pinned, with an `overrides` entry for `playwright-core`; on a desktop
+  and a phone; in the workflow "Check" after `npm run check`.
+- **AF. Two small changes to packages:** `styles.css` of
+  `@okfmono/okf-react` takes the backticks of the typography plugin off
+  inline code in `.okf-content`; `load.ts` of `@okfmono/okf-sources`
+  marks its run-time paths with `turbopackIgnore`.
+- **AG. `apps/bundle-viewer`, package `@okfmono/bundle-viewer`,** Next.js
+  16 with the App Router, Tailwind CSS 4 and the typography plugin; port
+  3382, 3383 for the browser tests. What another application could use
+  lies in the packages.
+- **AJ. Start page:** folders of the top level, then the bundles in no
+  folder; folder pages with the way back and a search in the folder and
+  its subfolders; on a page of a bundle the folders it stands in.
+- **AK. The addresses:** `/bundles/<slug>` with `/read/<route>` (the
+  graph moved to `/graph`, see AS), `/folders/<id>`, `/media/<slug>/<file>`,
+  `/folder-image/<id>`, `/api/graph?bundle=`, `/search`, `/about`.
+
+On 2026-12-08, confirmed with decision 47:
+
+- **CF. The application keeps the list of its routes** in
+  `src/lib/contract.ts`; a test compares it with its route files. The
+  routes of the accounts library stand as `/api/auth/{all}`, GET and
+  POST, open.
+- **CG. The page of the status** is ported from the earlier application
+  as `/status`, for the admin alone through a new permission `status`,
+  with the sections Reading, Sources, Findings, Configuration and
+  Version, and a link "Status" in the menu of the account.
+- **CH. "Read now"** waits for a read that is running, then reads the
+  sources again and builds the index anew even when no version changed.
+  It is a server action, not a route; `readNowAction()` checks the
+  permission itself.
+- **CI. The configuration on `/status`** shows the admin the paths of
+  the bundle or library file and of the data directory, but of the
+  setup token and the secret only whether they are set or where they
+  come from, never a value.
+- **CJ. The version** is the one of the application (0.1.0) with the
+  commit and the time of the build from `OKF_COMMIT` and `OKF_BUILT_AT`,
+  which whoever builds sets; without them "not known".
+- **DI. The start page opens the bundle only with exactly one bundle and
+  no folder**; with a folder the admin has chosen an order, which the
+  start page then shows.
+- **DJ. The browser tests of the bundle viewer cover reading in detail**
+  (`e2e/library.spec.ts`): the root page of a bundle,
+  breadcrumb and "Linked from", a deprecated page, the local graph
+  widened and in full screen, the search by type, and the language of a
+  new visitor.
+- **DK. The rename reaches every name of the application** (decision 22):
+  the directory, the package, the image `okf-bundle-viewer`, the MCP
+  server `okf-bundle-viewer` with the key variable `OKF_BUNDLE_VIEWER_KEY`,
+  the name `OKF Bundle Viewer` of the passkeys, the container, the Compose
+  project, the service `viewer`, the router of Traefik, the data directory
+  `/srv/okf-bundle-viewer`, the backups `okf-bundle-viewer-<time>.tar.gz`,
+  and every text that named the application, in the documentation and in
+  the interface: the title "OKF Bundle Viewer", "About this viewer",
+  "Search all bundles". What names the library it shows stays:
+  `library.json`, `OKF_LIBRARY`, the library file and "No library
+  configured".
+
+## Determined by Claude, unconfirmed
+
+- **EP. The start page** (decision 47): a search field over every bundle
+  right below the title (a form sent by GET to `/search`, with the
+  magnifier inside the field and the button "Search"), shown where the
+  library holds a bundle; then the folders and the loose bundles as
+  compact cards in three columns, each with a square of 48px, the name,
+  a line of content and the extent. A folder has no description of its
+  own, and none is added: its line names its subfolders and then the
+  titles of its bundles, up to three, then "and 2 more". The square shows
+  a cover image of the folder or a cover of the bundle, else a symbol;
+  the photos of an empty folder and of a stack of pages remain only on
+  the tiles of a folder page. The search of the header stays.
+- **EZ. The form of "Explore"** (decision 55): wide, a button with a
+  chevron opens the three links with their icons as a small list below
+  it, closed by a choice, Escape (focus back on the button), a click
+  elsewhere or navigating; the button counts as current when one of its
+  pages is. On a phone the three links stand under the word "Explore" in
+  the open menu, without a further button. The group stands first in the
+  menu, where the three links stood.
+- **FA. What the name OKF Viewer reaches** (decision 56): every text
+  that names the application (`app.title`, the name of the passkeys, the
+  description for agents, the handbooks with their titles, `knowledge/`,
+  `README.md`, `INSTALL.md`) and the title of `examples/library.json` and
+  `library-github.json`. Not renamed, to keep running installations and
+  addresses: the directory `apps/bundle-viewer`, the package
+  `@okfmono/bundle-viewer`, the image and container `okf-bundle-viewer`,
+  the MCP server name, the variable `OKF_BUNDLE_VIEWER_KEY`, the data
+  directory on the VPS, and the slugs of the handbooks
+  (`henniokf-quickstart`, `henniokf-manual`, `introducing-henniokf`).
+  Earlier entries of the logs keep the old names.
+- **FF. The landing page** (2026-12-09, asked for as "like the page of
+  the earlier application, hooked in the same way"): `/welcome` with the
+  stage, a band, three roles (reader, admin, AI agent) linking to `/`,
+  `/settings` and `/agents.md`, six chapters (reading, trust, finding,
+  sources, agents, layout) with texts from the article, three figures
+  (3 roles, 3 variants, 0 changes) and the end. It names the application
+  by `app.title`, not by the library. The first visit to `/` leads there
+  once (cookie `okf-welcome`, 400 days); the info sign of the header
+  leads there in place of `/about`, which moves to the footer. The images
+  are the hero and start page photos of the earlier application, the
+  tiles of `public/settings/` and two photos of the article as WebP.
+- **FG. The intro after blitztext.de** (2026-12-09, asked for by the
+  user): the stage takes the pattern of that page (a grid with a wash of
+  colour, a pill above the heading, the last line of the heading as a
+  gradient, round buttons with icons, a line of facts, an interactive
+  window beside it with pills to switch). The window shows the trust
+  tier from front matter, the one thing this viewer adds; the examples
+  are invented (`human:lena`, `process:link-check`). The photo of the
+  stage and the section of figures fell away.
+- **IK. `/install.md` and `OKF_EXTENSIONS`** (2026-12-22, unconfirmed).
+  Decision 110. The info page is taken to be `/welcome`, where the info
+  sign leads; `/about` keeps the state of the library. `/welcome` lists
+  every feature in eight groups and shows a sentence to copy, with the
+  address of the instance. The instructions stand at `/install.md`
+  (`src/lib/install-guide.ts`), open, English, with the way over Node.js
+  and `npm run viewer` first, because the image exists for x64 only.
+  `/llms.txt`, `/agents.md`, the head of every page and the footer lead
+  there. So that the answers of the user can be written down before the
+  first start, `OKF_EXTENSIONS` names the extensions that are on until the
+  admin switches one, as `OKF_STYLE` does for the look, and
+  `npm run viewer` reads `apps/bundle-viewer/.env.local`. The setup token
+  is written there without passing through the chat.
+- **IY. The settings in five areas** (2026-12-22, the user chose the new
+  page over the old one). Decision 115, priority 8. Library, People and access, Appearance, Extensions and
+  System, as the plan names them. The featured bundle stands as a card
+  among the tiles of the library. The three areas with one page each share
+  a row, so that no row stands half empty. Every address stays, the areas
+  have ids (`/settings#people`). "Guests" and "Extensions" had borrowed the
+  photo of another tile; they show an existing photo of the viewer that no
+  other tile here has. The link to the plugin releases stands here too.
+- **IZ. What needs attention, and the note of the backup** (2026-12-22,
+  unconfirmed). Decision 115, priority 8. The overview reports a failed
+  reading, errors of the library file, failed sources, pages past
+  `stale_after` and the backup, and nothing else, no findings. Both
+  backups write `backup-state.json` into the data directory, because the
+  viewer cannot see the directory of the archives. A backup is overdue
+  after twice `BACKUP_EVERY_HOURS`. Without the file the overview says that
+  no backup has reported and does not count it as a fault, since a local
+  instance has none. The file is not part of the archive. A failed second
+  copy (`BACKUP_COPY_TO`) counts as a failed run.

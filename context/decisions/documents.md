@@ -1,0 +1,261 @@
+# Decisions: Documentation and examples
+
+Decisions and determinations on the bundles of `manuals/`, articles, screenshots, example and faulty bundles.
+The rules for entries and the list of all of them are in
+[decisions.md](../decisions.md).
+
+## Decided by the user
+
+40. **Screenshots in the handbooks** (2026-12-08), many of them, taken
+    automatically. Determination EG.
+41. **Determinations EF and EG confirmed** (2026-12-08), as they stand
+    below under "Determined by Claude, confirmed".
+53. **A variant of the espresso machine** (2026-12-08): a further example
+    bundle `examples/fina-s2`, the description of a variant of the
+    machine of `fina-s1`, with most concepts the same; it does not use
+    the Structured Concept Profile yet. Determination EW.
+58. **The espresso machines with the profile** (2026-12-09): copies of
+    `fina-s1` and `fina-s2` that use the OKF Structured Concept Profile.
+    A page that says the same in both manuals carries the same concept
+    id and revision in both; a page whose content differs for the Fina
+    S2 is a concept of its own with an id of its own. Determination FD.
+66. **Sample folders with faulty bundles** (2026-12-10): the folder
+    Machines of the example libraries is named OKF Samples, a new folder
+    SCP Samples holds the two espresso machines with the profile, and
+    both folders gain bundles that break the rules on purpose, so that
+    the checks and findings can be tried in the viewer. Determination FR.
+70. **German translations of the espresso machines with the profile**
+    (2026-12-10): the two correct bundles with the profile,
+    `fina-s1-scp` and `fina-s2-scp`, get a German translation, as
+    parallel bundles `fina-s1-scp-de` and `fina-s2-scp-de` (not as pages
+    in the same bundle). They lie in the folder SCP Samples. Example
+    bundles may so hold German text. Determination FV.
+71. **The four correct bundles with the profile in one bundle**
+    (2026-12-10): `fina-s1-scp`, `fina-s2-scp`, `fina-s1-scp-de` and
+    `fina-s2-scp-de` are united in one bundle, with one map for each
+    former bundle. It lies in the folder SCP Samples. The faulty bundles
+    stay out. Determination FW.
+74. **A series of articles, the documentation after the rebuild**
+    (2026-12-11): a further article on the rebuild of decision 73 is the
+    second part of the series in `introducing-henniokf`, the article on
+    the profile the third, with many more screenshots than before. The
+    documentation follows the rebuild. Determination GC.
+100. **The documentation as two bundles** (2026-12-19). The user: the
+    bundle `knowledge/` goes, and AGENTS.md no longer points to it. The
+    rest of the documentation becomes two bundles in the style of Medium.
+    `manuals/introducing-okf-viewer`, "Introducing the OKF Viewer", holds
+    two articles, how the viewer came from Obsidian vaults and OKF 0.2,
+    and MCP with the search by meaning, with detail pages only for the
+    features they name. `manuals/okf-viewer-documentation`, "OKF Viewer
+    Documentation", starts with Getting started and the installation,
+    then has a folder each for guests, signed-in users, agents and
+    admins, and the guide for publishers. The quickstart, the manual,
+    the guide for publishers, the former articles and the four drafts for
+    Medium are removed. The two specifications stay bundles of their own.
+    The new bundle ids may break old links. The photos are generated anew
+    with Magnific. The library on the VPS follows.
+101. **The faulty bundles in `faulty-examples/`** (2026-12-19). The user
+    asked for a directory of their own. `examples/faulty/` would be read
+    as one broken bundle, because a collection makes a bundle of every
+    subfolder with Markdown. The user chose `faulty-examples/` beside
+    `examples/`, a source of its own with the folder Faulty bundles.
+102. **A third article and a word of thanks** (2026-12-19). The user: the
+    articles of `introducing-okf-viewer` end by turning to the reader and
+    thanking them for their time. A third article describes the roles,
+    the user management and the visibility of bundles. It comes with the
+    detail pages `roles-and-accounts.md` and `visibility.md`.
+103. **A series of five articles** (2026-12-19). The user: the articles
+    of `introducing-okf-viewer` become a series of five for a large
+    audience on Medium. The parts build on each other and can each be
+    read alone. Each part thanks the reader and teases the next one. The
+    last part looks ahead at ideas the user is thinking about, a desktop
+    version with Electron, a kind of LLM wiki fed with the bundles, and
+    an agent that writes new revisions of bundles and concepts from the
+    comments. Screenshots, images and infographics go with them.
+106. **The espresso machine bundles are reviewed** (2026-12-20). The user:
+    "setze die Kaffeemaschinen Beispiel Concepts auf geprüft durch mich.
+    Nimm als Datum den 15.12." Every page with front matter of the seven
+    bundles `fina-*` carries a `verified` event of the user dated
+    2026-12-15, so the viewer shows them as Human-reviewed. Determination IE.
+
+## Determined by Claude, confirmed
+
+On 2026-12-06:
+
+- **AN. `examples/` holds five bundles:** the four of the folder
+  `bundles/` of the OKF project at commit 527e81a, each renamed with the
+  prefix `okf-` (`acme_retail` becomes `okf-acme-retail`), without the
+  file `viz.html`, under the Apache License 2.0 (copied as
+  `LICENSE-APACHE-2.0`); and `fina-s1`, the only coffee machine bundle
+  found, under CC BY 4.0. `THIRD-PARTY.md` names origins and changes,
+  `NOTICE` points to it, `library.json` lets the library show them.
+- **AO. "Remove all x- properties"** is read as: every top-level key of
+  the front matter that starts with `x-`, with its value; nothing in the
+  body, so a log line that names `x-acme-not` stays. The actor
+  `henniagent/1.0` in `generated.by` stays, as it is a value, not a key.
+  `tests/examples.test.ts` checks that no such key is left.
+
+On 2026-12-08, confirmed with decision 41:
+
+- **EG. The screenshots of the handbooks** (decision 40): taken by
+  `apps/bundle-viewer/scripts/manual-screenshots.mjs` from the viewer on
+  the library of the examples, in English, at 1280 pixels (one at the
+  width of a phone), as PNG in `images/` of each handbook that uses them
+  (the two bundles stay independent, so a picture may stand twice), with
+  placeholders for the paths of the computer and a covered API key; no
+  caption beyond the alternative text. 28 pictures in the manual, 17 in
+  the quickstart; the installation with Docker has none, since the Docker
+  Manager and a terminal are outside the viewer.
+
+## Determined by Claude, unconfirmed
+
+- **EQ. The article** (decision 47) lies in `manuals/introducing-henniokf/`,
+  beside the handbooks, so that the source `manuals` with the layout
+  collection takes it without a new source; it reuses screenshots of the
+  handbooks and photos generated earlier for the articles on the
+  application, and makes no new image.
+- **EW. The Fina S2** (decision 53): the variant has a steam boiler of
+  1.0 litres in place of the thermoblock, so that it brews and froths
+  at the same time; it follows from that: 2200 W, about 8 minutes to
+  heat up, 12.4 kg, a depth of 370 mm, the settings "Steam boiler" and
+  "Steam pressure", the blinking cloud, E5 for the steam boiler, about
+  50 minutes of descaling, and in the glossary "Dual-boiler machine" and
+  "Steam boiler" in place of "Single-circuit machine" and "Thermoblock".
+  Every other page is that of `fina-s1` with the name of the machine
+  changed, its `generated` kept; the changed pages carry a new
+  `generated`. The photos are those of `fina-s1`, and the spare parts
+  keep their numbers `FS1-...`.
+- **FD. The copies with the profile** (decision 58) lie in
+  `examples/fina-s1-scp/` and `examples/fina-s2-scp/`, in the folder
+  Machines; their titles end in " (SCP)", the root `index.md` gains a
+  paragraph on the profile and the log an entry. Every concept has an id
+  `urn:uuid:` (random, version 4) and revision 1, the root `profile:
+  "0.1"` and `lang: en`. A page counts as the same in both manuals when
+  its text is the same but for the name of the machine and `generated`;
+  so 18 pages share their id, and 14 of the Fina S2 have their own.
+  `about-this-manual.md` of the Fina S2 is one of them, since it names
+  the variant. `tests/examples.test.ts` checks the rule.
+- **FJ. The espresso machines follow decision 62**: a page of the Fina
+  S2 shares its id with the Fina S1 only where its text is the same
+  word for word; 12 pages do. The 6 pages that differ only in the name
+  of the machine got ids of their own, like the 14 that differ in
+  content, and each of those 20 names its page of the Fina S1 with
+  `relations: variant-of`. This replaces the rule of determination FD
+  that ignored the name. `tests/examples.test.ts` checks it.
+- **FR. The faulty sample bundles** (decision 66): the folders have the
+  ids `okf-samples` and `scp-samples`; `fina-s1-scp` and `fina-s2-scp`
+  move from OKF Samples to SCP Samples and stand in no other folder. The
+  faulty bundles lie in `examples/` beside the others, named `faulty-…`:
+  `faulty-okf` and `faulty-okf-no-index` in OKF Samples, `faulty-scp`,
+  `faulty-scp-copy` and `faulty-scp-root` in SCP Samples. Each page
+  names the findings it should raise. They raise every code of the
+  reading core and the index but `path-case-clash` (two names that differ
+  only by case do not fit in one folder on a Mac), `scp-revision-decreased`
+  (it needs an earlier reading; `faulty-scp-copy` says how to raise it)
+  and the codes of the application. URNs use the namespace `example`
+  (`urn:example:faulty-scp:…`). `tests/examples.test.ts` fixes the codes
+  of each bundle.
+- **FV. The form of the German translations** (decision 70): a
+  translation keeps the folders, file names, images and `type` of its
+  English bundle, so only the text and the anchors of the glossary,
+  which follow the German terms, differ. Every concept carries the
+  `x-okf-scp` block of its English page unchanged (id, revision,
+  relations, role), the root the language `de`; `generated` names the
+  translation. Tags are translated. The labels of the display and the
+  signal words are German (GEFAHR, WARNUNG, VORSICHT, HINWEIS, UMWELT).
+  A page the two English manuals share has the same German text in both
+  translations, so that decision 62 holds in German as well. The title
+  keeps " (SCP)". The text is translated from the English bundles, not
+  from the German source the English manual names.
+- **FW. The form of the combined bundle** (decision 71): the bundle
+  `examples/fina-scp-combined` holds each former bundle as a folder
+  (`fina-s1`, `fina-s2`, `fina-s1-de`, `fina-s2-de`). The root declares
+  English, so every German concept carries `lang: de`. Decision 62 and
+  the rule against one id twice in one language let a page the two
+  machines share stand only once, in the folder of the Fina S1, with the
+  text, id and revision of its former bundles, so that no copy diverges.
+  The folders of the Fina S2 hold their own pages, the images these use,
+  and lists that link the shared pages in the folders of the Fina S1. The
+  text of a page is not changed, so a link keeps its former target: six
+  pages of the Fina S2 link a shared page that is not in their folder
+  (`link-broken`, twelve with German), and a shared page links the pages
+  of the Fina S1. The four maps in `maps/` (`type: Table of contents`,
+  `role: map`) follow the chapters of the former root `index.md` and the
+  folder lists. The German maps are translations of the English ones
+  (same id, `lang: de`), so the bundle holds two map concepts in two
+  languages, beside the map `first-espresso.md` in both languages. The
+  former root `index.md` becomes the `index.md` of its folder, with a
+  paragraph on the combined bundle in place of the one on the profile,
+  and without the link to the former log.
+- **GC. The second part and the documentation** (decision 74): the
+  article `extensions.md` is titled "Four switches and a plain core",
+  with a generated photo and 17 screenshots `ext-*.png`, taken from the
+  viewer on `main` with the library of the examples by a script outside
+  the repository, and the detail page "Extensions and hazards". The
+  first and third articles point to the parts of the series. The
+  manual and the quickstart are left to pull request 5, which documents
+  the rebuild there. The screenshots are not part of
+  `manual-screenshots.mjs`.
+- **HK. A guide for publishers as a bundle of its own** (2026-12-15,
+  unconfirmed). The user asked for a document that describes the viewer
+  and all its features for people who want to make their OKF bundles
+  available to others, with the advantages over Obsidian as a viewer.
+  It is the bundle `manuals/henniokf-publishing`, "Publishing Bundles
+  with the OKF Viewer", in English like every file of the repository,
+  in the folder Knowledge of both library files. It follows the path of
+  a publisher in eleven pages and points to the OKF Viewer Manual for
+  the details, so that the manual stays the one place of every step. Its
+  images are copies of screenshots of the manual, since a bundle links
+  no file outside itself. The page "Compared with Obsidian" states only
+  what the pages of obsidian.md said on 2026-12-15, cites them as sources
+  of the page, and names where Obsidian is the better choice: writing,
+  no server, a site closed by passwords, and reading comfort.
+- **HZ. What of `knowledge/` survives** (2026-12-19, unconfirmed). The
+  tests of the reading core name the rule numbers of the page "Consumer
+  rules" and AGENTS.md the finding codes and the package graph. These
+  three pages move to `context/consumer-rules.md`, `context/findings.md`
+  and `context/package-graph.md`, without front matter. The rest of the
+  bundle is deleted. `tests/knowledge.test.ts` becomes
+  `tests/manuals.test.ts`, the folder Knowledge of the example library
+  becomes Documentation (id `documentation`), and the image no longer
+  copies `knowledge/`.
+- **IA. The documentation keeps the facts of the manual** (2026-12-19,
+  unconfirmed). The pages of `okf-viewer-documentation` take their facts
+  from the former manual and guide, checked against the labels of the
+  interface, such as "Page details" in place of "About the page", and
+  against the code where the new look changed them. Reference pages,
+  such as the tools of MCP, the settings and the start configuration,
+  keep their tables and get a short opening in the new tone. The folder
+  Features of the guide is dropped, its links lead to the pages by role.
+- **IB. The shape of the series** (2026-12-19, unconfirmed). Decision
+  103 in five parts. Part 1 tells the origin and the trust badge, part 2
+  the library with sources, folders, the search in context and the graph,
+  part 3 roles, comments and visibility, part 4 agents, the search and
+  the plugins, part 5 the extensions and the three ideas. The three
+  existing articles keep their files and titles as parts 1, 3 and 4. The
+  closing section "Thank you for reading" may tease the next part, an
+  exception to "no outlook" that decision 103 asks for. The six
+  infographics are drawn as HTML in the colours and fonts of the variant
+  OKF and photographed, the two new covers come from Magnific, and the
+  new screenshots are taken by hand at twice the pixel density, outside
+  the screenshot script.
+- **IE. The actor and time of the review of the espresso bundles**
+  (2026-12-20, unconfirmed). Decision 106 names the user as
+  `human:armin-pfarr`, the name `examples/THIRD-PARTY.md` already gives as
+  the author of `fina-s1`, and the time as 2026-12-15T12:00:00Z, noon UTC,
+  after every `generated.at` of these bundles (the latest is
+  2026-12-11T10:00:00Z). The event is one line after `generated`, the same
+  in every copy, so the tests that compare the copies stay as they are.
+  Each `log.md` has an entry. A page changed later drops back to
+  unverified until someone reviews it again.
+- **IG. Pictures of every component** (2026-12-20, unconfirmed). The user
+  asked for an example of how each component looks. Each reference page
+  of `manuals/okf-ui-components` ends with "How they look", a picture of
+  each component in OKF and in Playground, cut from the running viewer
+  on the example library by its element. Playground is shown by setting
+  `data-style="playful"` on `html` after loading, which is all the
+  variant needs, so no setting of the instance changes. The script
+  `component-screenshots.mjs` takes them and makes them smaller through
+  sharp, which Next.js brings along, as PNG with a palette (about 3 MB for
+  163 pictures). Folded safety messages are shown by setting the
+  attributes the component would set.

@@ -1,0 +1,152 @@
+# Status: Documentation and examples
+
+What exists and since when, on the bundles of `manuals/`, articles, screenshots, example and faulty bundles.
+The newest state stands first. The list of all entries is in
+[status.md](../status.md).
+
+## 2026-12-20: the reference of the UI components
+
+`manuals/okf-ui-components` documents the React components of
+`@okfmono/okf-react` and of `apps/bundle-viewer/src/components/` for
+developers (determination IF): how they get data and labels, which run in
+the browser, the style sheet with its tokens and classes `okf-*`, how OKF
+and Playground restyle the same markup, and one reference page per group
+of components. It stands in the folder Documentation of both library
+files, and `tests/manuals.test.ts` reads it. When a component changes, its
+page changes along. Its cover photo comes from Magnific.
+Each reference page ends with "How they look": a picture of each
+component in OKF and in Playground, 163 pictures of 81 views, taken by
+`apps/bundle-viewer/scripts/component-screenshots.mjs`
+(`npm run screenshots:components`, determination IG). Components the
+example library cannot show (sign up, e-mail, captcha, plugins, the
+notices of an empty library) and those the viewer does not use
+(`BundleFilter`, `FindingGroups`, `StyleDialog`) are named without one.
+
+## 2026-12-19: a series of five articles
+
+`introducing-okf-viewer` is a series of five articles for Medium
+(decision 103, determination IB). New are part 2,
+`a-library-of-bundles.md`, and part 5, `beyond-plain-okf.md`, the detail
+pages `comments.md`, `plugins.md`, `hazards.md`, `maps.md`, `embeds.md`
+and `concepts.md`, eight glossary terms, six infographics and two cover
+photos. Open: `npm run screenshots` renews only the pictures of the articles
+that share a name with one of the documentation, the other new
+screenshots are taken by hand.
+
+## 2026-12-19: a third article, on roles and visibility
+
+`introducing-okf-viewer` has a third article, on the roles, the user
+management and the visibility of bundles, with the detail pages
+`roles-and-accounts.md` and `visibility.md` and a new cover photo. Every
+article ends with a section that thanks the reader (decision 102). The
+screenshot script takes the settings page of the visibility of bundles.
+
+## 2026-12-19: the documentation as two bundles
+
+`knowledge/` is deleted. Its consumer rules, finding codes and package
+graph live on in `context/` (determination HZ). `manuals/` holds four
+bundles: `okf-viewer-documentation` (Getting started with the
+installation, Guests, Users, Agents, Admins, Publishing, a glossary),
+`introducing-okf-viewer` (two articles in the style of Medium, ten detail
+pages, a glossary) and the two specifications. The quickstart, the
+manual, the guide for publishers and `introducing-henniokf` are gone
+(decision 100). The example library names the folder Documentation, the
+image copies `manuals/` only, and `tests/manuals.test.ts` reads the four
+bundles. The screenshots were taken again in the new look.
+The five bundles `faulty-…` moved from `examples/` to `faulty-examples/`
+(decision 101), a source of its own in both library files, in the folder
+Faulty bundles.
+
+## 2026-12-15: a guide for publishers
+
+The bundle `manuals/henniokf-publishing`, "Publishing Bundles with the
+OKF Viewer", describes the viewer and its features for people who make
+their bundles available to others: what readers get, preparing a
+bundle, the extensions, running the viewer, sources, the library,
+people and access, agents and plugins, a comparison with Obsidian and
+Obsidian Publish, and a checklist. It stands in the folder Knowledge of
+`examples/library.json` and `examples/library-github.json`. On a viewer
+that was seeded earlier, an admin adds it to its folder at
+`/settings/folders`. Determination HK.
+
+## 2026-12-15: the guide for publishers in full, pictures anew
+
+On the user's request the guide `manuals/henniokf-publishing` gains the
+folder `features/` with seventeen pages, one per area of the viewer,
+from the start page to the settings. "What readers get" became an
+overview of every feature with links there. `scripts/manual-screenshots.mjs`
+was broken by the repeated password of the forms and showed the welcome
+page in place of the start page. It is repaired, takes eleven pictures
+for the guide alone, and its run renewed the pictures of the manual and
+the quickstart. The pictures of the article `introducing-henniokf` were
+left as they are, since the article is published elsewhere.
+
+## 2026-12-11: the second article and the documentation
+
+- **`manuals/introducing-henniokf`:** the article "Four switches and a
+  plain core" is the second part of the series, the article on the
+  profile the third, with the detail page "Extensions and hazards" and
+  17 screenshots. Decision 74, determination GC.
+- **Later the same day:** the second part is titled "Five switches and a
+  plain core", explains skills and plugins first, has a section on
+  embeds, and none of the three parts refers to unpublished earlier
+  states. Its screenshots, those of the hazards in the handbooks and the
+  picture of the page Extensions show the subtle form of the safety
+  messages and five extensions.
+
+## 2026-12-11: the handbooks after decision 73
+
+- **`manuals/henniokf-manual`:** the pages "Hazards" and "Maps" for
+  readers, the extensions in "What the viewer does", the hazards in the
+  working rules for agents, eight new pictures.
+- **`manuals/henniokf-quickstart`:** safety messages and reading paths in
+  "Using it every day", three words in the glossary.
+- **Screenshots:** every picture of the two handbooks is taken anew. The
+  pictures of the article `introducing-henniokf` are left as they were.
+
+## 2026-12-10: sample folders with faulty bundles
+
+- **`examples/`:** the folder Machines of `library.json` and
+  `library-github.json` is OKF Samples (`okf-samples`); SCP Samples
+  (`scp-samples`) is new and holds `fina-s1-scp` and `fina-s2-scp`.
+  Five bundles break the rules on purpose: `faulty-okf`,
+  `faulty-okf-no-index`, `faulty-scp`, `faulty-scp-copy` and
+  `faulty-scp-root`. Together they raise every finding code but
+  `path-case-clash`, `scp-revision-decreased` and those of the
+  application; `tests/examples.test.ts` checks which codes each raises.
+  Decision 66, determination FR.
+
+## 2026-12-10: German translations of the espresso machines
+
+- **`examples/`:** `fina-s1-scp-de` and `fina-s2-scp-de`, German
+  translations of `fina-s1-scp` and `fina-s2-scp` as parallel bundles,
+  with the concept ids, revisions and relations of the English pages and
+  the root language `de`, in the folder SCP Samples of `library.json` and
+  `library-github.json`. Decision 70, determination FV.
+- **Tests:** `tests/examples.test.ts` compares each translation with its
+  English bundle, checks that the German manuals share a text exactly
+  where they share an id, and finds no finding `scp-…` in one index of
+  all four.
+- **Dependencies:** `postcss-selector-parser` is overridden to 6.1.6
+  (Dependabot alert, from another thread).
+
+## 2026-12-10: the bundles with the profile in one bundle
+
+- **`examples/`:** `fina-scp-combined` unites `fina-s1-scp`,
+  `fina-s2-scp`, `fina-s1-scp-de` and `fina-s2-scp-de`, a folder for each,
+  a shared page only once, with four maps for the former bundles, in the
+  folder SCP Samples. It raises no finding `scp-…`, alone or with the
+  four, and twelve `link-broken` for links of the Fina S2 to shared
+  pages. Decision 71, determination FW.
+- **Tests:** `tests/examples.test.ts` compares every concept with its
+  former page and checks the maps and the findings.
+
+## 2026-12-09: a second article, on the profile
+
+- `manuals/introducing-henniokf` holds a second article,
+  `structured-concept-profile.md`: why the OKF Structured Concept Profile
+  exists, what it adds, what it is meant to do in the OKF Viewer and for
+  agents (described as planned, since no package reads the profile yet),
+  and why it stays simple. Its examples use readable URNs and it explains
+  why `urn:uuid:` is recommended. A generated photo
+  `photo-two-machines.jpg`; five terms more in the glossary.
