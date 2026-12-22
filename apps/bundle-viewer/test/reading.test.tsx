@@ -65,24 +65,27 @@ const BUNDLES: Record<string, Record<string, string>> = {
 describe("a page in the reading view", () => {
   let restore: () => void;
   let roots: Record<string, string>;
+  let build: () => void;
   beforeAll(() => {
     const dir = tempDir("reading");
     roots = Object.fromEntries(
       Object.entries(BUNDLES).map(([name, files]) => [name, makeBundle(files, name)]),
     );
     restore = setIndex(dir, roots);
-    buildIndex(
-      Object.entries(roots).map(([name, root]) => ({
-        name,
-        directory: `local/${name}`,
-        root,
-        source: "",
-        location: name,
-        commit: null,
-        rank: 0,
-      })),
-      path.join(dir, "index.sqlite"),
-    );
+    build = () =>
+      buildIndex(
+        Object.entries(roots).map(([name, root]) => ({
+          name,
+          directory: `local/${name}`,
+          root,
+          source: "",
+          location: name,
+          commit: null,
+          rank: 0,
+        })),
+        path.join(dir, "index.sqlite"),
+      );
+    build();
     fs.rmSync(path.join(roots.shop, "lost.md"));
   });
   beforeEach(() => {
@@ -192,5 +195,16 @@ describe("a page in the reading view", () => {
     expect(reads("outer")).toEqual({ pages: 1, concepts: 0, outlines: 1, files: 3 });
     // The hazard stands in another bundle, which is read once as well.
     expect(reads("far")).toEqual({ pages: 2, concepts: 0, outlines: 2, files: 2 });
+  });
+
+  it("keeps nothing from one request to the next, also when the index is replaced", () => {
+    expect(render("plain")).toContain("Nothing taken in.");
+    const file = path.join(roots.shop, "plain.md");
+    fs.writeFileSync(file, concept("Renamed", '[Part](part.md "embed")'));
+    build();
+    const html = render("plain");
+    expect(html).toContain("Renamed</h1>");
+    expect(html).not.toContain("Nothing taken in.");
+    expect(html).toContain("Whole part.");
   });
 });

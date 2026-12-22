@@ -9,8 +9,8 @@ Decision 104 rules out reading history. Keep page visits, reading
 positions and past searches out of the application. Do not add a
 personal activity log or track changes since a reader's last visit.
 
-Status on 2026-12-22: priority 1 and the first change of priority 2 are
-done. Since the review, three decisions changed what
+Status on 2026-12-22: priority 1, the first change of priority 2 and
+priority 3 are done. Since the review, three decisions changed what
 the plan builds on. Bundles are visible by default (decision 108). MCP can
 serve guests without a key (decision 109). MCP answers carry the web
 address of each page (decision 112).
@@ -23,7 +23,7 @@ the case for further development.
 | --- | --- | --- | --- |
 | [1](#1-restore-all-administrative-settings) | Restore all administrative settings from a backup | Preserve access rules and library settings | Done |
 | [2](#2-speed-up-mcp-browsing) | Speed up MCP browsing | Return short lists quickly, even in large bundles | First change done |
-| [3](#3-reduce-the-work-to-open-a-page) | Reduce the work to open a page | Faster reading and navigation | Medium |
+| [3](#3-reduce-the-work-to-open-a-page) | Reduce the work to open a page | Faster reading and navigation | Done |
 | 4 | Build the index in the background | Keep the viewer responsive during updates | Medium |
 | 5 | Reduce full text search costs | Keep broad searches fast | Medium |
 | 6 | Improve search for readers | Find relevant pages across terms and languages | Medium |
@@ -193,6 +193,34 @@ Extend [the MCP tests](packages/okf-mcp/test/mcp.test.ts) and
 
 ## 3. Reduce the work to open a page
 
+**Done on 2026-12-22.** A request prepares what a page needs once and
+shares it. The rendered content did not change. The old and the new build
+answered 3,079 requests for all 783 pages of the example library, with the
+embeds shown and as links and with every map, with the same markup.
+
+| Page, signed in | Median before | Median after | 95th percentile before | 95th percentile after |
+| --- | ---: | ---: | ---: | ---: |
+| Ordinary page, bundle of 951 pages | 89 ms | 64 ms | 116 ms | 76 ms |
+| Page with 20 embeds, bundle of 951 pages | 272 ms | 202 ms | 316 ms | 241 ms |
+| Ordinary page, bundle of 4,951 pages | 306 ms | 163 ms | 354 ms | 194 ms |
+| Page with 20 embeds, bundle of 4,951 pages | 468 ms | 302 ms | 529 ms | 352 ms |
+
+These are 30 timed requests each after 4 for warm-up, against two
+production builds on one machine with 4 cores and Node.js 22.24, in turn,
+on synthetic bundles. Peak memory was the same, 517 and 513 MB.
+
+| Work of one request, bundle of 4,951 pages | Ordinary, before | Ordinary, after | 20 embeds, before | 20 embeds, after |
+| --- | ---: | ---: | ---: | ---: |
+| Prepared SQL statements | 39 | 29 | 158 | 72 |
+| Reads of all pages of the bundle | 3 | 1 | 3 | 1 |
+| Reads of the outline | 5 | 1 | 5 | 1 |
+| Queries for comments and replies of embeds | 0 | 0 | 40 | 1 |
+| Reads of Markdown files | 3 | 1 | 63 | 21 |
+
+What the rest of the time goes to is not profiled. Each request still
+reads all pages of the bundle once, and its contents list every page. The
+answer has 1.5 MB in the bundle of 4,951 pages. The text below describes the state before.
+
 ### What a single request does today
 
 The [reading route](apps/bundle-viewer/src/app/bundles/%5Bslug%5D/read/%5B%5B...route%5D%5D/page.tsx)
@@ -297,21 +325,21 @@ Use [the comments tests](packages/okf-comments/test/comments.test.ts),
 [the trust tests](packages/okf-index/test/okf-trust.test.ts) and
 [the browser tests](apps/bundle-viewer/e2e/reading-tools.spec.ts).
 
-- [ ] Instrument a normal reading request. Expect one bundle view and
+- [x] Instrument a normal reading request. Expect one bundle view and
   one outline read for the main bundle. Checking the findings count must
   trigger no additional listing of all concepts.
-- [ ] Compare the contents, breadcrumb, position and adjacent links for
+- [x] Compare the contents, breadcrumb, position and adjacent links for
   the first, middle and last pages, an unlisted page and a selected map.
-- [ ] Test no embeds, a repeated embed, two fragments of one page, nested
+- [x] Test no embeds, a repeated embed, two fragments of one page, nested
   embeds, a cycle and a missing source. Check source and resolved modes.
   Verify that a hazard appears once and links to the correct bundle.
-- [ ] For 20 distinct embedded pages, expect one grouped comment query
+- [x] For 20 distinct embedded pages, expect one grouped comment query
   and no reply reads for counters. Compare each count with the previous
   list length for guests with and without access, users and admins.
   Include replies, archived comments and records with older identities.
-- [ ] Read the same address as different visitors, change visibility and
+- [x] Read the same address as different visitors, change visibility and
   replace the index between requests. Verify fresh content and permissions.
-- [ ] Compare median and 95th percentile response times before and after
+- [x] Compare median and 95th percentile response times before and after
   on the same production build configuration. Measure ordinary pages and
   pages with embeds separately. Record query counts and memory use too.
 
@@ -401,7 +429,7 @@ with measurements from those changes.
 
 | Phase | Scope | Estimated effort |
 | --- | --- | --- |
-| 1 | Backups (done), bounded MCP result preparation (done) and repeated reading queries | 2 to 4 days for the whole phase |
+| 1 | Backups (done), bounded MCP result preparation (done) and repeated reading queries (done) | 2 to 4 days for the whole phase |
 | 2 | Background indexing, search costs and load tests | 5 to 10 days |
 | 3 | Hybrid search in the viewer and relevance tests | 5 to 10 days |
 | 4 | Group administrative settings and show system status | 3 to 7 days |
