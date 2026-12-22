@@ -3,7 +3,7 @@ type: Guide
 title: MCP for agents
 description: How an AI agent connects to the OKF Viewer over the Model Context Protocol with an API key of its own, and which tools it gets.
 tags: [mcp, agents, api-key, tools]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T19:15:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T19:35:00Z" }
 ---
 
 # The door for agents
@@ -42,7 +42,7 @@ Seven tools read the library.
 | `list_bundles` | the bundles with title, OKF version, number of pages and conformance |
 | `search` | a ranked shortlist of pages by words, bundle, type and tags, never their whole text |
 | `bundle_overview` | the map of a bundle with its types, tags, findings and folders |
-| `read_page` | a page with its facts, such as type, status, trust tier, review date, replacement, links and sections, or one section alone |
+| `read_page` | a page with its facts, such as type, status, trust tier, review date, replacement, links, related pages and sections, or one section alone |
 | `read_image` | an image of a page, such as a screenshot or a diagram |
 | `recent_changes` | the pages that changed last |
 | `list_findings` | what a bundle does not follow of OKF |

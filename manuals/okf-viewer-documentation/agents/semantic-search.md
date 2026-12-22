@@ -3,7 +3,7 @@ type: Guide
 title: The semantic search
 description: How the search finds pages by meaning, for agents and for readers, and how an admin switches it on.
 tags: [agents, search, semantic, embeddings]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T18:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T19:35:00Z" }
 ---
 
 # Words are not meaning
@@ -35,6 +35,9 @@ same bundle that are close in meaning. It leaves out the pages the text
 links to, the previous and the next page, maps, deprecated pages, and
 copies or translations of the same concept. When no page is close enough,
 nothing stands there.
+
+An agent gets the same pages from `read_page`, under `related`
+([The tools](tools.md#related-pages)).
 
 # Switching it on
 

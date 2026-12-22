@@ -43,10 +43,17 @@ bundle, never on this server.
 \`read_page\` returns the whole file, front matter and body, and the facts
 the server computed: type, status, trust tier, whether the page is due for
 review, its replacement, the pages it links to and that link to it, its
-siblings in the same folder, and the sections of its body. With
+siblings in the same folder, the pages related to it, and the sections of
+its body. With
 \`section\`, the id or the words of a heading, it gives that section alone,
 which keeps the read of a long page small. Follow links and siblings with
 \`read_page\` on the route they name, never by guessing a route.
+
+\`related\` names pages of the same bundle that are close in meaning and
+that the text does not link to. A program chose them, not the author, so
+do not present them as a reference of the page. Read one when the page
+leaves the question open. The list is empty when no page is close enough,
+and also while the server ranks no pages by meaning.
 
 ## Concepts with an id
 

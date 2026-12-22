@@ -104,6 +104,12 @@ export type OkfMcpOptions = {
   comments?: McpComments;
   /** A ranking by meaning beside the full-text search; `search` mixes it in. None when absent. */
   semantic?: McpSemantic;
+  /**
+   * The pages of the same bundle close in meaning to a page, the closest
+   * first, as the application shows them to its readers; `read_page` names
+   * them under `related`. No such field when absent.
+   */
+  related?: (page: PageRow, view: BundleView) => Promise<PageRow[]>;
 };
 
 /**
@@ -149,6 +155,7 @@ search names the bundles, types and tags it knows; with section, read_page gives
 Report the trust tier and the lifecycle in the words the tools give; a deprecated page is outdated. \
 Where read_page lists hazards, name them before any step of the page. \
 Where read_page lists embeds, the page takes in the text of other pages; resolved: true gives it with those texts set in, and a text set in belongs to the page it comes from. \
+Where read_page lists related pages, they are close in meaning and the text does not link them; read one when the page leaves the question open. \
 Where read_page lists images, read_image gives one to look at; do so when the answer depends on what it shows. \
 The skill okf-reading says more. \
 This server brings skills, which are instructions for one kind of task. Take them in the way that fits your program best: as its own skills where it loads them from an MCP server, else as resources under skill:// or with read_skill, which names the skills and every way. \
@@ -585,7 +592,7 @@ export async function createOkfMcpServer(
     {
       title: "Read a page",
       description:
-        "The whole file of a page (front matter and body), with url, its link for people. If changedSinceIndex is true, the indexed facts may be outdated. A null value means the file is unavailable. The facts include kind, type, status, trust tier, due for review, replacement, tags, its links in and out, its siblings in the same folder, the sections of its body, each with a url that opens the page there, under hazards the safety messages that belong to it, the gravest first, under embeds the pages whose text it takes in, and under images the images of the bundle its text shows, each with file, alt text and section; read_image gives one to look at. With section only that section of the body as text, to keep the read small, and url leads to it. With resolved: true also its body with those texts set in, each between two comments that name the file it comes from.",
+        "The whole file of a page (front matter and body), with url, its link for people. If changedSinceIndex is true, the indexed facts may be outdated. A null value means the file is unavailable. The facts include kind, type, status, trust tier, due for review, replacement, tags, its links in and out, its siblings in the same folder, under related up to a few pages of the same bundle close in meaning that its text does not link (empty when none is close enough or the ranking by meaning is not on), the sections of its body, each with a url that opens the page there, under hazards the safety messages that belong to it, the gravest first, under embeds the pages whose text it takes in, and under images the images of the bundle its text shows, each with file, alt text and section; read_image gives one to look at. With section only that section of the body as text, to keep the read small, and url leads to it. With resolved: true also its body with those texts set in, each between two comments that name the file it comes from.",
       inputSchema: pageArgs.extend({
         section: z
           .string()
@@ -614,6 +621,14 @@ export async function createOkfMcpServer(
       // Every page and file of the bundle, read only where an answer needs it.
       let whole: BundleView | null = null;
       const wholeBundle = () => (whole ??= bundleView(b));
+      // The pages close in meaning; the page is answered without them when the ranking fails.
+      const relatedOf = async (of: PageRow) =>
+        ((await options.related?.(of, wholeBundle()).catch(() => null)) ?? []).map((p) => ({
+          route: p.route,
+          title: p.title,
+          description: p.description,
+          url: pageUrl(bundle, p.route),
+        }));
       // The embeds of the page, while the extension is on: what it takes in, and from where.
       const embeds = () => {
         if (!source) return {};
@@ -719,6 +734,7 @@ export async function createOkfMcpServer(
           : null,
         ...linksOf(bundle, page.pageId),
         siblings: siblingsOf(bundle, page.pageId),
+        ...(options.related ? { related: await relatedOf(page) } : {}),
         sections: parts.map(({ id, title, depth }) => ({
           id,
           title,

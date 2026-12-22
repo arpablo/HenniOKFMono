@@ -66,6 +66,7 @@ topic, and its row at the top of the list below.
 
 | Date | Entry | File |
 | --- | --- | --- |
+| 2026-12-22 | MCP names the related pages | [agents](status/agents.md) |
 | 2026-12-22 | plugins without content of hidden bundles | [agents](status/agents.md) |
 | 2026-12-22 | MCP offers the skills of approved plugins | [agents](status/agents.md) |
 | 2026-12-22 | MCP gives the images of a page | [agents](status/agents.md) |
