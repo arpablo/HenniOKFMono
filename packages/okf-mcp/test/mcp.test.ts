@@ -701,10 +701,16 @@ describe("the current protocol", () => {
     const whole = json(await read({}));
     const ids = whole.sections.map((s: { id: string }) => s.id);
     expect(ids).toContain("when-to-use");
-    expect(whole.sections.find((s: { id: string }) => s.id === "steps").title).toBe("Steps");
+    const page = `${BASE}/read/okf-acme-retail/skills/run-on-bq`;
+    expect(whole.url).toBe(page);
+    expect(whole.sections.find((s: { id: string }) => s.id === "steps")).toMatchObject({
+      title: "Steps",
+      url: `${page}#steps`,
+    });
     for (const section of ["when-to-use", "When to use"]) {
       const part = json(await read({ section }));
       expect(part.section).toBe("when-to-use");
+      expect(part.url).toBe(`${page}#when-to-use`);
       expect(part.text.startsWith("## When to use")).toBe(true);
       expect(part.text).not.toContain("## Steps");
     }

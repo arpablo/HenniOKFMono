@@ -4,6 +4,13 @@ What exists and since when, on MCP, descriptions for agents, skills as plugins, 
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-22: MCP links to a section
+
+`read_page` gives each section of a page a `url` that opens the page at its
+heading, and the instructions, the skill `okf-reading` and `/agents.md` tell
+the agent to link it when a statement comes from one section (decision 118,
+determination JD).
+
 ## 2026-12-22: `search` of MCP without a query is faster
 
 Without `query` the tool `search` builds the location, the markers and the

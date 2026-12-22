@@ -666,13 +666,14 @@ The [MCP server](packages/okf-mcp/src/server.ts) already supports
 `read_page` with a section, `recent_changes` with a date, review status,
 replacements and concept references. Since decision 112 every tool that
 names a page also gives its web address as `url`, and the server tells
-agents to link with it. A link to the section is still missing. The opportunity is to make the
+agents to link with it. Since decision 118 each section that `read_page`
+lists has its own `url` too. The opportunity is to make the
 evidence easy to follow in a client and measure how often retrieval
 leads to the right source.
 
 | Step | Work and benefit | Effort |
 | --- | --- | ---: |
-| B1. Verify a citation | The link to the page exists as `url`. Extend it to the selected section when `read_page` is called with one. Include available source, revision and review information in a documented response example. Test the link in one client. A reviewer can go straight to the evidence. | 3 to 5 days, estimated before the page link existed |
+| B1. Verify a citation | The links to the page and to its sections exist as `url`. Include available source, revision and review information in a documented response example. Test the link in one client. A reviewer can go straight to the evidence. | 3 to 5 days, estimated before the page link existed |
 | B2. Measure answer quality | Build a bilingual set of questions with expected sections and cases where the right answer is unknown. Compare lexical and hybrid retrieval, then inspect citations in sample answers. The team can see which retrieval changes help. | 3 to 5 days |
 | B3. Compare sources | Pair passages for one concept, label copies and variants, and link both sources. A reviewer can locate discrepancies and check the publisher's dates. | 4 to 7 days |
 

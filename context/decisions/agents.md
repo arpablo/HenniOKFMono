@@ -254,3 +254,8 @@ On 2026-12-08, confirmed with decision 47:
   request (`baseAddress()`), as in `/llms.txt`, and from the page
   addresses the application configured (`pageHrefOf()`). `/agents.md` has
   the same rule.
+- **JD. Links to a section in MCP** (2026-12-22, unconfirmed). Decision 118.
+  Each entry of `sections` in `read_page` has its `url`, because an agent
+  often reads the whole page and never builds a link itself. With `section`
+  the `url` of the answer leads to that section, and the `url` of an embed
+  to the section it takes in. `uri` stays the address of the whole page.
