@@ -4,6 +4,16 @@ What exists and since when, on the index and its build, the search page, suggest
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-22: MCP searches with tags without reading every hit
+
+Tags are a filter of the full-text search (`SearchFilter.tags`), the
+ranking by meaning asks for its pages in one statement, and a search
+without words reads only the columns it filters by. A search over MCP for a
+word on all 5,000 pages of a synthetic bundle, with a tag on every page,
+took 38 instead of 455 ms, and 73 instead of 1,674 ms with a stand-in for
+the ranking by meaning (one machine). Priority 2 of `Optimierungen.md` is
+done, determination JB. Not measured: the model on the VPS.
+
 ## 2026-12-22: related pages below the text of a page
 
 With `OKF_EMBEDDING_MODEL` a concept names up to three related pages of its

@@ -17,6 +17,8 @@ import { headingId, sections } from "@okfmono/okf/markdown";
 import { bundleHrefOf, pageHrefOf } from "@okfmono/okf-index/config";
 import { bundleView } from "@okfmono/okf-index/view";
 import {
+  type BundleRow,
+  type PageRow,
   bundleFindings,
   edgesFrom,
   edgesTo,
@@ -24,7 +26,7 @@ import {
   extensionOn,
   getPage,
   listBundles,
-  listPages,
+  listPageBriefs,
   outline,
   pageByFile,
   pageByRoute,
@@ -40,10 +42,12 @@ import {
 import { bundleMaps, mapTree } from "@okfmono/okf-index/maps";
 import {
   type Hit,
-  locationOf,
+  type SearchFilter,
+  locationsOf,
   markersOf,
   pageFacts,
-  pageHit,
+  pageHits,
+  rankable,
   replacementOf,
   search,
 } from "@okfmono/okf-index/search";
@@ -292,20 +296,20 @@ export async function createOkfMcpServer(
   };
 
   // The pages under the filters, without words to find: by bundle, then by title.
-  // Every match counts, but only the first `limit` become hits: the location of a
-  // page costs a scan of the full-text table.
+  // Every match counts, but only the first `limit` are read in full, and their
+  // locations together: looking one up scans the full-text table.
   const browse = (
     filter: { bundle?: string; type?: string; tags: string[]; current: boolean },
     limit: number,
   ) => {
-    const hits: ReturnType<typeof hitOf>[] = [];
+    const shown: { page: PageRow; bundle: BundleRow }[] = [];
     let total = 0;
     const at = now();
     const bundles = listBundles()
       .filter((b) => visible(b.slug) && (!filter.bundle || b.slug === filter.bundle))
       .sort((a, b) => a.title.localeCompare(b.title));
     for (const b of bundles) {
-      const pages = listPages(b.slug).filter(
+      const pages = listPageBriefs(b.slug).filter(
         (p) =>
           (!filter.type || (p.kind === "concept" && p.type === filter.type)) &&
           hasTags(p.tags, filter.tags) &&
@@ -313,11 +317,20 @@ export async function createOkfMcpServer(
             (p.statusEffective !== "deprecated" && p.statusEffective !== "unknown")),
       );
       total += pages.length;
-      const free = limit - hits.length;
+      const free = limit - shown.length;
       if (free <= 0) continue;
       pages.sort((x, y) => x.title.localeCompare(y.title));
-      for (const p of pages.slice(0, free)) {
-        const hit: Hit = {
+      shown.push(
+        ...pages.slice(0, free).flatMap((p) => {
+          const page = getPage(b.slug, p.pageId);
+          return page ? [{ page, bundle: b }] : [];
+        }),
+      );
+    }
+    const locations = locationsOf(shown.map((s) => s.page));
+    const hits = shown.map(({ page: p, bundle: b }, i) =>
+      hitOf(
+        {
           bundle: b.slug,
           bundleTitle: b.title,
           pageId: p.pageId,
@@ -325,14 +338,14 @@ export async function createOkfMcpServer(
           href: "",
           kind: p.kind,
           type: p.kind === "concept" ? p.type : null,
-          location: locationOf(p),
+          location: locations[i],
           excerpt: [{ text: p.description ?? "" }],
           markers: markersOf(p, b.usesTrust, at),
           replacementFor: null,
-        };
-        hits.push(hitOf(hit, p.route));
-      }
-    }
+        },
+        p.route,
+      ),
+    );
     return { total, hits };
   };
 
@@ -376,40 +389,27 @@ export async function createOkfMcpServer(
         return result(browse({ bundle, type, tags: wanted, current: current ?? false }, most));
       }
       const semantic = options.semantic;
+      const filter: SearchFilter = {
+        bundle: bundle ?? null,
+        bundles: allowed(),
+        type: type ?? null,
+        tags: wanted,
+        current: current ?? false,
+      };
       const found = search(
         query,
-        {
-          bundle: bundle ?? null,
-          bundles: allowed(),
-          type: type ?? null,
-          current: current ?? false,
-        },
-        // With tags every hit is needed before they narrow it; the fusion takes its share.
-        wanted.length
-          ? Number.MAX_SAFE_INTEGER
-          : semantic
-            ? Math.max(most, FUSION_CANDIDATES)
-            : most,
+        filter,
+        // The fusion takes its share.
+        semantic ? Math.max(most, FUSION_CANDIDATES) : most,
         0,
         now(),
         // An agent sends whole questions, which rarely stand on one page word for word.
         { anyWord: true },
       );
       if (!found) return failure(NO_INDEX);
-      const tagged = (h: { bundle: string; pageId: string }) =>
-        wanted.length === 0 || hasTags(getPage(h.bundle, h.pageId)?.tags, wanted);
-      const lexical = found.hits.filter(tagged);
       const state = semantic?.state() ?? "off";
       // The same filters as the full-text search: no ranking opens a way around them.
-      const mayRank = (b: string, pageId: string) => {
-        if (!visible(b) || (bundle && b !== bundle)) return false;
-        const page = getPage(b, pageId);
-        if (!page || !tagged({ bundle: b, pageId })) return false;
-        if (!type && !current) return true;
-        const facts = pageFacts(page, getBundle(b)?.usesTrust ?? false, now());
-        if (type && (!facts || page.type !== type)) return false;
-        return !(current && (facts?.status === "deprecated" || facts?.status === "unknown"));
-      };
+      const mayRank = rankable(filter, now());
       const close =
         semantic && state === "ready"
           ? await semantic.rank(query, mayRank, FUSION_CANDIDATES).catch(() => null)
@@ -418,8 +418,8 @@ export async function createOkfMcpServer(
         return result({
           mode: found.mode,
           semantic: state === "ready" ? "unavailable" : state,
-          total: wanted.length ? lexical.length : found.total,
-          hits: lexical.slice(0, most).map((h) => hitOf(h)),
+          total: found.total,
+          hits: found.hits.slice(0, most).map((h) => hitOf(h)),
         });
       }
       // Reciprocal rank fusion: a page gets 1 / (60 + rank) from each list that holds it.
@@ -428,20 +428,14 @@ export async function createOkfMcpServer(
       const sums = new Map<string, number>();
       const add = (k: string, rank: number) =>
         sums.set(k, (sums.get(k) ?? 0) + 1 / (RRF_K + rank + 1));
-      lexical.slice(0, FUSION_CANDIDATES).forEach((h, i) => {
+      found.hits.slice(0, FUSION_CANDIDATES).forEach((h, i) => {
         hits.set(key(h), h);
         add(key(h), i);
       });
-      let position = 0;
-      for (const c of close) {
-        // What the index does not hold any more never comes back from a vector.
-        const hit =
-          hits.get(key(c)) ??
-          (mayRank(c.bundle, c.pageId) ? pageHit(c.bundle, c.pageId, c.start, now()) : null);
-        if (!hit) continue;
-        hits.set(key(c), hit);
-        add(key(c), position++);
-      }
+      // What the index does not hold any more never comes back from a vector.
+      const unknown = close.filter((c) => !hits.has(key(c)) && mayRank(c.bundle, c.pageId));
+      for (const h of pageHits(unknown, now())) hits.set(key(h), h);
+      close.filter((c) => hits.has(key(c))).forEach((c, i) => add(key(c), i));
       const order = [...sums].sort(
         (x, y) => y[1] - x[1] || (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0),
       );

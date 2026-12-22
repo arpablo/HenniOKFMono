@@ -252,6 +252,9 @@ describe("with the fixtures in the index", () => {
       { stale: "no" },
       { language: "unknown" },
       { language: "de" },
+      { tags: ["Margin "] },
+      { tags: ["margin", "finance"], type: "Metric" },
+      { tags: ["no such tag"] },
     ];
     for (const filter of filters) {
       const may = rankable(filter, NOW);
@@ -263,6 +266,25 @@ describe("with the fixtures in the index", () => {
     const current = rankable({ current: true }, NOW);
     const legacy = pageByRoute("okf-acme-retail", "metrics/gross-margin-legacy")!;
     expect(current("okf-acme-retail", legacy.pageId)).toBe(false);
+  });
+
+  it("tags narrow the hits before the limit, whatever their spelling", () => {
+    const all = search("margin", {}, 1000, 0, NOW)!;
+    const carries = (h: { bundle: string; pageId: string }) =>
+      getPage(h.bundle, h.pageId)!.tags.some((t) => t.toLowerCase() === "margin");
+    const wanted = all.hits.filter(carries);
+    expect(wanted.length).toBeGreaterThan(1);
+    expect(wanted.length).toBeLessThan(all.total);
+    const tagged = search("margin", { tags: [" MARGIN"] }, 1, 0, NOW)!;
+    expect(tagged).toMatchObject({ total: wanted.length, hits: [wanted[0]] });
+    expect(countHits("margin", { tags: ["margin"] }, NOW)).toBe(wanted.length);
+    // Every tag must stand on the page; an empty list narrows nothing.
+    expect(search("margin", { tags: ["margin", "no such tag"] }, 5, 0, NOW)!.total).toBe(0);
+    expect(search("margin", { tags: [] }, 5, 0, NOW)!.total).toBe(all.total);
+    // "Current only" puts the replacement in place first; then its tags count.
+    const current = search("margin", { tags: ["margin"], current: true }, 50, 0, NOW)!;
+    expect(current.hits.every(carries)).toBe(true);
+    expect(current.hits.some((h) => h.markers.deprecated)).toBe(false);
   });
 
   it("case and diacritics do not matter; the transliteration does", () => {

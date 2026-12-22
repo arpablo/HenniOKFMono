@@ -209,6 +209,15 @@ On 2026-12-08, confirmed with decision 46:
   The findings of fetching count, so a start while a Git host is away builds
   anew once and again when the host is back. Not done: showing the
   old index after an update until the new one is ready.
+- **JB. Tags are a filter of the search** (2026-12-22, unconfirmed).
+  Decision 115, the rest of priority 2. `SearchFilter.tags` narrows before
+  the limit. Pages with any of the words therefore follow only when the
+  tagged pages with every word are fewer than the limit, as without tags,
+  and `mode` and `total` of the MCP tool say so. Before, `mode` said
+  `any-word` even where the tagged pages held every word. The hits and
+  their order stay. `rankable()` reads the pages in one statement at its
+  first question instead of one per page. The schema stays as it is: the
+  locations of an answer share one scan of the full-text table.
 - **JC. Related pages below the text** (2026-12-22, the place chosen by the
   user, the details unconfirmed). Decision 117. Up to
   three concepts of the same bundle, by the cosine of the mean vectors of

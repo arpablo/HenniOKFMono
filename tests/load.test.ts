@@ -6,11 +6,13 @@ import {
   bundleFindings,
   countPageFindings,
   getBundle,
+  listPageBriefs,
   listBundles,
   openIndex,
   pageByRoute,
 } from "@okfmono/okf-index/read";
-import { countHits, search, suggestions } from "@okfmono/okf-index/search";
+import { countHits, pageHits, rankable, search, suggestions } from "@okfmono/okf-index/search";
+import { tagCloud } from "@okfmono/okf-index/tags";
 import { bundleView, pageNavigation } from "@okfmono/okf-index/view";
 import { cleanUp, setIndex, tempDir } from "../test-support/helpers";
 import {
@@ -82,6 +84,19 @@ const OPERATIONS: Record<string, () => void> = {
   "a search that takes any of the words": () =>
     search(`${COMMON} nowhere`, {}, 20, 0, NOW, { anyWord: true }),
   "a search with a facet": () => search(COMMON, { type: TYPE }, 20, 0, NOW),
+  "a search under a tag": () => search(COMMON, { tags: ["all"] }, 20, 0, NOW),
+  "what a ranking by meaning may choose": () => {
+    const may = rankable({ tags: ["all"], type: TYPE, current: true }, NOW);
+    for (const p of listPageBriefs("large")) may("large", p.pageId);
+  },
+  "the hits of a ranking by meaning": () =>
+    pageHits(
+      listPageBriefs("large")
+        .slice(0, 20)
+        .map((p) => ({ bundle: "large", pageId: p.pageId, start: 0 })),
+      NOW,
+    ),
+  "the tags of the library": () => tagCloud(),
   "a later page of the hits": () => search(COMMON, {}, 20, 40, NOW),
   "a count for a wider search": () => countHits(COMMON, {}, NOW),
   "the suggestions of the search field": () => suggestions("page"),
