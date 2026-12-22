@@ -268,3 +268,9 @@ On 2026-12-08, confirmed with decision 41:
   `okf`, `okf-scp`, `okf-sources`, `okf-index` and `okf-mcp` name their
   file extension; the packages of the website do not need it. All steps
   read one made-up bundle, the Team Handbook in `tutorial/handbook/`.
+- **JP. How the wiki of the tutorial writes** (2026-12-22, unconfirmed).
+  Decision 127. The packages stay readers, writing is code of the wiki. It
+  writes to the bundle `handbook` only. A proposal is a file in
+  `.data/proposals/` with the text before and after; accepting it fails when
+  the page changed since. An accepted page has the agent as `generated.by`
+  (`process:<user name>`) and the admin as a further `verified` entry. The model runs at the agent.

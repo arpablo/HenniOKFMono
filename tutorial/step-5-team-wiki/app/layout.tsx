@@ -35,8 +35,9 @@ export default async function Layout({ children }: { children: ReactNode }) {
                     className="okf-input"
                   />
                 </form>
-                <nav aria-label="Wiki" className="ml-auto flex gap-x-6 text-okf-ink">
+                <nav aria-label="Wiki" className="ml-auto flex flex-wrap gap-x-6 text-okf-ink">
                   <Link href="/comments">Comments</Link>
+                  {can(who.role, "moderate") && <Link href="/proposals">Proposals</Link>}
                   {can(who.role, "users") && <Link href="/users">Users</Link>}
                   <Link href="/account">{who.name}</Link>
                 </nav>

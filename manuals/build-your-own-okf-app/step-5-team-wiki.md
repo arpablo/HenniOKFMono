@@ -1,16 +1,17 @@
 ---
 type: Tutorial
 title: Step 5, a wiki for the team
-description: Accounts with roles, comments on every passage, and agents that read and answer over the network with a key of their own.
+description: Accounts with roles, comments on every passage, and an agent that proposes new versions of pages for an admin to accept.
 tags: [tutorial, accounts, roles, comments, mcp]
-generated: { by: claude-code/2.1.356, at: "2026-12-22T23:10:00Z" }
+generated: { by: claude-code/2.1.356, at: "2026-12-22T23:40:00Z" }
 ---
 
 # What you get
 
 Until now the wiki had one reader, you. Now the team comes in. Everybody
 signs in, comments a passage and answers the others. An agent gets an
-account too and takes part over the network.
+account too and takes part over the network. It turns a comment into a new
+version of the page, and an admin accepts or rejects it.
 
 Three packages join. `@okfmono/okf-accounts` keeps the accounts,
 `@okfmono/okf-comments` the comments, and `@okfmono/okf-next` brings the
@@ -138,11 +139,16 @@ computer. Now it can call the website, and so can an agent on another
 computer. The route `app/mcp/route.ts` serves the same tools:
 
 ```ts
-export const { GET, POST, DELETE } = mcpRoute({ ...WIKI, prepare: openAccounts });
+export const { GET, POST, DELETE } = mcpRoute({
+  ...WIKI,
+  prepare: openAccounts,
+  tools: registerProposeTool,
+});
 ```
 
 Because the agent has an account now, it also gets tools for comments. It
-lists them, reads one and answers it.
+lists them, reads one and answers it. `tools` adds a tool of the wiki, which
+the next section explains.
 
 Create an account with the role agent on the page Users and then a key for
 it. The key appears once. Put it into a variable and connect Claude Code:
@@ -155,16 +161,64 @@ If the wiki of step 4 is still connected under this name, remove it first
 with `claude mcp remove team-wiki`. Whoever has the key acts as the agent.
 An admin can revoke it at any time.
 
+# Let the agent propose
+
+Nothing so far has changed a page. The packages only read, and that stays
+so. Writing belongs to your application, in `src/proposals.ts`, and it
+follows three rules:
+
+1. The wiki writes to one bundle only, the Team Handbook.
+2. The agent never writes a page. It leaves a proposal, and an admin decides.
+3. A page that somebody changed in the meantime is not overwritten.
+
+The agent gets the tool `propose_page`. It takes the page, the new text, a
+reason and the number of the comment that asked for the change. `propose()`
+puts all of it into a file in `.data/proposals/`, together with the text the
+page has now.
+
+The page `/proposals` shows an admin the difference line by line.
+
+![A proposal with the lines that go and the lines that come](images/step-5-proposal.png)
+
+With "Accept" the wiki compares the page with the text the agent saw:
+
+```ts
+  if (source.body !== proposal.before) {
+    throw new Error("The page has changed since. Reject the proposal and ask for a new one.");
+  }
+```
+
+Then it writes the new text. The front matter records who did what. The
+agent wrote the text and the admin checked it:
+
+```ts
+  const generated = { by: `process:${proposal.agent}`, at: proposal.created };
+  let text = setKeys(source.raw, { generated });
+  text = appendVerified(text, { by: `human:${admin}`, at: now });
+```
+
+`setKeys()` and `appendVerified()` come from `@okfmono/okf`. They work on
+text and give text back, and every other line stays as it was.
+
+So the page carries the badge "Human-reviewed", and its provenance names
+both. The log of the bundle gets a line too. At the end the wiki reads the
+bundle again, answers the comment and archives it.
+
+The language model runs at the agent, not in the wiki. The wiki needs no
+key for a model and works with any agent that speaks MCP.
+
 # Try it
 
 Create an account for a colleague and sign in with it in a second browser.
 Comment a paragraph of the page "Rolling back". Then ask the agent:
 
 ```text
-Are there open comments in the team wiki? Answer the one about rolling back.
+Are there open comments in the team wiki? Propose a new text where one asks for it.
 ```
 
-The answer stands below the comment, with the name of the agent.
+Open "Proposals" as admin, accept the new text and look at the page. The
+handbook lies in the repository, so `git diff tutorial/handbook` shows what
+the wiki wrote, and `git restore tutorial/handbook` takes it back.
 
 To open the wiki to the team, give it an address with HTTPS and name it in
 the variable `OKF_URL`, such as `https://<subdomain>.<domain>`. The sign-in

@@ -4,12 +4,19 @@ What exists and since when, on the bundles of `manuals/`, articles, screenshots,
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-22: the tutorial, the proposals of step 5
+
+An agent proposes a new text for a page of the Team Handbook with the tool
+`propose_page`, an admin accepts or rejects it at `/proposals`
+(determination JP). The wiki writes the page, its provenance and the log.
+`OkfMcpOptions` got `tools`, with which an application adds its own tools to
+`mcpRoute()`. Open: reference pages and cover images.
+
 ## 2026-12-22: the tutorial, step 5 without proposals
 
 The chapter `step-5-team-wiki` and its code: accounts with roles, comments
 and the route `/mcp` with keys, on the pages and routes of
-`@okfmono/okf-next`. Only signed-in accounts read. Open: the agent proposes
-new versions of pages and an admin accepts them.
+`@okfmono/okf-next`. Only signed-in accounts read.
 
 ## 2026-12-22: the tutorial, step 4
 

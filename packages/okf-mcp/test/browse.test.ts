@@ -56,6 +56,11 @@ const handler = createOkfMcpHandler({
   now: () => new Date("2026-06-15T12:00:00Z"),
   bundles: () => allowed,
   identify: async () => ({ id: "a", username: "agent", via: "apiKey", mayUseMcp: true }),
+  tools: (server, caller) => {
+    server.registerTool("who_am_i", { description: "An own tool of the application." }, () => ({
+      content: [{ type: "text", text: caller?.username ?? "guest" }],
+    }));
+  },
 });
 
 type Found = {
@@ -225,6 +230,18 @@ describe("search without a query", () => {
       expect(h.uri).toBe(pageUri("gamma", h.route));
       expect(h.url).toBe(`${BASE}/read/gamma/${h.route}`);
     }
+  });
+
+  it("the own tools of the application stand beside those of the package", async () => {
+    const client = new Client({ name: "test", version: "1" });
+    await client.connect(
+      new StreamableHTTPClientTransport(new URL("http://localhost/api/mcp"), {
+        fetch: (input, init) => handler.fetch(new Request(input, init)),
+      }),
+    );
+    const answer = await client.callTool({ name: "who_am_i", arguments: {} });
+    await client.close();
+    expect(answer.content).toEqual([{ type: "text", text: "agent" }]);
   });
 });
 

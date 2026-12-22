@@ -103,6 +103,12 @@ export type OkfMcpOptions = {
   findingText?: (text: string) => string;
   /** The comments of the application, for the account of a request; no comment tools when absent. */
   comments?: McpComments;
+  /**
+   * Registers the own tools of the application, for the account of a request;
+   * null for a request without one. They stand beside those of the package,
+   * so their names must differ.
+   */
+  tools?: (server: McpServer, caller: McpCaller | null) => void;
   /** A ranking by meaning beside the full-text search; `search` mixes it in. None when absent. */
   semantic?: McpSemantic;
   /**
@@ -1060,6 +1066,8 @@ export async function createOkfMcpServer(
       pageUri,
       pageUrl,
     });
+
+  options.tools?.(server, caller);
 
   // The same skills in every way a client may take them: `read_skill` names the ways.
   const skills = await skillCatalog(options.skills, options.liveSkills?.());
