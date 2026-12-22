@@ -11,7 +11,7 @@ personal activity log or track changes since a reader's last visit.
 
 Status on 2026-12-22: priorities 1 to 6, 8 and 9 are done. Decision 118 settles
 the rest: section links in MCP and a check command are built, and
-priority 10 waits for a consumer.
+priority 10 is dropped (decision 127).
 
 Since the review, three decisions changed what the plan builds on.
 Bundles are visible by default (decision 108). MCP can serve guests
@@ -32,7 +32,7 @@ the case for further development.
 | [6](#6-improve-search-for-readers) | Improve search for readers | Find relevant pages across terms and languages | Done |
 | [8](#8-group-administrative-tasks) | Group administrative tasks | Find settings and diagnose problems faster | Done |
 | [9](#9-extend-browser-and-load-tests) | Extend browser and load tests | Catch regressions before deployment | Done |
-| [10](#10-prepare-packages-for-external-use) | Prepare packages for external use | Let other applications reuse the reader and components | Large, waits for a consumer |
+| [10](#10-prepare-packages-for-external-use) | Prepare packages for external use | Let other applications reuse the reader and components | Dropped, decision 127 |
 
 ## What the measurements show
 
@@ -610,7 +610,8 @@ by topic while retaining stable decision references.
 
 ## 10. Prepare packages for external use
 
-**Waits for a consumer since 2026-12-22** (decision 118). A trial packed
+**Dropped on 2026-12-22** (decision 127): the packages are used in this
+repository only, and an own application is built in a clone of it. A trial packed
 the reading core and the profile and installed them outside the workspace.
 Node.js 22 refused them, because it strips no types below `node_modules`.
 Bundled with esbuild they read all 22 bundles of this repository. A

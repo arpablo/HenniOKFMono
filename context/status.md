@@ -45,7 +45,7 @@ topic, and its row at the top of the list below.
   again, a Git address of the viewer is not built. Delivering a skill
   over MCP is open.
 - A dark variant of the tokens.
-- Publishing the packages to a registry.
+- The tutorial: steps 2 to 5 (decision 127).
 - Search: stemming was measured and brings little (determination IW).
 - Accounts: passkeys are tested only with a virtual authenticator of
   Chromium; no sign-in
@@ -66,6 +66,7 @@ topic, and its row at the top of the list below.
 
 | Date | Entry | File |
 | --- | --- | --- |
+| 2026-12-22 | the tutorial, step 1 | [documents](status/documents.md) |
 | 2026-12-22 | MCP comments on a section | [agents](status/agents.md) |
 | 2026-12-22 | an agent connects itself, `/connect.md` | [agents](status/agents.md) |
 | 2026-12-22 | MCP names the related pages | [agents](status/agents.md) |

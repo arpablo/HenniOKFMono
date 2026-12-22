@@ -790,12 +790,13 @@ describe("the folders in the data directory", () => {
 
 // Reading every example bundle takes seconds on a slow machine.
 describe("the examples", { timeout: 30_000 }, () => {
-  it("are one library of twenty-one bundles in five folders, the bundles of the repository among them", async () => {
+  it("are one library of twenty-three bundles in five folders, the bundles of the repository among them", async () => {
     process.env.OKF_LIBRARY = path.join(__dirname, "../../../examples/library.json");
     process.env.OKF_DATA = tempDir("bundle-viewer-examples");
     const state = await currentLibrary();
     expect(state.errors).toEqual([]);
     expect(state.bundles.map((b) => b.slug).sort()).toEqual([
+      "build-your-own-okf-app",
       "faulty-okf",
       "faulty-okf-no-index",
       "faulty-scp",

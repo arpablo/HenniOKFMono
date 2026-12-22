@@ -259,3 +259,12 @@ On 2026-12-08, confirmed with decision 41:
   sharp, which Next.js brings along, as PNG with a palette (about 3 MB for
   163 pictures). Folded safety messages are shown by setting the
   attributes the component would set.
+- **JO. How the tutorial is laid out** (2026-12-22, unconfirmed). Decision
+  127. The code lies in `tutorial/`, one workspace per step, apart from
+  `apps/`, where the applications in use and those of a reader live. A
+  chapter has the name of its step and quotes only code that stands there;
+  a test compares them. The command line runs TypeScript with Node.js 22.18
+  directly, without a build. For this the relative imports of
+  `packages/okf` name their file extension; the packages of later steps
+  follow with their step. All steps read one made-up bundle, the Team
+  Handbook in `tutorial/handbook/`.

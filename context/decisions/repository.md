@@ -61,6 +61,15 @@ On 2026-12-06:
     in MCP and a command that checks a bundle. Publishing the packages and
     comparing copies wait until someone needs them. Determinations JD
     and JE.
+127. **The packages stay in this repository, with a tutorial for own
+    applications** (2026-12-22). The user first agreed to build the packages
+    ready for npm and then decided to use them in this repository only:
+    whoever wants an application of their own clones it and builds there. A
+    new bundle, "Build your own OKF app", shows in five steps how one
+    application grows: a command line that checks a bundle, one that
+    searches, a website, access for agents over MCP, and a small team wiki
+    in which an agent proposes new versions of pages from the comments. The
+    code of every step lies runnable in the repository. Determination JO.
 
 ## Determined by Claude, confirmed
 

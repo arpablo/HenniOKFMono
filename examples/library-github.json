@@ -71,7 +71,8 @@
         "okf-viewer-documentation",
         "okf-structured-concept-profile",
         "okf-viewer-extensions",
-        "okf-ui-components"
+        "okf-ui-components",
+        "build-your-own-okf-app"
       ]
     }
   ]

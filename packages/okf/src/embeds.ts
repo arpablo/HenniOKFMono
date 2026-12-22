@@ -1,9 +1,9 @@
 import type { Definition, Heading, Nodes, Paragraph } from "mdast";
 import { toString } from "mdast-util-to-string";
-import { cycles } from "./cycles";
-import type { FindingCode, LocalFinding } from "./findings";
-import { bodyWithoutTitle, parseBody, sections } from "./markdown";
-import { resolve, type BundleFiles } from "./resolve";
+import { cycles } from "./cycles.ts";
+import type { FindingCode, LocalFinding } from "./findings.ts";
+import { bodyWithoutTitle, parseBody, sections } from "./markdown.ts";
+import { resolve, type BundleFiles } from "./resolve.ts";
 
 /**
  * Embeds: a page takes in the text of another concept of its bundle. An

@@ -1,4 +1,4 @@
-import { type ExtensionType, extensionType } from "./extension-types";
+import { type ExtensionType, extensionType } from "./extension-types.ts";
 
 /**
  * The register of the extensions: what a reader does beyond plain OKF, each
