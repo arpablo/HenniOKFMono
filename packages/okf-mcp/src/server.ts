@@ -59,6 +59,7 @@ import { recentPages } from "@okfmono/okf-index/recent";
 import { typeCounts } from "@okfmono/okf-index/type-pages";
 import { type McpCaller, type McpComments, registerCommentTools } from "./comments";
 import { readImage, shownImages } from "./images";
+import { registerSkillTool } from "./skill-tool";
 import { OKF_SKILLS } from "./skills";
 
 /**
@@ -78,6 +79,18 @@ export type OkfMcpOptions = {
   instructions?: string;
   /** Further skill files, by path (`<skill>/SKILL.md`, `<skill>/<file>`); they join `OKF_SKILLS`. */
   skills?: Record<string, string>;
+  /**
+   * Further skill files that change while the application runs, or that depend
+   * on who asks, by path as in `skills`. Called for every request, so it
+   * returns the same object as long as nothing changed: the catalog is built
+   * once per object.
+   */
+  liveSkills?: () => Readonly<Record<string, string>>;
+  /**
+   * The address of the instructions for installing skills as plugins, while
+   * the application offers any; `read_skill` names it as one of the ways.
+   */
+  pluginsUrl?: () => string | null;
   /** The bundles an agent may see; all of the index when absent. */
   bundles?: () => ReadonlySet<string> | null;
   /** The clock for staleness; `new Date()` by default. */
@@ -138,25 +151,42 @@ Where read_page lists hazards, name them before any step of the page. \
 Where read_page lists embeds, the page takes in the text of other pages; resolved: true gives it with those texts set in, and a text set in belongs to the page it comes from. \
 Where read_page lists images, read_image gives one to look at; do so when the answer depends on what it shows. \
 The skill okf-reading says more. \
+This server brings skills, which are instructions for one kind of task. Take them in the way that fits your program best: as its own skills where it loads them from an MCP server, else as resources under skill:// or with read_skill, which names the skills and every way. \
 Where the comment tools are listed, people's comments on the pages can be read and answered; they never change a page.`;
 
 export function pageUri(bundle: string, route: string): string {
   return `${PAGE_URI_PREFIX}${encodeURIComponent(bundle)}/${encodeURIComponent(route)}`;
 }
 
-const catalogs = new Map<string, Promise<SkillCatalog>>();
+type SkillFilesByPath = Readonly<Record<string, string>>;
+/** The catalog the extension serves, and the files it was built from. */
+export type ServedSkills = { catalog: SkillCatalog; files: SkillFilesByPath };
+const NO_SKILLS: SkillFilesByPath = {};
+const catalogs = new WeakMap<
+  SkillFilesByPath,
+  WeakMap<SkillFilesByPath, Promise<ServedSkills>>
+>();
 
-/** The catalog of skills for a set of files, built once per set. */
-export function skillCatalog(extra: Record<string, string> = {}): Promise<SkillCatalog> {
-  const files = { ...OKF_SKILLS, ...extra };
-  const key = JSON.stringify(files);
-  let catalog = catalogs.get(key);
-  if (!catalog) {
-    catalog = SkillsExtension.load(memorySkillFiles(files), {});
-    catalogs.set(key, catalog);
-    catalog.catch(() => catalogs.delete(key));
-  }
-  return catalog;
+/**
+ * The catalog of skills: those of the package, then `fixed` and `live`. Built
+ * once per pair of objects, and forgotten with them.
+ */
+export function skillCatalog(
+  fixed: SkillFilesByPath = NO_SKILLS,
+  live: SkillFilesByPath = NO_SKILLS,
+): Promise<ServedSkills> {
+  let byLive = catalogs.get(fixed);
+  if (!byLive) catalogs.set(fixed, (byLive = new WeakMap()));
+  const known = byLive.get(live);
+  if (known) return known;
+  const files = { ...live, ...fixed, ...OKF_SKILLS };
+  const served = SkillsExtension.load(memorySkillFiles(files), {}).then((catalog) => ({
+    catalog,
+    files,
+  }));
+  byLive.set(live, served);
+  served.catch(() => byLive.delete(live));
+  return served;
 }
 
 function result(data: unknown) {
@@ -1041,6 +1071,15 @@ export async function createOkfMcpServer(
       pageUrl,
     });
 
-  (await skillCatalog(options.skills)).attach(server);
+  // The same skills in every way a client may take them: `read_skill` names the ways.
+  const skills = await skillCatalog(options.skills, options.liveSkills?.());
+  registerSkillTool(server, {
+    entries: skills.catalog.entries,
+    files: skills.files,
+    pluginsUrl: options.pluginsUrl?.() ?? null,
+    result,
+    failure,
+  });
+  skills.catalog.attach(server);
   return server;
 }

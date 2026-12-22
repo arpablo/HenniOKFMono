@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: The tools
-description: Every tool of the MCP server, for reading, images, concepts with an id, hazards, embeds and comments, with the resource and the skill.
+description: Every tool of the MCP server, for reading, images, concepts with an id, hazards, embeds and comments, with the resource and the skills.
 tags: [agents, mcp, tools, reference]
 generated: { by: claude-code/2.1.353, at: "2026-12-22T19:15:00Z" }
 ---
@@ -21,13 +21,14 @@ tool does a whole step. Here is every one of them.
 | `bundle_overview` | the map of a bundle: title, description, OKF version, profile, the number of pages and concepts, the types and tags with their counts, the findings per severity and the conformance, the number of maps and hazards, and the folders and pages in reading order with their routes |
 | `read_page` | the whole file of a page with its facts: kind, type, status, trust tier, due for review, replacement, tags, links in and out, `siblings` (the other pages of its folder), `sections` (the headings of its body with id, words and depth), and for a concept with an id its `concept` (see below), `hazards`, the hazards that belong to the page, each with level, title, description and route, and `embeds`, the pages whose text the page takes in, and `images`, the images its text shows (see below). With `section`, the id or the words of a heading, `text` holds only that section. With `resolved: true` also `resolved`, the body with those texts set in |
 | `read_image` | one image of a page to look at, by its `bundle` and `file` |
+| `read_skill` | the skills of the server and the ways to take them, or with `skill` one of them |
 | `recent_changes` | the pages changed last, by `generated.at` or the `timestamp` in its place, the latest first, of every bundle or one, with `since` and at most 50 pages |
 | `list_findings` | what a bundle does not follow of OKF or of the profile: per finding the code, severity, rule, file, route, line and text, narrowed by `severity`, `code` or `route` |
 | `find_concept` | every page that carries a concept id, in every bundle, the highest revision first |
 | `bundle_maps` | the maps of a bundle with their entries in order and nested |
 | `bundle_hazards` | the hazards of a bundle, the gravest first, each with its level and the pages it applies to |
 
-These ten tools only read. A page is addressed by the slug of its bundle and
+These eleven tools only read. A page is addressed by the slug of its bundle and
 its **route**, as `search` and `bundle_overview` give it; the start page
 of a bundle has the empty route.
 
@@ -110,10 +111,15 @@ So an API key does not only read: with `comment_on_page` and
 account, and its name stands at them. It never changes a page.
 Archiving and reopening are left to an admin; no tool does them.
 
-# The resource and the skill
+# The resource and the skills
 
 Each page is also a resource `okf://page/<bundle>/<route>` with the
 Markdown file. The tools give this address as `uri`. Only an MCP client can
 open it, so an answer for a person uses `url` instead. The server brings the skill **okf-reading**, which says how
 to find, read and cite pages, report trust, and take part in the
 comments.
+
+The skills of the approved plugins are there as well, without installing a
+plugin. The tool `read_skill` names every skill and the ways to take it.
+With `skill` it gives the instructions, and with `file` one of the
+references ([Skills over MCP](plugins.md#skills-over-mcp)).

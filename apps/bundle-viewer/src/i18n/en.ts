@@ -151,7 +151,7 @@ export const en = {
     texts: {
       maps: "A page of the type OKF-Map gives the pages of its bundle another order than the folders. The viewer offers it as a table of contents.",
       skills:
-        "Pages of the types OKF-Skill and OKF-Plugin hold instructions for an agent. The viewer offers them as plugins for Claude Code and Codex.",
+        "Pages of the types OKF-Skill and OKF-Plugin hold instructions for an agent. The viewer offers them as plugins for Claude Code and Codex, and as skills over MCP.",
       hazards:
         "A page of the type OKF-Hazard is a safety message. The viewer shows it as a box with its signal word, on its own page and on every page it belongs to. Blocks of the language warning in a text become such boxes too.",
       embeds:
@@ -530,7 +530,7 @@ export const en = {
   releases: {
     title: "Plugin releases",
     notice:
-      "Approval publishes the exact files shown here. Review each skill and its references before publishing.",
+      "Approval publishes the exact files shown here, as a plugin and as skills over MCP. Review each skill and its references before publishing.",
     pending: "Candidates for review",
     current: "Release status",
     saved: "Change saved.",

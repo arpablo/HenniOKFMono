@@ -65,6 +65,14 @@ The rules for entries and the list of all of them are in
     MCP cannot do yet and said yes to starting with the images: an agent
     saw only the link to an image in the text, never the screenshot or
     the diagram. Determination JG.
+120. **Skills over MCP too** (2026-12-22). The user: "Mach erst 2 mit den
+    skills. Wenn der Client es unterstützt, biete die skills auch über mcp
+    an." The skills of approved plugins are served over `/mcp` beside the
+    plugins, which stay as they are. Determination JH.
+121. **The client chooses its way to the skills** (2026-12-22). The user:
+    "Biete dem Client an, die für ihn beste Integration zu nutzen. Zeige
+    ihm was du liefern kannst. Er kann das ja dann selbst entscheiden."
+    Determination JI.
 
 ## Determined by Claude, confirmed
 
@@ -264,6 +272,30 @@ On 2026-12-08, confirmed with decision 47:
   often reads the whole page and never builds a link itself. With `section`
   the `url` of the answer leads to that section, and the `url` of an embed
   to the section it takes in. `uri` stays the address of the whole page.
+- **JI. The tool `read_skill`** (2026-12-22, unconfirmed). Decision 121,
+  which replaces "no tool imitates it" of JH. The server does not guess the
+  client by its name or its capabilities: every client gets the extension,
+  the resources and the tool, and the answer of the tool without arguments
+  names these ways and the plugin. One tool and not three (decision 81). Its
+  description names at most 20 skills with 160 characters each, so that a
+  model knows when to read one. The instructions of the server and
+  `/agents.md` name the ways too. The plugin is named only while the reader
+  sees one, with the word to ask the user before installing. Codex 0.179.0
+  read the resource and called the tool through its app server; its own list
+  of skills did not hold them.
+- **JH. Which skills MCP serves** (2026-12-22, unconfirmed). Decision 120.
+  Through the Skills extension of MCP (`io.modelcontextprotocol/skills`,
+  SEP-2640), which the server declared already for `okf-reading`: a client
+  that knows it asks for the skills. For the others see JI. Only the files an admin approved are served, byte for
+  byte as in the archive, never the page as it is now: a skill is an
+  instruction, so the approval counts here too, and there is no second
+  switch. The address is `skill://plugins/<plugin>/<skill>/SKILL.md`. A
+  deprecated plugin is left out, since its successor is served. A skill in
+  several plugins is served once, from the plugin approved last, because a
+  client names a skill by server and name only. A skill is left out while its
+  bundle or that of a reference is hidden from the reader, and a request
+  without a key gets those a guest may see. With the extension Skills and
+  plugins off there are none.
 - **JG. The tool `read_image`** (2026-12-22, unconfirmed). Decision 119.
   `read_page` names the images and does not carry them, since an image
   costs a model far more than its link and most answers need none.

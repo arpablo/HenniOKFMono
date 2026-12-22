@@ -74,6 +74,8 @@ Nothing is offered by itself. As an admin you open **Settings**,
 **Extensions**, **Plugin releases**, read the files of a candidate and
 approve it. The page **Plugins** then lists it with the commands for
 your address. An approved plugin needs no account.
+An agent connected over MCP can take the approved skills from there
+([Skills over MCP](../agents/plugins.md#skills-over-mcp)).
 
 ![The page Plugins](../images/plugins.png)
 

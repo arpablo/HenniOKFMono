@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Skills as plugins
-description: How the skills of a bundle become plugins for Claude Code and Codex, how an admin approves them, and how an agent loads one.
+description: How the skills of a bundle become plugins for Claude Code and Codex, how an admin approves them, and how an agent loads one or takes the skills over MCP.
 tags: [agents, plugins, skills, claude-code, codex]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T19:15:00Z" }
 ---
 
 # Instructions that travel
@@ -140,6 +140,37 @@ directory. Keep that folder while Codex uses the marketplace.
 
 Then enter `/plugins` in Codex, choose the marketplace and install the
 plugin.
+
+# Skills over MCP
+
+An agent that is connected over MCP ([Connecting an agent](connecting.md))
+can do without the plugin. The viewer offers the skills of the approved
+plugins there, with their references, beside its own skill `okf-reading`.
+It names every way to them, and the agent takes the one that fits its
+program best.
+
+| Way | What the agent does | Fits |
+| --- | --- | --- |
+| skills of the program | nothing, the program lists them beside its own | a program that knows the MCP extension `io.modelcontextprotocol/skills` |
+| resources | reads `skill://plugins/<plugin>/<skill>/SKILL.md` and the references beside it | a program that reads resources of an MCP server |
+| the tool `read_skill` | asks for the list, then for one skill | every program with tools |
+| the plugin | installs it, after asking you | skills that stay without the server |
+
+Claude Code takes the first way from version 2.1.331 on, according to
+[its documentation](https://code.claude.com/docs/en/skills). This is
+tested with the client of the MCP SDK and not yet with Claude Code. Codex
+0.179.0 does not list the skills beside its own. It reads them as
+resources and with the tool, which was tried without a conversation.
+
+* Only approved versions are offered. A new approval replaces the old
+  version, and a withdrawn plugin takes its skills along.
+* A plugin with a successor is left out, because the successor is offered.
+* A skill that stands in several plugins comes once, from the plugin
+  approved last.
+* The agent gets the skills of the bundles its account may see. With
+  `OKF_MCP_PUBLIC=true` an agent without a key gets those a guest may see.
+
+With the plugin and MCP together the agent may list a skill twice.
 
 # Updates
 
