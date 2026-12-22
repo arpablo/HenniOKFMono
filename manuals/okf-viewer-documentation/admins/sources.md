@@ -3,7 +3,7 @@ type: Guide
 title: Sources
 description: Where bundles come from, Git repositories, directories and zip files, and tokens for private repositories.
 tags: [admins, sources, git, tokens]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T14:15:00Z" }
 ---
 
 # Where your bundles live
@@ -56,5 +56,8 @@ the environment of the container, never into the browser:
 # When a change shows
 
 The viewer looks every 60 seconds (`OKF_REFRESH_SECONDS`) whether a
-source changed, and builds the index anew if so. **Read now** under
+source changed, and builds the index anew if so. It does this in the
+background. Until the new index is ready, everyone reads the last version,
+so in a large library the first visitor after a change may still see the
+old text. **Read now** under
 **Status** reads at once ([Status and reading anew](status.md)).

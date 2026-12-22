@@ -447,3 +447,14 @@ bundles moved an embed in `mcp.test.ts` from line 21 to line 22. Run
 `bundle` and `page_id` are `UNINDEXED` in the FTS5 table `search`. Each
 call of `locationOf()` therefore reads the table up to the page. Call it
 for the pages an answer shows, never for every match of a filter.
+
+## 2026-12-22. A worker thread in Next.js and in Vitest
+
+- Turbopack bundles a thread from `new Worker(new URL("./x.ts",
+  import.meta.url))` of `node:worker_threads`, also into the standalone
+  output. The call must have this form. Checked with Next.js 16.5.0.
+- In Vitest such a thread does not run, because Node does not resolve the
+  imports of the TypeScript sources. `test-support/build-in-process.ts`
+  builds in the process of the test, the browser tests run the thread.
+- A test that moves the clock past the interval takes its base time after
+  the first reading, which itself takes a while.

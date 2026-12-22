@@ -3,6 +3,18 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-22: the index is built in the background
+
+A worker thread builds the index (`index-builder.ts` and `index-worker.ts`
+in `apps/bundle-viewer/src/lib/`). Readers get the last version until the
+new one is in place, and wait at most half a second for a look at the
+sources. The index, the sources and the state change together. An action
+of the admin and "Read now" wait for the new version. During the rebuild
+of a synthetic bundle of 5,000 pages the longest request for a reading page
+took 1.3 s instead of 7.9 s (one machine). First step of priority 4 of
+`Optimierungen.md`, decision 115, determination IQ. Open: the progress on
+the status page, a valid index reused at a start.
+
 ## 2026-12-22: a page opens with less work
 
 A request reads each bundle, its outline and each file once

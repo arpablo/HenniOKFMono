@@ -2,7 +2,6 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import type { Finding } from "@okfmono/okf/findings";
-import { buildIndex } from "@okfmono/okf-index/build";
 import { scheduleSemantic } from "./semantic";
 import { adoptPlaces } from "@okfmono/okf-comments/adopt";
 import { configureIndex } from "@okfmono/okf-index/config";
@@ -20,6 +19,7 @@ import { bundleAddress, mediaAddress, pageAddress } from "./addresses";
 import { type Config, readConfig } from "./config";
 import { extensionsKey, readExtensions } from "./extensions";
 import type { Folder } from "./folders";
+import { type IndexBuilder, buildInWorker } from "./index-builder";
 import { type LibraryFile, parseLibraryFile } from "./library-file";
 import { forgetSeeded, readStoredText, seededAtStart } from "./store";
 
@@ -30,9 +30,17 @@ import { forgetSeeded, readStoredText, seededAtStart } from "./store";
  * (seeded from the library file, `store.ts`) and the sources
  * again through `@okfmono/okf-sources`. When the list of sources or the
  * version of one of them changed, or the admin switched an extension
- * (`extensions.ts`), the index is built anew into a new file
- * and moved into place; a change of the folders or the title needs no new
- * index. When the library file cannot be read or is not a JSON object with
+ * (`extensions.ts`), a thread builds the index anew into a new file
+ * (`index-builder.ts`), which is then moved into place; a change of the
+ * folders or the title needs no new index.
+ *
+ * Readers do not wait for a long reading: a request waits a moment
+ * (`WAIT_MS`) and then gets the last version. The index, the sources it was
+ * built from and the state change together, so that a reader never gets
+ * the bundles of one version with the index of another. The fetched state
+ * a new version replaces stays for `RETAIN_MS`, for the requests that began
+ * with it.
+ * When the library file cannot be read or is not a JSON object with
  * a list of sources, the last state stays with the reason; a source that
  * cannot be fetched keeps its last fetched state (`@okfmono/okf-sources`).
  */
@@ -72,19 +80,46 @@ export type LibraryState = {
   run: ReadRun | null;
 };
 
+/** How long a request waits for a reading before it gets the last version. */
+export const WAIT_MS = 500;
+
+/** How long a fetched state stays after a new version took its place. */
+export const RETAIN_MS = 5 * 60_000;
+
+/** A reading of the library that runs. */
+type Reading = {
+  /** Settles when the reading ended. */
+  done: Promise<LibraryState>;
+  /** Settles when a request no longer waits for it. */
+  waited: Promise<void>;
+};
+
 type Memory = {
   config: Config;
   /** What the index was built from: the extensions, the sources and their versions. */
   key: string | null;
   checkedAt: number;
   state: LibraryState | null;
-  running: Promise<LibraryState> | null;
-  /** Whether the next reading builds the index even when nothing changed. */
-  force: boolean;
+  running: Reading | null;
+  /** The reading that follows the running one, for a change made meanwhile. */
+  next: { force: boolean; done: Promise<LibraryState> } | null;
+  /** The fetched states a new version replaced, and until when they stay. */
+  retired: { source: string; state: string; until: number }[];
 };
 
 const SLOT = Symbol.for("okfmono.bundle-viewer.state");
 const slot = globalThis as unknown as Record<symbol, Memory | undefined>;
+
+/** How the library reads; tests set their own. */
+type ReadingOptions = { build: IndexBuilder; waitMs: number };
+const OPTIONS = Symbol.for("okfmono.bundle-viewer.reading");
+const optionSlot = globalThis as unknown as Record<symbol, ReadingOptions | undefined>;
+const readingOptions = () => optionSlot[OPTIONS] ?? { build: buildInWorker, waitMs: WAIT_MS };
+
+/** Sets how the library builds its index and how long a request waits; for tests. */
+export function configureReading(options: ReadingOptions): void {
+  optionSlot[OPTIONS] = options;
+}
 
 function paths(config: Config) {
   return {
@@ -156,7 +191,25 @@ function keepLast(memory: Memory, reason: string): LibraryState {
   });
 }
 
-async function refresh(memory: Memory): Promise<LibraryState> {
+/**
+ * Removes what the storage no longer needs: everything but the states of
+ * the version in use and those that were replaced a short while ago.
+ */
+function cleanUp(memory: Memory, storage: string, results: SourceResult[]): void {
+  const now = Date.now();
+  memory.retired = memory.retired.filter((r) => r.until > now);
+  const keep = new Map<string, Set<string>>();
+  const add = (source: string, state: string | null) => {
+    const states = keep.get(source) ?? new Set();
+    if (state) states.add(state);
+    keep.set(source, states);
+  };
+  for (const [source, state] of statesOf(results)) add(source, state);
+  for (const r of memory.retired) add(r.source, r.state);
+  cleanUpStorage(storage, keep);
+}
+
+async function refresh(memory: Memory, force: boolean): Promise<LibraryState> {
   const started = Date.now();
   const config = memory.config;
   const { index, storage, base } = paths(config);
@@ -183,32 +236,33 @@ async function refresh(memory: Memory): Promise<LibraryState> {
     extensionsKey(extensions),
     loaded.results.map((r) => [r.source, r.version]),
   ]);
-  configure(config, file.sources);
   let findings = memory.state?.findings ?? [];
   let builtAt = memory.state?.builtAt ?? null;
   const fresh =
-    memory.force ||
+    force ||
     memory.state === null ||
     key !== memory.key ||
     !fs.existsSync(/*turbopackIgnore: true*/ index);
   if (fresh) {
-    // A new file, moved into place: a reader never sees half an index.
+    // A new file, moved into place: a reader never sees half an index. Until
+    // then the last version keeps its index, its sources and its state.
     const next = `${index}.${process.pid}.new`;
     fs.rmSync(next, { force: true });
-    findings = buildIndex(loaded.bundles, next, loaded.findings, null, index, {
+    findings = await readingOptions().build({
+      bundles: loaded.bundles,
+      target: next,
+      early: loaded.findings,
+      previous: index,
       extensions,
-    }).findings;
+    });
     closeIndex();
     fs.renameSync(next, index);
-    cleanUpStorage(storage, statesOf(loaded.results));
-    // Comments and ratings written before they had a lasting identity get it.
-    await adoptPlaces().catch(() => console.error("library: adopting places failed"));
     builtAt = new Date().toISOString();
     memory.key = key;
-    memory.force = false;
   }
-  // The vectors follow the index, in the background; at the first load they catch up.
-  if (fresh || memory.state === null) scheduleSemantic();
+  // From here to the new state nothing waits, so that all of it changes at once.
+  const before = memory.state;
+  configure(config, file.sources);
   const bundles = listBundles();
   // A file of visibility from before `admin` was the default keeps its bundles visible.
   settleVisibility(
@@ -234,45 +288,74 @@ async function refresh(memory: Memory): Promise<LibraryState> {
       failure: null,
     },
   };
+  if (fresh && before) {
+    const now = statesOf(loaded.results);
+    for (const [source, state] of statesOf(before.results)) {
+      if (state && now.get(source) !== state) {
+        memory.retired.push({ source, state, until: Date.now() + RETAIN_MS });
+      }
+    }
+  }
+  if (fresh || memory.retired.length > 0) cleanUp(memory, storage, loaded.results);
+  if (fresh) {
+    // Comments and ratings written before they had a lasting identity get it.
+    await adoptPlaces().catch(() => console.error("library: adopting places failed"));
+    // The vectors follow the index, in the background; at the first load they catch up.
+    scheduleSemantic();
+  }
   return memory.state;
 }
 
+/** The memory of the library; throws `NotConfigured` without a library. */
+function memoryOf(): Memory {
+  return (slot[SLOT] ??= {
+    config: readConfig(),
+    key: null,
+    checkedAt: 0,
+    state: null,
+    running: null,
+    next: null,
+    retired: [],
+  });
+}
+
+/** Starts a reading; the caller has made sure that none runs. */
+function start(m: Memory, force: boolean): Reading {
+  // The library reads and builds for every visitor: it sees every bundle.
+  const done = asLibrary(() => refresh(m, force))
+    .catch((error: unknown) => {
+      // With a last state the application keeps showing it.
+      if (!m.state) throw error;
+      console.error("Reading the library failed:", error);
+      m.checkedAt = Date.now();
+      m.state = { ...m.state, run: failed(m.state.run, error) };
+      return m.state;
+    })
+    .finally(() => {
+      m.running = null;
+    });
+  const waited = new Promise<void>((resolve) => {
+    setTimeout(resolve, readingOptions().waitMs).unref();
+  });
+  return (m.running = { done, waited });
+}
+
 /**
- * The state of the library, refreshed when it is due. Throws `NotConfigured`
- * when neither `OKF_LIBRARY` nor `OKF_BUNDLE` is set.
+ * The state of the library. When a look at the sources is due, the request
+ * starts one and waits a moment for it; when that is not enough, it gets
+ * the last version and a later request the new one. Only the first reading
+ * of all is waited for to its end. Throws `NotConfigured` when neither
+ * `OKF_LIBRARY` nor `OKF_BUNDLE` is set.
  */
 export async function currentLibrary(): Promise<LibraryState> {
-  let memory = slot[SLOT];
-  if (!memory) {
-    memory = {
-      config: readConfig(),
-      key: null,
-      checkedAt: 0,
-      state: null,
-      running: null,
-      force: false,
-    };
-    slot[SLOT] = memory;
-  }
-  const m = memory;
-  if (m.state && Date.now() - m.checkedAt < m.config.refreshMs) return m.state;
-  if (!m.running) {
-    // The library reads and builds for every visitor: it sees every bundle.
-    m.running = asLibrary(() => refresh(m))
-      .catch((error: unknown) => {
-        // With a last state the application keeps showing it.
-        if (!m.state) throw error;
-        console.error("Reading the library failed:", error);
-        m.checkedAt = Date.now();
-        m.state = { ...m.state, run: failed(m.state.run, error) };
-        return m.state;
-      })
-      .finally(() => {
-        m.running = null;
-      });
-  }
-  // Every request that is due waits for the same check.
-  return m.running;
+  const m = memoryOf();
+  const due = !m.state || Date.now() - m.checkedAt >= m.config.refreshMs;
+  if (!m.running && !due) return m.state!;
+  // Every request that is due waits for the same reading.
+  const reading = m.running ?? start(m, false);
+  if (!m.state) return reading.done;
+  await Promise.race([reading.done, reading.waited]);
+  return m.state;
 }
 
 /** The run after a failed reading: the last success stays, the failure is added. */
@@ -283,23 +366,46 @@ function failed(run: ReadRun | null, error: unknown): ReadRun {
 }
 
 /**
- * Reads the library file and the sources now and builds the index anew,
- * also when nothing changed; "Read now" on the status page. Waits for a
- * reading that runs already.
+ * A reading that begins after now, and its end. One that runs already may
+ * have read before the change it is asked for, so it is waited for first;
+ * whoever asks meanwhile shares the reading that follows.
  */
-export async function readNow(): Promise<LibraryState> {
-  await currentLibrary();
-  const m = slot[SLOT]!;
-  await m.running;
-  m.force = true;
-  m.checkedAt = 0;
-  return currentLibrary();
+function readAfterNow(force: boolean): Promise<LibraryState> {
+  const m = memoryOf();
+  if (m.next) {
+    m.next.force ||= force;
+    return m.next.done;
+  }
+  const next = { force } as NonNullable<Memory["next"]>;
+  next.done = (async () => {
+    // A failure is reported to those who asked for that reading.
+    do await m.running?.done.catch(() => undefined);
+    while (m.running);
+    m.next = null;
+    return start(m, next.force).done;
+  })();
+  m.next = next;
+  return next.done;
 }
 
-/** Lets the next request read the library again, after the admin changed it. */
-export function readSoon(): void {
-  const m = slot[SLOT];
-  if (m) m.checkedAt = 0;
+/**
+ * Reads the library file and the sources now and builds the index anew,
+ * also when nothing changed; "Read now" on the status page. Answers when
+ * the new version is in use; other readers get the last one until then.
+ */
+export function readNow(): Promise<LibraryState> {
+  return readAfterNow(true);
+}
+
+/**
+ * Reads the library again after the admin changed it. The action of the
+ * admin waits for it, so that the page it answers with shows the change;
+ * other readers do not wait. A failure stands in the state.
+ */
+export async function readChange(): Promise<void> {
+  await readAfterNow(false).catch((error: unknown) => {
+    console.error("Reading the library failed:", error);
+  });
 }
 
 /** Forgets the state; for tests. */
