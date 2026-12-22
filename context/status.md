@@ -73,6 +73,7 @@ topic, and its row at the top of the list below.
 | 2026-12-22 | plugins without content of hidden bundles | [agents](status/agents.md) |
 | 2026-12-22 | MCP offers the skills of approved plugins | [agents](status/agents.md) |
 | 2026-12-22 | MCP gives the images of a page | [agents](status/agents.md) |
+| 2026-12-22 | the first MCP search after a restart goes by meaning too | [search](status/search.md) |
 | 2026-12-22 | only the changed bundles are read again | [search](status/search.md) |
 | 2026-12-22 | a check of bundles without the viewer | [repository](status/repository.md) |
 | 2026-12-22 | MCP links to a section | [agents](status/agents.md) |

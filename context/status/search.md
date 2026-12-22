@@ -4,6 +4,14 @@ What exists and since when, on the index and its build, the search page, suggest
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-22: the first MCP search after a restart goes by meaning too
+
+The first `search` over MCP after a restart said `indexing` and went by
+words only, however long the model had been ready. The state read a copy
+that each route had to fill first. It now lies with the shared service in
+`src/lib/semantic.ts` of the viewer. Until the model is loaded, the search
+still goes by words.
+
 ## 2026-12-22: only the changed bundles are read again
 
 A new index takes over the rows of every bundle whose files did not change

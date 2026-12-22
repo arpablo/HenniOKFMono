@@ -39,6 +39,12 @@ type Slot = {
   /** What it was made for: another environment makes another one, as in tests. */
   key: string;
   made: Promise<Semantic | null>;
+  /**
+   * The service once `made` has settled, for a state that is asked for
+   * synchronously. It lies here and not in the module, which Next.js loads
+   * once per route: the first question of a route finds it too.
+   */
+  service?: Semantic | null;
   /** Why there is none although a model is named. */
   error: string | null;
 };
@@ -81,6 +87,7 @@ function current(): Slot | null {
     console.error(`semantic: ${made.error}`, cause);
     return null;
   });
+  void made.made.then((semantic) => (made.service = semantic));
   slot[SLOT] = made;
   return made;
 }
@@ -116,7 +123,7 @@ export const mcpSemantic = {
   state: (): "off" | "indexing" | "unavailable" | "ready" => {
     const made = current();
     if (!made) return "off";
-    return madeNow(made)?.status().state ?? (made.error ? "unavailable" : "indexing");
+    return made.service?.status().state ?? (made.error ? "unavailable" : "indexing");
   },
   rank: async (
     query: string,
@@ -153,14 +160,4 @@ export async function relatedRanking(
 ): Promise<ClosePage[] | null> {
   const semantic = await current()?.made;
   return semantic?.related(page, allowed, limit) ?? null;
-}
-
-/** The service once its promise has settled; a state is asked for synchronously. */
-const settled = new WeakMap<Slot, Semantic | null>();
-function madeNow(made: Slot): Semantic | null {
-  if (!settled.has(made)) {
-    void made.made.then((s) => settled.set(made, s));
-    return null;
-  }
-  return settled.get(made) ?? null;
 }
