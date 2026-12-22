@@ -9,7 +9,7 @@
 | `src/lib/library-file.ts` | the library file, with `unusable` when it cannot be taken as a whole: `LibraryFile`, `parseLibraryFile` |
 | `src/lib/folders.ts` | folders: `FOLDER_LIMITS`, `Folder`, `outlineFolders`, `checkFolders`, `FolderTree`, `wayText`, `flat` |
 | `src/lib/folder-store.ts` | the folders of `library.json` as the admin changes them, and the uploaded cover images: `FolderRejected`, `FOLDER_IMAGES`, `FOLDER_IMAGE_BYTES`, `storedFolders`, `createFolder`, `renameFolder`, `describeFolder`, `moveFolder`, `setFolderBundles`, `removeFolderBundle`, `setFolderImage`, `removeFolderImage`, `deleteFolder`, `TITLE_LENGTH`, `setLibraryTitle` |
-| `src/lib/library.ts` | the library and its index: `FolderImage`, `ReadRun`, `LibraryState`, `WAIT_MS`, `RETAIN_MS`, `configureReading`, `currentLibrary`, `readNow`, `readChange`, `buildingSince`, `resetLibrary` |
+| `src/lib/library.ts` | the library and its index: `FolderImage`, `ReadRun`, `LibraryState`, `WAIT_MS`, `RETAIN_MS`, `configureReading`, `currentLibrary`, `readNow`, `readSources`, `readChange`, `buildingSince`, `resetLibrary` |
 | `src/lib/build-id.ts` | what names the build of the application, for the reuse of the index: `buildId` |
 | `src/lib/index-builder.ts` | the build of the index in a worker thread: `IndexBuild`, `IndexBuilder`, `buildInWorker` |
 | `src/lib/index-worker.ts` | the code of that thread |

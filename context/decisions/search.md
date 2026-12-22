@@ -232,3 +232,18 @@ On 2026-12-08, confirmed with decision 46:
   linked pairs of a bundle and 28 percent of the others. Without a model,
   and while the vectors are computed, nothing stands there. Only stored
   vectors are compared, so no request waits for the model.
+- **JF. A new index takes over the bundles that did not change**
+  (2026-12-22, unconfirmed). Decision 115, the last step of priority 4. The
+  unit is the bundle, not the page, because links, the outline and most
+  findings of a page depend on the other pages of its bundle. A bundle
+  counts as unchanged when its digest is the same: every path and the
+  content of every Markdown file, not their times, because a Git fetch
+  gives every file a new time. Its rows are copied into the new file
+  instead of editing the index in place, so the row order is that of a full
+  build and readers keep a whole index. Worked out again at every build
+  are the slugs, the counts, the findings across bundles and the media. Another
+  build of the application, other extensions, another schema or a damaged
+  file read every bundle. The development server always does. "Read now"
+  reads every bundle too, as the way out when an index is in doubt.
+  `POST /sync` does not, because a Git host calls it after every push. The
+  schema is version 6. Not done: reading single pages of a bundle.

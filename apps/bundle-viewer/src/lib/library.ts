@@ -34,7 +34,9 @@ import { forgetSeeded, readStoredText, seededAtStart } from "./store";
  * again through `@okfmono/okf-sources`. When the list of sources or the
  * version of one of them changed, or the admin switched an extension
  * (`extensions.ts`), a thread builds the index anew into a new file
- * (`index-builder.ts`), which is then moved into place; a change of the
+ * (`index-builder.ts`), which is then moved into place. It reads only the
+ * bundles whose files changed and takes the others over from the index in
+ * use (`reuse.ts` of `@okfmono/okf-index`). A change of the
  * folders or the title needs no new index. After a restart the index of
  * the run before stays in use while nothing it was built from changed
  * (`originOf`).
@@ -91,6 +93,14 @@ export const WAIT_MS = 500;
 /** How long a fetched state stays after a new version took its place. */
 export const RETAIN_MS = 5 * 60_000;
 
+/**
+ * What a reading does when nothing seems to have changed: `no` keeps the
+ * index, `check` builds it and compares the content of every bundle,
+ * `full` builds it and reads every bundle.
+ */
+type Force = "no" | "check" | "full";
+const FORCES: readonly Force[] = ["no", "check", "full"];
+
 /** A reading of the library that runs. */
 type Reading = {
   /** Settles when the reading ended. */
@@ -109,7 +119,7 @@ type Memory = {
   /** Since when a new index is being built, ISO; null while none is. */
   building: string | null;
   /** The reading that follows the running one, for a change made meanwhile. */
-  next: { force: boolean; done: Promise<LibraryState> } | null;
+  next: { force: Force; done: Promise<LibraryState> } | null;
   /** The fetched states a new version replaced, and until when they stay. */
   retired: { source: string; state: string; until: number }[];
 };
@@ -228,8 +238,7 @@ function cleanUp(memory: Memory, storage: string, results: SourceResult[]): void
  * the same origin holds the same. Null when the application has no build,
  * as in development: every start then builds anew.
  */
-function originOf(key: string, loaded: Loaded): string | null {
-  const application = (readingOptions().application ?? buildId)();
+function originOf(application: string | null, key: string, loaded: Loaded): string | null {
   if (!application) return null;
   const bundles = loaded.bundles.map((b) => [
     b.name,
@@ -244,7 +253,7 @@ function originOf(key: string, loaded: Loaded): string | null {
     .digest("hex");
 }
 
-async function refresh(memory: Memory, force: boolean): Promise<LibraryState> {
+async function refresh(memory: Memory, force: Force): Promise<LibraryState> {
   const started = Date.now();
   const config = memory.config;
   const { index, storage, base } = paths(config);
@@ -273,16 +282,17 @@ async function refresh(memory: Memory, force: boolean): Promise<LibraryState> {
   ]);
   let findings = memory.state?.findings ?? [];
   let builtAt = memory.state?.builtAt ?? null;
-  const origin = originOf(key, loaded);
+  const application = (readingOptions().application ?? buildId)();
+  const origin = originOf(application, key, loaded);
   // The first reading since the start may find the index of the run before.
   const first = memory.state === null || memory.key === null;
-  const stored = first && !force && origin ? storedBuild(index, origin) : null;
+  const stored = first && force === "no" && origin ? storedBuild(index, origin) : null;
   if (stored) {
     ({ findings, builtAt } = stored);
     memory.key = key;
   }
   const fresh =
-    force ||
+    force !== "no" ||
     (first && !stored) ||
     key !== memory.key ||
     !fs.existsSync(/*turbopackIgnore: true*/ index);
@@ -299,6 +309,8 @@ async function refresh(memory: Memory, force: boolean): Promise<LibraryState> {
       previous: index,
       extensions,
       origin,
+      reader: application,
+      full: force === "full",
     });
     closeIndex();
     fs.renameSync(next, index);
@@ -367,7 +379,7 @@ function memoryOf(): Memory {
 }
 
 /** Starts a reading; the caller has made sure that none runs. */
-function start(m: Memory, force: boolean): Reading {
+function start(m: Memory, force: Force): Reading {
   // The library reads and builds for every visitor: it sees every bundle.
   const done = asLibrary(() => refresh(m, force))
     .catch((error: unknown) => {
@@ -400,7 +412,7 @@ export async function currentLibrary(): Promise<LibraryState> {
   const due = !m.state || Date.now() - m.checkedAt >= m.config.refreshMs;
   if (!m.running && !due) return m.state!;
   // Every request that is due waits for the same reading.
-  const reading = m.running ?? start(m, false);
+  const reading = m.running ?? start(m, "no");
   if (!m.state) return reading.done;
   await Promise.race([reading.done, reading.waited]);
   return m.state;
@@ -418,10 +430,10 @@ function failed(run: ReadRun | null, error: unknown): ReadRun {
  * have read before the change it is asked for, so it is waited for first;
  * whoever asks meanwhile shares the reading that follows.
  */
-function readAfterNow(force: boolean): Promise<LibraryState> {
+function readAfterNow(force: Force): Promise<LibraryState> {
   const m = memoryOf();
   if (m.next) {
-    m.next.force ||= force;
+    if (FORCES.indexOf(force) > FORCES.indexOf(m.next.force)) m.next.force = force;
     return m.next.done;
   }
   const next = { force } as NonNullable<Memory["next"]>;
@@ -437,12 +449,21 @@ function readAfterNow(force: boolean): Promise<LibraryState> {
 }
 
 /**
- * Reads the library file and the sources now and builds the index anew,
- * also when nothing changed; "Read now" on the status page. Answers when
- * the new version is in use; other readers get the last one until then.
+ * Reads the library file and the sources now and builds the index anew from
+ * every bundle, also when nothing changed; "Read now" on the status page.
+ * Answers when the new version is in use; other readers get the last one
+ * until then.
  */
 export function readNow(): Promise<LibraryState> {
-  return readAfterNow(true);
+  return readAfterNow("full");
+}
+
+/**
+ * As `readNow()`, but takes over the bundles whose content did not change;
+ * for `POST /sync`, which a Git host calls after every push.
+ */
+export function readSources(): Promise<LibraryState> {
+  return readAfterNow("check");
 }
 
 /**
@@ -451,7 +472,7 @@ export function readNow(): Promise<LibraryState> {
  * other readers do not wait. A failure stands in the state.
  */
 export async function readChange(): Promise<void> {
-  await readAfterNow(false).catch((error: unknown) => {
+  await readAfterNow("no").catch((error: unknown) => {
     console.error("Reading the library failed:", error);
   });
 }
