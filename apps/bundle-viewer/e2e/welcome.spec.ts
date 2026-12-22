@@ -89,7 +89,7 @@ test.describe("the page", () => {
     await expect(shown.locator(".welcome-yaml")).toContainText("2026-12-06");
   });
 
-  test("lists every feature and copies the sentence for a language model", async ({
+  test("lists every feature and copies the sentences for a language model", async ({
     page,
     context,
     baseURL,
@@ -102,17 +102,36 @@ test.describe("the page", () => {
     await page.goto("/welcome");
     await expect(page.locator(".welcome-group")).toHaveCount(8);
     await page.getByRole("link", { name: "Install it" }).click();
-    await expect(page.locator(".welcome-prompt__text")).toContainText(`${baseURL}/install.md`);
-    await page.getByRole("button", { name: "Copy" }).click();
-    await expect(page.locator(".welcome-prompt [role=status]")).toHaveText("Copied.");
+    const install = page.locator("#welcome-install");
+    await expect(install.locator(".welcome-prompt__text")).toContainText(
+      `${baseURL}/install.md`,
+    );
+    await install.getByRole("button", { name: "Copy" }).click();
+    await expect(install.locator("[role=status]")).toHaveText("Copied.");
     if (readable) {
       const copied = await page.evaluate(() => navigator.clipboard.readText());
       expect(copied).toContain("/install.md");
     }
-    await expect(page.getByRole("link", { name: "Read the instructions" })).toHaveAttribute(
+    await expect(install.getByRole("link", { name: "Read the instructions" })).toHaveAttribute(
       "href",
       "/install.md",
     );
+
+    await page.getByRole("link", { name: "Connect your AI" }).click();
+    const connect = page.locator("#welcome-connect");
+    await expect(connect.locator(".welcome-prompt__text")).toContainText(
+      `${baseURL}/connect.md`,
+    );
+    await connect.getByRole("button", { name: "Copy" }).click();
+    await expect(connect.locator("[role=status]")).toHaveText("Copied.");
+    if (readable) {
+      const copied = await page.evaluate(() => navigator.clipboard.readText());
+      expect(copied).toContain("/connect.md");
+    }
+    const guide = await page.request.get(
+      (await connect.getByRole("link").getAttribute("href")) ?? "",
+    );
+    expect(await guide.text()).toMatch(/^# Connect yourself to the OKF Viewer/);
   });
 
   test("is readable without JavaScript", async ({ browser, baseURL }) => {

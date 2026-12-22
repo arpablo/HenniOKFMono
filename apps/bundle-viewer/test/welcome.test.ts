@@ -4,6 +4,7 @@ import { normalizeConcept } from "@okfmono/okf/metadata";
 import { computeTrust } from "@okfmono/okf/trust";
 import { de } from "../src/i18n/de";
 import { en } from "../src/i18n/en";
+import { connectPrompt } from "../src/lib/connect-guide";
 import { installPrompt } from "../src/lib/install-guide";
 import { GROUPS, TIERS, named } from "../src/lib/welcome";
 
@@ -63,6 +64,12 @@ describe("the list of features of the welcome page", () => {
       const prompt = installPrompt(texts.welcome.install.prompt, "https://docs.example.org");
       expect(prompt).toContain("https://docs.example.org/install.md ");
       expect(prompt).not.toContain("{");
+      const { connect } = texts.welcome;
+      for (const sentence of [connect.prompt, connect.checkPrompt]) {
+        const filled = connectPrompt(sentence, "https://docs.example.org");
+        expect(filled).toContain("https://docs.example.org/connect.md ");
+        expect(filled).not.toContain("{");
+      }
     }
   });
 });

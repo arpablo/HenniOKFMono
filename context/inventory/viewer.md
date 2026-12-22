@@ -24,6 +24,7 @@
 | `src/lib/shell.ts` | the texts of the shell without a custom variant: `shellDefaults` |
 | `src/lib/welcome.ts` | the fixed parts of the welcome page: `WELCOME_PATH`, `WELCOME_COOKIE`, `WELCOME_COOKIE_VALUE`, `WELCOME_COOKIE_MAX_AGE`, `END_IMAGE`, `TIERS`, `CHAPTERS`, `ROLES`, `FIGURES`, `GROUPS`, `INSTALL_SECTION`, `named`, `parts` |
 | `src/proxy.ts` | rewrites legacy plugin files and handles the first visit: `proxy` leads `/` to `/welcome` once and sets `okf-welcome`; `isPageRequest`, `config` |
+| `src/lib/connect-guide.ts`, `src/app/connect.md/route.ts` | the instructions with which a language model connects itself to the viewer: `CONNECT_PATH`, `SERVER_NAME`, `connectPrompt`, `connectGuide` |
 | `src/lib/install-guide.ts`, `src/app/install.md/route.ts` | the instructions with which a language model installs a viewer: `INSTALL_PATH`, `REPOSITORY`, `IMAGE`, `installPrompt`, `installGuide` |
 | `src/components/copy-prompt.tsx` | `CopyPrompt`, a sentence for a language model with a button that copies it (client) |
 | `src/components/welcome-motion.tsx` | `WelcomeMotion`, the motion of the welcome page (client) |

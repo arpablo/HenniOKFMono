@@ -314,7 +314,7 @@ export const de: Texts = {
       "Der {name} macht aus Ordnern mit Markdown-Seiten im Open Knowledge Format eine Website, die man gern liest. Auf jeder Seite steht, wer sie geschrieben und wer sie geprüft hat, für Menschen im Browser und für KI-Agenten über MCP.",
     newsTag: "OKF v0.3",
     news: "Jede Regel für Leser des Open Knowledge Format",
-    forAgents: "Für KI-Agenten",
+    toConnect: "KI verbinden",
     meta: "Lesen ohne Konto|Englisch und Deutsch",
     facts: {
       roles: "Rollen",
@@ -456,7 +456,7 @@ export const de: Texts = {
       agents: {
         title: "KI-Agenten",
         items:
-          "MCP-Server: suchen, Seiten lesen und ihre Bilder ansehen, Änderungen und Befunde auflisten|Kommentare von Agenten: unter eigenem Namen geschrieben und beantwortet|API-Schlüssel: je Agent, jederzeit widerrufbar|Maschinenlesbar: llms.txt, agents.md, install.md und OpenAPI|Ohne Schlüssel: lesen wie ein Gast, wenn der Betreiber es erlaubt|Semantische Suche: findet Seiten nach Bedeutung, mit einem lokalen Modell, wenn der Betreiber sie einschaltet",
+          "MCP-Server: suchen, Seiten lesen und ihre Bilder ansehen, Änderungen und Befunde auflisten|Kommentare von Agenten: unter eigenem Namen geschrieben und beantwortet|API-Schlüssel: je Agent, jederzeit widerrufbar|Maschinenlesbar: llms.txt, agents.md, connect.md, install.md und OpenAPI|Ohne Schlüssel: lesen wie ein Gast, wenn der Betreiber es erlaubt|Semantische Suche: findet Seiten nach Bedeutung, mit einem lokalen Modell, wenn der Betreiber sie einschaltet",
       },
       library: {
         title: "Eine Bibliothek betreiben",
@@ -469,8 +469,23 @@ export const de: Texts = {
           "Zwei Layouts: OKF und Playground|Editor: eigene Farben, Schriften, Ecken, Abzeichen, Knöpfe und Sicherheitshinweise|Eigene Wahl: wer ein Konto hat, wählt ein Layout für sich|Läuft überall: auf deinem Rechner mit Node.js oder auf einem Server mit Docker|Tägliche Sicherung: Teil der Docker-Einrichtung für einen Server",
       },
     },
+    connect: {
+      title: "Verbinde deine KI mit dieser Bibliothek",
+      text: "Gib diesen Satz deiner KI, etwa Claude Code oder Codex. Sie richtet den MCP-Server dieses Viewers ein, lädt die Skills und liest die Bundles hier danach selbst.",
+      prompt:
+        "Lies {address} und verbinde dich mit diesem OKF Viewer: Richte den MCP-Server ein und lade die Skills. Frag mich, bevor du etwas änderst.",
+      checkPrompt:
+        "Lies {address} und mach bei Schritt 6 weiter: Lade die Skills des OKF Viewers, prüfe die Verbindung und sag mir, was du dort lesen kannst.",
+      label: "Satz für deine KI",
+      copy: "Kopieren",
+      copied: "Kopiert.",
+      manual: "Das Kopieren ging nicht. Der Text ist markiert, kopiere ihn mit der Tastatur.",
+      steps:
+        "Sie fragt: nur lesen oder auch kommentieren, und für welche Projekte|Sie verbindet sich: richtet den MCP-Server ein, danach startest du die Sitzung einmal neu|Sie beweist es: lädt die Skills, öffnet eine Seite und sagt dir, was sie lesen kann",
+      guide: "Anleitung zum Verbinden lesen",
+    },
     install: {
-      title: "Lass ihn von deiner KI installieren",
+      title: "Lass dir den Viewer von deiner KI installieren",
       text: "Gib diesen Satz einer KI mit Zugriff auf deinen Rechner, etwa Claude Code oder Codex. Sie prüft, was noch fehlt, fragt dich nach den gewünschten Features und richtet dir einen eigenen Viewer ein.",
       prompt:
         "Lies {address} und installiere den OKF Viewer auf meinem Rechner. Frag mich vorher, welche Features ich haben möchte.",

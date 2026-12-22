@@ -1,14 +1,35 @@
 ---
 type: Guide
 title: Connecting an agent
-description: What an agent needs, the commands for Claude Code and Codex, the shortcut over agents.md, and the answers of the server.
+description: What an agent needs, the sentence with which it connects itself, the commands for Claude Code and Codex, and the answers of the server.
 tags: [agents, mcp, api-key, claude-code, codex]
-generated: { by: claude-code/2.1, at: "2026-12-22T08:00:00Z" }
+generated: { by: claude-code/2.1, at: "2026-12-22T20:00:00Z" }
 ---
+
+# Let the agent do it
+
+An agent with a shell, such as Claude Code or Codex, connects itself. Give
+it this sentence.
+
+```text
+Read https://<subdomain>.<domain>/connect.md and connect yourself to this OKF Viewer: add its MCP server and load its skills. Ask me before you change anything.
+```
+
+Every running viewer delivers these instructions at `/connect.md`. The page
+behind the **i** in the header shows the sentence with the right address and
+a button that copies it. The agent asks whether it should only read or
+comment too, and for which projects. It adds the MCP server after your yes.
+Then you restart its session once and give it a second sentence, which it
+names to you. It loads the skills, opens a page and tells you what it can
+read.
+
+When a key is needed, you put it into a variable yourself, as below. It
+never belongs in the chat.
 
 # What is needed
 
-Connecting an agent takes four details and one command. Here they are.
+Connecting an agent by hand takes four details and one command. Here they
+are.
 
 
 | Detail | Value |
@@ -57,11 +78,10 @@ claude mcp add --scope user --transport http okf-bundle-viewer https://<subdomai
    new session of the agent.
 5. **The check.** The tool `list_bundles` names the bundles.
 
-# The shortcut
+# More addresses for agents
 
-The viewer delivers these instructions for agents itself, with its own
-address filled in, at `https://<subdomain>.<domain>/agents.md`. Often
-it is enough to give an agent that link. `/llms.txt` orients a language
+`https://<subdomain>.<domain>/agents.md` tells a connected agent how to work
+with the viewer, with every tool and the fixed rules. `/llms.txt` orients a language
 model in the viewer, `/install.md` tells it how to install a viewer on the
 computer of its user, and `/openapi.json` lists every HTTP route.
 

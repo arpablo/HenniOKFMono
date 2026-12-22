@@ -75,6 +75,9 @@ export const GROUPS = [
   "look",
 ] as const;
 
+/** The place of the section about connecting an agent on the page. */
+export const CONNECT_SECTION = "welcome-connect";
+
 /** The place of the section about installing on the page. */
 export const INSTALL_SECTION = "welcome-install";
 
