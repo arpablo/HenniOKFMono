@@ -273,5 +273,4 @@ On 2026-12-08, confirmed with decision 41:
   writes to the bundle `handbook` only. A proposal is a file in
   `.data/proposals/` with the text before and after; accepting it fails when
   the page changed since. An accepted page has the agent as `generated.by`
-  (`process:<user name>`) and the admin as its one `verified` entry, which
-  replaces earlier ones. The model runs at the agent.
+  (`process:<user name>`) and the admin as a further `verified` entry. The model runs at the agent.

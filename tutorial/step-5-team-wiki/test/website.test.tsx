@@ -216,7 +216,7 @@ describe("proposals", () => {
     const file = fs.readFileSync(FILE, "utf8");
     expect(file).toContain("title: Rolling back\n");
     expect(file).toContain('generated: { by: "process:scribe"');
-    expect(file).toContain('verified: [{ by: "human:ada"');
+    expect(file).toContain('verified:\n  - { by: "human:ada"');
     expect(file).toMatch(
       /---\n\n# Go back first, search later\n\nThis takes at most one hour\.\n$/,
     );

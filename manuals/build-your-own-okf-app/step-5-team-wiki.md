@@ -192,8 +192,13 @@ Then it writes the new text. The front matter records who did what. The
 agent wrote the text and the admin checked it:
 
 ```ts
-  block = setKey(block, "verified", `[${by(`human:${admin}`, now)}]`);
+  const generated = { by: `process:${proposal.agent}`, at: proposal.created };
+  let text = setKeys(source.raw, { generated });
+  text = appendVerified(text, { by: `human:${admin}`, at: now });
 ```
+
+`setKeys()` and `appendVerified()` come from `@okfmono/okf`. They work on
+text and give text back, and every other line stays as it was.
 
 So the page carries the badge "Human-reviewed", and its provenance names
 both. The log of the bundle gets a line too. At the end the wiki reads the
