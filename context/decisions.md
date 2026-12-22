@@ -2801,3 +2801,13 @@ The next determination gets the letters HA.
   of comments on embeds is not read while the reader sees the embeds as
   links, since it is not shown there. The start page of a bundle builds its
   contents from the same rows.
+- **IQ. The index in a worker thread, readers keep the last version**
+  (2026-12-22, unconfirmed). Decision 115. A request that is due waits at
+  most 500 ms (`WAIT_MS`), so that a small library still shows a change at
+  once, and a slow Git host holds nobody up for longer. In a large library
+  the first visitor after a change therefore sees the version before it.
+  Actions of the admin and "Read now" wait to the end, so that their page
+  shows the change. A replaced fetched state stays for five minutes
+  (`RETAIN_MS`) for requests that began with it. The first reading after a
+  start is still waited for. The thread costs memory: its heap comes on top
+  of that of the server.

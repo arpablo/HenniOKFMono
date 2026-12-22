@@ -24,13 +24,13 @@ import {
   setLibraryTitle,
 } from "../../../lib/folder-store";
 import { ensureInstance } from "../../../lib/instance";
-import { currentLibrary, readSoon } from "../../../lib/library";
+import { currentLibrary, readChange } from "../../../lib/library";
 
 /**
  * What the admin does on `/settings/folders`. Every action checks itself
  * that the admin triggers it; Next.js checks the origin of a server action.
- * Only the list `folders` of `library.json` is written; the next request
- * reads the library again. After saving it says in one sentence what
+ * Only the list `folders` of `library.json` is written; the action waits
+ * until the library was read again. After saving it says in one sentence what
  * happened, or why not, with the English reason.
  */
 
@@ -47,7 +47,7 @@ async function asAdmin(
   if (!who || !can(who.role, "folders")) return { error: t.folderSettings.refused };
   try {
     const ok = await run(readConfig(), t);
-    readSoon();
+    await readChange();
     revalidatePath("/", "layout");
     return { ok, done: (before?.done ?? 0) + 1, ...extra };
   } catch (error) {

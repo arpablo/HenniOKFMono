@@ -8,7 +8,7 @@ import { getTexts } from "../../../i18n/server";
 import { SOURCES_PATH } from "../../../lib/addresses";
 import { NotConfigured, readConfig } from "../../../lib/config";
 import { ensureInstance } from "../../../lib/instance";
-import { readSoon } from "../../../lib/library";
+import { readChange } from "../../../lib/library";
 import { SourceRejected, deleteSource, saveGitSource } from "../../../lib/store";
 
 /**
@@ -16,7 +16,7 @@ import { SourceRejected, deleteSource, saveGitSource } from "../../../lib/store"
  * that the admin triggers it; Next.js checks the origin of a server action.
  * Only `library.json` of the data directory is written, with the same
  * checks as when reading; a token never appears here, only the name of its
- * variable. The next request reads the library again.
+ * variable. The action waits until the library was read again.
  */
 
 const value = (data: FormData, name: string) => String(data.get(name) ?? "").trim();
@@ -28,7 +28,7 @@ async function asAdmin(run: () => string): Promise<SourceState> {
   if (!who || !can(who.role, "sources")) return { error: t.sourceSettings.refused };
   try {
     const ok = run();
-    readSoon();
+    await readChange();
     revalidatePath(SOURCES_PATH);
     return { ok };
   } catch (error) {

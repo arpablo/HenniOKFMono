@@ -2,6 +2,7 @@
 
 ## 2026-12-22
 
+* **Update**: the viewer builds its index in the background, and readers keep the last version until the new one is ready. [Sources](admins/sources.md), [Status](admins/status.md) and [Sources and updates](publishing/sources-and-updates.md) say so.
 * **Update**: the backup holds every setting of the admin, also who sees which bundle. [Updates and backups](getting-started/updates-and-backups.md) names them and says how to restore an older archive that lacks them.
 * **Update**: a folder can have a description, in the library file and in the settings. [The start configuration](getting-started/configuration.md), [Folders](admins/folders.md) and [The library](publishing/the-library.md) say so.
 * **Update**: the tools of the MCP server give the web address of every page as `url`. [The tools](agents/tools.md) and [Working rules](agents/working-rules.md) say so.

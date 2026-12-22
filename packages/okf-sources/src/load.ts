@@ -309,10 +309,14 @@ export function bundleRootOf(
  * Removes what is no longer needed from the storage: the storage of sources
  * that are gone, states other than the current one, and what an interrupted
  * fetch left. `keep` names per source id the state to keep, as
- * `SourceResult.state` gives it; call it only once the index that points to
- * the new states is in place.
+ * `SourceResult.state` gives it, or several while readers of an earlier one
+ * may still be at work; call it only once the index that points to the new
+ * states is in place, and not while a source is fetched.
  */
-export function cleanUpStorage(storage: string, keep: Map<string, string | null>): void {
+export function cleanUpStorage(
+  storage: string,
+  keep: Map<string, string | null | ReadonlySet<string>>,
+): void {
   let dirs: fs.Dirent[];
   try {
     dirs = fs.readdirSync(storage, { withFileTypes: true });
@@ -326,8 +330,11 @@ export function cleanUpStorage(storage: string, keep: Map<string, string | null>
       fs.rmSync(p, { recursive: true, force: true });
       continue;
     }
+    const states = keep.get(d.name);
+    const kept = (name: string) =>
+      typeof states === "string" ? states === name : (states?.has(name) ?? false);
     for (const e of fs.readdirSync(p, { withFileTypes: true })) {
-      if (e.isDirectory() && e.name.startsWith("state-") && e.name !== keep.get(d.name)) {
+      if (e.isDirectory() && e.name.startsWith("state-") && !kept(e.name)) {
         fs.rmSync(path.join(p, e.name), { recursive: true, force: true });
       }
     }
