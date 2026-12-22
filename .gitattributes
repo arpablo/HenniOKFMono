@@ -1,0 +1,4 @@
+# Text files keep LF on every system, also where Git for Windows would
+# write CRLF: tests, checksums and the scripts of the image read them as
+# they are in the repository.
+* text=auto eol=lf
