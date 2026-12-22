@@ -3,7 +3,7 @@ type: Guide
 title: Sources
 description: Where bundles come from, Git repositories, directories and zip files, and tokens for private repositories.
 tags: [admins, sources, git, tokens]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T14:15:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T18:05:00Z" }
 ---
 
 # Where your bundles live
@@ -61,3 +61,6 @@ background. Until the new index is ready, everyone reads the last version,
 so in a large library the first visitor after a change may still see the
 old text. **Read now** under
 **Status** reads at once ([Status and reading anew](status.md)).
+
+After a restart the viewer keeps the index it has when no source and no
+extension changed. It builds the index anew after an update of the viewer.

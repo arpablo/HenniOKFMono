@@ -34,7 +34,8 @@
   Counting the tokens of the example bundles alone takes about 20 seconds
   on a cloud machine. The store notes the hash of title and text of a page
   since then and `reconcile()` skips an unchanged page. Whether this
-  explains the whole time on that server is not measured.
+  explains the whole time on that server is not measured. Since
+  2026-12-22 a restart without a change keeps the index and its stamp.
 
 ## 2026-12-22. A lookup in the table `search` scans it
 

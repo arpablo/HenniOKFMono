@@ -14,6 +14,16 @@ took 38 instead of 455 ms, and 73 instead of 1,674 ms with a stand-in for
 the ranking by meaning (one machine). Priority 2 of `Optimierungen.md` is
 done, determination JB. Not measured: the model on the VPS.
 
+## 2026-12-22: a restart keeps a valid index
+
+The index notes what it was built from (`origin.ts` in
+`packages/okf-index/src/`). The first reading after a start compares it
+and goes on with the index of the run before when nothing changed. With a
+synthetic library of 50,000 pages the first answer after a restart came
+after 2.2 s instead of 118 s, with 5,000 pages after 1.3 s instead of
+12.4 s (one machine, one run each). `npm run load` measures it. Second step
+of priority 4 of `Optimierungen.md`, determination JA.
+
 ## 2026-12-22: the search for readers finds more
 
 `tests/search-questions.ts` holds 60 searches in English and German with the
@@ -48,8 +58,7 @@ sources. The index, the sources and the state change together. An action
 of the admin and "Read now" wait for the new version. During the rebuild
 of a synthetic bundle of 5,000 pages the longest request for a reading page
 took 1.3 s instead of 7.9 s (one machine). First step of priority 4 of
-`Optimierungen.md`, decision 115, determination IQ. Open: a valid
-index reused at a start.
+`Optimierungen.md`, decision 115, determination IQ.
 
 ## 2026-12-15: search results that can be told apart (U3 of the plan)
 

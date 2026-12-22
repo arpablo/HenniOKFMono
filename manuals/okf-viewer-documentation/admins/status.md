@@ -3,7 +3,7 @@ type: Guide
 title: Status
 description: What needs attention, the status page, Read now, and reading the sources from a script.
 tags: [admins, status, sync]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T15:50:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T18:05:00Z" }
 ---
 
 # Is everything all right?
@@ -42,7 +42,8 @@ The gear, then **Status**, or the link in the footer:
 - a line **New index** at the top while a new one is being built, with the
   time it began. Load the page again to see whether it is ready;
 - **Read now**: reads every source at once and builds the index anew,
-  while readers keep the last version;
+  while readers keep the last version. A restart alone keeps an index that
+  still matches the sources;
 - the **backup**: when the last one succeeded, and the reason when the
   last run failed;
 - the **sources** with their state, the bundles that have **findings**,
