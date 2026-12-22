@@ -144,15 +144,23 @@ plugin.
 # Skills over MCP
 
 An agent that is connected over MCP ([Connecting an agent](connecting.md))
-can do without the plugin, when its program takes skills from an MCP
-server. The viewer then offers the skills of the approved plugins there,
-with their references. Nothing has to be switched on or installed. A
-program that does not know skills over MCP works as before and can load
-the plugin.
+can do without the plugin. The viewer offers the skills of the approved
+plugins there, with their references, beside its own skill `okf-reading`.
+It names every way to them, and the agent takes the one that fits its
+program best.
 
-Claude Code takes such skills from version 2.1.331 on, according to
-[its documentation](https://code.claude.com/docs/en/skills). This way is
-tested with the client of the MCP SDK and not yet with Claude Code.
+| Way | What the agent does | Fits |
+| --- | --- | --- |
+| skills of the program | nothing, the program lists them beside its own | a program that knows the MCP extension `io.modelcontextprotocol/skills` |
+| resources | reads `skill://plugins/<plugin>/<skill>/SKILL.md` and the references beside it | a program that reads resources of an MCP server |
+| the tool `read_skill` | asks for the list, then for one skill | every program with tools |
+| the plugin | installs it, after asking you | skills that stay without the server |
+
+Claude Code takes the first way from version 2.1.331 on, according to
+[its documentation](https://code.claude.com/docs/en/skills). This is
+tested with the client of the MCP SDK and not yet with Claude Code. Codex
+0.179.0 does not list the skills beside its own. It reads them as
+resources and with the tool, which was tried without a conversation.
 
 * Only approved versions are offered. A new approval replaces the old
   version, and a withdrawn plugin takes its skills along.
@@ -162,8 +170,7 @@ tested with the client of the MCP SDK and not yet with Claude Code.
 * The agent gets the skills of the bundles its account may see. With
   `OKF_MCP_PUBLIC=true` an agent without a key gets those a guest may see.
 
-Use one of the two ways. With the plugin and MCP together the agent may
-list a skill twice.
+With the plugin and MCP together the agent may list a skill twice.
 
 # Updates
 

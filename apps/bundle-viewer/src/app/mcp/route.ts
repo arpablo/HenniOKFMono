@@ -3,7 +3,7 @@ import { readConfig } from "../../lib/config";
 import { pathHider } from "../../lib/findings";
 import { currentLibrary } from "../../lib/library";
 import { ensureInstance } from "../../lib/instance";
-import { publishedSkills } from "../../lib/published-skills";
+import { publishedSkills, publishedSkillsUrl } from "../../lib/published-skills";
 import { mcpSemantic } from "../../lib/semantic";
 
 export const dynamic = "force-dynamic";
@@ -28,6 +28,7 @@ export const { GET, POST, DELETE } = mcpRoute({
   semantic: mcpSemantic,
   // Beside okf-reading: the skills of the approved plugins.
   liveSkills: publishedSkills,
+  pluginsUrl: publishedSkillsUrl,
   prepare: async () => {
     await ensureInstance();
     await currentLibrary();

@@ -175,6 +175,7 @@ tools write, and only comments.
 | \`bundle_overview\` | the map of a bundle: its counts, types, tags, findings, and its folders and pages in reading order |
 | \`read_page\` | read a page: the whole file with its facts (kind, type, status, trust tier, due for review, replacement, tags, links, siblings, sections); \`section\` gives one section only |
 | \`read_image\` | look at one image of a page, such as a screenshot or a diagram, by its file as \`read_page\` names it under \`images\`; an SVG comes as its source |
+| \`read_skill\` | the skills of the server, instructions for one kind of task: without arguments all of them and every way to take them, with \`skill\` its instructions |
 | \`recent_changes\` | the pages changed last, of every bundle or one, with \`since\` |
 | \`list_findings\` | what a bundle does not follow of OKF or of the profile, per finding the code, severity, rule, file, route, line and text; narrow it with \`severity\`, \`code\` or \`route\` |${row(
     extensions.has("scp"),
@@ -190,11 +191,20 @@ tools write, and only comments.
 | \`reply_to_comment\` | answer a comment, as the account of the key |
 | \`comment_on_page\` | write a new comment on a whole page |
 
-The server also brings the skill \`okf-reading\`; read it if your harness
-offers skills of an MCP server.${
+# The skills
+
+The server brings the skill \`okf-reading\`${plugins ? " and the skills of the approved plugins" : ""}. Take them in the way
+that fits your harness best:
+
+1. **As skills of your harness**, where it loads skills from an MCP server
+   (the extension \`io.modelcontextprotocol/skills\`). Nothing to do.
+2. **As resources**, where it reads those of an MCP server: each skill is
+   \`skill://…/SKILL.md\`, with its references beside it.
+3. **With the tool \`read_skill\`**, in every harness.${
     plugins
-      ? ` It then also gets the skills of the
-approved plugins from this server, and you need no plugin for them.`
+      ? `
+4. **As a plugin** for Claude Code or Codex, when the skills should stay
+   without this server. See the next section.`
       : ""
   }
 

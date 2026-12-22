@@ -1,6 +1,9 @@
 import type { PluginSkill } from "@okfmono/okf-plugins/plugins";
 import { hiddenBundles } from "@okfmono/okf-index/read";
+import { PLUGIN_FILES } from "@okfmono/okf-next/paths";
+import { pluginAddresses } from "@okfmono/okf-next/plugins-route";
 import { resolvePublished } from "./published-plugins";
+import { releaseOrigin } from "./release-admin";
 import { releaseFile, releaseTexts } from "./release-store";
 
 /**
@@ -58,4 +61,12 @@ export function publishedSkills(): SkillFiles {
     return out;
   });
   return files ?? NONE;
+}
+
+/** The address of the instructions for installing plugins, while the reader sees one with a skill. */
+export function publishedSkillsUrl(): string | null {
+  const base = releaseOrigin();
+  return base && Object.keys(publishedSkills()).length > 0
+    ? `${pluginAddresses(base).page}/${PLUGIN_FILES.install}`
+    : null;
 }

@@ -18,7 +18,7 @@ import { configureMcpPublic } from "@okfmono/okf-next/mcp-public";
 import { mcpRoute } from "@okfmono/okf-next/mcp-route";
 import { cleanUp, makeBundle, tempDir } from "../../../test-support/helpers";
 import { readNow, resetLibrary } from "../src/lib/library";
-import { publishedSkills } from "../src/lib/published-skills";
+import { publishedSkills, publishedSkillsUrl } from "../src/lib/published-skills";
 import { reviewPage } from "../src/lib/release-admin";
 import {
   type Change,
@@ -85,7 +85,12 @@ it("gives a client the approved skills with their references, checked by digest"
   installAudience();
   configureMcpPublic(true);
   const directory = asLibrary(() => listBundles())[0].directory;
-  const route = mcpRoute({ name: "skills", version: "1", liveSkills: publishedSkills });
+  const route = mcpRoute({
+    name: "skills",
+    version: "1",
+    liveSkills: publishedSkills,
+    pluginsUrl: publishedSkillsUrl,
+  });
   const connect = async () => {
     const client = new Client(
       { name: "test", version: "1" },
@@ -119,6 +124,25 @@ it("gives a client the approved skills with their references, checked by digest"
     "Nine to five.",
   );
 
+  // A client without the extension gets the same through the tool, and the way to the plugin.
+  const tool = async (args: Record<string, unknown>) =>
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- JSON of known shape
+    (await client.callTool({ name: "read_skill", arguments: args })) as any;
+  const offered = (await tool({})).structuredContent;
+  expect(offered.skills.map((s: { name: string }) => s.name)).toEqual([
+    "okf-reading",
+    "check",
+    "write",
+  ]);
+  expect(offered.ways.at(-1)).toMatchObject({
+    way: "plugin",
+    url: `${base}/plugins/install.md`,
+  });
+  const file = "references/schedule.md";
+  expect((await tool({ skill: "check", file })).structuredContent.text).toContain(
+    "Nine to five.",
+  );
+
   // A change of the page is not served before an admin approves it.
   fs.writeFileSync(path.join(root, "check.md"), skill("Check", "Not approved."));
   await readNow();
@@ -130,6 +154,8 @@ it("gives a client the approved skills with their references, checked by digest"
     "skill://okf-reading/SKILL.md",
   ]);
   await expect(client.readResource({ uri: reference })).rejects.toThrow();
+  expect((await tool({ skill: "check" })).isError).toBe(true);
+  expect((await tool({})).structuredContent.ways).toHaveLength(3);
   expect(await asVisitor(user, async () => files())).toHaveLength(3);
   await client.close();
 });

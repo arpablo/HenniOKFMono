@@ -220,6 +220,7 @@ describe("the current protocol", () => {
       "list_findings",
       "read_image",
       "read_page",
+      "read_skill",
       "recent_changes",
       "search",
     ]);
@@ -811,6 +812,46 @@ describe("the current protocol", () => {
     const reading = listing.skills.find((s) => s.frontmatter.name === "okf-reading")!;
     const file = await skills.read(reading);
     expect(JSON.stringify(file)).toContain("read_page");
+    await client.close();
+  });
+});
+
+describe("read_skill", () => {
+  it("names the skills and the ways to them, and reads one", async () => {
+    const client = await modern();
+    const call = (args: Record<string, unknown>) =>
+      client.callTool({ name: "read_skill", arguments: args });
+    const all = json(await call({}));
+    expect(all.skills.map((s: { name: string }) => s.name)).toEqual([
+      "house-rules",
+      "okf-reading",
+    ]);
+    // Without plugins of the application none are named.
+    expect(all.ways.map((w: { way: string }) => w.way)).toEqual([
+      "extension",
+      "resources",
+      "tool",
+    ]);
+    const uri = "skill://house-rules/SKILL.md";
+    for (const skill of ["house-rules", uri]) {
+      expect(json(await call({ skill }))).toMatchObject({ uri, files: ["SKILL.md"] });
+    }
+    // The tool and the resource give the same text.
+    const resource = await client.readResource({ uri });
+    expect(json(await call({ skill: uri })).text).toBe(
+      (resource.contents[0] as { text: string }).text,
+    );
+    for (const args of [
+      { skill: "nothing" },
+      { file: "SKILL.md" },
+      { skill: "house-rules", file: "../okf-reading/SKILL.md" },
+    ]) {
+      expect((await call(args)).isError, JSON.stringify(args)).toBe(true);
+    }
+    const { tools } = await client.listTools();
+    expect(tools.find((t) => t.name === "read_skill")!.description).toContain(
+      "house-rules (The rules of this house.)",
+    );
     await client.close();
   });
 });

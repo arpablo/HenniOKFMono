@@ -37,7 +37,7 @@
 | `test/plugin-recovery.test.ts` | approval as an admin, collisions, source changes, backup, restore, a full database and the loopback origin |
 | `test/plugin-approve.ts` | helper: approves every candidate that passed its review |
 | `src/components/plugin-access.tsx` | `PluginAccess` shows MCP requirements for a download |
-| `src/lib/published-skills.ts` | the skills of the approved plugins for MCP: `publishedSkills` |
+| `src/lib/published-skills.ts` | the skills of the approved plugins for MCP and the address of the instructions for the plugins: `publishedSkills`, `publishedSkillsUrl` |
 | `test/published-skills.test.ts` | the skills over MCP with the client of the SDK: approval, digests, visibility, one copy per skill |
 | `test/plugin-mcp.test.ts` | offline references, live reads, stale index and revocation |
 | `test/mcp-public.test.ts` | MCP without a key sees only the bundles a guest sees |
