@@ -537,6 +537,10 @@ log is the log of the container `okf-bundle-viewer-backup`; with the
 Docker Manager it needs no terminal. The archive holds the same as that
 of `docker/backup.sh` below.
 
+The archive holds the settings of the admin too: the sources and folders,
+who sees which bundle, what guests may, the featured bundle and the
+extensions.
+
 Where there is a terminal, `docker/backup.sh` does the same through cron.
 It writes an archive of everything that is not derived to
 `/srv/okf-bundle-viewer-backup`, copies the account and plugin databases with the
@@ -582,6 +586,30 @@ docker compose -f /opt/okf-bundle-viewer/docker/compose.vps.yml up -d
 
 The index and the fetched sources are built anew at the start. Remove
 `/srv/okf-bundle-viewer.old` once everything works.
+
+### An archive without `visibility.json`
+
+Archives written before 2026-12-22 lack the levels of the bundles
+(`visibility.json`), what guests may (`access.json`) and the featured
+bundle. Started as it is, such an archive shows **every bundle to
+everyone**, also those an admin had hidden. Check before `up -d`:
+
+```bash
+ls /srv/okf-bundle-viewer/visibility.json
+```
+
+When the file is missing, keep all bundles with the admins at first. Set
+`OKF_VISIBILITY_STRICT=true` in `docker/.env` and write an empty file:
+
+```bash
+echo '{ "version": 2, "bundles": {} }' > /srv/okf-bundle-viewer/visibility.json
+chown 1000:1000 /srv/okf-bundle-viewer/visibility.json
+```
+
+After `up -d`, sign in as an admin, choose the level of every bundle at
+`/settings/visibility` and save. The saved levels stay when you take
+`OKF_VISIBILITY_STRICT` out again. Set the switches for guests at
+`/settings/access` and the featured bundle anew.
 
 ## Reading the sources from outside
 

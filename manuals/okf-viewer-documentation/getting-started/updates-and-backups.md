@@ -3,7 +3,7 @@ type: Guide
 title: Updates and backups
 description: Updating to a new image, going back, the daily backup and how to restore it.
 tags: [updates, backup, restore, docker]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T08:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T13:00:00Z" }
 ---
 
 # Keeping it fresh and safe
@@ -38,9 +38,13 @@ newest `0.1.x`, and not every change of the code.
 The service `backup` of the Compose file writes an archive at its start
 and then every 24 hours to `/srv/okf-bundle-viewer-backup`, and removes
 archives older than 14 days, but only after a backup that succeeded:
-while backups fail, the older archives stay. The archive holds `library.json`,
-`users/`, `styles/` and `folder-images/`; the database of the
-accounts is copied with the backup function of SQLite and checked. The
+while backups fail, the older archives stay. The archive holds the accounts
+and comments, the styles, the images of the folders, the approved plugins
+and every setting of the admin. These are the sources and folders
+(`library.json`), [who sees which bundle](../admins/who-sees-what.md)
+(`visibility.json`), what guests may (`access.json`), the featured bundle
+and the extensions. The databases are copied with the backup function of
+SQLite and checked. The
 index and the fetched sources are not backed up: they are built anew.
 
 Where there is a terminal, `docker/backup.sh` does the same through
@@ -64,3 +68,21 @@ docker compose -f /opt/okf-bundle-viewer/docker/compose.vps.yml up -d
 ```
 
 Remove `/srv/okf-bundle-viewer.old` once everything works.
+
+> [!WARNING]
+> Archives written before 2026-12-22 lack `visibility.json`. Started as it
+> is, such an archive shows every bundle to everyone, also those you had
+> hidden.
+
+When the file is missing after unpacking, keep all bundles with the admins
+at first. Before `up -d`, set `OKF_VISIBILITY_STRICT=true` in
+`docker/.env` and write an empty file:
+
+```bash
+echo '{ "version": 2, "bundles": {} }' > /srv/okf-bundle-viewer/visibility.json
+chown 1000:1000 /srv/okf-bundle-viewer/visibility.json
+```
+
+Then sign in as an admin, choose the level of every bundle at
+`/settings/visibility` and save. The saved levels stay when you take
+`OKF_VISIBILITY_STRICT` out again.

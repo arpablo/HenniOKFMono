@@ -719,6 +719,10 @@ On 2026-12-06:
 113. **A folder has an optional description and image in `library.json`**
     (2026-12-22), as the user asked. The library file knew both fields
     already. Determination IN.
+114. **The optimization plan, backup first** (2026-12-22). The user agreed
+    ("ja") to build priority 1 of `Optimierungen.md`, every setting in the
+    backup, and the first change of priority 2, and to keep the plan with
+    its corrected state on `main`. Determination IO.
 
 ## Determined by Claude, confirmed
 
@@ -2771,3 +2775,14 @@ The next determination gets the letters HA.
   `/settings/folders/<id>` and removed when it is left empty. Without a
   description the tile names what is inside, as before (EP said a folder
   has none, which no longer holds).
+- **IO. Every setting in the backup** (2026-12-22, unconfirmed). Decision
+  114. Both backups keep their own list of parts, because one is a shell
+  script on the server and the other runs in the image; a test compares
+  them. `library.previous.json`, the copy left by a new seed, stays out.
+  The settling of a library without `visibility.json` is unchanged: it
+  still opens every bundle, strict or not. For an archive from before this
+  change the operator adds an empty file of version 2 and starts strict
+  (`INSTALL.md`). The check of the image hides a bundle before the backup
+  in place of the file of version 1 it wrote after the restore;
+  `visibility-settle.test.ts` and `bundle-visibility.test.ts` cover the
+  settling. The second copy of the plan is dropped (decision 42).
