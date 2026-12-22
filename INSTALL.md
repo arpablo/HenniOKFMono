@@ -23,7 +23,7 @@ angle brackets, such as `<subdomain>.<domain>`, stands for your own value.
 11. [Step 9: the first admin](#step-9-the-first-admin)
 12. [Step 10: bundles, sources and folders](#step-10-bundles-sources-and-folders)
 13. [Signing up and e-mail](#signing-up-and-e-mail)
-14. [Semantic search for agents](#semantic-search-for-agents)
+14. [Semantic search](#semantic-search)
 15. [Updating and going back](#updating-and-going-back)
 16. [Backup and restore](#backup-and-restore)
 17. [Reading the sources from outside](#reading-the-sources-from-outside)
@@ -252,7 +252,7 @@ nano docker/.env
 | `OKF_MCP_PUBLIC` | optional: `true` lets a client read through `/mcp` without an API key. It sees the bundles a guest sees and gets no comment tools. `OKF_MCP_GUEST_LIMIT` sets its requests per minute and address, 30 by default |
 | `OKF_TRUSTED_ORIGINS` | optional: further addresses from which a browser may sign in, separated by commas. Empty means only `https://<subdomain>.<domain>` |
 | `OKF_SMTP_...`, `OKF_MAIL_...`, `OKF_SIGN_UP`, `OKF_CAPTCHA...` | optional: e-mail, signing up and a captcha, see [Signing up and e-mail](#signing-up-and-e-mail) |
-| `OKF_EMBEDDING_MODEL`, `OKF_EMBEDDING_DOWNLOAD` | optional: the semantic search, see [Semantic search for agents](#semantic-search-for-agents) |
+| `OKF_EMBEDDING_MODEL`, `OKF_EMBEDDING_DOWNLOAD` | optional: the semantic search, see [Semantic search](#semantic-search) |
 | `TRAEFIK_NETWORK`, `TRAEFIK_ENTRYPOINT`, `TRAEFIK_CERTRESOLVER` | the three names of step 3 |
 | `ACME_EMAIL` | only with Traefik of step 3 b |
 
@@ -459,13 +459,14 @@ The links in the messages lead to `OKF_URL`. A captcha loads a script from
 the captcha service in the browser of the visitor. The log names a failed
 delivery with "Mail (" and the kind of message, never the visitor.
 
-## Semantic search for agents
+## Semantic search
 
-An agent that reads over MCP finds pages by their words. With an embedding
-model the viewer also finds pages that mean what the agent asks, in other
-words and in another language. The model runs inside the container.
+Agents and readers find pages by their words. With an embedding model the
+viewer also finds pages that mean what they ask, in other words and in
+another language. The model runs inside the container.
 Nothing is sent to a service, and the viewer writes no answers itself.
-The search of a reader stays as it is.
+On the search page the pages that hold every word stay in front, and up to
+ten pages close in meaning follow when there are few.
 
 It is off until you name a model. Add this line to the settings of step 7
 and start the container again.
@@ -488,7 +489,7 @@ What happens then:
 
 The page Settings shows one line with the model, the state and the number
 of pages. The log names the same with the prefix `semantic:`. While the
-state is not "ready" the agents get the search by words.
+state is not "ready" agents and readers get the search by words.
 
 | Setting | Meaning |
 | --- | --- |

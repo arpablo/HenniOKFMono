@@ -1,6 +1,11 @@
 import path from "node:path";
 import { indexStamp } from "@okfmono/okf-index/read";
-import { searchDocuments } from "@okfmono/okf-index/search";
+import {
+  type ClosePage,
+  type SearchFilter,
+  rankable,
+  searchDocuments,
+} from "@okfmono/okf-index/search";
 import type { Semantic, SemanticStatus } from "@okfmono/okf-embeddings/service";
 import { dataDirectory } from "./config";
 
@@ -119,6 +124,23 @@ export const mcpSemantic = {
     limit: number,
   ) => (await current()?.made)?.rank(query, allowed, limit) ?? null,
 };
+
+/**
+ * How many pages close in meaning a reader gets at most. The ranking has no
+ * threshold and always finds its closest pages, so a long list would end in
+ * pages that have nothing to do with the query.
+ */
+export const CLOSE_PAGES = 10;
+
+/**
+ * The pages closest in meaning to the query of a reader, among those the
+ * reader sees and the filter lets through. Null without a model, while the
+ * vectors are computed and after a failure: the search then goes by words.
+ */
+export async function closePages(q: string, filter: SearchFilter): Promise<ClosePage[] | null> {
+  const semantic = await current()?.made;
+  return (await semantic?.rank(q, rankable(filter), CLOSE_PAGES)) ?? null;
+}
 
 /** The service once its promise has settled; a state is asked for synchronously. */
 const settled = new WeakMap<Slot, Semantic | null>();

@@ -61,7 +61,8 @@ State: 2026-12-06.
 | `hazards.ts` | the hazards in the index: the hazards of a bundle, of a page, and the concepts of a hazard | `HazardRow`, `HazardConcept`, `bundleHazards`, `pageHazards`, `hazardConcepts` |
 | `profile-check.ts` | the rules of the Structured Concept Profile across bundles and readings | `ScpEntry`, `Seen`, `seenKey`, `checkAcrossBundles`, `nextSeen`, `readSeen` |
 | `identity.ts` | the lasting identity of a page apart from its address | `PageIdentity`, `PageAddress`, `bundleIdentity`, `pageIdentity`, `pageAt`, `bundleSlugOf`, `pageAddressOf` |
-| `search.ts` | the full-text search with facets | `Segment`, `MIN_LENGTH`, `MAX_LENGTH`, `PAGE_SIZE`, `API_LIMIT`, `SUGGESTIONS`, `OPEN`, `CLOSE`, `STATUS_VALUES`, `STALE_VALUES`, `StaleValue`, `ftsQuery`, `ftsAnyQuery`, `segments`, `Markers`, `NO_MARKERS`, `PageFacts`, `pageFacts`, `markersOf`, `replacementOf`, `SearchFilter`, `SearchOptions`, `SearchMode`, `hasFacet`, `Hit`, `FacetCount`, `SearchResult`, `search`, `countHits`, `locationOf`, `Suggestion`, `suggestions`, `readFilter` |
+| `search.ts` | the full-text search with facets | `Segment`, `MIN_LENGTH`, `MAX_LENGTH`, `PAGE_SIZE`, `API_LIMIT`, `SUGGESTIONS`, `OPEN`, `CLOSE`, `STATUS_VALUES`, `STALE_VALUES`, `StaleValue`, `ftsQuery`, `ftsAnyQuery`, `segments`, `Markers`, `NO_MARKERS`, `PageFacts`, `pageFacts`, `markersOf`, `replacementOf`, `SearchFilter`, `SearchOptions`, `SearchMode`, `ClosePage`, `Correction`, `rankable`, `hasFacet`, `Hit`, `FacetCount`, `SearchResult`, `search`, `countHits`, `locationOf`, `Suggestion`, `suggestions`, `readFilter` |
+| `words.ts` | the words of the index a slip away from a word | `MIN_WORD`, `TWO_SLIPS`, `fold`, `slips`, `wordsNear` |
 | `tag-model.ts` | the shape of tags, the normal form, the step in a cloud; imports only a type | `TagFilter`, `TagCount`, `TaggedPage`, `normalizeTag`, `cloudStep` |
 | `recent.ts` | the pages by their last change, the latest first | `recentPages` |
 | `tags.ts` | the tag cloud and the pages of a tag from the index | `tagCloud`, `pagesWithTag`, everything of `tag-model` |
@@ -105,7 +106,7 @@ State: 2026-12-06.
 
 In the viewer `src/lib/semantic.ts` reads `OKF_EMBEDDING_MODEL` and holds
 the service (`SemanticConfig`, `readSemanticConfig`, `scheduleSemantic`,
-`semanticStatus`, `mcpSemantic`). Tests in
+`semanticStatus`, `mcpSemantic`, `closePages`, `CLOSE_PAGES`). Tests in
 `packages/okf-embeddings/test/embeddings.test.ts` and `model.test.ts`,
 and `apps/bundle-viewer/test/semantic.test.ts`.
 
@@ -328,6 +329,8 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `packages/okf-index/test/type-pages.test.ts` | the concepts of a type |
 | `packages/okf-index/test/okf-trust.test.ts` | tiers, staleness, replacements on the index of the fixtures |
 | `packages/okf-index/test/search.test.ts` | the search |
+| `packages/okf-index/test/words.test.ts` | the slips between two words |
+| `tests/search-quality.test.ts`, `tests/search-questions.ts` | 60 searches of readers and how often a right page is among the first five hits |
 | `packages/okf-react/test/concept-panel.test.tsx` | the places of the panel "Concept" for the comment mode |
 | `packages/okf-react/test/components.test.tsx` | findings, sources, navigation, "Linked from", search parts |
 | `packages/okf-react/test/graph.test.tsx` | legend, list, notices, local graph and viewer before opening |

@@ -10,7 +10,9 @@ positions and past searches out of the application. Do not add a
 personal activity log or track changes since a reader's last visit.
 
 Status on 2026-12-22: priority 1, the first change of priority 2,
-priority 3, the first step of priority 4 and priority 5 are done. Since the review, three decisions changed what
+priority 3, the first step of priority 4, priority 5, priority 6
+without related pages, priority 8 and the first part of priority 9 are
+done. Since the review, three decisions changed what
 the plan builds on. Bundles are visible by default (decision 108). MCP can
 serve guests without a key (decision 109). MCP answers carry the web
 address of each page (decision 112).
@@ -26,7 +28,7 @@ the case for further development.
 | [3](#3-reduce-the-work-to-open-a-page) | Reduce the work to open a page | Faster reading and navigation | Done |
 | [4](#4-build-the-index-in-the-background) | Build the index in the background | Keep the viewer responsive during updates | First step done |
 | [5](#5-reduce-full-text-search-costs) | Reduce full text search costs | Keep broad searches fast | Done |
-| 6 | Improve search for readers | Find relevant pages across terms and languages | Medium |
+| [6](#6-improve-search-for-readers) | Improve search for readers | Find relevant pages across terms and languages | Done, related pages open |
 | [8](#8-group-administrative-tasks) | Group administrative tasks | Find settings and diagnose problems faster | Done |
 | [9](#9-extend-browser-and-load-tests) | Extend browser and load tests | Catch regressions before deployment | First part done |
 | 10 | Prepare packages for external use | Let other applications reuse the reader and components | Large |
@@ -421,6 +423,40 @@ Use a count-only path for wider search suggestions on the
 
 ## 6. Improve search for readers
 
+**Done on 2026-12-22, except related pages.** [60 searches](tests/search-questions.ts)
+in English and German with their expected pages measure the search, ten
+each with plain words, inflected words, misspellings, synonyms, whole
+questions and another language than the bundle. 24 of them were held back
+while choosing. The table counts the searches with a right page among the
+first five hits.
+
+| Of ten each, within the bundle | Before | Corrected words | With the model too |
+| --- | ---: | ---: | ---: |
+| Plain words | 10 | 10 | 10 |
+| Inflected words | 8 | 8 | 9 |
+| Misspellings | 3 | 10 | 10 |
+| Synonyms | 4 | 4 | 8 |
+| Whole questions | 9 | 9 | 10 |
+| Another language | 0 | 1 | 9 |
+| All 60 | 34 | 42 | 56 |
+| All 60, in the whole library | 36 | 44 | 52 |
+
+What was built:
+
+- A word that stands on no page gives way to the closest one. This needs no
+  model and no new index.
+- With `OKF_EMBEDDING_MODEL` the search page adds up to ten pages close in
+  meaning. Visibility and filters hold for both rankings. Without the
+  model, or until it is ready, the search goes by words.
+- Stemming answered one more search and made whole questions in the library
+  worse, so it was left out. A list of synonyms is not needed beside the
+  model.
+
+[The test](tests/search-quality.test.ts) keeps these results from getting
+worse. The questions come from the bundles of this repository, so real
+searches may do better or worse. Related pages remain open. The text below
+describes the proposal.
+
 Build a small set of English and German questions with expected results.
 Measure how often a relevant page appears in the first five hits.
 Include misspellings, inflected words, synonyms and queries in a language
@@ -526,8 +562,8 @@ with measurements from those changes.
 | --- | --- | --- |
 | 1 | Backups (done), bounded MCP result preparation (done) and repeated reading queries (done) | 2 to 4 days for the whole phase |
 | 2 | Background indexing (first step done), search costs (done) and load tests (done) | 5 to 10 days |
-| 3 | Hybrid search in the viewer and relevance tests | 5 to 10 days |
-| 4 | Group administrative settings and show system status | 3 to 7 days |
+| 3 | Hybrid search in the viewer and relevance tests (done) | 5 to 10 days |
+| 4 | Group administrative settings and show system status (done) | 3 to 7 days |
 | 5 | Revision comparisons, navigation and agent tools | 10 to 20 days |
 
 ## Strategic potential

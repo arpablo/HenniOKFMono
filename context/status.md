@@ -3,6 +3,23 @@
 What exists, since when, and what is open. The newest state stands first.
 Update after every step.
 
+## 2026-12-22: the search for readers finds more
+
+`tests/search-questions.ts` holds 60 searches in English and German with the
+pages that answer them, and `tests/search-quality.test.ts` measures how
+often one is among the first five hits. The search page and `/api/search`
+correct a word that stands on no page (`words.ts` in
+`packages/okf-index/src/`) and, with `OKF_EMBEDDING_MODEL`, add pages close
+in meaning (`closePages()` in the viewer).
+
+| Right page among the first five, of 60 | Before | Corrected words | With the model too |
+| --- | ---: | ---: | ---: |
+| Within the bundle | 34 | 42 | 56 |
+| In the whole library | 36 | 44 | 52 |
+
+Priority 6 of `Optimierungen.md`, decision 115, determinations IW and IX.
+Open: related pages on a reading page. Not measured: the model on the VPS.
+
 ## 2026-12-22: the settings in five areas, with what needs attention
 
 `/settings` groups the pages of the admin into Library, People and access,
@@ -1190,7 +1207,7 @@ bundles of an agent today, so this shows nowhere.
   over MCP is open.
 - A dark variant of the tokens.
 - Publishing the packages to a registry.
-- Search: stemming.
+- Search: stemming was measured and brings little (determination IW).
 - Accounts: passkeys are tested only with a virtual authenticator of
   Chromium; no sign-in
   through another provider; the

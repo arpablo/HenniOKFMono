@@ -3,7 +3,7 @@ type: Guide
 title: Searching
 description: How the search of the OKF Viewer finds pages, from the suggestions while you type to the choice of folders and bundles, the filters and the search with whole questions.
 tags: [search, filters, scope]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T15:00:00Z" }
 ---
 
 # The search field
@@ -24,6 +24,9 @@ pages that contain some of the words follow, and a line above the hits
 says so. Filler words such as "how" or "the" do not count. Why this
 matters most for AI agents is told in the
 [fourth part of the series](../agents-and-search.md).
+
+A mistyped word is no dead end either. When no page contains it, the search
+takes the closest word that a page does contain and says so above the hits.
 
 # Where it looks
 

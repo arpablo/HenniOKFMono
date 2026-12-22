@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: The semantic search
-description: How the search of an agent finds pages by meaning, and how an admin switches it on.
+description: How the search finds pages by meaning, for agents and for readers, and how an admin switches it on.
 tags: [agents, search, semantic, embeddings]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T15:00:00Z" }
 ---
 
 # Words are not meaning
@@ -21,7 +21,14 @@ uses. The tool `search` copes with that in two steps.
    result names the mode `hybrid`.
 
 The model is multilingual E5 Small. It runs on the server of the viewer,
-and no text leaves it. The search page for people searches by words only.
+and no text leaves it.
+
+# For readers
+
+The search page uses the same model. Pages that hold every word stay in
+front, in their order. When they do not fill the first page of hits, up to
+ten pages close in meaning follow, mixed with those that hold some of the
+words. Visibility and filters hold for them as well.
 
 # Switching it on
 
@@ -34,12 +41,15 @@ The semantic search is off until the admin sets one variable.
 
 At the first start the viewer fetches the model, about 135 MB, and computes
 the vectors of every page in the background. The page **Settings** shows
-how far it is. Until it is ready, `search` finds by words alone.
+how far it is. Until it is ready, agents and readers find by words alone.
 
 # Is it worth it?
 
 On 34 test questions, each within its own bundle, the right page landed
 in the first five for 28 questions with the semantic search and for 23
-with words alone. It costs memory and time on the server, which nobody
+with words alone. For the search page we measured 60 other searches in
+English and German, with mistyped words, synonyms and another language than
+the bundle. A right page was among the first five for 56 of them, and for
+42 without the model. It costs memory and time on the server, which nobody
 has measured yet on a small server. A small library with good tags often
 does fine without it.

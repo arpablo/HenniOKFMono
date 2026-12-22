@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: The semantic search
-description: How the OKF Viewer lets agents search by meaning with a small embedding model on its own server, and how an admin switches it on.
+description: How the OKF Viewer lets agents and readers search by meaning with a small embedding model on its own server, and how an admin switches it on.
 tags: [search, semantic, embeddings, rag, mcp]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T15:00:00Z" }
 ---
 
 # Words and meaning
@@ -31,8 +31,9 @@ search by words gives one ranking, the search by meaning another.
 Reciprocal rank fusion merges them, so a page that ranks well in both
 comes first. The result then names the mode `hybrid`.
 
-The semantic search serves agents. The search page for people searches by
-words.
+The search page for people uses the same model. Pages that hold every word
+stay in front there, and up to ten pages close in meaning follow when there
+are few of them.
 
 # Switching it on
 
@@ -45,6 +46,6 @@ It is off until the admin sets one variable.
 
 The viewer fetches the model at its first start and computes the vectors
 in the background. The settings page shows how far it is. Until it is
-ready, `search` uses the words alone.
+ready, both searches use the words alone.
 
 Back to [part 4](../agents-and-search.md).

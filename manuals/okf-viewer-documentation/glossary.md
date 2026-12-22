@@ -3,7 +3,7 @@ type: Glossary
 title: Glossary
 description: Every special word of this documentation, explained in one or two sentences.
 tags: [glossary, terms, beginners]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T15:00:00Z" }
 ---
 
 # Admin
@@ -136,7 +136,7 @@ Where a page comes from, the fields `generated`, `verified` and `sources` say wh
 
 # Semantic search
 
-A search by meaning instead of words, for agents, it uses a small embedding model on the server.
+A search by meaning instead of words, for agents and readers, it uses a small embedding model on the server.
 
 # Setup token
 

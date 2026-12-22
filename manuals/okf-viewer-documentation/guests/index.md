@@ -10,7 +10,7 @@ extensions that some bundles use.
 # Pages
 
 * [Finding and reading](reading.md) - The start page, folders, the start page of a bundle, a page with its panel, the phone and the two languages.
-* [Searching](searching.md) - The search field, where a search looks, whole questions, the filters and what happens when nothing is found.
+* [Searching](searching.md) - The search field, where a search looks, whole questions, mistyped words, the filters and what happens when nothing is found.
 * [Tags, types and the graph](exploring.md) - The tag cloud, the type cloud, the graph of a bundle and of a page, and the findings.
 * [Trust and lifecycle](trust-and-lifecycle.md) - What the badges Human-reviewed, Machine-confirmed and Unverified mean, and the marks Draft, Deprecated and Due for review.
 * [Maps](maps.md) - Reading a bundle along a path of its own, such as the first cup of espresso.
