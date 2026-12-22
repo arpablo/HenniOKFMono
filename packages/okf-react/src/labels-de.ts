@@ -937,6 +937,12 @@ export const okfDe: OkfLabels = {
     titleSaved: "Der Titel ist gespeichert.",
     titleCleared: "Der Titel ist entfernt. Der Viewer heißt OKF Viewer.",
     name: "Name",
+    description: "Beschreibung",
+    descriptionHint:
+      "Eine Zeile auf der Kachel und auf der Seite des Ordners. Leer nennt die Kachel, was im Ordner liegt.",
+    saveDescription: "Beschreibung speichern",
+    descriptionSaved: "Die Beschreibung ist gespeichert.",
+    descriptionRemoved: "Die Beschreibung ist entfernt.",
     parent: "Ort",
     topLevel: "Oberste Ebene",
     rename: "Umbenennen",

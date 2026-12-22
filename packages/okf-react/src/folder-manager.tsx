@@ -5,7 +5,7 @@ import type { OkfLabels } from "./labels-en";
 
 /**
  * The forms with which the admin keeps the folders of a library: a new
- * folder; per folder its name, its place, its cover image, its bundles,
+ * folder; per folder its name, its description, its place, its cover image, its bundles,
  * the bundles that left the library, and deleting it. Every form calls a
  * server action of the application in the shape of `useActionState` and
  * sends the id of the folder in the field `id`; what is shown comes from
@@ -158,6 +158,42 @@ export function NameForm({
       <div className="okf-row-actions">
         <button type="submit" disabled={busy} className="okf-button">
           {F.rename}
+        </button>
+      </div>
+      <Message state={state} />
+    </form>
+  );
+}
+
+/** The line below the name of a folder. Empty, its tile names what is inside. */
+export function DescriptionForm({
+  id,
+  description,
+  maxLength,
+  action,
+  t,
+}: { id: string; description: string; maxLength: number; action: FolderAction } & T) {
+  const F = t.folderSettings;
+  const [state, submit, busy] = useActionState<FolderState, FormData>(action, null);
+  return (
+    <form action={submit} aria-label={F.description} className="okf-form">
+      <Id id={id} />
+      <label className="okf-field">
+        <span className="okf-field__label">{F.description}</span>
+        <input
+          name="description"
+          maxLength={maxLength}
+          defaultValue={description}
+          aria-describedby="folder-description-hint"
+          className="okf-input"
+        />
+      </label>
+      <p id="folder-description-hint" className="okf-field__hint">
+        {F.descriptionHint}
+      </p>
+      <div className="okf-row-actions">
+        <button type="submit" disabled={busy} className="okf-button">
+          {F.saveDescription}
         </button>
       </div>
       <Message state={state} />

@@ -43,6 +43,7 @@ import {
   moveFolder,
   removeFolderBundle,
   removeFolderImage,
+  describeFolder,
   renameFolder,
   setFolderBundles,
   setFolderImage,
@@ -703,6 +704,15 @@ describe("the folders in the data directory", () => {
     expect(garden).toMatchObject({ id: "garten-hofe", parent: "home" });
     renameFolder(config, "garten-hofe", "Gardens");
     expect(status(() => renameFolder(config, "garten-hofe", ""))).toBe(400);
+    const described = () =>
+      storedFolders(config).folders.find((f) => f.id === "garten-hofe")?.description;
+    expect(describeFolder(config, "garten-hofe", "  Beds and yards. ")).toBe("Beds and yards.");
+    expect(described()).toBe("Beds and yards.");
+    expect(status(() => describeFolder(config, "garten-hofe", "x".repeat(241)))).toBe(400);
+    expect(status(() => describeFolder(config, "garten-hofe", "a\nb"))).toBe(400);
+    expect(status(() => describeFolder(config, "nothing", "X"))).toBe(404);
+    expect(describeFolder(config, "garten-hofe", " ")).toBeNull();
+    expect(described()).toBeUndefined();
     expect(status(() => moveFolder(config, "home", "garten-hofe"))).toBe(409);
     createFolder(config, "Deep", "garten-hofe");
     expect(status(() => createFolder(config, "Deeper", "deep"))).toBe(409);

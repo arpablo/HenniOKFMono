@@ -210,7 +210,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `search-results.tsx` | the parts of a search page; a hit leads with its title | `Excerpt`, `ResultCount`, `countText`, `scopeWords`, `BundleFilter`, `SearchFacets`, `ActiveFilters`, `activeFilters`, `FILTER_FIELDS`, `WiderSearch`, `SearchHits`, `Paging` |
 | `sources.tsx` | the list of sources and their state | `SourceList` |
 | `status.tsx` | the rows of `/status` and "Read now" (client) | `StatusRow`, `StatusRows`, `ReadState`, `ReadAction`, `ReadNowButton` |
-| `folder-manager.tsx` | the forms of the folders for the admin (client) | `FolderState`, `FolderAction`, `ParentChoice`, `BundleChoice`, `LibraryTitleForm`, `NewFolder`, `NameForm`, `MoveForm`, `ImageForm`, `BundlesForm`, `Orphaned`, `DeleteForm` |
+| `folder-manager.tsx` | the forms of the folders for the admin (client) | `FolderState`, `FolderAction`, `ParentChoice`, `BundleChoice`, `LibraryTitleForm`, `NewFolder`, `NameForm`, `DescriptionForm`, `MoveForm`, `ImageForm`, `BundlesForm`, `Orphaned`, `DeleteForm` |
 | `source-manager.tsx` | the sources of a library for the admin (client) | `SourceState`, `SourceAction`, `SourceView`, `SourceManager` |
 | `style-state.ts` | the variant on the page (client) | `STYLE_API`, `rememberCustom`, `forgetCustom`, `setShellDefaults`, `useStyle`, `showStyle`, `showDraft`, `chooseStyle`, `choosePersonalStyle` |
 | `style-dialog.tsx` | the dialog of choice and editor (client) | `StyleDialog` |
@@ -230,7 +230,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `src/lib/instance.ts` | the accounts in the data directory: `ensureInstance`, `FALLBACK_URL` |
 | `src/lib/library-file.ts` | the library file, with `unusable` when it cannot be taken as a whole: `LibraryFile`, `parseLibraryFile` |
 | `src/lib/folders.ts` | folders: `FOLDER_LIMITS`, `Folder`, `outlineFolders`, `checkFolders`, `FolderTree`, `wayText`, `flat` |
-| `src/lib/folder-store.ts` | the folders of `library.json` as the admin changes them, and the uploaded cover images: `FolderRejected`, `FOLDER_IMAGES`, `FOLDER_IMAGE_BYTES`, `storedFolders`, `createFolder`, `renameFolder`, `moveFolder`, `setFolderBundles`, `removeFolderBundle`, `setFolderImage`, `removeFolderImage`, `deleteFolder`, `TITLE_LENGTH`, `setLibraryTitle` |
+| `src/lib/folder-store.ts` | the folders of `library.json` as the admin changes them, and the uploaded cover images: `FolderRejected`, `FOLDER_IMAGES`, `FOLDER_IMAGE_BYTES`, `storedFolders`, `createFolder`, `renameFolder`, `describeFolder`, `moveFolder`, `setFolderBundles`, `removeFolderBundle`, `setFolderImage`, `removeFolderImage`, `deleteFolder`, `TITLE_LENGTH`, `setLibraryTitle` |
 | `src/lib/library.ts` | the library and its index: `FolderImage`, `ReadRun`, `LibraryState`, `currentLibrary`, `readNow`, `readSoon`, `resetLibrary` |
 | `src/lib/extensions.ts` | the extensions the admin left on, in `extensions.json` of the data directory: `ExtensionRejected`, `initialExtensions` (`OKF_EXTENSIONS`), `readExtensions`, `switchExtension`, `readExtensionsNow`, `extensionActive`, `extensionsKey` |
 | `src/lib/store.ts` | `library.json` in the data directory, its seed and its sources: `SourceRejected`, `oneBundleLibrary`, `SEED_NOTE`, `PREVIOUS_LIBRARY`, `seeded`, `writeWhole`, `readStoredText`, `storedSources`, `GitInput`, `saveGitSource`, `deleteSource` |

@@ -20,7 +20,8 @@ import { type Folder, checkFolders, outlineFolders } from "./folders";
  *       "layout": "bundle", "tokenVariable": "OKF_SOURCE_DOCS" }
  *   ],
  *   "folders": [
- *     { "id": "machines", "name": "Machines", "image": "covers/machines.webp" },
+ *     { "id": "machines", "name": "Machines", "description": "Everything with a plug.",
+ *       "image": "covers/machines.webp" },
  *     { "id": "lamps", "name": "Lamps", "parent": "machines", "bundles": ["lamp"] }
  *   ]
  * }

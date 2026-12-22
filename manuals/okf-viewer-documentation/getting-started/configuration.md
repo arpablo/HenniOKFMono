@@ -3,7 +3,7 @@ type: Guide
 title: The start configuration
 description: How a path or a library file fills the library on the first start, with sources, folders and a title.
 tags: [configuration, library, sources, folders]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T12:00:00Z" }
 ---
 
 # The very first start
@@ -99,8 +99,14 @@ names the variable of the environment that holds it, starting with
 
 ## Folders and what is in them
 
-A folder has a `name`, optionally a cover image `image` (JPEG, PNG or
-WebP) and the list `bundles` with the slugs of the bundles in it.
+A folder has a `name` and the list `bundles` with the slugs of the
+bundles in it. Two more fields are optional.
+
+| Field | What it holds | Without it |
+| --- | --- | --- |
+| `description` | one line of up to 240 characters, shown on the tile and on the page of the folder | the tile names what is inside |
+| `image` | the path of a cover image, JPEG, PNG or WebP up to 10 MB, relative to the library file | the tile shows the photo of a folder |
+
 Folders only order: a bundle may stand in several folders or in none,
 and a bundle in no folder shows on the start page as a card of its own.
 At most three levels and 200 folders; names are unique among siblings.
@@ -117,6 +123,7 @@ out; it then comes from the name, as when the admin creates a folder:
 "folders": [
   {
     "name": "Machines",
+    "description": "Manuals for everything with a plug.",
     "image": "covers/machines.jpg",
     "bundles": ["fina-s1"],
     "folders": [
@@ -135,7 +142,8 @@ first start.
 
 ```json
 "folders": [
-  { "id": "machines", "name": "Machines", "image": "covers/machines.jpg", "bundles": ["fina-s1"] },
+  { "id": "machines", "name": "Machines", "description": "Manuals for everything with a plug.",
+    "image": "covers/machines.jpg", "bundles": ["fina-s1"] },
   { "id": "espresso", "name": "Espresso", "parent": "machines", "bundles": ["fina-s1", "fina-s2"] },
   { "id": "lamps", "name": "Lamps", "parent": "machines", "bundles": ["lamp"] },
   { "id": "handbooks", "name": "Handbooks", "bundles": ["okf-viewer-documentation", "introducing-okf-viewer"] }

@@ -3,7 +3,7 @@ type: Reference
 title: Accounts and settings
 description: "The components for accounts and for the admin. Signing in and up, the own account, the user management, the header menu, the forms of folders and sources, and the choice and the editor of the style variants."
 tags: [components, accounts, settings, admin, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T17:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T12:00:00Z" }
 ---
 
 # Forms with server actions
@@ -69,6 +69,7 @@ folders of a library. Each sends the id of the folder in the field `id`.
 | `LibraryTitleForm` | the title of the library in the header, on the start page and in the tab | `title`, `fallback`, `maxLength`, `action` |
 | `NewFolder` | a new folder under a parent | `choice`, `action` |
 | `NameForm` | the name of a folder | `id`, `name`, `action` |
+| `DescriptionForm` | the description of a folder, one line | `id`, `description`, `maxLength`, `action` |
 | `MoveForm` | the place of a folder | `id`, `parent`, `choice`, `action` |
 | `ImageForm` | the cover image of a folder | `id`, `image`, `upload`, `remove` |
 | `BundlesForm` | the bundles of a folder | `id`, `bundles`, `action` |
@@ -152,11 +153,11 @@ Each component is shown twice, first in the style variant OKF and then in Playgr
 
 ![NewFolder in the style variant Playground](images/components/new-folder-playground.png)
 
-## NameForm, MoveForm, ImageForm, BundlesForm and DeleteForm
+## NameForm, DescriptionForm, MoveForm, ImageForm, BundlesForm and DeleteForm
 
-![NameForm, MoveForm, ImageForm, BundlesForm and DeleteForm in the style variant OKF](images/components/folder-forms.png)
+![NameForm, DescriptionForm, MoveForm, ImageForm, BundlesForm and DeleteForm in the style variant OKF](images/components/folder-forms.png)
 
-![NameForm, MoveForm, ImageForm, BundlesForm and DeleteForm in the style variant Playground](images/components/folder-forms-playground.png)
+![NameForm, DescriptionForm, MoveForm, ImageForm, BundlesForm and DeleteForm in the style variant Playground](images/components/folder-forms-playground.png)
 
 ## `SourceManager`
 

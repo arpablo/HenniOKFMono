@@ -76,6 +76,11 @@ test.describe("as an admin", () => {
     await expect(name.getByRole("status")).toHaveText("The name is saved.");
     await expect(page.locator("h1")).toHaveText("Machines › Shelves");
 
+    const description = page.getByRole("form", { name: "Description" });
+    await description.getByLabel("Description").fill("Boards and brackets.");
+    await description.getByRole("button", { name: "Save the description" }).click();
+    await expect(description.getByRole("status")).toHaveText("The description is saved.");
+
     const move = page.getByRole("form", { name: "Move" });
     await move.getByLabel("Place").selectOption({ label: "Top level" });
     await move.getByRole("button", { name: "Move" }).click();
@@ -103,6 +108,7 @@ test.describe("as an admin", () => {
     await page.goto("/");
     const tile = page.locator('a[href="/folders/shelf"]');
     await expect(tile).toContainText("Shelves");
+    await expect(tile).toContainText("Boards and brackets.");
     await expect(tile.locator("img")).toHaveAttribute("src", /^\/folder-image\/shelf\?v=/);
 
     await page.goto(`${FOLDERS}/shelf`);

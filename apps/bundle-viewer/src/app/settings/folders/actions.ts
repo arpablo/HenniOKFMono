@@ -14,6 +14,7 @@ import {
   FolderRejected,
   createFolder,
   deleteFolder,
+  describeFolder,
   moveFolder,
   removeFolderBundle,
   removeFolderImage,
@@ -78,6 +79,14 @@ export async function renameFolderAction(before: FolderState, data: FormData) {
     renameFolder(config, value(data, "id"), value(data, "name"));
     return t.folderSettings.renamed;
   });
+}
+
+export async function describeFolderAction(before: FolderState, data: FormData) {
+  return asAdmin(before, (config, t) =>
+    describeFolder(config, value(data, "id"), value(data, "description")) === null
+      ? t.folderSettings.descriptionRemoved
+      : t.folderSettings.descriptionSaved,
+  );
 }
 
 export async function moveFolderAction(before: FolderState, data: FormData) {

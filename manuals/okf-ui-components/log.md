@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-22
+* **Update**: [Accounts and settings](accounts-and-settings.md) names the `DescriptionForm` of a folder.
+
 ## 2026-12-20
 * **Update**: every reference page ends with the section "How they look", a picture of each component in OKF and in Playground, from [Reading a page](reading.md) to the [Components of the viewer](viewer-components.md). The pictures come from the script `component-screenshots.mjs` of the viewer. [Style variants](style-variants.md) shows the start page of a bundle in both variants.
 * **Update**: [Style variants](style-variants.md) names the colours of trust and the attributes of badges and buttons that a custom variant sets, and the variable `--okf-badge-tone`.

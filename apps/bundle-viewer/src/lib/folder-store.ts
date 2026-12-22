@@ -8,7 +8,7 @@ import { readStoredText, writeWhole } from "./store";
 
 /**
  * The folders of `library.json` as the admin changes them on
- * `/settings/folders`: create, rename, move, choose the bundles, remove a
+ * `/settings/folders`: create, rename, describe, move, choose the bundles, remove a
  * bundle that left the library, set or remove a cover image, delete with
  * the subfolders; and the title of the library. Only the list `folders`
  * (or the field `title`) is written; every other field
@@ -181,6 +181,24 @@ export function renameFolder(config: Config, id: string, name: string): void {
     find(folders, id).name = n;
     return folders;
   });
+}
+
+/** Sets the description of a folder, or removes it when the text is empty. */
+export function describeFolder(config: Config, id: string, raw: string): string | null {
+  const description = raw.trim();
+  if (description.length > FOLDER_LIMITS.description || /[\r\n]/.test(description)) {
+    throw new FolderRejected(
+      400,
+      `The description has at most ${FOLDER_LIMITS.description} characters on one line.`,
+    );
+  }
+  change(config, (folders) => {
+    const f = find(folders, id);
+    if (description) f.description = description;
+    else delete f.description;
+    return folders;
+  });
+  return description || null;
 }
 
 export function moveFolder(config: Config, id: string, parent: string): void {
