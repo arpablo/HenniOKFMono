@@ -59,7 +59,8 @@ On 2026-12-06:
 118. **What is worth doing of the rest of the plan** (2026-12-22). After a
     review of what the plan leaves open, the user chose links to a section
     in MCP and a command that checks a bundle. Publishing the packages and
-    comparing copies wait until someone needs them. Determination JD.
+    comparing copies wait until someone needs them. Determinations JD
+    and JE.
 
 ## Determined by Claude, confirmed
 
@@ -135,3 +136,11 @@ On 2026-12-06:
   topic, and decisions and status share the topics. No entry got a new
   number. A test compares the list with the files and finds a reference to
   a number that does not exist.
+- **JE. The check of a bundle without the viewer** (2026-12-22,
+  unconfirmed). Decision 118. `npm run check-bundle` builds a temporary
+  index with the same code as the viewer, so its findings are the same,
+  those between the bundles at the path included. It lives in
+  `apps/bundle-viewer`, because it finds bundles at a path as `OKF_BUNDLE`
+  does. Node.js runs the TypeScript itself, so it needs 22.18, while the
+  viewer keeps 22. Only an error fails it by default. Library files and
+  Git sources are left out: it checks what lies on the disk.

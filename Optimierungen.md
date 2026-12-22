@@ -9,10 +9,14 @@ Decision 104 rules out reading history. Keep page visits, reading
 positions and past searches out of the application. Do not add a
 personal activity log or track changes since a reader's last visit.
 
-Status on 2026-12-22: priorities 1 to 6 and 8 and the first part of priority 9 are
-done. Since the review, three decisions changed what the plan builds on. Bundles are visible by default (decision 108). MCP can
-serve guests without a key (decision 109). MCP answers carry the web
-address of each page (decision 112).
+Status on 2026-12-22: priorities 1 to 6, 8 and 9 are done. Decision 118 settles
+the rest: section links in MCP and a check command are built, and
+priority 10 waits for a consumer.
+
+Since the review, three decisions changed what the plan builds on.
+Bundles are visible by default (decision 108). MCP can serve guests
+without a key (decision 109). MCP answers carry the web address of each
+page (decision 112).
 
 For the longer term, see [Strategic potential](#strategic-potential).
 It compares three investments, the work each would save and how to test
@@ -27,8 +31,8 @@ the case for further development.
 | [5](#5-reduce-full-text-search-costs) | Reduce full text search costs | Keep broad searches fast | Done |
 | [6](#6-improve-search-for-readers) | Improve search for readers | Find relevant pages across terms and languages | Done |
 | [8](#8-group-administrative-tasks) | Group administrative tasks | Find settings and diagnose problems faster | Done |
-| [9](#9-extend-browser-and-load-tests) | Extend browser and load tests | Catch regressions before deployment | First part done |
-| 10 | Prepare packages for external use | Let other applications reuse the reader and components | Large |
+| [9](#9-extend-browser-and-load-tests) | Extend browser and load tests | Catch regressions before deployment | Done |
+| [10](#10-prepare-packages-for-external-use) | Prepare packages for external use | Let other applications reuse the reader and components | Large, waits for a consumer |
 
 ## What the measurements show
 
@@ -606,6 +610,14 @@ by topic while retaining stable decision references.
 
 ## 10. Prepare packages for external use
 
+**Waits for a consumer since 2026-12-22** (decision 118). A trial packed
+the reading core and the profile and installed them outside the workspace.
+Node.js 22 refused them, because it strips no types below `node_modules`.
+Bundled with esbuild they read all 22 bundles of this repository. A
+publication therefore needs a build step first. What a publisher needs
+most exists without it: `npm run check-bundle -- <path>` lists the findings
+of a bundle without a viewer. The text below describes the proposal.
+
 Start with the reading core, validation and React components. Document
 public entry points, supported runtimes, versioning and minimal examples.
 Test a consumer outside the workspace before deciding on registry publication.
@@ -663,6 +675,11 @@ visible texts together saves the reviewer from switching between tabs.
 visible bundles. Compare them on demand and discard the result after
 the request. Keep translations and model-specific variants distinct,
 since their wording can differ by design.
+
+**Counted on 2026-12-22.** In the bundles of this repository 138 concepts
+have a copy in the same language. Two of them differ, both in the faulty
+examples, and the finding `scp-revision-diverged` names them already.
+Decision 118 therefore leaves the comparison out for now.
 
 **How to decide.** Count how many concepts have two accessible copies
 in the same language. If pairs are common, ask reviewers to locate a
