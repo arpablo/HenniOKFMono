@@ -10,8 +10,9 @@ positions and past searches out of the application. Do not add a
 personal activity log or track changes since a reader's last visit.
 
 Status on 2026-12-22: priority 1, the first change of priority 2,
-priority 3, the first step of priority 4, priority 5 and priority 6
-without related pages are done. Since the review, three decisions changed what
+priority 3, the first step of priority 4, priority 5, priority 6
+without related pages, priority 8 and the first part of priority 9 are
+done. Since the review, three decisions changed what
 the plan builds on. Bundles are visible by default (decision 108). MCP can
 serve guests without a key (decision 109). MCP answers carry the web
 address of each page (decision 112).
@@ -28,7 +29,7 @@ the case for further development.
 | [4](#4-build-the-index-in-the-background) | Build the index in the background | Keep the viewer responsive during updates | First step done |
 | [5](#5-reduce-full-text-search-costs) | Reduce full text search costs | Keep broad searches fast | Done |
 | [6](#6-improve-search-for-readers) | Improve search for readers | Find relevant pages across terms and languages | Done, related pages open |
-| 8 | Group administrative tasks | Find settings and diagnose problems faster | Medium |
+| [8](#8-group-administrative-tasks) | Group administrative tasks | Find settings and diagnose problems faster | Done |
 | [9](#9-extend-browser-and-load-tests) | Extend browser and load tests | Catch regressions before deployment | First part done |
 | 10 | Prepare packages for external use | Let other applications reuse the reader and components | Large |
 
@@ -364,8 +365,9 @@ bundles of 5,000 pages each and a wait of one second the longest request
 took 2.2 s instead of 28.4 s. The peak memory of the server grew from 687
 to 956 MB with 5,000 pages, because the thread has a heap of its own.
 
-Open are the progress of a build on the status page, which already shows
-a failure, and the reuse of a valid index on restart. The fingerprint of
+While a new index is being built, the status page says so and since when.
+It shows a failure too. Open is the reuse of a valid index on restart.
+The fingerprint of
 a directory source and the hash of a zip file are still computed in the
 server process. The text of a page of a directory source is read from
 the directory itself, so it can be newer than the index until the build
@@ -476,8 +478,16 @@ Explore related pages after evaluating search quality.
 | Extensions | Plugins, OKF extensions and semantic search status |
 | System | Indexing, synchronization, backups and errors |
 
-Show failed sources, overdue reviews and backup failures in an overview.
-Keep direct links, permission checks and the read-only model status.
+**Done on 2026-12-22.** The page `/settings` shows the pages of the admin
+in these five areas. An overview above them names failed readings and
+sources, errors in the library file, pages past their date of review and
+a backup that failed or is overdue. The addresses of the pages, the
+permission checks and the read-only model status stayed.
+
+The viewer learns about backups from `backup-state.json` in the data
+directory. The [backup service](docker/backup-loop.mjs) and the
+[shell script](docker/backup.sh) write it after every run. The status page
+shows the last backup too.
 
 ## 9. Extend browser and load tests
 
@@ -553,7 +563,7 @@ with measurements from those changes.
 | 1 | Backups (done), bounded MCP result preparation (done) and repeated reading queries (done) | 2 to 4 days for the whole phase |
 | 2 | Background indexing (first step done), search costs (done) and load tests (done) | 5 to 10 days |
 | 3 | Hybrid search in the viewer and relevance tests (done) | 5 to 10 days |
-| 4 | Group administrative settings and show system status | 3 to 7 days |
+| 4 | Group administrative settings and show system status (done) | 3 to 7 days |
 | 5 | Revision comparisons, navigation and agent tools | 10 to 20 days |
 
 ## Strategic potential

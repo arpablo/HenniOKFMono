@@ -567,8 +567,13 @@ crontab -e
 | `OKF_DATA_DIR` | `/srv/okf-bundle-viewer` | the data directory |
 | `BACKUP_DIR` | `/srv/okf-bundle-viewer-backup` | where the archives go |
 | `BACKUP_DAYS` | `14` | how many days archives are kept |
+| `BACKUP_EVERY_HOURS` | `24` | the time between two calls, for the notice of an overdue backup |
 | `BACKUP_CONTAINER` | `okf-bundle-viewer` | the running container |
 | `BACKUP_COPY_TO` | empty | an `rsync` target for a second copy on another machine |
+
+Both ways note the result of each run in `backup-state.json` of the data
+directory. The admin sees a failed backup at the top of the settings, and
+one that is overdue after twice the time between two runs.
 
 A backup only on the same VPS does not survive the loss of the VPS: set
 `BACKUP_COPY_TO`, or fetch the archives regularly. Hostinger also offers

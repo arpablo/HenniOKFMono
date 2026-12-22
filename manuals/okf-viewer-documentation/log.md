@@ -3,6 +3,8 @@
 ## 2026-12-22
 
 * **Update**: the search page corrects a mistyped word and, with the semantic search switched on, adds pages close in meaning. [Searching](guests/searching.md) and [The semantic search](agents/semantic-search.md) describe both. [Settings](getting-started/settings.md), [Running the viewer](publishing/running-the-viewer.md), [Agents and plugins](publishing/agents-and-plugins.md) and the [Glossary](glossary.md) say that the semantic search serves readers too.
+* **Update**: the settings stand in five areas under a box with what needs attention, and the backup reports to the viewer. [Status](admins/status.md), [Admins](admins/index.md), [Updates and backups](getting-started/updates-and-backups.md) and [Settings](getting-started/settings.md) say so.
+* **Update**: the status page says while a new index is being built. [Status](admins/status.md) says so.
 * **Update**: the viewer builds its index in the background, and readers keep the last version until the new one is ready. [Sources](admins/sources.md), [Status](admins/status.md) and [Sources and updates](publishing/sources-and-updates.md) say so.
 * **Update**: the backup holds every setting of the admin, also who sees which bundle. [Updates and backups](getting-started/updates-and-backups.md) names them and says how to restore an older archive that lacks them.
 * **Update**: a folder can have a description, in the library file and in the settings. [The start configuration](getting-started/configuration.md), [Folders](admins/folders.md) and [The library](publishing/the-library.md) say so.

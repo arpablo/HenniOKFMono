@@ -232,7 +232,7 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `src/lib/library-file.ts` | the library file, with `unusable` when it cannot be taken as a whole: `LibraryFile`, `parseLibraryFile` |
 | `src/lib/folders.ts` | folders: `FOLDER_LIMITS`, `Folder`, `outlineFolders`, `checkFolders`, `FolderTree`, `wayText`, `flat` |
 | `src/lib/folder-store.ts` | the folders of `library.json` as the admin changes them, and the uploaded cover images: `FolderRejected`, `FOLDER_IMAGES`, `FOLDER_IMAGE_BYTES`, `storedFolders`, `createFolder`, `renameFolder`, `describeFolder`, `moveFolder`, `setFolderBundles`, `removeFolderBundle`, `setFolderImage`, `removeFolderImage`, `deleteFolder`, `TITLE_LENGTH`, `setLibraryTitle` |
-| `src/lib/library.ts` | the library and its index: `FolderImage`, `ReadRun`, `LibraryState`, `WAIT_MS`, `RETAIN_MS`, `configureReading`, `currentLibrary`, `readNow`, `readChange`, `resetLibrary` |
+| `src/lib/library.ts` | the library and its index: `FolderImage`, `ReadRun`, `LibraryState`, `WAIT_MS`, `RETAIN_MS`, `configureReading`, `currentLibrary`, `readNow`, `readChange`, `buildingSince`, `resetLibrary` |
 | `src/lib/index-builder.ts` | the build of the index in a worker thread: `IndexBuild`, `IndexBuilder`, `buildInWorker` |
 | `src/lib/index-worker.ts` | the code of that thread |
 | `src/lib/extensions.ts` | the extensions the admin left on, in `extensions.json` of the data directory: `ExtensionRejected`, `initialExtensions` (`OKF_EXTENSIONS`), `readExtensions`, `switchExtension`, `readExtensionsNow`, `extensionActive`, `extensionsKey` |
@@ -385,7 +385,8 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `tests/examples.test.ts` | the bundles of `examples/`, without keys `x-`; the German translations against their English bundles and in one index with them; the faulty bundles with the codes each raises, alone and in the index |
 | `tests/extensions.test.ts` | the extensions switched on and off, from the reader to the tools of MCP |
 | `tests/sources.test.ts` | from a list of sources to the index |
-| `tests/backup.test.ts` | the backup service once, its restore, the archives kept while backups fail; the service and `docker/backup.sh` with the same parts and every settings file |
+| `apps/bundle-viewer/test/attention.test.ts` | what the overview of the settings reports, the note of the backup and when it is overdue (`src/lib/attention.ts`, `src/lib/backup.ts`) |
+| `tests/backup.test.ts` | the note of each run for the viewer; the backup service once, its restore, the archives kept while backups fail; the service and `docker/backup.sh` with the same parts and every settings file |
 | `tests/styles.test.ts` | the style sheet compiled with the Tailwind CLI, also with fonts and variants |
 | `tests/load.test.ts` | the statements of an operation in a small and in a large bundle, and the synthetic library |
 | `tests/package-graph.test.ts` | `context/package-graph.md` against the imports and every `package.json` |

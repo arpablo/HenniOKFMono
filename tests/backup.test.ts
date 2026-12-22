@@ -1,3 +1,4 @@
+import { readBackupState } from "../apps/bundle-viewer/src/lib/backup";
 import { LIBRARY_FILE } from "../apps/bundle-viewer/src/lib/config";
 import { withReleases, releaseView } from "../apps/bundle-viewer/src/lib/release-store";
 import { SEED_NOTE } from "../apps/bundle-viewer/src/lib/store";
@@ -114,9 +115,14 @@ describe("both backups", () => {
 
   it("restore every settings file from the service", () => {
     const target = tempDir("backup-settings-target");
-    const run = backUpOnce(dataWithSettings(), target);
+    const data = dataWithSettings();
+    const run = backUpOnce(data, target);
     expect(run.status, run.log).toBe(0);
     expectSettings(target);
+    // The viewer shows the run from this note.
+    const state = readBackupState(data)!;
+    expect(state).toMatchObject({ ok: true, error: null, everyHours: 24 });
+    expect(state.lastSuccess).toBe(state.at);
   });
 
   // The script is for a Linux server; `docker exec` is played by a stand-in
@@ -131,19 +137,40 @@ describe("both backups", () => {
       '#!/usr/bin/env bash\nset -eu\nprogram="$7"\nshift 8\nexec node -e "$program" "$OKF_DATA_DIR" "$@"\n',
       { mode: 0o755 },
     );
-    const run = spawnSync("bash", [SHELL_SCRIPT], {
-      cwd: path.resolve(import.meta.dirname, ".."),
-      env: {
-        ...process.env,
-        PATH: `${bin}${path.delimiter}${process.env.PATH}`,
-        OKF_DATA_DIR: data,
-        BACKUP_DIR: target,
-        BACKUP_COPY_TO: "",
-      },
-      encoding: "utf8",
-    });
+    const call = (env: Record<string, string> = {}) =>
+      spawnSync("bash", [SHELL_SCRIPT], {
+        cwd: path.resolve(import.meta.dirname, ".."),
+        env: {
+          ...process.env,
+          PATH: `${bin}${path.delimiter}${process.env.PATH}`,
+          OKF_DATA_DIR: data,
+          BACKUP_DIR: target,
+          BACKUP_COPY_TO: "",
+          ...env,
+        },
+        encoding: "utf8",
+      });
+    const run = call({ BACKUP_EVERY_HOURS: "12" });
     expect(run.status, `${run.stdout}${run.stderr}`).toBe(0);
     expectSettings(target);
+    const state = readBackupState(data)!;
+    expect(state).toMatchObject({ ok: true, error: null, everyHours: 12 });
+    expect(state.lastSuccess).toBe(state.at);
+    // A run that fails keeps the time of the last success and names the reason.
+    expect(call({ BACKUP_DAYS: "many" }).status).toBe(1);
+    expect(readBackupState(data)).toMatchObject({
+      ok: false,
+      error: "BACKUP_DAYS is not a number",
+      lastSuccess: state.at,
+    });
+    // A command that fails on its own is noted too.
+    fs.writeFileSync(path.join(bin, "tar"), "#!/usr/bin/env bash\nexit 2\n", { mode: 0o755 });
+    expect(call().status).not.toBe(0);
+    expect(readBackupState(data)).toMatchObject({
+      ok: false,
+      error: "the script stopped with an error, see its log",
+      lastSuccess: state.at,
+    });
   });
 });
 
@@ -207,8 +234,22 @@ describe("the backup service", () => {
   it("keeps every older archive while backups fail", () => {
     const target = tempDir("backup-failing");
     const old = oldArchive(target, "okf-bundle-viewer-2026-01-01T000000Z.tar.gz", 30);
-    const run = backUpOnce(tempDir("backup-empty"), target);
+    const data = tempDir("backup-empty");
+    const before = "2026-01-01T00:00:00.000Z";
+    fs.writeFileSync(
+      path.join(data, "backup-state.json"),
+      JSON.stringify({
+        at: before,
+        ok: true,
+        error: null,
+        lastSuccess: before,
+        everyHours: 24,
+      }),
+    );
+    const run = backUpOnce(data, target);
     expect(run.status).toBe(1);
+    expect(readBackupState(data)).toMatchObject({ ok: false, lastSuccess: before });
+    expect(readBackupState(data)!.error).toMatch(/nothing to back up/);
     expect(run.log).toMatch(/ERROR: nothing to back up/);
     expect(run.log).toMatch(/old archives are kept/);
     expect(fs.existsSync(old)).toBe(true);

@@ -9,6 +9,7 @@ import { getBundle, listBundles, pageByRoute } from "@okfmono/okf-index/read";
 import type { IndexBuild } from "../src/lib/index-builder";
 import {
   RETAIN_MS,
+  buildingSince,
   configureReading,
   currentLibrary,
   readChange,
@@ -102,6 +103,7 @@ it("serves the last version while the new one is built, then changes all of it",
   later(5001);
   expect(await currentLibrary()).toBe(first);
   await vi.waitFor(() => expect(held).toHaveLength(1));
+  expect(buildingSince()).not.toBeNull();
   // State, index and files are all those of before.
   expect(await currentLibrary()).toBe(first);
   expect(listBundles().map((b) => b.slug)).toEqual(first.bundles.map((b) => b.slug));
@@ -110,6 +112,7 @@ it("serves the last version while the new one is built, then changes all of it",
   held[0].go();
   await vi.waitFor(async () => expect(await currentLibrary()).not.toBe(first));
   const second = await currentLibrary();
+  expect(buildingSince()).toBeNull();
   expect(second.bundles.map((b) => b.slug)).toContain("more");
   expect(listBundles()).toEqual(second.bundles);
   expect(search("wipe", {}, 10, 0)?.total).toBe(0);

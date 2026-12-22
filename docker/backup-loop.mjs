@@ -11,6 +11,10 @@
 // checked: while backups fail, every older archive stays, so that a longer
 // fault never leaves the directory without a usable one.
 //
+// After every run it notes in backup-state.json of the data directory when
+// it ran and whether it succeeded, so that the admin sees a failed or a
+// missing backup in the viewer. The note is not part of the archive.
+//
 // Settings through the environment, each with a default:
 //
 //   OKF_DATA             the data directory               /data
@@ -49,6 +53,34 @@ const DATABASES = ["users/users.sqlite", "plugin-releases/store.sqlite"];
 const NAME = /^okf-bundle-viewer-.*\.tar\.gz$/;
 
 const report = (text) => console.log(`${new Date().toISOString()} backup: ${text}`);
+
+/**
+ * Notes the result of a run for the viewer (`src/lib/backup.ts` of the bundle
+ * viewer reads it; docker/backup.sh writes the same). A note that cannot be
+ * written never makes a backup fail.
+ */
+function note(error) {
+  const file = path.join(ROOT, "backup-state.json");
+  try {
+    const at = new Date().toISOString();
+    let lastSuccess = at;
+    if (error !== null) {
+      lastSuccess = null;
+      try {
+        lastSuccess = JSON.parse(fs.readFileSync(file, "utf8")).lastSuccess ?? null;
+      } catch {
+        // no note yet, or one that cannot be read
+      }
+    }
+    fs.writeFileSync(
+      `${file}.new`,
+      `${JSON.stringify({ at, ok: error === null, error, lastSuccess, everyHours: HOURS })}\n`,
+    );
+    fs.renameSync(`${file}.new`, file);
+  } catch (cause) {
+    report(`the result could not be noted: ${cause instanceof Error ? cause.message : cause}`);
+  }
+}
 
 /** Makes one archive; true when it is complete and checked. */
 async function backUp() {
@@ -98,12 +130,15 @@ async function backUp() {
   } catch (error) {
     fs.rmSync(tar, { force: true });
     fs.rmSync(`${tar}.gz`, { force: true });
-    report(`ERROR: ${error instanceof Error ? error.message : String(error)}`);
+    const reason = error instanceof Error ? error.message : String(error);
+    report(`ERROR: ${reason}`);
+    note(reason);
     report("old archives are kept while backups fail");
     return false;
   } finally {
     fs.rmSync(work, { recursive: true, force: true });
   }
+  note(null);
   const limit = Date.now() - DAYS * 24 * 3600 * 1000;
   for (const name of fs.readdirSync(TARGET)) {
     const file = path.join(TARGET, name);
