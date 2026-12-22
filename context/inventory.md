@@ -390,13 +390,16 @@ and `apps/bundle-viewer/test/semantic.test.ts`.
 | `compose.vps.yml` | the bundle viewer behind Traefik on a VPS, after the service `data-owner` |
 | `compose.traefik.yml` | Traefik for a VPS without one |
 | `vps.env.example`, `sources.env.example` | the templates of `docker/.env` and `docker/sources.env` |
+| `compose.local.yml`, `local.env.example` | the viewer on one's own computer with Docker Desktop, and the template of its `.env` |
+| `check-image.sh` | starts a built image, asks it for pages, backs up and restores; for the workflows `image.yml` and `release.yml` |
+| `release-files.sh` | the zip file of a release with the Compose files, and the head of its notes |
 | `backup.sh` | the backup of the data directory, through cron |
 | `backup-loop.mjs` | the same as the service `backup` of `compose.vps.yml`, once at its start and then daily, or once with `--once`; old archives go only after a backup that succeeded |
 | `library.json` | the empty seed of a library |
 
 ## Frame
 
-`package.json` (workspaces, scripts), `package-lock.json`, `tsconfig.json`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.editorconfig`, `.nvmrc`, `.gitignore`, `.github/workflows/check.yml`, `.github/workflows/image.yml`, `.github/workflows/sync.yml`, `INSTALL.md`, `LICENSE`, `NOTICE`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `apps/README.md`, `knowledge/` (34 files), `manuals/` (two bundles: `henniokf-quickstart`, 12 pages and `images/`; `henniokf-manual`, 33 pages and `images/`, the screenshots of `scripts/manual-screenshots.mjs`).
+`package.json` (workspaces, scripts), `package-lock.json`, `tsconfig.json`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.editorconfig`, `.nvmrc`, `.gitignore`, `.github/workflows/check.yml`, `.github/workflows/image.yml`, `.github/workflows/sync.yml`, `.github/workflows/windows.yml`, `.github/workflows/release.yml`, `.npmrc`, `.gitattributes`, `INSTALL.md`, `LICENSE`, `NOTICE`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `apps/README.md`, `knowledge/` (34 files), `manuals/` (two bundles: `henniokf-quickstart`, 12 pages and `images/`; `henniokf-manual`, 33 pages and `images/`, the screenshots of `scripts/manual-screenshots.mjs`).
 
 ## Reader interface additions (2026-12-13)
 

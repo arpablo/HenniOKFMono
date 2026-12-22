@@ -63,7 +63,10 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `rm -rf .data-e2e && next build && next start -p ${PORT}`,
+    // Removed through Node, as cmd.exe on Windows has no rm.
+    command:
+      `node -e "fs.rmSync('.data-e2e', { recursive: true, force: true })"` +
+      ` && next build && next start -p ${PORT}`,
     url: `http://localhost:${PORT}/`,
     timeout: 240_000,
     reuseExistingServer: false,

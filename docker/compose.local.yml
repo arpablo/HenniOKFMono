@@ -1,0 +1,31 @@
+# The OKF Viewer on your own computer with Docker Desktop, on Windows, macOS
+# or Linux: without a domain, without Traefik, only for this computer.
+#
+#   cp local.env.example .env      # then fill in OKF_SETUP_TOKEN
+#   docker compose -f compose.local.yml up -d
+#
+# Then open http://localhost:3000. For a server on the internet take
+# compose.vps.yml.
+
+name: okf-viewer-local
+
+services:
+  viewer:
+    image: ${OKF_IMAGE:-ghcr.io/arpablo/okf-bundle-viewer:latest}
+    environment:
+      OKF_DATA: /data
+      # The address in the browser; passkeys and the session are bound to it.
+      OKF_URL: http://localhost:${OKF_PORT:-3000}
+      # The seed of the library, read only on the first start.
+      OKF_LIBRARY: ${OKF_LIBRARY:-/app/examples/library.json}
+      # Creates the first admin on /sign-in.
+      OKF_SETUP_TOKEN: ${OKF_SETUP_TOKEN:?OKF_SETUP_TOKEN must be set in .env}
+    ports:
+      # Only this computer reaches it.
+      - "127.0.0.1:${OKF_PORT:-3000}:3000"
+    volumes:
+      - data:/data
+    restart: unless-stopped
+
+volumes:
+  data:

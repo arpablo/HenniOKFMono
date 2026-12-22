@@ -52,9 +52,15 @@ when an unexpected error occurs. New entries with date.
   overrides once Transformers.js is updated (4.x needs `sharp` 0.35.4 and
   `onnxruntime-node` 1.30, which has no `tar`). The install script of
   `onnxruntime-node` 1.21 fails with `tar` 8 when it fetches the CUDA
-  libraries on Linux x64 (`dest.on is not a function`), so the check of
-  GitHub and the `Dockerfile` set `ONNXRUNTIME_NODE_INSTALL_CUDA=skip`.
-  An `npm ci` on Linux x64 needs it too.
+  libraries on Linux x64 (`dest.on is not a function`). `.npmrc` turns
+  the install scripts off; the `Dockerfile`, which does not copy
+  `.npmrc`, sets `ONNXRUNTIME_NODE_INSTALL_CUDA=skip`.
+- **`npm ci` failed on Windows without Visual Studio** (2026-12-22):
+  `better-sqlite3` 13 ships its binaries under `prebuilds/`, but it has a
+  `binding.gyp` and no install script, so npm runs `node-gyp rebuild` by
+  itself. That builds nothing where a binary fits, yet it looks for a
+  compiler first and fails. `.npmrc` with `ignore-scripts=true` skips it.
+  Every native module of the tree has its binary in a package.
 - **A workspace dependency is written `"*"`**; npm links the package from
   `packages/` into `node_modules/@okfmono/`.
 
@@ -374,8 +380,9 @@ does for the five bundles with the profile.
   tracing of Next.js misses it. `outputFileTracingIncludes` in
   `next.config.ts` names `bin/napi-v3/linux/**`, and both packages stand in
   `serverExternalPackages`. Check the standalone output after an update.
-- **Install with `ONNXRUNTIME_NODE_INSTALL_CUDA=skip`**, otherwise the
-  install script of the runtime tries to fetch the CUDA libraries.
+- **The install script of the runtime stays off** (`.npmrc`, in the
+  `Dockerfile` `ONNXRUNTIME_NODE_INSTALL_CUDA=skip`), otherwise it tries
+  to fetch the CUDA libraries.
 - **`sharp` comes along with Transformers.js** although no image is read.
 - **Memory.** The server process peaked at about 1.3 GB while it encoded
   with batches of eight passages of up to 512 tokens. The batch is four
@@ -424,3 +431,13 @@ moves, such as a line number. Count it from the file instead. The check
 on `main` failed because one line of front matter added to the fina
 bundles moved an embed in `mcp.test.ts` from line 21 to line 22. Run
 `npm run check` before pushing a change of `examples/`.
+
+## 2026-12-22. Tests on Windows
+
+- The tests take several times as long, because they write many small
+  files and databases. `vitest.config.mts` gives them 60 seconds there.
+- Expect a path through `path.resolve()`, not as `/srv/data`.
+- Start a command line tool through `process.execPath` and its module. The
+  entries of `node_modules/.bin` are scripts of `cmd.exe` there.
+- In CSS a path takes slashes, also on Windows.
+- `.gitattributes` keeps LF. Git for Windows writes CRLF otherwise.

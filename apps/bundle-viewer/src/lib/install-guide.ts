@@ -13,7 +13,10 @@ export const INSTALL_PATH = "/install.md";
 /** Where the code lies; public, so a clone needs no login. */
 export const REPOSITORY = "https://github.com/arpablo/HenniOKFMono.git";
 
-/** The image `.github/workflows/image.yml` publishes, for x64 only. */
+/** The releases, whose images carry their version as tag. */
+export const RELEASES = "https://github.com/arpablo/HenniOKFMono/releases";
+
+/** The image `.github/workflows/image.yml` publishes, for x64 only; a release also has one for arm64. */
 export const IMAGE = "ghcr.io/arpablo/okf-bundle-viewer:latest";
 
 /** What a user hands to a language model; the address is all it needs. */
@@ -135,10 +138,8 @@ cd "<folder>"
 npm ci
 \`\`\`
 
-On Linux without an NVIDIA card run
-\`ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm ci\` instead, which leaves out large
-files for graphics cards. \`npm ci\` takes a few minutes. Use it and not
-\`npm install\`.
+\`npm ci\` takes a few minutes. Use it and not \`npm install\`. It needs no
+compiler on Windows, macOS and Linux with an x64 or ARM processor.
 
 # Step 4: write the settings
 
@@ -226,9 +227,11 @@ need no key, and you leave out the header \`Authorization\`.
 
 # With Docker instead
 
-If the user prefers Docker and the computer has an x64 processor, one
-command replaces steps 3 to 5. The image exists for x64 only, so on a Mac
-with Apple silicon use the way above. Write the settings of step 4 into a
+If the user prefers Docker, one command replaces steps 3 to 5. The image
+\`latest\` is for x64 only. For an ARM processor, such as Apple silicon, put
+the version of a release in place of \`latest\`, such as \`0.1.0\`.
+\`${RELEASES}\` lists them. If it lists none, use the
+way above. Write the settings of step 4 into a
 file \`okf-viewer.env\`, the setup token with the same command and this file
 name, together with \`OKF_URL=http://localhost:3000\` and
 \`OKF_LIBRARY=/app/examples/library.json\`.
@@ -246,7 +249,7 @@ answers at \`http://localhost:3000\`.
 | What you see | What to do |
 | --- | --- |
 | \`npm ci\` names an unsupported engine | Node.js is older than 22, see step 1 |
-| \`npm ci\` fails at \`better-sqlite3\` | no built file fits this computer. It needs the build tools: \`xcode-select --install\` on macOS, \`build-essential\` and \`python3\` on Debian and Ubuntu, the Visual Studio Build Tools on Windows |
+| the start fails at \`better-sqlite3\` | no built file fits this computer, whose processor is neither x64 nor ARM with 64 bits. Install the build tools of the system, then run \`npm rebuild better-sqlite3 --ignore-scripts=false\` |
 | \`EADDRINUSE\` | another program has the port, set \`PORT\` and \`OKF_URL\` in step 4 |
 | "The path ... does not exist." | the path of question 2 is wrong. A relative path counts from the folder you run the command in |
 | the page says that no library is configured | start with \`npm run viewer\`, not with \`next\` directly |

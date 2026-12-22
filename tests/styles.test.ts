@@ -12,7 +12,10 @@ import { cleanUp, tempDir } from "../test-support/helpers";
  */
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const CLI = path.join(ROOT, "node_modules", ".bin", "tailwindcss");
+// Run by Node itself: on Windows the entry of node_modules/.bin is a script of cmd.exe.
+const CLI = path.join(ROOT, "node_modules", "@tailwindcss", "cli", "dist", "index.mjs");
+/** A path as CSS takes it, where a backslash starts an escape. */
+const inCss = (file: string) => file.replaceAll("\\", "/");
 const STYLES = path.join(ROOT, "packages", "okf-react", "src", "styles.css");
 const TAILWIND = path.join(ROOT, "node_modules", "tailwindcss", "index.css");
 
@@ -22,8 +25,11 @@ describe("the style sheet of the components", () => {
     const dir = tempDir("styles");
     const input = path.join(dir, "app.css");
     const output = path.join(dir, "out.css");
-    fs.writeFileSync(input, `@import "${TAILWIND}";\n@import "${STYLES}";\n`);
-    execFileSync(CLI, ["-i", input, "-o", output], { cwd: dir, stdio: "pipe" });
+    fs.writeFileSync(input, `@import "${inCss(TAILWIND)}";\n@import "${inCss(STYLES)}";\n`);
+    execFileSync(process.execPath, [CLI, "-i", input, "-o", output], {
+      cwd: dir,
+      stdio: "pipe",
+    });
     css = fs.readFileSync(output, "utf8");
   }, 60_000);
   afterAll(() => cleanUp());
@@ -111,10 +117,13 @@ describe("the style sheets of the variants", () => {
     fs.writeFileSync(
       input,
       [TAILWIND, STYLES, path.join(own, "fonts.css"), path.join(own, "variants.css")]
-        .map((f) => `@import "${f}";`)
+        .map((f) => `@import "${inCss(f)}";`)
         .join("\n"),
     );
-    execFileSync(CLI, ["-i", input, "-o", output], { cwd: dir, stdio: "pipe" });
+    execFileSync(process.execPath, [CLI, "-i", input, "-o", output], {
+      cwd: dir,
+      stdio: "pipe",
+    });
     css = fs.readFileSync(output, "utf8");
   }, 60_000);
   afterAll(() => cleanUp());

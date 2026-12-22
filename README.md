@@ -53,6 +53,11 @@ The library file names the sources and the folders with their bundles,
 flat or as an outline. The documentation describes it with examples in
 [`manuals/okf-viewer-documentation/getting-started/configuration.md`](manuals/okf-viewer-documentation/getting-started/configuration.md).
 
+The viewer runs with Node.js on Windows, macOS and Linux without a
+compiler. The [releases](https://github.com/arpablo/HenniOKFMono/releases)
+hold tested versions with a Docker image for `amd64` and `arm64`.
+[`context/releases.md`](context/releases.md) says how a release is made.
+
 [`INSTALL.md`](INSTALL.md) puts the OKF Viewer on a VPS with Docker and
 Traefik, step by step.
 

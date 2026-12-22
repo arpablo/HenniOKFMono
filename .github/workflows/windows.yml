@@ -1,0 +1,74 @@
+# The OKF Viewer on Windows without Docker, installed with Node.js: the
+# installation as the manual describes it, the types and Vitest, and the
+# browser tests against a production build. It runs as a part of a release
+# (release.yml) and by hand, not on a push to main.
+name: Windows
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: Install and start
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      # In PowerShell, as a user types it (getting-started/installing.md).
+      - run: npm ci
+      - name: Start the viewer and ask it for pages
+        shell: bash
+        run: |
+          npm run viewer > "$RUNNER_TEMP/viewer.log" 2>&1 &
+          status=""
+          for i in $(seq 1 90); do
+            status=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3382/sign-in || true)
+            [ "$status" = "200" ] && break
+            sleep 2
+          done
+          pages=""
+          for page in / /bundles/fina-s1 /bundles/okf-viewer-documentation; do
+            pages="$pages $(curl -s -o /dev/null -w '%{http_code}' "http://localhost:3382$page" || true)"
+          done
+          sed 's/\(OKF_SETUP_TOKEN): \).*/\1(hidden)/' "$RUNNER_TEMP/viewer.log"
+          echo "GET /sign-in: $status, pages:$pages"
+          [ "$status" = "200" ] && [ "$pages" = " 200 200 200" ]
+
+  test:
+    name: Types and Vitest
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test
+
+  browser:
+    name: Build and browser tests
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install chromium
+        working-directory: apps/bundle-viewer
+      - run: npm run test:e2e
+        env:
+          CI: "true"

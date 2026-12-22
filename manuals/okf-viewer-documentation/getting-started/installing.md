@@ -3,7 +3,7 @@ type: Guide
 title: Installing it in five minutes
 description: The quick way from the source code with npm, to try the viewer or to look at your own bundles.
 tags: [installation, npm, quick-start]
-generated: { by: claude-code/2.1, at: "2026-12-22T08:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T08:40:00Z" }
 ---
 
 # What you get
@@ -16,8 +16,12 @@ take [Docker](docker.md) instead.
 # What you need
 
 - **Node.js 22 or newer**. `node --version` shows what you have.
-- **Git**, to fetch the code.
+- **Git**, to fetch the code, and for sources that lie on GitHub or
+  another Git server.
 - About 3 GB of free disk space.
+
+It runs on Windows, macOS and Linux, and no compiler is needed. Every
+release is tested on Windows and Linux.
 
 # Let an AI do it
 
@@ -57,6 +61,14 @@ Then open `http://localhost:3382`.
 secret word with which you create the first admin, as
 [Your first ten minutes](first-admin.md) shows. To choose the word
 yourself, set `OKF_SETUP_TOKEN` before you start.
+
+The [releases](https://github.com/arpablo/HenniOKFMono/releases) hold
+the tested versions. Take one as "Source code (zip)" in place of
+`git clone`, or fetch it by its tag.
+
+```bash
+git clone --branch v<version> https://github.com/arpablo/HenniOKFMono.git okf-viewer
+```
 
 # Your own bundles
 

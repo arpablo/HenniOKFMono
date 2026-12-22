@@ -3,7 +3,7 @@ type: Guide
 title: Running it with Docker
 description: The Docker image, one command on your own computer, and a server on the internet behind Traefik.
 tags: [installation, docker, traefik, server]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T11:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T08:00:00Z" }
 ---
 
 # The image
@@ -13,7 +13,13 @@ image. It is Node 22 with Git, runs as the user `node` (UID 1000) on port
 3000 and keeps its data directory at `/data`. A workflow of the
 repository builds it after every green check and publishes it as
 `ghcr.io/arpablo/okf-bundle-viewer`, with the tags `latest`, the
-short commit and the date.
+short commit and the date. These follow the newest state of the code and
+are built for Intel and AMD processors (`amd64`).
+
+A release publishes the image under its version, such as `0.1.0`, and
+under the first two numbers, such as `0.1`, which follows every later
+`0.1.x`. These are also built for ARM (`arm64`), so they run on a Mac with
+Apple silicon without emulation.
 
 The package is public, so pulling it needs no login. An image built
 from a fork of your own is private at first. For it, log in once with a
@@ -48,10 +54,23 @@ docker run -d --name okf-bundle-viewer -p 3000:3000 \
 ```
 
 Open `http://localhost:3000` and create the first admin, as
-[Your first ten minutes](first-admin.md) shows. The volume `okf-data`
+[Your first ten minutes](first-admin.md) shows. In place of `latest` you
+can name a release. The volume `okf-data`
 keeps the data across `docker stop`, `docker start` and a new container.
 `OKF_URL` must be the address in the browser, because passkeys and the
 session are bound to it.
+
+Or take `okf-viewer-docker-<version>.zip` from a
+[release](https://github.com/arpablo/HenniOKFMono/releases). It holds the
+Compose files with the image of that release. It works the same in Docker
+Desktop on Windows and macOS.
+
+1. Unpack it and copy `local.env.example` to `.env`.
+2. Set `OKF_SETUP_TOKEN` in `.env` to a long random word.
+3. Run `docker compose -f compose.local.yml up -d` in that folder and open
+   `http://localhost:3000`.
+
+Only your own computer reaches this viewer.
 
 # On a server on the internet
 

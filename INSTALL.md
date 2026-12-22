@@ -44,6 +44,7 @@ angle brackets, such as `<subdomain>.<domain>`, stands for your own value.
 | `docker/backup.sh` | the backup of the data directory |
 | `docker/library.json` | the empty library the image starts with |
 | `.github/workflows/image.yml` | builds the image after every green check of `main`, starts it once, and publishes it to the GitHub Container Registry |
+| `.github/workflows/release.yml` | makes a release: checks on Linux and Windows, the image with its version for `amd64` and `arm64`, and the files of the release |
 
 The image holds no data. Everything the instance keeps lies in one
 directory on the VPS, mounted into the container at `/data`:
@@ -58,7 +59,8 @@ directory on the VPS, mounted into the container at `/data`:
 
 ## What you need
 
-- **A VPS** with a 64-bit x86 processor. At Hostinger a plan such as KVM 1
+- **A VPS** with a 64-bit x86 processor. For one with an ARM processor
+  take the image of a release (step 5). At Hostinger a plan such as KVM 1
   is enough when the image is built by GitHub (way A in step 5). To build
   the image on the VPS itself (way B), take at least 4 GB of memory.
 - **A domain** whose DNS you can change, for a subdomain such as
@@ -185,6 +187,10 @@ The package is public, so the VPS pulls it without a login. In step 7:
 ```text
 OKF_IMAGE=ghcr.io/arpablo/okf-bundle-viewer:latest
 ```
+
+To follow the releases and not every change, name a version in place of
+`latest`, such as `0.1.0`, or `0.1` for the newest `0.1.x`. The versions
+are also built for ARM (`arm64`).
 
 An image built from a fork of your own is private at first. Make it
 public in the settings of the package ("Change visibility"), or let the
