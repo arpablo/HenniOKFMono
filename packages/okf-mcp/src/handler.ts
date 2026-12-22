@@ -5,8 +5,8 @@ import {
   createMcpHandler,
 } from "@modelcontextprotocol/server";
 import { openIndex } from "@okfmono/okf-index/read";
-import type { McpCaller } from "./comments";
-import { NO_INDEX, type OkfMcpOptions, createOkfMcpServer } from "./server";
+import type { McpCaller } from "./comments.ts";
+import { NO_INDEX, type OkfMcpOptions, createOkfMcpServer } from "./server.ts";
 
 /**
  * The HTTP face of the server, free of any framework: `fetch` takes a

@@ -4,12 +4,18 @@ What exists and since when, on the bundles of `manuals/`, articles, screenshots,
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-22: the tutorial, step 4
+
+The chapter `step-4-agents` and its code: the command `mcp` serves an agent
+over stdin and stdout, with the tools of `@okfmono/okf-mcp` and an own tool
+`sync_wiki`. Claude Code connects to it. A conversation with a model was
+not tried. Step 5 is open.
+
 ## 2026-12-22: the tutorial, step 3
 
 The chapter `step-3-read` and its code: a website in Next.js on the index,
 with its own colors, the search, the images of a bundle and the provenance
-of a page. The bundles without a cover show a larger title. Steps 4 and 5
-are open.
+of a page. The bundles without a cover show a larger title.
 
 ## 2026-12-22: the tutorial, step 2
 

@@ -1,7 +1,7 @@
 import type { McpServer } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
 import { getBundle, pageByRoute, readPageSource } from "@okfmono/okf-index/read";
-import { noSection, pageSections, sectionNamed } from "./sections";
+import { noSection, pageSections, sectionNamed } from "./sections.ts";
 
 /**
  * The comment tools of the server. The package keeps no comments: the

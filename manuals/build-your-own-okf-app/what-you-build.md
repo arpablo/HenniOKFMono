@@ -3,7 +3,7 @@ type: Guide
 title: What you build
 description: The application of the tutorial, its five steps, the packages behind them and what your computer needs.
 tags: [tutorial, packages, overview]
-generated: { by: claude-code/2.1.356, at: "2026-12-22T22:15:00Z" }
+generated: { by: claude-code/2.1.356, at: "2026-12-22T22:40:00Z" }
 ---
 
 # A wiki for a small team
@@ -18,11 +18,10 @@ build reads that folder. It starts as a command and ends as a wiki.
 | [1. Check](step-1-check.md) | list the pages of a bundle and say what is wrong with it | `okf` |
 | [2. Search](step-2-search.md) | fetch bundles from folders, zip files and Git, and search them | `okf-sources`, `okf-index` |
 | [3. Read](step-3-read.md) | show the pages as a website | `okf-react`, `okf-styles` |
-| 4. Agents | let an AI agent search and read over MCP | `okf-mcp` |
+| [4. Agents](step-4-agents.md) | let an AI agent search and read over MCP | `okf-mcp` |
 | 5. Team wiki | accounts, comments, and an agent that proposes new versions of pages | `okf-next`, `okf-accounts`, `okf-comments` |
 
-Steps 1 to 3 are written. The chapters of the other steps follow one by
-one.
+Steps 1 to 4 are written. The chapter of the last step follows.
 
 # The code
 
