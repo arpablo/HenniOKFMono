@@ -55,11 +55,26 @@ describe("the decisions", () => {
 
   it("are found from every reference in the repository", () => {
     const known = new Set(ids);
-    // Withdrawn before the split, named in the introduction of the list.
-    for (const id of ["T", "U", "V", "W", "X", "Y", "Z", "AA", "AB"]) known.add(id);
+    // Withdrawn or moved up, named in the introduction of the list.
+    for (const id of "T U V W X Y Z AA AB AT AU AV AW AX AY AZ BA BB BC BD BE BF BG".split(
+      " ",
+    )) {
+      known.add(id);
+    }
     const files = execFileSync(
       "git",
-      ["ls-files", "-z", "--", "*.md", "*.ts", "*.tsx", "*.mjs"],
+      [
+        "ls-files",
+        "-z",
+        "--cached",
+        "--others",
+        "--exclude-standard",
+        "--",
+        "*.md",
+        "*.ts",
+        "*.tsx",
+        "*.mjs",
+      ],
       {
         cwd: ROOT,
         encoding: "utf8",
