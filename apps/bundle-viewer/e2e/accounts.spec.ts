@@ -76,7 +76,9 @@ test.describe("as a guest", () => {
 
 test("adds a passkey, and asks to sign in anew when the sign-in is older than a day", async ({
   browser,
+  browserName,
 }) => {
+  test.skip(browserName !== "chromium", "Only Chromium has a virtual authenticator.");
   const context = await browser.newContext();
   const page = await context.newPage();
   const cdp = await context.newCDPSession(page);

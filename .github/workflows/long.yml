@@ -1,0 +1,54 @@
+# The long tests on Linux: the browser tests in Firefox and WebKit, and the
+# load test on 1,000, 5,000 and 50,000 pages. They run as a part of a
+# release (release.yml) and by hand, not on a push to main.
+name: Long tests
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    name: Browser tests in ${{ matrix.browser }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+        working-directory: apps/bundle-viewer
+      - run: npm run test:e2e
+        env:
+          CI: "true"
+          OKF_BROWSER: ${{ matrix.browser }}
+
+  # The times of a shared runner say little: the job fails on a wrong answer
+  # or a viewer that does not start, and shows the times in its summary.
+  load:
+    name: Load test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build --workspace=apps/bundle-viewer
+      - name: Measure
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run load --silent -- --pages 1000,5000,50000 | tee -a "$GITHUB_STEP_SUMMARY"
