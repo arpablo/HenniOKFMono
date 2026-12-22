@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { decodeSegments } from "@okfmono/okf/addresses";
+import { bodyWithoutTitle } from "@okfmono/okf/markdown";
 import { pageTrust } from "@okfmono/okf/trust";
 import { PageCommentMode } from "@okfmono/okf-next/pages";
 import { PageCommentButton } from "@okfmono/okf-react/comment-mode";
@@ -88,7 +89,7 @@ export default async function Page({ params }: Props) {
         </div>
         <div className="okf-content prose mt-8 max-w-none" data-comment-body>
           <OkfMarkdown
-            text={source?.body ?? ""}
+            text={source ? bodyWithoutTitle(source.body, page.title) : ""}
             context={{
               file: page.file,
               files: view.files,

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { decodeSegments } from "@okfmono/okf/addresses";
+import { bodyWithoutTitle } from "@okfmono/okf/markdown";
 import { pageTrust } from "@okfmono/okf/trust";
 import { okfEn as t } from "@okfmono/okf-react/labels-en";
 import { OkfMarkdown } from "@okfmono/okf-react/markdown";
@@ -79,7 +80,7 @@ export default async function Page({ params }: Props) {
         )}
         <div className="okf-content prose mt-8 max-w-none">
           <OkfMarkdown
-            text={source?.body ?? ""}
+            text={source ? bodyWithoutTitle(source.body, page.title) : ""}
             context={{
               file: page.file,
               files: view.files,

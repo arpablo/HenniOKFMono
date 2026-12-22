@@ -274,3 +274,8 @@ On 2026-12-08, confirmed with decision 41:
   `.data/proposals/` with the text before and after; accepting it fails when
   the page changed since. An accepted page has the agent as `generated.by`
   (`process:<user name>`) and the admin as a further `verified` entry. The model runs at the agent.
+- **JQ. The reference of the packages** (2026-12-22, unconfirmed). Decision
+  127. It names the modules and functions an application calls most, not
+  all of them, since the comment at the top of each module has the rest. The
+  components stay in `okf-ui-components`. A new package needs its page, and
+  a function that is renamed fails the test until its page changes along.

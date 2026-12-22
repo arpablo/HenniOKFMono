@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-22
+* **Update**: [The packages](packages/index.md) and [When something does not work](pitfalls.md) join, and the start page gets an image.
 * **Update**: [Step 5, a wiki for the team](step-5-team-wiki.md) describes the proposals of the agent.
 * **Update**: [Step 5, a wiki for the team](step-5-team-wiki.md) joins.
 * **Update**: [Step 4, let an agent read](step-4-agents.md) joins.

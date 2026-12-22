@@ -92,6 +92,9 @@ link and an image lead:
               media: (file) => mediaView(view, file),
 ```
 
+The page shows the title itself. Many texts begin with the same title as a
+heading, so `bodyWithoutTitle()` takes it out before.
+
 Around the text stand `ReadingLayout` with the contents, `Breadcrumbs` and
 `PageNeighbours` with the page before and after. The badge under the title
 says whether a person has reviewed the page. A click on it opens the
