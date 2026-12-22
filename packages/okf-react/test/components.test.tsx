@@ -19,7 +19,12 @@ import {
 import { okfDe as de } from "@okfmono/okf-react/labels-de";
 import { okfEn as en } from "@okfmono/okf-react/labels-en";
 import { LinkedFrom } from "@okfmono/okf-react/linked-from";
-import { Breadcrumbs, PageNeighbours, TableOfContents } from "@okfmono/okf-react/navigation";
+import {
+  Breadcrumbs,
+  PageNeighbours,
+  RelatedPages,
+  TableOfContents,
+} from "@okfmono/okf-react/navigation";
 import {
   BundleFilter,
   ActiveFilters,
@@ -381,6 +386,18 @@ describe("from the index of the fixtures", () => {
     if (nav.next)
       expect(neighbours).toMatch(new RegExp(`rel="next"[^>]*href="${nav.next.href}"`));
     expect(pageLink(view, "no-such-page")).toBeNull();
+  });
+
+  it("related pages show title, description and an ambiguous path, and nothing when empty", () => {
+    const page = { title: "Care", href: "/care", description: "Wipe it.", path: null };
+    const out = html(
+      <RelatedPages pages={[page, { ...page, href: "/two", path: "two/care.md" }]} t={de} />,
+    );
+    expect(out).toContain(de.reading.related);
+    expect(out).toContain('href="/care"');
+    expect(out.match(/okf-related__description/g)).toHaveLength(2);
+    expect(out.match(/okf-related__path/g)).toHaveLength(1);
+    expect(html(<RelatedPages pages={[]} t={en} />)).toBe("");
   });
 
   it("the table of contents marks the current page", () => {

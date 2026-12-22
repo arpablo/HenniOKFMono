@@ -67,6 +67,7 @@ topic, and its row at the top of the list below.
 | Date | Entry | File |
 | --- | --- | --- |
 | 2026-12-22 | the long files of `context/` by topic | [repository](status/repository.md) |
+| 2026-12-22 | related pages below the text of a page | [search](status/search.md) |
 | 2026-12-22 | the search for readers finds more | [search](status/search.md) |
 | 2026-12-22 | the settings in five areas, with what needs attention | [application](status/application.md) |
 | 2026-12-22 | the status page shows a build of the index | [application](status/application.md) |

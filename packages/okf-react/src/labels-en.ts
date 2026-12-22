@@ -69,6 +69,7 @@ export const okfEn = {
     noFrontMatter: "This file has no front matter.",
     linkedFrom: "Linked from",
     stillLinkedFrom: "Still linked from",
+    related: "Related pages",
     computationsUsed: "Computations used",
     edges: {
       link: "Link here",

@@ -404,4 +404,5 @@ withdrawn by decision 21, AT to BG by decision 17.
 | IT | The long tests run at a release | [repository](decisions/repository.md) |
 | IW | The search corrects a word that stands on no page | [search](decisions/search.md) |
 | IX | Pages close in meaning for readers | [search](decisions/search.md) |
+| JC | Related pages below the text | [search](decisions/search.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |

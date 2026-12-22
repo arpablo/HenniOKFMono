@@ -4,6 +4,14 @@ What exists and since when, on the index and its build, the search page, suggest
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-22: related pages below the text of a page
+
+With `OKF_EMBEDDING_MODEL` a concept names up to three related pages of its
+bundle between its text and "Previous" and "Next" (`relatedPages()` in the
+viewer, `rankRelated()` in `@okfmono/okf-embeddings`, `RelatedPages` in
+`@okfmono/okf-react`). Determination JC. The browser tests run without a
+model and do not see them.
+
 ## 2026-12-22: the search for readers finds more
 
 `tests/search-questions.ts` holds 60 searches in English and German with the

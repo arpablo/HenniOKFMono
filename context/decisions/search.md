@@ -191,3 +191,16 @@ On 2026-12-08, confirmed with decision 46:
   alone, and the wider ways stay offered when no word is found. The filters
   are asked before the ranking chooses (`rankable()`). MCP is unchanged:
   it neither corrects words nor changes its order.
+- **JC. Related pages below the text** (2026-12-22, unconfirmed). Up to
+  three concepts of the same bundle, by the cosine of the mean vectors of
+  their passages. The mean found more of the pages that authors linked
+  than the best passage did (`Optimierungen.md`, 6). Left out are the pages
+  the text links to, the previous and the next page, maps, deprecated
+  pages, copies and translations of the same concept, and pages in another
+  language. Other bundles are left out because in a library with several
+  editions of a manual their closest pages are copies. The bound
+  `relatedFrom` (0.88) stands in the profile of the model but not in its
+  fingerprint, so no vector is computed again. It keeps 73 percent of the
+  linked pairs of a bundle and 28 percent of the others. Without a model,
+  and while the vectors are computed, nothing stands there. Only stored
+  vectors are compared, so no request waits for the model.

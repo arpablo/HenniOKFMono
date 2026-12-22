@@ -11,6 +11,7 @@ import { getTexts } from "../../../../../i18n/server";
 import { mapParam } from "../../../../../lib/addresses";
 import { getEmbedView } from "../../../../../lib/embed-view";
 import { prepareReading } from "../../../../../lib/reading";
+import { relatedPages } from "../../../../../lib/related";
 import { setEmbedView } from "../../../../actions";
 import { bundleOf, loadLibrary } from "../../../../../lib/load";
 
@@ -72,6 +73,7 @@ export default async function Page({ params, searchParams }: Props) {
       folders={folders}
       comments={comments}
       copyComments={copyComments}
+      related={reading ? await relatedPages(reading) : []}
       map={mapParam(await searchParams)}
       embeds={{ view: embedView, action: setEmbedView, comments: embedComments }}
       locale={locale}

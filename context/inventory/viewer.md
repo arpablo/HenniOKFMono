@@ -38,6 +38,7 @@
 | `test/mcp-public.test.ts` | MCP without a key sees only the bundles a guest sees |
 | `test/plugin-visibility.test.ts` | an approved plugin of a hidden bundle missing from the list, the marketplace and the files for a guest, there for a user |
 | `test/reading.test.tsx` | a page in the reading view: embeds, hazards, also of another bundle, and how often a request reads bundle, outline and files |
+| `test/related.test.ts` | which pages may stand below a page as related, and how they are listed |
 | `test/plugin-server.test.ts` | opt-in HTTP and browser checks on the standalone build |
 | `test/releases.test.ts` | approval, interrupted writes, withdrawal, retention and rollback |
 | `src/lib/plugins.ts` | the marketplace of the instance and what the route of the plugins loads: `MARKETPLACE_NAME`, `MARKETPLACE_TITLE`, `marketplaceOf`, `loadPlugins` |
@@ -52,6 +53,7 @@
 | `src/components/reading-page.tsx` | `ReadingPage` in `ReadingLayout`, with the bar of the bundle (its title leading to its start page, the choice of maps) and its folders above the contents, the type and the tags of a page under its title, one row with every action of the page, and a place for the comments |
 | `src/components/embeds.tsx` | `embedder`, which sets the embeds of a page in for the renderer |
 | `src/lib/reading.ts` | what the reading view of a page needs, once per request: the views of its bundles, the sources of its pages, the moment, the concepts it takes in (`Reading`, `prepareReading`, `embeddedText`) |
+| `src/lib/related.ts` | the related pages below the text of a page, up to three of its bundle (`relatedPages`, `RELATED_PAGES`) |
 | `src/lib/embed-view.ts` | the view of the embeds a reader chose, from the cookie `okf-embeds` |
 | `src/components/hazards.tsx` | `PageHazards`, the hazards of a concept as boxes above its body |
 | `src/app/bundles/[slug]/hazards/page.tsx` | the hazards of a bundle with the concepts each applies to |

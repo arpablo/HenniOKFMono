@@ -3,7 +3,7 @@ import type { Encoder } from "./encoder";
 import { ensureModelFiles } from "./models";
 import type { PageText } from "./passages";
 import { type EmbeddingProfile, fingerprint } from "./profile";
-import { type Ranked, rankSemantic } from "./rank";
+import { type Ranked, rankRelated, rankSemantic } from "./rank";
 import { reconcile } from "./reconcile";
 import { type Matrix, type VectorStore, openStore } from "./store";
 
@@ -118,6 +118,38 @@ export function createSemantic(options: SemanticOptions) {
     );
   };
 
+  /** The vectors when they match the index in use, else null; it then catches up. */
+  const current = (): Matrix | null => {
+    const index = options.index();
+    if (state === "ready" && matrix && index && matrix.stamp === index.stamp) {
+      return matrix.data;
+    }
+    // The index changed under the vectors: answer without them now.
+    if (index && state === "ready") schedule();
+    return null;
+  };
+
+  /** See `schedule` of the service. */
+  function schedule(): void {
+    if (running) {
+      again = true;
+      return;
+    }
+    running = (async () => {
+      do {
+        again = false;
+        try {
+          await once();
+        } catch (cause) {
+          // The next call tries anew, also to load the model.
+          encoder = null;
+          fail("The semantic search is unavailable", cause);
+        }
+      } while (again);
+      running = null;
+    })();
+  }
+
   return {
     profile,
     fingerprint: print,
@@ -125,25 +157,7 @@ export function createSemantic(options: SemanticOptions) {
      * Brings the vectors in line with the index, in the background. A call
      * while one runs is remembered and runs afterwards, once.
      */
-    schedule(): void {
-      if (running) {
-        again = true;
-        return;
-      }
-      running = (async () => {
-        do {
-          again = false;
-          try {
-            await once();
-          } catch (cause) {
-            // The next call tries anew, also to load the model.
-            encoder = null;
-            fail("The semantic search is unavailable", cause);
-          }
-        } while (again);
-        running = null;
-      })();
-    },
+    schedule,
     /** Resolves when no reconciliation runs any more; for tests and a clean stop. */
     async idle(): Promise<void> {
       while (running) await running;
@@ -161,13 +175,8 @@ export function createSemantic(options: SemanticOptions) {
       allowed: (bundle: string, pageId: string) => boolean,
       limit: number,
     ): Promise<Ranked[] | null> {
-      const index = options.index();
-      if (state !== "ready" || !matrix || !index || matrix.stamp !== index.stamp) {
-        // The index changed under the vectors: catch up, and answer without them now.
-        if (index && state === "ready" && matrix?.stamp !== index.stamp) this.schedule();
-        return null;
-      }
-      const data = matrix.data;
+      const data = current();
+      if (!data) return null;
       try {
         const vector = await Promise.race([
           theEncoder().then((e) => e.encodeQuery(query)),
@@ -180,6 +189,19 @@ export function createSemantic(options: SemanticOptions) {
         fail("A query could not be encoded", cause);
         return null;
       }
+    },
+    /**
+     * The pages closest in meaning to a page, among those `allowed`, at least
+     * as close as the profile asks. It needs the stored vectors only, not the
+     * encoder. Null when the vectors do not match the index in use.
+     */
+    related(
+      page: { bundle: string; pageId: string },
+      allowed: (bundle: string, pageId: string) => boolean,
+      limit: number,
+    ): Ranked[] | null {
+      const data = current();
+      return data ? rankRelated(page, data, allowed, limit, profile.relatedFrom) : null;
     },
     close(): void {
       store?.close();

@@ -28,7 +28,7 @@ the case for further development.
 | [3](#3-reduce-the-work-to-open-a-page) | Reduce the work to open a page | Faster reading and navigation | Done |
 | [4](#4-build-the-index-in-the-background) | Build the index in the background | Keep the viewer responsive during updates | First step done |
 | [5](#5-reduce-full-text-search-costs) | Reduce full text search costs | Keep broad searches fast | Done |
-| [6](#6-improve-search-for-readers) | Improve search for readers | Find relevant pages across terms and languages | Done, related pages open |
+| [6](#6-improve-search-for-readers) | Improve search for readers | Find relevant pages across terms and languages | Done |
 | [8](#8-group-administrative-tasks) | Group administrative tasks | Find settings and diagnose problems faster | Done |
 | [9](#9-extend-browser-and-load-tests) | Extend browser and load tests | Catch regressions before deployment | First part done |
 | 10 | Prepare packages for external use | Let other applications reuse the reader and components | Large |
@@ -423,7 +423,7 @@ Use a count-only path for wider search suggestions on the
 
 ## 6. Improve search for readers
 
-**Done on 2026-12-22, except related pages.** [60 searches](tests/search-questions.ts)
+**Done on 2026-12-22.** [60 searches](tests/search-questions.ts)
 in English and German with their expected pages measure the search, ten
 each with plain words, inflected words, misspellings, synonyms, whole
 questions and another language than the bundle. 24 of them were held back
@@ -454,7 +454,14 @@ What was built:
 
 [The test](tests/search-quality.test.ts) keeps these results from getting
 worse. The questions come from the bundles of this repository, so real
-searches may do better or worse. Related pages remain open. The text below
+searches may do better or worse.
+
+**Related pages, built on 2026-12-22.** With the model, a page names up to
+three pages of its bundle below its text that are close in meaning and not
+linked there. How well the ranking works was measured on the links the
+authors set: for 479 concepts of the example bundles and manuals, 47 percent
+of the linked pages stood among the five closest. Comparing whole pages did
+slightly better than comparing single passages (46 percent). The text below
 describes the proposal.
 
 Build a small set of English and German questions with expected results.

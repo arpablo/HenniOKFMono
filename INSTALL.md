@@ -466,7 +466,8 @@ viewer also finds pages that mean what they ask, in other words and in
 another language. The model runs inside the container.
 Nothing is sent to a service, and the viewer writes no answers itself.
 On the search page the pages that hold every word stay in front, and up to
-ten pages close in meaning follow when there are few.
+ten pages close in meaning follow when there are few. Below the text of a
+page up to three related pages of the same bundle stand.
 
 It is off until you name a model. Add this line to the settings of step 7
 and start the container again.

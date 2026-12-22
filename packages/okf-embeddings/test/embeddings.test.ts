@@ -16,7 +16,7 @@ import {
   fingerprint,
   profileByName,
 } from "@okfmono/okf-embeddings/profile";
-import { fuse, rankSemantic } from "@okfmono/okf-embeddings/rank";
+import { fuse, rankRelated, rankSemantic } from "@okfmono/okf-embeddings/rank";
 import { reconcile } from "@okfmono/okf-embeddings/reconcile";
 import { createSemantic } from "@okfmono/okf-embeddings/service";
 import { openStore } from "@okfmono/okf-embeddings/store";
@@ -56,6 +56,14 @@ describe("the profile", () => {
     expect(fingerprint({ ...E5_SMALL })).toBe(print);
     expect(fingerprint({ ...E5_SMALL, queryPrefix: "q: " })).not.toBe(print);
     expect(fingerprint({ ...E5_SMALL, revision: "0".repeat(40) })).not.toBe(print);
+  });
+
+  it("keeps its fingerprint when only the bound of related pages changes", () => {
+    expect(fingerprint({ ...E5_SMALL, relatedFrom: 0.5 })).toBe(fingerprint(E5_SMALL));
+    // The vectors of a server in use were stored under this one.
+    expect(fingerprint(E5_SMALL)).toBe(
+      "1590d8a8355c6823cf59f3c6edc7bbcf4ed5c0e99f5ce05ca8f985885b221f4d",
+    );
   });
 });
 
@@ -288,6 +296,25 @@ describe("the ranking", () => {
     store.close();
   });
 
+  it("finds the pages related to a page by the mean of their passages", () => {
+    const row = (pageId: string, bundle = "lamp") => ({ bundle, pageId, start: 0 });
+    const matrix = {
+      dimensions: 2,
+      rows: [row("a"), row("a"), row("b"), row("c"), row("d"), row("a", "other")],
+      // The mean of the two passages of a points between them, where b lies.
+      data: new Float32Array([1, 0, 0, 1, Math.SQRT1_2, Math.SQRT1_2, 1, 0, -1, 0, 0.6, 0.8]),
+    };
+    const a = { bundle: "lamp", pageId: "a" };
+    const ids = (allowed: (b: string, p: string) => boolean, limit = 9, from = 0.5) =>
+      rankRelated(a, matrix, allowed, limit, from).map((r) => `${r.bundle}/${r.pageId}`);
+    // Not the page itself, and not d, which is too far; a page of the same id elsewhere counts.
+    expect(ids(() => true)).toEqual(["lamp/b", "other/a", "lamp/c"]);
+    expect(ids(() => true, 1)).toEqual(["lamp/b"]);
+    expect(ids(() => true, 9, 0.9)).toEqual(["lamp/b", "other/a"]);
+    expect(ids((bundle, id) => bundle === "lamp" && id !== "b")).toEqual(["lamp/c"]);
+    expect(rankRelated({ bundle: "lamp", pageId: "x" }, matrix, () => true, 9, 0)).toEqual([]);
+  });
+
   it("fuses two lists by reciprocal rank", () => {
     // b is second and first: 1/62 + 1/61; a is first and third: 1/61 + 1/63.
     expect(
@@ -428,6 +455,7 @@ describe("the service", () => {
     pages = PAGES.slice(0, 2);
     // The removed page can not come back from the old vectors.
     expect(await semantic.rank("unplug the lamp", () => true, 5)).toBeNull();
+    expect(semantic.related({ bundle: "lamp", pageId: "care" }, () => true, 5)).toBeNull();
     await semantic.idle();
     const ranked = await semantic.rank("unplug the lamp", () => true, 5);
     expect(ranked!.map((r) => r.pageId)).not.toContain("safety");
