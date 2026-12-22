@@ -57,11 +57,11 @@ import {
 import { normalizeTag, tagCloud } from "@okfmono/okf-index/tags";
 import { recentPages } from "@okfmono/okf-index/recent";
 import { typeCounts } from "@okfmono/okf-index/type-pages";
-import { type McpCaller, type McpComments, registerCommentTools } from "./comments";
-import { readImage, shownImages } from "./images";
-import { noSection, pageSections, sectionNamed } from "./sections";
-import { registerSkillTool } from "./skill-tool";
-import { OKF_SKILLS } from "./skills";
+import { type McpCaller, type McpComments, registerCommentTools } from "./comments.ts";
+import { readImage, shownImages } from "./images.ts";
+import { noSection, pageSections, sectionNamed } from "./sections.ts";
+import { registerSkillTool } from "./skill-tool.ts";
+import { OKF_SKILLS } from "./skills.ts";
 
 /**
  * An MCP server over the index of OKF bundles: tools that list, search and

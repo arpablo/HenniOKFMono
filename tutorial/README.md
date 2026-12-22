@@ -9,6 +9,7 @@ holds the finished state of one step and runs by itself.
 | `step-1-check/` | list the pages of a bundle and check it |
 | `step-2-search/` | fetch bundles from the sources of `wiki.json`, index and search them |
 | `step-3-read/` | show the bundles of the index as a website in Next.js |
+| `step-4-agents/` | serve an AI agent over MCP |
 | `handbook/` | the bundle that every step reads |
 
 The steps are workspaces of the repository, so one `npm ci` in the root

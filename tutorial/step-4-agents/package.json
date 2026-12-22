@@ -1,0 +1,30 @@
+{
+  "name": "@okfmono/tutorial-step-4-agents",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Step 4 of the tutorial \"Build your own OKF app\": an agent searches and reads the wiki over MCP",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "wiki": "node wiki.ts",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "@okfmono/okf": "*",
+    "@okfmono/okf-index": "*",
+    "@okfmono/okf-mcp": "*",
+    "@okfmono/okf-react": "*",
+    "@okfmono/okf-sources": "*",
+    "@okfmono/okf-styles": "*",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/typography": "^0.5.20",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7"
+  }
+}

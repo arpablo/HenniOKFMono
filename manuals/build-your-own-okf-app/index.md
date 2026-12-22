@@ -18,3 +18,4 @@ to know the Open Knowledge Format.
 * [Step 1, check a bundle](step-1-check.md) - A command line that lists the pages of a bundle and says what is wrong with it.
 * [Step 2, search bundles](step-2-search.md) - The command line fetches bundles from their sources, indexes them and searches them.
 * [Step 3, show the pages](step-3-read.md) - A website shows the bundles of the index, with contents, search and images.
+* [Step 4, let an agent read](step-4-agents.md) - An AI agent searches and reads the wiki over MCP.
