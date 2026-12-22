@@ -39,8 +39,17 @@
 ## 2026-12-22. A lookup in the table `search` scans it
 
 `bundle` and `page_id` are `UNINDEXED` in the FTS5 table `search`. Each
-call of `locationOf()` therefore reads the table up to the page. Call it
-for the pages an answer shows, never for every match of a filter.
+lookup therefore reads the table up to the page. `locationsOf()` and
+`pageHits()` take all pages of an answer in one scan. Call them for the
+pages an answer shows, never for every match of a filter.
+
+## 2026-12-22. A prepared statement per page costs memory
+
+`getPage()` prepares a statement at every call. A search by meaning asked
+it for each of 5,000 pages, and the process grew by about 400 MB per
+search in a test that ran one after the other, until the kernel stopped it. The
+memory of a statement lies outside the heap of JavaScript. Read many pages
+in one statement (`rankable()`, `listPageBriefs()`).
 
 ## 2026-12-22. `snippet()` costs more than the match
 

@@ -460,6 +460,30 @@ export function listPages(slug: string, kind?: PageKind): PageRow[] {
   return (rows as RawPage[]).map((r) => pageRow(r)!);
 }
 
+/** What a list of pages needs to filter and order them, before it reads the few it shows. */
+export type PageBrief = Pick<
+  PageRow,
+  "pageId" | "kind" | "title" | "type" | "tags" | "statusEffective"
+>;
+
+/** The pages of a bundle in the order of their files, with only the columns of `PageBrief`. */
+export function listPageBriefs(slug: string): PageBrief[] {
+  const rows = (openIndex()
+    ?.prepare(
+      `SELECT page_id, kind, title, type, tags, status_effective FROM page
+       WHERE bundle = ? ORDER BY file`,
+    )
+    .all(slug) ?? []) as RawPage[];
+  return rows.map((r) => ({
+    pageId: r.page_id as string,
+    kind: r.kind as PageKind,
+    title: r.title as string,
+    type: r.type as string | null,
+    tags: parse<string[]>(r.tags as string | null) ?? [],
+    statusEffective: r.status_effective as PageRow["statusEffective"],
+  }));
+}
+
 /** A page by its identifier. */
 export function getPage(slug: string, pageId: string): PageRow | null {
   return pageRow(

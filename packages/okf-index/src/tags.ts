@@ -20,6 +20,26 @@ type Row = Record<string, unknown> & {
   uses_trust: number;
 };
 
+/** The tags of a cell as `normalizeTag()` writes them, each once; a malformed cell has none. */
+function tagsOf(cell: string): Set<string> {
+  let list: unknown = [];
+  try {
+    list = JSON.parse(cell);
+  } catch {
+    // A malformed cell counts as no tags.
+  }
+  return new Set(
+    (Array.isArray(list) ? list : [])
+      .filter((t): t is string => typeof t === "string")
+      .map(normalizeTag)
+      .filter(Boolean),
+  );
+}
+
+const inFilter = (bundle: string, filter: TagFilter) =>
+  (!filter.bundle || bundle === filter.bundle) &&
+  (!filter.bundles || filter.bundles.has(bundle));
+
 /** Every page with at least one tag, under the filter, with its tags in their spelling. */
 function tagged(filter: TagFilter): Array<{ row: Row; tags: Set<string> }> | null {
   const db = openIndex();
@@ -32,31 +52,29 @@ function tagged(filter: TagFilter): Array<{ row: Row; tags: Set<string> }> | nul
     )
     .all() as Row[];
   return rows
-    .filter((r) => (filter.bundle ? r.bundle === filter.bundle : true))
-    .filter((r) => (filter.bundles ? filter.bundles.has(r.bundle) : true))
-    .map((row) => {
-      let list: unknown = [];
-      try {
-        list = JSON.parse(row.tags);
-      } catch {
-        // A malformed cell counts as no tags.
-      }
-      const tags = new Set(
-        (Array.isArray(list) ? list : [])
-          .filter((t): t is string => typeof t === "string")
-          .map(normalizeTag)
-          .filter(Boolean),
-      );
-      return { row, tags };
-    });
+    .filter((r) => inFilter(r.bundle, filter))
+    .map((row) => ({ row, tags: tagsOf(row.tags) }));
 }
 
-/** Every tag under the filter with the number of its pages, alphabetically. */
+/**
+ * Every tag under the filter with the number of its pages, alphabetically.
+ * Pages of a bundle with the same tags are counted by SQLite, since MCP asks
+ * for the tags at every request.
+ */
 export function tagCloud(filter: TagFilter = {}, locale = "en"): TagCount[] | null {
-  const pages = tagged(filter);
-  if (!pages) return null;
+  const db = openIndex();
+  if (!db) return null;
+  const rows = db
+    .prepare(
+      `SELECT bundle, tags, count(*) AS pages FROM page
+       WHERE tags <> '[]' GROUP BY bundle, tags`,
+    )
+    .all() as { bundle: string; tags: string; pages: number }[];
   const count = new Map<string, number>();
-  for (const { tags } of pages) for (const t of tags) count.set(t, (count.get(t) ?? 0) + 1);
+  for (const r of rows) {
+    if (!inFilter(r.bundle, filter)) continue;
+    for (const t of tagsOf(r.tags)) count.set(t, (count.get(t) ?? 0) + r.pages);
+  }
   return [...count]
     .map(([tag, n]) => ({ tag, count: n }))
     .sort((a, b) => a.tag.localeCompare(b.tag, locale));

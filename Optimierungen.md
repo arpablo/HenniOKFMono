@@ -9,8 +9,8 @@ Decision 104 rules out reading history. Keep page visits, reading
 positions and past searches out of the application. Do not add a
 personal activity log or track changes since a reader's last visit.
 
-Status on 2026-12-22: priority 1, the first change of priority 2,
-priority 3, the first step of priority 4, priority 5, priority 6
+Status on 2026-12-22: priorities 1 to 3,
+the first step of priority 4, priority 5, priority 6
 without related pages, priority 8 and the first part of priority 9 are
 done. Since the review, three decisions changed what
 the plan builds on. Bundles are visible by default (decision 108). MCP can
@@ -24,7 +24,7 @@ the case for further development.
 | Priority | Change | Expected benefit | Effort |
 | --- | --- | --- | --- |
 | [1](#1-restore-all-administrative-settings) | Restore all administrative settings from a backup | Preserve access rules and library settings | Done |
-| [2](#2-speed-up-mcp-browsing) | Speed up MCP browsing | Return short lists quickly, even in large bundles | First change done |
+| [2](#2-speed-up-mcp-browsing) | Speed up MCP browsing | Return short lists quickly, even in large bundles | Done |
 | [3](#3-reduce-the-work-to-open-a-page) | Reduce the work to open a page | Faster reading and navigation | Done |
 | [4](#4-build-the-index-in-the-background) | Build the index in the background | Keep the viewer responsive during updates | First step done |
 | [5](#5-reduce-full-text-search-costs) | Reduce full text search costs | Keep broad searches fast | Done |
@@ -102,7 +102,34 @@ Both are medians of nine calls on one machine, which is slower than the
 one of the measurements above. The location lookups for all 5,000 pages
 took about 2,400 ms of it. [The browse test](packages/okf-mcp/test/browse.test.ts)
 covers the order, the total, the limits, hidden bundles and the number of
-lookups. The text below describes the state before. The further work is open.
+lookups.
+
+**The further work is done on 2026-12-22.** Tags are a filter of the
+full-text search and narrow the hits before the limit. The ranking by
+meaning learns which pages it may choose from one statement instead of one
+per page. A search without `query` reads only the columns it filters by,
+and the locations of an answer share one scan. The schema stayed.
+
+| MCP search, limit 20, in ms | 1,001 pages before | after | 5,000 pages before | after |
+| --- | ---: | ---: | ---: | ---: |
+| A word on every page, a tag on every page | 97 | 15 | 455 | 38 |
+| A word on every page, a tag on every tenth | 82 | 15 | 587 | 42 |
+| A word and an unknown tag | 110 | 8 | 726 | 57 |
+| A word and a tag, with a ranking by meaning | 273 | 30 | 1,674 | 73 |
+| A word alone, with a ranking by meaning | 100 | 17 | 507 | 78 |
+| A tag without a word | 17 | 7 | 72 | 18 |
+| A bundle without a word | 15 | 12 | 83 | 22 |
+
+These are medians of nine calls through the SDK client and the local
+handler after two for warm-up, on one machine with 4 cores. The figures
+before with 5,000 pages are a single call each, because the process ran
+out of memory at 16 GB with more. It grew by about 400 MB per search with
+a ranking. The ranking was a stand-in that asks for every page, without a
+model. The old and the new server gave the same hits for 3,532
+combinations of query, tags, filters, limit and hidden bundles on the
+bundles of this repository. With tags, `mode` and `total` now follow the
+same rule as without: pages with any of the words count only when too few
+hold every word. The text below describes the state before.
 
 ### Where the time goes
 
@@ -408,9 +435,7 @@ The former search and the new one gave the same result for 4,056
 combinations of query, filter, page and mode. They ran on 25 bundles of
 this repository and two synthetic ones, also with a hidden bundle. What
 remains grows with the number of matches: ranking, reading their columns
-and counting the facets. The MCP search with tags still reads every hit,
-because the tags narrow the result after the search. The text below
-describes the state before.
+and counting the facets. The text below describes the state before.
 
 [Full text search](packages/okf-index/src/search.ts) prepares excerpts
 and decodes page data before pagination. Separate matching, ranking and

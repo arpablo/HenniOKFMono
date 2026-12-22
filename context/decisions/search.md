@@ -191,3 +191,12 @@ On 2026-12-08, confirmed with decision 46:
   alone, and the wider ways stay offered when no word is found. The filters
   are asked before the ranking chooses (`rankable()`). MCP is unchanged:
   it neither corrects words nor changes its order.
+- **JB. Tags are a filter of the search** (2026-12-22, unconfirmed).
+  Decision 115, the rest of priority 2. `SearchFilter.tags` narrows before
+  the limit. Pages with any of the words therefore follow only when the
+  tagged pages with every word are fewer than the limit, as without tags,
+  and `mode` and `total` of the MCP tool say so. Before, `mode` said
+  `any-word` even where the tagged pages held every word. The hits and
+  their order stay. `rankable()` reads the pages in one statement at its
+  first question instead of one per page. The schema stays as it is: the
+  locations of an answer share one scan of the full-text table.

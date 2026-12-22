@@ -3,7 +3,7 @@ import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/cli
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { buildIndex } from "@okfmono/okf-index/build";
 import { configureScope } from "@okfmono/okf-index/scope";
-import { locationOf } from "@okfmono/okf-index/search";
+import { locationsOf } from "@okfmono/okf-index/search";
 import { createOkfMcpHandler } from "@okfmono/okf-mcp/handler";
 import { pageUri } from "@okfmono/okf-mcp/server";
 import { cleanUp, makeBundle, setIndex, tempDir } from "../../../test-support/helpers";
@@ -11,12 +11,12 @@ import { cleanUp, makeBundle, setIndex, tempDir } from "../../../test-support/he
 /**
  * The tool `search` without a query: which pages it answers, in which order,
  * how many it counts, and that it looks up the location of no page it leaves
- * out, because each lookup scans the full-text table.
+ * out, because a lookup scans the full-text table.
  */
 
 vi.mock("@okfmono/okf-index/search", async (original) => {
   const module = await original<typeof import("@okfmono/okf-index/search")>();
-  return { ...module, locationOf: vi.fn(module.locationOf) };
+  return { ...module, locationsOf: vi.fn(module.locationsOf) };
 });
 
 const BASE = "https://docs.example.org";
@@ -79,12 +79,17 @@ async function search(args: Record<string, unknown>): Promise<Found> {
       fetch: (input, init) => handler.fetch(new Request(input, init)),
     }),
   );
-  vi.mocked(locationOf).mockClear();
+  vi.mocked(locationsOf).mockClear();
   const answer = await client.callTool({ name: "search", arguments: args });
   await client.close();
   return answer.structuredContent as Found;
 }
-const lookups = () => vi.mocked(locationOf).mock.calls.length;
+/** The pages whose location was looked up, which must happen in one scan. */
+const lookups = () => {
+  const calls = vi.mocked(locationsOf).mock.calls;
+  expect(calls).toHaveLength(1);
+  return calls[0][0].length;
+};
 const places = (found: Found) => found.hits.map((h) => `${h.bundle}/${h.route}`);
 
 describe("search without a query", () => {
@@ -197,6 +202,20 @@ describe("search without a query", () => {
     allowed = null;
     configureScope(() => scope);
     check(await search({ type: "Note" }));
+  });
+
+  it("names the mode and the total of the pages that carry the tags", async () => {
+    // Every page holds both words; no page is added that holds only one of them.
+    const every = await search({ query: "common words", tags: ["blue"], limit: 2 });
+    expect(every).toMatchObject({ mode: "all-words", total: 3 });
+    expect(every.hits).toHaveLength(2);
+    const some = await search({ query: "common nowhere", tags: ["blue"], limit: 2 });
+    expect(some).toMatchObject({ mode: "any-word", total: 3 });
+    expect(await search({ query: "common", tags: ["none"] })).toMatchObject({
+      mode: "all-words",
+      total: 0,
+      hits: [],
+    });
   });
 
   it("still resolves the route of a hit found by words", async () => {
