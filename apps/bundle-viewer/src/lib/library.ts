@@ -101,6 +101,8 @@ type Memory = {
   checkedAt: number;
   state: LibraryState | null;
   running: Reading | null;
+  /** Since when a new index is being built, ISO; null while none is. */
+  building: string | null;
   /** The reading that follows the running one, for a change made meanwhile. */
   next: { force: boolean; done: Promise<LibraryState> } | null;
   /** The fetched states a new version replaced, and until when they stay. */
@@ -248,6 +250,7 @@ async function refresh(memory: Memory, force: boolean): Promise<LibraryState> {
     // then the last version keeps its index, its sources and its state.
     const next = `${index}.${process.pid}.new`;
     fs.rmSync(next, { force: true });
+    memory.building = new Date().toISOString();
     findings = await readingOptions().build({
       bundles: loaded.bundles,
       target: next,
@@ -259,6 +262,7 @@ async function refresh(memory: Memory, force: boolean): Promise<LibraryState> {
     fs.renameSync(next, index);
     builtAt = new Date().toISOString();
     memory.key = key;
+    memory.building = null;
   }
   // From here to the new state nothing waits, so that all of it changes at once.
   const before = memory.state;
@@ -314,6 +318,7 @@ function memoryOf(): Memory {
     checkedAt: 0,
     state: null,
     running: null,
+    building: null,
     next: null,
     retired: [],
   });
@@ -332,6 +337,7 @@ function start(m: Memory, force: boolean): Reading {
       return m.state;
     })
     .finally(() => {
+      m.building = null;
       m.running = null;
     });
   const waited = new Promise<void>((resolve) => {
@@ -406,6 +412,11 @@ export async function readChange(): Promise<void> {
   await readAfterNow(false).catch((error: unknown) => {
     console.error("Reading the library failed:", error);
   });
+}
+
+/** Since when a new index is being built, ISO; null while none is. For the status page. */
+export function buildingSince(): string | null {
+  return slot[SLOT]?.building ?? null;
 }
 
 /** Forgets the state; for tests. */
