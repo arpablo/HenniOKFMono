@@ -155,6 +155,7 @@ repository is looked up here.
 | 114 | The optimization plan, backup first | [repository](decisions/repository.md) |
 | 115 | The rest of the optimization plan | [repository](decisions/repository.md) |
 | 116 | The status page shows a build of the index | [application](decisions/application.md) |
+| 117 | Related pages stand below the text of a page | [search](decisions/search.md) |
 
 ## Determined by Claude, confirmed
 

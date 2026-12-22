@@ -32,6 +32,9 @@ The rules for entries and the list of all of them are in
     a threshold: the comparison with the lexical search is run for
     information and does not decide the build. The proposal is
     `context/rag-slim-proposal.md` on the branch `docs/rag-proposal`.
+117. **Related pages stand below the text of a page** (2026-12-22). The
+    user chose this place over the panel "Page details" and over leaving
+    them out. Details in determination JC.
 
 ## Determined by Claude, confirmed
 
@@ -206,7 +209,8 @@ On 2026-12-08, confirmed with decision 46:
   The findings of fetching count, so a start while a Git host is away builds
   anew once and again when the host is back. Not done: showing the
   old index after an update until the new one is ready.
-- **JC. Related pages below the text** (2026-12-22, unconfirmed). Up to
+- **JC. Related pages below the text** (2026-12-22, the place chosen by the
+  user, the details unconfirmed). Decision 117. Up to
   three concepts of the same bundle, by the cosine of the mean vectors of
   their passages. The mean found more of the pages that authors linked
   than the best passage did (`Optimierungen.md`, 6). Left out are the pages
