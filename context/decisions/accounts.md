@@ -418,6 +418,7 @@ On 2026-12-08, confirmed with decision 47:
   reader sees. An approved plugin follows the bundle it was made from: it is
   missing for a reader who may not see that bundle, and the archive of the
   whole marketplace is offered only to a reader who sees every plugin.
+  Since decision 122 it follows the bundles of its skills and references too.
 - **IC. Releasing the bundles of an earlier installation** (2026-12-19,
   unconfirmed). Decision 104. `visibility.json` gets `version: 2` and
   names every level, `everyone` too; a bundle it does not name is

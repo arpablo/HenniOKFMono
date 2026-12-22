@@ -13,26 +13,35 @@ import {
   releaseFile,
   releaseFiles,
   releaseView,
+  sourceBundles,
   storedArchive,
   storedCatalog,
+  versionBundles,
   withReleases,
 } from "./release-store";
 
 const missing = () =>
   new Response(null, { status: 404, headers: { "cache-control": "no-store" } });
+/**
+ * What must be visible for a reader to see a plugin: every bundle its files
+ * come from (`sources`), or only the bundle it was made in (`bundle`), for a
+ * caller that leaves out the hidden skills by itself.
+ */
+type SeenBy = "sources" | "bundle";
 export function resolvePublished<T>(
   read: (
     db: import("better-sqlite3").Database,
     view: ReturnType<typeof visibleView>,
     base: string,
   ) => T,
+  seenBy: SeenBy = "sources",
 ) {
   const base = releaseOrigin();
   if (!base) return null;
   try {
     return withReleases(releaseFile(), false, (db) =>
       db.transaction(() => {
-        const view = visibleView(releaseView(db));
+        const view = visibleView(releaseView(db), seenBy);
         return view.market && view.origin === base ? read(db, view, base) : null;
       })(),
     );
@@ -41,22 +50,32 @@ export function resolvePublished<T>(
   }
 }
 /**
- * The releases as the reader of the request may see them: a plugin made
- * from a bundle the admin hid from the reader is left out, as the bundle
- * itself is (`@okfmono/okf-next/bundle-visibility`). The archive of the
- * whole marketplace then holds more than the reader may see, so it is
- * offered only to a reader who sees every plugin (`whole`).
+ * The releases as the reader of the request may see them. A plugin is left
+ * out when the admin hid its bundle from the reader, as the bundle itself is
+ * (`@okfmono/okf-next/bundle-visibility`), or a bundle that one of its skills
+ * or references comes from. It is left out whole: its archive is approved and
+ * named by its digest, so there is no second one without the hidden part. The
+ * archive of the whole marketplace then holds more than the reader may see, so
+ * it is offered only to a reader who sees every plugin (`whole`).
  */
-function visibleView(view: ReturnType<typeof releaseView>) {
+function visibleView(view: ReturnType<typeof releaseView>, seenBy: SeenBy) {
   const hidden = new Set(hiddenBundles().map((b) => b.slug));
-  if (hidden.size === 0) return { ...view, whole: true };
-  const plugins = view.plugins.filter((p) => !hidden.has(p.bundle));
-  const ids = new Set(view.plugins.filter((p) => hidden.has(p.bundle)).map((p) => p.name));
+  const sees = (bundles: ReadonlySet<string>) => ![...bundles].some((b) => hidden.has(b));
+  if (hidden.size === 0) return { ...view, sees, whole: true };
+  const sources = new Map(view.rows.map((r) => [r.id, sourceBundles(r.sources)]));
+  const out = new Set(
+    view.plugins
+      .filter(
+        (p) => hidden.has(p.bundle) || (seenBy === "sources" && !sees(sources.get(p.name)!)),
+      )
+      .map((p) => p.name),
+  );
   return {
     ...view,
-    whole: ids.size === 0,
-    plugins,
-    rows: view.rows.filter((r) => !ids.has(r.id)),
+    sees,
+    whole: out.size === 0,
+    plugins: view.plugins.filter((p) => !out.has(p.name)),
+    rows: view.rows.filter((r) => !out.has(r.id)),
   };
 }
 function selected(view: ReturnType<typeof visibleView>, base: string, id: string) {
@@ -116,6 +135,9 @@ export function publishedDownload(request: Request, target: Target) {
           });
         }
         if (!validVersion(version)) return missing();
+        // An earlier version may hold pages of a bundle the current one does without.
+        const bundles = versionBundles(db, file, version);
+        if (!bundles || !view.sees(bundles)) return missing();
         const bytes = storedArchive(
           db,
           file,

@@ -2,7 +2,7 @@ import type { PluginSkill } from "@okfmono/okf-plugins/plugins";
 import { hiddenBundles } from "@okfmono/okf-index/read";
 import { PLUGIN_FILES } from "@okfmono/okf-next/paths";
 import { pluginAddresses } from "@okfmono/okf-next/plugins-route";
-import { resolvePublished } from "./published-plugins";
+import { publishedList, resolvePublished } from "./published-plugins";
 import { releaseOrigin } from "./release-admin";
 import { releaseFile, releaseTexts } from "./release-store";
 
@@ -15,7 +15,9 @@ import { releaseFile, releaseTexts } from "./release-store";
  * marked as deprecated is left out, since its successor is there. A skill that
  * stands in several plugins, as in that of its bundle and in that of a plugin
  * concept, is served once, from the plugin approved last. A skill is left out
- * where its bundle, or that of a reference, is hidden from the reader.
+ * where its bundle, or that of a reference, is hidden from the reader. The
+ * other skills of its plugin stay, unlike in the downloads, where the plugin is
+ * one archive.
  */
 
 type SkillFiles = Readonly<Record<string, string>>;
@@ -59,14 +61,14 @@ export function publishedSkills(): SkillFiles {
     if (kept.size >= KEPT) kept.delete(kept.keys().next().value!);
     kept.set(key, out);
     return out;
-  });
+  }, "bundle");
   return files ?? NONE;
 }
 
-/** The address of the instructions for installing plugins, while the reader sees one with a skill. */
+/** The address of the instructions for installing plugins, while the reader sees a plugin and a skill. */
 export function publishedSkillsUrl(): string | null {
   const base = releaseOrigin();
-  return base && Object.keys(publishedSkills()).length > 0
+  return base && publishedList()?.plugins.length && Object.keys(publishedSkills()).length > 0
     ? `${pluginAddresses(base).page}/${PLUGIN_FILES.install}`
     : null;
 }
