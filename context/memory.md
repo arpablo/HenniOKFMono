@@ -441,3 +441,9 @@ bundles moved an embed in `mcp.test.ts` from line 21 to line 22. Run
   entries of `node_modules/.bin` are scripts of `cmd.exe` there.
 - In CSS a path takes slashes, also on Windows.
 - `.gitattributes` keeps LF. Git for Windows writes CRLF otherwise.
+
+## 2026-12-22. A lookup in the table `search` scans it
+
+`bundle` and `page_id` are `UNINDEXED` in the FTS5 table `search`. Each
+call of `locationOf()` therefore reads the table up to the page. Call it
+for the pages an answer shows, never for every match of a filter.

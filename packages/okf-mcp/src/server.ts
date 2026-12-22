@@ -240,12 +240,14 @@ export async function createOkfMcpServer(
     },
   );
 
-  const hitOf = (h: Hit) => {
-    const page = getPage(h.bundle, h.pageId);
+  // A hit as the tools answer it. A caller that holds the page already gives its
+  // route; otherwise the page is read for it.
+  const hitOf = (h: Hit, known?: string) => {
+    const route = known ?? getPage(h.bundle, h.pageId)?.route ?? null;
     return {
       bundle: h.bundle,
       bundleTitle: h.bundleTitle,
-      route: page?.route ?? null,
+      route,
       title: h.title,
       type: h.type,
       location: h.location,
@@ -255,8 +257,8 @@ export async function createOkfMcpServer(
       draft: h.markers.draft,
       dueForReview: h.markers.stale === "stale",
       replacementFor: h.replacementFor,
-      url: page ? pageUrl(h.bundle, page.route) : null,
-      uri: page ? pageUri(h.bundle, page.route) : null,
+      url: route === null ? null : pageUrl(h.bundle, route),
+      uri: route === null ? null : pageUri(h.bundle, route),
     };
   };
 
@@ -290,28 +292,32 @@ export async function createOkfMcpServer(
   };
 
   // The pages under the filters, without words to find: by bundle, then by title.
-  const browse = (filter: {
-    bundle?: string;
-    type?: string;
-    tags: string[];
-    current: boolean;
-  }): Hit[] => {
-    const hits: Hit[] = [];
+  // Every match counts, but only the first `limit` become hits: the location of a
+  // page costs a scan of the full-text table.
+  const browse = (
+    filter: { bundle?: string; type?: string; tags: string[]; current: boolean },
+    limit: number,
+  ) => {
+    const hits: ReturnType<typeof hitOf>[] = [];
+    let total = 0;
+    const at = now();
     const bundles = listBundles()
       .filter((b) => visible(b.slug) && (!filter.bundle || b.slug === filter.bundle))
       .sort((a, b) => a.title.localeCompare(b.title));
     for (const b of bundles) {
-      const pages = listPages(b.slug)
-        .filter((p) => !filter.type || (p.kind === "concept" && p.type === filter.type))
-        .filter((p) => hasTags(p.tags, filter.tags))
-        .filter(
-          (p) =>
-            !filter.current ||
-            (p.statusEffective !== "deprecated" && p.statusEffective !== "unknown"),
-        )
-        .sort((x, y) => x.title.localeCompare(y.title));
-      for (const p of pages) {
-        hits.push({
+      const pages = listPages(b.slug).filter(
+        (p) =>
+          (!filter.type || (p.kind === "concept" && p.type === filter.type)) &&
+          hasTags(p.tags, filter.tags) &&
+          (!filter.current ||
+            (p.statusEffective !== "deprecated" && p.statusEffective !== "unknown")),
+      );
+      total += pages.length;
+      const free = limit - hits.length;
+      if (free <= 0) continue;
+      pages.sort((x, y) => x.title.localeCompare(y.title));
+      for (const p of pages.slice(0, free)) {
+        const hit: Hit = {
           bundle: b.slug,
           bundleTitle: b.title,
           pageId: p.pageId,
@@ -321,12 +327,13 @@ export async function createOkfMcpServer(
           type: p.kind === "concept" ? p.type : null,
           location: locationOf(p),
           excerpt: [{ text: p.description ?? "" }],
-          markers: markersOf(p, b.usesTrust, now()),
+          markers: markersOf(p, b.usesTrust, at),
           replacementFor: null,
-        });
+        };
+        hits.push(hitOf(hit, p.route));
       }
     }
-    return hits;
+    return { total, hits };
   };
 
   server.registerTool(
@@ -366,8 +373,7 @@ export async function createOkfMcpServer(
         if (!bundle && !type && wanted.length === 0) {
           return failure("Give a query, or at least one of bundle, type and tags.");
         }
-        const hits = browse({ bundle, type, tags: wanted, current: current ?? false });
-        return result({ total: hits.length, hits: hits.slice(0, most).map(hitOf) });
+        return result(browse({ bundle, type, tags: wanted, current: current ?? false }, most));
       }
       const semantic = options.semantic;
       const found = search(
@@ -413,7 +419,7 @@ export async function createOkfMcpServer(
           mode: found.mode,
           semantic: state === "ready" ? "unavailable" : state,
           total: wanted.length ? lexical.length : found.total,
-          hits: lexical.slice(0, most).map(hitOf),
+          hits: lexical.slice(0, most).map((h) => hitOf(h)),
         });
       }
       // Reciprocal rank fusion: a page gets 1 / (60 + rank) from each list that holds it.
