@@ -2,16 +2,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { decodeSegments } from "@okfmono/okf/addresses";
 import { commentsOnCopies, countOpenComments } from "@okfmono/okf-comments/comments";
-import { extensionOn, getPage, pageByRoute } from "@okfmono/okf-index/read";
-import { bundleView } from "@okfmono/okf-index/view";
+import { getPage, pageByRoute } from "@okfmono/okf-index/read";
 import { currentVisitor } from "@okfmono/okf-next/session";
 import { Comments } from "../../../../../components/comments";
-import { embeddedPages } from "../../../../../components/embeds";
 import { NotConfiguredNotice } from "../../../../../components/notices";
 import { ReadingPage } from "../../../../../components/reading-page";
 import { getTexts } from "../../../../../i18n/server";
 import { mapParam } from "../../../../../lib/addresses";
 import { getEmbedView } from "../../../../../lib/embed-view";
+import { prepareReading } from "../../../../../lib/reading";
 import { setEmbedView } from "../../../../actions";
 import { bundleOf, loadLibrary } from "../../../../../lib/load";
 
@@ -49,6 +48,7 @@ export default async function Page({ params, searchParams }: Props) {
   const { loaded, bundle, page } = await find(params, locale);
   if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
   if (!bundle) notFound();
+  const reading = page ? prepareReading(bundle, page) : null;
   const folders = loaded.tree.of(bundle.slug).map((f) => loaded.tree.path(f.id));
   const comments = page && (
     <Comments bundle={bundle.slug} route={page.route} locale={locale} t={t} />
@@ -58,24 +58,22 @@ export default async function Page({ params, searchParams }: Props) {
     ? await commentsOnCopies(await currentVisitor(), bundle.slug, page.route).catch(() => [])
     : [];
   // A comment stays with the concept it was written on; a page that takes
-  // the concept in only says how many there are.
+  // the concept in only says how many there are, where it shows its text.
   const embedComments = new Map<string, number>();
-  if (page && extensionOn("embeds")) {
-    const embedded = embeddedPages(bundle, bundleView(bundle), page);
-    if (embedded.length > 0) {
-      const counts = await countOpenComments(await currentVisitor(), embedded).catch(() => []);
-      embedded.forEach((p, i) => embedComments.set(p.file, counts[i] ?? 0));
-    }
+  const embedView = await getEmbedView();
+  const embedded = embedView === "source" ? [] : (reading?.embedded ?? []);
+  if (embedded.length > 0) {
+    const counts = await countOpenComments(await currentVisitor(), embedded).catch(() => []);
+    embedded.forEach((p, i) => embedComments.set(p.file, counts[i] ?? 0));
   }
   return (
     <ReadingPage
-      bundle={bundle}
-      page={page}
+      reading={reading}
       folders={folders}
       comments={comments}
       copyComments={copyComments}
       map={mapParam(await searchParams)}
-      embeds={{ view: await getEmbedView(), action: setEmbedView, comments: embedComments }}
+      embeds={{ view: embedView, action: setEmbedView, comments: embedComments }}
       locale={locale}
       t={t}
     />
