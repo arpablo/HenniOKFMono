@@ -3,7 +3,7 @@ type: Guide
 title: The tools
 description: Every tool of the MCP server, for reading, images, concepts with an id, hazards, embeds and comments, with the resource and the skills.
 tags: [agents, mcp, tools, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T19:15:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T19:35:00Z" }
 ---
 
 # What the server offers
@@ -19,7 +19,7 @@ tool does a whole step. Here is every one of them.
 | `list_bundles` | the bundles: slug, title, description, OKF version, number of pages, conformance, licence, and the OKF Structured Concept Profile where a bundle declares it |
 | `search` | a shortlist of pages with route, title, type, an excerpt and the trust tier, never the whole text. With `query` the full-text search over title, description, tags and text. Without `query` the pages under the filters, by title. Filters are `bundle`, `type`, `tags` (every one of them) and `current` (no deprecated pages). At most 50 hits. Its description names the bundles, the types and the most frequent tags the agent may see, so that a model takes the values of the filters from there |
 | `bundle_overview` | the map of a bundle: title, description, OKF version, profile, the number of pages and concepts, the types and tags with their counts, the findings per severity and the conformance, the number of maps and hazards, and the folders and pages in reading order with their routes |
-| `read_page` | the whole file of a page with its facts: kind, type, status, trust tier, due for review, replacement, tags, links in and out, `siblings` (the other pages of its folder), `sections` (the headings of its body with id, words and depth), and for a concept with an id its `concept` (see below), `hazards`, the hazards that belong to the page, each with level, title, description and route, and `embeds`, the pages whose text the page takes in, and `images`, the images its text shows (see below). With `section`, the id or the words of a heading, `text` holds only that section. With `resolved: true` also `resolved`, the body with those texts set in |
+| `read_page` | the whole file of a page with its facts: kind, type, status, trust tier, due for review, replacement, tags, links in and out, `siblings` (the other pages of its folder), `related` (pages close in meaning, see below), `sections` (the headings of its body with id, words and depth), and for a concept with an id its `concept` (see below), `hazards`, the hazards that belong to the page, each with level, title, description and route, and `embeds`, the pages whose text the page takes in, and `images`, the images its text shows (see below). With `section`, the id or the words of a heading, `text` holds only that section. With `resolved: true` also `resolved`, the body with those texts set in |
 | `read_image` | one image of a page to look at, by its `bundle` and `file` |
 | `read_skill` | the skills of the server and the ways to take them, or with `skill` one of them |
 | `recent_changes` | the pages changed last, by `generated.at` or the `timestamp` in its place, the latest first, of every bundle or one, with `since` and at most 50 pages |
@@ -39,6 +39,17 @@ its answer. The `url` of a bundle leads to the page about it.
 `read_page` lists the sections of a page under `sections`. Each has a
 `url` of its own that opens the page at its heading. When an agent asks
 for one section, the `url` of the answer leads there too.
+
+# Related pages
+
+With the [semantic search](semantic-search.md) switched on, `read_page`
+names under `related` up to three pages of the same bundle that are close
+in meaning. They are the pages a reader sees below the text. Each has its
+route, title, description and `url`. Pages the text links to are left out,
+because the answer names them under `linksTo`.
+
+The list is empty when no page is close enough, while the vectors are
+computed, and without the semantic search.
 
 # Images
 

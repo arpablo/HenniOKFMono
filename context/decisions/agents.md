@@ -77,6 +77,10 @@ The rules for entries and the list of all of them are in
     plugin could hold skills or references of a bundle that is hidden from
     the reader. Asked whether to close this gap, the user said yes.
     Determination JJ.
+124. **MCP names the related pages of a page** (2026-12-22). The user chose
+    it from the list of what MCP lacks: "Mach dann noch 3. Abschnitte
+    kommentieren und 4 Verwandte Seiten nennen". `read_page` gives the
+    pages the viewer shows below the text. Determination JL.
 125. **A page with which an agent connects itself** (2026-12-22). The user
     wanted a page an agent reads to load the MCP server and the skills, as
     `/install.md` does for installing, with the prompt for the agent, and
@@ -280,6 +284,14 @@ On 2026-12-08, confirmed with decision 47:
   often reads the whole page and never builds a link itself. With `section`
   the `url` of the answer leads to that section, and the `url` of an embed
   to the section it takes in. `uri` stays the address of the whole page.
+- **JL. `related` in `read_page`** (2026-12-22, unconfirmed). Decision 124.
+  No tool of its own (decision 81): the list is short, and an agent that
+  has read a page needs it then. The pages are exactly those of the reading
+  page (JC), so the previous and the next page are left out here too; an
+  agent finds them under `siblings`. Each has route, title, description
+  and `url`. They come with `section` as well. The list is empty without
+  the model, and a failure of the ranking never fails the read. The skill
+  tells the agent that a program chose them, not the author.
 - **JM. `/connect.md`** (2026-12-22, unconfirmed). Decision 125. A page of
   its own (`src/lib/connect-guide.ts`), open and English, because
   `/agents.md` is the reference for working with the viewer. It leads

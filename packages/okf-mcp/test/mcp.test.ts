@@ -729,6 +729,63 @@ describe("the current protocol", () => {
     await client.close();
   });
 
+  it("names the related pages the application gives, in its order", async () => {
+    const bundle = "okf-acme-retail";
+    let related: (route: string) => Promise<string[]> = async () => [];
+    const ranking = createOkfMcpHandler({
+      name: "okf-test",
+      version: "1.0.0",
+      base: () => BASE,
+      identify: async () => ({
+        id: "agent-1",
+        username: "agent",
+        via: "apiKey",
+        mayUseMcp: true,
+      }),
+      related: async (page, view) =>
+        (await related(page.route)).map((r) => view.pages.find((p) => p.route === r)!),
+    });
+    const client = await modern((input, init) => ranking.fetch(new Request(input, init)));
+    const read = async (from: typeof client, args: Record<string, unknown> = {}) =>
+      json(
+        await from.callTool({
+          name: "read_page",
+          arguments: { bundle, route: "skills/run-on-bq", ...args },
+        }),
+      );
+    expect((await read(client)).related).toEqual([]);
+
+    related = async (route) =>
+      route === "skills/run-on-bq" ? ["policies/margin-standard", "metrics/revenue"] : [];
+    const page = await read(client);
+    expect(page.related.map((p: { route: string }) => p.route)).toEqual([
+      "policies/margin-standard",
+      "metrics/revenue",
+    ]);
+    const revenue = pageByRoute(bundle, "metrics/revenue")!;
+    expect(page.related[1]).toEqual({
+      route: "metrics/revenue",
+      title: revenue.title,
+      description: revenue.description,
+      url: `${BASE}/read/${bundle}/metrics/revenue`,
+    });
+    expect((await read(client, { section: "steps" })).related).toEqual(page.related);
+
+    // A ranking that fails takes nothing but its own list from the answer.
+    related = async () => {
+      throw new Error("no vectors");
+    };
+    const without = await read(client);
+    expect(without.related).toEqual([]);
+    expect(without.text).toBe(page.text);
+    await client.close();
+    await ranking.close();
+
+    const plain = await modern();
+    expect(await read(plain)).not.toHaveProperty("related");
+    await plain.close();
+  });
+
   it("names the images of a page and gives one to look at", async () => {
     const client = await modern();
     const bundle = "fina-s1-scp";

@@ -13,6 +13,14 @@ commands without a key were run with Claude Code 2.1.356 and Codex 0.179.0
 against a local viewer, Claude Code reported "Connected". No agent has
 followed the page in a conversation yet.
 
+## 2026-12-22: MCP names the related pages
+
+`read_page` gives under `related` the pages the reading page shows below
+its text, up to three of the same bundle (decision 124, determination JL).
+The viewer hands them in as the option `related` of the MCP server. It was
+tested with the client of the SDK and a ranking of the test, not with the
+model and not with an agent.
+
 ## 2026-12-22: plugins without content of hidden bundles
 
 A plugin with a skill or a reference from a bundle that is hidden from the

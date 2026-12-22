@@ -59,7 +59,7 @@
 | `src/components/reading-page.tsx` | `ReadingPage` in `ReadingLayout`, with the bar of the bundle (its title leading to its start page, the choice of maps) and its folders above the contents, the type and the tags of a page under its title, one row with every action of the page, and a place for the comments |
 | `src/components/embeds.tsx` | `embedder`, which sets the embeds of a page in for the renderer |
 | `src/lib/reading.ts` | what the reading view of a page needs, once per request: the views of its bundles, the sources of its pages, the moment, the concepts it takes in (`Reading`, `prepareReading`, `embeddedText`) |
-| `src/lib/related.ts` | the related pages below the text of a page, up to three of its bundle (`relatedPages`, `RELATED_PAGES`) |
+| `src/lib/related.ts` | the related pages of a page, up to three of its bundle: as rows for MCP, and as the reading page lists them below the text (`relatedRows`, `relatedPages`, `RELATED_PAGES`) |
 | `src/lib/embed-view.ts` | the view of the embeds a reader chose, from the cookie `okf-embeds` |
 | `src/components/hazards.tsx` | `PageHazards`, the hazards of a concept as boxes above its body |
 | `src/app/bundles/[slug]/hazards/page.tsx` | the hazards of a bundle with the concepts each applies to |

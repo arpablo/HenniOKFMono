@@ -202,7 +202,7 @@ tools write, and only comments.
 | \`list_bundles\` | at the start: which bundles are there, with title, description, page count and conformance |
 | \`search\` | find pages: by words, and by \`bundle\`, \`type\`, \`tags\` and \`current\`; its description names the bundles, types and tags there are |
 | \`bundle_overview\` | the map of a bundle: its counts, types, tags, findings, and its folders and pages in reading order |
-| \`read_page\` | read a page: the whole file with its facts (kind, type, status, trust tier, due for review, replacement, tags, links, siblings, sections); \`section\` gives one section only |
+| \`read_page\` | read a page: the whole file with its facts (kind, type, status, trust tier, due for review, replacement, tags, links, siblings, related pages, sections); \`section\` gives one section only |
 | \`read_image\` | look at one image of a page, such as a screenshot or a diagram, by its file as \`read_page\` names it under \`images\`; an SVG comes as its source |
 | \`read_skill\` | the skills of the server, instructions for one kind of task: without arguments all of them and every way to take them, with \`skill\` its instructions |
 | \`recent_changes\` | the pages changed last, of every bundle or one, with \`since\` |
