@@ -363,8 +363,9 @@ bundles of 5,000 pages each and a wait of one second the longest request
 took 2.2 s instead of 28.4 s. The peak memory of the server grew from 687
 to 956 MB with 5,000 pages, because the thread has a heap of its own.
 
-Open are the progress of a build on the status page, which already shows
-a failure, and the reuse of a valid index on restart. The fingerprint of
+While a new index is being built, the status page says so and since when.
+It shows a failure too. Open is the reuse of a valid index on restart.
+The fingerprint of
 a directory source and the hash of a zip file are still computed in the
 server process. The text of a page of a directory source is read from
 the directory itself, so it can be newer than the index until the build

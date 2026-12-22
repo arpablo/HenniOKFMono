@@ -15,6 +15,7 @@ import { SOURCES_PATH } from "../../lib/addresses";
 import { dataDirectory } from "../../lib/config";
 import { findingRows } from "../../lib/findings";
 import { FALLBACK_URL, ensureInstance } from "../../lib/instance";
+import { buildingSince } from "../../lib/library";
 import { loadLibrary } from "../../lib/load";
 import { readSourcesNow } from "../account-actions";
 
@@ -45,6 +46,14 @@ export default async function StatusPage() {
   const reading: StatusRow[] = [
     { name: S.lastRead, value: run ? <Instant iso={run.at} locale={locale} /> : S.never },
   ];
+  const building = buildingSince();
+  if (building) {
+    reading.unshift({
+      name: S.building,
+      value: fill(S.buildingSince, { time: <Instant iso={building} locale={locale} /> }),
+      hint: S.buildingHint,
+    });
+  }
   if (run) {
     reading.push(
       { name: S.duration, value: format(S.durationValue, { ms: run.durationMs }) },
