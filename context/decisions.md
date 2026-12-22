@@ -2818,3 +2818,24 @@ The next determination gets the letters HA.
   wider ways of an empty search page use `countHits()`, which neither ranks
   nor reads a hit. The MCP search with tags still reads every hit, because
   the tags narrow the result after the search. The schema stays as it is.
+- **IW. The search corrects a word that stands on no page** (2026-12-22,
+  unconfirmed). Decision 115. The closest word of the index takes its
+  place, one slip away, or two from ten letters on, with the same first
+  letter, and the search page names both words. A word that is found, also
+  as the start of another, is never changed. The words come from the FTS5
+  vocabulary of the index, so the schema stays as it is, and only a word on
+  a page the reader sees is taken, so that no hidden bundle shows through.
+  Stemming was measured and left out: with it one more of 60 questions was
+  answered within its bundle, and fewer whole questions in the library. No
+  list of synonyms is kept, since the model covers them.
+- **IX. Pages close in meaning for readers** (2026-12-22, unconfirmed).
+  Decision 115. The search page and `/api/search` take the ranking that MCP
+  has since decision 84, but in another order: pages with every word stay
+  in front, and the ten closest pages (`CLOSE_PAGES`) follow, mixed by
+  reciprocal rank fusion with those that hold any of the words. Ten,
+  because the ranking has no threshold (GY) and 20 or 50 answered no
+  more of the questions. They come only when the pages with every word are fewer than a
+  page of hits. The numbers beside the bundles count the hits of the words
+  alone, and the wider ways stay offered when no word is found. The filters
+  are asked before the ranking chooses (`rankable()`). MCP is unchanged:
+  it neither corrects words nor changes its order.

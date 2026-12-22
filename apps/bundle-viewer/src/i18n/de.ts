@@ -254,6 +254,10 @@ export const de: Texts = {
     intro: "Jede Seite jedes Bundles, mit Titel, Beschreibung, Tags und Text.",
     anyWord:
       "Wenige Seiten enthalten jedes Wort. Danach folgen Seiten, die einige der Wörter enthalten.",
+    corrected: "Keine Seite enthält „{from}“. Gesucht wurde nach „{to}“.",
+    close:
+      "Wenige Seiten enthalten jedes Wort. Danach folgen Seiten, die einige der Wörter enthalten oder inhaltlich nahe liegen.",
+    closeOnly: "Hier enthält keine Seite diese Wörter. Diese Seiten liegen inhaltlich nahe.",
   },
   graphPage: {
     title: "Graph",
@@ -398,7 +402,7 @@ export const de: Texts = {
       finding: {
         title: "Finden",
         items:
-          "Volltextsuche: alle Bundles, ein Ordner oder ein Bundle|Vorschläge: Seitentitel schon beim Tippen|Filter: Typ, Status, Vertrauen und Prüftermin|Tags und Typen: zwei Wolken zeigen, worum es in einer Bibliothek geht|Graph: ein ganzes Bundle oder eine Seite mit ihren Nachbarn",
+          "Volltextsuche: alle Bundles, ein Ordner oder ein Bundle|Vorschläge: Seitentitel schon beim Tippen|Tippfehler: die Suche nimmt das nächstliegende Wort|Filter: Typ, Status, Vertrauen und Prüftermin|Tags und Typen: zwei Wolken zeigen, worum es in einer Bibliothek geht|Graph: ein ganzes Bundle oder eine Seite mit ihren Nachbarn",
       },
       trust: {
         title: "Vertrauen",

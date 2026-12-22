@@ -9,9 +9,11 @@ import {
   ftsAnyQuery,
   ftsQuery,
   markersOf,
+  rankable,
   readFilter,
   replacementOf,
   search,
+  searchDocuments,
   segments,
   suggestions,
 } from "@okfmono/okf-index/search";
@@ -182,6 +184,85 @@ describe("with the fixtures in the index", () => {
     // The filters hold for the pages that follow too.
     const other = search("odd shade", { bundle: "okf-appendix-a" }, 50, 0, NOW, asked)!;
     expect(other.hits.every((h) => h.bundle === "okf-appendix-a")).toBe(true);
+  });
+
+  it("with correct the closest word stands in for one on no page", () => {
+    const asked = { correct: true };
+    expect(search("poilshing", {}, 50, 0, NOW)!.total).toBe(0);
+    const swapped = search("poilshing", {}, 50, 0, NOW, asked)!;
+    expect(swapped.corrected).toEqual([{ from: "poilshing", to: "polishing" }]);
+    expect(swapped.hits.map((h) => h.title)).toContain("Polishing");
+    // Only the word that stands on no page changes, without the signs at its ends.
+    const mixed = search("wipe the Shaed?", { bundle: "lamp" }, 50, 0, NOW, asked)!;
+    expect(mixed.corrected).toEqual([{ from: "Shaed", to: "shade" }]);
+    expect(mixed.hits[0].title).toBe("Care");
+    // The start of a word is found and stays; a phrase and a short word stay too.
+    expect(search("polis", {}, 50, 0, NOW, asked)!.corrected).toEqual([]);
+    expect(search('"wipe teh shade"', {}, 50, 0, NOW, asked)!.corrected).toEqual([]);
+    expect(search("oda", {}, 50, 0, NOW, asked)!.corrected).toEqual([]);
+    expect(search("zzzabsent", {}, 50, 0, NOW, asked)!).toMatchObject({
+      corrected: [],
+      total: 0,
+    });
+  });
+
+  it("with close the pages close in meaning follow those with every word", () => {
+    const all = searchDocuments().filter((d) => d.bundle === "lamp");
+    const care = search("wipe", { bundle: "lamp" }, 50, 0, NOW)!.hits[0];
+    const other = all.find((d) => d.pageId !== care.pageId && !/wipe/i.test(d.text))!;
+    const close = [
+      { bundle: "lamp", pageId: other.pageId, start: 0 },
+      { bundle: "lamp", pageId: care.pageId, start: 0 },
+      { bundle: "lamp", pageId: "no-such-page", start: 0 },
+    ];
+    const r = search("wipe", { bundle: "lamp" }, 50, 0, NOW, { close })!;
+    expect(r.mode).toBe("hybrid");
+    expect(r.hits.map((h) => h.pageId)).toEqual([care.pageId, other.pageId]);
+    // The hit of the word keeps its mark, the other shows its text without one.
+    expect(r.hits[0].excerpt.some((s) => s.mark)).toBe(true);
+    expect(r.hits[1].excerpt.some((s) => s.mark)).toBe(false);
+    expect(r).toMatchObject({ total: 2, byWords: 1 });
+    // The counts of the bundles stay those of the words.
+    expect(r.bundles).toEqual([{ value: "lamp", title: expect.any(String), count: 1 }]);
+    // Enough pages with every word: nothing is added.
+    expect(search("wipe", { bundle: "lamp" }, 1, 0, NOW, { close })!).toMatchObject({
+      mode: "all-words",
+      total: 1,
+    });
+    // A filter holds for them too, whatever the ranking names.
+    expect(search("wipe", { bundle: "okf-acme-retail" }, 50, 0, NOW, { close })!.total).toBe(0);
+    // Nothing found by words: the pages close in meaning stand alone.
+    expect(search("zzzabsent", {}, 50, 0, NOW, { close })!).toMatchObject({
+      mode: "hybrid",
+      total: 2,
+      byWords: 0,
+      bundles: [],
+    });
+  });
+
+  it("rankable lets a ranking choose only among the pages of the filter", () => {
+    const pages = searchDocuments();
+    const filters: SearchFilter[] = [
+      {},
+      { bundle: "okf-acme-retail" },
+      { bundles: new Set(["lamp"]) },
+      { type: "Metric" },
+      { status: "deprecated" },
+      { tier: "human-reviewed" },
+      { stale: "no" },
+      { language: "unknown" },
+      { language: "de" },
+    ];
+    for (const filter of filters) {
+      const may = rankable(filter, NOW);
+      const chosen = pages.filter((p) => may(p.bundle, p.pageId));
+      const close = pages.map((p) => ({ bundle: p.bundle, pageId: p.pageId, start: 0 }));
+      const found = search("zzzabsent", filter, 1000, 0, NOW, { close })!;
+      expect(found.total, JSON.stringify(filter)).toBe(chosen.length);
+    }
+    const current = rankable({ current: true }, NOW);
+    const legacy = pageByRoute("okf-acme-retail", "metrics/gross-margin-legacy")!;
+    expect(current("okf-acme-retail", legacy.pageId)).toBe(false);
   });
 
   it("case and diacritics do not matter; the transliteration does", () => {

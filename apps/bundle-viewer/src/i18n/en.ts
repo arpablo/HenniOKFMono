@@ -252,6 +252,10 @@ export const en = {
     apply: "Apply filters",
     intro: "Every page of every bundle, with its title, description, tags and text.",
     anyWord: "Few pages hold every word. Pages that hold some of the words follow them.",
+    corrected: "No page holds “{from}”. The search looked for “{to}”.",
+    close:
+      "Few pages hold every word. Pages that hold some of the words or are close in meaning follow them.",
+    closeOnly: "No page here holds these words. These pages are close in meaning.",
   },
   graphPage: {
     title: "Graph",
@@ -394,7 +398,7 @@ export const en = {
       finding: {
         title: "Finding",
         items:
-          "Full-text search: every bundle, one folder or one bundle|Suggestions: page titles while you type|Filters: type, status, trust and review date|Tags and types: two clouds that show what a library is about|Graph: a whole bundle, or one page with its neighbours",
+          "Full-text search: every bundle, one folder or one bundle|Suggestions: page titles while you type|Mistyped words: the search takes the closest word|Filters: type, status, trust and review date|Tags and types: two clouds that show what a library is about|Graph: a whole bundle, or one page with its neighbours",
       },
       trust: {
         title: "Trust",

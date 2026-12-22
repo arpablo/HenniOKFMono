@@ -2,6 +2,7 @@
 
 ## 2026-12-22
 
+* **Update**: [Searching](details/search.md), [The semantic search](details/semantic-search.md) and [part 4](agents-and-search.md) say that the search page corrects mistyped words and finds pages by meaning too.
 * **Update**: [MCP for agents](details/mcp.md) says that the tools give the web address of every page.
 
 ## 2026-12-21

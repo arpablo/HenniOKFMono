@@ -12,5 +12,5 @@ shows. Then [Connecting an agent](connecting.md) takes two minutes.
 * [Connecting an agent](connecting.md) - What an agent needs, the commands for Claude Code and Codex, the shortcut over agents.md, and the answers of the server.
 * [The tools](tools.md) - Every tool of the MCP server, for reading, concepts with an id, hazards, embeds and comments, with the resource and the skill.
 * [Working rules](working-rules.md) - How an agent reads well, how it reports trust and hazards, the fixed rules, and when it asks the user.
-* [The semantic search](semantic-search.md) - How the search of an agent finds pages by meaning, and how an admin switches it on.
+* [The semantic search](semantic-search.md) - How the search finds pages by meaning, for agents and for readers, and how an admin switches it on.
 * [Skills as plugins](plugins.md) - How the skills of a bundle become plugins for Claude Code and Codex, how an admin approves them, and how an agent loads one.

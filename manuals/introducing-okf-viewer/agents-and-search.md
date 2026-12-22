@@ -3,7 +3,7 @@ type: Article
 title: "My AI Agent Asked Whole Questions. My Search Expected Keywords."
 description: "Part 4 of 5. How the OKF Viewer opened its library to AI agents over the Model Context Protocol, why that pushed its search from keywords toward meaning, and how a bundle can teach an agent new skills."
 tags: [okf, mcp, agents, search, embeddings, rag, plugins, skills, series]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T15:00:00Z" }
 ---
 
 ![A steel tray with a stack of index cards, one card lifted, a magnifying glass with a walnut handle beside it](images/photo-tray.jpg)
@@ -224,9 +224,8 @@ read them in the viewer, and agents install the same rules as a plugin.
 # What is open
 
 I have not measured the memory and the time it takes on a small server,
-or how it behaves in a library much larger than 800 pages. The semantic
-search serves agents only. The search page for people still searches by
-words.
+or how it behaves in a library much larger than 800 pages. The search page
+for people came later. It now adds pages close in meaning too.
 
 And the agent is only as good as the bundles behind it. If nobody wrote
 down how often to descale, no search will find it.

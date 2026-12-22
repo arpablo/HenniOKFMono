@@ -105,7 +105,7 @@ it.
    | \`embeds\` | a text written once and shown on several pages |
    | \`scp\` | pages with a lasting id, with their copies, translations and revisions (OKF Structured Concept Profile) |
 
-4. **Semantic search for agents?** Off by default. An agent then also finds
+4. **Semantic search?** Off by default. Agents and readers then also find
    pages that mean the same in other words or in another language. It
    fetches a model of about 135 MB once from \`huggingface.co\`, runs on this
    computer and needs about 1.3 GB of memory while it starts.

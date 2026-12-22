@@ -331,6 +331,18 @@ test.describe("reading a bundle in detail", () => {
     );
   });
 
+  test("the search corrects a misspelled word and says so", async ({ page }) => {
+    await page.goto("/search?q=shaed");
+    await expect(
+      page.getByText("No page holds “shaed”. The search looked for “shade”."),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("list", { name: "Results" }).getByRole("link").first(),
+    ).toBeVisible();
+    await page.goto("/search?q=shade");
+    await expect(page.getByText("The search looked for")).toHaveCount(0);
+  });
+
   test("the search filters by type", async ({ page }) => {
     await page.goto("/search?q=shade");
     const hits = page.getByRole("list", { name: "Results" });

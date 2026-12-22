@@ -1,6 +1,6 @@
 import { shortTitle } from "../../lib/short-title";
 import type { Metadata } from "next";
-import { countHits, readFilter, search } from "@okfmono/okf-index/search";
+import { type SearchResult, countHits, readFilter, search } from "@okfmono/okf-index/search";
 import {
   ActiveFilters,
   FILTER_FIELDS,
@@ -13,10 +13,13 @@ import {
   scopeWords,
 } from "@okfmono/okf-react/search-results";
 import { NotConfiguredNotice } from "../../components/notices";
+import type { Texts } from "../../i18n/en";
 import { getTexts } from "../../i18n/server";
+import { format } from "@okfmono/okf-react/i18n";
 import { ScopePicker } from "@okfmono/okf-react/search-scope";
 import { PlayArt } from "../../components/play-art";
 import { loadLibrary } from "../../lib/load";
+import { closePages } from "../../lib/semantic";
 import { readScope, scopeOptions } from "../../lib/search-scope";
 
 export const dynamic = "force-dynamic";
@@ -36,8 +39,9 @@ export async function generateMetadata(): Promise<Metadata> {
  * subfolders) and bundles chosen as `folder` and `bundle`, any number of
  * each: the field, the choice of folders and bundles as chips, the count
  * with where the search looked, the filters set as chips, the facets as
- * fields of the same form behind "Filter", the hits and the paging. With no
- * hit it offers the same words in every bundle and without the filters,
+ * fields of the same form behind "Filter", the hits and the paging. A word
+ * searched in place of a misspelled one is named above the hits. When no
+ * page holds a word it offers the same words in every bundle and without the filters,
  * where they find something. The state stands in the address.
  */
 export default async function SearchPage({ searchParams }: Props) {
@@ -57,9 +61,14 @@ export default async function SearchPage({ searchParams }: Props) {
   );
   const filter = { ...readFilter(params), bundle: null, bundles: scope.slugs };
   const page = Math.max(1, Number.parseInt(params.get("page") ?? "1", 10) || 1);
-  // A reader may type a question: pages with some of the words follow when few hold all.
+  // A reader may type a question or a word the pages do not use: pages with some of the
+  // words and pages close in meaning follow when few hold every word.
   const result = q
-    ? search(q, filter, PER_PAGE, (page - 1) * PER_PAGE, new Date(), { anyWord: true })
+    ? search(q, filter, PER_PAGE, (page - 1) * PER_PAGE, new Date(), {
+        anyWord: true,
+        correct: true,
+        close: await closePages(q, filter),
+      })
     : null;
   const pages = result ? Math.max(1, Math.ceil(result.total / PER_PAGE)) : 1;
   const href = (changes: Record<string, string | null>) => {
@@ -88,9 +97,9 @@ export default async function SearchPage({ searchParams }: Props) {
     t,
   );
   const filtered = activeFilters(filter, t).length > 0;
-  // No hit: the same words more widely, each counted.
+  // No page holds a word: the same words more widely, each counted.
   const wider =
-    result && result.total === 0
+    result && result.byWords === 0
       ? [
           ...(scope.slugs
             ? [
@@ -115,6 +124,7 @@ export default async function SearchPage({ searchParams }: Props) {
   const counts = result
     ? Object.fromEntries(result.bundles.map((b) => [b.value, b.count]))
     : undefined;
+  const note = result && noteOf(result, t);
   return (
     <section className="mx-auto max-w-3xl px-4 py-10">
       <h1 className="text-3xl font-medium">{t.searchPage.title}</h1>
@@ -176,9 +186,7 @@ export default async function SearchPage({ searchParams }: Props) {
       {result && (
         <>
           <WiderSearch ways={wider} t={t} />
-          {result.mode === "any-word" && (
-            <p className="mt-4 text-sm text-okf-muted">{t.searchPage.anyWord}</p>
-          )}
+          {note && <p className="mt-4 text-sm text-okf-muted">{note}</p>}
           {result.total === 0 && (
             <div className="okf-play-empty mt-8">
               <PlayArt name="search-none" />
@@ -190,4 +198,14 @@ export default async function SearchPage({ searchParams }: Props) {
       )}
     </section>
   );
+}
+
+/** What a reader must know of the hits: words that were changed, and pages without every word. */
+function noteOf(result: SearchResult, t: Texts): string {
+  const T = t.searchPage;
+  return [
+    ...result.corrected.map((c) => format(T.corrected, c)),
+    ...(result.mode === "any-word" ? [T.anyWord] : []),
+    ...(result.mode === "hybrid" ? [result.byWords === 0 ? T.closeOnly : T.close] : []),
+  ].join(" ");
 }

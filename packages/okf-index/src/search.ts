@@ -2,6 +2,7 @@ import type { Database } from "better-sqlite3";
 import { type ConceptColumns, type PageRow, conceptFields, getPage, openIndex } from "./read";
 import { pageHrefOf } from "./config";
 import { SEARCH_SEPARATOR } from "./schema";
+import { wordsNear } from "./words";
 import type { EffectiveStatus } from "@okfmono/okf/metadata";
 import { TRUST_TIERS, type TrustTier, followReplacement, pageTrust } from "@okfmono/okf/trust";
 
@@ -11,7 +12,9 @@ import { TRUST_TIERS, type TrustTier, followReplacement, pageTrust } from "@okfm
  * with `unicode61 remove_diacritics 2`, every word as a prefix, ranked by
  * bm25; the excerpt as text segments with the match marked instead of HTML.
  * A page must hold every word; a caller that takes questions lets the pages
- * with any of the words follow (`SearchOptions.anyWord`).
+ * with any of the words follow (`SearchOptions.anyWord`), and one with a
+ * ranking by meaning adds its pages (`SearchOptions.close`). A word that
+ * stands on no page can be corrected first (`SearchOptions.correct`).
  *
  * Tier and staleness are computed at query time from the stored instants and
  * `now`; they are never stored.
@@ -108,9 +111,11 @@ const STOP_WORDS = new Set(
   ).split(" "),
 );
 
+/** A word without the signs at its ends. */
+const unsigned = (word: string) => word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+
 /** A word as the stop words hold it: lower case, without signs at its ends. */
-const bare = (word: string) =>
-  word.toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+const bare = (word: string) => unsigned(word.toLowerCase());
 
 /**
  * The query for a question: a page needs only one of the terms, and the
@@ -250,10 +255,34 @@ export type SearchOptions = {
    * follow them, without the stop words. The result names it in `mode`.
    */
   anyWord?: boolean;
+  /**
+   * Puts the closest word of the index in place of a word that stands on no
+   * page the reader sees. The result names the change in `corrected`.
+   */
+  correct?: boolean;
+  /**
+   * The pages closest in meaning, the closest first, from a ranking that is
+   * not the full-text search, chosen with `rankable()`. When the pages that
+   * hold every word are fewer than `limit`, these follow them, mixed with
+   * those that hold any of the words. The result names it in `mode`.
+   */
+  close?: readonly ClosePage[] | null;
 };
 
-/** Whether every hit holds every word, or pages with any of the words follow. */
-export type SearchMode = "all-words" | "any-word";
+/** A page a ranking by meaning found, with the place in its text where the best passage begins. */
+export type ClosePage = { bundle: string; pageId: string; start: number };
+
+/**
+ * Whether every hit holds every word, or pages with any of the words follow,
+ * or pages close in meaning.
+ */
+export type SearchMode = "all-words" | "any-word" | "hybrid";
+
+/** A word of a query and the word of the index that was searched in its place. */
+export type Correction = { from: string; to: string };
+
+/** The constant of reciprocal rank fusion. */
+const RRF_K = 60;
 
 /** Whether a facet of type, status, tier or staleness is set; then other kinds drop out. */
 export function hasFacet(f: SearchFilter): boolean {
@@ -282,12 +311,16 @@ export type Hit = {
 export type FacetCount = { value: string; title: string; count: number };
 
 export type SearchResult = {
-  /** `any-word` only when `SearchOptions.anyWord` added pages. */
+  /** `any-word` only when `SearchOptions.anyWord` added pages, `hybrid` when `close` did. */
   mode: SearchMode;
+  /** The words searched in place of others; empty without `SearchOptions.correct`. */
+  corrected: Correction[];
   hits: Hit[];
   /** Every hit after all filters, before paging. */
   total: number;
-  /** Per bundle the number of pages the query finds there, before the filters of bundles. */
+  /** How many of them the words found; the others are only close in meaning. */
+  byWords: number;
+  /** Per bundle the number of pages the words find there, before the filters of bundles. */
   bundles: FacetCount[];
   /** The values of the facets among the hits after bundle, folder and "Current only". */
   facets: {
@@ -318,12 +351,16 @@ type Match = {
   /** Worked out once the bundles are filtered; null for a page that is no concept. */
   facts?: PageFacts | null;
   replacementFor: string | null;
+  /** Where the best passage begins, for a page that is only close in meaning. */
+  start?: number;
 };
 
 const EMPTY: SearchResult = {
   mode: "all-words",
+  corrected: [],
   hits: [],
   total: 0,
+  byWords: 0,
   bundles: [],
   facets: { language: [], type: [], status: [], tier: [], stale: [] },
 };
@@ -412,32 +449,138 @@ export function search(
 ): SearchResult | null {
   const db = openIndex();
   if (!db) return null;
-  const query = ftsQuery(q);
-  if (!query) return EMPTY;
-  const strict = matches(db, query);
+  if (!ftsQuery(q)) return EMPTY;
+  const { query: asked, corrected } = options.correct
+    ? correctedQuery(db, q)
+    : { query: q, corrected: [] };
+  const strict = matches(db, ftsQuery(asked)!);
   let mode: SearchMode = "all-words";
   let kept = narrow(strict, filter, now);
-  const any = options.anyWord ? ftsAnyQuery(q) : null;
   // By the limit alone, not the offset: every page of a result is of one mode.
-  if (any && kept.list.length < limit) {
+  if (kept.list.length < limit) {
     // The pages with every word stay in front, in their order.
-    const seen = new Set(strict.map((m) => m.found!.doc));
-    const more = matches(db, any).filter((m) => !seen.has(m.found!.doc));
-    if (more.length > 0) {
-      const both = narrow([...strict, ...more], filter, now);
-      if (both.list.length > kept.list.length) {
-        kept = both;
-        mode = "any-word";
+    const seen = new Set(strict.map((m) => keyOf(m.page)));
+    const any = options.anyWord ? ftsAnyQuery(asked) : null;
+    const some = any ? matches(db, any).filter((m) => !seen.has(keyOf(m.page))) : [];
+    const close = (options.close ?? [])
+      .filter((c) => !seen.has(keyOf(c)))
+      .flatMap((c) => closeMatch(c) ?? []);
+    if (some.length > 0 || close.length > 0) {
+      const more = narrow([...strict, ...fused(some, close)], filter, now);
+      if (more.list.length > kept.list.length) {
+        kept = more;
+        mode = more.list.some((m) => m.start !== undefined) ? "hybrid" : "any-word";
       }
     }
   }
   const { list, bundles, facets } = kept;
   return {
     mode,
+    corrected,
     hits: hitsOf(db, list.slice(offset, offset + limit)),
     total: list.length,
+    byWords: list.filter((m) => m.start === undefined).length,
     bundles,
     facets,
+  };
+}
+
+/**
+ * The query with the closest word of the index in place of each word that
+ * begins no word on a page the reader sees. Among words equally close the
+ * one on most of those pages wins. Words quoted together stay.
+ */
+function correctedQuery(db: Database, q: string): { query: string; corrected: Correction[] } {
+  const pages = db.prepare(`SELECT count(*) ${FOUND}`).pluck();
+  const stands = db.prepare(`SELECT 1 ${FOUND} LIMIT 1`).pluck();
+  const corrected: Correction[] = [];
+  const terms = termsOf(q.trim()).map((term) => {
+    const from = unsigned(term.text);
+    if (term.phrase || !from || stands.get(ftsTerm({ text: from, phrase: false }))) return term;
+    for (const group of wordsNear(db, from)) {
+      let best: { word: string; pages: number } | null = null;
+      for (const word of group) {
+        const n = pages.get(`"${word}"`) as number;
+        if (n > (best?.pages ?? 0)) best = { word, pages: n };
+      }
+      if (best) {
+        corrected.push({ from, to: best.word });
+        return { text: best.word, phrase: false };
+      }
+    }
+    return term;
+  });
+  if (corrected.length === 0) return { query: q, corrected };
+  const query = terms.map((t) => (t.phrase ? `"${t.text}"` : t.text)).join(" ");
+  // A correction may make the query a letter too long for the search.
+  return query.length > MAX_LENGTH ? { query: q, corrected: [] } : { query, corrected };
+}
+
+/** A page close in meaning as a match; null for one the index does not hold or the reader does not see. */
+function closeMatch({ bundle, pageId, start }: ClosePage): Match | null {
+  const page = getPage(bundle, pageId);
+  const row = page && bundleRow(bundle);
+  if (!row) return null;
+  return {
+    page: { ...page, language: page.scp?.lang ?? null },
+    bundleTitle: row.title,
+    usesTrust: row.uses_trust === 1,
+    found: null,
+    replacementFor: null,
+    start,
+  };
+}
+
+/**
+ * Two rankings as one: a page gets 1 / (60 + rank) from each that holds it.
+ * A page in both keeps the match of the words, with its marked excerpt.
+ */
+function fused(words: Match[], close: Match[]): Match[] {
+  if (close.length === 0) return words;
+  const all = new Map<string, { match: Match; sum: number }>();
+  for (const list of [words, close]) {
+    list.forEach((match, i) => {
+      const share = 1 / (RRF_K + i + 1);
+      const known = all.get(keyOf(match.page));
+      if (known) known.sum += share;
+      else all.set(keyOf(match.page), { match, sum: share });
+    });
+  }
+  // The sort is stable: at the same sum the words go first.
+  return [...all.values()].sort((a, b) => b.sum - a.sum).map((e) => e.match);
+}
+
+/**
+ * Whether a page may stand in the result of a search under a filter: what a
+ * ranking by meaning asks before it chooses its closest pages, so that the
+ * filter and the visibility hold for them too.
+ */
+export function rankable(
+  filter: SearchFilter,
+  now: Date = new Date(),
+): (bundle: string, pageId: string) => boolean {
+  const trust = new Map<string, boolean | null>();
+  const facets = hasFacet(filter) || filter.current || filter.language;
+  return (bundle, pageId) => {
+    if (!inBundles(bundle, filter)) return false;
+    let usesTrust = trust.get(bundle);
+    if (usesTrust === undefined) {
+      const row = bundleRow(bundle);
+      trust.set(bundle, (usesTrust = row ? row.uses_trust === 1 : null));
+    }
+    // A bundle the reader does not see.
+    if (usesTrust === null) return false;
+    if (!facets) return true;
+    const page = getPage(bundle, pageId);
+    if (!page) return false;
+    const facts = pageFacts(page, usesTrust, now);
+    if (filter.current && (facts?.status === "deprecated" || facts?.status === "unknown")) {
+      return false;
+    }
+    return (
+      (!filter.language || (page.scp?.lang ?? "unknown") === filter.language) &&
+      (!hasFacet(filter) || inFacets(page.type, facts, filter))
+    );
   };
 }
 
@@ -478,7 +621,8 @@ function narrow(
   now: Date,
 ): { list: Match[] } & Pick<SearchResult, "bundles" | "facets"> {
   const perBundle = new Map<string, FacetCount>();
-  for (const { page, bundleTitle } of all) {
+  for (const { page, bundleTitle, start } of all) {
+    if (start !== undefined) continue;
     const f = perBundle.get(page.bundle);
     if (f) f.count++;
     else perBundle.set(page.bundle, { value: page.bundle, title: bundleTitle, count: 1 });
@@ -505,17 +649,18 @@ function narrow(
 
   if (filter.language) list = list.filter((c) => language(c) === filter.language);
   if (hasFacet(filter)) {
-    list = list.filter(
-      ({ facts, page }) =>
-        facts &&
-        (!filter.type || page.type === filter.type) &&
-        (!filter.status || facts.status === filter.status) &&
-        (!filter.tier || facts.tier === filter.tier) &&
-        (!filter.stale || facts.stale === filter.stale),
-    );
+    list = list.filter(({ facts, page }) => inFacets(page.type, facts ?? null, filter));
   }
   return { list, bundles, facets };
 }
+
+/** Whether a page passes the facets of type, status, tier and staleness; none but a concept does. */
+const inFacets = (type: string | null, facts: PageFacts | null, filter: SearchFilter) =>
+  facts !== null &&
+  (!filter.type || type === filter.type) &&
+  (!filter.status || facts.status === filter.status) &&
+  (!filter.tier || facts.tier === filter.tier) &&
+  (!filter.stale || facts.stale === filter.stale);
 
 /** The matches as hits, with the location and the excerpt of each. */
 function hitsOf(db: Database, list: Match[]): Hit[] {
@@ -551,7 +696,7 @@ function hitsOf(db: Database, list: Match[]): Hit[] {
       type: c.page.kind === "concept" ? c.page.type : null,
       // The last name is the page itself; the location is the nodes above it.
       location: row ? row.location.split(SEARCH_SEPARATOR).slice(0, -1) : locationOf(c.page),
-      excerpt: row ? segments(row.excerpt) : startOfText(c.page),
+      excerpt: row ? segments(row.excerpt) : textFrom(c.page, c.start),
       markers: c.facts?.markers ?? NO_MARKERS,
       replacementFor: c.replacementFor,
     };
@@ -606,14 +751,25 @@ export function locationOf(page: Pick<PageRow, "bundle" | "pageId">): string[] {
   return row ? row.location.split(SEARCH_SEPARATOR).slice(0, -1) : [];
 }
 
-/** The start of the text of a page, without marking: the excerpt of a replacement. */
-function startOfText(page: Pick<PageRow, "bundle" | "pageId">): Segment[] {
+/** The words of an excerpt that is not cut around a match. */
+const EXCERPT_WORDS = 40;
+
+/** The text of a page from a place on, without marking: the excerpt of a page no word found. */
+function textFrom(page: Pick<PageRow, "bundle" | "pageId">, start?: number): Segment[] {
   const row = openIndex()
     ?.prepare("SELECT text FROM search WHERE bundle = ? AND page_id = ?")
     .get(page.bundle, page.pageId) as { text: string } | undefined;
-  if (!row?.text) return [];
-  const words = row.text.split(/\s+/);
-  return [{ text: words.slice(0, 24).join(" ") + (words.length > 24 ? " …" : "") }];
+  return row?.text
+    ? excerptFrom(row.text, start ?? 0, start === undefined ? 24 : EXCERPT_WORDS)
+    : [];
+}
+
+function excerptFrom(whole: string, start: number, most: number): Segment[] {
+  const from = start > 0 && start < whole.length ? start : 0;
+  const words = whole.slice(from).trim().split(/\s+/);
+  const text =
+    (from > 0 ? "… " : "") + words.slice(0, most).join(" ") + (words.length > most ? " …" : "");
+  return text ? [{ text }] : [];
 }
 
 /** A page as the search holds it: its title and its visible text. */
@@ -632,9 +788,6 @@ export function searchDocuments(): SearchDocument[] {
   }));
 }
 
-/** The words of an excerpt that is not cut around a match. */
-const EXCERPT_WORDS = 40;
-
 /**
  * A page as a hit, for a ranking that is not the full-text search: the
  * excerpt is its text from `start` on, without a mark. Null for a page the
@@ -651,12 +804,6 @@ export function pageHit(
     ?.prepare("SELECT location, text FROM search WHERE bundle = ? AND page_id = ?")
     .get(bundle, pageId) as { location: string; text: string } | undefined;
   if (!page || !row) return null;
-  const from = start > 0 && start < row.text.length ? start : 0;
-  const words = row.text.slice(from).trim().split(/\s+/);
-  const text =
-    (from > 0 ? "… " : "") +
-    words.slice(0, EXCERPT_WORDS).join(" ") +
-    (words.length > EXCERPT_WORDS ? " …" : "");
   return {
     bundle,
     bundleTitle: bundleTitle(bundle),
@@ -667,7 +814,7 @@ export function pageHit(
     kind: page.kind,
     type: page.kind === "concept" ? page.type : null,
     location: row.location.split(SEARCH_SEPARATOR).slice(0, -1),
-    excerpt: text ? [{ text }] : [],
+    excerpt: excerptFrom(row.text, start, EXCERPT_WORDS),
     markers: markersOf(page, bundleUsesTrust(bundle), now),
     replacementFor: null,
   };

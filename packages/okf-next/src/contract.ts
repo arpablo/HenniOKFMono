@@ -218,7 +218,7 @@ export function searchParameters(extra: readonly RouteParameter[] = []): RoutePa
     query(
       "q",
       z.string().max(MAX_LENGTH),
-      "Search terms; every term matches as the start of a word, all must occur.",
+      "Search terms; every term matches as the start of a word. Pages with all of them come first.",
     ),
     ...extra,
     query("type", z.string().max(200), "Only pages of this type."),

@@ -3,7 +3,7 @@ type: Guide
 title: Agents and plugins
 description: The MCP server for language models, API keys, the open descriptions for agents, the semantic search, and the skills of a bundle as plugins.
 tags: [publishing, agents, mcp, plugins, search]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T15:00:00Z" }
 ---
 
 # Readers that are machines
@@ -61,7 +61,7 @@ Often it is enough to give an agent the link to `/agents.md`.
 
 With `OKF_EMBEDDING_MODEL=multilingual-e5-small` the viewer computes a
 vector for every page on the server itself and mixes pages close in
-meaning into the search of agents, also across languages. The model is
+meaning into the search of agents and readers, also across languages. The model is
 fetched once, about 135 MB, and no page leaves the server for it.
 Without the variable, the search finds by words only.
 

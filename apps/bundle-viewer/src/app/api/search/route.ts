@@ -1,6 +1,7 @@
 import { scopedRoute } from "@okfmono/okf-next/bundle-visibility";
 import { MAX_LENGTH, readFilter, search, suggestions } from "@okfmono/okf-index/search";
 import { loadLibrary } from "../../../lib/load";
+import { closePages } from "../../../lib/semantic";
 import { readScope } from "../../../lib/search-scope";
 
 export const runtime = "nodejs";
@@ -11,7 +12,8 @@ export const dynamic = "force-dynamic";
  * over the bundles named by `bundle` (slugs) and `folder` (identifiers of
  * folders, each with its subfolders), any number of each, and the facets
  * `type`, `status`, `tier`, `stale` and `current=1`; with `suggest=1` at most
- * eight titles for the search field instead, of the same bundles. A query
+ * eight titles for the search field instead, of the same bundles. The search
+ * corrects words and adds pages close in meaning as the search page does. A query
  * over 200 characters answers 400, an unknown folder 404, no library or no
  * index 503. Open to everyone; the messages stay English.
  */
@@ -43,14 +45,12 @@ async function get(request: Request): Promise<Response> {
     const list = suggestions(q, undefined, slugs ? [...slugs] : null);
     return list === null ? missing() : Response.json({ suggestions: list }, NO_STORE);
   }
-  const result = search(
-    q,
-    { ...readFilter(params), bundle: null, bundles: slugs },
-    undefined,
-    0,
-    new Date(),
-    { anyWord: true },
-  );
+  const filter = { ...readFilter(params), bundle: null, bundles: slugs };
+  const result = search(q, filter, undefined, 0, new Date(), {
+    anyWord: true,
+    correct: true,
+    close: await closePages(q, filter),
+  });
   return result === null ? missing() : Response.json(result, NO_STORE);
 }
 

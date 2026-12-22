@@ -13,7 +13,7 @@ import {
   listPages,
   outline,
 } from "@okfmono/okf-index/read";
-import { search, suggestions } from "@okfmono/okf-index/search";
+import { search, suggestions, rankable, searchDocuments } from "@okfmono/okf-index/search";
 import { type BundleScope, configureScope } from "@okfmono/okf-index/scope";
 import { tagCloud } from "@okfmono/okf-index/tags";
 import { typeCounts } from "@okfmono/okf-index/type-pages";
@@ -107,6 +107,32 @@ describe("the scope of a reader", () => {
     );
     expect(tagCloud()!.reduce((n, t) => n + t.count, 0)).toBeLessThanOrEqual(tagsBefore);
     expect(typeCounts()!.reduce((n, t) => n + t.count, 0)).toBeLessThan(typesBefore);
+  });
+
+  it("corrects a word only to one on a page the reader sees", () => {
+    // A word that stands in the hidden bundle alone, with two letters swapped.
+    const texts = (bundle: string) =>
+      searchDocuments()
+        .filter((d) => d.bundle === bundle)
+        .map((d) => `${d.title} ${d.text}`)
+        .join(" ")
+        .toLowerCase();
+    const seen = texts(SEEN);
+    const word = texts(HIDDEN)
+      .match(/\b[a-z]{7}\b/g)!
+      .find((w) => w[2] !== w[3] && !seen.includes(w.slice(0, 4)))!;
+    const slip = word.slice(0, 2) + word[3] + word[2] + word.slice(4);
+    const ask = () => search(slip, {}, 50, 0, new Date(), { correct: true })!;
+    configureScope(() => null);
+    expect(ask().corrected).toEqual([{ from: slip, to: word }]);
+    configureScope(() => hide);
+    expect(ask().corrected.map((c) => c.to)).not.toContain(word);
+    expect(ask().hits.some((h) => h.bundle === HIDDEN)).toBe(false);
+    // A ranking by meaning opens no way around it either.
+    const page = searchDocuments().find((d) => d.bundle === HIDDEN)!;
+    const close = [{ bundle: HIDDEN, pageId: page.pageId, start: 0 }];
+    expect(search("zzzabsent", {}, 50, 0, new Date(), { close })!.total).toBe(0);
+    expect(rankable({})(HIDDEN, page.pageId)).toBe(false);
   });
 
   it("asks the provider at every read, so that another reader sees another library", () => {

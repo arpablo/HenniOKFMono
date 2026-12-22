@@ -468,3 +468,16 @@ for the pages an answer shows, never for every match of a filter.
   For 5,000 rows and two short prefixes that took 0.6 s instead of 20 s.
 - Both queries of a search run in one turn of the event loop. The library
   replaces the index in the same thread, so the row ids stay valid.
+
+## 2026-12-22. Measuring the search
+
+- `OKF_SEARCH_REPORT=1 npx vitest run tests/search-quality.test.ts` prints
+  the counts and the misses. With `OKF_TEST_MODELS=<dir>` it measures the
+  model too, in about 80 seconds, most of it for the vectors.
+- The questions were compared in three ways of adding other forms of a
+  word. Adding them to the query for any word made whole questions worse:
+  a rare form weighs more in bm25 than the word that was typed.
+- A misspelling from the questions must not stand in a page of `manuals/`:
+  the word is then found and no longer corrected.
+- A temporary table `fts5vocab(main, search, row)` works on the read-only
+  connection of the index. Reading some 60,000 words took about 50 ms.

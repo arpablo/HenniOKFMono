@@ -35,7 +35,7 @@ export const ROUTES: readonly RouteDefinition[] = [
     operationId: "search",
     summary: "Full-text search",
     description:
-      "Searches title, description, tags and text of the pages of every bundle, one bundle or a folder, with the facets of trust and lifecycle. Open.",
+      "Searches title, description, tags and text of the pages of every bundle, one bundle or a folder, with the facets of trust and lifecycle. A word on no page is replaced by the closest one. When few pages hold every word, pages with some of the words follow, and pages close in meaning where the semantic search is on. Open.",
     secured: false,
     parameters: searchParameters([
       BUNDLE,
@@ -49,7 +49,7 @@ export const ROUTES: readonly RouteDefinition[] = [
     responses: {
       "200": {
         description:
-          "hits (with bundle, title, address, markers and an excerpt), total and facets; with suggest=1 suggestions instead.",
+          "hits (with bundle, title, address, markers and an excerpt), total, byWords (the hits the words found), mode (all-words, any-word or hybrid), corrected (from, to) and facets; with suggest=1 suggestions instead.",
       },
       "400": { description: "The query has more than 200 characters." },
       "404": { description: "The folder does not exist." },

@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Searching
-description: The search field, where a search looks, whole questions, the filters and what happens when nothing is found.
+description: The search field, where a search looks, whole questions, mistyped words, the filters and what happens when nothing is found.
 tags: [guests, search, filters, scope]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-22T15:00:00Z" }
 ---
 
 # Just start typing
@@ -25,6 +25,18 @@ You do not have to think in keywords. Type "How do I clean the shade?"
 and see what happens. The pages that contain every word come first. When
 there are few of them, pages that contain some of the words follow, and a
 line above the hits says so. Small words like "how" and "the" do not count.
+
+Where the admin has switched on the [semantic search](../agents/semantic-search.md),
+up to ten pages close in meaning follow as well, also in another language.
+Search for "limescale", and the page about descaling can turn up. The line
+above the hits says that too.
+
+# Mistyped a word?
+
+When no page holds a word of yours, the search takes the closest word that
+a page does hold. Swap two letters of "descaling", and you still get its
+pages. A line above the hits names both words. The first letter must be right, and a word
+needs at least four letters. A phrase in quotes is never changed.
 
 # Choose where to look
 
@@ -69,7 +81,8 @@ stay. Every filter that is set shows as a chip, and its cross removes it.
 
 # When nothing is found
 
-The page offers to look more widely with the same words. **Search all
+The page offers to look more widely with the same words, also when only
+pages close in meaning are left. **Search all
 bundles** when you chose folders or bundles, **Search without filters**
 when filters are set, each with the number of hits it would bring. Only a
 way that finds something is offered.

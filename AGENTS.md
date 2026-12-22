@@ -204,7 +204,7 @@ The full list is in `context/memory.md`.
   not been tried, and the backups lie on the VPS only (`INSTALL.md`).
 - The packages are private and unpublished; whether and how to publish
   them to a registry is open.
-- Search: stemming is open.
+- Search: related pages on a reading page are open.
 - Accounts: passkeys are tested only with a virtual authenticator of
   Chromium; no sign-in through
   another provider; e-mail is tested against a local mail server only;
