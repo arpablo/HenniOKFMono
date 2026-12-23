@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ResetPasswordPage, accountsMetadata } from "@okfmono/okf-next/pages";
+import { AuthStage } from "../../components/auth-stage";
 import { getTexts } from "../../i18n/server";
 import { ensureInstance } from "../../lib/instance";
 
@@ -16,5 +17,9 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 export default async function Page({ searchParams }: Props) {
   await ensureInstance();
   const { t } = await getTexts();
-  return <ResetPasswordPage searchParams={searchParams} t={t} />;
+  return (
+    <AuthStage>
+      <ResetPasswordPage searchParams={searchParams} t={t} />
+    </AuthStage>
+  );
 }

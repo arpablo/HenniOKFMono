@@ -1,0 +1,122 @@
+/*
+ * The stage of the pages for signing in, signing up and a password
+ * (`AuthStage`): the picture of the variant from edge to edge, and the form
+ * as a card before it. The rules stand outside the layers on purpose: they
+ * win over the utilities on the elements.
+ */
+
+.auth-stage {
+  position: relative;
+  /* Up to the footer, whose space above it is taken back. */
+  margin-bottom: -6rem;
+  background: var(--color-okf-surface);
+}
+
+/* One of the three pictures: that of the variant. */
+:root:is([data-style="playful"], [data-style="rhino"]) .auth-stage__photo {
+  display: none;
+}
+.auth-stage > img {
+  width: 100%;
+  height: clamp(16rem, 46vw, 30rem);
+  object-fit: cover;
+  object-position: 78% 40%;
+}
+:root[data-style="rhino"] .auth-stage > img {
+  object-position: 88% 20%;
+}
+
+.auth-stage__front {
+  position: relative;
+  max-width: 30rem;
+  margin: -3rem auto 0;
+  padding: 0 1rem 2.5rem;
+}
+.auth-stage__front > main {
+  max-width: none;
+  border: 1px solid color-mix(in srgb, var(--color-okf-ink) 10%, transparent);
+  border-radius: var(--radius-okf-lg);
+  background: color-mix(in srgb, var(--color-okf-canvas) 94%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  padding: 1.75rem 1.5rem;
+  box-shadow: 0 24px 56px -24px color-mix(in srgb, var(--color-okf-ink) 55%, transparent);
+}
+.auth-stage__front .okf-title {
+  margin-bottom: 1.25rem;
+  font-size: 2.25rem;
+  line-height: 1.15;
+}
+/* The accent rule below the title, as on the other pages. */
+.auth-stage__front .okf-title::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin-top: 0.875rem;
+  background: var(--color-okf-accent);
+}
+:root[data-style="rhino"] .auth-stage__front .okf-title::after {
+  width: 3.5rem;
+  background: linear-gradient(
+    90deg,
+    var(--color-okf-accent),
+    var(--color-okf-rhino-rust),
+    var(--color-okf-rhino-gold)
+  );
+}
+
+.auth-stage__front form {
+  margin-top: 1.25rem;
+}
+
+.auth-stage__welcome {
+  display: inline-block;
+  margin-top: 1rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-okf-canvas) 94%, transparent);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: var(--color-okf-ink);
+  box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--color-okf-ink) 55%, transparent);
+}
+.auth-stage__welcome:hover {
+  color: var(--color-okf-accent);
+}
+
+/* Wide, the picture fills the stage and the card stands at its left. An
+   upright tablet keeps the picture above the card, which would cover it. */
+@media (min-width: 56rem) and (min-aspect-ratio: 6 / 5) {
+  .auth-stage {
+    display: grid;
+    min-height: calc(100dvh - 5rem);
+    align-items: center;
+  }
+  .auth-stage > :is(img, .auth-stage__front) {
+    grid-area: 1 / 1;
+  }
+  /* A form longer than the window scrolls, the picture stays behind it. */
+  .auth-stage > img {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100dvh;
+    min-height: 100%;
+    max-height: 100dvh;
+  }
+  /* The key stands clear of the card. */
+  :root[data-style="rhino"] .auth-stage > img {
+    object-position: 60% 20%;
+  }
+  .auth-stage__front {
+    width: 100%;
+    max-width: var(--container-okf-page);
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+  }
+  .auth-stage__front > main {
+    max-width: 27rem;
+    margin-inline: 0;
+    padding: 2.25rem 2rem;
+  }
+}

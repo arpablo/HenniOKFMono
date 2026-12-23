@@ -16,6 +16,14 @@ and frames. Values `badgeShape`, `badgeFill`, `badgeCase`, `buttonShape`,
 attributes `data-badge-*` and `data-button-shape` with their rules in
 `variants.css`; a badge carries its colour in `--okf-badge-tone`.
 
+## 2026-12-23: a picture behind the sign-in
+
+The pages for signing in, signing up and a password show a picture from
+edge to edge with the form as a card (decision 133, determination JX):
+`src/components/auth-stage.tsx` and `src/app/auth.css` of the viewer, with
+`public/illustrations/sign-in.webp`, `public/play/sign-in.webp` and
+`public/rhino/sign-in.webp`. Open: looked at in Chromium only.
+
 ## 2026-12-23: the third layout, Rhino
 
 A third shipped style variant, Rhino (`rhino`), stands in `STYLES` with

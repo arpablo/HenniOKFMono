@@ -3,7 +3,7 @@ type: Guide
 title: Style variants
 description: "How the style variants OKF, Playground and Rhino, and the custom variants of an admin, give the same markup different looks through tokens, attributes on the element html and rules of their own."
 tags: [components, css, style-variants, playground, rhino, theming]
-generated: { by: claude-code/2.1.353, at: "2026-12-23T09:15:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-23T12:20:00Z" }
 ---
 
 # One markup, several looks
@@ -86,6 +86,17 @@ Rhino beside the illustration of Playground, with the class
 `okf-rhino-art`. `StyledPhoto` puts a picture of Rhino in the place of a
 photo on the welcome page and on the tiles of the settings. Both are
 hidden outside Rhino and load lazily.
+
+# The pages for signing in
+
+The pages for signing in, signing up and a password stand in `AuthStage`
+of `apps/bundle-viewer/src/components/auth-stage.tsx`. It carries one
+picture per shipped variant, all 2000 pixels wide with their left half
+empty for the card. The rules in `apps/bundle-viewer/src/app/auth.css`
+show the one of the variant. OKF takes
+`public/illustrations/sign-in.webp`, the other two take `sign-in` of
+`PlayArt`. In a narrow or upright window the picture stands above the
+card.
 
 # Side by side
 

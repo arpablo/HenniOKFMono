@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SignUpPage, accountsMetadata } from "@okfmono/okf-next/pages";
+import { AuthStage } from "../../components/auth-stage";
 import { getTexts } from "../../i18n/server";
 import { ensureInstance } from "../../lib/instance";
 
@@ -14,5 +15,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Page() {
   await ensureInstance();
   const { t } = await getTexts();
-  return <SignUpPage t={t} />;
+  return (
+    <AuthStage>
+      <SignUpPage t={t} />
+    </AuthStage>
+  );
 }
