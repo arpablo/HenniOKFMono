@@ -23,7 +23,8 @@ function readSources(): Source[] {
 export function openLibrary(): void {
   configureIndex({
     indexFile: () => INDEX,
-    bundleRoot: bundleRootOf(readSources(), options),
+    // Reads wiki.json anew, so a running website finds a source that joined later.
+    bundleRoot: (bundle) => bundleRootOf(readSources(), options)(bundle),
     bundleHref: (bundle) => `/read/${bundle}`,
   });
 }

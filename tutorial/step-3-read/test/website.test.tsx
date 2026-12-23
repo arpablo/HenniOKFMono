@@ -82,3 +82,16 @@ it("only the media of the index are served", async () => {
   expect((await media("log.md")).status).toBe(404);
   expect((await media("..", "wiki.json")).status).toBe(404);
 });
+
+it("a source that joins while the website runs opens with its text", async () => {
+  const notes = path.join(dir, "notes");
+  fs.mkdirSync(notes);
+  fs.writeFileSync(path.join(notes, "index.md"), "# Notes\n\n* [Tea](tea.md)\n");
+  fs.writeFileSync(path.join(notes, "tea.md"), "---\ntype: Note\n---\nGreen, at four.\n");
+  const { sources } = JSON.parse(fs.readFileSync("wiki.json", "utf8"));
+  sources.push({ id: "notes", kind: "directory", directory: notes, layout: "bundle" });
+  fs.writeFileSync("wiki.json", JSON.stringify({ sources }));
+  const { syncLibrary } = await import("../src/library.ts");
+  await syncLibrary();
+  expect(await read("notes", "tea")).toContain("Green, at four.");
+});

@@ -3,7 +3,7 @@ type: Tutorial
 title: Step 3, show the pages
 description: A website in Next.js shows the bundles of the index, with contents, search, images and the provenance of every page.
 tags: [tutorial, website, react, nextjs]
-generated: { by: claude-code/2.1.356, at: "2026-12-22T22:15:00Z" }
+generated: { by: claude-code/2.1.356, at: "2026-12-23T08:15:00Z" }
 ---
 
 # What you get
@@ -49,6 +49,14 @@ The packages do not know the addresses of your website. One line more in
 
 ```ts
     bundleHref: (bundle) => `/read/${bundle}`,
+```
+
+A website runs for a long time, and `wiki.json` can change meanwhile. The
+line for the files of the bundles now reads the list anew each time. So a
+source you add later opens after the next `sync`, without a restart:
+
+```ts
+    bundleRoot: (bundle) => bundleRootOf(readSources(), options)(bundle),
 ```
 
 Next.js starts at no single place where you could call `openLibrary()`. So

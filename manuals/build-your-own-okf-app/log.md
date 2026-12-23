@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-23
+* **Update**: In [Step 3, show the pages](step-3-read.md) the running website finds a source that joined later.
+
 ## 2026-12-22
 * **Update**: [The packages](packages/index.md) and [When something does not work](pitfalls.md) join, and the start page gets an image.
 * **Update**: [Step 5, a wiki for the team](step-5-team-wiki.md) describes the proposals of the agent.

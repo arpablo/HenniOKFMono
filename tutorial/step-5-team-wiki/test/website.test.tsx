@@ -249,3 +249,16 @@ describe("proposals", () => {
     expect(await refused({ text: "---\ntype: X\n---\nText" })).toContain("without its front");
   });
 });
+
+it("a source that joins while the website runs opens with its text", async () => {
+  const notes = path.join(dir, "notes");
+  fs.mkdirSync(notes);
+  fs.writeFileSync(path.join(notes, "index.md"), "# Notes\n\n* [Tea](tea.md)\n");
+  fs.writeFileSync(path.join(notes, "tea.md"), "---\ntype: Note\n---\nGreen, at four.\n");
+  const { sources } = JSON.parse(fs.readFileSync("wiki.json", "utf8"));
+  sources.push({ id: "notes", kind: "directory", directory: notes, layout: "bundle" });
+  fs.writeFileSync("wiki.json", JSON.stringify({ sources }));
+  const { syncLibrary } = await import("../src/library.ts");
+  await syncLibrary();
+  expect(await read(ben, "notes", "tea")).toContain("Green, at four.");
+});

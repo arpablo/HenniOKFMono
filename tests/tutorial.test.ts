@@ -82,3 +82,20 @@ describe("the tutorial", () => {
     }
   });
 });
+
+describe("the skill okf-app-building", () => {
+  const skill = read(path.join(ROOT, ".claude/skills/okf-app-building/SKILL.md"));
+
+  it("names every step of the tutorial and no other", () => {
+    const named = new Set([...skill.matchAll(/`(step-\d[\w-]*)`/g)].map((match) => match[1]!));
+    expect([...named].sort()).toEqual([...steps].sort());
+  });
+
+  it("names only paths that exist", () => {
+    const paths = [...skill.matchAll(/`((?:apps|manuals|packages|tutorial)\/[^`<>\s]*)`/g)];
+    expect(paths.length).toBeGreaterThan(0);
+    for (const [, named] of paths) {
+      expect(fs.existsSync(path.join(ROOT, named!)), named).toBe(true);
+    }
+  });
+});
