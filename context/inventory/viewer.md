@@ -33,6 +33,7 @@
 | `src/components/plugin-install.tsx` | `SharePlugin` and `PluginInstall` for sharing the current link and choosing an installation guide |
 | `src/lib/release-store.ts` | `releaseFiles` for the verified inventory and previews, `sourceBundles` and `versionBundles` for the bundles a version was made from, SQLite release snapshots, selection, retention, audit and catalog |
 | `src/lib/release-admin.ts`, `src/app/settings/plugins/{page.tsx,actions.ts}` | review, approval and lifecycle changes with session and origin checks |
+| `src/components/plugin-contents.tsx` | `PluginContents`, the links from a release to its plugin, its source and its skills |
 | `src/lib/published-plugins.ts`, `src/app/plugins/[file]/[version]/[artifact]/route.ts` | approved listings, `pluginLanding`, catalogs and ZIP downloads |
 | `src/app/plugins/[file]/page.tsx`, `install.json/route.ts`, `install.md/route.ts` | approved plugin page and installation documents |
 | `test/plugin-recovery.test.ts` | approval as an admin, collisions, source changes, backup, restore, a full database and the loopback origin |

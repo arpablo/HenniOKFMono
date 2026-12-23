@@ -54,6 +54,7 @@ export const en = {
     foldersArea:
       "Set the title of the library and sort the bundles into folders and subfolders, with cover images.",
     extensionsArea: "Switch on and off what the viewer does beyond plain OKF.",
+    releasesArea: "Review and approve plugins made from the skills of the bundles.",
     visibilityArea: "Which bundles guests and signed-in accounts see.",
     accessArea: "Whether guests who are not signed in see the comments and choose a layout.",
     groups: {
@@ -556,6 +557,8 @@ export const en = {
       "Approval publishes the exact files shown here, as a plugin and as skills over MCP. Review each skill and its references before publishing.",
     pending: "Candidates for review",
     current: "Release status",
+    skills: "Skills",
+    publicPage: "The page Plugins, as readers see it",
     saved: "Change saved.",
     failed:
       "Could not save. Check the current version, origin and archive size before retrying.",

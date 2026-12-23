@@ -67,6 +67,7 @@ export type RhinoPhotoName =
   | "visibility"
   | "styles"
   | "extensions"
+  | "plugins"
   | "status"
   | "library"
   | "trust"

@@ -56,6 +56,7 @@ export const de: Texts = {
     foldersArea:
       "Den Titel der Bibliothek setzen und die Bundles in Ordner und Unterordner sortieren, mit Titelbildern.",
     extensionsArea: "Ein- und ausschalten, was der Viewer über reines OKF hinaus kann.",
+    releasesArea: "Plugins aus den Skills der Bundles prüfen und freigeben.",
     visibilityArea: "Welche Bundles Gäste und angemeldete Konten sehen.",
     accessArea: "Ob Gäste ohne Anmeldung die Kommentare sehen und ein Layout wählen.",
     groups: {
@@ -567,6 +568,8 @@ export const de: Texts = {
       "Die Freigabe veröffentlicht die hier angezeigten Dateien, als Plugin und als Skills über MCP. Prüfe zuvor jeden Skill und seine Referenzen.",
     pending: "Zur Prüfung",
     current: "Freigabestatus",
+    skills: "Skills",
+    publicPage: "Die Seite Plugins, wie Leser sie sehen",
     saved: "Änderung gespeichert.",
     failed:
       "Speichern fehlgeschlagen. Prüfe die aktuelle Version, die Adresse und die Archivgröße.",

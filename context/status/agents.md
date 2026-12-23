@@ -4,6 +4,12 @@ What exists and since when, on MCP, descriptions for agents, skills as plugins, 
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-23: the plugin releases as a tile
+
+`/settings` shows the plugin releases as a tile with a picture, under
+Rhino with its own, and `/settings/plugins` leads to every plugin, its
+source and its skills (determination JV).
+
 ## 2026-12-23: skills for bundles, tried with agents
 
 `examples/okf-review-skills` has a fourth skill, for writing or extending a

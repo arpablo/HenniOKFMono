@@ -3,7 +3,7 @@ type: Guide
 title: Skills as plugins
 description: How the skills of a bundle become plugins for Claude Code and Codex, how an admin approves them, and how an agent loads one or takes the skills over MCP.
 tags: [agents, plugins, skills, claude-code, codex]
-generated: { by: claude-code/2.1.353, at: "2026-12-23T09:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-23T09:50:00Z" }
 ---
 
 # Instructions that travel
@@ -64,9 +64,11 @@ until you withdraw it.
 
 # Approving a plugin
 
-Only an admin approves. Open **Settings**, **Extensions** and there
-**Plugin releases**. The page lists every candidate with the pages it is
-made from. A candidate with a finding names what to repair in the bundle
+Only an admin approves. Open **Settings** and there the tile
+**Plugin releases** in the area **Extensions**. The page lists every
+candidate with the pages it is made from. The title of a candidate leads
+to its plugin page or its bundle, and each skill to its page. A
+published plugin leads to its own page under `/plugins`. A candidate with a finding names what to repair in the bundle
 and cannot be approved. A note at a candidate names a skill that has no
 description, or one of more than 1024 characters. An agent chooses a
 skill by its description. Without one it gets the title, and a longer one

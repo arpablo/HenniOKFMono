@@ -1,5 +1,8 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageRequires } from "@okfmono/okf-next/session";
+import type { Plugin } from "@okfmono/okf-plugins/plugins";
+import { PluginContents } from "../../../components/plugin-contents";
 import { ensureInstance } from "../../../lib/instance";
 import { approvalToken, releaseOrigin, reviewPage } from "../../../lib/release-admin";
 import { getTexts } from "../../../i18n/server";
@@ -29,6 +32,11 @@ export default async function ReleasePage({
     <section className="mx-auto max-w-4xl space-y-6 px-4 py-10">
       <h1 className="okf-title">{T.title}</h1>
       <p>{T.notice}</p>
+      <p>
+        <Link href="/plugins" className="okf-link">
+          {T.publicPage}
+        </Link>
+      </p>
       <code>{market?.name}</code>
       {result && <p role="status">{result === "saved" ? T.saved : T.failed}</p>}
       <h2 className="text-xl font-medium">{T.pending}</h2>
@@ -49,6 +57,11 @@ export default async function ReleasePage({
             <h3 className="font-semibold">
               {r.id} · {r.version}
             </h3>
+            <PluginContents
+              plugin={r.definition}
+              published={current?.state === "published" || current?.state === "deprecated"}
+              t={t}
+            />
             {r.hints.map((h) => (
               <p key={h.file} role="note">
                 {h.bundle}/{h.file} · {T.hints[h.code]}
@@ -95,6 +108,11 @@ export default async function ReleasePage({
             <h3 className="font-semibold">
               {row.id} · {row.version} · {T[row.state]} {row.successor}
             </h3>
+            <PluginContents
+              plugin={JSON.parse(row.definition) as Plugin}
+              published={row.state === "published" || row.state === "deprecated"}
+              t={t}
+            />
             {(row.state === "published" || row.state === "deprecated") && (
               <>
                 {older.length > 0 && (

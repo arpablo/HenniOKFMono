@@ -58,10 +58,15 @@ test.describe("as an admin", () => {
     expect((await page.request.get("/plugins/marketplace.json")).status()).toBe(404);
     expect((await page.request.get("/plugins/install.md")).status()).toBe(404);
     // The library of these tests holds no skill, so there is no candidate.
-    await page.goto(EXTENSIONS);
-    await page.getByRole("link", { name: "Plugin releases" }).click();
+    // The tile of the settings leads to the releases, and they lead to the page Plugins.
+    await page.goto("/settings");
+    await page
+      .locator("#extensions")
+      .getByRole("link", { name: /^Plugin releases/ })
+      .click();
     await expect(page).toHaveURL(/\/settings\/plugins$/);
     await expect(page.getByRole("button", { name: "Approve and publish" })).toHaveCount(0);
+    await expect(page.locator('#content a[href="/plugins"]')).toBeVisible();
     await accessible(page);
   });
 
