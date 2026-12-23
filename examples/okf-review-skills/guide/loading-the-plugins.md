@@ -3,10 +3,10 @@ type: Guide
 title: Loading the plugins into an agent
 description: The plugins a viewer makes from this bundle, where it offers them, and how Claude Code, Codex or another agent loads them.
 tags: [guide, plugins, agents, claude-code, codex]
-generated: { by: claude-code/2.1.347, at: "2026-12-15T11:30:00Z" }
+generated: { by: claude-code/2.1.356, at: "2026-12-23T08:45:00Z" }
 x-okf-scp:
   id: urn:uuid:258f9a3c-16fe-43a2-bae8-fc379749a23f
-  revision: 4
+  revision: 5
 ---
 
 # The plugins a viewer makes
@@ -17,7 +17,7 @@ viewer offers it, and approves it again after a change of its pages.
 
 | Plugin | Made from | Skills |
 | --- | --- | --- |
-| `okf-review-skills` | the bundle as a whole | all three |
+| `okf-review-skills` | the bundle as a whole | all four |
 | `okf-review-skills-conformance` | the plugin [Conformance checks](../plugins/conformance.md) | the check against OKF and the check against the profile |
 
 The first is named after the folder of the bundle. The second adds the

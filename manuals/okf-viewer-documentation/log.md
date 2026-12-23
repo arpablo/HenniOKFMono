@@ -1,5 +1,9 @@
 # Update Log
 
+## 2026-12-23
+
+* **Update**: before an approval the viewer names each skill without a description, or with one that is too long. [Skills as plugins](agents/plugins.md) says so.
+
 ## 2026-12-22
 
 * **Update**: an agent can write a comment on one section of a page, with `section` of `comment_on_page`. [The tools](agents/tools.md) and [Working rules](agents/working-rules.md) say so.

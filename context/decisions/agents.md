@@ -92,6 +92,11 @@ The rules for entries and the list of all of them are in
     (2026-12-22). With the bundle gone from the library, plugins with its
     content were offered to everyone again. Asked whether to fix it, the
     user said yes. Determination JN.
+129. **Better skills for bundles** (2026-12-23). Asked how the skills can
+    improve, the user chose four of the points offered: bring the review
+    skills up to date, try the skills with real agents, offer a skill for
+    writing bundles, and point the admin to a skill without a description.
+    Scripts inside skills wait. Determination JS.
 
 ## Determined by Claude, confirmed
 
@@ -128,6 +133,17 @@ On 2026-12-08, confirmed with decision 47:
 
 ## Determined by Claude, unconfirmed
 
+- **JS. The skills for bundles** (2026-12-23, unconfirmed). Decision 129.
+  The skill for writing stands in `examples/okf-review-skills` and not in a
+  bundle of its own: a viewer that shows the bundle gets it with the next
+  sync, and writing and checking arrive as one plugin. The folder keeps its
+  name, since it is part of every address, the title became "Skills for OKF
+  bundles". The two checks against a specification take their findings from
+  `npm run check-bundle` or a viewer first. `tests/examples.test.ts`
+  compares their checklists with `FINDING_CODES`, so a new code needs its
+  row there. A skill without a description, or with one that is cut at 1024
+  characters, is a hint and stops no approval, because OKF asks for no
+  description.
 - **FX. The plugins of the viewer** (decision 72, confirmed by the
   user on 2026-12-10): the export holds for every bundle of the library.
   A bundle with a skill gives one plugin with all its skills, named

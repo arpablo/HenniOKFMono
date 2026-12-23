@@ -3,7 +3,7 @@ type: OKF-Plugin
 title: Conformance checks
 description: The two skills that check a bundle against OKF 0.3 and against the OKF Structured Concept Profile.
 tags: [plugin, conformance, okf, profile]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+generated: { by: claude-code/2.1.356, at: "2026-12-23T08:45:00Z" }
 x-okf-scp:
   id: urn:uuid:83fb04fe-2f9a-4703-b1a2-257d73f3261b
   revision: 2
@@ -23,9 +23,8 @@ specification.
 * [Check a bundle against the Structured Concept Profile](../skills/check-scp-bundle.md)
   reads the block `x-okf-scp` of the root and of every concept.
 
-The third skill of this bundle, "Check a bundle against the writing
-rules", is left out on purpose, and so this page does not link it. A
-plugin holds every skill its page links. That skill judges prose, not
-conformance. Whoever wants
-all three takes the plugin of the bundle as a whole
+The other two skills of this bundle are left out on purpose, and so this
+page does not link them. A plugin holds every skill its page links. "Check
+a bundle against the writing rules" judges prose, not conformance, and
+"Write or extend an OKF bundle" writes pages. Whoever wants all four takes the plugin of the bundle as a whole
 ([Loading the plugins into an agent](../guide/loading-the-plugins.md)).

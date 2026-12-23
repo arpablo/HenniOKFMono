@@ -1,20 +1,20 @@
 ---
 okf_version: "0.3"
-title: Review skills for OKF bundles
-description: "Three skills for an agent that reviews an OKF bundle: against OKF 0.3, against the OKF Structured Concept Profile and against a set of writing rules. The OKF Viewer offers them as plugins for Claude Code and Codex."
+title: Skills for OKF bundles
+description: "Four skills for an agent that works on OKF bundles. One writes or extends a bundle. Three review one: against OKF 0.3, against the OKF Structured Concept Profile and against a set of writing rules. The OKF Viewer offers them as plugins for Claude Code and Codex."
 license: CC-BY-4.0
 x-okf-scp:
   profile: "0.2"
   lang: en
 ---
 
-# Review skills for OKF bundles
+# Skills for OKF bundles
 
-This bundle holds three skills. A skill is a page with instructions for
+This bundle holds four skills. A skill is a page with instructions for
 an agent, a language model in a harness such as Claude Code or Codex.
-Each skill here reviews a bundle in the
-[Open Knowledge Format](https://okf.md) and reports what it finds. None
-of them changes a bundle.
+One skill writes or extends a bundle in the
+[Open Knowledge Format](https://okf.md). The other three review a bundle
+and report what they find, without changing it.
 
 A skill is a concept of the type `OKF-Skill`, and a plugin is a concept
 of the type `OKF-Plugin` that links its skills. The OKF Viewer finds both
@@ -32,6 +32,6 @@ skills to an agent, read
 # Folders
 
 * [Guide](guide/index.md) - What the bundle is for, how to use the skills and how an agent loads them as a plugin.
-* [Skills](skills/index.md) - The three skills, each a concept of the type OKF-Skill.
-* [Plugins](plugins/index.md) - A plugin that bundles two of the skills.
-* [Reference](reference/index.md) - The checklists, the writing rules and the form of a report, which the skills require.
+* [Skills](skills/index.md) - The four skills, each a concept of the type OKF-Skill.
+* [Plugins](plugins/index.md) - A plugin that bundles two of the reviews.
+* [Reference](reference/index.md) - The checklists, the forms of a page, the writing rules and the form of a report, which the skills require.

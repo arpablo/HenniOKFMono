@@ -167,6 +167,7 @@ repository is looked up here.
 | 126 | A hidden bundle that left the library stays hidden in the plugins | [agents](decisions/agents.md) |
 | 127 | The packages stay in this repository, with a tutorial for own applications | [repository](decisions/repository.md) |
 | 128 | A skill for building applications | [repository](decisions/repository.md) |
+| 129 | Better skills for bundles | [agents](decisions/agents.md) |
 
 ## Determined by Claude, confirmed
 
@@ -432,6 +433,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | JP | How the wiki of the tutorial writes | [documents](decisions/documents.md) |
 | JQ | The reference of the packages of the tutorial | [documents](decisions/documents.md) |
 | JR | The skill `okf-app-building` | [repository](decisions/repository.md) |
+| JS | The skills for bundles | [agents](decisions/agents.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

@@ -3,10 +3,10 @@ type: OKF-Skill
 title: Check a bundle against the Structured Concept Profile
 description: Use when a bundle declares the OKF Structured Concept Profile (the block x-okf-scp) and its concept ids, revisions, languages or relations should be checked, or when the profile is added to a bundle. Reports the findings of the profile with code and severity, without changing the bundle.
 tags: [skill, profile, conformance, review]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+generated: { by: claude-code/2.1.356, at: "2026-12-23T08:45:00Z" }
 x-okf-scp:
   id: urn:uuid:c993d492-f73a-47c5-99dc-36137bd891c1
-  revision: 2
+  revision: 3
   relations:
     requires:
       - ../reference/scp-checklist.md
@@ -42,17 +42,35 @@ Without that declaration the profile does not apply. A block
 `x-okf-scp` on a page is then an ordinary extension key. Report that the
 bundle does not declare the profile, and stop.
 
-## 2. Take the findings of a viewer, if there is one
+## 2. Let a program find the findings, if there is one
+
+A program misses less than reading does. Use the first of these two ways
+that you have, then go on with step 4.
+
+When you have a copy of the source code of the OKF Viewer with its
+packages installed and Node.js 22.18 or newer, let its command check the
+folder. Run it in the root of that copy.
+
+```bash
+npm run check-bundle -- <path to the bundle> --fail-on never
+```
+
+It reads the files as they are now and lists every finding with its
+code, severity, file and line, by the same rules as a viewer.
+Give it the folder that holds several bundles to compare them too.
 
 When an OKF Viewer shows the bundle and you have the tools of its MCP
-server, call `list_findings` for the bundle and keep the codes that
-start with `scp-`. The viewer also compares the bundle with the other
-bundles it shows, which you cannot do from one folder. Then go on with
-step 4.
+server, call `list_findings` for the bundle. The viewer also compares the
+bundle with the other bundles it shows, which you cannot do from one
+folder. One answer holds at most 500 findings, and `total` says how many
+there are.
+
+In both ways keep only the codes that start with `scp-`. Say in the
+report where the findings come from.
 
 ## 3. Else go through the files
 
-Without a viewer, go through the
+Without such a program, go through the
 [checklist](../reference/scp-checklist.md) in its order.
 
 1. Check the block of the root.
@@ -62,6 +80,8 @@ Without a viewer, go through the
 4. Check every relation and its target.
 5. Look for the key `role` of draft 0.1, which the profile no longer has.
 6. Compare translations in the bundle by their revisions.
+7. In a bundle with several languages, check where each link with the
+   title `embed` leads.
 
 Three checks need more than one folder. Copies of a concept in another
 bundle, a revision that went down since an earlier reading, and

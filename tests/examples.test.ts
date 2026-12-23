@@ -8,7 +8,7 @@ import { extensionType } from "@okfmono/okf/extension-types";
 import { HAZARD_KEY } from "@okfmono/okf/hazards";
 import { conformance, FINDING_CODES, severityOf } from "@okfmono/okf/findings";
 import { parseFrontMatter } from "@okfmono/okf/front-matter";
-import { profileOf, scpReader } from "@okfmono/okf-scp/scp";
+import { profileOf, RELATION_TYPES, scpReader } from "@okfmono/okf-scp/scp";
 import { buildIndex } from "@okfmono/okf-index/build";
 import { bundleFindings, listFindings, staleFindings } from "@okfmono/okf-index/read";
 import { setIndex } from "../test-support/helpers";
@@ -128,7 +128,7 @@ describe("the example bundles", () => {
 });
 
 describe("the bundle of review skills", () => {
-  it("raises no finding and holds three skills and a plugin that names two of them", () => {
+  it("raises no finding and holds four skills and a plugin that names two of them", () => {
     const bundle = readBundle(path.join(EXAMPLES, "okf-review-skills"), "okf-review-skills", {
       readers: [scpReader],
     });
@@ -142,6 +142,7 @@ describe("the bundle of review skills", () => {
       "skills/check-okf-bundle.md",
       "skills/check-scp-bundle.md",
       "skills/check-writing-rules.md",
+      "skills/write-okf-bundle.md",
     ]);
     expect(typed("plugin")).toEqual(["plugins/conformance.md"]);
     expect(typed("map")).toEqual([]);
@@ -151,6 +152,24 @@ describe("the bundle of review skills", () => {
         contains: ["../skills/check-okf-bundle.md", "../skills/check-scp-bundle.md"],
       },
     });
+  });
+
+  it("names every finding of a bundle in its checklists, with its severity", () => {
+    const read = (file: string) =>
+      fs.readFileSync(path.join(EXAMPLES, "okf-review-skills/reference", file), "utf8");
+    const rows = (text: string) =>
+      [...text.matchAll(/\| `([a-z-]+)` \| (error|warning|info) \|/g)].map((m) => [m[1], m[2]]);
+    const okf = rows(read("okf-checklist.md"));
+    const scp = rows(read("scp-checklist.md"));
+    // Those of the application concern its sources, not a bundle.
+    const codes = Object.entries(FINDING_CODES)
+      .filter(([, info]) => info.rule !== "application")
+      .map(([code, info]) => [code, info.severity]);
+    const unique = (list: string[][]) => [...new Set(list.map((r) => r.join(" ")))].sort();
+    expect(unique(scp)).toEqual(unique(codes.filter(([c]) => c.startsWith("scp-"))));
+    expect(unique(okf)).toEqual(unique(codes.filter(([c]) => !c.startsWith("scp-"))));
+    const known = Object.entries(RELATION_TYPES).flat();
+    for (const type of known) expect(read("scp-checklist.md")).toContain(`\`${type}\``);
   });
 });
 
