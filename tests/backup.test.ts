@@ -61,6 +61,7 @@ const SETTINGS: Record<string, unknown> = {
   [VISIBILITY_FILE]: { version: 2, bundles: { ["a".repeat(64)]: "admin" } },
   [GUEST_ACCESS_FILE]: { guests: ["readComments"] },
   "featured.json": { key: "b".repeat(64) },
+  "visits.json": { days: { "2026-12-23": { homeGuests: 3 } } },
   "extensions.json": { off: ["skills"] },
 };
 

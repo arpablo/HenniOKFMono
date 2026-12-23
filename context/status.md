@@ -65,6 +65,7 @@ topic, and its row at the top of the list below.
 
 | Date | Entry | File |
 | --- | --- | --- |
+| 2026-12-23 | visits per day on `/status` | [application](status/application.md) |
 | 2026-12-23 | `/install.md` asks about the configuration in plain words | [application](status/application.md) |
 | 2026-12-23 | the plugin releases as a tile | [agents](status/agents.md) |
 | 2026-12-23 | a picture behind the sign-in | [look](status/look.md) |

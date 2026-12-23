@@ -2,6 +2,7 @@
 
 ## 2026-12-23
 
+* **Update**: the status page shows how often the start page and the welcome page were opened each day, as numbers without names. [Status](admins/status.md) and [Updates and backups](getting-started/updates-and-backups.md) say so.
 * **Update**: the pages for signing in, signing up and a password show a picture of the chosen layout from edge to edge. [Layout and style](admins/layout.md) says so, and [Your first ten minutes](getting-started/first-admin.md) shows it.
 * **Update**: an AI that installs the viewer asks in plain words about devices, e-mail, private Git servers and new bundles too, and explains each line of the settings file. [Installing it in five minutes](getting-started/installing.md) says so, and [Settings](getting-started/settings.md) says what `OKF_TRUSTED_ORIGINS` does for another device with `npm run viewer`.
 * **Update**: the plugin releases have a tile of their own in the settings, and the page leads to each plugin and its skills. [Skills as plugins](agents/plugins.md) and [Agents and plugins](publishing/agents-and-plugins.md) say so.

@@ -32,7 +32,9 @@ A new bundle is seen by everyone. An admin hides it from guests or from
 everyone but the admins at `/settings/visibility`. With
 `OKF_VISIBILITY_STRICT=true` a new bundle is seen by the admins only until an
 admin releases it. The viewer
-keeps no reading history.
+keeps no reading history. It counts how often the start page and the
+welcome page are opened per day, as numbers without names, for the admin at
+`/status`.
 
 [`examples/`](examples/README.md) holds twelve example bundles and a
 library file for them. [`faulty-examples/`](faulty-examples/README.md)

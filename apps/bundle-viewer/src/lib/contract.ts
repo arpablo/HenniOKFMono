@@ -15,6 +15,7 @@ import { z } from "zod";
 import { CONNECT_PATH, SERVER_NAME } from "./connect-guide";
 import { readExtensionsNow } from "./extensions";
 import { INSTALL_PATH } from "./install-guide";
+import { VISIT_PATH } from "./visit-page";
 
 /**
  * The descriptions of the OKF Viewer for agents: every route with its
@@ -70,6 +71,20 @@ export const ROUTES: readonly RouteDefinition[] = [
       "400": { description: "A parameter is malformed." },
       "404": { description: "The bundle does not exist." },
       "503": ANSWERS.noIndex,
+    },
+  },
+  {
+    method: "post",
+    path: VISIT_PATH,
+    operationId: "countVisit",
+    summary: "Count an opened page",
+    description:
+      "The start page and the welcome page report here from the browser that they were opened. The viewer keeps a number per day and nothing about the caller. Not for agents. Open.",
+    secured: false,
+    responses: {
+      "204": { description: "Received." },
+      "400": { description: "page is neither home nor welcome." },
+      "403": { description: "The request comes from no page of the viewer." },
     },
   },
   {

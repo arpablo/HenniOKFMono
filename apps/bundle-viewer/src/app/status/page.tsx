@@ -10,6 +10,7 @@ import { ReadNowButton, type StatusRow, StatusRows } from "@okfmono/okf-react/st
 import { Instant } from "@okfmono/okf-react/time";
 import { tokenFromEnvironment } from "@okfmono/okf-sources/source";
 import { NotConfiguredNotice } from "../../components/notices";
+import { VisitTable } from "../../components/visit-table";
 import { getTexts } from "../../i18n/server";
 import { SOURCES_PATH } from "../../lib/addresses";
 import { backupProblem, readBackupState } from "../../lib/backup";
@@ -18,9 +19,13 @@ import { findingRows } from "../../lib/findings";
 import { FALLBACK_URL, ensureInstance } from "../../lib/instance";
 import { buildingSince } from "../../lib/library";
 import { loadLibrary } from "../../lib/load";
+import { visitSummary } from "../../lib/visits";
 import { readSourcesNow } from "../account-actions";
 
 export const dynamic = "force-dynamic";
+
+/** The days the table of the visits lists, and those its sum covers. */
+const VISIT_DAYS = { listed: 14, sumDays: 30 };
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTexts()).t.status.title };
@@ -29,7 +34,8 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * The state of the instance for the admin: the last reading with "Read
  * now", the sources, the bundles that have findings with a link to the
- * findings of each, the findings of the sources, the configuration and the build. Unlike
+ * findings of each, the findings of the sources, the visits per day, the
+ * configuration and the build. Unlike
  * the page about the library it shows the paths on the server.
  */
 export default async function StatusPage() {
@@ -163,6 +169,18 @@ export default async function StatusPage() {
             <FindingsByBundle findings={ofSources} t={t} />
           </div>
         )}
+      </div>
+      <h2 id="visits" className="mt-10 scroll-mt-32 text-xl font-medium">
+        {t.visits.title}
+      </h2>
+      <p className="okf-muted mt-2">{t.visits.text}</p>
+      <div className="mt-4 overflow-x-auto">
+        <VisitTable
+          {...visitSummary(dataDirectory(), VISIT_DAYS)}
+          sumDays={VISIT_DAYS.sumDays}
+          locale={locale}
+          t={t}
+        />
       </div>
       <h2 className="mt-10 text-xl font-medium">{S.configuration}</h2>
       <StatusRows rows={configuration} />
