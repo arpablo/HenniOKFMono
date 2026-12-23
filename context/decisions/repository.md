@@ -70,6 +70,9 @@ On 2026-12-06:
     searches, a website, access for agents over MCP, and a small team wiki
     in which an agent proposes new versions of pages from the comments. The
     code of every step lies runnable in the repository. Determination JO.
+128. **A skill for building applications** (2026-12-23). The user: a skill
+    in the repository leads an agent that builds an application on the
+    packages, and a comparison shows whether it helps. Determination JR.
 
 ## Determined by Claude, confirmed
 
@@ -153,3 +156,15 @@ On 2026-12-06:
   does. Node.js runs the TypeScript itself, so it needs 22.18, while the
   viewer keeps 22. Only an error fails it by default. Library files and
   Git sources are left out: it checks what lies on the disk.
+- **JR. The skill `okf-app-building`** (2026-12-23, unconfirmed). Decision
+  128. One skill, which starts from a copy of a step of the tutorial and
+  points to its chapters for the details. For the comparison four agents
+  built the same small application (a command, a website and an MCP tool
+  that list stale, draft and deprecated pages), two with the skill and two
+  without. All four results passed the same checks. With the skill the
+  agents used about 173,000 tokens on average, without it about 204,000.
+  They were not faster, 14.0 against 13.0 minutes on a shared machine. Two
+  runs per side show a direction at most. `AGENTS.md` already led the
+  agents without the skill to step 4 of the tutorial. The section "What the
+  steps leave out" and the advice on slow tests came after the comparison
+  from what the agents reported, and were not measured again.

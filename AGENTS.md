@@ -7,7 +7,7 @@ rest of the knowledge is. What is not needed for every task lies under
 
 ## Status
 
-Status 2026-12-22: **one application with accounts, the comment mode, MCP, style variants, plugins from the skills of bundles, hazards and embeds.** The packages
+Status 2026-12-23: **one application with accounts, the comment mode, MCP, style variants, plugins from the skills of bundles, hazards and embeds.** The packages
 `@okfmono/okf`, `@okfmono/okf-scp`, `@okfmono/okf-sources`, `@okfmono/okf-index` and
 `@okfmono/okf-react` (with the shared components and a style sheet for
 Tailwind CSS 4), `@okfmono/okf-styles` (the style variants and fonts), `@okfmono/okf-plugins` (plugins for Claude Code and Codex from the skills of a bundle), `@okfmono/okf-embeddings` (a semantic search with a local embedding model, off without `OKF_EMBEDDING_MODEL`), and `@okfmono/okf-accounts`, `@okfmono/okf-comments`,
@@ -67,7 +67,7 @@ compiles them along with its own code.
 | `context/` | status, decisions, learnings, inventory, writing rules, the consumer rules of OKF, the finding codes, the package graph |
 | `docker/` | the image of the bundle viewer, Compose for a VPS and for Traefik, the backup; `INSTALL.md` at the root describes the installation |
 | `.github/workflows/` | the check on every push and pull request, the image after a green check of `main`, and the release with the tests on Windows and the long tests (`context/releases.md`) |
-| `.claude/skills/` | skills for agents: `vps-deploy` (updating the VPS), `article-writing` (the articles of `introducing-okf-viewer`) and `scp-bundle-authoring` (bundles with the OKF Structured Concept Profile) |
+| `.claude/skills/` | skills for agents: `okf-app-building` (an application of your own in `apps/` on the packages), `vps-deploy` (updating the VPS), `article-writing` (the articles of `introducing-okf-viewer`) and `scp-bundle-authoring` (bundles with the OKF Structured Concept Profile) |
 
 `Optimierungen.md` at the root is the plan for making the viewer faster and
 safer, with what is done and what is open.

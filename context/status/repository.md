@@ -4,6 +4,14 @@ What exists and since when, on the packages and their cut, language, names, lice
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-23: a skill for building applications
+
+`.claude/skills/okf-app-building/` leads an agent from a copy of a step of
+the tutorial to a checked application in `apps/` (decision 128,
+determination JR, with the comparison of agents with and without it).
+`tests/tutorial.test.ts` checks that it names every step and only paths
+that exist.
+
 ## 2026-12-22: a check of bundles without the viewer
 
 `npm run check-bundle -- <path>` lists the findings of a bundle, a
