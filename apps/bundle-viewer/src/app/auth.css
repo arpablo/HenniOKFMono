@@ -6,10 +6,14 @@
  */
 
 .auth-stage {
+  /* The height of the header, or a little less. */
+  --auth-bar: 4rem;
   position: relative;
+  min-height: calc(100dvh - var(--auth-bar));
   /* Up to the footer, whose space above it is taken back. */
   margin-bottom: -6rem;
   background: var(--color-okf-surface);
+  overflow-x: clip;
 }
 
 /* One of the three pictures: that of the variant. */
@@ -17,13 +21,16 @@
   display: none;
 }
 .auth-stage > img {
-  width: 100%;
-  height: clamp(16rem, 46vw, 30rem);
+  /* Wider than a phone, so that the subject at the right stands larger. */
+  width: 125%;
+  max-width: none;
+  height: clamp(16rem, 46vw, 24rem);
+  margin-left: -25%;
   object-fit: cover;
-  object-position: 78% 40%;
+  object-position: 100% 88%;
 }
 :root[data-style="rhino"] .auth-stage > img {
-  object-position: 88% 20%;
+  object-position: 100% 80%;
 }
 
 .auth-stage__front {
@@ -84,29 +91,28 @@
   color: var(--color-okf-accent);
 }
 
-/* Wide, the picture fills the stage and the card stands at its left. An
-   upright tablet keeps the picture above the card, which would cover it. */
-@media (min-width: 56rem) and (min-aspect-ratio: 6 / 5) {
+/* Above the width of a phone the picture fills the stage and the card stands
+   at its left. The pictures are square, with the subject at the bottom right
+   and an empty ground at the left and above: anchored at the bottom, a wide
+   window crops the ground, and an upright one shows it. */
+@media (min-width: 40rem) {
   .auth-stage {
     display: grid;
-    min-height: calc(100dvh - 5rem);
     align-items: center;
   }
   .auth-stage > :is(img, .auth-stage__front) {
     grid-area: 1 / 1;
   }
   /* A form longer than the window scrolls, the picture stays behind it. */
-  .auth-stage > img {
-    position: sticky;
-    top: 0;
-    align-self: start;
-    height: 100dvh;
-    min-height: 100%;
-    max-height: 100dvh;
-  }
-  /* The key stands clear of the card. */
+  .auth-stage > img,
   :root[data-style="rhino"] .auth-stage > img {
-    object-position: 60% 20%;
+    position: sticky;
+    top: var(--auth-bar);
+    align-self: start;
+    width: 100%;
+    margin-left: 0;
+    height: calc(100dvh - var(--auth-bar));
+    object-position: 100% 100%;
   }
   .auth-stage__front {
     width: 100%;
@@ -118,5 +124,11 @@
     max-width: 27rem;
     margin-inline: 0;
     padding: 2.25rem 2rem;
+  }
+}
+/* In an upright window the card stands above the subject. */
+@media (min-width: 40rem) and (max-aspect-ratio: 1) {
+  .auth-stage {
+    align-items: start;
   }
 }

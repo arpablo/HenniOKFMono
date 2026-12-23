@@ -377,6 +377,9 @@ Confirmed with decision 38 (2026-12-08):
   pictures behind the form, all generated with Magnific: a steel cabinet
   with a key for OKF, an open door for Playground, the hippo with a key
   for Rhino. They replace the upright pictures that stood beside the form
-  under Playground and Rhino. Below 56rem, and in an upright window, the
-  picture stands above the card. A link below the card leads to the
+  under Playground and Rhino. The pictures are square with an empty ground
+  at the left and above, so they fill every window from 40rem on. Below
+  it the picture stands above the card. First the picture stood above the
+  card in every window narrower than 6:5 as well, which the user saw in a
+  normal window on his Mac and did not want. A link below the card leads to the
   welcome page.
