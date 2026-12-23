@@ -77,6 +77,9 @@ The rules for entries and the list of all of them are in
     Nimm als Datum den 15.12." Every page with front matter of the seven
     bundles `fina-*` carries a `verified` event of the user dated
     2026-12-15, so the viewer shows them as Human-reviewed. Determination IE.
+129. **Building with an agent in the tutorial** (2026-12-23). The user: the
+    bundle "Build your own OKF app" gets one or two steps more, which show
+    how to build an application with an agent. Determination JS.
 
 ## Determined by Claude, confirmed
 
@@ -279,3 +282,10 @@ On 2026-12-08, confirmed with decision 41:
   all of them, since the comment at the top of each module has the rest. The
   components stay in `okf-ui-components`. A new package needs its page, and
   a function that is renamed fails the test until its page changes along.
+- **JS. Steps 6 and 7 of the tutorial** (2026-12-23, unconfirmed). Decision
+  129. A coding agent builds an application of its own, a list of pages
+  that need attention, and a second request changes it. Both are real runs
+  with the skill `okf-app-building`. The code stays as the agents wrote it,
+  apart from the name and the description of the workspaces. The request
+  lies beside it as `BRIEF.md`, and a test compares it with the chapter. The
+  skill does not offer these two folders as a start for a copy.

@@ -11,7 +11,8 @@ license: Apache-2.0
 
 The OKF Viewer stands on packages that other applications can use too. This
 bundle shows how. You build one application and let it grow, and after
-every step you have something that runs.
+every step you have something that runs. In the last two steps a coding
+agent builds a second application for you.
 
 You need to know a little TypeScript and the command line. You do not need
 to know the Open Knowledge Format.
@@ -22,5 +23,7 @@ to know the Open Knowledge Format.
 * [Step 3, show the pages](step-3-read.md) - A website shows the bundles of the index, with contents, search and images.
 * [Step 4, let an agent read](step-4-agents.md) - An AI agent searches and reads the wiki over MCP.
 * [Step 5, a wiki for the team](step-5-team-wiki.md) - Accounts with roles, comments, and an agent that proposes new versions of pages.
+* [Step 6, let an agent build an app](step-6-build-with-an-agent.md) - A coding agent such as Claude Code builds a new application on the packages from one request, and you check what it made.
+* [Step 7, let the agent change it](step-7-change-with-an-agent.md) - A second request adds a feature to the application, with tests that fail first and a change small enough to read.
 * [The packages](packages/index.md) - What every package offers, one page each.
 * [When something does not work](pitfalls.md) - Known stumbling blocks, with the cause and the way out.

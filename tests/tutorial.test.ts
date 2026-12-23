@@ -83,6 +83,15 @@ describe("the tutorial", () => {
   });
 });
 
+describe("the steps with a coding agent", () => {
+  const briefs = steps.filter((step) => fs.existsSync(path.join(TUTORIAL, step, "BRIEF.md")));
+
+  it.each(briefs)("%s: the chapter quotes the request as it stands", (step) => {
+    const request = read(path.join(TUTORIAL, step, "BRIEF.md"));
+    expect(read(path.join(CHAPTERS, `${step}.md`))).toContain(`\`\`\`text\n${request}\`\`\``);
+  });
+});
+
 describe("the skill okf-app-building", () => {
   const skill = read(path.join(ROOT, ".claude/skills/okf-app-building/SKILL.md"));
 
