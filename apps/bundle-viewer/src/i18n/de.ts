@@ -387,6 +387,8 @@ export const de: Texts = {
         text: "Zeig dem Viewer einen Ordner mit Markdown-Seiten im Open Knowledge Format, und du bekommst eine Website: links der Inhalt, in der Mitte die Seite, am Ende der Weg zur vorigen und zur nächsten Seite. Das Feld Über die Seite zeigt ihre Angaben und ihre Nachbarn im Graphen.",
         where: "Startseite|Bundles|Jede Seite",
         alt: "Ein Lesepult mit einem aufgeschlagenen Bündel Seiten",
+        rhinoAlt:
+          "Ein Nilpferd mit Zylinder liest in einer offenen Mappe auf einem hohen Stapel Ordner",
       },
       trust: {
         roof: "Vertrauen",
@@ -394,6 +396,8 @@ export const de: Texts = {
         text: "Eine Seite in OKF kann sagen, wer sie geschrieben und wer sie geprüft hat. Der Viewer macht daraus ein Abzeichen unter dem Titel: von Menschen geprüft, maschinell bestätigt oder ungeprüft. Es zählt nur eine Prüfung nach der letzten Änderung. Der Viewer versteckt deswegen nie eine Seite; er sorgt nur dafür, dass du es siehst.",
         where: "Unter jedem Titel|Über die Seite|Suchfilter",
         alt: "Ein Stapel weißer Seiten in einer Ablage aus Stahl, daneben ein Stempel aus Walnuss auf einem einzelnen Blatt",
+        rhinoAlt:
+          "Ein Nilpferd mit Zylinder stempelt ein Blatt, daneben ein Stapel geprüfter Seiten",
       },
       find: {
         roof: "Finden",
@@ -401,6 +405,8 @@ export const de: Texts = {
         text: "Eine Suche über alle Bundles, in Titel, Beschreibung, Tags und Text, eingegrenzt nach Typ, Status, Vertrauen und Prüftermin. Die Tag-Wolke zeigt, worum es in einer Sammlung geht, und der Graph, wie ihre Seiten zusammenhängen.",
         where: "Suche|Tags|Typen|Graph",
         alt: "Ein leerer Ordner aus Stahl mit einem Reiter aus Walnuss",
+        rhinoAlt:
+          "Ein Nilpferd mit Zylinder in einer großen Bibliothek mit Regalen bis zur Decke",
       },
       sources: {
         roof: "Quellen",
@@ -408,6 +414,8 @@ export const de: Texts = {
         text: "Bundles kommen aus einem Verzeichnis, einer Zip-Datei oder einem Git-Repository, auch einem privaten. Der Viewer schaut jede Minute nach Änderungen und hält seinen Index von selbst aktuell. Der Token eines privaten Repositorys kommt nie in den Browser.",
         where: "Einstellungen|Quellen|Ordner",
         alt: "Verbundene Rohre aus Stahl mit einem Ventil",
+        rhinoAlt:
+          "Ein Nilpferd mit Zylinder schiebt einen Handkarren voller Pakete und Papierbündel",
       },
       agents: {
         roof: "Agenten",
@@ -415,13 +423,16 @@ export const de: Texts = {
         text: "KI-Agenten lesen dieselben Seiten über das Model Context Protocol, mit derselben Suche und denselben Vertrauensstufen. Findet ein Agent einen Fehler, hinterlässt er einen Kommentar wie ein Mensch, und sein Name steht daneben. Eine Seite ändert er nie.",
         where: "MCP|agents.md|llms.txt",
         alt: "Ein kleiner Karteischrank aus Walnuss mit einer offenen Schublade, darauf ein Gehirn aus gebürstetem Stahl",
+        rhinoAlt:
+          "Ein Nilpferd mit Zylinder und ein kleiner Roboter aus Messing lesen zusammen ein Buch",
       },
       layout: {
         roof: "Layout",
         title: "Mach es zu deinem",
-        text: "Der Viewer bringt zwei Layouts mit: OKF in den Farben von okf.md und das verspielte Playground. Soll es anders sein? Der Editor baut dein eigenes aus Farben, Schriften, Ecken, Abzeichen, Knöpfen und dem Namen im Kopf.",
+        text: "Der Viewer bringt drei Layouts mit: OKF in den Farben von okf.md, das verspielte Playground und Rhino mit dem Nilpferd. Soll es anders sein? Der Editor baut dein eigenes aus Farben, Schriften, Ecken, Abzeichen, Knöpfen und dem Namen im Kopf.",
         where: "Einstellungen|Layout",
         alt: "Ein Fächer aus Farbmustern auf einem Ständer aus Walnuss",
+        rhinoAlt: "Ein Nilpferd mit Zylinder zeigt auf ein Layout auf einem großen Bildschirm",
       },
     },
     allTitle: "Alles, was er kann",
@@ -466,7 +477,7 @@ export const de: Texts = {
       look: {
         title: "Aussehen und Betrieb",
         items:
-          "Zwei Layouts: OKF und Playground|Editor: eigene Farben, Schriften, Ecken, Abzeichen, Knöpfe und Sicherheitshinweise|Eigene Wahl: wer ein Konto hat, wählt ein Layout für sich|Läuft überall: auf deinem Rechner mit Node.js oder auf einem Server mit Docker|Tägliche Sicherung: Teil der Docker-Einrichtung für einen Server",
+          "Drei Layouts: OKF, Playground und Rhino|Editor: eigene Farben, Schriften, Ecken, Abzeichen, Knöpfe und Sicherheitshinweise|Eigene Wahl: wer ein Konto hat, wählt ein Layout für sich|Läuft überall: auf deinem Rechner mit Node.js oder auf einem Server mit Docker|Tägliche Sicherung: Teil der Docker-Einrichtung für einen Server",
       },
     },
     connect: {
@@ -503,6 +514,7 @@ export const de: Texts = {
     about: "Über diesen Viewer",
     endAlt:
       "Ein Stapel weißer Seiten, kreuzweise mit Bändern aus Stahl verschnürt, auf Walnuss",
+    endRhinoAlt: "Ein Nilpferd mit Zylinder schnippt mit den Fingern und lacht",
   },
   pluginPage: {
     live: "Zugriff auf aktuelle Inhalte",

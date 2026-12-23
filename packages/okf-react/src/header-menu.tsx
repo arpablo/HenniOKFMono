@@ -234,7 +234,7 @@ export function HeaderMenu({
         <nav
           id="menu-narrow"
           aria-label={labels.mainMenu}
-          className="absolute top-full right-0 left-0 z-50 border-b border-okf-line bg-okf-canvas shadow-lg md:hidden"
+          className="okf-menu-panel absolute top-full right-0 left-0 z-50 border-b border-okf-line bg-okf-canvas shadow-lg md:hidden"
         >
           <ul className="mx-auto flex max-w-okf-page flex-col px-6 py-2 text-base">
             {items.map((p) =>

@@ -673,6 +673,8 @@ export const okfDe: OkfLabels = {
       okf: "Hell und technisch mit einem blauen Akzent, in der Art von okf.md. Die Vorgabe.",
       playful:
         "Modern und verspielt: runde Karten, die sich heben, warme Akzente neben dem Blau und eigene Illustrationen.",
+      rhino:
+        "Warm und wie auf einer Bühne: Pergament und Rost, Titel mit Serifen, dunkle Bühnen und das Nilpferd mit dem Zylinder auf eigenen Bildern.",
     },
     custom: "Eigene Variante",
     base: "Vorlage",

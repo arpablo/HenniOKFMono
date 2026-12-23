@@ -6,11 +6,12 @@ import { FONT_KEYS, font } from "./fonts";
  * The style variants of an application. Exactly one applies at a time, for
  * the whole application.
  *
- * Two variants are shipped. OKF is the state of the tokens of the
+ * Three variants are shipped. OKF is the state of the tokens of the
  * components (`--color-okf-*`, `--font-okf-*`, `--radius-okf*`) without
  * anything set. Playground keeps the blue of OKF and adds round forms,
  * warm accents and the illustrations an application shows only under it
- * (`[data-style="playful"]`). A custom variant is a base (the shipped one) and the values that
+ * (`[data-style="playful"]`). Rhino is parchment, rust and dark stages with
+ * titles in a serif and pictures of its own (`[data-style="rhino"]`). A custom variant is a base (the shipped one) and the values that
  * differ from it; it acts as variables and attributes on the element
  * `html`.
  *
@@ -52,6 +53,12 @@ export const STYLES = [
     name: "Playground",
     base: { headingWeight: 700, radius: 24 },
     presets: { buttonShape: "pill" } as Presets,
+  },
+  {
+    id: "rhino",
+    name: "Rhino",
+    base: { headingWeight: 400, radius: 20 },
+    presets: { buttonShape: "pill", header: HEADER_PARTS } as Presets,
   },
 ] as const;
 

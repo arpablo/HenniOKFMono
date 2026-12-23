@@ -114,8 +114,9 @@ it.
    what a guest sees. With a key it can also read and write comments.
 6. **Who sees a new bundle?** Everyone who reaches the viewer (default), or
    only the admins until one of them releases it.
-7. **Which look?** \`okf\`, light and technical (default), or \`playful\`,
-   called Playground, with round cards and illustrations. The admin can
+7. **Which look?** \`okf\`, light and technical (default), \`playful\`,
+   called Playground, with round cards and illustrations, or \`rhino\`,
+   with parchment, dark stages and a hippo in a top hat. The admin can
    change it later and make a look of their own.
 
 These features need no question. They are always there: folders, search,
@@ -153,7 +154,7 @@ differ from the default, and always the setup token.
 | semantic search on | \`OKF_EMBEDDING_MODEL=multilingual-e5-small\` |
 | agents read without a key | \`OKF_MCP_PUBLIC=true\` |
 | new bundles only for admins | \`OKF_VISIBILITY_STRICT=true\` |
-| the look Playground | \`OKF_STYLE=playful\` |
+| the look Playground or Rhino | \`OKF_STYLE=playful\` or \`OKF_STYLE=rhino\` |
 | another port, such as 3383 | \`PORT=3383\` and \`OKF_URL=http://localhost:3383\` |
 
 This command adds the setup token without showing it. Run it in the folder

@@ -17,7 +17,7 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 export default async function Page({ searchParams }: Props) {
   await ensureInstance();
   const { t } = await getTexts();
-  // Under Playground an illustration stands beside the form.
+  // Under Playground and Rhino a picture stands beside the form.
   return (
     <div className="okf-play-auth">
       <PlayArt name="sign-in" />

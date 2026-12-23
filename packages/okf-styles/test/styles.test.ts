@@ -36,9 +36,9 @@ const HERE = fileURLToPath(new URL(".", import.meta.url));
 const DEFAULTS = { title: "Handbook", footer: "Read with care." };
 
 describe("the shipped variants", () => {
-  it("are OKF, the default, and Playground", () => {
-    expect(STYLES.map((s) => s.id)).toEqual(["okf", "playful"]);
-    expect(STYLES.map((s) => s.name)).toEqual(["OKF", "Playground"]);
+  it("are OKF, the default, Playground and Rhino", () => {
+    expect(STYLES.map((s) => s.id)).toEqual(["okf", "playful", "rhino"]);
+    expect(STYLES.map((s) => s.name)).toEqual(["OKF", "Playground", "Rhino"]);
     expect(DEFAULT_STYLE).toBe("okf");
   });
 
@@ -186,6 +186,10 @@ describe("from values to CSS", () => {
     expect(styleAttributes("playful")).toEqual({ "data-button-shape": "pill" });
     expect(styleAttributes("playful", { buttonShape: "radius" })).toEqual({
       "data-button-shape": "radius",
+    });
+    expect(styleAttributes("rhino")).toEqual({
+      "data-button-shape": "pill",
+      "data-header": "ground text muted accent",
     });
   });
 

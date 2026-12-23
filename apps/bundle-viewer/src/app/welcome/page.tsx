@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import { baseAddress } from "@okfmono/okf-next/contract";
 import { CopyPrompt } from "../../components/copy-prompt";
+import { RhinoStart, StyledPhoto } from "../../components/play-art";
 import { WelcomeMotion } from "../../components/welcome-motion";
 import { getTexts } from "../../i18n/server";
 import { CONNECT_PATH, connectPrompt } from "../../lib/connect-guide";
@@ -175,6 +176,8 @@ export default async function Welcome() {
         </div>
       </section>
 
+      <RhinoStart />
+
       <div className="welcome-band" aria-hidden="true">
         {[0, 1].map((copy) => (
           <ul key={copy} className="welcome-band__row">
@@ -252,9 +255,11 @@ export default async function Welcome() {
               aria-labelledby={`welcome-${c.id}-title`}
             >
               <div className="welcome-frame" data-welcome-appear data-welcome-light>
-                <img
+                <StyledPhoto
                   src={c.image}
+                  rhino={c.rhino}
                   alt={text.alt}
+                  rhinoAlt={text.rhinoAlt}
                   width={720}
                   height={480}
                   loading="lazy"
@@ -336,7 +341,15 @@ export default async function Welcome() {
 
       <section className="welcome-end" aria-labelledby="welcome-end-title">
         <div className="welcome-end__image" data-welcome-appear>
-          <img src={END_IMAGE} alt={w.endAlt} width={720} height={480} loading="lazy" />
+          <StyledPhoto
+            src={END_IMAGE}
+            rhino="end"
+            alt={w.endAlt}
+            rhinoAlt={w.endRhinoAlt}
+            width={720}
+            height={480}
+            loading="lazy"
+          />
         </div>
         <div className="welcome-end__text" data-welcome-appear>
           <h2 id="welcome-end-title" className="welcome-h2">

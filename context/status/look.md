@@ -16,6 +16,16 @@ and frames. Values `badgeShape`, `badgeFill`, `badgeCase`, `buttonShape`,
 attributes `data-badge-*` and `data-button-shape` with their rules in
 `variants.css`; a badge carries its colour in `--okf-badge-tone`.
 
+## 2026-12-23: the third layout, Rhino
+
+A third shipped style variant, Rhino (`rhino`), stands in `STYLES` with
+its token block in `variants.css` (decision 131, determination JU). Its
+rules lie in `apps/bundle-viewer/src/app/rhino.css`: parchment, dark
+stages as heads, titles in a serif. Its pictures lie in
+`apps/bundle-viewer/public/rhino/` and appear through `PlayArt`,
+`StyledPhoto` and `RhinoStart`. Open: looked at in Chromium only, and
+`manuals/okf-ui-components` shows no pictures of it.
+
 ## 2026-12-19: the second layout, Playground
 
 A second shipped style variant, Playground (`playful`), stands beside OKF

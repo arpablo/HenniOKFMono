@@ -9,7 +9,7 @@
  *
  * The shipped variant OKF is the state of the tokens of the components
  * without any attribute; it applies without JavaScript. Playground sets
- * its tokens under `[data-style="playful"]`. A
+ * its tokens under `[data-style="playful"]`, Rhino under `[data-style="rhino"]`. A
  * custom variant sets its values as variables and attributes on `html`,
  * which `/style.js` writes before the first paint; the rules for those
  * attributes stand here.
@@ -97,11 +97,56 @@
 }
 
 /*
+ * Rhino: parchment, ink of a warm brown and rust, a dark header, and titles
+ * in a serif of the system. The colours of its dark stages
+ * (`--color-okf-rhino-*`) serve only the rules an application keeps for this
+ * variant; the components never read them.
+ */
+[data-style="rhino"] {
+  --color-okf-canvas: #fbf4e6;
+  --color-okf-surface: #f1e6d1;
+  --color-okf-line: #dccaa8;
+  --color-okf-ink: #2a1e16;
+  --color-okf-text: #46362a;
+  --color-okf-muted: #6a5443;
+  --color-okf-faint: #927b64;
+  --color-okf-accent: #9b4a26;
+  --color-okf-accent-hover: #7d3a1b;
+  --color-okf-accent-soft: #f3dfc9;
+  --color-okf-code: #1b140e;
+  --color-okf-code-ink: #fbf4e6;
+  --color-okf-human: #3a6335;
+  --color-okf-machine: #2f5b70;
+  --color-okf-unverified: #6a5443;
+  --color-okf-lifecycle: #80560f;
+  --color-okf-error: #a12a1c;
+  --color-okf-warning: #80560f;
+  --color-okf-info: #6a5443;
+  --color-okf-header: #1b140e;
+  --color-okf-header-ink: #fbf4e6;
+  --color-okf-header-muted: #dcc49c;
+  --color-okf-header-accent: #f6c48f;
+  --color-okf-rhino-night: #1b140e;
+  --color-okf-rhino-cream: #fbf4e6;
+  --color-okf-rhino-sand: #dcc49c;
+  --color-okf-rhino-gold: #f6c48f;
+  --color-okf-rhino-rust: #c96a3b;
+  --color-okf-rhino-blue: #24404f;
+  --font-okf-display: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+  --font-okf-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-okf-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --radius-okf-sm: 0.4375rem;
+  --radius-okf: 0.8125rem;
+  --radius-okf-lg: 1.25rem;
+  --leading-okf-body: 1.7;
+}
+
+/*
  * The colours of the header. A variant names in `data-header` on `html` the
  * parts it colours through `--color-okf-header*` (style.ts); only for those
  * a rule applies. The element of the header has the class
  * `okf-shell-header`. What opens below the header (the suggestions of the
- * search field, the panel of the account menu) and the search field itself
+ * search field, the menus, the panel of the account menu) and the search field itself
  * stand on the page ground and are left out.
  */
 :root[data-header~="ground"] .okf-shell-header {
@@ -115,6 +160,8 @@
   :is(a, button, summary, span):not(
     .okf-search-field *,
     .okf-account-menu__panel *,
+    .okf-menu-group-bar__list *,
+    .okf-menu-panel *,
     .text-okf-muted,
     [aria-pressed="true"]
   ) {
@@ -125,12 +172,22 @@
 }
 :root[data-header~="muted"]
   .okf-shell-header
-  .text-okf-muted:not(.okf-search-field *, .okf-account-menu__panel *) {
+  .text-okf-muted:not(
+    .okf-search-field *,
+    .okf-account-menu__panel *,
+    .okf-menu-group-bar__list *,
+    .okf-menu-panel *
+  ) {
   color: var(--color-okf-header-muted);
 }
 :root[data-header~="accent"]
   .okf-shell-header
-  :is(a, button, summary):not(.okf-search-field *, .okf-account-menu__panel *):hover,
+  :is(a, button, summary):not(
+    .okf-search-field *,
+    .okf-account-menu__panel *,
+    .okf-menu-group-bar__list *,
+    .okf-menu-panel *
+  ):hover,
 :root[data-header~="accent"] .okf-shell-header [aria-pressed="true"] {
   color: var(--color-okf-header-accent);
 }

@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: Components of the viewer
-description: "The components that belong to the OKF Viewer alone and live in its own folder. The tiles and heads of the start page, the start page of a bundle, the reading page, the search of the header, the plugins and the illustrations of Playground."
+description: "The components that belong to the OKF Viewer alone and live in its own folder. The tiles and heads of the start page, the start page of a bundle, the reading page, the search of the header, the plugins and the pictures of Playground and Rhino."
 tags: [components, bundle-viewer, reference]
 generated: { by: claude-code/2.1.353, at: "2026-12-20T17:00:00Z" }
 ---
@@ -91,11 +91,16 @@ Around it stand a few helpers.
 | `SharePlugin` | `plugin-install.tsx`, client | sharing the current link of a plugin |
 | `PluginAccess` | `plugin-access.tsx` | the MCP requirements of a download |
 
-# Playground and the welcome page
+# Playground, Rhino and the welcome page
 
-**`PlayArt`** (`play-art.tsx`) renders one illustration of Playground by
-its `name`. It is hidden in every other variant
-([Style variants](style-variants.md)).
+**`PlayArt`** (`play-art.tsx`) renders the picture of one place by
+its `name`, one for Playground and one for Rhino. Each is hidden in every
+other variant ([Style variants](style-variants.md)).
+
+**`StyledPhoto`** (`play-art.tsx`) renders a photo of the viewer and the
+picture that takes its place under Rhino, each with its own alternative
+text. **`RhinoStart`** shows the hippo at the start of a race below the
+stage of the welcome page, only under Rhino.
 
 **`WelcomeMotion`** (`welcome-motion.tsx`, client) gives the welcome page
 its motion. Chapters appear while scrolling, images shift slightly, a bar
