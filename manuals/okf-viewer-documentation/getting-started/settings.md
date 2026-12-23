@@ -44,7 +44,7 @@ guess.
 | `OKF_REFRESH_SECONDS` | how often the viewer looks for changed sources; 60 by default, at least 5 |
 | `OKF_VISIBILITY_STRICT` | `true` makes the viewer strict: a new bundle is seen by the admins only until an admin releases it. Otherwise a new bundle is seen by everyone until an admin hides it |
 | `OKF_EXTENSIONS` | the extensions that are on until the admin switches one: names from `maps`, `skills`, `hazards`, `embeds` and `scp`, separated by commas, or `none`. Without it all five are on |
-| `OKF_STYLE` | the style variant while the admin has chosen none: `okf`, `playful` for Playground, or the name of a custom variant |
+| `OKF_STYLE` | the style variant while the admin has chosen none: `okf`, `playful` for Playground, `rhino` for Rhino, or the name of a custom variant |
 | `OKF_SOURCE_...` | the token of a private Git source, named in the source; never written into the library |
 
 # Where the settings stand

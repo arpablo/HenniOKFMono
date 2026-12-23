@@ -47,7 +47,7 @@ test.describe("the page", () => {
     await expect(page.locator("h1")).toContainText("Welcome to the OKF Viewer");
     await expect(page.locator("article.welcome-chapter")).toHaveCount(6);
     await expect(page.locator(".welcome-facts li")).toHaveCount(3);
-    for (const img of await page.locator(".welcome img").all()) {
+    for (const img of await page.locator(".welcome img:visible").all()) {
       await img.scrollIntoViewIfNeeded();
       await expect
         .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth))
@@ -56,6 +56,23 @@ test.describe("the page", () => {
     await expect(
       page.locator(".welcome-end").getByRole("link", { name: "About this viewer" }),
     ).toHaveAttribute("href", "/about");
+    await accessible(page);
+  });
+
+  test("under Rhino its own pictures take the place of the photos", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/welcome");
+    await expect(page.locator(".welcome img:visible")).toHaveCount(7);
+    await page.evaluate(() => document.documentElement.setAttribute("data-style", "rhino"));
+    // One per chapter, the end, and the start below the stage.
+    await expect(page.locator(".welcome img:visible")).toHaveCount(8);
+    for (const img of await page.locator(".welcome img:visible").all()) {
+      await expect(img).toHaveAttribute("src", /^\/rhino\//);
+      await img.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth))
+        .toBeGreaterThan(0);
+    }
     await accessible(page);
   });
 

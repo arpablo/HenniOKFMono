@@ -1,7 +1,7 @@
 ---
 okf_version: "0.3"
 title: UI components of the OKF Viewer
-description: "A reference of the React components the OKF Viewer is built from. What each one shows, the props it takes, the classes it carries, and how the style variants OKF and Playground give the same markup two looks."
+description: "A reference of the React components the OKF Viewer is built from. What each one shows, the props it takes, the classes it carries, and how the style variants OKF, Playground and Rhino give the same markup three looks."
 license: Apache-2.0
 ---
 
@@ -27,7 +27,7 @@ running viewer, once in the style variant OKF and once in Playground.
 
 * [Overview](overview.md) - How the components are organised, how they get their data and their words, which run in the browser, and why there is no component library.
 * [Style sheet and tokens](styling.md) - The shared style sheet for Tailwind CSS 4, its tokens named okf, and the rules for the class names okf-*.
-* [Style variants](style-variants.md) - How OKF, Playground and custom variants restyle the same markup through tokens, attributes on html and rules of their own.
+* [Style variants](style-variants.md) - How OKF, Playground, Rhino and custom variants restyle the same markup through tokens, attributes on html and rules of their own.
 
 # The components
 

@@ -694,6 +694,10 @@
     color: var(--color-okf-accent);
   }
 
+  /* The open menu on a narrow screen: on the page ground, whatever the header has. */
+  .okf-menu-panel {
+    color: var(--color-okf-text);
+  }
   .okf-menu-group {
     padding: 0.5rem 0;
   }

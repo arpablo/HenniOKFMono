@@ -336,7 +336,7 @@ test.describe("as a user", () => {
   });
 
   test("chooses a layout for itself, which others do not see", async ({ page, browser }) => {
-    // Two variants are shipped; the admin adds one to choose.
+    // Three variants are shipped; the admin adds one to choose.
     const admin = await browser.newContext({ storageState: AS_ADMIN });
     const night = { name: "Night", base: "okf", values: { footer: "Read at night." } };
     expect((await admin.request.put("/api/styles/night", { data: night })).status()).toBe(200);
@@ -351,7 +351,7 @@ test.describe("as a user", () => {
       .click();
     await expect(page).toHaveURL(/\/layout$/);
     await expect(page.locator("h1")).toHaveText("Layout");
-    await expect(page.locator("[data-style-card]")).toHaveCount(3);
+    await expect(page.locator("[data-style-card]")).toHaveCount(4);
     await page.locator('[data-style-card="night"] label').click();
     await page.getByRole("button", { name: /^Use for me/ }).click();
     await expect(page.getByRole("status").first()).toContainText("Your choice");

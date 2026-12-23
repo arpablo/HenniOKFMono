@@ -169,6 +169,7 @@ repository is looked up here.
 | 128 | A skill for building applications | [repository](decisions/repository.md) |
 | 129 | Building with an agent in the tutorial | [documents](decisions/documents.md) |
 | 130 | Better skills for bundles | [agents](decisions/agents.md) |
+| 131 | A third layout, Rhino | [look](decisions/look.md) |
 
 ## Determined by Claude, confirmed
 
@@ -436,6 +437,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | JR | The skill `okf-app-building` | [repository](decisions/repository.md) |
 | JS | Steps 6 and 7 of the tutorial | [documents](decisions/documents.md) |
 | JT | The skills for bundles | [agents](decisions/agents.md) |
+| JU | Rhino as a shipped style variant | [look](decisions/look.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

@@ -3,13 +3,14 @@ type: Guide
 title: Layout and style
 description: Choosing the style variant for everyone, and making one of your own.
 tags: [admins, layout, style, editor]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T17:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-23T09:15:00Z" }
 ---
 
 # The look of your library
 
-The viewer ships two looks. OKF is calm and technical. Playground is
-modern and playful, with illustrations of its own. If your library should
+The viewer ships three looks. OKF is calm and technical. Playground is
+modern and playful, with illustrations of its own. Rhino is warm and
+theatrical, with a painted hippo in a top hat. If your library should
 look like your organisation, make a variant of your own in the editor,
 with your colours, fonts and name.
 
@@ -24,8 +25,9 @@ page, for everyone.
 | --- | --- |
 | OKF | light and technical with one blue accent, in the manner of okf.md; the default |
 | Playground | modern and playful, round cards that lift, warm accents beside the blue and illustrations of its own |
+| Rhino | parchment and rust, titles in a serif, dark heads and a painted hippo in a top hat |
 
-The viewer ships these two variants. Every other variant is one of your
+The viewer ships these three variants. Every other variant is one of your
 own, made in the editor below.
 
 Playground keeps the pages of OKF and changes how they look. The heads of
@@ -38,8 +40,14 @@ folder tile still shows the image set for the folder, else the folder
 photo. A browser that asks for less motion gets the variant without its
 movements.
 
+Rhino gives the start page, a folder and a bundle a dark head. The hippo
+stands in a library on the start page and reads a folder on a folder page.
+It also appears on the welcome page, on the tiles of the settings, at the
+sign in, in an empty folder, on a page that does not exist and on a search
+without hits. The images of bundles and folders stay as they are.
+
 Until a variant is chosen, `OKF_STYLE` of the installation applies, such as `OKF_STYLE=playful`
-for Playground.
+for Playground or `OKF_STYLE=rhino` for Rhino.
 
 Every user may choose a variant of yours for themselves
 ([Your own layout](../users/layout.md)). It then applies only in their
@@ -70,7 +78,7 @@ a frame. Its text can stand in capitals. The same tab sets the colours of
 human-reviewed, machine-confirmed, unverified and the status of a page,
 each with its contrast on the page ground. Machine-confirmed follows the
 accent until it has a colour of its own. Buttons follow the corner radius,
-or become a pill or square. In Playground they are a pill unless you
+or become a pill or square. In Playground and Rhino they are a pill unless you
 choose otherwise. The colour of lines and frames stands with the areas on
 the tab **Colours**.
 

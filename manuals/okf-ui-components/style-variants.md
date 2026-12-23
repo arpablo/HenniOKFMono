@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Style variants
-description: "How the style variants OKF and Playground, and the custom variants of an admin, give the same markup different looks through tokens, attributes on the element html and rules of their own."
-tags: [components, css, style-variants, playground, theming]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T17:00:00Z" }
+description: "How the style variants OKF, Playground and Rhino, and the custom variants of an admin, give the same markup different looks through tokens, attributes on the element html and rules of their own."
+tags: [components, css, style-variants, playground, rhino, theming]
+generated: { by: claude-code/2.1.353, at: "2026-12-23T09:15:00Z" }
 ---
 
 # One markup, several looks
@@ -23,7 +23,7 @@ A variant reaches the components in three ways.
 | --- | --- | --- |
 | Tokens | `--color-okf-*`, `--font-okf-*`, `--radius-okf*`, `--leading-okf-body` under `[data-style="…"]` | colours, fonts, corners and line height of every component |
 | Attributes on `html` | `data-hazard-form`, `data-hazards-collapsible`, `data-notice-sign`, `data-header`, `data-heading-weight`, `data-badge-shape`, `data-badge-fill`, `data-badge-case`, `data-button-shape` | settings that a token cannot express, such as the form of a safety message or of a badge |
-| Rules of their own | a style sheet of the application under `[data-style="…"]` | the layout of single pages, as Playground does |
+| Rules of their own | a style sheet of the application under `[data-style="…"]` | the layout of single pages, as Playground and Rhino do |
 
 # The shipped variants
 
@@ -31,6 +31,7 @@ A variant reaches the components in three ways.
 | --- | --- | --- |
 | OKF | `okf`, or no attribute | the tokens of `styles.css` as they are. It applies without JavaScript. |
 | Playground | `playful` | the blue of OKF on a ground with a breath of lavender, softer lines, heavier headings, large radii, warm accents and its own illustrations |
+| Rhino | `rhino` | parchment, warm brown ink and rust, a dark header, titles in a serif of the system and painted pictures of a hippo in a top hat |
 
 The variant OKF stands once more in
 `packages/okf-styles/src/variants.css` under `[data-style="okf"]`. That
@@ -41,7 +42,9 @@ Playground sets its tokens in the same file under
 `[data-style="playful"]`. It adds four accents beside the blue,
 `--color-okf-play-coral`, `--color-okf-play-sun`,
 `--color-okf-play-mint` and `--color-okf-play-lilac`. The components
-never read them. Only the rules that the viewer keeps for Playground do.
+never read them. Only the rules that the viewer keeps for Playground do. Rhino works the
+same way under `[data-style="rhino"]`, with the colours of its dark heads
+as `--color-okf-rhino-*`. It presets all four parts of the header.
 
 # How Playground restyles the viewer
 
@@ -68,6 +71,21 @@ loads lazily the browser does not fetch it.
 
 Playground also reduces its motion when the reader asks for it with
 `prefers-reduced-motion`.
+
+# How Rhino restyles the viewer
+
+The rules of Rhino stand in `apps/bundle-viewer/src/app/rhino.css`, every
+one under `:root[data-style="rhino"]`. Its heads are dark stages. Inside a
+stage the rules set the tokens `--color-okf-*` again, so every part there
+turns light on dark without a rule of its own. A colour of a custom
+variant on the base Rhino therefore acts on the page and leaves the
+stages alone.
+
+Its pictures lie in `public/rhino/`. `PlayArt` renders the picture of
+Rhino beside the illustration of Playground, with the class
+`okf-rhino-art`. `StyledPhoto` puts a picture of Rhino in the place of a
+photo on the welcome page and on the tiles of the settings. Both are
+hidden outside Rhino and load lazily.
 
 # Side by side
 
@@ -117,4 +135,4 @@ the attribute `data-shell`.
 - Every colour that carries text should keep a contrast of at least
   4.5:1. The editor names the contrast of a colour on its ground.
 - A component reads only the tokens `okf`, never a token of one variant.
-- A new page or component should be checked in OKF and in Playground.
+- A new page or component should be checked in OKF, in Playground and in Rhino.

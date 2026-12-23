@@ -111,6 +111,11 @@ On 2026-12-06:
     beside the current one, which stays the default and unchanged. This
     relaxes the "one layout" of decision 96 for exactly this variant.
     Determination ID.
+131. **A third layout, Rhino** (2026-12-23). The user asked for a new
+    layout named Rhino with the look and the pictures of an animal in a
+    top hat from another application of his, and for more such pictures
+    where needed. He allowed the existing pictures in this public
+    repository. Determination JU.
 
 ## Determined by Claude, confirmed
 
@@ -350,3 +355,15 @@ Confirmed with decision 38 (2026-12-08):
   The tab Colours got the colour of lines and frames. Machine-confirmed
   follows the accent until it has its own value. Everything is tokens and
   attributes on `html` (decision 107), no new class.
+- **JU. Rhino as a shipped style variant** (2026-12-23, unconfirmed).
+  Decision 131 follows determination ID: `rhino` is a third entry of
+  `STYLES`, beside OKF, which stays the default, and Playground. Its rules
+  stand in `apps/bundle-viewer/src/app/rhino.css`, its 21 pictures in
+  `public/rhino/`; eleven show scenes generated with Magnific from the
+  picture of the user as reference. Titles take a serif of the system, so
+  no font is added. The hippo also replaces the photos of the welcome page
+  and of the tiles of the settings. A folder tile keeps its image or the
+  photo of a folder (decision 97). The name in the header gets the head of
+  the hippo as its mark, the icon of the browser tab stays. The colours of
+  a header no longer act inside its open menus, which stand on the page
+  ground; this holds for every custom variant.

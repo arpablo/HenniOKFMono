@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-23
+* **Update**: [Style variants](style-variants.md) describes the third shipped variant, Rhino. [Components of the viewer](viewer-components.md) names `StyledPhoto` and `RhinoStart`.
+
 ## 2026-12-22
 * **Update**: [Reading a page](reading.md) describes `RelatedPages`.
 * **Update**: [Accounts and settings](accounts-and-settings.md) names the `DescriptionForm` of a folder.

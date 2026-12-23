@@ -91,12 +91,14 @@ The viewer keeps no reading history (decision 104). `src/lib/instance.ts`
 drops the tables of the former history; `apps/bundle-viewer/e2e/reading-tools.spec.ts`
 checks that none is offered.
 
-The token blocks of the variants OKF and Playground and the rules for the attributes of a custom variant live in `packages/okf-styles/src/variants.css`.
+The token blocks of the variants OKF, Playground and Rhino and the rules for the attributes of a custom variant live in `packages/okf-styles/src/variants.css`.
 
 `src/app/playful.css` holds the rules of the variant Playground, all under
 `[data-style="playful"]`, and `src/components/play-art.tsx` the component
 `PlayArt` for its illustrations in `public/play/`, hidden in every other
-variant.
+variant. `src/app/rhino.css` holds the rules of the variant Rhino under
+`[data-style="rhino"]`; its pictures in `public/rhino/` come from `PlayArt`,
+`StyledPhoto` and `RhinoStart` in the same module.
 
 The viewer stores the featured selection through `src/lib/featured.ts`. `src/app/settings/featured-action.ts` holds `chooseFeatured()` for Settings and `toggleFeatured()` for the button on the start page of a bundle.
 The settings form and home banner use `src/components/feature-settings.tsx`

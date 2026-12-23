@@ -110,6 +110,6 @@ classes `okf-*` like any other element.
    `packages/okf-react/src/styles.css`, reading only the tokens `okf`.
    `tests/styles.test.ts` compiles the style sheet.
 5. For a module of the package, add its line to `exports`.
-6. Check it in both shipped variants, OKF and Playground. The browser tests
+6. Check it in the shipped variants OKF, Playground and Rhino. The browser tests
    in `apps/bundle-viewer/e2e/` run axe with the rules of WCAG 2.1 AA on
    every page.

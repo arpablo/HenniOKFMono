@@ -28,7 +28,7 @@ test.describe("admin settings on a phone", () => {
     await page.setViewportSize({ width: 756, height: 1000 });
     await page.goto("/settings");
     const entry = page.locator("[data-settings-tile]").first();
-    const photo = entry.locator("img");
+    const photo = entry.locator("img:visible");
     await expect(photo).toBeVisible();
     const [box, whole] = [await photo.boundingBox(), await entry.boundingBox()];
     expect(box!.width).toBeLessThanOrEqual(100);

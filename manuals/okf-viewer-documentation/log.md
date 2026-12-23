@@ -2,6 +2,7 @@
 
 ## 2026-12-23
 
+* **Update**: [Layout and style](admins/layout.md) describes the third shipped variant, Rhino, and [Settings](getting-started/settings.md) names `rhino` as a value of `OKF_STYLE`.
 * **Update**: before an approval the viewer names each skill without a description, or with one that is too long. [Skills as plugins](agents/plugins.md) says so.
 
 ## 2026-12-22

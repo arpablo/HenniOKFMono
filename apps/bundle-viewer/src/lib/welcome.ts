@@ -29,14 +29,14 @@ export const END_IMAGE = "/illustrations/bundle.webp";
  */
 export const TIERS = ["human-reviewed", "machine-confirmed", "unverified"] as const;
 
-/** The chapters in their order, each with the key of its texts and its image. */
+/** The chapters in their order, each with the key of its texts, its image and the one under Rhino. */
 export const CHAPTERS = [
-  { id: "read", image: `${IMAGES}/home.webp` },
-  { id: "trust", image: `${IMAGES}/trust.webp` },
-  { id: "find", image: "/illustrations/folder.webp" },
-  { id: "sources", image: "/settings/sources.webp" },
-  { id: "agents", image: `${IMAGES}/agents.webp` },
-  { id: "layout", image: "/settings/styles.webp" },
+  { id: "read", image: `${IMAGES}/home.webp`, rhino: "folders" },
+  { id: "trust", image: `${IMAGES}/trust.webp`, rhino: "trust" },
+  { id: "find", image: "/illustrations/folder.webp", rhino: "library" },
+  { id: "sources", image: "/settings/sources.webp", rhino: "sources" },
+  { id: "agents", image: `${IMAGES}/agents.webp`, rhino: "agents" },
+  { id: "layout", image: "/settings/styles.webp", rhino: "styles" },
 ] as const;
 
 /**
