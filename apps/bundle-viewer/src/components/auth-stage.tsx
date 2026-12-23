@@ -19,7 +19,7 @@ export async function AuthStage({ children }: { children: ReactNode }) {
         src="/illustrations/sign-in.webp"
         alt=""
         width={2000}
-        height={1131}
+        height={2000}
         loading="lazy"
         className="auth-stage__photo"
       />

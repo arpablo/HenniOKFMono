@@ -708,6 +708,24 @@ test("the sign-in shows the picture of the layout, and fits a phone", async ({ b
       .poll(() => shown.evaluate((e) => (e as HTMLImageElement).naturalWidth))
       .toBeGreaterThan(0);
     await accessible(page);
+    // The picture fills the stage behind the card, also in a window as high as wide.
+    for (const size of [
+      { width: 1280, height: 800 },
+      { width: 1221, height: 1112 },
+      { width: 768, height: 1024 },
+    ]) {
+      await page.setViewportSize(size);
+      const [stage, image, card] = await page.evaluate(() =>
+        [".auth-stage", ".auth-stage > img", ".auth-stage main"].map((s) => {
+          const all = [...document.querySelectorAll(s)].map((e) => e.getBoundingClientRect());
+          const box = all.find((b) => b.width > 0)!;
+          return { width: box.width, height: box.height, bottom: box.bottom };
+        }),
+      );
+      expect(image!.width).toBe(stage!.width);
+      expect(Math.abs(image!.height - stage!.height)).toBeLessThan(1);
+      expect(card!.bottom).toBeLessThan(image!.bottom);
+    }
     await page.setViewportSize({ width: 320, height: 640 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   }

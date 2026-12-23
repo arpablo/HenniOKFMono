@@ -21,7 +21,7 @@ const PLAY: Record<PlayArtName, Size> = {
   empty: [720, 720],
   "not-found": [720, 720],
   "search-none": [720, 720],
-  "sign-in": [2000, 1131],
+  "sign-in": [2000, 2000],
 };
 
 const RHINO: Record<PlayArtName, Size> = {
@@ -31,7 +31,7 @@ const RHINO: Record<PlayArtName, Size> = {
   empty: [720, 720],
   "not-found": [720, 720],
   "search-none": [720, 720],
-  "sign-in": [2000, 1131],
+  "sign-in": [2000, 2000],
 };
 
 export function PlayArt({ name }: { name: PlayArtName }) {

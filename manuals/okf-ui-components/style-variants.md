@@ -3,7 +3,7 @@ type: Guide
 title: Style variants
 description: "How the style variants OKF, Playground and Rhino, and the custom variants of an admin, give the same markup different looks through tokens, attributes on the element html and rules of their own."
 tags: [components, css, style-variants, playground, rhino, theming]
-generated: { by: claude-code/2.1.353, at: "2026-12-23T12:20:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-23T12:55:00Z" }
 ---
 
 # One markup, several looks
@@ -91,12 +91,13 @@ hidden outside Rhino and load lazily.
 
 The pages for signing in, signing up and a password stand in `AuthStage`
 of `apps/bundle-viewer/src/components/auth-stage.tsx`. It carries one
-picture per shipped variant, all 2000 pixels wide with their left half
-empty for the card. The rules in `apps/bundle-viewer/src/app/auth.css`
+picture per shipped variant. Each is a square of 2000 pixels with its
+subject at the bottom right and an empty ground at the left and above.
+Anchored at the bottom, it fills a wide window and an upright one. The rules in `apps/bundle-viewer/src/app/auth.css`
 show the one of the variant. OKF takes
 `public/illustrations/sign-in.webp`, the other two take `sign-in` of
-`PlayArt`. In a narrow or upright window the picture stands above the
-card.
+`PlayArt`. Below a width of 40rem, as on a phone, the picture stands
+above the card.
 
 # Side by side
 
