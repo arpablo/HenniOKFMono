@@ -50,6 +50,10 @@ The rules for entries and the list of all of them are in
 116. **The status page shows a build of the index** (2026-12-22). The user
     chose the row "New index" with the time it began over a page without
     it. It stands there only while a build runs.
+132. **The installation asks about the configuration in plain words**
+    (2026-12-23). The user asked that the agent of `/install.md` also asks
+    which settings to set, in simple words, and builds the `.env` from the
+    answers.
 
 ## Determined by Claude, confirmed
 
@@ -185,6 +189,15 @@ On 2026-12-08, confirmed with decision 47:
   admin switches one, as `OKF_STYLE` does for the look, and
   `npm run viewer` reads `apps/bundle-viewer/.env.local`. The setup token
   is written there without passing through the chat.
+- **JW. The questions of `/install.md` and other devices** (2026-12-23,
+  unconfirmed). Decision 132. The questions come in three groups, after an
+  offer to take the usual settings. Limits, the interval of refreshing, the
+  data directory, the captcha and the token of `/sync` are not asked, they
+  stand in a table for a user who brings them up. The user writes passwords
+  and tokens into the file, the agent only the name of the line. The
+  question about other devices needed a repair: the development server
+  refuses its scripts to other hosts, so `next.config.ts` hands the hosts of
+  `OKF_URL` and `OKF_TRUSTED_ORIGINS` to `allowedDevOrigins`.
 - **IY. The settings in five areas** (2026-12-22, the user chose the new
   page over the old one). Decision 115, priority 8. Library, People and access, Appearance, Extensions and
   System, as the plan names them. The featured bundle stands as a card

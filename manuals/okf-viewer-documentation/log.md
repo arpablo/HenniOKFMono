@@ -2,6 +2,7 @@
 
 ## 2026-12-23
 
+* **Update**: an AI that installs the viewer asks in plain words about devices, e-mail, private Git servers and new bundles too, and explains each line of the settings file. [Installing it in five minutes](getting-started/installing.md) says so, and [Settings](getting-started/settings.md) says what `OKF_TRUSTED_ORIGINS` does for another device with `npm run viewer`.
 * **Update**: the plugin releases have a tile of their own in the settings, and the page leads to each plugin and its skills. [Skills as plugins](agents/plugins.md) and [Agents and plugins](publishing/agents-and-plugins.md) say so.
 * **Update**: [Layout and style](admins/layout.md) describes the third shipped variant, Rhino, and [Settings](getting-started/settings.md) names `rhino` as a value of `OKF_STYLE`.
 * **Update**: before an approval the viewer names each skill without a description, or with one that is too long. [Skills as plugins](agents/plugins.md) says so.

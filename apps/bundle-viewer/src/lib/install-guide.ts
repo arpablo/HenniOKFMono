@@ -47,8 +47,9 @@ step 2 anyway and give the user the finished commands to run.
   answered the questions of step 2.
 - Ask before you install or update a program such as Node.js or Git, and
   before anything that needs administrator rights.
-- Never write a password, a token or an API key into the chat. The setup
-  token stays in the settings file, and you tell the user where it stands.
+- Never ask for a password, a token or an API key in the chat, and never
+  show one. You write its line into the settings file without the value,
+  and the user fills it in there. The setup token you generate in step 4.
 - Never delete or overwrite a folder you did not create.
 - When a step fails, show the message and look at "When something fails"
   before you try anything else.
@@ -84,18 +85,56 @@ Run these checks and show the user the result as a short table.
 
 # Step 2: ask the user
 
-Ask all of this together, with the defaults, so that "the defaults" is a
-complete answer. If your harness has a tool for questions with options, use
-it.
+The user need not know any setting. So:
 
-1. **Where?** The folder of the installation. Default: \`okf-viewer\` in the
-   home folder.
-2. **What should it show?**
+- **Ask about what they want to do, in everyday words.** Name no variable,
+  no file and no technical term, unless they use it first. The names in the
+  third column of step 4 are for you.
+- **Begin with the choice** "Shall I take the usual settings, or shall we go
+  through them? It is about ten short questions." With the usual settings
+  ask only questions 1 and 2.
+- **Ask in small groups**, as below, at most four questions at once. If your
+  harness has a tool for questions with options, use it. Name the default
+  first and say what it means for them.
+- **Leave out what an earlier answer settles.** Question 5 is only for a
+  viewer that other people use.
+- If the user is unsure, take the default and say that it can be changed
+  later.
+
+## What and where
+
+1. **"Where shall I put the viewer?"** Default: the folder \`okf-viewer\` in
+   the home folder.
+2. **"What should it show?"**
    - the examples and the documentation of the viewer (default),
    - bundles of their own: a folder with one bundle, a folder of several
      bundles, or a zip file. Ask for the path.
-3. **Which extensions?** All five are on by default. The admin can switch
-   each one later in the browser.
+3. **"Do you also want to show bundles from a private place on GitHub or
+   another Git server, one that needs a login?"** Default: no. Public ones
+   need no preparation. The admin adds both in the browser later.
+
+## Who uses it
+
+4. **"Do you open the viewer only on this computer, or also on your phone,
+   your tablet or other computers at home?"** Default: only on this computer.
+   Signing in works on another device only when you prepare it here.
+5. **"Will other people have an account? Then the viewer can send e-mail, so
+   that they can choose a new password themselves."** Default: no, the admin
+   creates the accounts and sets a new password. If yes, ask as well:
+   - "From which mailbox should it send?" You need its address and the name
+     and port of its mail server, which you can look up for a known provider.
+   - "Who may create an account? Only you, anyone after you agreed, or
+     anyone?" Default: only the admin.
+   - After "anyone after you agreed": "Which address should hear that
+     somebody is waiting?"
+6. **"When a new bundle comes in, may everybody who reaches the viewer read
+   it at once, or do you want to look at it first?"** Default: everybody.
+
+## What it can do
+
+7. **"Which of these extras do you want?"** All five are on by default. The
+   admin can switch each one later in the browser. Read out the second
+   column, not the name.
 
    | Name | What it brings |
    | --- | --- |
@@ -105,19 +144,25 @@ it.
    | \`embeds\` | a text written once and shown on several pages |
    | \`scp\` | pages with a lasting id, with their copies, translations and revisions (OKF Structured Concept Profile) |
 
-4. **Semantic search?** Off by default. Agents and readers then also find
-   pages that mean the same in other words or in another language. It
-   fetches a model of about 135 MB once from \`huggingface.co\`, runs on this
-   computer and needs about 1.3 GB of memory while it starts.
-5. **May agents read over MCP without a key?** Off by default, so an agent
-   needs the API key of an agent account. Without a key an agent only reads
-   what a guest sees. With a key it can also read and write comments.
-6. **Who sees a new bundle?** Everyone who reaches the viewer (default), or
-   only the admins until one of them releases it.
-7. **Which look?** \`okf\`, light and technical (default), \`playful\`,
-   called Playground, with round cards and illustrations, or \`rhino\`,
-   with parchment, dark stages and a hippo in a top hat. The admin can
-   change it later and make a look of their own.
+8. **"Should the search also find pages that say the same in other words or
+   in another language?"** Default: no. It fetches a model of about 135 MB
+   once from \`huggingface.co\`, runs on this computer and needs about 1.3 GB
+   of memory while it starts.
+9. **"May AI programs such as Claude Code read in the viewer without a key?"**
+   Default: no, each one gets a key from the admin. Without a key it reads
+   only what a visitor without an account sees. With a key it can also read
+   and write comments.
+10. **"Which look do you like?"**
+    - light and technical (default),
+    - Playground, with round cards and illustrations,
+    - Rhino, with parchment, dark stages and a hippo in a top hat.
+
+    The admin can change it later and make a look of their own.
+
+## Before you go on
+
+Repeat the answers in a short list in the words of the user, the defaults
+included, and ask whether that is right. Only then go on with step 3.
 
 These features need no question. They are always there: folders, search,
 tags, types, graph, trust badges, findings, comments, ratings, accounts with
@@ -125,9 +170,8 @@ passkeys, and the interface in English and German. Git sources, folders,
 and whether guests read comments or choose a look are set in the browser
 later.
 
-E-mail, signing up and a captcha matter only for a viewer other people use.
-If the user asks for that, or wants to serve the viewer to others, use
-Docker on a server and follow \`INSTALL.md\` of the repository instead.
+If the viewer should be reachable from the internet, use Docker on a server
+and follow \`INSTALL.md\` of the repository instead.
 
 # Step 3: fetch and install
 
@@ -145,24 +189,90 @@ compiler on Windows, macOS and Linux with an x64 or ARM processor.
 # Step 4: write the settings
 
 The settings stand in the file \`apps/bundle-viewer/.env.local\` of the
-installation, one per line. Git ignores it. Write only the lines that
-differ from the default, and always the setup token.
+installation, one \`NAME=value\` per line. Git ignores it. Build it from the
+answers:
 
-| Answer | Line |
-| --- | --- |
-| only some extensions | \`OKF_EXTENSIONS=maps,hazards\` with the names from question 3, or \`OKF_EXTENSIONS=none\` |
-| semantic search on | \`OKF_EMBEDDING_MODEL=multilingual-e5-small\` |
-| agents read without a key | \`OKF_MCP_PUBLIC=true\` |
-| new bundles only for admins | \`OKF_VISIBILITY_STRICT=true\` |
-| the look Playground or Rhino | \`OKF_STYLE=playful\` or \`OKF_STYLE=rhino\` |
-| another port, such as 3383 | \`PORT=3383\` and \`OKF_URL=http://localhost:3383\` |
+- Write only the lines of answers that differ from the default. With the
+  usual settings the file holds nothing but the setup token.
+- Put a comment above each line that says in the language of the user what
+  it does, so that they understand the file later. A comment has a line of
+  its own and begins with \`#\`.
+- Put a value with a space, \`#\` or \`$\` in single quotes.
+- If the file exists already, keep its lines and change only what the user
+  answered anew.
 
-This command adds the setup token without showing it. Run it in the folder
-of the installation, once.
+| Question | Answer | Line |
+| --- | --- | --- |
+| 3 | bundles from a private Git server | \`OKF_SOURCE_HANDBOOK=\` without a value, one line for each repository, with a name of your choice in capital letters after \`OKF_SOURCE_\` |
+| 4 | other devices too | \`OKF_TRUSTED_ORIGINS=http://<address>:3382\` with the address of this computer in the network, several separated by commas |
+| 5 | e-mail | \`OKF_SMTP_HOST\`, \`OKF_SMTP_PORT\` (465 or 587), \`OKF_SMTP_USER\`, \`OKF_MAIL_FROM='OKF Viewer <name@example.org>'\`, and \`OKF_SMTP_PASSWORD=\` without a value |
+| 5 | anyone after the admin agreed | \`OKF_SIGN_UP=approval\`, and \`OKF_MAIL_NOTIFY\` with the address that hears of it |
+| 5 | anyone | \`OKF_SIGN_UP=open\` |
+| 6 | look at new bundles first | \`OKF_VISIBILITY_STRICT=true\` |
+| 7 | only some extras | \`OKF_EXTENSIONS=maps,hazards\` with the names from question 7, or \`OKF_EXTENSIONS=none\` |
+| 8 | search by meaning | \`OKF_EMBEDDING_MODEL=multilingual-e5-small\` |
+| 9 | AI programs without a key | \`OKF_MCP_PUBLIC=true\` |
+| 10 | Playground or Rhino | \`OKF_STYLE=playful\` or \`OKF_STYLE=rhino\` |
+| step 1 | another port, such as 3383 | \`PORT=3383\` and \`OKF_URL=http://localhost:3383\` |
+
+**The address for question 4** is the IP address of this computer, from
+\`ipconfig getifaddr en0\` on macOS, \`hostname -I\` on Linux and \`ipconfig\` on
+Windows. On a Mac add the name from \`scutil --get LocalHostName\` with
+\`.local\` as a second address. It stays when the router gives the computer
+another IP address.
+
+**E-mail together with other devices:** the links in the messages lead to
+\`OKF_URL\`, which is \`localhost\` by default and opens on this computer only.
+Set \`OKF_URL\` to the address of question 4 then, and
+\`OKF_TRUSTED_ORIGINS=http://localhost:3382\` in addition. Passkeys do not work
+at an \`http\` address in the network. Tell the user, they sign in with the
+password there.
+
+A finished file can look like this, here for a family that reads on the phone
+too:
 
 \`\`\`bash
-node -e "require('node:fs').appendFileSync('apps/bundle-viewer/.env.local', '\\nOKF_SETUP_TOKEN=' + require('node:crypto').randomBytes(18).toString('base64url') + '\\n', { mode: 0o600 })"
+# Signing in also works on other devices at home, at this address.
+OKF_TRUSTED_ORIGINS=http://192.168.1.20:3382
+# New bundles are seen by the admins only, until one releases them.
+OKF_VISIBILITY_STRICT=true
+# The look at the start: Playground.
+OKF_STYLE=playful
 \`\`\`
+
+**The setup token.** This command adds it without showing it and lets only
+the user read the file. Run it in the folder of the installation, once, after
+you wrote the other lines.
+
+\`\`\`bash
+node -e "const fs = require('node:fs'), f = 'apps/bundle-viewer/.env.local'; fs.appendFileSync(f, '\\nOKF_SETUP_TOKEN=' + require('node:crypto').randomBytes(18).toString('base64url') + '\\n'); fs.chmodSync(f, 0o600)"
+\`\`\`
+
+**Passwords and tokens.** If you wrote a line without a value, open the file
+for the user, or name its path, and ask them to put the value after the \`=\`
+and to save. A password with special characters goes in single quotes. For
+Gmail it is an app password. A token for a Git server needs read access
+only. Wait until they are done. This command names the lines that are still
+empty and shows no value:
+
+\`\`\`bash
+node -e "for (const l of require('node:fs').readFileSync('apps/bundle-viewer/.env.local', 'utf8').split(/\\r?\\n/)) if (/^[A-Z_0-9]+=\\s*$/.test(l)) console.log(l)"
+\`\`\`
+
+**More settings,** which you do not ask about. Use one only when the user
+brings it up:
+
+| Wish | Line |
+| --- | --- |
+| see changes to the files sooner or later than after a minute | \`OKF_REFRESH_SECONDS=10\`, at least 5 |
+| keep accounts, comments and settings in another folder | \`OKF_DATA=<absolute path>\` |
+| the computer may not fetch the model of question 8 itself | \`OKF_EMBEDDING_DOWNLOAD=false\`, and the files as the documentation says |
+| a script tells the viewer to read the bundles again | \`OKF_SYNC_TOKEN=\`, a random word like the setup token |
+| a check against bots in front of signing up | \`OKF_CAPTCHA\`, \`OKF_CAPTCHA_SITE_KEY\` and \`OKF_CAPTCHA_SECRET=\` |
+| other limits per minute, such as for busy agents | \`OKF_MCP_LIMIT\` and the other limits |
+
+\`manuals/okf-viewer-documentation/getting-started/settings.md\` in the
+installation describes every one.
 
 \`OKF_EXTENSIONS\` and \`OKF_STYLE\` apply until the admin chooses in the
 browser. After that the choice of the admin counts.
@@ -204,11 +314,16 @@ Tell the user, briefly:
    with the setup token. It stands in \`apps/bundle-viewer/.env.local\` after
    \`OKF_SETUP_TOKEN=\`. The user does this alone, because it needs a
    password. The token has no use once the account exists.
-3. Which features are on, as they answered.
+3. Which features are on, as they answered, and that the answers stand with
+   an explanation in \`apps/bundle-viewer/.env.local\`.
 4. How to stop and start it again, with the exact command and folder. It
    does not start by itself after a restart of the computer.
-5. Other devices in the same network may reach the viewer as well, at the
-   address the start names after "Network". A firewall can prevent that.
+5. **Other devices.** After "other devices too" name the address of step 4
+   to open there. If it does not answer, a firewall on this computer blocks
+   it. After "only on this computer" say that others in the same network may
+   still be able to read at the address the start names after "Network".
+6. After an answer with a private Git server: where to add it, under
+   Settings and Sources, and the name of its line for the field of the token.
 
 Then offer to connect yourself to the new viewer over MCP. The instructions
 stand at \`http://localhost:3382/agents.md\`. With \`OKF_MCP_PUBLIC=true\` you
@@ -235,7 +350,9 @@ the version of a release in place of \`latest\`, such as \`0.1.0\`.
 way above. Write the settings of step 4 into a
 file \`okf-viewer.env\`, the setup token with the same command and this file
 name, together with \`OKF_URL=http://localhost:3000\` and
-\`OKF_LIBRARY=/app/examples/library.json\`.
+\`OKF_LIBRARY=/app/examples/library.json\`. Docker takes every value as it
+stands, so write it without quotes there. For other devices use port 3000 in
+their address, and \`-p 3000:3000\` in the command.
 
 \`\`\`bash
 docker run -d --name okf-bundle-viewer --restart unless-stopped -p 127.0.0.1:3000:3000 --env-file okf-viewer.env -v okf-data:/data ${IMAGE}
@@ -255,7 +372,8 @@ answers at \`http://localhost:3000\`.
 | "The path ... does not exist." | the path of question 2 is wrong. A relative path counts from the folder you run the command in |
 | the page says that no library is configured | start with \`npm run viewer\`, not with \`next\` directly |
 | a bundle is missing or looks wrong | \`http://localhost:3382/about\` names the sources and what is wrong with them |
-| signing in fails at another address than \`localhost\` | open the viewer at the address of step 7 |
+| on another device the page opens, but buttons do nothing or signing in fails | the address in the browser is missing in \`OKF_TRUSTED_ORIGINS\`, or the computer got a new one, see step 4. Start again after the change |
+| no e-mail arrives | a line of the mail server is missing or wrong. The output of the viewer names the error |
 
 More in the documentation of the viewer, in the folder
 \`manuals/okf-viewer-documentation\` of the installation. If none of this

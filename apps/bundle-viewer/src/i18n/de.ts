@@ -506,7 +506,7 @@ export const de: Texts = {
       copied: "Kopiert.",
       manual: "Das Kopieren ging nicht. Der Text ist markiert, kopiere ihn mit der Tastatur.",
       steps:
-        "Sie prüft: Node.js 22, Git, freien Speicherplatz und den Port|Sie fragt: deine Bundles, die Erweiterungen, die semantische Suche, den Zugang für Agenten und das Layout|Sie installiert: startet den Viewer, testet ihn und sagt dir, wie du den ersten Admin anlegst",
+        "Sie prüft: Node.js 22, Git, freien Speicherplatz und den Port|Sie fragt in einfachen Worten: was du zeigen willst, wer den Viewer auf welchen Geräten nutzt, welche Extras und welches Layout|Sie installiert: schreibt die Einstellungen nach deinen Antworten, startet den Viewer, testet ihn und sagt dir, wie du den ersten Admin anlegst",
       guide: "Anleitung lesen",
     },
     endTitle: "Genug darüber gelesen.",

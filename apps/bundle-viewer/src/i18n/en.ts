@@ -498,7 +498,7 @@ export const en = {
       copied: "Copied.",
       manual: "Copying failed. The text is selected, copy it with the keyboard.",
       steps:
-        "It checks: Node.js 22, Git, free space and the port|It asks: your bundles, the extensions, semantic search, access for agents and the look|It installs: starts the viewer, tests it and tells you how to create the first admin",
+        "It checks: Node.js 22, Git, free space and the port|It asks in plain words: what you want to show, who uses it and from which devices, which extras and which look|It installs: writes the settings from your answers, starts the viewer, tests it and tells you how to create the first admin",
       guide: "Read the instructions",
     },
     endTitle: "Enough reading about it.",

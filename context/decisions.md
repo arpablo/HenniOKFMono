@@ -170,6 +170,7 @@ repository is looked up here.
 | 129 | Building with an agent in the tutorial | [documents](decisions/documents.md) |
 | 130 | Better skills for bundles | [agents](decisions/agents.md) |
 | 131 | A third layout, Rhino | [look](decisions/look.md) |
+| 132 | The installation asks about the configuration in plain words | [application](decisions/application.md) |
 
 ## Determined by Claude, confirmed
 
@@ -439,6 +440,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | JT | The skills for bundles | [agents](decisions/agents.md) |
 | JU | Rhino as a shipped style variant | [look](decisions/look.md) |
 | JV | The tile of the plugin releases | [agents](decisions/agents.md) |
+| JW | The questions of `/install.md` and other devices | [application](decisions/application.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |
