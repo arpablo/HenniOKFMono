@@ -90,10 +90,6 @@ An error that is not here: `manuals/build-your-own-okf-app/pitfalls.md`.
 
 Add these when the application needs them:
 
-- **A source added while the website runs.** The steps read `wiki.json`
-  once, at the start. After a `sync` the pages of a new source are listed,
-  but open without text. In `src/library.ts` read the list anew:
-  `bundleRoot: (bundle) => bundleRootOf(readSources(), options)(bundle)`.
 - **Citations.** A footnote links to a source of the page, and the reading
   page of the steps does not show the sources. `SourcesPanel` of
   `@okfmono/okf-react/trust` does.

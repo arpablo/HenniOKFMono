@@ -10,7 +10,9 @@ The newest state stands first. The list of all entries is in
 the tutorial to a checked application in `apps/` (decision 128,
 determination JR, with the comparison of agents with and without it).
 `tests/tutorial.test.ts` checks that it names every step and only paths
-that exist.
+that exist. The comparison also found a mistake in the tutorial, now
+corrected in steps 3 to 5: the pages of a source added while the website
+ran opened without text until a restart.
 
 ## 2026-12-22: a check of bundles without the viewer
 
