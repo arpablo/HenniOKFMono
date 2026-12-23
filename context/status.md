@@ -65,6 +65,7 @@ topic, and its row at the top of the list below.
 
 | Date | Entry | File |
 | --- | --- | --- |
+| 2026-12-23 | the plugin releases as a tile | [agents](status/agents.md) |
 | 2026-12-23 | the third layout, Rhino | [look](status/look.md) |
 | 2026-12-23 | the tutorial, building with an agent | [documents](status/documents.md) |
 | 2026-12-23 | skills for bundles, tried with agents | [agents](status/agents.md) |

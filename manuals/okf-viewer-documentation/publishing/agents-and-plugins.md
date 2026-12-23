@@ -3,7 +3,7 @@ type: Guide
 title: Agents and plugins
 description: The MCP server for language models, API keys, the open descriptions for agents, the semantic search, and the skills of a bundle as plugins.
 tags: [publishing, agents, mcp, plugins, search]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T19:15:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-23T09:50:00Z" }
 ---
 
 # Readers that are machines
@@ -70,8 +70,8 @@ Without the variable, the search finds by words only.
 
 When your bundle holds pages of the type `OKF-Skill`, the viewer makes
 plugins for Claude Code and Codex from them ([Beyond plain OKF](beyond-plain-okf.md)).
-Nothing is offered by itself. As an admin you open **Settings**,
-**Extensions**, **Plugin releases**, read the files of a candidate and
+Nothing is offered by itself. As an admin you open **Settings**
+and there the tile **Plugin releases**, read the files of a candidate and
 approve it. The page **Plugins** then lists it with the commands for
 your address. An approved plugin needs no account.
 An agent connected over MCP can take the approved skills from there

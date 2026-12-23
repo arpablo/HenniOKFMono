@@ -52,12 +52,13 @@ type Artifact = { bytes: Buffer; sha256: string };
 export type ReleaseReview = {
   id: string;
   version: string;
+  /** The plugin as the index gives it, also when a finding stops the approval. */
+  definition: Plugin;
   hints: ReleaseHint[];
 } & (
   | { ok: false; findings: ReleaseFinding[] }
   | {
       ok: true;
-      definition: Plugin;
       files: Record<string, string>;
       fingerprint: string;
       sources: string[];
@@ -190,7 +191,14 @@ export function reviewReleases(
       const code = descriptionHint(s);
       return code ? [{ code, bundle: s.bundle, file: s.file }] : [];
     });
-    const failed = (): ReleaseReview => ({ ok: false, id, version, hints, findings });
+    const failed = (): ReleaseReview => ({
+      ok: false,
+      id,
+      version,
+      definition: plugin,
+      hints,
+      findings,
+    });
     if (!validOrigin)
       report("invalid-origin", "Set OKF_URL to the HTTPS origin of the viewer.");
     if (counts.get(id)! > 1) report("collision", `Choose a unique id for ${id}.`);

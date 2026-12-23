@@ -29,10 +29,18 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTexts()).t.settingsPage.title };
 }
 
-type Tile = { title: string; text: string; href: string; image: string; rhino: RhinoPhotoName };
+type Tile = {
+  title: string;
+  text: string;
+  href: string;
+  image: string;
+  rhino: RhinoPhotoName;
+  /** Its own picture under Playground, where there is one. */
+  play?: "plugins";
+};
 
 /** A page of the admin: a photo, a title and a sentence. */
-function SettingsTile({ title, text, href, image, rhino }: Tile) {
+function SettingsTile({ title, text, href, image, rhino, play }: Tile) {
   return (
     <Link
       href={href}
@@ -45,6 +53,7 @@ function SettingsTile({ title, text, href, image, rhino }: Tile) {
         <StyledPhoto
           src={image}
           rhino={rhino}
+          play={play}
           alt=""
           width={720}
           height={483}
@@ -66,19 +75,22 @@ function Area({
   id,
   title,
   narrow = false,
+  double = false,
   children,
 }: {
   id: string;
   title: string;
   /** One tile wide, beside other areas. */
   narrow?: boolean;
+  /** Narrow, but two tiles side by side from lg. */
+  double?: boolean;
   children: ReactNode;
 }) {
   return (
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={`scroll-mt-32 ${narrow ? "flex min-w-0 flex-col" : "mt-10 md:mt-14"}`}
+      className={`scroll-mt-32 ${narrow ? `flex min-w-0 flex-col ${double ? "lg:col-span-2" : ""}` : "mt-10 md:mt-14"}`}
     >
       <h2 id={`${id}-title`} className="text-2xl font-medium text-okf-ink">
         {title}
@@ -111,6 +123,7 @@ export default async function SettingsPage({
   const loaded = await loadLibrary(locale);
   // Only a state to read: the model is named in the environment, not here.
   const semantic = await semanticStatus();
+  const releases = releaseOrigin() !== null;
   return (
     <main className="mx-auto max-w-okf-page px-4 py-6 md:px-6 md:py-12">
       <p className="text-xs font-semibold tracking-wider text-okf-muted uppercase">{S.label}</p>
@@ -170,7 +183,10 @@ export default async function SettingsPage({
           rhino="visibility"
         />
       </Area>
-      <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 md:mt-14 md:grid-cols-2 lg:grid-cols-3">
+      {/* With the releases as a fourth tile the row has four columns, so none stands empty. */}
+      <div
+        className={`mt-10 grid grid-cols-1 gap-x-6 gap-y-10 md:mt-14 md:grid-cols-2 ${releases ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}
+      >
         <Area id="appearance" title={S.groups.appearance} narrow>
           <SettingsTile
             title={t.accounts.layout}
@@ -180,22 +196,27 @@ export default async function SettingsPage({
             rhino="styles"
           />
         </Area>
-        <Area id="extensions" title={S.groups.extensions} narrow>
-          <SettingsTile
-            title={t.extensionSettings.title}
-            text={S.extensionsArea}
-            href={EXTENSIONS_PATH}
-            // No photo of its own yet: the one of the agents stands in.
-            image="/illustrations/welcome/agents.webp"
-            rhino="extensions"
-          />
-          {releaseOrigin() && (
-            <p className="mt-3">
-              <Link href="/settings/plugins" className="okf-link">
-                {t.releases.title}
-              </Link>
-            </p>
-          )}
+        <Area id="extensions" title={S.groups.extensions} narrow double={releases}>
+          <div className={releases ? "grid gap-3 md:gap-6 lg:grid-cols-2" : undefined}>
+            <SettingsTile
+              title={t.extensionSettings.title}
+              text={S.extensionsArea}
+              href={EXTENSIONS_PATH}
+              // No photo of its own yet: the one of the agents stands in.
+              image="/illustrations/welcome/agents.webp"
+              rhino="extensions"
+            />
+            {releases && (
+              <SettingsTile
+                title={t.releases.title}
+                text={S.releasesArea}
+                href="/settings/plugins"
+                image="/settings/plugins.webp"
+                rhino="plugins"
+                play="plugins"
+              />
+            )}
+          </div>
           {semantic && (
             <p className="mt-3 text-sm text-okf-muted" data-semantic-state={semantic.state}>
               {format(S.semantic[semantic.state], {

@@ -524,7 +524,7 @@ test.describe("as an admin", () => {
         "Extensions",
         "System",
       ]);
-      await expect(page.locator("[data-settings-tile]")).toHaveCount(8);
+      await expect(page.locator("[data-settings-tile]")).toHaveCount(9);
       await expect(page.locator("#library #featured")).toBeVisible();
       // The library of the tests names a folder with a bad identifier.
       await expect(page.locator('[data-attention-entry="library"]')).toBeVisible();
