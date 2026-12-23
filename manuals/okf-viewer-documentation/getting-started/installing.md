@@ -3,7 +3,7 @@ type: Guide
 title: Installing it in five minutes
 description: The quick way from the source code with npm, to try the viewer or to look at your own bundles.
 tags: [installation, npm, quick-start]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T08:40:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-23T10:45:00Z" }
 ---
 
 # What you get
@@ -35,10 +35,20 @@ Read https://<subdomain>.<domain>/install.md and install the OKF Viewer on my co
 Every running viewer delivers these instructions at `/install.md`. The
 page behind the **i** in the header shows the sentence with the right
 address and a button that copies it. The AI checks Node.js, Git, the free
-space and the port. Then it asks what the viewer should show, which
-extensions you want, and about semantic search, access for agents and the
-look. It writes your answers into the [settings](settings.md), starts the
-viewer and tests it. You create the first admin yourself.
+space and the port. Then it asks about ten short questions in everyday
+words, or takes the usual settings if you prefer that.
+
+- **What and where:** the folder, the bundles, and whether some of them lie
+  on a private Git server.
+- **Who uses it:** only you on this computer or other devices too, e-mail
+  for other people, and who may read a new bundle at once.
+- **What it can do:** the extensions, the semantic search, access for
+  agents without a key, and the look.
+
+It repeats your answers, writes them into the [settings](settings.md) with
+an explanation above each line, starts the viewer and tests it. You type
+passwords and tokens into that file yourself, never into the chat. You also
+create the first admin yourself.
 
 # Four commands
 

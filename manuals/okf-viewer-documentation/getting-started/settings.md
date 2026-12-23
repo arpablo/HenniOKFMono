@@ -3,7 +3,7 @@ type: Guide
 title: Settings
 description: Every variable of the viewer and of the Compose files, and what lies in the data directory.
 tags: [settings, environment, data-directory]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T18:05:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-23T10:45:00Z" }
 ---
 
 # One list for everything
@@ -23,7 +23,7 @@ guess.
 | `OKF_SETUP_TOKEN` | the token that creates the first admin while there is no account; remove it afterwards |
 | `OKF_SYNC_TOKEN` | the token with which a script reads the sources anew at `POST /sync` |
 | `OKF_AUTH_SECRET` | the session secret, at least 32 characters; without it one is generated in the data directory |
-| `OKF_TRUSTED_ORIGINS` | further addresses from which a browser may sign in, separated by commas, such as `http://192.168.1.20:3382`. Without it signing in works only at `OKF_URL`. While `OKF_URL` is a `localhost` address, or missing, every local address of the computer works too |
+| `OKF_TRUSTED_ORIGINS` | further addresses from which a browser may sign in, separated by commas, such as `http://192.168.1.20:3382`. Without it signing in works only at `OKF_URL`. While `OKF_URL` is a `localhost` address, or missing, every local address of the computer works too. With `npm run viewer` the pages react on another device only at an address named here or in `OKF_URL` |
 | `OKF_SIGN_IN_LIMIT` | sign-in attempts per minute and address; 30 by default |
 | `OKF_ACCOUNT_SIGN_IN_LIMIT` | sign-in attempts per minute and user name, 5 by default |
 | `OKF_MCP_LIMIT` | MCP requests per minute and agent, 120 by default |
@@ -45,7 +45,7 @@ guess.
 | `OKF_VISIBILITY_STRICT` | `true` makes the viewer strict: a new bundle is seen by the admins only until an admin releases it. Otherwise a new bundle is seen by everyone until an admin hides it |
 | `OKF_EXTENSIONS` | the extensions that are on until the admin switches one: names from `maps`, `skills`, `hazards`, `embeds` and `scp`, separated by commas, or `none`. Without it all five are on |
 | `OKF_STYLE` | the style variant while the admin has chosen none: `okf`, `playful` for Playground, `rhino` for Rhino, or the name of a custom variant |
-| `OKF_SOURCE_...` | the token of a private Git source, named in the source; never written into the library |
+| `OKF_SOURCE_...` | the token of a private Git source, such as `OKF_SOURCE_HANDBOOK`, named in the source; never written into the library |
 
 # Where the settings stand
 

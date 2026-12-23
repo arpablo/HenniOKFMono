@@ -1,5 +1,6 @@
 import path from "node:path";
 import type { NextConfig } from "next";
+import { devOrigins } from "./src/lib/dev-origins.ts";
 
 /**
  * The packages ship TypeScript source and are compiled with the
@@ -33,6 +34,9 @@ const config: NextConfig = {
   output: "standalone",
   outputFileTracingRoot: path.join(import.meta.dirname, "../.."),
   poweredByHeader: false,
+  // `npm run viewer` is the development server. It refuses its scripts to
+  // any host but localhost, and a page opened from another device stays dead.
+  allowedDevOrigins: devOrigins(process.env),
   // A cover image of a folder has up to 10 MB; a server action takes 1 MB by default.
   experimental: { serverActions: { bodySizeLimit: "11mb" } },
   async headers() {

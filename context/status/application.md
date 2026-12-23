@@ -4,6 +4,15 @@ What exists and since when, on the one application, its name and start, addresse
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-23: `/install.md` asks about the configuration in plain words
+
+The agent asks up to ten questions in three groups without naming a
+variable, repeats the answers and builds `apps/bundle-viewer/.env.local`
+with a comment above each line (decision 132, determination JW). New are
+private Git servers, other devices, e-mail and signing up. `npm run viewer`
+now works from another device at an address of `OKF_TRUSTED_ORIGINS`
+(`src/lib/dev-origins.ts`).
+
 ## 2026-12-22: the settings in five areas, with what needs attention
 
 `/settings` groups the pages of the admin into Library, People and access,
