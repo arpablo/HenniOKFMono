@@ -92,11 +92,11 @@ The rules for entries and the list of all of them are in
     (2026-12-22). With the bundle gone from the library, plugins with its
     content were offered to everyone again. Asked whether to fix it, the
     user said yes. Determination JN.
-129. **Better skills for bundles** (2026-12-23). Asked how the skills can
+130. **Better skills for bundles** (2026-12-23). Asked how the skills can
     improve, the user chose four of the points offered: bring the review
     skills up to date, try the skills with real agents, offer a skill for
     writing bundles, and point the admin to a skill without a description.
-    Scripts inside skills wait. Determination JS.
+    Scripts inside skills wait. Determination JT.
 
 ## Determined by Claude, confirmed
 
@@ -133,7 +133,7 @@ On 2026-12-08, confirmed with decision 47:
 
 ## Determined by Claude, unconfirmed
 
-- **JS. The skills for bundles** (2026-12-23, unconfirmed). Decision 129.
+- **JT. The skills for bundles** (2026-12-23, unconfirmed). Decision 130.
   The skill for writing stands in `examples/okf-review-skills` and not in a
   bundle of its own: a viewer that shows the bundle gets it with the next
   sync, and writing and checking arrive as one plugin. The folder keeps its

@@ -9,7 +9,7 @@ The newest state stands first. The list of all entries is in
 `examples/okf-review-skills` has a fourth skill, for writing or extending a
 bundle, and its checklists name every finding of a bundle, hazards and
 embeds among them. `/settings/plugins` names a skill without a description
-(decision 129, determination JS). The skills were used by agents for the
+(decision 130, determination JT). The skills were used by agents for the
 first time, 15 runs with one model, each once
 ([the report](../../test-support/plugins/agents.md)). Not tried: a plugin
 installed in Claude Code or Codex that an agent then uses.
