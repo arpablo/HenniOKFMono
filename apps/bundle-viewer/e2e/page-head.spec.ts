@@ -34,8 +34,9 @@ test.describe("the head of a reading page for an admin", () => {
     const chips = page.getByRole("list", { name: "Type and keywords" });
     await expect(chips.getByRole("listitem").first()).toHaveText("Task");
     await expect(chips.getByRole("link", { name: "Pages with the tag lamp" })).toBeVisible();
-    for (const name of ["Comment on the whole concept", "Page details"])
-      await expect(row.getByRole("button", { name, exact: true })).toBeVisible();
+    // Other tests comment on this page at the same time: the name may end with their number.
+    for (const name of [/^Comment on the whole concept( \(\d+\))?$/, /^Page details$/])
+      await expect(row.getByRole("button", { name })).toBeVisible();
     expect(await oneRow(page)).toBe(true);
     // No second row of tools stands between the title and the tags.
     await expect(page.locator("article.okf-page .okf-button")).toHaveCount(0);

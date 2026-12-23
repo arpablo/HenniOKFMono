@@ -95,7 +95,7 @@
 `test-support/plugins/measure.ts` measures standalone delivery under concurrent load.
 `test-support/plugins/unzip.ts` reads ZIP entries for exporter and HTTP tests.
 `test-support/synthetic-library.mjs`: `writeSyntheticBundle`, `writeSyntheticLibrary`, `MOST`, `COMMON`, `RARE`, `TYPE`.
-`test-support/routes.ts`: `routeFiles`. `test-support/build-in-process.ts`: loaded before every test file, builds the index of the viewer without a thread. `test-support/helpers.ts`: `tempDir`, `cleanUp`, `CASE_SENSITIVE`, `writeFiles`, `makeBundle`, `FIXTURES`, `upstreamBundles`, `setIndex`, `PASSWORD`, `setAccounts`, `signInAs`, `idOf`.
+`test-support/routes.ts`: `routeFiles`. `test-support/build-in-process.ts`: loaded before every test file, builds the index of the viewer without a thread. `test-support/open-index.ts`: loaded before every test file, refuses to remove or replace the open index, as Windows does. `test-support/helpers.ts`: `tempDir`, `cleanUp`, `CASE_SENSITIVE`, `writeFiles`, `makeBundle`, `FIXTURES`, `upstreamBundles`, `setIndex`, `PASSWORD`, `setAccounts`, `signInAs`, `idOf`.
 
 ## `examples/`
 
