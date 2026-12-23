@@ -96,6 +96,18 @@ export const en = {
     none: "No backup has reported yet",
     noneHint: "The backup service and docker/backup.sh report each run here",
   },
+  visits: {
+    title: "Visits",
+    text: "How often the start page and the welcome page were opened, per day in UTC. Only the number is kept, nothing about who it was. The same person counts anew each time. New: of these, the browsers that came for the first time.",
+    day: "Day",
+    home: "Start page",
+    welcome: "Welcome page",
+    guests: "Guests",
+    signedIn: "Signed in",
+    views: "Opened",
+    first: "New",
+    sum: "Last {n} days",
+  },
   accessSettings: {
     title: "Guests",
     text: "Every signed-in account sees every comment and may choose a layout for itself. Here you decide whether guests, who are not signed in, may do so too. Writing comments and changing the layouts stay as they are.",
@@ -465,7 +477,7 @@ export const en = {
       library: {
         title: "Running a library",
         items:
-          "Sources: directories, zip files and Git repositories, private ones too|Always current: looks for changes every minute, or at once through Read now or a webhook|Visibility: a bundle for everyone, for accounts or for admins only|Guests: may read comments or choose a look, if you allow it|Signing up: with confirmed e-mail, approval and captcha, if you turn it on|Status: sources, settings and version on one page",
+          "Sources: directories, zip files and Git repositories, private ones too|Always current: looks for changes every minute, or at once through Read now or a webhook|Visibility: a bundle for everyone, for accounts or for admins only|Guests: may read comments or choose a look, if you allow it|Signing up: with confirmed e-mail, approval and captcha, if you turn it on|Status: sources, settings and version on one page|Visits: how often the start page was opened each day, counted without names",
       },
       look: {
         title: "Look and operation",

@@ -7,7 +7,8 @@ of each change to readers and agents. Keep the existing package boundaries.
 The original priority numbers stay stable. Priority 7 was withdrawn.
 Decision 104 rules out reading history. Keep page visits, reading
 positions and past searches out of the application. Do not add a
-personal activity log or track changes since a reader's last visit.
+personal activity log or track changes since a reader's last visit. The
+counter of decision 134 keeps numbers per day only.
 
 Status on 2026-12-22: priorities 1 to 6, 8 and 9 are done. Decision 118 settles
 the rest: section links in MCP and a check command are built, and

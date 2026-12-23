@@ -5,6 +5,7 @@ import {
   WELCOME_COOKIE_VALUE,
   WELCOME_PATH,
 } from "./lib/welcome";
+import { FIRST_COOKIE, FIRST_COOKIE_MAX_AGE, VISIT_PATH } from "./lib/visit-page";
 
 /**
  * The first visit. A browser that opens the start page as its first page of
@@ -26,20 +27,31 @@ export function proxy(request: NextRequest): NextResponse {
   if (!isPageRequest(request) || request.cookies.has(WELCOME_COOKIE)) {
     return NextResponse.next();
   }
-  const response =
-    request.nextUrl.pathname === "/"
-      ? NextResponse.redirect(new URL(WELCOME_PATH, request.url))
-      : NextResponse.next();
+  const led = path === "/";
+  const response = led
+    ? NextResponse.redirect(new URL(WELCOME_PATH, request.url))
+    : NextResponse.next();
+  // Behind a reverse proxy the request arrives as http; the header tells.
+  const secure =
+    request.nextUrl.protocol === "https:" ||
+    request.headers.get("x-forwarded-proto") === "https";
   response.cookies.set(WELCOME_COOKIE, WELCOME_COOKIE_VALUE, {
     path: "/",
     maxAge: WELCOME_COOKIE_MAX_AGE,
     sameSite: "lax",
     httpOnly: true,
-    // Behind a reverse proxy the request arrives as http; the header tells.
-    secure:
-      request.nextUrl.protocol === "https:" ||
-      request.headers.get("x-forwarded-proto") === "https",
+    secure,
   });
+  if (led) {
+    // The welcome page then counts as a first visit (`src/lib/visits.ts`).
+    response.cookies.set(FIRST_COOKIE, "1", {
+      path: VISIT_PATH,
+      maxAge: FIRST_COOKIE_MAX_AGE,
+      sameSite: "lax",
+      httpOnly: true,
+      secure,
+    });
+  }
   return response;
 }
 

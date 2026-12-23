@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { format } from "@okfmono/okf-react/i18n";
+import { CountVisit } from "../components/count-visit";
 import { EmptyNotice, NotConfiguredNotice } from "../components/notices";
 import { Panorama } from "../components/panorama";
 import { PlayArt } from "../components/play-art";
@@ -58,6 +59,7 @@ export default async function StartPage({
   );
   return (
     <>
+      <CountVisit page="home" />
       {feature ? (
         <Panorama bundle={feature} t={t} />
       ) : (

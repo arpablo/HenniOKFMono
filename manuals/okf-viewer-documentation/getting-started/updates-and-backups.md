@@ -3,7 +3,7 @@ type: Guide
 title: Updates and backups
 description: Updating to a new image, going back, the daily backup and how to restore it.
 tags: [updates, backup, restore, docker]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T15:30:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-23T16:10:00Z" }
 ---
 
 # Keeping it fresh and safe
@@ -43,7 +43,8 @@ and comments, the styles, the images of the folders, the approved plugins
 and every setting of the admin. These are the sources and folders
 (`library.json`), [who sees which bundle](../admins/who-sees-what.md)
 (`visibility.json`), what guests may (`access.json`), the featured bundle
-and the extensions. The databases are copied with the backup function of
+and the extensions. The archive also holds the
+[number of visits per day](../admins/status.md#visits) (`visits.json`). The databases are copied with the backup function of
 SQLite and checked. The
 index and the fetched sources are not backed up: they are built anew.
 

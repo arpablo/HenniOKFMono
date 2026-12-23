@@ -23,7 +23,10 @@
 | `src/lib/images.ts` | `imageType` by the first bytes |
 | `src/lib/shell.ts` | the texts of the shell without a custom variant: `shellDefaults` |
 | `src/lib/welcome.ts` | the fixed parts of the welcome page: `WELCOME_PATH`, `WELCOME_COOKIE`, `WELCOME_COOKIE_VALUE`, `WELCOME_COOKIE_MAX_AGE`, `END_IMAGE`, `TIERS`, `CHAPTERS`, `ROLES`, `FIGURES`, `GROUPS`, `INSTALL_SECTION`, `named`, `parts` |
-| `src/proxy.ts` | rewrites legacy plugin files and handles the first visit: `proxy` leads `/` to `/welcome` once and sets `okf-welcome`; `isPageRequest`, `config` |
+| `src/lib/visits.ts`, `src/lib/visit-page.ts`, `src/app/api/visit/route.ts` | the daily counter in `visits.json`: `countVisit`, `visitSummary`, `isBot`, `VISITS_FILE`, `KEPT_DAYS`; `VISIT_PAGES`, `VISIT_PATH`, `FIRST_COOKIE` |
+| `src/components/count-visit.tsx`, `src/components/visit-table.tsx` | `CountVisit` reports an opened page, `VisitTable` shows the days on `/status` |
+| `test/visits.test.ts`, `e2e/visits.spec.ts` | the counter, its days and limits; the reports of a guest, an account and a new browser |
+| `src/proxy.ts` | rewrites legacy plugin files and handles the first visit: `proxy` leads `/` to `/welcome` once and sets `okf-welcome` and `okf-first`; `isPageRequest`, `config` |
 | `src/lib/connect-guide.ts`, `src/app/connect.md/route.ts` | the instructions with which a language model connects itself to the viewer: `CONNECT_PATH`, `SERVER_NAME`, `connectPrompt`, `connectGuide` |
 | `src/lib/install-guide.ts`, `src/app/install.md/route.ts` | the instructions with which a language model installs a viewer: `INSTALL_PATH`, `REPOSITORY`, `IMAGE`, `installPrompt`, `installGuide` |
 | `src/lib/dev-origins.ts` | the hosts that may use the development server besides `localhost`: `devOrigins` |

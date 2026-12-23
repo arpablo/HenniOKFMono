@@ -54,6 +54,10 @@ The rules for entries and the list of all of them are in
     (2026-12-23). The user asked that the agent of `/install.md` also asks
     which settings to set, in simple words, and builds the `.env` from the
     answers.
+134. **An anonymous daily counter** (2026-12-23). The user asked whether
+    visits of the start page can be tracked. Offered a count per day
+    without persons or a "last seen" per account, the user chose only the
+    anonymous counter. Decision 104 stays: no record of what someone read.
 
 ## Determined by Claude, confirmed
 
@@ -216,3 +220,13 @@ On 2026-12-08, confirmed with decision 47:
   no backup has reported and does not count it as a fault, since a local
   instance has none. The file is not part of the archive. A failed second
   copy (`BACKUP_COPY_TO`) counts as a failed run.
+- **JY. How the daily counter counts** (2026-12-23, unconfirmed). Decision
+  134. The start page and `/welcome` report themselves from the browser
+  (`POST /api/visit`), because the server cannot tell an opened page from a
+  link fetched ahead: Next.js hides those headers from pages and proxy.
+  This also leaves out health checks and most programs. `visits.json` holds
+  numbers per day in UTC for 400 days and belongs to the backup. The start
+  page is split into guests and accounts, admins among the accounts. A
+  first visit is known by the cookie `okf-first`, the same for every
+  browser, which lives five minutes and goes only to `/api/visit`. The
+  table stands on `/status`, not in the overview of the settings.

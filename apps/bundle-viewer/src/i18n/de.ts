@@ -98,6 +98,18 @@ export const de: Texts = {
     none: "Noch keine Sicherung gemeldet",
     noneHint: "Der Sicherungsdienst und docker/backup.sh melden hier jeden Lauf",
   },
+  visits: {
+    title: "Besuche",
+    text: "Wie oft die Startseite und die Info-Seite geöffnet wurden, pro Tag in UTC. Gespeichert wird nur die Anzahl, nichts darüber, wer es war. Dieselbe Person zählt jedes Mal neu. Neu: davon die Browser, die zum ersten Mal kamen.",
+    day: "Tag",
+    home: "Startseite",
+    welcome: "Info-Seite",
+    guests: "Gäste",
+    signedIn: "Angemeldet",
+    views: "Geöffnet",
+    first: "Neu",
+    sum: "Letzte {n} Tage",
+  },
   accessSettings: {
     title: "Gäste",
     text: "Jedes angemeldete Konto sieht alle Kommentare und darf für sich ein Layout wählen. Hier legst du fest, ob das auch Gäste dürfen, die nicht angemeldet sind. Kommentare schreiben und die Layouts ändern bleibt, wie es ist.",
@@ -473,7 +485,7 @@ export const de: Texts = {
       library: {
         title: "Eine Bibliothek betreiben",
         items:
-          "Quellen: Verzeichnisse, Zip-Dateien und Git-Repositorys, auch private|Immer aktuell: schaut jede Minute nach Änderungen, oder sofort über Jetzt lesen oder einen Webhook|Sichtbarkeit: ein Bundle für alle, für Konten oder nur für Admins|Gäste: dürfen Kommentare lesen oder ein Layout wählen, wenn du es erlaubst|Registrierung: mit bestätigter E-Mail, Freigabe und Captcha, wenn du sie einschaltest|Status: Quellen, Einstellungen und Version auf einer Seite",
+          "Quellen: Verzeichnisse, Zip-Dateien und Git-Repositorys, auch private|Immer aktuell: schaut jede Minute nach Änderungen, oder sofort über Jetzt lesen oder einen Webhook|Sichtbarkeit: ein Bundle für alle, für Konten oder nur für Admins|Gäste: dürfen Kommentare lesen oder ein Layout wählen, wenn du es erlaubst|Registrierung: mit bestätigter E-Mail, Freigabe und Captcha, wenn du sie einschaltest|Status: Quellen, Einstellungen und Version auf einer Seite|Besuche: wie oft die Startseite pro Tag geöffnet wurde, ohne Namen gezählt",
       },
       look: {
         title: "Aussehen und Betrieb",

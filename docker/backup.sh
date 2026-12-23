@@ -44,6 +44,7 @@ PARTS=(
   visibility.json
   access.json
   featured.json
+  visits.json
   extensions.json
   users
   styles

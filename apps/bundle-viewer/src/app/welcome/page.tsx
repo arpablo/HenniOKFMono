@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { baseAddress } from "@okfmono/okf-next/contract";
+import { CountVisit } from "../../components/count-visit";
 import { CopyPrompt } from "../../components/copy-prompt";
 import { RhinoStart, StyledPhoto } from "../../components/play-art";
 import { WelcomeMotion } from "../../components/welcome-motion";
@@ -55,6 +56,7 @@ export default async function Welcome() {
     <div className="welcome">
       <script dangerouslySetInnerHTML={{ __html: BEFORE_PAINT }} />
       <WelcomeMotion />
+      <CountVisit page="welcome" />
       <div className="welcome-progress" aria-hidden="true" />
 
       <section className="welcome-stage" aria-labelledby="welcome-title">

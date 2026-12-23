@@ -4,6 +4,12 @@ What exists and since when, on the one application, its name and start, addresse
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-23: visits per day on `/status`
+
+The start page and the welcome page are counted per day, without names
+(decision 134, determination JY). `src/lib/visits.ts` keeps the numbers in
+`visits.json`, both backups archive it.
+
 ## 2026-12-23: `/install.md` asks about the configuration in plain words
 
 The agent asks up to ten questions in three groups without naming a
