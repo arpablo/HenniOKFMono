@@ -3,7 +3,7 @@ type: Guide
 title: Layout and style
 description: Choosing the style variant for everyone, and making one of your own.
 tags: [admins, layout, style, editor]
-generated: { by: claude-code/2.1.353, at: "2026-12-23T09:15:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-23T12:20:00Z" }
 ---
 
 # The look of your library
@@ -45,6 +45,12 @@ stands in a library on the start page and reads a folder on a folder page.
 It also appears on the welcome page, on the tiles of the settings, at the
 sign in, in an empty folder, on a page that does not exist and on a search
 without hits. The images of bundles and folders stay as they are.
+
+The pages for signing in, signing up and a forgotten password show a
+picture from edge to edge with the form as a card in front of it. OKF
+shows a steel cabinet with a key in its door, Playground an open door and
+Rhino the hippo with a brass key. A variant of your own shows the picture
+of the variant it is based on.
 
 Until a variant is chosen, `OKF_STYLE` of the installation applies, such as `OKF_STYLE=playful`
 for Playground or `OKF_STYLE=rhino` for Rhino.

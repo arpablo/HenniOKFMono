@@ -116,6 +116,10 @@ On 2026-12-06:
     top hat from another application of his, and for more such pictures
     where needed. He allowed the existing pictures in this public
     repository. Determination JU.
+133. **A picture behind the sign-in in every layout** (2026-12-23). The
+    user asked for a sign-in page as in another application of his, with
+    the hippo filling the page under Rhino and other pictures under the
+    other layouts. Determination JX.
 
 ## Determined by Claude, confirmed
 
@@ -367,3 +371,12 @@ Confirmed with decision 38 (2026-12-08):
   the hippo as its mark, the icon of the browser tab stays. The colours of
   a header no longer act inside its open menus, which stand on the page
   ground; this holds for every custom variant.
+- **JX. The stage of the sign-in** (2026-12-23, unconfirmed). Decision 133
+  holds for `/sign-in` with the form of the first admin, `/sign-up`,
+  `/forgot-password` and `/reset-password`. `AuthStage` puts one of three
+  pictures behind the form, all generated with Magnific: a steel cabinet
+  with a key for OKF, an open door for Playground, the hippo with a key
+  for Rhino. They replace the upright pictures that stood beside the form
+  under Playground and Rhino. Below 56rem, and in an upright window, the
+  picture stands above the card. A link below the card leads to the
+  welcome page.

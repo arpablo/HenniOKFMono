@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SignInPage, accountsMetadata } from "@okfmono/okf-next/pages";
-import { PlayArt } from "../../components/play-art";
+import { AuthStage } from "../../components/auth-stage";
 import { getTexts } from "../../i18n/server";
 import { ensureInstance } from "../../lib/instance";
 import { createFirstAdmin } from "../account-actions";
@@ -17,11 +17,9 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 export default async function Page({ searchParams }: Props) {
   await ensureInstance();
   const { t } = await getTexts();
-  // Under Playground and Rhino a picture stands beside the form.
   return (
-    <div className="okf-play-auth">
-      <PlayArt name="sign-in" />
+    <AuthStage>
       <SignInPage searchParams={searchParams} firstAdmin={createFirstAdmin} t={t} />
-    </div>
+    </AuthStage>
   );
 }

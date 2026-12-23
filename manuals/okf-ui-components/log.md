@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-23
+* **Update**: [Style variants](style-variants.md) and [Components of the viewer](viewer-components.md) describe `AuthStage`, the picture behind the form for signing in.
 * **Update**: [Style variants](style-variants.md) describes the third shipped variant, Rhino. [Components of the viewer](viewer-components.md) names `StyledPhoto` and `RhinoStart`.
 
 ## 2026-12-22

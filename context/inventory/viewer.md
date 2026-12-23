@@ -73,7 +73,7 @@
 | `src/app/settings/page.tsx` | the settings of the instance as tiles, for the admin |
 | `src/components/language-switch.tsx`, `notices.tsx` | `LanguageSwitch`; `NotConfiguredNotice`, `EmptyNotice` |
 | `src/app/` | `layout`, `page` (start), `folders/[id]`, `bundles/[slug]` (the start page of a bundle) with `read/[[...route]]`, `graph`, `tags` with `[tag]`, `types` with `[type]`, `search`, `about`, `welcome` with `welcome.css`, `not-found`, `actions`, `media/[slug]/[...path]/route`, `folder-image/[id]/route`, `api/graph/route`, `api/search/route`, `api/comments/route`, `api/comments/[id]/route`, `globals.css`; `account-actions`, `sign-in`, `account`, `users`, `favorites`, `comments`, `api/auth/[...all]/route`, `mcp/route`; `settings/styles` with `customize`, `style.js/route`, `api/style/route`, `api/styles/route`, `api/styles/[id]/route`; `llms.txt/route`, `agents.md/route`, `openapi.json/route`; `status`; `sync/route`; `settings/sources` with `actions`; `settings/folders` with `[id]` and `actions`; `settings/access` with `actions`; `settings/visibility` with `actions`; `layout` (the own style variant), `api/style/personal/route` |
-| `public/illustrations/` | `folder.webp`, `bundle.webp`; `welcome/` with `home.webp`, `trust.webp`, `agents.webp` for the welcome page |
+| `public/illustrations/` | `folder.webp`, `bundle.webp`, `sign-in.webp` (behind the sign-in under OKF); `welcome/` with `home.webp`, `trust.webp`, `agents.webp` for the welcome page |
 | `scripts/manual-screenshots.mjs` | the screenshots of `manuals/okf-viewer-documentation` and every one of the articles `manuals/introducing-okf-viewer` (`npm run screenshots`) |
 | `scripts/component-screenshots.mjs` | the pictures of the components in `manuals/okf-ui-components/images/components/`, each in OKF and in Playground (`npm run screenshots:components`) |
 | `scripts/load.mjs` | the load test: the production build on a synthetic library, times over HTTP, also during a rebuild and after a restart (`npm run load`) |
@@ -102,6 +102,9 @@ The token blocks of the variants OKF, Playground and Rhino and the rules for the
 variant. `src/app/rhino.css` holds the rules of the variant Rhino under
 `[data-style="rhino"]`; its pictures in `public/rhino/` come from `PlayArt`,
 `StyledPhoto` and `RhinoStart` in the same module.
+`src/components/auth-stage.tsx` (`AuthStage`) and `src/app/auth.css` hold the
+stage of the sign-in, the sign-up and the pages of a password: the picture
+of the variant and the form as a card before it.
 
 The viewer stores the featured selection through `src/lib/featured.ts`. `src/app/settings/featured-action.ts` holds `chooseFeatured()` for Settings and `toggleFeatured()` for the button on the start page of a bundle.
 The settings form and home banner use `src/components/feature-settings.tsx`

@@ -3,7 +3,7 @@ type: Reference
 title: Components of the viewer
 description: "The components that belong to the OKF Viewer alone and live in its own folder. The tiles and heads of the start page, the start page of a bundle, the reading page, the search of the header, the plugins and the pictures of Playground and Rhino."
 tags: [components, bundle-viewer, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T17:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-23T12:20:00Z" }
 ---
 
 # Where they live
@@ -96,6 +96,11 @@ Around it stand a few helpers.
 **`PlayArt`** (`play-art.tsx`) renders the picture of one place by
 its `name`, one for Playground and one for Rhino. Each is hidden in every
 other variant ([Style variants](style-variants.md)).
+
+**`AuthStage`** (`auth-stage.tsx`) puts the form for signing in, signing
+up or a password as a card on the picture of the variant, with a link to
+the welcome page below it
+([Style variants](style-variants.md)).
 
 **`StyledPhoto`** (`play-art.tsx`) renders a photo of the viewer and the
 picture that takes its place under Rhino, each with its own alternative
