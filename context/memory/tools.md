@@ -84,3 +84,7 @@
   entries of `node_modules/.bin` are scripts of `cmd.exe` there.
 - In CSS a path takes slashes, also on Windows.
 - `.gitattributes` keeps LF. Git for Windows writes CRLF otherwise.
+- **An open index cannot be replaced there** (2026-12-23): a test built an
+  index over the one in use, which stopped the release 0.2.0 only on
+  Windows. `test-support/open-index.ts` now refuses this on every system.
+  Call `closeIndex()` before `buildIndex()` on the same file.

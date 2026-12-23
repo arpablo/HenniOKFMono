@@ -43,3 +43,10 @@ moves, such as a line number. Count it from the file instead. The check
 on `main` failed because one line of front matter added to the fina
 bundles moved an embed in `mcp.test.ts` from line 21 to line 22. Run
 `npm run check` before pushing a change of `examples/`.
+
+## Names with a number (2026-12-23)
+
+- **Another test can change a name at the same time.** The button "Comment
+  on the whole concept" ends with the number of open comments, such as
+  "(21)". A test that asked for the exact name failed whenever a parallel
+  test had commented on the same page. Allow the number in the pattern.

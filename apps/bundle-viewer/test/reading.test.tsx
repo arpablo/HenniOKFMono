@@ -3,7 +3,7 @@ import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { buildIndex } from "@okfmono/okf-index/build";
-import { getBundle, openIndex, pageByRoute } from "@okfmono/okf-index/read";
+import { closeIndex, getBundle, openIndex, pageByRoute } from "@okfmono/okf-index/read";
 import { type BundleScope, configureScope } from "@okfmono/okf-index/scope";
 import type { EmbedView } from "@okfmono/okf-react/embed-frame";
 import { ReadingPage } from "../src/components/reading-page";
@@ -72,7 +72,9 @@ describe("a page in the reading view", () => {
       Object.entries(BUNDLES).map(([name, files]) => [name, makeBundle(files, name)]),
     );
     restore = setIndex(dir, roots);
-    build = () =>
+    build = () => {
+      // Windows cannot replace an open file; the viewer closes it as well.
+      closeIndex();
       buildIndex(
         Object.entries(roots).map(([name, root]) => ({
           name,
@@ -85,6 +87,7 @@ describe("a page in the reading view", () => {
         })),
         path.join(dir, "index.sqlite"),
       );
+    };
     build();
     fs.rmSync(path.join(roots.shop, "lost.md"));
   });

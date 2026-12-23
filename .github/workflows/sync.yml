@@ -17,7 +17,7 @@ permissions: {}
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     env:
       URL: ${{ vars.OKF_SYNC_URL }}
       TOKEN: ${{ secrets.OKF_SYNC_TOKEN }}
@@ -28,4 +28,8 @@ jobs:
             echo "OKF_SYNC_URL or OKF_SYNC_TOKEN is not set: nothing to do."
             exit 0
           fi
-          curl --fail-with-body -sS -X POST -H "Authorization: Bearer $TOKEN" "${URL%/}/sync"
+          # An instance that restarts for an update does not answer for a while:
+          # try again for up to four minutes. A refused token fails at once.
+          curl --fail-with-body -sS --connect-timeout 10 \
+            --retry 12 --retry-delay 20 --retry-max-time 240 --retry-connrefused \
+            -X POST -H "Authorization: Bearer $TOKEN" "${URL%/}/sync"
