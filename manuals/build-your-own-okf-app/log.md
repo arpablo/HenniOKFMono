@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-23
+* **Update**: [Step 6, let an agent build an app](step-6-build-with-an-agent.md) and [Step 7, let the agent change it](step-7-change-with-an-agent.md) join.
 * **Update**: In [Step 3, show the pages](step-3-read.md) the running website finds a source that joined later.
 
 ## 2026-12-22

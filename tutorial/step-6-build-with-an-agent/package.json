@@ -1,0 +1,28 @@
+{
+  "name": "@okfmono/tutorial-step-6-build-with-an-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Step 6 of the tutorial \"Build your own OKF app\": a list of pages that need attention, built by a coding agent",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "sync": "node app.ts sync",
+    "list": "node app.ts list",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@okfmono/okf": "*",
+    "@okfmono/okf-index": "*",
+    "@okfmono/okf-react": "*",
+    "@okfmono/okf-sources": "*",
+    "@okfmono/okf-styles": "*",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/typography": "^0.5.20",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  }
+}

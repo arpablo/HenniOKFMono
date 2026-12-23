@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: What you build
-description: The application of the tutorial, its five steps, the packages behind them and what your computer needs.
+description: The application of the tutorial, its steps, the packages behind them and what your computer needs.
 tags: [tutorial, packages, overview]
-generated: { by: claude-code/2.1.356, at: "2026-12-22T23:40:00Z" }
+generated: { by: claude-code/2.1.356, at: "2026-12-23T08:40:00Z" }
 ---
 
 # A wiki for a small team
@@ -21,18 +21,32 @@ build reads that folder. It starts as a command and ends as a wiki.
 | [4. Agents](step-4-agents.md) | let an AI agent search and read over MCP | `okf-mcp` |
 | [5. Team wiki](step-5-team-wiki.md) | accounts, comments, and an agent that proposes new versions of pages | `okf-next`, `okf-accounts`, `okf-comments` |
 
+Two more steps leave the wiki. You no longer write the code yourself, a
+coding agent does, and the application is a new one:
+
+| Step | What happens | Application |
+| --- | --- | --- |
+| [6. Build with an agent](step-6-build-with-an-agent.md) | an agent builds an application from one request | a list of the pages that need attention |
+| [7. Change with an agent](step-7-change-with-an-agent.md) | another request changes it, and you read the change | the list names pages before they are stale |
+
+You can start with step 6 if you do not want to write code. The steps
+before it help you to understand what the agent wrote.
+
 # The code
 
 The finished code of every step lies in the folder `tutorial/` of the
 [repository](https://github.com/arpablo/HenniOKFMono). You can type along
-or start from any finished step. The example bundle of all steps is the
-Team Handbook in `tutorial/handbook/`, four pages of a made-up team.
+or start from any finished step. The example bundle of the first five steps
+is the Team Handbook in `tutorial/handbook/`, four pages of a made-up team.
+Steps 6 and 7 read the bundles in `examples/`.
 
 # What you need
 
 - **Node.js 22.18 or newer.** From this version on it runs TypeScript files
   directly, so the command line needs no build.
 - **Git**, to clone the repository.
+- **A coding agent**, for steps 6 and 7 only, such as
+  [Claude Code](https://code.claude.com).
 
 The packages live in the repository and are used there. They are in no
 registry. Clone it and install everything once:
