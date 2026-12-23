@@ -4,6 +4,16 @@ What exists and since when, on MCP, descriptions for agents, skills as plugins, 
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-23: skills for bundles, tried with agents
+
+`examples/okf-review-skills` has a fourth skill, for writing or extending a
+bundle, and its checklists name every finding of a bundle, hazards and
+embeds among them. `/settings/plugins` names a skill without a description
+(decision 130, determination JT). The skills were used by agents for the
+first time, 15 runs with one model, each once
+([the report](../../test-support/plugins/agents.md)). Not tried: a plugin
+installed in Claude Code or Codex that an agent then uses.
+
 ## 2026-12-22: MCP comments on a section
 
 `comment_on_page` takes `section`, and the comment then stands at the

@@ -3,10 +3,10 @@ type: Reference
 title: Checklist of the Structured Concept Profile
 description: What to check in a bundle that declares the OKF Structured Concept Profile, draft 0.2, with the finding code and severity of each check.
 tags: [reference, profile, conformance, checklist]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+generated: { by: claude-code/2.1.356, at: "2026-12-23T08:45:00Z" }
 x-okf-scp:
   id: urn:uuid:a70ec098-44b8-4c8b-a27a-85725416a119
-  revision: 2
+  revision: 3
 ---
 
 # Checklist of the Structured Concept Profile
@@ -54,9 +54,9 @@ A concept without `id` is allowed and no finding. A concept without
 
 The key `relations` is a mapping from a type to one target or a list of
 targets. The types are `contains`, `supersedes`, `variant-of`,
-`requires` and `see-also`, and the inverse names `part-of`,
-`superseded-by`, `has-variant` and `required-by`. A target is a path
-in the bundle or a URN.
+`requires`, `has-hazard` and `see-also`, and the inverse names `part-of`,
+`superseded-by`, `has-variant`, `required-by` and `hazard-of`. A target
+is a path in the bundle or a URN.
 
 | Check | Code | Severity |
 | --- | --- | --- |
@@ -65,6 +65,7 @@ in the bundle or a URN.
 | A path leads to a concept of the bundle and does not leave it. | `scp-relation-target` | warning |
 | Following `contains` or `supersedes` never leads back to the concept. | `scp-relation-cycle` | warning |
 | A concept named by `supersedes` does not name another page in its own `superseded_by`. | `scp-relation-superseded` | warning |
+| A page named by `has-hazard` has the type `OKF-Hazard`. | `scp-hazard-target` | info |
 
 A URN that no concept of the bundle carries may live in another bundle.
 From one folder you cannot tell. Name it as not checked.
@@ -76,10 +77,11 @@ From one folder you cannot tell. Name it as not checked.
 | A translation has the revision of the newest page of its concept. | `scp-translation-outdated` | info | every bundle that holds the concept |
 | Two copies with the same id, language and revision have the same text, but for `generated` and `x-okf-scp`. | `scp-revision-diverged` | warning | both bundles |
 | A revision is not lower than at an earlier reading. | `scp-revision-decreased` | warning | the earlier state |
+| An embed, a link with the title `embed`, leads to the copy in the language of its page when the bundle holds one. | `scp-embed-language` | warning | the bundle |
 
 Within one bundle, translations are concepts with the same id and
-different languages. Compare their revisions. For the other checks you
-need what the last column names.
+different languages. Compare their revisions. For every check you need
+what the last column names.
 
 ## What is no finding
 

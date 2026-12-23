@@ -1,12 +1,12 @@
 ---
 type: Guide
 title: Using the skills
-description: How to ask an agent for a review, what the agent needs for it and what it gives back.
+description: How to ask an agent for a page or a review, what the agent needs for it and what it gives back.
 tags: [guide, skills, review]
-generated: { by: claude-code/2.1.339, at: "2026-12-10T13:00:00Z" }
+generated: { by: claude-code/2.1.356, at: "2026-12-23T08:45:00Z" }
 x-okf-scp:
   id: urn:uuid:813cb43a-7970-49f7-8c34-a12f0f1b131e
-  revision: 1
+  revision: 2
 ---
 
 # What the agent needs
@@ -15,16 +15,18 @@ x-okf-scp:
   ([Loading the plugins into an agent](loading-the-plugins.md)), or give
   the agent the page of a skill to read.
 * **The bundle.** The agent needs the folder of the bundle on its disk,
-  or a viewer that shows the bundle and the tools of its MCP server.
+  or a viewer that shows the bundle and the tools of its MCP server. For
+  writing it needs the folder, since a viewer changes no bundle.
 * **Nothing else.** The skills need no key and no network.
 
-# Asking for a review
+# Asking for a page or a review
 
-Name the bundle and the review. An agent with the plugin chooses the
+Name the bundle and what you want. An agent with the plugin chooses the
 skill by its description, so plain words are enough.
 
 | You ask | The agent uses |
 | --- | --- |
+| "Make an OKF bundle from the notes in `notes/`." | [Write or extend an OKF bundle](../skills/write-okf-bundle.md) |
 | "Does the bundle in `docs/handbook` follow OKF?" | [Check a bundle against OKF](../skills/check-okf-bundle.md) |
 | "Check the concept ids and revisions of this bundle." | [Check a bundle against the Structured Concept Profile](../skills/check-scp-bundle.md) |
 | "Go through the pages I changed today with the writing rules." | [Check a bundle against the writing rules](../skills/check-writing-rules.md) |
@@ -34,7 +36,10 @@ In Claude Code you can also call a skill by its name, such as
 
 # What comes back
 
-Every skill ends with a report in the same form
+After writing, the agent names the files it wrote, what the sources left
+open and the findings that remain. Read the pages before you trust them.
+
+Every review ends with a report in the same form
 ([The form of a report](../reference/report-format.md)): one line with
 the result, then the findings by file with their line, code, severity
 and a proposal. The agent changes nothing while it reviews.

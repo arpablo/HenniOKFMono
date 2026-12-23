@@ -1,13 +1,20 @@
 ---
 type: Guide
 title: What this bundle is for
-description: The three reviews this bundle gives an agent, who they are for and what they leave alone.
+description: The skill for writing and the three reviews this bundle gives an agent, who they are for and what they leave alone.
 tags: [guide, skills, review]
-generated: { by: claude-code/2.1.339, at: "2026-12-10T13:00:00Z" }
+generated: { by: claude-code/2.1.356, at: "2026-12-23T08:45:00Z" }
 x-okf-scp:
   id: urn:uuid:60b5af3e-b40c-434f-b883-8c114c798b09
-  revision: 1
+  revision: 2
 ---
+
+# Writing a bundle
+
+[Write or extend an OKF bundle](../skills/write-okf-bundle.md) turns
+notes and documents into pages, or adds pages to a bundle that exists. It
+writes only what the sources say and marks each page with who wrote it.
+The checking of facts stays with a person.
 
 # Three reviews of a bundle
 
@@ -23,12 +30,13 @@ instructions for each of these reviews.
 | [Check a bundle against the writing rules](../skills/check-writing-rules.md) | the prose of the pages | every breach of a hard rule, and the warnings with a proposal |
 
 The skills are written for an agent that can read the files of the
-bundle. An agent that is connected to an OKF Viewer takes the findings
-of the first two reviews from the viewer and only explains them.
+bundle. For the first two reviews an agent lets a program find the
+findings where it can, the command `npm run check-bundle` of the OKF
+Viewer or a viewer it is connected to, and only explains them.
 
-# What the skills leave alone
+# What the reviews leave alone
 
-A review reads. It changes no file of the bundle. Each skill ends with a
+A review reads. It changes no file of the bundle. Each review ends with a
 report, and the agent corrects something only when you ask for it after
 the report.
 

@@ -63,8 +63,17 @@ export function pluginDescription(plugin: Plugin): string {
 
 /** When a skill applies: its description, or its title when it has none. */
 export function skillDescription(skill: PluginPage): string {
-  const text = oneLine(skill.description ?? skill.title);
+  const text = oneLine(skill.description ?? "") || oneLine(skill.title);
   return text.length > DESCRIPTION_LENGTH ? `${text.slice(0, DESCRIPTION_LENGTH - 1)}…` : text;
+}
+
+/** What an agent misses in the description of a skill; null when it is as it should be. */
+export function descriptionHint(
+  skill: PluginPage,
+): "missing-description" | "long-description" | null {
+  const text = oneLine(skill.description ?? "");
+  if (text === "") return "missing-description";
+  return text.length > DESCRIPTION_LENGTH ? "long-description" : null;
 }
 
 /* --- Links ---------------------------------------------------------------------- */

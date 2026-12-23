@@ -559,6 +559,12 @@ export const de: Texts = {
     failed:
       "Speichern fehlgeschlagen. Prüfe die aktuelle Version, die Adresse und die Archivgröße.",
     inspect: "Dateien und Prüfsummen prüfen",
+    hints: {
+      "missing-description":
+        "Dieser Skill hat keine Beschreibung. Ein Agent sieht dann nur den Titel und erkennt vielleicht nicht, wann er ihn braucht. Du kannst ihn trotzdem freigeben.",
+      "long-description":
+        "Die Beschreibung dieses Skills hat mehr als 1024 Zeichen. Ein Agent bekommt nur den Anfang. Du kannst ihn trotzdem freigeben.",
+    },
     approve: "Freigeben und veröffentlichen",
     published: "Veröffentlicht",
     deprecated: "Veraltet. Nachfolger",

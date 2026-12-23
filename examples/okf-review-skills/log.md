@@ -1,5 +1,10 @@
 # Update Log
 
+## 2026-12-23
+* **Create**: the skill [Write or extend an OKF bundle](skills/write-okf-bundle.md) with [The forms of a page](reference/page-forms.md). The bundle is now called "Skills for OKF bundles" (was "Review skills for OKF bundles").
+* **Update**: the [checklist of OKF](reference/okf-checklist.md) holds hazards, embeds and files of a type that is not served, and the [checklist of the profile](reference/scp-checklist.md) the relation `has-hazard` and embeds in another language.
+* **Update**: the two checks against a specification let `npm run check-bundle` or a viewer find the findings first, and go through the files by hand only without them.
+
 ## 2026-12-15
 * **Update**: [Loading the plugins](guide/loading-the-plugins.md) describes versions as approvals of an admin, from 1.0.0 on.
 * **Update**: [Loading the plugins](guide/loading-the-plugins.md) names `shasum` beside `sha256sum`, so that the Codex block runs on macOS.

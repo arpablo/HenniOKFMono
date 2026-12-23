@@ -552,6 +552,12 @@ export const en = {
     failed:
       "Could not save. Check the current version, origin and archive size before retrying.",
     inspect: "Review files and checksums",
+    hints: {
+      "missing-description":
+        "This skill has no description. An agent then sees only its title and may not know when to use it. You can approve it anyway.",
+      "long-description":
+        "The description of this skill has more than 1024 characters. An agent gets only the beginning. You can approve it anyway.",
+    },
     approve: "Approve and publish",
     published: "Published",
     deprecated: "Deprecated. Use",

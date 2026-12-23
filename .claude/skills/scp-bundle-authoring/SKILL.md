@@ -145,7 +145,6 @@ profile. Never write the key `role` of draft 0.1: it is reported as
   as plugins for Claude Code and Codex at `/plugins` (decision 72). The
   name of a skill in a plugin is its file name. An example is
   `examples/okf-review-skills`.
-- A bundle may hold any number of maps.
 
 ## What OKF still asks
 
@@ -155,7 +154,10 @@ bundle that is read is never changed. What does not fit is a finding.
 
 ## Checking
 
-- `readBundle(dir, name).findings` of `@okfmono/okf/bundle` returns the
+- `npm run check-bundle -- <path> --fail-on info` lists the findings of a
+  bundle, `scp-*` among them. For the copies of a concept in several
+  bundles name the folder that holds them.
+- In code, `readBundle(dir, name).findings` of `@okfmono/okf/bundle` returns the
   findings (see `tests/examples.test.ts`). Aim for no `scp-*` or `map-*` error or
   warning (the list is in `rules/consumers.md`).
 - In the repository run `npx vitest run tests/examples.test.ts`, then
