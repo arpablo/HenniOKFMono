@@ -20,9 +20,13 @@ each step, and it decides, not this skill.
 | an agent over MCP on the same computer | `step-4-agents` | `step-4-agents.md` |
 | accounts, comments, MCP over the network, writing to a bundle | `step-5-team-wiki` | `step-5-team-wiki.md` |
 
-Each step contains the ones before it. Take the smallest that covers the
+Each of these steps contains the ones before it. Take the smallest that covers the
 need and delete what the application does not use. Read only the chapter
 of that step, not all of them.
+
+`step-6-build-with-an-agent` and `step-7-change-with-an-agent` are the
+result of this skill, a small application of its own. Copy one of the five
+steps above, not these.
 
 ## 2. Set it up
 

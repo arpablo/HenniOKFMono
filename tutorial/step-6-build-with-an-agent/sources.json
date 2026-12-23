@@ -1,0 +1,10 @@
+{
+  "sources": [
+    {
+      "id": "examples",
+      "kind": "directory",
+      "directory": "../../examples",
+      "layout": "collection"
+    }
+  ]
+}

@@ -65,6 +65,7 @@ topic, and its row at the top of the list below.
 
 | Date | Entry | File |
 | --- | --- | --- |
+| 2026-12-23 | the tutorial, building with an agent | [documents](status/documents.md) |
 | 2026-12-23 | skills for bundles, tried with agents | [agents](status/agents.md) |
 | 2026-12-23 | a skill for building applications | [repository](status/repository.md) |
 | 2026-12-22 | the tutorial, reference and images | [documents](status/documents.md) |
