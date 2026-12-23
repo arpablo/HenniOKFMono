@@ -96,7 +96,7 @@ The token blocks of the variants OKF, Playground and Rhino and the rules for the
 
 `src/app/playful.css` holds the rules of the variant Playground, all under
 `[data-style="playful"]`, and `src/components/play-art.tsx` the component
-`PlayArt` for its illustrations in `public/play/` (and `play` of `StyledPhoto` for a tile), hidden in every other
+`PlayArt` for its illustrations in `public/play/`, hidden in every other
 variant. `src/app/rhino.css` holds the rules of the variant Rhino under
 `[data-style="rhino"]`; its pictures in `public/rhino/` come from `PlayArt`,
 `StyledPhoto` and `RhinoStart` in the same module.

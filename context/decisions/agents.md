@@ -135,14 +135,14 @@ On 2026-12-08, confirmed with decision 47:
 
 - **JV. The tile of the plugin releases** (2026-12-23, unconfirmed). The
   user asked for a tile with a picture instead of the text link at
-  `/settings`, for a picture in each layout, and for ways from the releases
-  to the plugins and their skills. The last row of the settings has four
-  columns while the tile stands there, so no place stays empty. Under
-  Playground it is the only tile with an illustration, the others keep the
-  photos. A candidate leads to its plugin concept or bundle, a published
-  plugin to `/plugins/<id>`, a skill to its page as it is now, and a page
-  that left the index stands without a link. `ReleaseReview` carries
-  `definition` for a candidate with findings too.
+  `/settings`, and for ways from the releases to the plugins and their
+  skills. Rhino has a picture of its own, and Playground shows the standard
+  one, as the user decided on 2026-12-23. The last row of the settings has
+  four columns while the tile stands there, so no place stays empty. A
+  candidate leads to its plugin concept or bundle, a published plugin to
+  `/plugins/<id>`, a skill to its page as it is now, and a page that left
+  the index stands without a link. `ReleaseReview` carries `definition` for
+  a candidate with findings too.
 - **JT. The skills for bundles** (2026-12-23, unconfirmed). Decision 130.
   The skill for writing stands in `examples/okf-review-skills` and not in a
   bundle of its own: a viewer that shows the bundle gets it with the next

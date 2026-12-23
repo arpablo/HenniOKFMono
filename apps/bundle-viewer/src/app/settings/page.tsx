@@ -35,12 +35,10 @@ type Tile = {
   href: string;
   image: string;
   rhino: RhinoPhotoName;
-  /** Its own picture under Playground, where there is one. */
-  play?: "plugins";
 };
 
 /** A page of the admin: a photo, a title and a sentence. */
-function SettingsTile({ title, text, href, image, rhino, play }: Tile) {
+function SettingsTile({ title, text, href, image, rhino }: Tile) {
   return (
     <Link
       href={href}
@@ -53,7 +51,6 @@ function SettingsTile({ title, text, href, image, rhino, play }: Tile) {
         <StyledPhoto
           src={image}
           rhino={rhino}
-          play={play}
           alt=""
           width={720}
           height={483}
@@ -213,7 +210,6 @@ export default async function SettingsPage({
                 href="/settings/plugins"
                 image="/settings/plugins.webp"
                 rhino="plugins"
-                play="plugins"
               />
             )}
           </div>

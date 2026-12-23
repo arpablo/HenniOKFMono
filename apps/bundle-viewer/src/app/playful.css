@@ -14,9 +14,6 @@
 .okf-play-art {
   display: none;
 }
-:root:not([data-style="playful"]) .okf-play-photo {
-  display: none;
-}
 /* The frame of the sign in is no box of its own outside Playground. */
 .okf-play-auth {
   display: contents;
@@ -36,12 +33,8 @@
   --play-card-width: min(100% - 1.5rem, var(--container-okf-page) + 1.5rem);
 }
 
-:root[data-style="playful"] :is(.okf-play-art, .okf-play-photo) {
+:root[data-style="playful"] .okf-play-art {
   display: block;
-}
-/* A photo of the viewer gives way where the variant has one of its own. */
-:root[data-style="playful"] .okf-photo:has(+ .okf-play-photo) {
-  display: none;
 }
 
 /* --- The ground and the frame ----------------------------------------------- */

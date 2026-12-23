@@ -75,35 +75,19 @@ export type RhinoPhotoName =
   | "end";
 
 /**
- * A photo of the viewer, and under Rhino its own one in the same place, under
- * Playground too where `play` names one of `public/play/`. Only one of them
- * is displayed, so a screen reader reads one text.
+ * A photo of the viewer, and under Rhino its own one in the same place. Only
+ * one of the two is displayed, so a screen reader reads one text.
  */
 export function StyledPhoto({
   rhino,
-  play,
   alt,
   rhinoAlt = alt,
   className = "",
   ...rest
-}: ComponentProps<"img"> & {
-  alt: string;
-  rhino: RhinoPhotoName;
-  play?: "plugins";
-  rhinoAlt?: string;
-}) {
+}: ComponentProps<"img"> & { alt: string; rhino: RhinoPhotoName; rhinoAlt?: string }) {
   return (
     <>
       <img {...rest} alt={alt} className={`okf-photo ${className}`} />
-      {play && (
-        <img
-          {...rest}
-          src={`/play/${play}.webp`}
-          alt={alt}
-          loading="lazy"
-          className={`okf-play-photo ${className}`}
-        />
-      )}
       <img
         {...rest}
         src={`/rhino/${rhino}.webp`}
