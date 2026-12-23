@@ -3,10 +3,10 @@ type: Specification
 title: Skills and plugins
 description: "A skill is a concept of the type OKF-Skill with instructions for an agent. A plugin is a concept of the type OKF-Plugin that links the skills that belong together."
 tags: [extensions, skills, plugins, agents]
-generated: { by: claude-code/2.1.347, at: "2026-12-15T11:30:00Z" }
+generated: { by: claude-code/2.1.347, at: "2026-12-23T09:00:00Z" }
 x-okf-scp:
   id: urn:uuid:63cd4f5d-27a6-4c64-ad46-d8c326ef4f60
-  revision: 4
+  revision: 5
 ---
 
 # What a skill and a plugin are
@@ -124,7 +124,9 @@ x-okf-scp:
   its own.
 * It checks each plugin and shows it to an admin as a candidate. Two
   plugins with the same name, a skill it cannot read and a link that
-  leads out of the plugin block the approval.
+  leads out of the plugin block the approval. A skill without a
+  description, or with one of more than 1024 characters, gets a note and
+  can be approved.
 * It offers the plugins an admin approved for Claude Code and for Codex
   on the page `/plugins`, as a marketplace and as zip files.
 * It assigns the version of a plugin itself. The first approval is

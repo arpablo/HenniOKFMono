@@ -3,10 +3,10 @@ type: Reference
 title: Checklist of OKF 0.3
 description: What to check in a bundle against the Open Knowledge Format 0.3, in the order of a review, with the finding code and severity of each check and whether it decides conformance.
 tags: [reference, okf, conformance, checklist]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+generated: { by: claude-code/2.1.356, at: "2026-12-23T08:45:00Z" }
 x-okf-scp:
   id: urn:uuid:968d8998-d4ae-4bb3-9caf-5449d2ad1f20
-  revision: 2
+  revision: 3
 ---
 
 # Checklist of OKF 0.3
@@ -100,6 +100,7 @@ fields of the front matter, such as `resource`, `superseded_by` and
 | No path leads into a folder whose name starts with a dot. | 3.2 | `path-hidden` | warning |
 | A bare path field resolves from the folder of its file, not only from the root. | 6.2, 12.1 | `path-fallback` | warning |
 | An image or a linked file exists. | 3.2 | `media-missing` | warning |
+| An image or a linked file has a type a viewer serves, such as PNG, JPEG, SVG or PDF. | 3.2 | `media-type` | info |
 
 A broken link is allowed. It marks a page that is not written yet, so
 it is an info and never an error.
@@ -120,16 +121,41 @@ Only for a concept of the type `Attested Computation`.
 Never write or change a computation yourself, and never present a value
 as attested.
 
-## 6. Maps, skills and plugins
+## 6. Maps, hazards, embeds, skills and plugins
 
-These checks are no rules of OKF. The OKF Viewer knows three types by
-their name, and none of these findings decides conformance.
+These checks are no rules of OKF. The OKF Viewer knows the types
+`OKF-Map`, `OKF-Hazard`, `OKF-Skill` and `OKF-Plugin` by their name, and
+it knows embeds. None of these findings decides conformance.
 
 | Check | Code | Severity |
 | --- | --- | --- |
 | The body of a concept of the type `OKF-Map` holds a list. | `map-empty` | warning |
 | Every item of that list begins with a link to a concept, a folder or a map of the bundle. | `map-entry` | warning |
 | Following the maps a map links never leads back to it. | `map-cycle` | warning |
+
+A concept of the type `OKF-Hazard` is a safety message. Its block
+`x-okf-hazard` states the level and may name images and a standard.
+
+| Check | Code | Severity |
+| --- | --- | --- |
+| `x-okf-hazard` has a `level`, and it is `danger`, `warning`, `caution` or `notice`, in upper or lower case. | `hazard-level` | warning |
+| `sign` and `symbol`, where they stand, each lead to a file of the bundle. | `hazard-image` | warning |
+| `x-okf-hazard` is a mapping and holds only the keys `level`, `sign`, `symbol` and `standard`. | `hazard-block` | info |
+
+An embed is a link with the title `embed`, such as
+`[Hot surface](hot-surface.md "embed")`. It takes the text of another
+concept into the page.
+
+| Check | Code | Severity |
+| --- | --- | --- |
+| The link stands alone in its paragraph. The paragraph may stand in a list item. | `embed-inline` | warning |
+| It leads to a concept of the bundle, not to an `index.md`, a `log.md`, another file or an address. | `embed-target` | warning |
+| A fragment in the link names a heading of the target. | `embed-section` | warning |
+| Following the embeds of a page never leads back to it. | `embed-cycle` | warning |
+| No embed begins a chain of more than three embeds. | `embed-depth` | warning |
+
+An embed whose target does not exist is a broken link and gets
+`link-broken` only.
 
 The viewer has no finding for skills and plugins. Check them all the
 same and name what you see as a remark.

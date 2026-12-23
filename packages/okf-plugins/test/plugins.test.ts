@@ -365,10 +365,13 @@ describe("the example bundle okf-review-skills", () => {
     cleanUp();
   });
 
-  it("gives the plugin of the bundle with three skills and the plugin of its concept with two", () => {
+  it("gives the plugin of the bundle with four skills and the plugin of its concept with two", () => {
     const found = plugins();
     expect(found.map((p) => [p.name, p.skills.map((s) => s.name)])).toEqual([
-      ["okf-review-skills", ["check-okf-bundle", "check-scp-bundle", "check-writing-rules"]],
+      [
+        "okf-review-skills",
+        ["check-okf-bundle", "check-scp-bundle", "check-writing-rules", "write-okf-bundle"],
+      ],
       ["okf-review-skills-conformance", ["check-okf-bundle", "check-scp-bundle"]],
     ]);
   });
@@ -386,6 +389,8 @@ describe("the example bundle okf-review-skills", () => {
       "skills/check-scp-bundle/references/scp-checklist.md",
       "skills/check-writing-rules/references/report-format.md",
       "skills/check-writing-rules/references/writing-rules.md",
+      "skills/write-okf-bundle/references/okf-checklist.md",
+      "skills/write-okf-bundle/references/page-forms.md",
     ]);
     for (const [file, text] of Object.entries(files)) {
       if (!file.endsWith(".md")) continue;
@@ -622,6 +627,26 @@ describe("publication review", () => {
       for (const result of results)
         expect(result).toMatchObject({ id: a, ok: false, findings: [{ code: "collision" }] });
     }
+  });
+  it("hints at a skill without a description or with one that is cut, and approves it all the same", () => {
+    const docs = (description: string) =>
+      makeBundle({
+        "index.md": ROOT("Docs"),
+        "task.md": `---\ntype: OKF-Skill\ntitle: The task\n${description}---\n\n# Task\n`,
+      });
+    const hints = (description: string) => {
+      const [result] = review({ docs: docs(description) });
+      expect(result.ok).toBe(true);
+      return result.hints;
+    };
+    expect(hints("")).toEqual([
+      { code: "missing-description", bundle: "docs", file: "task.md" },
+    ]);
+    expect(hints('description: "  "\n')).toMatchObject([{ code: "missing-description" }]);
+    expect(hints(`description: ${"a".repeat(1025)}\n`)).toMatchObject([
+      { code: "long-description" },
+    ]);
+    expect(hints(`description: ${"a".repeat(1024)}\n`)).toEqual([]);
   });
   it("rejects reserved names, invalid versions, broken links and dangling relations", () => {
     const docs = bundle();

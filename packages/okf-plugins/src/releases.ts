@@ -12,6 +12,7 @@ import {
 import {
   type ExportContext,
   type MarketplaceInfo,
+  descriptionHint,
   pluginFiles,
   rewriteLinks,
   sha256,
@@ -37,10 +38,21 @@ export type ReleaseFinding = {
   file: string;
   detail: string;
 };
+/**
+ * What makes a skill hard to find for an agent. It stops no approval: an agent
+ * chooses a skill by its description, and gets the title in its place or a
+ * description that is cut.
+ */
+export type ReleaseHint = {
+  code: "missing-description" | "long-description";
+  bundle: string;
+  file: string;
+};
 type Artifact = { bytes: Buffer; sha256: string };
 export type ReleaseReview = {
   id: string;
   version: string;
+  hints: ReleaseHint[];
 } & (
   | { ok: false; findings: ReleaseFinding[] }
   | {
@@ -174,7 +186,11 @@ export function reviewReleases(
     function report(code: ReleaseFinding["code"], detail: string, page = origin) {
       findings.push({ code, bundle: page.bundle, file: page.file, detail });
     }
-    const failed = (): ReleaseReview => ({ ok: false, id, version, findings });
+    const hints = plugin.skills.flatMap((s): ReleaseHint[] => {
+      const code = descriptionHint(s);
+      return code ? [{ code, bundle: s.bundle, file: s.file }] : [];
+    });
+    const failed = (): ReleaseReview => ({ ok: false, id, version, hints, findings });
     if (!validOrigin)
       report("invalid-origin", "Set OKF_URL to the HTTPS origin of the viewer.");
     if (counts.get(id)! > 1) report("collision", `Choose a unique id for ${id}.`);
@@ -285,6 +301,7 @@ export function reviewReleases(
         ok: true,
         id,
         version,
+        hints,
         definition: plugin,
         files,
         fingerprint,

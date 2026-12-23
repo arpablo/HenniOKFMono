@@ -103,7 +103,7 @@
 | --- | --- |
 | `okf-acme-retail/`, `okf-ga4/`, `okf-stackoverflow/`, `okf-crypto-bitcoin/` | the example bundles of the OKF project, Apache 2.0, keys `x-` removed |
 | `fina-s1/` | the bundle of a coffee machine, CC BY 4.0, keys `x-` removed |
-| `okf-review-skills/` | three skills for reviewing a bundle, a plugin concept, their reference pages and a guide, with the profile, CC BY 4.0 |
+| `okf-review-skills/` | a skill for writing a bundle and three for reviewing one, a plugin concept, their reference pages and a guide, with the profile, CC BY 4.0 |
 | `fina-s2/` | the bundle of a variant of that machine with a steam boiler, made from `fina-s1/`, CC BY 4.0 |
 | `fina-s1-scp/`, `fina-s2-scp/` | copies of `fina-s1/` and `fina-s2/` with the map `x-okf-scp` of the Structured Concept Profile; shared pages share their concept id |
 | `fina-s1-scp-de/`, `fina-s2-scp-de/` | German translations of `fina-s1-scp/` and `fina-s2-scp/` as parallel bundles, with the same paths, images, concept ids, revisions and relations and the root language `de` |

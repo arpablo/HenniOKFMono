@@ -49,6 +49,11 @@ export default async function ReleasePage({
             <h3 className="font-semibold">
               {r.id} · {r.version}
             </h3>
+            {r.hints.map((h) => (
+              <p key={h.file} role="note">
+                {h.bundle}/{h.file} · {T.hints[h.code]}
+              </p>
+            ))}
             {r.ok ? (
               <>
                 <p>{r.sources.join(", ")}</p>
