@@ -20,12 +20,18 @@ import {
   COLOURS,
   CustomStyle,
   DEFAULT_STYLE,
-  STYLES,
+  HEADER_PARTS,
+  OKF_STYLE,
+  type ShippedStyle,
   StyleInput,
   StyleValues,
   contrast,
   isCustomId,
+  isStyle,
+  registerStyles,
   shellTexts,
+  shippedStyle,
+  shippedStyles,
   styleAttributes,
   styleCss,
   styleScript,
@@ -35,16 +41,47 @@ import { cleanUp, tempDir } from "../../../test-support/helpers";
 const HERE = fileURLToPath(new URL(".", import.meta.url));
 const DEFAULTS = { title: "Handbook", footer: "Read with care." };
 
+/** Two further variants, as an application registers them. */
+const ROUND: ShippedStyle = {
+  id: "round",
+  name: "Round",
+  description: { en: "Round.", de: "Rund." },
+  base: { headingWeight: 700, radius: 24 },
+  presets: { buttonShape: "pill" },
+};
+const DARK: ShippedStyle = {
+  ...ROUND,
+  id: "dark",
+  name: "Dark",
+  presets: { header: HEADER_PARTS, badgeShape: "square", badgeCase: "upper" },
+};
+beforeEach(() => registerStyles([OKF_STYLE, ROUND, DARK]));
+
 describe("the shipped variants", () => {
-  it("are OKF, the default, Playground and Rhino", () => {
-    expect(STYLES.map((s) => s.id)).toEqual(["okf", "playful", "rhino"]);
-    expect(STYLES.map((s) => s.name)).toEqual(["OKF", "Playground", "Rhino"]);
-    expect(DEFAULT_STYLE).toBe("okf");
+  it("are OKF, the default, and what the application registers", () => {
+    expect(shippedStyles().map((s) => s.id)).toEqual(["okf", "round", "dark"]);
+    expect(DEFAULT_STYLE).toBe(OKF_STYLE.id);
+    expect(isStyle("round")).toBe(true);
+    expect(isCustomId("round")).toBe(false);
+    expect(shippedStyle("gone")).toBe(OKF_STYLE);
+    expect(() => registerStyles([ROUND])).toThrow("okf");
   });
 
-  it("each has a token block in variants.css; OKF repeats the tokens of the components", () => {
+  it("count as the base of a custom variant once they are registered", () => {
+    const custom = { id: "mine", name: "Mine", base: "round", values: {} };
+    expect(CustomStyle.parse(custom).base).toBe("round");
+    expect(StyleInput.safeParse({ name: "Mine", base: "round", values: {} }).success).toBe(
+      true,
+    );
+    registerStyles([OKF_STYLE]);
+    expect(CustomStyle.parse(custom).base).toBe("okf");
+    expect(StyleInput.safeParse({ name: "Mine", base: "round", values: {} }).success).toBe(
+      false,
+    );
+  });
+
+  it("OKF repeats the tokens of the components in variants.css", () => {
     const variants = fs.readFileSync(path.join(HERE, "..", "src", "variants.css"), "utf8");
-    for (const s of STYLES) expect(variants).toContain(`[data-style="${s.id}"]`);
     const components = fs.readFileSync(
       path.join(HERE, "..", "..", "okf-react", "src", "styles.css"),
       "utf8",
@@ -104,7 +141,7 @@ describe("the values of a custom variant", () => {
   it("need a name and a shipped base", () => {
     expect(StyleInput.safeParse({ name: "Mine", base: "okf", values: {} }).success).toBe(true);
     expect(StyleInput.safeParse({ name: "", base: "okf", values: {} }).success).toBe(false);
-    expect(StyleInput.safeParse({ name: "Mine", base: "dark", values: {} }).success).toBe(
+    expect(StyleInput.safeParse({ name: "Mine", base: "gone", values: {} }).success).toBe(
       false,
     );
   });
@@ -183,12 +220,16 @@ describe("from values to CSS", () => {
       "data-button-shape": "pill",
     });
     expect(styleAttributes("okf", { buttonShape: "radius" })).toEqual({});
-    expect(styleAttributes("playful")).toEqual({ "data-button-shape": "pill" });
-    expect(styleAttributes("playful", { buttonShape: "radius" })).toEqual({
+    expect(styleAttributes("round")).toEqual({ "data-button-shape": "pill" });
+    expect(styleAttributes("round", { buttonShape: "radius" })).toEqual({
       "data-button-shape": "radius",
     });
-    expect(styleAttributes("rhino")).toEqual({
-      "data-button-shape": "pill",
+    expect(styleAttributes("dark")).toEqual({
+      "data-badge-case": "upper",
+      "data-badge-shape": "square",
+      "data-header": "ground text muted accent",
+    });
+    expect(styleAttributes("dark", { badgeShape: "pill", badgeCase: "normal" })).toEqual({
       "data-header": "ground text muted accent",
     });
   });

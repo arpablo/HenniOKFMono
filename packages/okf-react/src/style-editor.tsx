@@ -686,6 +686,9 @@ export function StyleEditor({
   const collapsibleBase = shipped.presets.hazardsCollapsible ?? "no";
   const signBase = shipped.presets.noticeSign ?? "show";
   const buttonBase = shipped.presets.buttonShape ?? "radius";
+  const shapeBase = shipped.presets.badgeShape ?? "pill";
+  const fillBase = shipped.presets.badgeFill ?? "soft";
+  const caseBase = shipped.presets.badgeCase ?? "normal";
   const changed = Object.keys(values).length > 0;
 
   async function save(name: string, id: string): Promise<string | null> {
@@ -875,31 +878,31 @@ export function StyleEditor({
                 <Group title={t.styles.badges}>
                   <Choice
                     name={t.styles.badgeShape}
-                    value={values.badgeShape ?? "pill"}
+                    value={values.badgeShape ?? shapeBase}
                     options={BADGE_SHAPES.map((v) => ({
                       value: v,
                       name: t.styles.badgeShapes[v],
                     }))}
-                    set={(v) => put("badgeShape", v === "pill" ? undefined : v)}
+                    set={(v) => put("badgeShape", v === shapeBase ? undefined : v)}
                   />
                   <p className="okf-field__hint">{t.styles.badgeShapeHint}</p>
                   <Choice
                     name={t.styles.badgeFill}
-                    value={values.badgeFill ?? "soft"}
+                    value={values.badgeFill ?? fillBase}
                     options={BADGE_FILLS.map((v) => ({
                       value: v,
                       name: t.styles.badgeFills[v],
                     }))}
-                    set={(v) => put("badgeFill", v === "soft" ? undefined : v)}
+                    set={(v) => put("badgeFill", v === fillBase ? undefined : v)}
                   />
                   <Choice
                     name={t.styles.badgeCase}
-                    value={values.badgeCase ?? "normal"}
+                    value={values.badgeCase ?? caseBase}
                     options={BADGE_CASES.map((v) => ({
                       value: v,
                       name: t.styles.badgeCases[v],
                     }))}
-                    set={(v) => put("badgeCase", v === "normal" ? undefined : v)}
+                    set={(v) => put("badgeCase", v === caseBase ? undefined : v)}
                   />
                 </Group>
                 <Group title={t.styles.badgeColoursGroup}>

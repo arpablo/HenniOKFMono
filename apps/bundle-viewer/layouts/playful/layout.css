@@ -1,12 +1,7 @@
 /*
- * The style variant Playground (`data-style="playful"` on `html`): the
- * same pages in round, lifted cards with warm accents beside the blue.
- * Every rule here stands under that attribute, so OKF stays as it is. The
- * rules stand outside the layers on purpose: they win over the utilities on
- * the elements. The illustrations come from `layouts/playful/`.
- *
- * The tokens of the variant (colours, radii, `--color-okf-play-*`) stand
- * in `@okfmono/okf-styles/variants.css`.
+ * The rules of the layout Playground: the same pages in round, lifted cards
+ * with warm accents beside the blue. They stand outside the layers on
+ * purpose, so that they win over the utilities on the elements.
  */
 
 :root[data-style="playful"] {
@@ -30,17 +25,17 @@
   background:
     radial-gradient(
       40rem 28rem at 105% -5%,
-      color-mix(in oklab, var(--color-okf-play-lilac) 22%, transparent),
+      color-mix(in oklab, var(--color-okf-playful-lilac) 22%, transparent),
       transparent 70%
     ),
     radial-gradient(
       36rem 26rem at -10% 35%,
-      color-mix(in oklab, var(--color-okf-play-mint) 18%, transparent),
+      color-mix(in oklab, var(--color-okf-playful-mint) 18%, transparent),
       transparent 70%
     ),
     radial-gradient(
       30rem 24rem at 90% 85%,
-      color-mix(in oklab, var(--color-okf-play-sun) 16%, transparent),
+      color-mix(in oklab, var(--color-okf-playful-sun) 16%, transparent),
       transparent 70%
     ),
     var(--color-okf-canvas);
@@ -99,9 +94,9 @@
   background: linear-gradient(
     90deg,
     var(--color-okf-accent) 0 25%,
-    var(--color-okf-play-coral) 25% 50%,
-    var(--color-okf-play-sun) 50% 75%,
-    var(--color-okf-play-mint) 75%
+    var(--color-okf-playful-coral) 25% 50%,
+    var(--color-okf-playful-sun) 50% 75%,
+    var(--color-okf-playful-mint) 75%
   );
 }
 
@@ -162,7 +157,7 @@
   width: 3rem;
   height: 6px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--color-okf-accent), var(--color-okf-play-lilac));
+  background: linear-gradient(90deg, var(--color-okf-accent), var(--color-okf-playful-lilac));
 }
 
 /* The heading of a part: a dot of colour before it, no line below. */
@@ -184,9 +179,9 @@
   height: 1.1rem;
   flex: none;
   border-radius: 0.35rem;
-  background: var(--color-okf-play-sun);
+  background: var(--color-okf-playful-sun);
   transform: rotate(12deg);
-  box-shadow: 0.45rem 0.35rem 0 -0.15rem var(--color-okf-play-coral);
+  box-shadow: 0.45rem 0.35rem 0 -0.15rem var(--color-okf-playful-coral);
 }
 
 /* --- Tiles -------------------------------------------------------------------- */
@@ -225,34 +220,42 @@
 }
 /* Each tile of a row gets the next accent for its stroke. */
 :root[data-style="playful"] li:nth-child(4n + 2) > .okf-tile .accent-rule {
-  background: linear-gradient(90deg, var(--color-okf-play-coral), var(--color-okf-play-sun));
+  background: linear-gradient(
+    90deg,
+    var(--color-okf-playful-coral),
+    var(--color-okf-playful-sun)
+  );
 }
 :root[data-style="playful"] li:nth-child(4n + 3) > .okf-tile .accent-rule {
-  background: linear-gradient(90deg, var(--color-okf-play-mint), var(--color-okf-accent));
+  background: linear-gradient(90deg, var(--color-okf-playful-mint), var(--color-okf-accent));
 }
 :root[data-style="playful"] li:nth-child(4n + 4) > .okf-tile .accent-rule {
-  background: linear-gradient(90deg, var(--color-okf-play-lilac), var(--color-okf-play-coral));
+  background: linear-gradient(
+    90deg,
+    var(--color-okf-playful-lilac),
+    var(--color-okf-playful-coral)
+  );
 }
 
 /* The drawn covers of bundles without an image, in the four accents. */
 :root[data-style="playful"] .okf-cover__art {
   --art-ground: var(--color-okf-accent);
-  --art-glow: var(--color-okf-play-lilac);
+  --art-glow: var(--color-okf-playful-lilac);
   --art-ring: #ffffff26;
   --art-text: #fff;
 }
 :root[data-style="playful"] .okf-cover__art[data-tone="1"] {
-  --art-ground: var(--color-okf-play-coral);
-  --art-glow: var(--color-okf-play-sun);
+  --art-ground: var(--color-okf-playful-coral);
+  --art-glow: var(--color-okf-playful-sun);
 }
 :root[data-style="playful"] .okf-cover__art[data-tone="2"] {
-  --art-ground: var(--color-okf-play-mint);
+  --art-ground: var(--color-okf-playful-mint);
   --art-glow: #fff;
   --art-ring: color-mix(in oklab, var(--color-okf-ink) 10%, transparent);
   --art-text: var(--color-okf-ink);
 }
 :root[data-style="playful"] .okf-cover__art[data-tone="3"] {
-  --art-ground: var(--color-okf-play-lilac);
+  --art-ground: var(--color-okf-playful-lilac);
   --art-glow: var(--color-okf-accent);
 }
 :root[data-style="playful"] .okf-cover__art > span {
@@ -272,12 +275,12 @@
   background:
     radial-gradient(
       22rem 16rem at 0% 100%,
-      color-mix(in oklab, var(--color-okf-play-mint) 30%, transparent),
+      color-mix(in oklab, var(--color-okf-playful-mint) 30%, transparent),
       transparent 70%
     ),
     radial-gradient(
       18rem 14rem at 55% -10%,
-      color-mix(in oklab, var(--color-okf-play-lilac) 26%, transparent),
+      color-mix(in oklab, var(--color-okf-playful-lilac) 26%, transparent),
       transparent 70%
     ),
     var(--play-paper);
@@ -314,7 +317,7 @@
 :root[data-style="playful"] .okf-masthead--library h1 {
   background: linear-gradient(
       transparent 68%,
-      color-mix(in oklab, var(--color-okf-play-sun) 75%, transparent) 68% 92%,
+      color-mix(in oklab, var(--color-okf-playful-sun) 75%, transparent) 68% 92%,
       transparent 92%
     )
     no-repeat;
@@ -466,14 +469,14 @@
   align-self: start;
 }
 :root[data-style="playful"] li:nth-child(4n + 2) .okf-chapters__number {
-  background: var(--color-okf-play-coral);
+  background: var(--color-okf-playful-coral);
 }
 :root[data-style="playful"] li:nth-child(4n + 3) .okf-chapters__number {
-  background: var(--color-okf-play-mint);
+  background: var(--color-okf-playful-mint);
   color: var(--color-okf-ink);
 }
 :root[data-style="playful"] li:nth-child(4n + 4) .okf-chapters__number {
-  background: var(--color-okf-play-sun);
+  background: var(--color-okf-playful-sun);
   color: var(--color-okf-ink);
 }
 :root[data-style="playful"] .okf-chapters__title {
@@ -502,7 +505,7 @@
   background:
     radial-gradient(
       10rem 8rem at 100% 0%,
-      color-mix(in oklab, var(--color-okf-play-sun) 40%, transparent),
+      color-mix(in oklab, var(--color-okf-playful-sun) 40%, transparent),
       transparent 70%
     ),
     var(--play-paper);
@@ -535,15 +538,19 @@
   height: 5px;
   margin-top: 0.4rem;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--color-okf-play-coral), var(--color-okf-play-sun));
+  background: linear-gradient(
+    90deg,
+    var(--color-okf-playful-coral),
+    var(--color-okf-playful-sun)
+  );
 }
 :root[data-style="playful"] .okf-content :is(pre, img, table) {
   border-radius: var(--radius-okf);
 }
 :root[data-style="playful"] .okf-content blockquote {
-  border-left-color: var(--color-okf-play-lilac);
+  border-left-color: var(--color-okf-playful-lilac);
   border-radius: 0 var(--radius-okf) var(--radius-okf) 0;
-  background: color-mix(in oklab, var(--color-okf-play-lilac) 12%, transparent);
+  background: color-mix(in oklab, var(--color-okf-playful-lilac) 12%, transparent);
 }
 
 /* --- Empty places, not found, no hits, sign in ----------------------------------- */
@@ -557,7 +564,7 @@
   height: auto;
   margin: 0 auto 1.25rem;
   border-radius: 2rem;
-  animation: okf-play-bob 5s ease-in-out infinite;
+  animation: okf-playful-bob 5s ease-in-out infinite;
 }
 :root[data-style="playful"] div.okf-play-empty {
   border-radius: 2rem;
@@ -568,7 +575,7 @@
   font-weight: 700;
 }
 
-@keyframes okf-play-bob {
+@keyframes okf-playful-bob {
   0%,
   100% {
     transform: translateY(0) rotate(0deg);

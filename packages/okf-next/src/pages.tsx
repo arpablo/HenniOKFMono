@@ -44,7 +44,7 @@ import type { OkfLabels } from "@okfmono/okf-react/labels-en";
 import { PersonalStyleChoice, StyleChoice } from "@okfmono/okf-react/style-choice";
 import { StyleCustomize } from "@okfmono/okf-react/style-customize";
 import { appliedStyle, customStyles } from "@okfmono/okf-styles/store";
-import type { ShellTexts } from "@okfmono/okf-styles/style";
+import { type ShellTexts, shippedStyles } from "@okfmono/okf-styles/style";
 import { ENV, setupToken } from "./instance";
 import {
   ACCOUNT_PATHS,
@@ -584,9 +584,11 @@ export async function CommentsPage({
  */
 export async function StylesPage({
   shell,
+  locale,
   t,
 }: {
   shell: ShellTexts;
+  locale: Locale;
   t: Pick<OkfLabels, "styles">;
 }) {
   await pageRequires("styles", STYLE_PATHS.choice);
@@ -598,9 +600,11 @@ export async function StylesPage({
       <StyleChoice
         start={appliedStyle(custom).id}
         own={await currentPersonalStyle()}
+        shipped={shippedStyles()}
         custom={custom}
         shell={shell}
         customizeHref={STYLE_PATHS.customize}
+        locale={locale}
         t={t}
       />
     </main>
@@ -630,6 +634,7 @@ export async function CustomizeStylePage({
       <StyleCustomize
         start={appliedStyle(custom).id}
         own={await currentPersonalStyle()}
+        shipped={shippedStyles()}
         custom={custom}
         shell={shell}
         backHref={STYLE_PATHS.choice}
@@ -648,9 +653,11 @@ export async function CustomizeStylePage({
  */
 export async function PersonalStylePage({
   shell,
+  locale,
   t,
 }: {
   shell: ShellTexts;
+  locale: Locale;
   t: Pick<OkfLabels, "styles">;
 }) {
   const who = await currentVisitor();
@@ -666,8 +673,10 @@ export async function PersonalStylePage({
       <PersonalStyleChoice
         everyone={appliedStyle(custom).id}
         own={await currentPersonalStyle()}
+        shipped={shippedStyles()}
         custom={custom}
         shell={shell}
+        locale={locale}
         t={t}
       />
       {who && can(who.role, "styles") && (

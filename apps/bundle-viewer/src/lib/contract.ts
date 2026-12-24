@@ -15,6 +15,7 @@ import { z } from "zod";
 import { CONNECT_PATH, SERVER_NAME } from "./connect-guide";
 import { readExtensionsNow } from "./extensions";
 import { INSTALL_PATH } from "./install-guide";
+import { SHIPPED_LAYOUTS } from "./shipped-layouts";
 import { VISIT_PATH } from "./visit-page";
 
 /**
@@ -186,7 +187,8 @@ export const ROUTES: readonly RouteDefinition[] = [
     secured: false,
     responses: { "200": { description: "Markdown.", contentType: "text/markdown" } },
   },
-  ...sharedRoutes(StyleInput),
+  // The bases by name: the check of the store follows the registered layouts.
+  ...sharedRoutes(StyleInput.extend({ base: z.enum(SHIPPED_LAYOUTS.map((s) => s.id)) })),
 ];
 
 /** The descriptions with the extensions that are on: without `skills` they name no plugins. */

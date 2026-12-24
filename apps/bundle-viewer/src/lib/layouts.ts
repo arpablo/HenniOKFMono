@@ -7,11 +7,9 @@ import { type LayoutManifest, layoutManifest } from "@okfmono/okf-styles/layout"
  * `okf` is the standard every other one inherits from. The contract itself
  * stands in `@okfmono/okf-styles/layout`, the check of the folders in
  * `scripts/layout-check.ts`.
- * The pages take every picture from these folders (`LayoutImage`), through
- * the list `layout-files.ts` that `npm run layouts` writes.
- *
- * The values and the rules of the shipped layouts still come from
- * `variants.css`, `playful.css` and `rhino.css`.
+ * Everything about a layout comes from its folder. `npm run layouts` writes
+ * the two files through which the build finds it: the list `layout-files.ts`
+ * and the style sheet `src/app/layouts.css`.
  */
 
 /** The layout every other one inherits from. */

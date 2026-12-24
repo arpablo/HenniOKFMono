@@ -445,7 +445,7 @@ export const de: Texts = {
       layout: {
         roof: "Layout",
         title: "Mach es zu deinem",
-        text: "Der Viewer bringt drei Layouts mit: OKF in den Farben von okf.md, das verspielte Playground und Rhino mit dem Nilpferd. Soll es anders sein? Der Editor baut dein eigenes aus Farben, Schriften, Ecken, Abzeichen, Knöpfen und dem Namen im Kopf.",
+        text: "Der Viewer bringt diese Layouts mit: {looks}. Jedes hat eigene Farben, Schriften und Bilder. Soll es anders sein? Der Editor baut dein eigenes aus Farben, Schriften, Ecken, Abzeichen, Knöpfen und dem Namen im Kopf.",
         where: "Einstellungen|Layout",
       },
     },
@@ -491,7 +491,7 @@ export const de: Texts = {
       look: {
         title: "Aussehen und Betrieb",
         items:
-          "Drei Layouts: OKF, Playground und Rhino|Editor: eigene Farben, Schriften, Ecken, Abzeichen, Knöpfe und Sicherheitshinweise|Eigene Wahl: wer ein Konto hat, wählt ein Layout für sich|Läuft überall: auf deinem Rechner mit Node.js oder auf einem Server mit Docker|Tägliche Sicherung: Teil der Docker-Einrichtung für einen Server",
+          "Layouts zur Wahl: {looks}|Editor: eigene Farben, Schriften, Ecken, Abzeichen, Knöpfe und Sicherheitshinweise|Eigene Wahl: wer ein Konto hat, wählt ein Layout für sich|Läuft überall: auf deinem Rechner mit Node.js oder auf einem Server mit Docker|Tägliche Sicherung: Teil der Docker-Einrichtung für einen Server",
       },
     },
     connect: {

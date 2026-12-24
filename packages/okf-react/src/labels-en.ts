@@ -672,13 +672,6 @@ export const okfEn = {
     text: "The style variant applies to everyone who has not chosen one for themselves: header, pages, search and settings. Choose a shipped variant or one of your own.",
     variants: "Style variants",
     chosen: "Chosen",
-    sentences: {
-      okf: "Light and technical with one blue accent, in the manner of okf.md. The default.",
-      playful:
-        "Modern and playful: round cards that lift, warm accents beside the blue, and illustrations of its own.",
-      rhino:
-        "Warm and theatrical: parchment and rust, titles in a serif, dark stages and the hippo with the top hat in its own pictures.",
-    },
     custom: "Custom variant",
     base: "Base",
     previewOnly: "Preview only",

@@ -6,14 +6,12 @@ import { FONT_KEYS, font } from "./fonts";
  * The style variants of an application. Exactly one applies at a time, for
  * the whole application.
  *
- * Three variants are shipped. OKF is the state of the tokens of the
- * components (`--color-okf-*`, `--font-okf-*`, `--radius-okf*`) without
- * anything set. Playground keeps the blue of OKF and adds round forms,
- * warm accents and the illustrations an application shows only under it
- * (`[data-style="playful"]`). Rhino is parchment, rust and dark stages with
- * titles in a serif and pictures of its own (`[data-style="rhino"]`). A custom variant is a base (the shipped one) and the values that
- * differ from it; it acts as variables and attributes on the element
- * `html`.
+ * This package ships one, OKF: the state of the tokens of the components
+ * (`--color-okf-*`, `--font-okf-*`, `--radius-okf*`) without anything set.
+ * An application brings further ones with `registerStyles` and the token
+ * block `[data-style="<id>"]` of each in its style sheet. A custom variant
+ * is a base (a shipped one) and the values that differ from it; it acts as
+ * variables and attributes on the element `html`.
  *
  * This file also runs in the browser and therefore reads nothing from the
  * file system.
@@ -25,59 +23,84 @@ import { FONT_KEYS, font } from "./fonts";
 export const HEADER_PARTS = ["ground", "text", "muted", "accent"] as const;
 export type HeaderPart = (typeof HEADER_PARTS)[number];
 
-/** What a shipped variant presets beyond its tokens; a custom variant inherits it. */
-type Presets = {
-  /** The parts of the header the variant colours through its `--color-okf-header*` tokens. */
-  header?: readonly HeaderPart[];
-  /** The form of the safety messages; without it `subtle`. */
-  hazardForm?: "subtle" | "iso" | "ansi";
-  /** Whether a reader folds a safety message; without it `no`. */
-  hazardsCollapsible?: "no" | "open" | "closed";
-  /** The sign of a notice; without it `show`. */
-  noticeSign?: "show" | "hide";
-  /** The form of buttons; without it `radius`, the corner radius of the variant. */
-  buttonShape?: "radius" | "pill" | "square";
+/** A variant that comes with the application: plain data, so that a page hands it to the browser. */
+export type ShippedStyle = {
+  id: string;
+  name: string;
+  /** One sentence for the card of the choice. */
+  description: { en: string; de: string };
+  /** What the variant fixes and a custom one can change; the editor shows it while nothing is set. */
+  base: { headingWeight: (typeof WEIGHTS)[number]; radius: number };
+  /** What the variant presets beyond its tokens; a custom variant inherits it. */
+  presets: {
+    /** The parts of the header the variant colours through its `--color-okf-header*` tokens. */
+    header?: readonly HeaderPart[];
+    /** The form of the safety messages; without it `subtle`. */
+    hazardForm?: HazardForm;
+    /** Whether a reader folds a safety message; without it `no`. */
+    hazardsCollapsible?: HazardCollapsible;
+    /** The sign of a notice; without it `show`. */
+    noticeSign?: NoticeSign;
+    /** The form of badges, their fill and their lettering; without them `pill`, `soft`, `normal`. */
+    badgeShape?: BadgeShape;
+    badgeFill?: BadgeFill;
+    badgeCase?: BadgeCase;
+    /** The form of buttons; without it `radius`, the corner radius of the variant. */
+    buttonShape?: ButtonShape;
+  };
 };
 
-export const STYLES = [
-  {
-    id: "okf",
-    name: "OKF",
-    // What the rules of the variant fix and a custom variant can change; the
-    // editor shows these values while nothing is set.
-    base: { headingWeight: 600, radius: 12 },
-    presets: {} as Presets,
-  },
-  {
-    id: "playful",
-    name: "Playground",
-    base: { headingWeight: 700, radius: 24 },
-    presets: { buttonShape: "pill" } as Presets,
-  },
-  {
-    id: "rhino",
-    name: "Rhino",
-    base: { headingWeight: 400, radius: 20 },
-    presets: { buttonShape: "pill", header: HEADER_PARTS } as Presets,
-  },
-] as const;
-
-export type StyleId = (typeof STYLES)[number]["id"];
-const STYLE_IDS = STYLES.map((s) => s.id) as [StyleId, ...StyleId[]];
+/** The identifier of a shipped variant. */
+export type StyleId = string;
 
 /**
  * The state of the tokens without anything set: it applies without
  * JavaScript, and while the admin has chosen nothing and the environment
  * names nothing known.
  */
-export const DEFAULT_STYLE: StyleId = "okf";
+export const DEFAULT_STYLE = "okf";
 
-export function isStyle(value: unknown): value is StyleId {
-  return STYLES.some((s) => s.id === value);
+/** The variant this package ships. */
+export const OKF_STYLE: ShippedStyle = {
+  id: DEFAULT_STYLE,
+  name: "OKF",
+  description: {
+    en: "Light and technical with one blue accent, in the manner of okf.md. The default.",
+    de: "Hell und technisch mit einem blauen Akzent, in der Art von okf.md. Die Vorgabe.",
+  },
+  base: { headingWeight: 600, radius: 12 },
+  presets: {},
+};
+
+// On `globalThis`, so that every bundle of a framework sees the same.
+const KEY = Symbol.for("okfmono.styles.shipped");
+const slot = globalThis as unknown as Record<symbol, readonly ShippedStyle[] | undefined>;
+
+/**
+ * Names the shipped variants of the application, in the order of the choice.
+ * The default must be among them. The server calls it before it reads a
+ * stored variant, the browser with what the page brings along.
+ */
+export function registerStyles(styles: readonly ShippedStyle[]): void {
+  if (!styles.some((s) => s.id === DEFAULT_STYLE)) {
+    throw new Error(`The style variants must include ${DEFAULT_STYLE}.`);
+  }
+  slot[KEY] = styles;
 }
 
-export function shippedStyle(id: StyleId) {
-  return STYLES.find((s) => s.id === id)!;
+/** Every shipped variant; without a registration OKF alone. */
+export function shippedStyles(): readonly ShippedStyle[] {
+  return slot[KEY] ?? [OKF_STYLE];
+}
+
+export function isStyle(value: unknown): value is StyleId {
+  return shippedStyles().some((s) => s.id === value);
+}
+
+/** A shipped variant; an unknown identifier gives the default. */
+export function shippedStyle(id: StyleId): ShippedStyle {
+  const styles = shippedStyles();
+  return styles.find((s) => s.id === id) ?? styles.find((s) => s.id === DEFAULT_STYLE)!;
 }
 
 /* --- Parameters of a custom variant ----------------------------------------- */
@@ -304,10 +327,11 @@ const Name = z
   .max(LIMITS.name)
   .regex(/^\P{Cc}*$/u);
 
+/** The base of a custom variant. Read at the check, so that a later registration counts. */
+const Base = z.string().refine(isStyle, { error: "no shipped variant" });
+
 /** What comes when saving: name, base, values. The identifier stands in the address. */
-export const StyleInput = z
-  .object({ name: Name, base: z.enum(STYLE_IDS), values: StyleValues })
-  .strict();
+export const StyleInput = z.object({ name: Name, base: Base, values: StyleValues }).strict();
 
 /** A custom variant as it is stored, `<id>.json`. */
 export const CustomStyle = z
@@ -315,7 +339,7 @@ export const CustomStyle = z
     id: z.string().regex(SLUG).max(LIMITS.id),
     name: Name,
     // A variant stored on a base that is no longer shipped stands on the default.
-    base: z.enum(STYLE_IDS).catch(DEFAULT_STYLE),
+    base: Base.catch(DEFAULT_STYLE),
     values: StyleValues,
   })
   .strict();
@@ -433,13 +457,13 @@ export function styleAttributes(
   if ((values.noticeSign ?? presets.noticeSign) === "hide") {
     attributes["data-notice-sign"] = "hide";
   }
-  if (values.badgeShape && values.badgeShape !== "pill") {
-    attributes["data-badge-shape"] = values.badgeShape;
+  const shape = values.badgeShape ?? presets.badgeShape;
+  if (shape && shape !== "pill") attributes["data-badge-shape"] = shape;
+  const fill = values.badgeFill ?? presets.badgeFill;
+  if (fill && fill !== "soft") attributes["data-badge-fill"] = fill;
+  if ((values.badgeCase ?? presets.badgeCase) === "upper") {
+    attributes["data-badge-case"] = "upper";
   }
-  if (values.badgeFill && values.badgeFill !== "soft") {
-    attributes["data-badge-fill"] = values.badgeFill;
-  }
-  if (values.badgeCase === "upper") attributes["data-badge-case"] = "upper";
   // A base with buttons of its own form needs the attribute for `radius` too,
   // so that the rule of the attribute wins over the rule of the base.
   const button = values.buttonShape ?? presets.buttonShape;

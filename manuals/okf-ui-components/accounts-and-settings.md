@@ -3,7 +3,7 @@ type: Reference
 title: Accounts and settings
 description: "The components for accounts and for the admin. Signing in and up, the own account, the user management, the header menu, the forms of folders and sources, and the choice and the editor of the style variants."
 tags: [components, accounts, settings, admin, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-24T15:05:00Z" }
 ---
 
 # Forms with server actions
@@ -90,11 +90,11 @@ These components choose and edit the style variants
 
 | Component | Module | What it shows | Main props |
 | --- | --- | --- | --- |
-| `StyleChoice` | `style-choice.tsx` | the cards of the variants for the admin, who chooses one for everyone | `start`, `own`, `custom`, `shell`, `customizeHref` |
-| `PersonalStyleChoice` | `style-choice.tsx` | the same cards for a user with the permission `chooseStyle`, who keeps a choice in a cookie | `everyone`, `own`, `custom`, `shell` |
+| `StyleChoice` | `style-choice.tsx` | the cards of the variants for the admin, who chooses one for everyone | `start`, `own`, `custom`, `shell`, `shipped`, `locale`, `customizeHref` |
+| `PersonalStyleChoice` | `style-choice.tsx` | the same cards for a user with the permission `chooseStyle`, who keeps a choice in a cookie | `everyone`, `own`, `custom`, `shell`, `shipped`, `locale` |
 | `StyleSample` | `style-choice.tsx` | a small piece of page in the values of a variant, through `data-style` | `card` |
 | `StyleEditor` | `style-editor.tsx` | the editor of a custom variant in tabs, with a preview | `start`, `own`, `custom`, `shell`, `close`, `saved`, `locale` |
-| `StyleCustomize` | `style-customize.tsx` | the editor on a page of its own | `start`, `own`, `custom`, `shell`, `backHref`, `locale` |
+| `StyleCustomize` | `style-customize.tsx` | the editor on a page of its own | `start`, `own`, `custom`, `shell`, `shipped`, `backHref`, `locale` |
 | `StyleDialog` | `style-dialog.tsx` | a dialog over the page on the element `dialog`, which keeps the focus inside and closes with Escape | `open`, `title`, `close`, `children` |
 
 The variant on the page is shared through `style-state.ts`, with

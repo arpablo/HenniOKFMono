@@ -2,6 +2,7 @@ import { accountsDb } from "@okfmono/okf-accounts/users";
 import { setUpInstance } from "@okfmono/okf-next/instance";
 import { LOCALE_COOKIE, localeOf, texts } from "../i18n/server";
 import { dataDirectory } from "./config";
+import "./shipped-layouts";
 
 /** The language of a request for an e-mail: the chosen one, else the browser's. */
 function mailLabels(headers: Headers | null) {

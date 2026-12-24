@@ -100,21 +100,22 @@ The viewer keeps no reading history (decision 104). `src/lib/instance.ts`
 drops the tables of the former history; `apps/bundle-viewer/e2e/reading-tools.spec.ts`
 checks that none is offered.
 
-The token blocks of the variants OKF, Playground and Rhino and the rules for the attributes of a custom variant live in `packages/okf-styles/src/variants.css`.
-
 `layouts/okf/`, `layouts/playful/` and `layouts/rhino/` are the layouts
-after the contract (decision 139), each with `layout.json` and `images/`;
-`okf` is the standard. `src/lib/layouts.ts` holds the places for pictures
-and the classes a layout may address (`STANDARD_LAYOUT`, `LAYOUT_PLACES`,
-`LayoutPlace`, `ViewerLayout`, `LAYOUT_CLASSES`, `LAYOUT_PICTURE_CLASSES`),
+after the contract (decision 139), each with `layout.json` and `images/`,
+Playground and Rhino also with their rules in `layout.css`; `okf` is the
+standard, whose tokens stand in `variants.css` of `@okfmono/okf-styles`.
+`src/lib/layouts.ts` holds the places for pictures and the classes a
+layout may address (`STANDARD_LAYOUT`, `LAYOUT_PLACES`, `LayoutPlace`,
+`ViewerLayout`, `LAYOUT_CLASSES`, `LAYOUT_PICTURE_CLASSES`),
 `scripts/layout-check.ts` the check of the folders (`checkLayouts`,
-`sheetFaults`, `CheckedLayouts`, `PICTURE_LIMIT`). The pages take the
-pictures from there, the values still come from `variants.css`; a test
-compares the two.
+`sheetFaults`, `CheckedLayouts`, `PICTURE_LIMIT`).
+`scripts/layout-files.ts` (`layoutFiles`, `layoutSheet`) gives the two
+files that `npm run layouts` writes: `src/lib/layout-files.ts` and
+`src/app/layouts.css`, the imports of the rules and the tokens of each
+layout. `src/lib/shipped-layouts.ts` (`RESOLVED_LAYOUTS`,
+`SHIPPED_LAYOUTS`) registers the layouts as style variants when it is
+imported, which `src/lib/instance.ts` does.
 
-`src/app/playful.css` holds the rules of the variant Playground, all under
-`[data-style="playful"]`, and `src/app/rhino.css` those of the variant
-Rhino under `[data-style="rhino"]`.
 `src/components/auth-stage.tsx` (`AuthStage`) and `src/app/auth.css` hold the
 stage of the sign-in, the sign-up and the pages of a password: the picture
 of the layout and the form as a card before it.

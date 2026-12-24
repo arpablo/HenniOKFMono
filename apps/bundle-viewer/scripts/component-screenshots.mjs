@@ -11,7 +11,7 @@
  * The pictures go into `images/components/` of the bundle, named
  * `<component>.png` for OKF and `<component>-playground.png` for
  * Playground. Playground is shown by the attribute `data-style="playful"`
- * on `html`, which is all the variant needs (`variants.css`, `playful.css`).
+ * on `html`, which is all the variant needs (`layouts.css`).
  *
  * Needs Playwright with its Chromium (`PLAYWRIGHT_BROWSERS_PATH` in a cloud
  * container) and a free port 3395. The data directory is removed afterwards.

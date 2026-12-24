@@ -669,13 +669,6 @@ export const okfDe: OkfLabels = {
     text: "Die Stilvariante gilt für alle, die keine eigene gewählt haben: Kopfzeile, Seiten, Suche und Einstellungen. Wähle eine mitgelieferte Variante oder eine eigene.",
     variants: "Stilvarianten",
     chosen: "Gewählt",
-    sentences: {
-      okf: "Hell und technisch mit einem blauen Akzent, in der Art von okf.md. Die Vorgabe.",
-      playful:
-        "Modern und verspielt: runde Karten, die sich heben, warme Akzente neben dem Blau und eigene Illustrationen.",
-      rhino:
-        "Warm und wie auf einer Bühne: Pergament und Rost, Titel mit Serifen, dunkle Bühnen und das Nilpferd mit dem Zylinder auf eigenen Bildern.",
-    },
     custom: "Eigene Variante",
     base: "Vorlage",
     previewOnly: "Nur Vorschau",

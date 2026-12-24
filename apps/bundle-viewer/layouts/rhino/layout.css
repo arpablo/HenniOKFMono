@@ -1,12 +1,7 @@
 /*
- * The style variant Rhino (`data-style="rhino"` on `html`): the same pages
- * on parchment with titles in a serif and dark stages as heads. Every rule
- * here stands under that attribute. The rules stand outside the layers on
- * purpose: they win over the utilities on the elements. The pictures come
- * from `layouts/rhino/`.
- *
- * The tokens of the variant (colours, radii, `--color-okf-rhino-*`) stand in
- * `@okfmono/okf-styles/variants.css`.
+ * The rules of the layout Rhino: the same pages on parchment with titles in
+ * a serif and dark stages as heads. They stand outside the layers on
+ * purpose, so that they win over the utilities on the elements.
  */
 
 :root[data-style="rhino"] {
@@ -326,6 +321,23 @@
 }
 :root[data-style="rhino"] .okf-play-empty h1 {
   font-size: 2.5rem;
+}
+
+/* --- The pages for signing in ----------------------------------------------- */
+
+@media (max-width: 39.99rem) {
+  :root[data-style="rhino"] .auth-stage > img {
+    object-position: 100% 80%;
+  }
+}
+:root[data-style="rhino"] .auth-stage__front .okf-title::after {
+  width: 3.5rem;
+  background: linear-gradient(
+    90deg,
+    var(--color-okf-accent),
+    var(--color-okf-rhino-rust),
+    var(--color-okf-rhino-gold)
+  );
 }
 
 /* --- The welcome page ------------------------------------------------------------- */

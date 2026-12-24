@@ -5,11 +5,13 @@ import {
   type CustomStyle,
   DEFAULT_STYLE,
   type ShellTexts,
+  type ShippedStyle,
   type StyleId,
   type StyleValues,
   applyShellTexts,
   applyStyle,
   isStyle,
+  registerStyles,
   shellTexts,
 } from "@okfmono/okf-styles/style";
 
@@ -36,6 +38,11 @@ const known = new Map<string, CustomStyle>();
 
 /** The texts of the shell without a custom variant, in the language of the page. */
 let defaults: ShellTexts | null = null;
+
+/** Takes over the shipped variants the page brings along, in the browser and while rendering. */
+export function rememberShipped(styles: readonly ShippedStyle[]): void {
+  registerStyles(styles);
+}
 
 export function rememberCustom(styles: readonly CustomStyle[]): void {
   for (const s of styles) known.set(s.id, s);

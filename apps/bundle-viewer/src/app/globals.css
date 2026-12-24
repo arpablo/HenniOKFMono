@@ -9,8 +9,7 @@
 @import "@okfmono/okf-styles/fonts.css";
 @import "@okfmono/okf-styles/variants.css";
 @import "./home.css";
-@import "./playful.css";
-@import "./rhino.css";
+@import "./layouts.css";
 @import "./auth.css";
 
 @source "./";

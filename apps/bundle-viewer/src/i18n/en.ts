@@ -441,7 +441,7 @@ export const en = {
       layout: {
         roof: "Layout",
         title: "Make it yours",
-        text: "The viewer comes with three looks, OKF in the colours of okf.md, the playful Playground and Rhino with the hippo. Want another? The editor makes your own from colours, fonts, corners, badges, buttons and the name in the header.",
+        text: "The viewer comes with these looks: {looks}. Each has its own colours, fonts and pictures. Want another? The editor makes your own from colours, fonts, corners, badges, buttons and the name in the header.",
         where: "Settings|Layout",
       },
     },
@@ -487,7 +487,7 @@ export const en = {
       look: {
         title: "Look and operation",
         items:
-          "Three looks: OKF, Playground and Rhino|Editor: colours, fonts, corners, badges, buttons and safety messages of your own|Own choice: everyone with an account picks a look for themselves|Runs anywhere: on your computer with Node.js, or on a server with Docker|Daily backup: part of the Docker setup for a server",
+          "Looks to choose from: {looks}|Editor: colours, fonts, corners, badges, buttons and safety messages of your own|Own choice: everyone with an account picks a look for themselves|Runs anywhere: on your computer with Node.js, or on a server with Docker|Daily backup: part of the Docker setup for a server",
       },
     },
     connect: {

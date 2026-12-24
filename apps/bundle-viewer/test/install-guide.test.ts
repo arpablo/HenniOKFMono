@@ -5,6 +5,7 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { devOrigins } from "../src/lib/dev-origins";
 import { installGuide } from "../src/lib/install-guide";
+import { SHIPPED_LAYOUTS } from "../src/lib/shipped-layouts";
 
 const guide = installGuide("https://docs.example.org");
 const between = (from: string, to: string) =>
@@ -27,6 +28,15 @@ describe("the questions of /install.md", () => {
     const written = new Set([...table.matchAll(/^\| (\d+) \|/gm)].map((m) => m[1]));
     // The folder and the bundles are no settings: they stand in the commands.
     expect([...written]).toEqual([...asked].slice(2));
+  });
+});
+
+describe("the looks in /install.md", () => {
+  it("are the layouts of the viewer, each with its line but the default", () => {
+    for (const { id, name, description } of SHIPPED_LAYOUTS) {
+      expect(questions).toContain(`- ${name}. ${description.en}`);
+      expect(settings.includes(`| 10 | ${name} | \`OKF_STYLE=${id}\` |`)).toBe(id !== "okf");
+    }
   });
 });
 

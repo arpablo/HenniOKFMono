@@ -3,7 +3,7 @@ type: Guide
 title: Style sheet and tokens
 description: "The shared style sheet of the components for Tailwind CSS 4, the tokens named okf it defines, the rules for the class names okf-* and the few utilities the markup keeps."
 tags: [components, css, tailwind, tokens, styling]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T15:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-24T15:05:00Z" }
 ---
 
 # One style sheet for every component
@@ -20,7 +20,7 @@ and the style variants in `apps/bundle-viewer/src/app/globals.css`.
 @import "@okfmono/okf-styles/fonts.css";
 @import "@okfmono/okf-styles/variants.css";
 @import "./home.css";
-@import "./playful.css";
+@import "./layouts.css";
 ```
 
 The style sheet brings three things.

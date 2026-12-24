@@ -9,6 +9,7 @@ import { WelcomeMotion } from "../../components/welcome-motion";
 import { getTexts } from "../../i18n/server";
 import { CONNECT_PATH, connectPrompt } from "../../lib/connect-guide";
 import { INSTALL_PATH, installPrompt } from "../../lib/install-guide";
+import { SHIPPED_LAYOUTS } from "../../lib/shipped-layouts";
 import {
   CHAPTERS,
   CONNECT_SECTION,
@@ -41,11 +42,14 @@ const BEFORE_PAINT = `document.documentElement.classList.add("welcome-js")`;
  * JavaScript or with `prefers-reduced-motion`.
  */
 export default async function Welcome() {
-  const { t } = await getTexts();
+  const { locale, t } = await getTexts();
   const w = t.welcome;
   // The page speaks of the application, not of the library it shows.
   const name = t.app.title;
   const band = parts(w.band);
+  const looks = new Intl.ListFormat(locale === "en" ? "en-GB" : locale).format(
+    SHIPPED_LAYOUTS.map((s) => s.name),
+  );
   const sent = await headers();
   const base = baseAddress(
     new Request(`http://${sent.get("host") ?? "localhost"}`, { headers: new Headers(sent) }),
@@ -271,7 +275,7 @@ export default async function Welcome() {
                 <h3 id={`welcome-${c.id}-title`} className="welcome-h3">
                   {text.title}
                 </h3>
-                <p className="welcome-paragraph">{text.text}</p>
+                <p className="welcome-paragraph">{text.text.replace("{looks}", looks)}</p>
                 <p className="welcome-where">
                   <span className="welcome-where__title">{w.where}</span>
                   {parts(text.where).map((place) => (
@@ -309,7 +313,7 @@ export default async function Welcome() {
                 {"note" in group && <p className="welcome-group__note">{group.note}</p>}
               </div>
               <dl className="welcome-group__items">
-                {named(group.items).map((item) => (
+                {named(group.items.replace("{looks}", looks)).map((item) => (
                   <div key={item.name}>
                     <dt>{item.name}</dt>
                     <dd>{item.text}</dd>
