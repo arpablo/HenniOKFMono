@@ -3,7 +3,7 @@ type: Guide
 title: Status
 description: What needs attention, the status page, Read now, visits per day, and reading the sources from a script.
 tags: [admins, status, sync]
-generated: { by: claude-code/2.1.353, at: "2026-12-24T09:20:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-24T10:40:00Z" }
 ---
 
 # Is everything all right?
@@ -47,6 +47,10 @@ The gear, then **Status**, or the link in the footer:
   still matches the sources;
 - the **backup**: when the last one succeeded, and the reason when the
   last run failed;
+- the **semantic search (RAG)**: whether it is on, the library that
+  computes the vectors with its version, the model, and how many pages have
+  vectors. When it is off, the page names the variable that switches it on.
+  [The semantic search](../agents/semantic-search.md) explains it;
 - the **sources** with their state, the bundles that have **findings**,
   each with a link to its page of findings, and the findings of the
   sources themselves;

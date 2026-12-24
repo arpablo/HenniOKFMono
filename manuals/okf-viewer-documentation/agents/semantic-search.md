@@ -49,8 +49,9 @@ The semantic search is off until the admin sets one variable.
 | `OKF_EMBEDDING_DOWNLOAD=false` | forbids the download; the files of the model must then lie in `models/<name of the model>/` of the data directory |
 
 At the first start the viewer fetches the model, about 135 MB, and computes
-the vectors of every page in the background. The page **Settings** shows
-how far it is. Until it is ready, agents and readers find by words alone.
+the vectors of every page in the background. The page
+[Status](../admins/status.md) shows whether the search is on, which library
+and model it uses and how far it is. Until it is ready, agents and readers find by words alone.
 
 # Choosing the model
 
@@ -71,7 +72,7 @@ For another model change `OKF_EMBEDDING_MODEL` and start the viewer again.
 It fetches the new model and computes every vector anew. The search goes by
 words until that is done. The files of the old model stay in `models/` of
 the data directory, and you may delete them. A name the viewer does not
-know switches nothing on, and the page **Settings** then lists the names it
+know switches nothing on, and the page **Status** then lists the names it
 knows.
 
 # Is it worth it?

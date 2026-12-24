@@ -62,6 +62,8 @@ The rules for entries and the list of all of them are in
     (2026-12-24). The page showed the fixed text 0.1.0 after the release
     0.2.0. The user wants the right version, as a link to the page of the
     release on GitHub.
+136. **`/status` shows whether RAG is on and which library it uses**
+    (2026-12-24). The user could not see either there.
 
 ## Determined by Claude, confirmed
 
@@ -245,3 +247,10 @@ On 2026-12-08, confirmed with decision 47:
   setting from `.env` and `sources.env` and pulls by default, and
   `OKF_PULL_POLICY=never` keeps an image built there. No backup service,
   since the data lies in a Docker volume.
+- **KB. The rows of the semantic search on `/status`** (2026-12-24,
+  unconfirmed). Decision 136. RAG is read as the semantic search. It has a
+  section of its own below the backup, also when it is off, and then names
+  `OKF_EMBEDDING_MODEL`. The library is Transformers.js with the version
+  `package.json` of the embeddings pins, and a test compares it with the
+  version installed, so that the page loads no library to name it.
+  There is still no switch in the interface.

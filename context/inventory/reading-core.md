@@ -79,11 +79,13 @@
 | `store.ts` | the vectors in SQLite | `StoredPassage`, `Matrix`, `VectorStore`, `openStore` |
 | `reconcile.ts` | vectors in line with the pages of an index | `ReconcileOptions`, `ReconcileResult`, `reconcile` |
 | `rank.ts` | the exact scan, the pages related to a page, and reciprocal rank fusion | `Ranked`, `rankSemantic`, `rankRelated`, `RRF_K`, `fuse` |
+| `engine.ts` | the library that computes the vectors, with its version, for a status | `ENGINE` |
 | `service.ts` | model, vectors and ranking as one object | `SemanticState`, `SemanticStatus`, `SemanticOptions`, `Semantic`, `createSemantic` |
 
 In the viewer `src/lib/semantic.ts` reads `OKF_EMBEDDING_MODEL` and holds
 the service (`SemanticConfig`, `readSemanticConfig`, `scheduleSemantic`,
 `semanticStatus`, `mcpSemantic`, `closePages`, `CLOSE_PAGES`,
-`relatedRanking`). Tests in
-`packages/okf-embeddings/test/embeddings.test.ts` and `model.test.ts`,
+`relatedRanking`), and `src/lib/semantic-rows.tsx` makes its rows on
+`/status` (`semanticRows`). Tests in
+`packages/okf-embeddings/test/embeddings.test.ts`, `engine.test.ts` and `model.test.ts`,
 and `apps/bundle-viewer/test/semantic.test.ts`.
