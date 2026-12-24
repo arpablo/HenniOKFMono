@@ -36,30 +36,88 @@ services:
       # The seed of library.json, read only while the data directory has
       # none: an empty library, or /app/examples/library.json.
       OKF_LIBRARY: ${OKF_LIBRARY:-/app/seed/library.json}
-      # Or one bundle in place of a library, such as a mounted directory
-      # (INSTALL.md, "Showing one bundle").
-      OKF_BUNDLE: ${OKF_BUNDLE:-}
       # The main address; its host is the relying party of passkeys.
       OKF_URL: https://${OKF_HOST:?OKF_HOST must be set}
+      # Creates the first admin on /sign-in; may be removed afterwards.
       OKF_SETUP_TOKEN: ${OKF_SETUP_TOKEN:-}
-      OKF_AUTH_SECRET: ${OKF_AUTH_SECRET:-}
-      OKF_STYLE: ${OKF_STYLE:-}
-      OKF_EXTENSIONS: ${OKF_EXTENSIONS:-}
-      OKF_VISIBILITY_STRICT: ${OKF_VISIBILITY_STRICT:-}
+
+      # --- Options of the viewer -------------------------------------------
+      # The same list in compose.local.yml and compose.vps.yml. A line with
+      # "# " in front is off, and its value is the default or an example.
+      # Switch one on here by removing the "# ", or set the same name in
+      # .env, which reaches the viewer without a change here. A line that is
+      # on here comes before .env and sources.env. Keep the quotes. The page
+      # "Settings" of the documentation explains every option.
+
+      # One bundle in place of a library: a directory or a zip file, mounted
+      # below under "volumes". It comes before OKF_LIBRARY.
+      # OKF_BUNDLE: "/bundle"
+
+      # The style variant while the admin has chosen none: okf, playful,
+      # rhino or the name of a custom variant.
+      # OKF_STYLE: "okf"
+      # The extensions that are on until the admin switches one, or none.
+      # OKF_EXTENSIONS: "maps,skills,hazards,embeds,scp"
+      # true: a new bundle is seen by the admins only until one releases it.
+      # OKF_VISIBILITY_STRICT: "true"
+      # How often the viewer looks for changed sources, at least 5.
+      # OKF_REFRESH_SECONDS: "60"
+
+      # The semantic search, off without a model. The viewer fetches the
+      # model once: multilingual-e5-small (135 MB),
+      # snowflake-arctic-embed-m-v2.0 (328 MB) or bge-m3 (587 MB).
+      # OKF_EMBEDDING_MODEL: "multilingual-e5-small"
+      # false: never fetch it; its files lie in models/ of the data directory.
+      # OKF_EMBEDDING_DOWNLOAD: "false"
+
       # true: /mcp serves reading without an API key, as a guest sees it.
-      OKF_MCP_PUBLIC: ${OKF_MCP_PUBLIC:-}
-      OKF_MCP_GUEST_LIMIT: ${OKF_MCP_GUEST_LIMIT:-}
-      OKF_REFRESH_SECONDS: ${OKF_REFRESH_SECONDS:-60}
-      OKF_SIGN_IN_LIMIT: ${OKF_SIGN_IN_LIMIT:-30}
-      # Further origins from which a browser may sign in, separated by
-      # commas; empty: only the main address (INSTALL.md).
-      OKF_TRUSTED_ORIGINS: ${OKF_TRUSTED_ORIGINS:-}
-    # The tokens of Git sources, one line OKF_SOURCE_<NAME>=<token> each,
-    # the mail server, signing up and the captcha (OKF_SMTP_..., OKF_MAIL_...,
-    # OKF_SIGN_UP, OKF_CAPTCHA...; INSTALL.md, "Signing up and e-mail"),
-    # and OKF_SYNC_TOKEN, the token of POST /sync: from sources.env, or from
-    # the environment of the project, which the Docker Manager of Hostinger
-    # keeps in .env beside this file.
+      # OKF_MCP_PUBLIC: "true"
+      # MCP requests per minute, for an address without a key and an agent.
+      # OKF_MCP_GUEST_LIMIT: "30"
+      # OKF_MCP_LIMIT: "120"
+
+      # Further origins from which a browser may sign in, with commas.
+      # OKF_TRUSTED_ORIGINS: "http://192.168.1.20:3000"
+      # Per minute: sign-in attempts of an address and of a user name,
+      # comments and uploaded images of an account, calls of POST /sync.
+      # OKF_SIGN_IN_LIMIT: "30"
+      # OKF_ACCOUNT_SIGN_IN_LIMIT: "5"
+      # OKF_COMMENT_LIMIT: "20"
+      # OKF_UPLOAD_LIMIT: "10"
+      # OKF_SYNC_LIMIT: "5"
+
+      # E-mail for a forgotten password and for signing up. Port 465 is SSL,
+      # 587 STARTTLS.
+      # OKF_SMTP_HOST: "smtp.example.org"
+      # OKF_SMTP_PORT: "587"
+      # OKF_SMTP_USER: "viewer@example.org"
+      # OKF_MAIL_FROM: "OKF Viewer <viewer@example.org>"
+      # Hears of every account that waits for approval.
+      # OKF_MAIL_NOTIFY: "admin@example.org"
+      # Who may create an account: off (only the admin), approval or open.
+      # OKF_SIGN_UP: "off"
+      # A captcha in front of signing up: turnstile or hcaptcha.
+      # OKF_CAPTCHA: "turnstile"
+      # OKF_CAPTCHA_SITE_KEY: "<site key>"
+
+      # Secrets: write the value into .env, not here. It reaches the viewer
+      # from there, so these lines can stay off.
+      # The password of the mail server and the secret of the captcha.
+      # OKF_SMTP_PASSWORD: "${OKF_SMTP_PASSWORD}"
+      # OKF_CAPTCHA_SECRET: "${OKF_CAPTCHA_SECRET}"
+      # The session secret, at least 32 characters; without it one is
+      # generated in the data directory.
+      # OKF_AUTH_SECRET: "${OKF_AUTH_SECRET}"
+      # Lets a script read the sources anew with POST /sync.
+      # OKF_SYNC_TOKEN: "${OKF_SYNC_TOKEN}"
+      # The token of a private Git source; the source names the variable.
+      # OKF_SOURCE_HANDBOOK: "${OKF_SOURCE_HANDBOOK}"
+      # --- End of the options ----------------------------------------------
+    # The options and the tokens of Git sources, one line
+    # OKF_SOURCE_<NAME>=<token> each: from sources.env, or from the
+    # environment of the project, which the Docker Manager of Hostinger
+    # keeps in .env beside this file. What is on under "environment" comes
+    # before them.
     env_file:
       - path: sources.env
         required: false
@@ -68,6 +126,8 @@ services:
     volumes:
       # The data directory of the instance. It belongs in the backup.
       - ${OKF_DATA_DIR:-/srv/okf-bundle-viewer}:/data
+      # The bundle of OKF_BUNDLE, or directories for the library, read only.
+      # - /srv/my-bundle:/bundle:ro
     networks:
       - traefik
     labels:

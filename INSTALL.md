@@ -256,6 +256,10 @@ nano docker/.env
 | `TRAEFIK_NETWORK`, `TRAEFIK_ENTRYPOINT`, `TRAEFIK_CERTRESOLVER` | the three names of step 3 |
 | `ACME_EMAIL` | only with Traefik of step 3 b |
 
+`docker/compose.vps.yml` shows every option of the viewer under
+`environment`, the optional ones commented out with their default or an
+example. A line that is on there comes before `docker/.env`.
+
 From `OKF_HOST` the Compose file sets `OKF_URL` to `https://<subdomain>.<domain>`,
 the main address to which passkeys are bound. A browser signs in only at this
 address and at those of `OKF_TRUSTED_ORIGINS`. The headers of a request never

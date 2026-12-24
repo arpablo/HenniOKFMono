@@ -64,6 +64,9 @@ The rules for entries and the list of all of them are in
     release on GitHub.
 136. **`/status` shows whether RAG is on and which library it uses**
     (2026-12-24). The user could not see either there.
+138. **Both Compose files show every option, commented out where it is
+    optional** (2026-12-24). The one for one's own computer named fewer
+    than the one for a VPS.
 
 ## Determined by Claude, confirmed
 
@@ -254,3 +257,12 @@ On 2026-12-08, confirmed with decision 47:
   `package.json` of the embeddings pins, and a test compares it with the
   version installed, so that the page loads no library to name it.
   There is still no switch in the interface.
+- **KD. How the Compose files show the options** (2026-12-24, unconfirmed).
+  Decision 138. One list, word for word the same in both files, and
+  `tests/compose.test.ts` compares it with the page "Settings" of the
+  manual. Every optional line is commented out in `compose.vps.yml` too,
+  where some passed on an empty value before: `.env` and `sources.env`
+  reach the viewer through `env_file`, and an empty value under
+  `environment` would override them. A variable set only in the shell no
+  longer reaches the viewer, unless it is on in the file. The backup and
+  Traefik stay in the file for a VPS only.
