@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-24
+* **Update**: the bundle has a cover image, a photo on [its start page](index.md).
+
 ## 2026-12-23
 * **Create**: the skill [Write or extend an OKF bundle](skills/write-okf-bundle.md) with [The forms of a page](reference/page-forms.md). The bundle is now called "Skills for OKF bundles" (was "Review skills for OKF bundles").
 * **Update**: the [checklist of OKF](reference/okf-checklist.md) holds hazards, embeds and files of a type that is not served, and the [checklist of the profile](reference/scp-checklist.md) the relation `has-hazard` and embeds in another language.
