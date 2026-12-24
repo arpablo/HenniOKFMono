@@ -3,7 +3,7 @@ type: Guide
 title: Layout and style
 description: Choosing the style variant for everyone, and making one of your own.
 tags: [admins, layout, style, editor]
-generated: { by: claude-code/2.1.353, at: "2026-12-23T12:20:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-24T19:30:00Z" }
 ---
 
 # The look of your library
@@ -28,7 +28,9 @@ page, for everyone.
 | Rhino | parchment and rust, titles in a serif, dark heads and a painted hippo in a top hat |
 
 The viewer ships these three variants. Every other variant is one of your
-own, made in the editor below.
+own, made in the editor below. Pictures of your own and changed forms need
+a layout in the code of the viewer. The bundle UI components of the OKF
+Viewer shows developers how to make one, on its page Making a layout.
 
 Playground keeps the pages of OKF and changes how they look. The heads of
 the start page, of a folder and of a bundle become round cards. The start

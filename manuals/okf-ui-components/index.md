@@ -28,6 +28,7 @@ running viewer, once in the style variant OKF and once in Playground.
 * [Overview](overview.md) - How the components are organised, how they get their data and their words, which run in the browser, and why there is no component library.
 * [Style sheet and tokens](styling.md) - The shared style sheet for Tailwind CSS 4, its tokens named okf, and the rules for the class names okf-*.
 * [Style variants](style-variants.md) - How OKF, Playground, Rhino and custom variants restyle the same markup through tokens, attributes on html and rules of their own.
+* [Making a layout](layouts.md) - How to add a layout to the OKF Viewer as a folder with values, pictures and rules, and what the check of a layout asks for.
 
 # The components
 

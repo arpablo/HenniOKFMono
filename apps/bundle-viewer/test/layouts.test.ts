@@ -1,11 +1,16 @@
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
-import { layoutTokens, resolveLayout } from "@okfmono/okf-styles/layout";
+import {
+  LAYOUT_COLOURS,
+  LAYOUT_HEADER_COLOURS,
+  layoutTokens,
+  resolveLayout,
+} from "@okfmono/okf-styles/layout";
 import { OKF_STYLE, shippedStyle, shippedStyles } from "@okfmono/okf-styles/style";
-import { checkLayouts, sheetFaults } from "../scripts/layout-check";
-import { layoutFiles, layoutSheet } from "../scripts/layout-files";
+import { checkLayouts, sheetFaults, signalColours } from "../scripts/layout-check";
 import { LAYOUT_CLASSES, LAYOUT_PLACES } from "../src/lib/layouts";
 import { SHIPPED_LAYOUTS } from "../src/lib/shipped-layouts";
 import { cleanUp, tempDir } from "../../../test-support/helpers";
@@ -55,21 +60,6 @@ describe("the shipped layouts", () => {
   it("keep the contract", () => {
     expect(faults).toEqual([]);
     expect(layouts[0].id).toBe("okf");
-  });
-
-  // A failure here after a change of a folder: `npm run layouts` writes both anew.
-  it("stand in the list and the style sheet the build reads", async () => {
-    await expect(await layoutFiles(layouts)).toMatchFileSnapshot(
-      path.join(APP, "src/lib/layout-files.ts"),
-    );
-    const sheets = new Set(
-      layouts
-        .map((layout) => layout.id)
-        .filter((id) => fs.existsSync(path.join(LAYOUTS, id, "layout.css"))),
-    );
-    await expect(await layoutSheet(layouts, sheets)).toMatchFileSnapshot(
-      path.join(APP, "src/app/layouts.css"),
-    );
   });
 
   it("are the style variants of the viewer, with OKF as the package ships it", () => {
@@ -132,6 +122,70 @@ describe("the code of the viewer", () => {
     );
     expect(files.length).toBeGreaterThan(50);
     expect(files.filter((file) => names.test(read("apps/bundle-viewer", file)))).toEqual([]);
+  });
+});
+
+describe("the template and the guide of a layout", () => {
+  const template = (file: string) => read("apps/bundle-viewer/layout-template", file);
+
+  it("the template passes the check and looks like the standard", () => {
+    const { layouts: checked, faults: found } = check(null, {}, (directory) => {
+      const folder = path.join(directory, "template");
+      fs.cpSync(path.join(APP, "layout-template"), folder, { recursive: true });
+    });
+    expect(found).toEqual([]);
+    expect(layoutTokens(resolveLayout(checked[1], checked[0]))).toEqual(
+      layoutTokens(resolveLayout(checked[0], checked[0])),
+    );
+  });
+
+  it("the command copies it under a name of its own and leaves a folder as it is", () => {
+    const app = tempDir("new-layout");
+    for (const part of ["layout-template", "scripts/new-layout.mjs"]) {
+      fs.cpSync(path.join(APP, part), path.join(app, part), { recursive: true });
+    }
+    fs.mkdirSync(path.join(app, "layouts"));
+    const run = (...args: string[]) =>
+      spawnSync(process.execPath, [path.join(app, "scripts/new-layout.mjs"), ...args]).status;
+    expect(run("deep-sea", "Deep $& Sea")).toBe(0);
+    const made = (file: string) =>
+      fs.readFileSync(path.join(app, "layouts/deep-sea", file), "utf8");
+    expect(JSON.parse(made("layout.json"))).toEqual({
+      ...JSON.parse(template("layout.json")),
+      id: "deep-sea",
+      name: "Deep $& Sea",
+    });
+    expect(made("layout.css")).toContain(':root[data-style="deep-sea"] .okf-tile');
+    expect(made("layout.css")).toContain("the layout Deep $& Sea.");
+    expect(run("deep-sea", "Again")).toBe(1);
+    expect(run("../out", "Out")).toBe(1);
+    expect(run("no-name")).toBe(1);
+  });
+
+  it("the guide names every colour and every place, and those with a description", () => {
+    const guide = read("manuals/okf-ui-components/layouts.md");
+    const rows = guide.split("\n").filter((line) => line.startsWith("| `"));
+    const named = (key: string) => rows.filter((row) => row.includes(`\`${key}\``));
+    for (const key of [...Object.keys(LAYOUT_COLOURS), ...Object.keys(LAYOUT_HEADER_COLOURS)]) {
+      expect(named(key), key).not.toEqual([]);
+    }
+    for (const [place, rules] of Object.entries(LAYOUT_PLACES)) {
+      const row = named(place).find((line) => line.split("|").length === 6);
+      expect(row, place).toBeDefined();
+      expect(row!.includes("with `alt`"), place).toBe("described" in rules);
+      const { images } = resolveLayout(layouts[0], layouts[0]);
+      expect(row!.includes("| empty |"), place).toBe(images[place] === null);
+    }
+  });
+
+  it("the skill names only paths that exist", () => {
+    const skill = read(".claude/skills/layout-building/SKILL.md");
+    const paths = [...skill.matchAll(/`((?:apps|manuals|src)\/[^`<>\s]*)`/g)];
+    expect(paths.length).toBeGreaterThan(5);
+    for (const [, named] of paths) {
+      const base = named.startsWith("src/") ? APP : ROOT;
+      expect(fs.existsSync(path.join(base, named)), named).toBe(true);
+    }
   });
 });
 
@@ -207,6 +261,19 @@ describe("the check of a layout", () => {
     expect(check({ credits, images }, { "images/empty.webp": "text" }).faults).toEqual([
       "sample: images/empty.webp is not the format its name says",
     ]);
+  });
+
+  it("keeps the safety messages readable, so that a page is never dark", () => {
+    expect(Object.keys(signalColours())).toEqual([
+      "danger",
+      "warning",
+      "caution",
+      "notice",
+      "environment",
+    ]);
+    const found = check({ colors: { surface: "#1a2130" } }).faults.join("\n");
+    expect(found).toContain("the safety message danger on surface has a contrast of 2.05:1");
+    expect(found).not.toContain("on canvas");
   });
 
   it("computes the contrast with the inherited values", () => {

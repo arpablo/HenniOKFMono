@@ -459,6 +459,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | KE | The contract of a layout | [look](decisions/look.md) |
 | KF | The pictures of the layouts on the pages | [look](decisions/look.md) |
 | KG | Layouts of the application as shipped variants | [look](decisions/look.md) |
+| KH | How a new layout is made | [look](decisions/look.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |
