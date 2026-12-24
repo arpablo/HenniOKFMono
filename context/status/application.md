@@ -4,6 +4,13 @@ What exists and since when, on the one application, its name and start, addresse
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-24: every option in both Compose files
+
+`docker/compose.local.yml` and `docker/compose.vps.yml` show the same list
+of every option of the viewer, the optional ones commented out (decision
+138, determination KD). `tests/compose.test.ts` compares both with the page
+"Settings" of the manual.
+
 ## 2026-12-24: the semantic search on `/status`
 
 The page says whether the semantic search is on, which library and version

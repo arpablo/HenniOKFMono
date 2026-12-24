@@ -76,6 +76,7 @@
 | `tests/sources.test.ts` | from a list of sources to the index |
 | `apps/bundle-viewer/test/attention.test.ts` | what the overview of the settings reports, the note of the backup and when it is overdue (`src/lib/attention.ts`, `src/lib/backup.ts`) |
 | `tests/backup.test.ts` | the note of each run for the viewer; the backup service once, its restore, the archives kept while backups fail; the service and `docker/backup.sh` with the same parts and every settings file |
+| `tests/compose.test.ts` | the options in `docker/compose.local.yml` and `docker/compose.vps.yml`: one list in both, every variable of the page "Settings", valid with all switched on |
 | `tests/styles.test.ts` | the style sheet compiled with the Tailwind CLI, also with fonts and variants |
 | `tests/load.test.ts` | the statements of an operation in a small and in a large bundle, and the synthetic library |
 | `tests/context.test.ts` | the lists of `context/` against their files, and every reference to a decision or determination |

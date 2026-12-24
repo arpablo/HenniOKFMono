@@ -3,7 +3,7 @@ type: Guide
 title: Settings
 description: Every variable of the viewer and of the Compose files, and what lies in the data directory.
 tags: [settings, environment, data-directory]
-generated: { by: claude-code/2.1.353, at: "2026-12-24T11:10:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-24T11:30:00Z" }
 ---
 
 # One list for everything
@@ -53,6 +53,13 @@ guess.
 `NAME=value` per line. Git ignores that file. A variable set in the
 terminal comes before it. `PORT` changes the port there, 3382 without it.
 With Docker the settings stand in `docker/.env`.
+
+Both Compose files, `compose.local.yml` and `compose.vps.yml`, show the
+same list of every option of the viewer under `environment`. An optional
+line is commented out and shows the default or an example. Remove the `# `
+in front to switch it on there, or set the name in `.env`. A line that is
+on in the Compose file comes before `.env`. Passwords and tokens belong
+into `.env` or `sources.env` only.
 
 # The variables of the Compose files
 

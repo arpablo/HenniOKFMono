@@ -176,6 +176,7 @@ repository is looked up here.
 | 135 | The version on `/status` is the release and links to it | [application](decisions/application.md) |
 | 136 | `/status` shows whether RAG is on and its library | [application](decisions/application.md) |
 | 137 | More embedding models inside the viewer | [search](decisions/search.md) |
+| 138 | Both Compose files show every option | [application](decisions/application.md) |
 
 ## Determined by Claude, confirmed
 
@@ -452,6 +453,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | KA | The Compose file for one's own computer | [application](decisions/application.md) |
 | KB | The rows of the semantic search on `/status` | [application](decisions/application.md) |
 | KC | Which embedding models ship | [search](decisions/search.md) |
+| KD | How the Compose files show the options | [application](decisions/application.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |
