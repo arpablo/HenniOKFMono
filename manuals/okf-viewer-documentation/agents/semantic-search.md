@@ -3,7 +3,7 @@ type: Guide
 title: The semantic search
 description: How the search finds pages by meaning, for agents and for readers, and how an admin switches it on.
 tags: [agents, search, semantic, embeddings]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T19:35:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-24T10:40:00Z" }
 ---
 
 # Words are not meaning
@@ -49,8 +49,9 @@ The semantic search is off until the admin sets one variable.
 | `OKF_EMBEDDING_DOWNLOAD=false` | forbids the download; the files of the model must then lie in `models/multilingual-e5-small/` of the data directory |
 
 At the first start the viewer fetches the model, about 135 MB, and computes
-the vectors of every page in the background. The page **Settings** shows
-how far it is. Until it is ready, agents and readers find by words alone.
+the vectors of every page in the background. The page
+[Status](../admins/status.md) shows whether the search is on, which library
+and model it uses and how far it is. Until it is ready, agents and readers find by words alone.
 
 # Is it worth it?
 

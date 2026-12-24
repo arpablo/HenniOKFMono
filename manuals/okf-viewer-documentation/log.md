@@ -2,6 +2,7 @@
 
 ## 2026-12-24
 
+* **Update**: the status page shows whether the semantic search (RAG) is on, with its library, its model and the pages that have vectors. [Status](admins/status.md) and [The semantic search](agents/semantic-search.md) say so.
 * **Update**: the Compose file for your own computer passes on every setting of `.env` and fetches a newer image at each start with `up -d`. [Running it with Docker](getting-started/docker.md) and [Settings](getting-started/settings.md) say so.
 * **Update**: the status page names the release that runs, with a link to its page on GitHub. [Status](admins/status.md) says so.
 

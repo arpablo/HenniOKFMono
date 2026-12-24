@@ -4,6 +4,13 @@ What exists and since when, on the one application, its name and start, addresse
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-24: the semantic search on `/status`
+
+The page says whether the semantic search is on, which library and version
+compute the vectors, the model and the pages with vectors (decision 136,
+determination KB). `src/lib/semantic-rows.tsx` makes the rows, `engine.ts`
+of `@okfmono/okf-embeddings` names the library.
+
 ## 2026-12-24: the release on `/status`
 
 The version comes from the Git tag and links to its release on GitHub
