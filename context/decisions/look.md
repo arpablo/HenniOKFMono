@@ -120,6 +120,16 @@ On 2026-12-06:
     user asked for a sign-in page as in another application of his, with
     the hippo filling the page under Rhino and other pictures under the
     other layouts. Determination JX.
+139. **Layouts by a contract** (2026-12-24). The user wants every layout to
+    have a clearly defined structure, a standardized interface that a
+    layout implements, with OKF as the standard from which it takes over
+    pictures and everything else it does not bring. He approved the
+    specification ("Die Spec ist ok. Leg los"). Layouts come only from the
+    repository, not by upload. Determination KE.
+140. **The standard picture of folders belongs to the layout**
+    (2026-12-24). A layout may bring its own picture for folders without an
+    image. The image of a folder still goes first, and the tile always
+    shows a picture. This relaxes decision 97 in this one point.
 
 ## Determined by Claude, confirmed
 
@@ -383,3 +393,20 @@ Confirmed with decision 38 (2026-12-08):
   card in every window narrower than 6:5 as well, which the user saw in a
   normal window on his Mac and did not want. A link below the card leads to the
   welcome page.
+- **KE. The contract of a layout** (2026-12-24, unconfirmed). Decision 139
+  in four steps: the contract, the pictures, the move of Playground and
+  Rhino, the guide. A layout is a folder `apps/bundle-viewer/layouts/<id>/`
+  with `layout.json`, and optionally `layout.css` and `images/`, without
+  program code. It inherits directly from OKF, never from a third layout.
+  The schema, the inheritance and the contrast stand in
+  `@okfmono/okf-styles/layout`; the 26 places for pictures and the classes
+  a style sheet may address are a matter of the viewer
+  (`src/lib/layouts.ts`), and so is the check of the folders
+  (`scripts/layout-check.ts`). A colour is a hex value or `oklch()`, so that
+  the check computes its contrast. The colours of the header follow the page
+  unless a layout names them, so OKF names none. `faint` is left out of the
+  contrast, since it colours signs beside text. The German name and
+  descriptions stand in `layout.json`, an exception to the rule on German,
+  so that a layout lies whole in its folder. Font files of a layout and an
+  icon of the browser tab are not part of version 1. Until the second step
+  the pictures of OKF lie twice, in `layouts/okf/images/` and `public/`.

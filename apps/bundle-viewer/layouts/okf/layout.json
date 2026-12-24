@@ -1,0 +1,147 @@
+{
+  "interface": 1,
+  "id": "okf",
+  "name": "OKF",
+  "description": {
+    "en": "Light and technical with one blue accent, in the manner of okf.md. The default.",
+    "de": "Hell und technisch mit einem blauen Akzent, in der Art von okf.md. Die Vorgabe."
+  },
+  "credits": "Made for the OKF Viewer and published with it.",
+  "colors": {
+    "canvas": "oklch(98.5% 0.004 250)",
+    "surface": "oklch(96% 0.006 252)",
+    "line": "oklch(88% 0.006 252)",
+    "ink": "oklch(24% 0.02 258)",
+    "text": "oklch(34% 0.018 257)",
+    "muted": "oklch(52% 0.012 256)",
+    "faint": "oklch(64% 0.008 256)",
+    "accent": "oklch(52% 0.2 256)",
+    "accentHover": "oklch(45% 0.18 256)",
+    "accentSoft": "oklch(94% 0.04 256)",
+    "code": "oklch(22% 0.018 258)",
+    "codeInk": "oklch(93% 0.006 252)",
+    "human": "#047857",
+    "machine": "oklch(52% 0.2 256)",
+    "unverified": "oklch(52% 0.012 256)",
+    "lifecycle": "oklch(50% 0.11 65)",
+    "error": "oklch(48% 0.17 25)",
+    "warning": "oklch(50% 0.11 65)",
+    "info": "oklch(52% 0.012 256)"
+  },
+  "fonts": {
+    "heading": "space-grotesk",
+    "body": "inter",
+    "code": "jetbrains-mono"
+  },
+  "measures": {
+    "radius": 12,
+    "lineHeight": 1.625,
+    "readingWidth": 46,
+    "headingWeight": 600
+  },
+  "presets": {
+    "buttonShape": "radius",
+    "badgeShape": "pill",
+    "badgeFill": "soft",
+    "badgeCase": "normal",
+    "hazardForm": "subtle",
+    "hazardsCollapsible": "no",
+    "noticeSign": "show"
+  },
+  "images": {
+    "mark": {
+      "file": "mark.svg"
+    },
+    "library-head": {
+      "file": "library-head.webp"
+    },
+    "folder-tile": {
+      "file": "folder.webp"
+    },
+    "folder-head": null,
+    "bundle-empty": null,
+    "empty": null,
+    "not-found": null,
+    "search-none": null,
+    "sign-in": {
+      "file": "sign-in.webp"
+    },
+    "settings-sources": {
+      "file": "sources.webp"
+    },
+    "settings-folders": {
+      "file": "folders.webp"
+    },
+    "settings-users": {
+      "file": "users.webp"
+    },
+    "settings-access": {
+      "file": "folder.webp"
+    },
+    "settings-visibility": {
+      "file": "visibility.webp"
+    },
+    "settings-styles": {
+      "file": "styles.webp"
+    },
+    "settings-extensions": {
+      "file": "agents.webp"
+    },
+    "settings-plugins": {
+      "file": "plugins.webp"
+    },
+    "settings-status": {
+      "file": "status.webp"
+    },
+    "welcome-start": null,
+    "welcome-read": {
+      "file": "read.webp",
+      "alt": {
+        "en": "A reading desk with an open bundle of pages",
+        "de": "Ein Lesepult mit einem aufgeschlagenen Bündel Seiten"
+      }
+    },
+    "welcome-trust": {
+      "file": "trust.webp",
+      "alt": {
+        "en": "A stack of white pages in a steel tray, a walnut stamp beside a single sheet",
+        "de": "Ein Stapel weißer Seiten in einer Ablage aus Stahl, daneben ein Stempel aus Walnuss auf einem einzelnen Blatt"
+      }
+    },
+    "welcome-find": {
+      "file": "folder.webp",
+      "alt": {
+        "en": "An empty folder of steel with a walnut tab",
+        "de": "Ein leerer Ordner aus Stahl mit einem Reiter aus Walnuss"
+      }
+    },
+    "welcome-sources": {
+      "file": "sources.webp",
+      "alt": {
+        "en": "Joined steel pipes with a valve",
+        "de": "Verbundene Rohre aus Stahl mit einem Ventil"
+      }
+    },
+    "welcome-agents": {
+      "file": "agents.webp",
+      "alt": {
+        "en": "A small walnut card cabinet with one drawer open, a brain of brushed steel on top",
+        "de": "Ein kleiner Karteischrank aus Walnuss mit einer offenen Schublade, darauf ein Gehirn aus gebürstetem Stahl"
+      }
+    },
+    "welcome-layout": {
+      "file": "styles.webp",
+      "alt": {
+        "en": "A fan of colour samples on a walnut stand",
+        "de": "Ein Fächer aus Farbmustern auf einem Ständer aus Walnuss"
+      }
+    },
+    "welcome-end": {
+      "file": "end.webp",
+      "alt": {
+        "en": "A stack of white pages tied crosswise with steel bands, on walnut",
+        "de": "Ein Stapel weißer Seiten, kreuzweise mit Bändern aus Stahl verschnürt, auf Walnuss"
+      }
+    }
+  }
+}
