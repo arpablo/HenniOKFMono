@@ -6,7 +6,7 @@ import { pageRequires } from "@okfmono/okf-next/session";
 import { format } from "@okfmono/okf-react/i18n";
 import { AttentionOverview } from "../../components/attention-overview";
 import { FeatureSettings } from "../../components/feature-settings";
-import { StyledPhoto, type RhinoPhotoName } from "../../components/play-art";
+import { LayoutImage } from "../../components/layout-image";
 import { getTexts } from "../../i18n/server";
 import {
   ACCESS_PATH,
@@ -19,6 +19,7 @@ import {
 import { readBackupState } from "../../lib/backup";
 import { dataDirectory } from "../../lib/config";
 import { ensureInstance } from "../../lib/instance";
+import type { LayoutPlace } from "../../lib/layouts";
 import { loadLibrary } from "../../lib/load";
 import { releaseOrigin } from "../../lib/release-admin";
 import { semanticStatus } from "../../lib/semantic";
@@ -33,12 +34,11 @@ type Tile = {
   title: string;
   text: string;
   href: string;
-  image: string;
-  rhino: RhinoPhotoName;
+  place: LayoutPlace;
 };
 
 /** A page of the admin: a photo, a title and a sentence. */
-function SettingsTile({ title, text, href, image, rhino }: Tile) {
+function SettingsTile({ title, text, href, place }: Tile) {
   return (
     <Link
       href={href}
@@ -48,14 +48,7 @@ function SettingsTile({ title, text, href, image, rhino }: Tile) {
       {/* A small photo at the left on a narrow screen, the wide one on top from md. */}
       <div className="w-24 shrink-0 self-stretch overflow-hidden border-r border-okf-line bg-okf-surface md:aspect-[3/2] md:w-auto md:self-auto md:border-r-0 md:border-b">
         {/* Decoration: the title names the target. */}
-        <StyledPhoto
-          src={image}
-          rhino={rhino}
-          alt=""
-          width={720}
-          height={483}
-          className="h-full w-full object-cover"
-        />
+        <LayoutImage place={place} className="h-full w-full object-cover" />
       </div>
       <div className="min-w-0 p-3 md:px-5 md:pt-4 md:pb-5">
         <h3 className="text-lg font-medium leading-snug text-okf-ink group-hover:text-okf-accent">
@@ -142,15 +135,13 @@ export default async function SettingsPage({
           title={t.sourceSettings.title}
           text={S.sourcesArea}
           href={SOURCES_PATH}
-          image="/settings/sources.webp"
-          rhino="sources"
+          place="settings-sources"
         />
         <SettingsTile
           title={t.folderSettings.title}
           text={S.foldersArea}
           href={FOLDERS_PATH}
-          image="/settings/folders.webp"
-          rhino="folders"
+          place="settings-folders"
         />
         <div className="min-w-0 empty:hidden md:max-lg:col-span-2">
           <FeatureSettings t={t} locale={locale} query={await searchParams} />
@@ -161,23 +152,19 @@ export default async function SettingsPage({
           title={t.accounts.users.title}
           text={S.usersArea}
           href={ACCOUNT_PATHS.users}
-          image="/settings/users.webp"
-          rhino="users"
+          place="settings-users"
         />
         <SettingsTile
           title={t.accessSettings.title}
           text={S.accessArea}
           href={ACCESS_PATH}
-          // No photo of its own yet: the open folder stands in.
-          image="/illustrations/folder.webp"
-          rhino="guests"
+          place="settings-access"
         />
         <SettingsTile
           title={t.visibilitySettings.title}
           text={S.visibilityArea}
           href={VISIBILITY_PATH}
-          image="/settings/visibility.webp"
-          rhino="visibility"
+          place="settings-visibility"
         />
       </Area>
       {/* With the releases as a fourth tile the row has four columns, so none stands empty. */}
@@ -189,8 +176,7 @@ export default async function SettingsPage({
             title={t.accounts.layout}
             text={S.stylesArea}
             href={STYLE_PATHS.choice}
-            image="/settings/styles.webp"
-            rhino="styles"
+            place="settings-styles"
           />
         </Area>
         <Area id="extensions" title={S.groups.extensions} narrow double={releases}>
@@ -199,17 +185,14 @@ export default async function SettingsPage({
               title={t.extensionSettings.title}
               text={S.extensionsArea}
               href={EXTENSIONS_PATH}
-              // No photo of its own yet: the one of the agents stands in.
-              image="/illustrations/welcome/agents.webp"
-              rhino="extensions"
+              place="settings-extensions"
             />
             {releases && (
               <SettingsTile
                 title={t.releases.title}
                 text={S.releasesArea}
                 href="/settings/plugins"
-                image="/settings/plugins.webp"
-                rhino="plugins"
+                place="settings-plugins"
               />
             )}
           </div>
@@ -229,8 +212,7 @@ export default async function SettingsPage({
             title={t.accounts.status}
             text={S.statusArea}
             href={STATUS_PATH}
-            image="/settings/status.webp"
-            rhino="status"
+            place="settings-status"
           />
         </Area>
       </div>

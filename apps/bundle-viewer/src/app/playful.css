@@ -1,19 +1,13 @@
 /*
  * The style variant Playground (`data-style="playful"` on `html`): the
- * same pages in round, lifted cards with warm accents beside the blue, and
- * the illustrations of `public/play/`. Every rule here stands under that
- * attribute, except the one that hides the illustrations in every other
- * variant, so OKF stays as it is. The rules stand outside the layers on
- * purpose: they win over the utilities on the elements.
+ * same pages in round, lifted cards with warm accents beside the blue.
+ * Every rule here stands under that attribute, so OKF stays as it is. The
+ * rules stand outside the layers on purpose: they win over the utilities on
+ * the elements. The illustrations come from `layouts/playful/`.
  *
  * The tokens of the variant (colours, radii, `--color-okf-play-*`) stand
  * in `@okfmono/okf-styles/variants.css`.
  */
-
-/* The illustrations of the variant: hidden elsewhere, and therefore not fetched. */
-.okf-play-art {
-  display: none;
-}
 
 :root[data-style="playful"] {
   --play-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -27,10 +21,6 @@
   --play-paper: #e2e9fd;
   /* A head of a page as a card within the width of the page. */
   --play-card-width: min(100% - 1.5rem, var(--container-okf-page) + 1.5rem);
-}
-
-:root[data-style="playful"] .okf-play-art {
-  display: block;
 }
 
 /* --- The ground and the frame ----------------------------------------------- */
@@ -304,10 +294,8 @@
   font-weight: 700;
 }
 
-/* The head of the library: the hero illustration in place of the photo. */
-:root[data-style="playful"]
-  .okf-masthead--library
-  :is(.okf-masthead__image, .okf-masthead__veil) {
+/* The illustration in the head of the library needs no veil. */
+:root[data-style="playful"] .okf-masthead__veil {
   display: none;
 }
 :root[data-style="playful"] .okf-masthead p {
@@ -338,7 +326,8 @@
   display: flex;
   flex-direction: column;
 }
-:root[data-style="playful"] .okf-masthead .okf-play-art--hero {
+:root[data-style="playful"] .okf-masthead .okf-picture--library-head {
+  position: static;
   order: 2;
   width: 100%;
   height: auto;
@@ -351,7 +340,7 @@
   width: 100%;
 }
 @media (min-width: 56rem) {
-  :root[data-style="playful"] .okf-masthead .okf-play-art--hero {
+  :root[data-style="playful"] .okf-masthead .okf-picture--library-head {
     position: absolute;
     inset: 0 0 0 auto;
     z-index: 0;
@@ -373,9 +362,6 @@
 }
 
 /* The bundle in focus: its cover as a tilted card on the right, or the hero. */
-:root[data-style="playful"] .okf-feature .okf-masthead__veil {
-  display: none;
-}
 :root[data-style="playful"] .okf-feature .okf-eyebrow {
   color: var(--color-okf-accent);
 }
@@ -422,15 +408,14 @@
 :root[data-style="playful"] .okf-bundle-head .okf-cover:hover {
   transform: rotate(-1deg) scale(1.02);
 }
-:root[data-style="playful"] .okf-folder-head .okf-play-art--folder {
+:root[data-style="playful"] .okf-folder-head .okf-picture--folder-head {
   display: none;
 }
 @media (min-width: 64rem) {
-  :root[data-style="playful"] .okf-folder-head .okf-play-art--folder {
+  :root[data-style="playful"] .okf-folder-head .okf-picture--folder-head {
     display: block;
     position: absolute;
-    right: 2%;
-    bottom: 0;
+    inset: auto 2% 0 auto;
     z-index: 0;
     width: min(36%, 30rem);
     height: auto;
@@ -567,7 +552,7 @@
   border: 0;
   text-align: center;
 }
-:root[data-style="playful"] .okf-play-empty .okf-play-art {
+:root[data-style="playful"] .okf-play-empty .okf-picture {
   width: min(15rem, 70%);
   height: auto;
   margin: 0 auto 1.25rem;

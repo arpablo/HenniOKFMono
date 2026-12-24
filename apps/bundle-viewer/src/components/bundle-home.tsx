@@ -45,7 +45,7 @@ import type { Folder } from "../lib/folders";
 import type { Loaded } from "../lib/load";
 import { publishedList } from "../lib/published-plugins";
 import { FeatureToggle } from "./feature-toggle";
-import { PlayArt } from "./play-art";
+import { LayoutImage } from "./layout-image";
 import { Cover, pieceOf } from "./tiles";
 
 /** How many top sections of the outline the card of the contents names. */
@@ -306,7 +306,7 @@ export async function BundleHome({
               )
             ) : (
               <div className="okf-play-empty mt-4">
-                <PlayArt name="bundle" />
+                <LayoutImage place="bundle-empty" loading="lazy" />
                 <p className="okf-muted">{H.empty}</p>
               </div>
             )}

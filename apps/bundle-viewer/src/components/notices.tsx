@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Texts } from "../i18n/en";
-import { PlayArt } from "./play-art";
+import { LayoutImage } from "./layout-image";
 
 /** The page when neither `OKF_LIBRARY` nor `OKF_BUNDLE` is set. */
 export function NotConfiguredNotice({ t }: { t: Texts }) {
@@ -19,7 +19,7 @@ export function EmptyNotice({ t }: { t: Texts }) {
       className="okf-play-empty mt-8 rounded-okf border border-okf-line px-5 py-4"
       role="status"
     >
-      <PlayArt name="empty" />
+      <LayoutImage place="empty" loading="lazy" />
       <h2 className="text-xl font-medium">{t.setup.emptyTitle}</h2>
       <p className="mt-2">{t.setup.emptyText}</p>
       <p className="mt-2">

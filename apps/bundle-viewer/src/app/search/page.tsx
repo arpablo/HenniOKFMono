@@ -17,7 +17,7 @@ import type { Texts } from "../../i18n/en";
 import { getTexts } from "../../i18n/server";
 import { format } from "@okfmono/okf-react/i18n";
 import { ScopePicker } from "@okfmono/okf-react/search-scope";
-import { PlayArt } from "../../components/play-art";
+import { LayoutImage } from "../../components/layout-image";
 import { loadLibrary } from "../../lib/load";
 import { closePages } from "../../lib/semantic";
 import { readScope, scopeOptions } from "../../lib/search-scope";
@@ -189,7 +189,7 @@ export default async function SearchPage({ searchParams }: Props) {
           {note && <p className="mt-4 text-sm text-okf-muted">{note}</p>}
           {result.total === 0 && (
             <div className="okf-play-empty mt-8">
-              <PlayArt name="search-none" />
+              <LayoutImage place="search-none" loading="lazy" />
             </div>
           )}
           <SearchHits shortTitles={shortTitles} hits={result.hits} t={t} />

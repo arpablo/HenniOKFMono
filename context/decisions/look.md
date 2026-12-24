@@ -410,3 +410,17 @@ Confirmed with decision 38 (2026-12-08):
   so that a layout lies whole in its folder. Font files of a layout and an
   icon of the browser tab are not part of version 1. Until the second step
   the pictures of OKF lie twice, in `layouts/okf/images/` and `public/`.
+- **KF. The pictures of the layouts on the pages** (2026-12-24,
+  unconfirmed). `LayoutImage` puts the picture of a place into the page as
+  one `img`, rendered by the server for the layout that applies. A page
+  carries the addresses of the place for every layout, a few hundred bytes,
+  and the picture follows `data-style` on `html` in the browser. So a
+  preview needs no request to the server, and a page never shows the colours
+  of one layout with the pictures of another. The files are imported, so
+  each has an address with a hash and may be cached for good; the build
+  needs them by name, which `npm run layouts` writes into
+  `src/lib/layout-files.ts`. OKF has rules for every place, also those it
+  leaves empty, so that a layout without a style sheet can fill them. A
+  bundle in focus without a cover shows the head of the library only where
+  the layout brings its own (decision 98). The mark stays in `public/icons/`
+  too, for the icon of the browser tab.

@@ -1,33 +1,19 @@
 /*
  * The style variant Rhino (`data-style="rhino"` on `html`): the same pages
- * on parchment with titles in a serif, dark stages as heads, and the
- * pictures of `public/rhino/`. Every rule here stands under that attribute,
- * except those that hide the pictures in every other variant. The rules
- * stand outside the layers on purpose: they win over the utilities on the
- * elements.
+ * on parchment with titles in a serif and dark stages as heads. Every rule
+ * here stands under that attribute. The rules stand outside the layers on
+ * purpose: they win over the utilities on the elements. The pictures come
+ * from `layouts/rhino/`.
  *
  * The tokens of the variant (colours, radii, `--color-okf-rhino-*`) stand in
  * `@okfmono/okf-styles/variants.css`.
  */
-
-/* The pictures of the variant: hidden elsewhere, and therefore not fetched.
-   Under `:root:not(…)`, so that no rule for the images of a page wins over it. */
-:root:not([data-style="rhino"]) :is(.okf-rhino-art, .okf-rhino-photo, .okf-rhino-start) {
-  display: none;
-}
 
 :root[data-style="rhino"] {
   --rhino-shadow:
     0 0 0 1px color-mix(in srgb, var(--color-okf-ink) 8%, transparent),
     0 24px 48px -28px color-mix(in srgb, var(--color-okf-ink) 65%, transparent);
   --rhino-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E");
-}
-
-:root[data-style="rhino"] :is(.okf-rhino-art, .okf-rhino-photo) {
-  display: block;
-}
-:root[data-style="rhino"] .okf-photo {
-  display: none;
 }
 
 /* --- The ground and the frame ----------------------------------------------- */
@@ -41,7 +27,6 @@
   font-weight: 400;
 }
 :root[data-style="rhino"] .site-brand__mark {
-  content: url("/rhino/icon.webp");
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 50%;
@@ -181,31 +166,31 @@
 }
 
 /* The library: the picture above the title on a phone, at the right from 56rem. */
-:root[data-style="rhino"]
-  .okf-masthead--library
-  :is(.okf-masthead__image, .okf-masthead__veil) {
+:root[data-style="rhino"] .okf-masthead:has(> .okf-picture--library-head) .okf-masthead__veil {
   display: none;
 }
-:root[data-style="rhino"] :is(.okf-rhino-art--hero, .okf-rhino-art--folder) {
+:root[data-style="rhino"] :is(.okf-picture--library-head, .okf-picture--folder-head) {
+  display: block;
+  position: static;
   width: 100%;
   height: auto;
   pointer-events: none;
   -webkit-mask-image: linear-gradient(#000 60%, transparent);
   mask-image: linear-gradient(#000 60%, transparent);
 }
-:root[data-style="rhino"] .okf-masthead:has(> .okf-rhino-art--hero) .okf-masthead__body {
+:root[data-style="rhino"] .okf-masthead:has(> .okf-picture--library-head) .okf-masthead__body {
   margin-top: -1rem;
   padding-top: 0;
 }
 @media (max-width: 55.99rem) {
-  :root[data-style="rhino"] .okf-rhino-art--hero {
+  :root[data-style="rhino"] .okf-picture--library-head {
     aspect-ratio: 6 / 5;
     object-fit: cover;
     object-position: 55% 50%;
     -webkit-mask-image: linear-gradient(#000 80%, transparent);
     mask-image: linear-gradient(#000 80%, transparent);
   }
-  :root[data-style="rhino"] .okf-rhino-art--folder {
+  :root[data-style="rhino"] .okf-picture--folder-head {
     height: 13rem;
     object-fit: cover;
     object-position: 50% 20%;
@@ -216,7 +201,7 @@
   }
 }
 @media (min-width: 56rem) {
-  :root[data-style="rhino"] :is(.okf-rhino-art--hero, .okf-rhino-art--folder) {
+  :root[data-style="rhino"] :is(.okf-picture--library-head, .okf-picture--folder-head) {
     position: absolute;
     inset: 0 0 0 auto;
     z-index: -1;
@@ -226,13 +211,15 @@
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%);
     mask-image: linear-gradient(90deg, transparent, #000 45%);
   }
-  :root[data-style="rhino"] .okf-rhino-art--hero {
+  :root[data-style="rhino"] .okf-picture--library-head {
     object-position: 50% 45%;
   }
-  :root[data-style="rhino"] .okf-rhino-art--folder {
+  :root[data-style="rhino"] .okf-picture--folder-head {
     object-position: 50% 8%;
   }
-  :root[data-style="rhino"] .okf-masthead:has(> .okf-rhino-art--hero) .okf-masthead__body {
+  :root[data-style="rhino"]
+    .okf-masthead:has(> .okf-picture--library-head)
+    .okf-masthead__body {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -240,7 +227,10 @@
     margin-top: 0;
     padding-block: 5rem;
   }
-  :root[data-style="rhino"] .okf-masthead:has(> .okf-rhino-art--hero) .okf-masthead__body > * {
+  :root[data-style="rhino"]
+    .okf-masthead:has(> .okf-picture--library-head)
+    .okf-masthead__body
+    > * {
     max-width: 48%;
   }
   :root[data-style="rhino"] .okf-folder-head > div > :not(nav) {
@@ -327,7 +317,7 @@
   border: 0;
   text-align: center;
 }
-:root[data-style="rhino"] .okf-play-empty .okf-rhino-art {
+:root[data-style="rhino"] .okf-play-empty .okf-picture {
   width: min(22rem, 100%);
   height: auto;
   margin: 0 auto 1.75rem;
@@ -359,13 +349,10 @@
   color: var(--color-okf-accent);
 }
 /* The start on the race track, out of the night of the stage. */
-:root[data-style="rhino"] .okf-rhino-start {
-  display: block;
+:root[data-style="rhino"] .welcome-start {
   background: linear-gradient(var(--color-okf-rhino-night) 50%, transparent 50%);
 }
-:root[data-style="rhino"] .okf-rhino-start img {
-  display: block;
-  width: 100%;
+:root[data-style="rhino"] .okf-picture--welcome-start {
   height: clamp(15rem, 50vw, 46rem);
   object-fit: cover;
   object-position: 50% 45%;

@@ -9,6 +9,7 @@ import {
 } from "@okfmono/okf-styles/layout";
 import {
   LAYOUT_CLASSES,
+  LAYOUT_PICTURE_CLASSES,
   LAYOUT_PLACES,
   STANDARD_LAYOUT,
   ViewerLayout,
@@ -34,7 +35,7 @@ const AT_RULES = ["media", "supports", "container", "keyframes"];
 export function sheetFaults(id: string, css: string): string[] {
   const faults: string[] = [];
   const scope = `:root[data-style="${id}"]`;
-  const classes = new Set<string>(LAYOUT_CLASSES);
+  const classes = new Set<string>([...LAYOUT_CLASSES, ...LAYOUT_PICTURE_CLASSES]);
   let root: postcss.Root;
   try {
     root = postcss.parse(css);

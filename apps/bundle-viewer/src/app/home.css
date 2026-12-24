@@ -162,7 +162,7 @@
       radial-gradient(90% 160% at 100% 0%, var(--color-okf-accent), transparent 60%),
       var(--color-okf-ink);
   }
-  .okf-masthead:has(> .okf-masthead__image) {
+  .okf-masthead:has(> :is(.okf-masthead__image, .okf-picture--library-head)) {
     position: relative;
     overflow: hidden;
   }
@@ -184,6 +184,48 @@
   }
   .okf-masthead :focus-visible {
     outline-color: #fff;
+  }
+
+  /* --- The pictures of the layout ------------------------------------------ */
+
+  /* Where a layout names a focus, a crop keeps it in sight. The rules for the
+     places OKF itself leaves empty serve the layouts that fill them. */
+  .okf-picture {
+    object-position: var(--okf-picture-focus, 50% 50%);
+  }
+  .okf-folder-head:has(> .okf-picture--folder-head) {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .okf-picture--folder-head {
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .okf-picture--folder-head {
+      display: block;
+      position: absolute;
+      inset: 0 0 0 auto;
+      z-index: -1;
+      width: 50%;
+      height: 100%;
+      object-fit: cover;
+      mask-image: linear-gradient(90deg, transparent, #000 60%);
+    }
+    .okf-folder-head:has(> .okf-picture--folder-head) > div > :not(nav) {
+      max-width: 60%;
+    }
+  }
+  .okf-play-empty .okf-picture {
+    width: min(15rem, 70%);
+    height: auto;
+    margin: 0 auto 1.25rem;
+    border-radius: var(--radius-okf-lg);
+  }
+  .okf-picture--welcome-start {
+    width: 100%;
+    height: clamp(15rem, 45vw, 40rem);
+    object-fit: cover;
   }
 
   /* A search field with its button inside one frame. */
@@ -238,7 +280,8 @@
     overflow-wrap: anywhere;
   }
   /* A picture fills a head, under a veil that carries the text. */
-  .okf-masthead__image {
+  .okf-masthead__image,
+  .okf-picture--library-head {
     position: absolute;
     inset: 0;
     width: 100%;

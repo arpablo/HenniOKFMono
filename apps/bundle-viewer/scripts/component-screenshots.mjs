@@ -529,7 +529,7 @@ const SHOTS = [
     max: 560,
   },
   {
-    name: "play-art",
+    name: "layout-image",
     url: "/search?q=zzzxq",
     only: "playful",
     clip: { x: 0, y: 0, width: 1280, height: 800 },

@@ -37,7 +37,7 @@ test.describe("the start page", () => {
     // A folder shows its own image or the photo of a folder, nothing else.
     await expect(page.locator('[data-folder="machines"] img')).toHaveAttribute(
       "src",
-      "/illustrations/folder.webp",
+      /^\/_next\/static\/media\/folder\.[^/]+\.webp$/,
     );
     const garden = page.locator('[data-folder="garden"] img');
     await expect(garden).toHaveAttribute("src", /^\/folder-image\/garden\?v=/);

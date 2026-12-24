@@ -7,10 +7,11 @@ import { type LayoutManifest, layoutManifest } from "@okfmono/okf-styles/layout"
  * `okf` is the standard every other one inherits from. The contract itself
  * stands in `@okfmono/okf-styles/layout`, the check of the folders in
  * `scripts/layout-check.ts`.
+ * The pages take every picture from these folders (`LayoutImage`), through
+ * the list `layout-files.ts` that `npm run layouts` writes.
  *
- * The pages do not read the folders yet: until they do, the shipped
- * layouts come from `variants.css`, `playful.css`, `rhino.css` and
- * `public/`.
+ * The values and the rules of the shipped layouts still come from
+ * `variants.css`, `playful.css` and `rhino.css`.
  */
 
 /** The layout every other one inherits from. */
@@ -121,5 +122,12 @@ export const LAYOUT_CLASSES = [
   "welcome-line",
   "welcome-roof",
   "welcome-stage",
+  "welcome-start",
   "welcome-title",
 ] as const;
+
+/** The classes of the pictures: one for all, and one for each place (`LayoutImage`). */
+export const LAYOUT_PICTURE_CLASSES = [
+  "okf-picture",
+  ...Object.keys(LAYOUT_PLACES).map((place) => `okf-picture--${place}`),
+];

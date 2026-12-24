@@ -1,16 +1,13 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import type { BundleRow } from "@okfmono/okf-index/read";
 import { mediaHrefOf } from "@okfmono/okf-index/config";
 import { format } from "@okfmono/okf-react/i18n";
 import type { Texts } from "../i18n/en";
-import {
-  FOLDER_PHOTO,
-  bundleAddress,
-  folderAddress,
-  folderImageAddress,
-} from "../lib/addresses";
+import { bundleAddress, folderAddress, folderImageAddress } from "../lib/addresses";
 import type { Folder, FolderTree } from "../lib/folders";
 import type { FolderImage } from "../lib/library";
+import { LayoutImage } from "./layout-image";
 
 /**
  * The tiles of the start page and of a folder page, without a frame: an
@@ -66,11 +63,14 @@ export function pieceOf(b: BundleRow): CoverPiece {
   return { key: b.slug, title: b.title, image: b.cover ? mediaHrefOf(b.slug, b.cover) : null };
 }
 
+/** An image as a cover: decoration, unchanged, without an optimizer, because the title names the tile. */
+function CoverImage({ src }: { src: string }) {
+  return <img src={src} alt="" loading="lazy" className="okf-cover__image" />;
+}
+
 /** One cover: the image, or the drawn cover with the initials of the title. */
 export function Cover({ piece }: { piece: CoverPiece }) {
-  if (piece.image)
-    // Decoration, unchanged, without an optimizer: the title names the tile.
-    return <img src={piece.image} alt="" loading="lazy" className="okf-cover__image" />;
+  if (piece.image) return <CoverImage src={piece.image} />;
   return (
     <span className="okf-cover__art" data-tone={tone(piece.key)} aria-hidden="true">
       <span>{initials(piece.title)}</span>
@@ -80,7 +80,7 @@ export function Cover({ piece }: { piece: CoverPiece }) {
 
 function Tile({
   href,
-  piece,
+  cover,
   kind,
   title,
   description,
@@ -88,7 +88,7 @@ function Tile({
   data,
 }: {
   href: string;
-  piece: CoverPiece;
+  cover: ReactNode;
   kind: string;
   title: string;
   description?: string | null;
@@ -98,9 +98,7 @@ function Tile({
   return (
     <li {...data}>
       <Link href={href} className="okf-tile group">
-        <span className="okf-cover">
-          <Cover piece={piece} />
-        </span>
+        <span className="okf-cover">{cover}</span>
         <span className="okf-eyebrow mt-4 block">{kind}</span>
         <h3 className="okf-tile__title">{title}</h3>
         <span className="accent-rule mt-3 block" />
@@ -144,11 +142,13 @@ export function FolderGrid({
           <Tile
             key={f.id}
             href={folderAddress(f.id)}
-            piece={{
-              key: f.id,
-              title: f.name,
-              image: image ? folderImageAddress(f.id, image.version) : FOLDER_PHOTO,
-            }}
+            cover={
+              image ? (
+                <CoverImage src={folderImageAddress(f.id, image.version)} />
+              ) : (
+                <LayoutImage place="folder-tile" loading="lazy" className="okf-cover__image" />
+              )
+            }
             kind={t.tiles.folder}
             title={f.name}
             description={f.description ?? (names.length ? contentsText(names, t) : null)}
@@ -176,7 +176,7 @@ export function BundleGrid({
         <Tile
           key={b.slug}
           href={bundleAddress(b.slug)}
-          piece={pieceOf(b)}
+          cover={<Cover piece={pieceOf(b)} />}
           kind={t.tiles.bundle}
           title={b.title}
           description={b.description}

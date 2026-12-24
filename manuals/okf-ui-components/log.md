@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-24
+* **Update**: [Style variants](style-variants.md) and [Components of the viewer](viewer-components.md) describe `LayoutImage` and the pictures in the folders of the layouts. `PlayArt`, `StyledPhoto` and `RhinoStart` are gone.
+
 ## 2026-12-23
 * **Update**: [Style variants](style-variants.md) and [Components of the viewer](viewer-components.md) describe `AuthStage`, the picture behind the form for signing in.
 * **Update**: [Style variants](style-variants.md) describes the third shipped variant, Rhino. [Components of the viewer](viewer-components.md) names `StyledPhoto` and `RhinoStart`.

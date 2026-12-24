@@ -3,7 +3,7 @@ type: Guide
 title: Style variants
 description: "How the style variants OKF, Playground and Rhino, and the custom variants of an admin, give the same markup different looks through tokens, attributes on the element html and rules of their own."
 tags: [components, css, style-variants, playground, rhino, theming]
-generated: { by: claude-code/2.1.353, at: "2026-12-23T12:55:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-24T13:20:00Z" }
 ---
 
 # One markup, several looks
@@ -61,13 +61,8 @@ most are `okf-masthead`, `okf-tile`, `okf-chapters`, `okf-cover`,
 `okf-bundle-head`, `okf-map-card` and `okf-button`. Renaming one of these
 classes changes Playground. Search `playful.css` before you rename a class.
 
-The illustrations of Playground come from the component `PlayArt` in
-`apps/bundle-viewer/src/components/play-art.tsx`. It renders an image
-with the class `okf-play-art` from `public/play/`. The names are `hero`,
-`folder`, `bundle`, `empty`, `not-found`, `search-none` and `sign-in`.
-Every page that may show one renders it always. Outside Playground the
-rule `.okf-play-art { display: none; }` hides it, and since the image
-loads lazily the browser does not fetch it.
+Its illustrations are the pictures of its layout, addressed as
+`okf-picture--<place>` ([The pictures of a layout](#the-pictures-of-a-layout)).
 
 Playground also reduces its motion when the reader asks for it with
 `prefers-reduced-motion`.
@@ -81,23 +76,35 @@ turns light on dark without a rule of its own. A colour of a custom
 variant on the base Rhino therefore acts on the page and leaves the
 stages alone.
 
-Its pictures lie in `public/rhino/`. `PlayArt` renders the picture of
-Rhino beside the illustration of Playground, with the class
-`okf-rhino-art`. `StyledPhoto` puts a picture of Rhino in the place of a
-photo on the welcome page and on the tiles of the settings. Both are
-hidden outside Rhino and load lazily.
+# The pictures of a layout
+
+Every picture that belongs to a layout lies in its folder,
+`apps/bundle-viewer/layouts/<id>/images/`. The file `layout.json` beside
+it says which picture stands in which place, such as `library-head`,
+`folder-tile` or `sign-in`. The places are listed in `LAYOUT_PLACES` of
+`apps/bundle-viewer/src/lib/layouts.ts`. A place the file leaves out takes
+the picture of OKF, and `null` leaves it empty. Only `folder-tile`, the
+tile of a folder without an image of its own, always has a picture.
+
+The component `LayoutImage` renders a place with the classes `okf-picture`
+and `okf-picture--<place>`. The server renders the picture of the layout
+that applies. In the browser the picture follows `data-style` on `html`,
+so a preview shows the pictures of a layout together with its colours, and
+the browser fetches no picture of another layout.
+
+After a change in `layouts/`, `npm run layouts` writes
+`src/lib/layout-files.ts`, the list through which the build finds the
+files. `npm run check` fails while that list is out of date.
 
 # The pages for signing in
 
 The pages for signing in, signing up and a password stand in `AuthStage`
-of `apps/bundle-viewer/src/components/auth-stage.tsx`. It carries one
-picture per shipped variant. Each is a square of 2000 pixels with its
-subject at the bottom right and an empty ground at the left and above.
-Anchored at the bottom, it fills a wide window and an upright one. The rules in `apps/bundle-viewer/src/app/auth.css`
-show the one of the variant. OKF takes
-`public/illustrations/sign-in.webp`, the other two take `sign-in` of
-`PlayArt`. Below a width of 40rem, as on a phone, the picture stands
-above the card.
+of `apps/bundle-viewer/src/components/auth-stage.tsx`. It shows
+the picture of the layout for the place `sign-in`: a square of 2000 pixels
+with its subject at the bottom right and an empty ground at the left and
+above. Anchored at the bottom, it fills a wide window and an upright one.
+The rules stand in `apps/bundle-viewer/src/app/auth.css`. Below a width of
+40rem, as on a phone, the picture stands above the card.
 
 # Side by side
 
