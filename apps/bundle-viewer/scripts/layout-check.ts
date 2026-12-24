@@ -1,0 +1,212 @@
+import fs from "node:fs";
+import path from "node:path";
+import postcss from "postcss";
+import {
+  type LayoutManifest,
+  missingInStandard,
+  resolveLayout,
+  weakContrasts,
+} from "@okfmono/okf-styles/layout";
+import {
+  LAYOUT_CLASSES,
+  LAYOUT_PLACES,
+  STANDARD_LAYOUT,
+  ViewerLayout,
+} from "../src/lib/layouts";
+
+/**
+ * The check of the folders under `layouts/`. It names every fault with the
+ * layout and the file, and never stops at the first one. `test/layouts.test.ts`
+ * runs it on the shipped layouts, so `npm run check` fails on a fault.
+ */
+
+/** The largest file of a picture in bytes. */
+export const PICTURE_LIMIT = 300 * 1024;
+
+const MANIFEST = "layout.json";
+const SHEET = "layout.css";
+const PICTURES = "images";
+
+/** At-rules that keep a style sheet to itself; `@import` and `@font-face` would load files. */
+const AT_RULES = ["media", "supports", "container", "keyframes"];
+
+/** Every fault of the style sheet of a layout. */
+export function sheetFaults(id: string, css: string): string[] {
+  const faults: string[] = [];
+  const scope = `:root[data-style="${id}"]`;
+  const classes = new Set<string>(LAYOUT_CLASSES);
+  let root: postcss.Root;
+  try {
+    root = postcss.parse(css);
+  } catch (error) {
+    return [`does not parse: ${(error as Error).message}`];
+  }
+  root.walkAtRules((rule) => {
+    const name = rule.name.toLowerCase();
+    if (!AT_RULES.includes(name)) faults.push(`@${rule.name} is not allowed`);
+    // The name of an animation holds for the whole page, whatever layout applies.
+    else if (name === "keyframes" && !rule.params.startsWith(`okf-${id}-`)) {
+      faults.push(`@keyframes ${rule.params} must begin with okf-${id}-`);
+    }
+  });
+  root.walkRules((rule) => {
+    const parent = rule.parent;
+    if (parent?.type === "atrule" && (parent as postcss.AtRule).name === "keyframes") return;
+    if (parent?.type === "rule") {
+      faults.push(`${rule.selector}: a rule does not stand inside another`);
+      return;
+    }
+    for (const selector of rule.selectors) {
+      // The scope is the root itself: what follows it must not leave it.
+      const after = selector.slice(scope.length);
+      if (!selector.startsWith(scope) || /^\s*[+~]/.test(after)) {
+        faults.push(`${selector}: must begin with ${scope}`);
+      }
+      const bare = selector.replace(/"[^"]*"|'[^']*'/g, "");
+      for (const [, name] of bare.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)) {
+        if (!classes.has(name)) faults.push(`.${name} is no class of the contract`);
+      }
+    }
+  });
+  root.walkDecls((declaration) => {
+    // Pictures come through the places; only a drawing written into the sheet stands here.
+    for (const [, target] of declaration.value.matchAll(/url\(\s*["']?([^"')]*)/gi)) {
+      if (!target.startsWith("data:image/")) {
+        faults.push(`${declaration.prop}: url(${target}) loads a file`);
+      }
+    }
+    if (/image-set\(/i.test(declaration.value)) {
+      faults.push(`${declaration.prop}: image-set() is not allowed`);
+    }
+  });
+  return [...new Set(faults)];
+}
+
+/** Whether the content of a file is what its name says. */
+function isPicture(file: string): boolean {
+  const content = fs.readFileSync(file);
+  if (file.endsWith(".svg")) return /<svg[\s>]/.test(content.toString("utf8"));
+  return (
+    content.toString("latin1", 0, 4) === "RIFF" && content.toString("latin1", 8, 12) === "WEBP"
+  );
+}
+
+/** Every fault of the pictures of a layout: missing, unused, too large, not what they say. */
+function pictureFaults(folder: string, manifest: LayoutManifest): string[] {
+  const directory = path.join(folder, PICTURES);
+  const there = fs.existsSync(directory) ? fs.readdirSync(directory) : [];
+  const named = new Set(
+    Object.values(manifest.images ?? {}).flatMap((picture) => (picture ? [picture.file] : [])),
+  );
+  const faults: string[] = [];
+  if (named.size > 0 && !manifest.credits) {
+    faults.push(`${MANIFEST}: own pictures need \`credits\``);
+  }
+  for (const file of named) {
+    if (!there.includes(file)) faults.push(`${PICTURES}/${file} is missing`);
+  }
+  for (const file of there) {
+    const at = `${PICTURES}/${file}`;
+    if (!named.has(file)) {
+      faults.push(`${at} stands in no place`);
+      continue;
+    }
+    const full = path.join(directory, file);
+    const { size } = fs.statSync(full);
+    if (size > PICTURE_LIMIT) {
+      faults.push(`${at} has ${Math.ceil(size / 1024)} KB, at most ${PICTURE_LIMIT / 1024}`);
+    }
+    if (!isPicture(full)) faults.push(`${at} is not the format its name says`);
+  }
+  return faults;
+}
+
+/** The manifest of a folder, or its faults. */
+function readManifest(folder: string): { manifest?: LayoutManifest; faults: string[] } {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(fs.readFileSync(path.join(folder, MANIFEST), "utf8"));
+  } catch (error) {
+    return { faults: [`${MANIFEST}: ${(error as Error).message}`] };
+  }
+  const checked = ViewerLayout.safeParse(raw);
+  if (!checked.success) {
+    return {
+      faults: checked.error.issues.map(
+        (issue) => `${MANIFEST}: ${[...issue.path, issue.message].join(": ")}`,
+      ),
+    };
+  }
+  const manifest = checked.data as LayoutManifest;
+  const name = path.basename(folder);
+  return {
+    manifest,
+    faults:
+      manifest.id === name ? [] : [`${MANIFEST}: id is ${manifest.id}, the folder ${name}`],
+  };
+}
+
+export type CheckedLayouts = {
+  /** The layouts whose manifest could be read, by identifier, the standard first. */
+  layouts: LayoutManifest[];
+  /** Every fault as `<folder>: <what>`. */
+  faults: string[];
+};
+
+/** Reads and checks every layout of a directory. */
+export function checkLayouts(directory: string): CheckedLayouts {
+  const names = fs
+    .readdirSync(directory, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort((a, b) =>
+      a === STANDARD_LAYOUT ? -1 : b === STANDARD_LAYOUT ? 1 : a.localeCompare(b, "en"),
+    );
+  const layouts: LayoutManifest[] = [];
+  const faults: string[] = [];
+  const add = (name: string, found: string[]) =>
+    faults.push(...found.map((fault) => `${name}: ${fault}`));
+
+  let standard: LayoutManifest | null = null;
+  for (const name of names) {
+    const folder = path.join(directory, name);
+    const read = readManifest(folder);
+    add(name, read.faults);
+    const sheet = path.join(folder, SHEET);
+    if (fs.existsSync(sheet)) {
+      const found = sheetFaults(name, fs.readFileSync(sheet, "utf8"));
+      add(
+        name,
+        found.map((fault) => `${SHEET}: ${fault}`),
+      );
+    }
+    const known = [MANIFEST, SHEET, PICTURES];
+    for (const entry of fs.readdirSync(folder)) {
+      if (!known.includes(entry)) add(name, [`${entry} does not belong to a layout`]);
+    }
+    if (!read.manifest) continue;
+    layouts.push(read.manifest);
+    add(name, pictureFaults(folder, read.manifest));
+    if (name === STANDARD_LAYOUT) {
+      const missing = missingInStandard(read.manifest, Object.keys(LAYOUT_PLACES));
+      add(
+        name,
+        missing.map((key) => `${MANIFEST}: the standard must name ${key}`),
+      );
+      if (missing.length === 0) standard = read.manifest;
+    }
+    // Without a whole standard nothing can be inherited, and its own faults say so.
+    if (!standard) continue;
+    add(
+      name,
+      weakContrasts(resolveLayout(read.manifest, standard)).map(
+        ({ text, ground, ratio }) =>
+          `${MANIFEST}: ${text} on ${ground} has a contrast of ${ratio.toFixed(2)}:1`,
+      ),
+    );
+  }
+  if (!names.includes(STANDARD_LAYOUT)) {
+    faults.push(`${STANDARD_LAYOUT}: the standard layout is missing`);
+  }
+  return { layouts, faults };
+}

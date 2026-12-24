@@ -177,6 +177,8 @@ repository is looked up here.
 | 136 | `/status` shows whether RAG is on and its library | [application](decisions/application.md) |
 | 137 | More embedding models inside the viewer | [search](decisions/search.md) |
 | 138 | Both Compose files show every option | [application](decisions/application.md) |
+| 139 | Layouts by a contract | [look](decisions/look.md) |
+| 140 | The standard picture of folders belongs to the layout | [look](decisions/look.md) |
 
 ## Determined by Claude, confirmed
 
@@ -454,6 +456,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | KB | The rows of the semantic search on `/status` | [application](decisions/application.md) |
 | KC | Which embedding models ship | [search](decisions/search.md) |
 | KD | How the Compose files show the options | [application](decisions/application.md) |
+| KE | The contract of a layout | [look](decisions/look.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

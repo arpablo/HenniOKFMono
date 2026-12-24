@@ -4,6 +4,18 @@ What exists and since when, on style variants, layouts, the start page of a bund
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-24: the contract of a layout, step 1 of 4
+
+`@okfmono/okf-styles/layout` holds the schema of `layout.json`, the
+inheritance from OKF, the tokens and the contrast (decision 139,
+determination KE). `apps/bundle-viewer/layouts/okf/` is the first layout:
+every value and every place for a picture. `src/lib/layouts.ts` names the
+26 places and the classes a layout may address, `scripts/layout-check.ts`
+checks the folders, and `test/layouts.test.ts` runs the check with
+`npm run check`. The pages do not read the folders yet, so nothing looks
+different. Open: the pictures through the places (step 2), the move of
+Playground and Rhino (step 3), the guide and a template (step 4).
+
 ## 2026-12-20: badges and buttons in the layout editor
 
 The editor of a custom variant has a fifth tab, Badges and buttons

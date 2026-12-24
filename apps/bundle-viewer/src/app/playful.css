@@ -451,8 +451,6 @@
 
 :root[data-style="playful"] .okf-chapters {
   row-gap: 0.5rem;
-}
-:root[data-style="playful"] .okf-chapters.border-t {
   border-top: 0;
 }
 :root[data-style="playful"] .okf-chapters a {

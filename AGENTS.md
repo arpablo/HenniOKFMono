@@ -57,7 +57,7 @@ compiles them along with its own code.
 | `packages/okf-embeddings/` | local embeddings for a semantic search: a model profile, the encoder on Transformers.js, the vector store, the ranking by meaning |
 | `packages/okf-mcp/` | the MCP server over the index, with skills, for agents with an API key |
 | `packages/okf-next/` | accounts, comments, style variants, MCP and plugins in Next.js: the environment, server actions, the pages as server components, the routes of the accounts, of the style variants, of MCP and of the plugins |
-| `apps/bundle-viewer/` | the web application that shows the bundles from the sources and folders of its library in the data directory, seeded from a library file (`OKF_LIBRARY`) or one bundle (`OKF_BUNDLE`), with the photos of the welcome page in `public/illustrations/`, Vitest in `test/` and Playwright in `e2e/` |
+| `apps/bundle-viewer/` | the web application that shows the bundles from the sources and folders of its library in the data directory, seeded from a library file (`OKF_LIBRARY`) or one bundle (`OKF_BUNDLE`), with the photos of the welcome page in `public/illustrations/`, the layouts by their contract in `layouts/` (so far OKF, not yet read by the pages), Vitest in `test/` and Playwright in `e2e/` |
 | `examples/` | twelve example bundles (four of the OKF project, `fina-s1` and its variant `fina-s2` without keys `x-`, their copies `fina-s1-scp` and `fina-s2-scp` with the Structured Concept Profile, and the German translations of these, `fina-s1-scp-de` and `fina-s2-scp-de`, the four in one bundle, `fina-scp-combined`, and `okf-review-skills` with four skills for writing and reviewing a bundle), their licences and origins, `library.json` for the library with the bundles of `faulty-examples/` in its folder Faulty bundles and those of `manuals/` in its folder Documentation, and `library-github.json`, the same from GitHub |
 | `faulty-examples/` | five bundles `faulty-…` that raise the findings on purpose, with their licence |
 | `tests/` | tests across packages, the test of `examples/` and of the bundles of `manuals/` |
@@ -121,7 +121,8 @@ computer stand only as placeholders (`<subdomain>.<domain>`).
 - **Language:** with the user German. Every file of the repository is
   English: code, comments, identifiers, `manuals/`, `context/`, commit
   messages. German stands only in `packages/okf-react/src/labels-de.ts`
-  and in `apps/*/src/i18n/de.ts`.
+  and in `apps/*/src/i18n/de.ts`, and as `de` beside `en` in a
+  `layout.json` of a layout.
   File names lowercase, with hyphens.
 - **Writing rules.** Prose of a bundle, `README.md` and `INSTALL.md`
   follows `context/writing-rules.md`: read it before the first sentence.
@@ -206,6 +207,9 @@ The full list is under `context/memory/`.
   it calls the work of `@okfmono/okf-next/actions`.
 - **`next dev` may write a block** of rules for agents into this file;
   remove it before a commit.
+- **A class a layout addresses** stands in `LAYOUT_CLASSES` of
+  `apps/bundle-viewer/src/lib/layouts.ts`; whoever renames one changes it
+  there and in the style sheets of the layouts.
 - **A new class `okf-*`** gets its rule in `packages/okf-react/src/styles.css`,
   which reads only tokens it defines; `tests/styles.test.ts` compiles it.
 

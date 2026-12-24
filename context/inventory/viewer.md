@@ -100,6 +100,13 @@ checks that none is offered.
 
 The token blocks of the variants OKF, Playground and Rhino and the rules for the attributes of a custom variant live in `packages/okf-styles/src/variants.css`.
 
+`layouts/okf/` is the standard layout after the contract (decision 139):
+`layout.json` and `images/`. `src/lib/layouts.ts` holds the places for
+pictures and the classes a layout may address (`STANDARD_LAYOUT`,
+`LAYOUT_PLACES`, `LayoutPlace`, `ViewerLayout`, `LAYOUT_CLASSES`),
+`scripts/layout-check.ts` the check of the folders (`checkLayouts`,
+`sheetFaults`, `CheckedLayouts`, `PICTURE_LIMIT`). The pages do not read them yet.
+
 `src/app/playful.css` holds the rules of the variant Playground, all under
 `[data-style="playful"]`, and `src/components/play-art.tsx` the component
 `PlayArt` for its illustrations in `public/play/`, hidden in every other
