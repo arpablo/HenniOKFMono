@@ -30,6 +30,7 @@
 | `src/lib/connect-guide.ts`, `src/app/connect.md/route.ts` | the instructions with which a language model connects itself to the viewer: `CONNECT_PATH`, `SERVER_NAME`, `connectPrompt`, `connectGuide` |
 | `src/lib/install-guide.ts`, `src/app/install.md/route.ts` | the instructions with which a language model installs a viewer: `INSTALL_PATH`, `REPOSITORY`, `IMAGE`, `installPrompt`, `installGuide` |
 | `src/lib/dev-origins.ts` | the hosts that may use the development server besides `localhost`: `devOrigins` |
+| `src/lib/release-version.ts`, `version.txt`, `test/release-version.test.ts` | the version of an installation from the source code: `sourceVersion` |
 | `test/install-guide.test.ts` | the questions of `/install.md` name no variable, its settings exist, its commands write what they say |
 | `src/components/copy-prompt.tsx` | `CopyPrompt`, a sentence for a language model with a button that copies it (client) |
 | `src/components/welcome-motion.tsx` | `WelcomeMotion`, the motion of the welcome page (client) |

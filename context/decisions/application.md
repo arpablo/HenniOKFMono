@@ -58,6 +58,10 @@ The rules for entries and the list of all of them are in
     visits of the start page can be tracked. Offered a count per day
     without persons or a "last seen" per account, the user chose only the
     anonymous counter. Decision 104 stays: no record of what someone read.
+135. **The version on `/status` is the release and links to it**
+    (2026-12-24). The page showed the fixed text 0.1.0 after the release
+    0.2.0. The user wants the right version, as a link to the page of the
+    release on GitHub.
 
 ## Determined by Claude, confirmed
 
@@ -230,3 +234,14 @@ On 2026-12-08, confirmed with decision 47:
   first visit is known by the cookie `okf-first`, the same for every
   browser, which lives five minutes and goes only to `/api/visit`. The
   table stands on `/status`, not in the overview of the settings.
+- **JZ. Where the version comes from** (2026-12-24, unconfirmed). Decision
+  135, replaces CJ in this point. From the Git tag, never from a number in
+  the code, so that a release needs no commit of its own. A build after a
+  release shows that release and the number of commits since. A build that
+  does not know its version says "not known". A release builds `latest`
+  again, because the image of its commit was made before the tag.
+- **KA. The Compose file for one's own computer follows the one for a VPS**
+  (2026-12-24, unconfirmed). The user called it out of date. It takes every
+  setting from `.env` and `sources.env` and pulls by default, and
+  `OKF_PULL_POLICY=never` keeps an image built there. No backup service,
+  since the data lies in a Docker volume.

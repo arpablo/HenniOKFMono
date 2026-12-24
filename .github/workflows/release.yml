@@ -9,7 +9,8 @@
 # no release is made. Only the images without a tag reach the registry.
 #
 # The tag "latest" of the image stays with the workflow "Image": it follows
-# main, not the releases.
+# main, not the releases. It is built again at the end, because the image of
+# this commit was made before the tag and still names the release before.
 name: Release
 
 on:
@@ -32,6 +33,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       version: ${{ steps.version.outputs.version }}
+      described: ${{ steps.version.outputs.described }}
       commit: ${{ steps.version.outputs.commit }}
       built_at: ${{ steps.version.outputs.built_at }}
       image: ${{ steps.version.outputs.image }}
@@ -63,6 +65,8 @@ jobs:
           fi
           {
             echo "version=$version"
+            # What /status shows; a rehearsal has the release before it.
+            echo "described=${version:-$(git describe --tags --match 'v[0-9]*' || true)}"
             echo "commit=$(git rev-parse --short HEAD)"
             echo "built_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
             # The registry takes only lowercase names.
@@ -121,6 +125,7 @@ jobs:
           platforms: linux/${{ matrix.arch }}
           load: true
           build-args: |
+            VERSION=${{ needs.version.outputs.described }}
             COMMIT=${{ needs.version.outputs.commit }}
             BUILT_AT=${{ needs.version.outputs.built_at }}
           tags: okf-bundle-viewer:check
@@ -128,6 +133,7 @@ jobs:
       - name: Start with the Compose file for a computer
         env:
           OKF_IMAGE: okf-bundle-viewer:check
+          OKF_PULL_POLICY: never
           OKF_SETUP_TOKEN: only-for-this-check
           OKF_PORT: "3002"
         run: |
@@ -143,6 +149,7 @@ jobs:
           file: docker/Dockerfile
           platforms: linux/${{ matrix.arch }}
           build-args: |
+            VERSION=${{ needs.version.outputs.described }}
             COMMIT=${{ needs.version.outputs.commit }}
             BUILT_AT=${{ needs.version.outputs.built_at }}
           labels: |
@@ -161,6 +168,7 @@ jobs:
     permissions:
       contents: write
       packages: write
+      actions: write
     env:
       VERSION: ${{ needs.version.outputs.version }}
       IMAGE: ${{ needs.version.outputs.image }}
@@ -201,3 +209,11 @@ jobs:
           options+=(--notes-file "$RUNNER_TEMP/release/notes.md")
           if [[ "$VERSION" == *-* ]]; then options+=(--prerelease); fi
           gh release create "v$VERSION" "${files[@]}" "${options[@]}"
+      # Only while main still is the commit that was tested here.
+      - name: Build latest again, with the new version
+        if: needs.version.outputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          main=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [ "$main" = "$GITHUB_SHA" ]; then gh workflow run image.yml --ref main; fi

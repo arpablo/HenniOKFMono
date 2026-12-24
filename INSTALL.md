@@ -36,7 +36,7 @@ angle brackets, such as `<subdomain>.<domain>`, stands for your own value.
 | File | What it is |
 | --- | --- |
 | `docker/Dockerfile` | the image: the server of the library on Node 22, with `git` for Git sources, running as the user `node` (UID 1000) on port 3000 |
-| `docker/build.sh` | builds the image with its commit and build time, which `/status` shows |
+| `docker/build.sh` | builds the image with its version, commit and build time, which `/status` shows |
 | `docker/compose.vps.yml` | the OKF Viewer on the VPS, attached to the network of Traefik, with the short service `data-owner` that gives the data directory to UID 1000 before each start |
 | `docker/compose.traefik.yml` | Traefik itself, for a VPS that has none yet |
 | `docker/vps.env.example` | the template of `docker/.env`, the settings of the VPS |
@@ -370,7 +370,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://<subdomain>.<domain>/status
    `docker/.env` and apply it with `docker compose -f
    /opt/okf-bundle-viewer/docker/compose.vps.yml up -d`.
 
-`/status` now shows the commit of the image under "Version".
+`/status` now shows the release and the commit of the image under "Version".
 
 ## Step 10: bundles, sources and folders
 

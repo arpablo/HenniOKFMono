@@ -1,6 +1,11 @@
 import path from "node:path";
 import type { NextConfig } from "next";
 import { devOrigins } from "./src/lib/dev-origins.ts";
+import { sourceVersion } from "./src/lib/release-version.ts";
+
+// The server reads this file at its start, so /status finds the version. The
+// server of the image does not; its environment brings the version.
+process.env.OKF_VERSION ||= sourceVersion(import.meta.dirname) ?? "";
 
 /**
  * The packages ship TypeScript source and are compiled with the

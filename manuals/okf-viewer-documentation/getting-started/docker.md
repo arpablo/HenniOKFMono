@@ -3,7 +3,7 @@ type: Guide
 title: Running it with Docker
 description: The Docker image, one command on your own computer, and a server on the internet behind Traefik.
 tags: [installation, docker, traefik, server]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T08:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-24T09:30:00Z" }
 ---
 
 # The image
@@ -70,7 +70,15 @@ Desktop on Windows and macOS.
 3. Run `docker compose -f compose.local.yml up -d` in that folder and open
    `http://localhost:3000`.
 
-Only your own computer reaches this viewer.
+Only your own computer reaches this viewer. Every other
+[setting](settings.md) goes into the same `.env`. The command of step 3
+also brings an update: it fetches a newer image and keeps the data.
+
+With an image of your own, built in a clone of the repository with
+`docker/build.sh -t okf-bundle-viewer`, set `OKF_IMAGE=okf-bundle-viewer`
+and `OKF_PULL_POLICY=never`. A computer with Apple silicon needs this for
+the newest state of the code, because `latest` is built for `amd64` only.
+The images of the releases run on both.
 
 # On a server on the internet
 

@@ -3,7 +3,7 @@ type: Guide
 title: Settings
 description: Every variable of the viewer and of the Compose files, and what lies in the data directory.
 tags: [settings, environment, data-directory]
-generated: { by: claude-code/2.1.353, at: "2026-12-23T10:45:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-24T09:30:00Z" }
 ---
 
 # One list for everything
@@ -59,7 +59,8 @@ With Docker the settings stand in `docker/.env`.
 | Variable | Meaning |
 | --- | --- |
 | `OKF_IMAGE` | the image, required |
-| `OKF_PULL_POLICY` | `never` for an image built on the server |
+| `OKF_PULL_POLICY` | `never` for an image you built yourself, `always` by default |
+| `OKF_PORT` | only for `compose.local.yml`: the port on your computer, 3000 by default |
 | `OKF_HOST` | `<subdomain>.<domain>`, without `https://`, required |
 | `OKF_DATA_DIR` | the data directory on the server; `/srv/okf-bundle-viewer` |
 | `OKF_BACKUP_DIR` | where the daily backups go; `/srv/okf-bundle-viewer-backup` |

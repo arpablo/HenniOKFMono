@@ -20,7 +20,11 @@ Without a version the workflow is a rehearsal: everything runs, the image
 is merged with `--dry-run`, and there is no tag and no release. The two
 images without a tag stay in the registry.
 
-The version in the `package.json` files plays no part.
+The version in the `package.json` files plays no part. `/status` takes it
+from the tag, as `git describe` names it: the image from `OKF_VERSION`,
+which the workflows and `docker/build.sh` set, a clone from Git, and the
+source code of a release from `apps/bundle-viewer/version.txt`, into which
+Git writes it when it packs the code.
 
 ## What it holds
 
@@ -31,7 +35,10 @@ The version in the `package.json` files plays no part.
 | Source code | for the installation with Node.js, attached by GitHub |
 | Image | `ghcr.io/<owner>/okf-bundle-viewer:<version>` and `:<major>.<minor>`, for `amd64` and `arm64` |
 
-`latest` follows `main` (`image.yml`), for `amd64` only.
+`latest` follows `main` (`image.yml`), for `amd64` only. The image of the
+released commit was built before the tag, so its version is still the one
+before. Therefore the release starts "Image" once more, unless `main` has
+moved on.
 
 ## What runs when
 
