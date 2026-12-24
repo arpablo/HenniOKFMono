@@ -2,3 +2,5 @@
 # write CRLF: tests, checksums and the scripts of the image read them as
 # they are in the repository.
 * text=auto eol=lf
+# Git writes the version into it when it packs the source code of a release.
+apps/bundle-viewer/version.txt export-subst

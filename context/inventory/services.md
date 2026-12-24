@@ -63,6 +63,6 @@
 | `styles-route.ts` | the routes of the style variants | `STYLE_BODY_LIMITS`, `styleScriptRoute`, `styleChoiceRoute`, `customStylesRoute`, `customStyleRoute`, `PERSONAL_STYLE_MAX_AGE`, `personalStyleRoute` |
 | `plugin-release.ts` | single-plugin descriptor and Markdown | `PluginDescriptor`, `pluginId`, `parseDescriptor`, `describeRelease`, `releaseInstructions` |
 | `plugins-route.ts` | the origin, the addresses and the zip answer of the plugin routes | `pluginOrigin`, `pluginAddresses`, `pluginDownload` |
-| `version.ts` | the commit and the time of the build | `BUILD_ENV`, `DIRTY`, `BuildInfo`, `buildInfo` |
+| `version.ts` | the release, the commit and the time of the build | `BUILD_ENV`, `DIRTY`, `BuildInfo`, `buildInfo` |
 | `status.tsx` | the rows of `/status` (server) | `instanceRows`, `buildRows` |
 | `pages.tsx` | pages as server components | `param`, `accountsMetadata`, `SignInPage`, `SignUpPage`, `ForgotPasswordPage`, `ResetPasswordPage`, `AccountPage`, `UsersPage`, `StylesPage`, `CustomizeStylePage`, `HeaderAccountMenu`, `PageRating`, `PageCommentMode`, `FavoritesPage`, `COMMENTS_PER_PAGE`, `CommentsPage`, `PersonalStylePage` |

@@ -3,7 +3,7 @@ type: Guide
 title: Status
 description: What needs attention, the status page, Read now, visits per day, and reading the sources from a script.
 tags: [admins, status, sync]
-generated: { by: claude-code/2.1.353, at: "2026-12-23T16:10:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-24T09:20:00Z" }
 ---
 
 # Is everything all right?
@@ -55,7 +55,10 @@ The gear, then **Status**, or the link in the footer:
   setup token and the sync token are set (never their values), the main
   address, where the session secret comes from, the sign-in limit, the
   style variant;
-- the **version**: the commit and the time of the build.
+- the **version**: the newest release the viewer contains, with a link to
+  its page on GitHub, the commit and the time of the build. When the build
+  is newer than that release, a line below names the number of commits
+  since.
 
 # Visits
 

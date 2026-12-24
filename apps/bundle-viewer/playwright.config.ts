@@ -114,6 +114,8 @@ export default defineConfig({
       OKF_SYNC_TOKEN: "only-for-the-browser-tests-sync",
       // The token of the Git source of `e2e/git-source.spec.ts`.
       OKF_SOURCE_LANTERNS: "only-for-the-browser-tests-git",
+      // The version of the image, as "git describe" names it.
+      OKF_VERSION: "v0.2.0-3-gabc1234",
       OKF_URL: `http://localhost:${PORT}`,
       // The tests sign in more often within seconds than a human ever would.
       OKF_SIGN_IN_LIMIT: "100000",

@@ -4,6 +4,13 @@
 #   cp local.env.example .env      # then fill in OKF_SETUP_TOKEN
 #   docker compose -f compose.local.yml up -d
 #
+# The same command later fetches a newer image and keeps the data. For an
+# image of your own from this repository:
+#
+#   docker/build.sh -t okf-bundle-viewer
+#
+# with OKF_IMAGE=okf-bundle-viewer and OKF_PULL_POLICY=never in .env.
+#
 # Then open http://localhost:3000. For a server on the internet take
 # compose.vps.yml.
 
@@ -12,6 +19,8 @@ name: okf-viewer-local
 services:
   viewer:
     image: ${OKF_IMAGE:-ghcr.io/arpablo/okf-bundle-viewer:latest}
+    # always: "up -d" looks for a newer image. never: one built here.
+    pull_policy: ${OKF_PULL_POLICY:-always}
     environment:
       OKF_DATA: /data
       # The address in the browser; passkeys and the session are bound to it.
@@ -20,6 +29,14 @@ services:
       OKF_LIBRARY: ${OKF_LIBRARY:-/app/examples/library.json}
       # Creates the first admin on /sign-in.
       OKF_SETUP_TOKEN: ${OKF_SETUP_TOKEN:?OKF_SETUP_TOKEN must be set in .env}
+    # Every other setting of the viewer, such as OKF_STYLE, OKF_MCP_PUBLIC or
+    # OKF_EMBEDDING_MODEL, from .env, and the tokens of Git sources from
+    # sources.env. What stands above comes before them.
+    env_file:
+      - path: sources.env
+        required: false
+      - path: .env
+        required: false
     ports:
       # Only this computer reaches it.
       - "127.0.0.1:${OKF_PORT:-3000}:3000"
