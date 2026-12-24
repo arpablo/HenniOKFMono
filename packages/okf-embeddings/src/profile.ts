@@ -22,8 +22,12 @@ export type EmbeddingProfile = {
   dimensions: number;
   /** The most tokens of one input, the special tokens included. */
   maxTokens: number;
-  /** How the vector of a text comes from the vectors of its tokens. */
-  pooling: "mean";
+  /**
+   * How the vector of a text comes from the vectors of its tokens: their mean,
+   * the vector of the first token, or `own` when the graph of the model gives
+   * the vector of the text itself, as its output `sentence_embedding`.
+   */
+  pooling: "mean" | "cls" | "own";
   /** What stands before a query and before a passage. */
   queryPrefix: string;
   passagePrefix: string;
@@ -75,9 +79,93 @@ export const E5_SMALL: EmbeddingProfile = {
   relatedFrom: 0.88,
 };
 
+/**
+ * Snowflake Arctic Embed M 2.0, quantized, from the repository of its maker.
+ * It takes up to 8,192 tokens. 512 keep the memory of a batch small and the
+ * passages comparable with those of the other profiles.
+ */
+export const ARCTIC_M: EmbeddingProfile = {
+  id: "snowflake-arctic-embed-m-v2.0",
+  source: "Snowflake/snowflake-arctic-embed-m-v2.0",
+  revision: "95c2741480856aa9666782eb4afe11959938017f",
+  upstream: "Snowflake/snowflake-arctic-embed-m-v2.0",
+  files: {
+    "config.json": {
+      bytes: 971,
+      sha256: "2e0b386e7a826903b06c301f8d4dde2ac6279f7ccd3ea11f3911019a1ee0bc05",
+    },
+    "special_tokens_map.json": {
+      bytes: 964,
+      sha256: "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+    },
+    "tokenizer.json": {
+      bytes: 17083009,
+      sha256: "f1cc44ad7faaeec47241864835473fd5403f2da94673f3f764a77ebcb0a803ec",
+    },
+    "tokenizer_config.json": {
+      bytes: 1340,
+      sha256: "6f00514620aff01ba8b7291b2394e98daca5be264cb743805232d9ae27494b2a",
+    },
+    "onnx/model_quantized.onnx": {
+      bytes: 310916060,
+      sha256: "03d923bb1850ebdccb068e2f3abd8aa43fe81c50d07d037ef103fe3d0fb78e3b",
+    },
+  },
+  model: "onnx/model_quantized.onnx",
+  dimensions: 768,
+  maxTokens: 512,
+  pooling: "own",
+  queryPrefix: "query: ",
+  passagePrefix: "",
+  relatedFrom: 0.48,
+};
+
+/**
+ * BGE-M3, its dense vectors only, as the quantized ONNX export for
+ * Transformers.js. It wants nothing before a text. The limit of 512 tokens
+ * has the reason of `ARCTIC_M`.
+ */
+export const BGE_M3: EmbeddingProfile = {
+  id: "bge-m3",
+  source: "Xenova/bge-m3",
+  revision: "4de13258303883538bd53b696b452bf8099f0858",
+  upstream: "BAAI/bge-m3",
+  files: {
+    "config.json": {
+      bytes: 770,
+      sha256: "734a79bf12d388c1467a4e3ab625f45de7f6906cffcfb93a1eca1787504bed95",
+    },
+    "special_tokens_map.json": {
+      bytes: 964,
+      sha256: "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+    },
+    "tokenizer.json": {
+      bytes: 17082821,
+      sha256: "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790",
+    },
+    "tokenizer_config.json": {
+      bytes: 1173,
+      sha256: "7e4c1cc848840aeccdd763458c18dd525eb0f795c992e00ebe9c28554e7db2d4",
+    },
+    "onnx/model_quantized.onnx": {
+      bytes: 569694530,
+      sha256: "0826f8c1ab9edf1801db86c61919d4d108e8bfc0b809ec823ad366882ff0b77d",
+    },
+  },
+  model: "onnx/model_quantized.onnx",
+  dimensions: 1024,
+  maxTokens: 512,
+  pooling: "cls",
+  queryPrefix: "",
+  passagePrefix: "",
+  relatedFrom: 0.62,
+};
+
 /** The profiles the package ships, by name. */
 export const PROFILES: Readonly<Record<string, EmbeddingProfile>> = {
   [E5_SMALL.id]: E5_SMALL,
+  [ARCTIC_M.id]: ARCTIC_M,
+  [BGE_M3.id]: BGE_M3,
 };
 
 export function profileByName(name: string): EmbeddingProfile | null {

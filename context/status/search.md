@@ -4,6 +4,20 @@ What exists and since when, on the index and its build, the search page, suggest
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-24: three embedding models to choose from
+
+`OKF_EMBEDDING_MODEL` takes `snowflake-arctic-embed-m-v2.0` and `bge-m3`
+beside `multilingual-e5-small`. The 60 questions, 727 pages, one machine
+with four cores and two threads per model, two models at a time:
+
+| Model | Download | Right page among the first five, within the bundle | In the whole library | Time for the vectors |
+| --- | ---: | ---: | ---: | ---: |
+| `multilingual-e5-small` | 135 MB | 56 | 52 | 134 s |
+| `snowflake-arctic-embed-m-v2.0` | 328 MB | 58 | 53 | 152 s |
+| `bge-m3` | 587 MB | 57 | 54 | 243 s |
+
+Decision 137, determination KC. Not measured: the two on the VPS.
+
 ## 2026-12-22: the first MCP search after a restart goes by meaning too
 
 The first `search` over MCP after a restart said `indexing` and went by

@@ -266,6 +266,7 @@ brings it up:
 | --- | --- |
 | see changes to the files sooner or later than after a minute | \`OKF_REFRESH_SECONDS=10\`, at least 5 |
 | keep accounts, comments and settings in another folder | \`OKF_DATA=<absolute path>\` |
+| another model for question 8 | \`OKF_EMBEDDING_MODEL=snowflake-arctic-embed-m-v2.0\` (328 MB) or \`OKF_EMBEDDING_MODEL=bge-m3\` (587 MB) |
 | the computer may not fetch the model of question 8 itself | \`OKF_EMBEDDING_DOWNLOAD=false\`, and the files as the documentation says |
 | a script tells the viewer to read the bundles again | \`OKF_SYNC_TOKEN=\`, a random word like the setup token |
 | a check against bots in front of signing up | \`OKF_CAPTCHA\`, \`OKF_CAPTCHA_SITE_KEY\` and \`OKF_CAPTCHA_SECRET=\` |

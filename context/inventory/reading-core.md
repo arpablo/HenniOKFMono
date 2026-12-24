@@ -71,7 +71,7 @@
 
 | Module | Content | Exports |
 | --- | --- | --- |
-| `profile.ts` | the model profile and its fingerprint | `EmbeddingProfile`, `E5_SMALL`, `PROFILES`, `profileByName`, `SPLITTER_VERSION`, `fingerprint` |
+| `profile.ts` | the model profile and its fingerprint | `EmbeddingProfile`, `E5_SMALL`, `ARCTIC_M`, `BGE_M3`, `PROFILES`, `profileByName`, `SPLITTER_VERSION`, `fingerprint` |
 | `encoder.ts` | the interface of an encoder, the check of a vector, an encoder for tests | `Encoder`, `BadVector`, `checkVector`, `normalize`, `fakeEncoder` |
 | `transformers-encoder.ts` | the encoder on Transformers.js and ONNX Runtime | `TransformersEncoderOptions`, `transformersEncoder` |
 | `models.ts` | the files of a model: there, or fetched and checked | `MODEL_HUB`, `ModelUnavailable`, `ModelFileOptions`, `ensureModelFiles` |

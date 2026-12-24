@@ -36,6 +36,45 @@ function meanPool(hidden: Tensor, mask: Tensor): Float32Array[] {
   return out;
 }
 
+/** The rows of a tensor, each of the length one. */
+function rowsOf(vectors: Tensor): Float32Array[] {
+  const [texts, dimensions] = vectors.dims;
+  return Array.from({ length: texts }, (_, t) =>
+    normalize(
+      Float32Array.from({ length: dimensions }, (_, i) =>
+        Number(vectors.data[t * dimensions + i]),
+      ),
+    ),
+  );
+}
+
+/** The vector of the first token of each text; the tokenizer pads behind the text. */
+function firstToken(hidden: Tensor): Float32Array[] {
+  const [texts, tokens, dimensions] = hidden.dims;
+  return Array.from({ length: texts }, (_, t) => {
+    const base = t * tokens * dimensions;
+    return normalize(
+      Float32Array.from({ length: dimensions }, (_, i) => Number(hidden.data[base + i])),
+    );
+  });
+}
+
+/** The vector of each text from what the model gives, as the profile says. */
+function pool(
+  pooling: EmbeddingProfile["pooling"],
+  output: Record<string, unknown>,
+  mask: Tensor,
+): Float32Array[] {
+  switch (pooling) {
+    case "mean":
+      return meanPool(output.last_hidden_state as Tensor, mask);
+    case "cls":
+      return firstToken(output.last_hidden_state as Tensor);
+    case "own":
+      return rowsOf(output.sentence_embedding as Tensor);
+  }
+}
+
 /** Loads the model of a profile from the models directory. */
 export async function transformersEncoder(
   profile: EmbeddingProfile,
@@ -67,7 +106,7 @@ export async function transformersEncoder(
       if (texts.length === 0) return [];
       const inputs = tokenize(texts);
       const output = await model(inputs);
-      const vectors = meanPool(output.last_hidden_state as Tensor, inputs.attention_mask);
+      const vectors = pool(profile.pooling, output, inputs.attention_mask);
       return vectors.map((v) => checkVector(v, profile.dimensions));
     });
     last = run.catch(() => undefined);

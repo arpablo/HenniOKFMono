@@ -1,37 +1,41 @@
 import fs from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, test } from "vitest";
 import { passagesOf } from "@okfmono/okf-embeddings/passages";
-import { E5_SMALL } from "@okfmono/okf-embeddings/profile";
+import { PROFILES } from "@okfmono/okf-embeddings/profile";
 import { transformersEncoder } from "@okfmono/okf-embeddings/transformers-encoder";
 
 /**
- * The encoder with the real model. It runs only where `OKF_TEST_MODELS`
- * names a directory that holds `multilingual-e5-small/` with the files of
- * the profile: routine runs and CI fetch no weights.
+ * The encoder with the real models. A profile is tested only where
+ * `OKF_TEST_MODELS` names a directory that holds its files, such as in
+ * `multilingual-e5-small/`: routine runs and CI fetch no weights.
  */
 const models = process.env.OKF_TEST_MODELS ?? "";
-const there = models !== "" && fs.existsSync(path.join(models, E5_SMALL.id, E5_SMALL.model));
+const there = (p: { id: string; model: string }) =>
+  models !== "" && fs.existsSync(path.join(models, p.id, p.model));
 
-describe.skipIf(!there)("multilingual E5 Small", () => {
+describe.each(Object.values(PROFILES))("the model $id", (profile) => {
+  const it = there(profile) ? test : test.skip;
+
   it("encodes to unit vectors and ranks a passage in another language first", async () => {
-    const e = await transformersEncoder(E5_SMALL, models);
+    const e = await transformersEncoder(profile, models);
     const query = await e.encodeQuery("Wie entkalke ich die Maschine?");
     const passages = await e.encodePassages([
       "Descale the machine every three months with citric acid.",
       "The warranty covers two years.",
     ]);
-    expect(query).toHaveLength(384);
+    expect(query).toHaveLength(profile.dimensions);
     const dot = (a: Float32Array, b: Float32Array) => a.reduce((s, v, i) => s + v * b[i], 0);
     expect(dot(query, query)).toBeCloseTo(1, 3);
     expect(dot(query, passages[0])).toBeGreaterThan(dot(query, passages[1]));
-    // The same text gives the same vector, alone or in a batch.
+    // The same text gives nearly the same vector, alone or in a batch: a quantized
+    // model scales its numbers by the whole batch, so another text shifts them a little.
     const [alone] = await e.encodePassages(["The warranty covers two years."]);
-    expect(dot(alone, passages[1])).toBeCloseTo(1, 2);
+    expect(dot(alone, passages[1])).toBeGreaterThan(0.98);
   }, 60_000);
 
   it("counts tokens with its tokenizer and cuts a long page to its limit", async () => {
-    const e = await transformersEncoder(E5_SMALL, models);
+    const e = await transformersEncoder(profile, models);
     const [short] = await e.countTokens(["hello world"]);
     expect(short).toBeGreaterThan(3);
     expect(short).toBeLessThan(12);

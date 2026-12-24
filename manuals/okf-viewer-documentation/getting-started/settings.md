@@ -3,7 +3,7 @@ type: Guide
 title: Settings
 description: Every variable of the viewer and of the Compose files, and what lies in the data directory.
 tags: [settings, environment, data-directory]
-generated: { by: claude-code/2.1.353, at: "2026-12-24T09:30:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-24T11:10:00Z" }
 ---
 
 # One list for everything
@@ -32,8 +32,8 @@ guess.
 | `OKF_COMMENT_LIMIT` | comments written or answered per minute and account, 20 by default |
 | `OKF_SYNC_LIMIT` | readings at `POST /sync` per minute, 5 by default |
 | `OKF_UPLOAD_LIMIT` | uploaded cover images per minute and account, 10 by default |
-| `OKF_EMBEDDING_MODEL` | switches the semantic search for agents and readers on: the name of a model, `multilingual-e5-small`. Without it the search finds by words only. The viewer fetches the model at the first start (about 135 MB), computes the vectors of every page in the background and shows the state on the page Settings |
-| `OKF_EMBEDDING_DOWNLOAD` | `false` when the viewer must not fetch the model. Put its files into `models/multilingual-e5-small/` of the data directory then |
+| `OKF_EMBEDDING_MODEL` | switches the semantic search for agents and readers on: the name of a model, `multilingual-e5-small`, `snowflake-arctic-embed-m-v2.0` or `bge-m3`. [The semantic search](../agents/semantic-search.md#choosing-the-model) compares them. Without it the search finds by words only. The viewer fetches the model at the first start (135 to 587 MB), computes the vectors of every page in the background and shows the state on the page Settings |
+| `OKF_EMBEDDING_DOWNLOAD` | `false` when the viewer must not fetch the model. Put its files into `models/<name of the model>/` of the data directory then |
 | `OKF_SMTP_HOST` | the mail server for e-mail. Without it the viewer sends none, and there is neither signing up nor a forgotten password |
 | `OKF_SMTP_PORT` | 465 for SSL from the start, 587 for STARTTLS; 587 by default |
 | `OKF_SMTP_USER`, `OKF_SMTP_PASSWORD` | the sign-in at the mail server. For Gmail the address and an app password |
