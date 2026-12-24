@@ -3,8 +3,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import { layoutTokens, resolveLayout } from "@okfmono/okf-styles/layout";
+import { STYLES, shippedStyle } from "@okfmono/okf-styles/style";
 import { checkLayouts, sheetFaults } from "../scripts/layout-check";
-import { LAYOUT_CLASSES, LAYOUT_PLACES } from "../src/lib/layouts";
+import { layoutFiles } from "../scripts/layout-files";
+import { LAYOUT_CLASSES, LAYOUT_PICTURE_CLASSES, LAYOUT_PLACES } from "../src/lib/layouts";
 import { cleanUp, tempDir } from "../../../test-support/helpers";
 
 /** The layouts of the viewer and the check that keeps them to the contract. */
@@ -54,14 +56,31 @@ describe("the shipped layouts", () => {
     expect(layouts[0].id).toBe("okf");
   });
 
-  it("begin with OKF, whose values are those of the style sheets", () => {
-    const tokens = layoutTokens(resolveLayout(layouts[0], layouts[0]));
-    const block = read("packages/okf-styles/src/variants.css").match(
-      /\[data-style="okf"\]\s*\{([^}]*)\}/,
+  // A failure here after a change of a folder: `npm run layouts` writes the list anew.
+  it("stand in the list the pages read", async () => {
+    await expect(await layoutFiles(layouts)).toMatchFileSnapshot(
+      path.join(APP, "src/lib/layout-files.ts"),
+    );
+  });
+
+  it.each(STYLES.map((s) => s.id))("%s has the values of the style sheets", (id) => {
+    const layout = layouts.find((l) => l.id === id)!;
+    const tokens = layoutTokens(resolveLayout(layout, layouts[0]));
+    const block = new RegExp(`\\n\\[data-style="${id}"\\]\\s*\\{([^}]*)\\}`).exec(
+      read("packages/okf-styles/src/variants.css"),
     )![1];
     const written = [...block.matchAll(/(--[\w-]+):\s*([^;]+);/g)];
     expect(written.length).toBeGreaterThan(20);
-    for (const [, name, value] of written) expect(tokens[name], name).toBe(value);
+    // The own colours of Playground still have the short name `play` there.
+    for (const [, name, value] of written) {
+      expect(tokens[name.replace("-okf-play-", "-okf-playful-")], name).toBe(value);
+    }
+    expect(layout.measures?.headingWeight).toBe(shippedStyle(id).base.headingWeight);
+    expect(layout.presets?.buttonShape).toBe(shippedStyle(id).presets.buttonShape ?? "radius");
+  });
+
+  it("read as wide as the components", () => {
+    const tokens = layoutTokens(resolveLayout(layouts[0], layouts[0]));
     expect(read("packages/okf-react/src/styles.css")).toContain(
       `--container-okf-prose: ${tokens["--container-okf-prose"]};`,
     );
@@ -90,11 +109,8 @@ describe("the shipped layouts", () => {
           .matchAll(/\.([a-z][\w-]*)/g),
       ].map((match) => match[1]),
     );
-    // The classes of the pictures go away with the places.
-    const pictures = /^okf-(?:photo|play-art|rhino)/;
-    const beyond = [...new Set(used)].filter(
-      (name) => !pictures.test(name) && !(LAYOUT_CLASSES as readonly string[]).includes(name),
-    );
+    const known = new Set<string>([...LAYOUT_CLASSES, ...LAYOUT_PICTURE_CLASSES]);
+    const beyond = [...new Set(used)].filter((name) => !known.has(name));
     expect(beyond).toEqual([]);
   });
 });

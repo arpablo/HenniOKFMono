@@ -129,6 +129,42 @@ test.describe("as an admin", () => {
     expect(await (await page.request.get("/style.js")).text()).toContain('"k":"night"');
   });
 
+  test("the pictures follow the preview and the chosen layout", async ({ page }) => {
+    await page.request.put("/api/style", { data: { id: "okf" } });
+    await page.goto(CHOICE);
+    const html = page.locator("html");
+    const mark = page.locator(".site-brand__mark");
+    await expect(mark).toHaveAttribute("src", /\/mark\.[^/]+\.svg$/);
+    await page.getByRole("radio", { name: /^Rhino/ }).check({ force: true });
+    await expect(mark).toHaveAttribute("src", /\/mark\.[^/]+\.webp$/);
+    await page.getByRole("button", { name: "Cancel preview" }).click();
+    await expect(mark).toHaveAttribute("src", /\/mark\.[^/]+\.svg$/);
+    await page.getByRole("radio", { name: /^Playground/ }).check({ force: true });
+    await page.getByRole("button", { name: /Apply for everyone/ }).click();
+    await expect(page.locator('[data-style-card="playful"]')).toContainText("Chosen");
+
+    // The way to another page inside the application keeps colours and pictures together.
+    await page.locator(".site-brand").click();
+    await expect(page).toHaveURL(/\/$/);
+    const head = page.locator(".okf-picture--library-head");
+    await expect(head).toHaveCount(1);
+    const own = await head.getAttribute("src");
+    await expect(html).toHaveAttribute("data-style", "playful");
+    // The server renders the same picture, so nothing changes on loading.
+    expect(await (await page.request.get("/")).text()).toContain(`src="${own}"`);
+
+    // The layout changes elsewhere while the page is open: the page keeps
+    // the one it began with until it loads again.
+    await page.request.put("/api/style", { data: { id: "okf" } });
+    await page.getByRole("link", { name: "All bundles" }).click();
+    await expect(page).toHaveURL(/view=all/);
+    await expect(html).toHaveAttribute("data-style", "playful");
+    await expect(head).toHaveAttribute("src", own!);
+    await page.reload();
+    await expect(html).toHaveAttribute("data-style", "okf");
+    await expect(head).not.toHaveAttribute("src", own!);
+  });
+
   test("choosing for everyone takes away the own choice of the admin", async ({ page }) => {
     await page.request.put("/api/style", { data: { id: "okf" } });
     await page.request.put("/api/style/personal", { data: { id: "night" } });

@@ -3,7 +3,7 @@ type: Reference
 title: Components of the viewer
 description: "The components that belong to the OKF Viewer alone and live in its own folder. The tiles and heads of the start page, the start page of a bundle, the reading page, the search of the header, the plugins and the pictures of Playground and Rhino."
 tags: [components, bundle-viewer, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-23T12:20:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-24T13:20:00Z" }
 ---
 
 # Where they live
@@ -91,21 +91,19 @@ Around it stand a few helpers.
 | `SharePlugin` | `plugin-install.tsx`, client | sharing the current link of a plugin |
 | `PluginAccess` | `plugin-access.tsx` | the MCP requirements of a download |
 
-# Playground, Rhino and the welcome page
+# The pictures of the layout and the welcome page
 
-**`PlayArt`** (`play-art.tsx`) renders the picture of one place by
-its `name`, one for Playground and one for Rhino. Each is hidden in every
-other variant ([Style variants](style-variants.md)).
-
-**`AuthStage`** (`auth-stage.tsx`) puts the form for signing in, signing
-up or a password as a card on the picture of the variant, with a link to
-the welcome page below it
+**`LayoutImage`** (`layout-image.tsx`) renders the picture of the layout
+for one place, named by `place`, or nothing where the layout leaves the
+place empty. With `own` it shows only a picture the layout brings itself.
+`frame` and `children` go away with the picture. Its part in the browser is
+**`LayoutPicture`** (`layout-picture.tsx`, client), which follows a preview
 ([Style variants](style-variants.md)).
 
-**`StyledPhoto`** (`play-art.tsx`) renders a photo of the viewer and the
-picture that takes its place under Rhino, each with its own alternative
-text. **`RhinoStart`** shows the hippo at the start of a race below the
-stage of the welcome page, only under Rhino.
+**`AuthStage`** (`auth-stage.tsx`) puts the form for signing in, signing
+up or a password as a card on the picture of the layout, with a link to
+the welcome page below it
+([Style variants](style-variants.md)).
 
 **`WelcomeMotion`** (`welcome-motion.tsx`, client) gives the welcome page
 its motion. Chapters appear while scrolling, images shift slightly, a bar
@@ -183,10 +181,10 @@ Each component is shown twice, first in the style variant OKF and then in Playgr
 
 ![LanguageSwitch in the style variant Playground](images/components/language-switch-playground.png)
 
-## `PlayArt`
+## `LayoutImage`
 
-Only in Playground, here on a search without hits.
+OKF leaves this place empty. Here Playground, on a search without hits.
 
-![The illustration of a search without hits in the style variant Playground](images/components/play-art-playground.png)
+![The illustration of a search without hits in the style variant Playground](images/components/layout-image-playground.png)
 
 `Cover` stands in every tile. `HeaderSearch` looks like the [search field](search.md). The plugin components need an approved plugin, the notices need a library without bundles, and `WelcomeMotion` is motion only. These have no picture.

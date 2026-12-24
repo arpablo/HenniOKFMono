@@ -1,0 +1,163 @@
+{
+  "interface": 1,
+  "id": "rhino",
+  "name": "Rhino",
+  "description": {
+    "en": "Warm and theatrical: parchment and rust, titles in a serif, dark stages and the hippo with the top hat in its own pictures.",
+    "de": "Warm und wie auf einer Bühne: Pergament und Rost, Titel mit Serifen, dunkle Bühnen und das Nilpferd mit dem Zylinder auf eigenen Bildern."
+  },
+  "credits": "Made for the OKF Viewer and published with it.",
+  "colors": {
+    "canvas": "#fbf4e6",
+    "surface": "#f1e6d1",
+    "line": "#dccaa8",
+    "ink": "#2a1e16",
+    "text": "#46362a",
+    "muted": "#6a5443",
+    "faint": "#927b64",
+    "accent": "#9b4a26",
+    "accentHover": "#7d3a1b",
+    "accentSoft": "#f3dfc9",
+    "code": "#1b140e",
+    "codeInk": "#fbf4e6",
+    "human": "#3a6335",
+    "machine": "#2f5b70",
+    "unverified": "#6a5443",
+    "lifecycle": "#80560f",
+    "error": "#a12a1c",
+    "warning": "#80560f",
+    "info": "#6a5443",
+    "header": "#1b140e",
+    "headerInk": "#fbf4e6",
+    "headerMuted": "#dcc49c",
+    "headerAccent": "#f6c48f"
+  },
+  "ownColors": {
+    "night": "#1b140e",
+    "cream": "#fbf4e6",
+    "sand": "#dcc49c",
+    "gold": "#f6c48f",
+    "rust": "#c96a3b",
+    "blue": "#24404f"
+  },
+  "fonts": {
+    "heading": "iowan"
+  },
+  "measures": {
+    "radius": {
+      "sm": 7,
+      "md": 13,
+      "lg": 20
+    },
+    "lineHeight": 1.7,
+    "headingWeight": 400
+  },
+  "presets": {
+    "buttonShape": "pill"
+  },
+  "images": {
+    "mark": {
+      "file": "mark.webp"
+    },
+    "library-head": {
+      "file": "library-head.webp"
+    },
+    "folder-head": {
+      "file": "folder-head.webp"
+    },
+    "bundle-empty": {
+      "file": "bundle.webp"
+    },
+    "empty": {
+      "file": "empty.webp"
+    },
+    "not-found": {
+      "file": "not-found.webp"
+    },
+    "search-none": {
+      "file": "search-none.webp"
+    },
+    "sign-in": {
+      "file": "sign-in.webp"
+    },
+    "settings-sources": {
+      "file": "sources.webp"
+    },
+    "settings-folders": {
+      "file": "folders.webp"
+    },
+    "settings-users": {
+      "file": "users.webp"
+    },
+    "settings-access": {
+      "file": "access.webp"
+    },
+    "settings-visibility": {
+      "file": "visibility.webp"
+    },
+    "settings-styles": {
+      "file": "styles.webp"
+    },
+    "settings-extensions": {
+      "file": "extensions.webp"
+    },
+    "settings-plugins": {
+      "file": "plugins.webp"
+    },
+    "settings-status": {
+      "file": "status.webp"
+    },
+    "welcome-start": {
+      "file": "start.webp"
+    },
+    "welcome-read": {
+      "file": "folders.webp",
+      "alt": {
+        "en": "A hippo in a top hat reads an open folder on a tall pile of binders",
+        "de": "Ein Nilpferd mit Zylinder liest in einer offenen Mappe auf einem hohen Stapel Ordner"
+      }
+    },
+    "welcome-trust": {
+      "file": "trust.webp",
+      "alt": {
+        "en": "A hippo in a top hat stamps a sheet of paper beside a pile of checked pages",
+        "de": "Ein Nilpferd mit Zylinder stempelt ein Blatt, daneben ein Stapel geprüfter Seiten"
+      }
+    },
+    "welcome-find": {
+      "file": "library.webp",
+      "alt": {
+        "en": "A hippo in a top hat in a large library with shelves up to the ceiling",
+        "de": "Ein Nilpferd mit Zylinder in einer großen Bibliothek mit Regalen bis zur Decke"
+      }
+    },
+    "welcome-sources": {
+      "file": "sources.webp",
+      "alt": {
+        "en": "A hippo in a top hat pushes a hand cart full of parcels and bundles of paper",
+        "de": "Ein Nilpferd mit Zylinder schiebt einen Handkarren voller Pakete und Papierbündel"
+      }
+    },
+    "welcome-agents": {
+      "file": "agents.webp",
+      "alt": {
+        "en": "A hippo in a top hat and a small robot of brass read a book together",
+        "de": "Ein Nilpferd mit Zylinder und ein kleiner Roboter aus Messing lesen zusammen ein Buch"
+      }
+    },
+    "welcome-layout": {
+      "file": "styles.webp",
+      "alt": {
+        "en": "A hippo in a top hat points at a layout on a large screen",
+        "de": "Ein Nilpferd mit Zylinder zeigt auf ein Layout auf einem großen Bildschirm"
+      }
+    },
+    "welcome-end": {
+      "file": "end.webp",
+      "alt": {
+        "en": "A hippo in a top hat snaps its fingers and laughs",
+        "de": "Ein Nilpferd mit Zylinder schnippt mit den Fingern und lacht"
+      }
+    }
+  }
+}

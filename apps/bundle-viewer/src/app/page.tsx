@@ -4,10 +4,10 @@ import { format } from "@okfmono/okf-react/i18n";
 import { CountVisit } from "../components/count-visit";
 import { EmptyNotice, NotConfiguredNotice } from "../components/notices";
 import { Panorama } from "../components/panorama";
-import { PlayArt } from "../components/play-art";
+import { LayoutImage } from "../components/layout-image";
 import { BundleGrid, FolderGrid } from "../components/tiles";
 import { getTexts } from "../i18n/server";
-import { bundleAddress, LIBRARY_PHOTO } from "../lib/addresses";
+import { bundleAddress } from "../lib/addresses";
 import { featuredBundle } from "../lib/featured";
 import { loadLibrary, onlyBundle } from "../lib/load";
 
@@ -64,10 +64,9 @@ export default async function StartPage({
         <Panorama bundle={feature} t={t} />
       ) : (
         <div className="okf-masthead okf-masthead--library">
-          {/* Decoration, unchanged, without an optimizer. */}
-          <img src={LIBRARY_PHOTO} alt="" className="okf-masthead__image" />
-          <span className="okf-masthead__veil" />
-          <PlayArt name="hero" />
+          <LayoutImage place="library-head">
+            <span className="okf-masthead__veil" />
+          </LayoutImage>
           <div className="okf-masthead__body mx-auto max-w-okf-page px-4 py-16 md:px-6 md:py-28">
             <h1>{library.title ?? t.app.title}</h1>
             {n > 0 && (

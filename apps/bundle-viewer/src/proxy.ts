@@ -67,6 +67,6 @@ export const config = {
   // The built files, the files of `public/`, the API, MCP, the files of the
   // plugins and the texts for agents are never pages.
   matcher: [
-    "/((?!_next/|api/|mcp|favicon\\.ico|icons/|illustrations/|play/|rhino/|settings/.+\\.webp|fonts/|style\\.js|agents\\.md|install\\.md|llms\\.txt|openapi\\.json).*)",
+    "/((?!_next/|api/|mcp|favicon\\.ico|icons/|fonts/|style\\.js|agents\\.md|install\\.md|llms\\.txt|openapi\\.json).*)",
   ],
 };

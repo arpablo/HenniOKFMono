@@ -704,17 +704,15 @@ test.describe("an agent over MCP", () => {
 test("the sign-in shows the picture of the layout, and fits a phone", async ({ browser }) => {
   const context = await browser.newContext({ storageState: GUEST });
   const page = await context.newPage();
-  for (const [style, picture] of [
-    ["okf", "/illustrations/sign-in.webp"],
-    ["playful", "/play/sign-in.webp"],
-    ["rhino", "/rhino/sign-in.webp"],
-  ] as const) {
+  const pictures = new Set<string>();
+  for (const style of ["okf", "playful", "rhino"]) {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/sign-in");
     await page.evaluate((s) => document.documentElement.setAttribute("data-style", s), style);
     const shown = page.locator(".auth-stage > img:visible");
     await expect(shown).toHaveCount(1);
-    await expect(shown).toHaveAttribute("src", picture);
+    await expect(shown).toHaveAttribute("src", /\/sign-in\.[^/]+\.webp$/);
+    pictures.add((await shown.getAttribute("src"))!);
     await expect
       .poll(() => shown.evaluate((e) => (e as HTMLImageElement).naturalWidth))
       .toBeGreaterThan(0);
@@ -740,5 +738,6 @@ test("the sign-in shows the picture of the layout, and fits a phone", async ({ b
     await page.setViewportSize({ width: 320, height: 640 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   }
+  expect(pictures.size).toBe(3);
   await context.close();
 });

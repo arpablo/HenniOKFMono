@@ -16,10 +16,6 @@
   overflow-x: clip;
 }
 
-/* One of the three pictures: that of the variant. */
-:root:is([data-style="playful"], [data-style="rhino"]) .auth-stage__photo {
-  display: none;
-}
 .auth-stage > img {
   /* Wider than a phone, so that the subject at the right stands larger. */
   width: 125%;
@@ -27,7 +23,7 @@
   height: clamp(16rem, 46vw, 24rem);
   margin-left: -25%;
   object-fit: cover;
-  object-position: 100% 88%;
+  object-position: var(--okf-picture-focus, 100% 88%);
 }
 :root[data-style="rhino"] .auth-stage > img {
   object-position: 100% 80%;
@@ -112,7 +108,7 @@
     width: 100%;
     margin-left: 0;
     height: calc(100dvh - var(--auth-bar));
-    object-position: 100% 100%;
+    object-position: var(--okf-picture-focus, 100% 100%);
   }
   .auth-stage__front {
     width: 100%;

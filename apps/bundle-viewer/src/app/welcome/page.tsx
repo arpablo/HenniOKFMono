@@ -4,7 +4,7 @@ import Link from "next/link";
 import { baseAddress } from "@okfmono/okf-next/contract";
 import { CountVisit } from "../../components/count-visit";
 import { CopyPrompt } from "../../components/copy-prompt";
-import { RhinoStart, StyledPhoto } from "../../components/play-art";
+import { LayoutImage } from "../../components/layout-image";
 import { WelcomeMotion } from "../../components/welcome-motion";
 import { getTexts } from "../../i18n/server";
 import { CONNECT_PATH, connectPrompt } from "../../lib/connect-guide";
@@ -12,7 +12,6 @@ import { INSTALL_PATH, installPrompt } from "../../lib/install-guide";
 import {
   CHAPTERS,
   CONNECT_SECTION,
-  END_IMAGE,
   FIGURES,
   GROUPS,
   INSTALL_SECTION,
@@ -178,7 +177,7 @@ export default async function Welcome() {
         </div>
       </section>
 
-      <RhinoStart />
+      <LayoutImage place="welcome-start" frame="welcome-start" loading="lazy" />
 
       <div className="welcome-band" aria-hidden="true">
         {[0, 1].map((copy) => (
@@ -257,13 +256,8 @@ export default async function Welcome() {
               aria-labelledby={`welcome-${c.id}-title`}
             >
               <div className="welcome-frame" data-welcome-appear data-welcome-light>
-                <StyledPhoto
-                  src={c.image}
-                  rhino={c.rhino}
-                  alt={text.alt}
-                  rhinoAlt={text.rhinoAlt}
-                  width={720}
-                  height={480}
+                <LayoutImage
+                  place={`welcome-${c.id}`}
                   loading="lazy"
                   className="welcome-image"
                   data-welcome-depth="0.04"
@@ -343,15 +337,7 @@ export default async function Welcome() {
 
       <section className="welcome-end" aria-labelledby="welcome-end-title">
         <div className="welcome-end__image" data-welcome-appear>
-          <StyledPhoto
-            src={END_IMAGE}
-            rhino="end"
-            alt={w.endAlt}
-            rhinoAlt={w.endRhinoAlt}
-            width={720}
-            height={480}
-            loading="lazy"
-          />
+          <LayoutImage place="welcome-end" loading="lazy" />
         </div>
         <div className="welcome-end__text" data-welcome-appear>
           <h2 id="welcome-end-title" className="welcome-h2">

@@ -1,0 +1,72 @@
+{
+  "interface": 1,
+  "id": "playful",
+  "name": "Playground",
+  "description": {
+    "en": "Modern and playful: round cards that lift, warm accents beside the blue, and illustrations of its own.",
+    "de": "Modern und verspielt: runde Karten, die sich heben, warme Akzente neben dem Blau und eigene Illustrationen."
+  },
+  "credits": "Made for the OKF Viewer and published with it.",
+  "colors": {
+    "canvas": "oklch(98.6% 0.008 272)",
+    "surface": "oklch(94.8% 0.026 268)",
+    "line": "oklch(89% 0.026 268)",
+    "ink": "oklch(25% 0.05 268)",
+    "text": "oklch(35% 0.04 266)",
+    "muted": "oklch(51% 0.03 266)",
+    "faint": "oklch(66% 0.02 266)",
+    "accent": "oklch(52% 0.21 264)",
+    "accentHover": "oklch(45% 0.2 264)",
+    "accentSoft": "oklch(94% 0.045 264)",
+    "code": "oklch(24% 0.04 268)",
+    "codeInk": "oklch(94% 0.01 268)",
+    "human": "#047857",
+    "machine": "oklch(52% 0.21 264)",
+    "unverified": "oklch(51% 0.03 266)",
+    "lifecycle": "oklch(50% 0.11 65)",
+    "error": "oklch(50% 0.18 25)",
+    "warning": "oklch(50% 0.11 65)",
+    "info": "oklch(51% 0.03 266)"
+  },
+  "ownColors": {
+    "coral": "oklch(71% 0.16 32)",
+    "sun": "oklch(87% 0.15 92)",
+    "mint": "oklch(83% 0.11 166)",
+    "lilac": "oklch(77% 0.1 300)"
+  },
+  "measures": {
+    "radius": {
+      "sm": 10,
+      "md": 16,
+      "lg": 24
+    },
+    "lineHeight": 1.65,
+    "headingWeight": 700
+  },
+  "presets": {
+    "buttonShape": "pill"
+  },
+  "images": {
+    "library-head": {
+      "file": "library-head.webp"
+    },
+    "folder-head": {
+      "file": "folder-head.webp"
+    },
+    "bundle-empty": {
+      "file": "bundle.webp"
+    },
+    "empty": {
+      "file": "empty.webp"
+    },
+    "not-found": {
+      "file": "not-found.webp"
+    },
+    "search-none": {
+      "file": "search-none.webp"
+    },
+    "sign-in": {
+      "file": "sign-in.webp"
+    }
+  }
+}

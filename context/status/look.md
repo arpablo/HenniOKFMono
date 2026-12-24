@@ -4,6 +4,20 @@ What exists and since when, on style variants, layouts, the start page of a bund
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-24: the pictures through the places, step 2 of 4
+
+Every page takes its pictures from the folders of the layouts through
+`LayoutImage` (decisions 139 and 140, determination KF), also the tile of a
+folder without an image of its own. `layouts/playful/` and `layouts/rhino/`
+exist with their pictures and values; `public/play/`, `public/rhino/`,
+`public/illustrations/` and `public/settings/` are gone, and so are
+`PlayArt`, `StyledPhoto` and `RhinoStart`. A preview and a newly chosen
+layout change the pictures of the open page. Screenshots of ten pages at
+three widths show the three layouts as before. Open: looked at in Chromium
+only; Playground and Rhino show the folder photo of OKF; the rules and
+values still come from `variants.css`, `playful.css` and `rhino.css`
+(step 3).
+
 ## 2026-12-24: the contract of a layout, step 1 of 4
 
 `@okfmono/okf-styles/layout` holds the schema of `layout.json`, the

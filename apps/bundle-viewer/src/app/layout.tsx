@@ -25,6 +25,7 @@ import { currentVisitor } from "@okfmono/okf-next/session";
 import { appliedShellTexts } from "@okfmono/okf-styles/store";
 import { HeaderSearch } from "../components/header-search";
 import { LanguageSwitch } from "../components/language-switch";
+import { LayoutImage } from "../components/layout-image";
 import { getTexts } from "../i18n/server";
 import { extensionActive } from "../lib/extensions";
 import { ensureInstance } from "../lib/instance";
@@ -104,9 +105,8 @@ export default async function Layout({ children }: { children: ReactNode }) {
               className="site-brand text-okf-ink max-md:inline-flex max-md:items-center max-md:text-base"
             >
               {/* The mark is decoration: the word names the link. */}
-              <img
-                src="/icons/icon.svg"
-                alt=""
+              <LayoutImage
+                place="mark"
                 width={28}
                 height={28}
                 className="site-brand__mark max-md:mr-1 max-md:size-6 max-md:shrink-0"

@@ -1,6 +1,6 @@
 /**
  * The fixed parts of the welcome page, the landing page of the OKF Viewer:
- * the chapters with their images, the roles, the figures and the cookie of
+ * the chapters, the roles, the figures and the cookie of
  * the first visit. The texts stand in the label sets under `welcome`. Only
  * fixed facts about the application: no bundles, no accounts, no numbers
  * from the library, because the page is open without signing in.
@@ -19,24 +19,20 @@ export const WELCOME_COOKIE_VALUE = "seen";
 /** 400 days, the longest life a browser grants a cookie. */
 export const WELCOME_COOKIE_MAX_AGE = 60 * 60 * 24 * 400;
 
-/** The images of the page; everything under `public/` is open to a guest. */
-const IMAGES = "/illustrations/welcome";
-export const END_IMAGE = "/illustrations/bundle.webp";
-
 /**
  * The trust tiers of the demonstration at the top, each with an example of
  * front matter that leads to it (the texts under `welcome.demo.tiers`).
  */
 export const TIERS = ["human-reviewed", "machine-confirmed", "unverified"] as const;
 
-/** The chapters in their order, each with the key of its texts, its image and the one under Rhino. */
+/** The chapters in their order, by the key of their texts; the picture stands in the place `welcome-<id>`. */
 export const CHAPTERS = [
-  { id: "read", image: `${IMAGES}/home.webp`, rhino: "folders" },
-  { id: "trust", image: `${IMAGES}/trust.webp`, rhino: "trust" },
-  { id: "find", image: "/illustrations/folder.webp", rhino: "library" },
-  { id: "sources", image: "/settings/sources.webp", rhino: "sources" },
-  { id: "agents", image: `${IMAGES}/agents.webp`, rhino: "agents" },
-  { id: "layout", image: "/settings/styles.webp", rhino: "styles" },
+  { id: "read" },
+  { id: "trust" },
+  { id: "find" },
+  { id: "sources" },
+  { id: "agents" },
+  { id: "layout" },
 ] as const;
 
 /**
