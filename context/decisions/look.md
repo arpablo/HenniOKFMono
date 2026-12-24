@@ -424,3 +424,16 @@ Confirmed with decision 38 (2026-12-08):
   bundle in focus without a cover shows the head of the library only where
   the layout brings its own (decision 98). The mark stays in `public/icons/`
   too, for the icon of the browser tab.
+- **KG. Layouts of the application as shipped variants** (2026-12-24,
+  unconfirmed). `@okfmono/okf-styles` keeps OKF, and an application names
+  its further variants with `registerStyles()`; the state lies on
+  `globalThis`, and the browser gets the list as a property of the page.
+  This replaces the entries of `STYLES` from determinations ID and JU. The
+  tokens of a layout are written complete into one style sheet, so that a
+  layout nested in another, as in a sample, shows its own values. A colour
+  of the header the layout leaves out stays a reference to the colour of
+  the page, so that it follows a custom variant. `headingWeight` is only
+  what the editor shows at first: Playground sets some headings lighter,
+  and a rule for all of them would have changed its look. The sentences
+  about the looks on `/welcome` and in `/install.md` take the names and
+  descriptions from the folders and say nothing else about a layout.

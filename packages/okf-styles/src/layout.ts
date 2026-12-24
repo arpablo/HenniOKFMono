@@ -8,8 +8,10 @@ import {
   BUTTON_SHAPES,
   HAZARD_COLLAPSIBLE,
   HAZARD_FORMS,
+  HEADER_PARTS,
   LIMITS,
   NOTICE_SIGNS,
+  type ShippedStyle,
 } from "./style";
 
 /**
@@ -101,6 +103,10 @@ const Measures = z
       .max(LIMITS.lineHeight.max / 100),
     /** The width of running text in rem. */
     readingWidth: z.number().min(30).max(70),
+    /**
+     * The weight the editor shows while a custom variant sets none. It is no
+     * token: the headings of a layout get their weight from its `layout.css`.
+     */
     headingWeight: z.union([z.literal(400), z.literal(600), z.literal(700)]),
   })
   .partial();
@@ -288,6 +294,38 @@ export function layoutTokens(layout: ResolvedLayout): Record<string, string> {
   tokens["--leading-okf-body"] = String(layout.measures.lineHeight);
   tokens["--container-okf-prose"] = `${layout.measures.readingWidth}rem`;
   return tokens;
+}
+
+/**
+ * A layout as a shipped variant (`registerStyles`). A preset equal to the
+ * one without a value is left out, because it sets no attribute.
+ */
+export function layoutStyle(
+  layout: ResolvedLayout,
+  own: LayoutManifest["colors"],
+): ShippedStyle {
+  const { radius, headingWeight } = layout.measures;
+  const { presets } = layout;
+  // The keys of the header stand in the order of its parts.
+  const header = HEADER_PARTS.filter((_, i) => own?.[keysOf(LAYOUT_HEADER_COLOURS)[i]]);
+  return {
+    id: layout.id,
+    name: layout.name,
+    description: layout.description,
+    base: { headingWeight, radius: typeof radius === "number" ? radius : radius.lg },
+    presets: {
+      ...(header.length > 0 && { header }),
+      ...(presets.hazardForm !== "subtle" && { hazardForm: presets.hazardForm }),
+      ...(presets.hazardsCollapsible !== "no" && {
+        hazardsCollapsible: presets.hazardsCollapsible,
+      }),
+      ...(presets.noticeSign !== "show" && { noticeSign: presets.noticeSign }),
+      ...(presets.badgeShape !== "pill" && { badgeShape: presets.badgeShape }),
+      ...(presets.badgeFill !== "soft" && { badgeFill: presets.badgeFill }),
+      ...(presets.badgeCase !== "normal" && { badgeCase: presets.badgeCase }),
+      ...(presets.buttonShape !== "radius" && { buttonShape: presets.buttonShape }),
+    },
+  };
 }
 
 /* --- Contrast ---------------------------------------------------------------- */

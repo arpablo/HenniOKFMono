@@ -71,7 +71,12 @@ export function sheetFaults(id: string, css: string): string[] {
   });
   root.walkDecls((declaration) => {
     // Pictures come through the places; only a drawing written into the sheet stands here.
-    for (const [, target] of declaration.value.matchAll(/url\(\s*["']?([^"')]*)/gi)) {
+    // A quoted address is taken whole: a drawing may hold a `url(#…)` of its own.
+    const addresses = declaration.value.matchAll(
+      /url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)/gi,
+    );
+    for (const [, double, single, bare] of addresses) {
+      const target = double ?? single ?? bare;
       if (!target.startsWith("data:image/")) {
         faults.push(`${declaration.prop}: url(${target}) loads a file`);
       }

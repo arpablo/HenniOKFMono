@@ -2,10 +2,10 @@
 
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import type { CustomStyle, ShellTexts } from "@okfmono/okf-styles/style";
+import type { CustomStyle, ShellTexts, ShippedStyle } from "@okfmono/okf-styles/style";
 import type { Locale } from "./i18n";
 import type { OkfLabels } from "./labels-en";
-import { rememberCustom } from "./style-state";
+import { rememberCustom, rememberShipped } from "./style-state";
 
 /**
  * The editor arises only in the browser: it reads the colours of the base
@@ -24,6 +24,7 @@ const StyleEditor = dynamic(() => import("./style-editor").then((m) => m.StyleEd
 export function StyleCustomize({
   start,
   own = null,
+  shipped,
   custom,
   shell,
   backHref,
@@ -33,6 +34,7 @@ export function StyleCustomize({
   start: string;
   /** The variant the admin chose for himself; null for none. */
   own?: string | null;
+  shipped: readonly ShippedStyle[];
   custom: CustomStyle[];
   shell: ShellTexts;
   /** The page of the choice. */
@@ -41,6 +43,7 @@ export function StyleCustomize({
   t: Pick<OkfLabels, "styles">;
 }) {
   // On leaving, the editor shows what applies again; for that it must know the custom ones.
+  rememberShipped(shipped);
   rememberCustom(custom);
   const router = useRouter();
   const back = () => {

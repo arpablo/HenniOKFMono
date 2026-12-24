@@ -5,12 +5,13 @@ import { type CSSProperties, useEffect, useState } from "react";
 import {
   type CustomStyle,
   type ShellTexts,
-  STYLES,
+  type ShippedStyle,
   type StyleId,
   shippedStyle,
   styleAttributes,
   styleCss,
 } from "@okfmono/okf-styles/style";
+import type { Locale } from "./i18n";
 import type { OkfLabels } from "./labels-en";
 import { StyleDialog } from "./style-dialog";
 import {
@@ -19,6 +20,7 @@ import {
   chooseStyle,
   forgetCustom,
   rememberCustom,
+  rememberShipped,
   setShellDefaults,
   showStyle,
 } from "./style-state";
@@ -157,12 +159,17 @@ function DeleteDialog({
 }
 
 /** The cards of the shipped variants, then of the custom ones. */
-function cardsOf(custom: readonly CustomStyle[], t: T["t"]): Card[] {
+function cardsOf(
+  shipped: readonly ShippedStyle[],
+  custom: readonly CustomStyle[],
+  locale: Locale,
+  t: T["t"],
+): Card[] {
   return [
-    ...STYLES.map((s) => ({
+    ...shipped.map((s) => ({
       id: s.id,
       name: s.name,
-      sentence: t.styles.sentences[s.id],
+      sentence: s.description[locale],
       base: s.id,
       custom: null,
     })),
@@ -179,20 +186,26 @@ function cardsOf(custom: readonly CustomStyle[], t: T["t"]): Card[] {
 export function StyleChoice({
   start,
   own = null,
+  shipped,
   custom,
   shell,
   customizeHref,
+  locale,
   t,
 }: {
   start: string;
   /** The variant the admin chose for himself, shown again on leaving the page; null for none. */
   own?: string | null;
+  /** The variants that come with the application, in the order of the cards. */
+  shipped: readonly ShippedStyle[];
   custom: CustomStyle[];
   /** The texts of the shell without a custom variant, in the language of the page. */
   shell: ShellTexts;
   /** The page of the editor. */
   customizeHref: string;
+  locale: Locale;
 } & T) {
+  rememberShipped(shipped);
   rememberCustom(custom);
   const router = useRouter();
   const [live, setLive] = useState(start);
@@ -230,7 +243,7 @@ export function StyleChoice({
     setSaving(false);
   }
 
-  const cards = cardsOf(custom, t);
+  const cards = cardsOf(shipped, custom, locale, t);
 
   return (
     <>
@@ -358,18 +371,24 @@ export function StyleChoice({
 export function PersonalStyleChoice({
   everyone,
   own,
+  shipped,
   custom,
   shell,
+  locale,
   t,
 }: {
   /** The variant for everyone. */
   everyone: string;
   /** The own choice that applies now, or null. */
   own: string | null;
+  /** The variants that come with the application, in the order of the cards. */
+  shipped: readonly ShippedStyle[];
   custom: CustomStyle[];
   /** The texts of the shell without a custom variant, in the language of the page. */
   shell: ShellTexts;
+  locale: Locale;
 } & T) {
+  rememberShipped(shipped);
   rememberCustom(custom);
   const [mine, setMine] = useState(own);
   const live = mine ?? everyone;
@@ -395,7 +414,7 @@ export function PersonalStyleChoice({
     setSaving(false);
   }
 
-  const cards = cardsOf(custom, t);
+  const cards = cardsOf(shipped, custom, locale, t);
   const name = (id: string) => cards.find((c) => c.id === id)?.name;
   const preview = style !== live;
   return (

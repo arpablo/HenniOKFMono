@@ -3,10 +3,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import { layoutTokens, resolveLayout } from "@okfmono/okf-styles/layout";
-import { STYLES, shippedStyle } from "@okfmono/okf-styles/style";
+import { OKF_STYLE, shippedStyle, shippedStyles } from "@okfmono/okf-styles/style";
 import { checkLayouts, sheetFaults } from "../scripts/layout-check";
-import { layoutFiles } from "../scripts/layout-files";
-import { LAYOUT_CLASSES, LAYOUT_PICTURE_CLASSES, LAYOUT_PLACES } from "../src/lib/layouts";
+import { layoutFiles, layoutSheet } from "../scripts/layout-files";
+import { LAYOUT_CLASSES, LAYOUT_PLACES } from "../src/lib/layouts";
+import { SHIPPED_LAYOUTS } from "../src/lib/shipped-layouts";
 import { cleanUp, tempDir } from "../../../test-support/helpers";
 
 /** The layouts of the viewer and the check that keeps them to the contract. */
@@ -48,35 +49,52 @@ const PICTURE = fs.readFileSync(path.join(LAYOUTS, "okf", "images", "folder.webp
 
 afterEach(() => cleanUp());
 
-describe("the shipped layouts", () => {
-  const { layouts, faults } = checkLayouts(LAYOUTS);
+const { layouts, faults } = checkLayouts(LAYOUTS);
 
+describe("the shipped layouts", () => {
   it("keep the contract", () => {
     expect(faults).toEqual([]);
     expect(layouts[0].id).toBe("okf");
   });
 
-  // A failure here after a change of a folder: `npm run layouts` writes the list anew.
-  it("stand in the list the pages read", async () => {
+  // A failure here after a change of a folder: `npm run layouts` writes both anew.
+  it("stand in the list and the style sheet the build reads", async () => {
     await expect(await layoutFiles(layouts)).toMatchFileSnapshot(
       path.join(APP, "src/lib/layout-files.ts"),
     );
+    const sheets = new Set(
+      layouts
+        .map((layout) => layout.id)
+        .filter((id) => fs.existsSync(path.join(LAYOUTS, id, "layout.css"))),
+    );
+    await expect(await layoutSheet(layouts, sheets)).toMatchFileSnapshot(
+      path.join(APP, "src/app/layouts.css"),
+    );
   });
 
-  it.each(STYLES.map((s) => s.id))("%s has the values of the style sheets", (id) => {
-    const layout = layouts.find((l) => l.id === id)!;
-    const tokens = layoutTokens(resolveLayout(layout, layouts[0]));
-    const block = new RegExp(`\\n\\[data-style="${id}"\\]\\s*\\{([^}]*)\\}`).exec(
-      read("packages/okf-styles/src/variants.css"),
+  it("are the style variants of the viewer, with OKF as the package ships it", () => {
+    expect(SHIPPED_LAYOUTS.map((s) => s.id)).toEqual(layouts.map((layout) => layout.id));
+    expect(shippedStyles()).toBe(SHIPPED_LAYOUTS);
+    expect(SHIPPED_LAYOUTS[0]).toEqual(OKF_STYLE);
+    expect(shippedStyle("rhino").presets).toEqual({
+      header: ["ground", "text", "muted", "accent"],
+      buttonShape: "pill",
+    });
+    expect(shippedStyle("playful")).toMatchObject({
+      name: "Playground",
+      base: { headingWeight: 700, radius: 24 },
+      presets: { buttonShape: "pill" },
+    });
+  });
+
+  it("begin with OKF, whose values are those of the package", () => {
+    const tokens = layoutTokens(resolveLayout(layouts[0], layouts[0]));
+    const block = read("packages/okf-styles/src/variants.css").match(
+      /\[data-style="okf"\]\s*\{([^}]*)\}/,
     )![1];
     const written = [...block.matchAll(/(--[\w-]+):\s*([^;]+);/g)];
     expect(written.length).toBeGreaterThan(20);
-    // The own colours of Playground still have the short name `play` there.
-    for (const [, name, value] of written) {
-      expect(tokens[name.replace("-okf-play-", "-okf-playful-")], name).toBe(value);
-    }
-    expect(layout.measures?.headingWeight).toBe(shippedStyle(id).base.headingWeight);
-    expect(layout.presets?.buttonShape).toBe(shippedStyle(id).presets.buttonShape ?? "radius");
+    for (const [, name, value] of written) expect(tokens[name], name).toBe(value);
   });
 
   it("read as wide as the components", () => {
@@ -100,18 +118,20 @@ describe("the shipped layouts", () => {
     );
     expect(missing).toEqual([]);
   });
+});
 
-  it("need no class beyond the contract in the style sheets that still stand in the app", () => {
-    const used = ["playful.css", "rhino.css"].flatMap((file) =>
-      [
-        ...read("apps/bundle-viewer/src/app", file)
-          .replace(/\/\*[\s\S]*?\*\/|"[^"]*"/g, "")
-          .matchAll(/\.([a-z][\w-]*)/g),
-      ].map((match) => match[1]),
+describe("the code of the viewer", () => {
+  it("names no layout but the standard, so that a folder is all a new one needs", () => {
+    const written = ["src/lib/layout-files.ts", "src/app/layouts.css"];
+    const files = (fs.readdirSync(path.join(APP, "src"), { recursive: true }) as string[])
+      .map((file) => path.join("src", file).replaceAll(path.sep, "/"))
+      .filter((file) => /\.(tsx?|css)$/.test(file) && !written.includes(file));
+    const others = layouts.filter((layout) => layout.id !== "okf");
+    const names = new RegExp(
+      `\\b(${others.flatMap((layout) => [layout.id, layout.name]).join("|")})\\b`,
     );
-    const known = new Set<string>([...LAYOUT_CLASSES, ...LAYOUT_PICTURE_CLASSES]);
-    const beyond = [...new Set(used)].filter((name) => !known.has(name));
-    expect(beyond).toEqual([]);
+    expect(files.length).toBeGreaterThan(50);
+    expect(files.filter((file) => names.test(read("apps/bundle-viewer", file)))).toEqual([]);
   });
 });
 
@@ -254,6 +274,11 @@ describe("the check of a style sheet", () => {
     ]);
     expect(faults(`${SCOPE} { background: url(https://example.com/a.png); }`)[0]).toContain(
       "loads a file",
+    );
+    const drawing = `url("data:image/svg+xml,%3Crect filter='url(%23k)'/%3E")`;
+    expect(faults(`${SCOPE} { background: ${drawing}; }`)).toEqual([]);
+    expect(faults(`${SCOPE} { background: ${drawing}, url("/a.png"); }`)[0]).toContain(
+      "/a.png",
     );
     expect(faults(`@import "other.css";`)).toEqual(["@import is not allowed"]);
     expect(faults(`@keyframes bob { to { opacity: 0; } }`)[0]).toContain("okf-sample-");

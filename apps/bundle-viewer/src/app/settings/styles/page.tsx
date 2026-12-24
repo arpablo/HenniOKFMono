@@ -14,5 +14,5 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Page() {
   await ensureInstance();
   const { locale, t } = await getTexts();
-  return <StylesPage shell={await shellDefaults(locale)} t={t} />;
+  return <StylesPage shell={await shellDefaults(locale)} locale={locale} t={t} />;
 }

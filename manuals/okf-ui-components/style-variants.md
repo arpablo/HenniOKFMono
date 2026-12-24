@@ -3,7 +3,7 @@ type: Guide
 title: Style variants
 description: "How the style variants OKF, Playground and Rhino, and the custom variants of an admin, give the same markup different looks through tokens, attributes on the element html and rules of their own."
 tags: [components, css, style-variants, playground, rhino, theming]
-generated: { by: claude-code/2.1.353, at: "2026-12-24T13:20:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-24T15:05:00Z" }
 ---
 
 # One markup, several looks
@@ -38,18 +38,28 @@ The variant OKF stands once more in
 copy exists only so that a sample of OKF can show its values inside a
 page in another variant. A test keeps both copies equal.
 
-Playground sets its tokens in the same file under
-`[data-style="playful"]`. It adds four accents beside the blue,
-`--color-okf-play-coral`, `--color-okf-play-sun`,
-`--color-okf-play-mint` and `--color-okf-play-lilac`. The components
-never read them. Only the rules that the viewer keeps for Playground do. Rhino works the
-same way under `[data-style="rhino"]`, with the colours of its dark heads
-as `--color-okf-rhino-*`. It presets all four parts of the header.
+Playground and Rhino are layouts of the viewer. Everything about them lies
+in a folder of their own, `apps/bundle-viewer/layouts/playful/` and
+`apps/bundle-viewer/layouts/rhino/`. The file `layout.json` holds the name,
+the description, the values and the pictures, `layout.css` the rules. What
+`layout.json` leaves out comes from OKF.
+
+Playground adds four accents beside the blue,
+`--color-okf-playful-coral`, `--color-okf-playful-sun`,
+`--color-okf-playful-mint` and `--color-okf-playful-lilac`. The components
+never read them. Only the rules of Playground do. Rhino names the colours
+of its dark heads `--color-okf-rhino-*` and presets all four parts of the
+header.
+
+The package `@okfmono/okf-styles` ships OKF alone. An application names its
+further variants with `registerStyles()` before it reads a stored variant.
+In the viewer `src/lib/shipped-layouts.ts` does this with every folder in
+`layouts/`.
 
 # How Playground restyles the viewer
 
 The layout of Playground is CSS only (determination ID). Its rules stand in
-`apps/bundle-viewer/src/app/playful.css`, every one under
+`apps/bundle-viewer/layouts/playful/layout.css`, every one under
 `:root[data-style="playful"]`. They stand outside the layers on purpose,
 so that they win over the utilities on the elements. The file has
 sections for the ground and the frame, controls, tiles, the heads of the
@@ -59,7 +69,7 @@ The rules reach the markup through its classes `okf-*`. The ones it uses
 most are `okf-masthead`, `okf-tile`, `okf-chapters`, `okf-cover`,
 `okf-feature`, `okf-views`, `okf-shell-header`, `okf-folder-head`,
 `okf-bundle-head`, `okf-map-card` and `okf-button`. Renaming one of these
-classes changes Playground. Search `playful.css` before you rename a class.
+classes changes Playground. Search the style sheets in `layouts/` before you rename a class.
 
 Its illustrations are the pictures of its layout, addressed as
 `okf-picture--<place>` ([The pictures of a layout](#the-pictures-of-a-layout)).
@@ -69,8 +79,8 @@ Playground also reduces its motion when the reader asks for it with
 
 # How Rhino restyles the viewer
 
-The rules of Rhino stand in `apps/bundle-viewer/src/app/rhino.css`, every
-one under `:root[data-style="rhino"]`. Its heads are dark stages. Inside a
+The rules of Rhino stand in `apps/bundle-viewer/layouts/rhino/layout.css`,
+every one under `:root[data-style="rhino"]`. Its heads are dark stages. Inside a
 stage the rules set the tokens `--color-okf-*` again, so every part there
 turns light on dark without a rule of its own. A colour of a custom
 variant on the base Rhino therefore acts on the page and leaves the
@@ -92,9 +102,11 @@ that applies. In the browser the picture follows `data-style` on `html`,
 so a preview shows the pictures of a layout together with its colours, and
 the browser fetches no picture of another layout.
 
-After a change in `layouts/`, `npm run layouts` writes
-`src/lib/layout-files.ts`, the list through which the build finds the
-files. `npm run check` fails while that list is out of date.
+After a change in `layouts/`, `npm run layouts` writes two files.
+`src/lib/layout-files.ts` is the list through which the build finds the
+files. `src/app/layouts.css` imports the rules of the layouts and holds
+the tokens of each. `npm run check` fails while one of them is out of
+date.
 
 # The pages for signing in
 

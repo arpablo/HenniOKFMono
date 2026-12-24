@@ -1,0 +1,83 @@
+/* Written by `npm run layouts` from the folders under `layouts/`. Do not edit. */
+@import "../../layouts/playful/layout.css";
+@import "../../layouts/rhino/layout.css";
+
+/* Playground */
+[data-style="playful"] {
+  --color-okf-canvas: oklch(98.6% 0.008 272);
+  --color-okf-surface: oklch(94.8% 0.026 268);
+  --color-okf-line: oklch(89% 0.026 268);
+  --color-okf-ink: oklch(25% 0.05 268);
+  --color-okf-text: oklch(35% 0.04 266);
+  --color-okf-muted: oklch(51% 0.03 266);
+  --color-okf-faint: oklch(66% 0.02 266);
+  --color-okf-accent: oklch(52% 0.21 264);
+  --color-okf-accent-hover: oklch(45% 0.2 264);
+  --color-okf-accent-soft: oklch(94% 0.045 264);
+  --color-okf-code: oklch(24% 0.04 268);
+  --color-okf-code-ink: oklch(94% 0.01 268);
+  --color-okf-human: #047857;
+  --color-okf-machine: oklch(52% 0.21 264);
+  --color-okf-unverified: oklch(51% 0.03 266);
+  --color-okf-lifecycle: oklch(50% 0.11 65);
+  --color-okf-error: oklch(50% 0.18 25);
+  --color-okf-warning: oklch(50% 0.11 65);
+  --color-okf-info: oklch(51% 0.03 266);
+  --color-okf-header: var(--color-okf-canvas);
+  --color-okf-header-ink: var(--color-okf-ink);
+  --color-okf-header-muted: var(--color-okf-muted);
+  --color-okf-header-accent: var(--color-okf-accent);
+  --color-okf-playful-coral: oklch(71% 0.16 32);
+  --color-okf-playful-sun: oklch(87% 0.15 92);
+  --color-okf-playful-mint: oklch(83% 0.11 166);
+  --color-okf-playful-lilac: oklch(77% 0.1 300);
+  --font-okf-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-okf-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-okf-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --radius-okf-sm: 0.625rem;
+  --radius-okf: 1rem;
+  --radius-okf-lg: 1.5rem;
+  --leading-okf-body: 1.65;
+  --container-okf-prose: 46rem;
+}
+
+/* Rhino */
+[data-style="rhino"] {
+  --color-okf-canvas: #fbf4e6;
+  --color-okf-surface: #f1e6d1;
+  --color-okf-line: #dccaa8;
+  --color-okf-ink: #2a1e16;
+  --color-okf-text: #46362a;
+  --color-okf-muted: #6a5443;
+  --color-okf-faint: #927b64;
+  --color-okf-accent: #9b4a26;
+  --color-okf-accent-hover: #7d3a1b;
+  --color-okf-accent-soft: #f3dfc9;
+  --color-okf-code: #1b140e;
+  --color-okf-code-ink: #fbf4e6;
+  --color-okf-human: #3a6335;
+  --color-okf-machine: #2f5b70;
+  --color-okf-unverified: #6a5443;
+  --color-okf-lifecycle: #80560f;
+  --color-okf-error: #a12a1c;
+  --color-okf-warning: #80560f;
+  --color-okf-info: #6a5443;
+  --color-okf-header: #1b140e;
+  --color-okf-header-ink: #fbf4e6;
+  --color-okf-header-muted: #dcc49c;
+  --color-okf-header-accent: #f6c48f;
+  --color-okf-rhino-night: #1b140e;
+  --color-okf-rhino-cream: #fbf4e6;
+  --color-okf-rhino-sand: #dcc49c;
+  --color-okf-rhino-gold: #f6c48f;
+  --color-okf-rhino-rust: #c96a3b;
+  --color-okf-rhino-blue: #24404f;
+  --font-okf-display: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+  --font-okf-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-okf-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --radius-okf-sm: 0.4375rem;
+  --radius-okf: 0.8125rem;
+  --radius-okf-lg: 1.25rem;
+  --leading-okf-body: 1.7;
+  --container-okf-prose: 46rem;
+}

@@ -1,3 +1,6 @@
+import { DEFAULT_STYLE } from "@okfmono/okf-styles/style";
+import { SHIPPED_LAYOUTS } from "./shipped-layouts";
+
 /**
  * The instructions with which a language model installs the OKF Viewer on
  * the computer of its user: what it checks first, what it asks, the
@@ -6,6 +9,9 @@
  * data of the instance, only its base address. The extensions of the
  * questions are those of the register, which a test checks.
  */
+
+/** The layouts besides the default, which the user may choose instead. */
+const OTHER_LAYOUTS = SHIPPED_LAYOUTS.filter((layout) => layout.id !== DEFAULT_STYLE);
 
 /** The address of the instructions. */
 export const INSTALL_PATH = "/install.md";
@@ -153,9 +159,7 @@ The user need not know any setting. So:
    only what a visitor without an account sees. With a key it can also read
    and write comments.
 10. **"Which look do you like?"**
-    - light and technical (default),
-    - Playground, with round cards and illustrations,
-    - Rhino, with parchment, dark stages and a hippo in a top hat.
+${SHIPPED_LAYOUTS.map((layout) => `    - ${layout.name}. ${layout.description.en}`).join("\n")}
 
     The admin can change it later and make a look of their own.
 
@@ -212,7 +216,7 @@ answers:
 | 7 | only some extras | \`OKF_EXTENSIONS=maps,hazards\` with the names from question 7, or \`OKF_EXTENSIONS=none\` |
 | 8 | search by meaning | \`OKF_EMBEDDING_MODEL=multilingual-e5-small\` |
 | 9 | AI programs without a key | \`OKF_MCP_PUBLIC=true\` |
-| 10 | Playground or Rhino | \`OKF_STYLE=playful\` or \`OKF_STYLE=rhino\` |
+${OTHER_LAYOUTS.map((layout) => `| 10 | ${layout.name} | \`OKF_STYLE=${layout.id}\` |`).join("\n")}
 | step 1 | another port, such as 3383 | \`PORT=3383\` and \`OKF_URL=http://localhost:3383\` |
 
 **The address for question 4** is the IP address of this computer, from
@@ -236,8 +240,8 @@ too:
 OKF_TRUSTED_ORIGINS=http://192.168.1.20:3382
 # New bundles are seen by the admins only, until one releases them.
 OKF_VISIBILITY_STRICT=true
-# The look at the start: Playground.
-OKF_STYLE=playful
+# The look at the start: ${OTHER_LAYOUTS[0].name}.
+OKF_STYLE=${OTHER_LAYOUTS[0].id}
 \`\`\`
 
 **The setup token.** This command adds it without showing it and lets only

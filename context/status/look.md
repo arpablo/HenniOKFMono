@@ -4,6 +4,21 @@ What exists and since when, on style variants, layouts, the start page of a bund
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-24: Playground and Rhino in their folders, step 3 of 4
+
+Everything about a layout comes from its folder (decision 139,
+determination KG). `layouts/playful/layout.css` and
+`layouts/rhino/layout.css` hold the rules, `layout.json` the values, from
+which `npm run layouts` writes `src/app/layouts.css`.
+`@okfmono/okf-styles` ships OKF alone and takes further variants through
+`registerStyles()`; `src/lib/shipped-layouts.ts` of the viewer registers
+the folders. The choice, the editor, `OKF_STYLE`, `/welcome` and
+`/install.md` read that list, and a test fails where the code names a
+layout besides OKF. The identifiers `playful` and `rhino` stay, and with
+them every stored choice. Screenshots of 14 pages at three widths show the
+three layouts as before, except for two sentences on `/welcome`. Open: looked at in
+Chromium only; the guide and a template (step 4).
+
 ## 2026-12-24: the pictures through the places, step 2 of 4
 
 Every page takes its pictures from the folders of the layouts through
