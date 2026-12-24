@@ -560,6 +560,12 @@ test.describe("as an admin", () => {
     for (const heading of ["Reading", "Sources", "Findings", "Configuration", "Version"]) {
       await expect(page.getByRole("heading", { level: 2, name: heading })).toBeVisible();
     }
+    // The version leads to its release; the build is three commits ahead of it.
+    await expect(page.getByRole("link", { name: "0.2.0", exact: true })).toHaveAttribute(
+      "href",
+      /^https:\/\/github\.com\/.+\/releases\/tag\/v0\.2\.0$/,
+    );
+    await expect(page.locator("dl").last()).toContainText("Commits since this release: 3");
     await expect(page.locator("body")).not.toContainText("only-for-the-browser-tests");
     // The findings of a bundle are named and linked, not listed.
     await expect(

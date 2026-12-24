@@ -79,22 +79,40 @@ export async function instanceRows({
   ];
 }
 
-/** Which build runs. */
+/** Which build runs. The version leads to its page below `releases`, the releases on GitHub. */
 export function buildRows({
-  version,
+  releases,
   locale,
   t,
   env = process.env,
 }: {
-  version: string;
+  releases: string;
   locale: Locale;
   t: T;
   env?: Env;
 }): StatusRow[] {
   const S = t.status;
-  const b = buildInfo(version, env);
+  const b = buildInfo(env);
   return [
-    { name: S.versionLabel, value: b.version },
+    {
+      name: S.versionLabel,
+      value: b.version ? (
+        <a
+          href={`${releases}/tag/v${b.version}`}
+          className="okf-link okf-link--external"
+          rel="noopener noreferrer"
+        >
+          {b.version}
+        </a>
+      ) : (
+        S.notKnown
+      ),
+      hint: b.version
+        ? b.commitsSince > 0
+          ? format(S.commitsSince, { n: b.commitsSince })
+          : undefined
+        : format(S.commitHint, { variable: BUILD_ENV.version }),
+    },
     {
       name: S.commit,
       value: b.commit ?? S.notKnown,

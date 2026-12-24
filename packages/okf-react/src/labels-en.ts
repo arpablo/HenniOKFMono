@@ -887,6 +887,7 @@ export const okfEn = {
     styleDefault: "The default; {variable} is not set",
     version: "Version",
     versionLabel: "Version",
+    commitsSince: "Commits since this release: {n}",
     commit: "Commit",
     notKnown: "Not known",
     commitHint: "{variable} is set when the application is built",

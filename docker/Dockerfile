@@ -5,8 +5,8 @@
 #
 #   docker/build.sh -t okf-bundle-viewer
 #
-# The script gives the image its commit and build time. Without it the image
-# does not know its version:
+# The script gives the image its version, commit and build time. Without it the image
+# does not know them:
 #
 #   docker build -f docker/Dockerfile -t okf-bundle-viewer .
 #
@@ -82,9 +82,10 @@ ENV OKF_DATA=/data OKF_LIBRARY=/app/seed/library.json
 
 # The version the image is built from; /status shows it. They come last, so
 # that a new commit does not invalidate the cache of the steps before.
+ARG VERSION=""
 ARG COMMIT=""
 ARG BUILT_AT=""
-ENV OKF_COMMIT=${COMMIT} OKF_BUILT_AT=${BUILT_AT}
+ENV OKF_VERSION=${VERSION} OKF_COMMIT=${COMMIT} OKF_BUILT_AT=${BUILT_AT}
 
 # The container runs as the user node (UID 1000), who owns the data.
 RUN mkdir -p /data && chown -R node:node /data

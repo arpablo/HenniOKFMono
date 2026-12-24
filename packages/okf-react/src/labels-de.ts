@@ -884,6 +884,7 @@ export const okfDe: OkfLabels = {
     styleDefault: "Die Vorgabe; {variable} ist nicht gesetzt",
     version: "Version",
     versionLabel: "Version",
+    commitsSince: "Commits seit diesem Release: {n}",
     commit: "Commit",
     notKnown: "Nicht bekannt",
     commitHint: "{variable} wird beim Bauen der Anwendung gesetzt",

@@ -173,6 +173,7 @@ repository is looked up here.
 | 132 | The installation asks about the configuration in plain words | [application](decisions/application.md) |
 | 133 | A picture behind the sign-in in every layout | [look](decisions/look.md) |
 | 134 | An anonymous daily counter | [application](decisions/application.md) |
+| 135 | The version on `/status` is the release and links to it | [application](decisions/application.md) |
 
 ## Determined by Claude, confirmed
 
@@ -445,6 +446,8 @@ withdrawn by decision 21, AT to BG by decision 17.
 | JW | The questions of `/install.md` and other devices | [application](decisions/application.md) |
 | JX | The stage of the sign-in | [look](decisions/look.md) |
 | JY | How the daily counter counts | [application](decisions/application.md) |
+| JZ | Where the version comes from | [application](decisions/application.md) |
+| KA | The Compose file for one's own computer | [application](decisions/application.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

@@ -1,5 +1,10 @@
 # Update Log
 
+## 2026-12-24
+
+* **Update**: the Compose file for your own computer passes on every setting of `.env` and fetches a newer image at each start with `up -d`. [Running it with Docker](getting-started/docker.md) and [Settings](getting-started/settings.md) say so.
+* **Update**: the status page names the release that runs, with a link to its page on GitHub. [Status](admins/status.md) says so.
+
 ## 2026-12-23
 
 * **Update**: the status page shows how often the start page and the welcome page were opened each day, as numbers without names. [Status](admins/status.md) and [Updates and backups](getting-started/updates-and-backups.md) say so.

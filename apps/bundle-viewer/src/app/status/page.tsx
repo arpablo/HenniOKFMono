@@ -17,6 +17,7 @@ import { backupProblem, readBackupState } from "../../lib/backup";
 import { dataDirectory } from "../../lib/config";
 import { findingRows } from "../../lib/findings";
 import { FALLBACK_URL, ensureInstance } from "../../lib/instance";
+import { RELEASES } from "../../lib/install-guide";
 import { buildingSince } from "../../lib/library";
 import { loadLibrary } from "../../lib/load";
 import { visitSummary } from "../../lib/visits";
@@ -185,7 +186,7 @@ export default async function StatusPage() {
       <h2 className="mt-10 text-xl font-medium">{S.configuration}</h2>
       <StatusRows rows={configuration} />
       <h2 className="mt-10 text-xl font-medium">{S.version}</h2>
-      <StatusRows rows={buildRows({ version: "0.1.0", locale, t })} />
+      <StatusRows rows={buildRows({ releases: RELEASES, locale, t })} />
     </section>
   );
 }

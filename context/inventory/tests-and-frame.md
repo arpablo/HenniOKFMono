@@ -36,7 +36,7 @@
 | `packages/okf-next/test/paths.test.ts` | the addresses of accounts |
 | `packages/okf-next/test/contract.test.ts` | the own address, llms.txt, OpenAPI, the instructions for agents |
 | `packages/okf-next/test/mcp-comments.test.ts` | the comments of the MCP tools with real accounts |
-| `packages/okf-next/test/version.test.ts` | the commit and the time of the build |
+| `packages/okf-next/test/version.test.ts` | the release, the commit and the time of the build |
 | `packages/okf-next/test/sync-route.test.ts` | `POST /sync`, its trusted origins and its limit |
 | `packages/okf-next/test/mcp-route.test.ts` | the limit of MCP per agent account, and per address without a key |
 | `packages/okf-next/test/mcp-public.test.ts` | the value of `OKF_MCP_PUBLIC` and the address of a request |
@@ -124,7 +124,7 @@
 | File | What |
 | --- | --- |
 | `Dockerfile`, `Dockerfile.dockerignore` | the image of the bundle viewer from the standalone output |
-| `build.sh` | builds the image with `COMMIT` and `BUILT_AT` |
+| `build.sh` | builds the image with `VERSION`, `COMMIT` and `BUILT_AT` |
 | `compose.vps.yml` | the bundle viewer behind Traefik on a VPS, after the service `data-owner` |
 | `compose.traefik.yml` | Traefik for a VPS without one |
 | `vps.env.example`, `sources.env.example` | the templates of `docker/.env` and `docker/sources.env` |

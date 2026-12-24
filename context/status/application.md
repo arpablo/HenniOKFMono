@@ -4,6 +4,14 @@ What exists and since when, on the one application, its name and start, addresse
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-24: the release on `/status`
+
+The version comes from the Git tag and links to its release on GitHub
+(decision 135, determination JZ): `OKF_VERSION` in the image,
+`src/lib/release-version.ts` in an installation from the source code.
+`docker/compose.local.yml` passes on every setting of `.env` and
+`sources.env` and fetches a newer image at `up -d`.
+
 ## 2026-12-23: visits per day on `/status`
 
 The start page and the welcome page are counted per day, without names
