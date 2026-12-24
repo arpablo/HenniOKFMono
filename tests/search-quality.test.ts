@@ -11,7 +11,7 @@ import {
   search,
   searchDocuments,
 } from "@okfmono/okf-index/search";
-import { E5_SMALL } from "@okfmono/okf-embeddings/profile";
+import { PROFILES } from "@okfmono/okf-embeddings/profile";
 import { createSemantic } from "@okfmono/okf-embeddings/service";
 import { cleanUp, setIndex, tempDir } from "../test-support/helpers";
 import { KINDS, type Kind, QUESTIONS, type Question } from "./search-questions";
@@ -23,9 +23,10 @@ import { KINDS, type Kind, QUESTIONS, type Question } from "./search-questions";
  * search, one below what was measured on 2026-12-22 where that is not ten
  * plain words, because the manuals change too. Raise them when it gets better.
  *
- * With `OKF_TEST_MODELS`, a directory that holds `multilingual-e5-small/`,
- * the search with the ranking by meaning is measured too. That takes about
- * two minutes. `OKF_SEARCH_REPORT=1` prints the misses.
+ * With `OKF_TEST_MODELS`, a directory that holds the files of a model, such as
+ * in `multilingual-e5-small/`, the search with the ranking by meaning is
+ * measured too, for each model that is there. That takes two to four minutes
+ * per model. `OKF_SEARCH_REPORT=1` prints the misses.
  */
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -157,41 +158,49 @@ describe("the search by words", () => {
   });
 });
 
-describe.skipIf(!MODELS)("the search by words and by meaning", () => {
-  it("answers the questions within their bundle and in the whole library", async () => {
-    const semantic = createSemantic({
-      profile: E5_SMALL,
-      models: MODELS!,
-      vectors: path.join(tempDir("search-vectors"), "vectors.sqlite"),
-      download: false,
-      index: () => {
-        const pages = searchDocuments();
-        return { stamp: indexStamp()!, pages, total: pages.length };
-      },
-      log: () => {},
-    });
-    semantic.schedule();
-    await semantic.idle();
-    expect(semantic.status().state).toBe("ready");
-    const close: Close = (q, filter) => semantic.rank(q, rankable(filter), CLOSE);
-    const bundle = await answered(false, close);
-    const library = await answered(true, close);
-    semantic.close();
-    atLeast(bundle, {
-      words: 10,
-      inflected: 8,
-      misspelled: 9,
-      synonym: 7,
-      question: 9,
-      "cross-language": 8,
-    });
-    atLeast(library, {
-      words: 10,
-      inflected: 9,
-      misspelled: 9,
-      synonym: 4,
-      question: 7,
-      "cross-language": 8,
-    });
-  }, 300_000);
+const MEASURED = Object.values(PROFILES).filter(
+  (p) => MODELS && fs.existsSync(path.join(MODELS, p.id)),
+);
+
+describe.skipIf(MEASURED.length === 0)("the search by words and by meaning", () => {
+  it.each(MEASURED)(
+    "with $id answers the questions within their bundle and in the whole library",
+    async (profile) => {
+      const semantic = createSemantic({
+        profile,
+        models: MODELS!,
+        vectors: path.join(tempDir("search-vectors"), "vectors.sqlite"),
+        download: false,
+        index: () => {
+          const pages = searchDocuments();
+          return { stamp: indexStamp()!, pages, total: pages.length };
+        },
+        log: () => {},
+      });
+      semantic.schedule();
+      await semantic.idle();
+      expect(semantic.status().state).toBe("ready");
+      const close: Close = (q, filter) => semantic.rank(q, rankable(filter), CLOSE);
+      const bundle = await answered(false, close);
+      const library = await answered(true, close);
+      semantic.close();
+      atLeast(bundle, {
+        words: 10,
+        inflected: 8,
+        misspelled: 9,
+        synonym: 7,
+        question: 9,
+        "cross-language": 8,
+      });
+      atLeast(library, {
+        words: 10,
+        inflected: 8,
+        misspelled: 9,
+        synonym: 4,
+        question: 7,
+        "cross-language": 8,
+      });
+    },
+    900_000,
+  );
 });

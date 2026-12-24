@@ -494,8 +494,13 @@ state is not "ready" agents and readers get the search by words.
 
 | Setting | Meaning |
 | --- | --- |
-| `OKF_EMBEDDING_MODEL` | the name of the model. `multilingual-e5-small` is the one that ships. Leave it out to switch the semantic search off |
-| `OKF_EMBEDDING_DOWNLOAD` | `false` when the container must not reach the internet. Copy the files of the model into `models/multilingual-e5-small/` of the data directory yourself then, with the folder `onnx` as in the repository of the model |
+| `OKF_EMBEDDING_MODEL` | the name of the model: `multilingual-e5-small`, `snowflake-arctic-embed-m-v2.0` or `bge-m3`. Leave it out to switch the semantic search off |
+| `OKF_EMBEDDING_DOWNLOAD` | `false` when the container must not reach the internet. Copy the files of the model into `models/<name of the model>/` of the data directory yourself then, with the folder `onnx` as in the repository of the model |
+
+The two other models are larger downloads, 328 MB and 587 MB. In our test
+they found the right page slightly more often. The page "The semantic search" of the
+documentation compares them. After a change of the model the viewer
+computes every vector anew.
 
 Plan for about 1.3 GB of memory for the container while it computes the
 vectors and about 1 GB afterwards. That was measured on a cloud machine,

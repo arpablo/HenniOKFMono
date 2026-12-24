@@ -12,8 +12,8 @@ import { dataDirectory } from "./config";
 /**
  * The semantic search of the application, from the environment:
  *
- * - `OKF_EMBEDDING_MODEL`: the name of a model profile, such as
- *   `multilingual-e5-small`. Unset or empty, the semantic search is off and
+ * - `OKF_EMBEDDING_MODEL`: the name of a model profile, a key of `PROFILES`
+ *   such as `multilingual-e5-small`. Unset or empty, the semantic search is off and
  *   nothing of it is loaded: no package, no native library, no file.
  * - `OKF_EMBEDDING_DOWNLOAD`: `false` forbids fetching the files of the
  *   model; they must then lie in `models/<profile>/` of the data directory.
@@ -62,10 +62,10 @@ function current(): Slot | null {
   const made: Slot = { key, error: null, made: Promise.resolve(null) };
   made.made = (async () => {
     // Imported only here: without a model none of the package is loaded.
-    const { profileByName } = await import("@okfmono/okf-embeddings/profile");
+    const { PROFILES, profileByName } = await import("@okfmono/okf-embeddings/profile");
     const profile = profileByName(config.model);
     if (!profile) {
-      made.error = `OKF_EMBEDDING_MODEL names no known model profile.`;
+      made.error = `OKF_EMBEDDING_MODEL names no known model. Known are ${Object.keys(PROFILES).join(", ")}.`;
       console.error(`semantic: ${made.error}`);
       return null;
     }

@@ -11,7 +11,8 @@
 
 ## Semantic search (2026-12-14)
 
-- **The model hub is not reachable from a cloud container.** The files of
+- **The model hub is not reachable from a cloud container** unless its
+  environment allows `huggingface.co` with its download hosts. The files of
   multilingual E5 Small came from the npm package
   `dsh-plugin-discover-model` 0.1.0 of a third party, unpacked without
   running it. All five files have the digests of the profile. Lay them out
@@ -36,6 +37,23 @@
   since then and `reconcile()` skips an unchanged page. Whether this
   explains the whole time on that server is not measured. Since
   2026-12-22 a restart without a change keeps the index and its stamp.
+
+## 2026-12-24. Another embedding model
+
+- A model is a profile in `profile.ts`. Take revision, size and SHA-256 from
+  the files you ran. The API of the hub limits requests per address, the
+  headers `x-repo-commit` and `x-linked-etag` of a file say the same.
+- Look at `1_Pooling/config.json` of the original for the pooling. The
+  graph of Arctic Embed has no `last_hidden_state` but `sentence_embedding`
+  (`pooling: "own"`).
+- Transformers.js 3.8.1 warns `Unknown model class "gte"` for Arctic Embed
+  and loads it all the same.
+- In a batch the vector of a text shifts with the other texts, to a cosine of
+  0.985 for Arctic Embed and BGE-M3 and 0.998 for E5 Small. The dynamic
+  quantization scales by the whole batch. Padding is not the cause: a
+  copy of the text shifts nothing, another text of the same length does.
+- `relatedFrom` belongs to the model: the cosines of Arctic Embed and BGE-M3
+  lie far lower than those of E5.
 
 ## 2026-12-22. A lookup in the table `search` scans it
 

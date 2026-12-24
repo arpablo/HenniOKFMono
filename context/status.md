@@ -66,6 +66,7 @@ topic, and its row at the top of the list below.
 | Date | Entry | File |
 | --- | --- | --- |
 | 2026-12-24 | a cover for the skills | [documents](status/documents.md) |
+| 2026-12-24 | three embedding models to choose from | [search](status/search.md) |
 | 2026-12-24 | the release on `/status` | [application](status/application.md) |
 | 2026-12-23 | visits per day on `/status` | [application](status/application.md) |
 | 2026-12-23 | `/install.md` asks about the configuration in plain words | [application](status/application.md) |

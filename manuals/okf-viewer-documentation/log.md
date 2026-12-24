@@ -4,6 +4,7 @@
 
 * **Update**: the Compose file for your own computer passes on every setting of `.env` and fetches a newer image at each start with `up -d`. [Running it with Docker](getting-started/docker.md) and [Settings](getting-started/settings.md) say so.
 * **Update**: the status page names the release that runs, with a link to its page on GitHub. [Status](admins/status.md) says so.
+* **Update**: the semantic search runs with one of three models, chosen with `OKF_EMBEDDING_MODEL`. [The semantic search](agents/semantic-search.md) compares them, and [Settings](getting-started/settings.md) and [Agents and plugins](publishing/agents-and-plugins.md) name them.
 
 ## 2026-12-23
 

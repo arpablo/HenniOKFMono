@@ -35,6 +35,10 @@ The rules for entries and the list of all of them are in
 117. **Related pages stand below the text of a page** (2026-12-22). The
     user chose this place over the panel "Page details" and over leaving
     them out. Details in determination JC.
+137. **More embedding models inside the viewer** (2026-12-24). The user
+    wants further models like multilingual E5 Small, chosen with the
+    variable, and no connection to a service such as Ollama.
+    Determination KC.
 
 ## Determined by Claude, confirmed
 
@@ -247,3 +251,13 @@ On 2026-12-08, confirmed with decision 46:
   reads every bundle too, as the way out when an index is in doubt.
   `POST /sync` does not, because a Git host calls it after every push. The
   schema is version 6. Not done: reading single pages of a bundle.
+- **KC. Which embedding models ship** (2026-12-24, unconfirmed). Decision
+  137. Snowflake Arctic Embed M 2.0 and BGE-M3 join multilingual E5 Small
+  as profiles. The variable keeps its name `OKF_EMBEDDING_MODEL`. Both take
+  8,192 tokens and get 512, for the memory of a batch. Their bounds of
+  related pages, 0.48 and 0.62, let through about as many unlinked pairs
+  as 0.88 does with E5 Small. Left out: multilingual E5 Base, which was
+  larger and found less (55 and 50 of 60), and EmbeddingGemma 2, which
+  found most (59 and 56) but took 478 s for the vectors and about 0.3 s per
+  query, and needs Transformers.js 4. Its ONNX Runtime ships no binary for
+  a Mac with an Intel processor.

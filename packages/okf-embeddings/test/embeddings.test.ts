@@ -13,6 +13,7 @@ import { passagesOf } from "@okfmono/okf-embeddings/passages";
 import {
   E5_SMALL,
   type EmbeddingProfile,
+  PROFILES,
   fingerprint,
   profileByName,
 } from "@okfmono/okf-embeddings/profile";
@@ -48,6 +49,20 @@ describe("the profile", () => {
     expect(profileByName("constructor")).toBeNull();
     expect(profileByName("")).toBeNull();
     expect(Object.keys(E5_SMALL.files)).toContain(E5_SMALL.model);
+  });
+
+  it("of every model is complete, and no two share a fingerprint", () => {
+    for (const [name, profile] of Object.entries(PROFILES)) {
+      expect(profile.id).toBe(name);
+      expect(Object.keys(profile.files)).toContain(profile.model);
+      expect(profile.revision).toMatch(/^[0-9a-f]{40}$/);
+      for (const file of Object.values(profile.files)) {
+        expect(file.sha256).toMatch(/^[0-9a-f]{64}$/);
+        expect(file.bytes).toBeGreaterThan(0);
+      }
+    }
+    const all = Object.values(PROFILES);
+    expect(new Set(all.map(fingerprint)).size).toBe(all.length);
   });
 
   it("has a fingerprint that changes with anything of it", () => {
