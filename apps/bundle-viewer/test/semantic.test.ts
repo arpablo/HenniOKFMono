@@ -1,6 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanUp, tempDir } from "../../../test-support/helpers";
-import { closePages, readSemanticConfig } from "../src/lib/semantic";
+import { ENGINE } from "@okfmono/okf-embeddings/engine";
+import { E5_SMALL } from "@okfmono/okf-embeddings/profile";
+import { de } from "../src/i18n/de";
+import { en } from "../src/i18n/en";
+import { closePages, readSemanticConfig, semanticStatus } from "../src/lib/semantic";
+import { semanticRows } from "../src/lib/semantic-rows";
 
 /** The configuration of the semantic search from the environment. */
 describe("the configuration of the semantic search", () => {
@@ -56,5 +61,48 @@ describe("the state for MCP", () => {
     const route = await import("../src/lib/semantic");
     expect(route.mcpSemantic).not.toBe(library.mcpSemantic);
     expect(route.mcpSemantic.state()).toBe("ready");
+  });
+});
+
+describe("the semantic search on the status page", () => {
+  const ready = {
+    model: E5_SMALL.id,
+    state: "ready" as const,
+    pages: 7,
+    total: 9,
+    error: null,
+  };
+
+  it("says that it is off and which variable switches it on", async () => {
+    vi.stubEnv("OKF_EMBEDDING_MODEL", "");
+    const rows = semanticRows(await semanticStatus(), en);
+    vi.unstubAllEnvs();
+    expect(rows).toEqual([
+      {
+        name: "State",
+        value: "Off, the search goes by words",
+        hint: "OKF_EMBEDDING_MODEL is not set",
+      },
+    ]);
+  });
+
+  it("names the library with its version, the model and the pages", () => {
+    const rows = semanticRows(ready, de);
+    expect(rows.map((r) => r.value)).toEqual([
+      "An, bereit",
+      `Transformers.js ${ENGINE.version}`,
+      "intfloat/multilingual-e5-small",
+      "7 von 9",
+    ]);
+  });
+
+  it("gives the reason of a failure, and no pages while their number is unknown", () => {
+    const rows = semanticRows(
+      { model: "x", state: "unavailable", pages: 0, total: null, error: "No such model." },
+      en,
+    );
+    expect(rows.map((r) => r.name)).toEqual(["State", "Library", "Model"]);
+    expect(rows[0].hint).toMatchObject({ props: { lang: "en", children: "No such model." } });
+    expect(rows[2].value).toBe("x");
   });
 });

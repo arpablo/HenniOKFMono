@@ -20,6 +20,8 @@ import { FALLBACK_URL, ensureInstance } from "../../lib/instance";
 import { RELEASES } from "../../lib/install-guide";
 import { buildingSince } from "../../lib/library";
 import { loadLibrary } from "../../lib/load";
+import { semanticStatus } from "../../lib/semantic";
+import { semanticRows } from "../../lib/semantic-rows";
 import { visitSummary } from "../../lib/visits";
 import { readSourcesNow } from "../account-actions";
 
@@ -35,9 +37,8 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * The state of the instance for the admin: the last reading with "Read
  * now", the sources, the bundles that have findings with a link to the
- * findings of each, the findings of the sources, the visits per day, the
- * configuration and the build. Unlike
- * the page about the library it shows the paths on the server.
+ * findings of each, the semantic search, the findings of the sources, the
+ * visits per day, the configuration and the build. Unlike the page about the library it shows the paths on the server.
  */
 export default async function StatusPage() {
   await ensureInstance();
@@ -120,6 +121,7 @@ export default async function StatusPage() {
         },
       ]
     : [{ name: B.last, value: B.none, hint: B.noneHint }];
+  const semantic = await semanticStatus();
   const configuration: StatusRow[] = [
     { name: t.aboutPage.file, value: library.config.file },
     library.config.bundle
@@ -145,6 +147,13 @@ export default async function StatusPage() {
         {B.title}
       </h2>
       <StatusRows rows={backupRows} />
+      <h2 id="semantic" className="mt-10 scroll-mt-32 text-xl font-medium">
+        {t.semanticStatus.title}
+      </h2>
+      <p className="okf-muted mt-2">{t.semanticStatus.text}</p>
+      <div data-semantic-state={semantic?.state ?? "off"}>
+        <StatusRows rows={semanticRows(semantic, t)} />
+      </div>
       <h2 className="mt-10 text-xl font-medium">{S.sources}</h2>
       <p className="mt-2">
         <a href={SOURCES_PATH} className="okf-link">

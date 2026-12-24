@@ -560,6 +560,11 @@ test.describe("as an admin", () => {
     for (const heading of ["Reading", "Sources", "Findings", "Configuration", "Version"]) {
       await expect(page.getByRole("heading", { level: 2, name: heading })).toBeVisible();
     }
+    // These tests run without a model, and the page says so.
+    await expect(page.getByRole("heading", { name: "Semantic search (RAG)" })).toBeVisible();
+    await expect(page.locator('[data-semantic-state="off"]')).toContainText(
+      "OKF_EMBEDDING_MODEL is not set",
+    );
     // The version leads to its release; the build is three commits ahead of it.
     await expect(page.getByRole("link", { name: "0.2.0", exact: true })).toHaveAttribute(
       "href",
