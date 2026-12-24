@@ -11,7 +11,7 @@ import { STANDARD_LAYOUT } from "../src/lib/layouts";
 
 /**
  * The two files through which the build finds the layouts. `npm run layouts`
- * writes them, and `test/layouts.test.ts` fails while one is out of date.
+ * writes them, and `test/layout-files.test.ts` fails while one is out of date.
  */
 
 const camel = (text: string) =>

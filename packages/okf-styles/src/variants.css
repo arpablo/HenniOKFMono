@@ -96,6 +96,13 @@
   ) {
   color: var(--color-okf-header-muted);
 }
+/* The magnifier stands on the header, although it belongs to the search field. */
+:root[data-header~="muted"] .okf-shell-header .okf-search-field__button {
+  color: var(--color-okf-header-muted);
+}
+:root[data-header~="accent"] .okf-shell-header .okf-search-field__button:hover {
+  color: var(--color-okf-header-accent);
+}
 :root[data-header~="accent"]
   .okf-shell-header
   :is(a, button, summary):not(

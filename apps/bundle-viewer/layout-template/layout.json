@@ -1,0 +1,32 @@
+{
+  "interface": 1,
+  "id": "template",
+  "name": "Template",
+  "description": {
+    "en": "One sentence that says how this layout looks.",
+    "de": "Ein Satz, der sagt, wie dieses Layout aussieht."
+  },
+  "colors": {
+    "canvas": "oklch(98.5% 0.004 250)",
+    "surface": "oklch(96% 0.006 252)",
+    "line": "oklch(88% 0.006 252)",
+    "ink": "oklch(24% 0.02 258)",
+    "text": "oklch(34% 0.018 257)",
+    "muted": "oklch(52% 0.012 256)",
+    "faint": "oklch(64% 0.008 256)",
+    "accent": "oklch(52% 0.2 256)",
+    "accentHover": "oklch(45% 0.18 256)",
+    "accentSoft": "oklch(94% 0.04 256)"
+  },
+  "fonts": {
+    "heading": "space-grotesk",
+    "body": "inter"
+  },
+  "measures": {
+    "radius": 12,
+    "lineHeight": 1.625
+  },
+  "presets": {
+    "buttonShape": "radius"
+  }
+}

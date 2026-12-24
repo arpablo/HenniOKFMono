@@ -2,7 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import postcss from "postcss";
 import {
+  LEAST_CONTRAST,
   type LayoutManifest,
+  type ResolvedLayout,
+  layoutContrast,
   missingInStandard,
   resolveLayout,
   weakContrasts,
@@ -86,6 +89,37 @@ export function sheetFaults(id: string, css: string): string[] {
     }
   });
   return [...new Set(faults)];
+}
+
+/** The style sheet of the components, where the colours of the safety messages stand. */
+const COMPONENTS = path.resolve(
+  import.meta.dirname,
+  "../../../packages/okf-react/src/styles.css",
+);
+
+/** The colour of the signal word of each safety message, by its level. */
+export function signalColours(): Record<string, string> {
+  const rules = fs
+    .readFileSync(COMPONENTS, "utf8")
+    .matchAll(/^\.okf-hazard--([a-z]+) \{\s*--okf-hazard: (#[0-9a-f]{6});/gm);
+  return Object.fromEntries([...rules].map(([, level, colour]) => [level, colour]));
+}
+
+/**
+ * The safety messages that cannot be read on the ground of a layout. Their
+ * colours are the same in every layout, so the ground must suit them, and a
+ * dark one does not.
+ */
+function safetyFaults(layout: ResolvedLayout): string[] {
+  return Object.entries(signalColours()).flatMap(([level, colour]) =>
+    (["canvas", "surface"] as const)
+      .map((ground) => ({ ground, ratio: layoutContrast(colour, layout.colors[ground]) }))
+      .filter(({ ratio }) => ratio < LEAST_CONTRAST)
+      .map(
+        ({ ground, ratio }) =>
+          `${MANIFEST}: the safety message ${level} on ${ground} has a contrast of ${ratio.toFixed(2)}:1`,
+      ),
+  );
 }
 
 /** Whether the content of a file is what its name says. */
@@ -203,9 +237,11 @@ export function checkLayouts(directory: string): CheckedLayouts {
     }
     // Without a whole standard nothing can be inherited, and its own faults say so.
     if (!standard) continue;
+    const resolved = resolveLayout(read.manifest, standard);
+    add(name, safetyFaults(resolved));
     add(
       name,
-      weakContrasts(resolveLayout(read.manifest, standard)).map(
+      weakContrasts(resolved).map(
         ({ text, ground, ratio }) =>
           `${MANIFEST}: ${text} on ${ground} has a contrast of ${ratio.toFixed(2)}:1`,
       ),

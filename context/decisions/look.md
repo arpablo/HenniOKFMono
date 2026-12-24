@@ -437,3 +437,12 @@ Confirmed with decision 38 (2026-12-08):
   and a rule for all of them would have changed its look. The sentences
   about the looks on `/welcome` and in `/install.md` take the names and
   descriptions from the folders and say nothing else about a layout.
+- **KH. How a new layout is made** (2026-12-24, unconfirmed). The template
+  lies in `apps/bundle-viewer/layout-template/`, outside `layouts/`, so
+  that it is no layout to choose. It repeats values of OKF as a start, and
+  a test keeps it equal to OKF. A command copies it. The guide is a page of
+  `okf-ui-components`, since a layout is made in the code, not by an admin.
+  The check asks that the signal words of the safety messages reach 4.5:1
+  on `canvas` and `surface`. Their colours never change with a layout, so
+  a dark page is refused, not shown with warnings nobody can read. A dark
+  layout would need a second set of safety colours, which is left open.

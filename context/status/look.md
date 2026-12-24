@@ -4,6 +4,20 @@ What exists and since when, on style variants, layouts, the start page of a bund
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-24: a guide, a template and a skill for layouts, step 4 of 4
+
+`npm run new-layout -- <id> "<Name>"` begins a layout as a copy of
+`apps/bundle-viewer/layout-template/`. The page "Making a layout" of
+`okf-ui-components` holds every key, place and rule, and the skill
+`layout-building` leads an agent through the work (decision 139,
+determination KH). `test/layouts.test.ts` checks the template, the
+command, the places and colours of the guide and the paths of the skill.
+Two layouts made up for a probe went from the template into every page
+without a change to a component. They showed what is mended now: a list
+that names a removed layout no longer stops `npm run layouts`, and the
+magnifier follows the colours of the header. Open: a layout with a dark
+page, which the fixed colours of the safety messages rule out.
+
 ## 2026-12-24: Playground and Rhino in their folders, step 3 of 4
 
 Everything about a layout comes from its folder (decision 139,

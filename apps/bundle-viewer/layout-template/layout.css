@@ -1,0 +1,11 @@
+/*
+ * The rules of the layout Template. Delete this file if the values in
+ * `layout.json` are enough.
+ *
+ * Every selector begins with the scope of the layout and names only classes
+ * of the contract, `LAYOUT_CLASSES` in `src/lib/layouts.ts`. Such as:
+ *
+ *   :root[data-style="template"] .okf-tile {
+ *     border-color: var(--color-okf-accent);
+ *   }
+ */

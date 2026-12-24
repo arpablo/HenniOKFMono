@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-24
+* **Create**: [Making a layout](layouts.md) describes the folder of a layout, its values, places and rules, the template and the check.
 * **Update**: [Style variants](style-variants.md) and [Style sheet and tokens](styling.md) describe the folders of Playground and Rhino with their values and rules, and `registerStyles()`. [Accounts and settings](accounts-and-settings.md) names the properties `shipped` and `locale` of the choices.
 * **Update**: [Style variants](style-variants.md) and [Components of the viewer](viewer-components.md) describe `LayoutImage` and the pictures in the folders of the layouts. `PlayArt`, `StyledPhoto` and `RhinoStart` are gone.
 

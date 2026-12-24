@@ -3,7 +3,7 @@ type: Guide
 title: Style variants
 description: "How the style variants OKF, Playground and Rhino, and the custom variants of an admin, give the same markup different looks through tokens, attributes on the element html and rules of their own."
 tags: [components, css, style-variants, playground, rhino, theming]
-generated: { by: claude-code/2.1.353, at: "2026-12-24T15:05:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-24T19:30:00Z" }
 ---
 
 # One markup, several looks
@@ -54,7 +54,7 @@ header.
 The package `@okfmono/okf-styles` ships OKF alone. An application names its
 further variants with `registerStyles()` before it reads a stored variant.
 In the viewer `src/lib/shipped-layouts.ts` does this with every folder in
-`layouts/`.
+`layouts/`. [Making a layout](layouts.md) shows how to add one.
 
 # How Playground restyles the viewer
 

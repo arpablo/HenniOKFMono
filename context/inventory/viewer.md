@@ -108,13 +108,15 @@ standard, whose tokens stand in `variants.css` of `@okfmono/okf-styles`.
 layout may address (`STANDARD_LAYOUT`, `LAYOUT_PLACES`, `LayoutPlace`,
 `ViewerLayout`, `LAYOUT_CLASSES`, `LAYOUT_PICTURE_CLASSES`),
 `scripts/layout-check.ts` the check of the folders (`checkLayouts`,
-`sheetFaults`, `CheckedLayouts`, `PICTURE_LIMIT`).
+`sheetFaults`, `signalColours`, `CheckedLayouts`, `PICTURE_LIMIT`).
 `scripts/layout-files.ts` (`layoutFiles`, `layoutSheet`) gives the two
 files that `npm run layouts` writes: `src/lib/layout-files.ts` and
 `src/app/layouts.css`, the imports of the rules and the tokens of each
 layout. `src/lib/shipped-layouts.ts` (`RESOLVED_LAYOUTS`,
 `SHIPPED_LAYOUTS`) registers the layouts as style variants when it is
-imported, which `src/lib/instance.ts` does.
+imported, which `src/lib/instance.ts` does. `layout-template/` is the
+template of a new layout, which `scripts/new-layout.mjs` copies
+(`npm run new-layout`).
 
 `src/components/auth-stage.tsx` (`AuthStage`) and `src/app/auth.css` hold the
 stage of the sign-in, the sign-up and the pages of a password: the picture

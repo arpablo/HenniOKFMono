@@ -15,6 +15,11 @@
   before `value` when `defaultChecked` is set; a test matches attributes
   one by one, not as a string.
 
+- **A removed style sheet stays in the cache of Turbopack** (2026-12-24):
+  after a layout was deleted and its `@import` was gone from
+  `src/app/layouts.css`, `next build` still failed with "Can't resolve"
+  on its `layout.css`. Deleting `apps/bundle-viewer/.next` mended it. The
+  development server took the same change without it.
 - **Font files in a package** (2026-12-07): `url("../fonts/...")` in a
   style sheet of a package that the application imports with `@import` is
   rewritten by `@tailwindcss/postcss` relative to the style sheet of the
