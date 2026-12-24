@@ -4,6 +4,11 @@ What exists and since when, on the bundles of `manuals/`, articles, screenshots,
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-24: a cover for the skills
+
+`examples/okf-review-skills` has a cover photo from Magnific: a pen for the
+skill that writes, three measuring tools for the skills that review.
+
 ## 2026-12-23: the tutorial, building with an agent
 
 The chapters `step-6-build-with-an-agent` and `step-7-change-with-an-agent`

@@ -10,6 +10,8 @@ x-okf-scp:
 
 # Skills for OKF bundles
 
+![Four steel tools on a walnut base: a magnifying glass, a caliper and a square stand in their sockets, a fountain pen is lifted above its own](images/photo-tools.jpg)
+
 This bundle holds four skills. A skill is a page with instructions for
 an agent, a language model in a harness such as Claude Code or Codex.
 One skill writes or extends a bundle in the
