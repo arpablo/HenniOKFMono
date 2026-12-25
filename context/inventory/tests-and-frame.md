@@ -92,6 +92,7 @@
 | `tutorial/step-6-build-with-an-agent/test/` | the review list as a command and as a website: reasons, sync, failed sync, pages, media; `bundles.ts` writes the bundle they read |
 | `tutorial/step-7-change-with-an-agent/test/` | the same, with pages that are due within 30 days |
 | `tests/package-graph.test.ts` | `context/package-graph.md` against the imports and every `package.json` |
+| `apps/bundle-viewer/test/layout-manual.test.ts` | the layouts Harbour and Greenhouse, put together from the code that `manuals/enhance-okf-viewer` quotes, against the check of the layouts |
 | `tests/manuals.test.ts` | every bundle of `manuals/`: OKF 0.3, no finding, complete front matter, every page in its `index.md` |
 | `tests/pipeline.test.tsx` | from a directory of bundles to a rendered page |
 

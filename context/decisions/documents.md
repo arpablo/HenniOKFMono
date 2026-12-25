@@ -80,6 +80,10 @@ The rules for entries and the list of all of them are in
 129. **Building with an agent in the tutorial** (2026-12-23). The user: the
     bundle "Build your own OKF app" gets one or two steps more, which show
     how to build an application with an agent. Determination JS.
+141. **A bundle on changing the viewer in its code** (2026-12-25). The
+    user asked for the bundle "Enhance OKF Viewer" on how to adapt the viewer
+    programmatically. Its first section, "Create an individual layout",
+    describes how to make a layout by hand and with AI. Determination KI.
 
 ## Determined by Claude, confirmed
 
@@ -289,3 +293,11 @@ On 2026-12-08, confirmed with decision 41:
   apart from the name and the description of the workspaces. The request
   lies beside it as `BRIEF.md`, and a test compares it with the chapter. The
   skill does not offer these two folders as a start for a copy.
+- **KI. How the bundle on changing the viewer is laid out** (2026-12-25,
+  unconfirmed). Decision 141. The bundle is `manuals/enhance-okf-viewer`, in
+  English like the others, with one folder per section. It teaches by two
+  examples, the page "Making a layout" of `okf-ui-components` stays the
+  reference of the keys. Harbour and Greenhouse stand only as quoted code
+  and pictures, not in `layouts/`, so that no admin has to choose among
+  examples. A test puts them together from the pages and runs the check of
+  the layouts. The run with AI was made by the agent that wrote the page.

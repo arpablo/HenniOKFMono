@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-25
+* **Update**: [Layout and style](admins/layout.md) names the bundle that shows how to make a layout.
+
 ## 2026-12-24
 
 * **Update**: [Layout and style](admins/layout.md) says where developers read how to make a layout with pictures of its own.

@@ -4,6 +4,16 @@ What exists and since when, on the bundles of `manuals/`, articles, screenshots,
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-25: a bundle on changing the viewer in its code
+
+`manuals/enhance-okf-viewer` has its first section, "Create an individual
+layout": what a layout can change, the layout Harbour by hand, the layout
+Greenhouse with an agent, and the way to the readers (decision 141,
+determination KI). Both layouts were built, checked and looked at in the
+running viewer. They do not ship.
+`apps/bundle-viewer/test/layout-manual.test.ts` checks the code that the
+chapters quote.
+
 ## 2026-12-24: a cover for the skills
 
 `examples/okf-review-skills` has a cover photo from Magnific: a pen for the

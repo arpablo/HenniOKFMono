@@ -3,7 +3,7 @@ type: Guide
 title: Making a layout
 description: How to add a layout to the OKF Viewer as a folder with values, pictures and rules, and what the check of a layout asks for.
 tags: [layouts, style-variants, theming, css, images]
-generated: { by: claude-code/2.1.353, at: "2026-12-24T19:30:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-25T10:00:00Z" }
 ---
 
 # What a layout is
@@ -25,6 +25,9 @@ layout with nothing but its name looks like OKF.
 Layouts come with the code of the viewer. An admin cannot upload one. For
 other colours and fonts alone, a custom variant in the editor needs no
 code ([Style variants](style-variants.md)).
+
+This page is the reference. The bundle Enhance OKF Viewer leads through two
+whole layouts, one made by hand and one with AI.
 
 # Make one
 
