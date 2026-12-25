@@ -41,8 +41,13 @@ change a component for one layout.
 ## 3. Pictures
 
 Without pictures of its own a layout shows those of OKF, which suit a
-light, neutral ground. If the user has given none and you have a tool that
-makes pictures, ask before you spend credits. Begin with the places seen
+light, neutral ground. If the user has given none, look at what you have for
+making some: your own ability, or any connected tool, such as the MCP server
+of an image service. Expect no certain service. Ask before you spend money or
+credits, unless the user has said how many pictures you may make. Without such
+a tool say so, build the layout with the pictures of OKF and name the places
+where pictures of its own would help most. Write into `credits` what made the
+pictures. Begin with the places seen
 most: `library-head`, `folder-tile`, `sign-in`. Bring a file to WebP under
 300 KB at the size of the table in the guide, for example with `sharp`,
 which is installed. Look at each file before you use it.
