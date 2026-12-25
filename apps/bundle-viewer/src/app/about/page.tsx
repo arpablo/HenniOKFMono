@@ -6,7 +6,7 @@ import { format } from "@okfmono/okf-react/i18n";
 import { SourceList } from "@okfmono/okf-react/sources";
 import { Instant } from "@okfmono/okf-react/time";
 import type { SourceResult } from "@okfmono/okf-sources/load";
-import { tokenFromEnvironment } from "@okfmono/okf-sources/source";
+import { placeOf, tokenFromEnvironment, withPlace } from "@okfmono/okf-sources/source";
 import { can } from "@okfmono/okf-accounts/roles";
 import { currentVisitor } from "@okfmono/okf-next/session";
 import { ReadNowButton } from "@okfmono/okf-react/status";
@@ -39,16 +39,14 @@ export default async function AboutPage() {
   const { library, tree } = loaded;
   const A = t.aboutPage;
   const hidePath = pathHider(library.config);
-  const results: SourceResult[] = library.results.map((r) => ({
-    ...r,
-    source:
-      r.source.kind === "zip"
-        ? { ...r.source, file: path.basename(r.source.file) }
-        : r.source.kind === "directory"
-          ? { ...r.source, directory: path.basename(r.source.directory) }
-          : r.source,
-    error: r.error && hidePath(r.error),
-  }));
+  const results: SourceResult[] = library.results.map((r) => {
+    const { local, value } = placeOf(r.source);
+    return {
+      ...r,
+      source: local ? withPlace(r.source, path.basename(value)) : r.source,
+      error: r.error && hidePath(r.error),
+    };
+  });
   // The findings of a bundle stand on its own page; here only those of the sources.
   const findings = library.findings
     .filter((f) => f.bundle === null)

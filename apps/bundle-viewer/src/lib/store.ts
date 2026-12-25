@@ -4,6 +4,7 @@ import {
   type Source,
   checkSource,
   parseSourceList,
+  pathFieldOf,
   sourceEntry,
 } from "@okfmono/okf-sources/source";
 import type { Config } from "./config";
@@ -61,8 +62,8 @@ export function seeded(text: string, base: string): string {
       ? list.map((e) => (e && typeof e === "object" && !Array.isArray(e) ? fix({ ...e }) : e))
       : list;
   raw.sources = map(raw.sources, (e) => {
-    if (e.kind === "directory") e.directory = absolute(base, e.directory);
-    if (e.kind === "zip") e.file = absolute(base, e.file);
+    const field = pathFieldOf(e.kind);
+    if (field) e[field] = absolute(base, e[field]);
     return e;
   });
   raw.folders = map(outlineFolders(raw.folders), (e) => {

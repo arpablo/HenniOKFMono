@@ -46,6 +46,8 @@ export type GitSource = {
 
 export type Source = DirectorySource | ZipSource | GitSource;
 export type SourceKind = Source["kind"];
+/** The source of a kind. */
+export type SourceOf<K extends SourceKind> = Extract<Source, { kind: K }>;
 
 export const SOURCE_KINDS: readonly SourceKind[] = ["directory", "zip", "git"];
 
@@ -75,12 +77,6 @@ export type CheckOptions = {
 };
 
 const REF = /^[A-Za-z0-9][A-Za-z0-9._/-]*$/;
-
-const FIELDS: Record<SourceKind, readonly string[]> = {
-  directory: ["id", "kind", "directory", "layout"],
-  zip: ["id", "kind", "file"],
-  git: ["id", "kind", "url", "ref", "path", "layout", "tokenVariable"],
-};
 
 /** Whether a Git address is allowed: a scheme of the list, no credentials, no query, no fragment. */
 export function urlAllowed(raw: string, schemes: readonly string[] = GIT_SCHEMES): boolean {
@@ -126,13 +122,130 @@ const optional = (v: unknown): string | undefined => {
   return t === "" ? undefined : t;
 };
 
+const fail = (reason: string) => ({ ok: false, reason }) as const;
+const layoutFault = `layout: one of ${SOURCE_LAYOUTS.join(", ")}.`;
+
+function layoutIn(raw: Record<string, unknown>): SourceLayout | null {
+  const layout = text(raw.layout) as SourceLayout;
+  return SOURCE_LAYOUTS.includes(layout) ? layout : null;
+}
+
+/** The path of a directory or file on the computer, or null when the field holds none. */
+function localPath(v: unknown): string | null {
+  const p = text(v);
+  return !p || p.includes("\0") || p.length > SOURCE_LIMITS.path ? null : p;
+}
+
+/** The field that says where a source lies. */
+type PlaceField = "directory" | "file" | "url";
+
+/** The rules of a kind of source: its fields, and what an application needs to know of it. */
+type KindRules<S extends Source> = {
+  /** The fields an entry may have besides `id` and `kind`. */
+  fields: readonly string[];
+  /** The field that says where the source lies, and whether that is a path on the computer. */
+  place: { field: PlaceField & keyof S; local: boolean };
+  /** Whether a state of it is kept in the storage; otherwise it is read in place. */
+  stored: boolean;
+  layout: (source: S) => SourceLayout;
+  /** The name of the environment variable with its token, for a kind that takes one. */
+  tokenVariable?: (source: S) => string | undefined;
+  /** Checks the fields of an entry whose `id` and `kind` are valid. */
+  check: (
+    id: string,
+    raw: Record<string, unknown>,
+    options: CheckOptions,
+  ) => { ok: true; source: S } | { ok: false; reason: string };
+};
+
+/** The rules of each kind; a kind without them does not compile. */
+const KINDS: { [K in SourceKind]: KindRules<SourceOf<K>> } = {
+  directory: {
+    fields: ["directory", "layout"],
+    place: { field: "directory", local: true },
+    stored: false,
+    layout: (s) => s.layout,
+    check(id, raw) {
+      const directory = localPath(raw.directory);
+      if (!directory) return fail("directory: the path of a directory.");
+      const layout = layoutIn(raw);
+      if (!layout) return fail(layoutFault);
+      return { ok: true, source: { id, kind: "directory", directory, layout } };
+    },
+  },
+  zip: {
+    fields: ["file"],
+    place: { field: "file", local: true },
+    stored: true,
+    layout: () => "bundle",
+    check(id, raw) {
+      const file = localPath(raw.file);
+      if (!file) return fail("file: the path of a zip file.");
+      return { ok: true, source: { id, kind: "zip", file } };
+    },
+  },
+  git: {
+    fields: ["url", "ref", "path", "layout", "tokenVariable"],
+    place: { field: "url", local: false },
+    stored: true,
+    layout: (s) => s.layout,
+    tokenVariable: (s) => s.tokenVariable,
+    check: checkGit,
+  },
+};
+
+/** The rules of a source, which take a source of its kind only. */
+function rulesOf(source: Source): KindRules<Source> {
+  return KINDS[source.kind] as unknown as KindRules<Source>;
+}
+
+function checkGit(
+  id: string,
+  raw: Record<string, unknown>,
+  options: CheckOptions,
+): { ok: true; source: GitSource } | { ok: false; reason: string } {
+  const url = text(raw.url);
+  if (!url || url.length > SOURCE_LIMITS.url || !urlAllowed(url, options.schemes)) {
+    const schemes = (options.schemes ?? GIT_SCHEMES).map((s) => `${s}//`).join(" or ");
+    return fail(`url: starts with ${schemes} and holds neither user nor password nor token.`);
+  }
+  const ref = optional(raw.ref);
+  if (ref !== undefined && !refAllowed(ref)) return fail("ref: the name of a branch or tag.");
+  const p = optional(
+    typeof raw.path === "string" ? raw.path.replace(/^\/+|\/+$/g, "") : raw.path,
+  );
+  if (p !== undefined && (p.length > SOURCE_LIMITS.path || !repositoryPathAllowed(p))) {
+    return fail("path: relative to the root of the repository, without '..'.");
+  }
+  const layout = layoutIn(raw);
+  if (!layout) return fail(layoutFault);
+  const tokenVariable = optional(raw.tokenVariable);
+  const prefix = options.tokenPrefix ?? TOKEN_PREFIX;
+  if (tokenVariable !== undefined && !tokenVariablePattern(prefix).test(tokenVariable)) {
+    return fail(
+      `tokenVariable: starts with ${prefix}, then uppercase letters, digits and underscores.`,
+    );
+  }
+  return {
+    ok: true,
+    source: {
+      id,
+      kind: "git",
+      url,
+      ...(ref ? { ref } : {}),
+      ...(p ? { path: p } : {}),
+      layout,
+      ...(tokenVariable ? { tokenVariable } : {}),
+    },
+  };
+}
+
 /**
  * Checks one entry of a list and returns it as a source, or the reason it is
  * refused. Empty optional fields count as absent; a path in a repository
  * loses slashes at its edges.
  */
 export function checkSource(input: unknown, options: CheckOptions = {}): Checked {
-  const fail = (reason: string): Checked => ({ ok: false, reason });
   if (!input || typeof input !== "object" || Array.isArray(input)) {
     return fail("A source is an object.");
   }
@@ -147,59 +260,10 @@ export function checkSource(input: unknown, options: CheckOptions = {}): Checked
   if (!kind || !SOURCE_KINDS.includes(kind)) {
     return fail(`kind: one of ${SOURCE_KINDS.join(", ")}.`);
   }
-  const unknown = Object.keys(raw).filter((k) => !FIELDS[kind].includes(k));
-  if (unknown.length > 0) return fail(`${unknown[0]}: no field of a source of kind ${kind}.`);
-  const layout = (text(raw.layout) ?? "") as SourceLayout;
-  const layoutOk = SOURCE_LAYOUTS.includes(layout);
-
-  if (kind === "directory") {
-    const directory = text(raw.directory);
-    if (!directory || directory.includes("\0") || directory.length > SOURCE_LIMITS.path) {
-      return fail("directory: the path of a directory.");
-    }
-    if (!layoutOk) return fail(`layout: one of ${SOURCE_LAYOUTS.join(", ")}.`);
-    return { ok: true, source: { id, kind, directory, layout } };
-  }
-  if (kind === "zip") {
-    const file = text(raw.file);
-    if (!file || file.includes("\0") || file.length > SOURCE_LIMITS.path) {
-      return fail("file: the path of a zip file.");
-    }
-    return { ok: true, source: { id, kind, file } };
-  }
-  const url = text(raw.url);
-  if (!url || url.length > SOURCE_LIMITS.url || !urlAllowed(url, options.schemes)) {
-    const schemes = (options.schemes ?? GIT_SCHEMES).map((s) => `${s}//`).join(" or ");
-    return fail(`url: starts with ${schemes} and holds neither user nor password nor token.`);
-  }
-  const ref = optional(raw.ref);
-  if (ref !== undefined && !refAllowed(ref)) return fail("ref: the name of a branch or tag.");
-  const p = optional(
-    typeof raw.path === "string" ? raw.path.replace(/^\/+|\/+$/g, "") : raw.path,
-  );
-  if (p !== undefined && (p.length > SOURCE_LIMITS.path || !repositoryPathAllowed(p))) {
-    return fail("path: relative to the root of the repository, without '..'.");
-  }
-  if (!layoutOk) return fail(`layout: one of ${SOURCE_LAYOUTS.join(", ")}.`);
-  const tokenVariable = optional(raw.tokenVariable);
-  const prefix = options.tokenPrefix ?? TOKEN_PREFIX;
-  if (tokenVariable !== undefined && !tokenVariablePattern(prefix).test(tokenVariable)) {
-    return fail(
-      `tokenVariable: starts with ${prefix}, then uppercase letters, digits and underscores.`,
-    );
-  }
-  return {
-    ok: true,
-    source: {
-      id,
-      kind,
-      url,
-      ...(ref ? { ref } : {}),
-      ...(p ? { path: p } : {}),
-      layout,
-      ...(tokenVariable ? { tokenVariable } : {}),
-    },
-  };
+  const { fields, check } = KINDS[kind];
+  const unknown = Object.keys(raw).find((k) => ![...fields, "id", "kind"].includes(k));
+  if (unknown !== undefined) return fail(`${unknown}: no field of a source of kind ${kind}.`);
+  return check(id, raw, options);
 }
 
 export type SourceList = {
@@ -252,11 +316,46 @@ export function sourceEntry(source: Source): Source {
 
 /** The layout of a source; a zip file holds one bundle. */
 export function layoutOf(source: Source): SourceLayout {
-  return source.kind === "zip" ? "bundle" : source.layout;
+  return rulesOf(source).layout(source);
+}
+
+/** Whether a source is fetched or unpacked into the storage; otherwise it is read in place. */
+export function isStored(source: Source): boolean {
+  return rulesOf(source).stored;
+}
+
+/** Where a source lies: the field that says so, its value, whether it is a path on the computer. */
+export function placeOf(source: Source): {
+  field: PlaceField;
+  value: string;
+  local: boolean;
+} {
+  const { field, local } = KINDS[source.kind].place;
+  return { field, local, value: (source as unknown as Record<string, string>)[field] };
+}
+
+/** The source with another place, such as a path without the directories above it. */
+export function withPlace(source: Source, value: string): Source {
+  return { ...source, [KINDS[source.kind].place.field]: value } as Source;
 }
 
 /**
- * The token of a Git source from an environment, or null. Only a variable
+ * The field of an entry that names a path on the computer, or null: for an
+ * entry as it stands in a file, before `checkSource()`.
+ */
+export function pathFieldOf(kind: unknown): string | null {
+  if (!SOURCE_KINDS.includes(kind as SourceKind)) return null;
+  const { field, local } = KINDS[kind as SourceKind].place;
+  return local ? field : null;
+}
+
+/** The name of the environment variable with the token of a source, or null. */
+export function tokenVariableOf(source: Source): string | null {
+  return rulesOf(source).tokenVariable?.(source) ?? null;
+}
+
+/**
+ * The token of a source from an environment, or null. Only a variable
  * that follows the rule of the prefix is read. Never into a log, never into
  * an answer.
  */
@@ -265,8 +364,8 @@ export function tokenFromEnvironment(
   env: Record<string, string | undefined> = process.env,
   prefix: string = TOKEN_PREFIX,
 ): string | null {
-  if (source.kind !== "git" || !source.tokenVariable) return null;
-  if (!tokenVariablePattern(prefix).test(source.tokenVariable)) return null;
-  const value = env[source.tokenVariable]?.trim();
+  const variable = tokenVariableOf(source);
+  if (!variable || !tokenVariablePattern(prefix).test(variable)) return null;
+  const value = env[variable]?.trim();
   return value ? value : null;
 }

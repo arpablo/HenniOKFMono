@@ -182,6 +182,7 @@ repository is looked up here.
 | 141 | A bundle on changing the viewer in its code | [documents](decisions/documents.md) |
 | 142 | Fonts, a picture for bundles and frames in a layout | [look](decisions/look.md) |
 | 143 | A gallery of famous paintings as an example bundle | [documents](decisions/documents.md) |
+| 144 | OKF is an interface: every producer can be a source | [library](decisions/library.md) |
 
 ## Determined by Claude, confirmed
 
@@ -466,6 +467,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | KI | How the bundle on changing the viewer is laid out | [documents](decisions/documents.md) |
 | KJ | How a layout brings fonts, a picture for bundles and a frame | [look](decisions/look.md) |
 | KK | What the gallery shows and where it lies | [documents](decisions/documents.md) |
+| KL | The contract of a kind of source | [library](decisions/library.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

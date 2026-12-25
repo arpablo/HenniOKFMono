@@ -29,6 +29,16 @@ On 2026-12-06:
 113. **A folder has an optional description and image in `library.json`**
     (2026-12-22), as the user asked. The library file knew both fields
     already. Determination IN.
+144. **OKF is an interface: every producer can be a source** (2026-12-25).
+    Whoever turns its own format into OKF makes it readable in the viewer.
+    Directory, zip file and Git repository are the first three examples; a
+    web service follows, which names its bundles with a version and
+    delivers each as a zip file or as a directory. Its new bundles are seen
+    by the admin only at first. A viewer on a VPS gets the notes of a
+    computer at home through a Git repository or a web server, without an
+    upload into the viewer. A converter for Obsidian in `apps/` is the
+    example, on a framework that further converters share. Built in steps;
+    the first is determination KL.
 
 ## Determined by Claude, confirmed
 
@@ -228,3 +238,13 @@ On 2026-12-08, confirmed with decision 47:
   `/settings/folders/<id>` and removed when it is left empty. Without a
   description the tile names what is inside, as before (EP said a folder
   has none, which no longer holds).
+- **KL. The contract of a kind of source** (2026-12-25, unconfirmed).
+  Decision 144, its first step. A kind consists of rules (`KINDS` in
+  `source.ts`: the fields, the check of an entry, where it lies, whether its
+  states are stored, its token variable) and a reader (`contract.ts`:
+  `root`, `bundleName`, `read`, `last`), one module each. `load.ts` and the
+  application ask the contract instead of the kind; only the fields of Git
+  itself (ref, path, commit) are still asked for by kind. Rules and readers
+  are apart so that a component can ask a source without Node's `fs`.
+  A version per bundle comes with the web service, the first kind that
+  needs it.

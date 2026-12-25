@@ -4,6 +4,13 @@ What exists and since when, on sources, folders, the library file and its seed, 
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-25: one contract for every kind of source
+
+Directory, zip file and Git repository are three readers of one contract
+(`contract.ts` of `@okfmono/okf-sources`), without a visible change. The
+web service, the framework for converters and the converter for Obsidian
+are open. Decision 144, determination KL.
+
 ## 2026-12-22: the description of a folder
 
 The admin sets the `description` of a folder at `/settings/folders/<id>`

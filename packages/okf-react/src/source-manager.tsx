@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import type { SourceKind, SourceLayout } from "@okfmono/okf-sources/source";
 import { format } from "./i18n";
 import type { OkfLabels } from "./labels-en";
 
@@ -25,12 +26,12 @@ export type SourceAction = (state: SourceState, data: FormData) => Promise<Sourc
 
 export type SourceView = {
   id: string;
-  kind: "directory" | "zip" | "git";
+  kind: SourceKind;
   /** The directory, the zip file or the address of the repository. */
   where: string;
   ref: string;
   path: string;
-  layout: "bundle" | "collection";
+  layout: SourceLayout;
   tokenVariable: string;
   /** Whether the token variable is set; null without a variable. Never the value. */
   tokenSet: boolean | null;

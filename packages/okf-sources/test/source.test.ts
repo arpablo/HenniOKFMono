@@ -1,9 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
   checkSource,
+  isStored,
   layoutOf,
   parseSourceList,
+  pathFieldOf,
+  placeOf,
   tokenFromEnvironment,
+  tokenVariableOf,
+  withPlace,
 } from "@okfmono/okf-sources/source";
 
 /** The list of sources: the kinds, the layouts, the rules for addresses, refs, paths and tokens. */
@@ -137,5 +142,39 @@ describe("the list of sources", () => {
     expect(tokenFromEnvironment(git, {})).toBeNull();
     expect(tokenFromEnvironment(git, { OKF_SOURCE_G: "t" }, "APP_")).toBeNull();
     expect(tokenFromEnvironment(ok({ id: "z", kind: "zip", file: "a.zip" }), {})).toBeNull();
+  });
+});
+
+describe("what an application asks of a source", () => {
+  const directory = ok({ id: "d", kind: "directory", directory: "/in/a", layout: "bundle" });
+  const zip = ok({ id: "z", kind: "zip", file: "/in/a.zip" });
+  const git = ok({
+    id: "g",
+    kind: "git",
+    url: "https://example.org/r.git",
+    layout: "collection",
+    tokenVariable: "OKF_SOURCE_G",
+  });
+
+  it("where it lies, and whether that is a path on the computer", () => {
+    expect([directory, zip, git].map(placeOf)).toEqual([
+      { field: "directory", value: "/in/a", local: true },
+      { field: "file", value: "/in/a.zip", local: true },
+      { field: "url", value: "https://example.org/r.git", local: false },
+    ]);
+    expect(withPlace(zip, "a.zip")).toEqual({ id: "z", kind: "zip", file: "a.zip" });
+    expect(["directory", "zip", "git", "svn", 7, undefined].map(pathFieldOf)).toEqual([
+      "directory",
+      "file",
+      null,
+      null,
+      null,
+      null,
+    ]);
+  });
+
+  it("whether its states are stored, and the name of its token variable", () => {
+    expect([directory, zip, git].map(isStored)).toEqual([false, true, true]);
+    expect([directory, zip, git].map(tokenVariableOf)).toEqual([null, null, "OKF_SOURCE_G"]);
   });
 });
