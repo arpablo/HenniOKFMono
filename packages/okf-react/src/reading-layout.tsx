@@ -27,6 +27,8 @@ import {
  * browser storage carries it over a reload.
  */
 let tocCollapsed = false;
+/** How far the contents were scrolled, and in which bundle; kept over the navigation too. */
+let tocScroll: { bundle: string; top: number } | null = null;
 
 // On the server there is no layout; useLayoutEffect would warn there.
 const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -37,6 +39,29 @@ function isGroup(x: TocEntryView | TocGroupView): x is TocGroupView {
 
 function hasActive(entries: (TocEntryView | TocGroupView)[]): boolean {
   return entries.some((x) => (isGroup(x) ? hasActive(x.entries) : x.active));
+}
+
+/** The address of the current page in the contents, with the map it is read in. */
+function activeHref(entries: (TocEntryView | TocGroupView)[]): string | null {
+  for (const x of entries) {
+    const href = isGroup(x) ? activeHref(x.entries) : x.active ? x.href : null;
+    if (href) return href;
+  }
+  return null;
+}
+
+/**
+ * Scrolls the contents in `box` so that the current page is in view, in the
+ * middle when it was not. Only the box moves, never the window.
+ */
+function revealCurrent(box: HTMLElement) {
+  const entry = box.querySelector<HTMLElement>('[aria-current="page"]');
+  // In a folded group the entry has no place.
+  if (!entry || entry.getClientRects().length === 0) return;
+  const at = entry.getBoundingClientRect();
+  const area = box.getBoundingClientRect();
+  if (at.top >= area.top && at.bottom <= area.bottom) return;
+  box.scrollTop += at.top - area.top - (box.clientHeight - at.height) / 2;
 }
 
 /**
@@ -251,6 +276,10 @@ export function ReadingLayout({
   const setDrawerOpen = (open: boolean) => setDrawerAt(open ? pathname : null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const asideRef = useRef<HTMLElement>(null);
+  const tocRef = useRef<HTMLDivElement>(null);
+  // Where the view itself has scrolled the contents to, for which page, and
+  // from where: the place to keep, which the first render may be too tall for.
+  const tocPlaced = useRef<{ page: string | null; from: number; top: number } | null>(null);
   // The distance of the top and bottom of the contents to the edges of the window.
   const [tocTop, setTocTop] = useState(32);
   const [tocBottom, setTocBottom] = useState(32);
@@ -333,6 +362,33 @@ export function ReadingLayout({
   }, [pathname]);
 
   /**
+   * The contents keep their place from page to page, and the current page is
+   * in view. The footer can take room from the column after the first
+   * render, so this runs again when the edges move, until the reader scrolls
+   * the contents himself.
+   */
+  const currentHref = activeHref(sections.flatMap((s) => s.entries));
+  useIsomorphicLayoutEffect(() => {
+    const box = tocRef.current;
+    if (!box) return;
+    if (collapsed) {
+      tocPlaced.current = null;
+      return;
+    }
+    const placed = tocPlaced.current;
+    let from = box.scrollTop;
+    if (placed?.page === currentHref) {
+      if (placed.top !== from) return;
+      from = placed.from;
+    } else if (!placed && tocScroll?.bundle === bundleHref) {
+      from = tocScroll.top;
+    }
+    box.scrollTop = from;
+    revealCurrent(box);
+    tocPlaced.current = { page: currentHref, from, top: box.scrollTop };
+  }, [currentHref, bundleHref, collapsed, tocTop, tocBottom]);
+
+  /**
    * Below the width of the column the header and the reading bar take a
    * fifth of a phone. They leave on scrolling down and return on scrolling
    * up, at the top of the page, when the keyboard reaches one of them, and
@@ -381,6 +437,7 @@ export function ReadingLayout({
     if (!drawerOpen) return;
     const trigger = document.activeElement;
     drawerRef.current?.focus({ preventScroll: true });
+    if (drawerRef.current) revealCurrent(drawerRef.current);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setDrawerAt(null);
     };
@@ -410,6 +467,11 @@ export function ReadingLayout({
         >
           {/* One container for both states, so that the width can glide. */}
           <div
+            ref={tocRef}
+            onScroll={(e) => {
+              if (!collapsed)
+                tocScroll = { bundle: bundleHref, top: e.currentTarget.scrollTop };
+            }}
             className={`fixed transition-[width] duration-300 ease-out motion-reduce:transition-none ${
               collapsed
                 ? "w-10"

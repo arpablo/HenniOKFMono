@@ -470,6 +470,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | KL | The contract of a kind of source | [library](decisions/library.md) |
 | KM | The web service as a source | [library](decisions/library.md) |
 | KN | The framework for converters | [library](decisions/library.md) |
+| KO | How the contents keep the current page in view | [reading](decisions/reading.md) |
 | KP | How a vault of Obsidian becomes a bundle | [library](decisions/library.md) |
 | KQ | How the guide to sources of one's own is laid out | [documents](decisions/documents.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |

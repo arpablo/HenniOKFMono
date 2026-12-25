@@ -3,7 +3,7 @@ type: Reference
 title: Reading a page
 description: "The components that show a page of a bundle. The reading view with its contents and drawer, the panel of a page, the Markdown renderer, the navigation, the head of a page, embeds, safety messages and the image viewer."
 tags: [components, reading, markdown, navigation, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T18:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-25T16:10:00Z" }
 ---
 
 # The frame of the reading view
@@ -12,6 +12,10 @@ generated: { by: claude-code/2.1.353, at: "2026-12-22T18:00:00Z" }
 reading page. On wide screens the table of contents stands in a column on
 the left that folds to a strip. On narrow screens it opens as a drawer
 from the reading bar. The panel of the page stands on the right.
+
+The contents keep how far they were scrolled from page to page. Where the
+current page would be out of view, the column and the drawer scroll to it.
+The window does not move.
 
 | Prop | What it is |
 | --- | --- |
