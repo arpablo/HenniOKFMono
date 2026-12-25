@@ -3,7 +3,16 @@ import fs from "node:fs";
 import path from "node:path";
 import { pipeline } from "node:stream/promises";
 import yauzl from "yauzl";
-import { FetchError, type StoredState, stateName, storedState, writeState } from "./git.ts";
+import {
+  type Delivery,
+  FetchError,
+  type SourceOptions,
+  type SourceReader,
+  bundlesAt,
+  storageOf,
+} from "./contract.ts";
+import { type StoredState, stateName, storedState, writeState } from "./git.ts";
+import type { ZipSource } from "./source.ts";
 
 /**
  * Unpacking a zip file that holds one bundle into the storage of its
@@ -127,3 +136,37 @@ export async function fetchZip(
   writeState(dir, next);
   return next;
 }
+
+const zipName = (source: ZipSource) => path.basename(source.file).replace(/\.zip$/i, "");
+
+function delivered(source: ZipSource, options: SourceOptions, stored: StoredState): Delivery {
+  const state = path.join(storageOf(source, options), stored.state);
+  const inner = bundleDirectoryOf(state);
+  return {
+    bundles: bundlesAt(
+      source,
+      inner ? path.join(state, inner) : state,
+      inner ? `${stored.state}/${inner}` : stored.state,
+      zipName(source),
+    ),
+    version: stored.version,
+    commit: null,
+    fetchedAt: stored.fetchedAt,
+    state: stored.state,
+  };
+}
+
+export const zipReader: SourceReader<ZipSource> = {
+  root: storageOf,
+  bundleName: zipName,
+  async read(source, options) {
+    const dir = storageOf(source, options);
+    fs.mkdirSync(dir, { recursive: true });
+    const file = path.resolve(options.base ?? process.cwd(), source.file);
+    return delivered(source, options, await fetchZip(file, dir, options.zipLimits));
+  },
+  last(source, options) {
+    const stored = storedState(storageOf(source, options));
+    return stored && delivered(source, options, stored);
+  },
+};

@@ -36,10 +36,12 @@
 
 | Module | What | Exports |
 | --- | --- | --- |
-| `git.ts` | fetching a Git repository into the storage | `FETCH_TIMEOUT_MS`, `GitOptions`, `StoredState`, `FetchError`, `storedState`, `writeState`, `stateName`, `gitEnv`, `explainGitError`, `remoteState`, `fetchGit` |
+| `contract.ts` | what every kind of source does alike: the reader and what it delivers | `SourceOptions`, `DeliveredBundle`, `Delivery`, `SourceReader`, `FetchError`, `storageOf`, `bundlesAt` |
+| `directory.ts` | reading a directory where it lies | `directoryOf`, `directoryFingerprint`, `directoryReader` |
+| `git.ts` | fetching a Git repository into the storage | `FETCH_TIMEOUT_MS`, `GitOptions`, `StoredState`, `FetchError`, `storedState`, `writeState`, `stateName`, `gitEnv`, `explainGitError`, `remoteState`, `fetchGit`, `gitReader` |
 | `load.ts` | reading sources into bundle locations; storage | `SourceOptions`, `SourceBundle`, `SourceResult`, `directoryOf`, `storageOf`, `singleName`, `directoryFingerprint`, `loadSource`, `Loaded`, `loadSources`, `bundleRootOf`, `cleanUpStorage`, `statesOf` |
-| `source.ts` | the kinds of sources and the list | `SourceLayout`, `SOURCE_LAYOUTS`, `DirectorySource`, `ZipSource`, `GitSource`, `Source`, `SourceKind`, `SOURCE_KINDS`, `SOURCE_LIMITS`, `GIT_SCHEMES`, `TOKEN_PREFIX`, `CheckOptions`, `urlAllowed`, `repositoryPathAllowed`, `refAllowed`, `tokenVariablePattern`, `Checked`, `checkSource`, `SourceList`, `parseSourceList`, `sourceEntry`, `layoutOf`, `tokenFromEnvironment` |
-| `zip.ts` | unpacking a zip file into the storage | `ZipLimits`, `ZIP_LIMITS`, `fileHash`, `bundleDirectoryOf`, `fetchZip` |
+| `source.ts` | the kinds of sources and the list | `SourceLayout`, `SOURCE_LAYOUTS`, `DirectorySource`, `ZipSource`, `GitSource`, `Source`, `SourceKind`, `SourceOf`, `SOURCE_KINDS`, `SOURCE_LIMITS`, `GIT_SCHEMES`, `TOKEN_PREFIX`, `CheckOptions`, `urlAllowed`, `repositoryPathAllowed`, `refAllowed`, `tokenVariablePattern`, `Checked`, `checkSource`, `SourceList`, `parseSourceList`, `sourceEntry`, `layoutOf`, `isStored`, `placeOf`, `withPlace`, `pathFieldOf`, `tokenVariableOf`, `tokenFromEnvironment` |
+| `zip.ts` | unpacking a zip file into the storage | `ZipLimits`, `ZIP_LIMITS`, `fileHash`, `bundleDirectoryOf`, `fetchZip`, `zipReader` |
 
 ## `@okfmono/okf-index`
 

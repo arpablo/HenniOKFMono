@@ -3,7 +3,17 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import {
+  type Delivery,
+  FetchError,
+  type SourceOptions,
+  type SourceReader,
+  bundlesAt,
+  storageOf,
+} from "./contract.ts";
 import { GIT_SCHEMES, type GitSource } from "./source.ts";
+
+export { FetchError };
 
 /**
  * Fetching a Git repository on GitHub, Gitea or any host that speaks Git over
@@ -37,8 +47,6 @@ export type StoredState = {
   /** Whether `ref` named a tag. */
   tag?: boolean;
 };
-
-export class FetchError extends Error {}
 
 const STATE_FILE = "state.json";
 
@@ -290,3 +298,44 @@ export async function fetchGit(
   }
   return layOut(source, dir, reference, tag, options, deadline);
 }
+
+/** The name of the one bundle of a repository: from its path, else from its address. */
+function repositoryName(source: GitSource): string {
+  const fromPath = source.path?.split("/").at(-1);
+  if (fromPath) return fromPath;
+  let fromUrl = "";
+  try {
+    fromUrl = new URL(source.url).pathname.split("/").filter(Boolean).at(-1) ?? "";
+  } catch {
+    // The address was checked before; an unreadable one keeps the id.
+  }
+  return fromUrl.replace(/\.git$/i, "") || source.id;
+}
+
+function delivered(source: GitSource, options: SourceOptions, stored: StoredState): Delivery {
+  const content = path.join(storageOf(source, options), stored.state);
+  return {
+    bundles: bundlesAt(source, content, stored.state, repositoryName(source)),
+    version: stored.version,
+    commit: stored.version,
+    fetchedAt: stored.fetchedAt,
+    state: stored.state,
+  };
+}
+
+export const gitReader: SourceReader<GitSource> = {
+  root: storageOf,
+  bundleName: repositoryName,
+  async read(source, options) {
+    const stored = await fetchGit(source, storageOf(source, options), {
+      token: options.token?.(source) ?? null,
+      schemes: options.schemes,
+      timeoutMs: options.timeoutMs,
+    });
+    return delivered(source, options, stored);
+  },
+  last(source, options) {
+    const stored = storedState(storageOf(source, options));
+    return stored && delivered(source, options, stored);
+  },
+};

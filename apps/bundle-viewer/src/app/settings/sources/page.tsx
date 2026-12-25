@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { pageRequires } from "@okfmono/okf-next/session";
 import { type SourceView, SourceManager } from "@okfmono/okf-react/source-manager";
-import { tokenFromEnvironment } from "@okfmono/okf-sources/source";
+import {
+  layoutOf,
+  placeOf,
+  tokenFromEnvironment,
+  tokenVariableOf,
+} from "@okfmono/okf-sources/source";
 import { ReadNowButton } from "@okfmono/okf-react/status";
 import { NotConfiguredNotice } from "../../../components/notices";
 import { getTexts } from "../../../i18n/server";
@@ -35,12 +40,12 @@ export default async function SourcesPage() {
   const sources: SourceView[] = stored.sources.map((s) => ({
     id: s.id,
     kind: s.kind,
-    where: s.kind === "git" ? s.url : s.kind === "zip" ? s.file : s.directory,
+    where: placeOf(s).value,
     ref: s.kind === "git" ? (s.ref ?? "") : "",
     path: s.kind === "git" ? (s.path ?? "") : "",
-    layout: s.kind === "zip" ? "bundle" : s.layout,
-    tokenVariable: s.kind === "git" ? (s.tokenVariable ?? "") : "",
-    tokenSet: s.kind === "git" && s.tokenVariable ? tokenFromEnvironment(s) !== null : null,
+    layout: layoutOf(s),
+    tokenVariable: tokenVariableOf(s) ?? "",
+    tokenSet: tokenVariableOf(s) ? tokenFromEnvironment(s) !== null : null,
   }));
   return (
     <section className="mx-auto max-w-3xl px-4 py-10">

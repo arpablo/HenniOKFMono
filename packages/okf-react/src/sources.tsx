@@ -1,5 +1,5 @@
 import type { SourceResult } from "@okfmono/okf-sources/load";
-import { type Source, layoutOf } from "@okfmono/okf-sources/source";
+import { type Source, isStored, layoutOf, placeOf } from "@okfmono/okf-sources/source";
 import { type Locale, format } from "./i18n";
 import type { OkfLabels } from "./labels-en";
 import { formatInstant } from "./time";
@@ -23,10 +23,9 @@ function rowsOf(
   const s = r.source;
   const L = t.sources;
   const rows: Row[] = [];
-  if (s.kind === "directory")
-    rows.push({ key: "where", name: L.directory, value: s.directory });
-  if (s.kind === "zip") rows.push({ key: "where", name: L.file, value: s.file });
-  if (s.kind === "git") rows.push({ key: "where", name: L.address, value: s.url });
+  const place = placeOf(s);
+  const where = { directory: L.directory, file: L.file, url: L.address }[place.field];
+  rows.push({ key: "where", name: where, value: place.value });
   rows.push({ key: "holds", name: L.holds, value: L.layout[layoutOf(s)] });
   if (s.kind === "git") {
     rows.push({ key: "ref", name: L.ref, value: s.ref ?? L.defaultRef });
@@ -39,7 +38,7 @@ function rowsOf(
         : L.noToken,
     });
   }
-  if (s.kind !== "directory") {
+  if (isStored(s)) {
     rows.push({
       key: "version",
       name: s.kind === "git" ? L.commit : L.content,
