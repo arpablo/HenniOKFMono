@@ -9,7 +9,7 @@ The newest state stands first. The list of all entries is in
 The contents beside a page went back to their beginning with every page, so
 that a page far down a long list was out of view. `ReadingLayout` now keeps
 their place and brings the current page into view, in the column and in the
-drawer (determination KN). Tested in `apps/bundle-viewer/e2e/reading-tools.spec.ts`.
+drawer (determination KO). Tested in `apps/bundle-viewer/e2e/reading-tools.spec.ts`.
 
 ## 2026-12-22: a page opens with less work
 
