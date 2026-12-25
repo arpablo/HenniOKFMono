@@ -4,7 +4,13 @@ import { pipeline } from "node:stream/promises";
 import { zipFiles } from "@okfmono/okf/zip-writer";
 import { type BundleFormat, SERVICE_INTERFACE } from "@okfmono/okf-sources/service-list";
 import { type Converter, ProducerError } from "./converter.ts";
-import { type PreparedBundle, type Production, contentOf, produce } from "./produce.ts";
+import {
+  type PreparedBundle,
+  type ProduceOptions,
+  type Production,
+  contentOf,
+  produce,
+} from "./produce.ts";
 import type { OpenedSource } from "./source.ts";
 
 /**
@@ -20,11 +26,10 @@ import type { OpenedSource } from "./source.ts";
 
 export const LIST_PATH = "/okf/bundles";
 
-export type ServeOptions = {
+export type ServeOptions = ProduceOptions & {
   converter: Converter;
   /** Opens the source in its newest state. */
   open: () => Promise<OpenedSource>;
-  author?: string | null;
   format?: BundleFormat;
   /** The token every request must carry, or null for none. */
   token?: string | null;
@@ -57,7 +62,7 @@ export function createService(options: ServeOptions): Service {
   async function look(): Promise<void> {
     const source = await options.open();
     if (current?.source === source.version) return;
-    const production = await produce(converter, source, { author: options.author });
+    const production = await produce(converter, source, options);
     for (const b of production.bundles) {
       const before = (kept.get(b.id) ?? []).filter((k) => k.version !== b.version);
       kept.set(b.id, [b, ...before].slice(0, KEPT));

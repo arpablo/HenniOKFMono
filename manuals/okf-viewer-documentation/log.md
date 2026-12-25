@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-25
+* **Update**: a converter turns a vault of Obsidian into a bundle, as a web service or into a Git repository. [Compared with Obsidian](publishing/compared-with-obsidian.md) says how.
 * **Update**: `npm run check-source` checks a web service before an admin adds it. [Sources](admins/sources.md) says how.
 * **Update**: a web service can be a source. It lists its bundles with a version for each, and its new bundles are seen by the admins only until an admin releases them. [Sources](admins/sources.md), [Who sees what](admins/who-sees-what.md), [Configuration](getting-started/configuration.md), [Settings](getting-started/settings.md) and [Sources and updates](publishing/sources-and-updates.md) say so.
 * **Update**: a bundle without a cover shows two letters of its title over a standard picture of the layout. [Folders](admins/folders.md) and [Finding and reading](guests/reading.md) say so.

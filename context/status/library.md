@@ -4,13 +4,21 @@ What exists and since when, on sources, folders, the library file and its seed, 
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-25: a converter for Obsidian
+
+`apps/obsidian-okf` turns a vault into one bundle (`npm run obsidian`), with
+`serve`, `publish` and `ids`, and an example vault. It was read by a running
+viewer as a web service. Not converted: Canvas, Bases, Excalidraw, blocks of
+plugins, formulas, links to a single paragraph, the size of an image, and
+single line breaks, which Obsidian shows and Markdown does not. The guide
+bundle on the interface is open. Decision 144, determination KP.
+
 ## 2026-12-25: a framework for converters, and the check of a web service
 
 `@okfmono/okf-producer` holds what every converter to OKF needs besides its
 format: opening a folder or a Git repository, the versions, `serve` as a
 web service, `publish` into a folder or a repository, and the command line
-for both. `npm run check-source -- <address>` checks a service. No
-converter uses it yet: the one for Obsidian and the guide are open. Git
+for both. `npm run check-source -- <address>` checks a service. Git
 targets are tested over `file:` only, not against a host with a token.
 `/about` no longer names hidden bundles of a folder to readers. Decision
 144, determination KN.

@@ -9,7 +9,8 @@ generated: { by: claude-code/2.1.358, at: "2026-12-25T16:00:00Z" }
 `@okfmono/okf-producer` runs a converter that turns another format into OKF.
 The converter only says how a file becomes a page. The package opens the
 source, delivers the bundles to a viewer or writes them into a repository.
-The tutorial does not use it.
+The tutorial does not use it. The converter for Obsidian in
+`apps/obsidian-okf` is an example.
 
 # Modules
 

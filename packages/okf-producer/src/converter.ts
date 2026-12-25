@@ -18,6 +18,8 @@ export type SourceFile = {
 
 /** The source as a converter reads it; hidden and excluded files and links are not in it. */
 export type SourceFiles = {
+  /** What the source is called: the name of its folder or of its repository. */
+  name: string;
   files: readonly SourceFile[];
   /** Whether it holds a file of this path. */
   has: (path: string) => boolean;
@@ -42,6 +44,9 @@ export type ProducedBundle = {
 export type ConverterOptions = {
   /** Who wrote the source, for `generated.by` as OKF names an actor; null when not given. */
   author: string | null;
+  /** The id and the title of the bundle, for a converter that makes one; null when not given. */
+  id: string | null;
+  title: string | null;
   /** Names what could not be converted; `file` is a path of the source. */
   report: (text: string, file?: string) => void;
 };
