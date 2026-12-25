@@ -66,6 +66,7 @@ topic, and its row at the top of the list below.
 | Date | Entry | File |
 | --- | --- | --- |
 | 2026-12-25 | fonts, a picture for bundles and a frame in a layout | [look](status/look.md) |
+| 2026-12-25 | a gallery of famous paintings | [documents](status/documents.md) |
 | 2026-12-25 | a bundle on changing the viewer in its code | [documents](status/documents.md) |
 | 2026-12-24 | a guide, a template and a skill for layouts, step 4 of 4 | [look](status/look.md) |
 | 2026-12-24 | Playground and Rhino in their folders, step 3 of 4 | [look](status/look.md) |

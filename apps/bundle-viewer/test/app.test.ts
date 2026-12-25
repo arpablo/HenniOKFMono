@@ -790,7 +790,7 @@ describe("the folders in the data directory", () => {
 
 // Reading every example bundle takes seconds on a slow machine.
 describe("the examples", { timeout: 30_000 }, () => {
-  it("are one library of twenty-four bundles in five folders, the bundles of the repository among them", async () => {
+  it("are one library of twenty-five bundles in six folders, the bundles of the repository among them", async () => {
     process.env.OKF_LIBRARY = path.join(__dirname, "../../../examples/library.json");
     process.env.OKF_DATA = tempDir("bundle-viewer-examples");
     const state = await currentLibrary();
@@ -811,6 +811,7 @@ describe("the examples", { timeout: 30_000 }, () => {
       "fina-s2-scp-de",
       "fina-scp-combined",
       "introducing-okf-viewer",
+      "my-virtual-gallery",
       "okf-acme-retail",
       "okf-crypto-bitcoin",
       "okf-ga4",

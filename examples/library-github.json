@@ -53,6 +53,11 @@
       ]
     },
     {
+      "id": "art",
+      "name": "Art",
+      "bundles": ["my-virtual-gallery"]
+    },
+    {
       "id": "faulty-bundles",
       "name": "Faulty bundles",
       "bundles": [
