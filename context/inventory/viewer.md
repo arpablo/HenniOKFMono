@@ -60,7 +60,7 @@
 | `src/lib/tag-scope.ts` | the scope of a tag page (bundle, folder or all): `TagScope`, `tagScope` |
 | `src/lib/search-scope.ts` | the folders and bundles of a search from an address, and the choices for `ScopePicker`: `Scope`, `readScope`, `scopeOptions` |
 | `src/i18n/en.ts`, `de.ts`, `server.ts` | the texts and the language: `en`, `Texts`, `de`, `LOCALE_COOKIE`, `localeOf`, `getLocale`, `getTexts`, `texts` |
-| `src/components/tiles.tsx` | `folderExtent`, `contentsText`, `CoverPiece`, `pieceOf`, `Cover` (the image of a bundle or its drawn cover), `FolderGrid`, `BundleGrid` (the tiles of the start page and of a folder page) |
+| `src/components/tiles.tsx` | `folderExtent`, `contentsText`, `CoverPiece`, `pieceOf`, `Cover` (the image of a bundle, or its initials over the picture `bundle-tile` or a drawn ground), `FolderGrid`, `BundleGrid` (the tiles of the start page and of a folder page) |
 | `src/components/bundle-home.tsx` | `BundleHome`, the start page of a bundle: the path through its folders, the button that features it for the admin, the head beside the cover, the contents as chapters, maps, comments and plugins, and the column with its numbers, search and views |
 | `src/components/feature-toggle.tsx` | `FeatureToggle`, the button of the admin on the start page of a bundle that features it on the home page (client) |
 | `src/components/reading-page.tsx` | `ReadingPage` in `ReadingLayout`, with the bar of the bundle (its title leading to its start page, the choice of maps) and its folders above the contents, the type and the tags of a page under its title, one row with every action of the page, and a place for the comments |
@@ -108,7 +108,7 @@ standard, whose tokens stand in `variants.css` of `@okfmono/okf-styles`.
 layout may address (`STANDARD_LAYOUT`, `LAYOUT_PLACES`, `LayoutPlace`,
 `ViewerLayout`, `LAYOUT_CLASSES`, `LAYOUT_PICTURE_CLASSES`),
 `scripts/layout-check.ts` the check of the folders (`checkLayouts`,
-`sheetFaults`, `signalColours`, `CheckedLayouts`, `PICTURE_LIMIT`).
+`sheetFaults`, `signalColours`, `CheckedLayouts`, `PICTURE_LIMIT`, `FONT_LIMIT`).
 `scripts/layout-files.ts` (`layoutFiles`, `layoutSheet`) gives the two
 files that `npm run layouts` writes: `src/lib/layout-files.ts` and
 `src/app/layouts.css`, the imports of the rules and the tokens of each

@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-25
+* **Update**: a bundle without a cover shows two letters of its title over a standard picture of the layout. [Folders](admins/folders.md) and [Finding and reading](guests/reading.md) say so.
 * **Update**: [Layout and style](admins/layout.md) names the bundle that shows how to make a layout.
 
 ## 2026-12-24

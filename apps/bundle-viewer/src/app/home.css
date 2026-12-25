@@ -131,6 +131,28 @@
     line-height: 1;
     letter-spacing: -0.04em;
   }
+  /* Over the picture of the layout the initials stand in the colour of a
+     title, on a veil in the colour of the page. */
+  .okf-cover__art:has(> .okf-picture) {
+    background: var(--color-okf-surface);
+  }
+  .okf-cover__art > .okf-picture {
+    position: absolute;
+    inset: 0;
+  }
+  .okf-cover__art > .okf-picture + span {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    height: 100%;
+    color: var(--color-okf-ink);
+    background: radial-gradient(
+      90% 100% at 0% 100%,
+      color-mix(in srgb, var(--color-okf-canvas) 88%, transparent),
+      transparent
+    );
+  }
   .okf-cover__art[data-tone="1"] {
     --art-ground: var(--color-okf-accent);
     --art-glow: color-mix(in oklab, var(--color-okf-accent) 45%, white);
@@ -470,5 +492,54 @@
   .okf-tool-icon .okf-icon {
     width: 1rem;
     height: 1rem;
+  }
+}
+
+/*
+ * The frame a layout puts around the tiles (`frame` in its `layout.json`):
+ * around the picture, or around the whole tile. It stands outside the layers,
+ * since it takes the place of the fine lines a tile of the settings draws
+ * with utilities.
+ */
+:root[data-tile-frame="picture"] .okf-tile .okf-cover,
+:root[data-tile-frame="picture"] .okf-settings-tile__picture,
+:root[data-tile-frame="tile"] .okf-tile,
+:root[data-tile-frame="tile"] .okf-settings-tile {
+  border: var(--okf-frame-width) solid var(--okf-frame-color);
+  border-radius: var(--okf-frame-radius);
+  padding: var(--okf-frame-mat);
+  background: var(--okf-frame-mat-color);
+  box-shadow: var(--okf-frame-shadow);
+}
+/* A picture that grows under the pointer would cover the mat. */
+:root[data-tile-frame="picture"] .okf-tile:hover .okf-cover > * {
+  transform: none;
+}
+:root[data-tile-frame="picture"] .okf-settings-tile {
+  overflow: visible;
+  border-color: transparent;
+  background: none;
+}
+:root[data-tile-frame="tile"] .okf-tile {
+  height: 100%;
+  padding-bottom: calc(var(--okf-frame-mat) + 0.75rem);
+}
+:root[data-tile-frame="tile"] .okf-tile .okf-cover {
+  border-radius: max(0px, var(--okf-frame-radius) - var(--okf-frame-width));
+}
+:root[data-tile-frame="tile"] .okf-settings-tile__picture {
+  border: 0;
+}
+/* Without its lines the text of a setting stands flush with the frame above it. */
+@media (width >= 48rem) {
+  :root[data-tile-frame="picture"] .okf-settings-tile > :last-child {
+    padding-inline: 0;
+  }
+}
+/* On a narrow screen the picture of a setting is small, and its frame with it. */
+@media (width < 48rem) {
+  :root[data-tile-frame="picture"] .okf-settings-tile__picture {
+    border-width: min(var(--okf-frame-width), 4px);
+    padding: min(var(--okf-frame-mat), 4px);
   }
 }

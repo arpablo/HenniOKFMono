@@ -3,7 +3,7 @@ import { type LayoutManifest, layoutManifest } from "@okfmono/okf-styles/layout"
 /**
  * What the viewer offers a layout: the places for its pictures and the
  * classes its style sheet may address. A layout is a folder under
- * `layouts/` with `layout.json`, and optionally `layout.css` and `images/`;
+ * `layouts/` with `layout.json`, and optionally `layout.css`, `images/` and `fonts/`;
  * `okf` is the standard every other one inherits from. The contract itself
  * stands in `@okfmono/okf-styles/layout`, the check of the folders in
  * `scripts/layout-check.ts`.
@@ -23,6 +23,8 @@ export const LAYOUT_PLACES = {
   "library-head": {},
   /** The tile of a folder without an image of its own; always a picture (decision 97). */
   "folder-tile": { filled: true },
+  /** The tile and the head of a bundle without a cover, below its initials; empty, a drawn cover. */
+  "bundle-tile": {},
   /** The head of a folder page. */
   "folder-head": {},
   /** The start page of a bundle without pages. */
@@ -84,6 +86,8 @@ export const LAYOUT_CLASSES = [
   // Tiles and covers.
   "okf-cover",
   "okf-cover__art",
+  "okf-settings-tile",
+  "okf-settings-tile__picture",
   "okf-tile",
   "okf-tile__title",
   // The heads.

@@ -3,7 +3,7 @@ type: Guide
 title: What a layout can change
 description: The parts of a layout, what it takes from OKF, and when the editor in the browser is enough.
 tags: [layouts, theming, getting-started]
-generated: { by: claude-code/2.1.356, at: "2026-12-25T10:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T11:30:00Z" }
 ---
 
 # Do you need a layout?
@@ -13,7 +13,7 @@ The viewer has two ways to a look of your own. Try the easier one first.
 | You want | Take |
 | --- | --- |
 | other colours, fonts, corners and badges, your name in the header | the editor in the browser |
-| pictures of your own, or tiles and heads in another form | a layout in the code |
+| pictures and font files of your own, a frame around the tiles, or heads in another form | a layout in the code |
 
 An admin finds the editor behind the gear, under **Layout** and then
 **Customize the layout**. It needs no code. The rest of this section is about
@@ -29,6 +29,7 @@ apps/bundle-viewer/layouts/harbour/
   layout.json     the name, the colours, the fonts and the measures
   layout.css      rules for what a value cannot express
   images/         the pictures
+  fonts/          font files, if the layout brings its own
 ```
 
 Only `layout.json` is needed. A layout holds no program code, so it cannot
@@ -51,12 +52,15 @@ like OKF, and one with a single new colour works too.
 - **The safety messages.** Their colours are fixed, so that a warning looks
   like a warning everywhere. They need a light ground, and therefore a layout
   with dark pages is not possible. A dark header is.
-- **The fonts.** Inter, Space Grotesk and JetBrains Mono come with the viewer.
-  Other fonts of the list, such as Georgia, have to be on the computer of the
-  reader. Where one is missing, a similar one stands in. You cannot add a font
-  file.
 - **The images of folders and bundles.** The image that someone set for a
-  folder wins over the picture of the layout. A bundle keeps its cover.
+  folder, and the cover of a bundle, win over the pictures of the layout.
+
+# Fonts and tiles
+
+A layout can bring any font whose licence allows it, as
+[Bring your own font](fonts.md) shows. Its standard pictures for folders and bundles and a frame
+around the tiles are told in
+[Tiles, their pictures and frames](tiles-and-frames.md).
 
 # Choose your way
 

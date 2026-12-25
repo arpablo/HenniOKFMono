@@ -43,10 +43,10 @@ function SettingsTile({ title, text, href, place }: Tile) {
     <Link
       href={href}
       data-settings-tile
-      className="group flex h-full flex-row overflow-hidden rounded-okf border border-okf-line bg-okf-canvas transition hover:border-okf-accent md:flex-col"
+      className="okf-settings-tile group flex h-full flex-row overflow-hidden rounded-okf border border-okf-line bg-okf-canvas transition hover:border-okf-accent md:flex-col"
     >
       {/* A small photo at the left on a narrow screen, the wide one on top from md. */}
-      <div className="w-24 shrink-0 self-stretch overflow-hidden border-r border-okf-line bg-okf-surface md:aspect-[3/2] md:w-auto md:self-auto md:border-r-0 md:border-b">
+      <div className="okf-settings-tile__picture w-24 shrink-0 self-stretch overflow-hidden border-r border-okf-line bg-okf-surface md:aspect-[3/2] md:w-auto md:self-auto md:border-r-0 md:border-b">
         {/* Decoration: the title names the target. */}
         <LayoutImage place={place} className="h-full w-full object-cover" />
       </div>

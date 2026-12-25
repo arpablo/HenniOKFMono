@@ -14,8 +14,8 @@ import { LayoutImage } from "./layout-image";
  * image 3:2, the kind, the name, a short accent rule, the description and
  * the extent. A folder shows the image the admin set for it, else the
  * photo of a folder, and never anything else (decision 97). A bundle
- * shows its cover image, else a drawn cover with its initials. The image
- * is decoration, the name names the tile.
+ * shows its cover image, else its initials over the picture of the layout
+ * for bundles. The image is decoration, the name names the tile.
  */
 
 const plural = (n: number, one: string, many: string) => (n === 1 ? one : format(many, { n }));
@@ -68,11 +68,15 @@ function CoverImage({ src }: { src: string }) {
   return <img src={src} alt="" loading="lazy" className="okf-cover__image" />;
 }
 
-/** One cover: the image, or the drawn cover with the initials of the title. */
+/**
+ * One cover: the image, or the initials of the title over the picture of the
+ * layout for bundles, or over a drawn ground where the layout has none.
+ */
 export function Cover({ piece }: { piece: CoverPiece }) {
   if (piece.image) return <CoverImage src={piece.image} />;
   return (
     <span className="okf-cover__art" data-tone={tone(piece.key)} aria-hidden="true">
+      <LayoutImage place="bundle-tile" loading="lazy" className="okf-cover__image" />
       <span>{initials(piece.title)}</span>
     </span>
   );

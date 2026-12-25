@@ -2,6 +2,7 @@
 import type { StaticImageData } from "next/image";
 import okf0 from "../../layouts/okf/layout.json";
 import okf0AgentsWebp from "../../layouts/okf/images/agents.webp";
+import okf0BundleWebp from "../../layouts/okf/images/bundle.webp";
 import okf0EndWebp from "../../layouts/okf/images/end.webp";
 import okf0FolderWebp from "../../layouts/okf/images/folder.webp";
 import okf0FoldersWebp from "../../layouts/okf/images/folders.webp";
@@ -57,6 +58,7 @@ export const LAYOUT_FILES: Record<
     manifest: okf0,
     pictures: {
       "agents.webp": okf0AgentsWebp,
+      "bundle.webp": okf0BundleWebp,
       "end.webp": okf0EndWebp,
       "folder.webp": okf0FolderWebp,
       "folders.webp": okf0FoldersWebp,

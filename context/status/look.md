@@ -4,6 +4,16 @@ What exists and since when, on style variants, layouts, the start page of a bund
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-25: fonts, a picture for bundles and a frame in a layout
+
+A layout brings its own fonts in `fonts/` (`ownFonts`), a picture for
+bundles without a cover (`bundle-tile`) and a frame around the tiles
+(`frame`), all in `layout.json` (decision 142, determination KJ). OKF has a
+picture for bundles, Playground and Rhino keep their drawn covers. No
+shipped layout brings a font or a frame. Both were tried with a layout made
+for the purpose, whose pictures stand in `manuals/enhance-okf-viewer`. Not
+looked at in Safari.
+
 ## 2026-12-24: a guide, a template and a skill for layouts, step 4 of 4
 
 `npm run new-layout -- <id> "<Name>"` begins a layout as a copy of

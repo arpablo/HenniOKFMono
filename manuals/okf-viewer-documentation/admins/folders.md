@@ -3,7 +3,7 @@ type: Guide
 title: Folders
 description: Sorting bundles into folders with descriptions and cover images.
 tags: [admins, folders, library]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T11:30:00Z" }
 ---
 
 # Shelves for your bundles
@@ -43,8 +43,8 @@ The description stands on the tile and on the page of the folder. Without
 one the tile names what is inside.
 
 A folder without a cover image shows the photo of a folder. A bundle
-shows the first image of its cover page, or a drawn cover with its
-initials.
+shows the first image of its cover page. Without one it shows two letters of
+its title, over the picture of the layout or a coloured ground.
 
 # Folders in the start configuration
 

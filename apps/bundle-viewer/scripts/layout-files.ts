@@ -4,6 +4,8 @@ import {
   LAYOUT_HEADER_COLOURS,
   type LayoutHeaderColour,
   type LayoutManifest,
+  FONT_SUBSETS,
+  layoutFontFamily,
   layoutTokens,
   resolveLayout,
 } from "@okfmono/okf-styles/layout";
@@ -62,9 +64,27 @@ ${entries.join("\n")}
   return formatted(source, "src/lib/layout-files.ts");
 }
 
+/** The `@font-face` rules of the fonts a layout brings along; a browser loads a file only when it is used. */
+function fontFaces({ id, ownFonts }: LayoutManifest): string[] {
+  return Object.entries(ownFonts ?? {}).flatMap(([key, { files }]) =>
+    files.map(({ file, weight, italic, subset }) =>
+      [
+        "@font-face {",
+        `font-family: "${layoutFontFamily(id, key)}";`,
+        `font-style: ${italic ? "italic" : "normal"};`,
+        `font-weight: ${weight};`,
+        "font-display: swap;",
+        `src: url("../../layouts/${id}/fonts/${file}") format("woff2");`,
+        ...(subset ? [`unicode-range: ${FONT_SUBSETS[subset]};`] : []),
+        "}",
+      ].join("\n"),
+    ),
+  );
+}
+
 /**
  * The source of `src/app/layouts.css`: the rules of every layout, then the
- * tokens of each. The standard is left out, since `variants.css` of
+ * fonts and the tokens of each. The standard is left out, since `variants.css` of
  * `@okfmono/okf-styles` holds it. `sheets` names the layouts with a
  * `layout.css`.
  */
@@ -84,7 +104,8 @@ export async function layoutSheet(
       }
     }
     const lines = Object.entries(tokens).map(([name, value]) => `${name}: ${value};`);
-    return `/* ${layout.name} */\n[data-style="${layout.id}"] {\n${lines.join("\n")}\n}`;
+    const faces = fontFaces(layout).map((face) => `${face}\n\n`);
+    return `/* ${layout.name} */\n${faces.join("")}[data-style="${layout.id}"] {\n${lines.join("\n")}\n}`;
   });
   const source = `/* Written by \`npm run layouts\` from the folders under \`layouts/\`. Do not edit. */
 ${others
