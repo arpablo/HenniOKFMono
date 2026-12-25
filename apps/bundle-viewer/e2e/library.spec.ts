@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { type Page, expect, test } from "@playwright/test";
+import { AS_ADMIN } from "./accounts";
 
 /** Every page passes axe with the rules of WCAG 2.1 AA. */
 async function accessible(page: Page) {
@@ -557,6 +558,7 @@ test.describe("search", () => {
 test.describe("about the library", () => {
   test("names bundles, errors of the file and sources without server paths", async ({
     page,
+    browser,
   }) => {
     await page.goto("/about");
     // A guest cannot read the sources anew.
@@ -564,8 +566,13 @@ test.describe("about the library", () => {
     const table = page.getByRole("table", { name: "The bundles" });
     await expect(table.getByRole("row")).toHaveCount(5);
     await expect(page.getByText('The folder "Bad Id" is invalid')).toBeVisible();
-    // It might be a hidden one: only an admin learns of it (`visibility.spec.ts`).
+    // It might be a hidden one: only an admin learns of it.
     await expect(page.locator("body")).not.toContainText("no-such-bundle");
+    const admin = await browser.newContext({ storageState: AS_ADMIN });
+    const about = await admin.newPage();
+    await about.goto("/about");
+    await expect(about.getByText("Garden: no-such-bundle")).toBeVisible();
+    await admin.close();
     await expect(page.locator(".okf-source-state")).toHaveCount(3);
     await expect(page.locator("body")).not.toContainText("/e2e/library");
     await expect(page.locator("body")).not.toContainText("/packages/okf");

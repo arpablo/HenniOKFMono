@@ -139,8 +139,6 @@ test.describe("as an admin", () => {
       expect(about).not.toContain(BUNDLE);
       await context.close();
     }
-    await page.goto("/about");
-    await expect(page.getByText("Garden: no-such-bundle")).toBeVisible();
   });
 
   test("leaves the level to the settings, not the start page", async ({ page }) => {
