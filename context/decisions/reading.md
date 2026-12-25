@@ -287,3 +287,10 @@ On 2026-12-08, confirmed with decision 47:
   accounts database are no longer written or read, and nothing deletes
   them. The table keeps its check on the kind, so that an existing
   database needs no migration. A later cleanup can delete them.
+- **KN. How the contents keep the current page in view** (2026-12-25,
+  unconfirmed; the user asked that the chosen page be visible).
+  `ReadingLayout` keeps how far the contents were scrolled in the module,
+  per bundle, since every page mounts the view anew. When the current page
+  is then out of view, it comes to the middle. The same runs when the
+  drawer opens. Once the reader scrolls the contents himself, they stay
+  where he put them until the next page.

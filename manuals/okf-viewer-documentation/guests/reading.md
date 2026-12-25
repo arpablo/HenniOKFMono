@@ -3,7 +3,7 @@ type: Guide
 title: Finding and reading
 description: The start page, folders, the start page of a bundle, a page with its panel, the phone and the two languages.
 tags: [guests, reading, start-page, folders, page-details]
-generated: { by: claude-code/2.1.358, at: "2026-12-25T11:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T16:10:00Z" }
 ---
 
 # The start page
@@ -61,7 +61,8 @@ Here is where you spend most of your time.
 ![A page with the contents on the left, the type and tags below the title, and the badge Unverified](../images/reading-page.png)
 
 - **On the left** stands the table of contents. Only the section of the
-  current page is open. The column folds to a narrow strip when you want
+  current page is open, and the current page is always in view when you
+  move to another one, however long the list is. The column folds to a narrow strip when you want
   more room, and the browser remembers that.
 - **In the middle** comes the page. A breadcrumb leads back through
   bundle, folders and library. Then the title, the type and the tags in

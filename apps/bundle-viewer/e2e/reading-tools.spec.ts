@@ -19,6 +19,32 @@ test("the keyboard search returns the focus, and there is no reading mode", asyn
   await page.getByRole("button", { name: "collapse" }).click();
   await expect(page.getByRole("navigation", { name: "Contents" })).toBeHidden();
 });
+test("the current page stays in view in the contents", async ({ page }) => {
+  // A window too low for the contents of the bundle.
+  await page.setViewportSize({ width: 1280, height: 320 });
+  const contents = page.locator("aside").getByRole("navigation", { name: "Contents" });
+  const current = contents.locator('[aria-current="page"]');
+  const read = "/bundles/okf-acme-retail/read";
+  // Opened by its address.
+  await page.goto(`${read}/policies/margin-standard`);
+  await expect(current).toHaveAttribute("href", `${read}/policies/margin-standard`);
+  await expect(current).toBeInViewport({ ratio: 1 });
+  // Chosen in the contents: they do not go back to their beginning.
+  const next = contents.locator(`a[href="${read}/policies/revenue-recognition"]`);
+  await next.click();
+  await page.waitForURL(`**${read}/policies/revenue-recognition`);
+  await expect(current).toHaveAttribute("href", `${read}/policies/revenue-recognition`);
+  await expect(current).toBeInViewport({ ratio: 1 });
+  const scrolled = () =>
+    contents.evaluate((nav) => nav.closest<HTMLElement>(".fixed")!.scrollTop);
+  expect(await scrolled()).toBeGreaterThan(0);
+  // The window itself stays at the top of the page.
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  // In the drawer of a narrow screen too.
+  await page.setViewportSize({ width: 390, height: 320 });
+  await page.getByRole("button", { name: "Contents" }).click();
+  await expect(page.locator('#reading-toc [aria-current="page"]')).toBeInViewport({ ratio: 1 });
+});
 test("on a narrow screen the header and the reading bar leave on the way down", async ({
   page,
 }) => {
