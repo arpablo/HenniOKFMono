@@ -330,7 +330,12 @@ export const okfDe: OkfLabels = {
   sources: {
     title: "Quellen",
     heading: "{kind} {id}",
-    kind: { directory: "Verzeichnis", zip: "Zip-Datei", git: "Git-Repository" },
+    kind: {
+      directory: "Verzeichnis",
+      zip: "Zip-Datei",
+      git: "Git-Repository",
+      service: "Webdienst",
+    },
     holds: "Enthält",
     layout: { bundle: "ein Bundle", collection: "ein Bundle je Ordner" },
     directory: "Verzeichnis",
@@ -346,6 +351,8 @@ export const okfDe: OkfLabels = {
     noToken: "keines, geholt ohne Zugangsdaten",
     commit: "Commit",
     content: "Inhalt",
+    producer: "Erzeugt von",
+    changedAt: "geändert {at}",
     fetchedAt: "Geholt",
     notFetched: "noch nicht geholt",
     bundles: "Bundles",
@@ -886,15 +893,19 @@ export const okfDe: OkfLabels = {
   },
   sourceSettings: {
     title: "Quellen",
-    text: "Die Bündel der Bibliothek kommen aus diesen Quellen. Der Admin legt hier Git-Quellen an und ändert sie; ein Verzeichnis oder eine Zip-Datei auf dem Server legt fest, wer die Anwendung betreibt, und kann hier nur gelöscht werden. Eine Änderung wirkt mit dem nächsten Lesen der Quellen. Ein Token wird hier nie eingegeben: Es steht in der Umgebung des Dienstes, diese Seite kennt nur den Namen seiner Variable.",
+    text: "Die Bündel der Bibliothek kommen aus diesen Quellen. Der Admin legt hier Git-Quellen und Webdienste an und ändert sie; ein Verzeichnis oder eine Zip-Datei auf dem Server legt fest, wer die Anwendung betreibt, und kann hier nur gelöscht werden. Eine Änderung wirkt mit dem nächsten Lesen der Quellen. Ein Token wird hier nie eingegeben: Es steht in der Umgebung des Dienstes, diese Seite kennt nur den Namen seiner Variable.",
     list: "Die Quellen",
     none: "Noch keine Quelle.",
     create: "Neue Git-Quelle",
+    createService: "Neuer Webdienst",
+    serviceText:
+      "Ein Webdienst liefert über HTTP eine Liste von OKF-Bündeln und die Bündel selbst. Neue Bündel sehen nur Admins, bis du sie auf der Seite Sichtbarkeit freigibst.",
     id: "Kennung",
     idHint:
       "Kleinbuchstaben, Ziffern und Bindestriche, höchstens 40 Zeichen. Sie ändert sich nie.",
     url: "Adresse des Repositorys",
     urlHint: "https:// oder http://, ohne Benutzer, Passwort oder Token.",
+    serviceUrl: "Adresse der Bündel-Liste",
     ref: "Branch oder Tag",
     refHint: "Leer: der Standard-Branch.",
     path: "Pfad im Repository",

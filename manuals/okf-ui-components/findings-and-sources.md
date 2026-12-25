@@ -3,7 +3,7 @@ type: Reference
 title: Findings, sources and status
 description: "The components that show what the reading core found in a bundle, which sources an application reads and the state of an instance, with the button that reads the bundles anew."
 tags: [components, findings, sources, status, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T17:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-25T15:35:00Z" }
 ---
 
 # Findings
@@ -31,7 +31,8 @@ server.
 **`SourceList`** (`sources.tsx`) shows the sources of an application and
 what was read from each. It names the kind, where the source lies, the
 layout, the ref and path of a repository, the fetched state, the bundles
-and the last error. Of a token variable it shows the name and whether it
+and the last error. For a web service it also names the program that
+produced the bundles and the version of each bundle. Of a token variable it shows the name and whether it
 is set, never its value. It takes `results`, `locale`, `tokenSet` and `t`.
 
 The admin changes the sources with `SourceManager`

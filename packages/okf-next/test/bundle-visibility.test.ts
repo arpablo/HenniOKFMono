@@ -12,6 +12,7 @@ import {
   asVisitor,
   configureVisibility,
   defaultLevel,
+  holdBack,
   installAudience,
   isStrict,
   levelIn,
@@ -174,6 +175,41 @@ describe("settling a file from before `admin` was the default", () => {
     // Settled: a later start with an earlier library changes nothing.
     settleVisibility(dirs, true);
     expect(readVisibility().size).toBe(0);
+  });
+});
+
+describe("holding a bundle back", () => {
+  const file = () => path.join(data, VISIBILITY_FILE);
+  const seenBy = (directory: string) => scopeOf(null)!({ directory } as never);
+
+  it("leaves a new bundle with the admins, and a level that was set as it is", () => {
+    settleVisibility([], false);
+    setVisibility(new Map([[visibilityKey("notes/open"), "everyone"]]));
+    // A request that began before the bundle arrived does not see it either.
+    const before = scopeOf(null)!;
+    holdBack(["notes/open", "notes/new"]);
+    expect(before({ directory: "notes/new" } as never)).toBe(false);
+    expect(seenBy("notes/new")).toBe(false);
+    expect(seenBy("notes/open")).toBe(true);
+    expect(levelIn(readVisibility(), "notes/new")).toBe("admin");
+    // It stands in the file, so it also holds after a restart, until it is released.
+    configureVisibility(data);
+    expect(seenBy("notes/new")).toBe(false);
+    setVisibility(new Map([[visibilityKey("notes/new"), "everyone"]]));
+    holdBack(["notes/open", "notes/new"]);
+    expect(seenBy("notes/new")).toBe(true);
+  });
+
+  it("holds while the file is settled, and does not overwrite a broken one", () => {
+    holdBack(["notes/new"]);
+    expect(fs.existsSync(file())).toBe(false);
+    expect(seenBy("notes/new")).toBe(false);
+    settleVisibility(["local/old", "notes/new"], true);
+    expect(levelIn(readVisibility(), "local/old")).toBe("everyone");
+    expect(levelIn(readVisibility(), "notes/new")).toBe("admin");
+    fs.writeFileSync(file(), "{");
+    holdBack(["notes/other"]);
+    expect(fs.readFileSync(file(), "utf8")).toBe("{");
   });
 });
 

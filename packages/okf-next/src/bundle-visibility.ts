@@ -19,7 +19,9 @@ import { currentVisitor } from "./session";
  * The levels stand in `visibility.json` of the data directory, keyed by the
  * hash of the source-qualified directory of a bundle, as `featured.json`
  * keys it, so that a level survives a new slug and no path of the server
- * stands in a form. When the file cannot be read, every bundle is seen by
+ * stands in a form. `holdBack()` makes an exception: a bundle it names, such
+ * as one a web service adds by itself, starts with the level `admin` in
+ * every installation, until an admin releases it. When the file cannot be read, every bundle is seen by
  * the admins only, strict or not.
  *
  * The file of version 1 named only the levels other than `everyone`, which
@@ -89,12 +91,22 @@ export function configureVisibility(
 ): void {
   fileSlot[FILE] = dataDirectory ? path.join(dataDirectory, VISIBILITY_FILE) : undefined;
   strictSlot[STRICT] = dataDirectory ? options.strict === true : undefined;
+  held().clear();
 }
 
 /** Whether the installation is strict: a new bundle stays with the admins. */
 export function visibilityStrict(): boolean {
   return strictSlot[STRICT] === true;
 }
+
+/**
+ * The keys of the bundles held back until an admin releases them. A scope
+ * asks at every bundle, so that also a request that began before a bundle
+ * arrived does not see it.
+ */
+const HELD = Symbol.for("okfmono.next.visibility.held");
+const heldSlot = globalThis as unknown as Record<symbol, Set<string> | undefined>;
+const held = () => (heldSlot[HELD] ??= new Set());
 
 /** The level of a bundle the admin has not set: `everyone`, or `admin` when strict. */
 export function defaultLevel(): VisibilityLevel {
@@ -143,7 +155,8 @@ export function readVisibility(): Map<string, VisibilityLevel> {
 
 /** The level of a bundle by its directory, from levels as `readVisibility` gives them. */
 export function levelIn(levels: ReadonlyMap<string, VisibilityLevel>, directory: string) {
-  return levels.get(visibilityKey(directory)) ?? defaultLevel();
+  const key = visibilityKey(directory);
+  return levels.get(key) ?? (held().has(key) ? "admin" : defaultLevel());
 }
 
 export class VisibilityRejected extends Error {}
@@ -179,20 +192,39 @@ export function setVisibility(changes: ReadonlyMap<string, VisibilityLevel>): vo
 }
 
 /**
+ * Holds bundles back, by their source-qualified directories: each one the
+ * file does not name gets the level `admin`. A level that was set stays,
+ * `everyone` too. The library calls it before the bundles stand in the
+ * index. A file that `settleVisibility()` has yet to bring to version 2
+ * gets the levels there; one that cannot be read shows them to the admins
+ * only and is not overwritten.
+ */
+export function holdBack(directories: readonly string[]): void {
+  if (!fileSlot[FILE]) return;
+  for (const directory of directories) held().add(visibilityKey(directory));
+  const stored = readFile();
+  if (!stored || stored.broken || stored.version < VERSION) return;
+  const missing = directories.map(visibilityKey).filter((key) => !stored.levels.has(key));
+  if (missing.length === 0) return;
+  writeLevels(new Map([...stored.levels, ...missing.map((key) => [key, "admin"] as const)]));
+}
+
+/**
  * Brings the file to version 2, once, after the library read its bundles
  * (their source-qualified directories). A file of version 1 comes from the
  * time when `everyone` was the default: each bundle it does not name gets
  * `everyone` now, so that it stays visible, strict or not. Without a file,
  * `earlier` tells whether the library was there before this start (an
  * installation from that time, whose bundles stay visible to everyone too)
- * or is new (its bundles keep the default level). A file of version 2 stays
- * as it is.
+ * or is new (its bundles keep the default level). A bundle that is held
+ * back gets `admin` either way. A file of version 2 stays as it is.
  */
 export function settleVisibility(directories: readonly string[], earlier: boolean): void {
   if (!fileSlot[FILE]) return;
   const stored = readFile();
   if (stored && stored.version >= VERSION) return;
   const levels = new Map(stored?.levels ?? []);
+  for (const key of held()) if (!levels.has(key)) levels.set(key, "admin");
   if (stored || earlier) {
     for (const directory of directories) {
       const key = visibilityKey(directory);
@@ -223,7 +255,10 @@ export function scopeOf(role: Role | null): BundleScope | null {
     : stored && stored.version < VERSION
       ? "everyone"
       : defaultLevel();
-  return (b) => roleSees(role, levels.get(visibilityKey(b.directory)) ?? fallback);
+  return (b) => {
+    const key = visibilityKey(b.directory);
+    return roleSees(role, levels.get(key) ?? (held().has(key) ? "admin" : fallback));
+  };
 }
 
 type Audience = { scope: BundleScope | null };

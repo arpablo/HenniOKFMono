@@ -38,7 +38,7 @@ On 2026-12-06:
     computer at home through a Git repository or a web server, without an
     upload into the viewer. A converter for Obsidian in `apps/` is the
     example, on a framework that further converters share. Built in steps;
-    the first is determination KL.
+    the first is determination KL, the second KM.
 
 ## Determined by Claude, confirmed
 
@@ -248,3 +248,20 @@ On 2026-12-08, confirmed with decision 47:
   are apart so that a component can ask a source without Node's `fs`.
   A version per bundle comes with the web service, the first kind that
   needs it.
+- **KM. The web service as a source** (2026-12-25, unconfirmed). Decision
+  144, its second step. The kind `service` has an address and a token
+  variable. The storage keeps one state per bundle, so `Delivery` and
+  `SourceResult` name `states` instead of one `state`, and `error` may
+  stand beside bundles that arrived. A list that breaks a rule is refused
+  as a whole; a bundle that fails keeps its last state. A version counts
+  only at the address it came from. Files whose SHA-256 the last state
+  holds are copied, not fetched. It fetches with `node:http`, not `fetch`,
+  which Next.js replaces by one that caches; no redirect is followed. The
+  limits: 100 bundles, 2 GB for all, 1 MB and 10 seconds for the list, 16 MB
+  for a list of files, and those of a zip file per bundle. `holdBack()` of
+  `bundle-visibility.ts` writes the level `admin` for a new bundle before
+  it stands in the index, also when the installation is not strict.
+  `loadLibrary()` takes the hidden bundles out of the sources too, for
+  every kind, since `/about` named them to guests. There a reader learns of
+  a failed service only that it failed, because the reason may name a
+  hidden bundle.

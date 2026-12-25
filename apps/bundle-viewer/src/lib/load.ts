@@ -12,13 +12,20 @@ export type Loaded =
 /**
  * The library as the visitor of the request sees it: a page finds its
  * account here, and the bundles the admin hid from it are left out of the
- * library, its folders and the index (`@okfmono/okf-next/bundle-visibility`).
+ * library, its sources, its folders and the index
+ * (`@okfmono/okf-next/bundle-visibility`).
  */
 export async function loadLibrary(locale = "en"): Promise<Loaded> {
   try {
     await establishAudience();
     const whole = await currentLibrary();
-    const library = { ...whole, bundles: whole.bundles.filter((b) => bundleVisible(b.slug)) };
+    const bundles = whole.bundles.filter((b) => bundleVisible(b.slug));
+    const visible = new Set(bundles.map((b) => b.directory));
+    const results = whole.results.map((r) => ({
+      ...r,
+      bundles: r.bundles.filter((b) => visible.has(b.directory)),
+    }));
+    const library = { ...whole, bundles, results };
     const tree = new FolderTree(
       library.folders,
       new Set(library.bundles.map((b) => b.slug)),

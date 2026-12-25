@@ -131,7 +131,7 @@ describe("a zip file", () => {
     expect(a.error).toBeNull();
     expect(a.bundles).toHaveLength(1);
     expect(a.bundles[0]).toMatchObject({ name: "lamp", directory: "a", source: "a" });
-    expect(a.bundles[0].location).toBe(a.state);
+    expect(a.bundles[0].location).toBe(a.states[0]);
     expect(fs.readFileSync(path.join(a.bundles[0].root, "care.md"), "utf8")).toBe(
       BUNDLE["care.md"],
     );
@@ -140,7 +140,7 @@ describe("a zip file", () => {
       base: dir,
     });
     expect(b.bundles[0].name).toBe("folded");
-    expect(b.bundles[0].location).toBe(`${b.state}/lamp-1.0`);
+    expect(b.bundles[0].location).toBe(`${b.states[0]}/lamp-1.0`);
     expect(fs.existsSync(path.join(b.bundles[0].root, "index.md"))).toBe(true);
     expect(bundleRootOf([{ id: "b", kind: "zip", file: "x" }], o)(b.bundles[0])).toBe(
       b.bundles[0].root,
@@ -156,22 +156,22 @@ describe("a zip file", () => {
     const marker = path.join(first.bundles[0].root, "marker");
     fs.writeFileSync(marker, "");
     const again = await loadSource(source, 0, o);
-    expect(again.state).toBe(first.state);
+    expect(again.states).toEqual(first.states);
     expect(fs.existsSync(marker)).toBe(true);
 
     fs.writeFileSync(file, "no zip at all");
     const broken = await loadSource(source, 0, o);
     expect(broken.error).toMatch(/^The zip file cannot be read/);
     expect(broken.findings.map((f) => f.code)).toEqual(["source-fetch"]);
-    expect(broken.state).toBe(first.state);
+    expect(broken.states).toEqual(first.states);
     expect(broken.bundles).toHaveLength(1);
 
     await zipOf(file, { ...BUNDLE, "care.md": "---\ntype: Task\ntitle: Care\n---\n\nNew.\n" });
     const changed = await loadSource(source, 0, o);
-    expect(changed.state).not.toBe(first.state);
+    expect(changed.states).not.toEqual(first.states);
     cleanUpStorage(o.storage, statesOf([changed]));
     expect(fs.readdirSync(path.join(o.storage, "lamp")).sort()).toEqual([
-      changed.state,
+      changed.states[0],
       "state.json",
     ]);
   });
@@ -231,9 +231,9 @@ describe("a Git repository", () => {
       {
         name: "lamp",
         directory: "lamp",
-        root: path.join(o.storage, "lamp", r.state!),
+        root: path.join(o.storage, "lamp", r.states[0]),
         source: "lamp",
-        location: r.state,
+        location: r.states[0],
         commit: r.version,
         rank: 0,
       },
@@ -274,7 +274,7 @@ describe("a Git repository", () => {
     const first = await loadSource(source, 0, o);
     const noRef = await loadSource({ ...source, ref: "nothing" }, 0, o);
     expect(noRef.error).toBe('There is no branch or tag "nothing" in the repository.');
-    expect(noRef.state).toBe(first.state);
+    expect(noRef.states).toEqual(first.states);
     expect(noRef.bundles).toHaveLength(1);
     const noPath = await loadSource({ ...source, id: "p", path: "missing" }, 0, o);
     expect(noPath.error).toBe('There is no path "missing" in this state.');

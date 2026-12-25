@@ -152,7 +152,8 @@ export const en = {
       "signed-in": "users, agents and admins, not guests.",
       admin: "only admins.",
     },
-    newOpen: "A new bundle is seen by everyone, until you hide it here.",
+    newOpen:
+      "A new bundle is seen by everyone, until you hide it here. One from a web service is seen by the admins only, until you release it here.",
     newStrict:
       "This installation is strict (OKF_VISIBILITY_STRICT): a new bundle is seen by the admins only, until you release it here.",
     levelLabel: "Who sees {name}",

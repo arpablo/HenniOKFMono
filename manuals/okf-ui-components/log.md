@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-25
+* **Update**: [Accounts and settings](accounts-and-settings.md) and [Findings, sources and status](findings-and-sources.md) describe the web service as a source.
 * **Update**: [Making a layout](layouts.md) describes the fonts a layout brings along (`ownFonts`), the frame of the tiles (`frame`) and the place `bundle-tile`. [Components of the viewer](viewer-components.md) says what a bundle without a cover shows.
 * **Update**: [Making a layout](layouts.md) names the bundle that leads through two whole layouts.
 

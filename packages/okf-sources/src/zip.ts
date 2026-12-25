@@ -50,7 +50,8 @@ function isSymlink(entry: yauzl.Entry): boolean {
   return madeOnUnix && ((entry.externalFileAttributes >>> 16) & S_IFMT) === S_IFLNK;
 }
 
-async function unpack(file: string, target: string, limits: ZipLimits): Promise<void> {
+/** Unpacks an archive into an existing directory; returns the size of its files. */
+export async function unpack(file: string, target: string, limits: ZipLimits): Promise<number> {
   let zip: yauzl.ZipFile;
   try {
     zip = await yauzl.openPromise(file, { lazyEntries: true });
@@ -89,6 +90,7 @@ async function unpack(file: string, target: string, limits: ZipLimits): Promise<
   } finally {
     zip.close();
   }
+  return bytes;
 }
 
 /**
@@ -152,7 +154,7 @@ function delivered(source: ZipSource, options: SourceOptions, stored: StoredStat
     version: stored.version,
     commit: null,
     fetchedAt: stored.fetchedAt,
-    state: stored.state,
+    states: [stored.state],
   };
 }
 

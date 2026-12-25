@@ -2,7 +2,8 @@ import { SLUG } from "@okfmono/okf/slug";
 
 /**
  * A source of bundles and the list of sources an application keeps. A
- * source is a directory, a zip file or a Git repository. A directory and a
+ * source is a directory, a zip file, a Git repository or a web service that
+ * delivers bundles over HTTP and names each one itself. A directory and a
  * repository hold either one bundle (`layout: "bundle"`) or several, one
  * per subdirectory (`layout: "collection"`); a zip file holds one bundle.
  * The list is plain data, as an application stores it in a JSON file; a
@@ -44,12 +45,22 @@ export type GitSource = {
   tokenVariable?: string;
 };
 
-export type Source = DirectorySource | ZipSource | GitSource;
+/** A web service, or the same answers as files on a web server (`service-list.ts`). */
+export type ServiceSource = {
+  id: string;
+  kind: "service";
+  /** The address of its list of bundles, `https://` or `http://`, without user, password or token. */
+  url: string;
+  /** The name of the environment variable that carries the access token. */
+  tokenVariable?: string;
+};
+
+export type Source = DirectorySource | ZipSource | GitSource | ServiceSource;
 export type SourceKind = Source["kind"];
 /** The source of a kind. */
 export type SourceOf<K extends SourceKind> = Extract<Source, { kind: K }>;
 
-export const SOURCE_KINDS: readonly SourceKind[] = ["directory", "zip", "git"];
+export const SOURCE_KINDS: readonly SourceKind[] = ["directory", "zip", "git", "service"];
 
 export const SOURCE_LIMITS = {
   count: 100,
@@ -59,7 +70,7 @@ export const SOURCE_LIMITS = {
   path: 1000,
 } as const;
 
-/** The schemes over which a Git source is fetched by default. */
+/** The schemes over which a Git source is fetched by default, and a web service always. */
 export const GIT_SCHEMES: readonly string[] = ["https:", "http:"];
 
 /** The prefix of a token variable by default. */
@@ -78,7 +89,7 @@ export type CheckOptions = {
 
 const REF = /^[A-Za-z0-9][A-Za-z0-9._/-]*$/;
 
-/** Whether a Git address is allowed: a scheme of the list, no credentials, no query, no fragment. */
+/** Whether the address of a source is allowed: a scheme of the list, no credentials, no query, no fragment. */
 export function urlAllowed(raw: string, schemes: readonly string[] = GIT_SCHEMES): boolean {
   let url: URL;
   try {
@@ -192,6 +203,21 @@ const KINDS: { [K in SourceKind]: KindRules<SourceOf<K>> } = {
     tokenVariable: (s) => s.tokenVariable,
     check: checkGit,
   },
+  service: {
+    fields: ["url", "tokenVariable"],
+    place: { field: "url", local: false },
+    stored: true,
+    // It names each of its bundles, even a single one.
+    layout: () => "collection",
+    tokenVariable: (s) => s.tokenVariable,
+    check(id, raw, options) {
+      const url = addressIn(raw, GIT_SCHEMES);
+      if (!url.ok) return url;
+      const token = tokenVariableIn(raw, options);
+      if (!token.ok) return token;
+      return { ok: true, source: { id, kind: "service", ...url.fields, ...token.fields } };
+    },
+  },
 };
 
 /** The rules of a source, which take a source of its kind only. */
@@ -199,16 +225,44 @@ function rulesOf(source: Source): KindRules<Source> {
   return KINDS[source.kind] as unknown as KindRules<Source>;
 }
 
+type Fields<T> = { ok: true; fields: T } | { ok: false; reason: string };
+
+/** The address of a source that is fetched. */
+function addressIn(
+  raw: Record<string, unknown>,
+  schemes: readonly string[],
+): Fields<{ url: string }> {
+  const url = text(raw.url);
+  if (!url || url.length > SOURCE_LIMITS.url || !urlAllowed(url, schemes)) {
+    const named = schemes.map((s) => `${s}//`).join(" or ");
+    return fail(`url: starts with ${named} and holds neither user nor password nor token.`);
+  }
+  return { ok: true, fields: { url } };
+}
+
+/** The token variable of a source that is fetched, when it names one. */
+function tokenVariableIn(
+  raw: Record<string, unknown>,
+  options: CheckOptions,
+): Fields<{ tokenVariable?: string }> {
+  const tokenVariable = optional(raw.tokenVariable);
+  const prefix = options.tokenPrefix ?? TOKEN_PREFIX;
+  if (tokenVariable === undefined) return { ok: true, fields: {} };
+  if (!tokenVariablePattern(prefix).test(tokenVariable)) {
+    return fail(
+      `tokenVariable: starts with ${prefix}, then uppercase letters, digits and underscores.`,
+    );
+  }
+  return { ok: true, fields: { tokenVariable } };
+}
+
 function checkGit(
   id: string,
   raw: Record<string, unknown>,
   options: CheckOptions,
 ): { ok: true; source: GitSource } | { ok: false; reason: string } {
-  const url = text(raw.url);
-  if (!url || url.length > SOURCE_LIMITS.url || !urlAllowed(url, options.schemes)) {
-    const schemes = (options.schemes ?? GIT_SCHEMES).map((s) => `${s}//`).join(" or ");
-    return fail(`url: starts with ${schemes} and holds neither user nor password nor token.`);
-  }
+  const url = addressIn(raw, options.schemes ?? GIT_SCHEMES);
+  if (!url.ok) return url;
   const ref = optional(raw.ref);
   if (ref !== undefined && !refAllowed(ref)) return fail("ref: the name of a branch or tag.");
   const p = optional(
@@ -219,23 +273,18 @@ function checkGit(
   }
   const layout = layoutIn(raw);
   if (!layout) return fail(layoutFault);
-  const tokenVariable = optional(raw.tokenVariable);
-  const prefix = options.tokenPrefix ?? TOKEN_PREFIX;
-  if (tokenVariable !== undefined && !tokenVariablePattern(prefix).test(tokenVariable)) {
-    return fail(
-      `tokenVariable: starts with ${prefix}, then uppercase letters, digits and underscores.`,
-    );
-  }
+  const token = tokenVariableIn(raw, options);
+  if (!token.ok) return token;
   return {
     ok: true,
     source: {
       id,
       kind: "git",
-      url,
+      ...url.fields,
       ...(ref ? { ref } : {}),
       ...(p ? { path: p } : {}),
       layout,
-      ...(tokenVariable ? { tokenVariable } : {}),
+      ...token.fields,
     },
   };
 }

@@ -33,8 +33,8 @@ introduce it, two specifications, the reference of the UI components, a tutorial
 An npm workspace of TypeScript packages for applications that work with
 bundles in the Open Knowledge Format (OKF, https://okf.md: folders of
 Markdown pages with YAML front matter and an `index.md` per folder). The
-packages bring bundles from directories, zip files and Git repositories,
-read them and check them against every consumer rule of OKF v0.3, build
+packages bring bundles from directories, zip files, Git repositories and web
+services, read them and check them against every consumer rule of OKF v0.3, build
 and search a SQLite index, and render pages in React with labels in
 English and German. They never change a bundle they read.
 
@@ -47,7 +47,7 @@ compiles them along with its own code.
 | --- | --- |
 | `packages/okf/` | the reading core: front matter, timestamps, actors, the resolver, the metadata model, trust, the outline, the bundle reader, the extension types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`, the register of the extensions, the readers of extensions, maps, hazards, embeds, findings; the fixtures in `test/fixtures/bundles/` |
 | `packages/okf-scp/` | the OKF Structured Concept Profile as an extension of the reading core: the reader of concept ids, revisions, languages and relations of a bundle |
-| `packages/okf-sources/` | the sources of bundles: directory, zip file, Git repository, each with one bundle or several; the list of sources, fetching, unpacking |
+| `packages/okf-sources/` | the sources of bundles: directory, zip file, Git repository, web service, with one bundle or several; the list of sources, fetching, unpacking |
 | `packages/okf-index/` | the SQLite index: configuration, schema, build, read, search, the views of a reading page |
 | `packages/okf-react/` | the React components, their labels in English and German, and the shared style sheet `src/styles.css` for Tailwind CSS 4 |
 | `packages/okf-styles/` | the style variant OKF with its style sheet, the fonts Inter, Space Grotesk and JetBrains Mono as files, custom variants with their schema and storage |

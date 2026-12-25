@@ -3,13 +3,14 @@ type: Guide
 title: Who sees what
 description: Which bundles guests, users and agents see, and whether guests read comments and choose a layout.
 tags: [admins, visibility, guests, access]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T19:30:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-25T15:35:00Z" }
 ---
 
 # Open by default, hidden where you decide
 
 A new bundle is seen by everyone. Whatever a source brings into the
-library reaches readers at once. You hide a bundle from guests or from
+library reaches readers at once, except a bundle from a web service, which
+waits with the admins until you release it. You hide a bundle from guests or from
 everyone but the admins, and decide on a second page whether guests read
 comments and choose a layout. A strict viewer turns this round
 ([A strict viewer](#a-strict-viewer)): there a new bundle waits with the
@@ -32,7 +33,9 @@ A new bundle starts at **Everyone**. Choose **Signed-in accounts** or
 **Admins only** for each bundle you want to hide and press **Save**. The
 change applies with the next page anyone opens. A bundle that comes
 later, from a new source or a new folder in a repository, starts at
-Everyone too. Users and agents always see the same bundles. As an admin
+Everyone too. A bundle from a web service starts at **Admins only**,
+because the service adds it without asking you
+([Sources](sources.md)). Users and agents always see the same bundles. As an admin
 you see every bundle, whatever its level.
 
 # A strict viewer

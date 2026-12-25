@@ -24,8 +24,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * The sources of the library for the admin: Git sources to create, change
- * and delete; a directory or zip file only to delete. Of a token the page
+ * The sources of the library for the admin: Git sources and web services to
+ * create, change and delete; a directory or zip file only to delete. Of a token the page
  * knows only the name of the variable and whether it is set. "Read now"
  * reads the sources at once, so that a change takes effect.
  */

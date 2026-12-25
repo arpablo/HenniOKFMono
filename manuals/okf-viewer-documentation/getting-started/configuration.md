@@ -3,7 +3,7 @@ type: Guide
 title: The start configuration
 description: How a path or a library file fills the library on the first start, with sources, folders and a title.
 tags: [configuration, library, sources, folders]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-25T15:35:00Z" }
 ---
 
 # The very first start
@@ -75,13 +75,14 @@ Each source has an `id` (lowercase letters, digits and hyphens) and a
 | `directory` | `directory`, `layout` | a folder on the server |
 | `zip` | `file` | one bundle in a zip file |
 | `git` | `url`, `layout`, optionally `ref`, `path`, `tokenVariable` | a Git repository |
+| `service` | `url`, optionally `tokenVariable` | a web service that lists its bundles at `url` |
 
 `layout` says whether the place holds one bundle (`bundle`) or one
 bundle per subfolder (`collection`). The slug of a bundle, its part of
 the address and its name in the folders, comes from the name of its
 folder; a single bundle takes the name of its folder, of its zip file
 without `.zip`, or of the last part of the `path` or the address of its
-repository.
+repository. A web service gives each of its bundles a name.
 
 ```json
 "sources": [
@@ -89,11 +90,13 @@ repository.
   { "id": "lamp", "kind": "zip", "file": "lamp.zip" },
   { "id": "docs", "kind": "git", "url": "https://<host>/<owner>/<repo>.git",
     "ref": "main", "path": "bundles", "layout": "collection",
-    "tokenVariable": "OKF_SOURCE_DOCS" }
+    "tokenVariable": "OKF_SOURCE_DOCS" },
+  { "id": "notes", "kind": "service", "url": "https://<subdomain>.<domain>/okf/bundles",
+    "tokenVariable": "OKF_SOURCE_NOTES" }
 ]
 ```
 
-The token of a private repository never stands in the file: the source
+The token of a private repository or service never stands in the file: the source
 names the variable of the environment that holds it, starting with
 `OKF_SOURCE_` ([Settings](settings.md)).
 

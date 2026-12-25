@@ -10,6 +10,7 @@ import {
 } from "./contract.ts";
 import { directoryFingerprint, directoryOf, directoryReader } from "./directory.ts";
 import { gitReader } from "./git.ts";
+import { serviceReader } from "./service.ts";
 import { type Source, type SourceOf, type SourceKind, isStored, layoutOf } from "./source.ts";
 import { zipReader } from "./zip.ts";
 
@@ -17,7 +18,7 @@ export { type SourceOptions, directoryFingerprint, directoryOf, storageOf };
 
 /**
  * From a list of sources to the bundles they hold. A directory is read where
- * it lies; a Git repository is fetched and a zip file unpacked into the
+ * it lies; a Git repository and the bundles of a web service are fetched and a zip file unpacked into the
  * storage the application names, one subdirectory per source. What is
  * fetched or unpacked is never changed; it is replaced as a whole by the
  * next state. When fetching fails, the last state stays, and the reason
@@ -29,6 +30,7 @@ const READERS: { [K in SourceKind]: SourceReader<SourceOf<K>> } = {
   directory: directoryReader,
   zip: zipReader,
   git: gitReader,
+  service: serviceReader,
 };
 
 /** The reader of a source, which takes a source of its kind only. */
@@ -55,6 +57,10 @@ export type SourceBundle = {
   commit: string | null;
   /** The position of the source in the list. */
   rank: number;
+  /** Its own version, when the source gives one per bundle. */
+  version?: string;
+  /** When it last changed, ISO, as the source says; only to show. */
+  changedAt?: string | null;
 };
 
 export type SourceResult = {
@@ -63,14 +69,16 @@ export type SourceResult = {
   /**
    * What the bundles were read from: the commit of a Git source, the SHA-256
    * of a zip file, a fingerprint of the files of a directory (paths, sizes,
-   * modification times). Null when nothing could be read.
+   * modification times), a hash of the versions of a web service. Null when nothing could be read.
    */
   version: string | null;
-  /** When the state of a Git or zip source was fetched; null for a directory. */
+  /** When the state of the source was fetched; null for a directory. */
   fetchedAt: string | null;
-  /** The directory of the state below the storage of a Git or zip source. */
-  state: string | null;
-  /** Why fetching or reading failed this time, or null. */
+  /** The directories below the storage that hold the bundles; none for a directory. */
+  states: string[];
+  /** The program that produced the bundles, as a web service names it, or null. */
+  producer: string | null;
+  /** Why fetching or reading failed this time, as a whole or in part, or null. */
   error: string | null;
   /** `source-fetch` and `source-empty`, with the source id as scope. */
   findings: Finding[];
@@ -97,9 +105,11 @@ function empty(source: Source): Finding {
   return finding(
     "source-empty",
     source.id,
-    layoutOf(source) === "collection"
-      ? `The source ${source.id} holds no folder with a Markdown file.`
-      : `The source ${source.id} holds no Markdown file.`,
+    source.kind === "service"
+      ? `The service ${source.id} lists no bundle.`
+      : layoutOf(source) === "collection"
+        ? `The source ${source.id} holds no folder with a Markdown file.`
+        : `The source ${source.id} holds no Markdown file.`,
   );
 }
 
@@ -117,6 +127,7 @@ export async function loadSource(
   let error: string | null = null;
   try {
     delivery = await reader.read(source, options);
+    error = delivery.error ?? null;
   } catch (e) {
     // A source read in place has no last state: an unexpected failure is the application's.
     if (!(e instanceof FetchError) && !isStored(source)) throw e;
@@ -137,14 +148,19 @@ export async function loadSource(
       location: b.location,
       commit: delivery?.commit ?? null,
       rank,
+      ...(b.version === undefined ? {} : { version: b.version }),
+      ...(b.changedAt === undefined ? {} : { changedAt: b.changedAt }),
     })),
     version: delivery?.version ?? null,
     fetchedAt: delivery?.fetchedAt ?? null,
-    state: delivery?.state ?? null,
+    states: delivery?.states ?? [],
+    producer: delivery?.producer ?? null,
     error,
     findings: error ? [finding("source-fetch", source.id, error)] : [],
   };
-  if (delivery && result.bundles.length === 0) result.findings.push(empty(source));
+  // What a part of the source failed with says more than that nothing is there.
+  if (delivery && !delivery.error && result.bundles.length === 0)
+    result.findings.push(empty(source));
   return result;
 }
 
@@ -186,14 +202,14 @@ export function bundleRootOf(
 /**
  * Removes what is no longer needed from the storage: the storage of sources
  * that are gone, states other than the current one, and what an interrupted
- * fetch left. `keep` names per source id the state to keep, as
- * `SourceResult.state` gives it, or several while readers of an earlier one
- * may still be at work; call it only once the index that points to the new
+ * fetch left. `keep` names per source id the states to keep: those of
+ * `SourceResult.states`, and earlier ones while their readers may still be
+ * at work; call it only once the index that points to the new
  * states is in place, and not while a source is fetched.
  */
 export function cleanUpStorage(
   storage: string,
-  keep: Map<string, string | null | ReadonlySet<string>>,
+  keep: ReadonlyMap<string, ReadonlySet<string>>,
 ): void {
   let dirs: fs.Dirent[];
   try {
@@ -208,9 +224,7 @@ export function cleanUpStorage(
       fs.rmSync(p, { recursive: true, force: true });
       continue;
     }
-    const states = keep.get(d.name);
-    const kept = (name: string) =>
-      typeof states === "string" ? states === name : (states?.has(name) ?? false);
+    const kept = (name: string) => keep.get(d.name)?.has(name) ?? false;
     for (const e of fs.readdirSync(p, { withFileTypes: true })) {
       if (e.isDirectory() && e.name.startsWith("state-") && !kept(e.name)) {
         fs.rmSync(path.join(p, e.name), { recursive: true, force: true });
@@ -220,6 +234,8 @@ export function cleanUpStorage(
 }
 
 /** What to keep of the storage after `loadSources()`. */
-export function statesOf(results: SourceResult[]): Map<string, string | null> {
-  return new Map(results.filter((r) => isStored(r.source)).map((r) => [r.source.id, r.state]));
+export function statesOf(results: SourceResult[]): Map<string, Set<string>> {
+  return new Map(
+    results.filter((r) => isStored(r.source)).map((r) => [r.source.id, new Set(r.states)]),
+  );
 }

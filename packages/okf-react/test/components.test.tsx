@@ -207,7 +207,8 @@ describe("the list of sources", () => {
       bundles: [],
       version: "0123456789abcdef0123",
       fetchedAt: "2026-12-01T10:00:00Z",
-      state: null,
+      states: [],
+      producer: null,
       error: "fatal: repository not found",
       findings: [],
     },
@@ -226,7 +227,8 @@ describe("the list of sources", () => {
       ],
       version: "abc",
       fetchedAt: null,
-      state: null,
+      states: [],
+      producer: null,
       error: null,
       findings: [],
     },
@@ -244,6 +246,28 @@ describe("the list of sources", () => {
     const local = out.slice(out.indexOf('data-kind="directory"'));
     expect(local).not.toContain('data-row="version"');
     expect(local).toContain('data-row="bundles"');
+  });
+
+  it("shows a web service with its producer and the version of each bundle", () => {
+    const service: SourceResult = {
+      ...results[1],
+      source: { id: "notes", kind: "service", url: "https://okf.example.invalid/bundles" },
+      bundles: [
+        {
+          ...results[1].bundles[0],
+          name: "lamp",
+          version: "0123456789abcdef",
+          changedAt: "2026-12-25T14:30:00Z",
+        },
+      ],
+      producer: "converter/1.0",
+    };
+    const out = html(<SourceList results={[service]} locale="en" t={en} />);
+    expect(out).toContain("Web service notes");
+    expect(out).toContain("converter/1.0");
+    expect(out).toMatch(/lamp \(0123456789ab, changed [^)]*2026[^)]*\)/);
+    expect(out).toContain(en.sources.noToken);
+    expect(out).not.toContain('data-row="version"');
   });
 
   it("shows nothing without sources", () => {
