@@ -11,7 +11,8 @@ import { scpReader } from "@okfmono/okf-scp/scp";
  * The bundles of the repository under manuals/, read with its reading core:
  * the documentation of the OKF Viewer, the two articles that introduce it,
  * the draft of the Structured Concept Profile, the extension types of the
- * viewer, the reference of its UI components and the tutorial on the packages. Each is a conformant OKF 0.3 bundle without any finding, in which
+ * viewer, the reference of its UI components, the tutorial on the packages and
+ * the guide to changing the viewer in its code. Each is a conformant OKF 0.3 bundle without any finding, in which
  * every page is listed in the index.md of its folder and carries complete
  * front matter.
  */
@@ -51,6 +52,12 @@ const BUNDLES = [
     dir: "manuals/build-your-own-okf-app",
     title: "Build your own OKF app",
     pages: 21,
+    license: "Apache-2.0",
+  },
+  {
+    dir: "manuals/enhance-okf-viewer",
+    title: "Enhance OKF Viewer",
+    pages: 6,
     license: "Apache-2.0",
   },
 ];

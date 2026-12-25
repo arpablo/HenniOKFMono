@@ -7,7 +7,7 @@ rest of the knowledge is. What is not needed for every task lies under
 
 ## Status
 
-Status 2026-12-24: **one application with accounts, the comment mode, MCP, style variants, plugins from the skills of bundles, hazards and embeds.** The packages
+Status 2026-12-25: **one application with accounts, the comment mode, MCP, style variants, plugins from the skills of bundles, hazards and embeds.** The packages
 `@okfmono/okf`, `@okfmono/okf-scp`, `@okfmono/okf-sources`, `@okfmono/okf-index` and
 `@okfmono/okf-react` (with the shared components and a style sheet for
 Tailwind CSS 4), `@okfmono/okf-styles` (the style variants and fonts), `@okfmono/okf-plugins` (plugins for Claude Code and Codex from the skills of a bundle), `@okfmono/okf-embeddings` (a semantic search with a local embedding model, off without `OKF_EMBEDDING_MODEL`), and `@okfmono/okf-accounts`, `@okfmono/okf-comments`,
@@ -25,7 +25,7 @@ switches at `/settings/extensions`; `examples/`
 holds twelve example bundles, `faulty-examples/` five that break the
 rules on purpose.
 `manuals/` holds the documentation of the viewer, a series of five articles that
-introduce it, two specifications, the reference of the UI components and a tutorial on the packages. Details in
+introduce it, two specifications, the reference of the UI components, a tutorial on the packages and a guide to changing the viewer in its code. Details in
 `context/status.md`, open points below.
 
 ## What this repository is
@@ -63,7 +63,7 @@ compiles them along with its own code.
 | `tests/` | tests across packages, the test of `examples/` and of the bundles of `manuals/` |
 | `test-support/` | helpers shared by the tests |
 | `tutorial/` | the code of the tutorial `manuals/build-your-own-okf-app`: one application in five steps and a second one that a coding agent built and changed in two more, each step a workspace of its own, and the bundle `handbook/` |
-| `manuals/` | six OKF bundles: `okf-viewer-documentation` (getting started with the installation, then guests, signed-in users, agents, admins and publishers), `introducing-okf-viewer` (a series of five articles in the style of Medium on how the viewer came about, with detail pages), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile), `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`) `okf-ui-components` (the React components and the style sheet, for developers) and `build-your-own-okf-app` (the tutorial on the packages) |
+| `manuals/` | seven OKF bundles: `okf-viewer-documentation` (getting started with the installation, then guests, signed-in users, agents, admins and publishers), `introducing-okf-viewer` (a series of five articles in the style of Medium on how the viewer came about, with detail pages), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile), `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`) `okf-ui-components` (the React components and the style sheet, for developers), `build-your-own-okf-app` (the tutorial on the packages) and `enhance-okf-viewer` (changing the viewer in its code, so far how to create a layout by hand and with AI) |
 | `context/` | status, decisions, learnings, inventory, writing rules, the consumer rules of OKF, the finding codes, the package graph |
 | `docker/` | the image of the bundle viewer, Compose for a VPS and for Traefik, the backup; `INSTALL.md` at the root describes the installation |
 | `.github/workflows/` | the check on every push and pull request, the image after a green check of `main`, and the release with the tests on Windows and the long tests (`context/releases.md`) |
