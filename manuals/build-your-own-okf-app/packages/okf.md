@@ -3,7 +3,7 @@ type: Reference
 title: okf
 description: The reading core. It reads a bundle, resolves its links and names what does not follow OKF.
 tags: [packages, reference, bundle]
-generated: { by: claude-code/2.1.356, at: "2026-12-22T21:48:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T16:00:00Z" }
 ---
 
 `@okfmono/okf` turns a folder of Markdown files into data. It needs no
@@ -23,6 +23,7 @@ else.
 | `maps` | `readMaps()` reads the concepts of the type `OKF-Map`. |
 | `hazards` | `readHazards()` reads the concepts of the type `OKF-Hazard`. |
 | `embeds` | `resolvedBody()` gives a text with its embedded pages set in. |
+| `zip-writer` | `zipFiles()` packs texts and bytes into a zip file. The same files always give the same bytes. |
 | `extensions` | `extensionSet()` names which extensions are on. A bundle is then read with or without them. |
 
 # Good to know

@@ -1,0 +1,194 @@
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { listFiles } from "@okfmono/okf/bundle";
+import { FETCH_TIMEOUT_MS, FetchError, remoteState, runGit } from "@okfmono/okf-sources/git";
+import { GIT_SCHEMES, urlAllowed } from "@okfmono/okf-sources/source";
+import { ProducerError, type SourceFile, type SourceFiles } from "./converter.ts";
+
+/**
+ * Opening the source of a converter: a directory, read where it lies, or a
+ * Git repository, fetched into a cache. Nothing is ever written into a
+ * source. A repository is fetched with its history, because the time a file
+ * changed stands only there.
+ */
+
+export type SourceOptions = {
+  /** A directory, or the address of a Git repository. */
+  source: string;
+  /** Folders and files of the source that are left out, relative to it. */
+  exclude?: readonly string[];
+  /** The directory for fetched repositories; it belongs to this source alone. */
+  cache: string;
+  /** The access token of the repository, or null. */
+  token?: string | null;
+  /** The schemes Git may speak; `https:` and `http:` by default. */
+  schemes?: readonly string[];
+};
+
+export type OpenedSource = SourceFiles & {
+  /** Another text whenever a file of the source is another. */
+  version: string;
+};
+
+/** Whether a place is an address, not a path; one letter before the colon is a drive of Windows. */
+export function isAddress(place: string): boolean {
+  return /^[a-z][a-z0-9+.-]+:\/\//i.test(place);
+}
+
+/** Checks an address of Git; throws when it is none that can be used. */
+export function checkAddress(place: string, schemes: readonly string[] = GIT_SCHEMES): void {
+  if (urlAllowed(place, schemes)) return;
+  const named = schemes.map((s) => `${s}//`).join(" or ");
+  throw new ProducerError(
+    `The address of a repository starts with ${named} and holds neither user nor password nor token.`,
+  );
+}
+
+/** Names a place as `git@host:path` for what it is, before it is taken for a missing directory. */
+export function refuseSsh(place: string): void {
+  if (/^[^/\\]+@[^/\\]+:/.test(place)) {
+    throw new ProducerError(
+      "A repository is reached over https:// with a token in the environment, not over SSH.",
+    );
+  }
+}
+
+const tidy = (p: string) => p.replaceAll("\\", "/").replace(/^\.\/|^\/+|\/+$/g, "");
+
+function filesOf(
+  root: string,
+  exclude: readonly string[],
+  changedAt: (file: string, stat: fs.Stats) => string,
+): SourceFile[] {
+  const left = exclude.map(tidy).filter(Boolean);
+  const { markdown, assets } = listFiles(root);
+  return [...markdown, ...assets]
+    .filter((p) => !left.some((e) => p === e || p.startsWith(`${e}/`)))
+    .sort((a, b) => (a < b ? -1 : 1))
+    .map((p) => {
+      const stat = fs.statSync(path.join(root, p));
+      return { path: p, size: stat.size, changedAt: changedAt(p, stat) };
+    });
+}
+
+function opened(root: string, files: SourceFile[], version: string): OpenedSource {
+  const known = new Set(files.map((f) => f.path));
+  const place = (p: string) => {
+    if (!known.has(p)) throw new ProducerError(`The source holds no file ${p}.`);
+    return path.join(root, ...p.split("/"));
+  };
+  return {
+    files,
+    version,
+    has: (p) => known.has(p),
+    text: (p) => fs.readFileSync(place(p), "utf8"),
+    copy: (p) => ({ file: place(p) }),
+  };
+}
+
+function openDirectory(options: SourceOptions): OpenedSource {
+  const root = path.resolve(options.source);
+  if (!fs.statSync(root, { throwIfNoEntry: false })?.isDirectory()) {
+    throw new ProducerError(`The source ${root} is no directory.`);
+  }
+  const files = filesOf(root, options.exclude ?? [], (_, s) => s.mtime.toISOString());
+  const version = createHash("sha256").update(JSON.stringify(files)).digest("hex");
+  return opened(root, files, version);
+}
+
+/** The time of the last commit of every file, from the whole history. */
+export function commitTimes(log: string): Map<string, string> {
+  const times = new Map<string, string>();
+  let at = "";
+  for (const part of log.split("\0")) {
+    const text = part.replace(/^\n+/, "");
+    if (text.startsWith("\x01")) {
+      // Git ends the line of the date before the first name.
+      const [date, name] = text.slice(1).split("\n").filter(Boolean);
+      at = new Date(date).toISOString();
+      if (name && !times.has(name)) times.set(name, at);
+    } else if (text && !times.has(text)) times.set(text, at);
+  }
+  return times;
+}
+
+async function openRepository(options: SourceOptions): Promise<OpenedSource> {
+  const { source: url, cache } = options;
+  const git = { token: options.token, schemes: options.schemes };
+  const deadline = Date.now() + FETCH_TIMEOUT_MS;
+  const { reference, commit } = await remoteState(
+    { id: "source", kind: "git", url, layout: "bundle" },
+    git,
+    deadline,
+  );
+  const repo = path.join(cache, "repo.git");
+  const name = `state-${commit}`;
+  const state = path.join(cache, name);
+  const inRepo = ["--git-dir", repo];
+  if (!fs.existsSync(state)) {
+    fs.mkdirSync(cache, { recursive: true });
+    if (!fs.existsSync(path.join(repo, "HEAD"))) {
+      await runGit(["init", "--bare", "--quiet", repo], git, deadline);
+    }
+    await runGit(
+      [...inRepo, "fetch", "--quiet", "--no-tags", "--", url, reference],
+      git,
+      deadline,
+    );
+    const work = `${state}.new`;
+    fs.rmSync(work, { recursive: true, force: true });
+    fs.mkdirSync(work);
+    await runGit(
+      [...inRepo, "--work-tree", work, "checkout", "--force", "--quiet", commit, "--", "."],
+      git,
+      deadline,
+    );
+    fs.renameSync(work, state);
+    // The state before may still be read; older ones are not.
+    const states = fs
+      .readdirSync(cache)
+      .filter((n) => n.startsWith("state-") && n !== name)
+      .map((n) => ({ n, at: fs.statSync(path.join(cache, n)).ctimeMs }))
+      .sort((a, b) => b.at - a.at);
+    for (const { n } of states.slice(1)) {
+      fs.rmSync(path.join(cache, n), { recursive: true, force: true });
+    }
+  }
+  const log = await runGit(
+    [
+      ...inRepo,
+      "log",
+      "-z",
+      "--no-renames",
+      "--diff-merges=combined",
+      "--name-only",
+      "--format=%x01%cI",
+      commit,
+    ],
+    git,
+    deadline,
+  );
+  const times = commitTimes(log);
+  const newest = [...times.values()][0];
+  const files = filesOf(
+    state,
+    options.exclude ?? [],
+    // Never the time of the checkout, which another run would have differently.
+    (p) => times.get(p) ?? newest,
+  );
+  return opened(state, files, commit);
+}
+
+/** Opens a source in its newest state; throws a `ProducerError` with a reason fit for the user. */
+export async function openSource(options: SourceOptions): Promise<OpenedSource> {
+  refuseSsh(options.source);
+  if (!isAddress(options.source)) return openDirectory(options);
+  checkAddress(options.source, options.schemes);
+  try {
+    return await openRepository(options);
+  } catch (error) {
+    if (error instanceof FetchError) throw new ProducerError(`The source: ${error.message}`);
+    throw error;
+  }
+}

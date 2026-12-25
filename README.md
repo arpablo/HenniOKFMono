@@ -7,7 +7,8 @@ the [Open Knowledge Format](https://okf.md) (OKF).
 | --- | --- |
 | `@okfmono/okf` | reads a bundle and checks it against every consumer rule of OKF v0.3: front matter, the resolver, the metadata model, trust and lifecycle, the outline, findings |
 | `@okfmono/okf-scp` | reads the OKF Structured Concept Profile of a bundle, as an extension of the reading core: concept ids, revisions, languages and relations |
-| `@okfmono/okf-sources` | brings bundles from a directory, a zip file or a Git repository (GitHub, Gitea, any host over HTTP), each with one bundle or several |
+| `@okfmono/okf-sources` | brings bundles from a directory, a zip file, a Git repository (GitHub, Gitea, any host over HTTP) or a web service, each with one bundle or several |
+| `@okfmono/okf-producer` | what a converter from another format to OKF needs besides that format: a web service for the viewer, writing into a folder or a Git repository, versions and a check |
 | `@okfmono/okf-index` | builds a SQLite index from read bundles, searches it with facets of trust and lifecycle, gives the graph of a bundle or a page and the tags of the pages |
 | `@okfmono/okf-react` | renders pages in React: Markdown, trust display, contract card, findings, sources, navigation, "Linked from", search results, the tag cloud, the graph of a bundle or a page, the image viewer, the forms of accounts and comments, the choice and the editor of the style variants, with a shared style sheet for Tailwind CSS 4 and labels in English and German |
 | `@okfmono/okf-styles` | the style variant OKF, three bundled fonts, custom variants an admin makes, and the choice for everyone |

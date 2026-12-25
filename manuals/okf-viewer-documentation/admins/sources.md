@@ -3,7 +3,7 @@ type: Guide
 title: Sources
 description: Where bundles come from, Git repositories, web services, directories and zip files, and the tokens for them.
 tags: [admins, sources, git, tokens]
-generated: { by: claude-code/2.1.353, at: "2026-12-25T15:35:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T15:58:00Z" }
 ---
 
 # Where your bundles live
@@ -81,6 +81,18 @@ else. These limits hold for each service.
 | all bundles together, unpacked | 2 GB |
 | the list of bundles | 1 MB, within 10 seconds |
 | fetching everything that changed | 5 minutes |
+
+You can check a service before you add it. In a copy of the source code,
+with Node.js 22.18 or newer, this command reads it as the viewer would:
+
+```bash
+npm run check-source -- https://<subdomain>.<domain>/okf/bundles
+```
+
+It lists the findings of every bundle. It also fetches everything twice and
+names a bundle whose version changes without its content, or the other way
+round. For a service with a token, put the token into a variable such as
+`OKF_SOURCE_NOTES` and add `--token-variable OKF_SOURCE_NOTES`.
 
 Does the program run on the same server as the viewer? Then it can write
 its bundles into a folder, and a directory source reads them.

@@ -4,14 +4,24 @@ What exists and since when, on sources, folders, the library file and its seed, 
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-25: a framework for converters, and the check of a web service
+
+`@okfmono/okf-producer` holds what every converter to OKF needs besides its
+format: opening a folder or a Git repository, the versions, `serve` as a
+web service, `publish` into a folder or a repository, and the command line
+for both. `npm run check-source -- <address>` checks a service. No
+converter uses it yet: the one for Obsidian and the guide are open. Git
+targets are tested over `file:` only, not against a host with a token.
+`/about` no longer names hidden bundles of a folder to readers. Decision
+144, determination KN.
+
 ## 2026-12-25: a web service as a source
 
 The kind `service` reads a list of bundles over HTTP and fetches the
 changed ones, each as a zip file or file by file (`service.ts`,
 `service-list.ts` and `http.ts` of `@okfmono/okf-sources`). The admin
 creates it at `/settings/sources`, and its new bundles wait for a release.
-The framework for converters with `check-source`, the converter for
-Obsidian and the guide are open. Decision 144, determination KM.
+Decision 144, determination KM.
 
 ## 2026-12-25: one contract for every kind of source
 
