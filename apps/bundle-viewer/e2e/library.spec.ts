@@ -48,8 +48,10 @@ test.describe("the start page", () => {
     expect(image.headers()["content-type"]).toBe("image/png");
     expect(image.headers()["cache-control"]).toContain("immutable");
     expect((await request.get("/folder-image/machines")).status()).toBe(404);
-    // A bundle without a cover image shows a drawn cover with its initials.
-    await expect(page.locator('[data-bundle="okf-acme-retail"] img')).toHaveCount(0);
+    // A bundle without a cover image shows its initials over the picture of the layout.
+    await expect(page.locator('[data-bundle="okf-acme-retail"] img')).toHaveClass(
+      /okf-picture--bundle-tile/,
+    );
     await expect(page.locator('[data-bundle="okf-acme-retail"] .okf-cover__art')).toHaveText(
       "AR",
     );

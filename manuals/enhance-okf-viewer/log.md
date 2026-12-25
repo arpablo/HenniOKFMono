@@ -1,4 +1,6 @@
 # Update Log
 
 ## 2026-12-25
+* **Create**: [Bring your own font](create-an-individual-layout/fonts.md) shows how font files get into a layout, and [Tiles, their pictures and frames](create-an-individual-layout/tiles-and-frames.md) describes the standard picture of bundles and the frame of the tiles.
+* **Update**: [What a layout can change](create-an-individual-layout/what-a-layout-can-change.md) and [Create a layout by hand](create-an-individual-layout/by-hand.md) name both.
 * **Create**: the bundle with its first section, [Create an individual layout](create-an-individual-layout/index.md).

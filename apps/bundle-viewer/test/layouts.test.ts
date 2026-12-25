@@ -6,11 +6,13 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   LAYOUT_COLOURS,
   LAYOUT_HEADER_COLOURS,
+  layoutStyle,
   layoutTokens,
   resolveLayout,
 } from "@okfmono/okf-styles/layout";
 import { OKF_STYLE, shippedStyle, shippedStyles } from "@okfmono/okf-styles/style";
 import { checkLayouts, sheetFaults, signalColours } from "../scripts/layout-check";
+import { layoutSheet } from "../scripts/layout-files";
 import { LAYOUT_CLASSES, LAYOUT_PLACES } from "../src/lib/layouts";
 import { SHIPPED_LAYOUTS } from "../src/lib/shipped-layouts";
 import { cleanUp, tempDir } from "../../../test-support/helpers";
@@ -44,6 +46,7 @@ function check(
       }),
     );
     for (const [name, content] of Object.entries(files)) {
+      fs.mkdirSync(path.dirname(path.join(folder, name)), { recursive: true });
       fs.writeFileSync(path.join(folder, name), content);
     }
   }
@@ -51,6 +54,23 @@ function check(
   return checkLayouts(directory);
 }
 const PICTURE = fs.readFileSync(path.join(LAYOUTS, "okf", "images", "folder.webp"));
+const FONT = fs.readFileSync(
+  path.join(
+    ROOT,
+    "packages/okf-styles/fonts/space-grotesk/space-grotesk-latin-wght-normal.woff2",
+  ),
+);
+const LORA = {
+  name: "Lora",
+  kind: "serif",
+  license: "OFL.txt",
+  files: [{ file: "lora.woff2", weight: "400 700", subset: "latin" }],
+};
+const OWN_FONT = { fonts: { heading: "lora" }, ownFonts: { lora: LORA } };
+const FONT_FILES: Record<string, string | Buffer> = {
+  "fonts/lora.woff2": FONT,
+  "fonts/OFL.txt": "The terms.",
+};
 
 afterEach(() => cleanUp());
 
@@ -228,6 +248,69 @@ describe("the check of a layout", () => {
     ]);
     expect(check({ colors: { ink: "red; }" } }).faults.join()).toContain("a colour is");
     expect(check({ images: { cellar: null } }).faults.join()).toContain("cellar");
+  });
+
+  it("takes a font of its own, whose files the build finds under a family of the layout", async () => {
+    const { layouts, faults } = check(OWN_FONT, FONT_FILES);
+    expect(faults).toEqual([]);
+    const tokens = layoutTokens(resolveLayout(layouts[1], layouts[0]));
+    expect(tokens["--font-okf-display"]).toMatch(/^"okf-sample-lora", Georgia/);
+    expect(tokens["--font-okf-body"]).toContain("Inter Variable");
+    const sheet = await layoutSheet(layouts, new Set());
+    expect(sheet).toContain('font-family: "okf-sample-lora";');
+    expect(sheet).toContain('url("../../layouts/sample/fonts/lora.woff2") format("woff2")');
+    expect(sheet).toContain("font-weight: 400 700;");
+    expect(sheet).toMatch(/unicode-range:\s+U\+0000-00FF/);
+  });
+
+  it("names a font that is unknown, unused, missing, too large, no WOFF2 or without a licence", () => {
+    const faults = (manifest: object, files = FONT_FILES) =>
+      check({ ...OWN_FONT, ...manifest }, files).faults.join("\n");
+    expect(faults({ fonts: { heading: "loar" } })).toContain(
+      "loar is neither in the catalogue",
+    );
+    expect(faults({ fonts: { heading: "georgia" } })).toContain("no key of `fonts` names it");
+    expect(faults({ ownFonts: { inter: LORA }, fonts: { heading: "inter" } })).toContain(
+      "the catalogue has a font of this name",
+    );
+    expect(faults({ ownFonts: { lora: { ...LORA, license: undefined } } })).toContain(
+      "license",
+    );
+    expect(faults({}, {})).toBe(
+      "sample: fonts/lora.woff2 is missing\nsample: fonts/OFL.txt is missing",
+    );
+    const other = (content: Buffer | string) =>
+      faults({}, { ...FONT_FILES, "fonts/lora.woff2": content });
+    expect(other("text")).toBe("sample: fonts/lora.woff2 is no WOFF2 file");
+    expect(other(Buffer.concat([FONT, Buffer.alloc(200 * 1024)]))).toContain("at most 200");
+    expect(check({ fonts: {} }, FONT_FILES).faults).toEqual([
+      "sample: fonts/OFL.txt belongs to no font",
+      "sample: fonts/lora.woff2 belongs to no font",
+    ]);
+  });
+
+  it("takes a frame for the tiles and reads the text on its mat", () => {
+    const frame = { around: "tile", width: 10, color: "#23272e", mat: 14 };
+    const { layouts, faults } = check({ frame });
+    expect(faults).toEqual([]);
+    const resolved = resolveLayout(layouts[1], layouts[0]);
+    expect(layoutTokens(resolved)).toMatchObject({
+      "--okf-frame-width": "10px",
+      "--okf-frame-mat-color": "var(--color-okf-canvas)",
+      "--okf-frame-shadow": "none",
+    });
+    expect(layoutStyle(resolved, undefined).presets).toEqual({ tileFrame: "tile" });
+    expect(layoutStyle(resolveLayout(layouts[0], layouts[0]), undefined).presets).toEqual({});
+    const dark = { ...frame, matColor: "#1a2130" };
+    expect(check({ frame: dark }).faults.join()).toContain("ink on frame.matColor");
+    expect(check({ frame: { ...dark, around: "picture" } }).faults).toEqual([]);
+    expect(check({ frame: { ...frame, width: 60 } }).faults.join()).toContain("frame: width");
+  });
+
+  it("may leave the tile of a bundle to the drawn cover", () => {
+    const { layouts, faults } = check({ images: { "bundle-tile": null } });
+    expect(faults).toEqual([]);
+    expect(resolveLayout(layouts[1], layouts[0]).images["bundle-tile"]).toBeNull();
   });
 
   it("never leaves the tile of a folder without a picture", () => {

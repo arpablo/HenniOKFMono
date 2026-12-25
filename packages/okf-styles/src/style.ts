@@ -47,6 +47,8 @@ export type ShippedStyle = {
     badgeCase?: BadgeCase;
     /** The form of buttons; without it `radius`, the corner radius of the variant. */
     buttonShape?: ButtonShape;
+    /** A frame around the tiles, whose measures are tokens `--okf-frame-*`; without it none. */
+    tileFrame?: TileFrame;
   };
 };
 
@@ -195,6 +197,9 @@ export type BadgeCase = (typeof BADGE_CASES)[number];
  */
 export const BUTTON_SHAPES = ["radius", "pill", "square"] as const;
 export type ButtonShape = (typeof BUTTON_SHAPES)[number];
+/** What a frame of the tiles holds: the picture alone, or the whole tile. Only a layout sets it. */
+export const TILE_FRAMES = ["picture", "tile"] as const;
+export type TileFrame = (typeof TILE_FRAMES)[number];
 
 /**
  * The texts of the shell a custom variant can replace: the name in the
@@ -428,6 +433,7 @@ export const ATTRIBUTES = [
   "data-badge-fill",
   "data-badge-case",
   "data-button-shape",
+  "data-tile-frame",
 ] as const;
 
 /**
@@ -470,6 +476,7 @@ export function styleAttributes(
   if (button && (button !== "radius" || presets.buttonShape)) {
     attributes["data-button-shape"] = button;
   }
+  if (presets.tileFrame) attributes["data-tile-frame"] = presets.tileFrame;
   return attributes;
 }
 

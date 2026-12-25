@@ -3,7 +3,7 @@ type: Tutorial
 title: Create a layout by hand
 description: Build the layout Harbour step by step, with values, a drawing and a few rules.
 tags: [tutorial, layouts, css, images]
-generated: { by: claude-code/2.1.356, at: "2026-12-25T10:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T11:30:00Z" }
 ---
 
 # What you build
@@ -171,10 +171,11 @@ name it at its place and delete the photo. Begin with the places people see most
 | --- | --- | --- |
 | `library-head` | the head of the start page | twice as wide as high, 1600 pixels wide |
 | `folder-tile` | every folder without an image of its own | 3:2, 960 pixels wide |
+| `bundle-tile` | every bundle without a cover, below two letters of its title | 3:2, 960 pixels wide, calm at the bottom left |
 | `sign-in` | behind the form for signing in | square, 2000 pixels, the subject at the bottom right |
 
 `"focus": "70% 60%"` beside `"file"` names the point that stays in sight when
-the viewer crops the picture. There are 26 places in all.
+the viewer crops the picture. There are 27 places in all.
 
 # Step 6, write a few rules
 
@@ -232,6 +233,8 @@ font stands in for it.
 
 # Go on
 
+[Bring your own font](fonts.md) and
+[Tiles, their pictures and frames](tiles-and-frames.md) take the layout further.
 [Check it and bring it to your readers](check-and-publish.md) says which pages
 to look at and how the layout gets to your server. To see how far a layout can
 go, read the folders `playful` and `rhino` beside yours.

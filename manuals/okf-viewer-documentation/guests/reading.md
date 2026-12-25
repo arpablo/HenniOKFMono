@@ -3,7 +3,7 @@ type: Guide
 title: Finding and reading
 description: The start page, folders, the start page of a bundle, a page with its panel, the phone and the two languages.
 tags: [guests, reading, start-page, folders, page-details]
-generated: { by: claude-code/2.1, at: "2026-12-22T20:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T11:30:00Z" }
 ---
 
 # The start page
@@ -16,8 +16,8 @@ once instead.
 ![The start page with the head of the library and the folders as tiles](../images/start-page.png)
 
 A tile shows a picture, the name, what is inside and the extent, such as
-"2 bundles" or "17 pages". A bundle without a picture of its own gets a
-drawn cover with its initials. If the viewer holds exactly one bundle and
+"2 bundles" or "17 pages". A bundle without a picture of its own shows
+two letters of its title over a standard picture. If the viewer holds exactly one bundle and
 no folder, the start page opens that bundle at once.
 
 Open a folder, and you see its subfolders and bundles. The search field

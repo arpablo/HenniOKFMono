@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { SLUG } from "@okfmono/okf/slug";
-import { FONT_KEYS, font } from "./fonts";
+import { font } from "./fonts";
 import {
   BADGE_CASES,
   BADGE_FILLS,
@@ -12,6 +12,7 @@ import {
   LIMITS,
   NOTICE_SIGNS,
   type ShippedStyle,
+  TILE_FRAMES,
 } from "./style";
 
 /**
@@ -79,7 +80,6 @@ const Line = z
   .min(1)
   .regex(/^\P{Cc}*$/u);
 const Texts = z.strictObject({ en: Line, de: Line });
-const FontKey = z.enum(FONT_KEYS);
 const Radius = z.number().int().min(0).max(LIMITS.radius.max);
 
 const shapeOf = <K extends string, V extends z.ZodType>(keys: readonly K[], value: V) =>
@@ -92,7 +92,80 @@ const Colours = z
     ...shapeOf(keysOf(LAYOUT_HEADER_COLOURS), Colour),
   })
   .partial();
-const Fonts = z.strictObject({ heading: FontKey, body: FontKey, code: FontKey }).partial();
+/** A key of the catalogue in `fonts.ts` or of `ownFonts`; `layoutManifest` checks which there are. */
+const FontName = z.string().regex(SLUG);
+const Fonts = z.strictObject({ heading: FontName, body: FontName, code: FontName }).partial();
+
+/** The characters of a file that holds only part of a font, as Google Fonts and Fontsource cut them. */
+export const FONT_SUBSETS = {
+  latin:
+    "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+  "latin-ext":
+    "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF",
+} as const;
+
+/** What stands in while a font of a layout loads, or for a character it lacks. */
+const FALLBACKS = {
+  serif: 'Georgia, "Times New Roman", serif',
+  sans: "ui-sans-serif, system-ui, sans-serif",
+  mono: "ui-monospace, monospace",
+} as const;
+
+/** A font a layout brings along in its folder `fonts/`. */
+const OwnFont = z.strictObject({
+  name: z
+    .string()
+    .trim()
+    .min(1)
+    .max(LIMITS.name)
+    .regex(/^\P{Cc}*$/u),
+  kind: z.enum(["serif", "sans", "mono"]),
+  /** The file with the terms under which the font may be passed on. */
+  license: z.string().regex(/^[A-Za-z0-9]+(?:[-.][A-Za-z0-9]+)*\.txt$/, {
+    error: "a licence is a .txt file",
+  }),
+  files: z
+    .array(
+      z.strictObject({
+        file: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*\.woff2$/, {
+          error: "a file is named in lowercase with hyphens and ends in .woff2",
+        }),
+        /** One weight, or for a variable font the least and the greatest. */
+        weight: z.string().regex(/^[1-9]\d{0,2}(?: [1-9]\d{0,2})?$/, {
+          error: 'a weight is "400" or "300 900"',
+        }),
+        italic: z.boolean().optional(),
+        subset: z.enum(["latin", "latin-ext"]).optional(),
+      }),
+    )
+    .min(1),
+});
+export type LayoutFont = z.infer<typeof OwnFont>;
+
+/** The family under which the style sheet knows an own font. No other layout can have the same. */
+export const layoutFontFamily = (id: string, key: string) => `okf-${id}-${key}`;
+
+/** How dark the shadow below a frame is. */
+const FRAME_SHADOWS = {
+  none: "none",
+  soft: "0 1px 2px #0000001f, 0 8px 20px -10px #00000047",
+  deep: "0 1px 2px #00000033, 0 16px 30px -12px #00000070",
+} as const;
+
+/** A frame around the tiles of the start page, of a folder and of the settings. */
+const Frame = z.strictObject({
+  /** Whether it holds the picture alone or the whole tile with its text. */
+  around: z.enum(TILE_FRAMES),
+  /** The moulding in pixels. */
+  width: z.number().int().min(1).max(24),
+  color: Colour,
+  /** The mat between moulding and picture in pixels, and its colour; without one the page's. */
+  mat: z.number().int().min(0).max(32).optional(),
+  matColor: Colour.optional(),
+  radius: Radius.optional(),
+  shadow: z.enum(["none", "soft", "deep"]).optional(),
+});
+export type LayoutFrame = z.infer<typeof Frame>;
 const Measures = z
   .strictObject({
     /** The largest corner in pixels, from which the other two follow, or all three. */
@@ -163,7 +236,7 @@ export function layoutManifest<P extends LayoutPlaces>(places: P) {
     });
     return rules.filled ? picture : picture.nullable();
   };
-  return z.strictObject({
+  const manifest = z.strictObject({
     interface: z.literal(LAYOUT_INTERFACE),
     id: z.string().regex(SLUG).max(LIMITS.id),
     name: Line.max(LIMITS.name),
@@ -174,8 +247,11 @@ export function layoutManifest<P extends LayoutPlaces>(places: P) {
     /** Colours only the style sheet of the layout reads, as `--color-okf-<id>-<name>`. */
     ownColors: z.record(z.string().regex(SLUG), Colour).optional(),
     fonts: Fonts.optional(),
+    /** Fonts the layout brings along, by the key `fonts` names them with. */
+    ownFonts: z.record(z.string().regex(SLUG).max(LIMITS.id), OwnFont).optional(),
     measures: Measures.optional(),
     presets: Presets.optional(),
+    frame: Frame.optional(),
     images: z
       .strictObject(
         Object.fromEntries(names.map((name) => [name, place(name)])) as unknown as Record<
@@ -185,6 +261,21 @@ export function layoutManifest<P extends LayoutPlaces>(places: P) {
       )
       .partial()
       .optional(),
+  });
+  return manifest.superRefine(({ fonts = {}, ownFonts = {} }, context) => {
+    const issue = (path: string[], message: string) =>
+      context.addIssue({ code: "custom", path, message });
+    for (const [role, key] of Object.entries(fonts)) {
+      if (key && !font(key) && !Object.hasOwn(ownFonts, key)) {
+        issue(["fonts", role], `${key} is neither in the catalogue nor in \`ownFonts\``);
+      }
+    }
+    for (const key of Object.keys(ownFonts)) {
+      if (font(key)) issue(["ownFonts", key], "the catalogue has a font of this name");
+      else if (!Object.values(fonts).includes(key)) {
+        issue(["ownFonts", key], "no key of `fonts` names it");
+      }
+    }
   });
 }
 export type LayoutManifest<Place extends string = string> = {
@@ -196,8 +287,10 @@ export type LayoutManifest<Place extends string = string> = {
   colors?: z.infer<typeof Colours>;
   ownColors?: Record<string, string>;
   fonts?: z.infer<typeof Fonts>;
+  ownFonts?: Record<string, LayoutFont>;
   measures?: z.infer<typeof Measures>;
   presets?: z.infer<typeof Presets>;
+  frame?: LayoutFrame;
   images?: Partial<Record<Place, LayoutPicture | null>>;
 };
 
@@ -224,9 +317,12 @@ export type ResolvedLayout<Place extends string = string> = {
   description: z.infer<typeof Texts>;
   colors: Record<LayoutColour | LayoutHeaderColour, string>;
   ownColors: Record<string, string>;
-  fonts: Required<z.infer<typeof Fonts>>;
+  /** The stack of each role, from the catalogue or a font of the layout. */
+  fonts: Record<keyof z.infer<typeof Fonts>, string>;
   measures: Required<z.infer<typeof Measures>>;
   presets: Required<z.infer<typeof Presets>>;
+  /** Null without a frame. */
+  frame: LayoutFrame | null;
   /** Each picture with the layout whose folder holds its file; null leaves the place empty. */
   images: Record<Place, (LayoutPicture & { layout: string }) | null>;
 };
@@ -254,15 +350,24 @@ export function resolveLayout<Place extends string>(
     const picture = from.images?.[place];
     images[place] = picture ? { ...picture, layout: from.id } : null;
   }
+  const stackOf = (role: keyof z.infer<typeof Fonts>) => {
+    const from = layout.fonts?.[role] ? layout : standard;
+    const key = from.fonts![role]!;
+    const own = from.ownFonts?.[key];
+    return own
+      ? `"${layoutFontFamily(from.id, key)}", ${FALLBACKS[own.kind]}`
+      : font(key)!.stack;
+  };
   return {
     id: layout.id,
     name: layout.name,
     description: layout.description,
     colors: { ...page, ...header },
     ownColors: layout.ownColors ?? {},
-    fonts: { ...standard.fonts, ...layout.fonts } as ResolvedLayout["fonts"],
+    fonts: { heading: stackOf("heading"), body: stackOf("body"), code: stackOf("code") },
     measures: { ...standard.measures, ...layout.measures } as ResolvedLayout["measures"],
     presets: { ...standard.presets, ...layout.presets } as ResolvedLayout["presets"],
+    frame: layout.frame ?? standard.frame ?? null,
     images,
   };
 }
@@ -285,14 +390,23 @@ export function layoutTokens(layout: ResolvedLayout): Record<string, string> {
   for (const [name, value] of Object.entries(layout.ownColors)) {
     tokens[`--color-okf-${layout.id}-${name}`] = value;
   }
-  tokens["--font-okf-display"] = font(layout.fonts.heading)!.stack;
-  tokens["--font-okf-body"] = font(layout.fonts.body)!.stack;
-  tokens["--font-okf-mono"] = font(layout.fonts.code)!.stack;
+  tokens["--font-okf-display"] = layout.fonts.heading;
+  tokens["--font-okf-body"] = layout.fonts.body;
+  tokens["--font-okf-mono"] = layout.fonts.code;
   tokens["--radius-okf-sm"] = `${corners.sm / 16}rem`;
   tokens["--radius-okf"] = `${corners.md / 16}rem`;
   tokens["--radius-okf-lg"] = `${corners.lg / 16}rem`;
   tokens["--leading-okf-body"] = String(layout.measures.lineHeight);
   tokens["--container-okf-prose"] = `${layout.measures.readingWidth}rem`;
+  if (layout.frame) {
+    const { width, color, mat = 0, matColor, radius = 0, shadow = "none" } = layout.frame;
+    tokens["--okf-frame-width"] = `${width}px`;
+    tokens["--okf-frame-color"] = color;
+    tokens["--okf-frame-mat"] = `${mat}px`;
+    tokens["--okf-frame-mat-color"] = matColor ?? "var(--color-okf-canvas)";
+    tokens["--okf-frame-radius"] = `${radius}px`;
+    tokens["--okf-frame-shadow"] = FRAME_SHADOWS[shadow];
+  }
   return tokens;
 }
 
@@ -324,6 +438,7 @@ export function layoutStyle(
       ...(presets.badgeFill !== "soft" && { badgeFill: presets.badgeFill }),
       ...(presets.badgeCase !== "normal" && { badgeCase: presets.badgeCase }),
       ...(presets.buttonShape !== "radius" && { buttonShape: presets.buttonShape }),
+      ...(layout.frame && { tileFrame: layout.frame.around }),
     },
   };
 }
@@ -395,11 +510,24 @@ export function weakContrasts(
     ["headerMuted", "header"],
     ["headerAccent", "header"],
   ];
-  return pairs
-    .map(([text, ground]) => ({
+  // In a frame around a whole tile its text stands on the mat.
+  const mat = layout.frame?.around === "tile" ? layout.frame.matColor : undefined;
+  return [
+    ...pairs.map(([text, ground]) => ({ text, ground: ground as string })),
+    ...(mat
+      ? (["ink", "text", "muted", "accent"] as const).map((text) => ({
+          text,
+          ground: "frame.matColor",
+        }))
+      : []),
+  ]
+    .map(({ text, ground }) => ({
       text,
       ground,
-      ratio: layoutContrast(layout.colors[text], layout.colors[ground]),
+      ratio: layoutContrast(
+        layout.colors[text],
+        ground === "frame.matColor" ? mat! : layout.colors[ground as Key],
+      ),
     }))
     .filter((pair) => pair.ratio < LEAST_CONTRAST);
 }

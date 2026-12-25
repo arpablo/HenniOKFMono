@@ -27,9 +27,13 @@ import {
 /** The largest file of a picture in bytes. */
 export const PICTURE_LIMIT = 300 * 1024;
 
+/** The largest file of a font in bytes. A reader loads it before the text looks right. */
+export const FONT_LIMIT = 200 * 1024;
+
 const MANIFEST = "layout.json";
 const SHEET = "layout.css";
 const PICTURES = "images";
+const FONTS = "fonts";
 
 /** At-rules that keep a style sheet to itself; `@import` and `@font-face` would load files. */
 const AT_RULES = ["media", "supports", "container", "keyframes"];
@@ -161,6 +165,30 @@ function pictureFaults(folder: string, manifest: LayoutManifest): string[] {
   return faults;
 }
 
+/** Every fault of the fonts of a layout: missing, unused, too large, no WOFF2. */
+function fontFaults(folder: string, manifest: LayoutManifest): string[] {
+  const directory = path.join(folder, FONTS);
+  const there = fs.existsSync(directory) ? fs.readdirSync(directory) : [];
+  const own = Object.values(manifest.ownFonts ?? {});
+  const fonts = new Set(own.flatMap(({ files }) => files.map(({ file }) => file)));
+  const named = new Set([...fonts, ...own.map(({ license }) => license)]);
+  const faults = [...named]
+    .filter((file) => !there.includes(file))
+    .map((file) => `${FONTS}/${file} is missing`);
+  for (const file of there) {
+    const at = `${FONTS}/${file}`;
+    if (!named.has(file)) faults.push(`${at} belongs to no font`);
+    if (!fonts.has(file)) continue;
+    const content = fs.readFileSync(path.join(directory, file));
+    if (content.length > FONT_LIMIT) {
+      const size = Math.ceil(content.length / 1024);
+      faults.push(`${at} has ${size} KB, at most ${FONT_LIMIT / 1024}`);
+    }
+    if (content.toString("latin1", 0, 4) !== "wOF2") faults.push(`${at} is no WOFF2 file`);
+  }
+  return faults;
+}
+
 /** The manifest of a folder, or its faults. */
 function readManifest(folder: string): { manifest?: LayoutManifest; faults: string[] } {
   let raw: unknown;
@@ -220,13 +248,14 @@ export function checkLayouts(directory: string): CheckedLayouts {
         found.map((fault) => `${SHEET}: ${fault}`),
       );
     }
-    const known = [MANIFEST, SHEET, PICTURES];
+    const known = [MANIFEST, SHEET, PICTURES, FONTS];
     for (const entry of fs.readdirSync(folder)) {
       if (!known.includes(entry)) add(name, [`${entry} does not belong to a layout`]);
     }
     if (!read.manifest) continue;
     layouts.push(read.manifest);
     add(name, pictureFaults(folder, read.manifest));
+    add(name, fontFaults(folder, read.manifest));
     if (name === STANDARD_LAYOUT) {
       const missing = missingInStandard(read.manifest, Object.keys(LAYOUT_PLACES));
       add(

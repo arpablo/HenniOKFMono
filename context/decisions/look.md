@@ -130,6 +130,12 @@ On 2026-12-06:
     (2026-12-24). A layout may bring its own picture for folders without an
     image. The image of a folder still goes first, and the tile always
     shows a picture. This relaxes decision 97 in this one point.
+142. **Fonts, a picture for bundles and frames in a layout** (2026-12-25).
+    The user wants a layout to bring new fonts, described in the
+    documentation, a standard picture for bundles as for folders, in OKF
+    too, with the two letters over it as before, and a frame around the
+    tiles that a layout can change, such as a modern picture frame instead
+    of the lines. Determination KJ.
 
 ## Determined by Claude, confirmed
 
@@ -446,3 +452,16 @@ Confirmed with decision 38 (2026-12-08):
   on `canvas` and `surface`. Their colours never change with a layout, so
   a dark page is refused, not shown with warnings nobody can read. A dark
   layout would need a second set of safety colours, which is left open.
+- **KJ. How a layout brings fonts, a picture for bundles and a frame**
+  (2026-12-25, unconfirmed). Fonts are WOFF2 files of at most 200 KB in
+  `fonts/`, with the licence beside them, never an address of another
+  server. Their family carries the identifier of the layout. The place
+  `bundle-tile` may be empty, unlike `folder-tile`: then the drawn cover
+  stays, and Playground and Rhino keep theirs. The picture of OKF is made
+  from `end.webp`, moved to the right to leave room for the letters. Over a
+  picture the letters have the colour of a title instead of white, since
+  the pictures are light. The frame is a value of `layout.json`, not an
+  entry of the editor. It surrounds the tiles of the start page, of a folder
+  and of the settings, the only ones with lines, either the picture or the
+  whole tile. A framed picture does not grow under the pointer, because it
+  would cover the mat. No shipped layout has a frame.

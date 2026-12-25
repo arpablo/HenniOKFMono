@@ -58,6 +58,9 @@
     "folder-tile": {
       "file": "folder.webp"
     },
+    "bundle-tile": {
+      "file": "bundle.webp"
+    },
     "folder-head": null,
     "bundle-empty": null,
     "empty": null,

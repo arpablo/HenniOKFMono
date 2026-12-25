@@ -47,9 +47,17 @@ most: `library-head`, `folder-tile`, `sign-in`. Bring a file to WebP under
 300 KB at the size of the table in the guide, for example with `sharp`,
 which is installed. Look at each file before you use it.
 
+`bundle-tile` carries two letters at its bottom left, so keep that corner
+light and calm, or turn letters and veil around in `layout.css`.
+
+A font that is not in the catalogue comes as WOFF2 files in `fonts/` with
+its licence (`ownFonts`). Take it from Fontsource with `npm pack`, and use
+only a font whose licence allows a public repository.
+
 ## 4. Rules last
 
-Write `layout.css` only for what no value can express, or delete it. Read
+Write `layout.css` only for what no value can express, or delete it. A
+frame around the tiles is a value (`frame`). Read
 `apps/bundle-viewer/layouts/rhino/layout.css` for heads as dark stages and
 `apps/bundle-viewer/layouts/playful/layout.css` for cards and motion. When
 a rule needs a class that is not in `LAYOUT_CLASSES`, first look for a
