@@ -165,7 +165,8 @@ The style sheet has a few rules for the tiles and the terracotta line:
 }
 ```
 
-In this run the agent had the MCP server of Magnific, and so `credits` names it.
+In this run the MCP server of Magnific was connected and the request named it. The
+request above is worded for any tool. That is why `credits` names Magnific here.
 With another tool that line names yours. The terms of the service have to allow
 you to publish the pictures.
 
