@@ -72,13 +72,19 @@ function filesOf(
     });
 }
 
-function opened(root: string, files: SourceFile[], version: string): OpenedSource {
+function opened(
+  root: string,
+  name: string,
+  files: SourceFile[],
+  version: string,
+): OpenedSource {
   const known = new Set(files.map((f) => f.path));
   const place = (p: string) => {
     if (!known.has(p)) throw new ProducerError(`The source holds no file ${p}.`);
     return path.join(root, ...p.split("/"));
   };
   return {
+    name,
     files,
     version,
     has: (p) => known.has(p),
@@ -94,7 +100,7 @@ function openDirectory(options: SourceOptions): OpenedSource {
   }
   const files = filesOf(root, options.exclude ?? [], (_, s) => s.mtime.toISOString());
   const version = createHash("sha256").update(JSON.stringify(files)).digest("hex");
-  return opened(root, files, version);
+  return opened(root, path.basename(root), files, version);
 }
 
 /** The time of the last commit of every file, from the whole history. */
@@ -177,7 +183,8 @@ async function openRepository(options: SourceOptions): Promise<OpenedSource> {
     // Never the time of the checkout, which another run would have differently.
     (p) => times.get(p) ?? newest,
   );
-  return opened(state, files, commit);
+  const last = new URL(url).pathname.split("/").filter(Boolean).at(-1) ?? "source";
+  return opened(state, decodeURIComponent(last).replace(/\.git$/, ""), files, commit);
 }
 
 /** Opens a source in its newest state; throws a `ProducerError` with a reason fit for the user. */

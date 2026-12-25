@@ -471,6 +471,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | KM | The web service as a source | [library](decisions/library.md) |
 | KN | The framework for converters | [library](decisions/library.md) |
 | KO | How the contents keep the current page in view | [reading](decisions/reading.md) |
+| KP | How a vault of Obsidian becomes a bundle | [library](decisions/library.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

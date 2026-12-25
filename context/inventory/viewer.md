@@ -131,3 +131,15 @@ folder page and of the start page of a bundle: the tiles, the covers, the
 dark head, the banner, the chapters and the column beside them.
 The tests in `e2e/styles.spec.ts` exercise a custom variant, narrow screens,
 search and accessibility.
+
+## `apps/obsidian-okf`
+
+| Module | What | Exports |
+| --- | --- | --- |
+| `src/main.ts` | the command `npm run obsidian` | |
+| `src/converter.ts` | the converter: the pages and the `index.md` of every folder | `obsidian` |
+| `src/vault.ts` | the notes and files of a vault, their names in the bundle, what a link leads to | `Note`, `Vault`, `Report`, `readVault` |
+| `src/body.ts` | the text of a note: links, embeds, callouts, comments, tags | `ConvertedBody`, `BodyContext`, `convertBody` |
+| `src/properties.ts` | the properties of a note as front matter | `ID_PROPERTY`, `titleIn`, `convertProperties` |
+| `src/ids.ts` | concept ids written into a vault | `IDS_USAGE`, `withId`, `idsCommand` |
+| `example-vault/` | a small vault with everything the converter knows | |

@@ -2,6 +2,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { parseArgs } from "node:util";
+import { parseActor } from "@okfmono/okf/actor";
+import { isSlug } from "@okfmono/okf/slug";
 import { BUNDLE_FORMATS, type BundleFormat } from "@okfmono/okf-sources/service-list";
 import type { Output } from "./check-source.ts";
 import { type Checked, checkReport, checkSources } from "./check.ts";
@@ -36,7 +38,8 @@ ${command} publish --source <folder or repository> --target <folder or repositor
     [--path <folder in the target>] [--branch <branch>]
 
 Both take --exclude <folder>, more than once if needed, and --author <who wrote the source>,
-such as human:anna. A repository is an address starting with https://.
+such as human:anna. --title names the bundle, and --id gives it a lasting name for its address
+(lowercase letters, digits and hyphens); without them the name of the source counts. A repository is an address starting with https://.
 
 Tokens stand in the environment: ${TOKENS.source} for the source,
 ${TOKENS.target} for the target, ${TOKENS.service} for those who read the service.`;
@@ -46,6 +49,8 @@ const OPTIONS = {
   source: { type: "string" },
   exclude: { type: "string", multiple: true },
   author: { type: "string" },
+  id: { type: "string" },
+  title: { type: "string" },
   target: { type: "string" },
   path: { type: "string" },
   branch: { type: "string" },
@@ -136,6 +141,19 @@ export async function runConverter(
   const port = Number(values.port ?? 3390);
   if (!Number.isInteger(port) || port < 0 || port > 65535) return wrong("--port is a number.");
 
+  const author = values.author?.trim() || null;
+  if (author && parseActor(author).form === "malformed") {
+    return wrong("--author is an actor of OKF, such as human:anna or team:docs.");
+  }
+  const id = values.id ?? null;
+  if (id !== null && !isSlug(id)) {
+    return wrong("--id holds lowercase letters, digits and single hyphens.");
+  }
+  if (converter.layout !== "bundle" && (id !== null || values.title !== undefined)) {
+    return wrong(`${converter.name} makes several bundles and takes neither --id nor --title.`);
+  }
+  const told = { author, id, title: values.title?.trim() || null };
+
   const place = (p: string) =>
     isAddress(p) || /^[^/\\]+@[^/\\]+:/.test(p) ? p : path.resolve(cwd, p);
   const token = (name: string) => env[name]?.trim() || null;
@@ -149,14 +167,13 @@ export async function runConverter(
       token: token(TOKENS.source),
       schemes,
     });
-  const author = values.author?.trim() || null;
   try {
     if (mode === "serve") {
       const access = token(TOKENS.service);
       const service: ServeOptions = {
         converter,
         open,
-        author,
+        ...told,
         format,
         token: access,
         onProduced: (p) => out.log([summary(p), messagesText(p)].filter(Boolean).join("\n")),
@@ -180,7 +197,7 @@ export async function runConverter(
         throw new ProducerError("The source and the target must not lie in each other.");
       }
     }
-    const production = await produce(converter, await open(), { author });
+    const production = await produce(converter, await open(), told);
     out.log([summary(production), messagesText(production)].filter(Boolean).join("\n"));
     const check = async (directory: string) => {
       const checked: Checked = await checkSources([

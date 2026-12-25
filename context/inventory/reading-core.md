@@ -53,7 +53,7 @@
 | --- | --- | --- |
 | `converter.ts` | what a converter is, and what it reads and gives back | `SourceFile`, `SourceFiles`, `FileContent`, `ProducedBundle`, `ConverterOptions`, `Converter`, `ProducerError` |
 | `source.ts` | opening a folder or a Git repository, with the time each file changed | `SourceOptions`, `OpenedSource`, `isAddress`, `checkAddress`, `refuseSsh`, `commitTimes`, `openSource` |
-| `produce.ts` | running a converter: the rules for its bundles, hashes and versions | `PreparedFile`, `PreparedBundle`, `Message`, `Production`, `contentOf`, `prepareBundle`, `produce` |
+| `produce.ts` | running a converter: the rules for its bundles, hashes and versions | `PreparedFile`, `PreparedBundle`, `Message`, `Production`, `ProduceOptions`, `contentOf`, `prepareBundle`, `produce` |
 | `serve.ts` | a converter as a web service | `LIST_PATH`, `ServeOptions`, `Service`, `createService`, `serve` |
 | `publish.ts` | writing bundles into a folder or as a commit into a repository | `MANIFEST`, `PublishOptions`, `Published`, `publish` |
 | `command.ts` | the command line of every converter | `TOKENS`, `usage`, `CommandOptions`, `runConverter` |
