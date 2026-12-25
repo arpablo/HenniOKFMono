@@ -3,7 +3,7 @@ type: Tutorial
 title: Create a layout with AI
 description: A coding agent builds the layout Greenhouse from one request, and you check what it made.
 tags: [tutorial, layouts, agents, skill]
-generated: { by: claude-code/2.1.356, at: "2026-12-25T10:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
 ---
 
 # What you get
@@ -43,9 +43,12 @@ Decide where the pictures come from:
 
 - **You have some.** Put them into a folder outside the repository and name
   the folder in the request.
-- **The agent makes them.** It needs a tool for that, such as the connector
-  of an image service. Making pictures usually costs credits, so say how many
-  it may make.
+- **The agent makes them.** Some agents can make pictures themselves, such as
+  Codex. Any other agent needs a tool for it, usually the MCP server of an image
+  service. [Higgsfield](https://higgsfield.ai/mcp) and
+  [Magnific](https://www.magnific.com/mcp) are two of many, and none of them comes
+  with the viewer. Connect one first and ask the agent whether it can make a
+  picture. This often costs money or credits, so say how many it may make.
 - **None.** The layout then shows the pictures of OKF, which suit a light and
   neutral look.
 
@@ -60,8 +63,10 @@ Greenhouse.
 - Titles in a serif, round corners, a dark green header. One warm accent
   of terracotta, used sparingly.
 - Tiles lift a little under the pointer.
-- Make three pictures with Magnific: the head of the start page, the
-  folders without an image, and the sign-in. All others stay as in OKF.
+- Make three pictures with the image tool you have: the head of the
+  start page, the folders without an image, and the sign-in. All others
+  stay as in OKF. If you have no such tool, tell me before you start and
+  build the layout with the pictures of OKF.
 - Look at the result at 1280, 1220 and 390 pixels before you report. Tell
   me what you decided yourself and what you did not check.
 
@@ -75,7 +80,8 @@ Each part has its reason:
   chooses better when it knows the mood.
 - **A few fixed points.** Name what matters to you and leave the rest open.
 - **The pictures and their number.** Three pictures at the places seen most
-  change the look more than any colour.
+  change the look more than any colour. The request names no service, so it works
+  with any image tool. If you have several, name the one you want.
 - **The proof.** The check of the viewer finds faults in the files, but it
   cannot see. The agent has to take pictures of the pages and look at them.
 - **The border.** The rules of the repository ask an agent to record its work
@@ -159,6 +165,10 @@ The style sheet has a few rules for the tiles and the terracotta line:
 }
 ```
 
+In this run the agent had the MCP server of Magnific, and so `credits` names it.
+With another tool that line names yours. The terms of the service have to allow
+you to publish the pictures.
+
 The three pictures were made with short descriptions. The one for the sign-in
 asked for the open door at the bottom right and calm glass at the left, since
 the form stands there.
@@ -216,4 +226,5 @@ happy, go on with [Check it and bring it to your readers](check-and-publish.md).
 | The agent wants to change a component of the viewer | A layout must work with values, pictures and rules alone. |
 | It wants to loosen the check | The check stays as it is. Mend the layout. |
 | It edits `layouts.css` or `layout-files.ts` by hand | `npm run layouts` writes both. |
+| It has no tool for pictures | Go on with the pictures of OKF. I add my own later. |
 | You asked for dark pages | They are not possible. Ask for a dark header and dark heads, as Rhino has them. |
