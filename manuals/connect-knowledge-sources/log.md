@@ -1,0 +1,4 @@
+# Update Log
+
+## 2026-12-25
+* **Create**: the bundle with [OKF as an interface](okf-as-an-interface.md), [Bring in an Obsidian vault](obsidian-vault.md), [Write a service](write-a-service.md), [Write a converter](write-a-converter.md) and [The interface](the-interface.md).

@@ -59,7 +59,8 @@
         "okf-viewer-extensions",
         "okf-ui-components",
         "build-your-own-okf-app",
-        "enhance-okf-viewer"
+        "enhance-okf-viewer",
+        "connect-knowledge-sources"
       ]
     }
   ]

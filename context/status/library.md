@@ -10,8 +10,8 @@ The newest state stands first. The list of all entries is in
 `serve`, `publish` and `ids`, and an example vault. It was read by a running
 viewer as a web service. Not converted: Canvas, Bases, Excalidraw, blocks of
 plugins, formulas, links to a single paragraph, the size of an image, and
-single line breaks, which Obsidian shows and Markdown does not. The guide
-bundle on the interface is open. Decision 144, determination KP.
+single line breaks, which Obsidian shows and Markdown does not. The
+guide is `manuals/connect-knowledge-sources`. Decision 144, determination KP.
 
 ## 2026-12-25: a framework for converters, and the check of a web service
 

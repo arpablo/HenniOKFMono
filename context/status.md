@@ -65,6 +65,7 @@ topic, and its row at the top of the list below.
 
 | Date | Entry | File |
 | --- | --- | --- |
+| 2026-12-25 | a guide to sources of one's own | [documents](status/documents.md) |
 | 2026-12-25 | a converter for Obsidian | [library](status/library.md) |
 | 2026-12-25 | a framework for converters, and the check of a web service | [library](status/library.md) |
 | 2026-12-25 | a web service as a source | [library](status/library.md) |
