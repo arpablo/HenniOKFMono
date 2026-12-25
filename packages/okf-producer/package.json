@@ -1,0 +1,17 @@
+{
+  "name": "@okfmono/okf-producer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "What every converter to OKF bundles needs besides its format: opening the source, versions, a web service, writing into a repository, a check",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    "./typescript": "./scripts/typescript.mjs",
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "@okfmono/okf": "*",
+    "@okfmono/okf-index": "*",
+    "@okfmono/okf-sources": "*"
+  }
+}

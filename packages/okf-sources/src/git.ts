@@ -158,14 +158,23 @@ function reason(stderr: string, fallback: string): string {
   return explainGitError((lines.at(-1) ?? fallback).slice(0, 300));
 }
 
-function git(args: string[], options: GitOptions, deadline: number): Promise<string> {
+/**
+ * Runs Git with the environment of `gitEnv()` and returns what it prints;
+ * `deadline` is a time in milliseconds. Throws a `FetchError` with a reason
+ * fit for the user.
+ */
+export function runGit(args: string[], options: GitOptions, deadline: number): Promise<string> {
   return new Promise((ok, fail) => {
     const left = deadline - Date.now();
     if (left <= 0) return fail(new FetchError("The time to fetch is exceeded."));
     execFile(
       "git",
       args,
-      { env: gitEnv(options) as NodeJS.ProcessEnv, timeout: left, maxBuffer: 8 * 1024 * 1024 },
+      {
+        env: gitEnv(options) as NodeJS.ProcessEnv,
+        timeout: left,
+        maxBuffer: 256 * 1024 * 1024,
+      },
       (error, stdout, stderr) => {
         if (!error) return ok(stdout);
         if ((error as NodeJS.ErrnoException).code === "ENOENT") {
@@ -190,7 +199,7 @@ export async function remoteState(
   const wanted = source.ref
     ? [`refs/heads/${source.ref}`, `refs/tags/${source.ref}`, `refs/tags/${source.ref}^{}`]
     : ["HEAD"];
-  const output = await git(["ls-remote", "--", source.url, ...wanted], options, deadline);
+  const output = await runGit(["ls-remote", "--", source.url, ...wanted], options, deadline);
   const found = new Map<string, string>();
   for (const line of output.split("\n")) {
     const [commit, reference] = line.split("\t");
@@ -220,16 +229,16 @@ async function layOut(
   fs.mkdirSync(dir, { recursive: true });
   if (!fs.existsSync(path.join(repo, "HEAD"))) {
     fs.rmSync(repo, { recursive: true, force: true });
-    await git(["init", "--bare", "--quiet", repo], options, deadline);
+    await runGit(["init", "--bare", "--quiet", repo], options, deadline);
   }
   const inRepo = ["--git-dir", repo];
-  await git(
+  await runGit(
     [...inRepo, "fetch", "--quiet", "--depth", "1", "--no-tags", "--", source.url, reference],
     options,
     deadline,
   );
   const commit = (
-    await git([...inRepo, "rev-parse", "--verify", "FETCH_HEAD^{commit}"], options, deadline)
+    await runGit([...inRepo, "rev-parse", "--verify", "FETCH_HEAD^{commit}"], options, deadline)
   ).trim();
   const sub = source.path ?? "";
   const state = stateName(commit, sub);
@@ -240,7 +249,7 @@ async function layOut(
     fs.rmSync(work, { recursive: true, force: true });
     fs.mkdirSync(work, { recursive: true });
     try {
-      await git(
+      await runGit(
         [
           ...inRepo,
           "--work-tree",

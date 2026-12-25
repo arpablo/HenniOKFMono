@@ -1,9 +1,9 @@
 ---
 type: Reference
 title: okf-sources
-description: Fetching bundles from folders, zip files and Git repositories.
+description: Fetching bundles from folders, zip files, Git repositories and web services.
 tags: [packages, reference, sources, git]
-generated: { by: claude-code/2.1.356, at: "2026-12-22T21:48:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T16:00:00Z" }
 ---
 
 `@okfmono/okf-sources` brings bundles to the place where they can be read.

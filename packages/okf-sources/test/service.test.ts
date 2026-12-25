@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { afterAll, afterEach, beforeEach, describe, expect, it } from "vitest";
-import { zipFiles } from "@okfmono/okf-plugins/zip";
+import { zipFiles } from "@okfmono/okf/zip-writer";
 import type { SourceOptions } from "@okfmono/okf-sources/contract";
 import {
   type SourceResult,

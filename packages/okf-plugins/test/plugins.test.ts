@@ -16,7 +16,7 @@ import {
   sha256,
 } from "@okfmono/okf-plugins/export";
 import { type Plugin, nameOfFile, pluginCandidates } from "@okfmono/okf-plugins/plugins";
-import { ZipRejected, isZipPath, zipFiles } from "@okfmono/okf-plugins/zip";
+import { ZipRejected, isZipPath, zipFiles } from "@okfmono/okf/zip-writer";
 import { cleanUp, makeBundle, setIndex, tempDir } from "../../../test-support/helpers";
 
 /**

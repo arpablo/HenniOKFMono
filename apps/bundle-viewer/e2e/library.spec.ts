@@ -555,7 +555,7 @@ test.describe("search", () => {
 });
 
 test.describe("about the library", () => {
-  test("names bundles, errors of the file, orphans and sources without server paths", async ({
+  test("names bundles, errors of the file and sources without server paths", async ({
     page,
   }) => {
     await page.goto("/about");
@@ -564,7 +564,8 @@ test.describe("about the library", () => {
     const table = page.getByRole("table", { name: "The bundles" });
     await expect(table.getByRole("row")).toHaveCount(5);
     await expect(page.getByText('The folder "Bad Id" is invalid')).toBeVisible();
-    await expect(page.getByText("Garden: no-such-bundle")).toBeVisible();
+    // It might be a hidden one: only an admin learns of it (`visibility.spec.ts`).
+    await expect(page.locator("body")).not.toContainText("no-such-bundle");
     await expect(page.locator(".okf-source-state")).toHaveCount(3);
     await expect(page.locator("body")).not.toContainText("/e2e/library");
     await expect(page.locator("body")).not.toContainText("/packages/okf");

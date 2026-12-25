@@ -27,6 +27,7 @@
     "@okfmono/okf-plugins": "*",
     "@okfmono/okf-react": "*",
     "@okfmono/okf-scp": "*",
+    "@okfmono/okf-producer": "*",
     "@okfmono/okf-sources": "*",
     "@okfmono/okf-styles": "*",
     "@tailwindcss/postcss": "^4.3.5",

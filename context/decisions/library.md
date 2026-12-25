@@ -38,7 +38,7 @@ On 2026-12-06:
     computer at home through a Git repository or a web server, without an
     upload into the viewer. A converter for Obsidian in `apps/` is the
     example, on a framework that further converters share. Built in steps;
-    the first is determination KL, the second KM.
+    the first is determination KL, the second KM, the third KN.
 
 ## Determined by Claude, confirmed
 
@@ -265,3 +265,24 @@ On 2026-12-08, confirmed with decision 47:
   every kind, since `/about` named them to guests. There a reader learns of
   a failed service only that it failed, because the reason may name a
   hidden bundle.
+- **KN. The framework for converters** (2026-12-25, unconfirmed). Decision
+  144, its third step, `@okfmono/okf-producer`. A converter is a function
+  from the files of a source to the files of bundles; it does not know
+  whether it is served or published. The version of a bundle is a hash of
+  the name and version of the converter and of all paths and contents, so a
+  deletion and a better converter count, and the time does not. No bundle
+  at all is an error, so that a missing folder never empties a target. A
+  Git source is fetched with its history, because only that names the time
+  a file changed. `serve` listens on this computer only, unless a token is
+  set; asking for the list looks at the source; three versions stay
+  available; without a fresh result the answer is 503, on which the viewer
+  keeps its state. `publish` owns one folder of the target, named by the
+  hidden file `.okf-producer.json`, stops at a file it did not write,
+  commits only a change and never forces a push. Tokens stand in the
+  environment, never on the command line. A `git@` address is refused.
+  `npm run check-source` reads a service as the viewer does, twice, and
+  compares versions and contents; it shares `checkSources()` with
+  `check-bundle`. The writer of zip files moved to `@okfmono/okf`, since
+  the framework must not import the plugins. On `/about` only an admin
+  learns which bundles a folder names that are not in the library: to a
+  reader a hidden one would stand there by name.

@@ -13,7 +13,6 @@
 /* global console, process */
 
 import fs from "node:fs";
-import { registerHooks } from "node:module";
 import path from "node:path";
 import { parseArgs } from "node:util";
 
@@ -56,21 +55,8 @@ if (!fs.existsSync(target)) stop(`The path ${target} does not exist.`);
 if (fs.statSync(target).isFile() && !/\.zip$/i.test(target)) {
   stop(`${target} is neither a directory nor a zip file.`);
 }
-if (!registerHooks || !process.features.typescript) {
-  stop(`This command needs Node.js 22.18 or newer; this is ${process.version}.`);
-}
 
-// Node.js strips the types itself; the packages import their files without an extension.
-registerHooks({
-  resolve(specifier, context, next) {
-    try {
-      return next(specifier, context);
-    } catch (error) {
-      if (!specifier.startsWith(".") || error.code !== "ERR_MODULE_NOT_FOUND") throw error;
-      return next(`${specifier}.ts`, context);
-    }
-  },
-});
+await import("@okfmono/okf-producer/typescript");
 const { checkBundles, checkReport } = await import("../src/lib/check-bundle.ts");
 
 const checked = await checkBundles(target);

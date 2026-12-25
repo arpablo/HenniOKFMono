@@ -25,6 +25,7 @@
 | `timestamp.ts` | RFC 3339 timestamps | `Timestamp`, `rawText`, `parseTimestamp` |
 | `trust.ts` | trust, staleness, lifecycle, attestability, replacements; computed at read time | `TRUST_TIERS`, `TrustTier`, `TrustInput`, `HistoryEntry`, `Trust`, `computeTrust`, `showsTierBadge`, `Staleness`, `computeStaleness`, `isFresh`, `Lifecycle`, `computeLifecycle`, `Attestability`, `computeAttestability`, `REPLACEMENT_STEPS`, `followReplacement`, `pageTrust` |
 | `yaml-text.ts` | front matter as text: setting keys, appending a verified event | `Segment`, `topLevelSegments`, `AppendedEvent`, `verifiedList`, `sameValue`, `AppendFailed`, `appendVerified`, `KeyValue`, `setKeys` |
+| `zip-writer.ts` | a zip file from texts or bytes, stored, sorted, without a clock | `ZipFiles`, `ZipRejected`, `isZipPath`, `zipFiles` |
 
 ## `@okfmono/okf-scp`
 
@@ -38,13 +39,28 @@
 | --- | --- | --- |
 | `contract.ts` | what every kind of source does alike: the reader and what it delivers | `SourceOptions`, `DeliveredBundle`, `Delivery`, `SourceReader`, `FetchError`, `storageOf`, `bundlesAt` |
 | `directory.ts` | reading a directory where it lies | `directoryOf`, `directoryFingerprint`, `directoryReader` |
-| `git.ts` | fetching a Git repository into the storage | `FETCH_TIMEOUT_MS`, `GitOptions`, `StoredState`, `FetchError`, `storedState`, `writeState`, `stateName`, `gitEnv`, `explainGitError`, `remoteState`, `fetchGit`, `gitReader` |
+| `git.ts` | fetching a Git repository into the storage | `FETCH_TIMEOUT_MS`, `GitOptions`, `StoredState`, `FetchError`, `storedState`, `writeState`, `stateName`, `gitEnv`, `explainGitError`, `runGit`, `remoteState`, `fetchGit`, `gitReader` |
 | `http.ts` | fetching from a web service with `GET`, without redirects | `HttpClient`, `PARALLEL`, `openClient`, `textOf`, `saveTo` |
 | `load.ts` | reading sources into bundle locations; storage | `SourceOptions`, `SourceBundle`, `SourceResult`, `directoryOf`, `storageOf`, `singleName`, `directoryFingerprint`, `loadSource`, `Loaded`, `loadSources`, `bundleRootOf`, `cleanUpStorage`, `statesOf` |
 | `service.ts` | reading a web service, one state per bundle | `ServiceLimits`, `SERVICE_LIMITS`, `serviceReader` |
 | `service-list.ts` | the answers of a web service: the list of bundles, the list of files, their rules | `SERVICE_INTERFACE`, `VERSION_HEADER`, `BUNDLE_FORMATS`, `BundleFormat`, `SERVICE_LIST_LIMITS`, `ListedBundle`, `ServiceList`, `ListedFile`, `versionIn`, `parseServiceList`, `filePathAllowed`, `parseFileList` |
 | `source.ts` | the kinds of sources and the list | `SourceLayout`, `SOURCE_LAYOUTS`, `DirectorySource`, `ZipSource`, `GitSource`, `ServiceSource`, `Source`, `SourceKind`, `SourceOf`, `SOURCE_KINDS`, `SOURCE_LIMITS`, `GIT_SCHEMES`, `TOKEN_PREFIX`, `CheckOptions`, `urlAllowed`, `repositoryPathAllowed`, `refAllowed`, `tokenVariablePattern`, `Checked`, `checkSource`, `SourceList`, `parseSourceList`, `sourceEntry`, `layoutOf`, `isStored`, `placeOf`, `withPlace`, `pathFieldOf`, `tokenVariableOf`, `tokenFromEnvironment` |
 | `zip.ts` | unpacking a zip file into the storage | `ZipLimits`, `ZIP_LIMITS`, `fileHash`, `unpack`, `bundleDirectoryOf`, `fetchZip`, `zipReader` |
+
+## `@okfmono/okf-producer`
+
+| Module | What | Exports |
+| --- | --- | --- |
+| `converter.ts` | what a converter is, and what it reads and gives back | `SourceFile`, `SourceFiles`, `FileContent`, `ProducedBundle`, `ConverterOptions`, `Converter`, `ProducerError` |
+| `source.ts` | opening a folder or a Git repository, with the time each file changed | `SourceOptions`, `OpenedSource`, `isAddress`, `checkAddress`, `refuseSsh`, `commitTimes`, `openSource` |
+| `produce.ts` | running a converter: the rules for its bundles, hashes and versions | `PreparedFile`, `PreparedBundle`, `Message`, `Production`, `contentOf`, `prepareBundle`, `produce` |
+| `serve.ts` | a converter as a web service | `LIST_PATH`, `ServeOptions`, `Service`, `createService`, `serve` |
+| `publish.ts` | writing bundles into a folder or as a commit into a repository | `MANIFEST`, `PublishOptions`, `Published`, `publish` |
+| `command.ts` | the command line of every converter | `TOKENS`, `usage`, `CommandOptions`, `runConverter` |
+| `check.ts` | the findings of sources without a viewer, and two fetches compared | `CheckedBundle`, `Checked`, `checkSources`, `checkRepeated`, `checkReport` |
+| `check-source.ts` | the command `npm run check-source` | `Output`, `checkSourceCommand` |
+| `scripts/typescript.mjs` | lets a command load the TypeScript of the packages in Node.js | |
+| `scripts/check-source.mjs` | starts `check-source.ts` | |
 
 ## `@okfmono/okf-index`
 

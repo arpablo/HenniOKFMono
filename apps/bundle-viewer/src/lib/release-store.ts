@@ -4,7 +4,7 @@ import path from "node:path";
 import { assembleMarketplace, sha256, type MarketplaceInfo } from "@okfmono/okf-plugins/export";
 import type { Plugin } from "@okfmono/okf-plugins/plugins";
 import type { ReleaseReview } from "@okfmono/okf-plugins/releases";
-import { zipFiles } from "@okfmono/okf-plugins/zip";
+import { zipFiles } from "@okfmono/okf/zip-writer";
 import { dataDirectory } from "./config";
 
 type DB = Database.Database;
