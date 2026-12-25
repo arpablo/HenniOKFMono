@@ -41,6 +41,7 @@ const BUNDLES = [
   "fina-s2-scp-de",
   "fina-scp-combined",
   "okf-review-skills",
+  "my-virtual-gallery",
 ];
 /** The bundles that break OKF or the profile on purpose. */
 const FAULTY = [

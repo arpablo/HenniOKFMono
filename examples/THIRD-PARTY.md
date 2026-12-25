@@ -56,3 +56,10 @@ folder of the Fina S1. The texts and images of the pages are unchanged.
 The German pages carry the language `de` in the map `x-okf-scp`. The
 `index.md` files, the four maps in `maps/` and the log were written for
 this repository.
+
+## My Virtual Gallery
+
+The texts of `my-virtual-gallery` were written for this repository. Its
+134 images come from Wikimedia Commons, each under its own licence or in
+the public domain. The page `image-credits.md` of the bundle names the
+author, the licence and the source of every one.

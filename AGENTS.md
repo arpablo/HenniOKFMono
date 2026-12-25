@@ -22,7 +22,7 @@ changed by the admin, sorted into folders. It has a tag
 cloud, the graph view, sign-in, comments, `/users`, `/mcp`, `/plugins`, embeds of one page in another, the style
 variants an admin chooses at `/settings/styles` and the extensions the admin
 switches at `/settings/extensions`; `examples/`
-holds twelve example bundles, `faulty-examples/` five that break the
+holds thirteen example bundles, `faulty-examples/` five that break the
 rules on purpose.
 `manuals/` holds the documentation of the viewer, a series of five articles that
 introduce it, two specifications, the reference of the UI components, a tutorial on the packages and a guide to changing the viewer in its code. Details in
@@ -58,7 +58,7 @@ compiles them along with its own code.
 | `packages/okf-mcp/` | the MCP server over the index, with skills, for agents with an API key |
 | `packages/okf-next/` | accounts, comments, style variants, MCP and plugins in Next.js: the environment, server actions, the pages as server components, the routes of the accounts, of the style variants, of MCP and of the plugins |
 | `apps/bundle-viewer/` | the web application that shows the bundles from the sources and folders of its library in the data directory, seeded from a library file (`OKF_LIBRARY`) or one bundle (`OKF_BUNDLE`), with the layouts by their contract in `layouts/` (values, rules and pictures; `npm run layouts` after a change there, `npm run new-layout` for a new one), Vitest in `test/` and Playwright in `e2e/` |
-| `examples/` | twelve example bundles (four of the OKF project, `fina-s1` and its variant `fina-s2` without keys `x-`, their copies `fina-s1-scp` and `fina-s2-scp` with the Structured Concept Profile, and the German translations of these, `fina-s1-scp-de` and `fina-s2-scp-de`, the four in one bundle, `fina-scp-combined`, and `okf-review-skills` with four skills for writing and reviewing a bundle), their licences and origins, `library.json` for the library with the bundles of `faulty-examples/` in its folder Faulty bundles and those of `manuals/` in its folder Documentation, and `library-github.json`, the same from GitHub |
+| `examples/` | thirteen example bundles (four of the OKF project, `fina-s1` and its variant `fina-s2` without keys `x-`, their copies `fina-s1-scp` and `fina-s2-scp` with the Structured Concept Profile, and the German translations of these, `fina-s1-scp-de` and `fina-s2-scp-de`, the four in one bundle, `fina-scp-combined`, `okf-review-skills` with four skills for writing and reviewing a bundle, and `my-virtual-gallery`, a gallery of famous paintings with two maps), their licences and origins, `library.json` for the library with the bundles of `faulty-examples/` in its folder Faulty bundles and those of `manuals/` in its folder Documentation, and `library-github.json`, the same from GitHub |
 | `faulty-examples/` | five bundles `faulty-…` that raise the findings on purpose, with their licence |
 | `tests/` | tests across packages, the test of `examples/` and of the bundles of `manuals/` |
 | `test-support/` | helpers shared by the tests |

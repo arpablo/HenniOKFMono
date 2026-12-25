@@ -4,6 +4,13 @@ What exists and since when, on the bundles of `manuals/`, articles, screenshots,
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-25: a gallery of famous paintings
+
+`examples/my-virtual-gallery` holds paintings since 1500, their painters,
+styles and museums, six pages on the art market and two maps (decision 143,
+determination KK). The facts were not reviewed by a person yet, so no page
+carries `verified`.
+
 ## 2026-12-25: a bundle on changing the viewer in its code
 
 `manuals/enhance-okf-viewer` has its first section, "Create an individual

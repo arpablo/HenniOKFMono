@@ -16,6 +16,7 @@ read as OKF 0.3 and are conformant (`tests/examples.test.ts`).
 | `fina-s1-scp-de/`, `fina-s2-scp-de/` | German translations of `fina-s1-scp` and `fina-s2-scp` as parallel bundles: every page carries the concept id, revision and relations of its English page, the root the language `de`, so the viewer shows both languages as one concept. Pages the two manuals share read the same in both translations | CC BY 4.0 |
 | `fina-scp-combined/` | the four bundles above with the profile in one bundle, a folder for each, the German pages with the language `de`. A page that is the same for both machines stands only once, in the folder of the Fina S1. One map for each former bundle gives its manual (`maps/`). The links of six pages of the Fina S2 to shared pages find no target (`link-broken`), because a link keeps the text of its former bundle | CC BY 4.0 |
 | `okf-review-skills/` | "Skills for OKF bundles": four skills for an agent, each a concept of the type `OKF-Skill`. One writes or extends a bundle, three review one against OKF 0.3, against the OKF Structured Concept Profile and against a set of writing rules. A concept of the type `OKF-Plugin` names two of the reviews, and a guide says how to use them. The viewer offers them as plugins for Claude Code and Codex at `/plugins` | CC BY 4.0 |
+| `my-virtual-gallery/` | "My Virtual Gallery": the most famous paintings since 1500 with their painters, styles and museums, six pages on the art market and two maps, a history of painting and paintings as investments | texts CC BY 4.0, each image its own licence (`image-credits.md` in the bundle) |
 
 The bundles that break the rules on purpose lie in
 [`../faulty-examples/`](../faulty-examples/README.md).
@@ -35,9 +36,9 @@ npm run viewer -- examples      # this folder alone, one bundle per subfolder
 
 `library.json` names three sources with one bundle per subfolder: this
 folder, `../faulty-examples` and `../manuals`. It sorts the bundles into
-five folders: the OKF project, OKF Samples (the espresso machine), SCP
+six folders: the OKF project, OKF Samples (the espresso machine), SCP
 Samples (the espresso machine with the profile, in English and German,
-and the review skills), Faulty bundles, and Documentation (the bundles
+and the review skills), Art (the gallery), Faulty bundles, and Documentation (the bundles
 of `manuals/`).
 
 `library-github.json` names the same three folders of this repository on

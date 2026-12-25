@@ -84,6 +84,11 @@ The rules for entries and the list of all of them are in
     user asked for the bundle "Enhance OKF Viewer" on how to adapt the viewer
     programmatically. Its first section, "Create an individual layout",
     describes how to make a layout by hand and with AI. Determination KI.
+143. **A gallery of famous paintings** (2026-12-25). The user asked for the
+    bundle "My Virtual Gallery" in English, with the most famous paintings
+    since 1500, their painters, museums and styles, free images on the pages
+    and at least two maps, the history of painting and paintings as an
+    investment. Determination KK.
 
 ## Determined by Claude, confirmed
 
@@ -301,3 +306,9 @@ On 2026-12-08, confirmed with decision 41:
   and pictures, not in `layouts/`, so that no admin has to choose among
   examples. A test puts them together from the pages and runs the check of
   the layouts. The run with AI was made by the agent that wrote the page.
+- **KK. What the gallery shows and where it lies** (2026-12-25,
+  unconfirmed). Decision 143. The bundle is `examples/my-virtual-gallery`,
+  in a folder Art of the library. Paintings whose painters died less than
+  70 years ago are described and not shown, and so is Kahlo. A photo of a
+  painter or a museum may carry CC BY or CC BY-SA, `image-credits.md` names
+  author, licence and source of each. Prices are as of December 2026.
