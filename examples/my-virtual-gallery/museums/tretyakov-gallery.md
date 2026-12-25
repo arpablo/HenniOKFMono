@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "Tretyakov Gallery, website"
     resource: "https://www.tretyakovgallery.ru/en/"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Tretyakov Gallery, view of the building](../images/museums/tretyakov-gallery.jpg)
@@ -24,6 +24,7 @@ Tretyakov Gallery, view of the building. Image by A.Savin, [CC BY-SA 3.0](https:
 | **City** | Moscow, Russia |
 | **Founded** | 1856 |
 | **Website** | [tretyakovgallery.ru](https://www.tretyakovgallery.ru/en/) |
+| **Wikipedia** | [Tretyakov Gallery](https://en.wikipedia.org/wiki/Tretyakov_Gallery) |
 
 # The house
 

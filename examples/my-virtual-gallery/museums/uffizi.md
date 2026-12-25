@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "Uffizi Galleries, website"
     resource: "https://www.uffizi.it/en"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Uffizi Galleries, view of the building](../images/museums/uffizi.jpg)
@@ -24,6 +24,7 @@ Uffizi Galleries, view of the building. Image by Arek N, [CC BY-SA 3.0](https://
 | **City** | Florence, Italy |
 | **Founded** | built from 1560, open to the public since 1769 |
 | **Website** | [uffizi.it](https://www.uffizi.it/en) |
+| **Wikipedia** | [Uffizi](https://en.wikipedia.org/wiki/Uffizi) |
 
 # The house
 

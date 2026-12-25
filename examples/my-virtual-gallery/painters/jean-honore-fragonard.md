@@ -6,8 +6,8 @@ tags: [painter, rococo]
 sources:
   - id: s1
     title: "Wikipedia, Jean-Honoré Fragonard"
-    resource: "https://en.wikipedia.org/wiki/Jean-Honoré_Fragonard"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+    resource: "https://en.wikipedia.org/wiki/Jean-Honor%C3%A9_Fragonard"
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Jean-Honoré Fragonard](../images/painters/jean-honore-fragonard.jpg)
@@ -21,6 +21,7 @@ Portrait of Jean-Honoré Fragonard. Image by Jean-Honoré Fragonard, Public doma
 | **Lived** | 1732 to 1806 |
 | **Born in** | Grasse, France |
 | **Style** | [Rococo](../styles/rococo.md) |
+| **Wikipedia** | [Jean-Honoré Fragonard](https://en.wikipedia.org/wiki/Jean-Honor%C3%A9_Fragonard) |
 
 # Life
 

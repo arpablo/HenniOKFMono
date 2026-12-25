@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, El Greco"
     resource: "https://en.wikipedia.org/wiki/El_Greco"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of a man, thought to be El Greco](../images/painters/el-greco.jpg)
@@ -21,6 +21,7 @@ Portrait of a man, thought to be El Greco. Image by El Greco, Public domain, [Wi
 | **Lived** | 1541 to 1614 |
 | **Born in** | Candia on Crete, then under Venetian rule |
 | **Style** | [Mannerism](../styles/mannerism.md) |
+| **Wikipedia** | [El Greco](https://en.wikipedia.org/wiki/El_Greco) |
 
 # Life
 

@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Orange, Red, Yellow"
     resource: "https://en.wikipedia.org/wiki/Orange,_Red,_Yellow"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 > [!NOTE]
@@ -28,6 +28,7 @@ The painter Mark Rothko. Image by Consuelo Kanaga, No restrictions, [Wikimedia C
 | **Style** | [Abstract Expressionism](../styles/abstract-expressionism.md) |
 | **Where it is** | Private collection |
 | **Known price** | 86.9 million US dollars, Christie's New York, 8 May 2012 |
+| **Wikipedia** | [Orange, Red, Yellow](https://en.wikipedia.org/wiki/Orange,_Red,_Yellow) |
 
 # What you see
 Three blocks of orange and yellow float on a red ground. Their edges are blurred, so they seem to hover and to pulse. If you stand near it, as the painter wished, the colour fills your whole field of view.

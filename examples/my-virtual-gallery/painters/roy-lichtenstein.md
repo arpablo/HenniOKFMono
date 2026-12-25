@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Roy Lichtenstein"
     resource: "https://en.wikipedia.org/wiki/Roy_Lichtenstein"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Roy Lichtenstein](../images/painters/roy-lichtenstein.jpg)
@@ -21,6 +21,7 @@ Portrait of Roy Lichtenstein. Image by Bernard Gotfryd, Public domain, [Wikimedi
 | **Lived** | 1923 to 1997 |
 | **Born in** | New York, United States |
 | **Style** | [Pop Art](../styles/pop-art.md) |
+| **Wikipedia** | [Roy Lichtenstein](https://en.wikipedia.org/wiki/Roy_Lichtenstein) |
 
 # Life
 

@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Grant Wood"
     resource: "https://en.wikipedia.org/wiki/Grant_Wood"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Grant Wood](../images/painters/grant-wood.jpg)
@@ -21,6 +21,7 @@ Portrait of Grant Wood. Image by Grant Wood, Public domain, [Wikimedia Commons](
 | **Lived** | 1891 to 1942 |
 | **Born in** | Near Anamosa, Iowa, United States |
 | **Style** | [American Realism and Regionalism](../styles/american-realism.md) |
+| **Wikipedia** | [Grant Wood](https://en.wikipedia.org/wiki/Grant_Wood) |
 
 # Life
 

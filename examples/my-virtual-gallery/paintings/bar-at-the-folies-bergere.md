@@ -6,8 +6,8 @@ tags: [painting, impressionism, leisure, paris, mirror, france]
 sources:
   - id: s1
     title: "Wikipedia, A Bar at the Folies-Bergère"
-    resource: "https://en.wikipedia.org/wiki/A_Bar_at_the_Folies-Bergère"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+    resource: "https://en.wikipedia.org/wiki/A_Bar_at_the_Folies-Berg%C3%A8re"
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![A Bar at the Folies-Bergère by Édouard Manet](../images/paintings/bar-at-the-folies-bergere.jpg)
@@ -24,6 +24,7 @@ generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
 | **Size** | 96 × 130 cm |
 | **Style** | [Impressionism](../styles/impressionism.md) |
 | **Where it is** | [The Courtauld Gallery](../museums/courtauld-gallery.md), London |
+| **Wikipedia** | [A Bar at the Folies-Bergère](https://en.wikipedia.org/wiki/A_Bar_at_the_Folies-Berg%C3%A8re) |
 
 # What you see
 A barmaid stands behind a marble counter, her hands on the edge. Champagne, beer with a red triangle on the label, a glass with roses and a bowl of oranges stand before her. Her gaze is empty or tired. Behind her a huge mirror shows the crowded hall, chandeliers and, at the top left, the green shoes of a trapeze artist.

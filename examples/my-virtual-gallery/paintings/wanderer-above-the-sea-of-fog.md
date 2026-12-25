@@ -5,9 +5,9 @@ description: "A man seen from behind, and the most quoted image of German Romant
 tags: [painting, romanticism, landscape, germany]
 sources:
   - id: s1
-    title: "Wikipedia, Wanderer above the Sea of Fog"
-    resource: "https://en.wikipedia.org/wiki/Wanderer_above_the_Sea_of_Fog"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+    title: "Wikipedia, Wanderer Above the Sea of Fog"
+    resource: "https://en.wikipedia.org/wiki/Wanderer_Above_the_Sea_of_Fog"
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Wanderer above the Sea of Fog by Caspar David Friedrich](../images/paintings/wanderer-above-the-sea-of-fog.jpg)
@@ -24,6 +24,7 @@ Caspar David Friedrich, Wanderer above the Sea of Fog, c. 1817. Image by Caspar 
 | **Size** | 94.8 × 74.8 cm |
 | **Style** | [Romanticism](../styles/romanticism.md) |
 | **Where it is** | [Hamburger Kunsthalle](../museums/hamburger-kunsthalle.md), Hamburg |
+| **Wikipedia** | [Wanderer Above the Sea of Fog](https://en.wikipedia.org/wiki/Wanderer_Above_the_Sea_of_Fog) |
 
 # What you see
 A man in a dark green coat stands on a rock with a walking stick. His back is turned to us. Below him fog fills the valleys, and only peaks and a few trees rise out of it. The horizon meets the figure at the chest. All lines of the hills run towards him.

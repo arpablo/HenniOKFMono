@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, The Swing (Fragonard)"
     resource: "https://en.wikipedia.org/wiki/The_Swing_(Fragonard)"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Swing by Jean-Honoré Fragonard](../images/paintings/the-swing.jpg)
@@ -24,6 +24,7 @@ Jean-Honoré Fragonard, The Swing, c. 1767 to 1768. Image by Jean-Honoré Fragon
 | **Size** | 81 × 64.2 cm |
 | **Style** | [Rococo](../styles/rococo.md) |
 | **Where it is** | [The Wallace Collection](../museums/wallace-collection.md), London |
+| **Wikipedia** | [The Swing (Fragonard)](https://en.wikipedia.org/wiki/The_Swing_(Fragonard)) |
 
 # What you see
 A young woman in a froth of pink silk flies on a swing through an overgrown park. An older man in the shadow pulls the ropes. In the bushes before her lies a young man with a perfect view under her skirts. She knows it, and kicks her slipper in his direction.

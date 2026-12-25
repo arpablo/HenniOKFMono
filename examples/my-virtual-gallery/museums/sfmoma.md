@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "San Francisco Museum of Modern Art, website"
     resource: "https://www.sfmoma.org"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![San Francisco Museum of Modern Art, view of the building](../images/museums/sfmoma.jpg)
@@ -24,6 +24,7 @@ San Francisco Museum of Modern Art, view of the building. Image by Beyond My Ken
 | **City** | San Francisco, United States |
 | **Founded** | 1935 |
 | **Website** | [sfmoma.org](https://www.sfmoma.org) |
+| **Wikipedia** | [San Francisco Museum of Modern Art](https://en.wikipedia.org/wiki/San_Francisco_Museum_of_Modern_Art) |
 
 # The house
 

@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Caravaggio"
     resource: "https://en.wikipedia.org/wiki/Caravaggio"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Caravaggio](../images/painters/caravaggio.jpg)
@@ -21,6 +21,7 @@ Portrait of Caravaggio. Image by Ottavio Leoni, Public domain, [Wikimedia Common
 | **Lived** | 1571 to 1610 |
 | **Born in** | Milan, Italy |
 | **Style** | [Baroque](../styles/baroque.md) |
+| **Wikipedia** | [Caravaggio](https://en.wikipedia.org/wiki/Caravaggio) |
 
 # Life
 

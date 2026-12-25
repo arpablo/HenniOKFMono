@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, American Gothic"
     resource: "https://en.wikipedia.org/wiki/American_Gothic"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![American Gothic by Grant Wood](../images/paintings/american-gothic.jpg)
@@ -24,6 +24,7 @@ Grant Wood, American Gothic, 1930. Image by Grant Wood, Public domain, [Wikimedi
 | **Size** | 78 × 65.3 cm |
 | **Style** | [American Realism and Regionalism](../styles/american-realism.md) |
 | **Where it is** | [Art Institute of Chicago](../museums/art-institute-of-chicago.md), Chicago |
+| **Wikipedia** | [American Gothic](https://en.wikipedia.org/wiki/American_Gothic) |
 
 # What you see
 A man with a pitchfork and a woman in an apron stand in front of a white wooden house. He looks straight at us, she looks past him. Neither smiles. Behind them rises a pointed window in the Gothic style, much too grand for such a small house.

@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, The Cradle (Morisot)"
     resource: "https://en.wikipedia.org/wiki/The_Cradle_(Morisot)"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Cradle by Berthe Morisot](../images/paintings/the-cradle.jpg)
@@ -24,6 +24,7 @@ Berthe Morisot, The Cradle, 1872. Image by Berthe Morisot, Public domain, [Wikim
 | **Size** | 56 × 46 cm |
 | **Style** | [Impressionism](../styles/impressionism.md) |
 | **Where it is** | [Musée d'Orsay](../museums/musee-d-orsay.md), Paris |
+| **Wikipedia** | [The Cradle (Morisot)](https://en.wikipedia.org/wiki/The_Cradle_(Morisot)) |
 
 # What you see
 A young woman in a dark, striped dress sits beside a cradle. She rests her head on her hand and looks at the sleeping child. With the other hand she draws the gauze curtain, between the baby and us. A second curtain falls behind her.

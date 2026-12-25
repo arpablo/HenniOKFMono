@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, The Fighting Temeraire"
     resource: "https://en.wikipedia.org/wiki/The_Fighting_Temeraire"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Fighting Temeraire by J. M. W. Turner](../images/paintings/fighting-temeraire.jpg)
@@ -24,6 +24,7 @@ J. M. W. Turner, The Fighting Temeraire, 1839. Image by J. M. W. Turner, Public 
 | **Size** | 90.7 × 121.6 cm |
 | **Style** | [Romanticism](../styles/romanticism.md) |
 | **Where it is** | [National Gallery](../museums/national-gallery-london.md), London |
+| **Wikipedia** | [The Fighting Temeraire](https://en.wikipedia.org/wiki/The_Fighting_Temeraire) |
 
 # What you see
 A pale, ghostly sailing ship glides over still water. In front of it a small dark tug spits fire and smoke. On the right the sun sets in red and gold. On the left a thin moon has already risen.

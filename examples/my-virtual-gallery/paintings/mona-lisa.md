@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "ARTnews, Mona Lisa to be moved to its own exhibition space at the Louvre"
     resource: "https://www.artnews.com/art-news/news/mona-lisa-louvre-paris-to-be-moved-1234730971/"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Mona Lisa by Leonardo da Vinci](../images/paintings/mona-lisa.jpg)
@@ -27,6 +27,7 @@ Leonardo da Vinci, Mona Lisa, c. 1503 to 1519. Image by Leonardo da Vinci, Publi
 | **Size** | 77 × 53 cm |
 | **Style** | [High Renaissance](../styles/high-renaissance.md) |
 | **Where it is** | [Musée du Louvre](../museums/louvre.md), Paris |
+| **Wikipedia** | [Mona Lisa](https://en.wikipedia.org/wiki/Mona_Lisa) |
 
 # What you see
 A woman sits in a loggia, turned three quarters towards us, her right hand resting on her left wrist. Behind her a winding road, a bridge and bare mountains dissolve into blue haze. She wears no jewellery and a dark, plain dress. Nothing in the picture competes with the face.

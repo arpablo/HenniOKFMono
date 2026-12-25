@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Paul Gauguin"
     resource: "https://en.wikipedia.org/wiki/Paul_Gauguin"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Paul Gauguin](../images/painters/paul-gauguin.jpg)
@@ -21,6 +21,7 @@ Portrait of Paul Gauguin. Image by Louis-Maurice Boutet de Monvel, Public domain
 | **Lived** | 1848 to 1903 |
 | **Born in** | Paris, France |
 | **Style** | [Post-Impressionism](../styles/post-impressionism.md) |
+| **Wikipedia** | [Paul Gauguin](https://en.wikipedia.org/wiki/Paul_Gauguin) |
 
 # Life
 

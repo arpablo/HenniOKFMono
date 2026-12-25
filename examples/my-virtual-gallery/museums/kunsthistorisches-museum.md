@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "Kunsthistorisches Museum, website"
     resource: "https://www.khm.at/en"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Kunsthistorisches Museum, view of the building](../images/museums/kunsthistorisches-museum.jpg)
@@ -24,6 +24,7 @@ Kunsthistorisches Museum, view of the building. Image by Manfred Werner - Tsui, 
 | **City** | Vienna, Austria |
 | **Founded** | opened in 1891 |
 | **Website** | [khm.at](https://www.khm.at/en) |
+| **Wikipedia** | [Kunsthistorisches Museum](https://en.wikipedia.org/wiki/Kunsthistorisches_Museum) |
 
 # The house
 

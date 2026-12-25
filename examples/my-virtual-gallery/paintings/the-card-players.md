@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, The Card Players"
     resource: "https://en.wikipedia.org/wiki/The_Card_Players"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Card Players by Paul Cézanne](../images/paintings/the-card-players.jpg)
@@ -25,6 +25,7 @@ Paul Cézanne, The Card Players, 1890 to 1895. Image by Paul Cézanne, Public do
 | **Style** | [Post-Impressionism](../styles/post-impressionism.md) |
 | **Where it is** | [Musée d'Orsay](../museums/musee-d-orsay.md), Paris |
 | **Known price** | more than 250 million US dollars for the version in Qatar, private sale, 2011 |
+| **Wikipedia** | [The Card Players](https://en.wikipedia.org/wiki/The_Card_Players) |
 
 # What you see
 Two men sit opposite each other at a small table and look at their cards. A bottle stands exactly between them and marks the axis. The man on the left sits upright and closed, with a pipe. The one on the right bends forward, broad and bright. Nobody speaks, nobody cheats, nobody drinks.

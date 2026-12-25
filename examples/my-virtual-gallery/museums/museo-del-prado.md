@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "Museo Nacional del Prado, website"
     resource: "https://www.museodelprado.es/en"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Museo Nacional del Prado, view of the building](../images/museums/museo-del-prado.jpg)
@@ -24,6 +24,7 @@ Museo Nacional del Prado, view of the building. Image by Emilio J. Rodríguez Po
 | **City** | Madrid, Spain |
 | **Founded** | opened in 1819 |
 | **Website** | [museodelprado.es](https://www.museodelprado.es/en) |
+| **Wikipedia** | [Museo del Prado](https://en.wikipedia.org/wiki/Museo_del_Prado) |
 
 # The house
 

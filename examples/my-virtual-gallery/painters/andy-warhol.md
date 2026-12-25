@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Andy Warhol"
     resource: "https://en.wikipedia.org/wiki/Andy_Warhol"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Andy Warhol with his dachshund Archie](../images/painters/andy-warhol.jpg)
@@ -21,6 +21,7 @@ Andy Warhol with his dachshund Archie. Image by Jack Mitchell, [CC BY-SA 4.0](ht
 | **Lived** | 1928 to 1987 |
 | **Born in** | Pittsburgh, United States |
 | **Style** | [Pop Art](../styles/pop-art.md) |
+| **Wikipedia** | [Andy Warhol](https://en.wikipedia.org/wiki/Andy_Warhol) |
 
 # Life
 

@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Mannerism"
     resource: "https://en.wikipedia.org/wiki/Mannerism"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Burial of the Count of Orgaz by El Greco](../images/paintings/burial-of-the-count-of-orgaz.jpg)
@@ -22,6 +22,7 @@ generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
 | **Centres** | Florence, Rome, Parma, later Prague and Toledo |
 | **Before it** | [Northern Renaissance](northern-renaissance.md) |
 | **After it** | [Baroque](baroque.md) |
+| **Wikipedia** | [Mannerism](https://en.wikipedia.org/wiki/Mannerism) |
 
 # What is typical
 - **Long bodies.** Necks, fingers and legs grow beyond nature.

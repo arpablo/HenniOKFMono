@@ -6,8 +6,8 @@ tags: [painter, realism, impressionism]
 sources:
   - id: s1
     title: "Wikipedia, Édouard Manet"
-    resource: "https://en.wikipedia.org/wiki/Édouard_Manet"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+    resource: "https://en.wikipedia.org/wiki/%C3%89douard_Manet"
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Édouard Manet](../images/painters/edouard-manet.jpg)
@@ -21,6 +21,7 @@ Portrait of Édouard Manet. Image by Nadar, restored by Adam Cuerden, Public dom
 | **Lived** | 1832 to 1883 |
 | **Born in** | Paris, France |
 | **Style** | [Realism](../styles/realism.md), [Impressionism](../styles/impressionism.md) |
+| **Wikipedia** | [Édouard Manet](https://en.wikipedia.org/wiki/%C3%89douard_Manet) |
 
 # Life
 

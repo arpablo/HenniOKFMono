@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Edvard Munch"
     resource: "https://en.wikipedia.org/wiki/Edvard_Munch"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Edvard Munch](../images/painters/edvard-munch.jpg)
@@ -21,6 +21,7 @@ Portrait of Edvard Munch. Image, [CC BY 2.0](https://creativecommons.org/license
 | **Lived** | 1863 to 1944 |
 | **Born in** | Løten, Norway |
 | **Style** | [Expressionism](../styles/expressionism.md) |
+| **Wikipedia** | [Edvard Munch](https://en.wikipedia.org/wiki/Edvard_Munch) |
 
 # Life
 

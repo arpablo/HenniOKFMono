@@ -6,11 +6,11 @@ tags: [museum, paris, france]
 sources:
   - id: s1
     title: "Wikipedia, Musée de l'Orangerie"
-    resource: "https://en.wikipedia.org/wiki/Musée_de_l'Orangerie"
+    resource: "https://en.wikipedia.org/wiki/Mus%C3%A9e_de_l'Orangerie"
   - id: s2
     title: "Musée de l'Orangerie, website"
     resource: "https://www.musee-orangerie.fr/en"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Musée de l'Orangerie, view of the building](../images/museums/musee-de-l-orangerie.jpg)
@@ -24,6 +24,7 @@ Musée de l'Orangerie, view of the building. Image by Homonihilis, [CC BY-SA 3.0
 | **City** | Paris, France |
 | **Founded** | water lilies on view since 1927 |
 | **Website** | [musee-orangerie.fr](https://www.musee-orangerie.fr/en) |
+| **Wikipedia** | [Musée de l'Orangerie](https://en.wikipedia.org/wiki/Mus%C3%A9e_de_l'Orangerie) |
 
 # The house
 

@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Pierre-Auguste Renoir"
     resource: "https://en.wikipedia.org/wiki/Pierre-Auguste_Renoir"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Pierre-Auguste Renoir](../images/painters/auguste-renoir.jpg)
@@ -21,6 +21,7 @@ Portrait of Pierre-Auguste Renoir. Image, Public domain, [Wikimedia Commons](htt
 | **Lived** | 1841 to 1919 |
 | **Born in** | Limoges, France |
 | **Style** | [Impressionism](../styles/impressionism.md) |
+| **Wikipedia** | [Pierre-Auguste Renoir](https://en.wikipedia.org/wiki/Pierre-Auguste_Renoir) |
 
 # Life
 

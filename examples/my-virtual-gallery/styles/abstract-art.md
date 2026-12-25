@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Abstract art"
     resource: "https://en.wikipedia.org/wiki/Abstract_art"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Composition VII by Wassily Kandinsky](../images/paintings/composition-vii.jpg)
@@ -22,6 +22,7 @@ generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
 | **Centres** | Munich, Moscow, Paris, the Netherlands |
 | **Before it** | [Cubism](cubism.md) |
 | **After it** | [Surrealism](surrealism.md) |
+| **Wikipedia** | [Abstract art](https://en.wikipedia.org/wiki/Abstract_art) |
 
 # What is typical
 - **No object.** The picture does not depict anything, it is something.

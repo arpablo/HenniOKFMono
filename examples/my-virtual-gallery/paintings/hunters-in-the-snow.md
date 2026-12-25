@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, The Hunters in the Snow"
     resource: "https://en.wikipedia.org/wiki/The_Hunters_in_the_Snow"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Hunters in the Snow by Pieter Bruegel the Elder](../images/paintings/hunters-in-the-snow.jpg)
@@ -24,6 +24,7 @@ Pieter Bruegel the Elder, The Hunters in the Snow, 1565. Image by Pieter Bruegel
 | **Size** | 117 × 162 cm |
 | **Style** | [Northern Renaissance](../styles/northern-renaissance.md) |
 | **Where it is** | [Kunsthistorisches Museum](../museums/kunsthistorisches-museum.md), Vienna |
+| **Wikipedia** | [The Hunters in the Snow](https://en.wikipedia.org/wiki/The_Hunters_in_the_Snow) |
 
 # What you see
 Three hunters and a pack of dogs trudge through deep snow. Their catch is a single fox. On the left people singe a pig over a fire in front of an inn whose sign hangs askew. From the hill the view drops to frozen ponds full of skaters, a church, a mill whose wheel has frozen solid, and distant peaks that do not exist in Flanders.

@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, High Renaissance"
     resource: "https://en.wikipedia.org/wiki/High_Renaissance"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The School of Athens by Raphael](../images/paintings/school-of-athens.jpg)
@@ -21,6 +21,7 @@ generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
 | **Period** | c. 1490 to 1527 |
 | **Centres** | Florence, Rome, Venice |
 | **After it** | [Northern Renaissance](northern-renaissance.md) |
+| **Wikipedia** | [High Renaissance](https://en.wikipedia.org/wiki/High_Renaissance) |
 
 # What is typical
 - **Order.** Pyramids, circles and a clear centre hold the figures together.

@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Claude Monet"
     resource: "https://en.wikipedia.org/wiki/Claude_Monet"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Claude Monet](../images/painters/claude-monet.jpg)
@@ -21,6 +21,7 @@ Portrait of Claude Monet. Image by Nadar, Public domain, [Wikimedia Commons](htt
 | **Lived** | 1840 to 1926 |
 | **Born in** | Paris, France, raised in Le Havre |
 | **Style** | [Impressionism](../styles/impressionism.md) |
+| **Wikipedia** | [Claude Monet](https://en.wikipedia.org/wiki/Claude_Monet) |
 
 # Life
 

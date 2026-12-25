@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "Musée du Louvre, website"
     resource: "https://www.louvre.fr/en"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Cour Carrée of the Louvre](../images/museums/louvre.jpg)
@@ -24,6 +24,7 @@ The Cour Carrée of the Louvre. Image by DiscoA340, [CC BY-SA 4.0](https://creat
 | **City** | Paris, France |
 | **Founded** | opened as a museum in 1793 |
 | **Website** | [louvre.fr](https://www.louvre.fr/en) |
+| **Wikipedia** | [Louvre](https://en.wikipedia.org/wiki/Louvre) |
 
 # The house
 

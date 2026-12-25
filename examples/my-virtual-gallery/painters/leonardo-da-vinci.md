@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Leonardo da Vinci"
     resource: "https://en.wikipedia.org/wiki/Leonardo_da_Vinci"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Leonardo da Vinci in red chalk](../images/painters/leonardo-da-vinci.jpg)
@@ -21,6 +21,7 @@ Portrait of Leonardo da Vinci in red chalk. Image by attributed to Francesco Mel
 | **Lived** | 1452 to 1519 |
 | **Born in** | Vinci near Florence, Italy |
 | **Style** | [High Renaissance](../styles/high-renaissance.md) |
+| **Wikipedia** | [Leonardo da Vinci](https://en.wikipedia.org/wiki/Leonardo_da_Vinci) |
 
 # Life
 

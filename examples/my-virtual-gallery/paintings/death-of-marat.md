@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, The Death of Marat"
     resource: "https://en.wikipedia.org/wiki/The_Death_of_Marat"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Death of Marat by Jacques-Louis David](../images/paintings/death-of-marat.jpg)
@@ -24,6 +24,7 @@ Jacques-Louis David, The Death of Marat, 1793. Image by Jacques-Louis David, Pub
 | **Size** | 165 × 128 cm |
 | **Style** | [Neoclassicism](../styles/neoclassicism.md) |
 | **Where it is** | [Royal Museums of Fine Arts of Belgium](../museums/royal-museums-brussels.md), Brussels |
+| **Wikipedia** | [The Death of Marat](https://en.wikipedia.org/wiki/The_Death_of_Marat) |
 
 # What you see
 A man lies dead in his bath. His head has sunk to the side, and his arm hangs to the floor with the quill still between the fingers. In his left hand he holds the letter with which the murderess gained entry. The knife lies on the ground. A rough wooden crate serves as a desk and carries the dedication "À Marat, David".

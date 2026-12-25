@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Juan Gris"
     resource: "https://en.wikipedia.org/wiki/Juan_Gris"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Pablo Picasso by Juan Gris](../images/paintings/portrait-of-picasso.jpg)
@@ -24,6 +24,7 @@ Juan Gris, Portrait of Pablo Picasso, 1912. Image by Juan Gris, Public domain, [
 | **Size** | 93.3 × 74.4 cm |
 | **Style** | [Cubism](../styles/cubism.md) |
 | **Where it is** | [Art Institute of Chicago](../museums/art-institute-of-chicago.md), Chicago |
+| **Wikipedia** | [Juan Gris](https://en.wikipedia.org/wiki/Juan_Gris) |
 
 # What you see
 A man sits in an armchair and holds a palette. He is made of crystals. Diagonals cut through head and jacket, and each piece is lit from its own side. An ear is seen from the side, an eye from the front. Still the man can be recognised, down to his parting and the buttons.

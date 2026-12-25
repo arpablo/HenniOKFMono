@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, The Gleaners"
     resource: "https://en.wikipedia.org/wiki/The_Gleaners"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Gleaners by Jean-François Millet](../images/paintings/the-gleaners.jpg)
@@ -24,6 +24,7 @@ Jean-François Millet, The Gleaners, 1857. Image by Jean-François Millet, Publi
 | **Size** | 83.5 × 110 cm |
 | **Style** | [Realism](../styles/realism.md) |
 | **Where it is** | [Musée d'Orsay](../museums/musee-d-orsay.md), Paris |
+| **Wikipedia** | [The Gleaners](https://en.wikipedia.org/wiki/The_Gleaners) |
 
 # What you see
 Three women bend over a stubble field. Two pick up single ears of corn, the third is just straightening up or about to stoop. Behind them, small and in golden light, lies the real harvest, with high stacks, a loaded cart and an overseer on horseback.

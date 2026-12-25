@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, The Starry Night"
     resource: "https://en.wikipedia.org/wiki/The_Starry_Night"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Starry Night by Vincent van Gogh](../images/paintings/the-starry-night.jpg)
@@ -24,6 +24,7 @@ Vincent van Gogh, The Starry Night, 1889. Image by Vincent van Gogh, Public doma
 | **Size** | 73.7 × 92.1 cm |
 | **Style** | [Post-Impressionism](../styles/post-impressionism.md) |
 | **Where it is** | [The Museum of Modern Art](../museums/moma.md), New York |
+| **Wikipedia** | [The Starry Night](https://en.wikipedia.org/wiki/The_Starry_Night) |
 
 # What you see
 The sky takes up two thirds of the picture. Eleven stars and a crescent moon burn in rings of light, and between them a wave rolls from left to right. Below lies a small village with a pointed steeple and lit windows. On the left a dark cypress shoots up like a flame and joins earth and sky.

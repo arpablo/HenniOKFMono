@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "Artnet News, Frida Kahlo masterpiece sells for $54.7 million"
     resource: "https://news.artnet.com/market/frida-kahlo-el-sueno-sothebys-auction-2690737"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 > [!NOTE]
@@ -30,6 +30,7 @@ The painter Frida Kahlo. Image by Guillermo Kahlo, Public domain, [Wikimedia Com
 | **Size** | 173.5 × 173 cm |
 | **Style** | [Surrealism](../styles/surrealism.md). Kahlo rejected the label Surrealist. |
 | **Where it is** | [Museo de Arte Moderno](../museums/museo-de-arte-moderno.md), Mexico City |
+| **Wikipedia** | [The Two Fridas](https://en.wikipedia.org/wiki/The_Two_Fridas) |
 
 # What you see
 Two women sit hand in hand on a green bench in front of a stormy sky. They have the same face. The left one wears a white, European wedding dress. The right one wears the clothing of Tehuana women from the south of Mexico.

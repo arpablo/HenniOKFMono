@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, The Ambassadors (Holbein)"
     resource: "https://en.wikipedia.org/wiki/The_Ambassadors_(Holbein)"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Ambassadors by Hans Holbein the Younger](../images/paintings/the-ambassadors.jpg)
@@ -24,6 +24,7 @@ Hans Holbein the Younger, The Ambassadors, 1533. Image by Hans Holbein the Young
 | **Size** | 207 × 209.5 cm |
 | **Style** | [Northern Renaissance](../styles/northern-renaissance.md) |
 | **Where it is** | [National Gallery](../museums/national-gallery-london.md), London |
+| **Wikipedia** | [The Ambassadors (Holbein)](https://en.wikipedia.org/wiki/The_Ambassadors_(Holbein)) |
 
 # What you see
 Two young Frenchmen lean on a piece of furniture with two shelves. On the left stands Jean de Dinteville, ambassador at the court of Henry VIII, in pink satin and fur. On the right stands his friend Georges de Selve, bishop of Lavaur. Both are in their twenties.

@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "Dutch News, Mondrian sells for record $51 million at Sotheby's"
     resource: "https://www.dutchnews.nl/news/2022/11/mondrian-sells-for-record-51-million-at-sothebys"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Composition II in Red, Blue and Yellow by Piet Mondrian](../images/paintings/composition-red-blue-yellow.jpg)
@@ -27,6 +27,7 @@ Piet Mondrian, Composition II in Red, Blue and Yellow, 1930. Image by Piet Mondr
 | **Size** | 46 × 46 cm |
 | **Style** | [Abstract Art, Suprematism and De Stijl](../styles/abstract-art.md) |
 | **Where it is** | [Kunsthaus Zürich](../museums/kunsthaus-zurich.md), Zurich |
+| **Wikipedia** | [Composition with Red, Blue and Yellow](https://en.wikipedia.org/wiki/Composition_with_Red,_Blue_and_Yellow) |
 
 # What you see
 A large red square fills the upper right. A small blue field lies at the lower left, and an even smaller yellow one at the lower right. Black lines of different width separate them. The rest is white, or more precisely several whites.

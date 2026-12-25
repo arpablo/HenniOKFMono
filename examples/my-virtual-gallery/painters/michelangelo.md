@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Michelangelo"
     resource: "https://en.wikipedia.org/wiki/Michelangelo"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Michelangelo](../images/painters/michelangelo.jpg)
@@ -21,6 +21,7 @@ Portrait of Michelangelo. Image by attributed to Daniele da Volterra, Public dom
 | **Lived** | 1475 to 1564 |
 | **Born in** | Caprese near Arezzo, Italy |
 | **Style** | [High Renaissance](../styles/high-renaissance.md), [Mannerism](../styles/mannerism.md) |
+| **Wikipedia** | [Michelangelo](https://en.wikipedia.org/wiki/Michelangelo) |
 
 # Life
 

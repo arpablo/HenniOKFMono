@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Caspar David Friedrich"
     resource: "https://en.wikipedia.org/wiki/Caspar_David_Friedrich"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Caspar David Friedrich](../images/painters/caspar-david-friedrich.jpg)
@@ -21,6 +21,7 @@ Portrait of Caspar David Friedrich. Image by Gerhard von Kügelgen, Public domai
 | **Lived** | 1774 to 1840 |
 | **Born in** | Greifswald, then Swedish Pomerania |
 | **Style** | [Romanticism](../styles/romanticism.md) |
+| **Wikipedia** | [Caspar David Friedrich](https://en.wikipedia.org/wiki/Caspar_David_Friedrich) |
 
 # Life
 

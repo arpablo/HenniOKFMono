@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "Alte Pinakothek, website"
     resource: "https://www.pinakothek.de/en/alte-pinakothek"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Alte Pinakothek, view of the building](../images/museums/alte-pinakothek.jpg)
@@ -24,6 +24,7 @@ Alte Pinakothek, view of the building. Image by Andreas Praefcke, [CC BY 3.0](ht
 | **City** | Munich, Germany |
 | **Founded** | opened in 1836 |
 | **Website** | [pinakothek.de](https://www.pinakothek.de/en/alte-pinakothek) |
+| **Wikipedia** | [Alte Pinakothek](https://en.wikipedia.org/wiki/Alte_Pinakothek) |
 
 # The house
 

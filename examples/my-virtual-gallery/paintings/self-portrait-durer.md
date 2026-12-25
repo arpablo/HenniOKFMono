@@ -6,8 +6,8 @@ tags: [painting, northern-renaissance, self-portrait, germany]
 sources:
   - id: s1
     title: "Wikipedia, Self-Portrait (Dürer, Munich)"
-    resource: "https://en.wikipedia.org/wiki/Self-Portrait_(Dürer,_Munich)"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+    resource: "https://en.wikipedia.org/wiki/Self-Portrait_(D%C3%BCrer,_Munich)"
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Self-Portrait with Fur-Trimmed Robe by Albrecht Dürer](../images/paintings/self-portrait-durer.jpg)
@@ -24,6 +24,7 @@ Albrecht Dürer, Self-Portrait with Fur-Trimmed Robe, 1500. Image by Albrecht D�
 | **Size** | 67.1 × 48.9 cm |
 | **Style** | [Northern Renaissance](../styles/northern-renaissance.md) |
 | **Where it is** | [Alte Pinakothek](../museums/alte-pinakothek.md), Munich |
+| **Wikipedia** | [Self-Portrait (Dürer, Munich)](https://en.wikipedia.org/wiki/Self-Portrait_(D%C3%BCrer,_Munich)) |
 
 # What you see
 A man looks straight at us from a dark ground. Long, carefully curled hair falls on both shoulders. One hand touches the fur of his collar. The face is almost perfectly symmetrical and lit from one side, and every hair of the marten fur can be told apart.

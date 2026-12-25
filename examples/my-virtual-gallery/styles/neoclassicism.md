@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Neoclassicism"
     resource: "https://en.wikipedia.org/wiki/Neoclassicism"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Death of Marat by Jacques-Louis David](../images/paintings/death-of-marat.jpg)
@@ -22,6 +22,7 @@ generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
 | **Centres** | Rome, Paris, then Europe and America |
 | **Before it** | [Rococo](rococo.md) |
 | **After it** | [Romanticism](romanticism.md) |
+| **Wikipedia** | [Neoclassicism](https://en.wikipedia.org/wiki/Neoclassicism) |
 
 # What is typical
 - **Line before colour.** Contours are sharp and surfaces smooth, and the brushstroke is invisible.

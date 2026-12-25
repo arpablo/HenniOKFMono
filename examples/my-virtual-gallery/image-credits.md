@@ -3,7 +3,7 @@ type: Reference
 title: "Image credits"
 description: "Author, licence and source of every image in this gallery."
 tags: [about, copyright, images]
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 # Images from Wikimedia Commons

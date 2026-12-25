@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Pop art"
     resource: "https://en.wikipedia.org/wiki/Pop_art"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Andy Warhol with his dachshund Archie](../images/painters/andy-warhol.jpg)
@@ -22,6 +22,7 @@ generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
 | **Centres** | London and New York |
 | **Before it** | [Abstract Expressionism](abstract-expressionism.md) |
 | **After it** | [The Return of the Figure and Neo-Expressionism](neo-expressionism.md) |
+| **Wikipedia** | [Pop art](https://en.wikipedia.org/wiki/Pop_art) |
 
 # What is typical
 - **Motifs from advertising, comics and film.**

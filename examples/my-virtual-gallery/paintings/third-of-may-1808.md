@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, The Third of May 1808"
     resource: "https://en.wikipedia.org/wiki/The_Third_of_May_1808"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Third of May 1808 by Francisco de Goya](../images/paintings/third-of-may-1808.jpg)
@@ -24,6 +24,7 @@ Francisco de Goya, The Third of May 1808, 1814. Image by Francisco de Goya, Publ
 | **Size** | 268 × 347 cm |
 | **Style** | [Romanticism](../styles/romanticism.md) |
 | **Where it is** | [Museo Nacional del Prado](../museums/museo-del-prado.md), Madrid |
+| **Wikipedia** | [The Third of May 1808](https://en.wikipedia.org/wiki/The_Third_of_May_1808) |
 
 # What you see
 French soldiers shoot insurgents outside Madrid. The firing squad stands in a row on the right, bent forward, faceless, a machine of backs and rifles. On the left a man in a white shirt throws up his arms. A big lantern on the ground lights him. Before him lie the dead in their blood, and behind him the next group climbs the hill.

@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Rembrandt"
     resource: "https://en.wikipedia.org/wiki/Rembrandt"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Rembrandt](../images/painters/rembrandt.jpg)
@@ -21,6 +21,7 @@ Portrait of Rembrandt. Image by Rembrandt, Public domain, [Wikimedia Commons](ht
 | **Lived** | 1606 to 1669 |
 | **Born in** | Leiden, Dutch Republic |
 | **Style** | [Dutch Golden Age](../styles/dutch-golden-age.md), [Baroque](../styles/baroque.md) |
+| **Wikipedia** | [Rembrandt](https://en.wikipedia.org/wiki/Rembrandt) |
 
 # Life
 

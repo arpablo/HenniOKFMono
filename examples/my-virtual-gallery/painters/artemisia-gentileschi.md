@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Artemisia Gentileschi"
     resource: "https://en.wikipedia.org/wiki/Artemisia_Gentileschi"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Artemisia Gentileschi, Self-Portrait as the Allegory of Painting](../images/painters/artemisia-gentileschi.jpg)
@@ -21,6 +21,7 @@ Artemisia Gentileschi, Self-Portrait as the Allegory of Painting. Image by Artem
 | **Lived** | 1593 to after 1654 |
 | **Born in** | Rome, Italy |
 | **Style** | [Baroque](../styles/baroque.md) |
+| **Wikipedia** | [Artemisia Gentileschi](https://en.wikipedia.org/wiki/Artemisia_Gentileschi) |
 
 # Life
 

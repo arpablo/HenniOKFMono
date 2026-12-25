@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "The Wallace Collection, website"
     resource: "https://www.wallacecollection.org"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Wallace Collection, view of the building](../images/museums/wallace-collection.jpg)
@@ -24,6 +24,7 @@ The Wallace Collection, view of the building. Image by Anthony O'Neil, [CC BY-SA
 | **City** | London, United Kingdom |
 | **Founded** | opened in 1900 |
 | **Website** | [wallacecollection.org](https://www.wallacecollection.org) |
+| **Wikipedia** | [Wallace Collection](https://en.wikipedia.org/wiki/Wallace_Collection) |
 
 # The house
 

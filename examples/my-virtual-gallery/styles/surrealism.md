@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Surrealism"
     resource: "https://en.wikipedia.org/wiki/Surrealism"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of René Magritte](../images/painters/rene-magritte.jpg)
@@ -22,6 +22,7 @@ generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
 | **Centres** | Paris, Brussels, Catalonia, Mexico |
 | **Before it** | [Abstract Art, Suprematism and De Stijl](abstract-art.md) |
 | **After it** | [American Realism and Regionalism](american-realism.md) |
+| **Wikipedia** | [Surrealism](https://en.wikipedia.org/wiki/Surrealism) |
 
 # What is typical
 - **Unexpected encounters** of things that do not belong together.

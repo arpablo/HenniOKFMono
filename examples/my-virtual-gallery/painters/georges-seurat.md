@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Georges Seurat"
     resource: "https://en.wikipedia.org/wiki/Georges_Seurat"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Georges Seurat](../images/painters/georges-seurat.jpg)
@@ -21,6 +21,7 @@ Portrait of Georges Seurat. Image, Public domain, [Wikimedia Commons](https://co
 | **Lived** | 1859 to 1891 |
 | **Born in** | Paris, France |
 | **Style** | [Post-Impressionism](../styles/post-impressionism.md) |
+| **Wikipedia** | [Georges Seurat](https://en.wikipedia.org/wiki/Georges_Seurat) |
 
 # Life
 

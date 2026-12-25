@@ -6,11 +6,11 @@ tags: [museum, madrid, spain]
 sources:
   - id: s1
     title: "Wikipedia, Museo Nacional Centro de Arte Reina Sofía"
-    resource: "https://en.wikipedia.org/wiki/Museo_Nacional_Centro_de_Arte_Reina_Sofía"
+    resource: "https://en.wikipedia.org/wiki/Museo_Nacional_Centro_de_Arte_Reina_Sof%C3%ADa"
   - id: s2
     title: "Museo Nacional Centro de Arte Reina Sofía, website"
     resource: "https://www.museoreinasofia.es/en"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Museo Nacional Centro de Arte Reina Sofía, view of the building](../images/museums/reina-sofia.jpg)
@@ -24,6 +24,7 @@ Museo Nacional Centro de Arte Reina Sofía, view of the building. Image by Museo
 | **City** | Madrid, Spain |
 | **Founded** | opened in 1992 as a museum with its collection |
 | **Website** | [museoreinasofia.es](https://www.museoreinasofia.es/en) |
+| **Wikipedia** | [Museo Nacional Centro de Arte Reina Sofía](https://en.wikipedia.org/wiki/Museo_Nacional_Centro_de_Arte_Reina_Sof%C3%ADa) |
 
 # The house
 

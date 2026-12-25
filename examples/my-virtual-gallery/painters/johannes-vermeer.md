@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Johannes Vermeer"
     resource: "https://en.wikipedia.org/wiki/Johannes_Vermeer"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Detail of The Procuress, presumed to be a self-portrait of Johannes Vermeer](../images/painters/johannes-vermeer.jpg)
@@ -21,6 +21,7 @@ Detail of The Procuress, presumed to be a self-portrait of Johannes Vermeer. Ima
 | **Lived** | 1632 to 1675 |
 | **Born in** | Delft, Dutch Republic |
 | **Style** | [Dutch Golden Age](../styles/dutch-golden-age.md) |
+| **Wikipedia** | [Johannes Vermeer](https://en.wikipedia.org/wiki/Johannes_Vermeer) |
 
 # Life
 

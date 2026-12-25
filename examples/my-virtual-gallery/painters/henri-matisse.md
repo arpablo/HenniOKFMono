@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Henri Matisse"
     resource: "https://en.wikipedia.org/wiki/Henri_Matisse"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Henri Matisse](../images/painters/henri-matisse.jpg)
@@ -21,6 +21,7 @@ Portrait of Henri Matisse. Image by Carl Van Vechten, Public domain, [Wikimedia 
 | **Lived** | 1869 to 1954 |
 | **Born in** | Le Cateau-Cambrésis, France |
 | **Style** | [Fauvism](../styles/fauvism.md) |
+| **Wikipedia** | [Henri Matisse](https://en.wikipedia.org/wiki/Henri_Matisse) |
 
 # Life
 

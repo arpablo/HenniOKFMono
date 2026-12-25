@@ -16,7 +16,7 @@ sources:
   - id: s4
     title: "The Art Newspaper, Van Gogh painting sells for record, 19 November 2026"
     resource: "https://www.theartnewspaper.com/2026/11/19/van-gogh-painting-sells-for-record-7778m-after-nazi-loot-claims"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Salvator Mundi by Leonardo da Vinci](../images/paintings/salvator-mundi.jpg)

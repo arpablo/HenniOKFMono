@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Neo-expressionism"
     resource: "https://en.wikipedia.org/wiki/Neo-expressionism"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Passport photo of Jean-Michel Basquiat](../images/painters/jean-michel-basquiat.jpg)
@@ -21,6 +21,7 @@ generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
 | **Period** | from 1945 in London, c. 1977 to 1990 internationally |
 | **Centres** | London, Berlin, Cologne, Rome, New York |
 | **Before it** | [Pop Art](pop-art.md) |
+| **Wikipedia** | [Neo-expressionism](https://en.wikipedia.org/wiki/Neo-expressionism) |
 
 # What is typical
 - **The human figure,** wounded, coarse, exaggerated.

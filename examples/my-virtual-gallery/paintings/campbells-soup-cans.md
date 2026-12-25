@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Campbell's Soup Cans"
     resource: "https://en.wikipedia.org/wiki/Campbell's_Soup_Cans"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 > [!NOTE]
@@ -27,6 +27,7 @@ The painter Andy Warhol. Image by Jack Mitchell, [CC BY-SA 4.0](https://creative
 | **Size** | each 50.8 × 40.6 cm |
 | **Style** | [Pop Art](../styles/pop-art.md) |
 | **Where it is** | [The Museum of Modern Art](../museums/moma.md), New York |
+| **Wikipedia** | [Campbell's Soup Cans](https://en.wikipedia.org/wiki/Campbell's_Soup_Cans) |
 
 # What you see
 Thirty-two pictures of the same format hang in rows. Each shows a tin of Campbell's soup, red and white with a gold medal. Only the name of the variety differs, from Tomato to Clam Chowder. No shadow, no table, no hand of a painter.

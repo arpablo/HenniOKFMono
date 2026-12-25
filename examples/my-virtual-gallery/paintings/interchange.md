@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Interchange (de Kooning)"
     resource: "https://en.wikipedia.org/wiki/Interchange_(de_Kooning)"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 > [!NOTE]
@@ -28,6 +28,7 @@ The painter Willem de Kooning. Image by Antony di Gesu, Public domain, [Wikimedi
 | **Style** | [Abstract Expressionism](../styles/abstract-expressionism.md) |
 | **Where it is** | Collection of Kenneth C. Griffin |
 | **Known price** | about 300 million US dollars, private sale, September 2015 |
+| **Wikipedia** | [Interchange (de Kooning)](https://en.wikipedia.org/wiki/Interchange_(de_Kooning)) |
 
 # What you see
 A block of flesh pink fills the centre, surrounded by yellow, red, white and blue. Broad strokes push against each other and break off. Some think they see a reclining or sitting woman. Others see the streets of New York. It does not settle.

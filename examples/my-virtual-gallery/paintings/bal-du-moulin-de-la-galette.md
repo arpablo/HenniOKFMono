@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Bal du moulin de la Galette"
     resource: "https://en.wikipedia.org/wiki/Bal_du_moulin_de_la_Galette"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Bal du moulin de la Galette by Pierre-Auguste Renoir](../images/paintings/bal-du-moulin-de-la-galette.jpg)
@@ -25,6 +25,7 @@ Pierre-Auguste Renoir, Bal du moulin de la Galette, 1876. Image by Pierre-August
 | **Style** | [Impressionism](../styles/impressionism.md) |
 | **Where it is** | [Musée d'Orsay](../museums/musee-d-orsay.md), Paris |
 | **Known price** | 78.1 million US dollars for the smaller version, Sotheby's New York, 17 May 1990 |
+| **Wikipedia** | [Bal du moulin de la Galette](https://en.wikipedia.org/wiki/Bal_du_moulin_de_la_Galette) |
 
 # What you see
 Young Parisians dance, drink and chat in the garden of a dance hall on Montmartre. In front two women talk to a man whose back is turned to us. Glasses stand on the table. Behind them couples turn, and the crowd dissolves into colour towards the back.

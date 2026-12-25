@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, The Scream"
     resource: "https://en.wikipedia.org/wiki/The_Scream"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Scream by Edvard Munch](../images/paintings/the-scream.jpg)
@@ -25,6 +25,7 @@ Edvard Munch, The Scream, 1893. Image by Edvard Munch, Public domain, [Wikimedia
 | **Style** | [Expressionism](../styles/expressionism.md) |
 | **Where it is** | [National Museum of Norway](../museums/nasjonalmuseet.md), Oslo |
 | **Known price** | 119.9 million US dollars for the pastel of 1895, Sotheby's New York, 2 May 2012 |
+| **Wikipedia** | [The Scream](https://en.wikipedia.org/wiki/The_Scream) |
 
 # What you see
 A figure stands on a bridge and presses its hands to its head. It has no hair, no sex and no age. The mouth is a dark oval. Behind it a blood red sky rolls in waves over the Oslofjord. Two people walk away in the background as if nothing had happened.

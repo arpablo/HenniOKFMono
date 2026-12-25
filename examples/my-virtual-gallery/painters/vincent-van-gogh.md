@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Vincent van Gogh"
     resource: "https://en.wikipedia.org/wiki/Vincent_van_Gogh"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Vincent van Gogh](../images/painters/vincent-van-gogh.jpg)
@@ -21,6 +21,7 @@ Portrait of Vincent van Gogh. Image by Vincent van Gogh, Public domain, [Wikimed
 | **Lived** | 1853 to 1890 |
 | **Born in** | Zundert, Netherlands |
 | **Style** | [Post-Impressionism](../styles/post-impressionism.md) |
+| **Wikipedia** | [Vincent van Gogh](https://en.wikipedia.org/wiki/Vincent_van_Gogh) |
 
 # Life
 

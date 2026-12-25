@@ -6,11 +6,11 @@ tags: [museum, paris, france]
 sources:
   - id: s1
     title: "Wikipedia, Musée d'Orsay"
-    resource: "https://en.wikipedia.org/wiki/Musée_d'Orsay"
+    resource: "https://en.wikipedia.org/wiki/Mus%C3%A9e_d'Orsay"
   - id: s2
     title: "Musée d'Orsay, website"
     resource: "https://www.musee-orsay.fr/en"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Musée d'Orsay, view of the building](../images/museums/musee-d-orsay.jpg)
@@ -24,6 +24,7 @@ Musée d'Orsay, view of the building. Image by DXR, [CC BY-SA 3.0](https://creat
 | **City** | Paris, France |
 | **Founded** | opened in 1986 |
 | **Website** | [musee-orsay.fr](https://www.musee-orsay.fr/en) |
+| **Wikipedia** | [Musée d'Orsay](https://en.wikipedia.org/wiki/Mus%C3%A9e_d'Orsay) |
 
 # The house
 

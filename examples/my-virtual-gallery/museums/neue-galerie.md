@@ -13,7 +13,7 @@ sources:
   - id: s3
     title: "6sqft, The Met and the Neue Galerie are merging"
     resource: "https://www.6sqft.com/the-met-and-the-neue-galerie-are-merging/"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Neue Galerie New York, view of the building](../images/museums/neue-galerie.jpg)
@@ -27,6 +27,7 @@ Neue Galerie New York, view of the building. Image by Ajay Suresh, [CC BY 2.0](h
 | **City** | New York, United States |
 | **Founded** | opened in 2001 |
 | **Website** | [neuegalerie.org](https://www.neuegalerie.org) |
+| **Wikipedia** | [Neue Galerie New York](https://en.wikipedia.org/wiki/Neue_Galerie_New_York) |
 
 # The house
 

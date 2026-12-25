@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Willem de Kooning"
     resource: "https://en.wikipedia.org/wiki/Willem_de_Kooning"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Willem de Kooning](../images/painters/willem-de-kooning.jpg)
@@ -21,6 +21,7 @@ Portrait of Willem de Kooning. Image by Antony di Gesu, Public domain, [Wikimedi
 | **Lived** | 1904 to 1997 |
 | **Born in** | Rotterdam, Netherlands |
 | **Style** | [Abstract Expressionism](../styles/abstract-expressionism.md) |
+| **Wikipedia** | [Willem de Kooning](https://en.wikipedia.org/wiki/Willem_de_Kooning) |
 
 # Life
 

@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Post-Impressionism"
     resource: "https://en.wikipedia.org/wiki/Post-Impressionism"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Starry Night by Vincent van Gogh](../images/paintings/the-starry-night.jpg)
@@ -22,6 +22,7 @@ generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
 | **Centres** | Paris, Provence, Brittany, Tahiti |
 | **Before it** | [Impressionism](impressionism.md) |
 | **After it** | [Vienna Secession and Art Nouveau](vienna-secession.md) |
+| **Wikipedia** | [Post-Impressionism](https://en.wikipedia.org/wiki/Post-Impressionism) |
 
 # What it is
 Not a group but a label. The English critic Roger Fry invented it in 1910 for an exhibition in London. It covers painters who had learned from Impressionism and were no longer satisfied with it.

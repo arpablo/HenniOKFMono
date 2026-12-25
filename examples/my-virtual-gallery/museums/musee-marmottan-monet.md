@@ -6,11 +6,11 @@ tags: [museum, paris, france]
 sources:
   - id: s1
     title: "Wikipedia, Musée Marmottan Monet"
-    resource: "https://en.wikipedia.org/wiki/Musée_Marmottan_Monet"
+    resource: "https://en.wikipedia.org/wiki/Mus%C3%A9e_Marmottan_Monet"
   - id: s2
     title: "Musée Marmottan Monet, website"
     resource: "https://www.marmottan.fr/en/"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Musée Marmottan Monet, view of the building](../images/museums/musee-marmottan-monet.jpg)
@@ -24,6 +24,7 @@ Musée Marmottan Monet, view of the building. Image by Ardfern, [CC BY-SA 3.0](h
 | **City** | Paris, France |
 | **Founded** | opened in 1934 |
 | **Website** | [marmottan.fr](https://www.marmottan.fr/en/) |
+| **Wikipedia** | [Musée Marmottan Monet](https://en.wikipedia.org/wiki/Mus%C3%A9e_Marmottan_Monet) |
 
 # The house
 

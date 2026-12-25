@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "The Museum of Modern Art, website"
     resource: "https://www.moma.org"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Museum of Modern Art, view of the building](../images/museums/moma.jpg)
@@ -24,6 +24,7 @@ The Museum of Modern Art, view of the building. Image by hibino, [CC BY 2.0](htt
 | **City** | New York, United States |
 | **Founded** | 1929 |
 | **Website** | [moma.org](https://www.moma.org) |
+| **Wikipedia** | [Museum of Modern Art](https://en.wikipedia.org/wiki/Museum_of_Modern_Art) |
 
 # The house
 

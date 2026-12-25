@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Kazimir Malevich"
     resource: "https://en.wikipedia.org/wiki/Kazimir_Malevich"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Kazimir Malevich](../images/painters/kazimir-malevich.jpg)
@@ -21,6 +21,7 @@ Portrait of Kazimir Malevich. Image, Public domain, [Wikimedia Commons](https://
 | **Lived** | 1879 to 1935 |
 | **Born in** | Kyiv, then Russian Empire |
 | **Style** | [Abstract Art, Suprematism and De Stijl](../styles/abstract-art.md) |
+| **Wikipedia** | [Kazimir Malevich](https://en.wikipedia.org/wiki/Kazimir_Malevich) |
 
 # Life
 

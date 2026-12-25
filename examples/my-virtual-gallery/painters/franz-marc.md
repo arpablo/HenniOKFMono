@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Franz Marc"
     resource: "https://en.wikipedia.org/wiki/Franz_Marc"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Franz Marc](../images/painters/franz-marc.jpg)
@@ -21,6 +21,7 @@ Portrait of Franz Marc. Image, Public domain, [Wikimedia Commons](https://common
 | **Lived** | 1880 to 1916 |
 | **Born in** | Munich, Germany |
 | **Style** | [Expressionism](../styles/expressionism.md) |
+| **Wikipedia** | [Franz Marc](https://en.wikipedia.org/wiki/Franz_Marc) |
 
 # Life
 

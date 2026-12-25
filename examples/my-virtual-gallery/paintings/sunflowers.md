@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Sunflowers (Van Gogh series)"
     resource: "https://en.wikipedia.org/wiki/Sunflowers_(Van_Gogh_series)"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Sunflowers by Vincent van Gogh](../images/paintings/sunflowers.jpg)
@@ -25,6 +25,7 @@ Vincent van Gogh, Sunflowers, 1888. Image by Vincent van Gogh, Public domain, [W
 | **Style** | [Post-Impressionism](../styles/post-impressionism.md) |
 | **Where it is** | [National Gallery](../museums/national-gallery-london.md), London |
 | **Known price** | 24.75 million pounds for the version now in Tokyo, Christie's London, 30 March 1987 |
+| **Wikipedia** | [Sunflowers (Van Gogh series)](https://en.wikipedia.org/wiki/Sunflowers_(Van_Gogh_series)) |
 
 # What you see
 Fifteen sunflowers stand in a simple pot. Some are in full bloom, some have lost their petals, some hang down. Pot, table and wall are yellow as well. The painter's first name stands on the pot in blue.

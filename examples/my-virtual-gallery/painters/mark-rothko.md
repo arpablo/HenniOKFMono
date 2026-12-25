@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Mark Rothko"
     resource: "https://en.wikipedia.org/wiki/Mark_Rothko"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Mark Rothko](../images/painters/mark-rothko.jpg)
@@ -21,6 +21,7 @@ Portrait of Mark Rothko. Image by Consuelo Kanaga, No restrictions, [Wikimedia C
 | **Lived** | 1903 to 1970 |
 | **Born in** | Dvinsk, then Russian Empire, today Daugavpils in Latvia |
 | **Style** | [Abstract Expressionism](../styles/abstract-expressionism.md) |
+| **Wikipedia** | [Mark Rothko](https://en.wikipedia.org/wiki/Mark_Rothko) |
 
 # Life
 

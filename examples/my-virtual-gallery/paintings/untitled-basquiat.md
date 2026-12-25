@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Untitled (1982 Basquiat skull painting)"
     resource: "https://en.wikipedia.org/wiki/Untitled_(1982_Basquiat_skull_painting)"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 > [!NOTE]
@@ -28,6 +28,7 @@ The painter Jean-Michel Basquiat. Image, Public domain, [Wikimedia Commons](http
 | **Style** | [The Return of the Figure and Neo-Expressionism](../styles/neo-expressionism.md) |
 | **Where it is** | Private collection. According to press reports it now belongs to Kenneth C. Griffin. |
 | **Known price** | 110.5 million US dollars, Sotheby's New York, 18 May 2017 |
+| **Wikipedia** | [Untitled (1982 Basquiat skull painting)](https://en.wikipedia.org/wiki/Untitled_(1982_Basquiat_skull_painting)) |
 
 # What you see
 A head, black and huge, on a blue ground. It is skull and face in one. Teeth, eye sockets, seams and wires lie open, and around it there are letters, strokes and drips. Everything seems to vibrate.

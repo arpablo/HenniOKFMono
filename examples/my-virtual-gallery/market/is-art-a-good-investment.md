@@ -16,7 +16,7 @@ sources:
   - id: s4
     title: "Korteweg, Kräussl and Verwijmeren, Does It Pay to Invest in Art?, Review of Financial Studies 2016"
     resource: "https://econpapers.repec.org/RePEc:oup:rfinst:v:29:y:2016:i:4:p:1007-1038."
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Impression, Sunrise by Claude Monet](../images/paintings/impression-sunrise.jpg)

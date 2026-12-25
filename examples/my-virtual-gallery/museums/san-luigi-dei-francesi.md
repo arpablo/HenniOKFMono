@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, San Luigi dei Francesi"
     resource: "https://en.wikipedia.org/wiki/San_Luigi_dei_Francesi"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The facade of San Luigi dei Francesi in Rome](../images/museums/san-luigi-dei-francesi.jpg)
@@ -20,6 +20,7 @@ The facade of San Luigi dei Francesi in Rome. Image by Chabe01, [CC BY-SA 4.0](h
 | --- | --- |
 | **City** | Rome, Italy |
 | **Founded** | consecrated in 1589 |
+| **Wikipedia** | [San Luigi dei Francesi](https://en.wikipedia.org/wiki/San_Luigi_dei_Francesi) |
 
 # The house
 

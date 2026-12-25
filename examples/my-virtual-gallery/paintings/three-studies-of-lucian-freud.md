@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "LACMA, press release on the bequest by the estate of Elaine Wynn, September 2025"
     resource: "https://www.lacma.org/press/francis-bacons-three-studies-lucian-freud-1969-bequeathed-lacma-estate-elaine-wynn-0"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 > [!NOTE]
@@ -27,6 +27,7 @@ generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
 | **Style** | [The Return of the Figure and Neo-Expressionism](../styles/neo-expressionism.md). Bacon worked outside every group. He stands here as the forerunner of the return to the figure. |
 | **Where it is** | Los Angeles County Museum of Art, by bequest of Elaine Wynn |
 | **Known price** | 142.4 million US dollars, Christie's New York, 12 November 2013 |
+| **Wikipedia** | [Three Studies of Lucian Freud](https://en.wikipedia.org/wiki/Three_Studies_of_Lucian_Freud) |
 
 # What you see
 Three canvases, three times the same man on a chair, in front of a yellow background. Thin lines form a cage around him. Legs are crossed, shoes shine. The face is wiped, twisted and swollen, as if it were being moved during the exposure. Still friends recognised him at once.

@@ -5,9 +5,9 @@ description: "A small parish church with one picture for which the world comes."
 tags: [museum, toledo, spain]
 sources:
   - id: s1
-    title: "Wikipedia, Iglesia de Santo Tomé, Toledo"
-    resource: "https://en.wikipedia.org/wiki/Iglesia_de_Santo_Tomé,_Toledo"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+    title: "Wikipedia, Church of Santo Tomé, Toledo"
+    resource: "https://en.wikipedia.org/wiki/Church_of_Santo_Tom%C3%A9,_Toledo"
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The tower of the church of Santo Tomé in Toledo](../images/museums/santo-tome.jpg)
@@ -20,6 +20,7 @@ The tower of the church of Santo Tomé in Toledo. Image by EmDee, [CC BY-SA 3.0]
 | --- | --- |
 | **City** | Toledo, Spain |
 | **Founded** | rebuilt in the 14th century |
+| **Wikipedia** | [Church of Santo Tomé, Toledo](https://en.wikipedia.org/wiki/Church_of_Santo_Tom%C3%A9,_Toledo) |
 
 # The house
 

@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Romanticism"
     resource: "https://en.wikipedia.org/wiki/Romanticism"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Wanderer above the Sea of Fog by Caspar David Friedrich](../images/paintings/wanderer-above-the-sea-of-fog.jpg)
@@ -22,6 +22,7 @@ generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
 | **Centres** | Germany, England, France, Spain |
 | **Before it** | [Neoclassicism](neoclassicism.md) |
 | **After it** | [Realism](realism.md) |
+| **Wikipedia** | [Romanticism](https://en.wikipedia.org/wiki/Romanticism) |
 
 # What is typical
 - **Nature as a mirror of the soul.** Fog, storm, mountains and moonlight.

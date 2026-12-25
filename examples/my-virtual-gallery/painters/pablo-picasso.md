@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Pablo Picasso"
     resource: "https://en.wikipedia.org/wiki/Pablo_Picasso"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Pablo Picasso](../images/painters/pablo-picasso.jpg)
@@ -21,6 +21,7 @@ Portrait of Pablo Picasso. Image by the magazine Vea y Lea, Argentina, Public do
 | **Lived** | 1881 to 1973 |
 | **Born in** | Málaga, Spain |
 | **Style** | [Cubism](../styles/cubism.md) |
+| **Wikipedia** | [Pablo Picasso](https://en.wikipedia.org/wiki/Pablo_Picasso) |
 
 # Life
 

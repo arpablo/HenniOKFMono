@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Museo de Arte Moderno"
     resource: "https://en.wikipedia.org/wiki/Museo_de_Arte_Moderno"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Museo de Arte Moderno, view of the building](../images/museums/museo-de-arte-moderno.jpg)
@@ -20,6 +20,7 @@ Museo de Arte Moderno, view of the building. Image by Gobierno CDMX, [CC0](https
 | --- | --- |
 | **City** | Mexico City, Mexico |
 | **Founded** | opened in 1964 |
+| **Wikipedia** | [Museo de Arte Moderno](https://en.wikipedia.org/wiki/Museo_de_Arte_Moderno) |
 
 # The house
 

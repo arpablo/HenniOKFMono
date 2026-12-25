@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "The Art Newspaper, Spanish culture ministry denies loan of Picasso's Guernica to Bilbao, 10 April 2026"
     resource: "https://www.theartnewspaper.com/2026/04/10/spanish-culture-ministry-denies-loan-picassos-guernica-bilbao"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 > [!NOTE]
@@ -30,6 +30,7 @@ The painter Pablo Picasso. Image by the magazine Vea y Lea, Argentina, Public do
 | **Size** | 349.3 × 776.6 cm |
 | **Style** | [Cubism](../styles/cubism.md) |
 | **Where it is** | [Museo Nacional Centro de Arte Reina Sofía](../museums/reina-sofia.md), Madrid |
+| **Wikipedia** | [Guernica (Picasso)](https://en.wikipedia.org/wiki/Guernica_(Picasso)) |
 
 # What you see
 Black, white and grey, like a newspaper. On the left a woman screams with her dead child in her arms, a bull above her. In the middle a horse with a spear in its body collapses over a shattered warrior. In his hand a broken sword and a flower. A woman reaches out of a window with an oil lamp, another falls from a burning house on the right. Above it all glares an electric bulb, shaped like an eye.

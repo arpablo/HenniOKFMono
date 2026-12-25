@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Northern Renaissance"
     resource: "https://en.wikipedia.org/wiki/Northern_Renaissance"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Ambassadors by Hans Holbein the Younger](../images/paintings/the-ambassadors.jpg)
@@ -22,6 +22,7 @@ generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
 | **Centres** | Flanders, the Netherlands, Germany, England |
 | **Before it** | [High Renaissance](high-renaissance.md) |
 | **After it** | [Mannerism](mannerism.md) |
+| **Wikipedia** | [Northern Renaissance](https://en.wikipedia.org/wiki/Northern_Renaissance) |
 
 # What is typical
 - **Oil in thin layers.** Transparent glazes give glowing colours and let fur, glass and metal look real.

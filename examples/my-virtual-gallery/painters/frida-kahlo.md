@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Frida Kahlo"
     resource: "https://en.wikipedia.org/wiki/Frida_Kahlo"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Frida Kahlo](../images/painters/frida-kahlo.jpg)
@@ -21,6 +21,7 @@ Portrait of Frida Kahlo. Image by Guillermo Kahlo, Public domain, [Wikimedia Com
 | **Lived** | 1907 to 1954 |
 | **Born in** | Coyoacán, Mexico City, Mexico |
 | **Style** | [Surrealism](../styles/surrealism.md) |
+| **Wikipedia** | [Frida Kahlo](https://en.wikipedia.org/wiki/Frida_Kahlo) |
 
 # Life
 

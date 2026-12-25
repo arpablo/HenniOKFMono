@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Expressionism"
     resource: "https://en.wikipedia.org/wiki/Expressionism"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Scream by Edvard Munch](../images/paintings/the-scream.jpg)
@@ -22,6 +22,7 @@ generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
 | **Centres** | Dresden, Berlin, Munich, Vienna, Oslo |
 | **Before it** | [Fauvism](fauvism.md) |
 | **After it** | [Cubism](cubism.md) |
+| **Wikipedia** | [Expressionism](https://en.wikipedia.org/wiki/Expressionism) |
 
 # What is typical
 - **Distortion.** Faces, bodies and streets are bent until they express a feeling.

@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Liberty Leading the People"
     resource: "https://en.wikipedia.org/wiki/Liberty_Leading_the_People"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Liberty Leading the People by Eugène Delacroix](../images/paintings/liberty-leading-the-people.jpg)
@@ -24,6 +24,7 @@ Eugène Delacroix, Liberty Leading the People, 1830. Image by Eugène Delacroix,
 | **Size** | 260 × 325 cm |
 | **Style** | [Romanticism](../styles/romanticism.md) |
 | **Where it is** | [Musée du Louvre](../museums/louvre.md), Paris |
+| **Wikipedia** | [Liberty Leading the People](https://en.wikipedia.org/wiki/Liberty_Leading_the_People) |
 
 # What you see
 A woman with bare breasts strides over dead bodies. She holds the tricolour in one hand and a rifle with a bayonet in the other. A Phrygian cap marks her as Liberty. Beside her a boy swings two pistols, on the left march a worker with a sabre and a man in a top hat. Out of the smoke behind them rise the towers of Notre-Dame, with a tiny tricolour.

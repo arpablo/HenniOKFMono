@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "Rijksmuseum, website"
     resource: "https://www.rijksmuseum.nl/en"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Rijksmuseum, view of the building](../images/museums/rijksmuseum.jpg)
@@ -24,6 +24,7 @@ Rijksmuseum, view of the building. Image by Trougnouf (Benoit Brummer), [CC BY 4
 | **City** | Amsterdam, Netherlands |
 | **Founded** | 1800, present building since 1885 |
 | **Website** | [rijksmuseum.nl](https://www.rijksmuseum.nl/en) |
+| **Wikipedia** | [Rijksmuseum](https://en.wikipedia.org/wiki/Rijksmuseum) |
 
 # The house
 
