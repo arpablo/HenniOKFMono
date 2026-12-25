@@ -76,7 +76,8 @@ export default async function AboutPage() {
   if (library.builtAt) {
     rows.push([A.builtAt, <Instant key="at" iso={library.builtAt} locale={locale} />]);
   }
-  const orphans = tree.orphans();
+  // To a reader a hidden bundle would look like one that left; only the admin can tell and repair it.
+  const orphans = admin ? tree.orphans() : [];
   return (
     <section className="mx-auto max-w-4xl px-4 py-10">
       <h1 className="text-3xl font-medium">{A.title}</h1>

@@ -5,7 +5,7 @@ import { crc32 } from "node:zlib";
  * the same files give the same bytes, so that the digest of an archive
  * changes exactly when its content does. Entries are sorted by path; every
  * entry carries the same date, 1980-01-01, the earliest a zip file knows.
- * Enough for the small text files of a plugin (no zip64, at most 65535
+ * Enough for the files of a plugin or a bundle (no zip64, at most 65535
  * entries, names in UTF-8).
  */
 

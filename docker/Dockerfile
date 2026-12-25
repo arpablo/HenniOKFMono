@@ -22,6 +22,7 @@ WORKDIR /repo
 # change of the code does not invalidate the installed modules.
 COPY package.json package-lock.json ./
 COPY packages/okf/package.json packages/okf/
+COPY packages/okf-producer/package.json packages/okf-producer/
 COPY packages/okf-sources/package.json packages/okf-sources/
 COPY packages/okf-index/package.json packages/okf-index/
 COPY packages/okf-react/package.json packages/okf-react/

@@ -16,7 +16,7 @@
 | `src/lib/extensions.ts` | the extensions the admin left on, in `extensions.json` of the data directory: `ExtensionRejected`, `initialExtensions` (`OKF_EXTENSIONS`), `readExtensions`, `switchExtension`, `readExtensionsNow`, `extensionActive`, `extensionsKey` |
 | `src/lib/store.ts` | `library.json` in the data directory, its seed and its sources: `SourceRejected`, `SEED_NOTE`, `PREVIOUS_LIBRARY`, `seeded`, `writeWhole`, `readStoredText`, `storedSources`, `SourceInput`, `EditableKind`, `saveSource`, `deleteSource` |
 | `src/lib/one-bundle.ts` | the library of `OKF_BUNDLE`: `oneBundleLibrary` |
-| `src/lib/check-bundle.ts` | the findings of the bundles at a path without a viewer: `checkBundles`, `checkReport` |
+| `src/lib/check-bundle.ts` | the findings of the bundles at a path without a viewer, through `@okfmono/okf-producer/check`: `checkBundles`, `checkReport` |
 | `src/lib/load.ts` | the state for a page: `Loaded`, `loadLibrary`, `bundleOf`, `onlyBundle` |
 | `src/lib/findings.ts` | the findings as the application shows them: `pathHider`, `findingsOfBundle`, `findingRows`, `findingFilter` |
 | `src/lib/addresses.ts` | `bundleAddress`, `pageAddress`, `findingsAddress`, `conceptAddress`, `mapParam`, `graphAddress`, `tagsAddress`, `tagAddress`, `typesAddress`, `typeAddress`, `mediaAddress`, `localGraphAddress`, `folderAddress`, `folderImageAddress`, `FOLDER_PHOTO`, `LIBRARY_PHOTO`, `SOURCES_PATH`, `FOLDERS_PATH`, `folderSettingsAddress` |

@@ -48,6 +48,7 @@ compiles them along with its own code.
 | `packages/okf/` | the reading core: front matter, timestamps, actors, the resolver, the metadata model, trust, the outline, the bundle reader, the extension types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`, the register of the extensions, the readers of extensions, maps, hazards, embeds, findings; the fixtures in `test/fixtures/bundles/` |
 | `packages/okf-scp/` | the OKF Structured Concept Profile as an extension of the reading core: the reader of concept ids, revisions, languages and relations of a bundle |
 | `packages/okf-sources/` | the sources of bundles: directory, zip file, Git repository, web service, with one bundle or several; the list of sources, fetching, unpacking |
+| `packages/okf-producer/` | what every converter to OKF needs besides its format: opening the source, versions, a web service, writing into a folder or a Git repository, the command line; the check of sources |
 | `packages/okf-index/` | the SQLite index: configuration, schema, build, read, search, the views of a reading page |
 | `packages/okf-react/` | the React components, their labels in English and German, and the shared style sheet `src/styles.css` for Tailwind CSS 4 |
 | `packages/okf-styles/` | the style variant OKF with its style sheet, the fonts Inter, Space Grotesk and JetBrains Mono as files, custom variants with their schema and storage |
@@ -166,6 +167,8 @@ npm run viewer -- <path>   # the OKF Viewer on a bundle, a directory of
                            # bundles, a zip or a library file; port 3382
 npm run check-bundle -- <path>   # the findings of a bundle, a directory of
                            # bundles or a zip, without starting the viewer
+npm run check-source -- <address>   # whether a web service delivers bundles
+                           # as the viewer expects them
 OKF_LIBRARY=<file> npm run dev --workspace=apps/bundle-viewer # port 3382
 OKF_BUNDLE=<path> npm run dev --workspace=apps/bundle-viewer  # one path
 ```
@@ -177,7 +180,7 @@ The full list is under `context/memory/`.
 - **Prettier** excludes Markdown and the fixtures. After writing code run
   `npx prettier --write <files>`, otherwise `npm run check` fails on the
   line width 96.
-- **Relative imports in `okf`, `okf-scp`, `okf-sources`, `okf-index` and `okf-mcp` name their file extension**
+- **Relative imports in `okf`, `okf-scp`, `okf-sources`, `okf-producer`, `okf-index` and `okf-mcp` name their file extension**
   (`./findings.ts`), so that plain Node.js can run a command line on it, as
   the tutorial does.
 - **Git sources are tested over `file:`** against local repositories; the

@@ -7,7 +7,7 @@ module.
 
 | File | Sections |
 | --- | --- |
-| [reading-core.md](inventory/reading-core.md) | `@okfmono/okf`, `@okfmono/okf-scp`, `@okfmono/okf-sources`, `@okfmono/okf-index`, `@okfmono/okf-embeddings` |
+| [reading-core.md](inventory/reading-core.md) | `@okfmono/okf`, `@okfmono/okf-scp`, `@okfmono/okf-sources`, `@okfmono/okf-producer`, `@okfmono/okf-index`, `@okfmono/okf-embeddings` |
 | [components.md](inventory/components.md) | `@okfmono/okf-react`, `@okfmono/okf-styles` |
 | [services.md](inventory/services.md) | `@okfmono/okf-accounts`, `@okfmono/okf-comments`, `@okfmono/okf-mcp`, `@okfmono/okf-plugins`, `@okfmono/okf-next` |
 | [viewer.md](inventory/viewer.md) | `apps/bundle-viewer`, Reader interface additions |

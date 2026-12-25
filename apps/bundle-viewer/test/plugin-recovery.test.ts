@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { afterEach, expect, it, vi } from "vitest";
 import { cleanUp, tempDir } from "../../../test-support/helpers";
-import * as zip from "@okfmono/okf-plugins/zip";
+import * as zip from "@okfmono/okf/zip-writer";
 import { resetLibrary } from "../src/lib/library";
 import { applyReview, approvalToken, reviewPage } from "../src/lib/release-admin";
 import {

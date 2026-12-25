@@ -131,6 +131,14 @@ test.describe("as an admin", () => {
     await page.goto(VISIBILITY);
     await expect(page.getByText(/^\d+ of \d+ bundles are released\.$/)).toBeVisible();
     await expect(page.locator('[data-level="admin"]')).toHaveCount(1);
+    // The folder Garden still names the bundle, which a reader must not learn there.
+    for (const storageState of [GUEST, AS_USER]) {
+      const context = await browser.newContext({ storageState });
+      const about = await (await context.request.get("/about")).text();
+      expect(about).toContain("Garden");
+      expect(about).not.toContain(BUNDLE);
+      await context.close();
+    }
   });
 
   test("leaves the level to the settings, not the start page", async ({ page }) => {

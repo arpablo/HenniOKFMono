@@ -19,7 +19,7 @@ import {
   singlePluginMarketplace,
 } from "./export";
 import { type Plugin, NAME_LENGTH, pluginCandidates } from "./plugins";
-import { zipFiles, ZipRejected } from "./zip";
+import { zipFiles, ZipRejected } from "@okfmono/okf/zip-writer";
 
 export type ReleaseFinding = {
   code:
