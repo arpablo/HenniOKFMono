@@ -5,9 +5,9 @@ description: "The big city as a rush of pointed shoes, feathers and masks."
 tags: [painting, expressionism, city, germany, provenance]
 sources:
   - id: s1
-    title: "Wikipedia, Street, Berlin"
-    resource: "https://en.wikipedia.org/wiki/Street,_Berlin"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+    title: "Wikipedia, Street, Berlin (Kirchner)"
+    resource: "https://en.wikipedia.org/wiki/Street,_Berlin_(Kirchner)"
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Street, Berlin by Ernst Ludwig Kirchner](../images/paintings/street-berlin.jpg)
@@ -24,6 +24,7 @@ Ernst Ludwig Kirchner, Street, Berlin, 1913. Image by Ernst Ludwig Kirchner, Pub
 | **Size** | 120.6 × 91.1 cm |
 | **Style** | [Expressionism](../styles/expressionism.md) |
 | **Where it is** | [The Museum of Modern Art](../museums/moma.md), New York |
+| **Wikipedia** | [Street, Berlin (Kirchner)](https://en.wikipedia.org/wiki/Street,_Berlin_(Kirchner)) |
 
 # What you see
 Two women in fur collars and feathered hats walk straight towards us, crowded by men in dark coats. One looks away, the other to the side. The faces are pointed and mask-like. The street rises so steeply that the figures seem to slide out of the picture.

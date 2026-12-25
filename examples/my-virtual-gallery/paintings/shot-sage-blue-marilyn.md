@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Shot Marilyns"
     resource: "https://en.wikipedia.org/wiki/Shot_Marilyns"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 > [!NOTE]
@@ -28,6 +28,7 @@ The painter Andy Warhol. Image by Jack Mitchell, [CC BY-SA 4.0](https://creative
 | **Style** | [Pop Art](../styles/pop-art.md) |
 | **Where it is** | Private collection. The dealer Larry Gagosian placed the winning bid. |
 | **Known price** | 195 million US dollars, Christie's New York, 9 May 2022 |
+| **Wikipedia** | [Shot Marilyns](https://en.wikipedia.org/wiki/Shot_Marilyns) |
 
 # What you see
 The face of Marilyn Monroe, frontal, against a sage blue ground. Skin pink, hair yellow, eyelids blue, lips red. The colours lie like make-up over the black print of a photograph and do not fit exactly. It looks like an advertisement and like an icon at the same time.

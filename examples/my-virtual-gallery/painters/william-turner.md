@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, J. M. W. Turner"
     resource: "https://en.wikipedia.org/wiki/J._M._W._Turner"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of J. M. W. Turner](../images/painters/william-turner.jpg)
@@ -21,6 +21,7 @@ Portrait of J. M. W. Turner. Image by J. M. W. Turner, Public domain, [Wikimedia
 | **Lived** | 1775 to 1851 |
 | **Born in** | London, England |
 | **Style** | [Romanticism](../styles/romanticism.md) |
+| **Wikipedia** | [J. M. W. Turner](https://en.wikipedia.org/wiki/J._M._W._Turner) |
 
 # Life
 

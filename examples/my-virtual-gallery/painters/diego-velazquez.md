@@ -6,8 +6,8 @@ tags: [painter, baroque]
 sources:
   - id: s1
     title: "Wikipedia, Diego Velázquez"
-    resource: "https://en.wikipedia.org/wiki/Diego_Velázquez"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+    resource: "https://en.wikipedia.org/wiki/Diego_Vel%C3%A1zquez"
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Diego Velázquez](../images/painters/diego-velazquez.jpg)
@@ -21,6 +21,7 @@ Portrait of Diego Velázquez. Image by Diego Velázquez, Public domain, [Wikimed
 | **Lived** | 1599 to 1660 |
 | **Born in** | Seville, Spain |
 | **Style** | [Baroque](../styles/baroque.md) |
+| **Wikipedia** | [Diego Velázquez](https://en.wikipedia.org/wiki/Diego_Vel%C3%A1zquez) |
 
 # Life
 

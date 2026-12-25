@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Hans Holbein the Younger"
     resource: "https://en.wikipedia.org/wiki/Hans_Holbein_the_Younger"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Hans Holbein the Younger](../images/painters/hans-holbein.jpg)
@@ -21,6 +21,7 @@ Portrait of Hans Holbein the Younger. Image by Hans Holbein the Younger, Public 
 | **Lived** | c. 1497 to 1543 |
 | **Born in** | Augsburg, Germany |
 | **Style** | [Northern Renaissance](../styles/northern-renaissance.md) |
+| **Wikipedia** | [Hans Holbein the Younger](https://en.wikipedia.org/wiki/Hans_Holbein_the_Younger) |
 
 # Life
 

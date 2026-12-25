@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "Lenbachhaus, website"
     resource: "https://www.lenbachhaus.de/en"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Lenbachhaus, view of the building](../images/museums/lenbachhaus.jpg)
@@ -24,6 +24,7 @@ Lenbachhaus, view of the building. Image by Rufus46, [CC BY-SA 3.0](https://crea
 | **City** | Munich, Germany |
 | **Founded** | museum since 1929 |
 | **Website** | [lenbachhaus.de](https://www.lenbachhaus.de/en) |
+| **Wikipedia** | [Lenbachhaus](https://en.wikipedia.org/wiki/Lenbachhaus) |
 
 # The house
 

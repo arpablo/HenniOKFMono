@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, A Sunday Afternoon on the Island of La Grande Jatte"
     resource: "https://en.wikipedia.org/wiki/A_Sunday_Afternoon_on_the_Island_of_La_Grande_Jatte"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![A Sunday Afternoon on the Island of La Grande Jatte by Georges Seurat](../images/paintings/sunday-on-la-grande-jatte.jpg)
@@ -24,6 +24,7 @@ Georges Seurat, A Sunday Afternoon on the Island of La Grande Jatte, 1884 to 188
 | **Size** | 207.5 × 308.1 cm |
 | **Style** | [Post-Impressionism](../styles/post-impressionism.md) |
 | **Where it is** | [Art Institute of Chicago](../museums/art-institute-of-chicago.md), Chicago |
+| **Wikipedia** | [A Sunday Afternoon on the Island of La Grande Jatte](https://en.wikipedia.org/wiki/A_Sunday_Afternoon_on_the_Island_of_La_Grande_Jatte) |
 
 # What you see
 Parisians spend their Sunday on an island in the Seine. They stand, sit and lie, nearly all in profile or seen from the front, stiff like chess pieces. A woman holds a monkey on a leash. A girl in white, near the centre, is the only one to look at us. Everything is quiet.

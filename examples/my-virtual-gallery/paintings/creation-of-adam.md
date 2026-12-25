@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, The Creation of Adam"
     resource: "https://en.wikipedia.org/wiki/The_Creation_of_Adam"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Creation of Adam by Michelangelo](../images/paintings/creation-of-adam.jpg)
@@ -24,6 +24,7 @@ Michelangelo, The Creation of Adam, c. 1511. Image by Michelangelo, Public domai
 | **Size** | about 280 × 570 cm |
 | **Style** | [High Renaissance](../styles/high-renaissance.md) |
 | **Where it is** | [Vatican Museums and Sistine Chapel](../museums/vatican-museums.md), Vatican City |
+| **Wikipedia** | [The Creation of Adam](https://en.wikipedia.org/wiki/The_Creation_of_Adam) |
 
 # What you see
 Adam lies on a bare slope, strong and still without energy. God rushes towards him in a billowing cloak full of figures. Their index fingers almost meet. The whole painting lives from the gap between them.

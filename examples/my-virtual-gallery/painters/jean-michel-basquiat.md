@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Jean-Michel Basquiat"
     resource: "https://en.wikipedia.org/wiki/Jean-Michel_Basquiat"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Passport photo of Jean-Michel Basquiat](../images/painters/jean-michel-basquiat.jpg)
@@ -21,6 +21,7 @@ Passport photo of Jean-Michel Basquiat. Image, Public domain, [Wikimedia Commons
 | **Lived** | 1960 to 1988 |
 | **Born in** | Brooklyn, New York, United States |
 | **Style** | [The Return of the Figure and Neo-Expressionism](../styles/neo-expressionism.md) |
+| **Wikipedia** | [Jean-Michel Basquiat](https://en.wikipedia.org/wiki/Jean-Michel_Basquiat) |
 
 # Life
 

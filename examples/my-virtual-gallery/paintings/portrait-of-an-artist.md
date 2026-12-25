@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Portrait of an Artist (Pool with Two Figures)"
     resource: "https://en.wikipedia.org/wiki/Portrait_of_an_Artist_(Pool_with_Two_Figures)"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 > [!NOTE]
@@ -28,6 +28,7 @@ The painter David Hockney. Image by United Press International, Public domain, [
 | **Style** | [Pop Art](../styles/pop-art.md). Hockney was counted among British Pop Art early on and later went his own way. |
 | **Where it is** | Private collection |
 | **Known price** | 90.3 million US dollars, Christie's New York, 15 November 2018 |
+| **Wikipedia** | [Portrait of an Artist (Pool with Two Figures)](https://en.wikipedia.org/wiki/Portrait_of_an_Artist_(Pool_with_Two_Figures)) |
 
 # What you see
 A young man in a pink jacket stands at the edge of a swimming pool and looks down. A second man in white trunks swims under water towards him. Behind them green hills lie in clear southern light. The water is a net of white lines on turquoise.

@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "The Courtauld Gallery, website"
     resource: "https://courtauld.ac.uk/gallery/"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![A room of the Courtauld Gallery](../images/museums/courtauld-gallery.jpg)
@@ -24,6 +24,7 @@ A room of the Courtauld Gallery. Image by Mike Peel (www.mikepeel.net), [CC BY-S
 | **City** | London, United Kingdom |
 | **Founded** | 1932 |
 | **Website** | [courtauld.ac.uk](https://courtauld.ac.uk/gallery/) |
+| **Wikipedia** | [Courtauld Gallery](https://en.wikipedia.org/wiki/Courtauld_Gallery) |
 
 # The house
 

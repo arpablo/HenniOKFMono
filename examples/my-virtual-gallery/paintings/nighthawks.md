@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Nighthawks (Hopper)"
     resource: "https://en.wikipedia.org/wiki/Nighthawks_(Hopper)"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 > [!NOTE]
@@ -27,6 +27,7 @@ The painter Edward Hopper. Image by Harris & Ewing, Public domain, [Wikimedia Co
 | **Size** | 84.1 × 152.4 cm |
 | **Style** | [American Realism and Regionalism](../styles/american-realism.md) |
 | **Where it is** | [Art Institute of Chicago](../museums/art-institute-of-chicago.md), Chicago |
+| **Wikipedia** | [Nighthawks (Hopper)](https://en.wikipedia.org/wiki/Nighthawks_(Hopper)) |
 
 # What you see
 It is night on a street corner. Out of a glazed diner falls cold light onto the empty pavement. At the counter sit a man and a woman in red, their hands almost touching. A second man turns his back to us. The attendant in white bends down. Nobody speaks.

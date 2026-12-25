@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Woman with a Hat"
     resource: "https://en.wikipedia.org/wiki/Woman_with_a_Hat"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Woman with a Hat by Henri Matisse](../images/paintings/woman-with-a-hat.jpg)
@@ -24,6 +24,7 @@ Henri Matisse, Woman with a Hat, 1905. Image by Henri Matisse, Public domain, [W
 | **Size** | 80.7 × 59.7 cm |
 | **Style** | [Fauvism](../styles/fauvism.md) |
 | **Where it is** | [San Francisco Museum of Modern Art](../museums/sfmoma.md), San Francisco |
+| **Wikipedia** | [Woman with a Hat](https://en.wikipedia.org/wiki/Woman_with_a_Hat) |
 
 # What you see
 A woman with a fan turns to us. On her head towers a hat that looks like a fruit bowl. Her face is made of green, yellow, violet and pink. A green stripe runs over the forehead, and the neck is orange. The background consists of loose patches without any object.

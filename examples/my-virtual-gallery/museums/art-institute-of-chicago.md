@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "Art Institute of Chicago, website"
     resource: "https://www.artic.edu"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Art Institute of Chicago, view of the building](../images/museums/art-institute-of-chicago.jpg)
@@ -24,6 +24,7 @@ Art Institute of Chicago, view of the building. Image by Ajay Suresh, [CC BY 2.0
 | **City** | Chicago, United States |
 | **Founded** | 1879 |
 | **Website** | [artic.edu](https://www.artic.edu) |
+| **Wikipedia** | [Art Institute of Chicago](https://en.wikipedia.org/wiki/Art_Institute_of_Chicago) |
 
 # The house
 

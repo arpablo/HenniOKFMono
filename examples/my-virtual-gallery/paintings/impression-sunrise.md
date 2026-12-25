@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Impression, Sunrise"
     resource: "https://en.wikipedia.org/wiki/Impression,_Sunrise"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Impression, Sunrise by Claude Monet](../images/paintings/impression-sunrise.jpg)
@@ -24,6 +24,7 @@ Claude Monet, Impression, Sunrise, 1872. Image by Claude Monet, Public domain, [
 | **Size** | 48 × 63 cm |
 | **Style** | [Impressionism](../styles/impressionism.md) |
 | **Where it is** | [Musée Marmottan Monet](../museums/musee-marmottan-monet.md), Paris |
+| **Wikipedia** | [Impression, Sunrise](https://en.wikipedia.org/wiki/Impression,_Sunrise) |
 
 # What you see
 Dawn in the harbour of Le Havre. Masts, cranes and chimneys can be guessed through blue grey mist. Two small boats are dark strokes. An orange sun hangs in the haze and throws a broken trail on the water.

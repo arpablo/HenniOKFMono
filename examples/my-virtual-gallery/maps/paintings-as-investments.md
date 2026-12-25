@@ -3,7 +3,7 @@ type: OKF-Map
 title: "Paintings as Investments"
 description: "How prices for paintings grew from the fee of a craftsman to 450 million dollars, with the paintings that wrote this history."
 tags: [map, market, prices]
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 For most of history a painting was ordered, hung and kept. Today the best ones change hands for the price of a skyscraper. This map follows the money, from the commission of a pope to the 450.3 million US dollars for the Salvator Mundi, and asks what a buyer gets for it.

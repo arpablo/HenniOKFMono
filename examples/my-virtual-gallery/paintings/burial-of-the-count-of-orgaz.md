@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, The Burial of the Count of Orgaz"
     resource: "https://en.wikipedia.org/wiki/The_Burial_of_the_Count_of_Orgaz"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Burial of the Count of Orgaz by El Greco](../images/paintings/burial-of-the-count-of-orgaz.jpg)
@@ -24,6 +24,7 @@ El Greco, The Burial of the Count of Orgaz, 1586 to 1588. Image by El Greco, Pub
 | **Size** | 480 × 360 cm |
 | **Style** | [Mannerism](../styles/mannerism.md) |
 | **Where it is** | [Iglesia de Santo Tomé](../museums/santo-tome.md), Toledo |
+| **Wikipedia** | [The Burial of the Count of Orgaz](https://en.wikipedia.org/wiki/The_Burial_of_the_Count_of_Orgaz) |
 
 # What you see
 The picture has two storeys. Below, Saint Stephen and Saint Augustine in golden vestments lower a dead knight in armour into his grave. A row of men in black with white ruffs watches. Above their heads the clouds part. An angel carries the soul, small as an infant, up to Mary, John the Baptist and Christ.

@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "Mauritshuis, website"
     resource: "https://www.mauritshuis.nl/en"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Mauritshuis with the skyline of The Hague behind it](../images/museums/mauritshuis.jpg)
@@ -24,6 +24,7 @@ The Mauritshuis with the skyline of The Hague behind it. Image by Zairon, [CC BY
 | **City** | The Hague, Netherlands |
 | **Founded** | museum since 1822 |
 | **Website** | [mauritshuis.nl](https://www.mauritshuis.nl/en) |
+| **Wikipedia** | [Mauritshuis](https://en.wikipedia.org/wiki/Mauritshuis) |
 
 # The house
 

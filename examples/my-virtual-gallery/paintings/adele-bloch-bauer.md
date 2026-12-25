@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Portrait of Adele Bloch-Bauer I"
     resource: "https://en.wikipedia.org/wiki/Portrait_of_Adele_Bloch-Bauer_I"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Adele Bloch-Bauer I by Gustav Klimt](../images/paintings/adele-bloch-bauer.jpg)
@@ -25,6 +25,7 @@ Gustav Klimt, Portrait of Adele Bloch-Bauer I, 1907. Image by Gustav Klimt, Publ
 | **Style** | [Vienna Secession and Art Nouveau](../styles/vienna-secession.md) |
 | **Where it is** | [Neue Galerie New York](../museums/neue-galerie.md), New York |
 | **Known price** | 135 million US dollars, private sale, June 2006 |
+| **Wikipedia** | [Portrait of Adele Bloch-Bauer I](https://en.wikipedia.org/wiki/Portrait_of_Adele_Bloch-Bauer_I) |
 
 # What you see
 Out of a surface of gold a pale face, bare shoulders and two hands emerge. The hands are folded so that a crooked finger is hidden. The dress is covered with eyes, triangles and the initials A and B. Where the dress ends and the armchair begins can hardly be seen. Only a small strip of green floor hints at a room.

@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "Tate, David Hockney (1937 to 2026)"
     resource: "https://www.tate.org.uk/press/press-releases/david-hockney-1937---2026"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of David Hockney](../images/painters/david-hockney.jpg)
@@ -24,6 +24,7 @@ Portrait of David Hockney. Image by United Press International, Public domain, [
 | **Lived** | 1937 to 2026 |
 | **Born in** | Bradford, England |
 | **Style** | [Pop Art](../styles/pop-art.md) |
+| **Wikipedia** | [David Hockney](https://en.wikipedia.org/wiki/David_Hockney) |
 
 # Life
 

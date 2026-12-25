@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Realism (art movement)"
     resource: "https://en.wikipedia.org/wiki/Realism_(art_movement)"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Gleaners by Jean-François Millet](../images/paintings/the-gleaners.jpg)
@@ -22,6 +22,7 @@ generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
 | **Centres** | France, then Europe and America |
 | **Before it** | [Romanticism](romanticism.md) |
 | **After it** | [Impressionism](impressionism.md) |
+| **Wikipedia** | [Realism (art movement)](https://en.wikipedia.org/wiki/Realism_(art_movement)) |
 
 # What is typical
 - **The present** in place of history and legend.

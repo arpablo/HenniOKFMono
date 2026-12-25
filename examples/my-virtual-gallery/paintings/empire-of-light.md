@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "The Art Newspaper, Magritte gets star billing at Christie's, 20 November 2024"
     resource: "https://www.theartnewspaper.com/2024/11/20/magritte-gets-star-billing-at-christies-460m-solid-as-a-rock-evening-auction"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 > [!NOTE]
@@ -31,6 +31,7 @@ The painter René Magritte. Image, [CC0](https://creativecommons.org/publicdomai
 | **Style** | [Surrealism](../styles/surrealism.md) |
 | **Where it is** | Private collection |
 | **Known price** | 121.2 million US dollars, Christie's New York, 19 November 2024 |
+| **Wikipedia** | [The Empire of Light](https://en.wikipedia.org/wiki/The_Empire_of_Light) |
 
 # What you see
 A house stands by the water in the dark. A single street lamp burns, and two windows on the upper floor are lit. Everything is reflected in the pond. Above it stretches a bright blue sky with small white clouds, at noon.

@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "Artnet News, Christie's $1.1 billion night"
     resource: "https://news.artnet.com/market/christies-1-1-billion-sales-by-the-numbers-2774455"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 > [!NOTE]
@@ -31,6 +31,7 @@ The painter Jackson Pollock. Image, Public domain, [Wikimedia Commons](https://c
 | **Style** | [Abstract Expressionism](../styles/abstract-expressionism.md) |
 | **Where it is** | Collection of Kenneth C. Griffin |
 | **Known price** | about 200 million US dollars, private sale, September 2015 |
+| **Wikipedia** | [Number 17A](https://en.wikipedia.org/wiki/Number_17A) |
 
 # What you see
 Threads of paint run, loop and pool over the surface, black, white, yellow, red, blue. There is no centre, no above and no figure. The eye follows a line, loses it and finds another. Some traces are thin as hair, others lie on the board like small ropes.

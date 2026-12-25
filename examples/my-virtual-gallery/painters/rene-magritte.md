@@ -6,8 +6,8 @@ tags: [painter, surrealism]
 sources:
   - id: s1
     title: "Wikipedia, René Magritte"
-    resource: "https://en.wikipedia.org/wiki/René_Magritte"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+    resource: "https://en.wikipedia.org/wiki/Ren%C3%A9_Magritte"
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of René Magritte](../images/painters/rene-magritte.jpg)
@@ -21,6 +21,7 @@ Portrait of René Magritte. Image, [CC0](https://creativecommons.org/publicdomai
 | **Lived** | 1898 to 1967 |
 | **Born in** | Lessines, Belgium |
 | **Style** | [Surrealism](../styles/surrealism.md) |
+| **Wikipedia** | [René Magritte](https://en.wikipedia.org/wiki/Ren%C3%A9_Magritte) |
 
 # Life
 

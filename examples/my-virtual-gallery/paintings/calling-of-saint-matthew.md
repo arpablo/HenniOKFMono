@@ -5,9 +5,9 @@ description: "Christ enters a dim room, and a beam of light does the talking."
 tags: [painting, baroque, religion, chiaroscuro, italy]
 sources:
   - id: s1
-    title: "Wikipedia, The Calling of St Matthew (Caravaggio)"
-    resource: "https://en.wikipedia.org/wiki/The_Calling_of_St_Matthew_(Caravaggio)"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+    title: "Wikipedia, The Calling of Saint Matthew"
+    resource: "https://en.wikipedia.org/wiki/The_Calling_of_Saint_Matthew"
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Calling of Saint Matthew by Caravaggio](../images/paintings/calling-of-saint-matthew.jpg)
@@ -24,6 +24,7 @@ Caravaggio, The Calling of Saint Matthew, 1599 to 1600. Image by Gleb Simonov, [
 | **Size** | 322 × 340 cm |
 | **Style** | [Baroque](../styles/baroque.md) |
 | **Where it is** | [San Luigi dei Francesi](../museums/san-luigi-dei-francesi.md), Rome |
+| **Wikipedia** | [The Calling of Saint Matthew](https://en.wikipedia.org/wiki/The_Calling_of_Saint_Matthew) |
 
 # What you see
 Five men sit around a table and count money. They wear the fashion of 1600. From the right two barefoot men in timeless robes enter. One of them, Christ, stretches out his arm. Above his hand a beam of light cuts through the dark and strikes the faces at the table.

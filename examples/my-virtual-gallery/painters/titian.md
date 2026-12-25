@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Titian"
     resource: "https://en.wikipedia.org/wiki/Titian"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Titian](../images/painters/titian.jpg)
@@ -21,6 +21,7 @@ Portrait of Titian. Image by Titian, Public domain, [Wikimedia Commons](https://
 | **Lived** | c. 1488 to 1576 |
 | **Born in** | Pieve di Cadore, Republic of Venice |
 | **Style** | [High Renaissance](../styles/high-renaissance.md) |
+| **Wikipedia** | [Titian](https://en.wikipedia.org/wiki/Titian) |
 
 # Life
 

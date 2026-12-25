@@ -5,9 +5,9 @@ description: "Ballet without the stage, with tired girls, a strict teacher and a
 tags: [painting, impressionism, dance, paris, france]
 sources:
   - id: s1
-    title: "Wikipedia, The Dance Class (Degas, Musée d'Orsay)"
-    resource: "https://en.wikipedia.org/wiki/The_Dance_Class_(Degas,_Musée_d'Orsay)"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+    title: "Wikipedia, The Ballet Class (Degas, Musée d'Orsay)"
+    resource: "https://en.wikipedia.org/wiki/The_Ballet_Class_(Degas,_Mus%C3%A9e_d'Orsay)"
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Dance Class by Edgar Degas](../images/paintings/the-dance-class.jpg)
@@ -24,6 +24,7 @@ Edgar Degas, The Dance Class, 1873 to 1876. Image by Edgar Degas, Public domain,
 | **Size** | 85 × 75 cm |
 | **Style** | [Impressionism](../styles/impressionism.md) |
 | **Where it is** | [Musée d'Orsay](../museums/musee-d-orsay.md), Paris |
+| **Wikipedia** | [The Ballet Class (Degas, Musée d'Orsay)](https://en.wikipedia.org/wiki/The_Ballet_Class_(Degas,_Mus%C3%A9e_d'Orsay)) |
 
 # What you see
 A lesson at the Paris Opera is coming to its end. The ballet master Jules Perrot leans on his stick in the middle of the room. A pupil shows a position. The others wait along the walls, scratch their backs, adjust a ribbon, stare into the air. One sits on the piano. A tiny dog stands at the front.

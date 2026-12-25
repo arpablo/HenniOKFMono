@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Raphael"
     resource: "https://en.wikipedia.org/wiki/Raphael"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Raphael](../images/painters/raphael.jpg)
@@ -21,6 +21,7 @@ Portrait of Raphael. Image by Raphael, Public domain, [Wikimedia Commons](https:
 | **Lived** | 1483 to 1520 |
 | **Born in** | Urbino, Italy |
 | **Style** | [High Renaissance](../styles/high-renaissance.md) |
+| **Wikipedia** | [Raphael](https://en.wikipedia.org/wiki/Raphael) |
 
 # Life
 

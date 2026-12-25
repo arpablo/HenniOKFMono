@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Judith Slaying Holofernes (Artemisia Gentileschi, Florence)"
     resource: "https://en.wikipedia.org/wiki/Judith_Slaying_Holofernes_(Artemisia_Gentileschi,_Florence)"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Judith Slaying Holofernes by Artemisia Gentileschi](../images/paintings/judith-slaying-holofernes.jpg)
@@ -24,6 +24,7 @@ Artemisia Gentileschi, Judith Slaying Holofernes, c. 1620. Image by Artemisia Ge
 | **Size** | 146.5 × 108 cm |
 | **Style** | [Baroque](../styles/baroque.md) |
 | **Where it is** | [Uffizi Galleries](../museums/uffizi.md), Florence |
+| **Wikipedia** | [Judith Slaying Holofernes (Artemisia Gentileschi, Florence)](https://en.wikipedia.org/wiki/Judith_Slaying_Holofernes_(Artemisia_Gentileschi,_Florence)) |
 
 # What you see
 The Assyrian general Holofernes lies drunk on his bed. Judith has grabbed his hair and pulls the sword through his neck. Her maid Abra presses him down with her full weight. Blood runs over the sheets and sprays onto Judith's golden dress.

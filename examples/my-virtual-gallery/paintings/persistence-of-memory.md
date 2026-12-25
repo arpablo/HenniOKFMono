@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, The Persistence of Memory"
     resource: "https://en.wikipedia.org/wiki/The_Persistence_of_Memory"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 > [!NOTE]
@@ -27,6 +27,7 @@ The painter Salvador Dalí. Image by Carl Van Vechten, Public domain, [Wikimedia
 | **Size** | 24.1 × 33 cm |
 | **Style** | [Surrealism](../styles/surrealism.md) |
 | **Where it is** | [The Museum of Modern Art](../museums/moma.md), New York |
+| **Wikipedia** | [The Persistence of Memory](https://en.wikipedia.org/wiki/The_Persistence_of_Memory) |
 
 # What you see
 Three pocket watches melt in the evening light of a coast. One hangs over the branch of a dead tree, one slides off the edge of a table, one lies like a saddle on a pale, sleeping creature. A fourth, closed watch is covered with ants. At the back golden cliffs stand over a still sea.

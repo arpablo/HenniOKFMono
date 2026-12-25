@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, American realism"
     resource: "https://en.wikipedia.org/wiki/American_realism"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![American Gothic by Grant Wood](../images/paintings/american-gothic.jpg)
@@ -22,6 +22,7 @@ generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
 | **Centres** | New York and the Midwest |
 | **Before it** | [Surrealism](surrealism.md) |
 | **After it** | [Abstract Expressionism](abstract-expressionism.md) |
+| **Wikipedia** | [American realism](https://en.wikipedia.org/wiki/American_realism) |
 
 # What is typical
 - **American places,** such as gas stations, farms, offices and small towns.

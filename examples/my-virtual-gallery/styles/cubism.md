@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Cubism"
     resource: "https://en.wikipedia.org/wiki/Cubism"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Pablo Picasso by Juan Gris](../images/paintings/portrait-of-picasso.jpg)
@@ -22,6 +22,7 @@ generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
 | **Centres** | Paris |
 | **Before it** | [Expressionism](expressionism.md) |
 | **After it** | [Abstract Art, Suprematism and De Stijl](abstract-art.md) |
+| **Wikipedia** | [Cubism](https://en.wikipedia.org/wiki/Cubism) |
 
 # What is typical
 - **Many viewpoints** in one picture.

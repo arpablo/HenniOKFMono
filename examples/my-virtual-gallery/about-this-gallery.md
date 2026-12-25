@@ -3,7 +3,7 @@ type: Guide
 title: "About this gallery"
 description: "How the paintings were chosen, why some are not shown, and how to use the texts and images."
 tags: [about, copyright]
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 # How the paintings were chosen

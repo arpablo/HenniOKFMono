@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Edgar Degas"
     resource: "https://en.wikipedia.org/wiki/Edgar_Degas"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Edgar Degas](../images/painters/edgar-degas.jpg)
@@ -21,6 +21,7 @@ Portrait of Edgar Degas. Image by Edgar Degas, Public domain, [Wikimedia Commons
 | **Lived** | 1834 to 1917 |
 | **Born in** | Paris, France |
 | **Style** | [Impressionism](../styles/impressionism.md), [Realism](../styles/realism.md) |
+| **Wikipedia** | [Edgar Degas](https://en.wikipedia.org/wiki/Edgar_Degas) |
 
 # Life
 

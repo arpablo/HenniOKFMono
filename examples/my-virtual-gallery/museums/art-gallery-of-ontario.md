@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "Art Gallery of Ontario, website"
     resource: "https://ago.ca"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Art Gallery of Ontario, view of the building](../images/museums/art-gallery-of-ontario.jpg)
@@ -24,6 +24,7 @@ Art Gallery of Ontario, view of the building. Image by Canmenwalker, [CC BY 4.0]
 | **City** | Toronto, Canada |
 | **Founded** | 1900 |
 | **Website** | [ago.ca](https://ago.ca) |
+| **Wikipedia** | [Art Gallery of Ontario](https://en.wikipedia.org/wiki/Art_Gallery_of_Ontario) |
 
 # The house
 

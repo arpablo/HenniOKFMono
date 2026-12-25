@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Pieter Bruegel the Elder"
     resource: "https://en.wikipedia.org/wiki/Pieter_Bruegel_the_Elder"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Painter and the Buyer, a drawing thought to show Pieter Bruegel the Elder himself](../images/painters/pieter-bruegel.jpg)
@@ -21,6 +21,7 @@ The Painter and the Buyer, a drawing thought to show Pieter Bruegel the Elder hi
 | **Lived** | c. 1525 to 1569 |
 | **Born in** | Probably Breda, Duchy of Brabant |
 | **Style** | [Northern Renaissance](../styles/northern-renaissance.md) |
+| **Wikipedia** | [Pieter Bruegel the Elder](https://en.wikipedia.org/wiki/Pieter_Bruegel_the_Elder) |
 
 # Life
 

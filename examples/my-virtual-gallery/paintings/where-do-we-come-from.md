@@ -6,8 +6,8 @@ tags: [painting, post-impressionism, tahiti, symbolism, france]
 sources:
   - id: s1
     title: "Wikipedia, Where Do We Come From? What Are We? Where Are We Going?"
-    resource: "https://en.wikipedia.org/wiki/Where_Do_We_Come_From?_What_Are_We?_Where_Are_We_Going?"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+    resource: "https://en.wikipedia.org/wiki/Where_Do_We_Come_From%3F_What_Are_We%3F_Where_Are_We_Going%3F"
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Where Do We Come From? What Are We? Where Are We Going? by Paul Gauguin](../images/paintings/where-do-we-come-from.jpg)
@@ -24,6 +24,7 @@ Paul Gauguin, Where Do We Come From? What Are We? Where Are We Going?, 1897 to 1
 | **Size** | 139.1 × 374.6 cm |
 | **Style** | [Post-Impressionism](../styles/post-impressionism.md) |
 | **Where it is** | [Museum of Fine Arts, Boston](../museums/mfa-boston.md), Boston |
+| **Wikipedia** | [Where Do We Come From? What Are We? Where Are We Going?](https://en.wikipedia.org/wiki/Where_Do_We_Come_From%3F_What_Are_We%3F_Where_Are_We_Going%3F) |
 
 # What you see
 The picture is read from right to left. On the right a baby sleeps beside three women. In the middle a figure reaches for a fruit. On the left an old woman crouches with her head in her hands, a white bird at her feet. Behind her stands a bluish idol. The sea and the mountains of the neighbouring island close the background.

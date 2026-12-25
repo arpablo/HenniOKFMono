@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Massacre of the Innocents (Rubens)"
     resource: "https://en.wikipedia.org/wiki/Massacre_of_the_Innocents_(Rubens)"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Massacre of the Innocents by Peter Paul Rubens](../images/paintings/massacre-of-the-innocents.jpg)
@@ -25,6 +25,7 @@ Peter Paul Rubens, Massacre of the Innocents, c. 1610. Image by Peter Paul Ruben
 | **Style** | [Baroque](../styles/baroque.md) |
 | **Where it is** | [Art Gallery of Ontario](../museums/art-gallery-of-ontario.md), Toronto |
 | **Known price** | 49.5 million pounds, Sotheby's London, 10 July 2002 |
+| **Wikipedia** | [Massacre of the Innocents (Rubens)](https://en.wikipedia.org/wiki/Massacre_of_the_Innocents_(Rubens)) |
 
 # What you see
 Herod has ordered the death of all small boys in Bethlehem. Rubens crams the horror into a tight knot of bodies. Naked soldiers tear children from their mothers. One woman claws at a man's face. A child is lifted high to be smashed against a column. On the right small, pale bodies lie on the ground.

@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "Sotheby's, The New York Sales, November 2025"
     resource: "https://www.sothebys.com/en/articles/the-new-york-sales-november-2025-breuer-results"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Elisabeth Lederer by Gustav Klimt](../images/paintings/elisabeth-lederer.jpg)
@@ -28,6 +28,7 @@ Gustav Klimt, Portrait of Elisabeth Lederer, 1914 to 1916. Image by Gustav Klimt
 | **Style** | [Vienna Secession and Art Nouveau](../styles/vienna-secession.md) |
 | **Where it is** | Private collection. The buyer was not named. |
 | **Known price** | 236.4 million US dollars, Sotheby's New York, 18 November 2025 |
+| **Wikipedia** | [Portrait of Elisabeth Lederer](https://en.wikipedia.org/wiki/Portrait_of_Elisabeth_Lederer) |
 
 # What you see
 A young woman stands upright before us, slim, pale and almost life-size. She wears a thin white dress and over it a cloak in the style of a Chinese robe of state. Around her small figures in East Asian style float in blue and violet. The gold of earlier years is gone. In its place there is dense, bright colour.

@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "National Museum of Norway, website"
     resource: "https://www.nasjonalmuseet.no/en/"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![National Museum of Norway, view of the building](../images/museums/nasjonalmuseet.jpg)
@@ -24,6 +24,7 @@ National Museum of Norway, view of the building. Image by Premeditated, [CC BY-S
 | **City** | Oslo, Norway |
 | **Founded** | new building opened in 2022 |
 | **Website** | [nasjonalmuseet.no](https://www.nasjonalmuseet.no/en/) |
+| **Wikipedia** | [National Museum of Norway](https://en.wikipedia.org/wiki/National_Museum_of_Norway) |
 
 # The house
 

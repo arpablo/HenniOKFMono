@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Francis Bacon (artist)"
     resource: "https://en.wikipedia.org/wiki/Francis_Bacon_(artist)"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 # At a glance
@@ -17,6 +17,7 @@ generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
 | **Lived** | 1909 to 1992 |
 | **Born in** | Dublin, Ireland, to English parents |
 | **Style** | [The Return of the Figure and Neo-Expressionism](../styles/neo-expressionism.md) |
+| **Wikipedia** | [Francis Bacon (artist)](https://en.wikipedia.org/wiki/Francis_Bacon_(artist)) |
 
 # Life
 

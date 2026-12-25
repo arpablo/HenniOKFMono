@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Art valuation"
     resource: "https://en.wikipedia.org/wiki/Art_valuation"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Massacre of the Innocents by Peter Paul Rubens](../images/paintings/massacre-of-the-innocents.jpg)

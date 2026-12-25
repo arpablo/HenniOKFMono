@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "Museum of Fine Arts, Boston, website"
     resource: "https://www.mfa.org"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Museum of Fine Arts, view of the building](../images/museums/mfa-boston.jpg)
@@ -24,6 +24,7 @@ Museum of Fine Arts, view of the building. Image by Ajay Suresh, [CC BY 4.0](htt
 | **City** | Boston, United States |
 | **Founded** | 1870, opened in 1876 |
 | **Website** | [mfa.org](https://www.mfa.org) |
+| **Wikipedia** | [Museum of Fine Arts, Boston](https://en.wikipedia.org/wiki/Museum_of_Fine_Arts,_Boston) |
 
 # The house
 

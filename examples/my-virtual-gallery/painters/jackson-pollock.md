@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Jackson Pollock"
     resource: "https://en.wikipedia.org/wiki/Jackson_Pollock"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Passport photo of Jackson Pollock](../images/painters/jackson-pollock.jpg)
@@ -21,6 +21,7 @@ Passport photo of Jackson Pollock. Image, Public domain, [Wikimedia Commons](htt
 | **Lived** | 1912 to 1956 |
 | **Born in** | Cody, Wyoming, United States |
 | **Style** | [Abstract Expressionism](../styles/abstract-expressionism.md) |
+| **Wikipedia** | [Jackson Pollock](https://en.wikipedia.org/wiki/Jackson_Pollock) |
 
 # Life
 

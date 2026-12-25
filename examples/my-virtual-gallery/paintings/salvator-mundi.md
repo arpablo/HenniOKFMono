@@ -5,9 +5,9 @@ description: "The most expensive painting ever sold, and one of the most dispute
 tags: [painting, high-renaissance, religion, auction-record, attribution]
 sources:
   - id: s1
-    title: "Wikipedia, Salvator Mundi (Leonardo)"
-    resource: "https://en.wikipedia.org/wiki/Salvator_Mundi_(Leonardo)"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+    title: "Wikipedia, Salvator Mundi (painting)"
+    resource: "https://en.wikipedia.org/wiki/Salvator_Mundi_(painting)"
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Salvator Mundi by Leonardo da Vinci](../images/paintings/salvator-mundi.jpg)
@@ -25,6 +25,7 @@ Leonardo da Vinci, Salvator Mundi, c. 1500. Image by Leonardo da Vinci, Public d
 | **Style** | [High Renaissance](../styles/high-renaissance.md) |
 | **Where it is** | Not on public view. Reported to be in storage in Saudi Arabia. |
 | **Known price** | 450.3 million US dollars, Christie's New York, 15 November 2017 |
+| **Wikipedia** | [Salvator Mundi (painting)](https://en.wikipedia.org/wiki/Salvator_Mundi_(painting)) |
 
 # What you see
 Christ faces us as Saviour of the World. His right hand is raised in blessing, his left holds a sphere of clear crystal. The blue robe is crossed by bands with a knot pattern. The face emerges softly from the dark. The raised hand is the best preserved part and the strongest argument for Leonardo.

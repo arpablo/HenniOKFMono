@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Fauvism"
     resource: "https://en.wikipedia.org/wiki/Fauvism"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Woman with a Hat by Henri Matisse](../images/paintings/woman-with-a-hat.jpg)
@@ -22,6 +22,7 @@ generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
 | **Centres** | Paris and Collioure |
 | **Before it** | [Vienna Secession and Art Nouveau](vienna-secession.md) |
 | **After it** | [Expressionism](expressionism.md) |
+| **Wikipedia** | [Fauvism](https://en.wikipedia.org/wiki/Fauvism) |
 
 # What is typical
 - **Colour straight from the tube,** without regard for the natural tone.

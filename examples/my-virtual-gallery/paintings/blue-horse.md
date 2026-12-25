@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Blue Horse I"
     resource: "https://en.wikipedia.org/wiki/Blue_Horse_I"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Blue Horse I by Franz Marc](../images/paintings/blue-horse.jpg)
@@ -24,6 +24,7 @@ Franz Marc, Blue Horse I, 1911. Image by Franz Marc, Public domain, [Wikimedia C
 | **Size** | 112 × 84.5 cm |
 | **Style** | [Expressionism](../styles/expressionism.md) |
 | **Where it is** | [Lenbachhaus](../museums/lenbachhaus.md), Munich |
+| **Wikipedia** | [Blue Horse I](https://en.wikipedia.org/wiki/Blue_Horse_I) |
 
 # What you see
 A young horse stands with slightly spread legs on a hill. Its head is lowered and turned, as if it were thinking. The body is blue, light on the chest and dark in the mane. The hills behind it are carmine, yellow, violet and green. The curves of the animal return in the curves of the land.

@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Composition VII"
     resource: "https://en.wikipedia.org/wiki/Composition_VII"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Composition VII by Wassily Kandinsky](../images/paintings/composition-vii.jpg)
@@ -24,6 +24,7 @@ Wassily Kandinsky, Composition VII, 1913. Image by Wassily Kandinsky, Public dom
 | **Size** | 200 × 300 cm |
 | **Style** | [Abstract Art, Suprematism and De Stijl](../styles/abstract-art.md) |
 | **Where it is** | [Tretyakov Gallery](../museums/tretyakov-gallery.md), Moscow |
+| **Wikipedia** | [Composition VII](https://en.wikipedia.org/wiki/Composition_VII) |
 
 # What you see
 Colours and lines whirl around a dark oval near the centre. Shapes explode, overlap and drift. In the lower left corner some see a boat with oars. Otherwise nothing can be named, and the eye finds no rest.

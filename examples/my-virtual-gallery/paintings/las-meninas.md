@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Las Meninas"
     resource: "https://en.wikipedia.org/wiki/Las_Meninas"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Las Meninas by Diego Velázquez](../images/paintings/las-meninas.jpg)
@@ -24,6 +24,7 @@ Diego Velázquez, Las Meninas, 1656. Image by Diego Velázquez, Public domain, [
 | **Size** | 320.5 × 281.5 cm |
 | **Style** | [Baroque](../styles/baroque.md) |
 | **Where it is** | [Museo Nacional del Prado](../museums/museo-del-prado.md), Madrid |
+| **Wikipedia** | [Las Meninas](https://en.wikipedia.org/wiki/Las_Meninas) |
 
 # What you see
 We look into a large, dim room in the Alcázar palace in Madrid. In the centre stands the five-year-old Infanta Margarita, attended by two ladies in waiting, the meninas of the title. On the right are Mari Bárbola and Nicolás Pertusato, two dwarfs of the court, and a sleepy mastiff. On the left the painter himself steps back from a huge canvas and looks at us.

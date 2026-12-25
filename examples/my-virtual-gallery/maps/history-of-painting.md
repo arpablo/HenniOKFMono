@@ -3,7 +3,7 @@ type: OKF-Map
 title: "History of Painting"
 description: "From the High Renaissance to the return of the figure, twenty-one styles in order of time with the paintings that stand for them."
 tags: [map, history, styles]
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 Five hundred years of painting in twenty-one steps. Each style is an answer to the one before it. Mannerism stretches what the Renaissance had balanced, the Baroque wants to be felt after Mannerism had wanted to be admired, and so on to the present.

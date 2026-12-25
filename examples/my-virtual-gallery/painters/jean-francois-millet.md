@@ -6,8 +6,8 @@ tags: [painter, realism]
 sources:
   - id: s1
     title: "Wikipedia, Jean-François Millet"
-    resource: "https://en.wikipedia.org/wiki/Jean-François_Millet"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+    resource: "https://en.wikipedia.org/wiki/Jean-Fran%C3%A7ois_Millet"
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Jean-François Millet](../images/painters/jean-francois-millet.jpg)
@@ -21,6 +21,7 @@ Portrait of Jean-François Millet. Image by Nadar, restored by Adam Cuerden, Pub
 | **Lived** | 1814 to 1875 |
 | **Born in** | Gruchy in Normandy, France |
 | **Style** | [Realism](../styles/realism.md) |
+| **Wikipedia** | [Jean-François Millet](https://en.wikipedia.org/wiki/Jean-Fran%C3%A7ois_Millet) |
 
 # Life
 

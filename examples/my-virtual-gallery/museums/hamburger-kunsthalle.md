@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "Hamburger Kunsthalle, website"
     resource: "https://www.hamburger-kunsthalle.de/en"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Hamburger Kunsthalle, view of the building](../images/museums/hamburger-kunsthalle.jpg)
@@ -24,6 +24,7 @@ Hamburger Kunsthalle, view of the building. Image by Chat W, [CC BY 2.0](https:/
 | **City** | Hamburg, Germany |
 | **Founded** | opened in 1869 |
 | **Website** | [hamburger-kunsthalle.de](https://www.hamburger-kunsthalle.de/en) |
+| **Wikipedia** | [Hamburger Kunsthalle](https://en.wikipedia.org/wiki/Hamburger_Kunsthalle) |
 
 # The house
 

@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Water Lilies (Monet series)"
     resource: "https://en.wikipedia.org/wiki/Water_Lilies_(Monet_series)"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Water Lilies of the Orangerie by Claude Monet](../images/paintings/water-lilies-orangerie.jpg)
@@ -24,6 +24,7 @@ Claude Monet, The Water Lilies of the Orangerie, 1914 to 1926. Image by Claude M
 | **Size** | 8 compositions, each about 2 m high, together about 91 m long |
 | **Style** | [Impressionism](../styles/impressionism.md) |
 | **Where it is** | [Musée de l'Orangerie](../museums/musee-de-l-orangerie.md), Paris |
+| **Wikipedia** | [Water Lilies (Monet series)](https://en.wikipedia.org/wiki/Water_Lilies_(Monet_series)) |
 
 # What you see
 Water surrounds you. There is no bank, no sky and no horizon, only their reflections. Willow branches hang into the picture from above. Clouds drift between the water lilies. The colour changes from morning green to the red of the evening as you walk along the walls.

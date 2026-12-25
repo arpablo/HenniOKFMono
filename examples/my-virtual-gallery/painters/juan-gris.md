@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Juan Gris"
     resource: "https://en.wikipedia.org/wiki/Juan_Gris"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Juan Gris by Amedeo Modigliani](../images/painters/juan-gris.jpg)
@@ -21,6 +21,7 @@ Portrait of Juan Gris by Amedeo Modigliani. Image by Amedeo Modigliani, Public d
 | **Lived** | 1887 to 1927 |
 | **Born in** | Madrid, Spain |
 | **Style** | [Cubism](../styles/cubism.md) |
+| **Wikipedia** | [Juan Gris](https://en.wikipedia.org/wiki/Juan_Gris) |
 
 # Life
 

@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "Rijksmuseum, Restoration begins of Rembrandt's The Night Watch"
     resource: "https://www.rijksmuseum.nl/en/press/press-releases/restoration-begins-of-rembrandt-s-the-night-watch"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Night Watch by Rembrandt](../images/paintings/the-night-watch.jpg)
@@ -27,6 +27,7 @@ Rembrandt, The Night Watch, 1642. Image by Rembrandt, Public domain, [Wikimedia 
 | **Size** | 379.5 × 453.5 cm |
 | **Style** | [Dutch Golden Age](../styles/dutch-golden-age.md) |
 | **Where it is** | [Rijksmuseum](../museums/rijksmuseum.md), Amsterdam |
+| **Wikipedia** | [The Night Watch](https://en.wikipedia.org/wiki/The_Night_Watch) |
 
 # What you see
 Captain Frans Banninck Cocq, in black with a red sash, gives the order to march. His hand throws a shadow on the bright yellow coat of his lieutenant Willem van Ruytenburch. Behind them the company gets moving. A drum beats, a dog barks, a musket is loaded, another goes off.

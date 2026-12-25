@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Amedeo Modigliani"
     resource: "https://en.wikipedia.org/wiki/Amedeo_Modigliani"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Amedeo Modigliani](../images/painters/amedeo-modigliani.jpg)
@@ -21,6 +21,7 @@ Portrait of Amedeo Modigliani. Image by Paul Guillaume, Public domain, [Wikimedi
 | **Lived** | 1884 to 1920 |
 | **Born in** | Livorno, Italy |
 | **Style** | [Expressionism](../styles/expressionism.md) |
+| **Wikipedia** | [Amedeo Modigliani](https://en.wikipedia.org/wiki/Amedeo_Modigliani) |
 
 # Life
 

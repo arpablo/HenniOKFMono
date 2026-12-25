@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Wassily Kandinsky"
     resource: "https://en.wikipedia.org/wiki/Wassily_Kandinsky"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Wassily Kandinsky](../images/painters/wassily-kandinsky.jpg)
@@ -21,6 +21,7 @@ Portrait of Wassily Kandinsky. Image by Adolf Elnain, Public domain, [Wikimedia 
 | **Lived** | 1866 to 1944 |
 | **Born in** | Moscow, Russia |
 | **Style** | [Abstract Art, Suprematism and De Stijl](../styles/abstract-art.md), [Expressionism](../styles/expressionism.md) |
+| **Wikipedia** | [Wassily Kandinsky](https://en.wikipedia.org/wiki/Wassily_Kandinsky) |
 
 # Life
 

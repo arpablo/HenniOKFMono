@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Peter Paul Rubens"
     resource: "https://en.wikipedia.org/wiki/Peter_Paul_Rubens"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Peter Paul Rubens](../images/painters/peter-paul-rubens.jpg)
@@ -21,6 +21,7 @@ Portrait of Peter Paul Rubens. Image by Peter Paul Rubens, Public domain, [Wikim
 | **Lived** | 1577 to 1640 |
 | **Born in** | Siegen, Germany, citizen of Antwerp |
 | **Style** | [Baroque](../styles/baroque.md) |
+| **Wikipedia** | [Peter Paul Rubens](https://en.wikipedia.org/wiki/Peter_Paul_Rubens) |
 
 # Life
 

@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Baroque painting"
     resource: "https://en.wikipedia.org/wiki/Baroque_painting"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Calling of Saint Matthew by Caravaggio](../images/paintings/calling-of-saint-matthew.jpg)
@@ -22,6 +22,7 @@ generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
 | **Centres** | Rome, Antwerp, Madrid, all of Catholic Europe |
 | **Before it** | [Mannerism](mannerism.md) |
 | **After it** | [Dutch Golden Age](dutch-golden-age.md) |
+| **Wikipedia** | [Baroque painting](https://en.wikipedia.org/wiki/Baroque_painting) |
 
 # What is typical
 - **Strong contrasts of light.** Chiaroscuro models the figures, tenebrism lets them burst out of the black.

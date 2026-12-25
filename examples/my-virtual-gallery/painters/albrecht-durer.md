@@ -6,8 +6,8 @@ tags: [painter, northern-renaissance]
 sources:
   - id: s1
     title: "Wikipedia, Albrecht Dürer"
-    resource: "https://en.wikipedia.org/wiki/Albrecht_Dürer"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+    resource: "https://en.wikipedia.org/wiki/Albrecht_D%C3%BCrer"
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Self-Portrait with Fur-Trimmed Robe by Albrecht Dürer](../images/paintings/self-portrait-durer.jpg)
@@ -21,6 +21,7 @@ generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
 | **Lived** | 1471 to 1528 |
 | **Born in** | Nuremberg, Germany |
 | **Style** | [Northern Renaissance](../styles/northern-renaissance.md) |
+| **Wikipedia** | [Albrecht Dürer](https://en.wikipedia.org/wiki/Albrecht_D%C3%BCrer) |
 
 # Life
 

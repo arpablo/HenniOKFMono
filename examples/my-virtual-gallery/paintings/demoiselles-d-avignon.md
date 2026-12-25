@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Les Demoiselles d'Avignon"
     resource: "https://en.wikipedia.org/wiki/Les_Demoiselles_d'Avignon"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 > [!NOTE]
@@ -27,6 +27,7 @@ The painter Pablo Picasso. Image by the magazine Vea y Lea, Argentina, Public do
 | **Size** | 243.9 × 233.7 cm |
 | **Style** | [Cubism](../styles/cubism.md) |
 | **Where it is** | [The Museum of Modern Art](../museums/moma.md), New York |
+| **Wikipedia** | [Les Demoiselles d'Avignon](https://en.wikipedia.org/wiki/Les_Demoiselles_d'Avignon) |
 
 # What you see
 Five naked women stand and crouch in a shallow space made of splinters. Two in the middle lift their arms and look at us. The one on the left opens a curtain. The two on the right have faces like masks, with noses like wedges. One of them shows us her back and her face at the same time. At the bottom lies some fruit, sharp as a knife.

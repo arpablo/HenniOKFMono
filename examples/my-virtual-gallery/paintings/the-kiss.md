@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, The Kiss (Klimt)"
     resource: "https://en.wikipedia.org/wiki/The_Kiss_(Klimt)"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Kiss by Gustav Klimt](../images/paintings/the-kiss.jpg)
@@ -24,6 +24,7 @@ Gustav Klimt, The Kiss, 1908 to 1909. Image by Gustav Klimt, Public domain, [Wik
 | **Size** | 180 × 180 cm |
 | **Style** | [Vienna Secession and Art Nouveau](../styles/vienna-secession.md) |
 | **Where it is** | [Belvedere](../museums/belvedere.md), Vienna |
+| **Wikipedia** | [The Kiss (Klimt)](https://en.wikipedia.org/wiki/The_Kiss_(Klimt)) |
 
 # What you see
 A couple kneels on a flowering meadow. The man bends over the woman and kisses her cheek. She has closed her eyes. A golden cloak surrounds both. On his side it is patterned with black and white rectangles, on hers with colourful circles and flowers.

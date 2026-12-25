@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Jacques-Louis David"
     resource: "https://en.wikipedia.org/wiki/Jacques-Louis_David"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Jacques-Louis David](../images/painters/jacques-louis-david.jpg)
@@ -21,6 +21,7 @@ Portrait of Jacques-Louis David. Image by Jacques-Louis David, Public domain, [W
 | **Lived** | 1748 to 1825 |
 | **Born in** | Paris, France |
 | **Style** | [Neoclassicism](../styles/neoclassicism.md) |
+| **Wikipedia** | [Jacques-Louis David](https://en.wikipedia.org/wiki/Jacques-Louis_David) |
 
 # Life
 

@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Venus of Urbino"
     resource: "https://en.wikipedia.org/wiki/Venus_of_Urbino"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Venus of Urbino by Titian](../images/paintings/venus-of-urbino.jpg)
@@ -24,6 +24,7 @@ Titian, Venus of Urbino, 1538. Image by Titian, Public domain, [Wikimedia Common
 | **Size** | 119 × 165 cm |
 | **Style** | [High Renaissance](../styles/high-renaissance.md) |
 | **Where it is** | [Uffizi Galleries](../museums/uffizi.md), Florence |
+| **Wikipedia** | [Venus of Urbino](https://en.wikipedia.org/wiki/Venus_of_Urbino) |
 
 # What you see
 A naked woman lies on a bed with white sheets and looks at us without embarrassment. She holds roses in one hand. A small dog sleeps at her feet. In the background two maids look for clothes in a chest, and the evening light falls through a window with a myrtle on the sill.

@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Girl with a Pearl Earring"
     resource: "https://en.wikipedia.org/wiki/Girl_with_a_Pearl_Earring"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Girl with a Pearl Earring by Johannes Vermeer](../images/paintings/girl-with-a-pearl-earring.jpg)
@@ -24,6 +24,7 @@ Johannes Vermeer, Girl with a Pearl Earring, c. 1665. Image by Johannes Vermeer,
 | **Size** | 44.5 × 39 cm |
 | **Style** | [Dutch Golden Age](../styles/dutch-golden-age.md) |
 | **Where it is** | [Mauritshuis](../museums/mauritshuis.md), The Hague |
+| **Wikipedia** | [Girl with a Pearl Earring](https://en.wikipedia.org/wiki/Girl_with_a_Pearl_Earring) |
 
 # What you see
 A girl turns her head and looks at us with parted lips. She wears a blue and yellow turban and a large earring. Behind her there is nothing but darkness. The earring consists of two strokes, a bright highlight at the top and the soft reflection of the white collar below. There is no hook and no loop.

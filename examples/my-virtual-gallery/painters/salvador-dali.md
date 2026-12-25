@@ -6,8 +6,8 @@ tags: [painter, surrealism]
 sources:
   - id: s1
     title: "Wikipedia, Salvador Dalí"
-    resource: "https://en.wikipedia.org/wiki/Salvador_Dalí"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+    resource: "https://en.wikipedia.org/wiki/Salvador_Dal%C3%AD"
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Salvador Dalí](../images/painters/salvador-dali.jpg)
@@ -21,6 +21,7 @@ Portrait of Salvador Dalí. Image by Carl Van Vechten, Public domain, [Wikimedia
 | **Lived** | 1904 to 1989 |
 | **Born in** | Figueres, Spain |
 | **Style** | [Surrealism](../styles/surrealism.md) |
+| **Wikipedia** | [Salvador Dalí](https://en.wikipedia.org/wiki/Salvador_Dal%C3%AD) |
 
 # Life
 

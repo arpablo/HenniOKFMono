@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "Vatican Museums and Sistine Chapel, website"
     resource: "https://www.museivaticani.va/content/museivaticani/en.html"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Cortile della Pigna in the Vatican Museums](../images/museums/vatican-museums.jpg)
@@ -24,6 +24,7 @@ The Cortile della Pigna in the Vatican Museums. Image by Jean-Pol GRANDMONT, [CC
 | **City** | Vatican City, Vatican City |
 | **Founded** | origins in 1506 |
 | **Website** | [museivaticani.va](https://www.museivaticani.va/content/museivaticani/en.html) |
+| **Wikipedia** | [Vatican Museums](https://en.wikipedia.org/wiki/Vatican_Museums) |
 
 # The house
 

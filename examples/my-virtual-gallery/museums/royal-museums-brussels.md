@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "Royal Museums of Fine Arts of Belgium, website"
     resource: "https://fine-arts-museum.be/en"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Royal Museums of Fine Arts of Belgium, view of the building](../images/museums/royal-museums-brussels.jpg)
@@ -24,6 +24,7 @@ Royal Museums of Fine Arts of Belgium, view of the building. Image by Michel wal
 | **City** | Brussels, Belgium |
 | **Founded** | 1801 by decree of Napoleon |
 | **Website** | [fine-arts-museum.be](https://fine-arts-museum.be/en) |
+| **Wikipedia** | [Royal Museums of Fine Arts of Belgium](https://en.wikipedia.org/wiki/Royal_Museums_of_Fine_Arts_of_Belgium) |
 
 # The house
 

@@ -6,8 +6,8 @@ tags: [painter, romanticism]
 sources:
   - id: s1
     title: "Wikipedia, Eugène Delacroix"
-    resource: "https://en.wikipedia.org/wiki/Eugène_Delacroix"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+    resource: "https://en.wikipedia.org/wiki/Eug%C3%A8ne_Delacroix"
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Eugène Delacroix](../images/painters/eugene-delacroix.jpg)
@@ -21,6 +21,7 @@ Portrait of Eugène Delacroix. Image by Nadar, Public domain, [Wikimedia Commons
 | **Lived** | 1798 to 1863 |
 | **Born in** | Charenton-Saint-Maurice near Paris, France |
 | **Style** | [Romanticism](../styles/romanticism.md) |
+| **Wikipedia** | [Eugène Delacroix](https://en.wikipedia.org/wiki/Eug%C3%A8ne_Delacroix) |
 
 # Life
 

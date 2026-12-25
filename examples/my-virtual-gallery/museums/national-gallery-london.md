@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "National Gallery, website"
     resource: "https://www.nationalgallery.org.uk"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![National Gallery, view of the building](../images/museums/national-gallery-london.jpg)
@@ -24,6 +24,7 @@ National Gallery, view of the building. Image by Diego Delso, [CC BY-SA 4.0](htt
 | **City** | London, United Kingdom |
 | **Founded** | 1824 |
 | **Website** | [nationalgallery.org.uk](https://www.nationalgallery.org.uk) |
+| **Wikipedia** | [National Gallery](https://en.wikipedia.org/wiki/National_Gallery) |
 
 # The house
 

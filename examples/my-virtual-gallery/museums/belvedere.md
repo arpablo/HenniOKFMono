@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "Belvedere, website"
     resource: "https://www.belvedere.at/en"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Belvedere, view of the building](../images/museums/belvedere.jpg)
@@ -24,6 +24,7 @@ Belvedere, view of the building. Image by Diego Delso, [CC BY-SA 4.0](https://cr
 | **City** | Vienna, Austria |
 | **Founded** | museum since 1903 |
 | **Website** | [belvedere.at](https://www.belvedere.at/en) |
+| **Wikipedia** | [Belvedere, Vienna](https://en.wikipedia.org/wiki/Belvedere,_Vienna) |
 
 # The house
 

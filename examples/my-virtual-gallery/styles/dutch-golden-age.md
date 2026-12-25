@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Dutch Golden Age painting"
     resource: "https://en.wikipedia.org/wiki/Dutch_Golden_Age_painting"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Girl with a Pearl Earring by Johannes Vermeer](../images/paintings/girl-with-a-pearl-earring.jpg)
@@ -22,6 +22,7 @@ generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
 | **Centres** | Amsterdam, Delft, Haarlem, Leiden, The Hague |
 | **Before it** | [Baroque](baroque.md) |
 | **After it** | [Rococo](rococo.md) |
+| **Wikipedia** | [Dutch Golden Age painting](https://en.wikipedia.org/wiki/Dutch_Golden_Age_painting) |
 
 # What is typical
 - **New subjects.** Interiors, landscapes, still lifes, seascapes, portraits and taverns take the place of altarpieces.

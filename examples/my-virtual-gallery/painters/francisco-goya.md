@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Francisco Goya"
     resource: "https://en.wikipedia.org/wiki/Francisco_Goya"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Francisco de Goya](../images/painters/francisco-goya.jpg)
@@ -21,6 +21,7 @@ Portrait of Francisco de Goya. Image by Vicente López Portaña, Public domain, 
 | **Lived** | 1746 to 1828 |
 | **Born in** | Fuendetodos, Spain |
 | **Style** | [Romanticism](../styles/romanticism.md) |
+| **Wikipedia** | [Francisco Goya](https://en.wikipedia.org/wiki/Francisco_Goya) |
 
 # Life
 

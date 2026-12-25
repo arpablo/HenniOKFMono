@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Piet Mondrian"
     resource: "https://en.wikipedia.org/wiki/Piet_Mondrian"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Piet Mondrian](../images/painters/piet-mondrian.jpg)
@@ -21,6 +21,7 @@ Portrait of Piet Mondrian. Image, Public domain, [Wikimedia Commons](https://com
 | **Lived** | 1872 to 1944 |
 | **Born in** | Amersfoort, Netherlands |
 | **Style** | [Abstract Art, Suprematism and De Stijl](../styles/abstract-art.md) |
+| **Wikipedia** | [Piet Mondrian](https://en.wikipedia.org/wiki/Piet_Mondrian) |
 
 # Life
 

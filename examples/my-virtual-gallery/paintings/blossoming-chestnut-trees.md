@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "The Art Newspaper, Van Gogh painting sells for record, 19 November 2026"
     resource: "https://www.theartnewspaper.com/2026/11/19/van-gogh-painting-sells-for-record-7778m-after-nazi-loot-claims"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Blossoming Chestnut Trees by Vincent van Gogh](../images/paintings/blossoming-chestnut-trees.jpg)
@@ -27,6 +27,7 @@ Vincent van Gogh, Blossoming Chestnut Trees, 1890. Image by Vincent van Gogh, Pu
 | **Style** | [Post-Impressionism](../styles/post-impressionism.md) |
 | **Where it is** | Private ownership since the auction of November 2026 |
 | **Known price** | 190.4 million US dollars, Sotheby's New York, 18 November 2026 |
+| **Wikipedia** | [Blossoming Chestnut Trees](https://en.wikipedia.org/wiki/Blossoming_Chestnut_Trees) |
 
 # What you see
 Horse chestnuts in full bloom fill the picture. The crowns are built from short, thick dabs and dashes that give the trees volume. The upright white blossoms sit in the leaves like candles.

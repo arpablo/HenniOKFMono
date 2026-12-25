@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Ernst Ludwig Kirchner"
     resource: "https://en.wikipedia.org/wiki/Ernst_Ludwig_Kirchner"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Ernst Ludwig Kirchner](../images/painters/ernst-ludwig-kirchner.jpg)
@@ -21,6 +21,7 @@ Portrait of Ernst Ludwig Kirchner. Image by Ernst Ludwig Kirchner, Public domain
 | **Lived** | 1880 to 1938 |
 | **Born in** | Aschaffenburg, Germany |
 | **Style** | [Expressionism](../styles/expressionism.md) |
+| **Wikipedia** | [Ernst Ludwig Kirchner](https://en.wikipedia.org/wiki/Ernst_Ludwig_Kirchner) |
 
 # Life
 

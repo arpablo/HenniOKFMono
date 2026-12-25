@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "The Art Newspaper, Where is Van Gogh's Portrait of Dr Gachet?"
     resource: "https://www.theartnewspaper.com/blog/where-is-van-gogh-s-portrait-of-dr-gachet"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Dr Gachet by Vincent van Gogh](../images/paintings/portrait-of-dr-gachet.jpg)
@@ -28,6 +28,7 @@ Vincent van Gogh, Portrait of Dr Gachet, 1890. Image by Vincent van Gogh, Public
 | **Style** | [Post-Impressionism](../styles/post-impressionism.md) |
 | **Where it is** | Private collection, not on public view. Reports place it in Switzerland. |
 | **Known price** | 82.5 million US dollars, Christie's New York, 15 May 1990 |
+| **Wikipedia** | [Portrait of Dr. Gachet](https://en.wikipedia.org/wiki/Portrait_of_Dr._Gachet) |
 
 # What you see
 A man with a white cap leans his head on his fist. His face is furrowed, his gaze goes past us. Before him on a red table lie two yellow novels and a glass with foxglove, a medicinal plant. Jacket and background are painted in wavy blue strokes.

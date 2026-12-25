@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Rococo"
     resource: "https://en.wikipedia.org/wiki/Rococo"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Swing by Jean-Honoré Fragonard](../images/paintings/the-swing.jpg)
@@ -22,6 +22,7 @@ generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
 | **Centres** | Paris, then Bavaria, Austria and Venice |
 | **Before it** | [Dutch Golden Age](dutch-golden-age.md) |
 | **After it** | [Neoclassicism](neoclassicism.md) |
+| **Wikipedia** | [Rococo](https://en.wikipedia.org/wiki/Rococo) |
 
 # What is typical
 - **Pastel colours,** such as pink, sky blue and mint green.

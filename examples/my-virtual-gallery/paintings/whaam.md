@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Whaam!"
     resource: "https://en.wikipedia.org/wiki/Whaam!"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 > [!NOTE]
@@ -27,6 +27,7 @@ The painter Roy Lichtenstein. Image by Bernard Gotfryd, Public domain, [Wikimedi
 | **Size** | 172.7 × 406.4 cm |
 | **Style** | [Pop Art](../styles/pop-art.md) |
 | **Where it is** | [Tate Modern](../museums/tate-modern.md), London |
+| **Wikipedia** | [Whaam!](https://en.wikipedia.org/wiki/Whaam!) |
 
 # What you see
 On the left an American fighter plane fires a rocket. On the right the hit aircraft explodes in red, yellow and white. Above it stands the word WHAAM! in jagged yellow letters. A caption gives the pilot's thoughts. Between the two halves there is a gap that the rocket has to cross.

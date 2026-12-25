@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Berthe Morisot"
     resource: "https://en.wikipedia.org/wiki/Berthe_Morisot"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Berthe Morisot](../images/painters/berthe-morisot.jpg)
@@ -21,6 +21,7 @@ Portrait of Berthe Morisot. Image, Public domain, [Wikimedia Commons](https://co
 | **Lived** | 1841 to 1895 |
 | **Born in** | Bourges, France |
 | **Style** | [Impressionism](../styles/impressionism.md) |
+| **Wikipedia** | [Berthe Morisot](https://en.wikipedia.org/wiki/Berthe_Morisot) |
 
 # Life
 

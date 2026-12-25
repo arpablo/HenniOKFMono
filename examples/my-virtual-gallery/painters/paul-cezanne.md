@@ -6,8 +6,8 @@ tags: [painter, post-impressionism]
 sources:
   - id: s1
     title: "Wikipedia, Paul Cézanne"
-    resource: "https://en.wikipedia.org/wiki/Paul_Cézanne"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+    resource: "https://en.wikipedia.org/wiki/Paul_C%C3%A9zanne"
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Paul Cézanne](../images/painters/paul-cezanne.jpg)
@@ -21,6 +21,7 @@ Portrait of Paul Cézanne. Image, Public domain, [Wikimedia Commons](https://com
 | **Lived** | 1839 to 1906 |
 | **Born in** | Aix-en-Provence, France |
 | **Style** | [Post-Impressionism](../styles/post-impressionism.md) |
+| **Wikipedia** | [Paul Cézanne](https://en.wikipedia.org/wiki/Paul_C%C3%A9zanne) |
 
 # Life
 

@@ -10,7 +10,7 @@ sources:
   - id: s2
     title: "Tate Modern, website"
     resource: "https://www.tate.org.uk/visit/tate-modern"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Tate Modern, view of the building](../images/museums/tate-modern.jpg)
@@ -24,6 +24,7 @@ Tate Modern, view of the building. Image by Acabashi, [CC BY-SA 4.0](https://cre
 | **City** | London, United Kingdom |
 | **Founded** | opened in 2000 |
 | **Website** | [tate.org.uk](https://www.tate.org.uk/visit/tate-modern) |
+| **Wikipedia** | [Tate Modern](https://en.wikipedia.org/wiki/Tate_Modern) |
 
 # The house
 

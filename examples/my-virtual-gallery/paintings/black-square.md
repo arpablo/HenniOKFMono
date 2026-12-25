@@ -5,9 +5,9 @@ description: "The zero point of painting."
 tags: [painting, abstract-art, abstraction, suprematism, russia]
 sources:
   - id: s1
-    title: "Wikipedia, Black Square (painting)"
-    resource: "https://en.wikipedia.org/wiki/Black_Square_(painting)"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+    title: "Wikipedia, Black Square"
+    resource: "https://en.wikipedia.org/wiki/Black_Square"
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Black Square by Kazimir Malevich](../images/paintings/black-square.jpg)
@@ -24,6 +24,7 @@ Kazimir Malevich, Black Square, 1915. Image by Kazimir Malevich, Public domain, 
 | **Size** | 79.5 × 79.5 cm |
 | **Style** | [Abstract Art, Suprematism and De Stijl](../styles/abstract-art.md) |
 | **Where it is** | [Tretyakov Gallery](../museums/tretyakov-gallery.md), Moscow |
+| **Wikipedia** | [Black Square](https://en.wikipedia.org/wiki/Black_Square) |
 
 # What you see
 A black square on a white ground. If you look longer, you notice that no side is quite parallel to the edge. The paint has cracked, and colours shimmer in the cracks. The white is not empty but full of brushstrokes.

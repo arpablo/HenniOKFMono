@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Impressionism"
     resource: "https://en.wikipedia.org/wiki/Impressionism"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Impression, Sunrise by Claude Monet](../images/paintings/impression-sunrise.jpg)
@@ -22,6 +22,7 @@ generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
 | **Centres** | Paris and the valley of the Seine |
 | **Before it** | [Realism](realism.md) |
 | **After it** | [Post-Impressionism](post-impressionism.md) |
+| **Wikipedia** | [Impressionism](https://en.wikipedia.org/wiki/Impressionism) |
 
 # What is typical
 - **Painting outdoors.** Paint in tubes, sold since 1841, and the railway made it possible.

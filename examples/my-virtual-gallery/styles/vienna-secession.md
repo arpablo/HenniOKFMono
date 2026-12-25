@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Vienna Secession"
     resource: "https://en.wikipedia.org/wiki/Vienna_Secession"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![The Kiss by Gustav Klimt](../images/paintings/the-kiss.jpg)
@@ -22,6 +22,7 @@ generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
 | **Centres** | Vienna, Munich, Paris, Brussels |
 | **Before it** | [Post-Impressionism](post-impressionism.md) |
 | **After it** | [Fauvism](fauvism.md) |
+| **Wikipedia** | [Vienna Secession](https://en.wikipedia.org/wiki/Vienna_Secession) |
 
 # What is typical
 - **Flowing lines,** taken from plants and hair.

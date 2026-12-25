@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Edward Hopper"
     resource: "https://en.wikipedia.org/wiki/Edward_Hopper"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Edward Hopper](../images/painters/edward-hopper.jpg)
@@ -21,6 +21,7 @@ Portrait of Edward Hopper. Image by Harris & Ewing, Public domain, [Wikimedia Co
 | **Lived** | 1882 to 1967 |
 | **Born in** | Nyack, New York, United States |
 | **Style** | [American Realism and Regionalism](../styles/american-realism.md) |
+| **Wikipedia** | [Edward Hopper](https://en.wikipedia.org/wiki/Edward_Hopper) |
 
 # Life
 

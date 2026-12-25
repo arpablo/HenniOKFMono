@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Gustav Klimt"
     resource: "https://en.wikipedia.org/wiki/Gustav_Klimt"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Portrait of Gustav Klimt](../images/painters/gustav-klimt.jpg)
@@ -21,6 +21,7 @@ Portrait of Gustav Klimt. Image by Josef Anton Trčka, Public domain, [Wikimedia
 | **Lived** | 1862 to 1918 |
 | **Born in** | Baumgarten near Vienna, Austria |
 | **Style** | [Vienna Secession and Art Nouveau](../styles/vienna-secession.md) |
+| **Wikipedia** | [Gustav Klimt](https://en.wikipedia.org/wiki/Gustav_Klimt) |
 
 # Life
 

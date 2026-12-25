@@ -6,11 +6,11 @@ tags: [museum, zurich, switzerland]
 sources:
   - id: s1
     title: "Wikipedia, Kunsthaus Zürich"
-    resource: "https://en.wikipedia.org/wiki/Kunsthaus_Zürich"
+    resource: "https://en.wikipedia.org/wiki/Kunsthaus_Z%C3%BCrich"
   - id: s2
     title: "Kunsthaus Zürich, website"
     resource: "https://www.kunsthaus.ch/en/"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 ![Kunsthaus Zürich, view of the building](../images/museums/kunsthaus-zurich.jpg)
@@ -24,6 +24,7 @@ Kunsthaus Zürich, view of the building. Image by Roland zh, [CC BY-SA 3.0](http
 | **City** | Zurich, Switzerland |
 | **Founded** | opened in 1910 |
 | **Website** | [kunsthaus.ch](https://www.kunsthaus.ch/en/) |
+| **Wikipedia** | [Kunsthaus Zürich](https://en.wikipedia.org/wiki/Kunsthaus_Z%C3%BCrich) |
 
 # The house
 

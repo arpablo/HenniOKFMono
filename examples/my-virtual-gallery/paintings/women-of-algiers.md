@@ -7,7 +7,7 @@ sources:
   - id: s1
     title: "Wikipedia, Les Femmes d'Alger"
     resource: "https://en.wikipedia.org/wiki/Les_Femmes_d'Alger"
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T12:45:00Z" }
 ---
 
 > [!NOTE]
@@ -28,6 +28,7 @@ The painter Pablo Picasso. Image by the magazine Vea y Lea, Argentina, Public do
 | **Style** | [Cubism](../styles/cubism.md) |
 | **Where it is** | Private collection. The buyer is reported to be Hamad bin Jassim bin Jaber Al Thani of Qatar. |
 | **Known price** | 179.4 million US dollars, Christie's New York, 11 May 2015 |
+| **Wikipedia** | [Les Femmes d'Alger](https://en.wikipedia.org/wiki/Les_Femmes_d'Alger) |
 
 # What you see
 Women in a harem, taken apart and put together again. On the left one sits upright, colourful and with bare breasts, almost like a portrait. On the right others lie and dance, dissolved into triangles, stripes and curves. Red, blue and yellow dominate. A servant carries a tray, a door opens at the back.
