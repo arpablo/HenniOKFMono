@@ -9,7 +9,12 @@ import { SOURCES_PATH } from "../../../lib/addresses";
 import { NotConfigured, readConfig } from "../../../lib/config";
 import { ensureInstance } from "../../../lib/instance";
 import { readChange } from "../../../lib/library";
-import { SourceRejected, deleteSource, saveGitSource } from "../../../lib/store";
+import {
+  SourceRejected,
+  type EditableKind,
+  deleteSource,
+  saveSource,
+} from "../../../lib/store";
 
 /**
  * What the admin does on `/settings/sources`. Every action checks itself
@@ -40,19 +45,23 @@ async function asAdmin(run: () => string): Promise<SourceState> {
   }
 }
 
-/** Creates or changes a Git source. */
+/** Creates or changes a Git source or a web service. */
 export async function saveSourceAction(_: SourceState, data: FormData): Promise<SourceState> {
   const { t } = await getTexts();
-  const input = {
-    url: value(data, "url"),
-    ref: value(data, "ref"),
-    path: value(data, "path"),
-    layout: value(data, "layout"),
-    tokenVariable: value(data, "tokenVariable"),
-  };
+  const kind: EditableKind = value(data, "kind") === "service" ? "service" : "git";
+  const fetched = { url: value(data, "url"), tokenVariable: value(data, "tokenVariable") };
+  const input =
+    kind === "service"
+      ? fetched
+      : {
+          ...fetched,
+          ref: value(data, "ref"),
+          path: value(data, "path"),
+          layout: value(data, "layout"),
+        };
   const id = value(data, "id");
   const state = await asAdmin(() => {
-    saveGitSource(readConfig(), id, input);
+    saveSource(readConfig(), kind, id, input);
     return t.sourceSettings.saved;
   });
   return state?.error ? { ...state, input: { id, ...input } } : state;

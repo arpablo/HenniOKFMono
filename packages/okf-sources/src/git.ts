@@ -64,7 +64,7 @@ export function storedState(dir: string): StoredState | null {
   }
 }
 
-export function writeState(dir: string, state: StoredState): void {
+export function writeState(dir: string, state: object): void {
   const file = path.join(dir, STATE_FILE);
   fs.writeFileSync(`${file}.new`, `${JSON.stringify(state, null, 2)}\n`);
   fs.renameSync(`${file}.new`, file);
@@ -319,7 +319,7 @@ function delivered(source: GitSource, options: SourceOptions, stored: StoredStat
     version: stored.version,
     commit: stored.version,
     fetchedAt: stored.fetchedAt,
-    state: stored.state,
+    states: [stored.state],
   };
 }
 

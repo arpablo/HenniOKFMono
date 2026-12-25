@@ -213,23 +213,31 @@ function write(config: Config, stored: Stored, sources: Source[]): void {
   );
 }
 
-/** What the admin gives for a Git source; the id names it. */
-export type GitInput = {
+/** What the admin gives for a Git source or, without ref, path and layout, for a web service. */
+export type SourceInput = {
   url: string;
   ref?: string;
   path?: string;
-  layout: string;
+  layout?: string;
   tokenVariable?: string;
 };
 
-/** Creates or replaces a Git source. A source of another kind with the same id is not replaced. */
-export function saveGitSource(config: Config, id: string, input: GitInput): Source {
-  const checked = checkSource({ id, kind: "git", ...input });
+/** The kinds of source the settings create and change. */
+export type EditableKind = "git" | "service";
+
+/** Creates or replaces a source. A source of another kind with the same id is not replaced. */
+export function saveSource(
+  config: Config,
+  kind: EditableKind,
+  id: string,
+  input: SourceInput,
+): Source {
+  const checked = checkSource({ id, kind, ...input });
   if (!checked.ok) throw new SourceRejected(400, checked.reason);
   const stored = forChange(config);
   const sources = [...stored.sources];
   const at = sources.findIndex((s) => s.id === checked.source.id);
-  if (at !== -1 && sources[at].kind !== "git") {
+  if (at !== -1 && sources[at].kind !== kind) {
     throw new SourceRejected(409, `The id ${id} names a source of another kind.`);
   }
   if (at === -1) sources.push(checked.source);

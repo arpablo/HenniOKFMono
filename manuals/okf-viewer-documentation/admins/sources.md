@@ -1,29 +1,31 @@
 ---
 type: Guide
 title: Sources
-description: Where bundles come from, Git repositories, directories and zip files, and tokens for private repositories.
+description: Where bundles come from, Git repositories, web services, directories and zip files, and the tokens for them.
 tags: [admins, sources, git, tokens]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T18:50:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-25T15:35:00Z" }
 ---
 
 # Where your bundles live
 
 The viewer never stores a bundle of its own. It reads them from where
-they already are, a folder on the server or a Git repository. A source
-tells it where to look.
+they already are, a folder on the server, a Git repository or a web
+service. A source tells it where to look.
 
 # Kinds of sources
 
 | Source | Created where | Note |
 | --- | --- | --- |
 | Git repository | in the browser, under **Sources** | the usual case on a server; GitHub, Gitea or any host over HTTPS |
+| web service | in the browser, under **Sources** | a program that turns notes in another format into OKF and delivers them over HTTP |
 | directory | in `library.json` of the data directory | a path on the server, set by whoever runs it |
 | zip file | in `library.json` of the data directory | the same |
 
 ![The sources and the form for a new Git source](../images/sources.png)
 
-Each holds **one bundle** or a **collection**, a folder of several
-bundles.
+A repository and a directory hold **one bundle** or a **collection**, a
+folder of several bundles. A zip file holds one bundle, and a web service
+names each of its bundles itself.
 
 # A Git source
 
@@ -42,9 +44,50 @@ The page says whether the variable is set, never its value. Change or
 delete a source on its card. A directory or zip source can only be
 deleted here.
 
-# The token of a private repository
+# A web service
 
-The token needs only read access to that one repository. It goes into
+A web service lists its bundles with a version for each and delivers them
+over HTTP, as zip files or file by file. The program behind it may turn
+any other format into OKF, such as a folder of notes. The viewer then
+shows the result like every other bundle.
+
+Under **Sources**, the form **New web service** takes
+
+1. an **identifier**, such as `notes`,
+2. the **address of the list of bundles**, such as
+   `https://<subdomain>.<domain>/okf/bundles`,
+3. if the service asks for one, the name of a **token variable** that
+   starts with `OKF_SOURCE_`. The viewer sends the token as
+   `Authorization: Bearer <token>`.
+
+**A new bundle of a web service is seen by the admins only**, because the
+service adds bundles without asking you. Release it under **Visibility of
+bundles** ([Who sees what](who-sees-what.md)).
+
+The viewer fetches only the bundles whose version changed, and of a
+bundle delivered file by file only the changed files. When the service
+does not answer, or one bundle is faulty, everyone keeps reading the last
+state. **Status** then names the reason. A bundle that leaves the list
+leaves the library.
+
+A service must stay on one address. The viewer follows no redirect and
+fetches nothing from another server, so that the token reaches nobody
+else. These limits hold for each service.
+
+| What | Limit |
+| --- | --- |
+| bundles | 100 |
+| one bundle, unpacked | 512 MB and 20,000 files |
+| all bundles together, unpacked | 2 GB |
+| the list of bundles | 1 MB, within 10 seconds |
+| fetching everything that changed | 5 minutes |
+
+Does the program run on the same server as the viewer? Then it can write
+its bundles into a folder, and a directory source reads them.
+
+# The token of a private source
+
+The token needs only read access to that one repository or service. It goes into
 the environment of the container, never into the browser:
 
 - with a terminal: into `docker/sources.env` (from

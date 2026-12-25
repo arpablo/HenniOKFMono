@@ -153,7 +153,8 @@ export const de: Texts = {
       "signed-in": "Benutzer, Agenten und Admins, keine Gäste.",
       admin: "nur Admins.",
     },
-    newOpen: "Ein neues Bundle sehen alle, bis du es hier verbirgst.",
+    newOpen:
+      "Ein neues Bundle sehen alle, bis du es hier verbirgst. Eines aus einem Webdienst sehen nur Admins, bis du es hier freigibst.",
     newStrict:
       "Diese Installation ist streng eingestellt (OKF_VISIBILITY_STRICT): Ein neues Bundle sehen zunächst nur Admins, bis du es hier freigibst.",
     levelLabel: "Wer {name} sieht",

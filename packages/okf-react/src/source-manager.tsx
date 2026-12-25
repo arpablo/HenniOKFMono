@@ -7,8 +7,8 @@ import type { OkfLabels } from "./labels-en";
 
 /**
  * The sources of a library for the admin: per source its kind and where it
- * lies; a Git source with a form to change it, every source with a button
- * to delete it; and a form for a new Git source. Every form calls a server
+ * lies; a Git source and a web service with a form to change it, every
+ * source with a button to delete it; and a form for a new one of each. Every form calls a server
  * action of the application in the shape of `useActionState`; the list
  * comes from the server and is read again after every action. A token is
  * never entered here, only the name of its variable.
@@ -27,7 +27,7 @@ export type SourceAction = (state: SourceState, data: FormData) => Promise<Sourc
 export type SourceView = {
   id: string;
   kind: SourceKind;
-  /** The directory, the zip file or the address of the repository. */
+  /** The directory, the zip file or the address of the repository or service. */
   where: string;
   ref: string;
   path: string;
@@ -36,6 +36,9 @@ export type SourceView = {
   /** Whether the token variable is set; null without a variable. Never the value. */
   tokenSet: boolean | null;
 };
+
+/** The kinds this page creates and changes; the others are set on the server. */
+type Editable = Extract<SourceKind, "git" | "service">;
 
 type T = { t: OkfLabels };
 type Values = Partial<Record<"url" | "ref" | "path" | "layout" | "tokenVariable", string>>;
@@ -58,7 +61,12 @@ function Message({ state }: { state: SourceState }) {
   ) : null;
 }
 
-function Fields({ values, prefix, t }: { values?: Values; prefix: string } & T) {
+function Fields({
+  kind,
+  values,
+  prefix,
+  t,
+}: { kind: Editable; values?: Values; prefix: string } & T) {
   const S = t.sourceSettings;
   const hint = (name: string) => `${prefix}-${name}-hint`;
   const text = (name: keyof Values, label: string, help: string, max: number) => (
@@ -82,26 +90,47 @@ function Fields({ values, prefix, t }: { values?: Values; prefix: string } & T) 
   );
   return (
     <>
-      <div className="okf-form__wide">{text("url", S.url, S.urlHint, 300)}</div>
-      {text("ref", S.ref, S.refHint, 200)}
-      {text("path", S.path, S.pathHint, 1000)}
-      <label className="okf-field">
-        <span className="okf-field__label">{S.layout}</span>
-        <select name="layout" defaultValue={values?.layout || "bundle"} className="okf-input">
-          <option value="bundle">{t.sources.layout.bundle}</option>
-          <option value="collection">{t.sources.layout.collection}</option>
-        </select>
-      </label>
+      <input type="hidden" name="kind" value={kind} />
+      <div className="okf-form__wide">
+        {text("url", kind === "git" ? S.url : S.serviceUrl, S.urlHint, 300)}
+      </div>
+      {kind === "git" && (
+        <>
+          {text("ref", S.ref, S.refHint, 200)}
+          {text("path", S.path, S.pathHint, 1000)}
+          <label className="okf-field">
+            <span className="okf-field__label">{S.layout}</span>
+            <select
+              name="layout"
+              defaultValue={values?.layout || "bundle"}
+              className="okf-input"
+            >
+              <option value="bundle">{t.sources.layout.bundle}</option>
+              <option value="collection">{t.sources.layout.collection}</option>
+            </select>
+          </label>
+        </>
+      )}
       {text("tokenVariable", S.tokenVariable, S.tokenVariableHint, 80)}
     </>
   );
 }
 
-function NewSource({ save, locked, t }: { save: SourceAction; locked: boolean } & T) {
+function NewSource({
+  kind,
+  save,
+  locked,
+  t,
+}: { kind: Editable; save: SourceAction; locked: boolean } & T) {
   const S = t.sourceSettings;
+  const prefix = kind === "git" ? "new-source" : "new-service";
   const [state, submit, busy] = useActionState<SourceState, FormData>(save, null);
   return (
-    <form action={submit} className="okf-form okf-form--grid" aria-label={S.create}>
+    <form
+      action={submit}
+      className="okf-form okf-form--grid"
+      aria-label={kind === "git" ? S.create : S.createService}
+    >
       <label className="okf-field okf-form__wide">
         <span className="okf-field__label">{S.id}</span>
         <input
@@ -113,14 +142,14 @@ function NewSource({ save, locked, t }: { save: SourceAction; locked: boolean } 
           defaultValue={state?.input?.id}
           autoCapitalize="none"
           spellCheck={false}
-          aria-describedby="new-source-id-hint"
+          aria-describedby={`${prefix}-id-hint`}
           className="okf-input"
         />
-        <span id="new-source-id-hint" className="okf-field__hint">
+        <span id={`${prefix}-id-hint`} className="okf-field__hint">
           {S.idHint}
         </span>
       </label>
-      <Fields values={state?.input} prefix="new-source" t={t} />
+      <Fields kind={kind} values={state?.input} prefix={prefix} t={t} />
       <div className="okf-form__wide">
         <button
           type="submit"
@@ -161,7 +190,7 @@ function SourceCard({
           {format(t.sources.heading, { kind: t.sources.kind[s.kind], id: s.id })}
         </span>
       </p>
-      {s.kind === "git" ? (
+      {s.kind === "git" || s.kind === "service" ? (
         <>
           <p className="okf-muted">
             {s.tokenSet === null
@@ -176,7 +205,12 @@ function SourceCard({
             aria-label={format(S.saveLabel, { id: s.id })}
           >
             <input type="hidden" name="id" value={s.id} />
-            <Fields values={saved?.input ?? stored} prefix={`source-${s.id}`} t={t} />
+            <Fields
+              kind={s.kind}
+              values={saved?.input ?? stored}
+              prefix={`source-${s.id}`}
+              t={t}
+            />
             <div className="okf-form__wide">
               <button type="submit" disabled={saving || locked} className="okf-button">
                 {S.save}
@@ -269,7 +303,14 @@ export function SourceManager({
         <h2 id="sources-new" className="okf-subtitle">
           {S.create}
         </h2>
-        <NewSource save={save} locked={locked} t={t} />
+        <NewSource kind="git" save={save} locked={locked} t={t} />
+      </section>
+      <section aria-labelledby="services-new" className="okf-stack">
+        <h2 id="services-new" className="okf-subtitle">
+          {S.createService}
+        </h2>
+        <p className="okf-muted">{S.serviceText}</p>
+        <NewSource kind="service" save={save} locked={locked} t={t} />
       </section>
     </div>
   );

@@ -3,7 +3,7 @@ type: Guide
 title: Settings
 description: Every variable of the viewer and of the Compose files, and what lies in the data directory.
 tags: [settings, environment, data-directory]
-generated: { by: claude-code/2.1.353, at: "2026-12-24T11:30:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-25T15:35:00Z" }
 ---
 
 # One list for everything
@@ -45,7 +45,7 @@ guess.
 | `OKF_VISIBILITY_STRICT` | `true` makes the viewer strict: a new bundle is seen by the admins only until an admin releases it. Otherwise a new bundle is seen by everyone until an admin hides it |
 | `OKF_EXTENSIONS` | the extensions that are on until the admin switches one: names from `maps`, `skills`, `hazards`, `embeds` and `scp`, separated by commas, or `none`. Without it all five are on |
 | `OKF_STYLE` | the style variant while the admin has chosen none: `okf`, `playful` for Playground, `rhino` for Rhino, or the name of a custom variant |
-| `OKF_SOURCE_...` | the token of a private Git source, such as `OKF_SOURCE_HANDBOOK`, named in the source; never written into the library |
+| `OKF_SOURCE_...` | the token of a private Git source or a web service, such as `OKF_SOURCE_HANDBOOK`, named in the source; never written into the library |
 
 # Where the settings stand
 

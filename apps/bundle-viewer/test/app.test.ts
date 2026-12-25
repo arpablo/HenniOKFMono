@@ -55,7 +55,7 @@ import { readScope } from "../src/lib/search-scope";
 import {
   SourceRejected,
   deleteSource,
-  saveGitSource,
+  saveSource,
   seeded,
   storedSources,
 } from "../src/lib/store";
@@ -623,7 +623,7 @@ describe("the library in the data directory", () => {
     const raw = JSON.parse(fs.readFileSync(file, "utf8"));
     raw.folders.push({ id: "Bad Id", name: "Faulty" });
     fs.writeFileSync(file, JSON.stringify(raw));
-    saveGitSource(config, "docs", {
+    saveSource(config, "git", "docs", {
       url: " https://example.org/docs.git ",
       ref: "",
       path: "/guides/",
@@ -644,6 +644,17 @@ describe("the library in the data directory", () => {
     expect(storedSources(config).sources.map((s) => s.id)).toEqual(["shelf", "lamp", "docs"]);
     deleteSource(config, "lamp");
     expect(storedSources(config).sources.map((s) => s.id)).toEqual(["shelf", "docs"]);
+    // A web service has an address and a token only; the kind of a source stays.
+    const service = { url: "https://example.org/okf/bundles", tokenVariable: "" };
+    expect(saveSource(config, "service", "notes", service)).toEqual({
+      id: "notes",
+      kind: "service",
+      url: service.url,
+    });
+    expect(() => saveSource(config, "service", "docs", service)).toThrow(SourceRejected);
+    expect(() => saveSource(config, "service", "x", { ...service, layout: "bundle" })).toThrow(
+      "layout",
+    );
   });
 
   it("refuses what does not hold and leaves the file as it is", async () => {
@@ -660,20 +671,22 @@ describe("the library in the data directory", () => {
       }
       return null;
     };
-    expect(refused(() => saveGitSource(config, "Bad Id", git))).toBe(400);
-    expect(refused(() => saveGitSource(config, "x", { ...git, url: "https://u:p@h/x" }))).toBe(
-      400,
-    );
+    expect(refused(() => saveSource(config, "git", "Bad Id", git))).toBe(400);
     expect(
-      refused(() => saveGitSource(config, "x", { ...git, tokenVariable: "OKF_AUTH_SECRET" })),
+      refused(() => saveSource(config, "git", "x", { ...git, url: "https://u:p@h/x" })),
     ).toBe(400);
-    expect(refused(() => saveGitSource(config, "shelf", git))).toBe(409);
+    expect(
+      refused(() =>
+        saveSource(config, "git", "x", { ...git, tokenVariable: "OKF_AUTH_SECRET" }),
+      ),
+    ).toBe(400);
+    expect(refused(() => saveSource(config, "git", "shelf", git))).toBe(409);
     expect(refused(() => deleteSource(config, "nothing"))).toBe(404);
     const raw = JSON.parse(fs.readFileSync(file, "utf8"));
     raw.sources.push({ id: "broken" });
     fs.writeFileSync(file, JSON.stringify(raw));
     expect(storedSources(config).errors).toHaveLength(1);
-    expect(refused(() => saveGitSource(config, "x", git))).toBe(409);
+    expect(refused(() => saveSource(config, "git", "x", git))).toBe(409);
     expect(refused(() => deleteSource(config, "shelf"))).toBe(409);
     expect(JSON.parse(fs.readFileSync(file, "utf8"))).toEqual(raw);
   });

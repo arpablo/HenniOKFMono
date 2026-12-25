@@ -24,11 +24,16 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.aboutPage.title };
 }
 
+/** What a reader learns of a web service that could not be read as a whole; English, like a finding. */
+const SERVICE_FAILED = "The service was not read completely.";
+
 /**
  * The library: its bundles with their conformance, the library file and
  * what is wrong with it, the sources, and the bundles that have findings,
  * each with a link to its page of findings. A reader sees the
- * names of directories and files, never where they lie on the server.
+ * names of directories and files, never where they lie on the server, and
+ * of a web service that failed only that it did: the reason may name a
+ * bundle that waits for its release.
  * Whoever may see the status (the admin) reads the sources anew here with
  * "Read now", as on the status page.
  */
@@ -39,18 +44,28 @@ export default async function AboutPage() {
   const { library, tree } = loaded;
   const A = t.aboutPage;
   const hidePath = pathHider(library.config);
+  const who = await currentVisitor();
+  const admin = who !== null && can(who.role, "status");
+  const guarded = new Set(
+    admin
+      ? []
+      : library.results.filter((r) => r.source.kind === "service").map((r) => r.source.id),
+  );
   const results: SourceResult[] = library.results.map((r) => {
     const { local, value } = placeOf(r.source);
     return {
       ...r,
       source: local ? withPlace(r.source, path.basename(value)) : r.source,
-      error: r.error && hidePath(r.error),
+      error: r.error && (guarded.has(r.source.id) ? SERVICE_FAILED : hidePath(r.error)),
     };
   });
   // The findings of a bundle stand on its own page; here only those of the sources.
   const findings = library.findings
     .filter((f) => f.bundle === null)
-    .map((f) => ({ ...f, text: hidePath(f.text) }));
+    .map((f) => ({
+      ...f,
+      text: f.scope && guarded.has(f.scope) ? SERVICE_FAILED : hidePath(f.text),
+    }));
   const pages = library.bundles.reduce((n, b) => n + b.concepts + b.otherPages, 0);
   const rows: Array<[string, React.ReactNode]> = [
     [A.file, path.basename(library.config.file)],
@@ -62,7 +77,6 @@ export default async function AboutPage() {
     rows.push([A.builtAt, <Instant key="at" iso={library.builtAt} locale={locale} />]);
   }
   const orphans = tree.orphans();
-  const who = await currentVisitor();
   return (
     <section className="mx-auto max-w-4xl px-4 py-10">
       <h1 className="text-3xl font-medium">{A.title}</h1>
@@ -77,7 +91,7 @@ export default async function AboutPage() {
           </div>
         ))}
       </dl>
-      {who && can(who.role, "status") && <ReadNowButton action={readSourcesNow} t={t} />}
+      {admin && <ReadNowButton action={readSourcesNow} t={t} />}
       {library.bundles.length > 0 && (
         <div className="mt-10 overflow-x-auto">
           <table className="w-full text-left text-sm">

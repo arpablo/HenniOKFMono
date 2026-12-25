@@ -2,7 +2,7 @@
   "name": "@okfmono/okf-sources",
   "version": "0.1.0",
   "private": true,
-  "description": "Where OKF bundles come from: a directory, a zip file or a Git repository, each holding one bundle or several",
+  "description": "Where OKF bundles come from: a directory, a zip file, a Git repository or a web service, holding one bundle or several",
   "license": "Apache-2.0",
   "type": "module",
   "exports": {

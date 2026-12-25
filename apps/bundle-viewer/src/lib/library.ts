@@ -7,7 +7,7 @@ import { adoptPlaces } from "@okfmono/okf-comments/adopt";
 import { configureIndex } from "@okfmono/okf-index/config";
 import { storedBuild } from "@okfmono/okf-index/origin";
 import { type BundleRow, closeIndex, listBundles } from "@okfmono/okf-index/read";
-import { asLibrary, settleVisibility } from "@okfmono/okf-next/bundle-visibility";
+import { asLibrary, holdBack, settleVisibility } from "@okfmono/okf-next/bundle-visibility";
 import {
   type Loaded,
   type SourceResult,
@@ -221,13 +221,10 @@ function cleanUp(memory: Memory, storage: string, results: SourceResult[]): void
   const now = Date.now();
   memory.retired = memory.retired.filter((r) => r.until > now);
   const keep = new Map<string, Set<string>>();
-  const add = (source: string, state: string | null) => {
-    const states = keep.get(source) ?? new Set();
-    if (state) states.add(state);
-    keep.set(source, states);
-  };
-  for (const [source, state] of statesOf(results)) add(source, state);
-  for (const r of memory.retired) add(r.source, r.state);
+  const add = (source: string, states: Iterable<string>) =>
+    keep.set(source, new Set([...(keep.get(source) ?? []), ...states]));
+  for (const [source, states] of statesOf(results)) add(source, states);
+  for (const r of memory.retired) add(r.source, [r.state]);
   cleanUpStorage(storage, keep);
 }
 
@@ -274,6 +271,12 @@ async function refresh(memory: Memory, force: Force): Promise<LibraryState> {
     token: (s: Source) => tokenFromEnvironment(s),
   };
   const loaded = await loadSources(file.sources, options);
+  // A web service adds bundles without the admin, so a new one waits for a release.
+  holdBack(
+    loaded.results
+      .filter((r) => r.source.kind === "service")
+      .flatMap((r) => r.bundles.map((b) => b.directory)),
+  );
   // The extensions belong to what the index is built from: a switch builds it anew.
   const extensions = readExtensions(config);
   const key = JSON.stringify([
@@ -348,8 +351,9 @@ async function refresh(memory: Memory, force: Force): Promise<LibraryState> {
   };
   if (fresh && before) {
     const now = statesOf(loaded.results);
-    for (const [source, state] of statesOf(before.results)) {
-      if (state && now.get(source) !== state) {
+    for (const [source, states] of statesOf(before.results)) {
+      for (const state of states) {
+        if (now.get(source)?.has(state)) continue;
         memory.retired.push({ source, state, until: Date.now() + RETAIN_MS });
       }
     }

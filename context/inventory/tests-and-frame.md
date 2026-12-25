@@ -65,12 +65,14 @@
 | `packages/okf/test/okf-syntax.test.ts` | front matter, timestamps, actors |
 | `packages/okf-sources/test/source.test.ts` | the list of sources |
 | `packages/okf-sources/test/load.test.ts` | directory, zip and Git sources |
+| `packages/okf-sources/test/service.test.ts` | a web service: what is fetched, what is kept, what is refused |
 | `apps/bundle-viewer/test/app.test.ts` | the bundle viewer: configuration, library file, folders, addresses, reading and rebuilding, the library file of `examples/`, the scope of a search |
 | `apps/bundle-viewer/test/layouts.test.ts` | the layouts of the viewer against the contract, every fault the check names, the template, the command `new-layout`, the guide and the skill `layout-building` |
 | `apps/bundle-viewer/test/layout-files.test.ts` | the list and the style sheet of the layouts against the folders; `npm run layouts` writes them with it |
 | `apps/bundle-viewer/test/concept.test.ts` | where `/concept/<id>` leads |
 | `apps/bundle-viewer/test/settings-recovery.test.ts` | the library started on a restored backup: what each role sees, what guests may, the featured bundle; an older archive without `visibility.json` |
 | `apps/bundle-viewer/test/restart.test.ts` | the index of the run before after a restart, and what makes the viewer build anew |
+| `apps/bundle-viewer/test/service-source.test.ts` | a web service in the library: new bundles wait for the admin, only the state of a changed bundle is replaced |
 | `apps/bundle-viewer/test/background-index.test.ts` | the last version during a build, the change to the new one, a failed build, changes of the admin meanwhile |
 | `apps/bundle-viewer/test/places.test.ts` | comments and ratings on the lasting identity of a page |
 | `tests/examples.test.ts` | the bundles of `examples/`, without keys `x-`; the German translations against their English bundles and in one index with them; the faulty bundles with the codes each raises, alone and in the index |
@@ -99,7 +101,7 @@
 `test-support/plugins/measure.ts` measures standalone delivery under concurrent load.
 `test-support/plugins/unzip.ts` reads ZIP entries for exporter and HTTP tests.
 `test-support/synthetic-library.mjs`: `writeSyntheticBundle`, `writeSyntheticLibrary`, `MOST`, `COMMON`, `RARE`, `TYPE`.
-`test-support/routes.ts`: `routeFiles`. `test-support/build-in-process.ts`: loaded before every test file, builds the index of the viewer without a thread. `test-support/open-index.ts`: loaded before every test file, refuses to remove or replace the open index, as Windows does. `test-support/helpers.ts`: `tempDir`, `cleanUp`, `CASE_SENSITIVE`, `writeFiles`, `makeBundle`, `FIXTURES`, `upstreamBundles`, `setIndex`, `PASSWORD`, `setAccounts`, `signInAs`, `idOf`.
+`test-support/routes.ts`: `routeFiles`. `test-support/service-host.ts`: `startServiceHost`, `HostedBundle`, `ServiceHost`, `sha256`, a web service for Vitest and Playwright. `test-support/build-in-process.ts`: loaded before every test file, builds the index of the viewer without a thread. `test-support/open-index.ts`: loaded before every test file, refuses to remove or replace the open index, as Windows does. `test-support/helpers.ts`: `tempDir`, `cleanUp`, `CASE_SENSITIVE`, `writeFiles`, `makeBundle`, `FIXTURES`, `upstreamBundles`, `setIndex`, `PASSWORD`, `setAccounts`, `signInAs`, `idOf`.
 
 ## `examples/`
 

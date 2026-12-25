@@ -65,7 +65,7 @@ export default defineConfig({
       name: "desktop",
       use: { ...browser.desktop },
       testIgnore:
-        /(phone|styles|sources|git-source|folders|extensions|guests|visibility)\.spec\.ts/,
+        /(phone|styles|sources|git-source|service-source|folders|extensions|guests|visibility)\.spec\.ts/,
       dependencies: ["setup"],
     },
     // Choosing a style variant changes the layout for everyone: after all others.
@@ -82,6 +82,13 @@ export default defineConfig({
       testMatch: /(sources|git-source|folders)\.spec\.ts/,
       dependencies: ["styles"],
     },
+    // Adds a source, which `sources.spec.ts` would count.
+    {
+      name: "service",
+      use: { ...browser.desktop },
+      testMatch: /service-source\.spec\.ts/,
+      dependencies: ["settings"],
+    },
     // An extension that is off, what guests may, or which bundles they see,
     // changes what every page shows: after all others, also after the layout
     // for everyone.
@@ -89,7 +96,7 @@ export default defineConfig({
       name: "extensions",
       use: { ...browser.desktop },
       testMatch: /(extensions|guests|visibility)\.spec\.ts/,
-      dependencies: ["styles", "settings"],
+      dependencies: ["styles", "settings", "service"],
     },
     {
       name: "phone",
@@ -114,6 +121,8 @@ export default defineConfig({
       OKF_SYNC_TOKEN: "only-for-the-browser-tests-sync",
       // The token of the Git source of `e2e/git-source.spec.ts`.
       OKF_SOURCE_LANTERNS: "only-for-the-browser-tests-git",
+      // The token of the web service of `e2e/service-source.spec.ts`.
+      OKF_SOURCE_NOTEBOOK: "only-for-the-browser-tests-service",
       // The version of the image, as "git describe" names it.
       OKF_VERSION: "v0.2.0-3-gabc1234",
       OKF_URL: `http://localhost:${PORT}`,

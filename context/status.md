@@ -65,6 +65,7 @@ topic, and its row at the top of the list below.
 
 | Date | Entry | File |
 | --- | --- | --- |
+| 2026-12-25 | a web service as a source | [library](status/library.md) |
 | 2026-12-25 | one contract for every kind of source | [library](status/library.md) |
 | 2026-12-25 | fonts, a picture for bundles and a frame in a layout | [look](status/look.md) |
 | 2026-12-25 | a gallery of famous paintings | [documents](status/documents.md) |

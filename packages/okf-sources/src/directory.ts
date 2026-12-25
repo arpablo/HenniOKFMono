@@ -51,7 +51,7 @@ export const directoryReader: SourceReader<DirectorySource> = {
       version: directoryFingerprint(bundles),
       commit: null,
       fetchedAt: null,
-      state: null,
+      states: [],
     };
   },
   last: () => null,

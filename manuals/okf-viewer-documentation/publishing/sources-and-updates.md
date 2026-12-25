@@ -1,14 +1,15 @@
 ---
 type: Guide
 title: Sources and updates
-description: Git repositories, directories and zip files as sources, private repositories, how changes reach the viewer, the status page and the findings.
+description: Git repositories, web services, directories and zip files as sources, private repositories, how changes reach the viewer, the status page and the findings.
 tags: [publishing, sources, git, sync, status]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T18:50:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-25T15:35:00Z" }
 ---
 
 # Write where you always write
 
-You keep your bundle where it is, in Git, in a folder or in a zip file.
+You keep your bundle where it is, in Git, in a folder, in a zip file or
+behind a web service.
 The viewer reads it from there and notices when it changes.
 
 # Where your bundles come from
@@ -19,11 +20,12 @@ The viewer does not take uploads of bundles. It reads them from
 | Source | Set up where | Suits |
 | --- | --- | --- |
 | Git repository | in the browser, under the gear, then **Sources** | a bundle you keep writing. Every push reaches the readers |
+| web service | in the browser, in the same place | notes in another format that a program turns into OKF ([Sources](../admins/sources.md)) |
 | directory | in the library file or `library.json` of the data directory | a folder on the server itself |
 | zip file | the same | a bundle that someone sent you |
 
-Each source holds **one bundle** or a **collection**, a folder with one
-bundle per subfolder. One repository can thus carry all your bundles.
+A repository or a directory holds **one bundle** or a **collection**, a
+folder with one bundle per subfolder. One repository can thus carry all your bundles.
 
 ![The sources and the form for a new Git source](../images/sources.png)
 
