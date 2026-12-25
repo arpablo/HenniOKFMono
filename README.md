@@ -68,7 +68,7 @@ hold tested versions with a Docker image for `amd64` and `arm64`.
 [`INSTALL.md`](INSTALL.md) puts the OKF Viewer on a VPS with Docker and
 Traefik, step by step.
 
-The folder [`manuals/`](manuals/) holds seven OKF bundles. The OKF Viewer
+The folder [`manuals/`](manuals/) holds eight OKF bundles. The OKF Viewer
 Documentation ([`okf-viewer-documentation`](manuals/okf-viewer-documentation/index.md))
 starts with the installation and then serves guests, signed-in users,
 agents, admins and publishers. Introducing the OKF Viewer
@@ -77,7 +77,9 @@ a series of five articles on how the viewer came about. Enhance OKF Viewer
 ([`enhance-okf-viewer`](manuals/enhance-okf-viewer/index.md)) shows how to
 create a layout of your own, by hand and with AI. Build your own OKF app
 ([`build-your-own-okf-app`](manuals/build-your-own-okf-app/index.md)) is a
-tutorial on the packages. The others are the reference of the UI components,
+tutorial on the packages. Connect Your Knowledge Sources
+([`connect-knowledge-sources`](manuals/connect-knowledge-sources/index.md))
+brings knowledge in other formats into the viewer. The others are the reference of the UI components,
 the draft of the OKF Structured Concept Profile and the types of the
 extensions of the viewer, `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and
 `OKF-Hazard`.

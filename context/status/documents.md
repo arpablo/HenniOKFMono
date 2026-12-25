@@ -4,6 +4,15 @@ What exists and since when, on the bundles of `manuals/`, articles, screenshots,
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-25: a guide to sources of one's own
+
+`manuals/connect-knowledge-sources` is the last of the five steps of
+decision 144 (determination KQ): the idea of OKF as an interface, the
+converter for Obsidian, a service in one file, a converter with the
+framework, and the reference of the interface. `tests/source-guide.test.ts`
+runs the service and the converter that the pages quote. Not tried:
+publishing to a repository on a real host with a token.
+
 ## 2026-12-25: a gallery of famous paintings
 
 `examples/my-virtual-gallery` holds paintings since 1500, their painters,
