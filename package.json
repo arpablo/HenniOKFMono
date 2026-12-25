@@ -26,6 +26,7 @@
     "load": "npm run load --workspace=apps/bundle-viewer --",
     "check-bundle": "node --disable-warning=ExperimentalWarning apps/bundle-viewer/scripts/check-bundle.mjs",
     "check-source": "node --disable-warning=ExperimentalWarning packages/okf-producer/scripts/check-source.mjs",
+    "obsidian": "node --disable-warning=ExperimentalWarning apps/obsidian-okf/src/main.ts",
     "viewer": "node apps/bundle-viewer/scripts/viewer.mjs"
   },
   "devDependencies": {

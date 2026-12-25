@@ -19,7 +19,7 @@ sources:
   - id: obsidian-links
     title: Obsidian Help, Internal links
     resource: https://obsidian.md/help/links
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-25T16:12:00Z" }
 ---
 
 # Two tools, two jobs
@@ -96,6 +96,28 @@ Write in Obsidian, publish with the viewer.
    ([Preparing a bundle](preparing-a-bundle.md)).
 4. Check the page **Findings** of the bundle in the viewer after larger
    changes.
+
+# A vault that stays as it is
+
+You can also leave your vault alone and let a converter make the bundle. A
+copy of the source code of the viewer holds one in `apps/obsidian-okf`. It
+turns wikilinks into Markdown links, properties into front matter and
+callouts into alerts, and writes an `index.md` for every folder.
+
+```bash
+npm run obsidian -- serve --source <vault>
+npm run obsidian -- publish --source <vault> --target <repository> --path <folder>
+```
+
+The first command runs a web service that the viewer reads
+([Sources](../admins/sources.md)). The second writes the bundle into a Git
+repository, which suits a vault on your computer and a viewer on a server.
+
+**Every note goes into the bundle** unless it has the property
+`publish: false` or lies in a folder you name with `--exclude`. Comments
+between `%%` signs stay out. Each run lists what it left out or could not
+convert, such as Canvas files and links to missing notes. The `README.md`
+beside the converter describes every option.
 
 [^obsidian-license]: [Obsidian, License overview](https://obsidian.md/license)
 [^obsidian-pricing]: [Obsidian, Pricing](https://obsidian.md/pricing)

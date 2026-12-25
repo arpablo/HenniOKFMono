@@ -38,7 +38,8 @@ On 2026-12-06:
     computer at home through a Git repository or a web server, without an
     upload into the viewer. A converter for Obsidian in `apps/` is the
     example, on a framework that further converters share. Built in steps;
-    the first is determination KL, the second KM, the third KN.
+    the first is determination KL, the second KM, the third KN,
+    the fourth KP.
 
 ## Determined by Claude, confirmed
 
@@ -286,3 +287,17 @@ On 2026-12-08, confirmed with decision 47:
   the framework must not import the plugins. On `/about` only an admin
   learns which bundles a folder names that are not in the library: to a
   reader a hidden one would stand there by name.
+- **KP. How a vault of Obsidian becomes a bundle** (2026-12-25,
+  unconfirmed). Decision 144, its fourth step, `apps/obsidian-okf`. One
+  vault is one bundle; `--id` and `--title` name it, which every converter
+  of one bundle can use. What Obsidian adds is replaced in place, the rest
+  of a text stays byte for byte. The title is the property `title`, else
+  the name of the note. A key of OKF counts only in the shape OKF asks for,
+  every other property becomes `x-obsidian-...`. An embedded note that
+  stands alone becomes an embed of the viewer, more than the spec asked
+  for. What a reader of Obsidian does not see stays out: comments, notes
+  with `publish: false`, and attachments that no published note links. No
+  author is named without `--author`. The concept id stands in the flat
+  property `okf-id`, since Obsidian edits no nested ones; the command
+  `ids` writes it, only with `--write`, keeps the time of the file, and
+  gives a copy an id of its own.

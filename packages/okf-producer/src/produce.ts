@@ -93,6 +93,13 @@ export async function prepareBundle(
   return { id, version, changedAt: bundle.changedAt ?? null, files };
 }
 
+/** What a converter is told besides its source; see `ConverterOptions`. */
+export type ProduceOptions = {
+  author?: string | null;
+  id?: string | null;
+  title?: string | null;
+};
+
 /**
  * Runs a converter over a source. A result without a bundle is refused: a
  * folder that is not there at the moment must not empty the target.
@@ -100,11 +107,13 @@ export async function prepareBundle(
 export async function produce(
   converter: Converter,
   source: SourceFiles,
-  options: { author?: string | null } = {},
+  options: ProduceOptions = {},
 ): Promise<Production> {
   const messages: Message[] = [];
   const made = await converter.convert(source, {
     author: options.author ?? null,
+    id: options.id ?? null,
+    title: options.title ?? null,
     report: (text, file) => messages.push({ text, file: file ?? null }),
   });
   if (made.length === 0) throw new ProducerError("The source gives no bundle.");
