@@ -49,7 +49,7 @@ the notes of a folder a type and turns old index pages into maps.
 
 The file can also convert marked notes only, rename types, choose the
 description and fill the provenance. [The file obsidian-okf.json](obsidian-configuration.md)
-describes every key.
+describes every key with an example.
 
 Each page keeps all properties of its note, and readers can see them. Look
 through your properties before you publish.

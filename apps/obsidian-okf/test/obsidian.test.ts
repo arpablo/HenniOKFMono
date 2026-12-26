@@ -258,7 +258,7 @@ describe("the configuration of a vault", () => {
       {
         types: {
           default: "Thought",
-          map: { Buch: "Book" },
+          rename: { Buch: "Book" },
           folders: { "Tagebücher/": "Journalentry", "Tagebücher/Reisen": "Trip" },
         },
       },
@@ -368,7 +368,7 @@ describe("the configuration of a vault", () => {
   it("makes maps by type, folder and file", async () => {
     const r = await withConfig(
       {
-        types: { map: { MOC: "Overview" } },
+        types: { rename: { MOC: "Overview" } },
         maps: { types: ["moc"], folders: ["Maps"], files: ["Start", "b/Home.md"] },
       },
       {
@@ -422,7 +422,7 @@ describe("the configuration of a vault", () => {
     [{ exclude: ["/"] }, "no place in the vault"],
     [{ exclude: ["../x"] }, "no place in the vault"],
     [{ types: { default: 1 } }, '"types.default"'],
-    [{ types: { map: { a: 1 } } }, '"types.map"'],
+    [{ types: { rename: { a: 1 } } }, '"types.rename"'],
     [{ maps: { file: [] } }, '"maps" knows no key "file"'],
     [{ marks: { properties: { a: [] } } }, '"marks.properties"'],
     [{ convert: "some" }, '"convert"'],
@@ -603,7 +603,7 @@ generated: { by: "human:own", at: "2026-01-01T00:00:00Z" }
         name: "About {folder}",
         mark: { "x-kind": "former index" },
       };
-      const r = await withConfig({ index, types: { map: { Overview: "Survey" } } }, files);
+      const r = await withConfig({ index, types: { rename: { Overview: "Survey" } } }, files);
       const about = Object.keys(r.texts).filter((f) => /(^|\/)About /.test(f));
       expect(about).toHaveLength(3);
       for (const f of about) {
@@ -638,7 +638,10 @@ generated: { by: "human:own", at: "2026-01-01T00:00:00Z" }
     "manuals/connect-knowledge-sources/obsidian-configuration.md",
   ])("is shown with every key in %s", (page) => {
     const text = fs.readFileSync(path.join(import.meta.dirname, "../../..", page), "utf8");
-    const [, json] = /```json\r?\n([\s\S]*?)```/.exec(text)!;
+    const blocks = [...text.matchAll(/```json\r?\n([\s\S]*?)```/g)].map((m) => m[1]);
+    // Every other example of the page has to be a file the converter takes.
+    for (const block of blocks) expect(() => parseConfig(block)).not.toThrow();
+    const json = blocks.at(-1)!;
     const config = parseConfig(json);
     expect(config.index.type).toBe("OKF-Map");
     expect(Object.keys(JSON.parse(json))).toEqual([

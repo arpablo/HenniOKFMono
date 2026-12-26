@@ -32,7 +32,7 @@ export type Config = {
     /** The type of a note that has none and lies in none of `folders`. */
     default: string;
     /** The type in OKF by the type in the vault; one that is not named stays. */
-    map: Record<string, string>;
+    rename: Record<string, string>;
     /** The type of the notes without one, by their folder. */
     folders: Record<string, string>;
   };
@@ -178,7 +178,7 @@ export function parseConfig(text: string): Config {
   const places = (value: unknown, name: string) =>
     texts(value, name).map((p) => placeOf(p, name));
   const marks = mapping(root.marks, "marks", ["properties", "tags", "folders"]);
-  const types = mapping(root.types, "types", ["default", "map", "folders"]);
+  const types = mapping(root.types, "types", ["default", "rename", "folders"]);
   const maps = mapping(root.maps, "maps", ["types", "folders", "files"]);
   if (types.default !== undefined && !isText(types.default)) {
     return fail('"types.default" is a text.');
@@ -237,7 +237,7 @@ export function parseConfig(text: string): Config {
     exclude: places(root.exclude, "exclude"),
     types: {
       default: isText(types.default) ? types.default.trim() : DEFAULT_TYPE,
-      map: named(types.map, "types.map"),
+      rename: named(types.rename, "types.rename"),
       folders: Object.fromEntries(
         Object.entries(named(types.folders, "types.folders")).map(([folder, type]) => [
           placeOf(folder, "types.folders"),
@@ -372,8 +372,8 @@ export function typeOf(config: Config, file: string, own: unknown): string {
     return EXTENSION_TYPES.map;
   }
   if (type !== null) {
-    const from = Object.keys(types.map).find((t) => keyOf(t.trim()) === keyOf(type));
-    return from === undefined ? type : types.map[from].trim();
+    const from = Object.keys(types.rename).find((t) => keyOf(t.trim()) === keyOf(type));
+    return from === undefined ? type : types.rename[from].trim();
   }
   // Of two folders, one in the other, the inner one counts.
   const folder = Object.keys(types.folders)

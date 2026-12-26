@@ -70,7 +70,7 @@ defaults. This one shows all keys.
   "exclude": ["Templates", "Private"],
   "types": {
     "default": "Concept",
-    "map": { "Book note": "Reference" },
+    "rename": { "Book note": "Reference" },
     "folders": { "Journal": "Journalentry" }
   },
   "maps": {
@@ -111,7 +111,7 @@ defaults. This one shows all keys.
 | `marks.folders` | none | a note is marked by lying in this folder |
 | `exclude` | none | folders to leave out with all their files, in addition to `--exclude` |
 | `types.default` | `"Concept"` | the type of a note without one |
-| `types.map` | none | the type in OKF for a type in the vault. A type that is not named stays as it is |
+| `types.rename` | none | a new name for a type of the vault. A type that is not named stays as it is |
 | `types.folders` | none | the type of the notes in a folder that have none of their own |
 | `maps.types`, `maps.folders`, `maps.files` | none | the notes that become maps (`OKF-Map`) |
 | `modified` | the time of the file | the property with the date of the last change, or a list of which the first with a date counts |

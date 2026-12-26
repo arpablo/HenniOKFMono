@@ -323,7 +323,8 @@ On 2026-12-08, confirmed with decision 47:
   `generated.at`, since `timestamp` is a legacy key in OKF 0.3. It needs an
   actor, so the converter names itself without `--author`, which replaces
   that part of KP. A date without a zone is UTC, so that every computer
-  gives the same bundle. A mistake in the file ends the conversion, because
+  gives the same bundle. The key for other names of types is `types.rename`,
+  not `map`, which would be taken for the maps. A mistake in the file ends the conversion, because
   a misspelled `exclude` would publish what it should keep out; a place
   that does not exist is only a message. Keys with `x-` stay in the front
   matter beside `x-origin-properties`, since extensions read them there. A

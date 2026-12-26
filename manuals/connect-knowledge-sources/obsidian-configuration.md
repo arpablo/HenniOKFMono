@@ -1,9 +1,9 @@
 ---
 type: Reference
 title: The file obsidian-okf.json
-description: Every key of the file that says how the converter for Obsidian turns a vault into a bundle, with its default and an example.
+description: Every key of the file that says how the converter for Obsidian turns a vault into a bundle, each with an example and its result.
 tags: [reference, obsidian, converters]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T11:50:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T12:00:00Z" }
 ---
 
 # Where it lies
@@ -12,7 +12,387 @@ The file `obsidian-okf.json` lies in the root of the vault. The converter
 reads it on every run and never puts it into the bundle. Every key is
 optional, and a vault without the file gets the defaults.
 
-This example shows all keys.
+A small file is enough to start.
+
+```json
+{
+  "exclude": ["Templates"]
+}
+```
+
+It leaves out the folder `Templates` and changes nothing else. A file with
+[all keys](#all-keys-in-one-file) stands at the end of this page.
+
+- A mistake in the file, such as an unknown key, ends the conversion with a
+  message. So a misspelled `exclude` cannot publish a folder by accident.
+- A folder or file that does not exist is named in the output.
+- Upper and lower case do not matter in names of folders, files, types, tags
+  and properties.
+- A folder always means everything below it too.
+
+# Which notes go along
+
+Without these keys every note is converted.
+
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `exclude` | none | folders that stay out with all their files |
+| `convert` | `"all"` | `"all"` converts every note, `"marked"` only those with a mark |
+| `marks.properties` | none | a property with the value that marks a note |
+| `marks.tags` | none | tags that mark a note |
+| `marks.folders` | none | folders whose notes are marked |
+
+**Example.** Only what you release goes along.
+
+```json
+{
+  "convert": "marked",
+  "marks": {
+    "properties": { "share": true },
+    "tags": ["public"],
+    "folders": ["Blog"]
+  },
+  "exclude": ["Blog/Drafts"]
+}
+```
+
+| Note | Goes along | Why |
+| --- | --- | --- |
+| `Ideas/Bees.md` with `share: true` | yes | the property has the value |
+| `Ideas/Wasps.md` with the tag `#public/garden` | yes | the tag lies below `public` |
+| `Blog/Spring.md` | yes | it lies in a marked folder |
+| `Blog/Drafts/Summer.md` | no | its folder is left out |
+| `Ideas/Ants.md` without any of these | no | it has no mark |
+| `Blog/Diary.md` with `publish: false` | no | this property always keeps a note out |
+
+One mark is enough. A link to a note that stays out becomes plain text.
+
+# Types
+
+**What a type is.** Every page of a bundle says what kind of thing it is, in
+the property `type`. It may be a recipe, a person or a journal entry. OKF
+prescribes no list, so you choose the words. The viewer shows the type on the
+page and lets readers filter by it.
+
+Many vaults already have such a property. The converter takes it over as it is,
+so `type: Recipe` stays `Recipe`. You need the keys of this section in three
+cases only.
+
+| Your case | Key | What it does |
+| --- | --- | --- |
+| A type should have another name in the bundle | `types.rename` | replaces the old name on the left by the new one on the right |
+| The notes of a folder have no type, but the folder says what they are | `types.folders` | gives each of them the type on the right |
+| Any other note has no type | `types.default` | gives it this type. Without the key it is `Concept` |
+
+**Example.** The vault uses the type `Book note`, which should be called
+`Reference` in the bundle. The notes in `Journal` have no type.
+
+```json
+{
+  "types": {
+    "rename": { "Book note": "Reference" },
+    "folders": { "Journal": "Journalentry" },
+    "default": "Note"
+  }
+}
+```
+
+| Note | Its type in the vault | Its type in the bundle | Why |
+| --- | --- | --- | --- |
+| `Books/Walden.md` | `Book note` | `Reference` | `rename` gives it the new name |
+| `Kitchen/Bread.md` | `Recipe` | `Recipe` | `rename` does not name it, so it stays |
+| `Journal/2026-01-31.md` | none | `Journalentry` | its folder decides |
+| `Journal/Trip.md` | `Travel` | `Travel` | its own type comes before the folder |
+| `Loose idea.md` | none | `Note` | neither a type nor a folder decides, so the default counts |
+
+The converter asks these questions in this order and stops at the first yes.
+
+1. Is the note a map by the next section? Then it is `OKF-Map`.
+2. Does the note have a type? Then that type counts, renamed if you say so.
+3. Does it lie in a folder of `types.folders`? Then the type of that folder
+   counts. Of two folders, one in the other, the inner one decides.
+4. Otherwise it gets `types.default`.
+
+# Maps
+
+A map is a page that leads through other pages in an order you choose, such as
+a table of contents. In Obsidian such a note is often called a map of content.
+The viewer offers each map as a way through the bundle beside the folders. For
+that, the page needs the type `OKF-Map`, and these keys give it.
+
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `maps.types` | none | notes with one of these types in the vault become maps |
+| `maps.folders` | none | all notes in these folders become maps |
+| `maps.files` | none | single notes become maps, by their path in the vault |
+
+**Example.** Notes with the type `MOC` and the note `Start.md` become maps.
+
+```json
+{
+  "maps": {
+    "types": ["MOC"],
+    "files": ["Start.md"]
+  }
+}
+```
+
+The note `Start.md` in the vault:
+
+```markdown
+Welcome to my garden.
+
+- **Vegetables:** [[Tomato]], [[Bean]]
+- **Herbs:** [[Basil]]
+```
+
+The page in the bundle:
+
+```markdown
+* [Tomato](Tomato.md)
+* [Bean](Bean.md)
+* [Basil](Basil.md)
+
+Welcome to my garden.
+
+- **Vegetables:** [Tomato](Tomato.md), [Bean](Bean.md)
+- **Herbs:** [Basil](Basil.md)
+```
+
+The viewer reads a map from the first list of its page, and each entry has to
+begin with a link. Here the words `Vegetables` and `Herbs` stand before the
+links. So the converter gathers the links in one list at the start and leaves
+the text as it was. A note whose first list already fits is not changed.
+
+# The last change
+
+`modified` names the property with the date of the last change, or a list of
+properties. The first with a date counts. Without the key the time of the file
+counts, and in a Git repository the time of its last commit.
+
+**Example.**
+
+```json
+{
+  "modified": ["updated", "created"]
+}
+```
+
+| Properties of the note | Last change in the bundle | Why |
+| --- | --- | --- |
+| `updated: 2026-01-31T08:30`, `created: 2025-12-01` | `2026-01-31T08:30:00Z` | `updated` stands first in the list |
+| `created: 2025-12-01` | `2025-12-01T00:00:00Z` | there is no `updated`, so the next one counts |
+| none of both | the time of the file | no property has a date |
+
+A date without a time zone is read as UTC. In the bundle it stands in
+`generated.at`, the place OKF has for it.
+
+# The description
+
+The description is the short text the viewer shows in lists and search
+results.
+
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `description.properties` | none | the properties with the description. The first with a text counts, then `description` |
+| `description.fromText` | `false` | `true` takes the first paragraph when no property has one, up to 200 characters |
+
+**Example.**
+
+```json
+{
+  "description": {
+    "properties": ["summary"],
+    "fromText": true
+  }
+}
+```
+
+| Note | Description in the bundle | Why |
+| --- | --- | --- |
+| `summary: Loves the sun` | Loves the sun | the property is named in the file |
+| `description: A climbing plant` | A climbing plant | `description` counts when no named property has a text |
+| no such property, the text begins with "Basil grows in pots." | Basil grows in pots. | `fromText` takes the first paragraph |
+
+# Provenance
+
+Provenance says who wrote and checked a page and what it rests on. The viewer
+shows it beside the page. Each of these keys names a property of the vault or
+a list of them.
+
+| Key | Fills in OKF | Meaning |
+| --- | --- | --- |
+| `provenance.generatedBy` | `generated.by` | who wrote the note |
+| `provenance.verifiedBy` | `verified` | who checked it, one or several |
+| `provenance.verifiedAt` | `verified` | when it was checked. Without a date the check does not count |
+| `provenance.sources` | `sources` | addresses, links to notes or files, or texts such as the title of a book. All the properties named count |
+| `provenance.status` | `status` | `draft`, `stable` or `deprecated` |
+| `provenance.staleAfter` | `stale_after` | the date until which the content holds |
+| `provenance.supersededBy` | `superseded_by` | the note or address that replaces this one. It counts only with the status `deprecated` |
+
+Three more keys translate what stands in the vault.
+
+| Key | Meaning |
+| --- | --- |
+| `provenance.actors` | turns a name into the form OKF asks for, such as `human:anna` for a person or `team:docs` for a team |
+| `provenance.author` | who is named for notes that name nobody. The option `--author` comes before it. Without both the converter names itself |
+| `provenance.statusMap` | turns your words for a status into those of OKF |
+
+**Example.**
+
+```json
+{
+  "provenance": {
+    "actors": { "Anna Muster": "human:anna", "Ben": "human:ben" },
+    "generatedBy": ["author"],
+    "verifiedBy": ["checked by"],
+    "verifiedAt": ["checked on"],
+    "sources": ["source"],
+    "status": ["state"],
+    "statusMap": { "done": "stable" }
+  }
+}
+```
+
+The properties of a note in the vault:
+
+```yaml
+author: "[[Anna Muster]]"
+checked by: Ben
+checked on: 2026-02-03
+source:
+  - https://example.org/tomatoes
+  - "The Garden Book, p. 12"
+state: done
+```
+
+What the page says in the bundle:
+
+```yaml
+generated:
+  by: human:anna
+  at: 2026-02-01T09:00:00Z
+verified:
+  - by: human:ben
+    at: 2026-02-03T00:00:00Z
+sources:
+  - resource: https://example.org/tomatoes
+  - resource: The Garden Book, p. 12
+status: stable
+```
+
+- `author` is a link in the vault. `actors` finds the name in it.
+- `generated.at` is the last change, here the time of the file.
+- The word `done` is none of OKF, so `statusMap` translates it.
+- A name that `actors` does not list is left out with a message. The converter
+  does not guess whether it is a person, a team or a program.
+
+A property that already has the form of OKF, such as `generated` with `by` and
+`at`, comes before all of this.
+
+# An index.md of your own
+
+OKF keeps the name `index.md` for the list of a folder, and that list holds no
+properties. The converter writes the file where the vault has none. If you
+have one, its properties decide.
+
+- **With properties** it becomes a page of its own, and a new `index.md` lists
+  it first. Links to the old file lead to the new page.
+- **Without properties** it stays the index. The converter adds links to the
+  notes and folders it does not mention. If `maps` names it, it becomes a page
+  too.
+
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `index.name` | `"index-note"` | the name of the new page. `{folder}` stands for the name of its folder |
+| `index.mark` | `{ "x-origin-index": true }` | a property with its value that each such page gets, so that you can find them later. Its name starts with `x-` |
+| `index.type` | none | one type for all these pages, whatever type they had. Without it the rules under [Types](#types) count |
+
+**Example.** The old index pages should serve as maps in the viewer.
+
+```json
+{
+  "index": {
+    "name": "About {folder}",
+    "mark": { "x-origin-index": true },
+    "type": "OKF-Map"
+  }
+}
+```
+
+The file `Herbs/index.md` in the vault:
+
+```markdown
+---
+type: Overview
+season: summer
+---
+Start with [[Basil]], then read [[Mint]].
+```
+
+It becomes `Herbs/About Herbs.md` in the bundle, here without `generated`:
+
+```markdown
+---
+type: OKF-Map
+title: Herbs
+x-origin-properties:
+  type: Overview
+  season: summer
+x-origin-index: true
+---
+
+* [Basil](Basil.md)
+* [Mint](Mint.md)
+
+Start with [Basil](Basil.md), then read [Mint](Mint.md).
+```
+
+And this is the new `Herbs/index.md`:
+
+```markdown
+# Herbs
+
+* [Herbs](About%20Herbs.md)
+* [Basil](Basil.md)
+* [Mint](Mint.md)
+```
+
+- `index.type` replaces the type `Overview`. The old one stays under
+  `x-origin-properties`.
+- `x-origin-index: true` tells you later that this page was an `index.md`.
+- A map of this kind that links no note lists its folder instead.
+
+# What stays of the properties
+
+This needs no key. Each page keeps all properties of its note under
+`x-origin-properties`, with the names and values they have in the vault.
+
+**Example.** A note with these properties:
+
+```yaml
+type: Recipe
+rating: 5
+aliases: [Loaf]
+```
+
+becomes a page with these, here without `generated`:
+
+```yaml
+type: Recipe
+title: Bread
+x-origin-properties:
+  type: Recipe
+  rating: 5
+  aliases:
+    - Loaf
+```
+
+OKF knows `type`, so it stands at the top and once more below. It does not
+know `rating` and `aliases`, so they stand below only. Readers of the bundle
+can see all of them. Look through your properties before you publish.
+
+# All keys in one file
 
 ```json
 {
@@ -25,7 +405,7 @@ This example shows all keys.
   "exclude": ["Templates", "Private"],
   "types": {
     "default": "Concept",
-    "map": { "Book note": "Reference" },
+    "rename": { "Book note": "Reference" },
     "folders": { "Journal": "Journalentry" }
   },
   "maps": {
@@ -57,128 +437,3 @@ This example shows all keys.
   }
 }
 ```
-
-A mistake in the file, such as an unknown key, ends the conversion with a
-message. So a misspelled `exclude` cannot publish a folder by accident. A
-folder or file that does not exist is named in the output.
-
-Upper and lower case do not matter in names of folders, files, types, tags and
-properties. A folder always means everything below it too.
-
-# Which notes go along
-
-| Key | Default | Meaning |
-| --- | --- | --- |
-| `convert` | `"all"` | `"all"` converts every note, `"marked"` only those with a mark |
-| `marks.properties` | none | a property with the value that marks a note. The property may also be a list that holds the value |
-| `marks.tags` | none | tags that mark a note. `share` also finds `#share/web` |
-| `marks.folders` | none | folders whose notes are marked |
-| `exclude` | none | folders that stay out with all their files |
-
-One mark is enough. A note with `publish: false` stays out whatever its marks.
-
-# Types
-
-| Key | Default | Meaning |
-| --- | --- | --- |
-| `types.map` | none | the type in OKF for a type of the vault. A type you do not name stays as it is |
-| `types.folders` | none | the type of the notes in a folder that have none of their own |
-| `types.default` | `"Concept"` | the type of every other note without one |
-
-A map comes first, then the type of the note, then its innermost folder, then
-the default. So a note in `Journal` with a type of its own keeps it.
-
-# Maps
-
-A map is a page of the type `OKF-Map`. The viewer offers it as a way through the
-bundle beside the folders.
-
-| Key | Default | Meaning |
-| --- | --- | --- |
-| `maps.types` | none | types of the vault whose notes become maps |
-| `maps.folders` | none | folders whose notes become maps |
-| `maps.files` | none | single notes by their path in the vault |
-
-The viewer reads a map from the first list of its page. When the links of a
-note stand in several lists or behind other words, the converter gathers them
-in one list at the start. The text of the note follows below it.
-
-# The last change
-
-`modified` names the property with the date of the last change, or a list of
-properties of which the first with a date counts. Without it the time of the
-file counts, and in a Git repository the time of its last commit.
-
-The date may be `2026-01-31`, `2026-01-31T08:30` or a time with a zone. Without
-a zone it is read as UTC. In the bundle it stands in `generated.at`.
-
-# The description
-
-| Key | Default | Meaning |
-| --- | --- | --- |
-| `description.properties` | none | the properties with the description. The first with a text counts, then `description` |
-| `description.fromText` | `false` | `true` takes the first paragraph when no property has one, up to 200 characters |
-
-# Provenance
-
-Provenance says who wrote and checked a page and what it rests on. Each of
-these keys names a property of the vault or a list of them.
-
-| Key | Fills in OKF | Meaning |
-| --- | --- | --- |
-| `provenance.generatedBy` | `generated.by` | who wrote the note |
-| `provenance.verifiedBy` | `verified` | who checked it, one or several |
-| `provenance.verifiedAt` | `verified` | when it was checked. Without a date the check does not count |
-| `provenance.sources` | `sources` | addresses, links to notes or files, or texts such as the title of a book. All the properties named count |
-| `provenance.status` | `status` | `draft`, `stable` or `deprecated` |
-| `provenance.staleAfter` | `stale_after` | the date until which the content holds |
-| `provenance.supersededBy` | `superseded_by` | the note or address that replaces this one. It counts only with the status `deprecated` |
-
-Three more keys translate what stands in the vault.
-
-- `provenance.actors` turns a name into an actor of OKF, such as `human:anna`
-  for a person or `team:docs` for a team. The name may also be a link such as
-  `[[Anna Muster]]`. A name that is not listed is left out with a message.
-- `provenance.author` is the actor for notes that name nobody. The option
-  `--author` comes before it. Without both the converter names itself.
-- `provenance.statusMap` turns your words for a status into those of OKF.
-
-A property that already has the form of OKF, such as `generated` with `by` and
-`at`, comes before all of this.
-
-# An index.md of your own
-
-OKF keeps the name `index.md` for the list of a folder, and that list holds no
-properties. The converter writes the file where the vault has none. If you
-have one, its properties decide.
-
-- **With properties** it becomes a page of its own, and a new `index.md` lists
-  it first. Links to the old file lead to the new page.
-- **Without properties** it stays the index. The converter adds links to the
-  notes and folders it does not mention. If `maps` names it, it becomes a page
-  too.
-
-| Key | Default | Meaning |
-| --- | --- | --- |
-| `index.name` | `"index-note"` | the name of the new page. `{folder}` stands for the name of its folder |
-| `index.mark` | `{ "x-origin-index": true }` | a property with its value that each such page gets, so that you can find them later. Its name starts with `x-` |
-| `index.type` | none | one type for all these pages, whatever type they had |
-
-Set `index.type` to `OKF-Map` when the viewer should use the old index pages as
-maps. A map of this kind that links no note lists its folder instead.
-
-# What stays of the properties
-
-Each page keeps all properties of its note under `x-origin-properties`, with
-the names and values they have in the vault.
-
-```yaml
-type: Reference
-title: The garden in spring
-x-origin-properties:
-  type: Book note
-  rating: 5
-  aliases: [Spring]
-```
-
-Readers of the bundle can see all of them, whether OKF knows them or not.
