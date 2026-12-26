@@ -4,11 +4,10 @@
     {
       "id": "examples",
       "kind": "git",
-      "url": "https://github.com/arpablo/HenniOKFMono",
+      "url": "https://github.com/arpablo/HenniOKFExamples",
       "ref": "main",
-      "path": "examples",
-      "layout": "collection",
-      "tokenVariable": "OKF_SOURCE_OKFMONO"
+      "path": "bundles",
+      "layout": "collection"
     },
     {
       "id": "faulty",

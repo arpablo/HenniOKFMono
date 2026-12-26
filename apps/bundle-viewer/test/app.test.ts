@@ -803,7 +803,7 @@ describe("the folders in the data directory", () => {
 
 // Reading every example bundle takes seconds on a slow machine.
 describe("the examples", { timeout: 30_000 }, () => {
-  it("are one library of twenty-six bundles in six folders, the bundles of the repository among them", async () => {
+  it("are one library of twenty-one bundles in five folders, the bundles of the repository among them", async () => {
     process.env.OKF_LIBRARY = path.join(__dirname, "../../../examples/library.json");
     process.env.OKF_DATA = tempDir("bundle-viewer-examples");
     const state = await currentLibrary();
@@ -822,13 +822,8 @@ describe("the examples", { timeout: 30_000 }, () => {
       "fina-s1-scp-de",
       "fina-s2",
       "fina-s2-scp",
-      "fina-s2-scp-de",
-      "fina-scp-combined",
       "introducing-okf-viewer",
-      "my-virtual-gallery",
       "okf-acme-retail",
-      "okf-crypto-bitcoin",
-      "okf-ga4",
       "okf-review-skills",
       "okf-stackoverflow",
       "okf-structured-concept-profile",
@@ -944,7 +939,7 @@ describe("the examples", { timeout: 30_000 }, () => {
     });
     expect(marketplaceOf({ title: "  " }).name).toBe("okf-viewer");
   });
-  it("name the same bundles and folders from GitHub, with a token", () => {
+  it("fetch the whole collection from GitHub, with every bundle and folder of the local library", () => {
     const file = parseLibraryFile(
       fs.readFileSync(path.join(__dirname, "../../../examples/library-github.json"), "utf8"),
     );
@@ -957,7 +952,13 @@ describe("the examples", { timeout: 30_000 }, () => {
     const local = parseLibraryFile(
       fs.readFileSync(path.join(__dirname, "../../../examples/library.json"), "utf8"),
     );
-    expect(file.folders).toEqual(local.folders);
+    const fetched = new Map(file.folders.map((f) => [f.id, f]));
+    for (const folder of local.folders) {
+      expect(fetched.get(folder.id)).toEqual({
+        ...folder,
+        bundles: expect.arrayContaining(folder.bundles),
+      });
+    }
   });
 });
 

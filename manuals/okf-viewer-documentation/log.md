@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-26
+* **Update**: the image and the source code bring a selection of the example bundles, and the library from GitHub fetches all of them. [Running it with Docker](getting-started/docker.md) and [Configuration](getting-started/configuration.md) say so.
 * **Update**: a map leads through the links of all its lists, no longer of the first only, and shows the headings over them as groups. A link in a text stays in the map when the map holds its target. [Maps](guests/maps.md) says so.
 
 ## 2026-12-25

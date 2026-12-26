@@ -189,6 +189,7 @@ repository is looked up here.
 | 148 | A link stays in the map it is read in | [library](decisions/library.md) |
 | 149 | A converter for tables in CSV files | [library](decisions/library.md) |
 | 150 | An article on OKF as a contract, the new part 3 of the series | [documents](decisions/documents.md) |
+| 151 | The example bundles have a repository of their own | [repository](decisions/repository.md) |
 
 ## Determined by Claude, confirmed
 
@@ -485,6 +486,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | KU | Which links stay in a map | [library](decisions/library.md) |
 | KV | How a table becomes a bundle | [library](decisions/library.md) |
 | KW | How the article on OKF as a contract is laid out | [documents](decisions/documents.md) |
+| KX | Which example bundles stay here | [repository](decisions/repository.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

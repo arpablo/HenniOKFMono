@@ -3,7 +3,7 @@ type: Guide
 title: Running it with Docker
 description: The Docker image, one command on your own computer, and a server on the internet behind Traefik.
 tags: [installation, docker, traefik, server]
-generated: { by: claude-code/2.1.353, at: "2026-12-24T11:30:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-26T13:10:00Z" }
 ---
 
 # The image
@@ -38,7 +38,7 @@ The image brings three seeds for the library, chosen with `OKF_LIBRARY`.
 | --- | --- |
 | `/app/seed/library.json` (the default) | nothing, the admin adds sources |
 | `/app/examples/library.json` | the example bundles and the documentation, from the image |
-| `/app/examples/library-github.json` | the same, fetched from the public repository on GitHub |
+| `/app/examples/library-github.json` | more example bundles and the documentation, fetched from two public repositories on GitHub |
 
 # On your own computer
 

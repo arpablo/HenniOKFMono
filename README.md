@@ -41,8 +41,9 @@ keeps no reading history. It counts how often the start page and the
 welcome page are opened per day, as numbers without names, for the admin at
 `/status`.
 
-[`examples/`](examples/README.md) holds thirteen example bundles and a
-library file for them. [`faulty-examples/`](faulty-examples/README.md)
+[`examples/`](examples/README.md) holds eight example bundles and a
+library file for them. More are in
+[HenniOKFExamples](https://github.com/arpablo/HenniOKFExamples). [`faulty-examples/`](faulty-examples/README.md)
 holds five bundles that break the rules on purpose, so that the findings
 of the viewer can be seen.
 
