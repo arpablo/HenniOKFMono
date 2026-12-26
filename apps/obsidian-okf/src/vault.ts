@@ -31,6 +31,8 @@ export type Note = {
   name: string;
   /** Whether it is the `index.md` of its folder in the bundle too, and so no concept. */
   isIndex: boolean;
+  /** Whether it was the `index.md` of its folder in the vault and is a page of its own now. */
+  wasIndex: boolean;
   changedAt: string;
   frontMatter: FrontMatter;
 };
@@ -105,11 +107,13 @@ export function readVault(source: SourceFiles, config: Config, report: Report): 
       continue;
     }
     const name = path.posix.basename(f.path).replace(/\.md$/i, "");
+    const own = isPageOfItsOwn(config, f.path, data);
     notes.push({
       path: f.path,
       file: f.path.replace(/\.md$/i, ".md"),
       name: isIndexFile(f.path) ? folderName(f.path, source.name) : name,
-      isIndex: isIndexFile(f.path) && !isPageOfItsOwn(config, f.path, data),
+      isIndex: isIndexFile(f.path) && !own,
+      wasIndex: isIndexFile(f.path) && own,
       changedAt: f.changedAt,
       frontMatter,
     });

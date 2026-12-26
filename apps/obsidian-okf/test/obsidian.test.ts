@@ -434,7 +434,10 @@ describe("the configuration of a vault", () => {
     [{ provenance: { reviewedBy: "x" } }, 'no key "reviewedBy"'],
     [{ index: { name: "index" } }, '"index.name"'],
     [{ index: { name: "a/b" } }, '"index.name"'],
-    [{ index: { properties: "keep" } }, '"index.properties"'],
+    [{ index: { mark: { wasIndex: true } } }, '"index.mark"'],
+    [{ index: { mark: {} } }, '"index.mark"'],
+    [{ index: { mark: { "x-a": [] } } }, '"index.mark"'],
+    [{ index: { type: 1 } }, '"index.type"'],
   ])("ends the conversion with a mistake in it: %j", async (config, text) => {
     await expect(withConfig(config, { "a.md": "" })).rejects.toThrow(text);
   });
@@ -548,69 +551,70 @@ generated: { by: "human:own", at: "2026-01-01T00:00:00Z" }
   describe("for an index.md of the vault", () => {
     const files = {
       "index.md": "---\ndescription: All of it\nowner: Anna\n---\nWelcome. [[b/x]]",
-      "a/index.md": "---\ntags: [t]\n---\n# Our A\n\nFirst [[one]].",
+      "a/index.md": "---\ntags: [t]\ndescription: About a\n---\nNo link.",
       "a/one.md": "",
       "a/two.md": "---\ndescription: The second\n---",
       "b/index.md": "---\ntype: Overview\nrating: 3\n---\nAbout b. [[one]]",
       "b/x.md": "",
-      "c/y.md": "[[a/index]] [[b/index]]",
+      "d/index.md": "---\n---\n# Our D\n\nFirst [[p]].",
+      "d/p.md": "",
+      "d/q.md": "---\ndescription: The second\n---",
+      "c/y.md": "[[a/index]] [[d/index]]",
     };
 
-    it("keeps it as an index, or makes it a page when it has a type", async () => {
+    it("makes it a page with a mark when it has properties, else keeps it", async () => {
       const r = await withConfig({}, files);
       expect(r.page("index.md")).toEqual({
-        data: {
-          okf_version: "0.3",
-          title: expect.any(String),
-          description: "All of it",
-          "x-origin-properties": { description: "All of it", owner: "Anna" },
-          "x-origin-index-properties": { "a/index.md": { tags: ["t"] } },
-        },
-        body: "Welcome. [b/x](b/x.md)\n\n* [b](b/index.md)\n* [c](c/index.md)\n* [Our A](a/index.md)",
+        data: { okf_version: "0.3", title: expect.any(String), description: "All of it" },
+        body: [
+          `* [${r.page("index.md").data.title}](index-note.md) - All of it`,
+          "* [a](a/index.md) - About a",
+          "* [b](b/index.md)",
+          "* [c](c/index.md)",
+          "* [Our D](d/index.md)",
+        ].join("\n"),
       });
-      expect(r.texts["a/index.md"]).toBe(
-        "# Our A\n\nFirst [one](one.md).\n\n* [two](two.md) - The second\n",
-      );
-      expect(r.texts["b/index.md"]).toBe("# b\n\n* [b](index-note.md)\n* [x](x.md)\n");
+      expect(r.page("index-note.md").data).toMatchObject({
+        type: "Concept",
+        "x-origin-index": true,
+        "x-origin-properties": { description: "All of it", owner: "Anna" },
+      });
       expect(r.page("b/index-note.md").data).toMatchObject({
         type: "Overview",
         title: "b",
+        "x-origin-index": true,
         "x-origin-properties": { type: "Overview", rating: 3 },
       });
+      expect(r.texts["b/index.md"]).toBe("# b\n\n* [b](index-note.md)\n* [x](x.md)\n");
+      expect(r.texts["d/index.md"]).toBe(
+        "# Our D\n\nFirst [p](p.md).\n\n* [q](q.md) - The second\n",
+      );
+      expect(r.page("b/x.md").data).not.toHaveProperty("x-origin-index");
       expect(r.page("c/y.md").body).toBe(
-        "[a/index](../a/index.md) [b/index](../b/index-note.md)",
+        "[a/index](../a/index-note.md) [d/index](../d/index.md)",
       );
       expect(await findingsOf(r.texts)).toEqual([]);
     });
 
-    it("takes other properties, another name, and drops what an index cannot hold", async () => {
-      const r = await withConfig(
-        {
-          index: {
-            page: { owner: "*", rating: [1, 2] },
-            name: "About {folder}",
-            properties: "drop",
-          },
-          maps: { files: ["a/index.md"] },
-        },
-        files,
-      );
-      const [root] = Object.keys(r.texts).filter((f) => /^About [^/]+\.md$/.test(f));
-      expect(r.page(root).data.description).toBe("All of it");
-      expect(r.page("a/About a.md").data.type).toBe("OKF-Map");
-      expect(Object.keys(r.texts)).not.toContain("b/About b.md");
-      expect(r.texts["b/index.md"]).toContain("About b.");
-      expect(r.page("index.md").data).not.toHaveProperty("x-origin-index-properties");
-      expect(r.messages).toContain("b/index.md: its properties were left out: type, rating");
-      expect(await findingsOf(r.texts)).toEqual([]);
-    });
-
-    it("never makes a page of it when no property counts", async () => {
-      const r = await withConfig({ index: { page: {} } }, files);
-      expect(r.texts["b/index.md"]).toContain("# b\n\nAbout b.");
-      expect(r.page("index.md").data["x-origin-index-properties"]).toMatchObject({
-        "b/index.md": { type: "Overview", rating: 3 },
+    it("gives all these pages one type, a name and a mark of one's own", async () => {
+      const index = { type: "map", name: "About {folder}", mark: { "x-kind": "former index" } };
+      const r = await withConfig({ index, types: { map: { Overview: "Survey" } } }, files);
+      const about = Object.keys(r.texts).filter((f) => /(^|\/)About /.test(f));
+      expect(about).toHaveLength(3);
+      for (const f of about) {
+        expect(r.page(f).data).toMatchObject({ type: "OKF-Map", "x-kind": "former index" });
+      }
+      // One that links nothing lists what lies beside it.
+      expect(r.page("a/About a.md").body).toBe("* [one](one.md)\n* [two](two.md)\n\nNo link.");
+      expect(r.page("b/About b.md").data["x-origin-properties"]).toMatchObject({
+        type: "Overview",
       });
+      expect(await findingsOf(r.texts)).toEqual([]);
+    });
+
+    it("makes it a page as a map also without properties", async () => {
+      const r = await withConfig({ maps: { files: ["d/index.md"] } }, files);
+      expect(r.page("d/index-note.md").data.type).toBe("OKF-Map");
     });
 
     it("gives it no id", async () => {
@@ -620,7 +624,7 @@ generated: { by: "human:own", at: "2026-01-01T00:00:00Z" }
       const out = { log: (t: string) => lines.push(t), error: (t: string) => lines.push(t) };
       await idsCommand(["--source", vault], { cwd: "/", out });
       expect(lines.join("\n")).toContain("b/index.md");
-      expect(lines.join("\n")).not.toContain("a/index.md");
+      expect(lines.join("\n")).not.toContain("d/index.md");
     });
   });
 
@@ -649,7 +653,7 @@ describe("the example vault", () => {
     const { bundles } = await checkSources([
       { id: "target", kind: "directory", directory: target, layout: "bundle" },
     ]);
-    expect(bundles).toMatchObject([{ conformant: true, findings: [], pages: 10 }]);
+    expect(bundles).toMatchObject([{ conformant: true, findings: [], pages: 11 }]);
 
     const service = await serve({
       converter: obsidian,

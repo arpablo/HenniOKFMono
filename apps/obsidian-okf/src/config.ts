@@ -1,8 +1,9 @@
 import path from "node:path";
 import { parseActor } from "@okfmono/okf/actor";
-import { extensionType } from "@okfmono/okf/extension-types";
+import { EXTENSION_TYPES, extensionType } from "@okfmono/okf/extension-types";
 import { STATUS_VALUES, isAbsent } from "@okfmono/okf/metadata";
 import { type Timestamp, parseTimestamp } from "@okfmono/okf/timestamp";
+import { SCP_KEY } from "@okfmono/okf-scp/scp";
 import { ProducerError, type SourceFiles } from "@okfmono/okf-producer/converter";
 import { filePathAllowed } from "@okfmono/okf-sources/service-list";
 
@@ -16,6 +17,9 @@ import { filePathAllowed } from "@okfmono/okf-sources/service-list";
 export const CONFIG_FILE = "obsidian-okf.json";
 
 export const DEFAULT_TYPE = "Concept";
+
+/** The key that holds the properties of the note as they stand in the vault. */
+export const ORIGIN_KEY = "x-origin-properties";
 
 export type Config = {
   /** Whether every note is converted, or only those with a mark. */
@@ -50,14 +54,14 @@ export type Config = {
     /** The status in OKF by the status in the vault. */
     statusMap: Record<string, string>;
   } & Record<ProvenanceList, string[]>;
-  /** What becomes of an `index.md` of the vault. */
+  /** What an `index.md` of the vault becomes when it has properties: a page of its own. */
   index: {
-    /** The properties that make it a page of its own, beside a new `index.md`. */
-    page: Record<string, unknown>;
     /** The name of that page; `{folder}` is the name of its folder. */
     name: string;
-    /** Where its properties go when it stays an index, which can hold none itself. */
-    properties: "root" | "drop";
+    /** The key that tells later what the page was, and its value. */
+    mark: { key: string; value: string | number | boolean };
+    /** The type of all these pages; null leaves each to the other rules. */
+    type: string | null;
   };
 };
 
@@ -72,9 +76,6 @@ export const PROVENANCE_LISTS = [
   "supersededBy",
 ] as const;
 type ProvenanceList = (typeof PROVENANCE_LISTS)[number];
-
-/** Stands for any value of a property. */
-const ANY = "*";
 
 const fail = (text: string): never => {
   throw new ProducerError(`${CONFIG_FILE}: ${text}`);
@@ -130,6 +131,12 @@ function wantedValues(value: unknown, name: string): Record<string, unknown> {
   }
   return out;
 }
+
+const isMarkValue = (v: unknown): v is string | number | boolean =>
+  isText(v) || typeof v === "number" || typeof v === "boolean";
+
+/** The type of a page; `map` is short for the type a viewer knows as a map. */
+const typeNamed = (type: string) => (keyOf(type) === "map" ? EXTENSION_TYPES.map : type);
 
 function actor(value: unknown, name: string): string {
   if (!isText(value) || parseActor(value.trim()).form === "malformed") {
@@ -197,8 +204,8 @@ export function parseConfig(text: string): Config {
       fail(`"provenance.statusMap" leads to ${STATUS_VALUES.join(", ")}, not to "${status}".`);
     }
   }
-  const index = mapping(root.index, "index", ["page", "name", "properties"]);
-  const { name: pageName = "index-note", properties: indexProperties = "root" } = index;
+  const index = mapping(root.index, "index", ["name", "mark", "type"]);
+  const { name: pageName = "index-note", mark = { "x-origin-index": true } } = index;
   if (
     !isText(pageName) ||
     /[/\\]|^\.|\.md$/i.test(pageName.trim()) ||
@@ -207,9 +214,22 @@ export function parseConfig(text: string): Config {
   ) {
     return fail('"index.name" is the name of a page without .md, other than index and log.');
   }
-  if (indexProperties !== "root" && indexProperties !== "drop") {
-    return fail('"index.properties" is "root" or "drop".');
+  const [[markKey, markValue] = ["", null], ...moreMarks] = Object.entries(
+    mapping(mark, '"index.mark"'),
+  );
+  if (
+    // OKF leaves only the keys with x- to whoever writes them.
+    !/^x-\S+$/.test(markKey) ||
+    markKey === ORIGIN_KEY ||
+    markKey === SCP_KEY ||
+    moreMarks.length > 0 ||
+    !isMarkValue(markValue)
+  ) {
+    return fail(
+      '"index.mark" is one key that starts with x-, with a text, a number, true or false.',
+    );
   }
+  if (index.type !== undefined && !isText(index.type)) return fail('"index.type" is a text.');
   const config: Config = {
     convert,
     marks: {
@@ -248,10 +268,9 @@ export function parseConfig(text: string): Config {
       ) as Record<ProvenanceList, string[]>),
     },
     index: {
-      // What has a type is a concept of OKF, and an index is none.
-      page: index.page === undefined ? { type: ANY } : wantedValues(index.page, "index.page"),
       name: pageName.trim(),
-      properties: indexProperties,
+      mark: { key: markKey, value: markValue },
+      type: index.type === undefined ? null : typeNamed(index.type.trim()),
     },
   };
   const { tags, folders } = config.marks;
@@ -315,15 +334,19 @@ function hasOneOf(data: Record<string, unknown>, looked: Record<string, unknown>
     const value = property(data, name);
     if (isAbsent(value)) return false;
     const values = (Array.isArray(value) ? value : [value]).map((v) => keyOf(String(v)));
-    return (Array.isArray(wanted) ? wanted : [wanted]).some(
-      (w) => w === ANY || values.includes(keyOf(String(w))),
+    return (Array.isArray(wanted) ? wanted : [wanted]).some((w) =>
+      values.includes(keyOf(String(w))),
     );
   });
 }
 
-/** Whether an `index.md` of the vault becomes a page of its own; a map always does. */
+/**
+ * Whether an `index.md` of the vault becomes a page of its own. It does with
+ * a property, which an index of OKF cannot hold, and as a map.
+ */
 export const isPageOfItsOwn = (config: Config, file: string, data: Record<string, unknown>) =>
-  hasOneOf(data, config.index.page) || extensionType(typeOf(config, file, data.type)) === "map";
+  Object.values(data).some((v) => !isAbsent(v)) ||
+  extensionType(typeOf(config, file, null)) === "map";
 
 /** Whether a note carries one of the marks; `tags` gives those of its properties and its text. */
 export function isMarked(
@@ -349,7 +372,7 @@ export function typeOf(config: Config, file: string, own: unknown): string {
     maps.folders.some((f) => isIn(file, f)) ||
     (type !== null && maps.types.some((t) => keyOf(t) === keyOf(type)))
   ) {
-    return "OKF-Map";
+    return EXTENSION_TYPES.map;
   }
   if (type !== null) {
     const from = Object.keys(types.map).find((t) => keyOf(t.trim()) === keyOf(type));

@@ -50,10 +50,10 @@ On 2026-12-06:
     properties of a note stand under `x-origin-properties`. Determination KR.
 146. **The file of a vault sets description, provenance and the `index.md`
     too** (2026-12-26). It names what the description is and how the fields
-    of the provenance are filled. An `index.md` is made where there is none;
-    one of the vault can become a page of another name, decided by a
-    property such as the type. What happens to its properties was left to
-    Claude. Determination KS.
+    of the provenance are filled. An `index.md` is made where there is none.
+    One of the vault that has properties becomes a page of another name,
+    with a property that tells later what it was; its name can be set. One
+    setting gives all these pages the type of a map. Determination KS.
 
 ## Determined by Claude, confirmed
 
@@ -331,15 +331,16 @@ On 2026-12-08, confirmed with decision 47:
   because the viewer reads the structure from the first list only. The
   command `ids` follows the file too.
 - **KS. An `index.md` of a vault, and its provenance** (2026-12-26,
-  unconfirmed). Decision 146. An `index.md` with a type becomes a page,
-  since what has a type is a concept of OKF; one without stays the index,
-  keeps its text and gets the links it lacks. This replaces the part of KP
-  in which every `index.md` became a page. Below the root an index must have
-  no front matter (rule 66), so its properties go to the root index under
-  `x-origin-index-properties`, up to 48 KB, since the reader stops at 64 KB.
-  The title of an index is its property, its first heading or the name of
-  the folder. It gets no concept id. In the provenance nothing is guessed: a
-  name becomes an actor only through `actors`, a review without a date and a
-  status without a place in OKF are left out with a message, and a successor
-  counts only with `deprecated`. A key the note already has in the form of
-  OKF comes before the configuration.
+  unconfirmed). Decision 146. An `index.md` without properties stays the
+  index, keeps its text and gets the links it lacks. This replaces the part
+  of KP in which every `index.md` became a page. The property is
+  `x-origin-index: true` by default and must start with `x-`, since any
+  other key is a finding. `"map"` stands for `OKF-Map`. `index.type` comes
+  before the type of the note. A former index that is a map and links
+  nothing lists its folder, so that the map is not empty. Its description
+  stands beside its folder in the list above, and that of the root for the
+  bundle. An index gets no concept id. In the provenance nothing is guessed:
+  a name becomes an actor only through `actors`, a review without a date and
+  a status without a place in OKF are left out with a message, and a
+  successor counts only with `deprecated`. A key the note already has in the
+  form of OKF comes before the configuration.

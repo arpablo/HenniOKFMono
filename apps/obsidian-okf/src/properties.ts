@@ -1,5 +1,6 @@
 import { STANDARD_KEYS, STATUS_VALUES } from "@okfmono/okf/metadata";
 import { SCP_KEY, isUrn } from "@okfmono/okf-scp/scp";
+import { ORIGIN_KEY } from "./config.ts";
 import type { Provenance } from "./provenance.ts";
 import type { Report } from "./vault.ts";
 
@@ -9,9 +10,6 @@ import type { Report } from "./vault.ts";
  * `x-`, which OKF leaves to whoever writes it. All properties stand once
  * more under one key, with the names and values they have in the vault.
  */
-
-/** The key that holds the properties of the note as they stand in the vault. */
-export const ORIGIN_KEY = "x-origin-properties";
 
 /** The property that holds the concept id of a note, a URN. */
 export const ID_PROPERTY = "okf-id";

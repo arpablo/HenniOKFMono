@@ -44,7 +44,12 @@ export function isMap(type: unknown): boolean {
 }
 
 /** The body of a map with its structure, as a page of the bundle already has it or as made here. */
-export function withStructure(body: string, report: (text: string) => void): string {
+export function withStructure(
+  body: string,
+  /** The list for a note that links nothing; empty when there is none. */
+  instead: string,
+  report: (text: string) => void,
+): string {
   const root = parseBody(body) as Node;
   const top = root.children ?? [];
   const lists = top.filter((n) => n.type === "list");
@@ -71,6 +76,10 @@ export function withStructure(body: string, report: (text: string) => void): str
     });
   let entries = lists.flatMap(entriesOf);
   if (entries.length === 0) entries = linksIn(root).flatMap(entryOf);
+  if (entries.length === 0 && instead) {
+    report("is a map without links, so it lists its folder");
+    return `${instead}\n\n${body}`;
+  }
   if (entries.length === 0) {
     report("is a map, but links no note, so its structure is empty");
     return body;

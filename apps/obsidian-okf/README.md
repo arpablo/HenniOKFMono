@@ -96,9 +96,9 @@ defaults. This one shows all keys.
     "supersededBy": ["replaced by"]
   },
   "index": {
-    "page": { "type": "*" },
     "name": "About {folder}",
-    "properties": "root"
+    "mark": { "x-origin-index": true },
+    "type": "map"
   }
 }
 ```
@@ -156,25 +156,23 @@ form OKF asks for, such as `generated` with `by` and `at`, comes first.
 ### An `index.md` in the vault
 
 Every folder of the bundle has an `index.md`. The converter writes it when the
-vault has none. In OKF this file lists its folder and is no page of its own,
-and only the one at the root may have properties. So there are two ways for an
-`index.md` of the vault.
+vault has none. In OKF this file lists its folder, is no page of its own and
+holds no properties. So the properties of an `index.md` of the vault decide.
 
-- **It stays the index.** Its text is kept, and links to the notes and folders
-  it does not mention follow below. Its title and description stand in the
-  list of the folder above. With `"properties": "root"` its properties go into
-  the `index.md` at the root, under `x-origin-index-properties` and the path of
-  the file. Those of the root itself stand under `x-origin-properties`.
-  `"drop"` leaves them out and says so.
-- **It becomes a page of its own** beside a new `index.md`, which lists it
-  first. Its properties are treated as those of any note. This happens when one
-  of the properties in `index.page` has the value given there, or any value
-  with `"*"`. The default is `{ "type": "*" }`, so an `index.md` with a type
-  becomes a page. `{}` turns this off. A note that becomes a map is always a
-  page.
+- **With properties** it becomes a page of its own, with everything a note
+  gets. A new `index.md` beside it lists it first. Links to the old file lead to
+  the new page.
+- **Without properties** it stays the index. Its text is kept, and links to
+  the notes and folders it does not mention follow below. If `maps` names it,
+  it becomes a page too.
 
-`index.name` is the name of that page, `index-note` by default. `{folder}`
-stands for the name of its folder.
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `index.name` | `"index-note"` | the name of the new page. `{folder}` stands for the name of its folder |
+| `index.mark` | `{ "x-origin-index": true }` | a property with its value that every such page gets, so that you can find them later. Its name starts with `x-`, as OKF asks of keys of one's own |
+| `index.type` | none | one type for all these pages, whatever type they had. `"map"` makes them maps (`OKF-Map`). Without it the usual rules for types count |
+
+A map of this kind that links no note lists its folder instead.
 
 ### Maps
 
@@ -196,7 +194,7 @@ in one list at the start and leaves the text below it.
 | callouts | the five alerts note, tip, important, warning and caution |
 | `==marked==` | bold |
 | a folder | a folder with an `index.md` that lists its notes |
-| a note named `index` | the index of its folder, or a page of its own when it has a type |
+| a note named `index` | a page of its own when it has properties, else the index of its folder |
 | a note named `log` | `log-note.md`, since OKF reserves the name |
 
 ## What stays out

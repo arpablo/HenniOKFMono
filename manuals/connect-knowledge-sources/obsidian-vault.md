@@ -3,7 +3,7 @@ type: Guide
 title: Bring in an Obsidian vault
 description: Run the converter for Obsidian as a service or into a repository, decide what stays private, set types and maps, and give notes lasting ids.
 tags: [obsidian, converters, sources]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T11:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T11:45:00Z" }
 ---
 
 # Before you start
@@ -72,9 +72,9 @@ optional.
     "supersededBy": ["replaced by"]
   },
   "index": {
-    "page": { "type": "*" },
     "name": "About {folder}",
-    "properties": "root"
+    "mark": { "x-origin-index": true },
+    "type": "map"
   }
 }
 ```
@@ -99,18 +99,18 @@ optional.
 
 ## Your own index.md
 
-OKF keeps the name `index.md` for the list of a folder. The converter writes
-that file where your vault has none. If you have one, its properties decide.
+OKF keeps the name `index.md` for the list of a folder, and that list holds no
+properties. The converter writes the file where your vault has none. If you
+have one, its properties decide.
 
-- **With a type** it becomes a page of its own, named by `index.name`. A new
-  `index.md` lists it first.
-- **Without a type** it stays the index. The converter adds links to the notes
-  it does not mention. OKF allows properties only in the `index.md` at the
-  root, so those of the other folders are kept there, under
-  `x-origin-index-properties`.
+- **With properties** it becomes a page of its own, named by `index.name`. A
+  new `index.md` lists it first.
+- **Without properties** it stays the index. The converter adds links to the
+  notes it does not mention.
 
-`index.page` sets another property for this choice, such as
-`{ "kind": "article" }`.
+Each such page gets the property of `index.mark`, by default
+`x-origin-index: true`, so that you can tell later what it was. With
+`index.type` all of them get one type, such as `map`.
 
 ## What readers see of the properties
 
