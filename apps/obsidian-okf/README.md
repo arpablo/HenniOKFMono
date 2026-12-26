@@ -172,13 +172,11 @@ holds no properties. So the properties of an `index.md` of the vault decide.
 | `index.mark` | `{ "x-origin-index": true }` | a property with its value that every such page gets, so that you can find them later. Its name starts with `x-`, as OKF asks of keys of one's own |
 | `index.type` | none | one type for all these pages, whatever type they had. `"OKF-Map"` makes them maps of the viewer. Without it the usual rules for types count |
 
-A map of this kind that links no note lists its folder instead.
-
 ### Maps
 
-A map gets its structure from the first list of its page. When the links of a
-note stand in several lists or behind other words, the converter gathers them
-in one list at the start and leaves the text below it.
+The text of a map stays as it is in the vault. The viewer reads its structure
+from the first list of the page, in which each entry begins with a link. The
+converter names a map with several lists or none.
 
 ## What becomes of a note
 

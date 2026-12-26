@@ -3,7 +3,7 @@ type: Reference
 title: The file obsidian-okf.json
 description: Every key of the file that says how the converter for Obsidian turns a vault into a bundle, each with an example and its result.
 tags: [reference, obsidian, converters]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T12:05:00Z" }
 ---
 
 # Where it lies
@@ -142,27 +142,36 @@ The note `Start.md` in the vault:
 ```markdown
 Welcome to my garden.
 
-- **Vegetables:** [[Tomato]], [[Bean]]
-- **Herbs:** [[Basil]]
+- [[Tomato]] needs a roof
+- [[Herbs]]
+  - [[Basil]]
+  - [[Mint]]
 ```
 
-The page in the bundle:
+The page in the bundle, below its front matter:
 
 ```markdown
-* [Tomato](Tomato.md)
-* [Bean](Bean.md)
-* [Basil](Basil.md)
-
 Welcome to my garden.
 
-- **Vegetables:** [Tomato](Tomato.md), [Bean](Bean.md)
-- **Herbs:** [Basil](Basil.md)
+- [Tomato](Tomato.md) needs a roof
+- [Herbs](Herbs.md)
+  - [Basil](Basil.md)
+  - [Mint](Mint.md)
 ```
 
-The viewer reads a map from the first list of its page, and each entry has to
-begin with a link. Here the words `Vegetables` and `Herbs` stand before the
-links. So the converter gathers the links in one list at the start and leaves
-the text as it was. A note whose first list already fits is not changed.
+The map stays as you wrote it, only the links are those of OKF now. The viewer
+leads from Tomato to Herbs, with Basil and Mint below it.
+
+The viewer finds the way through a map in the first list of its page, and each
+entry of that list has to begin with a link. So keep these two points in mind
+when you write a map.
+
+- With several lists, such as one under each heading, the viewer follows only
+  the first. The converter names such a map. Put everything into one nested list
+  to have it all.
+- An entry such as `**Herbs:** [[Basil]]` begins with a word. Readers see it on
+  the page, but the viewer skips it on the way. The check of the bundle warns of
+  each.
 
 # The last change
 
@@ -327,7 +336,8 @@ The file `Herbs/index.md` in the vault:
 type: Overview
 season: summer
 ---
-Start with [[Basil]], then read [[Mint]].
+- [[Basil]]
+- [[Mint]]
 ```
 
 It becomes `Herbs/About Herbs.md` in the bundle, here without `generated`:
@@ -342,10 +352,8 @@ x-origin-properties:
 x-origin-index: true
 ---
 
-* [Basil](Basil.md)
-* [Mint](Mint.md)
-
-Start with [Basil](Basil.md), then read [Mint](Mint.md).
+- [Basil](Basil.md)
+- [Mint](Mint.md)
 ```
 
 And this is the new `Herbs/index.md`:
@@ -361,7 +369,8 @@ And this is the new `Herbs/index.md`:
 - `index.type` replaces the type `Overview`. The old one stays under
   `x-origin-properties`.
 - `x-origin-index: true` tells you later that this page was an `index.md`.
-- A map of this kind that links no note lists its folder instead.
+- The text stays as it is. A page without a list becomes a map without a way, so
+  give it one or leave `index.type` out.
 
 # What stays of the properties
 

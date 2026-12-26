@@ -1,5 +1,6 @@
 import path from "node:path";
 import yaml from "js-yaml";
+import { extensionType } from "@okfmono/okf/extension-types";
 import { bodyFacts, bodyWithoutTitle, parseBody } from "@okfmono/okf/markdown";
 import { slugify } from "@okfmono/okf/slug";
 import {
@@ -10,7 +11,6 @@ import {
 import { SCP_KEY, SCP_VERSIONS, isUrn, urnKey } from "@okfmono/okf-scp/scp";
 import { convertBody, hrefTo } from "./body.ts";
 import { configOf, typeOf } from "./config.ts";
-import { isMap, withStructure } from "./map.ts";
 import { convertProperties, titleIn } from "./properties.ts";
 import { descriptionOf, provenanceOf } from "./provenance.ts";
 import { type Note, readVault } from "./vault.ts";
@@ -111,25 +111,11 @@ function indexes(
   return files;
 }
 
-/** The other notes and the folders beside a note, as the list of a map. */
-function folderList(note: Note, notes: readonly Note[], titleOf: (n: Note) => string): string {
-  const dir = path.posix.dirname(note.file);
-  const folders = new Set<string>();
-  const beside: Array<[title: string, file: string]> = [];
-  for (const n of notes) {
-    const way = path.posix.relative(dir, n.file);
-    if (n === note || (n.isIndex && !way.includes("/")) || way.startsWith("../")) continue;
-    if (!way.includes("/")) beside.push([titleOf(n), n.file]);
-    else folders.add(way.split("/")[0]);
-  }
-  const below = [...folders].map((f): [string, string] => [
-    f,
-    path.posix.join(dir, f, "index.md"),
-  ]);
-  const byTitle = (a: [string, string], b: [string, string]) => compare(a[0], b[0]);
-  return [...below.sort(byTitle), ...beside.sort(byTitle)]
-    .map(([title, file]) => `* [${label(title)}](${hrefTo(note.file, file)})`)
-    .join("\n");
+/** Names what a viewer will not find in a map, which it reads from the first list of its page. */
+function checkMap(body: string, report: (text: string) => void): void {
+  const lists = parseBody(body).children.filter((n) => n.type === "list").length;
+  if (lists === 0) report("is a map without a list, so a viewer finds no pages in it");
+  if (lists > 1) report(`is a map with ${lists} lists, of which a viewer reads the first only`);
 }
 
 /** The first heading of a text when it stands at its start, as the title of an index. */
@@ -207,16 +193,8 @@ export const obsidian: Converter = {
         if (twin) report(`has the same okf-id as ${twin}, perhaps as a copy of it`, note.path);
         else ids.set(urnKey(concept), note.path);
       }
-      files[note.file] = pageText(
-        data,
-        isMap(data.type)
-          ? withStructure(
-              body,
-              note.wasIndex ? folderList(note, vault.notes, titleOf) : "",
-              reportHere,
-            )
-          : body,
-      );
+      if (extensionType(data.type) === "map") checkMap(body, reportHere);
+      files[note.file] = pageText(data, body);
       pages.set(note.file, {
         title: titleOf(note),
         description: typeof data.description === "string" ? data.description : null,

@@ -327,9 +327,9 @@ On 2026-12-08, confirmed with decision 47:
   not `map`, which would be taken for the maps. A mistake in the file ends the conversion, because
   a misspelled `exclude` would publish what it should keep out; a place
   that does not exist is only a message. Keys with `x-` stay in the front
-  matter beside `x-origin-properties`, since extensions read them there. A
-  map whose links do not stand in one list gets such a list at its start,
-  because the viewer reads the structure from the first list only. The
+  matter beside `x-origin-properties`, since extensions read them there. The
+  text of a map stays as it is in the vault, also where the viewer reads
+  only a part of it (the user, the same day); the converter says so. The
   command `ids` follows the file too.
 - **KS. An `index.md` of a vault, and its provenance** (2026-12-26,
   unconfirmed). Decision 146. An `index.md` without properties stays the
@@ -339,8 +339,7 @@ On 2026-12-08, confirmed with decision 47:
   other key is a finding. A type stands in the file as
   OKF spells it, so a map is `OKF-Map`, without a short form (the user, the
   same day). `index.type` comes
-  before the type of the note. A former index that is a map and links
-  nothing lists its folder, so that the map is not empty. Its description
+  before the type of the note. Its description
   stands beside its folder in the list above, and that of the root for the
   bundle. An index gets no concept id. In the provenance nothing is guessed:
   a name becomes an actor only through `actors`, a review without a date and

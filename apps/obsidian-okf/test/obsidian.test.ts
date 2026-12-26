@@ -385,33 +385,24 @@ describe("the configuration of a vault", () => {
     ).toEqual(["OKF-Map", "OKF-Map", "Concept", "OKF-Map", "OKF-Map", "Concept"]);
   });
 
-  it.each([
-    ["* [[a]] first\n  * [[b]]\n* [[c]]", null],
-    [
-      "## One\n\n- [[a]]\n  - [[b]]\n\n## Two\n\n- [[c]]",
-      "* [a](a.md)\n  * [b](b.md)\n* [c](c.md)",
-    ],
-    [
-      "- **Word:** [[a]], [[b]]\n- none\n  - [[c|C *c*]]",
-      "* [a](a.md)\n* [b](b.md)\n* [C *c*](c.md)",
-    ],
-    ["See [[a]] and [[b#x]], not https://example.org/c.md.", "* [a](a.md)\n* [b > x](b.md)"],
-  ])("gives a map its structure: %s", async (text, list) => {
-    const files = { "a.md": "", "b.md": "", "c.md": "" };
-    const plain = await convert({ "M.md": text, ...files });
-    const r = await withConfig({ maps: { files: ["M"] } }, { "M.md": text, ...files });
-    const body = plain.page("M.md").body;
-    if (list === null) expect(r.page("M.md").body).toBe(body);
-    else {
-      expect(r.page("M.md").body.startsWith(`${list}\n`)).toBe(true);
-      expect(r.page("M.md").body.endsWith(body)).toBe(true);
+  it("leaves the text of a map as it is, and says what a viewer does not read", async () => {
+    const files = {
+      "one.md": "Intro\n\n- [[a]]\n  - [[b]]",
+      "two.md": "## A\n\n- [[a]]\n\n## B\n\n- [[b]]",
+      "none.md": "See [[a]].",
+      "a.md": "",
+      "b.md": "",
+    };
+    const plain = await convert(files);
+    const r = await withConfig({ maps: { files: ["one", "two", "none"] } }, files);
+    for (const f of ["one.md", "two.md", "none.md"]) {
+      expect(r.page(f).data.type).toBe("OKF-Map");
+      expect(r.page(f).body).toBe(plain.page(f).body);
     }
-    const target = tempDir("map");
-    writeFiles(target, r.texts);
-    const { bundles } = await checkSources([
-      { id: "map", kind: "directory", directory: target, layout: "bundle" },
+    expect(r.messages).toEqual([
+      "none.md: is a map without a list, so a viewer finds no pages in it",
+      "two.md: is a map with 2 lists, of which a viewer reads the first only",
     ]);
-    expect(bundles[0].findings).toEqual([]);
   });
 
   it.each([
@@ -609,12 +600,10 @@ generated: { by: "human:own", at: "2026-01-01T00:00:00Z" }
       for (const f of about) {
         expect(r.page(f).data).toMatchObject({ type: "OKF-Map", "x-kind": "former index" });
       }
-      // One that links nothing lists what lies beside it.
-      expect(r.page("a/About a.md").body).toBe("* [one](one.md)\n* [two](two.md)\n\nNo link.");
+      expect(r.page("a/About a.md").body).toBe("No link.");
       expect(r.page("b/About b.md").data["x-origin-properties"]).toMatchObject({
         type: "Overview",
       });
-      expect(await findingsOf(r.texts)).toEqual([]);
     });
 
     it("makes it a page as a map also without properties", async () => {
