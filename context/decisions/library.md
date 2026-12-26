@@ -63,6 +63,13 @@ On 2026-12-06:
     lists: it sets the order of reading. A link to a page the map holds
     leads to its place in the map. Only a link to another page leaves it.
     Determination KU.
+149. **A converter for tables in CSV files** (2026-12-26). It stands on the
+    framework like that for Obsidian, with a JSON file for the mapping of
+    the columns. The example is the software list of a company, in English,
+    in the repository of the examples. Each row becomes a page, the category
+    its folder and a group in a map, the owner and the date of the review its
+    provenance, and a retired tool is deprecated with a link to its successor.
+    Determination KV.
 
 ## Determined by Claude, confirmed
 
@@ -373,3 +380,17 @@ On 2026-12-08, confirmed with decision 47:
   a status without a place in OKF are left out with a message, and a
   successor counts only with `deprecated`. A key the note already has in the
   form of OKF comes before the configuration.
+- **KV. How a table becomes a bundle** (2026-12-26, unconfirmed). Decision
+  149, `apps/csv-okf`. A source is a folder with the table and `csv-okf.json`,
+  because the framework opens folders and repositories. One table is one
+  bundle. The keys are those of `obsidian-okf.json` where they mean the same,
+  with columns in place of properties, and the cells of a row stand under
+  `x-origin-properties` too. A column the table lacks ends the conversion. A
+  cell with several values is split only in columns for links, tags, actors
+  and sources. A row with more cells than columns is left out, since a
+  missing quote moves its values. The text of a page is Markdown, every other
+  cell plain text. A page is named by its title, so that a new row moves no
+  other page. Dates are ISO only, since 03/04/2026 has two readings. The
+  reader of CSV is of its own, about a hundred lines, without a new
+  dependency. The small validators of the two configurations are written
+  twice until a third converter needs them.

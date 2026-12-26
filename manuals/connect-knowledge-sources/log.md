@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-26
+* **Create**: [Bring in a CSV file](csv-table.md) shows the converter for tables and every key of the file `csv-okf.json`.
 * **Create**: [The file obsidian-okf.json](obsidian-configuration.md) describes every key of the file that sets how a vault is converted, and how links between notes are resolved.
 * **Update**: [Bring in an Obsidian vault](obsidian-vault.md) shows a short example of it.
 

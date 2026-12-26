@@ -20,7 +20,8 @@ the [Open Knowledge Format](https://okf.md) (OKF).
 | `@okfmono/okf-next` | accounts, comments, style variants, the visibility of bundles, MCP and plugins in Next.js, with the environment, server actions, pages and routes |
 
 A converter from a vault of Obsidian to a bundle stands in
-[`apps/obsidian-okf`](apps/obsidian-okf/README.md).
+[`apps/obsidian-okf`](apps/obsidian-okf/README.md), one from a table in a CSV
+file in [`apps/csv-okf`](apps/csv-okf/README.md).
 
 The application built from them is the **OKF Viewer** in
 `apps/bundle-viewer`. It shows the bundles of its sources, sorted into

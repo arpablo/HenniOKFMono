@@ -3,7 +3,7 @@ type: Guide
 title: OKF as an interface
 description: Why the viewer reads only OKF, what stands between it and your knowledge, and which of four ways to choose.
 tags: [sources, interface, converters]
-generated: { by: claude-code/2.1.358, at: "2026-12-25T16:20:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T12:50:00Z" }
 ---
 
 # One language in the middle
@@ -29,6 +29,7 @@ converter needs no code for any of it.
 | --- | --- |
 | You already write OKF | no converter. Use a Git repository or a folder as the source |
 | Your notes lie in Obsidian | [the converter for Obsidian](obsidian-vault.md) |
+| You have a table as a CSV file | [the converter for CSV files](csv-table.md) |
 | You have another format and write TypeScript | [a converter with the framework](write-a-converter.md) |
 | You use another language, or your data lies in a running program | [a service of your own](write-a-service.md) |
 
