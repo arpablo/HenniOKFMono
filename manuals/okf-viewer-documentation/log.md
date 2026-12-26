@@ -1,5 +1,9 @@
 # Update Log
 
+## 2026-12-26
+
+* **Update**: the image and the source code bring a selection of the example bundles, and the library from GitHub fetches all of them. [Running it with Docker](getting-started/docker.md) and [Configuration](getting-started/configuration.md) say so.
+
 ## 2026-12-25
 * **Update**: the contents keep their place from page to page and show the current page. [Finding and reading](guests/reading.md) says so.
 * **Update**: a converter turns a vault of Obsidian into a bundle, as a web service or into a Git repository. [Compared with Obsidian](publishing/compared-with-obsidian.md) says how.

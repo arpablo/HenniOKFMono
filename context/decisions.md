@@ -183,6 +183,7 @@ repository is looked up here.
 | 142 | Fonts, a picture for bundles and frames in a layout | [look](decisions/look.md) |
 | 143 | A gallery of famous paintings as an example bundle | [documents](decisions/documents.md) |
 | 144 | OKF is an interface: every producer can be a source | [library](decisions/library.md) |
+| 145 | The example bundles have a repository of their own | [repository](decisions/repository.md) |
 
 ## Determined by Claude, confirmed
 
@@ -473,6 +474,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | KO | How the contents keep the current page in view | [reading](decisions/reading.md) |
 | KP | How a vault of Obsidian becomes a bundle | [library](decisions/library.md) |
 | KQ | How the guide to sources of one's own is laid out | [documents](decisions/documents.md) |
+| KR | Which example bundles stay here | [repository](decisions/repository.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

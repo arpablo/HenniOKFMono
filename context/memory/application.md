@@ -123,7 +123,8 @@
   test reads "Linked from" with a CSS locator.
 - **The translations of the Fina manuals are parallel by paragraph, not
   by line**: a change that is carried over from the English copy goes by
-  the number of the paragraph. The files of `fina-scp-combined` are
+  the number of the paragraph. The files of `fina-scp-combined`
+  (HenniOKFExamples) are
   copies of the four bundles and must keep their text, since a copy of
   the same revision that reads differently is `scp-revision-diverged`.
 - **A page added to `e2e/library`** changes counts elsewhere: a second

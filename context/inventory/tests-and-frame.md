@@ -77,7 +77,7 @@
 | `apps/bundle-viewer/test/service-source.test.ts` | a web service in the library: new bundles wait for the admin, only the state of a changed bundle is replaced |
 | `apps/bundle-viewer/test/background-index.test.ts` | the last version during a build, the change to the new one, a failed build, changes of the admin meanwhile |
 | `apps/bundle-viewer/test/places.test.ts` | comments and ratings on the lasting identity of a page |
-| `tests/examples.test.ts` | the bundles of `examples/`, without keys `x-`; the German translations against their English bundles and in one index with them; the faulty bundles with the codes each raises, alone and in the index |
+| `tests/examples.test.ts` | the bundles of `examples/`, without keys `x-`; the German translation against its English bundle and in one index with them; the faulty bundles with the codes each raises, alone and in the index |
 | `tests/extensions.test.ts` | the extensions switched on and off, from the reader to the tools of MCP |
 | `tests/sources.test.ts` | from a list of sources to the index |
 | `apps/bundle-viewer/test/attention.test.ts` | what the overview of the settings reports, the note of the backup and when it is overdue (`src/lib/attention.ts`, `src/lib/backup.ts`) |
@@ -110,17 +110,15 @@
 
 | File | What |
 | --- | --- |
-| `okf-acme-retail/`, `okf-ga4/`, `okf-stackoverflow/`, `okf-crypto-bitcoin/` | the example bundles of the OKF project, Apache 2.0, keys `x-` removed |
+| `okf-acme-retail/`, `okf-stackoverflow/` | the example bundles of the OKF project, Apache 2.0, keys `x-` removed |
 | `fina-s1/` | the bundle of a coffee machine, CC BY 4.0, keys `x-` removed |
 | `okf-review-skills/` | a skill for writing a bundle and three for reviewing one, a plugin concept, their reference pages and a guide, with the profile, CC BY 4.0 |
-| `my-virtual-gallery/` | a gallery of famous paintings since 1500 with painters, styles, museums and the art market, two maps, texts CC BY 4.0, the licence of each image in `image-credits.md` |
 | `fina-s2/` | the bundle of a variant of that machine with a steam boiler, made from `fina-s1/`, CC BY 4.0 |
 | `fina-s1-scp/`, `fina-s2-scp/` | copies of `fina-s1/` and `fina-s2/` with the map `x-okf-scp` of the Structured Concept Profile; shared pages share their concept id |
-| `fina-s1-scp-de/`, `fina-s2-scp-de/` | German translations of `fina-s1-scp/` and `fina-s2-scp/` as parallel bundles, with the same paths, images, concept ids, revisions and relations and the root language `de` |
-| `fina-scp-combined/` | the four bundles above in one bundle, a folder for each, a shared page only once in the folder of the Fina S1, with a map for each former bundle in `maps/` |
+| `fina-s1-scp-de/` | the German translation of `fina-s1-scp/` as a parallel bundle, with the same paths, images, concept ids, revisions and relations and the root language `de` |
 | `LICENSE-APACHE-2.0`, `THIRD-PARTY.md`, `README.md` | licence, origins and changes, how to show them |
-| `library.json` | a library file for `apps/bundle-viewer` with six folders, `../faulty-examples` and `../manuals` (collections) as further sources |
-| `library-github.json` | the same library from GitHub, with the token in `OKF_SOURCE_OKFMONO` |
+| `library.json` | a library file for `apps/bundle-viewer` with five folders, `../faulty-examples` and `../manuals` (collections) as further sources |
+| `library-github.json` | a library from GitHub: all bundles of HenniOKFExamples, and the faulty bundles and manuals of this repository with the token in `OKF_SOURCE_OKFMONO` |
 
 ## `faulty-examples/`
 
