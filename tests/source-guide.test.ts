@@ -139,3 +139,24 @@ it("the converter of the guide writes and serves the glossary", async () => {
   );
   expect(await readService(url)).toEqual({ pages: ["Glossary: 3"], wrong: [] });
 });
+
+it("the table of the guide becomes a bundle with its configuration", async () => {
+  const directory = tempDir("guide-table");
+  writeFiles(directory, {
+    "list/software.csv": blocks("csv-table.md", "csv")[0]!,
+    "list/csv-okf.json": blocks("csv-table.md", "json")[0]!,
+  });
+  const run = spawnSync(
+    process.execPath,
+    [
+      path.join(REPOSITORY, "apps/csv-okf/src/main.ts"),
+      ...["publish", "--source", "list", "--target", "out"],
+    ],
+    { cwd: directory, encoding: "utf8", env: terminal() },
+  );
+  expect(run.stdout).toContain("0 errors, 0 warnings, 0 info");
+  expect(run.status).toBe(0);
+  const skype = fs.readFileSync(path.join(directory, "out/communication/skype.md"), "utf8");
+  expect(skype).toContain("status: deprecated\nsuperseded_by: zoom.md\n");
+  expect(skype).toContain("human:anna.miller");
+});

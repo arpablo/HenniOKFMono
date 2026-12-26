@@ -1,0 +1,16 @@
+{
+  "name": "@okfmono/csv-okf",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Turns a table in a CSV file into an OKF bundle, as a web service for the OKF Viewer or into a folder or repository",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "csv": "node src/main.ts"
+  },
+  "dependencies": {
+    "@okfmono/okf": "*",
+    "@okfmono/okf-producer": "*",
+    "js-yaml": "^4.3.2"
+  }
+}

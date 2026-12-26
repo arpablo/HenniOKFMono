@@ -1,0 +1,6 @@
+plant,place,care,gardener,state,better,grows_with,checked,notes
+Basil,Kitchen window,"Water daily, from below",Mira,growing,,Tomato,2026-06-02,"Pinch off the flowers, so that the leaves stay soft."
+Tomato,Raised bed,Water in the morning,Mira,growing,,Basil; Marigold,2026-06-02,Remove the side shoots once a week.
+Marigold,Raised bed,Needs little water,Jonas,growing,,Tomato,2026-05-20,
+Mint,Raised bed,Keep the soil moist,Jonas,given up,Lemon balm,,2026-04-11,It spread through the whole bed.
+Lemon balm,Herb pot,Keep the soil moist,Jonas,planned,,,2026-06-10,"Goes into a pot, not into the bed."

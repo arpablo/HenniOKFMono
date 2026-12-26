@@ -4,6 +4,14 @@ What exists and since when, on sources, folders, the library file and its seed, 
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-26: a converter for CSV files
+
+`apps/csv-okf` turns a table into one bundle with a page per row (`npm run
+csv`), with `serve` and `publish`, a configuration `csv-okf.json` and an
+example table. Not there: concept ids, Excel files, several tables in one
+bundle. The guide is `manuals/connect-knowledge-sources/csv-table.md`.
+Decision 149, determination KV.
+
 ## 2026-12-26: a vault says how it is converted
 
 The file `obsidian-okf.json` at the root of a vault sets which notes are
