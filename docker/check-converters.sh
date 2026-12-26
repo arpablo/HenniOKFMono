@@ -17,7 +17,14 @@ image="${1:?Usage: docker/check-converters.sh <image>}"
 work="$(mktemp -d)"
 name="okf-converters-check"
 list="http://127.0.0.1:3390/okf/bundles"
-trap 'docker rm -f "$name" > /dev/null 2>&1 || true; rm -rf "$work"' EXIT
+cleanup() {
+  docker rm -f "$name" > /dev/null 2>&1 || true
+  # The converter wrote the bundle as UID 1000, so only root may remove it
+  # when another user runs this check, as on GitHub.
+  docker run --rm --user root --entrypoint rm -v "$work:/work" "$image" -rf /work/bundle || true
+  rm -rf "$work"
+}
+trap cleanup EXIT
 
 ask() { curl -s -H "Authorization: Bearer only-for-this-check" "$list"; }
 version() { ask | sed -n 's/.*"version":"\([0-9a-f]*\)".*/\1/p'; }

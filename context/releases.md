@@ -52,6 +52,10 @@ moved on.
 | Image `arm64`: the same, on an ARM runner | no | yes |
 | Image of the converters: each one serves and converts its example | after the push to `main`, on `amd64` | yes, on both |
 
+`image.yml` also runs by hand on any branch and publishes only from `main`.
+Run it before the merge of a change to an image, because `check.yml` builds
+none: `gh workflow run image.yml --ref <branch>`.
+
 `windows.yml` also runs by hand, for a change that may break Windows, and
 `long.yml` for a change to the layout, to the scripts in the browser or to
 the index. The load test fails on a wrong answer, never on a slow one: its
