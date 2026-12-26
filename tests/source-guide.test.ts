@@ -140,6 +140,45 @@ it("the converter of the guide writes and serves the glossary", async () => {
   expect(await readService(url)).toEqual({ pages: ["Glossary: 3"], wrong: [] });
 });
 
+it("the recipes of the guide pass the tests the guide gives them", { timeout: 60_000 }, () => {
+  const clone = tempDir("guide-recipes");
+  fs.symlinkSync(
+    path.join(REPOSITORY, "node_modules"),
+    path.join(clone, "node_modules"),
+    "junction",
+  );
+  const [bread, butter] = blocks("better-pages.md", "json");
+  const [converter, main] = blocks("better-pages.md", "ts");
+  writeFiles(clone, {
+    "package.json": "{}",
+    "apps/recipes/example/bread.json": bread!,
+    "apps/recipes/example/butter.json": butter!,
+    "apps/recipes/example/pictures/bread.svg": blocks("better-pages.md", "svg")[0]!,
+    "apps/recipes/converter.mts": converter!,
+    "apps/recipes/main.mts": main!,
+    "apps/recipes/test/recipes.test.ts": blocks("test-a-converter.md", "ts")[0]!,
+  });
+  const run = (...args: string[]) => {
+    const done = spawnSync(process.execPath, args, {
+      cwd: clone,
+      encoding: "utf8",
+      env: terminal(),
+    });
+    return { status: done.status, output: done.stdout + done.stderr };
+  };
+  const published = run(
+    "apps/recipes/main.mts",
+    ...["publish", "--source", "apps/recipes/example", "--target", "out"],
+  );
+  expect(published.output).toContain('"Radishes" is no recipe and stays text');
+  expect(published.output).toContain("0 errors, 0 warnings, 0 info");
+  expect(published.status).toBe(0);
+  const vitest = path.join(REPOSITORY, "node_modules/vitest/vitest.mjs");
+  const tested = run(vitest, "run", "apps/recipes");
+  expect(tested.status, tested.output).toBe(0);
+  expect(tested.output).toMatch(/Tests\s+3 passed/);
+});
+
 it("the table of the guide becomes a bundle with its configuration", async () => {
   const directory = tempDir("guide-table");
   writeFiles(directory, {
