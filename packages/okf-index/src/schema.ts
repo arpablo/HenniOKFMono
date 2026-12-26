@@ -11,7 +11,7 @@
  * shown (`@okfmono/okf/trust`).
  */
 
-export const SCHEMA_VERSION = 6;
+export const SCHEMA_VERSION = 7;
 
 export const SCHEMA = `
   CREATE TABLE meta (
@@ -162,8 +162,8 @@ export const SCHEMA = `
   );
 
   -- The entries of the maps (concepts of the type OKF-Map), as a tree like
-  -- the outline. page_id is NULL for a folder without index.md; dir then
-  -- names it.
+  -- the outline. page_id is NULL for a folder without index.md, which dir
+  -- then names, and for a group of entries under a heading.
   CREATE TABLE map_entry (
     bundle TEXT NOT NULL,
     map_page TEXT NOT NULL,

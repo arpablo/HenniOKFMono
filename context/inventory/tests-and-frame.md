@@ -67,7 +67,8 @@
 | `packages/okf-sources/test/load.test.ts` | directory, zip and Git sources |
 | `packages/okf-sources/test/service.test.ts` | a web service: what is fetched, what is kept, what is refused |
 | `packages/okf-producer/test/producer.test.ts` | the framework for converters: sources, versions, the web service read by the viewer, writing into folders and repositories, the command line, `check-source` |
-| `apps/obsidian-okf/test/obsidian.test.ts` | the converter for Obsidian: links, texts, properties, what stays out, the example vault as a service and in a folder, the ids |
+| `apps/obsidian-okf/test/obsidian.test.ts` | the converter for Obsidian: links, texts, properties, what stays out, the configuration of a vault, the example vault as a service and in a folder, the ids |
+| `apps/csv-okf/test/csv.test.ts` | the converter for CSV files: reading a table, the configuration, pages, links, provenance, maps, the example table as a service and in a folder |
 | `apps/bundle-viewer/test/app.test.ts` | the bundle viewer: configuration, library file, folders, addresses, reading and rebuilding, the library file of `examples/`, the scope of a search |
 | `apps/bundle-viewer/test/layouts.test.ts` | the layouts of the viewer against the contract, every fault the check names, the template, the command `new-layout`, the guide and the skill `layout-building` |
 | `apps/bundle-viewer/test/layout-files.test.ts` | the list and the style sheet of the layouts against the folders; `npm run layouts` writes them with it |

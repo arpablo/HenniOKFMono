@@ -1,9 +1,9 @@
 ---
 type: Glossary
 title: Glossary
-description: The terms of the five articles and their detail pages, each in a few words.
+description: The terms of the six articles and their detail pages, each in a few words.
 tags: [glossary, okf, terms]
-generated: { by: claude-code/2.1.353, at: "2026-12-21T12:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T12:54:00Z" }
 ---
 
 # Agent
@@ -34,6 +34,20 @@ inside it.
 A lasting name for the matter of a page in the OKF Structured Concept
 Profile. It stays the same when the page moves or appears in another
 bundle or language.
+
+# Consumer
+
+A program that reads OKF, such as the OKF Viewer or an AI agent.
+
+# Control file
+
+A small JSON file beside a table or in a vault that tells a converter what
+the source means, such as which notes stay out.
+
+# Converter
+
+A program that reads knowledge in another format, such as a table or an
+Obsidian vault, and hands it over as OKF.
 
 # Embed
 
@@ -101,6 +115,10 @@ PIN of the device.
 A package of skills for Claude Code or Codex. The viewer makes it from
 the pages of a bundle, and an admin approves every version.
 
+# Producer
+
+A program or a person that makes OKF bundles. A converter is a producer.
+
 # Provenance
 
 Where a page comes from. In OKF the fields `generated`, `verified` and
@@ -123,13 +141,17 @@ as how to review a bundle.
 
 # Source
 
-A place the viewer takes bundles from, a directory, a zip file or a Git
-repository.
+A place the viewer takes bundles from, a directory, a zip file, a Git
+repository or a web service.
 
 # Trust tier
 
 The badge of a page, computed from its provenance. Human-reviewed,
 machine-confirmed or unverified.
+
+# Vault
+
+The folder in which Obsidian keeps the notes of one collection.
 
 # Visibility
 

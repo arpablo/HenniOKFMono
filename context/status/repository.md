@@ -7,7 +7,7 @@ The newest state stands first. The list of all entries is in
 ## 2026-12-26: a repository of its own for the examples
 
 The thirteen example bundles lie in HenniOKFExamples, eight of them also in
-`examples/` (decision 145, determination KR). `library-github.json` fetches
+`examples/` (decision 151, determination KX). `library-github.json` fetches
 the collection from there.
 
 ## 2026-12-23: a skill for building applications

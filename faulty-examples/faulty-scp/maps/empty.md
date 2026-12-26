@@ -9,5 +9,5 @@ x-okf-scp:
 generated: { by: claude-code/2.1.339, at: "2026-12-10T09:00:00Z" }
 ---
 
-This page is a map, but its body has no list. The reader should report
+This page is a map, but its body has no list and no link. The reader should report
 `map-empty`.

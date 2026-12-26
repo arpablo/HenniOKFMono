@@ -139,7 +139,19 @@ search and accessibility.
 | `src/main.ts` | the command `npm run obsidian` | |
 | `src/converter.ts` | the converter: the pages and the `index.md` of every folder | `obsidian` |
 | `src/vault.ts` | the notes and files of a vault, their names in the bundle, what a link leads to | `Note`, `Vault`, `Report`, `readVault` |
-| `src/body.ts` | the text of a note: links, embeds, callouts, comments, tags | `ConvertedBody`, `BodyContext`, `convertBody` |
-| `src/properties.ts` | the properties of a note as front matter | `ID_PROPERTY`, `titleIn`, `convertProperties` |
+| `src/config.ts` | the file `obsidian-okf.json` of a vault: reading and checking it, marks, types, maps, the time of the last change, which `index.md` is a page | `CONFIG_FILE`, `DEFAULT_TYPE`, `ORIGIN_KEY`, `Config`, `parseConfig`, `configOf`, `keyOf`, `isIn`, `missingPlaces`, `property`, `firstOf`, `isPageOfItsOwn`, `isMarked`, `typeOf`, `dateIn`, `withoutFraction`, `modifiedAt` |
+| `src/provenance.ts` | provenance and description of a page from the properties the configuration names | `Provenance`, `ProvenanceContext`, `provenanceOf`, `descriptionOf` |
+| `src/body.ts` | the text of a note: links, embeds, callouts, comments, tags | `ConvertedBody`, `BodyContext`, `hrefTo`, `convertBody`, `tagsInText` |
+| `src/properties.ts` | the properties of a note as front matter | `ID_PROPERTY`, `tagsIn`, `titleIn`, `convertProperties` |
 | `src/ids.ts` | concept ids written into a vault | `IDS_USAGE`, `withId`, `idsCommand` |
 | `example-vault/` | a small vault with everything the converter knows | |
+
+## `apps/csv-okf`
+
+| Module | What | Exports |
+| --- | --- | --- |
+| `src/main.ts` | the command `npm run csv` | |
+| `src/table.ts` | reading a CSV file: delimiter, quotes, columns, rows with their line | `Row`, `Table`, `parseTable`, `keyOf` |
+| `src/config.ts` | the file `csv-okf.json` beside a table: reading and checking it, also against the columns | `CONFIG_FILE`, `PROVENANCE_LISTS`, `MapRule`, `Config`, `parseConfig`, `configOf`, `withColumns` |
+| `src/converter.ts` | the converter: a page per row, the maps and the `index.md` of every folder | `ORIGIN_KEY`, `csv` |
+| `example-table/` | a small table with its configuration | |

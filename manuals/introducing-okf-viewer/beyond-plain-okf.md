@@ -1,9 +1,9 @@
 ---
 type: Article
 title: "A Warning I Wrote Once Now Shows Up Wherever It Matters"
-description: "Part 5 of 5. How the OKF Viewer goes beyond plain OKF with safety messages, reading paths, embedded texts and pages with a lasting name, and the three ideas I am thinking about next."
+description: "Part 6 of 6. How the OKF Viewer goes beyond plain OKF with safety messages, reading paths, embedded texts and pages with a lasting name, and the three ideas I am thinking about next."
 tags: [okf, hazards, maps, embeds, concepts, translations, extensions, outlook, series]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T12:54:00Z" }
 ---
 
 ![A brushed steel card drawer with a walnut handle, pulled open, one blank card standing above the others, a steel fountain pen with a walnut grip beside it](images/photo-drawer.jpg)
@@ -22,10 +22,11 @@ that lives in one place and shows up in many. A page that keeps its name
 when it moves or appears in another language. And at the end, the ideas I
 am thinking about next.
 
-*This is part 5 of a series of five articles on the OKF Viewer. You can
+*This is part 6 of a series of six articles on the OKF Viewer. You can
 read it on its own. The earlier parts tell why the viewer
 [exists](from-obsidian-to-a-viewer.md), how it became a
-[library](a-library-of-bundles.md), how it learned
+[library](a-library-of-bundles.md), how it takes in knowledge
+[written elsewhere](okf-as-a-contract.md), how it learned
 [who is reading](roles-and-visibility.md), and how
 [AI agents](agents-and-search.md) got their own door.*
 
@@ -163,7 +164,7 @@ stay in step with a library on a server? I do not have the answers yet.
 
 # Thank you for reading
 
-Thank you for coming along on the whole journey. Five parts ago, all I
+Thank you for coming along on the whole journey. Six parts ago, all I
 had was a folder of Markdown files in Obsidian and a question I could not
 answer at a glance. Can I trust this page? Since then the viewer has
 become a library with folders, doors, comments, a door for agents and

@@ -24,7 +24,7 @@ variants an admin chooses at `/settings/styles` and the extensions the admin
 switches at `/settings/extensions`; `examples/`
 holds eight example bundles, a selection of those in the repository HenniOKFExamples, `faulty-examples/` five that break the
 rules on purpose.
-`manuals/` holds the documentation of the viewer, a series of five articles that
+`manuals/` holds the documentation of the viewer, a series of six articles that
 introduce it, two specifications, the reference of the UI components, a tutorial on the packages and a guide to changing the viewer in its code. Details in
 `context/status.md`, open points below.
 
@@ -60,12 +60,13 @@ compiles them along with its own code.
 | `packages/okf-next/` | accounts, comments, style variants, MCP and plugins in Next.js: the environment, server actions, the pages as server components, the routes of the accounts, of the style variants, of MCP and of the plugins |
 | `apps/bundle-viewer/` | the web application that shows the bundles from the sources and folders of its library in the data directory, seeded from a library file (`OKF_LIBRARY`) or one bundle (`OKF_BUNDLE`), with the layouts by their contract in `layouts/` (values, rules and pictures; `npm run layouts` after a change there, `npm run new-layout` for a new one), Vitest in `test/` and Playwright in `e2e/` |
 | `apps/obsidian-okf/` | the converter from a vault of Obsidian to a bundle, on `okf-producer`, with an example vault |
+| `apps/csv-okf/` | the converter from a table in a CSV file to a bundle, a page per row, on `okf-producer`, with an example table |
 | `examples/` | eight example bundles, a selection of those in the repository HenniOKFExamples (two of the OKF project, `fina-s1` and its variant `fina-s2` without keys `x-`, their copies `fina-s1-scp` and `fina-s2-scp` with the Structured Concept Profile, the German translation `fina-s1-scp-de`, and `okf-review-skills` with four skills for writing and reviewing a bundle), their licences and origins, `library.json` for the library with the bundles of `faulty-examples/` in its folder Faulty bundles and those of `manuals/` in its folder Documentation, and `library-github.json`, which fetches the whole collection and the documentation from GitHub |
 | `faulty-examples/` | five bundles `faulty-…` that raise the findings on purpose, with their licence |
 | `tests/` | tests across packages, the test of `examples/` and of the bundles of `manuals/` |
 | `test-support/` | helpers shared by the tests |
 | `tutorial/` | the code of the tutorial `manuals/build-your-own-okf-app`: one application in five steps and a second one that a coding agent built and changed in two more, each step a workspace of its own, and the bundle `handbook/` |
-| `manuals/` | eight OKF bundles: `okf-viewer-documentation` (getting started with the installation, then guests, signed-in users, agents, admins and publishers), `introducing-okf-viewer` (a series of five articles in the style of Medium on how the viewer came about, with detail pages), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile), `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`) `okf-ui-components` (the React components and the style sheet, for developers), `build-your-own-okf-app` (the tutorial on the packages), `enhance-okf-viewer` (changing the viewer in its code, so far how to create a layout by hand and with AI) and `connect-knowledge-sources` (the interface of a web service, a service and a converter of one's own, the converter for Obsidian) |
+| `manuals/` | eight OKF bundles: `okf-viewer-documentation` (getting started with the installation, then guests, signed-in users, agents, admins and publishers), `introducing-okf-viewer` (a series of six articles in the style of Medium on how the viewer came about, with detail pages), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile), `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`) `okf-ui-components` (the React components and the style sheet, for developers), `build-your-own-okf-app` (the tutorial on the packages), `enhance-okf-viewer` (changing the viewer in its code, so far how to create a layout by hand and with AI) and `connect-knowledge-sources` (the interface of a web service, a service and a converter of one's own, the converters for Obsidian and for CSV files) |
 | `context/` | status, decisions, learnings, inventory, writing rules, the consumer rules of OKF, the finding codes, the package graph |
 | `docker/` | the image of the bundle viewer, Compose for a VPS and for Traefik, the backup; `INSTALL.md` at the root describes the installation |
 | `.github/workflows/` | the check on every push and pull request, the image after a green check of `main`, and the release with the tests on Windows and the long tests (`context/releases.md`) |
@@ -130,7 +131,7 @@ computer stand only as placeholders (`<subdomain>.<domain>`).
   follows `context/writing-rules.md`: read it before the first sentence.
 - **Standalone.** This repository names no other repository as its origin
   and depends on none. Only `library-github.json` fetches the examples from
-  HenniOKFExamples (decision 145).
+  HenniOKFExamples (decision 151).
 - **Invent nothing.** Statements about a library are checked against its
   documentation or code, statements about a package against its code,
   statements about OKF against https://okf.md.
@@ -173,6 +174,8 @@ npm run check-source -- <address>   # whether a web service delivers bundles
                            # as the viewer expects them
 npm run obsidian -- serve --source <vault>   # an Obsidian vault as a source;
                            # publish writes the bundle into a folder or repository
+npm run csv -- serve --source <folder>   # a table in a CSV file as a source,
+                           # with the same commands
 OKF_LIBRARY=<file> npm run dev --workspace=apps/bundle-viewer # port 3382
 OKF_BUNDLE=<path> npm run dev --workspace=apps/bundle-viewer  # one path
 ```

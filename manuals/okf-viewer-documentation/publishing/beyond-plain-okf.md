@@ -40,7 +40,8 @@ and [Concepts with an id](../guests/concepts.md).
 
 A map is a second order of your pages, such as a reading path for
 beginners beside the folder structure. Its body is a nested list of
-links.
+links. A longer map can have several lists, each under a heading that the
+contents show as a group.
 
 ```markdown
 ---

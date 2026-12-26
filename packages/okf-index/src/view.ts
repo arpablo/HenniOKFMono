@@ -52,7 +52,28 @@ export type BundleView = {
   outline: NodeRow[];
   /** What the resolver knows of the bundle, as the sync knew it. */
   files: BundleFiles;
+  /** The order the bundle is read in, when it is not that of the folders; see `readAlong()`. */
+  along?: { pages: ReadonlySet<string>; query: string };
 };
+
+/**
+ * The view of a bundle that is read along a map: every address of a page
+ * the map holds carries `query` (`?map=…`), so that a link in a text leads to
+ * the place of that page in the map. Other pages keep their plain address.
+ */
+export function readAlong(view: BundleView, tree: TreeNode[], query: string): BundleView {
+  return { ...view, along: { pages: new Set(treeSequence(tree)), query } };
+}
+
+/** The address of a page in the order the view is read in. */
+function hrefIn(view: BundleView, page: PageRow, fragment?: string | null): string {
+  const href = pageHrefOf(view.bundle.slug, page.route, fragment);
+  if (!view.along?.pages.has(page.pageId)) return href;
+  const hash = href.indexOf("#");
+  return hash === -1
+    ? href + view.along.query
+    : href.slice(0, hash) + view.along.query + href.slice(hash);
+}
 
 export function bundleView(bundle: BundleRow): BundleView {
   const pages = listPages(bundle.slug);
@@ -89,7 +110,7 @@ export function pageHref(
   fragment?: string | null,
 ): string | null {
   const p = view.byFile.get(file);
-  return p ? pageHrefOf(view.bundle.slug, p.route, fragment) : null;
+  return p ? hrefIn(view, p, fragment) : null;
 }
 
 /** A file the media route serves, with its size, or null. */
@@ -170,7 +191,7 @@ export type PageLink = { title: string; href: string };
 /** The page of a bundle with this pageId as a link, or null. */
 export function pageLink(view: BundleView, pageId: string): PageLink | null {
   const p = view.byId.get(pageId);
-  return p ? { title: p.title, href: pageHrefOf(view.bundle.slug, p.route) } : null;
+  return p ? { title: p.title, href: hrefIn(view, p) } : null;
 }
 
 /** Where a page stands in its bundle: breadcrumb, previous and next, its number. */

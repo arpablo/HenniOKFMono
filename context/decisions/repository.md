@@ -73,7 +73,7 @@ On 2026-12-06:
 128. **A skill for building applications** (2026-12-23). The user: a skill
     in the repository leads an agent that builds an application on the
     packages, and a comparison shows whether it helps. Determination JR.
-- **145. The example bundles have a repository of their own** (2026-12-26).
+- **151. The example bundles have a repository of their own** (2026-12-26).
   All thirteen lie in the folder `bundles` of HenniOKFExamples, so that they
   can change without the code. The library from GitHub fetches them there.
   A small selection stays in `examples/`, so that the tests and Docker run
@@ -173,8 +173,8 @@ On 2026-12-06:
   agents without the skill to step 4 of the tutorial. The section "What the
   steps leave out" and the advice on slow tests came after the comparison
   from what the agents reported, and were not measured again.
-- **KR. Which example bundles stay here** (2026-12-26, unconfirmed).
-  Decision 145. The eight that a test, the tutorial or the questions of the
+- **KX. Which example bundles stay here** (2026-12-26, unconfirmed).
+  Decision 151. The eight that a test, the tutorial or the questions of the
   search quality use. The five others and the tests that concerned only them
   are gone, which takes 28 of 37 MB out of the image. The eight are copies:
   a change of one is made in HenniOKFExamples, and here only when a test

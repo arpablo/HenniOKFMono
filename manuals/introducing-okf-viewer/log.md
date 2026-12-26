@@ -1,5 +1,13 @@
 # Update Log
 
+## 2026-12-26
+
+* **Create**: [OKF Is a Contract. You Don't Have to Write in It.](okf-as-a-contract.md), the new part 3, on OKF between producers and consumers, with a table and an Obsidian vault as its examples.
+* **Create**: the detail pages [OKF as a contract](details/contract.md), [Tables as bundles](details/csv-tables.md), [Obsidian vaults as bundles](details/obsidian-vaults.md) and [The control file](details/control-file.md), five glossary terms, an infographic, four screenshots and a cover photo.
+* **Update**: the series has six articles. The former parts 3, 4 and 5 are [part 4](roles-and-visibility.md), [part 5](agents-and-search.md) and [part 6](beyond-plain-okf.md), and [part 2](a-library-of-bundles.md) ends with a look at the new part 3.
+* **Update**: [Sources and folders](details/sources-and-folders.md) names the web service as a source.
+* **Update**: [Maps](details/maps.md) says that a link in a text stays in the map.
+
 ## 2026-12-22
 
 * **Update**: [MCP for agents](details/mcp.md) says that `read_page` names related pages.

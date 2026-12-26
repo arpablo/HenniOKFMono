@@ -1,6 +1,6 @@
 # Details
 
-Every feature the five articles of the series name, one page each, with screenshots of
+Every feature the six articles of the series name, one page each, with screenshots of
 the OKF Viewer.
 
 # Pages
@@ -11,7 +11,11 @@ the OKF Viewer.
 * [Searching](search.md) - How the search of the OKF Viewer finds pages, from the suggestions while you type to the choice of folders and bundles, the filters and the search with whole questions.
 * [The graph](graph.md) - How the graph of the OKF Viewer draws the pages of a bundle as dots and their links as lines, and what the local graph of a page shows.
 * [Provenance and trust](provenance.md) - How the OKF Viewer reads who wrote a page, who checked it and what it is based on, and turns that into a badge you can see at a glance.
-* [Sources and folders](sources-and-folders.md) - Where the OKF Viewer gets its bundles, directories and Git repositories on GitHub or Gitea, how it keeps them current, and how folders give a library its order.
+* [Sources and folders](sources-and-folders.md) - Where the OKF Viewer gets its bundles, directories, Git repositories on GitHub or Gitea and web services, how it keeps them current, and how folders give a library its order.
+* [OKF as a contract](contract.md) - What a producer promises when it hands over an OKF bundle, what the OKF Viewer adds on its side, and the two ways a converted bundle reaches the library.
+* [Tables as bundles](csv-tables.md) - How the converter for CSV files turns every row of a table into a page, with folders, links, maps and reviews taken from the columns.
+* [Obsidian vaults as bundles](obsidian-vaults.md) - What the converter for Obsidian makes of links, embeds, callouts and properties, how private notes stay out, and which parts of a vault it cannot convert.
+* [The control file](control-file.md) - The small JSON file beside a table or in a vault that tells a converter what the source means, with a short example for each question it answers.
 * [MCP for agents](mcp.md) - How an AI agent connects to the OKF Viewer over the Model Context Protocol with an API key of its own, and which tools it gets.
 * [The semantic search](semantic-search.md) - How the OKF Viewer lets agents and readers search by meaning with a small embedding model on its own server, and how an admin switches it on.
 * [Roles and accounts](roles-and-accounts.md) - The four roles of the OKF Viewer, every right of each, the first admin, the user management and the ways to get an account.

@@ -3,10 +3,10 @@ type: Reference
 title: The forms of a page
 description: The form of every file of an OKF bundle to copy from, with the root index, the index of a folder, a concept, the log, and the types the OKF Viewer knows.
 tags: [reference, okf, authoring, front-matter]
-generated: { by: claude-code/2.1.356, at: "2026-12-23T08:45:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T12:30:00Z" }
 x-okf-scp:
   id: urn:uuid:b95c33d6-97aa-40c8-818d-8a825c0292e6
-  revision: 1
+  revision: 2
 ---
 
 # The forms of a page
@@ -138,7 +138,9 @@ it, and give it the title `embed`.
 ```
 
 **A map** (`type: OKF-Map`) gives pages another order, such as a reading
-path. Its body holds one list, and every item begins with a link.
+path. Its body holds one or more lists, and every item should begin with a link.
+The order of the links is the order of the path, and headings over the lists
+become groups.
 
 **A skill** (`type: OKF-Skill`) holds instructions for an agent. Its
 `description` says when to use it, so begin it with "Use when". A page the

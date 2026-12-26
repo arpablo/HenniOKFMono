@@ -1,0 +1,21 @@
+{
+  "bundle": { "title": "Garden plants" },
+  "folder": "place",
+  "types": { "default": "Plant" },
+  "description": { "columns": ["care"] },
+  "body": {
+    "text": ["notes"],
+    "facts": ["gardener", "better", "grows_with"]
+  },
+  "links": ["better", "grows_with"],
+  "maps": [{ "title": "Plants by gardener", "groupBy": "gardener" }],
+  "modified": ["checked"],
+  "provenance": {
+    "actors": { "Mira": "human:mira", "Jonas": "human:jonas" },
+    "verifiedBy": ["gardener"],
+    "verifiedAt": ["checked"],
+    "status": ["state"],
+    "statusMap": { "growing": "stable", "planned": "draft", "given up": "deprecated" },
+    "supersededBy": ["better"]
+  }
+}

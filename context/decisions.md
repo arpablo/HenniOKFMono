@@ -183,7 +183,13 @@ repository is looked up here.
 | 142 | Fonts, a picture for bundles and frames in a layout | [look](decisions/look.md) |
 | 143 | A gallery of famous paintings as an example bundle | [documents](decisions/documents.md) |
 | 144 | OKF is an interface: every producer can be a source | [library](decisions/library.md) |
-| 145 | The example bundles have a repository of their own | [repository](decisions/repository.md) |
+| 145 | A JSON file in a vault of Obsidian sets its conversion | [library](decisions/library.md) |
+| 146 | The file of a vault sets description, provenance and the `index.md` too | [library](decisions/library.md) |
+| 147 | The order of a map comes from its links | [library](decisions/library.md) |
+| 148 | A link stays in the map it is read in | [library](decisions/library.md) |
+| 149 | A converter for tables in CSV files | [library](decisions/library.md) |
+| 150 | An article on OKF as a contract, the new part 3 of the series | [documents](decisions/documents.md) |
+| 151 | The example bundles have a repository of their own | [repository](decisions/repository.md) |
 
 ## Determined by Claude, confirmed
 
@@ -474,7 +480,13 @@ withdrawn by decision 21, AT to BG by decision 17.
 | KO | How the contents keep the current page in view | [reading](decisions/reading.md) |
 | KP | How a vault of Obsidian becomes a bundle | [library](decisions/library.md) |
 | KQ | How the guide to sources of one's own is laid out | [documents](decisions/documents.md) |
-| KR | Which example bundles stay here | [repository](decisions/repository.md) |
+| KR | How the file of a vault is read | [library](decisions/library.md) |
+| KS | An `index.md` of a vault, and its provenance | [library](decisions/library.md) |
+| KT | Which links of a map count | [library](decisions/library.md) |
+| KU | Which links stay in a map | [library](decisions/library.md) |
+| KV | How a table becomes a bundle | [library](decisions/library.md) |
+| KW | How the article on OKF as a contract is laid out | [documents](decisions/documents.md) |
+| KX | Which example bundles stay here | [repository](decisions/repository.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

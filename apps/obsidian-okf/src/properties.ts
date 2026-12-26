@@ -1,12 +1,14 @@
 import { STANDARD_KEYS, STATUS_VALUES } from "@okfmono/okf/metadata";
 import { SCP_KEY, isUrn } from "@okfmono/okf-scp/scp";
+import { ORIGIN_KEY } from "./config.ts";
+import type { Provenance } from "./provenance.ts";
 import type { Report } from "./vault.ts";
 
 /**
  * The properties of a note as the front matter of a page. A key of OKF
- * stays when its value has the shape OKF asks for. Every other property is
- * kept as `x-obsidian-...`, because OKF leaves the keys with `x-` to
- * whoever writes them.
+ * stays when its value has the shape OKF asks for, and so does a key with
+ * `x-`, which OKF leaves to whoever writes it. All properties stand once
+ * more under one key, with the names and values they have in the vault.
  */
 
 /** The property that holds the concept id of a note, a URN. */
@@ -37,7 +39,7 @@ const SHAPES: Record<string, (value: unknown) => boolean> = {
 };
 
 /** The tags of a property: a list, or one text with commas or spaces between them. */
-function tagsIn(value: unknown): string[] {
+export function tagsIn(value: unknown): string[] {
   const list = Array.isArray(value)
     ? value
     : typeof value === "string"
@@ -63,15 +65,19 @@ export function convertProperties(
   data: Record<string, unknown>,
   page: {
     name: string;
+    /** The type in OKF. */
+    type: string;
     /** The tags in the text. */
     tags: readonly string[];
-    changedAt: string;
-    author: string | null;
+    /** The description by the configuration, or null. */
+    description: string | null;
+    /** What the configuration makes of the provenance; a key of OKF in the note comes first. */
+    provenance: Provenance;
     report: Report;
   },
 ): Record<string, unknown> {
   const out: Record<string, unknown> = {
-    type: isText(data.type) ? data.type : "Note",
+    type: page.type,
     title: titleIn(data, page.name),
   };
   const tags = new Map<string, string>();
@@ -81,8 +87,7 @@ export function convertProperties(
   }
   let scp = isMapping(data[SCP_KEY]) ? data[SCP_KEY] : null;
   for (const [key, value] of Object.entries(data)) {
-    if (["type", "title", "tags", "tag", "publish", SCP_KEY].includes(key) || isEmpty(value)) {
-      if (key === "type" && !isEmpty(value) && !isText(value)) out["x-obsidian-type"] = value;
+    if (["type", "title", "tags", SCP_KEY, ORIGIN_KEY].includes(key) || isEmpty(value)) {
       continue;
     }
     if (key === ID_PROPERTY) {
@@ -92,17 +97,17 @@ export function convertProperties(
     }
     if (key.startsWith("x-") || (STANDARD_KEYS.includes(key) && SHAPES[key]?.(value))) {
       out[key] = value;
-      continue;
     }
-    const own = `x-obsidian-${key.trim().replace(/\s+/g, "-")}`;
-    if (own in out) page.report(`two properties would become ${own}; the first counts`);
-    else out[own] = value;
   }
+  if (page.description !== null) out.description = page.description;
   if (tags.size > 0) out.tags = [...tags.values()];
-  // Who wrote a note is only said when its owner says it.
-  if (page.author && !out.generated) {
-    out.generated = { by: page.author, at: page.changedAt.replace(/\.\d+Z$/, "Z") };
+  const { superseded_by, ...more } = page.provenance;
+  for (const [key, value] of Object.entries(more)) out[key] ??= value;
+  if (superseded_by !== undefined && out.superseded_by === undefined) {
+    if (out.status === "deprecated") out.superseded_by = superseded_by;
+    else page.report("names a successor, which counts only with the status deprecated");
   }
   if (scp && Object.keys(scp).length > 0) out[SCP_KEY] = scp;
+  if (Object.keys(data).length > 0) out[ORIGIN_KEY] = data;
   return out;
 }

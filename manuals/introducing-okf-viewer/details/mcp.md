@@ -3,7 +3,7 @@ type: Guide
 title: MCP for agents
 description: How an AI agent connects to the OKF Viewer over the Model Context Protocol with an API key of its own, and which tools it gets.
 tags: [mcp, agents, api-key, tools]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T19:35:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T12:54:00Z" }
 ---
 
 # The door for agents
@@ -79,4 +79,4 @@ how to connect an agent to this very instance. `/llms.txt` is a short
 orientation for language models. `/openapi.json` lists every HTTP route.
 Often it is enough to give an agent the first link.
 
-Back to [part 4](../agents-and-search.md).
+Back to [part 5](../agents-and-search.md).

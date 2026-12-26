@@ -54,6 +54,18 @@ const BUNDLES: Record<string, Record<string, string>> = {
     "hot.md": hazard("Hot surface", "hot", "Do not touch. See [Part](part.md)."),
     "shown.md": concept("Shown", '[Hot](hot.md "embed")', has("hot")),
     "far.md": concept("Far", "Far text.", has("steam")),
+    "tour.md": concept(
+      "Tour",
+      "## Start\n\n* [First](way/first.md)\n\n## End\n\n* [Second](way/second.md)",
+      "",
+      "OKF-Map",
+    ),
+    "way/first.md": concept(
+      "First",
+      '[Second](second.md), [its part](second.md#part), [Plain](../plain.md).\n\n[Aside](aside.md "embed")',
+    ),
+    "way/second.md": concept("Second", "Text.\n\n## Part\n\nMore."),
+    "way/aside.md": concept("Aside", "See [Second](second.md)."),
   },
   other: {
     "index.md": `${SCP("Other")}\n* [Steam](steam.md)\n`,
@@ -110,11 +122,13 @@ describe("a page in the reading view", () => {
     route: string,
     view: EmbedView = "resolved",
     comments: ReadonlyMap<string, number> = new Map(),
+    map: string | null = null,
   ) =>
     renderToStaticMarkup(
       <ReadingPage
         reading={read(route)}
         folders={[]}
+        map={map}
         embeds={{ view, action: () => {}, comments }}
         locale="en"
         t={en}
@@ -176,6 +190,28 @@ describe("a page in the reading view", () => {
     expect(read("far").viewOf("other")).toBeNull();
     configureScope(null);
     expect(render("far")).toContain("Keep away.");
+  });
+
+  it("stays in the map with every link to a page the map holds", () => {
+    const text = (html: string) => html.slice(html.indexOf("data-comment-body"));
+    const links = (html: string) =>
+      [...html.matchAll(/href="[^"]*?\/read\/shop\/([^"]*)"/g)].map((m) => m[1]);
+    const inMap = render("way/first", "resolved", undefined, "tour");
+    expect(links(text(inMap)).slice(0, 5)).toEqual([
+      "way/second?map=tour",
+      "way/second?map=tour#part",
+      "plain",
+      "way/aside",
+      "way/second?map=tour",
+    ]);
+    // Without the map the same page keeps the folders.
+    expect(render("way/first")).not.toContain("?map=");
+    // The page of a map leads into it, and a page beside the map shows the folders.
+    expect(links(text(render("tour"))).slice(0, 2)).toEqual([
+      "way/first?map=tour",
+      "way/second?map=tour",
+    ]);
+    expect(render("plain", "resolved", undefined, "tour")).not.toContain("?map=");
   });
 
   it("reads each bundle, its outline and each file once", () => {

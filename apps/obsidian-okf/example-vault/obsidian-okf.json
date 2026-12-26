@@ -1,0 +1,9 @@
+{
+  "exclude": ["Templates"],
+  "types": {
+    "folders": { "Beds": "Bed" }
+  },
+  "maps": {
+    "files": ["Garden.md"]
+  }
+}

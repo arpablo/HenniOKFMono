@@ -40,6 +40,36 @@ On 2026-12-06:
     example, on a framework that further converters share. Built in steps;
     the first is determination KL, the second KM, the third KN,
     the fourth KP.
+145. **A JSON file in a vault of Obsidian sets its conversion** (2026-12-26).
+    It stands at the root of the vault and names the mapping of types (one
+    not named stays), the type of a note without one (`Concept` by
+    default), the type by folder, the property with the last change (the
+    time of the file by default), the folders left out, the notes that
+    become maps (by folder, type or path), and whether all notes are
+    converted or only marked ones, where a folder can be the mark. All
+    properties of a note stand under `x-origin-properties`. Determination KR.
+146. **The file of a vault sets description, provenance and the `index.md`
+    too** (2026-12-26). It names what the description is and how the fields
+    of the provenance are filled. An `index.md` is made where there is none.
+    One of the vault that has properties becomes a page of another name,
+    with a property that tells later what it was; its name can be set. One
+    setting gives all these pages one type, such as `OKF-Map`. Determination KS.
+147. **The order of a map comes from its links** (2026-12-26). A note of a
+    vault that is a map becomes one as it is written, and the links on the
+    page give the order. The viewer no longer reads the first list only,
+    and it shows the headings between the lists. Determination KT.
+148. **A link stays in the map it is read in** (2026-12-26). The rules for
+    maps hold for every map, be it one nested list or a text with several
+    lists: it sets the order of reading. A link to a page the map holds
+    leads to its place in the map. Only a link to another page leaves it.
+    Determination KU.
+149. **A converter for tables in CSV files** (2026-12-26). It stands on the
+    framework like that for Obsidian, with a JSON file for the mapping of
+    the columns. The example is the software list of a company, in English,
+    in the repository of the examples. Each row becomes a page, the category
+    its folder and a group in a map, the owner and the date of the review its
+    provenance, and a retired tool is deprecated with a link to its successor.
+    Determination KV.
 
 ## Determined by Claude, confirmed
 
@@ -293,7 +323,7 @@ On 2026-12-08, confirmed with decision 47:
   of one bundle can use. What Obsidian adds is replaced in place, the rest
   of a text stays byte for byte. The title is the property `title`, else
   the name of the note. A key of OKF counts only in the shape OKF asks for,
-  every other property becomes `x-obsidian-...`. An embedded note that
+  every other property became `x-obsidian-...` until decision 145. An embedded note that
   stands alone becomes an embed of the viewer, more than the spec asked
   for. What a reader of Obsidian does not see stays out: comments, notes
   with `publish: false`, and attachments that no published note links. No
@@ -301,3 +331,66 @@ On 2026-12-08, confirmed with decision 47:
   property `okf-id`, since Obsidian edits no nested ones; the command
   `ids` writes it, only with `--write`, keeps the time of the file, and
   gives a copy an id of its own.
+- **KR. How the file of a vault is read** (2026-12-26, unconfirmed).
+  Decision 145. The file is `obsidian-okf.json`, visible, since hidden
+  files of a source are not read. All notes are converted unless it says
+  `marked`. A map comes before the type of the note, that before its
+  innermost folder, that before the default. The time of the last change is
+  `generated.at`, since `timestamp` is a legacy key in OKF 0.3. It needs an
+  actor, so the converter names itself without `--author`, which replaces
+  that part of KP. A date without a zone is UTC, so that every computer
+  gives the same bundle. The key for other names of types is `types.rename`,
+  not `map`, which would be taken for the maps. A mistake in the file ends the conversion, because
+  a misspelled `exclude` would publish what it should keep out; a place
+  that does not exist is only a message. Keys with `x-` stay in the front
+  matter beside `x-origin-properties`, since extensions read them there. The
+  text of a map stays as it is in the vault (decision 147). The
+  command `ids` follows the file too.
+- **KT. Which links of a map count** (2026-12-26, unconfirmed). Decision
+  147, in `packages/okf/src/maps.ts`, for every bundle. All lists at the top
+  level that link something of the bundle follow each other. An entry that
+  begins with a link is that page, as before; one that begins with other
+  text stands for each link in it. Links in the text count only when no list
+  links anything, so that an introduction does not disturb the order. Groups
+  are entries without a page, as folders without `index.md` already are, so
+  the contents, the breadcrumb and MCP show them without a change. They come
+  from headings, from paragraphs that are bold as a whole, from items with
+  only text above nested links, and from text with a colon before links. A
+  single heading over everything is no group, so that the maps of
+  `examples/` stay as they were. This replaces the first list of FE. The version of the index rises, so that existing maps are read anew.
+- **KU. Which links stay in a map** (2026-12-26, unconfirmed). Decision 148.
+  `readAlong()` of `@okfmono/okf-index/view` puts `?map=` on the address of
+  each page the map holds, so the links of the text, the embeds, the hazards,
+  the related pages and the details follow at once. The graph and the search
+  do not. The page of a map leads into that map, while its own contents show
+  the folders. A map named in the address of a page it does not hold is
+  ignored.
+- **KS. An `index.md` of a vault, and its provenance** (2026-12-26,
+  unconfirmed). Decision 146. An `index.md` without properties stays the
+  index, keeps its text and gets the links it lacks. This replaces the part
+  of KP in which every `index.md` became a page. The property is
+  `x-origin-index: true` by default and must start with `x-`, since any
+  other key is a finding. A type stands in the file as
+  OKF spells it, so a map is `OKF-Map`, without a short form (the user, the
+  same day). `index.type` comes
+  before the type of the note. Its description
+  stands beside its folder in the list above, and that of the root for the
+  bundle. An index gets no concept id. In the provenance nothing is guessed:
+  a name becomes an actor only through `actors`, a review without a date and
+  a status without a place in OKF are left out with a message, and a
+  successor counts only with `deprecated`. A key the note already has in the
+  form of OKF comes before the configuration.
+- **KV. How a table becomes a bundle** (2026-12-26, unconfirmed). Decision
+  149, `apps/csv-okf`. A source is a folder with the table and `csv-okf.json`,
+  because the framework opens folders and repositories. One table is one
+  bundle. The keys are those of `obsidian-okf.json` where they mean the same,
+  with columns in place of properties, and the cells of a row stand under
+  `x-origin-properties` too. A column the table lacks ends the conversion. A
+  cell with several values is split only in columns for links, tags, actors
+  and sources. A row with more cells than columns is left out, since a
+  missing quote moves its values. The text of a page is Markdown, every other
+  cell plain text. A page is named by its title, so that a new row moves no
+  other page. Dates are ISO only, since 03/04/2026 has two readings. The
+  reader of CSV is of its own, about a hundred lines, without a new
+  dependency. The small validators of the two configurations are written
+  twice until a third converter needs them.
