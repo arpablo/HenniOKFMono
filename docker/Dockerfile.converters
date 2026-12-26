@@ -33,7 +33,9 @@ COPY packages/okf-sources/package.json packages/okf-sources/
 COPY packages/okf-producer/package.json packages/okf-producer/
 COPY apps/csv-okf/package.json apps/csv-okf/
 COPY apps/obsidian-okf/package.json apps/obsidian-okf/
-RUN npm ci --omit=dev --workspace=apps/csv-okf --workspace=apps/obsidian-okf \
+# Without install scripts, as .npmrc says: better-sqlite3 brings its binary,
+# but npm would call node-gyp for it, and the slim image has no Python.
+RUN npm ci --ignore-scripts --omit=dev --workspace=apps/csv-okf --workspace=apps/obsidian-okf \
  && npm cache clean --force
 
 # Node.js runs the TypeScript as it is, so there is no build step.
