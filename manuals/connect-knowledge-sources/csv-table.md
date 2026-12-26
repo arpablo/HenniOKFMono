@@ -3,7 +3,7 @@ type: Guide
 title: Bring in a CSV file
 description: Turn a table into a bundle with a page for each row, and say with a small file which column is the title, the folder, a link or the review.
 tags: [csv, converters, sources]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T12:50:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T13:45:00Z" }
 ---
 
 # What you get
@@ -73,7 +73,8 @@ used, with its line in the table. Your table is not changed.
 
 To connect the result with a viewer, run `npm run csv -- serve --source <folder>`
 as a service, or give `publish` the address of a Git repository. Both work as
-described for [Obsidian](obsidian-vault.md#run-it-as-a-service).
+described for [Obsidian](obsidian-vault.md#run-it-as-a-service). In Docker,
+[a service of the Compose files](converters-in-docker.md#for-a-table) does it.
 
 # All keys
 

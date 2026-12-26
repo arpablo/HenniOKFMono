@@ -1,6 +1,10 @@
 # Update Log
 
 ## 2026-12-26
+* **Update**: the bundle has a part for administrators and one for developers. [OKF as an interface](okf-as-an-interface.md) introduces both, and the maps [For administrators](for-administrators.md) and [For developers](for-developers.md) lead through them.
+* **Create**: [Connect a converter](connect-a-converter.md) and [Keep a converter running](keep-a-converter-running.md) for administrators.
+* **Create**: [Make better pages](better-pages.md), [Test a converter](test-a-converter.md), [Prepare a converter for Docker](converter-for-docker.md) and [The framework for converters](converter-reference.md) for developers.
+* **Update**: the example of [Write a service](write-a-service.md) reads the address it listens on from `HOST`.
 * **Create**: [Converters in Docker](converters-in-docker.md) shows how to run the converters as services of the Compose files.
 * **Create**: [Bring in a CSV file](csv-table.md) shows the converter for tables and every key of the file `csv-okf.json`.
 * **Create**: [The file obsidian-okf.json](obsidian-configuration.md) describes every key of the file that sets how a vault is converted, and how links between notes are resolved.

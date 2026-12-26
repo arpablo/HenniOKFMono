@@ -3,7 +3,7 @@ type: Guide
 title: Bring in an Obsidian vault
 description: Run the converter for Obsidian as a service or into a repository, decide what stays private, set types and maps, and give notes lasting ids.
 tags: [obsidian, converters, sources]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T11:50:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T13:45:00Z" }
 ---
 
 # Before you start
@@ -80,7 +80,8 @@ release it under **Visibility of bundles**.
 
 The service answers only programs on the same computer. For others, set a
 token in the variable `OKF_PRODUCER_TOKEN` and add `--host 0.0.0.0`. Put
-HTTPS in front of it when it leaves your own network.
+HTTPS in front of it when it leaves your own network. In Docker,
+[a service of the Compose files](converters-in-docker.md) does all of this.
 
 # Write into a Git repository
 
