@@ -88,6 +88,9 @@
   index over the one in use, which stopped the release 0.2.0 only on
   Windows. `test-support/open-index.ts` now refuses this on every system.
   Call `closeIndex()` before `buildIndex()` on the same file.
+
+## 2026-12-26. Tests that start Vitest
+
 - **A test that reads the output of Vitest** strips the colours first
   (`stripVTControlCharacters`): Vitest writes them into a pipe as soon as
   `CI` is set, but not when an agent runs it, so the test is green in an
