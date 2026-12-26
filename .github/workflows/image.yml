@@ -7,6 +7,10 @@
 # The image of the converters, ghcr.io/<owner>/okf-converters, is made the
 # same way in a job of its own, for amd64 and arm64: it has no build step,
 # so emulating the other processor takes little time.
+#
+# Started by hand on another branch, it builds and checks both images the
+# same way and publishes nothing. Do that for a change of the images, since
+# "Check" does not build them.
 name: Image
 
 on:
@@ -78,7 +82,7 @@ jobs:
           context: .
           file: docker/Dockerfile
           platforms: linux/amd64
-          push: true
+          push: ${{ github.ref == 'refs/heads/main' }}
           build-args: |
             VERSION=${{ steps.version.outputs.version }}
             COMMIT=${{ steps.version.outputs.commit }}
@@ -136,7 +140,7 @@ jobs:
           context: .
           file: docker/Dockerfile.converters
           platforms: linux/amd64,linux/arm64
-          push: true
+          push: ${{ github.ref == 'refs/heads/main' }}
           tags: |
             ${{ steps.version.outputs.image }}:latest
             ${{ steps.version.outputs.image }}:${{ steps.version.outputs.commit }}
