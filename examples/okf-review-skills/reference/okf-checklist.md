@@ -3,10 +3,10 @@ type: Reference
 title: Checklist of OKF 0.3
 description: What to check in a bundle against the Open Knowledge Format 0.3, in the order of a review, with the finding code and severity of each check and whether it decides conformance.
 tags: [reference, okf, conformance, checklist]
-generated: { by: claude-code/2.1.356, at: "2026-12-23T08:45:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T12:30:00Z" }
 x-okf-scp:
   id: urn:uuid:968d8998-d4ae-4bb3-9caf-5449d2ad1f20
-  revision: 3
+  revision: 4
 ---
 
 # Checklist of OKF 0.3
@@ -129,8 +129,8 @@ it knows embeds. None of these findings decides conformance.
 
 | Check | Code | Severity |
 | --- | --- | --- |
-| The body of a concept of the type `OKF-Map` holds a list. | `map-empty` | warning |
-| Every item of that list begins with a link to a concept, a folder or a map of the bundle. | `map-entry` | warning |
+| The body of a concept of the type `OKF-Map` links pages of the bundle. | `map-empty` | warning |
+| Every item of its lists has a link or items with links below it, and a link at its start leads to a concept, a folder or a map of the bundle. | `map-entry` | warning |
 | Following the maps a map links never leads back to it. | `map-cycle` | warning |
 
 A concept of the type `OKF-Hazard` is a safety message. Its block

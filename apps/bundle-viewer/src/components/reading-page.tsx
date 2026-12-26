@@ -18,7 +18,9 @@ import {
   pageHref,
   pageLink,
   pageNavigation,
+  readAlong,
   tableOfContents,
+  treeSequence,
 } from "@okfmono/okf-index/view";
 import { hazardConcepts, pageHazards } from "@okfmono/okf-index/hazards";
 import { bundleMaps, mapTree } from "@okfmono/okf-index/maps";
@@ -87,7 +89,7 @@ import type { Reading } from "../lib/reading";
  * page, the choice of maps, and the folders it stands in at the head of the breadcrumb. Trust and staleness are computed now, never stored.
  */
 export function ReadingPage({
-  reading,
+  reading: prepared,
   folders,
   comments,
   copyComments = [],
@@ -122,8 +124,8 @@ export function ReadingPage({
   locale: Locale;
   t: Texts;
 }) {
-  if (!reading) notFound();
-  const { bundle, page, view, now, embedded } = reading;
+  if (!prepared) notFound();
+  const { bundle, page, now, embedded } = prepared;
   const slug = bundle.slug;
   // Only the numbers: the findings themselves stand on the page of the bundle.
   const onPage = countPageFindings(page, now);
@@ -138,16 +140,38 @@ export function ReadingPage({
     );
   // The contents: the folders, or a map (a concept of the type OKF-Map).
   const maps = bundleMaps(slug);
-  const chosen = map ? (maps.find((m) => m.route === map) ?? null) : null;
-  const tree = chosen ? mapTree(slug, chosen.pageId) : treeOf(view.outline);
+  const named = map ? (maps.find((m) => m.route === map) ?? null) : null;
+  const namedTree = named ? mapTree(slug, named.pageId) : [];
+  // A page the map does not hold has no place in it, so the folders show where it stands.
+  const chosen = named && treeSequence(namedTree).includes(page.pageId) ? named : null;
+  const tree = chosen ? namedTree : treeOf(prepared.view.outline);
   const query = chosen ? mapQuery(chosen.route) : "";
-  const nav = pageNavigation(view, page.pageId, tree, query);
+  const nav = pageNavigation(prepared.view, page.pageId, tree, query);
   const toc = tableOfContents(
-    view,
+    prepared.view,
     tree,
     page.pageId,
     (p) => outlineSuffix(markersOf(p, bundle.usesTrust, now), t),
     query,
+  );
+  // Every link of the page stays in the map as long as the map holds its
+  // target. The page of a map leads into that map.
+  const own = maps.find((m) => m.pageId === page.pageId);
+  const view = chosen
+    ? readAlong(prepared.view, tree, query)
+    : own
+      ? readAlong(prepared.view, mapTree(slug, own.pageId), mapQuery(own.route))
+      : prepared.view;
+  const reading: Reading = {
+    ...prepared,
+    view,
+    viewOf: (other) => (other === slug ? view : prepared.viewOf(other)),
+  };
+  const inMap = new Map(
+    [...(view.along?.pages ?? [])].flatMap((id) => {
+      const p = view.byId.get(id);
+      return p ? [[pageAddress(slug, p.route), pageLink(view, id)!.href] as const] : [];
+    }),
   );
   const source = reading.sourceOf(page);
   const lookup: Lookup = {
@@ -211,7 +235,10 @@ export function ReadingPage({
 
   const r = t.reading;
   const copies = page.scp ? conceptCopies(slug, page.pageId) : null;
-  const placeHref = (p: { bundle: string; route: string }) => pageAddress(p.bundle, p.route);
+  const placeHref = (p: { bundle: string; route: string }) => {
+    const href = pageAddress(p.bundle, p.route);
+    return inMap.get(href) ?? href;
+  };
 
   const details = (
     <>
@@ -434,7 +461,7 @@ export function ReadingPage({
             <ul className="mt-3 list-disc space-y-1 pl-5">
               {hazardOf.map((c) => (
                 <li key={`${c.bundle}/${c.pageId}`}>
-                  <Link href={pageAddress(c.bundle, c.route)} className="okf-link">
+                  <Link href={placeHref(c)} className="okf-link">
                     {c.title}
                   </Link>
                   {c.bundle !== slug && (
@@ -450,7 +477,10 @@ export function ReadingPage({
             </ul>
           </section>
         )}
-        <RelatedPages pages={related} t={t} />
+        <RelatedPages
+          pages={related.map((p) => ({ ...p, href: inMap.get(p.href) ?? p.href }))}
+          t={t}
+        />
         <PageNeighbours navigation={nav} t={t} />
         {comments}
       </article>

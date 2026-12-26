@@ -1,4 +1,8 @@
 # Update Log
 
+## 2026-12-26
+* **Create**: [The file obsidian-okf.json](obsidian-configuration.md) describes every key of the file that sets how a vault is converted, and how links between notes are resolved.
+* **Update**: [Bring in an Obsidian vault](obsidian-vault.md) shows a short example of it.
+
 ## 2026-12-25
 * **Create**: the bundle with [OKF as an interface](okf-as-an-interface.md), [Bring in an Obsidian vault](obsidian-vault.md), [Write a service](write-a-service.md), [Write a converter](write-a-converter.md) and [The interface](the-interface.md).

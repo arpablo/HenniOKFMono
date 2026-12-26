@@ -3,10 +3,10 @@ type: Specification
 title: Overview
 description: "How the OKF Viewer recognises a map, a skill, a plugin and a hazard by the type of a page, what such a page needs, and how the types go together with the OKF Structured Concept Profile."
 tags: [extensions, types, overview]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T14:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T12:30:00Z" }
 x-okf-scp:
   id: urn:uuid:6e0f3b1a-7c52-4d19-a8e4-2b5d9c7f1a36
-  revision: 3
+  revision: 4
 ---
 
 # How a type is recognised
@@ -63,8 +63,8 @@ it gets the finding `scp-role-retired`, and its `type` decides.
 
 | Code | Severity | When |
 | --- | --- | --- |
-| `map-empty` | warning | a map has no list in its body |
-| `map-entry` | warning | a list item of a map does not begin with a link, or its link leads out of the bundle |
+| `map-empty` | warning | a map links nothing of the bundle |
+| `map-entry` | warning | a list item of a map has no link and none below it, or the link it begins with leads out of the bundle |
 | `map-cycle` | warning | following the maps that a map links leads back to it |
 | `hazard-level` | warning | a hazard states no level, or one that is none of the four |
 | `hazard-image` | warning | an image of a hazard leads to no file of the bundle |

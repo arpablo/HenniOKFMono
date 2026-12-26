@@ -15,6 +15,7 @@ them into OKF, and this bundle shows how to build it.
 
 * [OKF as an interface](okf-as-an-interface.md) - The idea, and which of four ways fits your source.
 * [Bring in an Obsidian vault](obsidian-vault.md) - Use the converter that comes with the source code.
+* [The file obsidian-okf.json](obsidian-configuration.md) - Every key that says how a vault is converted, each with an example.
 * [Write a service](write-a-service.md) - A complete web service in one file, without any package.
 * [Write a converter](write-a-converter.md) - Turn a table into a bundle with the framework of the repository.
 * [The interface](the-interface.md) - Every field, rule and limit for those who build a service.

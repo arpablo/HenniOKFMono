@@ -9,7 +9,7 @@ The garden lies behind the house. Three beds, one shed, one tap.
 
 - [[Raised bed]] stands next to the tap.
 - [[Herb spiral|The spiral]] catches the most sun.
-- What grows where: [[Tomato#Place]], [[Basil]], [[Mint]].
+- [[Tomato#Place]] tells what grows where, with [[Basil]] and [[Mint]].
 
 > [!tip] Water in the morning
 > The soil is cool then, see [[Watering]].

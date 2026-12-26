@@ -3,7 +3,7 @@ type: Guide
 title: Maps
 description: Reading a bundle along a path of its own, such as the first cup of espresso.
 tags: [guests, maps, extensions]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T12:30:00Z" }
 ---
 
 # Another way through a bundle
@@ -12,8 +12,9 @@ The table of contents follows the folders of a bundle. That is great for
 looking things up, and not always the best order for learning. A **map**
 offers another order.
 
-A map is a page of the type `OKF-Map`. Its text is a list of links,
-nested where the map has chapters. A reading path for the first cup of
+A map is a page of the type `OKF-Map`. The links in its lists give the order,
+from the top of the page to the bottom, nested where the map has chapters.
+Headings between the lists divide the contents into groups. A reading path for the first cup of
 espresso is a typical example. A bundle can hold any number of maps.
 
 # Reading along a map
@@ -24,8 +25,12 @@ map, and the table of contents, the breadcrumb and **Previous** and
 
 ![A page read along the map "Your first espresso"](../images/map-contents.png)
 
-Choose **Folders** to go back to the normal contents. A link in the text
-of a page also leads back to the folders.
+A link in the text of a page keeps you in the map when the map holds the page
+it leads to. You jump to its place in the map and read on from there. A link to
+any other page leaves the map, and the contents show the folders again.
+
+To leave the map yourself, choose the name of the bundle above the title. Its
+start page leads to the folders and to every map.
 
 # When the maps are missing
 

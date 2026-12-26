@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Bring in an Obsidian vault
-description: Run the converter for Obsidian as a service or into a repository, decide what stays private, and give notes lasting ids.
+description: Run the converter for Obsidian as a service or into a repository, decide what stays private, set types and maps, and give notes lasting ids.
 tags: [obsidian, converters, sources]
-generated: { by: claude-code/2.1.358, at: "2026-12-25T16:20:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T11:50:00Z" }
 ---
 
 # Before you start
@@ -19,14 +19,44 @@ npm ci
 
 # Decide what others may see
 
-**Every note goes into the bundle unless you say otherwise.** You have three
+**Every note goes into the bundle unless you say otherwise.** You have four
 ways to keep something out.
 
 - Give a note the property `publish: false`.
-- Leave out a whole folder with `--exclude`, such as `--exclude Journal`.
+- Leave out a whole folder with `--exclude`, such as `--exclude Journal`, or
+  under `exclude` in the file `obsidian-okf.json`.
+- Convert only notes that carry a mark. The next section shows how.
 - Put a remark between `%%` signs. The converter removes it.
 
 An attachment goes along only when a published note links it.
+
+Links such as `[[Tomato]]` need no path. The converter finds the note in any
+folder, as [Links between notes](obsidian-configuration.md#links-between-notes)
+explains with examples.
+
+# Say how the vault is converted
+
+Put a file named `obsidian-okf.json` into the root of the vault. It holds what
+should be the same on every run. This one leaves out the templates, gives
+the notes of a folder a type and turns old index pages into maps.
+
+```json
+{
+  "exclude": ["Templates"],
+  "types": {
+    "folders": { "Journal": "Journalentry" }
+  },
+  "modified": ["updated"],
+  "index": { "type": "OKF-Map" }
+}
+```
+
+The file can also convert marked notes only, rename types, choose the
+description and fill the provenance. [The file obsidian-okf.json](obsidian-configuration.md)
+describes every key with an example.
+
+Each page keeps all properties of its note, and readers can see them. Look
+through your properties before you publish.
 
 # Try it into an empty folder
 
