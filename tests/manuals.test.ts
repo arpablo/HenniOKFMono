@@ -64,7 +64,7 @@ const BUNDLES = [
   {
     dir: "manuals/connect-knowledge-sources",
     title: "Connect Your Knowledge Sources",
-    pages: 6,
+    pages: 12,
     license: "Apache-2.0",
   },
 ];

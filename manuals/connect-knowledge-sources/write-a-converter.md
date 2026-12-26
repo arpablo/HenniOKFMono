@@ -3,7 +3,7 @@ type: Tutorial
 title: Write a converter
 description: Turn a table of terms into a bundle with the package okf-producer, then run it as a service or into a repository.
 tags: [tutorial, converters, packages]
-generated: { by: claude-code/2.1.358, at: "2026-12-25T16:20:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T13:45:00Z" }
 ---
 
 # What you build
@@ -112,4 +112,14 @@ folder of a repository. `--source` may be the address of a Git repository too.
 - **Name what you leave out.** A reader of the bundle cannot see what is
   missing.
 
-A larger example is the converter for Obsidian in `apps/obsidian-okf`.
+# Go on from here
+
+- [Make better pages](better-pages.md) adds folders, links, pictures and
+  provenance.
+- [Test a converter](test-a-converter.md) finds mistakes before your readers
+  do.
+- [Prepare a converter for Docker](converter-for-docker.md) puts it into an image.
+- [The framework for converters](converter-reference.md) lists every field and
+  option.
+
+The converters in `apps/csv-okf` and `apps/obsidian-okf` are larger examples.

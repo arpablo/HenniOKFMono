@@ -3,7 +3,7 @@ type: Tutorial
 title: Write a service
 description: A web service in one file that delivers a folder as a bundle, checked and connected step by step.
 tags: [tutorial, sources, http]
-generated: { by: claude-code/2.1.358, at: "2026-12-25T16:20:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T13:45:00Z" }
 ---
 
 # What you build
@@ -49,6 +49,7 @@ import path from "node:path";
 
 const FOLDER = path.resolve("notes");
 const PORT = Number(process.env.PORT ?? 3390);
+const HOST = process.env.HOST ?? "127.0.0.1";
 const TOKEN = process.env.NOTES_TOKEN;
 
 const sha256 = (content) => createHash("sha256").update(content).digest("hex");
@@ -91,8 +92,8 @@ const server = http.createServer((request, response) => {
   response.writeHead(200).end(fs.readFileSync(path.join(FOLDER, file.path)));
 });
 
-server.listen(PORT, "127.0.0.1", () => {
-  console.log(`http://127.0.0.1:${server.address().port}/bundles`);
+server.listen(PORT, HOST, () => {
+  console.log(`http://${HOST}:${server.address().port}/bundles`);
 });
 ```
 
@@ -138,5 +139,9 @@ text of each page from it. Keep three rules in mind.
   last state. An empty list would remove every bundle.
 - **Set a token** as soon as others can reach the service. This one reads it
   from `NOTES_TOKEN`.
+
+The service answers only your own computer. `HOST=0.0.0.0` opens it for others,
+and [Prepare a converter for Docker](converter-for-docker.md#a-service-without-the-framework)
+puts it into a container.
 
 [The interface](the-interface.md) has every field and limit.

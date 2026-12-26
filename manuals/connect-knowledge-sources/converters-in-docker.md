@@ -3,7 +3,7 @@ type: Guide
 title: Converters in Docker
 description: Run the converters for Obsidian and for CSV files as services beside the viewer, with a mounted folder that is converted whenever it changes.
 tags: [docker, converters, admins, sources]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T13:35:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T13:45:00Z" }
 ---
 
 # What you get
@@ -124,6 +124,10 @@ Name both files when you start, with `-f compose.local.yml -f
 compose.override.yml`. On the VPS add `networks: [converters]` to the service,
 so that the viewer reaches it. Its address is
 `http://recipes:3390/okf/bundles`.
+
+A converter that someone else wrote is added the same way, with its own image
+and without the word `obsidian` in the command. Its author finds out in
+[Prepare a converter for Docker](converter-for-docker.md) how to make one.
 
 # A repository in place of a folder
 
