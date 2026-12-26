@@ -67,6 +67,7 @@ topic, and its row at the top of the list below.
 | --- | --- | --- |
 | 2026-12-26 | a repository of its own for the examples | [repository](status/repository.md) |
 | 2026-12-25 | a guide to sources of one's own | [documents](status/documents.md) |
+| 2026-12-26 | the converters as services in Docker | [operation](status/operation.md) |
 | 2026-12-25 | the current page in view in the contents | [reading](status/reading.md) |
 | 2026-12-26 | a series of six articles | [documents](status/documents.md) |
 | 2026-12-26 | a converter for CSV files | [library](status/library.md) |

@@ -10,6 +10,11 @@ The rules for entries and the list of all of them are in
     (2026-12-08): the backup runs on the VPS, a push brings a new state at
     once, and a page shows all types and leads to their concepts.
     Determinations DR, DS and DT.
+152. **The converters as services in Docker** (2026-12-26): both converters
+     can run as further services of the Compose files. They get a directory
+     mounted and convert it while it changes. The guide says how an admin
+     sets them up and how a developer prepares a converter for Docker.
+     Determination KY.
 
 ## Determined by Claude, confirmed
 
@@ -77,6 +82,20 @@ On 2026-12-08, confirmed with decision 47:
 
 ## Determined by Claude, unconfirmed
 
+- **KY. How the converters run in Docker** (2026-12-26, unconfirmed).
+  Decision 152. One image for all converters, `okf-converters` from
+  `docker/Dockerfile.converters`, whose first word chooses the converter.
+  It has no build step, since Node.js runs the TypeScript. The services
+  `obsidian` and `csv` stand in both Compose files behind profiles, so that
+  nothing changes for those who do not name them in `COMPOSE_PROFILES`. For
+  the same reason no variable of theirs is required. They mount the folder
+  read only, have no port on the host and share one token with the viewer,
+  `OKF_SOURCE_CONVERTERS`, which has to stand in `.env`, because Compose fills in
+  its files from there and not from `sources.env`. The admin adds the source
+  once by hand. The health check asks for the list of bundles as the viewer
+  does. Docker only shows it and restarts nothing for it. The
+  image is built for `amd64` and `arm64` also as `latest`. A converter of
+  one's own takes the image as its base.
 - **IO. Every setting in the backup** (2026-12-22, unconfirmed). Decision
   114. Both backups keep their own list of parts, because one is a shell
   script on the server and the other runs in the image; a test compares

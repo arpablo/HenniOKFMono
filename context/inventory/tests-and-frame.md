@@ -83,7 +83,7 @@
 | `tests/sources.test.ts` | from a list of sources to the index |
 | `apps/bundle-viewer/test/attention.test.ts` | what the overview of the settings reports, the note of the backup and when it is overdue (`src/lib/attention.ts`, `src/lib/backup.ts`) |
 | `tests/backup.test.ts` | the note of each run for the viewer; the backup service once, its restore, the archives kept while backups fail; the service and `docker/backup.sh` with the same parts and every settings file |
-| `tests/compose.test.ts` | the options in `docker/compose.local.yml` and `docker/compose.vps.yml`: one list in both, every variable of the page "Settings", valid with all switched on |
+| `tests/compose.test.ts` | the options in `docker/compose.local.yml` and `docker/compose.vps.yml`: one list in both, every variable of the page "Settings", valid with all switched on; the converters off by default, read only, the same in both |
 | `tests/styles.test.ts` | the style sheet compiled with the Tailwind CLI, also with fonts and variants |
 | `tests/load.test.ts` | the statements of an operation in a small and in a large bundle, and the synthetic library |
 | `tests/context.test.ts` | the lists of `context/` against their files, and every reference to a decision or determination |
@@ -139,6 +139,9 @@
 | `vps.env.example`, `sources.env.example` | the templates of `docker/.env` and `docker/sources.env` |
 | `compose.local.yml`, `local.env.example` | the viewer on one's own computer with Docker Desktop, and the template of its `.env` |
 | `check-image.sh` | starts a built image, asks it for pages, backs up and restores; for the workflows `image.yml` and `release.yml` |
+| `Dockerfile.converters`, `Dockerfile.converters.dockerignore` | the image of the converters, the base for a converter of one's own |
+| `converters/` | `run.sh`, which starts the converter that is named, and `health.mjs`, the health check of its service |
+| `check-converters.sh` | runs each converter of a built image on its example; for the same workflows |
 | `release-files.sh` | the zip file of a release with the Compose files, and the head of its notes |
 | `backup.sh` | the backup of the data directory, through cron |
 | `backup-loop.mjs` | the same as the service `backup` of `compose.vps.yml`, once at its start and then daily, or once with `--once`; old archives go only after a backup that succeeded |

@@ -34,6 +34,7 @@ Git writes it when it packs the code.
 | `okf-viewer-docker-<version>.zip` | the Compose files and the templates of their settings, with the image of this version |
 | Source code | for the installation with Node.js, attached by GitHub |
 | Image | `ghcr.io/<owner>/okf-bundle-viewer:<version>` and `:<major>.<minor>`, for `amd64` and `arm64` |
+| Image of the converters | `ghcr.io/<owner>/okf-converters` with the same tags |
 
 `latest` follows `main` (`image.yml`), for `amd64` only. The image of the
 released commit was built before the tag, so its version is still the one
@@ -49,6 +50,7 @@ moved on.
 | `long.yml` on Linux: browser tests in Firefox and WebKit, load test with 1,000, 5,000 and 50,000 pages | no | yes |
 | Image `amd64`: started, backup, restore | after the push to `main` | yes |
 | Image `arm64`: the same, on an ARM runner | no | yes |
+| Image of the converters: each one serves and converts its example | after the push to `main`, on `amd64` | yes, on both |
 
 `windows.yml` also runs by hand, for a change that may break Windows, and
 `long.yml` for a change to the layout, to the scripts in the browser or to
