@@ -4,6 +4,16 @@ What exists and since when, on the image, a VPS, backup, sync after a push.
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-26: the converters as services in Docker
+
+`docker/Dockerfile.converters` makes one image with the converters for
+Obsidian and for CSV files. `compose.local.yml` and `compose.vps.yml` hold a
+service for each, off until `COMPOSE_PROFILES` names it.
+`docker/check-converters.sh` runs the image on the examples, and the workflows
+"Image" and "Release" publish it as `ghcr.io/<owner>/okf-converters`.
+Decision 151, determination KX. Not there: the viewer does not add the source by
+itself, and one service converts one folder.
+
 ## 2026-12-22: the backup holds every setting
 
 `docker/backup.sh` and `docker/backup-loop.mjs` left out `visibility.json`,

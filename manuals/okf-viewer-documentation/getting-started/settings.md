@@ -3,7 +3,7 @@ type: Guide
 title: Settings
 description: Every variable of the viewer and of the Compose files, and what lies in the data directory.
 tags: [settings, environment, data-directory]
-generated: { by: claude-code/2.1.353, at: "2026-12-25T15:35:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T13:30:00Z" }
 ---
 
 # One list for everything
@@ -73,6 +73,12 @@ into `.env` or `sources.env` only.
 | `OKF_BACKUP_DIR` | where the daily backups go; `/srv/okf-bundle-viewer-backup` |
 | `TRAEFIK_NETWORK`, `TRAEFIK_ENTRYPOINT`, `TRAEFIK_CERTRESOLVER` | the names of Traefik; `traefik-proxy`, `websecure`, `letsencrypt` |
 | `ACME_EMAIL` | only for the Traefik of the repository |
+| `COMPOSE_PROFILES` | the converters that run beside the viewer, `obsidian`, `csv` or `obsidian,csv`; none by default |
+| `OKF_SOURCE_CONVERTERS` | the token between the viewer and these converters, a long random word of your own. It has to stand in `.env` |
+| `OKF_OBSIDIAN_DIR`, `OKF_CSV_DIR` | the folder with the vault, and the one with the table |
+| `OKF_OBSIDIAN_ID`, `OKF_CSV_ID` | the lasting names of the bundles; `notes`, `table` |
+| `OKF_OBSIDIAN_TITLE`, `OKF_CSV_TITLE` | their titles. `Notes` for the vault, and for the table the one of its `csv-okf.json` |
+| `OKF_CONVERTERS_IMAGE`, `OKF_CONVERTERS_PULL_POLICY` | the image of the converters, and `never` for one you built yourself |
 
 # The library file
 

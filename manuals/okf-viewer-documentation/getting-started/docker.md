@@ -3,7 +3,7 @@ type: Guide
 title: Running it with Docker
 description: The Docker image, one command on your own computer, and a server on the internet behind Traefik.
 tags: [installation, docker, traefik, server]
-generated: { by: claude-code/2.1.353, at: "2026-12-24T11:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T13:30:00Z" }
 ---
 
 # The image
@@ -80,6 +80,13 @@ With an image of your own, built in a clone of the repository with
 and `OKF_PULL_POLICY=never`. A computer with Apple silicon needs this for
 the newest state of the code, because `latest` is built for `amd64` only.
 The images of the releases run on both.
+
+# With a converter beside it
+
+Both Compose files hold two optional services that turn an Obsidian vault or a
+table in a CSV file into a bundle while you work on it. They are off
+until you name them in `.env`. The bundle "Connect Your Knowledge Sources"
+shows every step on its page "Converters in Docker".
 
 # On a server on the internet
 
