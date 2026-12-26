@@ -38,7 +38,7 @@ The image brings three seeds for the library, chosen with `OKF_LIBRARY`.
 | --- | --- |
 | `/app/seed/library.json` (the default) | nothing, the admin adds sources |
 | `/app/examples/library.json` | the example bundles and the documentation, from the image |
-| `/app/examples/library-github.json` | the same, fetched from the public repository on GitHub |
+| `/app/examples/library-github.json` | more example bundles and the documentation, fetched from two public repositories on GitHub |
 
 # On your own computer
 

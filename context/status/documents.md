@@ -8,7 +8,7 @@ The newest state stands first. The list of all entries is in
 
 `manuals/connect-knowledge-sources` has a part for admins, from the first try of
 a converter to its operation, and one for developers, with a second example, tests,
-Docker and a reference. Decision 152, determination KY. Not tried: the unit
+Docker and a reference. Decision 153, determination KZ. Not tried: the unit
 for systemd on a running server, and publishing an image for two processors.
 
 ## 2026-12-26: a series of six articles

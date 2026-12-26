@@ -97,11 +97,11 @@ The rules for entries and the list of all of them are in
     Obsidian and the JSON file, says that this is a first version without
     Canvas and dynamic lists, and shows useful applications. Detail pages
     go with it. Determination KW.
-152. **The guide to knowledge sources serves admins and developers**
+153. **The guide to knowledge sources serves admins and developers**
     (2026-12-26). The user: the bundle "Connect Your Knowledge Sources"
     shows an admin how to bring in an existing converter and a developer how
     to write one, with "OKF as an interface" as the introduction. Docker
-    belongs into both parts. Determination KY.
+    belongs into both parts. Determination KZ.
 
 ## Determined by Claude, confirmed
 
@@ -333,8 +333,8 @@ On 2026-12-08, confirmed with decision 41:
   stand only as quoted code, and a test runs them. The documentation of the
   viewer stays the place for admins, `build-your-own-okf-app` the one for
   the functions of `okf-producer`.
-- **KY. How the guide serves admins and developers** (2026-12-26,
-  unconfirmed). Decision 152, on top of KQ. The two parts are headings in
+- **KZ. How the guide serves admins and developers** (2026-12-26,
+  unconfirmed). Decision 153, on top of KQ. The two parts are headings in
   the `index.md`, not folders, so that every page keeps its address and its
   comments. Two maps, `for-administrators.md` and `for-developers.md`, give
   each part contents of its own. The second example, a converter for recipes with folders,

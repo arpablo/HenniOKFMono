@@ -14,14 +14,14 @@ import { bundleFindings, listFindings, staleFindings } from "@okfmono/okf-index/
 import { setIndex } from "../test-support/helpers";
 
 /**
- * The example bundles under examples/: the four bundles of the OKF project,
- * the manuals of an espresso machine and of its variant, and copies of the
- * two that use the OKF Structured Concept Profile, and the German
- * translations of those copies, the four united in one bundle, and a
- * bundle of skills for reviewing bundles, which raises no finding at all.
+ * The example bundles under examples/, a selection of those in the
+ * repository HenniOKFExamples: two bundles of the OKF project, the manuals
+ * of an espresso machine and of its variant, copies of the two that use the
+ * OKF Structured Concept Profile, the German translation of the first copy,
+ * and a bundle of skills for reviewing bundles, which raises no finding at all.
  * Each is read with the reading core as an
  * application would; none carries an extension key `x-…` but the map
- * `x-okf-scp` of the profile in the copies and translations. The bundles
+ * `x-okf-scp` of the profile in the copies and the translation. The bundles
  * `faulty-…` under faulty-examples/ break the rules on purpose, so that the findings can be seen
  * in the viewer; each raises the findings its pages name.
  */
@@ -30,18 +30,13 @@ const EXAMPLES = fileURLToPath(new URL("../examples", import.meta.url));
 const FAULTY_EXAMPLES = fileURLToPath(new URL("../faulty-examples", import.meta.url));
 const BUNDLES = [
   "okf-acme-retail",
-  "okf-ga4",
   "okf-stackoverflow",
-  "okf-crypto-bitcoin",
   "fina-s1",
   "fina-s2",
   "fina-s1-scp",
   "fina-s2-scp",
   "fina-s1-scp-de",
-  "fina-s2-scp-de",
-  "fina-scp-combined",
   "okf-review-skills",
-  "my-virtual-gallery",
 ];
 /** The bundles that break OKF or the profile on purpose. */
 const FAULTY = [
@@ -56,11 +51,8 @@ const PROFILED = [
   ["fina-s1-scp", "fina-s1"],
   ["fina-s2-scp", "fina-s2"],
 ] as const;
-/** The German translations of the copies, each with the bundle it translates. */
-const TRANSLATED = [
-  ["fina-s1-scp-de", "fina-s1-scp"],
-  ["fina-s2-scp-de", "fina-s2-scp"],
-] as const;
+/** The German translation of a copy, with the bundle it translates. */
+const TRANSLATED = [["fina-s1-scp-de", "fina-s1-scp"]] as const;
 const PROFILE_KEY = "x-okf-scp";
 
 /** The directory of an example bundle, faulty or not. */
@@ -295,7 +287,7 @@ describe("the copies with the Structured Concept Profile", () => {
   });
 });
 
-describe("the German translations of the copies", () => {
+describe("the German translation of a copy", () => {
   it.each(TRANSLATED)("%s has the files and the images of %s", (de, en) => {
     expect(filesOf(de)).toEqual(filesOf(en));
     for (const file of filesOf(en).filter((f) => !f.endsWith(".md"))) {
@@ -322,28 +314,8 @@ describe("the German translations of the copies", () => {
     },
   );
 
-  it("share a text exactly where the two German manuals share a concept id", () => {
-    const s1 = frontMatters("fina-s1-scp-de");
-    const s2 = frontMatters("fina-s2-scp-de");
-    const id = (data: Record<string, unknown> | undefined) =>
-      (data?.[PROFILE_KEY] as { id?: string } | undefined)?.id;
-    for (const [file, data] of s1) {
-      if (file === "index.md" || !data.type) continue;
-      const same =
-        text(path.join(EXAMPLES, "fina-s1-scp-de", file)) ===
-        text(path.join(EXAMPLES, "fina-s2-scp-de", file));
-      expect(id(data) === id(s2.get(file)), file).toBe(same);
-    }
-  });
-
   it("raise no finding across bundles together with the English copies", () => {
-    const names = [
-      "fina-s1-scp",
-      "fina-s2-scp",
-      "fina-s1-scp-de",
-      "fina-s2-scp-de",
-      "fina-scp-combined",
-    ];
+    const names = ["fina-s1-scp", "fina-s2-scp", "fina-s1-scp-de"];
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "okfmono-translations-"));
     const done = setIndex(
       dir,
@@ -370,79 +342,8 @@ describe("the German translations of the copies", () => {
       done();
       fs.rmSync(dir, { recursive: true, force: true });
     }
-    // Building the index of five bundles takes about five seconds on a CI runner.
+    // Building the index of the bundles takes a few seconds on a CI runner.
   }, 30_000);
-});
-
-/** The four bundles in `fina-scp-combined`: each folder, with the bundle it holds and its language. */
-const COMBINED = [
-  ["fina-s1", "fina-s1-scp", null],
-  ["fina-s2", "fina-s2-scp", null],
-  ["fina-s1-de", "fina-s1-scp-de", "de"],
-  ["fina-s2-de", "fina-s2-scp-de", "de"],
-] as const;
-
-describe("the four bundles with the profile in one bundle", () => {
-  const combined = frontMatters("fina-scp-combined");
-
-  it.each(COMBINED)(
-    "%s holds the pages of %s with the same text, id and revision",
-    (folder, origin, lang) => {
-      const first = folder.replace("s2", "s1");
-      for (const [file, data] of frontMatters(origin)) {
-        if (file === "index.md" || !data.type) continue;
-        const here = combined.get(`${folder}/${file}`);
-        const at = here ? folder : first;
-        const page = here ?? combined.get(`${first}/${file}`);
-        expect(page, file).toBeDefined();
-        expect(text(path.join(EXAMPLES, "fina-scp-combined", at, file)), file).toBe(
-          text(path.join(EXAMPLES, origin, file)),
-        );
-        const block = data[PROFILE_KEY] as Record<string, unknown>;
-        expect(page?.[PROFILE_KEY], file).toEqual(lang ? { ...block, lang } : block);
-      }
-    },
-  );
-
-  it("holds each page that is the same for both machines only once", () => {
-    const s2 = frontMatters("fina-s2-scp");
-    for (const [file, data] of frontMatters("fina-s1-scp")) {
-      if (file === "index.md" || !data.type) continue;
-      const id = (d: Record<string, unknown> | undefined) =>
-        (d?.[PROFILE_KEY] as { id?: string } | undefined)?.id;
-      const shared = id(data) === id(s2.get(file));
-      expect(combined.has(`fina-s2/${file}`), file).toBe(!shared);
-      expect(combined.has(`fina-s2-de/${file}`), file).toBe(!shared);
-    }
-  });
-
-  it("has one map for each former bundle, the German maps translating the English", () => {
-    const maps = [...combined]
-      .filter(([, d]) => extensionType(d.type) === "map")
-      .map(([file, d]) => [file, d[PROFILE_KEY] as Record<string, unknown>] as const);
-    const own = maps.filter(([file]) => file.startsWith("maps/"));
-    expect(own.map(([file]) => file).sort()).toEqual([
-      "maps/fina-s1-de.md",
-      "maps/fina-s1.md",
-      "maps/fina-s2-de.md",
-      "maps/fina-s2.md",
-    ]);
-    const block = (file: string) => own.find(([f]) => f === file)?.[1];
-    expect(block("maps/fina-s1-de.md")).toEqual({ ...block("maps/fina-s1.md"), lang: "de" });
-    expect(block("maps/fina-s2-de.md")).toEqual({ ...block("maps/fina-s2.md"), lang: "de" });
-  });
-
-  it("raises no finding of the profile, only the links of the Fina S2 to shared pages", () => {
-    const bundle = readBundle(path.join(EXAMPLES, "fina-scp-combined"), "fina-scp-combined", {
-      readers: [scpReader],
-    });
-    expect(bundle.maps.length).toBe(6);
-    const other = bundle.findings.filter(
-      (f) => !(f.code === "link-broken" && /^fina-s2(-de)?\//.test(f.file ?? "")),
-    );
-    expect(other).toEqual([]);
-    expect(bundle.findings.length).toBe(34);
-  });
 });
 
 /** The codes of the findings of a bundle read alone, each once and sorted. */

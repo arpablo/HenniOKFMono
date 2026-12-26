@@ -14,7 +14,7 @@
     {
       "id": "okf-project",
       "name": "The OKF project",
-      "bundles": ["okf-acme-retail", "okf-ga4", "okf-stackoverflow", "okf-crypto-bitcoin"]
+      "bundles": ["okf-acme-retail", "okf-stackoverflow"]
     },
     {
       "id": "okf-samples",
@@ -24,19 +24,7 @@
     {
       "id": "scp-samples",
       "name": "SCP Samples",
-      "bundles": [
-        "fina-s1-scp",
-        "fina-s2-scp",
-        "fina-s1-scp-de",
-        "fina-s2-scp-de",
-        "fina-scp-combined",
-        "okf-review-skills"
-      ]
-    },
-    {
-      "id": "art",
-      "name": "Art",
-      "bundles": ["my-virtual-gallery"]
+      "bundles": ["fina-s1-scp", "fina-s2-scp", "fina-s1-scp-de", "okf-review-skills"]
     },
     {
       "id": "faulty-bundles",

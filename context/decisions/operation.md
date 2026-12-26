@@ -10,11 +10,11 @@ The rules for entries and the list of all of them are in
     (2026-12-08): the backup runs on the VPS, a push brings a new state at
     once, and a page shows all types and leads to their concepts.
     Determinations DR, DS and DT.
-151. **The converters as services in Docker** (2026-12-26): both converters
+152. **The converters as services in Docker** (2026-12-26): both converters
      can run as further services of the Compose files. They get a directory
      mounted and convert it while it changes. The guide says how an admin
      sets them up and how a developer prepares a converter for Docker.
-     Determination KX.
+     Determination KY.
 
 ## Determined by Claude, confirmed
 
@@ -82,8 +82,8 @@ On 2026-12-08, confirmed with decision 47:
 
 ## Determined by Claude, unconfirmed
 
-- **KX. How the converters run in Docker** (2026-12-26, unconfirmed).
-  Decision 151. One image for all converters, `okf-converters` from
+- **KY. How the converters run in Docker** (2026-12-26, unconfirmed).
+  Decision 152. One image for all converters, `okf-converters` from
   `docker/Dockerfile.converters`, whose first word chooses the converter.
   It has no build step, since Node.js runs the TypeScript. The services
   `obsidian` and `csv` stand in both Compose files behind profiles, so that

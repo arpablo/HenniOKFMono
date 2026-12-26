@@ -2,8 +2,7 @@
 
 ## The bundles of the OKF project
 
-The folders `okf-acme-retail/`, `okf-ga4/`, `okf-stackoverflow/` and
-`okf-crypto-bitcoin/` are copied from the Open Knowledge Format project,
+The folders `okf-acme-retail/` and `okf-stackoverflow/` are copied from the Open Knowledge Format project,
 https://github.com/open-knowledge-format/open-knowledge-format, commit
 `527e81a`, folder `bundles/`. They are licensed under the Apache License
 2.0; the full text is in [LICENSE-APACHE-2.0](LICENSE-APACHE-2.0).
@@ -11,9 +10,7 @@ https://github.com/open-knowledge-format/open-knowledge-format, commit
 | Folder here | Source folder |
 | --- | --- |
 | `okf-acme-retail/` | `bundles/acme_retail/` |
-| `okf-ga4/` | `bundles/ga4/` |
 | `okf-stackoverflow/` | `bundles/stackoverflow/` |
-| `okf-crypto-bitcoin/` | `bundles/crypto_bitcoin/` |
 
 Changes: the folders are renamed as shown; the generated visualisation
 files `viz.html` are left out; the extension key `x-acme-not` is removed
@@ -42,24 +39,8 @@ OKF Structured Concept Profile added to the front matter, " (SCP)" added
 to the title, a paragraph on the profile in the root `index.md` and an
 entry in the log. Everything else is unchanged.
 
-The folders `fina-s1-scp-de/` and `fina-s2-scp-de/` are German
-translations of `fina-s1-scp/` and `fina-s2-scp/`, under the same licence,
-made for this repository from the English text. Each page keeps the type,
-the concept id, the revision and the relations of its English page, the
-root declares the language `de`, and the images are the same. Pages the
-two manuals share have the same German text in both translations.
-
-The folder `fina-scp-combined/` unites `fina-s1-scp/`, `fina-s2-scp/`,
-`fina-s1-scp-de/` and `fina-s2-scp-de/` under the same licence. Each is a
-folder of it, and a page the two machines share stands only once, in the
-folder of the Fina S1. The texts and images of the pages are unchanged.
-The German pages carry the language `de` in the map `x-okf-scp`. The
-`index.md` files, the four maps in `maps/` and the log were written for
-this repository.
-
-## My Virtual Gallery
-
-The texts of `my-virtual-gallery` were written for this repository. Its
-134 images come from Wikimedia Commons, each under its own licence or in
-the public domain. The page `image-credits.md` of the bundle names the
-author, the licence and the source of every one.
+The folder `fina-s1-scp-de/` is the German translation of `fina-s1-scp/`,
+under the same licence, made for this repository from the English text.
+Each page keeps the type, the concept id, the revision and the relations of
+its English page, the root declares the language `de`, and the images are
+the same.

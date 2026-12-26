@@ -11,7 +11,7 @@ Obsidian and for CSV files. `compose.local.yml` and `compose.vps.yml` hold a
 service for each, off until `COMPOSE_PROFILES` names it.
 `docker/check-converters.sh` runs the image on the examples, and the workflows
 "Image" and "Release" publish it as `ghcr.io/<owner>/okf-converters`.
-Decision 151, determination KX. Not there: the viewer does not add the source by
+Decision 152, determination KY. Not there: the viewer does not add the source by
 itself, and one service converts one folder.
 
 ## 2026-12-22: the backup holds every setting
