@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-26
+* **Update**: [Bring in an Obsidian vault](obsidian-vault.md), [Bring in a CSV file](csv-table.md), [Converters in Docker](converters-in-docker.md) and [The framework for converters](converter-reference.md) show how a converter reads one folder and one branch of a Git repository, with `--source-path` and `--source-branch`.
 * **Update**: the bundle has a part for administrators and one for developers. [OKF as an interface](okf-as-an-interface.md) introduces both, and the maps [For administrators](for-administrators.md) and [For developers](for-developers.md) lead through them.
 * **Create**: [Connect a converter](connect-a-converter.md) and [Keep a converter running](keep-a-converter-running.md) for administrators.
 * **Create**: [Make better pages](better-pages.md), [Test a converter](test-a-converter.md), [Prepare a converter for Docker](converter-for-docker.md) and [The framework for converters](converter-reference.md) for developers.

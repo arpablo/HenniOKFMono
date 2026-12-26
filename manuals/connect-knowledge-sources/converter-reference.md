@@ -3,7 +3,7 @@ type: Reference
 title: The framework for converters
 description: What a converter gets and gives back, the rules for its files, the options and variables of its command line, and what the framework does by itself.
 tags: [reference, converters, packages]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T13:45:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T14:15:00Z" }
 ---
 
 # The converter
@@ -21,13 +21,15 @@ An object of the type `Converter` from `@okfmono/okf-producer/converter`.
 
 | Field | Meaning |
 | --- | --- |
-| `name` | the name of the folder or repository |
+| `name` | the name of the folder or repository. With `--source-path` the last folder of the path |
 | `files` | all files with `path`, `size` and `changedAt`, sorted by path |
 | `has(path)` | whether there is a file of this path |
 | `text(path)` | its content as text |
 | `copy(path)` | its content for a bundle, without reading it |
 
 - Paths use `/`, also on Windows.
+- With `--source-path` they start at this folder. A converter sees nothing
+  outside of it.
 - Hidden files, links and everything under `--exclude` are not in the list.
 - `changedAt` is the time of the file. In a Git repository it is the time of the
   last commit that changed it.
@@ -70,15 +72,17 @@ returns the exit code. `command` is how the help calls it.
 | Option | For | Meaning |
 | --- | --- | --- |
 | `--source` | both | a folder, or the `https://` address of a Git repository |
-| `--exclude` | both | a folder to leave out, more than once if needed |
+| `--source-path` | both | a folder in the source that is converted in place of the whole |
+| `--source-branch` | both | the branch or tag of a repository as the source, else its default branch |
+| `--exclude` | both | a folder to leave out, more than once if needed. It counts from `--source-path` |
 | `--author` | both | who wrote the source, such as `human:anna` |
 | `--id`, `--title` | both | the lasting name and the title of the bundle |
 | `--host` | `serve` | the address to listen on, `127.0.0.1` by default. Any other one needs a token |
 | `--port` | `serve` | 3390 by default |
 | `--format` | `serve` | `directory` by default, or `zip` |
 | `--target` | `publish` | a folder, or the address of a Git repository |
-| `--path` | `publish` | the folder in the target. Required for a repository |
-| `--branch` | `publish` | the branch, else the default branch of the repository |
+| `--path` | `publish` | the folder in the target, not in the source. Required for a repository |
+| `--branch` | `publish` | the branch of the target, else the default branch of the repository |
 
 | Variable | Token for |
 | --- | --- |
@@ -90,7 +94,8 @@ returns the exit code. `command` is how the help calls it.
 
 - The list of bundles stands at `/okf/bundles`.
 - Each request for the list looks at the source. It converts only when a file
-  has another size or time, or the repository another commit.
+  has another size or time, or the repository another commit. With
+  `--source-path` only a commit that changed this folder counts.
 - When a conversion takes longer than five seconds, the list answers with the
   state before. Without one it answers 503.
 - The last three versions of a bundle stay available, so a viewer that is

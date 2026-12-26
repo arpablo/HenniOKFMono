@@ -136,6 +136,80 @@ describe("opening a source", () => {
     expect(s.text("a.txt")).toBe("A2");
   });
 
+  it("takes one folder of a repository as the source", async () => {
+    // The brackets would be a pattern for Git, which also fits "notes a".
+    const sub = "other/notes [a]";
+    const r = repository({
+      [`${sub}/one.txt`]: "1",
+      [`${sub}/deep/two.txt`]: "2",
+      [`${sub}/drafts/x.txt`]: "X",
+      "other/notes a/no.txt": "N",
+      "root.txt": "R",
+    });
+    const push = () => git(r.clone, "push", "--quiet", "origin", "HEAD:main");
+    const first = git(r.clone, "rev-parse", "HEAD");
+    commit(r.clone, { "root.txt": "R2" }, "2026-02-02T00:00:00Z");
+    push();
+    const from = { source: r.url, schemes: SCHEMES, path: `/${sub}/` };
+    const s = await open(from);
+    expect(s.name).toBe("notes [a]");
+    expect(s.files.map((f) => [f.path, f.changedAt])).toEqual([
+      ["deep/two.txt", "2026-01-02T03:04:05.000Z"],
+      ["one.txt", "2026-01-02T03:04:05.000Z"],
+    ]);
+    expect(s.text("deep/two.txt")).toBe("2");
+    expect(s.version).toBe(first);
+    const [state] = fs.readdirSync(cache).filter((n) => n.startsWith("state-"));
+    expect(fs.readdirSync(path.join(cache, state, "other"))).toEqual(["notes [a]"]);
+
+    // A commit beside the folder is no change, one in it is, a deletion too.
+    commit(r.clone, { "other/notes a/no.txt": "N2" });
+    push();
+    expect((await open(from)).version).toBe(first);
+    fs.rmSync(path.join(r.clone, sub, "deep"), { recursive: true });
+    const second = commit(r.clone, { [`${sub}/one.txt`]: "1b" }, "2026-03-03T00:00:00Z");
+    push();
+    const next = await open(from);
+    expect(next.version).toBe(second);
+    expect(next.files).toMatchObject([
+      { path: "one.txt", changedAt: "2026-03-03T00:00:00.000Z" },
+    ]);
+    expect(s.text("one.txt")).toBe("1");
+
+    for (const path of ["other/none", "root.txt"]) {
+      await expect(open({ ...from, path })).rejects.toThrow(`holds no folder ${path}`);
+    }
+    await expect(open({ ...from, path: "../x" })).rejects.toThrow('without ".."');
+  });
+
+  it("takes a branch or a tag of a repository", async () => {
+    const r = repository({ "a.txt": "main" });
+    git(r.clone, "checkout", "--quiet", "-b", "next/one");
+    commit(r.clone, { "a.txt": "next" });
+    git(r.clone, "tag", "-a", "v1", "-m", "One");
+    git(r.clone, "push", "--quiet", "origin", "next/one", "v1");
+    // Written anew, as after a forced push.
+    git(r.clone, "commit", "--quiet", "--amend", "-m", "Other");
+    git(r.clone, "push", "--quiet", "--force", "origin", "next/one");
+    const from = { source: r.url, schemes: SCHEMES };
+    expect((await open(from)).text("a.txt")).toBe("main");
+    const tagged = await open({ ...from, ref: "v1" });
+    expect(tagged.text("a.txt")).toBe("next");
+    expect(tagged.version).toBe(git(r.clone, "rev-parse", "v1^{}"));
+    const branch = await open({ ...from, ref: "next/one" });
+    expect(branch.version).toBe(git(r.clone, "rev-parse", "HEAD"));
+    await expect(open({ ...from, ref: "none" })).rejects.toThrow('no branch or tag "none"');
+    await expect(open({ ...from, ref: "-x" })).rejects.toThrow("no name of a branch");
+  });
+
+  it("takes one folder of a directory as the source", async () => {
+    const s = await open({ path: "deep" });
+    expect([s.name, s.files.map((f) => f.path)]).toEqual(["deep", ["two.txt"]]);
+    await expect(open({ path: "none" })).rejects.toThrow("holds no folder none");
+    await expect(open({ path: "deep/../.." })).rejects.toThrow('without ".."');
+    await expect(open({ ref: "main" })).rejects.toThrow("Only a repository has a branch");
+  });
+
   it("reads the times out of what Git prints", () => {
     const log =
       "\x012026-01-02T00:00:00Z\0\nb.txt\0a.txt\0\0\x012025-01-01T00:00:00Z\0\na.txt\0";
@@ -456,6 +530,27 @@ describe("the command line of a converter", () => {
     expect(fs.readFileSync(path.join(target, "one.md"), "utf8")).toContain('by: "human:anna"');
   });
 
+  it("converts a folder and a branch of a repository", async () => {
+    const r = repository({ "root.txt": "R" });
+    git(r.clone, "checkout", "--quiet", "-b", "next");
+    commit(r.clone, { "in/notes/one.txt": "1" });
+    git(r.clone, "push", "--quiet", "origin", "next");
+    const target = tempDir("target");
+    const { code, text } = await run(
+      [
+        ...["publish", "--source", r.url, "--source-path", "in/notes"],
+        ...["--source-branch", "next", "--target", target],
+      ],
+      { schemes: SCHEMES },
+    );
+    expect(text).toContain("2 files changed.");
+    expect(code).toBe(0);
+    expect(fs.readdirSync(target).filter((n) => n.endsWith(".md"))).toEqual([
+      "index.md",
+      "one.md",
+    ]);
+  });
+
   it("serves until it is ended, for a check of the service", async () => {
     const end = new AbortController();
     const seen: string[] = [];
@@ -495,6 +590,16 @@ describe("the command line of a converter", () => {
     expect(inside).toMatchObject({
       code: 1,
       text: expect.stringContaining("lie in each other"),
+    });
+    // Beside the folder of the source, though inside of what holds it.
+    const beside = ["--source", source, "--source-path", "deep", "--target", `${source}/out`];
+    expect((await run(["publish", ...beside])).code).toBe(0);
+    const branch = await run(["serve", "--source", source, "--source-branch", "x"]);
+    const out = await run(["serve", "--source", source, "--source-path", "../x"]);
+    expect(out).toMatchObject({ code: 1, text: expect.stringContaining('without ".."') });
+    expect(branch).toMatchObject({
+      code: 2,
+      text: expect.stringContaining("needs a repository as the source"),
     });
     expect((await run(["--help"])).code).toBe(0);
   });

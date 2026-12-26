@@ -3,7 +3,7 @@ type: Tutorial
 title: Write a converter
 description: Turn a table of terms into a bundle with the package okf-producer, then run it as a service or into a repository.
 tags: [tutorial, converters, packages]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T13:45:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T14:15:00Z" }
 ---
 
 # What you build
@@ -94,7 +94,7 @@ node apps/glossary/main.mts publish --source <path>/terms --target https://<host
 ```
 
 The first starts a service for the viewer. The second makes a commit in a
-folder of a repository. `--source` may be the address of a Git repository too.
+folder of a repository. `--source` may be the address of a Git repository too, and `--source-path` one folder in it.
 `node apps/glossary/main.mts --help` lists all options.
 
 | Variable | Token for |

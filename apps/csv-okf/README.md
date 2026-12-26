@@ -15,7 +15,8 @@ npm run csv -- publish --source apps/csv-okf/example-table --target <empty-folde
 ```
 
 The source is always a folder or a Git repository, never the file itself. It
-holds the table and, beside it, the file `csv-okf.json`.
+holds the table and, beside it, the file `csv-okf.json`. When they lie in a
+folder of a repository, `--source-path` names it.
 
 `npm run csv -- serve --source <folder>` runs the converter as a web service
 instead. `npm run csv -- --help` lists all options, which are those of every

@@ -3,7 +3,7 @@ type: Guide
 title: Connect a converter
 description: The way of an existing converter into your library in six steps, from the first try in an empty folder to the release for readers.
 tags: [admins, converters, sources]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T13:45:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T14:15:00Z" }
 ---
 
 # What you need
@@ -81,6 +81,7 @@ Repeat steps 2 and 3 until you like what you see.
 | The viewer runs in Docker, and the source lies on the same computer | [a service in Docker](converters-in-docker.md) |
 | The viewer and the converter run on one computer without Docker | a service |
 | The source lies on a laptop, the viewer on a server | a Git repository |
+| The source lies in a folder of a Git repository | a service that [reads it from there](converters-in-docker.md#a-repository-in-place-of-a-folder) |
 | You want to see earlier states, or check each change before it goes out | a Git repository |
 | The converter runs on the server of the viewer, once a night | a folder |
 

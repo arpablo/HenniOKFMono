@@ -3,7 +3,7 @@ type: Guide
 title: Bring in an Obsidian vault
 description: Run the converter for Obsidian as a service or into a repository, decide what stays private, set types and maps, and give notes lasting ids.
 tags: [obsidian, converters, sources]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T13:45:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T14:15:00Z" }
 ---
 
 # Before you start
@@ -82,6 +82,20 @@ The service answers only programs on the same computer. For others, set a
 token in the variable `OKF_PRODUCER_TOKEN` and add `--host 0.0.0.0`. Put
 HTTPS in front of it when it leaves your own network. In Docker,
 [a service of the Compose files](converters-in-docker.md) does all of this.
+
+# Read the vault from a Git repository
+
+The source can be a repository in place of a folder. If the vault is only one
+folder in it, name this folder with `--source-path`.
+
+```bash
+npm run obsidian -- serve --source https://<host>/<owner>/<repository>.git --source-path notes/garden
+```
+
+The converter sees this folder alone, so `obsidian-okf.json` lies in it, and
+`--exclude` counts from there. A commit elsewhere in the repository changes
+nothing. `--source-branch` chooses a branch or a tag. The token for a private
+repository stands in `OKF_PRODUCER_SOURCE_TOKEN`.
 
 # Write into a Git repository
 
