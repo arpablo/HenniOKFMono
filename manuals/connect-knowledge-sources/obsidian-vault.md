@@ -30,6 +30,10 @@ ways to keep something out.
 
 An attachment goes along only when a published note links it.
 
+Links such as `[[Tomato]]` need no path. The converter finds the note in any
+folder, as [Links between notes](obsidian-configuration.md#links-between-notes)
+explains with examples.
+
 # Say how the vault is converted
 
 Put a file named `obsidian-okf.json` into the root of the vault. It holds what

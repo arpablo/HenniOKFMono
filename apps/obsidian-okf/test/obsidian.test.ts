@@ -100,6 +100,32 @@ describe("the links of a note", () => {
   });
 });
 
+describe("the links on the page of the manual", () => {
+  const manual = fs.readFileSync(
+    path.join(
+      import.meta.dirname,
+      "../../../manuals/connect-knowledge-sources/obsidian-configuration.md",
+    ),
+    "utf8",
+  );
+  const section = manual.split("# Links between notes")[1].split("\n# ")[0];
+  const rows = [...section.matchAll(/^\| `(.+?)` \| `(.+?)` \|/gm)].map((m) => [
+    m[1].replace("\\|", "|"),
+    m[2],
+  ]);
+  const paths = /```text\r?\n([\s\S]*?)```/.exec(section)![1].trim().split(/\r?\n/);
+
+  it("become what its table says", async () => {
+    expect(rows).toHaveLength(10);
+    const files = Object.fromEntries(paths.map((p) => [p, ""]));
+    files["Garden/Beds/Tomato.md"] = "## Watering";
+    files["Kitchen/Soup.md"] = rows.map(([from]) => from).join("\n\n");
+    files["obsidian-okf.json"] = JSON.stringify({ exclude: ["Private"] });
+    const r = await convert(files);
+    expect(r.page("Kitchen/Soup.md").body.trim()).toBe(rows.map(([, to]) => to).join("\n\n"));
+  });
+});
+
 describe("the text of a note", () => {
   it.each([
     ["a ==b c== d", "a **b c** d"],

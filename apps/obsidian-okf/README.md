@@ -184,7 +184,7 @@ converter names a map with several lists or none.
 | --- | --- |
 | properties | all of them stand under `x-origin-properties` with their names and values. Those OKF knows, and those starting with `x-`, stand in the front matter too |
 | a note without `type` | `type: Concept`, unless `obsidian-okf.json` says otherwise |
-| `[[Note]]`, `[[Note#Heading\|text]]` | a Markdown link to the page |
+| `[[Note]]`, `[[Note#Heading\|text]]` | a Markdown link with the path to the page. A name without a path is found in any folder. Of several notes with it the one in the root counts, then the one beside, then the one highest up |
 | a link to a note that is missing | its text, and a message |
 | `![[image.png]]` | an image. The size after the bar is lost |
 | `![[Note]]` on a line of its own | an embed of the viewer, elsewhere a link |

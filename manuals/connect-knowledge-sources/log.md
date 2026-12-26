@@ -1,7 +1,7 @@
 # Update Log
 
 ## 2026-12-26
-* **Create**: [The file obsidian-okf.json](obsidian-configuration.md) describes every key of the file that sets how a vault is converted.
+* **Create**: [The file obsidian-okf.json](obsidian-configuration.md) describes every key of the file that sets how a vault is converted, and how links between notes are resolved.
 * **Update**: [Bring in an Obsidian vault](obsidian-vault.md) shows a short example of it.
 
 ## 2026-12-25

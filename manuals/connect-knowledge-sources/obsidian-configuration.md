@@ -1,9 +1,9 @@
 ---
 type: Reference
 title: The file obsidian-okf.json
-description: Every key of the file that says how the converter for Obsidian turns a vault into a bundle, each with an example and its result.
+description: Every key of the file that says how the converter for Obsidian turns a vault into a bundle, each with an example, and how links between notes are resolved.
 tags: [reference, obsidian, converters]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T12:05:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T12:10:00Z" }
 ---
 
 # Where it lies
@@ -400,6 +400,64 @@ x-origin-properties:
 OKF knows `type`, so it stands at the top and once more below. It does not
 know `rating` and `aliases`, so they stand below only. Readers of the bundle
 can see all of them. Look through your properties before you publish.
+
+# Links between notes
+
+This needs no key either. A link in Obsidian often holds only the name of a
+note, such as `[[Tomato]]`, and no path. OKF needs the path. So the converter
+looks for the note in the whole vault and writes the path from the page with
+the link to the page it found.
+
+**Example.** The vault holds these files, and its file `obsidian-okf.json`
+leaves out the folder `Private`.
+
+```text
+Plan.md
+Garden/Basil.md
+Garden/Beds/Tomato.md
+Garden/Beds/bed.png
+Kitchen/Basil.md
+Kitchen/Plan.md
+Kitchen/Soup.md
+Private/Diary.md
+```
+
+The links stand in `Kitchen/Soup.md`.
+
+| In the vault | In the bundle | Why |
+| --- | --- | --- |
+| `[[Tomato]]` | `[Tomato](../Garden/Beds/Tomato.md)` | only one note has this name, so its folder does not matter |
+| `[[Tomato\|the red ones]]` | `[the red ones](../Garden/Beds/Tomato.md)` | the text after the bar is shown |
+| `[[Beds/Tomato]]` | `[Beds/Tomato](../Garden/Beds/Tomato.md)` | the end of a path is enough |
+| `[[Tomato#Watering]]` | `[Tomato > Watering](../Garden/Beds/Tomato.md#watering)` | the link leads to the heading |
+| `[[Basil]]` | `[Basil](Basil.md)` | two notes have this name, and the one in the same folder counts |
+| `[[Garden/Basil]]` | `[Garden/Basil](../Garden/Basil.md)` | the path names the other one |
+| `[[Plan]]` | `[Plan](../Plan.md)` | two notes have this name, and the one in the root of the vault counts |
+| `![[bed.png]]` | `![bed](../Garden/Beds/bed.png)` | images and other files are found in the same way |
+| `[[Diary]]` | `Diary` | the note stays out, so only the text is left |
+| `[[Pumpkin]]` | `Pumpkin` | there is no such note |
+
+**When several notes have the same name,** the converter takes the first it
+finds in this order.
+
+1. The note in the root of the vault.
+2. The note in the folder of the page with the link.
+3. The note with the fewest folders above it. Among equals the first in the
+   alphabet counts.
+
+The converter does not tell you that it had a choice. If a name occurs more
+than once, write the path into the link.
+
+Some more points help when a link does not lead where you expect.
+
+- The output names each link whose note or heading was not found.
+- A link to a single paragraph, such as `[[Tomato#^a1]]`, leads to the page.
+- `![[Tomato]]` on a line of its own shows the note within the page. Within a
+  sentence it becomes a link.
+- The converter looks for names of files, not for the property `aliases`. A
+  link such as `[[Tomato|Love apple]]` works, `[[Love apple]]` does not.
+- Links in the form of Markdown, such as `[Basil](../Garden/Basil.md)`, are
+  resolved in the same way.
 
 # All keys in one file
 
