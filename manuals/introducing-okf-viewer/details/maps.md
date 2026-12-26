@@ -3,7 +3,7 @@ type: Guide
 title: Maps
 description: How a page of the type OKF-Map offers another order through a bundle, such as a reading path for beginners.
 tags: [maps, navigation, extensions, okf-map]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T12:40:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T12:54:00Z" }
 ---
 
 # Another order
@@ -28,4 +28,4 @@ the page it leads to.
 When the admin switches maps off, a bundle offers only its folders as
 contents, and a map is an ordinary page with a list.
 
-Back to [part 5](../beyond-plain-okf.md).
+Back to [part 6](../beyond-plain-okf.md).

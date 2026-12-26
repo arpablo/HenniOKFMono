@@ -1,9 +1,9 @@
 ---
 type: Article
 title: "One Bundle Was Never Going to Be Enough"
-description: "Part 2 of 5. How the OKF Viewer grew from one bundle into a library, with sources on disk and in Git, folders, a search that knows where you are, and a graph."
+description: "Part 2 of 6. How the OKF Viewer grew from one bundle into a library, with sources on disk and in Git, folders, a search that knows where you are, and a graph."
 tags: [okf, library, sources, git, folders, search, graph, series]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T12:54:00Z" }
 ---
 
 ![A brushed steel shelf with a long row of steel binders with walnut handles, and two binders standing apart as a group of their own](images/photo-library.jpg)
@@ -19,7 +19,7 @@ start, another address, another browser tab.
 This article tells how the OKF Viewer became a library. And how a small
 question about a tag cloud ended up shaping the whole application.
 
-*This is part 2 of a series of five articles on the OKF Viewer. You can
+*This is part 2 of a series of six articles on the OKF Viewer. You can
 read it on its own. If you want the backstory, [part 1](from-obsidian-to-a-viewer.md)
 tells why I built a viewer for the Open Knowledge Format at all, and how
 it shows whether a page can be trusted.*
@@ -39,7 +39,8 @@ A source says where bundles live.
 A source can hold one bundle or a whole collection, with one bundle per
 subfolder. A Git source can point to a branch, a tag or a path inside the
 repository. So the twelve example bundles of this project come from one
-source, and a single manual from another.
+source, and a single manual from another. A fourth kind of source, a web
+service, joins in [part 3](okf-as-a-contract.md).
 
 ![The page Sources in the settings of the admin, with the directories of the library and the form for a Git repository](images/sources.png)
 
@@ -164,9 +165,8 @@ Thank you for staying with me through part 2. The viewer now held a whole
 library, kept itself current and let you find your way by folder, tag,
 type, search and graph.
 
-There was a catch I had ignored so far. Anyone who knew the address saw
-every bundle, and nobody could write a single word. Picture a colleague
-who finds a mistake in step three of a procedure. Where would they
-report it? In
-[part 3](roles-and-visibility.md) the library gets doors, keys and a way
-for readers to talk back, right at the paragraph they mean.
+Every bundle in it had one thing in common. Someone had written it in OKF.
+But most knowledge is not written that way. It sits in spreadsheets, in
+Obsidian and in tools whose owners have no plans to switch. In
+[part 3](okf-as-a-contract.md) it stays right there, and a table with
+three rows turns into pages with links, reviews and a trust badge.

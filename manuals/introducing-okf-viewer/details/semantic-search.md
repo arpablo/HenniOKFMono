@@ -3,7 +3,7 @@ type: Guide
 title: The semantic search
 description: How the OKF Viewer lets agents and readers search by meaning with a small embedding model on its own server, and how an admin switches it on.
 tags: [search, semantic, embeddings, rag, mcp]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T15:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T12:54:00Z" }
 ---
 
 # Words and meaning
@@ -48,4 +48,4 @@ The viewer fetches the model at its first start and computes the vectors
 in the background. The settings page shows how far it is. Until it is
 ready, both searches use the words alone.
 
-Back to [part 4](../agents-and-search.md).
+Back to [part 5](../agents-and-search.md).

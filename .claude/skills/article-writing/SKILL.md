@@ -34,8 +34,8 @@ bundle.
 - No artificial conclusion, no outlook. A section ends when its thought
   has been said. The one exception is the last section of an article,
   "Thank you for reading", a few plain sentences that thank the reader
-  for their time and turn to them (decision 102). In the series of five
-  it ends by teasing the next part, and part 5 looks ahead at the ideas
+  for their time and turn to them (decision 102). In the series of six
+  it ends by teasing the next part, and part 6 looks ahead at the ideas
   of the author (decision 103).
 - Plain and concrete. Show why something matters, do not assert it.
 

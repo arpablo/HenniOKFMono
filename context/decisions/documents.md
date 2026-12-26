@@ -89,6 +89,14 @@ The rules for entries and the list of all of them are in
     since 1500, their painters, museums and styles, free images on the pages
     and at least two maps, the history of painting and paintings as an
     investment. Determination KK.
+150. **An article on OKF as a contract** (2026-12-26). The user: after "One
+    Bundle Was Never Going to Be Enough" comes a new article on OKF as a
+    contract between producer and consumer. OKF need not be the format
+    people write in, a converter is enough. It uses the CSV file and the
+    Obsidian vault as examples, names their advantages, the complexity of
+    Obsidian and the JSON file, says that this is a first version without
+    Canvas and dynamic lists, and shows useful applications. Detail pages
+    go with it. Determination KW.
 
 ## Determined by Claude, confirmed
 
@@ -320,3 +328,11 @@ On 2026-12-08, confirmed with decision 41:
   stand only as quoted code, and a test runs them. The documentation of the
   viewer stays the place for admins, `build-your-own-okf-app` the one for
   the functions of `okf-producer`.
+- **KW. How the article on OKF as a contract is laid out** (2026-12-26,
+  unconfirmed). Decision 150. It is part 3 of six, "OKF Is a Contract. You
+  Don't Have to Write in It.", and the former parts 3 to 5 move up by one,
+  with their files unchanged. Four detail pages, on the contract, tables,
+  vaults and the control file. The examples are the software list of an
+  invented company and the vault on the Zettelkasten, both from
+  HenniOKFExamples. The exact keys stay in `connect-knowledge-sources`.
+  Part 2 ends by teasing the new part.

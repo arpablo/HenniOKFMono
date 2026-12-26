@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Sources and folders
-description: Where the OKF Viewer gets its bundles, directories and Git repositories on GitHub or Gitea, how it keeps them current, and how folders give a library its order.
+description: Where the OKF Viewer gets its bundles, directories, Git repositories on GitHub or Gitea and web services, how it keeps them current, and how folders give a library its order.
 tags: [sources, git, github, gitea, folders, library]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T12:54:00Z" }
 ---
 
 # The library
@@ -22,6 +22,7 @@ A [source](../glossary.md#source) tells the viewer where to find bundles.
 | a directory | in the library file on the server | read where it lies, nothing is copied |
 | a zip file | in the library file on the server | unpacked when it changed |
 | a Git repository | in the browser, under **Sources** | GitHub, Gitea or any other host over HTTPS |
+| a web service | in the browser, under **Sources** | asked for its bundles, such as a converter for a [table](csv-tables.md) or a [vault](obsidian-vaults.md) |
 
 A source holds one bundle, or a collection with one bundle per subfolder.
 A Git source can name a branch or a tag and a path inside the repository.

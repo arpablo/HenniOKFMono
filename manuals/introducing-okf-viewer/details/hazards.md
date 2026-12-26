@@ -3,7 +3,7 @@ type: Guide
 title: Hazards
 description: How a safety message is written once as a page of the type OKF-Hazard and shown as a box on every page it belongs to.
 tags: [hazards, safety, extensions, okf-hazard]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T12:54:00Z" }
 ---
 
 # A page with a level
@@ -42,4 +42,4 @@ that page only.
 When the admin switches hazards off, a hazard is an ordinary page and a
 block in the text shows as code.
 
-Back to [part 5](../beyond-plain-okf.md).
+Back to [part 6](../beyond-plain-okf.md).

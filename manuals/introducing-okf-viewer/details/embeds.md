@@ -3,7 +3,7 @@ type: Guide
 title: Embeds
 description: How a page takes in the text of another page of its bundle, so that a text is written once and shown wherever it is needed.
 tags: [embeds, extensions, reuse]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T12:54:00Z" }
 ---
 
 # One text, many places
@@ -36,4 +36,4 @@ The viewer sets in only pages of the same bundle, at most three levels
 deep, and never a page into itself. Anything else stays a link, and the
 findings of the bundle name it.
 
-Back to [part 5](../beyond-plain-okf.md).
+Back to [part 6](../beyond-plain-okf.md).
