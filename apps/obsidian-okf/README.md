@@ -46,6 +46,8 @@ before the first `--write`.
 | Option | For | Meaning |
 | --- | --- | --- |
 | `--source` | all | the vault, as a folder or as the `https://` address of a Git repository (`ids` takes only a folder) |
+| `--source-path` | `serve`, `publish` | the folder of the vault in the source, when it is not the whole |
+| `--source-branch` | `serve`, `publish` | the branch or tag of a repository as the source, else its default branch |
 | `--exclude` | all | a folder to leave out, such as `Templates`; more than once if needed |
 | `--title` | `serve`, `publish` | the title of the bundle, else the name of the vault |
 | `--id` | `serve`, `publish` | the lasting name of the bundle, else made from the name of the vault. Set it when the folder may be renamed |

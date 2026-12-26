@@ -192,6 +192,7 @@ repository is looked up here.
 | 151 | The example bundles have a repository of their own | [repository](decisions/repository.md) |
 | 152 | The converters as services in Docker | [operation](decisions/operation.md) |
 | 153 | The guide to knowledge sources serves admins and developers | [documents](decisions/documents.md) |
+| 154 | A converter reads one folder and one branch of a repository | [library](decisions/library.md) |
 
 ## Determined by Claude, confirmed
 
@@ -491,6 +492,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | KX | Which example bundles stay here | [repository](decisions/repository.md) |
 | KY | How the converters run in Docker | [operation](decisions/operation.md) |
 | KZ | How the guide serves admins and developers | [documents](decisions/documents.md) |
+| LA | How a folder of a repository becomes the source of a converter | [library](decisions/library.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

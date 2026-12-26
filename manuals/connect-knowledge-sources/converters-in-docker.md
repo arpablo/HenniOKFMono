@@ -3,7 +3,7 @@ type: Guide
 title: Converters in Docker
 description: Run the converters for Obsidian and for CSV files as services beside the viewer, with a mounted folder that is converted whenever it changes.
 tags: [docker, converters, admins, sources]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T13:45:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T14:15:00Z" }
 ---
 
 # What you get
@@ -142,6 +142,8 @@ services:
       - obsidian
       - serve
       - --source=https://<host>/<owner>/<repository>.git
+      - --source-path=notes/garden
+      - --source-branch=main
       - --host=0.0.0.0
       - --id=garden
       - --title=Garden notes
@@ -151,8 +153,19 @@ services:
     restart: unless-stopped
 ```
 
+`--source-path` names the folder of the vault in the repository. Its file
+`obsidian-okf.json` lies in this folder too. Leave the line out when the
+repository is the vault. Without `--source-branch` the default branch counts.
+
 `OKF_PRODUCER_SOURCE_TOKEN` is needed for a private repository only, and
 reading is enough for it.
+
+The converter looks at the repository whenever the viewer asks. It converts
+again only after a commit that changed the folder. Several services can read
+different folders of the same repository.
+
+A table works the same way, with `csv` in place of `obsidian` and the folder
+that holds the table and `csv-okf.json`.
 
 # What the services may do
 
@@ -173,6 +186,7 @@ says. It also names every note it left out.
 | "bind source path does not exist" | the folder in `.env` is wrong | correct the path. On Windows and macOS, Docker Desktop must be allowed to share it |
 | the container restarts again and again, and the log says "needs a token" | `OKF_SOURCE_CONVERTERS` is empty, or stands in `sources.env` only | set it in `.env` |
 | `unhealthy` | the service has nothing to deliver, such as for a mistake in `obsidian-okf.json` | read the log. The viewer keeps the last state until it is repaired |
+| the log says "The source holds no folder" | `--source-path` is not in the repository, or not on this branch | compare it with the repository. Upper and lower case count |
 | the log names a file with "EACCES" | the container reads as the user with the number 1000, who may not open it | on Linux, allow others to read the folder |
 | the viewer says 401 | the source has no token variable, or another one | enter `OKF_SOURCE_CONVERTERS` in the source |
 | the viewer says "not reachable" | the name in the address is not that of the service, or the converter does not run | compare both, and look at `ps` |

@@ -4,6 +4,12 @@ What exists and since when, on sources, folders, the library file and its seed, 
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-26: one folder of a repository as the source of a converter
+
+`--source-path` and `--source-branch` of every converter on
+`@okfmono/okf-producer`. Tried with a public repository on GitHub, for
+both converters and also in their image, not with a private one and its token. Decision 154, determination LA.
+
 ## 2026-12-26: a converter for CSV files
 
 `apps/csv-okf` turns a table into one bundle with a page per row (`npm run

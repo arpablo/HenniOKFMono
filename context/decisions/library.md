@@ -70,6 +70,10 @@ On 2026-12-06:
     its folder and a group in a map, the owner and the date of the review its
     provenance, and a retired tool is deprecated with a link to its successor.
     Determination KV.
+154. **A converter reads one folder and one branch of a repository**
+    (2026-12-26). The user wanted the converters to reach a path in a GitHub
+    repository, and said yes to `--source-path`, an option for the branch of
+    the source, both in the framework for every converter and in the guide.
 
 ## Determined by Claude, confirmed
 
@@ -394,3 +398,13 @@ On 2026-12-08, confirmed with decision 47:
   reader of CSV is of its own, about a hundred lines, without a new
   dependency. The small validators of the two configurations are written
   twice until a third converter needs them.
+- **LA. How a folder of a repository becomes the source of a converter**
+  (2026-12-26, unconfirmed). Decision 154. The options are `--source-path` and
+  `--source-branch`, since `--path` and `--branch` belong to the target. The
+  second takes a tag too. The path is the root for everything: the name of the
+  source, its configuration, `--exclude`. It works for a folder on the
+  computer as well. The last commit that changed the path is the version of
+  the source, so a commit elsewhere converts nothing. The whole history is
+  still fetched, but only what is new since the last look. The Compose
+  files keep their two services with a mounted folder, a repository is a
+  service of one's own in `compose.override.yml`.

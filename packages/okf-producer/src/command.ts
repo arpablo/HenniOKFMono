@@ -11,7 +11,7 @@ import { type Converter, ProducerError } from "./converter.ts";
 import { type Production, produce } from "./produce.ts";
 import { publish } from "./publish.ts";
 import { type ServeOptions, serve } from "./serve.ts";
-import { isAddress, openSource } from "./source.ts";
+import { isAddress, openSource, sourcePath } from "./source.ts";
 
 /**
  * The command line of a converter. Every converter gets the same two
@@ -32,11 +32,14 @@ export const TOKENS = {
 } as const;
 
 export function usage(command: string): string {
-  return `${command} serve --source <folder or repository>
+  return `${command} serve --source <folder or repository> [--source-path <folder in it>]
+    [--source-branch <branch or tag>]
     [--port 3390] [--host 127.0.0.1] [--format directory|zip]
-${command} publish --source <folder or repository> --target <folder or repository>
+${command} publish --source <folder or repository> [--source-path <folder in it>]
+    [--source-branch <branch or tag>] --target <folder or repository>
     [--path <folder in the target>] [--branch <branch>]
 
+--source-path converts one folder of the source, as if nothing else were there.
 Both take --exclude <folder>, more than once if needed, and --author <who wrote the source>,
 such as human:anna. --title names the bundle, and --id gives it a lasting name for its address
 (lowercase letters, digits and hyphens); without them the name of the source counts. A repository is an address starting with https://.
@@ -47,6 +50,8 @@ ${TOKENS.target} for the target, ${TOKENS.service} for those who read the servic
 
 const OPTIONS = {
   source: { type: "string" },
+  "source-path": { type: "string" },
+  "source-branch": { type: "string" },
   exclude: { type: "string", multiple: true },
   author: { type: "string" },
   id: { type: "string" },
@@ -158,16 +163,23 @@ export async function runConverter(
     isAddress(p) || /^[^/\\]+@[^/\\]+:/.test(p) ? p : path.resolve(cwd, p);
   const token = (name: string) => env[name]?.trim() || null;
   const source = place(values.source);
+  if (values["source-branch"] && path.isAbsolute(source)) {
+    return wrong("--source-branch needs a repository as the source.");
+  }
   const cache = fs.mkdtempSync(path.join(os.tmpdir(), "okf-producer-"));
   const open = () =>
     openSource({
       source,
+      path: values["source-path"],
+      ref: values["source-branch"],
       exclude: values.exclude,
       cache,
       token: token(TOKENS.source),
       schemes,
     });
   try {
+    // Before a service starts that could never deliver anything.
+    sourcePath(values["source-path"]);
     if (mode === "serve") {
       const access = token(TOKENS.service);
       const service: ServeOptions = {
@@ -193,7 +205,8 @@ export async function runConverter(
 
     const target = place(values.target!);
     if (!isAddress(source) && !isAddress(target)) {
-      if (overlap(source, path.join(target, values.path ?? ""))) {
+      const from = path.join(source, sourcePath(values["source-path"]));
+      if (overlap(from, path.join(target, values.path ?? ""))) {
         throw new ProducerError("The source and the target must not lie in each other.");
       }
     }
