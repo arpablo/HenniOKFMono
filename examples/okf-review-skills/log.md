@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-26
+* **Update**: the [checklist of OKF](reference/okf-checklist.md) and [The forms of a page](reference/page-forms.md) follow the new rule for maps, in which all lists of the page count.
+
 ## 2026-12-24
 * **Update**: the bundle has a cover image, a photo on [its start page](index.md).
 

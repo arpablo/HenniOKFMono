@@ -54,6 +54,10 @@ On 2026-12-06:
     One of the vault that has properties becomes a page of another name,
     with a property that tells later what it was; its name can be set. One
     setting gives all these pages one type, such as `OKF-Map`. Determination KS.
+147. **The order of a map comes from its links** (2026-12-26). A note of a
+    vault that is a map becomes one as it is written, and the links on the
+    page give the order. The viewer no longer reads the first list only,
+    and it shows the headings between the lists. Determination KT.
 
 ## Determined by Claude, confirmed
 
@@ -328,9 +332,20 @@ On 2026-12-08, confirmed with decision 47:
   a misspelled `exclude` would publish what it should keep out; a place
   that does not exist is only a message. Keys with `x-` stay in the front
   matter beside `x-origin-properties`, since extensions read them there. The
-  text of a map stays as it is in the vault, also where the viewer reads
-  only a part of it (the user, the same day); the converter says so. The
+  text of a map stays as it is in the vault (decision 147). The
   command `ids` follows the file too.
+- **KT. Which links of a map count** (2026-12-26, unconfirmed). Decision
+  147, in `packages/okf/src/maps.ts`, for every bundle. All lists at the top
+  level that link something of the bundle follow each other. An entry that
+  begins with a link is that page, as before; one that begins with other
+  text stands for each link in it. Links in the text count only when no list
+  links anything, so that an introduction does not disturb the order. Groups
+  are entries without a page, as folders without `index.md` already are, so
+  the contents, the breadcrumb and MCP show them without a change. They come
+  from headings, from paragraphs that are bold as a whole, from items with
+  only text above nested links, and from text with a colon before links. A
+  single heading over everything is no group, so that the maps of
+  `examples/` stay as they were. This replaces the first list of FE. The version of the index rises, so that existing maps are read anew.
 - **KS. An `index.md` of a vault, and its provenance** (2026-12-26,
   unconfirmed). Decision 146. An `index.md` without properties stays the
   index, keeps its text and gets the links it lacks. This replaces the part

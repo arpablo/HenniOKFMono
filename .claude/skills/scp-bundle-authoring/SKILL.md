@@ -122,11 +122,11 @@ The `type` of a concept marks them, in a bundle with or without the
 profile. Never write the key `role` of draft 0.1: it is reported as
 `scp-role-retired` and ignored.
 
-- **`type: OKF-Map`**: the structure is the first list of the body,
-  nested, each entry beginning with a link
+- **`type: OKF-Map`**: the structure is the lists of the body, one after
+  the other, nested, each entry beginning with a link
   (`* [Title](path.md) - optional description`). An entry may link a
-  folder, a concept or another map, without cycles. Exactly one list at
-  the top level. A bundle may hold any number of maps.
+  folder, a concept or another map, without cycles. Headings over the
+  lists become groups. A bundle may hold any number of maps.
 - **`type: OKF-Skill`**: the body holds instructions for an agent, the
   `description` says when to use it. A concept the body links travels
   with the skill as a reference, and so does a target of `requires`.

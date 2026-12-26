@@ -411,7 +411,7 @@ describe("the configuration of a vault", () => {
     ).toEqual(["OKF-Map", "OKF-Map", "Concept", "OKF-Map", "OKF-Map", "Concept"]);
   });
 
-  it("leaves the text of a map as it is, and says what a viewer does not read", async () => {
+  it("leaves the text of a map as it is", async () => {
     const files = {
       "one.md": "Intro\n\n- [[a]]\n  - [[b]]",
       "two.md": "## A\n\n- [[a]]\n\n## B\n\n- [[b]]",
@@ -425,10 +425,8 @@ describe("the configuration of a vault", () => {
       expect(r.page(f).data.type).toBe("OKF-Map");
       expect(r.page(f).body).toBe(plain.page(f).body);
     }
-    expect(r.messages).toEqual([
-      "none.md: is a map without a list, so a viewer finds no pages in it",
-      "two.md: is a map with 2 lists, of which a viewer reads the first only",
-    ]);
+    expect(r.messages).toEqual([]);
+    expect(await findingsOf(r.texts)).toEqual([]);
   });
 
   it.each([

@@ -3,10 +3,10 @@ type: Specification
 title: Maps
 description: "A map is a concept of the type OKF-Map. It holds the structure of the content of a bundle as a nested list of links to its concepts."
 tags: [extensions, maps, structure, navigation]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T08:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T12:30:00Z" }
 x-okf-scp:
   id: urn:uuid:9cc3cff2-8113-4bbb-8442-41b1b321b397
-  revision: 3
+  revision: 4
 ---
 
 # What a map is
@@ -47,9 +47,9 @@ tags: [table-of-contents]
 
 # The structure
 
-The structure is the **body** of the map: a Markdown list of links to
-concepts of the bundle, nested to show what stands below what, in the
-order in which they are read.
+The structure is the **body** of the map: Markdown lists of links to
+concepts of the bundle, nested to show what stands below what. The order
+of the links on the page is the order in which they are read.
 
 ```markdown
 # Operating manual
@@ -63,9 +63,18 @@ order in which they are read.
   * [Frothing milk](operation/frothing-milk.md)
 ```
 
-* An entry is a list item that begins with a link. The text of the link
+* An entry is a list item, which SHOULD begin with a link. The text of the link
   is the title the map gives the entry. Text after the link is a short
   description, as in an `index.md`.
+* A map MAY have several lists at its top level. Their entries follow each
+  other in the order of the page. A list that links nothing of the bundle
+  is part of the text.
+* A **group** is an entry without a page of its own. It has a title and
+  holds other entries. The next section says what makes one.
+* A list item that begins with other text and makes no group stands for
+  each link in it, in their order.
+* When no list links anything of the bundle, the links in the text are the
+  entries, each page once.
 * The links are ordinary links of OKF and resolve as OKF says, from the
   file of the map or, with a leading `/`, from the root. So every reader
   that does not know the type still shows the map as a page with
@@ -73,9 +82,47 @@ order in which they are read.
 * An entry MAY link a folder (`index.md`), a concept or **another map**.
   An entry that links a map stands for the structure of that map at this
   place, so that maps can be built from maps.
-* Text outside the first list, such as an introduction, is part of the
-  page but not of the structure. A map SHOULD have exactly one list at
-  its top level.
+* Text and links outside the lists, such as those of an introduction, are
+  part of the page but not of the structure when a list has entries.
+
+# Groups
+
+Headings divide a long map into parts, and a reader sees these parts in the
+contents too.
+
+```markdown
+## The kitchen garden
+
+**Vegetables**
+
+* [Tomato](tomato.md)
+* [Bean](bean.md)
+
+**Herbs**
+
+* [Basil](basil.md)
+
+## The orchard
+
+* Apples: [Boskoop](boskoop.md), [Elstar](elstar.md)
+```
+
+This map has the group "The kitchen garden" with the groups "Vegetables" and
+"Herbs", and the group "The orchard" with the group "Apples".
+
+* A heading over a list makes a group. A heading of a lower level makes a
+  group within it.
+* A paragraph that is bold as a whole makes a group too. It stands below the
+  heading before it.
+* A list item without a link makes a group of the items nested below it.
+* A list item whose text before its first link ends with a colon makes a
+  group of its links.
+* A heading that is a link to a page is an entry with that page, and the list
+  below it belongs to it.
+* A heading without entries below it is left out, and so is a single heading
+  over the whole map, such as its title.
+
+# Revisions
 
 In a bundle with the OKF Structured Concept Profile the structure is the
 meaning of the map. A producer raises its revision when it adds, removes,
@@ -87,8 +134,8 @@ alone.
 * It finds the maps of a bundle by their type and offers each of them as
   a navigation of the bundle beside the folders, as a card on the start
   page of the bundle.
-* It reads the structure from the first list of the body and resolves
-  each link.
+* It reads the structure from the links of the body and resolves each of
+  them.
 * It follows an entry that links a map into that map, once. An entry
   that leads back to a map it is already in is reported and not
   followed.
@@ -98,8 +145,8 @@ alone.
 
 | Code | Severity | When |
 | --- | --- | --- |
-| `map-empty` | warning | a map has no list in its body |
-| `map-entry` | warning | a list item of the structure does not begin with a link, or its link leads out of the bundle or to no concept, folder or map |
+| `map-empty` | warning | a map links nothing of the bundle |
+| `map-entry` | warning | a list item of the structure has no link and none below it, or the link it begins with leads out of the bundle or to no concept, folder or map |
 | `map-cycle` | warning | following the maps that a map links leads back to it |
 
 A link that leads to no file is the finding `link-broken` of OKF, as

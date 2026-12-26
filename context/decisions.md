@@ -185,6 +185,7 @@ repository is looked up here.
 | 144 | OKF is an interface: every producer can be a source | [library](decisions/library.md) |
 | 145 | A JSON file in a vault of Obsidian sets its conversion | [library](decisions/library.md) |
 | 146 | The file of a vault sets description, provenance and the `index.md` too | [library](decisions/library.md) |
+| 147 | The order of a map comes from its links | [library](decisions/library.md) |
 
 ## Determined by Claude, confirmed
 
@@ -477,6 +478,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | KQ | How the guide to sources of one's own is laid out | [documents](decisions/documents.md) |
 | KR | How the file of a vault is read | [library](decisions/library.md) |
 | KS | An `index.md` of a vault, and its provenance | [library](decisions/library.md) |
+| KT | Which links of a map count | [library](decisions/library.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

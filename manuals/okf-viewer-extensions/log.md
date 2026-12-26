@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-26
+* **Update**: [Maps](maps.md) says that all lists of a map count, that headings and bold lines over them make groups, and that the links of the text count when no list has any.
+
 ## 2026-12-20
 * **Update**: the bundle has a cover image, a photo on [its start page](index.md).
 

@@ -174,9 +174,10 @@ holds no properties. So the properties of an `index.md` of the vault decide.
 
 ### Maps
 
-The text of a map stays as it is in the vault. The viewer reads its structure
-from the first list of the page, in which each entry begins with a link. The
-converter names a map with several lists or none.
+The text of a map stays as it is in the vault. The viewer leads through its
+pages in the order of the links in its lists, and shows the headings and bold
+lines over them as groups. If no list has a link, the links
+in the text count.
 
 ## What becomes of a note
 

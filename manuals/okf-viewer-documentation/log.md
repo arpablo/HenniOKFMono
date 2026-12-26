@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-26
+* **Update**: a map leads through the links of all its lists, no longer of the first only, and shows the headings over them as groups. [Maps](guests/maps.md) says so.
+
 ## 2026-12-25
 * **Update**: the contents keep their place from page to page and show the current page. [Finding and reading](guests/reading.md) says so.
 * **Update**: a converter turns a vault of Obsidian into a bundle, as a web service or into a Git repository. [Compared with Obsidian](publishing/compared-with-obsidian.md) says how.

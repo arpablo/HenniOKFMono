@@ -3,7 +3,7 @@ type: Reference
 title: The file obsidian-okf.json
 description: Every key of the file that says how the converter for Obsidian turns a vault into a bundle, each with an example, and how links between notes are resolved.
 tags: [reference, obsidian, converters]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T12:10:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T12:30:00Z" }
 ---
 
 # Where it lies
@@ -162,16 +162,19 @@ Welcome to my garden.
 The map stays as you wrote it, only the links are those of OKF now. The viewer
 leads from Tomato to Herbs, with Basil and Mint below it.
 
-The viewer finds the way through a map in the first list of its page, and each
-entry of that list has to begin with a link. So keep these two points in mind
-when you write a map.
+The order of the links is the order of the way. These rules say which links
+count.
 
-- With several lists, such as one under each heading, the viewer follows only
-  the first. The converter names such a map. Put everything into one nested list
-  to have it all.
-- An entry such as `**Herbs:** [[Basil]]` begins with a word. Readers see it on
-  the page, but the viewer skips it on the way. The check of the bundle warns of
-  each.
+- All lists of the page count, one after the other. So a map may have a list
+  under each heading.
+- Headings and bold lines over a list become groups in the contents of the map.
+  So a map with `## Garden` and `**Herbs**` over its lists keeps its parts.
+- An entry may begin with a word and a colon. `**Herbs:** [[Basil]], [[Mint]]`
+  becomes the group "Herbs" with Basil and Mint.
+- An entry that begins with a link leads to that page only. Further links in the
+  same entry are part of its description.
+- Links outside of the lists, such as one in an introduction, count only when no
+  list has a link.
 
 # The last change
 
@@ -369,8 +372,7 @@ And this is the new `Herbs/index.md`:
 - `index.type` replaces the type `Overview`. The old one stays under
   `x-origin-properties`.
 - `x-origin-index: true` tells you later that this page was an `index.md`.
-- The text stays as it is. A page without a list becomes a map without a way, so
-  give it one or leave `index.type` out.
+- The text stays as it is, and its links give the order of the way.
 
 # What stays of the properties
 

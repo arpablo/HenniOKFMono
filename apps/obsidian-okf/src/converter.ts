@@ -1,6 +1,5 @@
 import path from "node:path";
 import yaml from "js-yaml";
-import { extensionType } from "@okfmono/okf/extension-types";
 import { bodyFacts, bodyWithoutTitle, parseBody } from "@okfmono/okf/markdown";
 import { slugify } from "@okfmono/okf/slug";
 import {
@@ -111,13 +110,6 @@ function indexes(
   return files;
 }
 
-/** Names what a viewer will not find in a map, which it reads from the first list of its page. */
-function checkMap(body: string, report: (text: string) => void): void {
-  const lists = parseBody(body).children.filter((n) => n.type === "list").length;
-  if (lists === 0) report("is a map without a list, so a viewer finds no pages in it");
-  if (lists > 1) report(`is a map with ${lists} lists, of which a viewer reads the first only`);
-}
-
 /** The first heading of a text when it stands at its start, as the title of an index. */
 function headingAtStart(body: string): string | null {
   const [first] = parseBody(body).children;
@@ -193,7 +185,6 @@ export const obsidian: Converter = {
         if (twin) report(`has the same okf-id as ${twin}, perhaps as a copy of it`, note.path);
         else ids.set(urnKey(concept), note.path);
       }
-      if (extensionType(data.type) === "map") checkMap(body, reportHere);
       files[note.file] = pageText(data, body);
       pages.set(note.file, {
         title: titleOf(note),
