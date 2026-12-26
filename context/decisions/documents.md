@@ -315,7 +315,7 @@ On 2026-12-08, confirmed with decision 41:
 - **KQ. How the guide to sources of one's own is laid out** (2026-12-25,
   unconfirmed). Decision 144, its fifth step. The bundle is
   `manuals/connect-knowledge-sources`, in English like the others, five
-  pages without folders. The service uses no package, so that it can be
+  pages without folders (six since 2026-12-26, with the file of a vault). The service uses no package, so that it can be
   carried over to another language, the converter uses the framework. Both
   stand only as quoted code, and a test runs them. The documentation of the
   viewer stays the place for admins, `build-your-own-okf-app` the one for

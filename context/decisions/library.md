@@ -53,7 +53,7 @@ On 2026-12-06:
     of the provenance are filled. An `index.md` is made where there is none.
     One of the vault that has properties becomes a page of another name,
     with a property that tells later what it was; its name can be set. One
-    setting gives all these pages the type of a map. Determination KS.
+    setting gives all these pages one type, such as `OKF-Map`. Determination KS.
 
 ## Determined by Claude, confirmed
 
@@ -335,7 +335,9 @@ On 2026-12-08, confirmed with decision 47:
   index, keeps its text and gets the links it lacks. This replaces the part
   of KP in which every `index.md` became a page. The property is
   `x-origin-index: true` by default and must start with `x-`, since any
-  other key is a finding. `"map"` stands for `OKF-Map`. `index.type` comes
+  other key is a finding. A type stands in the file as
+  OKF spells it, so a map is `OKF-Map`, without a short form (the user, the
+  same day). `index.type` comes
   before the type of the note. A former index that is a map and links
   nothing lists its folder, so that the map is not empty. Its description
   stands beside its folder in the list above, and that of the root for the

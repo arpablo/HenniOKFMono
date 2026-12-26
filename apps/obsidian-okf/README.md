@@ -98,7 +98,7 @@ defaults. This one shows all keys.
   "index": {
     "name": "About {folder}",
     "mark": { "x-origin-index": true },
-    "type": "map"
+    "type": "OKF-Map"
   }
 }
 ```
@@ -170,7 +170,7 @@ holds no properties. So the properties of an `index.md` of the vault decide.
 | --- | --- | --- |
 | `index.name` | `"index-note"` | the name of the new page. `{folder}` stands for the name of its folder |
 | `index.mark` | `{ "x-origin-index": true }` | a property with its value that every such page gets, so that you can find them later. Its name starts with `x-`, as OKF asks of keys of one's own |
-| `index.type` | none | one type for all these pages, whatever type they had. `"map"` makes them maps (`OKF-Map`). Without it the usual rules for types count |
+| `index.type` | none | one type for all these pages, whatever type they had. `"OKF-Map"` makes them maps of the viewer. Without it the usual rules for types count |
 
 A map of this kind that links no note lists its folder instead.
 

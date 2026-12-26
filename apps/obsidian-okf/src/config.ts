@@ -135,9 +135,6 @@ function wantedValues(value: unknown, name: string): Record<string, unknown> {
 const isMarkValue = (v: unknown): v is string | number | boolean =>
   isText(v) || typeof v === "number" || typeof v === "boolean";
 
-/** The type of a page; `map` is short for the type a viewer knows as a map. */
-const typeNamed = (type: string) => (keyOf(type) === "map" ? EXTENSION_TYPES.map : type);
-
 function actor(value: unknown, name: string): string {
   if (!isText(value) || parseActor(value.trim()).form === "malformed") {
     return fail(`"${name}" needs an actor of OKF, such as human:anna or team:docs.`);
@@ -270,7 +267,7 @@ export function parseConfig(text: string): Config {
     index: {
       name: pageName.trim(),
       mark: { key: markKey, value: markValue },
-      type: index.type === undefined ? null : typeNamed(index.type.trim()),
+      type: index.type === undefined ? null : index.type.trim(),
     },
   };
   const { tags, folders } = config.marks;

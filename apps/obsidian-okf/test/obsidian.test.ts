@@ -9,6 +9,7 @@ import { publish } from "@okfmono/okf-producer/publish";
 import { serve } from "@okfmono/okf-producer/serve";
 import { openSource } from "@okfmono/okf-producer/source";
 import { loadSource } from "@okfmono/okf-sources/load";
+import { PROVENANCE_LISTS, parseConfig } from "../src/config.ts";
 import { obsidian } from "../src/converter.ts";
 import { idsCommand, withId } from "../src/ids.ts";
 import { cleanUp, tempDir, writeFiles } from "../../../test-support/helpers";
@@ -597,7 +598,11 @@ generated: { by: "human:own", at: "2026-01-01T00:00:00Z" }
     });
 
     it("gives all these pages one type, a name and a mark of one's own", async () => {
-      const index = { type: "map", name: "About {folder}", mark: { "x-kind": "former index" } };
+      const index = {
+        type: "OKF-Map",
+        name: "About {folder}",
+        mark: { "x-kind": "former index" },
+      };
       const r = await withConfig({ index, types: { map: { Overview: "Survey" } } }, files);
       const about = Object.keys(r.texts).filter((f) => /(^|\/)About /.test(f));
       expect(about).toHaveLength(3);
@@ -626,6 +631,28 @@ generated: { by: "human:own", at: "2026-01-01T00:00:00Z" }
       expect(lines.join("\n")).toContain("b/index.md");
       expect(lines.join("\n")).not.toContain("d/index.md");
     });
+  });
+
+  it.each([
+    "apps/obsidian-okf/README.md",
+    "manuals/connect-knowledge-sources/obsidian-configuration.md",
+  ])("is shown with every key in %s", (page) => {
+    const text = fs.readFileSync(path.join(import.meta.dirname, "../../..", page), "utf8");
+    const [, json] = /```json\r?\n([\s\S]*?)```/.exec(text)!;
+    const config = parseConfig(json);
+    expect(config.index.type).toBe("OKF-Map");
+    expect(Object.keys(JSON.parse(json))).toEqual([
+      "convert",
+      "marks",
+      "exclude",
+      "types",
+      "maps",
+      "modified",
+      "description",
+      "provenance",
+      "index",
+    ]);
+    for (const key of PROVENANCE_LISTS) expect(config.provenance[key]).not.toEqual([]);
   });
 
   it("counts for the ids too", async () => {

@@ -3,7 +3,7 @@ type: Guide
 title: Bring in an Obsidian vault
 description: Run the converter for Obsidian as a service or into a repository, decide what stays private, set types and maps, and give notes lasting ids.
 tags: [obsidian, converters, sources]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T11:45:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T11:50:00Z" }
 ---
 
 # Before you start
@@ -32,93 +32,27 @@ An attachment goes along only when a published note links it.
 
 # Say how the vault is converted
 
-Put a file named `obsidian-okf.json` into the root of the vault. Every key is
-optional.
+Put a file named `obsidian-okf.json` into the root of the vault. It holds what
+should be the same on every run. This one leaves out the templates, gives
+the notes of a folder a type and turns old index pages into maps.
 
 ```json
 {
-  "convert": "marked",
-  "marks": {
-    "properties": { "publish": true },
-    "tags": ["share"],
-    "folders": ["Public"]
-  },
-  "exclude": ["Templates", "Private"],
+  "exclude": ["Templates"],
   "types": {
-    "default": "Concept",
-    "map": { "Book note": "Reference" },
     "folders": { "Journal": "Journalentry" }
   },
-  "maps": {
-    "types": ["MOC"],
-    "folders": ["Maps"],
-    "files": ["Start.md", "Projects/Overview.md"]
-  },
-  "modified": ["updated", "created"],
-  "description": {
-    "properties": ["summary"],
-    "fromText": true
-  },
-  "provenance": {
-    "actors": { "Anna Muster": "human:anna" },
-    "author": "human:anna",
-    "generatedBy": ["author"],
-    "verifiedBy": ["reviewed by"],
-    "verifiedAt": ["reviewed on"],
-    "sources": ["source", "url"],
-    "status": ["state"],
-    "statusMap": { "done": "stable", "old": "deprecated" },
-    "staleAfter": ["review until"],
-    "supersededBy": ["replaced by"]
-  },
-  "index": {
-    "name": "About {folder}",
-    "mark": { "x-origin-index": true },
-    "type": "map"
-  }
+  "modified": ["updated"],
+  "index": { "type": "OKF-Map" }
 }
 ```
 
-- `convert` is `all` or `marked`. With `marked`, a note goes along only when
-  it has one of the `marks`, which are a property, a tag or a folder.
-- `exclude` names folders that stay out.
-- `types.map` gives a type of your vault another name in OKF. A type you do
-  not name stays as it is.
-- `types.folders` gives a type to the notes of a folder that have none.
-  Every other note without a type gets `types.default`.
-- `maps` names the notes that become [maps](https://github.com/arpablo/HenniOKFMono/blob/main/manuals/okf-viewer-extensions/maps.md)
-  of the bundle, by their type, their folder or their path.
-- `modified` names the property that holds the date of the last change.
-  Without it the time of the file counts.
-- `description` names the properties with the description. With `fromText` the
-  first paragraph stands in for a missing one.
-- `provenance` names the properties that say who wrote a note, who checked it
-  and when, what it rests on, its status, until when it holds and what
-  replaces it. `actors` turns a name of your vault into an actor of OKF.
-- `index` says what becomes of an `index.md` you wrote yourself.
+The file can also convert marked notes only, rename types, choose the
+description and fill the provenance. [The file obsidian-okf.json](obsidian-configuration.md)
+describes every key.
 
-## Your own index.md
-
-OKF keeps the name `index.md` for the list of a folder, and that list holds no
-properties. The converter writes the file where your vault has none. If you
-have one, its properties decide.
-
-- **With properties** it becomes a page of its own, named by `index.name`. A
-  new `index.md` lists it first.
-- **Without properties** it stays the index. The converter adds links to the
-  notes it does not mention.
-
-Each such page gets the property of `index.mark`, by default
-`x-origin-index: true`, so that you can tell later what it was. With
-`index.type` all of them get one type, such as `map`.
-
-## What readers see of the properties
-
-Each page keeps all properties of its note under `x-origin-properties`. So
-readers can see every property of a published note, whether OKF knows it or not.
-
-A misspelled key ends the conversion with a message, so that no note gets out
-by mistake.
+Each page keeps all properties of its note, and readers can see them. Look
+through your properties before you publish.
 
 # Try it into an empty folder
 
