@@ -58,6 +58,11 @@ On 2026-12-06:
     vault that is a map becomes one as it is written, and the links on the
     page give the order. The viewer no longer reads the first list only,
     and it shows the headings between the lists. Determination KT.
+148. **A link stays in the map it is read in** (2026-12-26). The rules for
+    maps hold for every map, be it one nested list or a text with several
+    lists: it sets the order of reading. A link to a page the map holds
+    leads to its place in the map. Only a link to another page leaves it.
+    Determination KU.
 
 ## Determined by Claude, confirmed
 
@@ -346,6 +351,13 @@ On 2026-12-08, confirmed with decision 47:
   only text above nested links, and from text with a colon before links. A
   single heading over everything is no group, so that the maps of
   `examples/` stay as they were. This replaces the first list of FE. The version of the index rises, so that existing maps are read anew.
+- **KU. Which links stay in a map** (2026-12-26, unconfirmed). Decision 148.
+  `readAlong()` of `@okfmono/okf-index/view` puts `?map=` on the address of
+  each page the map holds, so the links of the text, the embeds, the hazards,
+  the related pages and the details follow at once. The graph and the search
+  do not. The page of a map leads into that map, while its own contents show
+  the folders. A map named in the address of a page it does not hold is
+  ignored.
 - **KS. An `index.md` of a vault, and its provenance** (2026-12-26,
   unconfirmed). Decision 146. An `index.md` without properties stays the
   index, keeps its text and gets the links it lacks. This replaces the part

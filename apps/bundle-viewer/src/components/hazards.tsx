@@ -65,11 +65,12 @@ function HazardMessage({
           labels: t.reading,
         }
       : null;
+  const href = view && page ? pageHref(view, page.file) : null;
   const image = (file: string | null) => (view && file ? mediaView(view, file) : null);
   return (
     <HazardBox
       level={h.level}
-      title={<Link href={pageAddress(h.bundle, h.route)}>{h.title}</Link>}
+      title={<Link href={href ?? pageAddress(h.bundle, h.route)}>{h.title}</Link>}
       sign={image(h.sign)}
       symbol={image(h.symbol)}
       labels={t.reading.hazards}

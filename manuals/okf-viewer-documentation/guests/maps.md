@@ -25,8 +25,12 @@ map, and the table of contents, the breadcrumb and **Previous** and
 
 ![A page read along the map "Your first espresso"](../images/map-contents.png)
 
-Choose **Folders** to go back to the normal contents. A link in the text
-of a page also leads back to the folders.
+A link in the text of a page keeps you in the map when the map holds the page
+it leads to. You jump to its place in the map and read on from there. A link to
+any other page leaves the map, and the contents show the folders again.
+
+To leave the map yourself, choose the name of the bundle above the title. Its
+start page leads to the folders and to every map.
 
 # When the maps are missing
 

@@ -22,6 +22,13 @@ A map is a view of the content that does not depend on the folders, such
 as a reading order, a manual for one audience or the pages of one variant
 of a product.
 
+A map sets **the order in which its pages are read**. It can be written in
+two forms, and both follow the same rules.
+
+* **One nested list** of links, such as the contents of a manual.
+* **A text with several lists** below headings or bold lines, such as the
+  entry page of a collection of notes.
+
 A bundle MAY hold **any number of maps**, or none.
 
 # Marking a map
@@ -122,6 +129,20 @@ This map has the group "The kitchen garden" with the groups "Vegetables" and
 * A heading without entries below it is left out, and so is a single heading
   over the whole map, such as its title.
 
+# Reading along a map
+
+A reader that offers a map as a navigation follows these rules.
+
+* The order of the entries is the order of reading. The previous and the
+  next page are the neighbours in the map, also across groups. A page the
+  map names twice counts at its first place.
+* **A link in the text of a page stays in the map** when the map holds its
+  target. It leads to the place of that page in the map, and reading goes on
+  from there.
+* A link to a page the map does not hold leaves the map. That page stands in
+  the order of the folders.
+* A link on the page of the map itself leads into the map.
+
 # Revisions
 
 In a bundle with the OKF Structured Concept Profile the structure is the
@@ -139,6 +160,9 @@ alone.
 * It follows an entry that links a map into that map, once. An entry
   that leads back to a map it is already in is reported and not
   followed.
+* While a page is read along a map, the links of its text, of its embeds and
+  of its details stay in the map as described above. The address of the page
+  carries the map as `?map=<route of the map>`.
 * Its MCP server names the maps of a bundle with the tool `bundle_maps`.
 
 # Findings

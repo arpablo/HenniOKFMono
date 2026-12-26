@@ -3,7 +3,7 @@ type: Guide
 title: Maps
 description: How a page of the type OKF-Map offers another order through a bundle, such as a reading path for beginners.
 tags: [maps, navigation, extensions, okf-map]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T12:40:00Z" }
 ---
 
 # Another order
@@ -20,7 +20,8 @@ A bundle with maps shows a card for each one on its start page.
 ![The start page of a bundle with the card of its map](../images/bundle-maps.png)
 
 Open a map, and the table of contents, the breadcrumb and **Previous** and
-**Next** follow it. **Folders** leads back to the normal contents.
+**Next** follow it. A link in the text stays in the map as long as the map holds
+the page it leads to.
 
 ![A page read along the map Your first espresso](../images/map-reading.png)
 

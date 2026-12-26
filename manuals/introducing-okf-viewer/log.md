@@ -1,5 +1,9 @@
 # Update Log
 
+## 2026-12-26
+
+* **Update**: [Maps](details/maps.md) says that a link in a text stays in the map.
+
 ## 2026-12-22
 
 * **Update**: [MCP for agents](details/mcp.md) says that `read_page` names related pages.

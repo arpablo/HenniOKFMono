@@ -11,7 +11,8 @@ converted, their types, the maps, the property with the last change, the
 description, the provenance and what becomes of an `index.md`. All
 properties of a note stand under `x-origin-properties`. Decisions 145 and
 146, determinations KR and KS. A map leads through the links of all its
-lists, decision 147, determination KT.
+lists and keeps the links of a text in it, decisions 147 and 148,
+determinations KT and KU.
 
 ## 2026-12-25: a converter for Obsidian
 
