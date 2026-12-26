@@ -7,9 +7,10 @@ The newest state stands first. The list of all entries is in
 ## 2026-12-26: a vault says how it is converted
 
 The file `obsidian-okf.json` at the root of a vault sets which notes are
-converted, their types, the maps and the property with the last change. All
-properties of a note stand under `x-origin-properties`. Decision 145,
-determination KR.
+converted, their types, the maps, the property with the last change, the
+description, the provenance and what becomes of an `index.md`. All
+properties of a note stand under `x-origin-properties`. Decisions 145 and
+146, determinations KR and KS.
 
 ## 2026-12-25: a converter for Obsidian
 

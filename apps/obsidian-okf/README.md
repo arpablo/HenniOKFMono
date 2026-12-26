@@ -78,7 +78,28 @@ defaults. This one shows all keys.
     "folders": ["Maps"],
     "files": ["Start.md", "Projects/Overview.md"]
   },
-  "modified": ["updated", "created"]
+  "modified": ["updated", "created"],
+  "description": {
+    "properties": ["summary"],
+    "fromText": true
+  },
+  "provenance": {
+    "actors": { "Anna Muster": "human:anna" },
+    "author": "human:anna",
+    "generatedBy": ["author"],
+    "verifiedBy": ["reviewed by"],
+    "verifiedAt": ["reviewed on"],
+    "sources": ["source", "url"],
+    "status": ["state"],
+    "statusMap": { "done": "stable", "old": "deprecated" },
+    "staleAfter": ["review until"],
+    "supersededBy": ["replaced by"]
+  },
+  "index": {
+    "page": { "type": "*" },
+    "name": "About {folder}",
+    "properties": "root"
+  }
 }
 ```
 
@@ -94,6 +115,10 @@ defaults. This one shows all keys.
 | `types.folders` | none | the type of the notes in a folder that have none of their own |
 | `maps.types`, `maps.folders`, `maps.files` | none | the notes that become maps (`OKF-Map`) |
 | `modified` | the time of the file | the property with the date of the last change, or a list of which the first with a date counts |
+| `description.properties` | none | the properties with the description. The first with a text counts, then `description` |
+| `description.fromText` | `false` | `true` takes the first paragraph, up to 200 characters, when no property has a description |
+| `provenance` | see below | which properties say who wrote and checked a note, and what it rests on |
+| `index` | see below | what becomes of an `index.md` of the vault |
 
 - One mark is enough. `publish: false` keeps a note out whatever its marks.
 - The type of a note is decided in this order. A map comes first, then the
@@ -106,8 +131,52 @@ defaults. This one shows all keys.
   folder or file that does not exist is named in the messages.
 
 The date goes into `generated.at`, where OKF 0.3 keeps the time of the last
-change. OKF wants an actor beside it. That is `--author`, or the converter
-itself when nobody is named.
+change. OKF wants an actor beside it. That is the one of the note, then `--author`,
+then `provenance.author`, then the converter itself.
+
+### Provenance
+
+Each key names one property of the vault or a list of them.
+
+| Key | Fills in OKF |
+| --- | --- |
+| `generatedBy` | `generated.by`, who wrote the note |
+| `verifiedBy`, `verifiedAt` | `verified`, who checked it and when. Both are needed |
+| `sources` | `sources`. A value is an address, a link to a note or file, or a text such as the title of a book. All the properties named count |
+| `status` | `status`, which is `draft`, `stable` or `deprecated`. `statusMap` translates other words |
+| `staleAfter` | `stale_after`, a date |
+| `supersededBy` | `superseded_by`, a link to a note or an address. It counts only with the status `deprecated` |
+
+OKF names people and tools in a form of its own, such as `human:anna`,
+`team:docs` or `writer/1.0`. `actors` says which name of the vault stands for
+which of them, also when the name is a link such as `[[Anna Muster]]`. A name
+without an entry is left out with a message. A property that already has the
+form OKF asks for, such as `generated` with `by` and `at`, comes first.
+
+### An `index.md` in the vault
+
+Every folder of the bundle has an `index.md`. The converter writes it when the
+vault has none. In OKF this file lists its folder and is no page of its own,
+and only the one at the root may have properties. So there are two ways for an
+`index.md` of the vault.
+
+- **It stays the index.** Its text is kept, and links to the notes and folders
+  it does not mention follow below. Its title and description stand in the
+  list of the folder above. With `"properties": "root"` its properties go into
+  the `index.md` at the root, under `x-origin-index-properties` and the path of
+  the file. Those of the root itself stand under `x-origin-properties`.
+  `"drop"` leaves them out and says so.
+- **It becomes a page of its own** beside a new `index.md`, which lists it
+  first. Its properties are treated as those of any note. This happens when one
+  of the properties in `index.page` has the value given there, or any value
+  with `"*"`. The default is `{ "type": "*" }`, so an `index.md` with a type
+  becomes a page. `{}` turns this off. A note that becomes a map is always a
+  page.
+
+`index.name` is the name of that page, `index-note` by default. `{folder}`
+stands for the name of its folder.
+
+### Maps
 
 A map gets its structure from the first list of its page. When the links of a
 note stand in several lists or behind other words, the converter gathers them
@@ -127,7 +196,8 @@ in one list at the start and leaves the text below it.
 | callouts | the five alerts note, tip, important, warning and caution |
 | `==marked==` | bold |
 | a folder | a folder with an `index.md` that lists its notes |
-| a note named `index` or `log` | `index-note.md` or `log-note.md`, since OKF reserves both names |
+| a note named `index` | the index of its folder, or a page of its own when it has a type |
+| a note named `log` | `log-note.md`, since OKF reserves the name |
 
 ## What stays out
 

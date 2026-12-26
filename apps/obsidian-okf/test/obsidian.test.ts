@@ -220,18 +220,18 @@ describe("the files of a vault", () => {
 
   it("get another name where OKF reserves it, and links follow", async () => {
     const r = await convert({
-      "a/Index.md": "Mine",
+      "a/Index.md": "---\ntype: Overview\n---\nMine",
       "a/index-note.md": "Taken",
       "log.md": "[[a/Index]]",
     });
     expect(Object.keys(r.texts).sort()).toEqual([
-      "a/Index-note-2.md",
+      "a/index-note-2.md",
       "a/index-note.md",
       "a/index.md",
       "index.md",
       "log-note.md",
     ]);
-    expect(r.page("log-note.md").body).toBe("[a/Index](a/Index-note-2.md)");
+    expect(r.page("log-note.md").body).toBe("[a/Index](a/index-note-2.md)");
   });
 
   it("need a name that can stand in an address", async () => {
@@ -427,8 +427,201 @@ describe("the configuration of a vault", () => {
     [{ convert: "some" }, '"convert"'],
     [{ convert: "marked" }, "what marks a note"],
     [{ modified: 1 }, '"modified"'],
+    [{ description: { fromText: "yes" } }, '"description.fromText"'],
+    [{ provenance: { author: "Anna Muster" } }, '"provenance.author"'],
+    [{ provenance: { actors: { Anna: "Anna" } } }, '"provenance.actors.Anna"'],
+    [{ provenance: { statusMap: { done: "final" } } }, '"provenance.statusMap"'],
+    [{ provenance: { reviewedBy: "x" } }, 'no key "reviewedBy"'],
+    [{ index: { name: "index" } }, '"index.name"'],
+    [{ index: { name: "a/b" } }, '"index.name"'],
+    [{ index: { properties: "keep" } }, '"index.properties"'],
   ])("ends the conversion with a mistake in it: %j", async (config, text) => {
     await expect(withConfig(config, { "a.md": "" })).rejects.toThrow(text);
+  });
+
+  /** The findings of a converted bundle, with a file that was only copied left empty. */
+  async function findingsOf(texts: Record<string, string>) {
+    const target = tempDir("bundle");
+    writeFiles(target, texts);
+    const { bundles } = await checkSources([
+      { id: "b", kind: "directory", directory: target, layout: "bundle" },
+    ]);
+    return bundles[0].findings;
+  }
+
+  it("takes the description from a property, else from the text", async () => {
+    const files = {
+      "a.md": "---\nsummary: From   the summary\ndescription: Other\n---\nText",
+      "b.md": "---\ndescription: Its own\n---\nText",
+      "c.md": "# c\n\n#tag #other\n\n![[a]]\n\nThe *first* [[a|link]]\nof `it`. #tag\n\nMore",
+      "d.md": "word ".repeat(60),
+      "e.md": "- only a list",
+    };
+    const at = async (description: unknown) => {
+      const r = await withConfig({ description }, files);
+      return Object.keys(files).map((f) => r.page(f).data.description);
+    };
+    expect(await at({ properties: "summary" })).toEqual([
+      "From the summary",
+      "Its own",
+      undefined,
+      undefined,
+      undefined,
+    ]);
+    expect(await at({ properties: ["summary"], fromText: true })).toEqual([
+      "From the summary",
+      "Its own",
+      "The first link of it. #tag",
+      `${"word ".repeat(40).trim()}…`,
+      undefined,
+    ]);
+  });
+
+  it("fills the provenance from the properties it names", async () => {
+    const provenance = {
+      actors: { "Anna Muster": "human:anna", Redaktion: "team:docs" },
+      author: "human:armin",
+      generatedBy: ["Autor"],
+      verifiedBy: "geprüft von",
+      verifiedAt: "geprüft am",
+      sources: ["quelle", "url"],
+      status: "stand",
+      statusMap: { fertig: "stable", alt: "deprecated" },
+      staleAfter: "gültig bis",
+      supersededBy: "ersetzt durch",
+    };
+    const r = await withConfig(
+      { modified: "geändert", provenance },
+      {
+        "a.md": `---
+autor: "[[Anna Muster]]"
+geändert: 2026-02-01
+geprüft von: [anna muster, Redaktion, process:check]
+geprüft am: 2026-02-03
+quelle: ["[[Book|The book]]", "[[scan.png]]", "Luhmann 1981, p. 3", "[[Gone]]"]
+url: https://example.org/x
+stand: Alt
+gültig bis: 2027-01-01
+ersetzt durch: "[[b]]"
+---
+`,
+        "b.md": `---
+autor: Unknown Person
+geprüft von: Redaktion
+stand: halb
+ersetzt durch: "[[a]]"
+generated: { by: "human:own", at: "2026-01-01T00:00:00Z" }
+---
+`,
+        "c.md": "---\nautor: Unknown Person\n---",
+        "Book.md": "",
+        "scan.png": "",
+      },
+    );
+    expect(r.page("a.md").data).toMatchObject({
+      generated: { by: "human:anna", at: "2026-02-01T00:00:00Z" },
+      verified: [
+        { by: "human:anna", at: "2026-02-03T00:00:00Z" },
+        { by: "team:docs", at: "2026-02-03T00:00:00Z" },
+        { by: "process:check", at: "2026-02-03T00:00:00Z" },
+      ],
+      sources: [
+        { resource: "Book.md", title: "The book" },
+        { resource: "scan.png", title: "scan.png" },
+        { resource: "Luhmann 1981, p. 3" },
+        { resource: "Gone" },
+        { resource: "https://example.org/x" },
+      ],
+      status: "deprecated",
+      stale_after: "2027-01-01T00:00:00Z",
+      superseded_by: "b.md",
+    });
+    const b = r.page("b.md").data;
+    expect(b.generated).toEqual({ by: "human:own", at: "2026-01-01T00:00:00Z" });
+    for (const key of ["verified", "status", "superseded_by"])
+      expect(b).not.toHaveProperty(key);
+    expect(r.page("c.md").data.generated).toMatchObject({ by: "human:armin" });
+    expect(r.messages.filter((m) => m.startsWith("b.md"))).toHaveLength(4);
+    expect(await findingsOf(r.texts)).toEqual([]);
+  });
+
+  describe("for an index.md of the vault", () => {
+    const files = {
+      "index.md": "---\ndescription: All of it\nowner: Anna\n---\nWelcome. [[b/x]]",
+      "a/index.md": "---\ntags: [t]\n---\n# Our A\n\nFirst [[one]].",
+      "a/one.md": "",
+      "a/two.md": "---\ndescription: The second\n---",
+      "b/index.md": "---\ntype: Overview\nrating: 3\n---\nAbout b. [[one]]",
+      "b/x.md": "",
+      "c/y.md": "[[a/index]] [[b/index]]",
+    };
+
+    it("keeps it as an index, or makes it a page when it has a type", async () => {
+      const r = await withConfig({}, files);
+      expect(r.page("index.md")).toEqual({
+        data: {
+          okf_version: "0.3",
+          title: expect.any(String),
+          description: "All of it",
+          "x-origin-properties": { description: "All of it", owner: "Anna" },
+          "x-origin-index-properties": { "a/index.md": { tags: ["t"] } },
+        },
+        body: "Welcome. [b/x](b/x.md)\n\n* [b](b/index.md)\n* [c](c/index.md)\n* [Our A](a/index.md)",
+      });
+      expect(r.texts["a/index.md"]).toBe(
+        "# Our A\n\nFirst [one](one.md).\n\n* [two](two.md) - The second\n",
+      );
+      expect(r.texts["b/index.md"]).toBe("# b\n\n* [b](index-note.md)\n* [x](x.md)\n");
+      expect(r.page("b/index-note.md").data).toMatchObject({
+        type: "Overview",
+        title: "b",
+        "x-origin-properties": { type: "Overview", rating: 3 },
+      });
+      expect(r.page("c/y.md").body).toBe(
+        "[a/index](../a/index.md) [b/index](../b/index-note.md)",
+      );
+      expect(await findingsOf(r.texts)).toEqual([]);
+    });
+
+    it("takes other properties, another name, and drops what an index cannot hold", async () => {
+      const r = await withConfig(
+        {
+          index: {
+            page: { owner: "*", rating: [1, 2] },
+            name: "About {folder}",
+            properties: "drop",
+          },
+          maps: { files: ["a/index.md"] },
+        },
+        files,
+      );
+      const [root] = Object.keys(r.texts).filter((f) => /^About [^/]+\.md$/.test(f));
+      expect(r.page(root).data.description).toBe("All of it");
+      expect(r.page("a/About a.md").data.type).toBe("OKF-Map");
+      expect(Object.keys(r.texts)).not.toContain("b/About b.md");
+      expect(r.texts["b/index.md"]).toContain("About b.");
+      expect(r.page("index.md").data).not.toHaveProperty("x-origin-index-properties");
+      expect(r.messages).toContain("b/index.md: its properties were left out: type, rating");
+      expect(await findingsOf(r.texts)).toEqual([]);
+    });
+
+    it("never makes a page of it when no property counts", async () => {
+      const r = await withConfig({ index: { page: {} } }, files);
+      expect(r.texts["b/index.md"]).toContain("# b\n\nAbout b.");
+      expect(r.page("index.md").data["x-origin-index-properties"]).toMatchObject({
+        "b/index.md": { type: "Overview", rating: 3 },
+      });
+    });
+
+    it("gives it no id", async () => {
+      const vault = tempDir("vault");
+      writeFiles(vault, files);
+      const lines: string[] = [];
+      const out = { log: (t: string) => lines.push(t), error: (t: string) => lines.push(t) };
+      await idsCommand(["--source", vault], { cwd: "/", out });
+      expect(lines.join("\n")).toContain("b/index.md");
+      expect(lines.join("\n")).not.toContain("a/index.md");
+    });
   });
 
   it("counts for the ids too", async () => {
@@ -456,7 +649,7 @@ describe("the example vault", () => {
     const { bundles } = await checkSources([
       { id: "target", kind: "directory", directory: target, layout: "bundle" },
     ]);
-    expect(bundles).toMatchObject([{ conformant: true, findings: [], pages: 11 }]);
+    expect(bundles).toMatchObject([{ conformant: true, findings: [], pages: 10 }]);
 
     const service = await serve({
       converter: obsidian,

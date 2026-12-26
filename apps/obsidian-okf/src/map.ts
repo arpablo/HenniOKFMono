@@ -31,9 +31,12 @@ function linksIn(node: Node): Node[] {
 const urlsOf = (entries: Entry[]): string[] =>
   entries.flatMap((e) => [e.url, ...urlsOf(e.children)]);
 
-const listText = (entries: Entry[], indent = ""): string =>
+const listText = (entries: Entry[], mark: string, indent = ""): string =>
   entries
-    .map((e) => `${indent}* [${e.text}](${e.url})\n${listText(e.children, `${indent}  `)}`)
+    .map(
+      (e) =>
+        `${indent}${mark} [${e.text}](${e.url})\n${listText(e.children, mark, `${indent}  `)}`,
+    )
     .join("");
 
 export function isMap(type: unknown): boolean {
@@ -92,7 +95,6 @@ export function withStructure(body: string, report: (text: string) => void): str
   // A page that is linked twice is an entry once here, but may stand twice in a map.
   if (written && urlsOf(entries).every((url) => written.includes(url))) return body;
   report("is a map, so its links were gathered in one list at its start");
-  // The comment keeps a list that follows at once from joining this one.
-  const apart = top[0]?.type === "list" ? "<!-- -->\n\n" : "";
-  return `${listText(entries)}\n${apart}${body}`;
+  // Another sign keeps a list that follows at once from joining this one.
+  return `${listText(entries, body.trimStart().startsWith("*") ? "-" : "*")}\n${body}`;
 }

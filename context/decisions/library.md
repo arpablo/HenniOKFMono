@@ -48,6 +48,12 @@ On 2026-12-06:
     become maps (by folder, type or path), and whether all notes are
     converted or only marked ones, where a folder can be the mark. All
     properties of a note stand under `x-origin-properties`. Determination KR.
+146. **The file of a vault sets description, provenance and the `index.md`
+    too** (2026-12-26). It names what the description is and how the fields
+    of the provenance are filled. An `index.md` is made where there is none;
+    one of the vault can become a page of another name, decided by a
+    property such as the type. What happens to its properties was left to
+    Claude. Determination KS.
 
 ## Determined by Claude, confirmed
 
@@ -324,3 +330,16 @@ On 2026-12-08, confirmed with decision 47:
   map whose links do not stand in one list gets such a list at its start,
   because the viewer reads the structure from the first list only. The
   command `ids` follows the file too.
+- **KS. An `index.md` of a vault, and its provenance** (2026-12-26,
+  unconfirmed). Decision 146. An `index.md` with a type becomes a page,
+  since what has a type is a concept of OKF; one without stays the index,
+  keeps its text and gets the links it lacks. This replaces the part of KP
+  in which every `index.md` became a page. Below the root an index must have
+  no front matter (rule 66), so its properties go to the root index under
+  `x-origin-index-properties`, up to 48 KB, since the reader stops at 64 KB.
+  The title of an index is its property, its first heading or the name of
+  the folder. It gets no concept id. In the provenance nothing is guessed: a
+  name becomes an actor only through `actors`, a review without a date and a
+  status without a place in OKF are left out with a message, and a successor
+  counts only with `deprecated`. A key the note already has in the form of
+  OKF comes before the configuration.

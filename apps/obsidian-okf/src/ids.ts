@@ -67,6 +67,8 @@ export async function idsCommand(
     const known = new Set<string>();
     let changed = 0;
     for (const { note } of byAge) {
+      // An index is no concept, so nothing in OKF holds an id for it.
+      if (note.isIndex) continue;
       const fm = note.frontMatter;
       if (fm.state === "unreadable") {
         out.log(`  ${note.path}: left as it is, its properties are not readable`);

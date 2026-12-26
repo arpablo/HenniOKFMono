@@ -1,5 +1,6 @@
 import { STANDARD_KEYS, STATUS_VALUES } from "@okfmono/okf/metadata";
 import { SCP_KEY, isUrn } from "@okfmono/okf-scp/scp";
+import type { Provenance } from "./provenance.ts";
 import type { Report } from "./vault.ts";
 
 /**
@@ -70,9 +71,10 @@ export function convertProperties(
     type: string;
     /** The tags in the text. */
     tags: readonly string[];
-    changedAt: string;
-    /** Who is named as having made the page. */
-    author: string;
+    /** The description by the configuration, or null. */
+    description: string | null;
+    /** What the configuration makes of the provenance; a key of OKF in the note comes first. */
+    provenance: Provenance;
     report: Report;
   },
 ): Record<string, unknown> {
@@ -99,9 +101,14 @@ export function convertProperties(
       out[key] = value;
     }
   }
+  if (page.description !== null) out.description = page.description;
   if (tags.size > 0) out.tags = [...tags.values()];
-  // OKF knows the time of a change only together with who made it.
-  out.generated ??= { by: page.author, at: page.changedAt };
+  const { superseded_by, ...more } = page.provenance;
+  for (const [key, value] of Object.entries(more)) out[key] ??= value;
+  if (superseded_by !== undefined && out.superseded_by === undefined) {
+    if (out.status === "deprecated") out.superseded_by = superseded_by;
+    else page.report("names a successor, which counts only with the status deprecated");
+  }
   if (scp && Object.keys(scp).length > 0) out[SCP_KEY] = scp;
   if (Object.keys(data).length > 0) out[ORIGIN_KEY] = data;
   return out;

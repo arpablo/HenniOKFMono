@@ -3,7 +3,7 @@ type: Guide
 title: Bring in an Obsidian vault
 description: Run the converter for Obsidian as a service or into a repository, decide what stays private, set types and maps, and give notes lasting ids.
 tags: [obsidian, converters, sources]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T11:05:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T11:30:00Z" }
 ---
 
 # Before you start
@@ -54,7 +54,28 @@ optional.
     "folders": ["Maps"],
     "files": ["Start.md", "Projects/Overview.md"]
   },
-  "modified": ["updated", "created"]
+  "modified": ["updated", "created"],
+  "description": {
+    "properties": ["summary"],
+    "fromText": true
+  },
+  "provenance": {
+    "actors": { "Anna Muster": "human:anna" },
+    "author": "human:anna",
+    "generatedBy": ["author"],
+    "verifiedBy": ["reviewed by"],
+    "verifiedAt": ["reviewed on"],
+    "sources": ["source", "url"],
+    "status": ["state"],
+    "statusMap": { "done": "stable", "old": "deprecated" },
+    "staleAfter": ["review until"],
+    "supersededBy": ["replaced by"]
+  },
+  "index": {
+    "page": { "type": "*" },
+    "name": "About {folder}",
+    "properties": "root"
+  }
 }
 ```
 
@@ -69,6 +90,29 @@ optional.
   of the bundle, by their type, their folder or their path.
 - `modified` names the property that holds the date of the last change.
   Without it the time of the file counts.
+- `description` names the properties with the description. With `fromText` the
+  first paragraph stands in for a missing one.
+- `provenance` names the properties that say who wrote a note, who checked it
+  and when, what it rests on, its status, until when it holds and what
+  replaces it. `actors` turns a name of your vault into an actor of OKF.
+- `index` says what becomes of an `index.md` you wrote yourself.
+
+## Your own index.md
+
+OKF keeps the name `index.md` for the list of a folder. The converter writes
+that file where your vault has none. If you have one, its properties decide.
+
+- **With a type** it becomes a page of its own, named by `index.name`. A new
+  `index.md` lists it first.
+- **Without a type** it stays the index. The converter adds links to the notes
+  it does not mention. OKF allows properties only in the `index.md` at the
+  root, so those of the other folders are kept there, under
+  `x-origin-index-properties`.
+
+`index.page` sets another property for this choice, such as
+`{ "kind": "article" }`.
+
+## What readers see of the properties
 
 Each page keeps all properties of its note under `x-origin-properties`. So
 readers can see every property of a published note, whether OKF knows it or not.

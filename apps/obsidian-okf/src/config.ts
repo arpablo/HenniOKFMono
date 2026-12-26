@@ -1,6 +1,10 @@
 import path from "node:path";
+import { parseActor } from "@okfmono/okf/actor";
+import { extensionType } from "@okfmono/okf/extension-types";
+import { STATUS_VALUES, isAbsent } from "@okfmono/okf/metadata";
 import { type Timestamp, parseTimestamp } from "@okfmono/okf/timestamp";
 import { ProducerError, type SourceFiles } from "@okfmono/okf-producer/converter";
+import { filePathAllowed } from "@okfmono/okf-sources/service-list";
 
 /**
  * How a vault is converted, as its owner says it in a file at the root of the
@@ -32,7 +36,45 @@ export type Config = {
   maps: { types: string[]; folders: string[]; files: string[] };
   /** The properties with the time of the last change; the first with a date counts. */
   modified: string[];
+  description: {
+    /** The properties with the description; the first with a text counts. */
+    properties: string[];
+    /** Whether the first paragraph stands in for a missing one. */
+    fromText: boolean;
+  };
+  provenance: {
+    /** Names of the vault as actors of OKF, such as `human:anna`. */
+    actors: Record<string, string>;
+    /** Who is named for a note without one, before the converter itself. */
+    author: string | null;
+    /** The status in OKF by the status in the vault. */
+    statusMap: Record<string, string>;
+  } & Record<ProvenanceList, string[]>;
+  /** What becomes of an `index.md` of the vault. */
+  index: {
+    /** The properties that make it a page of its own, beside a new `index.md`. */
+    page: Record<string, unknown>;
+    /** The name of that page; `{folder}` is the name of its folder. */
+    name: string;
+    /** Where its properties go when it stays an index, which can hold none itself. */
+    properties: "root" | "drop";
+  };
 };
+
+/** The keys of `provenance` that name properties of the vault. */
+export const PROVENANCE_LISTS = [
+  "generatedBy",
+  "verifiedBy",
+  "verifiedAt",
+  "sources",
+  "status",
+  "staleAfter",
+  "supersededBy",
+] as const;
+type ProvenanceList = (typeof PROVENANCE_LISTS)[number];
+
+/** Stands for any value of a property. */
+const ANY = "*";
 
 const fail = (text: string): never => {
   throw new ProducerError(`${CONFIG_FILE}: ${text}`);
@@ -70,6 +112,32 @@ function named(value: unknown, name: string): Record<string, string> {
   return out as Record<string, string>;
 }
 
+/** One text or a list of them. */
+const textOrTexts = (value: unknown, name: string): string[] =>
+  isText(value) ? [value.trim()] : texts(value, name);
+
+/** Properties with the values looked for: one, or a list of which one is enough. */
+function wantedValues(value: unknown, name: string): Record<string, unknown> {
+  const out = mapping(value, `"${name}"`);
+  for (const [key, wanted] of Object.entries(out)) {
+    const list = Array.isArray(wanted) ? wanted : [wanted];
+    if (
+      list.length === 0 ||
+      !list.every((v) => ["string", "number", "boolean"].includes(typeof v))
+    ) {
+      fail(`"${name}" needs a text, a number, true, false or a list of them for "${key}".`);
+    }
+  }
+  return out;
+}
+
+function actor(value: unknown, name: string): string {
+  if (!isText(value) || parseActor(value.trim()).form === "malformed") {
+    return fail(`"${name}" needs an actor of OKF, such as human:anna or team:docs.`);
+  }
+  return value.trim();
+}
+
 /** A path as it stands in the vault, whatever slashes surround it. */
 function placeOf(text: string, name: string): string {
   const place = path.posix
@@ -96,6 +164,9 @@ export function parseConfig(text: string): Config {
     "types",
     "maps",
     "modified",
+    "description",
+    "provenance",
+    "index",
   ]);
   const { convert = "all" } = root;
   if (convert !== "all" && convert !== "marked") return fail('"convert" is "all" or "marked".');
@@ -108,11 +179,36 @@ export function parseConfig(text: string): Config {
   if (types.default !== undefined && !isText(types.default)) {
     return fail('"types.default" is a text.');
   }
-  const properties = mapping(marks.properties, '"marks.properties"');
-  for (const [key, value] of Object.entries(properties)) {
-    if (!["string", "number", "boolean"].includes(typeof value)) {
-      fail(`"marks.properties" needs a text, a number, true or false for "${key}".`);
+  const properties = wantedValues(marks.properties, "marks.properties");
+  const description = mapping(root.description, "description", ["properties", "fromText"]);
+  const { fromText = false } = description;
+  if (typeof fromText !== "boolean") return fail('"description.fromText" is true or false.');
+  const provenance = mapping(root.provenance, "provenance", [
+    "actors",
+    "author",
+    "statusMap",
+    ...PROVENANCE_LISTS,
+  ]);
+  const actors = named(provenance.actors, "provenance.actors");
+  for (const [name, a] of Object.entries(actors)) actor(a, `provenance.actors.${name}`);
+  const statusMap = named(provenance.statusMap, "provenance.statusMap");
+  for (const status of Object.values(statusMap)) {
+    if (!(STATUS_VALUES as readonly string[]).includes(status)) {
+      fail(`"provenance.statusMap" leads to ${STATUS_VALUES.join(", ")}, not to "${status}".`);
     }
+  }
+  const index = mapping(root.index, "index", ["page", "name", "properties"]);
+  const { name: pageName = "index-note", properties: indexProperties = "root" } = index;
+  if (
+    !isText(pageName) ||
+    /[/\\]|^\.|\.md$/i.test(pageName.trim()) ||
+    ["index", "log"].includes(keyOf(pageName.trim())) ||
+    !filePathAllowed(`${pageName.trim()}.md`)
+  ) {
+    return fail('"index.name" is the name of a page without .md, other than index and log.');
+  }
+  if (indexProperties !== "root" && indexProperties !== "drop") {
+    return fail('"index.properties" is "root" or "drop".');
   }
   const config: Config = {
     convert,
@@ -137,7 +233,26 @@ export function parseConfig(text: string): Config {
       folders: places(maps.folders, "maps.folders"),
       files: places(maps.files, "maps.files"),
     },
-    modified: isText(root.modified) ? [root.modified.trim()] : texts(root.modified, "modified"),
+    modified: textOrTexts(root.modified, "modified"),
+    description: {
+      properties: textOrTexts(description.properties, "description.properties"),
+      fromText,
+    },
+    provenance: {
+      actors,
+      author:
+        provenance.author === undefined ? null : actor(provenance.author, "provenance.author"),
+      statusMap,
+      ...(Object.fromEntries(
+        PROVENANCE_LISTS.map((k) => [k, textOrTexts(provenance[k], `provenance.${k}`)]),
+      ) as Record<ProvenanceList, string[]>),
+    },
+    index: {
+      // What has a type is a concept of OKF, and an index is none.
+      page: index.page === undefined ? { type: ANY } : wantedValues(index.page, "index.page"),
+      name: pageName.trim(),
+      properties: indexProperties,
+    },
   };
   const { tags, folders } = config.marks;
   if (convert === "marked" && Object.keys(properties).length + tags.length + folders.length < 1)
@@ -176,11 +291,39 @@ export function missingPlaces(config: Config, files: readonly string[]): string[
 }
 
 /** A property by its name, which Obsidian compares without regard to case. */
-function property(data: Record<string, unknown>, name: string): unknown {
+export function property(data: Record<string, unknown>, name: string): unknown {
   if (Object.hasOwn(data, name)) return data[name];
   const key = Object.keys(data).find((k) => keyOf(k) === keyOf(name));
   return key === undefined ? undefined : data[key];
 }
+
+/** The value of the first of some properties that has one, with its name. */
+export function firstOf(
+  data: Record<string, unknown>,
+  names: readonly string[],
+): { name: string; value: unknown } | null {
+  for (const name of names) {
+    const value = property(data, name);
+    if (!isAbsent(value)) return { name, value };
+  }
+  return null;
+}
+
+/** Whether one of the properties has a value that is looked for. */
+function hasOneOf(data: Record<string, unknown>, looked: Record<string, unknown>): boolean {
+  return Object.entries(looked).some(([name, wanted]) => {
+    const value = property(data, name);
+    if (isAbsent(value)) return false;
+    const values = (Array.isArray(value) ? value : [value]).map((v) => keyOf(String(v)));
+    return (Array.isArray(wanted) ? wanted : [wanted]).some(
+      (w) => w === ANY || values.includes(keyOf(String(w))),
+    );
+  });
+}
+
+/** Whether an `index.md` of the vault becomes a page of its own; a map always does. */
+export const isPageOfItsOwn = (config: Config, file: string, data: Record<string, unknown>) =>
+  hasOneOf(data, config.index.page) || extensionType(typeOf(config, file, data.type)) === "map";
 
 /** Whether a note carries one of the marks; `tags` gives those of its properties and its text. */
 export function isMarked(
@@ -188,13 +331,7 @@ export function isMarked(
   note: { path: string; data: Record<string, unknown>; tags: () => string[] },
 ): boolean {
   if (marks.folders.some((folder) => isIn(note.path, folder))) return true;
-  for (const [name, wanted] of Object.entries(marks.properties)) {
-    const value = property(note.data, name);
-    const values = Array.isArray(value) ? value : [value];
-    if (values.some((v) => v !== null && v !== undefined && String(v) === String(wanted))) {
-      return true;
-    }
-  }
+  if (hasOneOf(note.data, marks.properties)) return true;
   if (marks.tags.length === 0) return false;
   const tags = note.tags().map(keyOf);
   // As in the search of Obsidian, a tag finds those below it too.
@@ -226,14 +363,14 @@ export function typeOf(config: Config, file: string, own: unknown): string {
 }
 
 /** A date as Obsidian writes it, which names no zone and is read as UTC. */
-function dateIn(value: unknown): Timestamp {
+export function dateIn(value: unknown): Timestamp {
   if (typeof value !== "string") return parseTimestamp(value);
   const [, day, time, seconds = ":00"] =
     /^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})(:\d{2}(?:\.\d+)?)?$/.exec(value.trim()) ?? [];
   return parseTimestamp(day ? `${day}T${time}${seconds}Z` : value);
 }
 
-const withoutFraction = (iso: string) => iso.replace(/\.\d+Z$/, "Z");
+export const withoutFraction = (iso: string) => iso.replace(/\.\d+Z$/, "Z");
 
 /** When a note last changed: by its property, else by its file. */
 export function modifiedAt(

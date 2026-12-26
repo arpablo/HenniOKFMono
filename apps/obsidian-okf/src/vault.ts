@@ -4,7 +4,15 @@ import { INDEX_FILE, LOG_FILE } from "@okfmono/okf/resolve";
 import type { SourceFile, SourceFiles } from "@okfmono/okf-producer/converter";
 import { filePathAllowed } from "@okfmono/okf-sources/service-list";
 import { tagsInText } from "./body.ts";
-import { CONFIG_FILE, type Config, isIn, isMarked, keyOf, missingPlaces } from "./config.ts";
+import {
+  CONFIG_FILE,
+  type Config,
+  isIn,
+  isMarked,
+  isPageOfItsOwn,
+  keyOf,
+  missingPlaces,
+} from "./config.ts";
 import { tagsIn } from "./properties.ts";
 
 /**
@@ -19,8 +27,10 @@ export type Note = {
   path: string;
   /** The path in the bundle; another one only where OKF reserves the name. */
   file: string;
-  /** The name of the note, which is its title in Obsidian. */
+  /** The name of the note, which is its title in Obsidian; for an `index.md` that of its folder. */
   name: string;
+  /** Whether it is the `index.md` of its folder in the bundle too, and so no concept. */
+  isIndex: boolean;
   changedAt: string;
   frontMatter: FrontMatter;
 };
@@ -34,6 +44,12 @@ export type Vault = {
 };
 
 export type Report = (text: string, file?: string) => void;
+
+const isIndexFile = (p: string) => path.posix.basename(p).toLowerCase() === INDEX_FILE;
+
+/** The name of the folder of a file; at the root that of the vault. */
+const folderName = (p: string, vault: string) =>
+  path.posix.dirname(p) === "." ? vault : path.posix.basename(path.posix.dirname(p));
 
 const isNote = (p: string) => /\.md$/i.test(p);
 
@@ -92,7 +108,8 @@ export function readVault(source: SourceFiles, config: Config, report: Report): 
     notes.push({
       path: f.path,
       file: f.path.replace(/\.md$/i, ".md"),
-      name,
+      name: isIndexFile(f.path) ? folderName(f.path, source.name) : name,
+      isIndex: isIndexFile(f.path) && !isPageOfItsOwn(config, f.path, data),
       changedAt: f.changedAt,
       frontMatter,
     });
@@ -102,10 +119,18 @@ export function readVault(source: SourceFiles, config: Config, report: Report): 
   for (const note of notes) {
     const base = path.posix.basename(note.file).toLowerCase();
     if (base !== INDEX_FILE && base !== LOG_FILE) continue;
-    const stem = note.file.slice(0, -".md".length);
+    const dir = path.posix.dirname(note.file);
+    if (note.isIndex) {
+      note.file = path.posix.join(dir, INDEX_FILE);
+      continue;
+    }
+    const stem = path.posix.join(
+      dir,
+      base === LOG_FILE ? "log-note" : config.index.name.replaceAll("{folder}", note.name),
+    );
     let n = 1;
     let file: string;
-    do file = `${stem}-note${n++ === 1 ? "" : `-${n - 1}`}.md`;
+    do file = `${stem}${n++ === 1 ? "" : `-${n - 1}`}.md`;
     while (taken.has(keyOf(file)));
     taken.add(keyOf(file));
     note.file = file;

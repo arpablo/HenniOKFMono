@@ -121,7 +121,7 @@ const QUERIES = ["dataview", "dataviewjs", "tasks", "query", "base", "tracker", 
 const label = (text: string) => text.replace(/([\\[\]])/g, "\\$1");
 
 /** A path as the destination of a link: relative, each part encoded. */
-function hrefTo(from: string, to: string): string {
+export function hrefTo(from: string, to: string): string {
   const way = path.posix.relative(path.posix.dirname(from), to);
   return way
     .split("/")
