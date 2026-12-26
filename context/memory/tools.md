@@ -57,6 +57,10 @@
   itself. That builds nothing where a binary fits, yet it looks for a
   compiler first and fails. `.npmrc` with `ignore-scripts=true` skips it.
   Every native module of the tree has its binary in a package.
+  The same stopped the image of the converters (2026-12-26): its base
+  `bookworm-slim` has no Python, and a `Dockerfile` does not see `.npmrc`,
+  so `docker/Dockerfile.converters` names `--ignore-scripts` itself. Test
+  such an image on the slim base, the full one has Python and hides it.
 - **A workspace dependency is written `"*"`**; npm links the package from
   `packages/` into `node_modules/@okfmono/`.
 
