@@ -2,6 +2,7 @@ import { type ChildProcess, spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { stripVTControlCharacters } from "node:util";
 import { afterEach, expect, it } from "vitest";
 import { checkRepeated, checkSources } from "@okfmono/okf-producer/check";
 import { parseServiceList } from "@okfmono/okf-sources/service-list";
@@ -164,7 +165,9 @@ it("the recipes of the guide pass the tests the guide gives them", { timeout: 60
       encoding: "utf8",
       env: terminal(),
     });
-    return { status: done.status, output: done.stdout + done.stderr };
+    // Vitest writes colours on a CI server, also into a pipe.
+    const output = stripVTControlCharacters(done.stdout + done.stderr);
+    return { status: done.status, output };
   };
   const published = run(
     "apps/recipes/main.mts",
