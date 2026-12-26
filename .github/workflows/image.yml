@@ -3,6 +3,10 @@
 # ghcr.io/<owner>/okf-bundle-viewer with the tags latest, the short commit
 # and the date. A release starts it again, so that latest names the new
 # version. A VPS pulls it from there (INSTALL.md).
+#
+# The image of the converters, ghcr.io/<owner>/okf-converters, is made the
+# same way in a job of its own, for amd64 and arm64: it has no build step,
+# so emulating the other processor takes little time.
 name: Image
 
 on:
@@ -87,3 +91,57 @@ jobs:
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
             org.opencontainers.image.revision=${{ steps.version.outputs.commit }}
           cache-from: type=gha
+
+  converters:
+    # The same filter as above, for the same reason.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Determine version and name
+        id: version
+        run: |
+          echo "commit=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+          echo "date=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+          echo "image=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/okf-converters" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-qemu-action@v4
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/Dockerfile.converters
+          platforms: linux/amd64
+          load: true
+          tags: okf-converters:check
+          cache-from: type=gha,scope=converters
+          cache-to: type=gha,mode=max,scope=converters
+      # Runs each converter on its example, with and without a token.
+      - run: docker/check-converters.sh okf-converters:check
+      - name: Publish
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/Dockerfile.converters
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ${{ steps.version.outputs.image }}:latest
+            ${{ steps.version.outputs.image }}:${{ steps.version.outputs.commit }}
+            ${{ steps.version.outputs.image }}:${{ steps.version.outputs.date }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ steps.version.outputs.commit }}
+          cache-from: type=gha,scope=converters

@@ -36,6 +36,7 @@ angle brackets, such as `<subdomain>.<domain>`, stands for your own value.
 | File | What it is |
 | --- | --- |
 | `docker/Dockerfile` | the image: the server of the library on Node 22, with `git` for Git sources, running as the user `node` (UID 1000) on port 3000 |
+| `docker/Dockerfile.converters` | the image of the converters for Obsidian and CSV files, for the optional services of the Compose files |
 | `docker/build.sh` | builds the image with its version, commit and build time, which `/status` shows |
 | `docker/compose.vps.yml` | the OKF Viewer on the VPS, attached to the network of Traefik, with the short service `data-owner` that gives the data directory to UID 1000 before each start |
 | `docker/compose.traefik.yml` | Traefik itself, for a VPS that has none yet |
@@ -402,6 +403,10 @@ A bundle reaches the library through a source:
   directory into the container with a further line under `volumes` in
   `docker/compose.vps.yml`, such as `- /srv/bundles:/bundles:ro`, and name
   `/bundles/...` in `/srv/okf-bundle-viewer/library.json`; then restart.
+- **An Obsidian vault or a table in a CSV file.** The Compose files hold a
+  converter for each as an optional service. The guide
+  [Converters in Docker](manuals/connect-knowledge-sources/converters-in-docker.md)
+  shows how to switch it on.
 
 Under "Status" "Read now" reads every source at once; otherwise the library
 looks every 60 seconds (`OKF_REFRESH_SECONDS`). Under "Folders"

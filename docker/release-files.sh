@@ -23,6 +23,11 @@ cp compose.local.yml local.env.example compose.vps.yml compose.traefik.yml \
 # The version in place of latest, so that the files keep to their release.
 sed -i "s|ghcr\.io/arpablo/okf-bundle-viewer:latest|$image:$version|" \
   "$target/$name/compose.local.yml" "$target/$name"/{local,vps}.env.example
+sed -i "s|ghcr\.io/arpablo/okf-converters:latest|${image%/*}/okf-converters:$version|" \
+  "$target/$name"/compose.{local,vps}.yml
+for file in compose.{local,vps}.yml; do
+  grep -qF "okf-converters:$version" "$target/$name/$file"
+done
 for file in compose.local.yml local.env.example vps.env.example; do
   grep -qF "$image:$version" "$target/$name/$file"
 done

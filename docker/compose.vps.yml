@@ -130,6 +130,7 @@ services:
       # - /srv/my-bundle:/bundle:ro
     networks:
       - traefik
+      - converters
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=${TRAEFIK_NETWORK:-traefik-proxy}"
@@ -166,7 +167,76 @@ services:
         condition: service_completed_successfully
     restart: unless-stopped
 
+  # --- The converters ------------------------------------------------------
+  # Two optional services that turn knowledge in another format into OKF
+  # while it changes. They are off until .env names them:
+  #
+  #   COMPOSE_PROFILES=obsidian,csv
+  #   OKF_SOURCE_CONVERTERS=<a long random word>
+  #   OKF_OBSIDIAN_DIR=<the folder of the vault>
+  #   OKF_CSV_DIR=<the folder with the table>
+  #
+  # An admin then adds each one once under "Sources", "New web service", with
+  # the address http://obsidian:3390/okf/bundles or
+  # http://csv:3390/okf/bundles and the token variable OKF_SOURCE_CONVERTERS.
+  # They have no port on the host: only this project reaches them. For a
+  # second vault or table copy a service and give the copy another name,
+  # folder and --id.
+  obsidian:
+    profiles: [obsidian]
+    image: ${OKF_CONVERTERS_IMAGE:-ghcr.io/arpablo/okf-converters:latest}
+    pull_policy: ${OKF_CONVERTERS_PULL_POLICY:-always}
+    command:
+      - obsidian
+      - serve
+      - --source=/source
+      - --host=0.0.0.0
+      # The id is part of the address of every page: choose it once.
+      - --id=${OKF_OBSIDIAN_ID:-notes}
+      - --title=${OKF_OBSIDIAN_TITLE:-Notes}
+    environment:
+      # The word the viewer sends; both read it from the same line of .env.
+      OKF_PRODUCER_TOKEN: ${OKF_SOURCE_CONVERTERS:-}
+    volumes:
+      - type: bind
+        source: ${OKF_OBSIDIAN_DIR:-./obsidian}
+        target: /source
+        read_only: true
+        # A wrong path is an error, not an empty folder.
+        bind:
+          create_host_path: false
+    networks:
+      - converters
+    restart: unless-stopped
+
+  csv:
+    profiles: [csv]
+    image: ${OKF_CONVERTERS_IMAGE:-ghcr.io/arpablo/okf-converters:latest}
+    pull_policy: ${OKF_CONVERTERS_PULL_POLICY:-always}
+    command:
+      - csv
+      - serve
+      - --source=/source
+      - --host=0.0.0.0
+      - --id=${OKF_CSV_ID:-table}
+      # Empty: the title in csv-okf.json counts.
+      - --title=${OKF_CSV_TITLE:-}
+    environment:
+      OKF_PRODUCER_TOKEN: ${OKF_SOURCE_CONVERTERS:-}
+    volumes:
+      - type: bind
+        source: ${OKF_CSV_DIR:-./csv}
+        target: /source
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - converters
+    restart: unless-stopped
+
 networks:
+  # Between the viewer and the converters.
+  converters:
   # The network Traefik is attached to. It exists already; Compose does not create it.
   traefik:
     external: true

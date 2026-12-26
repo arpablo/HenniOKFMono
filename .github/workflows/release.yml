@@ -140,6 +140,15 @@ jobs:
           docker compose -f docker/compose.local.yml up -d
           curl -sS --fail -o /dev/null --retry 30 --retry-delay 2 --retry-all-errors \
             http://localhost:3002/bundles/fina-s1
+      - name: Build the converters
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/Dockerfile.converters
+          platforms: linux/${{ matrix.arch }}
+          load: true
+          tags: okf-converters:check
+      - run: docker/check-converters.sh okf-converters:check
       # Without a tag: only the job "publish" gives it a name.
       - name: Push without a tag
         id: push
@@ -164,7 +173,7 @@ jobs:
     name: Publish
     needs: [version, linux, windows, long, image]
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     permissions:
       contents: write
       packages: write
@@ -174,6 +183,7 @@ jobs:
       IMAGE: ${{ needs.version.outputs.image }}
     steps:
       - uses: actions/checkout@v6
+      - uses: docker/setup-qemu-action@v4
       - uses: docker/setup-buildx-action@v4
       - uses: docker/login-action@v4
         with:
@@ -194,6 +204,30 @@ jobs:
           fi
           if [ -z "$VERSION" ]; then tags+=(--dry-run); fi
           docker buildx imagetools create "${tags[@]}" "$IMAGE@$AMD64" "$IMAGE@$ARM64"
+      # The image of the converters, with the same names as that of the viewer.
+      - name: Name the converters
+        id: converters
+        run: |
+          name="${IMAGE%/*}/okf-converters"
+          {
+            echo "tags<<END"
+            echo "$name:${VERSION:-rehearsal}"
+            if [ -n "$VERSION" ] && [[ "$VERSION" != *-* ]]; then echo "$name:${VERSION%.*}"; fi
+            echo "END"
+          } >> "$GITHUB_OUTPUT"
+      - name: Build the converters for both processors
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/Dockerfile.converters
+          platforms: linux/amd64,linux/arm64
+          # A rehearsal builds them and publishes nothing.
+          push: ${{ needs.version.outputs.version != '' }}
+          tags: ${{ steps.converters.outputs.tags }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ needs.version.outputs.commit }}
+            org.opencontainers.image.version=${{ needs.version.outputs.version }}
       - name: Make the release
         if: needs.version.outputs.version != ''
         env:
