@@ -1,9 +1,9 @@
 ---
 type: Article
 title: "OKF Made Me Build My Own Viewer"
-description: "Part 1 of 5. How a new open format sent me from four years of Obsidian to a viewer of my own, and how it answers the question I ask about every page. Can I trust this?"
+description: "Part 1 of 6. How a new open format sent me from four years of Obsidian to a viewer of my own, and how it answers the question I ask about every page. Can I trust this?"
 tags: [okf, obsidian, provenance, trust, origin-story, viewer, series]
-generated: { by: claude-code/2.1.353, at: "2026-12-21T08:40:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T12:54:00Z" }
 ---
 
 ![A steel card cabinet with walnut handles, its lower drawer pulled open, index cards standing in it](images/photo-cabinet.jpg)
@@ -19,7 +19,7 @@ folders and text files that people and machines could both rely on.
 This is the story of how that promise sent me away from a tool I had
 loved for four years, and why I ended up writing a viewer of my own.
 
-*This is part 1 of a series of five articles on the OKF Viewer. Each part
+*This is part 1 of a series of six articles on the OKF Viewer. Each part
 can be read on its own. Together they follow the viewer from one folder
 of Markdown files to a library that people and AI agents share.*
 

@@ -74,7 +74,7 @@ Documentation ([`okf-viewer-documentation`](manuals/okf-viewer-documentation/ind
 starts with the installation and then serves guests, signed-in users,
 agents, admins and publishers. Introducing the OKF Viewer
 ([`introducing-okf-viewer`](manuals/introducing-okf-viewer/index.md)) holds
-a series of five articles on how the viewer came about. Enhance OKF Viewer
+a series of six articles on how the viewer came about. Enhance OKF Viewer
 ([`enhance-okf-viewer`](manuals/enhance-okf-viewer/index.md)) shows how to
 create a layout of your own, by hand and with AI. Build your own OKF app
 ([`build-your-own-okf-app`](manuals/build-your-own-okf-app/index.md)) is a

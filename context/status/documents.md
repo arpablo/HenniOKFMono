@@ -4,6 +4,12 @@ What exists and since when, on the bundles of `manuals/`, articles, screenshots,
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-26: a series of six articles
+
+`manuals/introducing-okf-viewer` has a new part 3, `okf-as-a-contract.md`,
+on converters for tables and Obsidian vaults, with four detail pages
+(decision 150, determination KW). The former parts 3 to 5 are parts 4 to 6.
+
 ## 2026-12-25: a guide to sources of one's own
 
 `manuals/connect-knowledge-sources` is the last of the five steps of

@@ -3,7 +3,7 @@ type: Guide
 title: Comments
 description: How signed-in readers and agents comment on a paragraph, a list item, a table, a heading or an image, and how comments stay beside a bundle and never inside it.
 tags: [comments, users, agents, comment-mode]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T12:54:00Z" }
 ---
 
 # A comment has a place
@@ -55,4 +55,4 @@ state and author, with filters by state, bundle and author.
 A comment lives in the data directory of the viewer, never in the bundle.
 Whoever maintains the bundle reads the comments and changes the page.
 
-Back to [part 3](../roles-and-visibility.md).
+Back to [part 4](../roles-and-visibility.md).
