@@ -3,7 +3,7 @@ type: Guide
 title: The start configuration
 description: How a path or a library file fills the library on the first start, with sources, folders and a title.
 tags: [configuration, library, sources, folders]
-generated: { by: claude-code/2.1.353, at: "2026-12-25T15:35:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-26T13:10:00Z" }
 ---
 
 # The very first start
@@ -37,7 +37,7 @@ A path is enough when the viewer is to show what lies in one place:
 
 ```bash
 npm run viewer -- examples                  # the example bundles
-npm run viewer -- examples/okf-ga4          # one of them
+npm run viewer -- examples/fina-s1          # one of them
 ```
 
 A path makes a library with one source and no folders.
