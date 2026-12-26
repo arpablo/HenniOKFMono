@@ -3,6 +3,9 @@ import { type FrontMatter, parseFrontMatter } from "@okfmono/okf/front-matter";
 import { INDEX_FILE, LOG_FILE } from "@okfmono/okf/resolve";
 import type { SourceFile, SourceFiles } from "@okfmono/okf-producer/converter";
 import { filePathAllowed } from "@okfmono/okf-sources/service-list";
+import { tagsInText } from "./body.ts";
+import { CONFIG_FILE, type Config, isIn, isMarked, keyOf, missingPlaces } from "./config.ts";
+import { tagsIn } from "./properties.ts";
 
 /**
  * A vault as the converter sees it: its notes with the file each becomes,
@@ -24,6 +27,8 @@ export type Note = {
 
 export type Vault = {
   notes: Note[];
+  /** The files that are no notes, such as images. */
+  others: SourceFile[];
   /** What a link of a note leads to; `target` is without its heading. */
   find: (target: string, from: string) => Note | SourceFile | null;
 };
@@ -35,19 +40,22 @@ const isNote = (p: string) => /\.md$/i.test(p);
 /** Files Obsidian and its plugins show in their own way, which no page of OKF can hold. */
 const OWN_FORMAT = /\.(canvas|base|excalidraw|excalidraw\.md)$/i;
 
-/** The key under which Obsidian compares two paths. */
-const keyOf = (p: string) => p.normalize("NFC").toLowerCase();
-
 /** Whether the owner keeps a note from being published, with the property of Obsidian Publish. */
 function isPrivate(fm: FrontMatter): boolean {
   return fm.state === "ok" && (fm.data.publish === false || fm.data.publish === "false");
 }
 
-export function readVault(source: SourceFiles, report: Report): Vault {
+export function readVault(source: SourceFiles, config: Config, report: Report): Vault {
+  const paths = source.files.map((f) => f.path);
+  for (const place of missingPlaces(config, paths)) {
+    report(`names "${place}", but no file was found there`, CONFIG_FILE);
+  }
+  let unmarked = 0;
   const notes: Note[] = [];
   const others: SourceFile[] = [];
   const taken = new Set<string>();
   for (const f of source.files) {
+    if (f.path === CONFIG_FILE || config.exclude.some((e) => isIn(f.path, e))) continue;
     if (OWN_FORMAT.test(f.path)) {
       report("not converted: a format of Obsidian or a plugin", f.path);
       continue;
@@ -70,6 +78,16 @@ export function readVault(source: SourceFiles, report: Report): Vault {
       report("left out: it says publish: false", f.path);
       continue;
     }
+    const data = frontMatter.state === "ok" ? frontMatter.data : {};
+    const tags = () => [
+      ...tagsIn(data.tags),
+      ...tagsIn(data.tag),
+      ...tagsInText(frontMatter.body),
+    ];
+    if (config.convert === "marked" && !isMarked(config, { path: f.path, data, tags })) {
+      unmarked += 1;
+      continue;
+    }
     const name = path.posix.basename(f.path).replace(/\.md$/i, "");
     notes.push({
       path: f.path,
@@ -79,6 +97,7 @@ export function readVault(source: SourceFiles, report: Report): Vault {
       frontMatter,
     });
   }
+  if (unmarked > 0) report(`${unmarked} notes without a mark were left out`);
   // OKF reserves two names in every folder.
   for (const note of notes) {
     const base = path.posix.basename(note.file).toLowerCase();
@@ -129,5 +148,5 @@ export function readVault(source: SourceFiles, report: Report): Vault {
       null
     );
   };
-  return { notes, find };
+  return { notes, others, find };
 }

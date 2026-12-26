@@ -49,16 +49,76 @@ before the first `--write`.
 | `--exclude` | all | a folder to leave out, such as `Templates`; more than once if needed |
 | `--title` | `serve`, `publish` | the title of the bundle, else the name of the vault |
 | `--id` | `serve`, `publish` | the lasting name of the bundle, else made from the name of the vault. Set it when the folder may be renamed |
-| `--author` | `serve`, `publish` | who wrote the notes, such as `human:anna`. Without it the pages name nobody |
+| `--author` | `serve`, `publish` | who wrote the notes, such as `human:anna`. Without it the pages name the converter |
 | `--target`, `--path`, `--branch` | `publish` | where the bundle goes |
 | `--host`, `--port`, `--format` | `serve` | how the service answers |
+
+## The file `obsidian-okf.json`
+
+A file with this name in the root of the vault says how the vault is
+converted. Every key is optional, and a vault without the file gets the
+defaults. This one shows all keys.
+
+```json
+{
+  "convert": "marked",
+  "marks": {
+    "properties": { "publish": true },
+    "tags": ["share"],
+    "folders": ["Public"]
+  },
+  "exclude": ["Templates", "Private"],
+  "types": {
+    "default": "Concept",
+    "map": { "Book note": "Reference" },
+    "folders": { "Journal": "Journalentry" }
+  },
+  "maps": {
+    "types": ["MOC"],
+    "folders": ["Maps"],
+    "files": ["Start.md", "Projects/Overview.md"]
+  },
+  "modified": ["updated", "created"]
+}
+```
+
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `convert` | `"all"` | `"all"` converts every note, `"marked"` only those with a mark |
+| `marks.properties` | none | a note is marked when a property has this value, or a list that holds it |
+| `marks.tags` | none | a note is marked by this tag or one below it, such as `#share/web` |
+| `marks.folders` | none | a note is marked by lying in this folder |
+| `exclude` | none | folders to leave out with all their files, in addition to `--exclude` |
+| `types.default` | `"Concept"` | the type of a note without one |
+| `types.map` | none | the type in OKF for a type in the vault. A type that is not named stays as it is |
+| `types.folders` | none | the type of the notes in a folder that have none of their own |
+| `maps.types`, `maps.folders`, `maps.files` | none | the notes that become maps (`OKF-Map`) |
+| `modified` | the time of the file | the property with the date of the last change, or a list of which the first with a date counts |
+
+- One mark is enough. `publish: false` keeps a note out whatever its marks.
+- The type of a note is decided in this order. A map comes first, then the
+  type of the note itself, then its innermost folder, then the default.
+- A folder always means everything below it too. Upper and lower case do not
+  matter in names of folders, files, types, tags and properties.
+- A date without a time zone is read as UTC. In a Git repository the time
+  of the last commit stands for the time of the file.
+- A mistake in the file, such as an unknown key, ends the conversion. A
+  folder or file that does not exist is named in the messages.
+
+The date goes into `generated.at`, where OKF 0.3 keeps the time of the last
+change. OKF wants an actor beside it. That is `--author`, or the converter
+itself when nobody is named.
+
+A map gets its structure from the first list of its page. When the links of a
+note stand in several lists or behind other words, the converter gathers them
+in one list at the start and leaves the text below it.
 
 ## What becomes of a note
 
 | In Obsidian | In OKF |
 | --- | --- |
-| properties | the front matter. A property OKF does not know becomes `x-obsidian-<name>` |
-| a note without `type` | `type: Note` |
+| properties | all of them stand under `x-origin-properties` with their names and values. Those OKF knows, and those starting with `x-`, stand in the front matter too |
+| a note without `type` | `type: Concept`, unless `obsidian-okf.json` says otherwise |
 | `[[Note]]`, `[[Note#Heading\|text]]` | a Markdown link to the page |
 | a link to a note that is missing | its text, and a message |
 | `![[image.png]]` | an image. The size after the bar is lost |
@@ -72,7 +132,9 @@ before the first `--write`.
 ## What stays out
 
 - Notes with the property `publish: false`, hidden files such as
-  `.obsidian/`, and every folder given with `--exclude`.
+  `.obsidian/`, and every folder given with `--exclude` or in
+  `obsidian-okf.json`.
+- Notes without a mark, when `obsidian-okf.json` asks for one.
 - Comments, `%%like this%%` and `<!-- like this -->`.
 - Attachments that no published note links.
 - Canvas, Bases and Excalidraw files. Blocks of Dataview and other plugins
@@ -87,5 +149,5 @@ bundle, so read that list and the result before you show it to others.
 `example-vault/` holds a small vault with all of this:
 
 ```bash
-npm run obsidian -- serve --source apps/obsidian-okf/example-vault --exclude Templates
+npm run obsidian -- serve --source apps/obsidian-okf/example-vault
 ```

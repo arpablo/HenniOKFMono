@@ -4,6 +4,13 @@ What exists and since when, on sources, folders, the library file and its seed, 
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-26: a vault says how it is converted
+
+The file `obsidian-okf.json` at the root of a vault sets which notes are
+converted, their types, the maps and the property with the last change. All
+properties of a note stand under `x-origin-properties`. Decision 145,
+determination KR.
+
 ## 2026-12-25: a converter for Obsidian
 
 `apps/obsidian-okf` turns a vault into one bundle (`npm run obsidian`), with

@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Bring in an Obsidian vault
-description: Run the converter for Obsidian as a service or into a repository, decide what stays private, and give notes lasting ids.
+description: Run the converter for Obsidian as a service or into a repository, decide what stays private, set types and maps, and give notes lasting ids.
 tags: [obsidian, converters, sources]
-generated: { by: claude-code/2.1.358, at: "2026-12-25T16:20:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-26T11:05:00Z" }
 ---
 
 # Before you start
@@ -19,14 +19,62 @@ npm ci
 
 # Decide what others may see
 
-**Every note goes into the bundle unless you say otherwise.** You have three
+**Every note goes into the bundle unless you say otherwise.** You have four
 ways to keep something out.
 
 - Give a note the property `publish: false`.
-- Leave out a whole folder with `--exclude`, such as `--exclude Journal`.
+- Leave out a whole folder with `--exclude`, such as `--exclude Journal`, or
+  under `exclude` in the file `obsidian-okf.json`.
+- Convert only notes that carry a mark. The next section shows how.
 - Put a remark between `%%` signs. The converter removes it.
 
 An attachment goes along only when a published note links it.
+
+# Say how the vault is converted
+
+Put a file named `obsidian-okf.json` into the root of the vault. Every key is
+optional.
+
+```json
+{
+  "convert": "marked",
+  "marks": {
+    "properties": { "publish": true },
+    "tags": ["share"],
+    "folders": ["Public"]
+  },
+  "exclude": ["Templates", "Private"],
+  "types": {
+    "default": "Concept",
+    "map": { "Book note": "Reference" },
+    "folders": { "Journal": "Journalentry" }
+  },
+  "maps": {
+    "types": ["MOC"],
+    "folders": ["Maps"],
+    "files": ["Start.md", "Projects/Overview.md"]
+  },
+  "modified": ["updated", "created"]
+}
+```
+
+- `convert` is `all` or `marked`. With `marked`, a note goes along only when
+  it has one of the `marks`, which are a property, a tag or a folder.
+- `exclude` names folders that stay out.
+- `types.map` gives a type of your vault another name in OKF. A type you do
+  not name stays as it is.
+- `types.folders` gives a type to the notes of a folder that have none.
+  Every other note without a type gets `types.default`.
+- `maps` names the notes that become [maps](https://github.com/arpablo/HenniOKFMono/blob/main/manuals/okf-viewer-extensions/maps.md)
+  of the bundle, by their type, their folder or their path.
+- `modified` names the property that holds the date of the last change.
+  Without it the time of the file counts.
+
+Each page keeps all properties of its note under `x-origin-properties`. So
+readers can see every property of a published note, whether OKF knows it or not.
+
+A misspelled key ends the conversion with a message, so that no note gets out
+by mistake.
 
 # Try it into an empty folder
 

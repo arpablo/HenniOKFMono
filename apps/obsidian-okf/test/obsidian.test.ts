@@ -138,7 +138,7 @@ describe("the text of a note", () => {
 });
 
 describe("the properties of a note", () => {
-  it("become the front matter, with those OKF does not know as x-obsidian", async () => {
+  it("become the front matter, and all of them stand under x-origin-properties too", async () => {
     const r = await convert(
       {
         "Lamp.md":
@@ -148,23 +148,34 @@ describe("the properties of a note", () => {
     );
     const { data } = r.page("Lamp.md");
     expect(data).toMatchObject({
-      type: "Note",
+      type: "Concept",
       title: "Lamp",
       description: "A lamp",
       tags: ["a", "b/c", "d/e"],
-      "x-obsidian-aliases": ["L"],
-      "x-obsidian-status": "in progress",
-      "x-obsidian-rating": 5,
-      "x-obsidian-my-key": "x",
-      "x-obsidian-sources": ["book"],
       "x-own": 1,
       generated: { by: "human:anna" },
     });
-    expect(Object.keys(data)).not.toContain("x-obsidian-empty");
-    // Without an author nobody is named.
+    expect(data["x-origin-properties"]).toEqual({
+      tags: ["a", "#b/c"],
+      aliases: ["L"],
+      status: "in progress",
+      rating: 5,
+      description: "A lamp",
+      empty: null,
+      "my key": "x",
+      "x-own": 1,
+      sources: ["book"],
+    });
+    expect(data).not.toHaveProperty("status");
+    expect(data).not.toHaveProperty("rating");
+    // Without an author the converter is named, since OKF knows no time without an actor.
     expect((await convert({ "a.md": "" })).page("a.md").data).toEqual({
-      type: "Note",
+      type: "Concept",
       title: "a",
+      generated: {
+        by: `obsidian-okf/${obsidian.version}`,
+        at: expect.stringMatching(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/),
+      },
     });
   });
 
@@ -231,10 +242,213 @@ describe("the files of a vault", () => {
   });
 });
 
+describe("the configuration of a vault", () => {
+  const CONFIG = "obsidian-okf.json";
+  const withConfig = (config: unknown, files: Record<string, string>) =>
+    convert({
+      [CONFIG]: typeof config === "string" ? config : JSON.stringify(config),
+      ...files,
+    });
+  const typesOf = (r: Awaited<ReturnType<typeof convert>>, ...files: string[]) =>
+    files.map((f) => r.page(f).data.type);
+
+  it("gives the type by the note, then its innermost folder, then the default", async () => {
+    const r = await withConfig(
+      {
+        types: {
+          default: "Thought",
+          map: { Buch: "Book" },
+          folders: { "Tagebücher/": "Journalentry", "Tagebücher/Reisen": "Trip" },
+        },
+      },
+      {
+        "a.md": "",
+        "b.md": "---\ntype: buch\n---",
+        "c.md": "---\ntype: Film\n---",
+        // The folder as macOS may write it, with its umlaut in two characters.
+        "Tagebu\u0308cher/d.md": "",
+        "Tagebu\u0308cher/e.md": "---\ntype: Buch\n---",
+        "Tagebu\u0308cher/Reisen/f.md": "",
+        "Tagebücher2/g.md": "",
+      },
+    );
+    expect(typesOf(r, "a.md", "b.md", "c.md", "Tagebücher2/g.md")).toEqual([
+      "Thought",
+      "Book",
+      "Film",
+      "Thought",
+    ]);
+    const below = "Tagebu\u0308cher";
+    expect(typesOf(r, `${below}/d.md`, `${below}/e.md`, `${below}/Reisen/f.md`)).toEqual([
+      "Journalentry",
+      "Book",
+      "Trip",
+    ]);
+    expect(r.page("b.md").data["x-origin-properties"]).toEqual({ type: "buch" });
+    expect(Object.keys(r.texts)).not.toContain(CONFIG);
+    expect(r.messages).toEqual([]);
+  });
+
+  it("names the property with the last change, else the file counts", async () => {
+    const vault = tempDir("vault");
+    writeFiles(vault, {
+      [CONFIG]: '{ "modified": ["Updated", "created"] }',
+      "day.md": "---\nupdated: 2026-01-31\n---",
+      "time.md": "---\nupdated:\ncreated: 2026-01-31T08:30\n---",
+      "zone.md": "---\nupdated: 2026-01-31T08:30:15+02:00\n---",
+      "bad.md": "---\nupdated: yesterday\n---",
+      "none.md": "",
+    });
+    const past = new Date("2026-01-02T03:04:05.678Z");
+    for (const f of ["bad.md", "none.md"]) fs.utimesSync(path.join(vault, f), past, past);
+    const { bundles, messages } = await produce(obsidian, await open(vault), { id: "v" });
+    const at = (file: string) => {
+      const text = bundles[0].files.find((f) => f.path === file)!.content as string;
+      return /^ {2}at: ['"]?([^'"\n]+)/m.exec(text)![1];
+    };
+    expect(["day.md", "time.md", "zone.md", "bad.md", "none.md"].map(at)).toEqual([
+      "2026-01-31T00:00:00Z",
+      "2026-01-31T08:30:00Z",
+      "2026-01-31T06:30:15Z",
+      "2026-01-02T03:04:05Z",
+      "2026-01-02T03:04:05Z",
+    ]);
+    expect(messages).toHaveLength(1);
+    expect(messages[0]).toMatchObject({ file: "bad.md" });
+  });
+
+  it("leaves out folders, and names one that is not there", async () => {
+    const r = await withConfig(
+      { exclude: ["templates", "Private/Deep", "Jornal"] },
+      {
+        "a.md": "![[x.png]] [[t]]",
+        "Templates/t.md": "",
+        "Private/Deep/x.png": "",
+        "Private/b.md": "",
+      },
+    );
+    expect(Object.keys(r.texts).sort()).toEqual([
+      "Private/b.md",
+      "Private/index.md",
+      "a.md",
+      "index.md",
+    ]);
+    expect(r.messages).toContain(`${CONFIG}: names "Jornal", but no file was found there`);
+  });
+
+  it("takes only notes with a mark when it says so", async () => {
+    const files = {
+      "property.md": "---\nokf: true\n---",
+      "list.md": "---\nkind: [x, public]\n---",
+      "tag.md": "Text #share/web",
+      "Public/deep/folder.md": "",
+      "no.md": "---\nokf: false\n---\n`#share` #shared %%#share%%",
+      "private.md": "---\nokf: true\npublish: false\n---",
+    };
+    const marks = {
+      properties: { okf: true, kind: "public" },
+      tags: ["#share"],
+      folders: ["Public"],
+    };
+    const r = await withConfig({ convert: "marked", marks }, files);
+    expect(Object.keys(r.texts).filter((f) => !f.endsWith("index.md"))).toEqual([
+      "Public/deep/folder.md",
+      "list.md",
+      "property.md",
+      "tag.md",
+    ]);
+    expect(r.messages).toContain(": 1 notes without a mark were left out");
+    expect(Object.keys((await withConfig({ marks }, files)).texts)).toContain("no.md");
+    await expect(
+      withConfig({ convert: "marked", marks: { tags: ["none"] } }, files),
+    ).rejects.toThrow("No note of the vault carries a mark");
+  });
+
+  it("makes maps by type, folder and file", async () => {
+    const r = await withConfig(
+      {
+        types: { map: { MOC: "Overview" } },
+        maps: { types: ["moc"], folders: ["Maps"], files: ["Start", "b/Home.md"] },
+      },
+      {
+        "Start.md": "[[a]]",
+        "b/Home.md": "[[a]]",
+        "b/Start.md": "[[a]]",
+        "Maps/m.md": "[[a]]",
+        "moc.md": "---\ntype: MOC\n---\n[[a]]",
+        "a.md": "",
+      },
+    );
+    expect(
+      typesOf(r, "Start.md", "b/Home.md", "b/Start.md", "Maps/m.md", "moc.md", "a.md"),
+    ).toEqual(["OKF-Map", "OKF-Map", "Concept", "OKF-Map", "OKF-Map", "Concept"]);
+  });
+
+  it.each([
+    ["* [[a]] first\n  * [[b]]\n* [[c]]", null],
+    [
+      "## One\n\n- [[a]]\n  - [[b]]\n\n## Two\n\n- [[c]]",
+      "* [a](a.md)\n  * [b](b.md)\n* [c](c.md)",
+    ],
+    [
+      "- **Word:** [[a]], [[b]]\n- none\n  - [[c|C *c*]]",
+      "* [a](a.md)\n* [b](b.md)\n* [C *c*](c.md)",
+    ],
+    ["See [[a]] and [[b#x]], not https://example.org/c.md.", "* [a](a.md)\n* [b > x](b.md)"],
+  ])("gives a map its structure: %s", async (text, list) => {
+    const files = { "a.md": "", "b.md": "", "c.md": "" };
+    const plain = await convert({ "M.md": text, ...files });
+    const r = await withConfig({ maps: { files: ["M"] } }, { "M.md": text, ...files });
+    const body = plain.page("M.md").body;
+    if (list === null) expect(r.page("M.md").body).toBe(body);
+    else {
+      expect(r.page("M.md").body.startsWith(`${list}\n`)).toBe(true);
+      expect(r.page("M.md").body.endsWith(body)).toBe(true);
+    }
+    const target = tempDir("map");
+    writeFiles(target, r.texts);
+    const { bundles } = await checkSources([
+      { id: "map", kind: "directory", directory: target, layout: "bundle" },
+    ]);
+    expect(bundles[0].findings).toEqual([]);
+  });
+
+  it.each([
+    ["{ exclude: [] }", "no valid JSON"],
+    ["[]", "the file is an object"],
+    [{ excludes: ["Private"] }, 'no key "excludes"'],
+    [{ exclude: "Private" }, '"exclude" is a list'],
+    [{ exclude: ["/"] }, "no place in the vault"],
+    [{ exclude: ["../x"] }, "no place in the vault"],
+    [{ types: { default: 1 } }, '"types.default"'],
+    [{ types: { map: { a: 1 } } }, '"types.map"'],
+    [{ maps: { file: [] } }, '"maps" knows no key "file"'],
+    [{ marks: { properties: { a: [] } } }, '"marks.properties"'],
+    [{ convert: "some" }, '"convert"'],
+    [{ convert: "marked" }, "what marks a note"],
+    [{ modified: 1 }, '"modified"'],
+  ])("ends the conversion with a mistake in it: %j", async (config, text) => {
+    await expect(withConfig(config, { "a.md": "" })).rejects.toThrow(text);
+  });
+
+  it("counts for the ids too", async () => {
+    const vault = tempDir("vault");
+    writeFiles(vault, {
+      [CONFIG]: '\uFEFF{ "exclude": ["Templates"] }',
+      "a.md": "",
+      "Templates/t.md": "",
+    });
+    const lines: string[] = [];
+    const out = { log: (t: string) => lines.push(t), error: (t: string) => lines.push(t) };
+    expect(await idsCommand(["--source", vault], { cwd: "/", out })).toBe(0);
+    expect(lines[0]).toContain("a.md");
+    expect(lines.at(-1)).toContain("1 notes would be changed");
+  });
+});
+
 describe("the example vault", () => {
   const example = async () =>
-    (await produce(obsidian, await open(EXAMPLE, ["Templates"]), { author: "human:anna" }))
-      .bundles;
+    (await produce(obsidian, await open(EXAMPLE), { author: "human:anna" })).bundles;
 
   it("becomes a bundle without findings, the same as a service and in a folder", async () => {
     const target = tempDir("target");
@@ -246,7 +460,7 @@ describe("the example vault", () => {
 
     const service = await serve({
       converter: obsidian,
-      open: () => open(EXAMPLE, ["Templates"]),
+      open: () => open(EXAMPLE),
       author: "human:anna",
       port: 0,
     });
@@ -298,7 +512,7 @@ describe("the example vault", () => {
       "conformant with OKF 0.3",
     );
     expect(fs.readFileSync(path.join(target, "index.md"), "utf8")).toContain("Garden notes");
-    expect(run("ids", ...source, "--exclude", "Templates")).toContain("Every note has its id.");
+    expect(run("ids", ...source)).toContain("Every note has its id.");
     expect(run("--help")).toContain("--write");
   });
 });

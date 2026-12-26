@@ -8,6 +8,7 @@ import type { Output } from "@okfmono/okf-producer/check-source";
 import { ProducerError } from "@okfmono/okf-producer/converter";
 import { isAddress, openSource } from "@okfmono/okf-producer/source";
 import { SCP_KEY, isUrn, urnKey } from "@okfmono/okf-scp/scp";
+import { configOf } from "./config.ts";
 import { ID_PROPERTY } from "./properties.ts";
 import { readVault } from "./vault.ts";
 
@@ -57,7 +58,7 @@ export async function idsCommand(
   const root = path.resolve(options.cwd, values.source);
   try {
     const source = await openSource({ source: root, exclude: values.exclude, cache: root });
-    const { notes } = readVault(source, () => {});
+    const { notes } = readVault(source, configOf(source), () => {});
     const born = (p: string) => fs.statSync(path.join(root, p)).birthtimeMs;
     // The oldest file of several with one id is the original.
     const byAge = notes

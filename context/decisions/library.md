@@ -40,6 +40,14 @@ On 2026-12-06:
     example, on a framework that further converters share. Built in steps;
     the first is determination KL, the second KM, the third KN,
     the fourth KP.
+145. **A JSON file in a vault of Obsidian sets its conversion** (2026-12-26).
+    It stands at the root of the vault and names the mapping of types (one
+    not named stays), the type of a note without one (`Concept` by
+    default), the type by folder, the property with the last change (the
+    time of the file by default), the folders left out, the notes that
+    become maps (by folder, type or path), and whether all notes are
+    converted or only marked ones, where a folder can be the mark. All
+    properties of a note stand under `x-origin-properties`. Determination KR.
 
 ## Determined by Claude, confirmed
 
@@ -293,7 +301,7 @@ On 2026-12-08, confirmed with decision 47:
   of one bundle can use. What Obsidian adds is replaced in place, the rest
   of a text stays byte for byte. The title is the property `title`, else
   the name of the note. A key of OKF counts only in the shape OKF asks for,
-  every other property becomes `x-obsidian-...`. An embedded note that
+  every other property became `x-obsidian-...` until decision 145. An embedded note that
   stands alone becomes an embed of the viewer, more than the spec asked
   for. What a reader of Obsidian does not see stays out: comments, notes
   with `publish: false`, and attachments that no published note links. No
@@ -301,3 +309,18 @@ On 2026-12-08, confirmed with decision 47:
   property `okf-id`, since Obsidian edits no nested ones; the command
   `ids` writes it, only with `--write`, keeps the time of the file, and
   gives a copy an id of its own.
+- **KR. How the file of a vault is read** (2026-12-26, unconfirmed).
+  Decision 145. The file is `obsidian-okf.json`, visible, since hidden
+  files of a source are not read. All notes are converted unless it says
+  `marked`. A map comes before the type of the note, that before its
+  innermost folder, that before the default. The time of the last change is
+  `generated.at`, since `timestamp` is a legacy key in OKF 0.3. It needs an
+  actor, so the converter names itself without `--author`, which replaces
+  that part of KP. A date without a zone is UTC, so that every computer
+  gives the same bundle. A mistake in the file ends the conversion, because
+  a misspelled `exclude` would publish what it should keep out; a place
+  that does not exist is only a message. Keys with `x-` stay in the front
+  matter beside `x-origin-properties`, since extensions read them there. A
+  map whose links do not stand in one list gets such a list at its start,
+  because the viewer reads the structure from the first list only. The
+  command `ids` follows the file too.

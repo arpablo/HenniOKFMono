@@ -9,12 +9,17 @@ import {
 } from "@okfmono/okf-producer/converter";
 import { SCP_KEY, SCP_VERSIONS, isUrn, urnKey } from "@okfmono/okf-scp/scp";
 import { convertBody } from "./body.ts";
+import { configOf, modifiedAt, typeOf } from "./config.ts";
+import { isMap, withStructure } from "./map.ts";
 import { convertProperties, titleIn } from "./properties.ts";
 import { type Note, readVault } from "./vault.ts";
 
 /** The converter from a vault of Obsidian to one bundle of OKF. */
 
 const OKF_VERSION = "0.3";
+
+const NAME = "obsidian-okf";
+const VERSION = "0.2.0";
 
 /** A page: its front matter and its text. */
 function pageText(data: Record<string, unknown>, body: string): string {
@@ -69,13 +74,17 @@ function indexes(
 }
 
 export const obsidian: Converter = {
-  name: "obsidian-okf",
-  version: "0.1.0",
+  name: NAME,
+  version: VERSION,
   layout: "bundle",
   async convert(source, options) {
     const { report } = options;
-    const vault = readVault(source, report);
-    if (vault.notes.length === 0) return [];
+    const config = configOf(source);
+    const vault = readVault(source, config, report);
+    if (vault.notes.length === 0) {
+      if (config.convert === "all") return [];
+      throw new ProducerError("No note of the vault carries a mark, so there is no bundle.");
+    }
     const id = options.id ?? slugify(source.name);
     if (!id) {
       throw new ProducerError(`The vault "${source.name}" needs an --id for its address.`);
@@ -92,13 +101,19 @@ export const obsidian: Converter = {
       if (note.frontMatter.state === "unreadable") {
         report(`its properties were not read: ${note.frontMatter.reason}`, note.path);
       }
+      const reportHere = (t: string) => report(t, note.path);
       const text = convertBody(note.frontMatter.body, { note, vault, report, titleOf });
       const data = convertProperties(dataOf(note), {
         name: note.name,
+        type: typeOf(config, note.path, dataOf(note).type),
         tags: text.tags,
-        changedAt: note.changedAt,
-        author: options.author,
-        report: (t) => report(t, note.path),
+        changedAt: modifiedAt(
+          config,
+          { data: dataOf(note), changedAt: note.changedAt },
+          reportHere,
+        ),
+        author: options.author ?? `${NAME}/${VERSION}`,
+        report: reportHere,
       });
       const concept = (data[SCP_KEY] as { id?: unknown } | undefined)?.id;
       if (isUrn(concept)) {
@@ -107,7 +122,11 @@ export const obsidian: Converter = {
         else ids.set(urnKey(concept), note.path);
       }
       // Its title stands above the page already.
-      files[note.file] = pageText(data, bodyWithoutTitle(text.body, titleOf(note)));
+      const body = bodyWithoutTitle(text.body, titleOf(note));
+      files[note.file] = pageText(
+        data,
+        isMap(data.type) ? withStructure(body, reportHere) : body,
+      );
       pages.set(note.file, {
         title: titleOf(note),
         description: typeof data.description === "string" ? data.description : null,
@@ -116,8 +135,7 @@ export const obsidian: Converter = {
     }
     // Only what a note shows or links: a file nobody names may be there by accident.
     for (const f of linked) files[f] = source.copy(f);
-    const others = source.files.filter((f) => !/\.(md|canvas|base|excalidraw)$/i.test(f.path));
-    const unused = others.filter((f) => !linked.has(f.path)).length;
+    const unused = vault.others.filter((f) => !linked.has(f.path)).length;
     if (unused > 0) report(`${unused} files that no note links were left out`);
 
     const root = {

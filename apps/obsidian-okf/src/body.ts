@@ -133,6 +133,24 @@ function hrefTo(from: string, to: string): string {
 
 const isNote = (f: Note | SourceFile): f is Note => "file" in f;
 
+/** The tags of a text without comments, outside of its code and formulas. */
+function tagsBeside(body: string, code: readonly Range[]): string[] {
+  const tags: string[] = [];
+  for (const m of body.matchAll(/(?<=^|\s)#([\p{L}\p{N}\p{Extended_Pictographic}_/-]+)/gmu)) {
+    const at = { start: m.index, end: m.index + m[0].length };
+    if (/^\d+$/.test(m[1]) || inside(at, code)) continue;
+    tags.push(m[1].replace(/\/+$/, ""));
+  }
+  return tags;
+}
+
+/** The tags in the text of a note, without `#`. */
+export function tagsInText(raw: string): string[] {
+  const body = withoutComments(raw);
+  const { code, formulas } = literal(body);
+  return tagsBeside(body, [...code, ...formulas]);
+}
+
 export type ConvertedBody = {
   body: string;
   /** The tags in the text, without `#`. */
@@ -314,11 +332,5 @@ export function convertBody(raw: string, context: BodyContext): ConvertedBody {
     edits.push({ start, end: start + 2, text: "**" }, { start: end - 2, end, text: "**" });
   }
 
-  const tags: string[] = [];
-  for (const m of body.matchAll(/(?<=^|\s)#([\p{L}\p{N}\p{Extended_Pictographic}_/-]+)/gmu)) {
-    const at = { start: m.index, end: m.index + m[0].length };
-    if (/^\d+$/.test(m[1]) || inside(at, code)) continue;
-    tags.push(m[1].replace(/\/+$/, ""));
-  }
-  return { body: apply(body, edits), tags, files: [...files] };
+  return { body: apply(body, edits), tags: tagsBeside(body, code), files: [...files] };
 }

@@ -139,7 +139,9 @@ search and accessibility.
 | `src/main.ts` | the command `npm run obsidian` | |
 | `src/converter.ts` | the converter: the pages and the `index.md` of every folder | `obsidian` |
 | `src/vault.ts` | the notes and files of a vault, their names in the bundle, what a link leads to | `Note`, `Vault`, `Report`, `readVault` |
-| `src/body.ts` | the text of a note: links, embeds, callouts, comments, tags | `ConvertedBody`, `BodyContext`, `convertBody` |
-| `src/properties.ts` | the properties of a note as front matter | `ID_PROPERTY`, `titleIn`, `convertProperties` |
+| `src/config.ts` | the file `obsidian-okf.json` of a vault: reading and checking it, marks, types, maps, the time of the last change | `CONFIG_FILE`, `DEFAULT_TYPE`, `Config`, `parseConfig`, `configOf`, `keyOf`, `isIn`, `missingPlaces`, `isMarked`, `typeOf`, `modifiedAt` |
+| `src/map.ts` | the structure of a note that becomes a map | `isMap`, `withStructure` |
+| `src/body.ts` | the text of a note: links, embeds, callouts, comments, tags | `ConvertedBody`, `BodyContext`, `convertBody`, `tagsInText` |
+| `src/properties.ts` | the properties of a note as front matter | `ORIGIN_KEY`, `ID_PROPERTY`, `tagsIn`, `titleIn`, `convertProperties` |
 | `src/ids.ts` | concept ids written into a vault | `IDS_USAGE`, `withId`, `idsCommand` |
 | `example-vault/` | a small vault with everything the converter knows | |
