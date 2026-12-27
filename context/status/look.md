@@ -4,6 +4,14 @@ What exists and since when, on style variants, layouts, the start page of a bund
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-27: standard pictures for folders and bundles in Rhino
+
+Rhino shows the hippo behind a large folder on `folder-tile` and with a
+bundle of pages on `bundle-tile`, in place of the folder photo of OKF and
+of its drawn covers (determination LC). An image of the folder or a cover
+of the bundle still wins. Playground keeps the folder photo and the drawn
+covers. Looked at in Chromium only.
+
 ## 2026-12-25: fonts, a picture for bundles and a frame in a layout
 
 A layout brings its own fonts in `fonts/` (`ownFonts`), a picture for

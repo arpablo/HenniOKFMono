@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-27
+* **Update**: [Style variants](style-variants.md) describes the standard pictures of Rhino for folders and bundles.
 * **Update**: [Accounts and settings](accounts-and-settings.md) describes the list of `SourceManager` with its details behind a click and the buttons for a new source.
 
 ## 2026-12-25

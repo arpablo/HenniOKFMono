@@ -62,7 +62,12 @@
     "library-head": {
       "file": "library-head.webp"
     },
-    "bundle-tile": null,
+    "folder-tile": {
+      "file": "folder-tile.webp"
+    },
+    "bundle-tile": {
+      "file": "bundle-tile.webp"
+    },
     "folder-head": {
       "file": "folder-head.webp"
     },

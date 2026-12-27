@@ -3,7 +3,7 @@ type: Guide
 title: Style variants
 description: "How the style variants OKF, Playground and Rhino, and the custom variants of an admin, give the same markup different looks through tokens, attributes on the element html and rules of their own."
 tags: [components, css, style-variants, playground, rhino, theming]
-generated: { by: claude-code/2.1.353, at: "2026-12-24T19:30:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-27T10:00:00Z" }
 ---
 
 # One markup, several looks
@@ -85,6 +85,11 @@ stage the rules set the tokens `--color-okf-*` again, so every part there
 turns light on dark without a rule of its own. A colour of a custom
 variant on the base Rhino therefore acts on the page and leaves the
 stages alone.
+
+Rhino has pictures of its own for `folder-tile` and `bundle-tile`. The two
+letters over the picture of a bundle are smaller than in OKF, so that they
+stay clear of the hippo. On the dark head of a bundle they turn light with
+the tokens of the stage.
 
 # The pictures of a layout
 

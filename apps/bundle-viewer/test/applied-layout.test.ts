@@ -10,7 +10,7 @@ describe("the pictures of a place", () => {
     expect(head.playful).not.toBeNull();
     const tile = picturesOf("folder-tile", "en");
     expect(tile.okf).not.toBeNull();
-    expect(tile.rhino).toEqual(tile.okf);
+    expect(tile.playful).toEqual(tile.okf);
   });
 
   it("leave out a picture of the standard where only an own one is wanted", () => {
