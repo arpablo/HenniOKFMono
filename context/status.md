@@ -9,7 +9,8 @@ topic, and its row at the top of the list below.
 
 - Embeds: no embed across bundles and none of an address in the web. A
   page of the Fina S2 in `fina-scp-combined` shows its embed of a shared
-  hazard as a broken link. The articles of `introducing-henniokf` and
+  hazard as a broken link, and only the reader of a map sets it in
+  (decision 161). The articles of `introducing-henniokf` and
   the picture `extensions.png` of the manual show four extensions.
 
 - The tables and the questions of the profile lie in

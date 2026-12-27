@@ -50,6 +50,9 @@ export type Embed = {
   fragment: string | null;
 };
 
+/** An embed whose target the bundle does not have: the target as written and where its paragraph begins. */
+export type BrokenEmbed = { raw: string; start: number };
+
 /** What is wrong with a link that has the title of an embed. */
 export type EmbedProblem = { code: FindingCode; line: number | null; text: string };
 
@@ -57,7 +60,7 @@ export type EmbedProblem = { code: FindingCode; line: number | null; text: strin
  * The embeds of a body that stands in `file`. A link with the title of an
  * embed that is none is a problem: it does not stand alone in its paragraph,
  * or it leads to no concept of the bundle. A broken link is the finding
- * `link-broken` already and no problem here.
+ * `link-broken` already and no problem here; it stands in `broken`.
  */
 export function bodyEmbeds(
   body: string,
@@ -65,7 +68,7 @@ export function bodyEmbeds(
   files: BundleFiles,
   isConcept: (file: string) => boolean,
   bodyLine = 1,
-): { embeds: Embed[]; problems: EmbedProblem[] } {
+): { embeds: Embed[]; problems: EmbedProblem[]; broken: BrokenEmbed[] } {
   const tree = parseBody(body);
   const definitions = new Map<string, Definition>();
   const collect = (n: Nodes) => {
@@ -86,6 +89,7 @@ export function bodyEmbeds(
   };
   const embeds: Embed[] = [];
   const problems: EmbedProblem[] = [];
+  const broken: BrokenEmbed[] = [];
   const alone = (p: Paragraph): Nodes | null => {
     const parts = p.children.filter((c) => !(c.type === "text" && c.value.trim() === ""));
     return parts.length === 1 && targetOf(parts[0]) !== null ? parts[0] : null;
@@ -119,7 +123,9 @@ export function bodyEmbeds(
             file: r.file,
             fragment: r.fragment ?? null,
           });
-        } else if (r.kind !== "unresolved") {
+        } else if (r.kind === "unresolved") {
+          broken.push({ raw: target, start: at.start.offset });
+        } else {
           problems.push({
             code: "embed-target",
             line: lineOf(n),
@@ -134,7 +140,7 @@ export function bodyEmbeds(
   // A paragraph that is one embed is taken as a whole; any other link with
   // the title is one in running text.
   walk(tree, null);
-  return { embeds, problems };
+  return { embeds, problems, broken };
 }
 
 /**

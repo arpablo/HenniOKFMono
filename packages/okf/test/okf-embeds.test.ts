@@ -185,5 +185,8 @@ describe("the text of an embed", () => {
       ].join("\n"),
     );
     expect(bodyEmbeds(pages["a.md"], "a.md", files, () => true).embeds).toHaveLength(2);
+    expect(
+      bodyEmbeds('Text.\n\n[Gone](gone.md "embed")', "a.md", files, () => true).broken,
+    ).toEqual([{ raw: "gone.md", start: 7 }]);
   });
 });

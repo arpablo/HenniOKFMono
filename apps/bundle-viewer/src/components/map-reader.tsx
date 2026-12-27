@@ -181,10 +181,7 @@ export function MapReader({
             </Heading>
           )}
           {isOpen && (
-            <div
-              id={`${e.id}${INSIDE}text`}
-              className="mt-2 mb-6 border-l-2 border-okf-accent pl-4 sm:pl-6"
-            >
+            <div id={`${e.id}${INSIDE}text`} className="mt-2 mb-6 sm:pl-6">
               {e.id in texts ? (
                 texts[e.id]
               ) : failed.has(e.id) ? (

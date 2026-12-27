@@ -199,6 +199,7 @@ repository is looked up here.
 | 158 | A reader for maps | [reading](decisions/reading.md) |
 | 159 | The reader shows the text alone | [reading](decisions/reading.md) |
 | 160 | Guests and extensions on one page of the settings | [application](decisions/application.md) |
+| 161 | The reader shows a hazard once, without a line beside a concept | [reading](decisions/reading.md) |
 
 ## Determined by Claude, confirmed
 
@@ -505,6 +506,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | LE | How a map stands in focus | [look](decisions/look.md) |
 | LF | How the reader of a map works | [reading](decisions/reading.md) |
 | LG | How the page Viewer Configuration is laid out | [application](decisions/application.md) |
+| LH | Where a hazard stands in the reader | [reading](decisions/reading.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

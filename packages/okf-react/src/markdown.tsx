@@ -71,6 +71,13 @@ export type RenderContext = {
    * or null where the link stays. Without it every embed is its link.
    */
   embed?: (target: EmbedPlace) => ReactNode | null;
+  /**
+   * What stands in the place of an embed whose target the bundle does not
+   * have, or null where its link stays. `raw` is the target as written.
+   */
+  brokenEmbed?: (raw: string, offset: number | null) => ReactNode | null;
+  /** Shows a link whose target the bundle does not have as plain text, without a mark. */
+  plainBrokenLinks?: boolean;
   /** How many levels the headings move down besides the one of the title; for a text set in. */
   headingShift?: number;
   /** The level of the heading over the footnotes, 2 by default; for a text set in. */
@@ -229,7 +236,9 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
 
   /** A link the renderer does not make: its text stays, marked, with the reason as tooltip. */
   const text_ = (children: ReactNode, target: string, broken: boolean) =>
-    broken ? (
+    broken && c.plainBrokenLinks ? (
+      <>{children}</>
+    ) : broken ? (
       <span
         className="okf-link okf-link--broken"
         title={format(c.labels.notWrittenTitle, { target })}
@@ -252,21 +261,20 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
       </Heading>
     );
   };
-  /** The concept a paragraph embeds: it holds one link with the title of an embed and no more. */
-  const embedOf = (node: HastElement | undefined): EmbedPlace | null => {
+  /** What stands for a paragraph that is an embed: it holds one link with that title and no more. */
+  const embedded = (node: HastElement | undefined): ReactNode | null => {
     const inner = (node?.children ?? []).filter(
       (n) => !(n.type === "text" && n.value.trim() === ""),
     );
     const link = inner.length === 1 ? inner[0] : null;
     if (link?.type !== "element" || link.tagName !== "a") return null;
     if (!isEmbedTitle(link.properties?.title)) return null;
-    const r = resolve(c.file, rawOf(link, link.properties?.href), c.files);
+    const raw = rawOf(link, link.properties?.href);
+    const at = node?.position?.start.offset ?? null;
+    const r = resolve(c.file, raw, c.files);
+    if (r.kind === "unresolved") return c.brokenEmbed?.(raw, at) ?? null;
     if (r.kind !== "page") return null;
-    return {
-      file: r.file,
-      fragment: r.fragment ?? null,
-      offset: node?.position?.start.offset ?? null,
-    };
+    return c.embed?.({ file: r.file, fragment: r.fragment ?? null, offset: at }) ?? null;
   };
 
   const parts: Components = {
@@ -285,11 +293,7 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
     h4: ({ node, children }) => h(4, node, children),
     h5: ({ node, children }) => h(5, node, children),
     h6: ({ node, children }) => h(6, node, children),
-    p: ({ node, children }) => {
-      const target = c.embed ? embedOf(node) : null;
-      const set = target ? c.embed!(target) : null;
-      return set ?? <p id={place(node)}>{children}</p>;
-    },
+    p: ({ node, children }) => embedded(node) ?? <p id={place(node)}>{children}</p>,
     li: ({ node, children, className, id: given }) => {
       // A footnote definition keeps its id; a citation links to its source.
       if (typeof given === "string" && given.startsWith(`${notes}fn-`)) {

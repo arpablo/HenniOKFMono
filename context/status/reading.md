@@ -13,6 +13,10 @@ below their place as well, and footnotes of several texts on one page keep
 their IDs apart. Tested in `apps/bundle-viewer/test/reading.test.tsx` and
 `apps/bundle-viewer/e2e/map-reader.spec.ts`. Looked at in Chromium only.
 
+Since decision 161 an opened concept has no line beside it, a hazard stands
+once, also where its embed leads to no page (determination LH), and a link
+without a target is plain text.
+
 ## 2026-12-25: the current page in view in the contents
 
 The contents beside a page went back to their beginning with every page, so
