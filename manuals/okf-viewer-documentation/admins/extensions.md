@@ -1,16 +1,17 @@
 ---
 type: Guide
 title: Extensions
-description: Switching on and off what the viewer does beyond plain OKF, such as maps, skills as plugins, hazards, embeds and the OKF Structured Concept Profile.
-tags: [admins, extensions, maps, hazards, embeds, plugins, scp]
-generated: { by: claude-code/2.1, at: "2026-12-27T15:50:00Z" }
+description: Switching on and off what the viewer does beyond plain OKF, such as maps, skills as plugins, hazards, embeds, the OKF Structured Concept Profile, ratings and related pages.
+tags: [admins, extensions, maps, hazards, embeds, plugins, scp, ratings]
+generated: { by: claude-code/2.1, at: "2026-12-27T16:30:00Z" }
 ---
 
-# Plain OKF, plus five switches
+# Plain OKF, plus seven switches
 
 Out of the box the viewer reads plain OKF. Five extensions add more,
-such as reading paths, safety messages and plugins. You decide which of
-them your library uses.
+such as reading paths, safety messages and plugins. Two features of the
+viewer itself, ratings and related pages, have a switch too. You decide
+which of them your library uses.
 
 # What an extension is
 
@@ -31,23 +32,30 @@ beyond that for pages of a certain type or with a certain key.
 [Skills as plugins](../agents/plugins.md) describe what readers and agents
 see of them.
 
-# Switching an extension
+Two more switches stand in the same list. They read nothing from a bundle.
 
-The gear, then **Viewer Configuration**, lists the five in its section
+| Feature | What the viewer does |
+| --- | --- |
+| Ratings | shows five stars below every page, and the list **Favorites** to a signed-in account ([Ratings and favorites](../users/ratings-and-favorites.md)) |
+| Related pages | names up to three pages close in meaning below the text of a page, and to agents. It needs the [semantic search](../agents/semantic-search.md) |
+
+# Switching an extension or a feature
+
+The gear, then **Viewer Configuration**, lists all seven in its section
 **Extensions**, below the switches for
-[guests](who-sees-what.md#what-guests-may). The toggle of an extension
-switches it off or on. The button **?** beside a name explains it and says
-what it reads, and a click on the title of a section folds it. Every extension is on until
+[guests](who-sees-what.md#what-guests-may). A toggle switches its
+extension or feature off or on. The button **?** beside a name explains it and says
+what it reads, and a click on the title of a section folds it. Everything is on until
 you switch it off, unless the setting `OKF_EXTENSIONS` of the installation
 names those that start on. Once you switch one here, your choice counts
 and the setting no longer does.
 
 ![The page Viewer Configuration with the switches for guests and the extensions](../images/extensions.png)
 
-The viewer reads the bundles again with the next page anyone opens. With
-many bundles that page takes a moment.
+After you switch an extension, the viewer reads the bundles again. With
+many bundles that takes a moment. Ratings and related pages change at once.
 
-# What changes while an extension is off
+# What changes while one is off
 
 No bundle is changed, and no page disappears. A page of the extension is
 shown as an ordinary concept with its type, and the findings of the
@@ -68,5 +76,10 @@ extension are not reported.
 * **Structured Concept Profile off.** No page shows the panel "Concept",
   an address `/concept/<id>` answers "not found", and the tool
   `find_concept` of MCP is gone. Comments and ratings stay on their pages.
+* **Ratings off.** No page shows the stars, the header has no entry
+  "Favorites", and the page `/favorites` answers "not found". The ratings
+  given so far stay stored.
+* **Related pages off.** No page names related pages, and `read_page` of
+  MCP gives no `related`. The search still finds pages by meaning.
 
-Switching an extension on again brings all of it back.
+Switching it on again brings all of it back, the ratings included.

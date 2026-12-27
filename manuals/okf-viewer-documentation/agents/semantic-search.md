@@ -3,7 +3,7 @@ type: Guide
 title: The semantic search
 description: How the search finds pages by meaning, for agents and for readers, and how an admin switches it on and chooses the model.
 tags: [agents, search, semantic, embeddings]
-generated: { by: claude-code/2.1.353, at: "2026-12-24T11:10:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-27T16:30:00Z" }
 ---
 
 # Words are not meaning
@@ -37,7 +37,8 @@ copies or translations of the same concept. When no page is close enough,
 nothing stands there.
 
 An agent gets the same pages from `read_page`, under `related`
-([The tools](tools.md#related-pages)).
+([The tools](tools.md#related-pages)). The admin can
+[switch the related pages off](../admins/extensions.md) and keep the search.
 
 # Switching it on
 

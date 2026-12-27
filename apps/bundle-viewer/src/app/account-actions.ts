@@ -8,6 +8,7 @@ import type { ReadState } from "@okfmono/okf-react/status";
 import * as work from "@okfmono/okf-next/actions";
 import { getTexts } from "../i18n/server";
 import { bundleOf, loadLibrary } from "../lib/load";
+import { featureActive } from "../lib/extensions";
 import { ensureInstance } from "../lib/instance";
 import { readNow } from "../lib/library";
 
@@ -52,6 +53,7 @@ export async function ratePage(
   stars: number | null,
 ): Promise<PageRating | null> {
   await ensureInstance();
+  if (!featureActive("ratings")) return null;
   // Only a page of a bundle the account sees can be rated.
   return asRequest(async () => {
     const loaded = await loadLibrary();

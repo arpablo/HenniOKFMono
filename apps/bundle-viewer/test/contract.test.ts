@@ -7,10 +7,10 @@ import { GET as connect } from "../src/app/connect.md/route";
 import { GET as install } from "../src/app/install.md/route";
 import { GET as llms } from "../src/app/llms.txt/route";
 import { GET as openapi } from "../src/app/openapi.json/route";
-import { EXTENSION_IDS } from "@okfmono/okf/extensions";
 import { configureMcpPublic } from "@okfmono/okf-next/mcp-public";
 import { connectGuide } from "../src/lib/connect-guide";
 import { ROUTES } from "../src/lib/contract";
+import { SWITCH_IDS } from "../src/lib/extensions";
 
 const APP = fileURLToPath(new URL("../src/app", import.meta.url));
 const request = (path: string) =>
@@ -135,13 +135,13 @@ describe("the descriptions for agents", () => {
     );
   });
 
-  it("/install.md asks for every extension and names only what exists", async () => {
+  it("/install.md asks for everything the admin can switch and names only what exists", async () => {
     const answer = install(request("/install.md"));
     expect(answer.headers.get("content-type")).toContain("text/markdown");
     const text = await answer.text();
     expect(text).toMatch(/^# Install the OKF Viewer/);
     expect(text).toContain("https://docs.example.org");
-    for (const id of EXTENSION_IDS) expect(text).toContain(`| \`${id}\` |`);
+    for (const id of SWITCH_IDS) expect(text).toContain(`| \`${id}\` |`);
     const root = fileURLToPath(new URL("../../..", import.meta.url));
     const node = JSON.parse(fs.readFileSync(`${root}/package.json`, "utf8")).engines.node;
     expect(text).toContain(`${node.replace(/\D/g, "")} or newer`);

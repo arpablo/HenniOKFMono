@@ -739,7 +739,7 @@ describe("the current protocol", () => {
 
   it("names the related pages the application gives, in its order", async () => {
     const bundle = "okf-acme-retail";
-    let related: (route: string) => Promise<string[]> = async () => [];
+    let related: (route: string) => Promise<string[] | null> = async () => [];
     const ranking = createOkfMcpHandler({
       name: "okf-test",
       version: "1.0.0",
@@ -751,7 +751,7 @@ describe("the current protocol", () => {
         mayUseMcp: true,
       }),
       related: async (page, view) =>
-        (await related(page.route)).map((r) => view.pages.find((p) => p.route === r)!),
+        (await related(page.route))?.map((r) => view.pages.find((p) => p.route === r)!) ?? null,
     });
     const client = await modern((input, init) => ranking.fetch(new Request(input, init)));
     const read = async (from: typeof client, args: Record<string, unknown> = {}) =>
@@ -786,6 +786,10 @@ describe("the current protocol", () => {
     const without = await read(client);
     expect(without.related).toEqual([]);
     expect(without.text).toBe(page.text);
+
+    // Switched off in the application: no such field.
+    related = async () => null;
+    expect(await read(client)).not.toHaveProperty("related");
     await client.close();
     await ranking.close();
 

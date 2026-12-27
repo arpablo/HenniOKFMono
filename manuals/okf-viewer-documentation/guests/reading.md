@@ -3,7 +3,7 @@ type: Guide
 title: Finding and reading
 description: The start page, folders, the start page of a bundle, a page with its panel, the phone and the two languages.
 tags: [guests, reading, start-page, folders, page-details]
-generated: { by: claude-code/2.1.358, at: "2026-12-25T16:10:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-27T16:30:00Z" }
 ---
 
 # The start page
@@ -74,7 +74,7 @@ Here is where you spend most of your time.
   bundle that are close in meaning and that the text does not link to. It
   stands there only where the admin has switched on the
   [semantic search](../agents/semantic-search.md) and a page is close
-  enough.
+  enough. The admin can also [switch them off](../admins/extensions.md).
 - At the end, **Previous** and **Next** follow the order of the contents.
 - Images open large with a click, and Escape closes them.
 

@@ -3,7 +3,7 @@ type: Guide
 title: The tools
 description: Every tool of the MCP server, for reading, images, concepts with an id, hazards, embeds and comments, with the resource and the skills.
 tags: [agents, mcp, tools, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T20:03:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-27T16:30:00Z" }
 ---
 
 # What the server offers
@@ -49,7 +49,8 @@ route, title, description and `url`. Pages the text links to are left out,
 because the answer names them under `linksTo`.
 
 The list is empty when no page is close enough, while the vectors are
-computed, and without the semantic search.
+computed, and without the semantic search. The field is missing while the
+admin has the related pages [switched off](../admins/extensions.md).
 
 # Images
 

@@ -9,7 +9,7 @@ import { NotConfiguredNotice } from "../../../components/notices";
 import { SwitchRow, SwitchSection } from "../../../components/switch-section";
 import { getTexts } from "../../../i18n/server";
 import { VIEWER_PATH } from "../../../lib/addresses";
-import { readExtensions } from "../../../lib/extensions";
+import { FEATURE_IDS, SWITCH_IDS, readSwitches } from "../../../lib/extensions";
 import { ensureInstance } from "../../../lib/instance";
 import { loadLibrary } from "../../../lib/load";
 import { releaseOrigin } from "../../../lib/release-admin";
@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * with a toggle per row and the explanations behind "?". Guests:
  * what they may beyond reading the bundles, from `access.json` of the data
  * directory. Extensions: what the viewer does beyond plain OKF, each part
- * with what it reads, from `extensions.json`, also before the next reading.
+ * with what it reads, and the features of the viewer itself, from `extensions.json`, also before the next reading.
  */
 export default async function ViewerSettingsPage() {
   await ensureInstance();
@@ -38,7 +38,7 @@ export default async function ViewerSettingsPage() {
   const A = t.accessSettings;
   const E = t.extensionSettings;
   const allowed = readGuestAccess();
-  const on = readExtensions(loaded.library.config);
+  const on = readSwitches(loaded.library.config);
   const count = (n: number, total: number) => format(V.count, { n, total });
   return (
     <section className="mx-auto max-w-3xl px-4 py-10">
@@ -69,7 +69,7 @@ export default async function ViewerSettingsPage() {
       <SwitchSection
         id="extensions"
         title={E.title}
-        count={count(EXTENSIONS.filter((e) => on.has(e.id)).length, EXTENSIONS.length)}
+        count={count(on.size, SWITCH_IDS.length)}
         help={E.text}
         helpLabel={format(V.help, { name: E.title })}
       >
@@ -94,6 +94,21 @@ export default async function ViewerSettingsPage() {
               }
               action={switchExtensionAction}
               fields={{ id: e.id, on: active ? "0" : "1" }}
+            />
+          );
+        })}
+        {FEATURE_IDS.map((id) => {
+          const active = on.has(id);
+          return (
+            <SwitchRow
+              key={id}
+              data-extension={id}
+              name={E.names[id]}
+              on={active}
+              help={E.texts[id]}
+              helpLabel={format(V.help, { name: E.names[id] })}
+              action={switchExtensionAction}
+              fields={{ id, on: active ? "0" : "1" }}
             />
           );
         })}

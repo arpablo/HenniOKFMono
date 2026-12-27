@@ -176,6 +176,8 @@ export const de: Texts = {
       hazards: "Gefahrenhinweise",
       embeds: "Einbettungen",
       scp: "Structured Concept Profile",
+      ratings: "Bewertungen",
+      related: "Verwandte Seiten",
     },
     texts: {
       maps: "Eine Seite vom Typ OKF-Map gibt den Seiten ihres Bundles eine andere Ordnung als die Ordner. Der Viewer bietet sie als Inhaltsverzeichnis an.",
@@ -186,6 +188,10 @@ export const de: Texts = {
       embeds:
         "Ein Link mit dem Titel embed, der allein in seinem Absatz steht, holt den Text des Konzepts herein, zu dem er führt. Der Viewer zeigt diesen Text an seiner Stelle, einen Gefahrenhinweis als seine Box. Jeder andere Leser zeigt den Link.",
       scp: "Konzept-ids, Revisionen, Sprachen und Relationen zwischen Konzepten. Der Viewer zeigt Kopien, Übersetzungen und neuere Revisionen einer Seite.",
+      ratings:
+        "Fünf Sterne unter jeder Seite, mit dem Durchschnitt für alle, und die Liste Favoriten des angemeldeten Kontos. Solange das aus ist, bleiben die bisherigen Bewertungen gespeichert.",
+      related:
+        "Bis zu drei Seiten desselben Bundles mit ähnlicher Bedeutung, unter dem Text einer Seite und für Agenten über MCP. Sie brauchen die semantische Suche, die die Einstellung OKF_EMBEDDING_MODEL einschaltet.",
     },
   },
   setup: {

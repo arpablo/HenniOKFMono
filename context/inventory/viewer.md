@@ -13,7 +13,7 @@
 | `src/lib/build-id.ts` | what names the build of the application, for the reuse of the index: `buildId` |
 | `src/lib/index-builder.ts` | the build of the index in a worker thread: `IndexBuild`, `IndexBuilder`, `buildInWorker` |
 | `src/lib/index-worker.ts` | the code of that thread |
-| `src/lib/extensions.ts` | the extensions the admin left on, in `extensions.json` of the data directory: `ExtensionRejected`, `initialExtensions` (`OKF_EXTENSIONS`), `readExtensions`, `switchExtension`, `readExtensionsNow`, `extensionActive`, `extensionsKey` |
+| `src/lib/extensions.ts` | the extensions and the features of the viewer (ratings, related pages) the admin left on, in `extensions.json` of the data directory: `FEATURE_IDS`, `FeatureId`, `SWITCH_IDS`, `SwitchId`, `SwitchSet`, `isFeatureId`, `ExtensionRejected`, `initialSwitches` (`OKF_EXTENSIONS`), `readSwitches`, `readExtensions`, `switchExtension`, `readExtensionsNow`, `extensionActive`, `featureActive`, `extensionsKey` |
 | `src/lib/store.ts` | `library.json` in the data directory, its seed and its sources: `SourceRejected`, `SEED_NOTE`, `PREVIOUS_LIBRARY`, `seeded`, `writeWhole`, `readStoredText`, `storedSources`, `SourceInput`, `EditableKind`, `saveSource`, `deleteSource` |
 | `src/lib/one-bundle.ts` | the library of `OKF_BUNDLE`: `oneBundleLibrary` |
 | `src/lib/check-bundle.ts` | the findings of the bundles at a path without a viewer, through `@okfmono/okf-producer/check`: `checkBundles`, `checkReport` |

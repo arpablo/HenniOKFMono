@@ -27,7 +27,7 @@ import { HeaderSearch } from "../components/header-search";
 import { LanguageSwitch } from "../components/language-switch";
 import { LayoutImage } from "../components/layout-image";
 import { getTexts } from "../i18n/server";
-import { extensionActive } from "../lib/extensions";
+import { extensionActive, featureActive } from "../lib/extensions";
 import { ensureInstance } from "../lib/instance";
 import { SETTINGS_PATH } from "../lib/addresses";
 import { loadLibrary } from "../lib/load";
@@ -150,7 +150,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
                         : []),
                     ],
                   },
-                  ...(who && can(who.role, "rate")
+                  ...(who && can(who.role, "rate") && featureActive("ratings")
                     ? [{ title: t.ratings.favorites, href: FAVORITES_PATH }]
                     : []),
                   ...(readsComments

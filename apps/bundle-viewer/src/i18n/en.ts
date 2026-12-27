@@ -175,6 +175,8 @@ export const en = {
       hazards: "Hazards",
       embeds: "Embeds",
       scp: "Structured Concept Profile",
+      ratings: "Ratings",
+      related: "Related pages",
     },
     texts: {
       maps: "A page of the type OKF-Map gives the pages of its bundle another order than the folders. The viewer offers it as a table of contents.",
@@ -185,6 +187,10 @@ export const en = {
       embeds:
         "A link with the title embed that stands alone in its paragraph takes in the text of the concept it leads to. The viewer shows that text in its place, and a hazard as its box. Every other reader shows the link.",
       scp: "Concept ids, revisions, languages and relations between concepts. The viewer shows copies, translations and newer revisions of a page.",
+      ratings:
+        "Five stars below every page, with the average for everyone, and the list Favorites of the signed-in account. While this is off, the ratings given so far stay stored.",
+      related:
+        "Up to three pages of the same bundle that are close in meaning, below the text of a page and for agents over MCP. They need the semantic search, which the setting OKF_EMBEDDING_MODEL switches on.",
     },
   },
   setup: {
