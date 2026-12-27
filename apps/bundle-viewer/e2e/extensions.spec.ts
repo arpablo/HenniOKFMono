@@ -33,8 +33,8 @@ test.describe("as an admin", () => {
     await expect(page).toHaveURL(new RegExp(`${EXTENSIONS}$`));
     await expect(page.locator("h1")).toHaveText("Viewer Configuration");
     await expect(page.locator("#extensions-title")).toHaveText("Extensions");
-    await expect(page.locator("[data-extension]")).toHaveCount(7);
-    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(7);
+    await expect(page.locator("[data-extension]")).toHaveCount(8);
+    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(8);
     await accessible(page);
     expect((await page.request.get("/plugins")).status()).toBe(200);
     expect(await (await page.request.get("/llms.txt")).text()).toContain("/plugins/install.md");
@@ -42,7 +42,7 @@ test.describe("as an admin", () => {
     await page.getByRole("switch", { name: "Skills and plugins" }).click();
     const skills = page.locator('[data-extension="skills"]');
     await expect(skills).toHaveAttribute("data-on", "0");
-    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(6);
+    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(7);
     expect((await page.request.get("/plugins")).status()).toBe(404);
     expect((await page.request.get("/plugins/install.md")).status()).toBe(404);
     expect(await (await page.request.get("/llms.txt")).text()).not.toContain("plugins");
@@ -183,7 +183,7 @@ test.describe("as an admin", () => {
     await expect(page.locator('[data-extension="maps"]')).toHaveAttribute("data-on", "0");
     await page.getByRole("switch", { name: "Maps" }).click();
     await expect(page.locator('[data-extension="maps"]')).toHaveAttribute("data-on", "1");
-    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(7);
+    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(8);
   });
 
   test("takes the stars and the favorites away while the ratings are off", async ({ page }) => {
@@ -209,11 +209,39 @@ test.describe("as an admin", () => {
     expect((await page.request.get("/favorites")).status()).toBe(200);
   });
 
+  test("shows the picture inside an SVG opened on its own only while that is on", async ({
+    page,
+  }) => {
+    const SVG = "/media/lamp-manual/images/wiring.svg";
+    // The file is one red picture: its middle is red when the picture shows.
+    const middle = async () => {
+      await page.goto(SVG);
+      const shot = await page.screenshot({ clip: { x: 100, y: 50, width: 1, height: 1 } });
+      await page.goto(EXTENSIONS);
+      return page.evaluate(async (data) => {
+        const image = new Image();
+        image.src = `data:image/png;base64,${data}`;
+        await image.decode();
+        const canvas = document.createElement("canvas").getContext("2d")!;
+        canvas.drawImage(image, 0, 0);
+        return [...canvas.getImageData(0, 0, 1, 1).data].slice(0, 3);
+      }, shot.toString("base64"));
+    };
+    const row = page.locator('[data-extension="svg-images"]');
+    expect(await middle()).toEqual([255, 0, 0]);
+    await page.getByRole("switch", { name: "Pictures inside SVG files" }).click();
+    await expect(row).toHaveAttribute("data-on", "0");
+    expect(await middle()).not.toEqual([255, 0, 0]);
+    await page.getByRole("switch", { name: "Pictures inside SVG files" }).click();
+    await expect(row).toHaveAttribute("data-on", "1");
+    expect(await middle()).toEqual([255, 0, 0]);
+  });
+
   test("folds a section and explains a switch behind the question mark", async ({ page }) => {
     await page.goto(EXTENSIONS);
     const section = page.locator("#extensions");
     const maps = section.locator('[data-extension="maps"]');
-    await expect(section).toContainText("7 of 7 on");
+    await expect(section).toContainText("8 of 8 on");
     const text = maps.getByText("A page of the type OKF-Map");
     await expect(text).toBeHidden();
     await maps.getByRole("button", { name: "About Maps" }).click();

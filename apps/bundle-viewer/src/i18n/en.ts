@@ -177,6 +177,7 @@ export const en = {
       scp: "Structured Concept Profile",
       ratings: "Ratings",
       related: "Related pages",
+      "svg-images": "Pictures inside SVG files",
     },
     texts: {
       maps: "A page of the type OKF-Map gives the pages of its bundle another order than the folders. The viewer offers it as a table of contents.",
@@ -191,6 +192,8 @@ export const en = {
         "Five stars below every page, with the average for everyone, and the list Favorites of the signed-in account. While this is off, the ratings given so far stay stored.",
       related:
         "Up to three pages of the same bundle that are close in meaning, below the text of a page and for agents over MCP. They need the semantic search, which the setting OKF_EMBEDDING_MODEL switches on.",
+      "svg-images":
+        "An SVG file can hold a photo with lines and numbers over it. This shows the photo also when a reader opens the file on its own. In the pages of a bundle it shows either way. Switching it off is the stricter choice, and makes sense when bundles come from people you do not know: such a file opens under the address of this viewer, so a picture in it could pass for one of its pages. Scripts and other servers stay blocked in both cases.",
     },
   },
   setup: {

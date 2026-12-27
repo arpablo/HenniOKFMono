@@ -1,17 +1,17 @@
 ---
 type: Guide
 title: Extensions
-description: Switching on and off what the viewer does beyond plain OKF, such as maps, skills as plugins, hazards, embeds, the OKF Structured Concept Profile, ratings and related pages.
+description: Switching on and off what the viewer does beyond plain OKF, such as maps, skills as plugins, hazards, embeds, the OKF Structured Concept Profile, ratings, related pages and the pictures inside SVG files.
 tags: [admins, extensions, maps, hazards, embeds, plugins, scp, ratings]
-generated: { by: claude-code/2.1, at: "2026-12-27T16:30:00Z" }
+generated: { by: claude-code/2.1, at: "2026-12-27T17:10:00Z" }
 ---
 
-# Plain OKF, plus seven switches
+# Plain OKF, plus eight switches
 
 Out of the box the viewer reads plain OKF. Five extensions add more,
-such as reading paths, safety messages and plugins. Two features of the
-viewer itself, ratings and related pages, have a switch too. You decide
-which of them your library uses.
+such as reading paths, safety messages and plugins. Three features of the
+viewer itself have a switch too, such as the ratings. You decide which of
+them your library uses.
 
 # What an extension is
 
@@ -32,16 +32,17 @@ beyond that for pages of a certain type or with a certain key.
 [Skills as plugins](../agents/plugins.md) describe what readers and agents
 see of them.
 
-Two more switches stand in the same list. They read nothing from a bundle.
+Three more switches stand in the same list. They read nothing from a bundle.
 
 | Feature | What the viewer does |
 | --- | --- |
 | Ratings | shows five stars below every page, and the list **Favorites** to a signed-in account ([Ratings and favorites](../users/ratings-and-favorites.md)) |
 | Related pages | names up to three pages close in meaning below the text of a page, and to agents. It needs the [semantic search](../agents/semantic-search.md) |
+| Pictures inside SVG files | shows a photo that an SVG file holds also when a reader opens the file on its own |
 
 # Switching an extension or a feature
 
-The gear, then **Viewer Configuration**, lists all seven in its section
+The gear, then **Viewer Configuration**, lists all eight in its section
 **Extensions**, below the switches for
 [guests](who-sees-what.md#what-guests-may). A toggle switches its
 extension or feature off or on. The button **?** beside a name explains it and says
@@ -53,7 +54,7 @@ and the setting no longer does.
 ![The page Viewer Configuration with the switches for guests and the extensions](../images/extensions.png)
 
 After you switch an extension, the viewer reads the bundles again. With
-many bundles that takes a moment. Ratings and related pages change at once.
+many bundles that takes a moment. The three features change at once.
 
 # What changes while one is off
 
@@ -81,5 +82,22 @@ extension are not reported.
   given so far stay stored.
 * **Related pages off.** No page names related pages, and `read_page` of
   MCP gives no `related`. The search still finds pages by meaning.
+* **Pictures inside SVG files off.** An SVG file that is opened on its own
+  shows its lines and texts, but no photo it holds. The pages of a bundle
+  show the photo as before.
 
 Switching it on again brings all of it back, the ratings included.
+
+# When to switch off the pictures inside SVG files
+
+A drawing in a manual is often a photo with lines and numbers over it,
+saved as one SVG file. With the switch on, such a file is complete also when
+a reader opens it by its link.
+
+The file then opens under the address of your viewer. A picture in it could
+pass for one of its pages. Leave the switch on for bundles of your own or
+from people you know. Switch it off when your library takes bundles from
+people you do not know and nobody needs such files on their own.
+
+The switch does not touch the other limits. An SVG file runs no script and
+loads nothing from another server, with the switch on or off.

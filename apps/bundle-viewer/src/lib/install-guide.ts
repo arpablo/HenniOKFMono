@@ -138,7 +138,7 @@ The user need not know any setting. So:
 
 ## What it can do
 
-7. **"Which of these extras do you want?"** All seven are on by default. The
+7. **"Which of these extras do you want?"** All eight are on by default. The
    admin can switch each one later in the browser. Read out the second
    column, not the name.
 
@@ -151,6 +151,7 @@ The user need not know any setting. So:
    | \`scp\` | pages with a lasting id, with their copies, translations and revisions (OKF Structured Concept Profile) |
    | \`ratings\` | one to five stars on every page, and a list of the own favorites |
    | \`related\` | up to three pages close in meaning below a page, only together with the search by meaning of question 8 |
+   | \`svg-images\` | the photo inside an SVG drawing also when the file is opened on its own. Off is stricter, for bundles from people you do not know |
 
 8. **"Should the search also find pages that say the same in other words or
    in another language?"** Default: no. It fetches a model of about 135 MB
