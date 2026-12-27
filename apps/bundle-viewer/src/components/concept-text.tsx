@@ -1,5 +1,4 @@
-import { bodyEmbeds, embedText, topHeadingDepth } from "@okfmono/okf/embeds";
-import { pageHazards } from "@okfmono/okf-index/hazards";
+import { embedText, topHeadingDepth } from "@okfmono/okf/embeds";
 import { extensionOn } from "@okfmono/okf-index/read";
 import { mediaView, pageHref } from "@okfmono/okf-index/view";
 import type { EmbedView } from "@okfmono/okf-react/embed-frame";
@@ -9,7 +8,7 @@ import type { Texts } from "../i18n/en";
 import { INSIDE, type ReaderEntry } from "../lib/reader-entries";
 import type { Reading } from "../lib/reading";
 import { embedder } from "./embeds";
-import { HazardMessage, PageHazards } from "./hazards";
+import { PageHazards, hazardPlaces } from "./hazards";
 
 /**
  * The text of a concept as it opens in the reader of a map, below the heading
@@ -19,11 +18,7 @@ import { HazardMessage, PageHazards } from "./hazards";
  * that heading. Its element IDs begin with the ID of the entry, since several
  * concepts stand on one page. A link to a page of the map leads to its entry
  * here, any other link to its page, and one without a target is plain text.
- *
- * Each hazard stands once: where the text embeds it, else above the text. A
- * page may embed a hazard under a path its bundle does not have, as a page
- * taken over from another bundle does, and name the same hazard by its
- * concept id. The hazard then stands in the place of that embed.
+ * Each hazard stands once (`hazardPlaces`).
  */
 export function ConceptText({
   reading,
@@ -40,7 +35,7 @@ export function ConceptText({
   embeds: EmbedView;
   t: Texts;
 }) {
-  const { bundle, page, view } = reading;
+  const { page, view } = reading;
   const source = reading.sourceOf(page);
   const written = source ? (embedText(source.body, page.title, null) ?? "") : null;
   const text = written?.trim() === "" ? (page.description ?? "") : written;
@@ -55,17 +50,14 @@ export function ConceptText({
   // The highest heading of the text stands one level below the one of the entry.
   const top = text === null ? null : topHeadingDepth(text);
   const shift = top === null ? 0 : entry.level - top;
-  const inText = new Set(resolved ? reading.embedded.map((p) => p.pageId) : []);
-  const hazards = pageHazards(bundle.slug, page.pageId).filter(
-    (h) => h.bundle !== bundle.slug || !inText.has(h.pageId),
-  );
-  /** The hazard a broken embed means: the one of the page whose file has that name. */
-  const meant = (raw: string) => hazards.find((h) => fileName(h.route) === fileName(raw));
-  const broken =
-    embeds === "resolved" && extensionOn("embeds") && text !== null
-      ? bodyEmbeds(text, page.file, view.files, () => true).broken
-      : [];
-  const placed = new Set(broken.map((b) => meant(b.raw)));
+  const hazards = hazardPlaces({
+    reading,
+    text,
+    resolved: embeds === "resolved",
+    level: entry.level,
+    idPrefix,
+    t,
+  });
   const context: RenderContext = {
     file: page.file,
     files: view.files,
@@ -86,18 +78,7 @@ export function ConceptText({
             entry.level - 1,
           )
         : undefined,
-    brokenEmbed: (raw, offset) => {
-      const hazard = broken.length > 0 ? meant(raw) : undefined;
-      return hazard ? (
-        <HazardMessage
-          hazard={hazard}
-          reading={reading}
-          level={entry.level}
-          idPrefix={`${idPrefix}embed-${offset ?? 0}--`}
-          t={t}
-        />
-      ) : null;
-    },
+    brokenEmbed: hazards.brokenEmbed,
     plainBrokenLinks: true,
     headingShift: shift,
     footnotesLevel: entry.level + 1,
@@ -109,7 +90,7 @@ export function ConceptText({
   return (
     <div className="[&>:first-child]:mt-0 [&>:last-child>:first-child]:mt-0">
       <PageHazards
-        hazards={hazards.filter((h) => !placed.has(h))}
+        hazards={hazards.above}
         reading={reading}
         level={entry.level}
         idPrefix={idPrefix}
@@ -139,12 +120,4 @@ export function ConceptText({
       )}
     </div>
   );
-}
-
-/** The name of the file a path or a link leads to, without its folder, ending and fragment. */
-function fileName(path: string): string {
-  return path
-    .replace(/[?#].*$/, "")
-    .replace(/^.*\//, "")
-    .replace(/\.md$/i, "");
 }

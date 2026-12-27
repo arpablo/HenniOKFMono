@@ -213,6 +213,19 @@ describe("a page in the reading view", () => {
     expect(source).toContain("data-page-hazards");
   });
 
+  it("sets a hazard in the place of an embed without a target, unless the reader wants the links", () => {
+    const html = render("moved");
+    expect(html.match(/Keep away\./g)).toHaveLength(1);
+    expect(html).not.toContain("data-page-hazards");
+    expect(html.indexOf("Before.")).toBeLessThan(html.indexOf("Keep away."));
+    // The reader can choose the links here as well.
+    expect(html).toContain(en.reading.embeds.source);
+    const source = render("moved", "source");
+    expect(source.match(/Keep away\./g)).toHaveLength(1);
+    expect(source).toContain("data-page-hazards");
+    expect(source).toContain(en.reading.embeds.source);
+  });
+
   it("resolves a hazard of another bundle there, and only for who sees that bundle", () => {
     const html = render("far");
     expect(html).toContain("Keep away.");

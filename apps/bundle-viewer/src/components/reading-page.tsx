@@ -22,7 +22,7 @@ import {
   tableOfContents,
   treeSequence,
 } from "@okfmono/okf-index/view";
-import { hazardConcepts, pageHazards } from "@okfmono/okf-index/hazards";
+import { hazardConcepts } from "@okfmono/okf-index/hazards";
 import { bundleMaps, mapTree } from "@okfmono/okf-index/maps";
 import { conceptCopies, pageRelations } from "@okfmono/okf-index/profile";
 import {
@@ -62,7 +62,7 @@ import {
 } from "@okfmono/okf-react/trust";
 import type { Texts } from "../i18n/en";
 import { embedder } from "./embeds";
-import { PageHazards } from "./hazards";
+import { PageHazards, hazardPlaces } from "./hazards";
 import {
   conceptAddress,
   findingsAddress,
@@ -218,7 +218,10 @@ export function ReadingPage({
       ? contract.computation.block.line - source.bodyLine + 1
       : null;
   // The concepts the page takes in stand in its text, unless the reader wants the links.
-  const resolved = embedded.length > 0 && embeds?.view !== "source";
+  const setIn = embeds?.view !== "source";
+  const resolved = embedded.length > 0 && setIn;
+  // The hazards the page has, each once: in its text where it embeds them, else above it.
+  const hazards = hazardPlaces({ reading, text: source?.body ?? null, resolved: setIn, t });
   const context: RenderContext = {
     file: page.file,
     files: view.files,
@@ -237,14 +240,10 @@ export function ReadingPage({
             page.file,
           ])
         : undefined,
+    brokenEmbed: hazards.brokenEmbed,
     labels: t.reading,
   };
-  // The hazards the page has, and for a hazard the pages it belongs to. One
-  // that the text takes in stands there as its box and not again above it.
-  const inText = new Set(resolved ? embedded.map((p) => p.pageId) : []);
-  const hazards = pageHazards(slug, page.pageId).filter(
-    (h) => h.bundle !== slug || !inText.has(h.pageId),
-  );
+  // For a hazard the pages it belongs to.
   const isHazard = page.extension === "hazard";
   const hazardOf = isHazard ? hazardConcepts(slug, page.pageId) : [];
   const label = concept ? page.type : t.reading.kind[page.kind as "index" | "log" | "other"];
@@ -423,7 +422,7 @@ export function ReadingPage({
               {t.reader.open}
             </Link>
           )}
-          {embedded.length > 0 && embeds?.action && (
+          {(embedded.length > 0 || hazards.embeds) && embeds?.action && (
             <EmbedViewSwitch view={embeds.view} action={embeds.action} labels={r.embeds} />
           )}
         </div>
@@ -452,7 +451,7 @@ export function ReadingPage({
           </p>
         )}
         {deprecated && <DeprecatedBanner superseded={page.superseded} lookup={lookup} t={t} />}
-        <PageHazards hazards={hazards} reading={reading} t={t} />
+        <PageHazards hazards={hazards.above} reading={reading} t={t} />
         <div className="okf-body mt-8">
           {source ? (
             <div className="okf-content prose max-w-none" data-comment-body>

@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-27
+* **Update**: [Embeds](embeds.md) says that a hazard of the page stands in the place of an embed of it whose target does not exist.
+
 ## 2026-12-26
 * **Update**: [Maps](maps.md) says that a map sets the order of reading, that a link to a page of the map stays in the map, that all lists of a map count, that headings and bold lines over them make groups, and that the links of the text count when no list has any.
 
