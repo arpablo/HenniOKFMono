@@ -738,6 +738,6 @@ test("the sign-in shows the picture of the layout, and fits a phone", async ({ b
     await page.setViewportSize({ width: 320, height: 640 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   }
-  expect(pictures.size).toBe(3);
+  expect(pictures.size).toBe(4);
   await context.close();
 });
