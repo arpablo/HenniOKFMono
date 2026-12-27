@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Style variants
-description: "How the style variants OKF, Playground and Rhino, and the custom variants of an admin, give the same markup different looks through tokens, attributes on the element html and rules of their own."
-tags: [components, css, style-variants, playground, rhino, theming]
-generated: { by: claude-code/2.1.353, at: "2026-12-24T19:30:00Z" }
+description: "How the style variants OKF, Playground, Rhino and Cortex, and the custom variants of an admin, give the same markup different looks through tokens, attributes on the element html and rules of their own."
+tags: [components, css, style-variants, playground, rhino, cortex, theming]
+generated: { by: claude-code/2.1.358, at: "2026-12-27T10:00:00Z" }
 ---
 
 # One markup, several looks
@@ -23,7 +23,7 @@ A variant reaches the components in three ways.
 | --- | --- | --- |
 | Tokens | `--color-okf-*`, `--font-okf-*`, `--radius-okf*`, `--leading-okf-body` under `[data-style="…"]` | colours, fonts, corners and line height of every component |
 | Attributes on `html` | `data-hazard-form`, `data-hazards-collapsible`, `data-notice-sign`, `data-header`, `data-heading-weight`, `data-badge-shape`, `data-badge-fill`, `data-badge-case`, `data-button-shape` | settings that a token cannot express, such as the form of a safety message or of a badge |
-| Rules of their own | a style sheet of the application under `[data-style="…"]` | the layout of single pages, as Playground and Rhino do |
+| Rules of their own | a style sheet of the application under `[data-style="…"]` | the layout of single pages, as Playground, Rhino and Cortex do |
 
 # The shipped variants
 
@@ -32,15 +32,16 @@ A variant reaches the components in three ways.
 | OKF | `okf`, or no attribute | the tokens of `styles.css` as they are. It applies without JavaScript. |
 | Playground | `playful` | the blue of OKF on a ground with a breath of lavender, softer lines, heavier headings, large radii, warm accents and its own illustrations |
 | Rhino | `rhino` | parchment, warm brown ink and rust, a dark header, titles in a serif of the system and painted pictures of a hippo in a top hat |
+| Cortex | `cortex` | warm cream, slate ink and coral, tiles in a frame on a stepped base and rendered pictures of a brain on a pedestal |
 
 The variant OKF stands once more in
 `packages/okf-styles/src/variants.css` under `[data-style="okf"]`. That
 copy exists only so that a sample of OKF can show its values inside a
 page in another variant. A test keeps both copies equal.
 
-Playground and Rhino are layouts of the viewer. Everything about them lies
-in a folder of their own, `apps/bundle-viewer/layouts/playful/` and
-`apps/bundle-viewer/layouts/rhino/`. The file `layout.json` holds the name,
+Playground, Rhino and Cortex are layouts of the viewer. Everything about them
+lies in a folder of their own, `apps/bundle-viewer/layouts/playful/`,
+`apps/bundle-viewer/layouts/rhino/` and `apps/bundle-viewer/layouts/cortex/`. The file `layout.json` holds the name,
 the description, the values and the pictures, `layout.css` the rules. What
 `layout.json` leaves out comes from OKF.
 
@@ -85,6 +86,15 @@ stage the rules set the tokens `--color-okf-*` again, so every part there
 turns light on dark without a rule of its own. A colour of a custom
 variant on the base Rhino therefore acts on the page and leaves the
 stages alone.
+
+# How Cortex restyles the viewer
+
+The rules of Cortex stand in `apps/bundle-viewer/layouts/cortex/layout.css`,
+every one under `:root[data-style="cortex"]`. The line around a tile and the
+space inside it are the value `frame` of its `layout.json`. The rules add the
+stepped base below it, two shadows without blur in cream and slate. The start
+page turns its head light when it shows the picture of the layout. A featured
+bundle with a cover keeps the dark veil of OKF.
 
 # The pictures of a layout
 
@@ -166,4 +176,4 @@ the attribute `data-shell`.
 - Every colour that carries text should keep a contrast of at least
   4.5:1. The editor names the contrast of a colour on its ground.
 - A component reads only the tokens `okf`, never a token of one variant.
-- A new page or component should be checked in OKF, in Playground and in Rhino.
+- A new page or component should be checked in OKF, in Playground, in Rhino and in Cortex.

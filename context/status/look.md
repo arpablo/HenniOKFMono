@@ -4,6 +4,13 @@ What exists and since when, on style variants, layouts, the start page of a bund
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-27: the fourth layout, Cortex
+
+`layouts/cortex/` holds a layout in cream, slate and coral with a picture in
+every place (decision 155, determination LB). It is the first shipped layout
+with a frame around the tiles. The pages the guide names were looked at in
+Chromium at 1280, 1221 and 390 pixels. Not tried in Safari.
+
 ## 2026-12-25: fonts, a picture for bundles and a frame in a layout
 
 A layout brings its own fonts in `fonts/` (`ownFonts`), a picture for

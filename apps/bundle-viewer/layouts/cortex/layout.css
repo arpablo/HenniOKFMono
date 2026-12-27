@@ -1,0 +1,288 @@
+/*
+ * The rules of the layout Cortex: the pages as the model in its picture.
+ * Tiles, buttons and boxes stand on a stepped base with a slate edge, fine
+ * slate lines end in round nodes, and the heads carry the soft light of the
+ * studio from cream to a pale blue grey.
+ */
+
+:root[data-style="cortex"] {
+  /* The base of the model: a step of cream, then the slate band below it. */
+  --cortex-base:
+    0 5px 0 -1px var(--color-okf-surface), 0 5px 0 0 var(--color-okf-cortex-slate),
+    0 10px 0 -1px var(--color-okf-cortex-sand),
+    0 26px 32px -18px color-mix(in srgb, var(--color-okf-ink) 38%, transparent);
+  --cortex-base-raised:
+    0 5px 0 -1px var(--color-okf-surface), 0 5px 0 0 var(--color-okf-cortex-slate),
+    0 10px 0 -1px var(--color-okf-cortex-coral),
+    0 38px 40px -20px color-mix(in srgb, var(--color-okf-ink) 42%, transparent);
+  /* The left edge of the picture fades slowly at first, so that no edge shows. */
+  --cortex-fade: linear-gradient(
+    90deg,
+    transparent,
+    #0000000d 8%,
+    #00000040 16%,
+    #000000a6 24%,
+    #000 34%
+  );
+  --cortex-light: linear-gradient(
+    200deg,
+    var(--color-okf-cortex-mist),
+    var(--color-okf-surface) 55%,
+    var(--color-okf-canvas)
+  );
+}
+
+/* --- The frame of every page ------------------------------------------------ */
+
+:root[data-style="cortex"] .okf-shell-header {
+  border-bottom: 3px solid var(--color-okf-cortex-slate);
+}
+:root[data-style="cortex"] .site-brand__mark {
+  width: 2.25rem;
+  height: 2.25rem;
+  vertical-align: -0.65rem;
+}
+:root[data-style="cortex"] body > footer {
+  border-top: 3px solid var(--color-okf-cortex-slate);
+  background: var(--color-okf-surface);
+}
+
+/* --- Controls and small parts ----------------------------------------------- */
+
+:root[data-style="cortex"] .okf-button--primary {
+  box-shadow: 0 3px 0 0 var(--color-okf-cortex-slate);
+}
+:root[data-style="cortex"] :is(.okf-seek, .okf-views) {
+  border-color: var(--color-okf-cortex-slate);
+  background: var(--color-okf-cortex-paper);
+}
+
+/* A line that ends in a node, as on the panels of the model. */
+:root[data-style="cortex"] .okf-part {
+  position: relative;
+  border-bottom-color: var(--color-okf-cortex-slate);
+}
+:root[data-style="cortex"] .okf-part::before,
+:root[data-style="cortex"] .okf-part::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-okf-cortex-slate);
+}
+:root[data-style="cortex"] .okf-part::before {
+  left: 0;
+}
+:root[data-style="cortex"] .okf-part::after {
+  right: 0;
+  background: var(--color-okf-cortex-coral);
+  box-shadow: 0 0 0 1px var(--color-okf-cortex-slate);
+}
+:root[data-style="cortex"] .accent-rule {
+  position: relative;
+  width: 4rem;
+  height: 2px;
+  background: var(--color-okf-cortex-slate);
+}
+:root[data-style="cortex"] .accent-rule::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-okf-cortex-coral);
+  box-shadow: 0 0 0 1.5px var(--color-okf-cortex-slate);
+}
+
+/* --- Tiles: panels on a stepped base ----------------------------------------- */
+
+:root[data-style="cortex"] :is(a.okf-tile, .okf-tile, a.okf-settings-tile) {
+  box-shadow: var(--cortex-base);
+  transition:
+    transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 260ms ease;
+}
+:root[data-style="cortex"] :is(a.okf-tile, .okf-tile, a.okf-settings-tile):hover {
+  box-shadow: var(--cortex-base-raised);
+  transform: translateY(-4px);
+}
+:root[data-style="cortex"] .okf-tile > :not(.okf-cover) {
+  padding-inline: 0.6rem;
+}
+:root[data-style="cortex"] .okf-tile .accent-rule {
+  margin-left: 0.6rem;
+}
+:root[data-style="cortex"] .okf-settings-tile__picture {
+  border-radius: var(--radius-okf);
+}
+/* On a phone the tiles of the settings lie close, so their base has one step. */
+@media (max-width: 47.99rem) {
+  :root[data-style="cortex"] a.okf-settings-tile {
+    box-shadow: 0 4px 0 0 var(--color-okf-cortex-slate);
+  }
+}
+
+/* --- The heads --------------------------------------------------------------- */
+
+/* The start page: the model at the right, the title in the empty light beside it. */
+:root[data-style="cortex"] .okf-masthead:has(> .okf-picture--library-head) {
+  isolation: isolate;
+  border-bottom: 1px solid var(--color-okf-cortex-slate);
+  background: var(--cortex-light);
+  color: var(--color-okf-ink);
+}
+:root[data-style="cortex"] .okf-masthead:has(> .okf-picture--library-head) .okf-masthead__veil {
+  display: none;
+}
+:root[data-style="cortex"]
+  .okf-masthead:has(> .okf-picture--library-head)
+  :is(p, .okf-eyebrow) {
+  color: var(--color-okf-text);
+}
+:root[data-style="cortex"] .okf-masthead:has(> .okf-picture--library-head) :focus-visible {
+  outline-color: var(--color-okf-accent);
+}
+:root[data-style="cortex"] .okf-masthead h1 {
+  font-size: clamp(2.5rem, 6cqw, 4.75rem);
+}
+:root[data-style="cortex"] .okf-masthead a.okf-feature__open {
+  background: var(--color-okf-accent);
+  color: var(--color-okf-canvas);
+  box-shadow: 0 3px 0 0 var(--color-okf-cortex-slate);
+}
+:root[data-style="cortex"] .okf-masthead a.okf-feature__open:hover {
+  background: var(--color-okf-accent-hover);
+}
+@media (max-width: 55.99rem) {
+  :root[data-style="cortex"] .okf-picture--library-head {
+    position: static;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    -webkit-mask-image: linear-gradient(#000 82%, transparent);
+    mask-image: linear-gradient(#000 82%, transparent);
+  }
+  :root[data-style="cortex"]
+    .okf-masthead:has(> .okf-picture--library-head)
+    .okf-masthead__body {
+    padding-top: 0.5rem;
+    padding-bottom: 2.5rem;
+  }
+}
+@media (min-width: 56rem) {
+  :root[data-style="cortex"] .okf-picture--library-head {
+    inset: 0 0 0 auto;
+    z-index: -1;
+    width: 68%;
+    -webkit-mask-image: var(--cortex-fade);
+    mask-image: var(--cortex-fade);
+  }
+  :root[data-style="cortex"]
+    .okf-masthead:has(> .okf-picture--library-head)
+    .okf-masthead__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: min(37rem, 70vh);
+  }
+  :root[data-style="cortex"]
+    .okf-masthead:has(> .okf-picture--library-head)
+    .okf-masthead__body
+    > * {
+    max-width: 42%;
+  }
+}
+
+/* A folder and a bundle: the light of the studio, closed by a slate line. */
+:root[data-style="cortex"] .okf-bundle-head {
+  border-bottom-color: var(--color-okf-cortex-slate);
+  background: var(--cortex-light);
+}
+:root[data-style="cortex"] .okf-bundle-head .okf-cover {
+  border: 1px solid var(--color-okf-cortex-slate);
+  box-shadow: var(--cortex-base);
+}
+:root[data-style="cortex"] .okf-picture--folder-head {
+  object-position: 100% 45%;
+}
+
+/* --- The start page of a bundle ------------------------------------------------ */
+
+:root[data-style="cortex"] .okf-chapters a {
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+}
+:root[data-style="cortex"] .okf-chapters__number {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1.5px solid var(--color-okf-cortex-slate);
+  border-radius: 50%;
+  background: var(--color-okf-accent-soft);
+  color: var(--color-okf-ink);
+}
+:root[data-style="cortex"] :is(.okf-map-card, .okf-facts) {
+  border: 1px solid var(--color-okf-cortex-slate);
+  border-radius: var(--radius-okf-lg);
+  background: var(--color-okf-cortex-paper);
+  box-shadow: var(--cortex-base);
+}
+:root[data-style="cortex"] .okf-map-card:hover {
+  box-shadow: var(--cortex-base-raised);
+}
+
+/* --- Reading ------------------------------------------------------------------- */
+
+:root[data-style="cortex"] .okf-content :is(pre, img) {
+  border-radius: var(--radius-okf);
+}
+:root[data-style="cortex"] .okf-content blockquote {
+  border-left-color: var(--color-okf-cortex-coral);
+}
+
+/* --- Empty places, not found, no hits --------------------------------------------- */
+
+:root[data-style="cortex"] .okf-play-empty {
+  text-align: center;
+}
+:root[data-style="cortex"] .okf-play-empty .okf-picture {
+  width: min(22rem, 100%);
+  border: 1px solid var(--color-okf-cortex-slate);
+  box-shadow: var(--cortex-base);
+  margin-bottom: 2.25rem;
+}
+
+/* --- The welcome page ----------------------------------------------------------------- */
+
+:root[data-style="cortex"] .welcome-stage::before {
+  background: var(--cortex-light);
+}
+:root[data-style="cortex"] .okf-picture--welcome-start {
+  height: clamp(15rem, 52vw, 48rem);
+  border-block: 1px solid var(--color-okf-cortex-slate);
+}
+:root[data-style="cortex"] .welcome-band {
+  border-block: 0;
+  background: var(--color-okf-cortex-slate);
+}
+:root[data-style="cortex"] .welcome-band__row {
+  color: var(--color-okf-surface);
+}
+:root[data-style="cortex"] .welcome-band__row li::after {
+  content: "●";
+  color: var(--color-okf-cortex-coral);
+}
+
+/* --- Less motion when the reader asks for it ---------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-style="cortex"] :is(a.okf-tile, .okf-tile, a.okf-settings-tile) {
+    transition: none;
+  }
+  :root[data-style="cortex"] :is(a.okf-tile, .okf-tile, a.okf-settings-tile):hover {
+    transform: none;
+  }
+}

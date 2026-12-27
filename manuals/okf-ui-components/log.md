@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-27
+* **Update**: [Style variants](style-variants.md) describes the fourth shipped variant, Cortex.
+
 ## 2026-12-25
 * **Update**: [Reading a page](reading.md) says how `ReadingLayout` keeps the current page in view in the contents.
 * **Update**: [Accounts and settings](accounts-and-settings.md) and [Findings, sources and status](findings-and-sources.md) describe the web service as a source.

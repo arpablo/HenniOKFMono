@@ -3,14 +3,15 @@ type: Guide
 title: Layout and style
 description: Choosing the style variant for everyone, and making one of your own.
 tags: [admins, layout, style, editor]
-generated: { by: claude-code/2.1.353, at: "2026-12-25T10:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-27T10:00:00Z" }
 ---
 
 # The look of your library
 
-The viewer ships three looks. OKF is calm and technical. Playground is
+The viewer ships four looks. OKF is calm and technical. Playground is
 modern and playful, with illustrations of its own. Rhino is warm and
-theatrical, with a painted hippo in a top hat. If your library should
+theatrical, with a painted hippo in a top hat. Cortex looks like a model
+on a pedestal, with a brain in cream and coral. If your library should
 look like your organisation, make a variant of your own in the editor,
 with your colours, fonts and name.
 
@@ -26,8 +27,9 @@ page, for everyone.
 | OKF | light and technical with one blue accent, in the manner of okf.md; the default |
 | Playground | modern and playful, round cards that lift, warm accents beside the blue and illustrations of its own |
 | Rhino | parchment and rust, titles in a serif, dark heads and a painted hippo in a top hat |
+| Cortex | warm cream, slate and coral, tiles on stepped bases, fine lines that end in nodes and a brain on a pedestal |
 
-The viewer ships these three variants. Every other variant is one of your
+The viewer ships these four variants. Every other variant is one of your
 own, made in the editor below. Pictures of your own and changed forms need
 a layout in the code of the viewer. The bundle Enhance OKF Viewer shows step
 by step how to make one, by hand or with AI.
@@ -48,14 +50,20 @@ It also appears on the welcome page, on the tiles of the settings, at the
 sign in, in an empty folder, on a page that does not exist and on a search
 without hits. The images of bundles and folders stay as they are.
 
+Cortex shows a model of a brain between two panels and books at the right of
+the start page. The tiles stand on a base with a slate edge and rise a little
+under the pointer. Every place has a picture in the same style, also the tile
+of a folder without an image of its own and of a bundle without a cover. A
+browser that asks for less motion gets the variant without its movements.
+
 The pages for signing in, signing up and a forgotten password show a
 picture from edge to edge with the form as a card in front of it. OKF
-shows a steel cabinet with a key in its door, Playground an open door and
-Rhino the hippo with a brass key. A variant of your own shows the picture
+shows a steel cabinet with a key in its door, Playground an open door,
+Rhino the hippo with a brass key and Cortex the brain on its pedestal. A variant of your own shows the picture
 of the variant it is based on.
 
 Until a variant is chosen, `OKF_STYLE` of the installation applies, such as `OKF_STYLE=playful`
-for Playground or `OKF_STYLE=rhino` for Rhino.
+for Playground, `OKF_STYLE=rhino` for Rhino or `OKF_STYLE=cortex` for Cortex.
 
 Every user may choose a variant of yours for themselves
 ([Your own layout](../users/layout.md)). It then applies only in their
