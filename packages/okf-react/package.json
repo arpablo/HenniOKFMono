@@ -31,6 +31,7 @@
     "./i18n": "./src/i18n.ts",
     "./icons": "./src/icons.tsx",
     "./image-viewer": "./src/image-viewer.tsx",
+    "./kept-details": "./src/kept-details.tsx",
     "./labels-de": "./src/labels-de.ts",
     "./labels-en": "./src/labels-en.ts",
     "./linked-from": "./src/linked-from.tsx",

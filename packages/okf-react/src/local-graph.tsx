@@ -5,6 +5,7 @@ import type { GraphData } from "@okfmono/okf-index/graph-model";
 import { GraphCanvas } from "./graph-canvas";
 import { GraphLegend, GraphList } from "./graph-parts";
 import type { OkfLabels } from "./labels-en";
+import { setPagePanelFold, usePagePanelFold } from "./page-panel-state";
 
 /**
  * The local graph of a page: a panel closed at first; opening it loads the
@@ -18,7 +19,9 @@ import type { OkfLabels } from "./labels-en";
  * `depth` with `1` or `2`.
  *
  * `embedded` shows it without the panel around it, loaded at once and
- * smaller, as the view "Graph" of the panel of a page shows it.
+ * smaller, as the view "Graph" of the panel of a page shows it. There the
+ * two steps, the legend and the list stay as the reader left them from page
+ * to page.
  */
 export function LocalGraph({
   src,
@@ -34,7 +37,9 @@ export function LocalGraph({
 }) {
   const G = t.graph;
   const [open, setOpen] = useState(embedded);
-  const [two, setTwo] = useState(false);
+  const [twoHere, setTwoHere] = useState(false);
+  const twoKept = usePagePanelFold("graph-two-steps");
+  const two = embedded ? twoKept : twoHere;
   const [data, setData] = useState<GraphData | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -66,7 +71,8 @@ export function LocalGraph({
           onChange={(e) => {
             setFailed(false);
             setData(null);
-            setTwo(e.target.checked);
+            if (embedded) setPagePanelFold("graph-two-steps", e.target.checked);
+            else setTwoHere(e.target.checked);
           }}
         />
         {G.twoSteps}
@@ -83,8 +89,12 @@ export function LocalGraph({
         ) : (
           <>
             <GraphCanvas data={data} focus={pageId} height={embedded ? 300 : 380} local t={t} />
-            <GraphLegend types={data.types} t={t} />
-            <GraphList data={data} t={t} />
+            <GraphLegend
+              types={data.types}
+              fold={embedded ? "graph-legend" : undefined}
+              t={t}
+            />
+            <GraphList data={data} fold={embedded ? "graph-list" : undefined} t={t} />
           </>
         )}
       </div>

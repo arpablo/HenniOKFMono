@@ -30,10 +30,13 @@ The window does not move.
 | `labels` | `ReadingLayoutLabels`, as strings |
 
 **`PagePanel`** (`page-panel.tsx`, client) is the panel on the right. It
-has two views, "Details" and "Graph". It lays over the page from the right
-and closes when the reader moves to another page. From the width
+has two views, "Details" and "Graph". It lays over the page from the right.
+From the width `PAGE_PANEL_STAYS` (64rem) on, it stays open when the reader
+moves to another page, below it closes. From the width
 `PAGE_PANEL_WIDE` (90rem) on, it can be pinned and then stands as a column.
-It keeps the chosen view from page to page. The graph is drawn only while
+It keeps the chosen view, the unfolded parts and the place scrolled to from
+page to page. **`KeptDetails`** (`kept-details.tsx`, client) is a `<details>`
+that is kept that way under the name `fold`. The graph is drawn only while
 it is chosen. **`PagePanelButton`** opens it and shows the number of open
 comments on the concept when it gets `counts`.
 

@@ -4,6 +4,14 @@ What exists and since when, on the reading page, its panel and bars, tags, types
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-27: Page details stay as they were
+
+The panel shows the same on the previous and the next page (decision 166,
+determination LL): the view, the unfolded parts, the two steps, the legend
+and the list of the graph, the place scrolled to, and from 64rem on the open
+panel itself. Tested in `apps/bundle-viewer/e2e/reading-tools.spec.ts`,
+in Chromium only.
+
 ## 2026-12-27: a reader for maps
 
 `/bundles/<slug>/reader/<map>` shows the outline of a map, and each concept

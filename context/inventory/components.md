@@ -28,8 +28,9 @@
 | `concept-panel.tsx` | the panel "Concept" of a page under the Structured Concept Profile, the notice of a newer revision | `ConceptPanel`, `NewerRevisionNotice`, `CopyCommentCount`, `conceptPlaceId` |
 | `linked-from.tsx` | the panel "Linked from" | `LinkedFrom` |
 | `local-graph.tsx` | the panel of the local graph, or embedded without it (client) | `LocalGraph` |
-| `page-panel.tsx` | the panel of a page with "Details" and "Graph", over the page or pinned (client) | `PagePanel`, `PagePanelButton`, `PagePanelLabels`, `PAGE_PANEL_WIDE`, `PAGE_PANEL_THREAD_ID`, `useWide`, `usePagePanelDocked` |
-| `page-panel-state.ts` | the state of the panel of a page and `revealElement` (client) | `usePagePanel`, `openPagePanel`, `closePagePanel`, `showPagePanelView`, `pinPagePanel`, `revealElement`, `setPagePanelPlace`, `openThread`, `closeThread`, `threadAt`, `pagePanelPlace` |
+| `page-panel.tsx` | the panel of a page with "Details" and "Graph", over the page or pinned (client) | `PagePanel`, `PagePanelButton`, `PagePanelLabels`, `PAGE_PANEL_WIDE`, `PAGE_PANEL_STAYS`, `PAGE_PANEL_THREAD_ID`, `useWide`, `usePagePanelDocked` |
+| `page-panel-state.ts` | the state of the panel of a page and `revealElement` (client) | `usePagePanel`, `openPagePanel`, `closePagePanel`, `showPagePanelView`, `pinPagePanel`, `revealElement`, `enterPagePanel`, `openThread`, `closeThread`, `threadAt`, `pagePanelPlace`, `usePagePanelFold`, `setPagePanelFold`, `keepPagePanelScroll`, `restorePagePanelScroll` |
+| `kept-details.tsx` | a `<details>` of the panel that stays as the reader left it from page to page (client) | `KeptDetails` |
 | `tags.tsx` | the tag cloud, the cloud of the types and the pages of a tag or a type, the type and the tags of a page as chips | `TagCloud`, `TypeCloud`, `TaggedPages`, `PageTags` |
 | `embed-frame.tsx` | the frame of a text set in from another concept, and the choice between the embeds set in and the links | `EmbedFrame`, `EmbedLabels`, `EmbedViewSwitch`, `EmbedView`, `isEmbedView` |
 | `collapsible-hazards.tsx` | (client) makes the signal word panel of every safety message a switch while the style variant asks for it | `CollapsibleHazards` |

@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-27
+* **Update**: [Reading a page](reading.md) says what `PagePanel` keeps from page to page and describes `KeptDetails`.
 * **Update**: [Making a layout](layouts.md) names the place `settings-viewer`, which replaces `settings-access` and `settings-extensions`.
 * **Update**: [Reading a page](reading.md) describes the fields `brokenEmbed` and `plainBrokenLinks` of `RenderContext`.
 * **Update**: [Reading a page](reading.md) describes `Heading` and the fields `idPrefix` and `footnotesLevel` of `RenderContext`. [Components of the viewer](viewer-components.md) describes the reader of a map with `MapReader` and `ConceptText`.

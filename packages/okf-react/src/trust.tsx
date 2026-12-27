@@ -16,6 +16,7 @@ import {
   PersonIcon,
   ToolIcon,
 } from "./icons";
+import { KeptDetails } from "./kept-details";
 import { type Lookup, PathFieldView } from "./path-field";
 import { TierBadge, TierIcon } from "./tier-badge";
 import { Instant } from "./time";
@@ -360,7 +361,7 @@ export function ProvenancePanel({
       </p>
     ) : null;
   return (
-    <details id={PROVENANCE_ID} className="okf-panel okf-provenance">
+    <KeptDetails fold="provenance" id={PROVENANCE_ID} className="okf-panel okf-provenance">
       <summary>
         <h2 className="okf-panel__title">{t.trust.provenance}</h2>
       </summary>
@@ -433,6 +434,6 @@ export function ProvenancePanel({
           )}
         </div>
       )}
-    </details>
+    </KeptDetails>
   );
 }
