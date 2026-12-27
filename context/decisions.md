@@ -493,7 +493,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | KY | How the converters run in Docker | [operation](decisions/operation.md) |
 | KZ | How the guide serves admins and developers | [documents](decisions/documents.md) |
 | LA | How a folder of a repository becomes the source of a converter | [library](decisions/library.md) |
-| LB | The standard pictures of Rhino | [look](decisions/look.md) |
+| LC | The standard pictures of Rhino | [look](decisions/look.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

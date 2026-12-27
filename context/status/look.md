@@ -8,7 +8,7 @@ The newest state stands first. The list of all entries is in
 
 Rhino shows the hippo behind a large folder on `folder-tile` and with a
 bundle of pages on `bundle-tile`, in place of the folder photo of OKF and
-of its drawn covers (determination LB). An image of the folder or a cover
+of its drawn covers (determination LC). An image of the folder or a cover
 of the bundle still wins. Playground keeps the folder photo and the drawn
 covers. Looked at in Chromium only.
 
