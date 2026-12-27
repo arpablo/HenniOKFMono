@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-27
+* **Update**: the page Sources lists every source in two lines, shows its details on a click, and opens the form for a new source with a button. [Sources](admins/sources.md) says so.
+
 ## 2026-12-26
 * **Update**: the image and the source code bring a selection of the example bundles, and the library from GitHub fetches all of them. [Running it with Docker](getting-started/docker.md) and [Configuration](getting-started/configuration.md) say so.
 * **Update**: the Compose files can run the converters for Obsidian and CSV files beside the viewer. [Running it with Docker](getting-started/docker.md) and [Settings](getting-started/settings.md) say so.

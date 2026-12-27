@@ -1772,6 +1772,105 @@
     color: var(--color-okf-error);
   }
 
+  /* The sources for the admin: two lines each, the details behind a click. */
+  .okf-source-rows {
+    border: 1px solid var(--color-okf-line);
+    border-radius: var(--radius-okf);
+    background: var(--color-okf-canvas);
+  }
+  .okf-source-rows > li + li {
+    border-top: 1px solid var(--color-okf-line);
+  }
+  .okf-source-row__head {
+    position: relative;
+    display: block;
+    cursor: pointer;
+    list-style: none;
+    padding: 0.625rem 2.5rem 0.625rem 1rem;
+  }
+  .okf-source-row__head::-webkit-details-marker {
+    display: none;
+  }
+  .okf-source-row__head::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 1.1rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 2px solid var(--color-okf-muted);
+    border-bottom: 2px solid var(--color-okf-muted);
+    transform: translateY(-70%) rotate(45deg);
+  }
+  .okf-source-row[open] > .okf-source-row__head::after {
+    transform: translateY(-30%) rotate(-135deg);
+  }
+  .okf-source-row__head:hover .okf-source-row__name {
+    color: var(--color-okf-accent);
+  }
+  .okf-source-row__head:focus-visible {
+    outline: 2px solid var(--color-okf-accent);
+    outline-offset: -2px;
+    border-radius: var(--radius-okf);
+  }
+  .okf-source-row__line {
+    display: flex;
+    align-items: baseline;
+    gap: 0.625rem;
+    white-space: nowrap;
+  }
+  .okf-source-row__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 600;
+    color: var(--color-okf-ink);
+  }
+  .okf-source-row__kind,
+  .okf-source-row__state {
+    flex-shrink: 0;
+    font-size: 0.8125rem;
+    color: var(--color-okf-muted);
+  }
+  .okf-source-row__state {
+    margin-left: auto;
+  }
+  .okf-source-row__state[data-failed],
+  .okf-source-row__error {
+    color: var(--color-okf-error);
+  }
+  .okf-source-row__where {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-okf-mono);
+    font-size: 0.8125rem;
+    color: var(--color-okf-muted);
+  }
+  .okf-source-row__details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 0.25rem 1rem 1.25rem;
+  }
+  .okf-source-rows + .okf-notice {
+    margin: 0;
+  }
+  .okf-source-new {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border: 1px solid var(--color-okf-line);
+    border-radius: var(--radius-okf);
+    padding: 1.25rem;
+  }
+  .okf-source-new__title {
+    font-family: var(--font-okf-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-okf-ink);
+  }
+
   /* --- The graph of a bundle and the local graph of a page ------------------ */
 
   .okf-graph__count {
@@ -2246,6 +2345,9 @@
   .okf-form__wide {
     grid-column: 1 / -1;
     justify-self: start;
+  }
+  .okf-form__full {
+    grid-column: 1 / -1;
   }
   .okf-field {
     display: flex;

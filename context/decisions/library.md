@@ -74,6 +74,10 @@ On 2026-12-06:
     (2026-12-26). The user wanted the converters to reach a path in a GitHub
     repository, and said yes to `--source-path`, an option for the branch of
     the source, both in the framework for every converter and in the guide.
+155. **The page of the sources is a short list** (2026-12-27). The user
+    found it too coarse and wanted two lines for each source, the details on
+    a click, and two buttons below for a new Git source and a new web
+    service, whose fields show only after the click.
 
 ## Determined by Claude, confirmed
 
@@ -408,3 +412,12 @@ On 2026-12-08, confirmed with decision 47:
   still fetched, but only what is new since the last look. The Compose
   files keep their two services with a mounted folder, a repository is a
   service of one's own in `compose.override.yml`.
+- **LB. How the page of the sources is laid out** (2026-12-27, unconfirmed).
+  Decision 155. The two lines are the name with the kind, and the address or
+  path. The first ends with the number of bundles, or with the problem in red
+  (reading failed, token not set). The details show what was read above the
+  form, and several can be open. An open form for a new source takes the place
+  of the two buttons, so that a click on the other one loses no input. It
+  closes after a success, and the new source stands in the list. The answers
+  say only "Saved." and "Deleted.", because the action already read the
+  library again.
