@@ -72,7 +72,7 @@ const BUNDLES: Record<string, Record<string, string>> = {
     "one.md": concept(
       "One",
       '[Part](part.md "embed")\n\n# Top\n\n[Two](two.md), [its end](two.md#end), [Plain](plain.md).\n\n## Under\n\n[Part](part.md "embed")',
-      has("steam"),
+      `description: About one.\nstatus: deprecated\nstale_after: 2020-01-01\ngenerated: { by: "agent/1", at: "2019-01-01T00:00:00Z" }\n${has("steam")}`,
     ),
     "two.md": concept(
       "Two",
@@ -285,9 +285,7 @@ describe("a page in the reading view", () => {
           reading={turnTo(o.reading, o.reading.view.byId.get(entry.pageId!)!)}
           entry={entry}
           anchors={o.anchors}
-          href="/page"
           embeds="resolved"
-          locale="en"
           t={en}
         />,
       );
@@ -333,6 +331,14 @@ describe("a page in the reading view", () => {
       expect(html).toContain('href="/read/shop/plain"');
       expect(await text("entry-two")).toContain('id="entry-two--end"');
       expect(await text("entry-two")).toContain('href="#entry-two--end"');
+    });
+
+    it("shows the text alone: no trust, notice, description or frame of an embed", async () => {
+      const html = await text("entry-one");
+      expect(html).toContain("Whole part.");
+      expect(html).not.toMatch(
+        /okf-badge|okf-notice|okf-banner|okf-embed__|About one|Open the/,
+      );
     });
 
     it("shows the hazards of a concept", async () => {

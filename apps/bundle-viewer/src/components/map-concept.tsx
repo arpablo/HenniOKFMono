@@ -1,4 +1,3 @@
-import { pageLink } from "@okfmono/okf-index/view";
 import { getTexts } from "../i18n/server";
 import { getEmbedView } from "../lib/embed-view";
 import { openMap } from "../lib/open-map";
@@ -21,7 +20,7 @@ export async function MapConcept({
   /** The ID of the entry in the outline of the map. */
   id: string;
 }) {
-  const { locale, t } = await getTexts();
+  const { t } = await getTexts();
   const open = await openMap(slug, route);
   const entry = open ? flatEntries(open.entries).find((e) => e.id === id) : undefined;
   const page = entry?.pageId ? open!.reading.view.byId.get(entry.pageId) : undefined;
@@ -33,9 +32,7 @@ export async function MapConcept({
       reading={turnTo(open.reading, page)}
       entry={entry}
       anchors={open.anchors}
-      href={pageLink(open.reading.view, page.pageId)!.href}
       embeds={await getEmbedView()}
-      locale={locale}
       t={t}
     />
   );

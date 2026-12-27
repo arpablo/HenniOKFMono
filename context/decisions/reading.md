@@ -103,6 +103,8 @@ On 2026-12-06:
      present view of a map. The outline of the map stands in the main view,
      single concepts open and close inline, and the levels of the headings
      are right. Determination LF.
+159. **The reader shows the text alone** (2026-12-27). The user: only the
+     pure text, no provenance, comments, ratings and the like.
 
 ## Determined by Claude, confirmed
 
@@ -306,9 +308,11 @@ On 2026-12-08, confirmed with decision 47:
   level 6 an `h6` carries `aria-level`. A gap an author leaves between two
   headings of a page stays. All concepts are closed at first. A server action
   fetches a text when it is opened, eight at a time for "Open all", so that a
-  map of a hundred pages opens at once. A text shows the description, badges,
-  notices, hazards and body. Sources, details and comments stay on the page of
-  the concept. A link to a page of the map opens its entry. The open concepts
+  map of a hundred pages opens at once. After decision 159 a text is the
+  body alone. Badges, the notices of staleness and lifecycle, the description
+  and the link to the page are gone, and an embed stands in the text without
+  its frame. Safety messages stay, since they are content. A page without a
+  body shows its description. A link to a page of the map opens its entry. The open concepts
   are kept for the tab (`sessionStorage`). The ways in are a link below the
   card of the map and a button in the row of actions of a page read along the
   map. The card and the map in focus still open the first page.

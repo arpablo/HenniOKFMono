@@ -40,7 +40,7 @@ test("opens and closes the concepts of a map in place", async ({ page }) => {
   await accessible(page);
 
   // Another page and back: the concept is still open.
-  await page.getByRole("link", { name: "Open the page: Prune the roses" }).click();
+  await page.getByRole("link", { name: "Page by page" }).click();
   await expect(page).toHaveURL(/read\/pruning\?map=first-spring$/);
   await page.goBack();
   await expect(page.getByText("Cut each shoot above a bud")).toBeVisible();
@@ -52,7 +52,9 @@ test("opens all concepts and closes them again", async ({ page }) => {
   await page.goto(READER);
   await page.getByRole("button", { name: "Open all" }).click();
   await expect(page.locator("article button[aria-expanded=true]")).toHaveCount(3);
-  await expect(page.getByText("Mow once a week from spring to autumn.")).toBeVisible();
+  // The text alone: the description and what is known about the page stay on the page.
+  await expect(page.getByText("Mow once a week from spring to autumn.")).toHaveCount(0);
+  await expect(page.locator(".okf-badges")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "After mowing", level: 3 })).toBeVisible();
   const levels = (await outline(page)).map((h) => Number(h[0]));
   levels.reduce((above, level) => {

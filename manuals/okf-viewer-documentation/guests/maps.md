@@ -3,7 +3,7 @@ type: Guide
 title: Maps
 description: Reading a bundle along a path of its own, such as the first cup of espresso.
 tags: [guests, maps, extensions]
-generated: { by: claude-code/2.1.358, at: "2026-12-27T15:15:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-27T15:30:00Z" }
 ---
 
 # Another way through a bundle
@@ -48,9 +48,11 @@ The headings keep their order. The entries of the map follow its title by
 their depth, and the headings inside a concept continue below its entry. A
 screen reader can jump through the map by them.
 
-A link to a page of the same map opens that concept in the reader. **Open the
-page** leads to the page of a concept with its sources, details and comments.
-When you come back, the same concepts are open.
+The reader shows the text alone, with its pictures and safety messages. Badges,
+sources, details, comments and ratings stay on the page of each concept.
+
+A link to a page of the same map opens that concept in the reader. When you
+come back from another page, the same concepts are open.
 
 # A map on the start page of the library
 

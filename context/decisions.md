@@ -197,6 +197,7 @@ repository is looked up here.
 | 156 | A fourth layout, Cortex | [look](decisions/look.md) |
 | 157 | A map in focus on the start page | [look](decisions/look.md) |
 | 158 | A reader for maps | [reading](decisions/reading.md) |
+| 159 | The reader shows the text alone | [reading](decisions/reading.md) |
 
 ## Determined by Claude, confirmed
 

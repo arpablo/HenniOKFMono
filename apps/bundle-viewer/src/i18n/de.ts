@@ -306,7 +306,6 @@ export const de: Texts = {
     loading: "Wird geladen …",
     failed: "Der Text konnte nicht geladen werden.",
     retry: "Noch einmal versuchen",
-    openPage: "Seite öffnen",
   },
 
   choice: {

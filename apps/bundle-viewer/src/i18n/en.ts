@@ -307,7 +307,6 @@ export const en = {
     loading: "Loading …",
     failed: "The text could not be loaded.",
     retry: "Try again",
-    openPage: "Open the page",
   },
 
   choice: {

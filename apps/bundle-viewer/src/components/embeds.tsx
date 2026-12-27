@@ -27,6 +27,8 @@ export type EmbedSetting = {
   comments: ReadonlyMap<string, number>;
   /** What stands before the IDs of the page; see `RenderContext`. */
   idPrefix?: string;
+  /** Sets the text in without the frame that names the concept and its state. */
+  bare?: boolean;
   t: Texts;
 };
 
@@ -90,6 +92,13 @@ export function embedder(
           >
             {body}
           </HazardBox>
+        </div>
+      );
+    }
+    if (s.bare) {
+      return (
+        <div key={key} data-okf-embed={page.file}>
+          {body}
         </div>
       );
     }

@@ -3,7 +3,7 @@ type: Reference
 title: Components of the viewer
 description: "The components that belong to the OKF Viewer alone and live in its own folder. The tiles and heads of the start page, the start page of a bundle, the reading page, the search of the header, the plugins and the pictures of Playground and Rhino."
 tags: [components, bundle-viewer, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-27T15:15:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-27T15:30:00Z" }
 ---
 
 # Where they live
@@ -84,7 +84,7 @@ concepts to open in place.
 | --- | --- | --- |
 | `MapReader` | `map-reader.tsx`, client | the outline as headings of the right level, the buttons that open and close a concept, all at once too, and the links between the entries. It takes `entries`, `load`, `storageKey` and `labels`. |
 | `MapConcept` | `map-concept.tsx` | one concept as `load` fetches it, read within the request as the visitor may see it |
-| `ConceptText` | `concept-text.tsx` | the description, badges, notices, hazards and body of a concept, its headings below the one of its entry |
+| `ConceptText` | `concept-text.tsx` | the body of a concept with its safety messages and nothing about it, its headings below the one of its entry |
 
 # Search, graph and tags
 
