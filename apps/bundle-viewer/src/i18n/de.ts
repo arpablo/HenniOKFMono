@@ -6,15 +6,18 @@ export const de: Texts = {
   ...okfDe,
   feature: {
     label: "Im Fokus",
+    mapLabel: "Im Fokus · Map aus {bundle}",
     open: "Bundle öffnen",
-    settings: "Hero-Bundle",
-    hint: "Das ausgewählte Bundle erscheint für alle auf der Startseite. Eine neue Auswahl ersetzt das bisherige Bundle.",
+    settings: "Hero-Bundle oder Map",
+    hint: "Das ausgewählte Bundle oder die ausgewählte Map erscheint für alle auf der Startseite. Eine neue Auswahl ersetzt die bisherige.",
     current: "Aktuell hervorgehoben",
-    none: "Kein Hero-Bundle",
-    selection: "Bundle auswählen",
+    none: "Nichts hervorgehoben",
+    selection: "Bundle oder Map auswählen",
+    bundles: "Bundles",
+    maps: "Maps",
     apply: "Für alle übernehmen",
     error:
-      "Die Auswahl konnte nicht gespeichert werden. Prüfe das aktuelle Bundle und versuche es erneut.",
+      "Die Auswahl konnte nicht gespeichert werden. Prüfe, was gerade hervorgehoben ist, und versuche es erneut.",
   },
   personal: {
     feature: "Auf der Startseite hervorheben",

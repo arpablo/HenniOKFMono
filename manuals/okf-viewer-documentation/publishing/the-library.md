@@ -3,7 +3,7 @@ type: Guide
 title: The library
 description: The title, folders with cover images, the bundle in focus on the start page, and the layout for everyone.
 tags: [publishing, library, folders, layout]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-27T14:30:00Z" }
 ---
 
 # The first thing your readers see
@@ -36,15 +36,23 @@ Folders order the start page. They change nothing in a bundle.
 A library file can bring folders at the first start, as a list or as an
 outline. From then on you change them in the browser.
 
-# The bundle in focus
+# The bundle or map in focus
 
 ![The start page with a bundle in focus](../images/featured.png)
 
 One bundle can stand **in focus** on the start page for everyone, such
-as the newest edition or the guide for newcomers. An admin chooses it
-under the gear with **Featured bundle**, or with the button **Feature
-on home page** on the start page of the bundle. **Remove from home page**
-takes it away again.
+as the newest edition or the guide for newcomers. So can one **map** of a
+bundle, such as a reading path for the first day. An admin chooses it
+under the gear with **Featured bundle or map**, or on the start page of the
+bundle with the button **Feature on home page**. The one at the top features
+the bundle, the one below the card of a map features that map. **Remove from
+home page** takes it away again.
+
+A map in focus shows its own title and description on the cover of its
+bundle, and names the bundle above them. Its button opens the first page of the
+map, with the map as the contents. One choice replaces the other. When the
+map leaves its bundle, or an admin switches maps off, the start page shows
+its usual head.
 
 # The look
 

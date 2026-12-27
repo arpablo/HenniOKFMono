@@ -1,7 +1,10 @@
 import Link from "next/link";
-import type { BundleRow } from "@okfmono/okf-index/read";
+import { bundleView } from "@okfmono/okf-index/view";
+import { format } from "@okfmono/okf-react/i18n";
 import type { Texts } from "../i18n/en";
 import { bundleAddress } from "../lib/addresses";
+import type { Featured } from "../lib/featured";
+import { mapEntry } from "../lib/map-entry";
 import { LayoutImage } from "./layout-image";
 import { pieceOf } from "./tiles";
 
@@ -10,9 +13,26 @@ import { pieceOf } from "./tiles";
  * of the library: its cover fills the head under a dark veil, and on it
  * stand the label, its title, its description and the way into it. A bundle without
  * a cover shows the head of the library where the layout has its own one,
- * else it keeps the dark ground of the head (decision 98).
+ * else it keeps the dark ground of the head (decision 98). A featured map
+ * stands there the same way, on the cover of its bundle, which the label
+ * names, and opens as its card on the start page of the bundle does.
  */
-export function Panorama({ bundle, t }: { bundle: BundleRow; t: Texts }) {
+export function Panorama({ featured, t }: { featured: Featured; t: Texts }) {
+  const { bundle, map } = featured;
+  const shown = map
+    ? {
+        ...mapEntry(bundleView(bundle), map),
+        label: format(t.feature.mapLabel, { bundle: bundle.title }),
+        title: map.title,
+        open: t.bundleHome.openMap,
+      }
+    : {
+        label: t.feature.label,
+        title: bundle.title,
+        description: bundle.description,
+        href: bundleAddress(bundle.slug),
+        open: t.feature.open,
+      };
   const { image } = pieceOf(bundle);
   return (
     <section aria-labelledby="featured-title" className="okf-masthead okf-feature">
@@ -29,16 +49,16 @@ export function Panorama({ bundle, t }: { bundle: BundleRow; t: Texts }) {
         </LayoutImage>
       )}
       <div className="okf-masthead__body mx-auto max-w-okf-page px-4 py-14 md:px-6 md:py-20">
-        <span className="okf-eyebrow block">{t.feature.label}</span>
+        <span className="okf-eyebrow block">{shown.label}</span>
         <h1 id="featured-title" className="mt-3 max-w-3xl">
-          {bundle.title}
+          {shown.title}
         </h1>
-        {bundle.description && (
-          <p className="okf-feature__text mt-4 line-clamp-2 text-lg">{bundle.description}</p>
+        {shown.description && (
+          <p className="okf-feature__text mt-4 line-clamp-2 text-lg">{shown.description}</p>
         )}
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <Link href={bundleAddress(bundle.slug)} className="okf-feature__open">
-            {t.feature.open} <span aria-hidden>→</span>
+          <Link href={shown.href} className="okf-feature__open">
+            {shown.open} <span aria-hidden>→</span>
           </Link>
         </div>
       </div>

@@ -3,7 +3,7 @@ type: Guide
 title: Maps
 description: Reading a bundle along a path of its own, such as the first cup of espresso.
 tags: [guests, maps, extensions]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T12:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-27T14:30:00Z" }
 ---
 
 # Another way through a bundle
@@ -31,6 +31,12 @@ any other page leaves the map, and the contents show the folders again.
 
 To leave the map yourself, choose the name of the bundle above the title. Its
 start page leads to the folders and to every map.
+
+# A map on the start page of the library
+
+An admin can put one map in focus on the start page of the library, in the
+place of a bundle. Its button leads to the first page of the map.
+[The library](../publishing/the-library.md) says how.
 
 # When the maps are missing
 

@@ -3,7 +3,7 @@ type: Reference
 title: Components of the viewer
 description: "The components that belong to the OKF Viewer alone and live in its own folder. The tiles and heads of the start page, the start page of a bundle, the reading page, the search of the header, the plugins and the pictures of Playground and Rhino."
 tags: [components, bundle-viewer, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-25T11:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-27T14:30:00Z" }
 ---
 
 # Where they live
@@ -21,7 +21,7 @@ their classes `okf-*` ([Style sheet and tokens](styling.md)).
 | `FolderGrid` | `tiles.tsx` | the tiles of the folders. A folder shows the image the admin set for it, else the photo of a folder, and nothing else (decision 97). | `folders`, `tree`, `images`, `bundles`, `label`, `t` |
 | `BundleGrid` | `tiles.tsx` | the tiles of the bundles. A bundle shows its cover image, else its initials over the picture `bundle-tile` of the layout or over a drawn ground. | `bundles`, `label`, `t` |
 | `Cover` | `tiles.tsx` | one cover, the image or the initials over the picture of the layout | `piece` |
-| `Panorama` | `panorama.tsx` | the featured bundle as the head of the start page, its cover under a dark veil with its title and the way into it | `bundle`, `t` |
+| `Panorama` | `panorama.tsx` | the featured bundle or map as the head of the start page, the cover of the bundle under a dark veil with the title and the way into it | `featured`, `t` |
 | `EmptyNotice`, `NotConfiguredNotice` | `notices.tsx` | the start page when no source gave a bundle, and the page when neither `OKF_LIBRARY` nor `OKF_BUNDLE` is set | `t` |
 
 A tile is an image in 3:2, the kind, the name, a short accent rule, the
@@ -43,7 +43,8 @@ takes `bundle`, `loaded`, `folders` and `t`.
 
 **`FeatureToggle`** (`feature-toggle.tsx`, client) is the switch of the
 admin on that page. It features the bundle on the home page of the
-library, or takes it off, and saves at once. **`FeatureSettings`**
+library, or takes it off, and saves at once. With `map` it does so for one
+map, below the card of that map. **`FeatureSettings`**
 (`feature-settings.tsx`) is the same choice as a form on `/settings`.
 
 # A page

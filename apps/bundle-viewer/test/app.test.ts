@@ -5,8 +5,10 @@ import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import yazl from "yazl";
 import { mediaHrefOf, pageHrefOf } from "@okfmono/okf-index/config";
 import { extensionList } from "@okfmono/okf/extensions";
+import { bundleMaps } from "@okfmono/okf-index/maps";
 import { extensionOn, pageByRoute } from "@okfmono/okf-index/read";
 import { search } from "@okfmono/okf-index/search";
+import { bundleView } from "@okfmono/okf-index/view";
 import { pluginOrigin } from "@okfmono/okf-next/plugins-route";
 import { syncSourceState } from "@okfmono/okf-next/sync-route";
 import {
@@ -20,8 +22,9 @@ import { NotConfigured, readConfig } from "../src/lib/config";
 import { FOLDER_LIMITS, FolderTree, checkFolders, outlineFolders } from "../src/lib/folders";
 import { shortTitle } from "../src/lib/short-title";
 import { imageType } from "../src/lib/images";
-import { currentLibrary, readNow, resetLibrary } from "../src/lib/library";
-import { featureKey, featuredBundle, setFeatured } from "../src/lib/featured";
+import { type LibraryState, currentLibrary, readNow, resetLibrary } from "../src/lib/library";
+import { featureKey, readFeatured, setFeatured } from "../src/lib/featured";
+import { mapEntry } from "../src/lib/map-entry";
 import { loadLibrary, onlyBundle } from "../src/lib/load";
 import { loadPlugins, marketplaceOf } from "../src/lib/plugins";
 import { reviewPage } from "../src/lib/release-admin";
@@ -363,17 +366,53 @@ describe("the library", () => {
   it("keeps the featured bundle by source and directory even when slugs change", async () => {
     await library();
     const state = await currentLibrary();
+    const featuredOf = (library: LibraryState) => readFeatured(library)?.bundle ?? null;
     const lamp = state.bundles.find((b) => b.slug === "lamp")!;
-    expect(featuredBundle(state)).toBeNull();
+    expect(featuredOf(state)).toBeNull();
     expect(setFeatured(state, featureKey(lamp))).toBe(true);
     expect(setFeatured(state, "unknown")).toBe(false);
-    expect(featuredBundle(state)).toEqual(lamp);
+    expect(featuredOf(state)).toEqual(lamp);
     const moved = { ...lamp, slug: "lamp-2" };
     const reused = { ...lamp, directory: "another/lamp" };
-    expect(featuredBundle({ ...state, bundles: [reused, moved] })).toEqual(moved);
-    expect(featuredBundle({ ...state, bundles: [reused] })).toBeNull();
+    expect(featuredOf({ ...state, bundles: [reused, moved] })).toEqual(moved);
+    expect(featuredOf({ ...state, bundles: [reused] })).toBeNull();
     expect(setFeatured(state, "")).toBe(true);
-    expect(featuredBundle(state)).toBeNull();
+    expect(featuredOf(state)).toBeNull();
+  });
+
+  it("features a map of a bundle, and nothing once the map or its extension is gone", async () => {
+    const dir = await library();
+    writeFiles(dir, {
+      "bundles/notes/tour.md":
+        "---\ntype: OKF-Map\ntitle: Tour\ndescription: In order.\n---\n\n* [One](one.md)\n",
+    });
+    const state = await currentLibrary();
+    const notes = state.bundles.find((b) => b.slug === "notes")!;
+    const [tour] = bundleMaps("notes");
+    expect(setFeatured(state, featureKey(notes, tour))).toBe(true);
+    expect(readFeatured(state)).toEqual({ bundle: notes, map: tour });
+    // The bundle and its map are two choices.
+    expect(featureKey(notes, tour)).not.toBe(featureKey(notes));
+    // A page that is no map, a missing page and a map of another bundle are refused.
+    expect(setFeatured(state, `${featureKey(notes)}/one`)).toBe(false);
+    expect(setFeatured(state, `${featureKey(notes)}/`)).toBe(false);
+    const lamp = state.bundles.find((b) => b.slug === "lamp")!;
+    expect(setFeatured(state, featureKey(lamp, tour))).toBe(false);
+    expect(readFeatured(state)?.map).toEqual(tour);
+    // Who does not see the bundle does not see its map in focus.
+    expect(readFeatured({ ...state, bundles: [lamp] })).toBeNull();
+    // It opens at its first page, with the map as the contents.
+    expect(mapEntry(bundleView(notes), tour)).toEqual({
+      description: "In order.",
+      pages: 1,
+      href: "/bundles/notes/read/one?map=tour",
+    });
+    switchExtension(readConfig(), "maps", false);
+    expect(readFeatured(await readNow())).toBeNull();
+    switchExtension(readConfig(), "maps", true);
+    expect(readFeatured(await readNow())?.map?.title).toBe("Tour");
+    fs.rmSync(path.join(dir, "bundles/notes/tour.md"));
+    expect(readFeatured(await readNow())).toBeNull();
   });
 
   it("reads every source, relative to the library file", async () => {

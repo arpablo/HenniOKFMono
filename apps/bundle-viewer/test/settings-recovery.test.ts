@@ -17,7 +17,7 @@ import {
   setGuestAccess,
 } from "@okfmono/okf-next/guest-access";
 import { cleanUp, tempDir } from "../../../test-support/helpers";
-import { featureKey, featuredBundle, setFeatured } from "../src/lib/featured";
+import { featureKey, readFeatured, setFeatured } from "../src/lib/featured";
 import { currentLibrary, resetLibrary } from "../src/lib/library";
 
 /**
@@ -102,7 +102,7 @@ it("gives every role the same access after a restore", async () => {
   const library = await start(restoredBackup(data));
   expect(seen(library.bundles)).toEqual(AS_SET);
   expect(readGuestAccess()).toEqual(["readComments"]);
-  expect(featuredBundle(library)?.slug).toBe("open");
+  expect(readFeatured(library)?.bundle.slug).toBe("open");
 });
 
 it("opens every bundle of an older archive without visibility.json, strict or not", async () => {

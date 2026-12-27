@@ -301,9 +301,10 @@ test.describe("as an admin", () => {
     const banner = page.locator(".okf-feature");
     const apply = page.locator("#featured button");
     await page.goto("/bundles/garden-guide");
-    const feature = page.getByRole("button", { name: "Feature on home page" });
+    // Each map has a button of its own, with its title in the name.
+    const feature = page.getByRole("button", { name: "Feature on home page", exact: true });
     await feature.click();
-    const unfeature = page.getByRole("button", { name: "Remove from home page" });
+    const unfeature = page.getByRole("button", { name: "Remove from home page", exact: true });
     await expect(unfeature).toHaveAttribute("aria-pressed", "true");
     await unfeature.click();
     await expect(feature).toHaveAttribute("aria-pressed", "false");
@@ -340,6 +341,58 @@ test.describe("as an admin", () => {
     await page.locator("#featured select").selectOption("");
     await apply.click();
     await expect(page.locator(".okf-masthead")).toBeVisible();
+    await expect(banner).toHaveCount(0);
+  });
+
+  test("an admin features a map in place of its bundle", async ({ page, browser }) => {
+    const banner = page.locator(".okf-feature");
+    const bundle = page.getByRole("button", { name: "Feature on home page", exact: true });
+    const map = page.getByRole("button", { name: "Feature on home page: Your first spring" });
+    const unmap = page.getByRole("button", {
+      name: "Remove from home page: Your first spring",
+    });
+    await page.goto("/bundles/garden-guide");
+    await bundle.click();
+    await expect(
+      page.getByRole("button", { name: "Remove from home page", exact: true }),
+    ).toBeVisible();
+    // The map takes the place of the bundle, whose button says so at once.
+    await map.click();
+    await expect(unmap).toHaveAttribute("aria-pressed", "true");
+    await expect(bundle).toHaveAttribute("aria-pressed", "false");
+    await accessible(page);
+
+    const guest = await browser.newPage({ storageState: "e2e/welcome-seen.json" });
+    await guest.goto("/");
+    const head = guest.locator(".okf-feature");
+    await expect(head.getByRole("heading", { level: 1 })).toHaveText("Your first spring");
+    await expect(head).toContainText("Map from Garden Guide");
+    await expect(head).toContainText("from March to May");
+    await head.getByRole("link").click();
+    await expect(guest).toHaveURL(/garden-guide\/read\/pruning\?map=first-spring$/);
+    await guest.goto("/bundles/garden-guide");
+    await expect(guest.getByRole("button", { name: "Feature on home page" })).toHaveCount(0);
+    await guest.close();
+
+    await page.goto("/settings");
+    await expect(page.locator("#featured strong")).toHaveText("Your first spring");
+    await page
+      .locator("#featured select")
+      .selectOption({ label: "Garden Guide · garden-guide" });
+    await page.locator("#featured button").click();
+    await expect(banner.getByRole("heading")).toHaveText("Garden Guide");
+    await page.goto("/settings");
+    await page
+      .locator("#featured select")
+      .selectOption({ label: "Your first spring · Garden Guide" });
+    await page.locator("#featured button").click();
+    await expect(banner.getByRole("heading")).toHaveText("Your first spring");
+    await page.setViewportSize({ width: 320, height: 844 });
+    await fits(page, 320);
+    await page.goto("/bundles/garden-guide");
+    await unmap.click();
+    await expect(map).toHaveAttribute("aria-pressed", "false");
+    await page.goto("/");
     await expect(banner).toHaveCount(0);
   });
 });

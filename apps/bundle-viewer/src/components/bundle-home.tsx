@@ -4,7 +4,7 @@ import { Magnifier } from "@okfmono/okf-react/search-field";
 import { mayRead, pageOfComments } from "@okfmono/okf-comments/comments";
 import { conformance, countBySeverity } from "@okfmono/okf/findings";
 import { bundleHazards } from "@okfmono/okf-index/hazards";
-import { bundleMaps, mapTree } from "@okfmono/okf-index/maps";
+import { bundleMaps } from "@okfmono/okf-index/maps";
 import {
   type BundleRow,
   bundleFindings,
@@ -14,7 +14,7 @@ import {
 } from "@okfmono/okf-index/read";
 import { tagCloud } from "@okfmono/okf-index/tags";
 import { typeCounts } from "@okfmono/okf-index/type-pages";
-import { bundleView, treeSequence } from "@okfmono/okf-index/view";
+import { bundleView } from "@okfmono/okf-index/view";
 import { currentVisitor } from "@okfmono/okf-next/session";
 import { FindingCounts } from "@okfmono/okf-react/findings";
 import {
@@ -40,9 +40,10 @@ import {
   tagsAddress,
   typesAddress,
 } from "../lib/addresses";
-import { featuredBundle } from "../lib/featured";
+import { readFeatured } from "../lib/featured";
 import type { Folder } from "../lib/folders";
 import type { Loaded } from "../lib/load";
+import { mapEntry } from "../lib/map-entry";
 import { publishedList } from "../lib/published-plugins";
 import { FeatureToggle } from "./feature-toggle";
 import { LayoutImage } from "./layout-image";
@@ -60,7 +61,8 @@ const count = (n: number, one: string, many: string) => (n === 1 ? one : format(
  * the admin the one switch that features it on the start page, then the
  * title, the description and the way to start or go on reading, beside
  * the cover of the bundle. Below it two columns. The wide one holds the
- * contents as numbered chapters, each map as a card, and the comments and
+ * contents as numbered chapters, each map as a card, for the admin with a
+ * switch of its own that features the map, and the comments and
  * plugins when there are any. The narrow one holds the bundle in numbers
  * with its quality, a search in the bundle and its views (graph, tags,
  * types, findings, hazards, plugins). Everything else about a bundle
@@ -99,17 +101,9 @@ export async function BundleHome({
     .filter((s) => s !== null);
 
   // Each map opens at its first page, with the map as the contents.
-  const maps = bundleMaps(slug).map((m) => {
-    const order = treeSequence(mapTree(slug, m.pageId));
-    const start = order.map((id) => view.byId.get(id)).find((p) => p !== undefined);
-    return {
-      key: m.pageId,
-      title: m.title,
-      description: view.byId.get(m.pageId)?.description ?? null,
-      pages: order.length,
-      href: `${pageAddress(slug, start?.route ?? m.route)}?map=${encodeURIComponent(m.route)}`,
-    };
-  });
+  const maps = bundleMaps(slug).map((m) => ({ ...m, ...mapEntry(view, m) }));
+  const featured = admin ? readFeatured(loaded.library) : null;
+  const inFocus = featured?.bundle.slug === slug ? featured : null;
 
   const findings = bundleFindings(slug, new Date());
   const conforms = conformance(findings).conformant;
@@ -228,7 +222,7 @@ export async function BundleHome({
             {admin && (
               <FeatureToggle
                 bundle={slug}
-                featured={featuredBundle(loaded.library)?.slug === slug}
+                featured={inFocus !== null && inFocus.map === null}
                 labels={t.personal}
               />
             )}
@@ -324,28 +318,37 @@ export async function BundleHome({
               </h2>
               <div className="mt-5 grid gap-5 sm:grid-cols-2">
                 {maps.map((m) => (
-                  <Link
-                    key={m.key}
-                    href={m.href}
-                    className="okf-map-card"
-                    data-bundle-map={m.title}
-                  >
-                    <span className="okf-eyebrow">{H.map}</span>
-                    <span className="mt-2 font-okf-display text-xl font-medium text-okf-ink">
-                      {m.title}
-                    </span>
-                    <span className="mt-2 flex-1 text-sm leading-relaxed text-okf-text">
-                      {m.description ?? H.mapText}
-                    </span>
-                    <span className="mt-5 flex items-center justify-between text-sm">
-                      <span className="font-okf-mono text-xs text-okf-muted">
-                        {count(m.pages, t.tiles.onePage, t.tiles.pages)}
+                  <div key={m.pageId} className="flex flex-col items-start gap-3">
+                    <Link
+                      href={m.href}
+                      className="okf-map-card w-full flex-1"
+                      data-bundle-map={m.title}
+                    >
+                      <span className="okf-eyebrow">{H.map}</span>
+                      <span className="mt-2 font-okf-display text-xl font-medium text-okf-ink">
+                        {m.title}
                       </span>
-                      <span className="font-medium text-okf-accent">
-                        {H.openMap} <span aria-hidden>→</span>
+                      <span className="mt-2 flex-1 text-sm leading-relaxed text-okf-text">
+                        {m.description ?? H.mapText}
                       </span>
-                    </span>
-                  </Link>
+                      <span className="mt-5 flex items-center justify-between text-sm">
+                        <span className="font-okf-mono text-xs text-okf-muted">
+                          {count(m.pages, t.tiles.onePage, t.tiles.pages)}
+                        </span>
+                        <span className="font-medium text-okf-accent">
+                          {H.openMap} <span aria-hidden>→</span>
+                        </span>
+                      </span>
+                    </Link>
+                    {admin && (
+                      <FeatureToggle
+                        bundle={slug}
+                        map={{ route: m.route, title: m.title }}
+                        featured={inFocus?.map?.pageId === m.pageId}
+                        labels={t.personal}
+                      />
+                    )}
+                  </div>
                 ))}
               </div>
             </section>

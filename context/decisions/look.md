@@ -141,6 +141,8 @@ On 2026-12-06:
     books, with its colours and all further pictures made with Magnific. He
     allowed the picture in the public repository and chose the name.
     Determination LD.
+157. **A map in focus on the start page** (2026-12-27). The user wants to show
+     an `OKF-Map` in the featured area of the start page like a bundle.
 
 ## Determined by Claude, confirmed
 
@@ -485,3 +487,11 @@ Confirmed with decision 38 (2026-12-08):
   one more made after it, so that every place is filled. A featured bundle
   with a cover keeps the dark veil of OKF, without one it shows the light
   head.
+- **LE. How a map stands in focus** (2026-12-27, unconfirmed). One thing is
+  in focus, a bundle or a map, never both. `featured.json` keeps its form:
+  the key of a map is that of its bundle with the route of the map behind a
+  slash. The head shows the title and description of the map on the cover of
+  the bundle and names the bundle above. It opens the first page of the map,
+  as the card of the map does. The switch stands below that card, not on the
+  page of the map (determination HP). A map that is gone gives the standard
+  head, not its bundle, as determination GQ has it for a bundle.
