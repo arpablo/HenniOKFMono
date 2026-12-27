@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-27
+* **Update**: the reader of a map shows each safety message once and a link without a target as plain text. [Maps](guests/maps.md) says so.
 * **Update**: the reader shows a map as one text whose concepts open and close in place. [Maps](guests/maps.md) says how.
 * **Update**: a map can stand in focus on the start page in place of a bundle. [The library](publishing/the-library.md) and [Maps](guests/maps.md) say so.
 * **Update**: Rhino shows its own standard pictures for folders and bundles. [Layout and style](admins/layout.md) says so.

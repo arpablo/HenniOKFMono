@@ -105,6 +105,10 @@ On 2026-12-06:
      are right. Determination LF.
 159. **The reader shows the text alone** (2026-12-27). The user: only the
      pure text, no provenance, comments, ratings and the like.
+161. **The reader shows a hazard once and draws no line beside a concept**
+     (2026-12-27). The user: the left edge of an opened concept goes, and a
+     hazard as a box with its name dotted below makes no sense.
+     Determination LH.
 
 ## Determined by Claude, confirmed
 
@@ -316,3 +320,11 @@ On 2026-12-08, confirmed with decision 47:
   are kept for the tab (`sessionStorage`). The ways in are a link below the
   card of the map and a button in the row of actions of a page read along the
   map. The card and the map in focus still open the first page.
+- **LH. Where a hazard stands in the reader** (decision 161, 2026-12-27,
+  unconfirmed). A page of the Fina S2 in `fina-scp-combined` embeds hazards
+  under paths its bundle does not have, since a page there keeps the text of
+  its former bundle, and names the same hazards by concept id. The reader
+  sets the hazard in the place of the embed when a hazard of the page has the
+  file name the embed names, and leaves it out above the text. Every other
+  link without a target is plain text there. The page of the concept shows
+  both as before, so that an author sees what is missing.

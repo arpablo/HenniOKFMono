@@ -52,7 +52,8 @@ export function PageHazards({
   );
 }
 
-function HazardMessage({
+/** One hazard as a box with its whole message. */
+export function HazardMessage({
   hazard: h,
   reading,
   level,
