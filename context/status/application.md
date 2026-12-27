@@ -6,8 +6,9 @@ The newest state stands first. The list of all entries is in
 
 ## 2026-12-27: guests and extensions on one page
 
-`/settings/viewer`, "Viewer Configuration", holds the switches for guests
-and those of the extensions (decision 160, determination LG). The former
+`/settings/viewer`, "Viewer Configuration", holds the toggles for guests
+and those of the extensions in two sections that fold, with the
+explanations behind "?" (decision 160, determination LG). The former
 addresses `/settings/access` and `/settings/extensions` lead to its
 sections. Looked at in Chromium only.
 

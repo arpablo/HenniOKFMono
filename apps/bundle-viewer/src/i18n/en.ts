@@ -131,17 +131,12 @@ export const en = {
   },
   viewerSettings: {
     title: "Viewer Configuration",
-    text: "What guests may do without signing in, and what this viewer does beyond plain OKF. Every switch applies to the whole viewer at once.",
+    count: "{n} of {total} on",
+    help: "About {name}",
   },
   accessSettings: {
     title: "Guests",
     text: "Every signed-in account sees every comment and may choose a layout for itself. Here you decide whether guests, who are not signed in, may do so too. Writing comments and changing the layouts stay as they are.",
-    allowed: "Guests too",
-    signedIn: "Only signed-in accounts",
-    allow: "Allow guests",
-    forbid: "Only signed-in accounts",
-    allowLabel: "Allow guests: {name}",
-    forbidLabel: "Only signed-in accounts: {name}",
     names: { readComments: "Read comments", chooseStyle: "Choose a layout" },
     texts: {
       readComments:
@@ -173,12 +168,6 @@ export const en = {
   extensionSettings: {
     title: "Extensions",
     text: "What this viewer does beyond plain OKF. While an extension is off, its pages are ordinary concepts and none of its findings is reported. After a change the viewer reads the bundles again.",
-    on: "On",
-    off: "Off",
-    switchOn: "Switch on",
-    switchOff: "Switch off",
-    switchOnLabel: "Switch on {name}",
-    switchOffLabel: "Switch off {name}",
     reads: "Reads",
     names: {
       maps: "Maps",

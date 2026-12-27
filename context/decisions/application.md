@@ -70,7 +70,9 @@ The rules for entries and the list of all of them are in
 
 160. **Guests and extensions on one page of the settings** (2026-12-27).
      The user wants the pages "Guests" and "Extensions" of the admin as one
-     page "Viewer Configuration". Determination LG.
+     page "Viewer Configuration", compact: sections that fold, only what
+     matters on the page, toggles for the extensions and the rest behind an
+     icon "?". Determination LG.
 
 ## Determined by Claude, confirmed
 
@@ -281,4 +283,9 @@ On 2026-12-08, confirmed with decision 47:
   contract of the layouts has the place `settings-viewer` in place of
   `settings-extensions` and none for the guests, whose pictures in Cortex
   and Rhino are gone. The files `access.json` and `extensions.json` and the
-  permissions stay as they are.
+  permissions stay as they are. Both sections start open and say how many
+  switches are on. The guests have the same toggles as the extensions. "?"
+  opens the explanation below its row, not in a window, so that it covers
+  nothing and works on a phone. What an extension reads and the link to the
+  plugin releases stand there too. The browser does not remember what is
+  folded.

@@ -3,7 +3,7 @@ type: Guide
 title: Who sees what
 description: Which bundles guests, users and agents see, and whether guests read comments and choose a layout.
 tags: [admins, visibility, guests, access]
-generated: { by: claude-code/2.1.353, at: "2026-12-27T15:30:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-27T15:50:00Z" }
 ---
 
 # Open by default, hidden where you decide
@@ -85,8 +85,8 @@ section **Guests**, each with a switch.
 | Read comments | see the speech bubbles, the threads of a page and the list **Comments**, without writing |
 | Choose a layout | choose one of the layouts for their browser ([Your own layout](../users/layout.md)) |
 
-Both are off at first: only signed-in accounts may. **Allow guests**
-switches one on, **Only signed-in accounts** switches it off again. The
+Both are off at first: only signed-in accounts may. The toggle of a
+row lets guests do it too, or takes it back. The
 change applies with the next page a guest opens.
 
 # What stays the same

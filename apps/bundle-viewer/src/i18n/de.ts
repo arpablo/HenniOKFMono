@@ -133,17 +133,12 @@ export const de: Texts = {
   },
   viewerSettings: {
     title: "Viewer-Konfiguration",
-    text: "Was Gäste ohne Anmeldung dürfen und was dieser Viewer über reines OKF hinaus kann. Jeder Schalter gilt sofort für den ganzen Viewer.",
+    count: "{n} von {total} an",
+    help: "Hinweis zu {name}",
   },
   accessSettings: {
     title: "Gäste",
     text: "Jedes angemeldete Konto sieht alle Kommentare und darf für sich ein Layout wählen. Hier legst du fest, ob das auch Gäste dürfen, die nicht angemeldet sind. Kommentare schreiben und die Layouts ändern bleibt, wie es ist.",
-    allowed: "Auch Gäste",
-    signedIn: "Nur angemeldete Konten",
-    allow: "Gäste erlauben",
-    forbid: "Nur angemeldete Konten",
-    allowLabel: "Gäste erlauben: {name}",
-    forbidLabel: "Nur angemeldete Konten: {name}",
     names: { readComments: "Kommentare lesen", chooseStyle: "Layout wählen" },
     texts: {
       readComments:
@@ -174,12 +169,6 @@ export const de: Texts = {
   extensionSettings: {
     title: "Erweiterungen",
     text: "Was dieser Viewer über reines OKF hinaus kann. Solange eine Erweiterung aus ist, sind ihre Seiten gewöhnliche Konzepte, und keiner ihrer Befunde wird gemeldet. Nach einer Änderung liest der Viewer die Bundles neu.",
-    on: "An",
-    off: "Aus",
-    switchOn: "Einschalten",
-    switchOff: "Ausschalten",
-    switchOnLabel: "{name} einschalten",
-    switchOffLabel: "{name} ausschalten",
     reads: "Liest",
     names: {
       maps: "Maps",

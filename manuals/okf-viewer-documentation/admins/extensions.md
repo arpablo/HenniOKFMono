@@ -3,7 +3,7 @@ type: Guide
 title: Extensions
 description: Switching on and off what the viewer does beyond plain OKF, such as maps, skills as plugins, hazards, embeds and the OKF Structured Concept Profile.
 tags: [admins, extensions, maps, hazards, embeds, plugins, scp]
-generated: { by: claude-code/2.1, at: "2026-12-27T15:30:00Z" }
+generated: { by: claude-code/2.1, at: "2026-12-27T15:50:00Z" }
 ---
 
 # Plain OKF, plus five switches
@@ -34,9 +34,10 @@ see of them.
 # Switching an extension
 
 The gear, then **Viewer Configuration**, lists the five in its section
-**Extensions** with their state, below the switches for
-[guests](who-sees-what.md#what-guests-may). The
-button of an extension switches it off or on. Every extension is on until
+**Extensions**, below the switches for
+[guests](who-sees-what.md#what-guests-may). The toggle of an extension
+switches it off or on. The button **?** beside a name explains it and says
+what it reads, and a click on the title of a section folds it. Every extension is on until
 you switch it off, unless the setting `OKF_EXTENSIONS` of the installation
 names those that start on. Once you switch one here, your choice counts
 and the setting no longer does.
