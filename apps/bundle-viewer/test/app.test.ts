@@ -1015,6 +1015,7 @@ describe("the extensions", () => {
       "scp",
       "ratings",
       "related",
+      "svg-images",
     ]);
     expect([...switchExtension(config, "skills", false)]).toEqual([
       "maps",
@@ -1023,6 +1024,7 @@ describe("the extensions", () => {
       "scp",
       "ratings",
       "related",
+      "svg-images",
     ]);
     expect(
       JSON.parse(fs.readFileSync(path.join(dir, "data", "extensions.json"), "utf8")),
@@ -1037,6 +1039,7 @@ describe("the extensions", () => {
       "scp",
       "ratings",
       "related",
+      "svg-images",
     ]);
     expect(() => switchExtension(config, "nothing", false)).toThrow(ExtensionRejected);
     // Until the admin switches one, OKF_EXTENSIONS says which are on.
@@ -1046,11 +1049,11 @@ describe("the extensions", () => {
     ]);
     expect(initialSwitches({ OKF_EXTENSIONS: "none" }).size).toBe(0);
     for (const value of [undefined, "", " , ", "later"]) {
-      expect(initialSwitches({ OKF_EXTENSIONS: value }).size).toBe(7);
+      expect(initialSwitches({ OKF_EXTENSIONS: value }).size).toBe(8);
     }
     // A file that says nothing usable leaves everything on.
     fs.writeFileSync(path.join(dir, "data", "extensions.json"), "{ not json");
-    expect(readSwitches(config).size).toBe(7);
+    expect(readSwitches(config).size).toBe(8);
     fs.writeFileSync(path.join(dir, "data", "extensions.json"), '{"off":["later","scp"]}');
     expect([...readSwitches(config)]).toEqual([
       "maps",
@@ -1059,6 +1062,7 @@ describe("the extensions", () => {
       "embeds",
       "ratings",
       "related",
+      "svg-images",
     ]);
   });
 
@@ -1073,6 +1077,40 @@ describe("the extensions", () => {
     expect(readExtensions(readConfig())).toEqual(ALL_EXTENSIONS);
     vi.spyOn(Date, "now").mockReturnValue(Date.now() + 5001);
     expect((await currentLibrary()).builtAt).toBe(first.builtAt);
+  });
+
+  it("say whether an SVG opened on its own shows the pictures it holds", async () => {
+    const dir = await library();
+    writeFiles(dir, {
+      "bundles/notes/plan.svg": '<svg xmlns="http://www.w3.org/2000/svg"/>',
+      "bundles/notes/photo.png": "\x89PNG\r\n\x1a\n",
+    });
+    const { GET } = await import("../src/app/media/[slug]/[...path]/route");
+    const get = (file: string, etag?: string) =>
+      GET(
+        new Request(`http://viewer.test/media/notes/${file}`, {
+          headers: etag ? { "if-none-match": etag } : {},
+        }),
+        { params: Promise.resolve({ slug: "notes", path: [file] }) },
+      );
+    const policy = (r: Response) => r.headers.get("content-security-policy");
+    const on = await get("plan.svg");
+    expect(on.status).toBe(200);
+    expect(policy(on)).toContain("img-src data:");
+    expect(policy(on)).toContain("default-src 'none'");
+    expect(policy(on)).toContain("sandbox");
+    // A browser asks again each time and learns from the tag that nothing changed.
+    expect(on.headers.get("cache-control")).toContain("no-cache");
+    const tag = on.headers.get("etag")!;
+    expect((await get("plan.svg", tag)).status).toBe(304);
+    expect(policy(await get("photo.png"))).not.toContain("img-src");
+
+    switchExtension(readConfig(), "svg-images", false);
+    const off = await get("plan.svg", tag);
+    expect(off.status).toBe(200);
+    expect(policy(off)).not.toContain("img-src");
+    expect(policy(off)).toContain("sandbox");
+    expect((await get("plan.svg", off.headers.get("etag")!)).status).toBe(304);
   });
 
   it("build the index anew when one is switched", async () => {

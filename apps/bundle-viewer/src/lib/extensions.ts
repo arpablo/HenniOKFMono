@@ -26,10 +26,11 @@ import { type Config, readConfig } from "./config";
 
 /**
  * The features of the viewer the admin can switch like an extension:
- * `ratings`, the stars below a page and the own favorites, and `related`,
- * the pages close in meaning below a page and in `read_page` of MCP.
+ * `ratings`, the stars below a page and the own favorites, `related`,
+ * the pages close in meaning below a page and in `read_page` of MCP, and
+ * `svg-images`, the pictures inside an SVG file that is opened on its own.
  */
-export const FEATURE_IDS = ["ratings", "related"] as const;
+export const FEATURE_IDS = ["ratings", "related", "svg-images"] as const;
 export type FeatureId = (typeof FEATURE_IDS)[number];
 
 /** Everything the admin can switch, in the order of the settings page. */

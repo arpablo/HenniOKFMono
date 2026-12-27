@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-27
+* **Update**: a photo inside an SVG file shows also when the file is opened on its own, and an admin can switch that off. [Extensions](admins/extensions.md) says when that makes sense, and [Settings](getting-started/settings.md) names the switch.
 * **Update**: ratings and related pages have a switch in Viewer Configuration, beside the five extensions. [Extensions](admins/extensions.md), [Ratings and favorites](users/ratings-and-favorites.md), [Finding and reading](guests/reading.md), [The tools](agents/tools.md), [The semantic search](agents/semantic-search.md) and [Settings](getting-started/settings.md) say so.
 * **Update**: the reader of a map no longer opens index pages. [Maps](guests/maps.md) says so.
 * **Update**: the settings pages Guests and Extensions are one page, Viewer Configuration, in the area Viewer. It has toggles, sections that fold, and explanations behind a question mark. [Extensions](admins/extensions.md), [Who sees what](admins/who-sees-what.md), [People and access](publishing/people-and-access.md), [Beyond plain OKF](publishing/beyond-plain-okf.md) and [Skills as plugins](agents/plugins.md) say so.

@@ -3,7 +3,7 @@ type: Article
 title: "A Warning I Wrote Once Now Shows Up Wherever It Matters"
 description: "Part 6 of 6. How the OKF Viewer goes beyond plain OKF with safety messages, reading paths, embedded texts and pages with a lasting name, and the three ideas I am thinking about next."
 tags: [okf, hazards, maps, embeds, concepts, translations, extensions, outlook, series]
-generated: { by: claude-code/2.1.358, at: "2026-12-27T16:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-27T17:10:00Z" }
 ---
 
 ![A brushed steel card drawer with a walnut handle, pulled open, one blank card standing above the others, a steel fountain pen with a walnut grip beside it](images/photo-drawer.jpg)
@@ -40,7 +40,7 @@ So the viewer reads a few [extensions](glossary.md#extension). Each one
 gives a meaning to a page type or a key that plain OKF leaves open. The
 admin switches each extension on or off.
 
-![The settings page Viewer Configuration, with the switches for guests and one each for maps, skills and plugins, hazards, embeds, the concept profile, ratings and related pages](images/extensions.png)
+![The settings page Viewer Configuration, with the switches for guests and one each for maps, skills and plugins, hazards, embeds, the concept profile, ratings, related pages and the pictures inside SVG files](images/extensions.png)
 
 I held on to one rule here as everywhere else. A bundle never depends on
 the viewer. Switch an extension off, and its pages read as ordinary pages.

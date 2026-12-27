@@ -76,6 +76,10 @@ The rules for entries and the list of all of them are in
 164. **Ratings and related pages can be switched off** (2026-12-27). The
      user wants both as features that the admin switches on and off, like
      the extensions. Determination LJ.
+165. **The pictures inside an SVG file can be switched off** (2026-12-27).
+     An SVG file opened on its own showed no photo it holds, since the
+     policy of `/media` blocked it. The user wants it shown, with a switch
+     and a short text on why one may switch it off. Determination LK.
 
 ## Determined by Claude, confirmed
 
@@ -303,3 +307,9 @@ On 2026-12-08, confirmed with decision 47:
   also takes away `/favorites` and its entry in the header, and
   no rating is accepted. The stored ones stay. Related pages off also takes
   the field `related` from `read_page`. The search by meaning stays.
+- **LK. How the pictures inside an SVG file are switched** (2026-12-27,
+  unconfirmed). Decision 165. The feature `svg-images` is on by default and
+  adds `img-src data:` to the policy of an SVG file at `/media`. Scripts and
+  every address stay blocked in both cases. Since a browser keeps the policy
+  with the file, an SVG is no longer kept for a year: the browser asks
+  each time, and an `ETag` with the policy in it spares the download.

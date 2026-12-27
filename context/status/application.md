@@ -4,6 +4,13 @@ What exists and since when, on the one application, its name and start, addresse
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-27: a switch for the pictures inside SVG files
+
+An SVG file opened on its own shows the photos it holds, and the section
+"Extensions" of `/settings/viewer` switches that off (decision 165,
+determination LK). Checked in Chromium. The policy itself was checked in
+Safari 27.2 with made-up files, the switch was not.
+
 ## 2026-12-27: switches for ratings and related pages
 
 The section "Extensions" of `/settings/viewer` also switches the ratings

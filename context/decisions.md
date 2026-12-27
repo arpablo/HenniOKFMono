@@ -203,6 +203,7 @@ repository is looked up here.
 | 162 | The page of a concept shows a hazard once, too | [reading](decisions/reading.md) |
 | 163 | The reader shows no index pages | [reading](decisions/reading.md) |
 | 164 | Ratings and related pages can be switched off | [application](decisions/application.md) |
+| 165 | The pictures inside an SVG file can be switched off | [application](decisions/application.md) |
 
 ## Determined by Claude, confirmed
 
@@ -512,6 +513,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | LH | Where a hazard stands in the reader | [reading](decisions/reading.md) |
 | LI | What becomes of an index page in the reader | [reading](decisions/reading.md) |
 | LJ | How ratings and related pages are switched | [application](decisions/application.md) |
+| LK | How the pictures inside an SVG file are switched | [application](decisions/application.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |
