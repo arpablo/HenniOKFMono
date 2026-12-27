@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { topHeadingDepth } from "@okfmono/okf/embeds";
 import { type HazardRow } from "@okfmono/okf-index/hazards";
 import { mediaView, pageHref } from "@okfmono/okf-index/view";
 import { HazardBox } from "@okfmono/okf-react/hazard-box";
@@ -12,15 +13,22 @@ import type { Reading } from "../lib/reading";
  * first. The title of a box leads to the page of the hazard. The message is
  * read from the bundle of the hazard, which may be another one, and its
  * links and images resolve from there. Bundles and sources come from what
- * the request has read already.
+ * the request has read already. `level` is the level of the heading above
+ * the boxes, for a page that shows several texts; without it they stand
+ * below the title.
  */
 export function PageHazards({
   hazards,
   reading,
+  level = 1,
+  idPrefix = "",
   t,
 }: {
   hazards: HazardRow[];
   reading: Reading;
+  level?: number;
+  /** What stands before the IDs of the footnotes in the boxes. */
+  idPrefix?: string;
   t: Texts;
 }) {
   if (hazards.length === 0) return null;
@@ -30,8 +38,15 @@ export function PageHazards({
       aria-label={t.hazards.onPage}
       data-page-hazards
     >
-      {hazards.map((h) => (
-        <HazardMessage key={`${h.bundle}/${h.pageId}`} hazard={h} reading={reading} t={t} />
+      {hazards.map((h, i) => (
+        <HazardMessage
+          key={`${h.bundle}/${h.pageId}`}
+          hazard={h}
+          reading={reading}
+          level={level}
+          idPrefix={`${idPrefix}hazard-${i}--`}
+          t={t}
+        />
       ))}
     </section>
   );
@@ -40,15 +55,20 @@ export function PageHazards({
 function HazardMessage({
   hazard: h,
   reading,
+  level,
+  idPrefix,
   t,
 }: {
   hazard: HazardRow;
   reading: Reading;
+  level: number;
+  idPrefix: string;
   t: Texts;
 }) {
   const view = reading.viewOf(h.bundle);
   const page = view?.byId.get(h.pageId) ?? null;
   const source = page ? reading.sourceOf(page) : null;
+  const top = source && level > 1 ? topHeadingDepth(source.body) : null;
   const context: RenderContext | null =
     view && page
       ? {
@@ -62,6 +82,9 @@ function HazardMessage({
           // The places of the message belong to the page of the hazard.
           elementIds: false,
           warningBlocks: true,
+          headingShift: top === null ? 0 : level - top,
+          footnotesLevel: level + 1,
+          idPrefix,
           labels: t.reading,
         }
       : null;

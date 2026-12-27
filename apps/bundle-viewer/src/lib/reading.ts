@@ -59,6 +59,14 @@ export function prepareReading(bundle: BundleRow, page: PageRow, now = new Date(
   return { bundle, page, now, view, viewOf, sourceOf, embedded };
 }
 
+/** The same reading turned to another page of its bundle, for a page that shows several. */
+export function turnTo(reading: Reading, page: PageRow): Reading {
+  const embedded = extensionOn("embeds")
+    ? embeddedPages(reading.view, page, reading.sourceOf)
+    : [];
+  return { ...reading, page, embedded };
+}
+
 /** The text an embed sets in, or null where the link stays. */
 export function embeddedText(
   { view, sourceOf }: Pick<Reading, "view" | "sourceOf">,

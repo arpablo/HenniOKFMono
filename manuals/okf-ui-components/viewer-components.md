@@ -3,7 +3,7 @@ type: Reference
 title: Components of the viewer
 description: "The components that belong to the OKF Viewer alone and live in its own folder. The tiles and heads of the start page, the start page of a bundle, the reading page, the search of the header, the plugins and the pictures of Playground and Rhino."
 tags: [components, bundle-viewer, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-27T14:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-27T15:15:00Z" }
 ---
 
 # Where they live
@@ -74,6 +74,17 @@ Around it stand a few helpers.
 | `Comments` | `comments.tsx` | the stars and, for an account that may comment, the comment mode below a page |
 | `PageHazards` | `hazards.tsx` | the hazards of a page as boxes above its body, the gravest first |
 | `embedder`, `embeddedPages` | `embeds.tsx` | the function that sets the embeds of a page in for the renderer, and the concepts a page takes in |
+
+# A map as one text
+
+The page `/bundles/<slug>/reader/<map>` shows the outline of a map with its
+concepts to open in place.
+
+| Component | Module | What it does |
+| --- | --- | --- |
+| `MapReader` | `map-reader.tsx`, client | the outline as headings of the right level, the buttons that open and close a concept, all at once too, and the links between the entries. It takes `entries`, `load`, `storageKey` and `labels`. |
+| `MapConcept` | `map-concept.tsx` | one concept as `load` fetches it, read within the request as the visitor may see it |
+| `ConceptText` | `concept-text.tsx` | the description, badges, notices, hazards and body of a concept, its headings below the one of its entry |
 
 # Search, graph and tags
 

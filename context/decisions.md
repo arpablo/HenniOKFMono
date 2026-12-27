@@ -196,6 +196,7 @@ repository is looked up here.
 | 155 | The page of the sources is a short list | [library](decisions/library.md) |
 | 156 | A fourth layout, Cortex | [look](decisions/look.md) |
 | 157 | A map in focus on the start page | [look](decisions/look.md) |
+| 158 | A reader for maps | [reading](decisions/reading.md) |
 
 ## Determined by Claude, confirmed
 
@@ -500,6 +501,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | LC | The standard pictures of Rhino | [look](decisions/look.md) |
 | LD | How Cortex is laid out | [look](decisions/look.md) |
 | LE | How a map stands in focus | [look](decisions/look.md) |
+| LF | How the reader of a map works | [reading](decisions/reading.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

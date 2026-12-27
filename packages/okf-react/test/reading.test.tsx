@@ -327,6 +327,25 @@ describe("the renderer: embeds", () => {
     );
     expect(html("## One", { headingShift: -4, elementIds: false })).toBe("<h2>One</h2>");
   });
+
+  it("say the level of a heading below the sixth", () => {
+    expect(html("## One\n\n### Two", { headingShift: 3, elementIds: false })).toBe(
+      '<h6>One</h6>\n<h6 aria-level="7">Two</h6>',
+    );
+  });
+
+  it("keep the IDs, anchors and footnotes of several texts on one page apart", () => {
+    const out = html("## One\n\nSee [One](#one).[^a]\n\n[^a]: A note.", {
+      idPrefix: "x--",
+      footnotesLevel: 4,
+    });
+    expect(out).toContain('<h3 id="x--one">');
+    expect(out).toContain('href="#x--one"');
+    expect(out).toContain('href="#x--user-content-fn-a"');
+    expect(out).toContain('<li id="x--user-content-fn-a"');
+    expect(out).toContain('aria-describedby="x--footnote-label"');
+    expect(out).toContain('<h4 id="x--footnote-label"');
+  });
 });
 
 describe("the renderer: safety messages", () => {

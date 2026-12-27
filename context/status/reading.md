@@ -4,6 +4,15 @@ What exists and since when, on the reading page, its panel and bars, tags, types
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-27: a reader for maps
+
+`/bundles/<slug>/reader/<map>` shows the outline of a map, and each concept
+opens and closes in its place (decision 158, determination LF). The headings
+of an embed before the first heading of a text and of footnotes now stand
+below their place as well, and footnotes of several texts on one page keep
+their IDs apart. Tested in `apps/bundle-viewer/test/reading.test.tsx` and
+`apps/bundle-viewer/e2e/map-reader.spec.ts`. Looked at in Chromium only.
+
 ## 2026-12-25: the current page in view in the contents
 
 The contents beside a page went back to their beginning with every page, so

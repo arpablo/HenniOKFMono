@@ -1,0 +1,81 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { decodeSegments } from "@okfmono/okf/addresses";
+import { pageNavigation } from "@okfmono/okf-index/view";
+import { Breadcrumbs } from "@okfmono/okf-react/navigation";
+import { MapReader } from "../../../../../components/map-reader";
+import { NotConfiguredNotice } from "../../../../../components/notices";
+import { getTexts } from "../../../../../i18n/server";
+import { folderAddress } from "../../../../../lib/addresses";
+import { loadLibrary } from "../../../../../lib/load";
+import { mapEntry } from "../../../../../lib/map-entry";
+import { openMap } from "../../../../../lib/open-map";
+import { readConcepts } from "./actions";
+
+export const dynamic = "force-dynamic";
+
+type Props = { params: Promise<{ slug: string; route: string[] }> };
+
+async function find(params: Props["params"]) {
+  const { slug, route } = await params;
+  return openMap(decodeURIComponent(slug), decodeSegments(route));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const open = await find(params);
+  return open ? { title: open.map.title, description: open.page.description ?? undefined } : {};
+}
+
+/**
+ * The reader of a map (a concept of the type `OKF-Map`): its outline fills the
+ * page, and each concept opens and closes in its place. The title of the map
+ * is the first heading, the entries and the headings inside the concepts
+ * follow by their depth. 404 while the extension `maps` is off.
+ */
+export default async function MapReaderPage({ params }: Props) {
+  const { locale, t } = await getTexts();
+  const loaded = await loadLibrary(locale);
+  if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
+  const open = await find(params);
+  if (!open) notFound();
+  const { bundle, map, page, reading, entries } = open;
+  const slug = bundle.slug;
+  const folders = loaded.tree.of(slug)[0];
+  const place = folders ? loaded.tree.path(folders.id) : [];
+  return (
+    <main className="mx-auto max-w-4xl px-4 py-10">
+      <article data-map-reader={map.title}>
+        <Breadcrumbs
+          navigation={pageNavigation(reading.view, page.pageId)}
+          place={[
+            { title: t.libraryHome.library, href: "/" },
+            ...place.map((f) => ({ title: f.name, href: folderAddress(f.id), folder: true })),
+          ]}
+          t={t}
+        />
+        <p className="okf-eyebrow mt-5">{t.reader.label}</p>
+        <h1 className="mt-2 text-3xl font-medium leading-tight break-words hyphens-auto sm:text-4xl">
+          {map.title}
+        </h1>
+        <div className="accent-rule mt-3" aria-hidden />
+        {page.description && (
+          <p className="mt-4 text-xl leading-relaxed text-okf-text">{page.description}</p>
+        )}
+        <p className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-okf-muted">
+          <span>{t.reader.hint}</span>
+          <Link href={mapEntry(reading.view, map).href} className="okf-link">
+            {t.reader.pages} <span aria-hidden>→</span>
+          </Link>
+        </p>
+        <MapReader
+          key={`${slug}/${map.route}`}
+          entries={entries}
+          load={readConcepts.bind(null, slug, map.route)}
+          storageKey={`okf-reader:${slug}/${map.route}`}
+          labels={t.reader}
+        />
+      </article>
+    </main>
+  );
+}

@@ -55,6 +55,11 @@ export function mapParam(query: Record<string, string | string[] | undefined>): 
   return one && one.length < 1024 ? one : null;
 }
 
+/** The query of an address that chooses a map as the contents. */
+export function mapQuery(route: string): string {
+  return `?map=${encodeURIComponent(route)}`;
+}
+
 export function graphAddress(slug: string): string {
   return `/graph?bundle=${encodeURIComponent(slug)}`;
 }
@@ -124,4 +129,10 @@ export const VISIBILITY_PATH = "/settings/visibility";
 /** The settings of one folder. */
 export function folderSettingsAddress(id: string): string {
   return `${FOLDERS_PATH}/${encodeURIComponent(id)}`;
+}
+
+/** A map with its concepts as one text to open and close, or with `anchor` one place in it. */
+export function readerAddress(slug: string, map: string, anchor?: string | null): string {
+  const base = `${bundleAddress(slug)}/reader/${encodePath(map)}`;
+  return anchor ? `${base}#${encodeURIComponent(anchor)}` : base;
 }

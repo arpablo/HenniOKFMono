@@ -70,11 +70,15 @@ import {
   folderAddress,
   graphAddress,
   localGraphAddress,
+  mapQuery,
   tagAddress,
   typeAddress,
   pageAddress,
+  readerAddress,
 } from "../lib/addresses";
 import type { Folder } from "../lib/folders";
+import { readerEntries } from "../lib/map-reader";
+import { flatEntries } from "../lib/reader-entries";
 import type { Reading } from "../lib/reading";
 
 /**
@@ -157,6 +161,19 @@ export function ReadingPage({
   // Every link of the page stays in the map as long as the map holds its
   // target. The page of a map leads into that map.
   const own = maps.find((m) => m.pageId === page.pageId);
+  // The same place in the reader of the map; the page of a map opens its whole outline.
+  const readerMap = chosen ?? own;
+  const inReader = readerMap
+    ? readerAddress(
+        slug,
+        readerMap.route,
+        chosen
+          ? flatEntries(readerEntries(prepared.view, chosen)).find(
+              (e) => e.pageId === page.pageId,
+            )?.id
+          : null,
+      )
+    : null;
   const view = chosen
     ? readAlong(prepared.view, tree, query)
     : own
@@ -380,8 +397,8 @@ export function ReadingPage({
           <p className="mt-4 text-xl leading-relaxed text-okf-text">{page.description}</p>
         )}
         {/* Every action of the page in one row: trust, the
-          comment on the whole page, the details, for an admin the featured
-          bundle, and the view of the embeds. */}
+          comment on the whole page, the details, in a map its reader,
+          and the view of the embeds. */}
         <div className="okf-page-head__actions">
           {trust && (
             <Badges
@@ -401,6 +418,11 @@ export function ReadingPage({
             counts={r.panel}
             className="okf-page-panel-button max-lg:hidden"
           />
+          {inReader && (
+            <Link href={inReader} className="okf-page-panel-button">
+              {t.reader.open}
+            </Link>
+          )}
           {embedded.length > 0 && embeds?.action && (
             <EmbedViewSwitch view={embeds.view} action={embeds.action} labels={r.embeds} />
           )}
@@ -486,9 +508,4 @@ export function ReadingPage({
       </article>
     </ReadingLayout>
   );
-}
-
-/** The query of an address that chooses a map as the contents. */
-function mapQuery(route: string): string {
-  return `?map=${encodeURIComponent(route)}`;
 }

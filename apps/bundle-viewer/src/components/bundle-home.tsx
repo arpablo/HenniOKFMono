@@ -36,6 +36,7 @@ import {
   graphAddress,
   hazardsAddress,
   pageAddress,
+  readerAddress,
   pluginsAddress,
   tagsAddress,
   typesAddress,
@@ -339,6 +340,13 @@ export async function BundleHome({
                           {H.openMap} <span aria-hidden>→</span>
                         </span>
                       </span>
+                    </Link>
+                    <Link
+                      href={readerAddress(slug, m.route)}
+                      className="okf-link text-sm"
+                      aria-label={`${t.reader.open}: ${m.title}`}
+                    >
+                      {t.reader.open} <span aria-hidden>→</span>
                     </Link>
                     {admin && (
                       <FeatureToggle

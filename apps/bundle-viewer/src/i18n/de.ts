@@ -296,6 +296,19 @@ export const de: Texts = {
     empty: "Dieses Bundle enthält keine Seiten.",
   },
 
+  reader: {
+    open: "Im Reader lesen",
+    pages: "Seite für Seite",
+    label: "Map im Reader",
+    hint: "Klappe ein Concept auf, um es hier zu lesen.",
+    expandAll: "Alle aufklappen",
+    collapseAll: "Alle zuklappen",
+    loading: "Wird geladen …",
+    failed: "Der Text konnte nicht geladen werden.",
+    retry: "Noch einmal versuchen",
+    openPage: "Seite öffnen",
+  },
+
   choice: {
     bundle: "Bundle",
     all: "Alle Bundles",

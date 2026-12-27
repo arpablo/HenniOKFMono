@@ -296,6 +296,20 @@ export const en = {
     empty: "This bundle holds no pages.",
   },
 
+  /** The reader of a map: its outline with the concepts to open in place. */
+  reader: {
+    open: "Read as one text",
+    pages: "Page by page",
+    label: "Map as one text",
+    hint: "Open a concept to read it here.",
+    expandAll: "Open all",
+    collapseAll: "Close all",
+    loading: "Loading …",
+    failed: "The text could not be loaded.",
+    retry: "Try again",
+    openPage: "Open the page",
+  },
+
   choice: {
     bundle: "Bundle",
     all: "All bundles",
