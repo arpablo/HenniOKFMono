@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-27
+* **Update**: the reader of a map no longer opens index pages. [Maps](guests/maps.md) says so.
 * **Update**: the settings pages Guests and Extensions are one page, Viewer Configuration, in the area Viewer. It has toggles, sections that fold, and explanations behind a question mark. [Extensions](admins/extensions.md), [Who sees what](admins/who-sees-what.md), [People and access](publishing/people-and-access.md), [Beyond plain OKF](publishing/beyond-plain-okf.md) and [Skills as plugins](agents/plugins.md) say so.
 * **Update**: a hazard that a text takes in stands once, at its place in the text, also when its link leads to no page of the bundle. [Hazards](guests/hazards.md) says so.
 * **Update**: the reader of a map shows each safety message once and a link without a target as plain text. [Maps](guests/maps.md) says so.

@@ -79,6 +79,15 @@ const BUNDLES: Record<string, Record<string, string>> = {
       "### Start\n\n[End](#end)\n\n#### End\n\nDone.[^n]\n\n[^n]: Note.",
     ),
     "notes.md": concept("Notes", 'No heading.\n\n[Two](two.md "embed")'),
+    "book.md": concept(
+      "Book",
+      "* [Chapter](chapter/index.md)\n  * [Page](chapter/page.md)\n* [All pages](index.md)\n* [Empty](empty/index.md)\n  * [All pages](index.md)\n* [Plain](plain.md)",
+      "",
+      "OKF-Map",
+    ),
+    "chapter/index.md": "# Chapter\n\n* [Page](page.md)\n",
+    "chapter/page.md": concept("Page", "## Inside\n\nBack to [the chapter](index.md)."),
+    "empty/index.md": "# Empty\n",
     "moved.md": concept(
       "Moved",
       'Before.\n\n[Steam](away/steam.md "embed")\n\n[Gone](gone.md) and after.\n\n[Lost](lost.md "embed")',
@@ -374,6 +383,23 @@ describe("a page in the reading view", () => {
       expect(html).not.toContain("okf-link--broken");
       // On the page itself the dead links stay marked.
       expect(render("moved")).toContain("okf-link--broken");
+    });
+
+    it("opens no index page: it is the group of its entries, or left out without any", async () => {
+      const book = (await openMap("shop", "book"))!;
+      expect(
+        flatEntries(book.entries).map((e) => [e.level, e.title, e.pageId !== null]),
+      ).toEqual([
+        [2, "Chapter", false],
+        [3, "Page", true],
+        [2, "Plain", true],
+      ]);
+      // A link to the index page leads to its group, and its page to that place.
+      expect(book.anchors.get("chapter/index.md")).toBe(book.entries[0].id);
+      expect(book.anchors.has("index.md")).toBe(false);
+      expect(render("chapter", "resolved", undefined, "book")).toContain(
+        `href="/bundles/shop/reader/book#${book.entries[0].id}"`,
+      );
     });
 
     it("knows no reader for a page that is no map, or a bundle that is hidden", async () => {

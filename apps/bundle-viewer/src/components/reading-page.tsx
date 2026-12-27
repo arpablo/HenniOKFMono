@@ -169,7 +169,7 @@ export function ReadingPage({
         readerMap.route,
         chosen
           ? flatEntries(readerEntries(prepared.view, chosen)).find(
-              (e) => e.pageId === page.pageId,
+              (e) => e.leadsTo === page.pageId,
             )?.id
           : null,
       )

@@ -11,6 +11,8 @@ export type ReaderEntry = {
   level: number;
   /** The page whose text opens here, or null for a group. */
   pageId: string | null;
+  /** The page the map names here, also an index page, whose entry is a group; else null. */
+  leadsTo: string | null;
   children: ReaderEntry[];
 };
 
