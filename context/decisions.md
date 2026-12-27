@@ -200,6 +200,7 @@ repository is looked up here.
 | 159 | The reader shows the text alone | [reading](decisions/reading.md) |
 | 160 | Guests and extensions on one page of the settings | [application](decisions/application.md) |
 | 161 | The reader shows a hazard once, without a line beside a concept | [reading](decisions/reading.md) |
+| 162 | The page of a concept shows a hazard once, too | [reading](decisions/reading.md) |
 
 ## Determined by Claude, confirmed
 

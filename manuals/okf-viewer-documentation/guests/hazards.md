@@ -3,7 +3,7 @@ type: Guide
 title: Hazards
 description: Safety messages as coloured boxes on every page they belong to.
 tags: [guests, hazards, safety, extensions]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-27T16:15:00Z" }
 ---
 
 # Safety first, on every page
@@ -29,7 +29,9 @@ The espresso machine manuals in the folder SCP Samples show it.
 
 A page that names a hazard shows it above its text, as a box in the
 colour of its level. Several hazards stand below each other, the gravest
-first. The title in the box leads to the page of the hazard.
+first. The title in the box leads to the page of the hazard. When the text
+takes the hazard in as an [embed](embeds.md), the box stands at that place
+instead.
 
 ![A page with two hazards above its text](../images/hazards-on-page.png)
 

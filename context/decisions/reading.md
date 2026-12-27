@@ -109,6 +109,9 @@ On 2026-12-06:
      (2026-12-27). The user: the left edge of an opened concept goes, and a
      hazard as a box with its name dotted below makes no sense.
      Determination LH.
+162. **The page of a concept shows a hazard once, too** (2026-12-27). The
+     user wants the repair of the reader on the page as well. Determination
+     LH.
 
 ## Determined by Claude, confirmed
 
@@ -326,5 +329,8 @@ On 2026-12-08, confirmed with decision 47:
   its former bundle, and names the same hazards by concept id. The reader
   sets the hazard in the place of the embed when a hazard of the page has the
   file name the embed names, and leaves it out above the text. Every other
-  link without a target is plain text there. The page of the concept shows
-  both as before, so that an author sees what is missing.
+  link without a target is plain text there. After decision 162 the page of
+  the concept places its hazards the same way, and it still marks every
+  other link without a target, so that an author sees what is missing. The
+  switch of the embeds stands on such a page too. The finding `link-broken`
+  stays.
