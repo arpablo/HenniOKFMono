@@ -24,7 +24,7 @@ export const openMap = cache(async (slug: string, route: string) => {
   const entries = readerEntries(view, map);
   const anchors = new Map<string, string>();
   for (const e of flatEntries(entries)) {
-    const file = e.pageId ? view.byId.get(e.pageId)?.file : undefined;
+    const file = e.leadsTo ? view.byId.get(e.leadsTo)?.file : undefined;
     if (file !== undefined && !anchors.has(file)) anchors.set(file, e.id);
   }
   const reading = {

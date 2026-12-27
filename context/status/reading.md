@@ -16,7 +16,8 @@ their IDs apart. Tested in `apps/bundle-viewer/test/reading.test.tsx` and
 Since decision 161 an opened concept has no line beside it, a hazard stands
 once, also where its embed leads to no page (determination LH), and a link
 without a target is plain text. The page of a concept places its hazards the
-same way (decision 162).
+same way (decision 162). An index page does not open in the reader (decision
+163, determination LI).
 
 ## 2026-12-25: the current page in view in the contents
 

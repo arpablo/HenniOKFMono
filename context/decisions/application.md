@@ -73,9 +73,9 @@ The rules for entries and the list of all of them are in
      page "Viewer Configuration", compact: sections that fold, only what
      matters on the page, toggles for the extensions and the rest behind an
      icon "?". Determination LG.
-163. **Ratings and related pages can be switched off** (2026-12-27). The
+164. **Ratings and related pages can be switched off** (2026-12-27). The
      user wants both as features that the admin switches on and off, like
-     the extensions. Determination LI.
+     the extensions. Determination LJ.
 
 ## Determined by Claude, confirmed
 
@@ -292,8 +292,8 @@ On 2026-12-08, confirmed with decision 47:
   nothing and works on a phone. What an extension reads and the link to the
   plugin releases stand there too. The browser does not remember what is
   folded.
-- **LI. How ratings and related pages are switched** (2026-12-27,
-  unconfirmed). Decision 163. Both are on by default and stand last in the
+- **LJ. How ratings and related pages are switched** (2026-12-27,
+  unconfirmed). Decision 164. Both are on by default and stand last in the
   section "Extensions" of `/settings/viewer`. They are features of the
   application (`FEATURE_IDS`), not entries of the register in
   `@okfmono/okf`, since they read nothing from a bundle and the index need

@@ -112,6 +112,8 @@ On 2026-12-06:
 162. **The page of a concept shows a hazard once, too** (2026-12-27). The
      user wants the repair of the reader on the page as well. Determination
      LH.
+163. **The reader shows no index pages** (2026-12-27). The user: index
+     pages can go from the reader. Determination LI.
 
 ## Determined by Claude, confirmed
 
@@ -334,3 +336,9 @@ On 2026-12-08, confirmed with decision 47:
   other link without a target, so that an author sees what is missing. The
   switch of the embeds stands on such a page too. The finding `link-broken`
   stays.
+- **LI. What becomes of an index page in the reader** (decision 163,
+  2026-12-27, unconfirmed). With entries below it, it is their group: a
+  heading without a button, so that the outline and the levels stay. Without
+  any it is left out, and so is a group that has nothing left. A link to an
+  index page of a group leads to its heading, a link to one that is left out
+  to its page. The contents along a map keep the index pages.
