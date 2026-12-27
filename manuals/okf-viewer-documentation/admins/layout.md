@@ -3,7 +3,7 @@ type: Guide
 title: Layout and style
 description: Choosing the style variant for everyone, and making one of your own.
 tags: [admins, layout, style, editor]
-generated: { by: claude-code/2.1.353, at: "2026-12-25T10:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-27T10:00:00Z" }
 ---
 
 # The look of your library
@@ -46,7 +46,10 @@ Rhino gives the start page, a folder and a bundle a dark head. The hippo
 stands in a library on the start page and reads a folder on a folder page.
 It also appears on the welcome page, on the tiles of the settings, at the
 sign in, in an empty folder, on a page that does not exist and on a search
-without hits. The images of bundles and folders stay as they are.
+without hits. A
+folder without an image of its own shows the hippo behind a large folder, and
+a bundle without a cover shows it with a bundle of pages in its arms. The
+image set for a folder and the cover of a bundle still come first.
 
 The pages for signing in, signing up and a forgotten password show a
 picture from edge to edge with the form as a card in front of it. OKF

@@ -465,3 +465,10 @@ Confirmed with decision 38 (2026-12-08):
   and of the settings, the only ones with lines, either the picture or the
   whole tile. A framed picture does not grow under the pointer, because it
   would cover the mat. No shipped layout has a frame.
+- **LB. The standard pictures of Rhino** (2026-12-27, unconfirmed). The user
+  asked for default pictures for folders and bundles in Rhino. Both show the
+  hippo of the other pictures and were generated with Magnific from the same
+  reference. The rules of Rhino for the four tones of a drawn cover are gone,
+  since no page shows one there any more. The letters over a bundle are 28
+  instead of 34 percent of the height, so that two wide letters do not run
+  into the dark sleeve.

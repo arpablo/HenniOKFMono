@@ -3,7 +3,7 @@ type: Guide
 title: Tiles, their pictures and frames
 description: Give folders and bundles a standard picture and put a picture frame around the tiles.
 tags: [layouts, tiles, images, frames]
-generated: { by: claude-code/2.1.358, at: "2026-12-25T11:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-27T10:00:00Z" }
 ---
 
 # The standard pictures
@@ -40,7 +40,7 @@ For a dark picture turn both around in `layout.css`:
 ```
 
 With `"bundle-tile": null` a bundle shows a coloured ground with its letters
-instead, as in Playground and Rhino. The same picture stands large on the start
+instead, as in Playground. The same picture stands large on the start
 page of the bundle.
 
 # A frame around the tiles

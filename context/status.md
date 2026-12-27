@@ -65,6 +65,7 @@ topic, and its row at the top of the list below.
 
 | Date | Entry | File |
 | --- | --- | --- |
+| 2026-12-27 | standard pictures for folders and bundles in Rhino | [look](status/look.md) |
 | 2026-12-26 | a repository of its own for the examples | [repository](status/repository.md) |
 | 2026-12-25 | a guide to sources of one's own | [documents](status/documents.md) |
 | 2026-12-26 | the guide to knowledge sources in two parts | [documents](status/documents.md) |
