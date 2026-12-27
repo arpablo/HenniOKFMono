@@ -3,7 +3,7 @@ type: Guide
 title: Sources
 description: Where bundles come from, Git repositories, web services, directories and zip files, and the tokens for them.
 tags: [admins, sources, git, tokens]
-generated: { by: claude-code/2.1.358, at: "2026-12-25T15:58:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-27T10:00:00Z" }
 ---
 
 # Where your bundles live
@@ -29,7 +29,12 @@ names each of its bundles itself.
 
 # A Git source
 
-The gear, then **Sources**:
+The page **Sources** behind the gear lists every source in two lines, its
+name with the number of its bundles and the place it comes from. A source
+that could not be read says so in red. Click a source for its bundles, the
+last fetch and the reason of a failure.
+
+The button **New Git source** below the list opens the form:
 
 1. **Identifier**: a short name such as `handbook`.
 2. **Address**: `https://<host>/<owner>/<repository>.git`.
@@ -40,9 +45,9 @@ The gear, then **Sources**:
    with `OKF_SOURCE_`, such as `OKF_SOURCE_HANDBOOK`. Never the token
    itself.
 
-The page says whether the variable is set, never its value. Change or
-delete a source on its card. A directory or zip source can only be
-deleted here.
+The details of a source say whether the variable is set, never its value.
+You change or delete the source there. A directory or zip source can only
+be deleted here.
 
 # A web service
 
@@ -51,7 +56,7 @@ over HTTP, as zip files or file by file. The program behind it may turn
 any other format into OKF, such as a folder of notes. The viewer then
 shows the result like every other bundle.
 
-Under **Sources**, the form **New web service** takes
+Under **Sources**, the button **New web service** opens a form that takes
 
 1. an **identifier**, such as `notes`,
 2. the **address of the list of bundles**, such as

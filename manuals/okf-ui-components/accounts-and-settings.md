@@ -3,7 +3,7 @@ type: Reference
 title: Accounts and settings
 description: "The components for accounts and for the admin. Signing in and up, the own account, the user management, the header menu, the forms of folders and sources, and the choice and the editor of the style variants."
 tags: [components, accounts, settings, admin, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-25T15:35:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-27T10:00:00Z" }
 ---
 
 # Forms with server actions
@@ -77,9 +77,11 @@ folders of a library. Each sends the id of the folder in the field `id`.
 | `DeleteForm` | deleting a folder after a question | `id`, `question`, `action` |
 
 **`SourceManager`** (`source-manager.tsx`) lists the sources of a library
-for the admin. A Git source and a web service have a form to change them,
-every source has a button to delete it, and one form each adds a new Git
-source and a new web service. The hidden field `kind` tells the action
+for the admin, two lines for each, with the number of its bundles or a
+problem at the end of the first. A click opens the details with the button
+to delete the source, and for a Git source and a web service the form to
+change it. Two buttons below the list open the form for a new Git source or
+a new web service. The hidden field `kind` tells the action
 which of the two it is. A token is never
 entered here, only the name of its variable. It takes `sources`,
 `fileErrors`, `save` and `remove`.

@@ -419,7 +419,7 @@ const SHOTS = [
     name: "source-manager",
     url: "/settings/sources",
     as: "admin",
-    select: ".okf-account-list",
+    select: ".okf-stack:has(> .okf-source-rows)",
     max: 560,
   },
   {

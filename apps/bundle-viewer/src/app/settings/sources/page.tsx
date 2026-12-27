@@ -7,7 +7,9 @@ import {
   tokenFromEnvironment,
   tokenVariableOf,
 } from "@okfmono/okf-sources/source";
+import type { Locale } from "@okfmono/okf-react/i18n";
 import { ReadNowButton } from "@okfmono/okf-react/status";
+import { formatInstant } from "@okfmono/okf-react/time";
 import { NotConfiguredNotice } from "../../../components/notices";
 import { getTexts } from "../../../i18n/server";
 import { SOURCES_PATH } from "../../../lib/addresses";
@@ -23,9 +25,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTexts()).t.sourceSettings.title };
 }
 
+const fetchedText = (at: string | null | undefined, locale: Locale) =>
+  at ? formatInstant(at, locale) : null;
+
 /**
  * The sources of the library for the admin: Git sources and web services to
- * create, change and delete; a directory or zip file only to delete. Of a token the page
+ * create, change and delete, each with what was read from it last; a directory or zip file only to delete. Of a token the page
  * knows only the name of the variable and whether it is set. "Read now"
  * reads the sources at once, so that a change takes effect.
  */
@@ -37,6 +42,7 @@ export default async function SourcesPage() {
   if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
   // The list as it stands in the data directory, also before the next reading.
   const stored = storedSources(loaded.library.config);
+  const read = new Map(loaded.library.results.map((r) => [r.source.id, r]));
   const sources: SourceView[] = stored.sources.map((s) => ({
     id: s.id,
     kind: s.kind,
@@ -46,6 +52,9 @@ export default async function SourcesPage() {
     layout: layoutOf(s),
     tokenVariable: tokenVariableOf(s) ?? "",
     tokenSet: tokenVariableOf(s) ? tokenFromEnvironment(s) !== null : null,
+    bundles: read.get(s.id)?.bundles.map((b) => b.name) ?? null,
+    fetched: fetchedText(read.get(s.id)?.fetchedAt, locale),
+    error: read.get(s.id)?.error ?? null,
   }));
   return (
     <section className="mx-auto max-w-3xl px-4 py-10">

@@ -47,12 +47,13 @@ test("fetches from a web service, waits for the release and keeps the last state
   browser,
 }) => {
   await page.goto("/settings/sources");
+  await page.getByRole("button", { name: "New web service" }).click();
   const create = page.getByRole("form", { name: "New web service" });
   await create.getByLabel("Identifier").fill("notebook");
   await create.getByLabel("Address of the list of bundles").fill(host.url);
   await create.getByLabel("Token variable").fill(VARIABLE);
   await create.getByRole("button", { name: "Create" }).click();
-  await expect(create.getByRole("status")).toContainText("Saved.");
+  await expect(page.getByText("Saved.", { exact: true })).toBeVisible();
   const card = page.locator('[data-source="notebook"]');
   await expect(card).toContainText(`${VARIABLE}: set`);
 
@@ -99,6 +100,7 @@ test("fetches from a web service, waits for the release and keeps the last state
   host.refuse(false);
 
   await page.goto("/settings/sources");
+  await card.locator("summary").click();
   page.once("dialog", (dialog) => dialog.accept());
   await card.getByRole("button", { name: "Delete notebook" }).click();
   await expect(card).toHaveCount(0);
