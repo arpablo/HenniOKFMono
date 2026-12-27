@@ -58,15 +58,15 @@ export const de: Texts = {
     sourcesArea: "Woher die Bundles kommen: Verzeichnisse, Zip-Dateien und Git-Repositories.",
     foldersArea:
       "Den Titel der Bibliothek setzen und die Bundles in Ordner und Unterordner sortieren, mit Titelbildern.",
-    extensionsArea: "Ein- und ausschalten, was der Viewer über reines OKF hinaus kann.",
+    viewerArea:
+      "Was Gäste ohne Anmeldung dürfen, und die Erweiterungen über reines OKF hinaus.",
     releasesArea: "Plugins aus den Skills der Bundles prüfen und freigeben.",
     visibilityArea: "Welche Bundles Gäste und angemeldete Konten sehen.",
-    accessArea: "Ob Gäste ohne Anmeldung die Kommentare sehen und ein Layout wählen.",
     groups: {
       library: "Bibliothek",
       people: "Personen und Zugriff",
       appearance: "Aussehen",
-      extensions: "Erweiterungen",
+      viewer: "Viewer",
       system: "System",
     },
     attention: {
@@ -130,6 +130,10 @@ export const de: Texts = {
     views: "Geöffnet",
     first: "Neu",
     sum: "Letzte {n} Tage",
+  },
+  viewerSettings: {
+    title: "Viewer-Konfiguration",
+    text: "Was Gäste ohne Anmeldung dürfen und was dieser Viewer über reines OKF hinaus kann. Jeder Schalter gilt sofort für den ganzen Viewer.",
   },
   accessSettings: {
     title: "Gäste",

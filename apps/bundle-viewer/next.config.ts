@@ -44,6 +44,21 @@ const config: NextConfig = {
   allowedDevOrigins: devOrigins(process.env),
   // A cover image of a folder has up to 10 MB; a server action takes 1 MB by default.
   experimental: { serverActions: { bodySizeLimit: "11mb" } },
+  // The pages of the guests and of the extensions became one.
+  async redirects() {
+    return [
+      {
+        source: "/settings/access",
+        destination: "/settings/viewer#guests",
+        permanent: false,
+      },
+      {
+        source: "/settings/extensions",
+        destination: "/settings/viewer#extensions",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {

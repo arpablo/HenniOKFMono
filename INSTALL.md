@@ -279,7 +279,7 @@ server uses that address without the setting.
 ### Approving plugins
 
 The Viewer offers a plugin only after an admin approved it. Enable
-Skills and plugins at `/settings/extensions` and open
+Skills and plugins at `/settings/viewer` and open
 `/settings/plugins` as an admin. The page lists every candidate with its
 files and its findings. Review the files before approving. An approval
 makes them public under `/plugins`. The first approval fixes the
@@ -309,7 +309,7 @@ blocks its downloads, including pinned versions. Previously downloaded
 copies remain with their owners.
 
 To suspend every download, switch Skills and plugins off at
-`/settings/extensions`. The catalog and the pinned ZIPs then return 404,
+`/settings/viewer`. The catalog and the pinned ZIPs then return 404,
 and the store stays as it is. If storage fails, do that first. Stop the
 Viewer for a restore. Check free space, restore the latest good backup,
 and repeat later withdrawals before switching the extension on again.
@@ -635,7 +635,7 @@ chown 1000:1000 /srv/okf-bundle-viewer/visibility.json
 After `up -d`, sign in as an admin, choose the level of every bundle at
 `/settings/visibility` and save. The saved levels stay when you take
 `OKF_VISIBILITY_STRICT` out again. Set the switches for guests at
-`/settings/access` and the featured bundle anew.
+`/settings/viewer` and the featured bundle anew.
 
 ## Reading the sources from outside
 

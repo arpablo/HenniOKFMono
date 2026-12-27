@@ -3,7 +3,7 @@ type: Guide
 title: Visibility of bundles
 description: The three levels of visibility of a bundle, what a hidden bundle means for guests, users and agents, and what guests may do beyond reading.
 tags: [visibility, access, guests, bundles, admin]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T12:54:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-27T15:30:00Z" }
 ---
 
 # Three levels
@@ -53,7 +53,7 @@ until it is in order again.
 
 # What guests may beyond reading
 
-Two switches at `/settings/access` decide what guests may do beyond
+Two switches at `/settings/viewer` decide what guests may do beyond
 reading. Both are off at first.
 
 | Switch | What a guest may then |

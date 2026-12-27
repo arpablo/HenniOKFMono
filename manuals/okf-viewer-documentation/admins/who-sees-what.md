@@ -3,7 +3,7 @@ type: Guide
 title: Who sees what
 description: Which bundles guests, users and agents see, and whether guests read comments and choose a layout.
 tags: [admins, visibility, guests, access]
-generated: { by: claude-code/2.1.353, at: "2026-12-25T15:35:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-27T15:30:00Z" }
 ---
 
 # Open by default, hidden where you decide
@@ -77,7 +77,8 @@ admins only, until the file is in order again.
 
 A guest reads every bundle at the level Everyone, without signing in
 ([Who sees a bundle](#who-sees-a-bundle)). Two more things are
-left to you. The gear, then **Guests**, shows them, each with a switch.
+left to you. The gear, then **Viewer Configuration**, shows them in its
+section **Guests**, each with a switch.
 
 | Switch | What a guest may then |
 | --- | --- |

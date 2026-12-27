@@ -21,7 +21,7 @@ a directory of bundles or a zip file; `npm run viewer -- <path>`) and
 changed by the admin, sorted into folders. It has a tag
 cloud, the graph view, sign-in, comments, `/users`, `/mcp`, `/plugins`, embeds of one page in another, the style
 variants an admin chooses at `/settings/styles` and the extensions the admin
-switches at `/settings/extensions`; `examples/`
+switches at `/settings/viewer`; `examples/`
 holds eight example bundles, a selection of those in the repository HenniOKFExamples, `faulty-examples/` five that break the
 rules on purpose.
 `manuals/` holds the documentation of the viewer, a series of six articles that

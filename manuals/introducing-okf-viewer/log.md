@@ -3,6 +3,7 @@
 ## 2026-12-27
 
 * **Update**: the page Sources has a new screenshot.
+* **Update**: the switches for guests and the extensions stand on one page, Viewer Configuration. [Part 6](beyond-plain-okf.md) has a new screenshot, and [Skills as plugins](details/plugins.md) and [Visibility of bundles](details/visibility.md) name the page.
 
 ## 2026-12-26
 

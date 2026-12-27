@@ -3,7 +3,7 @@ type: Guide
 title: People and access
 description: Guests, users, admins and agents, creating accounts, letting people sign up, what guests may see, and looking after comments.
 tags: [publishing, accounts, roles, sign-up, comments]
-generated: { by: claude-code/2.1.353, at: "2026-12-21T12:30:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-27T15:30:00Z" }
 ---
 
 # Who may do what
@@ -58,7 +58,8 @@ public library, `approval` with a captcha is the careful choice.
 
 # What guests may see
 
-Two switches under the gear, then **Guests**, are off at first.
+Two switches under the gear, then **Viewer Configuration**, are off at
+first.
 
 | Switch | When on, a guest may |
 | --- | --- |

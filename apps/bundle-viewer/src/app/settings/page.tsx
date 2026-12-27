@@ -9,11 +9,10 @@ import { FeatureSettings } from "../../components/feature-settings";
 import { LayoutImage } from "../../components/layout-image";
 import { getTexts } from "../../i18n/server";
 import {
-  ACCESS_PATH,
-  EXTENSIONS_PATH,
   FOLDERS_PATH,
   SETTINGS_PATH,
   SOURCES_PATH,
+  VIEWER_PATH,
   VISIBILITY_PATH,
 } from "../../lib/addresses";
 import { readBackupState } from "../../lib/backup";
@@ -60,6 +59,9 @@ function SettingsTile({ title, text, href, place }: Tile) {
   );
 }
 
+/** Two tiles of one area side by side. */
+const PAIR = "grid gap-3 md:grid-cols-2 md:gap-6";
+
 /** An area of the settings: its name and its tiles, addressed by its id. */
 function Area({
   id,
@@ -72,7 +74,7 @@ function Area({
   title: string;
   /** One tile wide, beside other areas. */
   narrow?: boolean;
-  /** Narrow, but two tiles side by side from lg. */
+  /** Narrow, but two tiles wide from md. */
   double?: boolean;
   children: ReactNode;
 }) {
@@ -80,7 +82,7 @@ function Area({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={`scroll-mt-32 ${narrow ? `flex min-w-0 flex-col ${double ? "lg:col-span-2" : ""}` : "mt-10 md:mt-14"}`}
+      className={`scroll-mt-32 ${narrow ? `flex min-w-0 flex-col ${double ? "md:col-span-2" : ""}` : "mt-10 md:mt-14"}`}
     >
       <h2 id={`${id}-title`} className="text-2xl font-medium text-okf-ink">
         {title}
@@ -147,30 +149,24 @@ export default async function SettingsPage({
           <FeatureSettings t={t} locale={locale} query={await searchParams} />
         </div>
       </Area>
-      <Area id="people" title={S.groups.people}>
-        <SettingsTile
-          title={t.accounts.users.title}
-          text={S.usersArea}
-          href={ACCOUNT_PATHS.users}
-          place="settings-users"
-        />
-        <SettingsTile
-          title={t.accessSettings.title}
-          text={S.accessArea}
-          href={ACCESS_PATH}
-          place="settings-access"
-        />
-        <SettingsTile
-          title={t.visibilitySettings.title}
-          text={S.visibilityArea}
-          href={VISIBILITY_PATH}
-          place="settings-visibility"
-        />
-      </Area>
-      {/* With the releases as a fourth tile the row has four columns, so none stands empty. */}
-      <div
-        className={`mt-10 grid grid-cols-1 gap-x-6 gap-y-10 md:mt-14 md:grid-cols-2 ${releases ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}
-      >
+      {/* Rows of two tiles and one from lg, so that none stands half empty with the releases. */}
+      <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 md:mt-14 md:grid-flow-dense md:grid-cols-2 lg:grid-cols-3">
+        <Area id="people" title={S.groups.people} narrow double>
+          <div className={PAIR}>
+            <SettingsTile
+              title={t.accounts.users.title}
+              text={S.usersArea}
+              href={ACCOUNT_PATHS.users}
+              place="settings-users"
+            />
+            <SettingsTile
+              title={t.visibilitySettings.title}
+              text={S.visibilityArea}
+              href={VISIBILITY_PATH}
+              place="settings-visibility"
+            />
+          </div>
+        </Area>
         <Area id="appearance" title={S.groups.appearance} narrow>
           <SettingsTile
             title={t.accounts.layout}
@@ -179,13 +175,13 @@ export default async function SettingsPage({
             place="settings-styles"
           />
         </Area>
-        <Area id="extensions" title={S.groups.extensions} narrow double={releases}>
-          <div className={releases ? "grid gap-3 md:gap-6 lg:grid-cols-2" : undefined}>
+        <Area id="viewer" title={S.groups.viewer} narrow double={releases}>
+          <div className={releases ? PAIR : undefined}>
             <SettingsTile
-              title={t.extensionSettings.title}
-              text={S.extensionsArea}
-              href={EXTENSIONS_PATH}
-              place="settings-extensions"
+              title={t.viewerSettings.title}
+              text={S.viewerArea}
+              href={VIEWER_PATH}
+              place="settings-viewer"
             />
             {releases && (
               <SettingsTile

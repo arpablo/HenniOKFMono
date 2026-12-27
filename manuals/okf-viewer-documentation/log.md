@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-27
+* **Update**: the settings pages Guests and Extensions are one page, Viewer Configuration, in the area Viewer. [Extensions](admins/extensions.md), [Who sees what](admins/who-sees-what.md), [People and access](publishing/people-and-access.md), [Beyond plain OKF](publishing/beyond-plain-okf.md) and [Skills as plugins](agents/plugins.md) say so.
 * **Update**: the reader shows a map as one text whose concepts open and close in place. [Maps](guests/maps.md) says how.
 * **Update**: a map can stand in focus on the start page in place of a bundle. [The library](publishing/the-library.md) and [Maps](guests/maps.md) say so.
 * **Update**: Rhino shows its own standard pictures for folders and bundles. [Layout and style](admins/layout.md) says so.

@@ -39,10 +39,9 @@ export const LAYOUT_PLACES = {
   "settings-sources": {},
   "settings-folders": {},
   "settings-users": {},
-  "settings-access": {},
   "settings-visibility": {},
   "settings-styles": {},
-  "settings-extensions": {},
+  "settings-viewer": {},
   "settings-plugins": {},
   "settings-status": {},
   /** The wide picture under the stage of the welcome page. */

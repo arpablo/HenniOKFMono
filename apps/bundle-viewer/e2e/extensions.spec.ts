@@ -9,9 +9,12 @@ import { AS_ADMIN, AS_USER, accessible } from "./accounts";
 
 test.describe.configure({ mode: "serial" });
 
-const EXTENSIONS = "/settings/extensions";
+const EXTENSIONS = "/settings/viewer";
 
 test("a guest and a user do not reach the extensions", async ({ page, browser }) => {
+  const former = await page.request.get("/settings/extensions", { maxRedirects: 0 });
+  expect(former.status()).toBe(307);
+  expect(former.headers().location).toBe(`${EXTENSIONS}#extensions`);
   await page.goto(EXTENSIONS);
   await expect(page).toHaveURL(/\/sign-in\?next=/);
   const user = await browser.newContext({ storageState: AS_USER });
@@ -26,9 +29,10 @@ test.describe("as an admin", () => {
 
   test("switches the skills off and on again", async ({ page }) => {
     await page.goto("/settings");
-    await page.getByRole("link", { name: /^Extensions/ }).click();
+    await page.getByRole("link", { name: /^Viewer Configuration/ }).click();
     await expect(page).toHaveURL(new RegExp(`${EXTENSIONS}$`));
-    await expect(page.locator("h1")).toHaveText("Extensions");
+    await expect(page.locator("h1")).toHaveText("Viewer Configuration");
+    await expect(page.locator("#extensions h2")).toHaveText("Extensions");
     await expect(page.locator("[data-extension]")).toHaveCount(5);
     await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(5);
     await accessible(page);
@@ -61,7 +65,7 @@ test.describe("as an admin", () => {
     // The tile of the settings leads to the releases, and they lead to the page Plugins.
     await page.goto("/settings");
     await page
-      .locator("#extensions")
+      .locator("#viewer")
       .getByRole("link", { name: /^Plugin releases/ })
       .click();
     await expect(page).toHaveURL(/\/settings\/plugins$/);

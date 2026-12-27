@@ -9,9 +9,13 @@ import { AS_ADMIN, AS_USER, GUEST, READ, accessible } from "./accounts";
 
 test.describe.configure({ mode: "serial" });
 
-const ACCESS = "/settings/access";
+const ACCESS = "/settings/viewer";
 
 test("a guest and a user do not reach the access of guests", async ({ page, browser }) => {
+  // The former address leads to the section of the common page.
+  const former = await page.request.get("/settings/access", { maxRedirects: 0 });
+  expect(former.status()).toBe(307);
+  expect(former.headers().location).toBe(`${ACCESS}#guests`);
   await page.goto(ACCESS);
   await expect(page).toHaveURL(/\/sign-in\?next=/);
   const user = await browser.newContext({ storageState: AS_USER });
@@ -53,10 +57,11 @@ test.describe("as an admin", () => {
     await page.goto("/settings");
     await page
       .getByRole("main")
-      .getByRole("link", { name: /^Guests/ })
+      .getByRole("link", { name: /^Viewer Configuration/ })
       .click();
     await expect(page).toHaveURL(new RegExp(`${ACCESS}$`));
-    await expect(page.locator("h1")).toHaveText("Guests");
+    await expect(page.locator("h1")).toHaveText("Viewer Configuration");
+    await expect(page.locator("#guests h2")).toHaveText("Guests");
     const comments = page.locator('[data-guest-option="readComments"]');
     await expect(comments).toHaveAttribute("data-on", "0");
     await expect(page.locator('[data-guest-option][data-on="0"]')).toHaveCount(2);

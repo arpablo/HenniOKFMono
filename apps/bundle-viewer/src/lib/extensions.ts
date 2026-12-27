@@ -14,7 +14,7 @@ import { type Config, readConfig } from "./config";
 /**
  * The extensions of this instance: which parts of the register of
  * `@okfmono/okf/extensions` are on. The admin switches them at
- * `/settings/extensions`; the choice stands in `extensions.json` of the data
+ * `/settings/viewer`; the choice stands in `extensions.json` of the data
  * directory as the list `off` of the extensions that are switched off.
  * What that file does not name is on, so that an extension added later is on
  * at once. Without the file `OKF_EXTENSIONS` says which are on, a list such

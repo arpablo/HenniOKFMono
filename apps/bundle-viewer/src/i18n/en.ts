@@ -57,15 +57,14 @@ export const en = {
     sourcesArea: "Where the bundles come from: directories, zip files and Git repositories.",
     foldersArea:
       "Set the title of the library and sort the bundles into folders and subfolders, with cover images.",
-    extensionsArea: "Switch on and off what the viewer does beyond plain OKF.",
+    viewerArea: "What guests may do without signing in, and the extensions beyond plain OKF.",
     releasesArea: "Review and approve plugins made from the skills of the bundles.",
     visibilityArea: "Which bundles guests and signed-in accounts see.",
-    accessArea: "Whether guests who are not signed in see the comments and choose a layout.",
     groups: {
       library: "Library",
       people: "People and access",
       appearance: "Appearance",
-      extensions: "Extensions",
+      viewer: "Viewer",
       system: "System",
     },
     attention: {
@@ -129,6 +128,10 @@ export const en = {
     views: "Opened",
     first: "New",
     sum: "Last {n} days",
+  },
+  viewerSettings: {
+    title: "Viewer Configuration",
+    text: "What guests may do without signing in, and what this viewer does beyond plain OKF. Every switch applies to the whole viewer at once.",
   },
   accessSettings: {
     title: "Guests",

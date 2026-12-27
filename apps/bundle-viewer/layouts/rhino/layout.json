@@ -95,17 +95,14 @@
     "settings-users": {
       "file": "users.webp"
     },
-    "settings-access": {
-      "file": "access.webp"
-    },
     "settings-visibility": {
       "file": "visibility.webp"
     },
     "settings-styles": {
       "file": "styles.webp"
     },
-    "settings-extensions": {
-      "file": "extensions.webp"
+    "settings-viewer": {
+      "file": "viewer.webp"
     },
     "settings-plugins": {
       "file": "plugins.webp"
