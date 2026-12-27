@@ -342,6 +342,8 @@ async function main() {
       .evaluate((n) => (n.textContent = "okfa_••••••••••••••••••••••••••••••••"));
     await element(agent, "api-key", [DOCS]);
     await open(page, "/settings/sources");
+    await page.getByRole("button", { name: "New Git source" }).click();
+    await page.getByRole("form", { name: "New Git source" }).waitFor();
     await shot(page, "sources", [DOCS], { fullPage: true });
     await open(page, "/settings/folders");
     await shot(page, "folders", [DOCS], { fullPage: true });

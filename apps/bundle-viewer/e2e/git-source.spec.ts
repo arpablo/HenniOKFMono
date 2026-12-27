@@ -56,6 +56,7 @@ test("fetches a repository with a token, follows it and keeps the last state", a
   );
 
   await page.goto("/settings/sources");
+  await page.getByRole("button", { name: "New Git source" }).click();
   const create = page.getByRole("form", { name: "New Git source" });
   await create.getByLabel("Identifier").fill("lanterns");
   await create.getByLabel("Address of the repository").fill(host.url);
@@ -63,7 +64,7 @@ test("fetches a repository with a token, follows it and keeps the last state", a
   await create.locator('select[name="layout"]').selectOption("collection");
   await create.getByLabel("Token variable").fill(VARIABLE);
   await create.getByRole("button", { name: "Create" }).click();
-  await expect(create.getByRole("status")).toContainText("Saved.");
+  await expect(page.getByText("Saved.", { exact: true })).toBeVisible();
   const card = page.locator('[data-source="lanterns"]');
   await expect(card).toContainText(`${VARIABLE}: set`);
 
@@ -102,6 +103,7 @@ test("fetches a repository with a token, follows it and keeps the last state", a
   host.refuse(false);
 
   await page.goto("/settings/sources");
+  await card.locator("summary").click();
   page.once("dialog", (dialog) => dialog.accept());
   await card.getByRole("button", { name: "Delete lanterns" }).click();
   await expect(card).toHaveCount(0);
