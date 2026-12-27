@@ -33,12 +33,23 @@ test.describe("as an admin", () => {
     await expect(page).toHaveURL(new RegExp(`${SOURCES}$`));
     await expect(page.locator("h1")).toHaveText("Sources");
     await expect(page.locator("[data-source]")).toHaveCount(3);
-    await expect(page.locator('[data-source="handbooks"]')).toContainText(
-      "Set on the server; it cannot be changed here.",
-    );
+    const handbooks = page.locator('[data-source="handbooks"]');
+    const fixed = handbooks.getByText("Set on the server; it cannot be changed here.");
+    await expect(fixed).toBeHidden();
     await accessible(page);
+    await handbooks.locator("summary").click();
+    await expect(fixed).toBeVisible();
 
     const create = page.getByRole("form", { name: "New Git source" });
+    const open = page.getByRole("button", { name: "New Git source" });
+    await expect(create).toHaveCount(0);
+    await open.click();
+    await expect(create.getByLabel("Identifier")).toBeFocused();
+    await accessible(page);
+    await create.getByRole("button", { name: "Cancel" }).click();
+    await expect(create).toHaveCount(0);
+    await expect(open).toBeFocused();
+    await open.click();
     await create.getByLabel("Identifier").fill("docs");
     await create.getByLabel("Address of the repository").fill("http://localhost:9/none.git");
     await create.getByLabel("Token variable").fill("OKF_AUTH_SECRET");
@@ -51,10 +62,11 @@ test.describe("as an admin", () => {
 
     await create.getByLabel("Token variable").fill("OKF_SOURCE_DOCS");
     await create.getByRole("button", { name: "Create" }).click();
-    await expect(create.getByRole("status")).toHaveText(
-      "Saved. It takes effect with the next reading of the sources.",
-    );
+    await expect(page.getByText("Saved.", { exact: true })).toBeVisible();
+    await expect(create).toHaveCount(0);
     const card = page.locator('[data-source="docs"]');
+    await expect(card.locator("summary")).toContainText("Reading failed");
+    await card.locator("summary").click();
     await expect(card).toContainText("OKF_SOURCE_DOCS: not set");
     await expect(card.getByLabel("Path in the repository")).toHaveValue("");
     await accessible(page);
@@ -62,6 +74,7 @@ test.describe("as an admin", () => {
     page.once("dialog", (dialog) => dialog.accept());
     await card.getByRole("button", { name: "Delete docs" }).click();
     await expect(page.locator('[data-source="docs"]')).toHaveCount(0);
+    await expect(page.getByText("Deleted.", { exact: true })).toBeVisible();
     await expect(page.locator("[data-source]")).toHaveCount(3);
   });
 

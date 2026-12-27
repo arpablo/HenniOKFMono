@@ -136,11 +136,11 @@ On 2026-12-06:
     too, with the two letters over it as before, and a frame around the
     tiles that a layout can change, such as a modern picture frame instead
     of the lines. Determination KJ.
-155. **A fourth layout, Cortex** (2026-12-27). The user asked for a complete
+156. **A fourth layout, Cortex** (2026-12-27). The user asked for a complete
     layout from a picture he gave, a brain on a pedestal between panels and
     books, with its colours and all further pictures made with Magnific. He
     allowed the picture in the public repository and chose the name.
-    Determination LB.
+    Determination LD.
 
 ## Determined by Claude, confirmed
 
@@ -470,7 +470,7 @@ Confirmed with decision 38 (2026-12-08):
   and of the settings, the only ones with lines, either the picture or the
   whole tile. A framed picture does not grow under the pointer, because it
   would cover the mat. No shipped layout had a frame then.
-- **LB. How Cortex is laid out** (2026-12-27, unconfirmed). The page is the
+- **LD. How Cortex is laid out** (2026-12-27, unconfirmed). The page is the
   cream of the picture, the ink its slate, the accent a darker coral, since
   the coral of the picture is too light for text. A tile is a panel with the
   slate line of `frame`, on a stepped base that only `layout.css` can draw. The

@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-27
+* **Update**: [Accounts and settings](accounts-and-settings.md) describes the list of `SourceManager` with its details behind a click and the buttons for a new source.
 * **Update**: [Style variants](style-variants.md) describes the fourth shipped variant, Cortex.
 
 ## 2026-12-25

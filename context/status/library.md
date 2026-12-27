@@ -4,6 +4,12 @@ What exists and since when, on sources, folders, the library file and its seed, 
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-27: the page of the sources as a short list
+
+`/settings/sources` shows two lines per source, the details behind a click,
+and the forms for a new source behind two buttons (`source-manager.tsx`).
+Decision 155, determination LB.
+
 ## 2026-12-26: one folder of a repository as the source of a converter
 
 `--source-path` and `--source-branch` of every converter on

@@ -1,5 +1,9 @@
 # Update Log
 
+## 2026-12-27
+
+* **Update**: the page Sources has a new screenshot.
+
 ## 2026-12-26
 
 * **Create**: [OKF Is a Contract. You Don't Have to Write in It.](okf-as-a-contract.md), the new part 3, on OKF between producers and consumers, with a table and an Obsidian vault as its examples.

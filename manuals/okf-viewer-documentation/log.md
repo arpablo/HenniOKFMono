@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-27
+* **Update**: the page Sources lists every source in two lines, shows its details on a click, and opens the form for a new source with a button. [Sources](admins/sources.md) says so.
 * **Update**: the viewer ships a fourth layout, Cortex. [Layout and style](admins/layout.md) and [Settings](getting-started/settings.md) describe it.
 
 ## 2026-12-26
