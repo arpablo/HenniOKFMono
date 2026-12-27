@@ -5,7 +5,7 @@ there is nothing to do, because the viewer reads your bundles on its own.
 This folder covers the days when you do something.
 
 The gear in the header leads to the settings. They stand in five areas,
-which are Library, People and access, Appearance, Extensions and System.
+which are Library, People and access, Appearance, Viewer and System.
 Above them you see [what needs your attention](status.md). If you are setting up a new
 viewer, start with [Your first ten minutes](../getting-started/first-admin.md).
 

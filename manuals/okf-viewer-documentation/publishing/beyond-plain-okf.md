@@ -3,7 +3,7 @@ type: Guide
 title: Beyond plain OKF
 description: Maps, hazards, embeds, skills, plugins and the OKF Structured Concept Profile, with the few lines each needs in a bundle.
 tags: [publishing, extensions, maps, hazards, embeds, skills, profile]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-27T15:30:00Z" }
 ---
 
 # A few lines more
@@ -17,9 +17,9 @@ The viewer shows every OKF bundle. **Extensions** do more for pages of a
 certain type or with a certain key. Your bundle stays plain OKF. Another
 reader shows such a page as any other page and an embed as the link it
 is. The admin switches each extension on or off under the gear, then
-**Extensions**. All are on until switched off.
+**Viewer Configuration**. All are on until switched off.
 
-![The extensions with their switches](../images/extensions.png)
+![The page Viewer Configuration with the switches for guests and the extensions](../images/extensions.png)
 
 | Extension | You write | Readers get |
 | --- | --- | --- |

@@ -34,7 +34,7 @@ The newest state stands first. The list of all entries is in
 
 - **Decision 73:** step 2 of four. The extensions `maps`, `skills` and
   `scp` stand in a register, and the admin switches each at
-  `/settings/extensions` (determination FZ).
+  `/settings/viewer` (determination FZ).
 - **`@okfmono/okf`:** `extensions`, and `readBundle()` with the set that
   is on.
 - **`@okfmono/okf-index`:** `buildIndex()` with `BuildOptions`, the list
@@ -43,7 +43,7 @@ The newest state stands first. The list of all entries is in
   the tools `find_concept` and `bundle_maps` only while their extension is
   on, `extensions` in the descriptions for agents, the permission
   `extensions`.
-- **OKF Viewer:** `/settings/extensions`, `extensions.json` in the data
+- **OKF Viewer:** `/settings/viewer`, `extensions.json` in the data
   directory, a new index after a switch, no plugins while Skills and
   plugins is off.
 - **`manuals/`:** the page "Extensions" for admins in the manual.

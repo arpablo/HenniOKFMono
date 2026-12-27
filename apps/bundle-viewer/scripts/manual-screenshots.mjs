@@ -347,16 +347,12 @@ async function main() {
     await shot(page, "sources", [DOCS], { fullPage: true });
     await open(page, "/settings/folders");
     await shot(page, "folders", [DOCS], { fullPage: true });
-    await open(page, "/settings/extensions");
+    await open(page, "/settings/viewer");
     await shot(page, "extensions", [DOCS], { fullPage: true });
     await open(page, "/settings/styles");
     await shot(page, "layout", both);
     await open(page, "/status");
     await shot(page, "status", [DOCS]);
-    await optional("guests", async () => {
-      await open(page, "/settings/access");
-      await shot(page, "guests", [DOCS]);
-    });
     await optional("visibility", async () => {
       await open(page, "/settings/visibility");
       await page

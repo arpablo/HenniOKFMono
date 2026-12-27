@@ -58,15 +58,15 @@ export const de: Texts = {
     sourcesArea: "Woher die Bundles kommen: Verzeichnisse, Zip-Dateien und Git-Repositories.",
     foldersArea:
       "Den Titel der Bibliothek setzen und die Bundles in Ordner und Unterordner sortieren, mit Titelbildern.",
-    extensionsArea: "Ein- und ausschalten, was der Viewer über reines OKF hinaus kann.",
+    viewerArea:
+      "Was Gäste ohne Anmeldung dürfen, und die Erweiterungen über reines OKF hinaus.",
     releasesArea: "Plugins aus den Skills der Bundles prüfen und freigeben.",
     visibilityArea: "Welche Bundles Gäste und angemeldete Konten sehen.",
-    accessArea: "Ob Gäste ohne Anmeldung die Kommentare sehen und ein Layout wählen.",
     groups: {
       library: "Bibliothek",
       people: "Personen und Zugriff",
       appearance: "Aussehen",
-      extensions: "Erweiterungen",
+      viewer: "Viewer",
       system: "System",
     },
     attention: {
@@ -131,15 +131,14 @@ export const de: Texts = {
     first: "Neu",
     sum: "Letzte {n} Tage",
   },
+  viewerSettings: {
+    title: "Viewer-Konfiguration",
+    count: "{n} von {total} an",
+    help: "Hinweis zu {name}",
+  },
   accessSettings: {
     title: "Gäste",
     text: "Jedes angemeldete Konto sieht alle Kommentare und darf für sich ein Layout wählen. Hier legst du fest, ob das auch Gäste dürfen, die nicht angemeldet sind. Kommentare schreiben und die Layouts ändern bleibt, wie es ist.",
-    allowed: "Auch Gäste",
-    signedIn: "Nur angemeldete Konten",
-    allow: "Gäste erlauben",
-    forbid: "Nur angemeldete Konten",
-    allowLabel: "Gäste erlauben: {name}",
-    forbidLabel: "Nur angemeldete Konten: {name}",
     names: { readComments: "Kommentare lesen", chooseStyle: "Layout wählen" },
     texts: {
       readComments:
@@ -170,12 +169,6 @@ export const de: Texts = {
   extensionSettings: {
     title: "Erweiterungen",
     text: "Was dieser Viewer über reines OKF hinaus kann. Solange eine Erweiterung aus ist, sind ihre Seiten gewöhnliche Konzepte, und keiner ihrer Befunde wird gemeldet. Nach einer Änderung liest der Viewer die Bundles neu.",
-    on: "An",
-    off: "Aus",
-    switchOn: "Einschalten",
-    switchOff: "Ausschalten",
-    switchOnLabel: "{name} einschalten",
-    switchOffLabel: "{name} ausschalten",
     reads: "Liest",
     names: {
       maps: "Maps",

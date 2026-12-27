@@ -18,13 +18,11 @@ import okf0TrustWebp from "../../layouts/okf/images/trust.webp";
 import okf0UsersWebp from "../../layouts/okf/images/users.webp";
 import okf0VisibilityWebp from "../../layouts/okf/images/visibility.webp";
 import cortex1 from "../../layouts/cortex/layout.json";
-import cortex1AccessWebp from "../../layouts/cortex/images/access.webp";
 import cortex1AgentsWebp from "../../layouts/cortex/images/agents.webp";
 import cortex1BundleEmptyWebp from "../../layouts/cortex/images/bundle-empty.webp";
 import cortex1BundleWebp from "../../layouts/cortex/images/bundle.webp";
 import cortex1EmptyWebp from "../../layouts/cortex/images/empty.webp";
 import cortex1EndWebp from "../../layouts/cortex/images/end.webp";
-import cortex1ExtensionsWebp from "../../layouts/cortex/images/extensions.webp";
 import cortex1FindWebp from "../../layouts/cortex/images/find.webp";
 import cortex1FolderHeadWebp from "../../layouts/cortex/images/folder-head.webp";
 import cortex1FolderWebp from "../../layouts/cortex/images/folder.webp";
@@ -42,6 +40,7 @@ import cortex1StatusWebp from "../../layouts/cortex/images/status.webp";
 import cortex1StylesWebp from "../../layouts/cortex/images/styles.webp";
 import cortex1TrustWebp from "../../layouts/cortex/images/trust.webp";
 import cortex1UsersWebp from "../../layouts/cortex/images/users.webp";
+import cortex1ViewerWebp from "../../layouts/cortex/images/viewer.webp";
 import cortex1VisibilityWebp from "../../layouts/cortex/images/visibility.webp";
 import playful2 from "../../layouts/playful/layout.json";
 import playful2BundleWebp from "../../layouts/playful/images/bundle.webp";
@@ -52,13 +51,11 @@ import playful2NotFoundWebp from "../../layouts/playful/images/not-found.webp";
 import playful2SearchNoneWebp from "../../layouts/playful/images/search-none.webp";
 import playful2SignInWebp from "../../layouts/playful/images/sign-in.webp";
 import rhino3 from "../../layouts/rhino/layout.json";
-import rhino3AccessWebp from "../../layouts/rhino/images/access.webp";
 import rhino3AgentsWebp from "../../layouts/rhino/images/agents.webp";
 import rhino3BundleTileWebp from "../../layouts/rhino/images/bundle-tile.webp";
 import rhino3BundleWebp from "../../layouts/rhino/images/bundle.webp";
 import rhino3EmptyWebp from "../../layouts/rhino/images/empty.webp";
 import rhino3EndWebp from "../../layouts/rhino/images/end.webp";
-import rhino3ExtensionsWebp from "../../layouts/rhino/images/extensions.webp";
 import rhino3FolderHeadWebp from "../../layouts/rhino/images/folder-head.webp";
 import rhino3FolderTileWebp from "../../layouts/rhino/images/folder-tile.webp";
 import rhino3FoldersWebp from "../../layouts/rhino/images/folders.webp";
@@ -75,6 +72,7 @@ import rhino3StatusWebp from "../../layouts/rhino/images/status.webp";
 import rhino3StylesWebp from "../../layouts/rhino/images/styles.webp";
 import rhino3TrustWebp from "../../layouts/rhino/images/trust.webp";
 import rhino3UsersWebp from "../../layouts/rhino/images/users.webp";
+import rhino3ViewerWebp from "../../layouts/rhino/images/viewer.webp";
 import rhino3VisibilityWebp from "../../layouts/rhino/images/visibility.webp";
 
 /** Every layout by its identifier: its manifest and its pictures by the names of their files. */
@@ -106,13 +104,11 @@ export const LAYOUT_FILES: Record<
   cortex: {
     manifest: cortex1,
     pictures: {
-      "access.webp": cortex1AccessWebp,
       "agents.webp": cortex1AgentsWebp,
       "bundle-empty.webp": cortex1BundleEmptyWebp,
       "bundle.webp": cortex1BundleWebp,
       "empty.webp": cortex1EmptyWebp,
       "end.webp": cortex1EndWebp,
-      "extensions.webp": cortex1ExtensionsWebp,
       "find.webp": cortex1FindWebp,
       "folder-head.webp": cortex1FolderHeadWebp,
       "folder.webp": cortex1FolderWebp,
@@ -130,6 +126,7 @@ export const LAYOUT_FILES: Record<
       "styles.webp": cortex1StylesWebp,
       "trust.webp": cortex1TrustWebp,
       "users.webp": cortex1UsersWebp,
+      "viewer.webp": cortex1ViewerWebp,
       "visibility.webp": cortex1VisibilityWebp,
     },
   },
@@ -148,13 +145,11 @@ export const LAYOUT_FILES: Record<
   rhino: {
     manifest: rhino3,
     pictures: {
-      "access.webp": rhino3AccessWebp,
       "agents.webp": rhino3AgentsWebp,
       "bundle-tile.webp": rhino3BundleTileWebp,
       "bundle.webp": rhino3BundleWebp,
       "empty.webp": rhino3EmptyWebp,
       "end.webp": rhino3EndWebp,
-      "extensions.webp": rhino3ExtensionsWebp,
       "folder-head.webp": rhino3FolderHeadWebp,
       "folder-tile.webp": rhino3FolderTileWebp,
       "folders.webp": rhino3FoldersWebp,
@@ -171,6 +166,7 @@ export const LAYOUT_FILES: Record<
       "styles.webp": rhino3StylesWebp,
       "trust.webp": rhino3TrustWebp,
       "users.webp": rhino3UsersWebp,
+      "viewer.webp": rhino3ViewerWebp,
       "visibility.webp": rhino3VisibilityWebp,
     },
   },

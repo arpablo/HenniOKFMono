@@ -68,6 +68,12 @@ The rules for entries and the list of all of them are in
     optional** (2026-12-24). The one for one's own computer named fewer
     than the one for a VPS.
 
+160. **Guests and extensions on one page of the settings** (2026-12-27).
+     The user wants the pages "Guests" and "Extensions" of the admin as one
+     page "Viewer Configuration", compact: sections that fold, only what
+     matters on the page, toggles for the extensions and the rest behind an
+     icon "?". Determination LG.
+
 ## Determined by Claude, confirmed
 
 On 2026-12-06:
@@ -266,3 +272,20 @@ On 2026-12-08, confirmed with decision 47:
   `environment` would override them. A variable set only in the shell no
   longer reaches the viewer, unless it is on in the file. The backup and
   Traefik stay in the file for a VPS only.
+- **LG. How the page Viewer Configuration is laid out** (2026-12-27,
+  unconfirmed). Decision 160. `/settings/viewer` has two sections with their
+  former texts, first Guests (`#guests`), then Extensions (`#extensions`).
+  The former addresses lead there with a temporary redirect. In German the
+  page is called "Viewer-Konfiguration". Its tile and the one of the plugin
+  releases stand in the area "Viewer", which was "Extensions". The areas
+  from "People and access" on share one grid, two tiles and one per row, so
+  that no row stands half empty while the tile of the releases is there. The
+  contract of the layouts has the place `settings-viewer` in place of
+  `settings-extensions` and none for the guests, whose pictures in Cortex
+  and Rhino are gone. The files `access.json` and `extensions.json` and the
+  permissions stay as they are. Both sections start open and say how many
+  switches are on. The guests have the same toggles as the extensions. "?"
+  opens the explanation below its row, not in a window, so that it covers
+  nothing and works on a phone. What an extension reads and the link to the
+  plugin releases stand there too. The browser does not remember what is
+  folded.

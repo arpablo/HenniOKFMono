@@ -18,8 +18,8 @@ topic, and its row at the top of the list below.
 - Pages with hazards carry no mark in the navigation, the search and the
   graph yet.
 
-- The tile "Extensions" of `/settings` shows the photo of the sources,
-  since it has none of its own.
+- The tile "Viewer Configuration" of `/settings` shows in OKF the photo of
+  the agents, since it has none of its own.
 
 - Firefox, WebKit and libraries of up to 50,000 pages are tested at a
   release and by hand only.
@@ -64,6 +64,7 @@ topic, and its row at the top of the list below.
 
 | Date | Entry | File |
 | --- | --- | --- |
+| 2026-12-27 | guests and extensions on one page | [application](status/application.md) |
 | 2026-12-27 | a reader for maps | [reading](status/reading.md) |
 | 2026-12-27 | a map in focus on the start page | [look](status/look.md) |
 | 2026-12-27 | standard pictures for folders and bundles in Rhino | [look](status/look.md) |

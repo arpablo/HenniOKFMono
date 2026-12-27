@@ -57,15 +57,14 @@ export const en = {
     sourcesArea: "Where the bundles come from: directories, zip files and Git repositories.",
     foldersArea:
       "Set the title of the library and sort the bundles into folders and subfolders, with cover images.",
-    extensionsArea: "Switch on and off what the viewer does beyond plain OKF.",
+    viewerArea: "What guests may do without signing in, and the extensions beyond plain OKF.",
     releasesArea: "Review and approve plugins made from the skills of the bundles.",
     visibilityArea: "Which bundles guests and signed-in accounts see.",
-    accessArea: "Whether guests who are not signed in see the comments and choose a layout.",
     groups: {
       library: "Library",
       people: "People and access",
       appearance: "Appearance",
-      extensions: "Extensions",
+      viewer: "Viewer",
       system: "System",
     },
     attention: {
@@ -130,15 +129,14 @@ export const en = {
     first: "New",
     sum: "Last {n} days",
   },
+  viewerSettings: {
+    title: "Viewer Configuration",
+    count: "{n} of {total} on",
+    help: "About {name}",
+  },
   accessSettings: {
     title: "Guests",
     text: "Every signed-in account sees every comment and may choose a layout for itself. Here you decide whether guests, who are not signed in, may do so too. Writing comments and changing the layouts stay as they are.",
-    allowed: "Guests too",
-    signedIn: "Only signed-in accounts",
-    allow: "Allow guests",
-    forbid: "Only signed-in accounts",
-    allowLabel: "Allow guests: {name}",
-    forbidLabel: "Only signed-in accounts: {name}",
     names: { readComments: "Read comments", chooseStyle: "Choose a layout" },
     texts: {
       readComments:
@@ -170,12 +168,6 @@ export const en = {
   extensionSettings: {
     title: "Extensions",
     text: "What this viewer does beyond plain OKF. While an extension is off, its pages are ordinary concepts and none of its findings is reported. After a change the viewer reads the bundles again.",
-    on: "On",
-    off: "Off",
-    switchOn: "Switch on",
-    switchOff: "Switch off",
-    switchOnLabel: "Switch on {name}",
-    switchOffLabel: "Switch off {name}",
     reads: "Reads",
     names: {
       maps: "Maps",

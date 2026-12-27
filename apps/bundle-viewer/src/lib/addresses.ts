@@ -117,11 +117,8 @@ export const SOURCES_PATH = "/settings/sources";
 /** The settings of the folders, for the admin. */
 export const FOLDERS_PATH = "/settings/folders";
 
-/** The extensions of the viewer, for the admin to switch. */
-export const EXTENSIONS_PATH = "/settings/extensions";
-
-/** What the admin allows guests: reading the comments, choosing a layout. */
-export const ACCESS_PATH = "/settings/access";
+/** What the viewer allows guests and which extensions are on, for the admin. */
+export const VIEWER_PATH = "/settings/viewer";
 
 /** Which bundles guests and signed-in accounts see, for the admin. */
 export const VISIBILITY_PATH = "/settings/visibility";

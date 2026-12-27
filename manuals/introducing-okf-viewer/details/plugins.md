@@ -3,7 +3,7 @@ type: Guide
 title: Skills as plugins
 description: How the OKF Viewer turns the skills of a bundle into plugins for Claude Code and Codex, and why an admin approves every version first.
 tags: [plugins, skills, agents, claude-code, codex]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T12:54:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-27T15:30:00Z" }
 ---
 
 # Skills and plugins in a bundle
@@ -19,7 +19,7 @@ named after the bundle. Every plugin page gives a plugin of its own.
 # Approved before anyone gets it
 
 The viewer prepares a candidate from the current bundles. An admin opens
-**Settings**, **Extensions**, **Plugin releases**, reviews the files and
+**Settings**, **Viewer**, **Plugin releases**, reviews the files and
 their checksums, and chooses **Approve and publish**. A candidate with a
 finding names what to repair and cannot be approved.
 

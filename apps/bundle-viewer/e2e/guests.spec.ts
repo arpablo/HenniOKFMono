@@ -9,9 +9,13 @@ import { AS_ADMIN, AS_USER, GUEST, READ, accessible } from "./accounts";
 
 test.describe.configure({ mode: "serial" });
 
-const ACCESS = "/settings/access";
+const ACCESS = "/settings/viewer";
 
 test("a guest and a user do not reach the access of guests", async ({ page, browser }) => {
+  // The former address leads to the section of the common page.
+  const former = await page.request.get("/settings/access", { maxRedirects: 0 });
+  expect(former.status()).toBe(307);
+  expect(former.headers().location).toBe(`${ACCESS}#guests`);
   await page.goto(ACCESS);
   await expect(page).toHaveURL(/\/sign-in\?next=/);
   const user = await browser.newContext({ storageState: AS_USER });
@@ -32,7 +36,7 @@ test.describe("as an admin", () => {
     for (const option of ["readComments", "chooseStyle"]) {
       const item = page.locator(`[data-guest-option="${option}"]`);
       if ((await item.getAttribute("data-on")) === "1") {
-        await item.getByRole("button").click();
+        await item.getByRole("switch").click();
         await expect(item).toHaveAttribute("data-on", "0");
       }
     }
@@ -53,15 +57,16 @@ test.describe("as an admin", () => {
     await page.goto("/settings");
     await page
       .getByRole("main")
-      .getByRole("link", { name: /^Guests/ })
+      .getByRole("link", { name: /^Viewer Configuration/ })
       .click();
     await expect(page).toHaveURL(new RegExp(`${ACCESS}$`));
-    await expect(page.locator("h1")).toHaveText("Guests");
+    await expect(page.locator("h1")).toHaveText("Viewer Configuration");
+    await expect(page.locator("#guests-title")).toHaveText("Guests");
     const comments = page.locator('[data-guest-option="readComments"]');
     await expect(comments).toHaveAttribute("data-on", "0");
     await expect(page.locator('[data-guest-option][data-on="0"]')).toHaveCount(2);
     await accessible(page);
-    await comments.getByRole("button", { name: "Allow guests: Read comments" }).click();
+    await comments.getByRole("switch", { name: "Read comments" }).click();
     await expect(comments).toHaveAttribute("data-on", "1");
 
     const guest = await browser.newContext({ storageState: GUEST });
@@ -88,9 +93,7 @@ test.describe("as an admin", () => {
       ).status(),
     ).toBe(401);
 
-    await comments
-      .getByRole("button", { name: "Only signed-in accounts: Read comments" })
-      .click();
+    await comments.getByRole("switch", { name: "Read comments" }).click();
     await expect(comments).toHaveAttribute("data-on", "0");
     expect((await reader.request.get("/api/comments")).status()).toBe(401);
     await guest.close();
@@ -99,7 +102,7 @@ test.describe("as an admin", () => {
   test("lets guests choose a layout, and takes it back", async ({ page, browser }) => {
     await page.goto(ACCESS);
     const styles = page.locator('[data-guest-option="chooseStyle"]');
-    await styles.getByRole("button", { name: "Allow guests: Choose a layout" }).click();
+    await styles.getByRole("switch", { name: "Choose a layout" }).click();
     await expect(styles).toHaveAttribute("data-on", "1");
 
     // One variant is shipped; the admin adds one to choose.
@@ -119,9 +122,7 @@ test.describe("as an admin", () => {
     await expect(reader.locator("html")).toHaveAttribute("data-style-custom", "night");
 
     // Taken back, the cookie the guest keeps no longer applies.
-    await styles
-      .getByRole("button", { name: "Only signed-in accounts: Choose a layout" })
-      .click();
+    await styles.getByRole("switch", { name: "Choose a layout" }).click();
     await expect(styles).toHaveAttribute("data-on", "0");
     await reader.goto("/about");
     await expect(reader.locator("html")).not.toHaveAttribute("data-style-custom", "night");

@@ -1,0 +1,103 @@
+import type { Metadata } from "next";
+import { EXTENSION_TYPES } from "@okfmono/okf/extension-types";
+import { EXTENSIONS } from "@okfmono/okf/extensions";
+import { GUEST_OPTIONS } from "@okfmono/okf-accounts/roles";
+import { readGuestAccess } from "@okfmono/okf-next/guest-access";
+import { pageRequires } from "@okfmono/okf-next/session";
+import { format } from "@okfmono/okf-react/i18n";
+import { NotConfiguredNotice } from "../../../components/notices";
+import { SwitchRow, SwitchSection } from "../../../components/switch-section";
+import { getTexts } from "../../../i18n/server";
+import { VIEWER_PATH } from "../../../lib/addresses";
+import { readExtensions } from "../../../lib/extensions";
+import { ensureInstance } from "../../../lib/instance";
+import { loadLibrary } from "../../../lib/load";
+import { releaseOrigin } from "../../../lib/release-admin";
+import { setGuestAccessAction, switchExtensionAction } from "./actions";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTexts()).t.viewerSettings.title };
+}
+
+/**
+ * The configuration of the viewer for the admin, in two sections that fold,
+ * with a toggle per row and the explanations behind "?". Guests:
+ * what they may beyond reading the bundles, from `access.json` of the data
+ * directory. Extensions: what the viewer does beyond plain OKF, each part
+ * with what it reads, from `extensions.json`, also before the next reading.
+ */
+export default async function ViewerSettingsPage() {
+  await ensureInstance();
+  await pageRequires("extensions", VIEWER_PATH);
+  const { locale, t } = await getTexts();
+  const loaded = await loadLibrary(locale);
+  if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
+  const V = t.viewerSettings;
+  const A = t.accessSettings;
+  const E = t.extensionSettings;
+  const allowed = readGuestAccess();
+  const on = readExtensions(loaded.library.config);
+  const count = (n: number, total: number) => format(V.count, { n, total });
+  return (
+    <section className="mx-auto max-w-3xl px-4 py-10">
+      <h1 className="okf-title">{V.title}</h1>
+      <SwitchSection
+        id="guests"
+        title={A.title}
+        count={count(allowed.length, GUEST_OPTIONS.length)}
+        help={A.text}
+        helpLabel={format(V.help, { name: A.title })}
+      >
+        {GUEST_OPTIONS.map((option) => {
+          const open = allowed.includes(option);
+          return (
+            <SwitchRow
+              key={option}
+              data-guest-option={option}
+              name={A.names[option]}
+              on={open}
+              help={A.texts[option]}
+              helpLabel={format(V.help, { name: A.names[option] })}
+              action={setGuestAccessAction}
+              fields={{ option, allowed: open ? "0" : "1" }}
+            />
+          );
+        })}
+      </SwitchSection>
+      <SwitchSection
+        id="extensions"
+        title={E.title}
+        count={count(EXTENSIONS.filter((e) => on.has(e.id)).length, EXTENSIONS.length)}
+        help={E.text}
+        helpLabel={format(V.help, { name: E.title })}
+      >
+        {EXTENSIONS.map((e) => {
+          const active = on.has(e.id);
+          return (
+            <SwitchRow
+              key={e.id}
+              data-extension={e.id}
+              name={E.names[e.id]}
+              on={active}
+              help={E.texts[e.id]}
+              helpLabel={format(V.help, { name: E.names[e.id] })}
+              reads={{
+                label: E.reads,
+                names: [...e.types.map((k) => EXTENSION_TYPES[k]), ...(e.key ? [e.key] : [])],
+              }}
+              link={
+                e.id === "skills" && releaseOrigin()
+                  ? { href: "/settings/plugins", label: t.releases.title }
+                  : undefined
+              }
+              action={switchExtensionAction}
+              fields={{ id: e.id, on: active ? "0" : "1" }}
+            />
+          );
+        })}
+      </SwitchSection>
+    </section>
+  );
+}

@@ -40,7 +40,7 @@ So the viewer reads a few [extensions](glossary.md#extension). Each one
 gives a meaning to a page type or a key that plain OKF leaves open. The
 admin switches each extension on or off.
 
-![The settings page Extensions, with a switch for maps, skills and plugins, hazards, embeds and the concept profile](images/extensions.png)
+![The settings page Viewer Configuration, with the switches for guests and one each for maps, skills and plugins, hazards, embeds and the concept profile](images/extensions.png)
 
 I held on to one rule here as everywhere else. A bundle never depends on
 the viewer. Switch an extension off, and its pages read as ordinary pages.

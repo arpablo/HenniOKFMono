@@ -1,0 +1,56 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { can } from "@okfmono/okf-accounts/roles";
+import { setGuestAccess } from "@okfmono/okf-next/guest-access";
+import { currentVisitor } from "@okfmono/okf-next/session";
+import { VIEWER_PATH } from "../../../lib/addresses";
+import { readConfig } from "../../../lib/config";
+import { switchExtension } from "../../../lib/extensions";
+import { ensureInstance } from "../../../lib/instance";
+import { readChange } from "../../../lib/library";
+
+/*
+ * What the admin does on `/settings/viewer`. Each action checks itself that
+ * the admin triggers it; Next.js checks the origin of a server action. A
+ * request of anyone else, or for something that does not exist, changes
+ * nothing.
+ */
+
+/**
+ * Allows guests one option of `GUEST_OPTIONS` or takes it back. Only
+ * `access.json` of the data directory is written.
+ */
+export async function setGuestAccessAction(data: FormData): Promise<void> {
+  await ensureInstance();
+  const who = await currentVisitor();
+  if (!who || !can(who.role, "users")) return;
+  try {
+    setGuestAccess(String(data.get("option") ?? ""), data.get("allowed") === "1");
+  } catch (error) {
+    console.error("Guests:", error instanceof Error ? error.message : error);
+    return;
+  }
+  revalidatePath("/", "layout");
+  revalidatePath(VIEWER_PATH);
+}
+
+/**
+ * Switches one extension on or off. Only `extensions.json` of the data
+ * directory is written. The action waits until the library was read again and
+ * the index built with the extensions that are on.
+ */
+export async function switchExtensionAction(data: FormData): Promise<void> {
+  await ensureInstance();
+  const who = await currentVisitor();
+  if (!who || !can(who.role, "extensions")) return;
+  try {
+    switchExtension(readConfig(), String(data.get("id") ?? ""), data.get("on") === "1");
+  } catch (error) {
+    console.error("Extensions:", error instanceof Error ? error.message : error);
+    return;
+  }
+  await readChange();
+  revalidatePath("/", "layout");
+  revalidatePath(VIEWER_PATH);
+}

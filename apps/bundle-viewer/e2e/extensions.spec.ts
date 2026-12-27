@@ -9,9 +9,12 @@ import { AS_ADMIN, AS_USER, accessible } from "./accounts";
 
 test.describe.configure({ mode: "serial" });
 
-const EXTENSIONS = "/settings/extensions";
+const EXTENSIONS = "/settings/viewer";
 
 test("a guest and a user do not reach the extensions", async ({ page, browser }) => {
+  const former = await page.request.get("/settings/extensions", { maxRedirects: 0 });
+  expect(former.status()).toBe(307);
+  expect(former.headers().location).toBe(`${EXTENSIONS}#extensions`);
   await page.goto(EXTENSIONS);
   await expect(page).toHaveURL(/\/sign-in\?next=/);
   const user = await browser.newContext({ storageState: AS_USER });
@@ -26,16 +29,17 @@ test.describe("as an admin", () => {
 
   test("switches the skills off and on again", async ({ page }) => {
     await page.goto("/settings");
-    await page.getByRole("link", { name: /^Extensions/ }).click();
+    await page.getByRole("link", { name: /^Viewer Configuration/ }).click();
     await expect(page).toHaveURL(new RegExp(`${EXTENSIONS}$`));
-    await expect(page.locator("h1")).toHaveText("Extensions");
+    await expect(page.locator("h1")).toHaveText("Viewer Configuration");
+    await expect(page.locator("#extensions-title")).toHaveText("Extensions");
     await expect(page.locator("[data-extension]")).toHaveCount(5);
     await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(5);
     await accessible(page);
     expect((await page.request.get("/plugins")).status()).toBe(200);
     expect(await (await page.request.get("/llms.txt")).text()).toContain("/plugins/install.md");
 
-    await page.getByRole("button", { name: "Switch off Skills and plugins" }).click();
+    await page.getByRole("switch", { name: "Skills and plugins" }).click();
     const skills = page.locator('[data-extension="skills"]');
     await expect(skills).toHaveAttribute("data-on", "0");
     await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(4);
@@ -46,7 +50,7 @@ test.describe("as an admin", () => {
     await expect(page.locator('a[href="/plugins"]')).toHaveCount(0);
 
     await page.goto(EXTENSIONS);
-    await page.getByRole("button", { name: "Switch on Skills and plugins" }).click();
+    await page.getByRole("switch", { name: "Skills and plugins" }).click();
     await expect(skills).toHaveAttribute("data-on", "1");
     expect((await page.request.get("/plugins")).status()).toBe(200);
   });
@@ -61,7 +65,7 @@ test.describe("as an admin", () => {
     // The tile of the settings leads to the releases, and they lead to the page Plugins.
     await page.goto("/settings");
     await page
-      .locator("#extensions")
+      .locator("#viewer")
       .getByRole("link", { name: /^Plugin releases/ })
       .click();
     await expect(page).toHaveURL(/\/settings\/plugins$/);
@@ -104,7 +108,7 @@ test.describe("as an admin", () => {
     await accessible(page);
 
     await page.goto(EXTENSIONS);
-    await page.getByRole("button", { name: "Switch off Hazards" }).click();
+    await page.getByRole("switch", { name: "Hazards" }).click();
     await expect(page.locator('[data-extension="hazards"]')).toHaveAttribute("data-on", "0");
     await page.goto(PRUNING);
     await expect(page.locator("[data-okf-hazard]")).toHaveCount(0);
@@ -114,7 +118,7 @@ test.describe("as an admin", () => {
     await expect(page.locator("[data-okf-hazard]")).toHaveCount(0);
 
     await page.goto(EXTENSIONS);
-    await page.getByRole("button", { name: "Switch on Hazards" }).click();
+    await page.getByRole("switch", { name: "Hazards" }).click();
     await expect(page.locator('[data-extension="hazards"]')).toHaveAttribute("data-on", "1");
     await page.goto(PRUNING);
     await expect(page.locator("[data-okf-hazard]")).toHaveCount(2);
@@ -159,7 +163,7 @@ test.describe("as an admin", () => {
     await expect(body.locator("[data-okf-embed]")).toHaveCount(2);
 
     await page.goto(EXTENSIONS);
-    await page.getByRole("button", { name: "Switch off Embeds" }).click();
+    await page.getByRole("switch", { name: "Embeds" }).click();
     await expect(page.locator('[data-extension="embeds"]')).toHaveAttribute("data-on", "0");
     await page.goto(MOWING);
     await expect(body.locator("[data-okf-embed]")).toHaveCount(0);
@@ -167,7 +171,7 @@ test.describe("as an admin", () => {
     await expect(body.getByRole("link", { name: "When to water" })).toBeVisible();
 
     await page.goto(EXTENSIONS);
-    await page.getByRole("button", { name: "Switch on Embeds" }).click();
+    await page.getByRole("switch", { name: "Embeds" }).click();
     await expect(page.locator('[data-extension="embeds"]')).toHaveAttribute("data-on", "1");
     await page.goto(MOWING);
     await expect(body.locator("[data-okf-embed]")).toHaveCount(2);
@@ -175,10 +179,29 @@ test.describe("as an admin", () => {
 
   test("switches the maps off and on again", async ({ page }) => {
     await page.goto(EXTENSIONS);
-    await page.getByRole("button", { name: "Switch off Maps" }).click();
+    await page.getByRole("switch", { name: "Maps" }).click();
     await expect(page.locator('[data-extension="maps"]')).toHaveAttribute("data-on", "0");
-    await page.getByRole("button", { name: "Switch on Maps" }).click();
+    await page.getByRole("switch", { name: "Maps" }).click();
     await expect(page.locator('[data-extension="maps"]')).toHaveAttribute("data-on", "1");
     await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(5);
+  });
+
+  test("folds a section and explains a switch behind the question mark", async ({ page }) => {
+    await page.goto(EXTENSIONS);
+    const section = page.locator("#extensions");
+    const maps = section.locator('[data-extension="maps"]');
+    await expect(section).toContainText("5 of 5 on");
+    const text = maps.getByText("A page of the type OKF-Map");
+    await expect(text).toBeHidden();
+    await maps.getByRole("button", { name: "About Maps" }).click();
+    await expect(text).toBeVisible();
+    await section.getByRole("button", { name: "About Extensions" }).click();
+    await expect(section.getByText("What this viewer does beyond plain OKF.")).toBeVisible();
+    await accessible(page);
+    await section.getByRole("button", { name: "Extensions", exact: true }).click();
+    await expect(maps).toBeHidden();
+    await expect(page.locator("#guests [data-guest-option]").first()).toBeVisible();
+    await section.getByRole("button", { name: "Extensions", exact: true }).click();
+    await expect(maps).toBeVisible();
   });
 });

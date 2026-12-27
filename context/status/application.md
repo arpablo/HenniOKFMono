@@ -4,6 +4,14 @@ What exists and since when, on the one application, its name and start, addresse
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-27: guests and extensions on one page
+
+`/settings/viewer`, "Viewer Configuration", holds the toggles for guests
+and those of the extensions in two sections that fold, with the
+explanations behind "?" (decision 160, determination LG). The former
+addresses `/settings/access` and `/settings/extensions` lead to its
+sections. Looked at in Chromium only.
+
 ## 2026-12-24: every option in both Compose files
 
 `docker/compose.local.yml` and `docker/compose.vps.yml` show the same list
