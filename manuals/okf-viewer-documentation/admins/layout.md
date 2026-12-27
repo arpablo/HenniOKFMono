@@ -48,7 +48,10 @@ Rhino gives the start page, a folder and a bundle a dark head. The hippo
 stands in a library on the start page and reads a folder on a folder page.
 It also appears on the welcome page, on the tiles of the settings, at the
 sign in, in an empty folder, on a page that does not exist and on a search
-without hits. The images of bundles and folders stay as they are.
+without hits. A
+folder without an image of its own shows the hippo behind a large folder, and
+a bundle without a cover shows it with a bundle of pages in its arms. The
+image set for a folder and the cover of a bundle still come first.
 
 Cortex shows a model of a brain between two panels and books at the right of
 the start page. The tiles stand on a base with a slate edge and rise a little

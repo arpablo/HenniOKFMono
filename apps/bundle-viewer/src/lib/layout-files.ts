@@ -54,11 +54,13 @@ import playful2SignInWebp from "../../layouts/playful/images/sign-in.webp";
 import rhino3 from "../../layouts/rhino/layout.json";
 import rhino3AccessWebp from "../../layouts/rhino/images/access.webp";
 import rhino3AgentsWebp from "../../layouts/rhino/images/agents.webp";
+import rhino3BundleTileWebp from "../../layouts/rhino/images/bundle-tile.webp";
 import rhino3BundleWebp from "../../layouts/rhino/images/bundle.webp";
 import rhino3EmptyWebp from "../../layouts/rhino/images/empty.webp";
 import rhino3EndWebp from "../../layouts/rhino/images/end.webp";
 import rhino3ExtensionsWebp from "../../layouts/rhino/images/extensions.webp";
 import rhino3FolderHeadWebp from "../../layouts/rhino/images/folder-head.webp";
+import rhino3FolderTileWebp from "../../layouts/rhino/images/folder-tile.webp";
 import rhino3FoldersWebp from "../../layouts/rhino/images/folders.webp";
 import rhino3LibraryHeadWebp from "../../layouts/rhino/images/library-head.webp";
 import rhino3LibraryWebp from "../../layouts/rhino/images/library.webp";
@@ -148,11 +150,13 @@ export const LAYOUT_FILES: Record<
     pictures: {
       "access.webp": rhino3AccessWebp,
       "agents.webp": rhino3AgentsWebp,
+      "bundle-tile.webp": rhino3BundleTileWebp,
       "bundle.webp": rhino3BundleWebp,
       "empty.webp": rhino3EmptyWebp,
       "end.webp": rhino3EndWebp,
       "extensions.webp": rhino3ExtensionsWebp,
       "folder-head.webp": rhino3FolderHeadWebp,
+      "folder-tile.webp": rhino3FolderTileWebp,
       "folders.webp": rhino3FoldersWebp,
       "library-head.webp": rhino3LibraryHeadWebp,
       "library.webp": rhino3LibraryWebp,

@@ -87,6 +87,11 @@ turns light on dark without a rule of its own. A colour of a custom
 variant on the base Rhino therefore acts on the page and leaves the
 stages alone.
 
+Rhino has pictures of its own for `folder-tile` and `bundle-tile`. The two
+letters over the picture of a bundle are smaller than in OKF, so that they
+stay clear of the hippo. On the dark head of a bundle they turn light with
+the tokens of the stage.
+
 # How Cortex restyles the viewer
 
 The rules of Cortex stand in `apps/bundle-viewer/layouts/cortex/layout.css`,

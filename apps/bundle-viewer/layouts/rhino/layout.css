@@ -91,27 +91,9 @@
   font-weight: 400;
 }
 
-/* The drawn covers of bundles without an image, in the colours of the canvas. */
-:root[data-style="rhino"] .okf-cover__art {
-  --art-ground: var(--color-okf-rhino-night);
-  --art-glow: var(--color-okf-accent);
-  --art-text: var(--color-okf-rhino-cream);
-}
-:root[data-style="rhino"] .okf-cover__art[data-tone="1"] {
-  --art-ground: var(--color-okf-accent);
-  --art-glow: var(--color-okf-rhino-rust);
-}
-:root[data-style="rhino"] .okf-cover__art[data-tone="2"] {
-  --art-ground: var(--color-okf-rhino-sand);
-  --art-glow: var(--color-okf-rhino-gold);
-  --art-ring: color-mix(in srgb, var(--color-okf-ink) 12%, transparent);
-  --art-text: var(--color-okf-ink);
-}
-:root[data-style="rhino"] .okf-cover__art[data-tone="3"] {
-  --art-ground: var(--color-okf-rhino-blue);
-  --art-glow: #6d8a93;
-}
+/* The two letters over the picture of a bundle, small enough to clear the hippo's arm. */
 :root[data-style="rhino"] .okf-cover__art > span {
+  font-size: 28cqh;
   font-weight: 400;
 }
 
