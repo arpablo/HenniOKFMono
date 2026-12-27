@@ -65,7 +65,7 @@ const BUNDLES: Record<string, Record<string, string>> = {
     ),
     "deep.md": concept(
       "Deep",
-      "## Part\n\n* [One](one.md)\n  * [Two](two.md)\n\n## More\n\n* [One again](one.md)\n* [Notes](notes.md)",
+      "## Part\n\n* [One](one.md)\n  * [Two](two.md)\n\n## More\n\n* [One again](one.md)\n* [Notes](notes.md)\n* [Moved](moved.md)",
       "",
       "OKF-Map",
     ),
@@ -79,6 +79,11 @@ const BUNDLES: Record<string, Record<string, string>> = {
       "### Start\n\n[End](#end)\n\n#### End\n\nDone.[^n]\n\n[^n]: Note.",
     ),
     "notes.md": concept("Notes", 'No heading.\n\n[Two](two.md "embed")'),
+    "moved.md": concept(
+      "Moved",
+      'Before.\n\n[Steam](away/steam.md "embed")\n\n[Gone](gone.md) and after.\n\n[Lost](lost.md "embed")',
+      has("steam"),
+    ),
     "way/first.md": concept(
       "First",
       '[Second](second.md), [its part](second.md#part), [Plain](../plain.md).\n\n[Aside](aside.md "embed")',
@@ -304,6 +309,7 @@ describe("a page in the reading view", () => {
         [2, "More", false],
         [3, "One again", true],
         [3, "Notes", true],
+        [3, "Moved", true],
       ]);
       const ids = flatEntries((await open()).entries).map((e) => e.id);
       expect(new Set(ids).size).toBe(ids.length);
@@ -343,6 +349,18 @@ describe("a page in the reading view", () => {
 
     it("shows the hazards of a concept", async () => {
       expect(await text("entry-one")).toContain("Keep away.");
+    });
+
+    it("sets a hazard once in the place of an embed without a target, and marks no dead link", async () => {
+      const html = await text("entry-moved");
+      expect(html.match(/Keep away\./g)).toHaveLength(1);
+      expect(html).not.toContain("data-page-hazards");
+      expect(html.indexOf("Before.")).toBeLessThan(html.indexOf("Keep away."));
+      expect(html.indexOf("Keep away.")).toBeLessThan(html.indexOf("Gone and after."));
+      expect(html).toContain(">Lost</p>");
+      expect(html).not.toContain("okf-link--broken");
+      // On the page itself the dead links stay marked.
+      expect(render("moved")).toContain("okf-link--broken");
     });
 
     it("knows no reader for a page that is no map, or a bundle that is hidden", async () => {

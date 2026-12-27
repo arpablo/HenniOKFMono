@@ -71,6 +71,7 @@ export function embedder(
       warningBlocks: extensionOn("hazards"),
       embed: embedder({ ...s, idPrefix }, set.text, [...chain, page.file], below, under - 1),
       headingShift: below,
+      plainBrokenLinks: s.bare,
       footnotesLevel: under + 1,
       idPrefix,
       labels: t.reading,
