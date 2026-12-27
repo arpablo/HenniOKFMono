@@ -106,7 +106,15 @@ test.describe("as an admin", () => {
       home: true,
       search: true,
     });
+    // A guest has the reader of a map open while the admin hides the bundle.
+    const context = await browser.newContext({ storageState: GUEST });
+    const reader = await context.newPage();
+    await reader.goto(`/bundles/${BUNDLE}/reader/first-spring`);
     await setLevel(browser, "Signed-in accounts");
+    await reader.getByRole("button", { name: "Prune the roses" }).click();
+    await expect(reader.locator("article").getByRole("alert")).toBeVisible();
+    await expect(reader.getByText("Cut each shoot")).toHaveCount(0);
+    await context.close();
     expect(await finds(browser, GUEST)).toEqual({
       bundle: 404,
       read: 404,

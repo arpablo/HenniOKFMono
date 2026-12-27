@@ -25,19 +25,25 @@ export type EmbedSetting = {
   reading: Reading;
   /** The open comments the reader may see on a concept, by its file. */
   comments: ReadonlyMap<string, number>;
+  /** What stands before the IDs of the page; see `RenderContext`. */
+  idPrefix?: string;
+  /** Sets the text in without the frame that names the concept and its state. */
+  bare?: boolean;
   t: Texts;
 };
 
 /**
  * What sets the embeds of a text in: `text` is the text being rendered, which
  * stands in the last file of `chain`, and `shift` is how far its headings are
- * moved down already.
+ * moved down already. `base` is the level of the heading above the text, as
+ * Markdown counts it below the title: 0 for the title of the page itself.
  */
 export function embedder(
   s: EmbedSetting,
   text: string,
   chain: readonly string[],
   shift = 0,
+  base = 0,
 ): NonNullable<RenderContext["embed"]> {
   const { reading, t } = s;
   const { view } = reading;
@@ -46,9 +52,12 @@ export function embedder(
     if (!set) return null;
     const { page } = set;
     // The headings of the text stand below the heading it is set in under.
-    const under = (place.offset === null ? 0 : headingDepthAt(text, place.offset)) + 1 + shift;
+    const depth = place.offset === null ? 0 : headingDepthAt(text, place.offset);
+    const under = (depth === 0 ? base : depth + shift) + 1;
     const top = topHeadingDepth(set.text);
     const below = top === null ? shift : under - top;
+    // Its footnotes keep IDs of their own beside those of the page.
+    const idPrefix = `${s.idPrefix ?? ""}embed-${place.offset ?? 0}--`;
     const context: RenderContext = {
       file: page.file,
       files: view.files,
@@ -60,8 +69,10 @@ export function embedder(
       // The places of the text belong to the page it comes from.
       elementIds: false,
       warningBlocks: extensionOn("hazards"),
-      embed: embedder(s, set.text, [...chain, page.file], below),
+      embed: embedder({ ...s, idPrefix }, set.text, [...chain, page.file], below, under - 1),
       headingShift: below,
+      footnotesLevel: under + 1,
+      idPrefix,
       labels: t.reading,
     };
     const href = pageHref(view, page.file, place.fragment) ?? "";
@@ -81,6 +92,13 @@ export function embedder(
           >
             {body}
           </HazardBox>
+        </div>
+      );
+    }
+    if (s.bare) {
+      return (
+        <div key={key} data-okf-embed={page.file}>
+          {body}
         </div>
       );
     }

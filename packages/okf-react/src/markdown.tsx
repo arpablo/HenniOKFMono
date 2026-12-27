@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { Heading } from "./heading";
 import { format } from "./i18n";
 import type { Citation } from "@okfmono/okf/bundle";
 import { type BundleFiles, decideLink, resolve } from "@okfmono/okf/resolve";
@@ -72,6 +73,13 @@ export type RenderContext = {
   embed?: (target: EmbedPlace) => ReactNode | null;
   /** How many levels the headings move down besides the one of the title; for a text set in. */
   headingShift?: number;
+  /** The level of the heading over the footnotes, 2 by default; for a text set in. */
+  footnotesLevel?: number;
+  /**
+   * What stands before every element ID of the text and before the anchors
+   * that lead to them, where a page shows several texts.
+   */
+  idPrefix?: string;
   labels: RenderLabels;
 };
 
@@ -208,10 +216,12 @@ function rawOf(node: HastElement | undefined, fallback: unknown): string {
 export function OkfMarkdown({ text, context: c }: { text: string; context: RenderContext }) {
   const id = idGiver();
   const withIds = c.elementIds !== false;
+  const prefix = c.idPrefix ?? "";
   const heading = (node: HastElement | undefined) =>
-    withIds ? id(headingId(hastText(node))) : undefined;
+    withIds ? prefix + id(headingId(hastText(node))) : undefined;
   const place = (node: HastElement | undefined) =>
-    withIds ? id(placeId(hastText(node))) : undefined;
+    withIds ? prefix + id(placeId(hastText(node))) : undefined;
+  const notes = `${prefix}user-content-`;
   const footnotes = { refs: new Map<number, string>(), defs: new Map<number, string>() };
   const citationOf = (label: string | undefined) =>
     label === undefined ? null : (c.citations.find((x) => x.label === label) ?? null);
@@ -235,9 +245,12 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
 
   /** A heading one level below the one written, and below the place of a text set in. */
   const h = (depth: number, node: HastElement | undefined, children: ReactNode) => {
-    const level = Math.min(6, Math.max(2, depth + 1 + (c.headingShift ?? 0)));
-    const Tag = `h${level}` as "h2" | "h3" | "h4" | "h5" | "h6";
-    return <Tag id={heading(node)}>{children}</Tag>;
+    const level = Math.max(2, depth + 1 + (c.headingShift ?? 0));
+    return (
+      <Heading level={level} id={heading(node)}>
+        {children}
+      </Heading>
+    );
   };
   /** The concept a paragraph embeds: it holds one link with the title of an embed and no more. */
   const embedOf = (node: HastElement | undefined): EmbedPlace | null => {
@@ -262,9 +275,9 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
     // hidden, with the id the references describe themselves with.
     h2: ({ node, children, className, id: given }) =>
       given === "footnote-label" ? (
-        <h2 id={given} className={className}>
+        <Heading level={c.footnotesLevel ?? 2} id={prefix + given} className={className}>
           {children}
-        </h2>
+        </Heading>
       ) : (
         h(2, node, children)
       ),
@@ -279,7 +292,7 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
     },
     li: ({ node, children, className, id: given }) => {
       // A footnote definition keeps its id; a citation links to its source.
-      if (typeof given === "string" && given.startsWith("user-content-fn-")) {
+      if (typeof given === "string" && given.startsWith(`${notes}fn-`)) {
         const citation = citationOf(footnotes.defs.get(offset(node)));
         const source = citation?.source ?? null;
         return (
@@ -308,7 +321,12 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
         const citation = citationOf(footnotes.refs.get(offset(node)));
         const title = citation?.source ? c.sourceLabels[citation.source] : undefined;
         return (
-          <a {...rest} title={title} data-okf-citation={citation?.source ?? undefined}>
+          <a
+            {...rest}
+            aria-describedby={`${prefix}footnote-label`}
+            title={title}
+            data-okf-citation={citation?.source ?? undefined}
+          >
             {children}
           </a>
         );
@@ -324,7 +342,7 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
             </a>
           );
         case "anchor":
-          return <a href={`#${d.fragment}`}>{children}</a>;
+          return <a href={`#${withIds ? prefix : ""}${d.fragment}`}>{children}</a>;
         case "page": {
           const href = c.page(d.file, d.fragment);
           return href ? <Link href={href}>{children}</Link> : text_(children, raw, true);
@@ -441,6 +459,7 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
     <Markdown
       remarkPlugins={[remarkGfm, annotate(footnotes)]}
       remarkRehypeOptions={{
+        clobberPrefix: notes,
         footnoteLabel: c.labels.footnotes,
         footnoteBackLabel: (i, again) =>
           format(c.labels.backToReference, { n: again > 1 ? `${i + 1}-${again}` : i + 1 }),

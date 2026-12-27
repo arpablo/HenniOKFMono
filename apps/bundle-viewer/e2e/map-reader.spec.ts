@@ -1,0 +1,89 @@
+import { type Page, expect, test } from "@playwright/test";
+import { accessible } from "./accounts";
+
+/** The reader of a map: its outline, the concepts that open in place, the levels of the headings. */
+
+const READER = "/bundles/garden-guide/reader/first-spring";
+
+/** The levels of the headings of the article, in order, with their text. */
+const outline = (page: Page) =>
+  page
+    .locator("article")
+    .locator("h1, h2, h3, h4, h5, h6")
+    .evaluateAll((all) =>
+      all.map((h) => `${h.tagName[1]} ${h.textContent!.replace("▶", "").trim()}`),
+    );
+
+test("opens and closes the concepts of a map in place", async ({ page }) => {
+  await page.goto("/bundles/garden-guide");
+  await page.getByRole("link", { name: "Read as one text: Your first spring" }).click();
+  await expect(page).toHaveURL(new RegExp(`${READER}$`));
+  expect(await outline(page)).toEqual([
+    "1 Your first spring",
+    "2 Prune the roses",
+    "2 Mow the lawn",
+    "2 Water the beds",
+  ]);
+
+  const prune = page.getByRole("button", { name: "Prune the roses" });
+  await expect(prune).toHaveAttribute("aria-expanded", "false");
+  await prune.click();
+  await expect(prune).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByText("Cut each shoot above a bud")).toBeVisible();
+  expect(await outline(page)).toEqual([
+    "1 Your first spring",
+    "2 Prune the roses",
+    "3 How",
+    "2 Mow the lawn",
+    "2 Water the beds",
+  ]);
+  await accessible(page);
+
+  // Another page and back: the concept is still open.
+  await page.getByRole("link", { name: "Page by page" }).click();
+  await expect(page).toHaveURL(/read\/pruning\?map=first-spring$/);
+  await page.goBack();
+  await expect(page.getByText("Cut each shoot above a bud")).toBeVisible();
+  await prune.click();
+  await expect(page.getByText("Cut each shoot above a bud")).toHaveCount(0);
+});
+
+test("opens all concepts and closes them again", async ({ page }) => {
+  await page.goto(READER);
+  await page.getByRole("button", { name: "Open all" }).click();
+  await expect(page.locator("article button[aria-expanded=true]")).toHaveCount(3);
+  // The text alone: the description and what is known about the page stay on the page.
+  await expect(page.getByText("Mow once a week from spring to autumn.")).toHaveCount(0);
+  await expect(page.locator(".okf-badges")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "After mowing", level: 3 })).toBeVisible();
+  const levels = (await outline(page)).map((h) => Number(h[0]));
+  levels.reduce((above, level) => {
+    expect(level).toBeLessThanOrEqual(above + 1);
+    return level;
+  }, 0);
+  await page.getByRole("button", { name: "Close all" }).click();
+  await expect(page.locator("article button[aria-expanded=true]")).toHaveCount(0);
+});
+
+test("leads from a page of the map to its place in the reader", async ({ page }) => {
+  await page.goto("/bundles/garden-guide/read/mowing?map=first-spring");
+  await page.getByRole("link", { name: "Read as one text" }).click();
+  await expect(page).toHaveURL(/first-spring#entry-mowing$/);
+  await expect(page.getByRole("button", { name: "Mow the lawn" })).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
+  await expect(page.getByRole("heading", { name: "After mowing" })).toBeVisible();
+});
+
+test("fits a phone, and knows no reader for a page that is no map", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto(READER);
+  await page.getByRole("button", { name: "Open all" }).click();
+  await expect(page.getByRole("heading", { name: "After mowing" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    320,
+  );
+  const missing = await page.goto("/bundles/garden-guide/reader/mowing");
+  expect(missing?.status()).toBe(404);
+});

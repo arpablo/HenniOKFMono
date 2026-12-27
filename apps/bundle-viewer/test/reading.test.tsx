@@ -8,7 +8,10 @@ import { type BundleScope, configureScope } from "@okfmono/okf-index/scope";
 import type { EmbedView } from "@okfmono/okf-react/embed-frame";
 import { ReadingPage } from "../src/components/reading-page";
 import { en } from "../src/i18n/en";
-import { prepareReading } from "../src/lib/reading";
+import { ConceptText } from "../src/components/concept-text";
+import { openMap } from "../src/lib/open-map";
+import { flatEntries } from "../src/lib/reader-entries";
+import { prepareReading, turnTo } from "../src/lib/reading";
 import { cleanUp, makeBundle, setIndex, tempDir } from "../../../test-support/helpers";
 
 /**
@@ -60,6 +63,22 @@ const BUNDLES: Record<string, Record<string, string>> = {
       "",
       "OKF-Map",
     ),
+    "deep.md": concept(
+      "Deep",
+      "## Part\n\n* [One](one.md)\n  * [Two](two.md)\n\n## More\n\n* [One again](one.md)\n* [Notes](notes.md)",
+      "",
+      "OKF-Map",
+    ),
+    "one.md": concept(
+      "One",
+      '[Part](part.md "embed")\n\n# Top\n\n[Two](two.md), [its end](two.md#end), [Plain](plain.md).\n\n## Under\n\n[Part](part.md "embed")',
+      `description: About one.\nstatus: deprecated\nstale_after: 2020-01-01\ngenerated: { by: "agent/1", at: "2019-01-01T00:00:00Z" }\n${has("steam")}`,
+    ),
+    "two.md": concept(
+      "Two",
+      "### Start\n\n[End](#end)\n\n#### End\n\nDone.[^n]\n\n[^n]: Note.",
+    ),
+    "notes.md": concept("Notes", 'No heading.\n\n[Two](two.md "embed")'),
     "way/first.md": concept(
       "First",
       '[Second](second.md), [its part](second.md#part), [Plain](../plain.md).\n\n[Aside](aside.md "embed")',
@@ -73,6 +92,15 @@ const BUNDLES: Record<string, Record<string, string>> = {
     "valve.md": concept("Valve", "A valve."),
   },
 };
+
+// The library of the application is not configured here; every bundle of the index is in it.
+vi.mock("../src/lib/load", async () => {
+  const { getBundle } = await import("@okfmono/okf-index/read");
+  return {
+    loadLibrary: async () => ({}),
+    bundleOf: (_: unknown, slug: string) => getBundle(slug),
+  };
+});
 
 describe("a page in the reading view", () => {
   let restore: () => void;
@@ -245,5 +273,89 @@ describe("a page in the reading view", () => {
     expect(html).toContain("Renamed</h1>");
     expect(html).not.toContain("Nothing taken in.");
     expect(html).toContain("Whole part.");
+  });
+
+  describe("the reader of a map", () => {
+    const open = async () => (await openMap("shop", "deep"))!;
+    const text = async (id: string) => {
+      const o = await open();
+      const entry = flatEntries(o.entries).find((e) => e.id === id)!;
+      return renderToStaticMarkup(
+        <ConceptText
+          reading={turnTo(o.reading, o.reading.view.byId.get(entry.pageId!)!)}
+          entry={entry}
+          anchors={o.anchors}
+          embeds="resolved"
+          t={en}
+        />,
+      );
+    };
+    /** The headings of a text with their levels, in order. */
+    const headings = (html: string) =>
+      [...html.matchAll(/<h(\d)[^>]*>(.*?)<\/h\d>/g)].map((m) => `${m[1]} ${m[2]}`);
+
+    it("gives each entry its level and an ID of its own", async () => {
+      expect(
+        flatEntries((await open()).entries).map((e) => [e.level, e.title, e.pageId !== null]),
+      ).toEqual([
+        [2, "Part", false],
+        [3, "One", true],
+        [4, "Two", true],
+        [2, "More", false],
+        [3, "One again", true],
+        [3, "Notes", true],
+      ]);
+      const ids = flatEntries((await open()).entries).map((e) => e.id);
+      expect(new Set(ids).size).toBe(ids.length);
+      expect(ids).toContain("entry-one");
+    });
+
+    it("sets the headings of a concept below its entry, whatever level they begin at", async () => {
+      // An embed before the first heading stands below the entry as well.
+      expect(headings(await text("entry-one"))).toEqual([
+        "4 First",
+        "4 Second",
+        "4 Top",
+        "5 Under",
+        "6 First",
+        "6 Second",
+      ]);
+      expect(headings(await text("entry-two"))).toEqual(["5 Start", "6 End", "5 Footnotes"]);
+      expect(headings(await text("entry-notes"))).toEqual(["4 Start", "5 End", "4 Footnotes"]);
+    });
+
+    it("leads a link to a page of the map to its entry, any other to its page", async () => {
+      const html = await text("entry-one");
+      expect(html).toContain('href="#entry-two"');
+      expect(html).toContain('href="#entry-two--end"');
+      expect(html).toContain('href="/read/shop/plain"');
+      expect(await text("entry-two")).toContain('id="entry-two--end"');
+      expect(await text("entry-two")).toContain('href="#entry-two--end"');
+    });
+
+    it("shows the text alone: no trust, notice, description or frame of an embed", async () => {
+      const html = await text("entry-one");
+      expect(html).toContain("Whole part.");
+      expect(html).not.toMatch(
+        /okf-badge|okf-notice|okf-banner|okf-embed__|About one|Open the/,
+      );
+    });
+
+    it("shows the hazards of a concept", async () => {
+      expect(await text("entry-one")).toContain("Keep away.");
+    });
+
+    it("knows no reader for a page that is no map, or a bundle that is hidden", async () => {
+      expect(await openMap("shop", "one")).toBeNull();
+      expect(await openMap("nowhere", "deep")).toBeNull();
+    });
+
+    it("is offered beside the page read along the map, at its place", () => {
+      expect(render("two", "resolved", undefined, "deep")).toContain(
+        'href="/bundles/shop/reader/deep#entry-two"',
+      );
+      expect(render("deep")).toContain('href="/bundles/shop/reader/deep"');
+      expect(render("two")).not.toContain("/reader/");
+    });
   });
 });

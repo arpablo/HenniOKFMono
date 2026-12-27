@@ -3,7 +3,7 @@ type: Reference
 title: Reading a page
 description: "The components that show a page of a bundle. The reading view with its contents and drawer, the panel of a page, the Markdown renderer, the navigation, the head of a page, embeds, safety messages and the image viewer."
 tags: [components, reading, markdown, navigation, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-25T16:10:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-27T15:15:00Z" }
 ---
 
 # The frame of the reading view
@@ -59,12 +59,17 @@ bundle and the application.
 | `warningBlocks` | whether a fenced block `warning` is shown as a safety message |
 | `embed` | a function that sets an embed in, or null to keep the link |
 | `headingShift` | how far headings move down, for a text set in |
+| `footnotesLevel` | the level of the heading over the footnotes, 2 by default |
+| `idPrefix` | what stands before every element ID and the anchors to them, where a page shows several texts |
 | `labels` | `RenderLabels` |
 
 It knows the alerts of GitHub (`ALERT_KINDS`). A link that does not
 resolve gets `okf-link--broken`, an outside link `okf-link--external`. The
 functions `headingId` and `placeId` give the element IDs that comments and
 anchors point to.
+
+**`Heading`** (`heading.tsx`) is a heading of any `level`. HTML ends at
+`h6`, so a deeper one is an `h6` with its level in `aria-level`.
 
 **`ImageViewer`** (`image-viewer.tsx`, client) is rendered once in the
 layout. It finds the images that `OkfMarkdown` writes

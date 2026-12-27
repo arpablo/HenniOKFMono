@@ -64,8 +64,13 @@
 | `src/components/bundle-home.tsx` | `BundleHome`, the start page of a bundle: the path through its folders, the button that features it for the admin, the head beside the cover, the contents as chapters, maps, comments and plugins, and the column with its numbers, search and views |
 | `src/components/feature-toggle.tsx` | `FeatureToggle`, the button of the admin on the start page of a bundle that features it, or one of its maps, on the home page (client) |
 | `src/components/reading-page.tsx` | `ReadingPage` in `ReadingLayout`, with the bar of the bundle (its title leading to its start page, the choice of maps) and its folders above the contents, the type and the tags of a page under its title, one row with every action of the page, and a place for the comments |
+| `src/app/bundles/[slug]/reader/[...route]/{page,actions}.tsx` | the reader of a map and the action that fetches the texts of its concepts: `readConcepts` |
+| `src/components/map-reader.tsx` | `MapReader`, the outline of a map with concepts to open and close (client) |
+| `src/components/map-concept.tsx`, `src/components/concept-text.tsx` | `MapConcept`, one concept read as the visitor may see it, and `ConceptText`, its text below the heading of its entry |
+| `src/lib/open-map.ts` | a map with its bundle, entries and anchors, once per request: `openMap` |
+| `src/lib/map-reader.ts`, `src/lib/reader-entries.ts` | the outline of a map with levels and IDs (`readerEntries`), and its type and list for server and browser (`ReaderEntry`, `INSIDE`, `flatEntries`) |
 | `src/components/embeds.tsx` | `embedder`, which sets the embeds of a page in for the renderer |
-| `src/lib/reading.ts` | what the reading view of a page needs, once per request: the views of its bundles, the sources of its pages, the moment, the concepts it takes in (`Reading`, `prepareReading`, `embeddedText`) |
+| `src/lib/reading.ts` | what the reading view of a page needs, once per request: the views of its bundles, the sources of its pages, the moment, the concepts it takes in (`Reading`, `prepareReading`, `turnTo`, `embeddedText`) |
 | `src/lib/related.ts` | the related pages of a page, up to three of its bundle: as rows for MCP, and as the reading page lists them below the text (`relatedRows`, `relatedPages`, `RELATED_PAGES`) |
 | `src/lib/embed-view.ts` | the view of the embeds a reader chose, from the cookie `okf-embeds` |
 | `src/components/hazards.tsx` | `PageHazards`, the hazards of a concept as boxes above its body |
@@ -86,7 +91,7 @@
 | `scripts/viewer.mjs` | the quick start on one path, a bundle, a directory of bundles, a zip file or a library file (`npm run viewer -- <path>` in the root) |
 | `scripts/check-bundle.mjs` | the check of bundles from the command line (`npm run check-bundle -- <path>` in the root) |
 | `test/app.test.ts`, `test/welcome.test.ts` | Vitest; the examples of the trust demonstration give their tiers |
-| `e2e/library.spec.ts`, `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/ratings.spec.ts`, `e2e/styles.spec.ts`, `e2e/sources.spec.ts`, `e2e/git-source.spec.ts` (a Git source with a token, from its creation to its removal) with `e2e/git-host.ts` (`startGitHost`), `e2e/service-source.spec.ts` (a web service with a token, from its creation over the release of its bundle to its removal), `e2e/folders.spec.ts`, `e2e/extensions.spec.ts`, `e2e/guests.spec.ts`, `e2e/visibility.spec.ts` (the levels of a bundle for a guest, a user, an agent over MCP and the admin), `e2e/welcome.spec.ts`, `e2e/search-results.spec.ts` (the order of a hit, the line of the filters, the way back from a hit), `e2e/library/`, `e2e/welcome-seen.json` (the cookie of the first visit, for every test) | Playwright with axe, and the library they read |
+| `e2e/library.spec.ts`, `e2e/map-reader.spec.ts` (the reader of a map), `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/ratings.spec.ts`, `e2e/styles.spec.ts`, `e2e/sources.spec.ts`, `e2e/git-source.spec.ts` (a Git source with a token, from its creation to its removal) with `e2e/git-host.ts` (`startGitHost`), `e2e/service-source.spec.ts` (a web service with a token, from its creation over the release of its bundle to its removal), `e2e/folders.spec.ts`, `e2e/extensions.spec.ts`, `e2e/guests.spec.ts`, `e2e/visibility.spec.ts` (the levels of a bundle for a guest, a user, an agent over MCP and the admin), `e2e/welcome.spec.ts`, `e2e/search-results.spec.ts` (the order of a hit, the line of the filters, the way back from a hit), `e2e/library/`, `e2e/welcome-seen.json` (the cookie of the first visit, for every test) | Playwright with axe, and the library they read |
 
 ## Reader interface additions (2026-12-13)
 

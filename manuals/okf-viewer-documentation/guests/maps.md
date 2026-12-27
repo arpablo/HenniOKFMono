@@ -3,7 +3,7 @@ type: Guide
 title: Maps
 description: Reading a bundle along a path of its own, such as the first cup of espresso.
 tags: [guests, maps, extensions]
-generated: { by: claude-code/2.1.358, at: "2026-12-27T14:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-27T15:30:00Z" }
 ---
 
 # Another way through a bundle
@@ -31,6 +31,28 @@ any other page leaves the map, and the contents show the folders again.
 
 To leave the map yourself, choose the name of the bundle above the title. Its
 start page leads to the folders and to every map.
+
+# A map as one text
+
+The **reader** shows a whole map on one page. Its outline fills the page, and
+every concept opens and closes in its place when you click its title. **Open
+all** turns the map into one long text, and **Close all** leads back to the
+outline.
+
+There are two ways in. On the start page of the bundle, **Read as one text**
+stands below the card of each map. While you read along a map, the button with
+the same name stands below the title and opens the map at the page you are on.
+**Page by page** leads back.
+
+The headings keep their order. The entries of the map follow its title by
+their depth, and the headings inside a concept continue below its entry. A
+screen reader can jump through the map by them.
+
+The reader shows the text alone, with its pictures and safety messages. Badges,
+sources, details, comments and ratings stay on the page of each concept.
+
+A link to a page of the same map opens that concept in the reader. When you
+come back from another page, the same concepts are open.
 
 # A map on the start page of the library
 

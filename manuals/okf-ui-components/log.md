@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-27
+* **Update**: [Reading a page](reading.md) describes `Heading` and the fields `idPrefix` and `footnotesLevel` of `RenderContext`. [Components of the viewer](viewer-components.md) describes the reader of a map with `MapReader` and `ConceptText`.
 * **Update**: [Components of the viewer](viewer-components.md) says how `Panorama` and `FeatureToggle` take a map.
 * **Update**: [Style variants](style-variants.md) describes the standard pictures of Rhino for folders and bundles.
 * **Update**: [Accounts and settings](accounts-and-settings.md) describes the list of `SourceManager` with its details behind a click and the buttons for a new source.

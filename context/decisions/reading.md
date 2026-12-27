@@ -99,6 +99,12 @@ On 2026-12-06:
     user: the section before "Contents" can go. The title of the bundle
     with its link and "Contents by" are removed. The breadcrumb leads to
     the bundle, and the cards of the maps on its start page open a map.
+158. **A reader for maps** (2026-12-27). The user wants a "Reader" beside the
+     present view of a map. The outline of the map stands in the main view,
+     single concepts open and close inline, and the levels of the headings
+     are right. Determination LF.
+159. **The reader shows the text alone** (2026-12-27). The user: only the
+     pure text, no provenance, comments, ratings and the like.
 
 ## Determined by Claude, confirmed
 
@@ -294,3 +300,19 @@ On 2026-12-08, confirmed with decision 47:
   is then out of view, it comes to the middle. The same runs when the
   drawer opens. Once the reader scrolls the contents himself, they stay
   where he put them until the next page.
+- **LF. How the reader of a map works** (decision 158, 2026-12-27,
+  unconfirmed). It has an address of its own,
+  `/bundles/<slug>/reader/<map>`, without the contents on the left, since
+  the outline is the page. The title is level 1, the entries begin at 2, and
+  the highest heading inside a concept stands one below its entry. Beyond
+  level 6 an `h6` carries `aria-level`. A gap an author leaves between two
+  headings of a page stays. All concepts are closed at first. A server action
+  fetches a text when it is opened, eight at a time for "Open all", so that a
+  map of a hundred pages opens at once. After decision 159 a text is the
+  body alone. Badges, the notices of staleness and lifecycle, the description
+  and the link to the page are gone, and an embed stands in the text without
+  its frame. Safety messages stay, since they are content. A page without a
+  body shows its description. A link to a page of the map opens its entry. The open concepts
+  are kept for the tab (`sessionStorage`). The ways in are a link below the
+  card of the map and a button in the row of actions of a page read along the
+  map. The card and the map in focus still open the first page.

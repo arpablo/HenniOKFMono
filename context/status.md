@@ -65,6 +65,7 @@ topic, and its row at the top of the list below.
 
 | Date | Entry | File |
 | --- | --- | --- |
+| 2026-12-27 | a reader for maps | [reading](status/reading.md) |
 | 2026-12-27 | a map in focus on the start page | [look](status/look.md) |
 | 2026-12-27 | standard pictures for folders and bundles in Rhino | [look](status/look.md) |
 | 2026-12-27 | the fourth layout, Cortex | [look](status/look.md) |

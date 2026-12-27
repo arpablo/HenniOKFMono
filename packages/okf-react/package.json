@@ -26,6 +26,7 @@
     "./graph-parts": "./src/graph-parts.tsx",
     "./graph-view": "./src/graph-view.tsx",
     "./head-line": "./src/head-line.tsx",
+    "./heading": "./src/heading.tsx",
     "./header-menu": "./src/header-menu.tsx",
     "./i18n": "./src/i18n.ts",
     "./icons": "./src/icons.tsx",
