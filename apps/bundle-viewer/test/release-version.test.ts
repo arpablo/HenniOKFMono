@@ -26,7 +26,10 @@ const git = (...args: string[]) =>
 beforeEach(() => {
   directory = fs.mkdtempSync(path.join(os.tmpdir(), "okf-version-"));
   fs.copyFileSync(path.join(APP, "version.txt"), path.join(directory, "version.txt"));
-  fs.writeFileSync(path.join(directory, ".gitattributes"), "version.txt export-subst\n");
+  fs.writeFileSync(
+    path.join(directory, ".gitattributes"),
+    "version.txt text eol=lf export-subst\n",
+  );
   git("init", "-q");
   git("add", ".");
   git("commit", "-qm", "one");

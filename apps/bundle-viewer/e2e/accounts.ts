@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
-import { type Page, expect } from "@playwright/test";
+import { type Locator, type Page, expect } from "@playwright/test";
 
 /**
  * What the browser tests of accounts share. The setup (`accounts.setup.ts`)
@@ -47,9 +47,23 @@ export function agentKey(): string {
   return fs.readFileSync(KEY, "utf8").trim();
 }
 
+/**
+ * Waits until React has taken over an element that the server rendered.
+ * Before that a click on the button of a form sends the form itself, which
+ * loads the page anew. WebKit is slow enough for a test to come first.
+ */
+export async function hydrated(element: Locator) {
+  await expect
+    .poll(() =>
+      element.evaluate((e) => Object.keys(e).some((key) => key.startsWith("__reactProps$"))),
+    )
+    .toBe(true);
+}
+
 export async function signIn(page: Page, username: string, from = "/sign-in") {
   await page.goto(from);
   const form = page.getByRole("form", { name: "Sign in" });
+  await hydrated(form);
   await form.getByLabel("Username").fill(username);
   await form.getByLabel("Password").fill(PASSWORD);
   await form.getByRole("button", { name: "Sign in", exact: true }).click();

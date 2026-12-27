@@ -22,6 +22,12 @@
   is 0 as well, so a comparison of the two always holds there and tests
   nothing. Measure the block around it.
 - **WebKit breaks off `page.goto()` while `router.refresh()` still runs.**
+- **A test can come before the hydration** (2026-12-27). `page.goto()` ends
+  at the load event, and React may take over the page later. Until then a
+  click on a form sends the form itself, a key opens nothing, and a changed
+  `data-style` changes no picture. Three tests failed that way in WebKit at
+  the release of 0.3.0. Wait with `hydrated()` of `e2e/accounts.ts`, or for
+  what the page shows only afterwards.
 
 ## Browser checks for settings (2026-12-13)
 

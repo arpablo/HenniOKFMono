@@ -138,7 +138,7 @@ function isPicture(file: string): boolean {
 /** Every fault of the pictures of a layout: missing, unused, too large, not what they say. */
 function pictureFaults(folder: string, manifest: LayoutManifest): string[] {
   const directory = path.join(folder, PICTURES);
-  const there = fs.existsSync(directory) ? fs.readdirSync(directory) : [];
+  const there = fs.existsSync(directory) ? fs.readdirSync(directory).sort() : [];
   const named = new Set(
     Object.values(manifest.images ?? {}).flatMap((picture) => (picture ? [picture.file] : [])),
   );
@@ -168,7 +168,7 @@ function pictureFaults(folder: string, manifest: LayoutManifest): string[] {
 /** Every fault of the fonts of a layout: missing, unused, too large, no WOFF2. */
 function fontFaults(folder: string, manifest: LayoutManifest): string[] {
   const directory = path.join(folder, FONTS);
-  const there = fs.existsSync(directory) ? fs.readdirSync(directory) : [];
+  const there = fs.existsSync(directory) ? fs.readdirSync(directory).sort() : [];
   const own = Object.values(manifest.ownFonts ?? {});
   const fonts = new Set(own.flatMap(({ files }) => files.map(({ file }) => file)));
   const named = new Set([...fonts, ...own.map(({ license }) => license)]);

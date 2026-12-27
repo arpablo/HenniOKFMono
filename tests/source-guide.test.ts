@@ -1,4 +1,5 @@
 import { type ChildProcess, spawn, spawnSync } from "node:child_process";
+import { once } from "node:events";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,8 +19,16 @@ const REPOSITORY = fileURLToPath(new URL("..", import.meta.url));
 const GUIDE = path.join(REPOSITORY, "manuals/connect-knowledge-sources");
 
 const running: ChildProcess[] = [];
-afterEach(() => {
-  for (const child of running.splice(0)) child.kill();
+afterEach(async () => {
+  // Windows removes no directory in which a process still runs.
+  await Promise.all(
+    running.splice(0).map((child) => {
+      if (child.exitCode !== null || child.signalCode !== null) return;
+      const ended = once(child, "exit");
+      child.kill();
+      return ended;
+    }),
+  );
   cleanUp();
 });
 
