@@ -1,3 +1,4 @@
+import { KeptDetails } from "./kept-details";
 import type { OkfLabels } from "./labels-en";
 
 /**
@@ -16,7 +17,7 @@ export function AllFrontMatter({
   note?: string;
 }) {
   return (
-    <details className="okf-panel okf-front-matter">
+    <KeptDetails fold="front-matter" className="okf-panel okf-front-matter">
       <summary>
         <h2 className="okf-panel__title">{t.reading.allFrontMatter}</h2>
       </summary>
@@ -33,6 +34,6 @@ export function AllFrontMatter({
           </>
         )}
       </div>
-    </details>
+    </KeptDetails>
   );
 }

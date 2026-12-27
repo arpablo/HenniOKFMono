@@ -4,6 +4,7 @@ import type { ConceptCopies, ConceptPlace, PageRelation } from "@okfmono/okf-ind
 import type { PageScp } from "@okfmono/okf-index/read";
 import { fill } from "./fill";
 import { format } from "./i18n";
+import { KeptDetails } from "./kept-details";
 import type { OkfLabels } from "./labels-en";
 
 /** The element ID of a place of the panel for the comment mode; `parts` say what it is. */
@@ -212,7 +213,7 @@ export function ConceptPanel({
           </div>
         ))}
       </dl>
-      <details className="mt-3">
+      <KeptDetails fold="concept-technical" className="mt-3">
         <summary className="cursor-pointer text-sm font-medium">{c.technical}</summary>
         <dl
           className="okf-concept__fields"
@@ -255,7 +256,7 @@ export function ConceptPanel({
             </dd>
           </div>
         </dl>
-      </details>
+      </KeptDetails>
     </section>
   );
 }

@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-27
+* **Update**: the panel Page details shows the same on the previous and the next page, with the parts unfolded and the place scrolled to. [Finding and reading](guests/reading.md) says so.
 * **Update**: a photo inside an SVG file shows also when the file is opened on its own, and an admin can switch that off. [Extensions](admins/extensions.md) says when that makes sense, and [Settings](getting-started/settings.md) names the switch.
 * **Update**: ratings and related pages have a switch in Viewer Configuration, beside the five extensions. [Extensions](admins/extensions.md), [Ratings and favorites](users/ratings-and-favorites.md), [Finding and reading](guests/reading.md), [The tools](agents/tools.md), [The semantic search](agents/semantic-search.md) and [Settings](getting-started/settings.md) say so.
 * **Update**: the reader of a map no longer opens index pages. [Maps](guests/maps.md) says so.

@@ -45,6 +45,85 @@ test("the current page stays in view in the contents", async ({ page }) => {
   await page.getByRole("button", { name: "Contents" }).click();
   await expect(page.locator('#reading-toc [aria-current="page"]')).toBeInViewport({ ratio: 1 });
 });
+test("the panel shows the same on the previous and the next page", async ({ page }) => {
+  const read = "/bundles/okf-acme-retail/read";
+  // Pinned, low enough that its details scroll.
+  await page.setViewportSize({ width: 1600, height: 500 });
+  await page.goto(`${read}/metrics/revenue`);
+  await page.getByRole("button", { name: "Page details" }).click();
+  await page.getByRole("button", { name: "Pin" }).click();
+  const column = page.locator('[data-page-panel-mode="pinned"] aside');
+  const provenance = column.locator("#okf-provenance");
+  const frontMatter = column.locator(".okf-front-matter");
+  await provenance.locator("summary").click();
+  await frontMatter.locator("summary").click();
+  // The front matter at the upper edge, whatever stands above it.
+  const fromTop = () =>
+    frontMatter.evaluate(
+      (el) => el.getBoundingClientRect().top - el.closest("aside")!.getBoundingClientRect().top,
+    );
+  await column.evaluate((aside) => {
+    const el = aside.querySelector(".okf-front-matter")!;
+    aside.scrollTop += el.getBoundingClientRect().top - aside.getBoundingClientRect().top + 20;
+  });
+  const before = await fromTop();
+  const first = page.url();
+  for (const way of ["next", "prev"]) {
+    const from = page.url();
+    await page.locator(`.okf-neighbour[rel="${way}"]`).click();
+    await expect(page).not.toHaveURL(from);
+    await expect(provenance).toHaveAttribute("open", "");
+    await expect(frontMatter).toHaveAttribute("open", "");
+    await expect.poll(fromTop).toBeCloseTo(before, 0);
+  }
+  expect(page.url()).toBe(first);
+  // What is folded again stays folded.
+  await provenance.locator("summary").click();
+  await expect(provenance).not.toHaveAttribute("open");
+  await page.locator('.okf-neighbour[rel="next"]').click();
+  await expect(page).not.toHaveURL(first);
+  await expect(frontMatter).toHaveAttribute("open", "");
+  await expect(provenance).not.toHaveAttribute("open");
+  // The graph keeps its two steps and its list.
+  await column.getByRole("tab", { name: "Graph" }).click();
+  await column.getByLabel("Two steps").check();
+  await column.locator(".okf-graph-list summary").click();
+  await page.locator('.okf-neighbour[rel="prev"]').click();
+  await expect(page).toHaveURL(first);
+  await expect(column.getByLabel("Two steps")).toBeChecked();
+  await expect(column.locator(".okf-graph-list")).toHaveAttribute("open", "");
+});
+test("the panel over the page stays open on the next page, on a phone it closes", async ({
+  page,
+}) => {
+  const setup = READ + "/guide/setup";
+  await page.goto(setup);
+  await page.locator(".okf-content").getByRole("link", { name: "care for the lamp" }).click();
+  await expect(page).toHaveURL(new RegExp(`${care}$`));
+  const panel = page.getByRole("dialog", { name: "Page details" });
+  await page.getByRole("button", { name: "Page details" }).click();
+  await panel.locator("#okf-provenance summary").click();
+  // The browser reports the unfolding a frame later, sooner than a reader can go back.
+  await page.evaluate(
+    () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
+  );
+  await page.goBack();
+  await expect(page).toHaveURL(new RegExp(`${setup}$`));
+  await expect(panel).toBeVisible();
+  await expect(panel.locator("#okf-provenance")).toHaveAttribute("open", "");
+  // Closed, it stays closed, and opens as it was.
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeHidden();
+  await page.goForward();
+  await expect(page).toHaveURL(new RegExp(`${care}$`));
+  await expect(panel).toBeHidden();
+  await page.setViewportSize({ width: 390, height: 700 });
+  await page.getByRole("button", { name: "Page details" }).click();
+  await expect(panel.locator("#okf-provenance")).toHaveAttribute("open", "");
+  await page.goBack();
+  await expect(page).toHaveURL(new RegExp(`${setup}$`));
+  await expect(panel).toBeHidden();
+});
 test("on a narrow screen the header and the reading bar leave on the way down", async ({
   page,
 }) => {

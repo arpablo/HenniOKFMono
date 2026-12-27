@@ -114,6 +114,9 @@ On 2026-12-06:
      LH.
 163. **The reader shows no index pages** (2026-12-27). The user: index
      pages can go from the reader. Determination LI.
+166. **Page details show the same on the previous and the next page**
+   (2026-12-27). The user: whatever was on show in the details of a page is
+   on show again when paging forward or back.
 
 ## Determined by Claude, confirmed
 
@@ -342,3 +345,13 @@ On 2026-12-08, confirmed with decision 47:
   any it is left out, and so is a group that has nothing left. A link to an
   index page of a group leads to its heading, a link to one that is left out
   to its page. The contents along a map keep the index pages.
+- **LL. What Page details keep from page to page** (decision 166,
+  2026-12-27, unconfirmed). Kept are the unfolded parts by name, whether or
+  not the next page has the part, the view, the two steps, the legend and
+  the list of the graph, and the place scrolled to, as the part at the upper
+  edge, since the parts above it differ in length. Over the page the open
+  panel stays open on the next page from 64rem on, which changes EM. Below
+  that it covers the page, so moving on closes it, and it opens as it was.
+  A panel that was closed stays closed. The state lasts until the next load
+  of the page, only the pin is kept in `localStorage`. A thread of comments
+  belongs to its page and is not taken along.

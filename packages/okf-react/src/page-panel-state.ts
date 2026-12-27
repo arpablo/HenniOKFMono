@@ -4,11 +4,13 @@ import { useSyncExternalStore } from "react";
 
 /**
  * The state of the panel of a page (`page-panel.tsx`): whether it is open,
- * which view it shows, and whether it is pinned as a column. Open holds
- * for the address it was set at, so that moving to another page closes
- * the panel over the page. The view is kept from page to page: who follows
- * a link in the graph sees the graph of the next page. Pinned stands in
- * `localStorage`, so that the browser remembers it.
+ * which view it shows, and whether it is pinned as a column. What a reader
+ * has on show is kept from page to page: the view, the parts he unfolded
+ * (`usePagePanelFold`), the place he scrolled to, and on a wide enough
+ * screen the open panel itself (`enterPagePanel`). Open holds for one
+ * address, so a page reached by another way than from a page with the open
+ * panel starts without it. Pinned stands in `localStorage`, so that the
+ * browser remembers it, the rest lasts until the next load.
  *
  * A thread of comments can stand in the panel for a while (`openThread`):
  * it takes the place of the views, which come back as they were when it
@@ -24,20 +26,48 @@ export type PagePanelState = {
   pinned: boolean;
   /** The thread shown in the panel: its place on the page and its address, or null. */
   thread: { place: string; at: string; wasOpen: boolean } | null;
+  /** The parts of the panel the reader folded or unfolded, by name. */
+  folds: Readonly<Record<string, boolean>>;
 };
 
 const KEY = "okf:page-panel-pinned";
 const EVENT = "okf:page-panel";
-const INITIAL: PagePanelState = { openAt: null, view: "details", pinned: false, thread: null };
+const INITIAL: PagePanelState = {
+  openAt: null,
+  view: "details",
+  pinned: false,
+  thread: null,
+  folds: {},
+};
 
 let state: PagePanelState = INITIAL;
 let loaded = false;
 /** The address of the page the panel stands on, as the panel gives it. */
 let here = "";
 
-/** Called by the panel with the address of its page. */
-export function setPagePanelPlace(at: string): void {
+/** The page whose panel is mounted, or null on a page without one. */
+let mounted: string | null = null;
+
+/**
+ * Called by the panel with the address of its page, before it is painted.
+ * With `keepOpen`, a panel that was open on the page before is open here
+ * too. A thread belongs to its page and is not taken along. Returns what to
+ * call when the panel goes.
+ */
+export function enterPagePanel(at: string, keepOpen: boolean): () => void {
+  const from = mounted;
   here = at;
+  mounted = at;
+  const s = read();
+  if (keepOpen && from !== null && from !== at && s.openAt === from) {
+    if (!s.thread || s.thread.wasOpen) change({ openAt: at, thread: null });
+  }
+  return () => {
+    // The panel of the next page comes in the same step, or there is none.
+    queueMicrotask(() => {
+      if (mounted === at && !document.querySelector(PAGE_PANEL_SELECTOR)) mounted = null;
+    });
+  };
 }
 
 function subscribe(notify: () => void): () => void {
@@ -100,6 +130,62 @@ export function pagePanelPlace(): string {
 
 export function showPagePanelView(view: PagePanelView): void {
   change({ view, thread: null });
+}
+
+/** Whether a part of the panel is unfolded, on this page as on the one before. */
+export function usePagePanelFold(name: string): boolean {
+  return usePagePanel().folds[name] ?? false;
+}
+
+export function setPagePanelFold(name: string, open: boolean): void {
+  const { folds } = read();
+  if ((folds[name] ?? false) !== open) change({ folds: { ...folds, [name]: open } });
+}
+
+/**
+ * Where the reader scrolled the details to: the part at the upper edge and
+ * how far it is scrolled past, since the parts above it differ in length from
+ * page to page. `placed` is where `restorePagePanelScroll` put the panel, which
+ * on a short page is less far than the place to keep.
+ */
+let scrolled: { part: string | null; past: number; top: number } | null = null;
+let placed: number | null = null;
+
+/** The parts of the details with their names, such as `okf-provenance`. */
+function partsOf(details: Element): { name: string | null; el: Element }[] {
+  return [...details.children].map((el) => ({
+    name: [...el.classList].find((c) => c.startsWith("okf-") && c !== "okf-panel") ?? null,
+    el,
+  }));
+}
+
+export function keepPagePanelScroll(panel: HTMLElement, details: Element): void {
+  if (panel.scrollTop === placed) return;
+  placed = null;
+  if (panel.scrollTop === 0) {
+    scrolled = null;
+    return;
+  }
+  const edge = panel.getBoundingClientRect().top;
+  const part = partsOf(details).find((p) => p.el.getBoundingClientRect().bottom > edge);
+  scrolled = {
+    part: part?.name ?? null,
+    past: part ? edge - part.el.getBoundingClientRect().top : 0,
+    top: panel.scrollTop,
+  };
+}
+
+export function restorePagePanelScroll(panel: HTMLElement, details: Element): void {
+  if (!scrolled) return;
+  const { part, past, top } = scrolled;
+  const el = part === null ? null : partsOf(details).find((p) => p.name === part)?.el;
+  panel.scrollTop = el
+    ? panel.scrollTop +
+      el.getBoundingClientRect().top -
+      panel.getBoundingClientRect().top +
+      past
+    : top;
+  placed = panel.scrollTop;
 }
 
 export function pinPagePanel(pinned: boolean): void {

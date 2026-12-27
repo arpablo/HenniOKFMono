@@ -3,7 +3,7 @@ type: Guide
 title: Finding and reading
 description: The start page, folders, the start page of a bundle, a page with its panel, the phone and the two languages.
 tags: [guests, reading, start-page, folders, page-details]
-generated: { by: claude-code/2.1.358, at: "2026-12-27T16:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-27T22:00:00Z" }
 ---
 
 # The start page
@@ -90,9 +90,12 @@ Here is where you spend most of your time.
 
 ![The panel Page details with its view Details](../images/page-panel.png)
 
-The panel opens on **Details** and then keeps the view you chose. Follow
-the graph from page to page, and you see the graph of each next page. A
-footnote that cites a source, or the trust badge, opens the panel at the
+The panel opens on **Details** and then keeps what you chose to see. Go to
+the previous or the next page, and it shows the same view, the same parts
+unfolded and the same place you scrolled to. Follow the graph from page to
+page, and you see the graph of each next page. An open panel stays open on
+the next page, except on a narrow screen such as a phone, where it covers
+the text. A footnote that cites a source, or the trust badge, opens the panel at the
 right place. On a wide screen **Pin** turns it into a column beside the
 text.
 

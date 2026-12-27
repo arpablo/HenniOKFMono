@@ -6,11 +6,13 @@ import {
   degreesOf,
 } from "@okfmono/okf-index/graph-model";
 import { format } from "./i18n";
+import { KeptDetails } from "./kept-details";
 import type { OkfLabels } from "./labels-en";
 
 /**
  * The parts beside a drawing: the legend of the colours and the list of the
- * pages, each a `<details>` closed at first. They hold no state, so the
+ * pages, each a `<details>` closed at first. With `fold`, a name, they stay
+ * as the reader left them from page to page. They hold no state, so the
  * server renders them under a graph of a bundle and the local graph renders
  * them in the browser. The list is the graph for a reader without a canvas:
  * every page with its links out and in.
@@ -21,15 +23,23 @@ function Swatch({ slot }: { slot: string }) {
 }
 
 /** The colours by type: one row per colour, the shared last colour with its types. */
-export function GraphLegend({ types, t }: { types: GraphType[]; t: Pick<OkfLabels, "graph"> }) {
+export function GraphLegend({
+  types,
+  fold,
+  t,
+}: {
+  types: GraphType[];
+  fold?: string;
+  t: Pick<OkfLabels, "graph">;
+}) {
   const own = types.filter((x) => x.type !== null && x.slot !== `${TYPE_COLOURS}`);
   const others = types.filter((x) => x.type !== null && x.slot === `${TYPE_COLOURS}`);
   const none = types.find((x) => x.type === null);
   // With exactly ten types the tenth keeps its own name.
   const shared = others.length > 1;
   if (types.length === 0) return null;
-  return (
-    <details className="okf-graph-legend">
+  const parts = (
+    <>
       <summary className="okf-graph-legend__summary">{t.graph.legend}</summary>
       <ul className="okf-graph-legend__list">
         {[...own, ...(shared ? [] : others)].map((x) => (
@@ -63,7 +73,14 @@ export function GraphLegend({ types, t }: { types: GraphType[]; t: Pick<OkfLabel
           </li>
         )}
       </ul>
-    </details>
+    </>
+  );
+  return fold ? (
+    <KeptDetails fold={fold} className="okf-graph-legend">
+      {parts}
+    </KeptDetails>
+  ) : (
+    <details className="okf-graph-legend">{parts}</details>
   );
 }
 
@@ -73,6 +90,7 @@ export function GraphList({
   open = false,
   query = "",
   onOpenChange,
+  fold,
   t,
 }: {
   data: GraphData;
@@ -80,6 +98,7 @@ export function GraphList({
   open?: boolean;
   query?: string;
   onOpenChange?: (open: boolean) => void;
+  fold?: string;
   t: Pick<OkfLabels, "graph">;
 }) {
   const G = t.graph;
@@ -88,12 +107,8 @@ export function GraphList({
   const rows = data.nodes
     .filter((n) => n.title.toLowerCase().includes(term))
     .sort((a, b) => a.title.localeCompare(b.title, "en"));
-  return (
-    <details
-      className="okf-graph-list"
-      open={open}
-      onToggle={onOpenChange ? (e) => onOpenChange(e.currentTarget.open) : undefined}
-    >
+  const parts = (
+    <>
       <summary className="okf-graph-list__summary">
         {open && onOpenChange ? G.drawing : G.list}{" "}
         <span className="okf-graph-list__count">
@@ -142,6 +157,19 @@ export function GraphList({
           </tbody>
         </table>
       </div>
+    </>
+  );
+  return fold ? (
+    <KeptDetails fold={fold} className="okf-graph-list">
+      {parts}
+    </KeptDetails>
+  ) : (
+    <details
+      className="okf-graph-list"
+      open={open}
+      onToggle={onOpenChange ? (e) => onOpenChange(e.currentTarget.open) : undefined}
+    >
+      {parts}
     </details>
   );
 }

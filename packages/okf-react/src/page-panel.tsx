@@ -1,15 +1,17 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import {
   closePagePanel,
   closeThread,
+  enterPagePanel,
+  keepPagePanelScroll,
   openPagePanel,
   pinPagePanel,
+  restorePagePanelScroll,
   revealElement,
-  setPagePanelPlace,
   showPagePanelView,
   threadAt,
   usePagePanel,
@@ -25,7 +27,10 @@ import { SpeechIcon } from "./icons";
  * view chosen from page to page, so that who follows a link in the graph
  * sees the graph of the next page; the graph is a small view, drawn only
  * while it is chosen. Not pinned, it lays over the page from the right and
- * leaves the reading position as it was; moving to another page closes it.
+ * leaves the reading position as it was. Open, it stays open on the next page
+ * from `PAGE_PANEL_STAYS` on; on a phone, where it covers the page, moving to
+ * another page closes it. The parts unfolded in it and the place scrolled to
+ * are kept from page to page.
  * On wide screens (`PAGE_PANEL_WIDE`) it can be pinned and then stands as a
  * column beside the text.
  *
@@ -36,6 +41,12 @@ import { SpeechIcon } from "./icons";
 
 /** From this width on the panel can be pinned as a column; the text keeps its width beside it. */
 export const PAGE_PANEL_WIDE = "(min-width: 90rem)";
+
+/** From this width on the open panel leaves room for the page and stays open on the next one. */
+export const PAGE_PANEL_STAYS = "(min-width: 64rem)";
+
+// The server does not run layout effects and would warn about them.
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /** The words of the panel. Strings, because they go from the server to the browser. */
 export interface PagePanelLabels {
@@ -146,11 +157,22 @@ export function PagePanel({
   const view = state.view;
   const thread = threadAt(state, pathname);
   const panelRef = useRef<HTMLElement>(null);
+  const detailsRef = useRef<HTMLDivElement>(null);
   const opener = useRef<Element | null>(null);
 
-  useEffect(() => {
-    setPagePanelPlace(pathname);
-  }, [pathname]);
+  // A pinned panel needs no opening, and unpinned later it closes.
+  useIsomorphicLayoutEffect(
+    () => enterPagePanel(pathname, !docked && window.matchMedia(PAGE_PANEL_STAYS).matches),
+    [pathname],
+  );
+
+  // The details come back at the place they were scrolled to, on this page and the next.
+  const showsDetails = (docked || open) && view === "details" && thread === null;
+  useIsomorphicLayoutEffect(() => {
+    if (showsDetails && panelRef.current && detailsRef.current) {
+      restorePagePanelScroll(panelRef.current, detailsRef.current);
+    }
+  }, [showsDetails, pathname, docked]);
 
   // Over the page: the focus moves in, closing gives the focus back.
   useEffect(() => {
@@ -226,6 +248,11 @@ export function PagePanel({
         aria-modal={overlay ? true : undefined}
         aria-label={thread !== null ? labels.thread : labels.open}
         style={column}
+        onScroll={(e) => {
+          if (showsDetails && detailsRef.current) {
+            keepPagePanelScroll(e.currentTarget, detailsRef.current);
+          }
+        }}
         className={
           docked
             ? "okf-page-panel okf-page-panel--pinned sticky w-80 shrink-0 self-start overflow-y-auto overscroll-contain outline-none"
@@ -296,6 +323,7 @@ export function PagePanel({
         <div
           role="tabpanel"
           id="okf-page-panel-details"
+          ref={detailsRef}
           aria-labelledby="okf-page-panel-tab-details"
           hidden={view !== "details" || thread !== null}
           className="okf-page-panel__details"
