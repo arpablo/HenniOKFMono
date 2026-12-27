@@ -1,6 +1,54 @@
 /* Written by `npm run layouts` from the folders under `layouts/`. Do not edit. */
+@import "../../layouts/cortex/layout.css";
 @import "../../layouts/playful/layout.css";
 @import "../../layouts/rhino/layout.css";
+
+/* Cortex */
+[data-style="cortex"] {
+  --color-okf-canvas: #fbf6ef;
+  --color-okf-surface: #f2e8dd;
+  --color-okf-line: #d9cbbb;
+  --color-okf-ink: #222c38;
+  --color-okf-text: #3b4551;
+  --color-okf-muted: #5c6068;
+  --color-okf-faint: #8d8880;
+  --color-okf-accent: #a0452b;
+  --color-okf-accent-hover: #80351f;
+  --color-okf-accent-soft: #f9dfd3;
+  --color-okf-code: #222c38;
+  --color-okf-code-ink: #f2e8dd;
+  --color-okf-human: #2c6650;
+  --color-okf-machine: #33566f;
+  --color-okf-unverified: #5c6068;
+  --color-okf-lifecycle: #7a5210;
+  --color-okf-error: #a3271f;
+  --color-okf-warning: #7a5210;
+  --color-okf-info: #5c6068;
+  --color-okf-header: var(--color-okf-canvas);
+  --color-okf-header-ink: var(--color-okf-ink);
+  --color-okf-header-muted: var(--color-okf-muted);
+  --color-okf-header-accent: var(--color-okf-accent);
+  --color-okf-cortex-coral: #e79a7c;
+  --color-okf-cortex-blush: #f3c4b0;
+  --color-okf-cortex-sand: #d1c4b5;
+  --color-okf-cortex-mist: #c3ccd1;
+  --color-okf-cortex-slate: #2b3745;
+  --color-okf-cortex-paper: #fffdf9;
+  --font-okf-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-okf-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-okf-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --radius-okf-sm: 0.3125rem;
+  --radius-okf: 0.5625rem;
+  --radius-okf-lg: 0.875rem;
+  --leading-okf-body: 1.65;
+  --container-okf-prose: 46rem;
+  --okf-frame-width: 1px;
+  --okf-frame-color: #2b3745;
+  --okf-frame-mat: 10px;
+  --okf-frame-mat-color: #fffdf9;
+  --okf-frame-radius: 14px;
+  --okf-frame-shadow: none;
+}
 
 /* Playground */
 [data-style="playful"] {

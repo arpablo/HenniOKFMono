@@ -194,6 +194,7 @@ repository is looked up here.
 | 153 | The guide to knowledge sources serves admins and developers | [documents](decisions/documents.md) |
 | 154 | A converter reads one folder and one branch of a repository | [library](decisions/library.md) |
 | 155 | The page of the sources is a short list | [library](decisions/library.md) |
+| 156 | A fourth layout, Cortex | [look](decisions/look.md) |
 
 ## Determined by Claude, confirmed
 
@@ -496,6 +497,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | LA | How a folder of a repository becomes the source of a converter | [library](decisions/library.md) |
 | LB | How the page of the sources is laid out | [library](decisions/library.md) |
 | LC | The standard pictures of Rhino | [look](decisions/look.md) |
+| LD | How Cortex is laid out | [look](decisions/look.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

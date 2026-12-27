@@ -1,0 +1,172 @@
+{
+  "interface": 1,
+  "id": "cortex",
+  "name": "Cortex",
+  "description": {
+    "en": "A model on a pedestal: warm cream, slate and coral, panels with fine lines on stepped bases, and the brain in its own pictures.",
+    "de": "Wie ein Modell auf dem Podest: warmes Creme, Schiefer und Koralle, Tafeln mit feinen Linien auf Stufen und das Gehirn auf eigenen Bildern."
+  },
+  "credits": "The picture of the start page was given for this layout by the owner of the repository. The others were made after it with the image service Magnific. All are free to be published with the viewer.",
+  "colors": {
+    "canvas": "#fbf6ef",
+    "surface": "#f2e8dd",
+    "line": "#d9cbbb",
+    "ink": "#222c38",
+    "text": "#3b4551",
+    "muted": "#5c6068",
+    "faint": "#8d8880",
+    "accent": "#a0452b",
+    "accentHover": "#80351f",
+    "accentSoft": "#f9dfd3",
+    "code": "#222c38",
+    "codeInk": "#f2e8dd",
+    "human": "#2c6650",
+    "machine": "#33566f",
+    "unverified": "#5c6068",
+    "lifecycle": "#7a5210",
+    "error": "#a3271f",
+    "warning": "#7a5210",
+    "info": "#5c6068"
+  },
+  "ownColors": {
+    "coral": "#e79a7c",
+    "blush": "#f3c4b0",
+    "sand": "#d1c4b5",
+    "mist": "#c3ccd1",
+    "slate": "#2b3745",
+    "paper": "#fffdf9"
+  },
+  "measures": {
+    "radius": {
+      "sm": 5,
+      "md": 9,
+      "lg": 14
+    },
+    "lineHeight": 1.65,
+    "headingWeight": 600
+  },
+  "presets": {
+    "badgeShape": "rounded",
+    "badgeFill": "soft"
+  },
+  "frame": {
+    "around": "tile",
+    "width": 1,
+    "color": "#2b3745",
+    "mat": 10,
+    "matColor": "#fffdf9",
+    "radius": 14,
+    "shadow": "none"
+  },
+  "images": {
+    "mark": {
+      "file": "mark.webp"
+    },
+    "library-head": {
+      "file": "library-head.webp"
+    },
+    "folder-tile": {
+      "file": "folder.webp"
+    },
+    "bundle-tile": {
+      "file": "bundle.webp"
+    },
+    "folder-head": {
+      "file": "folder-head.webp"
+    },
+    "bundle-empty": {
+      "file": "bundle-empty.webp"
+    },
+    "empty": {
+      "file": "empty.webp"
+    },
+    "not-found": {
+      "file": "not-found.webp"
+    },
+    "search-none": {
+      "file": "search-none.webp"
+    },
+    "sign-in": {
+      "file": "sign-in.webp"
+    },
+    "settings-sources": {
+      "file": "sources.webp"
+    },
+    "settings-folders": {
+      "file": "folders.webp"
+    },
+    "settings-users": {
+      "file": "users.webp"
+    },
+    "settings-access": {
+      "file": "access.webp"
+    },
+    "settings-visibility": {
+      "file": "visibility.webp"
+    },
+    "settings-styles": {
+      "file": "styles.webp"
+    },
+    "settings-extensions": {
+      "file": "extensions.webp"
+    },
+    "settings-plugins": {
+      "file": "plugins.webp"
+    },
+    "settings-status": {
+      "file": "status.webp"
+    },
+    "welcome-start": {
+      "file": "start.webp"
+    },
+    "welcome-read": {
+      "file": "read.webp",
+      "alt": {
+        "en": "A brain of coral and cream hovers above an open book on a stepped pedestal",
+        "de": "Ein Gehirn in Koralle und Creme schwebt über einem aufgeschlagenen Buch auf einem Stufenpodest"
+      }
+    },
+    "welcome-trust": {
+      "file": "trust.webp",
+      "alt": {
+        "en": "A stack of blank sheets with a coral seal, a dark stamp beside it",
+        "de": "Ein Stapel leerer Blätter mit einem Siegel in Koralle, daneben ein dunkler Stempel"
+      }
+    },
+    "welcome-find": {
+      "file": "find.webp",
+      "alt": {
+        "en": "A large magnifying glass before a row of books, one coral book stands out in it",
+        "de": "Eine große Lupe vor einer Buchreihe, darin sticht ein Buch in Koralle hervor"
+      }
+    },
+    "welcome-sources": {
+      "file": "sources.webp",
+      "alt": {
+        "en": "Books, a box of drawers and a cube on blocks, joined by tubes with a round hub",
+        "de": "Bücher, ein Kasten mit Schubladen und ein Würfel auf Sockeln, durch Schläuche mit einer runden Mitte verbunden"
+      }
+    },
+    "welcome-agents": {
+      "file": "agents.webp",
+      "alt": {
+        "en": "A small robot reads a book, a cable joins it to the brain on the pedestal beside it",
+        "de": "Ein kleiner Roboter liest ein Buch, ein Kabel verbindet ihn mit dem Gehirn auf dem Podest daneben"
+      }
+    },
+    "welcome-layout": {
+      "file": "styles.webp",
+      "alt": {
+        "en": "A fan of colour samples and a small model of a page on a stepped pedestal",
+        "de": "Ein Fächer aus Farbmustern und das kleine Modell einer Seite auf einem Stufenpodest"
+      }
+    },
+    "welcome-end": {
+      "file": "end.webp",
+      "alt": {
+        "en": "The brain rests on a tall stack of books in cream, coral and slate",
+        "de": "Das Gehirn ruht auf einem hohen Stapel Bücher in Creme, Koralle und Schiefer"
+      }
+    }
+  }
+}

@@ -336,7 +336,7 @@ test.describe("as a user", () => {
   });
 
   test("chooses a layout for itself, which others do not see", async ({ page, browser }) => {
-    // Three variants are shipped; the admin adds one to choose.
+    // Four variants are shipped; the admin adds one to choose.
     const admin = await browser.newContext({ storageState: AS_ADMIN });
     const night = { name: "Night", base: "okf", values: { footer: "Read at night." } };
     expect((await admin.request.put("/api/styles/night", { data: night })).status()).toBe(200);
@@ -351,7 +351,7 @@ test.describe("as a user", () => {
       .click();
     await expect(page).toHaveURL(/\/layout$/);
     await expect(page.locator("h1")).toHaveText("Layout");
-    await expect(page.locator("[data-style-card]")).toHaveCount(4);
+    await expect(page.locator("[data-style-card]")).toHaveCount(5);
     await page.locator('[data-style-card="night"] label').click();
     await page.getByRole("button", { name: /^Use for me/ }).click();
     await expect(page.getByRole("status").first()).toContainText("Your choice");
@@ -705,7 +705,7 @@ test("the sign-in shows the picture of the layout, and fits a phone", async ({ b
   const context = await browser.newContext({ storageState: GUEST });
   const page = await context.newPage();
   const pictures = new Set<string>();
-  for (const style of ["okf", "playful", "rhino"]) {
+  for (const style of ["okf", "playful", "rhino", "cortex"]) {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/sign-in");
     await page.evaluate((s) => document.documentElement.setAttribute("data-style", s), style);
@@ -738,6 +738,6 @@ test("the sign-in shows the picture of the layout, and fits a phone", async ({ b
     await page.setViewportSize({ width: 320, height: 640 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   }
-  expect(pictures.size).toBe(3);
+  expect(pictures.size).toBe(4);
   await context.close();
 });

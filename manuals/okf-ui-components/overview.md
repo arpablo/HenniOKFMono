@@ -3,7 +3,7 @@ type: Guide
 title: Overview
 description: "How the components of the OKF Viewer are organised, how they get their data and their words, which of them run in the browser, and why the viewer has no outside component library."
 tags: [components, architecture, react, overview]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T15:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-27T10:00:00Z" }
 ---
 
 # Two places for components
@@ -110,6 +110,6 @@ classes `okf-*` like any other element.
    `packages/okf-react/src/styles.css`, reading only the tokens `okf`.
    `tests/styles.test.ts` compiles the style sheet.
 5. For a module of the package, add its line to `exports`.
-6. Check it in the shipped variants OKF, Playground and Rhino. The browser tests
+6. Check it in the shipped variants OKF, Playground, Rhino and Cortex. The browser tests
    in `apps/bundle-viewer/e2e/` run axe with the rules of WCAG 2.1 AA on
    every page.
