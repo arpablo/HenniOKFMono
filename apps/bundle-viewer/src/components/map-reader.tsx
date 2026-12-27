@@ -209,15 +209,17 @@ export function MapReader({
 
   return (
     <div onClickCapture={follow}>
-      <p className="mt-4 mb-3 text-right">
-        <button
-          type="button"
-          className="okf-page-panel-button cursor-pointer"
-          onClick={() => (allOpen ? keep(new Set()) : void show(concepts.map((e) => e.id)))}
-        >
-          {allOpen ? labels.collapseAll : labels.expandAll}
-        </button>
-      </p>
+      {concepts.length > 0 && (
+        <p className="mt-4 mb-3 text-right">
+          <button
+            type="button"
+            className="okf-page-panel-button cursor-pointer"
+            onClick={() => (allOpen ? keep(new Set()) : void show(concepts.map((e) => e.id)))}
+          >
+            {allOpen ? labels.collapseAll : labels.expandAll}
+          </button>
+        </p>
+      )}
       <div className="border-t border-okf-line">{list(entries)}</div>
     </div>
   );

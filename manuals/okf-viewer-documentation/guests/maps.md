@@ -3,7 +3,7 @@ type: Guide
 title: Maps
 description: Reading a bundle along a path of its own, such as the first cup of espresso.
 tags: [guests, maps, extensions]
-generated: { by: claude-code/2.1.358, at: "2026-12-27T16:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-27T16:45:00Z" }
 ---
 
 # Another way through a bundle
@@ -43,6 +43,10 @@ There are two ways in. On the start page of the bundle, **Read as one text**
 stands below the card of each map. While you read along a map, the button with
 the same name stands below the title and opens the map at the page you are on.
 **Page by page** leads back.
+
+The index pages of the folders do not open in the reader, since they only list
+what the outline shows. An index page with entries below it is their heading, and
+any other is left out.
 
 The headings keep their order. The entries of the map follow its title by
 their depth, and the headings inside a concept continue below its entry. A
