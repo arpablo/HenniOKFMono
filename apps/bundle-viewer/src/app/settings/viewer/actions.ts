@@ -6,7 +6,7 @@ import { setGuestAccess } from "@okfmono/okf-next/guest-access";
 import { currentVisitor } from "@okfmono/okf-next/session";
 import { VIEWER_PATH } from "../../../lib/addresses";
 import { readConfig } from "../../../lib/config";
-import { switchExtension } from "../../../lib/extensions";
+import { isFeatureId, switchExtension } from "../../../lib/extensions";
 import { ensureInstance } from "../../../lib/instance";
 import { readChange } from "../../../lib/library";
 
@@ -36,21 +36,22 @@ export async function setGuestAccessAction(data: FormData): Promise<void> {
 }
 
 /**
- * Switches one extension on or off. Only `extensions.json` of the data
+ * Switches one extension or feature on or off. Only `extensions.json` of the data
  * directory is written. The action waits until the library was read again and
- * the index built with the extensions that are on.
+ * the index built with the extensions that are on. A feature needs neither.
  */
 export async function switchExtensionAction(data: FormData): Promise<void> {
   await ensureInstance();
   const who = await currentVisitor();
   if (!who || !can(who.role, "extensions")) return;
+  const id = String(data.get("id") ?? "");
   try {
-    switchExtension(readConfig(), String(data.get("id") ?? ""), data.get("on") === "1");
+    switchExtension(readConfig(), id, data.get("on") === "1");
   } catch (error) {
     console.error("Extensions:", error instanceof Error ? error.message : error);
     return;
   }
-  await readChange();
+  if (!isFeatureId(id)) await readChange();
   revalidatePath("/", "layout");
   revalidatePath(VIEWER_PATH);
 }

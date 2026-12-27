@@ -53,7 +53,8 @@ which keeps the read of a long page small. Follow links and siblings with
 that the text does not link to. A program chose them, not the author, so
 do not present them as a reference of the page. Read one when the page
 leaves the question open. The list is empty when no page is close enough,
-and also while the server ranks no pages by meaning.
+and also while the server ranks no pages by meaning. Without the field
+the server has the related pages switched off.
 
 ## Concepts with an id
 

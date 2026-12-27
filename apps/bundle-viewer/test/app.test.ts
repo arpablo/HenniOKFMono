@@ -4,7 +4,7 @@ import path from "node:path";
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import yazl from "yazl";
 import { mediaHrefOf, pageHrefOf } from "@okfmono/okf-index/config";
-import { extensionList } from "@okfmono/okf/extensions";
+import { ALL_EXTENSIONS } from "@okfmono/okf/extensions";
 import { bundleMaps } from "@okfmono/okf-index/maps";
 import { extensionOn, pageByRoute } from "@okfmono/okf-index/read";
 import { search } from "@okfmono/okf-index/search";
@@ -33,9 +33,11 @@ import { approveAll } from "./plugin-approve";
 import { contract } from "../src/lib/contract";
 import {
   ExtensionRejected,
-  initialExtensions,
   extensionActive,
+  featureActive,
+  initialSwitches,
   readExtensions,
+  readSwitches,
   switchExtension,
 } from "../src/lib/extensions";
 import {
@@ -1005,50 +1007,72 @@ describe("the extensions", () => {
   it("are all on until the admin switches one off, and the file keeps the choice", async () => {
     const dir = await library();
     const config = readConfig();
-    expect(extensionList(readExtensions(config))).toEqual([
+    expect([...readSwitches(config)]).toEqual([
       "maps",
       "skills",
       "hazards",
       "embeds",
       "scp",
+      "ratings",
+      "related",
     ]);
-    expect(extensionList(switchExtension(config, "skills", false))).toEqual([
+    expect([...switchExtension(config, "skills", false)]).toEqual([
       "maps",
       "hazards",
       "embeds",
       "scp",
+      "ratings",
+      "related",
     ]);
     expect(
       JSON.parse(fs.readFileSync(path.join(dir, "data", "extensions.json"), "utf8")),
     ).toEqual({ off: ["skills"] });
     expect(extensionActive("skills")).toBe(false);
     expect(extensionActive("maps")).toBe(true);
-    expect(extensionList(switchExtension(config, "skills", true))).toEqual([
+    expect([...switchExtension(config, "skills", true)]).toEqual([
       "maps",
       "skills",
       "hazards",
       "embeds",
       "scp",
+      "ratings",
+      "related",
     ]);
     expect(() => switchExtension(config, "nothing", false)).toThrow(ExtensionRejected);
     // Until the admin switches one, OKF_EXTENSIONS says which are on.
-    expect(extensionList(initialExtensions({ OKF_EXTENSIONS: "Hazards, maps,later" }))).toEqual(
-      ["maps", "hazards"],
-    );
-    expect(initialExtensions({ OKF_EXTENSIONS: "none" }).size).toBe(0);
+    expect([...initialSwitches({ OKF_EXTENSIONS: "Ratings, maps,later" })].sort()).toEqual([
+      "maps",
+      "ratings",
+    ]);
+    expect(initialSwitches({ OKF_EXTENSIONS: "none" }).size).toBe(0);
     for (const value of [undefined, "", " , ", "later"]) {
-      expect(initialExtensions({ OKF_EXTENSIONS: value }).size).toBe(5);
+      expect(initialSwitches({ OKF_EXTENSIONS: value }).size).toBe(7);
     }
-    // A file that says nothing usable leaves every extension on.
+    // A file that says nothing usable leaves everything on.
     fs.writeFileSync(path.join(dir, "data", "extensions.json"), "{ not json");
-    expect(readExtensions(config).size).toBe(5);
+    expect(readSwitches(config).size).toBe(7);
     fs.writeFileSync(path.join(dir, "data", "extensions.json"), '{"off":["later","scp"]}');
-    expect(extensionList(readExtensions(config))).toEqual([
+    expect([...readSwitches(config)]).toEqual([
       "maps",
       "skills",
       "hazards",
       "embeds",
+      "ratings",
+      "related",
     ]);
+  });
+
+  it("leave the index as it is when a feature of the viewer is switched", async () => {
+    await library();
+    const first = await currentLibrary();
+    expect(featureActive("ratings")).toBe(true);
+    switchExtension(readConfig(), "ratings", false);
+    switchExtension(readConfig(), "related", false);
+    expect(featureActive("ratings")).toBe(false);
+    expect(featureActive("related")).toBe(false);
+    expect(readExtensions(readConfig())).toEqual(ALL_EXTENSIONS);
+    vi.spyOn(Date, "now").mockReturnValue(Date.now() + 5001);
+    expect((await currentLibrary()).builtAt).toBe(first.builtAt);
   });
 
   it("build the index anew when one is switched", async () => {

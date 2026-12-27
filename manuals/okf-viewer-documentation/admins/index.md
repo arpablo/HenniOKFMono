@@ -16,7 +16,7 @@ viewer, start with [Your first ten minutes](../getting-started/first-admin.md).
 * [Folders](folders.md) - Sorting bundles into folders with descriptions and cover images.
 * [Who sees what](who-sees-what.md) - Which bundles guests, users and agents see, and whether guests read comments and choose a layout.
 * [Looking after comments](comments.md) - Answering, archiving and reopening the comments of every account.
-* [Extensions](extensions.md) - Switching on and off what the viewer does beyond plain OKF, such as maps, skills as plugins, hazards, embeds and the OKF Structured Concept Profile.
+* [Extensions](extensions.md) - Switching on and off what the viewer does beyond plain OKF, such as maps, skills as plugins, hazards, embeds, the OKF Structured Concept Profile, ratings and related pages.
 * [Layout and style](layout.md) - Choosing the style variant for everyone, and making one of your own.
 * [Status](status.md) - What needs attention, the status page, Read now, and reading the sources from a script.
 * [Troubleshooting](troubleshooting.md) - What a message means and what to do.

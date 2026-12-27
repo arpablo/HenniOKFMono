@@ -4,6 +4,12 @@ What exists and since when, on the one application, its name and start, addresse
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-27: switches for ratings and related pages
+
+The section "Extensions" of `/settings/viewer` also switches the ratings
+with the favorites, and the related pages (decision 164, determination LJ).
+Both are on by default. Looked at in Chromium only.
+
 ## 2026-12-27: guests and extensions on one page
 
 `/settings/viewer`, "Viewer Configuration", holds the toggles for guests

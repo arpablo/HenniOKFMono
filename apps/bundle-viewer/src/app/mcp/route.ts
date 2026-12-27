@@ -2,6 +2,7 @@ import { mcpRoute } from "@okfmono/okf-next/mcp-route";
 import { readConfig } from "../../lib/config";
 import { pathHider } from "../../lib/findings";
 import { currentLibrary } from "../../lib/library";
+import { featureActive } from "../../lib/extensions";
 import { ensureInstance } from "../../lib/instance";
 import { publishedSkills, publishedSkillsUrl } from "../../lib/published-skills";
 import { relatedRows } from "../../lib/related";
@@ -27,8 +28,10 @@ export const { GET, POST, DELETE } = mcpRoute({
   },
   // Off without OKF_EMBEDDING_MODEL; then `search` is the full-text search alone.
   semantic: mcpSemantic,
-  // The same pages as below the text of the reading page; none without the model.
-  related: (page, view) => relatedRows({ page, view }),
+  // The same pages as below the text of the reading page; none without the model,
+  // and no such field while the admin has them switched off.
+  related: async (page, view) =>
+    featureActive("related") ? relatedRows({ page, view }) : null,
   // Beside okf-reading: the skills of the approved plugins.
   liveSkills: publishedSkills,
   pluginsUrl: publishedSkillsUrl,

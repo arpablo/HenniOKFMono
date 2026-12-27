@@ -33,8 +33,8 @@ test.describe("as an admin", () => {
     await expect(page).toHaveURL(new RegExp(`${EXTENSIONS}$`));
     await expect(page.locator("h1")).toHaveText("Viewer Configuration");
     await expect(page.locator("#extensions-title")).toHaveText("Extensions");
-    await expect(page.locator("[data-extension]")).toHaveCount(5);
-    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(5);
+    await expect(page.locator("[data-extension]")).toHaveCount(7);
+    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(7);
     await accessible(page);
     expect((await page.request.get("/plugins")).status()).toBe(200);
     expect(await (await page.request.get("/llms.txt")).text()).toContain("/plugins/install.md");
@@ -42,7 +42,7 @@ test.describe("as an admin", () => {
     await page.getByRole("switch", { name: "Skills and plugins" }).click();
     const skills = page.locator('[data-extension="skills"]');
     await expect(skills).toHaveAttribute("data-on", "0");
-    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(4);
+    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(6);
     expect((await page.request.get("/plugins")).status()).toBe(404);
     expect((await page.request.get("/plugins/install.md")).status()).toBe(404);
     expect(await (await page.request.get("/llms.txt")).text()).not.toContain("plugins");
@@ -183,14 +183,37 @@ test.describe("as an admin", () => {
     await expect(page.locator('[data-extension="maps"]')).toHaveAttribute("data-on", "0");
     await page.getByRole("switch", { name: "Maps" }).click();
     await expect(page.locator('[data-extension="maps"]')).toHaveAttribute("data-on", "1");
-    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(5);
+    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(7);
+  });
+
+  test("takes the stars and the favorites away while the ratings are off", async ({ page }) => {
+    const PAGE = "/bundles/garden-guide/read/watering";
+    await page.goto(PAGE);
+    await expect(page.locator(".okf-rating")).toHaveCount(1);
+    await expect(page.locator('a[href="/favorites"]').first()).toBeAttached();
+
+    await page.goto(EXTENSIONS);
+    await page.getByRole("switch", { name: "Ratings" }).click();
+    await expect(page.locator('[data-extension="ratings"]')).toHaveAttribute("data-on", "0");
+    await page.goto(PAGE);
+    await expect(page.locator("[data-comment-body]")).toBeVisible();
+    await expect(page.locator(".okf-rating")).toHaveCount(0);
+    await expect(page.locator('a[href="/favorites"]')).toHaveCount(0);
+    expect((await page.request.get("/favorites")).status()).toBe(404);
+
+    await page.goto(EXTENSIONS);
+    await page.getByRole("switch", { name: "Ratings" }).click();
+    await expect(page.locator('[data-extension="ratings"]')).toHaveAttribute("data-on", "1");
+    await page.goto(PAGE);
+    await expect(page.locator(".okf-rating")).toHaveCount(1);
+    expect((await page.request.get("/favorites")).status()).toBe(200);
   });
 
   test("folds a section and explains a switch behind the question mark", async ({ page }) => {
     await page.goto(EXTENSIONS);
     const section = page.locator("#extensions");
     const maps = section.locator('[data-extension="maps"]');
-    await expect(section).toContainText("5 of 5 on");
+    await expect(section).toContainText("7 of 7 on");
     const text = maps.getByText("A page of the type OKF-Map");
     await expect(text).toBeHidden();
     await maps.getByRole("button", { name: "About Maps" }).click();

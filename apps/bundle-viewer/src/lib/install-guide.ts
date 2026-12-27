@@ -6,8 +6,8 @@ import { SHIPPED_LAYOUTS } from "./shipped-layouts";
  * the computer of its user: what it checks first, what it asks, the
  * commands, the settings and how it proves that the viewer runs. The
  * viewer delivers them at `/install.md`, open to everyone. They hold no
- * data of the instance, only its base address. The extensions of the
- * questions are those of the register, which a test checks.
+ * data of the instance, only its base address. The extras of the
+ * questions are those the admin can switch, which a test checks.
  */
 
 /** The layouts besides the default, which the user may choose instead. */
@@ -138,7 +138,7 @@ The user need not know any setting. So:
 
 ## What it can do
 
-7. **"Which of these extras do you want?"** All five are on by default. The
+7. **"Which of these extras do you want?"** All seven are on by default. The
    admin can switch each one later in the browser. Read out the second
    column, not the name.
 
@@ -149,6 +149,8 @@ The user need not know any setting. So:
    | \`hazards\` | safety messages as coloured boxes on every page they belong to |
    | \`embeds\` | a text written once and shown on several pages |
    | \`scp\` | pages with a lasting id, with their copies, translations and revisions (OKF Structured Concept Profile) |
+   | \`ratings\` | one to five stars on every page, and a list of the own favorites |
+   | \`related\` | up to three pages close in meaning below a page, only together with the search by meaning of question 8 |
 
 8. **"Should the search also find pages that say the same in other words or
    in another language?"** Default: no. It fetches a model of about 135 MB
@@ -169,8 +171,7 @@ Repeat the answers in a short list in the words of the user, the defaults
 included, and ask whether that is right. Only then go on with step 3.
 
 These features need no question. They are always there: folders, search,
-tags, types, graph, trust badges, findings, comments, ratings, accounts with
-passkeys, and the interface in English and German. Git sources, folders,
+tags, types, graph, trust badges, findings, comments, accounts with passkeys, and the interface in English and German. Git sources, folders,
 and whether guests read comments or choose a look are set in the browser
 later.
 

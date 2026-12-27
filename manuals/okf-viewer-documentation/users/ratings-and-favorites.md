@@ -3,7 +3,7 @@ type: Guide
 title: Ratings and favorites
 description: Rating a page with one to five stars and finding the pages you liked.
 tags: [users, ratings, favorites]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-27T16:30:00Z" }
 ---
 
 # Five stars at the end of every page
@@ -25,3 +25,7 @@ address keeps it. A page that no longer exists is named without a link.
 
 The viewer keeps no bookmarks of its own. Every page has its own address,
 so the bookmarks of your browser do the job.
+
+No stars and no **Favorites**? Then the admin has
+[switched the ratings off](../admins/extensions.md). Your ratings stay
+stored and come back with the switch.

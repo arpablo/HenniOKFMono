@@ -114,9 +114,9 @@ export type OkfMcpOptions = {
   /**
    * The pages of the same bundle close in meaning to a page, the closest
    * first, as the application shows them to its readers; `read_page` names
-   * them under `related`. No such field when absent.
+   * them under `related`. No such field when absent, or while it gives null.
    */
-  related?: (page: PageRow, view: BundleView) => Promise<PageRow[]>;
+  related?: (page: PageRow, view: BundleView) => Promise<PageRow[] | null>;
 };
 
 /**
@@ -620,13 +620,18 @@ export async function createOkfMcpServer(
       let whole: BundleView | null = null;
       const wholeBundle = () => (whole ??= bundleView(b));
       // The pages close in meaning; the page is answered without them when the ranking fails.
-      const relatedOf = async (of: PageRow) =>
-        ((await options.related?.(of, wholeBundle()).catch(() => null)) ?? []).map((p) => ({
-          route: p.route,
-          title: p.title,
-          description: p.description,
-          url: pageUrl(bundle, p.route),
-        }));
+      const relatedOf = async (of: PageRow) => {
+        const pages = await options.related?.(of, wholeBundle()).catch(() => []);
+        if (!pages) return {};
+        return {
+          related: pages.map((p) => ({
+            route: p.route,
+            title: p.title,
+            description: p.description,
+            url: pageUrl(bundle, p.route),
+          })),
+        };
+      };
       // The embeds of the page, while the extension is on: what it takes in, and from where.
       const embeds = () => {
         if (!source) return {};
@@ -714,7 +719,7 @@ export async function createOkfMcpServer(
           : null,
         ...linksOf(bundle, page.pageId),
         siblings: siblingsOf(bundle, page.pageId),
-        ...(options.related ? { related: await relatedOf(page) } : {}),
+        ...(await relatedOf(page)),
         sections: parts.map(({ id, title, depth }) => ({
           id,
           title,

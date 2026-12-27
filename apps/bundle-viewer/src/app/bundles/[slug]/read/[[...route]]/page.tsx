@@ -10,6 +10,7 @@ import { ReadingPage } from "../../../../../components/reading-page";
 import { getTexts } from "../../../../../i18n/server";
 import { mapParam } from "../../../../../lib/addresses";
 import { getEmbedView } from "../../../../../lib/embed-view";
+import { featureActive } from "../../../../../lib/extensions";
 import { prepareReading } from "../../../../../lib/reading";
 import { relatedPages } from "../../../../../lib/related";
 import { setEmbedView } from "../../../../actions";
@@ -73,7 +74,7 @@ export default async function Page({ params, searchParams }: Props) {
       folders={folders}
       comments={comments}
       copyComments={copyComments}
-      related={reading ? await relatedPages(reading) : []}
+      related={reading && featureActive("related") ? await relatedPages(reading) : []}
       map={mapParam(await searchParams)}
       embeds={{ view: embedView, action: setEmbedView, comments: embedComments }}
       locale={locale}
