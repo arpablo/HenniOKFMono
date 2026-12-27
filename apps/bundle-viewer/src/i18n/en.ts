@@ -5,14 +5,18 @@ export const en = {
   ...okfEn,
   feature: {
     label: "In focus",
+    /** Above a map in focus, with the bundle it belongs to. */
+    mapLabel: "In focus · Map from {bundle}",
     open: "Open bundle",
-    settings: "Featured bundle",
-    hint: "Everyone sees this bundle on the home page. A new selection replaces the current bundle.",
+    settings: "Featured bundle or map",
+    hint: "Everyone sees this bundle or map on the home page. A new selection replaces the current one.",
     current: "Currently featured",
-    none: "No featured bundle",
-    selection: "Select bundle",
+    none: "Nothing featured",
+    selection: "Select bundle or map",
+    bundles: "Bundles",
+    maps: "Maps",
     apply: "Apply for everyone",
-    error: "Could not save the selection. Check the current bundle and try again.",
+    error: "Could not save the selection. Check what is featured now and try again.",
   },
   personal: {
     feature: "Feature on home page",

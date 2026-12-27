@@ -375,8 +375,8 @@ async function main() {
     await optional("featured", async () => {
       // The button stands on the start page of a bundle, for an admin.
       await open(page, "/bundles/fina-s1");
-      await page.getByRole("button", { name: "Feature on home page" }).click();
-      await page.getByRole("button", { name: "Remove from home page" }).waitFor();
+      await page.getByRole("button", { name: "Feature on home page", exact: true }).click();
+      await page.getByRole("button", { name: "Remove from home page", exact: true }).waitFor();
       await open(page, "/");
       await shot(page, "featured", [DOCS]);
     });

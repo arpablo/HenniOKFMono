@@ -143,7 +143,9 @@ test.describe("as an admin", () => {
 
   test("leaves the level to the settings, not the start page", async ({ page }) => {
     await page.goto(`/bundles/${BUNDLE}`);
-    await expect(page.getByRole("button", { name: "Feature on home page" })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Feature on home page", exact: true }),
+    ).toBeVisible();
     await expect(page.getByLabel("Who sees this bundle")).toHaveCount(0);
     await accessible(page);
   });

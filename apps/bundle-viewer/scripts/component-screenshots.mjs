@@ -515,10 +515,12 @@ const SHOTS = [
     url: "/bundles/fina-s1",
     as: "admin",
     prepare: async (page, style) => {
-      const feature = page.getByRole("button", { name: "Feature on home page" });
+      const feature = page.getByRole("button", { name: "Feature on home page", exact: true });
       if (await feature.isVisible()) {
         await feature.click();
-        await page.getByRole("button", { name: "Remove from home page" }).waitFor();
+        await page
+          .getByRole("button", { name: "Remove from home page", exact: true })
+          .waitFor();
       }
       await page.goto(`${BASE}/`);
       await page.waitForLoadState("networkidle");

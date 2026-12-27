@@ -62,7 +62,7 @@
 | `src/i18n/en.ts`, `de.ts`, `server.ts` | the texts and the language: `en`, `Texts`, `de`, `LOCALE_COOKIE`, `localeOf`, `getLocale`, `getTexts`, `texts` |
 | `src/components/tiles.tsx` | `folderExtent`, `contentsText`, `CoverPiece`, `pieceOf`, `Cover` (the image of a bundle, or its initials over the picture `bundle-tile` or a drawn ground), `FolderGrid`, `BundleGrid` (the tiles of the start page and of a folder page) |
 | `src/components/bundle-home.tsx` | `BundleHome`, the start page of a bundle: the path through its folders, the button that features it for the admin, the head beside the cover, the contents as chapters, maps, comments and plugins, and the column with its numbers, search and views |
-| `src/components/feature-toggle.tsx` | `FeatureToggle`, the button of the admin on the start page of a bundle that features it on the home page (client) |
+| `src/components/feature-toggle.tsx` | `FeatureToggle`, the button of the admin on the start page of a bundle that features it, or one of its maps, on the home page (client) |
 | `src/components/reading-page.tsx` | `ReadingPage` in `ReadingLayout`, with the bar of the bundle (its title leading to its start page, the choice of maps) and its folders above the contents, the type and the tags of a page under its title, one row with every action of the page, and a place for the comments |
 | `src/components/embeds.tsx` | `embedder`, which sets the embeds of a page in for the renderer |
 | `src/lib/reading.ts` | what the reading view of a page needs, once per request: the views of its bundles, the sources of its pages, the moment, the concepts it takes in (`Reading`, `prepareReading`, `embeddedText`) |
@@ -122,9 +122,9 @@ template of a new layout, which `scripts/new-layout.mjs` copies
 stage of the sign-in, the sign-up and the pages of a password: the picture
 of the layout and the form as a card before it.
 
-The viewer stores the featured selection through `src/lib/featured.ts`. `src/app/settings/featured-action.ts` holds `chooseFeatured()` for Settings and `toggleFeatured()` for the button on the start page of a bundle.
+The viewer stores the featured selection, a bundle or one of its maps, through `src/lib/featured.ts` (`Featured`, `featureKey`, `readFeatured`, `setFeatured`). `src/lib/map-entry.ts` holds `mapEntry()`, the way into a map with its description and number of pages, for its card and for the home banner. `src/app/settings/featured-action.ts` holds `chooseFeatured()` for Settings and `toggleFeatured()` for the buttons on the start page of a bundle.
 The settings form and home banner use `src/components/feature-settings.tsx`
-and `src/components/panorama.tsx`, the bundle in focus as the head of the start page, on its cover.
+and `src/components/panorama.tsx`, the bundle or map in focus as the head of the start page, on the cover of the bundle.
 
 `src/app/home.css` holds the rules of the start page of the library, of a
 folder page and of the start page of a bundle: the tiles, the covers, the

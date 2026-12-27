@@ -8,18 +8,18 @@ import { LayoutImage } from "../components/layout-image";
 import { BundleGrid, FolderGrid } from "../components/tiles";
 import { getTexts } from "../i18n/server";
 import { bundleAddress } from "../lib/addresses";
-import { featuredBundle } from "../lib/featured";
+import { readFeatured } from "../lib/featured";
 import { loadLibrary, onlyBundle } from "../lib/load";
 
 export const dynamic = "force-dynamic";
 
 /**
- * The start page: the featured bundle as its head when the admin chose
+ * The start page: the featured bundle or map as its head when the admin chose
  * one, else a dark head with the title of the library, then the folders
  * of the top level as tiles and the bundles that stand in no folder;
  * without folders every bundle. The search stands in the bar of the
- * application. A library of one bundle without folders opens it unless a
- * bundle is featured.
+ * application. A library of one bundle without folders opens it unless
+ * something is featured.
  */
 export default async function StartPage({
   searchParams,
@@ -30,7 +30,7 @@ export default async function StartPage({
   const loaded = await loadLibrary(locale);
   if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
   const only = onlyBundle(loaded);
-  const feature = featuredBundle(loaded.library);
+  const feature = readFeatured(loaded.library);
   if (only && !feature) redirect(bundleAddress(only));
   const { library, tree } = loaded;
   const roots = tree.roots();
@@ -61,7 +61,7 @@ export default async function StartPage({
     <>
       <CountVisit page="home" />
       {feature ? (
-        <Panorama bundle={feature} t={t} />
+        <Panorama featured={feature} t={t} />
       ) : (
         <div className="okf-masthead okf-masthead--library">
           <LayoutImage place="library-head">

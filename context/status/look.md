@@ -4,6 +4,12 @@ What exists and since when, on style variants, layouts, the start page of a bund
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-27: a map in focus on the start page
+
+An admin features a map in place of a bundle, below its card on the start
+page of the bundle or in the settings (decision 157, determination LE).
+Looked at in Chromium only.
+
 ## 2026-12-27: the fourth layout, Cortex
 
 `layouts/cortex/` holds a layout in cream, slate and coral with a picture in

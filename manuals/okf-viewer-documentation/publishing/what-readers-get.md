@@ -3,7 +3,7 @@ type: Guide
 title: What readers get
 description: Every feature of the viewer at a glance, as readers, signed-in users, agents and you as the admin meet it, with the page that describes it in full.
 tags: [publishing, readers, features, overview]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T18:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-27T14:30:00Z" }
 ---
 
 # Your bundle, through the eyes of a reader
@@ -26,7 +26,7 @@ bundle stays as you wrote it.
 
 | Feature | In short | In full |
 | --- | --- | --- |
-| Start page | the title of your library or a bundle in focus, folders and bundles as tiles | [Start page and folders](../guests/reading.md) |
+| Start page | the title of your library or a bundle or map in focus, folders and bundles as tiles | [Start page and folders](../guests/reading.md) |
 | Folder pages | one address per folder, with its own search and tag cloud | [Start page and folders](../guests/reading.md) |
 | Welcome page | an introduction to the viewer for a first visit | [Start page and folders](../guests/reading.md) |
 | Reading page | contents, head with type, tags and actions, text with images, alerts and footnotes, a panel of details, Previous and Next | [The reading page](../guests/reading.md) |
@@ -65,7 +65,7 @@ bundle stays as you wrote it.
 | Feature | In short | In full |
 | --- | --- | --- |
 | Sources and status | Git repositories, directories and zip files, read every minute or at once | [Settings for the admin](../getting-started/settings.md), [Sources and updates](sources-and-updates.md) |
-| Folders and focus | the title of the library, folders with cover images, one bundle in focus | [Settings for the admin](../getting-started/settings.md), [The library](the-library.md) |
+| Folders and focus | the title of the library, folders with cover images, one bundle or map in focus | [Settings for the admin](../getting-started/settings.md), [The library](the-library.md) |
 | Layouts | several layouts and an editor for your own, with your name and colours | [Layouts](../admins/layout.md) |
 | Extensions | each switched on or off for the whole viewer | [Settings for the admin](../getting-started/settings.md) |
 | Accounts | roles, sign-up with e-mail and approval, API keys | [Accounts and sign-up](../admins/accounts-and-keys.md) |

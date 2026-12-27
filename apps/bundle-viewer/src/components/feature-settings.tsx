@@ -1,6 +1,7 @@
+import { bundleMaps } from "@okfmono/okf-index/maps";
 import type { Texts } from "../i18n/en";
 import { loadLibrary } from "../lib/load";
-import { featuredBundle, featureKey } from "../lib/featured";
+import { featureKey, readFeatured } from "../lib/featured";
 import { chooseFeatured } from "../app/settings/featured-action";
 
 export async function FeatureSettings({
@@ -18,8 +19,11 @@ export async function FeatureSettings({
     .filter((b) => b.state === "ok")
     .sort((a, b) => a.title.localeCompare(b.title, locale));
   if (!choices.length) return null;
-  const current = featuredBundle(loaded.library);
-  const previous = current ? featureKey(current) : "";
+  const maps = choices
+    .flatMap((bundle) => bundleMaps(bundle.slug).map((map) => ({ bundle, map })))
+    .sort((a, b) => a.map.title.localeCompare(b.map.title, locale));
+  const current = readFeatured(loaded.library);
+  const previous = current ? featureKey(current.bundle, current.map) : "";
   const candidate = choices.find((b) => b.slug === query.feature);
   const selected = candidate ? featureKey(candidate) : previous;
   const l = t.feature;
@@ -31,7 +35,8 @@ export async function FeatureSettings({
       <h3 className="text-lg font-medium leading-snug text-okf-ink">{l.settings}</h3>
       <p className="mt-2">{l.hint}</p>
       <p className="mt-2 break-words">
-        {l.current} <strong className="block">{current?.title ?? l.none}</strong>
+        {l.current}{" "}
+        <strong className="block">{(current?.map ?? current?.bundle)?.title ?? l.none}</strong>
       </p>
       {query.featureError === "1" && (
         <p role="alert" className="mt-2 text-okf-error">
@@ -52,11 +57,22 @@ export async function FeatureSettings({
             className="w-full min-w-0 rounded-okf border border-okf-faint bg-okf-canvas p-3"
           >
             <option value="">{l.none}</option>
-            {choices.map((b) => (
-              <option key={b.slug} value={featureKey(b)}>
-                {b.title} · {b.slug}
-              </option>
-            ))}
+            <optgroup label={l.bundles}>
+              {choices.map((b) => (
+                <option key={b.slug} value={featureKey(b)}>
+                  {b.title} · {b.slug}
+                </option>
+              ))}
+            </optgroup>
+            {maps.length > 0 && (
+              <optgroup label={l.maps}>
+                {maps.map(({ bundle, map }) => (
+                  <option key={featureKey(bundle, map)} value={featureKey(bundle, map)}>
+                    {map.title} · {bundle.title}
+                  </option>
+                ))}
+              </optgroup>
+            )}
           </select>
         </label>
         <button className="okf-button okf-button--primary self-start sm:max-lg:self-auto">
