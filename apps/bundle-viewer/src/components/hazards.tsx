@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { topHeadingDepth } from "@okfmono/okf/embeds";
-import { type HazardRow } from "@okfmono/okf-index/hazards";
+import { bodyEmbeds, topHeadingDepth } from "@okfmono/okf/embeds";
+import { type HazardRow, pageHazards } from "@okfmono/okf-index/hazards";
+import { extensionOn } from "@okfmono/okf-index/read";
 import { mediaView, pageHref } from "@okfmono/okf-index/view";
 import { HazardBox } from "@okfmono/okf-react/hazard-box";
 import { OkfMarkdown, type RenderContext } from "@okfmono/okf-react/markdown";
@@ -52,8 +53,76 @@ export function PageHazards({
   );
 }
 
+/**
+ * The hazards of a page by where they stand, so that each stands once:
+ * `above` the text, or in the text where it embeds them. A page may embed a
+ * hazard under a path its bundle does not have, as a page taken over from
+ * another bundle does, and name the same hazard by its concept id. The
+ * hazard of the page whose file has the name in that path is then `placed`
+ * there by `brokenEmbed`. With `resolved` false the reader wants the links,
+ * and every hazard stands above.
+ */
+export function hazardPlaces({
+  reading,
+  text,
+  resolved,
+  level = 1,
+  idPrefix = "",
+  t,
+}: {
+  reading: Reading;
+  /** The text of the page as it is rendered, or null when it cannot be read. */
+  text: string | null;
+  resolved: boolean;
+  level?: number;
+  idPrefix?: string;
+  t: Texts;
+}): {
+  above: HazardRow[];
+  /** Whether the text embeds a hazard under a path its bundle does not have. */
+  embeds: boolean;
+  brokenEmbed: RenderContext["brokenEmbed"];
+} {
+  const { bundle, page, view, embedded } = reading;
+  const inText = new Set(resolved ? embedded.map((p) => p.pageId) : []);
+  const hazards = pageHazards(bundle.slug, page.pageId).filter(
+    (h) => h.bundle !== bundle.slug || !inText.has(h.pageId),
+  );
+  if (!extensionOn("embeds") || text === null || hazards.length === 0) {
+    return { above: hazards, embeds: false, brokenEmbed: undefined };
+  }
+  const meant = (raw: string) => hazards.find((h) => fileName(h.route) === fileName(raw));
+  const { broken } = bodyEmbeds(text, page.file, view.files, () => true);
+  const placed = new Set(broken.flatMap((b) => meant(b.raw) ?? []));
+  if (!resolved) return { above: hazards, embeds: placed.size > 0, brokenEmbed: undefined };
+  return {
+    above: hazards.filter((h) => !placed.has(h)),
+    embeds: placed.size > 0,
+    brokenEmbed: (raw, offset) => {
+      const hazard = meant(raw);
+      return hazard ? (
+        <HazardMessage
+          hazard={hazard}
+          reading={reading}
+          level={level}
+          idPrefix={`${idPrefix}embed-${offset ?? 0}--`}
+          t={t}
+        />
+      ) : null;
+    },
+  };
+}
+
+/** The name of the file a path or a link leads to, without its folder, ending and fragment. */
+function fileName(path: string): string {
+  return path
+    .replace(/[?#].*$/, "")
+    .replace(/^.*\//, "")
+    .replace(/\.md$/i, "");
+}
+
 /** One hazard as a box with its whole message. */
-export function HazardMessage({
+function HazardMessage({
   hazard: h,
   reading,
   level,

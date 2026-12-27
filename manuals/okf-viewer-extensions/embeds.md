@@ -3,10 +3,10 @@ type: Specification
 title: Embeds
 description: "An embed is a link with the title embed that stands alone in its paragraph. The OKF Viewer sets the text of the concept it leads to in its place, and every other reader shows the link."
 tags: [extensions, embeds, transclusion, links]
-generated: { by: claude-code/2.1.345, at: "2026-12-11T14:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-27T16:15:00Z" }
 x-okf-scp:
   id: urn:uuid:bf5fa155-898a-4967-a2ba-e1554415f07c
-  revision: 1
+  revision: 2
 ---
 
 # What an embed is
@@ -68,7 +68,9 @@ choice for that reader.
   revision in a bundle with the profile, and the number of its open
   comments.
 * An embedded hazard stands as its box, with its signal word and
-  images. The same hazard is then not shown again above the text.
+  images. The same hazard is then not shown again above the text. This
+  also holds for an embed whose target does not exist, when the page is
+  joined with a hazard whose file has the name the embed gives.
 * The title of the target is left out. Its headings move below the
   heading under which the embed stands.
 * Links and images inside the text resolve from the file of the target.
@@ -138,4 +140,5 @@ The plate stays hot for ten minutes.
 | `scp-embed-language` | warning | an embed leads to a copy in another language than its page, though the bundle holds one in that language |
 
 In each case the embed stays the link it is. An embed whose target does
-not exist is a broken link and gets `link-broken`, as every link does.
+not exist is a broken link and gets `link-broken`, as every link does,
+also where a hazard of the page stands in its place.

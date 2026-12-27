@@ -199,6 +199,7 @@ repository is looked up here.
 | 158 | A reader for maps | [reading](decisions/reading.md) |
 | 159 | The reader shows the text alone | [reading](decisions/reading.md) |
 | 161 | The reader shows a hazard once, without a line beside a concept | [reading](decisions/reading.md) |
+| 162 | The page of a concept shows a hazard once, too | [reading](decisions/reading.md) |
 
 ## Determined by Claude, confirmed
 
