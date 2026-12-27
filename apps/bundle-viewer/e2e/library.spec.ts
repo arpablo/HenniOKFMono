@@ -109,6 +109,8 @@ test.describe("reading a bundle", () => {
     await expect(page.locator(".okf-badges")).toContainText("Human-reviewed");
     const image = page.locator(".okf-content img.okf-image");
     await expect(image).toHaveAttribute("src", /^\/media\/lamp-manual\/images\/lamp\.svg\?v=/);
+    // The key works only once the page is hydrated, which gives the image this class.
+    await expect(image).toHaveClass(/okf-image--enlargeable/);
     await image.focus();
     await page.keyboard.press("Enter");
     await expect(page.getByRole("dialog")).toBeVisible();

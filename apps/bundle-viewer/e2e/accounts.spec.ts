@@ -15,6 +15,7 @@ import {
   READ,
   accessible,
   agentKey,
+  hydrated,
   signIn,
 } from "./accounts";
 
@@ -390,6 +391,7 @@ test.describe("as a user", () => {
   }) => {
     await page.goto("/account");
     const form = page.getByRole("form", { name: "Change password" });
+    await hydrated(form);
     await form.getByLabel("Current password").fill(PASSWORD);
     await form.getByLabel("New password").fill(`${PASSWORD}-new`);
     await form.getByLabel("Repeat the password").fill(`${PASSWORD}-typo`);
@@ -712,6 +714,8 @@ test("the sign-in shows the picture of the layout, and fits a phone", async ({ b
     const shown = page.locator(".auth-stage > img:visible");
     await expect(shown).toHaveCount(1);
     await expect(shown).toHaveAttribute("src", /\/sign-in\.[^/]+\.webp$/);
+    // The picture follows the layout only once the page is hydrated.
+    await expect.poll(async () => pictures.has((await shown.getAttribute("src"))!)).toBe(false);
     pictures.add((await shown.getAttribute("src"))!);
     await expect
       .poll(() => shown.evaluate((e) => (e as HTMLImageElement).naturalWidth))

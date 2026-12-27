@@ -88,6 +88,12 @@
   entries of `node_modules/.bin` are scripts of `cmd.exe` there.
 - In CSS a path takes slashes, also on Windows.
 - `.gitattributes` keeps LF. Git for Windows writes CRLF otherwise.
+- A repository a test makes needs `eol=lf` in a `.gitattributes` of its own.
+  `git archive` writes CRLF too (2026-12-27).
+- Windows removes no directory in which a process still runs. Wait for its
+  event `exit` after `kill()` (2026-12-27).
+- `readdirSync()` gives another order on Windows. Sort what a message or a
+  test shows (2026-12-27).
 - **An open index cannot be replaced there** (2026-12-23): a test built an
   index over the one in use, which stopped the release 0.2.0 only on
   Windows. `test-support/open-index.ts` now refuses this on every system.
