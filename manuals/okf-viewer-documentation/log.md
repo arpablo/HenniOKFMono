@@ -5,6 +5,7 @@
 * **Create**: [Your first bundle](writing/your-first-bundle.md), [Roles and rights](basics/roles-and-rights.md), [Findings](writing/findings.md), [Choosing how to run it](installing/choosing.md), [The settings at a glance](running/settings-overview.md), [Sign-up and e-mail](running/sign-up.md), [Access for agents](running/agent-access.md) and [The data directory](reference/data-directory.md).
 * **Update**: [On a server with Docker](installing/server.md), [Approving plugins](running/approving-plugins.md) and [Backup and restore](running/backup.md) take in what stood only in `INSTALL.md`.
 * **Update**: the comparison with Obsidian moved to the bundle Introducing the OKF Viewer. [Writing in Obsidian](writing/obsidian.md) keeps how to work with both. The list of every feature is gone, because the welcome page of the viewer has it.
+* **Update**: a small image in a sentence or in a cell of a table stands in its line, and an admin sets up to which height. [Extensions](running/extensions.md#the-height-of-icons), [Preparing a bundle](writing/preparing-a-bundle.md) and [A page and its details](reading/page.md) say so.
 * **Update**: [Finding and reading](reading/start-page.md), [concepts](reading/concepts.md), [exploring](reading/exploring.md) and [comments](taking-part/comments.md) explain the three views in Page details.
 * **Update**: the reader for maps has a switch in Viewer Configuration. [Extensions](running/extensions.md), [Maps](reading/maps.md) and [Settings](reference/settings.md) say so.
 
