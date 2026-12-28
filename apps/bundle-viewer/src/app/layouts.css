@@ -1,7 +1,188 @@
 /* Written by `npm run layouts` from the folders under `layouts/`. Do not edit. */
+@import "../../layouts/cookbook/layout.css";
 @import "../../layouts/cortex/layout.css";
 @import "../../layouts/playful/layout.css";
 @import "../../layouts/rhino/layout.css";
+
+/* Cookbook */
+@font-face {
+  font-family: "okf-cookbook-young";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../layouts/cookbook/fonts/young-serif-latin-400-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "okf-cookbook-young";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../layouts/cookbook/fonts/young-serif-latin-ext-400-normal.woff2")
+    format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "okf-cookbook-alegreya";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../layouts/cookbook/fonts/alegreya-sans-latin-400-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "okf-cookbook-alegreya";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../layouts/cookbook/fonts/alegreya-sans-latin-ext-400-normal.woff2")
+    format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "okf-cookbook-alegreya";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../layouts/cookbook/fonts/alegreya-sans-latin-400-italic.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "okf-cookbook-alegreya";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../layouts/cookbook/fonts/alegreya-sans-latin-ext-400-italic.woff2")
+    format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "okf-cookbook-alegreya";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../../layouts/cookbook/fonts/alegreya-sans-latin-500-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "okf-cookbook-alegreya";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../../layouts/cookbook/fonts/alegreya-sans-latin-ext-500-normal.woff2")
+    format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "okf-cookbook-alegreya";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../layouts/cookbook/fonts/alegreya-sans-latin-700-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "okf-cookbook-alegreya";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../layouts/cookbook/fonts/alegreya-sans-latin-ext-700-normal.woff2")
+    format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "okf-cookbook-alegreya";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../layouts/cookbook/fonts/alegreya-sans-latin-700-italic.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "okf-cookbook-alegreya";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../layouts/cookbook/fonts/alegreya-sans-latin-ext-700-italic.woff2")
+    format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+[data-style="cookbook"] {
+  --color-okf-canvas: #ffffff;
+  --color-okf-surface: #f1f4ee;
+  --color-okf-line: #d5dcd2;
+  --color-okf-ink: #17352a;
+  --color-okf-text: #33433b;
+  --color-okf-muted: #56655d;
+  --color-okf-faint: #8a968f;
+  --color-okf-accent: #b3271e;
+  --color-okf-accent-hover: #8c1b14;
+  --color-okf-accent-soft: #fbe3df;
+  --color-okf-code: #17352a;
+  --color-okf-code-ink: #f1f4ee;
+  --color-okf-human: #2b6a3f;
+  --color-okf-machine: #2f5d78;
+  --color-okf-unverified: #56655d;
+  --color-okf-lifecycle: #7a5210;
+  --color-okf-error: #a3271f;
+  --color-okf-warning: #7a5210;
+  --color-okf-info: #56655d;
+  --color-okf-header: var(--color-okf-canvas);
+  --color-okf-header-ink: var(--color-okf-ink);
+  --color-okf-header-muted: var(--color-okf-muted);
+  --color-okf-header-accent: var(--color-okf-accent);
+  --color-okf-cookbook-stripe: #c8433a;
+  --font-okf-display: "okf-cookbook-young", Georgia, "Times New Roman", serif;
+  --font-okf-body: "okf-cookbook-alegreya", ui-sans-serif, system-ui, sans-serif;
+  --font-okf-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --radius-okf-sm: 0.125rem;
+  --radius-okf: 0.1875rem;
+  --radius-okf-lg: 0.25rem;
+  --leading-okf-body: 1.6;
+  --container-okf-prose: 46rem;
+}
 
 /* Cortex */
 [data-style="cortex"] {

@@ -64,6 +64,7 @@ topic, and its row at the top of the list below.
 
 | Date | Entry | File |
 | --- | --- | --- |
+| 2026-12-28 | the fifth layout, Cookbook | [look](status/look.md) |
 | 2026-12-28 | a hazard in the text or above it | [reading](status/reading.md) |
 | 2026-12-28 | the graphs of a page in place of its text | [reading](status/reading.md) |
 | 2026-12-28 | the documentation as three manuals | [documents](status/documents.md) |

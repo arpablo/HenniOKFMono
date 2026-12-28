@@ -143,6 +143,10 @@ On 2026-12-06:
     Determination LD.
 157. **A map in focus on the start page** (2026-12-27). The user wants to show
      an `OKF-Map` in the featured area of the start page like a bundle.
+175. **A fifth layout, for cookbooks** (2026-12-28). The user asked for a
+     layout for cookbooks and chose photos on white linen over a linocut on
+     butter yellow. All pictures are made with Magnific, in the style of the
+     photos of the bundle with recipes. Determination LS.
 
 ## Determined by Claude, confirmed
 
@@ -495,3 +499,10 @@ Confirmed with decision 38 (2026-12-08):
   as the card of the map does. The switch stands below that card, not on the
   page of the map (determination HP). A map that is gone gives the standard
   head, not its bundle, as determination GQ has it for a bundle.
+- **LS. How Cookbook is laid out** (2026-12-28, unconfirmed). The name is
+  Cookbook. The page is white, so that the photos carry the colour, with
+  bottle green ink and tomato red as the accent. Young Serif and Alegreya
+  Sans come with the layout. A recipe is recognised by the ids of its
+  headings, in English and German, since the contract of the layouts holds
+  no code and the type of a page is not in the markup. Whoever names the
+  sections differently gets the usual lists.

@@ -4,6 +4,13 @@ What exists and since when, on style variants, layouts, the start page of a bund
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-28: the fifth layout, Cookbook
+
+`layouts/cookbook/` holds a layout for recipes with photos of food on white
+linen in every place, two fonts of its own and rules that set a recipe like a
+printed book. The pages the guide names were looked at in Chromium at 1280,
+1221 and 390 pixels. Not tried in Safari.
+
 ## 2026-12-27: a map in focus on the start page
 
 An admin features a map in place of a bundle, below its card on the start

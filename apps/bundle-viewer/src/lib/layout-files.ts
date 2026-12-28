@@ -17,63 +17,88 @@ import okf0StylesWebp from "../../layouts/okf/images/styles.webp";
 import okf0TrustWebp from "../../layouts/okf/images/trust.webp";
 import okf0UsersWebp from "../../layouts/okf/images/users.webp";
 import okf0VisibilityWebp from "../../layouts/okf/images/visibility.webp";
-import cortex1 from "../../layouts/cortex/layout.json";
-import cortex1AgentsWebp from "../../layouts/cortex/images/agents.webp";
-import cortex1BundleEmptyWebp from "../../layouts/cortex/images/bundle-empty.webp";
-import cortex1BundleWebp from "../../layouts/cortex/images/bundle.webp";
-import cortex1EmptyWebp from "../../layouts/cortex/images/empty.webp";
-import cortex1EndWebp from "../../layouts/cortex/images/end.webp";
-import cortex1FindWebp from "../../layouts/cortex/images/find.webp";
-import cortex1FolderHeadWebp from "../../layouts/cortex/images/folder-head.webp";
-import cortex1FolderWebp from "../../layouts/cortex/images/folder.webp";
-import cortex1FoldersWebp from "../../layouts/cortex/images/folders.webp";
-import cortex1LibraryHeadWebp from "../../layouts/cortex/images/library-head.webp";
-import cortex1MarkWebp from "../../layouts/cortex/images/mark.webp";
-import cortex1NotFoundWebp from "../../layouts/cortex/images/not-found.webp";
-import cortex1PluginsWebp from "../../layouts/cortex/images/plugins.webp";
-import cortex1ReadWebp from "../../layouts/cortex/images/read.webp";
-import cortex1SearchNoneWebp from "../../layouts/cortex/images/search-none.webp";
-import cortex1SignInWebp from "../../layouts/cortex/images/sign-in.webp";
-import cortex1SourcesWebp from "../../layouts/cortex/images/sources.webp";
-import cortex1StartWebp from "../../layouts/cortex/images/start.webp";
-import cortex1StatusWebp from "../../layouts/cortex/images/status.webp";
-import cortex1StylesWebp from "../../layouts/cortex/images/styles.webp";
-import cortex1TrustWebp from "../../layouts/cortex/images/trust.webp";
-import cortex1UsersWebp from "../../layouts/cortex/images/users.webp";
-import cortex1ViewerWebp from "../../layouts/cortex/images/viewer.webp";
-import cortex1VisibilityWebp from "../../layouts/cortex/images/visibility.webp";
-import playful2 from "../../layouts/playful/layout.json";
-import playful2BundleWebp from "../../layouts/playful/images/bundle.webp";
-import playful2EmptyWebp from "../../layouts/playful/images/empty.webp";
-import playful2FolderHeadWebp from "../../layouts/playful/images/folder-head.webp";
-import playful2LibraryHeadWebp from "../../layouts/playful/images/library-head.webp";
-import playful2NotFoundWebp from "../../layouts/playful/images/not-found.webp";
-import playful2SearchNoneWebp from "../../layouts/playful/images/search-none.webp";
-import playful2SignInWebp from "../../layouts/playful/images/sign-in.webp";
-import rhino3 from "../../layouts/rhino/layout.json";
-import rhino3AgentsWebp from "../../layouts/rhino/images/agents.webp";
-import rhino3BundleTileWebp from "../../layouts/rhino/images/bundle-tile.webp";
-import rhino3BundleWebp from "../../layouts/rhino/images/bundle.webp";
-import rhino3EmptyWebp from "../../layouts/rhino/images/empty.webp";
-import rhino3EndWebp from "../../layouts/rhino/images/end.webp";
-import rhino3FolderHeadWebp from "../../layouts/rhino/images/folder-head.webp";
-import rhino3FolderTileWebp from "../../layouts/rhino/images/folder-tile.webp";
-import rhino3FoldersWebp from "../../layouts/rhino/images/folders.webp";
-import rhino3LibraryHeadWebp from "../../layouts/rhino/images/library-head.webp";
-import rhino3LibraryWebp from "../../layouts/rhino/images/library.webp";
-import rhino3MarkWebp from "../../layouts/rhino/images/mark.webp";
-import rhino3NotFoundWebp from "../../layouts/rhino/images/not-found.webp";
-import rhino3PluginsWebp from "../../layouts/rhino/images/plugins.webp";
-import rhino3SearchNoneWebp from "../../layouts/rhino/images/search-none.webp";
-import rhino3SignInWebp from "../../layouts/rhino/images/sign-in.webp";
-import rhino3SourcesWebp from "../../layouts/rhino/images/sources.webp";
-import rhino3StartWebp from "../../layouts/rhino/images/start.webp";
-import rhino3StatusWebp from "../../layouts/rhino/images/status.webp";
-import rhino3StylesWebp from "../../layouts/rhino/images/styles.webp";
-import rhino3TrustWebp from "../../layouts/rhino/images/trust.webp";
-import rhino3UsersWebp from "../../layouts/rhino/images/users.webp";
-import rhino3ViewerWebp from "../../layouts/rhino/images/viewer.webp";
-import rhino3VisibilityWebp from "../../layouts/rhino/images/visibility.webp";
+import cookbook1 from "../../layouts/cookbook/layout.json";
+import cookbook1AgentsWebp from "../../layouts/cookbook/images/agents.webp";
+import cookbook1BundleEmptyWebp from "../../layouts/cookbook/images/bundle-empty.webp";
+import cookbook1BundleWebp from "../../layouts/cookbook/images/bundle.webp";
+import cookbook1EmptyWebp from "../../layouts/cookbook/images/empty.webp";
+import cookbook1EndWebp from "../../layouts/cookbook/images/end.webp";
+import cookbook1FindWebp from "../../layouts/cookbook/images/find.webp";
+import cookbook1FolderHeadWebp from "../../layouts/cookbook/images/folder-head.webp";
+import cookbook1FolderWebp from "../../layouts/cookbook/images/folder.webp";
+import cookbook1FoldersWebp from "../../layouts/cookbook/images/folders.webp";
+import cookbook1LibraryHeadWebp from "../../layouts/cookbook/images/library-head.webp";
+import cookbook1MarkSvg from "../../layouts/cookbook/images/mark.svg";
+import cookbook1NotFoundWebp from "../../layouts/cookbook/images/not-found.webp";
+import cookbook1PluginsWebp from "../../layouts/cookbook/images/plugins.webp";
+import cookbook1ReadWebp from "../../layouts/cookbook/images/read.webp";
+import cookbook1SearchNoneWebp from "../../layouts/cookbook/images/search-none.webp";
+import cookbook1SignInWebp from "../../layouts/cookbook/images/sign-in.webp";
+import cookbook1SourcesWebp from "../../layouts/cookbook/images/sources.webp";
+import cookbook1StartWebp from "../../layouts/cookbook/images/start.webp";
+import cookbook1StatusWebp from "../../layouts/cookbook/images/status.webp";
+import cookbook1StylesWebp from "../../layouts/cookbook/images/styles.webp";
+import cookbook1TrustWebp from "../../layouts/cookbook/images/trust.webp";
+import cookbook1UsersWebp from "../../layouts/cookbook/images/users.webp";
+import cookbook1ViewerWebp from "../../layouts/cookbook/images/viewer.webp";
+import cookbook1VisibilityWebp from "../../layouts/cookbook/images/visibility.webp";
+import cortex2 from "../../layouts/cortex/layout.json";
+import cortex2AgentsWebp from "../../layouts/cortex/images/agents.webp";
+import cortex2BundleEmptyWebp from "../../layouts/cortex/images/bundle-empty.webp";
+import cortex2BundleWebp from "../../layouts/cortex/images/bundle.webp";
+import cortex2EmptyWebp from "../../layouts/cortex/images/empty.webp";
+import cortex2EndWebp from "../../layouts/cortex/images/end.webp";
+import cortex2FindWebp from "../../layouts/cortex/images/find.webp";
+import cortex2FolderHeadWebp from "../../layouts/cortex/images/folder-head.webp";
+import cortex2FolderWebp from "../../layouts/cortex/images/folder.webp";
+import cortex2FoldersWebp from "../../layouts/cortex/images/folders.webp";
+import cortex2LibraryHeadWebp from "../../layouts/cortex/images/library-head.webp";
+import cortex2MarkWebp from "../../layouts/cortex/images/mark.webp";
+import cortex2NotFoundWebp from "../../layouts/cortex/images/not-found.webp";
+import cortex2PluginsWebp from "../../layouts/cortex/images/plugins.webp";
+import cortex2ReadWebp from "../../layouts/cortex/images/read.webp";
+import cortex2SearchNoneWebp from "../../layouts/cortex/images/search-none.webp";
+import cortex2SignInWebp from "../../layouts/cortex/images/sign-in.webp";
+import cortex2SourcesWebp from "../../layouts/cortex/images/sources.webp";
+import cortex2StartWebp from "../../layouts/cortex/images/start.webp";
+import cortex2StatusWebp from "../../layouts/cortex/images/status.webp";
+import cortex2StylesWebp from "../../layouts/cortex/images/styles.webp";
+import cortex2TrustWebp from "../../layouts/cortex/images/trust.webp";
+import cortex2UsersWebp from "../../layouts/cortex/images/users.webp";
+import cortex2ViewerWebp from "../../layouts/cortex/images/viewer.webp";
+import cortex2VisibilityWebp from "../../layouts/cortex/images/visibility.webp";
+import playful3 from "../../layouts/playful/layout.json";
+import playful3BundleWebp from "../../layouts/playful/images/bundle.webp";
+import playful3EmptyWebp from "../../layouts/playful/images/empty.webp";
+import playful3FolderHeadWebp from "../../layouts/playful/images/folder-head.webp";
+import playful3LibraryHeadWebp from "../../layouts/playful/images/library-head.webp";
+import playful3NotFoundWebp from "../../layouts/playful/images/not-found.webp";
+import playful3SearchNoneWebp from "../../layouts/playful/images/search-none.webp";
+import playful3SignInWebp from "../../layouts/playful/images/sign-in.webp";
+import rhino4 from "../../layouts/rhino/layout.json";
+import rhino4AgentsWebp from "../../layouts/rhino/images/agents.webp";
+import rhino4BundleTileWebp from "../../layouts/rhino/images/bundle-tile.webp";
+import rhino4BundleWebp from "../../layouts/rhino/images/bundle.webp";
+import rhino4EmptyWebp from "../../layouts/rhino/images/empty.webp";
+import rhino4EndWebp from "../../layouts/rhino/images/end.webp";
+import rhino4FolderHeadWebp from "../../layouts/rhino/images/folder-head.webp";
+import rhino4FolderTileWebp from "../../layouts/rhino/images/folder-tile.webp";
+import rhino4FoldersWebp from "../../layouts/rhino/images/folders.webp";
+import rhino4LibraryHeadWebp from "../../layouts/rhino/images/library-head.webp";
+import rhino4LibraryWebp from "../../layouts/rhino/images/library.webp";
+import rhino4MarkWebp from "../../layouts/rhino/images/mark.webp";
+import rhino4NotFoundWebp from "../../layouts/rhino/images/not-found.webp";
+import rhino4PluginsWebp from "../../layouts/rhino/images/plugins.webp";
+import rhino4SearchNoneWebp from "../../layouts/rhino/images/search-none.webp";
+import rhino4SignInWebp from "../../layouts/rhino/images/sign-in.webp";
+import rhino4SourcesWebp from "../../layouts/rhino/images/sources.webp";
+import rhino4StartWebp from "../../layouts/rhino/images/start.webp";
+import rhino4StatusWebp from "../../layouts/rhino/images/status.webp";
+import rhino4StylesWebp from "../../layouts/rhino/images/styles.webp";
+import rhino4TrustWebp from "../../layouts/rhino/images/trust.webp";
+import rhino4UsersWebp from "../../layouts/rhino/images/users.webp";
+import rhino4ViewerWebp from "../../layouts/rhino/images/viewer.webp";
+import rhino4VisibilityWebp from "../../layouts/rhino/images/visibility.webp";
 
 /** Every layout by its identifier: its manifest and its pictures by the names of their files. */
 export const LAYOUT_FILES: Record<
@@ -101,73 +126,102 @@ export const LAYOUT_FILES: Record<
       "visibility.webp": okf0VisibilityWebp,
     },
   },
-  cortex: {
-    manifest: cortex1,
+  cookbook: {
+    manifest: cookbook1,
     pictures: {
-      "agents.webp": cortex1AgentsWebp,
-      "bundle-empty.webp": cortex1BundleEmptyWebp,
-      "bundle.webp": cortex1BundleWebp,
-      "empty.webp": cortex1EmptyWebp,
-      "end.webp": cortex1EndWebp,
-      "find.webp": cortex1FindWebp,
-      "folder-head.webp": cortex1FolderHeadWebp,
-      "folder.webp": cortex1FolderWebp,
-      "folders.webp": cortex1FoldersWebp,
-      "library-head.webp": cortex1LibraryHeadWebp,
-      "mark.webp": cortex1MarkWebp,
-      "not-found.webp": cortex1NotFoundWebp,
-      "plugins.webp": cortex1PluginsWebp,
-      "read.webp": cortex1ReadWebp,
-      "search-none.webp": cortex1SearchNoneWebp,
-      "sign-in.webp": cortex1SignInWebp,
-      "sources.webp": cortex1SourcesWebp,
-      "start.webp": cortex1StartWebp,
-      "status.webp": cortex1StatusWebp,
-      "styles.webp": cortex1StylesWebp,
-      "trust.webp": cortex1TrustWebp,
-      "users.webp": cortex1UsersWebp,
-      "viewer.webp": cortex1ViewerWebp,
-      "visibility.webp": cortex1VisibilityWebp,
+      "agents.webp": cookbook1AgentsWebp,
+      "bundle-empty.webp": cookbook1BundleEmptyWebp,
+      "bundle.webp": cookbook1BundleWebp,
+      "empty.webp": cookbook1EmptyWebp,
+      "end.webp": cookbook1EndWebp,
+      "find.webp": cookbook1FindWebp,
+      "folder-head.webp": cookbook1FolderHeadWebp,
+      "folder.webp": cookbook1FolderWebp,
+      "folders.webp": cookbook1FoldersWebp,
+      "library-head.webp": cookbook1LibraryHeadWebp,
+      "mark.svg": cookbook1MarkSvg,
+      "not-found.webp": cookbook1NotFoundWebp,
+      "plugins.webp": cookbook1PluginsWebp,
+      "read.webp": cookbook1ReadWebp,
+      "search-none.webp": cookbook1SearchNoneWebp,
+      "sign-in.webp": cookbook1SignInWebp,
+      "sources.webp": cookbook1SourcesWebp,
+      "start.webp": cookbook1StartWebp,
+      "status.webp": cookbook1StatusWebp,
+      "styles.webp": cookbook1StylesWebp,
+      "trust.webp": cookbook1TrustWebp,
+      "users.webp": cookbook1UsersWebp,
+      "viewer.webp": cookbook1ViewerWebp,
+      "visibility.webp": cookbook1VisibilityWebp,
+    },
+  },
+  cortex: {
+    manifest: cortex2,
+    pictures: {
+      "agents.webp": cortex2AgentsWebp,
+      "bundle-empty.webp": cortex2BundleEmptyWebp,
+      "bundle.webp": cortex2BundleWebp,
+      "empty.webp": cortex2EmptyWebp,
+      "end.webp": cortex2EndWebp,
+      "find.webp": cortex2FindWebp,
+      "folder-head.webp": cortex2FolderHeadWebp,
+      "folder.webp": cortex2FolderWebp,
+      "folders.webp": cortex2FoldersWebp,
+      "library-head.webp": cortex2LibraryHeadWebp,
+      "mark.webp": cortex2MarkWebp,
+      "not-found.webp": cortex2NotFoundWebp,
+      "plugins.webp": cortex2PluginsWebp,
+      "read.webp": cortex2ReadWebp,
+      "search-none.webp": cortex2SearchNoneWebp,
+      "sign-in.webp": cortex2SignInWebp,
+      "sources.webp": cortex2SourcesWebp,
+      "start.webp": cortex2StartWebp,
+      "status.webp": cortex2StatusWebp,
+      "styles.webp": cortex2StylesWebp,
+      "trust.webp": cortex2TrustWebp,
+      "users.webp": cortex2UsersWebp,
+      "viewer.webp": cortex2ViewerWebp,
+      "visibility.webp": cortex2VisibilityWebp,
     },
   },
   playful: {
-    manifest: playful2,
+    manifest: playful3,
     pictures: {
-      "bundle.webp": playful2BundleWebp,
-      "empty.webp": playful2EmptyWebp,
-      "folder-head.webp": playful2FolderHeadWebp,
-      "library-head.webp": playful2LibraryHeadWebp,
-      "not-found.webp": playful2NotFoundWebp,
-      "search-none.webp": playful2SearchNoneWebp,
-      "sign-in.webp": playful2SignInWebp,
+      "bundle.webp": playful3BundleWebp,
+      "empty.webp": playful3EmptyWebp,
+      "folder-head.webp": playful3FolderHeadWebp,
+      "library-head.webp": playful3LibraryHeadWebp,
+      "not-found.webp": playful3NotFoundWebp,
+      "search-none.webp": playful3SearchNoneWebp,
+      "sign-in.webp": playful3SignInWebp,
     },
   },
   rhino: {
-    manifest: rhino3,
+    manifest: rhino4,
     pictures: {
-      "agents.webp": rhino3AgentsWebp,
-      "bundle-tile.webp": rhino3BundleTileWebp,
-      "bundle.webp": rhino3BundleWebp,
-      "empty.webp": rhino3EmptyWebp,
-      "end.webp": rhino3EndWebp,
-      "folder-head.webp": rhino3FolderHeadWebp,
-      "folder-tile.webp": rhino3FolderTileWebp,
-      "folders.webp": rhino3FoldersWebp,
-      "library-head.webp": rhino3LibraryHeadWebp,
-      "library.webp": rhino3LibraryWebp,
-      "mark.webp": rhino3MarkWebp,
-      "not-found.webp": rhino3NotFoundWebp,
-      "plugins.webp": rhino3PluginsWebp,
-      "search-none.webp": rhino3SearchNoneWebp,
-      "sign-in.webp": rhino3SignInWebp,
-      "sources.webp": rhino3SourcesWebp,
-      "start.webp": rhino3StartWebp,
-      "status.webp": rhino3StatusWebp,
-      "styles.webp": rhino3StylesWebp,
-      "trust.webp": rhino3TrustWebp,
-      "users.webp": rhino3UsersWebp,
-      "viewer.webp": rhino3ViewerWebp,
-      "visibility.webp": rhino3VisibilityWebp,
+      "agents.webp": rhino4AgentsWebp,
+      "bundle-tile.webp": rhino4BundleTileWebp,
+      "bundle.webp": rhino4BundleWebp,
+      "empty.webp": rhino4EmptyWebp,
+      "end.webp": rhino4EndWebp,
+      "folder-head.webp": rhino4FolderHeadWebp,
+      "folder-tile.webp": rhino4FolderTileWebp,
+      "folders.webp": rhino4FoldersWebp,
+      "library-head.webp": rhino4LibraryHeadWebp,
+      "library.webp": rhino4LibraryWebp,
+      "mark.webp": rhino4MarkWebp,
+      "not-found.webp": rhino4NotFoundWebp,
+      "plugins.webp": rhino4PluginsWebp,
+      "search-none.webp": rhino4SearchNoneWebp,
+      "sign-in.webp": rhino4SignInWebp,
+      "sources.webp": rhino4SourcesWebp,
+      "start.webp": rhino4StartWebp,
+      "status.webp": rhino4StatusWebp,
+      "styles.webp": rhino4StylesWebp,
+      "trust.webp": rhino4TrustWebp,
+      "users.webp": rhino4UsersWebp,
+      "viewer.webp": rhino4ViewerWebp,
+      "visibility.webp": rhino4VisibilityWebp,
     },
   },
 };
