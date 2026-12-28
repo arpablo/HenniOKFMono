@@ -183,7 +183,7 @@ describe("the template and the guide of a layout", () => {
   });
 
   it("the guide names every colour and every place, and those with a description", () => {
-    const guide = read("manuals/okf-ui-components/layouts.md");
+    const guide = read("manuals/developer-handbook/layouts/reference.md");
     const rows = guide.split("\n").filter((line) => line.startsWith("| `"));
     const named = (key: string) => rows.filter((row) => row.includes(`\`${key}\``));
     for (const key of [...Object.keys(LAYOUT_COLOURS), ...Object.keys(LAYOUT_HEADER_COLOURS)]) {

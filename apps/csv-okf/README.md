@@ -26,7 +26,7 @@ converter on `@okfmono/okf-producer`.
 
 Without `csv-okf.json` the first column is the title and all others are listed
 on the page. With the file you say more. The guide
-[Bring in a CSV file](../../manuals/connect-knowledge-sources/csv-table.md)
+[Bring in a CSV file](../../manuals/okf-viewer-documentation/converters/csv-table.md)
 describes every key with an example.
 
 ## What is not there

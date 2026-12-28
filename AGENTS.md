@@ -25,7 +25,7 @@ switches at `/settings/viewer`; `examples/`
 holds eight example bundles, a selection of those in the repository HenniOKFExamples, `faulty-examples/` five that break the
 rules on purpose.
 `manuals/` holds the documentation of the viewer, a series of six articles that
-introduce it, two specifications, the reference of the UI components, a tutorial on the packages and a guide to changing the viewer in its code. Details in
+introduce it, two specifications and a handbook for developers. Details in
 `context/status.md`, open points below.
 
 ## What this repository is
@@ -65,11 +65,11 @@ compiles them along with its own code.
 | `faulty-examples/` | five bundles `faulty-…` that raise the findings on purpose, with their licence |
 | `tests/` | tests across packages, the test of `examples/` and of the bundles of `manuals/` |
 | `test-support/` | helpers shared by the tests |
-| `tutorial/` | the code of the tutorial `manuals/build-your-own-okf-app`: one application in five steps and a second one that a coding agent built and changed in two more, each step a workspace of its own, and the bundle `handbook/` |
-| `manuals/` | eight OKF bundles: `okf-viewer-documentation` (three maps over the same pages, Up and Running, User Manual and Admin Handbook with the installation, in folders by topic, each topic described once), `introducing-okf-viewer` (a series of six articles in the style of Medium on how the viewer came about, with detail pages), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile), `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`) `okf-ui-components` (the React components and the style sheet, for developers), `build-your-own-okf-app` (the tutorial on the packages), `enhance-okf-viewer` (changing the viewer in its code, so far how to create a layout by hand and with AI) and `connect-knowledge-sources` (for admins, how to connect the converters for Obsidian and for CSV files, also in Docker, and for developers, how to write a converter or a service) |
+| `tutorial/` | the code of the tutorial `manuals/developer-handbook/tutorial`: one application in five steps and a second one that a coding agent built and changed in two more, each step a workspace of its own, and the bundle `handbook/` |
+| `manuals/` | five OKF bundles: `okf-viewer-documentation` (three maps over the same pages, Up and Running, User Manual and Admin Handbook with the installation and the converters for Obsidian and CSV files, in folders by topic, each topic described once), `developer-handbook` (four maps over the same pages, Make a Layout, Change the Viewer, Build Your Own App with the tutorial and a page per package, and Write a Converter), `introducing-okf-viewer` (a series of six articles in the style of Medium on how the viewer came about, with detail pages), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile) and `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`) |
 | `context/` | status, decisions, learnings, inventory, writing rules, the consumer rules of OKF, the finding codes, the package graph |
 | `docker/` | the image of the bundle viewer and the one of the converters, Compose for a VPS and for Traefik, the backup; `INSTALL.md` at the root leads to the installation pages of the documentation |
-| `.github/workflows/` | the check on every push and pull request, the image after a green check of `main`, and the release with the tests on Windows and the long tests (`context/releases.md`) |
+| `.github/workflows/` | the check on every push and pull request, the image after a green check of `main`, and the release with the tests on Windows and the long tests (`manuals/developer-handbook/viewer/releases.md`) |
 | `.claude/skills/` | skills for agents: `okf-app-building` (an application of your own in `apps/` on the packages), `layout-building` (a layout of the viewer), `vps-deploy` (updating the VPS), `article-writing` (the articles of `introducing-okf-viewer`) and `scp-bundle-authoring` (bundles with the OKF Structured Concept Profile) |
 
 `Optimierungen.md` at the root is the plan for making the viewer faster and
@@ -94,7 +94,7 @@ name, of which you read only the one you need.
 | `context/writing-rules.md` | the binding rules for prose: no dashes, no semicolons, no colons in articles, sentence length, phrases to avoid, tone | you write or rewrite a page of a bundle, `README.md` or `INSTALL.md` |
 | `context/consumer-rules.md` | every consumer rule of OKF v0.3, numbered as the tests name them, with how the packages handle it | you change the reading core or a test names a rule number |
 | `context/findings.md` | every finding code with severity, rule and label | you add or change a finding code |
-| `context/releases.md` | how a release is made, what it holds, what runs when | you make a release or change a workflow |
+| `manuals/developer-handbook/viewer/releases.md` | how a release is made, what it holds, what runs when | you make a release or change a workflow |
 | `context/package-graph.md` | the packages in layers, which may import which, their outside dependencies | you add a package or an import between packages |
 
 New learnings go into `context/memory/`, new decisions into
@@ -108,9 +108,9 @@ Here only the date in the section "Status" changes.
 When a behaviour, a page, a setting or a command of the viewer changes,
 the affected page of `okf-viewer-documentation` changes along, its
 `generated.at` is updated and its `log.md` gets an entry. When a
-component or the style sheet changes, the same holds for its page in
-`okf-ui-components`. A chapter of `build-your-own-okf-app` quotes the code
-of its step in `tutorial/` word for word; `tests/tutorial.test.ts` compares
+component, the style sheet, a layout key, a workflow or the frame for
+converters changes, the same holds for its page in `developer-handbook`. A
+chapter in its folder `tutorial/` quotes the code of its step in `tutorial/` word for word; `tests/tutorial.test.ts` compares
 them. Every page
 except `index.md` and `log.md` has front matter with `type`, `title`,
 `description`, `tags` and `generated`, and its line in the `index.md` of

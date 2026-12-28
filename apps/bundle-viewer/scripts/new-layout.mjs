@@ -45,4 +45,4 @@ console.log(`apps/bundle-viewer/layouts/${id}/ looks like OKF so far.
 2. npm run layouts
 3. OKF_STYLE=${id} npm run viewer
 
-manuals/okf-ui-components/layouts.md explains every key.`);
+manuals/developer-handbook/layouts/reference.md explains every key.`);

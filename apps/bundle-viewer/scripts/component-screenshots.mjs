@@ -1,5 +1,5 @@
 /**
- * Takes the example pictures of the bundle `manuals/okf-ui-components`: one
+ * Takes the example pictures of the bundle `manuals/developer-handbook`: one
  * picture of each component as it stands in the running viewer, once in the
  * style variant OKF and once in Playground. Starts the bundle viewer on the
  * library of the examples with a fresh data directory, creates the first
@@ -33,7 +33,7 @@ const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = path.resolve(APP, "../..");
 const PORT = Number(process.env.OKF_SHOTS_PORT ?? 3395);
 const BASE = `http://localhost:${PORT}`;
-const OUT = path.join(ROOT, "manuals/okf-ui-components/images/components");
+const OUT = path.join(ROOT, "manuals/developer-handbook/images/components");
 const TOKEN = crypto.randomBytes(24).toString("hex");
 const PASSWORD = crypto.randomBytes(12).toString("hex");
 const DATA = fs.mkdtempSync(path.join(os.tmpdir(), "okf-component-shots-"));

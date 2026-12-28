@@ -3,7 +3,7 @@ type: Guide
 title: The control file
 description: The small JSON file beside a table or in a vault that tells a converter what the source means, with a short example for each question it answers.
 tags: [converters, json, obsidian, csv, configuration]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T12:54:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T17:15:00Z" }
 ---
 
 # Why a file
@@ -65,7 +65,7 @@ which word of the table means that a row is deprecated.
 
 # Where every key is described
 
-The bundle **Connect Your Knowledge Sources** in the same library describes
-every key of both files, with an example and its result.
+The **OKF Viewer Documentation** in the same library describes, in its chapter on
+converters, every key of both files, with an example and its result.
 
 Back to [part 3](../okf-as-a-contract.md).

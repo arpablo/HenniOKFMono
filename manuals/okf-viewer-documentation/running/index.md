@@ -18,7 +18,7 @@ What an admin does once the viewer runs, from sources and accounts to updates an
 * [Looking after comments](comments.md) - Answering, archiving and reopening the comments of every account.
 * [Extensions](extensions.md) - Switching on and off what the viewer does beyond plain OKF, such as maps, hazards, embeds and plugins, and features such as ratings and related pages.
 * [Switching on the semantic search](semantic-search.md) - How the search finds pages by meaning, what it costs the server, and how to choose the model.
-* [Choosing a layout](layout.md) - The four layouts the viewer ships, and choosing one for everyone.
+* [Choosing a layout](layout.md) - The five layouts the viewer ships, and choosing one for everyone.
 * [A layout of your own](own-layout.md) - Making a layout with your colours, fonts and name in the editor, without code.
 * [Status and visits](status.md) - What the status page shows, reading the sources at once, and how often the start page was opened.
 * [Updating the viewer](updates.md) - Getting a newer version with Docker or npm, staying on releases, and going back.

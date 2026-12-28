@@ -33,7 +33,9 @@ Follow one of them page by page, or open it as one long text.
 * [Writing](writing/index.md) - Making a bundle, from the first two files to maps, hazards and embeds.
 * [Installing](installing/index.md) - Every way to run the viewer, the first admin, the start configuration and the checklist before you share.
 * [Running](running/index.md) - What an admin does once the viewer runs, from sources and accounts to updates and backups.
+* [Converters](converters/index.md) - Bringing in an Obsidian vault, a table or another format, on your computer or in Docker.
 * [Reference](reference/index.md) - Every setting, every file the viewer keeps, and every special word.
 
 The story of how the viewer came about is in the bundle **Introducing the
-OKF Viewer**.
+OKF Viewer**. How to change it in its code, or build something of your own on it,
+is in the **OKF Viewer Developer Handbook**.

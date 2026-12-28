@@ -43,12 +43,9 @@
       "bundles": [
         "introducing-okf-viewer",
         "okf-viewer-documentation",
+        "developer-handbook",
         "okf-structured-concept-profile",
-        "okf-viewer-extensions",
-        "okf-ui-components",
-        "build-your-own-okf-app",
-        "enhance-okf-viewer",
-        "connect-knowledge-sources"
+        "okf-viewer-extensions"
       ]
     }
   ]

@@ -216,6 +216,7 @@ repository is looked up here.
 | 175 | A fifth layout, for cookbooks | [look](decisions/look.md) |
 | 177 | A layout per folder | [look](decisions/look.md) |
 | 178 | A layout per bundle | [look](decisions/look.md) |
+| 179 | The documentation for developers as one handbook | [documents](decisions/documents.md) |
 | 176 | The head of a page stays while the text scrolls | [reading](decisions/reading.md) |
 
 ## Determined by Claude, confirmed
@@ -536,6 +537,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | LR | Which hazards an embedded text brings along | [reading](decisions/reading.md) |
 | LS | How Cookbook is laid out | [look](decisions/look.md) |
 | LU | How a folder and a bundle have a layout | [look](decisions/look.md) |
+| LV | How the handbook for developers is laid out | [documents](decisions/documents.md) |
 | LT | When the head of a page is a line | [reading](decisions/reading.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |

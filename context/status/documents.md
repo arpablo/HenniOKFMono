@@ -4,13 +4,21 @@ What exists and since when, on the bundles of `manuals/`, articles, screenshots,
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-28: the handbook for developers
+
+`manuals/developer-handbook` has 54 pages in folders by topic and four maps
+over them, Make a Layout, Change the Viewer, Build Your Own App and Write a
+Converter (decision 179, determination LV). Seven pages are new, the others
+come from four bundles that are gone. The six pages for admins on converters
+stand in `okf-viewer-documentation/converters/`, and the Admin Handbook has a
+chapter for them.
+
 ## 2026-12-28: the documentation as three manuals
 
 `manuals/okf-viewer-documentation` has 56 pages in folders by topic and three
 maps over them, Up and Running, User Manual and Admin Handbook (decision 171,
 determination LN). `INSTALL.md` leads to its pages. The comparison with
-Obsidian is a detail page of `introducing-okf-viewer`. Open: the Developer
-Handbook as a bundle of its own.
+Obsidian is a detail page of `introducing-okf-viewer`.
 
 ## 2026-12-26: the guide to knowledge sources in two parts
 

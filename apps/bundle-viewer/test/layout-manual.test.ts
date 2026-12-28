@@ -5,16 +5,13 @@ import { cleanUp, tempDir } from "../../../test-support/helpers";
 import { checkLayouts } from "../scripts/layout-check";
 
 /**
- * The layouts that `manuals/enhance-okf-viewer` teaches, put together from
+ * The layouts that `manuals/developer-handbook` teaches, put together from
  * the code its chapters quote. A reader who copies them gets a layout that
  * keeps the contract.
  */
 
 const APP = path.resolve(import.meta.dirname, "..");
-const SECTION = path.resolve(
-  APP,
-  "../../manuals/enhance-okf-viewer/create-an-individual-layout",
-);
+const SECTION = path.resolve(APP, "../../manuals/developer-handbook/layouts");
 const STANDARD = path.join(APP, "layouts", "okf");
 
 afterEach(() => cleanUp());

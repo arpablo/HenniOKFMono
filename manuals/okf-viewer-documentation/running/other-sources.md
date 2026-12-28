@@ -3,7 +3,7 @@ type: Guide
 title: Web services, directories and zip files
 description: The other kinds of sources, how to check a web service before you add it, and where the converters for Obsidian and CSV files stand.
 tags: [sources, web-service, directory, zip]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T09:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T17:15:00Z" }
 ---
 
 # Four kinds of sources
@@ -86,9 +86,16 @@ its bundles into a folder, and a directory source reads them.
 The token stands in the environment of the viewer, like that of a private
 repository ([The token of a private source](git-sources.md#the-token-of-a-private-source)).
 
-# Converters for Obsidian and CSV files
+# Knowledge in another format
 
-The source code holds two converters that run as a web service. One turns a
-vault of Obsidian into a bundle, the other a table in a CSV file. The bundle
-**Connect Your Knowledge Sources** shows how to run them, also with Docker,
-and how to write one of your own.
+The viewer reads only OKF. A converter stands between it and every other
+format. It reads your notes or your table and hands over a bundle.
+
+| Your situation | Way |
+| --- | --- |
+| You already write OKF | no converter. Use a Git repository or a folder as the source |
+| Your notes lie in Obsidian | [the converter for Obsidian](../converters/obsidian-vault.md) |
+| You have a table as a CSV file | [the converter for CSV files](../converters/csv-table.md) |
+| Your viewer runs in Docker | [the converters as services](../converters/converters-in-docker.md) |
+| Someone gave you a converter | [Connect a converter](../converters/connect-a-converter.md) |
+| There is no converter for your format | the map "Write a Converter" of the **OKF Viewer Developer Handbook** |

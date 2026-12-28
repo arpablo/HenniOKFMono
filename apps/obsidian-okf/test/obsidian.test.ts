@@ -104,7 +104,7 @@ describe("the links on the page of the manual", () => {
   const manual = fs.readFileSync(
     path.join(
       import.meta.dirname,
-      "../../../manuals/connect-knowledge-sources/obsidian-configuration.md",
+      "../../../manuals/okf-viewer-documentation/converters/obsidian-configuration.md",
     ),
     "utf8",
   );
@@ -648,7 +648,7 @@ generated: { by: "human:own", at: "2026-01-01T00:00:00Z" }
 
   it.each([
     "apps/obsidian-okf/README.md",
-    "manuals/connect-knowledge-sources/obsidian-configuration.md",
+    "manuals/okf-viewer-documentation/converters/obsidian-configuration.md",
   ])("is shown with every key in %s", (page) => {
     const text = fs.readFileSync(path.join(import.meta.dirname, "../../..", page), "utf8");
     const blocks = [...text.matchAll(/```json\r?\n([\s\S]*?)```/g)].map((m) => m[1]);

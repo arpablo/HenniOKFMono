@@ -1,6 +1,6 @@
 # Build your own OKF app
 
-The code of the tutorial in `manuals/build-your-own-okf-app`. One
+The code of the tutorial in `manuals/developer-handbook/tutorial`. One
 application grows here from a command line to a team wiki. Every folder
 holds the finished state of one step and runs by itself.
 
