@@ -42,7 +42,7 @@ test.describe("as an admin", () => {
     await page.getByRole("switch", { name: "Skills and plugins" }).click();
     const skills = page.locator('[data-extension="skills"]');
     await expect(skills).toHaveAttribute("data-on", "0");
-    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(8);
+    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(9);
     expect((await page.request.get("/plugins")).status()).toBe(404);
     expect((await page.request.get("/plugins/install.md")).status()).toBe(404);
     expect(await (await page.request.get("/llms.txt")).text()).not.toContain("plugins");
