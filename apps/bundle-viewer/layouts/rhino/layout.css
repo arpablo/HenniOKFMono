@@ -17,6 +17,10 @@
 :root[data-style="rhino"] body {
   background: var(--rhino-grain) var(--color-okf-canvas);
 }
+/* The head of a page stays over the text, on the same paper as the page. */
+:root[data-style="rhino"] .okf-page-head[data-view] {
+  background: var(--rhino-grain) var(--color-okf-canvas);
+}
 :root[data-style="rhino"] .site-brand {
   font-size: 1.5rem;
   font-weight: 400;

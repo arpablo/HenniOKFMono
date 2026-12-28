@@ -3,7 +3,7 @@ type: Guide
 title: Maps
 description: Reading a bundle along a path of its own, such as the first cup of espresso.
 tags: [maps, extensions]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T09:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T11:00:00Z" }
 ---
 
 # Another way through a bundle
@@ -43,6 +43,9 @@ There are two ways in. On the start page of the bundle, **Read as one text**
 stands below the card of each map. While you read along a map, the button with
 the same name stands below the title and opens the map at the page you are on.
 **Page by page** leads back.
+
+The head of the map stays while you scroll and folds to a line, as on
+[every page](page.md). Its button opens or closes all concepts at once.
 
 The admin can switch the reader off, as [Extensions](../running/extensions.md)
 explains. The maps then stay, and the ways into the reader are gone.

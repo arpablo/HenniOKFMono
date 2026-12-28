@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * The reader of a map (a concept of the type `OKF-Map`): its outline fills the
  * page, and each concept opens and closes in its place. The title of the map
  * is the first heading, the entries and the headings inside the concepts
- * follow by their depth. 404 while the extension `maps` or the feature
+ * follow by their depth. The head stays while the text scrolls. 404 while the extension `maps` or the feature
  * `reader` is off.
  */
 export default async function MapReaderPage({ params }: Props) {
@@ -47,34 +47,51 @@ export default async function MapReaderPage({ params }: Props) {
   return (
     <main className="mx-auto max-w-4xl px-4 py-10">
       <article data-map-reader={map.title}>
-        <Breadcrumbs
-          navigation={pageNavigation(reading.view, page.pageId)}
-          place={[
-            { title: t.libraryHome.library, href: "/" },
-            ...place.map((f) => ({ title: f.name, href: folderAddress(f.id), folder: true })),
-          ]}
-          t={t}
-        />
-        <p className="okf-eyebrow mt-5">{t.reader.label}</p>
-        <h1 className="mt-2 text-3xl font-medium leading-tight break-words hyphens-auto sm:text-4xl">
-          {map.title}
-        </h1>
-        <div className="accent-rule mt-3" aria-hidden />
-        {page.description && (
-          <p className="mt-4 text-xl leading-relaxed text-okf-text">{page.description}</p>
-        )}
-        <p className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-okf-muted">
-          <span>{t.reader.hint}</span>
-          <Link href={mapEntry(reading.view, map).href} className="okf-link">
-            {t.reader.pages} <span aria-hidden>→</span>
-          </Link>
-        </p>
         <MapReader
           key={`${slug}/${map.route}`}
           entries={entries}
           load={readConcepts.bind(null, slug, map.route)}
           storageKey={`okf-reader:${slug}/${map.route}`}
           labels={t.reader}
+          head={{
+            title: map.title,
+            labels: t.reading.head,
+            above: (
+              <>
+                <Breadcrumbs
+                  navigation={pageNavigation(reading.view, page.pageId)}
+                  place={[
+                    { title: t.libraryHome.library, href: "/" },
+                    ...place.map((f) => ({
+                      title: f.name,
+                      href: folderAddress(f.id),
+                      folder: true,
+                    })),
+                  ]}
+                  t={t}
+                />
+                <p className="okf-eyebrow mt-5">{t.reader.label}</p>
+              </>
+            ),
+            about: (
+              <>
+                <div className="accent-rule mt-3" aria-hidden />
+                {page.description && (
+                  <p className="mt-4 text-xl leading-relaxed text-okf-text">
+                    {page.description}
+                  </p>
+                )}
+              </>
+            ),
+            actions: (
+              <>
+                <span>{t.reader.hint}</span>
+                <Link href={mapEntry(reading.view, map).href} className="okf-link">
+                  {t.reader.pages} <span aria-hidden>→</span>
+                </Link>
+              </>
+            ),
+          }}
         />
       </article>
     </main>

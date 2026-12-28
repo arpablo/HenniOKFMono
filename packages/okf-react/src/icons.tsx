@@ -131,6 +131,15 @@ export function SpeechIcon(p: Props) {
   );
 }
 
+/** Points down: there is more to unfold. */
+export function ChevronIcon(p: Props) {
+  return (
+    <Svg {...p}>
+      <path d="m6 9 6 6 6-6" />
+    </Svg>
+  );
+}
+
 export function CloseIcon(p: Props) {
   return (
     <Svg {...p}>

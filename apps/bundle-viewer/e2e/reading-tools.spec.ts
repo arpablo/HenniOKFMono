@@ -16,7 +16,7 @@ test("the keyboard search returns the focus, and there is no reading mode", asyn
   await page.keyboard.press("Escape");
   await expect(details).toBeFocused();
   // Folding the contents is what is left of the mode on a desktop.
-  await page.getByRole("button", { name: "collapse" }).click();
+  await page.getByRole("button", { name: "collapse", exact: true }).click();
   await expect(page.getByRole("navigation", { name: "Contents" })).toBeHidden();
 });
 test("the current page stays in view in the contents", async ({ page }) => {

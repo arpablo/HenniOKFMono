@@ -42,6 +42,7 @@
 | `media-view.ts` | the shape of a file to embed or link | `MediaView` |
 | `navigation.tsx` | breadcrumb, previous and next, related pages, table of contents | `Breadcrumbs`, `PageNeighbours`, `RelatedPage`, `RelatedPages`, `TableOfContents` |
 | `reading-layout.tsx` | the reading view with the folding contents, the drawer and the panel of the page (client) | `ReadingLayout`, `ReadingLayoutLabels` |
+| `page-head.tsx` | the head of a page that stays while the text scrolls and folds to a line (client) | `PageHead`, `PageHeadLabels` |
 | `path-field.tsx` | a path field as link or text | `Lookup`, `PathFieldView` |
 | `search-field.tsx` | the search of a header: magnifier, panel, suggestions, "Search in" (client) | `SearchSuggestion`, `SearchScope`, `Magnifier`, `SearchField` |
 | `search-scope.tsx` | "Search in": the choice of folders and bundles as chips and a list (client) | `ScopeFolder`, `ScopeBundle`, `ScopeOptions`, `ScopeChoice`, `NO_SCOPE`, `scopeQuery`, `ScopePicker` |

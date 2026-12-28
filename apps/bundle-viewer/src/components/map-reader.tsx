@@ -1,6 +1,7 @@
 "use client";
 
 import { type MouseEvent, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { PageHead, type PageHeadLabels } from "@okfmono/okf-react/page-head";
 import { Heading } from "@okfmono/okf-react/heading";
 import { INSIDE, type ReaderEntry, flatEntries } from "../lib/reader-entries";
 
@@ -36,6 +37,7 @@ export function MapReader({
   load,
   storageKey,
   labels,
+  head,
 }: {
   entries: ReaderEntry[];
   /** Fetches the texts of entries by their IDs. */
@@ -43,6 +45,14 @@ export function MapReader({
   /** Where the open entries are kept in the browser. */
   storageKey: string;
   labels: MapReaderLabels;
+  /** The head of the page; the button that opens all concepts joins its actions. */
+  head: {
+    title: string;
+    labels: PageHeadLabels;
+    above: ReactNode;
+    about: ReactNode;
+    actions: ReactNode;
+  };
 }) {
   const concepts = useMemo(() => flatEntries(entries).filter((e) => e.pageId), [entries]);
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
@@ -147,7 +157,7 @@ export function MapReader({
     items.map((e) => {
       const isOpen = open.has(e.id);
       const size = SIZES[e.level] ?? "text-base";
-      const heading = `scroll-mt-24 font-okf-display font-medium leading-snug text-okf-ink ${size}`;
+      const heading = `scroll-mt-[calc(6rem+var(--okf-page-head-height,0px))] font-okf-display font-medium leading-snug text-okf-ink ${size}`;
       return (
         <div
           key={e.id}
@@ -209,17 +219,21 @@ export function MapReader({
 
   return (
     <div onClickCapture={follow}>
-      {concepts.length > 0 && (
-        <p className="mt-4 mb-3 text-right">
-          <button
-            type="button"
-            className="okf-page-panel-button cursor-pointer"
-            onClick={() => (allOpen ? keep(new Set()) : void show(concepts.map((e) => e.id)))}
-          >
-            {allOpen ? labels.collapseAll : labels.expandAll}
-          </button>
-        </p>
-      )}
+      <PageHead title={head.title} labels={head.labels} above={head.above}>
+        {head.about}
+        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-okf-muted">
+          {head.actions}
+          {concepts.length > 0 && (
+            <button
+              type="button"
+              className="okf-page-panel-button ml-auto cursor-pointer"
+              onClick={() => (allOpen ? keep(new Set()) : void show(concepts.map((e) => e.id)))}
+            >
+              {allOpen ? labels.collapseAll : labels.expandAll}
+            </button>
+          )}
+        </div>
+      </PageHead>
       <div className="border-t border-okf-line">{list(entries)}</div>
     </div>
   );

@@ -162,7 +162,7 @@
 .okf-content [id],
 .okf-panel[id],
 .okf-source[id] {
-  scroll-margin-top: var(--spacing-okf-anchor);
+  scroll-margin-top: calc(var(--spacing-okf-anchor) + var(--okf-page-head-height, 0px));
 }
 .okf-content .okf-frame,
 .okf-contract .okf-frame {
@@ -2251,6 +2251,8 @@
   /* --- The page inspector ------------------------------------------------ */
   .okf-page-panel {
     container-type: inline-size;
+    /* The head of the page covers nothing in here. */
+    --okf-page-head-height: 0px;
     color: var(--color-okf-ink);
     overflow-wrap: anywhere;
     scroll-padding-top: 6rem;
@@ -2491,6 +2493,136 @@
   }
   .okf-page-panel__graphs a:hover {
     color: var(--color-okf-accent-hover);
+  }
+  /* --- The head of a page to read (`page-head.tsx`) ----------------------- */
+  :root {
+    --okf-page-head-line: 3rem;
+  }
+  /* The keyboard brings a link of the text into view below the head. */
+  .okf-content :is(a, button, summary) {
+    scroll-margin-top: calc(var(--spacing-okf-anchor) + var(--okf-page-head-height, 0px));
+  }
+  .okf-page-head {
+    position: relative;
+    margin: -0.75rem -0.75rem 0;
+    border-bottom: 1px solid transparent;
+    padding: 0.75rem;
+  }
+  .okf-page-head[data-view] {
+    position: sticky;
+    z-index: 20;
+    background: var(--color-okf-canvas);
+  }
+  .okf-page-head[data-stuck] {
+    border-bottom-color: var(--color-okf-line);
+  }
+  /* The bars above it leave on a narrow screen, and it follows them up. */
+  .okf-page-head[data-view]:not([data-leaves]) {
+    transition: transform 200ms ease-out;
+  }
+  :root[data-okf-bars-away] .okf-page-head[data-stuck] {
+    transform: translateY(calc(-1 * var(--okf-page-head-bars, 0px)));
+  }
+  .okf-page-head__above {
+    padding-right: 7rem;
+  }
+  .okf-page-head__title {
+    margin-top: 1.25rem;
+    font-size: 1.875rem;
+    font-weight: 500;
+    line-height: 1.25;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  .okf-page-head__fold {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    min-width: 2.75rem;
+    min-height: 1.75rem;
+    font-size: 0.75rem;
+    color: var(--color-okf-muted);
+    cursor: pointer;
+    transition: color 150ms;
+  }
+  .okf-page-head__fold:hover {
+    color: var(--color-okf-accent);
+  }
+  .okf-page-head__up {
+    transform: rotate(180deg);
+  }
+  .okf-page-head[data-view="open"] {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  }
+  /* The line: the title and the button, whatever the length of the title. */
+  .okf-page-head[data-view="line"] {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: var(--okf-page-head-line);
+    padding-block: 0;
+  }
+  .okf-page-head[data-view="line"] > :is(.okf-page-head__above, .okf-page-head__below) {
+    display: none;
+  }
+  .okf-page-head[data-view="line"] .okf-page-head__title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    font-size: 1.125rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .okf-page-head[data-view="line"] .okf-page-head__fold {
+    position: static;
+    flex: none;
+    min-height: 2.75rem;
+  }
+  @media (min-width: 40rem) {
+    .okf-page-head__title {
+      font-size: 2.25rem;
+    }
+  }
+  /* Below the width of the contents the way to the page stands in the reading bar. */
+  @media (max-width: 63.99rem) {
+    .okf-page .okf-page-head__title {
+      padding-right: 2.75rem;
+      margin-top: 0;
+    }
+    .okf-page .okf-page-head[data-view="line"] .okf-page-head__title {
+      padding-right: 0;
+    }
+  }
+  @media (max-width: 39.99rem) {
+    .okf-page-head__above {
+      padding-right: 3rem;
+    }
+    .okf-page-head__fold-word {
+      display: none;
+    }
+    .okf-page-head__fold {
+      min-height: 2.5rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .okf-page-head[data-view] {
+      transition: none;
+    }
+  }
+  @media print {
+    .okf-page-head[data-view] {
+      position: static;
+    }
+    .okf-page-head__fold {
+      display: none;
+    }
   }
   .okf-page-head__actions {
     display: flex;

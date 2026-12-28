@@ -4,6 +4,14 @@ What exists and since when, on the reading page, its panel and bars, tags, types
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-28: the head of a page stays
+
+`PageHead` of `@okfmono/okf-react` holds the breadcrumb, title, tags,
+description and actions of a page and of the reader of a map. It stays below
+the header and folds to a line (decision 175, determination LS). Tested in
+`apps/bundle-viewer/e2e/page-head-stays.spec.ts`, looked at in all four
+layouts, in Chromium only, not in Safari.
+
 ## 2026-12-28: a hazard in the text or above it
 
 A concept page and the reader for maps showed a hazard once already

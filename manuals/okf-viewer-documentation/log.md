@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-28
+* **Update**: the head of a page and of the reader of a map stays while the text scrolls and folds to a line with the title. [A page and its details](reading/page.md) and [Maps](reading/maps.md) say so.
 * **Update**: a hazard shows once, at its place when the text takes it in and above the text otherwise. [Hazards](reading/hazards.md) and [Adding maps, hazards and embeds](writing/adding-extensions.md) say where the box stands in each case.
 * **Update**: the graph of a page and the graph of its bundle open in place of the text, beside the contents, from two links in Page details. [Tags, types and the graph](reading/exploring.md) and [A page and its details](reading/page.md) say so.
 * **Update**: the documentation is rebuilt as three manuals over the same pages, [Up and Running](up-and-running.md), the [User Manual](user-manual.md) and the [Admin Handbook](admin-handbook.md). The pages stand in folders by topic, so most of them have a new address, and older entries below link to the page that holds the topic now.

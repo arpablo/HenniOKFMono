@@ -3,7 +3,7 @@ type: Guide
 title: A page and its details
 description: The contents, the head and the text of a page, the panel Page details, and reading on a phone.
 tags: [reading, page-details, phone]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T10:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T11:00:00Z" }
 ---
 
 # What stands where
@@ -20,6 +20,10 @@ Here is where you spend most of your time.
   bundle, folders and library. Then the title, the type and the tags in
   one row, the description, and a row with the
   [trust badge](trust-and-lifecycle.md) and **Page details**.
+- **The head stays.** Everything from the breadcrumb down to that row
+  stays below the header while the text scrolls. **collapse** at its upper
+  right folds it to a line with the title when you want more room, and
+  **expand** brings it back. The browser remembers that for every page.
 - A page that is due for review or deprecated says so above its text,
   with a link to its successor.
 - Below the text, **Related pages** names up to three pages of the same
@@ -53,6 +57,12 @@ the next page, except on a narrow screen such as a phone, where it covers
 the text. A footnote that cites a source, or the trust badge, opens the panel at the
 right place. On a wide screen **Pin** turns it into a column beside the
 text.
+
+# In a small window
+
+Where the head would take too much of the window, it scrolls away at first
+and then stays as the line with the title. The arrow in that line lays the
+whole head over the text, wherever you are on the page, and folds it again.
 
 # On a phone
 
