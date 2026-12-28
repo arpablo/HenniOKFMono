@@ -6,6 +6,7 @@ import { setGuestAccess } from "@okfmono/okf-next/guest-access";
 import { currentVisitor } from "@okfmono/okf-next/session";
 import { VIEWER_PATH } from "../../../lib/addresses";
 import { readConfig } from "../../../lib/config";
+import { setIconHeight } from "../../../lib/display";
 import { isFeatureId, switchExtension } from "../../../lib/extensions";
 import { ensureInstance } from "../../../lib/instance";
 import { readChange } from "../../../lib/library";
@@ -52,6 +53,20 @@ export async function switchExtensionAction(data: FormData): Promise<void> {
     return;
   }
   if (!isFeatureId(id)) await readChange();
+  revalidatePath("/", "layout");
+  revalidatePath(VIEWER_PATH);
+}
+
+/**
+ * Sets up to which height an image in a sentence stays in its line. Only
+ * `display.json` of the data directory is written; the bundles are not read
+ * again.
+ */
+export async function setIconHeightAction(data: FormData): Promise<void> {
+  await ensureInstance();
+  const who = await currentVisitor();
+  if (!who || !can(who.role, "extensions")) return;
+  if (!setIconHeight(readConfig(), String(data.get("iconHeight") ?? ""))) return;
   revalidatePath("/", "layout");
   revalidatePath(VIEWER_PATH);
 }

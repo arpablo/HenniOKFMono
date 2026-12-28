@@ -122,6 +122,11 @@ On 2026-12-06:
      The user chose the minimal panel with sections that unfold. Keep
      pinning and group the information under Overview, Connections and
      Technical. Leave out empty sections.
+169. **A small image in a sentence stays in its line** (2026-12-28). The
+     user saw that small icons stood as blocks of their own and tore the
+     sentence of a step apart. Determination LO.
+170. **The admin sets the height of an icon** (2026-12-28). The user wants
+     the limit of decision 169 as a setting, with an explanation. LO.
 
 ## Determined by Claude, confirmed
 
@@ -360,3 +365,13 @@ On 2026-12-08, confirmed with decision 47:
   A panel that was closed stays closed. The state lasts until the next load
   of the page, only the pin is kept in `localStorage`. A thread of comments
   belongs to its page and is not taken along.
+- **LO. Which images are icons** (decision 169, 2026-12-28, unconfirmed). An
+  icon is an image of at most 64 pixels in height that stands beside words in
+  its paragraph, list item or heading, or in a cell of a table. It is shown
+  no taller than 1.6 times the type, without the frame, and the image viewer
+  leaves it out. A larger image, one of unknown size and one that stands
+  alone stay blocks, so a photo after a line of text looks as before. The
+  limit is a number from 0 to 1000 in the section "Text" of
+  `/settings/viewer` (decision 170), kept in `display.json` of the data
+  directory and in the backup. An icon taller than 64 pixels is marked as
+  shrunk and still opens large with a click.

@@ -3,7 +3,7 @@ type: Reference
 title: Reading a page
 description: "The components that show a page of a bundle. The reading view with its contents and drawer, the panel of a page, the Markdown renderer, the navigation, the head of a page, embeds, safety messages and the image viewer."
 tags: [components, reading, markdown, navigation, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T09:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:00:00Z" }
 ---
 
 # The frame of the reading view
@@ -61,6 +61,7 @@ bundle and the application.
 | `citations`, `sourceLabels` | the footnotes and the labels of the source rows |
 | `sanctionedLine` | where a sanctioned computation block starts |
 | `elementIds` | whether the places of the body get element IDs, on by default |
+| `iconHeight` | up to which height in pixels an image in a sentence is an icon, 64 by default and none with 0 |
 | `warningBlocks` | whether a fenced block `warning` is shown as a safety message |
 | `embed` | a function that sets an embed in, or null to keep the link |
 | `brokenEmbed` | a function that says what stands in the place of an embed without a target, or null to keep the link |
@@ -69,6 +70,12 @@ bundle and the application.
 | `footnotesLevel` | the level of the heading over the footnotes, 2 by default |
 | `idPrefix` | what stands before every element ID and the anchors to them, where a page shows several texts |
 | `labels` | `RenderLabels` |
+
+A small image beside words in a sentence, or in a cell of a table, stands
+in its line as an icon with the class `okf-image--icon`. Small means at most
+`iconHeight` pixels high, 64 by default (`ICON_HEIGHT` of `icon-height.ts`).
+Every other image is a block. An icon taller than 64 pixels also gets
+`okf-image--shrunk`, and a click opens it large.
 
 It knows the alerts of GitHub (`ALERT_KINDS`). A link that does not
 resolve gets `okf-link--broken`, an outside link `okf-link--external`. The
@@ -80,7 +87,7 @@ anchors point to.
 
 **`ImageViewer`** (`image-viewer.tsx`, client) is rendered once in the
 layout. It finds the images that `OkfMarkdown` writes
-(`.okf-content img.okf-image`, or `selector`). A click, Enter or Space
+(`.okf-content img.okf-image` without the icons that are not shrunk, or `selector`). A click, Enter or Space
 opens an image large in a modal dialog. Escape, a click or the button
 closes it, and the focus returns to the image.
 

@@ -31,6 +31,7 @@ import { reviewPage } from "../src/lib/release-admin";
 import { releaseFile, withReleases } from "../src/lib/release-store";
 import { approveAll } from "./plugin-approve";
 import { contract } from "../src/lib/contract";
+import { iconHeightNow, readIconHeight, setIconHeight } from "../src/lib/display";
 import {
   ExtensionRejected,
   extensionActive,
@@ -999,6 +1000,28 @@ describe("the examples", { timeout: 30_000 }, () => {
         ...folder,
         bundles: expect.arrayContaining(folder.bundles),
       });
+    }
+  });
+});
+
+describe("the height of an icon", () => {
+  it("is 64 until the admin sets another, and refuses what is no height", async () => {
+    const dir = await library();
+    const config = readConfig();
+    const file = path.join(dir, "data", "display.json");
+    expect(readIconHeight(config)).toBe(64);
+    expect(setIconHeight(config, "32")).toBe(true);
+    expect(JSON.parse(fs.readFileSync(file, "utf8"))).toEqual({ iconHeight: 32 });
+    expect(iconHeightNow()).toBe(32);
+    for (const value of ["", "-1", "1.5", "1001", "tall"]) {
+      expect(setIconHeight(config, value), value).toBe(false);
+    }
+    expect(iconHeightNow()).toBe(32);
+    expect(setIconHeight(config, "0")).toBe(true);
+    expect(iconHeightNow()).toBe(0);
+    for (const text of ["{ not json", "null", '{"iconHeight":"tall"}']) {
+      fs.writeFileSync(file, text);
+      expect(iconHeightNow(), text).toBe(64);
     }
   });
 });
