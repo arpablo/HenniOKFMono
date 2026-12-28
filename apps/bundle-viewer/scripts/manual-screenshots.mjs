@@ -218,6 +218,9 @@ async function main() {
     await open(page, "/graph?bundle=fina-s1");
     await page.waitForTimeout(2500);
     await shot(page, "graph", both);
+    await open(page, "/bundles/fina-s1/read/cleaning-and-care/descaling?graph=page");
+    await page.waitForTimeout(2500);
+    await shot(page, "page-graph", [DOCS]);
     await open(page, "/tags");
     await shot(page, "tags", [DOCS]);
     await open(page, "/types");

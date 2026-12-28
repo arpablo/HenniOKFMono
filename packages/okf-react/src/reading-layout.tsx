@@ -244,6 +244,7 @@ export function ReadingLayout({
   foldable = false,
   aside,
   panel,
+  wide = false,
   labels,
   children,
 }: {
@@ -269,6 +270,8 @@ export function ReadingLayout({
     technical?: ReactNode;
     labels: PagePanelLabels;
   };
+  /** The page takes the whole width beside the contents, such as a graph. */
+  wide?: boolean;
   labels: ReadingLayoutLabels;
   children: ReactNode;
 }) {
@@ -458,8 +461,8 @@ export function ReadingLayout({
   return (
     <>
       <div
-        className={`mx-auto px-6 py-6 lg:flex lg:gap-10 lg:py-10 ${
-          docked ? "max-w-[97.5rem]" : "max-w-okf-page"
+        className={`mx-auto px-6 lg:flex lg:gap-10 ${
+          wide ? "py-4" : `py-6 lg:py-10 ${docked ? "max-w-[97.5rem]" : "max-w-okf-page"}`
         }`}
       >
         {/* The column: the contents stand fixed beside the page and scroll in

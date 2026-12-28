@@ -60,6 +60,27 @@ export function mapQuery(route: string): string {
   return `?map=${encodeURIComponent(route)}`;
 }
 
+/** The graphs a page shows in place of its text: its own or the one of its bundle. */
+export type PageGraph = "page" | "bundle";
+
+/** The graph chosen in the address of a page (`?graph=page` or `?graph=bundle`), or null. */
+export function pageGraphParam(
+  query: Record<string, string | string[] | undefined>,
+): PageGraph | null {
+  const one = Array.isArray(query.graph) ? query.graph[0] : query.graph;
+  return one === "page" || one === "bundle" ? one : null;
+}
+
+/** A page with a graph in place of its text; the contents stay, along `map` if one is chosen. */
+export function pageGraphAddress(
+  slug: string,
+  route: string,
+  graph: PageGraph,
+  map?: string | null,
+): string {
+  return `${pageAddress(slug, route)}${map ? `${mapQuery(map)}&` : "?"}graph=${graph}`;
+}
+
 export function graphAddress(slug: string): string {
   return `/graph?bundle=${encodeURIComponent(slug)}`;
 }

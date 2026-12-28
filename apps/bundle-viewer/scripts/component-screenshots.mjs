@@ -369,16 +369,9 @@ const SHOTS = [
   },
   {
     name: "local-graph",
-    url: PAGE,
-    prepare: async (page) => {
-      await details(page);
-      await page
-        .getByRole("dialog", { name: "Page details" })
-        .getByRole("tab", { name: "Connections" })
-        .click();
-      await page.waitForTimeout(2500);
-    },
-    select: ".okf-page-panel",
+    url: `${PAGE}?graph=page`,
+    prepare: (page) => page.waitForTimeout(2500),
+    select: ".okf-local-graph",
     max: 800,
   },
 

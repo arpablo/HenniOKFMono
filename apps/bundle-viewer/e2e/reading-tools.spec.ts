@@ -91,14 +91,15 @@ test("the panel shows the same on the previous and the next page", async ({ page
   await expect(page).not.toHaveURL(first);
   await expect(frontMatter).toHaveAttribute("open", "");
   await expect(provenance).not.toHaveAttribute("open");
-  // The graph keeps its two steps and its list.
+  // The graph of a page keeps its two steps on the next one.
   await column.getByRole("tab", { name: "Connections" }).click();
-  await column.getByLabel("Two steps").check();
-  await column.locator(".okf-graph-list summary").click();
+  await column.getByRole("link", { name: "Graph of this page" }).click();
+  await page.getByLabel("Two steps").check();
+  await page.getByRole("link", { name: "Back to the page" }).click();
   await page.locator('.okf-neighbour[rel="prev"]').click();
   await expect(page).toHaveURL(first);
-  await expect(column.getByLabel("Two steps")).toBeChecked();
-  await expect(column.locator(".okf-graph-list")).toHaveAttribute("open", "");
+  await column.getByRole("link", { name: "Graph of this page" }).click();
+  await expect(page.getByLabel("Two steps")).toBeChecked();
 });
 test("a link into the pinned panel scrolls the panel, not the page", async ({ page }) => {
   await page.setViewportSize({ width: 1600, height: 500 });

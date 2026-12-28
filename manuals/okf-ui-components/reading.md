@@ -3,7 +3,7 @@ type: Reference
 title: Reading a page
 description: "The components that show a page of a bundle. The reading view with its contents and drawer, the panel of a page, the Markdown renderer, the navigation, the head of a page, embeds, safety messages and the image viewer."
 tags: [components, reading, markdown, navigation, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T10:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:30:00Z" }
 ---
 
 # The frame of the reading view
@@ -27,6 +27,7 @@ The window does not move.
 | `foldable` | whether sections fold. Only what holds the current page is open at first. |
 | `aside` | what stands above the contents, in the column and in the drawer |
 | `panel` | `details`, `graph`, optional `relationships` and `technical`, and `PagePanelLabels` |
+| `wide` | the page takes the whole width beside the contents, such as a graph |
 | `labels` | `ReadingLayoutLabels`, as strings |
 
 **`PagePanel`** (`page-panel.tsx`, client) is the panel on the right. It
@@ -38,8 +39,10 @@ moves to another page, below it closes. From the width
 `PAGE_PANEL_WIDE` (90rem) on, it can be pinned and then stands as a column.
 It keeps the chosen view, the unfolded parts and the place scrolled to from
 page to page. **`KeptDetails`** (`kept-details.tsx`, client) is a `<details>`
-that is kept that way under the name `fold`. The graph is drawn only while
-it is chosen. **`PagePanelButton`** opens it and shows the number of open
+that is kept that way under the name `fold`. What `graph` holds stands
+first in Connections. **`PagePanelLink`** is a link there to another view of
+the same page, such as its graph. On a phone it closes the panel.
+**`PagePanelButton`** opens the panel and shows the number of open
 comments on the concept when it gets `counts`.
 
 The state of the panel is shared through hooks in `page-panel-state.ts`,

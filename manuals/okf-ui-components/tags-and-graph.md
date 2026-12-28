@@ -3,7 +3,7 @@ type: Reference
 title: Tags and graph
 description: "The components that show a bundle from above. The tag cloud and the cloud of the types, the pages of a tag, and the graph of a bundle or of one page with its legend and list."
 tags: [components, tags, graph, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T17:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:30:00Z" }
 ---
 
 # Tags and types
@@ -28,16 +28,22 @@ drawn. The colours of the types come from the tokens
 
 | Component | Module | What it shows | Main props |
 | --- | --- | --- | --- |
-| `GraphView` | `graph-view.tsx` | the graph of a bundle as a page shows it, with the count, the drawing, the legend and the list. Too many pages or none give a notice instead. | `data` from `bundleGraph()`, `height`, `t` |
-| `GraphCanvas` | `graph-canvas.tsx`, client | the drawing alone | `data`, `focus`, `height`, `local`, `t` |
-| `GraphLegend` | `graph-parts.tsx` | the colours by type, the shared last colour with its types | `types`, `t` |
+| `GraphView` | `graph-view.tsx` | the graph of a bundle as a page shows it, with the count, the drawing, the legend and the list. Too many pages or none give a notice instead. | `data` from `bundleGraph()`, `height`, `fill`, `t` |
+| `GraphCanvas` | `graph-canvas.tsx`, client | the drawing alone | `data`, `focus`, `height`, `local`, `fill`, `t` |
+| `GraphLegend` | `graph-parts.tsx` | the colours by type, the shared last colour with its types | `types`, `fold`, `t` |
 | `GraphList` | `graph-parts.tsx` | every page of the graph with its type and its links out and in. It stands open where no drawing is possible. | `data`, `open`, `query`, `onOpenChange`, `t` |
-| `LocalGraph` | `local-graph.tsx`, client | the local graph of a page in a closed panel. Opening it loads the graph from `src`, and a switch widens it from one step to two. | `src`, `embedded`, `pageId`, `t` |
+| `LocalGraph` | `local-graph.tsx`, client | the local graph of a page in a closed panel. Opening it loads the graph from `src`, and a switch widens it from one step to two. | `src`, `fill`, `pageId`, `t` |
 
 `LocalGraph` adds the parameter `depth` with `1` or `2` to `src`. With
-`embedded` it stands without the panel, loads at once and is smaller.
-That is how the view "Graph" of the panel of a page shows it. Up to
-`LABELS_ALL` (60) nodes, a local graph shows every title at once.
+`fill` it stands without the panel and loads at once. Up to `LABELS_ALL`
+(60) nodes, a local graph shows every title at once.
+
+With `fill`, `GraphView`, `GraphCanvas` and `LocalGraph` take the height
+their parent leaves them. The parent is a flex column with a height of its
+own, such as the class `okf-graph-stage`, which fills the window below the
+header. The drawing follows every change of its size, and the list takes
+its place on demand. That is how the viewer shows a graph beside the
+contents ([`PageGraphStage`](viewer-components.md)).
 
 # How they look
 

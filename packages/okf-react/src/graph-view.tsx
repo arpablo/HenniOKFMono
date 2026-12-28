@@ -7,15 +7,17 @@ import type { OkfLabels } from "./labels-en";
 /**
  * The graph of a bundle as a page shows it: the count, the drawing, the
  * legend and the list. A graph with too many pages or none shows a notice
- * instead. The data comes from `bundleGraph()` of `@okfmono/okf-index/graph`.
+ * instead. With `fill` the drawing takes the height its parent leaves it. The data comes from `bundleGraph()` of `@okfmono/okf-index/graph`.
  */
 export function GraphView({
   data,
   height,
+  fill = false,
   t,
 }: {
   data: GraphData;
   height?: number;
+  fill?: boolean;
   t: Pick<OkfLabels, "graph">;
 }) {
   const G = t.graph;
@@ -34,13 +36,16 @@ export function GraphView({
     );
   }
   return (
-    <div className="okf-graph-view">
-      <p className="okf-graph__count">
-        {format(G.count, { pages: data.nodes.length, links: data.edges.length })}
-      </p>
+    <div className={fill ? "okf-graph-view okf-graph-view--fill" : "okf-graph-view"}>
+      {/* Filling a page, the count stands at the button of the list only. */}
+      {!fill && (
+        <p className="okf-graph__count">
+          {format(G.count, { pages: data.nodes.length, links: data.edges.length })}
+        </p>
+      )}
       {/* Only the labels of the graph go to the browser. */}
-      <GraphCanvas data={data} height={height} t={{ graph: G }} />
-      <GraphLegend types={data.types} t={t} />
+      <GraphCanvas data={data} height={height} fill={fill} t={{ graph: G }} />
+      <GraphLegend types={data.types} fold={fill ? "graph-legend" : undefined} t={t} />
     </div>
   );
 }

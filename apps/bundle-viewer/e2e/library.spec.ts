@@ -103,7 +103,7 @@ test.describe("folders", () => {
 });
 
 test.describe("reading a bundle", () => {
-  test("a page with trust, image, links and its local graph", async ({ page }) => {
+  test("a page with trust, image, links and its connections", async ({ page }) => {
     await page.goto("/bundles/lamp-manual/read/guide/setup");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Set up the lamp");
     await expect(page.locator("article .okf-badges")).toContainText("Human-reviewed");
@@ -119,7 +119,7 @@ test.describe("reading a bundle", () => {
     await page.getByRole("button", { name: "Page details" }).click();
     const panel = page.getByRole("dialog", { name: "Page details" });
     await panel.getByRole("tab", { name: "Connections" }).click();
-    await expect(panel.locator(".okf-graph__canvas canvas").first()).toBeVisible();
+    await expect(panel.getByRole("link", { name: "Graph of this page" })).toBeVisible();
     await accessible(page);
     await page.keyboard.press("Escape");
     await page.locator(".okf-content").getByRole("link", { name: "care for the lamp" }).click();
@@ -288,15 +288,16 @@ test.describe("reading a bundle in detail", () => {
     const article = await page.locator("article").boundingBox();
     expect(article!.width).toBeGreaterThanOrEqual(640);
     await column.getByRole("tab", { name: "Connections" }).click();
-    await expect(column.locator(".okf-graph__canvas canvas").first()).toBeVisible();
-    // Another page: still pinned, still on "Graph", now the graph of that page.
+    const graphLink = column.getByRole("link", { name: "Graph of this page" });
+    await expect(graphLink).toHaveAttribute("href", /\/guide\/setup\?graph=page$/);
+    // Another page: still pinned, still on "Connections", now those of that page.
     await page.locator(".okf-content").getByRole("link", { name: "care for the lamp" }).click();
     await expect(page).toHaveURL(/\/read\/guide\/care$/);
     await expect(column.getByRole("tab", { name: "Connections" })).toHaveAttribute(
       "aria-selected",
       "true",
     );
-    await expect(column.locator(".okf-graph__canvas canvas").first()).toBeVisible();
+    await expect(graphLink).toHaveAttribute("href", /\/guide\/care\?graph=page$/);
     await column.getByRole("tab", { name: "Overview" }).click();
     await accessible(page);
     await column.getByRole("button", { name: "Unpin" }).click();
@@ -309,25 +310,55 @@ test.describe("reading a bundle in detail", () => {
     await accessible(page);
   });
 
-  test("the local graph widens and goes full screen", async ({ page }) => {
+  test("the graphs of a page stand beside the contents", async ({ page }) => {
     await page.goto(`${R}/guide/setup`);
     await page.getByRole("button", { name: "Page details" }).click();
     const panel = page.getByRole("dialog", { name: "Page details" });
     await panel.getByRole("tab", { name: "Connections" }).click();
-    await expect(
-      panel.getByRole("link", { name: "Open the graph of the bundle" }),
-    ).toHaveAttribute("href", "/graph?bundle=lamp-manual");
-    const canvas = panel.locator(".okf-graph__canvas");
+    await panel.getByRole("link", { name: "Graph of this page" }).click();
+    await expect(page).toHaveURL(/\/guide\/setup\?graph=page$/);
+    await expect(panel).toBeHidden();
+    const canvas = page.locator(".okf-graph__canvas");
     await expect(canvas.locator("canvas").first()).toBeVisible();
+    const toc = page.getByRole("navigation", { name: "Contents" });
+    await expect(toc.locator('[aria-current="page"]')).toHaveText("Set up the lamp");
+    await accessible(page);
+    // It ends within the window, and takes the width the contents give up.
+    const box = (await canvas.boundingBox())!;
+    expect(box.y + box.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+    await page.getByRole("button", { name: "collapse" }).click();
+    await expect
+      .poll(async () => (await canvas.boundingBox())!.width)
+      .toBeGreaterThan(box.width + 150);
+    await expect
+      .poll(() =>
+        canvas.evaluate(
+          (el: HTMLElement) => el.offsetWidth - el.querySelector("canvas")!.clientWidth,
+        ),
+      )
+      .toBe(0);
     const one = Number(await canvas.getAttribute("data-graph-nodes"));
-    await panel.getByLabel("Two steps").check();
+    await page.getByLabel("Two steps").check();
     await expect
       .poll(async () => Number(await canvas.getAttribute("data-graph-nodes")))
       .toBeGreaterThanOrEqual(one);
-    await panel.getByRole("button", { name: "Full screen" }).click();
-    await expect(page.locator(".okf-graph--full")).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(page.locator(".okf-graph--full")).toHaveCount(0);
+    // The whole bundle: the contents stay folded, the choice stays on this page.
+    await page.getByRole("link", { name: "Graph of the whole bundle" }).click();
+    await expect(page).toHaveURL(/\/guide\/setup\?graph=bundle$/);
+    await expect(page.getByRole("button", { name: "Show contents" })).toBeVisible();
+    await page.getByLabel("Index files").uncheck();
+    await expect(page).toHaveURL(/\/guide\/setup\?graph=bundle&index=hide$/);
+    await expect(canvas.locator("canvas").first()).toBeVisible();
+    await page.locator(".okf-graph-list summary").click();
+    await expect(page.locator(".okf-graph-list__table")).toContainText("Care for the lamp");
+    await page.getByRole("link", { name: "Back to the page" }).click();
+    await expect(page).toHaveURL(/\/guide\/setup$/);
+    await expect(page.locator(".okf-content")).toBeVisible();
+    // The panel is as it was left.
+    await expect(panel.getByRole("tab", { name: "Connections" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
   });
 
   test("the search answers a whole question and says so", async ({ page }) => {

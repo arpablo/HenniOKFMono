@@ -13,6 +13,13 @@ the manuals name each case. The hazards of an embedded page stand before its
 text (decision 174, determination LR), also in the reader, and `read_page`
 names them under `embeds`. Not looked at in Safari.
 
+## 2026-12-28: the graphs of a page in place of its text
+
+The view Connections of Page details holds two links instead of a small
+graph. `?graph=page` and `?graph=bundle` show the graph beside the contents
+(decision 173, determination LQ). Tested in
+`apps/bundle-viewer/e2e/library.spec.ts`, in Chromium only.
+
 ## 2026-12-28: small images in a sentence stay in the line
 
 `OkfMarkdown` marks an image that stands beside words and shows a small one

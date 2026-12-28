@@ -3,7 +3,7 @@ type: Guide
 title: Tags, types and the graph
 description: The tag cloud, the type cloud, and the graph of a bundle and of a page.
 tags: [tags, types, graph]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T09:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:30:00Z" }
 ---
 
 # Look before you read
@@ -44,6 +44,17 @@ often worth a question.
 
 # The graph of a page
 
-On a reading page, the view **Connections** of **Page details** shows the page
-with its neighbours, one or two steps away. It can be widened and shown
-in full screen, and a link below it opens the graph of the whole bundle.
+On a reading page, open **Page details** and its view **Connections**. Two
+links lead to a graph that takes the place of the text and fills the window.
+
+- **Graph of this page** shows the page with its neighbours, one step away,
+  or two with the box **Two steps**.
+- **Graph of the whole bundle** shows every page, with the same boxes as
+  above.
+
+![The graph of a page beside the contents](../images/page-graph.png)
+
+The contents stay on the left, folded if you folded them. Two tabs change
+between the graphs, **As a list** shows the pages as a table, and **Colours
+by type** explains the dots. A click on a dot opens its page. **Back to the
+page** leads to the text you came from.

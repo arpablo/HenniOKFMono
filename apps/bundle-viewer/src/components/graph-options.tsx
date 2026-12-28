@@ -13,11 +13,15 @@ export type GraphOptionName = "index" | "log" | "orphans";
  * checked box sends "show" before the hidden "hide", and the first counts.
  */
 export function GraphOptions({
-  bundle,
+  action,
+  fields,
   options,
   labels,
 }: {
-  bundle: string;
+  /** The path of the page that shows the graph. */
+  action: string;
+  /** What its address names besides the choice, such as the bundle. */
+  fields: Record<string, string>;
   options: Record<GraphOptionName, boolean>;
   labels: { options: string; apply: string } & Record<GraphOptionName, string>;
 }) {
@@ -28,24 +32,26 @@ export function GraphOptions({
 
   const change = (name: GraphOptionName, value: boolean) => {
     const next = { ...shown, [name]: value };
-    const params = new URLSearchParams({ bundle });
+    const params = new URLSearchParams(fields);
     for (const key of ["index", "log", "orphans"] as const) {
       if (!next[key]) params.set(key, "hide");
     }
     startTransition(() => {
       setShown(next);
-      router.replace(`/graph?${params}`, { scroll: false });
+      router.replace(`${action}?${params}`, { scroll: false });
     });
   };
 
   return (
     <form
       method="get"
-      action="/graph"
+      action={action}
       aria-busy={pending}
-      className="mt-4 flex flex-wrap items-end gap-6 text-sm"
+      className="flex flex-wrap items-end gap-6 text-sm"
     >
-      <input type="hidden" name="bundle" value={bundle} />
+      {Object.entries(fields).map(([name, value]) => (
+        <input key={name} type="hidden" name={name} value={value} />
+      ))}
       <fieldset className="flex flex-wrap gap-4">
         <legend className="mb-2 text-xs font-semibold uppercase tracking-wider text-okf-muted">
           {labels.options}

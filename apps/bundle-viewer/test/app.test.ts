@@ -15,6 +15,8 @@ import {
   bundleAddress,
   folderAddress,
   localGraphAddress,
+  pageGraphAddress,
+  pageGraphParam,
   mediaAddress,
   pageAddress,
 } from "../src/lib/addresses";
@@ -306,6 +308,14 @@ describe("the addresses", () => {
       "/media/lamp/images/a%20b.png?v=v1",
     );
     expect(localGraphAddress("lamp", "ab")).toBe("/api/graph?bundle=lamp&page=ab");
+    expect(pageGraphAddress("lamp", "guide/care", "page")).toBe(
+      "/bundles/lamp/read/guide/care?graph=page",
+    );
+    expect(pageGraphAddress("lamp", "", "bundle", "maps/a b")).toBe(
+      "/bundles/lamp/read?map=maps%2Fa%20b&graph=bundle",
+    );
+    expect(pageGraphParam({ graph: ["bundle", "page"] })).toBe("bundle");
+    expect(pageGraphParam({ graph: "other" })).toBeNull();
     expect(folderAddress("machines")).toBe("/folders/machines");
   });
 });

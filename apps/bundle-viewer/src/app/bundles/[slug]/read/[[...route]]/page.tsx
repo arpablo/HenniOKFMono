@@ -8,7 +8,7 @@ import { Comments } from "../../../../../components/comments";
 import { NotConfiguredNotice } from "../../../../../components/notices";
 import { ReadingPage } from "../../../../../components/reading-page";
 import { getTexts } from "../../../../../i18n/server";
-import { mapParam } from "../../../../../lib/addresses";
+import { mapParam, pageGraphParam } from "../../../../../lib/addresses";
 import { getEmbedView } from "../../../../../lib/embed-view";
 import { featureActive } from "../../../../../lib/extensions";
 import { prepareReading } from "../../../../../lib/reading";
@@ -40,8 +40,14 @@ async function find(params: Props["params"], locale?: string) {
   return { loaded, bundle, page };
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { page } = await find(params);
+  const graph = pageGraphParam(await searchParams);
+  if (page && graph) {
+    const { t } = await getTexts();
+    const { pageGraph, wholeGraph } = t.reading.panel;
+    return { title: `${graph === "page" ? pageGraph : wholeGraph}: ${page.title}` };
+  }
   return page ? { title: page.title, description: page.description ?? undefined } : {};
 }
 
@@ -51,6 +57,20 @@ export default async function Page({ params, searchParams }: Props) {
   if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
   if (!bundle) notFound();
   const reading = page ? prepareReading(bundle, page) : null;
+  const query = await searchParams;
+  const graph = pageGraphParam(query);
+  if (graph) {
+    return (
+      <ReadingPage
+        reading={reading}
+        folders={[]}
+        map={mapParam(query)}
+        graph={{ show: graph, query }}
+        locale={locale}
+        t={t}
+      />
+    );
+  }
   const folders = loaded.tree.of(bundle.slug).map((f) => loaded.tree.path(f.id));
   const comments = page && (
     <Comments bundle={bundle.slug} route={page.route} locale={locale} t={t} />
@@ -75,7 +95,7 @@ export default async function Page({ params, searchParams }: Props) {
       comments={comments}
       copyComments={copyComments}
       related={reading && featureActive("related") ? await relatedPages(reading) : []}
-      map={mapParam(await searchParams)}
+      map={mapParam(query)}
       embeds={{ view: embedView, action: setEmbedView, comments: embedComments }}
       locale={locale}
       t={t}
