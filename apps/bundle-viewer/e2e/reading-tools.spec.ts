@@ -108,12 +108,17 @@ test("a link into the pinned panel scrolls the panel, not the page", async ({ pa
   await page.getByRole("button", { name: "Pin" }).click();
   const column = page.locator('[data-page-panel-mode="pinned"] aside');
   const place = () => page.evaluate(() => window.scrollY);
-  /** How far the top of an element stands below the tabs of the panel. */
-  const belowTabs = (selector: string) =>
+  /**
+   * How far the top of an element is from the lower edge of the tabs of the
+   * panel. A browser may round where it scrolls to, so less than a pixel may be left.
+   */
+  const fromTabs = (selector: string) =>
     column.evaluate(
       (aside, s) =>
-        aside.querySelector(s)!.getBoundingClientRect().top -
-        aside.querySelector('[role="tablist"]')!.getBoundingClientRect().bottom,
+        Math.abs(
+          aside.querySelector(s)!.getBoundingClientRect().top -
+            aside.querySelector('[role="tablist"]')!.getBoundingClientRect().bottom,
+        ),
       selector,
     );
   // The badge: the first click unfolds the provenance, the second finds it open.
@@ -124,7 +129,7 @@ test("a link into the pinned panel scrolls the panel, not the page", async ({ pa
     await column.evaluate((aside) => (aside.scrollTop = 0));
     await badge.click();
     await expect(column.locator("#okf-provenance")).toHaveAttribute("open", "");
-    await expect.poll(() => belowTabs("#okf-provenance")).toBeCloseTo(0, 0);
+    await expect.poll(() => fromTabs("#okf-provenance")).toBeLessThan(1);
     expect(await place()).toBe(atBadge);
   }
   // A link to a source, the same way.
@@ -137,7 +142,7 @@ test("a link into the pinned panel scrolls the panel, not the page", async ({ pa
     await column.evaluate((aside) => (aside.scrollTop = 0));
     await link.click();
     await expect(column.locator(source)).toBeVisible();
-    await expect.poll(() => belowTabs(source)).toBeCloseTo(0, 0);
+    await expect.poll(() => fromTabs(source)).toBeLessThan(1);
     expect(await place()).toBe(atLink);
   }
 });
