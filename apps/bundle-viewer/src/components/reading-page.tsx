@@ -258,9 +258,39 @@ export function ReadingPage({
     return inMap.get(href) ?? href;
   };
 
+  const relations = page.scp ? pageRelations(slug, page.pageId) : [];
+  const conceptPart = (part: "overview" | "connections" | "technical") =>
+    page.scp && (
+      <ConceptPanel
+        part={part}
+        locale={locale}
+        scp={page.scp}
+        relations={relations}
+        copies={copies ?? undefined}
+        comments={copyComments}
+        bundle={slug}
+        conceptHref={(id) => conceptAddress(id, true)}
+        href={placeHref}
+        bundleTitle={(other) => getBundle(other)?.title ?? null}
+        t={t}
+      />
+    );
   const details = (
     <>
+      <div className="okf-inspector-identity">
+        <h2>{page.title}</h2>
+        <p>{shortTitle(bundle.frontMatter) || bundle.title}</p>
+        {trust && (
+          <Badges
+            trust={trust.trust}
+            lifecycle={trust.lifecycle}
+            showTier={bundle.usesTrust}
+            t={t}
+          />
+        )}
+      </div>
       <HeadLine
+        language={page.scp?.lang ?? bundle.scpLang}
         page={page}
         lookup={lookup}
         locale={locale}
@@ -268,23 +298,11 @@ export function ReadingPage({
         typeHref={(type) => typeAddress(type, slug)}
         t={t}
       />
-      {page.scp && (
-        <ConceptPanel
-          locale={locale}
-          scp={page.scp}
-          relations={pageRelations(slug, page.pageId)}
-          copies={copies ?? undefined}
-          comments={copyComments}
-          bundle={slug}
-          conceptHref={(id) => conceptAddress(id, true)}
-          href={placeHref}
-          bundleTitle={(other) => getBundle(other)?.title ?? null}
-          t={t}
-        />
-      )}
+      {conceptPart("overview")}
       {trust && (
         <>
           <SourcesPanel
+            collapsible
             sources={page.sources}
             usageWindow={page.usageWindow}
             lookup={lookup}
@@ -301,16 +319,20 @@ export function ReadingPage({
             locale={locale}
             t={t}
           />
-          {contract && trust.attestability && (
-            <ContractCard
-              contract={contract}
-              attestability={trust.attestability}
-              lookup={lookup}
-              t={t}
-            />
-          )}
         </>
       )}
+
+      <PageCommentButton
+        concept={concept}
+        panelLabel={r.panel.thread}
+        className="okf-inspector-comments"
+        t={{ comments: t.comments }}
+      />
+    </>
+  );
+  const relationships = (
+    <>
+      {conceptPart("connections")}
       {concept && (
         <LinkedFrom
           edges={edgesTo(slug, page.pageId)}
@@ -319,9 +341,23 @@ export function ReadingPage({
           t={t}
         />
       )}
-      <AllFrontMatter block={source ? source.block : null} t={t} />
     </>
   );
+  const technical =
+    page.scp || source?.block || (contract && trust?.attestability) ? (
+      <>
+        {conceptPart("technical")}
+        {contract && trust?.attestability && (
+          <ContractCard
+            contract={contract}
+            attestability={trust.attestability}
+            lookup={lookup}
+            t={t}
+          />
+        )}
+        {source?.block && <AllFrontMatter block={source.block} t={t} />}
+      </>
+    ) : null;
   const graph = (
     <>
       <LocalGraph
@@ -346,7 +382,7 @@ export function ReadingPage({
       chapter={nav.trail.at(-1) ?? null}
       storageKey="okf-bundle-viewer:toc-collapsed"
       foldable
-      panel={{ details, graph, labels: r.panel }}
+      panel={{ details, graph, relationships, technical, labels: r.panel }}
       labels={{
         toc: r.toc,
         tocButton: r.tocButton,

@@ -1,4 +1,4 @@
-import { type Locale, format } from "./i18n";
+import { type Locale, format, languageName } from "./i18n";
 import type { OkfLabels } from "./labels-en";
 import type { PageKind } from "@okfmono/okf/bundle";
 import type { PathField } from "@okfmono/okf/resolve";
@@ -27,6 +27,7 @@ export function HeadLine({
   page,
   lookup,
   locale,
+  language,
   tagHref,
   typeHref,
   t,
@@ -34,6 +35,7 @@ export function HeadLine({
   page: HeadLinePage;
   lookup: Lookup;
   locale: Locale;
+  language?: string | null;
   /** The address of the pages of a tag; without it the keywords are text. */
   tagHref?: (tag: string) => string;
   /** The address of the concepts of a type; without it the type is text. */
@@ -64,19 +66,27 @@ export function HeadLine({
       ),
     ]);
   }
+  if (language) {
+    rows.push([t.concept.language, languageName(language, locale)]);
+  }
   if (page.resource) {
     rows.push([
       t.reading.resource,
       <PathFieldView key="r" field={page.resource} lookup={lookup} t={t} />,
     ]);
   }
+  if (page.lastChanged) {
+    rows.push([
+      t.reading.lastChanged,
+      <Instant key="l" iso={page.lastChanged} raw={page.lastChangedRaw} locale={locale} />,
+    ]);
+  }
   if (page.tags.length > 0) {
     rows.push([
       t.reading.tags,
       <ul key="t" className="okf-tags">
-        {page.tags.map((tag, i) => (
+        {page.tags.map((tag) => (
           <li key={tag}>
-            {i > 0 && ", "}
             {tagHref ? (
               <a href={tagHref(tag)} aria-label={format(t.tags.link, { tag })}>
                 {tag}
@@ -89,18 +99,12 @@ export function HeadLine({
       </ul>,
     ]);
   }
-  if (page.lastChanged) {
-    rows.push([
-      t.reading.lastChanged,
-      <Instant key="l" iso={page.lastChanged} raw={page.lastChangedRaw} locale={locale} />,
-    ]);
-  }
   if (rows.length === 0) return null;
   return (
     <dl className="okf-head">
       {rows.map(([name, value]) => (
         <div key={name} className="okf-head__item">
-          <dt>{name}:</dt>
+          <dt>{name}</dt>
           <dd className="okf-head__value">{value}</dd>
         </div>
       ))}

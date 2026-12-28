@@ -411,7 +411,16 @@ export function CommentMode({
   const [wholeConcept, setWholeConcept] = useState(false);
   useEffect(() => {
     const listen = (e: Event) => {
-      setWholeConcept(!!(e as CustomEvent<{ concept?: boolean }>).detail?.concept);
+      const detail = (e as CustomEvent<{ concept: boolean; panelButton?: HTMLElement }>).detail;
+      setWholeConcept(!!detail?.concept);
+      if (detail?.panelButton) {
+        bubble.current = detail.panelButton;
+        setMessage(null);
+        setReplyTo(null);
+        setShowDone(false);
+        openThread(WHOLE_PAGE.element);
+        return;
+      }
       open(WHOLE_PAGE, document.activeElement);
     };
     window.addEventListener(OPEN_PAGE_COMMENTS, listen);
@@ -868,30 +877,34 @@ export function CommentMode({
  * comment mode.
  */
 export function PageCommentButton({
+  panelLabel,
   concept,
   className = "okf-button",
   t,
 }: {
   concept: boolean;
   className?: string;
+  panelLabel?: string;
 } & T) {
   const C = t.comments;
   const { available, count } = usePageComments();
   if (!available) return null;
   // The row of actions has room for one word: the full name is what a screen
   // reader says and what the pointer shows.
-  const name = concept ? C.wholeConceptButton : C.wholePageButton;
+  const name = panelLabel ?? (concept ? C.wholeConceptButton : C.wholePageButton);
   return (
     <button
       type="button"
       className={className}
       title={name}
       aria-label={count > 0 ? `${name} (${count})` : name}
-      onClick={() => openPageComments(concept)}
+      onClick={(event) =>
+        openPageComments(concept, panelLabel ? event.currentTarget : undefined)
+      }
       data-page-comments={count}
     >
       <SpeechIcon />
-      <span className="okf-page-action__label">{C.wholeShort}</span>
+      <span className="okf-page-action__label">{panelLabel ?? C.wholeShort}</span>
       {count > 0 && ` (${count})`}
     </button>
   );

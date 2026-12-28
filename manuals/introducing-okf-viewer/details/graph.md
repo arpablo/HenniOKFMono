@@ -3,7 +3,7 @@ type: Guide
 title: The graph
 description: How the graph of the OKF Viewer draws the pages of a bundle as dots and their links as lines, and what the local graph of a page shows.
 tags: [graph, links, local-graph]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T15:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-28T09:30:00Z" }
 ---
 
 # A bundle as a picture
@@ -26,8 +26,8 @@ that is often the page worth a look, because nobody points to it.
 
 # The local graph of a page
 
-The panel **Page details** of every page has a view **Graph**. It shows
-only the page and its neighbours, one or two steps away. Follow a
+The panel **Page details** of every page has a view **Connections**. Its
+graph shows only the page and its neighbours, one or two steps away. Follow a
 neighbour, and the panel shows the graph of that page next. A link below
 it opens the graph of the whole bundle.
 

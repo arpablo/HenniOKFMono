@@ -1,6 +1,8 @@
 # Update Log
 
 ## 2026-12-28
+
+* **Update**: [Reading a bundle](details/reading.md), [The graph](details/graph.md) and [Concepts with a lasting id](details/concepts.md) describe the three views in Page details. They and [part 6](beyond-plain-okf.md) have new screenshots.
 * **Update**: the screenshot of Viewer Configuration in [part 6](beyond-plain-okf.md) shows the switch for the reader for maps.
 
 ## 2026-12-27

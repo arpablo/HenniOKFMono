@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-28
+* **Update**: [Reading a page](reading.md) describes the tabs. [Concepts](trust-and-concepts.md) and [comments](comments-and-ratings.md) cover the sections.
+
 ## 2026-12-27
 * **Update**: [Reading a page](reading.md) says what `PagePanel` keeps from page to page and describes `KeptDetails`.
 * **Update**: [Making a layout](layouts.md) names the place `settings-viewer`, which replaces `settings-access` and `settings-extensions`.

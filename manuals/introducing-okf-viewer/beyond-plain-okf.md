@@ -113,10 +113,11 @@ the page moves to another folder or appears in another bundle. A revision
 number rises when the meaning changes. A language says which translation
 it is.
 
-![The panel Page details with the concept of the page Descaling, its translations and the same concept in another bundle](images/concept-panel.png)
+![The panel Page details with the concept id, the revision and the language of the page Descaling](images/concept-panel.png)
 
-The viewer reads all of that into one panel. **Also in** lists the same
-concept in other bundles. **Translations** lists it in other languages.
+The viewer reads all of that into the panel **Page details**. **Also in**
+lists the same concept in other bundles. **Translations** lists it in other
+languages.
 And when another bundle holds a newer revision of the same concept, the
 page says so above its text, with a link to the newer one.
 
