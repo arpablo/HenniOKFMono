@@ -8,7 +8,7 @@ The newest state stands first. The list of all entries is in
 
 `PageHead` of `@okfmono/okf-react` holds the breadcrumb, title, tags,
 description and actions of a page and of the reader of a map. It stays below
-the header and folds to a line (decision 175, determination LS). Tested in
+the header and folds to a line (decision 176, determination LT). Tested in
 `apps/bundle-viewer/e2e/page-head-stays.spec.ts`, looked at in all four
 layouts, in Chromium only, not in Safari.
 

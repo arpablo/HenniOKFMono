@@ -139,7 +139,7 @@ On 2026-12-06:
 174. **A hazard of an embedded page stands before the embedded text**
      (2026-12-28). The user chose it over leaving the hazard out on the
      page that embeds. Determination LR.
-175. **The head of a page stays** (2026-12-28): the breadcrumb, title, tags,
+176. **The head of a page stays** (2026-12-28): the breadcrumb, title, tags,
     description and actions of a concept, and of the reader of a map, do not
     scroll away. The reader folds them when more room is needed.
 
@@ -412,7 +412,7 @@ On 2026-12-08, confirmed with decision 47:
   section. They are shown only while the embeds are set in. The page that
   embeds does not have them, so its own `hazards` and the pages a hazard
   applies to stay as they were. Over MCP each entry of `embeds` names them.
-- **LS. When the head of a page is a line** (decision 175, 2026-12-28,
+- **LT. When the head of a page is a line** (decision 176, 2026-12-28,
   unconfirmed). Folded, it shows the title and the button, and the browser
   keeps that in `localStorage` for every page and every map. Where the header
   and the head leave the text less than 40 percent of the window, as on a
