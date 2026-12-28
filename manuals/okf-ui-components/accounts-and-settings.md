@@ -3,7 +3,7 @@ type: Reference
 title: Accounts and settings
 description: "The components for accounts and for the admin. Signing in and up, the own account, the user management, the header menu, the forms of folders and sources, and the choice and the editor of the style variants."
 tags: [components, accounts, settings, admin, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-27T10:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-28T10:55:00Z" }
 ---
 
 # Forms with server actions
@@ -72,6 +72,7 @@ folders of a library. Each sends the id of the folder in the field `id`.
 | `DescriptionForm` | the description of a folder, one line | `id`, `description`, `maxLength`, `action` |
 | `MoveForm` | the place of a folder | `id`, `parent`, `choice`, `action` |
 | `ImageForm` | the cover image of a folder | `id`, `image`, `upload`, `remove` |
+| `LayoutForm` | the layout of a folder and its bundles, with the one of a folder above named in `inherited` | `id`, `layout`, `layouts`, `inherited`, `action` |
 | `BundlesForm` | the bundles of a folder | `id`, `bundles`, `action` |
 | `Orphaned` | a bundle that left the library but still stands in a folder | `id`, `slug`, `action` |
 | `DeleteForm` | deleting a folder after a question | `id`, `question`, `action` |
@@ -99,6 +100,7 @@ These components choose and edit the style variants
 | `StyleSample` | `style-choice.tsx` | a small piece of page in the values of a variant, through `data-style` | `card` |
 | `StyleEditor` | `style-editor.tsx` | the editor of a custom variant in tabs, with a preview | `start`, `own`, `custom`, `shell`, `close`, `saved`, `locale` |
 | `StyleCustomize` | `style-customize.tsx` | the editor on a page of its own | `start`, `own`, `custom`, `shell`, `shipped`, `backHref`, `locale` |
+| `PlaceStyle` | `place-style.tsx` | nothing itself. While it stands on a page, the variant `id` applies, and on leaving `general` again. It is for a place with a variant of its own, such as a folder | `id`, `general`, `shipped`, `custom`, `shell` |
 | `StyleDialog` | `style-dialog.tsx` | a dialog over the page on the element `dialog`, which keeps the focus inside and closes with Escape | `open`, `title`, `close`, `children` |
 
 The variant on the page is shared through `style-state.ts`, with

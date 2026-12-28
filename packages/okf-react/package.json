@@ -44,6 +44,7 @@
     "./page-panel": "./src/page-panel.tsx",
     "./page-panel-state": "./src/page-panel-state.ts",
     "./path-field": "./src/path-field.tsx",
+    "./place-style": "./src/place-style.tsx",
     "./ratings": "./src/ratings.tsx",
     "./reading-layout": "./src/reading-layout.tsx",
     "./search-field": "./src/search-field.tsx",

@@ -118,6 +118,67 @@ test.describe("as an admin", () => {
     await expect(page.locator("[data-folder]")).toHaveCount(3);
   });
 
+  test("gives a folder a layout, before the own choice of a visitor", async ({ page }) => {
+    const html = page.locator("html");
+    const layout = page.getByRole("form", { name: "Layout" });
+    await page.request.put("/api/style/personal", { data: { id: "playful" } });
+    await page.goto(`${FOLDERS}/machines`);
+    await layout.getByLabel("Layout").selectOption({ label: "Rhino" });
+    await layout.getByRole("button", { name: "Save the layout" }).click();
+    await expect(layout.getByRole("status")).toHaveText("The layout is saved.");
+    await expect(html).toHaveAttribute("data-style", "playful");
+    await accessible(page);
+    await page.goto(`${FOLDERS}/lamps`);
+    await expect(layout.locator("option").first()).toHaveText("As the folder above (Rhino)");
+
+    // From page to page, without loading anew: into the folder, its bundle and back.
+    await page.goto("/");
+    await expect(html).toHaveAttribute("data-style", "playful");
+    await page.evaluate(() => ((window as { kept?: boolean }).kept = true));
+    await page.locator('a[href="/folders/machines"]').first().click();
+    await expect(page.locator("h1")).toHaveText("Machines");
+    await expect(html).toHaveAttribute("data-style", "rhino");
+    await page.locator('a[href="/folders/lamps"]').first().click();
+    await expect(page.locator("h1")).toHaveText("Lamps");
+    await expect(html).toHaveAttribute("data-style", "rhino");
+    await page.locator('a[href="/bundles/lamp-manual"]').first().click();
+    await expect(page).toHaveURL(/lamp-manual$/);
+    await expect(html).toHaveAttribute("data-style", "rhino");
+    await page.locator("header .site-brand").click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(html).toHaveAttribute("data-style", "playful");
+    expect(await page.evaluate(() => (window as { kept?: boolean }).kept)).toBe(true);
+
+    // Loaded anew: the page names the layout to the script in its head.
+    for (const address of [
+      "/bundles/lamp-manual/read",
+      "/graph?bundle=lamp-manual",
+      "/tags?folder=lamps",
+    ]) {
+      expect(await (await page.request.get(address)).text()).toContain("/style.js?style=rhino");
+      await page.goto(address);
+      await expect(html).toHaveAttribute("data-style", "rhino");
+    }
+    await page.goto("/bundles/garden-guide");
+    await expect(html).toHaveAttribute("data-style", "playful");
+    await page.goto("/layout");
+    await expect(
+      page.getByText("Some folders or bundles have a layout of their own."),
+    ).toBeVisible();
+
+    await page.goto(`${FOLDERS}/machines`);
+    await layout.getByLabel("Layout").selectOption("");
+    await layout.getByRole("button", { name: "Save the layout" }).click();
+    await expect(layout.getByRole("status")).toContainText("no layout of its own");
+    await page.request.delete("/api/style/personal");
+    await page.goto("/folders/machines");
+    await expect(html).toHaveAttribute("data-style", "okf");
+    await page.goto("/layout");
+    await expect(
+      page.getByText("Some folders or bundles have a layout of their own."),
+    ).toHaveCount(0);
+  });
+
   test("removes a bundle that left the library from a folder", async ({ page }) => {
     await page.goto(`${FOLDERS}/garden`);
     await page.getByRole("button", { name: "Remove no-such-bundle" }).click();

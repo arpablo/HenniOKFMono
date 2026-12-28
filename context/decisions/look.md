@@ -148,6 +148,14 @@ On 2026-12-06:
      butter yellow. All pictures are made with Magnific, in the style of the
      photos of the bundle with recipes. Determination LS.
 
+177. **A layout per folder** (2026-12-28). The admin gives a folder a layout
+     for its page and everything in its bundles. It comes before the layout a
+     visitor chose, which applies only where a folder has none. Subfolders
+     take it over. Determination LU.
+178. **A layout per bundle** (2026-12-28). A bundle names its layout with an
+     extension key, before that of its folder. The admin can switch that off;
+     it is on by default. Determination LU.
+
 ## Determined by Claude, confirmed
 
 On 2026-12-06:
@@ -506,3 +514,14 @@ Confirmed with decision 38 (2026-12-08):
   headings, in English and German, since the contract of the layouts holds
   no code and the type of a page is not in the markup. Whoever names the
   sections differently gets the usual lists.
+- **LU. How a folder and a bundle have a layout** (2026-12-28, unconfirmed).
+  Decisions 177 and 178. The field `layout` of a folder and the key
+  `x-okf-viewer-layout` in the root `index.md` name a shipped layout or a
+  custom variant. One that does not exist counts as none and is no fault of
+  the library file, since an admin can delete a variant at any time. A
+  bundle in several folders takes the first in the list with a layout. The
+  graph, the tags and the types of one bundle or folder belong to the place,
+  the search and the plugins do not. The switch is the feature
+  `bundle-layout`; the layout of a folder has none, being a setting itself.
+  The proxy hands the address of a page to the outermost layout, so that the
+  first paint is right; `PlaceStyle` changes the variant from page to page.

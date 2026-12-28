@@ -9,7 +9,7 @@ import { readStoredText, writeWhole } from "./store";
 /**
  * The folders of `library.json` as the admin changes them on
  * `/settings/folders`: create, rename, describe, move, choose the bundles, remove a
- * bundle that left the library, set or remove a cover image, delete with
+ * bundle that left the library, set or remove a cover image or a layout, delete with
  * the subfolders; and the title of the library. Only the list `folders`
  * (or the field `title`) is written; every other field
  * stays as it stands. A faulty entry stays as it stands too, and a change
@@ -79,6 +79,7 @@ function entryOf(f: Folder) {
     ...(f.description ? { description: f.description } : {}),
     ...(f.parent ? { parent: f.parent } : {}),
     ...(f.image ? { image: f.image } : {}),
+    ...(f.layout ? { layout: f.layout } : {}),
     bundles: f.bundles,
   };
 }
@@ -199,6 +200,24 @@ export function describeFolder(config: Config, id: string, raw: string): string 
     return folders;
   });
   return description || null;
+}
+
+/** Sets the layout of a folder to one that `known` takes, or removes it when the text is empty. */
+export function setFolderLayout(
+  config: Config,
+  id: string,
+  raw: string,
+  known: (layout: string) => boolean,
+): string | null {
+  const layout = raw.trim();
+  if (layout && !known(layout)) throw new FolderRejected(400, "There is no such layout.");
+  change(config, (folders) => {
+    const f = find(folders, id);
+    if (layout) f.layout = layout;
+    else delete f.layout;
+    return folders;
+  });
+  return layout || null;
 }
 
 export function moveFolder(config: Config, id: string, parent: string): void {

@@ -5,6 +5,7 @@ import { GraphView } from "@okfmono/okf-react/graph-view";
 import { BundleChoice } from "../../components/bundle-choice";
 import { GraphOptions } from "../../components/graph-options";
 import { EmptyNotice, NotConfiguredNotice } from "../../components/notices";
+import { PlaceLayout } from "../../components/place-layout";
 import { getTexts } from "../../i18n/server";
 import { bundleAddress } from "../../lib/addresses";
 import { graphChoice } from "../../lib/graph-choice";
@@ -47,6 +48,7 @@ export default async function GraphPage({ searchParams }: Props) {
   const data = bundleGraph(bundle.slug, options);
   return (
     <section className="mx-auto max-w-6xl px-4 py-10">
+      <PlaceLayout />
       <h1 className="text-3xl font-medium">{G.title}</h1>
       <p className="mt-2 text-okf-muted">{G.intro}</p>
       <div className="mt-6">

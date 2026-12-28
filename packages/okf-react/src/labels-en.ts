@@ -692,6 +692,8 @@ export const okfEn = {
     cancelPreview: "Cancel preview",
     personalText:
       "Choose the style variant you see in this browser. Without a choice of your own, the variant the admin chose for everyone applies. Only the admin changes the variants themselves.",
+    placesKeep:
+      "Some folders or bundles have a layout of their own. They keep it, whatever is chosen here.",
     ownMark: "Your choice",
     everyoneMark: "For everyone",
     applyMine: "Use for me",
@@ -975,6 +977,15 @@ export const okfEn = {
     imageHelp: "JPEG, PNG or WebP, at most 10 MB. It is stored and served unchanged.",
     upload: "Upload",
     removeImage: "Remove the image",
+    layout: "Layout",
+    layoutHint:
+      "For the page of the folder and everything in its bundles, before the layout a visitor chose. Subfolders take it over until they have one of their own, and a bundle that names a layout itself keeps that.",
+    layoutGeneral: "The general layout",
+    layoutInherited: "As the folder above ({name})",
+    layoutGone: "{id} (no longer there)",
+    saveLayout: "Save the layout",
+    layoutSaved: "The layout is saved.",
+    layoutRemoved: "The folder has no layout of its own any more.",
     bundles: "Bundles",
     bundlesText:
       "Check the bundles that stand in this folder. A bundle can stand in several folders.",

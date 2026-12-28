@@ -194,6 +194,7 @@ export const de: Texts = {
       related: "Verwandte Seiten",
       "svg-images": "Bilder in SVG-Dateien",
       reader: "Reader für Maps",
+      "bundle-layout": "Bundles dürfen ihr Layout mitbringen",
     },
     texts: {
       maps: "Eine Seite vom Typ OKF-Map gibt den Seiten ihres Bundles eine andere Ordnung als die Ordner. Der Viewer bietet sie als Inhaltsverzeichnis an.",
@@ -212,6 +213,8 @@ export const de: Texts = {
         "Eine SVG-Datei kann ein Foto enthalten, über dem Linien und Nummern liegen. Damit erscheint das Foto auch, wenn jemand die Datei einzeln öffnet. Auf den Seiten eines Bundles ist es immer zu sehen. Ausschalten ist strenger und sinnvoll, wenn Bundles von Unbekannten kommen: Die Datei öffnet sich unter der Adresse dieses Viewers, ein Bild darin könnte also wie eine seiner Seiten wirken. Skripte und fremde Server bleiben in beiden Fällen gesperrt.",
       reader:
         "Zeigt eine ganze Map als einen Text, dessen Concepts sich an Ort und Stelle auf- und zuklappen lassen, zu öffnen über „Im Reader lesen“. Er braucht die Erweiterung Maps.",
+      "bundle-layout":
+        "Ein Bundle kann mit dem Schlüssel x-okf-viewer-layout in seiner obersten index.md das Layout nennen, in dem es erscheinen soll. Es gilt dann vor dem Layout seines Ordners und vor dem, das ein Besucher gewählt hat. Ein Bundle nennt nur eines der Layouts dieses Viewers und bringt selbst keines mit. Eines, das der Viewer nicht hat, wird übergangen. Solange das aus ist, wird jeder solche Schlüssel übergangen.",
     },
   },
   setup: {
@@ -490,7 +493,7 @@ export const de: Texts = {
       reading: {
         title: "Lesen",
         items:
-          "Bundles als Website: Inhalt, Pfad zur Seite, Zurück und Weiter|Ordner: bis zu drei Ebenen, jeder mit einem Titelbild|Seitendetails: Quellen, Herkunft, Front Matter und die Seiten, die hierher verweisen|Große Bilder: ein Klick öffnet sie|Auf dem Handy: Inhalt und Angaben schieben sich von der Seite herein|Zwei Sprachen: die Oberfläche auf Deutsch und Englisch",
+          "Bundles als Website: Inhalt, Pfad zur Seite, Zurück und Weiter|Ordner: bis zu drei Ebenen, jeder mit einem Titelbild und auf Wunsch mit eigenem Layout|Seitendetails: Quellen, Herkunft, Front Matter und die Seiten, die hierher verweisen|Große Bilder: ein Klick öffnet sie|Auf dem Handy: Inhalt und Angaben schieben sich von der Seite herein|Zwei Sprachen: die Oberfläche auf Deutsch und Englisch",
       },
       finding: {
         title: "Finden",

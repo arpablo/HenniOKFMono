@@ -5,6 +5,7 @@ import {
   BundlesForm,
   DeleteForm,
   ImageForm,
+  LayoutForm,
   MoveForm,
   DescriptionForm,
   NameForm,
@@ -12,6 +13,8 @@ import {
   type ParentChoice,
 } from "@okfmono/okf-react/folder-manager";
 import { format } from "@okfmono/okf-react/i18n";
+import { customStyles } from "@okfmono/okf-styles/store";
+import { shippedStyles } from "@okfmono/okf-styles/style";
 import { NotConfiguredNotice } from "../../../../components/notices";
 import { getTexts } from "../../../../i18n/server";
 import {
@@ -33,6 +36,7 @@ import {
   renameFolderAction,
   setBundlesAction,
   setImageAction,
+  setLayoutAction,
 } from "../actions";
 
 export const dynamic = "force-dynamic";
@@ -87,6 +91,10 @@ export default async function EditFolderPage({ params }: Params) {
     .map((b) => ({ slug: b.slug, title: b.title, inside: inside.has(b.slug) }));
   const orphaned = folder.bundles.filter((s) => !known.has(s));
   const image = library.images.get(id);
+  const layouts = [...shippedStyles(), ...customStyles()].map(({ id, name }) => ({ id, name }));
+  const above = folder.parent
+    ? tree.layoutOf(folder.parent, (l) => layouts.some((o) => o.id === l))
+    : null;
   const question =
     own.size === 1
       ? format(F.deleteQuestionOne, { name: folder.name })
@@ -145,6 +153,19 @@ export default async function EditFolderPage({ params }: Params) {
             image={image ? folderImageAddress(id, image.version) : null}
             upload={setImageAction}
             remove={removeImageAction}
+            t={t}
+          />
+        </section>
+        <section aria-labelledby="folder-layout" className="okf-stack">
+          <h2 id="folder-layout" className="okf-subtitle">
+            {F.layout}
+          </h2>
+          <LayoutForm
+            id={id}
+            layout={folder.layout ?? null}
+            layouts={layouts}
+            inherited={layouts.find((l) => l.id === above)?.name ?? null}
+            action={setLayoutAction}
             t={t}
           />
         </section>

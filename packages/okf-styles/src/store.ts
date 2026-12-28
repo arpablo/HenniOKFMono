@@ -191,10 +191,11 @@ export function defaultStyle(custom: readonly CustomStyle[] = customStyles()): s
 }
 
 /**
- * Where the variant that applies comes from: the visitor's own choice, the
- * admin, the environment or the default.
+ * Where the variant that applies comes from: the place in the application
+ * the page shows, the visitor's own choice, the admin, the environment or
+ * the default.
  */
-export type StyleOrigin = "personal" | "chosen" | "environment" | "default";
+export type StyleOrigin = "place" | "personal" | "chosen" | "environment" | "default";
 
 export type AppliedStyle = {
   id: string;
@@ -205,22 +206,24 @@ export type AppliedStyle = {
 };
 
 /**
- * What applies: the visitor's own choice (`personal`, when it names a known
- * variant), else for everyone the choice of the admin, else the default
- * from the environment. Whether the visitor may choose decides the caller.
+ * What applies: the variant fixed for the place the page shows (`place`),
+ * else the visitor's own choice (`personal`), each when it names a known
+ * variant, else for everyone the choice of the admin, else the default
+ * from the environment. Whether the visitor may choose, and which place has
+ * a variant of its own, decides the caller.
  */
 export function appliedStyle(
   custom: readonly CustomStyle[] = customStyles(),
   personal: string | null = null,
+  place: string | null = null,
 ): AppliedStyle {
-  if (personal && known(personal, custom)) {
-    const own = custom.find((s) => s.id === personal) ?? null;
-    return {
-      id: personal,
-      origin: "personal",
-      custom: own,
-      base: own ? own.base : (personal as StyleId),
-    };
+  for (const [id, origin] of [
+    [place, "place"],
+    [personal, "personal"],
+  ] as const) {
+    if (!id || !known(id, custom)) continue;
+    const own = custom.find((s) => s.id === id) ?? null;
+    return { id, origin, custom: own, base: own ? own.base : (id as StyleId) };
   }
   const chosen = chosenStyle(custom);
   const id = chosen ?? defaultStyle(custom);
@@ -235,14 +238,18 @@ export function appliedStyle(
 
 /**
  * The texts of the shell that apply: those of the custom variant that
- * applies, with the visitor's own choice, else the defaults of the
- * application. The layout renders them as text.
+ * applies, with the place and the visitor's own choice, else the defaults
+ * of the application. The layout renders them as text.
  */
 export function appliedShellTexts(
   defaults: ShellTexts,
   personal: string | null = null,
+  place: string | null = null,
 ): ShellTexts {
-  return shellTexts(appliedStyle(customStyles(), personal).custom?.values ?? {}, defaults);
+  return shellTexts(
+    appliedStyle(customStyles(), personal, place).custom?.values ?? {},
+    defaults,
+  );
 }
 
 /** Whether an identifier names a shipped or an existing custom variant. */

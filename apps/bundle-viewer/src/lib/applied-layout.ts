@@ -1,10 +1,15 @@
+import { headers } from "next/headers";
 import { cache } from "react";
 import { currentPersonalStyle } from "@okfmono/okf-next/personal-style";
 import type { Locale } from "@okfmono/okf-react/i18n";
-import { appliedStyle, customStyles } from "@okfmono/okf-styles/store";
+import { appliedStyle, customStyles, knownStyle } from "@okfmono/okf-styles/store";
 import { ensureInstance } from "./instance";
+import { featureActive } from "./extensions";
 import { LAYOUT_FILES } from "./layout-files";
 import { type LayoutPlace, STANDARD_LAYOUT } from "./layouts";
+import { loadLibrary } from "./load";
+import { type LayoutRules, layoutOfPlace, placeOf, somePlaceHasLayout } from "./place";
+import { ADDRESS_HEADER } from "./place-header";
 import { RESOLVED_LAYOUTS } from "./shipped-layouts";
 
 /**
@@ -48,8 +53,31 @@ export function picturesOf(place: LayoutPlace, locale: Locale, own = false): Pla
   return pictures;
 }
 
+const rules = (): LayoutRules => ({
+  known: knownStyle,
+  byBundle: featureActive("bundle-layout"),
+});
+
+/**
+ * The style variant of the place this request shows, or null: the one its
+ * bundle names, else the one of its folder. It comes before the visitor's
+ * own choice.
+ */
+export const placeLayout = cache(async (): Promise<string | null> => {
+  await ensureInstance();
+  const address = (await headers()).get(ADDRESS_HEADER);
+  const place = address ? placeOf(address) : null;
+  return place ? layoutOfPlace(await loadLibrary(), place, rules()) : null;
+});
+
+/** Whether some folder or bundle has a layout of its own, so that a choice does not reach everywhere. */
+export async function placesHaveLayouts(): Promise<boolean> {
+  await ensureInstance();
+  return somePlaceHasLayout(await loadLibrary(), rules());
+}
+
 /** The layout that applies for the visitor; a custom variant has the pictures of its base. */
 export const appliedLayout = cache(async (): Promise<string> => {
   await ensureInstance();
-  return appliedStyle(customStyles(), await currentPersonalStyle()).base;
+  return appliedStyle(customStyles(), await currentPersonalStyle(), await placeLayout()).base;
 });

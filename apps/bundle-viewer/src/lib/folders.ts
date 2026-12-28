@@ -3,7 +3,7 @@ import { SLUG, slugify } from "@okfmono/okf/slug";
 /**
  * The folders of the library, as the library file names them. A folder has
  * an id (a slug, its address), a name, optionally a description, a
- * parent and a cover image, and the slugs of the bundles in it. Folders only order: a bundle
+ * parent, a cover image and a layout, and the slugs of the bundles in it. Folders only order: a bundle
  * may stand in any number of them or in none, and stays the same bundle.
  * At most three levels and `FOLDER_LIMITS.count` folders. A faulty folder
  * is left out with the reason, and so is everything below it.
@@ -16,6 +16,7 @@ export const FOLDER_LIMITS = {
   depth: 3,
   id: 40,
   image: 1000,
+  layout: 60,
 } as const;
 
 export type Folder = {
@@ -26,6 +27,11 @@ export type Folder = {
   parent: string | null;
   /** The cover image, a path relative to the library file, or null. */
   image: string | null;
+  /**
+   * The layout of its page and its bundles, the identifier of a style
+   * variant; one that does not exist (any more) counts as none.
+   */
+  layout?: string;
   /** The slugs of the bundles in the folder, as written. */
   bundles: string[];
 };
@@ -33,7 +39,7 @@ export type Folder = {
 /** A folder on a circle of parents. */
 const CIRCLE = "circle";
 
-const FIELDS = ["id", "name", "description", "parent", "image", "bundles"];
+const FIELDS = ["id", "name", "description", "parent", "image", "layout", "bundles"];
 
 type Checked = { ok: true; folder: Folder } | { ok: false; reason: string };
 
@@ -75,6 +81,14 @@ function checkOne(input: unknown): Checked {
   ) {
     return fail("image: the path of a JPEG, PNG or WebP file.");
   }
+  const layout = raw.layout === undefined || raw.layout === null ? "" : raw.layout;
+  if (
+    typeof layout !== "string" ||
+    layout.trim().length > FOLDER_LIMITS.layout ||
+    (layout.trim() && !SLUG.test(layout.trim()))
+  ) {
+    return fail("layout: the identifier of a layout.");
+  }
   const bundles = raw.bundles === undefined ? [] : raw.bundles;
   if (!Array.isArray(bundles) || bundles.some((b) => typeof b !== "string")) {
     return fail("bundles: a list of bundle slugs.");
@@ -87,6 +101,7 @@ function checkOne(input: unknown): Checked {
       ...(description.trim() ? { description: description.trim() } : {}),
       parent: parent.trim() || null,
       image: image.trim() || null,
+      ...(layout.trim() ? { layout: layout.trim() } : {}),
       bundles: [...new Set((bundles as string[]).map((b) => b.trim()).filter(Boolean))],
     },
   };
@@ -275,6 +290,29 @@ export class FolderTree {
   /** The folders a bundle stands in, by their way. */
   of(slug: string): Folder[] {
     return this.folders.filter((f) => f.bundles.includes(slug));
+  }
+
+  /**
+   * The layout of a folder: its own, else that of the nearest folder above
+   * with one. A layout that `known` refuses counts as none.
+   */
+  layoutOf(id: string, known: (layout: string) => boolean): string | null {
+    const own = this.path(id)
+      .reverse()
+      .find((f) => f.layout && known(f.layout));
+    return own?.layout ?? null;
+  }
+
+  /**
+   * The layout of a bundle: that of the first folder in the list that holds
+   * the bundle and has one, itself or from above.
+   */
+  layoutOfBundle(slug: string, known: (layout: string) => boolean): string | null {
+    for (const f of this.of(slug)) {
+      const layout = this.layoutOf(f.id, known);
+      if (layout) return layout;
+    }
+    return null;
   }
 
   /** The slugs that stand in no folder. */
