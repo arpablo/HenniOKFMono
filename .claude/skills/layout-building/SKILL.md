@@ -5,7 +5,7 @@ description: Use when making a new layout (look, theme) for the OKF Viewer or ch
 
 # Building a layout of the OKF Viewer
 
-The guide `manuals/okf-ui-components/layouts.md` holds every key, place and
+The guide `manuals/developer-handbook/layouts/reference.md` holds every key, place and
 rule. Read it first. It decides, not this skill. This skill gives the order
 of the work and what goes wrong.
 
@@ -93,7 +93,7 @@ Stop the server by its port.
 
 - `npm run check`, and the browser tests with `npm run test:e2e`.
 - Describe the layout in `manuals/okf-viewer-documentation/running/layout.md`
-  and in `manuals/okf-ui-components/style-variants.md`, with `generated.at`
+  and in `manuals/developer-handbook/interface/style-variants.md`, with `generated.at`
   and `log.md` (`AGENTS.md`, "The bundles of `manuals/`").
 - Enter the status and what you chose yourself in `context/`.
 - Commit the folder together with the two written files.

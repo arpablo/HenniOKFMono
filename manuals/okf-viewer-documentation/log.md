@@ -1,6 +1,8 @@
 # Update Log
 
 ## 2026-12-28
+* **Create**: the chapter on [converters](converters/index.md) came over from the bundle Connect Your Knowledge Sources, which is gone. [Connect a converter](converters/connect-a-converter.md), [Bring in an Obsidian vault](converters/obsidian-vault.md), [The file obsidian-okf.json](converters/obsidian-configuration.md), [Bring in a CSV file](converters/csv-table.md), [Converters in Docker](converters/converters-in-docker.md) and [Keep a converter running](converters/keep-a-converter-running.md) are part of the [Admin Handbook](admin-handbook.md) now.
+* **Update**: [Web services, directories and zip files](running/other-sources.md) says which way fits which format, and [A layout of your own](running/own-layout.md) names the OKF Viewer Developer Handbook.
 * **Update**: the head of a page and of the reader of a map stays while the text scrolls and folds to a line with the title. [A page and its details](reading/page.md) and [Maps](reading/maps.md) say so.
 * **Update**: a folder can have a layout for its page and its bundles, and a bundle can name one with the key `x-okf-viewer-layout`, which an admin can switch off. [Folders](running/folders.md), [Preparing a bundle](writing/preparing-a-bundle.md), [Extensions](running/extensions.md), [Choosing a layout](running/layout.md), [Your own layout](taking-part/layout.md), [The start configuration](installing/start-configuration.md) and [Settings](reference/settings.md) say so.
 * **Update**: the viewer ships a fifth layout, Cookbook, which sets a recipe like a printed book. [Choosing a layout](running/layout.md) and [Settings](reference/settings.md) describe it.

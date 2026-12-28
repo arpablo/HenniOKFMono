@@ -3,7 +3,7 @@ type: OKF-Map
 title: Admin Handbook
 description: For everyone who runs a viewer, from the installation to updates and backups.
 tags: [manual, admin, installation, operation]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T09:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T17:15:00Z" }
 ---
 
 For everyone who runs a viewer. It starts before the installation and ends
@@ -34,6 +34,15 @@ with the daily work. What readers see stands in the
 * [Findings](writing/findings.md)
 * [Folders and the library title](running/folders.md)
 * [A bundle or map in focus](running/focus.md)
+
+## Connect other formats
+
+* [Connect a converter](converters/connect-a-converter.md)
+* [Bring in an Obsidian vault](converters/obsidian-vault.md)
+* [The file obsidian-okf.json](converters/obsidian-configuration.md)
+* [Bring in a CSV file](converters/csv-table.md)
+* [Converters in Docker](converters/converters-in-docker.md)
+* [Keep a converter running](converters/keep-a-converter-running.md)
 
 ## People and access
 

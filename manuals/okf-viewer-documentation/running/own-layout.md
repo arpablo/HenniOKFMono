@@ -3,7 +3,7 @@ type: Guide
 title: A layout of your own
 description: Making a layout with your colours, fonts and name in the editor, without code.
 tags: [layout, style, editor]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T09:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T17:15:00Z" }
 ---
 
 # The editor
@@ -40,5 +40,5 @@ later. Custom variants lie in
 # Pictures and forms of your own
 
 The editor changes no pictures and adds no new forms. Those need a layout in
-the code of the viewer. The bundle **Enhance OKF Viewer** shows step by step
-how to make one, by hand or with AI.
+the code of the viewer. The map "Make a Layout" of the **OKF Viewer
+Developer Handbook** shows step by step how to make one, by hand or with AI.

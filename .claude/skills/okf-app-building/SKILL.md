@@ -7,7 +7,7 @@ description: Use when building or extending an application of your own in apps/ 
 
 Do not start from an empty folder. `tutorial/` holds one application in
 five finished steps, tested and runnable. Copy the step that comes closest
-and change it. The tutorial `manuals/build-your-own-okf-app/` explains
+and change it. The tutorial `manuals/developer-handbook/tutorial/` explains
 each step, and it decides, not this skill.
 
 ## 1. Choose the step
@@ -54,11 +54,11 @@ build on it.
 Look for it before you write it. Search, filters, trust, staleness, tags,
 graph, table of contents and links exist.
 
-1. `manuals/build-your-own-okf-app/packages/<package>.md` names the modules
+1. `manuals/developer-handbook/packages/<package>.md` names the modules
    and their main functions.
 2. The comment and the exported types at the top of
    `packages/<package>/src/<module>.ts` have the arguments.
-3. `manuals/okf-ui-components/` describes the React components.
+3. `manuals/developer-handbook/interface/` describes the React components.
 4. `apps/bundle-viewer/src/` shows a larger use of the same function.
 
 Never open the SQLite file or parse front matter yourself when a package
@@ -88,7 +88,7 @@ does it. Never change a package for the need of one application.
   and never becomes a path, and media keep their
   `content-security-policy`.
 
-An error that is not here: `manuals/build-your-own-okf-app/pitfalls.md`.
+An error that is not here: `manuals/developer-handbook/start/pitfalls.md`.
 
 ## 5. What the steps leave out
 

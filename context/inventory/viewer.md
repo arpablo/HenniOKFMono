@@ -92,7 +92,7 @@
 | `src/components/place-layout.tsx` | `PlaceLayout`, which keeps that layout from page to page |
 | `src/lib/layout-files.ts` | `LAYOUT_FILES`, the imports of every manifest and picture under `layouts/`, written by `npm run layouts` (`scripts/layout-files.ts`, `layoutFiles`) |
 | `scripts/manual-screenshots.mjs` | the screenshots of `manuals/okf-viewer-documentation` and every one of the articles `manuals/introducing-okf-viewer` (`npm run screenshots`) |
-| `scripts/component-screenshots.mjs` | the pictures of the components in `manuals/okf-ui-components/images/components/`, each in OKF and in Playground (`npm run screenshots:components`) |
+| `scripts/component-screenshots.mjs` | the pictures of the components in `manuals/developer-handbook/images/components/`, each in OKF and in Playground (`npm run screenshots:components`) |
 | `scripts/load.mjs` | the load test: the production build on a synthetic library, times over HTTP, also during a rebuild and after a restart (`npm run load`) |
 | `scripts/viewer.mjs` | the quick start on one path, a bundle, a directory of bundles, a zip file or a library file (`npm run viewer -- <path>` in the root) |
 | `scripts/check-bundle.mjs` | the check of bundles from the command line (`npm run check-bundle -- <path>` in the root) |

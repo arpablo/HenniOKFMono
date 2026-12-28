@@ -109,6 +109,15 @@ The rules for entries and the list of all of them are in
    `okf-viewer-documentation`, with a map for each manual, by an outline
    the user saw first. The documentation for developers becomes a bundle of
    its own in a later step. Replaces the grouping by role of decision 100.
+179. **The documentation for developers as one handbook**
+   (2026-12-28). The user wants the bundle for developers before version
+   0.4.0 and approved its outline. `developer-handbook` takes in the bundles
+   `enhance-okf-viewer`, `okf-ui-components` and `build-your-own-okf-app` and
+   the part for developers of `connect-knowledge-sources`. The part for admins
+   of the last one moves into the Admin Handbook. The four bundles are gone,
+   and their pages have new addresses without a redirect. The specifications
+   and the series of articles stay bundles of their own. Replaces the
+   separate bundles of the decisions 141 and 153. Determination LV.
 
 ## Determined by Claude, confirmed
 
@@ -357,6 +366,15 @@ On 2026-12-08, confirmed with decision 41:
   invented company and the vault on the Zettelkasten, both from
   HenniOKFExamples. The exact keys stay in `connect-knowledge-sources`.
   Part 2 ends by teasing the new part.
+- **LV. How the handbook for developers is laid out** (2026-12-28,
+  unconfirmed). Decision 179. Each page stands in a folder by topic
+  (`start`, `layouts`, `interface`, `viewer`, `tutorial`, `packages`,
+  `converters`), and four maps order them, Make a Layout, Change the Viewer,
+  Build Your Own App and Write a Converter. The page of a package that has a
+  topic of its own stands there, `okf-react` under `interface/` and
+  `okf-producer` as `converters/framework.md`. How to install the repository
+  stands only in `start/setup.md`. How a release is made moved from
+  `context/releases.md`, which is gone, to `viewer/releases.md`.
 - **LN. How the three manuals are laid out** (2026-12-28, unconfirmed).
   Decision 171. The maps are named Up and Running, User Manual and Admin
   Handbook. The pages stand in folders by topic (`basics`, `reading`,

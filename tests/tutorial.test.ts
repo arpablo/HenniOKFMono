@@ -4,14 +4,15 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 /**
- * The chapters of `manuals/build-your-own-okf-app` against the code of
+ * The chapters of `manuals/developer-handbook/tutorial` against the code of
  * `tutorial/`: a chapter carries the name of the folder of its step, and
  * every block of code it quotes stands in a file there word for word.
  */
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const TUTORIAL = path.join(ROOT, "tutorial");
-const CHAPTERS = path.join(ROOT, "manuals/build-your-own-okf-app");
+const HANDBOOK = path.join(ROOT, "manuals/developer-handbook");
+const CHAPTERS = path.join(HANDBOOK, "tutorial");
 const read = (file: string) => fs.readFileSync(file, "utf8").replaceAll("\r\n", "\n");
 const steps = fs.readdirSync(TUTORIAL).filter((name) => name.startsWith("step-"));
 
@@ -37,18 +38,27 @@ function exportsOf(name: string, module: string): Set<string> {
 }
 
 describe("the reference of the packages", () => {
-  const PAGES = path.join(CHAPTERS, "packages");
+  /** The packages whose page stands with its topic instead of under `packages/`. */
+  const ELSEWHERE: Record<string, string> = {
+    "okf-react": "interface/overview.md",
+    "okf-producer": "converters/framework.md",
+  };
+  const pageOf = (name: string) =>
+    path.join(HANDBOOK, ELSEWHERE[name] ?? `packages/${name}.md`);
 
   it("has a page for every package", () => {
-    const pages = fs.readdirSync(PAGES).filter((name) => name !== "index.md");
+    const pages = fs
+      .readdirSync(path.join(HANDBOOK, "packages"))
+      .filter((name) => name !== "index.md")
+      .map((name) => name.replace(/\.md$/, ""));
     const packages = fs.readdirSync(path.join(ROOT, "packages"));
-    expect(pages.sort()).toEqual(packages.map((name) => `${name}.md`).sort());
+    expect([...pages, ...Object.keys(ELSEWHERE)].sort()).toEqual(packages.sort());
   });
 
   it.each(fs.readdirSync(path.join(ROOT, "packages")))("%s: names what is there", (name) => {
-    const rows = [
-      ...read(path.join(PAGES, `${name}.md`)).matchAll(/^\| `([\w-]+)` \| (.*) \|$/gm),
-    ];
+    // A page may hold other tables, such as the fields of a type.
+    const table = /^\| Module \| What it gives \|\n(?:\|.*\n)+/m.exec(read(pageOf(name)));
+    const rows = [...(table?.[0] ?? "").matchAll(/^\| `([\w-]+)` \| (.*) \|$/gm)];
     expect(rows.length).toBeGreaterThan(0);
     for (const [, module, text] of rows) {
       const exported = exportsOf(name, module!);

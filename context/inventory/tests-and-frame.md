@@ -97,9 +97,9 @@
 | `tutorial/step-6-build-with-an-agent/test/` | the review list as a command and as a website: reasons, sync, failed sync, pages, media; `bundles.ts` writes the bundle they read |
 | `tutorial/step-7-change-with-an-agent/test/` | the same, with pages that are due within 30 days |
 | `tests/package-graph.test.ts` | `context/package-graph.md` against the imports and every `package.json` |
-| `apps/bundle-viewer/test/layout-manual.test.ts` | the layouts Harbour and Greenhouse, put together from the code that `manuals/enhance-okf-viewer` quotes, against the check of the layouts |
+| `apps/bundle-viewer/test/layout-manual.test.ts` | the layouts Harbour and Greenhouse, put together from the code that `manuals/developer-handbook/layouts` quotes, against the check of the layouts |
 | `tests/manuals.test.ts` | every bundle of `manuals/`: OKF 0.3, no finding, complete front matter, every page in its `index.md` |
-| `tests/source-guide.test.ts` | the service and the converters that `manuals/connect-knowledge-sources` quotes, with the tests it gives the reader, run in processes of their own and read as the viewer does; the example lists of its reference |
+| `tests/source-guide.test.ts` | the service and the converters that `manuals/developer-handbook/converters` quotes, with the tests it gives the reader, run in processes of their own and read as the viewer does; the example lists of its reference |
 | `tests/pipeline.test.tsx` | from a directory of bundles to a rendered page |
 
 `test-support/plugins/measure.ts` measures standalone delivery under concurrent load.

@@ -3,7 +3,7 @@ type: Guide
 title: With Docker on your own computer
 description: One command or a Compose file for a viewer that only your own computer reaches.
 tags: [installation, docker, compose]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T09:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T17:15:00Z" }
 ---
 
 # One command
@@ -46,5 +46,5 @@ also brings an update: it fetches a newer image and keeps the data.
 
 Both Compose files hold two optional services that turn an Obsidian vault or a
 table in a CSV file into a bundle while you work on it. They are off
-until you name them in `.env`. The bundle "Connect Your Knowledge Sources"
-shows every step on its page "Converters in Docker".
+until you name them in `.env`. [Converters in Docker](../converters/converters-in-docker.md)
+shows every step.

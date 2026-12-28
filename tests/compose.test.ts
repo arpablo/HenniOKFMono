@@ -99,7 +99,7 @@ describe("the converters in the Compose files", () => {
   });
 
   it("have every variable the guide names, and the guide has all of theirs", () => {
-    const guide = read("manuals/connect-knowledge-sources/converters-in-docker.md");
+    const guide = read("manuals/okf-viewer-documentation/converters/converters-in-docker.md");
     const table = /# All settings\n([^]*?)\n# /.exec(guide)?.[1] ?? "";
     const named = [...table.matchAll(/`([A-Z_]+)`/g)].map((m) => m[1]!);
     const used = [...JSON.stringify(converters(FILES[0]!)).matchAll(/\$\{(\w+)/g)];

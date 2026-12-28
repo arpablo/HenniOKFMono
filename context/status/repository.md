@@ -50,7 +50,7 @@ takes every screenshot of the articles. Open: the long context files.
 ## 2026-12-22: releases, tested on Windows
 
 The workflow "Release" makes a release from a version (decision 111,
-determination IL, `context/releases.md`): the check on Linux, the
+determination IL, `manuals/developer-handbook/viewer/releases.md`): the check on Linux, the
 installation, the tests and the browser tests on Windows, the image for
 `amd64` and `arm64`, a zip file with the Compose files, and the notes. The
 viewer installs on Windows with Node.js without a compiler (`.npmrc`).

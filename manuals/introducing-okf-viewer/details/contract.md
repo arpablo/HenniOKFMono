@@ -3,7 +3,7 @@ type: Guide
 title: OKF as a contract
 description: What a producer promises when it hands over an OKF bundle, what the OKF Viewer adds on its side, and the two ways a converted bundle reaches the library.
 tags: [okf, contract, converters, sources]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T12:54:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T17:15:00Z" }
 ---
 
 # Two sides
@@ -56,7 +56,7 @@ from a web service is visible to admins only, until an admin releases it.
 - It invents nothing. A page names an author only when the source knows
   one.
 
-The bundle **Connect Your Knowledge Sources** in the same library shows how
-to write a converter or a service of your own.
+The **OKF Viewer Developer Handbook** in the same library shows how to write
+a converter or a service of your own.
 
 Back to [part 3](../okf-as-a-contract.md).

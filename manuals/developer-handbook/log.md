@@ -1,0 +1,7 @@
+# Update Log
+
+## 2026-12-28
+* **Create**: the handbook brings together four bundles that are gone now, Enhance OKF Viewer, UI components of the OKF Viewer, Build your own OKF app, and the part for developers of Connect Your Knowledge Sources. Its part for admins is in the bundle OKF Viewer Documentation. Every page has a new address.
+* **Create**: four maps over the same pages, [Make a Layout](make-a-layout.md), [Change the Viewer](change-the-viewer.md), [Build Your Own App](build-your-own-app.md) and [Write a Converter](write-a-converter.md).
+* **Create**: [Set up the repository](start/setup.md), [How the code is organised](start/code-organisation.md), [How the viewer works](viewer/how-it-works.md), [Add a feature](viewer/add-a-feature.md), [Test a change](viewer/tests.md), [Before you open a pull request](viewer/pull-request.md) and [Releases and images](viewer/releases.md).
+* **Update**: [How the interface is built](interface/overview.md) takes in the page on the package `okf-react`, and [The framework for converters](converters/framework.md) the one on `okf-producer`. [All keys, places and rules](layouts/reference.md) is the former page Making a layout.

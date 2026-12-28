@@ -2,6 +2,7 @@
 
 ## 2026-12-28
 
+* **Update**: [OKF as a contract](details/contract.md) and [The control file](details/control-file.md) name the bundles that hold the guides to converters now.
 * **Update**: [Hazards](details/hazards.md) and [part 6](beyond-plain-okf.md) say that a hazard the text takes in stands at that place and not above the text as well.
 * **Update**: the local graph opens in place of the text, no longer inside Page details. [The graph](details/graph.md), [Reading a bundle](details/reading.md) and [part 2](a-library-of-bundles.md) say so.
 * **Create**: [Compared with Obsidian](details/obsidian-compared.md) came over from the documentation of the viewer. It names four layouts now, and [part 1](from-obsidian-to-a-viewer.md) links to it.

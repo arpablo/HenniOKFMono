@@ -65,27 +65,31 @@ flat or as an outline. The documentation describes it with examples in
 The viewer runs with Node.js on Windows, macOS and Linux without a
 compiler. The [releases](https://github.com/arpablo/HenniOKFMono/releases)
 hold tested versions with a Docker image for `amd64` and `arm64`.
-[`context/releases.md`](context/releases.md) says how a release is made.
+[Releases and images](manuals/developer-handbook/viewer/releases.md) says how a
+release is made.
 
 [`INSTALL.md`](INSTALL.md) leads to the page for every way to install the OKF
 Viewer, on your own computer or on a VPS with Docker and Traefik.
 
-The folder [`manuals/`](manuals/) holds eight OKF bundles. The OKF Viewer
-Documentation ([`okf-viewer-documentation`](manuals/okf-viewer-documentation/index.md))
-holds three manuals over the same pages. Up and Running is the shortest way
-to a bundle of your own, the User Manual serves readers and authors, and the
-Admin Handbook covers the installation and the daily work. Introducing the OKF Viewer
-([`introducing-okf-viewer`](manuals/introducing-okf-viewer/index.md)) holds
-a series of six articles on how the viewer came about. Enhance OKF Viewer
-([`enhance-okf-viewer`](manuals/enhance-okf-viewer/index.md)) shows how to
-create a layout of your own, by hand and with AI. Build your own OKF app
-([`build-your-own-okf-app`](manuals/build-your-own-okf-app/index.md)) is a
-tutorial on the packages. Connect Your Knowledge Sources
-([`connect-knowledge-sources`](manuals/connect-knowledge-sources/index.md))
-brings knowledge in other formats into the viewer. The others are the reference of the UI components,
-the draft of the OKF Structured Concept Profile and the types of the
-extensions of the viewer, `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and
-`OKF-Hazard`.
+The folder [`manuals/`](manuals/) holds five OKF bundles.
+
+- The OKF Viewer Documentation
+  ([`okf-viewer-documentation`](manuals/okf-viewer-documentation/index.md))
+  holds three manuals over the same pages. Up and Running is the shortest way
+  to a bundle of your own, the User Manual serves readers and authors, and the
+  Admin Handbook covers the installation, the daily work and the converters
+  for Obsidian and CSV files.
+- The OKF Viewer Developer Handbook
+  ([`developer-handbook`](manuals/developer-handbook/index.md)) shows how to
+  make a layout, change the viewer, build an application of your own on the
+  packages and write a converter.
+- Introducing the OKF Viewer
+  ([`introducing-okf-viewer`](manuals/introducing-okf-viewer/index.md)) is a
+  series of six articles on how the viewer came about.
+- Two specifications, the draft of the
+  [OKF Structured Concept Profile](manuals/okf-structured-concept-profile/index.md)
+  and the types of the [extensions of the viewer](manuals/okf-viewer-extensions/index.md),
+  `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`.
 
 Licensed under the Apache License 2.0. See [LICENSE](LICENSE) and
 [NOTICE](NOTICE).

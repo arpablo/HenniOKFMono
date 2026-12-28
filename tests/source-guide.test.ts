@@ -10,13 +10,14 @@ import { parseServiceList } from "@okfmono/okf-sources/service-list";
 import { cleanUp, tempDir, writeFiles } from "../test-support/helpers";
 
 /**
- * The service and the converter that `manuals/connect-knowledge-sources`
- * teaches, put together from the code its pages quote and run in processes
- * of their own. A reader who copies them gets a bundle without a finding.
+ * The service and the converter that `manuals/developer-handbook/converters`
+ * teaches, and the table of the documentation, put together from the code the
+ * pages quote and run in processes of their own. A reader who copies them gets a bundle without a finding.
  */
 
 const REPOSITORY = fileURLToPath(new URL("..", import.meta.url));
-const GUIDE = path.join(REPOSITORY, "manuals/connect-knowledge-sources");
+const GUIDE = path.join(REPOSITORY, "manuals/developer-handbook/converters");
+const ADMIN_GUIDE = path.join(REPOSITORY, "manuals/okf-viewer-documentation/converters");
 
 const running: ChildProcess[] = [];
 afterEach(async () => {
@@ -40,8 +41,8 @@ function terminal(more: Record<string, string> = {}): NodeJS.ProcessEnv {
 }
 
 /** The blocks of one language on a page, in their order. */
-function blocks(page: string, language: string): string[] {
-  const text = fs.readFileSync(path.join(GUIDE, page), "utf8").replaceAll("\r\n", "\n");
+function blocks(page: string, language: string, guide = GUIDE): string[] {
+  const text = fs.readFileSync(path.join(guide, page), "utf8").replaceAll("\r\n", "\n");
   const found = text.matchAll(new RegExp(`^\`\`\`${language}\\n([\\s\\S]*?)^\`\`\`$`, "gm"));
   return [...found].map((match) => match[1]!);
 }
@@ -194,8 +195,8 @@ it("the recipes of the guide pass the tests the guide gives them", { timeout: 60
 it("the table of the guide becomes a bundle with its configuration", async () => {
   const directory = tempDir("guide-table");
   writeFiles(directory, {
-    "list/software.csv": blocks("csv-table.md", "csv")[0]!,
-    "list/csv-okf.json": blocks("csv-table.md", "json")[0]!,
+    "list/software.csv": blocks("csv-table.md", "csv", ADMIN_GUIDE)[0]!,
+    "list/csv-okf.json": blocks("csv-table.md", "json", ADMIN_GUIDE)[0]!,
   });
   const run = spawnSync(
     process.execPath,
