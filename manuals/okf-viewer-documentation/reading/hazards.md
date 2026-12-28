@@ -3,7 +3,7 @@ type: Guide
 title: Hazards
 description: Safety messages as coloured boxes on every page they belong to.
 tags: [hazards, safety, extensions]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T09:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:14:00Z" }
 ---
 
 # Safety first, on every page
@@ -27,13 +27,21 @@ The espresso machine manuals in the folder SCP Samples show it.
 
 # On the page it belongs to
 
-A page that names a hazard shows it above its text, as a box in the
-colour of its level. Several hazards stand below each other, the gravest
-first. The title in the box leads to the page of the hazard. When the text
-takes the hazard in as an [embed](embeds.md), the box stands at that place
-instead.
+A page shows each of its hazards once, as a box in the colour of its
+level. The title in the box leads to the page of the hazard. Where the box
+stands depends on how the page names the hazard.
 
-![A page with two hazards above its text](../images/hazards-on-page.png)
+| The page | The box stands |
+| --- | --- |
+| takes the hazard in as an [embed](embeds.md) | at that place in the text, and nowhere else |
+| has the hazard, and its text does not take it in | above the text, the gravest first |
+
+A plain link in a sentence only leads to the hazard, so its box stays
+above the text. The same holds for an embed of a single section of the
+hazard. If you switch **Embeds** to **Source**, the text holds links only
+and every box stands above it.
+
+![A page with two hazards in its text, at the place where it takes them in](../images/hazards-on-page.png)
 
 A page names a hazard in one of two ways. In a bundle with the OKF
 Structured Concept Profile it carries the relation **Has the hazard**,

@@ -4,6 +4,13 @@ What exists and since when, on the reading page, its panel and bars, tags, types
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-28: a hazard in the text or above it
+
+A concept page and the reader for maps showed a hazard once already
+(decisions 161 and 162). An embed of only a section of a hazard no longer
+takes its box away from above the text (decision 172, determination LP), and
+the manuals name each case. Not looked at in Safari.
+
 ## 2026-12-28: the graphs of a page in place of its text
 
 The view Connections of Page details holds two links instead of a small

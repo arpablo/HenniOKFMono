@@ -3,7 +3,7 @@ type: Article
 title: "A Warning I Wrote Once Now Shows Up Wherever It Matters"
 description: "Part 6 of 6. How the OKF Viewer goes beyond plain OKF with safety messages, reading paths, embedded texts and pages with a lasting name, and the three ideas I am thinking about next."
 tags: [okf, hazards, maps, embeds, concepts, translations, extensions, outlook, series]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T09:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:14:00Z" }
 ---
 
 ![A brushed steel card drawer with a walnut handle, pulled open, one blank card standing above the others, a steel fountain pen with a walnut grip beside it](images/photo-drawer.jpg)
@@ -53,7 +53,8 @@ level. The level decides the signal word and the colour. Danger, warning,
 caution or notice, in the language of the reader.
 
 A page that names a hazard shows it as a box above its text, the gravest
-first. The author writes the warning once, on its own page, and links it
+first. If the text takes the hazard in at one step, the box stands there
+instead. The author writes the warning once, on its own page, and links it
 from every page it belongs to.
 
 ![The page Descaling with the hazards Irritation from descaler and Damage from the wrong descaler as boxes above the steps](images/hazards-on-page.png)

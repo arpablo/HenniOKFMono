@@ -3,7 +3,7 @@ type: Guide
 title: Hazards
 description: How a safety message is written once as a page of the type OKF-Hazard and shown as a box on every page it belongs to.
 tags: [hazards, safety, extensions, okf-hazard]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T12:54:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:14:00Z" }
 ---
 
 # A page with a level
@@ -21,12 +21,14 @@ language of the reader.
 
 # On the pages it belongs to
 
-A page that names a hazard shows it above its text as a box in the colour
-of its level, the gravest first. In a bundle with the concept profile the
+A page that names a hazard shows it once, as a box in the colour of its
+level. When the text takes the hazard in as an [embed](embeds.md), the box
+stands at that place. Otherwise it stands above the text, the gravest
+first. In a bundle with the concept profile the
 page names it with the relation **Has the hazard**. In any other bundle a
 link to the hazard in the text is enough.
 
-![A page with two hazards above its text](../images/hazards-on-page.png)
+![A page with two hazards in its text, at the place where it takes them in](../images/hazards-on-page.png)
 
 The page of the hazard lists under **Applies to** every page it belongs
 to, with the name of the bundle for a page in another bundle. A bundle

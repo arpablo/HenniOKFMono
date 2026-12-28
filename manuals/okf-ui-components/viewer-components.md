@@ -72,7 +72,7 @@ Around it stand a few helpers.
 | Component | Module | What it does |
 | --- | --- | --- |
 | `Comments` | `comments.tsx` | the stars and, for an account that may comment, the comment mode below a page |
-| `PageHazards` | `hazards.tsx` | the hazards of a page as boxes above its body, the gravest first |
+| `PageHazards` | `hazards.tsx` | the hazards of a page that its text does not embed, as boxes above its body, the gravest first |
 | `embedder`, `embeddedPages` | `embeds.tsx` | the function that sets the embeds of a page in for the renderer, and the concepts a page takes in |
 
 # A map as one text

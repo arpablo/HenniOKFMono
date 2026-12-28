@@ -3,7 +3,7 @@ type: Guide
 title: Adding maps, hazards and embeds
 description: Maps, hazards, embeds, skills, plugins and the OKF Structured Concept Profile, with the few lines each needs in a bundle.
 tags: [extensions, maps, hazards, embeds, skills, profile]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T09:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:14:00Z" }
 ---
 
 # A few lines more
@@ -70,7 +70,10 @@ x-okf-hazard:
 ```
 
 A page names its hazard with a link in its text, or with the relation
-`has-hazard` of the profile. For a message used only once, a fenced block
+`has-hazard` of the profile. The box then stands above the text. To place
+it at one step instead, [embed](#an-embed) the hazard there. The box moves
+to that place and is not repeated above, also when the page has the
+relation. For a message used only once, a fenced block
 with the info string `warning` in the text is enough. The admin chooses
 how the boxes look, subtle or after ISO 3864 or ANSI Z535.6
 ([A layout of your own](../running/own-layout.md)).
