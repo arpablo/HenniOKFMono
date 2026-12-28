@@ -39,7 +39,6 @@ import { HeadLine } from "@okfmono/okf-react/head-line";
 import { findingSectionId } from "@okfmono/okf-react/findings";
 import { type Locale, format } from "@okfmono/okf-react/i18n";
 import { LinkedFrom } from "@okfmono/okf-react/linked-from";
-import { LocalGraph } from "@okfmono/okf-react/local-graph";
 import { type RenderContext, OkfMarkdown } from "@okfmono/okf-react/markdown";
 import { outlineSuffix } from "@okfmono/okf-react/markers";
 import {
@@ -48,7 +47,8 @@ import {
   type RelatedPage,
   RelatedPages,
 } from "@okfmono/okf-react/navigation";
-import { PagePanelButton } from "@okfmono/okf-react/page-panel";
+import { GraphIcon } from "@okfmono/okf-react/icons";
+import { PagePanelButton, PagePanelLink } from "@okfmono/okf-react/page-panel";
 import { PageCommentButton } from "@okfmono/okf-react/comment-mode";
 import { PageTags } from "@okfmono/okf-react/tags";
 import { ReadingLayout } from "@okfmono/okf-react/reading-layout";
@@ -64,13 +64,14 @@ import {
 import type { Texts } from "../i18n/en";
 import { embedder } from "./embeds";
 import { PageHazards, hazardPlaces } from "./hazards";
+import { PageGraphStage } from "./page-graph";
 import {
   conceptAddress,
   findingsAddress,
   pluginsAddress,
   folderAddress,
-  graphAddress,
-  localGraphAddress,
+  type PageGraph,
+  pageGraphAddress,
   mapQuery,
   tagAddress,
   typeAddress,
@@ -90,8 +91,8 @@ import type { Reading } from "../lib/reading";
  * tags, the accent rule and description, the badges of trust with the button of the
  * panel, the notices of staleness and lifecycle, the number of its findings with a link to them, the body, the related pages, and previous and
  * next. The panel of the page on the right holds the details (head line,
- * the concept of the Structured Concept Profile, sources, provenance, contract, "Linked from", front matter) and the local
- * graph. Above the table of contents the bundle with a link to its start
+ * the concept of the Structured Concept Profile, sources, provenance, contract, "Linked from", front matter) and the ways to
+ * the graphs, which stand in place of the text (`page-graph.tsx`). Above the table of contents the bundle with a link to its start
  * page, the choice of maps, and the folders it stands in at the head of the breadcrumb. Trust and staleness are computed now, never stored.
  */
 export function ReadingPage({
@@ -101,6 +102,7 @@ export function ReadingPage({
   copyComments = [],
   related = [],
   map = null,
+  graph: shownGraph = null,
   embeds = null,
   locale,
   t,
@@ -117,6 +119,8 @@ export function ReadingPage({
   related?: RelatedPage[];
   /** The route of the map chosen as the contents (`?map=…`), or null for the folders. */
   map?: string | null;
+  /** A graph in place of the text (`?graph=…`), with the query of the address. */
+  graph?: { show: PageGraph; query: Record<string, string | string[] | undefined> } | null;
   /**
    * How the reader sees the embeds of the page, what keeps their choice, and
    * the open comments on the concepts it takes in, by file. Without it the
@@ -160,6 +164,41 @@ export function ReadingPage({
     (p) => outlineSuffix(markersOf(p, bundle.usesTrust, now), t),
     query,
   );
+  const frame = {
+    sections: toc,
+    bundleTitle: bundle.title,
+    shortTitle: shortTitle(bundle.frontMatter),
+    bundleHref: nav.bundle.href,
+    current: nav.position,
+    chapter: nav.trail.at(-1) ?? null,
+    storageKey: "okf-bundle-viewer:toc-collapsed",
+    foldable: true,
+    labels: {
+      toc: t.reading.toc,
+      tocButton: t.reading.tocButton,
+      showToc: t.reading.showToc,
+      show: t.reading.tocShow,
+      collapse: t.reading.tocCollapse,
+      closeToc: t.reading.closeToc,
+      close: t.reading.tocClose,
+      pageOf: t.reading.pageOf,
+      location: t.reading.breadcrumbs,
+    },
+  };
+  if (shownGraph) {
+    return (
+      <ReadingLayout {...frame} wide>
+        <PageGraphStage
+          slug={slug}
+          page={page}
+          graph={shownGraph.show}
+          map={chosen?.route ?? null}
+          query={shownGraph.query}
+          t={t}
+        />
+      </ReadingLayout>
+    );
+  }
   // Every link of the page stays in the map as long as the map holds its
   // target. The page of a map leads into that map.
   const own = maps.find((m) => m.pageId === page.pageId);
@@ -361,41 +400,20 @@ export function ReadingPage({
       </>
     ) : null;
   const graph = (
-    <>
-      <LocalGraph
-        src={localGraphAddress(slug, page.pageId)}
-        pageId={page.pageId}
-        embedded
-        t={{ graph: t.graph }}
-      />
-      <p className="okf-page-panel__full">
-        <Link href={graphAddress(slug)}>{r.panel.fullGraph}</Link>
-      </p>
-    </>
+    <nav aria-label={r.panel.graphs} className="okf-page-panel__graphs">
+      {(["page", "bundle"] as const).map((g) => (
+        <PagePanelLink key={g} href={pageGraphAddress(slug, page.route, g, chosen?.route)}>
+          <GraphIcon />
+          {g === "page" ? r.panel.pageGraph : r.panel.wholeGraph}
+        </PagePanelLink>
+      ))}
+    </nav>
   );
 
   return (
     <ReadingLayout
-      sections={toc}
-      bundleTitle={bundle.title}
-      shortTitle={shortTitle(bundle.frontMatter)}
-      bundleHref={nav.bundle.href}
-      current={nav.position}
-      chapter={nav.trail.at(-1) ?? null}
-      storageKey="okf-bundle-viewer:toc-collapsed"
-      foldable
+      {...frame}
       panel={{ details, graph, relationships, technical, labels: r.panel }}
-      labels={{
-        toc: r.toc,
-        tocButton: r.tocButton,
-        showToc: r.showToc,
-        show: r.tocShow,
-        collapse: r.tocCollapse,
-        closeToc: r.closeToc,
-        close: r.tocClose,
-        pageOf: r.pageOf,
-        location: r.breadcrumbs,
-      }}
     >
       <article
         className={`okf-page okf-page--${page.kind} mx-auto max-w-okf-prose`}

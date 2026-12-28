@@ -3,7 +3,7 @@ type: Guide
 title: Reading a bundle
 description: How the OKF Viewer turns a bundle into a website you can read, from the start page to the panel with the details of a page.
 tags: [reading, contents, page-details, local-graph]
-generated: { by: claude-code/2.1.353, at: "2026-12-28T09:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:30:00Z" }
 ---
 
 # No account needed
@@ -42,8 +42,8 @@ Images open large with a click.
 - **Overview** shows the title, the trust badge, the type, the tags and the
   date of the last change. Rows for the sources and the
   [provenance](../glossary.md#provenance) unfold with a click.
-- **Connections** shows the page with its neighbours, one or two steps
-  away, and the pages that link here.
+- **Connections** leads to the [graph](graph.md) of the page and lists the
+  pages that link here.
 - **Technical** holds the whole front matter. It appears only when the
   page has something to show there.
 

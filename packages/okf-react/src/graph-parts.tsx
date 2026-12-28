@@ -11,8 +11,8 @@ import type { OkfLabels } from "./labels-en";
 
 /**
  * The parts beside a drawing: the legend of the colours and the list of the
- * pages, each a `<details>` closed at first. With `fold`, a name, they stay
- * as the reader left them from page to page. They hold no state, so the
+ * pages, each a `<details>` closed at first. With `fold`, a name, the legend
+ * stays as the reader left it from page to page. They hold no state, so the
  * server renders them under a graph of a bundle and the local graph renders
  * them in the browser. The list is the graph for a reader without a canvas:
  * every page with its links out and in.
@@ -90,7 +90,6 @@ export function GraphList({
   open = false,
   query = "",
   onOpenChange,
-  fold,
   t,
 }: {
   data: GraphData;
@@ -98,7 +97,6 @@ export function GraphList({
   open?: boolean;
   query?: string;
   onOpenChange?: (open: boolean) => void;
-  fold?: string;
   t: Pick<OkfLabels, "graph">;
 }) {
   const G = t.graph;
@@ -159,11 +157,7 @@ export function GraphList({
       </div>
     </>
   );
-  return fold ? (
-    <KeptDetails fold={fold} className="okf-graph-list">
-      {parts}
-    </KeptDetails>
-  ) : (
+  return (
     <details
       className="okf-graph-list"
       open={open}

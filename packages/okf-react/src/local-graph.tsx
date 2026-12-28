@@ -18,28 +18,28 @@ import { setPagePanelFold, usePagePanelFold } from "./page-panel-state";
  * for instance through `readGraphRequest()`); the panel adds the parameter
  * `depth` with `1` or `2`.
  *
- * `embedded` shows it without the panel around it, loaded at once and
- * smaller, as the view "Graph" of the panel of a page shows it. There the
- * two steps, the legend and the list stay as the reader left them from page
+ * `fill` shows it without the panel around it, loaded at once, in the height
+ * its parent leaves it, as the graph of a page beside the contents shows it.
+ * There the two steps and the legend stay as the reader left them from page
  * to page.
  */
 export function LocalGraph({
   src,
   pageId,
-  embedded = false,
+  fill = false,
   t,
 }: {
   src: string;
-  embedded?: boolean;
+  fill?: boolean;
   /** The page itself, drawn larger. */
   pageId: string;
   t: Pick<OkfLabels, "graph">;
 }) {
   const G = t.graph;
-  const [open, setOpen] = useState(embedded);
+  const [open, setOpen] = useState(fill);
   const [twoHere, setTwoHere] = useState(false);
   const twoKept = usePagePanelFold("graph-two-steps");
-  const two = embedded ? twoKept : twoHere;
+  const two = fill ? twoKept : twoHere;
   const [data, setData] = useState<GraphData | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -71,7 +71,7 @@ export function LocalGraph({
           onChange={(e) => {
             setFailed(false);
             setData(null);
-            if (embedded) setPagePanelFold("graph-two-steps", e.target.checked);
+            if (fill) setPagePanelFold("graph-two-steps", e.target.checked);
             else setTwoHere(e.target.checked);
           }}
         />
@@ -88,20 +88,16 @@ export function LocalGraph({
           </p>
         ) : (
           <>
-            <GraphCanvas data={data} focus={pageId} height={embedded ? 300 : 380} local t={t} />
-            <GraphLegend
-              types={data.types}
-              fold={embedded ? "graph-legend" : undefined}
-              t={t}
-            />
-            <GraphList data={data} fold={embedded ? "graph-list" : undefined} t={t} />
+            <GraphCanvas data={data} focus={pageId} height={380} local fill={fill} t={t} />
+            <GraphLegend types={data.types} fold={fill ? "graph-legend" : undefined} t={t} />
+            {!fill && <GraphList data={data} t={t} />}
           </>
         )}
       </div>
     </div>
   );
 
-  if (embedded) return <div className="okf-local-graph okf-local-graph--embedded">{body}</div>;
+  if (fill) return <div className="okf-local-graph okf-local-graph--fill">{body}</div>;
   return (
     <details
       className="okf-panel okf-local-graph"

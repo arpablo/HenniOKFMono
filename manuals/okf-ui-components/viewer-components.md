@@ -3,7 +3,7 @@ type: Reference
 title: Components of the viewer
 description: "The components that belong to the OKF Viewer alone and live in its own folder. The tiles and heads of the start page, the start page of a bundle, the reading page, the search of the header, the plugins and the pictures of Playground and Rhino."
 tags: [components, bundle-viewer, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T10:14:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:30:00Z" }
 ---
 
 # Where they live
@@ -92,7 +92,8 @@ concepts to open in place.
 | --- | --- | --- | --- |
 | `HeaderSearch` | `header-search.tsx`, client | the search of the header. On a page of a bundle that bundle is chosen at first, on a folder that folder. | `texts`, `options`, `locale`, `t` |
 | `BundleChoice` | `bundle-choice.tsx` | a form that picks a bundle for `/graph` and `/tags`, sent with GET | `bundles`, `active`, `action`, `all`, `hidden`, `t` |
-| `GraphOptions` | `graph-options.tsx`, client | the boxes of `/graph` for index files, the log and pages without links. A change takes effect at once. | `bundle`, `options`, `labels` |
+| `GraphOptions` | `graph-options.tsx`, client | the boxes of the graph of a bundle for index files, the log and pages without links. A change takes effect at once. | `action`, `fields`, `options`, `labels` |
+| `PageGraphStage` | `page-graph.tsx` | the graph of a page or of its bundle in place of the text (`?graph=page`, `?graph=bundle`), with the way to the other and back | `slug`, `page`, `graph`, `map`, `query`, `t` |
 | `LanguageSwitch` | `language-switch.tsx` | EN and DE as the buttons of one form | `locale`, `t` |
 
 # Plugins

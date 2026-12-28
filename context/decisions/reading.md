@@ -131,6 +131,11 @@ On 2026-12-06:
      The user: a hazard the text integrates or embeds stands only there,
      and one that hangs on the concept without standing in its text stands
      before the text. Determination LP.
+173. **The graphs of a page stand in place of its text** (2026-12-28). The
+     small graph in Page details makes no sense to the user. Two links with
+     clear titles stand there instead, and each shows its graph over the
+     whole area. The contents stay beside it, folded if the reader folded
+     them. LQ.
 
 ## Determined by Claude, confirmed
 
@@ -385,3 +390,12 @@ On 2026-12-08, confirmed with decision 47:
   leave the hazard above the text. The reader for maps follows the same
   rule. `read_page` over MCP still lists every hazard of a page, because an
   agent names them before the steps.
+- **LQ. How a graph stands in place of the text** (decision 173, 2026-12-28,
+  unconfirmed). It is the same page with `?graph=page` or `?graph=bundle`,
+  so the contents, the map and the way back in the browser stay. The links
+  read "Graph of this page" and "Graph of the whole bundle". The graph fills
+  the window below the header, without the panel, with two tabs and a button
+  back to the text. The legend and the two steps stay from page to page, as
+  LL says, the list does not. The button "Full screen" is gone from there.
+  `/graph` stays as it is for the ways in from Explore and the start page
+  of a bundle. On a phone the panel closes when a graph is opened.

@@ -28,6 +28,12 @@ export type GraphCanvasProps = {
    * button lays the drawing over the whole window.
    */
   local?: boolean;
+  /**
+   * The drawing takes the height its parent leaves it, a flex column with a
+   * height of its own, and follows every change of its size. The list takes its
+   * place on demand, and there is no button for the whole window.
+   */
+  fill?: boolean;
   t: Pick<OkfLabels, "graph">;
 };
 
@@ -69,7 +75,14 @@ type Controls = {
   resize(): void;
 };
 
-export function GraphCanvas({ data, focus, height = 640, local = false, t }: GraphCanvasProps) {
+export function GraphCanvas({
+  data,
+  focus,
+  height = 640,
+  local = false,
+  fill = false,
+  t,
+}: GraphCanvasProps) {
   const router = useRouter();
   const container = useRef<HTMLDivElement>(null);
   const controls = useRef<Controls | null>(null);
@@ -280,7 +293,18 @@ export function GraphCanvas({ data, focus, height = 640, local = false, t }: Gra
         },
       };
       if (search.current?.value) controls.current.find(search.current.value);
+      // The contents beside it fold, the legend opens: the drawing follows.
+      const sizes = fill
+        ? new ResizeObserver(() => {
+            // Without a size there is nothing to draw on, and Sigma throws.
+            if (!element.offsetWidth || !element.offsetHeight) return;
+            renderer.resize();
+            renderer.refresh();
+          })
+        : null;
+      sizes?.observe(element);
       cleanup = () => {
+        sizes?.disconnect();
         controls.current = null;
         renderer.kill();
       };
@@ -291,14 +315,16 @@ export function GraphCanvas({ data, focus, height = 640, local = false, t }: Gra
       killed = true;
       cleanup?.();
     };
-  }, [data, focus, local, router, list, t.graph.noType]);
+  }, [data, focus, local, fill, router, list, t.graph.noType]);
 
   const pages = data.nodes.length;
   const links = data.edges.length;
   if (pages === 0) return null;
   const G = t.graph;
   return (
-    <div className={full ? "okf-graph okf-graph--full" : "okf-graph"}>
+    <div
+      className={`okf-graph${full ? " okf-graph--full" : ""}${fill ? " okf-graph--fill" : ""}`}
+    >
       <div className="okf-graph__tools">
         <label className="okf-graph__search">
           <span className="sr-only">{G.search}</span>
@@ -327,14 +353,14 @@ export function GraphCanvas({ data, focus, height = 640, local = false, t }: Gra
               </button>
             </>
           )}
-          {local && (
+          {local && !fill && (
             <button type="button" aria-pressed={full} onClick={() => setFull(!full)}>
               {full ? G.smaller : G.larger}
             </button>
           )}
         </div>
       </div>
-      {!local && (
+      {(!local || fill) && (
         <GraphList data={data} t={t} open={list} query={query} onOpenChange={setList} />
       )}
       {!list && (
@@ -351,7 +377,7 @@ export function GraphCanvas({ data, focus, height = 640, local = false, t }: Gra
         <div
           ref={container}
           className="okf-graph__canvas"
-          style={full ? undefined : { height: `min(${height}px, 70vh)` }}
+          style={full || fill ? undefined : { height: `min(${height}px, 70vh)` }}
           role="img"
           aria-label={format(G.canvas, { pages, links })}
           data-graph-nodes={pages}

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import type { CSSProperties, ReactNode } from "react";
@@ -23,10 +24,9 @@ import { CloseIcon, PinIcon, SpeechIcon } from "./icons";
 /**
  * The panel of a page on the right: what stands around the text of a page
  * (its details: tags, date, sources, provenance, links to it, front matter)
- * and its graph and technical data. It opens first with the overview and keeps the
- * view chosen from page to page, so that who follows a link in the graph
- * sees the graph of the next page; the graph is a small view, drawn only
- * while it is chosen. Not pinned, it lays over the page from the right and
+ * and its connections and technical data. It opens first with the overview and keeps the
+ * view chosen from page to page. The view "Connections" leads to the graphs,
+ * which need more room than the panel has. Not pinned, it lays over the page from the right and
  * leaves the reading position as it was. Open, it stays open on the next page
  * from `PAGE_PANEL_STAYS` on; on a phone, where it covers the page, moving to
  * another page closes it. The parts unfolded in it and the place scrolled to
@@ -132,6 +132,25 @@ export function PagePanelButton({
   );
 }
 
+/**
+ * A link of the panel to another view of the same page, such as its graph.
+ * The panel stays as it was for the way back, except on a phone, where it
+ * would cover the page the reader comes back to.
+ */
+export function PagePanelLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Link
+      href={href}
+      onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (!window.matchMedia(PAGE_PANEL_STAYS).matches) closePagePanel();
+      }}
+    >
+      {children}
+    </Link>
+  );
+}
+
 const ACTION = "okf-inspector-action";
 const VIEWS = ["details", "graph", "technical"] as const;
 
@@ -144,7 +163,7 @@ export function PagePanel({
   top,
 }: {
   details: ReactNode;
-  /** The view "Graph", mounted only while it is chosen. */
+  /** What stands first in the view "Connections": the ways to the graphs. */
   graph: ReactNode;
   relationships?: ReactNode;
   technical?: ReactNode;
@@ -360,7 +379,7 @@ export function PagePanel({
               technical
             ) : (
               <>
-                {showsView && view === "graph" && graph}
+                {graph}
                 {relationships}
               </>
             )}

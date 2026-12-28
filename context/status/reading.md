@@ -11,6 +11,13 @@ A concept page and the reader for maps showed a hazard once already
 takes its box away from above the text (decision 172, determination LP), and
 the manuals name each case. Not looked at in Safari.
 
+## 2026-12-28: the graphs of a page in place of its text
+
+The view Connections of Page details holds two links instead of a small
+graph. `?graph=page` and `?graph=bundle` show the graph beside the contents
+(decision 173, determination LQ). Tested in
+`apps/bundle-viewer/e2e/library.spec.ts`, in Chromium only.
+
 ## 2026-12-28: small images in a sentence stay in the line
 
 `OkfMarkdown` marks an image that stands beside words and shows a small one
