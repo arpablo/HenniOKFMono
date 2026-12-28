@@ -1,17 +1,18 @@
 ---
 type: Guide
 title: Choosing a layout
-description: The four layouts the viewer ships, and choosing one for everyone.
+description: The five layouts the viewer ships, and choosing one for everyone.
 tags: [layout, style]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T09:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:55:00Z" }
 ---
 
 # The look of your library
 
-The viewer ships four looks. OKF is calm and technical. Playground is
+The viewer ships five looks. OKF is calm and technical. Playground is
 modern and playful, with illustrations of its own. Rhino is warm and
 theatrical, with a painted hippo in a top hat. Cortex looks like a model
-on a pedestal, with a brain in cream and coral. If your library should
+on a pedestal, with a brain in cream and coral. Cookbook
+is made for recipes, with photos of food on white linen. If your library should
 look like your organisation, make [a layout of your own](own-layout.md)
 with your colours, fonts and name.
 
@@ -28,6 +29,7 @@ page, for everyone.
 | Playground | modern and playful, round cards that lift, warm accents beside the blue and illustrations of its own |
 | Rhino | parchment and rust, titles in a serif, dark heads and a painted hippo in a top hat |
 | Cortex | warm cream, slate and coral, tiles on stepped bases, fine lines that end in nodes and a brain on a pedestal |
+| Cookbook | white pages, bottle green titles in a serif, the red stripes of a kitchen towel and photos of food on linen |
 
 Playground keeps the pages of OKF and changes how they look. The heads of
 the start page, of a folder and of a bundle become round cards. The start
@@ -54,14 +56,23 @@ under the pointer. Every place has a picture in the same style, also the tile
 of a folder without an image of its own and of a bundle without a cover. A
 browser that asks for less motion gets the variant without its movements.
 
+Cookbook shows a laid table on the start page and a photo in the same style
+at every other place. It sets a recipe like a printed book. The lists below
+the heading Ingredients stand on a card in two columns, and the steps below
+the heading Method carry large numbers. In a German bundle the headings are
+Zutaten and Zubereitung. A list below any other heading looks as usual. The
+groups of a long list of ingredients, such as the dough and the topping, each
+get a card of their own.
+
 The pages for signing in, signing up and a forgotten password show a
 picture from edge to edge with the form as a card in front of it. OKF
 shows a steel cabinet with a key in its door, Playground an open door,
-Rhino the hippo with a brass key and Cortex the brain on its pedestal. A variant of your own shows the picture
+Rhino the hippo with a brass key, Cortex the brain on its pedestal and Cookbook a loaf of bread with tomatoes. A variant of your own shows the picture
 of the variant it is based on.
 
 Until a variant is chosen, `OKF_STYLE` of the installation applies, such as `OKF_STYLE=playful`
-for Playground, `OKF_STYLE=rhino` for Rhino or `OKF_STYLE=cortex` for Cortex.
+for Playground, `OKF_STYLE=rhino` for Rhino, `OKF_STYLE=cortex` for Cortex or
+`OKF_STYLE=cookbook` for Cookbook.
 
 Every user may choose a variant of yours for themselves
 ([Your own layout](../taking-part/layout.md)). It then applies only in their

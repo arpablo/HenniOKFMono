@@ -1,0 +1,257 @@
+/*
+ * The rules of the layout: a cookbook on white linen. The woven stripes of a
+ * kitchen towel close the header and the heads, and a recipe is set as in a
+ * printed book: the ingredients on a card, the steps with large numbers.
+ */
+
+:root[data-style="cookbook"] {
+  /* Three woven stripes: thin, wide, thin. */
+  --cookbook-stripes: linear-gradient(
+    var(--color-okf-cookbook-stripe) 0 1px,
+    transparent 1px 3px,
+    var(--color-okf-cookbook-stripe) 3px 8px,
+    transparent 8px 10px,
+    var(--color-okf-cookbook-stripe) 10px 11px,
+    transparent 11px
+  );
+}
+:root[data-style="cookbook"] body {
+  font-size: 1.0625rem;
+  /* Young Serif has one weight, and a browser must not thicken it. */
+  font-synthesis-weight: none;
+}
+:root[data-style="cookbook"] :is(h1, h2, h3) {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+:root[data-style="cookbook"] .site-brand {
+  font-family: var(--font-okf-display);
+  font-weight: 400;
+}
+
+:root[data-style="cookbook"] .okf-shell-header {
+  border-bottom: 0;
+  background: var(--cookbook-stripes) 0 100% / 100% 11px no-repeat var(--color-okf-canvas);
+}
+:root[data-style="cookbook"] body > footer {
+  border-top: 0;
+  background: var(--cookbook-stripes) 0 0 / 100% 11px no-repeat var(--color-okf-surface);
+}
+:root[data-style="cookbook"] .okf-eyebrow {
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: 0.95rem;
+}
+:root[data-style="cookbook"] .okf-part {
+  border-bottom: 1px solid var(--color-okf-ink);
+}
+:root[data-style="cookbook"] .okf-part h2 {
+  font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+  font-weight: 400;
+}
+:root[data-style="cookbook"] .accent-rule {
+  width: 3.5rem;
+  height: 11px;
+  background: var(--cookbook-stripes);
+}
+:root[data-style="cookbook"] .okf-tile__title {
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+/* Alegreya Sans has low letters, so running text is a step larger. */
+:root[data-style="cookbook"] .okf-tile p:not([class*="mono"]),
+:root[data-style="cookbook"] .okf-settings-tile p {
+  font-size: 1.0625rem;
+}
+:root[data-style="cookbook"] .okf-content {
+  font-size: 1.1875rem;
+}
+:root[data-style="cookbook"] .okf-masthead h1 {
+  font-size: clamp(2.75rem, 6.4cqw, 5.25rem);
+  font-weight: 400;
+  line-height: 1;
+}
+:root[data-style="cookbook"] .okf-masthead p {
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+}
+:root[data-style="cookbook"] .okf-bundle-head {
+  border-bottom: 0;
+  background: var(--cookbook-stripes) 0 100% / 100% 11px no-repeat var(--color-okf-surface);
+}
+:root[data-style="cookbook"] .okf-chapters__number {
+  font-family: var(--font-okf-display);
+  font-size: 1.5rem;
+  color: var(--color-okf-accent);
+}
+
+/* --- Reading: a recipe ------------------------------------------------------ */
+
+:root[data-style="cookbook"] .okf-content :is(h1, h2, h3) {
+  font-weight: 400;
+}
+:root[data-style="cookbook"] .okf-content h2 {
+  font-size: 1.9rem;
+}
+:root[data-style="cookbook"] .okf-content ul > li::marker {
+  color: var(--color-okf-cookbook-stripe);
+}
+/* The ids of the headings mark a recipe. The ingredients end at the next section. */
+:root[data-style="cookbook"]
+  .okf-content
+  :is(#ingredients, #zutaten)
+  ~ ul:not(:is(h2#ingredients, h2#zutaten) ~ h2 ~ ul) {
+  columns: 2 15rem;
+  column-gap: 2.5rem;
+  margin-top: 0;
+  padding: 2.1rem 1.75rem 1.5rem;
+  list-style: none;
+  border: 1px solid var(--color-okf-line);
+  background: var(--cookbook-stripes) 0 7px / 100% 11px no-repeat var(--color-okf-surface);
+}
+:root[data-style="cookbook"]
+  .okf-content
+  :is(#ingredients, #zutaten)
+  ~ ul:not(:is(h2#ingredients, h2#zutaten) ~ h2 ~ ul)
+  > li {
+  break-inside: avoid;
+  margin: 0;
+  padding: 0.4rem 0;
+  border-bottom: 1px dotted var(--color-okf-faint);
+}
+:root[data-style="cookbook"] .okf-content :is(#method, #zubereitung) + ol {
+  padding-left: 0;
+  list-style: none;
+  counter-reset: cookbook-step;
+}
+:root[data-style="cookbook"] .okf-content :is(#method, #zubereitung) + ol > li {
+  position: relative;
+  min-height: 3rem;
+  margin: 0 0 1.35rem;
+  padding-left: 4rem;
+  counter-increment: cookbook-step;
+}
+:root[data-style="cookbook"] .okf-content :is(#method, #zubereitung) + ol > li::before {
+  content: counter(cookbook-step);
+  position: absolute;
+  top: -0.35rem;
+  left: 0;
+  width: 2.75rem;
+  font-family: var(--font-okf-display);
+  font-size: 2.75rem;
+  line-height: 1.1;
+  text-align: right;
+  color: var(--color-okf-accent);
+}
+
+/* The table "At a glance" stands close to its heading and has a head without words. */
+:root[data-style="cookbook"] .okf-content div > table {
+  margin-block: 0;
+}
+:root[data-style="cookbook"] .okf-content thead:not(:has(th:not(:empty))) {
+  display: none;
+}
+
+/* --- The head of the library: the title in the empty part of the picture ---- */
+
+:root[data-style="cookbook"] .okf-masthead:has(> .okf-picture--library-head) {
+  isolation: isolate;
+  background: var(--color-okf-canvas);
+  color: var(--color-okf-ink);
+}
+:root[data-style="cookbook"]
+  .okf-masthead:has(> .okf-picture--library-head)
+  .okf-masthead__veil {
+  display: none;
+}
+:root[data-style="cookbook"]
+  .okf-masthead:has(> .okf-picture--library-head)
+  :is(p, .okf-eyebrow) {
+  color: var(--color-okf-text);
+}
+:root[data-style="cookbook"] .okf-masthead:has(> .okf-picture--library-head) :focus-visible {
+  outline-color: var(--color-okf-accent);
+}
+:root[data-style="cookbook"] .okf-masthead a.okf-feature__open {
+  background: var(--color-okf-accent);
+  color: #fff;
+}
+:root[data-style="cookbook"] .okf-masthead a.okf-feature__open:hover {
+  background: var(--color-okf-accent-hover);
+}
+@media (max-width: 55.99rem) {
+  :root[data-style="cookbook"] .okf-picture--library-head {
+    position: static;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    object-position: 100% 50%;
+  }
+  :root[data-style="cookbook"]
+    .okf-masthead:has(> .okf-picture--library-head)
+    .okf-masthead__body {
+    padding-block: 1.75rem 2.25rem;
+  }
+}
+@media (min-width: 56rem) {
+  :root[data-style="cookbook"] .okf-picture--library-head {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 100% 50%;
+  }
+  :root[data-style="cookbook"]
+    .okf-masthead:has(> .okf-picture--library-head)
+    .okf-masthead__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: min(46cqw, 74vh);
+  }
+  :root[data-style="cookbook"]
+    .okf-masthead:has(> .okf-picture--library-head)
+    .okf-masthead__body
+    > * {
+    max-width: 40%;
+  }
+}
+
+/* A folder: the picture fades into the calm ground of the head. */
+:root[data-style="cookbook"] .okf-folder-head:has(> .okf-picture--folder-head) {
+  background: var(--cookbook-stripes) 0 100% / 100% 11px no-repeat var(--color-okf-surface);
+}
+
+/* --- Empty places, not found, no hits ----------------------------------------- */
+
+:root[data-style="cookbook"] .okf-play-empty {
+  text-align: center;
+}
+:root[data-style="cookbook"] .okf-play-empty .okf-picture {
+  width: min(22rem, 100%);
+}
+
+/* --- The pages for signing in --------------------------------------------------- */
+
+:root[data-style="cookbook"] .auth-stage__front .okf-title::after {
+  width: 3.5rem;
+  height: 11px;
+  background: var(--cookbook-stripes);
+}
+
+/* --- The welcome page ------------------------------------------------------------- */
+
+:root[data-style="cookbook"] :is(.welcome-title, .welcome-h2, .welcome-h3) {
+  font-weight: 400;
+}
+:root[data-style="cookbook"] .okf-picture--welcome-start {
+  height: clamp(15rem, 50vw, 46rem);
+}
+:root[data-style="cookbook"] .welcome-band {
+  border-block: 0;
+  background:
+    var(--cookbook-stripes) 0 0 / 100% 11px no-repeat,
+    var(--cookbook-stripes) 0 100% / 100% 11px no-repeat,
+    var(--color-okf-surface);
+}

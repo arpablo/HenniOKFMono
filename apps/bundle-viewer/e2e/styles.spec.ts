@@ -95,8 +95,8 @@ test.describe("as an admin", () => {
       .click();
     await expect(page).toHaveURL(CHOICE);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Layout");
-    // Four variants are shipped, beside them stands the one of the admin.
-    await expect(page.locator("[data-style-card]")).toHaveCount(5);
+    // Five variants are shipped, beside them stands the one of the admin.
+    await expect(page.locator("[data-style-card]")).toHaveCount(6);
     await accessible(page);
 
     const html = page.locator("html");
