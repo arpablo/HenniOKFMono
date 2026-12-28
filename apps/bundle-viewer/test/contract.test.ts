@@ -147,7 +147,7 @@ describe("the descriptions for agents", () => {
     expect(text).toContain(`${node.replace(/\D/g, "")} or newer`);
     // Every setting it names stands in the documentation of the settings.
     const settings = fs.readFileSync(
-      `${root}/manuals/okf-viewer-documentation/getting-started/settings.md`,
+      `${root}/manuals/okf-viewer-documentation/reference/settings.md`,
       "utf8",
     );
     for (const name of new Set(text.match(/OKF_[A-Z_]+/g))) expect(settings).toContain(name);

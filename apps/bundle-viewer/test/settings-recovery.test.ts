@@ -25,7 +25,7 @@ import { currentLibrary, resetLibrary } from "../src/lib/library";
  * saw before, guests may what the admin allowed, and the featured bundle
  * stays. An archive from before the backup held `visibility.json` opens
  * every bundle, unless the operator adds an empty one and starts strict,
- * as `INSTALL.md` says.
+ * as the page "Backup and restore" of the documentation says.
  */
 
 const ROLES: (Role | null)[] = [null, "user", "agent", "admin"];

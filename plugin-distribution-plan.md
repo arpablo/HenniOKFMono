@@ -107,7 +107,7 @@ Run `npm ci` on a fresh checkout, the Vitest tests of the changed packages, `npm
 ### PL03 verification, 2026-12-15
 
 The opt-in trial uses `OKF_PLUGIN_RELEASES=1` on a separate HTTPS origin.
-See [installation and rollback](INSTALL.md#trial-of-plugin-approval).
+See [Approving plugins](manuals/okf-viewer-documentation/running/approving-plugins.md).
 The existing browser suite ran in the default mode (109 passed).
 `npm run check` passed with 641 tests and eight skips. The focused release,
 contract and backup suite passed all 11 tests. It exercises the managed

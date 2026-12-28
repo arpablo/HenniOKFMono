@@ -5,8 +5,8 @@ description: Use when a change is on main and the OKF Viewer on a Hostinger VPS 
 
 # Updating the OKF Viewer on the VPS
 
-The ground truth is `INSTALL.md` ("Updating and going back", "Without a
-terminal: the Docker Manager of Hostinger") and
+The ground truth is `running/updates.md` and `installing/docker-manager.md`
+of `manuals/okf-viewer-documentation` and
 `.github/workflows/image.yml`. This skill names the steps an agent takes
 with the Hostinger connector.
 
@@ -64,7 +64,7 @@ with the Hostinger connector.
 ## Going back
 
 Set `OKF_IMAGE=ghcr.io/arpablo/okf-bundle-viewer:<short-commit>` in the
-environment of the project and update again (`INSTALL.md`). That
+environment of the project and update again (`running/updates.md`). That
 changes the environment of the project: only with the user's explicit go.
 
 ## Never

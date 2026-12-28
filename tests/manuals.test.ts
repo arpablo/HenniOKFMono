@@ -9,7 +9,7 @@ import { scpReader } from "@okfmono/okf-scp/scp";
 
 /**
  * The bundles of the repository under manuals/, read with its reading core:
- * the documentation of the OKF Viewer, the two articles that introduce it,
+ * the documentation of the OKF Viewer, the articles that introduce it,
  * the draft of the Structured Concept Profile, the extension types of the
  * viewer, the reference of its UI components, the tutorial on the packages,
  * the guide to changing the viewer in its code and the guide to sources of
@@ -22,7 +22,7 @@ const BUNDLES = [
   {
     dir: "manuals/okf-viewer-documentation",
     title: "OKF Viewer Documentation",
-    pages: 50,
+    pages: 65,
     license: "Apache-2.0",
   },
   {

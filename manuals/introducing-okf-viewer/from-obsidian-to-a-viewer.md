@@ -3,7 +3,7 @@ type: Article
 title: "OKF Made Me Build My Own Viewer"
 description: "Part 1 of 6. How a new open format sent me from four years of Obsidian to a viewer of my own, and how it answers the question I ask about every page. Can I trust this?"
 tags: [okf, obsidian, provenance, trust, origin-story, viewer, series]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T12:54:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T09:55:00Z" }
 ---
 
 ![A steel card cabinet with walnut handles, its lower drawer pulled open, index cards standing in it](images/photo-cabinet.jpg)
@@ -209,7 +209,8 @@ Two rules run through every version of the viewer, from the first one
 on.
 
 The viewer never changes a bundle. You write pages with any editor you
-like, Obsidian included, and the viewer only reads them.
+like, Obsidian included, and the viewer only reads them. A page of its own
+[compares the two](details/obsidian-compared.md).
 
 The viewer never refuses a bundle either. A page with a broken link or a
 missing field still shows. What does not follow OKF becomes a

@@ -33,7 +33,7 @@ const options = (text: string) =>
 
 /** The variables of the first table of the page "Settings". */
 function documented(): string[] {
-  const page = read("manuals/okf-viewer-documentation/getting-started/settings.md");
+  const page = read("manuals/okf-viewer-documentation/reference/settings.md");
   const section = /# The variables of the viewer\n([^]*?)\n# /.exec(page)?.[1] ?? "";
   const cells = section.split("\n").flatMap((line) => /^\| (`[^|]*) \|/.exec(line)?.[1] ?? []);
   return cells.flatMap((cell) => [...cell.matchAll(/`([A-Z_]+)(\.\.\.)?`/g)].map((m) => m[1]!));
