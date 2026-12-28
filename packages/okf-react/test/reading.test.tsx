@@ -82,6 +82,70 @@ function context(over: Partial<RenderContext> = {}): RenderContext {
 const html = (text: string, over: Partial<RenderContext> = {}) =>
   renderToStaticMarkup(<OkfMarkdown text={text} context={context(over)} />);
 
+describe("the renderer: images in a sentence", () => {
+  const ICON = 'class="okf-image okf-image--icon"';
+  const image = "![The button](../images/a.png)";
+
+  it("keeps a small image beside words in its line", () => {
+    for (const text of [
+      `Click ${image}.`,
+      `1. Click ${image}.`,
+      `1. Click ${image}.\n\n   Then wait.`,
+      `**Start ${image}** it.`,
+      `# The ${image} button`,
+      `| Button | Meaning |\n| --- | --- |\n| ${image} | Start |`,
+    ]) {
+      expect(html(text), text).toContain(ICON);
+    }
+  });
+
+  it("leaves an image that stands alone a block, also in a list", () => {
+    for (const text of [
+      image,
+      `Text.\n\n${image}`,
+      `1. ${image}\n\n   Click.`,
+      `- ${image}\n  - Click.`,
+    ]) {
+      const out = html(text);
+      expect(out, text).toContain('class="okf-image"');
+      expect(out, text).not.toContain(ICON);
+    }
+  });
+
+  it("leaves a large image a block, and one of unknown size", () => {
+    for (const height of [65, null]) {
+      const out = html(`See ${image}.`, {
+        media: () => ({ href: "/a.png", type: "image/png", width: 90, height, image: true }),
+      });
+      expect(out).toContain('class="okf-image"');
+      expect(out).not.toContain(ICON);
+    }
+  });
+});
+
+describe("the height of an icon", () => {
+  const text = "See ![The button](../images/a.png).";
+  const media = (height: number) => () => ({
+    href: "/a.png",
+    type: "image/png",
+    width: 90,
+    height,
+    image: true,
+  });
+
+  it("is what the application says, and 0 leaves none", () => {
+    expect(html(text, { iconHeight: 0 })).toContain('class="okf-image"');
+    expect(html(text, { iconHeight: 29 })).toContain('class="okf-image"');
+    expect(html(text, { iconHeight: 30 })).toContain('class="okf-image okf-image--icon"');
+  });
+
+  it("marks an image it shrinks, so that a click still opens it", () => {
+    expect(html(text, { iconHeight: 500, media: media(400) })).toContain(
+      'class="okf-image okf-image--icon okf-image--shrunk"',
+    );
+  });
+});
+
 describe("the renderer: footnotes", () => {
   const text = [
     "Revenue is recognized on delivery.[^policy] See also the note.[^note]",

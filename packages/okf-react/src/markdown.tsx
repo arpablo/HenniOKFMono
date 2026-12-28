@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import type { Element as HastElement, Nodes as HastNodes } from "hast";
+import type { Element as HastElement, Nodes as HastNodes, Root as HastRoot } from "hast";
 import type { Nodes, Root } from "mdast";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -7,6 +7,7 @@ import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Heading } from "./heading";
 import { format } from "./i18n";
+import { ICON_HEIGHT } from "./icon-height";
 import type { Citation } from "@okfmono/okf/bundle";
 import { type BundleFiles, decideLink, resolve } from "@okfmono/okf/resolve";
 import { isEmbedTitle } from "@okfmono/okf/embeds";
@@ -39,6 +40,9 @@ import { headingId } from "@okfmono/okf/markdown";
  * embed (`@okfmono/okf/embeds`): where the context sets it in (`embed`), the
  * text of the concept it leads to stands in its place, else the link.
  *
+ * A small image that stands in a sentence or in a cell of a table is an icon
+ * and stays in the line (`iconHeight` of the context); every other image is a block.
+ *
  * Footnotes keep what `remark-gfm` gives them: the `id` of the reference and
  * of the definition, `data-footnote-ref`, `data-footnote-backref` and the
  * visually hidden heading. A footnote whose label
@@ -64,6 +68,11 @@ export type RenderContext = {
   sanctionedLine: number | null;
   /** Element IDs on the places of the body; on unless set to false. */
   elementIds?: boolean;
+  /**
+   * Up to which height in pixels an image in a sentence is an icon;
+   * `ICON_HEIGHT` by default, none with 0.
+   */
+  iconHeight?: number;
   /** Whether a fenced block of the language `warning` is shown as a safety message. */
   warningBlocks?: boolean;
   /**
@@ -209,6 +218,40 @@ function annotate(labels: { refs: Map<number, string>; defs: Map<number, string>
       if (n.type === "footnoteDefinition" && at !== undefined)
         labels.defs.set(at, n.label ?? "");
       if ("children" in n) for (const c of n.children) walk(c);
+    };
+    walk(tree);
+  };
+}
+
+/** The elements that hold a sentence, and those that hold a cell of a table. */
+const SENTENCES = new Set(["p", "li", "h1", "h2", "h3", "h4", "h5", "h6"]);
+const CELLS = new Set(["td", "th"]);
+/** What a list item can hold beside its own words, as blocks. */
+const INNER_BLOCKS = new Set(["p", "ul", "ol", "table", "pre", "blockquote", "hr"]);
+
+/**
+ * A rehype plugin: marks the images that stand beside words in their sentence,
+ * or in a cell of a table, with `data-okf-in-line`. CSS alone cannot tell, since
+ * it does not see text.
+ */
+function markInLine() {
+  return (tree: HastRoot) => {
+    const inLine = (nodes: readonly HastNodes[]): HastNodes[] =>
+      nodes.flatMap((n) => {
+        if (n.type === "element" && INNER_BLOCKS.has(n.tagName)) return [];
+        return "children" in n ? [n, ...inLine(n.children as HastNodes[])] : [n];
+      });
+    const walk = (n: HastNodes) => {
+      if (n.type === "element" && (SENTENCES.has(n.tagName) || CELLS.has(n.tagName))) {
+        const inside = inLine(n.children as HastNodes[]);
+        const words = inside.some((x) => x.type === "text" && x.value.trim() !== "");
+        if (words || CELLS.has(n.tagName)) {
+          for (const x of inside) {
+            if (x.type === "element" && x.tagName === "img") x.properties.dataOkfInLine = true;
+          }
+        }
+      }
+      if ("children" in n) for (const c of n.children) walk(c as HastNodes);
     };
     walk(tree);
   };
@@ -444,6 +487,12 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
       const r = resolve(c.file, raw, c.files);
       const m = r.kind === "asset" && isImage(r.file) ? c.media(r.file) : null;
       if (!m) return <span className="okf-image-missing">{alt}</span>;
+      const icon =
+        node?.properties?.dataOkfInLine === true &&
+        m.height !== null &&
+        m.height <= (c.iconHeight ?? ICON_HEIGHT);
+      // Shown much smaller than it is, so a click still opens it large.
+      const shrunk = icon && m.height !== null && m.height > ICON_HEIGHT;
       return (
         // Media come unchanged from the bundle, without an optimizer.
         <img
@@ -454,7 +503,7 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
           height={m.height ?? undefined}
           loading="lazy"
           decoding="async"
-          className="okf-image"
+          className={`okf-image${icon ? " okf-image--icon" : ""}${shrunk ? " okf-image--shrunk" : ""}`}
         />
       );
     },
@@ -462,6 +511,7 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
   return (
     <Markdown
       remarkPlugins={[remarkGfm, annotate(footnotes)]}
+      rehypePlugins={[markInLine]}
       remarkRehypeOptions={{
         clobberPrefix: notes,
         footnoteLabel: c.labels.footnotes,

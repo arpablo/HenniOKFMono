@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-28
+* **Update**: a small image in a sentence or in a cell of a table stands in its line, and an admin sets up to which height. [Extensions](admins/extensions.md), [Preparing a bundle](publishing/preparing-a-bundle.md) and [Finding and reading](guests/reading.md) say so.
 * **Update**: [Finding and reading](guests/reading.md), [concepts](guests/concepts.md), [exploring](guests/exploring.md) and [comments](users/comments.md) explain the three views in Page details.
 * **Update**: the reader for maps has a switch in Viewer Configuration. [Extensions](admins/extensions.md), [Maps](guests/maps.md) and [Settings](getting-started/settings.md) say so.
 

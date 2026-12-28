@@ -9,6 +9,7 @@ import { format } from "@okfmono/okf-react/i18n";
 import { OkfMarkdown, type RenderContext } from "@okfmono/okf-react/markdown";
 import { Badges } from "@okfmono/okf-react/trust";
 import type { Texts } from "../i18n/en";
+import { iconHeightNow } from "../lib/display";
 import { type Reading, embeddedText } from "../lib/reading";
 
 /**
@@ -68,6 +69,7 @@ export function embedder(
       sanctionedLine: null,
       // The places of the text belong to the page it comes from.
       elementIds: false,
+      iconHeight: iconHeightNow(),
       warningBlocks: extensionOn("hazards"),
       embed: embedder({ ...s, idPrefix }, set.text, [...chain, page.file], below, under - 1),
       headingShift: below,

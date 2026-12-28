@@ -180,6 +180,17 @@
   border: 1px solid var(--color-okf-line);
   border-radius: var(--radius-okf);
 }
+/* A small image in a sentence stands in its line, no taller than the line, so
+   that the lines keep their distance. The layouts round every image, which
+   would cut the corners off an icon. */
+.okf-content .okf-image--icon {
+  display: inline-block;
+  max-height: 1.6em;
+  margin: 0;
+  border: 0;
+  border-radius: 0 !important;
+  vertical-align: middle;
+}
 .okf-content .okf-image-missing {
   font-style: italic;
   color: var(--color-okf-muted);

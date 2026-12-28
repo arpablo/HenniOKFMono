@@ -3,7 +3,7 @@ type: Guide
 title: Preparing a bundle
 description: What the viewer reads from your files, from the label of the cover page to images and links, and how findings tell you what to fix.
 tags: [publishing, bundle, front-matter, findings]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T18:45:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-28T10:00:00Z" }
 ---
 
 # A bundle that shows well
@@ -76,6 +76,9 @@ and adds `verified`. The badge then tells your readers exactly that.
 - Put images and other files inside the bundle and link them with a
   relative path. The viewer serves them under `/media/<bundle>/<path>`.
   A link that leaves the bundle is a finding, and the file is not served.
+- An image up to 64 pixels high that stands in a sentence or in a cell of a
+  table is an icon and stays in the line. A larger one gets a line of its
+  own. An admin can [change that height](../admins/extensions.md#the-height-of-icons).
 - Link pages with ordinary Markdown links to their `.md` file. A link to
   a page that does not exist yet is allowed and noted as a finding of
   the lowest severity.

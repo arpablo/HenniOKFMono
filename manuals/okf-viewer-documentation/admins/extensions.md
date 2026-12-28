@@ -3,7 +3,7 @@ type: Guide
 title: Extensions
 description: Switching on and off what the viewer does beyond plain OKF, such as maps, skills as plugins, hazards, embeds, the OKF Structured Concept Profile, ratings, related pages, the pictures inside SVG files and the reader for maps.
 tags: [admins, extensions, maps, hazards, embeds, plugins, scp, ratings]
-generated: { by: claude-code/2.1, at: "2026-12-28T09:30:00Z" }
+generated: { by: claude-code/2.1, at: "2026-12-28T10:00:00Z" }
 ---
 
 # Plain OKF, plus nine switches
@@ -56,6 +56,24 @@ and the setting no longer does.
 
 After you switch an extension, the viewer reads the bundles again. With
 many bundles that takes a moment. The four features change at once.
+
+# The height of icons
+
+The section **Text** on the same page holds one number, **Icons in the line
+up to**. It is 64 pixels until you change it, and a change applies at once.
+
+Markdown only says where a picture stands. Whether it is the icon of a
+button or a photo, it does not say, so the viewer goes by the height of the
+file. A picture up to this height that stands in a sentence or in a cell of
+a table stays in its line, no taller than the line. A taller one gets a line
+of its own. A picture that stands alone in its paragraph is never affected.
+
+| Value | What happens |
+| --- | --- |
+| 0 | every picture gets a line of its own |
+| low, such as 16 | larger icons tear their sentence apart |
+| 64 | fits most icons |
+| high, such as 400 | photos right below a text, without an empty line between, shrink to the height of a line too. A click shows them large |
 
 # What changes while one is off
 
