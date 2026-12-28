@@ -37,6 +37,9 @@ export type GraphCanvasProps = {
   t: Pick<OkfLabels, "graph">;
 };
 
+/** The waits in milliseconds before each attempt to draw, then the list stands alone. */
+const WEBGL_WAITS = [0, 200, 800];
+
 /** Up to this many nodes a local graph shows every title at once. */
 export const LABELS_ALL = 60;
 
@@ -193,9 +196,8 @@ export function GraphCanvas({
       let selected = resting;
       let active: Set<string> | null = resting;
 
-      let renderer: InstanceType<typeof Sigma>;
-      try {
-        renderer = new Sigma(graph, element, {
+      const draw = () =>
+        new Sigma(graph, element, {
           settings: {
             // Sizes in pixels of the screen, whatever the spread of the layout.
             itemSizesReference: "screen",
@@ -240,10 +242,26 @@ export function GraphCanvas({
             },
           },
         });
-      } catch {
+
+      // A browser may refuse a new WebGL context for a moment after the one of
+      // the graph before was given back, so the drawing tries again.
+      let drawn: ReturnType<typeof draw> | null = null;
+      for (const wait of WEBGL_WAITS) {
+        if (wait) await new Promise((resolve) => setTimeout(resolve, wait));
+        if (killed) return;
+        try {
+          drawn = draw();
+          break;
+        } catch {
+          // What the failed attempt left behind.
+          element.replaceChildren();
+        }
+      }
+      if (!drawn) {
         setFailed(true);
         return;
       }
+      const renderer = drawn;
 
       const camera = renderer.getCamera();
       const refresh = () => renderer.refresh();

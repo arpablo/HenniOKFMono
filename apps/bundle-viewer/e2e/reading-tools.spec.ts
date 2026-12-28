@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { AS_READER, READ } from "./accounts";
+import { AS_READER, READ, hydrated } from "./accounts";
 const care = READ + "/guide/care";
 test("the keyboard search returns the focus, and there is no reading mode", async ({
   page,
@@ -10,6 +10,7 @@ test("the keyboard search returns the focus, and there is no reading mode", asyn
   const details = page
     .locator(".okf-page-head__actions")
     .getByRole("button", { name: "Page details" });
+  await hydrated(details);
   await details.focus();
   await details.press("Control+k");
   await expect(page.locator(".okf-search-field__input")).toBeFocused();

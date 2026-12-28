@@ -18,6 +18,11 @@
 - **Firefox without a GPU has no WebGL**, and the graph shows its list
   instead. It draws in software with the setting `webgl.force-enabled` and a
   display, also a virtual one, even when it runs headless.
+- **Firefox can refuse a new WebGL context for a moment** (2026-12-28,
+  "Exhausted GL driver options") when another graph gave its own back just
+  before. The graph then showed only its list, and the release of 0.4.0
+  failed at "the graphs of a page stand beside the contents". `GraphCanvas`
+  tries again now (determination LW).
 - **`clientWidth` of an inline element is 0.** In Chromium its `scrollWidth`
   is 0 as well, so a comparison of the two always holds there and tests
   nothing. Measure the block around it.

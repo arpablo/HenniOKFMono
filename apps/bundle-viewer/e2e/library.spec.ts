@@ -150,6 +150,29 @@ test.describe("reading a bundle", () => {
     await expect(page.locator(".okf-graph-list__table")).toContainText("Care for the lamp");
   });
 
+  test("the graph is drawn although the browser first refuses WebGL", async ({ page }) => {
+    // As Firefox does for a moment after another graph gave its context back.
+    await page.addInitScript(() => {
+      const real = HTMLCanvasElement.prototype.getContext;
+      let refused = false;
+      HTMLCanvasElement.prototype.getContext = function (
+        this: HTMLCanvasElement,
+        ...args: unknown[]
+      ) {
+        if (args[0] === "webgl2" && !refused) {
+          refused = true;
+          document.documentElement.dataset.webglRefused = "true";
+          return null;
+        }
+        return Reflect.apply(real, this, args);
+      } as typeof real;
+    });
+    await page.goto("/graph?bundle=lamp-manual");
+    await expect(page.locator(".okf-graph__canvas canvas").first()).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("data-webgl-refused", "true");
+    await expect(page.locator(".okf-graph__failed")).toHaveCount(0);
+  });
+
   test("the graph in the header opens a bundle", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("banner").getByRole("button", { name: "Explore" }).click();
