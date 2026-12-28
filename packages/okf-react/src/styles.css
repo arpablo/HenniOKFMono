@@ -2240,7 +2240,12 @@
     font-size: 0.9rem;
   }
   .okf-page-panel .okf-panel__title {
-    font: 600 0.94rem/1.4 var(--font-okf-sans, sans-serif);
+    font: 600 0.94rem/1.4 var(--font-okf-body);
+  }
+  /* The heading of a row that unfolds looks like the rows without a heading. */
+  .okf-page-panel summary .okf-panel__title {
+    font: inherit;
+    color: inherit;
   }
   .okf-page-panel :is(details.okf-panel, .okf-inspector-fold, .okf-concept > details) {
     margin-top: 0;

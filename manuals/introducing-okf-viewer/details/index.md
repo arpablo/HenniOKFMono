@@ -26,4 +26,4 @@ the OKF Viewer.
 * [Hazards](hazards.md) - How a safety message is written once as a page of the type OKF-Hazard and shown as a box on every page it belongs to.
 * [Maps](maps.md) - How a page of the type OKF-Map offers another order through a bundle, such as a reading path for beginners.
 * [Embeds](embeds.md) - How a page takes in the text of another page of its bundle, so that a text is written once and shown wherever it is needed.
-* [Concepts with a lasting id](concepts.md) - How the OKF Structured Concept Profile gives a page a concept id with revision and language, and what the panel Concept of the OKF Viewer shows of it.
+* [Concepts with a lasting id](concepts.md) - How the OKF Structured Concept Profile gives a page a concept id with revision and language, and what the OKF Viewer shows of it in the page details.
