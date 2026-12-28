@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-28
+* **Update**: [Reading a page](reading.md) says when `OkfMarkdown` shows an image as an icon in its line.
+
 ## 2026-12-27
 * **Update**: [Reading a page](reading.md) says what `PagePanel` keeps from page to page and describes `KeptDetails`.
 * **Update**: [Making a layout](layouts.md) names the place `settings-viewer`, which replaces `settings-access` and `settings-extensions`.

@@ -4,6 +4,12 @@ What exists and since when, on the reading page, its panel and bars, tags, types
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-28: small images in a sentence stay in the line
+
+`OkfMarkdown` marks an image that stands beside words and shows a small one
+as an icon in its line (decision 169, determination LO). Before, every image
+was a block. Looked at in Chromium.
+
 ## 2026-12-27: Page details stay as they were
 
 The panel shows the same on the previous and the next page (decision 166,

@@ -3,7 +3,7 @@ type: Reference
 title: Reading a page
 description: "The components that show a page of a bundle. The reading view with its contents and drawer, the panel of a page, the Markdown renderer, the navigation, the head of a page, embeds, safety messages and the image viewer."
 tags: [components, reading, markdown, navigation, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-27T16:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T09:45:00Z" }
 ---
 
 # The frame of the reading view
@@ -68,6 +68,10 @@ bundle and the application.
 | `idPrefix` | what stands before every element ID and the anchors to them, where a page shows several texts |
 | `labels` | `RenderLabels` |
 
+A small image beside words in a sentence, or in a cell of a table, stands
+in its line as an icon with the class `okf-image--icon`. Small means at most
+64 pixels high (`ICON_HEIGHT`). Every other image is a block.
+
 It knows the alerts of GitHub (`ALERT_KINDS`). A link that does not
 resolve gets `okf-link--broken`, an outside link `okf-link--external`. The
 functions `headingId` and `placeId` give the element IDs that comments and
@@ -78,7 +82,7 @@ anchors point to.
 
 **`ImageViewer`** (`image-viewer.tsx`, client) is rendered once in the
 layout. It finds the images that `OkfMarkdown` writes
-(`.okf-content img.okf-image`, or `selector`). A click, Enter or Space
+(`.okf-content img.okf-image` without the icons, or `selector`). A click, Enter or Space
 opens an image large in a modal dialog. Escape, a click or the button
 closes it, and the focus returns to the image.
 

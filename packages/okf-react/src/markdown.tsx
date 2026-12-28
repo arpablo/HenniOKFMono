@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import type { Element as HastElement, Nodes as HastNodes } from "hast";
+import type { Element as HastElement, Nodes as HastNodes, Root as HastRoot } from "hast";
 import type { Nodes, Root } from "mdast";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -38,6 +38,9 @@ import { headingId } from "@okfmono/okf/markdown";
  * A link with the title `embed` that stands alone in its paragraph is an
  * embed (`@okfmono/okf/embeds`): where the context sets it in (`embed`), the
  * text of the concept it leads to stands in its place, else the link.
+ *
+ * A small image that stands in a sentence or in a cell of a table is an icon
+ * and stays in the line (`ICON_HEIGHT`); every other image is a block.
  *
  * Footnotes keep what `remark-gfm` gives them: the `id` of the reference and
  * of the definition, `data-footnote-ref`, `data-footnote-backref` and the
@@ -209,6 +212,43 @@ function annotate(labels: { refs: Map<number, string>; defs: Map<number, string>
       if (n.type === "footnoteDefinition" && at !== undefined)
         labels.defs.set(at, n.label ?? "");
       if ("children" in n) for (const c of n.children) walk(c);
+    };
+    walk(tree);
+  };
+}
+
+/** Up to this height in pixels an image in a sentence is an icon. */
+export const ICON_HEIGHT = 64;
+
+/** The elements that hold a sentence, and those that hold a cell of a table. */
+const SENTENCES = new Set(["p", "li", "h1", "h2", "h3", "h4", "h5", "h6"]);
+const CELLS = new Set(["td", "th"]);
+/** What a list item can hold beside its own words, as blocks. */
+const INNER_BLOCKS = new Set(["p", "ul", "ol", "table", "pre", "blockquote", "hr"]);
+
+/**
+ * A rehype plugin: marks the images that stand beside words in their sentence,
+ * or in a cell of a table, with `data-okf-in-line`. CSS alone cannot tell, since
+ * it does not see text.
+ */
+function markInLine() {
+  return (tree: HastRoot) => {
+    const inLine = (nodes: readonly HastNodes[]): HastNodes[] =>
+      nodes.flatMap((n) => {
+        if (n.type === "element" && INNER_BLOCKS.has(n.tagName)) return [];
+        return "children" in n ? [n, ...inLine(n.children as HastNodes[])] : [n];
+      });
+    const walk = (n: HastNodes) => {
+      if (n.type === "element" && (SENTENCES.has(n.tagName) || CELLS.has(n.tagName))) {
+        const inside = inLine(n.children as HastNodes[]);
+        const words = inside.some((x) => x.type === "text" && x.value.trim() !== "");
+        if (words || CELLS.has(n.tagName)) {
+          for (const x of inside) {
+            if (x.type === "element" && x.tagName === "img") x.properties.dataOkfInLine = true;
+          }
+        }
+      }
+      if ("children" in n) for (const c of n.children) walk(c as HastNodes);
     };
     walk(tree);
   };
@@ -444,6 +484,10 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
       const r = resolve(c.file, raw, c.files);
       const m = r.kind === "asset" && isImage(r.file) ? c.media(r.file) : null;
       if (!m) return <span className="okf-image-missing">{alt}</span>;
+      const icon =
+        node?.properties?.dataOkfInLine === true &&
+        m.height !== null &&
+        m.height <= ICON_HEIGHT;
       return (
         // Media come unchanged from the bundle, without an optimizer.
         <img
@@ -454,7 +498,7 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
           height={m.height ?? undefined}
           loading="lazy"
           decoding="async"
-          className="okf-image"
+          className={icon ? "okf-image okf-image--icon" : "okf-image"}
         />
       );
     },
@@ -462,6 +506,7 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
   return (
     <Markdown
       remarkPlugins={[remarkGfm, annotate(footnotes)]}
+      rehypePlugins={[markInLine]}
       remarkRehypeOptions={{
         clobberPrefix: notes,
         footnoteLabel: c.labels.footnotes,
