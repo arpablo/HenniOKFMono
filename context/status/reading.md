@@ -8,7 +8,7 @@ The newest state stands first. The list of all entries is in
 
 The view Connections of Page details holds two links instead of a small
 graph. `?graph=page` and `?graph=bundle` show the graph beside the contents
-(decision 172, determination LP). Tested in
+(decision 173, determination LQ). Tested in
 `apps/bundle-viewer/e2e/library.spec.ts`, in Chromium only.
 
 ## 2026-12-28: small images in a sentence stay in the line

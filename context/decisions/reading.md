@@ -127,11 +127,11 @@ On 2026-12-06:
      sentence of a step apart. Determination LO.
 170. **The admin sets the height of an icon** (2026-12-28). The user wants
      the limit of decision 169 as a setting, with an explanation. LO.
-172. **The graphs of a page stand in place of its text** (2026-12-28). The
+173. **The graphs of a page stand in place of its text** (2026-12-28). The
      small graph in Page details makes no sense to the user. Two links with
      clear titles stand there instead, and each shows its graph over the
      whole area. The contents stay beside it, folded if the reader folded
-     them. LP.
+     them. LQ.
 
 ## Determined by Claude, confirmed
 
@@ -380,7 +380,7 @@ On 2026-12-08, confirmed with decision 47:
   `/settings/viewer` (decision 170), kept in `display.json` of the data
   directory and in the backup. An icon taller than 64 pixels is marked as
   shrunk and still opens large with a click.
-- **LP. How a graph stands in place of the text** (decision 172, 2026-12-28,
+- **LQ. How a graph stands in place of the text** (decision 173, 2026-12-28,
   unconfirmed). It is the same page with `?graph=page` or `?graph=bundle`,
   so the contents, the map and the way back in the browser stay. The links
   read "Graph of this page" and "Graph of the whole bundle". The graph fills
