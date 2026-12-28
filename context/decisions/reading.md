@@ -136,6 +136,9 @@ On 2026-12-06:
      clear titles stand there instead, and each shows its graph over the
      whole area. The contents stay beside it, folded if the reader folded
      them. LQ.
+174. **A hazard of an embedded page stands before the embedded text**
+     (2026-12-28). The user chose it over leaving the hazard out on the
+     page that embeds. Determination LR.
 
 ## Determined by Claude, confirmed
 
@@ -399,3 +402,10 @@ On 2026-12-08, confirmed with decision 47:
   LL says, the list does not. The button "Full screen" is gone from there.
   `/graph` stays as it is for the ways in from Explore and the start page
   of a bundle. On a phone the panel closes when a graph is opened.
+- **LR. Which hazards an embedded text brings along** (decision 174,
+  2026-12-28, unconfirmed). Those of its page that the embedding page does
+  not show elsewhere, so each stands once, at the first text that has it. Of
+  an embedded section a hazard is left out that its page embeds in another
+  section. They are shown only while the embeds are set in. The page that
+  embeds does not have them, so its own `hazards` and the pages a hazard
+  applies to stay as they were. Over MCP each entry of `embeds` names them.

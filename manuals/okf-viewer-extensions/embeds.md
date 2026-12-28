@@ -3,7 +3,7 @@ type: Specification
 title: Embeds
 description: "An embed is a link with the title embed that stands alone in its paragraph. The OKF Viewer sets the text of the concept it leads to in its place, and every other reader shows the link."
 tags: [extensions, embeds, transclusion, links]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T10:14:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:20:00Z" }
 x-okf-scp:
   id: urn:uuid:bf5fa155-898a-4967-a2ba-e1554415f07c
   revision: 2
@@ -73,6 +73,9 @@ choice for that reader.
   joined with a hazard whose file has the name the embed gives.
 * An embedded section of a hazard has no box, so that hazard stays above
   the text.
+* A hazard of the target stands before the embedded text, unless the page
+  shows it already. Of an embedded section a hazard is left out that the
+  target embeds in another section.
 * The title of the target is left out. Its headings move below the
   heading under which the embed stands.
 * Links and images inside the text resolve from the file of the target.

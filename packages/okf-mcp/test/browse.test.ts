@@ -45,6 +45,13 @@ const BUNDLES: Record<string, Record<string, string>> = {
     "a.md": page("Note", "Same", "tags: [blue]\nstatus: draft\n"),
     "z.md": page("Metric", "Before", "tags: [big topic, BLUE]\nstatus: odd\n"),
   },
+  works: {
+    "index.md": "# Works\n",
+    "service.md": '---\ntype: Step\ntitle: Service\n---\n\n[Rinse](rinse.md "embed")\n',
+    "rinse.md": "---\ntype: Step\ntitle: Rinse\n---\n\nMind the [acid](acid.md).\n",
+    "acid.md":
+      "---\ntype: OKF-Hazard\ntitle: Acid\nx-okf-hazard:\n  level: caution\n---\n\nWear gloves.\n",
+  },
 };
 
 let restore: () => void;
@@ -74,7 +81,7 @@ type Found = {
     uri: string;
   }>;
 };
-async function search(args: Record<string, unknown>): Promise<Found> {
+async function call(name: string, args: Record<string, unknown>): Promise<unknown> {
   const client = new Client(
     { name: "test", version: "1" },
     { versionNegotiation: { mode: { pin: "2026-07-28" } } },
@@ -85,10 +92,11 @@ async function search(args: Record<string, unknown>): Promise<Found> {
     }),
   );
   vi.mocked(locationsOf).mockClear();
-  const answer = await client.callTool({ name: "search", arguments: args });
+  const answer = await client.callTool({ name, arguments: args });
   await client.close();
-  return answer.structuredContent as Found;
+  return answer.structuredContent;
 }
+const search = async (args: Record<string, unknown>) => (await call("search", args)) as Found;
 /** The pages whose location was looked up, which must happen in one scan. */
 const lookups = () => {
   const calls = vi.mocked(locationsOf).mock.calls;
@@ -96,6 +104,8 @@ const lookups = () => {
   return calls[0][0].length;
 };
 const places = (found: Found) => found.hits.map((h) => `${h.bundle}/${h.route}`);
+
+afterAll(() => handler.close());
 
 describe("search without a query", () => {
   beforeAll(() => {
@@ -121,8 +131,7 @@ describe("search without a query", () => {
     allowed = null;
     configureScope(null);
   });
-  afterAll(async () => {
-    await handler.close();
+  afterAll(() => {
     restore();
     cleanUp();
   });
@@ -246,3 +255,40 @@ describe("search without a query", () => {
 });
 
 const scope = (b: { slug: string }) => b.slug !== "hidden";
+
+describe("read_page of a page with an embed", () => {
+  beforeAll(() => {
+    const dir = tempDir("embed-hazards");
+    const root = makeBundle(BUNDLES.works, "works");
+    restore = setIndex(dir, { works: root });
+    buildIndex(
+      [
+        {
+          name: "works",
+          directory: "local/works",
+          root,
+          source: "",
+          location: "works",
+          commit: null,
+          rank: 0,
+        },
+      ],
+      path.join(dir, "index.sqlite"),
+    );
+  });
+  afterAll(() => {
+    restore();
+    cleanUp();
+  });
+
+  it("names the hazards of the embedded page with that page, not as its own", async () => {
+    const read = (await call("read_page", { bundle: "works", route: "service" })) as {
+      hazards: unknown[];
+      embeds: Array<{ route: string; hazards: Array<{ title: string; level: string }> }>;
+    };
+    expect(read.hazards).toEqual([]);
+    expect(read.embeds).toMatchObject([
+      { route: "rinse", hazards: [{ title: "Acid", level: "caution" }] },
+    ]);
+  });
+});
