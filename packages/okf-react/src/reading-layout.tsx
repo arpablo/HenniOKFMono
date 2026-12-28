@@ -355,8 +355,11 @@ export function ReadingLayout({
     const target = window.location.hash
       ? document.getElementById(decodeURIComponent(window.location.hash.slice(1)))
       : null;
-    if (target && target.getBoundingClientRect().top < (barRef.current?.offsetHeight ?? 0) + 80)
-      target.scrollIntoView();
+    const head = parseFloat(
+      document.documentElement.style.getPropertyValue("--okf-page-head-height") || "0",
+    );
+    const covered = (barRef.current?.offsetHeight ?? 0) + head + 80;
+    if (target && target.getBoundingClientRect().top < covered) target.scrollIntoView();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     // A change of the height of the page without scroll or resize moves the footer too.
@@ -533,6 +536,7 @@ export function ReadingLayout({
           Scrolling down it leaves upwards with the header. */}
         <div
           ref={barRef}
+          data-reading-bar
           style={{
             top: barTop,
             transform: barsAway ? `translateY(calc(-100% - ${barTop}px))` : undefined,

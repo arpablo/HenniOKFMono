@@ -15,6 +15,12 @@ export const okfEn = {
     showToc: "Show contents",
     tocShow: "show",
     tocCollapse: "collapse",
+    head: {
+      fold: "collapse",
+      foldName: "Collapse the head of the page",
+      unfold: "expand",
+      unfoldName: "Expand the head of the page",
+    },
     closeToc: "Close contents",
     tocClose: "close",
     tocButton: "Contents",

@@ -41,6 +41,7 @@
     "./markers": "./src/markers.tsx",
     "./media-view": "./src/media-view.ts",
     "./navigation": "./src/navigation.tsx",
+    "./page-head": "./src/page-head.tsx",
     "./page-panel": "./src/page-panel.tsx",
     "./page-panel-state": "./src/page-panel-state.ts",
     "./path-field": "./src/path-field.tsx",

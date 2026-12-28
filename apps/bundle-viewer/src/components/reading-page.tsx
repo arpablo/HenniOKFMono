@@ -49,6 +49,7 @@ import {
 } from "@okfmono/okf-react/navigation";
 import { GraphIcon } from "@okfmono/okf-react/icons";
 import { PagePanelButton, PagePanelLink } from "@okfmono/okf-react/page-panel";
+import { PageHead } from "@okfmono/okf-react/page-head";
 import { PageCommentButton } from "@okfmono/okf-react/comment-mode";
 import { PageTags } from "@okfmono/okf-react/tags";
 import { ReadingLayout } from "@okfmono/okf-react/reading-layout";
@@ -87,9 +88,9 @@ import type { Reading } from "../lib/reading";
 /**
  * A page of the bundle in the reading view: on wide screens the table of
  * contents in a column on the left that folds to a strip, on narrow ones in a
- * drawer opened from the reading bar; then the breadcrumb, the title with its
+ * drawer opened from the reading bar; then the head that stays while the text scrolls (`PageHead`: the breadcrumb, the title with its
  * tags, the accent rule and description, the badges of trust with the button of the
- * panel, the notices of staleness and lifecycle, the number of its findings with a link to them, the body, the related pages, and previous and
+ * panel), the notices of staleness and lifecycle, the number of its findings with a link to them, the body, the related pages, and previous and
  * next. The panel of the page on the right holds the details (head line,
  * the concept of the Structured Concept Profile, sources, provenance, contract, "Linked from", front matter) and the ways to
  * the graphs, which stand in place of the text (`page-graph.tsx`). Above the table of contents the bundle with a link to its start
@@ -419,71 +420,75 @@ export function ReadingPage({
         className={`okf-page okf-page--${page.kind} mx-auto max-w-okf-prose`}
         data-page={page.pageId}
       >
-        <Breadcrumbs
-          navigation={nav}
-          place={[
-            { title: t.libraryHome.library, href: "/" },
-            ...(folders[0] ?? []).map((f) => ({
-              title: f.name,
-              href: folderAddress(f.id),
-              folder: true,
-            })),
-          ]}
-          t={t}
-        />
-        <h1 className="mt-5 text-3xl font-medium leading-tight break-words hyphens-auto sm:text-4xl">
-          {page.title}
-        </h1>
-        {/* What the page is and its tags, in one row under the title. */}
-        <PageTags
-          tags={concept ? page.tags : []}
-          href={(tag) => tagAddress(tag, slug)}
-          type={
-            label
-              ? {
-                  name: label,
-                  href: concept && page.type ? typeAddress(page.type, slug) : undefined,
-                }
-              : null
-          }
-          t={t}
-        />
-        <div className="accent-rule mt-3" aria-hidden />
-        {/* The box of a hazard begins with the same sentence. */}
-        {page.description && !isHazard && (
-          <p className="mt-4 text-xl leading-relaxed text-okf-text">{page.description}</p>
-        )}
-        {/* Every action of the page in one row: trust, the
-          comment on the whole page, the details, in a map its reader,
-          and the view of the embeds. */}
-        <div className="okf-page-head__actions">
-          {trust && (
-            <Badges
-              trust={trust.trust}
-              lifecycle={trust.lifecycle}
-              showTier={bundle.usesTrust}
+        <PageHead
+          above={
+            <Breadcrumbs
+              navigation={nav}
+              place={[
+                { title: t.libraryHome.library, href: "/" },
+                ...(folders[0] ?? []).map((f) => ({
+                  title: f.name,
+                  href: folderAddress(f.id),
+                  folder: true,
+                })),
+              ]}
               t={t}
             />
-          )}
-          <PageCommentButton
-            concept={concept}
-            className="okf-page-panel-button okf-page-comments"
-            t={{ comments: t.comments }}
+          }
+          title={page.title}
+          labels={r.head}
+        >
+          {/* What the page is and its tags, in one row under the title. */}
+          <PageTags
+            tags={concept ? page.tags : []}
+            href={(tag) => tagAddress(tag, slug)}
+            type={
+              label
+                ? {
+                    name: label,
+                    href: concept && page.type ? typeAddress(page.type, slug) : undefined,
+                  }
+                : null
+            }
+            t={t}
           />
-          <PagePanelButton
-            label={r.panel.open}
-            counts={r.panel}
-            className="okf-page-panel-button max-lg:hidden"
-          />
-          {inReader && (
-            <Link href={inReader} className="okf-page-panel-button">
-              {t.reader.open}
-            </Link>
+          <div className="accent-rule mt-3" aria-hidden />
+          {/* The box of a hazard begins with the same sentence. */}
+          {page.description && !isHazard && (
+            <p className="mt-4 text-xl leading-relaxed text-okf-text">{page.description}</p>
           )}
-          {(embedded.length > 0 || hazards.embeds) && embeds?.action && (
-            <EmbedViewSwitch view={embeds.view} action={embeds.action} labels={r.embeds} />
-          )}
-        </div>
+          {/* Every action of the page in one row: trust, the
+          comment on the whole page, the details, in a map its reader,
+          and the view of the embeds. */}
+          <div className="okf-page-head__actions">
+            {trust && (
+              <Badges
+                trust={trust.trust}
+                lifecycle={trust.lifecycle}
+                showTier={bundle.usesTrust}
+                t={t}
+              />
+            )}
+            <PageCommentButton
+              concept={concept}
+              className="okf-page-panel-button okf-page-comments"
+              t={{ comments: t.comments }}
+            />
+            <PagePanelButton
+              label={r.panel.open}
+              counts={r.panel}
+              className="okf-page-panel-button max-lg:hidden"
+            />
+            {inReader && (
+              <Link href={inReader} className="okf-page-panel-button">
+                {t.reader.open}
+              </Link>
+            )}
+            {(embedded.length > 0 || hazards.embeds) && embeds?.action && (
+              <EmbedViewSwitch view={embeds.view} action={embeds.action} labels={r.embeds} />
+            )}
+          </div>
+        </PageHead>
         {trust && <StaleNotice staleness={trust.staleness} locale={locale} t={t} />}
         {page.scp && copies && (
           <NewerRevisionNotice scp={page.scp} newer={copies.newer} href={placeHref} t={t} />

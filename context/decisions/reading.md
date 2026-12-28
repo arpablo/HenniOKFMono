@@ -139,6 +139,9 @@ On 2026-12-06:
 174. **A hazard of an embedded page stands before the embedded text**
      (2026-12-28). The user chose it over leaving the hazard out on the
      page that embeds. Determination LR.
+176. **The head of a page stays** (2026-12-28): the breadcrumb, title, tags,
+    description and actions of a concept, and of the reader of a map, do not
+    scroll away. The reader folds them when more room is needed.
 
 ## Determined by Claude, confirmed
 
@@ -409,3 +412,13 @@ On 2026-12-08, confirmed with decision 47:
   section. They are shown only while the embeds are set in. The page that
   embeds does not have them, so its own `hazards` and the pages a hazard
   applies to stay as they were. Over MCP each entry of `embeds` names them.
+- **LT. When the head of a page is a line** (decision 176, 2026-12-28,
+  unconfirmed). Folded, it shows the title and the button, and the browser
+  keeps that in `localStorage` for every page and every map. Where the header
+  and the head leave the text less than 40 percent of the window, as on a
+  phone, the head scrolls until only the height of the line is left and then
+  is the line, without a jump of the text. Unfolded there it lies over the
+  text, and this is not kept. The notices on staleness and lifecycle and the
+  hazards scroll with the text. In the reader the button that opens all
+  concepts moved into the head. The keys for a page and the space bar go by
+  the visible text, since the browser would skip lines behind the head.

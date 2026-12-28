@@ -107,6 +107,7 @@ export const LAYOUT_CLASSES = [
   "okf-map-card",
   // Reading, and places without content.
   "okf-content",
+  "okf-page-head",
   "okf-play-empty",
   // The pages for signing in.
   "auth-stage",

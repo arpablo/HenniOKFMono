@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-28
+* **Update**: [Reading a page](reading.md) describes `PageHead`, the head that stays while the text scrolls.
 * **Update**: [Accounts and settings](accounts-and-settings.md) describes `LayoutForm` and `PlaceStyle`, and [Components of the viewer](viewer-components.md) `PlaceLayout`.
 * **Update**: [Style variants](style-variants.md) describes the fifth shipped variant, Cookbook.
 * **Update**: [Components of the viewer](viewer-components.md) says that `PageHazards` leaves out a hazard the text embeds.

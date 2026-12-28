@@ -11,6 +11,12 @@ export const okfDe: OkfLabels = {
     showToc: "Inhaltsverzeichnis anzeigen",
     tocShow: "anzeigen",
     tocCollapse: "einklappen",
+    head: {
+      fold: "einklappen",
+      foldName: "Seitenkopf einklappen",
+      unfold: "ausklappen",
+      unfoldName: "Seitenkopf ausklappen",
+    },
     closeToc: "Inhaltsverzeichnis schließen",
     tocClose: "schließen",
     tocButton: "Inhalt",

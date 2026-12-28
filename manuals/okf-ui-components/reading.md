@@ -3,7 +3,7 @@ type: Reference
 title: Reading a page
 description: "The components that show a page of a bundle. The reading view with its contents and drawer, the panel of a page, the Markdown renderer, the navigation, the head of a page, embeds, safety messages and the image viewer."
 tags: [components, reading, markdown, navigation, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T10:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T11:00:00Z" }
 ---
 
 # The frame of the reading view
@@ -29,6 +29,25 @@ The window does not move.
 | `panel` | `details`, `graph`, optional `relationships` and `technical`, and `PagePanelLabels` |
 | `wide` | the page takes the whole width beside the contents, such as a graph |
 | `labels` | `ReadingLayoutLabels`, as strings |
+
+**`PageHead`** (`page-head.tsx`, client) is the head of a page. It stays
+below the header while the text scrolls, and its button folds it to a line
+with the title. The browser keeps that choice for every page. Where the text
+would keep less than 40 percent of the window, the head scrolls away and
+then stands as the line by itself. The button then lays it over the text.
+What lies behind it stays within reach, since a jump and a page turned by
+the keyboard stop below it.
+
+| Prop | What it is |
+| --- | --- |
+| `title` | the title of the page, its first heading |
+| `above` | what stands above the title, such as the breadcrumb |
+| `children` | what stands below the title, such as tags, description and actions |
+| `labels` | `PageHeadLabels`, the word on the button and its full name for both states |
+
+It sets `--okf-page-head-height` on the root element to the height it
+covers. The style sheet adds it to `scroll-margin-top` of what a link in the
+text can lead to.
 
 **`PagePanel`** (`page-panel.tsx`, client) is the panel on the right. It
 shows Overview and Connections, plus Technical when supplied. The arrow
