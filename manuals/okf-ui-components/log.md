@@ -2,6 +2,7 @@
 
 ## 2026-12-28
 * **Update**: [Reading a page](reading.md) describes `PageHead`, the head that stays while the text scrolls.
+* **Update**: [Style variants](style-variants.md) describes the fifth shipped variant, Cookbook.
 * **Update**: [Components of the viewer](viewer-components.md) says that `PageHazards` leaves out a hazard the text embeds.
 * **Update**: [Tags and graph](tags-and-graph.md) describes `fill`, which replaces `embedded`. [Reading a page](reading.md) describes `wide` and `PagePanelLink`, and [Components of the viewer](viewer-components.md) `PageGraphStage`.
 * **Update**: [Reading a page](reading.md) says when `OkfMarkdown` shows an image as an icon in its line, and describes the field `iconHeight` of `RenderContext`.

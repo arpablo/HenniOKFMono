@@ -1,0 +1,240 @@
+{
+  "interface": 1,
+  "id": "cookbook",
+  "name": "Cookbook",
+  "description": {
+    "en": "A cookbook on white linen: photographs of food, tomato red stripes of a kitchen towel and bottle green titles.",
+    "de": "Ein Kochbuch auf weißem Leinen: Fotos vom Essen, tomatenrote Streifen eines Küchentuchs und flaschengrüne Titel."
+  },
+  "credits": "Made for this layout with the image service Magnific and free to be published with the viewer. The mark was drawn by hand.",
+  "colors": {
+    "canvas": "#ffffff",
+    "surface": "#f1f4ee",
+    "line": "#d5dcd2",
+    "ink": "#17352a",
+    "text": "#33433b",
+    "muted": "#56655d",
+    "faint": "#8a968f",
+    "accent": "#b3271e",
+    "accentHover": "#8c1b14",
+    "accentSoft": "#fbe3df",
+    "code": "#17352a",
+    "codeInk": "#f1f4ee",
+    "human": "#2b6a3f",
+    "machine": "#2f5d78",
+    "unverified": "#56655d",
+    "lifecycle": "#7a5210",
+    "error": "#a3271f",
+    "warning": "#7a5210",
+    "info": "#56655d"
+  },
+  "ownColors": {
+    "stripe": "#c8433a"
+  },
+  "ownFonts": {
+    "young": {
+      "name": "Young Serif",
+      "kind": "serif",
+      "license": "young-serif-license.txt",
+      "files": [
+        {
+          "file": "young-serif-latin-400-normal.woff2",
+          "weight": "400",
+          "subset": "latin"
+        },
+        {
+          "file": "young-serif-latin-ext-400-normal.woff2",
+          "weight": "400",
+          "subset": "latin-ext"
+        }
+      ]
+    },
+    "alegreya": {
+      "name": "Alegreya Sans",
+      "kind": "sans",
+      "license": "alegreya-sans-license.txt",
+      "files": [
+        {
+          "file": "alegreya-sans-latin-400-normal.woff2",
+          "weight": "400",
+          "subset": "latin"
+        },
+        {
+          "file": "alegreya-sans-latin-ext-400-normal.woff2",
+          "weight": "400",
+          "subset": "latin-ext"
+        },
+        {
+          "file": "alegreya-sans-latin-400-italic.woff2",
+          "weight": "400",
+          "italic": true,
+          "subset": "latin"
+        },
+        {
+          "file": "alegreya-sans-latin-ext-400-italic.woff2",
+          "weight": "400",
+          "italic": true,
+          "subset": "latin-ext"
+        },
+        {
+          "file": "alegreya-sans-latin-500-normal.woff2",
+          "weight": "500",
+          "subset": "latin"
+        },
+        {
+          "file": "alegreya-sans-latin-ext-500-normal.woff2",
+          "weight": "500",
+          "subset": "latin-ext"
+        },
+        {
+          "file": "alegreya-sans-latin-700-normal.woff2",
+          "weight": "700",
+          "subset": "latin"
+        },
+        {
+          "file": "alegreya-sans-latin-ext-700-normal.woff2",
+          "weight": "700",
+          "subset": "latin-ext"
+        },
+        {
+          "file": "alegreya-sans-latin-700-italic.woff2",
+          "weight": "700",
+          "italic": true,
+          "subset": "latin"
+        },
+        {
+          "file": "alegreya-sans-latin-ext-700-italic.woff2",
+          "weight": "700",
+          "italic": true,
+          "subset": "latin-ext"
+        }
+      ]
+    }
+  },
+  "fonts": {
+    "heading": "young",
+    "body": "alegreya"
+  },
+  "measures": {
+    "radius": {
+      "sm": 2,
+      "md": 3,
+      "lg": 4
+    },
+    "lineHeight": 1.6,
+    "headingWeight": 400
+  },
+  "presets": {
+    "badgeShape": "rounded",
+    "badgeFill": "outline"
+  },
+  "images": {
+    "mark": {
+      "file": "mark.svg"
+    },
+    "library-head": {
+      "file": "library-head.webp",
+      "focus": "100% 50%"
+    },
+    "folder-tile": {
+      "file": "folder.webp"
+    },
+    "bundle-tile": {
+      "file": "bundle.webp"
+    },
+    "folder-head": {
+      "file": "folder-head.webp"
+    },
+    "bundle-empty": {
+      "file": "bundle-empty.webp"
+    },
+    "empty": {
+      "file": "empty.webp"
+    },
+    "not-found": {
+      "file": "not-found.webp"
+    },
+    "search-none": {
+      "file": "search-none.webp"
+    },
+    "sign-in": {
+      "file": "sign-in.webp"
+    },
+    "settings-sources": {
+      "file": "sources.webp"
+    },
+    "settings-folders": {
+      "file": "folders.webp"
+    },
+    "settings-users": {
+      "file": "users.webp"
+    },
+    "settings-visibility": {
+      "file": "visibility.webp"
+    },
+    "settings-styles": {
+      "file": "styles.webp"
+    },
+    "settings-viewer": {
+      "file": "viewer.webp"
+    },
+    "settings-plugins": {
+      "file": "plugins.webp"
+    },
+    "settings-status": {
+      "file": "status.webp"
+    },
+    "welcome-start": {
+      "file": "start.webp"
+    },
+    "welcome-read": {
+      "file": "read.webp",
+      "alt": {
+        "en": "An open cookbook with the picture of a tomato tart and a red ribbon, a cup of coffee beside it",
+        "de": "Ein aufgeschlagenes Kochbuch mit dem Bild einer Tomatentarte und rotem Leseband, daneben eine Tasse Kaffee"
+      }
+    },
+    "welcome-trust": {
+      "file": "trust.webp",
+      "alt": {
+        "en": "A saucepan of tomato sauce and a spoon for tasting on a small plate",
+        "de": "Ein Topf mit Tomatensoße und ein Löffel zum Abschmecken auf einem kleinen Teller"
+      }
+    },
+    "welcome-find": {
+      "file": "find.webp",
+      "alt": {
+        "en": "Rows of green olives with a single red cherry tomato among them",
+        "de": "Reihen grüner Oliven, dazwischen eine einzelne rote Kirschtomate"
+      }
+    },
+    "welcome-sources": {
+      "file": "sources.webp",
+      "alt": {
+        "en": "A market basket full of leeks, carrots, tomatoes and herbs",
+        "de": "Ein Marktkorb voller Lauch, Karotten, Tomaten und Kräuter"
+      }
+    },
+    "welcome-agents": {
+      "file": "agents.webp",
+      "alt": {
+        "en": "A stand mixer whips egg whites, with eggs and sugar beside it",
+        "de": "Eine Küchenmaschine schlägt Eischnee, daneben Eier und Zucker"
+      }
+    },
+    "welcome-layout": {
+      "file": "styles.webp",
+      "alt": {
+        "en": "Four plates in cream, green, red and yellow, laid out like a fan of colour samples",
+        "de": "Vier Teller in Creme, Grün, Rot und Gelb, aufgefächert wie Farbmuster"
+      }
+    },
+    "welcome-end": {
+      "file": "end.webp",
+      "alt": {
+        "en": "An empty dessert plate with a fork and a small cup of espresso",
+        "de": "Ein leerer Kuchenteller mit Gabel und eine kleine Tasse Espresso"
+      }
+    }
+  }
+}

@@ -3,7 +3,7 @@ type: Guide
 title: All settings
 description: Every variable of the viewer and of the Compose files, and where to set them.
 tags: [settings, environment, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T09:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:55:00Z" }
 ---
 
 # One list for everything
@@ -44,7 +44,7 @@ guess.
 | `OKF_REFRESH_SECONDS` | how often the viewer looks for changed sources; 60 by default, at least 5 |
 | `OKF_VISIBILITY_STRICT` | `true` makes the viewer strict: a new bundle is seen by the admins only until an admin releases it. Otherwise a new bundle is seen by everyone until an admin hides it |
 | `OKF_EXTENSIONS` | the [extensions and features](../running/extensions.md) that are on until the admin switches one: names from `maps`, `skills`, `hazards`, `embeds`, `scp`, `ratings`, `related`, `svg-images` and `reader`, separated by commas, or `none`. Without it all nine are on |
-| `OKF_STYLE` | the style variant while the admin has chosen none: `okf`, `playful` for Playground, `rhino` for Rhino, `cortex` for Cortex, or the name of a custom variant |
+| `OKF_STYLE` | the style variant while the admin has chosen none: `okf`, `playful` for Playground, `rhino` for Rhino, `cortex` for Cortex, `cookbook` for Cookbook, or the name of a custom variant |
 | `OKF_SOURCE_...` | the token of a private Git source or a web service, such as `OKF_SOURCE_HANDBOOK`, named in the source; never written into the library |
 
 # Where the settings stand
