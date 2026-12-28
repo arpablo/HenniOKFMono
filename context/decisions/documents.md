@@ -102,6 +102,13 @@ The rules for entries and the list of all of them are in
     shows an admin how to bring in an existing converter and a developer how
     to write one, with "OKF as an interface" as the introduction. Docker
     belongs into both parts. Determination KZ.
+169. **The documentation as three manuals over the same pages**
+   (2026-12-28). The user wants the documentation rebuilt as an admin
+   handbook with the installation, a user manual and a short guide for the
+   start, and as much as possible described only once. One bundle,
+   `okf-viewer-documentation`, with a map for each manual, by an outline
+   the user saw first. The documentation for developers becomes a bundle of
+   its own in a later step. Replaces the grouping by role of decision 100.
 
 ## Determined by Claude, confirmed
 
@@ -350,3 +357,11 @@ On 2026-12-08, confirmed with decision 41:
   invented company and the vault on the Zettelkasten, both from
   HenniOKFExamples. The exact keys stay in `connect-knowledge-sources`.
   Part 2 ends by teasing the new part.
+- **LN. How the three manuals are laid out** (2026-12-28, unconfirmed).
+  Decision 169. The maps are named Up and Running, User Manual and Admin
+  Handbook. The pages stand in folders by topic (`basics`, `reading`,
+  `taking-part`, `agents`, `writing`, `installing`, `running`,
+  `reference`), so most addresses changed, without a redirect. The folder
+  `publishing` is dissolved. `INSTALL.md` only leads to the pages. The
+  comparison with Obsidian moved to `introducing-okf-viewer`, and the
+  list of every feature is gone, since the welcome page has it.

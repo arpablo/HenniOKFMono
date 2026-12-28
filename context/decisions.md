@@ -207,6 +207,7 @@ repository is looked up here.
 | 166 | Page details show the same on the previous and the next page | [reading](decisions/reading.md) |
 | 167 | A compact page inspector with three views | [reading](decisions/reading.md) |
 | 168 | The reader for maps can be switched off | [application](decisions/application.md) |
+| 169 | The documentation as three manuals over the same pages | [documents](decisions/documents.md) |
 
 ## Determined by Claude, confirmed
 
@@ -519,6 +520,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | LK | How the pictures inside an SVG file are switched | [application](decisions/application.md) |
 | LL | What Page details keep from page to page | [reading](decisions/reading.md) |
 | LM | How the reader for maps is switched | [application](decisions/application.md) |
+| LN | How the three manuals of the documentation are laid out | [documents](decisions/documents.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

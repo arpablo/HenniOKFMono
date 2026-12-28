@@ -22,7 +22,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      # In PowerShell, as a user types it (getting-started/installing.md).
+      # In PowerShell, as a user types it (installing/own-computer.md).
       - run: npm ci
       - name: Start the viewer and ask it for pages
         shell: bash

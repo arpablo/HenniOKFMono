@@ -3,7 +3,7 @@ type: Guide
 title: Connecting an agent
 description: What an agent needs, the sentence with which it connects itself, the commands for Claude Code and Codex, and the answers of the server.
 tags: [agents, mcp, api-key, claude-code, codex]
-generated: { by: claude-code/2.1, at: "2026-12-22T20:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T09:55:00Z" }
 ---
 
 # Let the agent do it
@@ -31,7 +31,6 @@ never belongs in the chat.
 Connecting an agent by hand takes four details and one command. Here they
 are.
 
-
 | Detail | Value |
 | --- | --- |
 | address of the MCP server | `https://<subdomain>.<domain>/mcp` |
@@ -39,24 +38,15 @@ are.
 | name of the server | `okf-bundle-viewer` |
 | signing in | the header `Authorization: Bearer <key>` with the API key of an account with the role **agent**; a browser session is not accepted |
 
-# Reading without a key
-
-When the viewer runs with `OKF_MCP_PUBLIC=true`, an agent may also connect
-without the header `Authorization`. It then reads like a guest. It sees
-the bundles whose visibility is Everyone and gets the reading tools only,
-without the tools for comments. Such requests are limited per address, 30
-per minute by default (`OKF_MCP_GUEST_LIMIT`). A key that is sent but
-wrong still answers 401 and never falls back to the guest.
-
-```bash
-claude mcp add --scope user --transport http okf-bundle-viewer https://<subdomain>.<domain>/mcp
-```
+A viewer may also let agents read **without a key**. Then leave out the
+header. The agent sees what a guest sees and gets no tools for comments.
+[Access for agents](../running/agent-access.md#reading-without-a-key) says how an
+admin allows it.
 
 # Step by step
 
-1. **The account.** An admin creates an account with the role agent and
-   a key on its card ([Accounts and API keys](../admins/accounts-and-keys.md)).
-   The key begins with `okfa_` and is shown once.
+1. **The key.** An admin gives you the API key of an account with the role
+   agent ([Access for agents](../running/agent-access.md)).
 2. **The variable.** Put the key into the variable
    `OKF_BUNDLE_VIEWER_KEY` of the environment the agent runs in, not
    into a chat or a file that is shared.
@@ -80,7 +70,7 @@ claude mcp add --scope user --transport http okf-bundle-viewer https://<subdomai
 
 # More addresses for agents
 
-`https://<subdomain>.<domain>/agents.md` tells a connected agent how to work
+These addresses need no key and hold no data. `https://<subdomain>.<domain>/agents.md` tells a connected agent how to work
 with the viewer, with every tool and the fixed rules. `/llms.txt` orients a language
 model in the viewer, `/install.md` tells it how to install a viewer on the
 computer of its user, and `/openapi.json` lists every HTTP route.

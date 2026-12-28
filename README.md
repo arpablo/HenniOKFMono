@@ -60,20 +60,21 @@ npm run test:e2e   # the browser tests
 
 The library file names the sources and the folders with their bundles,
 flat or as an outline. The documentation describes it with examples in
-[`manuals/okf-viewer-documentation/getting-started/configuration.md`](manuals/okf-viewer-documentation/getting-started/configuration.md).
+[`manuals/okf-viewer-documentation/installing/start-configuration.md`](manuals/okf-viewer-documentation/installing/start-configuration.md).
 
 The viewer runs with Node.js on Windows, macOS and Linux without a
 compiler. The [releases](https://github.com/arpablo/HenniOKFMono/releases)
 hold tested versions with a Docker image for `amd64` and `arm64`.
 [`context/releases.md`](context/releases.md) says how a release is made.
 
-[`INSTALL.md`](INSTALL.md) puts the OKF Viewer on a VPS with Docker and
-Traefik, step by step.
+[`INSTALL.md`](INSTALL.md) leads to the page for every way to install the OKF
+Viewer, on your own computer or on a VPS with Docker and Traefik.
 
 The folder [`manuals/`](manuals/) holds eight OKF bundles. The OKF Viewer
 Documentation ([`okf-viewer-documentation`](manuals/okf-viewer-documentation/index.md))
-starts with the installation and then serves guests, signed-in users,
-agents, admins and publishers. Introducing the OKF Viewer
+holds three manuals over the same pages. Up and Running is the shortest way
+to a bundle of your own, the User Manual serves readers and authors, and the
+Admin Handbook covers the installation and the daily work. Introducing the OKF Viewer
 ([`introducing-okf-viewer`](manuals/introducing-okf-viewer/index.md)) holds
 a series of six articles on how the viewer came about. Enhance OKF Viewer
 ([`enhance-okf-viewer`](manuals/enhance-okf-viewer/index.md)) shows how to
