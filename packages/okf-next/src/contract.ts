@@ -393,6 +393,15 @@ export function sharedRoutes(styleInput: z.ZodType): RouteDefinition[] {
       operationId: "styleScript",
       summary: "The script of the style variant",
       description: "Sets the style variant that applies on the page before it is painted.",
+      parameters: [
+        {
+          name: "style",
+          in: "query",
+          description:
+            "The variant of the place the page shows, such as a folder; it comes before the visitor's own choice.",
+          schema: z.string().optional(),
+        },
+      ],
       secured: false,
       responses: { "200": { description: "JavaScript.", contentType: "text/javascript" } },
     },

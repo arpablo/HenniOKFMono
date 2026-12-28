@@ -3,7 +3,7 @@ type: Guide
 title: Your own layout
 description: Choosing a look of the viewer for yourself, in place of the one the admin chose.
 tags: [layout, style]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T09:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:55:00Z" }
 ---
 
 # Make it yours
@@ -24,6 +24,8 @@ up your own choice.
 
 # Good to know
 
+- Some folders and bundles have a layout of their own. They keep it,
+  whatever you choose, and the page **Layout** then says so.
 - The choice lives in this browser. Another browser shows the layout for
   everyone until you choose there too.
 - When the admin deletes the layout you chose, the layout for everyone

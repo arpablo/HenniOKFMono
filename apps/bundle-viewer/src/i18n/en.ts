@@ -193,6 +193,7 @@ export const en = {
       related: "Related pages",
       "svg-images": "Pictures inside SVG files",
       reader: "Reader for maps",
+      "bundle-layout": "Bundles bring their layout",
     },
     texts: {
       maps: "A page of the type OKF-Map gives the pages of its bundle another order than the folders. The viewer offers it as a table of contents.",
@@ -211,6 +212,8 @@ export const en = {
         "An SVG file can hold a photo with lines and numbers over it. This shows the photo also when a reader opens the file on its own. In the pages of a bundle it shows either way. Switching it off is the stricter choice, and makes sense when bundles come from people you do not know: such a file opens under the address of this viewer, so a picture in it could pass for one of its pages. Scripts and other servers stay blocked in both cases.",
       reader:
         'Shows a whole map as one text whose concepts open and close in place, opened with the link "Read as one text". It needs the extension Maps.',
+      "bundle-layout":
+        "A bundle can name the layout it wants to be shown in, with the key x-okf-viewer-layout in its root index.md. It then comes before the layout of its folder and before the one a visitor chose. A bundle names only one of the layouts of this viewer and brings none along; one the viewer does not have is ignored. While this is off, every such key is ignored.",
     },
   },
   setup: {
@@ -487,7 +490,7 @@ export const en = {
       reading: {
         title: "Reading",
         items:
-          "Bundles as a website: contents, breadcrumb, Previous and Next|Folders: up to three levels, each with a cover image|Page details: sources, provenance, front matter and the pages that link here|Large images: a click opens them|On the phone: contents and details slide in from the sides|Two languages: the interface in English and German",
+          "Bundles as a website: contents, breadcrumb, Previous and Next|Folders: up to three levels, each with a cover image and, where you like, a layout of its own|Page details: sources, provenance, front matter and the pages that link here|Large images: a click opens them|On the phone: contents and details slide in from the sides|Two languages: the interface in English and German",
       },
       finding: {
         title: "Finding",

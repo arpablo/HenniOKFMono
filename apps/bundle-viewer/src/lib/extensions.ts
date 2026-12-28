@@ -20,18 +20,25 @@ import { type Config, readConfig } from "./config";
  * that cannot be read counts as absent.
  *
  * The index is built with the extensions that are on (`library.ts`): a
- * change builds it anew with the next request. A feature reads nothing from
- * a bundle, so the index knows none and stays as it is.
+ * change builds it anew with the next request. A feature changes nothing in
+ * the index, which knows none and stays as it is.
  */
 
 /**
  * The features of the viewer the admin can switch like an extension:
  * `ratings`, the stars below a page and the own favorites, `related`,
  * the pages close in meaning below a page and in `read_page` of MCP,
- * `svg-images`, the pictures inside an SVG file that is opened on its own, and
- * `reader`, a map as one text; it needs the extension `maps` as well.
+ * `svg-images`, the pictures inside an SVG file that is opened on its own,
+ * `reader`, a map as one text; it needs the extension `maps` as well, and
+ * `bundle-layout`, the layout a bundle names itself (`bundle-layout.ts`).
  */
-export const FEATURE_IDS = ["ratings", "related", "svg-images", "reader"] as const;
+export const FEATURE_IDS = [
+  "ratings",
+  "related",
+  "svg-images",
+  "reader",
+  "bundle-layout",
+] as const;
 export type FeatureId = (typeof FEATURE_IDS)[number];
 
 /** Everything the admin can switch, in the order of the settings page. */

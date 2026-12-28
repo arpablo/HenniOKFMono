@@ -6,6 +6,7 @@ import { format } from "@okfmono/okf-react/i18n";
 import { Paging } from "@okfmono/okf-react/search-results";
 import { TaggedPages } from "@okfmono/okf-react/tags";
 import { NotConfiguredNotice } from "../../../components/notices";
+import { PlaceLayout } from "../../../components/place-layout";
 import { getTexts } from "../../../i18n/server";
 import { loadLibrary } from "../../../lib/load";
 import { pageOfList } from "../../../lib/paging";
@@ -43,6 +44,7 @@ export default async function TagPage({ params, searchParams }: Props) {
   const list = pageOfList(pages, query, scope.query);
   return (
     <section className="mx-auto max-w-3xl px-4 py-10">
+      <PlaceLayout />
       <p className="text-sm">
         <Link href={`/tags${scope.query}`} className="text-okf-accent hover:underline">
           {t.tags.all}

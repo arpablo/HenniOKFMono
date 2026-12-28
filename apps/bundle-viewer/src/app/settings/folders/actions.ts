@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { hit } from "@okfmono/okf-accounts/limits";
 import { can } from "@okfmono/okf-accounts/roles";
 import { currentVisitor } from "@okfmono/okf-next/session";
+import { knownStyle } from "@okfmono/okf-styles/store";
 import { format } from "@okfmono/okf-react/i18n";
 import type { FolderState } from "@okfmono/okf-react/folder-manager";
 import type { OkfLabels } from "@okfmono/okf-react/labels-en";
@@ -21,6 +22,7 @@ import {
   renameFolder,
   setFolderBundles,
   setFolderImage,
+  setFolderLayout,
   setLibraryTitle,
 } from "../../../lib/folder-store";
 import { ensureInstance } from "../../../lib/instance";
@@ -121,6 +123,14 @@ export async function removeImageAction(before: FolderState, data: FormData) {
     removeFolderImage(config, value(data, "id"));
     return t.folderSettings.imageRemoved;
   });
+}
+
+export async function setLayoutAction(before: FolderState, data: FormData) {
+  return asAdmin(before, (config, t) =>
+    setFolderLayout(config, value(data, "id"), value(data, "layout"), knownStyle) === null
+      ? t.folderSettings.layoutRemoved
+      : t.folderSettings.layoutSaved,
+  );
 }
 
 export async function setBundlesAction(before: FolderState, data: FormData) {

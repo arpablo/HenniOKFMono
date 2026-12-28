@@ -353,6 +353,21 @@ describe("the storage", () => {
     expect(appliedStyle(customStyles(), "house").id).toBe("night");
   });
 
+  it("applies the variant of a place before the own choice, while it is known", () => {
+    saveStyle("night", { name: "Night", base: "okf", values: { title: "Night shift" } });
+    expect(appliedStyle(customStyles(), "okf", "night")).toMatchObject({
+      id: "night",
+      origin: "place",
+      base: "okf",
+    });
+    expect(appliedShellTexts(DEFAULTS, "okf", "night").title).toBe("Night shift");
+    expect(appliedStyle(customStyles(), "night", "gone")).toMatchObject({
+      id: "night",
+      origin: "personal",
+    });
+    expect(appliedStyle(customStyles(), null, "gone").origin).toBe("default");
+  });
+
   it("refuses what does not fit, with its status", () => {
     const status = (f: () => unknown) => {
       try {

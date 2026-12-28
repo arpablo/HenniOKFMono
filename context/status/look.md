@@ -4,6 +4,14 @@ What exists and since when, on style variants, layouts, the start page of a bund
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-28: a layout per folder and per bundle
+
+The admin gives a folder a layout at `/settings/folders/<id>`, and a bundle
+names one with `x-okf-viewer-layout`, unless the switch "Bundles bring their
+layout" is off (decisions 175 and 176, determination LS). The folder is tested
+in Chromium, the key of a bundle in Vitest and looked at in Chromium. Not
+looked at in Safari.
+
 ## 2026-12-27: a map in focus on the start page
 
 An admin features a map in place of a bundle, below its card on the start

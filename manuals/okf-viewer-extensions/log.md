@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-28
+* **Create**: [Layout of a bundle](layout.md) describes the key `x-okf-viewer-layout`.
 * **Update**: [Hazards](hazards.md) and [Embeds](embeds.md) say where a hazard stands. One the text embeds stands at that place only, every other one before the text. A hazard of an embedded page stands before the embedded text.
 
 ## 2026-12-27

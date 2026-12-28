@@ -55,6 +55,7 @@ import {
   renameFolder,
   setFolderBundles,
   setFolderImage,
+  setFolderLayout,
   setLibraryTitle,
   storedFolders,
 } from "../src/lib/folder-store";
@@ -184,6 +185,33 @@ describe("the folders", () => {
     ]);
     expect(folders.map((f) => f.description)).toEqual(["Manuals"]);
     expect(errors).toHaveLength(1);
+  });
+  it("give their layout to subfolders and bundles, the nearest one first", () => {
+    const { folders, errors } = checkFolders([
+      { id: "a", name: "A", layout: " rhino " },
+      { id: "b", name: "B", parent: "a", bundles: ["lamp"] },
+      { id: "c", name: "C", parent: "b", layout: "cortex", bundles: ["notes"] },
+      { id: "d", name: "D", parent: "a", layout: "gone", bundles: ["acme"] },
+      { id: "e", name: "E", bundles: ["lamp", "loose"] },
+      { id: "f", name: "F", layout: "No layout" },
+    ]);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain("layout: the identifier of a layout.");
+    const tree = new FolderTree(folders, new Set(["lamp", "notes", "acme", "loose"]));
+    const known = (l: string) => l !== "gone";
+    expect(["a", "b", "c", "d", "e", "x"].map((id) => tree.layoutOf(id, known))).toEqual([
+      "rhino",
+      "rhino",
+      "cortex",
+      "rhino",
+      null,
+      null,
+    ]);
+    expect(["lamp", "notes", "loose"].map((s) => tree.layoutOfBundle(s, known))).toEqual([
+      "rhino",
+      "cortex",
+      null,
+    ]);
   });
   it("keep three levels, unique ids and unique names among siblings", () => {
     const { folders, errors } = checkFolders([
@@ -794,6 +822,20 @@ describe("the folders in the data directory", () => {
     expect(status(() => renameFolder(config, "nothing", "X"))).toBe(404);
   });
 
+  it("take a layout that exists, and lose it again", async () => {
+    const { config } = await ready();
+    const known = (l: string) => l === "rhino";
+    const stored = () => storedFolders(config).folders.find((f) => f.id === "work")?.layout;
+    expect(setFolderLayout(config, "work", " rhino ", known)).toBe("rhino");
+    expect(stored()).toBe("rhino");
+    // Another change keeps it.
+    renameFolder(config, "work", "Works");
+    expect(stored()).toBe("rhino");
+    expect(status(() => setFolderLayout(config, "work", "gone", known))).toBe(400);
+    expect(setFolderLayout(config, "work", "", known)).toBeNull();
+    expect(stored()).toBeUndefined();
+  });
+
   it("set the title of the library, and remove it so that the name of the viewer applies", async () => {
     const { dir, config } = await ready();
     const file = path.join(dir, "data", "library.json");
@@ -1050,6 +1092,7 @@ describe("the extensions", () => {
       "related",
       "svg-images",
       "reader",
+      "bundle-layout",
     ]);
     expect([...switchExtension(config, "skills", false)]).toEqual([
       "maps",
@@ -1060,6 +1103,7 @@ describe("the extensions", () => {
       "related",
       "svg-images",
       "reader",
+      "bundle-layout",
     ]);
     expect(
       JSON.parse(fs.readFileSync(path.join(dir, "data", "extensions.json"), "utf8")),
@@ -1076,6 +1120,7 @@ describe("the extensions", () => {
       "related",
       "svg-images",
       "reader",
+      "bundle-layout",
     ]);
     expect(() => switchExtension(config, "nothing", false)).toThrow(ExtensionRejected);
     // Until the admin switches one, OKF_EXTENSIONS says which are on.
@@ -1085,11 +1130,11 @@ describe("the extensions", () => {
     ]);
     expect(initialSwitches({ OKF_EXTENSIONS: "none" }).size).toBe(0);
     for (const value of [undefined, "", " , ", "later"]) {
-      expect(initialSwitches({ OKF_EXTENSIONS: value }).size).toBe(9);
+      expect(initialSwitches({ OKF_EXTENSIONS: value }).size).toBe(10);
     }
     // A file that says nothing usable leaves everything on.
     fs.writeFileSync(path.join(dir, "data", "extensions.json"), "{ not json");
-    expect(readSwitches(config).size).toBe(9);
+    expect(readSwitches(config).size).toBe(10);
     fs.writeFileSync(path.join(dir, "data", "extensions.json"), '{"off":["later","scp"]}');
     expect([...readSwitches(config)]).toEqual([
       "maps",
@@ -1100,6 +1145,7 @@ describe("the extensions", () => {
       "related",
       "svg-images",
       "reader",
+      "bundle-layout",
     ]);
   });
 

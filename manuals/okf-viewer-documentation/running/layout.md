@@ -3,7 +3,7 @@ type: Guide
 title: Choosing a layout
 description: The four layouts the viewer ships, and choosing one for everyone.
 tags: [layout, style]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T09:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:55:00Z" }
 ---
 
 # The look of your library
@@ -18,7 +18,9 @@ with your colours, fonts and name.
 # Choosing a variant
 
 The gear, then **Layout**: the variant chosen here applies to every
-page, for everyone.
+page, for everyone. Only a [folder with a layout of its own](folders.md#a-layout-for-a-folder)
+and a bundle that [names one](../writing/preparing-a-bundle.md#a-layout-for-the-bundle)
+keep theirs.
 
 ![The layout selector](../images/layout.png)
 

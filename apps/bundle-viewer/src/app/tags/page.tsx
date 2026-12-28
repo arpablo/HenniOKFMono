@@ -5,6 +5,7 @@ import { format } from "@okfmono/okf-react/i18n";
 import { TagCloud } from "@okfmono/okf-react/tags";
 import { BundleChoice } from "../../components/bundle-choice";
 import { NotConfiguredNotice } from "../../components/notices";
+import { PlaceLayout } from "../../components/place-layout";
 import { getTexts } from "../../i18n/server";
 import { bundleAddress, folderAddress } from "../../lib/addresses";
 import { loadLibrary } from "../../lib/load";
@@ -35,6 +36,7 @@ export default async function TagsPage({ searchParams }: Props) {
   );
   return (
     <section className="mx-auto max-w-4xl px-4 py-10">
+      <PlaceLayout />
       <h1 className="text-3xl font-medium">{t.tags.title}</h1>
       <p className="mt-2 text-okf-muted">{t.tags.intro}</p>
       {(scope.bundle || scope.folder) && (

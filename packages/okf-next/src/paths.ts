@@ -54,6 +54,13 @@ export const STYLE_PATHS = {
   script: "/style.js",
 } as const;
 
+/** The script in the head, for a place with a variant of its own with its identifier. */
+export function styleScriptAddress(place: string | null): string {
+  return place
+    ? `${STYLE_PATHS.script}?style=${encodeURIComponent(place)}`
+    : STYLE_PATHS.script;
+}
+
 /** The page to sign in, with where to return after. */
 export function signInPath(next?: string | null): string {
   const safe = safeReturn(next);

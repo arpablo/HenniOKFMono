@@ -3,7 +3,7 @@ type: Reference
 title: Components of the viewer
 description: "The components that belong to the OKF Viewer alone and live in its own folder. The tiles and heads of the start page, the start page of a bundle, the reading page, the search of the header, the plugins and the pictures of Playground and Rhino."
 tags: [components, bundle-viewer, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T10:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:55:00Z" }
 ---
 
 # Where they live
@@ -112,6 +112,11 @@ place empty. With `own` it shows only a picture the layout brings itself.
 `frame` and `children` go away with the picture. Its part in the browser is
 **`LayoutPicture`** (`layout-picture.tsx`, client), which follows a preview
 ([Style variants](style-variants.md)).
+
+**`PlaceLayout`** (`place-layout.tsx`) stands on every page of a folder or a
+bundle. When the bundle or the folder has a layout of its own, it keeps
+that layout on the way from page to page, through `PlaceStyle`
+([Accounts and settings](accounts-and-settings.md)). It shows nothing itself.
 
 **`AuthStage`** (`auth-stage.tsx`) puts the form for signing in, signing
 up or a password as a card on the picture of the layout, with a link to

@@ -19,6 +19,7 @@ import {
   STATUS_PATH,
   STYLE_PATHS,
   signInPath,
+  styleScriptAddress,
 } from "@okfmono/okf-next/paths";
 import { currentPersonalStyle } from "@okfmono/okf-next/personal-style";
 import { currentVisitor } from "@okfmono/okf-next/session";
@@ -27,6 +28,7 @@ import { HeaderSearch } from "../components/header-search";
 import { LanguageSwitch } from "../components/language-switch";
 import { LayoutImage } from "../components/layout-image";
 import { getTexts } from "../i18n/server";
+import { placeLayout } from "../lib/applied-layout";
 import { extensionActive, featureActive } from "../lib/extensions";
 import { ensureInstance } from "../lib/instance";
 import { SETTINGS_PATH } from "../lib/addresses";
@@ -76,7 +78,13 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Layout({ children }: { children: ReactNode }) {
   await ensureInstance();
   const { locale, t } = await getTexts();
-  const shell = appliedShellTexts(await shellDefaults(locale), await currentPersonalStyle());
+  // A bundle or its folder may have a layout, which comes before the visitor's own choice.
+  const place = await placeLayout();
+  const shell = appliedShellTexts(
+    await shellDefaults(locale),
+    await currentPersonalStyle(),
+    place,
+  );
   // Who is signed in decides the items of the menu; the browser marks the current one.
   // A guest reads the comments and chooses a layout only when the admin allows it.
   const who = await currentVisitor();
@@ -89,7 +97,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
     // must not take its attributes for a mismatch.
     <html lang={locale} suppressHydrationWarning>
       <head>
-        <script src={STYLE_PATHS.script} />
+        <script src={styleScriptAddress(place)} />
       </head>
       <body className="flex min-h-screen flex-col bg-okf-canvas text-okf-text antialiased">
         <a

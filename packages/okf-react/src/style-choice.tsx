@@ -19,6 +19,7 @@ import {
   choosePersonalStyle,
   chooseStyle,
   forgetCustom,
+  rememberGeneral,
   rememberCustom,
   rememberShipped,
   setShellDefaults,
@@ -350,6 +351,7 @@ export function StyleChoice({
           // switched the choice already, here it is only shown.
           if (live === c.id) {
             setLive(c.base);
+            if (!mine || mine === c.id) rememberGeneral(c.base);
             select(c.base);
           }
           setToDelete(null);

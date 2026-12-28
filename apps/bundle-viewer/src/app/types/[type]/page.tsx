@@ -6,6 +6,7 @@ import { format } from "@okfmono/okf-react/i18n";
 import { Paging } from "@okfmono/okf-react/search-results";
 import { TaggedPages } from "@okfmono/okf-react/tags";
 import { NotConfiguredNotice } from "../../../components/notices";
+import { PlaceLayout } from "../../../components/place-layout";
 import { getTexts } from "../../../i18n/server";
 import { typeAddress } from "../../../lib/addresses";
 import { loadLibrary } from "../../../lib/load";
@@ -45,6 +46,7 @@ export default async function TypePage({ params, searchParams }: Props) {
   const heading = format(t.tags.typeLink, { type });
   return (
     <section className="mx-auto max-w-3xl px-4 py-10">
+      <PlaceLayout />
       <p className="text-sm">
         <Link href={`/types${scope.query}`} className="text-okf-accent hover:underline">
           {t.types.all}

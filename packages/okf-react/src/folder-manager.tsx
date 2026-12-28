@@ -1,11 +1,12 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { format } from "./i18n";
 import type { OkfLabels } from "./labels-en";
 
 /**
  * The forms with which the admin keeps the folders of a library: a new
- * folder; per folder its name, its description, its place, its cover image, its bundles,
+ * folder; per folder its name, its description, its place, its cover image, its layout, its bundles,
  * the bundles that left the library, and deleting it. Every form calls a
  * server action of the application in the shape of `useActionState` and
  * sends the id of the folder in the field `id`; what is shown comes from
@@ -288,6 +289,66 @@ export function ImageForm({
         </form>
       )}
     </div>
+  );
+}
+
+/**
+ * The layout of a folder, for its page and everything in its bundles.
+ * Without a choice the folder above decides, then the general layout.
+ */
+export function LayoutForm({
+  id,
+  layout,
+  layouts,
+  inherited,
+  action,
+  t,
+}: {
+  id: string;
+  /** The identifier the folder names, or null. */
+  layout: string | null;
+  /** The layouts to choose from. */
+  layouts: { id: string; name: string }[];
+  /** The name of the layout a folder above gives, or null. */
+  inherited: string | null;
+  action: FolderAction;
+} & T) {
+  const F = t.folderSettings;
+  const [state, submit, busy] = useActionState<FolderState, FormData>(action, null);
+  const gone = layout !== null && !layouts.some((l) => l.id === layout);
+  return (
+    <form action={submit} aria-label={F.layout} className="okf-form">
+      <Id id={id} />
+      <label className="okf-field">
+        <span className="okf-field__label">{F.layout}</span>
+        <select
+          key={layout ?? ""}
+          name="layout"
+          defaultValue={layout ?? ""}
+          aria-describedby="folder-layout-hint"
+          className="okf-input"
+        >
+          <option value="">
+            {inherited ? format(F.layoutInherited, { name: inherited }) : F.layoutGeneral}
+          </option>
+          {gone && <option value={layout}>{format(F.layoutGone, { id: layout })}</option>}
+          {layouts.map((l) => (
+            <option key={l.id} value={l.id}>
+              {l.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <p id="folder-layout-hint" className="okf-field__hint">
+        {F.layoutHint}
+      </p>
+      <div className="okf-row-actions">
+        <button type="submit" disabled={busy} className="okf-button">
+          {F.saveLayout}
+        </button>
+      </div>
+      <Message state={state} />
+    </form>
   );
 }
 

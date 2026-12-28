@@ -3,7 +3,7 @@ type: Guide
 title: Preparing a bundle
 description: What the viewer reads from your files, from the label of the cover page to images and links.
 tags: [bundle, front-matter, images, links]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T10:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:55:00Z" }
 ---
 
 # A bundle that shows well
@@ -45,6 +45,29 @@ address, such as `/bundles/coffee-corner`. Lowercase letters, digits and
 hyphens make clean addresses. A zip file gives its name without `.zip`.
 Choose the name before you share links, because a new name changes
 every address.
+
+# A layout for the bundle
+
+A bundle can name the [layout](../running/layout.md) it wants to be shown
+in, with one key on its cover page.
+
+```yaml
+x-okf-viewer-layout: rhino
+```
+
+The value is the identifier of a layout, such as `okf`, `playful`, `rhino`
+or `cortex`, or the name of a variant the admin made. The bundle only names
+the layout and brings none along. A viewer that does not have it shows the
+bundle as it would without the key.
+
+Several layouts can meet at one bundle. The first of these that exists
+applies:
+
+1. the one the bundle names, unless the admin has
+   [switched that off](../running/extensions.md)
+2. the one of its [folder](../running/folders.md#a-layout-for-a-folder)
+3. the one the reader chose
+4. the general one
 
 # Folders and their index
 

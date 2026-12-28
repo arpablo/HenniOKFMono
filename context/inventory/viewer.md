@@ -8,7 +8,7 @@
 | `src/lib/instance.ts` | the accounts in the data directory: `ensureInstance`, `FALLBACK_URL` |
 | `src/lib/library-file.ts` | the library file, with `unusable` when it cannot be taken as a whole: `LibraryFile`, `parseLibraryFile` |
 | `src/lib/folders.ts` | folders: `FOLDER_LIMITS`, `Folder`, `outlineFolders`, `checkFolders`, `FolderTree`, `wayText`, `flat` |
-| `src/lib/folder-store.ts` | the folders of `library.json` as the admin changes them, and the uploaded cover images: `FolderRejected`, `FOLDER_IMAGES`, `FOLDER_IMAGE_BYTES`, `storedFolders`, `createFolder`, `renameFolder`, `describeFolder`, `moveFolder`, `setFolderBundles`, `removeFolderBundle`, `setFolderImage`, `removeFolderImage`, `deleteFolder`, `TITLE_LENGTH`, `setLibraryTitle` |
+| `src/lib/folder-store.ts` | the folders of `library.json` as the admin changes them, and the uploaded cover images: `FolderRejected`, `FOLDER_IMAGES`, `FOLDER_IMAGE_BYTES`, `storedFolders`, `createFolder`, `renameFolder`, `describeFolder`, `setFolderLayout`, `moveFolder`, `setFolderBundles`, `removeFolderBundle`, `setFolderImage`, `removeFolderImage`, `deleteFolder`, `TITLE_LENGTH`, `setLibraryTitle` |
 | `src/lib/library.ts` | the library and its index: `FolderImage`, `ReadRun`, `LibraryState`, `WAIT_MS`, `RETAIN_MS`, `configureReading`, `currentLibrary`, `readNow`, `readSources`, `readChange`, `buildingSince`, `resetLibrary` |
 | `src/lib/build-id.ts` | what names the build of the application, for the reuse of the index: `buildId` |
 | `src/lib/index-builder.ts` | the build of the index in a worker thread: `IndexBuild`, `IndexBuilder`, `buildInWorker` |
@@ -27,7 +27,7 @@
 | `src/lib/visits.ts`, `src/lib/visit-page.ts`, `src/app/api/visit/route.ts` | the daily counter in `visits.json`: `countVisit`, `visitSummary`, `isBot`, `VISITS_FILE`, `KEPT_DAYS`; `VISIT_PAGES`, `VISIT_PATH`, `FIRST_COOKIE` |
 | `src/components/count-visit.tsx`, `src/components/visit-table.tsx` | `CountVisit` reports an opened page, `VisitTable` shows the days on `/status` |
 | `test/visits.test.ts`, `e2e/visits.spec.ts` | the counter, its days and limits; the reports of a guest, an account and a new browser |
-| `src/proxy.ts` | rewrites legacy plugin files and handles the first visit: `proxy` leads `/` to `/welcome` once and sets `okf-welcome` and `okf-first`; `isPageRequest`, `config` |
+| `src/proxy.ts` | hands every page its address, rewrites legacy plugin files and handles the first visit: `proxy` leads `/` to `/welcome` once and sets `okf-welcome` and `okf-first`; `isPageRequest`, `config` |
 | `src/lib/connect-guide.ts`, `src/app/connect.md/route.ts` | the instructions with which a language model connects itself to the viewer: `CONNECT_PATH`, `SERVER_NAME`, `connectPrompt`, `connectGuide` |
 | `src/lib/install-guide.ts`, `src/app/install.md/route.ts` | the instructions with which a language model installs a viewer: `INSTALL_PATH`, `REPOSITORY`, `IMAGE`, `installPrompt`, `installGuide` |
 | `src/lib/dev-origins.ts` | the hosts that may use the development server besides `localhost`: `devOrigins` |
@@ -87,7 +87,9 @@
 | `src/components/language-switch.tsx`, `notices.tsx` | `LanguageSwitch`; `NotConfiguredNotice`, `EmptyNotice` |
 | `src/app/` | `layout`, `page` (start), `folders/[id]`, `bundles/[slug]` (the start page of a bundle) with `read/[[...route]]`, `graph`, `tags` with `[tag]`, `types` with `[type]`, `search`, `about`, `welcome` with `welcome.css`, `not-found`, `actions`, `media/[slug]/[...path]/route`, `folder-image/[id]/route`, `api/graph/route`, `api/search/route`, `api/comments/route`, `api/comments/[id]/route`, `globals.css`; `account-actions`, `sign-in`, `account`, `users`, `favorites`, `comments`, `api/auth/[...all]/route`, `mcp/route`; `settings/styles` with `customize`, `style.js/route`, `api/style/route`, `api/styles/route`, `api/styles/[id]/route`; `llms.txt/route`, `agents.md/route`, `openapi.json/route`; `status`; `sync/route`; `settings/sources` with `actions`; `settings/folders` with `[id]` and `actions`; `settings/viewer` with `actions` (guests and extensions); `settings/visibility` with `actions`; `layout` (the own style variant), `api/style/personal/route` |
 | `src/components/layout-image.tsx`, `layout-picture.tsx` | `LayoutImage`, the picture of the layout for a place; `LayoutPicture`, its part in the browser, which follows `data-style` (client) |
-| `src/lib/applied-layout.ts` | the pictures of a place in every layout and the layout that applies: `picturesOf`, `PlacedPicture`, `PlacedPictures`, `appliedLayout` |
+| `src/lib/applied-layout.ts` | the pictures of a place in every layout and the layout that applies: `picturesOf`, `PlacedPicture`, `PlacedPictures`, `appliedLayout`; `placeLayout`, the layout of the bundle or folder a request shows; `placesHaveLayouts` |
+| `src/lib/place.ts`, `place-header.ts`, `bundle-layout.ts` | which bundle or folder an address shows and which layout it has: `placeOf`, `layoutOfPlace`, `somePlaceHasLayout`; `ADDRESS_HEADER`; `BUNDLE_LAYOUT_KEY`, `bundleLayout` |
+| `src/components/place-layout.tsx` | `PlaceLayout`, which keeps that layout from page to page |
 | `src/lib/layout-files.ts` | `LAYOUT_FILES`, the imports of every manifest and picture under `layouts/`, written by `npm run layouts` (`scripts/layout-files.ts`, `layoutFiles`) |
 | `scripts/manual-screenshots.mjs` | the screenshots of `manuals/okf-viewer-documentation` and every one of the articles `manuals/introducing-okf-viewer` (`npm run screenshots`) |
 | `scripts/component-screenshots.mjs` | the pictures of the components in `manuals/okf-ui-components/images/components/`, each in OKF and in Playground (`npm run screenshots:components`) |
