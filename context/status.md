@@ -65,6 +65,7 @@ topic, and its row at the top of the list below.
 | Date | Entry | File |
 | --- | --- | --- |
 | 2026-12-28 | Three views in Page details | [reading](status/reading.md) |
+| 2026-12-28 | a switch for the reader for maps | [application](status/application.md) |
 | 2026-12-27 | Page details stay as they were | [reading](status/reading.md) |
 | 2026-12-27 | a switch for the pictures inside SVG files | [application](status/application.md) |
 | 2026-12-27 | switches for ratings and related pages | [application](status/application.md) |

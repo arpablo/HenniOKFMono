@@ -33,8 +33,8 @@ test.describe("as an admin", () => {
     await expect(page).toHaveURL(new RegExp(`${EXTENSIONS}$`));
     await expect(page.locator("h1")).toHaveText("Viewer Configuration");
     await expect(page.locator("#extensions-title")).toHaveText("Extensions");
-    await expect(page.locator("[data-extension]")).toHaveCount(8);
-    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(8);
+    await expect(page.locator("[data-extension]")).toHaveCount(9);
+    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(9);
     await accessible(page);
     expect((await page.request.get("/plugins")).status()).toBe(200);
     expect(await (await page.request.get("/llms.txt")).text()).toContain("/plugins/install.md");
@@ -42,7 +42,7 @@ test.describe("as an admin", () => {
     await page.getByRole("switch", { name: "Skills and plugins" }).click();
     const skills = page.locator('[data-extension="skills"]');
     await expect(skills).toHaveAttribute("data-on", "0");
-    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(7);
+    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(8);
     expect((await page.request.get("/plugins")).status()).toBe(404);
     expect((await page.request.get("/plugins/install.md")).status()).toBe(404);
     expect(await (await page.request.get("/llms.txt")).text()).not.toContain("plugins");
@@ -179,11 +179,11 @@ test.describe("as an admin", () => {
 
   test("switches the maps off and on again", async ({ page }) => {
     await page.goto(EXTENSIONS);
-    await page.getByRole("switch", { name: "Maps" }).click();
+    await page.getByRole("switch", { name: "Maps", exact: true }).click();
     await expect(page.locator('[data-extension="maps"]')).toHaveAttribute("data-on", "0");
-    await page.getByRole("switch", { name: "Maps" }).click();
+    await page.getByRole("switch", { name: "Maps", exact: true }).click();
     await expect(page.locator('[data-extension="maps"]')).toHaveAttribute("data-on", "1");
-    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(8);
+    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(9);
   });
 
   test("takes the stars and the favorites away while the ratings are off", async ({ page }) => {
@@ -207,6 +207,33 @@ test.describe("as an admin", () => {
     await page.goto(PAGE);
     await expect(page.locator(".okf-rating")).toHaveCount(1);
     expect((await page.request.get("/favorites")).status()).toBe(200);
+  });
+
+  test("takes the reader of the maps away while it is off, not the maps", async ({ page }) => {
+    const READER = "/bundles/garden-guide/reader/first-spring";
+    const ALONG = "/bundles/garden-guide/read/mowing?map=first-spring";
+    const row = page.locator('[data-extension="reader"]');
+    const links = page.locator(`a[href^="${READER}"]`);
+    await page.goto(ALONG);
+    await expect(links).toHaveCount(1);
+
+    await page.goto(EXTENSIONS);
+    await page.getByRole("switch", { name: "Reader for maps" }).click();
+    await expect(row).toHaveAttribute("data-on", "0");
+    expect((await page.request.get(READER)).status()).toBe(404);
+    await page.goto(ALONG);
+    await expect(page.locator("[data-comment-body]")).toBeVisible();
+    await expect(links).toHaveCount(0);
+    await page.goto("/bundles/garden-guide");
+    await expect(page.locator("[data-bundle-map]").first()).toBeVisible();
+    await expect(links).toHaveCount(0);
+
+    await page.goto(EXTENSIONS);
+    await page.getByRole("switch", { name: "Reader for maps" }).click();
+    await expect(row).toHaveAttribute("data-on", "1");
+    expect((await page.request.get(READER)).status()).toBe(200);
+    await page.goto("/bundles/garden-guide");
+    await expect(links).toHaveCount(1);
   });
 
   test("shows the picture inside an SVG opened on its own only while that is on", async ({
@@ -241,10 +268,10 @@ test.describe("as an admin", () => {
     await page.goto(EXTENSIONS);
     const section = page.locator("#extensions");
     const maps = section.locator('[data-extension="maps"]');
-    await expect(section).toContainText("8 of 8 on");
+    await expect(section).toContainText("9 of 9 on");
     const text = maps.getByText("A page of the type OKF-Map");
     await expect(text).toBeHidden();
-    await maps.getByRole("button", { name: "About Maps" }).click();
+    await maps.getByRole("button", { name: "About Maps", exact: true }).click();
     await expect(text).toBeVisible();
     await section.getByRole("button", { name: "About Extensions" }).click();
     await expect(section.getByText("What this viewer does beyond plain OKF.")).toBeVisible();

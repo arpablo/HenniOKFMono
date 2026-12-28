@@ -31,7 +31,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * The reader of a map (a concept of the type `OKF-Map`): its outline fills the
  * page, and each concept opens and closes in its place. The title of the map
  * is the first heading, the entries and the headings inside the concepts
- * follow by their depth. 404 while the extension `maps` is off.
+ * follow by their depth. 404 while the extension `maps` or the feature
+ * `reader` is off.
  */
 export default async function MapReaderPage({ params }: Props) {
   const { locale, t } = await getTexts();

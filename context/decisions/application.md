@@ -80,6 +80,8 @@ The rules for entries and the list of all of them are in
      An SVG file opened on its own showed no photo it holds, since the
      policy of `/media` blocked it. The user wants it shown, with a switch
      and a short text on why one may switch it off. Determination LK.
+168. **The reader for maps can be switched off** (2026-12-28). The user
+     wants the reader as a feature the admin configures. Determination LM.
 
 ## Determined by Claude, confirmed
 
@@ -313,3 +315,7 @@ On 2026-12-08, confirmed with decision 47:
   every address stay blocked in both cases. Since a browser keeps the policy
   with the file, an SVG is no longer kept for a year: the browser asks
   each time, and an `ETag` with the policy in it spares the download.
+- **LM. How the reader for maps is switched** (2026-12-28, unconfirmed).
+  Decision 168. The feature `reader` is on by default and needs the
+  extension `maps` as well. While it is off, both links into the reader are
+  gone and its address answers 404. The maps stay as contents.
