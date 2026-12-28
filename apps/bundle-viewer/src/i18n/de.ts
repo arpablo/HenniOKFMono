@@ -179,6 +179,7 @@ export const de: Texts = {
       ratings: "Bewertungen",
       related: "Verwandte Seiten",
       "svg-images": "Bilder in SVG-Dateien",
+      reader: "Reader für Maps",
     },
     texts: {
       maps: "Eine Seite vom Typ OKF-Map gibt den Seiten ihres Bundles eine andere Ordnung als die Ordner. Der Viewer bietet sie als Inhaltsverzeichnis an.",
@@ -195,6 +196,8 @@ export const de: Texts = {
         "Bis zu drei Seiten desselben Bundles mit ähnlicher Bedeutung, unter dem Text einer Seite und für Agenten über MCP. Sie brauchen die semantische Suche, die die Einstellung OKF_EMBEDDING_MODEL einschaltet.",
       "svg-images":
         "Eine SVG-Datei kann ein Foto enthalten, über dem Linien und Nummern liegen. Damit erscheint das Foto auch, wenn jemand die Datei einzeln öffnet. Auf den Seiten eines Bundles ist es immer zu sehen. Ausschalten ist strenger und sinnvoll, wenn Bundles von Unbekannten kommen: Die Datei öffnet sich unter der Adresse dieses Viewers, ein Bild darin könnte also wie eine seiner Seiten wirken. Skripte und fremde Server bleiben in beiden Fällen gesperrt.",
+      reader:
+        "Zeigt eine ganze Map als einen Text, dessen Concepts sich an Ort und Stelle auf- und zuklappen lassen, zu öffnen über „Im Reader lesen“. Er braucht die Erweiterung Maps.",
     },
   },
   setup: {

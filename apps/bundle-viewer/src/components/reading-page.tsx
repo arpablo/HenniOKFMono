@@ -76,6 +76,7 @@ import {
   pageAddress,
   readerAddress,
 } from "../lib/addresses";
+import { featureActive } from "../lib/extensions";
 import type { Folder } from "../lib/folders";
 import { readerEntries } from "../lib/map-reader";
 import { flatEntries } from "../lib/reader-entries";
@@ -163,17 +164,18 @@ export function ReadingPage({
   const own = maps.find((m) => m.pageId === page.pageId);
   // The same place in the reader of the map; the page of a map opens its whole outline.
   const readerMap = chosen ?? own;
-  const inReader = readerMap
-    ? readerAddress(
-        slug,
-        readerMap.route,
-        chosen
-          ? flatEntries(readerEntries(prepared.view, chosen)).find(
-              (e) => e.leadsTo === page.pageId,
-            )?.id
-          : null,
-      )
-    : null;
+  const inReader =
+    readerMap && featureActive("reader")
+      ? readerAddress(
+          slug,
+          readerMap.route,
+          chosen
+            ? flatEntries(readerEntries(prepared.view, chosen)).find(
+                (e) => e.leadsTo === page.pageId,
+              )?.id
+            : null,
+        )
+      : null;
   const view = chosen
     ? readAlong(prepared.view, tree, query)
     : own

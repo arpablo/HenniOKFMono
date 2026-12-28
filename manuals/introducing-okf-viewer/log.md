@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-28
+* **Update**: the screenshot of Viewer Configuration in [part 6](beyond-plain-okf.md) shows the switch for the reader for maps.
+
 ## 2026-12-27
 
 * **Update**: the screenshot of Viewer Configuration in [part 6](beyond-plain-okf.md) shows the switch for the pictures inside SVG files.
