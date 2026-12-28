@@ -50,14 +50,14 @@ const HAZARDS = "safety/hazards";
 export const QUESTIONS: Question[] = [
   ...of("en", "words", [
     ["descaling", FINA, [`${CARE}/descaling`]],
-    ["api key", DOCS, ["admins/accounts-and-keys", "agents/connecting"]],
+    ["api key", DOCS, ["running/agent-access", "agents/connecting"]],
     [
       "gross margin",
       ACME,
       ["metrics/gross-margin", "computations/gross-margin-period", "policies/margin-standard"],
     ],
     ["accepted answer rate", STACK, ["references/metrics/accepted_answer_rate"], "held"],
-    ["restore backup", DOCS, ["getting-started/updates-and-backups"], "held"],
+    ["restore backup", DOCS, ["running/backup"], "held"],
   ]),
   ...of("de", "words", [
     ["Wasserhärte", FINA_DE, ["setup/determining-the-water-hardness"]],
@@ -69,9 +69,9 @@ export const QUESTIONS: Question[] = [
   ...of("en", "inflected", [
     ["descaled", FINA, [`${CARE}/descaling`]],
     ["cleaned daily", FINA, [`${CARE}/daily-cleaning`, `${CARE}/care-schedule`]],
-    ["restoring backups", DOCS, ["getting-started/updates-and-backups"]],
+    ["restoring backups", DOCS, ["running/backup"]],
     ["frothed milk", FINA, ["operation/frothing-milk"], "held"],
-    ["rated pages", DOCS, ["users/ratings-and-favorites"], "held"],
+    ["rated pages", DOCS, ["taking-part/ratings-and-favorites"], "held"],
   ]),
   ...of("de", "inflected", [
     ["entkalkt", FINA_DE, [`${CARE}/descaling`]],
@@ -88,8 +88,8 @@ export const QUESTIONS: Question[] = [
   ...of("en", "misspelled", [
     ["desclaing", FINA, [`${CARE}/descaling`]],
     ["gaskit replacement", FINA, [`${CARE}/replacing-the-gasket-and-shower-screen`]],
-    ["visiblity of bundles", DOCS, ["admins/who-sees-what"]],
-    ["forgotten pasword", DOCS, ["users/account", "admins/accounts-and-keys"], "held"],
+    ["visiblity of bundles", DOCS, ["running/who-sees-what"]],
+    ["forgotten pasword", DOCS, ["taking-part/account", "running/accounts"], "held"],
     ["temprature setting", FINA, ["operation/settings"], "held"],
   ]),
   ...of("de", "misspelled", [
@@ -107,9 +107,9 @@ export const QUESTIONS: Question[] = [
   ...of("en", "synonym", [
     ["limescale removal", FINA, [`${CARE}/descaling`]],
     ["throw away old machine", FINA, ["appendix/disposal"]],
-    ["login", DOCS, ["users/account"]],
+    ["login", DOCS, ["taking-part/account"]],
     ["repair service contact", FINA, ["appendix/customer-service-and-spare-parts"], "held"],
-    ["safety warnings", DOCS, ["guests/hazards"], "held"],
+    ["safety warnings", DOCS, ["reading/hazards"], "held"],
   ]),
   ...of("de", "synonym", [
     ["Kalk entfernen", FINA_DE, [`${CARE}/descaling`]],
@@ -132,7 +132,7 @@ export const QUESTIONS: Question[] = [
     [
       "How do I connect Claude Code to the viewer?",
       DOCS,
-      ["agents/connecting", "publishing/agents-and-plugins"],
+      ["agents/connecting", "running/agent-access"],
     ],
     [
       "Can I use vinegar to descale the machine?",
@@ -140,7 +140,12 @@ export const QUESTIONS: Question[] = [
       [`${HAZARDS}/damage-from-the-wrong-descaler`, `${CARE}/descaling`],
       "held",
     ],
-    ["Which variables do I set to send e-mail?", DOCS, ["getting-started/settings"], "held"],
+    [
+      "Which variables do I set to send e-mail?",
+      DOCS,
+      ["running/sign-up", "reference/settings"],
+      "held",
+    ],
   ]),
   ...of("de", "question", [
     [
@@ -172,15 +177,15 @@ export const QUESTIONS: Question[] = [
     ],
   ]),
   ...of("de", "cross-language", [
-    ["Passwort vergessen", DOCS, ["users/account", "admins/accounts-and-keys"]],
-    ["Datensicherung wiederherstellen", DOCS, ["getting-started/updates-and-backups"]],
+    ["Passwort vergessen", DOCS, ["taking-part/account", "running/accounts"]],
+    ["Datensicherung wiederherstellen", DOCS, ["running/backup"]],
     [
       "Umsatz eines Geschäftsjahres",
       ACME,
       ["computations/revenue-ytd", "metrics/revenue", "policies/revenue-recognition"],
     ],
-    ["Kommentar beantworten", DOCS, ["users/comments", "admins/comments"], "held"],
-    ["Wer darf welche Bundles sehen?", DOCS, ["admins/who-sees-what"], "held"],
+    ["Kommentar beantworten", DOCS, ["taking-part/comments", "running/comments"], "held"],
+    ["Wer darf welche Bundles sehen?", DOCS, ["running/who-sees-what"], "held"],
   ]),
   ...of("en", "cross-language", [
     ["descaling", FINA_DE, [`${CARE}/descaling`]],

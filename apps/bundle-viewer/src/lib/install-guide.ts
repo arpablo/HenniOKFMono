@@ -178,7 +178,8 @@ and whether guests read comments or choose a look are set in the browser
 later.
 
 If the viewer should be reachable from the internet, use Docker on a server
-and follow \`INSTALL.md\` of the repository instead.
+and follow \`manuals/okf-viewer-documentation/installing/server.md\` of the
+repository instead.
 
 # Step 3: fetch and install
 
@@ -279,7 +280,7 @@ brings it up:
 | a check against bots in front of signing up | \`OKF_CAPTCHA\`, \`OKF_CAPTCHA_SITE_KEY\` and \`OKF_CAPTCHA_SECRET=\` |
 | other limits per minute, such as for busy agents | \`OKF_MCP_LIMIT\` and the other limits |
 
-\`manuals/okf-viewer-documentation/getting-started/settings.md\` in the
+\`manuals/okf-viewer-documentation/reference/settings.md\` in the
 installation describes every one.
 
 \`OKF_EXTENSIONS\` and \`OKF_STYLE\` apply until the admin chooses in the

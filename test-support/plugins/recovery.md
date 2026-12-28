@@ -56,4 +56,4 @@ improve latency. Repeat with representative sizes and other VPS workloads.
   matching tags. JSON and Markdown returned their current content.
   With Skills off the archive returned 404 and the reading page returned 200.
 
-See [operator steps](../../INSTALL.md#approving-plugins).
+See [operator steps](../../manuals/okf-viewer-documentation/running/approving-plugins.md).

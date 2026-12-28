@@ -1,7 +1,7 @@
 ---
 okf_version: "0.3"
 title: OKF Viewer Documentation
-description: Everything about using and running the OKF Viewer, ordered by who you are. Getting started with the installation, then guests, signed-in users, agents and admins, and a guide for people who publish their bundles.
+description: Everything about using and running the OKF Viewer, as three manuals over the same pages. Up and Running for the start, the User Manual for readers and authors, the Admin Handbook for whoever runs a viewer.
 license: Apache-2.0
 ---
 
@@ -11,36 +11,29 @@ license: Apache-2.0
 
 Welcome! This is the documentation of the **OKF Viewer**, the web
 application that shows bundles in the [Open Knowledge Format](https://okf.md)
-as a website for people and serves them to AI agents.
+as a website for people and serves them to AI agents. You may be reading it
+in the viewer itself, since it is a bundle like any other.
 
-You are reading it in the viewer itself, and it is a bundle like any
-other. So while you learn about the viewer, you are already using it.
+# Three manuals
 
-# Where to start
+Every topic is described once, on a page of its own. Three
+[maps](reading/maps.md) put these pages in order for three kinds of readers.
+Follow one of them page by page, or open it as one long text.
 
-Find your row and skip the rest. Every folder stands on its own.
+* [Up and Running](up-and-running.md) - The shortest way from nothing to a bundle of your own in the viewer, in ten pages.
+* [User Manual](user-manual.md) - For everyone who reads, comments, connects an AI agent or writes bundles.
+* [Admin Handbook](admin-handbook.md) - For everyone who runs a viewer, from the installation to updates and backups.
 
-| You are | You want to | Read |
-| --- | --- | --- |
-| new to all of this | know what the viewer is, install it and become its admin | [Getting started](getting-started/index.md) |
-| a **guest** | read, search and look around without an account | [Guests](guests/index.md) |
-| a **signed-in user** | also comment, rate and keep your account | [Users](users/index.md) |
-| an **agent**, or the person connecting one | read and comment over MCP | [Agents](agents/index.md) |
-| an **admin** | run the viewer, its accounts, bundles, folders and look | [Admins](admins/index.md) |
-| a **publisher** | bring your own bundles to readers | [Publishing](publishing/index.md) |
+# All pages by topic
 
-Words you do not know are in the [glossary](glossary.md). The story of
-how the viewer came about is in the bundle **Introducing the OKF Viewer**.
+* [Basics](basics/index.md) - What the viewer is, what OKF means in plain words, and who may do what.
+* [Reading](reading/index.md) - Finding and reading pages, and what some bundles add, such as maps and safety messages.
+* [Taking part](taking-part/index.md) - What a signed-in reader can do, from the account to comments and ratings.
+* [Agents](agents/index.md) - Reading with an AI agent over MCP, and the skills of a bundle as plugins.
+* [Writing](writing/index.md) - Making a bundle, from the first two files to maps, hazards and embeds.
+* [Installing](installing/index.md) - Every way to run the viewer, the first admin, the start configuration and the checklist before you share.
+* [Running](running/index.md) - What an admin does once the viewer runs, from sources and accounts to updates and backups.
+* [Reference](reference/index.md) - Every setting, every file the viewer keeps, and every special word.
 
-# Folders
-
-* [Getting started](getting-started/index.md) - What the viewer is, OKF in plain words, the installation with npm or Docker, the first admin, the start configuration, the settings, updates and backups.
-* [Guests](guests/index.md) - Reading, searching, tags, types and the graph, trust and lifecycle, maps, hazards, embeds and concepts with an id. No account needed.
-* [Users](users/index.md) - Your account, commenting, ratings and favorites, and a layout of your own.
-* [Agents](agents/index.md) - Connecting an agent over MCP, its tools, its working rules, the semantic search, and the skills of a bundle as plugins.
-* [Admins](admins/index.md) - Accounts and API keys, sources, folders, who sees what, comments, extensions, layout, status and troubleshooting.
-* [Publishing](publishing/index.md) - The path from a bundle on your disk to readers on the web, with a comparison with Obsidian and a checklist.
-
-# Pages
-
-* [Glossary](glossary.md) - Every special word of this documentation, explained in one or two sentences.
+The story of how the viewer came about is in the bundle **Introducing the
+OKF Viewer**.

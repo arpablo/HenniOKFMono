@@ -59,7 +59,7 @@ function Toggle({ on, labelledBy }: { on: boolean; labelledBy: string }) {
 }
 
 /**
- * A section of switches that folds: its title, how many are on, an
+ * A section of settings that folds: its title, how many switches are on, an
  * explanation behind "?", and the rows. It starts open.
  */
 export function SwitchSection({
@@ -72,7 +72,8 @@ export function SwitchSection({
 }: {
   id: string;
   title: string;
-  count: string;
+  /** Left out where the rows are no switches. */
+  count?: string;
   help: string;
   helpLabel: string;
   children: ReactNode;
@@ -110,7 +111,7 @@ export function SwitchSection({
           controls={`${id}-help`}
           onClick={() => setExplained(!explained)}
         />
-        <span className="ml-auto text-sm text-okf-muted">{count}</span>
+        {count && <span className="ml-auto text-sm text-okf-muted">{count}</span>}
       </div>
       <p
         id={`${id}-help`}
@@ -204,6 +205,92 @@ export function SwitchRow({
             </Link>
           </p>
         )}
+      </div>
+    </li>
+  );
+}
+
+/** The button of a form with a number. */
+function SaveButton({ label }: { label: string }) {
+  const { pending } = useFormStatus();
+  return (
+    <button
+      type="submit"
+      aria-busy={pending}
+      onClick={(event) => pending && event.preventDefault()}
+      className="okf-button"
+    >
+      {label}
+    </button>
+  );
+}
+
+/** One number in a row: its name, an explanation behind "?", the field with its unit, and the button. */
+export function NumberRow({
+  name,
+  value,
+  max,
+  unit,
+  field,
+  help,
+  helpLabel,
+  save,
+  action,
+}: {
+  name: string;
+  value: number;
+  max: number;
+  unit: string;
+  /** The name of the field in the form. */
+  field: string;
+  /** The explanation, a paragraph each. */
+  help: string[];
+  helpLabel: string;
+  save: string;
+  action: (data: FormData) => Promise<void>;
+}) {
+  const id = useId();
+  const [explained, setExplained] = useState(false);
+  return (
+    <li data-setting={field} data-value={value} className="px-4 py-2.5">
+      <div className="flex flex-wrap items-center gap-3">
+        <h3 id={`${id}-name`} className="min-w-0 wrap-anywhere text-okf-ink">
+          {name}
+        </h3>
+        <HelpButton
+          label={helpLabel}
+          open={explained}
+          controls={`${id}-help`}
+          onClick={() => setExplained(!explained)}
+        />
+        <form action={action} className="ml-auto flex items-center gap-2">
+          <input
+            // A new value from the server replaces what stands in the field.
+            key={value}
+            type="number"
+            name={field}
+            defaultValue={value}
+            min={0}
+            max={max}
+            step={1}
+            required
+            aria-labelledby={`${id}-name ${id}-unit`}
+            className="okf-input max-w-24"
+          />
+          <span id={`${id}-unit`} className="text-sm text-okf-muted">
+            {unit}
+          </span>
+          <SaveButton label={save} />
+        </form>
+      </div>
+      <div
+        id={`${id}-help`}
+        hidden={!explained}
+        className="mt-2 space-y-2 text-sm leading-relaxed text-okf-text"
+      >
+        {help.map((text) => (
+          <p key={text}>{text}</p>
+        ))}
       </div>
     </li>
   );

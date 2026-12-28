@@ -165,6 +165,20 @@ export const en = {
     error: "That could not be saved. Nothing was changed.",
     none: "The library holds no bundle yet.",
   },
+  displaySettings: {
+    title: "Text",
+    text: "How the text of a page is shown. A change applies at once, for everyone.",
+    save: "Save",
+    iconHeight: {
+      name: "Icons in the line up to",
+      unit: "pixels high",
+      help: [
+        "Markdown only says where a picture stands, not whether it is an icon or a photo. That is why the viewer goes by the height. A picture up to this height that stands in a sentence or in a cell of a table stays in its line, no taller than the line. A taller one gets a line of its own.",
+        "A low value tears sentences with icons apart, and with 0 every picture gets a line of its own. A high value also shrinks photos to the height of a line when they stand right below a text without an empty line between. A click still shows those large.",
+        "A picture that stands alone in its paragraph is never affected. The default is 64.",
+      ],
+    },
+  },
   extensionSettings: {
     title: "Extensions",
     text: "What this viewer does beyond plain OKF. While an extension is off, its pages are ordinary concepts and none of its findings is reported. After a change the viewer reads the bundles again.",

@@ -2,7 +2,7 @@
 # put into the GitHub Container Registry of the owner of the repository as
 # ghcr.io/<owner>/okf-bundle-viewer with the tags latest, the short commit
 # and the date. A release starts it again, so that latest names the new
-# version. A VPS pulls it from there (INSTALL.md).
+# version. A VPS pulls it from there (installing/server.md of the documentation).
 #
 # The image of the converters, ghcr.io/<owner>/okf-converters, is made the
 # same way in a job of its own, for amd64 and arm64: it has no build step,

@@ -15,6 +15,7 @@ the OKF Viewer.
 * [OKF as a contract](contract.md) - What a producer promises when it hands over an OKF bundle, what the OKF Viewer adds on its side, and the two ways a converted bundle reaches the library.
 * [Tables as bundles](csv-tables.md) - How the converter for CSV files turns every row of a table into a page, with folders, links, maps and reviews taken from the columns.
 * [Obsidian vaults as bundles](obsidian-vaults.md) - What the converter for Obsidian makes of links, embeds, callouts and properties, how private notes stay out, and which parts of a vault it cannot convert.
+* [Compared with Obsidian](obsidian-compared.md) - What the OKF Viewer offers a publisher of OKF bundles that Obsidian and Obsidian Publish do not, where Obsidian is the better choice, and how both fit together.
 * [The control file](control-file.md) - The small JSON file beside a table or in a vault that tells a converter what the source means, with a short example for each question it answers.
 * [MCP for agents](mcp.md) - How an AI agent connects to the OKF Viewer over the Model Context Protocol with an API key of its own, and which tools it gets.
 * [The semantic search](semantic-search.md) - How the OKF Viewer lets agents and readers search by meaning with a small embedding model on its own server, and how an admin switches it on.

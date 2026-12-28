@@ -64,6 +64,8 @@ topic, and its row at the top of the list below.
 
 | Date | Entry | File |
 | --- | --- | --- |
+| 2026-12-28 | the documentation as three manuals | [documents](status/documents.md) |
+| 2026-12-28 | small images in a sentence stay in the line | [reading](status/reading.md) |
 | 2026-12-28 | Three views in Page details | [reading](status/reading.md) |
 | 2026-12-28 | a switch for the reader for maps | [application](status/application.md) |
 | 2026-12-27 | Page details stay as they were | [reading](status/reading.md) |

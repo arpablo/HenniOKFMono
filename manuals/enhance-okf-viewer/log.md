@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-28
+* **Update**: [Check it and bring it to your readers](create-an-individual-layout/check-and-publish.md) names the page of the documentation that describes an image of your own.
+
 ## 2026-12-27
 * **Update**: [Tiles, their pictures and frames](create-an-individual-layout/tiles-and-frames.md) names Playground alone as the layout with drawn covers.
 

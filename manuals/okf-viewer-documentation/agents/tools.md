@@ -1,9 +1,9 @@
 ---
 type: Guide
-title: The tools
+title: The MCP tools
 description: Every tool of the MCP server, for reading, images, concepts with an id, hazards, embeds and comments, with the resource and the skills.
 tags: [agents, mcp, tools, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-27T16:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T09:55:00Z" }
 ---
 
 # What the server offers
@@ -11,6 +11,20 @@ generated: { by: claude-code/2.1.353, at: "2026-12-27T16:30:00Z" }
 The MCP server of the OKF Viewer keeps its list of tools short on
 purpose. Small models choose better among a few strong tools, so each
 tool does a whole step. Here is every one of them.
+
+# How the search finds pages
+
+The tool `search` takes whole questions, also in other words than the page
+uses.
+
+1. **Any word.** When too few pages contain every word, pages that contain
+   some of the words follow. Small words such as "how" and "the" in
+   English and German do not count. The result names the mode, all-words
+   or any-word.
+2. **Meaning.** With the [semantic search](../running/semantic-search.md)
+   switched on, a small embedding model also finds passages close in
+   meaning, across languages. Reciprocal rank fusion merges both rankings,
+   and the result names the mode `hybrid`.
 
 # Reading
 
@@ -42,7 +56,7 @@ for one section, the `url` of the answer leads there too.
 
 # Related pages
 
-With the [semantic search](semantic-search.md) switched on, `read_page`
+With the [semantic search](../running/semantic-search.md) switched on, `read_page`
 names under `related` up to three pages of the same bundle that are close
 in meaning. They are the pages a reader sees below the text. Each has its
 route, title, description and `url`. Pages the text links to are left out,
@@ -50,7 +64,7 @@ because the answer names them under `linksTo`.
 
 The list is empty when no page is close enough, while the vectors are
 computed, and without the semantic search. The field is missing while the
-admin has the related pages [switched off](../admins/extensions.md).
+admin has the related pages [switched off](../running/extensions.md).
 
 # Images
 
@@ -121,7 +135,7 @@ that page and writes a comment on it there.
 So an API key does not only read: with `comment_on_page` and
 `reply_to_comment` the agent writes comments and replies, as its own
 account, and its name stands at them. It never changes a page.
-Archiving and reopening are left to an admin; no tool does them.
+Archiving and reopening are left to an admin. No tool does them.
 
 With `section` the comment stands at the heading of that section, where
 people see its speech bubble. The agent names the section by the id or the
@@ -143,4 +157,4 @@ comments.
 The skills of the approved plugins are there as well, without installing a
 plugin. The tool `read_skill` names every skill and the ways to take it.
 With `skill` it gives the instructions, and with `file` one of the
-references ([Skills over MCP](plugins.md#skills-over-mcp)).
+references ([Skills over MCP](installing-plugins.md#skills-over-mcp)).

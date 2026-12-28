@@ -14,6 +14,7 @@
 | `src/lib/index-builder.ts` | the build of the index in a worker thread: `IndexBuild`, `IndexBuilder`, `buildInWorker` |
 | `src/lib/index-worker.ts` | the code of that thread |
 | `src/lib/extensions.ts` | the extensions and the features of the viewer (ratings, related pages, pictures inside SVG files, the reader for maps) the admin left on, in `extensions.json` of the data directory: `FEATURE_IDS`, `FeatureId`, `SWITCH_IDS`, `SwitchId`, `SwitchSet`, `isFeatureId`, `ExtensionRejected`, `initialSwitches` (`OKF_EXTENSIONS`), `readSwitches`, `readExtensions`, `switchExtension`, `readExtensionsNow`, `extensionActive`, `featureActive`, `extensionsKey` |
+| `src/lib/display.ts` | how a text is shown, in `display.json` of the data directory: `MAX_ICON_HEIGHT`, `readIconHeight`, `setIconHeight`, `iconHeightNow` |
 | `src/lib/store.ts` | `library.json` in the data directory, its seed and its sources: `SourceRejected`, `SEED_NOTE`, `PREVIOUS_LIBRARY`, `seeded`, `writeWhole`, `readStoredText`, `storedSources`, `SourceInput`, `EditableKind`, `saveSource`, `deleteSource` |
 | `src/lib/one-bundle.ts` | the library of `OKF_BUNDLE`: `oneBundleLibrary` |
 | `src/lib/check-bundle.ts` | the findings of the bundles at a path without a viewer, through `@okfmono/okf-producer/check`: `checkBundles`, `checkReport` |
@@ -63,7 +64,7 @@
 | `src/components/tiles.tsx` | `folderExtent`, `contentsText`, `CoverPiece`, `pieceOf`, `Cover` (the image of a bundle, or its initials over the picture `bundle-tile` or a drawn ground), `FolderGrid`, `BundleGrid` (the tiles of the start page and of a folder page) |
 | `src/components/bundle-home.tsx` | `BundleHome`, the start page of a bundle: the path through its folders, the button that features it for the admin, the head beside the cover, the contents as chapters, maps, comments and plugins, and the column with its numbers, search and views |
 | `src/components/feature-toggle.tsx` | `FeatureToggle`, the button of the admin on the start page of a bundle that features it, or one of its maps, on the home page (client) |
-| `src/components/switch-section.tsx` | a section of toggles that folds, and a row with its explanation behind "?": `SwitchSection`, `SwitchRow` |
+| `src/components/switch-section.tsx` | a section of settings that folds, and a row with its explanation behind "?", with a toggle or a number: `SwitchSection`, `SwitchRow`, `NumberRow` |
 | `src/components/reading-page.tsx` | `ReadingPage` in `ReadingLayout`, with the bar of the bundle (its title leading to its start page, the choice of maps) and its folders above the contents, the type and the tags of a page under its title, one row with every action of the page, and a place for the comments |
 | `src/app/bundles/[slug]/reader/[...route]/{page,actions}.tsx` | the reader of a map and the action that fetches the texts of its concepts: `readConcepts` |
 | `src/components/map-reader.tsx` | `MapReader`, the outline of a map with concepts to open and close (client) |

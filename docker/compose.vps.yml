@@ -2,7 +2,7 @@
 # VPS with the Docker template and Traefik from its Docker Manager, or with
 # docker/compose.traefik.yml. Traefik takes the requests on port 443, fetches
 # the certificate and passes them to the container; port 3000 stays in the
-# Docker network. INSTALL.md describes every step.
+# Docker network. installing/server.md of the documentation describes every step.
 #
 #   cp docker/vps.env.example docker/.env      # then fill in the values
 #   docker compose -f docker/compose.vps.yml up -d

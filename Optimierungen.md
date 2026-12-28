@@ -85,7 +85,7 @@ What was built:
   a guest, a user, an agent and an admin see.
 - [The image check](docker/check-image.sh) hides a bundle, backs up,
   restores into a second container and asks for the bundle as a guest.
-- [The installation guide](INSTALL.md#backup-and-restore) says how to
+- [Backup and restore](manuals/okf-viewer-documentation/running/backup.md) says how to
   bring an older archive back without opening its bundles.
 
 What remains open:

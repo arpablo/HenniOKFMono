@@ -264,6 +264,25 @@ test.describe("as an admin", () => {
     expect(await middle()).toEqual([255, 0, 0]);
   });
 
+  test("keeps the height of an icon and refuses one that is too large", async ({ page }) => {
+    await page.goto(EXTENSIONS);
+    const row = page.locator('[data-setting="iconHeight"]');
+    const field = row.getByRole("spinbutton");
+    await expect(field).toHaveValue("64");
+    await row.getByRole("button", { name: /^About/ }).click();
+    await expect(row.getByText("The default is 64.")).toBeVisible();
+    await field.fill("32");
+    await row.getByRole("button", { name: "Save" }).click();
+    await expect(row).toHaveAttribute("data-value", "32");
+    await field.fill("5000");
+    await row.getByRole("button", { name: "Save" }).click();
+    await page.reload();
+    await expect(field).toHaveValue("32");
+    await field.fill("64");
+    await row.getByRole("button", { name: "Save" }).click();
+    await expect(row).toHaveAttribute("data-value", "64");
+  });
+
   test("folds a section and explains a switch behind the question mark", async ({ page }) => {
     await page.goto(EXTENSIONS);
     const section = page.locator("#extensions");

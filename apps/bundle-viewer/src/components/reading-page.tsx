@@ -1,3 +1,4 @@
+import { iconHeightNow } from "../lib/display";
 import { publishedList } from "../lib/published-plugins";
 import { shortTitle } from "../lib/short-title";
 import Link from "next/link";
@@ -234,6 +235,7 @@ export function ReadingPage({
       page.sources.filter((s) => s.joinable).map((s) => [s.anchor, s.label]),
     ),
     sanctionedLine: sanctioned,
+    iconHeight: iconHeightNow(),
     // A block `warning` is a safety message while the extension is on.
     warningBlocks: extensionOn("hazards"),
     embed:

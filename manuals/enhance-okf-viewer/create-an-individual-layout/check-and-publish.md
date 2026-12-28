@@ -3,7 +3,7 @@ type: Guide
 title: Check it and bring it to your readers
 description: Look at the right pages, commit the layout, build the image and choose the layout.
 tags: [layouts, testing, publishing, docker]
-generated: { by: claude-code/2.1.356, at: "2026-12-25T10:00:00Z" }
+generated: { by: claude-code/2.1.356, at: "2026-12-28T09:55:00Z" }
 ---
 
 # Look at the pages
@@ -52,15 +52,15 @@ server, in your clone with the layout, build your own:
 docker/build.sh -t okf-bundle-viewer
 ```
 
-Then enter it in `docker/.env` and start the viewer again as `INSTALL.md`
-describes:
+Then enter it in `docker/.env` and start the viewer again:
 
 ```bash
 OKF_IMAGE=okf-bundle-viewer
 OKF_PULL_POLICY=never
 ```
 
-`INSTALL.md` also says how the repository on GitHub builds the image for you.
+The page "Choosing how to run it" of the bundle **OKF Viewer Documentation**
+also says how the repository on GitHub builds the image for you.
 
 # Choose it
 
