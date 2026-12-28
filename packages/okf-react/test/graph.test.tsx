@@ -57,6 +57,12 @@ describe("the local graph and the image viewer before they open", () => {
     expect(out).not.toContain("okf-graph__canvas");
   });
 
+  it("filling a page, the local graph stands without the panel around it", () => {
+    const out = html(<LocalGraph src="/graph/demo?page=x" pageId="x" fill t={en} />);
+    expect(out).toMatch(/^<div class="okf-local-graph okf-local-graph--fill">/);
+    expect(out).toContain(en.graph.loading);
+  });
+
   it("the image viewer is an empty dialog", () => {
     const out = html(<ImageViewer t={en} />);
     expect(out).toBe('<dialog class="okf-image-viewer" aria-label="Image"></dialog>');

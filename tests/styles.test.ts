@@ -70,6 +70,7 @@ describe("the style sheet of the components", () => {
       '.okf-graph-swatch[data-slot="none"]',
       ".okf-graph-list__table",
       ".okf-local-graph__depth",
+      ".okf-graph-stage",
       "dialog.okf-image-viewer",
       ".okf-image-viewer__close",
       ".okf-tag-cloud__list",
