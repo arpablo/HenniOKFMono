@@ -17,7 +17,7 @@ import { useSyncExternalStore } from "react";
  * closes, and the panel closes again where it was not open before.
  */
 
-export type PagePanelView = "details" | "graph";
+export type PagePanelView = "details" | "graph" | "technical";
 
 export type PagePanelState = {
   /** The address the panel was opened at, or null. */
@@ -148,8 +148,9 @@ export function setPagePanelFold(name: string, open: boolean): void {
  * page to page. `placed` is where `restorePagePanelScroll` put the panel, which
  * on a short page is less far than the place to keep.
  */
-let scrolled: { part: string | null; past: number; top: number } | null = null;
-let placed: number | null = null;
+type Position = { part: string | null; past: number; top: number };
+const positions = new Map<string, Position>();
+const placed = new WeakMap<HTMLElement, number>();
 
 /** The parts of the details with their names, such as `okf-provenance`. */
 function partsOf(details: Element): { name: string | null; el: Element }[] {
@@ -159,33 +160,43 @@ function partsOf(details: Element): { name: string | null; el: Element }[] {
   }));
 }
 
+// The sticky heading and tab strip cover the top of the scroll area.
+function contentEdge(panel: HTMLElement) {
+  return (
+    panel.querySelector('[role="tablist"]')?.getBoundingClientRect().bottom ??
+    panel.getBoundingClientRect().top
+  );
+}
+
 export function keepPagePanelScroll(panel: HTMLElement, details: Element): void {
-  if (panel.scrollTop === placed) return;
-  placed = null;
+  if (panel.scrollTop === placed.get(panel)) return;
+  placed.delete(panel);
   if (panel.scrollTop === 0) {
-    scrolled = null;
+    positions.delete(details.id);
     return;
   }
-  const edge = panel.getBoundingClientRect().top;
+  const edge = contentEdge(panel);
   const part = partsOf(details).find((p) => p.el.getBoundingClientRect().bottom > edge);
-  scrolled = {
+  positions.set(details.id, {
     part: part?.name ?? null,
     past: part ? edge - part.el.getBoundingClientRect().top : 0,
     top: panel.scrollTop,
-  };
+  });
 }
 
 export function restorePagePanelScroll(panel: HTMLElement, details: Element): void {
-  if (!scrolled) return;
+  const scrolled = positions.get(details.id);
+  if (!scrolled) {
+    panel.scrollTop = 0;
+    placed.set(panel, 0);
+    return;
+  }
   const { part, past, top } = scrolled;
   const el = part === null ? null : partsOf(details).find((p) => p.name === part)?.el;
   panel.scrollTop = el
-    ? panel.scrollTop +
-      el.getBoundingClientRect().top -
-      panel.getBoundingClientRect().top +
-      past
+    ? panel.scrollTop + el.getBoundingClientRect().top - contentEdge(panel) + past
     : top;
-  placed = panel.scrollTop;
+  placed.set(panel, panel.scrollTop);
 }
 
 export function pinPagePanel(pinned: boolean): void {
@@ -204,7 +215,7 @@ export const PAGE_PANEL_SELECTOR = "[data-page-panel]";
 /**
  * Brings an element into view, such as a source a footnote points to or the
  * provenance a badge opens. Where it stands in the panel of the page, the
- * panel opens on "Details" first. `then` runs once it can be seen.
+ * panel opens on the corresponding view first. `then` runs once it can be seen.
  */
 export function revealElement(id: string, then?: (el: HTMLElement) => void): boolean {
   const el = document.getElementById(id);
@@ -218,7 +229,14 @@ export function revealElement(id: string, then?: (el: HTMLElement) => void): boo
     then?.(el);
   };
   if (panel) {
-    change({ openAt: here, view: "details", thread: null });
+    const tab = el.closest('[role="tabpanel"]')?.id;
+    const view =
+      tab === "okf-page-panel-technical"
+        ? "technical"
+        : tab === "okf-page-panel-graph"
+          ? "graph"
+          : "details";
+    change({ openAt: here, view, thread: null });
     // The panel stands visible after the next paint.
     requestAnimationFrame(() => requestAnimationFrame(show));
   } else {

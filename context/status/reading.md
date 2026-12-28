@@ -10,6 +10,13 @@ The newest state stands first. The list of all entries is in
 as an icon in its line (decision 169, determination LO). Before, every image
 was a block. Looked at in Chromium.
 
+## 2026-12-28: Three views in Page details
+
+Overview holds page facts, translations, sources, provenance and access to
+comments. Connections brings together the graph, relations, copies and links
+to this page. Technical holds identity, contract and front matter when
+available. The panel retains the scroll position of each view (decision 167).
+
 ## 2026-12-27: Page details stay as they were
 
 The panel shows the same on the previous and the next page (decision 166,

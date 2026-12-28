@@ -3,7 +3,7 @@ type: Guide
 title: Reading a bundle
 description: How the OKF Viewer turns a bundle into a website you can read, from the start page to the panel with the details of a page.
 tags: [reading, contents, page-details, local-graph]
-generated: { by: claude-code/2.1.353, at: "2026-12-21T12:30:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-28T09:30:00Z" }
 ---
 
 # No account needed
@@ -37,14 +37,17 @@ Images open large with a click.
 
 # Page details
 
-**Page details** opens a panel on the right with two views.
+**Page details** opens a panel on the right with up to three views.
 
-- **Details** shows the type, the tags, the date of the last change, the
-  sources, the [provenance](../glossary.md#provenance), the pages that
-  link here, and the whole front matter.
-- **Graph** shows the page with its neighbours, one or two steps away.
+- **Overview** shows the title, the trust badge, the type, the tags and the
+  date of the last change. Rows for the sources and the
+  [provenance](../glossary.md#provenance) unfold with a click.
+- **Connections** shows the page with its neighbours, one or two steps
+  away, and the pages that link here.
+- **Technical** holds the whole front matter. It appears only when the
+  page has something to show there.
 
-![The panel Page details over a page, on its view Details](../images/page-panel.png)
+![The panel Page details over a page, on its view Overview](../images/page-panel.png)
 
 A click on the trust badge or on a footnote that cites a source opens the
 panel at the right place. On a wide screen you can pin the panel beside

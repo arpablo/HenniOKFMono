@@ -81,17 +81,19 @@ Here is where you spend most of your time.
 
 # Page details
 
-**Page details** opens a panel on the right with two views.
+**Page details** opens a panel on the right.
 
-- **Details** shows the type, the tags, the date of the last change, the
-  sources, the provenance, the pages that link here under **Linked from**,
-  and the whole front matter.
-- **Graph** shows the page with its neighbours and a link to the graph of
-  the whole bundle.
+- **Overview** shows the title, bundle, trust badge and page facts.
+  Open the rows for translations, sources and provenance when available.
+  A reader who can comment can open the comments on the whole page here.
+- **Connections** shows the graph, relations, other copies and the pages
+  that link here. You can also open the graph of the whole bundle.
+- **Technical** appears when the page has a concept profile, a contract
+  to inspect or front matter. Open a row to read its fields.
 
-![The panel Page details with its view Details](../images/page-panel.png)
+![The Overview of a page](../images/page-panel.png)
 
-The panel opens on **Details** and then keeps what you chose to see. Go to
+The panel opens on **Overview** and then keeps what you chose to see. Go to
 the previous or the next page, and it shows the same view, the same parts
 unfolded and the same place you scrolled to. Follow the graph from page to
 page, and you see the graph of each next page. An open panel stays open on

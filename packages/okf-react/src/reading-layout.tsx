@@ -261,8 +261,14 @@ export function ReadingLayout({
   foldable?: boolean;
   /** What stands above the contents, in the column and in the drawer. */
   aside?: ReactNode;
-  /** The panel of the page: its details and its graph. */
-  panel?: { details: ReactNode; graph: ReactNode; labels: PagePanelLabels };
+  /** The panel of the page: overview, connections and technical data. */
+  panel?: {
+    details: ReactNode;
+    graph: ReactNode;
+    relationships?: ReactNode;
+    technical?: ReactNode;
+    labels: PagePanelLabels;
+  };
   labels: ReadingLayoutLabels;
   children: ReactNode;
 }) {
@@ -648,6 +654,8 @@ export function ReadingLayout({
           <PagePanel
             details={panel.details}
             graph={panel.graph}
+            relationships={panel.relationships}
+            technical={panel.technical}
             labels={panel.labels}
             top={barTop}
           />

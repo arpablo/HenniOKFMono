@@ -18,12 +18,12 @@ import {
 } from "./page-panel-state";
 import { useConceptCommentCount } from "./comment-mode-state";
 import { format } from "./i18n";
-import { SpeechIcon } from "./icons";
+import { CloseIcon, PinIcon, SpeechIcon } from "./icons";
 
 /**
  * The panel of a page on the right: what stands around the text of a page
  * (its details: tags, date, sources, provenance, links to it, front matter)
- * and its graph, as two views. It opens first with "Details" and keeps the
+ * and its graph and technical data. It opens first with the overview and keeps the
  * view chosen from page to page, so that who follows a link in the graph
  * sees the graph of the next page; the graph is a small view, drawn only
  * while it is chosen. Not pinned, it lays over the page from the right and
@@ -55,6 +55,7 @@ export interface PagePanelLabels {
   views: string;
   details: string;
   graph: string;
+  technical: string;
   pin: string;
   unpin: string;
   close: string;
@@ -131,19 +132,22 @@ export function PagePanelButton({
   );
 }
 
-const TAB =
-  "-mb-px border-b-2 px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2";
-const ACTION = "text-sm text-okf-muted transition-colors hover:text-okf-accent";
+const ACTION = "okf-inspector-action";
+const VIEWS = ["details", "graph", "technical"] as const;
 
 export function PagePanel({
   details,
   graph,
+  relationships,
+  technical,
   labels,
   top,
 }: {
   details: ReactNode;
   /** The view "Graph", mounted only while it is chosen. */
   graph: ReactNode;
+  relationships?: ReactNode;
+  technical?: ReactNode;
   labels: PagePanelLabels;
   /** The distance from the top of the window where the column stands, below the header. */
   top: number;
@@ -154,10 +158,11 @@ export function PagePanel({
   const docked = wide && state.pinned;
   const open = state.openAt === pathname;
   const overlay = open && !docked;
-  const view = state.view;
+  const views = technical == null ? VIEWS.slice(0, 2) : VIEWS;
+  const view = state.view === "technical" && technical == null ? "details" : state.view;
   const thread = threadAt(state, pathname);
   const panelRef = useRef<HTMLElement>(null);
-  const detailsRef = useRef<HTMLDivElement>(null);
+  const viewRef = useRef<HTMLDivElement>(null);
   const opener = useRef<Element | null>(null);
 
   // A pinned panel needs no opening, and unpinned later it closes.
@@ -167,12 +172,13 @@ export function PagePanel({
   );
 
   // The details come back at the place they were scrolled to, on this page and the next.
-  const showsDetails = (docked || open) && view === "details" && thread === null;
+  const showsView = (docked || open) && thread === null;
   useIsomorphicLayoutEffect(() => {
-    if (showsDetails && panelRef.current && detailsRef.current) {
-      restorePagePanelScroll(panelRef.current, detailsRef.current);
+    if (thread !== null && panelRef.current) panelRef.current.scrollTop = 0;
+    if (showsView && panelRef.current && viewRef.current) {
+      restorePagePanelScroll(panelRef.current, viewRef.current);
     }
-  }, [showsDetails, pathname, docked]);
+  }, [showsView, pathname, docked, view, thread]);
 
   // Over the page: the focus moves in, closing gives the focus back.
   useEffect(() => {
@@ -213,7 +219,8 @@ export function PagePanel({
       const panel = panelRef.current;
       if (!panel) return;
       const inPanel = panel.contains(target);
-      if (inPanel && (docked || open)) return;
+      if (inPanel && (docked || open) && !target.closest("[hidden],details:not([open])"))
+        return;
       if (inPanel) {
         e.preventDefault();
         revealElement(id);
@@ -249,21 +256,21 @@ export function PagePanel({
         aria-label={thread !== null ? labels.thread : labels.open}
         style={column}
         onScroll={(e) => {
-          if (showsDetails && detailsRef.current) {
-            keepPagePanelScroll(e.currentTarget, detailsRef.current);
+          if (showsView && viewRef.current) {
+            keepPagePanelScroll(e.currentTarget, viewRef.current);
           }
         }}
         className={
           docked
             ? "okf-page-panel okf-page-panel--pinned sticky w-80 shrink-0 self-start overflow-y-auto overscroll-contain outline-none"
-            : "okf-page-panel absolute top-0 right-0 h-full w-[92%] max-w-[28rem] overflow-y-auto overscroll-contain bg-okf-canvas p-5 shadow-xl outline-none sm:p-6"
+            : "okf-page-panel absolute top-0 right-0 h-full w-[92%] max-w-[28rem] overflow-y-auto overscroll-contain bg-okf-canvas px-4 pb-5 shadow-xl outline-none sm:px-6"
         }
       >
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <span className="text-xs font-semibold tracking-widest text-okf-muted uppercase">
+        <div className="okf-inspector-bar">
+          <span className="okf-inspector-title">
             {thread !== null ? labels.thread : labels.open}
           </span>
-          <span className="flex items-center gap-4">
+          <span className="flex items-center">
             {thread !== null && (
               <button type="button" onClick={closeThread} className={ACTION}>
                 {state.thread?.wasOpen ? labels.back : labels.close}
@@ -273,15 +280,23 @@ export function PagePanel({
               <button
                 type="button"
                 onClick={() => pinPagePanel(!docked)}
+                aria-label={docked ? labels.unpin : labels.pin}
+                title={docked ? labels.unpin : labels.pin}
                 aria-pressed={docked}
                 className={ACTION}
               >
-                {docked ? labels.unpin : labels.pin}
+                <PinIcon />
               </button>
             )}
             {thread === null && !docked && (
-              <button type="button" onClick={closePagePanel} className={ACTION}>
-                {labels.close}
+              <button
+                type="button"
+                onClick={closePagePanel}
+                aria-label={labels.close}
+                title={labels.close}
+                className={ACTION}
+              >
+                <CloseIcon />
               </button>
             )}
           </span>
@@ -299,9 +314,9 @@ export function PagePanel({
           role="tablist"
           aria-label={labels.views}
           hidden={thread !== null}
-          className="mb-4 flex gap-1 border-b border-okf-line"
+          className="okf-inspector-tabs"
         >
-          {(["details", "graph"] as const).map((v) => (
+          {views.map((v, i) => (
             <button
               key={v}
               type="button"
@@ -310,35 +325,50 @@ export function PagePanel({
               aria-selected={view === v}
               aria-controls={`okf-page-panel-${v}`}
               onClick={() => showPagePanelView(v)}
-              className={`${TAB} ${
-                view === v
-                  ? "border-okf-accent text-okf-accent"
-                  : "border-transparent text-okf-muted hover:text-okf-accent"
-              }`}
+              tabIndex={view === v ? 0 : -1}
+              onKeyDown={(event) => {
+                const step =
+                  event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+                if (!step && event.key !== "Home" && event.key !== "End") return;
+                event.preventDefault();
+                const index =
+                  event.key === "Home"
+                    ? 0
+                    : event.key === "End"
+                      ? views.length - 1
+                      : (i + step + views.length) % views.length;
+                const next = views[index];
+                showPagePanelView(next);
+                document.getElementById("okf-page-panel-tab-" + next)?.focus();
+              }}
             >
-              {v === "details" ? labels.details : labels.graph}
+              {labels[v]}
             </button>
           ))}
         </div>
-        <div
-          role="tabpanel"
-          id="okf-page-panel-details"
-          ref={detailsRef}
-          aria-labelledby="okf-page-panel-tab-details"
-          hidden={view !== "details" || thread !== null}
-          className="okf-page-panel__details"
-        >
-          {details}
-        </div>
-        <div
-          role="tabpanel"
-          id="okf-page-panel-graph"
-          aria-labelledby="okf-page-panel-tab-graph"
-          hidden={view !== "graph" || thread !== null}
-          className="okf-page-panel__graph"
-        >
-          {view === "graph" && thread === null && graph}
-        </div>
+        {views.map((v) => (
+          <div
+            key={v}
+            role="tabpanel"
+            id={`okf-page-panel-${v}`}
+            ref={view === v ? viewRef : undefined}
+            tabIndex={0}
+            aria-labelledby={`okf-page-panel-tab-${v}`}
+            hidden={view !== v || thread !== null}
+            className={`okf-page-panel__${v}`}
+          >
+            {v === "details" ? (
+              details
+            ) : v === "technical" ? (
+              technical
+            ) : (
+              <>
+                {showsView && view === "graph" && graph}
+                {relationships}
+              </>
+            )}
+          </div>
+        ))}
       </aside>
     </div>
   );

@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Concepts with a lasting id
-description: How the OKF Structured Concept Profile gives a page a concept id with revision and language, and what the panel Concept of the OKF Viewer shows of it.
+description: How the OKF Structured Concept Profile gives a page a concept id with revision and language, and what the OKF Viewer shows of it in the page details.
 tags: [concepts, scp, translations, revisions, extensions]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T12:54:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T09:30:00Z" }
 ---
 
 # A name that survives a move
@@ -18,25 +18,25 @@ Concept Profile" in the example library.
 The examples in the folder SCP Samples show two espresso machines, Fina
 S1 and Fina S2, that share many pages, each in English and in German.
 
-# The panel Concept
+# The concept in the page details
 
-**Page details** shows the panel **Concept** first.
+**Page details** spreads the concept over its three views.
 
-| Row | What it says |
-| --- | --- |
-| Concept id | the id of the page, and a click lists every page that carries it |
-| Revision | the revision of the concept, which rises when its meaning changes |
-| Language | the language of the page |
-| Relations | such as Contains, Part of or Variant of, read in both directions |
-| Also in | the same concept in another bundle, with its number of open comments |
-| Translations | the same concept in other languages |
+| Row | View | What it says |
+| --- | --- | --- |
+| Translations | Overview | the same concept in other languages |
+| Relations | Connections | such as Contains, Part of or Variant of, read in both directions |
+| Also in | Connections | the same concept in another bundle, with its number of open comments |
+| Concept id | Technical | the id of the page, and a click lists every page that carries it |
+| Revision | Technical | the revision of the concept, which rises when its meaning changes |
+| Language | Technical | the language of the page |
 
-![The panel Concept of the page Descaling](../images/concept-panel.png)
+![The view Technical with the concept id, the revision and the language of the page Descaling](../images/concept-panel.png)
 
 A page whose concept has a higher revision elsewhere shows a notice above
 its text, with a link to the newer page. `/concept/<id>` leads to the
 page of a concept id.
 
-When the admin switches the profile off, no page shows the panel.
+When the admin switches the profile off, no page shows these rows.
 
 Back to [part 6](../beyond-plain-okf.md).

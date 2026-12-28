@@ -118,6 +118,10 @@ On 2026-12-06:
    (2026-12-27). The user: whatever was on show in the details of a page is
    on show again when paging forward or back.
 
+167. **A compact page inspector with three views** (2026-12-28).
+     The user chose the minimal panel with sections that unfold. Keep
+     pinning and group the information under Overview, Connections and
+     Technical. Leave out empty sections.
 169. **A small image in a sentence stays in its line** (2026-12-28). The
      user saw that small icons stood as blocks of their own and tore the
      sentence of a step apart. Determination LO.

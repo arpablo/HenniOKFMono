@@ -26,11 +26,13 @@ The window does not move.
 | `storageKey` | where the browser keeps what is folded |
 | `foldable` | whether sections fold. Only what holds the current page is open at first. |
 | `aside` | what stands above the contents, in the column and in the drawer |
-| `panel` | the details and the graph of the page, with `PagePanelLabels` |
+| `panel` | `details`, `graph`, optional `relationships` and `technical`, and `PagePanelLabels` |
 | `labels` | `ReadingLayoutLabels`, as strings |
 
 **`PagePanel`** (`page-panel.tsx`, client) is the panel on the right. It
-has two views, "Details" and "Graph". It lays over the page from the right.
+shows Overview and Connections, plus Technical when supplied. The arrow
+keys move between tabs. Home and End select the first and last tab.
+Each view keeps its own scroll position. The panel opens from the right.
 From the width `PAGE_PANEL_STAYS` (64rem) on, it stays open when the reader
 moves to another page, below it closes. From the width
 `PAGE_PANEL_WIDE` (90rem) on, it can be pinned and then stands as a column.
@@ -103,7 +105,7 @@ All four come from `navigation.tsx`. `RelatedPages` takes a list of
 
 | Component | Module | What it shows | Main props |
 | --- | --- | --- | --- |
-| `HeadLine` | `head-line.tsx` | type, resource, keywords and "Last changed" of a concept, or the note of another kind of page | `page`, `lookup`, `locale`, `tagHref`, `typeHref`, `t` |
+| `HeadLine` | `head-line.tsx` | type, resource, keywords and "Last changed" of a concept, or the note of another kind of page | `page`, `lookup`, `locale`, `language`, `tagHref`, `typeHref`, `t` |
 | `PageTags` | `tags.tsx` | the type and the tags of a page as chips under its title | `tags`, `href`, `type`, `t` |
 | `CompactMarkers` | `markers.tsx` | tier, draft, deprecated, unknown status and due for review as small pills, used in lists | `markers`, `t` |
 | `AllFrontMatter` | `front-matter.tsx` | the raw front matter as code, in a closed disclosure | `block`, `t`, `note` |

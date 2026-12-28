@@ -106,7 +106,7 @@ test.describe("reading a bundle", () => {
   test("a page with trust, image, links and its local graph", async ({ page }) => {
     await page.goto("/bundles/lamp-manual/read/guide/setup");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Set up the lamp");
-    await expect(page.locator(".okf-badges")).toContainText("Human-reviewed");
+    await expect(page.locator("article .okf-badges")).toContainText("Human-reviewed");
     const image = page.locator(".okf-content img.okf-image");
     await expect(image).toHaveAttribute("src", /^\/media\/lamp-manual\/images\/lamp\.svg\?v=/);
     // The key works only once the page is hydrated, which gives the image this class.
@@ -118,7 +118,7 @@ test.describe("reading a bundle", () => {
     await expect(image).toBeFocused();
     await page.getByRole("button", { name: "Page details" }).click();
     const panel = page.getByRole("dialog", { name: "Page details" });
-    await panel.getByRole("tab", { name: "Graph" }).click();
+    await panel.getByRole("tab", { name: "Connections" }).click();
     await expect(panel.locator(".okf-graph__canvas canvas").first()).toBeVisible();
     await accessible(page);
     await page.keyboard.press("Escape");
@@ -247,12 +247,19 @@ test.describe("reading a bundle in detail", () => {
     await expect(page.locator(".okf-linked-from")).toBeHidden();
     await page.getByRole("button", { name: "Page details" }).click();
     const panel = page.getByRole("dialog", { name: "Page details" });
-    await expect(panel.getByRole("tab", { name: "Details" })).toHaveAttribute(
+    await expect(panel.getByRole("tab", { name: "Overview" })).toHaveAttribute(
       "aria-selected",
       "true",
     );
-    await expect(panel.locator(".okf-linked-from")).toContainText("Set up the lamp");
     await expect(panel.locator(".okf-head")).toContainText("Keywords");
+    await expect(panel.locator(".okf-linked-from")).toBeHidden();
+    await panel.getByRole("tab", { name: "Overview" }).press("ArrowRight");
+    await expect(panel.getByRole("tab", { name: "Connections" })).toBeFocused();
+    await expect(panel.locator(".okf-linked-from")).toBeVisible();
+    await expect(panel.locator(".okf-linked-from")).toContainText("Set up the lamp");
+    await page.keyboard.press("End");
+    await expect(panel.locator(".okf-front-matter")).toBeVisible();
+    await page.keyboard.press("Home");
     await accessible(page);
     await page.keyboard.press("Escape");
     await expect(panel).toBeHidden();
@@ -280,17 +287,17 @@ test.describe("reading a bundle in detail", () => {
     // The text keeps its room beside the column.
     const article = await page.locator("article").boundingBox();
     expect(article!.width).toBeGreaterThanOrEqual(640);
-    await column.getByRole("tab", { name: "Graph" }).click();
+    await column.getByRole("tab", { name: "Connections" }).click();
     await expect(column.locator(".okf-graph__canvas canvas").first()).toBeVisible();
     // Another page: still pinned, still on "Graph", now the graph of that page.
     await page.locator(".okf-content").getByRole("link", { name: "care for the lamp" }).click();
     await expect(page).toHaveURL(/\/read\/guide\/care$/);
-    await expect(column.getByRole("tab", { name: "Graph" })).toHaveAttribute(
+    await expect(column.getByRole("tab", { name: "Connections" })).toHaveAttribute(
       "aria-selected",
       "true",
     );
     await expect(column.locator(".okf-graph__canvas canvas").first()).toBeVisible();
-    await column.getByRole("tab", { name: "Details" }).click();
+    await column.getByRole("tab", { name: "Overview" }).click();
     await accessible(page);
     await column.getByRole("button", { name: "Unpin" }).click();
     await expect(page.locator('[data-page-panel-mode="closed"]')).toHaveCount(1);
@@ -306,7 +313,7 @@ test.describe("reading a bundle in detail", () => {
     await page.goto(`${R}/guide/setup`);
     await page.getByRole("button", { name: "Page details" }).click();
     const panel = page.getByRole("dialog", { name: "Page details" });
-    await panel.getByRole("tab", { name: "Graph" }).click();
+    await panel.getByRole("tab", { name: "Connections" }).click();
     await expect(
       panel.getByRole("link", { name: "Open the graph of the bundle" }),
     ).toHaveAttribute("href", "/graph?bundle=lamp-manual");

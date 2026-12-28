@@ -231,6 +231,8 @@ async function main() {
     await shot(page, "hazards-on-page", both);
     await page.getByRole("button", { name: "Page details" }).click();
     await page.getByRole("dialog", { name: "Page details" }).waitFor();
+    await page.getByRole("tab", { name: "Technical" }).click();
+    await page.locator("#okf-page-panel-technical .okf-concept summary").click();
     await page.waitForTimeout(500);
     await shot(page, "concept-panel", [DOCS]);
     await page.keyboard.press("Escape");

@@ -230,3 +230,25 @@ export function PaletteIcon(p: Props) {
     </Svg>
   );
 }
+
+export function PinIcon(p: Props) {
+  return (
+    <Svg {...p}>
+      <path d="M7 3h10M9 3v6l-4 5v1h14v-1l-4-5V3M12 15v6" />
+    </Svg>
+  );
+}
+export function LanguagesIcon(p: Props) {
+  return (
+    <Svg {...p}>
+      <path d="M2 5h12M8 2v3M12 5c-1 6-5 10-10 12M5 8c1 3 3 5 6 7M12 21l5-12 5 12M14 17h6" />
+    </Svg>
+  );
+}
+export function BookIcon(p: Props) {
+  return (
+    <Svg {...p}>
+      <path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15" />
+    </Svg>
+  );
+}
