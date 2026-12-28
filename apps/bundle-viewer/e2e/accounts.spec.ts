@@ -200,6 +200,12 @@ test.describe("as a user", () => {
     await dialog.getByRole("button", { name: "Close" }).first().click();
     await expect(button).toHaveAccessibleName("Comment on the whole page (1)");
     await expect(button).toHaveText("Comment (1)");
+    await page.getByRole("button", { name: "Page details" }).click();
+    const inspector = page.locator("aside[data-page-panel]");
+    await inspector.getByRole("button", { name: "Comments (1)" }).click();
+    await expect(inspector.locator(".okf-comment")).toContainText("Rewrite this");
+    await page.keyboard.press("Escape");
+    await expect(inspector.getByRole("tab", { name: "Overview" })).toBeVisible();
     // The comment mode stays off.
     await expect(page.locator(".okf-comment-bar")).toHaveCount(0);
   });
@@ -238,12 +244,12 @@ test.describe("as a user", () => {
     await page.getByRole("button", { name: "Page details" }).click();
     await page.getByRole("button", { name: "Pin" }).click();
     const column = page.locator('[data-page-panel-mode="pinned"] aside');
-    await column.getByRole("tab", { name: "Graph" }).click();
+    await column.getByRole("tab", { name: "Connections" }).click();
     await speech.click();
-    await expect(column.getByRole("tab", { name: "Graph" })).toBeHidden();
+    await expect(column.getByRole("tab", { name: "Connections" })).toBeHidden();
     await expect(column.locator(".okf-comment")).toContainText("Is this the newest manual?");
     await column.getByRole("button", { name: "Back" }).click();
-    await expect(column.getByRole("tab", { name: "Graph" })).toHaveAttribute(
+    await expect(column.getByRole("tab", { name: "Connections" })).toHaveAttribute(
       "aria-selected",
       "true",
     );

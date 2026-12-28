@@ -3,7 +3,7 @@ type: Guide
 title: Commenting
 description: The comment mode, comments on the whole concept, threads at their place, replies and the list of comments.
 tags: [users, comments, comment-mode, threads]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-28T09:00:00Z" }
 ---
 
 # Talk about the page, right where it matters
@@ -25,7 +25,7 @@ bottom says so, with **Comments on this page** and **End**.
 
 ![The comment mode with its bar at the bottom](../images/comment-mode.png)
 
-On a page with a concept id, each field of the panel **Concept** is a
+On a page with a concept id, each concept field in **Page details** is a
 place too, such as a translation, a copy in another bundle or a relation.
 Open **Page details** to reach them. The button shows how many open
 comments stand there.

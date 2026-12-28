@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-28
+* **Update**: [Finding and reading](guests/reading.md), [concepts](guests/concepts.md), [exploring](guests/exploring.md) and [comments](users/comments.md) explain the three views in Page details.
+
 ## 2026-12-27
 * **Update**: the panel Page details shows the same on the previous and the next page, with the parts unfolded and the place scrolled to. [Finding and reading](guests/reading.md) says so.
 * **Update**: a photo inside an SVG file shows also when the file is opened on its own, and an admin can switch that off. [Extensions](admins/extensions.md) says when that makes sense, and [Settings](getting-started/settings.md) names the switch.

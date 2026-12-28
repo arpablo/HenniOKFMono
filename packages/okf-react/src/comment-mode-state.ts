@@ -105,6 +105,8 @@ export function setPageComments(next: PageComments): void {
 }
 
 /** Opens the dialog of the page as a whole; `concept` names it the concept as a whole. */
-export function openPageComments(concept: boolean): void {
-  window.dispatchEvent(new CustomEvent(OPEN_PAGE_COMMENTS, { detail: { concept } }));
+export function openPageComments(concept: boolean, panelButton?: HTMLElement): void {
+  window.dispatchEvent(
+    new CustomEvent(OPEN_PAGE_COMMENTS, { detail: { concept, panelButton } }),
+  );
 }

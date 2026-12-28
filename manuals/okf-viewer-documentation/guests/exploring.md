@@ -3,7 +3,7 @@ type: Guide
 title: Tags, types and the graph
 description: The tag cloud, the type cloud, the graph of a bundle and of a page, and the findings.
 tags: [guests, tags, types, graph, findings]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-28T09:00:00Z" }
 ---
 
 # Look before you read
@@ -44,7 +44,7 @@ often worth a question.
 
 # The graph of a page
 
-On a reading page, the view **Graph** of **Page details** shows the page
+On a reading page, the view **Connections** of **Page details** shows the page
 with its neighbours, one or two steps away. It can be widened and shown
 in full screen, and a link below it opens the graph of the whole bundle.
 

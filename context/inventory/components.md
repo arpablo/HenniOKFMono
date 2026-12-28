@@ -20,15 +20,15 @@
 | `graph-parts.tsx` | legend and list of a graph | `GraphLegend`, `GraphList` |
 | `graph-view.tsx` | the graph of a bundle with notices | `GraphView` |
 | `head-line.tsx` | the head line of a page | `HeadLinePage`, `HeadLine` |
-| `i18n.ts` | languages, Intl tags, format() | `LOCALES`, `Locale`, `DEFAULT_LOCALE`, `INTL_LOCALE`, `isLocale`, `toLocale`, `format` |
-| `icons.tsx` | line icons | `PersonIcon`, `GroupIcon`, `GearIcon`, `ToolIcon`, `ReviewedIcon`, `ConfirmedIcon`, `UnverifiedIcon`, `ClockIcon`, `ArchiveIcon`, `DraftIcon`, `SpeechIcon`, `CloseIcon`, `GraphIcon`, `TagIcon`, `TypeIcon`, `FindingIcon`, `PaletteIcon` |
+| `i18n.ts` | languages, Intl tags, format() | `LOCALES`, `Locale`, `DEFAULT_LOCALE`, `INTL_LOCALE`, `isLocale`, `toLocale`, `format`, `languageName` |
+| `icons.tsx` | line icons | `PersonIcon`, `GroupIcon`, `GearIcon`, `ToolIcon`, `ReviewedIcon`, `ConfirmedIcon`, `UnverifiedIcon`, `ClockIcon`, `ArchiveIcon`, `DraftIcon`, `SpeechIcon`, `CloseIcon`, `PinIcon`, `BookIcon`, `LanguagesIcon`, `GraphIcon`, `TagIcon`, `TypeIcon`, `FindingIcon`, `PaletteIcon` |
 | `image-viewer.tsx` | the dialog for images of a page body (client) | `VIEWER_IMAGES`, `ImageViewer` |
 | `labels-de.ts` | the German labels | `okfDe` |
 | `labels-en.ts` | the English labels and their type | `okfEn`, `OkfLabels` |
 | `concept-panel.tsx` | the panel "Concept" of a page under the Structured Concept Profile, the notice of a newer revision | `ConceptPanel`, `NewerRevisionNotice`, `CopyCommentCount`, `conceptPlaceId` |
 | `linked-from.tsx` | the panel "Linked from" | `LinkedFrom` |
 | `local-graph.tsx` | the panel of the local graph, or embedded without it (client) | `LocalGraph` |
-| `page-panel.tsx` | the panel of a page with "Details" and "Graph", over the page or pinned (client) | `PagePanel`, `PagePanelButton`, `PagePanelLabels`, `PAGE_PANEL_WIDE`, `PAGE_PANEL_STAYS`, `PAGE_PANEL_THREAD_ID`, `useWide`, `usePagePanelDocked` |
+| `page-panel.tsx` | the panel of a page with Overview, Connections and Technical, over the page or pinned (client) | `PagePanel`, `PagePanelButton`, `PagePanelLabels`, `PAGE_PANEL_WIDE`, `PAGE_PANEL_STAYS`, `PAGE_PANEL_THREAD_ID`, `useWide`, `usePagePanelDocked` |
 | `page-panel-state.ts` | the state of the panel of a page and `revealElement` (client) | `usePagePanel`, `openPagePanel`, `closePagePanel`, `showPagePanelView`, `pinPagePanel`, `revealElement`, `enterPagePanel`, `openThread`, `closeThread`, `threadAt`, `pagePanelPlace`, `usePagePanelFold`, `setPagePanelFold`, `keepPagePanelScroll`, `restorePagePanelScroll` |
 | `kept-details.tsx` | a `<details>` of the panel that stays as the reader left it from page to page (client) | `KeptDetails` |
 | `tags.tsx` | the tag cloud, the cloud of the types and the pages of a tag or a type, the type and the tags of a page as chips | `TagCloud`, `TypeCloud`, `TaggedPages`, `PageTags` |

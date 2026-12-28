@@ -3,7 +3,7 @@ type: Reference
 title: Comments and ratings
 description: "The components for comments and stars. The comment mode of a reading page with its places, bubbles and dialog, the list of all comments, the stars of a page and the favorites."
 tags: [components, comments, ratings, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-20T17:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-28T09:00:00Z" }
 ---
 
 # The comment mode
@@ -40,6 +40,9 @@ is found again by its excerpt. The functions for that stand in
 `comment-place.ts`, such as `likeness` and `relocate`. Comments on the page
 as a whole, and those whose place is not found, stand behind the button
 "Comments on this page" in the bar of the mode.
+
+With `panelLabel`, `PageCommentButton` opens the thread inside Page details.
+Back returns to the previous view.
 
 **`PageCommentButton`** stands in the head of a reading page. It opens the
 comments on the page as a whole and shows the number of the open ones. It

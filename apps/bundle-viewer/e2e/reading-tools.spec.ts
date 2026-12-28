@@ -56,15 +56,21 @@ test("the panel shows the same on the previous and the next page", async ({ page
   const provenance = column.locator("#okf-provenance");
   const frontMatter = column.locator(".okf-front-matter");
   await provenance.locator("summary").click();
+  await column.getByRole("tab", { name: "Technical" }).click();
   await frontMatter.locator("summary").click();
   // The front matter at the upper edge, whatever stands above it.
   const fromTop = () =>
     frontMatter.evaluate(
-      (el) => el.getBoundingClientRect().top - el.closest("aside")!.getBoundingClientRect().top,
+      (el) =>
+        el.getBoundingClientRect().top -
+        el.closest("aside")!.querySelector('[role="tablist"]')!.getBoundingClientRect().bottom,
     );
   await column.evaluate((aside) => {
     const el = aside.querySelector(".okf-front-matter")!;
-    aside.scrollTop += el.getBoundingClientRect().top - aside.getBoundingClientRect().top + 20;
+    aside.scrollTop +=
+      el.getBoundingClientRect().top -
+      aside.querySelector('[role="tablist"]')!.getBoundingClientRect().bottom +
+      20;
   });
   const before = await fromTop();
   const first = page.url();
@@ -77,6 +83,7 @@ test("the panel shows the same on the previous and the next page", async ({ page
     await expect.poll(fromTop).toBeCloseTo(before, 0);
   }
   expect(page.url()).toBe(first);
+  await column.getByRole("tab", { name: "Overview" }).click();
   // What is folded again stays folded.
   await provenance.locator("summary").click();
   await expect(provenance).not.toHaveAttribute("open");
@@ -85,7 +92,7 @@ test("the panel shows the same on the previous and the next page", async ({ page
   await expect(frontMatter).toHaveAttribute("open", "");
   await expect(provenance).not.toHaveAttribute("open");
   // The graph keeps its two steps and its list.
-  await column.getByRole("tab", { name: "Graph" }).click();
+  await column.getByRole("tab", { name: "Connections" }).click();
   await column.getByLabel("Two steps").check();
   await column.locator(".okf-graph-list summary").click();
   await page.locator('.okf-neighbour[rel="prev"]').click();

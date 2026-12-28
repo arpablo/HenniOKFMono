@@ -180,20 +180,29 @@ const SHOTS = [
   {
     name: "all-front-matter",
     url: PAGE,
-    prepare: details,
+    prepare: async (page) => {
+      await details(page);
+      await page.getByRole("tab", { name: "Technical" }).click();
+    },
     select: ".okf-page-panel .okf-front-matter",
     max: 480,
   },
   {
     name: "path-field",
     url: `${ACME}/computations/revenue-ytd`,
-    prepare: details,
+    prepare: async (page) => {
+      await details(page);
+      await page.getByRole("tab", { name: "Technical" }).click();
+    },
     select: ".okf-page-panel .okf-contract .okf-path-field >> xpath=../..",
   },
   {
     name: "linked-from",
     url: PAGE,
-    prepare: details,
+    prepare: async (page) => {
+      await details(page);
+      await page.getByRole("tab", { name: "Connections" }).click();
+    },
     select: ".okf-page-panel .okf-linked-from",
   },
   {
@@ -267,8 +276,11 @@ const SHOTS = [
   {
     name: "concept-panel",
     url: `${SCP}/cleaning-and-care/descaling`,
-    prepare: details,
-    select: ".okf-page-panel .okf-concept",
+    prepare: async (page) => {
+      await details(page);
+      await page.getByRole("tab", { name: "Technical" }).click();
+    },
+    select: ".okf-page-panel__technical .okf-concept",
     max: 640,
   },
   {
@@ -279,7 +291,10 @@ const SHOTS = [
   {
     name: "contract-card",
     url: `${ACME}/computations/revenue-ytd`,
-    prepare: details,
+    prepare: async (page) => {
+      await details(page);
+      await page.getByRole("tab", { name: "Technical" }).click();
+    },
     select: ".okf-page-panel .okf-contract",
     max: 640,
   },
@@ -359,7 +374,7 @@ const SHOTS = [
       await details(page);
       await page
         .getByRole("dialog", { name: "Page details" })
-        .getByRole("tab", { name: "Graph" })
+        .getByRole("tab", { name: "Connections" })
         .click();
       await page.waitForTimeout(2500);
     },

@@ -21,8 +21,9 @@ export const okfEn = {
     panel: {
       open: "Page details",
       views: "Views of the panel",
-      details: "Details",
-      graph: "Graph",
+      details: "Overview",
+      graph: "Connections",
+      technical: "Technical",
       pin: "Pin",
       unpin: "Unpin",
       close: "Close",

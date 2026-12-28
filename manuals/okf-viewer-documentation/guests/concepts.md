@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Concepts with an id
-description: Pages with a lasting id, their revisions, languages and relations, and the panel Concept.
+description: Pages with a lasting id, their revisions, languages and relations, and where to find them.
 tags: [guests, concepts, scp, extensions]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-28T09:00:00Z" }
 ---
 
 # A name that survives a move
@@ -19,10 +19,11 @@ the page moves or appears in another bundle. The examples in the folder
 SCP Samples show two espresso machines that share many pages, each in
 English and in German.
 
-# The panel Concept
+# Concept details
 
-Open **Page details**. Under **Details**, the panel **Concept** comes
-first.
+Open **Page details**. Find translations in **Overview** and relations
+and other copies in **Connections**. Under **Technical**, open **Technical
+details** to see the concept id, revision and language.
 
 | Row | What it says |
 | --- | --- |
@@ -33,7 +34,7 @@ first.
 | Also in | the same concept in another bundle, with its number of open comments |
 | Translations | the same concept in other languages |
 
-![The panel Concept of a page](../images/concept-panel.png)
+![The technical details of a concept](../images/concept-panel.png)
 
 The relation **Has the hazard** names the [hazards](hazards.md) of a page,
 and **Hazard of** on a hazard the pages it belongs to.
@@ -52,8 +53,7 @@ are, under **Also in**.
 `/concept/<id>` leads to the page of a concept id. When several pages
 carry it, you get a list to choose from.
 
-# When the panel is missing
+# When the fields are missing
 
 The admin can switch the profile off, as
-[Extensions](../admins/extensions.md) explains. No page shows the panel
-Concept then.
+[Extensions](../admins/extensions.md) explains. The viewer then hides the fields of the profile.

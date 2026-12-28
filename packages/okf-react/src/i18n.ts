@@ -28,3 +28,12 @@ export function format(text: string, values: Record<string, string | number>): s
     key in values ? String(values[key]) : match,
   );
 }
+
+/** Keep the original tag if the bundle supplies a value Intl cannot display. */
+export function languageName(tag: string, locale: string): string {
+  try {
+    return new Intl.DisplayNames([locale], { type: "language" }).of(tag) ?? tag;
+  } catch {
+    return tag;
+  }
+}

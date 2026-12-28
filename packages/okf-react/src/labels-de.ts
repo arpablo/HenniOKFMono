@@ -17,8 +17,9 @@ export const okfDe: OkfLabels = {
     panel: {
       open: "Seitendetails",
       views: "Ansichten des Panels",
-      details: "Details",
-      graph: "Graph",
+      details: "Überblick",
+      graph: "Beziehungen",
+      technical: "Technik",
       pin: "Anheften",
       unpin: "Lösen",
       close: "Schließen",

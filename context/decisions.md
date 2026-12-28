@@ -205,6 +205,7 @@ repository is looked up here.
 | 164 | Ratings and related pages can be switched off | [application](decisions/application.md) |
 | 165 | The pictures inside an SVG file can be switched off | [application](decisions/application.md) |
 | 166 | Page details show the same on the previous and the next page | [reading](decisions/reading.md) |
+| 167 | A compact page inspector with three views | [reading](decisions/reading.md) |
 
 ## Determined by Claude, confirmed
 

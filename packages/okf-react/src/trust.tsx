@@ -8,6 +8,8 @@ import type { Timestamp } from "@okfmono/okf/timestamp";
 import type { Lifecycle, Staleness, Trust, TrustTier } from "@okfmono/okf/trust";
 import { fill } from "./fill";
 import {
+  BookIcon,
+  ReviewedIcon,
   ArchiveIcon,
   ClockIcon,
   DraftIcon,
@@ -230,6 +232,7 @@ function usage(
 export type SourceCredibility = { tier: TrustTier | null; stale: boolean };
 
 export function SourcesPanel({
+  collapsible = false,
   sources,
   usageWindow,
   lookup,
@@ -237,6 +240,7 @@ export function SourcesPanel({
   t,
   credibility,
 }: {
+  collapsible?: boolean;
   sources: SourceEntry[];
   usageWindow: UsageWindow | null;
   lookup: Lookup;
@@ -246,6 +250,91 @@ export function SourcesPanel({
   credibility?: ReadonlyMap<number, SourceCredibility>;
 }) {
   if (sources.length === 0) return null;
+  const list = (
+    <ol className="okf-sources__list">
+      {sources.map((s) => {
+        const details: ReactNode[] = [];
+        if (s.author) {
+          details.push(
+            <span key="author">
+              {t.trust.author}: <ActorView actor={s.author} t={t} />
+            </span>,
+          );
+        }
+        if (s.lastModified) {
+          details.push(
+            <span key="changed">
+              {fill(t.trust.sourceChanged, {
+                date: <TimeOrRaw ts={s.lastModified} locale={locale} />,
+              })}
+            </span>,
+          );
+        }
+        const used = usage(s, usageWindow, locale, t);
+        if (used) details.push(<span key="usage">{used}</span>);
+        const cred = credibility?.get(s.n);
+        if (cred && (cred.tier || cred.stale)) {
+          details.push(
+            <span key="credibility" className="okf-source__credibility inline-flex gap-2">
+              {cred.tier && (
+                <span className={`okf-badge okf-badge--tier okf-badge--${cred.tier}`}>
+                  <TierIcon tier={cred.tier} />
+                  <span>{t.trust.tier[cred.tier]}</span>
+                </span>
+              )}
+              {cred.stale && <span className="okf-marker--stale">{t.markers.stale}</span>}
+            </span>,
+          );
+        }
+        return (
+          <li
+            key={s.n}
+            id={s.joinable ? s.anchor : undefined}
+            className="okf-source"
+            data-source={s.id ?? undefined}
+          >
+            <span className="okf-source__label">
+              {s.resource.state === "descriptor" ? (
+                <>
+                  {s.title && <span className="okf-source__title">{s.title}</span>}
+                  {s.title && " · "}
+                  <PathFieldView field={s.resource} lookup={lookup} t={t} />
+                </>
+              ) : (
+                <PathFieldView
+                  field={s.resource}
+                  lookup={lookup}
+                  t={t}
+                  label={s.title ?? undefined}
+                />
+              )}
+            </span>
+            {details.length > 0 && (
+              <span className="okf-source__details">
+                {details.map((d, i) => (
+                  <span key={i}>
+                    {i > 0 && " · "}
+                    {d}
+                  </span>
+                ))}
+              </span>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  );
+  if (collapsible)
+    return (
+      <KeptDetails id={SOURCES_ID} fold="sources" className="okf-panel okf-sources">
+        <summary>
+          <BookIcon />
+          {t.trust.sources}
+          <span>{sources.length}</span>
+        </summary>
+        {list}
+      </KeptDetails>
+    );
   return (
     <section
       id={SOURCES_ID}
@@ -255,78 +344,7 @@ export function SourcesPanel({
       <h2 id={`${SOURCES_ID}-title`} className="okf-panel__title">
         {t.trust.sources}
       </h2>
-      <ol className="okf-sources__list">
-        {sources.map((s) => {
-          const details: ReactNode[] = [];
-          if (s.author) {
-            details.push(
-              <span key="author">
-                {t.trust.author}: <ActorView actor={s.author} t={t} />
-              </span>,
-            );
-          }
-          if (s.lastModified) {
-            details.push(
-              <span key="changed">
-                {fill(t.trust.sourceChanged, {
-                  date: <TimeOrRaw ts={s.lastModified} locale={locale} />,
-                })}
-              </span>,
-            );
-          }
-          const used = usage(s, usageWindow, locale, t);
-          if (used) details.push(<span key="usage">{used}</span>);
-          const cred = credibility?.get(s.n);
-          if (cred && (cred.tier || cred.stale)) {
-            details.push(
-              <span key="credibility" className="okf-source__credibility inline-flex gap-2">
-                {cred.tier && (
-                  <span className={`okf-badge okf-badge--tier okf-badge--${cred.tier}`}>
-                    <TierIcon tier={cred.tier} />
-                    <span>{t.trust.tier[cred.tier]}</span>
-                  </span>
-                )}
-                {cred.stale && <span className="okf-marker--stale">{t.markers.stale}</span>}
-              </span>,
-            );
-          }
-          return (
-            <li
-              key={s.n}
-              id={s.joinable ? s.anchor : undefined}
-              className="okf-source"
-              data-source={s.id ?? undefined}
-            >
-              <span className="okf-source__label">
-                {s.resource.state === "descriptor" ? (
-                  <>
-                    {s.title && <span className="okf-source__title">{s.title}</span>}
-                    {s.title && " · "}
-                    <PathFieldView field={s.resource} lookup={lookup} t={t} />
-                  </>
-                ) : (
-                  <PathFieldView
-                    field={s.resource}
-                    lookup={lookup}
-                    t={t}
-                    label={s.title ?? undefined}
-                  />
-                )}
-              </span>
-              {details.length > 0 && (
-                <span className="okf-source__details">
-                  {details.map((d, i) => (
-                    <span key={i}>
-                      {i > 0 && " · "}
-                      {d}
-                    </span>
-                  ))}
-                </span>
-              )}
-            </li>
-          );
-        })}
-      </ol>
+      {list}
     </section>
   );
 }
@@ -363,6 +381,7 @@ export function ProvenancePanel({
   return (
     <KeptDetails fold="provenance" id={PROVENANCE_ID} className="okf-panel okf-provenance">
       <summary>
+        <ReviewedIcon />
         <h2 className="okf-panel__title">{t.trust.provenance}</h2>
       </summary>
       {!usesTrust ? (
