@@ -477,6 +477,7 @@ describe("the current protocol", () => {
       ),
       url: `${BASE}/read/fina-s1-scp/safety/hazards/danger-to-life-from-electric-shock`,
       uri: expect.stringContaining("okf://page/fina-s1-scp/"),
+      hazards: [],
     });
     expect(safety.resolved).toBeUndefined();
     expect(safety.text).toContain('(hazards/danger-to-life-from-electric-shock.md "embed")');

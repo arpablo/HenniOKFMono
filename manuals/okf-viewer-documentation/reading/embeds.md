@@ -3,7 +3,7 @@ type: Guide
 title: Embeds
 description: Text written once and shown on several pages, and the switch between Resolved and Source.
 tags: [embeds, extensions]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:20:00Z" }
 ---
 
 # Write once, show everywhere
@@ -26,6 +26,8 @@ The embedded text stands where its link stands, in a frame.
 - Behind the name stand the badges of that page, such as "Draft", and the
   number of its open comments if you may see comments.
 - An embedded [hazard](hazards.md) shows as its box with the signal word.
+- A hazard of the embedded page stands before the embedded text, unless the
+  page shows it already.
 
 A text in a frame belongs to the page it comes from. A comment on it is
 written there, and the search finds it there.

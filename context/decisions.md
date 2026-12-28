@@ -212,6 +212,7 @@ repository is looked up here.
 | 171 | The documentation as three manuals over the same pages | [documents](decisions/documents.md) |
 | 172 | A hazard stands in the text or above it, never both | [reading](decisions/reading.md) |
 | 173 | The graphs of a page stand in place of its text | [reading](decisions/reading.md) |
+| 174 | A hazard of an embedded page stands before the embedded text | [reading](decisions/reading.md) |
 | 175 | The head of a page stays while the text scrolls | [reading](decisions/reading.md) |
 
 ## Determined by Claude, confirmed
@@ -529,6 +530,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | LO | Which images are icons | [reading](decisions/reading.md) |
 | LP | What counts as a hazard in the text | [reading](decisions/reading.md) |
 | LQ | How a graph stands in place of the text | [reading](decisions/reading.md) |
+| LR | Which hazards an embedded text brings along | [reading](decisions/reading.md) |
 | LS | When the head of a page is a line | [reading](decisions/reading.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |

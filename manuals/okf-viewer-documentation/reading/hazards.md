@@ -3,7 +3,7 @@ type: Guide
 title: Hazards
 description: Safety messages as coloured boxes on every page they belong to.
 tags: [hazards, safety, extensions]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T10:14:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:20:00Z" }
 ---
 
 # Safety first, on every page
@@ -40,6 +40,10 @@ A plain link in a sentence only leads to the hazard, so its box stays
 above the text. The same holds for an embed of a single section of the
 hazard. If you switch **Embeds** to **Source**, the text holds links only
 and every box stands above it.
+
+An embedded page brings its warnings along. If the page "Maintenance"
+embeds the text of "Descaling", a hazard of "Descaling" stands right before
+that text, unless "Maintenance" shows it already.
 
 ![A page with two hazards in its text, at the place where it takes them in](../images/hazards-on-page.png)
 

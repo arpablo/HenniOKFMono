@@ -11,11 +11,13 @@ import { Badges } from "@okfmono/okf-react/trust";
 import type { Texts } from "../i18n/en";
 import { iconHeightNow } from "../lib/display";
 import { type Reading, embeddedText } from "../lib/reading";
+import { PageHazards, embedHazards, embedPlace } from "./hazards";
 
 /**
  * The embeds of a page (`@okfmono/okf/embeds`) in the reading view: the text
  * of the concept a link with the title `embed` leads to stands in the place
  * of that link, in a frame that names the concept, and a hazard as its box.
+ * The hazards of that concept the page does not show yet stand before its text.
  * The text is read from its own file, its links and images resolve from
  * there, and it carries no IDs: comments belong to the page it comes from.
  * An embed inside it is set in too, up to the depth the reader allows and
@@ -38,6 +40,8 @@ export type EmbedSetting = {
  * stands in the last file of `chain`, and `shift` is how far its headings are
  * moved down already. `base` is the level of the heading above the text, as
  * Markdown counts it below the title: 0 for the title of the page itself.
+ * `hazards` are those before each embedded text, and `outer` is the place of
+ * the embed that set `text` in; both are given only for an embed in an embed.
  */
 export function embedder(
   s: EmbedSetting,
@@ -45,6 +49,8 @@ export function embedder(
   chain: readonly string[],
   shift = 0,
   base = 0,
+  hazards = embedHazards(s.reading, text),
+  outer = "",
 ): NonNullable<RenderContext["embed"]> {
   const { reading, t } = s;
   const { view } = reading;
@@ -59,6 +65,7 @@ export function embedder(
     const below = top === null ? shift : under - top;
     // Its footnotes keep IDs of their own beside those of the page.
     const idPrefix = `${s.idPrefix ?? ""}embed-${place.offset ?? 0}--`;
+    const at = embedPlace(outer, place.offset);
     const context: RenderContext = {
       file: page.file,
       files: view.files,
@@ -71,7 +78,15 @@ export function embedder(
       elementIds: false,
       iconHeight: iconHeightNow(),
       warningBlocks: extensionOn("hazards"),
-      embed: embedder({ ...s, idPrefix }, set.text, [...chain, page.file], below, under - 1),
+      embed: embedder(
+        { ...s, idPrefix },
+        set.text,
+        [...chain, page.file],
+        below,
+        under - 1,
+        hazards,
+        at,
+      ),
       headingShift: below,
       plainBrokenLinks: s.bare,
       footnotesLevel: under + 1,
@@ -80,7 +95,19 @@ export function embedder(
     };
     const href = pageHref(view, page.file, place.fragment) ?? "";
     const link = <Link href={href}>{page.title}</Link>;
-    const body = <OkfMarkdown text={set.text} context={context} />;
+    const body = (
+      <>
+        <PageHazards
+          hazards={hazards.get(at) ?? []}
+          reading={reading}
+          level={under}
+          idPrefix={idPrefix}
+          className="[&>:first-child]:mt-0!"
+          t={t}
+        />
+        <OkfMarkdown text={set.text} context={context} />
+      </>
+    );
     const key = `${page.file}#${place.fragment ?? ""}@${place.offset ?? ""}`;
     if (page.extension === "hazard" && extensionOn("hazards") && place.fragment === null) {
       const image = (file: string | null | undefined) => (file ? mediaView(view, file) : null);

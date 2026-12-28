@@ -590,7 +590,7 @@ export async function createOkfMcpServer(
     {
       title: "Read a page",
       description:
-        "The whole file of a page (front matter and body), with url, its link for people. If changedSinceIndex is true, the indexed facts may be outdated. A null value means the file is unavailable. The facts include kind, type, status, trust tier, due for review, replacement, tags, its links in and out, its siblings in the same folder, under related up to a few pages of the same bundle close in meaning that its text does not link (empty when none is close enough or the ranking by meaning is not on), the sections of its body, each with a url that opens the page there, under hazards the safety messages that belong to it, the gravest first, under embeds the pages whose text it takes in, and under images the images of the bundle its text shows, each with file, alt text and section; read_image gives one to look at. With section only that section of the body as text, to keep the read small, and url leads to it. With resolved: true also its body with those texts set in, each between two comments that name the file it comes from.",
+        "The whole file of a page (front matter and body), with url, its link for people. If changedSinceIndex is true, the indexed facts may be outdated. A null value means the file is unavailable. The facts include kind, type, status, trust tier, due for review, replacement, tags, its links in and out, its siblings in the same folder, under related up to a few pages of the same bundle close in meaning that its text does not link (empty when none is close enough or the ranking by meaning is not on), the sections of its body, each with a url that opens the page there, under hazards the safety messages that belong to it, the gravest first, under embeds the pages whose text it takes in, each with its own hazards, and under images the images of the bundle its text shows, each with file, alt text and section; read_image gives one to look at. With section only that section of the body as text, to keep the read small, and url leads to it. With resolved: true also its body with those texts set in, each between two comments that name the file it comes from.",
       inputSchema: pageArgs.extend({
         section: z
           .string()
@@ -663,6 +663,9 @@ export async function createOkfMcpServer(
               line: e.line,
               url: pageUrl(bundle, target.route, e.fragment),
               uri: pageUri(bundle, target.route),
+              hazards: pageHazards(bundle, target.pageId)
+                .filter((h) => visible(h.bundle))
+                .map(hazardOf),
             },
           ];
         });
