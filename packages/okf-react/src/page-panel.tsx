@@ -204,9 +204,9 @@ export function PagePanel({
   }, [overlay, thread]);
 
   /**
-   * A link within the page: to the details while the panel is closed, it
-   * opens the panel first; from the panel over the page to the text, it
-   * closes the panel first.
+   * A link within the page: to the details, it opens the panel if need be
+   * and scrolls only the panel, not the page; from the panel over the page
+   * to the text, it closes the panel first.
    */
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -218,10 +218,7 @@ export function PagePanel({
       if (!target) return;
       const panel = panelRef.current;
       if (!panel) return;
-      const inPanel = panel.contains(target);
-      if (inPanel && (docked || open) && !target.closest("[hidden],details:not([open])"))
-        return;
-      if (inPanel) {
+      if (panel.contains(target)) {
         e.preventDefault();
         revealElement(id);
       } else if (overlay && panel.contains(link)) {
@@ -232,7 +229,7 @@ export function PagePanel({
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, [docked, open, overlay]);
+  }, [overlay]);
 
   const column: CSSProperties | undefined = docked
     ? { top: top + 24, maxHeight: `calc(100vh - ${top + 48}px)` }
