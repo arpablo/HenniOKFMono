@@ -27,7 +27,10 @@ The viewer also knows one kind of link. An **embed** is a link with the
 title `embed` that stands alone in its paragraph. The viewer sets the
 text of the concept it leads to in its place.
 
-The types and the embed are a convention of the viewer. They are no part of OKF and no
+And it knows one key of a whole bundle, `x-okf-viewer-layout`, by which the
+bundle names the layout it wants to be shown in.
+
+The types, the embed and the key are a convention of the viewer. They are no part of OKF and no
 part of the OKF Structured Concept Profile. A reader that does not know
 them shows such a page as any other, and an embed as the link it is.
 
@@ -40,4 +43,5 @@ as in RFC 2119.
 * [Maps](maps.md) - A concept of the type OKF-Map holds the structure of the content of a bundle as a nested list of links.
 * [Hazards](hazards.md) - A concept of the type OKF-Hazard is a safety message with a level, joined with the concepts it belongs to.
 * [Embeds](embeds.md) - An embed is a link with the title embed that stands alone in its paragraph and takes in the text of the concept it leads to.
+* [Layout of a bundle](layout.md) - A bundle names the layout it wants to be shown in with the key x-okf-viewer-layout in its root index.md.
 * [Skills and plugins](skills-and-plugins.md) - A concept of the type OKF-Skill holds instructions for an agent, and a concept of the type OKF-Plugin links the skills that belong together.

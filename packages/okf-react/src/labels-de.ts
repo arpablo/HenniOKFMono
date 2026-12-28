@@ -695,6 +695,8 @@ export const okfDe: OkfLabels = {
     cancelPreview: "Vorschau beenden",
     personalText:
       "Wähle die Stilvariante, die du in diesem Browser siehst. Ohne eigene Wahl gilt die Variante, die der Admin für alle gewählt hat. Die Varianten selbst ändert nur der Admin.",
+    placesKeep:
+      "Manche Ordner oder Bündel haben ein eigenes Layout. Sie behalten es, egal was hier gewählt ist.",
     ownMark: "Deine Wahl",
     everyoneMark: "Für alle",
     applyMine: "Für mich übernehmen",
@@ -980,6 +982,15 @@ export const okfDe: OkfLabels = {
       "JPEG, PNG oder WebP, höchstens 10 MB. Es wird unverändert gespeichert und ausgeliefert.",
     upload: "Hochladen",
     removeImage: "Das Bild entfernen",
+    layout: "Layout",
+    layoutHint:
+      "Für die Seite des Ordners und alles in seinen Bündeln, vor dem Layout, das ein Besucher gewählt hat. Unterordner übernehmen es, bis sie ein eigenes haben, und ein Bündel, das selbst ein Layout nennt, behält seines.",
+    layoutGeneral: "Das allgemeine Layout",
+    layoutInherited: "Wie der Ordner darüber ({name})",
+    layoutGone: "{id} (nicht mehr vorhanden)",
+    saveLayout: "Layout speichern",
+    layoutSaved: "Das Layout ist gespeichert.",
+    layoutRemoved: "Der Ordner hat kein eigenes Layout mehr.",
     bundles: "Bündel",
     bundlesText:
       "Kreuze die Bündel an, die in diesem Ordner stehen. Ein Bündel kann in mehreren Ordnern stehen.",

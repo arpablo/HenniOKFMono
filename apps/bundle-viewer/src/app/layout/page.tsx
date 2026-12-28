@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PersonalStylePage, accountsMetadata } from "@okfmono/okf-next/pages";
 import { getTexts } from "../../i18n/server";
+import { placesHaveLayouts } from "../../lib/applied-layout";
 import { ensureInstance } from "../../lib/instance";
 import { shellDefaults } from "../../lib/shell";
 
@@ -14,5 +15,12 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Page() {
   await ensureInstance();
   const { locale, t } = await getTexts();
-  return <PersonalStylePage shell={await shellDefaults(locale)} locale={locale} t={t} />;
+  return (
+    <PersonalStylePage
+      shell={await shellDefaults(locale)}
+      note={(await placesHaveLayouts()) ? t.styles.placesKeep : null}
+      locale={locale}
+      t={t}
+    />
+  );
 }

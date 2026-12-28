@@ -56,6 +56,22 @@ export function setShellDefaults(texts: ShellTexts): void {
   defaults = texts;
 }
 
+/**
+ * The variant outside a place with one of its own, once it was chosen in
+ * this tab. A page the browser kept from before still names the earlier one.
+ */
+let general: string | null = null;
+
+/** Notes the variant that applies outside a place with one of its own. */
+export function rememberGeneral(id: string): void {
+  general = id;
+}
+
+/** Leaves a place with a variant of its own; `fallback` is what the server found to apply. */
+export function leavePlace(fallback: string): void {
+  showStyle(general ?? fallback);
+}
+
 function subscribe(notify: () => void): () => void {
   window.addEventListener(EVENT, notify);
   return () => window.removeEventListener(EVENT, notify);
@@ -108,7 +124,10 @@ export async function chooseStyle(id: string): Promise<boolean> {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ id }),
     });
-    if (answer.ok) return true;
+    if (answer.ok) {
+      rememberGeneral(id);
+      return true;
+    }
   } catch {
     // No network: as refused.
   }
@@ -133,7 +152,10 @@ export async function choosePersonalStyle(
       headers: { "content-type": "application/json" },
       body: id === null ? undefined : JSON.stringify({ id }),
     });
-    if (answer.ok) return true;
+    if (answer.ok) {
+      rememberGeneral(id ?? fallback);
+      return true;
+    }
   } catch {
     // No network: as refused.
   }

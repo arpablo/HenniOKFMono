@@ -4,6 +4,14 @@ What exists and since when, on style variants, layouts, the start page of a bund
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-28: a layout per folder and per bundle
+
+The admin gives a folder a layout at `/settings/folders/<id>`, and a bundle
+names one with `x-okf-viewer-layout`, unless the switch "Bundles bring their
+layout" is off (decisions 177 and 178, determination LU). The folder is tested
+in Chromium, the key of a bundle in Vitest and looked at in Chromium. Not
+looked at in Safari.
+
 ## 2026-12-28: the fifth layout, Cookbook
 
 `layouts/cookbook/` holds a layout for recipes with photos of food on white

@@ -584,10 +584,13 @@ export async function CommentsPage({
  */
 export async function StylesPage({
   shell,
+  note,
   locale,
   t,
 }: {
   shell: ShellTexts;
+  /** A sentence below the introduction, such as where the choice does not apply. */
+  note?: string | null;
   locale: Locale;
   t: Pick<OkfLabels, "styles">;
 }) {
@@ -597,6 +600,7 @@ export async function StylesPage({
     <main className={wide}>
       <h1 className="okf-title">{t.styles.title}</h1>
       <p className="okf-muted">{t.styles.text}</p>
+      {note && <p className="okf-muted">{note}</p>}
       <StyleChoice
         start={appliedStyle(custom).id}
         own={await currentPersonalStyle()}
@@ -653,10 +657,13 @@ export async function CustomizeStylePage({
  */
 export async function PersonalStylePage({
   shell,
+  note,
   locale,
   t,
 }: {
   shell: ShellTexts;
+  /** A sentence below the introduction, such as where the choice does not apply. */
+  note?: string | null;
   locale: Locale;
   t: Pick<OkfLabels, "styles">;
 }) {
@@ -670,6 +677,7 @@ export async function PersonalStylePage({
     <main className={wide}>
       <h1 className="okf-title">{t.styles.title}</h1>
       <p className="okf-muted">{t.styles.personalText}</p>
+      {note && <p className="okf-muted">{note}</p>}
       <PersonalStyleChoice
         everyone={appliedStyle(custom).id}
         own={await currentPersonalStyle()}

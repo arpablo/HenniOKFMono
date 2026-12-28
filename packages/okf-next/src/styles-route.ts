@@ -70,14 +70,19 @@ function answer(error: unknown): Response {
 
 /**
  * GET /style.js: sets the variant that applies on `html` before the first
- * paint, the visitor's own choice where it applies. It differs by cookie,
- * so no shared cache keeps it.
+ * paint, the visitor's own choice where it applies. With `?style=<id>` the
+ * page names the variant of the place it shows, which comes before that
+ * choice while it is known. It differs by cookie, so no shared cache keeps it.
  */
 export function styleScriptRoute(prepare?: Prepare) {
   return {
     async GET(request: Request): Promise<Response> {
       await prepare?.();
-      const applied = appliedStyle(customStyles(), await personalStyleOf(request));
+      const applied = appliedStyle(
+        customStyles(),
+        await personalStyleOf(request),
+        new URL(request.url).searchParams.get("style"),
+      );
       return new Response(styleScript(applied.custom ?? applied.base), {
         headers: {
           "content-type": "text/javascript; charset=utf-8",

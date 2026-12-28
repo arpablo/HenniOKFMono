@@ -3,13 +3,13 @@ type: Guide
 title: Extensions
 description: Switching on and off what the viewer does beyond plain OKF, such as maps, hazards, embeds and plugins, and features such as ratings and related pages.
 tags: [extensions, maps, hazards, embeds, plugins, scp, ratings]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T10:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:55:00Z" }
 ---
 
-# Plain OKF, plus nine switches
+# Plain OKF, plus ten switches
 
 Out of the box the viewer reads plain OKF. Five extensions add more,
-such as reading paths, safety messages and plugins. Four features of the
+such as reading paths, safety messages and plugins. Five features of the
 viewer itself have a switch too, such as the ratings. You decide which of
 them your library uses.
 
@@ -32,7 +32,8 @@ beyond that for pages of a certain type or with a certain key.
 [Installing a plugin](../agents/installing-plugins.md) describe what readers and agents
 see of them.
 
-Four more switches stand in the same list. They read nothing from a bundle.
+Five more switches stand in the same list. They are features of the viewer
+itself.
 
 | Feature | What the viewer does |
 | --- | --- |
@@ -40,10 +41,11 @@ Four more switches stand in the same list. They read nothing from a bundle.
 | Related pages | names up to three pages close in meaning below the text of a page, and to agents. It needs the [semantic search](semantic-search.md) |
 | Pictures inside SVG files | shows a photo that an SVG file holds also when a reader opens the file on its own |
 | Reader for maps | shows a whole map as one text whose pages open and close in place ([Maps](../reading/maps.md)). It needs the extension Maps |
+| Bundles bring their layout | shows a bundle in the layout it names with the key `x-okf-viewer-layout` ([Preparing a bundle](../writing/preparing-a-bundle.md#a-layout-for-the-bundle)) |
 
 # Switching an extension or a feature
 
-The gear, then **Viewer Configuration**, lists all nine in its section
+The gear, then **Viewer Configuration**, lists all ten in its section
 **Extensions**, below the switches for
 [guests](who-sees-what.md#what-guests-may). A toggle switches its
 extension or feature off or on. The button **?** beside a name explains it and says
@@ -55,7 +57,7 @@ and the setting no longer does.
 ![The page Viewer Configuration with the switches for guests and the extensions](../images/extensions.png)
 
 After you switch an extension, the viewer reads the bundles again. With
-many bundles that takes a moment. The four features change at once.
+many bundles that takes a moment. The five features change at once.
 
 # The height of icons
 
@@ -107,6 +109,8 @@ extension are not reported.
 * **Reader for maps off.** The link **Read as one text** is gone from the
   start page of a bundle and from its pages, and the address of the reader
   answers "not found". The maps stay as contents.
+* **Bundles bring their layout off.** The key of a bundle is ignored. The
+  layout of its folder applies, else the one of the reader or the general one.
 
 Switching it on again brings all of it back, the ratings included.
 

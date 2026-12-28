@@ -50,9 +50,10 @@
 | `search-results.tsx` | the parts of a search page; a hit leads with its title | `Excerpt`, `ResultCount`, `countText`, `scopeWords`, `BundleFilter`, `SearchFacets`, `ActiveFilters`, `activeFilters`, `FILTER_FIELDS`, `WiderSearch`, `SearchHits`, `Paging` |
 | `sources.tsx` | the list of sources and their state | `SourceList` |
 | `status.tsx` | the rows of `/status` and "Read now" (client) | `StatusRow`, `StatusRows`, `ReadState`, `ReadAction`, `ReadNowButton` |
-| `folder-manager.tsx` | the forms of the folders for the admin (client) | `FolderState`, `FolderAction`, `ParentChoice`, `BundleChoice`, `LibraryTitleForm`, `NewFolder`, `NameForm`, `DescriptionForm`, `MoveForm`, `ImageForm`, `BundlesForm`, `Orphaned`, `DeleteForm` |
+| `folder-manager.tsx` | the forms of the folders for the admin (client) | `FolderState`, `FolderAction`, `ParentChoice`, `BundleChoice`, `LibraryTitleForm`, `NewFolder`, `NameForm`, `DescriptionForm`, `MoveForm`, `ImageForm`, `LayoutForm`, `BundlesForm`, `Orphaned`, `DeleteForm` |
 | `source-manager.tsx` | the sources of a library for the admin (client) | `SourceState`, `SourceAction`, `SourceView`, `SourceManager` |
-| `style-state.ts` | the variant on the page (client) | `STYLE_API`, `rememberCustom`, `forgetCustom`, `setShellDefaults`, `useStyle`, `showStyle`, `showDraft`, `chooseStyle`, `choosePersonalStyle` |
+| `place-style.tsx` | the variant of a place while one of its pages shows (client) | `PlaceStyle` |
+| `style-state.ts` | the variant on the page (client) | `STYLE_API`, `rememberCustom`, `forgetCustom`, `setShellDefaults`, `rememberGeneral`, `leavePlace`, `useStyle`, `showStyle`, `showDraft`, `chooseStyle`, `choosePersonalStyle` |
 | `style-dialog.tsx` | the dialog of choice and editor (client) | `StyleDialog` |
 | `style-choice.tsx` | the choice of the variant, for everyone and for oneself (client) | `StyleSample`, `StyleChoice`, `PersonalStyleChoice` |
 | `style-editor.tsx` | the editor of a custom variant (client) | `StyleEditor` |

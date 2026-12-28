@@ -5,6 +5,7 @@ import {
   WELCOME_COOKIE_VALUE,
   WELCOME_PATH,
 } from "./lib/welcome";
+import { ADDRESS_HEADER } from "./lib/place-header";
 import { FIRST_COOKIE, FIRST_COOKIE_MAX_AGE, VISIT_PATH } from "./lib/visit-page";
 
 /**
@@ -15,6 +16,9 @@ import { FIRST_COOKIE, FIRST_COOKIE_MAX_AGE, VISIT_PATH } from "./lib/visit-page
  * the visit. Other requests (an API call, an image, a request with an API
  * key) are neither led anywhere nor marked. Access stays with the pages and
  * routes themselves: this proxy guards nothing.
+ *
+ * It also hands every page its own address (`passOn`), which Next.js does
+ * not tell the outermost layout.
  */
 export function proxy(request: NextRequest): NextResponse {
   const path = request.nextUrl.pathname;
@@ -23,14 +27,14 @@ export function proxy(request: NextRequest): NextResponse {
     destination.pathname = path.replace("/plugins/", "/api/plugin-files/");
     return NextResponse.rewrite(destination);
   }
-  if (path.startsWith("/plugins/") && path.split("/").length > 3) return NextResponse.next();
+  if (path.startsWith("/plugins/") && path.split("/").length > 3) return passOn(request);
   if (!isPageRequest(request) || request.cookies.has(WELCOME_COOKIE)) {
-    return NextResponse.next();
+    return passOn(request);
   }
   const led = path === "/";
   const response = led
     ? NextResponse.redirect(new URL(WELCOME_PATH, request.url))
-    : NextResponse.next();
+    : passOn(request);
   // Behind a reverse proxy the request arrives as http; the header tells.
   const secure =
     request.nextUrl.protocol === "https:" ||
@@ -53,6 +57,13 @@ export function proxy(request: NextRequest): NextResponse {
     });
   }
   return response;
+}
+
+/** Lets a request through with its address, by which `lib/place.ts` finds the layout of a bundle or a folder. */
+function passOn(request: NextRequest): NextResponse {
+  const headers = new Headers(request.headers);
+  headers.set(ADDRESS_HEADER, request.nextUrl.pathname + request.nextUrl.search);
+  return NextResponse.next({ request: { headers } });
 }
 
 /** A request of a browser for a page: GET or HEAD, for HTML or for the page data of Next.js. */

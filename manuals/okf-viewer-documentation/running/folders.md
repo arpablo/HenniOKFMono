@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Folders and the library title
-description: Naming the library and sorting bundles into folders with descriptions and cover images.
+description: Naming the library and sorting bundles into folders with descriptions, cover images and layouts.
 tags: [folders, library, title]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T09:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:55:00Z" }
 ---
 
 # Shelves for your bundles
@@ -37,7 +37,7 @@ The gear, then **Folders**, shows every folder as a tree with its extent.
   another folder. At most three levels and 200 folders. Names are unique
   among siblings.
 - A folder's own page **renames** it, takes a **description** of
-  one line, **moves** it, takes a **cover image** (JPEG, PNG or WebP, up to 10 MB), chooses its **bundles** from
+  one line, **moves** it, takes a **cover image** (JPEG, PNG or WebP, up to 10 MB) and a **layout**, chooses its **bundles** from
   those of the library with a filter, and **deletes** it with its
   subfolders. A bundle that left the library can be removed from it.
 
@@ -48,9 +48,32 @@ A folder without a cover image shows the photo of a folder. A bundle
 shows the first image of its cover page. Without one it shows two letters of
 its title, over the picture of the layout or a coloured ground.
 
+# A layout for a folder
+
+A folder of recipes may look like a cookbook while the manuals beside it
+stay plain. Under **Layout** on the page of the folder you choose one of the
+shipped layouts or one of your own.
+
+- It applies to the page of the folder and to everything in its bundles:
+  their pages, the reader, the graph, their tags and types.
+- Subfolders take it over until they have a layout of their own.
+- The start page, the search and the settings keep the general layout.
+- It comes before the layout a reader chose for themselves. The page
+  **Layout** tells them so.
+- A bundle that stands in several folders takes the layout of the first of
+  them in the list that has one.
+- A bundle can [name a layout itself](../writing/preparing-a-bundle.md#a-layout-for-the-bundle),
+  which then comes before that of its folder.
+
+When a layout is deleted, its folders show the one of the folder above, or
+the general one. Their page of settings marks it as no longer there.
+
+The look changes on the way from one folder to another. Give a layout only
+to folders with a character of their own.
+
 # Folders in the start configuration
 
-Folders with their descriptions, cover images and bundles can also be written into the library file
+Folders with their descriptions, cover images, layouts and bundles can also be written into the library file
 with which the viewer starts, as a list or as an outline of folders and
 subfolders; [The start configuration](../installing/start-configuration.md)
 shows how. On the first start they become the folders kept here, and from
