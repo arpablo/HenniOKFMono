@@ -4,6 +4,12 @@ What exists and since when, on the one application, its name and start, addresse
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-28: a switch for the reader for maps
+
+The section "Extensions" of `/settings/viewer` also switches the reader for
+maps (decision 168, determination LM). On by default. Looked at in Chromium
+only.
+
 ## 2026-12-27: a switch for the pictures inside SVG files
 
 An SVG file opened on its own shows the photos it holds, and the section

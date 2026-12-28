@@ -41,6 +41,7 @@ import {
   tagsAddress,
   typesAddress,
 } from "../lib/addresses";
+import { featureActive } from "../lib/extensions";
 import { readFeatured } from "../lib/featured";
 import type { Folder } from "../lib/folders";
 import type { Loaded } from "../lib/load";
@@ -341,13 +342,15 @@ export async function BundleHome({
                         </span>
                       </span>
                     </Link>
-                    <Link
-                      href={readerAddress(slug, m.route)}
-                      className="okf-link text-sm"
-                      aria-label={`${t.reader.open}: ${m.title}`}
-                    >
-                      {t.reader.open} <span aria-hidden>→</span>
-                    </Link>
+                    {featureActive("reader") && (
+                      <Link
+                        href={readerAddress(slug, m.route)}
+                        className="okf-link text-sm"
+                        aria-label={`${t.reader.open}: ${m.title}`}
+                      >
+                        {t.reader.open} <span aria-hidden>→</span>
+                      </Link>
+                    )}
                     {admin && (
                       <FeatureToggle
                         bundle={slug}

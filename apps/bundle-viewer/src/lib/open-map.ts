@@ -3,6 +3,7 @@ import { mapByRoute, mapTree } from "@okfmono/okf-index/maps";
 import { getPage } from "@okfmono/okf-index/read";
 import { readAlong } from "@okfmono/okf-index/view";
 import { mapQuery } from "./addresses";
+import { featureActive } from "./extensions";
 import { bundleOf, loadLibrary } from "./load";
 import { readerEntries } from "./map-reader";
 import { flatEntries } from "./reader-entries";
@@ -10,10 +11,12 @@ import { prepareReading } from "./reading";
 
 /**
  * A map as its reader needs it, read once per request and only as far as the
- * visitor may see: null when there is no such bundle or map. Every address of
+ * visitor may see: null when there is no such bundle or map, or while the
+ * admin has the reader switched off. Every address of
  * a page the map holds keeps the map.
  */
 export const openMap = cache(async (slug: string, route: string) => {
+  if (!featureActive("reader")) return null;
   const loaded = await loadLibrary();
   const bundle = bundleOf(loaded, slug);
   const map = bundle ? mapByRoute(bundle.slug, route) : null;

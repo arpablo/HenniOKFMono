@@ -1,15 +1,15 @@
 ---
 type: Guide
 title: Extensions
-description: Switching on and off what the viewer does beyond plain OKF, such as maps, skills as plugins, hazards, embeds, the OKF Structured Concept Profile, ratings, related pages and the pictures inside SVG files.
+description: Switching on and off what the viewer does beyond plain OKF, such as maps, skills as plugins, hazards, embeds, the OKF Structured Concept Profile, ratings, related pages, the pictures inside SVG files and the reader for maps.
 tags: [admins, extensions, maps, hazards, embeds, plugins, scp, ratings]
-generated: { by: claude-code/2.1, at: "2026-12-27T17:10:00Z" }
+generated: { by: claude-code/2.1, at: "2026-12-28T09:30:00Z" }
 ---
 
-# Plain OKF, plus eight switches
+# Plain OKF, plus nine switches
 
 Out of the box the viewer reads plain OKF. Five extensions add more,
-such as reading paths, safety messages and plugins. Three features of the
+such as reading paths, safety messages and plugins. Four features of the
 viewer itself have a switch too, such as the ratings. You decide which of
 them your library uses.
 
@@ -32,17 +32,18 @@ beyond that for pages of a certain type or with a certain key.
 [Skills as plugins](../agents/plugins.md) describe what readers and agents
 see of them.
 
-Three more switches stand in the same list. They read nothing from a bundle.
+Four more switches stand in the same list. They read nothing from a bundle.
 
 | Feature | What the viewer does |
 | --- | --- |
 | Ratings | shows five stars below every page, and the list **Favorites** to a signed-in account ([Ratings and favorites](../users/ratings-and-favorites.md)) |
 | Related pages | names up to three pages close in meaning below the text of a page, and to agents. It needs the [semantic search](../agents/semantic-search.md) |
 | Pictures inside SVG files | shows a photo that an SVG file holds also when a reader opens the file on its own |
+| Reader for maps | shows a whole map as one text whose pages open and close in place ([Maps](../guests/maps.md)). It needs the extension Maps |
 
 # Switching an extension or a feature
 
-The gear, then **Viewer Configuration**, lists all eight in its section
+The gear, then **Viewer Configuration**, lists all nine in its section
 **Extensions**, below the switches for
 [guests](who-sees-what.md#what-guests-may). A toggle switches its
 extension or feature off or on. The button **?** beside a name explains it and says
@@ -54,7 +55,7 @@ and the setting no longer does.
 ![The page Viewer Configuration with the switches for guests and the extensions](../images/extensions.png)
 
 After you switch an extension, the viewer reads the bundles again. With
-many bundles that takes a moment. The three features change at once.
+many bundles that takes a moment. The four features change at once.
 
 # What changes while one is off
 
@@ -85,6 +86,9 @@ extension are not reported.
 * **Pictures inside SVG files off.** An SVG file that is opened on its own
   shows its lines and texts, but no photo it holds. The pages of a bundle
   show the photo as before.
+* **Reader for maps off.** The link **Read as one text** is gone from the
+  start page of a bundle and from its pages, and the address of the reader
+  answers "not found". The maps stay as contents.
 
 Switching it on again brings all of it back, the ratings included.
 
