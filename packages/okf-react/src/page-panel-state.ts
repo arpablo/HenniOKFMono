@@ -215,7 +215,8 @@ export const PAGE_PANEL_SELECTOR = "[data-page-panel]";
 /**
  * Brings an element into view, such as a source a footnote points to or the
  * provenance a badge opens. Where it stands in the panel of the page, the
- * panel opens on the corresponding view first. `then` runs once it can be seen.
+ * panel opens on the corresponding view first, and only the panel scrolls: the
+ * page stays where the reader is. `then` runs once it can be seen.
  */
 export function revealElement(id: string, then?: (el: HTMLElement) => void): boolean {
   const el = document.getElementById(id);
@@ -225,7 +226,12 @@ export function revealElement(id: string, then?: (el: HTMLElement) => void): boo
     for (let d = el.closest("details"); d; d = d.parentElement?.closest("details") ?? null) {
       d.open = true;
     }
-    el.scrollIntoView({ block: "start" });
+    // `scrollIntoView` would move the page behind the panel along.
+    if (panel) {
+      panel.scrollTop += el.getBoundingClientRect().top - contentEdge(panel);
+    } else {
+      el.scrollIntoView({ block: "start" });
+    }
     then?.(el);
   };
   if (panel) {

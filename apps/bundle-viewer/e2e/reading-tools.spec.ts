@@ -100,6 +100,46 @@ test("the panel shows the same on the previous and the next page", async ({ page
   await expect(column.getByLabel("Two steps")).toBeChecked();
   await expect(column.locator(".okf-graph-list")).toHaveAttribute("open", "");
 });
+test("a link into the pinned panel scrolls the panel, not the page", async ({ page }) => {
+  await page.setViewportSize({ width: 1600, height: 500 });
+  await page.goto("/bundles/okf-acme-retail/read/metrics/gross-margin");
+  await page.getByRole("button", { name: "Page details" }).click();
+  await page.getByRole("button", { name: "Pin" }).click();
+  const column = page.locator('[data-page-panel-mode="pinned"] aside');
+  const place = () => page.evaluate(() => window.scrollY);
+  /** How far the top of an element stands below the tabs of the panel. */
+  const belowTabs = (selector: string) =>
+    column.evaluate(
+      (aside, s) =>
+        aside.querySelector(s)!.getBoundingClientRect().top -
+        aside.querySelector('[role="tablist"]')!.getBoundingClientRect().bottom,
+      selector,
+    );
+  // The badge: the first click unfolds the provenance, the second finds it open.
+  const badge = page.locator("article .okf-badges").getByRole("button");
+  await badge.scrollIntoViewIfNeeded();
+  const atBadge = await place();
+  for (let i = 0; i < 2; i++) {
+    await column.evaluate((aside) => (aside.scrollTop = 0));
+    await badge.click();
+    await expect(column.locator("#okf-provenance")).toHaveAttribute("open", "");
+    await expect.poll(() => belowTabs("#okf-provenance")).toBeCloseTo(0, 0);
+    expect(await place()).toBe(atBadge);
+  }
+  // A link to a source, the same way.
+  const link = page.locator('article a[href^="#source-"]').first();
+  const source = (await link.getAttribute("href"))!;
+  await link.scrollIntoViewIfNeeded();
+  const atLink = await place();
+  expect(atLink).toBeGreaterThan(0);
+  for (let i = 0; i < 2; i++) {
+    await column.evaluate((aside) => (aside.scrollTop = 0));
+    await link.click();
+    await expect(column.locator(source)).toBeVisible();
+    await expect.poll(() => belowTabs(source)).toBeCloseTo(0, 0);
+    expect(await place()).toBe(atLink);
+  }
+});
 test("the panel over the page stays open on the next page, on a phone it closes", async ({
   page,
 }) => {
