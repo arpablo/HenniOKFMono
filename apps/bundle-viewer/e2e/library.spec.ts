@@ -332,7 +332,9 @@ test.describe("reading a bundle in detail", () => {
       .toBeGreaterThan(box.width + 150);
     await expect
       .poll(() =>
-        canvas.evaluate((el) => el.clientWidth - el.querySelector("canvas")!.clientWidth),
+        canvas.evaluate(
+          (el: HTMLElement) => el.offsetWidth - el.querySelector("canvas")!.clientWidth,
+        ),
       )
       .toBe(0);
     const one = Number(await canvas.getAttribute("data-graph-nodes"));

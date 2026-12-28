@@ -3,7 +3,7 @@ type: Article
 title: "One Bundle Was Never Going to Be Enough"
 description: "Part 2 of 6. How the OKF Viewer grew from one bundle into a library, with sources on disk and in Git, folders, a search that knows where you are, and a graph."
 tags: [okf, library, sources, git, folders, search, graph, series]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T12:54:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:30:00Z" }
 ---
 
 ![A brushed steel shelf with a long row of steel binders with walnut handles, and two binders standing apart as a group of their own](images/photo-library.jpg)
@@ -137,8 +137,8 @@ pages, clusters you did not plan. I wanted that for bundles too.
 
 So the viewer got a [graph](details/graph.md). Every page of a bundle is a
 dot, coloured by its type. Every link is a line. A click on a dot opens
-the page. Each page also has a small local graph in its details that shows
-only its neighbours.
+the page. Each page also has a local graph that shows only its
+neighbours.
 
 ![The graph of an espresso machine manual, with pages as dots coloured by type and links as lines](images/graph-scp.png)
 

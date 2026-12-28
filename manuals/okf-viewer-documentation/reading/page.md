@@ -3,7 +3,7 @@ type: Guide
 title: A page and its details
 description: The contents, the head and the text of a page, the panel Page details, and reading on a phone.
 tags: [reading, page-details, phone]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T10:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:30:00Z" }
 ---
 
 # What stands where
@@ -38,8 +38,9 @@ Here is where you spend most of your time.
 - **Overview** shows the title, bundle, trust badge and page facts.
   Open the rows for translations, sources and provenance when available.
   A reader who can comment can open the comments on the whole page here.
-- **Connections** shows the graph, relations, other copies and the pages
-  that link here. You can also open the graph of the whole bundle.
+- **Connections** shows relations, other copies and the pages that link
+  here. Two links open the [graph of this page](exploring.md#the-graph-of-a-page)
+  and the graph of the whole bundle in place of the text.
 - **Technical** appears when the page has a concept profile, a contract
   to inspect or front matter. Open a row to read its fields.
 
@@ -47,8 +48,7 @@ Here is where you spend most of your time.
 
 The panel opens on **Overview** and then keeps what you chose to see. Go to
 the previous or the next page, and it shows the same view, the same parts
-unfolded and the same place you scrolled to. Follow the graph from page to
-page, and you see the graph of each next page. An open panel stays open on
+unfolded and the same place you scrolled to. An open panel stays open on
 the next page, except on a narrow screen such as a phone, where it covers
 the text. A footnote that cites a source, or the trust badge, opens the panel at the
 right place. On a wide screen **Pin** turns it into a column beside the

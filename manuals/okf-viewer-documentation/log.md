@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-28
+* **Update**: the graph of a page and the graph of its bundle open in place of the text, beside the contents, from two links in Page details. [Tags, types and the graph](reading/exploring.md) and [A page and its details](reading/page.md) say so.
 * **Update**: the documentation is rebuilt as three manuals over the same pages, [Up and Running](up-and-running.md), the [User Manual](user-manual.md) and the [Admin Handbook](admin-handbook.md). The pages stand in folders by topic, so most of them have a new address, and older entries below link to the page that holds the topic now.
 * **Create**: [Your first bundle](writing/your-first-bundle.md), [Roles and rights](basics/roles-and-rights.md), [Findings](writing/findings.md), [Choosing how to run it](installing/choosing.md), [The settings at a glance](running/settings-overview.md), [Sign-up and e-mail](running/sign-up.md), [Access for agents](running/agent-access.md) and [The data directory](reference/data-directory.md).
 * **Update**: [On a server with Docker](installing/server.md), [Approving plugins](running/approving-plugins.md) and [Backup and restore](running/backup.md) take in what stood only in `INSTALL.md`.
