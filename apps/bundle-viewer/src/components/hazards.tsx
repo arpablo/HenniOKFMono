@@ -56,7 +56,9 @@ export function PageHazards({
 
 /**
  * The hazards of a page by where they stand, so that each stands once:
- * `above` the text, or in the text where it embeds them. A page may embed a
+ * `above` the text, or in the text where it embeds them. A section of a
+ * hazard is not the message with its signal word, and a link only leads to
+ * it, so with either the hazard stays above. A page may embed a
  * hazard under a path its bundle does not have, as a page taken over from
  * another bundle does, and name the same hazard by its concept id. The
  * hazard of the page whose file has the name in that path is then `placed`
@@ -84,10 +86,9 @@ export function hazardPlaces({
   embeds: boolean;
   brokenEmbed: RenderContext["brokenEmbed"];
 } {
-  const { bundle, page, view, embedded } = reading;
-  const inText = new Set(resolved ? embedded.map((p) => p.pageId) : []);
+  const { bundle, page, view, whole } = reading;
   const hazards = pageHazards(bundle.slug, page.pageId).filter(
-    (h) => h.bundle !== bundle.slug || !inText.has(h.pageId),
+    (h) => !resolved || h.bundle !== bundle.slug || !whole.has(h.pageId),
   );
   if (!extensionOn("embeds") || text === null || hazards.length === 0) {
     return { above: hazards, embeds: false, brokenEmbed: undefined };

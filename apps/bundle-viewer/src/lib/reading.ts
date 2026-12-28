@@ -30,6 +30,8 @@ export type Reading = {
   sourceOf: (page: PageRow) => PageSource | null;
   /** The concepts the page takes in, each once; none while the extension is off. */
   embedded: PageRow[];
+  /** The page ids of those it takes in as a whole, not only a section of them. */
+  whole: ReadonlySet<string>;
 };
 
 export function prepareReading(bundle: BundleRow, page: PageRow, now = new Date()): Reading {
@@ -55,16 +57,12 @@ export function prepareReading(bundle: BundleRow, page: PageRow, now = new Date(
     }
     return found;
   };
-  const embedded = extensionOn("embeds") ? embeddedPages(view, page, sourceOf) : [];
-  return { bundle, page, now, view, viewOf, sourceOf, embedded };
+  return { bundle, page, now, view, viewOf, sourceOf, ...embeddedPages(view, page, sourceOf) };
 }
 
 /** The same reading turned to another page of its bundle, for a page that shows several. */
 export function turnTo(reading: Reading, page: PageRow): Reading {
-  const embedded = extensionOn("embeds")
-    ? embeddedPages(reading.view, page, reading.sourceOf)
-    : [];
-  return { ...reading, page, embedded };
+  return { ...reading, page, ...embeddedPages(reading.view, page, reading.sourceOf) };
 }
 
 /** The text an embed sets in, or null where the link stays. */
@@ -83,24 +81,27 @@ export function embeddedText(
 
 /**
  * The concepts a page takes in, itself not counted, each once, by file:
- * those of its own embeds and of the embeds inside them.
+ * those of its own embeds and of the embeds inside them. None while the
+ * extension is off.
  */
 function embeddedPages(
   view: BundleView,
   page: PageRow,
   sourceOf: Reading["sourceOf"],
-): PageRow[] {
+): Pick<Reading, "embedded" | "whole"> {
   const found = new Map<string, PageRow>();
+  const whole = new Set<string>();
   const isConcept = (file: string) => view.byFile.get(file)?.kind === "concept";
   const walk = (text: string, from: string, chain: readonly string[]) => {
     for (const e of bodyEmbeds(text, from, view.files, isConcept).embeds) {
       const set = embeddedText({ view, sourceOf }, chain, e.file, e.fragment);
       if (!set) continue;
       found.set(e.file, set.page);
+      if (e.fragment === null) whole.add(set.page.pageId);
       walk(set.text, e.file, [...chain, e.file]);
     }
   };
-  const source = sourceOf(page);
+  const source = extensionOn("embeds") ? sourceOf(page) : null;
   if (source) walk(source.body, page.file, [page.file]);
-  return [...found.values()];
+  return { embedded: [...found.values()], whole };
 }

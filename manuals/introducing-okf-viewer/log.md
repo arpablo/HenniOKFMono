@@ -2,6 +2,7 @@
 
 ## 2026-12-28
 
+* **Update**: [Hazards](details/hazards.md) and [part 6](beyond-plain-okf.md) say that a hazard the text takes in stands at that place and not above the text as well.
 * **Create**: [Compared with Obsidian](details/obsidian-compared.md) came over from the documentation of the viewer. It names four layouts now, and [part 1](from-obsidian-to-a-viewer.md) links to it.
 * **Update**: the screenshot of Viewer Configuration in [part 6](beyond-plain-okf.md) shows the height of icons.
 * **Update**: [Reading a bundle](details/reading.md), [The graph](details/graph.md) and [Concepts with a lasting id](details/concepts.md) describe the three views in Page details. They and [part 6](beyond-plain-okf.md) have new screenshots.

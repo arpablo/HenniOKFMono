@@ -56,6 +56,10 @@ const BUNDLES: Record<string, Record<string, string>> = {
     "lost.md": concept("Lost", "Will be gone."),
     "hot.md": hazard("Hot surface", "hot", "Do not touch. See [Part](part.md)."),
     "shown.md": concept("Shown", '[Hot](hot.md "embed")', has("hot")),
+    "mentioned.md": concept("Mentioned", "Mind the [Hot surface](hot.md)."),
+    "burn.md": hazard("Burn", "burn", "Do not lean on it.\n\n## Avoid\n\nWear gloves."),
+    "excerpt.md": concept("Excerpt", '[Avoid](burn.md#avoid "embed")', has("burn")),
+    "carrier.md": concept("Carrier", '[Shown](shown.md "embed")', has("hot")),
     "far.md": concept("Far", "Far text.", has("steam")),
     "tour.md": concept(
       "Tour",
@@ -220,6 +224,25 @@ describe("a page in the reading view", () => {
     const source = render("shown", "source");
     expect(count(source, "Do not touch.")).toBe(1);
     expect(source).toContain("data-page-hazards");
+  });
+
+  it("keeps a hazard above a text that only links it", () => {
+    const html = render("mentioned");
+    expect(count(html, "Do not touch.")).toBe(1);
+    expect(html.indexOf("Do not touch.")).toBeLessThan(html.indexOf("Mind the"));
+  });
+
+  it("keeps a hazard above a text that takes in only a section of it", () => {
+    const html = render("excerpt");
+    expect(html).toContain("data-page-hazards");
+    expect(count(html, "Do not lean on it.")).toBe(1);
+    expect(html).toContain('data-okf-hazard="danger"');
+  });
+
+  it("shows a hazard once that stands in the text of an embedded page", () => {
+    const html = render("carrier");
+    expect(count(html, "Do not touch.")).toBe(1);
+    expect(html).not.toContain("data-page-hazards");
   });
 
   it("sets a hazard in the place of an embed without a target, unless the reader wants the links", () => {

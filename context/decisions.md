@@ -210,6 +210,7 @@ repository is looked up here.
 | 169 | A small image in a sentence stays in its line | [reading](decisions/reading.md) |
 | 170 | The admin sets the height of an icon | [reading](decisions/reading.md) |
 | 171 | The documentation as three manuals over the same pages | [documents](decisions/documents.md) |
+| 172 | A hazard stands in the text or above it, never both | [reading](decisions/reading.md) |
 
 ## Determined by Claude, confirmed
 
@@ -524,6 +525,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | LM | How the reader for maps is switched | [application](decisions/application.md) |
 | LN | How the three manuals of the documentation are laid out | [documents](decisions/documents.md) |
 | LO | Which images are icons | [reading](decisions/reading.md) |
+| LP | What counts as a hazard in the text | [reading](decisions/reading.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

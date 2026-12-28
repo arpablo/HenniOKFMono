@@ -3,7 +3,7 @@ type: Reference
 title: Components of the viewer
 description: "The components that belong to the OKF Viewer alone and live in its own folder. The tiles and heads of the start page, the start page of a bundle, the reading page, the search of the header, the plugins and the pictures of Playground and Rhino."
 tags: [components, bundle-viewer, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-27T16:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:14:00Z" }
 ---
 
 # Where they live
@@ -72,7 +72,7 @@ Around it stand a few helpers.
 | Component | Module | What it does |
 | --- | --- | --- |
 | `Comments` | `comments.tsx` | the stars and, for an account that may comment, the comment mode below a page |
-| `PageHazards` | `hazards.tsx` | the hazards of a page as boxes above its body, the gravest first |
+| `PageHazards` | `hazards.tsx` | the hazards of a page that its text does not embed, as boxes above its body, the gravest first |
 | `embedder`, `embeddedPages` | `embeds.tsx` | the function that sets the embeds of a page in for the renderer, and the concepts a page takes in |
 
 # A map as one text
