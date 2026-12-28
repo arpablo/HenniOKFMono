@@ -86,7 +86,9 @@ under \`hazards\` the messages that belong to a page, the gravest first.
 Name them before any step of the page, and read the page of a hazard for
 what follows from it and how to avoid it. \`bundle_hazards\` gives every
 hazard of a bundle with the pages it belongs to. A hazard of a part is not
-by itself a hazard of the whole.
+by itself a hazard of the whole. A page that takes in the text of another
+one does not have its hazards either, so \`read_page\` gives them with that
+page under \`embeds\`. Name them before the steps that come from there.
 
 ## Embeds
 

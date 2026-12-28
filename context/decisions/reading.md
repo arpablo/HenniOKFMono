@@ -131,6 +131,9 @@ On 2026-12-06:
      The user: a hazard the text integrates or embeds stands only there,
      and one that hangs on the concept without standing in its text stands
      before the text. Determination LP.
+174. **A hazard of an embedded page stands before the embedded text**
+     (2026-12-28). The user chose it over leaving the hazard out on the
+     page that embeds. Determination LR.
 
 ## Determined by Claude, confirmed
 
@@ -385,3 +388,10 @@ On 2026-12-08, confirmed with decision 47:
   leave the hazard above the text. The reader for maps follows the same
   rule. `read_page` over MCP still lists every hazard of a page, because an
   agent names them before the steps.
+- **LR. Which hazards an embedded text brings along** (decision 174,
+  2026-12-28, unconfirmed). Those of its page that the embedding page does
+  not show elsewhere, so each stands once, at the first text that has it. Of
+  an embedded section a hazard is left out that its page embeds in another
+  section. They are shown only while the embeds are set in. The page that
+  embeds does not have them, so its own `hazards` and the pages a hazard
+  applies to stay as they were. Over MCP each entry of `embeds` names them.

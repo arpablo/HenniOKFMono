@@ -3,7 +3,7 @@ type: Guide
 title: The MCP tools
 description: Every tool of the MCP server, for reading, images, concepts with an id, hazards, embeds and comments, with the resource and the skills.
 tags: [agents, mcp, tools, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T09:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:20:00Z" }
 ---
 
 # What the server offers
@@ -114,8 +114,9 @@ such a page names them. `bundle_hazards` gives every hazard of a bundle.
 
 A page can take in the text of another page with a link of the title
 `embed` that stands alone in its paragraph. `read_page` lists these pages
-under `embeds`, each with route, title, the section if only one is meant
-and the line of the link. `text` is always the file as written.
+under `embeds`, each with route, title, the section if only one is meant,
+the line of the link, and under `hazards` the hazards of that page. `text`
+is always the file as written.
 
 With `resolved: true` the answer also holds `resolved`, the body with the
 embedded texts set in. Each text stands between the comments

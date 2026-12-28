@@ -8,7 +8,7 @@ import { OkfMarkdown, type RenderContext } from "@okfmono/okf-react/markdown";
 import type { Texts } from "../i18n/en";
 import { iconHeightNow } from "../lib/display";
 import { pageAddress } from "../lib/addresses";
-import type { Reading } from "../lib/reading";
+import { type Reading, embeddedText } from "../lib/reading";
 
 /**
  * The hazards of a page, each as a box with its whole message, the gravest
@@ -24,6 +24,7 @@ export function PageHazards({
   reading,
   level = 1,
   idPrefix = "",
+  className = "okf-content prose mt-8 max-w-none",
   t,
 }: {
   hazards: HazardRow[];
@@ -31,15 +32,12 @@ export function PageHazards({
   level?: number;
   /** What stands before the IDs of the footnotes in the boxes. */
   idPrefix?: string;
+  className?: string;
   t: Texts;
 }) {
   if (hazards.length === 0) return null;
   return (
-    <section
-      className="okf-content prose mt-8 max-w-none"
-      aria-label={t.hazards.onPage}
-      data-page-hazards
-    >
+    <section className={className} aria-label={t.hazards.onPage} data-page-hazards>
       {hazards.map((h, i) => (
         <HazardMessage
           key={`${h.bundle}/${h.pageId}`}
@@ -113,6 +111,56 @@ export function hazardPlaces({
       ) : null;
     },
   };
+}
+
+/**
+ * The hazards that stand before the embedded texts of a page, by the place of
+ * the embed (`embedPlace`): those the embedded page has and neither the page,
+ * an embed before it nor a text set in shows already. Of an embedded section
+ * a hazard is left out that its page embeds at another place. `text` is the
+ * text of the page as it is rendered.
+ */
+export function embedHazards(reading: Reading, text: string): Map<string, HazardRow[]> {
+  const { bundle, page, view, whole } = reading;
+  const places = new Map<string, HazardRow[]>();
+  const isConcept = (file: string) => view.byFile.get(file)?.kind === "concept";
+  const embedsOf = (body: string, file: string) =>
+    bodyEmbeds(body, file, view.files, isConcept).embeds;
+  const key = (h: HazardRow) => JSON.stringify([h.bundle, h.pageId]);
+  const shown = new Set(pageHazards(bundle.slug, page.pageId).map(key));
+  const inText = (h: HazardRow) => h.bundle === bundle.slug && whole.has(h.pageId);
+  const walk = (body: string, chain: readonly string[], at: string) => {
+    for (const e of embedsOf(body, chain.at(-1)!)) {
+      const set = embeddedText(reading, chain, e.file, e.fragment);
+      if (!set) continue;
+      const elsewhere = new Set<string>();
+      if (e.fragment !== null) {
+        const wholes = (b: string) =>
+          embedsOf(b, e.file).flatMap((x) => (x.fragment === null ? [x.file] : []));
+        const here = new Set(wholes(set.text));
+        for (const f of wholes(reading.sourceOf(set.page)?.body ?? "")) {
+          if (!here.has(f)) elsewhere.add(f);
+        }
+      }
+      const place = embedPlace(at, e.start);
+      const before = pageHazards(bundle.slug, set.page.pageId).filter(
+        (h) =>
+          !shown.has(key(h)) &&
+          !inText(h) &&
+          !(h.bundle === bundle.slug && elsewhere.has(view.byId.get(h.pageId)?.file ?? "")),
+      );
+      for (const h of before) shown.add(key(h));
+      if (before.length > 0) places.set(place, before);
+      walk(set.text, [...chain, e.file], place);
+    }
+  };
+  if (extensionOn("embeds") && extensionOn("hazards")) walk(text, [page.file], "");
+  return places;
+}
+
+/** The place of an embed on a page: the offsets of the embeds that lead to it, outermost first. */
+export function embedPlace(outer: string, offset: number | null): string {
+  return `${outer}/${offset ?? ""}`;
 }
 
 /** The name of the file a path or a link leads to, without its folder, ending and fragment. */

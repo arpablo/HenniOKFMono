@@ -3,7 +3,7 @@ type: Specification
 title: Hazards
 description: "A hazard is a concept of the type OKF-Hazard. It is a safety message as a page of its own, with a level in the block x-okf-hazard, and it belongs to the concepts that link or name it."
 tags: [extensions, hazards, safety, warnings]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T10:14:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:20:00Z" }
 x-okf-scp:
   id: urn:uuid:d4fbecda-e196-482d-8bb9-af086f5bbdab
   revision: 1
@@ -96,6 +96,10 @@ A hazard is **not inherited**. When a part has a hazard, the whole that
 contains it does not have it by itself. An author who means the whole
 names the hazard there as well.
 
+An embed does not pass a hazard on either. The page that embeds a text
+does not have its hazards, but the viewer shows them there, before the
+embedded text.
+
 A map and a hazard name hazards without having them. An `index.md` that
 lists the hazards of a folder has none either.
 
@@ -138,9 +142,12 @@ it. It fits a note that belongs to one place of one page.
   links, and one of which it embeds no more than a section. While the
   reader looks at the links in place of the embeds, all of them stand
   before the text.
+* A hazard of an embedded page that would not show otherwise stands before
+  the embedded text, once on the page.
 * The bar of a bundle offers "Hazards", the list of its hazards with the
   pages of each.
 * Over MCP `read_page` lists the hazards of a page with level and title,
+  those of the pages it embeds under `embeds`,
   and `bundle_hazards` lists those of a bundle.
 * A block `warning` in a text is shown as the same box.
 

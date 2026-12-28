@@ -9,7 +9,9 @@ The newest state stands first. The list of all entries is in
 A concept page and the reader for maps showed a hazard once already
 (decisions 161 and 162). An embed of only a section of a hazard no longer
 takes its box away from above the text (decision 172, determination LP), and
-the manuals name each case. Not looked at in Safari.
+the manuals name each case. The hazards of an embedded page stand before its
+text (decision 174, determination LR), also in the reader, and `read_page`
+names them under `embeds`. Not looked at in Safari.
 
 ## 2026-12-28: small images in a sentence stay in the line
 

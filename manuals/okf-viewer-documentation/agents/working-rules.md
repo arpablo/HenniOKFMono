@@ -3,7 +3,7 @@ type: Guide
 title: Working rules
 description: How an agent reads well, how it reports trust and hazards, the fixed rules, and when it asks the user.
 tags: [agents, rules, citing, trust]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T20:03:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:20:00Z" }
 ---
 
 # A good agent is a careful reader
@@ -42,7 +42,7 @@ are the same rules the server hands every agent in its skill
 - A deprecated page is outdated: say so, and read its replacement.
 - A page due for review may be outdated; a draft is not final.
 - Name the hazards of a page. `read_page` lists them under `hazards`,
-  the gravest first. Give the level and the message of each before the
+  the gravest first, and those of an embedded page under `embeds`. Give the level and the message of each before the
   steps it concerns, and never leave one out to keep an answer short.
 - When the bundles do not answer the question, say so instead of filling
   the gap.

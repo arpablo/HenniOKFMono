@@ -60,6 +60,20 @@ const BUNDLES: Record<string, Record<string, string>> = {
     "burn.md": hazard("Burn", "burn", "Do not lean on it.\n\n## Avoid\n\nWear gloves."),
     "excerpt.md": concept("Excerpt", '[Avoid](burn.md#avoid "embed")', has("burn")),
     "carrier.md": concept("Carrier", '[Shown](shown.md "embed")', has("hot")),
+    "steps.md": concept("Steps", "Step text.\n\n## Rinse\n\nRinse it.", has("steam")),
+    "service.md": concept(
+      "Service",
+      'Service text.\n\n1. [Steps](steps.md "embed")\n\n2. [Again](steps.md#rinse "embed")',
+    ),
+    "nested.md": concept("Nested", 'Nested text.\n\n[Service](service.md "embed")'),
+    "warned.md": concept("Warned", '[Steps](steps.md "embed")', has("steam")),
+    "placing.md": concept(
+      "Placing",
+      '## Cold\n\nCold part.\n\n## Warm\n\n[Hot](hot.md "embed")',
+      has("hot"),
+    ),
+    "cold.md": concept("Cold", '[Cold](placing.md#cold "embed")'),
+    "care.md": concept("Care", "* [Service](service.md)", "", "OKF-Map"),
     "far.md": concept("Far", "Far text.", has("steam")),
     "tour.md": concept(
       "Tour",
@@ -245,6 +259,28 @@ describe("a page in the reading view", () => {
     expect(html).not.toContain("data-page-hazards");
   });
 
+  it("shows a hazard of an embedded page once, before its text", () => {
+    for (const route of ["service", "nested"]) {
+      const html = render(route);
+      expect(count(html, "Keep away.")).toBe(1);
+      expect(html.indexOf(" text.</p>")).toBeLessThan(html.indexOf("Keep away."));
+      expect(html.indexOf("Keep away.")).toBeLessThan(html.indexOf("Step text."));
+      // With the links in place of the texts there are no steps to warn about.
+      expect(render(route, "source")).not.toContain("Keep away.");
+    }
+  });
+
+  it("does not repeat a hazard the page has itself before an embedded text", () => {
+    const html = render("warned");
+    expect(count(html, "Keep away.")).toBe(1);
+    expect(html.indexOf("Keep away.")).toBeLessThan(html.indexOf("data-comment-body"));
+  });
+
+  it("leaves out a hazard that the embedded page places in another section", () => {
+    expect(render("cold")).toContain("Cold part.");
+    expect(render("cold")).not.toContain("Do not touch.");
+  });
+
   it("sets a hazard in the place of an embed without a target, unless the reader wants the links", () => {
     const html = render("moved");
     expect(html.match(/Keep away\./g)).toHaveLength(1);
@@ -327,8 +363,8 @@ describe("a page in the reading view", () => {
 
   describe("the reader of a map", () => {
     const open = async () => (await openMap("shop", "deep"))!;
-    const text = async (id: string) => {
-      const o = await open();
+    const text = async (id: string, map = "deep") => {
+      const o = (await openMap("shop", map))!;
       const entry = flatEntries(o.entries).find((e) => e.id === id)!;
       return renderToStaticMarkup(
         <ConceptText
@@ -394,6 +430,13 @@ describe("a page in the reading view", () => {
 
     it("shows the hazards of a concept", async () => {
       expect(await text("entry-one")).toContain("Keep away.");
+    });
+
+    it("shows a hazard of an embedded page once, before its text", async () => {
+      const html = await text("entry-service", "care");
+      expect(count(html, "Keep away.")).toBe(1);
+      expect(html.indexOf("Service text.")).toBeLessThan(html.indexOf("Keep away."));
+      expect(html.indexOf("Keep away.")).toBeLessThan(html.indexOf("Step text."));
     });
 
     it("sets a hazard once in the place of an embed without a target, and marks no dead link", async () => {
