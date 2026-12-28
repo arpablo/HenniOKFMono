@@ -213,8 +213,8 @@ repository is looked up here.
 | 172 | A hazard stands in the text or above it, never both | [reading](decisions/reading.md) |
 | 173 | The graphs of a page stand in place of its text | [reading](decisions/reading.md) |
 | 174 | A hazard of an embedded page stands before the embedded text | [reading](decisions/reading.md) |
-| 175 | A layout per folder | [look](decisions/look.md) |
-| 176 | A layout per bundle | [look](decisions/look.md) |
+| 177 | A layout per folder | [look](decisions/look.md) |
+| 178 | A layout per bundle | [look](decisions/look.md) |
 
 ## Determined by Claude, confirmed
 
@@ -532,7 +532,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | LP | What counts as a hazard in the text | [reading](decisions/reading.md) |
 | LQ | How a graph stands in place of the text | [reading](decisions/reading.md) |
 | LR | Which hazards an embedded text brings along | [reading](decisions/reading.md) |
-| LS | How a folder and a bundle have a layout | [look](decisions/look.md) |
+| LU | How a folder and a bundle have a layout | [look](decisions/look.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

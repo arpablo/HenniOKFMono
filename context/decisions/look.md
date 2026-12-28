@@ -144,13 +144,13 @@ On 2026-12-06:
 157. **A map in focus on the start page** (2026-12-27). The user wants to show
      an `OKF-Map` in the featured area of the start page like a bundle.
 
-175. **A layout per folder** (2026-12-28). The admin gives a folder a layout
+177. **A layout per folder** (2026-12-28). The admin gives a folder a layout
      for its page and everything in its bundles. It comes before the layout a
      visitor chose, which applies only where a folder has none. Subfolders
-     take it over. Determination LS.
-176. **A layout per bundle** (2026-12-28). A bundle names its layout with an
+     take it over. Determination LU.
+178. **A layout per bundle** (2026-12-28). A bundle names its layout with an
      extension key, before that of its folder. The admin can switch that off;
-     it is on by default. Determination LS.
+     it is on by default. Determination LU.
 
 ## Determined by Claude, confirmed
 
@@ -503,8 +503,8 @@ Confirmed with decision 38 (2026-12-08):
   as the card of the map does. The switch stands below that card, not on the
   page of the map (determination HP). A map that is gone gives the standard
   head, not its bundle, as determination GQ has it for a bundle.
-- **LS. How a folder and a bundle have a layout** (2026-12-28, unconfirmed).
-  Decisions 175 and 176. The field `layout` of a folder and the key
+- **LU. How a folder and a bundle have a layout** (2026-12-28, unconfirmed).
+  Decisions 177 and 178. The field `layout` of a folder and the key
   `x-okf-viewer-layout` in the root `index.md` name a shipped layout or a
   custom variant. One that does not exist counts as none and is no fault of
   the library file, since an admin can delete a variant at any time. A

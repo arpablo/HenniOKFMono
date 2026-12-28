@@ -8,7 +8,7 @@ The newest state stands first. The list of all entries is in
 
 The admin gives a folder a layout at `/settings/folders/<id>`, and a bundle
 names one with `x-okf-viewer-layout`, unless the switch "Bundles bring their
-layout" is off (decisions 175 and 176, determination LS). The folder is tested
+layout" is off (decisions 177 and 178, determination LU). The folder is tested
 in Chromium, the key of a bundle in Vitest and looked at in Chromium. Not
 looked at in Safari.
 
