@@ -2,6 +2,7 @@
 
 ## 2026-12-28
 * **Update**: a folder can have a layout for its page and its bundles, and a bundle can name one with the key `x-okf-viewer-layout`, which an admin can switch off. [Folders](running/folders.md), [Preparing a bundle](writing/preparing-a-bundle.md), [Extensions](running/extensions.md), [Choosing a layout](running/layout.md), [Your own layout](taking-part/layout.md), [The start configuration](installing/start-configuration.md) and [Settings](reference/settings.md) say so.
+* **Update**: the viewer ships a fifth layout, Cookbook, which sets a recipe like a printed book. [Choosing a layout](running/layout.md) and [Settings](reference/settings.md) describe it.
 * **Update**: a hazard shows once, at its place when the text takes it in and above the text otherwise. [Hazards](reading/hazards.md) and [Adding maps, hazards and embeds](writing/adding-extensions.md) say where the box stands in each case.
 * **Update**: the graph of a page and the graph of its bundle open in place of the text, beside the contents, from two links in Page details. [Tags, types and the graph](reading/exploring.md) and [A page and its details](reading/page.md) say so.
 * **Update**: a hazard of an embedded page stands before the embedded text. [Hazards](reading/hazards.md) and [Embeds](reading/embeds.md) say so, and [The tools](agents/tools.md) names `hazards` under `embeds`.

@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Style variants
-description: "How the style variants OKF, Playground, Rhino and Cortex, and the custom variants of an admin, give the same markup different looks through tokens, attributes on the element html and rules of their own."
-tags: [components, css, style-variants, playground, rhino, cortex, theming]
-generated: { by: claude-code/2.1.358, at: "2026-12-27T10:00:00Z" }
+description: "How the style variants OKF, Playground, Rhino, Cortex and Cookbook, and the custom variants of an admin, give the same markup different looks through tokens, attributes on the element html and rules of their own."
+tags: [components, css, style-variants, playground, rhino, cortex, cookbook, theming]
+generated: { by: claude-code/2.1.358, at: "2026-12-28T10:55:00Z" }
 ---
 
 # One markup, several looks
@@ -23,7 +23,7 @@ A variant reaches the components in three ways.
 | --- | --- | --- |
 | Tokens | `--color-okf-*`, `--font-okf-*`, `--radius-okf*`, `--leading-okf-body` under `[data-style="…"]` | colours, fonts, corners and line height of every component |
 | Attributes on `html` | `data-hazard-form`, `data-hazards-collapsible`, `data-notice-sign`, `data-header`, `data-heading-weight`, `data-badge-shape`, `data-badge-fill`, `data-badge-case`, `data-button-shape` | settings that a token cannot express, such as the form of a safety message or of a badge |
-| Rules of their own | a style sheet of the application under `[data-style="…"]` | the layout of single pages, as Playground, Rhino and Cortex do |
+| Rules of their own | a style sheet of the application under `[data-style="…"]` | the layout of single pages, as Playground, Rhino, Cortex and Cookbook do |
 
 # The shipped variants
 
@@ -33,15 +33,17 @@ A variant reaches the components in three ways.
 | Playground | `playful` | the blue of OKF on a ground with a breath of lavender, softer lines, heavier headings, large radii, warm accents and its own illustrations |
 | Rhino | `rhino` | parchment, warm brown ink and rust, a dark header, titles in a serif of the system and painted pictures of a hippo in a top hat |
 | Cortex | `cortex` | warm cream, slate ink and coral, tiles in a frame on a stepped base and rendered pictures of a brain on a pedestal |
+| Cookbook | `cookbook` | white, bottle green ink and tomato red, two fonts of its own, the woven stripes of a kitchen towel and photos of food on linen |
 
 The variant OKF stands once more in
 `packages/okf-styles/src/variants.css` under `[data-style="okf"]`. That
 copy exists only so that a sample of OKF can show its values inside a
 page in another variant. A test keeps both copies equal.
 
-Playground, Rhino and Cortex are layouts of the viewer. Everything about them
+Playground, Rhino, Cortex and Cookbook are layouts of the viewer. Everything about them
 lies in a folder of their own, `apps/bundle-viewer/layouts/playful/`,
-`apps/bundle-viewer/layouts/rhino/` and `apps/bundle-viewer/layouts/cortex/`. The file `layout.json` holds the name,
+`apps/bundle-viewer/layouts/rhino/`, `apps/bundle-viewer/layouts/cortex/` and
+`apps/bundle-viewer/layouts/cookbook/`. The file `layout.json` holds the name,
 the description, the values and the pictures, `layout.css` the rules. What
 `layout.json` leaves out comes from OKF.
 
@@ -100,6 +102,22 @@ space inside it are the value `frame` of its `layout.json`. The rules add the
 stepped base below it, two shadows without blur in cream and slate. The start
 page turns its head light when it shows the picture of the layout. A featured
 bundle with a cover keeps the dark veil of OKF.
+
+# How Cookbook restyles the viewer
+
+The rules of Cookbook stand in `apps/bundle-viewer/layouts/cookbook/layout.css`,
+every one under `:root[data-style="cookbook"]`. It is the first shipped layout
+with fonts of its own (`ownFonts`), Young Serif for titles and Alegreya Sans
+for text. Young Serif has one weight, so the rules keep a browser from
+thickening it. The stripes of the kitchen towel are one gradient that closes
+the header, the heads and the footer and stands as the accent rule.
+
+A recipe needs no component of its own. The rules find it by the ids that the
+headings of a page get from their text. Every bullet list after
+`#ingredients` or `#zutaten` becomes a card, up to the next heading of the
+same level. The numbered list right after `#method` or
+`#zubereitung` gets large numbers. The markup stays a list, so nothing
+changes for a screen reader or in another layout.
 
 # The pictures of a layout
 
@@ -181,4 +199,4 @@ the attribute `data-shell`.
 - Every colour that carries text should keep a contrast of at least
   4.5:1. The editor names the contrast of a colour on its ground.
 - A component reads only the tokens `okf`, never a token of one variant.
-- A new page or component should be checked in OKF, in Playground, in Rhino and in Cortex.
+- A new page or component should be checked in OKF, in Playground, in Rhino, in Cortex and in Cookbook.

@@ -55,8 +55,8 @@ in, with one key on its cover page.
 x-okf-viewer-layout: rhino
 ```
 
-The value is the identifier of a layout, such as `okf`, `playful`, `rhino`
-or `cortex`, or the name of a variant the admin made. The bundle only names
+The value is the identifier of a layout, such as `okf`, `playful`, `rhino`,
+`cortex` or `cookbook`, or the name of a variant the admin made. The bundle only names
 the layout and brings none along. A viewer that does not have it shows the
 bundle as it would without the key.
 

@@ -111,9 +111,9 @@ The viewer keeps no reading history (decision 104). `src/lib/instance.ts`
 drops the tables of the former history; `apps/bundle-viewer/e2e/reading-tools.spec.ts`
 checks that none is offered.
 
-`layouts/okf/`, `layouts/playful/`, `layouts/rhino/` and `layouts/cortex/` are the layouts
+`layouts/okf/`, `layouts/playful/`, `layouts/rhino/`, `layouts/cortex/` and `layouts/cookbook/` are the layouts
 after the contract (decision 139), each with `layout.json` and `images/`,
-Playground, Rhino and Cortex also with their rules in `layout.css`; `okf` is the
+Playground, Rhino, Cortex and Cookbook also with their rules in `layout.css`; `okf` is the
 standard, whose tokens stand in `variants.css` of `@okfmono/okf-styles`.
 `src/lib/layouts.ts` holds the places for pictures and the classes a
 layout may address (`STANDARD_LAYOUT`, `LAYOUT_PLACES`, `LayoutPlace`,
