@@ -34,6 +34,7 @@ test.describe("as a guest", () => {
   test("a wrong password is refused", async ({ page }) => {
     await page.goto("/sign-in");
     const form = page.getByRole("form", { name: "Sign in" });
+    await hydrated(form);
     await form.getByLabel("Username").fill(ACCOUNTS.admin.username);
     await form.getByLabel("Password").fill("not-the-password");
     await form.getByRole("button", { name: "Sign in", exact: true }).click();

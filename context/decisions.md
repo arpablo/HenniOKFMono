@@ -538,6 +538,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | LS | How Cookbook is laid out | [look](decisions/look.md) |
 | LU | How a folder and a bundle have a layout | [look](decisions/look.md) |
 | LV | How the handbook for developers is laid out | [documents](decisions/documents.md) |
+| LW | How often a graph tries to draw | [reading](decisions/reading.md) |
 | LT | When the head of a page is a line | [reading](decisions/reading.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |

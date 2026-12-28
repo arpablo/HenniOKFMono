@@ -412,6 +412,10 @@ On 2026-12-08, confirmed with decision 47:
   section. They are shown only while the embeds are set in. The page that
   embeds does not have them, so its own `hazards` and the pages a hazard
   applies to stay as they were. Over MCP each entry of `embeds` names them.
+- **LW. How often a graph tries to draw** (2026-12-28, unconfirmed). A graph
+  that gets no WebGL context tries again after 200 and after another 800
+  milliseconds. Only then does it say that the browser cannot draw it, with
+  its list. A browser without WebGL shows that one second later than before.
 - **LT. When the head of a page is a line** (decision 176, 2026-12-28,
   unconfirmed). Folded, it shows the title and the button, and the browser
   keeps that in `localStorage` for every page and every map. Where the header
