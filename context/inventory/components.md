@@ -22,6 +22,7 @@
 | `head-line.tsx` | the head line of a page | `HeadLinePage`, `HeadLine` |
 | `i18n.ts` | languages, Intl tags, format() | `LOCALES`, `Locale`, `DEFAULT_LOCALE`, `INTL_LOCALE`, `isLocale`, `toLocale`, `format`, `languageName` |
 | `icons.tsx` | line icons | `PersonIcon`, `GroupIcon`, `GearIcon`, `ToolIcon`, `ReviewedIcon`, `ConfirmedIcon`, `UnverifiedIcon`, `ClockIcon`, `ArchiveIcon`, `DraftIcon`, `SpeechIcon`, `CloseIcon`, `PinIcon`, `BookIcon`, `LanguagesIcon`, `GraphIcon`, `TagIcon`, `TypeIcon`, `FindingIcon`, `PaletteIcon` |
+| `icon-height.ts` | up to which height an image in a sentence is an icon by default | `ICON_HEIGHT` |
 | `image-viewer.tsx` | the dialog for images of a page body (client) | `VIEWER_IMAGES`, `ImageViewer` |
 | `labels-de.ts` | the German labels | `okfDe` |
 | `labels-en.ts` | the English labels and their type | `okfEn`, `OkfLabels` |
@@ -36,7 +37,7 @@
 | `collapsible-hazards.tsx` | (client) makes the signal word panel of every safety message a switch while the style variant asks for it | `CollapsibleHazards` |
 | `hazard-box.tsx` | the box of a safety message, drawn by the style sheet in the forms subtle, `iso` and `ansi` | `HazardLabels`, `HazardBox` |
 | `heading.tsx` | a heading of any level, below the sixth with `aria-level` | `Heading` |
-| `markdown.tsx` | the renderer of a body, with the alerts of GitHub and small images in their line | `RenderContext`, `RenderLabels`, `ALERT_KINDS`, `AlertKind`, `ICON_HEIGHT`, `headingId`, `placeId`, `OkfMarkdown` |
+| `markdown.tsx` | the renderer of a body, with the alerts of GitHub and small images in their line | `RenderContext`, `RenderLabels`, `ALERT_KINDS`, `AlertKind`, `headingId`, `placeId`, `OkfMarkdown` |
 | `markers.tsx` | compact markers and their words | `CompactMarkers`, `outlineSuffix` |
 | `media-view.ts` | the shape of a file to embed or link | `MediaView` |
 | `navigation.tsx` | breadcrumb, previous and next, related pages, table of contents | `Breadcrumbs`, `PageNeighbours`, `RelatedPage`, `RelatedPages`, `TableOfContents` |

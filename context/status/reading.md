@@ -8,7 +8,8 @@ The newest state stands first. The list of all entries is in
 
 `OkfMarkdown` marks an image that stands beside words and shows a small one
 as an icon in its line (decision 169, determination LO). Before, every image
-was a block. Looked at in Chromium.
+was a block. The admin sets the height at `/settings/viewer` (decision 170).
+Looked at in Chromium.
 
 ## 2026-12-28: Three views in Page details
 

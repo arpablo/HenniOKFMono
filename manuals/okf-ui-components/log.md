@@ -1,7 +1,7 @@
 # Update Log
 
 ## 2026-12-28
-* **Update**: [Reading a page](reading.md) says when `OkfMarkdown` shows an image as an icon in its line.
+* **Update**: [Reading a page](reading.md) says when `OkfMarkdown` shows an image as an icon in its line, and describes the field `iconHeight` of `RenderContext`.
 * **Update**: [Reading a page](reading.md) describes the tabs. [Concepts](trust-and-concepts.md) and [comments](comments-and-ratings.md) cover the sections.
 
 ## 2026-12-27

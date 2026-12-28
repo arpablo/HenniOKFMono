@@ -123,6 +123,29 @@ describe("the renderer: images in a sentence", () => {
   });
 });
 
+describe("the height of an icon", () => {
+  const text = "See ![The button](../images/a.png).";
+  const media = (height: number) => () => ({
+    href: "/a.png",
+    type: "image/png",
+    width: 90,
+    height,
+    image: true,
+  });
+
+  it("is what the application says, and 0 leaves none", () => {
+    expect(html(text, { iconHeight: 0 })).toContain('class="okf-image"');
+    expect(html(text, { iconHeight: 29 })).toContain('class="okf-image"');
+    expect(html(text, { iconHeight: 30 })).toContain('class="okf-image okf-image--icon"');
+  });
+
+  it("marks an image it shrinks, so that a click still opens it", () => {
+    expect(html(text, { iconHeight: 500, media: media(400) })).toContain(
+      'class="okf-image okf-image--icon okf-image--shrunk"',
+    );
+  });
+});
+
 describe("the renderer: footnotes", () => {
   const text = [
     "Revenue is recognized on delivery.[^policy] See also the note.[^note]",

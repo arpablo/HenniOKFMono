@@ -7,6 +7,7 @@ import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Heading } from "./heading";
 import { format } from "./i18n";
+import { ICON_HEIGHT } from "./icon-height";
 import type { Citation } from "@okfmono/okf/bundle";
 import { type BundleFiles, decideLink, resolve } from "@okfmono/okf/resolve";
 import { isEmbedTitle } from "@okfmono/okf/embeds";
@@ -40,7 +41,7 @@ import { headingId } from "@okfmono/okf/markdown";
  * text of the concept it leads to stands in its place, else the link.
  *
  * A small image that stands in a sentence or in a cell of a table is an icon
- * and stays in the line (`ICON_HEIGHT`); every other image is a block.
+ * and stays in the line (`iconHeight` of the context); every other image is a block.
  *
  * Footnotes keep what `remark-gfm` gives them: the `id` of the reference and
  * of the definition, `data-footnote-ref`, `data-footnote-backref` and the
@@ -67,6 +68,11 @@ export type RenderContext = {
   sanctionedLine: number | null;
   /** Element IDs on the places of the body; on unless set to false. */
   elementIds?: boolean;
+  /**
+   * Up to which height in pixels an image in a sentence is an icon;
+   * `ICON_HEIGHT` by default, none with 0.
+   */
+  iconHeight?: number;
   /** Whether a fenced block of the language `warning` is shown as a safety message. */
   warningBlocks?: boolean;
   /**
@@ -216,9 +222,6 @@ function annotate(labels: { refs: Map<number, string>; defs: Map<number, string>
     walk(tree);
   };
 }
-
-/** Up to this height in pixels an image in a sentence is an icon. */
-export const ICON_HEIGHT = 64;
 
 /** The elements that hold a sentence, and those that hold a cell of a table. */
 const SENTENCES = new Set(["p", "li", "h1", "h2", "h3", "h4", "h5", "h6"]);
@@ -487,7 +490,9 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
       const icon =
         node?.properties?.dataOkfInLine === true &&
         m.height !== null &&
-        m.height <= ICON_HEIGHT;
+        m.height <= (c.iconHeight ?? ICON_HEIGHT);
+      // Shown much smaller than it is, so a click still opens it large.
+      const shrunk = icon && m.height !== null && m.height > ICON_HEIGHT;
       return (
         // Media come unchanged from the bundle, without an optimizer.
         <img
@@ -498,7 +503,7 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
           height={m.height ?? undefined}
           loading="lazy"
           decoding="async"
-          className={icon ? "okf-image okf-image--icon" : "okf-image"}
+          className={`okf-image${icon ? " okf-image--icon" : ""}${shrunk ? " okf-image--shrunk" : ""}`}
         />
       );
     },

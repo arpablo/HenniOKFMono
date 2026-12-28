@@ -45,6 +45,7 @@ const PARTS = [
   "featured.json",
   "visits.json",
   "extensions.json",
+  "display.json",
   "users",
   "styles",
   "folder-images",

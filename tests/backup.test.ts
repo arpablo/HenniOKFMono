@@ -63,6 +63,7 @@ const SETTINGS: Record<string, unknown> = {
   "featured.json": { key: "b".repeat(64) },
   "visits.json": { days: { "2026-12-23": { homeGuests: 3 } } },
   "extensions.json": { off: ["skills"] },
+  "display.json": { iconHeight: 32 },
 };
 
 /** A data directory with the settings and one database. */

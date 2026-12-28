@@ -166,6 +166,20 @@ export const de: Texts = {
     error: "Das ließ sich nicht speichern. Nichts wurde geändert.",
     none: "Die Bibliothek enthält noch kein Bundle.",
   },
+  displaySettings: {
+    title: "Text",
+    text: "Wie der Text einer Seite aussieht. Eine Änderung gilt sofort und für alle.",
+    save: "Speichern",
+    iconHeight: {
+      name: "Icons in der Zeile bis",
+      unit: "Pixel Höhe",
+      help: [
+        "Markdown sagt nur, wo ein Bild steht, nicht ob es ein Icon oder ein Foto ist. Deshalb richtet sich der Viewer nach der Höhe. Ein Bild bis zu dieser Höhe, das in einem Satz oder in einer Tabellenzelle steht, bleibt in der Zeile und wird höchstens so hoch wie sie. Ein höheres bekommt eine eigene Zeile.",
+        "Ein niedriger Wert reißt Sätze mit Icons auseinander, bei 0 bekommt jedes Bild eine eigene Zeile. Ein hoher Wert verkleinert auch Fotos auf Zeilenhöhe, wenn sie ohne Leerzeile direkt unter einem Text stehen. Ein Klick zeigt diese weiterhin groß.",
+        "Ein Bild, das allein in seinem Absatz steht, ist nie betroffen. Voreingestellt sind 64.",
+      ],
+    },
+  },
   extensionSettings: {
     title: "Erweiterungen",
     text: "Was dieser Viewer über reines OKF hinaus kann. Solange eine Erweiterung aus ist, sind ihre Seiten gewöhnliche Konzepte, und keiner ihrer Befunde wird gemeldet. Nach einer Änderung liest der Viewer die Bundles neu.",

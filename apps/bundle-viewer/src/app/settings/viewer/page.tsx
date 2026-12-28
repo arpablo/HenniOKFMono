@@ -6,14 +6,15 @@ import { readGuestAccess } from "@okfmono/okf-next/guest-access";
 import { pageRequires } from "@okfmono/okf-next/session";
 import { format } from "@okfmono/okf-react/i18n";
 import { NotConfiguredNotice } from "../../../components/notices";
-import { SwitchRow, SwitchSection } from "../../../components/switch-section";
+import { NumberRow, SwitchRow, SwitchSection } from "../../../components/switch-section";
 import { getTexts } from "../../../i18n/server";
 import { VIEWER_PATH } from "../../../lib/addresses";
+import { MAX_ICON_HEIGHT, readIconHeight } from "../../../lib/display";
 import { FEATURE_IDS, SWITCH_IDS, readSwitches } from "../../../lib/extensions";
 import { ensureInstance } from "../../../lib/instance";
 import { loadLibrary } from "../../../lib/load";
 import { releaseOrigin } from "../../../lib/release-admin";
-import { setGuestAccessAction, switchExtensionAction } from "./actions";
+import { setGuestAccessAction, setIconHeightAction, switchExtensionAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -22,11 +23,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * The configuration of the viewer for the admin, in two sections that fold,
+ * The configuration of the viewer for the admin, in three sections that fold,
  * with a toggle per row and the explanations behind "?". Guests:
  * what they may beyond reading the bundles, from `access.json` of the data
  * directory. Extensions: what the viewer does beyond plain OKF, each part
  * with what it reads, and the features of the viewer itself, from `extensions.json`, also before the next reading.
+ * Text: up to which height an image in a sentence stays in its line, from `display.json`.
  */
 export default async function ViewerSettingsPage() {
   await ensureInstance();
@@ -37,6 +39,7 @@ export default async function ViewerSettingsPage() {
   const V = t.viewerSettings;
   const A = t.accessSettings;
   const E = t.extensionSettings;
+  const D = t.displaySettings;
   const allowed = readGuestAccess();
   const on = readSwitches(loaded.library.config);
   const count = (n: number, total: number) => format(V.count, { n, total });
@@ -112,6 +115,24 @@ export default async function ViewerSettingsPage() {
             />
           );
         })}
+      </SwitchSection>
+      <SwitchSection
+        id="text"
+        title={D.title}
+        help={D.text}
+        helpLabel={format(V.help, { name: D.title })}
+      >
+        <NumberRow
+          name={D.iconHeight.name}
+          value={readIconHeight(loaded.library.config)}
+          max={MAX_ICON_HEIGHT}
+          unit={D.iconHeight.unit}
+          field="iconHeight"
+          help={D.iconHeight.help}
+          helpLabel={format(V.help, { name: D.iconHeight.name })}
+          save={D.save}
+          action={setIconHeightAction}
+        />
       </SwitchSection>
     </section>
   );

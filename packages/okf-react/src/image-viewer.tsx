@@ -14,11 +14,12 @@ import type { OkfLabels } from "./labels-en";
  * An application renders it once, in its layout; it finds the images that
  * `OkfMarkdown` writes (`.okf-content img.okf-image`) after every change of
  * page and makes them operable with the keyboard. The icons in a sentence are
- * left out: large they show no more. `selector` widens or narrows the images
+ * left out, unless they are shrunk: large they show no more. `selector` widens or narrows the images
  * it takes.
  */
 
-export const VIEWER_IMAGES = ".okf-content img.okf-image:not(.okf-image--icon)";
+export const VIEWER_IMAGES =
+  ".okf-content img.okf-image:is(:not(.okf-image--icon), .okf-image--shrunk)";
 
 type Open = { src: string; alt: string; trigger: HTMLElement };
 

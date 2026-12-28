@@ -208,6 +208,7 @@ repository is looked up here.
 | 167 | A compact page inspector with three views | [reading](decisions/reading.md) |
 | 168 | The reader for maps can be switched off | [application](decisions/application.md) |
 | 169 | A small image in a sentence stays in its line | [reading](decisions/reading.md) |
+| 170 | The admin sets the height of an icon | [reading](decisions/reading.md) |
 
 ## Determined by Claude, confirmed
 
