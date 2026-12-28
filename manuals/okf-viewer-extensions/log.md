@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-28
+* **Update**: [Hazards](hazards.md) and [Embeds](embeds.md) say where a hazard stands. One the text embeds stands at that place only, every other one before the text.
+
 ## 2026-12-27
 * **Update**: [Embeds](embeds.md) says that a hazard of the page stands in the place of an embed of it whose target does not exist.
 

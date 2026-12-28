@@ -127,6 +127,10 @@ On 2026-12-06:
      sentence of a step apart. Determination LO.
 170. **The admin sets the height of an icon** (2026-12-28). The user wants
      the limit of decision 169 as a setting, with an explanation. LO.
+172. **A hazard stands in the text or above it, never both** (2026-12-28).
+     The user: a hazard the text integrates or embeds stands only there,
+     and one that hangs on the concept without standing in its text stands
+     before the text. Determination LP.
 
 ## Determined by Claude, confirmed
 
@@ -375,3 +379,9 @@ On 2026-12-08, confirmed with decision 47:
   `/settings/viewer` (decision 170), kept in `display.json` of the data
   directory and in the backup. An icon taller than 64 pixels is marked as
   shrunk and still opens large with a click.
+- **LP. What counts as a hazard in the text** (decision 172, 2026-12-28,
+  unconfirmed). Only an embed of the whole hazard does, since only that sets
+  the box with the signal word. A plain link and an embed of one section
+  leave the hazard above the text. The reader for maps follows the same
+  rule. `read_page` over MCP still lists every hazard of a page, because an
+  agent names them before the steps.
