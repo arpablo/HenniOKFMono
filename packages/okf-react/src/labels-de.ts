@@ -483,6 +483,7 @@ export const okfDe: OkfLabels = {
     all: "Alle Tags",
     link: "Seiten mit dem Tag {tag}",
     typeLink: "Konzepte vom Typ {type}",
+    also: "auch {names}",
   },
   types: {
     title: "Typen",

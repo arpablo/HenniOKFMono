@@ -293,6 +293,9 @@ export function ReadingPage({
   const isHazard = page.extension === "hazard";
   const hazardOf = isHazard ? hazardConcepts(slug, page.pageId) : [];
   const terms = vocabulary();
+  // The other names of what this page defines, if it is a definition.
+  const aliases =
+    terms.definitions.find((d) => d.bundle === slug && d.pageId === page.pageId)?.aliases ?? [];
   const label = concept ? page.type : t.reading.kind[page.kind as "index" | "log" | "other"];
   const deprecated = trust?.lifecycle.display === "deprecated";
 
@@ -461,6 +464,11 @@ export function ReadingPage({
             {/* The box of a hazard begins with the same sentence. */}
             {page.description && !isHazard && (
               <p className="mt-4 text-xl leading-relaxed text-okf-text">{page.description}</p>
+            )}
+            {aliases.length > 0 && (
+              <p className="mt-2 text-okf-text" data-aliases>
+                {t.definitions.aliases} {aliases.join(", ")}
+              </p>
             )}
             {/* Every action of the page in one row: trust, the
           comment on the whole page, the details, in a map its reader,

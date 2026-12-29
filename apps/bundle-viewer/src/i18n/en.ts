@@ -57,6 +57,8 @@ export const en = {
     sourcesArea: "Where the bundles come from: directories, zip files and Git repositories.",
     foldersArea:
       "Set the title of the library and sort the bundles into folders and subfolders, with cover images.",
+    vocabularyArea:
+      "Say once for all bundles what a type or a tag means and which other names it has.",
     viewerArea: "What guests may do without signing in, and the extensions beyond plain OKF.",
     releasesArea: "Review and approve plugins made from the skills of the bundles.",
     visibilityArea: "Which bundles guests and signed-in accounts see.",

@@ -3,7 +3,7 @@ type: Reference
 title: Tags and graph
 description: "The components that show a bundle from above. The tag cloud and the cloud of the types, the pages of a tag, and the graph of a bundle or of one page with its legend and list."
 tags: [components, tags, graph, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-29T15:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T16:30:00Z" }
 ---
 
 # Tags and types
@@ -19,8 +19,9 @@ All four come from `tags.tsx` and render on the server.
 
 With `bundleHref` and `typeHref`, the bundle and the type of a page in
 `TaggedPages` are links. The clouds show the description of a
-[definition](../packages/okf-index.md) as a hint, `PageTags` the text that
-`hint` gives for a name.
+[definition](../packages/okf-index.md) as a hint and its other names beside
+the name, outside the link. `PageTags` shows the text that `hint` gives for a
+name.
 
 # The graph
 

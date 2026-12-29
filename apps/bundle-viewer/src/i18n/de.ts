@@ -58,6 +58,8 @@ export const de: Texts = {
     sourcesArea: "Woher die Bundles kommen: Verzeichnisse, Zip-Dateien und Git-Repositories.",
     foldersArea:
       "Den Titel der Bibliothek setzen und die Bundles in Ordner und Unterordner sortieren, mit Titelbildern.",
+    vocabularyArea:
+      "Für alle Bundles einmal festlegen, was ein Typ oder ein Tag bedeutet und wie er noch heißt.",
     viewerArea:
       "Was Gäste ohne Anmeldung dürfen, und die Erweiterungen über reines OKF hinaus.",
     releasesArea: "Plugins aus den Skills der Bundles prüfen und freigeben.",

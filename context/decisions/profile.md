@@ -140,6 +140,11 @@ The rules for entries and the list of all of them are in
 185. **The bundle and the type of a result are links** (2026-12-29). On the
    list of a tag the user wants to click on the bundle and on the type of
    each page.
+186. **The vocabulary has a tile, and the other names show in the clouds**
+   (2026-12-29). The user could not find `/settings/vocabulary` and did not
+   see the other names on the pages of types and tags. The settings have a
+   tile for it, and the lists of all types and all tags name them. Details in
+   MC.
 
 ## Determined by Claude, unconfirmed
 
@@ -461,5 +466,13 @@ The rules for entries and the list of all of them are in
   its text nor its aliases. A word of a search is widened only by the names
   of tags in the shared vocabulary. Types work as a filter. One definition
   starts open, several start closed. The page `/settings/vocabulary` is
-  reached from the row in Viewer Configuration and has no tile, since each
-  layout would need a picture for it. The graph keeps the types as written.
+  reached from the row in Viewer Configuration and from a tile of the
+  settings (decision 186). The graph keeps the types as written.
+- **MC. Where the tile of the vocabulary and the other names stand**
+  (decision 186, 2026-12-29, unconfirmed). The tile stands in the area Library
+  after Sources and Folders, only while the extension is on. The choice of
+  what stands in focus then has the row below for itself. OKF, Rhino, Cortex
+  and Cookbook have a picture for the place `settings-vocabulary`, Playground
+  shows the one of OKF. In the clouds the other names stand in small print
+  after the count, outside the link. A name that several bundles define on
+  their own shows none there.

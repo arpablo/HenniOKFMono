@@ -19,6 +19,7 @@ import okf0StylesWebp from "../../layouts/okf/images/styles.webp";
 import okf0TrustWebp from "../../layouts/okf/images/trust.webp";
 import okf0UsersWebp from "../../layouts/okf/images/users.webp";
 import okf0VisibilityWebp from "../../layouts/okf/images/visibility.webp";
+import okf0VocabularyWebp from "../../layouts/okf/images/vocabulary.webp";
 import cookbook1 from "../../layouts/cookbook/layout.json";
 import cookbook1AgentsWebp from "../../layouts/cookbook/images/agents.webp";
 import cookbook1BundleEmptyWebp from "../../layouts/cookbook/images/bundle-empty.webp";
@@ -46,6 +47,7 @@ import cookbook1TrustWebp from "../../layouts/cookbook/images/trust.webp";
 import cookbook1UsersWebp from "../../layouts/cookbook/images/users.webp";
 import cookbook1ViewerWebp from "../../layouts/cookbook/images/viewer.webp";
 import cookbook1VisibilityWebp from "../../layouts/cookbook/images/visibility.webp";
+import cookbook1VocabularyWebp from "../../layouts/cookbook/images/vocabulary.webp";
 import cortex2 from "../../layouts/cortex/layout.json";
 import cortex2AgentsWebp from "../../layouts/cortex/images/agents.webp";
 import cortex2BundleEmptyWebp from "../../layouts/cortex/images/bundle-empty.webp";
@@ -73,6 +75,7 @@ import cortex2TrustWebp from "../../layouts/cortex/images/trust.webp";
 import cortex2UsersWebp from "../../layouts/cortex/images/users.webp";
 import cortex2ViewerWebp from "../../layouts/cortex/images/viewer.webp";
 import cortex2VisibilityWebp from "../../layouts/cortex/images/visibility.webp";
+import cortex2VocabularyWebp from "../../layouts/cortex/images/vocabulary.webp";
 import playful3 from "../../layouts/playful/layout.json";
 import playful3BundleWebp from "../../layouts/playful/images/bundle.webp";
 import playful3EmptyWebp from "../../layouts/playful/images/empty.webp";
@@ -107,6 +110,7 @@ import rhino4TrustWebp from "../../layouts/rhino/images/trust.webp";
 import rhino4UsersWebp from "../../layouts/rhino/images/users.webp";
 import rhino4ViewerWebp from "../../layouts/rhino/images/viewer.webp";
 import rhino4VisibilityWebp from "../../layouts/rhino/images/visibility.webp";
+import rhino4VocabularyWebp from "../../layouts/rhino/images/vocabulary.webp";
 
 /** Every layout by its identifier: its manifest and its pictures by the names of their files. */
 export const LAYOUT_FILES: Record<
@@ -134,6 +138,7 @@ export const LAYOUT_FILES: Record<
       "trust.webp": okf0TrustWebp,
       "users.webp": okf0UsersWebp,
       "visibility.webp": okf0VisibilityWebp,
+      "vocabulary.webp": okf0VocabularyWebp,
     },
   },
   cookbook: {
@@ -165,6 +170,7 @@ export const LAYOUT_FILES: Record<
       "users.webp": cookbook1UsersWebp,
       "viewer.webp": cookbook1ViewerWebp,
       "visibility.webp": cookbook1VisibilityWebp,
+      "vocabulary.webp": cookbook1VocabularyWebp,
     },
   },
   cortex: {
@@ -196,6 +202,7 @@ export const LAYOUT_FILES: Record<
       "users.webp": cortex2UsersWebp,
       "viewer.webp": cortex2ViewerWebp,
       "visibility.webp": cortex2VisibilityWebp,
+      "vocabulary.webp": cortex2VocabularyWebp,
     },
   },
   playful: {
@@ -238,6 +245,7 @@ export const LAYOUT_FILES: Record<
       "users.webp": rhino4UsersWebp,
       "viewer.webp": rhino4ViewerWebp,
       "visibility.webp": rhino4VisibilityWebp,
+      "vocabulary.webp": rhino4VocabularyWebp,
     },
   },
 };

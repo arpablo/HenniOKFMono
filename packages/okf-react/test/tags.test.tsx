@@ -2,9 +2,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { NO_MARKERS } from "@okfmono/okf-index/search";
 import type { TaggedPage } from "@okfmono/okf-index/tag-model";
+import type { Definition } from "@okfmono/okf-index/vocabulary";
 import { okfDe as de } from "@okfmono/okf-react/labels-de";
 import { okfEn as en } from "@okfmono/okf-react/labels-en";
-import { TagCloud, TaggedPages } from "@okfmono/okf-react/tags";
+import { TagCloud, TaggedPages, TypeCloud } from "@okfmono/okf-react/tags";
 
 /** The tag cloud and the list of the pages of a tag. */
 
@@ -31,6 +32,50 @@ describe("the tag cloud", () => {
     expect(out).toContain("okf-tag-cloud__step-1");
     expect(out).toContain("40 pages");
     expect(out).toContain("1 page");
+  });
+
+  it("shows the other names of a tag and of a type beside it, outside the link", () => {
+    const definition = (kind: "tag" | "type", name: string, aliases: string[]): Definition => ({
+      kind,
+      name,
+      aliases,
+      description: "What it means.",
+      bundle: "words",
+      bundleTitle: "Words",
+      pageId: name,
+      route: name,
+      shared: true,
+    });
+    const tags = html(
+      <TagCloud
+        tags={[
+          {
+            tag: "descaling",
+            count: 2,
+            definition: definition("tag", "descaling", ["entkalken"]),
+          },
+          { tag: "map", count: 2, definition: definition("tag", "map", []) },
+        ]}
+        href={href}
+        t={de}
+      />,
+    );
+    expect(tags).toMatch(/<\/a><span class="okf-tag-cloud__aliases"> auch entkalken<\/span>/);
+    expect(tags.match(/okf-tag-cloud__aliases/g)).toHaveLength(1);
+    const types = html(
+      <TypeCloud
+        types={[
+          {
+            type: "Procedure",
+            count: 3,
+            definition: definition("type", "Procedure", ["Playbook", "Runbook"]),
+          },
+        ]}
+        href={href}
+        t={en}
+      />,
+    );
+    expect(types).toContain("also Playbook, Runbook");
   });
 
   it("says so when there is no tag, in German too", () => {

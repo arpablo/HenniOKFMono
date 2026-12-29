@@ -209,6 +209,16 @@ test.describe("as an admin", () => {
     await definition.locator("summary").click();
     await expect(text).toBeHidden();
 
+    // The clouds and the page of the definition name the other names too.
+    const cloud = page.locator(".okf-tag-cloud li");
+    await page.goto("/types");
+    await expect(cloud.filter({ hasText: "Task" })).toContainText("also Routine");
+    await accessible(page);
+    await page.goto("/tags");
+    await expect(cloud.filter({ hasText: "lamp" })).toContainText("also water");
+    await page.goto("/bundles/workshop-words/read/task");
+    await expect(page.locator("[data-aliases]")).toHaveText("Other names: Routine");
+
     // The bundle and the type of a result lead on.
     await page.goto("/tags/water");
     await expect(page.locator("h1")).toContainText("lamp");

@@ -38,6 +38,7 @@ export const LAYOUT_PLACES = {
   /** The tiles of the settings. */
   "settings-sources": {},
   "settings-folders": {},
+  "settings-vocabulary": {},
   "settings-users": {},
   "settings-visibility": {},
   "settings-styles": {},

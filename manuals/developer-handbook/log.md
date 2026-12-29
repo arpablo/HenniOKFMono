@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-29
+* **Update**: a layout has one more place for a picture, `settings-vocabulary`, and the clouds show the other names of a tag or a type. [All keys, places and rules](layouts/reference.md) and [Tags and graph](interface/tags-and-graph.md) say so.
 * **Update**: [Tags and graph](interface/tags-and-graph.md), [okf](packages/okf.md) and [okf-index](packages/okf-index.md) take in the definitions of types and tags, and the links on the bundle and the type of a page.
 * **Update**: [Reading a page](interface/reading.md) names `tabIndex` of `Heading`.
 * **Update**: [The components of the viewer](interface/viewer-components.md) says how a map becomes an e-book.

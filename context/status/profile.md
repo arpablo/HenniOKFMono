@@ -4,6 +4,14 @@ What exists and since when, on the Structured Concept Profile, extension types, 
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-29: the vocabulary is easier to find
+
+The settings have a tile for `/settings/vocabulary` in the area Library, with
+the place `settings-vocabulary` for a picture of the layout (decision 186,
+MC). `TagCloud` and `TypeCloud` show the other names beside a name, and the
+page of a definition shows them below its description. Tested in Chromium
+only.
+
 ## 2026-12-29: a shared vocabulary for types and tags
 
 The extension `vocabulary` (decision 184, MB) reads pages of the types

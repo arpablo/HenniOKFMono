@@ -839,6 +839,13 @@
     color: var(--color-okf-muted);
   }
 
+  .okf-tag-cloud__aliases {
+    margin-left: 0.25rem;
+    font-size: 0.8125rem;
+    color: var(--color-okf-muted);
+    overflow-wrap: anywhere;
+  }
+
   .okf-tag-cloud__step-1 {
     font-size: 0.875rem;
   }

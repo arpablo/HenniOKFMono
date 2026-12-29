@@ -3,7 +3,7 @@ type: Guide
 title: All keys, places and rules
 description: The reference of a layout. Every value of layout.json, every place for a picture, the rules for layout.css and what the check asks for.
 tags: [layouts, style-variants, theming, css, images]
-generated: { by: claude-code/2.1.358, at: "2026-12-29T10:35:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T16:30:00Z" }
 ---
 
 # What a layout is
@@ -166,7 +166,7 @@ A picture lies in `images/` and is named at its place in `images` of
 | `bundle-empty` | the start page of a bundle without pages | empty | 3:2, 960 px wide |
 | `empty`, `not-found`, `search-none` | an empty library or folder, a missing page, a search without results | empty | 1:1, 720 px |
 | `sign-in` | behind the form for signing in | picture | 1:1, 2000 px, the subject at the bottom right, calm at the left and above |
-| `settings-sources`, `settings-folders`, `settings-users`, `settings-visibility`, `settings-styles`, `settings-viewer`, `settings-plugins`, `settings-status` | the tiles of the settings | picture | 3:2, 720 px wide or more |
+| `settings-sources`, `settings-folders`, `settings-vocabulary`, `settings-users`, `settings-visibility`, `settings-styles`, `settings-viewer`, `settings-plugins`, `settings-status` | the tiles of the settings | picture | 3:2, 720 px wide or more |
 | `welcome-start` | the wide picture near the top of the welcome page | empty | 7:4, 2000 px wide |
 | `welcome-read`, `welcome-maps`, `welcome-trust`, `welcome-find`, `welcome-sources`, `welcome-converters`, `welcome-agents`, `welcome-layout` | the chapters of the welcome page, with `alt` | picture | 3:2, 720 px wide or more |
 | `welcome-end` | the end of the welcome page, with `alt` | picture | 3:2, 720 px wide or more |

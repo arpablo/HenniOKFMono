@@ -8,10 +8,13 @@ export async function FeatureSettings({
   t,
   locale,
   query,
+  row = false,
 }: {
   t: Texts;
   locale: string;
   query: { feature?: string; featureError?: string };
+  /** Alone in its row from lg, with the choice beside its button. */
+  row?: boolean;
 }) {
   const loaded = await loadLibrary(locale);
   if (loaded.state !== "ready") return null;
@@ -45,10 +48,12 @@ export async function FeatureSettings({
       )}
       <form
         action={chooseFeatured}
-        className="mt-4 flex flex-col gap-3 sm:max-lg:flex-row sm:max-lg:items-end lg:mt-auto lg:pt-4"
+        className={`mt-4 flex flex-col gap-3 ${row ? "sm:max-md:flex-row sm:max-md:items-end md:max-lg:mt-auto lg:flex-row lg:items-end" : "sm:max-lg:flex-row sm:max-lg:items-end lg:mt-auto lg:pt-4"}`}
       >
         <input type="hidden" name="previous" value={previous} />
-        <label className="grid min-w-0 gap-1 font-medium sm:max-lg:flex-1">
+        <label
+          className={`grid min-w-0 gap-1 font-medium ${row ? "sm:max-md:flex-1 lg:flex-1" : "sm:max-lg:flex-1"}`}
+        >
           {l.selection}
           <select
             name="bundle"
@@ -75,7 +80,9 @@ export async function FeatureSettings({
             )}
           </select>
         </label>
-        <button className="okf-button okf-button--primary self-start sm:max-lg:self-auto">
+        <button
+          className={`okf-button okf-button--primary self-start ${row ? "sm:max-md:self-auto lg:self-auto" : "sm:max-lg:self-auto"}`}
+        >
           {l.apply}
         </button>
       </form>
