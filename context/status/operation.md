@@ -6,13 +6,15 @@ The newest state stands first. The list of all entries is in
 
 ## 2026-12-29: the desktop app for one bundle
 
-`apps/desktop` is the OKF Viewer as an Electron app for macOS: one bundle, a
+`apps/desktop` is the OKF Viewer as an Electron app for macOS, Windows and
+Linux: one bundle, a
 folder or a zip file, opened from the menu, the start page or by dropping it
 on the window or the Dock. No sign-in, no comments, the features on
 `/settings/viewer`, MCP over stdio without a key. The workflow "Desktop"
 builds a dmg and a zip file for arm64 and x64 with an ad-hoc signature and
-puts the zip files into the pre-release `desktop-latest`.
-`apps/desktop/install.sh` installs from there. Decision 187, determinations
+an installer for Windows and an AppImage for Linux, tries each, and puts
+them into the pre-release `desktop-latest`. `apps/desktop/install.sh` and
+`install.ps1` install from there. Decision 187, determinations
 MD and ME. Tried in Electron on Linux under Xvfb. Open: a run on a Mac, tests
 against Electron in the workflow.
 

@@ -32,6 +32,8 @@ if (!process.argv.includes("--skip-next")) {
   console.log("Building the bundle viewer ...");
   execFileSync("npm", ["run", "build", "--workspace=apps/bundle-viewer"], {
     cwd: ROOT,
+    // On Windows npm is a script, which only a shell runs.
+    shell: process.platform === "win32",
     stdio: "inherit",
     env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" },
   });
@@ -81,25 +83,38 @@ fs.cpSync(path.join(VIEWER, "public"), path.join(app, "public"), { recursive: tr
 /**
  * Turbopack loads the external modules through links in `.next/node_modules`,
  * such as `better-sqlite3-<hash>` to `../../../../node_modules/better-sqlite3`.
- * They stay relative, so that they hold on every computer. A link to a module
- * that the app leaves out is removed.
+ * Each must hold on every computer: on macOS and Linux it becomes a relative
+ * link into `build/server/node_modules`, on Windows, where a link there would
+ * be a junction with an absolute path, a copy of the module. A link to a
+ * module that the app leaves out is removed.
  */
 function keepLinksInside(directory) {
   if (!fs.existsSync(directory)) return;
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
     const file = path.join(directory, entry.name);
-    if (entry.isDirectory()) {
+    if (entry.isSymbolicLink()) {
+      settleLink(file);
+    } else if (entry.isDirectory()) {
       keepLinksInside(file);
-      continue;
     }
-    if (!entry.isSymbolicLink()) continue;
-    const target = fs.readlinkSync(file);
-    const resolved = path.resolve(directory, target);
-    if (path.isAbsolute(target) || !resolved.startsWith(SERVER + path.sep)) {
-      console.error(`The link ${file} points outside the app: ${target}`);
-      process.exit(1);
-    }
-    if (!fs.existsSync(resolved)) fs.rmSync(file);
+  }
+}
+
+function settleLink(file) {
+  const target = fs.readlinkSync(file);
+  let module = path.resolve(path.dirname(file), target);
+  if (!module.startsWith(SERVER + path.sep)) {
+    // A link to the build machine: the module of the same name in the app.
+    const scope = path.basename(path.dirname(file));
+    const name = path.basename(file).replace(/-[0-9a-f]{16}$/, "");
+    module = path.join(SERVER, "node_modules", ...(scope.startsWith("@") ? [scope] : []), name);
+  }
+  fs.rmSync(file, { recursive: true, force: true });
+  if (!fs.existsSync(module)) return;
+  if (process.platform === "win32") {
+    fs.cpSync(module, file, { recursive: true, dereference: true });
+  } else {
+    fs.symlinkSync(path.relative(path.dirname(file), module), file);
   }
 }
 

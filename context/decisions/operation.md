@@ -108,7 +108,11 @@ On 2026-12-08, confirmed with decision 47:
   `apps/desktop/install.sh` downloads one with curl, checks the signature
   and copies the app into `/Applications`. A file from curl carries no
   attribute `com.apple.quarantine`, so Gatekeeper does not ask. Nothing is
-  switched off system-wide.
+  switched off system-wide. On 2026-12-29 Armin asked for Windows and
+  Linux too: the viewer serves on a named pipe on Windows, the workflow
+  builds an installer for Windows (NSIS, for the user alone, unsigned) and
+  an AppImage for Linux, and `install.ps1` installs on Windows with
+  `Invoke-WebRequest`, which sets no mark of the web.
 - **KY. How the converters run in Docker** (2026-12-26, unconfirmed).
   Decision 152. One image for all converters, `okf-converters` from
   `docker/Dockerfile.converters`, whose first word chooses the converter.

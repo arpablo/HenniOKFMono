@@ -11,6 +11,7 @@
  * another bundle is opened, the viewer starts anew with it.
  */
 
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -69,7 +70,10 @@ function dataDirectory(): string {
   return process.env.OKF_DATA?.trim() || path.join(app.getPath("userData"), "data");
 }
 
-const socketPath = () => path.join(app.getPath("userData"), "viewer.sock");
+/** Where the viewer serves: a socket file, on Windows a named pipe with a new name each launch. */
+const pipeName = `\\\\.\\pipe\\okf-viewer-${crypto.randomBytes(12).toString("hex")}`;
+const socketPath = () =>
+  process.platform === "win32" ? pipeName : path.join(app.getPath("userData"), "viewer.sock");
 const stateFile = () => path.join(app.getPath("userData"), "state.json");
 
 /** The bundle opened last, if it is still there. */
@@ -98,12 +102,39 @@ function opensAsBundle(file: string): boolean {
   }
 }
 
+/**
+ * What the viewer needs of the environment of the app: the search path and
+ * the home, on Windows also the directories of the system and of the user.
+ */
+function systemEnvironment(): Record<string, string> {
+  const names = ["PATH", "HOME", "LANG", "TMPDIR"];
+  if (process.platform === "win32") {
+    names.push(
+      "Path",
+      "PATHEXT",
+      "SystemRoot",
+      "windir",
+      "ComSpec",
+      "TEMP",
+      "TMP",
+      "USERPROFILE",
+      "APPDATA",
+      "LOCALAPPDATA",
+    );
+  }
+  const env: Record<string, string> = {};
+  for (const name of names) {
+    const value = process.env[name];
+    if (value) env[name] = value;
+  }
+  return env;
+}
+
 /** Starts the viewer on a bundle and resolves when it listens on its socket. */
 function startViewer(bundle: string): Promise<void> {
   const appDir = path.join(serverDirectory(), "apps", "bundle-viewer");
   const env: Record<string, string> = {
-    PATH: process.env.PATH ?? "",
-    HOME: process.env.HOME ?? "",
+    ...systemEnvironment(),
     OKF_APP_DIR: appDir,
     OKF_SOCKET: socketPath(),
     OKF_DATA: dataDirectory(),
@@ -321,6 +352,24 @@ app.on("open-file", (event, file) => {
   else pending = file;
 });
 
+/** A folder or zip file named on the command line, as Windows and Linux hand it to the app. */
+function namedOnCommandLine(argv: string[]): string | null {
+  // During development the arguments name the directory of the app itself.
+  if (!app.isPackaged) return null;
+  const args = argv.slice(1).filter((a) => !a.startsWith("-"));
+  const last = args.at(-1);
+  return last && opensAsBundle(last) ? path.resolve(last) : null;
+}
+
+// One app at a time: a second start hands its bundle to the first.
+if (!app.requestSingleInstanceLock()) app.quit();
+app.on("second-instance", (_event, argv) => {
+  const file = namedOnCommandLine(argv);
+  if (file) void openBundle(file);
+  if (window?.isMinimized()) window.restore();
+  window?.focus();
+});
+
 app.on("window-all-closed", () => app.quit());
 
 app.on("before-quit", () => {
@@ -347,7 +396,7 @@ app.whenReady().then(async () => {
         }),
     );
   });
-  const first = pending ?? lastBundle();
+  const first = pending ?? namedOnCommandLine(process.argv) ?? lastBundle();
   pending = null;
   if (first) await openBundle(first);
   if (!window) window = openWindow();

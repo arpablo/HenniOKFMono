@@ -67,7 +67,7 @@ unless `main` has moved on.
 | Image for `amd64`, which is started, backed up and restored | after a push to `main` | yes |
 | Image for `arm64`, tried in the same way | no | yes |
 | Image of the converters, each of which serves and converts its example | after a push to `main` | yes |
-| `desktop.yml` on macOS, with the desktop app for `arm64` and `x64`, its signatures checked, the zip files in the pre-release `desktop-latest` | after a push to `main` that changes the app, the viewer or a package | no |
+| `desktop.yml` on macOS, Windows and Linux, with the desktop app for each, tried, in the pre-release `desktop-latest` | after a push to `main` that changes the app, the viewer or a package | no |
 
 The times of the load test stand in the summary of the run.
 

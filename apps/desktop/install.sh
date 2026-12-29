@@ -10,7 +10,8 @@
 set -euo pipefail
 
 if [ "$(uname -s)" != "Darwin" ]; then
-  echo "The OKF Viewer app is built for macOS only." >&2
+  echo "This script installs the app on macOS. For Linux, download okf-viewer-linux-x64.AppImage" >&2
+  echo "from the pre-release desktop-latest; on Windows use install.ps1." >&2
   exit 1
 fi
 case "$(uname -m)" in

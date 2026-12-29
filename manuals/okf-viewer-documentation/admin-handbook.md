@@ -19,7 +19,7 @@ with the daily work. What readers see stands in the
 ## Install
 
 * [On your own computer](installing/own-computer.md)
-* [The app for macOS](installing/desktop-app.md)
+* [The desktop app](installing/desktop-app.md)
 * [With Docker on your own computer](installing/docker-own-computer.md)
 * [On a server with Docker](installing/server.md)
 * [Docker without a terminal](installing/docker-manager.md)

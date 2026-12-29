@@ -1,6 +1,7 @@
 # OKF Viewer for the desktop
 
-The OKF Viewer as an Electron application for macOS. It shows one bundle, a
+The OKF Viewer as an Electron application for macOS, Windows and Linux. It
+shows one bundle, a
 folder or a zip file, to the person at the computer. No one signs in, no one
 comments, and no network port is opened. Reading, the search, the graph, the
 maps with their reader and e-book and the layouts are those of the web
@@ -22,6 +23,17 @@ app without asking. A dmg downloaded in a browser carries that mark: macOS
 then opens the app only after you allow it once under Privacy and Security
 in the system settings.
 
+On Windows, one line in PowerShell installs the app for the user:
+
+```powershell
+irm https://raw.githubusercontent.com/arpablo/HenniOKFMono/main/apps/desktop/install.ps1 | iex
+```
+
+The installer is not signed. A file that PowerShell downloads carries no
+mark of the web, so SmartScreen does not warn. On Linux, the AppImage
+`okf-viewer-linux-x64.AppImage` of the pre-release `desktop-latest` runs
+after `chmod +x`.
+
 ## Opening a bundle
 
 Drop a folder or a zip file on the window or on the icon of the app in the
@@ -41,7 +53,8 @@ without a key and with the reading tools only, also while the app is closed.
 The main process starts the standalone output of `apps/bundle-viewer` in a
 utility process of Electron with `OKF_MODE=desktop` and `OKF_BUNDLE` set to
 the bundle. That process serves the viewer on a Unix domain socket in the
-directory of the application, readable by its user alone. The window loads
+directory of the application, readable by its user alone, on Windows on a
+named pipe with a new name each launch. The window loads
 `okf-viewer://app/`, and every request goes through `protocol.handle()` to
 the socket. When another bundle is opened, the viewer starts anew with it.
 
@@ -58,10 +71,13 @@ npm start
 npm run dist         # everything, then the app in release/
 ```
 
-On macOS `npm run dist` makes a dmg and a zip file for Apple silicon and for
-Intel. The workflow `Desktop` builds them on a macOS runner, keeps them as an
-artifact of the run and puts the zip files into the pre-release
-`desktop-latest`, from which `install.sh` installs.
+`npm run dist` builds for the system it runs on: on macOS a dmg and a zip
+file for Apple silicon and for Intel, on Windows an installer, on Linux an
+AppImage. The workflow `Desktop` builds all of them, tries the MCP server
+of each and the page of an example bundle on macOS and Linux
+(`scripts/smoke-mcp.mjs`, `scripts/smoke-app.sh`), keeps them as artifacts
+of the run and puts them into the pre-release `desktop-latest`, from which
+`install.sh` and `install.ps1` install.
 
 For development, `OKF_BUNDLE`, `OKF_DATA` and `OKF_STYLE` are passed on:
 

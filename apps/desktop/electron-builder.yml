@@ -40,5 +40,19 @@ mac:
   hardenedRuntime: false
 linux:
   executableName: okf-viewer
-  target: [dir]
+  category: Office
+  target:
+    - target: AppImage
+      arch: [x64]
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+# Installed for the user alone, without asking for an admin.
+nsis:
+  oneClick: true
+  perMachine: false
+  artifactName: okf-viewer-windows-x64-setup.${ext}
 publish: null
+appImage:
+  artifactName: okf-viewer-linux-x64.${ext}

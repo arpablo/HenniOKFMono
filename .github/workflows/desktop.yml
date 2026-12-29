@@ -1,9 +1,10 @@
-# The desktop application for macOS: a dmg and a zip file for Apple silicon
-# and for Intel, with an ad-hoc signature, built on a macOS runner and kept
-# as an artifact of the run. The zip files also go to the pre-release
-# `desktop-latest`, from which apps/desktop/install.sh installs the app. The
-# app is built from apps/desktop, which is not part of the npm workspace and
-# has its own lock file.
+# The desktop application for macOS, Windows and Linux, built from
+# apps/desktop, which is not part of the npm workspace and has its own lock
+# file. Each build is tried: the MCP server over stdio everywhere, the page
+# of an example bundle on macOS and Linux. The files are kept as artifacts
+# of the run and go to the pre-release `desktop-latest`, from which
+# apps/desktop/install.sh and install.ps1 install. The app has an ad-hoc
+# signature on macOS and none on Windows.
 name: Desktop
 
 on:
@@ -21,13 +22,33 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  # For the pre-release desktop-latest.
-  contents: write
+  contents: read
 
 jobs:
-  mac:
-    runs-on: macos-latest
-    timeout-minutes: 40
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            name: macos
+            target: --mac
+            files: |
+              apps/desktop/release/*.dmg
+              apps/desktop/release/*.zip
+          - os: windows-latest
+            name: windows
+            target: --win
+            files: apps/desktop/release/*.exe
+          - os: ubuntu-latest
+            name: linux
+            target: --linux
+            files: apps/desktop/release/*.AppImage
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -36,40 +57,82 @@ jobs:
           cache: npm
       - run: npm ci
         env:
-          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
       - run: npm ci
         working-directory: apps/desktop
       - run: npm run typecheck
         working-directory: apps/desktop
-      - run: npm run dist
+      - run: npm run build
         working-directory: apps/desktop
         env:
           NEXT_TELEMETRY_DISABLED: "1"
-          # No certificate: the app gets an ad-hoc signature only.
+      - run: npx electron-builder ${{ matrix.target }} --publish never
+        working-directory: apps/desktop
+        env:
+          # No certificate: on macOS an ad-hoc signature only.
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
       - name: Check the signatures
+        if: matrix.name == 'macos'
         working-directory: apps/desktop
         run: |
           for app in release/mac*/*.app; do
             codesign --verify --deep --strict --verbose=2 "$app"
           done
+      - name: Try the MCP server over stdio
+        working-directory: apps/desktop
+        run: |
+          case "${{ matrix.name }}" in
+            macos)
+              app="$(ls -d release/mac-arm64/*.app release/mac/*.app 2>/dev/null | head -1)"
+              binary="$app/Contents/MacOS/OKF Viewer"
+              resources="$app/Contents/Resources" ;;
+            windows)
+              binary="release/win-unpacked/OKF Viewer.exe"
+              resources="release/win-unpacked/resources" ;;
+            linux)
+              binary="release/linux-unpacked/okf-viewer"
+              resources="release/linux-unpacked/resources" ;;
+          esac
+          node scripts/smoke-mcp.mjs "$binary" "$resources/server/mcp-stdio.cjs"
+      - name: Try the app on an example bundle
+        if: matrix.name == 'linux'
+        working-directory: apps/desktop
+        run: xvfb-run -a scripts/smoke-app.sh "$PWD/release/linux-unpacked/okf-viewer" "$GITHUB_WORKSPACE/examples/fina-s1"
+      - name: Try the app on an example bundle
+        if: matrix.name == 'macos'
+        working-directory: apps/desktop
+        run: |
+          app="$(ls -d release/mac-arm64/*.app release/mac/*.app 2>/dev/null | head -1)"
+          scripts/smoke-app.sh "$PWD/$app/Contents/MacOS/OKF Viewer" "$GITHUB_WORKSPACE/examples/fina-s1"
       - uses: actions/upload-artifact@v4
         with:
-          name: okf-viewer-macos
-          path: |
-            apps/desktop/release/*.dmg
-            apps/desktop/release/*.zip
+          name: okf-viewer-${{ matrix.name }}
+          path: ${{ matrix.files }}
           if-no-files-found: error
           retention-days: 14
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      # For the pre-release desktop-latest.
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
       - name: Update the pre-release desktop-latest
-        working-directory: apps/desktop/release
+        working-directory: release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp *-arm64-mac.zip okf-viewer-mac-arm64.zip
           cp "$(ls *-mac.zip | grep -v arm64 | grep -v okf-viewer)" okf-viewer-mac-x64.zip
           gh release view desktop-latest >/dev/null 2>&1 || gh release create desktop-latest \
-            --prerelease --target "$GITHUB_SHA" --title "OKF Viewer for macOS (latest build)" \
-            --notes "Built by the workflow Desktop. Install with apps/desktop/install.sh."
-          gh release upload desktop-latest okf-viewer-mac-arm64.zip okf-viewer-mac-x64.zip --clobber
+            --prerelease --target "$GITHUB_SHA" --title "OKF Viewer for the desktop (latest build)" \
+            --notes "Built by the workflow Desktop. Install with apps/desktop/install.sh or install.ps1."
+          gh release upload desktop-latest --clobber \
+            okf-viewer-mac-arm64.zip okf-viewer-mac-x64.zip \
+            okf-viewer-windows-x64-setup.exe okf-viewer-linux-x64.AppImage

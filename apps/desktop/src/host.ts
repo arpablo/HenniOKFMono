@@ -1,15 +1,15 @@
 /**
  * The host of the bundle viewer inside the desktop application. It runs in a
  * utility process of Electron, loads the standalone output of
- * `apps/bundle-viewer` and serves it on a Unix domain socket, not on a
- * network port: only the main process, and programs of the same user that
- * may open the file, reach it.
+ * `apps/bundle-viewer` and serves it on a Unix domain socket, on Windows on
+ * a named pipe, not on a network port: only the main process, and programs
+ * of the same user that may open it, reach it.
  *
  * The main process starts it with:
  *
  * - `OKF_APP_DIR`: the directory of the standalone output that holds
  *   `server.js` and `.next/`;
- * - `OKF_SOCKET`: the path of the socket file;
+ * - `OKF_SOCKET`: the path of the socket file, or the name of the pipe;
  * - the environment of the viewer (`OKF_DATA`, `OKF_MODE`, ...).
  *
  * When the server listens it posts `{ ready: true }` to the main process.
@@ -71,12 +71,13 @@ async function main(): Promise<void> {
   server.on("request", requestHandler);
   server.on("upgrade", upgradeHandler);
 
-  fs.rmSync(socket, { force: true });
+  const pipe = process.platform === "win32";
+  if (!pipe) fs.rmSync(socket, { force: true });
   await new Promise<void>((resolve, reject) => {
     server.once("error", reject);
     server.listen(socket, () => resolve());
   });
-  fs.chmodSync(socket, 0o600);
+  if (!pipe) fs.chmodSync(socket, 0o600);
   tell({ ready: true });
 
   const stop = () => server.close(() => process.exit(0));

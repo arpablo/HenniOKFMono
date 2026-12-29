@@ -1,15 +1,15 @@
 ---
 type: Guide
-title: The app for macOS
-description: The OKF Viewer as an app on a Mac, for one person and one bundle, without an account, a server or a network port.
-tags: [installation, desktop, macos, mcp]
-generated: { by: claude-code/2.1.358, at: "2026-12-29T18:00:00Z" }
+title: The desktop app
+description: The OKF Viewer as an app for macOS, Windows and Linux, for one person and one bundle, without an account, a server or a network port.
+tags: [installation, desktop, macos, windows, linux, mcp]
+generated: { by: claude-code/2.1.358, at: "2026-12-29T18:30:00Z" }
 ---
 
 # What it is
 
 The app shows one bundle, a folder or a zip file, to the person at the
-Mac. No one signs in and no one comments. It opens no network port and
+computer. It runs on macOS, Windows and Linux. No one signs in and no one comments. It opens no network port and
 needs no server. Reading, the search, the graph, the maps with their
 reader and e-book and the layouts work as in the web application.
 
@@ -20,8 +20,8 @@ of the app.
 
 # Installing it
 
-One line in the Terminal installs the latest build into the folder
-Applications and opens it:
+On a **Mac**, one line in the Terminal installs the latest build into the
+folder Applications and opens it:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/arpablo/HenniOKFMono/main/apps/desktop/install.sh | bash
@@ -30,16 +30,29 @@ curl -fsSL https://raw.githubusercontent.com/arpablo/HenniOKFMono/main/apps/desk
 The script takes the build for Apple silicon or for Intel, as the Mac
 needs it. The app carries an ad-hoc signature, not one from Apple. A file
 that curl downloads carries no mark of a download, so macOS opens the app
-without asking. The protection of macOS stays as it is.
+without asking. The protection of macOS stays as it is. A dmg file
+downloaded in a browser carries that mark. macOS then opens the app only
+after you allow it once under Privacy and Security in the system settings.
 
-A dmg file downloaded in a browser carries that mark. macOS then opens the
-app only after you allow it once under Privacy and Security in the system
-settings.
+On **Windows**, one line in PowerShell installs the app for your user and
+opens it:
+
+```powershell
+irm https://raw.githubusercontent.com/arpablo/HenniOKFMono/main/apps/desktop/install.ps1 | iex
+```
+
+The installer is not signed. Downloaded in a browser, it makes SmartScreen
+warn once, and **More info** then **Run anyway** goes on.
+
+On **Linux**, download `okf-viewer-linux-x64.AppImage` from the
+pre-release `desktop-latest` of the repository, make it executable with
+`chmod +x` and start it. An AppImage needs FUSE, on Ubuntu the package
+`libfuse2t64`.
 
 # Opening a bundle
 
-Drop a folder or a zip file on the window or on the icon of the app in the
-Dock. The menu File opens one too, with **Open Bundle Folder** or **Open
+Drop a folder or a zip file on the window, or on the Mac on the icon of the
+app in the Dock. The menu File opens one too, with **Open Bundle Folder** or **Open
 Bundle Zip File**. At its next start the app opens the bundle shown last.
 
 The app reads the bundle again when it changes, every few seconds. It never
@@ -56,6 +69,8 @@ is closed.
 
 # Where it keeps its data
 
-The data directory is `~/Library/Application Support/OKF Viewer/data`. It
+The data directory is `data` in the directory of the app, on macOS
+`~/Library/Application Support/OKF Viewer/data`, on Windows
+`%APPDATA%\OKF Viewer\data` and on Linux `~/.config/OKF Viewer/data`. It
 holds the index of the bundle, the features switched on and the layout
 chosen.
