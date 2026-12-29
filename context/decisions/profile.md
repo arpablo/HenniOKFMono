@@ -130,6 +130,16 @@ The rules for entries and the list of all of them are in
     rule of the earlier viewer, with folding, the sign of a notice and
     the messages on harm to nature, and the editor of a variant shows
     safety messages in its preview. Determination GF.
+184. **One vocabulary for the types and tags of all bundles** (2026-12-29).
+   The user wants to store definitions of types and tags in a bundle, with
+   other names, a short description and a long text that folds, and wants to
+   unify what bundles define differently. An admin chooses one bundle as the
+   shared vocabulary, which wins over the definitions of single bundles.
+   Bundles can be left out. A list shows deviations and missing definitions.
+   The viewer never writes into a bundle.
+185. **The bundle and the type of a result are links** (2026-12-29). On the
+   list of a tag the user wants to click on the bundle and on the type of
+   each page.
 
 ## Determined by Claude, unconfirmed
 
@@ -441,3 +451,15 @@ The rules for entries and the list of all of them are in
   variant has a tab "Safety messages" and its preview shows three
   safety messages. The signal word still comes from the labels, in the
   language of the reader, and not from the bundle.
+- **MB. How definitions of types and tags are written and which one counts**
+  (decision 184, 2026-12-29, unconfirmed). The types are `OKF-Typedef` and
+  `OKF-Tagdef`, with the prefix of the other extension types, and the key is
+  `x-okf-aliases`. A name comes before an alias, the shared vocabulary before
+  the bundle. A name that pages in view still stand under, such as those of a
+  bundle left out, is taken as it is before it is looked up as an alias. A
+  definition in a bundle the reader may not see counts for nothing, neither
+  its text nor its aliases. A word of a search is widened only by the names
+  of tags in the shared vocabulary. Types work as a filter. One definition
+  starts open, several start closed. The page `/settings/vocabulary` is
+  reached from the row in Viewer Configuration and has no tile, since each
+  layout would need a picture for it. The graph keeps the types as written.

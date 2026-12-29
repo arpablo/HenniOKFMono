@@ -3,10 +3,10 @@ type: Reference
 title: Checklist of OKF 0.3
 description: What to check in a bundle against the Open Knowledge Format 0.3, in the order of a review, with the finding code and severity of each check and whether it decides conformance.
 tags: [reference, okf, conformance, checklist]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T12:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T14:30:00Z" }
 x-okf-scp:
   id: urn:uuid:968d8998-d4ae-4bb3-9caf-5449d2ad1f20
-  revision: 4
+  revision: 5
 ---
 
 # Checklist of OKF 0.3
@@ -121,11 +121,11 @@ Only for a concept of the type `Attested Computation`.
 Never write or change a computation yourself, and never present a value
 as attested.
 
-## 6. Maps, hazards, embeds, skills and plugins
+## 6. Maps, hazards, embeds, definitions, skills and plugins
 
 These checks are no rules of OKF. The OKF Viewer knows the types
-`OKF-Map`, `OKF-Hazard`, `OKF-Skill` and `OKF-Plugin` by their name, and
-it knows embeds. None of these findings decides conformance.
+`OKF-Map`, `OKF-Hazard`, `OKF-Typedef`, `OKF-Tagdef`, `OKF-Skill` and
+`OKF-Plugin` by their name, and it knows embeds. None of these findings decides conformance.
 
 | Check | Code | Severity |
 | --- | --- | --- |
@@ -156,6 +156,15 @@ concept into the page.
 
 An embed whose target does not exist is a broken link and gets
 `link-broken` only.
+
+A concept of the type `OKF-Typedef` says what a type means, one of the
+type `OKF-Tagdef` what a tag means. The title is the name of the type or
+the tag, and `x-okf-aliases` lists its other names.
+
+| Check | Code | Severity |
+| --- | --- | --- |
+| `x-okf-aliases` is a list of names. | `vocabulary-aliases` | warning |
+| No other definition of the same kind in the bundle has the same name or alias, in upper or lower case. | `vocabulary-duplicate` | warning |
 
 The viewer has no finding for skills and plugins. Check them all the
 same and name what you see as a remark.

@@ -3,7 +3,7 @@ type: Reference
 title: Tags and graph
 description: "The components that show a bundle from above. The tag cloud and the cloud of the types, the pages of a tag, and the graph of a bundle or of one page with its legend and list."
 tags: [components, tags, graph, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T10:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T15:00:00Z" }
 ---
 
 # Tags and types
@@ -14,8 +14,13 @@ All four come from `tags.tsx` and render on the server.
 | --- | --- | --- |
 | `TagCloud` | the tags of a bundle or of all bundles. The font of a tag grows in five steps with the number of its pages. | `tags` from `tagCloud()`, `href`, `t` |
 | `TypeCloud` | the types of the concepts as a cloud. A type leads to its concepts. | `types` from `typeCounts()`, `href`, `t` |
-| `TaggedPages` | the pages of a tag or of a type, each with its bundle, type and markers | `pages`, `tag`, `label`, `t` |
-| `PageTags` | the type and the tags of one page as chips ([Reading a page](reading.md)) | `tags`, `href`, `type`, `t` |
+| `TaggedPages` | the pages of a tag or of a type, each with its bundle, type and markers | `pages`, `tag`, `label`, `bundleHref`, `typeHref`, `t` |
+| `PageTags` | the type and the tags of one page as chips ([Reading a page](reading.md)) | `tags`, `href`, `type`, `hint`, `t` |
+
+With `bundleHref` and `typeHref`, the bundle and the type of a page in
+`TaggedPages` are links. The clouds show the description of a
+[definition](../packages/okf-index.md) as a hint, `PageTags` the text that
+`hint` gives for a name.
 
 # The graph
 

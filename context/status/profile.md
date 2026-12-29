@@ -4,6 +4,19 @@ What exists and since when, on the Structured Concept Profile, extension types, 
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-29: a shared vocabulary for types and tags
+
+The extension `vocabulary` (decision 184, MB) reads pages of the types
+`OKF-Typedef` and `OKF-Tagdef` with the key `x-okf-aliases`. The clouds, the
+pages of a type and of a tag, the filters and the search, and MCP take the
+other names together. The page of a type or a tag shows the definition above
+the list. The admin chooses the shared bundle at `/settings/vocabulary`, kept
+in `vocabulary.json`, and sees there what is not unified. The index has no new
+column, the definitions are read from its front matter. The bundle and the
+type of a page in these lists are links (decision 185). A first vocabulary for
+the example bundles is `my-vocabulary` in HenniOKFExamples. Tested in
+Chromium only.
+
 ## 2026-12-11: types in place of the role
 
 - **Decision 73:** the viewer, its extensions and the profile are three

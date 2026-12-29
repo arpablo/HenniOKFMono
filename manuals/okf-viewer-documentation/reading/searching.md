@@ -3,7 +3,7 @@ type: Guide
 title: Searching
 description: The search field, where a search looks, whole questions, mistyped words, the filters and what happens when nothing is found.
 tags: [search, filters, scope]
-generated: { by: claude-code/2.1.353, at: "2026-12-22T15:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T15:00:00Z" }
 ---
 
 # Just start typing
@@ -77,7 +77,8 @@ The button **Filter** narrows the hits.
 
 **Current only** leaves out deprecated pages and pages with an unknown
 status, and shows the replacement of a deprecated page instead. Drafts
-stay. Every filter that is set shows as a chip, and its cross removes it.
+stay. A type or a tag with [other names](exploring.md#what-a-type-or-a-tag-means)
+stands in the filters once. Every filter that is set shows as a chip, and its cross removes it.
 
 # When nothing is found
 

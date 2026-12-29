@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { readBundle } from "@okfmono/okf/bundle";
 import { extensionType } from "@okfmono/okf/extension-types";
 import { HAZARD_KEY } from "@okfmono/okf/hazards";
+import { ALIASES_KEY, definedKind } from "@okfmono/okf/vocabulary";
 import { conformance, FINDING_CODES, severityOf } from "@okfmono/okf/findings";
 import { parseFrontMatter } from "@okfmono/okf/front-matter";
 import { profileOf, RELATION_TYPES, scpReader } from "@okfmono/okf-scp/scp";
@@ -112,8 +113,13 @@ describe("the example bundles", () => {
         const keys = Object.keys(fm.data).filter(
           (k) => k.startsWith("x-") && k !== PROFILE_KEY,
         );
-        // The block of a hazard stands only on a page of the type OKF-Hazard.
-        const own = extensionType(fm.data.type) === "hazard" ? [HAZARD_KEY] : [];
+        // The block of a hazard and the aliases of a definition stand only on their pages.
+        const own =
+          extensionType(fm.data.type) === "hazard"
+            ? [HAZARD_KEY]
+            : definedKind(fm.data.type)
+              ? [ALIASES_KEY]
+              : [];
         expect(keys, path.relative(path.dirname(dirOf(name)), file)).toEqual(own);
       }
     },
@@ -419,6 +425,8 @@ const FAULTY_CODES: Record<string, string[]> = {
     "scp-revision-invalid",
     "scp-role-retired",
     "scp-version-unknown",
+    "vocabulary-aliases",
+    "vocabulary-duplicate",
   ],
   "faulty-scp-copy": ["scp-lang-invalid"],
   "faulty-scp-root": ["scp-not-mapping"],

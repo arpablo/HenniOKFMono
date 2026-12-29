@@ -61,5 +61,17 @@ describe("the pages of a tag", () => {
     expect(out).toContain("Shop");
     expect(out).toContain("Metric");
     expect(out).toContain("Money in.");
+    expect(out).not.toContain('href="/b/');
+    const linked = html(
+      <TaggedPages
+        pages={pages}
+        tag="finance"
+        bundleHref={(b) => `/b/${b}`}
+        typeHref={(t) => `/types/${t}`}
+        t={en}
+      />,
+    );
+    expect(linked).toMatch(/href="\/b\/shop"[^>]*>Shop</);
+    expect(linked).toMatch(/href="\/types\/Metric"[^>]*>Metric</);
   });
 });

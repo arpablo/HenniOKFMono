@@ -47,6 +47,7 @@ PARTS=(
   visits.json
   extensions.json
   display.json
+  vocabulary.json
   users
   styles
   folder-images

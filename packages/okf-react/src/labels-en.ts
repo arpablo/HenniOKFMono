@@ -299,6 +299,8 @@ export const okfEn = {
       "hazard-block": "Hazard block with an unknown key",
       "hazard-level": "Hazard without a level",
       "hazard-image": "Hazard image not found",
+      "vocabulary-aliases": "Aliases that are no list of names",
+      "vocabulary-duplicate": "Type or tag defined twice",
       "embed-inline": "Embed in running text",
       "embed-target": "Embed leads to no concept",
       "embed-section": "Embedded section not found",

@@ -16,6 +16,7 @@ import { NotConfiguredNotice } from "../../components/notices";
 import type { Texts } from "../../i18n/en";
 import { getTexts } from "../../i18n/server";
 import { format } from "@okfmono/okf-react/i18n";
+import { vocabulary } from "@okfmono/okf-index/vocabulary";
 import { ScopePicker } from "@okfmono/okf-react/search-scope";
 import { LayoutImage } from "../../components/layout-image";
 import { loadLibrary } from "../../lib/load";
@@ -59,7 +60,14 @@ export default async function SearchPage({ searchParams }: Props) {
     loaded.tree,
     new Set(loaded.library.bundles.map((b) => b.slug)),
   );
-  const filter = { ...readFilter(params), bundle: null, bundles: scope.slugs };
+  const wanted = readFilter(params);
+  const filter = {
+    ...wanted,
+    // An alias of the vocabulary shows as the type it stands for.
+    type: wanted.type && vocabulary().asked("type", wanted.type, { bundles: scope.slugs }),
+    bundle: null,
+    bundles: scope.slugs,
+  };
   const page = Math.max(1, Number.parseInt(params.get("page") ?? "1", 10) || 1);
   // A reader may type a question or a word the pages do not use: pages with some of the
   // words and pages close in meaning follow when few hold every word.

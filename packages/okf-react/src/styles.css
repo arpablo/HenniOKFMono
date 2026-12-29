@@ -1553,6 +1553,15 @@
     margin-top: 0.125rem;
     overflow-wrap: anywhere;
   }
+  .okf-hit__place a {
+    text-decoration: underline;
+    text-decoration-color: var(--color-okf-faint);
+    text-underline-offset: 3px;
+  }
+  .okf-hit__place a:hover {
+    color: var(--color-okf-accent);
+    text-decoration-color: currentColor;
+  }
   .okf-hit__path {
     font-family: var(--font-okf-mono);
     font-size: 0.75rem;

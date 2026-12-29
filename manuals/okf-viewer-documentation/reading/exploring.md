@@ -3,7 +3,7 @@ type: Guide
 title: Tags, types and the graph
 description: The tag cloud, the type cloud, and the graph of a bundle and of a page.
 tags: [tags, types, graph]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T10:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T15:00:00Z" }
 ---
 
 # Look before you read
@@ -29,6 +29,21 @@ cloud with their counts. A type leads to its pages, first in the same
 bundle, with a link to the same type in every bundle.
 
 ![The types of the pages with their counts](../images/types.png)
+
+# What a type or a tag means
+
+A library can say what its types and tags mean. The description then shows
+when the pointer rests on a name. Above the list of pages stand the
+description, the other names and the whole definition, which you can fold.
+
+![The pages of the type Procedure below its definition](../images/type-definition.png)
+
+Other names lead to the same list. If Playbook is another name of Procedure,
+a click on either shows the pages of both. Each page still says what its
+author wrote.
+
+In the list, the name of the bundle leads to the bundle, and the type of a
+page to all pages of that type.
 
 # The graph of a bundle
 

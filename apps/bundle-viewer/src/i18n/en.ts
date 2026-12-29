@@ -188,6 +188,7 @@ export const en = {
       skills: "Skills and plugins",
       hazards: "Hazards",
       embeds: "Embeds",
+      vocabulary: "Vocabulary of types and tags",
       scp: "Structured Concept Profile",
       ratings: "Ratings",
       related: "Related pages",
@@ -205,6 +206,8 @@ export const en = {
         "A page of the type OKF-Hazard is a safety message. The viewer shows it as a box with its signal word, on its own page and on every page it belongs to. Blocks of the language warning in a text become such boxes too.",
       embeds:
         "A link with the title embed that stands alone in its paragraph takes in the text of the concept it leads to. The viewer shows that text in its place, and a hazard as its box. Every other reader shows the link.",
+      vocabulary:
+        "A page of the type OKF-Typedef or OKF-Tagdef says what a type or a tag means, and with x-okf-aliases which other names it has. The viewer shows the meaning above the pages of a type or tag and takes the other names together, in the clouds, in the search and for agents over MCP. One bundle can hold the vocabulary for the whole library.",
       scp: "Concept ids, revisions, languages and relations between concepts. The viewer shows copies, translations and newer revisions of a page.",
       ratings:
         "Five stars below every page, with the average for everyone, and the list Favorites of the signed-in account. While this is off, the ratings given so far stay stored.",
@@ -358,6 +361,58 @@ export const en = {
     choose: "Several pages carry it at the same revision; choose one.",
     revision: "revision {n}",
     noLang: "no language",
+  },
+  tagPage: {
+    allBundles: "Show the pages with this tag in all bundles",
+  },
+  definitions: {
+    label: "What {name} means, from {bundle}",
+    aliases: "Other names:",
+    more: "Show the whole definition",
+    less: "Hide the whole definition",
+    open: "Open the page of the definition",
+    unused: "No page here uses it.",
+  },
+  vocabularySettings: {
+    setUp: "Set up",
+    title: "Vocabulary",
+    text: "Say once for all bundles what a type or a tag means and which other names it has. The viewer only takes them together when it shows and searches. It never changes a bundle.",
+    off: "The vocabulary is switched off. Switch it on at",
+    saved: "Saved. The vocabulary counts at once.",
+    error: "That could not be saved. Nothing was changed.",
+    shared: "Shared vocabulary",
+    none: "None, every bundle has only its own definitions",
+    gone: "A bundle that is no longer in the library",
+    option: "{title} (definitions: {n})",
+    sharedHint:
+      "The definitions of this bundle count for the whole library. A bundle may define more for itself. Where both define the same name, the shared vocabulary wins.",
+    noDefinitions:
+      "No bundle holds a definition yet. Write a page of the type OKF-Typedef or OKF-Tagdef.",
+    hidden:
+      "Guests do not see “{title}”. For them the shared vocabulary does not count, neither its texts nor its other names.",
+    exempt: "Leave bundles out",
+    exemptHint:
+      "In these bundles the shared vocabulary does not count, for example because a word means something else there.",
+    save: "Save",
+    toDo: "On the way to one vocabulary",
+    counts: "{types} of {allTypes} types and {tags} of {allTags} tags have a definition.",
+    kinds: { type: "Type", tag: "Tag" },
+    overruled: "Defined differently in a bundle",
+    overruledHint:
+      "These bundles define a name themselves that the shared vocabulary defines too. The shared one counts.",
+    here: "In the bundle:",
+    sharedSays: "Shared:",
+    sameDescription: "The description is the same.",
+    noDescription: "no description",
+    unknownAliases: "Other names only this bundle knows:",
+    several: "Defined by several bundles on their own",
+    severalHint: "A definition in the shared vocabulary would bring these together.",
+    missing: { type: "Types without a definition", tag: "Tags without a definition" },
+    missingHint: "Those that stand in the most bundles come first.",
+    nothing: "Nothing to do here.",
+    more: "{n} more",
+    onePage: "1 page",
+    pages: "{n} pages",
   },
   typePage: {
     allBundles: "Show the concepts of this type in all bundles",
@@ -538,7 +593,7 @@ export const en = {
         title: "Extensions",
         note: "The admin switches each one on or off.",
         items:
-          "Maps: reading paths of their own through a bundle|Reader for maps: a whole map as one text whose pages open and close in place|E-books: a whole map as an EPUB file to take along, with cover, contents, pictures and safety messages|Skills and plugins: skills from a bundle for Claude Code and Codex, once an admin approved them|Hazards: safety messages as boxes on every page they belong to, and with every text that is shown elsewhere|Embeds: a text written once and shown on several pages|Concepts with an id: copies, translations and newer revisions of a page",
+          "Maps: reading paths of their own through a bundle|Reader for maps: a whole map as one text whose pages open and close in place|E-books: a whole map as an EPUB file to take along, with cover, contents, pictures and safety messages|Skills and plugins: skills from a bundle for Claude Code and Codex, once an admin approved them|Hazards: safety messages as boxes on every page they belong to, and with every text that is shown elsewhere|Embeds: a text written once and shown on several pages|Vocabulary: what a type or a tag means, and one list for all its names across the bundles|Concepts with an id: copies, translations and newer revisions of a page",
       },
       agents: {
         title: "AI agents",

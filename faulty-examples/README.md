@@ -8,7 +8,7 @@ lists them on the page and on the status page.
 | --- | --- |
 | `faulty-okf/` | the rules of OKF: front matter, values, provenance, paths, links and images, computations, reserved files, a review date that has passed |
 | `faulty-okf-no-index/` | a bundle without a root `index.md`, and so without a version, with a path that resolves only from the root |
-| `faulty-scp/` | the rules of the OKF Structured Concept Profile: ids, revisions, languages, the retired key `role` and relations, and a translation behind its concept; maps without structure, with entries that lead nowhere and in a cycle; and hazards without a level, with an unknown one, with a sign that is missing, and a relation `has-hazard` to a page that is no hazard; and embeds in running text, of a page that is no concept, of a section that is not there, in a cycle, nested too deep and in another language |
+| `faulty-scp/` | the rules of the OKF Structured Concept Profile: ids, revisions, languages, the retired key `role` and relations, and a translation behind its concept; maps without structure, with entries that lead nowhere and in a cycle; and hazards without a level, with an unknown one, with a sign that is missing, and a relation `has-hazard` to a page that is no hazard; and embeds in running text, of a page that is no concept, of a section that is not there, in a cycle, nested too deep and in another language; and definitions of types and tags with an alias that is taken or cannot be read |
 | `faulty-scp-copy/` | a second bundle with a copy of a concept of `faulty-scp` that reads differently, and a root language that cannot be read |
 | `faulty-scp-root/` | a root whose block `x-okf-scp` is no mapping, so that the profile is not read |
 

@@ -9,6 +9,7 @@ import {
 import { pageHrefOf } from "./config.ts";
 import { SEARCH_SEPARATOR } from "./schema.ts";
 import { normalizeTag } from "./tag-model.ts";
+import { type Vocabulary, vocabulary } from "./vocabulary.ts";
 import { wordsNear } from "./words.ts";
 import type { EffectiveStatus } from "@okfmono/okf/metadata";
 import { TRUST_TIERS, type TrustTier, followReplacement, pageTrust } from "@okfmono/okf/trust";
@@ -21,7 +22,9 @@ import { TRUST_TIERS, type TrustTier, followReplacement, pageTrust } from "@okfm
  * A page must hold every word; a caller that takes questions lets the pages
  * with any of the words follow (`SearchOptions.anyWord`), and one with a
  * ranking by meaning adds its pages (`SearchOptions.close`). A word that
- * stands on no page can be corrected first (`SearchOptions.correct`).
+ * stands on no page can be corrected first (`SearchOptions.correct`). A word
+ * the shared vocabulary knows as a tag also finds the pages that carry that tag
+ * under another of its names (`vocabulary.ts`).
  *
  * Tier and staleness are computed at query time from the stored instants and
  * `now`; they are never stored.
@@ -96,6 +99,45 @@ export function ftsQuery(q: string, columns?: string): string | null {
   if (terms.length === 0) return null;
   const part = terms.map(ftsTerm).join(" ");
   return columns ? `{${columns}} : (${part})` : part;
+}
+
+/**
+ * The query for every word in which a word that names a tag of the shared
+ * vocabulary may also stand as one of its other names, among the tags of the
+ * page. Null when no word of the query does.
+ */
+function ftsSynonymQuery(q: string, terms: Vocabulary): string | null {
+  const text = trimmed(q);
+  if (!text) return null;
+  let any = false;
+  const parts = termsOf(text).map((t) => {
+    const names = terms
+      .synonyms("tag", unsigned(t.text))
+      .map((n) => n.replace(/"/g, "").trim())
+      .filter(Boolean);
+    if (names.length < 2) return ftsTerm(t);
+    any = true;
+    return `(${ftsTerm(t)} OR tags : (${names.map((n) => `"${n}"`).join(" OR ")}))`;
+  });
+  return any ? parts.join(" AND ") : null;
+}
+
+/**
+ * Every page the query for every word finds, then those it finds only through
+ * the other names of a tag. A bundle that is exempt from the shared vocabulary
+ * is not asked for those.
+ */
+function strictMatches(db: Database, q: string, terms: Vocabulary, ranked = true): Match[] {
+  const strict = matches(db, ftsQuery(q)!, ranked);
+  const wider = ftsSynonymQuery(q, terms);
+  if (!wider) return strict;
+  const seen = new Set(strict.map((m) => keyOf(m.page)));
+  return [
+    ...strict,
+    ...matches(db, wider, ranked).filter(
+      (m) => !seen.has(keyOf(m.page)) && terms.sharedFor(m.page.bundle),
+    ),
+  ];
 }
 
 /**
@@ -453,8 +495,11 @@ function matches(db: Database, fts: string, ranked = true): Match[] {
  * filter names no tag. One statement for all of them: the spelling of a tag
  * is compared as `normalizeTag()` writes it, which SQL cannot.
  */
-function tagged(filter: SearchFilter): ReadonlySet<string> | null {
-  const wanted = (filter.tags ?? []).map(normalizeTag).filter(Boolean);
+function tagged(filter: SearchFilter, terms: Vocabulary): ReadonlySet<string> | null {
+  const wanted = (filter.tags ?? [])
+    .map(normalizeTag)
+    .filter(Boolean)
+    .map((t) => terms.asked("tag", t, filter));
   if (wanted.length === 0) return null;
   const rows = (openIndex()
     ?.prepare(
@@ -468,15 +513,18 @@ function tagged(filter: SearchFilter): ReadonlySet<string> | null {
   }[];
   // Many pages of a bundle carry the same tags.
   const known = new Map<string, boolean>();
-  const carries = (tags: string) => {
-    let all = known.get(tags);
+  const carries = ({ bundle, tags }: { bundle: string; tags: string }) => {
+    const key = `${bundle}\u0001${tags}`;
+    let all = known.get(key);
     if (all === undefined) {
-      const own = new Set((JSON.parse(tags) as string[]).map(normalizeTag));
-      known.set(tags, (all = wanted.every((t) => own.has(t))));
+      const own = new Set(
+        (JSON.parse(tags) as string[]).map((t) => terms.nameOf("tag", t, bundle)),
+      );
+      known.set(key, (all = wanted.every((t) => own.has(t))));
     }
     return all;
   };
-  return new Set(rows.filter((r) => carries(r.tags)).map(keyOf));
+  return new Set(rows.filter(carries).map(keyOf));
 }
 
 /**
@@ -495,13 +543,14 @@ export function search(
   const db = openIndex();
   if (!db) return null;
   if (!ftsQuery(q)) return EMPTY;
+  const terms = vocabulary();
   const { query: asked, corrected } = options.correct
-    ? correctedQuery(db, q)
+    ? correctedQuery(db, q, terms)
     : { query: q, corrected: [] };
-  const strict = matches(db, ftsQuery(asked)!);
+  const strict = strictMatches(db, asked, terms);
   let mode: SearchMode = "all-words";
-  const carrying = tagged(filter);
-  let kept = narrow(strict, filter, carrying, now);
+  const carrying = tagged(filter, terms);
+  let kept = narrow(strict, filter, carrying, now, terms);
   // By the limit alone, not the offset: every page of a result is of one mode.
   if (kept.list.length < limit) {
     // The pages with every word stay in front, in their order.
@@ -512,7 +561,7 @@ export function search(
       .filter((c) => !seen.has(keyOf(c)))
       .flatMap((c) => closeMatch(c) ?? []);
     if (some.length > 0 || close.length > 0) {
-      const more = narrow([...strict, ...fused(some, close)], filter, carrying, now);
+      const more = narrow([...strict, ...fused(some, close)], filter, carrying, now, terms);
       if (more.list.length > kept.list.length) {
         kept = more;
         mode = more.list.some((m) => m.start !== undefined) ? "hybrid" : "any-word";
@@ -534,15 +583,21 @@ export function search(
 /**
  * The query with the closest word of the index in place of each word that
  * begins no word on a page the reader sees. Among words equally close the
- * one on most of those pages wins. Words quoted together stay.
+ * one on most of those pages wins. Words quoted together stay, and so does a
+ * name of a tag of the shared vocabulary, which finds that tag.
  */
-function correctedQuery(db: Database, q: string): { query: string; corrected: Correction[] } {
+function correctedQuery(
+  db: Database,
+  q: string,
+  vocabulary: Vocabulary,
+): { query: string; corrected: Correction[] } {
   const pages = db.prepare(`SELECT count(*) ${FOUND}`).pluck();
   const stands = db.prepare(`SELECT 1 ${FOUND} LIMIT 1`).pluck();
   const corrected: Correction[] = [];
   const terms = termsOf(q.trim()).map((term) => {
     const from = unsigned(term.text);
-    if (term.phrase || !from || stands.get(ftsTerm({ text: from, phrase: false }))) return term;
+    if (term.phrase || !from || vocabulary.synonyms("tag", from).length > 1) return term;
+    if (stands.get(ftsTerm({ text: from, phrase: false }))) return term;
     for (const group of wordsNear(db, from)) {
       let best: { word: string; pages: number } | null = null;
       for (const word of group) {
@@ -616,7 +671,9 @@ function underFilter(filter: SearchFilter, now: Date): ReadonlySet<string> {
   const db = openIndex();
   if (!db) return new Set();
   const facets = hasFacet(filter) || filter.current || filter.language;
-  const carrying = tagged(filter);
+  const terms = vocabulary();
+  const carrying = tagged(filter, terms);
+  const type = filter.type ? terms.asked("type", filter.type, filter) : null;
   const rows = db
     .prepare(
       `SELECT ${facets ? `${MATCH_COLUMNS}, b.uses_trust` : "p.bundle, p.page_id"}
@@ -635,7 +692,7 @@ function underFilter(filter: SearchFilter, now: Date): ReadonlySet<string> {
         continue;
       }
       if (filter.language && (page.language ?? "unknown") !== filter.language) continue;
-      if (hasFacet(filter) && !inFacets(page.type, facts, filter)) continue;
+      if (hasFacet(filter) && !inFacets(page, facts, filter, type, terms)) continue;
     }
     pages.add(key);
   }
@@ -655,9 +712,16 @@ export function countHits(
   if (!db) return null;
   const query = ftsQuery(q);
   if (!query) return 0;
-  const carrying = tagged(filter);
-  if (filter.language || filter.current || carrying || hasFacet(filter)) {
-    return narrow(matches(db, query, false), filter, carrying, now).list.length;
+  const terms = vocabulary();
+  const carrying = tagged(filter, terms);
+  if (
+    filter.language ||
+    filter.current ||
+    carrying ||
+    hasFacet(filter) ||
+    ftsSynonymQuery(q, terms)
+  ) {
+    return narrow(strictMatches(db, q, terms, false), filter, carrying, now, terms).list.length;
   }
   try {
     const rows = db
@@ -679,6 +743,7 @@ function narrow(
   filter: SearchFilter,
   carrying: ReadonlySet<string> | null,
   now: Date,
+  terms: Vocabulary,
 ): { list: Match[] } & Pick<SearchResult, "bundles" | "facets"> {
   const perBundle = new Map<string, FacetCount>();
   for (const { page, bundleTitle, start } of all) {
@@ -701,7 +766,9 @@ function narrow(
   const language = (c: Match) => c.page.language ?? "unknown";
   const facets = {
     language: count(list, language),
-    type: count(list, (c) => (c.facts ? c.page.type : null)),
+    type: count(list, (c) =>
+      c.facts && c.page.type ? terms.nameOf("type", c.page.type, c.page.bundle) : null,
+    ),
     status: count(list, (c) => c.facts?.status ?? null),
     tier: count(list, (c) => c.facts?.tier ?? null),
     stale: count(list, (c) => c.facts?.stale ?? null),
@@ -710,15 +777,25 @@ function narrow(
   if (filter.language) list = list.filter((c) => language(c) === filter.language);
   if (carrying) list = list.filter((c) => carrying.has(keyOf(c.page)));
   if (hasFacet(filter)) {
-    list = list.filter(({ facts, page }) => inFacets(page.type, facts ?? null, filter));
+    const type = filter.type ? terms.asked("type", filter.type, filter) : null;
+    list = list.filter(({ facts, page }) => inFacets(page, facts ?? null, filter, type, terms));
   }
   return { list, bundles, facets };
 }
 
-/** Whether a page passes the facets of type, status, tier and staleness; none but a concept does. */
-const inFacets = (type: string | null, facts: PageFacts | null, filter: SearchFilter) =>
+/**
+ * Whether a page passes the facets of type, status, tier and staleness; none
+ * but a concept does. `type` is the type of the filter as the vocabulary names it.
+ */
+const inFacets = (
+  page: Pick<MatchPage, "bundle" | "type">,
+  facts: PageFacts | null,
+  filter: SearchFilter,
+  type: string | null,
+  terms: Vocabulary,
+) =>
   facts !== null &&
-  (!filter.type || type === filter.type) &&
+  (!type || (page.type !== null && terms.nameOf("type", page.type, page.bundle) === type)) &&
   (!filter.status || facts.status === filter.status) &&
   (!filter.tier || facts.tier === filter.tier) &&
   (!filter.stale || facts.stale === filter.stale);

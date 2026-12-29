@@ -77,6 +77,8 @@ export const FINDING_CODES = {
   "embed-section": { severity: "warning", rule: "Embeds" },
   "embed-cycle": { severity: "warning", rule: "Embeds" },
   "embed-depth": { severity: "warning", rule: "Embeds" },
+  "vocabulary-aliases": { severity: "warning", rule: "OKF-Typedef" },
+  "vocabulary-duplicate": { severity: "warning", rule: "OKF-Typedef" },
   "scp-not-mapping": { severity: "error", rule: "SCP 0.2" },
   "scp-key-unknown": { severity: "info", rule: "SCP 0.2" },
   "scp-version-unknown": { severity: "warning", rule: "SCP 0.2" },

@@ -80,6 +80,9 @@
 | `src/lib/reading.ts` | what the reading view of a page needs, once per request: the views of its bundles, the sources of its pages, the moment, the concepts it takes in (`Reading`, `prepareReading`, `turnTo`, `embeddedText`) |
 | `src/lib/related.ts` | the related pages of a page, up to three of its bundle: as rows for MCP, and as the reading page lists them below the text (`relatedRows`, `relatedPages`, `RELATED_PAGES`) |
 | `src/lib/embed-view.ts` | the view of the embeds a reader chose, from the cookie `okf-embeds` |
+| `src/lib/vocabulary.ts` | the shared vocabulary and the bundles left out, in `vocabulary.json` | `readSharedVocabulary`, `setSharedVocabulary`, `vocabularyChoice` |
+| `src/components/definitions.tsx` | `Definitions`, what a type or a tag means, above the list of its pages |
+| `src/app/settings/vocabulary/page.tsx` | the shared vocabulary for the admin, and what is not unified |
 | `src/components/hazards.tsx` | `PageHazards`, the hazards of a concept as boxes above its body |
 | `src/app/bundles/[slug]/hazards/page.tsx` | the hazards of a bundle with the concepts each applies to |
 | `src/components/comments.tsx` | the stars and the comment mode below a page: `Comments` |

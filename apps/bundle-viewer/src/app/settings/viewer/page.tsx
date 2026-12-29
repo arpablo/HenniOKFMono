@@ -8,7 +8,7 @@ import { format } from "@okfmono/okf-react/i18n";
 import { NotConfiguredNotice } from "../../../components/notices";
 import { NumberRow, SwitchRow, SwitchSection } from "../../../components/switch-section";
 import { getTexts } from "../../../i18n/server";
-import { VIEWER_PATH } from "../../../lib/addresses";
+import { VIEWER_PATH, VOCABULARY_PATH } from "../../../lib/addresses";
 import { MAX_ICON_HEIGHT, readIconHeight } from "../../../lib/display";
 import { FEATURE_IDS, SWITCH_IDS, readSwitches } from "../../../lib/extensions";
 import { ensureInstance } from "../../../lib/instance";
@@ -93,7 +93,9 @@ export default async function ViewerSettingsPage() {
               link={
                 e.id === "skills" && releaseOrigin()
                   ? { href: "/settings/plugins", label: t.releases.title }
-                  : undefined
+                  : e.id === "vocabulary" && active
+                    ? { href: VOCABULARY_PATH, label: t.vocabularySettings.setUp, beside: true }
+                    : undefined
               }
               action={switchExtensionAction}
               fields={{ id: e.id, on: active ? "0" : "1" }}

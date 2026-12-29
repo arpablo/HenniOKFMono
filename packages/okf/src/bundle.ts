@@ -18,6 +18,7 @@ import { type OutlineNode, buildOutline } from "./outline.ts";
 import { type ExtensionId, type ExtensionSet, ALL_EXTENSIONS } from "./extensions.ts";
 import { type BundleEmbed, readEmbeds } from "./embeds.ts";
 import { type BundleHazard, readHazards } from "./hazards.ts";
+import { checkDefinitions } from "./vocabulary.ts";
 import { type BundleMap, readMaps } from "./maps.ts";
 import {
   type BundleFiles,
@@ -791,6 +792,7 @@ export function readBundle(
         files,
       );
   findings.push(...hazards.findings);
+  if (extensions.has("vocabulary")) findings.push(...checkDefinitions(pages));
   const embeds = !extensions.has("embeds")
     ? { embeds: [], findings: [] }
     : readEmbeds(

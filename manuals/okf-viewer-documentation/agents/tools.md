@@ -3,7 +3,7 @@ type: Guide
 title: The MCP tools
 description: Every tool of the MCP server, for reading, images, concepts with an id, hazards, embeds and comments, with the resource and the skills.
 tags: [agents, mcp, tools, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T10:20:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T15:00:00Z" }
 ---
 
 # What the server offers
@@ -32,7 +32,7 @@ uses.
 | --- | --- |
 | `list_bundles` | the bundles: slug, title, description, OKF version, number of pages, conformance, licence, and the OKF Structured Concept Profile where a bundle declares it |
 | `search` | a shortlist of pages with route, title, type, an excerpt and the trust tier, never the whole text. With `query` the full-text search over title, description, tags and text. Without `query` the pages under the filters, by title. Filters are `bundle`, `type`, `tags` (every one of them) and `current` (no deprecated pages). At most 50 hits. Its description names the bundles, the types and the most frequent tags the agent may see, so that a model takes the values of the filters from there |
-| `bundle_overview` | the map of a bundle: title, description, OKF version, profile, the number of pages and concepts, the types and tags with their counts, the findings per severity and the conformance, the number of maps and hazards, and the folders and pages in reading order with their routes |
+| `bundle_overview` | the map of a bundle: title, description, OKF version, profile, the number of pages and concepts, the types and tags with their counts, and with their meaning and other names where a [definition](../running/vocabulary.md) gives them, the findings per severity and the conformance, the number of maps and hazards, and the folders and pages in reading order with their routes |
 | `read_page` | the whole file of a page with its facts: kind, type, status, trust tier, due for review, replacement, tags, links in and out, `siblings` (the other pages of its folder), `related` (pages close in meaning, see below), `sections` (the headings of its body with id, words and depth), and for a concept with an id its `concept` (see below), `hazards`, the hazards that belong to the page, each with level, title, description and route, and `embeds`, the pages whose text the page takes in, and `images`, the images its text shows (see below). With `section`, the id or the words of a heading, `text` holds only that section. With `resolved: true` also `resolved`, the body with those texts set in |
 | `read_image` | one image of a page to look at, by its `bundle` and `file` |
 | `read_skill` | the skills of the server and the ways to take them, or with `skill` one of them |

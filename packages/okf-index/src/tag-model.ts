@@ -1,4 +1,5 @@
 import type { Markers } from "./search.ts";
+import type { Definition } from "./vocabulary.ts";
 
 /**
  * The shape of tags and the steps of the tag cloud. This module imports
@@ -13,7 +14,8 @@ export type TagFilter = {
   bundles?: ReadonlySet<string> | null;
 };
 
-export type TagCount = { tag: string; count: number };
+/** A tag with the number of its pages, and its definition where one counts for all of them. */
+export type TagCount = { tag: string; count: number; definition?: Definition };
 
 /** A page that carries a tag, as the list of a tag shows it. */
 export type TaggedPage = {
