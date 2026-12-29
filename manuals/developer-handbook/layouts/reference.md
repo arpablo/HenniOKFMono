@@ -3,7 +3,7 @@ type: Guide
 title: All keys, places and rules
 description: The reference of a layout. Every value of layout.json, every place for a picture, the rules for layout.css and what the check asks for.
 tags: [layouts, style-variants, theming, css, images]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T17:15:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T10:35:00Z" }
 ---
 
 # What a layout is
@@ -168,7 +168,7 @@ A picture lies in `images/` and is named at its place in `images` of
 | `sign-in` | behind the form for signing in | picture | 1:1, 2000 px, the subject at the bottom right, calm at the left and above |
 | `settings-sources`, `settings-folders`, `settings-users`, `settings-visibility`, `settings-styles`, `settings-viewer`, `settings-plugins`, `settings-status` | the tiles of the settings | picture | 3:2, 720 px wide or more |
 | `welcome-start` | the wide picture near the top of the welcome page | empty | 7:4, 2000 px wide |
-| `welcome-read`, `welcome-trust`, `welcome-find`, `welcome-sources`, `welcome-agents`, `welcome-layout` | the chapters of the welcome page, with `alt` | picture | 3:2, 720 px wide or more |
+| `welcome-read`, `welcome-maps`, `welcome-trust`, `welcome-find`, `welcome-sources`, `welcome-converters`, `welcome-agents`, `welcome-layout` | the chapters of the welcome page, with `alt` | picture | 3:2, 720 px wide or more |
 | `welcome-end` | the end of the welcome page, with `alt` | picture | 3:2, 720 px wide or more |
 
 The image that an admin sets for a folder, or that the folder brings, wins

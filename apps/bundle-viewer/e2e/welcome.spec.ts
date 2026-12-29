@@ -45,7 +45,7 @@ test.describe("the page", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/welcome");
     await expect(page.locator("h1")).toContainText("Welcome to the OKF Viewer");
-    await expect(page.locator("article.welcome-chapter")).toHaveCount(6);
+    await expect(page.locator("article.welcome-chapter")).toHaveCount(8);
     await expect(page.locator(".welcome-facts li")).toHaveCount(3);
     for (const img of await page.locator(".welcome img:visible").all()) {
       await img.scrollIntoViewIfNeeded();
@@ -63,11 +63,11 @@ test.describe("the page", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/welcome");
     const photos = page.locator(".welcome img:visible");
-    await expect(photos).toHaveCount(7);
+    await expect(photos).toHaveCount(9);
     const before = await photos.evaluateAll((all) => all.map((e) => e.getAttribute("src")));
     await page.evaluate(() => document.documentElement.setAttribute("data-style", "rhino"));
     // One per chapter, the end, and the start below the stage.
-    await expect(page.locator(".welcome img:visible")).toHaveCount(8);
+    await expect(page.locator(".welcome img:visible")).toHaveCount(10);
     for (const img of await page.locator(".welcome img:visible").all()) {
       expect(before).not.toContain(await img.getAttribute("src"));
       await img.scrollIntoViewIfNeeded();

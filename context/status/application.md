@@ -4,6 +4,14 @@ What exists and since when, on the one application, its name and start, addresse
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-29: the welcome page with the features since 2026-12-22
+
+`/welcome` has eight chapters in place of six. The new ones introduce maps
+with their reader and the converters for Obsidian and CSV files, each with a
+picture in every layout that has its own (decision 180, determination LX).
+The list of every feature, the roles and the other chapters name what came
+since. Looked at in Chromium only.
+
 ## 2026-12-28: a switch for the reader for maps
 
 The section "Extensions" of `/settings/viewer` also switches the reader for

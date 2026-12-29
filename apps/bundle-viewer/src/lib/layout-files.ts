@@ -3,10 +3,12 @@ import type { StaticImageData } from "next/image";
 import okf0 from "../../layouts/okf/layout.json";
 import okf0AgentsWebp from "../../layouts/okf/images/agents.webp";
 import okf0BundleWebp from "../../layouts/okf/images/bundle.webp";
+import okf0ConvertersWebp from "../../layouts/okf/images/converters.webp";
 import okf0EndWebp from "../../layouts/okf/images/end.webp";
 import okf0FolderWebp from "../../layouts/okf/images/folder.webp";
 import okf0FoldersWebp from "../../layouts/okf/images/folders.webp";
 import okf0LibraryHeadWebp from "../../layouts/okf/images/library-head.webp";
+import okf0MapsWebp from "../../layouts/okf/images/maps.webp";
 import okf0MarkSvg from "../../layouts/okf/images/mark.svg";
 import okf0PluginsWebp from "../../layouts/okf/images/plugins.webp";
 import okf0ReadWebp from "../../layouts/okf/images/read.webp";
@@ -21,6 +23,7 @@ import cookbook1 from "../../layouts/cookbook/layout.json";
 import cookbook1AgentsWebp from "../../layouts/cookbook/images/agents.webp";
 import cookbook1BundleEmptyWebp from "../../layouts/cookbook/images/bundle-empty.webp";
 import cookbook1BundleWebp from "../../layouts/cookbook/images/bundle.webp";
+import cookbook1ConvertersWebp from "../../layouts/cookbook/images/converters.webp";
 import cookbook1EmptyWebp from "../../layouts/cookbook/images/empty.webp";
 import cookbook1EndWebp from "../../layouts/cookbook/images/end.webp";
 import cookbook1FindWebp from "../../layouts/cookbook/images/find.webp";
@@ -28,6 +31,7 @@ import cookbook1FolderHeadWebp from "../../layouts/cookbook/images/folder-head.w
 import cookbook1FolderWebp from "../../layouts/cookbook/images/folder.webp";
 import cookbook1FoldersWebp from "../../layouts/cookbook/images/folders.webp";
 import cookbook1LibraryHeadWebp from "../../layouts/cookbook/images/library-head.webp";
+import cookbook1MapsWebp from "../../layouts/cookbook/images/maps.webp";
 import cookbook1MarkSvg from "../../layouts/cookbook/images/mark.svg";
 import cookbook1NotFoundWebp from "../../layouts/cookbook/images/not-found.webp";
 import cookbook1PluginsWebp from "../../layouts/cookbook/images/plugins.webp";
@@ -46,6 +50,7 @@ import cortex2 from "../../layouts/cortex/layout.json";
 import cortex2AgentsWebp from "../../layouts/cortex/images/agents.webp";
 import cortex2BundleEmptyWebp from "../../layouts/cortex/images/bundle-empty.webp";
 import cortex2BundleWebp from "../../layouts/cortex/images/bundle.webp";
+import cortex2ConvertersWebp from "../../layouts/cortex/images/converters.webp";
 import cortex2EmptyWebp from "../../layouts/cortex/images/empty.webp";
 import cortex2EndWebp from "../../layouts/cortex/images/end.webp";
 import cortex2FindWebp from "../../layouts/cortex/images/find.webp";
@@ -53,6 +58,7 @@ import cortex2FolderHeadWebp from "../../layouts/cortex/images/folder-head.webp"
 import cortex2FolderWebp from "../../layouts/cortex/images/folder.webp";
 import cortex2FoldersWebp from "../../layouts/cortex/images/folders.webp";
 import cortex2LibraryHeadWebp from "../../layouts/cortex/images/library-head.webp";
+import cortex2MapsWebp from "../../layouts/cortex/images/maps.webp";
 import cortex2MarkWebp from "../../layouts/cortex/images/mark.webp";
 import cortex2NotFoundWebp from "../../layouts/cortex/images/not-found.webp";
 import cortex2PluginsWebp from "../../layouts/cortex/images/plugins.webp";
@@ -79,6 +85,7 @@ import rhino4 from "../../layouts/rhino/layout.json";
 import rhino4AgentsWebp from "../../layouts/rhino/images/agents.webp";
 import rhino4BundleTileWebp from "../../layouts/rhino/images/bundle-tile.webp";
 import rhino4BundleWebp from "../../layouts/rhino/images/bundle.webp";
+import rhino4ConvertersWebp from "../../layouts/rhino/images/converters.webp";
 import rhino4EmptyWebp from "../../layouts/rhino/images/empty.webp";
 import rhino4EndWebp from "../../layouts/rhino/images/end.webp";
 import rhino4FolderHeadWebp from "../../layouts/rhino/images/folder-head.webp";
@@ -86,6 +93,7 @@ import rhino4FolderTileWebp from "../../layouts/rhino/images/folder-tile.webp";
 import rhino4FoldersWebp from "../../layouts/rhino/images/folders.webp";
 import rhino4LibraryHeadWebp from "../../layouts/rhino/images/library-head.webp";
 import rhino4LibraryWebp from "../../layouts/rhino/images/library.webp";
+import rhino4MapsWebp from "../../layouts/rhino/images/maps.webp";
 import rhino4MarkWebp from "../../layouts/rhino/images/mark.webp";
 import rhino4NotFoundWebp from "../../layouts/rhino/images/not-found.webp";
 import rhino4PluginsWebp from "../../layouts/rhino/images/plugins.webp";
@@ -110,10 +118,12 @@ export const LAYOUT_FILES: Record<
     pictures: {
       "agents.webp": okf0AgentsWebp,
       "bundle.webp": okf0BundleWebp,
+      "converters.webp": okf0ConvertersWebp,
       "end.webp": okf0EndWebp,
       "folder.webp": okf0FolderWebp,
       "folders.webp": okf0FoldersWebp,
       "library-head.webp": okf0LibraryHeadWebp,
+      "maps.webp": okf0MapsWebp,
       "mark.svg": okf0MarkSvg,
       "plugins.webp": okf0PluginsWebp,
       "read.webp": okf0ReadWebp,
@@ -132,6 +142,7 @@ export const LAYOUT_FILES: Record<
       "agents.webp": cookbook1AgentsWebp,
       "bundle-empty.webp": cookbook1BundleEmptyWebp,
       "bundle.webp": cookbook1BundleWebp,
+      "converters.webp": cookbook1ConvertersWebp,
       "empty.webp": cookbook1EmptyWebp,
       "end.webp": cookbook1EndWebp,
       "find.webp": cookbook1FindWebp,
@@ -139,6 +150,7 @@ export const LAYOUT_FILES: Record<
       "folder.webp": cookbook1FolderWebp,
       "folders.webp": cookbook1FoldersWebp,
       "library-head.webp": cookbook1LibraryHeadWebp,
+      "maps.webp": cookbook1MapsWebp,
       "mark.svg": cookbook1MarkSvg,
       "not-found.webp": cookbook1NotFoundWebp,
       "plugins.webp": cookbook1PluginsWebp,
@@ -161,6 +173,7 @@ export const LAYOUT_FILES: Record<
       "agents.webp": cortex2AgentsWebp,
       "bundle-empty.webp": cortex2BundleEmptyWebp,
       "bundle.webp": cortex2BundleWebp,
+      "converters.webp": cortex2ConvertersWebp,
       "empty.webp": cortex2EmptyWebp,
       "end.webp": cortex2EndWebp,
       "find.webp": cortex2FindWebp,
@@ -168,6 +181,7 @@ export const LAYOUT_FILES: Record<
       "folder.webp": cortex2FolderWebp,
       "folders.webp": cortex2FoldersWebp,
       "library-head.webp": cortex2LibraryHeadWebp,
+      "maps.webp": cortex2MapsWebp,
       "mark.webp": cortex2MarkWebp,
       "not-found.webp": cortex2NotFoundWebp,
       "plugins.webp": cortex2PluginsWebp,
@@ -202,6 +216,7 @@ export const LAYOUT_FILES: Record<
       "agents.webp": rhino4AgentsWebp,
       "bundle-tile.webp": rhino4BundleTileWebp,
       "bundle.webp": rhino4BundleWebp,
+      "converters.webp": rhino4ConvertersWebp,
       "empty.webp": rhino4EmptyWebp,
       "end.webp": rhino4EndWebp,
       "folder-head.webp": rhino4FolderHeadWebp,
@@ -209,6 +224,7 @@ export const LAYOUT_FILES: Record<
       "folders.webp": rhino4FoldersWebp,
       "library-head.webp": rhino4LibraryHeadWebp,
       "library.webp": rhino4LibraryWebp,
+      "maps.webp": rhino4MapsWebp,
       "mark.webp": rhino4MarkWebp,
       "not-found.webp": rhino4NotFoundWebp,
       "plugins.webp": rhino4PluginsWebp,
