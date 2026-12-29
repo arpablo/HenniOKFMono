@@ -196,6 +196,7 @@ export const de: Texts = {
       reader: "Reader für Maps",
       ebook: "Maps als eBook",
       "bundle-layout": "Bundles dürfen ihr Layout mitbringen",
+      "page-turn": "Blätter-Effekte",
     },
     texts: {
       maps: "Eine Seite vom Typ OKF-Map gibt den Seiten ihres Bundles eine andere Ordnung als die Ordner. Der Viewer bietet sie als Inhaltsverzeichnis an.",
@@ -218,6 +219,8 @@ export const de: Texts = {
         "Zeigt oben im Reader die Schaltfläche „Als eBook laden“. Sie macht aus der ganzen Map eine EPUB-Datei mit Bildern und Gefahrenhinweisen. Hinein kommt nur, was der Leser sehen darf. Ein geladenes Buch bleibt bei dem, der es hat, auch wenn ein Bundle später verborgen wird. Die Funktion braucht den Reader für Maps.",
       "bundle-layout":
         "Ein Bundle kann mit dem Schlüssel x-okf-viewer-layout in seiner obersten index.md das Layout nennen, in dem es erscheinen soll. Es gilt dann vor dem Layout seines Ordners und vor dem, das ein Besucher gewählt hat. Ein Bundle nennt nur eines der Layouts dieses Viewers und bringt selbst keines mit. Eines, das der Viewer nicht hat, wird übergangen. Solange das aus ist, wird jeder solche Schlüssel übergangen.",
+      "page-turn":
+        "„Zurück“ und „Weiter“ blättern die Seite um wie in einem Buch, und im Reader für Maps faltet sich ein Concept beim Öffnen auf. Solange das aus ist, wechselt beides sofort. Bei Besuchern, deren System weniger Bewegung verlangt, ist das immer so.",
     },
   },
   setup: {

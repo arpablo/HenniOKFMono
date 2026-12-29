@@ -219,7 +219,9 @@ repository is looked up here.
 | 179 | The documentation for developers as one handbook | [documents](decisions/documents.md) |
 | 176 | The head of a page stays while the text scrolls | [reading](decisions/reading.md) |
 | 180 | The welcome page introduces the new features | [application](decisions/application.md) |
-| 182 | A map as an e-book | [reading](decisions/reading.md) |
+| 181 | Pages turn like leaves, and the reader unfolds its concepts | [reading](decisions/reading.md) |
+| 182 | The page-turning effects have a switch | [reading](decisions/reading.md) |
+| 183 | A map as an e-book | [reading](decisions/reading.md) |
 
 ## Determined by Claude, confirmed
 
@@ -543,6 +545,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | LW | How often a graph tries to draw | [reading](decisions/reading.md) |
 | LT | When the head of a page is a line | [reading](decisions/reading.md) |
 | LX | Which new features have a chapter on the welcome page | [application](decisions/application.md) |
+| LY | When a page turns and a concept unfolds | [reading](decisions/reading.md) |
 | LZ | How a map becomes an e-book | [reading](decisions/reading.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |

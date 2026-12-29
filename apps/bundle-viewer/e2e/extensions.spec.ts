@@ -33,8 +33,8 @@ test.describe("as an admin", () => {
     await expect(page).toHaveURL(new RegExp(`${EXTENSIONS}$`));
     await expect(page.locator("h1")).toHaveText("Viewer Configuration");
     await expect(page.locator("#extensions-title")).toHaveText("Extensions");
-    await expect(page.locator("[data-extension]")).toHaveCount(11);
-    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(11);
+    await expect(page.locator("[data-extension]")).toHaveCount(12);
+    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(12);
     await accessible(page);
     expect((await page.request.get("/plugins")).status()).toBe(200);
     expect(await (await page.request.get("/llms.txt")).text()).toContain("/plugins/install.md");
@@ -42,7 +42,7 @@ test.describe("as an admin", () => {
     await page.getByRole("switch", { name: "Skills and plugins" }).click();
     const skills = page.locator('[data-extension="skills"]');
     await expect(skills).toHaveAttribute("data-on", "0");
-    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(10);
+    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(11);
     expect((await page.request.get("/plugins")).status()).toBe(404);
     expect((await page.request.get("/plugins/install.md")).status()).toBe(404);
     expect(await (await page.request.get("/llms.txt")).text()).not.toContain("plugins");
@@ -183,7 +183,7 @@ test.describe("as an admin", () => {
     await expect(page.locator('[data-extension="maps"]')).toHaveAttribute("data-on", "0");
     await page.getByRole("switch", { name: "Maps", exact: true }).click();
     await expect(page.locator('[data-extension="maps"]')).toHaveAttribute("data-on", "1");
-    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(11);
+    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(12);
   });
 
   test("takes the stars and the favorites away while the ratings are off", async ({ page }) => {
@@ -253,6 +253,60 @@ test.describe("as an admin", () => {
     expect((await page.request.get(BOOK)).status()).toBe(200);
   });
 
+  test("turns no page and unfolds no concept while the effects are off", async ({
+    page,
+    browserName,
+  }) => {
+    await page.addInitScript(() => {
+      const moved: string[] = [];
+      Object.assign(window, { moved });
+      const start = document.startViewTransition?.bind(document);
+      if (start) {
+        document.startViewTransition = (update) => {
+          moved.push("page");
+          return start(update);
+        };
+      }
+      const animate = Element.prototype.animate;
+      Element.prototype.animate = function (...args) {
+        moved.push("concept");
+        return animate.apply(this, args);
+      };
+    });
+    const moves = () => page.evaluate(() => (window as unknown as { moved: string[] }).moved);
+    const row = page.locator('[data-extension="page-turn"]');
+    const FIRST = "/bundles/okf-acme-retail/read/metrics/gross-margin";
+    const next = async () => {
+      await page.goto(FIRST);
+      await page.locator('.okf-neighbour[rel="next"]').click();
+      await expect(page).not.toHaveURL(new RegExp(`${FIRST}$`));
+      await expect(page.locator(".okf-page")).toHaveCount(1);
+    };
+    const unfold = async () => {
+      await page.goto("/bundles/garden-guide/reader/first-spring");
+      await page.getByRole("button", { name: "Prune the roses" }).click();
+      await expect(page.getByText("Cut each shoot above a bud")).toBeVisible();
+    };
+
+    await page.goto(EXTENSIONS);
+    await page.getByRole("switch", { name: "Page-turning effects" }).click();
+    await expect(row).toHaveAttribute("data-on", "0");
+    await next();
+    expect(await moves()).toEqual([]);
+    await unfold();
+    expect(await moves()).toEqual([]);
+
+    await page.goto(EXTENSIONS);
+    await page.getByRole("switch", { name: "Page-turning effects" }).click();
+    await expect(row).toHaveAttribute("data-on", "1");
+    await next();
+    // Other browsers may not know view transitions. React animates parts of the page itself during the turn.
+    if (browserName === "chromium") expect(await moves()).toContain("page");
+    await page.evaluate(() => window.sessionStorage.clear());
+    await unfold();
+    expect(await moves()).toEqual(["concept", "concept"]);
+  });
+
   test("shows the picture inside an SVG opened on its own only while that is on", async ({
     page,
   }) => {
@@ -304,7 +358,7 @@ test.describe("as an admin", () => {
     await page.goto(EXTENSIONS);
     const section = page.locator("#extensions");
     const maps = section.locator('[data-extension="maps"]');
-    await expect(section).toContainText("11 of 11 on");
+    await expect(section).toContainText("12 of 12 on");
     const text = maps.getByText("A page of the type OKF-Map");
     await expect(text).toBeHidden();
     await maps.getByRole("button", { name: "About Maps", exact: true }).click();

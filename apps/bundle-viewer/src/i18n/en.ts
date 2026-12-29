@@ -195,6 +195,7 @@ export const en = {
       reader: "Reader for maps",
       ebook: "Maps as e-books",
       "bundle-layout": "Bundles bring their layout",
+      "page-turn": "Page-turning effects",
     },
     texts: {
       maps: "A page of the type OKF-Map gives the pages of its bundle another order than the folders. The viewer offers it as a table of contents.",
@@ -217,6 +218,8 @@ export const en = {
         'Puts the button "Download as e-book" at the top of the reader. It makes an EPUB file of the whole map with its pictures and safety messages, holding only what the reader may see. A downloaded book stays with whoever has it, also when a bundle is hidden later. It needs the reader for maps.',
       "bundle-layout":
         "A bundle can name the layout it wants to be shown in, with the key x-okf-viewer-layout in its root index.md. It then comes before the layout of its folder and before the one a visitor chose. A bundle names only one of the layouts of this viewer and brings none along; one the viewer does not have is ignored. While this is off, every such key is ignored.",
+      "page-turn":
+        "Previous and Next turn the page like the leaf of a book, and in the reader for maps a concept unfolds when it opens. While this is off, both change at once. For a visitor whose system asks for reduced motion they always do.",
     },
   },
   setup: {

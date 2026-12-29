@@ -35,7 +35,8 @@ start page leads to the folders and to every map.
 # A map as one text
 
 The **reader** shows a whole map on one page. Its outline fills the page, and
-every concept opens and closes in its place when you click its title. **Open
+every concept unfolds in its place when you click its title, and folds again
+with the next click. **Open
 all** turns the map into one long text, and **Close all** leads back to the
 outline.
 

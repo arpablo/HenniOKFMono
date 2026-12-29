@@ -40,6 +40,8 @@
 | `markdown.tsx` | the renderer of a body, with the alerts of GitHub and small images in their line | `RenderContext`, `RenderLabels`, `ALERT_KINDS`, `AlertKind`, `headingId`, `placeId`, `OkfMarkdown` |
 | `markers.tsx` | compact markers and their words | `CompactMarkers`, `outlineSuffix` |
 | `media-view.ts` | the shape of a file to embed or link | `MediaView` |
+| `page-turn.tsx` | the leaf that turns with previous and next: the view transition around the view of a page and the link that starts it (client) | `PageTurn`, `TurnLink` |
+| `unfold.tsx` | a part of a page that unfolds when it opens and folds when it closes (client) | `Unfold` |
 | `navigation.tsx` | breadcrumb, previous and next, related pages, table of contents | `Breadcrumbs`, `PageNeighbours`, `RelatedPage`, `RelatedPages`, `TableOfContents` |
 | `reading-layout.tsx` | the reading view with the folding contents, the drawer and the panel of the page (client) | `ReadingLayout`, `ReadingLayoutLabels` |
 | `page-head.tsx` | the head of a page that stays while the text scrolls and folds to a line (client) | `PageHead`, `PageHeadLabels` |

@@ -53,6 +53,7 @@ export default async function MapReaderPage({ params }: Props) {
           entries={entries}
           load={readConcepts.bind(null, slug, map.route)}
           storageKey={`okf-reader:${slug}/${map.route}`}
+          unfolds={featureActive("page-turn")}
           labels={t.reader}
           head={{
             title: map.title,
