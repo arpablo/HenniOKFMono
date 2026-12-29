@@ -1,0 +1,354 @@
+/**
+ * The main process of the OKF Viewer as a desktop application. It shows one
+ * bundle, a folder or a zip file, to the person at the computer, who never
+ * signs in. The bundle comes from the menu File, from the start page, or by
+ * dropping a folder or a zip file on the window or on the icon of the app.
+ *
+ * The bundle viewer runs in a utility process (`host.ts`) with
+ * `OKF_MODE=desktop` and `OKF_BUNDLE` set to the bundle. It serves on a Unix
+ * domain socket in the directory of the application, and the window shows it
+ * on the scheme `okf-viewer` (`bridge.ts`). No network port is opened. When
+ * another bundle is opened, the viewer starts anew with it.
+ */
+
+import fs from "node:fs";
+import path from "node:path";
+import {
+  BrowserWindow,
+  Menu,
+  app,
+  clipboard,
+  dialog,
+  ipcMain,
+  protocol,
+  shell,
+  utilityProcess,
+} from "electron";
+import { HOST, ORIGIN, SCHEME, forward } from "./bridge";
+import { CookieJar } from "./cookies";
+import { mcpConfig } from "./mcp-config";
+import { startPage } from "./start-page";
+import { texts } from "./texts";
+
+const NAME = "OKF Viewer";
+app.setName(NAME);
+
+protocol.registerSchemesAsPrivileged([
+  {
+    scheme: SCHEME,
+    privileges: {
+      standard: true,
+      secure: true,
+      supportFetchAPI: true,
+      stream: true,
+      corsEnabled: true,
+      codeCache: true,
+    },
+  },
+]);
+
+/** The variables of the viewer the desktop application passes on, for development. */
+const PASSED_ON = ["OKF_STYLE", "OKF_REFRESH_SECONDS"];
+
+let viewer: Electron.UtilityProcess | null = null;
+/** The bundle the viewer shows now; null shows the start page. */
+let shown: string | null = null;
+let window: BrowserWindow | null = null;
+let quitting = false;
+/** A path the system handed over before the app was ready (`open-file`). */
+let pending: string | null = null;
+
+/** Where the standalone output of the bundle viewer lies. */
+function serverDirectory(): string {
+  return app.isPackaged
+    ? path.join(process.resourcesPath, "server")
+    : path.join(__dirname, "..", "build", "server");
+}
+
+function dataDirectory(): string {
+  return process.env.OKF_DATA?.trim() || path.join(app.getPath("userData"), "data");
+}
+
+const socketPath = () => path.join(app.getPath("userData"), "viewer.sock");
+const stateFile = () => path.join(app.getPath("userData"), "state.json");
+
+/** The bundle opened last, if it is still there. */
+function lastBundle(): string | null {
+  const named = process.env.OKF_BUNDLE?.trim();
+  if (named) return path.resolve(named);
+  try {
+    const { bundle } = JSON.parse(fs.readFileSync(stateFile(), "utf8")) as { bundle?: string };
+    return bundle && opensAsBundle(bundle) ? bundle : null;
+  } catch {
+    return null;
+  }
+}
+
+function remember(bundle: string): void {
+  fs.writeFileSync(stateFile(), `${JSON.stringify({ bundle }, null, 2)}\n`, { mode: 0o600 });
+}
+
+/** A folder or a zip file. Whether it follows OKF the viewer says in its findings. */
+function opensAsBundle(file: string): boolean {
+  try {
+    const stat = fs.statSync(file);
+    return stat.isDirectory() || (stat.isFile() && file.toLowerCase().endsWith(".zip"));
+  } catch {
+    return false;
+  }
+}
+
+/** Starts the viewer on a bundle and resolves when it listens on its socket. */
+function startViewer(bundle: string): Promise<void> {
+  const appDir = path.join(serverDirectory(), "apps", "bundle-viewer");
+  const env: Record<string, string> = {
+    PATH: process.env.PATH ?? "",
+    HOME: process.env.HOME ?? "",
+    OKF_APP_DIR: appDir,
+    OKF_SOCKET: socketPath(),
+    OKF_DATA: dataDirectory(),
+    OKF_MODE: "desktop",
+    OKF_BUNDLE: bundle,
+    // The viewer looks for changes of the bundle every few seconds, not every minute.
+    OKF_REFRESH_SECONDS: "5",
+    NODE_ENV: "production",
+  };
+  for (const name of PASSED_ON) {
+    const value = process.env[name];
+    if (value) env[name] = value;
+  }
+  fs.mkdirSync(env.OKF_DATA, { recursive: true });
+
+  const child = utilityProcess.fork(path.join(__dirname, "host.cjs"), [], {
+    env,
+    serviceName: NAME,
+    stdio: "inherit",
+  });
+  viewer = child;
+  return new Promise<void>((resolve, reject) => {
+    child.on("message", (message: { ready?: boolean; error?: string }) => {
+      if (message?.ready) resolve();
+      if (message?.error) reject(new Error(message.error));
+    });
+    child.on("exit", (code) => {
+      if (viewer === child) viewer = null;
+      reject(new Error(`The viewer stopped with code ${code}.`));
+      if (!quitting && viewer === null && shown === bundle) {
+        shown = null;
+        dialog.showErrorBox(NAME, texts().stopped.replace("{code}", String(code)));
+        window?.loadURL(`${ORIGIN}/`);
+      }
+    });
+  });
+}
+
+/** Stops the viewer and waits until it has gone. */
+function stopViewer(): Promise<void> {
+  const child = viewer;
+  if (!child) return Promise.resolve();
+  viewer = null;
+  return new Promise((resolve) => {
+    child.once("exit", () => resolve());
+    child.kill();
+  });
+}
+
+/** Shows another bundle: the viewer starts anew with it. */
+async function openBundle(file: string): Promise<void> {
+  const bundle = path.resolve(file);
+  if (!opensAsBundle(bundle)) {
+    dialog.showErrorBox(NAME, texts().notABundle.replace("{path}", bundle));
+    return;
+  }
+  shown = null;
+  await stopViewer();
+  try {
+    await startViewer(bundle);
+  } catch (error) {
+    console.error("The viewer could not start:", error);
+    dialog.showErrorBox(NAME, `${texts().notStarted}\n\n${String(error)}`);
+    window?.loadURL(`${ORIGIN}/`);
+    return;
+  }
+  shown = bundle;
+  remember(bundle);
+  app.addRecentDocument(bundle);
+  if (!window) window = openWindow();
+  else window.loadURL(`${ORIGIN}/`);
+}
+
+/** The file dialog for a folder or a zip file. */
+async function choose(kind: "directory" | "zip"): Promise<void> {
+  const options: Electron.OpenDialogOptions =
+    kind === "zip"
+      ? { properties: ["openFile"], filters: [{ name: "Zip", extensions: ["zip"] }] }
+      : { properties: ["openDirectory"] };
+  const result = window
+    ? await dialog.showOpenDialog(window, options)
+    : await dialog.showOpenDialog(options);
+  const file = result.canceled ? null : result.filePaths[0];
+  if (file) await openBundle(file);
+}
+
+/** How an agent starts the MCP server of the app, to copy into its configuration. */
+async function showMcp(): Promise<void> {
+  const t = texts();
+  const config = mcpConfig({
+    command: process.execPath,
+    script: path.join(serverDirectory(), "mcp-stdio.cjs"),
+    data: process.env.OKF_DATA?.trim() || null,
+  });
+  const options: Electron.MessageBoxOptions = {
+    type: "info",
+    message: t.mcpTitle,
+    detail: `${t.mcpText}\n\n${config}`,
+    buttons: [t.copy, t.close],
+    defaultId: 0,
+    cancelId: 1,
+  };
+  const { response } = window
+    ? await dialog.showMessageBox(window, options)
+    : await dialog.showMessageBox(options);
+  if (response === 0) clipboard.writeText(config);
+}
+
+function setMenu(): void {
+  const t = texts();
+  const mac = process.platform === "darwin";
+  Menu.setApplicationMenu(
+    Menu.buildFromTemplate([
+      ...(mac ? [{ role: "appMenu" as const }] : []),
+      {
+        label: t.file,
+        submenu: [
+          {
+            label: t.openFolder,
+            accelerator: "CmdOrCtrl+O",
+            click: () => void choose("directory"),
+          },
+          {
+            label: t.openZip,
+            accelerator: "CmdOrCtrl+Shift+O",
+            click: () => void choose("zip"),
+          },
+          ...(mac
+            ? [
+                {
+                  role: "recentDocuments" as const,
+                  submenu: [{ role: "clearRecentDocuments" as const }],
+                },
+              ]
+            : []),
+          { type: "separator" },
+          { label: t.mcpMenu, click: () => void showMcp() },
+          { type: "separator" },
+          mac ? { role: "close" } : { role: "quit" },
+        ],
+      },
+      { role: "editMenu" },
+      {
+        label: t.view,
+        submenu: [
+          { role: "reload" },
+          { type: "separator" },
+          { role: "resetZoom" },
+          { role: "zoomIn" },
+          { role: "zoomOut" },
+          { type: "separator" },
+          { role: "togglefullscreen" },
+        ],
+      },
+      { role: "windowMenu" },
+    ]),
+  );
+}
+
+function openWindow(): BrowserWindow {
+  const created = new BrowserWindow({
+    width: 1400,
+    height: 900,
+    minWidth: 720,
+    minHeight: 480,
+    title: NAME,
+    show: false,
+    webPreferences: {
+      contextIsolation: true,
+      sandbox: true,
+      nodeIntegration: false,
+      preload: path.join(__dirname, "preload.cjs"),
+    },
+  });
+  created.once("ready-to-show", () => created.show());
+  created.on("closed", () => {
+    if (window === created) window = null;
+  });
+
+  // Within the viewer the window navigates; everything else opens in the browser.
+  created.webContents.on("will-navigate", (event, url) => {
+    if (!url.startsWith(`${ORIGIN}/`) && url !== ORIGIN) {
+      event.preventDefault();
+      openOutside(url);
+    }
+  });
+  created.webContents.setWindowOpenHandler(({ url }) => {
+    openOutside(url);
+    return { action: "deny" };
+  });
+  created.loadURL(`${ORIGIN}/`);
+  return created;
+}
+
+function openOutside(url: string): void {
+  if (/^(https?|mailto):/i.test(url)) void shell.openExternal(url);
+}
+
+/** Whether a message comes from a page of the app. */
+const fromApp = (event: Electron.IpcMainEvent | Electron.IpcMainInvokeEvent) =>
+  event.senderFrame?.url.startsWith(`${ORIGIN}/`) ?? false;
+
+// The start page asks for the file dialog; a page hands over what was dropped on it.
+ipcMain.handle("okf:choose", async (event, kind: unknown) => {
+  if (fromApp(event)) await choose(kind === "zip" ? "zip" : "directory");
+});
+ipcMain.on("okf:open", (event, file: unknown) => {
+  if (fromApp(event) && typeof file === "string" && file) void openBundle(file);
+});
+
+// A folder or a zip file dropped on the icon of the app, or opened with it in the Finder.
+app.on("open-file", (event, file) => {
+  event.preventDefault();
+  if (app.isReady()) void openBundle(file);
+  else pending = file;
+});
+
+app.on("window-all-closed", () => app.quit());
+
+app.on("before-quit", () => {
+  quitting = true;
+  viewer?.kill();
+});
+
+app.whenReady().then(async () => {
+  setMenu();
+  const jar = new CookieJar(path.join(app.getPath("userData"), "cookies.json"));
+  protocol.handle(SCHEME, (request) => {
+    if (new URL(request.url).host !== HOST) return new Response(null, { status: 404 });
+    // Without a bundle, or while the viewer starts, every page is the start page.
+    if (!shown || !viewer) {
+      return new Response(startPage(texts()), {
+        headers: { "content-type": "text/html; charset=utf-8" },
+      });
+    }
+    return forward(request, { socket: socketPath(), jar }).catch(
+      (error: unknown) =>
+        new Response(`The viewer did not answer: ${String(error)}`, {
+          status: 502,
+          headers: { "content-type": "text/plain; charset=utf-8" },
+        }),
+    );
+  });
+  const first = pending ?? lastBundle();
+  pending = null;
+  if (first) await openBundle(first);
+  if (!window) window = openWindow();
+});

@@ -3,7 +3,7 @@ type: Reference
 title: Accounts and settings
 description: "The components for accounts and for the admin. Signing in and up, the own account, the user management, the header menu, the forms of folders and sources, and the choice and the editor of the style variants."
 tags: [components, accounts, settings, admin, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-28T10:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T18:00:00Z" }
 ---
 
 # Forms with server actions
@@ -55,7 +55,7 @@ the browser marks the current page.
 | `items` | the entries, links or groups (`MenuItem`) |
 | `info` | the info sign |
 | `settings` | the gear, for whoever may change the settings, or null |
-| `account` | "Sign in", or the name of the account |
+| `account` | "Sign in", or the name of the account, or null where no one signs in, as in the desktop app |
 | `comments` | the speech bubble of the comment mode, for whoever may comment, or null |
 | `labels` | `HeaderMenuLabels` |
 

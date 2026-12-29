@@ -31,7 +31,8 @@ import { getTexts } from "../i18n/server";
 import { placeLayout } from "../lib/applied-layout";
 import { extensionActive, featureActive } from "../lib/extensions";
 import { ensureInstance } from "../lib/instance";
-import { SETTINGS_PATH } from "../lib/addresses";
+import { SETTINGS_PATH, VIEWER_PATH } from "../lib/addresses";
+import { isDesktop } from "@okfmono/okf-next/instance";
 import { loadLibrary } from "../lib/load";
 import { scopeOptions } from "../lib/search-scope";
 import { shellDefaults } from "../lib/shell";
@@ -92,6 +93,8 @@ export default async function Layout({ children }: { children: ReactNode }) {
   const readsComments = can(who?.role ?? null, "readComments");
   const choosesStyle = can(who?.role ?? null, "chooseStyle");
   const loaded = await loadLibrary(locale);
+  // On the desktop no one signs in: the gear leads to the features alone.
+  const desktop = isDesktop();
   return (
     // The script sets the style variant on `html` before the first paint; React
     // must not take its attributes for a mismatch.
@@ -143,7 +146,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
                       { title: t.app.graph, href: "/graph", icon: <GraphIcon /> },
                       { title: t.app.tags, href: "/tags", icon: <TagIcon /> },
                       { title: t.app.types, href: "/types", icon: <TypeIcon /> },
-                      ...(extensionActive("skills")
+                      ...(extensionActive("skills") && !desktop
                         ? [{ title: t.app.plugins, href: "/plugins", icon: <PluginIcon /> }]
                         : []),
                       // The own layout stands in the group, so that the bar keeps its width.
@@ -165,24 +168,32 @@ export default async function Layout({ children }: { children: ReactNode }) {
                     ? [{ title: t.commentList.title, href: COMMENTS_PATH }]
                     : []),
                 ]}
-                info={{ title: t.app.welcome, href: WELCOME_PATH }}
+                info={
+                  desktop
+                    ? { title: t.app.about, href: "/about" }
+                    : { title: t.app.welcome, href: WELCOME_PATH }
+                }
                 settings={
-                  admin
-                    ? {
-                        title: t.app.settings,
-                        href: SETTINGS_PATH,
-                        also: [ACCOUNT_PATHS.users, STATUS_PATH],
-                      }
-                    : null
+                  desktop
+                    ? { title: t.viewerSettings.title, href: VIEWER_PATH }
+                    : admin
+                      ? {
+                          title: t.app.settings,
+                          href: SETTINGS_PATH,
+                          also: [ACCOUNT_PATHS.users, STATUS_PATH],
+                        }
+                      : null
                 }
                 account={
-                  who
-                    ? { title: who.name, href: ACCOUNT_PATHS.account }
-                    : {
-                        title: t.accounts.signIn.submit,
-                        href: signInPath(),
-                        also: [ACCOUNT_PATHS.signIn],
-                      }
+                  desktop
+                    ? null
+                    : who
+                      ? { title: who.name, href: ACCOUNT_PATHS.account }
+                      : {
+                          title: t.accounts.signIn.submit,
+                          href: signInPath(),
+                          also: [ACCOUNT_PATHS.signIn],
+                        }
                 }
                 comments={
                   readsComments
@@ -223,12 +234,14 @@ export default async function Layout({ children }: { children: ReactNode }) {
               <Link href="/about" className="hover:text-okf-accent">
                 {t.app.about}
               </Link>
-              <Link
-                href={`${WELCOME_PATH}#${INSTALL_SECTION}`}
-                className="hover:text-okf-accent"
-              >
-                {t.app.install}
-              </Link>
+              {!desktop && (
+                <Link
+                  href={`${WELCOME_PATH}#${INSTALL_SECTION}`}
+                  className="hover:text-okf-accent"
+                >
+                  {t.app.install}
+                </Link>
+              )}
               {admin && (
                 <Link href={STATUS_PATH} className="hover:text-okf-accent">
                   {t.accounts.status}

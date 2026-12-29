@@ -225,6 +225,7 @@ repository is looked up here.
 | 184 | One vocabulary for the types and tags of all bundles | [profile](decisions/profile.md) |
 | 185 | The bundle and the type of a result are links | [profile](decisions/profile.md) |
 | 186 | The vocabulary has a tile, and the other names show in the clouds | [profile](decisions/profile.md) |
+| 187 | The desktop app shows one bundle | [operation](decisions/operation.md) |
 
 ## Determined by Claude, confirmed
 
@@ -362,6 +363,8 @@ withdrawn by decision 21, AT to BG by decision 17.
 
 | Id | Title | File |
 | --- | --- | --- |
+| MD | How the desktop app works | [operation](decisions/operation.md) |
+| ME | Installing the desktop app without a Developer ID | [operation](decisions/operation.md) |
 | EP | The start page | [application](decisions/application.md) |
 | EQ | The article | [documents](decisions/documents.md) |
 | ER | The keys of the profile | [profile](decisions/profile.md) |

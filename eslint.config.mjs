@@ -17,5 +17,7 @@ export default defineConfig([
     "**/dist/**",
     "**/coverage/**",
     ".data*/**",
+    "apps/desktop/build/**",
+    "apps/desktop/release/**",
   ]),
 ]);

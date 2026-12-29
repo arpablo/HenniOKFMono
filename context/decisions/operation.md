@@ -15,6 +15,12 @@ The rules for entries and the list of all of them are in
      mounted and convert it while it changes. The guide says how an admin
      sets them up and how a developer prepares a converter for Docker.
      Determination KY.
+187. **The desktop app shows one bundle** (2026-12-29): the OKF Viewer as an
+     app for macOS shows one bundle, a folder or a zip file, without signing
+     in and without comments. Only the features can be switched. MCP stays.
+     A folder or a zip file can be dropped on the viewer. No Quick Look. The
+     app should start simply, without a Developer ID. Determinations MD
+     and ME.
 
 ## Determined by Claude, confirmed
 
@@ -82,6 +88,27 @@ On 2026-12-08, confirmed with decision 47:
 
 ## Determined by Claude, unconfirmed
 
+- **MD. How the desktop app works** (2026-12-29, unconfirmed). Decision
+  187. `apps/desktop` runs the standalone output of the viewer in a utility
+  process of Electron on a Unix domain socket in the directory of the app,
+  readable by its user alone, and shows it on the scheme `okf-viewer`. No
+  port is opened. `OKF_MODE=desktop` makes the person a guest who chooses a
+  layout and switches the features on `/settings/viewer` without signing in.
+  The proxy answers "not found" for the pages of accounts, comments,
+  favorites, the welcome page, the plugins, the status, sync and every other
+  setting. Ratings and plugins are left out of the features. A new bundle
+  restarts the viewer with `OKF_BUNDLE`, and the library is seeded anew from
+  it. MCP runs over stdio, started by the client with the binary of the app
+  (`ELECTRON_RUN_AS_NODE=1`), as a guest without a key. The branch
+  `desktop-app` of 2026-12-21, with an owner as admin and agents with keys,
+  is replaced.
+- **ME. Installing the desktop app without a Developer ID** (2026-12-29,
+  unconfirmed). Decision 187. The app has an ad-hoc signature. The workflow
+  "Desktop" puts zip files into the pre-release `desktop-latest`, and
+  `apps/desktop/install.sh` downloads one with curl, checks the signature
+  and copies the app into `/Applications`. A file from curl carries no
+  attribute `com.apple.quarantine`, so Gatekeeper does not ask. Nothing is
+  switched off system-wide.
 - **KY. How the converters run in Docker** (2026-12-26, unconfirmed).
   Decision 152. One image for all converters, `okf-converters` from
   `docker/Dockerfile.converters`, whose first word chooses the converter.

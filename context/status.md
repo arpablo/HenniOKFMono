@@ -64,6 +64,7 @@ topic, and its row at the top of the list below.
 
 | Date | Entry | File |
 | --- | --- | --- |
+| 2026-12-29 | the desktop app for one bundle | [operation](status/operation.md) |
 | 2026-12-29 | the vocabulary is easier to find | [profile](status/profile.md) |
 | 2026-12-29 | a shared vocabulary for types and tags | [profile](status/profile.md) |
 | 2026-12-29 | a map as an e-book | [reading](status/reading.md) |
