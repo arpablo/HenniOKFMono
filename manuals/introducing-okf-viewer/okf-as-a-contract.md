@@ -3,7 +3,7 @@ type: Article
 title: "OKF Is a Contract. You Don't Have to Write in It."
 description: "Part 3 of 6. Why knowledge can stay in a table or in Obsidian and still show up in the OKF Viewer, how a few lines set up the two converters, and what they cannot do yet."
 tags: [okf, contract, converters, csv, obsidian, sources, series]
-generated: { by: claude-code/2.1.358, at: "2026-12-29T09:32:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T09:44:00Z" }
 ---
 
 ![A brushed steel rail with three different steel containers, a tray with a grid, a tall holder and a round tin, each hanging on the same walnut connector](images/photo-contract.jpg)
@@ -65,10 +65,17 @@ door for AI agents. All of that already stands on the other side of the
 contract. The same holds in the other direction. When the viewer learns
 something new, every converted bundle gets it, and no converter changes.
 
-I built two of them to test the idea. One is almost boring. The other is
-not.
+A converter knows its format, but not your habits. It cannot know that your
+column `purpose` is a good description, or that the folder Templates should
+stay private. You tell it in a small text file that lies next to your
+material. There is nothing to program. Each line answers one question, and
+you leave out the questions you do not care about.
 
-# A table becomes a small website
+I built two converters to test the idea. The first reads a table and is
+almost boring. The second reads an Obsidian vault and is not. Here they
+are, one after the other, each with its small file.
+
+# First, a table in a CSV file
 
 The boring one reads a CSV file. Every spreadsheet program can save one.
 Each row becomes a page.
@@ -97,60 +104,9 @@ cells. The converter only says what the cells mean, and the viewer does
 the rest.
 
 The full example list has 26 tools. It becomes a bundle of 37 pages, with
-one map by task and one by owner. How little it takes to set this up
-comes in a moment.
+one map by task and one by owner.
 
-# A vault is a different animal
-
-The other converter reads Obsidian, where this whole series began. An Obsidian
-[vault](glossary.md#vault) is a folder of Markdown files, and OKF is a
-folder of Markdown files. How hard can it be?
-
-Harder than a table. Obsidian has habits of its own, and most of them are
-lovely until another program has to understand them.
-
-- A link such as `[[Tomato]]` names a note without saying where it lies.
-  The converter has to look through the whole vault to find it.
-- An image or a whole note can be placed inside another one with
-  `![[Tomato]]`.
-- Coloured boxes, highlighted words, hidden remarks and tags in the middle
-  of a sentence are written in ways plain Markdown does not know.
-- Every vault has its own properties. One person writes `status`, another
-  `state`, a third nothing at all.
-- And some notes are nobody else's business.
-
-The converter handles these. It turns links into real paths, boxes into
-the alerts of the viewer and highlights into bold text. It removes the
-hidden remarks and leaves out every note with `publish: false`. The
-properties stay with the page, under a name that says where they came
-from.
-
-![A note about Niklas Luhmann's slip box in the OKF Viewer, with the contents taken from a map in the vault](images/obsidian-note.png)
-
-This page was a note in a vault about Niklas Luhmann's slip box. The
-contents on the left come from a note called Home, where the author had
-sorted the links under a few headings. The viewer reads that note as a
-[map](details/maps.md) and leads you through the notes in its order.
-
-The vault itself stays untouched. Its author goes on writing in Obsidian
-and never has to think about OKF. The
-[details on vaults](details/obsidian-vaults.md) list what becomes of each
-element.
-
-# You explain it once, in a small file
-
-A converter knows its format. It cannot know that your column `purpose`
-is a good description, or that the folder Templates should stay private.
-
-So you tell it, in a small text file that lies next to your table or in
-your vault. There is nothing to program. Each line answers one question
-about your material, and you leave out the questions you do not care
-about.
-
-You can even start without the file. Both converters then use sensible
-defaults, and you see your own pages before you have set up anything.
-
-# Setting up the table
+## Tell it what the columns mean
 
 Without a file, the first column becomes the title of a page and the other
 columns are listed below it. For our three tools that already works.
@@ -195,10 +151,64 @@ The badge Human-reviewed takes a few more lines, which say who reviewed a
 row and when. The page [The control file](details/control-file.md) has
 the complete file, ready to copy.
 
-# Setting up the vault
+## Convert the table
 
-The vault needs even less, because a note already has a title, a folder
-and a text. Without a file, every note becomes a page, except those with
+One command does the work.
+
+```bash
+npm run csv -- publish --source <folder> --target <empty-folder>
+```
+
+You need a copy of the project and Node.js for that, and the
+[details on tables](details/csv-tables.md) say more. Your table is only
+read.
+
+What if you mistype something? Write `categorie` instead of `category`,
+and the converter stops, writes nothing and tells you why.
+
+```text
+csv-okf.json: the table has no column "categorie", only name, category, purpose, owner, status, replaced_by, last_reviewed.
+```
+
+Correct the word, run it again, done. You can build up the file like this,
+one line at a time, and look at the result after each step.
+
+# Then, a vault in Obsidian
+
+The other converter reads Obsidian, where this whole series began. An Obsidian
+[vault](glossary.md#vault) is a folder of Markdown files, and OKF is a
+folder of Markdown files. How hard can it be?
+
+Harder than a table. Obsidian has habits of its own, and most of them are
+lovely until another program has to understand them.
+
+- A link such as `[[Tomato]]` names a note without saying where it lies.
+  The converter has to look through the whole vault to find it.
+- An image or a whole note can be placed inside another one with
+  `![[Tomato]]`.
+- Coloured boxes, highlighted words, hidden remarks and tags in the middle
+  of a sentence are written in ways plain Markdown does not know.
+- Every vault has its own properties. One person writes `status`, another
+  `state`, a third nothing at all.
+- And some notes are nobody else's business.
+
+The converter handles these. It turns links into real paths, boxes into
+the alerts of the viewer and highlights into bold text. It removes the
+hidden remarks and leaves out every note with `publish: false`. The
+properties stay with the page, under a name that says where they came
+from.
+
+![A note about Niklas Luhmann's slip box in the OKF Viewer, with the contents taken from a map in the vault](images/obsidian-note.png)
+
+This page was a note in a vault about Niklas Luhmann's slip box. The
+contents on the left come from a note called Home, where the author had
+sorted the links under a few headings. The viewer reads that note as a
+[map](details/maps.md) and leads you through the notes in its order.
+
+## Tell it what to share
+
+The vault needs even less than the table, because a note already has a
+title, a folder and a text. Without a file, every note becomes a page, except those with
 `publish: false`.
 
 In the slip box two things were left to say. The templates are no
@@ -227,33 +237,21 @@ it around.
 From now on only notes with the tag `public` go along. You decide about
 each note while you write it, in Obsidian, with a tag.
 
-# One command, and no harm in a typo
+## Convert the vault
 
-With the file in place, one command does the work. Here it is for the
-table and for the vault.
+The command looks just like the one for the table.
 
 ```bash
-npm run csv -- publish --source <folder> --target <empty-folder>
 npm run obsidian -- publish --source <vault> --target <empty-folder>
 ```
 
-You need a copy of the project and Node.js for that, and the
-[details on tables](details/csv-tables.md) and
-[on vaults](details/obsidian-vaults.md) say more. Your table and your
-vault are only read.
+A typing mistake is harmless here too. Write `exlude` instead of `exclude`,
+and the converter stops before a single template gets out.
 
-What if you mistype something? Write `categorie` instead of `category`,
-and the converter stops, writes nothing and tells you why.
-
-```text
-csv-okf.json: the table has no column "categorie", only name, category, purpose, owner, status, replaced_by, last_reviewed.
-```
-
-Correct the word, run it again, done. You can build up the file like this,
-one line at a time, and look at the result after each step.
-
-The file stays with the table or the vault, so you explain your material
-only once. Every later run follows the same rules.
+The vault itself stays untouched. Its author goes on writing in Obsidian
+and never has to think about OKF. The
+[details on vaults](details/obsidian-vaults.md) list what becomes of each
+element.
 
 # How the pages reach the viewer
 
