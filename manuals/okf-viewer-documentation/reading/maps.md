@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Maps
-description: Reading a bundle along a path of its own, such as the first cup of espresso.
-tags: [maps, extensions]
-generated: { by: claude-code/2.1.358, at: "2026-12-29T11:00:00Z" }
+description: Reading a bundle along a path of its own, as one text or as an e-book to take along.
+tags: [maps, extensions, e-books, epub]
+generated: { by: claude-code/2.1.358, at: "2026-12-29T11:50:00Z" }
 ---
 
 # Another way through a bundle
@@ -72,6 +72,8 @@ come back from another page, the same concepts are open.
 **Download as e-book** at the top of the reader gives you the whole map as one
 file to take along. It is an EPUB, the format of Apple Books and of most
 e-readers. A Kindle takes it through Send to Kindle.
+
+![The reader of the map "Your first espresso", with the button Download as e-book at the top](../images/map-ebook.png)
 
 The book holds what the reader shows with every concept open, with the
 pictures, tables and safety messages. It opens with the picture of the map, or

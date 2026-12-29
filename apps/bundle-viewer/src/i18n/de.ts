@@ -435,7 +435,7 @@ export const de: Texts = {
     toApp: "Bibliothek öffnen",
     tour: "Rundgang",
     toInstall: "Installieren",
-    band: "OKF-Bundles|Vertrauensstufen|Herkunft|Volltextsuche|Ordner|Git-Quellen|Tag-Wolke|Graph|Maps|Obsidian|CSV|Kommentare|MCP|Passkeys|Layouts",
+    band: "OKF-Bundles|Vertrauensstufen|Herkunft|Volltextsuche|Ordner|Git-Quellen|Tag-Wolke|Graph|Maps|eBooks|Obsidian|CSV|Kommentare|MCP|Passkeys|Layouts",
     rolesTitle: "Wo fängst du an?",
     rolesText: "Wähl, was zu dir passt. Du siehst, was du tun kannst und wo es losgeht.",
     rolesLegend: "Ich bin",
@@ -473,8 +473,8 @@ export const de: Texts = {
       maps: {
         roof: "Maps",
         title: "Ein Bundle, viele Wege",
-        text: "Eine Map ist ein Weg durch ein Bundle, etwa für den ersten Tag mit einer neuen Maschine. Folge ihr Seite für Seite, oder öffne den Reader: Er macht aus der ganzen Map einen Text, dessen Seiten sich an Ort und Stelle auf- und zuklappen lassen. Ein Admin kann eine Map oben auf die Startseite setzen.",
-        where: "Startseite eines Bundles|Unter dem Titel|Startseite",
+        text: "Eine Map ist ein Weg durch ein Bundle, etwa für den ersten Tag mit einer neuen Maschine. Folge ihr Seite für Seite, oder öffne den Reader: Er macht aus der ganzen Map einen Text, dessen Seiten sich an Ort und Stelle auf- und zuklappen lassen. Und zum Mitnehmen lädst du die ganze Map als eBook, für Apple Bücher, deinen E-Reader oder Kindle. Ein Admin kann eine Map oben auf die Startseite setzen.",
+        where: "Startseite eines Bundles|Unter dem Titel|Reader|Startseite",
       },
       trust: {
         roof: "Vertrauen",
@@ -540,7 +540,7 @@ export const de: Texts = {
         title: "Erweiterungen",
         note: "Der Admin schaltet jede einzeln ein oder aus.",
         items:
-          "Maps: eigene Lesewege durch ein Bundle|Reader für Maps: eine ganze Map als ein Text, dessen Seiten an Ort und Stelle auf- und zuklappen|eBooks: eine ganze Map als EPUB-Datei zum Mitnehmen|Skills und Plugins: Skills aus einem Bundle für Claude Code und Codex, sobald ein Admin sie freigegeben hat|Gefahrenhinweise: Warnungen als Box auf jeder Seite, zu der sie gehören, und bei jedem Text, der anderswo gezeigt wird|Einbettungen: ein Text, einmal geschrieben und auf mehreren Seiten gezeigt|Konzepte mit Kennung: Kopien, Übersetzungen und neuere Fassungen einer Seite",
+          "Maps: eigene Lesewege durch ein Bundle|Reader für Maps: eine ganze Map als ein Text, dessen Seiten an Ort und Stelle auf- und zuklappen|eBooks: eine ganze Map als EPUB-Datei zum Mitnehmen, mit Titelbild, Inhalt, Bildern und Gefahrenhinweisen|Skills und Plugins: Skills aus einem Bundle für Claude Code und Codex, sobald ein Admin sie freigegeben hat|Gefahrenhinweise: Warnungen als Box auf jeder Seite, zu der sie gehören, und bei jedem Text, der anderswo gezeigt wird|Einbettungen: ein Text, einmal geschrieben und auf mehreren Seiten gezeigt|Konzepte mit Kennung: Kopien, Übersetzungen und neuere Fassungen einer Seite",
       },
       agents: {
         title: "KI-Agenten",

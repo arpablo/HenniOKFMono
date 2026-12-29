@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-29
+* **Update**: [Maps](reading/maps.md#a-map-as-an-e-book) shows the button for the e-book. [What the OKF Viewer is](basics/what-it-is.md), [Adding maps, hazards and embeds](writing/adding-extensions.md), [Who sees what](running/who-sees-what.md) and the [Glossary](reference/glossary.md) name the e-book, and [Extensions](running/extensions.md) has a new screenshot with all switches.
 * **Update**: the reader offers a map as an e-book to download, which an admin can switch off. [Maps](reading/maps.md#a-map-as-an-e-book), [Extensions](running/extensions.md) and [Settings](reference/settings.md) say so.
 * **Update**: the previous and the next page turn like the leaf of a book, and a concept unfolds in the reader of a map. [A page and its details](reading/page.md) and [Maps](reading/maps.md) say so. An admin can switch both off, as [Extensions](running/extensions.md) and [Settings](reference/settings.md) say.
 

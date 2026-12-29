@@ -251,6 +251,9 @@ async function main() {
     await shot(page, "warning-block", [DOCS]);
     await open(page, `${SCP}/operation/making-espresso?map=first-espresso`);
     await shot(page, "map-contents", [DOCS]);
+    await open(page, "/bundles/fina-s1-scp/reader/first-espresso");
+    await page.getByRole("link", { name: "Download as e-book" }).waitFor();
+    await shot(page, "map-ebook", [DOCS, ARTICLE]);
     await open(page, "/plugins");
     await shot(page, "plugins", [DOCS]);
     await optional("welcome", async () => {

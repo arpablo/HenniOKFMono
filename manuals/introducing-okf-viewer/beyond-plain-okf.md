@@ -3,7 +3,7 @@ type: Article
 title: "A Warning I Wrote Once Now Shows Up Wherever It Matters"
 description: "Part 6 of 6. How the OKF Viewer goes beyond plain OKF with safety messages, reading paths, embedded texts and pages with a lasting name, and the three ideas I am thinking about next."
 tags: [okf, hazards, maps, embeds, concepts, translations, extensions, outlook, series]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T10:14:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T11:50:00Z" }
 ---
 
 ![A brushed steel card drawer with a walnut handle, pulled open, one blank card standing above the others, a steel fountain pen with a walnut grip beside it](images/photo-drawer.jpg)
@@ -40,7 +40,7 @@ So the viewer reads a few [extensions](glossary.md#extension). Each one
 gives a meaning to a page type or a key that plain OKF leaves open. The
 admin switches each extension on or off.
 
-![The settings page Viewer Configuration, with the switches for guests and one each for maps, skills and plugins, hazards, embeds, the concept profile, ratings, related pages, the pictures inside SVG files, the reader for maps, and the height of icons](images/extensions.png)
+![The settings page Viewer Configuration, with the switches for guests and one each for maps, skills and plugins, hazards, embeds, the concept profile, ratings, related pages, the pictures inside SVG files, the reader for maps, maps as e-books, the layout of a bundle and the page-turning effects, and the height of icons](images/extensions.png)
 
 I held on to one rule here as everywhere else. A bundle never depends on
 the viewer. Switch an extension off, and its pages read as ordinary pages.
@@ -87,6 +87,19 @@ Open the map, and the table of contents, the breadcrumb and the buttons
 the path through them changes.
 
 ![A page read along the map, with the contents of the map on the left](images/map-reading.png)
+
+Sometimes you want the whole path in one go. **Read as one text** opens the
+map as a single page, with every step folding open in its place.
+
+And sometimes the machine stands in a kitchen without a computer. **Download
+as e-book** turns the map into an EPUB file with its pictures and safety
+messages. You read it in Apple Books, on most e-readers or on a Kindle,
+without the viewer and without a network.
+
+![The reader of the map Your first espresso, with the button Download as e-book at the top](images/map-ebook.png)
+
+The book is a copy and does not follow later changes. So its first page
+names the day it was made and links back to the current map.
 
 # Write once, show everywhere
 

@@ -12,6 +12,8 @@ EPUBCheck 5.2.1 without an error or a warning. Tested in
 `apps/bundle-viewer/test/ebook.test.tsx` and `e2e/map-reader.spec.ts`. The
 pages of a book were looked at in Chromium, not in Apple Books, on a Kindle
 or on another e-reader.
+The page `/welcome`, the documentation and the articles introduce it since the
+same day.
 
 ## 2026-12-29: pages turn and concepts unfold
 
