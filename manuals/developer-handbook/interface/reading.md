@@ -130,7 +130,8 @@ All four come from `navigation.tsx`. `RelatedPages` takes a list of
 a reader follows `PageNeighbours`. It stands around the whole view of a
 page, with no element between it and the route, and the page inside has the
 class `okf-page`. The links are `TurnLink` with a `direction`. How the leaf
-turns stands in `styles.css`. Without `PageTurn` the links work as any other.
+turns stands in `styles.css`. With `still`, or
+without `PageTurn`, the links work as any other.
 
 **`Unfold`** (`unfold.tsx`, client) shows its children while `open` is true.
 They swing open from their upper edge and fold again before they leave the

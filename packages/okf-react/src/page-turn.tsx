@@ -17,8 +17,18 @@ const TURN = { previous: "okf-turn-previous", next: "okf-turn-next" } as const;
 
 const CLASSES = { [TURN.previous]: "okf-turn", [TURN.next]: "okf-turn", default: "none" };
 
-/** Stands around the whole view of a page, with no element between it and the route. */
-export function PageTurn({ children }: { children: ReactNode }) {
+/**
+ * Stands around the whole view of a page, with no element between it and the
+ * route. With `still` the links change the page at once.
+ */
+export function PageTurn({
+  still = false,
+  children,
+}: {
+  still?: boolean;
+  children: ReactNode;
+}) {
+  if (still) return children;
   return (
     <ViewTransition enter={CLASSES} exit={CLASSES} default="none">
       {children}

@@ -220,6 +220,7 @@ repository is looked up here.
 | 176 | The head of a page stays while the text scrolls | [reading](decisions/reading.md) |
 | 180 | The welcome page introduces the new features | [application](decisions/application.md) |
 | 181 | Pages turn like leaves, and the reader unfolds its concepts | [reading](decisions/reading.md) |
+| 182 | The page-turning effects have a switch | [reading](decisions/reading.md) |
 
 ## Determined by Claude, confirmed
 

@@ -1,7 +1,7 @@
 # Update Log
 
 ## 2026-12-29
-* **Update**: the previous and the next page turn like the leaf of a book, and a concept unfolds in the reader of a map. [A page and its details](reading/page.md) and [Maps](reading/maps.md) say so.
+* **Update**: the previous and the next page turn like the leaf of a book, and a concept unfolds in the reader of a map. [A page and its details](reading/page.md) and [Maps](reading/maps.md) say so. An admin can switch both off, as [Extensions](running/extensions.md) and [Settings](reference/settings.md) say.
 
 ## 2026-12-28
 * **Create**: the chapter on [converters](converters/index.md) came over from the bundle Connect Your Knowledge Sources, which is gone. [Connect a converter](converters/connect-a-converter.md), [Bring in an Obsidian vault](converters/obsidian-vault.md), [The file obsidian-okf.json](converters/obsidian-configuration.md), [Bring in a CSV file](converters/csv-table.md), [Converters in Docker](converters/converters-in-docker.md) and [Keep a converter running](converters/keep-a-converter-running.md) are part of the [Admin Handbook](admin-handbook.md) now.

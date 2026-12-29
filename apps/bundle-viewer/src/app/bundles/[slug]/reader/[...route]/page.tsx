@@ -8,6 +8,7 @@ import { MapReader } from "../../../../../components/map-reader";
 import { NotConfiguredNotice } from "../../../../../components/notices";
 import { getTexts } from "../../../../../i18n/server";
 import { folderAddress } from "../../../../../lib/addresses";
+import { featureActive } from "../../../../../lib/extensions";
 import { loadLibrary } from "../../../../../lib/load";
 import { mapEntry } from "../../../../../lib/map-entry";
 import { openMap } from "../../../../../lib/open-map";
@@ -52,6 +53,7 @@ export default async function MapReaderPage({ params }: Props) {
           entries={entries}
           load={readConcepts.bind(null, slug, map.route)}
           storageKey={`okf-reader:${slug}/${map.route}`}
+          unfolds={featureActive("page-turn")}
           labels={t.reader}
           head={{
             title: map.title,

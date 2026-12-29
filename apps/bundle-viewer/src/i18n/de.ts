@@ -195,6 +195,7 @@ export const de: Texts = {
       "svg-images": "Bilder in SVG-Dateien",
       reader: "Reader für Maps",
       "bundle-layout": "Bundles dürfen ihr Layout mitbringen",
+      "page-turn": "Blätter-Effekte",
     },
     texts: {
       maps: "Eine Seite vom Typ OKF-Map gibt den Seiten ihres Bundles eine andere Ordnung als die Ordner. Der Viewer bietet sie als Inhaltsverzeichnis an.",
@@ -215,6 +216,8 @@ export const de: Texts = {
         "Zeigt eine ganze Map als einen Text, dessen Concepts sich an Ort und Stelle auf- und zuklappen lassen, zu öffnen über „Im Reader lesen“. Er braucht die Erweiterung Maps.",
       "bundle-layout":
         "Ein Bundle kann mit dem Schlüssel x-okf-viewer-layout in seiner obersten index.md das Layout nennen, in dem es erscheinen soll. Es gilt dann vor dem Layout seines Ordners und vor dem, das ein Besucher gewählt hat. Ein Bundle nennt nur eines der Layouts dieses Viewers und bringt selbst keines mit. Eines, das der Viewer nicht hat, wird übergangen. Solange das aus ist, wird jeder solche Schlüssel übergangen.",
+      "page-turn":
+        "„Zurück“ und „Weiter“ blättern die Seite um wie in einem Buch, und im Reader für Maps faltet sich ein Concept beim Öffnen auf. Solange das aus ist, wechselt beides sofort. Bei Besuchern, deren System weniger Bewegung verlangt, ist das immer so.",
     },
   },
   setup: {

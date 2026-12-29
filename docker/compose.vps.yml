@@ -57,7 +57,7 @@ services:
       # rhino, cortex, cookbook or the name of a custom variant.
       # OKF_STYLE: "okf"
       # The extensions that are on until the admin switches one, or none.
-      # OKF_EXTENSIONS: "maps,skills,hazards,embeds,scp,ratings,related,svg-images,reader,bundle-layout"
+      # OKF_EXTENSIONS: "maps,skills,hazards,embeds,scp,ratings,related,svg-images,reader,bundle-layout,page-turn"
       # true: a new bundle is seen by the admins only until one releases it.
       # OKF_VISIBILITY_STRICT: "true"
       # How often the viewer looks for changed sources, at least 5.

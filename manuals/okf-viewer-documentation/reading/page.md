@@ -33,7 +33,8 @@ Here is where you spend most of your time.
   enough. The admin can also [switch them off](../running/extensions.md).
 - At the end, **Previous** and **Next** follow the order of the contents.
   The page turns like the leaf of a book. It changes at once when your
-  system asks for reduced motion, or in a browser that cannot show it.
+  system asks for reduced motion, in a browser that cannot show it,
+  or when the admin has [switched the effect off](../running/extensions.md).
 - Images open large with a click, and Escape closes them. A small icon in
   a sentence stays as it is.
 

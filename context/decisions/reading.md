@@ -145,6 +145,8 @@ On 2026-12-06:
 181. **Pages turn like leaves** (2026-12-29). The user wants to see a page
     turn when paging back and forward, and in the reader for maps the part
     that opens unfold. Determination LY.
+182. **The page-turning effects have a switch** (2026-12-29). The user wants
+    to switch them on and off in the configuration. Determination LY.
 
 ## Determined by Claude, confirmed
 
@@ -436,4 +438,6 @@ On 2026-12-08, confirmed with decision 47:
   header, the contents and the panel stay where they are. A concept unfolds
   from its heading and folds again when closed. One that a link leads to, or
   that was open before, stands open at once, so that its place does not move.
-  With reduced motion nothing moves. There is no switch in the settings.
+  With reduced motion nothing moves. One switch in Viewer Configuration, the
+  feature `page-turn`, holds for both effects and is on by default (decision
+  182).

@@ -1090,6 +1090,7 @@ describe("the extensions", () => {
       "svg-images",
       "reader",
       "bundle-layout",
+      "page-turn",
     ]);
     expect([...switchExtension(config, "skills", false)]).toEqual([
       "maps",
@@ -1101,6 +1102,7 @@ describe("the extensions", () => {
       "svg-images",
       "reader",
       "bundle-layout",
+      "page-turn",
     ]);
     expect(
       JSON.parse(fs.readFileSync(path.join(dir, "data", "extensions.json"), "utf8")),
@@ -1118,6 +1120,7 @@ describe("the extensions", () => {
       "svg-images",
       "reader",
       "bundle-layout",
+      "page-turn",
     ]);
     expect(() => switchExtension(config, "nothing", false)).toThrow(ExtensionRejected);
     // Until the admin switches one, OKF_EXTENSIONS says which are on.
@@ -1127,11 +1130,11 @@ describe("the extensions", () => {
     ]);
     expect(initialSwitches({ OKF_EXTENSIONS: "none" }).size).toBe(0);
     for (const value of [undefined, "", " , ", "later"]) {
-      expect(initialSwitches({ OKF_EXTENSIONS: value }).size).toBe(10);
+      expect(initialSwitches({ OKF_EXTENSIONS: value }).size).toBe(11);
     }
     // A file that says nothing usable leaves everything on.
     fs.writeFileSync(path.join(dir, "data", "extensions.json"), "{ not json");
-    expect(readSwitches(config).size).toBe(10);
+    expect(readSwitches(config).size).toBe(11);
     fs.writeFileSync(path.join(dir, "data", "extensions.json"), '{"off":["later","scp"]}');
     expect([...readSwitches(config)]).toEqual([
       "maps",
@@ -1143,6 +1146,7 @@ describe("the extensions", () => {
       "svg-images",
       "reader",
       "bundle-layout",
+      "page-turn",
     ]);
   });
 

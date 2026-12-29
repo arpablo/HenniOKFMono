@@ -8,7 +8,8 @@ The newest state stands first. The list of all entries is in
 
 Previous and Next turn the page like a leaf (`PageTurn` and `TurnLink`, on
 the view transitions of React), and `Unfold` swings a concept of the reader
-open (decision 181, determination LY). Tested in
+open (decision 181, determination LY). The feature `page-turn` switches both
+(decision 182). Tested in
 `apps/bundle-viewer/e2e/page-turn.spec.ts`, looked at in all five layouts,
 in Chromium only, not in Safari.
 

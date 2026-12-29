@@ -413,7 +413,7 @@ export function ReadingPage({
   );
 
   return (
-    <PageTurn>
+    <PageTurn still={!featureActive("page-turn")}>
       <ReadingLayout
         {...frame}
         panel={{ details, graph, relationships, technical, labels: r.panel }}

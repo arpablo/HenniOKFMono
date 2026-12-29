@@ -37,6 +37,7 @@ export function MapReader({
   entries,
   load,
   storageKey,
+  unfolds,
   labels,
   head,
 }: {
@@ -45,6 +46,8 @@ export function MapReader({
   load: (ids: string[]) => Promise<Record<string, ReactNode>>;
   /** Where the open entries are kept in the browser. */
   storageKey: string;
+  /** Whether a concept unfolds when it opens, or stands open at once. */
+  unfolds: boolean;
   labels: MapReaderLabels;
   /** The head of the page; the button that opens all concepts joins its actions. */
   head: {
@@ -202,7 +205,7 @@ export function MapReader({
           {e.id in texts ? (
             <Unfold
               open={isOpen}
-              still={still.has(e.id)}
+              still={!unfolds || still.has(e.id)}
               id={`${e.id}${INSIDE}text`}
               className="pt-2 pb-6 sm:pl-6"
             >
