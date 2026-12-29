@@ -212,7 +212,7 @@ knowledge, and the note Home is the way in. This is the whole
 }
 ```
 
-Two lines, and 35 notes become a bundle with a map to guide the reader.
+Two lines, and 33 notes become a bundle with a map to guide the reader.
 
 Perhaps you would rather share a few notes than leave out a few. Then turn
 it around.
