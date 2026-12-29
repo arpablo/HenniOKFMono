@@ -93,3 +93,18 @@ test("fits a phone, and knows no reader for a page that is no map", async ({ pag
   const missing = await page.goto("/bundles/garden-guide/reader/mowing");
   expect(missing?.status()).toBe(404);
 });
+
+test("gives the map as an e-book, with the title of the map as its name", async ({ page }) => {
+  await page.goto(READER);
+  const waiting = page.waitForEvent("download");
+  await page.getByRole("link", { name: "Download as e-book" }).click();
+  const book = await waiting;
+  expect(book.suggestedFilename()).toBe("Your-first-spring.epub");
+  const answer = await page.request.get("/bundles/garden-guide/ebook/first-spring");
+  expect(answer.headers()["content-type"]).toBe("application/epub+zip");
+  expect((await answer.body()).subarray(30, 58).toString()).toBe(
+    "mimetypeapplication/epub+zip",
+  );
+  const missing = await page.request.get("/bundles/garden-guide/ebook/mowing");
+  expect(missing.status()).toBe(404);
+});

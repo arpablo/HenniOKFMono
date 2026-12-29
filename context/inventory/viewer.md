@@ -13,7 +13,7 @@
 | `src/lib/build-id.ts` | what names the build of the application, for the reuse of the index: `buildId` |
 | `src/lib/index-builder.ts` | the build of the index in a worker thread: `IndexBuild`, `IndexBuilder`, `buildInWorker` |
 | `src/lib/index-worker.ts` | the code of that thread |
-| `src/lib/extensions.ts` | the extensions and the features of the viewer (ratings, related pages, pictures inside SVG files, the reader for maps, the page-turning effects) the admin left on, in `extensions.json` of the data directory: `FEATURE_IDS`, `FeatureId`, `SWITCH_IDS`, `SwitchId`, `SwitchSet`, `isFeatureId`, `ExtensionRejected`, `initialSwitches` (`OKF_EXTENSIONS`), `readSwitches`, `readExtensions`, `switchExtension`, `readExtensionsNow`, `extensionActive`, `featureActive`, `extensionsKey` |
+| `src/lib/extensions.ts` | the extensions and the features of the viewer (ratings, related pages, pictures inside SVG files, the reader for maps, maps as e-books, the page-turning effects) the admin left on, in `extensions.json` of the data directory: `FEATURE_IDS`, `FeatureId`, `SWITCH_IDS`, `SwitchId`, `SwitchSet`, `isFeatureId`, `ExtensionRejected`, `initialSwitches` (`OKF_EXTENSIONS`), `readSwitches`, `readExtensions`, `switchExtension`, `readExtensionsNow`, `extensionActive`, `featureActive`, `extensionsKey` |
 | `src/lib/display.ts` | how a text is shown, in `display.json` of the data directory: `MAX_ICON_HEIGHT`, `readIconHeight`, `setIconHeight`, `iconHeightNow` |
 | `src/lib/store.ts` | `library.json` in the data directory, its seed and its sources: `SourceRejected`, `SEED_NOTE`, `PREVIOUS_LIBRARY`, `seeded`, `writeWhole`, `readStoredText`, `storedSources`, `SourceInput`, `EditableKind`, `saveSource`, `deleteSource` |
 | `src/lib/one-bundle.ts` | the library of `OKF_BUNDLE`: `oneBundleLibrary` |
@@ -67,6 +67,11 @@
 | `src/components/switch-section.tsx` | a section of settings that folds, and a row with its explanation behind "?", with a toggle or a number: `SwitchSection`, `SwitchRow`, `NumberRow` |
 | `src/components/reading-page.tsx` | `ReadingPage` in `ReadingLayout`, with the bar of the bundle (its title leading to its start page, the choice of maps) and its folders above the contents, the type and the tags of a page under its title, one row with every action of the page, and a place for the comments |
 | `src/app/bundles/[slug]/reader/[...route]/{page,actions}.tsx` | the reader of a map and the action that fetches the texts of its concepts: `readConcepts` |
+| `src/app/bundles/[slug]/ebook/[...route]/route.ts` | a map as an e-book to download |
+| `src/components/map-ebook.tsx` | the book of a map from its reader: `mapEbook`, `languageOf` |
+| `src/lib/ebook-markup.ts` | the elements of server components as plain nodes and as XHTML: `Element`, `Markup`, `element`, `toMarkup`, `elements`, `escapeXml`, `writeMarkup` |
+| `src/lib/epub.ts` | a book as an EPUB file and its name: `Book`, `BookEntry`, `writeEpub`, `bookName`, `bookDisposition` |
+| `src/lib/media-file.ts` | a file of a bundle the visitor may see, for the media route and the books: `mediaFile` |
 | `src/components/map-reader.tsx` | `MapReader`, the outline of a map with concepts to open and close (client) |
 | `src/components/map-concept.tsx`, `src/components/concept-text.tsx` | `MapConcept`, one concept read as the visitor may see it, and `ConceptText`, its text below the heading of its entry |
 | `src/lib/open-map.ts` | a map with its bundle, entries and anchors, once per request: `openMap` |
@@ -96,7 +101,7 @@
 | `scripts/load.mjs` | the load test: the production build on a synthetic library, times over HTTP, also during a rebuild and after a restart (`npm run load`) |
 | `scripts/viewer.mjs` | the quick start on one path, a bundle, a directory of bundles, a zip file or a library file (`npm run viewer -- <path>` in the root) |
 | `scripts/check-bundle.mjs` | the check of bundles from the command line (`npm run check-bundle -- <path>` in the root) |
-| `test/app.test.ts`, `test/welcome.test.ts` | Vitest; the examples of the trust demonstration give their tiers |
+| `test/app.test.ts`, `test/welcome.test.ts`, `test/ebook.test.tsx` (a map as an e-book) | Vitest; the examples of the trust demonstration give their tiers |
 | `e2e/library.spec.ts`, `e2e/map-reader.spec.ts` (the reader of a map), `e2e/page-head-stays.spec.ts` (the head that stays), `e2e/page-turn.spec.ts` (the leaf that turns, the concept that unfolds), `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/ratings.spec.ts`, `e2e/styles.spec.ts`, `e2e/sources.spec.ts`, `e2e/git-source.spec.ts` (a Git source with a token, from its creation to its removal) with `e2e/git-host.ts` (`startGitHost`), `e2e/service-source.spec.ts` (a web service with a token, from its creation over the release of its bundle to its removal), `e2e/folders.spec.ts`, `e2e/extensions.spec.ts`, `e2e/guests.spec.ts`, `e2e/visibility.spec.ts` (the levels of a bundle for a guest, a user, an agent over MCP and the admin), `e2e/welcome.spec.ts`, `e2e/search-results.spec.ts` (the order of a hit, the line of the filters, the way back from a hit), `e2e/library/`, `e2e/welcome-seen.json` (the cookie of the first visit, for every test) | Playwright with axe, and the library they read |
 
 ## Reader interface additions (2026-12-13)

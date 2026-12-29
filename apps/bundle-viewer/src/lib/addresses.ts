@@ -154,3 +154,8 @@ export function readerAddress(slug: string, map: string, anchor?: string | null)
   const base = `${bundleAddress(slug)}/reader/${encodePath(map)}`;
   return anchor ? `${base}#${encodeURIComponent(anchor)}` : base;
 }
+
+/** A map as an e-book to download. */
+export function ebookAddress(slug: string, map: string): string {
+  return `${bundleAddress(slug)}/ebook/${encodePath(map)}`;
+}

@@ -4,6 +4,15 @@ What exists and since when, on the reading page, its panel and bars, tags, types
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-29: a map as an e-book
+
+The reader of a map gives the whole map as an EPUB file (decision 183,
+determination LZ). The books of the 22 maps in HenniOKFExamples passed
+EPUBCheck 5.2.1 without an error or a warning. Tested in
+`apps/bundle-viewer/test/ebook.test.tsx` and `e2e/map-reader.spec.ts`. The
+pages of a book were looked at in Chromium, not in Apple Books, on a Kindle
+or on another e-reader.
+
 ## 2026-12-29: pages turn and concepts unfold
 
 Previous and Next turn the page like a leaf (`PageTurn` and `TurnLink`, on

@@ -3,7 +3,7 @@ type: Guide
 title: Maps
 description: Reading a bundle along a path of its own, such as the first cup of espresso.
 tags: [maps, extensions]
-generated: { by: claude-code/2.1.358, at: "2026-12-29T10:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T11:00:00Z" }
 ---
 
 # Another way through a bundle
@@ -66,6 +66,27 @@ page the bundle does not have is plain text.
 
 A link to a page of the same map opens that concept in the reader. When you
 come back from another page, the same concepts are open.
+
+# A map as an e-book
+
+**Download as e-book** at the top of the reader gives you the whole map as one
+file to take along. It is an EPUB, the format of Apple Books and of most
+e-readers. A Kindle takes it through Send to Kindle.
+
+The book holds what the reader shows with every concept open, with the
+pictures, tables and safety messages. It opens with the picture of the map, or
+the one of its bundle, and has a table of contents you can tap. A link to a
+concept of the map jumps to its place in the book. Any other link opens the
+viewer in your browser.
+
+A book does not change when the map does. Its first page names the day it was
+made and links to the current map. A map with many pictures makes a large file.
+
+The book holds only what you may see in the viewer. It stays readable for
+everyone who gets the file, so think about whom you pass it on to.
+
+The admin can switch the e-books off, as [Extensions](../running/extensions.md)
+explains.
 
 # A map on the start page of the library
 

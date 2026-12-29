@@ -147,6 +147,12 @@ On 2026-12-06:
     that opens unfold. Determination LY.
 182. **The page-turning effects have a switch** (2026-12-29). The user wants
     to switch them on and off in the configuration. Determination LY.
+183. **A map as an e-book** (2026-12-29). The user wants an e-book made from
+     the reader of a map, and agreed to this: EPUB, a button in the head of
+     the reader, title, picture, contents to tap, concepts with pictures,
+     tables and hazards, links inside the book, the others to the viewer,
+     only what the reader may see, a switch in Viewer Configuration, the
+     date and the link to the map on the first page. Determination LZ.
 
 ## Determined by Claude, confirmed
 
@@ -441,3 +447,12 @@ On 2026-12-08, confirmed with decision 47:
   With reduced motion nothing moves. One switch in Viewer Configuration, the
   feature `page-turn`, holds for both effects and is on by default (decision
   182).
+- **LZ. How a map becomes an e-book** (decision 183, 2026-12-29,
+  unconfirmed). The server makes the file at the request
+  (`/bundles/<slug>/ebook/<map>`) and keeps none. The cover is the first
+  image of the map, else the one of its bundle, else there is none. An entry
+  of the first level is a chapter, and each concept begins on a new page.
+  The language is that of the map or its bundle under the profile, else
+  English or German by the frequent words of the text. Images go in
+  unchanged. The font, size and colours are those of the reading device, not
+  of the layout. The feature `ebook` is on by default and needs `reader`.

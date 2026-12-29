@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-29
+* **Update**: the reader offers a map as an e-book to download, which an admin can switch off. [Maps](reading/maps.md#a-map-as-an-e-book), [Extensions](running/extensions.md) and [Settings](reference/settings.md) say so.
 * **Update**: the previous and the next page turn like the leaf of a book, and a concept unfolds in the reader of a map. [A page and its details](reading/page.md) and [Maps](reading/maps.md) say so. An admin can switch both off, as [Extensions](running/extensions.md) and [Settings](reference/settings.md) say.
 
 ## 2026-12-28

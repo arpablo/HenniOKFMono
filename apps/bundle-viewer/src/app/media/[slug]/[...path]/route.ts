@@ -2,10 +2,9 @@ import { scopedRoute } from "@okfmono/okf-next/bundle-visibility";
 import fs from "node:fs";
 import { Readable } from "node:stream";
 import { decodeSegments } from "@okfmono/okf/addresses";
-import { realFile } from "@okfmono/okf/bundle";
-import { bundleRoot, getMedia } from "@okfmono/okf-index/read";
 import { featureActive } from "../../../../lib/extensions";
-import { bundleOf, loadLibrary } from "../../../../lib/load";
+import { loadLibrary } from "../../../../lib/load";
+import { mediaFile } from "../../../../lib/media-file";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -42,15 +41,9 @@ const notFound = () =>
  */
 async function get(request: Request, { params }: Params): Promise<Response> {
   const { slug, path } = await params;
-  const bundle = bundleOf(await loadLibrary(), decodeURIComponent(slug));
-  if (!bundle) return notFound();
-  const file = decodeSegments(path);
-  if (file.split("/").some((s) => s === "" || s.startsWith("."))) return notFound();
-  const entry = getMedia(bundle.slug, file);
-  if (!entry?.type) return notFound();
-  const real = realFile(bundleRoot(bundle), entry.path);
-  // The index can be older than the bundle.
-  if (!real) return notFound();
+  const found = mediaFile(await loadLibrary(), decodeURIComponent(slug), decodeSegments(path));
+  if (!found) return notFound();
+  const { entry, real } = found;
   const pictures = entry.type === SVG && featureActive("svg-images");
   const policy = { "content-security-policy": pictures ? PICTURES_CSP : STRICT_CSP };
   const svg =

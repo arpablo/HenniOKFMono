@@ -3,7 +3,8 @@ import { crc32 } from "node:zlib";
 /**
  * A zip file from texts, written without compression and without a clock:
  * the same files give the same bytes, so that the digest of an archive
- * changes exactly when its content does. Entries are sorted by path; every
+ * changes exactly when its content does. Entries are sorted by path, with
+ * `first` before all others where a format asks for it, as EPUB does. Every
  * entry carries the same date, 1980-01-01, the earliest a zip file knows.
  * Enough for the files of a plugin or a bundle (no zip64, at most 65535
  * entries, names in UTF-8).
@@ -31,8 +32,10 @@ export function isZipPath(file: string): boolean {
   );
 }
 
-export function zipFiles(files: ZipFiles): Buffer {
-  const names = Object.keys(files).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+export function zipFiles(files: ZipFiles, { first }: { first?: string } = {}): Buffer {
+  const names = Object.keys(files).sort((a, b) =>
+    a === first ? -1 : b === first ? 1 : a < b ? -1 : a > b ? 1 : 0,
+  );
   if (names.length > 0xffff) throw new ZipRejected("Too many files for a zip file.");
   const local: Buffer[] = [];
   const central: Buffer[] = [];

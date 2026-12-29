@@ -153,6 +153,7 @@ The user need not know any setting. So:
    | \`related\` | up to three pages close in meaning below a page, only together with the search by meaning of question 8 |
    | \`svg-images\` | the photo inside an SVG drawing also when the file is opened on its own. Off is stricter, for bundles from people you do not know |
    | \`reader\` | a whole map as one text whose concepts open and close in place. It needs \`maps\` |
+   | \`ebook\` | the reader offers a whole map as an e-book (EPUB) to download. It needs \`reader\` |
    | \`bundle-layout\` | a bundle may name the look it is shown in, in place of the one you choose in question 10 |
    | \`page-turn\` | the page turns like the leaf of a book with previous and next, and a concept in the reader unfolds |
 
