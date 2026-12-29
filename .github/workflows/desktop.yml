@@ -30,7 +30,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-latest
+          # Intel: the arm64 runners of macOS are often too busy to start a
+          # job. The app for Apple silicon is built here as well.
+          - os: macos-15-intel
             name: macos
             target: --mac
             files: |
@@ -83,7 +85,7 @@ jobs:
         run: |
           case "${{ matrix.name }}" in
             macos)
-              app="$(ls -d release/mac-arm64/*.app release/mac/*.app 2>/dev/null | head -1)"
+              app="$(ls -d release/mac/*.app 2>/dev/null | head -1)"
               binary="$app/Contents/MacOS/OKF Viewer"
               resources="$app/Contents/Resources" ;;
             windows)
@@ -102,7 +104,7 @@ jobs:
         if: matrix.name == 'macos'
         working-directory: apps/desktop
         run: |
-          app="$(ls -d release/mac-arm64/*.app release/mac/*.app 2>/dev/null | head -1)"
+          app="$(ls -d release/mac/*.app 2>/dev/null | head -1)"
           scripts/smoke-app.sh "$PWD/$app/Contents/MacOS/OKF Viewer" "$GITHUB_WORKSPACE/examples/fina-s1"
       - uses: actions/upload-artifact@v4
         with:
