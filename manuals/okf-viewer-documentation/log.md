@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-29
+* **Update**: the settings have a tile for the vocabulary, and the lists of all types and all tags and the page of a definition show the other names. [One vocabulary for all bundles](running/vocabulary.md), [The settings at a glance](running/settings-overview.md) and [Tags, types and the graph](reading/exploring.md) say so.
 * **Create**: [One vocabulary for all bundles](running/vocabulary.md) describes how an admin chooses the bundle that says what types and tags mean. [Tags, types and the graph](reading/exploring.md), [Searching](reading/searching.md), [Adding maps, hazards and embeds](writing/adding-extensions.md), [Extensions](running/extensions.md), [The tools](agents/tools.md), [Settings](reference/settings.md) and [The data directory](reference/data-directory.md) take it in.
 * **Update**: the bundle and the type of a page are links in the list of a tag or a type, as [Tags, types and the graph](reading/exploring.md) says.
 * **Update**: [Maps](reading/maps.md#a-map-as-an-e-book) shows the button for the e-book. [What the OKF Viewer is](basics/what-it-is.md), [Adding maps, hazards and embeds](writing/adding-extensions.md), [Who sees what](running/who-sees-what.md) and the [Glossary](reference/glossary.md) name the e-book, and [Extensions](running/extensions.md) has a new screenshot with all switches.

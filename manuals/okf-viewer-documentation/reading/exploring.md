@@ -3,7 +3,7 @@ type: Guide
 title: Tags, types and the graph
 description: The tag cloud, the type cloud, and the graph of a bundle and of a page.
 tags: [tags, types, graph]
-generated: { by: claude-code/2.1.358, at: "2026-12-29T15:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T16:30:00Z" }
 ---
 
 # Look before you read
@@ -39,8 +39,9 @@ description, the other names and the whole definition, which you can fold.
 ![The pages of the type Procedure below its definition](../images/type-definition.png)
 
 Other names lead to the same list. If Playbook is another name of Procedure,
-a click on either shows the pages of both. Each page still says what its
-author wrote.
+a click on either shows the pages of both. The clouds of types and tags show
+the other names in small print beside the name, and the page of a definition
+shows them below its title. Each page still says what its author wrote.
 
 In the list, the name of the bundle leads to the bundle, and the type of a
 page to all pages of that type.

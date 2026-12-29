@@ -485,6 +485,7 @@ export const okfEn = {
     all: "All tags",
     link: "Pages with the tag {tag}",
     typeLink: "Concepts of type {type}",
+    also: "also {names}",
   },
   types: {
     title: "Types",

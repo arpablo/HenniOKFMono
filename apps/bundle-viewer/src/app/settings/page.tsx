@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { extensionOn } from "@okfmono/okf-index/read";
 import { ACCOUNT_PATHS, STATUS_PATH, STYLE_PATHS } from "@okfmono/okf-next/paths";
 import { pageRequires } from "@okfmono/okf-next/session";
 import { format } from "@okfmono/okf-react/i18n";
@@ -14,6 +15,7 @@ import {
   SOURCES_PATH,
   VIEWER_PATH,
   VISIBILITY_PATH,
+  VOCABULARY_PATH,
 } from "../../lib/addresses";
 import { readBackupState } from "../../lib/backup";
 import { dataDirectory } from "../../lib/config";
@@ -116,6 +118,7 @@ export default async function SettingsPage({
   // Only a state to read: the model is named in the environment, not here.
   const semantic = await semanticStatus();
   const releases = releaseOrigin() !== null;
+  const vocabulary = extensionOn("vocabulary");
   return (
     <main className="mx-auto max-w-okf-page px-4 py-6 md:px-6 md:py-12">
       <p className="text-xs font-semibold tracking-wider text-okf-muted uppercase">{S.label}</p>
@@ -145,8 +148,19 @@ export default async function SettingsPage({
           href={FOLDERS_PATH}
           place="settings-folders"
         />
-        <div className="min-w-0 empty:hidden md:max-lg:col-span-2">
-          <FeatureSettings t={t} locale={locale} query={await searchParams} />
+        {vocabulary && (
+          <SettingsTile
+            title={t.vocabularySettings.title}
+            text={S.vocabularyArea}
+            href={VOCABULARY_PATH}
+            place="settings-vocabulary"
+          />
+        )}
+        {/* Beside two tiles it fills the row, below three it has a row of its own. */}
+        <div
+          className={`min-w-0 empty:hidden ${vocabulary ? "lg:col-span-3" : "md:max-lg:col-span-2"}`}
+        >
+          <FeatureSettings t={t} locale={locale} query={await searchParams} row={vocabulary} />
         </div>
       </Area>
       {/* Rows of two tiles and one from lg, so that none stands half empty with the releases. */}

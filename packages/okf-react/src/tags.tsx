@@ -28,10 +28,12 @@ export function TagCloud({
         name: tag,
         count,
         hint: definition?.description,
+        aliases: definition?.aliases,
       }))}
       href={href}
       label={t.tags.cloud}
       none={t.tags.none}
+      also={t.tags.also}
       counted={(n) => (n === 1 ? t.tags.onePage : format(t.tags.pages, { n }))}
     />
   );
@@ -57,10 +59,12 @@ export function TypeCloud({
         name: type,
         count,
         hint: definition?.description,
+        aliases: definition?.aliases,
       }))}
       href={href}
       label={t.types.cloud}
       none={t.types.none}
+      also={t.tags.also}
       counted={(n) => (n === 1 ? t.types.oneConcept : format(t.types.concepts, { n }))}
     />
   );
@@ -71,13 +75,19 @@ function Cloud({
   href,
   label,
   none,
+  also,
   counted,
 }: {
-  /** `hint` says what a name means, shown while the pointer is over it. */
-  items: Array<{ name: string; count: number; hint?: string | null }>;
+  /**
+   * `hint` says what a name means, shown while the pointer is over it.
+   * `aliases` are its other names, shown beside it.
+   */
+  items: Array<{ name: string; count: number; hint?: string | null; aliases?: string[] }>;
   href: (name: string) => string;
   label: string;
   none: string;
+  /** The words around the other names, with `{names}`. */
+  also: string;
   counted: (n: number) => string;
 }) {
   if (items.length === 0) return <p className="okf-tag-cloud__none">{none}</p>;
@@ -87,7 +97,7 @@ function Cloud({
   return (
     <nav aria-label={label} className="okf-tag-cloud">
       <ul className="okf-tag-cloud__list">
-        {items.map(({ name: tag, count, hint }) => {
+        {items.map(({ name: tag, count, hint, aliases }) => {
           const step = cloudStep(count, smallest, largest);
           return (
             <li key={tag}>
@@ -103,6 +113,12 @@ function Cloud({
                   <span className="sr-only">, {counted(count)}</span>
                 </span>
               </Link>
+              {aliases && aliases.length > 0 && (
+                <span className="okf-tag-cloud__aliases">
+                  {" "}
+                  {format(also, { names: aliases.join(", ") })}
+                </span>
+              )}
             </li>
           );
         })}

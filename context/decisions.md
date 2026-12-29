@@ -224,6 +224,7 @@ repository is looked up here.
 | 183 | A map as an e-book | [reading](decisions/reading.md) |
 | 184 | One vocabulary for the types and tags of all bundles | [profile](decisions/profile.md) |
 | 185 | The bundle and the type of a result are links | [profile](decisions/profile.md) |
+| 186 | The vocabulary has a tile, and the other names show in the clouds | [profile](decisions/profile.md) |
 
 ## Determined by Claude, confirmed
 
@@ -550,6 +551,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | LY | When a page turns and a concept unfolds | [reading](decisions/reading.md) |
 | LZ | How a map becomes an e-book | [reading](decisions/reading.md) |
 | MB | How definitions of types and tags are written and which one counts | [profile](decisions/profile.md) |
+| MC | Where the tile of the vocabulary and the other names stand | [profile](decisions/profile.md) |
 | MA | Where the focus goes when a link leads into the reader | [reading](decisions/reading.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |

@@ -3,7 +3,7 @@ type: Guide
 title: The settings at a glance
 description: What stands behind the gear, area by area, and the box that names what needs your attention.
 tags: [settings, attention, overview]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T09:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T16:30:00Z" }
 ---
 
 # Behind the gear
@@ -17,6 +17,7 @@ pages stand in five areas.
 | --- | --- | --- |
 | Library | **Sources** | add and change the [Git repositories](git-sources.md) and [web services](other-sources.md) |
 | Library | **Folders** | set the title of the library and sort the bundles into [folders](folders.md) |
+| Library | **Vocabulary** | choose [what types and tags mean](vocabulary.md) for all bundles |
 | Library | **Featured bundle or map** | choose [what stands in focus](focus.md) on the start page |
 | People and access | **Users** | create and change [accounts](accounts.md), and the [keys of agents](agent-access.md) |
 | People and access | **Visibility of bundles** | decide [who sees which bundle](who-sees-what.md) |
