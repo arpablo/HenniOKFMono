@@ -3,6 +3,7 @@
 import { type MouseEvent, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { PageHead, type PageHeadLabels } from "@okfmono/okf-react/page-head";
 import { Heading } from "@okfmono/okf-react/heading";
+import { Unfold } from "@okfmono/okf-react/unfold";
 import { INSIDE, type ReaderEntry, flatEntries } from "../lib/reader-entries";
 
 /**
@@ -57,6 +58,8 @@ export function MapReader({
   const concepts = useMemo(() => flatEntries(entries).filter((e) => e.pageId), [entries]);
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
   const [texts, setTexts] = useState<Record<string, ReactNode>>({});
+  /** Entries that open without unfolding: those kept from before and the aim of a link. */
+  const [still, setStill] = useState<ReadonlySet<string>>(new Set());
   const [failed, setFailed] = useState<ReadonlySet<string>>(new Set());
   /** The request each text comes with, so that none is fetched twice. */
   const requests = useRef(new Map<string, Promise<void>>());
@@ -118,6 +121,8 @@ export function MapReader({
       go();
       return true;
     }
+    // Whoever jumps to a place needs it to stand still.
+    if (!from.has(entry.id)) setStill((s) => new Set([...s, entry.id]));
     keep(new Set([...from, entry.id]));
     void fetchTexts([entry.id]).then(go);
     return true;
@@ -134,8 +139,11 @@ export function MapReader({
     } catch {
       // Nothing to take.
     }
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (kept.length > 0) setOpen(new Set(kept));
+    if (kept.length > 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setStill(new Set(kept));
+      setOpen(new Set(kept));
+    }
     void fetchTexts(kept);
     reveal(fragmentOf(window.location.hash), new Set(kept));
     // Only once, for the page as it opens.
@@ -171,6 +179,7 @@ export function MapReader({
                 aria-expanded={isOpen}
                 aria-controls={isOpen ? `${e.id}${INSIDE}text` : undefined}
                 onClick={() => {
+                  setStill((s) => new Set([...s].filter((id) => id !== e.id)));
                   if (!isOpen) void show([e.id]);
                   else keep(new Set([...open].filter((id) => id !== e.id)));
                 }}
@@ -190,27 +199,36 @@ export function MapReader({
               {e.title}
             </Heading>
           )}
-          {isOpen && (
-            <div id={`${e.id}${INSIDE}text`} className="mt-2 mb-6 sm:pl-6">
-              {e.id in texts ? (
-                texts[e.id]
-              ) : failed.has(e.id) ? (
-                <p role="alert">
-                  {labels.failed}{" "}
-                  <button
-                    type="button"
-                    className="okf-link cursor-pointer"
-                    onClick={() => void fetchTexts([e.id])}
-                  >
-                    {labels.retry}
-                  </button>
-                </p>
-              ) : (
-                <p role="status" className="text-okf-muted">
-                  {labels.loading}
-                </p>
-              )}
-            </div>
+          {e.id in texts ? (
+            <Unfold
+              open={isOpen}
+              still={still.has(e.id)}
+              id={`${e.id}${INSIDE}text`}
+              className="pt-2 pb-6 sm:pl-6"
+            >
+              {texts[e.id]}
+            </Unfold>
+          ) : (
+            isOpen && (
+              <div id={`${e.id}${INSIDE}text`} className="pt-2 pb-6 sm:pl-6">
+                {failed.has(e.id) ? (
+                  <p role="alert">
+                    {labels.failed}{" "}
+                    <button
+                      type="button"
+                      className="okf-link cursor-pointer"
+                      onClick={() => void fetchTexts([e.id])}
+                    >
+                      {labels.retry}
+                    </button>
+                  </p>
+                ) : (
+                  <p role="status" className="text-okf-muted">
+                    {labels.loading}
+                  </p>
+                )}
+              </div>
+            )
           )}
           {list(e.children)}
         </div>
@@ -227,7 +245,11 @@ export function MapReader({
             <button
               type="button"
               className="okf-page-panel-button ml-auto cursor-pointer"
-              onClick={() => (allOpen ? keep(new Set()) : void show(concepts.map((e) => e.id)))}
+              onClick={() => {
+                setStill(new Set());
+                if (allOpen) keep(new Set());
+                else void show(concepts.map((e) => e.id));
+              }}
             >
               {allOpen ? labels.collapseAll : labels.expandAll}
             </button>

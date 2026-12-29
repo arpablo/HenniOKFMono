@@ -4092,3 +4092,123 @@
     animation: none;
   }
 }
+
+/* --- Turning the page: previous and next (`page-turn.tsx`) ----------------- */
+
+/* The old and the new page are two leaves with a picture each. Forward the old
+   one turns over its left edge and uncovers the new one, back the new one
+   comes over the old one the same way. The bars at the top and a panel laid over the
+   page stay above the leaves, and all else changes at once. */
+:root:active-view-transition-type(okf-turn-next, okf-turn-previous) {
+  & .okf-page {
+    view-transition-name: okf-leaf-new;
+  }
+  & .okf-page[data-leaves] {
+    view-transition-name: okf-leaf-old;
+  }
+  & body > header,
+  & .okf-shell-header {
+    view-transition-name: okf-turn-header;
+  }
+  & [data-reading-bar] {
+    view-transition-name: okf-turn-bar;
+  }
+  & .okf-page-panel:not(.okf-page-panel--pinned) {
+    view-transition-name: okf-turn-panel;
+  }
+  /* Clicks go on to the page below the pictures. */
+  &::view-transition {
+    perspective: 1800px;
+    perspective-origin: 50% 45%;
+    pointer-events: none;
+  }
+  &::view-transition-group(*) {
+    animation: none;
+  }
+  &::view-transition-old(*) {
+    animation: none;
+    display: none;
+  }
+  &::view-transition-new(*) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  &::view-transition-old(okf-leaf-old) {
+    display: block;
+  }
+  &::view-transition-group(okf-leaf-old),
+  &::view-transition-group(okf-leaf-new) {
+    transform-style: preserve-3d;
+  }
+  &::view-transition-group(okf-turn-panel) {
+    z-index: 3;
+  }
+  &::view-transition-group(okf-turn-bar) {
+    z-index: 4;
+  }
+  &::view-transition-group(okf-turn-header) {
+    z-index: 5;
+  }
+}
+:root:active-view-transition-type(okf-turn-next) {
+  &::view-transition-group(okf-leaf-old) {
+    z-index: 2;
+  }
+  &::view-transition-image-pair(okf-leaf-old) {
+    animation: okf-leaf-turn 680ms cubic-bezier(0.45, 0.05, 0.4, 1) both;
+  }
+  &::view-transition-old(okf-leaf-old) {
+    background: var(--color-okf-canvas);
+    animation: okf-leaf-paper 680ms linear both;
+  }
+}
+:root:active-view-transition-type(okf-turn-previous) {
+  &::view-transition-group(okf-leaf-new) {
+    z-index: 2;
+  }
+  &::view-transition-image-pair(okf-leaf-new) {
+    animation: okf-leaf-turn 680ms cubic-bezier(0.6, 0, 0.55, 0.95) reverse both;
+  }
+  &::view-transition-new(okf-leaf-new) {
+    background: var(--color-okf-canvas);
+    animation: okf-leaf-paper 680ms linear reverse both;
+  }
+}
+:root:active-view-transition-type(okf-turn-next)::view-transition-image-pair(okf-leaf-old),
+:root:active-view-transition-type(okf-turn-previous)::view-transition-image-pair(okf-leaf-new) {
+  transform-origin: 0 50%;
+}
+@keyframes okf-leaf-turn {
+  from {
+    transform: rotateY(0deg);
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    transform: rotateY(-105deg);
+    opacity: 0;
+  }
+}
+/* The leaf reaches a little beyond its text and throws a shadow while it is up. */
+@keyframes okf-leaf-paper {
+  from {
+    box-shadow:
+      0 0 0 1.25rem var(--color-okf-canvas),
+      0 0 2.5rem 1.25rem transparent;
+  }
+  20%,
+  to {
+    box-shadow:
+      0 0 0 1.25rem var(--color-okf-canvas),
+      0 0 2.5rem 1.25rem rgb(0 0 0 / 0.28);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

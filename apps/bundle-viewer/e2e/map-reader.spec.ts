@@ -37,6 +37,12 @@ test("opens and closes the concepts of a map in place", async ({ page }) => {
     "2 Mow the lawn",
     "2 Water the beds",
   ]);
+  // Unfolded: while it swings open, the text is paler.
+  await expect
+    .poll(() =>
+      page.locator("article").evaluate((el) => el.getAnimations({ subtree: true }).length),
+    )
+    .toBe(0);
   await accessible(page);
 
   // Another page and back: the concept is still open.

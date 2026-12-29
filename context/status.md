@@ -65,6 +65,7 @@ topic, and its row at the top of the list below.
 | Date | Entry | File |
 | --- | --- | --- |
 | 2026-12-28 | the handbook for developers | [documents](status/documents.md) |
+| 2026-12-29 | pages turn and concepts unfold | [reading](status/reading.md) |
 | 2026-12-28 | the head of a page stays | [reading](status/reading.md) |
 | 2026-12-28 | a layout per folder and per bundle | [look](status/look.md) |
 | 2026-12-28 | the fifth layout, Cookbook | [look](status/look.md) |

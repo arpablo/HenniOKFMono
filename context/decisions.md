@@ -218,6 +218,7 @@ repository is looked up here.
 | 178 | A layout per bundle | [look](decisions/look.md) |
 | 179 | The documentation for developers as one handbook | [documents](decisions/documents.md) |
 | 176 | The head of a page stays while the text scrolls | [reading](decisions/reading.md) |
+| 180 | Pages turn like leaves, and the reader unfolds its concepts | [reading](decisions/reading.md) |
 
 ## Determined by Claude, confirmed
 
@@ -540,6 +541,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | LV | How the handbook for developers is laid out | [documents](decisions/documents.md) |
 | LW | How often a graph tries to draw | [reading](decisions/reading.md) |
 | LT | When the head of a page is a line | [reading](decisions/reading.md) |
+| LX | When a page turns and a concept unfolds | [reading](decisions/reading.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

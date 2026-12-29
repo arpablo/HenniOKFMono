@@ -43,6 +43,7 @@
     "./navigation": "./src/navigation.tsx",
     "./page-head": "./src/page-head.tsx",
     "./page-panel": "./src/page-panel.tsx",
+    "./page-turn": "./src/page-turn.tsx",
     "./page-panel-state": "./src/page-panel-state.ts",
     "./path-field": "./src/path-field.tsx",
     "./place-style": "./src/place-style.tsx",
@@ -63,7 +64,8 @@
     "./tags": "./src/tags.tsx",
     "./tier-badge": "./src/tier-badge.tsx",
     "./time": "./src/time.tsx",
-    "./trust": "./src/trust.tsx"
+    "./trust": "./src/trust.tsx",
+    "./unfold": "./src/unfold.tsx"
   },
   "dependencies": {
     "@better-auth/passkey": "1.7.26",

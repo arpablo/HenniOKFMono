@@ -8,6 +8,7 @@ import type {
 import { format } from "./i18n";
 import { FolderIcon } from "./icons";
 import type { OkfLabels } from "./labels-en";
+import { TurnLink } from "./page-turn";
 
 /**
  * Where a reader stands in a bundle: the breadcrumb, previous and next page,
@@ -59,14 +60,14 @@ function Neighbour({
   if (!page) return <span />;
   const next = direction === "next";
   return (
-    <Link
+    <TurnLink
       href={page.href}
-      rel={next ? "next" : "prev"}
+      direction={direction}
       className={`okf-neighbour okf-neighbour--${direction}`}
     >
       <span className="okf-neighbour__label">{next ? t.reading.next : t.reading.previous}</span>
       <span className="okf-neighbour__title">{page.title}</span>
-    </Link>
+    </TurnLink>
   );
 }
 
