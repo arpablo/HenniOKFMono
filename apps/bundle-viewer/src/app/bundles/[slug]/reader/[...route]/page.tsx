@@ -7,7 +7,8 @@ import { Breadcrumbs } from "@okfmono/okf-react/navigation";
 import { MapReader } from "../../../../../components/map-reader";
 import { NotConfiguredNotice } from "../../../../../components/notices";
 import { getTexts } from "../../../../../i18n/server";
-import { folderAddress } from "../../../../../lib/addresses";
+import { ebookAddress, folderAddress } from "../../../../../lib/addresses";
+import { featureActive } from "../../../../../lib/extensions";
 import { loadLibrary } from "../../../../../lib/load";
 import { mapEntry } from "../../../../../lib/map-entry";
 import { openMap } from "../../../../../lib/open-map";
@@ -89,6 +90,16 @@ export default async function MapReaderPage({ params }: Props) {
                 <Link href={mapEntry(reading.view, map).href} className="okf-link">
                   {t.reader.pages} <span aria-hidden>→</span>
                 </Link>
+                {featureActive("ebook") && entries.length > 0 && (
+                  <a
+                    href={ebookAddress(slug, map.route)}
+                    download
+                    title={t.ebook.hint}
+                    className="okf-page-panel-button"
+                  >
+                    {t.ebook.download}
+                  </a>
+                )}
               </>
             ),
           }}

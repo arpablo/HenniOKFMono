@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-29
+* **Update**: the reader offers a map as an e-book to download, which an admin can switch off. [Maps](reading/maps.md#a-map-as-an-e-book), [Extensions](running/extensions.md) and [Settings](reference/settings.md) say so.
+
 ## 2026-12-28
 * **Create**: the chapter on [converters](converters/index.md) came over from the bundle Connect Your Knowledge Sources, which is gone. [Connect a converter](converters/connect-a-converter.md), [Bring in an Obsidian vault](converters/obsidian-vault.md), [The file obsidian-okf.json](converters/obsidian-configuration.md), [Bring in a CSV file](converters/csv-table.md), [Converters in Docker](converters/converters-in-docker.md) and [Keep a converter running](converters/keep-a-converter-running.md) are part of the [Admin Handbook](admin-handbook.md) now.
 * **Update**: [Web services, directories and zip files](running/other-sources.md) says which way fits which format, and [A layout of your own](running/own-layout.md) names the OKF Viewer Developer Handbook.

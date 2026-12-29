@@ -142,6 +142,12 @@ On 2026-12-06:
 176. **The head of a page stays** (2026-12-28): the breadcrumb, title, tags,
     description and actions of a concept, and of the reader of a map, do not
     scroll away. The reader folds them when more room is needed.
+182. **A map as an e-book** (2026-12-29). The user wants an e-book made from
+     the reader of a map, and agreed to this: EPUB, a button in the head of
+     the reader, title, picture, contents to tap, concepts with pictures,
+     tables and hazards, links inside the book, the others to the viewer,
+     only what the reader may see, a switch in Viewer Configuration, the
+     date and the link to the map on the first page. Determination LZ.
 
 ## Determined by Claude, confirmed
 
@@ -426,3 +432,12 @@ On 2026-12-08, confirmed with decision 47:
   hazards scroll with the text. In the reader the button that opens all
   concepts moved into the head. The keys for a page and the space bar go by
   the visible text, since the browser would skip lines behind the head.
+- **LZ. How a map becomes an e-book** (decision 182, 2026-12-29,
+  unconfirmed). The server makes the file at the request
+  (`/bundles/<slug>/ebook/<map>`) and keeps none. The cover is the first
+  image of the map, else the one of its bundle, else there is none. An entry
+  of the first level is a chapter, and each concept begins on a new page.
+  The language is that of the map or its bundle under the profile, else
+  English or German by the frequent words of the text. Images go in
+  unchanged. The font, size and colours are those of the reading device, not
+  of the layout. The feature `ebook` is on by default and needs `reader`.

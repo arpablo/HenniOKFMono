@@ -193,6 +193,7 @@ export const en = {
       related: "Related pages",
       "svg-images": "Pictures inside SVG files",
       reader: "Reader for maps",
+      ebook: "Maps as e-books",
       "bundle-layout": "Bundles bring their layout",
     },
     texts: {
@@ -212,6 +213,8 @@ export const en = {
         "An SVG file can hold a photo with lines and numbers over it. This shows the photo also when a reader opens the file on its own. In the pages of a bundle it shows either way. Switching it off is the stricter choice, and makes sense when bundles come from people you do not know: such a file opens under the address of this viewer, so a picture in it could pass for one of its pages. Scripts and other servers stay blocked in both cases.",
       reader:
         'Shows a whole map as one text whose concepts open and close in place, opened with the link "Read as one text". It needs the extension Maps.',
+      ebook:
+        'Puts the button "Download as e-book" at the top of the reader. It makes an EPUB file of the whole map with its pictures and safety messages, holding only what the reader may see. A downloaded book stays with whoever has it, also when a bundle is hidden later. It needs the reader for maps.',
       "bundle-layout":
         "A bundle can name the layout it wants to be shown in, with the key x-okf-viewer-layout in its root index.md. It then comes before the layout of its folder and before the one a visitor chose. A bundle names only one of the layouts of this viewer and brings none along; one the viewer does not have is ignored. While this is off, every such key is ignored.",
     },
@@ -315,6 +318,15 @@ export const en = {
     openComments: "Open comments: {n}",
     allComments: "All comments on this bundle",
     empty: "This bundle holds no pages.",
+  },
+
+  /** A map as an e-book; `contents`, `state` and `current` stand in the book itself. */
+  ebook: {
+    download: "Download as e-book",
+    hint: "EPUB file, for Apple Books, most e-readers and Send to Kindle",
+    contents: "Contents",
+    state: "As of {date}. This book does not change when the map does.",
+    current: "Open the current map",
   },
 
   /** The reader of a map: its outline with the concepts to open in place. */
@@ -523,7 +535,7 @@ export const en = {
         title: "Extensions",
         note: "The admin switches each one on or off.",
         items:
-          "Maps: reading paths of their own through a bundle|Reader for maps: a whole map as one text whose pages open and close in place|Skills and plugins: skills from a bundle for Claude Code and Codex, once an admin approved them|Hazards: safety messages as boxes on every page they belong to, and with every text that is shown elsewhere|Embeds: a text written once and shown on several pages|Concepts with an id: copies, translations and newer revisions of a page",
+          "Maps: reading paths of their own through a bundle|Reader for maps: a whole map as one text whose pages open and close in place|E-books: a whole map as an EPUB file to take along|Skills and plugins: skills from a bundle for Claude Code and Codex, once an admin approved them|Hazards: safety messages as boxes on every page they belong to, and with every text that is shown elsewhere|Embeds: a text written once and shown on several pages|Concepts with an id: copies, translations and newer revisions of a page",
       },
       agents: {
         title: "AI agents",

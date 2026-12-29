@@ -29,7 +29,8 @@ import { type Config, readConfig } from "./config";
  * `ratings`, the stars below a page and the own favorites, `related`,
  * the pages close in meaning below a page and in `read_page` of MCP,
  * `svg-images`, the pictures inside an SVG file that is opened on its own,
- * `reader`, a map as one text; it needs the extension `maps` as well, and
+ * `reader`, a map as one text; it needs the extension `maps` as well,
+ * `ebook`, that text as an e-book; it needs `reader`, and
  * `bundle-layout`, the layout a bundle names itself (`bundle-layout.ts`).
  */
 export const FEATURE_IDS = [
@@ -37,6 +38,7 @@ export const FEATURE_IDS = [
   "related",
   "svg-images",
   "reader",
+  "ebook",
   "bundle-layout",
 ] as const;
 export type FeatureId = (typeof FEATURE_IDS)[number];

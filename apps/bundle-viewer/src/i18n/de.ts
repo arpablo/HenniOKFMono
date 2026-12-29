@@ -194,6 +194,7 @@ export const de: Texts = {
       related: "Verwandte Seiten",
       "svg-images": "Bilder in SVG-Dateien",
       reader: "Reader für Maps",
+      ebook: "Maps als eBook",
       "bundle-layout": "Bundles dürfen ihr Layout mitbringen",
     },
     texts: {
@@ -213,6 +214,8 @@ export const de: Texts = {
         "Eine SVG-Datei kann ein Foto enthalten, über dem Linien und Nummern liegen. Damit erscheint das Foto auch, wenn jemand die Datei einzeln öffnet. Auf den Seiten eines Bundles ist es immer zu sehen. Ausschalten ist strenger und sinnvoll, wenn Bundles von Unbekannten kommen: Die Datei öffnet sich unter der Adresse dieses Viewers, ein Bild darin könnte also wie eine seiner Seiten wirken. Skripte und fremde Server bleiben in beiden Fällen gesperrt.",
       reader:
         "Zeigt eine ganze Map als einen Text, dessen Concepts sich an Ort und Stelle auf- und zuklappen lassen, zu öffnen über „Im Reader lesen“. Er braucht die Erweiterung Maps.",
+      ebook:
+        "Zeigt oben im Reader die Schaltfläche „Als eBook laden“. Sie macht aus der ganzen Map eine EPUB-Datei mit Bildern und Gefahrenhinweisen. Hinein kommt nur, was der Leser sehen darf. Ein geladenes Buch bleibt bei dem, der es hat, auch wenn ein Bundle später verborgen wird. Die Funktion braucht den Reader für Maps.",
       "bundle-layout":
         "Ein Bundle kann mit dem Schlüssel x-okf-viewer-layout in seiner obersten index.md das Layout nennen, in dem es erscheinen soll. Es gilt dann vor dem Layout seines Ordners und vor dem, das ein Besucher gewählt hat. Ein Bundle nennt nur eines der Layouts dieses Viewers und bringt selbst keines mit. Eines, das der Viewer nicht hat, wird übergangen. Solange das aus ist, wird jeder solche Schlüssel übergangen.",
     },
@@ -316,6 +319,14 @@ export const de: Texts = {
     openComments: "Offene Kommentare: {n}",
     allComments: "Alle Kommentare zu diesem Bundle",
     empty: "Dieses Bundle enthält keine Seiten.",
+  },
+
+  ebook: {
+    download: "Als eBook laden",
+    hint: "EPUB-Datei, für Apple Bücher, die meisten E-Reader und „Send to Kindle“",
+    contents: "Inhalt",
+    state: "Stand: {date}. Dieses Buch ändert sich nicht mit der Map.",
+    current: "Aktuelle Map öffnen",
   },
 
   reader: {
@@ -526,7 +537,7 @@ export const de: Texts = {
         title: "Erweiterungen",
         note: "Der Admin schaltet jede einzeln ein oder aus.",
         items:
-          "Maps: eigene Lesewege durch ein Bundle|Reader für Maps: eine ganze Map als ein Text, dessen Seiten an Ort und Stelle auf- und zuklappen|Skills und Plugins: Skills aus einem Bundle für Claude Code und Codex, sobald ein Admin sie freigegeben hat|Gefahrenhinweise: Warnungen als Box auf jeder Seite, zu der sie gehören, und bei jedem Text, der anderswo gezeigt wird|Einbettungen: ein Text, einmal geschrieben und auf mehreren Seiten gezeigt|Konzepte mit Kennung: Kopien, Übersetzungen und neuere Fassungen einer Seite",
+          "Maps: eigene Lesewege durch ein Bundle|Reader für Maps: eine ganze Map als ein Text, dessen Seiten an Ort und Stelle auf- und zuklappen|eBooks: eine ganze Map als EPUB-Datei zum Mitnehmen|Skills und Plugins: Skills aus einem Bundle für Claude Code und Codex, sobald ein Admin sie freigegeben hat|Gefahrenhinweise: Warnungen als Box auf jeder Seite, zu der sie gehören, und bei jedem Text, der anderswo gezeigt wird|Einbettungen: ein Text, einmal geschrieben und auf mehreren Seiten gezeigt|Konzepte mit Kennung: Kopien, Übersetzungen und neuere Fassungen einer Seite",
       },
       agents: {
         title: "KI-Agenten",

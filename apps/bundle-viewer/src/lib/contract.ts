@@ -104,6 +104,20 @@ export const ROUTES: readonly RouteDefinition[] = [
   },
   {
     method: "get",
+    path: "/bundles/{slug}/ebook/{route}",
+    operationId: "ebook",
+    summary: "A map as an e-book",
+    description:
+      "An EPUB file with every concept of a map of the bundle, its images and hazards, made at the request. 404 while the admin has e-books, the reader or maps switched off. Open.",
+    secured: false,
+    parameters: [
+      pathParameter("slug", "The slug of the bundle."),
+      pathParameter("route", "The route of the map in the bundle."),
+    ],
+    responses: { "200": { description: "The EPUB file." }, "404": ANSWERS.notFound },
+  },
+  {
+    method: "get",
     path: "/folder-image/{id}",
     operationId: "folderImage",
     summary: "The cover image of a folder",
