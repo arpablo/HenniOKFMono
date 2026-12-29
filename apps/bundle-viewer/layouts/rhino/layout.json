@@ -120,6 +120,13 @@
         "de": "Ein Nilpferd mit Zylinder liest in einer offenen Mappe auf einem hohen Stapel Ordner"
       }
     },
+    "welcome-maps": {
+      "file": "maps.webp",
+      "alt": {
+        "en": "A hippo in a top hat follows a dotted path on an old map with its finger",
+        "de": "Ein Nilpferd mit Zylinder folgt mit dem Finger einem gepunkteten Weg auf einer alten Karte"
+      }
+    },
     "welcome-trust": {
       "file": "trust.webp",
       "alt": {
@@ -139,6 +146,13 @@
       "alt": {
         "en": "A hippo in a top hat pushes a hand cart full of parcels and bundles of paper",
         "de": "Ein Nilpferd mit Zylinder schiebt einen Handkarren voller Pakete und Papierbündel"
+      }
+    },
+    "welcome-converters": {
+      "file": "converters.webp",
+      "alt": {
+        "en": "A hippo in a top hat turns the crank of a brass machine, loose notes go in and a book comes out",
+        "de": "Ein Nilpferd mit Zylinder dreht die Kurbel einer Maschine aus Messing, lose Zettel gehen hinein und ein Buch kommt heraus"
       }
     },
     "welcome-agents": {

@@ -28,9 +28,11 @@ export const TIERS = ["human-reviewed", "machine-confirmed", "unverified"] as co
 /** The chapters in their order, by the key of their texts; the picture stands in the place `welcome-<id>`. */
 export const CHAPTERS = [
   { id: "read" },
+  { id: "maps" },
   { id: "trust" },
   { id: "find" },
   { id: "sources" },
+  { id: "converters" },
   { id: "agents" },
   { id: "layout" },
 ] as const;

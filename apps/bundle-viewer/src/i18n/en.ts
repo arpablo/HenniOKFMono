@@ -418,7 +418,7 @@ export const en = {
     toApp: "Open library",
     tour: "Take the tour",
     toInstall: "Install it",
-    band: "OKF bundles|Trust tiers|Provenance|Full-text search|Folders|Git sources|Tag cloud|Graph|Comments|MCP|Passkeys|Style variants",
+    band: "OKF bundles|Trust tiers|Provenance|Full-text search|Folders|Git sources|Tag cloud|Graph|Maps|Obsidian|CSV|Comments|MCP|Passkeys|Layouts",
     rolesTitle: "Where do you start?",
     rolesText: "Pick what fits you. You see what you can do and where it begins.",
     rolesLegend: "I am",
@@ -434,7 +434,7 @@ export const en = {
         name: "Admin",
         title: "You run the instance for everyone",
         tasks:
-          "Add the sources: directories, zip files and Git repositories|Sort the bundles into folders and create the accounts|Choose the look for everyone and keep an eye on the status",
+          "Add the sources: Git repositories, web services, directories and zip files|Sort the bundles into folders and create the accounts|Choose the look for everyone and keep an eye on the status",
       },
       agent: {
         name: "AI agent",
@@ -443,15 +443,21 @@ export const en = {
           "Connect to the MCP endpoint with the API key of your account|Search, read a page with its trust tier and follow its links|Leave a comment where something is wrong, always under your own name",
       },
     },
-    chaptersTitle: "Six reasons to step inside",
+    chaptersTitle: "Eight reasons to step inside",
     chaptersText: "Scroll on. Each one takes only a few lines.",
     where: "Where",
     chapters: {
       read: {
         roof: "Reading",
         title: "Markdown in, website out",
-        text: "Point the viewer at a folder of Markdown pages in the Open Knowledge Format and you get a website: the contents on the left, the page in the middle, the way to the previous and the next page at the end. The panel Page details shows its details and its neighbours in a graph.",
+        text: "Point the viewer at a folder of Markdown pages in the Open Knowledge Format and you get a website: the contents on the left, the page in the middle, the way to the previous and the next page at the end. The title stays in view while you scroll. The panel Page details says where the page comes from and which pages link to it.",
         where: "Start page|Bundles|Every page",
+      },
+      maps: {
+        roof: "Maps",
+        title: "One bundle, many ways through",
+        text: "A map is a path through a bundle, such as the first day with a new machine. Follow it page by page, or open the reader: the whole map becomes one text whose pages open and close in place. An admin can put a map at the top of the start page.",
+        where: "Start page of a bundle|Below the title|Start page",
       },
       trust: {
         roof: "Trust",
@@ -468,8 +474,14 @@ export const en = {
       sources: {
         roof: "Sources",
         title: "Straight from Git",
-        text: "Bundles come from a directory, a zip file or a Git repository, private ones too. The viewer looks for changes every minute and keeps its index current on its own. The token of a private repository never enters the browser.",
+        text: "Bundles come from a Git repository, private ones too, from a web service, a directory or a zip file. The viewer looks for changes every minute and keeps its index current on its own. The token of a private repository never enters the browser.",
         where: "Settings|Sources|Folders",
+      },
+      converters: {
+        roof: "Obsidian and CSV",
+        title: "Bring what you already have",
+        text: "Your notes live in Obsidian, your list in a table? Two converters turn a vault or a CSV file into a bundle: every note and every row becomes a page. They run beside the viewer and pass on what changes, or write the bundle into a Git repository. Your notes stay as they are.",
+        where: "Settings|Sources",
       },
       agents: {
         roof: "Agents",
@@ -480,8 +492,8 @@ export const en = {
       layout: {
         roof: "Layout",
         title: "Make it yours",
-        text: "The viewer comes with these looks: {looks}. Each has its own colours, fonts and pictures. Want another? The editor makes your own from colours, fonts, corners, badges, buttons and the name in the header.",
-        where: "Settings|Layout",
+        text: "The viewer comes with these looks: {looks}. Each has its own colours, fonts and pictures. A folder or a bundle can have a layout of its own, so recipes look like a printed recipe book and manuals stay plain. Want another? The editor makes your own from colours, fonts, corners, badges, buttons and the name in the header.",
+        where: "Settings|Layout|Folders",
       },
     },
     allTitle: "Everything it does",
@@ -490,12 +502,12 @@ export const en = {
       reading: {
         title: "Reading",
         items:
-          "Bundles as a website: contents, breadcrumb, Previous and Next|Folders: up to three levels, each with a cover image and, where you like, a layout of its own|Page details: sources, provenance, front matter and the pages that link here|Large images: a click opens them|On the phone: contents and details slide in from the sides|Two languages: the interface in English and German",
+          "Bundles as a website: contents, breadcrumb, Previous and Next|A head that stays: title, trust badge and tools remain in view while the text scrolls, or fold to one line|Folders: up to three levels, each with a cover image and a description|In focus: one bundle or one map at the top of the start page|Page details: sources, provenance, front matter and the pages that link here, unchanged as you turn the pages|Related pages: up to three pages close in meaning below a text, with the search by meaning turned on|Large images: a click opens them|On the phone: contents and details slide in from the sides|Two languages: the interface in English and German",
       },
       finding: {
         title: "Finding",
         items:
-          "Full-text search: every bundle, one folder or one bundle|Suggestions: page titles while you type|Mistyped words: the search takes the closest word|Filters: type, status, trust and review date|Tags and types: two clouds that show what a library is about|Graph: a whole bundle, or one page with its neighbours",
+          "Full-text search: every bundle, one folder or one bundle|Suggestions: page titles while you type|Mistyped words: the search takes the closest word|Search by meaning: finds pages in other words or another language, with a model that runs locally, if the operator turns it on|Filters: type, status, trust and review date|Tags and types: two clouds that show what a library is about|Graph: a whole bundle, or one page with its neighbours, right beside the contents",
       },
       trust: {
         title: "Trust",
@@ -511,22 +523,22 @@ export const en = {
         title: "Extensions",
         note: "The admin switches each one on or off.",
         items:
-          "Maps: reading paths of their own through a bundle|Skills and plugins: skills from a bundle for Claude Code and Codex, once an admin approved them|Hazards: safety messages as boxes on every page they belong to|Embeds: a text written once and shown on several pages|Concepts with an id: copies, translations and newer revisions of a page",
+          "Maps: reading paths of their own through a bundle|Reader for maps: a whole map as one text whose pages open and close in place|Skills and plugins: skills from a bundle for Claude Code and Codex, once an admin approved them|Hazards: safety messages as boxes on every page they belong to, and with every text that is shown elsewhere|Embeds: a text written once and shown on several pages|Concepts with an id: copies, translations and newer revisions of a page",
       },
       agents: {
         title: "AI agents",
         items:
-          "MCP server: search, read pages and look at their images, list changes and findings|Comments by agents: written and answered under their own name|API keys: one per agent, revoked at any time|Machine-readable: llms.txt, agents.md, connect.md, install.md and OpenAPI|Without a key: reading as a guest, if the operator allows it|Semantic search: finds pages by meaning, with a model that runs locally, if the operator turns it on",
+          "MCP server: search, read pages and look at their images, follow maps, list changes and findings|Skills over MCP: the skills of the approved plugins, without installing one|Comments by agents: on a page or one of its sections, under their own name|API keys: one per agent, revoked at any time|Machine-readable: llms.txt, agents.md, connect.md, install.md and OpenAPI|Without a key: reading as a guest, if the operator allows it",
       },
       library: {
         title: "Running a library",
         items:
-          "Sources: directories, zip files and Git repositories, private ones too|Always current: looks for changes every minute, or at once through Read now or a webhook|Visibility: a bundle for everyone, for accounts or for admins only|Guests: may read comments or choose a look, if you allow it|Signing up: with confirmed e-mail, approval and captcha, if you turn it on|Status: sources, settings and version on one page|Visits: how often the start page was opened each day, counted without names",
+          "Sources: Git repositories, private ones too, web services, directories and zip files|Obsidian and CSV: two converters turn a vault or a table into a bundle|Converters of your own: a framework, a guide and a check for other formats|Always current: looks for changes every minute, or at once through Read now or a webhook|Visibility: a bundle for everyone, for accounts or for admins only|Guests: may read comments or choose a look, if you allow it|Switches: extensions, ratings, related pages and more, on one page|Signing up: with confirmed e-mail, approval and captcha, if you turn it on|Status: sources, search, settings and version on one page|Visits: how often the start page was opened each day, counted without names",
       },
       look: {
         title: "Look and operation",
         items:
-          "Looks to choose from: {looks}|Editor: colours, fonts, corners, badges, buttons and safety messages of your own|Own choice: everyone with an account picks a look for themselves|Runs anywhere: on your computer with Node.js, or on a server with Docker|Daily backup: part of the Docker setup for a server",
+          "Looks to choose from: {looks}|Editor: colours, fonts, corners, badges, buttons and safety messages of your own|Own choice: everyone with an account picks a look for themselves|Per folder and bundle: a layout of its own, such as one made for recipes|Layouts in code: a folder with colours, rules and pictures, with a guide for developers|Runs anywhere: on your computer with Node.js, or on a server with Docker|Daily backup: with every setting, part of the Docker setup for a server",
       },
     },
     connect: {

@@ -82,6 +82,9 @@ The rules for entries and the list of all of them are in
      and a short text on why one may switch it off. Determination LK.
 168. **The reader for maps can be switched off** (2026-12-28). The user
      wants the reader as a feature the admin configures. Determination LM.
+180. **The welcome page introduces the new features** (2026-12-29). The
+    user: the page is out of date and should introduce the new features
+    too. Determination LX.
 
 ## Determined by Claude, confirmed
 
@@ -319,3 +322,11 @@ On 2026-12-08, confirmed with decision 47:
   Decision 168. The feature `reader` is on by default and needs the
   extension `maps` as well. While it is off, both links into the reader are
   gone and its address answers 404. The maps stay as contents.
+- **LX. Which new features have a chapter on the welcome page** (2026-12-29,
+  unconfirmed). Decision 180. Maps with their reader and the two converters
+  get a chapter each, since they change how a reader goes through a bundle
+  and what can become one. Everything else since 2026-12-22 stands in the
+  list of every feature, the layout per folder and bundle in the chapter on
+  layouts as well. The search by meaning moved from the agents to "Finding",
+  since readers have it too. The pictures were made with Magnific in the
+  style of each layout. Playground shows those of OKF, as before.
