@@ -24,7 +24,11 @@ export function TagCloud({
 }) {
   return (
     <Cloud
-      items={tags.map(({ tag, count }) => ({ name: tag, count }))}
+      items={tags.map(({ tag, count, definition }) => ({
+        name: tag,
+        count,
+        hint: definition?.description,
+      }))}
       href={href}
       label={t.tags.cloud}
       none={t.tags.none}
@@ -49,7 +53,11 @@ export function TypeCloud({
 }) {
   return (
     <Cloud
-      items={types.map(({ type, count }) => ({ name: type, count }))}
+      items={types.map(({ type, count, definition }) => ({
+        name: type,
+        count,
+        hint: definition?.description,
+      }))}
       href={href}
       label={t.types.cloud}
       none={t.types.none}
@@ -65,7 +73,8 @@ function Cloud({
   none,
   counted,
 }: {
-  items: Array<{ name: string; count: number }>;
+  /** `hint` says what a name means, shown while the pointer is over it. */
+  items: Array<{ name: string; count: number; hint?: string | null }>;
   href: (name: string) => string;
   label: string;
   none: string;
@@ -78,12 +87,13 @@ function Cloud({
   return (
     <nav aria-label={label} className="okf-tag-cloud">
       <ul className="okf-tag-cloud__list">
-        {items.map(({ name: tag, count }) => {
+        {items.map(({ name: tag, count, hint }) => {
           const step = cloudStep(count, smallest, largest);
           return (
             <li key={tag}>
               <Link
                 href={href(tag)}
+                title={hint ?? undefined}
                 data-step={step}
                 className={`okf-tag-cloud__tag okf-tag-cloud__step-${step}`}
               >
@@ -101,17 +111,26 @@ function Cloud({
   );
 }
 
-/** The pages of a tag, each with its bundle, type and markers. */
+/**
+ * The pages of a tag, each with its bundle, type and markers. With their
+ * addresses the bundle leads to its start page and the type to its concepts.
+ */
 export function TaggedPages({
   pages,
   tag,
   label,
+  bundleHref,
+  typeHref,
   t,
 }: {
   pages: TaggedPage[];
   tag: string;
   /** The name of the list, if it is not that of the tag, such as for the concepts of a type. */
   label?: string;
+  /** The address of a bundle; without it its title is text. */
+  bundleHref?: (bundle: string) => string;
+  /** The address of the concepts of a type; without it the type is text. */
+  typeHref?: (type: string) => string;
   t: OkfLabels;
 }) {
   return (
@@ -122,8 +141,22 @@ export function TaggedPages({
             <Link href={p.href}>{p.title}</Link>
           </h2>
           <p className="okf-hit__place">
-            {p.bundleTitle}
-            {p.type && ` · ${p.type}`}
+            {bundleHref ? (
+              <Link href={bundleHref(p.bundle)}>{p.bundleTitle}</Link>
+            ) : (
+              p.bundleTitle
+            )}
+            {p.type && " · "}
+            {p.type && typeHref ? (
+              <Link
+                href={typeHref(p.type)}
+                aria-label={format(t.tags.typeLink, { type: p.type })}
+              >
+                {p.type}
+              </Link>
+            ) : (
+              p.type
+            )}
           </p>
           <CompactMarkers markers={p.markers} t={t} />
           {p.description && <p className="okf-excerpt">{p.description}</p>}
@@ -142,6 +175,7 @@ export function PageTags({
   tags,
   href,
   type,
+  hint,
   t,
 }: {
   tags: string[];
@@ -153,6 +187,8 @@ export function PageTags({
    * page without an address.
    */
   type?: { name: string; href?: string } | null;
+  /** What a type or tag means, shown while the pointer is over it. */
+  hint?: (kind: "type" | "tag", name: string) => string | null | undefined;
   t: OkfLabels;
 }) {
   if (tags.length === 0 && !type) return null;
@@ -164,6 +200,7 @@ export function PageTags({
             <Link
               href={type.href}
               className="okf-page-tags__type"
+              title={hint?.("type", type.name) ?? undefined}
               aria-label={format(t.tags.typeLink, { type: type.name })}
             >
               <TypeIcon />
@@ -179,6 +216,7 @@ export function PageTags({
           <Link
             href={href(tag)}
             className="okf-page-tags__tag"
+            title={hint?.("tag", tag) ?? undefined}
             aria-label={format(t.tags.link, { tag })}
           >
             <TagIcon />

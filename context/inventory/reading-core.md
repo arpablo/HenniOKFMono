@@ -18,6 +18,7 @@
 | `extensions.ts` | the register of the extensions and the set that is on | `EXTENSION_IDS`, `ExtensionId`, `Extension`, `EXTENSIONS`, `ExtensionSet`, `ALL_EXTENSIONS`, `isExtensionId`, `extensionSet`, `extensionList`, `extensionOfType`, `activeType` |
 | `maps.ts` | the maps of a bundle, concepts of the type `OKF-Map` | `MapEntry`, `BundleMap`, `MapPageInput`, `readMaps` |
 | `embeds.ts` | the embeds of a bundle, links with the title `embed` alone in their paragraph, the text an embed sets in and the body with its embeds set in | `EMBED_TITLE`, `EMBED_DEPTH`, `isEmbedTitle`, `bodyEmbeds`, `readEmbeds`, `embedText`, `mayEmbed`, `resolvedBody`, `headingDepthAt`, `topHeadingDepth`, `Embed`, `BrokenEmbed`, `BundleEmbed` |
+| `vocabulary.ts` | the definitions of types and tags of a bundle, their aliases and findings | `ALIASES_KEY`, `TERM_KINDS`, `TermKind`, `definedKind`, `termKey`, `readAliases`, `checkDefinitions` |
 | `hazards.ts` | the hazards of a bundle, concepts of the type `OKF-Hazard`, and the block `warning` of a body | `HAZARD_KEY`, `HAZARD_LEVELS`, `HazardLevel`, `isHazardLevel`, `hazardLevel`, `hazardRank`, `BundleHazard`, `HazardPageInput`, `readHazards`, `WARNING_BLOCK`, `WarningBlock`, `readWarningBlock` |
 | `cycles.ts` | the cycles of a directed graph | `cycles` |
 | `resolve.ts` | the one resolver | `BundleFiles`, `INDEX_FILE`, `LOG_FILE`, `LINK_SCHEMES`, `Resolved`, `dirOf`, `isHiddenPath`, `resolve`, `PathField`, `toPathField`, `LinkDecision`, `decideLink` |
@@ -83,6 +84,7 @@
 | `tag-model.ts` | the shape of tags, the normal form, the step in a cloud; imports only a type | `TagFilter`, `TagCount`, `TaggedPage`, `normalizeTag`, `cloudStep` |
 | `recent.ts` | the pages by their last change, the latest first | `recentPages` |
 | `tags.ts` | the tag cloud and the pages of a tag from the index | `tagCloud`, `pagesWithTag`, everything of `tag-model` |
+| `vocabulary.ts` | what a type or a tag means to a reader and which name an alias stands for, the shared vocabulary, and what is not unified | `configureVocabulary`, `VocabularyChoice`, `Definition`, `Vocabulary`, `vocabulary`, `vocabularyReport`, `UsedTerm`, `VocabularyReport` |
 | `type-pages.ts` | the concepts of a type and the counts of the types from the index | `conceptsOfType`, `TypeCount`, `typeCounts` |
 | `graph-model.ts` | the shape of a graph, colour slots; no import | `GRAPH_LIMIT`, `TYPE_COLOURS`, `ColourSlot`, `GraphNode`, `GraphEdge`, `GraphType`, `GraphData`, `typeSlots`, `degreesOf` |
 | `graph.ts` | the graph of a bundle, the local graph of a page, the request | `GraphOptions`, `bundleGraph`, `localGraph`, `GraphRequest`, `readGraphRequest`, `graphFor` |

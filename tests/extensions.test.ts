@@ -80,13 +80,21 @@ const tools = async () =>
 
 describe("the register", () => {
   it("names maps, skills, hazards and the profile, each type in one extension", () => {
-    expect([...EXTENSION_IDS]).toEqual(["maps", "skills", "hazards", "embeds", "scp"]);
+    expect([...EXTENSION_IDS]).toEqual([
+      "maps",
+      "skills",
+      "hazards",
+      "embeds",
+      "vocabulary",
+      "scp",
+    ]);
     expect(EXTENSIONS.map((e) => e.id)).toEqual([...EXTENSION_IDS]);
     expect(extensionList(ALL_EXTENSIONS)).toEqual([
       "maps",
       "skills",
       "hazards",
       "embeds",
+      "vocabulary",
       "scp",
     ]);
     expect(extensionList(extensionSet(["scp", "nothing", 7, "maps"]))).toEqual(["maps", "scp"]);
@@ -138,6 +146,7 @@ describe("the index", () => {
       "skills",
       "hazards",
       "embeds",
+      "vocabulary",
       "scp",
     ]);
     expect(pageByRoute("fina-s1-scp", "first-espresso")?.extension).toBe("map");

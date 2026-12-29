@@ -3,7 +3,7 @@ type: Reference
 title: okf-index
 description: The SQLite index with the search, the contents, the tags and the graph of all bundles.
 tags: [packages, reference, index, search]
-generated: { by: claude-code/2.1.356, at: "2026-12-22T21:48:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T15:00:00Z" }
 ---
 
 `@okfmono/okf-index` puts bundles into one SQLite file and answers
@@ -20,6 +20,8 @@ stands on it.
 | `view` | `bundleView()`, `tableOfContents()` and `pageNavigation()` prepare a reading page. `startHref()` is the address of its start. |
 | `search` | `search()` finds pages, `suggestions()` completes a title, `readFilter()` reads the filters from an address. |
 | `tags` | `tagCloud()` counts the tags, `pagesWithTag()` lists the pages of one. |
+| `type-pages` | `typeCounts()` counts the types, `conceptsOfType()` lists the pages of one. |
+| `vocabulary` | `configureVocabulary()` names the bundle whose definitions count for all. `vocabulary()` answers what a type or a tag means and which name an alias stands for, `vocabularyReport()` what is not unified yet. |
 | `recent` | `recentPages()` lists the pages that changed last. |
 | `graph` | `bundleGraph()` gives the links of a bundle as a graph, `localGraph()` the surroundings of one page. |
 | `maps` | `bundleMaps()` lists the maps of a bundle, `mapTree()` gives one as a tree. |

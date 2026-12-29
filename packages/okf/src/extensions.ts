@@ -12,6 +12,9 @@ import { type ExtensionType, extensionType } from "./extension-types.ts";
  *   in the text of a page.
  * - `embeds`: a link with the title `embed` that stands alone in its
  *   paragraph takes in the text of the concept it leads to (`embeds.ts`).
+ * - `vocabulary`: concepts of the types `OKF-Typedef` and `OKF-Tagdef`, which
+ *   say what a type or a tag means and which other names it has
+ *   (`vocabulary.ts`).
  * - `scp`: the OKF Structured Concept Profile, the block `x-okf-scp` with
  *   concept ids, revisions, languages and relations.
  *
@@ -19,7 +22,14 @@ import { type ExtensionType, extensionType } from "./extension-types.ts";
  * with a type the reader does not know, its keys ordinary extension keys,
  * and none of its findings is reported. Without a set every extension is on.
  */
-export const EXTENSION_IDS = ["maps", "skills", "hazards", "embeds", "scp"] as const;
+export const EXTENSION_IDS = [
+  "maps",
+  "skills",
+  "hazards",
+  "embeds",
+  "vocabulary",
+  "scp",
+] as const;
 
 export type ExtensionId = (typeof EXTENSION_IDS)[number];
 
@@ -38,6 +48,12 @@ export const EXTENSIONS: readonly Extension[] = [
   { id: "skills", types: ["skill", "plugin"], key: null, findings: null },
   { id: "hazards", types: ["hazard"], key: "x-okf-hazard", findings: "hazard-" },
   { id: "embeds", types: [], key: null, findings: "embed-" },
+  {
+    id: "vocabulary",
+    types: ["typedef", "tagdef"],
+    key: "x-okf-aliases",
+    findings: "vocabulary-",
+  },
   { id: "scp", types: [], key: "x-okf-scp", findings: "scp-" },
 ];
 

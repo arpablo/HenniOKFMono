@@ -58,6 +58,9 @@
 | `packages/okf/test/okf-embeds.test.ts` | embeds, their findings, the text of an embed, the resolved body |
 | `packages/okf-scp/test/embed-language.test.ts` | an embed in another language than its page |
 | `packages/okf/test/okf-hazards.test.ts` | hazards, their findings, the block `warning` |
+| `packages/okf/test/vocabulary.test.ts` | definitions of types and tags, their aliases and findings |
+| `packages/okf-index/test/vocabulary.test.ts` | the shared vocabulary in clouds, lists and search, bundles left out or hidden, the report |
+| `packages/okf-mcp/test/vocabulary.test.ts` | aliases and definitions over MCP |
 | `packages/okf-index/test/hazards.test.ts` | hazards in the index, by relation and by link |
 | `packages/okf/test/okf-examples.test.ts` | the fixtures and, with `OKF_TEST_BUNDLES`, the upstream bundles |
 | `packages/okf/test/okf-metadata.test.ts` | the metadata model |

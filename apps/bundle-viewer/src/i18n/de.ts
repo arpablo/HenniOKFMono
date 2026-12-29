@@ -189,6 +189,7 @@ export const de: Texts = {
       skills: "Skills und Plugins",
       hazards: "Gefahrenhinweise",
       embeds: "Einbettungen",
+      vocabulary: "Vokabular für Typen und Tags",
       scp: "Structured Concept Profile",
       ratings: "Bewertungen",
       related: "Verwandte Seiten",
@@ -206,6 +207,8 @@ export const de: Texts = {
         "Eine Seite vom Typ OKF-Hazard ist ein Sicherheitshinweis. Der Viewer zeigt ihn als Box mit Signalwort, auf seiner eigenen Seite und auf jeder Seite, zu der er gehört. Blöcke der Sprache warning im Text werden ebenfalls zu solchen Boxen.",
       embeds:
         "Ein Link mit dem Titel embed, der allein in seinem Absatz steht, holt den Text des Konzepts herein, zu dem er führt. Der Viewer zeigt diesen Text an seiner Stelle, einen Gefahrenhinweis als seine Box. Jeder andere Leser zeigt den Link.",
+      vocabulary:
+        "Eine Seite vom Typ OKF-Typedef oder OKF-Tagdef sagt, was ein Typ oder ein Tag bedeutet, und mit x-okf-aliases, welche anderen Namen er hat. Der Viewer zeigt die Bedeutung über den Seiten des Typs oder Tags und fasst die anderen Namen zusammen, in den Wolken, in der Suche und für Agenten über MCP. Ein Bundle kann das Vokabular für die ganze Bibliothek enthalten.",
       scp: "Konzept-ids, Revisionen, Sprachen und Relationen zwischen Konzepten. Der Viewer zeigt Kopien, Übersetzungen und neuere Revisionen einer Seite.",
       ratings:
         "Fünf Sterne unter jeder Seite, mit dem Durchschnitt für alle, und die Liste Favoriten des angemeldeten Kontos. Solange das aus ist, bleiben die bisherigen Bewertungen gespeichert.",
@@ -357,6 +360,58 @@ export const de: Texts = {
     choose: "Mehrere Seiten tragen sie in derselben Revision; wähle eine.",
     revision: "Revision {n}",
     noLang: "ohne Sprache",
+  },
+  tagPage: {
+    allBundles: "Die Seiten mit diesem Tag in allen Bundles zeigen",
+  },
+  definitions: {
+    label: "Was {name} bedeutet, aus {bundle}",
+    aliases: "Andere Namen:",
+    more: "Ganze Definition zeigen",
+    less: "Ganze Definition ausblenden",
+    open: "Seite der Definition öffnen",
+    unused: "Keine Seite hier verwendet das.",
+  },
+  vocabularySettings: {
+    setUp: "Einrichten",
+    title: "Vokabular",
+    text: "Lege einmal für alle Bundles fest, was ein Typ oder ein Tag bedeutet und welche anderen Namen er hat. Der Viewer fasst sie nur beim Anzeigen und Suchen zusammen. Ein Bundle ändert er nie.",
+    off: "Das Vokabular ist ausgeschaltet. Einschalten kannst du es unter",
+    saved: "Gespeichert. Das Vokabular gilt sofort.",
+    error: "Das ließ sich nicht speichern. Nichts wurde geändert.",
+    shared: "Gemeinsames Vokabular",
+    none: "Keines, jedes Bundle hat nur seine eigenen Definitionen",
+    gone: "Ein Bundle, das nicht mehr in der Bibliothek ist",
+    option: "{title} (Definitionen: {n})",
+    sharedHint:
+      "Die Definitionen dieses Bundles gelten für die ganze Bibliothek. Ein Bundle darf für sich weitere festlegen. Definieren beide denselben Namen, gilt das gemeinsame Vokabular.",
+    noDefinitions:
+      "Noch kein Bundle enthält eine Definition. Schreibe eine Seite vom Typ OKF-Typedef oder OKF-Tagdef.",
+    hidden:
+      "Gäste sehen „{title}“ nicht. Für sie gilt das gemeinsame Vokabular nicht, weder seine Texte noch seine anderen Namen.",
+    exempt: "Bundles ausnehmen",
+    exemptHint:
+      "In diesen Bundles gilt das gemeinsame Vokabular nicht, zum Beispiel weil ein Wort dort etwas anderes bedeutet.",
+    save: "Speichern",
+    toDo: "Auf dem Weg zu einem Vokabular",
+    counts: "{types} von {allTypes} Typen und {tags} von {allTags} Tags haben eine Definition.",
+    kinds: { type: "Typ", tag: "Tag" },
+    overruled: "In einem Bundle anders definiert",
+    overruledHint:
+      "Diese Bundles definieren selbst einen Namen, den auch das gemeinsame Vokabular definiert. Es gilt das gemeinsame.",
+    here: "Im Bundle:",
+    sharedSays: "Gemeinsam:",
+    sameDescription: "Die Beschreibung ist dieselbe.",
+    noDescription: "keine Beschreibung",
+    unknownAliases: "Andere Namen, die nur dieses Bundle kennt:",
+    several: "Von mehreren Bundles jeweils selbst definiert",
+    severalHint: "Eine Definition im gemeinsamen Vokabular würde sie zusammenführen.",
+    missing: { type: "Typen ohne Definition", tag: "Tags ohne Definition" },
+    missingHint: "Zuerst stehen die, die in den meisten Bundles vorkommen.",
+    nothing: "Hier ist nichts zu tun.",
+    more: "{n} weitere",
+    onePage: "1 Seite",
+    pages: "{n} Seiten",
   },
   typePage: {
     allBundles: "Konzepte dieses Typs in allen Bundles zeigen",
@@ -540,7 +595,7 @@ export const de: Texts = {
         title: "Erweiterungen",
         note: "Der Admin schaltet jede einzeln ein oder aus.",
         items:
-          "Maps: eigene Lesewege durch ein Bundle|Reader für Maps: eine ganze Map als ein Text, dessen Seiten an Ort und Stelle auf- und zuklappen|eBooks: eine ganze Map als EPUB-Datei zum Mitnehmen, mit Titelbild, Inhalt, Bildern und Gefahrenhinweisen|Skills und Plugins: Skills aus einem Bundle für Claude Code und Codex, sobald ein Admin sie freigegeben hat|Gefahrenhinweise: Warnungen als Box auf jeder Seite, zu der sie gehören, und bei jedem Text, der anderswo gezeigt wird|Einbettungen: ein Text, einmal geschrieben und auf mehreren Seiten gezeigt|Konzepte mit Kennung: Kopien, Übersetzungen und neuere Fassungen einer Seite",
+          "Maps: eigene Lesewege durch ein Bundle|Reader für Maps: eine ganze Map als ein Text, dessen Seiten an Ort und Stelle auf- und zuklappen|eBooks: eine ganze Map als EPUB-Datei zum Mitnehmen, mit Titelbild, Inhalt, Bildern und Gefahrenhinweisen|Skills und Plugins: Skills aus einem Bundle für Claude Code und Codex, sobald ein Admin sie freigegeben hat|Gefahrenhinweise: Warnungen als Box auf jeder Seite, zu der sie gehören, und bei jedem Text, der anderswo gezeigt wird|Einbettungen: ein Text, einmal geschrieben und auf mehreren Seiten gezeigt|Vokabular: was ein Typ oder ein Tag bedeutet, und eine Liste für alle seine Namen über die Bundles hinweg|Konzepte mit Kennung: Kopien, Übersetzungen und neuere Fassungen einer Seite",
       },
       agents: {
         title: "KI-Agenten",

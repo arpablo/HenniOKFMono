@@ -149,8 +149,8 @@ export function SwitchRow({
   helpLabel: string;
   /** What an extension reads: a word before it, and the types and keys. */
   reads?: { label: string; names: string[] };
-  /** A page that belongs to this switch, below the explanation. */
-  link?: { href: string; label: string };
+  /** A page that belongs to this switch: below the explanation, or `beside` the name, always in view. */
+  link?: { href: string; label: string; beside?: boolean };
   action: (data: FormData) => Promise<void>;
   /** The hidden fields of the form. */
   fields: Record<string, string>;
@@ -171,6 +171,7 @@ export function SwitchRow({
           controls={`${id}-help`}
           onClick={() => setExplained(!explained)}
         />
+        {link?.beside && <RowLink {...link} />}
         <form action={action} className="ml-auto flex">
           {Object.entries(fields).map(([key, value]) => (
             <input key={key} type="hidden" name={key} value={value} />
@@ -195,18 +196,24 @@ export function SwitchRow({
             ))}
           </p>
         )}
-        {link && (
+        {link && !link.beside && (
           <p className="mt-1">
-            <Link
-              href={link.href}
-              className="text-okf-accent underline underline-offset-4 hover:text-okf-accent-hover"
-            >
-              {link.label}
-            </Link>
+            <RowLink {...link} />
           </p>
         )}
       </div>
     </li>
+  );
+}
+
+function RowLink({ href, label }: { href: string; label: string }) {
+  return (
+    <Link
+      href={href}
+      className="text-okf-accent underline underline-offset-4 hover:text-okf-accent-hover"
+    >
+      {label}
+    </Link>
   );
 }
 

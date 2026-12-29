@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-29
+* **Update**: [Tags and graph](interface/tags-and-graph.md), [okf](packages/okf.md) and [okf-index](packages/okf-index.md) take in the definitions of types and tags, and the links on the bundle and the type of a page.
 * **Update**: [Reading a page](interface/reading.md) names `tabIndex` of `Heading`.
 * **Update**: [The components of the viewer](interface/viewer-components.md) says how a map becomes an e-book.
 * **Update**: a layout has two more places for pictures, `welcome-maps` and `welcome-converters`, for two new chapters of the welcome page. [All keys, places and rules](layouts/reference.md) names them.

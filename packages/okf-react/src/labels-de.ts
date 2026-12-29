@@ -297,6 +297,8 @@ export const okfDe: OkfLabels = {
       "hazard-block": "Gefahrenblock mit unbekanntem Schlüssel",
       "hazard-level": "Gefahrenhinweis ohne Stufe",
       "hazard-image": "Bild des Gefahrenhinweises nicht gefunden",
+      "vocabulary-aliases": "Aliase, die keine Liste von Namen sind",
+      "vocabulary-duplicate": "Typ oder Tag doppelt definiert",
       "embed-inline": "Einbettung im Fließtext",
       "embed-target": "Einbettung führt zu keinem Konzept",
       "embed-section": "Eingebetteter Abschnitt nicht gefunden",

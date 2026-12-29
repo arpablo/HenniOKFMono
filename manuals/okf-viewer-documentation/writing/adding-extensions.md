@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Adding maps, hazards and embeds
-description: Maps, hazards, embeds, skills, plugins and the OKF Structured Concept Profile, with the few lines each needs in a bundle.
-tags: [extensions, maps, hazards, embeds, skills, profile]
-generated: { by: claude-code/2.1.358, at: "2026-12-29T11:50:00Z" }
+description: Maps, hazards, embeds, definitions, skills, plugins and the OKF Structured Concept Profile, with the few lines each needs in a bundle.
+tags: [extensions, maps, hazards, embeds, vocabulary, skills, profile]
+generated: { by: claude-code/2.1.358, at: "2026-12-29T15:00:00Z" }
 ---
 
 # A few lines more
@@ -23,6 +23,7 @@ is. An admin can [switch each extension off](../running/extensions.md).
 | Maps | a page of the type `OKF-Map` | another table of contents, opened from its card on the start page of the bundle, and the whole map as [one text](../reading/maps.md#a-map-as-one-text) or [e-book](../reading/maps.md#a-map-as-an-e-book) |
 | Hazards | a page of the type `OKF-Hazard`, or a block `warning` in a text | a safety box on every page the hazard belongs to, and a list of the bundle's hazards |
 | Embeds | a link with the title `embed`, alone in its paragraph | the text of the linked page in its place |
+| Vocabulary of types and tags | a page of the type `OKF-Typedef` or `OKF-Tagdef` | what a type or a tag means, above its pages, and one list for all its names |
 | Skills and plugins | pages of the types `OKF-Skill` and `OKF-Plugin` | plugins for Claude Code and Codex, ready to install |
 | Structured Concept Profile | the key `x-okf-scp` | copies, translations, relations and newer revisions in Page details |
 
@@ -95,6 +96,24 @@ The link stands alone in its paragraph. It may name a section with an
 anchor. Embeds reach pages of the same bundle, at most three levels
 deep. Readers switch between **Resolved**, the text set in, and
 **Source**, the link as written.
+
+# A definition
+
+A definition says what a type or a tag means and which other names it has.
+
+```yaml
+---
+type: OKF-Typedef
+title: Procedure
+description: A sequence of steps that leads to a defined result.
+x-okf-aliases: [Playbook, Runbook]
+---
+```
+
+The title is the name of the type. For a tag, write `OKF-Tagdef`. The text
+below may say when to use the name and when to use another one. A definition
+counts in its bundle, and in the whole library once an admin makes the bundle
+[the shared vocabulary](../running/vocabulary.md).
 
 # Skills and plugins
 

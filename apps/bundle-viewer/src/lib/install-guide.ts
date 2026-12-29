@@ -138,7 +138,7 @@ The user need not know any setting. So:
 
 ## What it can do
 
-7. **"Which of these extras do you want?"** All eleven are on by default. The
+7. **"Which of these extras do you want?"** All thirteen are on by default. The
    admin can switch each one later in the browser. Read out the second
    column, not the name.
 
@@ -148,6 +148,7 @@ The user need not know any setting. So:
    | \`skills\` | the skills of a bundle as plugins for Claude Code and Codex, after an admin approved them |
    | \`hazards\` | safety messages as coloured boxes on every page they belong to |
    | \`embeds\` | a text written once and shown on several pages |
+   | \`vocabulary\` | a bundle may say what its types and tags mean and which other names they have. One bundle can do so for the whole library |
    | \`scp\` | pages with a lasting id, with their copies, translations and revisions (OKF Structured Concept Profile) |
    | \`ratings\` | one to five stars on every page, and a list of the own favorites |
    | \`related\` | up to three pages close in meaning below a page, only together with the search by meaning of question 8 |

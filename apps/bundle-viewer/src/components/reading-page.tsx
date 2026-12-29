@@ -52,6 +52,7 @@ import { PagePanelButton, PagePanelLink } from "@okfmono/okf-react/page-panel";
 import { PageHead } from "@okfmono/okf-react/page-head";
 import { PageTurn } from "@okfmono/okf-react/page-turn";
 import { PageCommentButton } from "@okfmono/okf-react/comment-mode";
+import { vocabulary } from "@okfmono/okf-index/vocabulary";
 import { PageTags } from "@okfmono/okf-react/tags";
 import { ReadingLayout } from "@okfmono/okf-react/reading-layout";
 import type { Lookup } from "@okfmono/okf-react/path-field";
@@ -291,6 +292,7 @@ export function ReadingPage({
   // For a hazard the pages it belongs to.
   const isHazard = page.extension === "hazard";
   const hazardOf = isHazard ? hazardConcepts(slug, page.pageId) : [];
+  const terms = vocabulary();
   const label = concept ? page.type : t.reading.kind[page.kind as "index" | "log" | "other"];
   const deprecated = trust?.lifecycle.display === "deprecated";
 
@@ -452,6 +454,7 @@ export function ReadingPage({
                     }
                   : null
               }
+              hint={(kind, name) => terms.definitionOf(kind, name, slug)?.description}
               t={t}
             />
             <div className="accent-rule mt-3" aria-hidden />

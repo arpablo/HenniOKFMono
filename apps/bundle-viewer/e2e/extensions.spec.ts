@@ -33,8 +33,8 @@ test.describe("as an admin", () => {
     await expect(page).toHaveURL(new RegExp(`${EXTENSIONS}$`));
     await expect(page.locator("h1")).toHaveText("Viewer Configuration");
     await expect(page.locator("#extensions-title")).toHaveText("Extensions");
-    await expect(page.locator("[data-extension]")).toHaveCount(12);
-    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(12);
+    await expect(page.locator("[data-extension]")).toHaveCount(13);
+    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(13);
     await accessible(page);
     expect((await page.request.get("/plugins")).status()).toBe(200);
     expect(await (await page.request.get("/llms.txt")).text()).toContain("/plugins/install.md");
@@ -42,7 +42,7 @@ test.describe("as an admin", () => {
     await page.getByRole("switch", { name: "Skills and plugins" }).click();
     const skills = page.locator('[data-extension="skills"]');
     await expect(skills).toHaveAttribute("data-on", "0");
-    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(11);
+    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(12);
     expect((await page.request.get("/plugins")).status()).toBe(404);
     expect((await page.request.get("/plugins/install.md")).status()).toBe(404);
     expect(await (await page.request.get("/llms.txt")).text()).not.toContain("plugins");
@@ -177,13 +177,72 @@ test.describe("as an admin", () => {
     await expect(body.locator("[data-okf-embed]")).toHaveCount(2);
   });
 
+  test("shares a vocabulary, leaves a bundle out of it, and takes it back", async ({
+    page,
+  }) => {
+    const shown = page.locator(".okf-hit h2");
+    await page.goto("/types/Routine");
+    await expect(shown).toHaveText(["Mow the lawn"]);
+    await expect(page.locator("[data-definition]")).toHaveCount(0);
+
+    await page.goto(EXTENSIONS);
+    await page.locator('[data-extension="vocabulary"]').getByRole("link").click();
+    await expect(page).toHaveURL(/\/settings\/vocabulary$/);
+    await accessible(page);
+    const save = page.getByRole("button", { name: "Save" });
+    await page
+      .getByLabel("Shared vocabulary")
+      .selectOption({ label: "Workshop Words (definitions: 2)" });
+    await save.click();
+    await expect(page.locator("[data-vocabulary-saved]")).toBeVisible();
+
+    // The other name finds the pages of both, under the definition.
+    await page.goto("/types/Routine");
+    await expect(page.locator("h1")).toContainText("Task");
+    await expect(shown.filter({ hasText: "Mow the lawn" })).toHaveCount(1);
+    await expect(shown.filter({ hasText: "Care for the lamp" })).toHaveCount(1);
+    const definition = page.locator('[data-definition="workshop-words"]');
+    await expect(definition).toContainText("A piece of work with an end.");
+    const text = definition.getByText("A task is done once its last step is done.");
+    await expect(text).toBeVisible();
+    await accessible(page);
+    await definition.locator("summary").click();
+    await expect(text).toBeHidden();
+
+    // The bundle and the type of a result lead on.
+    await page.goto("/tags/water");
+    await expect(page.locator("h1")).toContainText("lamp");
+    const hit = page.locator(".okf-hit").filter({ hasText: "Water the beds" });
+    await hit.getByRole("link", { name: "Garden Guide" }).click();
+    await expect(page).toHaveURL(/\/bundles\/garden-guide$/);
+    await page.goBack();
+    await hit.locator(".okf-hit__place a").nth(1).click();
+    await expect(page).toHaveURL(/\/types\/Task$/);
+
+    await page.goto("/settings/vocabulary");
+    await page.getByText("Leave bundles out").click();
+    await page.getByLabel("Garden Guide").check();
+    await save.click();
+    await expect(page.locator("[data-vocabulary-saved]")).toBeVisible();
+    await page.goto("/types/Routine");
+    await expect(shown).toHaveText(["Mow the lawn"]);
+
+    await page.goto("/settings/vocabulary");
+    await page.getByLabel("Garden Guide").uncheck();
+    await page.getByLabel("Shared vocabulary").selectOption("");
+    await save.click();
+    await expect(page.locator("[data-vocabulary-saved]")).toBeVisible();
+    await page.goto("/types/Routine");
+    await expect(shown).toHaveText(["Mow the lawn"]);
+  });
+
   test("switches the maps off and on again", async ({ page }) => {
     await page.goto(EXTENSIONS);
     await page.getByRole("switch", { name: "Maps", exact: true }).click();
     await expect(page.locator('[data-extension="maps"]')).toHaveAttribute("data-on", "0");
     await page.getByRole("switch", { name: "Maps", exact: true }).click();
     await expect(page.locator('[data-extension="maps"]')).toHaveAttribute("data-on", "1");
-    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(12);
+    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(13);
   });
 
   test("takes the stars and the favorites away while the ratings are off", async ({ page }) => {
@@ -358,7 +417,7 @@ test.describe("as an admin", () => {
     await page.goto(EXTENSIONS);
     const section = page.locator("#extensions");
     const maps = section.locator('[data-extension="maps"]');
-    await expect(section).toContainText("12 of 12 on");
+    await expect(section).toContainText("13 of 13 on");
     const text = maps.getByText("A page of the type OKF-Map");
     await expect(text).toBeHidden();
     await maps.getByRole("button", { name: "About Maps", exact: true }).click();

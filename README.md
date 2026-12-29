@@ -89,7 +89,8 @@ The folder [`manuals/`](manuals/) holds five OKF bundles.
 - Two specifications, the draft of the
   [OKF Structured Concept Profile](manuals/okf-structured-concept-profile/index.md)
   and the types of the [extensions of the viewer](manuals/okf-viewer-extensions/index.md),
-  `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard`.
+  `OKF-Map`, `OKF-Skill`, `OKF-Plugin`, `OKF-Hazard`, `OKF-Typedef` and
+  `OKF-Tagdef`.
 
 Licensed under the Apache License 2.0. See [LICENSE](LICENSE) and
 [NOTICE](NOTICE).

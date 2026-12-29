@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-29
+* **Update**: the [checklist of OKF](reference/okf-checklist.md) and the skill [Check an OKF bundle](skills/check-okf-bundle.md) know the definitions of types and tags, `OKF-Typedef` and `OKF-Tagdef`.
+
 ## 2026-12-26
 * **Update**: the [checklist of OKF](reference/okf-checklist.md) and [The forms of a page](reference/page-forms.md) follow the new rule for maps, in which all lists of the page count.
 

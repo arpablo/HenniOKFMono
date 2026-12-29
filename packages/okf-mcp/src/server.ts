@@ -57,6 +57,7 @@ import {
 import { normalizeTag, tagCloud } from "@okfmono/okf-index/tags";
 import { recentPages } from "@okfmono/okf-index/recent";
 import { typeCounts } from "@okfmono/okf-index/type-pages";
+import { type Definition, vocabulary as definedTerms } from "@okfmono/okf-index/vocabulary";
 import { type McpCaller, type McpComments, registerCommentTools } from "./comments.ts";
 import { readImage, shownImages } from "./images.ts";
 import { noSection, pageSections, sectionNamed } from "./sections.ts";
@@ -221,12 +222,13 @@ function byCount<T extends { count: number }>(list: T[]): T[] {
   return [...list].sort((a, b) => b.count - a.count);
 }
 
-/** Whether a page carries every tag of `wanted`, which is written as `normalizeTag()` writes it. */
-function hasTags(tags: readonly string[] | undefined, wanted: readonly string[]): boolean {
-  if (wanted.length === 0) return true;
-  const own = new Set((tags ?? []).map(normalizeTag));
-  return wanted.every((t) => own.has(t));
-}
+/** What a type or tag means, for an agent: the page of its definition can be read with read_page. */
+const meaning = (d: Definition | undefined) =>
+  d && {
+    description: d.description,
+    aliases: d.aliases,
+    definedIn: { bundle: d.bundle, route: d.route },
+  };
 
 /**
  * Builds the server: tools, the resource of a page, and the skills; the
@@ -250,6 +252,8 @@ export async function createOkfMcpServer(
     const some = allowed();
     return some === null || some.has(slug);
   };
+  // A definition is named only while its bundle is served.
+  const known = (d: Definition | undefined) => (d && visible(d.bundle) ? d : undefined);
   const bundleOf = (slug: string) => (visible(slug) ? getBundle(slug) : null);
   const readOnly = { readOnlyHint: true, openWorldHint: false } as const;
   // Beside the address of the resource (`uri`), which only an MCP client can open.
@@ -322,10 +326,14 @@ export async function createOkfMcpServer(
     const bundles = listBundles()
       .filter((b) => visible(b.slug))
       .map((b) => b.slug);
-    const types = byCount(typeCounts(filter) ?? []).map((t) => `${t.type} (${t.count})`);
+    const also = (d: Definition | undefined) =>
+      d && d.aliases.length > 0 ? `, also ${d.aliases.join(" or ")}` : "";
+    const types = byCount(typeCounts(filter) ?? []).map(
+      (t) => `${t.type}${also(known(t.definition))} (${t.count})`,
+    );
     const tags = (tagCloud(filter) ?? [])
       .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag))
-      .map((t) => `${t.tag} (${t.count})`);
+      .map((t) => `${t.tag}${also(known(t.definition))} (${t.count})`);
     return [
       bundles.length
         ? `Bundles: ${names(bundles, VOCABULARY_LIMITS.bundles, "list_bundles")}.`
@@ -349,14 +357,27 @@ export async function createOkfMcpServer(
     const shown: { page: PageRow; bundle: BundleRow }[] = [];
     let total = 0;
     const at = now();
+    // An alias of the vocabulary stands for the type or tag it is another name of.
+    const terms = definedTerms();
+    const scope = { bundle: filter.bundle, bundles: allowed() };
+    const type = filter.type ? terms.asked("type", filter.type, scope) : null;
+    const tags = filter.tags.map((t) => terms.asked("tag", t, scope));
+    const carries = (bundle: string, own: readonly string[]) => {
+      if (tags.length === 0) return true;
+      const names = new Set(own.map((t) => terms.nameOf("tag", t, bundle)));
+      return tags.every((t) => names.has(t));
+    };
     const bundles = listBundles()
       .filter((b) => visible(b.slug) && (!filter.bundle || b.slug === filter.bundle))
       .sort((a, b) => a.title.localeCompare(b.title));
     for (const b of bundles) {
       const pages = listPageBriefs(b.slug).filter(
         (p) =>
-          (!filter.type || (p.kind === "concept" && p.type === filter.type)) &&
-          hasTags(p.tags, filter.tags) &&
+          (!type ||
+            (p.kind === "concept" &&
+              p.type !== null &&
+              terms.nameOf("type", p.type, b.slug) === type)) &&
+          carries(b.slug, p.tags ?? []) &&
           (!filter.current ||
             (p.statusEffective !== "deprecated" && p.statusEffective !== "unknown")),
       );
@@ -406,12 +427,17 @@ export async function createOkfMcpServer(
       inputSchema: z.object({
         query: z.string().min(2).max(200).optional().describe("The words to find."),
         bundle: z.string().optional().describe("Only this bundle, by its slug."),
-        type: z.string().optional().describe("Only concepts of this type."),
+        type: z
+          .string()
+          .optional()
+          .describe("Only concepts of this type; an alias stands for its type."),
         tags: z
           .array(z.string().min(1).max(100))
           .max(10)
           .optional()
-          .describe("Only pages that carry every one of these tags."),
+          .describe(
+            "Only pages that carry every one of these tags; an alias stands for its tag.",
+          ),
         current: z
           .boolean()
           .optional()
@@ -806,7 +832,7 @@ export async function createOkfMcpServer(
     {
       title: "Overview of a bundle",
       description:
-        "A map of one bundle: title, description, OKF version, profile, the number of pages and concepts, the types of its concepts and its tags with their counts, the number of findings per severity and whether it conforms with OKF, the number of maps and hazards, and its folders and pages in reading order with depth and route.",
+        "A map of one bundle: title, description, OKF version, profile, the number of pages and concepts, the types of its concepts and its tags with their counts, each with its meaning, its aliases and the page that defines it where the vocabulary knows it, the number of findings per severity and whether it conforms with OKF, the number of maps and hazards, and its folders and pages in reading order with depth and route.",
       inputSchema: z.object({ bundle: z.string().describe("The slug of the bundle.") }),
       annotations: readOnly,
     },
@@ -834,10 +860,13 @@ export async function createOkfMcpServer(
           : null,
         pages: b.concepts + b.otherPages,
         concepts: b.concepts,
-        types: byCount(typeCounts({ bundle }) ?? []),
-        tags: (tagCloud({ bundle }) ?? []).sort(
-          (x, y) => y.count - x.count || x.tag.localeCompare(y.tag),
-        ),
+        types: byCount(typeCounts({ bundle }) ?? []).map(({ definition, ...t }) => ({
+          ...t,
+          ...meaning(known(definition)),
+        })),
+        tags: (tagCloud({ bundle }) ?? [])
+          .sort((x, y) => y.count - x.count || x.tag.localeCompare(y.tag))
+          .map(({ definition, ...t }) => ({ ...t, ...meaning(known(definition)) })),
         conformant: conformance(findings).conformant,
         findings: countBySeverity(findings),
         maps: extensionOn("maps") ? bundleMaps(bundle).length : null,

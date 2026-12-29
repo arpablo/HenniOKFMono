@@ -82,6 +82,8 @@ reports the errors of `parseSourceList()`.
 | `hazard-level` | warning | OKF-Hazard |  | Hazard without a level |
 | `hazard-image` | warning | OKF-Hazard |  | Hazard image not found |
 | `hazard-block` | info | OKF-Hazard |  | Hazard block with an unknown key |
+| `vocabulary-aliases` | warning | OKF-Typedef |  | Aliases that are no list of names |
+| `vocabulary-duplicate` | warning | OKF-Typedef |  | Type or tag defined twice |
 | `embed-inline` | warning | Embeds |  | Embed in running text |
 | `embed-target` | warning | Embeds |  | Embed leads to no concept |
 | `embed-section` | warning | Embeds |  | Embedded section not found |

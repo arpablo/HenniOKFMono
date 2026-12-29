@@ -24,8 +24,9 @@ test.describe("the start page", () => {
     await expect(folders.getByRole("link", { name: /Garden/ })).toContainText("1 bundle");
     await expect(folders.getByRole("link", { name: /Machines/ })).toContainText("1 folder");
     const bundles = page.getByRole("list", { name: "Bundles" });
-    await expect(bundles.getByRole("listitem")).toHaveCount(1);
+    await expect(bundles.getByRole("listitem")).toHaveCount(2);
     await expect(bundles.getByRole("link", { name: /Acme Retail/ })).toBeVisible();
+    await expect(bundles.getByRole("link", { name: /Workshop Words/ })).toBeVisible();
     await accessible(page);
   });
 
@@ -627,7 +628,7 @@ test.describe("about the library", () => {
     // A guest cannot read the sources anew.
     await expect(page.getByRole("button", { name: "Read now" })).toHaveCount(0);
     const table = page.getByRole("table", { name: "The bundles" });
-    await expect(table.getByRole("row")).toHaveCount(5);
+    await expect(table.getByRole("row")).toHaveCount(6);
     await expect(page.getByText('The folder "Bad Id" is invalid')).toBeVisible();
     // It might be a hidden one: only an admin learns of it.
     await expect(page.locator("body")).not.toContainText("no-such-bundle");
