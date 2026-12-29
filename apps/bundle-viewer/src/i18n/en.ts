@@ -194,6 +194,7 @@ export const en = {
       "svg-images": "Pictures inside SVG files",
       reader: "Reader for maps",
       "bundle-layout": "Bundles bring their layout",
+      "page-turn": "Page-turning effects",
     },
     texts: {
       maps: "A page of the type OKF-Map gives the pages of its bundle another order than the folders. The viewer offers it as a table of contents.",
@@ -214,6 +215,8 @@ export const en = {
         'Shows a whole map as one text whose concepts open and close in place, opened with the link "Read as one text". It needs the extension Maps.',
       "bundle-layout":
         "A bundle can name the layout it wants to be shown in, with the key x-okf-viewer-layout in its root index.md. It then comes before the layout of its folder and before the one a visitor chose. A bundle names only one of the layouts of this viewer and brings none along; one the viewer does not have is ignored. While this is off, every such key is ignored.",
+      "page-turn":
+        "Previous and Next turn the page like the leaf of a book, and in the reader for maps a concept unfolds when it opens. While this is off, both change at once. For a visitor whose system asks for reduced motion they always do.",
     },
   },
   setup: {

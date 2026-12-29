@@ -50,6 +50,7 @@ import {
 import { GraphIcon } from "@okfmono/okf-react/icons";
 import { PagePanelButton, PagePanelLink } from "@okfmono/okf-react/page-panel";
 import { PageHead } from "@okfmono/okf-react/page-head";
+import { PageTurn } from "@okfmono/okf-react/page-turn";
 import { PageCommentButton } from "@okfmono/okf-react/comment-mode";
 import { PageTags } from "@okfmono/okf-react/tags";
 import { ReadingLayout } from "@okfmono/okf-react/reading-layout";
@@ -412,162 +413,166 @@ export function ReadingPage({
   );
 
   return (
-    <ReadingLayout
-      {...frame}
-      panel={{ details, graph, relationships, technical, labels: r.panel }}
-    >
-      <article
-        className={`okf-page okf-page--${page.kind} mx-auto max-w-okf-prose`}
-        data-page={page.pageId}
+    <PageTurn still={!featureActive("page-turn")}>
+      <ReadingLayout
+        {...frame}
+        panel={{ details, graph, relationships, technical, labels: r.panel }}
       >
-        <PageHead
-          above={
-            <Breadcrumbs
-              navigation={nav}
-              place={[
-                { title: t.libraryHome.library, href: "/" },
-                ...(folders[0] ?? []).map((f) => ({
-                  title: f.name,
-                  href: folderAddress(f.id),
-                  folder: true,
-                })),
-              ]}
-              t={t}
-            />
-          }
-          title={page.title}
-          labels={r.head}
+        <article
+          className={`okf-page okf-page--${page.kind} mx-auto max-w-okf-prose`}
+          data-page={page.pageId}
         >
-          {/* What the page is and its tags, in one row under the title. */}
-          <PageTags
-            tags={concept ? page.tags : []}
-            href={(tag) => tagAddress(tag, slug)}
-            type={
-              label
-                ? {
-                    name: label,
-                    href: concept && page.type ? typeAddress(page.type, slug) : undefined,
-                  }
-                : null
-            }
-            t={t}
-          />
-          <div className="accent-rule mt-3" aria-hidden />
-          {/* The box of a hazard begins with the same sentence. */}
-          {page.description && !isHazard && (
-            <p className="mt-4 text-xl leading-relaxed text-okf-text">{page.description}</p>
-          )}
-          {/* Every action of the page in one row: trust, the
-          comment on the whole page, the details, in a map its reader,
-          and the view of the embeds. */}
-          <div className="okf-page-head__actions">
-            {trust && (
-              <Badges
-                trust={trust.trust}
-                lifecycle={trust.lifecycle}
-                showTier={bundle.usesTrust}
+          <PageHead
+            above={
+              <Breadcrumbs
+                navigation={nav}
+                place={[
+                  { title: t.libraryHome.library, href: "/" },
+                  ...(folders[0] ?? []).map((f) => ({
+                    title: f.name,
+                    href: folderAddress(f.id),
+                    folder: true,
+                  })),
+                ]}
                 t={t}
               />
-            )}
-            <PageCommentButton
-              concept={concept}
-              className="okf-page-panel-button okf-page-comments"
-              t={{ comments: t.comments }}
+            }
+            title={page.title}
+            labels={r.head}
+          >
+            {/* What the page is and its tags, in one row under the title. */}
+            <PageTags
+              tags={concept ? page.tags : []}
+              href={(tag) => tagAddress(tag, slug)}
+              type={
+                label
+                  ? {
+                      name: label,
+                      href: concept && page.type ? typeAddress(page.type, slug) : undefined,
+                    }
+                  : null
+              }
+              t={t}
             />
-            <PagePanelButton
-              label={r.panel.open}
-              counts={r.panel}
-              className="okf-page-panel-button max-lg:hidden"
-            />
-            {inReader && (
-              <Link href={inReader} className="okf-page-panel-button">
-                {t.reader.open}
-              </Link>
+            <div className="accent-rule mt-3" aria-hidden />
+            {/* The box of a hazard begins with the same sentence. */}
+            {page.description && !isHazard && (
+              <p className="mt-4 text-xl leading-relaxed text-okf-text">{page.description}</p>
             )}
-            {(embedded.length > 0 || hazards.embeds) && embeds?.action && (
-              <EmbedViewSwitch view={embeds.view} action={embeds.action} labels={r.embeds} />
-            )}
-          </div>
-        </PageHead>
-        {trust && <StaleNotice staleness={trust.staleness} locale={locale} t={t} />}
-        {page.scp && copies && (
-          <NewerRevisionNotice scp={page.scp} newer={copies.newer} href={placeHref} t={t} />
-        )}
-        {onPage > 0 && (
-          <p className="mt-3 text-sm" data-page-findings={onPage}>
-            <Link
-              href={findingsAddress(slug, {}, findingSectionId(page.file))}
-              className="text-okf-muted hover:text-okf-accent hover:underline"
-            >
-              {format(t.bundleFindings.onPage, { n: onPage })}
-            </Link>
-          </p>
-        )}
-        {asPlugin && (
-          <p className="mt-3 text-sm" data-page-plugin>
-            <Link
-              href={pluginsAddress(slug)}
-              className="text-okf-muted hover:text-okf-accent hover:underline"
-            >
-              {page.extension === "plugin" ? t.plugins.onPlugin : t.plugins.onSkill}
-            </Link>
-          </p>
-        )}
-        {deprecated && <DeprecatedBanner superseded={page.superseded} lookup={lookup} t={t} />}
-        <PageHazards hazards={hazards.above} reading={reading} t={t} />
-        <div className="okf-body mt-8">
-          {source ? (
-            <div className="okf-content prose max-w-none" data-comment-body>
-              {isHazard ? (
-                <HazardBox
-                  level={page.hazard?.level ?? null}
-                  title={null}
-                  sign={page.hazard?.sign ? mediaView(view, page.hazard.sign) : null}
-                  symbol={page.hazard?.symbol ? mediaView(view, page.hazard.symbol) : null}
-                  labels={t.reading.hazards}
-                >
-                  <OkfMarkdown text={source.body} context={context} />
-                </HazardBox>
-              ) : (
-                <OkfMarkdown text={source.body} context={context} />
+            {/* Every action of the page in one row: trust, the
+          comment on the whole page, the details, in a map its reader,
+          and the view of the embeds. */}
+            <div className="okf-page-head__actions">
+              {trust && (
+                <Badges
+                  trust={trust.trust}
+                  lifecycle={trust.lifecycle}
+                  showTier={bundle.usesTrust}
+                  t={t}
+                />
+              )}
+              <PageCommentButton
+                concept={concept}
+                className="okf-page-panel-button okf-page-comments"
+                t={{ comments: t.comments }}
+              />
+              <PagePanelButton
+                label={r.panel.open}
+                counts={r.panel}
+                className="okf-page-panel-button max-lg:hidden"
+              />
+              {inReader && (
+                <Link href={inReader} className="okf-page-panel-button">
+                  {t.reader.open}
+                </Link>
+              )}
+              {(embedded.length > 0 || hazards.embeds) && embeds?.action && (
+                <EmbedViewSwitch view={embeds.view} action={embeds.action} labels={r.embeds} />
               )}
             </div>
-          ) : (
-            <div role="alert" className="okf-unreadable">
-              <p className="font-semibold text-okf-ink">{t.reading.unreadable}</p>
-              <p className="mt-1">{t.reading.unreadableText}</p>
-            </div>
+          </PageHead>
+          {trust && <StaleNotice staleness={trust.staleness} locale={locale} t={t} />}
+          {page.scp && copies && (
+            <NewerRevisionNotice scp={page.scp} newer={copies.newer} href={placeHref} t={t} />
           )}
-        </div>
-        {hazardOf.length > 0 && (
-          <section className="mt-10" data-hazard-of>
-            <h2 className="text-lg font-medium text-okf-ink">{t.hazards.appliesTo}</h2>
-            <ul className="mt-3 list-disc space-y-1 pl-5">
-              {hazardOf.map((c) => (
-                <li key={`${c.bundle}/${c.pageId}`}>
-                  <Link href={placeHref(c)} className="okf-link">
-                    {c.title}
-                  </Link>
-                  {c.bundle !== slug && (
-                    <span className="text-okf-muted">
-                      {" "}
-                      {format(t.concept.inBundle, {
-                        bundle: getBundle(c.bundle)?.title ?? c.bundle,
-                      })}
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-        <RelatedPages
-          pages={related.map((p) => ({ ...p, href: inMap.get(p.href) ?? p.href }))}
-          t={t}
-        />
-        <PageNeighbours navigation={nav} t={t} />
-        {comments}
-      </article>
-    </ReadingLayout>
+          {onPage > 0 && (
+            <p className="mt-3 text-sm" data-page-findings={onPage}>
+              <Link
+                href={findingsAddress(slug, {}, findingSectionId(page.file))}
+                className="text-okf-muted hover:text-okf-accent hover:underline"
+              >
+                {format(t.bundleFindings.onPage, { n: onPage })}
+              </Link>
+            </p>
+          )}
+          {asPlugin && (
+            <p className="mt-3 text-sm" data-page-plugin>
+              <Link
+                href={pluginsAddress(slug)}
+                className="text-okf-muted hover:text-okf-accent hover:underline"
+              >
+                {page.extension === "plugin" ? t.plugins.onPlugin : t.plugins.onSkill}
+              </Link>
+            </p>
+          )}
+          {deprecated && (
+            <DeprecatedBanner superseded={page.superseded} lookup={lookup} t={t} />
+          )}
+          <PageHazards hazards={hazards.above} reading={reading} t={t} />
+          <div className="okf-body mt-8">
+            {source ? (
+              <div className="okf-content prose max-w-none" data-comment-body>
+                {isHazard ? (
+                  <HazardBox
+                    level={page.hazard?.level ?? null}
+                    title={null}
+                    sign={page.hazard?.sign ? mediaView(view, page.hazard.sign) : null}
+                    symbol={page.hazard?.symbol ? mediaView(view, page.hazard.symbol) : null}
+                    labels={t.reading.hazards}
+                  >
+                    <OkfMarkdown text={source.body} context={context} />
+                  </HazardBox>
+                ) : (
+                  <OkfMarkdown text={source.body} context={context} />
+                )}
+              </div>
+            ) : (
+              <div role="alert" className="okf-unreadable">
+                <p className="font-semibold text-okf-ink">{t.reading.unreadable}</p>
+                <p className="mt-1">{t.reading.unreadableText}</p>
+              </div>
+            )}
+          </div>
+          {hazardOf.length > 0 && (
+            <section className="mt-10" data-hazard-of>
+              <h2 className="text-lg font-medium text-okf-ink">{t.hazards.appliesTo}</h2>
+              <ul className="mt-3 list-disc space-y-1 pl-5">
+                {hazardOf.map((c) => (
+                  <li key={`${c.bundle}/${c.pageId}`}>
+                    <Link href={placeHref(c)} className="okf-link">
+                      {c.title}
+                    </Link>
+                    {c.bundle !== slug && (
+                      <span className="text-okf-muted">
+                        {" "}
+                        {format(t.concept.inBundle, {
+                          bundle: getBundle(c.bundle)?.title ?? c.bundle,
+                        })}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          <RelatedPages
+            pages={related.map((p) => ({ ...p, href: inMap.get(p.href) ?? p.href }))}
+            t={t}
+          />
+          <PageNeighbours navigation={nav} t={t} />
+          {comments}
+        </article>
+      </ReadingLayout>
+    </PageTurn>
   );
 }

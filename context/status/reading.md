@@ -4,6 +4,15 @@ What exists and since when, on the reading page, its panel and bars, tags, types
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-29: pages turn and concepts unfold
+
+Previous and Next turn the page like a leaf (`PageTurn` and `TurnLink`, on
+the view transitions of React), and `Unfold` swings a concept of the reader
+open (decision 181, determination LY). The feature `page-turn` switches both
+(decision 182). Tested in
+`apps/bundle-viewer/e2e/page-turn.spec.ts`, looked at in all five layouts,
+in Chromium only, not in Safari.
+
 ## 2026-12-28: the head of a page stays
 
 `PageHead` of `@okfmono/okf-react` holds the breadcrumb, title, tags,

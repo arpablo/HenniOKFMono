@@ -142,6 +142,11 @@ On 2026-12-06:
 176. **The head of a page stays** (2026-12-28): the breadcrumb, title, tags,
     description and actions of a concept, and of the reader of a map, do not
     scroll away. The reader folds them when more room is needed.
+181. **Pages turn like leaves** (2026-12-29). The user wants to see a page
+    turn when paging back and forward, and in the reader for maps the part
+    that opens unfold. Determination LY.
+182. **The page-turning effects have a switch** (2026-12-29). The user wants
+    to switch them on and off in the configuration. Determination LY.
 
 ## Determined by Claude, confirmed
 
@@ -426,3 +431,13 @@ On 2026-12-08, confirmed with decision 47:
   hazards scroll with the text. In the reader the button that opens all
   concepts moved into the head. The keys for a page and the space bar go by
   the visible text, since the browser would skip lines behind the head.
+- **LY. When a page turns and a concept unfolds** (decision 181,
+  2026-12-29, unconfirmed). Only Previous and Next turn the leaf, forward
+  over its left edge and back the same way. The contents, the search, links
+  in the text and the buttons of the browser change the page at once. The
+  header, the contents and the panel stay where they are. A concept unfolds
+  from its heading and folds again when closed. One that a link leads to, or
+  that was open before, stands open at once, so that its place does not move.
+  With reduced motion nothing moves. One switch in Viewer Configuration, the
+  feature `page-turn`, holds for both effects and is on by default (decision
+  182).

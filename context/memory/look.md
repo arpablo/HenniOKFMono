@@ -91,3 +91,14 @@ first heading can scroll into the upper third of the screen.
   in the accessible name of each result.
 - The welcome cookie fixture is scoped to localhost. A test server on a
   different host needs a matching cookie domain in its test copy.
+
+## A page that turns (2026-12-29)
+
+- **React names only the outermost elements of a view that enters or
+  leaves.** The page inside gets its own name from the style sheet, while
+  `:active-view-transition-type()` holds. The old and the new page need two
+  names, or the browser moves one picture from the old place to the new
+  one. `TurnLink` marks the old page with `data-leaves` for that.
+- **A tall page turns evenly only with the perspective on
+  `::view-transition`.** `perspective()` on the picture itself would take
+  its vanishing point from the middle of the whole page.

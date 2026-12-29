@@ -3,7 +3,7 @@ type: Guide
 title: Maps
 description: Reading a bundle along a path of its own, such as the first cup of espresso.
 tags: [maps, extensions]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T11:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T10:30:00Z" }
 ---
 
 # Another way through a bundle
@@ -35,7 +35,8 @@ start page leads to the folders and to every map.
 # A map as one text
 
 The **reader** shows a whole map on one page. Its outline fills the page, and
-every concept opens and closes in its place when you click its title. **Open
+every concept unfolds in its place when you click its title, and folds again
+with the next click. **Open
 all** turns the map into one long text, and **Close all** leads back to the
 outline.
 

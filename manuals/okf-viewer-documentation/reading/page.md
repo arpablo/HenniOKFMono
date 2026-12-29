@@ -3,7 +3,7 @@ type: Guide
 title: A page and its details
 description: The contents, the head and the text of a page, the panel Page details, and reading on a phone.
 tags: [reading, page-details, phone]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T11:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T10:30:00Z" }
 ---
 
 # What stands where
@@ -32,6 +32,9 @@ Here is where you spend most of your time.
   [semantic search](../running/semantic-search.md) and a page is close
   enough. The admin can also [switch them off](../running/extensions.md).
 - At the end, **Previous** and **Next** follow the order of the contents.
+  The page turns like the leaf of a book. It changes at once when your
+  system asks for reduced motion, in a browser that cannot show it,
+  or when the admin has [switched the effect off](../running/extensions.md).
 - Images open large with a click, and Escape closes them. A small icon in
   a sentence stays as it is.
 

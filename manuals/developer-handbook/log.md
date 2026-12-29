@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 * **Update**: a layout has two more places for pictures, `welcome-maps` and `welcome-converters`, for two new chapters of the welcome page. [All keys, places and rules](layouts/reference.md) names them.
+* **Update**: [Reading a page](interface/reading.md) describes `PageTurn`, `TurnLink` and `Unfold`.
 
 ## 2026-12-28
 * **Create**: the handbook brings together four bundles that are gone now, Enhance OKF Viewer, UI components of the OKF Viewer, Build your own OKF app, and the part for developers of Connect Your Knowledge Sources. Its part for admins is in the bundle OKF Viewer Documentation. Every page has a new address.

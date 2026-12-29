@@ -138,7 +138,7 @@ The user need not know any setting. So:
 
 ## What it can do
 
-7. **"Which of these extras do you want?"** All ten are on by default. The
+7. **"Which of these extras do you want?"** All eleven are on by default. The
    admin can switch each one later in the browser. Read out the second
    column, not the name.
 
@@ -154,6 +154,7 @@ The user need not know any setting. So:
    | \`svg-images\` | the photo inside an SVG drawing also when the file is opened on its own. Off is stricter, for bundles from people you do not know |
    | \`reader\` | a whole map as one text whose concepts open and close in place. It needs \`maps\` |
    | \`bundle-layout\` | a bundle may name the look it is shown in, in place of the one you choose in question 10 |
+   | \`page-turn\` | the page turns like the leaf of a book with previous and next, and a concept in the reader unfolds |
 
 8. **"Should the search also find pages that say the same in other words or
    in another language?"** Default: no. It fetches a model of about 135 MB

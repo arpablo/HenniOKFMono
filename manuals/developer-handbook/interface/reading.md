@@ -3,7 +3,7 @@ type: Reference
 title: Reading a page
 description: "The components that show a page of a bundle. The reading view with its contents and drawer, the panel of a page, the Markdown renderer, the navigation, the head of a page, embeds, safety messages and the image viewer."
 tags: [components, reading, markdown, navigation, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T11:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T10:30:00Z" }
 ---
 
 # The frame of the reading view
@@ -125,6 +125,18 @@ All four come from `navigation.tsx`. `RelatedPages` takes a list of
 | `PageNeighbours` | previous and next page in the order of the outline, with the number of the page | `navigation`, `t` |
 | `RelatedPages` | up to a few pages close in meaning, each with its title and description, and its path where two share a title. Nothing without pages. | `pages`, `t` |
 | `TableOfContents` | the contents of a bundle, the current page marked with `aria-current` | `sections`, `t` |
+
+**`PageTurn`** (`page-turn.tsx`, client) makes the page turn like a leaf when
+a reader follows `PageNeighbours`. It stands around the whole view of a
+page, with no element between it and the route, and the page inside has the
+class `okf-page`. The links are `TurnLink` with a `direction`. How the leaf
+turns stands in `styles.css`. With `still`, or
+without `PageTurn`, the links work as any other.
+
+**`Unfold`** (`unfold.tsx`, client) shows its children while `open` is true.
+They swing open from their upper edge and fold again before they leave the
+page. With `still` they open and close at once. Both components leave the
+movement out for a reader who asked for reduced motion.
 
 # The head and the details of a page
 
