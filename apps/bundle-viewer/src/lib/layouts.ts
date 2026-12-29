@@ -48,9 +48,11 @@ export const LAYOUT_PLACES = {
   "welcome-start": {},
   /** The chapters of the welcome page and its end. */
   "welcome-read": { described: true },
+  "welcome-maps": { described: true },
   "welcome-trust": { described: true },
   "welcome-find": { described: true },
   "welcome-sources": { described: true },
+  "welcome-converters": { described: true },
   "welcome-agents": { described: true },
   "welcome-layout": { described: true },
   "welcome-end": { described: true },

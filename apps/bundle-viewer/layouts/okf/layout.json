@@ -101,6 +101,13 @@
         "de": "Ein Lesepult mit einem aufgeschlagenen Bündel Seiten"
       }
     },
+    "welcome-maps": {
+      "file": "maps.webp",
+      "alt": {
+        "en": "A walnut board with a winding groove, a steel ball rolls along it from card to card",
+        "de": "Ein Brett aus Walnuss mit einer gewundenen Rille, darin rollt eine Stahlkugel von Karte zu Karte"
+      }
+    },
     "welcome-trust": {
       "file": "trust.webp",
       "alt": {
@@ -120,6 +127,13 @@
       "alt": {
         "en": "Joined steel pipes with a valve",
         "de": "Verbundene Rohre aus Stahl mit einem Ventil"
+      }
+    },
+    "welcome-converters": {
+      "file": "converters.webp",
+      "alt": {
+        "en": "A steel press with a crank turns loose sheets into a bundle with a band",
+        "de": "Eine Presse aus Stahl mit Kurbel macht aus losen Blättern ein Bündel mit Band"
       }
     },
     "welcome-agents": {

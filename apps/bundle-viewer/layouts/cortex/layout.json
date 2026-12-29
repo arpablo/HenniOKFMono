@@ -123,6 +123,13 @@
         "de": "Ein Gehirn in Koralle und Creme schwebt über einem aufgeschlagenen Buch auf einem Stufenpodest"
       }
     },
+    "welcome-maps": {
+      "file": "maps.webp",
+      "alt": {
+        "en": "A coral path leads over four open books up a stepped pedestal to a small flag",
+        "de": "Ein Weg in Koralle führt über vier aufgeschlagene Bücher ein Stufenpodest hinauf zu einer kleinen Fahne"
+      }
+    },
     "welcome-trust": {
       "file": "trust.webp",
       "alt": {
@@ -142,6 +149,13 @@
       "alt": {
         "en": "Books, a box of drawers and a cube on blocks, joined by tubes with a round hub",
         "de": "Bücher, ein Kasten mit Schubladen und ein Würfel auf Sockeln, durch Schläuche mit einer runden Mitte verbunden"
+      }
+    },
+    "welcome-converters": {
+      "file": "converters.webp",
+      "alt": {
+        "en": "Loose sheets fly into a small cream machine, a coral book comes out of it",
+        "de": "Lose Blätter fliegen in eine kleine cremefarbene Maschine, heraus kommt ein Buch in Koralle"
       }
     },
     "welcome-agents": {

@@ -421,7 +421,7 @@ export const de: Texts = {
     toApp: "Bibliothek öffnen",
     tour: "Rundgang",
     toInstall: "Installieren",
-    band: "OKF-Bundles|Vertrauensstufen|Herkunft|Volltextsuche|Ordner|Git-Quellen|Tag-Wolke|Graph|Kommentare|MCP|Passkeys|Stilvarianten",
+    band: "OKF-Bundles|Vertrauensstufen|Herkunft|Volltextsuche|Ordner|Git-Quellen|Tag-Wolke|Graph|Maps|Obsidian|CSV|Kommentare|MCP|Passkeys|Layouts",
     rolesTitle: "Wo fängst du an?",
     rolesText: "Wähl, was zu dir passt. Du siehst, was du tun kannst und wo es losgeht.",
     rolesLegend: "Ich bin",
@@ -437,7 +437,7 @@ export const de: Texts = {
         name: "Admin",
         title: "Du betreibst die Instanz für alle",
         tasks:
-          "Trag die Quellen ein: Verzeichnisse, Zip-Dateien und Git-Repositorys|Sortier die Bundles in Ordner und leg die Konten an|Wähl das Aussehen für alle und behalt den Status im Blick",
+          "Trag die Quellen ein: Git-Repositorys, Webdienste, Verzeichnisse und Zip-Dateien|Sortier die Bundles in Ordner und leg die Konten an|Wähl das Aussehen für alle und behalt den Status im Blick",
       },
       agent: {
         name: "KI-Agent",
@@ -446,21 +446,27 @@ export const de: Texts = {
           "Verbinde dich mit dem MCP-Endpunkt und dem API-Schlüssel deines Kontos|Such, lies eine Seite mit ihrer Vertrauensstufe und folge ihren Verweisen|Hinterlass einen Kommentar, wo etwas nicht stimmt, immer unter deinem eigenen Namen",
       },
     },
-    chaptersTitle: "Sechs Gründe, reinzuschauen",
+    chaptersTitle: "Acht Gründe, reinzuschauen",
     chaptersText: "Scroll weiter. Jeder braucht nur ein paar Zeilen.",
     where: "Wo",
     chapters: {
       read: {
         roof: "Lesen",
         title: "Markdown rein, Website raus",
-        text: "Zeig dem Viewer einen Ordner mit Markdown-Seiten im Open Knowledge Format, und du bekommst eine Website: links der Inhalt, in der Mitte die Seite, am Ende der Weg zur vorigen und zur nächsten Seite. Das Feld Über die Seite zeigt ihre Angaben und ihre Nachbarn im Graphen.",
+        text: "Zeig dem Viewer einen Ordner mit Markdown-Seiten im Open Knowledge Format, und du bekommst eine Website: links der Inhalt, in der Mitte die Seite, am Ende der Weg zur vorigen und zur nächsten Seite. Der Titel bleibt beim Scrollen im Blick. Die Seitendetails sagen, woher die Seite kommt und welche Seiten auf sie verweisen.",
         where: "Startseite|Bundles|Jede Seite",
+      },
+      maps: {
+        roof: "Maps",
+        title: "Ein Bundle, viele Wege",
+        text: "Eine Map ist ein Weg durch ein Bundle, etwa für den ersten Tag mit einer neuen Maschine. Folge ihr Seite für Seite, oder öffne den Reader: Er macht aus der ganzen Map einen Text, dessen Seiten sich an Ort und Stelle auf- und zuklappen lassen. Ein Admin kann eine Map oben auf die Startseite setzen.",
+        where: "Startseite eines Bundles|Unter dem Titel|Startseite",
       },
       trust: {
         roof: "Vertrauen",
         title: "Wer hat diese Seite geprüft?",
         text: "Eine Seite in OKF kann sagen, wer sie geschrieben und wer sie geprüft hat. Der Viewer macht daraus ein Abzeichen unter dem Titel: von Menschen geprüft, maschinell bestätigt oder ungeprüft. Es zählt nur eine Prüfung nach der letzten Änderung. Der Viewer versteckt deswegen nie eine Seite; er sorgt nur dafür, dass du es siehst.",
-        where: "Unter jedem Titel|Über die Seite|Suchfilter",
+        where: "Unter jedem Titel|Seitendetails|Suchfilter",
       },
       find: {
         roof: "Finden",
@@ -471,8 +477,14 @@ export const de: Texts = {
       sources: {
         roof: "Quellen",
         title: "Direkt aus Git",
-        text: "Bundles kommen aus einem Verzeichnis, einer Zip-Datei oder einem Git-Repository, auch einem privaten. Der Viewer schaut jede Minute nach Änderungen und hält seinen Index von selbst aktuell. Der Token eines privaten Repositorys kommt nie in den Browser.",
+        text: "Bundles kommen aus einem Git-Repository, auch einem privaten, von einem Webdienst, aus einem Verzeichnis oder einer Zip-Datei. Der Viewer schaut jede Minute nach Änderungen und hält seinen Index von selbst aktuell. Der Token eines privaten Repositorys kommt nie in den Browser.",
         where: "Einstellungen|Quellen|Ordner",
+      },
+      converters: {
+        roof: "Obsidian und CSV",
+        title: "Bring mit, was du schon hast",
+        text: "Deine Notizen liegen in Obsidian, deine Liste in einer Tabelle? Zwei Konverter machen aus einem Vault oder einer CSV-Datei ein Bundle: Jede Notiz und jede Zeile wird eine Seite. Sie laufen neben dem Viewer und geben Änderungen weiter, oder sie schreiben das Bundle in ein Git-Repository. Deine Notizen bleiben, wie sie sind.",
+        where: "Einstellungen|Quellen",
       },
       agents: {
         roof: "Agenten",
@@ -483,8 +495,8 @@ export const de: Texts = {
       layout: {
         roof: "Layout",
         title: "Mach es zu deinem",
-        text: "Der Viewer bringt diese Layouts mit: {looks}. Jedes hat eigene Farben, Schriften und Bilder. Soll es anders sein? Der Editor baut dein eigenes aus Farben, Schriften, Ecken, Abzeichen, Knöpfen und dem Namen im Kopf.",
-        where: "Einstellungen|Layout",
+        text: "Der Viewer bringt diese Layouts mit: {looks}. Jedes hat eigene Farben, Schriften und Bilder. Ein Ordner oder ein Bundle kann ein eigenes Layout haben: Rezepte sehen aus wie ein Kochbuch, Handbücher bleiben schlicht. Soll es anders sein? Der Editor baut dein eigenes aus Farben, Schriften, Ecken, Abzeichen, Knöpfen und dem Namen im Kopf.",
+        where: "Einstellungen|Layout|Ordner",
       },
     },
     allTitle: "Alles, was er kann",
@@ -493,12 +505,12 @@ export const de: Texts = {
       reading: {
         title: "Lesen",
         items:
-          "Bundles als Website: Inhalt, Pfad zur Seite, Zurück und Weiter|Ordner: bis zu drei Ebenen, jeder mit einem Titelbild und auf Wunsch mit eigenem Layout|Seitendetails: Quellen, Herkunft, Front Matter und die Seiten, die hierher verweisen|Große Bilder: ein Klick öffnet sie|Auf dem Handy: Inhalt und Angaben schieben sich von der Seite herein|Zwei Sprachen: die Oberfläche auf Deutsch und Englisch",
+          "Bundles als Website: Inhalt, Pfad zur Seite, Zurück und Weiter|Fester Seitenkopf: Titel, Vertrauensabzeichen und Werkzeuge bleiben beim Scrollen im Blick oder klappen auf eine Zeile ein|Ordner: bis zu drei Ebenen, jeder mit Titelbild und Beschreibung|Im Fokus: ein Bundle oder eine Map oben auf der Startseite|Seitendetails: Quellen, Herkunft, Front Matter und die Seiten, die hierher verweisen, beim Blättern unverändert|Verwandte Seiten: bis zu drei Seiten mit ähnlichem Inhalt unter dem Text, wenn die Suche nach Bedeutung eingeschaltet ist|Große Bilder: ein Klick öffnet sie|Auf dem Handy: Inhalt und Angaben schieben sich von der Seite herein|Zwei Sprachen: die Oberfläche auf Deutsch und Englisch",
       },
       finding: {
         title: "Finden",
         items:
-          "Volltextsuche: alle Bundles, ein Ordner oder ein Bundle|Vorschläge: Seitentitel schon beim Tippen|Tippfehler: die Suche nimmt das nächstliegende Wort|Filter: Typ, Status, Vertrauen und Prüftermin|Tags und Typen: zwei Wolken zeigen, worum es in einer Bibliothek geht|Graph: ein ganzes Bundle oder eine Seite mit ihren Nachbarn",
+          "Volltextsuche: alle Bundles, ein Ordner oder ein Bundle|Vorschläge: Seitentitel schon beim Tippen|Tippfehler: die Suche nimmt das nächstliegende Wort|Suche nach Bedeutung: findet Seiten auch in anderen Worten oder einer anderen Sprache, mit einem lokalen Modell, wenn der Betreiber sie einschaltet|Filter: Typ, Status, Vertrauen und Prüftermin|Tags und Typen: zwei Wolken zeigen, worum es in einer Bibliothek geht|Graph: ein ganzes Bundle oder eine Seite mit ihren Nachbarn, direkt neben dem Inhalt",
       },
       trust: {
         title: "Vertrauen",
@@ -514,22 +526,22 @@ export const de: Texts = {
         title: "Erweiterungen",
         note: "Der Admin schaltet jede einzeln ein oder aus.",
         items:
-          "Maps: eigene Lesewege durch ein Bundle|Skills und Plugins: Skills aus einem Bundle für Claude Code und Codex, sobald ein Admin sie freigegeben hat|Gefahrenhinweise: Warnungen als Box auf jeder Seite, zu der sie gehören|Einbettungen: ein Text, einmal geschrieben und auf mehreren Seiten gezeigt|Konzepte mit Kennung: Kopien, Übersetzungen und neuere Fassungen einer Seite",
+          "Maps: eigene Lesewege durch ein Bundle|Reader für Maps: eine ganze Map als ein Text, dessen Seiten an Ort und Stelle auf- und zuklappen|Skills und Plugins: Skills aus einem Bundle für Claude Code und Codex, sobald ein Admin sie freigegeben hat|Gefahrenhinweise: Warnungen als Box auf jeder Seite, zu der sie gehören, und bei jedem Text, der anderswo gezeigt wird|Einbettungen: ein Text, einmal geschrieben und auf mehreren Seiten gezeigt|Konzepte mit Kennung: Kopien, Übersetzungen und neuere Fassungen einer Seite",
       },
       agents: {
         title: "KI-Agenten",
         items:
-          "MCP-Server: suchen, Seiten lesen und ihre Bilder ansehen, Änderungen und Befunde auflisten|Kommentare von Agenten: unter eigenem Namen geschrieben und beantwortet|API-Schlüssel: je Agent, jederzeit widerrufbar|Maschinenlesbar: llms.txt, agents.md, connect.md, install.md und OpenAPI|Ohne Schlüssel: lesen wie ein Gast, wenn der Betreiber es erlaubt|Semantische Suche: findet Seiten nach Bedeutung, mit einem lokalen Modell, wenn der Betreiber sie einschaltet",
+          "MCP-Server: suchen, Seiten lesen und ihre Bilder ansehen, Maps folgen, Änderungen und Befunde auflisten|Skills über MCP: die Skills der freigegebenen Plugins, ohne eines zu installieren|Kommentare von Agenten: zu einer Seite oder einem Abschnitt, unter eigenem Namen|API-Schlüssel: je Agent, jederzeit widerrufbar|Maschinenlesbar: llms.txt, agents.md, connect.md, install.md und OpenAPI|Ohne Schlüssel: lesen wie ein Gast, wenn der Betreiber es erlaubt",
       },
       library: {
         title: "Eine Bibliothek betreiben",
         items:
-          "Quellen: Verzeichnisse, Zip-Dateien und Git-Repositorys, auch private|Immer aktuell: schaut jede Minute nach Änderungen, oder sofort über Jetzt lesen oder einen Webhook|Sichtbarkeit: ein Bundle für alle, für Konten oder nur für Admins|Gäste: dürfen Kommentare lesen oder ein Layout wählen, wenn du es erlaubst|Registrierung: mit bestätigter E-Mail, Freigabe und Captcha, wenn du sie einschaltest|Status: Quellen, Einstellungen und Version auf einer Seite|Besuche: wie oft die Startseite pro Tag geöffnet wurde, ohne Namen gezählt",
+          "Quellen: Git-Repositorys, auch private, Webdienste, Verzeichnisse und Zip-Dateien|Obsidian und CSV: zwei Konverter machen aus einem Vault oder einer Tabelle ein Bundle|Eigene Konverter: ein Baukasten, eine Anleitung und eine Prüfung für andere Formate|Immer aktuell: schaut jede Minute nach Änderungen, oder sofort über Jetzt lesen oder einen Webhook|Sichtbarkeit: ein Bundle für alle, für Konten oder nur für Admins|Gäste: dürfen Kommentare lesen oder ein Layout wählen, wenn du es erlaubst|Schalter: Erweiterungen, Bewertungen, verwandte Seiten und mehr auf einer Seite|Registrierung: mit bestätigter E-Mail, Freigabe und Captcha, wenn du sie einschaltest|Status: Quellen, Suche, Einstellungen und Version auf einer Seite|Besuche: wie oft die Startseite pro Tag geöffnet wurde, ohne Namen gezählt",
       },
       look: {
         title: "Aussehen und Betrieb",
         items:
-          "Layouts zur Wahl: {looks}|Editor: eigene Farben, Schriften, Ecken, Abzeichen, Knöpfe und Sicherheitshinweise|Eigene Wahl: wer ein Konto hat, wählt ein Layout für sich|Läuft überall: auf deinem Rechner mit Node.js oder auf einem Server mit Docker|Tägliche Sicherung: Teil der Docker-Einrichtung für einen Server",
+          "Layouts zur Wahl: {looks}|Editor: eigene Farben, Schriften, Ecken, Abzeichen, Knöpfe und Sicherheitshinweise|Eigene Wahl: wer ein Konto hat, wählt ein Layout für sich|Je Ordner und Bundle: ein eigenes Layout, etwa ein Kochbuch für Rezepte|Layouts im Code: ein Ordner mit Farben, Regeln und Bildern, dazu eine Anleitung für Entwickler|Läuft überall: auf deinem Rechner mit Node.js oder auf einem Server mit Docker|Tägliche Sicherung: mit allen Einstellungen, Teil der Docker-Einrichtung für einen Server",
       },
     },
     connect: {
