@@ -35,6 +35,11 @@
 - **Axe and a fade-in** (2026-12-08): measured during the animation, a
   text with a rising opacity fails the contrast. The browser tests set
   reduced motion before axe; the animation of `okf-toc-appear` then stops.
+- **A focus set by a script can show its frame** (2026-12-29): whether
+  `:focus-visible` holds after `element.focus()` is up to the browser.
+  Chromium frames the button when the page has just been loaded, and not
+  after a click within the application. Move the focus to a heading with
+  `tabIndex={-1}` and `outline-none` instead of a control.
 - **Sigma.js 4 labels take no events by default** (2026-12-08): with
   `nodeLabelEvents: "extend"` a hover or click on a label counts as one on
   its node (`clickNode`, `enterNode`); `labelCursor` sets the pointer over

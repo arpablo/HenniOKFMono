@@ -3,7 +3,7 @@ type: Reference
 title: Reading a page
 description: "The components that show a page of a bundle. The reading view with its contents and drawer, the panel of a page, the Markdown renderer, the navigation, the head of a page, embeds, safety messages and the image viewer."
 tags: [components, reading, markdown, navigation, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-29T10:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T13:30:00Z" }
 ---
 
 # The frame of the reading view
@@ -105,7 +105,8 @@ functions `headingId` and `placeId` give the element IDs that comments and
 anchors point to.
 
 **`Heading`** (`heading.tsx`) is a heading of any `level`. HTML ends at
-`h6`, so a deeper one is an `h6` with its level in `aria-level`.
+`h6`, so a deeper one is an `h6` with its level in `aria-level`. A heading
+to which a script moves the focus takes `tabIndex={-1}`.
 
 **`ImageViewer`** (`image-viewer.tsx`, client) is rendered once in the
 layout. It finds the images that `OkfMarkdown` writes
