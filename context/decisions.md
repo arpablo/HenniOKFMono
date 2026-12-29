@@ -547,6 +547,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | LX | Which new features have a chapter on the welcome page | [application](decisions/application.md) |
 | LY | When a page turns and a concept unfolds | [reading](decisions/reading.md) |
 | LZ | How a map becomes an e-book | [reading](decisions/reading.md) |
+| MA | Where the focus goes when a link leads into the reader | [reading](decisions/reading.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
 | JA | The index of the run before stays in use after a restart | [search](decisions/search.md) |

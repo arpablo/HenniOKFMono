@@ -82,6 +82,28 @@ test("leads from a page of the map to its place in the reader", async ({ page })
   await expect(page.getByRole("heading", { name: "After mowing" })).toBeVisible();
 });
 
+test("stands at the entry of a link without a frame, and shows the focus from the next key on", async ({
+  page,
+}) => {
+  await page.goto("/bundles/garden-guide/read/mowing?map=first-spring");
+  await page.getByRole("link", { name: "Read as one text" }).click();
+  const heading = page.getByRole("heading", { name: "Mow the lawn" });
+  const button = page.getByRole("button", { name: "Mow the lawn" });
+  await expect(heading).toBeFocused();
+  await expect(heading).toHaveCSS("outline-style", "none");
+  await expect(button).toHaveCSS("outline-style", "none");
+  await page.keyboard.press("Tab");
+  await expect(button).toBeFocused();
+  await expect(button).toHaveCSS("outline-style", "solid");
+
+  // The same when the address itself names the entry.
+  await page.goto("/bundles/garden-guide");
+  await page.goto(`${READER}#entry-mowing`);
+  await expect(heading).toBeFocused();
+  await expect(heading).toHaveCSS("outline-style", "none");
+  await expect(button).toHaveCSS("outline-style", "none");
+});
+
 test("fits a phone, and knows no reader for a page that is no map", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto(READER);

@@ -116,9 +116,9 @@ export function MapReader({
       requestAnimationFrame(() => {
         const target = document.getElementById(fragment) ?? document.getElementById(entry.id);
         target?.scrollIntoView();
-        if (target?.id === entry.id) {
-          target.querySelector("button")?.focus({ preventScroll: true });
-        }
+        // The heading, not its button: a browser may frame a button a script
+        // focuses, and the next Tab leads to the button anyway.
+        if (target?.id === entry.id) target.focus({ preventScroll: true });
       });
     if (!entry.pageId) {
       go();
@@ -168,7 +168,7 @@ export function MapReader({
     items.map((e) => {
       const isOpen = open.has(e.id);
       const size = SIZES[e.level] ?? "text-base";
-      const heading = `scroll-mt-[calc(6rem+var(--okf-page-head-height,0px))] font-okf-display font-medium leading-snug text-okf-ink ${size}`;
+      const heading = `scroll-mt-[calc(6rem+var(--okf-page-head-height,0px))] font-okf-display font-medium leading-snug text-okf-ink outline-none ${size}`;
       return (
         <div
           key={e.id}
@@ -176,7 +176,7 @@ export function MapReader({
           className={e.level === 2 ? "border-b border-okf-line py-3" : "mt-2 pl-3 sm:pl-5"}
         >
           {e.pageId ? (
-            <Heading level={e.level} id={e.id} className={heading}>
+            <Heading level={e.level} id={e.id} tabIndex={-1} className={heading}>
               <button
                 type="button"
                 aria-expanded={isOpen}
@@ -198,7 +198,7 @@ export function MapReader({
               </button>
             </Heading>
           ) : (
-            <Heading level={e.level} id={e.id} className={`${heading} py-1`}>
+            <Heading level={e.level} id={e.id} tabIndex={-1} className={`${heading} py-1`}>
               {e.title}
             </Heading>
           )}

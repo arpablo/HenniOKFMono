@@ -456,3 +456,7 @@ On 2026-12-08, confirmed with decision 47:
   English or German by the frequent words of the text. Images go in
   unchanged. The font, size and colours are those of the reading device, not
   of the layout. The feature `ebook` is on by default and needs `reader`.
+- **MA. Where the focus goes when a link leads into the reader**
+  (2026-12-29, unconfirmed). The heading of the entry takes the focus,
+  without a frame, and no longer its button, which browsers framed although
+  nobody had pressed a key. The next Tab leads to the button with its frame.
