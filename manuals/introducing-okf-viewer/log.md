@@ -1,5 +1,10 @@
 # Update Log
 
+## 2026-12-29
+
+* **Update**: [part 3](okf-as-a-contract.md) shows step by step how to set up the converters for a table and for a vault, from no file at all to a few lines, with the command and the message after a typing mistake.
+* **Update**: [The control file](details/control-file.md) has the complete file for the table in part 3, with the review of a row.
+
 ## 2026-12-28
 
 * **Update**: [OKF as a contract](details/contract.md) and [The control file](details/control-file.md) name the bundles that hold the guides to converters now.

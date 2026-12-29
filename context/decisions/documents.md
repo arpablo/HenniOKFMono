@@ -365,7 +365,10 @@ On 2026-12-08, confirmed with decision 41:
   vaults and the control file. The examples are the software list of an
   invented company and the vault on the Zettelkasten, both from
   HenniOKFExamples. The exact keys stay in `connect-knowledge-sources`.
-  Part 2 ends by teasing the new part.
+  Part 2 ends by teasing the new part. Since 2026-12-29 the article itself
+  shows how both converters are set up, step by step, so that a reader sees
+  how little it takes (wish of the user). The complete file for the table
+  stands on the page The control file.
 - **LV. How the handbook for developers is laid out** (2026-12-28,
   unconfirmed). Decision 179. Each page stands in a folder by topic
   (`start`, `layouts`, `interface`, `viewer`, `tutorial`, `packages`,
