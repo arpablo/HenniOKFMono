@@ -3,7 +3,7 @@ type: Guide
 title: The control file
 description: The small JSON file beside a table or in a vault that tells a converter what the source means, with a short example for each question it answers.
 tags: [converters, json, obsidian, csv, configuration]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T17:15:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T09:32:00Z" }
 ---
 
 # Why a file
@@ -56,12 +56,35 @@ properties they name columns.
   "folder": "category",
   "types": { "default": "Software" },
   "description": { "columns": ["purpose"] },
-  "maps": [{ "title": "Software by owner", "groupBy": "owner" }]
+  "maps": [{ "title": "Software by owner", "groupBy": "owner" }],
+  "modified": ["last_reviewed"],
+  "provenance": {
+    "status": ["status"],
+    "statusMap": { "active": "stable", "retired": "deprecated" },
+    "supersededBy": ["replaced_by"],
+    "verifiedBy": ["owner"],
+    "verifiedAt": ["last_reviewed"],
+    "actors": {
+      "Anna Miller": "human:anna.miller",
+      "Ben Carter": "human:ben.carter"
+    }
+  }
 }
 ```
 
-Under `provenance` the file also says which column holds the reviewer, and
-which word of the table means that a row is deprecated.
+This is the complete file for the three rows in part 3. The part under
+`provenance` says what state a row is in and who reviewed it.
+
+| Key | What it says about the table |
+| --- | --- |
+| `status`, `statusMap` | which column holds the state, and what its words mean in OKF |
+| `supersededBy` | which column names the replacement |
+| `verifiedBy`, `verifiedAt` | which columns name the reviewer and the day of the review |
+| `actors` | which person stands behind a name |
+
+`modified` names the column with the date of the last change. Without it
+the date of the file counts, and every edit of the table would make the
+reviews look outdated.
 
 # Where every key is described
 

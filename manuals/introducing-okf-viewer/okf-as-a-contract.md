@@ -1,9 +1,9 @@
 ---
 type: Article
 title: "OKF Is a Contract. You Don't Have to Write in It."
-description: "Part 3 of 6. Why knowledge can stay in a table or in Obsidian and still show up in the OKF Viewer, how two small converters do it, and what they cannot do yet."
+description: "Part 3 of 6. Why knowledge can stay in a table or in Obsidian and still show up in the OKF Viewer, how a few lines set up the two converters, and what they cannot do yet."
 tags: [okf, contract, converters, csv, obsidian, sources, series]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T12:54:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T09:32:00Z" }
 ---
 
 ![A brushed steel rail with three different steel containers, a tray with a grid, a tall holder and a round tin, each hanging on the same walnut connector](images/photo-contract.jpg)
@@ -97,8 +97,8 @@ cells. The converter only says what the cells mean, and the viewer does
 the rest.
 
 The full example list has 26 tools. It becomes a bundle of 37 pages, with
-one map by task and one by owner. The [details on tables](details/csv-tables.md)
-show how it is set up.
+one map by task and one by owner. How little it takes to set this up
+comes in a moment.
 
 # A vault is a different animal
 
@@ -137,30 +137,123 @@ and never has to think about OKF. The
 [details on vaults](details/obsidian-vaults.md) list what becomes of each
 element.
 
-# A small file with the answers
+# You explain it once, in a small file
 
-A converter can guess a lot. It cannot guess that `Home.md` is meant as a
-map, or that the folder Templates should stay private.
+A converter knows its format. It cannot know that your column `purpose`
+is a good description, or that the folder Templates should stay private.
 
-So you tell it, once, in a small JSON file that lies in the vault. For the
-slip box this is all of it.
+So you tell it, in a small text file that lies next to your table or in
+your vault. There is nothing to program. Each line answers one question
+about your material, and you leave out the questions you do not care
+about.
+
+You can even start without the file. Both converters then use sensible
+defaults, and you see your own pages before you have set up anything.
+
+# Setting up the table
+
+Without a file, the first column becomes the title of a page and the other
+columns are listed below it. For our three tools that already works.
+
+Three lines make it nicer. Save them as `csv-okf.json` beside the table.
+
+```json
+{
+  "title": "name",
+  "folder": "category",
+  "description": { "columns": ["purpose"] }
+}
+```
+
+Read it aloud and you have understood it. The title is in the column
+`name`. The folder is in the column `category`. The description is in the
+column `purpose`. On the right stand the names from the first line of your
+own table.
+
+Now the retired tools. The table says "retired" and OKF says "deprecated",
+so the file needs a tiny dictionary. While we are at it, we ask for a map
+that sorts the tools by owner.
+
+```json
+{
+  "title": "name",
+  "folder": "category",
+  "description": { "columns": ["purpose"] },
+  "maps": [{ "title": "Software by owner", "groupBy": "owner" }],
+  "provenance": {
+    "status": ["status"],
+    "statusMap": { "active": "stable", "retired": "deprecated" },
+    "supersededBy": ["replaced_by"]
+  }
+}
+```
+
+Skype is now marked as deprecated and leads to Zoom. The table itself has
+not changed by a single character.
+
+The badge Human-reviewed takes a few more lines, which say who reviewed a
+row and when. The page [The control file](details/control-file.md) has
+the complete file, ready to copy.
+
+# Setting up the vault
+
+The vault needs even less, because a note already has a title, a folder
+and a text. Without a file, every note becomes a page, except those with
+`publish: false`.
+
+In the slip box two things were left to say. The templates are no
+knowledge, and the note Home is the way in. This is the whole
+`obsidian-okf.json`, saved in the root of the vault.
 
 ```json
 {
   "exclude": ["Templates"],
-  "maps": { "files": ["Home.md"] },
-  "modified": ["created"]
+  "maps": { "files": ["Home.md"] }
 }
 ```
 
-Leave out the templates. Treat Home as a map. Take the date of a note from
-its property `created`. The table has a file of the same kind, which says
-which column is the title and which one the owner.
+Two lines, and 35 notes become a bundle with a map to guide the reader.
 
-I like that this file is part of the source. It travels with the notes,
-and the next run follows the same rules as the last. Without it both
-converters work with sensible defaults. The page
-[The control file](details/control-file.md) shows what else it can say.
+Perhaps you would rather share a few notes than leave out a few. Then turn
+it around.
+
+```json
+{
+  "convert": "marked",
+  "marks": { "tags": ["public"] }
+}
+```
+
+From now on only notes with the tag `public` go along. You decide about
+each note while you write it, in Obsidian, with a tag.
+
+# One command, and no harm in a typo
+
+With the file in place, one command does the work. Here it is for the
+table and for the vault.
+
+```bash
+npm run csv -- publish --source <folder> --target <empty-folder>
+npm run obsidian -- publish --source <vault> --target <empty-folder>
+```
+
+You need a copy of the project and Node.js for that, and the
+[details on tables](details/csv-tables.md) and
+[on vaults](details/obsidian-vaults.md) say more. Your table and your
+vault are only read.
+
+What if you mistype something? Write `categorie` instead of `category`,
+and the converter stops, writes nothing and tells you why.
+
+```text
+csv-okf.json: the table has no column "categorie", only name, category, purpose, owner, status, replaced_by, last_reviewed.
+```
+
+Correct the word, run it again, done. You can build up the file like this,
+one line at a time, and look at the result after each step.
+
+The file stays with the table or the vault, so you explain your material
+only once. Every later run follows the same rules.
 
 # How the pages reach the viewer
 
