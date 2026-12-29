@@ -3,7 +3,7 @@ type: Glossary
 title: Glossary
 description: Every special word of this documentation, explained in one or two sentences.
 tags: [glossary, terms, beginners]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T09:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T11:50:00Z" }
 ---
 
 # Admin
@@ -53,6 +53,10 @@ A page that is not finished.
 # Due for review
 
 The date for looking at a page again has passed.
+
+# E-book
+
+A whole map as one EPUB file, downloaded from the reader for maps and read without the viewer.
 
 # Embed
 

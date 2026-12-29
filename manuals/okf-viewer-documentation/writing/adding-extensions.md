@@ -3,7 +3,7 @@ type: Guide
 title: Adding maps, hazards and embeds
 description: Maps, hazards, embeds, skills, plugins and the OKF Structured Concept Profile, with the few lines each needs in a bundle.
 tags: [extensions, maps, hazards, embeds, skills, profile]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T10:14:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T11:50:00Z" }
 ---
 
 # A few lines more
@@ -20,7 +20,7 @@ is. An admin can [switch each extension off](../running/extensions.md).
 
 | Extension | You write | Readers get |
 | --- | --- | --- |
-| Maps | a page of the type `OKF-Map` | another table of contents, opened from its card on the start page of the bundle |
+| Maps | a page of the type `OKF-Map` | another table of contents, opened from its card on the start page of the bundle, and the whole map as [one text](../reading/maps.md#a-map-as-one-text) or [e-book](../reading/maps.md#a-map-as-an-e-book) |
 | Hazards | a page of the type `OKF-Hazard`, or a block `warning` in a text | a safety box on every page the hazard belongs to, and a list of the bundle's hazards |
 | Embeds | a link with the title `embed`, alone in its paragraph | the text of the linked page in its place |
 | Skills and plugins | pages of the types `OKF-Skill` and `OKF-Plugin` | plugins for Claude Code and Codex, ready to install |
@@ -53,6 +53,10 @@ description: The pages a new owner needs, in the order they need them.
 * [Filling the tank](operation/filling.md)
   * [Water hardness](operation/water-hardness.md)
 ```
+
+Readers can download the map as an e-book. The first picture in the text of the
+map becomes its cover. Without one, the book takes the picture of the bundle.
+Each entry of the first level becomes a chapter.
 
 # A hazard
 

@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+* **Update**: [part 6](beyond-plain-okf.md) and [Maps](details/maps.md) say how a map is read as one text and taken along as an e-book, with a picture of the reader. The screenshot of Viewer Configuration shows all switches.
 * **Update**: [part 3](okf-as-a-contract.md) describes the two converters one after the other, first the table and then the vault, each with its result, its control file and its command.
 * **Update**: [part 3](okf-as-a-contract.md) shows step by step how to set up the converters for a table and for a vault, from no file at all to a few lines, with the command and the message after a typing mistake.
 * **Update**: [The control file](details/control-file.md) has the complete file for the table in part 3, with the review of a row.

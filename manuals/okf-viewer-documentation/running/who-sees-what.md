@@ -3,7 +3,7 @@ type: Guide
 title: Who sees what
 description: Which bundles guests, users and agents see, and whether guests read comments and choose a layout.
 tags: [visibility, access]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T09:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T11:50:00Z" }
 ---
 
 # Open by default, hidden where you decide
@@ -58,6 +58,9 @@ its plugins are missing. So is a plugin of another bundle that takes a
 skill or a reference from it, because a plugin is one download
 ([Approving plugins](approving-plugins.md)). A page of another bundle that
 embeds one of its pages shows the embed as unresolved.
+
+What a reader took along before stays with them. An
+[e-book](../reading/maps.md#a-map-as-an-e-book) of a map stays readable after you hide its bundle.
 
 Comments and ratings on a hidden bundle stay stored. Nobody
 who may not see the bundle sees them, and they come back when you make

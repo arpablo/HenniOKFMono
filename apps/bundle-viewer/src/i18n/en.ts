@@ -433,7 +433,7 @@ export const en = {
     toApp: "Open library",
     tour: "Take the tour",
     toInstall: "Install it",
-    band: "OKF bundles|Trust tiers|Provenance|Full-text search|Folders|Git sources|Tag cloud|Graph|Maps|Obsidian|CSV|Comments|MCP|Passkeys|Layouts",
+    band: "OKF bundles|Trust tiers|Provenance|Full-text search|Folders|Git sources|Tag cloud|Graph|Maps|E-books|Obsidian|CSV|Comments|MCP|Passkeys|Layouts",
     rolesTitle: "Where do you start?",
     rolesText: "Pick what fits you. You see what you can do and where it begins.",
     rolesLegend: "I am",
@@ -471,8 +471,8 @@ export const en = {
       maps: {
         roof: "Maps",
         title: "One bundle, many ways through",
-        text: "A map is a path through a bundle, such as the first day with a new machine. Follow it page by page, or open the reader: the whole map becomes one text whose pages open and close in place. An admin can put a map at the top of the start page.",
-        where: "Start page of a bundle|Below the title|Start page",
+        text: "A map is a path through a bundle, such as the first day with a new machine. Follow it page by page, or open the reader: the whole map becomes one text whose pages open and close in place. And when you want to take it along, download the whole map as an e-book for Apple Books, your e-reader or Kindle. An admin can put a map at the top of the start page.",
+        where: "Start page of a bundle|Below the title|Reader|Start page",
       },
       trust: {
         roof: "Trust",
@@ -538,7 +538,7 @@ export const en = {
         title: "Extensions",
         note: "The admin switches each one on or off.",
         items:
-          "Maps: reading paths of their own through a bundle|Reader for maps: a whole map as one text whose pages open and close in place|E-books: a whole map as an EPUB file to take along|Skills and plugins: skills from a bundle for Claude Code and Codex, once an admin approved them|Hazards: safety messages as boxes on every page they belong to, and with every text that is shown elsewhere|Embeds: a text written once and shown on several pages|Concepts with an id: copies, translations and newer revisions of a page",
+          "Maps: reading paths of their own through a bundle|Reader for maps: a whole map as one text whose pages open and close in place|E-books: a whole map as an EPUB file to take along, with cover, contents, pictures and safety messages|Skills and plugins: skills from a bundle for Claude Code and Codex, once an admin approved them|Hazards: safety messages as boxes on every page they belong to, and with every text that is shown elsewhere|Embeds: a text written once and shown on several pages|Concepts with an id: copies, translations and newer revisions of a page",
       },
       agents: {
         title: "AI agents",

@@ -3,7 +3,7 @@ type: Guide
 title: What the OKF Viewer is
 description: The problem it solves, what it does and never does, and who uses it.
 tags: [overview, basics]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T09:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T11:50:00Z" }
 ---
 
 # The problem
@@ -43,7 +43,8 @@ The **OKF Viewer** turns bundles into a website that is pleasant to read.
 - It **lets AI agents read along**, over MCP, with a key of their own.
 - It **speaks English and German**. **EN | DE** at the top switches.
 
-Extensions add reading paths, safety messages, plugins from the skills of
+Extensions add reading paths that you can also take along as an
+[e-book](../reading/maps.md#a-map-as-an-e-book), safety messages, plugins from the skills of
 a bundle, and pages with a lasting id. The admin switches each of them on
 or off.
 
