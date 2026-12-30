@@ -9,7 +9,7 @@
   },
   "links": ["better", "grows_with"],
   "maps": [{ "title": "Plants by gardener", "groupBy": "gardener" }],
-  "modified": ["checked"],
+  "modified": ["changed"],
   "provenance": {
     "actors": { "Mira": "human:mira", "Jonas": "human:jonas" },
     "verifiedBy": ["gardener"],

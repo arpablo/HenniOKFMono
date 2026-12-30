@@ -362,6 +362,11 @@ On 2026-12-08, confirmed with decision 47:
   writing the review changes the file. It is a message and changes no date: a
   copied vault or a commit without a change of the text gives a file a new
   time as well.
+- **ME. The last change of a row in the examples of tables** (2026-12-30,
+  unconfirmed). The user wanted the examples corrected too. They named the
+  column of the review as `modified`, so that a review always counted. Each
+  table has a column of its own for the last change now, and in each at least
+  one row changed after its review, to show that the review lapses.
 - **KT. Which links of a map count** (2026-12-26, unconfirmed). Decision
   147, in `packages/okf/src/maps.ts`, for every bundle. All lists at the top
   level that link something of the bundle follow each other. An entry that
