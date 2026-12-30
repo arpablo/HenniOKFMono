@@ -7,6 +7,7 @@ import {
   extensionList,
   extensionSet,
 } from "@okfmono/okf/extensions";
+import { isDesktop } from "@okfmono/okf-next/instance";
 import { type Config, readConfig } from "./config";
 
 /**
@@ -136,6 +137,8 @@ export function extensionActive(id: ExtensionId): boolean {
 
 /** Whether a feature of the viewer is on in this instance, as the admin chose it. */
 export function featureActive(id: FeatureId): boolean {
+  // The desktop app has one reader and no accounts, so no one rates there.
+  if (id === "ratings" && isDesktop()) return false;
   return switchesNow().has(id);
 }
 

@@ -6,7 +6,7 @@ folder or a zip file, to the person at the computer. No one signs in, no one
 comments, and no network port is opened. Reading, the search, the graph, the
 maps with their reader and e-book and the layouts are those of the web
 application. The gear leads to the features of the viewer, which can be
-switched on and off.
+switched on and off. Ratings are always off, since no one signs in.
 
 ## Installing
 

@@ -1,7 +1,7 @@
 # Update Log
 
 ## 2026-12-30
-* **Update**: [The desktop app](installing/desktop-app.md) connects an agent with a prompt to copy, closes a bundle, and shows a start picture for each layout.
+* **Update**: [The desktop app](installing/desktop-app.md) connects an agent with a prompt to copy, closes a bundle, shows a start picture for each layout, and has no ratings.
 
 ## 2026-12-29
 * **Create**: [The desktop app](installing/desktop-app.md) describes the OKF Viewer as an app for macOS, Windows and Linux, for one person and one bundle, its installation with one line, opening and closing a bundle, and agents over stdio. The [Admin Handbook](admin-handbook.md) takes it in.
