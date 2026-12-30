@@ -83,6 +83,10 @@ export function initialSwitches(
 
 /** The extensions and features that are on. */
 export function readSwitches(config: Config): SwitchSet {
+  return withoutDesktopOff(storedSwitches(config));
+}
+
+function storedSwitches(config: Config): SwitchSet {
   let off: unknown;
   try {
     const data = JSON.parse(
@@ -117,12 +121,24 @@ export function switchExtension(config: Config, id: string, on: boolean): Switch
 }
 
 /** What is on in this instance; everything while no library is configured. */
+/**
+ * What is always off in the desktop app, which shows one bundle to one reader
+ * without an account: no one rates, and there is no library whose bundles a
+ * shared vocabulary would bring together.
+ */
+export const DESKTOP_OFF: ReadonlySet<SwitchId> = new Set<SwitchId>(["ratings", "vocabulary"]);
+
 function switchesNow(): SwitchSet {
   try {
     return readSwitches(readConfig());
   } catch {
-    return new Set(SWITCH_IDS);
+    return withoutDesktopOff(new Set(SWITCH_IDS));
   }
+}
+
+/** The switches without those the desktop app keeps off, when it is the desktop app. */
+function withoutDesktopOff(on: SwitchSet): SwitchSet {
+  return isDesktop() ? new Set([...on].filter((id) => !DESKTOP_OFF.has(id))) : on;
 }
 
 /** The extensions that are on in this instance; all of them while no library is configured. */
@@ -137,8 +153,6 @@ export function extensionActive(id: ExtensionId): boolean {
 
 /** Whether a feature of the viewer is on in this instance, as the admin chose it. */
 export function featureActive(id: FeatureId): boolean {
-  // The desktop app has one reader and no accounts, so no one rates there.
-  if (id === "ratings" && isDesktop()) return false;
   return switchesNow().has(id);
 }
 

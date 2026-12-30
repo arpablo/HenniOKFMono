@@ -11,7 +11,7 @@ import { NumberRow, SwitchRow, SwitchSection } from "../../../components/switch-
 import { getTexts } from "../../../i18n/server";
 import { VIEWER_PATH, VOCABULARY_PATH } from "../../../lib/addresses";
 import { MAX_ICON_HEIGHT, readIconHeight } from "../../../lib/display";
-import { FEATURE_IDS, SWITCH_IDS, readSwitches } from "../../../lib/extensions";
+import { DESKTOP_OFF, FEATURE_IDS, SWITCH_IDS, readSwitches } from "../../../lib/extensions";
 import { ensureInstance } from "../../../lib/instance";
 import { loadLibrary } from "../../../lib/load";
 import { releaseOrigin } from "../../../lib/release-admin";
@@ -20,7 +20,7 @@ import { setGuestAccessAction, setIconHeightAction, switchExtensionAction } from
 export const dynamic = "force-dynamic";
 
 /** What the desktop application leaves out: its one person neither rates nor publishes plugins. */
-const DESKTOP_HIDDEN = new Set<string>(["skills", "ratings"]);
+const DESKTOP_HIDDEN = new Set<string>(["skills", ...DESKTOP_OFF]);
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTexts()).t.viewerSettings.title };

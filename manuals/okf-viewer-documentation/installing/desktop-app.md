@@ -15,8 +15,8 @@ reader and e-book and the layouts work as in the web application.
 
 The gear leads to the features of the viewer. Each can be switched on and
 off there, as an admin does in [Extensions](../running/extensions.md).
-Accounts, comments, ratings, sources, folders and the other settings are
-not part of the app.
+Accounts, comments, ratings, a shared vocabulary, sources, folders and the
+other settings are not part of the app.
 
 # Installing it
 
