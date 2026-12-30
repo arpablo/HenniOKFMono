@@ -7,7 +7,7 @@ The newest state stands first. The list of all entries is in
 ## 2026-12-30: a map as a PDF
 
 The reader opens a map laid out in pages, which the browser prints or saves as
-a PDF (decision 192, determination MK), step one of three. Eight prints of six
+a PDF (decision 193, determination ML), step one of three. Eight prints of six
 maps of HenniOKFExamples and the documentation, up to 257 pages, were compared with their text in Chromium:
 nothing is cut off. Open: Safari, the settings for margins and type with a
 default of the admin, and a PDF without the dialog in the desktop application.

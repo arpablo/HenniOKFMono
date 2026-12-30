@@ -157,12 +157,12 @@ On 2026-12-06:
      the leaf that swung over its left edge as a whole, and chose the
      rolling paper among three effects shown in motion. The other two were a
      sheet that glides away and a soft blend. Determination LY.
-192. **A map as a PDF** (2026-12-30). The user wants a map as a PDF with
+193. **A map as a PDF** (2026-12-30). The user wants a map as a PDF with
      Paged.js, and page size, margins and more to be set in the interface.
      The plan has three steps: the print view, the settings, the desktop
      application. After seeing a sample: a finer header and footer, links
      neither blue nor underlined, and as an option left and right pages with
-     margins to match. Determination MK.
+     margins to match. Determination ML.
 
 ## Determined by Claude, confirmed
 
@@ -467,7 +467,7 @@ On 2026-12-08, confirmed with decision 47:
   English or German by the frequent words of the text. Images go in
   unchanged. The font, size and colours are those of the reading device, not
   of the layout. The feature `ebook` is on by default and needs `reader`.
-- **MK. How a map is laid out for a PDF** (decision 192, 2026-12-30,
+- **ML. How a map is laid out for a PDF** (decision 193, 2026-12-30,
   unconfirmed). The browser makes the PDF through its dialog to print, from
   the page `/bundles/<slug>/print/<map>`; the server makes none. Paged.js
   1.0.0-alpha.4 fills the pages, as an unchanged file in `public/print/`: it

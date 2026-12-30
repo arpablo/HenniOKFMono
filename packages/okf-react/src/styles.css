@@ -1799,7 +1799,7 @@
     color: var(--color-okf-error);
   }
 
-  /* The sources for the admin: two lines each, the details behind a click. */
+  /* The sources and the accounts for the admin: two lines each, the details behind a click. */
   .okf-source-rows {
     border: 1px solid var(--color-okf-line);
     border-radius: var(--radius-okf);
@@ -2989,11 +2989,6 @@
     align-items: baseline;
     gap: 0.75rem;
   }
-  .okf-account-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
   .okf-status-rows {
     margin-top: 1rem;
     border-top: 1px solid var(--color-okf-line);
@@ -3034,26 +3029,6 @@
   }
   .okf-status-read__message {
     font-size: 0.875rem;
-    color: var(--color-okf-ink);
-  }
-  .okf-account-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    border: 1px solid var(--color-okf-line);
-    border-radius: var(--radius-okf);
-    padding: 1rem 1.25rem;
-  }
-  .okf-account-card__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.25rem 0.75rem;
-  }
-  .okf-account-card__name {
-    font-family: var(--font-okf-display);
-    font-size: 1.125rem;
-    font-weight: 600;
     color: var(--color-okf-ink);
   }
   .okf-account-card__keys {

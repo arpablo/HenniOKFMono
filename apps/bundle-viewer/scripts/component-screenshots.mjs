@@ -666,6 +666,7 @@ async function main() {
     await admin.locator("[data-visibility-saved]").waitFor();
     await admin.goto(`${BASE}/users`);
     await admin.waitForLoadState("networkidle");
+    await admin.getByRole("button", { name: "New account" }).click();
     const create = admin.getByRole("form", { name: "New account" });
     await create.getByLabel("Name", { exact: true }).fill("Ben Lehmann");
     await create.getByLabel("Username").fill("ben");
@@ -673,7 +674,7 @@ async function main() {
     await create.getByLabel("Repeat the password").fill(PASSWORD);
     await create.getByLabel("Role").selectOption("user");
     await create.getByRole("button", { name: "Create" }).click();
-    await create.getByRole("status").waitFor();
+    await admin.locator("main").getByRole("status").waitFor();
 
     // The user leaves a comment and five stars, so that both have something to show.
     await signIn(user, "ben");

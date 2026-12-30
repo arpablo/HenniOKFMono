@@ -3,7 +3,7 @@ type: Article
 title: "My AI Agent Asked Whole Questions. My Search Expected Keywords."
 description: "Part 5 of 6. How the OKF Viewer opened its library to AI agents over the Model Context Protocol, why that pushed its search from keywords toward meaning, and how a bundle can teach an agent new skills."
 tags: [okf, mcp, agents, search, embeddings, rag, plugins, skills, series]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T12:54:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T12:25:00Z" }
 ---
 
 ![A steel tray with a stack of index cards, one card lifted, a magnifying glass with a walnut handle beside it](images/photo-tray.jpg)
@@ -72,7 +72,7 @@ I did not want an anonymous door. An agent connects with an
 the role agent. The admin creates that account in the user management,
 like an account for a person, as [part 4](roles-and-visibility.md) shows.
 
-![The card of an agent account in the user management, with a new key whose text is covered](images/api-key.png)
+![An agent account in the user management, with a new key whose text is covered](images/api-key.png)
 
 That turned out to be a nice side effect. The agent shows up in the user
 management like everybody else. It sees exactly the bundles a signed-in

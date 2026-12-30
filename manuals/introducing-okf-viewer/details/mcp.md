@@ -3,7 +3,7 @@ type: Guide
 title: MCP for agents
 description: How an AI agent connects to the OKF Viewer over the Model Context Protocol with an API key of its own, and which tools it gets.
 tags: [mcp, agents, api-key, tools]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T12:54:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T12:25:00Z" }
 ---
 
 # The door for agents
@@ -20,7 +20,7 @@ session, even for reading. The admin creates an account with the role
 agent and adds a key on its card. The key starts with `okfa_` and is
 shown exactly once. The viewer keeps only a hash of it.
 
-![The card of an agent account with its key](../images/api-key.png)
+![An agent account with its key](../images/api-key.png)
 
 Keep the key in an environment variable of the computer the agent runs
 on, never in a chat. With Claude Code, one command adds the server.

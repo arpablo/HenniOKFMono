@@ -402,6 +402,13 @@ test.describe("as a user", () => {
     await form.getByLabel("Current password").fill(PASSWORD);
     await form.getByLabel("New password").fill(`${PASSWORD}-new`);
     await form.getByLabel("Repeat the password").fill(`${PASSWORD}-typo`);
+    // One button shows all three while they are typed.
+    await form.getByRole("button", { name: "Show password" }).click();
+    for (const label of ["Current password", "New password", "Repeat the password"]) {
+      await expect(form.getByLabel(label)).toHaveAttribute("type", "text");
+    }
+    await form.getByRole("button", { name: "Hide password" }).click();
+    await expect(form.getByLabel("Repeat the password")).toHaveAttribute("type", "password");
     await form.getByRole("button", { name: "Change password" }).click();
     await expect(form.getByRole("alert")).toHaveText("The two passwords differ.");
     // Nothing was changed: the old password still signs in.
@@ -609,6 +616,8 @@ test.describe("as an admin", () => {
   test("the last admin can be neither banned nor demoted", async ({ page }) => {
     await page.goto("/users");
     const self = page.locator(`[data-user="${ACCOUNTS.admin.username}"]`);
+    await expect(self.getByRole("combobox")).toBeHidden();
+    await self.locator("summary").click();
     await self.getByRole("combobox").selectOption("user");
     await self.getByRole("button", { name: /^Set role/ }).click();
     await expect(self.getByRole("alert")).toHaveText(
@@ -621,6 +630,7 @@ test.describe("as an admin", () => {
   }) => {
     await page.goto("/users");
     const card = page.locator(`[data-user="${ACCOUNTS.user.username}"]`);
+    await card.locator("summary").click();
     await card.getByLabel(`New password: ${ACCOUNTS.user.name}`).fill(PASSWORD);
     await card.getByLabel(`Repeat the password: ${ACCOUNTS.user.name}`).fill(`${PASSWORD}-x`);
     await card.getByRole("button", { name: `Set password: ${ACCOUNTS.user.name}` }).click();
@@ -630,6 +640,55 @@ test.describe("as an admin", () => {
     await card.getByLabel(`Repeat the password: ${ACCOUNTS.user.name}`).fill(PASSWORD);
     await card.getByRole("button", { name: `Set password: ${ACCOUNTS.user.name}` }).click();
     await expect(card.getByRole("status")).toHaveText("The password is set.");
+  });
+
+  test("shows a password while it is typed, and asks before it deletes an account", async ({
+    page,
+  }) => {
+    await page.goto("/users");
+    await page.getByRole("button", { name: "New account" }).click();
+    const create = page.getByRole("form", { name: "New account" });
+    await create.getByLabel("Name", { exact: true }).fill("Short Stay");
+    await create.getByLabel("Username").fill("short.stay");
+    const first = create.getByLabel("Initial password");
+    await first.fill(PASSWORD);
+    await create.getByLabel("Repeat the password").fill(PASSWORD);
+    await expect(first).toHaveAttribute("type", "password");
+    await create.getByRole("button", { name: "Show password" }).click();
+    await expect(first).toHaveAttribute("type", "text");
+    await expect(first).toHaveValue(PASSWORD);
+    await create.getByRole("button", { name: "Hide password" }).click();
+    await expect(first).toHaveAttribute("type", "password");
+    await create.getByRole("button", { name: "Create" }).click();
+
+    const row = page.locator('[data-user="short.stay"]');
+    await row.locator("summary").click();
+    const fresh = row.getByLabel("New password: Short Stay");
+    await row.getByRole("button", { name: "Show password: Short Stay" }).click();
+    await expect(fresh).toHaveAttribute("type", "text");
+    await expect(row.getByLabel("Repeat the password: Short Stay")).toHaveAttribute(
+      "type",
+      "text",
+    );
+
+    // Declined, the account stays; accepted, it is gone.
+    const remove = row.getByRole("button", { name: "Delete: Short Stay" });
+    page.once("dialog", (dialog) => void dialog.dismiss());
+    await remove.click();
+    await page.reload();
+    await expect(row).toHaveCount(1);
+    await row.locator("summary").click();
+    let question = "";
+    page.once("dialog", (dialog) => {
+      question = dialog.message();
+      void dialog.accept();
+    });
+    await remove.click();
+    await expect(row).toHaveCount(0);
+    expect(question).toContain("Delete the account Short Stay?");
+    await expect(page.locator("main").getByRole("status")).toHaveText(
+      "The account is deleted.",
+    );
   });
 });
 
