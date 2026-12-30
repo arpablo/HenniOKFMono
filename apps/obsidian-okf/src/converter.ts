@@ -11,7 +11,7 @@ import { SCP_KEY, SCP_VERSIONS, isUrn, urnKey } from "@okfmono/okf-scp/scp";
 import { convertBody, hrefTo } from "./body.ts";
 import { configOf, typeOf } from "./config.ts";
 import { convertProperties, titleIn } from "./properties.ts";
-import { descriptionOf, provenanceOf } from "./provenance.ts";
+import { changedAfterReview, descriptionOf, provenanceOf } from "./provenance.ts";
 import { type Note, readVault } from "./vault.ts";
 
 /** The converter from a vault of Obsidian to one bundle of OKF. */
@@ -28,6 +28,8 @@ function pageText(data: Record<string, unknown>, body: string): string {
 }
 
 const label = (text: string) => text.replace(/([\\[\]])/g, "\\$1");
+/** How many notes a message about several of them names. */
+const NAMED = 5;
 const compare = new Intl.Collator("en", { numeric: true }).compare;
 
 type Entry = { title: string; description: string | null };
@@ -145,6 +147,8 @@ export const obsidian: Converter = {
     const linked = new Set<string>();
     /** The notes by their concept id, to find a copy that brought the id along. */
     const ids = new Map<string, string>();
+    /** The notes whose review may be older than their text. */
+    const doubtful: string[] = [];
     for (const note of vault.notes) {
       if (note.frontMatter.state === "unreadable") {
         report(`its properties were not read: ${note.frontMatter.reason}`, note.path);
@@ -178,6 +182,14 @@ export const obsidian: Converter = {
         provenance,
         report: reportHere,
       });
+      // Provenance the note itself has in the form of OKF is not of the configuration.
+      if (
+        data.generated === provenance.generated &&
+        data.verified === provenance.verified &&
+        changedAfterReview(provenance, note.changedAt)
+      ) {
+        doubtful.push(note.path);
+      }
       if (note.wasIndex) data[config.index.mark.key] = config.index.mark.value;
       const concept = (data[SCP_KEY] as { id?: unknown } | undefined)?.id;
       if (isUrn(concept)) {
@@ -191,6 +203,13 @@ export const obsidian: Converter = {
         description: typeof data.description === "string" ? data.description : null,
         wasIndex: note.wasIndex,
       });
+    }
+    if (doubtful.length > 0) {
+      const more = doubtful.length - NAMED;
+      const names = doubtful.slice(0, NAMED).join(", ") + (more > 0 ? ` and ${more} more` : "");
+      report(
+        `a review counts although the file changed on a later day, so check that "modified" names the date of the last change and not of the creation: ${names}`,
+      );
     }
     // Only what a note shows or links: a file nobody names may be there by accident.
     for (const f of linked) files[f] = source.copy(f);

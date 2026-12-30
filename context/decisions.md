@@ -552,6 +552,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | LZ | How a map becomes an e-book | [reading](decisions/reading.md) |
 | MB | How definitions of types and tags are written and which one counts | [profile](decisions/profile.md) |
 | MC | Where the tile of the vocabulary and the other names stand | [profile](decisions/profile.md) |
+| MD | When the converter for Obsidian doubts a review | [library](decisions/library.md) |
 | MA | Where the focus goes when a link leads into the reader | [reading](decisions/reading.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |

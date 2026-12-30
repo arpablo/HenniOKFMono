@@ -93,6 +93,7 @@ topic, and its row at the top of the list below.
 | 2026-12-26 | the converters as services in Docker | [operation](status/operation.md) |
 | 2026-12-25 | the current page in view in the contents | [reading](status/reading.md) |
 | 2026-12-26 | a series of six articles | [documents](status/documents.md) |
+| 2026-12-30 | a review older than the file is named | [library](status/library.md) |
 | 2026-12-27 | the page of the sources as a short list | [library](status/library.md) |
 | 2026-12-26 | one folder of a repository as the source of a converter | [library](status/library.md) |
 | 2026-12-26 | a converter for CSV files | [library](status/library.md) |
