@@ -3,7 +3,7 @@ type: Reference
 title: Reading a page
 description: "The components that show a page of a bundle. The reading view with its contents and drawer, the panel of a page, the Markdown renderer, the navigation, the head of a page, embeds, safety messages and the image viewer."
 tags: [components, reading, markdown, navigation, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-29T13:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T11:40:00Z" }
 ---
 
 # The frame of the reading view
@@ -130,8 +130,10 @@ All four come from `navigation.tsx`. `RelatedPages` takes a list of
 **`PageTurn`** (`page-turn.tsx`, client) makes the page turn like a leaf when
 a reader follows `PageNeighbours`. It stands around the whole view of a
 page, with no element between it and the route, and the page inside has the
-class `okf-page`. The links are `TurnLink` with a `direction`. How the leaf
-turns stands in `styles.css`. With `still`, or
+class `okf-page`. The links are `TurnLink` with a `direction`. The leaf
+rolls away from its lower corner like paper, on the pictures of a view
+transition. `page-curl.ts` computes the crease and gives the paper the
+background of the page, so a layout needs no rule of its own for it. With `still`, or
 without `PageTurn`, the links work as any other.
 
 **`Unfold`** (`unfold.tsx`, client) shows its children while `open` is true.

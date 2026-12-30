@@ -103,7 +103,7 @@ export const en = {
     layout: {
       roof: "Dress up",
       title: "A cookbook should look like one",
-      text: "A bundle can bring its own look. Recipes come on white linen, a manual stays plain. Five layouts are built in, from sober to a hippo in a top hat.",
+      text: "A bundle can bring its own look. Recipes come on white linen, a manual stays plain. Six layouts are built in, from sober to a hippo in a top hat.",
       alt: "A recipe for spaghetti alla carbonara in the layout Cookbook",
     },
     hazards: {
@@ -124,7 +124,7 @@ export const en = {
     ["Folder or zip", "Drop either one. Next time the app opens your last bundle by itself."],
     ["Always current", "Change a file, and the page follows within seconds."],
     ["Embeds", "A page can show a part of another one. Written once, right everywhere."],
-    ["Pages that turn", "Next and Previous turn the leaf like a book."],
+    ["Pages that turn", "Next and Previous roll the page away like paper."],
     ["Your switches", "Turn off what you do not need. The gear leads there."],
     ["Findings", "The app tells you where a bundle breaks the rules of the format."],
     ["Two languages", "The interface speaks English and German."],

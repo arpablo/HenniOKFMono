@@ -11,13 +11,15 @@ const watch = (page: Page) =>
     if (!start) return;
     document.startViewTransition = (update) => {
       const transition = start(update);
+      // The paper starts to move right after this, so look a frame later.
       void transition.ready.then(
-        () => {
-          for (const a of document.getAnimations()) {
-            const on = (a.effect as KeyframeEffect).pseudoElement ?? "";
-            if (on.includes("image-pair(okf-leaf")) seen.push(on);
-          }
-        },
+        () =>
+          requestAnimationFrame(() => {
+            for (const a of document.getAnimations()) {
+              const on = (a.effect as KeyframeEffect).pseudoElement ?? "";
+              if (/(old|new)\(okf-leaf/.test(on)) seen.push(on);
+            }
+          }),
         () => {},
       );
       return transition;
@@ -34,15 +36,12 @@ test("previous and next turn a leaf, another link does not", async ({ page, brow
   await page.goto(PAGE);
   await page.locator('.okf-neighbour[rel="next"]').click();
   await expect(page).not.toHaveURL(new RegExp(`${PAGE}$`));
-  await expect.poll(() => turned(page)).toEqual(["::view-transition-image-pair(okf-leaf-old)"]);
+  await expect.poll(() => turned(page)).toEqual(["::view-transition-old(okf-leaf-old)"]);
   await page.locator('.okf-neighbour[rel="prev"]').click();
   await expect(page).toHaveURL(new RegExp(`${PAGE}$`));
   await expect
     .poll(() => turned(page))
-    .toEqual([
-      "::view-transition-image-pair(okf-leaf-old)",
-      "::view-transition-image-pair(okf-leaf-new)",
-    ]);
+    .toEqual(["::view-transition-old(okf-leaf-old)", "::view-transition-new(okf-leaf-new)"]);
   await page
     .getByRole("navigation", { name: "Contents" })
     .getByRole("link", { name: "Revenue" })

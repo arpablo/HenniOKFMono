@@ -2,11 +2,19 @@ import cookbook from "./assets/start-cookbook.jpg";
 import cortex from "./assets/start-cortex.jpg";
 import okf from "./assets/start-okf.jpg";
 import playful from "./assets/start-playful.jpg";
+import terracotta from "./assets/start-terracotta.jpg";
 import hippo from "./assets/start-hippo.jpg";
 import type { Texts } from "./i18n/en";
 
 /** A picture for each layout of the viewer; a variant of one's own takes the one of OKF. */
-const BACKGROUNDS: Record<string, string> = { okf, playful, hippo, cortex, cookbook };
+const BACKGROUNDS: Record<string, string> = {
+  okf,
+  playful,
+  hippo,
+  cortex,
+  cookbook,
+  terracotta,
+};
 
 /** Former ids of a layout, which a stored choice may still name. */
 const FORMER: Record<string, string> = { rhino: "hippo" };

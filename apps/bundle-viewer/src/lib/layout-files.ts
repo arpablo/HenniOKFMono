@@ -111,6 +111,34 @@ import playful4LibraryHeadWebp from "../../layouts/playful/images/library-head.w
 import playful4NotFoundWebp from "../../layouts/playful/images/not-found.webp";
 import playful4SearchNoneWebp from "../../layouts/playful/images/search-none.webp";
 import playful4SignInWebp from "../../layouts/playful/images/sign-in.webp";
+import terracotta5 from "../../layouts/terracotta/layout.json";
+import terracotta5AgentsWebp from "../../layouts/terracotta/images/agents.webp";
+import terracotta5BundleEmptyWebp from "../../layouts/terracotta/images/bundle-empty.webp";
+import terracotta5BundleWebp from "../../layouts/terracotta/images/bundle.webp";
+import terracotta5ConvertersWebp from "../../layouts/terracotta/images/converters.webp";
+import terracotta5EmptyWebp from "../../layouts/terracotta/images/empty.webp";
+import terracotta5EndWebp from "../../layouts/terracotta/images/end.webp";
+import terracotta5FindWebp from "../../layouts/terracotta/images/find.webp";
+import terracotta5FolderHeadWebp from "../../layouts/terracotta/images/folder-head.webp";
+import terracotta5FolderWebp from "../../layouts/terracotta/images/folder.webp";
+import terracotta5FoldersWebp from "../../layouts/terracotta/images/folders.webp";
+import terracotta5LibraryHeadWebp from "../../layouts/terracotta/images/library-head.webp";
+import terracotta5MapsWebp from "../../layouts/terracotta/images/maps.webp";
+import terracotta5MarkSvg from "../../layouts/terracotta/images/mark.svg";
+import terracotta5NotFoundWebp from "../../layouts/terracotta/images/not-found.webp";
+import terracotta5PluginsWebp from "../../layouts/terracotta/images/plugins.webp";
+import terracotta5ReadWebp from "../../layouts/terracotta/images/read.webp";
+import terracotta5SearchNoneWebp from "../../layouts/terracotta/images/search-none.webp";
+import terracotta5SignInWebp from "../../layouts/terracotta/images/sign-in.webp";
+import terracotta5SourcesWebp from "../../layouts/terracotta/images/sources.webp";
+import terracotta5StartWebp from "../../layouts/terracotta/images/start.webp";
+import terracotta5StatusWebp from "../../layouts/terracotta/images/status.webp";
+import terracotta5StylesWebp from "../../layouts/terracotta/images/styles.webp";
+import terracotta5TrustWebp from "../../layouts/terracotta/images/trust.webp";
+import terracotta5UsersWebp from "../../layouts/terracotta/images/users.webp";
+import terracotta5ViewerWebp from "../../layouts/terracotta/images/viewer.webp";
+import terracotta5VisibilityWebp from "../../layouts/terracotta/images/visibility.webp";
+import terracotta5VocabularyWebp from "../../layouts/terracotta/images/vocabulary.webp";
 
 /** Every layout by its identifier: its manifest and its pictures by the names of their files. */
 export const LAYOUT_FILES: Record<
@@ -246,6 +274,38 @@ export const LAYOUT_FILES: Record<
       "not-found.webp": playful4NotFoundWebp,
       "search-none.webp": playful4SearchNoneWebp,
       "sign-in.webp": playful4SignInWebp,
+    },
+  },
+  terracotta: {
+    manifest: terracotta5,
+    pictures: {
+      "agents.webp": terracotta5AgentsWebp,
+      "bundle-empty.webp": terracotta5BundleEmptyWebp,
+      "bundle.webp": terracotta5BundleWebp,
+      "converters.webp": terracotta5ConvertersWebp,
+      "empty.webp": terracotta5EmptyWebp,
+      "end.webp": terracotta5EndWebp,
+      "find.webp": terracotta5FindWebp,
+      "folder-head.webp": terracotta5FolderHeadWebp,
+      "folder.webp": terracotta5FolderWebp,
+      "folders.webp": terracotta5FoldersWebp,
+      "library-head.webp": terracotta5LibraryHeadWebp,
+      "maps.webp": terracotta5MapsWebp,
+      "mark.svg": terracotta5MarkSvg,
+      "not-found.webp": terracotta5NotFoundWebp,
+      "plugins.webp": terracotta5PluginsWebp,
+      "read.webp": terracotta5ReadWebp,
+      "search-none.webp": terracotta5SearchNoneWebp,
+      "sign-in.webp": terracotta5SignInWebp,
+      "sources.webp": terracotta5SourcesWebp,
+      "start.webp": terracotta5StartWebp,
+      "status.webp": terracotta5StatusWebp,
+      "styles.webp": terracotta5StylesWebp,
+      "trust.webp": terracotta5TrustWebp,
+      "users.webp": terracotta5UsersWebp,
+      "viewer.webp": terracotta5ViewerWebp,
+      "visibility.webp": terracotta5VisibilityWebp,
+      "vocabulary.webp": terracotta5VocabularyWebp,
     },
   },
 };

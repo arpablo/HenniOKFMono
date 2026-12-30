@@ -106,7 +106,7 @@ export const de: Texts = {
     layout: {
       roof: "Verkleiden",
       title: "Ein Kochbuch darf so aussehen",
-      text: "Ein Bundle kann sein eigenes Aussehen mitbringen. Rezepte liegen auf weißem Leinen, ein Handbuch bleibt schlicht. Fünf Layouts sind eingebaut, von sachlich bis zum Nilpferd mit Zylinder.",
+      text: "Ein Bundle kann sein eigenes Aussehen mitbringen. Rezepte liegen auf weißem Leinen, ein Handbuch bleibt schlicht. Sechs Layouts sind eingebaut, von sachlich bis zum Nilpferd mit Zylinder.",
       alt: "Ein Rezept für Spaghetti alla carbonara im Layout Cookbook",
     },
     hazards: {
@@ -133,7 +133,7 @@ export const de: Texts = {
       "Einbettungen",
       "Eine Seite kann einen Teil einer anderen zeigen. Einmal geschrieben, überall richtig.",
     ],
-    ["Seiten zum Umblättern", "Vor und zurück blättern wie in einem Buch."],
+    ["Seiten zum Umblättern", "Vor und zurück rollt die Seite weg wie Papier."],
     ["Deine Schalter", "Schalte ab, was du nicht brauchst. Das Zahnrad führt hin."],
     ["Befunde", "Die App sagt dir, wo ein Bundle gegen die Regeln des Formats verstößt."],
     ["Zwei Sprachen", "Die Oberfläche spricht Deutsch und Englisch."],
