@@ -44,10 +44,15 @@ irm https://raw.githubusercontent.com/arpablo/HenniOKFMono/main/apps/desktop/ins
 The installer is not signed. Downloaded in a browser, it makes SmartScreen
 warn once, and **More info** then **Run anyway** goes on.
 
-On **Linux**, download `okf-viewer-linux-x64.AppImage` from the
-pre-release `desktop-latest` of the repository, make it executable with
-`chmod +x` and start it. An AppImage needs FUSE, on Ubuntu the package
-`libfuse2t64`.
+On **Linux**, one line in a terminal puts the AppImage into `~/.local/bin`,
+adds the app to the menu and opens it:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/arpablo/HenniOKFMono/main/apps/desktop/install-linux.sh | bash
+```
+
+An AppImage needs FUSE 2, on Ubuntu the package `libfuse2t64`. The script
+says so when it is missing.
 
 # Opening a bundle
 

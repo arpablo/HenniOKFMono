@@ -64,6 +64,7 @@ topic, and its row at the top of the list below.
 
 | Date | Entry | File |
 | --- | --- | --- |
+| 2026-12-30 | the website of the desktop app | [operation](status/operation.md) |
 | 2026-12-30 | the sixth layout, Terracotta | [look](status/look.md) |
 | 2026-12-30 | Rhino is called Hippo | [look](status/look.md) |
 | 2026-12-29 | the desktop app for one bundle | [operation](status/operation.md) |

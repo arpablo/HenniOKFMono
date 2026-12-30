@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-30
+* **Update**: one line installs [the desktop app](installing/desktop-app.md) on Linux too.
 * **Update**: [The desktop app](installing/desktop-app.md) connects an agent with a prompt to copy, closes a bundle, shows a start picture for each layout, and has no ratings and no shared vocabulary.
 * **Update**: the viewer ships a sixth layout, Terracotta, with photos of books and folders in slate blue and orange. [Choosing a layout](running/layout.md), [Preparing a bundle](writing/preparing-a-bundle.md) and [Settings](reference/settings.md) name it.
 * **Update**: with **Previous** and **Next** the page now rolls away like a sheet of paper. [A page and its details](reading/page.md) says so.

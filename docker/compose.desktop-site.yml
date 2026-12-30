@@ -1,0 +1,63 @@
+# The website of the desktop app (apps/desktop-site) on a VPS behind Traefik.
+# There is no image of its own: the service "build" fetches this repository at
+# SITE_REF, builds the website into a volume and ends, and nginx serves it.
+# To bring a new state online, set SITE_REF and update the project.
+#
+# The environment of the project needs:
+#
+#   SITE_HOST=<subdomain>.<domain>             the address of the website
+#   VIEWER_URL=https://<subdomain>.<domain>    an OKF Viewer with its page /welcome
+#   SITE_REF=<commit or branch>                empty means main
+
+name: okf-desktop-site
+
+services:
+  build:
+    image: node:24-alpine
+    environment:
+      SITE_URL: https://${SITE_HOST:?SITE_HOST must be set}
+      VIEWER_URL: ${VIEWER_URL:?VIEWER_URL must be set}
+      SITE_REF: ${SITE_REF:-main}
+    # The old website stays when the download or the build fails.
+    command:
+      - sh
+      - -ec
+      - |
+        mkdir -p /tmp/source /tmp/site
+        wget -qO /tmp/source.tar.gz "https://codeload.github.com/arpablo/HenniOKFMono/tar.gz/$$SITE_REF"
+        tar -xzf /tmp/source.tar.gz -C /tmp/source --strip-components=1
+        node /tmp/source/apps/desktop-site/src/main.ts /tmp/site
+        rm -rf /site/*
+        cp -r /tmp/site/. /site/
+    volumes:
+      - site:/site
+    restart: "no"
+
+  web:
+    image: nginx:stable-alpine
+    container_name: okf-desktop-site
+    command: ["nginx", "-c", "/site/nginx.conf", "-g", "daemon off;"]
+    volumes:
+      - site:/site:ro
+    networks:
+      - traefik
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=${TRAEFIK_NETWORK:-traefik-proxy}"
+      - "traefik.http.routers.okf-desktop-site.rule=Host(`${SITE_HOST}`)"
+      - "traefik.http.routers.okf-desktop-site.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}"
+      - "traefik.http.routers.okf-desktop-site.tls=true"
+      - "traefik.http.routers.okf-desktop-site.tls.certresolver=${TRAEFIK_CERTRESOLVER:-letsencrypt}"
+      - "traefik.http.services.okf-desktop-site.loadbalancer.server.port=8080"
+    depends_on:
+      build:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+volumes:
+  site:
+
+networks:
+  traefik:
+    external: true
+    name: ${TRAEFIK_NETWORK:-traefik-proxy}

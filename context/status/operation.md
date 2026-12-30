@@ -4,6 +4,13 @@ What exists and since when, on the image, a VPS, backup, sync after a push.
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-30: the website of the desktop app
+
+`apps/desktop-site` builds the page from which the desktop app is
+installed, `docker/compose.desktop-site.yml` serves it on a VPS. Decision
+188, determination MF. `install-linux.sh` was run on Ubuntu 24.04 in a
+container, without a desktop.
+
 ## 2026-12-29: the desktop app for one bundle
 
 `apps/desktop` is the OKF Viewer as an Electron app for macOS, Windows and
