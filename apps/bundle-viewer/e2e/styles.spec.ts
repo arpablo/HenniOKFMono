@@ -135,7 +135,7 @@ test.describe("as an admin", () => {
     const html = page.locator("html");
     const mark = page.locator(".site-brand__mark");
     await expect(mark).toHaveAttribute("src", /\/mark\.[^/]+\.svg$/);
-    await page.getByRole("radio", { name: /^Rhino/ }).check({ force: true });
+    await page.getByRole("radio", { name: /^Hippo/ }).check({ force: true });
     await expect(mark).toHaveAttribute("src", /\/mark\.[^/]+\.webp$/);
     await page.getByRole("button", { name: "Cancel preview" }).click();
     await expect(mark).toHaveAttribute("src", /\/mark\.[^/]+\.svg$/);

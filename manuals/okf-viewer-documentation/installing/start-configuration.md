@@ -3,7 +3,7 @@ type: Guide
 title: The start configuration
 description: How a path or a library file fills the library on the first start, with sources, folders and a title, also with Docker.
 tags: [configuration, library, sources, folders]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T10:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T11:01:00Z" }
 ---
 
 # The very first start
@@ -109,7 +109,7 @@ bundles in it. Three more fields are optional.
 | --- | --- | --- |
 | `description` | one line of up to 240 characters, shown on the tile and on the page of the folder | the tile names what is inside |
 | `image` | the path of a cover image, JPEG, PNG or WebP up to 10 MB, relative to the library file | the tile shows the photo of a folder |
-| `layout` | the identifier of the [layout](../running/folders.md#a-layout-for-a-folder) of the folder and its bundles, such as `rhino` or the name of a custom variant | the layout of the folder above, else the general one |
+| `layout` | the identifier of the [layout](../running/folders.md#a-layout-for-a-folder) of the folder and its bundles, such as `hippo` or the name of a custom variant | the layout of the folder above, else the general one |
 
 Folders only order: a bundle may stand in several folders or in none,
 and a bundle in no folder shows on the start page as a card of its own.

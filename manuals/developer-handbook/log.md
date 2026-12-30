@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-30
+* **Update**: the layout Rhino is called Hippo now, with the identifier `hippo`. A layout names the identifiers it had before in `formerIds`. [All keys, places and rules](layouts/reference.md) and [Style variants](interface/style-variants.md) say so.
+
 ## 2026-12-29
 * **Update**: [Releases and images](viewer/releases.md) names the workflow `desktop.yml` of the desktop app.
 * **Update**: the prop `account` of `HeaderMenu` may be null, for the desktop app. [Accounts and settings](interface/accounts-and-settings.md) says so.

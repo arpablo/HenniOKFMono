@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-30
+* **Update**: [Layout of a bundle](layout.md) names the layout `hippo` in its example, which was called `rhino` before.
+
 ## 2026-12-29
 * **Create**: [Definitions of types and tags](vocabulary.md) describes the types `OKF-Typedef` and `OKF-Tagdef` with the key `x-okf-aliases`, and the shared vocabulary of a library. The start page and the [Overview](overview.md) name them.
 

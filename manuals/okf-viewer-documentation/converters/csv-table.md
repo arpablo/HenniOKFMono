@@ -3,7 +3,7 @@ type: Guide
 title: Bring in a CSV file
 description: Turn a table into a bundle with a page for each row, and say with a small file which column is the title, the folder, a link or the review.
 tags: [csv, converters, sources]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T14:15:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T09:15:00Z" }
 ---
 
 # What you get
@@ -12,15 +12,16 @@ Many offices keep a list of their software in a table. This one has three
 rows.
 
 ```csv
-name,category,purpose,owner,status,replaced_by,last_reviewed
-Slack,Communication,Team chat,Anna Miller,active,,2026-11-03
-Zoom,Communication,Video calls,Ben Carter,active,,2026-10-20
-Skype,Communication,Video calls,Anna Miller,retired,Zoom,2026-05-12
+name,category,purpose,owner,status,replaced_by,last_changed,last_reviewed
+Slack,Communication,Team chat,Anna Miller,active,,2026-10-30,2026-11-03
+Zoom,Communication,Video calls,Ben Carter,active,,2026-12-08,2026-10-20
+Skype,Communication,Video calls,Anna Miller,retired,Zoom,2026-05-12,2026-05-12
 ```
 
 The converter makes a page of each row. Skype becomes a page in the folder
 Communication. The viewer marks it as deprecated, leads to Zoom and shows
-that Anna Miller reviewed it.
+that Anna Miller reviewed it. The row for Zoom changed after its review, so
+that review no longer counts.
 
 # Prepare the folder
 
@@ -44,7 +45,7 @@ Save this beside the table as `csv-okf.json`.
   "description": { "columns": ["purpose"] },
   "body": { "facts": ["owner", "last_reviewed"] },
   "maps": [{ "title": "Software by owner", "groupBy": "owner" }],
-  "modified": ["last_reviewed"],
+  "modified": ["last_changed"],
   "provenance": {
     "actors": {
       "Anna Miller": "human:anna.miller",
@@ -69,7 +70,8 @@ npm run csv -- publish --source <folder> --target <empty-folder>
 ```
 
 The output names each row that was left out and each value that could not be
-used, with its line in the table. Your table is not changed.
+used, with its line in the table. It also names Zoom, because no review of that row
+counts any more. Your table is not changed.
 
 To connect the result with a viewer, run `npm run csv -- serve --source <folder>`
 as a service, or give `publish` the address of a Git repository. Both work as
@@ -142,3 +144,8 @@ that is not listed is reported and left out.
 A review counts only when it is not older than the last change. Name the
 column with the last change under `modified`. Without it the time of the file
 applies, and every edit of the table would make all reviews outdated.
+
+Do not name the column of the review there. The two dates would always be the
+same, and an old review would go on counting for a row that changed since.
+Whoever edits a row also enters the new date in the column with the last
+change.

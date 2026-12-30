@@ -206,7 +206,9 @@ it("the table of the guide becomes a bundle with its configuration", async () =>
     ],
     { cwd: directory, encoding: "utf8", env: terminal() },
   );
-  expect(run.stdout).toContain("0 errors, 0 warnings, 0 info");
+  // The row for Zoom changed after its review.
+  expect(run.stdout).toContain("0 errors, 0 warnings, 1 info");
+  expect(run.stdout).toMatch(/communication\/zoom\.md +verification-outdated/);
   expect(run.status).toBe(0);
   const skype = fs.readFileSync(path.join(directory, "out/communication/skype.md"), "utf8");
   expect(skype).toContain("status: deprecated\nsuperseded_by: zoom.md\n");

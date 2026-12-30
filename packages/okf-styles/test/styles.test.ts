@@ -26,6 +26,7 @@ import {
   StyleInput,
   StyleValues,
   contrast,
+  currentStyleId,
   isCustomId,
   isStyle,
   registerStyles,
@@ -351,6 +352,40 @@ describe("the storage", () => {
     deleteStyle("house");
     expect(knownStyle("house")).toBe(false);
     expect(appliedStyle(customStyles(), "house").id).toBe("night");
+  });
+
+  it("takes a former identifier for the variant that has another one today", () => {
+    registerStyles([OKF_STYLE, { ...ROUND, formerIds: ["circle"] }, DARK]);
+    expect(currentStyleId("circle")).toBe("round");
+    expect(currentStyleId("gone")).toBe("gone");
+    expect(isStyle("circle")).toBe(false);
+    expect(isCustomId("circle")).toBe(false);
+    expect(knownStyle("circle")).toBe(true);
+
+    // The environment, the stored choice, a visitor's own choice and a place.
+    configureStyles({ directory: dir, fallback: "circle" });
+    expect(appliedStyle()).toMatchObject({ id: "round", origin: "environment" });
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, ".chosen"), "circle\n");
+    expect(chosenStyle()).toBe("round");
+    expect(appliedStyle(customStyles(), "circle")).toMatchObject({
+      id: "round",
+      origin: "personal",
+      base: "round",
+    });
+    expect(appliedStyle(customStyles(), "okf", "circle")).toMatchObject({
+      id: "round",
+      origin: "place",
+    });
+    expect(setChosenStyle("circle")).toBe("round");
+
+    // A custom variant stored on it keeps its base.
+    fs.writeFileSync(
+      path.join(dir, "old.json"),
+      JSON.stringify({ id: "old", name: "Old", base: "circle", values: {} }),
+    );
+    expect(customStyles().find((c) => c.id === "old")?.base).toBe("round");
+    expect(saveStyle("new", { name: "New", base: "circle", values: {} }).base).toBe("round");
   });
 
   it("applies the variant of a place before the own choice, while it is known", () => {

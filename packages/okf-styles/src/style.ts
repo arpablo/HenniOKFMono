@@ -26,6 +26,8 @@ export type HeaderPart = (typeof HEADER_PARTS)[number];
 /** A variant that comes with the application: plain data, so that a page hands it to the browser. */
 export type ShippedStyle = {
   id: string;
+  /** Identifiers it had before; a stored choice under one of them still means it. */
+  formerIds?: readonly string[];
   name: string;
   /** One sentence for the card of the choice. */
   description: { en: string; de: string };
@@ -93,6 +95,15 @@ export function registerStyles(styles: readonly ShippedStyle[]): void {
 /** Every shipped variant; without a registration OKF alone. */
 export function shippedStyles(): readonly ShippedStyle[] {
   return slot[KEY] ?? [OKF_STYLE];
+}
+
+/**
+ * The identifier a variant has today for one it had before (`formerIds`);
+ * any other comes back as it is. Whoever reads an identifier from a file, a
+ * cookie, the environment or a bundle sends it through here.
+ */
+export function currentStyleId(id: string): string {
+  return shippedStyles().find((s) => s.formerIds?.includes(id))?.id ?? id;
 }
 
 export function isStyle(value: unknown): value is StyleId {
@@ -333,7 +344,10 @@ const Name = z
   .regex(/^\P{Cc}*$/u);
 
 /** The base of a custom variant. Read at the check, so that a later registration counts. */
-const Base = z.string().refine(isStyle, { error: "no shipped variant" });
+const Base = z
+  .string()
+  .overwrite(currentStyleId)
+  .refine(isStyle, { error: "no shipped variant" });
 
 /** What comes when saving: name, base, values. The identifier stands in the address. */
 export const StyleInput = z.object({ name: Name, base: Base, values: StyleValues }).strict();
@@ -350,9 +364,9 @@ export const CustomStyle = z
   .strict();
 export type CustomStyle = z.infer<typeof CustomStyle>;
 
-/** An identifier under which a custom variant may be stored. */
+/** An identifier under which a custom variant may be stored: none a shipped variant has or had. */
 export function isCustomId(value: string): boolean {
-  return SLUG.test(value) && value.length <= LIMITS.id && !isStyle(value);
+  return SLUG.test(value) && value.length <= LIMITS.id && !isStyle(currentStyleId(value));
 }
 
 /* --- From the values to CSS --------------------------------------------------- */

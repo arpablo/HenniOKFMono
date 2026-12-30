@@ -3,7 +3,7 @@ type: Article
 title: "OKF Is a Contract. You Don't Have to Write in It."
 description: "Part 3 of 6. Why knowledge can stay in a table or in Obsidian and still show up in the OKF Viewer, how a few lines set up the two converters, and what they cannot do yet."
 tags: [okf, contract, converters, csv, obsidian, sources, series]
-generated: { by: claude-code/2.1.358, at: "2026-12-29T09:44:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T09:15:00Z" }
 ---
 
 ![A brushed steel rail with three different steel containers, a tray with a grid, a tall holder and a round tin, each hanging on the same walnut connector](images/photo-contract.jpg)
@@ -84,10 +84,10 @@ Here are three rows of a software list for an invented company, with the
 columns that matter here.
 
 ```csv
-name,category,purpose,owner,status,replaced_by,last_reviewed
-Slack,Communication,Team chat,Anna Miller,active,,2026-11-03
-Zoom,Communication,Video calls,Ben Carter,active,,2026-10-20
-Skype,Communication,Video calls,Anna Miller,retired,Zoom,2026-05-12
+name,category,purpose,owner,status,replaced_by,last_changed,last_reviewed
+Slack,Communication,Team chat,Anna Miller,active,,2026-10-30,2026-11-03
+Zoom,Communication,Video calls,Ben Carter,active,,2026-12-08,2026-10-20
+Skype,Communication,Video calls,Anna Miller,retired,Zoom,2026-05-12,2026-05-12
 ```
 
 And this is the row for Skype once the viewer shows it.
@@ -167,7 +167,7 @@ What if you mistype something? Write `categorie` instead of `category`,
 and the converter stops, writes nothing and tells you why.
 
 ```text
-csv-okf.json: the table has no column "categorie", only name, category, purpose, owner, status, replaced_by, last_reviewed.
+csv-okf.json: the table has no column "categorie", only name, category, purpose, owner, status, replaced_by, last_changed, last_reviewed.
 ```
 
 Correct the word, run it again, done. You can build up the file like this,

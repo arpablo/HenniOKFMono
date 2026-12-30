@@ -64,7 +64,11 @@ topic, and its row at the top of the list below.
 
 | Date | Entry | File |
 | --- | --- | --- |
+<<<<<<< HEAD
 | 2026-12-29 | the desktop app for one bundle | [operation](status/operation.md) |
+=======
+| 2026-12-30 | Rhino is called Hippo | [look](status/look.md) |
+>>>>>>> origin/main
 | 2026-12-29 | the vocabulary is easier to find | [profile](status/profile.md) |
 | 2026-12-29 | a shared vocabulary for types and tags | [profile](status/profile.md) |
 | 2026-12-29 | a map as an e-book | [reading](status/reading.md) |
@@ -94,6 +98,7 @@ topic, and its row at the top of the list below.
 | 2026-12-26 | the converters as services in Docker | [operation](status/operation.md) |
 | 2026-12-25 | the current page in view in the contents | [reading](status/reading.md) |
 | 2026-12-26 | a series of six articles | [documents](status/documents.md) |
+| 2026-12-30 | a review older than the file is named | [library](status/library.md) |
 | 2026-12-27 | the page of the sources as a short list | [library](status/library.md) |
 | 2026-12-26 | one folder of a repository as the source of a converter | [library](status/library.md) |
 | 2026-12-26 | a converter for CSV files | [library](status/library.md) |

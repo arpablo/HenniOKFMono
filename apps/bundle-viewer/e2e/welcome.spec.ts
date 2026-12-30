@@ -59,13 +59,13 @@ test.describe("the page", () => {
     await accessible(page);
   });
 
-  test("under Rhino its own pictures take the place of the photos", async ({ page }) => {
+  test("under Hippo its own pictures take the place of the photos", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/welcome");
     const photos = page.locator(".welcome img:visible");
     await expect(photos).toHaveCount(9);
     const before = await photos.evaluateAll((all) => all.map((e) => e.getAttribute("src")));
-    await page.evaluate(() => document.documentElement.setAttribute("data-style", "rhino"));
+    await page.evaluate(() => document.documentElement.setAttribute("data-style", "hippo"));
     // One per chapter, the end, and the start below the stage.
     await expect(page.locator(".welcome img:visible")).toHaveCount(10);
     for (const img of await page.locator(".welcome img:visible").all()) {

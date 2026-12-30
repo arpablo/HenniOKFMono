@@ -15,7 +15,7 @@ builds a dmg and a zip file for arm64 and x64 with an ad-hoc signature and
 an installer for Windows and an AppImage for Linux, tries each, and puts
 them into the pre-release `desktop-latest`. `apps/desktop/install.sh` and
 `install.ps1` install from there. Decision 187, determinations
-MD and ME. Tried in Electron on Linux under Xvfb. Open: a run on a Mac, tests
+MH and MI. Tried in Electron on Linux under Xvfb. Open: a run on a Mac, tests
 against Electron in the workflow.
 
 ## 2026-12-26: the converters as services in Docker

@@ -118,18 +118,30 @@ test.describe("as an admin", () => {
     await expect(page.locator("[data-folder]")).toHaveCount(3);
   });
 
+  test("takes the former identifier of a layout from the cookie of a visitor", async ({
+    page,
+    context,
+    baseURL,
+  }) => {
+    await context.addCookies([{ name: "okf-style", value: "rhino", url: baseURL! }]);
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("data-style", "hippo");
+    await page.goto("/layout");
+    await expect(page.getByRole("radio", { name: /^Hippo/ })).toBeChecked();
+  });
+
   test("gives a folder a layout, before the own choice of a visitor", async ({ page }) => {
     const html = page.locator("html");
     const layout = page.getByRole("form", { name: "Layout" });
     await page.request.put("/api/style/personal", { data: { id: "playful" } });
     await page.goto(`${FOLDERS}/machines`);
-    await layout.getByLabel("Layout").selectOption({ label: "Rhino" });
+    await layout.getByLabel("Layout").selectOption({ label: "Hippo" });
     await layout.getByRole("button", { name: "Save the layout" }).click();
     await expect(layout.getByRole("status")).toHaveText("The layout is saved.");
     await expect(html).toHaveAttribute("data-style", "playful");
     await accessible(page);
     await page.goto(`${FOLDERS}/lamps`);
-    await expect(layout.locator("option").first()).toHaveText("As the folder above (Rhino)");
+    await expect(layout.locator("option").first()).toHaveText("As the folder above (Hippo)");
 
     // From page to page, without loading anew: into the folder, its bundle and back.
     await page.goto("/");
@@ -137,13 +149,13 @@ test.describe("as an admin", () => {
     await page.evaluate(() => ((window as { kept?: boolean }).kept = true));
     await page.locator('a[href="/folders/machines"]').first().click();
     await expect(page.locator("h1")).toHaveText("Machines");
-    await expect(html).toHaveAttribute("data-style", "rhino");
+    await expect(html).toHaveAttribute("data-style", "hippo");
     await page.locator('a[href="/folders/lamps"]').first().click();
     await expect(page.locator("h1")).toHaveText("Lamps");
-    await expect(html).toHaveAttribute("data-style", "rhino");
+    await expect(html).toHaveAttribute("data-style", "hippo");
     await page.locator('a[href="/bundles/lamp-manual"]').first().click();
     await expect(page).toHaveURL(/lamp-manual$/);
-    await expect(html).toHaveAttribute("data-style", "rhino");
+    await expect(html).toHaveAttribute("data-style", "hippo");
     await page.locator("header .site-brand").click();
     await expect(page).toHaveURL(/\/$/);
     await expect(html).toHaveAttribute("data-style", "playful");
@@ -155,9 +167,9 @@ test.describe("as an admin", () => {
       "/graph?bundle=lamp-manual",
       "/tags?folder=lamps",
     ]) {
-      expect(await (await page.request.get(address)).text()).toContain("/style.js?style=rhino");
+      expect(await (await page.request.get(address)).text()).toContain("/style.js?style=hippo");
       await page.goto(address);
-      await expect(html).toHaveAttribute("data-style", "rhino");
+      await expect(html).toHaveAttribute("data-style", "hippo");
     }
     await page.goto("/bundles/garden-guide");
     await expect(html).toHaveAttribute("data-style", "playful");

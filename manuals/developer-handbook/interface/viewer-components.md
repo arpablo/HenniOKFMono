@@ -1,9 +1,9 @@
 ---
 type: Reference
 title: Components of the viewer
-description: "The components that belong to the OKF Viewer alone and live in its own folder. The tiles and heads of the start page, the start page of a bundle, the reading page, the search of the header, the plugins and the pictures of Playground and Rhino."
+description: "The components that belong to the OKF Viewer alone and live in its own folder. The tiles and heads of the start page, the start page of a bundle, the reading page, the search of the header, the plugins and the pictures of Playground and Hippo."
 tags: [components, bundle-viewer, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-29T11:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T11:01:00Z" }
 ---
 
 # Where they live

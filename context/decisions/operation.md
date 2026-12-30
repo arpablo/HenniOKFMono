@@ -19,8 +19,8 @@ The rules for entries and the list of all of them are in
      app for macOS shows one bundle, a folder or a zip file, without signing
      in and without comments. Only the features can be switched. MCP stays.
      A folder or a zip file can be dropped on the viewer. No Quick Look. The
-     app should start simply, without a Developer ID. Determinations MD
-     and ME.
+     app should start simply, without a Developer ID. Determinations MH
+     and MI.
 
 ## Determined by Claude, confirmed
 
@@ -88,7 +88,7 @@ On 2026-12-08, confirmed with decision 47:
 
 ## Determined by Claude, unconfirmed
 
-- **MD. How the desktop app works** (2026-12-29, unconfirmed). Decision
+- **MH. How the desktop app works** (2026-12-29, unconfirmed). Decision
   187. `apps/desktop` runs the standalone output of the viewer in a utility
   process of Electron on a Unix domain socket in the directory of the app,
   readable by its user alone, and shows it on the scheme `okf-viewer`. No
@@ -102,7 +102,7 @@ On 2026-12-08, confirmed with decision 47:
   (`ELECTRON_RUN_AS_NODE=1`), as a guest without a key. The branch
   `desktop-app` of 2026-12-21, with an owner as admin and agents with keys,
   is replaced.
-- **ME. Installing the desktop app without a Developer ID** (2026-12-29,
+- **MI. Installing the desktop app without a Developer ID** (2026-12-29,
   unconfirmed). Decision 187. The app has an ad-hoc signature. The workflow
   "Desktop" puts zip files into the pre-release `desktop-latest`, and
   `apps/desktop/install.sh` downloads one with curl, checks the signature

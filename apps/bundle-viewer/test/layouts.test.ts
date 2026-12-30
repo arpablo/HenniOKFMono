@@ -86,7 +86,7 @@ describe("the shipped layouts", () => {
     expect(SHIPPED_LAYOUTS.map((s) => s.id)).toEqual(layouts.map((layout) => layout.id));
     expect(shippedStyles()).toBe(SHIPPED_LAYOUTS);
     expect(SHIPPED_LAYOUTS[0]).toEqual(OKF_STYLE);
-    expect(shippedStyle("rhino").presets).toEqual({
+    expect(shippedStyle("hippo").presets).toEqual({
       header: ["ground", "text", "muted", "accent"],
       buttonShape: "pill",
     });
@@ -238,6 +238,16 @@ describe("the check of a layout", () => {
     expect(images["folder-tile"]).toEqual({ file: "folder.webp", layout: "okf" });
     expect(images["welcome-end"]?.alt?.en).toContain("steel bands");
     expect(Object.keys(images)).toEqual(Object.keys(LAYOUT_PLACES));
+  });
+
+  it("takes former identifiers that no layout has", () => {
+    const { layouts, faults } = check({ formerIds: ["example"] });
+    expect(faults).toEqual([]);
+    const style = layoutStyle(resolveLayout(layouts[1], layouts[0]), undefined);
+    expect(style.formerIds).toEqual(["example"]);
+    expect(check({ formerIds: ["okf"] }).faults).toEqual([
+      "sample: layout.json: formerIds: okf is taken",
+    ]);
   });
 
   it("names a wrong key, version, folder name and colour", () => {

@@ -564,6 +564,31 @@ generated: { by: "human:own", at: "2026-01-01T00:00:00Z" }
     expect(await findingsOf(r.texts)).toEqual([]);
   });
 
+  it("names the notes whose file changed after a review that counts", async () => {
+    const vault = tempDir("vault");
+    const review = "reviewed by: human:anna\nreviewed on: 2026-02-03";
+    const own = 'generated: { by: "human:own", at: "2026-01-01T00:00:00Z" }';
+    const notes: Record<string, [text: string, changed: string]> = {
+      "rewritten.md": [`created: 2026-01-01\n${review}`, "2026-03-01T10:00:00Z"],
+      "same-day.md": [`created: 2026-01-01\n${review}`, "2026-02-03T18:00:00Z"],
+      "outdated.md": [`created: 2026-02-10\n${review}`, "2026-03-01T10:00:00Z"],
+      "by-file.md": [review, "2026-03-01T10:00:00Z"],
+      "unreviewed.md": ["created: 2026-01-01", "2026-03-01T10:00:00Z"],
+      "own.md": [`${own}\n${review}`, "2026-03-01T10:00:00Z"],
+    };
+    const provenance = { verifiedBy: "reviewed by", verifiedAt: "reviewed on" };
+    writeFiles(vault, {
+      [CONFIG]: JSON.stringify({ modified: "created", provenance }),
+      ...Object.fromEntries(Object.entries(notes).map(([f, [t]]) => [f, `---\n${t}\n---`])),
+    });
+    for (const [file, [, changed]] of Object.entries(notes)) {
+      fs.utimesSync(path.join(vault, file), new Date(changed), new Date(changed));
+    }
+    const { messages } = await produce(obsidian, await open(vault), { id: "v" });
+    expect(messages).toHaveLength(1);
+    expect(messages[0].text).toMatch(/a review counts although .*: rewritten\.md$/);
+  });
+
   describe("for an index.md of the vault", () => {
     const files = {
       "index.md": "---\ndescription: All of it\nowner: Anna\n---\nWelcome. [[b/x]]",

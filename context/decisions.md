@@ -225,7 +225,11 @@ repository is looked up here.
 | 184 | One vocabulary for the types and tags of all bundles | [profile](decisions/profile.md) |
 | 185 | The bundle and the type of a result are links | [profile](decisions/profile.md) |
 | 186 | The vocabulary has a tile, and the other names show in the clouds | [profile](decisions/profile.md) |
+<<<<<<< HEAD
 | 187 | The desktop app shows one bundle | [operation](decisions/operation.md) |
+=======
+| 189 | Rhino is called Hippo | [look](decisions/look.md) |
+>>>>>>> origin/main
 
 ## Determined by Claude, confirmed
 
@@ -363,8 +367,8 @@ withdrawn by decision 21, AT to BG by decision 17.
 
 | Id | Title | File |
 | --- | --- | --- |
-| MD | How the desktop app works | [operation](decisions/operation.md) |
-| ME | Installing the desktop app without a Developer ID | [operation](decisions/operation.md) |
+| MH | How the desktop app works | [operation](decisions/operation.md) |
+| MI | Installing the desktop app without a Developer ID | [operation](decisions/operation.md) |
 | EP | The start page | [application](decisions/application.md) |
 | EQ | The article | [documents](decisions/documents.md) |
 | ER | The keys of the profile | [profile](decisions/profile.md) |
@@ -555,6 +559,9 @@ withdrawn by decision 21, AT to BG by decision 17.
 | LZ | How a map becomes an e-book | [reading](decisions/reading.md) |
 | MB | How definitions of types and tags are written and which one counts | [profile](decisions/profile.md) |
 | MC | Where the tile of the vocabulary and the other names stand | [profile](decisions/profile.md) |
+| MD | When the converter for Obsidian doubts a review | [library](decisions/library.md) |
+| ME | The last change of a row in the examples of tables | [library](decisions/library.md) |
+| MG | The old name of a renamed layout keeps working | [look](decisions/look.md) |
 | MA | Where the focus goes when a link leads into the reader | [reading](decisions/reading.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |

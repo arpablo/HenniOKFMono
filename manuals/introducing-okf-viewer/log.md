@@ -1,5 +1,9 @@
 # Update Log
 
+## 2026-12-30
+
+* **Update**: the table in [part 3](okf-as-a-contract.md) has a column for the last change of a row, and [The control file](details/control-file.md) names it under `modified` in place of the date of the review.
+
 ## 2026-12-29
 
 * **Update**: [part 6](beyond-plain-okf.md) and [Maps](details/maps.md) say how a map is read as one text and taken along as an e-book, with a picture of the reader. The screenshot of Viewer Configuration shows all switches.

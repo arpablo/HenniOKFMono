@@ -7,6 +7,7 @@ import {
   type ShellTexts,
   StyleInput,
   type StyleId,
+  currentStyleId,
   isCustomId,
   isStyle,
   shellTexts,
@@ -177,6 +178,7 @@ export function chosenStyle(custom: readonly CustomStyle[] = customStyles()): st
     raw = fs
       .readFileSync(/*turbopackIgnore: true*/ path.join(directory(), CHOSEN), "utf8")
       .trim();
+    raw = currentStyleId(raw);
   } catch (error) {
     if (absent(error)) return null;
     throw error;
@@ -186,7 +188,7 @@ export function chosenStyle(custom: readonly CustomStyle[] = customStyles()): st
 
 /** The variant the environment names, if it is a known one; otherwise OKF. */
 export function defaultStyle(custom: readonly CustomStyle[] = customStyles()): string {
-  const raw = config()?.fallback?.trim();
+  const raw = currentStyleId(config()?.fallback?.trim() ?? "");
   return raw && known(raw, custom) ? raw : DEFAULT_STYLE;
 }
 
@@ -217,10 +219,11 @@ export function appliedStyle(
   personal: string | null = null,
   place: string | null = null,
 ): AppliedStyle {
-  for (const [id, origin] of [
+  for (const [named, origin] of [
     [place, "place"],
     [personal, "personal"],
   ] as const) {
+    const id = named && currentStyleId(named);
     if (!id || !known(id, custom)) continue;
     const own = custom.find((s) => s.id === id) ?? null;
     return { id, origin, custom: own, base: own ? own.base : (id as StyleId) };
@@ -252,16 +255,17 @@ export function appliedShellTexts(
   );
 }
 
-/** Whether an identifier names a shipped or an existing custom variant. */
+/** Whether an identifier, also a former one, names a shipped or an existing custom variant. */
 export function knownStyle(id: string): boolean {
-  return known(id, customStyles());
+  return known(currentStyleId(id), customStyles());
 }
 
 /** Sets the variant for everyone. Only a known identifier; the input is unchecked. */
-export function setChosenStyle(id: unknown): string {
-  if (typeof id !== "string" || !known(id, customStyles())) {
+export function setChosenStyle(input: unknown): string {
+  if (typeof input !== "string" || !knownStyle(input)) {
     throw new StyleRejected(404, "This variant does not exist.");
   }
+  const id = currentStyleId(input);
   writeAtomically(path.join(directory(), CHOSEN), `${id}\n`);
   return id;
 }

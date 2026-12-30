@@ -43,7 +43,7 @@ services:
       # OKF_BUNDLE: "/bundle"
 
       # The style variant while the admin has chosen none: okf, playful,
-      # rhino, cortex, cookbook or the name of a custom variant.
+      # hippo, cortex, cookbook or the name of a custom variant.
       # OKF_STYLE: "okf"
       # The extensions that are on until the admin switches one, or none.
       # OKF_EXTENSIONS: "maps,skills,hazards,embeds,vocabulary,scp,ratings,related,svg-images,reader,bundle-layout,page-turn"
