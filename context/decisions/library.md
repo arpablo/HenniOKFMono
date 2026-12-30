@@ -354,6 +354,14 @@ On 2026-12-08, confirmed with decision 47:
   matter beside `x-origin-properties`, since extensions read them there. The
   text of a map stays as it is in the vault (decision 147). The
   command `ids` follows the file too.
+- **MD. When the converter for Obsidian doubts a review** (2026-12-30,
+  unconfirmed). The example of `modified` names no date of creation any more,
+  since a review would go on counting for a rewritten text. One message names
+  the notes, five at most, whose review counts by the properties although the
+  file changed on a later day in UTC. The day of the review is left out, because
+  writing the review changes the file. It is a message and changes no date: a
+  copied vault or a commit without a change of the text gives a file a new
+  time as well.
 - **KT. Which links of a map count** (2026-12-26, unconfirmed). Decision
   147, in `packages/okf/src/maps.ts`, for every bundle. All lists at the top
   level that link something of the bundle follow each other. An entry that

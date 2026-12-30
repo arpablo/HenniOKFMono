@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-30
+* **Update**: [The file obsidian-okf.json](converters/obsidian-configuration.md#the-last-change) no longer names the date of creation as the last change, says why, and describes the message about a review older than the file.
+
 ## 2026-12-29
 * **Update**: the settings have a tile for the vocabulary, and the lists of all types and all tags and the page of a definition show the other names. [One vocabulary for all bundles](running/vocabulary.md), [The settings at a glance](running/settings-overview.md) and [Tags, types and the graph](reading/exploring.md) say so.
 * **Create**: [One vocabulary for all bundles](running/vocabulary.md) describes how an admin chooses the bundle that says what types and tags mean. [Tags, types and the graph](reading/exploring.md), [Searching](reading/searching.md), [Adding maps, hazards and embeds](writing/adding-extensions.md), [Extensions](running/extensions.md), [The tools](agents/tools.md), [Settings](reference/settings.md) and [The data directory](reference/data-directory.md) take it in.
