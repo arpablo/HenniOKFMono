@@ -14,7 +14,7 @@ import {
 } from "@okfmono/okf-react/folder-manager";
 import { format } from "@okfmono/okf-react/i18n";
 import { customStyles } from "@okfmono/okf-styles/store";
-import { shippedStyles } from "@okfmono/okf-styles/style";
+import { currentStyleId, shippedStyles } from "@okfmono/okf-styles/style";
 import { NotConfiguredNotice } from "../../../../components/notices";
 import { getTexts } from "../../../../i18n/server";
 import {
@@ -93,8 +93,9 @@ export default async function EditFolderPage({ params }: Params) {
   const image = library.images.get(id);
   const layouts = [...shippedStyles(), ...customStyles()].map(({ id, name }) => ({ id, name }));
   const above = folder.parent
-    ? tree.layoutOf(folder.parent, (l) => layouts.some((o) => o.id === l))
+    ? tree.layoutOf(folder.parent, (l) => layouts.some((o) => o.id === currentStyleId(l)))
     : null;
+  const inherited = above && layouts.find((l) => l.id === currentStyleId(above));
   const question =
     own.size === 1
       ? format(F.deleteQuestionOne, { name: folder.name })
@@ -162,9 +163,9 @@ export default async function EditFolderPage({ params }: Params) {
           </h2>
           <LayoutForm
             id={id}
-            layout={folder.layout ?? null}
+            layout={folder.layout ? currentStyleId(folder.layout) : null}
             layouts={layouts}
-            inherited={layouts.find((l) => l.id === above)?.name ?? null}
+            inherited={inherited ? inherited.name : null}
             action={setLayoutAction}
             t={t}
           />

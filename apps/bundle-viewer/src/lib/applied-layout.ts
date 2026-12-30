@@ -3,6 +3,7 @@ import { cache } from "react";
 import { currentPersonalStyle } from "@okfmono/okf-next/personal-style";
 import type { Locale } from "@okfmono/okf-react/i18n";
 import { appliedStyle, customStyles, knownStyle } from "@okfmono/okf-styles/store";
+import { currentStyleId } from "@okfmono/okf-styles/style";
 import { ensureInstance } from "./instance";
 import { featureActive } from "./extensions";
 import { LAYOUT_FILES } from "./layout-files";
@@ -67,7 +68,8 @@ export const placeLayout = cache(async (): Promise<string | null> => {
   await ensureInstance();
   const address = (await headers()).get(ADDRESS_HEADER);
   const place = address ? placeOf(address) : null;
-  return place ? layoutOfPlace(await loadLibrary(), place, rules()) : null;
+  const layout = place && layoutOfPlace(await loadLibrary(), place, rules());
+  return layout ? currentStyleId(layout) : null;
 });
 
 /** Whether some folder or bundle has a layout of its own, so that a choice does not reach everywhere. */

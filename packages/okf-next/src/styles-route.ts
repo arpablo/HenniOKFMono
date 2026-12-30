@@ -1,6 +1,6 @@
 import { can } from "@okfmono/okf-accounts/roles";
 import { identify } from "@okfmono/okf-accounts/users";
-import { PERSONAL_STYLE_COOKIE, styleScript } from "@okfmono/okf-styles/style";
+import { PERSONAL_STYLE_COOKIE, currentStyleId, styleScript } from "@okfmono/okf-styles/style";
 import {
   StyleRejected,
   appliedStyle,
@@ -194,10 +194,11 @@ export function personalStyleRoute(prepare?: Prepare) {
       }
       try {
         const input = await body(request, STYLE_BODY_LIMITS.choice);
-        const id = (input as { id?: unknown } | null)?.id;
-        if (typeof id !== "string" || !knownStyle(id)) {
+        const named = (input as { id?: unknown } | null)?.id;
+        if (typeof named !== "string" || !knownStyle(named)) {
           throw new StyleRejected(404, "This variant does not exist.");
         }
+        const id = currentStyleId(named);
         const response = json({ id });
         response.headers.append("set-cookie", personalCookieHeader(request, id));
         return response;

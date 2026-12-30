@@ -2,7 +2,7 @@ import { cookies, headers } from "next/headers";
 import { type SignedIn, can } from "@okfmono/okf-accounts/roles";
 import { identify } from "@okfmono/okf-accounts/users";
 import { knownStyle } from "@okfmono/okf-styles/store";
-import { PERSONAL_STYLE_COOKIE } from "@okfmono/okf-styles/style";
+import { PERSONAL_STYLE_COOKIE, currentStyleId } from "@okfmono/okf-styles/style";
 
 /**
  * The style variant a visitor chose for himself. It stands in the cookie
@@ -31,7 +31,7 @@ export function mayChooseStyle(who: SignedIn | null): boolean {
 
 /** The own choice that applies for a visitor, or null. */
 export function personalStyleFor(who: SignedIn | null, chosen: string | null): string | null {
-  return chosen && mayChooseStyle(who) && knownStyle(chosen) ? chosen : null;
+  return chosen && mayChooseStyle(who) && knownStyle(chosen) ? currentStyleId(chosen) : null;
 }
 
 /** The own choice that applies for a request, or null. */

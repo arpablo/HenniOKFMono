@@ -2,6 +2,7 @@
 
 ## 2026-12-30
 * **Update**: [Reading a page](interface/reading.md) says how `PageTurn` rolls the page away like paper.
+* **Update**: the layout Rhino is called Hippo now, with the identifier `hippo`. A layout names the identifiers it had before in `formerIds`. [All keys, places and rules](layouts/reference.md) and [Style variants](interface/style-variants.md) say so.
 
 ## 2026-12-29
 * **Update**: a layout has one more place for a picture, `settings-vocabulary`, and the clouds show the other names of a tag or a type. [All keys, places and rules](layouts/reference.md) and [Tags and graph](interface/tags-and-graph.md) say so.

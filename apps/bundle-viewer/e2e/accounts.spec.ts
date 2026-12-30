@@ -717,7 +717,7 @@ test("the sign-in shows the picture of the layout, and fits a phone", async ({ b
   const context = await browser.newContext({ storageState: GUEST });
   const page = await context.newPage();
   const pictures = new Set<string>();
-  for (const style of ["okf", "playful", "rhino", "cortex", "cookbook"]) {
+  for (const style of ["okf", "playful", "hippo", "cortex", "cookbook"]) {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/sign-in");
     await page.evaluate((s) => document.documentElement.setAttribute("data-style", s), style);
