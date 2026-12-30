@@ -11,3 +11,6 @@ packages/*/test/fixtures/
 
 # Markdown stays formatted by hand: Prettier pads table cells to equal width.
 *.md
+
+# Paged.js as its package brings it.
+apps/bundle-viewer/public/print/paged-*.js

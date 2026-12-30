@@ -2,6 +2,7 @@
 
 ## 2026-12-30
 
+* **Update**: [part 4](roles-and-visibility.md) and [Roles and accounts](details/roles-and-accounts.md) show the user management as a list whose accounts open on a click.
 * **Update**: the table in [part 3](okf-as-a-contract.md) has a column for the last change of a row, and [The control file](details/control-file.md) names it under `modified` in place of the date of the review.
 
 ## 2026-12-29

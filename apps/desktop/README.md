@@ -5,7 +5,9 @@ shows one bundle, a
 folder or a zip file, to the person at the computer. No one signs in, no one
 comments, and no network port is opened. Reading, the search, the graph, the
 maps with their reader and e-book and the layouts are those of the web
-application. The gear leads to the features of the viewer, which can be
+application. A map is saved as a PDF file directly: the print view calls
+`window.okfDesktop.savePdf()`, and the app writes the pages with
+`printToPDF`. The gear leads to the features of the viewer, which can be
 switched on and off. Ratings and the shared vocabulary are always off, since no one signs in and
 there is only one bundle (`DESKTOP_OFF` in `apps/bundle-viewer/src/lib/extensions.ts`).
 

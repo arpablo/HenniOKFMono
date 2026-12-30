@@ -3,7 +3,7 @@ type: Reference
 title: Components of the viewer
 description: "The components that belong to the OKF Viewer alone and live in its own folder. The tiles and heads of the start page, the start page of a bundle, the reading page, the search of the header, the plugins and the pictures of Playground and Hippo."
 tags: [components, bundle-viewer, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-30T11:01:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T12:45:00Z" }
 ---
 
 # Where they live
@@ -92,6 +92,14 @@ with `toMarkup` of `src/lib/ebook-markup.ts` and hands them to `writeEpub` of
 `src/lib/epub.ts`. `toMarkup` knows server components without hooks, HTML and
 `Link`. A component that runs in the browser stops the book with an error, so
 none may stand inside `ConceptText`.
+
+The page `/bundles/<slug>/print/<map>` shows the same book laid out in pages.
+`mapBook` in `map-ebook.tsx` makes the book for both. `printDocument` of
+`src/lib/print-document.ts` writes it as one HTML document without the frame of
+the viewer, and `printStyles` of `src/lib/print-layout.ts` writes the size of
+the paper, the margins and the type as a style sheet. In the browser
+`public/print/print.js` waits for the fonts and images and lets Paged.js fill
+the pages. Paged.js lies beside it as a file with its version in the name.
 
 # Search, graph and tags
 

@@ -394,6 +394,31 @@ ipcMain.handle("okf:choose", async (event, kind: unknown) => {
 ipcMain.on("okf:open", (event, file: unknown) => {
   if (fromApp(event) && typeof file === "string" && file) void openBundle(file);
 });
+// The print view of a map saves itself as a PDF file instead of the dialog to print.
+ipcMain.handle("okf:pdf", async (event, title: unknown) => {
+  if (!fromApp(event)) return false;
+  return savePdf(event.sender, typeof title === "string" ? title : "");
+});
+
+/**
+ * Saves the page as a PDF file where the person chooses, with the size of the
+ * pages the print view sets. Whether a file was written.
+ */
+async function savePdf(contents: Electron.WebContents, title: string): Promise<boolean> {
+  const name = `${title.replace(/[\\/:*?"<>|]+/g, " ").trim() || "map"}.pdf`;
+  const options: Electron.SaveDialogOptions = {
+    defaultPath: path.join(app.getPath("documents"), name),
+    filters: [{ name: "PDF", extensions: ["pdf"] }],
+  };
+  const result = window
+    ? await dialog.showSaveDialog(window, options)
+    : await dialog.showSaveDialog(options);
+  if (result.canceled || !result.filePath) return false;
+  const pdf = await contents.printToPDF({ preferCSSPageSize: true, printBackground: true });
+  fs.writeFileSync(result.filePath, pdf);
+  shell.showItemInFolder(result.filePath);
+  return true;
+}
 
 // A folder or a zip file dropped on the icon of the app, or opened with it in the Finder.
 app.on("open-file", (event, file) => {

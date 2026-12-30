@@ -126,6 +126,12 @@ export const ENV = {
 export const DESKTOP_MODE = "desktop";
 
 /**
+ * The address the desktop app serves its pages at (`apps/desktop/src/bridge.ts`).
+ * A book of a map names it, since the request there comes as plain HTTP.
+ */
+export const DESKTOP_ORIGIN = "okf-viewer://app";
+
+/**
  * Whether the application runs as the viewer of one person on one computer
  * (`OKF_MODE=desktop`): no one signs in, no one comments, guests choose a
  * layout and change the features of the viewer.

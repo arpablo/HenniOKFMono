@@ -3,7 +3,7 @@ type: Guide
 title: Access for agents
 description: Giving an AI agent an account and an API key, or letting agents read without one.
 tags: [agents, api-key, mcp, access]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T09:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T12:25:00Z" }
 ---
 
 # What an agent can do
@@ -16,7 +16,8 @@ writes and answers comments. It never changes a bundle.
 
 1. Create an account with the role **agent** under **Users**
    ([Accounts](accounts.md)).
-2. Enter a label such as "Claude Code" on its card and press **Create key**.
+2. Click the account to open it, enter a label such as "Claude Code" and press
+   **Create key**.
 3. The key, starting with `okfa_`, is shown **only now**. Copy it and hand it
    to the person who connects the agent
    ([Connecting an agent](../agents/connecting.md)).

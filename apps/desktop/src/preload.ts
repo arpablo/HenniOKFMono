@@ -1,7 +1,8 @@
 /**
  * The preload script of the window. The pages of the viewer need nothing of
  * Node. The start page gets `window.okfDesktop.choose()`, which opens the
- * file dialog of the system for a folder or a zip file. On every page a
+ * file dialog of the system for a folder or a zip file. The print view of a
+ * map gets `window.okfDesktop.savePdf()`, which saves it as a PDF file. On every page a
  * folder or a zip file dropped on the window is opened as the bundle.
  */
 
@@ -11,6 +12,7 @@ import { texts } from "./language";
 contextBridge.exposeInMainWorld("okfDesktop", {
   choose: (kind: "directory" | "zip"): Promise<void> =>
     ipcRenderer.invoke("okf:choose", kind === "zip" ? "zip" : "directory"),
+  savePdf: (title: string): Promise<boolean> => ipcRenderer.invoke("okf:pdf", String(title)),
 });
 
 /** Whether a drag carries files from outside the page. */

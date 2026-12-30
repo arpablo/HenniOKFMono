@@ -3,7 +3,7 @@ type: Reference
 title: Accounts and settings
 description: "The components for accounts and for the admin. Signing in and up, the own account, the user management, the header menu, the forms of folders and sources, and the choice and the editor of the style variants."
 tags: [components, accounts, settings, admin, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-29T18:00:00Z" }
+generated: { by: claude-code/2.1.353, at: "2026-12-30T12:25:00Z" }
 ---
 
 # Forms with server actions
@@ -29,6 +29,10 @@ All of them come from `accounts.tsx` and take `t: Pick<OkfLabels, "accounts">`.
 | `AccountMenu` | the account in the header, a link to sign in or the name with its links | `who`, `signInHref`, `accountHref`, `usersHref`, `stylesHref`, `statusHref`, `adminLinks`, `favorites` |
 | `AccountManager` | the own account, with password, e-mail address, passkeys and signing out | `origin`, `signOutTo`, `signInAgainHref`, `email`, `locale` |
 | `UserManager` | the user management of the admin, with roles, passwords, API keys of agents and the approval of new accounts | `accounts`, `self`, `actions` |
+
+`UserManager` lists the accounts like `SourceManager` lists the sources, with
+the same classes. An account takes two lines, a click opens its forms, and a
+button below the list opens the form for a new account.
 
 `UserActions` bundles the server actions of the user management,
 `create`, `setRole`, `setPassword`, `ban`, `remove`, `createApiKey`,

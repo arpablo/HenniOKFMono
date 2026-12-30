@@ -3,7 +3,7 @@ type: Guide
 title: The desktop app
 description: The OKF Viewer as an app for macOS, Windows and Linux, for one person and one bundle, without an account, a server or a network port.
 tags: [installation, desktop, macos, windows, linux, mcp]
-generated: { by: claude-code/2.1.358, at: "2026-12-30T10:40:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T15:40:00Z" }
 ---
 
 # What it is
@@ -11,7 +11,8 @@ generated: { by: claude-code/2.1.358, at: "2026-12-30T10:40:00Z" }
 The app shows one bundle, a folder or a zip file, to the person at the
 computer. It runs on macOS, Windows and Linux. No one signs in and no one comments. It opens no network port and
 needs no server. Reading, the search, the graph, the maps with their
-reader and e-book and the layouts work as in the web application.
+reader, e-book and PDF and the layouts work as in the web application. A
+map is saved as a PDF file directly, without the dialog to print.
 
 The gear leads to the features of the viewer. Each can be switched on and
 off there, as an admin does in [Extensions](../running/extensions.md).

@@ -1,11 +1,13 @@
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { buildIndex } from "@okfmono/okf-index/build";
-import { languageOf, mapEbook } from "../src/components/map-ebook";
+import { languageOf, mapBook, mapEbook } from "../src/components/map-ebook";
 import { en } from "../src/i18n/en";
 import { escapeXml, toMarkup, writeMarkup } from "../src/lib/ebook-markup";
 import { bookDisposition, bookName } from "../src/lib/epub";
 import { openMap } from "../src/lib/open-map";
+import { printDocument } from "../src/lib/print-document";
+import { readPrintLayout } from "../src/lib/print-layout";
 import { cleanUp, makeBundle, setIndex, tempDir } from "../../../test-support/helpers";
 
 /**
@@ -71,15 +73,20 @@ describe("a map as an e-book", () => {
   let restore: () => void;
   let book: Map<string, string>;
 
-  const make = async (map: string) =>
-    unzip(
-      mapEbook((await openMap("garden", map))!, {
-        origin: "https://viewer.example",
-        locale: "en",
-        t: en,
-        now: new Date("2026-12-29T10:00:00Z"),
-      }),
-    );
+  const given = {
+    origin: "https://viewer.example",
+    locale: "en" as const,
+    t: en,
+    now: new Date("2026-12-29T10:00:00Z"),
+  };
+  const make = async (map: string) => unzip(mapEbook((await openMap("garden", map))!, given));
+  const print = async (map: string, query = "") =>
+    printDocument(mapBook((await openMap("garden", map))!, given), {
+      layout: readPrintLayout(new URLSearchParams(query)),
+      back: "/bundles/garden/reader/tour",
+      locale: "en",
+      t: en,
+    });
 
   beforeAll(async () => {
     vi.stubEnv("OKF_DATA", tempDir("ebook-data"));
@@ -170,6 +177,38 @@ describe("a map as an e-book", () => {
     const empty = await make("none");
     expect(empty.get("book/nav.xhtml")).toContain('href="title.xhtml"');
     expect(empty.has("book/chapter-1.xhtml")).toBe(false);
+  });
+
+  it("is one page for the print view, with its links and images in the viewer", async () => {
+    const page = await print("tour");
+    const ids = [...page.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+    expect(new Set(ids).size).toBe(ids.length);
+    const inside = [...page.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+    expect(inside.length).toBeGreaterThan(5);
+    for (const id of inside) expect(ids).toContain(id);
+    expect(page).not.toMatch(/\.xhtml|src="images/);
+    expect(page).toMatch(/<img src="\/media\/garden\/lawn\.svg" alt="The lawn"/);
+    // On paper the address of the map is written out.
+    expect(page).toContain(">https://viewer.example/bundles/garden/reader/tour</a>");
+    expect(page).toContain("DANGER");
+    const empty = await print("none");
+    expect(empty).not.toContain('class="front contents"');
+  });
+
+  it("is laid out for the paper and the pages the address asks for", async () => {
+    const plain = await print("tour");
+    expect(plain).toContain("size:210mm 297mm");
+    expect(plain).not.toContain("@page:left");
+    const facing = await print("tour", "paper=a5&facing=1");
+    expect(facing).toContain("size:148mm 210mm");
+    // The wider margin lies at the binding: right on a left page, left on a right one.
+    expect(facing).toContain("@page:left{margin:22mm 20mm 21mm 15mm");
+    expect(facing).toContain("@page:right{margin:22mm 15mm 21mm 20mm");
+    expect(facing).toContain('<option value="a5" selected="">');
+    expect(readPrintLayout(new URLSearchParams("paper=toString&facing=yes"))).toEqual({
+      paper: "a4",
+      facing: false,
+    });
   });
 });
 

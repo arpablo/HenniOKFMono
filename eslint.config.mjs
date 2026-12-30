@@ -19,5 +19,6 @@ export default defineConfig([
     ".data*/**",
     "apps/desktop/build/**",
     "apps/desktop/release/**",
+    "apps/bundle-viewer/public/print/paged-*.js",
   ]),
 ]);
