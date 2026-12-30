@@ -202,6 +202,7 @@ img{max-width:100%;height:auto}
 img.okf-image{display:block;width:auto;max-height:${Math.round(text * 0.7)}mm;margin:0 0 1em;border-radius:1mm;break-inside:avoid}
 img.okf-image--icon{display:inline;margin:0;height:1.3em;width:auto;border-radius:0;vertical-align:middle}
 ul,ol{margin:0 0 .8em;padding-left:1.25em}
+ol{padding-left:1.9em}
 li{margin:.16em 0;padding-left:.15em}
 li:first-child{break-after:avoid}
 li::marker{color:#8a8479;font-variant-numeric:tabular-nums}

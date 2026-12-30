@@ -38,6 +38,10 @@ window.addEventListener("DOMContentLoaded", async () => {
       [{ css, cssBaseURL: document.baseURI }],
       at("pages"),
     );
+    // The style sheet of the page writes this number into the footer.
+    document.querySelectorAll("paged-page").forEach((page, index) => {
+      page.style.setProperty("--okf-page", `"${index + 1}"`);
+    });
     state.textContent = state.dataset.pages.replace("{n}", String(flow.total));
     document.documentElement.dataset.pages = String(flow.total);
     save.disabled = false;

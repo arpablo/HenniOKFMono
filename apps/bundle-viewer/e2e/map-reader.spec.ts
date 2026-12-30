@@ -160,6 +160,16 @@ test("lays the map out in pages to print, with left and right pages", async ({ p
       }, title);
   expect(await inset("Prune the roses")).toBeGreaterThan((await inset("Contents")) + 10);
 
+  // WebKit would print a page white whose content may be skipped off the screen.
+  await page.emulateMedia({ media: "print" });
+  const last = page.locator("paged-page").last();
+  await expect(last).toHaveCSS("content-visibility", "visible");
+  const number = await last.evaluate(
+    (sheet) =>
+      getComputedStyle(sheet.shadowRoot!.querySelector("#bottom-right")!, "::before").content,
+  );
+  expect(number).toBe('"5"');
+
   const missing = await page.request.get("/bundles/garden-guide/print/mowing");
   expect(missing.status()).toBe(404);
 });

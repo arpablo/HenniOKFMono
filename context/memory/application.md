@@ -163,5 +163,13 @@ because another tab may have paused recording.
   are cut off without an error. `public/print/print.js` therefore copies the
   content out of its `template`, which is inert, and waits for
   `image.decode()` and `font.load()` before it starts.
+- WebKit skips the content of `content-visibility: auto` on paper too. Paged.js
+  sets it on every page, so Safari printed white pages only. `print-document.ts`
+  sets it to `visible` for print, makes a page a pixel lower than the paper
+  (else a white page follows each), and takes the number of the footer from
+  `print.js`.
+- WebKit can be tried without a Mac: `gir1.2-webkit2-4.1` of Ubuntu prints
+  through `WebKit2.PrintOperation` into a PDF. It is not Safari itself, and
+  Playwright's WebKit makes no PDF.
 - A browser writes a variable font into a PDF as Type 3 drawings. Files of
   one weight become TrueType.
