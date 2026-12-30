@@ -118,7 +118,7 @@ export const de: Texts = {
     agent: {
       roof: "Fragen",
       title: "Lass deine KI mitlesen",
-      text: "Kopiere einen Eintrag aus dem Menü Ablage in Claude Code oder Codex. Ab dann durchsucht und liest dein Agent dieselben Seiten wie du, auch wenn die App geschlossen ist. Ohne Schlüssel, ohne offenen Port.",
+      text: "Kopiere den Prompt aus dem Menü Ablage und gib ihn Claude Code oder Codex. Dein Agent verbindet sich selbst. Ab dann durchsucht und liest er dieselben Seiten wie du, auch wenn die App geschlossen ist. Ohne Schlüssel, ohne offenen Port.",
       alt: "Ein kleiner Karteischrank aus Walnuss mit einer offenen Schublade, darauf ein Gehirn aus gebürstetem Stahl",
     },
   },

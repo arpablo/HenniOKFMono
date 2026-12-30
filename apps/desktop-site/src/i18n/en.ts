@@ -115,7 +115,7 @@ export const en = {
     agent: {
       roof: "Ask",
       title: "Let your AI read along",
-      text: "Copy one entry from the menu File into Claude Code or Codex. From then on your agent searches and reads the same pages as you, even while the app is closed. No key, no open port.",
+      text: "Copy the prompt from the menu File and give it to Claude Code or Codex. Your agent connects itself. From then on it searches and reads the same pages as you, even while the app is closed. No key, no open port.",
       alt: "A small walnut card cabinet with one drawer open, a brain of brushed steel on top",
     },
   },
