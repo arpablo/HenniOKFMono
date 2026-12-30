@@ -226,6 +226,7 @@ repository is looked up here.
 | 185 | The bundle and the type of a result are links | [profile](decisions/profile.md) |
 | 186 | The vocabulary has a tile, and the other names show in the clouds | [profile](decisions/profile.md) |
 | 189 | Rhino is called Hippo | [look](decisions/look.md) |
+| 190 | The page rolls away like paper | [reading](decisions/reading.md) |
 
 ## Determined by Claude, confirmed
 
