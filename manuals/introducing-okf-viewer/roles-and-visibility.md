@@ -3,7 +3,7 @@ type: Article
 title: "My Library Was Open to Everyone. Then It Needed Doors."
 description: "Part 4 of 6. How the OKF Viewer learned who is reading, with four roles, a user management, comments right at the paragraph they mean, and a level of visibility for every bundle."
 tags: [okf, accounts, roles, users, comments, visibility, access, series]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T12:54:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T12:25:00Z" }
 ---
 
 ![A brushed steel key cabinet with its door open, three keys with walnut tags hanging inside and a fourth lying in front of it](images/photo-keys.jpg)
@@ -71,13 +71,13 @@ library without anyone in charge would have no way back.
 # Accounts in one place
 
 Accounts live in the [user management](details/roles-and-accounts.md) at
-`/users`. Every account stands as a card with its name, username and
-role. An admin creates an account in a minute, with a name, a username,
+`/users`. Every account takes two lines with its name, role and
+username, and a click opens it. An admin creates an account in a minute, with a name, a username,
 an initial password and a role.
 
-![The user management with three accounts as cards](images/users.png)
+![The user management with four accounts, one of them open](images/users.png)
 
-On the same card the admin changes the role, sets a new password, bans
+In the open account the admin changes the role, sets a new password, bans
 the account or deletes it. A ban takes effect at once, and the API keys
 of the account stop working with it. A deleted account leaves its
 comments behind, signed with the name it had when it wrote them.
@@ -93,11 +93,11 @@ a face or the PIN of the device.
 
 # Agents are accounts too
 
-An agent gets a card in the same user management, with the role agent.
-On that card the admin creates a key with a label such as "Claude Code".
+An agent gets an account in the same user management, with the role agent.
+There the admin creates a key with a label such as "Claude Code".
 The key starts with `okfa_` and is shown exactly once.
 
-![The card of an agent with a new key, its text covered](images/api-key.png)
+![The account of an agent with a new key, its text covered](images/api-key.png)
 
 The viewer keeps only a hash of the key. Nobody can read it again, not
 even the admin. A key that leaks is revoked with one click, and the agent

@@ -4,6 +4,12 @@ What exists and since when, on accounts, sign-in, permissions, visibility, comme
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-30: the user management as a list that unfolds
+
+`/users` shows two lines per account, the forms of an account behind a click,
+and the form for a new account behind a button (`UserManager` in
+`accounts.tsx`). Decision 192, determination MK.
+
 ## 2026-12-21: bundles visible by default, `OKF_VISIBILITY_STRICT`
 
 A bundle the admin has not set is seen by everyone; the admin hides it on

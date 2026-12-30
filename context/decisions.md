@@ -228,6 +228,7 @@ repository is looked up here.
 | 189 | Rhino is called Hippo | [look](decisions/look.md) |
 | 190 | The page rolls away like paper | [reading](decisions/reading.md) |
 | 191 | A sixth layout after a picture of an interior magazine | [look](decisions/look.md) |
+| 192 | The user management folds like the page of the sources | [accounts](decisions/accounts.md) |
 
 ## Determined by Claude, confirmed
 
@@ -557,6 +558,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | MC | Where the tile of the vocabulary and the other names stand | [profile](decisions/profile.md) |
 | MD | When the converter for Obsidian doubts a review | [library](decisions/library.md) |
 | ME | The last change of a row in the examples of tables | [library](decisions/library.md) |
+| MK | How the user management is laid out | [accounts](decisions/accounts.md) |
 | MG | The old name of a renamed layout keeps working | [look](decisions/look.md) |
 | MJ | How Terracotta is laid out | [look](decisions/look.md) |
 | MA | Where the focus goes when a link leads into the reader | [reading](decisions/reading.md) |
