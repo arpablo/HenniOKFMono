@@ -132,9 +132,12 @@ jobs:
         run: |
           cp *-arm64-mac.zip okf-viewer-mac-arm64.zip
           cp "$(ls *-mac.zip | grep -v arm64 | grep -v okf-viewer)" okf-viewer-mac-x64.zip
+          cp *-arm64.dmg okf-viewer-mac-arm64.dmg
+          cp "$(ls *.dmg | grep -v arm64 | grep -v okf-viewer)" okf-viewer-mac-x64.dmg
           gh release view desktop-latest >/dev/null 2>&1 || gh release create desktop-latest \
             --prerelease --target "$GITHUB_SHA" --title "OKF Viewer for the desktop (latest build)" \
             --notes "Built by the workflow Desktop. Install with apps/desktop/install.sh or install.ps1."
           gh release upload desktop-latest --clobber \
             okf-viewer-mac-arm64.zip okf-viewer-mac-x64.zip \
+            okf-viewer-mac-arm64.dmg okf-viewer-mac-x64.dmg \
             okf-viewer-windows-x64-setup.exe okf-viewer-linux-x64.AppImage
