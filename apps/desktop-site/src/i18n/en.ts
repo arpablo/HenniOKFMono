@@ -1,0 +1,111 @@
+/** The texts of the website in English; `de.ts` has the same keys. */
+export const en = {
+  title: "OKF Viewer for Mac, Windows and Linux",
+  description:
+    "One command, and folders of Markdown become a place you like to read. The OKF Viewer for the desktop, free, without an account.",
+  product: "Desktop",
+  language: "Language",
+  newsTag: "New",
+  news: "The OKF Viewer now runs on your desktop",
+  line1: "Drop it.",
+  line2: "Read it.",
+  line3: "Explore it.",
+  intro:
+    "Somewhere on your disk lies a folder full of Markdown that nobody opens twice. Drop it on the OKF Viewer, and it turns into something you want to read: with a table of contents, search, a graph and maps that lead you through.",
+  toInstall: "Install in one line",
+  toTour: "See what it does",
+  meta: ["Free and open source", "No account", "No server"],
+  shotAlt: "The OKF Viewer shows the page The Starry Night, with the contents on the left",
+  installTitle: "One line. Then you read.",
+  installText: "Pick your system, copy the command, paste it. The app opens by itself.",
+  installLegend: "Your system",
+  copy: "Copy command",
+  copied: "Copied. Now paste it.",
+  manual: "Selected. Copy it with the keyboard.",
+  script: "Read the script first",
+  systems: {
+    mac: {
+      name: "Mac",
+      where: "Terminal",
+      steps: [
+        ["Open the Terminal", "Press Cmd and the space bar, type Terminal, press Enter."],
+        [
+          "Paste the command",
+          "It picks the build for Apple silicon or Intel and puts it into Applications.",
+        ],
+        ["Drop a folder", "Onto the window or onto the icon in the Dock."],
+      ],
+      note: "The app is not signed by Apple. Installed with this command it opens without a question, and the protection of macOS stays switched on.",
+    },
+    windows: {
+      name: "Windows",
+      where: "PowerShell",
+      steps: [
+        ["Open PowerShell", "Press the Windows key, type PowerShell, press Enter."],
+        [
+          "Paste the command",
+          "It installs the app for your user alone. No administrator needed.",
+        ],
+        ["Drop a folder", "Onto the window, or open one from the menu File."],
+      ],
+      note: "For 64-bit Windows on Intel and AMD. The installer is not signed. If Windows warns you, More info and then Run anyway goes on.",
+    },
+    linux: {
+      name: "Linux",
+      where: "Shell",
+      steps: [
+        ["Open a terminal", "Any shell with curl will do."],
+        [
+          "Paste the command",
+          "It puts the AppImage into ~/.local/bin and adds the app to your menu.",
+        ],
+        ["Drop a folder", "Onto the window, or open one from the menu File."],
+      ],
+      note: "For x86-64. An AppImage needs FUSE 2. If it is missing, the script tells you which package to install.",
+    },
+  },
+  preview:
+    "This is a preview build and about 160 MB to download. Run the same command again to get the newest one.",
+  tourTitle: "What happens to your folder",
+  tourText:
+    "The app reads one bundle at a time: a folder of Markdown pages in the Open Knowledge Format, or a zip file of one. It never changes a single file in it.",
+  chapters: {
+    map: {
+      roof: "Follow",
+      title: "Someone already knows the way",
+      text: "A map is a path through a bundle. Unfold its pages right where they stand, read on without losing your place, or take the whole map with you as an e-book.",
+      alt: "The map History of Painting, its paintings listed below the styles",
+    },
+    graph: {
+      roof: "Discover",
+      title: "See what belongs together",
+      text: "189 pages, 1,684 links, one picture. The graph shows what everything revolves around, and a click takes you there. Know what you are looking for? The search finds it.",
+      alt: "The graph of a bundle about paintings, its pages as coloured dots with links between them",
+    },
+    agent: {
+      roof: "Ask",
+      title: "Let your AI read along",
+      text: "Copy one entry from the menu File into Claude Code or Codex. From then on your agent searches and reads the same pages as you, even while the app is closed. No key, no open port.",
+      alt: "A small walnut card cabinet with one drawer open, a brain of brushed steel on top",
+    },
+  },
+  exampleTitle: "No bundle at hand?",
+  exampleText:
+    "Borrow one of ours: famous paintings, a cookbook, a coffee machine. Download the collection, unpack it and drop a folder from bundles onto the window.",
+  example: "Get the example bundles",
+  moreRoof: "Hungry for more?",
+  moreTitle: "The desktop app is the pocket edition",
+  moreText: "The full OKF Viewer runs in the browser and brings a whole library to your team.",
+  moreItems: [
+    ["Many bundles", "A library with folders and one search across all of it."],
+    ["Your team", "Accounts, roles, and comments right on the page."],
+    ["Live sources", "Bundles straight from Git, and converters for Obsidian and CSV."],
+    ["Your agents", "They read over the network and leave comments of their own."],
+  ],
+  more: "Discover the OKF Viewer",
+  source: "Source code",
+  format: "The Open Knowledge Format",
+  footer: "Shows bundles in the Open Knowledge Format",
+};
+
+export type Texts = typeof en;

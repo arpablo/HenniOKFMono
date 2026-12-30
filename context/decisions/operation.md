@@ -10,6 +10,10 @@ The rules for entries and the list of all of them are in
     (2026-12-08): the backup runs on the VPS, a push brings a new state at
     once, and a page shows all types and leads to their concepts.
     Determinations DR, DS and DT.
+188. **A website for the desktop app** (2026-12-30): a page with the
+     commands that install the app on Windows, Linux and macOS, a short
+     description of it and a link to the welcome page of the viewer, in the
+     look of the viewer.
 152. **The converters as services in Docker** (2026-12-26): both converters
      can run as further services of the Compose files. They get a directory
      mounted and convert it while it changes. The guide says how an admin
@@ -102,6 +106,13 @@ On 2026-12-08, confirmed with decision 47:
   (`ELECTRON_RUN_AS_NODE=1`), as a guest without a key. The branch
   `desktop-app` of 2026-12-21, with an owner as admin and agents with keys,
   is replaced.
+- **MF. How the website of the desktop app is built and served**
+  (2026-12-30, unconfirmed). Decision 188. `apps/desktop-site` builds one
+  page per language with Node.js alone and takes fonts, tokens and
+  `welcome.css` from the viewer. It serves the install scripts itself, so
+  the commands do not name a branch. No image of its own: a service fetches
+  the repository at a commit and builds into a volume for nginx. For Linux
+  `apps/desktop/install-linux.sh` is new.
 - **ME. Installing the desktop app without a Developer ID** (2026-12-29,
   unconfirmed). Decision 187. The app has an ad-hoc signature. The workflow
   "Desktop" puts zip files into the pre-release `desktop-latest`, and

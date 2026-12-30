@@ -30,9 +30,14 @@ irm https://raw.githubusercontent.com/arpablo/HenniOKFMono/main/apps/desktop/ins
 ```
 
 The installer is not signed. A file that PowerShell downloads carries no
-mark of the web, so SmartScreen does not warn. On Linux, the AppImage
-`okf-viewer-linux-x64.AppImage` of the pre-release `desktop-latest` runs
-after `chmod +x`.
+mark of the web, so SmartScreen does not warn.
+
+On Linux, one line puts the AppImage into `~/.local/bin` and the app into the
+menu. It names the package to install when FUSE 2 is missing:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/arpablo/HenniOKFMono/main/apps/desktop/install-linux.sh | bash
+```
 
 ## Opening a bundle
 

@@ -3,7 +3,7 @@ type: Guide
 title: The desktop app
 description: The OKF Viewer as an app for macOS, Windows and Linux, for one person and one bundle, without an account, a server or a network port.
 tags: [installation, desktop, macos, windows, linux, mcp]
-generated: { by: claude-code/2.1.358, at: "2026-12-29T18:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T09:10:00Z" }
 ---
 
 # What it is
@@ -44,10 +44,15 @@ irm https://raw.githubusercontent.com/arpablo/HenniOKFMono/main/apps/desktop/ins
 The installer is not signed. Downloaded in a browser, it makes SmartScreen
 warn once, and **More info** then **Run anyway** goes on.
 
-On **Linux**, download `okf-viewer-linux-x64.AppImage` from the
-pre-release `desktop-latest` of the repository, make it executable with
-`chmod +x` and start it. An AppImage needs FUSE, on Ubuntu the package
-`libfuse2t64`.
+On **Linux**, one line in a terminal puts the AppImage into `~/.local/bin`,
+adds the app to the menu and opens it:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/arpablo/HenniOKFMono/main/apps/desktop/install-linux.sh | bash
+```
+
+An AppImage needs FUSE 2, on Ubuntu the package `libfuse2t64`. The script
+says so when it is missing.
 
 # Opening a bundle
 

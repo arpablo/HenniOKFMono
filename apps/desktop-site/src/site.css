@@ -1,0 +1,266 @@
+/*
+ * What the website adds to the style sheet of the welcome page. `main.ts` puts
+ * the fonts, the tokens of the layout OKF and `welcome.css` before it. No
+ * colour value stands here.
+ */
+:root {
+  --container-okf-page: 75rem;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--color-okf-canvas);
+  font-family: var(--font-okf-body);
+  line-height: var(--leading-okf-body);
+  color: var(--color-okf-text);
+}
+main.welcome {
+  margin-bottom: 0;
+}
+a {
+  color: var(--color-okf-accent);
+  text-underline-offset: 4px;
+}
+:focus-visible {
+  outline: 2px solid var(--color-okf-accent);
+  outline-offset: 3px;
+}
+.site-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem max(1.5rem, calc(50vw - var(--container-okf-page) / 2 + 1.5rem));
+  border-bottom: 1px solid var(--color-okf-line);
+  background: color-mix(in srgb, var(--color-okf-canvas) 90%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-okf-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-okf-ink);
+  text-decoration: none;
+}
+.site-brand span {
+  font-weight: 400;
+  color: var(--color-okf-muted);
+}
+.site-languages {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+}
+.site-languages a {
+  padding: 0.4rem 0.2rem;
+  color: var(--color-okf-muted);
+  text-decoration: none;
+}
+.site-languages a:hover {
+  color: var(--color-okf-ink);
+}
+.site-languages span {
+  font-weight: 600;
+  color: var(--color-okf-accent);
+}
+.site-languages i {
+  width: 1px;
+  height: 1em;
+  background: var(--color-okf-line);
+}
+
+.site-window {
+  max-width: none;
+}
+.site-window img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (min-width: 960px) {
+  .welcome-stage {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    min-height: min(calc(100dvh - 4.5rem), 54rem);
+  }
+  .welcome-title {
+    font-size: clamp(3rem, 5.6vw, 5rem);
+  }
+}
+
+.site-install {
+  max-width: var(--container-okf-page);
+  margin: 0 auto;
+  padding: 4rem 1.5rem 1rem;
+}
+.site-install .welcome-head {
+  margin-bottom: 2rem;
+}
+.site-system {
+  margin-top: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid var(--color-okf-line);
+  border-radius: var(--radius-okf-lg);
+  background: var(--color-okf-surface);
+}
+@supports selector(:has(*)) {
+  .site-install:has(input[value="mac"]:checked) .site-system:not([data-system="mac"]),
+  .site-install:has(input[value="windows"]:checked) .site-system:not([data-system="windows"]),
+  .site-install:has(input[value="linux"]:checked) .site-system:not([data-system="linux"]) {
+    display: none;
+  }
+}
+.site-terminal {
+  overflow: hidden;
+  border-radius: var(--radius-okf-lg);
+  background: var(--color-okf-code);
+  color: var(--color-okf-code-ink);
+  box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--color-okf-ink) 60%, transparent);
+}
+.site-terminal__bar {
+  margin: 0;
+  padding: 0.6rem 1.25rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-okf-code-ink) 15%, transparent);
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+.site-terminal pre {
+  margin: 0;
+  padding: 1.5rem 1.25rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-okf-mono);
+  font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+  line-height: 1.6;
+}
+.site-terminal code {
+  font: inherit;
+}
+.site-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.25rem;
+  font-size: 0.95rem;
+}
+.site-copy button {
+  cursor: pointer;
+}
+.site-system .welcome-role-panel__tasks {
+  margin-top: 2.25rem;
+  font-family: var(--font-okf-body);
+  font-size: 1rem;
+}
+.site-system .welcome-role-panel__tasks strong {
+  display: block;
+  color: var(--color-okf-ink);
+}
+.site-note {
+  max-width: 52rem;
+  margin: 1.5rem 0 0;
+  font-size: 0.9rem;
+  color: var(--color-okf-muted);
+}
+
+.site-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.site-example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 3rem;
+  max-width: calc(var(--container-okf-page) - 3rem);
+  margin: 2rem auto 0;
+  padding: 2rem 0;
+  border-block: 1px solid var(--color-okf-line);
+}
+.site-example p {
+  max-width: 40rem;
+  margin: 0.5rem 0 0;
+}
+@media (max-width: 78rem) {
+  .site-example {
+    margin-inline: 1.5rem;
+  }
+}
+
+.site-more {
+  max-width: var(--container-okf-page);
+  margin: 0 auto;
+  padding: 5rem 1.5rem 0;
+}
+.site-more__card {
+  padding: clamp(1.75rem, 5vw, 4rem);
+  border: 1px solid var(--color-okf-line);
+  border-radius: var(--radius-okf-lg);
+  background: var(--color-okf-accent-soft);
+}
+.site-more .welcome-h2 {
+  max-width: 44rem;
+  margin-top: 0.6rem;
+}
+.site-more dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.5rem 2rem;
+  margin: 2.5rem 0;
+}
+.site-more dt {
+  font-weight: 600;
+  color: var(--color-okf-ink);
+}
+.site-more dd {
+  margin: 0.2rem 0 0;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 2rem max(1.5rem, calc(50vw - var(--container-okf-page) / 2 + 1.5rem));
+  border-top: 1px solid var(--color-okf-line);
+  font-size: 0.875rem;
+  color: var(--color-okf-muted);
+}
+.site-footer p {
+  margin: 0;
+}
+.site-footer a + a {
+  margin-left: 1.25rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
