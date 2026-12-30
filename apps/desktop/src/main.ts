@@ -27,7 +27,7 @@ import {
 } from "electron";
 import { HOST, ORIGIN, SCHEME, forward } from "./bridge";
 import { CookieJar } from "./cookies";
-import { mcpConfig } from "./mcp-config";
+import { mcpPrompt } from "./mcp-config";
 import { startPage } from "./start-page";
 import { texts } from "./texts";
 
@@ -269,7 +269,7 @@ async function choose(kind: "directory" | "zip"): Promise<void> {
 /** How an agent starts the MCP server of the app, to copy into its configuration. */
 async function showMcp(): Promise<void> {
   const t = texts();
-  const config = mcpConfig({
+  const prompt = mcpPrompt(t.mcpPrompt, {
     command: process.execPath,
     script: path.join(serverDirectory(), "mcp-stdio.cjs"),
     data: process.env.OKF_DATA?.trim() || null,
@@ -277,15 +277,15 @@ async function showMcp(): Promise<void> {
   const options: Electron.MessageBoxOptions = {
     type: "info",
     message: t.mcpTitle,
-    detail: `${t.mcpText}\n\n${config}`,
-    buttons: [t.copy, t.close],
+    detail: `${t.mcpText}\n\n${prompt}`,
+    buttons: [t.copyPrompt, t.close],
     defaultId: 0,
     cancelId: 1,
   };
   const { response } = window
     ? await dialog.showMessageBox(window, options)
     : await dialog.showMessageBox(options);
-  if (response === 0) clipboard.writeText(config);
+  if (response === 0) clipboard.writeText(prompt);
 }
 
 function setMenu(): void {

@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-30
+* **Update**: [The desktop app](installing/desktop-app.md) connects an agent with a prompt to copy, closes a bundle, and shows a start picture for each layout.
+
 ## 2026-12-29
 * **Create**: [The desktop app](installing/desktop-app.md) describes the OKF Viewer as an app for macOS, Windows and Linux, for one person and one bundle, its installation with one line, opening and closing a bundle, and agents over stdio. The [Admin Handbook](admin-handbook.md) takes it in.
 * **Update**: the settings have a tile for the vocabulary, and the lists of all types and all tags and the page of a definition show the other names. [One vocabulary for all bundles](running/vocabulary.md), [The settings at a glance](running/settings-overview.md) and [Tags, types and the graph](reading/exploring.md) say so.

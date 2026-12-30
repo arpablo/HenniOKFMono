@@ -45,8 +45,10 @@ Magnific (`src/assets/`).
 
 ## Agents
 
-File, Connect an Agent (MCP), shows the entry for the configuration of an
-MCP client and copies it. The client starts the MCP server itself, over
+File, Connect an Agent (MCP), shows a prompt and copies it. An agent that
+gets it adds the MCP server to its configuration, with `claude mcp add` in
+Claude Code or the JSON entry the prompt holds, and calls `list_bundles` to
+check it (`src/mcp-config.ts`). The agent starts the MCP server itself, over
 stdio, with the binary of the app as plain Node (`ELECTRON_RUN_AS_NODE=1`)
 and the script `mcp-stdio.cjs` of the app. It reads the bundle opened last,
 without a key and with the reading tools only, also while the app is closed.
