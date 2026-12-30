@@ -729,6 +729,7 @@ type Passkey = { id: string; name?: string | null; createdAt: string | Date };
 
 function Password({ t }: T) {
   const A = t.accounts.account;
+  const [shown, setShown] = useState(false);
   const [current, setCurrent] = useState("");
   const [fresh, setFresh] = useState("");
   const [repeat, setRepeat] = useState("");
@@ -759,6 +760,7 @@ function Password({ t }: T) {
       });
       return;
     }
+    setShown(false);
     setCurrent("");
     setFresh("");
     setRepeat("");
@@ -770,7 +772,9 @@ function Password({ t }: T) {
       <label className="okf-field">
         <span className="okf-field__label">{A.currentPassword}</span>
         <input
-          type="password"
+          type={shown ? "text" : "password"}
+          autoCapitalize="none"
+          spellCheck={false}
           autoComplete="current-password"
           required
           value={current}
@@ -781,7 +785,9 @@ function Password({ t }: T) {
       <label className="okf-field">
         <span className="okf-field__label">{A.newPassword}</span>
         <input
-          type="password"
+          type={shown ? "text" : "password"}
+          autoCapitalize="none"
+          spellCheck={false}
           autoComplete="new-password"
           required
           minLength={LIMITS.password}
@@ -796,7 +802,9 @@ function Password({ t }: T) {
       <label className="okf-field">
         <span className="okf-field__label">{A.repeatPassword}</span>
         <input
-          type="password"
+          type={shown ? "text" : "password"}
+          autoCapitalize="none"
+          spellCheck={false}
           autoComplete="new-password"
           required
           minLength={LIMITS.password}
@@ -806,10 +814,11 @@ function Password({ t }: T) {
         />
       </label>
       {message && (message.ok ? <Done text={message.text} /> : <Alert text={message.text} />)}
-      <div>
+      <div className="okf-row-actions">
         <button type="submit" disabled={busy} className="okf-button okf-button--primary">
           {A.changePassword}
         </button>
+        <PasswordToggle shown={shown} onToggle={() => setShown(!shown)} t={t} />
       </div>
     </form>
   );
@@ -1062,6 +1071,30 @@ function Message({ state }: { state: AccountState }) {
   );
 }
 
+/**
+ * Shows and hides what is being typed into the password fields of a form. A
+ * stored password can never be shown: only its hash is kept.
+ */
+function PasswordToggle({
+  shown,
+  onToggle,
+  name,
+  t,
+}: { shown: boolean; onToggle: () => void; name?: string } & T) {
+  const A = t.accounts.account;
+  const label = shown ? A.hidePassword : A.showPassword;
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={name ? `${label}: ${name}` : undefined}
+      className="okf-button"
+    >
+      {label}
+    </button>
+  );
+}
+
 function NewAccount({
   action,
   created,
@@ -1073,6 +1106,7 @@ function NewAccount({
   cancel: () => void;
 } & T) {
   const U = t.accounts.users;
+  const [shown, setShown] = useState(false);
   const first = useRef<HTMLInputElement>(null);
   // The form opens on a click, so the first field is where the admin goes on.
   useEffect(() => first.current?.focus(), []);
@@ -1122,7 +1156,9 @@ function NewAccount({
         <label className="okf-field">
           <span className="okf-field__label">{U.initialPassword}</span>
           <input
-            type="password"
+            type={shown ? "text" : "password"}
+            autoCapitalize="none"
+            spellCheck={false}
             name="password"
             required
             minLength={LIMITS.password}
@@ -1133,7 +1169,9 @@ function NewAccount({
         <label className="okf-field">
           <span className="okf-field__label">{U.repeatPassword}</span>
           <input
-            type="password"
+            type={shown ? "text" : "password"}
+            autoCapitalize="none"
+            spellCheck={false}
             name="passwordRepeat"
             required
             minLength={LIMITS.password}
@@ -1163,6 +1201,7 @@ function NewAccount({
           <button type="button" disabled={busy} onClick={cancel} className="okf-button">
             {U.cancel}
           </button>
+          <PasswordToggle shown={shown} onToggle={() => setShown(!shown)} t={t} />
         </div>
       </form>
     </section>
@@ -1193,8 +1232,13 @@ function AccountRow({
 } & T) {
   const U = t.accounts.users;
   const [role, submitRole] = useActionState<AccountState, FormData>(actions.setRole, null);
+  const [shown, setShown] = useState(false);
   const [password, submitPassword] = useActionState<AccountState, FormData>(
-    actions.setPassword,
+    async (before, data) => {
+      const answer = await actions.setPassword(before, data);
+      if (answer?.ok) setShown(false);
+      return answer;
+    },
     null,
   );
   const [ban, submitBan] = useActionState<AccountState, FormData>(actions.ban, null);
@@ -1269,7 +1313,9 @@ function AccountRow({
           <form action={submitPassword} className="okf-inline-form">
             {id}
             <input
-              type="password"
+              type={shown ? "text" : "password"}
+              autoCapitalize="none"
+              spellCheck={false}
               name="password"
               required
               minLength={LIMITS.password}
@@ -1279,7 +1325,9 @@ function AccountRow({
               className="okf-input"
             />
             <input
-              type="password"
+              type={shown ? "text" : "password"}
+              autoCapitalize="none"
+              spellCheck={false}
               name="passwordRepeat"
               required
               minLength={LIMITS.password}
@@ -1295,6 +1343,12 @@ function AccountRow({
             >
               {U.setPassword}
             </button>
+            <PasswordToggle
+              shown={shown}
+              onToggle={() => setShown(!shown)}
+              name={account.name}
+              t={t}
+            />
           </form>
           {(account.pending || !self) && (
             <div className="okf-row-actions">
@@ -1325,7 +1379,13 @@ function AccountRow({
                       </button>
                     </form>
                   )}
-                  <form action={submitRemoval}>
+                  <form
+                    action={submitRemoval}
+                    onSubmit={(e) => {
+                      if (!window.confirm(format(U.deleteConfirm, { name: account.name })))
+                        e.preventDefault();
+                    }}
+                  >
                     {id}
                     <button
                       type="submit"

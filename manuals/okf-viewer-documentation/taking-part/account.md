@@ -3,7 +3,7 @@ type: Guide
 title: Your account
 description: Getting an account, signing in, a forgotten password, passkeys and signing out.
 tags: [account, sign-in, passkeys]
-generated: { by: claude-code/2.1.353, at: "2026-12-19T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T12:35:00Z" }
 ---
 
 # Getting an account
@@ -42,7 +42,8 @@ Your name at the top right leads to **Account**.
 ![The account page with the password, the passkeys and signing out](../images/account.png)
 
 - **Change password** asks for the current one and a new one of at least
-  10 characters, twice. Your other sessions are signed out.
+  10 characters, twice. **Show password** makes all three readable while you
+  type. Your other sessions are signed out.
 - **E-mail address** is the address for a forgotten password. Enter a new
   one and click **Send confirmation**. It changes once you open the link
   sent to the new address.

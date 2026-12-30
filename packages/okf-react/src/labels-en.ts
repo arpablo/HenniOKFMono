@@ -572,6 +572,8 @@ export const okfEn = {
       currentPassword: "Current password",
       newPassword: "New password",
       passwordHint: "At least {n} characters.",
+      showPassword: "Show password",
+      hidePassword: "Hide password",
       repeatPassword: "Repeat the password",
       passwordChanged: "The password is changed. Other sessions are signed out.",
       passkeys: "Passkeys",
@@ -625,6 +627,8 @@ export const okfEn = {
       unbanned: "The account is active again.",
       isBanned: "banned",
       delete: "Delete",
+      deleteConfirm:
+        "Delete the account {name}? This cannot be undone. Its comments and ratings stay.",
       deleted: "The account is deleted.",
       you: "you",
       apiKeys: "API keys",

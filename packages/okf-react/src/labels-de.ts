@@ -570,6 +570,8 @@ export const okfDe: OkfLabels = {
       currentPassword: "Bisheriges Passwort",
       newPassword: "Neues Passwort",
       passwordHint: "Mindestens {n} Zeichen.",
+      showPassword: "Passwort anzeigen",
+      hidePassword: "Passwort verbergen",
       repeatPassword: "Passwort wiederholen",
       passwordChanged: "Das Passwort ist geändert. Andere Sitzungen sind abgemeldet.",
       passkeys: "Passkeys",
@@ -624,6 +626,8 @@ export const okfDe: OkfLabels = {
       unbanned: "Das Konto ist entsperrt.",
       isBanned: "gesperrt",
       delete: "Löschen",
+      deleteConfirm:
+        "Das Konto {name} löschen? Das lässt sich nicht rückgängig machen. Seine Kommentare und Bewertungen bleiben.",
       deleted: "Das Konto ist gelöscht.",
       you: "du",
       apiKeys: "API-Schlüssel",

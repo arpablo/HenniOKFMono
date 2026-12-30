@@ -108,7 +108,9 @@ The rules for entries and the list of all of them are in
     aktualisieren". Determination II.
 192. **The user management folds like the page of the sources**
     (2026-12-30). The user found the page `/users` too crowded and asked for
-    it to unfold like the page of the sources (decision 155).
+    it to unfold like the page of the sources (decision 155). Deleting an
+    account asks first, and a password can be shown with its repetition,
+    also where a user changes the own one.
 
 ## Determined by Claude, confirmed
 
@@ -455,5 +457,8 @@ On 2026-12-08, confirmed with decision 47:
   "banned" in red, or with the number of API keys of an agent. The open
   account has the role, the password, and approving, banning and deleting in
   rows of their own. The form for a new account stands below the list behind a
-  button and closes after a success. The page shares the classes
+  button and closes after a success. "Show password" shows what is being
+  typed, the repetition included, in the two forms of this page and in the
+  form for the own password. Signing in and signing up do not have it. A stored password cannot be
+  shown, because only its hash is kept. The page shares the classes
   `okf-source-row*` and `okf-source-new` with the sources.

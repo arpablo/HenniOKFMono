@@ -28,7 +28,11 @@ click on an account opens what you can change.
 | change the role | **Set role** in the open account |
 | set a new password | **New password** and its repetition, **Set password**; the person changes it under **Account** afterwards |
 | ban | **Ban**: the account counts as nobody at once, with its keys; **Unban** reverses it |
-| delete | **Delete**; its comments and ratings stay, with the name at the time of writing |
+| delete | **Delete**, then confirm the question. Its comments and ratings stay, with the name at the time of writing |
+
+**Show password** makes readable what you are typing into the two password
+fields, in the form for a new account and in an open account. A stored
+password can never be shown, because the viewer keeps only its hash.
 
 An account waits for approval when it signed itself up on a viewer with
 `OKF_SIGN_UP=approval` and confirmed its e-mail address. It cannot sign in
