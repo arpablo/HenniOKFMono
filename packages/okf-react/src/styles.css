@@ -4136,7 +4136,9 @@
     pointer-events: none;
     view-transition-name: okf-curl;
   }
+  /* Behind the page, which it would hide until the pictures are there. */
   & .okf-curl-paper {
+    z-index: -1;
     view-transition-name: okf-curl-paper;
   }
   & body > header,

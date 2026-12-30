@@ -111,6 +111,9 @@ first heading can scroll into the upper third of the screen.
 - **An animation with `pseudoElement` and `fill: "both"` outlives its
   transition** and takes hold of the next picture of the same name. The
   function `onEnter` returns cancels it when the transition is over.
+- **The type of a transition holds before the pictures are taken.** An element
+  it shows stands on the live page for a frame or two, so the paper lies
+  behind the page with `z-index: -1`.
 - **A tall page is cut in the window, not in its own box.** The place of a
   picture comes from the computed style of `::view-transition-group()`.
 - **Gradients change in steps between keyframes,** `clip-path` does not. The
