@@ -3,7 +3,7 @@ type: Guide
 title: Test a change
 description: The four checks, the tests in Vitest and in a real browser, the load test, and how to run only what you need.
 tags: [testing, vitest, playwright]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T17:15:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T12:05:00Z" }
 ---
 
 # One command for everything
@@ -101,7 +101,7 @@ Tests do not see whether a page is pleasant. Look at a change of the interface i
 these states.
 
 - wide, and as narrow as a phone
-- in all five layouts, chosen with `OKF_STYLE` or in the settings
+- in all six layouts, chosen with `OKF_STYLE` or in the settings
 - in English and in German, whose words are longer
 - as a guest and as an admin
 - in Safari too, if you have a Mac
