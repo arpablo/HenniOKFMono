@@ -161,7 +161,17 @@ ${html([bar])}
 const html = (nodes: readonly Markup[]) =>
   writeMarkup(nodes).replace(/<input([^>]*)><\/input>/g, "<input$1>");
 
-/** The bar and the ground below the pages; none of it is printed. */
+/**
+ * The bar and the ground below the pages, of which nothing is printed, and
+ * what WebKit, the engine of Safari, needs besides Paged.js:
+ * - Paged.js lets a page off the screen skip its content. WebKit skips it on
+ *   paper too, so every page would be white.
+ * - A page a fraction higher than the paper would add a white one behind it.
+ * - The page number of the footer comes from `print.js`, because the counter
+ *   of the page does not reach the footer.
+ * - A number in the contents would stand there twice, since the generated
+ *   one stays beside the one that Paged.js writes.
+ */
 const SCREEN = `
 @media screen{
 body{margin:0;background:#8d8a85}
@@ -184,5 +194,11 @@ body{margin:0;background:#8d8a85}
 #pages.facing paged-page:first-child{grid-column:2}
 }
 }
-@media print{.bar,.note{display:none}body{margin:0}}
+@media print{
+.bar,.note{display:none}
+body{margin:0}
+#pages paged-page{content-visibility:visible;height:calc(var(--paged-height) - 1px)}
+}
+#pages paged-page::part(bottom)::before{content:var(--okf-page)!important}
+#pages .contents a[data-frag-resolved-after]::after{content:none!important}
 `;
