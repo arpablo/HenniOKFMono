@@ -157,6 +157,12 @@ function startViewer(bundle: string): Promise<void> {
     if (value) env[name] = value;
   }
   fs.mkdirSync(env.OKF_DATA, { recursive: true });
+  // The library of the app holds the one bundle and nothing else. It is written
+  // anew at every start, so that no copy from an earlier start or an earlier
+  // version of the app can keep showing another bundle.
+  for (const name of ["library.json", "library-seed.json", "library.previous.json"]) {
+    fs.rmSync(path.join(env.OKF_DATA, name), { force: true });
+  }
 
   const child = utilityProcess.fork(path.join(__dirname, "host.cjs"), [], {
     env,

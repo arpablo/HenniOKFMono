@@ -155,3 +155,11 @@ because another tab may have paused recording.
   builds in the process of the test, the browser tests run the thread.
 - A test that moves the clock past the interval takes its base time after
   the first reading, which itself takes a while.
+
+## The desktop app keeps no library
+
+- The viewer never replaces a stored `library.json` that has no
+  `library-seed.json` beside it. A copy from an earlier version of the
+  desktop app kept showing one bundle whatever was opened. The app now
+  removes the library files before every start of the viewer, since its
+  library holds only the one bundle (`apps/desktop/src/main.ts`).
