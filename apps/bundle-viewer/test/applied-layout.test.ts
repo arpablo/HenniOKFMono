@@ -16,12 +16,12 @@ describe("the pictures of a place", () => {
   it("leave out a picture of the standard where only an own one is wanted", () => {
     const own = picturesOf("library-head", "en", true);
     expect(own.okf).toBeNull();
-    expect(own.rhino).not.toBeNull();
+    expect(own.hippo).not.toBeNull();
   });
 
   it("describe themselves in the language of the reader", () => {
-    expect(picturesOf("welcome-end", "en").rhino?.alt).toContain("hippo");
-    expect(picturesOf("welcome-end", "de").rhino?.alt).toContain("Nilpferd");
+    expect(picturesOf("welcome-end", "en").hippo?.alt).toContain("hippo");
+    expect(picturesOf("welcome-end", "de").hippo?.alt).toContain("Nilpferd");
     expect(picturesOf("sign-in", "de").okf?.alt).toBe("");
   });
 });

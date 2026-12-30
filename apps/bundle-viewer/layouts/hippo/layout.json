@@ -1,7 +1,8 @@
 {
   "interface": 1,
-  "id": "rhino",
-  "name": "Rhino",
+  "id": "hippo",
+  "formerIds": ["rhino"],
+  "name": "Hippo",
   "description": {
     "en": "Warm and theatrical: parchment and rust, titles in a serif, dark stages and the hippo with the top hat in its own pictures.",
     "de": "Warm und wie auf einer Bühne: Pergament und Rost, Titel mit Serifen, dunkle Bühnen und das Nilpferd mit dem Zylinder auf eigenen Bildern."

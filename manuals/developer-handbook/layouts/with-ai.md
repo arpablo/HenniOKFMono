@@ -3,7 +3,7 @@ type: Tutorial
 title: Create a layout with AI
 description: A coding agent builds the layout Greenhouse from one request, and you check what it made.
 tags: [tutorial, layouts, agents, skill]
-generated: { by: claude-code/2.1.358, at: "2026-12-25T12:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T11:01:00Z" }
 ---
 
 # What you get
@@ -228,4 +228,4 @@ happy, go on with [Check it and bring it to your readers](check-and-publish.md).
 | It wants to loosen the check | The check stays as it is. Mend the layout. |
 | It edits `layouts.css` or `layout-files.ts` by hand | `npm run layouts` writes both. |
 | It has no tool for pictures | Go on with the pictures of OKF. I add my own later. |
-| You asked for dark pages | They are not possible. Ask for a dark header and dark heads, as Rhino has them. |
+| You asked for dark pages | They are not possible. Ask for a dark header and dark heads, as Hippo has them. |

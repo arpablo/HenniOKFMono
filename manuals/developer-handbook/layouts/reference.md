@@ -3,7 +3,7 @@ type: Guide
 title: All keys, places and rules
 description: The reference of a layout. Every value of layout.json, every place for a picture, the rules for layout.css and what the check asks for.
 tags: [layouts, style-variants, theming, css, images]
-generated: { by: claude-code/2.1.358, at: "2026-12-29T16:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T11:01:00Z" }
 ---
 
 # What a layout is
@@ -38,8 +38,11 @@ This page is the reference. Two tutorials lead through whole layouts, one
 | `npm run layouts` | writes `src/lib/layout-files.ts` and `src/app/layouts.css` for the build and runs the check. While the viewer runs, it makes a changed value visible |
 | `OKF_STYLE=harbour npm run viewer` | shows the layout while the admin has chosen none |
 
-- The identifier is lowercase with hyphens and names the folder. It never
-  changes later, because a stored choice and `OKF_STYLE` name it.
+- The identifier is lowercase with hyphens and names the folder. Keep it,
+  because a stored choice, a folder, a bundle and `OKF_STYLE` name it.
+- When it has to change after all, put the old one into `formerIds`, as in
+  `"formerIds": ["rhino"]` of Hippo. Whoever names the old one then gets the
+  renamed layout. No layout and no custom variant can take that name again.
 - The description stands in English and in German, since the card of the layout
   shows it.
 - The layout appears at `/settings/styles`, in `/welcome` and in `/install.md`
@@ -205,7 +208,7 @@ has to be looked at again when the viewer changes.
   `prefers-reduced-motion`.
 
 The rules stand outside the layers and win over the utilities on the
-elements. The style sheets of Playground and Rhino are the examples to
+elements. The style sheets of Playground and Hippo are the examples to
 read.
 
 # What the check asks for
@@ -220,7 +223,7 @@ inherited values.
   `accent` reach it on `matColor` too.
 - The signal words of the safety messages reach 4.5:1 on both grounds.
   Their colours are the same in every layout, so a layout cannot have a
-  dark page. A dark header and dark heads are possible, as Rhino shows.
+  dark page. A dark header and dark heads are possible, as Hippo shows.
 
 The check cannot see a page. Look at the start page, a folder, a bundle, a
 reading page with a safety message, the search without results, the

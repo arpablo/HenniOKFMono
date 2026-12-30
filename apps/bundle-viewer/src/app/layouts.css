@@ -1,8 +1,8 @@
 /* Written by `npm run layouts` from the folders under `layouts/`. Do not edit. */
 @import "../../layouts/cookbook/layout.css";
 @import "../../layouts/cortex/layout.css";
+@import "../../layouts/hippo/layout.css";
 @import "../../layouts/playful/layout.css";
-@import "../../layouts/rhino/layout.css";
 
 /* Cookbook */
 @font-face {
@@ -231,6 +231,47 @@
   --okf-frame-shadow: none;
 }
 
+/* Hippo */
+[data-style="hippo"] {
+  --color-okf-canvas: #fbf4e6;
+  --color-okf-surface: #f1e6d1;
+  --color-okf-line: #dccaa8;
+  --color-okf-ink: #2a1e16;
+  --color-okf-text: #46362a;
+  --color-okf-muted: #6a5443;
+  --color-okf-faint: #927b64;
+  --color-okf-accent: #9b4a26;
+  --color-okf-accent-hover: #7d3a1b;
+  --color-okf-accent-soft: #f3dfc9;
+  --color-okf-code: #1b140e;
+  --color-okf-code-ink: #fbf4e6;
+  --color-okf-human: #3a6335;
+  --color-okf-machine: #2f5b70;
+  --color-okf-unverified: #6a5443;
+  --color-okf-lifecycle: #80560f;
+  --color-okf-error: #a12a1c;
+  --color-okf-warning: #80560f;
+  --color-okf-info: #6a5443;
+  --color-okf-header: #1b140e;
+  --color-okf-header-ink: #fbf4e6;
+  --color-okf-header-muted: #dcc49c;
+  --color-okf-header-accent: #f6c48f;
+  --color-okf-hippo-night: #1b140e;
+  --color-okf-hippo-cream: #fbf4e6;
+  --color-okf-hippo-sand: #dcc49c;
+  --color-okf-hippo-gold: #f6c48f;
+  --color-okf-hippo-rust: #c96a3b;
+  --color-okf-hippo-blue: #24404f;
+  --font-okf-display: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+  --font-okf-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-okf-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --radius-okf-sm: 0.4375rem;
+  --radius-okf: 0.8125rem;
+  --radius-okf-lg: 1.25rem;
+  --leading-okf-body: 1.7;
+  --container-okf-prose: 46rem;
+}
+
 /* Playground */
 [data-style="playful"] {
   --color-okf-canvas: oklch(98.6% 0.008 272);
@@ -267,46 +308,5 @@
   --radius-okf: 1rem;
   --radius-okf-lg: 1.5rem;
   --leading-okf-body: 1.65;
-  --container-okf-prose: 46rem;
-}
-
-/* Rhino */
-[data-style="rhino"] {
-  --color-okf-canvas: #fbf4e6;
-  --color-okf-surface: #f1e6d1;
-  --color-okf-line: #dccaa8;
-  --color-okf-ink: #2a1e16;
-  --color-okf-text: #46362a;
-  --color-okf-muted: #6a5443;
-  --color-okf-faint: #927b64;
-  --color-okf-accent: #9b4a26;
-  --color-okf-accent-hover: #7d3a1b;
-  --color-okf-accent-soft: #f3dfc9;
-  --color-okf-code: #1b140e;
-  --color-okf-code-ink: #fbf4e6;
-  --color-okf-human: #3a6335;
-  --color-okf-machine: #2f5b70;
-  --color-okf-unverified: #6a5443;
-  --color-okf-lifecycle: #80560f;
-  --color-okf-error: #a12a1c;
-  --color-okf-warning: #80560f;
-  --color-okf-info: #6a5443;
-  --color-okf-header: #1b140e;
-  --color-okf-header-ink: #fbf4e6;
-  --color-okf-header-muted: #dcc49c;
-  --color-okf-header-accent: #f6c48f;
-  --color-okf-rhino-night: #1b140e;
-  --color-okf-rhino-cream: #fbf4e6;
-  --color-okf-rhino-sand: #dcc49c;
-  --color-okf-rhino-gold: #f6c48f;
-  --color-okf-rhino-rust: #c96a3b;
-  --color-okf-rhino-blue: #24404f;
-  --font-okf-display: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
-  --font-okf-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-okf-mono: "JetBrains Mono Variable", ui-monospace, monospace;
-  --radius-okf-sm: 0.4375rem;
-  --radius-okf: 0.8125rem;
-  --radius-okf-lg: 1.25rem;
-  --leading-okf-body: 1.7;
   --container-okf-prose: 46rem;
 }

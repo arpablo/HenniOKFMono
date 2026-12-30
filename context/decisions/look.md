@@ -155,6 +155,9 @@ On 2026-12-06:
 178. **A layout per bundle** (2026-12-28). A bundle names its layout with an
      extension key, before that of its folder. The admin can switch that off;
      it is on by default. Determination LU.
+189. **Rhino is called Hippo** (2026-12-30). The user had the third layout
+     renamed, since its animal is a hippo and a rhino is another one.
+     Entries before this date keep the old name. Determination MG.
 
 ## Determined by Claude, confirmed
 
@@ -525,3 +528,10 @@ Confirmed with decision 38 (2026-12-08):
   `bundle-layout`; the layout of a folder has none, being a setting itself.
   The proxy hands the address of a page to the outermost layout, so that the
   first paint is right; `PlaceStyle` changes the variant from page to page.
+- **MG. The old name of a renamed layout keeps working** (2026-12-30,
+  unconfirmed). Decision 189. The identifier is `hippo`, also in the folder,
+  the classes of colours and `OKF_STYLE`. `formerIds` in `layout.json` names
+  `rhino`, and `currentStyleId` turns it into `hippo` wherever an identifier
+  is read: the choice for everyone, the cookie of a visitor, `OKF_STYLE`, a
+  folder, a bundle and the base of a custom variant. Nothing stored is
+  rewritten. No layout and no custom variant can take a former identifier.

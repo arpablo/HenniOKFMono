@@ -53,10 +53,10 @@ describe("the commands for the settings file", () => {
     execFileSync(process.execPath, ["-e", script], { cwd: dir, encoding: "utf8" });
 
   it("add a setup token without showing it and keep the other lines", () => {
-    fs.writeFileSync(file, "# The look.\nOKF_STYLE=rhino", { mode: 0o644 });
+    fs.writeFileSync(file, "# The look.\nOKF_STYLE=hippo", { mode: 0o644 });
     expect(run(scripts[0])).toBe("");
     expect(fs.readFileSync(file, "utf8")).toMatch(
-      /^# The look\.\nOKF_STYLE=rhino\nOKF_SETUP_TOKEN=[\w-]{24}\n$/,
+      /^# The look\.\nOKF_STYLE=hippo\nOKF_SETUP_TOKEN=[\w-]{24}\n$/,
     );
     if (process.platform !== "win32") expect(fs.statSync(file).mode & 0o777).toBe(0o600);
   });

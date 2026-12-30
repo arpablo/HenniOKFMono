@@ -3,7 +3,7 @@ type: Specification
 title: Layout of a bundle
 description: "A bundle names the layout it wants to be shown in with the key x-okf-viewer-layout in its root index.md."
 tags: [extensions, layout, bundle]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T10:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T11:01:00Z" }
 x-okf-scp:
   id: urn:uuid:a1b0a24d-69af-4995-94c0-5fcc7c73c56d
   revision: 1
@@ -18,7 +18,7 @@ matter of its root `index.md`. It holds for the whole bundle.
 ---
 okf_version: "0.3"
 title: My Cookbook
-x-okf-viewer-layout: rhino
+x-okf-viewer-layout: hippo
 ---
 ```
 
