@@ -10,8 +10,8 @@ built: the fonts and tokens of `packages/okf-styles`, `welcome.css` and two
 pictures of the layout OKF. The scripts it serves, `/install.sh`,
 `/install.ps1` and `/install-linux.sh`, are those of `apps/desktop`. The
 pictures of the app in `images/` were taken from the app on Linux with the
-bundle My Virtual Gallery. The painting in them, The Starry Night, is in the
-public domain.
+bundles My Virtual Gallery, My Cookbook and `fina-s1`. The painting in
+them, The Starry Night, is in the public domain.
 
 ```bash
 SITE_URL=https://<subdomain>.<domain> VIEWER_URL=https://<subdomain>.<domain> \

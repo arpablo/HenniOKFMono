@@ -28,6 +28,18 @@ export function command(system: System, site: string): string {
   return system === "windows" ? `irm ${script} | iex` : `curl -fsSL ${script} | bash`;
 }
 
+/** The chapters of the tour in their order; `*` in a picture stands for the language. */
+const CHAPTERS: { id: keyof Texts["chapters"]; picture: string }[] = [
+  { id: "details", picture: "details-*" },
+  { id: "graph", picture: "graph" },
+  { id: "tags", picture: "tags-*" },
+  { id: "search", picture: "search-*" },
+  { id: "map", picture: "map-*" },
+  { id: "layout", picture: "layout-*" },
+  { id: "hazards", picture: "hazards-*" },
+  { id: "agent", picture: "agents" },
+];
+
 const escape = (text: string) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 /**
@@ -142,9 +154,11 @@ export function page(locale: "en" | "de", t: Texts, a: Addresses): string {
       <h2 id="tour-title" class="welcome-h2">${e(t.tourTitle)}</h2>
       <p class="welcome-sentence">${e(t.tourText)}</p>
     </header>
-    ${chapter("map", 1, `map-${locale}`)}
-    ${chapter("graph", 2, "graph")}
-    ${chapter("agent", 3, "agents")}
+    ${CHAPTERS.map((c, i) => chapter(c.id, i + 1, c.picture.replace("*", locale))).join("\n    ")}
+    <h3 class="welcome-h3 site-also">${e(t.alsoTitle)}</h3>
+    <dl class="welcome-group__items">
+      ${t.also.map(([name, text]) => `<div><dt>${e(name!)}</dt><dd>${e(text!)}</dd></div>`).join("\n      ")}
+    </dl>
   </section>
 
   <section class="site-example" aria-labelledby="example-title">

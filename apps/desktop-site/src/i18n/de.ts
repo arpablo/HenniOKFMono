@@ -71,19 +71,49 @@ export const de: Texts = {
     "Das ist eine Vorabversion, der Download ist etwa 160 MB groß. Mit demselben Befehl holst du dir später die neueste.",
   tourTitle: "Was mit deinem Ordner passiert",
   tourText:
-    "Die App liest immer ein Bundle: einen Ordner mit Markdown-Seiten im Open Knowledge Format oder eine Zip-Datei davon. Sie ändert darin keine einzige Datei.",
+    "Die App liest immer ein Bundle: einen Ordner mit Markdown-Seiten im Open Knowledge Format oder eine Zip-Datei davon. Sie ändert darin keine einzige Datei. Die Bildschirmfotos hier kommen direkt aus der App.",
   chapters: {
+    details: {
+      roof: "Dahinterschauen",
+      title: "Jede Seite hat eine zweite Seite",
+      text: "Wer hat das geschrieben, und hat es jemand geprüft? Die Seitendetails zeigen Herkunft, Quellen und Datum und jede Seite, die hierher verweist. Ein Abzeichen unter dem Titel sagt, ob ein Mensch sie geprüft hat.",
+      alt: "Die Seitendetails von The Starry Night mit den Seiten, die darauf verweisen",
+    },
+    graph: {
+      roof: "Entdecken",
+      title: "Sieh, was zusammengehört",
+      text: "189 Seiten, 1.684 Verweise, ein Bild. Der Graph zeigt, worum sich alles dreht, für das ganze Bundle oder rund um eine einzelne Seite. Ein Klick bringt dich hin.",
+      alt: "Der Graph eines Bundles über Gemälde, die Seiten als farbige Punkte mit ihren Verweisen",
+    },
+    tags: {
+      roof: "Stöbern",
+      title: "Folge einem Wort",
+      text: "Barock, Gold, Preise: Die Tag-Wolke zeigt auf einen Blick, worum es in einem Bundle geht. Je größer das Wort, desto mehr Seiten tragen es. Nimm eins und schau, wohin es führt. Mit Typen geht das genauso.",
+      alt: "Die Tag-Wolke des Bundles über Gemälde, painter und painting sind die größten Wörter",
+    },
+    search: {
+      roof: "Finden",
+      title: "Eine halbe Erinnerung genügt",
+      text: "Die Suche geht durch Titel, Beschreibungen, Tags und den ganzen Text und markiert, was sie gefunden hat. Filter grenzen nach Typ, Status oder Vertrauen ein.",
+      alt: "Die Suche nach night findet Nighthawks, The Starry Night und The Night Watch",
+    },
     map: {
       roof: "Folgen",
       title: "Jemand kennt den Weg schon",
       text: "Eine Map ist ein Weg durch ein Bundle. Klappe ihre Seiten dort auf, wo sie stehen, lies weiter, ohne die Stelle zu verlieren, oder nimm die ganze Map als eBook mit.",
       alt: "Die Map History of Painting, unter jedem Stil stehen seine Gemälde",
     },
-    graph: {
-      roof: "Entdecken",
-      title: "Sieh, was zusammengehört",
-      text: "189 Seiten, 1.684 Verweise, ein Bild. Der Graph zeigt, worum sich alles dreht, und ein Klick bringt dich hin. Du weißt schon, was du suchst? Dann findet es die Suche.",
-      alt: "Der Graph eines Bundles über Gemälde, die Seiten als farbige Punkte mit ihren Verweisen",
+    layout: {
+      roof: "Verkleiden",
+      title: "Ein Kochbuch darf so aussehen",
+      text: "Ein Bundle kann sein eigenes Aussehen mitbringen. Rezepte liegen auf weißem Leinen, ein Handbuch bleibt schlicht. Fünf Layouts sind eingebaut, von sachlich bis zum Nilpferd mit Zylinder.",
+      alt: "Ein Rezept für Spaghetti alla carbonara im Layout Cookbook",
+    },
+    hazards: {
+      roof: "Aufpassen",
+      title: "Warnungen, die du nicht übersiehst",
+      text: "In einer Anleitung zählt manchmal ein Satz mehr als alle anderen. Gefahr, Warnung, Vorsicht und Hinweis heben sich in ihrer eigenen Farbe ab, genau dort, wo du sie brauchst.",
+      alt: "Die Seite Descaling mit einem Vorsichtshinweis zur Säure im Entkalker",
     },
     agent: {
       roof: "Fragen",
@@ -92,6 +122,23 @@ export const de: Texts = {
       alt: "Ein kleiner Karteischrank aus Walnuss mit einer offenen Schublade, darauf ein Gehirn aus gebürstetem Stahl",
     },
   },
+  alsoTitle: "Und es steckt noch mehr drin",
+  also: [
+    [
+      "Ordner oder Zip",
+      "Zieh rein, was du hast. Beim nächsten Start ist dein letztes Bundle wieder da.",
+    ],
+    ["Immer aktuell", "Ändere eine Datei, und die Seite zieht nach wenigen Sekunden nach."],
+    [
+      "Einbettungen",
+      "Eine Seite kann einen Teil einer anderen zeigen. Einmal geschrieben, überall richtig.",
+    ],
+    ["Vokabular", "Ein Bundle kann seine Typen und Tags selbst erklären."],
+    ["Seiten zum Umblättern", "Vor und zurück blättern wie in einem Buch."],
+    ["Deine Schalter", "Schalte ab, was du nicht brauchst. Das Zahnrad führt hin."],
+    ["Befunde", "Die App sagt dir, wo ein Bundle gegen die Regeln des Formats verstößt."],
+    ["Zwei Sprachen", "Die Oberfläche spricht Deutsch und Englisch."],
+  ],
   exampleTitle: "Kein Bundle zur Hand?",
   exampleText:
     "Nimm eins von uns: berühmte Gemälde, ein Kochbuch, eine Kaffeemaschine. Lade die Sammlung herunter, entpacke sie und zieh einen Ordner aus bundles aufs Fenster.",
