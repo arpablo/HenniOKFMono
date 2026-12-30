@@ -239,6 +239,8 @@ export function layoutManifest<P extends LayoutPlaces>(places: P) {
   const manifest = z.strictObject({
     interface: z.literal(LAYOUT_INTERFACE),
     id: z.string().regex(SLUG).max(LIMITS.id),
+    /** Identifiers from before a renaming, which stored choices and bundles may still name. */
+    formerIds: z.array(z.string().regex(SLUG).max(LIMITS.id)).min(1).optional(),
     name: Line.max(LIMITS.name),
     description: Texts,
     /** Where the pictures come from and that they may be published. */
@@ -281,6 +283,7 @@ export function layoutManifest<P extends LayoutPlaces>(places: P) {
 export type LayoutManifest<Place extends string = string> = {
   interface: typeof LAYOUT_INTERFACE;
   id: string;
+  formerIds?: string[];
   name: string;
   description: z.infer<typeof Texts>;
   credits?: string;
@@ -313,6 +316,7 @@ export function missingInStandard(
 /** A layout with everything it takes over from the standard. */
 export type ResolvedLayout<Place extends string = string> = {
   id: string;
+  formerIds: string[];
   name: string;
   description: z.infer<typeof Texts>;
   colors: Record<LayoutColour | LayoutHeaderColour, string>;
@@ -360,6 +364,7 @@ export function resolveLayout<Place extends string>(
   };
   return {
     id: layout.id,
+    formerIds: layout.formerIds ?? [],
     name: layout.name,
     description: layout.description,
     colors: { ...page, ...header },
@@ -424,6 +429,7 @@ export function layoutStyle(
   const header = HEADER_PARTS.filter((_, i) => own?.[keysOf(LAYOUT_HEADER_COLOURS)[i]]);
   return {
     id: layout.id,
+    ...(layout.formerIds.length > 0 && { formerIds: layout.formerIds }),
     name: layout.name,
     description: layout.description,
     base: { headingWeight, radius: typeof radius === "number" ? radius : radius.lg },

@@ -11,10 +11,10 @@ vi.mock("@okfmono/okf-index/read", async (original) => ({
 }));
 
 const BUNDLES = [
-  { slug: "recipes", frontMatter: { "x-okf-viewer-layout": " rhino " } },
+  { slug: "recipes", frontMatter: { "x-okf-viewer-layout": " hippo " } },
   { slug: "stray", frontMatter: { "x-okf-viewer-layout": "gone" } },
   { slug: "plain", frontMatter: null },
-  { slug: "wrong", frontMatter: { "x-okf-viewer-layout": ["rhino"] } },
+  { slug: "wrong", frontMatter: { "x-okf-viewer-layout": ["hippo"] } },
 ];
 
 describe("the place of an address", () => {
@@ -68,7 +68,7 @@ describe("the layout of a place", () => {
     layoutOfPlace(loaded(), { kind: "bundle", id }, { known, byBundle });
 
   it("is the one the bundle names, else the one of its folder", () => {
-    expect(of("recipes")).toBe("rhino");
+    expect(of("recipes")).toBe("hippo");
     expect(of("stray")).toBe("cortex");
     expect(of("plain")).toBe("cortex");
     expect(of("wrong")).toBeNull();

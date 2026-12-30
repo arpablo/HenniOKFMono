@@ -3,7 +3,7 @@ type: Guide
 title: Check it and bring it to your readers
 description: Look at the right pages, commit the layout, build the image and choose the layout.
 tags: [layouts, testing, publishing, docker]
-generated: { by: claude-code/2.1.356, at: "2026-12-28T09:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T11:01:00Z" }
 ---
 
 # Look at the pages
@@ -67,7 +67,7 @@ also says how the repository on GitHub builds the image for you.
 Open the settings behind the gear, then **Layout**. The new layout has a card
 like the others.
 
-![The page Layout with the cards OKF, Greenhouse, Harbour, Playground and Rhino, Greenhouse marked as chosen](../images/choose-layout.jpg)
+![The first cards of the page Layout, OKF, Greenhouse and Harbour, with Greenhouse marked as chosen](../images/choose-layout.jpg)
 
 The choice applies to everyone at once. Readers who chose a layout for
 themselves keep theirs. While no admin has chosen, `OKF_STYLE=harbour` in the

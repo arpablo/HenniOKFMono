@@ -76,41 +76,41 @@ import cortex2UsersWebp from "../../layouts/cortex/images/users.webp";
 import cortex2ViewerWebp from "../../layouts/cortex/images/viewer.webp";
 import cortex2VisibilityWebp from "../../layouts/cortex/images/visibility.webp";
 import cortex2VocabularyWebp from "../../layouts/cortex/images/vocabulary.webp";
-import playful3 from "../../layouts/playful/layout.json";
-import playful3BundleWebp from "../../layouts/playful/images/bundle.webp";
-import playful3EmptyWebp from "../../layouts/playful/images/empty.webp";
-import playful3FolderHeadWebp from "../../layouts/playful/images/folder-head.webp";
-import playful3LibraryHeadWebp from "../../layouts/playful/images/library-head.webp";
-import playful3NotFoundWebp from "../../layouts/playful/images/not-found.webp";
-import playful3SearchNoneWebp from "../../layouts/playful/images/search-none.webp";
-import playful3SignInWebp from "../../layouts/playful/images/sign-in.webp";
-import rhino4 from "../../layouts/rhino/layout.json";
-import rhino4AgentsWebp from "../../layouts/rhino/images/agents.webp";
-import rhino4BundleTileWebp from "../../layouts/rhino/images/bundle-tile.webp";
-import rhino4BundleWebp from "../../layouts/rhino/images/bundle.webp";
-import rhino4ConvertersWebp from "../../layouts/rhino/images/converters.webp";
-import rhino4EmptyWebp from "../../layouts/rhino/images/empty.webp";
-import rhino4EndWebp from "../../layouts/rhino/images/end.webp";
-import rhino4FolderHeadWebp from "../../layouts/rhino/images/folder-head.webp";
-import rhino4FolderTileWebp from "../../layouts/rhino/images/folder-tile.webp";
-import rhino4FoldersWebp from "../../layouts/rhino/images/folders.webp";
-import rhino4LibraryHeadWebp from "../../layouts/rhino/images/library-head.webp";
-import rhino4LibraryWebp from "../../layouts/rhino/images/library.webp";
-import rhino4MapsWebp from "../../layouts/rhino/images/maps.webp";
-import rhino4MarkWebp from "../../layouts/rhino/images/mark.webp";
-import rhino4NotFoundWebp from "../../layouts/rhino/images/not-found.webp";
-import rhino4PluginsWebp from "../../layouts/rhino/images/plugins.webp";
-import rhino4SearchNoneWebp from "../../layouts/rhino/images/search-none.webp";
-import rhino4SignInWebp from "../../layouts/rhino/images/sign-in.webp";
-import rhino4SourcesWebp from "../../layouts/rhino/images/sources.webp";
-import rhino4StartWebp from "../../layouts/rhino/images/start.webp";
-import rhino4StatusWebp from "../../layouts/rhino/images/status.webp";
-import rhino4StylesWebp from "../../layouts/rhino/images/styles.webp";
-import rhino4TrustWebp from "../../layouts/rhino/images/trust.webp";
-import rhino4UsersWebp from "../../layouts/rhino/images/users.webp";
-import rhino4ViewerWebp from "../../layouts/rhino/images/viewer.webp";
-import rhino4VisibilityWebp from "../../layouts/rhino/images/visibility.webp";
-import rhino4VocabularyWebp from "../../layouts/rhino/images/vocabulary.webp";
+import hippo3 from "../../layouts/hippo/layout.json";
+import hippo3AgentsWebp from "../../layouts/hippo/images/agents.webp";
+import hippo3BundleTileWebp from "../../layouts/hippo/images/bundle-tile.webp";
+import hippo3BundleWebp from "../../layouts/hippo/images/bundle.webp";
+import hippo3ConvertersWebp from "../../layouts/hippo/images/converters.webp";
+import hippo3EmptyWebp from "../../layouts/hippo/images/empty.webp";
+import hippo3EndWebp from "../../layouts/hippo/images/end.webp";
+import hippo3FolderHeadWebp from "../../layouts/hippo/images/folder-head.webp";
+import hippo3FolderTileWebp from "../../layouts/hippo/images/folder-tile.webp";
+import hippo3FoldersWebp from "../../layouts/hippo/images/folders.webp";
+import hippo3LibraryHeadWebp from "../../layouts/hippo/images/library-head.webp";
+import hippo3LibraryWebp from "../../layouts/hippo/images/library.webp";
+import hippo3MapsWebp from "../../layouts/hippo/images/maps.webp";
+import hippo3MarkWebp from "../../layouts/hippo/images/mark.webp";
+import hippo3NotFoundWebp from "../../layouts/hippo/images/not-found.webp";
+import hippo3PluginsWebp from "../../layouts/hippo/images/plugins.webp";
+import hippo3SearchNoneWebp from "../../layouts/hippo/images/search-none.webp";
+import hippo3SignInWebp from "../../layouts/hippo/images/sign-in.webp";
+import hippo3SourcesWebp from "../../layouts/hippo/images/sources.webp";
+import hippo3StartWebp from "../../layouts/hippo/images/start.webp";
+import hippo3StatusWebp from "../../layouts/hippo/images/status.webp";
+import hippo3StylesWebp from "../../layouts/hippo/images/styles.webp";
+import hippo3TrustWebp from "../../layouts/hippo/images/trust.webp";
+import hippo3UsersWebp from "../../layouts/hippo/images/users.webp";
+import hippo3ViewerWebp from "../../layouts/hippo/images/viewer.webp";
+import hippo3VisibilityWebp from "../../layouts/hippo/images/visibility.webp";
+import hippo3VocabularyWebp from "../../layouts/hippo/images/vocabulary.webp";
+import playful4 from "../../layouts/playful/layout.json";
+import playful4BundleWebp from "../../layouts/playful/images/bundle.webp";
+import playful4EmptyWebp from "../../layouts/playful/images/empty.webp";
+import playful4FolderHeadWebp from "../../layouts/playful/images/folder-head.webp";
+import playful4LibraryHeadWebp from "../../layouts/playful/images/library-head.webp";
+import playful4NotFoundWebp from "../../layouts/playful/images/not-found.webp";
+import playful4SearchNoneWebp from "../../layouts/playful/images/search-none.webp";
+import playful4SignInWebp from "../../layouts/playful/images/sign-in.webp";
 
 /** Every layout by its identifier: its manifest and its pictures by the names of their files. */
 export const LAYOUT_FILES: Record<
@@ -205,47 +205,47 @@ export const LAYOUT_FILES: Record<
       "vocabulary.webp": cortex2VocabularyWebp,
     },
   },
-  playful: {
-    manifest: playful3,
+  hippo: {
+    manifest: hippo3,
     pictures: {
-      "bundle.webp": playful3BundleWebp,
-      "empty.webp": playful3EmptyWebp,
-      "folder-head.webp": playful3FolderHeadWebp,
-      "library-head.webp": playful3LibraryHeadWebp,
-      "not-found.webp": playful3NotFoundWebp,
-      "search-none.webp": playful3SearchNoneWebp,
-      "sign-in.webp": playful3SignInWebp,
+      "agents.webp": hippo3AgentsWebp,
+      "bundle-tile.webp": hippo3BundleTileWebp,
+      "bundle.webp": hippo3BundleWebp,
+      "converters.webp": hippo3ConvertersWebp,
+      "empty.webp": hippo3EmptyWebp,
+      "end.webp": hippo3EndWebp,
+      "folder-head.webp": hippo3FolderHeadWebp,
+      "folder-tile.webp": hippo3FolderTileWebp,
+      "folders.webp": hippo3FoldersWebp,
+      "library-head.webp": hippo3LibraryHeadWebp,
+      "library.webp": hippo3LibraryWebp,
+      "maps.webp": hippo3MapsWebp,
+      "mark.webp": hippo3MarkWebp,
+      "not-found.webp": hippo3NotFoundWebp,
+      "plugins.webp": hippo3PluginsWebp,
+      "search-none.webp": hippo3SearchNoneWebp,
+      "sign-in.webp": hippo3SignInWebp,
+      "sources.webp": hippo3SourcesWebp,
+      "start.webp": hippo3StartWebp,
+      "status.webp": hippo3StatusWebp,
+      "styles.webp": hippo3StylesWebp,
+      "trust.webp": hippo3TrustWebp,
+      "users.webp": hippo3UsersWebp,
+      "viewer.webp": hippo3ViewerWebp,
+      "visibility.webp": hippo3VisibilityWebp,
+      "vocabulary.webp": hippo3VocabularyWebp,
     },
   },
-  rhino: {
-    manifest: rhino4,
+  playful: {
+    manifest: playful4,
     pictures: {
-      "agents.webp": rhino4AgentsWebp,
-      "bundle-tile.webp": rhino4BundleTileWebp,
-      "bundle.webp": rhino4BundleWebp,
-      "converters.webp": rhino4ConvertersWebp,
-      "empty.webp": rhino4EmptyWebp,
-      "end.webp": rhino4EndWebp,
-      "folder-head.webp": rhino4FolderHeadWebp,
-      "folder-tile.webp": rhino4FolderTileWebp,
-      "folders.webp": rhino4FoldersWebp,
-      "library-head.webp": rhino4LibraryHeadWebp,
-      "library.webp": rhino4LibraryWebp,
-      "maps.webp": rhino4MapsWebp,
-      "mark.webp": rhino4MarkWebp,
-      "not-found.webp": rhino4NotFoundWebp,
-      "plugins.webp": rhino4PluginsWebp,
-      "search-none.webp": rhino4SearchNoneWebp,
-      "sign-in.webp": rhino4SignInWebp,
-      "sources.webp": rhino4SourcesWebp,
-      "start.webp": rhino4StartWebp,
-      "status.webp": rhino4StatusWebp,
-      "styles.webp": rhino4StylesWebp,
-      "trust.webp": rhino4TrustWebp,
-      "users.webp": rhino4UsersWebp,
-      "viewer.webp": rhino4ViewerWebp,
-      "visibility.webp": rhino4VisibilityWebp,
-      "vocabulary.webp": rhino4VocabularyWebp,
+      "bundle.webp": playful4BundleWebp,
+      "empty.webp": playful4EmptyWebp,
+      "folder-head.webp": playful4FolderHeadWebp,
+      "library-head.webp": playful4LibraryHeadWebp,
+      "not-found.webp": playful4NotFoundWebp,
+      "search-none.webp": playful4SearchNoneWebp,
+      "sign-in.webp": playful4SignInWebp,
     },
   },
 };

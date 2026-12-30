@@ -188,7 +188,7 @@ describe("the folders", () => {
   });
   it("give their layout to subfolders and bundles, the nearest one first", () => {
     const { folders, errors } = checkFolders([
-      { id: "a", name: "A", layout: " rhino " },
+      { id: "a", name: "A", layout: " hippo " },
       { id: "b", name: "B", parent: "a", bundles: ["lamp"] },
       { id: "c", name: "C", parent: "b", layout: "cortex", bundles: ["notes"] },
       { id: "d", name: "D", parent: "a", layout: "gone", bundles: ["acme"] },
@@ -200,15 +200,15 @@ describe("the folders", () => {
     const tree = new FolderTree(folders, new Set(["lamp", "notes", "acme", "loose"]));
     const known = (l: string) => l !== "gone";
     expect(["a", "b", "c", "d", "e", "x"].map((id) => tree.layoutOf(id, known))).toEqual([
-      "rhino",
-      "rhino",
+      "hippo",
+      "hippo",
       "cortex",
-      "rhino",
+      "hippo",
       null,
       null,
     ]);
     expect(["lamp", "notes", "loose"].map((s) => tree.layoutOfBundle(s, known))).toEqual([
-      "rhino",
+      "hippo",
       "cortex",
       null,
     ]);
@@ -824,13 +824,13 @@ describe("the folders in the data directory", () => {
 
   it("take a layout that exists, and lose it again", async () => {
     const { config } = await ready();
-    const known = (l: string) => l === "rhino";
+    const known = (l: string) => l === "hippo";
     const stored = () => storedFolders(config).folders.find((f) => f.id === "work")?.layout;
-    expect(setFolderLayout(config, "work", " rhino ", known)).toBe("rhino");
-    expect(stored()).toBe("rhino");
+    expect(setFolderLayout(config, "work", " hippo ", known)).toBe("hippo");
+    expect(stored()).toBe("hippo");
     // Another change keeps it.
     renameFolder(config, "work", "Works");
-    expect(stored()).toBe("rhino");
+    expect(stored()).toBe("hippo");
     expect(status(() => setFolderLayout(config, "work", "gone", known))).toBe(400);
     expect(setFolderLayout(config, "work", "", known)).toBeNull();
     expect(stored()).toBeUndefined();

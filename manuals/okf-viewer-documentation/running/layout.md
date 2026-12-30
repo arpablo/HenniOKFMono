@@ -3,13 +3,13 @@ type: Guide
 title: Choosing a layout
 description: The five layouts the viewer ships, and choosing one for everyone.
 tags: [layout, style]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T10:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T11:01:00Z" }
 ---
 
 # The look of your library
 
 The viewer ships five looks. OKF is calm and technical. Playground is
-modern and playful, with illustrations of its own. Rhino is warm and
+modern and playful, with illustrations of its own. Hippo is warm and
 theatrical, with a painted hippo in a top hat. Cortex looks like a model
 on a pedestal, with a brain in cream and coral. Cookbook
 is made for recipes, with photos of food on white linen. If your library should
@@ -29,7 +29,7 @@ keep theirs.
 | --- | --- |
 | OKF | light and technical with one blue accent, in the manner of okf.md; the default |
 | Playground | modern and playful, round cards that lift, warm accents beside the blue and illustrations of its own |
-| Rhino | parchment and rust, titles in a serif, dark heads and a painted hippo in a top hat |
+| Hippo | parchment and rust, titles in a serif, dark heads and a painted hippo in a top hat |
 | Cortex | warm cream, slate and coral, tiles on stepped bases, fine lines that end in nodes and a brain on a pedestal |
 | Cookbook | white pages, bottle green titles in a serif, the red stripes of a kitchen towel and photos of food on linen |
 
@@ -43,7 +43,7 @@ folder tile still shows the image set for the folder, else the folder
 photo. A browser that asks for less motion gets the variant without its
 movements.
 
-Rhino gives the start page, a folder and a bundle a dark head. The hippo
+Hippo gives the start page, a folder and a bundle a dark head. The hippo
 stands in a library on the start page and reads a folder on a folder page.
 It also appears on the welcome page, on the tiles of the settings, at the
 sign in, in an empty folder, on a page that does not exist and on a search
@@ -69,12 +69,15 @@ get a card of their own.
 The pages for signing in, signing up and a forgotten password show a
 picture from edge to edge with the form as a card in front of it. OKF
 shows a steel cabinet with a key in its door, Playground an open door,
-Rhino the hippo with a brass key, Cortex the brain on its pedestal and Cookbook a loaf of bread with tomatoes. A variant of your own shows the picture
+Hippo its animal with a brass key, Cortex the brain on its pedestal and Cookbook a loaf of bread with tomatoes. A variant of your own shows the picture
 of the variant it is based on.
 
 Until a variant is chosen, `OKF_STYLE` of the installation applies, such as `OKF_STYLE=playful`
-for Playground, `OKF_STYLE=rhino` for Rhino, `OKF_STYLE=cortex` for Cortex or
+for Playground, `OKF_STYLE=hippo` for Hippo, `OKF_STYLE=cortex` for Cortex or
 `OKF_STYLE=cookbook` for Cookbook.
+
+Hippo was called Rhino before. Whoever chose Rhino sees Hippo, and `rhino`
+still works in `OKF_STYLE`, for a folder and in a bundle.
 
 Every user may choose a variant of yours for themselves
 ([Your own layout](../taking-part/layout.md)). It then applies only in their
