@@ -610,6 +610,8 @@ export const okfDe: OkfLabels = {
       repeatPassword: "Passwort wiederholen",
       role: "Rolle",
       create: "Anlegen",
+      cancel: "Abbrechen",
+      list: "Die Konten",
       created: "{name} ist angelegt.",
       setRole: "Rolle setzen",
       roleSet: "Die Rolle ist gesetzt.",

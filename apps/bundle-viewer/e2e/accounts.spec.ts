@@ -609,6 +609,8 @@ test.describe("as an admin", () => {
   test("the last admin can be neither banned nor demoted", async ({ page }) => {
     await page.goto("/users");
     const self = page.locator(`[data-user="${ACCOUNTS.admin.username}"]`);
+    await expect(self.getByRole("combobox")).toBeHidden();
+    await self.locator("summary").click();
     await self.getByRole("combobox").selectOption("user");
     await self.getByRole("button", { name: /^Set role/ }).click();
     await expect(self.getByRole("alert")).toHaveText(
@@ -621,6 +623,7 @@ test.describe("as an admin", () => {
   }) => {
     await page.goto("/users");
     const card = page.locator(`[data-user="${ACCOUNTS.user.username}"]`);
+    await card.locator("summary").click();
     await card.getByLabel(`New password: ${ACCOUNTS.user.name}`).fill(PASSWORD);
     await card.getByLabel(`Repeat the password: ${ACCOUNTS.user.name}`).fill(`${PASSWORD}-x`);
     await card.getByRole("button", { name: `Set password: ${ACCOUNTS.user.name}` }).click();

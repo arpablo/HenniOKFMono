@@ -81,6 +81,7 @@ setup("first admin, accounts and key", async ({ page, browser }) => {
   await page.goto("/users");
   await expect(page.locator("h1")).toHaveText("User management");
   for (const account of [ACCOUNTS.user, ACCOUNTS.reader, ACCOUNTS.agent]) {
+    await page.getByRole("button", { name: "New account" }).click();
     const create = page.getByRole("form", { name: "New account" });
     await create.getByLabel("Name", { exact: true }).fill(account.name);
     await create.getByLabel("Username").fill(account.username);
@@ -88,7 +89,11 @@ setup("first admin, accounts and key", async ({ page, browser }) => {
     await create.getByLabel("Repeat the password").fill(PASSWORD);
     await create.getByLabel("Role").selectOption(account.role);
     await create.getByRole("button", { name: "Create" }).click();
-    await expect(create.getByRole("status")).toHaveText(`${account.name} is created.`);
+    // The form closes, and the list has the new account.
+    await expect(page.locator("main").getByRole("status")).toHaveText(
+      `${account.name} is created.`,
+    );
+    await expect(create).toHaveCount(0);
     await expect(page.locator(`[data-user="${account.username}"]`)).toContainText(
       account.roleName,
     );
@@ -97,6 +102,8 @@ setup("first admin, accounts and key", async ({ page, browser }) => {
 
   // The agent gets an API key; it is shown only this one time.
   const agent = page.locator(`[data-user="${ACCOUNTS.agent.username}"]`);
+  await agent.locator("summary").click();
+  await accessible(page);
   await agent.getByLabel("Label, such as “Claude Code”").fill("Browser tests");
   await agent.getByRole("button", { name: /^Create key/ }).click();
   const key = (await agent.locator("code.okf-token").innerText()).trim();
@@ -104,6 +111,7 @@ setup("first admin, accounts and key", async ({ page, browser }) => {
   rememberKey(key);
   await page.reload();
   await expect(agent).not.toContainText(key);
+  await expect(agent.locator("summary")).toContainText("API keys: 1");
   await expect(agent).toContainText("Browser tests");
 
   await rememberSession(browser, ACCOUNTS.user.username, AS_USER);

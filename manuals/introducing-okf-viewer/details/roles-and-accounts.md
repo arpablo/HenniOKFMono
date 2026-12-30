@@ -3,7 +3,7 @@ type: Guide
 title: Roles and accounts
 description: The four roles of the OKF Viewer, every right of each, the first admin, the user management and the ways to get an account.
 tags: [roles, accounts, users, admin, passkeys]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T12:54:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T12:25:00Z" }
 ---
 
 # Four roles
@@ -42,8 +42,9 @@ given another role.
 
 # The user management
 
-Admins find every account at `/users`, each as a card with its name,
-username, role and, if it has one, its e-mail address.
+Admins find every account at `/users`, in two lines with its name, role,
+username and, if it has one, its e-mail address. A click opens an account
+with everything an admin can change.
 
 ![The user management](../images/users.png)
 
@@ -84,6 +85,6 @@ starts with `okfa_`, is shown once and is stored only as a hash. Revoking
 it closes the door at once. The page [MCP for agents](mcp.md) shows how
 an agent uses it.
 
-![The card of an agent with a new key, its text covered](../images/api-key.png)
+![The account of an agent with a new key, its text covered](../images/api-key.png)
 
 Back to [part 4](../roles-and-visibility.md).

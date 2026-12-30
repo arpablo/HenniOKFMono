@@ -611,6 +611,8 @@ export const okfEn = {
       repeatPassword: "Repeat the password",
       role: "Role",
       create: "Create",
+      cancel: "Cancel",
+      list: "The accounts",
       created: "{name} is created.",
       setRole: "Set role",
       roleSet: "The role is set.",

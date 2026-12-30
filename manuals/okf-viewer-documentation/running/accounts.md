@@ -3,7 +3,7 @@ type: Guide
 title: Accounts
 description: Creating, changing, banning and deleting the accounts of people and agents.
 tags: [accounts, roles, passwords]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T09:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T12:25:00Z" }
 ---
 
 # Who needs an account
@@ -13,17 +13,19 @@ key needs one. You create them in one place.
 
 # The user management
 
-The gear, then **Users**, leads to `/users`. Every account stands as a
-card with its name, username, role and, if it has one, its e-mail
-address.
+The gear, then **Users**, leads to `/users`. Every account takes two
+lines, its name with the role, and its username with the e-mail address if
+it has one. The first line ends with what needs attention, "waiting for
+approval" or "banned", and for an agent with the number of its API keys. A
+click on an account opens what you can change.
 
 ![The user management](../images/users.png)
 
 | Action | How |
 | --- | --- |
-| create an account | **New account**: name, username, optionally an e-mail address, initial password twice, role; **Create**. The address counts as confirmed and serves a forgotten password |
-| approve an account | **Approve** on a card marked "waiting for approval"; the person hears of it by e-mail. **Delete** turns the account down |
-| change the role | **Set role** on the card |
+| create an account | **New account** below the list opens the form: name, username, optionally an e-mail address, initial password twice, role, then **Create**. The address counts as confirmed and serves a forgotten password |
+| approve an account | **Approve** in an account marked "waiting for approval". The person hears of it by e-mail. **Delete** turns the account down |
+| change the role | **Set role** in the open account |
 | set a new password | **New password** and its repetition, **Set password**; the person changes it under **Account** afterwards |
 | ban | **Ban**: the account counts as nobody at once, with its keys; **Unban** reverses it |
 | delete | **Delete**; its comments and ratings stay, with the name at the time of writing |
@@ -40,5 +42,5 @@ may do.
 > Give the initial password in person or by phone, and ask the
 > person to change it at once.
 
-An account with the role agent gets its keys on the same card, as
+An account with the role agent gets its keys in the same place, as
 [Access for agents](agent-access.md) shows.

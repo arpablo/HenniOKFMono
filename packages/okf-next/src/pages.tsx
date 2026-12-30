@@ -308,7 +308,7 @@ export async function UsersPage({
   return (
     <main className={wide}>
       <h1 className="okf-title">{U.title}</h1>
-      <p className="okf-muted">
+      <p className="okf-muted mb-6">
         {U.text} {format(U.endpoint, { endpoint })}
       </p>
       <UserManager accounts={await listAccounts()} self={who.id} actions={actions} t={t} />

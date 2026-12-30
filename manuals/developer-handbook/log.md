@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-30
+* **Update**: [Accounts and settings](interface/accounts-and-settings.md) says how `UserManager` lists the accounts.
 * **Update**: [Reading a page](interface/reading.md) says how `PageTurn` rolls the page away like paper.
 * **Update**: the layout Rhino is called Hippo now, with the identifier `hippo`. A layout names the identifiers it had before in `formerIds`. [All keys, places and rules](layouts/reference.md) and [Style variants](interface/style-variants.md) say so.
 

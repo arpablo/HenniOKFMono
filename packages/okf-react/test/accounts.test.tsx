@@ -100,6 +100,12 @@ describe("the user management", () => {
     expect(html.match(new RegExp(`${en.accounts.users.newApiKey}: `, "g"))).toHaveLength(1);
     expect(html).toContain("Claude Code");
     expect(html).toContain("okfa_ab…");
+    // Every account is closed at first, and so is the form for a new one.
+    expect(html.match(/<details/g)).toHaveLength(3);
+    expect(html).not.toMatch(/<details[^>]* open/);
+    expect(html).toContain(`${en.accounts.users.apiKeys}: 1`);
+    expect(html).toContain(en.accounts.users.newAccount);
+    expect(html).not.toContain(en.accounts.users.initialPassword);
   });
 
   it("marks an account that waits, offers to approve it and shows its address", () => {
