@@ -63,7 +63,7 @@ only a font whose licence allows a public repository.
 
 Write `layout.css` only for what no value can express, or delete it. A
 frame around the tiles is a value (`frame`). Read
-`apps/bundle-viewer/layouts/rhino/layout.css` for heads as dark stages and
+`apps/bundle-viewer/layouts/hippo/layout.css` for heads as dark stages and
 `apps/bundle-viewer/layouts/playful/layout.css` for cards and motion. When
 a rule needs a class that is not in `LAYOUT_CLASSES`, first look for a
 class in the list that does. A new entry is a promise to every layout. Add

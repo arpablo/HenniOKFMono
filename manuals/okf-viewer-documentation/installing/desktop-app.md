@@ -3,7 +3,7 @@ type: Guide
 title: The desktop app
 description: The OKF Viewer as an app for macOS, Windows and Linux, for one person and one bundle, without an account, a server or a network port.
 tags: [installation, desktop, macos, windows, linux, mcp]
-generated: { by: claude-code/2.1.358, at: "2026-12-30T09:10:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T10:40:00Z" }
 ---
 
 # What it is
@@ -15,8 +15,8 @@ reader and e-book and the layouts work as in the web application.
 
 The gear leads to the features of the viewer. Each can be switched on and
 off there, as an admin does in [Extensions](../running/extensions.md).
-Accounts, comments, sources, folders and the other settings are not part
-of the app.
+Accounts, comments, ratings, a shared vocabulary, sources, folders and the
+other settings are not part of the app.
 
 # Installing it
 
@@ -67,9 +67,10 @@ changes the bundle.
 
 # Connecting an agent
 
-**Connect an Agent (MCP)** in the menu File shows the entry for the
-configuration of an MCP client and copies it. The client starts the MCP
-server of the app itself, over stdio, so no port is opened here either. It
+**Connect an Agent (MCP)** in the menu File shows a prompt and copies it.
+Give it to your agent, such as Claude Code or Codex. The agent adds the MCP
+server to its configuration and checks that it answers. The agent starts the
+MCP server of the app itself, over stdio, so no port is opened here either. It
 reads the bundle opened last, with the reading tools of
 [The tools](../agents/tools.md), and needs no key. It answers while the app
 is closed.

@@ -10,7 +10,10 @@ export const de: Texts = {
   mcpMenu: "Agent verbinden (MCP) …",
   mcpTitle: "Einen Agenten verbinden",
   mcpText:
-    "Ein Agent wie Claude Code oder Codex startet den MCP-Server der App selbst, über stdio. Er liest das zuletzt geöffnete Bundle, auch wenn die App geschlossen ist. Trage dies in die Konfiguration seiner MCP-Server ein:",
+    "Ein Agent wie Claude Code oder Codex startet den MCP-Server der App selbst, über stdio. Kopiere diesen Prompt und gib ihn deinem Agenten. Er richtet die Verbindung ein und prüft sie:",
+  mcpPrompt:
+    "Bitte verbinde dich mit dem MCP-Server der Desktop-App OKF Viewer auf diesem Computer. Er läuft über stdio und liest das zuletzt in der App geöffnete Bundle, auch wenn die App geschlossen ist. Er braucht keinen Schlüssel.\n\n- Befehl: {command}\n- Argument: {script}\n- Umgebung: {env}\n\nWenn du Claude Code bist, führe aus:\n{claude}\n\nJeder andere Agent trägt diesen Eintrag in der Form, die er verwendet, in die Konfiguration seiner MCP-Server ein:\n{json}\n\nRufe danach das Werkzeug list_bundles auf und sag mir, welches Bundle du lesen kannst.",
+  copyPrompt: "Prompt kopieren",
   copy: "Kopieren",
   close: "Schließen",
   startTitle: "Ein Bundle öffnen",

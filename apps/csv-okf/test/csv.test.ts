@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { parseFrontMatter } from "@okfmono/okf/front-matter";
@@ -252,7 +253,19 @@ describe("the example table", () => {
       { id: "example", kind: "directory", directory: target, layout: "bundle" },
     ]);
     expect(problems).toEqual([]);
-    expect(bundles).toMatchObject([{ title: "Garden plants", findings: [] }]);
+    // Marigold changed after its review, Tomato before it.
+    expect(bundles).toMatchObject([
+      {
+        title: "Garden plants",
+        findings: [{ code: "verification-outdated", file: "raised-bed/marigold.md" }],
+      },
+    ]);
+    const dates = (file: string) =>
+      fs
+        .readFileSync(path.join(target, file), "utf8")
+        .match(/(?<=^ .*at: .*)\d{4}-\d\d-\d\d/gm);
+    expect(dates("raised-bed/marigold.md")).toEqual(["2026-06-14", "2026-05-20"]);
+    expect(dates("raised-bed/tomato.md")).toEqual(["2026-05-28", "2026-06-02"]);
     expect(await run()).toMatchObject({ written: [], removed: [] });
   });
 

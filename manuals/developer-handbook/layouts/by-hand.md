@@ -3,7 +3,7 @@ type: Tutorial
 title: Create a layout by hand
 description: Build the layout Harbour step by step, with values, a drawing and a few rules.
 tags: [tutorial, layouts, css, images]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T17:15:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T11:01:00Z" }
 ---
 
 # What you build
@@ -31,7 +31,7 @@ npm run new-layout -- harbour "Harbour"
 ```
 
 The first word is the identifier. Write it in lowercase, with hyphens between
-words. It never changes later, because the settings remember it. The name in
+words. Keep it later, because the settings remember it. The name in
 quotes is what people see.
 
 The command makes the folder `apps/bundle-viewer/layouts/harbour/` with a
@@ -235,4 +235,4 @@ font stands in for it.
 [Tiles, their pictures and frames](tiles-and-frames.md) take the layout further.
 [Check it and bring it to your readers](check-and-publish.md) says which pages
 to look at and how the layout gets to your server. To see how far a layout can
-go, read the folders `playful` and `rhino` beside yours.
+go, read the folders `playful` and `hippo` beside yours.

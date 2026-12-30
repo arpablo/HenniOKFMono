@@ -1,102 +1,102 @@
 /*
- * The rules of the layout Rhino: the same pages on parchment with titles in
+ * The rules of the layout Hippo: the same pages on parchment with titles in
  * a serif and dark stages as heads. They stand outside the layers on
  * purpose, so that they win over the utilities on the elements.
  */
 
-:root[data-style="rhino"] {
-  --rhino-shadow:
+:root[data-style="hippo"] {
+  --hippo-shadow:
     0 0 0 1px color-mix(in srgb, var(--color-okf-ink) 8%, transparent),
     0 24px 48px -28px color-mix(in srgb, var(--color-okf-ink) 65%, transparent);
-  --rhino-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E");
+  --hippo-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E");
 }
 
 /* --- The ground and the frame ----------------------------------------------- */
 
 /* The grain of the paper. */
-:root[data-style="rhino"] body {
-  background: var(--rhino-grain) var(--color-okf-canvas);
+:root[data-style="hippo"] body {
+  background: var(--hippo-grain) var(--color-okf-canvas);
 }
 /* The head of a page stays over the text, on the same paper as the page. */
-:root[data-style="rhino"] .okf-page-head[data-view] {
-  background: var(--rhino-grain) var(--color-okf-canvas);
+:root[data-style="hippo"] .okf-page-head[data-view] {
+  background: var(--hippo-grain) var(--color-okf-canvas);
 }
-:root[data-style="rhino"] .site-brand {
+:root[data-style="hippo"] .site-brand {
   font-size: 1.5rem;
   font-weight: 400;
 }
-:root[data-style="rhino"] .site-brand__mark {
+:root[data-style="hippo"] .site-brand__mark {
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 50%;
   vertical-align: -0.7rem;
 }
 /* The magnifier stands on the dark header; what opens below it stays on paper. */
-:root[data-style="rhino"] .okf-shell-header .okf-search-field__button {
+:root[data-style="hippo"] .okf-shell-header .okf-search-field__button {
   color: var(--color-okf-header-ink);
 }
-:root[data-style="rhino"] .okf-shell-header .okf-search-field__button:hover {
+:root[data-style="hippo"] .okf-shell-header .okf-search-field__button:hover {
   color: var(--color-okf-header-accent);
 }
-:root[data-style="rhino"] body > footer {
+:root[data-style="hippo"] body > footer {
   border-top: 0;
-  background: var(--color-okf-rhino-night);
+  background: var(--color-okf-hippo-night);
 }
-:root[data-style="rhino"] body > footer :is(p, a, span) {
-  color: var(--color-okf-rhino-sand);
+:root[data-style="hippo"] body > footer :is(p, a, span) {
+  color: var(--color-okf-hippo-sand);
 }
-:root[data-style="rhino"] body > footer a:hover {
-  color: var(--color-okf-rhino-gold);
+:root[data-style="hippo"] body > footer a:hover {
+  color: var(--color-okf-hippo-gold);
 }
-:root[data-style="rhino"] body > footer :focus-visible {
-  outline-color: var(--color-okf-rhino-gold);
+:root[data-style="hippo"] body > footer :focus-visible {
+  outline-color: var(--color-okf-hippo-gold);
 }
 
 /* --- Controls and small parts ------------------------------------------------- */
 
-:root[data-style="rhino"] :is(h1, h2, h3) {
+:root[data-style="hippo"] :is(h1, h2, h3) {
   font-weight: 400;
 }
-:root[data-style="rhino"] :is(.okf-seek, .okf-seek button, .okf-views) {
+:root[data-style="hippo"] :is(.okf-seek, .okf-seek button, .okf-views) {
   border-radius: 999px;
 }
-:root[data-style="rhino"] .okf-button--primary {
+:root[data-style="hippo"] .okf-button--primary {
   box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--color-okf-accent) 85%, transparent);
 }
-:root[data-style="rhino"] .okf-eyebrow {
+:root[data-style="hippo"] .okf-eyebrow {
   letter-spacing: 0.2em;
 }
 /* The accent rule: a stroke that runs from rust to gold. */
-:root[data-style="rhino"] .accent-rule {
+:root[data-style="hippo"] .accent-rule {
   width: 3.5rem;
   background: linear-gradient(
     90deg,
     var(--color-okf-accent),
-    var(--color-okf-rhino-rust),
-    var(--color-okf-rhino-gold)
+    var(--color-okf-hippo-rust),
+    var(--color-okf-hippo-gold)
   );
 }
-:root[data-style="rhino"] .okf-part h2 {
+:root[data-style="hippo"] .okf-part h2 {
   font-size: clamp(2rem, 4vw, 2.75rem);
 }
 
 /* --- Tiles -------------------------------------------------------------------- */
 
-:root[data-style="rhino"] .okf-tile .okf-cover {
+:root[data-style="hippo"] .okf-tile .okf-cover {
   border-radius: var(--radius-okf-lg);
-  box-shadow: var(--rhino-shadow);
+  box-shadow: var(--hippo-shadow);
   transition: transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-:root[data-style="rhino"] .okf-tile:hover .okf-cover {
+:root[data-style="hippo"] .okf-tile:hover .okf-cover {
   transform: translateY(-4px);
 }
-:root[data-style="rhino"] .okf-tile__title {
+:root[data-style="hippo"] .okf-tile__title {
   font-size: 1.75rem;
   font-weight: 400;
 }
 
 /* The two letters over the picture of a bundle, small enough to clear the hippo's arm. */
-:root[data-style="rhino"] .okf-cover__art > span {
+:root[data-style="hippo"] .okf-cover__art > span {
   font-size: 28cqh;
   font-weight: 400;
 }
@@ -104,53 +104,53 @@
 /* --- The stages: the dark heads ------------------------------------------------- */
 
 /* Inside a stage the tokens turn over, so every part of it reads light on dark. */
-:root[data-style="rhino"] :is(.okf-masthead, .okf-bundle-head, .welcome-stage, .welcome-end) {
-  --color-okf-canvas: var(--color-okf-rhino-night);
+:root[data-style="hippo"] :is(.okf-masthead, .okf-bundle-head, .welcome-stage, .welcome-end) {
+  --color-okf-canvas: var(--color-okf-hippo-night);
   --color-okf-surface: #2b2018;
   --color-okf-line: #57432f;
-  --color-okf-ink: var(--color-okf-rhino-cream);
+  --color-okf-ink: var(--color-okf-hippo-cream);
   --color-okf-text: #eadfc9;
-  --color-okf-muted: var(--color-okf-rhino-sand);
+  --color-okf-muted: var(--color-okf-hippo-sand);
   --color-okf-faint: #b59d78;
-  --color-okf-accent: var(--color-okf-rhino-gold);
+  --color-okf-accent: var(--color-okf-hippo-gold);
   --color-okf-accent-hover: #ffd9ae;
   --color-okf-accent-soft: #46301f;
   --color-okf-human: #a3cc96;
   --color-okf-machine: #9fc6da;
-  --color-okf-unverified: var(--color-okf-rhino-sand);
+  --color-okf-unverified: var(--color-okf-hippo-sand);
   --color-okf-lifecycle: #e9b95f;
   color: var(--color-okf-text);
 }
-:root[data-style="rhino"] :is(.okf-masthead, .okf-bundle-head) {
+:root[data-style="hippo"] :is(.okf-masthead, .okf-bundle-head) {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   border-bottom: 0;
-  background: var(--color-okf-rhino-night);
+  background: var(--color-okf-hippo-night);
 }
-:root[data-style="rhino"] :is(.okf-masthead, .okf-bundle-head) h1 {
-  color: var(--color-okf-rhino-cream);
+:root[data-style="hippo"] :is(.okf-masthead, .okf-bundle-head) h1 {
+  color: var(--color-okf-hippo-cream);
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.02em;
 }
-:root[data-style="rhino"] .okf-masthead h1 {
+:root[data-style="hippo"] .okf-masthead h1 {
   font-size: clamp(2.9rem, 7.5cqw, 6rem);
 }
-:root[data-style="rhino"] .okf-bundle-head h1 {
+:root[data-style="hippo"] .okf-bundle-head h1 {
   font-size: clamp(2.6rem, 5.4vw, 4.5rem);
 }
-:root[data-style="rhino"] .okf-masthead p {
+:root[data-style="hippo"] .okf-masthead p {
   color: var(--color-okf-text);
   font-family: var(--font-okf-display);
   font-size: clamp(1.15rem, 1.6vw, 1.4rem);
 }
 
 /* The library: the picture above the title on a phone, at the right from 56rem. */
-:root[data-style="rhino"] .okf-masthead:has(> .okf-picture--library-head) .okf-masthead__veil {
+:root[data-style="hippo"] .okf-masthead:has(> .okf-picture--library-head) .okf-masthead__veil {
   display: none;
 }
-:root[data-style="rhino"] :is(.okf-picture--library-head, .okf-picture--folder-head) {
+:root[data-style="hippo"] :is(.okf-picture--library-head, .okf-picture--folder-head) {
   display: block;
   position: static;
   width: 100%;
@@ -159,30 +159,30 @@
   -webkit-mask-image: linear-gradient(#000 60%, transparent);
   mask-image: linear-gradient(#000 60%, transparent);
 }
-:root[data-style="rhino"] .okf-masthead:has(> .okf-picture--library-head) .okf-masthead__body {
+:root[data-style="hippo"] .okf-masthead:has(> .okf-picture--library-head) .okf-masthead__body {
   margin-top: -1rem;
   padding-top: 0;
 }
 @media (max-width: 55.99rem) {
-  :root[data-style="rhino"] .okf-picture--library-head {
+  :root[data-style="hippo"] .okf-picture--library-head {
     aspect-ratio: 6 / 5;
     object-fit: cover;
     object-position: 55% 50%;
     -webkit-mask-image: linear-gradient(#000 80%, transparent);
     mask-image: linear-gradient(#000 80%, transparent);
   }
-  :root[data-style="rhino"] .okf-picture--folder-head {
+  :root[data-style="hippo"] .okf-picture--folder-head {
     height: 13rem;
     object-fit: cover;
     object-position: 50% 20%;
   }
-  :root[data-style="rhino"] .okf-folder-head > div {
+  :root[data-style="hippo"] .okf-folder-head > div {
     margin-top: 0;
     padding-top: 0.5rem;
   }
 }
 @media (min-width: 56rem) {
-  :root[data-style="rhino"] :is(.okf-picture--library-head, .okf-picture--folder-head) {
+  :root[data-style="hippo"] :is(.okf-picture--library-head, .okf-picture--folder-head) {
     position: absolute;
     inset: 0 0 0 auto;
     z-index: -1;
@@ -192,13 +192,13 @@
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%);
     mask-image: linear-gradient(90deg, transparent, #000 45%);
   }
-  :root[data-style="rhino"] .okf-picture--library-head {
+  :root[data-style="hippo"] .okf-picture--library-head {
     object-position: 50% 45%;
   }
-  :root[data-style="rhino"] .okf-picture--folder-head {
+  :root[data-style="hippo"] .okf-picture--folder-head {
     object-position: 50% 8%;
   }
-  :root[data-style="rhino"]
+  :root[data-style="hippo"]
     .okf-masthead:has(> .okf-picture--library-head)
     .okf-masthead__body {
     display: flex;
@@ -208,38 +208,38 @@
     margin-top: 0;
     padding-block: 5rem;
   }
-  :root[data-style="rhino"]
+  :root[data-style="hippo"]
     .okf-masthead:has(> .okf-picture--library-head)
     .okf-masthead__body
     > * {
     max-width: 48%;
   }
-  :root[data-style="rhino"] .okf-folder-head > div > :not(nav) {
+  :root[data-style="hippo"] .okf-folder-head > div > :not(nav) {
     max-width: 50%;
   }
 }
 
 /* The bundle in focus: its cover under the veil of the night. */
-:root[data-style="rhino"] .okf-feature .okf-eyebrow {
-  color: var(--color-okf-rhino-gold);
+:root[data-style="hippo"] .okf-feature .okf-eyebrow {
+  color: var(--color-okf-hippo-gold);
 }
-:root[data-style="rhino"] .okf-feature .okf-masthead__veil {
+:root[data-style="hippo"] .okf-feature .okf-masthead__veil {
   background: linear-gradient(
     90deg,
-    var(--color-okf-rhino-night) 0%,
-    color-mix(in srgb, var(--color-okf-rhino-night) 88%, transparent) 45%,
-    color-mix(in srgb, var(--color-okf-rhino-night) 25%, transparent) 100%
+    var(--color-okf-hippo-night) 0%,
+    color-mix(in srgb, var(--color-okf-hippo-night) 88%, transparent) 45%,
+    color-mix(in srgb, var(--color-okf-hippo-night) 25%, transparent) 100%
   );
 }
-:root[data-style="rhino"] .okf-masthead a.okf-feature__open {
+:root[data-style="hippo"] .okf-masthead a.okf-feature__open {
   border-radius: 999px;
-  background: var(--color-okf-rhino-gold);
-  color: var(--color-okf-rhino-night);
+  background: var(--color-okf-hippo-gold);
+  color: var(--color-okf-hippo-night);
 }
-:root[data-style="rhino"] .okf-masthead a.okf-feature__open:hover {
+:root[data-style="hippo"] .okf-masthead a.okf-feature__open:hover {
   background: #ffd9ae;
 }
-:root[data-style="rhino"] .okf-bundle-head .okf-cover {
+:root[data-style="hippo"] .okf-bundle-head .okf-cover {
   box-shadow:
     0 0 0 1px #ffffff1f,
     0 30px 60px -20px #000;
@@ -247,32 +247,32 @@
 
 /* --- The start page of a bundle --------------------------------------------- */
 
-:root[data-style="rhino"] .okf-chapters a {
+:root[data-style="hippo"] .okf-chapters a {
   grid-template-columns: 3.25rem minmax(0, 1fr) auto;
 }
-:root[data-style="rhino"] .okf-chapters__number {
+:root[data-style="hippo"] .okf-chapters__number {
   font-family: var(--font-okf-display);
   font-size: 2rem;
   line-height: 1;
 }
-:root[data-style="rhino"] .okf-chapters__title {
+:root[data-style="hippo"] .okf-chapters__title {
   font-size: 1.375rem;
   font-weight: 400;
 }
-:root[data-style="rhino"] .okf-map-card {
+:root[data-style="hippo"] .okf-map-card {
   border-color: var(--color-okf-line);
   border-top-width: 1px;
   border-radius: var(--radius-okf-lg);
   background: var(--color-okf-surface);
 }
-:root[data-style="rhino"] .okf-map-card:hover {
+:root[data-style="hippo"] .okf-map-card:hover {
   border-color: var(--color-okf-accent);
 }
-:root[data-style="rhino"] .okf-facts {
+:root[data-style="hippo"] .okf-facts {
   border-top: 0;
   border-radius: var(--radius-okf-lg);
 }
-:root[data-style="rhino"] .okf-facts dd {
+:root[data-style="hippo"] .okf-facts dd {
   font-size: 2rem;
   font-weight: 400;
   color: var(--color-okf-accent);
@@ -280,125 +280,125 @@
 
 /* --- Reading ------------------------------------------------------------------ */
 
-:root[data-style="rhino"] .okf-content :is(h2, h3, h4) {
+:root[data-style="hippo"] .okf-content :is(h2, h3, h4) {
   font-weight: 400;
 }
-:root[data-style="rhino"] .okf-content :is(pre, img) {
+:root[data-style="hippo"] .okf-content :is(pre, img) {
   border-radius: var(--radius-okf);
 }
-:root[data-style="rhino"] .okf-content blockquote {
-  border-left-color: var(--color-okf-rhino-rust);
+:root[data-style="hippo"] .okf-content blockquote {
+  border-left-color: var(--color-okf-hippo-rust);
   font-family: var(--font-okf-display);
   font-size: 1.1em;
 }
 
 /* --- Empty places, not found, no hits, sign in ----------------------------------- */
 
-:root[data-style="rhino"] .okf-play-empty {
+:root[data-style="hippo"] .okf-play-empty {
   border: 0;
   text-align: center;
 }
-:root[data-style="rhino"] .okf-play-empty .okf-picture {
+:root[data-style="hippo"] .okf-play-empty .okf-picture {
   width: min(22rem, 100%);
   height: auto;
   margin: 0 auto 1.75rem;
   border-radius: var(--radius-okf-lg);
-  box-shadow: var(--rhino-shadow);
+  box-shadow: var(--hippo-shadow);
 }
-:root[data-style="rhino"] .okf-play-empty h1 {
+:root[data-style="hippo"] .okf-play-empty h1 {
   font-size: 2.5rem;
 }
 
 /* --- The pages for signing in ----------------------------------------------- */
 
 @media (max-width: 39.99rem) {
-  :root[data-style="rhino"] .auth-stage > img {
+  :root[data-style="hippo"] .auth-stage > img {
     object-position: 100% 80%;
   }
 }
-:root[data-style="rhino"] .auth-stage__front .okf-title::after {
+:root[data-style="hippo"] .auth-stage__front .okf-title::after {
   width: 3.5rem;
   background: linear-gradient(
     90deg,
     var(--color-okf-accent),
-    var(--color-okf-rhino-rust),
-    var(--color-okf-rhino-gold)
+    var(--color-okf-hippo-rust),
+    var(--color-okf-hippo-gold)
   );
 }
 
 /* --- The welcome page ------------------------------------------------------------- */
 
 /* The stage: the night from edge to edge, without the grid. */
-:root[data-style="rhino"] .welcome-stage::before {
-  background: var(--color-okf-rhino-night);
+:root[data-style="hippo"] .welcome-stage::before {
+  background: var(--color-okf-hippo-night);
   -webkit-mask-image: none;
   mask-image: none;
 }
-:root[data-style="rhino"] :is(.welcome-title, .welcome-h2, .welcome-h3) {
+:root[data-style="hippo"] :is(.welcome-title, .welcome-h2, .welcome-h3) {
   font-weight: 400;
 }
-:root[data-style="rhino"] .welcome-line:last-child {
+:root[data-style="hippo"] .welcome-line:last-child {
   font-style: italic;
 }
-:root[data-style="rhino"] .welcome-lead {
+:root[data-style="hippo"] .welcome-lead {
   font-family: var(--font-okf-display);
 }
-:root[data-style="rhino"] .welcome-roof {
+:root[data-style="hippo"] .welcome-roof {
   color: var(--color-okf-accent);
 }
 /* The start on the race track, out of the night of the stage. */
-:root[data-style="rhino"] .welcome-start {
-  background: linear-gradient(var(--color-okf-rhino-night) 50%, transparent 50%);
+:root[data-style="hippo"] .welcome-start {
+  background: linear-gradient(var(--color-okf-hippo-night) 50%, transparent 50%);
 }
-:root[data-style="rhino"] .okf-picture--welcome-start {
+:root[data-style="hippo"] .okf-picture--welcome-start {
   height: clamp(15rem, 50vw, 46rem);
   object-fit: cover;
   object-position: 50% 45%;
 }
 /* The band: a strip of night, a little askew. */
-:root[data-style="rhino"] .welcome-band {
+:root[data-style="hippo"] .welcome-band {
   position: relative;
   z-index: 1;
   margin-top: -1.5rem;
   border: 0;
-  background: var(--color-okf-rhino-night);
+  background: var(--color-okf-hippo-night);
   transform: rotate(-1.2deg) scale(1.03);
 }
-:root[data-style="rhino"] .welcome-band__row {
+:root[data-style="hippo"] .welcome-band__row {
   font-size: clamp(1.2rem, 2.4vw, 1.8rem);
   font-style: italic;
-  color: var(--color-okf-rhino-sand);
+  color: var(--color-okf-hippo-sand);
 }
-:root[data-style="rhino"] .welcome-band__row li::after {
+:root[data-style="hippo"] .welcome-band__row li::after {
   content: "✦";
   font-style: normal;
-  color: var(--color-okf-rhino-rust);
+  color: var(--color-okf-hippo-rust);
 }
 /* The end: the night again, up to the footer. */
-:root[data-style="rhino"] .welcome {
+:root[data-style="hippo"] .welcome {
   padding-bottom: 0;
 }
-:root[data-style="rhino"] .welcome-end {
+:root[data-style="hippo"] .welcome-end {
   position: relative;
   isolation: isolate;
   margin-top: 6rem;
   padding-block: 5rem;
 }
-:root[data-style="rhino"] .welcome-end::before {
+:root[data-style="hippo"] .welcome-end::before {
   content: "";
   position: absolute;
   inset: 0 calc(50% - 50vw);
   z-index: -1;
-  background: var(--color-okf-rhino-night);
+  background: var(--color-okf-hippo-night);
 }
 
 /* --- Less motion when the reader asks for it --------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-  :root[data-style="rhino"] .okf-tile .okf-cover {
+  :root[data-style="hippo"] .okf-tile .okf-cover {
     transition: none;
   }
-  :root[data-style="rhino"] .okf-tile:hover .okf-cover {
+  :root[data-style="hippo"] .okf-tile:hover .okf-cover {
     transform: none;
   }
 }

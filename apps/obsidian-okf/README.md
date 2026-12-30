@@ -80,7 +80,7 @@ defaults. This one shows all keys.
     "folders": ["Maps"],
     "files": ["Start.md", "Projects/Overview.md"]
   },
-  "modified": ["updated", "created"],
+  "modified": ["updated"],
   "description": {
     "properties": ["summary"],
     "fromText": true
@@ -135,6 +135,12 @@ defaults. This one shows all keys.
 The date goes into `generated.at`, where OKF 0.3 keeps the time of the last
 change. OKF wants an actor beside it. That is the one of the note, then `--author`,
 then `provenance.author`, then the converter itself.
+
+Do not name a property with the date of creation, such as `created`. A review
+counts only when it is not older than the last change. With the date of
+creation in its place, an old review would go on counting for a text that was
+rewritten since. The converter names notes whose review counts although their
+file changed on a later day.
 
 ### Provenance
 

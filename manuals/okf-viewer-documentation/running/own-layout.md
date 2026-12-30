@@ -3,7 +3,7 @@ type: Guide
 title: A layout of your own
 description: Making a layout with your colours, fonts and name in the editor, without code.
 tags: [layout, style, editor]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T17:15:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T11:01:00Z" }
 ---
 
 # The editor
@@ -26,7 +26,7 @@ a frame. Its text can stand in capitals. The same tab sets the colours of
 human-reviewed, machine-confirmed, unverified and the status of a page,
 each with its contrast on the page ground. Machine-confirmed follows the
 accent until it has a colour of its own. Buttons follow the corner radius,
-or become a pill or square. In Playground and Rhino they are a pill unless you
+or become a pill or square. In Playground and Hippo they are a pill unless you
 choose otherwise. The colour of lines and frames stands with the areas on
 the tab **Colours**.
 

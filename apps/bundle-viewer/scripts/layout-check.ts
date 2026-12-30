@@ -276,6 +276,14 @@ export function checkLayouts(directory: string): CheckedLayouts {
       ),
     );
   }
+  // A former identifier means one layout only, never one that exists beside it.
+  const taken = new Set(names);
+  for (const { id, formerIds = [] } of layouts) {
+    for (const former of formerIds) {
+      if (taken.has(former)) add(id, [`${MANIFEST}: formerIds: ${former} is taken`]);
+      taken.add(former);
+    }
+  }
   if (!names.includes(STANDARD_LAYOUT)) {
     faults.push(`${STANDARD_LAYOUT}: the standard layout is missing`);
   }

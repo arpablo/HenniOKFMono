@@ -4,6 +4,12 @@ What exists and since when, on style variants, layouts, the start page of a bund
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-30: Rhino is called Hippo
+
+The third layout has the name Hippo and the identifier `hippo`. The old one,
+`rhino`, still works wherever it is stored (decision 189, determination MG).
+Entries below keep the old name.
+
 ## 2026-12-28: a layout per folder and per bundle
 
 The admin gives a folder a layout at `/settings/folders/<id>`, and a bundle

@@ -4,6 +4,12 @@ What exists and since when, on sources, folders, the library file and its seed, 
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-30: a review older than the file is named
+
+The converter for Obsidian names notes whose review counts by their
+properties although the file changed on a later day, and the example of
+`modified` no longer lists the date of creation. Determination MD.
+
 ## 2026-12-27: the page of the sources as a short list
 
 `/settings/sources` shows two lines per source, the details behind a click,

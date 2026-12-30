@@ -3,7 +3,7 @@ type: Reference
 title: The file obsidian-okf.json
 description: Every key of the file that says how the converter for Obsidian turns a vault into a bundle, each with an example, and how links between notes are resolved.
 tags: [reference, obsidian, converters]
-generated: { by: claude-code/2.1.358, at: "2026-12-26T12:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T09:00:00Z" }
 ---
 
 # Where it lies
@@ -186,18 +186,28 @@ counts, and in a Git repository the time of its last commit.
 
 ```json
 {
-  "modified": ["updated", "created"]
+  "modified": ["updated"]
 }
 ```
 
 | Properties of the note | Last change in the bundle | Why |
 | --- | --- | --- |
-| `updated: 2026-01-31T08:30`, `created: 2025-12-01` | `2026-01-31T08:30:00Z` | `updated` stands first in the list |
-| `created: 2025-12-01` | `2025-12-01T00:00:00Z` | there is no `updated`, so the next one counts |
+| `updated: 2026-01-31T08:30`, `created: 2025-12-01` | `2026-01-31T08:30:00Z` | `updated` is named in the file |
+| `created: 2025-12-01` | the time of the file | there is no `updated`, and `created` is not named |
 | none of both | the time of the file | no property has a date |
 
 A date without a time zone is read as UTC. In the bundle it stands in
 `generated.at`, the place OKF has for it.
+
+Name only properties that change with the text. A review counts as long as it
+is not older than the last change. A note with `created` alone would keep its
+date after a rewrite, and an old review would go on counting for a text nobody
+reviewed.
+
+The converter compares each review that counts with the time of the file. When
+the file changed on a later day, it names the note in its output. A copied
+vault can have new times for all files. Then the message is no sign of a
+rewrite.
 
 # The description
 
@@ -482,7 +492,7 @@ Some more points help when a link does not lead where you expect.
     "folders": ["Maps"],
     "files": ["Start.md", "Projects/Overview.md"]
   },
-  "modified": ["updated", "created"],
+  "modified": ["updated"],
   "description": {
     "properties": ["summary"],
     "fromText": true

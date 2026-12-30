@@ -166,6 +166,22 @@ export function provenanceOf(context: ProvenanceContext): {
   return { provenance, files };
 }
 
+const DAY = 24 * 60 * 60 * 1000;
+
+/**
+ * Whether a review counts by the dates of the properties although the file of
+ * the note changed on a later day. The day of the review itself is left out,
+ * since writing the review into the note changes the file too.
+ */
+export function changedAfterReview(
+  { generated, verified = [] }: Provenance,
+  changedAt: string,
+): boolean {
+  const latest = Math.max(...verified.map((v) => Date.parse(v.at)));
+  if (verified.length === 0 || latest < Date.parse(generated.at)) return false;
+  return Date.parse(changedAt) >= (Math.floor(latest / DAY) + 1) * DAY;
+}
+
 type Node = { type: string; value?: string; alt?: string | null; children?: Node[] };
 
 const textOf = (n: Node): string =>
