@@ -54,6 +54,8 @@ pre-release `desktop-latest` of the repository, make it executable with
 Drop a folder or a zip file on the window, or on the Mac on the icon of the
 app in the Dock. The menu File opens one too, with **Open Bundle Folder** or **Open
 Bundle Zip File**. At its next start the app opens the bundle shown last.
+**Close Bundle** in the menu File leads back to the start page, whose
+picture belongs to the layout you chose.
 
 The app reads the bundle again when it changes, every few seconds. It never
 changes the bundle.

@@ -25,6 +25,13 @@ export class CookieJar {
     }
   }
 
+  /** The value of one cookie, or null when it is not there or has expired. */
+  get(name: string, now = Date.now()): string | null {
+    const entry = this.values.get(name);
+    if (!entry || (entry.expires !== null && entry.expires <= now)) return null;
+    return entry.value;
+  }
+
   /** The value of the header `Cookie`, or null when there is nothing to send. */
   header(now = Date.now()): string | null {
     const pairs: string[] = [];

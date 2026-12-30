@@ -1,5 +1,12 @@
-import background from "./assets/start-background.jpg";
+import cookbook from "./assets/start-cookbook.jpg";
+import cortex from "./assets/start-cortex.jpg";
+import okf from "./assets/start-okf.jpg";
+import playful from "./assets/start-playful.jpg";
+import rhino from "./assets/start-rhino.jpg";
 import type { Texts } from "./i18n/en";
+
+/** A picture for each layout of the viewer; a variant of one's own takes the one of OKF. */
+const BACKGROUNDS: Record<string, string> = { okf, playful, rhino, cortex, cookbook };
 
 const escape = (text: string) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -7,10 +14,12 @@ const escape = (text: string) => text.replace(/[&<>"']/g, (c) => `&#${c.charCode
  * The page the window shows without a bundle. The buttons ask the main
  * process for the file dialog; a folder or a zip file dropped on the page is
  * handed over by the preload script, as on every page of the app. The
- * picture behind it, a desk with a book in the morning light, was made with
- * Magnific and is built into the page as a data address.
+ * picture behind it belongs to the layout the person chose in the viewer.
+ * The pictures were made with Magnific and are built into the page as data
+ * addresses.
  */
-export function startPage(t: Texts): string {
+export function startPage(t: Texts, layout: string): string {
+  const background = BACKGROUNDS[layout] ?? okf;
   return `<!doctype html>
 <html>
 <head>
@@ -25,7 +34,7 @@ export function startPage(t: Texts): string {
   }
   main {
     max-width: 34rem; margin: 2rem; padding: 2.75rem 3rem; text-align: center;
-    background: rgba(255, 255, 255, 0.82); border-radius: 1.25rem;
+    background: rgba(255, 255, 255, 0.9); border-radius: 1.25rem;
     box-shadow: 0 24px 60px rgba(40, 25, 10, 0.35);
     backdrop-filter: blur(14px) saturate(1.1);
     outline: 2px dashed rgba(60, 45, 30, 0.25); outline-offset: -12px;

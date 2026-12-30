@@ -4,6 +4,7 @@ export const en = {
   view: "View",
   openFolder: "Open Bundle Folder…",
   openZip: "Open Bundle Zip File…",
+  closeBundle: "Close Bundle",
   mcpMenu: "Connect an Agent (MCP)…",
   mcpTitle: "Connect an agent",
   mcpText:

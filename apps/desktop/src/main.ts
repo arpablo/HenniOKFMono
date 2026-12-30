@@ -130,6 +130,14 @@ function systemEnvironment(): Record<string, string> {
   return env;
 }
 
+/**
+ * The layout of the start page: the one the person chose in the viewer,
+ * which the cookie of the window holds, else the one of `OKF_STYLE`.
+ */
+function startLayout(jar: CookieJar): string {
+  return jar.get("okf-style") ?? process.env.OKF_STYLE?.trim() ?? "okf";
+}
+
 /** Starts the viewer on a bundle and resolves when it listens on its socket. */
 function startViewer(bundle: string): Promise<void> {
   const appDir = path.join(serverDirectory(), "apps", "bundle-viewer");
@@ -179,9 +187,41 @@ function stopViewer(): Promise<void> {
   if (!child) return Promise.resolve();
   viewer = null;
   return new Promise((resolve) => {
-    child.once("exit", () => resolve());
+    // A viewer that does not end within a few seconds is ended by force.
+    const force = setTimeout(() => {
+      if (child.pid) {
+        try {
+          process.kill(child.pid, "SIGKILL");
+        } catch {
+          // It has gone meanwhile.
+        }
+      }
+      resolve();
+    }, 4000);
+    child.once("exit", () => {
+      clearTimeout(force);
+      resolve();
+    });
     child.kill();
   });
+}
+
+/** Shows the start page again and forgets the bundle. */
+async function closeBundle(): Promise<void> {
+  shown = null;
+  await stopViewer();
+  fs.rmSync(stateFile(), { force: true });
+  await showFresh();
+}
+
+/** Loads the start of the app anew, without pages kept from the bundle before. */
+async function showFresh(): Promise<void> {
+  if (!window) {
+    window = openWindow();
+    return;
+  }
+  await window.webContents.session.clearCache();
+  await window.loadURL(`${ORIGIN}/`);
 }
 
 /** Shows another bundle: the viewer starts anew with it. */
@@ -198,14 +238,13 @@ async function openBundle(file: string): Promise<void> {
   } catch (error) {
     console.error("The viewer could not start:", error);
     dialog.showErrorBox(NAME, `${texts().notStarted}\n\n${String(error)}`);
-    window?.loadURL(`${ORIGIN}/`);
+    await showFresh();
     return;
   }
   shown = bundle;
   remember(bundle);
   app.addRecentDocument(bundle);
-  if (!window) window = openWindow();
-  else window.loadURL(`${ORIGIN}/`);
+  await showFresh();
 }
 
 /** The file dialog for a folder or a zip file. */
@@ -261,6 +300,11 @@ function setMenu(): void {
             label: t.openZip,
             accelerator: "CmdOrCtrl+Shift+O",
             click: () => void choose("zip"),
+          },
+          {
+            label: t.closeBundle,
+            accelerator: "CmdOrCtrl+Shift+W",
+            click: () => void closeBundle(),
           },
           ...(mac
             ? [
@@ -384,7 +428,7 @@ app.whenReady().then(async () => {
     if (new URL(request.url).host !== HOST) return new Response(null, { status: 404 });
     // Without a bundle, or while the viewer starts, every page is the start page.
     if (!shown || !viewer) {
-      return new Response(startPage(texts()), {
+      return new Response(startPage(texts(), startLayout(jar)), {
         headers: { "content-type": "text/html; charset=utf-8" },
       });
     }
