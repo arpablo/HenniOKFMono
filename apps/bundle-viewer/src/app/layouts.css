@@ -3,6 +3,7 @@
 @import "../../layouts/cortex/layout.css";
 @import "../../layouts/hippo/layout.css";
 @import "../../layouts/playful/layout.css";
+@import "../../layouts/terracotta/layout.css";
 
 /* Cookbook */
 @font-face {
@@ -308,5 +309,114 @@
   --radius-okf: 1rem;
   --radius-okf-lg: 1.5rem;
   --leading-okf-body: 1.65;
+  --container-okf-prose: 46rem;
+}
+
+/* Terracotta */
+@font-face {
+  font-family: "okf-terracotta-outfit";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../layouts/terracotta/fonts/outfit-latin-wght-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "okf-terracotta-outfit";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../layouts/terracotta/fonts/outfit-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "okf-terracotta-figtree";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("../../layouts/terracotta/fonts/figtree-latin-wght-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "okf-terracotta-figtree";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("../../layouts/terracotta/fonts/figtree-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "okf-terracotta-figtree";
+  font-style: italic;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("../../layouts/terracotta/fonts/figtree-latin-wght-italic.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "okf-terracotta-figtree";
+  font-style: italic;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("../../layouts/terracotta/fonts/figtree-latin-ext-wght-italic.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+[data-style="terracotta"] {
+  --color-okf-canvas: #ffffff;
+  --color-okf-surface: #eff2f6;
+  --color-okf-line: #d6dce4;
+  --color-okf-ink: #1f2a37;
+  --color-okf-text: #3a4553;
+  --color-okf-muted: #556170;
+  --color-okf-faint: #8b96a3;
+  --color-okf-accent: #a8430f;
+  --color-okf-accent-hover: #82330a;
+  --color-okf-accent-soft: #ffe9dc;
+  --color-okf-code: #1f2a37;
+  --color-okf-code-ink: #eff2f6;
+  --color-okf-human: #2b6a4a;
+  --color-okf-machine: #2f5a7c;
+  --color-okf-unverified: #556170;
+  --color-okf-lifecycle: #7a5210;
+  --color-okf-error: #a3271f;
+  --color-okf-warning: #7a5210;
+  --color-okf-info: #556170;
+  --color-okf-header: var(--color-okf-canvas);
+  --color-okf-header-ink: var(--color-okf-ink);
+  --color-okf-header-muted: var(--color-okf-muted);
+  --color-okf-header-accent: var(--color-okf-accent);
+  --color-okf-terracotta-orange: #f58a4b;
+  --color-okf-terracotta-apricot: #ffb98c;
+  --color-okf-terracotta-wall: #e4e9ef;
+  --color-okf-terracotta-shade: #d3dbe4;
+  --color-okf-terracotta-slate: #5f7080;
+  --font-okf-display: "okf-terracotta-outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-okf-body: "okf-terracotta-figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-okf-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --radius-okf-sm: 0.25rem;
+  --radius-okf: 0.5rem;
+  --radius-okf-lg: 1rem;
+  --leading-okf-body: 1.6;
   --container-okf-prose: 46rem;
 }

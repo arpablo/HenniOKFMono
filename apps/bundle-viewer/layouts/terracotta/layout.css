@@ -1,0 +1,304 @@
+/*
+ * The rules of the layout: a page of an interior magazine. The content is a
+ * white sheet on a pale grey wall with soft shadows of vases and leaves, and
+ * a bar in two shades of orange marks headings, tiles and choices.
+ */
+
+:root[data-style="terracotta"] {
+  /* The bar in two shades, apricot and orange. */
+  --terracotta-bar: linear-gradient(
+    90deg,
+    var(--color-okf-terracotta-apricot) 50%,
+    var(--color-okf-terracotta-orange) 50%
+  );
+  --terracotta-lift: 0 22px 34px -22px color-mix(in srgb, var(--color-okf-ink) 45%, transparent);
+  --terracotta-sheet: 0 30px 60px -30px
+    color-mix(in srgb, var(--color-okf-ink) 38%, transparent);
+}
+
+/* --- The frame of every page: a sheet on the wall ------------------------------ */
+
+:root[data-style="terracotta"] body {
+  font-size: 1.0625rem;
+  background: var(--color-okf-terracotta-wall);
+}
+:root[data-style="terracotta"] #content {
+  background: var(--color-okf-canvas);
+}
+:root[data-style="terracotta"] .okf-shell-header {
+  border-bottom: 0;
+  background: var(--color-okf-surface);
+}
+:root[data-style="terracotta"] .site-brand {
+  font-weight: 700;
+}
+:root[data-style="terracotta"] .site-brand__mark {
+  width: 2.1rem;
+  height: 2.1rem;
+  vertical-align: -0.55rem;
+}
+:root[data-style="terracotta"] body > footer {
+  border-top: 0;
+  background: var(--color-okf-surface);
+}
+@media (min-width: 64rem) {
+  :root[data-style="terracotta"] body {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 900'%3E%3Cg fill='%235f7080' fill-opacity='.2'%3E%3Cpath d='M0 120c60-20 120 10 130 70s-40 90-60 130 10 90-20 120-50 10-50 10z'/%3E%3Cpath d='M20 640c-10-60 20-110 70-140 0 60-20 110-70 140zM40 690c10-60 60-90 120-90-20 50-60 90-120 90zM0 700c60-10 90 30 100 80s60 60 50 120H0z'/%3E%3C/g%3E%3C/svg%3E")
+        0 100% / auto 100vh no-repeat fixed,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 900'%3E%3Cg fill='%235f7080' fill-opacity='.14'%3E%3Cpath d='M300 60c-70-10-130 40-120 110s80 80 60 140-90 60-90 130 80 90 150 80z'/%3E%3Cpath d='M300 600c-60-10-110 30-110 90s-60 70-50 130 60 80 160 80z'/%3E%3C/g%3E%3C/svg%3E")
+        100% 100% / auto 100vh no-repeat fixed,
+      var(--color-okf-terracotta-wall);
+  }
+  /* The welcome page and the sign-in keep the whole width for their pictures. */
+  :root[data-style="terracotta"] #content:not(:has(.welcome, .auth-stage)) {
+    width: calc(100% - clamp(2rem, 7vw, 12rem));
+    max-width: 88rem;
+    margin: 0 auto;
+    padding-bottom: 4rem;
+    box-shadow: var(--terracotta-sheet);
+  }
+}
+
+/* --- Controls and small parts --------------------------------------------------- */
+
+/* Orange carries dark letters, since white ones would be too faint on it. */
+:root[data-style="terracotta"] .okf-button--primary,
+:root[data-style="terracotta"] #content form[role="search"] button[type="submit"],
+:root[data-style="terracotta"] .okf-seek button,
+:root[data-style="terracotta"] .okf-masthead a.okf-feature__open {
+  border-color: transparent;
+  background: var(--color-okf-terracotta-orange);
+  color: var(--color-okf-ink);
+  font-weight: 600;
+}
+:root[data-style="terracotta"] .okf-button--primary:hover,
+:root[data-style="terracotta"] #content form[role="search"] button[type="submit"]:hover,
+:root[data-style="terracotta"] .okf-seek button:hover,
+:root[data-style="terracotta"] .okf-masthead a.okf-feature__open:hover {
+  background: var(--color-okf-terracotta-apricot);
+  color: var(--color-okf-ink);
+}
+/* The two views stand side by side like the double button of the magazine. */
+:root[data-style="terracotta"] .okf-views {
+  border-color: transparent;
+  background: var(--color-okf-surface);
+  font-weight: 600;
+}
+:root[data-style="terracotta"] .okf-views a[aria-current="page"] {
+  background: var(--color-okf-terracotta-orange);
+  color: var(--color-okf-ink);
+}
+:root[data-style="terracotta"] .okf-views a + a {
+  border-left-color: transparent;
+}
+:root[data-style="terracotta"] .okf-eyebrow {
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-size: 0.875rem;
+}
+:root[data-style="terracotta"] .okf-part h2 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+:root[data-style="terracotta"] .okf-part {
+  background: var(--terracotta-bar) 0 100% / 6rem 4px no-repeat;
+}
+:root[data-style="terracotta"] .accent-rule {
+  width: 3.5rem;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--terracotta-bar);
+  transition: width 260ms ease;
+}
+
+/* --- Tiles ------------------------------------------------------------------------ */
+
+:root[data-style="terracotta"] :is(.okf-tile, .okf-settings-tile) {
+  transition: transform 260ms ease;
+}
+:root[data-style="terracotta"] .okf-tile .okf-cover {
+  border-radius: var(--radius-okf-lg);
+  transition: box-shadow 260ms ease;
+}
+:root[data-style="terracotta"] .okf-tile:hover .okf-cover {
+  box-shadow: var(--terracotta-lift);
+}
+:root[data-style="terracotta"] .okf-tile:hover .accent-rule {
+  width: 7rem;
+}
+:root[data-style="terracotta"] .okf-settings-tile {
+  border-color: transparent;
+  border-radius: var(--radius-okf-lg);
+  background: var(--color-okf-surface);
+}
+:root[data-style="terracotta"] .okf-settings-tile:hover {
+  box-shadow: var(--terracotta-lift);
+}
+
+/* The letters of a bundle stay clear of the books at the right. */
+:root[data-style="terracotta"] .okf-cover__art > .okf-picture + span {
+  font-size: 26cqh;
+}
+
+/* --- The heads --------------------------------------------------------------------- */
+
+/* The start page: the vases at the left, the title in the light at the right. */
+:root[data-style="terracotta"] .okf-masthead:has(> .okf-picture--library-head) {
+  isolation: isolate;
+  background: var(--color-okf-surface);
+  color: var(--color-okf-ink);
+}
+:root[data-style="terracotta"]
+  .okf-masthead:has(> .okf-picture--library-head)
+  .okf-masthead__veil {
+  display: none;
+}
+:root[data-style="terracotta"]
+  .okf-masthead:has(> .okf-picture--library-head)
+  :is(p, .okf-eyebrow) {
+  color: var(--color-okf-text);
+}
+:root[data-style="terracotta"] .okf-masthead:has(> .okf-picture--library-head) :focus-visible {
+  outline-color: var(--color-okf-accent);
+}
+:root[data-style="terracotta"] .okf-masthead h1 {
+  font-size: clamp(2.25rem, 4.6cqw, 4rem);
+}
+@media (max-width: 55.99rem) {
+  :root[data-style="terracotta"] .okf-picture--library-head {
+    position: static;
+    height: auto;
+    aspect-ratio: 5 / 4;
+  }
+  :root[data-style="terracotta"]
+    .okf-masthead:has(> .okf-picture--library-head)
+    .okf-masthead__body {
+    padding-block: 1.75rem 2.25rem;
+  }
+}
+@media (min-width: 56rem) {
+  :root[data-style="terracotta"] .okf-picture--library-head {
+    z-index: -1;
+  }
+  :root[data-style="terracotta"]
+    .okf-masthead:has(> .okf-picture--library-head)
+    .okf-masthead__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: none;
+    min-height: min(50cqw, 72vh);
+    padding-block: 2rem 9cqw;
+  }
+  :root[data-style="terracotta"]
+    .okf-masthead:has(> .okf-picture--library-head)
+    .okf-masthead__body
+    > * {
+    width: 34%;
+    margin-left: auto;
+  }
+}
+/* On the sheet the head is a picture with white around it. */
+@media (min-width: 64rem) {
+  :root[data-style="terracotta"] .okf-masthead {
+    margin: 0 1.5rem;
+    border-top: 1.5rem solid var(--color-okf-canvas);
+  }
+}
+
+:root[data-style="terracotta"] .okf-bundle-head {
+  border-bottom: 0;
+}
+/* The picture of a folder fades slowly at first, so that no edge shows. */
+:root[data-style="terracotta"] .okf-picture--folder-head {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #0000001f 15%,
+    #00000080 35%,
+    #000 60%
+  );
+  mask-image: linear-gradient(90deg, transparent, #0000001f 15%, #00000080 35%, #000 60%);
+}
+:root[data-style="terracotta"] .okf-bundle-head .okf-cover {
+  box-shadow: var(--terracotta-lift);
+}
+
+/* --- The start page of a bundle ------------------------------------------------------ */
+
+:root[data-style="terracotta"] .okf-chapters__number {
+  font-family: var(--font-okf-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+:root[data-style="terracotta"] :is(.okf-map-card, .okf-facts) {
+  border: 0;
+  border-radius: var(--radius-okf-lg);
+  background: var(--terracotta-bar) 1.5rem 0 / 5rem 5px no-repeat var(--color-okf-surface);
+}
+:root[data-style="terracotta"] .okf-map-card {
+  padding-top: 1.75rem;
+  transition: box-shadow 260ms ease;
+}
+:root[data-style="terracotta"] .okf-map-card:hover {
+  box-shadow: var(--terracotta-lift);
+}
+
+/* --- Reading --------------------------------------------------------------------------- */
+
+:root[data-style="terracotta"] .okf-content :is(pre, img) {
+  border-radius: var(--radius-okf);
+}
+:root[data-style="terracotta"] .okf-content blockquote {
+  border-left-color: var(--color-okf-terracotta-orange);
+}
+
+/* --- Empty places, not found, no hits ---------------------------------------------------- */
+
+:root[data-style="terracotta"] .okf-play-empty {
+  text-align: center;
+}
+:root[data-style="terracotta"] .okf-play-empty .okf-picture {
+  width: min(22rem, 100%);
+}
+
+/* --- The pages for signing in ------------------------------------------------------------- */
+
+:root[data-style="terracotta"] .auth-stage__front .okf-title::after {
+  width: 3.5rem;
+  height: 5px;
+  background: var(--terracotta-bar);
+}
+
+/* --- The welcome page ---------------------------------------------------------------------- */
+
+:root[data-style="terracotta"] :is(.welcome-title, .welcome-h2, .welcome-h3) {
+  font-weight: 600;
+}
+:root[data-style="terracotta"] .welcome-stage::before {
+  background: linear-gradient(
+    115deg,
+    var(--color-okf-terracotta-shade),
+    var(--color-okf-surface) 60%,
+    var(--color-okf-canvas)
+  );
+}
+:root[data-style="terracotta"] .okf-picture--welcome-start {
+  height: clamp(15rem, 48vw, 44rem);
+}
+:root[data-style="terracotta"] .welcome-band {
+  border-block: 0;
+  background: var(--color-okf-terracotta-orange);
+}
+:root[data-style="terracotta"] .welcome-band__row {
+  color: var(--color-okf-ink);
+}
+
+/* --- Less motion when the reader asks for it --------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-style="terracotta"]
+    :is(.okf-tile, .okf-settings-tile, .okf-cover, .okf-map-card, .accent-rule) {
+    transition: none;
+  }
+}

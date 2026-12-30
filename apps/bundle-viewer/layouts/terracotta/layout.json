@@ -1,0 +1,231 @@
+{
+  "interface": 1,
+  "id": "terracotta",
+  "name": "Terracotta",
+  "description": {
+    "en": "A page of an interior magazine: white sheets on a pale grey wall, slate blue and warm orange, and still lifes of vases in daylight.",
+    "de": "Wie eine Seite aus einem Wohnmagazin: weiße Bögen auf hellgrauer Wand, Schieferblau und warmes Orange und Stillleben mit Vasen im Tageslicht."
+  },
+  "credits": "Made for this layout with the image service Magnific and free to be published with the viewer. The mark was drawn by hand.",
+  "colors": {
+    "canvas": "#ffffff",
+    "surface": "#eff2f6",
+    "line": "#d6dce4",
+    "ink": "#1f2a37",
+    "text": "#3a4553",
+    "muted": "#556170",
+    "faint": "#8b96a3",
+    "accent": "#a8430f",
+    "accentHover": "#82330a",
+    "accentSoft": "#ffe9dc",
+    "code": "#1f2a37",
+    "codeInk": "#eff2f6",
+    "human": "#2b6a4a",
+    "machine": "#2f5a7c",
+    "unverified": "#556170",
+    "lifecycle": "#7a5210",
+    "error": "#a3271f",
+    "warning": "#7a5210",
+    "info": "#556170"
+  },
+  "ownColors": {
+    "orange": "#f58a4b",
+    "apricot": "#ffb98c",
+    "wall": "#e4e9ef",
+    "shade": "#d3dbe4",
+    "slate": "#5f7080"
+  },
+  "ownFonts": {
+    "outfit": {
+      "name": "Outfit",
+      "kind": "sans",
+      "license": "outfit-license.txt",
+      "files": [
+        {
+          "file": "outfit-latin-wght-normal.woff2",
+          "weight": "100 900",
+          "subset": "latin"
+        },
+        {
+          "file": "outfit-latin-ext-wght-normal.woff2",
+          "weight": "100 900",
+          "subset": "latin-ext"
+        }
+      ]
+    },
+    "figtree": {
+      "name": "Figtree",
+      "kind": "sans",
+      "license": "figtree-license.txt",
+      "files": [
+        {
+          "file": "figtree-latin-wght-normal.woff2",
+          "weight": "300 900",
+          "subset": "latin"
+        },
+        {
+          "file": "figtree-latin-ext-wght-normal.woff2",
+          "weight": "300 900",
+          "subset": "latin-ext"
+        },
+        {
+          "file": "figtree-latin-wght-italic.woff2",
+          "weight": "300 900",
+          "italic": true,
+          "subset": "latin"
+        },
+        {
+          "file": "figtree-latin-ext-wght-italic.woff2",
+          "weight": "300 900",
+          "italic": true,
+          "subset": "latin-ext"
+        }
+      ]
+    }
+  },
+  "fonts": {
+    "heading": "outfit",
+    "body": "figtree"
+  },
+  "measures": {
+    "radius": {
+      "sm": 4,
+      "md": 8,
+      "lg": 16
+    },
+    "lineHeight": 1.6,
+    "headingWeight": 600
+  },
+  "presets": {
+    "badgeShape": "rounded",
+    "badgeFill": "outline"
+  },
+  "images": {
+    "mark": {
+      "file": "mark.svg"
+    },
+    "library-head": {
+      "file": "library-head.webp",
+      "focus": "30% 80%"
+    },
+    "folder-tile": {
+      "file": "folder.webp"
+    },
+    "bundle-tile": {
+      "file": "bundle.webp"
+    },
+    "folder-head": {
+      "file": "folder-head.webp",
+      "focus": "100% 70%"
+    },
+    "bundle-empty": {
+      "file": "bundle-empty.webp"
+    },
+    "empty": {
+      "file": "empty.webp"
+    },
+    "not-found": {
+      "file": "not-found.webp"
+    },
+    "search-none": {
+      "file": "search-none.webp"
+    },
+    "sign-in": {
+      "file": "sign-in.webp"
+    },
+    "settings-sources": {
+      "file": "sources.webp"
+    },
+    "settings-folders": {
+      "file": "folders.webp"
+    },
+    "settings-vocabulary": {
+      "file": "vocabulary.webp"
+    },
+    "settings-users": {
+      "file": "users.webp"
+    },
+    "settings-visibility": {
+      "file": "visibility.webp"
+    },
+    "settings-styles": {
+      "file": "styles.webp"
+    },
+    "settings-viewer": {
+      "file": "viewer.webp"
+    },
+    "settings-plugins": {
+      "file": "plugins.webp"
+    },
+    "settings-status": {
+      "file": "status.webp"
+    },
+    "welcome-start": {
+      "file": "start.webp",
+      "focus": "50% 80%"
+    },
+    "welcome-read": {
+      "file": "read.webp",
+      "alt": {
+        "en": "An open book with pictures of vases and an orange ribbon, behind it a white vase with an olive branch",
+        "de": "Ein aufgeschlagenes Buch mit Bildern von Vasen und orangem Leseband, dahinter eine weiße Vase mit Olivenzweig"
+      }
+    },
+    "welcome-maps": {
+      "file": "maps.webp",
+      "alt": {
+        "en": "An orange cord joins five vases on a table like the stations of a path",
+        "de": "Eine orange Schnur verbindet fünf Vasen auf einem Tisch wie Stationen eines Weges"
+      }
+    },
+    "welcome-trust": {
+      "file": "trust.webp",
+      "alt": {
+        "en": "A white vase on its side shows the maker's mark in its base, a wooden stamp lies beside it",
+        "de": "Eine liegende weiße Vase zeigt die Töpfermarke in ihrem Boden, daneben liegt ein Holzstempel"
+      }
+    },
+    "welcome-find": {
+      "file": "find.webp",
+      "alt": {
+        "en": "A magnifying glass stands before the one orange vase in a long row of grey ones",
+        "de": "Eine Lupe steht vor der einzigen orangen Vase in einer langen Reihe grauer Vasen"
+      }
+    },
+    "welcome-sources": {
+      "file": "sources.webp",
+      "alt": {
+        "en": "Three jugs pour water into one terracotta bowl",
+        "de": "Drei Krüge gießen Wasser in eine Schale aus Terrakotta"
+      }
+    },
+    "welcome-converters": {
+      "file": "converters.webp",
+      "alt": {
+        "en": "A lump of clay, a bowl on a turntable and a finished orange vase in a row",
+        "de": "Ein Klumpen Ton, eine Schale auf der Drehscheibe und eine fertige orange Vase nebeneinander"
+      }
+    },
+    "welcome-agents": {
+      "file": "agents.webp",
+      "alt": {
+        "en": "A small ceramic robot arranges dried grasses in a terracotta vase",
+        "de": "Ein kleiner Roboter aus Keramik ordnet trockene Gräser in einer Vase aus Terrakotta"
+      }
+    },
+    "welcome-layout": {
+      "file": "styles.webp",
+      "alt": {
+        "en": "The same vase in four glazes, a fan of colour samples in front of them",
+        "de": "Dieselbe Vase in vier Glasuren, davor ein Fächer aus Farbmustern"
+      }
+    },
+    "welcome-end": {
+      "file": "end.webp",
+      "alt": {
+        "en": "A glowing lamp of wooden ribs and a stack of books on a narrow table before an orange wall",
+        "de": "Eine leuchtende Lampe aus Holzrippen und ein Stapel Bücher auf einem schmalen Tisch vor einer orangen Wand"
+      }
+    }
+  }
+}

@@ -4,6 +4,14 @@ What exists and since when, on style variants, layouts, the start page of a bund
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-30: the sixth layout, Terracotta
+
+`layouts/terracotta/` holds a layout after a picture of the user, a page of an
+interior magazine in slate blue and orange, with a photo of vases in every place
+and two fonts of its own (decision 191, determination MJ). The pages the guide
+names were looked at in Chromium at 1280, 1221 and 390 pixels. Not tried in
+Safari.
+
 ## 2026-12-30: Rhino is called Hippo
 
 The third layout has the name Hippo and the identifier `hippo`. The old one,
