@@ -104,6 +104,15 @@ first heading can scroll into the upper third of the screen.
   `:active-view-transition-type()` holds. The old and the new page need two
   names, or the browser moves one picture from the old place to the new
   one. `TurnLink` marks the old page with `data-leaves` for that.
-- **A tall page turns evenly only with the perspective on
-  `::view-transition`.** `perspective()` on the picture itself would take
-  its vanishing point from the middle of the whole page.
+- **`onEnter` of `ViewTransition` runs when the pictures are ready,** before
+  the first frame. There `page-curl.ts` animates them with `pseudoElement`.
+  A listener on `transition.ready` set before React's sees none of these
+  animations yet, so a test looks a frame later.
+- **An animation with `pseudoElement` and `fill: "both"` outlives its
+  transition** and takes hold of the next picture of the same name. The
+  function `onEnter` returns cancels it when the transition is over.
+- **A tall page is cut in the window, not in its own box.** The place of a
+  picture comes from the computed style of `::view-transition-group()`.
+- **Gradients change in steps between keyframes,** `clip-path` does not. The
+  shadow beside the crease therefore begins five pixels under the back of the
+  paper, or a light line shows between the two.

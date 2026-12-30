@@ -153,6 +153,10 @@ On 2026-12-06:
      tables and hazards, links inside the book, the others to the viewer,
      only what the reader may see, a switch in Viewer Configuration, the
      date and the link to the map on the first page. Determination LZ.
+187. **The page rolls away like paper** (2026-12-30). The user did not like
+     the leaf that swung over its left edge as a whole, and chose the
+     rolling paper among three effects shown in motion. The other two were a
+     sheet that glides away and a soft blend. Determination LY.
 
 ## Determined by Claude, confirmed
 
@@ -438,8 +442,9 @@ On 2026-12-08, confirmed with decision 47:
   concepts moved into the head. The keys for a page and the space bar go by
   the visible text, since the browser would skip lines behind the head.
 - **LY. When a page turns and a concept unfolds** (decision 181,
-  2026-12-29, unconfirmed). Only Previous and Next turn the leaf, forward
-  over its left edge and back the same way. The contents, the search, links
+  2026-12-29, unconfirmed). Only Previous and Next turn the leaf. Forward
+  it rolls away from its lower right corner, back it rolls in the same way,
+  in 0.75 seconds (decision 187). Its back is blank. The contents, the search, links
   in the text and the buttons of the browser change the page at once. The
   header, the contents and the panel stay where they are. A concept unfolds
   from its heading and folds again when closed. One that a link leads to, or

@@ -15,6 +15,13 @@ or on another e-reader.
 The page `/welcome`, the documentation and the articles introduce it since the
 same day.
 
+## 2026-12-30: the page rolls away like paper
+
+Previous and Next roll the page away from its lower corner
+(`page-curl.ts`, decision 187), in place of the leaf that swung as a whole.
+Looked at in all five layouts and at the width of a phone, in Chromium only,
+not in Safari.
+
 ## 2026-12-29: pages turn and concepts unfold
 
 Previous and Next turn the page like a leaf (`PageTurn` and `TurnLink`, on
