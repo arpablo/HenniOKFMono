@@ -47,7 +47,7 @@ const escape = (text: string) => text.replace(/[&<>"']/g, (c) => `&#${c.charCode
  * welcome page of the viewer, whose style sheet `main.ts` takes over; what
  * this page adds has classes `site-*` (`site.css`).
  */
-export function page(locale: "en" | "de", t: Texts, a: Addresses): string {
+export function page(locale: "en" | "de", t: Texts, a: Addresses, version: string): string {
   const e = escape;
   const image = (name: string, alt: string, more = "") =>
     `<img src="/images/${name}.webp" alt="${e(alt)}" ${more}>`;
@@ -81,7 +81,7 @@ export function page(locale: "en" | "de", t: Texts, a: Addresses): string {
 <link rel="alternate" hreflang="en" href="${e(a.site)}/en/">
 <link rel="alternate" hreflang="de" href="${e(a.site)}/de/">
 <link rel="icon" href="/images/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=${version}">
 <script src="/site.js" defer></script>
 </head>
 <body>
@@ -155,7 +155,10 @@ export function page(locale: "en" | "de", t: Texts, a: Addresses): string {
       <p class="welcome-sentence">${e(t.tourText)}</p>
     </header>
     ${CHAPTERS.map((c, i) => chapter(c.id, i + 1, c.picture.replace("*", locale))).join("\n    ")}
-    <h3 class="welcome-h3 site-also">${e(t.alsoTitle)}</h3>
+  </section>
+
+  <section class="site-also" aria-labelledby="also-title">
+    <h2 id="also-title" class="welcome-h3">${e(t.alsoTitle)}</h2>
     <dl class="welcome-group__items">
       ${t.also.map(([name, text]) => `<div><dt>${e(name!)}</dt><dd>${e(text!)}</dd></div>`).join("\n      ")}
     </dl>

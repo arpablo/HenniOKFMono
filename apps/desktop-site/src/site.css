@@ -187,10 +187,19 @@ a {
   color: var(--color-okf-muted);
 }
 
+/* Cards of one height, so that none shows below the one that covers it. */
 .site-frame img {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 11 / 8;
+  object-fit: cover;
+  object-position: top;
+}
+@media (min-width: 900px) {
+  .welcome-chapter {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
 }
 
 .site-example {
@@ -265,6 +274,12 @@ a {
   }
 }
 
+/* A section of its own: the cards of the tour stick only within theirs. */
 .site-also {
-  margin: 4rem 0 1.75rem;
+  max-width: var(--container-okf-page);
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+.site-also h2 {
+  margin-bottom: 1.75rem;
 }

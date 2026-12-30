@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { de } from "./i18n/de.ts";
@@ -22,15 +23,15 @@ export function build(out: string, addresses: Addresses): void {
   const fonts = read(`${styles}/src/fonts.css`).replaceAll('url("../fonts/', 'url("/fonts/');
 
   mkdirSync(join(out, "images"), { recursive: true });
-  writeFileSync(
-    join(out, "style.css"),
-    [
-      fonts,
-      tokens,
-      read(`${viewer}/src/app/welcome/welcome.css`),
-      read("apps/desktop-site/src/site.css"),
-    ].join("\n"),
-  );
+  const css = [
+    fonts,
+    tokens,
+    read(`${viewer}/src/app/welcome/welcome.css`),
+    read("apps/desktop-site/src/site.css"),
+  ].join("\n");
+  writeFileSync(join(out, "style.css"), css);
+  // In the address, so that a new page never meets an old style sheet.
+  const version = createHash("sha256").update(css).digest("hex").slice(0, 8);
   cpSync(join(root, styles, "fonts"), join(out, "fonts"), { recursive: true });
   cpSync(join(root, "apps/desktop-site/images"), join(out, "images"), { recursive: true });
   for (const name of ["mark.svg", "agents.webp"])
@@ -44,7 +45,7 @@ export function build(out: string, addresses: Addresses): void {
     ["de", de],
   ] as const) {
     mkdirSync(join(out, locale), { recursive: true });
-    writeFileSync(join(out, locale, "index.html"), page(locale, texts, addresses));
+    writeFileSync(join(out, locale, "index.html"), page(locale, texts, addresses, version));
   }
 }
 

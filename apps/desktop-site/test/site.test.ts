@@ -32,9 +32,9 @@ describe.each(["en", "de"])("the website in %s", (locale) => {
   });
 
   it("holds every file it names", () => {
-    const names = [...read(`${locale}/index.html`).matchAll(/(?:src|href)="(\/[^"#]*)"/g)].map(
-      (m) => m[1]!,
-    );
+    const names = [
+      ...read(`${locale}/index.html`).matchAll(/(?:src|href)="(\/[^"#?]*)[^"]*"/g),
+    ].map((m) => m[1]!);
     expect(names.length).toBeGreaterThan(10);
     for (const name of names)
       expect(existsSync(join(out, name, name.endsWith("/") ? "index.html" : ""))).toBe(true);
