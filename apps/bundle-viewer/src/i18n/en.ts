@@ -197,6 +197,7 @@ export const en = {
       "svg-images": "Pictures inside SVG files",
       reader: "Reader for maps",
       ebook: "Maps as e-books",
+      pdf: "Maps as PDF",
       "bundle-layout": "Bundles bring their layout",
       "page-turn": "Page-turning effects",
     },
@@ -221,6 +222,7 @@ export const en = {
         'Shows a whole map as one text whose concepts open and close in place, opened with the link "Read as one text". It needs the extension Maps.',
       ebook:
         'Puts the button "Download as e-book" at the top of the reader. It makes an EPUB file of the whole map with its pictures and safety messages, holding only what the reader may see. A downloaded book stays with whoever has it, also when a bundle is hidden later. It needs the reader for maps.',
+      pdf: 'Puts the button "Save as PDF" at the top of the reader. It opens the whole map laid out in pages, with a table of contents and page numbers, in a size of paper the reader chooses. The browser prints it or saves it as a PDF. It holds only what the reader may see. A saved PDF stays with whoever has it, also when a bundle is hidden later. It needs the reader for maps.',
       "bundle-layout":
         "A bundle can name the layout it wants to be shown in, with the key x-okf-viewer-layout in its root index.md. It then comes before the layout of its folder and before the one a visitor chose. A bundle names only one of the layouts of this viewer and brings none along; one the viewer does not have is ignored. While this is off, every such key is ignored.",
       "page-turn":
@@ -335,6 +337,23 @@ export const en = {
     contents: "Contents",
     state: "As of {date}. This book does not change when the map does.",
     current: "Open the current map",
+  },
+
+  /** A map laid out in pages, to print or to save as a PDF. */
+  print: {
+    open: "Save as PDF",
+    hint: "The whole map laid out in pages, to print or to save as a PDF",
+    back: "Back to the reader",
+    paper: "Paper",
+    facing: "Left and right pages",
+    facingHint:
+      "For printing on both sides: a wider margin at the binding, page numbers outside",
+    apply: "Apply",
+    save: "Print or save as PDF",
+    working: "Laying out the pages …",
+    pages: "{n} pages",
+    failed: "The pages could not be laid out.",
+    noScript: "This page needs JavaScript to lay out the pages.",
   },
 
   /** The reader of a map: its outline with the concepts to open in place. */

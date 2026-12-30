@@ -118,6 +118,32 @@ export const ROUTES: readonly RouteDefinition[] = [
   },
   {
     method: "get",
+    path: "/bundles/{slug}/print/{route}",
+    operationId: "print",
+    summary: "A map laid out in pages",
+    description:
+      "A page with every concept of a map of the bundle, which the browser lays out in pages to print or to save as a PDF. 404 while the admin has PDFs, the reader or maps switched off. Open.",
+    secured: false,
+    parameters: [
+      pathParameter("slug", "The slug of the bundle."),
+      pathParameter("route", "The route of the map in the bundle."),
+      {
+        name: "paper",
+        in: "query",
+        description: "The size of the paper, A4 by default.",
+        schema: z.enum(["a4", "a5", "b5", "letter"]),
+      },
+      {
+        name: "facing",
+        in: "query",
+        description: "1 for left and right pages with a wider margin at the binding.",
+        schema: z.literal("1"),
+      },
+    ],
+    responses: { "200": { description: "The page." }, "404": ANSWERS.notFound },
+  },
+  {
+    method: "get",
     path: "/folder-image/{id}",
     operationId: "folderImage",
     summary: "The cover image of a folder",

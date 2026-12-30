@@ -157,6 +157,12 @@ On 2026-12-06:
      the leaf that swung over its left edge as a whole, and chose the
      rolling paper among three effects shown in motion. The other two were a
      sheet that glides away and a soft blend. Determination LY.
+193. **A map as a PDF** (2026-12-30). The user wants a map as a PDF with
+     Paged.js, and page size, margins and more to be set in the interface.
+     The plan has three steps: the print view, the settings, the desktop
+     application. After seeing a sample: a finer header and footer, links
+     neither blue nor underlined, and as an option left and right pages with
+     margins to match. Determination ML.
 
 ## Determined by Claude, confirmed
 
@@ -461,6 +467,17 @@ On 2026-12-08, confirmed with decision 47:
   English or German by the frequent words of the text. Images go in
   unchanged. The font, size and colours are those of the reading device, not
   of the layout. The feature `ebook` is on by default and needs `reader`.
+- **ML. How a map is laid out for a PDF** (decision 193, 2026-12-30,
+  unconfirmed). The browser makes the PDF through its dialog to print, from
+  the page `/bundles/<slug>/print/<map>`; the server makes none. Paged.js
+  1.0.0-alpha.4 fills the pages, as an unchanged file in `public/print/`: it
+  names Safari as supported, keeps headings with their text and was about nine
+  times as fast as 0.5.0 on 504 pages. The type is Source Serif 4 with Inter,
+  one file per weight, not the layout of the viewer. A4 with equal margins is
+  the default. Above the text stand the title of the map and of the chapter
+  over a thin line, below it the page number. The title page shows the image
+  the e-book has on its cover. The feature `pdf` is on by default and needs
+  `reader`.
 - **MA. Where the focus goes when a link leads into the reader**
   (2026-12-29, unconfirmed). The heading of the entry takes the focus,
   without a frame, and no longer its button, which browsers framed although

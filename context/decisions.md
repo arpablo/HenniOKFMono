@@ -229,6 +229,7 @@ repository is looked up here.
 | 190 | The page rolls away like paper | [reading](decisions/reading.md) |
 | 191 | A sixth layout after a picture of an interior magazine | [look](decisions/look.md) |
 | 192 | The user management folds like the page of the sources | [accounts](decisions/accounts.md) |
+| 193 | A map as a PDF, with left and right pages | [reading](decisions/reading.md) |
 
 ## Determined by Claude, confirmed
 
@@ -561,6 +562,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | MK | How the user management is laid out | [accounts](decisions/accounts.md) |
 | MG | The old name of a renamed layout keeps working | [look](decisions/look.md) |
 | MJ | How Terracotta is laid out | [look](decisions/look.md) |
+| ML | How a map is laid out for a PDF | [reading](decisions/reading.md) |
 | MA | Where the focus goes when a link leads into the reader | [reading](decisions/reading.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |

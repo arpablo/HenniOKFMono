@@ -130,3 +130,36 @@ test("gives the map as an e-book, with the title of the map as its name", async 
   const missing = await page.request.get("/bundles/garden-guide/ebook/mowing");
   expect(missing.status()).toBe(404);
 });
+
+test("lays the map out in pages to print, with left and right pages", async ({ page }) => {
+  await page.goto(READER);
+  await page.getByRole("link", { name: "Save as PDF" }).click();
+  await expect(page).toHaveURL(/\/bundles\/garden-guide\/print\/first-spring$/);
+  const save = page.getByRole("button", { name: "Print or save as PDF" });
+  await expect(save).toBeEnabled();
+  // The title, the contents and a page for each of the three concepts.
+  await expect(page.getByRole("status")).toHaveText("5 pages");
+  await accessible(page);
+
+  await page.getByLabel("Paper").selectOption("a5");
+  await expect(page).toHaveURL(/paper=a5/);
+  await expect(save).toBeEnabled();
+  await page.getByLabel("Left and right pages").check();
+  await expect(page).toHaveURL(/paper=a5&facing=1/);
+  await expect(save).toBeEnabled();
+  const sheet = await page.locator("paged-page").first().boundingBox();
+  expect(Math.round((sheet!.width / 96) * 25.4)).toBe(148);
+  // The text of a right page begins further in than that of a left one.
+  const inset = (title: string) =>
+    page
+      .locator("paged-page", { has: page.getByRole("heading", { name: title }) })
+      .evaluate((sheet, name) => {
+        const all = [...sheet.querySelectorAll("h1, h2")];
+        const heading = all.find((h) => h.textContent === name)!;
+        return heading.getBoundingClientRect().left - sheet.getBoundingClientRect().left;
+      }, title);
+  expect(await inset("Prune the roses")).toBeGreaterThan((await inset("Contents")) + 10);
+
+  const missing = await page.request.get("/bundles/garden-guide/print/mowing");
+  expect(missing.status()).toBe(404);
+});

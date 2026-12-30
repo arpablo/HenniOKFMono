@@ -15,18 +15,37 @@ import { INSIDE, type ReaderEntry, flatEntries } from "../lib/reader-entries";
 import { turnTo } from "../lib/reading";
 import { ConceptText } from "./concept-text";
 
+type Given = { origin: string; locale: Locale; t: Texts; now: Date };
+
+/** The book of a map before its images are read: where each lies, and its address in the viewer. */
+export type MapBook = Omit<Book, "images"> & {
+  images: { file: string; type: string; real: string; href: string }[];
+};
+
+/** The book of a map as an EPUB file, with its images. */
+export function mapEbook(open: OpenMap, given: Given): Buffer {
+  const book = mapBook(open, given);
+  return writeEpub({
+    ...book,
+    images: book.images.map(({ file, type, real }) => ({
+      file,
+      type,
+      data: fs.readFileSync(/*turbopackIgnore: true*/ real),
+    })),
+  });
+}
+
+type OpenMap = NonNullable<Awaited<ReturnType<typeof openMap>>>;
+
 /**
- * The book of a map: what its reader shows with every concept open, as an
- * EPUB file. A page with the title names the bundle, the day and the address
+ * The book of a map: what its reader shows with every concept open, for the
+ * EPUB file and for the print view. A page with the title names the bundle, the day and the address
  * of the map, since a book does not follow later changes. Each entry of the
  * first level is a chapter in a file of its own. A link to a concept of the
  * map leads to its place in the book, any other to the viewer at `origin`.
  * The images are taken in; one that cannot be read leaves its description.
  */
-export function mapEbook(
-  open: NonNullable<Awaited<ReturnType<typeof openMap>>>,
-  { origin, locale, t, now }: { origin: string; locale: Locale; t: Texts; now: Date },
-): Buffer {
+export function mapBook(open: OpenMap, { origin, locale, t, now }: Given): MapBook {
   const { loaded, bundle, map, page, reading, entries, anchors } = open;
   const { view } = reading;
   const address = origin + readerAddress(bundle.slug, map.route);
@@ -93,7 +112,7 @@ export function mapEbook(
     return places.get(id) ?? places.get(id.split(INSIDE)[0]) ?? null;
   };
 
-  const images = new Map<string, Book["images"][number] | null>();
+  const images = new Map<string, MapBook["images"][number] | null>();
   const imageOf = (href: string) => {
     const path = href.split("?")[0];
     let found = images.get(path);
@@ -103,7 +122,7 @@ export function mapEbook(
     }
     return found;
   };
-  const readImage = (path: string, n: number): Book["images"][number] | null => {
+  const readImage = (path: string, n: number): MapBook["images"][number] | null => {
     const [, slug, file] = /^\/media\/([^/]+)\/(.+)$/.exec(path) ?? [];
     if (!slug) return null;
     const name = decodeSegments(file.split("/"));
@@ -111,8 +130,13 @@ export function mapEbook(
     if (!media) return null;
     try {
       const ending = name.slice(name.lastIndexOf(".") + 1).toLowerCase();
-      const data = fs.readFileSync(/*turbopackIgnore: true*/ media.real);
-      return { file: `images/${n}.${ending}`, type: media.entry.type, data };
+      fs.accessSync(/*turbopackIgnore: true*/ media.real, fs.constants.R_OK);
+      return {
+        file: `images/${n}.${ending}`,
+        type: media.entry.type,
+        real: media.real,
+        href: path,
+      };
     } catch {
       return null;
     }
@@ -167,7 +191,7 @@ export function mapEbook(
     .flatMap((p) => (p ? [reading.sourceOf(p)?.body ?? ""] : []))
     .join("\n");
   const day = new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(now);
-  return writeEpub({
+  return {
     address,
     title: map.title,
     description: page.description,
@@ -194,7 +218,7 @@ export function mapEbook(
     entries: contents(entries),
     images: [...images.values()].filter((m) => m !== null),
     cover: coverImage?.file ?? null,
-  });
+  };
 }
 
 function decoded(text: string): string {

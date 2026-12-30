@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-30
+* **Update**: [The components of the viewer](interface/viewer-components.md) says how a map is laid out in pages for a PDF.
 * **Update**: [Accounts and settings](interface/accounts-and-settings.md) says how `UserManager` lists the accounts.
 * **Update**: [Style variants](interface/style-variants.md) describes the sixth layout, Terracotta. [How the interface is built](interface/overview.md) and [Test a change](viewer/tests.md) name it.
 * **Update**: [Reading a page](interface/reading.md) says how `PageTurn` rolls the page away like paper.

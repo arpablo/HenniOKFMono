@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Maps
-description: Reading a bundle along a path of its own, as one text or as an e-book to take along.
-tags: [maps, extensions, e-books, epub]
-generated: { by: claude-code/2.1.358, at: "2026-12-29T11:50:00Z" }
+description: Reading a bundle along a path of its own, as one text, as an e-book to take along or as a PDF.
+tags: [maps, extensions, e-books, epub, pdf, printing]
+generated: { by: claude-code/2.1.358, at: "2026-12-30T12:45:00Z" }
 ---
 
 # Another way through a bundle
@@ -88,6 +88,26 @@ The book holds only what you may see in the viewer. It stays readable for
 everyone who gets the file, so think about whom you pass it on to.
 
 The admin can switch the e-books off, as [Extensions](../running/extensions.md)
+explains.
+
+# A map as a PDF
+
+**Save as PDF** at the top of the reader opens the whole map laid out in pages,
+with a title page, a table of contents with page numbers, and the title of the
+map and of the chapter above the text. **Print or save as PDF** then opens the
+dialog of your browser. On a Mac, choose **Save as PDF** there.
+
+The bar above the pages sets the paper, A4, A5, B5 or Letter. Tick **Left and
+right pages** when you print on both sides and bind the pages. The margin at
+the binding is then wider, and the page numbers stand on the outside.
+
+Links look like the text around them. In the PDF you can still click them. If
+your browser adds a date or an address of its own at the edge of the paper,
+switch off its headers and footers in the dialog.
+
+Like the e-book, the PDF holds only what you may see, and it does not change
+when the map does. Its first page names the day and the address of the map.
+The admin can switch the PDFs off, as [Extensions](../running/extensions.md)
 explains.
 
 # A map on the start page of the library

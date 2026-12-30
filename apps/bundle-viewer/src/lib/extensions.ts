@@ -31,6 +31,7 @@ import { type Config, readConfig } from "./config";
  * `svg-images`, the pictures inside an SVG file that is opened on its own,
  * `reader`, a map as one text; it needs the extension `maps` as well,
  * `ebook`, that text as an e-book; it needs `reader`,
+ * `pdf`, that text laid out in pages to print or save as a PDF; it needs `reader`,
  * `bundle-layout`, the layout a bundle names itself (`bundle-layout.ts`), and
  * `page-turn`, the leaf that turns with previous and next and the concepts
  * of the reader that unfold.
@@ -41,6 +42,7 @@ export const FEATURE_IDS = [
   "svg-images",
   "reader",
   "ebook",
+  "pdf",
   "bundle-layout",
   "page-turn",
 ] as const;

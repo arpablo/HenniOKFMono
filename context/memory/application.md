@@ -155,3 +155,13 @@ because another tab may have paused recording.
   builds in the process of the test, the browser tests run the thread.
 - A test that moves the clock past the interval takes its base time after
   the first reading, which itself takes a while.
+
+## 2026-12-30. Paged.js measures what is there
+
+- Paged.js 1.0.0-alpha.4 fills a page by measuring its content. An image or
+  a font that loads later pushes the last lines out of the page, where they
+  are cut off without an error. `public/print/print.js` therefore copies the
+  content out of its `template`, which is inert, and waits for
+  `image.decode()` and `font.load()` before it starts.
+- A browser writes a variable font into a PDF as Type 3 drawings. Files of
+  one weight become TrueType.
