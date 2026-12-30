@@ -1,7 +1,7 @@
 # Update Log
 
 ## 2026-12-30
-* **Update**: the viewer ships a sixth layout, Terracotta, with photos of vases in slate blue and orange. [Choosing a layout](running/layout.md), [Preparing a bundle](writing/preparing-a-bundle.md) and [Settings](reference/settings.md) name it.
+* **Update**: the viewer ships a sixth layout, Terracotta, with photos of books and folders in slate blue and orange. [Choosing a layout](running/layout.md), [Preparing a bundle](writing/preparing-a-bundle.md) and [Settings](reference/settings.md) name it.
 * **Update**: with **Previous** and **Next** the page now rolls away like a sheet of paper. [A page and its details](reading/page.md) says so.
 * **Update**: the layout Rhino is called Hippo now, because its animal is a hippo. The old identifier `rhino` still works in `OKF_STYLE`, for a folder, in a bundle and in every stored choice. [Choosing a layout](running/layout.md) and [Settings](reference/settings.md) say so.
 * **Update**: the table in [Bring in a CSV file](converters/csv-table.md) has a column of its own for the last change, so that a review older than the change of its row does not count.

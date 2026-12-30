@@ -13,7 +13,7 @@ modern and playful, with illustrations of its own. Hippo is warm and
 theatrical, with a painted hippo in a top hat. Cortex looks like a model
 on a pedestal, with a brain in cream and coral. Cookbook
 is made for recipes, with photos of food on white linen. Terracotta looks
-like a page of an interior magazine, with vases in slate blue and orange. If your library should
+like a page of an interior magazine in slate blue and orange, with books, folders and a desk lamp. If your library should
 look like your organisation, make [a layout of your own](own-layout.md)
 with your colours, fonts and name.
 
@@ -33,7 +33,7 @@ keep theirs.
 | Hippo | parchment and rust, titles in a serif, dark heads and a painted hippo in a top hat |
 | Cortex | warm cream, slate and coral, tiles on stepped bases, fine lines that end in nodes and a brain on a pedestal |
 | Cookbook | white pages, bottle green titles in a serif, the red stripes of a kitchen towel and photos of food on linen |
-| Terracotta | white sheets on a pale grey wall, slate blue and warm orange, bars in two shades of orange and photos of vases in daylight |
+| Terracotta | white sheets on a pale grey wall, slate blue and warm orange, bars in two shades of orange and photos of books, folders and desk things in daylight |
 
 Playground keeps the pages of OKF and changes how they look. The heads of
 the start page, of a folder and of a bundle become round cards. The start
@@ -68,17 +68,17 @@ Zutaten and Zubereitung. A list below any other heading looks as usual. The
 groups of a long list of ingredients, such as the dough and the topping, each
 get a card of their own.
 
-Terracotta shows vases with dried grasses on the start page, with the title in
-the light beside them. On a wide screen the content of a page is a white sheet
-before a wall with soft shadows of leaves. Every place has a picture in the same
-style, also the tile of a folder without an image of its own and of a bundle
-without a cover. Buttons are orange with dark letters.
+Terracotta shows books, an archive box and an orange lamp on the start page, with
+the title in the light beside them. On a wide screen the content of a page is a white sheet
+before a wall with soft round shadows. Every place has a picture in the same
+style, also an orange document folder on the tile of a folder without an
+image of its own and strapped papers for a bundle without a cover. Buttons are orange with dark letters.
 
 The pages for signing in, signing up and a forgotten password show a
 picture from edge to edge with the form as a card in front of it. OKF
 shows a steel cabinet with a key in its door, Playground an open door,
 Hippo its animal with a brass key, Cortex the brain on its pedestal, Cookbook a loaf of bread with tomatoes and
-Terracotta a brass key before two vases. A variant of your own shows the picture
+Terracotta an orange padlock with a brass key. A variant of your own shows the picture
 of the variant it is based on.
 
 Until a variant is chosen, `OKF_STYLE` of the installation applies, such as `OKF_STYLE=playful`

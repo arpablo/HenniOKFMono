@@ -34,7 +34,7 @@ A variant reaches the components in three ways.
 | Hippo | `hippo` | parchment, warm brown ink and rust, a dark header, titles in a serif of the system and painted pictures of a hippo in a top hat |
 | Cortex | `cortex` | warm cream, slate ink and coral, tiles in a frame on a stepped base and rendered pictures of a brain on a pedestal |
 | Cookbook | `cookbook` | white, bottle green ink and tomato red, two fonts of its own, the woven stripes of a kitchen towel and photos of food on linen |
-| Terracotta | `terracotta` | white sheets on a pale grey wall, slate ink and orange, two fonts of its own, a bar in two shades of orange and photos of vases in daylight |
+| Terracotta | `terracotta` | white sheets on a pale grey wall, slate ink and orange, two fonts of its own, a bar in two shades of orange and photos of books, folders and desk things in daylight |
 
 The variant OKF stands once more in
 `packages/okf-styles/src/variants.css` under `[data-style="okf"]`. That

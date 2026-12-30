@@ -3,8 +3,8 @@
   "id": "terracotta",
   "name": "Terracotta",
   "description": {
-    "en": "A page of an interior magazine: white sheets on a pale grey wall, slate blue and warm orange, and still lifes of vases in daylight.",
-    "de": "Wie eine Seite aus einem Wohnmagazin: weiße Bögen auf hellgrauer Wand, Schieferblau und warmes Orange und Stillleben mit Vasen im Tageslicht."
+    "en": "A page of an interior magazine: white sheets on a pale grey wall, slate blue and warm orange, and still lifes of books, folders and desk things in daylight.",
+    "de": "Wie eine Seite aus einem Wohnmagazin: weiße Bögen auf hellgrauer Wand, Schieferblau und warmes Orange und Stillleben mit Büchern, Ordnern und Schreibtischdingen im Tageslicht."
   },
   "credits": "Made for this layout with the image service Magnific and free to be published with the viewer. The mark was drawn by hand.",
   "colors": {
@@ -167,57 +167,57 @@
     "welcome-read": {
       "file": "read.webp",
       "alt": {
-        "en": "An open book with pictures of vases and an orange ribbon, behind it a white vase with an olive branch",
-        "de": "Ein aufgeschlagenes Buch mit Bildern von Vasen und orangem Leseband, dahinter eine weiße Vase mit Olivenzweig"
+        "en": "An open book with an orange ribbon and a pair of glasses on it, an orange cup beside it",
+        "de": "Ein aufgeschlagenes Buch mit orangem Leseband und einer Brille darauf, daneben ein oranger Becher"
       }
     },
     "welcome-maps": {
       "file": "maps.webp",
       "alt": {
-        "en": "An orange cord joins five vases on a table like the stations of a path",
-        "de": "Eine orange Schnur verbindet fünf Vasen auf einem Tisch wie Stationen eines Weges"
+        "en": "An orange cord joins five books on a table like the stations of a route, a small flag stands at the last one",
+        "de": "Eine orange Schnur verbindet fünf Bücher auf einem Tisch wie Stationen einer Strecke, am letzten steht eine kleine Fahne"
       }
     },
     "welcome-trust": {
       "file": "trust.webp",
       "alt": {
-        "en": "A white vase on its side shows the maker's mark in its base, a wooden stamp lies beside it",
-        "de": "Eine liegende weiße Vase zeigt die Töpfermarke in ihrem Boden, daneben liegt ein Holzstempel"
+        "en": "A stack of blank sheets with an orange seal that shows a check mark, a stamp beside it",
+        "de": "Ein Stapel leerer Blätter mit einem orangen Siegel samt Haken, daneben ein Stempel"
       }
     },
     "welcome-find": {
       "file": "find.webp",
       "alt": {
-        "en": "A magnifying glass stands before the one orange vase in a long row of grey ones",
-        "de": "Eine Lupe steht vor der einzigen orangen Vase in einer langen Reihe grauer Vasen"
+        "en": "A magnifying glass stands before the one orange book in a row of grey ones",
+        "de": "Eine Lupe steht vor dem einzigen orangen Buch in einer Reihe grauer Bücher"
       }
     },
     "welcome-sources": {
       "file": "sources.webp",
       "alt": {
-        "en": "Three jugs pour water into one terracotta bowl",
-        "de": "Drei Krüge gießen Wasser in eine Schale aus Terrakotta"
+        "en": "Two boxes and a stack of books, each joined to one orange box by a cable",
+        "de": "Zwei Kästen und ein Bücherstapel, jeweils durch ein Kabel mit einem orangen Kasten verbunden"
       }
     },
     "welcome-converters": {
       "file": "converters.webp",
       "alt": {
-        "en": "A lump of clay, a bowl on a turntable and a finished orange vase in a row",
-        "de": "Ein Klumpen Ton, eine Schale auf der Drehscheibe und eine fertige orange Vase nebeneinander"
+        "en": "A pile of loose sheets, a book press and a finished orange book in a row",
+        "de": "Ein Haufen loser Blätter, eine Buchpresse und ein fertiges oranges Buch nebeneinander"
       }
     },
     "welcome-agents": {
       "file": "agents.webp",
       "alt": {
-        "en": "A small ceramic robot arranges dried grasses in a terracotta vase",
-        "de": "Ein kleiner Roboter aus Keramik ordnet trockene Gräser in einer Vase aus Terrakotta"
+        "en": "A small white robot reads an orange book, a row of books beside it",
+        "de": "Ein kleiner weißer Roboter liest in einem orangen Buch, daneben eine Bücherreihe"
       }
     },
     "welcome-layout": {
       "file": "styles.webp",
       "alt": {
-        "en": "The same vase in four glazes, a fan of colour samples in front of them",
-        "de": "Dieselbe Vase in vier Glasuren, davor ein Fächer aus Farbmustern"
+        "en": "A fan of colour samples in white, slate and orange, beside it a tin of orange paint and a brush",
+        "de": "Ein Fächer aus Farbmustern in Weiß, Schiefer und Orange, daneben eine Dose oranger Farbe und ein Pinsel"
       }
     },
     "welcome-end": {

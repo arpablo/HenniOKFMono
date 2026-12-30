@@ -161,7 +161,9 @@ On 2026-12-06:
 191. **A sixth layout after a picture of an interior magazine** (2026-12-30).
      The user gave a picture of a web page with vases in slate blue and
      orange, and asked for a layout after it with all the pictures it needs.
-     They are made with Magnific. Determination MJ.
+     They are made with Magnific. On the same day the user wanted fewer
+     plants, a real document folder on the tile of a folder, and whatever
+     things suit a place, since the colours matter. Determination MJ.
 
 ## Determined by Claude, confirmed
 
@@ -542,7 +544,7 @@ Confirmed with decision 38 (2026-12-08):
 - **MJ. How Terracotta is laid out** (2026-12-30, unconfirmed). The name is
   Terracotta. The picture of the user is the model only and is not in the
   repository. On the start page the title stands at the right, as there, and
-  the vases at the left. The content is a sheet on a wall from 64rem on. The
+  the things at the left. The content is a sheet on a wall from 64rem on. The
   bright orange carries dark letters, and links take a darker one, for the
   contrast of 4.5:1. Outfit and Figtree come with the layout. A featured bundle
   with a cover keeps the dark veil of OKF.
