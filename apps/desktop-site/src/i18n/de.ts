@@ -133,7 +133,6 @@ export const de: Texts = {
       "Einbettungen",
       "Eine Seite kann einen Teil einer anderen zeigen. Einmal geschrieben, überall richtig.",
     ],
-    ["Vokabular", "Ein Bundle kann seine Typen und Tags selbst erklären."],
     ["Seiten zum Umblättern", "Vor und zurück blättern wie in einem Buch."],
     ["Deine Schalter", "Schalte ab, was du nicht brauchst. Das Zahnrad führt hin."],
     ["Befunde", "Die App sagt dir, wo ein Bundle gegen die Regeln des Formats verstößt."],

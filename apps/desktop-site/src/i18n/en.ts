@@ -124,7 +124,6 @@ export const en = {
     ["Folder or zip", "Drop either one. Next time the app opens your last bundle by itself."],
     ["Always current", "Change a file, and the page follows within seconds."],
     ["Embeds", "A page can show a part of another one. Written once, right everywhere."],
-    ["Vocabulary", "A bundle can explain its own types and tags."],
     ["Pages that turn", "Next and Previous turn the leaf like a book."],
     ["Your switches", "Turn off what you do not need. The gear leads there."],
     ["Findings", "The app tells you where a bundle breaks the rules of the format."],
