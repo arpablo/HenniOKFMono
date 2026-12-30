@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { type ReactNode, ViewTransition, useRef } from "react";
+import { playCurl, prepareCurl } from "./page-curl";
 
 /**
  * The way to the previous and the next page as the turning of a leaf. The
  * links name the direction as the type of their transition, and `PageTurn`
  * around the view lets the browser take a picture of the page before and
- * after. How the leaf turns stands in `styles.css`. Every other way to a page
+ * after. The leaf rolls away like paper (`page-curl.ts`), and what lies above
+ * what stands in `styles.css`. Every other way to a page
  * changes it at once, and so does a browser without view transitions or a
  * reader who asked for less motion.
  */
@@ -30,7 +32,15 @@ export function PageTurn({
 }) {
   if (still) return children;
   return (
-    <ViewTransition enter={CLASSES} exit={CLASSES} default="none">
+    <ViewTransition
+      enter={CLASSES}
+      exit={CLASSES}
+      default="none"
+      onEnter={(_, types) => {
+        if (types.includes(TURN.next)) return playCurl(false);
+        if (types.includes(TURN.previous)) return playCurl(true);
+      }}
+    >
       {children}
     </ViewTransition>
   );
@@ -57,7 +67,10 @@ export function TurnLink({
       className={className}
       transitionTypes={[TURN[direction]]}
       // Both pages are there during the transition; this one is the old leaf.
-      onNavigate={() => ref.current?.closest(".okf-page")?.setAttribute("data-leaves", "")}
+      onNavigate={() => {
+        ref.current?.closest(".okf-page")?.setAttribute("data-leaves", "");
+        prepareCurl();
+      }}
     >
       {children}
     </Link>

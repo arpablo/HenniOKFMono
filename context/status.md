@@ -64,16 +64,15 @@ topic, and its row at the top of the list below.
 
 | Date | Entry | File |
 | --- | --- | --- |
-<<<<<<< HEAD
-| 2026-12-29 | the desktop app for one bundle | [operation](status/operation.md) |
-=======
+| 2026-12-30 | the sixth layout, Terracotta | [look](status/look.md) |
 | 2026-12-30 | Rhino is called Hippo | [look](status/look.md) |
->>>>>>> origin/main
+| 2026-12-29 | the desktop app for one bundle | [operation](status/operation.md) |
 | 2026-12-29 | the vocabulary is easier to find | [profile](status/profile.md) |
 | 2026-12-29 | a shared vocabulary for types and tags | [profile](status/profile.md) |
 | 2026-12-29 | a map as an e-book | [reading](status/reading.md) |
 | 2026-12-29 | the welcome page with the features since 2026-12-22 | [application](status/application.md) |
 | 2026-12-28 | the handbook for developers | [documents](status/documents.md) |
+| 2026-12-30 | the page rolls away like paper | [reading](status/reading.md) |
 | 2026-12-29 | pages turn and concepts unfold | [reading](status/reading.md) |
 | 2026-12-28 | the head of a page stays | [reading](status/reading.md) |
 | 2026-12-28 | a layout per folder and per bundle | [look](status/look.md) |

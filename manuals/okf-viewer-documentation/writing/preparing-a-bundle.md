@@ -3,7 +3,7 @@ type: Guide
 title: Preparing a bundle
 description: What the viewer reads from your files, from the label of the cover page to images and links.
 tags: [bundle, front-matter, images, links]
-generated: { by: claude-code/2.1.358, at: "2026-12-30T11:01:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T12:05:00Z" }
 ---
 
 # A bundle that shows well
@@ -56,7 +56,7 @@ x-okf-viewer-layout: hippo
 ```
 
 The value is the identifier of a layout, such as `okf`, `playful`, `hippo`,
-`cortex` or `cookbook`, or the name of a variant the admin made. The bundle only names
+`cortex`, `cookbook` or `terracotta`, or the name of a variant the admin made. The bundle only names
 the layout and brings none along. A viewer that does not have it shows the
 bundle as it would without the key.
 

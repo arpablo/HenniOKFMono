@@ -1,18 +1,19 @@
 ---
 type: Guide
 title: Choosing a layout
-description: The five layouts the viewer ships, and choosing one for everyone.
+description: The six layouts the viewer ships, and choosing one for everyone.
 tags: [layout, style]
-generated: { by: claude-code/2.1.358, at: "2026-12-30T11:01:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T12:05:00Z" }
 ---
 
 # The look of your library
 
-The viewer ships five looks. OKF is calm and technical. Playground is
+The viewer ships six looks. OKF is calm and technical. Playground is
 modern and playful, with illustrations of its own. Hippo is warm and
 theatrical, with a painted hippo in a top hat. Cortex looks like a model
 on a pedestal, with a brain in cream and coral. Cookbook
-is made for recipes, with photos of food on white linen. If your library should
+is made for recipes, with photos of food on white linen. Terracotta looks
+like a page of an interior magazine in slate blue and orange, with books, folders and a desk lamp. If your library should
 look like your organisation, make [a layout of your own](own-layout.md)
 with your colours, fonts and name.
 
@@ -32,6 +33,7 @@ keep theirs.
 | Hippo | parchment and rust, titles in a serif, dark heads and a painted hippo in a top hat |
 | Cortex | warm cream, slate and coral, tiles on stepped bases, fine lines that end in nodes and a brain on a pedestal |
 | Cookbook | white pages, bottle green titles in a serif, the red stripes of a kitchen towel and photos of food on linen |
+| Terracotta | white sheets on a pale grey wall, slate blue and warm orange, bars in two shades of orange and photos of books, folders and desk things in daylight |
 
 Playground keeps the pages of OKF and changes how they look. The heads of
 the start page, of a folder and of a bundle become round cards. The start
@@ -66,15 +68,22 @@ Zutaten and Zubereitung. A list below any other heading looks as usual. The
 groups of a long list of ingredients, such as the dough and the topping, each
 get a card of their own.
 
+Terracotta shows books, an archive box and an orange lamp on the start page, with
+the title in the light beside them. On a wide screen the content of a page is a white sheet
+before a wall with soft round shadows. Every place has a picture in the same
+style, also an orange document folder on the tile of a folder without an
+image of its own and strapped papers for a bundle without a cover. Buttons are orange with dark letters.
+
 The pages for signing in, signing up and a forgotten password show a
 picture from edge to edge with the form as a card in front of it. OKF
 shows a steel cabinet with a key in its door, Playground an open door,
-Hippo its animal with a brass key, Cortex the brain on its pedestal and Cookbook a loaf of bread with tomatoes. A variant of your own shows the picture
+Hippo its animal with a brass key, Cortex the brain on its pedestal, Cookbook a loaf of bread with tomatoes and
+Terracotta an orange padlock with a brass key. A variant of your own shows the picture
 of the variant it is based on.
 
 Until a variant is chosen, `OKF_STYLE` of the installation applies, such as `OKF_STYLE=playful`
-for Playground, `OKF_STYLE=hippo` for Hippo, `OKF_STYLE=cortex` for Cortex or
-`OKF_STYLE=cookbook` for Cookbook.
+for Playground, `OKF_STYLE=hippo` for Hippo, `OKF_STYLE=cortex` for Cortex,
+`OKF_STYLE=cookbook` for Cookbook or `OKF_STYLE=terracotta` for Terracotta.
 
 Hippo was called Rhino before. Whoever chose Rhino sees Hippo, and `rhino`
 still works in `OKF_STYLE`, for a folder and in a bundle.

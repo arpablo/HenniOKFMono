@@ -225,11 +225,10 @@ repository is looked up here.
 | 184 | One vocabulary for the types and tags of all bundles | [profile](decisions/profile.md) |
 | 185 | The bundle and the type of a result are links | [profile](decisions/profile.md) |
 | 186 | The vocabulary has a tile, and the other names show in the clouds | [profile](decisions/profile.md) |
-<<<<<<< HEAD
 | 187 | The desktop app shows one bundle | [operation](decisions/operation.md) |
-=======
 | 189 | Rhino is called Hippo | [look](decisions/look.md) |
->>>>>>> origin/main
+| 190 | The page rolls away like paper | [reading](decisions/reading.md) |
+| 191 | A sixth layout after a picture of an interior magazine | [look](decisions/look.md) |
 
 ## Determined by Claude, confirmed
 
@@ -562,6 +561,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | MD | When the converter for Obsidian doubts a review | [library](decisions/library.md) |
 | ME | The last change of a row in the examples of tables | [library](decisions/library.md) |
 | MG | The old name of a renamed layout keeps working | [look](decisions/look.md) |
+| MJ | How Terracotta is laid out | [look](decisions/look.md) |
 | MA | Where the focus goes when a link leads into the reader | [reading](decisions/reading.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
