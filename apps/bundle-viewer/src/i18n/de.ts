@@ -198,6 +198,7 @@ export const de: Texts = {
       "svg-images": "Bilder in SVG-Dateien",
       reader: "Reader für Maps",
       ebook: "Maps als eBook",
+      pdf: "Maps als PDF",
       "bundle-layout": "Bundles dürfen ihr Layout mitbringen",
       "page-turn": "Blätter-Effekte",
     },
@@ -222,6 +223,7 @@ export const de: Texts = {
         "Zeigt eine ganze Map als einen Text, dessen Concepts sich an Ort und Stelle auf- und zuklappen lassen, zu öffnen über „Im Reader lesen“. Er braucht die Erweiterung Maps.",
       ebook:
         "Zeigt oben im Reader die Schaltfläche „Als eBook laden“. Sie macht aus der ganzen Map eine EPUB-Datei mit Bildern und Gefahrenhinweisen. Hinein kommt nur, was der Leser sehen darf. Ein geladenes Buch bleibt bei dem, der es hat, auch wenn ein Bundle später verborgen wird. Die Funktion braucht den Reader für Maps.",
+      pdf: "Zeigt oben im Reader die Schaltfläche „Als PDF ausgeben“. Sie öffnet die ganze Map in Seiten aufgeteilt, mit Inhaltsverzeichnis und Seitenzahlen, in einer Papiergröße, die der Leser wählt. Der Browser druckt sie oder sichert sie als PDF. Hinein kommt nur, was der Leser sehen darf. Ein gesichertes PDF bleibt bei dem, der es hat, auch wenn ein Bundle später verborgen wird. Die Funktion braucht den Reader für Maps.",
       "bundle-layout":
         "Ein Bundle kann mit dem Schlüssel x-okf-viewer-layout in seiner obersten index.md das Layout nennen, in dem es erscheinen soll. Es gilt dann vor dem Layout seines Ordners und vor dem, das ein Besucher gewählt hat. Ein Bundle nennt nur eines der Layouts dieses Viewers und bringt selbst keines mit. Eines, das der Viewer nicht hat, wird übergangen. Solange das aus ist, wird jeder solche Schlüssel übergangen.",
       "page-turn":
@@ -335,6 +337,21 @@ export const de: Texts = {
     contents: "Inhalt",
     state: "Stand: {date}. Dieses Buch ändert sich nicht mit der Map.",
     current: "Aktuelle Map öffnen",
+  },
+
+  print: {
+    open: "Als PDF ausgeben",
+    hint: "Die ganze Map in Seiten aufgeteilt, zum Drucken oder Sichern als PDF",
+    back: "Zurück zum Reader",
+    paper: "Papier",
+    facing: "Linke und rechte Seiten",
+    facingHint: "Für beidseitigen Druck: mehr Rand an der Bindung, Seitenzahlen außen",
+    apply: "Anwenden",
+    save: "Drucken oder als PDF sichern",
+    working: "Die Seiten werden gesetzt …",
+    pages: "{n} Seiten",
+    failed: "Die Seiten konnten nicht gesetzt werden.",
+    noScript: "Diese Seite braucht JavaScript, um die Seiten zu setzen.",
   },
 
   reader: {

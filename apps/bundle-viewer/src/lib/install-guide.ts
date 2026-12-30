@@ -138,7 +138,7 @@ The user need not know any setting. So:
 
 ## What it can do
 
-7. **"Which of these extras do you want?"** All thirteen are on by default. The
+7. **"Which of these extras do you want?"** All fourteen are on by default. The
    admin can switch each one later in the browser. Read out the second
    column, not the name.
 
@@ -155,6 +155,7 @@ The user need not know any setting. So:
    | \`svg-images\` | the photo inside an SVG drawing also when the file is opened on its own. Off is stricter, for bundles from people you do not know |
    | \`reader\` | a whole map as one text whose concepts open and close in place. It needs \`maps\` |
    | \`ebook\` | the reader offers a whole map as an e-book (EPUB) to download. It needs \`reader\` |
+   | \`pdf\` | the reader lays a whole map out in pages, to print or to save as a PDF. It needs \`reader\` |
    | \`bundle-layout\` | a bundle may name the look it is shown in, in place of the one you choose in question 10 |
    | \`page-turn\` | the page turns like the leaf of a book with previous and next, and a concept in the reader unfolds |
 

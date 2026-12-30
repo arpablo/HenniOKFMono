@@ -33,8 +33,8 @@ test.describe("as an admin", () => {
     await expect(page).toHaveURL(new RegExp(`${EXTENSIONS}$`));
     await expect(page.locator("h1")).toHaveText("Viewer Configuration");
     await expect(page.locator("#extensions-title")).toHaveText("Extensions");
-    await expect(page.locator("[data-extension]")).toHaveCount(13);
-    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(13);
+    await expect(page.locator("[data-extension]")).toHaveCount(14);
+    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(14);
     await accessible(page);
     expect((await page.request.get("/plugins")).status()).toBe(200);
     expect(await (await page.request.get("/llms.txt")).text()).toContain("/plugins/install.md");
@@ -42,7 +42,7 @@ test.describe("as an admin", () => {
     await page.getByRole("switch", { name: "Skills and plugins" }).click();
     const skills = page.locator('[data-extension="skills"]');
     await expect(skills).toHaveAttribute("data-on", "0");
-    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(12);
+    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(13);
     expect((await page.request.get("/plugins")).status()).toBe(404);
     expect((await page.request.get("/plugins/install.md")).status()).toBe(404);
     expect(await (await page.request.get("/llms.txt")).text()).not.toContain("plugins");
@@ -252,7 +252,7 @@ test.describe("as an admin", () => {
     await expect(page.locator('[data-extension="maps"]')).toHaveAttribute("data-on", "0");
     await page.getByRole("switch", { name: "Maps", exact: true }).click();
     await expect(page.locator('[data-extension="maps"]')).toHaveAttribute("data-on", "1");
-    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(13);
+    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(14);
   });
 
   test("takes the stars and the favorites away while the ratings are off", async ({ page }) => {
@@ -320,6 +320,23 @@ test.describe("as an admin", () => {
     await page.getByRole("switch", { name: "Maps as e-books" }).click();
     await expect(row).toHaveAttribute("data-on", "1");
     expect((await page.request.get(BOOK)).status()).toBe(200);
+  });
+
+  test("lays a map out in pages only while that is on", async ({ page }) => {
+    const PRINT = "/bundles/garden-guide/print/first-spring";
+    const row = page.locator('[data-extension="pdf"]');
+    await page.goto(EXTENSIONS);
+    await page.getByRole("switch", { name: "Maps as PDF" }).click();
+    await expect(row).toHaveAttribute("data-on", "0");
+    expect((await page.request.get(PRINT)).status()).toBe(404);
+    await page.goto("/bundles/garden-guide/reader/first-spring");
+    await expect(page.getByRole("button", { name: "Open all" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Save as PDF" })).toHaveCount(0);
+
+    await page.goto(EXTENSIONS);
+    await page.getByRole("switch", { name: "Maps as PDF" }).click();
+    await expect(row).toHaveAttribute("data-on", "1");
+    expect((await page.request.get(PRINT)).status()).toBe(200);
   });
 
   test("turns no page and unfolds no concept while the effects are off", async ({
@@ -427,7 +444,7 @@ test.describe("as an admin", () => {
     await page.goto(EXTENSIONS);
     const section = page.locator("#extensions");
     const maps = section.locator('[data-extension="maps"]');
-    await expect(section).toContainText("13 of 13 on");
+    await expect(section).toContainText("14 of 14 on");
     const text = maps.getByText("A page of the type OKF-Map");
     await expect(text).toBeHidden();
     await maps.getByRole("button", { name: "About Maps", exact: true }).click();

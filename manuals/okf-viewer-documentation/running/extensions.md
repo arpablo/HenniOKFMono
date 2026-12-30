@@ -3,13 +3,13 @@ type: Guide
 title: Extensions
 description: Switching on and off what the viewer does beyond plain OKF, such as maps, hazards, embeds and plugins, and features such as ratings and related pages.
 tags: [extensions, maps, hazards, embeds, plugins, scp, ratings]
-generated: { by: claude-code/2.1.358, at: "2026-12-29T15:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-30T12:45:00Z" }
 ---
 
-# Plain OKF, plus thirteen switches
+# Plain OKF, plus fourteen switches
 
 Out of the box the viewer reads plain OKF. Six extensions add more,
-such as reading paths, safety messages and plugins. Seven features of the
+such as reading paths, safety messages and plugins. Eight features of the
 viewer itself have a switch too, such as the ratings. You decide which of
 them your library uses.
 
@@ -33,7 +33,7 @@ beyond that for pages of a certain type or with a certain key.
 [Installing a plugin](../agents/installing-plugins.md) describe what readers and agents
 see of them.
 
-Seven more switches stand in the same list. They are features of the viewer
+Eight more switches stand in the same list. They are features of the viewer
 itself.
 
 | Feature | What the viewer does |
@@ -43,12 +43,13 @@ itself.
 | Pictures inside SVG files | shows a photo that an SVG file holds also when a reader opens the file on its own |
 | Reader for maps | shows a whole map as one text whose pages open and close in place ([Maps](../reading/maps.md)). It needs the extension Maps |
 | Maps as e-books | offers a whole map as an EPUB file at the top of the reader ([Maps](../reading/maps.md#a-map-as-an-e-book)). It needs the reader for maps |
+| Maps as PDF | lays a whole map out in pages, to print or to save as a PDF ([Maps](../reading/maps.md#a-map-as-a-pdf)). It needs the reader for maps |
 | Bundles bring their layout | shows a bundle in the layout it names with the key `x-okf-viewer-layout` ([Preparing a bundle](../writing/preparing-a-bundle.md#a-layout-for-the-bundle)) |
 | Page-turning effects | turns the page like the leaf of a book with **Previous** and **Next** ([A page and its details](../reading/page.md)), and unfolds a concept in the reader for maps |
 
 # Switching an extension or a feature
 
-The gear, then **Viewer Configuration**, lists all thirteen in its section
+The gear, then **Viewer Configuration**, lists all fourteen in its section
 **Extensions**, below the switches for
 [guests](who-sees-what.md#what-guests-may). A toggle switches its
 extension or feature off or on. The button **?** beside a name explains it and says
@@ -114,10 +115,12 @@ extension are not reported.
   show the photo as before.
 * **Reader for maps off.** The link **Read as one text** is gone from the
   start page of a bundle and from its pages, and the address of the reader
-  answers "not found". The maps stay as contents. The e-books are gone as well.
+  answers "not found". The maps stay as contents. The e-books and PDFs are gone as well.
 * **Maps as e-books off.** The button **Download as e-book** is gone from the
   reader, and the address of a book answers "not found". Books that were
   downloaded before stay with whoever has them.
+* **Maps as PDF off.** The button **Save as PDF** is gone from the reader, and
+  the address of the print view answers "not found".
 * **Bundles bring their layout off.** The key of a bundle is ignored. The
   layout of its folder applies, else the one of the reader or the general one.
 * **Page-turning effects off.** The previous and the next page show at once,

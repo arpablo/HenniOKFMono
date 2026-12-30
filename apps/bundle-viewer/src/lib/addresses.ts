@@ -162,3 +162,8 @@ export function readerAddress(slug: string, map: string, anchor?: string | null)
 export function ebookAddress(slug: string, map: string): string {
   return `${bundleAddress(slug)}/ebook/${encodePath(map)}`;
 }
+
+/** A map laid out in pages, to print or to save as a PDF. */
+export function printAddress(slug: string, map: string): string {
+  return `${bundleAddress(slug)}/print/${encodePath(map)}`;
+}

@@ -17,5 +17,6 @@ export default defineConfig([
     "**/dist/**",
     "**/coverage/**",
     ".data*/**",
+    "apps/bundle-viewer/public/print/paged-*.js",
   ]),
 ]);
