@@ -129,6 +129,8 @@ await build({
   format: "cjs",
   target: "node24",
   external: ["electron"],
+  // The picture of the start page goes into the code (`src/start-page.ts`).
+  loader: { ".jpg": "dataurl" },
   logLevel: "info",
 });
 

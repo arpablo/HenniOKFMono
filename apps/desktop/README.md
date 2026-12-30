@@ -44,6 +44,9 @@ curl -fsSL https://raw.githubusercontent.com/arpablo/HenniOKFMono/main/apps/desk
 Drop a folder or a zip file on the window or on the icon of the app in the
 Dock, or choose one with File, Open Bundle Folder (Cmd+O) or Open Bundle Zip
 File (Shift+Cmd+O). The app opens the bundle shown last at its next start.
+File, Close Bundle (Shift+Cmd+W), leads back to the start page. Its picture
+belongs to the layout chosen in the viewer, one for each layout, made with
+Magnific (`src/assets/`).
 
 ## Agents
 

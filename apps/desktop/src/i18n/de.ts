@@ -6,6 +6,7 @@ export const de: Texts = {
   view: "Darstellung",
   openFolder: "Bundle-Ordner öffnen …",
   openZip: "Bundle-Zip-Datei öffnen …",
+  closeBundle: "Bundle schließen",
   mcpMenu: "Agent verbinden (MCP) …",
   mcpTitle: "Einen Agenten verbinden",
   mcpText:
