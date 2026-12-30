@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-30
+* **Update**: the table in [Bring in a CSV file](converters/csv-table.md) has a column of its own for the last change, so that a review older than the change of its row does not count.
 * **Update**: [The file obsidian-okf.json](converters/obsidian-configuration.md#the-last-change) no longer names the date of creation as the last change, says why, and describes the message about a review older than the file.
 
 ## 2026-12-29
