@@ -3,7 +3,7 @@ type: Guide
 title: The data directory
 description: Every file the viewer keeps, which of them the backup holds, and where the directory lies.
 tags: [data-directory, files, backup, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-29T15:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-31T09:30:00Z" }
 ---
 
 # Everything the viewer keeps
@@ -32,6 +32,7 @@ beside them, never inside them.
 | `featured.json` | the bundle or map in focus | yes |
 | `extensions.json` | the switches of the extensions and features | yes |
 | `vocabulary.json` | the shared vocabulary and the bundles left out of it | yes |
+| `print.json` | the layout every PDF starts with | yes |
 | `display.json` | the height of icons | yes |
 | `visits.json` | the number of visits per day | yes |
 | `users/` | accounts, sessions, API keys, comments, ratings and the session secret | yes |

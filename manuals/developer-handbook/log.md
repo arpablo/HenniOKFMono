@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-31
+* **Update**: [The components of the viewer](interface/viewer-components.md) says where the layout of a PDF comes from, and a layout has one more place for a picture, `settings-print`, in [All keys, places and rules](layouts/reference.md).
 * **Update**: [Findings, sources and status](interface/findings-and-sources.md) names `OlderVersions`, the notes about earlier versions of OKF.
 
 ## 2026-12-30

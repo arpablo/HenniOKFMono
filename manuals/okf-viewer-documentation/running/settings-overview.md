@@ -3,7 +3,7 @@ type: Guide
 title: The settings at a glance
 description: What stands behind the gear, area by area, and the box that names what needs your attention.
 tags: [settings, attention, overview]
-generated: { by: claude-code/2.1.358, at: "2026-12-29T16:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-31T09:30:00Z" }
 ---
 
 # Behind the gear
@@ -23,6 +23,7 @@ pages stand in five areas.
 | People and access | **Visibility of bundles** | decide [who sees which bundle](who-sees-what.md) |
 | Appearance | **Layout** | [choose a layout](layout.md) or make [one of your own](own-layout.md) |
 | Viewer | **Viewer Configuration** | switch [what guests may](who-sees-what.md#what-guests-may) and the [extensions](extensions.md) |
+| Viewer | **PDF layout** | choose [how a map looks as a PDF](pdf-layout.md) |
 | Viewer | **Plugin releases** | [approve plugins](approving-plugins.md) made from the skills of the bundles |
 | System | **Status** | see the [state of the viewer](status.md) and read the sources at once |
 

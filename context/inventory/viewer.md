@@ -70,7 +70,10 @@
 | `src/app/bundles/[slug]/ebook/[...route]/route.ts` | a map as an e-book to download |
 | `src/app/bundles/[slug]/print/[...route]/route.ts` | a map laid out in pages, to print or to save as a PDF |
 | `src/lib/print-document.ts` | the print view as an HTML document of its own: `printDocument`, `PRINT_CSP`, `PAGED` |
-| `src/lib/print-layout.ts` | paper, margins and type of the pages as a style sheet: `PrintLayout`, `readPrintLayout`, `printStyles`, `PRINT_FONTS` |
+| `src/lib/print-layout.ts` | paper, margins, type and parts of the pages, read from and written to an address, and their style sheet: `PrintLayout`, `DEFAULT_PRINT_LAYOUT`, `LIMITS`, `readPrintLayout`, `writePrintLayout`, `sheet`, `paperSize`, `printStyles`, `PRINT_FONTS` |
+| `src/lib/print-default.ts` | the layout every PDF starts with, in `print.json`: `readPrintDefault`, `setPrintDefault` |
+| `src/app/settings/print/page.tsx`, `actions.ts` | this layout for the admin, `setPrintLayoutAction` |
+| `src/components/print-layout-form.tsx` | its form with the sketch of two pages: `PrintLayoutForm` |
 | `public/print/` | the script of the print view, Paged.js and the fonts, with their origin in `README.md` |
 | `src/components/map-ebook.tsx` | the book of a map from its reader, for the e-book and the print view: `mapBook`, `mapEbook`, `languageOf` |
 | `src/lib/ebook-markup.ts` | the elements of server components as plain nodes and as XHTML: `Element`, `Markup`, `element`, `toMarkup`, `elements`, `escapeXml`, `writeMarkup` |
@@ -108,7 +111,7 @@
 | `scripts/load.mjs` | the load test: the production build on a synthetic library, times over HTTP, also during a rebuild and after a restart (`npm run load`) |
 | `scripts/viewer.mjs` | the quick start on one path, a bundle, a directory of bundles, a zip file or a library file (`npm run viewer -- <path>` in the root) |
 | `scripts/check-bundle.mjs` | the check of bundles from the command line (`npm run check-bundle -- <path>` in the root) |
-| `test/app.test.ts`, `test/welcome.test.ts`, `test/ebook.test.tsx` (a map as an e-book and in the print view) | Vitest; the examples of the trust demonstration give their tiers |
+| `test/app.test.ts`, `test/welcome.test.ts`, `test/ebook.test.tsx` (a map as an e-book and in the print view), `test/print-layout.test.ts` (the layout of a PDF and its default) | Vitest; the examples of the trust demonstration give their tiers |
 | `e2e/library.spec.ts`, `e2e/map-reader.spec.ts` (the reader of a map), `e2e/page-head-stays.spec.ts` (the head that stays), `e2e/page-turn.spec.ts` (the leaf that turns, the concept that unfolds), `e2e/phone.spec.ts`, `e2e/accounts.setup.ts`, `e2e/accounts.spec.ts`, `e2e/accounts.ts`, `e2e/ratings.spec.ts`, `e2e/styles.spec.ts`, `e2e/sources.spec.ts`, `e2e/git-source.spec.ts` (a Git source with a token, from its creation to its removal) with `e2e/git-host.ts` (`startGitHost`), `e2e/service-source.spec.ts` (a web service with a token, from its creation over the release of its bundle to its removal), `e2e/folders.spec.ts`, `e2e/extensions.spec.ts`, `e2e/guests.spec.ts`, `e2e/visibility.spec.ts` (the levels of a bundle for a guest, a user, an agent over MCP and the admin), `e2e/welcome.spec.ts`, `e2e/search-results.spec.ts` (the order of a hit, the line of the filters, the way back from a hit), `e2e/library/`, `e2e/welcome-seen.json` (the cookie of the first visit, for every test) | Playwright with axe, and the library they read |
 
 ## Reader interface additions (2026-12-13)

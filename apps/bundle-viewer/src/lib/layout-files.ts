@@ -11,6 +11,7 @@ import okf0LibraryHeadWebp from "../../layouts/okf/images/library-head.webp";
 import okf0MapsWebp from "../../layouts/okf/images/maps.webp";
 import okf0MarkSvg from "../../layouts/okf/images/mark.svg";
 import okf0PluginsWebp from "../../layouts/okf/images/plugins.webp";
+import okf0PrintWebp from "../../layouts/okf/images/print.webp";
 import okf0ReadWebp from "../../layouts/okf/images/read.webp";
 import okf0SignInWebp from "../../layouts/okf/images/sign-in.webp";
 import okf0SourcesWebp from "../../layouts/okf/images/sources.webp";
@@ -36,6 +37,7 @@ import cookbook1MapsWebp from "../../layouts/cookbook/images/maps.webp";
 import cookbook1MarkSvg from "../../layouts/cookbook/images/mark.svg";
 import cookbook1NotFoundWebp from "../../layouts/cookbook/images/not-found.webp";
 import cookbook1PluginsWebp from "../../layouts/cookbook/images/plugins.webp";
+import cookbook1PrintWebp from "../../layouts/cookbook/images/print.webp";
 import cookbook1ReadWebp from "../../layouts/cookbook/images/read.webp";
 import cookbook1SearchNoneWebp from "../../layouts/cookbook/images/search-none.webp";
 import cookbook1SignInWebp from "../../layouts/cookbook/images/sign-in.webp";
@@ -64,6 +66,7 @@ import cortex2MapsWebp from "../../layouts/cortex/images/maps.webp";
 import cortex2MarkWebp from "../../layouts/cortex/images/mark.webp";
 import cortex2NotFoundWebp from "../../layouts/cortex/images/not-found.webp";
 import cortex2PluginsWebp from "../../layouts/cortex/images/plugins.webp";
+import cortex2PrintWebp from "../../layouts/cortex/images/print.webp";
 import cortex2ReadWebp from "../../layouts/cortex/images/read.webp";
 import cortex2SearchNoneWebp from "../../layouts/cortex/images/search-none.webp";
 import cortex2SignInWebp from "../../layouts/cortex/images/sign-in.webp";
@@ -92,6 +95,7 @@ import hippo3MapsWebp from "../../layouts/hippo/images/maps.webp";
 import hippo3MarkWebp from "../../layouts/hippo/images/mark.webp";
 import hippo3NotFoundWebp from "../../layouts/hippo/images/not-found.webp";
 import hippo3PluginsWebp from "../../layouts/hippo/images/plugins.webp";
+import hippo3PrintWebp from "../../layouts/hippo/images/print.webp";
 import hippo3SearchNoneWebp from "../../layouts/hippo/images/search-none.webp";
 import hippo3SignInWebp from "../../layouts/hippo/images/sign-in.webp";
 import hippo3SourcesWebp from "../../layouts/hippo/images/sources.webp";
@@ -127,6 +131,7 @@ import terracotta5MapsWebp from "../../layouts/terracotta/images/maps.webp";
 import terracotta5MarkSvg from "../../layouts/terracotta/images/mark.svg";
 import terracotta5NotFoundWebp from "../../layouts/terracotta/images/not-found.webp";
 import terracotta5PluginsWebp from "../../layouts/terracotta/images/plugins.webp";
+import terracotta5PrintWebp from "../../layouts/terracotta/images/print.webp";
 import terracotta5ReadWebp from "../../layouts/terracotta/images/read.webp";
 import terracotta5SearchNoneWebp from "../../layouts/terracotta/images/search-none.webp";
 import terracotta5SignInWebp from "../../layouts/terracotta/images/sign-in.webp";
@@ -158,6 +163,7 @@ export const LAYOUT_FILES: Record<
       "maps.webp": okf0MapsWebp,
       "mark.svg": okf0MarkSvg,
       "plugins.webp": okf0PluginsWebp,
+      "print.webp": okf0PrintWebp,
       "read.webp": okf0ReadWebp,
       "sign-in.webp": okf0SignInWebp,
       "sources.webp": okf0SourcesWebp,
@@ -187,6 +193,7 @@ export const LAYOUT_FILES: Record<
       "mark.svg": cookbook1MarkSvg,
       "not-found.webp": cookbook1NotFoundWebp,
       "plugins.webp": cookbook1PluginsWebp,
+      "print.webp": cookbook1PrintWebp,
       "read.webp": cookbook1ReadWebp,
       "search-none.webp": cookbook1SearchNoneWebp,
       "sign-in.webp": cookbook1SignInWebp,
@@ -219,6 +226,7 @@ export const LAYOUT_FILES: Record<
       "mark.webp": cortex2MarkWebp,
       "not-found.webp": cortex2NotFoundWebp,
       "plugins.webp": cortex2PluginsWebp,
+      "print.webp": cortex2PrintWebp,
       "read.webp": cortex2ReadWebp,
       "search-none.webp": cortex2SearchNoneWebp,
       "sign-in.webp": cortex2SignInWebp,
@@ -251,6 +259,7 @@ export const LAYOUT_FILES: Record<
       "mark.webp": hippo3MarkWebp,
       "not-found.webp": hippo3NotFoundWebp,
       "plugins.webp": hippo3PluginsWebp,
+      "print.webp": hippo3PrintWebp,
       "search-none.webp": hippo3SearchNoneWebp,
       "sign-in.webp": hippo3SignInWebp,
       "sources.webp": hippo3SourcesWebp,
@@ -294,6 +303,7 @@ export const LAYOUT_FILES: Record<
       "mark.svg": terracotta5MarkSvg,
       "not-found.webp": terracotta5NotFoundWebp,
       "plugins.webp": terracotta5PluginsWebp,
+      "print.webp": terracotta5PrintWebp,
       "read.webp": terracotta5ReadWebp,
       "search-none.webp": terracotta5SearchNoneWebp,
       "sign-in.webp": terracotta5SignInWebp,
