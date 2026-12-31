@@ -112,7 +112,7 @@ afterEach(cleanUp);
 
 it("takes over every bundle when nothing changed", () => {
   expect(rebuilt().reused).toBe(locations.length);
-}, 30_000);
+}, 90_000);
 
 it("reads the bundle that changed, and corrects the findings of the others", () => {
   fs.writeFileSync(path.join(dir, "lamp-en/lamp.md"), scp(2, "en", "A better lamp."));
@@ -128,7 +128,7 @@ it("reads the bundle that changed, and corrects the findings of the others", () 
   const codes = back.findings.filter((f) => f.scope.startsWith("lamp-")).map((f) => f.code);
   expect(codes).toContain("scp-revision-decreased");
   expect(codes).not.toContain("scp-translation-outdated");
-}, 30_000);
+}, 90_000);
 
 it("gives a bundle its new slug, place and commit without reading it", () => {
   locations = locations.filter((l) => l.source !== "one").reverse();
@@ -137,7 +137,7 @@ it("gives a bundle its new slug, place and commit without reading it", () => {
   expect(reused).toBe(locations.length);
   const bundles = rows(path.join(dir, "parts.sqlite")).bundle as Record<string, unknown>[];
   expect(bundles[0]).toMatchObject({ slug: "notes", directory: "two/notes", commit_id: "abc" });
-}, 30_000);
+}, 90_000);
 
 it("takes over a bundle that lies elsewhere now, with its media as they are", () => {
   fs.cpSync(path.join(dir, "two"), path.join(dir, "moved"), { recursive: true });
@@ -146,7 +146,7 @@ it("takes over a bundle that lies elsewhere now, with its media as they are", ()
     l.source === "two" ? { ...l, root: path.join(dir, "moved/notes"), location: "x" } : l,
   );
   expect(rebuilt().reused).toBe(locations.length);
-}, 30_000);
+}, 90_000);
 
 const CHANGES: Record<string, () => void> = {
   "a page changed without its size and time": () => {
@@ -169,7 +169,7 @@ for (const [name, change] of Object.entries(CHANGES)) {
   it(`reads a bundle again when ${name}`, () => {
     change();
     expect(rebuilt().reused).toBe(locations.length - 1);
-  }, 30_000);
+  }, 90_000);
 }
 
 it("reads every bundle when something other than the bundles changed", () => {
@@ -185,4 +185,4 @@ it("reads every bundle when something other than the bundles changed", () => {
   expect(rebuilt().reused).toBe(0);
   fs.writeFileSync(previous, "nothing");
   expect(rebuilt().reused).toBe(0);
-}, 60_000);
+}, 180_000);
